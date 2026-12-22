@@ -1,0 +1,79 @@
+Écran 27 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 124 BPM » @ 282,42
+icône + @ 354,42
+texte « ■ Arrêté » @ 447,42
+texte « REC » @ 540,42
+bouton « ? » @ 543,114
+image (compteur de vitesse) @ 31,177
+bouton « Annuler » @ 509,177
+texte « Tempo calé sur Ma prise 1 : 124 » @ 247,177
+texte « Touche ● pour enregistrer ta prise. » @ 294,258
+bouton « Lancer à 1 mesure » @ 123,351
+icône − @ 452,351
+icône + @ 540,351
+texte « Cases » @ 383,351
+texte « 8 » @ 496,351
+bouton « ? » @ 256,351
+texte « Batterie » @ 155,422
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 155,477
+texte « Acid 303 » @ 276,422
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 276,477
+texte « Synthé » @ 397,422
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 397,477
+texte « Audio 1 » @ 518,422
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 518,477
+bouton « ? » @ 51,456
+bouton « A » @ 51,555
+dessin @ 155,555
+dessin « Acid 303 · A · vide » @ 276,555
+dessin @ 397,555
+dessin « Audio 1 · A · prêt » @ 518,555
+bouton « B » @ 51,624
+dessin @ 155,624
+dessin « Acid 303 · B · vide » @ 276,624
+dessin @ 397,624
+dessin « Audio 1 · B · vide » @ 518,624
+bouton « C » @ 51,693
+dessin @ 155,693
+dessin « Acid 303 · C · vide » @ 276,693
+dessin @ 397,693
+dessin « Audio 1 · C · vide » @ 518,693
+bouton « D » @ 51,762
+dessin @ 155,762
+dessin « Acid 303 · D · vide » @ 276,762
+dessin @ 397,762
+dessin « Audio 1 · D · vide » @ 518,762
+bouton « E » @ 51,831
+dessin @ 155,831
+dessin « Acid 303 · E · vide » @ 276,831
+dessin @ 397,831
+dessin « Audio 1 · E · vide » @ 518,831
+bouton « F » [coupé] @ 51,885
+dessin [coupé] @ 155,885
+dessin « Acid 303 · F · vide » [coupé] @ 276,885
+dessin [coupé] @ 397,885
+dessin « Audio 1 · F · vide » [coupé] @ 518,885
+bouton « ■ Tout » @ 51,945
+bouton « ■ » @ 155,945
+bouton « ■ » @ 276,945
+bouton « ■ » @ 397,945
+bouton « ■ » @ 518,945
+icône (quatre carrés) « Briques » [sélectionné] @ 61,1044
+icône (neuf points) « Pads » @ 142,1044
+icône (étincelles) « Effets » @ 223,1044
+icône ♪ « Notes » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,12 @@
+Écran 113 (540x1170)
+dessin @ 270,453
+texte « Kleine Perlen » @ 183,525
+texte « Schließen » @ 429,525
+texte « Lautstärke » @ 221,599
+texte « Normal » @ 467,599
+curseur [état « Normal », à 80 %, poignée @ 414,673] @ 270,673
+bouton ▶ « Solo hören » @ 142,767
+bouton (haut-parleur barré) [état « aus »] @ 308,767
+icône (barres de son) «   Sound ändern » @ 270,861
+icône (crayon) «   Umbenennen » @ 270,948
+icône (poubelle) «   Spur löschen (rückgängig machbar) » @ 270,1081

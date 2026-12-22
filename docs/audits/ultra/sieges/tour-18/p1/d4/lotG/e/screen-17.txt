@@ -1,0 +1,4 @@
+Écran 17 (1035x1243)
+texte « Copy the note » @ 705,894
+texte « Duplicate » @ 705,966
+texte « Delete the note » @ 705,1038

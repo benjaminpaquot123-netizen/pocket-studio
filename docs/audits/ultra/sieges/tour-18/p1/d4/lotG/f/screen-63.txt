@@ -1,0 +1,69 @@
+Écran 63 (588x1278)
+icône − @ 135,48
+texte « 124 BPM » @ 205,48
+icône + @ 276,48
+bouton ▶ @ 366,48
+texte « REC » @ 453,48
+icône (carré dans un rond) « Tout couper » @ 532,48
+icône ← @ 45,48
+texte « Touche : jouer · appui long : changer » @ 174,135
+icône − [désactivé] @ 431,135
+icône + [désactivé] @ 537,135
+texte « Pads » @ 368,135
+texte « 16 » @ 484,135
+icône ◎ @ 91,232
+texte « Boucle de kick » @ 91,252
+icône (main) @ 226,232
+texte « Clap » @ 226,252
+icône ♪ @ 361,232
+texte « Boucle Acid 303 » @ 361,252
+icône (vagues) @ 496,232
+texte « Boucle de basse » @ 496,252
+icône ♪ @ 91,337
+texte « Klaxon » @ 92,357
+icône ♪ @ 226,337
+texte « Laser » @ 226,357
+icône ♪ @ 361,337
+texte « Sirène » @ 362,357
+icône ♪ @ 496,337
+texte « Cri « Go go go! » » @ 496,357
+icône ◎ @ 91,442
+texte « Kick » @ 92,462
+icône ○ @ 226,442
+texte « Caisse » @ 227,462
+icône (points en rond) @ 361,442
+texte « Charley » @ 362,462
+icône (points en rond) @ 496,442
+texte « Charley ouvert » @ 496,462
+icône ♪ @ 91,547
+texte « Montée » @ 91,567
+icône (étincelles) @ 226,547
+texte « Impact » @ 226,567
+icône ♪ @ 361,547
+texte « Chute » @ 361,567
+icône ♪ @ 496,547
+texte « « Go! » » @ 496,567
+icône ✕ @ 546,651
+texte « Effets live » @ 276,651
+bouton (flèche en rond) « Tout remettre » @ 155,723
+bouton (cadenas) « Verrouillé » [sélectionné, état « les effets restent après le doigt »] @ 398,723
+bouton (roue dentée) @ 537,723
+texte « L'EFFET » @ 74,781
+bouton « Filtre DJ » [sélectionné] @ 76,840
+bouton « Espace » @ 202,840
+bouton « Batterie » @ 419,840
+bouton « Acid 303 » [coupé] @ 535,840
+texte « Pistes : » @ 309,840
+texte « COMMENT IL JOUE » @ 134,898
+bouton « Appui » [sélectionné] @ 73,954
+texte « Tenu » @ 177,954
+texte « Répéter » @ 294,954
+texte « Dub » @ 404,954
+texte « Montée » @ 507,954
+texte « ↑ Résonance » @ 86,1008
+texte « Verrouillé : il reste en place » @ 368,1008
+dessin @ 294,1113
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

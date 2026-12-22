@@ -1,0 +1,16 @@
+Écran 4 (540x1170)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 498,54
+texte « Schritt 1: Wähl einen Stil » @ 168,78
+texte « Dieser Song wird im Modus Einfach sein. » @ 180,132
+bouton « Ändern » @ 429,132
+texte « Wähl einen Stil: Ich baue die Drums und dann die Teile des Songs. Du kannst alles ändern. Tippe auf eine Karte, um ihre Beschreibung zu lesen, ▶ zum Anhören. » @ 270,279
+texte « • BPM: das Tempo des Songs, in Schlägen pro Minute. » @ 270,436
+bouton (lune) « Ruhig (Chill, Lo-Fi) 6 Stile » ⌄ [état « geschlossen »] @ 270,548
+bouton (éclair) « Techno 10 Stile » ⌃ [état « offen »] @ 270,660
+bouton « Techno 132 BPM Der Techno der Berliner Clubs: eine schwere Kick auf jedem Schlag, ein Bass, der zwischen den Schlägen rollt, hypnotische Loops. Zur Orientierung: Amelie Lens – Hypnotized (2019) » @ 270,807
+icône ▶ @ 57,759
+bouton « Detroit Techno Techno · 126 BPM Der allererste Techno, geboren in Detroit: melancholische, funky Streicher über einer rollenden Drum-Machine. Zur Orientierung: Rhythim Is Rhythim – Strings of Life (1987) » @ 270,1005
+icône ▶ @ 57,957
+bouton « Acid Techno Techno · 138 BPM Acid Techno: eine quietschende, sich windende Linie (die berühmte TB-303 von Roland) läuft im Loop über einer hämmernden 909-Kick. Zur Orientierung: Josh Wink – Higher State of Consciousness (1995) » [coupé] @ 270,1140
+icône ▶ [coupé] @ 57,1147

@@ -1,0 +1,53 @@
+Écran 79 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « A » ▾ @ 390,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Vocals 2 Spuren » [sélectionné] @ 89,183
+onglet « Remix Trennen » @ 233,183
+bouton « Synth » @ 361,183
+bouton + «  Spur » @ 499,183
+image ← @ 10,184
+onglet « Audiospuren » [sélectionné] @ 101,258
+onglet « Remix » @ 258,258
+onglet « Stimmgerät » @ 408,258
+onglet « Erzeugen » [coupé] @ 539,258
+image › @ 573,258
+texte « Teil: A » @ 52,315
+texte « Eine Stelle neu aufnehmen » [coupé] @ 172,340
+bouton « − » [désactivé] @ 349,392
+bouton « + » @ 502,392
+texte « ab Takt » @ 169,392
+texte « 1 » @ 426,392
+bouton « − » @ 349,476
+bouton « + » @ 502,476
+texte « bis Takt » @ 169,476
+texte « 4 » @ 426,476
+bouton ● «  Takte 1-4 neu » @ 294,560
+texte « Die Musik startet am Anfang des Teils neu; nur diese Stelle wird ersetzt, der ganze Take bleibt bei den Takes. » @ 294,648
+texte « Lautstärke » @ 259,716
+texte « 115 % » @ 511,716
+curseur [état « 115 % », à 53 %, poignée @ 311,779] @ 294,779
+texte « Fade-in » @ 261,842
+texte « 0,00 s » @ 513,842
+curseur [état « 0,00 s », à 0 %, poignée @ 48,905] @ 294,905
+texte « Fade-out » [coupé] @ 261,953
+bouton (boussole) « Guide  · Mach einen zweiten Teil 29 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 150,1062
+icône ↷ « Wiederholen » [désactivé] @ 253,1062
+bouton ▶ « der Song » @ 347,1062
+texte « 120 Tempo » @ 441,1062
+icône (trois points reliés) « Teilen » @ 536,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

@@ -1,0 +1,11 @@
+launch
+rhythm/tab_Sons
+dialogue:record_choice
+audio_tracks/tab_Sons
+tab_Sons
+tuner/tab_Sons
+dialogue:« Stimmgerät »
+audio_track_0/tab_Sons
+dialogue:« Umbenennen »
+dialogue:effects_box_12
+synth/tab_Sons

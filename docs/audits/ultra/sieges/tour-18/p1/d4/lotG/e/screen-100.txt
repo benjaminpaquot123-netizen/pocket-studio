@@ -1,0 +1,53 @@
+Écran 100 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 220,42
+texte « Pro » @ 468,42
+bouton « A » ▾ @ 543,42
+icône ↶ @ 618,42
+icône ↷ @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » @ 545,186
+bouton « Trance lead » ⋮ @ 714,186
+icône ♪ « Sound » @ 890,186
+bouton « Effects » [coupé] @ 988,186
+image → @ 1024,187
+texte « Part: A » @ 55,249
+icône ← [coupé] @ 78,285
+texte « Leads » [coupé] @ 553,279
+bouton (éclair) (dents de scie) « Lead Saw · sustained » @ 276,362
+bouton (éclair) (créneaux) « Square lead Square · sustained » @ 758,362
+bouton (éclair) (dents de scie) « Acid lead Saw · sustained » @ 276,461
+bouton (éclair) (dents de scie) « Supersaw Saw · 7 voices · sustained » @ 758,461
+bouton (éclair) (dents de scie) « Trance lead Saw · 4 voices · sustained » [sélectionné] @ 276,560
+bouton (éclair) (dents de scie) « Hoover Saw · 7 voices · sustained » @ 758,560
+bouton (dé) « Random » @ 276,652
+bouton ★ « Keep this sound » @ 758,652
+texte « “Keep this sound” saves it to your favourites, for all your projects. » @ 338,713
+titre « SOUND SETTINGS » @ 158,808
+texte « Waveform » @ 93,853
+bouton (dents de scie) « Saw » [sélectionné] @ 102,916
+bouton (créneaux) « Square » @ 246,916
+bouton (zigzag) « Triangle » @ 410,916
+dessin @ 273,977
+texte « Cutoff » @ 73,977
+texte « 1.4 kHz » @ 465,979
+dessin @ 761,977
+texte « Resonance » @ 584,977
+texte « 25% » @ 968,979
+bouton (boussole) « Guide  · Make a second part 28 % » ⌃ [état « folded »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

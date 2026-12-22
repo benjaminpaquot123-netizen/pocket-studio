@@ -1,0 +1,53 @@
+Écran 52 (588x1278)
+icône (dossier ouvert) ✓ « Live Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 124  BPM » @ 73,114
+icône « A mes. 1/10 » ▾ @ 221,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » [sélectionné] @ 104,183
+onglet « Parties » @ 247,183
+bouton » [sélectionné] @ 343,183
+bouton (flèches en boucle) @ 415,183
+icône (courbe) [sélectionné] @ 488,183
+icône (quatre coins) @ 552,183
+texte « Parties » @ 53,245
+texte « Mesures » @ 60,285
+dessin @ 381,262
+texte « Batterie » @ 66,327
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,376
+bouton (casque) [état « désactivé »] @ 125,376
+texte « Synthé » @ 62,422
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,471
+bouton (casque) [état « désactivé »] @ 125,471
+texte « Audio 1 » @ 64,517
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,566
+bouton (casque) [état « désactivé »] @ 125,566
+texte « Pads live » @ 73,612
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,661
+bouton (casque) [état « désactivé »] @ 125,661
+bouton (courbe) « Live : Demi-tempo » @ 87,728
+bouton (courbe) « Live : Hachoir » @ 87,818
+bouton (courbe) « Live : Tout remettre » @ 87,908
+dessin « Ligne du temps : 1 partie, 4 pistes » @ 381,627
+icône (loupe +) @ 534,753
+icône (loupe −) @ 534,825
+icône (flèches vers les coins) [sélectionné] @ 534,897
+bouton (boussole) « Guide  · Pose un rythme 10 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 124 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,44 @@
+Écran 40 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 90  BPM » @ 65,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 236,114
+bouton « ? » @ 571,114
+onglet « Ligne du temps » [désactivé] @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+titre « LE MORCEAU » @ 154,279
+bouton « ? » @ 245,279
+texte « La ligne du temps met tes parties dans l'ordre, chacune avec sa durée en mesures. Ajoute-les dans l'ordre. » @ 308,340
+texte « Ajouter : » @ 83,394
+bouton « + A » @ 96,457
+bouton « + Nouvelle partie (copie de A) » @ 347,457
+bouton « + Nouvelle partie vide » @ 190,538
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 308,622
+titre « RÉGLAGES DU MORCEAU » @ 308,688
+bouton « s'arrêter » [sélectionné] @ 202,754
+bouton « recommencer » @ 374,754
+texte « À la fin : » @ 82,754
+texte « Pendant la lecture : » @ 137,838
+bouton « suivre le morceau » [sélectionné] @ 359,838
+bouton « rester sur ma partie » @ 166,910
+texte « Les écrans montrent la partie qui joue. » @ 216,971
+texte « Temps par mesure : » @ 140,1019
+bouton « ? » @ 260,1018
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 90 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

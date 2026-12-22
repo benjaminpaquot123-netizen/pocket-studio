@@ -1,0 +1,52 @@
+Écran 79 (616x1371)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 96  BPM » @ 65,114
+icône « Intro mes. 1/28 » ▾ @ 205,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 453,114
+bouton « ? » @ 571,114
+onglet « Ligne du temps » @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+bouton « Accords du morceau A · Intro, E · Pré-refrain, F · Fin Si  Si  Si  Si B · Couplet Si  Si  Si  Si  Si  Si  Si  Si C · Refrain Si  Si  Sol♯ m  Mi  Si  Si  Sol♯ m  Mi Touche pour changer les accords de tout le morceau. » [coupé] @ 308,293
+icône ▶ @ 78,425
+texte « A · Intro 4 mes. » @ 206,425
+icône − [désactivé] @ 334,425
+icône + @ 466,425
+icône ⋮ @ 538,425
+texte « × 1 » @ 400,425
+icône ▶ [coupé] @ 78,495
+texte « B · Couplet 8 mes. » [coupé] @ 206,495
+icône − [désactivé, coupé] @ 334,501
+icône + [coupé] @ 466,501
+icône ⋮ [coupé] @ 538,501
+texte « × 1 » [coupé] @ 400,510
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 34 % » ⌄ [état « ouvert »] @ 308,547
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 308,625
+texte « Le kick : son, motif, où il joue » @ 270,670
+texte « Kick sur chaque temps : le socle régulier qui fait danser. » @ 308,733
+texte « → » @ 61,799
+texte « À toi : écoute ce son tout seul, puis décide. » @ 211,814
+bouton ▶ « Écouter seul » @ 464,814
+bouton « Garder ce son » @ 308,901
+texte « Il tient son rôle : on passe au suivant. » @ 215,956
+texte « MONTRER LE BOUTON » @ 152,1000
+texte « ↗ La fiche de la piste « Kick » » [coupé] @ 308,1041
+texte « ↓ La suite » @ 153,1089
+texte « ↓ Les choix » @ 462,1089
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » [désactivé] @ 152,1155
+icône ↷ « Rétablir » @ 246,1155
+bouton ▶ « le morceau » @ 349,1155
+texte « 96 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

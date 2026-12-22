@@ -1,0 +1,37 @@
+Écran 68 (1035x1243)
+texte « Effects · Trance lead » @ 263,60
+texte « Effects in place: 0 of 8 » @ 202,123
+texte « None yet: add an effect, or tap a ready-made vibe. » @ 318,157
+bouton + «   Add an effect » @ 517,213
+bouton « ? » @ 301,285
+texte « Ready-made vibes » @ 184,286
+bouton « For: Lead » [sélectionné] @ 160,355
+bouton ★ « Favourites » @ 331,355
+bouton « Ambience » @ 507,355
+bouton « Colour » @ 652,355
+bouton « Dirt » @ 763,355
+bouton « Motion » @ 875,355
+bouton « Rhythm » [coupé] @ 945,355
+texte « Style: » @ 114,439
+bouton « Acid » @ 198,439
+bouton « Techno » @ 318,439
+bouton « DnB » @ 436,439
+bouton « Dubstep » @ 558,439
+bouton « House » @ 693,439
+bouton « Lo-fi » @ 809,439
+bouton « Screaming lead » @ 192,523
+bouton « Wide and alive » @ 404,523
+bouton « Deep dub » @ 586,523
+bouton « Dream » @ 727,523
+bouton « Distortion » @ 869,523
+bouton « Distant » @ 149,595
+bouton « No effect » [sélectionné] @ 291,595
+texte « The sound as it is: no more effects, macros at rest. » @ 517,670
+texte « Keep your finger on a vibe to hear it; let go and your sound comes back. » @ 415,722
+bouton « ? » @ 285,769
+texte « XY pad, up-down: » @ 171,769
+bouton « Space » [sélectionné] @ 144,839
+bouton « Dirt » @ 253,839
+bouton « Motion » @ 365,839
+texte « ↑ Distant » @ 517,899
+texte « Close » @ 898,1171

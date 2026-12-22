@@ -1,0 +1,35 @@
+Écran 46 (588x1278)
+texte « Effekte · Audio 1 » @ 189,60
+texte « Aktive Effekte: 2 von 8 » @ 165,123
+bouton « 1. Parametrischer EQ » @ 294,180
+icône ⏻ @ 285,252
+icône ⌃ [désactivé] @ 357,252
+icône ⌄ @ 429,252
+icône ✕ @ 501,252
+bouton « 2. Kompressor » @ 294,330
+icône ⏻ @ 285,402
+icône ⌃ @ 357,402
+icône ⌄ [désactivé] @ 429,402
+icône ✕ @ 501,402
+bouton + «   Effekt hinzufügen » @ 294,480
+texte « Fertige Vibes » @ 119,553
+bouton « ? » @ 208,552
+bouton « Für: Audio » [sélectionné] @ 128,622
+bouton ★ « Favoriten » @ 299,622
+bouton « Atmosphäre » [coupé] @ 464,622
+bouton « Acid » @ 143,706
+bouton « Techno » @ 263,706
+bouton « DnB » @ 381,706
+bouton « Dubstep » [coupé] @ 486,706
+texte « Stil: » @ 68,706
+bouton « Rap-Vocals » @ 135,790
+bouton « Klare Stimme » [sélectionné] @ 321,790
+bouton « Kleiner Raum » @ 144,862
+bouton « Deep Dub » @ 320,862
+bouton « Altes Radio » @ 134,934
+bouton « Telefon » @ 289,934
+bouton « Große Kathedrale » @ 165,1006
+bouton « Ohne Effekt » @ 373,1006
+texte « Low Cut bei 120 Hz und ein sanfter Kompressor: Die Stimme bleibt klar und geht nicht unter. » @ 258,1094
+icône ☆ @ 501,1095
+texte « Schließen » @ 466,1206

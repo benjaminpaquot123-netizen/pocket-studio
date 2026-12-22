@@ -1,0 +1,35 @@
+Écran 10 (588x1278)
+texte « Effets · Pad Live » @ 188,60
+texte « Effets en place : 1 sur 8 » @ 169,123
+bouton « 1. Égaliseur » @ 294,180
+icône ⏻ @ 285,252
+icône ⌃ [désactivé] @ 357,252
+icône ⌄ [désactivé] @ 429,252
+icône ✕ @ 501,252
+bouton + «   Ajouter un effet » @ 294,330
+texte « « Grande cathédrale » règle aussi : » @ 229,396
+texte « Mouvement » @ 266,429
+texte « 15 % » @ 509,429
+curseur [état « 15 % », à 15 %, poignée @ 138,483] @ 294,483
+texte « Espace » @ 266,537
+texte « 95 % » @ 509,537
+curseur [état « 95 % », à 95 %, poignée @ 493,591] @ 294,591
+bouton « ? » @ 328,663
+texte « Ambiances toutes prêtes » @ 179,664
+bouton « Pour : Audio » [sélectionné] @ 139,733
+bouton ★ « Favoris » @ 310,733
+bouton « Ambiance » @ 465,733
+texte « Style : » @ 80,817
+bouton « Acide » @ 172,817
+bouton « Techno » @ 298,817
+bouton « DnB » @ 416,817
+bouton « Dubstep » [coupé] @ 504,817
+bouton « Voix rap » @ 117,901
+bouton « Voix claire » @ 271,901
+bouton « Petite pièce » @ 442,901
+bouton « Dub profond » @ 139,973
+bouton « Vieille radio » @ 322,973
+bouton « Téléphone » @ 129,1045
+bouton « Grande cathédrale » [sélectionné] @ 336,1045
+bouton « Sans effet » [coupé] @ 127,1113
+texte « Fermer » @ 482,1206

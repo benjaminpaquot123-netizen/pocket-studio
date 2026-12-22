@@ -1,0 +1,11 @@
+Écran 84 (616x1371)
+texte « أتعلّم » @ 470,58
+icône ← @ 556,58
+texte « تصنع المقطوعة كلها بنفسك، خطوة بخطوة: أنا أشرح وأتحقق. » @ 308,187
+texte « اختر أسلوبك » @ 494,306
+bouton « Techno 132 BPM » → @ 308,436
+bouton « Detroit techno 126 BPM » → @ 308,602
+bouton « Acid techno 138 BPM » → @ 308,768
+bouton « Hard techno 150 BPM » → @ 308,934
+bouton « Techno صناعي 136 BPM » → @ 308,1105
+bouton « Techno ريترو 128 BPM » → @ 308,1278

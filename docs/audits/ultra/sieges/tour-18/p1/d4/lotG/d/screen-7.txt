@@ -1,0 +1,17 @@
+Écran 7 (540x1170)
+texte « Mach mir einen Track » @ 215,36
+icône ✕ @ 498,54
+texte « Schritt 1: Wähl einen Stil » @ 168,78
+texte « Dieser Song wird im Modus Einfach sein. » @ 180,132
+bouton « Ändern » @ 429,132
+bouton « Acid Techno Techno · 138 BPM Acid Techno: eine quietschende, sich windende Linie (die berühmte TB-303 von Roland) läuft im Loop über einer hämmernden 909-Kick. Zur Orientierung: Josh Wink – Higher State of Consciousness (1995) » [coupé] @ 270,194
+bouton « Hard Techno Techno · 150 BPM Der Party-Techno von heute, schneller und härter: eine verzerrte Kick mit Rumble danach und Rave-Sirenen. Zur Orientierung: Sara Landry & Alt8 – Heaven (2024) » @ 270,325
+icône ▶ @ 57,277
+bouton « Industrial Techno Techno · 136 BPM Der finsterste Techno: Metall- und Maschinengeräusche wie in einer Fabrik, über einer grollenden verzerrten Kick. Zur Orientierung: I Hate Models – Daydream (2016) » @ 270,523
+icône ▶ @ 57,475
+bouton « Retro-Techno Techno · 128 BPM Die belgischen und holländischen Raves von 1991: ein riesiger, heulender Synth (der „Hoover“) loopt über einer trockenen 909. Zur Orientierung: T99 – Anasthasia (1991) » @ 270,721
+icône ▶ @ 57,673
+bouton « Acidcore Techno · 185 BPM Acid Hardcore: Die 303 tobt über einer verzerrten Gabber-Kick mit 185 BPM. Sie spielt fast jeden Step, springt Oktaven, und ihr Filter öffnet und schließt sich den ganzen Track über. Zur Orientierung: Confusion A – Out of World (1997) » @ 270,919
+icône ▶ @ 57,871
+bouton « Trance Techno · 138 BPM Euphorische elektronische Musik: strahlende Akkorde in schnellen kleinen Schlägen und eine Melodie, die Gänsehaut macht. Zur Orientierung: Tiësto – Adagio for Strings (2005) » [coupé] @ 270,1097
+icône ▶ @ 57,1069

@@ -1,0 +1,9 @@
+{
+  "fichiers_hors_lot": [],
+  "commandes_hors_human_act": [
+    "lotG/a : 2 gestes en un seul appel : cmd-13.txt, cmd-14.txt",
+    "lotG/f : 2 gestes en un seul appel : cmd-12.txt, cmd-13.txt",
+    "lotG/f : 2 gestes en un seul appel : cmd-49.txt, cmd-50.txt"
+  ],
+  "rapports_refuses": []
+}

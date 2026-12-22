@@ -1,0 +1,19 @@
+Écran 31 (616x1371)
+dessin @ 308,36
+texte « باد 1 · طبل كبير 2 (pad 1) » @ 394,150
+bouton « إغلاق » @ 101,150
+bouton ■ « إيقاف » [sélectionné] @ 505,279
+texte « يُشغَّل في حلقة، منفردًا: غيّر الصوت للمقارنة. » @ 308,388
+texte « الصوت » @ 541,495
+bouton « الصوت الأصلي » @ 453,618
+bouton « طبل كبير » @ 163,590
+bouton « طبل كبير 2 » @ 453,750
+bouton « Kick 1 · Acid techno » @ 163,772
+bouton « Kick 2 · Afro house » @ 453,920
+bouton « Kick 2 · Afrobeats » @ 163,920
+bouton « Kick 3 · Amapiano » @ 453,1068
+bouton « Kick 2 · Disco / funk » @ 163,1068
+bouton « Kick 2 · Drill » @ 453,1216
+bouton « Kick 2 · Drum & bass » @ 163,1216
+bouton « Kick 2 · Gabber » [coupé] @ 453,1333
+bouton « Kick 4 · Grime » [coupé] @ 163,1333

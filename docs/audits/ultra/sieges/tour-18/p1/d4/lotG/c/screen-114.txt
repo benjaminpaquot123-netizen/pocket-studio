@@ -1,0 +1,12 @@
+Écran 114 (616x1371)
+dessin @ 308,554
+texte « ستابات » @ 367,636
+texte « إغلاق » @ 83,636
+texte « المستوى » @ 344,733
+texte « عادي » @ 60,733
+curseur [état « عادي », à 80 %, poignée @ 141,821] @ 308,821
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 272,928
+bouton ▶ « اسمعه وحده » @ 458,929
+icône (barres de son) «   تغيير الصوت » @ 308,1046
+icône (crayon) «   إعادة تسمية » @ 308,1153
+icône (poubelle) «   حذف المسار (يمكن التراجع) » @ 308,1289

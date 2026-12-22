@@ -1,0 +1,35 @@
+Écran 76 (588x1278)
+texte « Effets · Remix » @ 169,60
+curseur [coupé, état « Brillant 44 % », à 71 %, poignée @ 390,119] @ 294,119
+texte « Mouvement » @ 266,164
+texte « 15 % » @ 509,164
+curseur [état « 15 % », à 15 %, poignée @ 138,218] @ 294,218
+texte « Espace » @ 266,272
+texte « 42 % » @ 509,272
+curseur [état « 42 % », à 42 %, poignée @ 259,326] @ 294,326
+bouton « ? » @ 328,398
+texte « Ambiances toutes prêtes » @ 179,399
+bouton « Pour : Audio » [sélectionné] @ 139,468
+bouton ★ « Favoris » @ 310,468
+bouton « Ambiance » @ 465,468
+texte « Style : » @ 80,552
+bouton « Acide » @ 172,552
+bouton « Techno » @ 298,552
+bouton « DnB » @ 416,552
+bouton « Dubstep » [coupé] @ 504,552
+bouton « Voix rap » @ 117,636
+bouton « Voix claire » @ 271,636
+bouton « Petite pièce » @ 442,636
+bouton « Dub profond » @ 139,708
+bouton « Vieille radio » @ 322,708
+bouton « Téléphone » @ 129,780
+bouton « Grande cathédrale » @ 336,780
+bouton « Sans effet » @ 127,852
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 294,927
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,993
+texte « Pad XY, haut-bas : » @ 136,1053
+bouton « ? » @ 251,1053
+bouton « Espace » [coupé, sélectionné] @ 113,1116
+bouton « Saleté » [coupé] @ 240,1116
+bouton « Mouvement » [coupé] @ 391,1116
+texte « Fermer » @ 482,1206

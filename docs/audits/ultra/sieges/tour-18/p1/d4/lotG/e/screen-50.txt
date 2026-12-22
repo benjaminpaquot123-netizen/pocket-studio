@@ -1,0 +1,65 @@
+Écran 50 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 220,42
+texte « Pro » @ 468,42
+bouton « A » ▾ @ 543,42
+icône ↶ @ 618,42
+icône ↷ [désactivé] @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » @ 545,186
+bouton « Trance lead » ⋮ @ 714,186
+icône ♪ « Sound » @ 890,186
+bouton « Effects » [coupé] @ 988,186
+image → @ 1024,187
+texte « Part: A » @ 55,249
+texte « Sing, whistle or play a melody (or pick a recording, or a MIDI file): its notes replace the piano roll's. Undo brings them back. » [coupé] @ 517,279
+bouton (micro) «   Mic » @ 276,337
+bouton (feuille et flèche) «   A sound » @ 758,337
+bouton (feuille et flèche) «   A MIDI file (.mid) » @ 517,421
+titre « SCALE AND CHORDS » @ 193,541
+bouton « ? » @ 322,541
+bouton « Song chords (every part) » @ 517,611
+texte « C♯ minor » @ 233,695
+texte « G minor » @ 366,695
+texte « D major » @ 492,695
+texte « Guess » @ 71,695
+bouton « Free » @ 214,779
+bouton « Major » @ 324,779
+bouton « Minor » [sélectionné] @ 441,779
+bouton « Dorian » @ 563,779
+bouton « Minor penta » @ 717,779
+bouton « Major penta » @ 897,779
+texte « Scale » @ 68,816
+bouton « Blues » @ 221,854
+bouton « Phrygian » @ 354,854
+bouton « Harmonic minor » @ 541,854
+bouton « C » @ 204,938
+bouton « C♯ » @ 287,938
+bouton « D » @ 371,938
+bouton « E♭ » @ 452,938
+bouton « E » @ 533,938
+bouton « F » @ 614,938
+bouton « F♯ » @ 696,938
+bouton « G » @ 778,938
+bouton « A♭ » @ 859,938
+bouton « A » [sélectionné] @ 940,938
+texte « Key » @ 60,975
+bouton « B♭ » [coupé] @ 204,990
+bouton « B » [coupé] @ 285,990
+bouton (boussole) « Guide  · Make a second part 30 % » ⌃ [état « folded »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

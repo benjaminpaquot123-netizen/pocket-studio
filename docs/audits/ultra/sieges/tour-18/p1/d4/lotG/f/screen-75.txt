@@ -1,0 +1,37 @@
+Écran 75 (588x1278)
+texte « Effets · Remix » @ 169,60
+texte « Effets en place : 1 sur 8 » @ 169,123
+bouton « 1. Égaliseur » @ 294,180
+icône ⏻ @ 285,252
+icône ⌃ [désactivé] @ 357,252
+icône ⌄ [désactivé] @ 429,252
+icône ✕ @ 501,252
+bouton + «   Ajouter un effet » @ 294,330
+texte « Réglé aussi sur ce son : » @ 173,396
+texte « Couleur » @ 227,429
+texte « Brillant 44 % » @ 470,429
+curseur [état « Brillant 44 % », à 71 %, poignée @ 390,483] @ 294,483
+texte « Mouvement » @ 266,537
+texte « 15 % » @ 509,537
+curseur [état « 15 % », à 15 %, poignée @ 138,591] @ 294,591
+texte « Espace » @ 266,645
+texte « 42 % » @ 509,645
+curseur [état « 42 % », à 42 %, poignée @ 259,699] @ 294,699
+bouton « ? » @ 328,771
+texte « Ambiances toutes prêtes » @ 179,772
+bouton « Pour : Audio » [sélectionné] @ 139,841
+bouton ★ « Favoris » @ 310,841
+bouton « Ambiance » @ 465,841
+texte « Style : » @ 80,925
+bouton « Acide » @ 172,925
+bouton « Techno » @ 298,925
+bouton « DnB » @ 416,925
+bouton « Dubstep » [coupé] @ 504,925
+bouton « Voix rap » @ 117,1009
+bouton « Voix claire » @ 271,1009
+bouton « Petite pièce » @ 442,1009
+bouton « Dub profond » @ 139,1081
+bouton « Vieille radio » @ 322,1081
+bouton « Téléphone » [coupé] @ 129,1131
+bouton « Grande cathédrale » [coupé] @ 336,1131
+texte « Fermer » @ 482,1206

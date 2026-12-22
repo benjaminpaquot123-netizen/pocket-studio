@@ -1,0 +1,17 @@
+Écran 68 (616x1371)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 344,48
+image ♪ @ 0,0
+bouton (crayon) → « Je pars de zéro Aucune note : une batterie et un synthé attendent les tiennes. » [coupé] @ 308,120
+texte « Style du morceau vide : Sans style ▾ » @ 231,195
+bouton « Autres façons de commencer Tous les styles · Rythme de départ · Démos · Remix · Importer un morceau » ⌃ @ 308,297
+titre « PARTIR D'UN STYLE » @ 138,381
+texte « Une touche, un morceau complet de 2 à 6 minutes selon le style, prêt à écouter. » @ 308,438
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 308,525
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 308,621
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 308,717
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 308,813
+bouton ♪ « Autres 4 styles » ⌃ [état « ouvert »] @ 308,909
+bouton (étincelles) « Reggaeton 96 BPM · 3 min 30 Le rythme latino qui fait danser partout : le « boum-tchi-boum-tchi » du dembow, une basse ronde et des accords qui chaloupent.  Créer le morceau » @ 308,1084
+icône (curseurs) « Régler avant de créer » @ 185,1167
+bouton (étincelles) « Afrobeats 105 BPM · 3 min 10 La pop venue du Nigeria et du Ghana : un groove souple et dansant, des percussions qui se répondent et des mélodies ensoleillées.  Créer le morceau » [coupé] @ 308,1288

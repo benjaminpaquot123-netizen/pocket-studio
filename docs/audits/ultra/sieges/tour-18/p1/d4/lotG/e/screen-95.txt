@@ -1,0 +1,92 @@
+Écran 95 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Acid 303 Acid loop » @ 223,183
+onglet « Vocals Microphone » @ 392,183
+onglet « Remix Split » @ 545,183
+bouton « Trance lead » @ 694,183
+bouton + «  Track » @ 867,183
+texte « Part: A » @ 55,243
+bouton « Kick » @ 75,330
+bouton « Kick 2 » @ 200,330
+bouton « Snare » @ 325,330
+bouton « Snare 2 » @ 450,330
+bouton « Clap » @ 75,436
+bouton « Hi-hat » @ 200,436
+bouton « Open hi-hat » @ 325,436
+bouton « Low tom » @ 450,436
+bouton « Mid tom » @ 75,542
+bouton « High tom » @ 200,542
+bouton « Rim » @ 325,542
+bouton « Cowbell » @ 450,542
+bouton « Cymbal » @ 75,648
+bouton « Shaker » @ 200,648
+bouton « Conga » @ 325,648
+bouton « Zap » @ 450,648
+bouton « Kit: Classic » ▾ @ 114,747
+texte « Tap a pad to hear it; its cells hold the hits. Long press: change the sound. » @ 365,746
+bouton ● «  Record my pads » @ 112,841
+icône (chronomètre) «  1 » @ 262,841
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 413,841
+titre « STEPS: KICK » @ 661,341
+bouton « ? » @ 750,341
+bouton « All pads » @ 926,342
+bouton « 1 » [état « hit, strength 100 % »] @ 575,422
+bouton [état « empty »] @ 632,421
+bouton [état « empty »] @ 688,421
+bouton [état « empty »] @ 744,421
+bouton « 2 » [état « hit, strength 20 % »] @ 800,421
+bouton [état « empty »] @ 856,421
+bouton [état « empty »] @ 912,421
+bouton [état « empty »] @ 968,421
+bouton « 3 » [état « hit, strength 100 % »] @ 575,492
+bouton [état « empty »] @ 632,491
+bouton [état « empty »] @ 688,491
+bouton [état « empty »] @ 744,491
+bouton « 4 » [état « hit, strength 100 % »] @ 800,491
+bouton [état « empty »] @ 856,491
+bouton [état « empty »] @ 912,491
+bouton [état « empty »] @ 968,491
+bouton « Hits » [sélectionné] @ 595,572
+bouton « Rolls » @ 697,572
+bouton « Pan » @ 798,572
+bouton « Pitch » @ 900,572
+bouton « Velocity » [coupé] @ 975,572
+texte « all » @ 617,656
+texte « 1/2 » @ 692,656
+texte « 1/4 » @ 767,656
+texte « Fill » @ 564,656
+texte « ⇠ » @ 640,728
+texte « ⇢ » @ 715,728
+texte « Clear » @ 793,728
+texte « Shift » @ 580,728
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 771,816
+bouton « 1 bar » [coupé, sélectionné] @ 675,900
+bouton « 2 » [coupé] @ 769,900
+bouton « 3 » [coupé] @ 850,900
+bouton « 4 » [coupé] @ 931,900
+texte « Length » @ 584,904
+bouton (boussole) « Guide  · Make a second part 28 % » ⌃ [état « folded »] @ 517,955
+icône (dossier ouvert) « Songs » @ 48,1027
+icône ↶ « Undo » @ 222,1027
+icône ↷ « Redo » [désactivé] @ 389,1027
+bouton ▶ « the song » @ 557,1027
+texte « 120 Tempo » @ 730,1027
+icône (trois points reliés) « Share » @ 904,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

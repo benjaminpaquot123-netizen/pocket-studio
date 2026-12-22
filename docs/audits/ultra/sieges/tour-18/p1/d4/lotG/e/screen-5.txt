@@ -1,0 +1,25 @@
+Écran 5 (1035x1243)
+dessin @ 518,36
+texte « Sound of: Synth » @ 191,108
+texte « Close » @ 926,108
+texte « Tap a sound: it replaces this track's sound in the whole song. » @ 339,172
+champ (loupe) « Search a sound (snare, conga, siren…) » contenu «  » @ 518,243
+bouton (vagues) « Basses 16 sounds » › @ 518,340
+bouton (éclair) « Leads 6 sounds » › @ 518,439
+bouton (nuage) « Pads 4 sounds » › @ 518,538
+bouton (points épars) « Pluck 4 sounds » › @ 518,637
+bouton (touches de piano) « Keys 2 sounds » › @ 518,736
+bouton (étincelles) « Effects 2 sounds » › @ 518,835
+bouton (dé) « Random » @ 287,927
+bouton ★ « Keep this sound » @ 749,927
+texte « “Keep this sound” saves it to your favourites, for all your projects. » @ 358,988
+titre « REAL INSTRUMENTS » @ 184,1029
+texte « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » @ 503,1066
+bouton (touches de piano) « Grand piano To download: 11 MB » @ 287,1140
+icône ▶ @ 464,1140
+bouton (touches de piano) « Concert piano To download: 16 MB » @ 749,1140
+icône ▶ @ 926,1140
+bouton (vagues) « Strings To download: 9 MB » [coupé] @ 287,1221
+icône ▶ [coupé] @ 464,1230
+bouton (vagues) « Pizzicato strings To download: 2 MB » [coupé] @ 749,1221
+icône ▶ [coupé] @ 926,1230

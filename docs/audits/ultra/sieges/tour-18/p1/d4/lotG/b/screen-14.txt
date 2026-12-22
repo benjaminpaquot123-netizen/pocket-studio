@@ -1,0 +1,4 @@
+Écran 14 (588x1278)
+texte « Stimmgerät » @ 137,543
+texte « Zeigt die Note, die du singst oder spielst, und wie weit sie zu hoch oder zu tief ist. » @ 294,621
+texte « Verstanden » @ 474,723

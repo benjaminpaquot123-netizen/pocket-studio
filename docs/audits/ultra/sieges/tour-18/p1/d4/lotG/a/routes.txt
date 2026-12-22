@@ -1,0 +1,17 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+rhythm/tab_Sons
+dialogue:tempo_sheet
+acid/tab_Sons
+session/tab_Structure
+live_grid/tab_Live
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Mon-mor »
+dialogue:share_bilan
+dialogue:projects
+dialogue:wizard
+dialogue:part_sheet
+tab_Structure
+help_labels

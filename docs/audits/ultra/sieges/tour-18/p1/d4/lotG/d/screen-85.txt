@@ -1,0 +1,37 @@
+Écran 85 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Einfach » @ 319,42
+icône ● @ 409,42
+bouton ▶ « dieser Teil » @ 488,42
+bouton « 128 Tempo » @ 60,123
+icône (flèches en boucle) « Drop 4 im Loop Takt 1/8 » @ 239,123
+bouton « ? » @ 495,123
+titre « MEINE SPUREN » @ 163,222
+texte « Tippe auf den Namen einer Spur, um ihren Klang zu ändern; ▶, um sie allein zu hören. » @ 270,306
+bouton « Drums Sound ändern » › @ 195,419
+bouton ▶ @ 387,420
+icône (curseurs) @ 462,420
+bouton « Bass Sound ändern » › @ 195,540
+bouton ▶ @ 387,541
+icône (curseurs) @ 462,541
+bouton « Kurze Schläge Sound ändern » › @ 195,661
+bouton ▶ @ 387,662
+icône (curseurs) @ 462,662
+bouton « Kleine Perlen stumm » › @ 195,782
+bouton ▶ @ 387,783
+icône (curseurs) @ 462,783
+bouton (boussole) « Guide  · Nimm eine Melodie auf 31 % » ⌃ [état « eingeklappt »] @ 270,880
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » @ 176,953
+bouton ■ « der Song » @ 287,953
+texte « 128 Tempo » @ 392,953
+icône ⋮ « Mehr » @ 487,953
+onglet (lignes et note) « Mein Song » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rhythmus » @ 160,1050
+onglet (touches de piano) « Tastatur » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Teilen » @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

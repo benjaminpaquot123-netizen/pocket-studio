@@ -1,0 +1,73 @@
+Écran 33 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 220,42
+texte « Pro » @ 468,42
+bouton « A » ▾ @ 543,42
+icône ↶ @ 618,42
+icône ↷ [désactivé] @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône (trois points reliés) @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » @ 545,186
+bouton « Trance lead » ⋮ @ 714,186
+icône ♪ « Sound » @ 890,186
+bouton « Effects » [coupé] @ 988,186
+image → @ 1024,187
+texte « Part: A » @ 55,249
+texte « Set the track's sound ↓ » @ 157,301
+bouton ● «  Record my melody » @ 226,394
+icône (chronomètre) «  1 » @ 489,394
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 753,394
+bouton « ? » @ 995,394
+texte « − » @ 557,511
+texte « + » @ 703,511
+bouton « ✏ Draw » @ 107,511
+bouton « ⬚ Select » [sélectionné] @ 248,511
+bouton « See all » @ 383,511
+texte «   Zoom » @ 482,511
+texte « 120% » @ 630,511
+texte « − » [désactivé] @ 141,592
+texte « + » @ 277,592
+bouton « 1/16 » @ 437,592
+bouton « 1/8 » [sélectionné] @ 531,592
+bouton « 1/4 » @ 620,592
+bouton « 1/2 » @ 710,592
+texte « Loop » @ 65,592
+texte « 1 bar » @ 209,592
+texte «   Note » @ 357,592
+bouton « 1/8 » @ 141,667
+bouton « 1/16 » [sélectionné] @ 234,667
+bouton « 1/16 t » @ 338,667
+bouton « 1/32 » @ 444,667
+texte «   Grid » @ 67,667
+texte « All » @ 244,748
+texte « None » [désactivé] @ 337,748
+texte « ▲ ½ step » [désactivé] @ 452,748
+texte « ▼ ½ step » [désactivé] @ 587,748
+texte « ▲ octave » [désactivé] @ 722,748
+texte « ▼ octave » [désactivé] @ 858,748
+texte « Nothing selected » @ 120,748
+texte « ◀ » [désactivé] @ 85,823
+texte « ▶ » [désactivé] @ 175,823
+texte « Duplicate » [désactivé] @ 109,898
+texte « Copy » [désactivé] @ 225,898
+texte « Paste bar 1 » [désactivé] @ 348,898
+texte « Put in time » [désactivé] @ 498,898
+texte « Legato (join notes) » [désactivé] @ 689,898
+texte « Humanize (loosen timing) » [désactivé, coupé] @ 193,967
+texte « Delete » [désactivé, coupé] @ 399,967
+bouton (boussole) « Guide  · Make a second part 30 % » ⌃ [état « folded »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

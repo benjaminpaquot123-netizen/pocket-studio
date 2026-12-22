@@ -1,0 +1,71 @@
+Écran 22 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 90  BPM » @ 65,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 236,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton « Kick » @ 87,324
+bouton « Kick 2 » @ 235,324
+bouton « Caisse » @ 382,324
+bouton « Caisse 2 » @ 529,324
+bouton « Clap » @ 87,414
+bouton « Charley » @ 235,414
+bouton « Charley ouvert » @ 382,414
+bouton « Tom grave » @ 529,414
+bouton « Tom médium » @ 87,504
+bouton « Tom aigu » @ 235,504
+bouton « Rim » @ 382,504
+bouton « Cowbell » @ 529,504
+bouton « Cymbale » @ 87,594
+bouton « Shaker » @ 235,594
+bouton « Conga » @ 382,594
+bouton « Zap » @ 529,594
+bouton « Kit : Classique » ▾ @ 130,683
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 426,682
+bouton ● «  Enregistrer mes pads » @ 135,777
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » @ 480,777
+icône (chronomètre) «  1 » @ 307,777
+titre « PAS : COWBELL » @ 167,890
+bouton « ? » @ 270,890
+bouton « Tous les pads » @ 478,891
+bouton « 1 » [état « vide »] @ 73,978
+bouton [état « vide »] @ 141,978
+bouton [état « vide »] @ 208,977
+bouton [état « vide »] @ 275,977
+bouton « 2 » [état « vide »] @ 342,977
+bouton [état « vide »] @ 409,977
+bouton [état « vide »] @ 476,977
+bouton [état « vide »] @ 543,977
+bouton « 3 » [coupé, état « vide »] @ 73,1035
+bouton [coupé, état « vide »] @ 141,1035
+bouton [coupé, état « vide »] @ 208,1035
+bouton [coupé, état « vide »] @ 275,1035
+bouton « 4 » [coupé, état « vide »] @ 342,1035
+bouton [coupé, état « vide »] @ 409,1035
+bouton [coupé, état « vide »] @ 476,1035
+bouton [coupé, état « vide »] @ 543,1035
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 90 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

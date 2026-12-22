@@ -1,0 +1,68 @@
+Écran 37 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Acid 303 Acid loop » @ 223,186
+onglet « Vocals Microphone » @ 392,186
+onglet « Remix Split » @ 545,186
+bouton « Trance lead » ⋮ @ 714,186
+icône ♪ « Sound » @ 890,186
+bouton « Effects » [coupé] @ 988,186
+image → @ 1024,187
+texte « Part: A » @ 55,249
+bouton « 2 octaves » @ 116,304
+bouton « 1 octave » @ 265,304
+bouton « Scale » [sélectionné] @ 393,304
+texte « Key » @ 60,365
+bouton « C » @ 78,427
+bouton « C♯ » @ 161,427
+bouton « D » @ 245,427
+bouton « E♭ » @ 326,427
+bouton « E » @ 407,427
+bouton « F » @ 488,427
+bouton « F♯ » @ 570,427
+bouton « G » @ 652,427
+bouton « A♭ » @ 733,427
+bouton « A » @ 814,427
+bouton « B♭ » @ 895,427
+bouton « B » @ 78,508
+texte « Scale » @ 68,569
+bouton « Major » @ 96,631
+bouton « Minor » @ 213,631
+bouton « Dorian » @ 335,631
+bouton « Minor penta » @ 489,631
+bouton « Major penta » @ 669,631
+bouton « Blues » @ 817,631
+bouton « Phrygian » @ 112,712
+bouton « Harmonic minor » @ 299,712
+bouton « C 1 » [coupé] @ 98,839
+bouton « D 2 » [coupé] @ 217,839
+bouton « E 3 » [coupé] @ 336,839
+bouton « F 4 » [coupé] @ 456,839
+bouton « G 5 » [coupé] @ 576,839
+bouton « A 6 » [coupé] @ 696,839
+bouton « B 7 » [coupé] @ 816,839
+bouton « C 8 » [coupé] @ 936,839
+bouton (boussole) « Guide  · Make a second part 30 % » ⌃ [état « folded »] @ 517,955
+icône (dossier ouvert) « Songs » @ 48,1027
+icône ↶ « Undo » @ 222,1027
+icône ↷ « Redo » [désactivé] @ 389,1027
+bouton ▶ « the song » @ 557,1027
+texte « 120 Tempo » @ 730,1027
+icône (trois points reliés) « Share » @ 904,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

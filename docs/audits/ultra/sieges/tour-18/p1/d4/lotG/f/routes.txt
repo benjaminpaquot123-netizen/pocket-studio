@@ -1,0 +1,11 @@
+launch
+padlive
+dialogue:effects_box_3
+dialogue:« Jouer les effets live »
+dialogue:padlive_take_sheet
+live_screen/tab_Live
+dialogue:live_leave_dialog
+timeline_screen/tab_Structure
+live_grid/tab_Live
+live_pads_full
+dialogue:fx_overwrite

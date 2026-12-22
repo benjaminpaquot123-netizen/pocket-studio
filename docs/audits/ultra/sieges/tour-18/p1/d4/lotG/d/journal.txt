@@ -1,0 +1,633 @@
+#0 SIEGE lang=de device=phone360 font=130 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=right amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=286.4 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE c8237be54a | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 542
+#1 DOIGT welcome_guided « Mach mir einen Track »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 87904ec28d | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 688
+#2 DOIGT mode_card_simple « Einfach »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2561c07404 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 735
+#3 DOIGT wizard_family_Techno « Techno »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 92b2d6e0dc | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Der Techno der Berliner Clubs: eine schwere Kick auf jedem Schlag, ein Bass, der zwischen den Schlägen rollt, hypnotische Loops. » ellipsized (« … »)
+#4 LAYOUT CUT « Zur Orientierung: Amelie Lens – Hypnotized (2019) » ellipsized (« … »)
+#4 LAYOUT CUT « Detroit Techno » ellipsized (« … »)
+#4 LAYOUT CUT « Der allererste Techno, geboren in Detroit: melancholische, funky Streicher über einer rollenden Drum-Machine. » ellipsized (« … »)
+#4 LAYOUT CUT « Zur Orientierung: Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#4 > glisse 270 1050 270 350
+#4 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=4 target="rien (texte « Wähl einen Stil: Ich baue die Drums und »)" found=non covered_by=- bounds=- why=hors-de-portee at=270,350 more="main d'une main, la droite, écran 540x1170"
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE e68cf790d4 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 350 1050 350 550
+#5 DOIGT wizard_style_detroit « Detroit Techno »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 20b810fe14 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « Acid Techno: eine quietschende, sich windende Linie (die berühmte TB-303 von Roland) läuft im Loop über einer hämmernden 909-Kick. » ellipsized (« … »)
+#6 LAYOUT CUT « Zur Orientierung: Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#6 LAYOUT CUT « Hard Techno » ellipsized (« … »)
+#6 LAYOUT CUT « Der Party-Techno von heute, schneller und härter: eine verzerrte Kick mit Rumble danach und Rave-Sirenen. » ellipsized (« … »)
+#6 LAYOUT CUT « Zur Orientierung: Sara Landry & Alt8 – Heaven (2024) » ellipsized (« … »)
+#6 LAYOUT CUT « Industrial Techno » ellipsized (« … »)
+#6 LAYOUT CUT « Der finsterste Techno: Metall- und Maschinengeräusche wie in einer Fabrik, über einer grollenden verzerrten Kick. » ellipsized (« … »)
+#6 LAYOUT CUT « Zur Orientierung: I Hate Models – Daydream (2016) » ellipsized (« … »)
+#6 > glisse 350 1050 350 450
+#6 DOIGT wizard_style_industrial_techno « Industrial Techno »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE 95a179d5f0 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « Retro-Techno » ellipsized (« … »)
+#7 LAYOUT CUT « Die belgischen und holländischen Raves von 1991: ein riesiger, heulender Synth (der „Hoover“) loopt über einer trockenen 909. » ellipsized (« … »)
+#7 LAYOUT CUT « Zur Orientierung: T99 – Anasthasia (1991) » ellipsized (« … »)
+#7 LAYOUT CUT « Acid Hardcore: Die 303 tobt über einer verzerrten Gabber-Kick mit 185 BPM. Sie spielt fast jeden Step, springt Oktaven, und ihr Filter öffnet und schließt sich den ganzen Track über. » ellipsized (« … »)
+#7 LAYOUT CUT « Zur Orientierung: Confusion A – Out of World (1997) » ellipsized (« … »)
+#7 LAYOUT CUT « Euphorische elektronische Musik: strahlende Akkorde in schnellen kleinen Schlägen und eine Melodie, die Gänsehaut macht. » ellipsized (« … »)
+#7 LAYOUT CUT « Zur Orientierung: Tiësto – Adagio for Strings (2005) » ellipsized (« … »)
+#7 > glisse 350 1050 350 450
+#7 DOIGT wizard_style_trance « Trance »
+#8 ROUTE dialogue:wizard | MODE simple | EMPREINTE c6dc0de5ff | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « Feiner, hypnotischer Techno: präzise kleine Klicks, ein dezenter Bass und Loops, die sich in kleinen Schritten ändern. » ellipsized (« … »)
+#8 LAYOUT CUT « Zur Orientierung: Ricardo Villalobos – Fizheuer Zieheuer (2006) » ellipsized (« … »)
+#8 LAYOUT CUT « Hardcore aus Rotterdam, der schnellste von allen: eine extrem verzerrte Kick, die auch den Bass spielt, und schrille Sirenen. » ellipsized (« … »)
+#8 LAYOUT CUT « Zur Orientierung: Rotterdam Termination Source – Poing (1992) » ellipsized (« … »)
+#8 > touche 270 727
+#8 DOIGT wizard_style_minimal « Minimal »
+#9 ROUTE dialogue:wizard | MODE simple | EMPREINTE a65b1c76f2 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 298 910
+#9 DOIGT wizard_style_play_minimal «  Erstellen und anhören »
+#10 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8bb86e5ed4 | project=p-e1c3b686 no tuto
+#10 SON Son : le morceau joue (partie « G »).
+#10 > touche 387 541
+#10 DOIGT simple_alone_inst:0 « „Bass“ allein anhören, in Schleife »
+#11 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3a8af6d8b5 | project=p-e1c3b686 no tuto
+#11 SON Son : la musique du projet joue en boucle.
+#11 > touche 270 501
+#11 DOIGT guide_bar « Guide »
+#12 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 06ae966625 | project=p-e1c3b686 no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 LAYOUT CUT «  · Ändere einen Sound » ellipsized (« … »)
+#12 > touche 387 662
+#12 DOIGT simple_alone_inst:1 « „Stabs“ allein anhören, in Schleife »
+#13 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE abb65207f5 | project=p-e1c3b686 no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 > touche 387 783
+#13 DOIGT simple_alone_inst:2 « „Gegenstimme“ allein anhören, in Schleif »
+#14 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE a2bc1ffeb7 | project=p-e1c3b686 no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 > glisse 300 800 300 420
+#14 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=14 target="simple_track_drums « Drums »" found=oui covered_by=- bounds=- why=hors-de-portee at=300,420 more="main d'une main, la droite, écran 540x1170"
+#15 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 7af8bef1c1 | project=p-e1c3b686 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > glisse 350 830 350 470
+#15 DOIGT rien
+#16 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 67eb4feac1 | project=p-e1c3b686 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#16 > touche 250 434
+#16 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=16 target="simple_track_inst:2 « Gegenstimme »" found=oui covered_by=- bounds=- why=hors-de-portee at=250,434 more="main d'une main, la droite, écran 540x1170"
+#17 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2bae8a4374 | project=p-e1c3b686 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > glisse 350 560 350 810
+#17 DOIGT rien
+#18 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 72a5c1df8c | project=p-e1c3b686 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 387 310
+#18 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=18 target="simple_alone_drums « „Drums“ allein anhören, in Schleife »" found=oui covered_by=- bounds=- why=hors-de-portee at=387,310 more="main d'une main, la droite, écran 540x1170"
+#19 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3b740e1941 | project=p-e1c3b686 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 250 672
+#19 DOIGT simple_track_inst:2 « Gegenstimme »
+#20 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 16fc429411 | project=p-e1c3b686 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 LAYOUT OVERLAP « Sound von: Gegenstimme » over the touchable « Bereich schließen » (166 x 64 dp)
+#20 LAYOUT OVERLAP « Schließen » over the touchable « Bereich schließen » (90 x 27 dp)
+#20 LAYOUT OVERLAP « Tippe auf einen Sound: Er ersetzt den Sound dieser Spur im ganzen Song. » over the touchable « Bereich schließen » (303 x 48 dp)
+#20 LAYOUT OVERLAP « Kurzer Sound » over the touchable « Bereich schließen » (134 x 31 dp)
+#20 LAYOUT OVERLAP « Kurzer Sound » over the touchable « Bereich schließen » (122 x 23 dp)
+#20 LAYOUT OVERLAP « Hohl · kurz » over the touchable « Bereich schließen » (81 x 21 dp)
+#20 LAYOUT OVERLAP « Kurzer Future-Sound » over the touchable « Bereich schließen » (189 x 23 dp)
+#20 LAYOUT OVERLAP « Hell · dick » over the touchable « Bereich schließen » (75 x 21 dp)
+#20 LAYOUT OVERLAP « Arpeggio » over the touchable « Bereich schließen » (84 x 23 dp)
+#20 LAYOUT OVERLAP « Glocke » over the touchable « Bereich schließen » (62 x 23 dp)
+#20 LAYOUT OVERLAP « Sanft · kurz » over the touchable « Bereich schließen » (86 x 21 dp)
+#20 LAYOUT OVERLAP « Zufällig » over the touchable « Bereich schließen » (69 x 27 dp)
+#20 LAYOUT OVERLAP « Diesen Sound behalten » over the touchable « Bereich schließen » (110 x 53 dp)
+#20 LAYOUT OVERLAP « „Diesen Sound behalten“ legt ihn in deine Favoriten, für alle deine Projekte. » over the touchable « Bereich schließen » (313 x 48 dp)
+#20 LAYOUT OVERLAP « ECHTE INSTRUMENTE » over the touchable « Bereich schließen » (188 x 21 dp)
+#20 LAYOUT OVERLAP « Note für Note aufgenommen. Nur einmal herunterladen (WLAN empfohlen); bis dahin spielt die Spur einen Synth-Sound. » over the touchable « Bereich schließen » (327 x 72 dp)
+#20 LAYOUT OVERLAP « Flügel » over the touchable « Bereich schließen » (55 x 13 dp)
+#20 LAYOUT CONTRAST « Sanft · kurz » 4.31:1 (needs 4.5:1, 12 sp)
+#20 > touche 300 605
+#20 DOIGT synth_sounds_28 « Arpeggio »
+#21 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e6279b9646 | project=p-e1c3b686 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 LAYOUT CUT «  · Nimm eine Melodie auf » ellipsized (« … »)
+#21 LAYOUT OVERLAP « Einfach » over « Abbrechen » (7 x 23 dp)
+#21 LAYOUT OVERLAP « dieser Teil » over « Abbrechen » (33 x 7 dp)
+#21 LAYOUT OVERLAP « Einfach » over the touchable « Schließen » (52 x 27 dp)
+#21 LAYOUT OVERLAP « dieser Teil » over the touchable « Schließen » (49 x 14 dp)
+#21 LAYOUT OVERLAP « Build-up » over the touchable « Schließen » (80 x 3 dp)
+#21 LAYOUT OVERLAP « Abbrechen » over the touchable « Modus Einfach. Tippen, um den Modus zu w » (17 x 27 dp)
+#21 LAYOUT OVERLAP « Abbrechen » over the touchable « Diesen Teil abspielen Diesen Teil abspie » (35 x 27 dp)
+#21 LAYOUT CONTRAST « Abbrechen » 3.63:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT LABEL « done_bar » touchable without text nor description
+#21 > touche 462 673
+#21 DOIGT simple_volume_inst:2
+#22 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 1527582dea | project=p-e1c3b686 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 LAYOUT OVERLAP « Gegenstimme » over the touchable « Bereich schließen » (166 x 32 dp)
+#22 LAYOUT OVERLAP « Lautstärke » over the touchable « Bereich schließen » (99 x 31 dp)
+#22 LAYOUT OVERLAP « Normal » over the touchable « Bereich schließen » (65 x 23 dp)
+#22 LAYOUT OVERLAP « Stoppen » over the touchable « Bereich schließen » (77 x 27 dp)
+#22 LAYOUT OVERLAP «   Sound ändern » over the touchable « Bereich schließen » (137 x 27 dp)
+#22 LAYOUT OVERLAP «   Umbenennen » over the touchable « Bereich schließen » (132 x 27 dp)
+#22 LAYOUT OVERLAP «   Spur löschen (rückgängig machbar) » over the touchable « Bereich schließen » (244 x 55 dp)
+#22 > touche 270 948
+#22 DOIGT simple_track_rename «   Umbenennen »
+#22 DIALOGUE 0.3 s
+#23 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 03d17e7d55 | project=p-e1c3b686 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 LAYOUT OVERLAP « Name » over the touchable « Bereich schließen » (47 x 24 dp)
+#23 LAYOUT OVERLAP « 11/24 » over the touchable « Bereich schließen » (40 x 24 dp)
+#23 LAYOUT OVERLAP « OK » over the touchable « Bereich schließen » (28 x 27 dp)
+#23 > touche 381 895
+#23 DOIGT name_clear
+#23 DIALOGUE 0.2 s
+#24 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE de9a17474b | project=p-e1c3b686 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 LAYOUT OVERLAP « Name » over the touchable « Bereich schließen » (55 x 31 dp)
+#24 LAYOUT OVERLAP « 0/24 » over the touchable « Bereich schließen » (37 x 24 dp)
+#24 > ecris Kleine Perlen
+#24 DIALOGUE 0.2 s
+#25 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE b9a5309812 | project=p-e1c3b686 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 226 908
+#25 DOIGT simple_track_name_field « Name »
+#25 DIALOGUE 0.3 s
+#26 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE de9a17474b | project=p-e1c3b686 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > ecris Kleine Perlen
+#26 DIALOGUE 0.2 s
+#27 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE c3e54bb524 | project=p-e1c3b686 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 LAYOUT OVERLAP « 13/24 » over the touchable « Bereich schließen » (44 x 24 dp)
+#27 > touche 460 908
+#27 DOIGT simple_track_rename_ok « OK »
+#27 DIALOGUE 0.4 s
+#28 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE e3f9b639cd | project=p-e1c3b686 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 LAYOUT OVERLAP « Kleine Perlen » over the touchable « Bereich schließen » (156 x 32 dp)
+#28 > touche 276 767
+#28 DOIGT simple_track_mute « Ton von Kleine Perlen »
+#28 DIALOGUE 0.2 s
+#29 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE d83531f865 | project=p-e1c3b686 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 429 525
+#29 DOIGT dans:simple_track_sheet « Schließen »
+#29 DIALOGUE 0.2 s
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1799442db5 | project=p-e1c3b686 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 387 673
+#30 DOIGT simple_alone_inst:2 « Stoppen »
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 40b86d3998 | project=p-e1c3b686 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 462 552
+#31 DOIGT simple_volume_inst:1
+#32 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 64b233753b | project=p-e1c3b686 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT OVERLAP « Stabs » over the touchable « Bereich schließen » (68 x 32 dp)
+#32 LAYOUT OVERLAP « Solo hören » over the touchable « Bereich schließen » (98 x 27 dp)
+#32 > touche 270 948
+#32 DOIGT simple_track_rename «   Umbenennen »
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE d87079ed06 | project=p-e1c3b686 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT OVERLAP « 5/24 » over the touchable « Bereich schließen » (37 x 24 dp)
+#33 > ecris Kurze Schläge
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 7deaafc31f | project=p-e1c3b686 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 226 908
+#34 DOIGT simple_track_name_field « Name »
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE d87079ed06 | project=p-e1c3b686 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > ecris Kurze Schläge
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE a79bcbca27 | project=p-e1c3b686 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 429 358
+#36 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=36 target="dans:simple_track_sheet « Schließen »" found=oui covered_by=- bounds=- why=hors-de-portee at=429,358 more="main d'une main, la droite, écran 540x1170"
+#37 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 5c328c5060 | project=p-e1c3b686 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > retour
+#37 RETOUR
+#37 DIALOGUE 0.3 s
+#38 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 40b86d3998 | project=p-e1c3b686 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 462 552
+#38 DOIGT simple_volume_inst:1
+#39 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 64b233753b | project=p-e1c3b686 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 270 948
+#39 DOIGT simple_track_rename «   Umbenennen »
+#39 DIALOGUE 0.2 s
+#40 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE d87079ed06 | project=p-e1c3b686 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 226 908
+#40 DOIGT simple_track_name_field « Name »
+#40 DIALOGUE 0.2 s
+#41 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE d87079ed06 | project=p-e1c3b686 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > ecris Kurze Schläge
+#41 DIALOGUE 0.2 s
+#42 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE a79bcbca27 | project=p-e1c3b686 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 460 908
+#42 DOIGT simple_track_rename_ok « OK »
+#42 DIALOGUE 0.2 s
+#43 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 4d1c1598d7 | project=p-e1c3b686 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 LAYOUT OVERLAP « Kurze Schläge » over the touchable « Bereich schließen » (170 x 32 dp)
+#43 > touche 429 525
+#43 DOIGT dans:simple_track_sheet « Schließen »
+#43 DIALOGUE 0.2 s
+#44 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE dd2d16797c | project=p-e1c3b686 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 319 42
+#44 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=44 target="top_mode « Modus Einfach. Tippen, um den Modus zu w »" found=oui covered_by=- bounds=- why=hors-de-portee at=319,42 more="main d'une main, la droite, écran 540x1170"
+#45 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f4babb18e5 | project=p-e1c3b686 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 487 953
+#45 DOIGT thumb_more « Mehr Auswahl »
+#46 ROUTE plus | MODE simple | EMPREINTE 24b2808778 | project=p-e1c3b686 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > glisse 350 830 350 470
+#46 DOIGT rien
+#47 ROUTE plus | MODE simple | EMPREINTE 82308b1eed | project=p-e1c3b686 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 398 599
+#47 DOIGT plus_mode « In den Pro-Modus wechseln »
+#48 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 43d1efe29e | project=p-e1c3b686 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT CONTRAST « Gerade aktiv » 3.10:1 (needs 4.5:1, 13 sp)
+#48 > touche 270 793
+#48 DOIGT mode_card_pro « Pro »
+#49 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 6ab22e71b7 | project=p-e1c3b686 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 271 1050
+#49 DOIGT tab_Mix « Mix »
+#50 ROUTE console/tab_Mix | MODE pro | EMPREINTE 9df1be908b | project=p-e1c3b686 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#50 > touche 498 652
+#50 DOIGT console_more_right « Weitere Spuren zeigen »
+#51 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7bd5d98125 | project=p-e1c3b686 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 491 1050
+#51 DOIGT tab_Plus « Mehr »
+#52 ROUTE plus/tab_Plus | MODE pro | EMPREINTE b7fca4011a | project=p-e1c3b686 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > glisse 400 830 400 430
+#52 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=52 target="plus_projects « Meine Projekte »" found=oui covered_by=- bounds=- why=hors-de-portee at=400,430 more="main d'une main, la droite, écran 540x1170"
+#53 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 1320497934 | project=p-e1c3b686 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > glisse 350 830 350 470
+#53 DOIGT plus_missions « Mein erster Song, mit dem Guide »
+#54 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 2040157fa7 | project=p-e1c3b686 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > glisse 350 830 350 470
+#54 DOIGT tool_Reglages « Einstellungen »
+#55 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 3e60157e65 | project=p-e1c3b686 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 350 510
+#55 DOIGT tool_Reglages « Einstellungen »
+#56 ROUTE settings/tab_Plus | MODE pro | EMPREINTE b661283d22 | project=p-e1c3b686 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « Studio (grau und orange) » 2.39:1 (needs 4.5:1, 14 sp)
+#56 > touche 270 415
+#56 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=56 target="mode_simple « Einfach: 5 Tabs »" found=oui covered_by=- bounds=- why=hors-de-portee at=270,415 more="main d'une main, la droite, écran 540x1170"
+#57 ROUTE settings/tab_Plus | MODE pro | EMPREINTE b6b15f6279 | project=p-e1c3b686 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > retour
+#57 RETOUR
+#58 ROUTE plus/tab_Plus | MODE pro | EMPREINTE b7fca4011a | project=p-e1c3b686 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > glisse 350 830 350 470
+#58 DOIGT plus_missions « Mein erster Song, mit dem Guide »
+#59 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 2040157fa7 | project=p-e1c3b686 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > glisse 350 830 350 470
+#59 DOIGT tool_Reglages « Einstellungen »
+#60 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 3e60157e65 | project=p-e1c3b686 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 350 695
+#60 DOIGT plus_mode « In den einfachen Modus wechseln »
+#61 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE b133e46a13 | project=p-e1c3b686 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT CONTRAST « Schließen » 3.10:1 (needs 4.5:1, 14 sp)
+#61 > touche 350 580
+#61 DOIGT mode_card_simple « Einfach »
+#62 ROUTE plus | MODE simple | EMPREINTE d6d2a13a40 | project=p-e1c3b686 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 49 1050
+#62 DOIGT tab_simple_Morceau « Mein Song »
+#63 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE dd2d16797c | project=p-e1c3b686 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > glisse 350 560 350 810
+#63 DOIGT rien
+#64 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 68ff905c1e | project=p-e1c3b686 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 387 420
+#64 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=64 target="simple_alone_drums « „Drums“ allein anhören, in Schleife »" found=oui covered_by=- bounds=- why=hors-de-portee at=387,420 more="main d'une main, la droite, écran 540x1170"
+#65 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE b5ae5453c1 | project=p-e1c3b686 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 465 432
+#65 DOIGT simple_volume_drums
+#66 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 91e77b0730 | project=p-e1c3b686 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT OVERLAP « Drums » over the touchable « Bereich schließen » (79 x 32 dp)
+#66 LAYOUT OVERLAP « Ihre Klänge, einer nach dem anderen » over the touchable « Bereich schließen » (252 x 55 dp)
+#66 LAYOUT OVERLAP « Studio-Kick » over the touchable « Bereich schließen » (110 x 31 dp)
+#66 LAYOUT OVERLAP « Allein anhören » over the touchable « Bereich schließen » (133 x 27 dp)
+#66 LAYOUT OVERLAP « Clap » over the touchable « Bereich schließen » (43 x 31 dp)
+#66 LAYOUT OVERLAP « Hi-Hat » over the touchable « Bereich schließen » (61 x 31 dp)
+#66 LAYOUT OVERLAP « Offene Hi-Hat » over the touchable « Bereich schließen » (130 x 31 dp)
+#66 LAYOUT OVERLAP « Becken » over the touchable « Bereich schließen » (70 x 31 dp)
+#66 LAYOUT OVERLAP « Tiefes Tom » over the touchable « Bereich schließen » (103 x 31 dp)
+#66 LAYOUT OVERLAP « Mittleres Tom » over the touchable « Bereich schließen » (127 x 31 dp)
+#66 LAYOUT OVERLAP « Rim » over the touchable « Bereich schließen » (35 x 25 dp)
+#66 LAYOUT OVERLAP « Allein anhören » over the touchable « Bereich schließen » (133 x 23 dp)
+#66 > glisse 350 1080 350 500
+#66 DOIGT simple_pad_alone_8 « „Mittleres Tom“ allein anhören, in Schle »
+#67 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE c15fdc65f3 | project=p-e1c3b686 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 LAYOUT OVERLAP « Rim » over the touchable « Bereich schließen » (35 x 31 dp)
+#67 LAYOUT OVERLAP « Shaker » over the touchable « Bereich schließen » (65 x 31 dp)
+#67 > touche 372 576
+#67 DOIGT simple_pad_alone_6 « „Offene Hi-Hat“ allein anhören, in Schle »
+#68 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 24ac902534 | project=p-e1c3b686 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > glisse 350 1080 350 500
+#68 DOIGT dans:simple_track_sheet «   Sound ändern »
+#69 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 24ac902534 | project=p-e1c3b686 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > retour
+#69 RETOUR
+#70 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 5d3c69ed57 | project=p-e1c3b686 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 465 432
+#70 DOIGT simple_volume_drums
+#71 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE e13ac78142 | project=p-e1c3b686 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 414 808
+#71 DOIGT simple_pad_alone_6 « Stoppen »
+#72 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 91e77b0730 | project=p-e1c3b686 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > retour
+#72 RETOUR
+#73 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 3d90cda7c7 | project=p-e1c3b686 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 462 541
+#73 DOIGT simple_volume_inst:0
+#74 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 4209032df2 | project=p-e1c3b686 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT OVERLAP « Bass » over the touchable « Bereich schließen » (57 x 32 dp)
+#74 > touche 270 861
+#74 DOIGT dans:simple_track_sheet «   Sound ändern »
+#75 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 718656c705 | project=p-e1c3b686 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 LAYOUT OVERLAP « Sound von: Synth » over the touchable « Bereich schließen » (209 x 32 dp)
+#75 LAYOUT OVERLAP « Bässe » over the touchable « Bereich schließen » (59 x 31 dp)
+#75 LAYOUT OVERLAP « Runder Bass » over the touchable « Bereich schließen » (112 x 23 dp)
+#75 LAYOUT OVERLAP « Hell · gehalten » over the touchable « Bereich schließen » (110 x 21 dp)
+#75 LAYOUT OVERLAP « Sub-Bass » over the touchable « Bereich schließen » (86 x 23 dp)
+#75 LAYOUT OVERLAP « Sanft · gehalten » over the touchable « Bereich schließen » (120 x 21 dp)
+#75 LAYOUT OVERLAP « Reese-Bass » over the touchable « Bereich schließen » (107 x 23 dp)
+#75 LAYOUT OVERLAP « Moderner Reese » over the touchable « Bereich schließen » (149 x 23 dp)
+#75 LAYOUT OVERLAP « Wobble-Bass » over the touchable « Bereich schließen » (120 x 23 dp)
+#75 LAYOUT OVERLAP « Sprechender Bass » over the touchable « Bereich schließen » (164 x 23 dp)
+#75 LAYOUT OVERLAP « Growl-Bass » over the touchable « Bereich schließen » (104 x 23 dp)
+#75 LAYOUT OVERLAP « DnB-Reese » over the touchable « Bereich schließen » (101 x 23 dp)
+#75 > touche 370 495
+#75 DOIGT synth_sounds_1 « Sub-Bass »
+#76 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 69e5507991 | project=p-e1c3b686 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT OVERLAP « Drop 4 » over the touchable « Schließen » (62 x 3 dp)
+#76 > touche 270 540
+#76 DOIGT simple_track_inst:0 « Bass »
+#77 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE ae8f7b21c2 | project=p-e1c3b686 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > retour
+#77 RETOUR
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 5a5f352997 | project=p-e1c3b686 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 LAYOUT OVERLAP « Sound suchen (Snare, Conga, Sirene…) » over the touchable « Bereich schließen » (208 x 61 dp)
+#78 LAYOUT OVERLAP « Bässe » over the touchable « Bereich schließen » (58 x 31 dp)
+#78 LAYOUT OVERLAP « 16 Sounds » over the touchable « Bereich schließen » (82 x 24 dp)
+#78 LAYOUT OVERLAP « Melodien » over the touchable « Bereich schließen » (90 x 31 dp)
+#78 LAYOUT OVERLAP « 6 Sounds » over the touchable « Bereich schließen » (76 x 24 dp)
+#78 LAYOUT OVERLAP « Pads » over the touchable « Bereich schließen » (47 x 31 dp)
+#78 LAYOUT OVERLAP « 4 Sounds » over the touchable « Bereich schließen » (76 x 24 dp)
+#78 LAYOUT OVERLAP « Kurzer Sound » over the touchable « Bereich schließen » (132 x 31 dp)
+#78 LAYOUT OVERLAP « Keys » over the touchable « Bereich schließen » (48 x 31 dp)
+#78 LAYOUT OVERLAP « 2 Sounds » over the touchable « Bereich schließen » (75 x 24 dp)
+#78 LAYOUT OVERLAP « Effekte » over the touchable « Bereich schließen » (69 x 31 dp)
+#78 LAYOUT OVERLAP « Zufällig » over the touchable « Bereich schließen » (69 x 21 dp)
+#78 LAYOUT OVERLAP « Diesen Sound behalten » over the touchable « Bereich schließen » (110 x 34 dp)
+#78 > touche 462 783
+#78 DOIGT synth_sounds_folder_Pluck « Kurzer Sound »
+#78 DIALOGUE 0.2 s
+#79 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE e61223ecb9 | project=p-e1c3b686 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT OVERLAP « Flügel » over the touchable « Bereich schließen » (55 x 23 dp)
+#79 LAYOUT OVERLAP « Herunterzuladen: 11 MB » over the touchable « Bereich schließen » (180 x 6 dp)
+#79 > touche 270 1081
+#79 DOIGT rien (texte « Note für Note aufgenommen. Nur einmal he »)
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE e61223ecb9 | project=p-e1c3b686 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > retour
+#80 RETOUR
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 5a5f352997 | project=p-e1c3b686 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > retour
+#81 RETOUR
+#81 DIALOGUE 0.2 s
+#82 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 3d90cda7c7 | project=p-e1c3b686 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > touche 462 783
+#82 DOIGT simple_volume_inst:2
+#83 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 0cbf196e19 | project=p-e1c3b686 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 270 1081
+#83 DOIGT simple_track_delete «   Spur löschen (rückgängig machbar) »
+#84 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 80a56605d3 | project=p-e1c3b686 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 LAYOUT CUT «  · Die Kick (das „Bumm“) » ellipsized (« … »)
+#84 LAYOUT OVERLAP « Einfach » over « Spur „Kleine Perlen“ gelöscht. » (20 x 27 dp)
+#84 LAYOUT OVERLAP « Spur „Kleine Perlen“ gelöscht. » over the touchable « Modus Einfach. Tippen, um den Modus zu w » (30 x 48 dp)
+#84 LAYOUT CONTRAST « Tippe auf einen Teil, um seine Länge einzustellen; ▶ spielt den Song ab dort. » 4.15:1 (needs 4.5:1, 13 sp)
+#84 > touche 64 953
+#84 DOIGT thumb_undo « Rückgängig »
+#85 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE dee59b1c39 | project=p-e1c3b686 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > touche 491 1050
+#85 DOIGT tab_simple_Envoyer « Teilen »
+#86 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 21348f5cde | project=p-e1c3b686 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 > glisse 350 830 350 470
+#86 DOIGT rien
+#87 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 58918757bf | project=p-e1c3b686 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > glisse 400 760 400 500
+#87 DOIGT rien
+#88 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 8e348b385e | project=p-e1c3b686 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 > touche 153 255
+#88 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=88 target="share_more_below « Weiter unten »" found=oui covered_by=- bounds=- why=hors-de-portee at=153,255 more="main d'une main, la droite, écran 540x1170"
+#89 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 7b14c98808 | project=p-e1c3b686 no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 > glisse 440 820 440 440
+#89 DOIGT rien
+#90 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 44cadfc8a0 | project=p-e1c3b686 no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 > attends 5
+#91 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE c007568e34 | project=p-e1c3b686 no tuto
+#91 SON Son : la musique du projet joue en boucle.
+#91 > touche 231 468
+#91 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=91 target="share_fix_muted « Alle wieder hören »" found=oui covered_by=- bounds=- why=hors-de-portee at=231,468 more="main d'une main, la droite, écran 540x1170"
+#92 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE ced2ae46ba | project=p-e1c3b686 no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 > touche 49 1050
+#92 DOIGT tab_simple_Morceau « Mein Song »
+#93 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 8424f6e4d3 | project=p-e1c3b686 no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > touche 491 1050
+#93 DOIGT tab_simple_Envoyer « Teilen »
+#94 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 3707eddff6 | project=p-e1c3b686 no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > glisse 350 810 350 480
+#94 DOIGT rien
+#95 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 58918757bf | project=p-e1c3b686 no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > glisse 400 600 400 440
+#95 DOIGT share_name « Name »
+#96 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 75feadbd1d | project=p-e1c3b686 no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 LAYOUT CUT « 39 Durchgänge · 12 verschiedene Teile » a word split over two lines
+#96 > glisse 400 610 400 435
+#96 DOIGT rien
+#97 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 3bc3f79cc6 | project=p-e1c3b686 no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 LAYOUT CONTRAST « Alle wieder hören » 1.21:1 (needs 4.5:1, 14 sp)
+#97 > glisse 400 610 400 435
+#97 DOIGT rien
+#98 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 0e6f1dcfef | project=p-e1c3b686 no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 LAYOUT CONTRAST « Streaming » 2.95:1 (needs 4.5:1, 14 sp)
+#98 > glisse 400 625 400 435
+#98 DOIGT rien
+#99 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE b1d7c9d458 | project=p-e1c3b686 no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 LAYOUT CONTRAST «  Stoppen » 1.26:1 (needs 4.5:1, 14 sp)
+#99 > glisse 400 625 400 435
+#99 DOIGT share_video «   Video für Social Media · 30 s »
+#100 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 6d58b48d95 | project=p-e1c3b686 no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 > glisse 400 610 400 435
+#100 DOIGT share_other « Weitere Dateien »
+#101 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 8aadc14003 | project=p-e1c3b686 no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 LAYOUT CONTRAST « Für ein anderes Gerät oder als Sicherungskopie » 3.94:1 (needs 4.5:1, 13 sp)
+#101 > glisse 400 610 400 435
+#101 DOIGT share_project « Song teilen (.zip) »
+#102 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE ccf098f122 | project=p-e1c3b686 no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 > glisse 400 625 400 435
+#102 DOIGT rien
+#103 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 003038d70b | project=p-e1c3b686 no tuto
+#103 SON Son : la musique du projet joue en boucle.
+#103 LAYOUT CONTRAST « Spur für Spur, MIDI, FLAC… (wechselt in den Pro-Modus) » 2.21:1 (needs 4.5:1, 13 sp)
+#103 > touche 330 620
+#103 DOIGT share_go «   Teilen »
+#104 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 78359297bc | project=p-e1c3b686 no tuto
+#104 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#104 LAYOUT CONTRAST « Sound wird erzeugt, dann als M4A komprimiert. » 2.54:1 (needs 4.5:1, 14 sp)
+#104 LAYOUT CONTRAST « Wähl dann die App, mit der du es sendest. » 3.37:1 (needs 4.5:1, 13 sp)
+#104 > attends 10
+#105 ROUTE dialogue:share_progress | MODE simple | EMPREINTE e84988d14a | project=p-e1c3b686 no tuto
+#105 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#105 > attends 5
+#106 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 78359297bc | project=p-e1c3b686 no tuto
+#106 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#106 > attends 20
+#107 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 78359297bc | project=p-e1c3b686 no tuto
+#107 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#107 > attends 30
+#108 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 80fd181169 | project=p-e1c3b686 no tuto
+#108 SON Son : la musique du projet joue en boucle.
+#108 > glisse 430 780 430 500
+#108 DOIGT share_go «   Teilen »
+#109 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 4dc1e6a929 | project=p-e1c3b686 no tuto
+#109 SON Son : la musique du projet joue en boucle.
+#109 > touche 330 696
+#109 DOIGT share_my_exports « Meine Dateien »
+#110 ROUTE dialogue:my_exports | MODE simple | EMPREINTE 73e67a54f4 | project=p-e1c3b686 no tuto
+#110 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#110 > touche 417 802
+#110 DOIGT my_exports_close « Schließen »
+#111 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 98d7d39051 | project=p-e1c3b686 no tuto
+#111 SON Son : la musique du projet joue en boucle.
+#111 > touche 49 1050
+#111 DOIGT tab_simple_Morceau « Mein Song »
+#112 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 8424f6e4d3 | project=p-e1c3b686 no tuto
+#112 SON Son : la musique du projet joue en boucle.
+#112 > touche 462 783
+#112 DOIGT simple_volume_inst:2
+#113 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 0cbf196e19 | project=p-e1c3b686 no tuto
+#113 SON Son : la musique du projet joue en boucle.
+#113 > touche 308 767
+#113 DOIGT simple_track_mute « Ton von Kleine Perlen »
+#114 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 1ee1d1176b | project=p-e1c3b686 no tuto
+#114 SON Son : la musique du projet joue en boucle.
+#114 > touche 308 767
+#114 DOIGT simple_track_mute « Ton von Kleine Perlen »
+#115 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 0cbf196e19 | project=p-e1c3b686 no tuto
+#115 SON Son : la musique du projet joue en boucle.
+#115 > retour
+#115 RETOUR
+#116 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 3d90cda7c7 | project=p-e1c3b686 no tuto
+#116 SON Son : la musique du projet joue en boucle.
+#116 > touche 491 1050
+#116 DOIGT tab_simple_Envoyer « Teilen »
+#117 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 8584184e47 | project=p-e1c3b686 no tuto
+#117 SON Son : la musique du projet joue en boucle.
+#117 LAYOUT CUT « Gespeichert in Musik › BenStudio:
+⁨Minimal-song-20261222-145755.m4a⁩ » a word split over two lines
+#117 > glisse 350 820 350 480
+#117 DOIGT rien
+#118 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 4464663ffa | project=p-e1c3b686 no tuto
+#118 SON Son : la musique du projet joue en boucle.
+#118 > fin
+#118 BENCH-VERDICT ok where=seat.fin
+#118 FIN : fin

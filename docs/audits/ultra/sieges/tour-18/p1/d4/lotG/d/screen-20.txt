@@ -1,0 +1,18 @@
+Écran 20 (540x1170)
+dessin @ 270,36
+texte « Sound von: Gegenstimme » @ 183,120
+texte « Schließen » @ 429,120
+texte « Tippe auf einen Sound: Er ersetzt den Sound dieser Spur im ganzen Song. » @ 270,219
+icône ← @ 60,306
+texte « Kurzer Sound » @ 306,306
+bouton (points épars) (créneaux) « Kurzer Sound Hohl · kurz » @ 270,399
+bouton (points épars) (dents de scie) « Kurzer Future-Sound Hell · dick » @ 270,502
+bouton (points épars) (créneaux) « Arpeggio Hohl · kurz » @ 270,605
+bouton (points épars) (zigzag) « Glocke Sanft · kurz » [sélectionné] @ 270,708
+bouton (dé) « Zufällig » @ 144,819
+bouton ★ « Diesen Sound behalten » @ 396,819
+texte « „Diesen Sound behalten“ legt ihn in deine Favoriten, für alle deine Projekte. » @ 270,920
+titre « ECHTE INSTRUMENTE » @ 183,987
+texte « Note für Note aufgenommen. Nur einmal herunterladen (WLAN empfohlen); bis dahin spielt die Spur einen Synth-Sound. » @ 270,1069
+bouton (touches de piano) « Flügel Herunterzuladen: 11 MB » [coupé] @ 270,1152
+icône ▶ [coupé] @ 468,1161

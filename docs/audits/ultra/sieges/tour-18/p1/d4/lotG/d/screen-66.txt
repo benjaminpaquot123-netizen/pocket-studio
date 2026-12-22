@@ -1,0 +1,26 @@
+Écran 66 (540x1170)
+dessin @ 270,36
+texte « Drums » @ 183,108
+texte « Schließen » @ 429,108
+texte « Lautstärke » @ 221,182
+texte « Normal » @ 467,182
+curseur [état « Normal », à 80 %, poignée @ 414,256] @ 270,256
+bouton ▶ « Solo hören » @ 142,350
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 308,350
+texte « Ihre Klänge, einer nach dem anderen » @ 270,455
+bouton ▶ « Allein anhören » @ 372,547
+texte « Studio-Kick » @ 126,547
+texte « Clap » @ 126,634
+bouton ▶ « Allein anhören » @ 372,634
+texte « Hi-Hat » @ 126,721
+bouton ▶ « Allein anhören » @ 372,721
+bouton ▶ « Allein anhören » @ 372,808
+texte « Offene Hi-Hat » @ 126,808
+bouton ▶ « Allein anhören » @ 372,895
+texte « Becken » @ 126,895
+bouton ▶ « Allein anhören » @ 372,982
+texte « Tiefes Tom » @ 126,982
+bouton ▶ « Allein anhören » @ 372,1069
+texte « Mittleres Tom » @ 126,1069
+texte « Rim » [coupé] @ 126,1151
+bouton ▶ « Allein anhören » [coupé] @ 372,1145

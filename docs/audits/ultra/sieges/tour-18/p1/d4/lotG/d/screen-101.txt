@@ -1,0 +1,33 @@
+Écran 101 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Einfach » @ 319,42
+icône ● @ 409,42
+bouton ▶ « dieser Teil » @ 488,42
+bouton « 128 Tempo » @ 60,123
+icône (flèches en boucle) « Drop 4 im Loop Takt 3/8 » @ 239,123
+bouton « ? » @ 495,123
+image (i dans un rond) @ 0,0
+bouton « Club » @ 86,196
+bouton « Auto (Stil) » [sélectionné] @ 243,196
+bouton « Aus » @ 395,196
+bouton « ? » @ 477,195
+bouton (clap de cinéma) «   Video für Social Media · 30 s » @ 270,302
+bouton (notes sur une pile) « Weitere Dateien Spur für Spur, MIDI, FLAC… (wechselt in den Pro-Modus) » › @ 247,456
+bouton « ? » @ 487,456
+bouton (boîte, flèche vers le bas) « Song teilen (.zip) Für ein anderes Gerät oder als Sicherungskopie » › [coupé] @ 247,604
+bouton « ? » @ 487,623
+bouton (boussole) « Guide  · Nimm eine Melodie auf 31 % » ⌃ [état « eingeklappt »] @ 270,880
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » @ 176,953
+bouton ■ « der Song » @ 287,953
+texte « 128 Tempo » @ 392,953
+icône ⋮ « Mehr » @ 487,953
+onglet (lignes et note) « Mein Song » @ 49,1050
+onglet (quatre carrés) « Rhythmus » @ 160,1050
+onglet (touches de piano) « Tastatur » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Teilen » [sélectionné] @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

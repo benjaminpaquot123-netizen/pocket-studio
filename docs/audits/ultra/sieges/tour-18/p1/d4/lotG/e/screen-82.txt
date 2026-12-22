@@ -1,0 +1,68 @@
+Écran 82 (1035x1243)
+icône (dossier ouvert) ✓ « My first beat Saved » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton « ? » @ 148,195
+icône (étincelles) «  Pad effects » @ 403,196
+texte « Volumes » @ 81,196
+texte « Slide a fader for the volume; tap a track's name for its effects and curves. » @ 263,250
+texte « Drums » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 57,418
+bouton (casque) [état « off »] @ 111,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0.0 » @ 84,740
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 177,418
+bouton (casque) [état « off »] @ 231,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0.0 » @ 204,740
+texte « Trance lead » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 297,418
+bouton (casque) [état « off »] @ 351,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0.0 » @ 324,740
+icône (étincelles) « 1 » @ 324,778
+texte « Remix » [coupé] @ 426,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 417,418
+bouton (casque) [coupé, état « off »] @ 453,418
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 431,509] @ 431,589
+texte « +0.0 » [coupé] @ 442,740
+bouton › « Show its sounds » @ 84,813
+bouton › @ 484,568
+image (courbe) @ 0,0
+texte « Curves and effects » [coupé] @ 203,911
+titre « CURVES » @ 692,222
+bouton « ? » @ 701,222
+bouton ● « Record » @ 914,222
+texte « Make a setting move on its own: pick it, then draw its curve (with your finger, or a line in two taps). » @ 771,310
+bouton + «  Automate a setting » @ 703,399
+bouton (vagues) «  What's playing » @ 679,480
+texte « Nothing moves yet. Idea: a pad's filter opening over 8 bars. » @ 771,555
+titre « MASTER OUTPUT » @ 684,666
+bouton « ? » @ 797,666
+texte « Volume: — » @ 771,712
+texte « Master volume » @ 738,785
+texte « 0.0 dB » @ 959,785
+curseur [état « 0.0 dB », à 80 %, poignée @ 900,851] @ 771,851
+texte « No clipping: all good. » [coupé] @ 771,909
+bouton (boussole) « Guide  · Make a second part 28 % » ⌃ [état « folded »] @ 517,955
+icône (dossier ouvert) « Songs » @ 48,1027
+icône ↶ « Undo » @ 222,1027
+icône ↷ « Redo » [désactivé] @ 389,1027
+bouton ▶ « the song » @ 557,1027
+texte « 120 Tempo » @ 730,1027
+icône (trois points reliés) « Share » @ 904,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

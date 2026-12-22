@@ -1,0 +1,42 @@
+Écran 21 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Einfach » @ 319,42
+icône ● @ 409,42
+bouton ▶ « dieser Teil » @ 488,42
+bouton « 128 Tempo » @ 60,123
+icône (flèches en boucle) « Build-up im Loop Takt 1/4 » @ 239,123
+bouton « ? » @ 495,123
+texte « Tippe auf den Namen einer Spur, um ihren Klang zu ändern; ▶, um sie allein zu hören. » [coupé] @ 270,206
+bouton « Drums Sound ändern » › @ 195,309
+bouton ▶ @ 387,310
+icône (curseurs) @ 462,310
+bouton « Bass Sound ändern » › @ 195,430
+bouton ▶ @ 387,431
+icône (curseurs) @ 462,431
+bouton « Stabs Sound ändern » › @ 195,551
+bouton ▶ @ 387,552
+icône (curseurs) @ 462,552
+bouton « Gegenstimme Sound ändern » › @ 195,672
+bouton ■ [sélectionné] @ 387,673
+icône (curseurs) @ 462,673
+titre « DER SONG » @ 155,808
+bouton « ? » @ 246,808
+texte « Tippe auf einen Teil, um seine Länge einzustellen; ▶ spielt den Song ab dort. » [coupé] @ 270,843
+bouton (boussole) « Guide  · Nimm eine Melodie auf 29 % » ⌃ [état « eingeklappt »] @ 270,880
+icône ↶ « Rückgängig » @ 64,953
+image ↷ @ 176,941
+bouton ■ « der Song » @ 287,953
+texte « 128 Tempo » @ 392,953
+icône ⋮ « Mehr » @ 487,953
+onglet (lignes et note) « Mein Song » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rhythmus » @ 160,1050
+onglet (touches de piano) « Tastatur » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Teilen » @ 491,1050
+bouton ✓ @ 270,47
+texte « Neuer Sound: Arpeggio » @ 199,47
+texte « Abbrechen » @ 422,47
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

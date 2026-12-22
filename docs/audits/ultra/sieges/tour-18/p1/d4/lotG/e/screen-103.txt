@@ -1,0 +1,5 @@
+Écran 103 (1035x1243)
+texte « Keep this sound » @ 271,506
+champ « Sound name » contenu «  » @ 517,603
+texte « Cancel » @ 746,724
+texte « Keep » [désactivé] @ 856,724

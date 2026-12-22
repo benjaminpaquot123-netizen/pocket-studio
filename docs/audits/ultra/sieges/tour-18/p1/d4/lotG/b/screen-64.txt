@@ -1,0 +1,77 @@
+Écran 64 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 144,42
+texte « Pro » @ 315,42
+bouton « A » ▾ @ 390,42
+bouton ● @ 465,42
+bouton ■ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A im Loop Takt 3/8 » [désactivé] @ 239,114
+bouton « ? » @ 543,114
+onglet « Vocals 2 Spuren » [coupé] @ 77,186
+onglet « Remix Trennen » @ 209,186
+bouton « Synth » ⋮ @ 358,186
+icône ♪ « Sound » @ 503,186
+image ← @ 10,187
+image → @ 577,187
+texte « Teil: A » @ 52,249
+bouton « Tastatur » [sélectionné] @ 85,324
+bouton « Noten » @ 216,324
+icône (poubelle et traits) «  Leeren » @ 500,324
+texte « Aufnahme » @ 135,399
+icône ↶ @ 346,425
+bouton ■ «  Stoppen » @ 474,425
+texte « A · Takt 3/4 » @ 135,429
+texte « Dein Take: 5 Noten » @ 160,455
+icône − @ 347,550
+icône + @ 510,550
+texte « Oktave 4 » @ 428,550
+titre « TASTATUR » @ 140,550
+bouton « ? » @ 217,550
+bouton « Akkorde » @ 109,634
+bouton « Akkord-Pads » @ 277,634
+bouton « 2 Oktaven » [sélectionné] @ 118,718
+bouton « 1 Oktave » @ 270,718
+bouton « Tonleiter » @ 417,718
+bouton « C » @ 60,878
+bouton @ 77,834
+bouton @ 96,878
+bouton @ 113,834
+bouton @ 132,878
+bouton @ 168,878
+bouton @ 185,834
+bouton @ 204,878
+bouton @ 221,834
+bouton @ 240,878
+bouton @ 257,834
+bouton @ 276,878
+bouton « C » @ 312,878
+bouton @ 329,834
+bouton @ 348,878
+bouton @ 365,834
+bouton @ 384,878
+bouton @ 420,878
+bouton @ 437,834
+bouton @ 456,878
+bouton @ 473,834
+bouton @ 492,878
+bouton @ 509,834
+bouton @ 528,878
+texte « Bend » [coupé] @ 81,1025
+curseur [coupé, état « 0,0 Halbton », à 50 %, poignée @ 337,1022] @ 337,1022
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » [désactivé] @ 150,1062
+icône ↷ « Wiederholen » [désactivé] @ 253,1062
+bouton ■ « der Song » @ 347,1062
+texte « 120 Tempo » @ 441,1062
+icône (trois points reliés) « Teilen » @ 536,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « Du hast 4 Takte, um deine Melodie zu spielen, dann beginnt sie von vorn. » @ 222,186
+texte « Verstanden » @ 504,186
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

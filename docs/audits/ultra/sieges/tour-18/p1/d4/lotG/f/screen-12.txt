@@ -1,0 +1,28 @@
+Écran 12 (588x1278)
+texte « Effets · Pad Live » @ 188,60
+bouton « Voix rap » @ 117,130
+bouton « Voix claire » @ 271,130
+bouton « Petite pièce » @ 442,130
+bouton « Dub profond » @ 139,200
+bouton « Vieille radio » @ 322,200
+bouton « Téléphone » @ 129,272
+bouton « Grande cathédrale » [sélectionné] @ 336,272
+bouton « Sans effet » @ 127,344
+texte « Une immense réverbe : chaque note résonne longtemps. » @ 258,428
+icône ☆ @ 501,428
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,503
+texte « Pad XY, haut-bas : » @ 136,563
+bouton « ? » @ 251,563
+bouton « Espace » [sélectionné] @ 113,633
+bouton « Saleté » @ 240,633
+bouton « Mouvement » @ 391,633
+texte « ↑ Lointain » @ 294,693
+texte « ← Sombre » @ 156,978
+texte « ↓ Sec » @ 294,978
+texte « Brillant → » @ 432,978
+texte « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » @ 294,1029
+curseur [coupé, état « Neutre », à 50 %, poignée @ 112,1101] @ 112,1101
+curseur [coupé, état « 0 », à 0 %, poignée @ 215,1101] @ 233,1101
+curseur [coupé, état « 15 % », à 15 %, poignée @ 341,1101] @ 354,1101
+curseur [coupé, état « 95 % », à 95 %, poignée @ 492,1101] @ 476,1101
+texte « Fermer » @ 482,1206

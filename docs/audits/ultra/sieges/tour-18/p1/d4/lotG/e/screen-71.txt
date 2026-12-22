@@ -1,0 +1,39 @@
+Écran 71 (1035x1243)
+texte « Effects · Trance lead » @ 263,60
+texte « Effects in place: 1 of 8 » @ 200,123
+bouton « 1. Echo » [sélectionné] @ 373,180
+icône ⏻ @ 694,180
+icône ⌃ [désactivé] @ 766,180
+icône ⌄ [désactivé] @ 838,180
+icône ✕ @ 910,180
+texte « The sound repeats in rhythm, locked to the tempo (the dotted eighth is the classic). Tone: darker or brighter repeats. » @ 517,249
+texte « Time » @ 463,291
+texte « dotted 1/8 » @ 892,291
+curseur [état « dotted 1/8 », à 42 %, poignée @ 451,342] @ 517,342
+texte « Repeats » @ 492,393
+texte « 40% » @ 921,393
+curseur [état « 40% », à 40 %, poignée @ 435,444] @ 517,444
+texte « Tone » @ 477,495
+texte « 4.2 kHz » @ 906,495
+curseur [état « 4.2 kHz », à 55 %, poignée @ 557,546] @ 517,546
+texte « Mix » @ 492,597
+texte « 35% » @ 921,597
+curseur [état « 35% », à 35 %, poignée @ 394,648] @ 517,648
+bouton ✕ «   Close the effects list » @ 517,726
+texte « Tap the effects you want: they are added one after another, in order. » @ 395,781
+texte « Distortion & colour » @ 184,819
+bouton + « Equaliser » @ 173,879
+bouton + « Saturation » @ 357,879
+bouton + « Bitcrusher » @ 546,879
+bouton + « Parametric EQ » @ 754,879
+bouton + « Old vinyl » @ 169,954
+bouton + « Walkie-talkie » @ 364,954
+bouton + « Distortion » @ 564,954
+bouton + « Audible bass » @ 764,954
+texte « Filters & movement » @ 186,1014
+bouton + « Chorus » @ 162,1074
+bouton + « Filter » @ 307,1074
+bouton + « Flanger » @ 454,1074
+bouton + « Phaser » @ 610,1074
+bouton + « Tremolo » @ 771,1074
+texte « Close » @ 898,1171

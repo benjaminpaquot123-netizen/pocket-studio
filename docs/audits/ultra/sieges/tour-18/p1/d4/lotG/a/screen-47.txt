@@ -1,0 +1,109 @@
+Écran 47 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « B » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 90  BPM » @ 65,114
+icône (flèches en boucle) « B en boucle mes. 1/1 » ▾ @ 249,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 453,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » @ 533,183
+image → @ 605,184
+image (flèches en boucle) @ 30,243
+texte « Partie : B » @ 96,243
+texte « En boucle (⟳ Boucler). ▶ joue cette partie seule. » @ 239,271
+bouton « Kick » @ 87,351
+bouton « Kick 2 » @ 235,351
+bouton « Caisse » @ 382,351
+bouton « Caisse 2 » @ 529,351
+bouton « Clap » @ 87,441
+bouton « Charley » @ 235,441
+bouton « Charley ouvert » @ 382,441
+bouton « Tom grave » @ 529,441
+bouton « Tom médium » @ 87,531
+bouton « Tom aigu » @ 235,531
+bouton « Rim » @ 382,531
+bouton « Cowbell » @ 529,531
+bouton « Cymbale » @ 87,621
+bouton « Shaker » @ 235,621
+bouton « Conga » @ 382,621
+bouton « Zap » @ 529,621
+bouton « Kit : Classique » ▾ @ 130,710
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 426,709
+bouton ● «  Enregistrer mes pads » @ 135,804
+icône (chronomètre) «  1 » @ 307,804
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » @ 480,804
+titre « PAS : TOUS LES PADS · B » @ 206,918
+bouton « ? » @ 348,918
+bouton « Tous les pads » [sélectionné] @ 478,918
+texte « Kick » @ 96,983
+bouton [sélectionné, état « coup, force 100 % »] @ 164,982
+bouton [état « vide »] @ 190,982
+bouton [état « vide »] @ 216,982
+bouton [état « vide »] @ 242,982
+bouton [sélectionné, état « coup, force 100 % »] @ 268,982
+bouton [état « vide »] @ 294,982
+bouton [état « vide »] @ 320,982
+bouton [état « vide »] @ 346,982
+bouton [sélectionné, état « coup, force 100 % »] @ 373,982
+bouton [état « vide »] @ 400,982
+bouton [sélectionné, état « coup, force 100 % »] @ 427,982
+bouton [état « vide »] @ 454,982
+bouton [allumé, sélectionné, état « coup, force 100 % »] @ 481,982
+bouton [état « vide »] @ 508,982
+bouton [état « vide »] @ 535,982
+bouton [état « vide »] @ 562,982
+texte « Kick 2 » @ 96,1019
+bouton [état « vide »] @ 164,1018
+bouton [état « vide »] @ 190,1018
+bouton [état « vide »] @ 216,1018
+bouton [état « vide »] @ 242,1018
+bouton [état « vide »] @ 268,1018
+bouton [état « vide »] @ 294,1018
+bouton [état « vide »] @ 320,1018
+bouton [état « vide »] @ 346,1018
+bouton [état « vide »] @ 373,1018
+bouton [état « vide »] @ 400,1018
+bouton [état « vide »] @ 427,1018
+bouton [état « vide »] @ 454,1018
+bouton [état « vide »] @ 481,1018
+bouton [état « vide »] @ 508,1018
+bouton [état « vide »] @ 535,1018
+bouton [état « vide »] @ 562,1018
+texte « Caisse » [coupé] @ 96,1045
+bouton [coupé, état « vide »] @ 164,1042
+bouton [coupé, état « vide »] @ 190,1042
+bouton [coupé, état « vide »] @ 216,1042
+bouton [coupé, état « vide »] @ 242,1042
+bouton [coupé, sélectionné, état « coup, force 100 % »] @ 268,1042
+bouton [coupé, état « vide »] @ 294,1042
+bouton [coupé, état « vide »] @ 320,1042
+bouton [coupé, état « vide »] @ 346,1042
+bouton [coupé, état « vide »] @ 373,1042
+bouton [coupé, état « vide »] @ 400,1042
+bouton [coupé, état « vide »] @ 427,1042
+bouton [coupé, état « vide »] @ 454,1042
+bouton [coupé, état « vide »] @ 481,1042
+bouton [coupé, état « vide »] @ 508,1042
+bouton [coupé, état « vide »] @ 535,1042
+bouton [coupé, état « vide »] @ 562,1042
+bouton (boussole) « Guide  · Ajoute une mélodie 27 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » @ 246,1155
+bouton ▶ « le morceau » @ 349,1155
+texte « 90 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

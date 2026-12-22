@@ -1,0 +1,33 @@
+Écran 82 (588x1278)
+texte « Effets · Remix » @ 169,60
+curseur [état « 0 », à 0 %, poignée @ 72,128] @ 294,128
+texte « Espace » @ 287,182
+texte « 0 » @ 530,182
+curseur [état « 0 », à 0 %, poignée @ 72,236] @ 294,236
+bouton « ? » @ 328,308
+texte « Ambiances toutes prêtes » @ 179,309
+bouton « Pour : Audio » [sélectionné] @ 139,378
+bouton ★ « Favoris » @ 310,378
+bouton « Ambiance » @ 465,378
+texte « Style : » @ 80,462
+bouton « Acide » @ 172,462
+bouton « Techno » @ 298,462
+bouton « DnB » @ 416,462
+bouton « Dubstep » [coupé] @ 504,462
+bouton « Voix rap » @ 117,546
+bouton « Voix claire » @ 271,546
+bouton « Petite pièce » @ 442,546
+bouton « Dub profond » @ 139,618
+bouton « Vieille radio » @ 322,618
+bouton « Téléphone » @ 129,690
+bouton « Grande cathédrale » @ 336,690
+bouton « Sans effet » [sélectionné] @ 127,762
+texte « Le son tel quel : plus d'effets, macros au repos. » @ 294,837
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,903
+texte « Pad XY, haut-bas : » @ 136,963
+bouton « ? » @ 251,963
+bouton « Espace » [sélectionné] @ 113,1033
+bouton « Saleté » @ 240,1033
+bouton « Mouvement » @ 391,1033
+texte « ↑ Lointain » @ 294,1093
+texte « Fermer » @ 482,1206

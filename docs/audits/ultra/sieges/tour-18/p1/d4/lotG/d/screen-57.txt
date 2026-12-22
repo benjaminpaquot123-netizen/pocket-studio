@@ -1,0 +1,35 @@
+Écran 57 (540x1170)
+icône (dossier ouvert) ✓ « Minimal » @ 152,42
+bouton « Pro » @ 334,42
+icône ● @ 409,42
+bouton ▶ « dieser Teil » @ 488,42
+bouton « 128 BPM » @ 46,123
+icône (flèches en boucle) « Build-up im Loop Takt 4/4 » @ 211,123
+bouton (flèches en boucle) [état « aus »] @ 414,123
+bouton « ? » @ 495,123
+bouton ← « Mehr  · Einstellungen » @ 270,198
+titre « ANZEIGE » @ 122,294
+texte « Modus dieses Songs » @ 180,344
+bouton « Einfach: 5 Tabs » @ 170,413
+bouton « Pro: alle Werkzeuge » [sélectionné] @ 204,494
+texte « Eine andere Arbeitsweise ändert nichts an deinen Songs. » @ 270,578
+texte « Sprache » @ 97,646
+bouton « 🇩🇪   Deutsch » ⌄ @ 159,715
+texte « Design » @ 88,783
+bouton « Studio (grau und orange) » [coupé, sélectionné] @ 236,836
+bouton (boussole) « Guide  · Nimm eine Melodie auf 31 % » ⌃ [état « eingeklappt »] @ 270,880
+icône (dossier ouvert) « Songs » @ 48,953
+icône ↶ « Rückgängig » @ 135,953
+icône ↷ « Wiederholen » [désactivé] @ 214,953
+bouton ■ « der Song » @ 306,953
+texte « 128 Tempo » @ 407,953
+icône (trois points reliés) « Teilen » @ 494,953
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mehr » [sélectionné] @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

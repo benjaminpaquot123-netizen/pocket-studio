@@ -1,0 +1,31 @@
+Écran 97 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Einfach » @ 319,42
+icône ● @ 409,42
+bouton ▶ « dieser Teil » @ 488,42
+bouton « 128 Tempo » @ 60,123
+icône (flèches en boucle) « Drop 4 im Loop Takt 6/8 » @ 239,123
+bouton « ? » @ 495,123
+image (i dans un rond) @ 0,0
+bouton « Alle wieder hören » [coupé] @ 231,177
+champ « Name » contenu « Minimal » @ 270,266
+icône ✕ @ 474,274
+texte « 39 Durchgänge · 12 verschiedene Teile » @ 201,441
+bouton ■ «  Stoppen » @ 399,496
+texte « 5:30 » @ 71,521
+texte « Lautstärke: −8,0, die übliche Lautstärke deines Stils » @ 153,597
+bouton (boussole) « Guide  · Nimm eine Melodie auf 31 % » ⌃ [état « eingeklappt »] @ 270,880
+icône ↶ « Rückgängig » @ 64,953
+icône ↷ « Wiederholen » @ 176,953
+bouton ■ « der Song » @ 287,953
+texte « 128 Tempo » @ 392,953
+icône ⋮ « Mehr » @ 487,953
+onglet (lignes et note) « Mein Song » @ 49,1050
+onglet (quatre carrés) « Rhythmus » @ 160,1050
+onglet (touches de piano) « Tastatur » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Teilen » [sélectionné] @ 491,1050
+texte « ●  REC » @ 292,1140
+texte « ✎  Notieren » @ 398,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 128,1140

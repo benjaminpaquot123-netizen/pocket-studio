@@ -1,0 +1,30 @@
+Écran 74 (616x1371)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 574,48
+texte « Étape 3 sur 13 · Reggaeton » @ 145,69
+bouton « Changer » @ 391,120
+texte « Ce morceau sera en mode Pro. » @ 164,120
+bouton « Créer tout de suite avec les choix conseillés » @ 308,228
+titre « KICK (GROSSE CAISSE) » @ 155,342
+bouton [allumé] @ 510,342
+texte « Utiliser cette ligne » @ 370,342
+texte « La fondation du morceau : le battement de cœur grave que tout le monde suit en tapant du pied. » @ 308,444
+texte « En Reggaeton : kick sur chaque temps : le socle régulier qui fait danser. » @ 308,540
+texte « 1 » @ 108,638
+texte « 2 » @ 241,638
+texte « 3 » @ 374,638
+texte « 4 » @ 507,638
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 308,689
+texte « B » @ 63,749
+texte « C » @ 114,749
+texte « Joue dans Couplet et Refrain » @ 294,749
+bouton ▶ «   Avec le rythme » @ 438,872
+titre « CHOISIS LE SON » @ 172,872
+icône ← @ 78,956
+texte « Sons intégrés » @ 344,956
+bouton ◎ « Kick » [sélectionné] @ 308,1052
+icône ☆ @ 526,1052
+texte « Touche un son pour l'écouter et le choisir ; « Avec le rythme » le fait entendre avec les lignes déjà choisies. » @ 308,1139
+titre « LES VRAIS SONS DU STYLE » @ 206,1250
+bouton « Retour » @ 158,1317
+bouton « Suivant » @ 457,1317

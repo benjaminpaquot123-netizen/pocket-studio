@@ -12,7 +12,7 @@ mesure après: 0,000 et 0,000 ; chanson choisie au-delà de sa fin 0,068 ; banc 
 
 tests: aucun : lot du moteur, du banc et du modèle, sans test dans l'appli ; joué par :project-model:test (RepEcouteTrioletTest), scripts/host-tests.sh et scripts/live-bench.sh
 tests moteur: remixson_finished_song_stays_over_across_tempo, remixson_stopped_song_stays_stopped_across_tempo, remixson_unheard_songs_longer_copy_is_heard, remixson_cut_stem_stays_cut_across_tempo
-fichiers: engine/bench/ps_live.cpp scripts/live-bench.sh engine/src/main/cpp/core/StemPlayer.cpp engine/src/main/cpp/core/StemPlayer.h engine/host-tests/remixson_tests.inc project-model/src/test/kotlin/com/pocketstudio/model/RepEcouteTrioletTest.kt docs/decisions/rep-ecoute.md docs/audits/ultra/rep-ecoute-rapport.md docs/audits/ultra/rep-ecoute-relecture.md
+fichiers: engine/bench/ps_live.cpp scripts/live-bench.sh scripts/bench/test_live_bench_report.py engine/src/main/cpp/core/StemPlayer.cpp engine/src/main/cpp/core/StemPlayer.h engine/host-tests/remixson_tests.inc project-model/src/test/kotlin/com/pocketstudio/model/RepEcouteTrioletTest.kt docs/decisions/rep-ecoute.md docs/audits/ultra/rep-ecoute-rapport.md docs/audits/ultra/rep-ecoute-relecture.md
 
 ## Chemins
 
@@ -33,3 +33,4 @@ Ce test est celui que lance `scripts/live-bench.sh` : il enregistre les styles, 
 - T18-STEM est prouvé dans le moteur, pas rejoué sur l'écran.
 - `RepEcouteTrioletTest` refait le calcul de l'envoi avec `Hit.within` ; il ne passe pas par `RhythmViewModel.pushHitNow`.
 - Défaut plus ancien que le lot, vu à la relecture, lu dans le code et pas rejoué : projet plus lent que la chanson, copie encore en calcul, ▶ lancé loin dans le morceau. `remixStemStart` (`project-model/src/main/kotlin/com/pocketstudio/model/Remix.kt:143`) compte déjà au tempo du projet, et `StemPlayer::install` multiplie encore ce départ par le rapport : la copie jouerait trop loin jusqu'au prochain ▶. À prouver par un test rouge, dans un autre lot.
+- Retour du paquet 44 : le contrôle neuf de `scripts/live-bench.sh` passait avant le bloc du rapport, et `scripts/bench/test_live_bench_report.py` lançait le premier bloc Python venu (2 tests rouges sur 2). Le test vise maintenant le bloc du rapport par sa ligne de lancement, attentes inchangées : vert 9af8f21c6, self-test entier vert (389 verts, 0 rouge, 167 sautés). Fichier hors de la fiche, permis par le chef pour ce seul retour. Aucun autre script ne lit les blocs de `live-bench.sh`.

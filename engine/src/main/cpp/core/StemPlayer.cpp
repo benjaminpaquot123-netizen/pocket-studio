@@ -219,12 +219,15 @@ void StemPlayer::install(StemBundle* bundle, double steps, double stepFrames) {
             fadeIn_ = fadeInLength_ = crossfade_;
         }
     } else {
+        // A copy of the song already here (another tempo) starts nothing: that song has ended or was
+        // stopped, and stays so until the next "play".
+        const bool sameSong = old && bundle && old->song() == bundle->song();
         retire(old);
         bundle_ = bundle;
         // Handed over while the transport runs with nothing playing (the song was still loading
         // at "play", or the other song was picked): it starts now, where the music is, instead of
         // staying silent until the next "play". Past its end, the render stops it at once.
-        if (bundle_ && pendingStart_ < 0 && std::isfinite(steps) && steps >= 0.0 && stepFrames > 1.0) {
+        if (bundle_ && !sameSong && pendingStart_ < 0 && std::isfinite(steps) && steps >= 0.0 && stepFrames > 1.0) {
             playStart_ = startFrame_;
             startSteps_ = 0.0;
             leadSteps_ = startFrame_ < 0 ? static_cast<double>(-startFrame_) / stepFrames : 0.0;

@@ -1,0 +1,87 @@
+package com.pocketstudio.app.projects
+
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import com.pocketstudio.app.library.QuickUi
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Lot REP-ACCUEIL: the page « Nouveau morceau » on a 360 dp phone. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h780dp-port-hdpi")
+class RepAccueilNewSongTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val starters = com.pocketstudio.app.ui.PROJECT_STARTERS.map { it.first }
+
+    @Before
+    fun clean() {
+        NewProjectName.take()
+        DemoShortcut.take()
+        NewProjectName.suggested = "Mon projet 4"
+    }
+
+    @After
+    fun french() { I18n.lang = Lang.FR }
+
+    private fun page() {
+        compose.setContent { PocketStudioTheme { NewProjectPage(starters, QuickUi(), ProjectsActions(learn = { _, _ -> }), close = {}) } }
+        compose.waitForIdle()
+    }
+
+    private fun wholeInView(tag: String): Boolean {
+        val list = compose.onNodeWithTag("new_project_list").fetchSemanticsNode().boundsInRoot
+        val node = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().singleOrNull() ?: return false
+        println("RepAccueil: $tag ${node.positionInRoot} ${node.size} in $list")
+        return node.positionInRoot.y >= list.top - 1f && node.positionInRoot.y + node.size.height <= list.bottom + 1f
+    }
+
+    /** T17-85: a style's song takes its style's name: the page does not promise « Mon projet 4 » to it. */
+    @Test
+    fun thePageAnnouncesTheNameTheSongWillHave() {
+        page()
+        compose.onNodeWithTag("new_project_name").assertTextContains("Nom du morceau : celui du style, ou « Mon projet 4 »", substring = true)
+    }
+
+    /** T17-98: « Écouter une démo » opens the page on the demos: the first two whole in view, untouched, and only once each. */
+    @Test
+    fun theDemosAreInViewAtOnce() {
+        DemoShortcut.ask()
+        page()
+        assertTrue(wholeInView("starter_demo_0"))
+        assertTrue(wholeInView("starter_demo_1"))
+        assertEquals(0, compose.onNodeWithTag("new_project_list").fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value().toInt())
+    }
+
+    /** T12-16: in Korean on a 360 dp phone, « J'apprends » is whole in view as the page opens. */
+    @Test
+    fun learnIsInViewInKorean() {
+        I18n.lang = Lang.KO
+        page()
+        assertTrue(wholeInView("start_learn"))
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port-hdpi")
+    fun learnIsInViewInKoreanOnAShortPhone() {
+        I18n.lang = Lang.KO
+        page()
+        assertTrue(wholeInView("start_learn"))
+    }
+}

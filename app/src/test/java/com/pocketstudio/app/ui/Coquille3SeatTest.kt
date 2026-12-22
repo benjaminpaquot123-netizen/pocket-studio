@@ -26,6 +26,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class Coquille3SeatTest : HumanTester("coquille3") {
     private fun tap(tag: String): String {
         val at = reachTag(tag) ?: error("no $tag on:\n" + screenLines().joinToString("\n"))

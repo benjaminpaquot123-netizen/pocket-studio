@@ -41,6 +41,7 @@ import org.robolectric.annotation.Config
 @OptIn(ExperimentalComposeRuntimeApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")
+@com.pocketstudio.app.GardeTransverse
 class PlayingRecomposeTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

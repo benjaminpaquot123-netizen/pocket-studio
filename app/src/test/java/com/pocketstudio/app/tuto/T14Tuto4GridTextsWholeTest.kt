@@ -19,6 +19,7 @@ import java.io.File
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class T14Tuto4GridTextsWholeTest(private val lang: String, private val device: String, private val mode: String, private val font: String) :
     HumanTester("t14tuto4texts") {
     @Test

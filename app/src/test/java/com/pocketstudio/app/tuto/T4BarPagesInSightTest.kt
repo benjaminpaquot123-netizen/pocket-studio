@@ -29,6 +29,7 @@ import java.time.Duration
  * see the bar choice whole, not hidden under the « Partie » head (nor in the page's fading top, nor under the panel).
  */
 @RunWith(RobolectricTestRunner::class)
+@com.pocketstudio.app.GardeTransverse
 class T4BarPagesInSightTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

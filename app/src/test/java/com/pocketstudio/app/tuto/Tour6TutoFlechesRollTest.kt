@@ -35,6 +35,7 @@ import java.time.Duration
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-port-hdpi")
+@com.pocketstudio.app.GardeTransverse
 class Tour6TutoFlechesRollTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

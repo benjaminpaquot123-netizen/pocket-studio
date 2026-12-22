@@ -29,6 +29,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-xhdpi")
+@com.pocketstudio.app.GardeTransverse
 class Tour6GuideCoversTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

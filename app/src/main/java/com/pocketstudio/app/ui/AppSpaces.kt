@@ -66,6 +66,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -253,6 +254,147 @@ internal fun StructureSwitch(parts: Boolean, timelineEnabled: Boolean = true, se
     }
 }
 
+/** T17: a screen the user left through a button or a link (never the bottom bar), as Retour gives it back. */
+internal data class Place(
+    val tab: AppTab, val tool: ToolPage? = null, val audioPage: Int = 0,
+    /** The timeline on the whole screen. */
+    val timeline: Boolean = false,
+    /** The mode it was drawn in: « Autres fichiers » leaves the Mode simple, Retour comes back to it. */
+    val simple: Boolean = false,
+    /** « Mes projets », over the studio: the other fields say nothing. */
+    val projects: Boolean = false,
+    /** A take runs there: its screen stays one Retour away while it lasts, even through the bottom bar. */
+    val take: Boolean = false,
+) {
+    /** What the visible « ← » says to come back here. */
+    val label: String
+        get() = when {
+            projects -> tr("Mes projets")
+            tab == AppTab.Morceau && !timeline -> tr("Mon morceau")
+            tab == AppTab.Outils -> tool?.label ?: tr("Plus")
+            else -> tr("Retour au morceau")
+        }
+
+    fun save(): String = listOf(tab.name, tool?.name.orEmpty(), audioPage, listOf(timeline, simple, projects, take).joinToString("") { if (it) "1" else "0" }).joinToString("|")
+
+    fun same(o: Place) = copy(take = false) == o.copy(take = false)
+
+    companion object {
+        fun load(text: String): Place? = runCatching {
+            val (tab, tool, page, flags) = text.split("|")
+            Place(AppTab.valueOf(tab), tool.takeIf { it.isNotEmpty() }?.let(ToolPage::valueOf), page.toInt(), flags[0] == '1', flags[1] == '1', flags[2] == '1', flags[3] == '1')
+        }.getOrNull()
+    }
+}
+
+/**
+ * T17, the return rule: « ← » and the phone's Retour undo the last thing opened. What lies over a screen closes first
+ * (its own handlers); else the screen a button or a link was touched on comes back (this trail); else home. A tab of
+ * the bottom bar starts it afresh. A screen already on the trail cuts it there: no loop.
+ */
+internal class ReturnTrail(places: List<Place> = emptyList(), var projectId: String? = null, toolFrom: ToolPage? = null, sharedFromProjects: Boolean = false) {
+    var places by mutableStateOf(places)
+        private set
+    /** The Plus page another page of Plus was opened from (Réglages › Latence). */
+    var toolFrom by mutableStateOf(toolFrom)
+    /** « Prêt à partager ? » opened from « Mes projets »: closed, it gives them back. */
+    var sharedFromProjects by mutableStateOf(sharedFromProjects)
+    /** The Plus list's height, kept while its pages are read, its top each time Plus is opened. */
+    var plusScroll by mutableStateOf(ScrollState(0))
+        private set
+    /** Set by the studio: opens another song. */
+    var openSong: (String) -> Unit = {}
+
+    val last: Place? get() = places.lastOrNull()
+
+    fun plusTop() { plusScroll = ScrollState(0) }
+
+    fun clear() { places = emptyList(); toolFrom = null }
+
+    /** A button or a link of [from] opens the tab [to]. */
+    fun leave(from: Place, to: AppTab) {
+        toolFrom = null
+        val known = places.indexOfFirst { it.tab == to && !it.timeline && !it.projects }
+        places = when {
+            known >= 0 -> places.take(known)
+            (from.tab == to && !from.timeline) || from.tab == AppTab.Live || last?.same(from) == true -> places
+            else -> places + from
+        }
+    }
+
+    /** From « Mes projets »: Retour leads back to them. */
+    fun fromProjects() { places = listOf(Place(AppTab.Morceau, projects = true)); toolFrom = null }
+
+    /** The place Retour gives back from [current] (taken off the trail); null: none left, home. */
+    fun back(current: Place): Place? {
+        val left = places.dropLastWhile { it.same(current) }
+        places = left.dropLast(1)
+        return left.lastOrNull()
+    }
+
+    /** A tab of the bottom bar: afresh, but for the screen of the take that runs ([here], when it is the first one left). */
+    fun bar(here: Place, recording: Boolean) {
+        val take = if (recording) places.firstOrNull { it.take } ?: here.copy(take = true) else null
+        clear()
+        places = listOfNotNull(take)
+    }
+
+    fun takeEnded() { if (places.any { it.take }) places = places.filterNot { it.take } }
+
+    /** Another project is open: only « Mes projets » still leads to it, and only for Pad Live (a song's Retour is home). */
+    fun project(id: String, padLive: Boolean) {
+        if (projectId == id) return
+        if (projectId != null) { places = places.filter { it.projects && padLive }; toolFrom = null; sharedFromProjects = false }
+        projectId = id
+    }
+
+    companion object {
+        val Saver = androidx.compose.runtime.saveable.listSaver<ReturnTrail, String>(
+            save = { r -> listOf(r.projectId.orEmpty(), r.toolFrom?.name.orEmpty(), r.sharedFromProjects.toString()) + r.places.map { it.save() } },
+            restore = { l -> ReturnTrail(l.drop(3).mapNotNull(Place::load), l[0].ifEmpty { null }, ToolPage.entries.firstOrNull { it.name == l[1] }, l[2].toBoolean()) },
+        )
+    }
+}
+
+@Composable
+internal fun rememberReturnTrail(rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel): ReturnTrail {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val trail = rememberSaveable(saver = ReturnTrail.Saver, key = "return_trail") { ReturnTrail() }
+    remember(rhythmVm.projectId) {
+        val live = rhythmVm.project.value.padLive.home
+        trail.project(rhythmVm.projectId, live)
+        if (!live && !com.pocketstudio.app.projects.CurrentProject.isNone(rhythmVm.projectId)) LastSong.set(context, rhythmVm.projectId)
+    }
+    LaunchedEffect(rhythmVm) {
+        kotlinx.coroutines.flow.combine(rhythmVm.recording, rhythmVm.audioRecording) { a, b -> a || b != null }.collect { if (!it) trail.takeEnded() }
+    }
+    return trail
+}
+
+/** T17-59: the last song worked on, which « Continuer » opens after Pad Live (it has a card, and a project, of its own). */
+internal object LastSong {
+    private const val KEY = "last_song"
+    private fun prefs(context: android.content.Context) = context.getSharedPreferences(NavPrefs.PREFS, android.content.Context.MODE_PRIVATE)
+    fun set(context: android.content.Context, id: String) = prefs(context).edit().putString(KEY, id).apply()
+    fun get(context: android.content.Context): String? = prefs(context).getString(KEY, null)
+}
+
+/** T17-59: home from Pad Live's project: the song to have open there, null when there is none. */
+internal fun songAfterPadLive(context: android.content.Context, rhythmVm: com.pocketstudio.app.rhythm.RhythmViewModel, projectsVm: com.pocketstudio.app.projects.ProjectsViewModel): String? {
+    if (!rhythmVm.project.value.padLive.home) return null
+    val songs = projectsVm.state.value.projects.filter { !it.padLive && !it.unreadable && it.id != rhythmVm.projectId }
+    val last = LastSong.get(context)
+    return (songs.firstOrNull { it.id == last } ?: songs.firstOrNull())?.id
+}
+
+/** T17-72: the sound's and the keyboard's pages, in Réglages too, by the names and the words the Plus list gives them. */
+internal fun settingsPages(open: (ToolPage) -> Unit): List<com.pocketstudio.app.settings.SettingsPage> = listOf(
+    Triple(ToolPage.Latence, tr("Latence"), tr("Mesurer le retard du micro pour des prises calées")),
+    Triple(ToolPage.Fond, tr("Lecture en arrière-plan"), tr("La musique continue écran éteint")),
+    Triple(ToolPage.Son, tr("Son de test"), tr("Un la à 440 Hz pour vérifier la sortie")),
+    Triple(ToolPage.Midi, tr("Clavier MIDI"), tr("Brancher un clavier, apprendre des potards")),
+).map { (page, label, hint) -> com.pocketstudio.app.settings.SettingsPage(page.name, label, hint) { open(page) } }
+
 // --- Plus: projects, settings, help, MIDI, latency, tools ---------------------------------------------
 
 /** One entry of the Plus page: a page of its own ([page]) or something that opens elsewhere ([open]). */
@@ -351,6 +493,10 @@ internal fun PlusSpace(
      * twelve rows of cards left the Recette, Aide and Réglages below the fold, one scroll more than its old menu).
      */
     tiles: Boolean = false,
+    /** T17-22: the list's height, the caller's: kept while its pages are read. */
+    listScroll: ScrollState = remember { ScrollState(0) },
+    /** T17-72: [page] was opened from another page (Réglages), whether or not the list holds it: [back] gives that one back. */
+    nested: Boolean = false,
     content: @Composable (ToolPage) -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize().testTag("plus")) {
@@ -358,14 +504,15 @@ internal fun PlusSpace(
             // Tour 5, lot « moyens »: a page of the list shown (the Mode simple's holds no MIDI, no Latence…), the one
             // chosen or last seen if the list holds it, else its first.
             val listed = entries.mapNotNull { it.page }
-            val shown = listOf(page, widePage).firstOrNull { it != null && it in listed } ?: listed.firstOrNull() ?: page ?: widePage
+            val shown = page?.takeIf { nested } ?: listOf(page, widePage).firstOrNull { it != null && it in listed } ?: listed.firstOrNull() ?: page ?: widePage
             if (leave != null) androidx.activity.compose.BackHandler(onBack = leave)
+            if (nested) androidx.activity.compose.BackHandler(onBack = back)
             Row(Modifier.fillMaxSize()) {
                 // Tour 10, MISC-13: on a phone held sideways the list ended on a card cut by the bottom edge; as on Accueil,
                 // the « ↓ n autres » chip and the fade say more stands below.
                 // Lot F08, LP-68: a plain (not saved) scroll state, so that each time Plus is opened the list starts at
                 // its top: kept where it was left, a touch meant for its first entries fell on another one.
-                val hint = com.pocketstudio.ui.rememberScrollHint(remember { ScrollState(0) })
+                val hint = com.pocketstudio.ui.rememberScrollHint(listScroll)
                 com.pocketstudio.ui.ScrollHintBox(hint, Modifier.width(340.dp).fillMaxHeight()) {
                     Column(Modifier.fillMaxSize().verticalScroll(hint.scroll).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (leave != null) PlusLeaveRow(leave)
@@ -388,8 +535,6 @@ internal fun PlusSpace(
                 // [FoldColumn] lets a row stand whole above the fold or start below it, never across it.
                 val perRow = if (tiles) plusTilesPerRow(minOf(this@BoxWithConstraints.maxWidth, 640.dp), androidx.compose.ui.platform.LocalDensity.current.fontScale) else 1
                 val pick: (PlusEntry) -> Unit = { e -> e.page?.let(open) ?: e.open?.invoke() }
-                // Lot F08, LP-68: not saved with the tab, the list starts at its top each time Plus is opened.
-                val listScroll = remember { ScrollState(0) }
                 // Tour 7, D3: when the rows of full tiles would not all stand above the fold (Mode simple, 360 × 780: the
                 // Recette alone on a fifth row, pushed under it, one scroll more), the tiles go compact (a smaller icon,
                 // tighter padding) so that every row stands whole above the Guide's bar.

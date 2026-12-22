@@ -43,6 +43,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
 import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowToast
 import java.util.concurrent.TimeUnit
@@ -277,10 +278,12 @@ class RepT17RetourRougesTest {
         setup(on("padlive"), "Pad Live ne s'ouvre pas")
         tap("padlive_pad_0")
         setup(on("padlive_pick"), "« Changer le son » ne s'ouvre pas")
-        val pad = shell.textOf("padlive_pick").let { t -> Regex("pad \\d+", RegexOption.IGNORE_CASE).find(t)?.value }
+        val pad = shell.textOf("padlive_pick").let { t -> Regex("pad(?: live)? \\d+", RegexOption.IGNORE_CASE).find(t)?.value }
         tap("padlive_pick_more")
         setup(on("library") && !shell.has("padlive_pick"), "la bibliothèque ne s'ouvre pas")
-        back()
+        // The library is a window of its own: the phone gives it Retour, not the studio under it.
+        compose.runOnUiThread { (ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() }
+        settle()
         assertTrue("T17-20 : de la bibliothèque, le retour ne rend pas « Changer le son » ; à l'écran : ${seen()}", on("padlive_pick"))
         assertTrue("T17-20 : « Changer le son » n'est plus celui du même pad ($pad)", pad != null && Regex(Regex.escape(pad) + "(?!\\d)", RegexOption.IGNORE_CASE).containsMatchIn(shell.textOf("padlive_pick")))
     }
@@ -387,6 +390,9 @@ class RepT17RetourRougesTest {
             up()
         }
         settle()
+        // The harness brings a half-hidden row up before it touches it: done first, the height is the one left.
+        compose.onNodeWithTag("tool_Latence").performScrollTo()
+        settle()
         val before = compose.onNodeWithTag("plus_projects").fetchSemanticsNode().positionInRoot.y
         setup(before < atTop - 50f, "la liste de Plus ne descend pas ($atTop, puis $before)")
         tap("tool_Latence")
@@ -396,6 +402,10 @@ class RepT17RetourRougesTest {
         setup(on("tool_Latence"), "le retour ne rend pas Plus")
         val after = compose.onNodeWithTag("plus_projects").fetchSemanticsNode().positionInRoot.y
         assertEquals("T17-22 : de retour de « Latence », la liste de Plus n'est plus à la même hauteur (elle est remontée)", opened, after, 4f)
+        // Opened again from the bar, it starts at its top.
+        tap("tab_Mix")
+        tap("tab_Plus")
+        assertEquals("T17-22 : rouverte, la liste de Plus n'est pas en haut", atTop, compose.onNodeWithTag("plus_projects").fetchSemanticsNode().positionInRoot.y, 4f)
     }
 
     /** T17-72. */

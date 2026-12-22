@@ -95,6 +95,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -253,7 +254,7 @@ class LiveActions(
     val setAcid: (param: Int, value: Float) -> Unit = { _, _ -> },
     val holdAcid: (param: Int, held: Boolean) -> Unit = { _, _ -> },
     val resetAcid: (param: Int) -> Unit = {},
-    /** ● / ■ Fin. */
+    /** ● / « ■ Arrêter ». */
     val record: () -> Unit = {},
     val setTakeAppend: (Boolean) -> Unit = {},
     /** « Versions du morceau »: what each take put aside, one touch to bring it back. */
@@ -455,7 +456,7 @@ fun LiveScreen(
             if (under != null && !immersive) under()
             // The tools open, their panel shares the height: the line keeps its own there.
             // Lot F12-D: lying down (tools folded), the line goes between « Lancer à » and « Cases », in a row
-            // the grid has anyway: held from ● to ■ Fin, it no longer costs the grid its rows nor « Tout ».
+            // the grid has anyway: held from ● to « ■ Arrêter », it no longer costs the grid its rows nor « Tout ».
             val inlineTake = short && !panelOpen && screenW - RAIL_WIDTH >= INLINE_TAKE_MIN_W &&
                 androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.3f
             val gridTake: (@Composable () -> Unit)? = if (inlineTake) {
@@ -796,7 +797,7 @@ private val TEMPO_WITH_STEPS = 150.dp
 
 /**
  * ●: ready (a red dot), armed (a blinking ring until the take starts on the launch line),
- * recording (■ Fin), writing.
+ * recording (« ■ Arrêter »), writing.
  */
 @Composable
 internal fun RecordButton(take: TakeUi, record: () -> Unit) {
@@ -832,15 +833,19 @@ internal fun RecordButton(take: TakeUi, record: () -> Unit) {
             }
         }
         // Tour 6, lot 5 (R1: « REC » cut at the phone's font 200 %): smaller before it is cut.
-        com.pocketstudio.ui.FitText(label, style = MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 7.sp)
+        com.pocketstudio.ui.FitText(label, style = MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 5.sp)
     }
 }
+
+/** T17-136: what a take leaves out, and how to make a break (the grid's ■). */
+@Composable
+private fun takeNote(): String = tr("Enregistré sans le bouton M (muet). Break : ■.")
 
 /**
  * Under the bar, what the ● does: where the take goes (in place of the song or after it), the
  * countdown, « REC 0:42 · mesure 21 », then « Morceau écrit » with Annuler and Écouter. Without
  * [showReady] (lying down, full screen) the line waits for ●: armed, it offers the same choice.
- * [steady] (the Live page, tools folded): from ● to ■ Fin the line keeps one height, so ● never moves the grid under
+ * [steady] (the Live page, tools folded): from ● to « ■ Arrêter » the line keeps one height, so ● never moves the grid under
  * the finger (Lot F12, CMA-103); lying down it then shows the choice before ● too. When that height
  * would cost more than a tenth of the room left (and more than 72 dp) (small screen, big letters), the line keeps its own.
  * Annuler asks first: it wipes the song the take wrote and its « Pads live » track (Lot F12, LP-22).
@@ -862,7 +867,7 @@ internal fun TakeBanner(
         TakeRow(ui, take, actions, openVersions, askUndo)
         return
     }
-    // The slot is as tall as the tallest state from ● to ■ Fin (each measured unseen, never placed).
+    // The slot is as tall as the tallest state from ● to « ■ Arrêter » (each measured unseen, never placed).
     Layout(
         content = {
             // Lot F12-D: the line shown fills the slot (its ground too): no empty band under a shorter state.
@@ -872,7 +877,8 @@ internal fun TakeBanner(
             }
             Box(Modifier.clearAndSetSemantics {}) { TakeRow(ui, TakeUi.Armed(0), actions, openVersions, askUndo, ghost = true, inline = inline) }
             Box(Modifier.clearAndSetSemantics {}) {
-                TakeRow(ui, TakeUi.Recording(0, warning = if (inline) "" else "\n"), actions, openVersions, askUndo, ghost = true, inline = inline)
+                // Two lines of the language's own letters (Arabic ones are taller): the note and a limit both fit in them.
+                TakeRow(ui, TakeUi.Recording(0, warning = if (inline) "" else takeNote().let { "$it\n$it" }), actions, openVersions, askUndo, ghost = true, inline = inline)
             }
         },
         modifier = Modifier.fillMaxWidth().testTag("live_take_slot"),
@@ -932,11 +938,18 @@ private fun TakeRow(
                     if (ghost) TakeText(at, true, style = MonoStyle, maxLines = 1)
                     else com.pocketstudio.ui.FitText(at, Modifier.testTag("live_take_clock"), style = MonoStyle, maxLines = 1)
                     // A limit coming is said before it bites; else what the take leaves out.
-                    TakeText(
-                        take.warning ?: tr("Pads enregistrés, pas le bouton M (muet). Pour un break : ■."),
-                        ghost, Modifier.testTag("live_take_note"), style = MaterialTheme.typography.labelSmall,
-                        color = if (take.warning != null) Neon.Amber else Neon.TextSecondary, maxLines = if (inline) 1 else Int.MAX_VALUE, rolling = inline,
-                    )
+                    val said = take.warning ?: takeNote()
+                    val small = MaterialTheme.typography.labelSmall
+                    val tint = if (take.warning != null) Neon.Amber else Neon.TextSecondary
+                    // The room kept for it (the ghost) is two lines: smaller before it takes a third from the grid. Big
+                    // letters never had that room: four lines there, so the words stay readable.
+                    val rows = if (LocalDensity.current.fontScale > 1.3f) 4 else 2
+                    if (ghost || inline) TakeText(said, ghost, Modifier.testTag("live_take_note"), style = small, color = tint, maxLines = if (inline) 1 else rows, rolling = inline)
+                    else Box {
+                        // Two lines held even when a limit shrinks to fit: a limit said never moves the grid either.
+                        if (rows == 2) TakeText(takeNote().let { "$it\n$it" }, true, style = small, maxLines = 2)
+                        com.pocketstudio.ui.FitText(said, Modifier.testTag("live_take_note"), style = small, color = tint, maxLines = rows, min = 8.sp)
+                    }
                 }
                 TakeButton("■ " + tr("Arrêter"), "live_take_end", ghost, onClick = actions.record)
             }
@@ -1241,7 +1254,7 @@ private fun LiveGrid(
             }
             val topModifier = Modifier.fillMaxWidth().heightIn(min = top - gap).onSizeChanged { topRow = with(density) { it.height.toDp() } }
             if (take != null) {
-                // Lot F12-D: lying down, the take's line between them (one height from ● to ■ Fin).
+                // Lot F12-D: lying down, the take's line between them (one height from ● to « ■ Arrêter »).
                 Row(topModifier, verticalAlignment = Alignment.CenterVertically) {
                     launchAt(Modifier)
                     Box(Modifier.weight(1f).padding(end = 8.dp)) { take() }

@@ -2,5 +2,5 @@
   "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "Çıkmak kaydı durdurur: kayıt şarkının yerine geçer. Eskisi kaybolmaz, “%s” içinde saklanır.",
   "Quitter et garder les deux": "Çık, ikisini de sakla",
   "Des boucles tournent": "Döngüler çalıyor",
-  "Pads enregistrés, pas le bouton M (muet). Pour un break : ■.": "Pad'ler kaydedilir, M (sessiz) düğmesi kaydedilmez. Break için: ■."
+  "Enregistré sans le bouton M (muet). Break : ■.": "M (sessiz) düğmesi kaydedilmez. Break: ■."
 }

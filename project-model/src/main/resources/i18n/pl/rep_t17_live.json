@@ -2,5 +2,5 @@
   "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "Wyjście zatrzymuje nagranie: zastąpi ono twój utwór. Stary nie przepadnie, zostanie w „%s”.",
   "Quitter et garder les deux": "Wyjdź i zachowaj oba",
   "Des boucles tournent": "Pętle grają",
-  "Pads enregistrés, pas le bouton M (muet). Pour un break : ■.": "Pady się nagrywają, przycisk M (wyciszenie) nie. Do przerwy: ■."
+  "Enregistré sans le bouton M (muet). Break : ■.": "Nagranie bez przycisku M (wyciszenie). Przerwa: ■."
 }

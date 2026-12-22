@@ -180,6 +180,19 @@ class Cherche18RemixPoubelleTest {
         assertTrue("named, with what to do: $said", "Morceau un" in said && "Retirer du morceau" in said)
     }
 
+    /** Saved, the open project is one of the projects that play the song: named once, not as two songs. */
+    @Test
+    fun theOpenProjectIsNamedOnce() {
+        page(Remix(setId = SET, name = "Boys", songBpm = 120.0, seconds = 64.0))
+        val remix = ViewModelProvider(AppViewModels.of(h.app))[RemixViewModel::class.java]
+        until("the project is known to play it") { remix.sets.value.any { it.id == SET && it.usedBy.isNotEmpty() } }
+        assertEquals("one project plays it", 1, usersOnDisk().size)
+        bin()
+        val said = texts().single { "joue dans" in it }
+        val named = said.substringAfter("joue dans ").substringBefore(". Retire")
+        assertFalse("one song, named as two: $said", "le morceau ouvert" in named && usersOnDisk().single() in named)
+    }
+
     private companion object {
         const val SET = "song-binned"
     }

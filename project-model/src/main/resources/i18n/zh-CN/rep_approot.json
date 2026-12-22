@@ -1,1 +1,8 @@
-{}
+{
+  "Ton export continue.": "导出仍在继续。",
+  "Ajoute d'abord une partie au morceau": "先给歌曲添加一个段落",
+  "Sons de synthé gardés": "保留的合成器音色",
+  "Touche un son : il va sur la piste écrite à côté.": "点一个音色：它会放到旁边写着的音轨上。",
+  "Ta boucle fait maintenant 4 mesures.": "你的循环现在是 4 小节。",
+  "Les parties du morceau qui la jouent s'allongent aussi.": "歌曲中播放它的段落也会变长。"
+}

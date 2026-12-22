@@ -648,10 +648,12 @@ fun AppRoot() {
             rhythmVm.keepTake()  // a microphone take in progress lands on its track first
             rhythmVm.stop()
             rhythmVm.flushNow()
-            if (wasPlaying) {
+            // T12-01: an export or a share made elsewhere goes on behind the home screen: said too, in the same message.
+            val exporting = com.pocketstudio.app.export.ExportRun.state.value != null
+            if (wasPlaying || exporting) {
                 val saved = rhythmVm.session.lastSaveError.value == null && !rhythmVm.session.unsaved.value
                 // (On the main thread whatever thread the save came back on: a toast needs its looper.)
-                android.os.Handler(android.os.Looper.getMainLooper()).post { Toast.makeText(context, musicStoppedForHome(saved), Toast.LENGTH_LONG).show() }
+                android.os.Handler(android.os.Looper.getMainLooper()).post { Toast.makeText(context, saidForHome(wasPlaying, saved, exporting), Toast.LENGTH_LONG).show() }
             }
         }
     }
@@ -779,6 +781,12 @@ fun AppRoot() {
             properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
         ) {
             androidx.compose.material3.Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) {
+                Column(Modifier.fillMaxSize()) {
+                // T17-75: « Ma bibliothèque » shows first the sounds kept from the synth and the acid, which live apart.
+                if (libraryFromMenu && libraryMine) {
+                    KeptSynthSounds(rhythmVm, com.pocketstudio.model.DefaultNames.shown(libProject.track(libTrack).name), done = close)
+                }
+                Box(Modifier.fillMaxWidth().weight(1f)) {
                 com.pocketstudio.app.library.LibraryScreen(
                     com.pocketstudio.app.library.LibraryUi(
                         packsUi, previewing,
@@ -853,6 +861,8 @@ fun AppRoot() {
                         cutSong = { id -> rhythmVm.stemBoard.liveTarget = live.takeIf { it >= 0 }; close(); libraryCutAsk = id },
                     ),
                 )
+                }
+                }
             }
         }
     }
@@ -1606,12 +1616,6 @@ fun AppRoot() {
     LaunchedEffect(tab) { if (tab != AppTab.Audio) remixFrom = null }
     // The separation's notification touched: its Remix page (audit 02 M5).
     val remixAsked by com.pocketstudio.app.remix.SeparationJob.openRemix.collectAsStateWithLifecycle()
-    LaunchedEffect(remixAsked) {
-        if (remixAsked) {
-            com.pocketstudio.app.remix.SeparationJob.openHandled()
-            openRemix()
-        }
-    }
     // Step 5c: « Mettre Boys dans mon projet » (one screen of choices) before a song goes into this project.
     var songImport by remember { mutableStateOf<Pair<com.pocketstudio.app.remix.StemSet, List<Boolean>?>?>(null) }
     // Tour 6, U17 (seat G a #42): the import asked from the Remix page of « Que veux-tu faire ? » (« Dans un projet
@@ -1619,6 +1623,21 @@ fun AppRoot() {
     // (Set where the import starts, each time: true from the home Remix page, false from the project's own.)
     var songImportFromHome by remember { mutableStateOf(false) }
     var remixHomeAgain by remember { mutableStateOf(false) }
+    // T17-50: touched on the home screen or over « Mes projets », the page used to open under them, unseen.
+    var remixHomeLeft by remember { mutableStateOf(false) }
+    LaunchedEffect(remixAsked) {
+        if (remixAsked) {
+            com.pocketstudio.app.remix.SeparationJob.openHandled()
+            if (noProject) {
+                remixHomeAgain = true  // no project to show it in: the home screen's own Remix page
+            } else {
+                launch.choose()
+                showProjects = false
+                remixHomeLeft = true
+                openRemix()
+            }
+        }
+    }
     songImport?.let { (set, heard) ->
         com.pocketstudio.app.remix.SongImportSheet(
             set, rhythmVm.project.collectAsStateWithLifecycle().value,
@@ -1656,9 +1675,9 @@ fun AppRoot() {
             openRemix()
         }
     }
-    // Audit final (03 G4): « Ma voix », the audio tracks' page (a first track made when there is none).
+    // Audit final (03 G4): « Ma voix », the audio tracks' page. T17-66: only looking makes no track; its
+    // « Enregistrer » makes the first one (startMicTake).
     val openVoice: () -> Unit = {
-        if (rhythmVm.project.value.audioTracks.isEmpty()) rhythmVm.addAudioTrack()
         audioPage = 0
         go(AppTab.Audio)
     }
@@ -1958,6 +1977,7 @@ fun AppRoot() {
     ) }
     // Owner (2026-10-29): the Remix of « Que veux-tu faire ? » (RemixFromHome): « ← Accueil » goes back there.
     if (remixHomeAgain) LaunchedEffect(Unit) { remixHomeAgain = false; remixHome = true }
+    if (remixHomeLeft) LaunchedEffect(Unit) { remixHomeLeft = false; remixHome = false }
     if (remixHome) {
         val closeRemixHome = {
             remixHome = false
@@ -2444,37 +2464,7 @@ fun AppRoot() {
     }
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.step = tutoUi?.current?.id }
     LaunchedEffect(tutoUi?.current?.id) { com.pocketstudio.app.tuto.TutoHints.swing = tuto.swingAim() }
-    // Testers (lot « tuto 5 »): « Copier sur les mesures suivantes » next: offered over the grid too, where the eyes are.
-    val tutoCopy = (tutoUi?.need as? com.pocketstudio.model.tuto.TutoNeed.Copy)?.role
-    LaunchedEffect(tutoCopy) {
-        com.pocketstudio.app.tuto.TutoHints.copy = if (tutoCopy != null) tuto::fulfilNeed else null
-        com.pocketstudio.app.tuto.TutoHints.copyOnGrid = tutoCopy == "hat"
-    }
-    // The hits to take away left on another pad only (« Caisse » done, « Charley » next): that pad shown, said.
-    val tutoErase = com.pocketstudio.app.tuto.TutoHints.erase
-    val tutoPad by remember(rhythmVm) { rhythmVm.transport.map { it.selectedPad }.distinctUntilChanged() }.collectAsStateWithLifecycle(rhythmVm.transport.value.selectedPad)
-    // Tour 6, seat D a (chapter 12, screen 177): « → <pad> » says the pad the grid turned to; another pad put on the grid
-    // within that moment (the next step's cymbal) is the one named.
-    LaunchedEffect(tutoPad) {
-        val said = com.pocketstudio.app.tuto.TutoHints.banner ?: return@LaunchedEffect
-        if (!said.startsWith("→ ")) return@LaunchedEffect
-        val shown = "→ " + com.pocketstudio.app.rhythm.padName(rhythmVm.project.value, tutoPad)
-        if (said != shown) com.pocketstudio.app.tuto.TutoHints.banner = shown
-    }
-    LaunchedEffect(tutoErase, tutoPad) {
-        val left = tutoErase?.filterValues { it.isNotEmpty() }?.keys ?: return@LaunchedEffect
-        if (left.isEmpty() || tutoPad in left) return@LaunchedEffect
-        kotlinx.coroutines.delay(com.pocketstudio.app.tuto.TUTO_TURN_MS)
-        val next = left.min()
-        rhythmVm.selectPad(next)
-        com.pocketstudio.app.tuto.TutoHints.banner = "→ " + com.pocketstudio.app.rhythm.padName(rhythmVm.project.value, next)
-    }
-    LaunchedEffect(tutoUi?.demoCells, tutoUi?.fade) {
-        com.pocketstudio.app.tuto.TutoHints.fading = tutoUi?.demoCells?.let { (lane, cells) -> Triple(lane, cells, tutoUi?.fade ?: 0f) }
-    }
-    // A drum step shows its pad on the grid (its dotted cells in sight), without leaving the screen shown.
-    // F01 (GRILLE-PAD): the pad the card names (a roll's own role, the dotted cells' pad), not always the step's first.
-    LaunchedEffect(tutoUi?.current?.id) { tutoGridPad(tuto.place(), tutoUi?.pad)?.let(rhythmVm::selectPad) }
+    TutoGridHints(tuto, tutoUi, rhythmVm)
     // Testers (lot « tuto 3 »): a new step's control brought into view when it is on the screen shown (the
     // grid was all under the panel), without a ring nor another screen.
     LaunchedEffect(tutoUi?.current?.id) {
@@ -3826,7 +3816,8 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                 buses = project.mixer.buses,
                                 // Tour 6, U27 (seat B b #72: Sons showed « Acid 303 », the Mix did not, « Acid 303 renommée »): a strip
                                 // for every track Sons names, in a tutorial too (lot « tuto 4 » had left the silent one out there).
-                                strips = mixerStrips(project, hideFirst = tutoHidesFirst),
+                                // T12-40: the Acid 303 and the Remix are there once the song has them (see [songStrips]).
+                                strips = songStrips(project, hideFirst = tutoHidesFirst, tuto = com.pocketstudio.app.tuto.TutoHints.active),
                                 // Step 5a: the song's four stems under the console (its strip is the group fader).
                                 songTracks = if (project.remix.setId == null) null else ({
                                     com.pocketstudio.app.remix.SongTracksCard(
@@ -3930,6 +3921,8 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                     // (riding in the column, it went under the BPM bar as the column moved).
                                     Column(Modifier.fillMaxSize()) {
                                         Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp)) { switch() }
+                                        // T17-74: no part yet, so no timeline: the voice just laid shows here, by its name.
+                                        if (!hasSong) LaidAudioTracks(project) { id -> audioShown = id; audioPage = 0; go(AppTab.Audio) }
                                         Box(Modifier.fillMaxWidth().weight(1f)) { sessionView(false, null) }
                                     }
                                 } else {
@@ -4099,6 +4092,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                     AudioTracksActions(
                                         trackShown = { audioShown = null },
                                         add = rhythmVm::addAudioTrack,
+                                        recordNew = startMicTake,
                                         effects = { id -> fxChannel = com.pocketstudio.model.AudioTrack.mixerChannel(id) },
                                         remove = rhythmVm::removeAudioTrack,
                                         rename = rhythmVm::renameAudioTrack,
@@ -4496,29 +4490,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
             }
         }
     }
-    // Lot C01 (SONS-48): the four bars' line floats over the page's top, under the top bar: in the top bar it made the
-    // page shorter at the take's start, and the keys moved under the finger.
-    val loopGrown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
-    // Lot C10 (SONS-51): the line speaks of the take under way; once it is finished, the line goes.
-    val loopTaking by rhythmVm.recording.collectAsStateWithLifecycle()
-    if (loopGrown && loopTaking && !showLive && !showTimeline && !showLivePads) {
-        // Said where the eyes are during the count-in, without a window in front of the keys.
-        // At least the tracks row it lies over, so no edge of it shows under the line.
-        Row(
-            Modifier.offset { androidx.compose.ui.unit.IntOffset(0, topBarEnd) }.fillMaxWidth().heightIn(min = 56.dp).background(Neon.Surface).windowInsetsPadding(SIDE_INSETS).padding(start = 12.dp, end = 4.dp).testTag("take_loop_grown"),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // Lot 2: plain words (« boucle », « ↶ » meant nothing to a beginner); the Mode simple says only what it does.
-            Text(
-                // Lot C10 (SONS-51): the same plain words in Simple and Pro (the Pro ones spoke of « ↶ » and of the song's
-                // parts; a longer part shows in the song itself, and ↶ Annuler still gives the one bar back).
-                tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence."),
-                style = MaterialTheme.typography.bodySmall, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            TextButton(onClick = rhythmVm::dismissTakeLoop) { Text(tr("Compris")) }
-        }
-    }
+    if (!showLive && !showTimeline && !showLivePads) TakeLoopLine(rhythmVm, landscape, top = { topBarEnd })
     // Lot C09 (CMA-29, SEA-04): « Fait : … · Annuler » lies over the top bar, its bottom on the bar's, never over the
     // page (at the page's foot it hid the keys, « Mes fichiers », the blocks). While a take runs it keeps away and its
     // message is let go, not kept: after the take, its « Annuler » would undo the take, not what it names.
@@ -4709,6 +4681,12 @@ private fun openUri(context: Context, uri: Uri) {
 internal fun musicStoppedForHome(saved: Boolean): String =
     "■ " + tr("Arrêté") + if (saved) " · " + tr("Ton morceau est sauvegardé.") else ""
 
+/** T12-01: what is said on the way home: the music stopped ([musicStoppedForHome]), an export still running, or both. */
+internal fun saidForHome(musicStopped: Boolean, saved: Boolean, exporting: Boolean): String = listOfNotNull(
+    if (musicStopped) musicStoppedForHome(saved) else null,
+    if (exporting) tr("Ton export continue.") else null,
+).joinToString("\n")
+
 /**
  * Drums, acid, every instrument track in its colour, then the remix. Tour 8 (D7): the Sons page's rule (tracksUiOf's
  * filter) is the one source of the tracks named: the first track deleted and still blank, or hidden by a tutorial
@@ -4727,6 +4705,24 @@ fun mixerStrips(p: com.pocketstudio.model.Project, hideFirst: Boolean = false): 
             p.remix.takeIf { it.setId != null }?.let { com.pocketstudio.app.mixer.StripInfo(3, it.name.ifBlank { "Remix" }, com.pocketstudio.app.remix.SONG_COLOR) }
                 ?: com.pocketstudio.app.mixer.StripInfo(3, "Remix")
         )
+
+/**
+ * T12-40: the Pro console's strips: [mixerStrips] without the acid and the remix a song does not have. One stays when
+ * the song plays it, when something was set on it (its fader, its effects, an automation), so no setting is out of
+ * reach, and the acid's all along a tutorial (U27: its steps point at it before its first note).
+ */
+internal fun songStrips(p: Project, hideFirst: Boolean = false, tuto: Boolean = false): List<com.pocketstudio.app.mixer.StripInfo> {
+    fun touched(ch: Int) = p.automation.any { it.target.ch == ch } ||
+        p.mixer.channels.getOrNull(ch).let { it != null && it != com.pocketstudio.model.Channel() }
+    return mixerStrips(p, hideFirst).filter { s ->
+        when (s.ch) {
+            1 -> tuto || acidPlays(p) || touched(1)
+            // The live pads play through the Remix strip too.
+            3 -> !p.remix.setId.isNullOrEmpty() || p.live.all.any { it != null } || touched(3)
+            else -> true
+        }
+    }
+}
 
 /** What the effects box does, wherever it shows (one box for every sound). */
 fun effectsActions(vm: RhythmViewModel): MixerActions = MixerActions(
@@ -5412,6 +5408,141 @@ internal fun ghostNotes(p: Project, shown: Int): List<com.pocketstudio.model.Not
     return (0 until (steps * com.pocketstudio.model.NoteClip.TICKS_PER_STEP + length - 1) / length).flatMap { k ->
         bass.notes.notes.map { it.copy(start = it.start + k * length) }
     }.filter { it.start < steps * com.pocketstudio.model.NoteClip.TICKS_PER_STEP }
+}
+
+/** What a tutorial's step shows or moves on the drum grid (out of [AppRoot], whose compiled method is at its size limit). */
+@Composable
+private fun TutoGridHints(tuto: com.pocketstudio.app.tuto.TutoController, tutoUi: com.pocketstudio.app.tuto.TutoUi?, rhythmVm: RhythmViewModel) {
+    // Testers (lot « tuto 5 »): « Copier sur les mesures suivantes » next: offered over the grid too, where the eyes are.
+    val tutoCopy = (tutoUi?.need as? com.pocketstudio.model.tuto.TutoNeed.Copy)?.role
+    LaunchedEffect(tutoCopy) {
+        com.pocketstudio.app.tuto.TutoHints.copy = if (tutoCopy != null) tuto::fulfilNeed else null
+        com.pocketstudio.app.tuto.TutoHints.copyOnGrid = tutoCopy == "hat"
+    }
+    // The hits to take away left on another pad only (« Caisse » done, « Charley » next): that pad shown, said.
+    val tutoErase = com.pocketstudio.app.tuto.TutoHints.erase
+    val tutoPad by remember(rhythmVm) { rhythmVm.transport.map { it.selectedPad }.distinctUntilChanged() }.collectAsStateWithLifecycle(rhythmVm.transport.value.selectedPad)
+    // Tour 6, seat D a (chapter 12, screen 177): « → <pad> » says the pad the grid turned to; another pad put on the grid
+    // within that moment (the next step's cymbal) is the one named.
+    LaunchedEffect(tutoPad) {
+        val said = com.pocketstudio.app.tuto.TutoHints.banner ?: return@LaunchedEffect
+        if (!said.startsWith("→ ")) return@LaunchedEffect
+        val shown = "→ " + com.pocketstudio.app.rhythm.padName(rhythmVm.project.value, tutoPad)
+        if (said != shown) com.pocketstudio.app.tuto.TutoHints.banner = shown
+    }
+    LaunchedEffect(tutoErase, tutoPad) {
+        val left = tutoErase?.filterValues { it.isNotEmpty() }?.keys ?: return@LaunchedEffect
+        if (left.isEmpty() || tutoPad in left) return@LaunchedEffect
+        kotlinx.coroutines.delay(com.pocketstudio.app.tuto.TUTO_TURN_MS)
+        val next = left.min()
+        rhythmVm.selectPad(next)
+        com.pocketstudio.app.tuto.TutoHints.banner = "→ " + com.pocketstudio.app.rhythm.padName(rhythmVm.project.value, next)
+    }
+    LaunchedEffect(tutoUi?.demoCells, tutoUi?.fade) {
+        com.pocketstudio.app.tuto.TutoHints.fading = tutoUi?.demoCells?.let { (lane, cells) -> Triple(lane, cells, tutoUi?.fade ?: 0f) }
+    }
+    // A drum step shows its pad on the grid (its dotted cells in sight), without leaving the screen shown.
+    // F01 (GRILLE-PAD): the pad the card names (a roll's own role, the dotted cells' pad), not always the step's first.
+    LaunchedEffect(tutoUi?.current?.id) { tutoGridPad(tuto.place(), tutoUi?.pad)?.let(rhythmVm::selectPad) }
+}
+
+/** The line of a one-bar loop grown to four by the take under way; [top]: the top bar's end, in pixels. */
+@Composable
+private fun TakeLoopLine(rhythmVm: RhythmViewModel, landscape: Boolean, top: () -> Int) {
+    // Lot C01 (SONS-48): the four bars' line floats over the page's top, under the top bar: in the top bar it made the
+    // page shorter at the take's start, and the keys moved under the finger.
+    val loopGrown by rhythmVm.takeLoopGrown.collectAsStateWithLifecycle()
+    val loopSong by rhythmVm.takeLoopSong.collectAsStateWithLifecycle()
+    // Lot C10 (SONS-51): the line speaks of the take under way; once it is finished, the line goes.
+    val loopTaking by rhythmVm.recording.collectAsStateWithLifecycle()
+    if (loopGrown && loopTaking) {
+        // Said where the eyes are during the count-in, without a window in front of the keys.
+        // At least the tracks row it lies over, so no edge of it shows under the line.
+        Row(
+            Modifier.offset { androidx.compose.ui.unit.IntOffset(0, top()) }.fillMaxWidth().heightIn(min = 56.dp).background(Neon.Surface).windowInsetsPadding(SIDE_INSETS).padding(start = 12.dp, end = 4.dp).testTag("take_loop_grown"),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f).padding(vertical = 4.dp)) {
+                Text(
+                    // Lot C10 (SONS-51): the same plain words in Simple and Pro, without « ↶ » (↶ Annuler still gives the one bar back).
+                    tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence."),
+                    style = MaterialTheme.typography.bodySmall, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
+                )
+                // T12-68: the loop is longer now, and the song's parts that play it with it: said, never silently.
+                Text(
+                    tr("Ta boucle fait maintenant 4 mesures.") + if (loopSong) " " + tr("Les parties du morceau qui la jouent s'allongent aussi.") else "",
+                    style = MaterialTheme.typography.bodySmall, color = Neon.Amber, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag("take_loop_longer"),
+                )
+            }
+            TextButton(onClick = rhythmVm::dismissTakeLoop) { Text(tr("Compris")) }
+        }
+    }
+}
+
+/** T17-74: the audio tracks that hold a take or a file, by name, over a song without a part yet; a touch opens one. */
+@Composable
+private fun LaidAudioTracks(p: Project, open: (Int) -> Unit) {
+    val laid = p.audioTracks.filter { it.clip != null }
+    if (laid.isEmpty()) return
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 12.dp).testTag("laid_audio_tracks"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(tr("Pistes audio"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        laid.forEach { t ->
+            TextButton(onClick = { open(t.id) }, modifier = Modifier.heightIn(min = 48.dp).testTag("laid_audio_${t.id}")) {
+                Text(com.pocketstudio.model.DefaultNames.shown(t.name), color = com.pocketstudio.app.audiotracks.audioTrackColor(t), maxLines = 1)
+            }
+        }
+    }
+}
+
+/**
+ * T17-75: the sounds kept from the synth, Plaits and the acid (their own favourites, not the library's files), at the top
+ * of « Ma bibliothèque ». A touch puts one on the track written beside it ([track], the one shown), then [done].
+ */
+@Composable
+private fun KeptSynthSounds(vm: RhythmViewModel, track: String, done: () -> Unit) {
+    val kept by vm.favorites.collectAsStateWithLifecycle()
+    if (kept.synth.isEmpty() && kept.plaits.isEmpty() && kept.acid.isEmpty()) return
+    val context = LocalContext.current
+    val acid = com.pocketstudio.model.DefaultNames.shown(com.pocketstudio.model.DefaultNames.ACID)
+    // Under the clock and the notch, as the library's own header; a third of the screen at most, the library below.
+    Column(
+        Modifier.fillMaxWidth().background(Neon.Surface)
+            .windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing.only(androidx.compose.foundation.layout.WindowInsetsSides.Top + androidx.compose.foundation.layout.WindowInsetsSides.Horizontal))
+            .heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp / 3).dp)
+            .verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp).testTag("library_kept_synth"),
+    ) {
+        Text(tr("Sons de synthé gardés"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text(tr("Touche un son : il va sur la piste écrite à côté."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+        val row = @Composable { name: String, to: String, tag: String, put: () -> Unit ->
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = androidx.compose.ui.semantics.Role.Button) { put(); done() }.testTag(tag),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                Text("→ $to", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.widthIn(max = 140.dp))
+            }
+        }
+        kept.synth.forEachIndexed { i, s -> row(s.name, track, "library_kept_synth_$i") { vm.applySynthFavorite(i) } }
+        kept.plaits.forEachIndexed { i, s ->
+            row(s.name, track, "library_kept_plaits_$i") {
+                val engine = com.pocketstudio.model.InstrumentTrack.ENGINE_PLAITS
+                val playsIt = vm.project.value.track(vm.selectedTrack.value).engine == engine
+                // The track may play another engine: the sound first, then the engine that plays it.
+                vm.applyPlaitsFavorite(i, confirmed = !playsIt)
+                if (!playsIt) vm.selectSynthEngine(engine)
+            }
+        }
+        kept.acid.forEachIndexed { i, s ->
+            row(s.name, acid, "library_kept_acid_$i") {
+                vm.applyAcidSound(s.sound)
+                Toast.makeText(context, tr("Nouveau son : %s", s.name), Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
 }
 
 /** The project's Acid 303 plays somewhere (a step on in one of its parts): its row is shown. */

@@ -205,6 +205,7 @@ private fun RowScope.EditorChip(label: String, sub: String, color: Color, select
  */
 @Composable
 internal fun StructureSwitch(parts: Boolean, timelineEnabled: Boolean = true, setParts: (Boolean) -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val labels = listOf(false to tr("Ligne du temps"), true to tr("Parties"))
     val base = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
     val measurer = rememberTextMeasurer()
@@ -230,11 +231,14 @@ internal fun StructureSwitch(parts: Boolean, timelineEnabled: Boolean = true, se
         ) {
             labels.forEach { (isParts, label) ->
                 val on = parts == isParts
-                // An empty song has no timeline to show yet: its half waits, dimmed.
+                // An empty song has no timeline to show yet: its half waits, dimmed, and says what it waits for (T17-49).
                 val enabled = isParts || timelineEnabled
                 Box(
                     Modifier.heightIn(min = 40.dp).clip(RoundedCornerShape(20.dp)).background(if (on) Neon.Cyan else Color.Transparent)
-                        .selectable(selected = on, enabled = enabled, role = Role.Tab) { setParts(isParts) }
+                        .selectable(selected = on, role = Role.Tab) {
+                            if (enabled) setParts(isParts)
+                            else android.widget.Toast.makeText(context, tr("Ajoute d'abord une partie au morceau"), android.widget.Toast.LENGTH_SHORT).show()
+                        }
                         .padding(horizontal = pad)
                         .testTag(if (isParts) "structure_parts" else "structure_timeline"),
                     contentAlignment = Alignment.Center,
@@ -308,7 +312,6 @@ private fun simplePlusEntries(
     files: (() -> Unit)?,
 ): List<PlusEntry> = listOfNotNull(
     home?.let { PlusEntry("home", Icons.Filled.Home, tr("Accueil"), tr("Continuer, nouveau morceau, Remix…"), open = it) },
-    PlusEntry("projects", Icons.Filled.FolderOpen, tr("Mes projets"), tr("Ouvrir, créer, dupliquer, partager un morceau"), open = projects),
     files?.let { PlusEntry("files", Icons.Filled.Folder, tr("Mes fichiers"), tr("Retrouver et partager : M4A, WAV, vidéo, .zip"), open = it) },
     PlusEntry("voice", Icons.Filled.Mic, tr("Enregistrer ma voix"), tr("Le micro enregistre par-dessus ta musique, pile en rythme."), open = ways.voice),
     PlusEntry("library", Icons.Filled.LibraryMusic, tr("Bibliothèque de sons"), tr("Écouter et choisir des sons"), open = ways.library),
@@ -317,6 +320,8 @@ private fun simplePlusEntries(
     PlusEntry("Aide", Icons.AutoMirrored.Filled.HelpOutline, tr("Aide"), tr("Le Guide, Mon premier morceau, les mots de la musique"), page = ToolPage.Aide),
     PlusEntry("Reglages", Icons.Filled.Settings, tr("Réglages"), tr("Langue, thème, taille, son, mode simple"), page = ToolPage.Reglages),
     PlusEntry("mode", Icons.Filled.ToggleOn, tr("Passer en mode Pro"), tr("Les cinq espaces : Structure, Sons, Mix, Live, Plus"), open = { setSimple(false) }),
+    // T17-70: ⋮ then « Mes projets », two touches of the thumb of one hand (it was the page's first tile, at the top).
+    PlusEntry("projects", Icons.Filled.FolderOpen, tr("Mes projets"), tr("Ouvrir, créer, dupliquer, partager un morceau"), open = projects),
     // BARRE-5, DIALOG-98 (after tour 7's A11): « Remix » stands just before « Live », low on the page, so either thumb
     // reaches it, with or without « Mes fichiers »; « Signaler un bug » moved up
     // beside the other tools, out of the tiles under the thumbs.

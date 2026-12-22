@@ -11,6 +11,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -124,6 +126,8 @@ class AudioTracksActions(
     /** Step 7e: « Garder dans ma bibliothèque » (a track's clip). */
     val keepInLibrary: (Int) -> Unit = {},
     val add: () -> Unit = {},
+    /** T17-66: « Enregistrer » without a track yet: the take makes it. Null: no such button. */
+    val recordNew: (() -> Unit)? = null,
     val remove: (Int) -> Unit = {},
     val rename: (Int, String) -> Unit = { _, _ -> },
     val setColor: (Int, Int) -> Unit = { _, _ -> },
@@ -194,6 +198,15 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
                     style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
                 )
                 ListeningAdvice(ui.listening)
+                if (ui.recording == null) actions.recordNew?.let { record ->
+                    Button(
+                        onClick = record, colors = ButtonDefaults.buttonColors(containerColor = Neon.Red),
+                        contentPadding = RECORD_PADDING, modifier = Modifier.heightIn(min = 48.dp).testTag("audio_record_new"),
+                    ) {
+                        Icon(Icons.Filled.FiberManualRecord, contentDescription = null, Modifier.size(16.dp))
+                        Text(" " + tr("Enregistrer"))
+                    }
+                }
             }
         }
         // The tracks, then the button for one more: in two columns on a tablet.
@@ -323,14 +336,22 @@ private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTr
     NeonCard(accent = Neon.Red, modifier = Modifier.testTag("audio_recording").bringIntoViewRequester(inSight)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Filled.FiberManualRecord, contentDescription = null, tint = Neon.Red)
-            Text(
-                when {
-                    !rec.waiting -> tr("Enregistrement : %.1f s", rec.seconds)
-                    rec.beatsLeft > 0 -> tr("Décompte : %d… la prise commence sur le premier temps", rec.beatsLeft)
-                    else -> tr("Décompte… la prise commence sur le premier temps")
-                },
-                style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f),
-            )
+            Box(Modifier.weight(1f)) {
+                // T17-25: the count-in's words, the longest, keep their room all along, so « Arrêter et garder » and
+                // « Annuler » stay put under the finger when the take starts.
+                Text(
+                    tr("Décompte : %d… la prise commence sur le premier temps", 8), style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.alpha(0f).clearAndSetSemantics {},
+                )
+                Text(
+                    when {
+                        !rec.waiting -> tr("Enregistrement : %.1f s", rec.seconds)
+                        rec.beatsLeft > 0 -> tr("Décompte : %d… la prise commence sur le premier temps", rec.beatsLeft)
+                        else -> tr("Décompte… la prise commence sur le premier temps")
+                    },
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
         }
         val where = if (rec.song) tr("tout le morceau") else tr("la partie %s", ui.sceneTitle)
         Text(listOfNotNull(track?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }, tr("sur %s", where)).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)

@@ -934,6 +934,38 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Je quitte le studio pendant une découpe et j'y reviens : le Remix s'ouvre sur sa page, et “Découper la chanson” ouvre la chanson de mon projet. »
 - Test : `Cherche18RemixChansonAPartTest#theProjectsCutIsNotStillOpenAfterHome`, `#anotherSongsCutIsNotStillOpenAfterHome` (témoin vert : `#control_closedFirstTheRemixPageCutsTheProjectsSong`)
 
+### C18-remix-133 (grave) : chanter l'Intro après un Refrain pris un peu en avance coupe et perd la prise de l'Intro, et retire la voix du Refrain
+
+- Écran : partout, le ● du haut avec le micro, dans un morceau. Gestes : montrer le Refrain, ●, chanter en partant un peu avant le « 1 » (40 ms suffisent), ■ ; montrer l'Intro (la partie juste avant), ●, chanter 8 secondes, ■.
+- On voit : la prise de l'Intro remplace celle du Refrain sur la piste « Voix », sans un mot. Et de ces 8 secondes il reste 0,27 s, la fin : le début n'est jamais écrit, ni « Prises », ni « Annuler » ne le rendent. S'il reste moins d'un dixième de seconde, l'appli dit « La prise est trop courte ou le micro n'a rien donné. ». La voix du Refrain, elle, se retrouve dans « Prises ». Le Refrain chanté pile sur le « 1 », tout va bien.
+- Cause : `rhythm/TakeVault.kt:123-139` (`store`) avance le début du clip de croches entières pour garder la levée (voulu, `docs/DECISIONS.md:726`), donc le clip du Refrain commence dans l'Intro. `PM/Takes.kt:111-114` (`micTrackFor`) croit alors reprendre le même passage et rend la même piste ; `PM/Takes.kt:18-19` (`takeStart`) garde le début de l'ancienne prise ; `rhythm/RhythmViewModel.kt:2680` (`cutFrames`) coupe tout ce qui est chanté avant. Règle écrite : « jamais une autre prise » (`docs/DECISIONS.md:216`).
+- Acceptation : « Je chante le Refrain, puis l'Intro : les deux voix restent dans le morceau, et l'Intro est gardée du début à la fin. »
+- Test : `Cherche18RemixVoixEnAvanceTest#theIntroSungAfterTheRefrainIsKeptWhole`, `#singingTheIntroNeverTakesTheRefrainAway` (témoin vert : `#control_onTimeTheIntroIsKeptWhole`, `#control_onTimeTheRefrainStaysWhenTheIntroIsSung`)
+
+### C18-remix-134 (gêne) : rechanter une partie prise un peu en avance ajoute une seconde voix, et les deux chantent ensemble
+
+- Écran : partout, le ● du haut avec le micro, dans un morceau. Gestes : montrer le Refrain, ●, chanter en partant un peu avant le « 1 », ■ ; encore ● sur le Refrain, rechanter, ■.
+- On voit : la seconde prise part sur une nouvelle piste « Voix », et les deux voix se jouent l'une sur l'autre ; l'ancienne s'entend aussi pendant qu'on rechante. Chantée pile sur le « 1 », la seconde remplace la première. « Nouvelle prise », sur la piste, remplace bien.
+- Cause : comme C18-remix-133 : le clip, avancé pour garder la levée, commence dans la partie d'avant, donc `PM/Takes.kt:111-115` (`micTrackFor`) ne reconnaît plus le même passage et prend une piste vide ; seule la piste enregistrée est coupée pendant la prise (`rhythm/RhythmViewModel.kt:2610-2612`).
+- Acceptation : « Je rechante le Refrain : la nouvelle voix prend la place de l'ancienne, même si j'étais parti un peu avant le “1”. »
+- Test : `Cherche18RemixVoixEnAvanceTest#singingTheRefrainAgainReplacesIt` (témoin vert : `#control_onTimeTheRefrainIsReplaced`)
+
+### C18-remix-135 (gêne) : allonger l'Intro décale le Refrain, mais pas sa voix si elle part un peu avant le « 1 »
+
+- Écran : Morceau. Gestes : chanter le Refrain en partant un peu avant le « 1 », puis toucher « + » sur les répétitions de l'Intro.
+- On voit : le Refrain part quatre mesures plus tard, sa voix reste où elle était : elle chante sur l'Intro. « Annuler » remet tout. Chantée pile sur le « 1 », la voix suit.
+- Cause : `PM/Arrangement.kt:41-50` (`followArrangement`) attache le clip à la partie où il commence ; avancé par la levée (`rhythm/TakeVault.kt:123-139`), il commence dans l'Intro. Déplacer ou retirer l'Intro passe par le même calcul (lu, non joué).
+- Acceptation : « J'allonge l'Intro : la voix du Refrain se décale avec le Refrain, même si elle part un peu avant le “1”. »
+- Test : `Cherche18RemixVoixEnAvanceTest#aLongerIntroMovesTheRefrainWithItsVoice` (témoin vert : `#control_onTimeALongerIntroMovesTheVoiceToo`)
+
+### C18-remix-136 (gêne) : en 3/4, la basse rejouée sur l'Acid 303 se décale au bout de dix mesures
+
+- Écran : Remix, « Rejouer la basse sur l'Acid 303 ». Gestes : morceau en 3/4 (Morceau, « Réglages du morceau », « Temps par mesure »), une brique de plus de dix mesures, puis ce bouton.
+- On voit : la ligne fait 128 pas, soit dix mesures et deux temps : elle reprend au troisième temps de la mesure 11, et la basse reste décalée jusqu'à la fin de la brique. En 4/4, ou dans une brique plus courte, elle retombe juste.
+- Cause : `rhythm/RhythmViewModel.kt:7221` (`stemToNotes`) borne la ligne à `AcidPattern.MAX_STEPS` (128) sans arrondir à la mesure ; le moteur boucle à cette longueur (`engine/src/main/cpp/core/AcidTrack.cpp:120`). Ailleurs l'appli coupe exprès à des mesures entières (`PM/Scenes.kt:553-562`). « Rejouer la basse en notes » a la même borne à 256, donc le même décalage après 21 mesures (lu, non joué).
+- Acceptation : « En 3/4, la basse de ma chanson rejouée sur l'Acid 303 reste calée sur les mesures jusqu'au bout de la brique. »
+- Test : `Cherche18RemixBasseTroisTempsTest#inThreeBeatsTheBassOfALongBrickLoopsOnTheBar` (témoin vert : `#control_inThreeBeatsTheBassOfAShortBrickLoopsOnTheBar`, `#control_inFourBeatsTheBassOfALongBrickLoopsOnTheBar`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

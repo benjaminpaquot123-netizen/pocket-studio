@@ -107,3 +107,38 @@ class RepRvmExportTest {
         assertEquals("its half file is gone", emptyList<File>(), filesOnDisk())
     }
 
+    private fun failed(vm: RhythmViewModel) = (vm.sampleTask.value as? SampleTask.Failed)?.message
+
+    @Test
+    fun padsThatCannotBeMadeSayWhy() {
+        val vm = open()
+        vm.fillLiveStarter { throw IllegalStateException("no sound") }
+        waitUntil("« Préparation… » stayed") { !vm.liveStarting.value && failed(vm) != null }
+        assertTrue(failed(vm)!!.isNotBlank())
+    }
+
+    @Test
+    fun padsThatNeverComeDoNotHoldPadLive() {
+        val vm = open()
+        vm.fillLiveStarter { kotlinx.coroutines.awaitCancellation() }
+        waitUntil("the set never started") { vm.liveStarting.value }
+        // Two minutes on the app's clock.
+        repeat(1_200) { idle(100) }
+        waitUntil("« Préparation… » stayed") { !vm.liveStarting.value }
+        assertTrue("said why", failed(vm).orEmpty().isNotBlank())
+    }
+
+    @Test
+    fun padsAskedAgainForgetWhyTheyFailed() {
+        val vm = open()
+        vm.fillLiveStarter { throw IllegalStateException("no sound") }
+        waitUntil("« Préparation… » stayed") { !vm.liveStarting.value && failed(vm) != null }
+        val again = kotlinx.coroutines.CompletableDeferred<Unit>()
+        vm.fillLiveStarter { again.await(); emptyMap() }
+        assertTrue("prepared again", vm.liveStarting.value)
+        assertNull("the old failure is no longer shown", failed(vm))
+        again.complete(Unit)
+        waitUntil("« Préparation… » stayed") { !vm.liveStarting.value }
+        assertNull(failed(vm))
+    }
+}

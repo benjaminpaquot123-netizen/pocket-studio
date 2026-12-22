@@ -226,16 +226,16 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixAccordeurTest#theTunerReadsABasssFourStrings`
 
 ### C18-remix-33 (gêne) : la chanson séparée démarre toute seule par-dessus mon morceau
-- Écran : Remix. Gestes : « Écouter » une chanson séparée, puis ▶ du morceau (ou quitter l'appli) pendant qu'elle charge.
+- Écran : Remix. Gestes : « Écouter » une chanson séparée, puis ▶ du morceau pendant qu'elle charge.
 - On voit : le chargement fini, la chanson séparée démarre quand même, par-dessus le morceau.
-- Cause : `remix/RemixViewModel.kt`, `pause()` n'arrête pas le chargement en cours, et la fin de `start()` (`:167-168`) lance toujours la lecture. `ui/AppRoot.kt:4196` promet l'inverse.
+- Cause : `remix/RemixViewModel.kt`, `pause()` (`:211`) n'arrête pas le chargement en cours, et la fin de `start()` (`:167-168`) lance toujours la lecture. `ui/AppRoot.kt:4196` promet l'inverse.
 - Acceptation : « Si je lance mon morceau pendant que « Écouter » charge, la chanson séparée ne démarre pas par-dessus. »
 - Test : `Cherche18RemixEcouteSuiteTest#pausedWhileItLoadsTheSeparatedSongNeverStartsByItself`
 
 ### C18-remix-34 (gêne) : le bout écouté continue après avoir quitté l'atelier ou le tableau, ou après sa suppression
 - Écran : Remix, atelier et tableau des pistes. Gestes : toucher un bout pour l'écouter, puis « ← » ; ou « ⋯ », « Supprimer » ; pareil avec un passage du tableau, puis « ← ».
-- On voit : l'écran est fermé (ou le bout supprimé), le son continue jusqu'à sa fin (60 s au plus), sans bouton pour l'arrêter.
-- Cause : `remix/RemixScreen.kt:337` et `:382` (`onClose` ne fait que fermer), `remix/WorkshopScreen.kt:123`, `:246` (`onRemoved`), `:264` (`removeSong`) ; « Retoucher », juste à côté, arrête bien le son.
+- On voit : l'écran est fermé (ou le bout supprimé), le son continue jusqu'à sa fin (60 s au plus) ; plus aucun bouton d'arrêt sous les yeux, il faut lancer autre chose.
+- Cause : `remix/RemixScreen.kt:335` et `:381` (`onClose` ne fait que fermer), `remix/WorkshopScreen.kt:123`, `:246` (`onRemoved`), `:263` (`removeSong`) ; « Retoucher », juste à côté, arrête bien le son.
 - Acceptation : « Quand je quitte l'atelier ou le tableau des pistes, ou que je supprime le bout que j'écoute, le son s'arrête. »
 - Test : `Cherche18RemixAtelierTest#leavingTheWorkshopStopsThePieceHeard`, `#deletingThePieceHeardStopsIt`, `#leavingTheTracksBoardStopsThePassageHeard`
 
@@ -256,21 +256,21 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 ### C18-remix-37 (détail) : un bout que j'ai renommé perd son nom sur le pad
 - Écran : Remix, atelier. Gestes : renommer un bout « Refrain », le mettre sur un pad du Live.
 - On voit : le pad s'appelle « Voix 1 » (sa couleur, elle, suit).
-- Cause : `remix/StemBoardRouter.kt:395` (`nextName` : le nom de l'atelier n'est jamais lu) ; mêmes lignes `:258`, `:272`, `:285` pour les autres destinations.
+- Cause : `remix/StemBoardRouter.kt:395` (`nextName` : le nom de l'atelier n'est jamais lu) ; même oubli `:258`, `:272`, `:285`, `:330` et `:534` pour les autres destinations (lu, non joué).
 - Acceptation : « Quand je pose un bout que j'ai nommé « Refrain », le pad s'appelle « Refrain ». »
 - Test : `Cherche18RemixEnvoisSuiteTest#aRenamedPieceKeepsItsNameOnThePad`
 
 ### C18-remix-38 (détail) : importer un passage propose plus de mesures qu'il n'en reste
 - Écran : mettre une chanson dans le projet, « Un passage ». Gestes : chanson de 20 mesures, départ à la mesure 17.
 - On voit : « 8 mesures » proposées et demandées ; il n'en reste que 4.
-- Cause : `remix/SongImportSheet.kt:99-102` (la longueur ne regarde ni la fin de la chanson ni le départ).
+- Cause : `remix/SongImportSheet.kt:99-102` (la longueur ne regarde ni la fin de la chanson ni le départ ; la durée écrite dessous, elle, est juste).
 - Acceptation : « Quand je choisis un passage, l'appli ne me propose jamais plus de mesures qu'il n'en reste. »
 - Test : `Cherche18RemixEnvoisSuiteTest#aPassageNeverAsksForMoreBarsThanTheSongHasLeft`
 
 ### C18-remix-39 (détail) : « Générer un son » ne s'annule pas pendant la vérification du modèle
 - Écran : Générer un son. Gestes : « Générer », regarder pendant « Vérification du modèle… ».
 - On voit : aucun bouton « Annuler » ; il n'arrive qu'à l'étape d'après.
-- Cause : `generate/GenerateScreen.kt:205` (l'état `Checking` n'a pas de bouton).
+- Cause : `generate/GenerateScreen.kt:205` (l'état `Checking` n'a pas de bouton) ; `generate/GenerateViewModel.kt:146` ne lit l'annulation qu'une fois le calcul lancé.
 - Acceptation : « Dès que j'ai lancé la fabrication d'un son, je peux l'annuler. »
 - Test : `Cherche18RemixChansonTest#theCheckOfTheSoundModelCanBeCancelled`
 
@@ -281,6 +281,27 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je choisis de nouveau une chanson sous un autre nom, je la retrouve sous ce nom. »
 - Test : `Cherche18RemixChansonTest#theSameSongSeparatedAgainUnderItsNewNameTakesIt`
 
+### C18-remix-41 (gêne) : « Rien n'a été joué pendant la prise. » alors que des coups ont changé
+- Écran : Rythme, prise de pads. Gestes : un rythme déjà écrit, ● Enregistrer, retaper un coup qui est déjà là, plus doucement, arrêter.
+- On voit : « Rien n'a été joué pendant la prise. », sans « Garder » ni « Refaire » ; la force du coup a pourtant changé.
+- Cause : `rhythm/RhythmViewModel.kt:9715` (un coup rejoué n'est pas noté) et `:9914` (`takeReplacedHits` pas regardé).
+- Acceptation : « Quand je rejoue par-dessus un rythme déjà écrit, ma prise n'est pas dite vide, et je peux la garder ou la refaire. »
+- Test : `Cherche18RemixPriseTest#aTakeThatReplaysHitsAlreadyThereIsNotSaidToBeEmpty`
+
+### C18-remix-42 (détail) : « Ta prise : 4 notes » pour une seule note écrite
+- Écran : Clavier, prise de notes. Gestes : ● Enregistrer, rejouer la même touche au même endroit à chaque tour de boucle, arrêter.
+- On voit : le compte monte d'une note par tour ; la piste n'en a qu'une.
+- Cause : `rhythm/RhythmViewModel.kt:10067` (`noteTaken` ajoute la note sans enlever celle de la prise qu'elle remplace).
+- Acceptation : « Le nombre de notes que l'appli annonce pour ma prise est celui des notes que je retrouve sur la piste. »
+- Test : `Cherche18RemixPriseTest#aNotePlayedAgainOnEachPassIsCountedOnce`
+
+### C18-remix-43 (détail) : l'accordeur est vert et dit « trop haut de 5 cents »
+- Écran : Audio, Accordeur. Gestes : jouer une note presque juste (entre 4,5 et 5 cents d'écart).
+- On voit : la note et l'aiguille vertes (juste), et dessous « trop haut de 5 cents ».
+- Cause : `analysis/AnalysisViews.kt:109` (écart exact) et `:132-134` (écart arrondi).
+- Acceptation : « Quand l'accordeur passe au vert, il dit « juste ». »
+- Test : `Cherche18RemixJusteTest#aNoteShownInTuneIsNotSaidTooHigh`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -290,6 +311,8 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 5. Appli tuée deux fois pendant une séparation : le message « interrompue » serait perdu (`remix/SeparationJob.kt`, `markRunning` et `recover`).
 6. Générer un son : texte coupé à 300 caractères sans le dire (`generate/GenerateViewModel.kt:65`).
 7. Générer un son : appli tuée, le son fabriqué et le texte sont perdus (seulement en mémoire, `generate/GenerateViewModel.kt`).
+8. Accordeur : la dernière note reste affichée dans le silence, sans fin, alors que le code promet « un moment » (`rhythm/RhythmViewModel.kt:8945-8946`) ; non jouable sans le vrai micro.
+9. Partager : aucun rappel des droits quand la chanson n'est là que par des bouts posés (`remix/RightsNotice.kt`, `setId == null`) ; voulu ou non, à trancher.
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

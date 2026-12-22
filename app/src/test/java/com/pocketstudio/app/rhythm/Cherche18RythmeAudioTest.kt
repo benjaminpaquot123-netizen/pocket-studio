@@ -76,6 +76,9 @@ class Cherche18RythmeAudioTest {
     @After
     fun tearDown() {
         sink.gate?.countDown()
+        // A microphone a defect left open (aTakeCancelledWhileTheMicrophoneOpensClosesIt) must not hold the tests after it.
+        sink.opened.forEach { TakeVault.app.discard(it) }
+        repeat(10) { pass(50); Thread.sleep(5) }
         NativeEngine.sink = null
         ShadowMediaCodec.clearCodecs()
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
@@ -133,6 +136,18 @@ class Cherche18RythmeAudioTest {
         ShadowMediaExtractor.addTrack(DataSource.toDataSource(app, Uri.fromFile(file), null), format, data)
         return Uri.fromFile(file)
     }
+
+    /** A recorded take, its track then given what [replace] brings; the names left in « Prises ». */
+    private fun takesAfter(replace: (RhythmViewModel, Int) -> Unit): List<String> {
+        val vm = open(withClip(clip.copy(name = "Voix", take = 1)), "a.wav")
+        val id = vm.project.value.audioTracks[0].id
+        replace(vm, id)
+        waitUntil("the track kept its take") { vm.project.value.audioTracks[0].clip?.file != "a.wav" }
+        return vm.project.value.audioTracks[0].otherTakes.map { it.file }
+    }
+
+    @Test
+    fun aFilePutOverATakeLeavesItInTheTakes() = assertEquals(listOf("a.wav"), takesAfter { vm, id -> vm.importAudio(id, soundFile()) })
 
     private fun midiFile(content: ByteArray): Uri = Uri.fromFile(File(app.cacheDir, "c18.mid").apply { writeBytes(content) })
 

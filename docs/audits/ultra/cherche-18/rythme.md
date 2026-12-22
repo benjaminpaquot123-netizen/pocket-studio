@@ -2133,6 +2133,30 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Si j'appuie sur ■, rien ne démarre après.
 - Test rouge : `Cherche18RythmeQuitteTest#theStopOfAControllerForgetsAPlayWaitingForTheSong`
 
+### C18-rythme-273 (gêne) « Fill à la fin » touché deux fois écrit deux fills à la suite
+- Écran : Morceau, fiche d'une partie d'au moins trois mesures avec de la batterie.
+- Gestes : « Fill à la fin » ; la fiche reste ouverte sur la partie ; « Fill à la fin » encore.
+- Vu : Le bouton n'est pas grisé et redit « Fait ». La partie finit sur deux mesures de fill à la suite, trois au troisième toucher ; chaque toucher prend une scène et une partie de plus.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/PartIntents.kt:215-245` : le garde-fou (`isFillPart(part)`) regarde la partie touchée, alors que le fill est devenu la partie d'après ; même oubli pour griser le bouton (`app/src/main/java/com/pocketstudio/app/session/PartSheet.kt:196`).
+- Acceptation : Si ma partie finit déjà sur son fill, le bouton est grisé et rien ne s'ajoute.
+- Test rouge : `Cherche18RythmeModelDeuxFoisTest#aFillAskedTwiceForTheSamePartIsWrittenOnce`
+
+### C18-rythme-274 (gêne) « Fichier son » sur une piste qui a une prise fait disparaître cette prise de « Prises »
+- Écran : Voix, une piste audio avec une prise.
+- Gestes : Enregistrer une prise, puis « Fichier son » sur la même piste et choisir un fichier.
+- Vu : Le fichier prend la place de la prise, qui n'est pas rangée dans « Prises », alors que « Nouvelle prise » y garde celle qu'elle remplace. Seul Annuler la ramène.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2246` (`putClip` écrit `it.copy(clip = clip)` sans toucher aux prises) ; la prise enregistrée, elle, passe par `withTake` (`project-model/src/main/kotlin/com/pocketstudio/model/Takes.kt:81-85`). Même fonction que 43 et 44.
+- Acceptation : Quand je pose un fichier sur ma voix, ma prise reste dans « Prises », à un toucher.
+- Test rouge : `Cherche18RythmeAudioTest#aFilePutOverATakeLeavesItInTheTakes`
+
+### C18-rythme-275 (détail) « Variation » d'une partie au nom long donne deux scènes du même nom
+- Écran : Morceau, une partie dont la scène a un nom de 19 ou 20 caractères.
+- Gestes : Renommer la scène « Refrain avec choeurs », puis « Variation » sur sa partie.
+- Vu : La copie porte exactement le même nom que l'original : rien ne les distingue dans les listes.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/PartIntents.kt:151-153` : le numéro libre est trouvé, puis coupé avec la fin du nom (`take(Scene.MAX_LABEL)`).
+- Acceptation : Une variation a toujours son propre nom, même quand celui de ma partie est long.
+- Test rouge : `Cherche18RythmeModelDeuxFoisTest#theVariationOfALongNameHasItsOwnName`
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2166,6 +2190,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Pads live (prouvé rouge) : en 5/4, 6/4 ou 7/4, une prise de 16 mesures mise sur un pad est coupée à 64 temps, donc avant sa fin, sans un mot. Cause : `app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt:226` borne à `LivePads.MAX_BEATS`, alors que la prise accepte 16 mesures (`:255`). Acceptation : ma prise s'entend jusqu'à sa dernière mesure. Test : `Cherche18RythmeLongueursTest#aLongTakeInFiveFourKeepsItsLastBarsOnItsPad`.
 - Mixeur, courbes le long du morceau (lu, pas prouvé) : « 1 point par temps (¼ de mesure) » se lit aussi en 3/4 et en 5/4, où un temps n'est pas un quart de mesure. Cause : `app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt:609` et `:618`.
 - « Ma bibliothèque » (prouvé rouge) : si la liste des sons gardés est abîmée ou illisible une seule fois, l'ouverture de la bibliothèque efface aussi tous les sons gardés depuis plus d'une heure ; un son qu'aucun projet n'utilise est perdu. Perte grave, mais rare : aucun geste connu n'abîme cette liste. Cause : `project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt:179-185` (`cleanUp` prend pour orphelin tout son absent d'une liste illisible, lue comme vide), appelé avant la lecture par `app/src/main/java/com/pocketstudio/app/library/MySoundLibrary.kt:36-40`. L'atelier a eu la même faille, déjà corrigée (`docs/audits/ultra/tour-9-atelier-rangement-relecture.md:8`). Acceptation : même si ma liste est abîmée, aucun de mes sons n'est effacé du téléphone. Test rouge : `Cherche18RythmeModelMesSonsTest#aDamagedListLeavesTheSoundsOnDisk`.
+- Éditeur de notes (prouvé rouge) : faire glisser une seule note change aussi ce que le doigt n'a pas touché. (a) Une note hors de la grille (jouée, humanisée), montée ou descendue tout droit, saute aussi dans le temps sur la grille et oublie sa place jouée. (b) Avec une gamme choisie et « Verrouiller la gamme » éteint, une note hors gamme glissée de côté change de hauteur, alors que l'écran dit que la gamme ne déplace pas les notes déjà posées. À plusieurs notes choisies, tout reste juste. Cause : `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt:1428-1432`, qui cale le résultat et non le mouvement (le groupe, lui, le fait bien : `:1283`). Acceptation : quand je monte une note, elle ne bouge pas dans le temps ; quand je la décale, elle garde sa hauteur. Tests rouges : `Cherche18RythmeNoteGlisseeTest#aNoteMovedStraightUpKeepsItsPlaceInTime`, `#aNoteMovedSidewaysKeepsItsPitch`.
 
 ## Pas regardé
 
@@ -2176,4 +2201,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 18 graves, 167 gênes, 82 détails, 17 soupçons
+Total : 18 graves, 169 gênes, 83 détails, 17 soupçons

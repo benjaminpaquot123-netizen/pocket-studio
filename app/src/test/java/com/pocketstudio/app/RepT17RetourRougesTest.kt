@@ -28,8 +28,11 @@ import com.pocketstudio.app.record.TakeSource
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.app.ui.AppRoot
+import com.pocketstudio.model.AudioClip
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.ui.PocketStudioTheme
@@ -475,5 +478,75 @@ class RepT17RetourRougesTest {
         tap("padlive_back")
         setup(on("projects"), "« ← » ne rend pas « Mes projets »")
         assertTrue("T17-08 : de retour à « Mes projets », la musique de Pad Live joue encore", shell.reached(5_000) { !h.vm.transport.value.playing })
+    }
+
+    // --- Found by the second fresh review -----------------------------------------------------------
+
+    /** T17-11, the « ● »: « Pads » and « Clavier » open their screen for the take, Retour gives back where « ● » was touched. */
+    @Test
+    fun t17_11_backFromTheTakeOfThePadsGivesTheSongBack() = backFromTheTake("tab_simple_Morceau", "record_choice_pads", "simple_tracks")
+
+    @Test
+    fun t17_11_backFromTheTakeOfTheKeysGivesTheSongBack() = backFromTheTake("tab_simple_Morceau", "record_choice_keys", "simple_tracks")
+
+    private fun backFromTheTake(tab: String, choice: String, screen: String) {
+        h.start(simple = true) { songWithTracks() }
+        tap(tab)
+        setup(on(screen), "« Mon morceau » n'est pas là")
+        tap("top_record")
+        tap(choice)
+        setup(!shell.has(screen) && shell.reached(5_000) { h.vm.recording.value }, "« ● » n'ouvre pas la prise")
+        back()
+        assertTrue("T17-11 : prise ouverte par « ● » depuis « Mon morceau », le retour ne le rend pas ; à l'écran : ${seen()}", on(screen))
+        assertTrue("T17-11 : le retour a arrêté l'enregistrement", h.vm.recording.value)
+    }
+
+    /** T17-10, « Ce qui joue » › « Modifier » of a curve: the Mix, then the song again. */
+    @Test
+    fun t17_10_backFromWhatPlaysGivesTheSongBack() {
+        h.start { addAutomation(AutoTarget.acid(0)) }
+        tap("tab_Structure")
+        tap("structure_parts")
+        compose.onNodeWithTag("song_what_plays").performScrollTo()
+        tap("song_what_plays")
+        setup(on("what_plays"), "« Ce qui joue » ne s'ouvre pas")
+        val row = "act_lane_0_go"
+        setup(shell.has(row), "la courbe n'a pas son « Modifier »")
+        compose.onNodeWithTag(row).performScrollTo()
+        tap(row)
+        setup(on("automation"), "« Modifier » n'ouvre pas le Mix")
+        back()
+        assertTrue("T17-10 : « Modifier » touché dans « Ce qui joue », le retour ne rend pas Structure ; à l'écran : ${seen()}", on("song_what_plays"))
+    }
+
+    /** T17-10, « Jouer ce pad au clavier ». */
+    @Test
+    fun t17_10_backFromThePadOnTheKeyboardGivesTheRythmeBack() {
+        h.start { session.edit { it.copy(drums = it.drums.withSample(0, PadSample(file = "absent.wav", name = "Clap"))) } }
+        tap("tab_Sons")
+        tap("sons_Rythme")
+        h.vm.selectPad(0)
+        settle()
+        compose.onNodeWithTag("pad_to_keyboard").performScrollTo()
+        tap("pad_to_keyboard")
+        setup(!shell.has("rhythm"), "« au clavier » n'ouvre pas le Synthé")
+        back()
+        assertTrue("T17-10 : pad ouvert au clavier, le retour ne rend pas le Rythme ; à l'écran : ${seen()}", on("rhythm"))
+    }
+
+    /** T17-13: the Guide over a page opened by a link closes before the page. */
+    @Test
+    fun t17_13_backClosesTheGuideBeforeTheVoicePage() {
+        h.start {
+            session.edit { it.copy(song = emptyList(), audioTracks = listOf(AudioTrack(0, "Voix", clip = AudioClip("absent.wav", "Voix", seconds = 2.0, song = true)))) }
+        }
+        tap("tab_Structure")
+        tap("laid_audio_" + h.vm.project.value.audioTracks.last().id)
+        setup(on("audio_tracks"), "la voix ne s'ouvre pas")
+        tap("guide_bar")
+        setup(on("guide_panel"), "le Guide ne s'ouvre pas")
+        back()
+        assertTrue("T17-13 : Guide ouvert sur la voix, le retour ne le ferme pas", !shell.has("guide_panel"))
+        assertTrue("T17-13 : le retour a quitté la voix avec le Guide ; à l'écran : ${seen()}", on("audio_tracks"))
     }
 }

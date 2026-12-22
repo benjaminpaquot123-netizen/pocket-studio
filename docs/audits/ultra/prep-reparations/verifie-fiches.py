@@ -2,7 +2,8 @@
 """Checks the REP repair cards: python3 docs/audits/ultra/prep-reparations/verifie-fiches.py [cards dir]
 
 Proves that no file sits in two lots of the same wave, that each hot file has one lot per wave
-(one lot at all for the six shared ones), that paths exist, that a card holds in 40 lines, that a
+(one lot at all for the six shared ones, unless the plan's paragraph « Un seul propriétaire pour chaque
+fichier… » names every lot that shares it, with its wave), that paths exist, that a card holds in 40 lines, that a
 defect is in one lot only, that a lot outside the tuto holds no tuto text, that the test classes
 and the pre-flight call named by the card are right, and that the plan (lot, length, price) and the
 cards agree. Prints, for a rolling
@@ -26,7 +27,8 @@ def card(path):
     text = open(path, encoding="utf-8").read()
     name = os.path.basename(path)[:-3]
     wave = re.search(r"Vague (\d)", text)
-    zone = text.split("## Fichiers permis\n", 1)[1].split("## Interdits", 1)[0]
+    # Up to the forbidden ones, whether they have their own heading or follow in the same paragraph (« Interdits : »).
+    zone = re.split(r"^## |\bInterdits? ?:", text.split("## Fichiers permis\n", 1)[1], maxsplit=1, flags=re.M)[0]
     old, new = (zone.split("\nNeufs :", 1) + [""])[:2]
     pats = [q for t in re.findall(r"`([^`]+/[^`]+)`", old) for q in braces(t)]
     fresh = [q for t in re.findall(r"`([^`]+/[^`]+)`", new) for q in braces(t)]
@@ -52,6 +54,21 @@ def shared(a, b):
             if p == q or fnmatch.fnmatch(p, q) or fnmatch.fnmatch(q, p):
                 both.add(p)
     return both
+
+
+def admitted():
+    """{file name: {lot: its wave, or None when not written}}: the sharing the plan writes, in its paragraph on the
+    files everybody touches (« `AppRoot.kt` = T17-REPRISE (1), APPROOT (3) ; … »; « REP- » may be left out)."""
+    doc = open(PLAN, encoding="utf-8").read()
+    para = re.search(r"^Un seul propriétaire pour chaque fichier.*$", doc, re.M)
+    out = {}
+    for names, lots in re.findall(r"((?:`[^`]+`(?:, | et )?)+) = ([^;`]+)", para[0] if para else ""):
+        for lot, wave in re.findall(r"\b([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\b(?: \((\d)\))?", lots):
+            for f in re.findall(r"`([^`]+)`", names):
+                known = out.setdefault(os.path.basename(f), {})
+                lot = "REP-" + lot.removeprefix("REP-")
+                known[lot] = int(wave) if wave else known.get(lot)
+    return out
 
 
 def check(folder, plan=True):
@@ -85,10 +102,16 @@ def check(folder, plan=True):
             elif both:
                 x, y = sorted((a, b), key=lambda c: c["wave"])
                 order.setdefault(y["name"], {})[x["name"]] = sorted(os.path.basename(f) for f in both)
+    written = admitted()
     for h in HOT:
-        own = [c["name"] for c in cards if any(f.endswith("/" + h) for f in c["files"])]
-        if len(own) > 1:
-            bad.append(f"{h} : {len(own)} lots ({', '.join(own)})")
+        own = [c for c in cards if any(f.endswith("/" + h) for f in c["files"])]
+        lots = written.get(os.path.basename(h), {})
+        stray = [c["name"] for c in own if c["name"] not in lots]
+        if len(own) > 1 and stray:
+            bad.append(f"{h} : {len(own)} lots ({', '.join(c['name'] for c in own)}), non écrit dans le plan : {', '.join(stray)}")
+        elif len(own) > 1:
+            bad += [f"{h} : {c['name']} écrit en vague {lots[c['name']]}, sa fiche dit {c['wave']}" for c in own
+                    if lots[c["name"]] not in (None, c["wave"])]
     for w in {c["wave"] for c in cards}:
         t = [c["name"] for c in cards if c["wave"] == w and "TUTO-" in c["name"]]
         if len(t) > 1:

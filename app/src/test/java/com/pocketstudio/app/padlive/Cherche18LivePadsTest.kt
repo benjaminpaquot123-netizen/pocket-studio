@@ -1,0 +1,249 @@
+package com.pocketstudio.app.padlive
+
+import android.app.Application
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.engine.CommandSink
+import com.pocketstudio.engine.ExportResult
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.LiveClip
+import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.PadLiveSet
+import kotlinx.coroutines.CompletableDeferred
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import java.io.File
+import java.time.Duration
+
+/** CHERCHE-18, zone live: red proofs on Pad Live (pads, packs, challenge stars, « Enregistrer ce que je joue »). */
+@RunWith(RobolectricTestRunner::class)
+class Cherche18LivePadsTest {
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    private class Sink : CommandSink {
+        private var next = 1L
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
+        override fun scheduleFrom(target: Long, frame: Long) = Unit
+        override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
+        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
+        override fun sampleFrames(handle: Long): Long = 48_000L
+        override fun sampleRelease(handle: Long) = Unit
+        @Synchronized override fun exportCreate(): Long = next++
+        override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int) = ExportResult.Cancelled
+        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
+        override fun exportDestroy(target: Long) = Unit
+    }
+
+    private class Recorder(private val frames: Int) : ResampleSource {
+        @Volatile var state = 0
+        var refuse = false
+        override fun start(seconds: Int): Long { state = 0; return if (refuse) 0L else 7L }
+        override fun status(handle: Long): LongArray = longArrayOf(state.toLong(), if (state >= 1) frames.toLong() else 0L)
+        override fun stop(handle: Long) { state = 2 }
+        override fun finish(handle: Long): FloatArray = FloatArray(frames * 2) { i -> 0.25f * kotlin.math.sin(i * 0.003f) }
+    }
+
+    private fun waitFor(what: String, done: () -> Boolean) {
+        val until = System.currentTimeMillis() + 10_000
+        while (!done()) {
+            assertTrue("never: $what", System.currentTimeMillis() < until)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+            Thread.sleep(5)
+        }
+    }
+
+    private fun settle() = repeat(60) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(5) }
+
+    private fun live(bpm: Double = 124.0, beats: Int = 4, vararg pads: Pair<Int, LiveClip>): RhythmViewModel = RhythmViewModel(app).also { vm ->
+        vm.livePadsSoundingForTest = emptySet()
+        vm.session.edit { p ->
+            val n = PadLive.newProject()
+            p.copy(name = n.name, tempoBpm = bpm, beatsPerBar = beats, live = pads.fold(n.live) { l, (i, c) -> l.withAt(i, c) }, padLive = PadLiveSet(home = true))
+        }
+    }
+
+    private fun record(vm: RhythmViewModel, recorder: Recorder) {
+        vm.padLive.played.press()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        vm.padLive.played.press()
+        waitFor("the take") { vm.padLive.played.ui.value is PlayedTakeUi.Done }
+    }
+
+    @Before
+    fun setUp() {
+        File(app.filesDir, "projects").deleteRecursively()
+        NativeEngine.sink = Sink()
+    }
+
+    @After
+    fun tearDown() {
+        NativeEngine.sink = null
+    }
+
+    /** « Tenir » held on a MIDI pad while the page changes: let go, the pad held stops, no other starts. */
+    @Test
+    fun aMidiPadHeldThroughAPageChangeStopsWhenLetGo() {
+        val vm = live(pads = arrayOf(0 to LiveClip("a.wav", "Un", 4, hold = true), 16 to LiveClip("b.wav", "Deux", 4, hold = true)))
+        val sent = ArrayList<Int>()
+        vm.padLive.toggleForTest = { sent += it }
+        vm.padLive.midiPad(0, true)
+        vm.livePadsSoundingForTest = setOf(0)
+        vm.padLive.setPage(1)
+        vm.padLive.midiPad(0, false)
+        assertEquals("on, then off", listOf(0, 0), sent)
+    }
+
+    /** Page B opened then page C at once: both get their sounds. */
+    @Test
+    fun aPageOpenedWhileAnotherFillsGetsItsPackToo() {
+        val vm = live()
+        val gate = CompletableDeferred<Unit>()
+        vm.padLive.makerForTest = PackMaker { _, bpm, _ ->
+            gate.await()
+            listOf(PackSound(0, Pcm(FloatArray(96_000) { 0.2f }, 1, 48_000), "Batterie") { file -> LiveClip(file, "Batterie", 4, bpm = bpm) })
+        }
+        vm.padLive.setPage(1)
+        vm.padLive.fillShownPage { emptyMap() }
+        vm.padLive.setPage(2)
+        vm.padLive.fillShownPage { emptyMap() }
+        gate.complete(Unit)
+        waitFor("page B filled") { vm.project.value.live.at(16) != null }
+        settle()
+        assertNotNull("page C shown and still empty", vm.project.value.live.at(32))
+    }
+
+    /** Stars won stay won: « Annuler » an earlier edit does not take them back. */
+    @Test
+    fun undoingAnEarlierEditKeepsTheStars() {
+        val vm = live(pads = arrayOf(8 to LiveClip("c.wav", "Clap", 1, oneShot = true), 9 to LiveClip("d.wav", "Clap", 1, oneShot = true)))
+        vm.padLive.rename(8, "Mon clap")
+        val ctl = vm.padLive.challenge
+        play(vm, ctl)
+        val won = vm.project.value.padLive.stars
+        assertTrue("stars won: $won", won.any { it > 0 })
+        vm.undo()
+        assertEquals("the stars won", won, vm.project.value.padLive.stars)
+    }
+
+    private fun play(vm: RhythmViewModel, ctl: ChallengeController) {
+        var t = 1_000L
+        ctl.now = { t }
+        ctl.open(1)
+        val c = (ctl.ui.value as ChallengeUi.Ready).c
+        ctl.yourTurn()
+        val from = 1_000L
+        c.hits.forEach { h ->
+            t = from + Math.round((h.beat - c.hits[0].beat) * c.beatMs)
+            vm.padLive.touch(h.pad, true)
+            vm.padLive.touch(h.pad, false)
+        }
+        assertTrue("done: ${ctl.ui.value}", ctl.ui.value is ChallengeUi.Done)
+    }
+
+    /** No memory for a second take: the first one, not placed yet, is still there. */
+    @Test
+    fun aRefusedSecondTakeKeepsTheFirst() {
+        val recorder = Recorder(Math.round(2 * 4 * 60.0 / 124.0 * 48_000).toInt())
+        val vm = live()
+        vm.padLive.played.sourceForTest = recorder
+        record(vm, recorder)
+        recorder.refuse = true
+        vm.padLive.played.press()
+        assertTrue("still said ready to place: ${vm.padLive.played.ui.value}", vm.padLive.played.ui.value is PlayedTakeUi.Done)
+        assertTrue("« Sur un pad » does nothing", vm.padLive.played.placeOnPad())
+    }
+
+    /** Sixteen bars of 5/4: the pad loops over all of them. */
+    @Test
+    fun aLongTakeInFiveKeepsAllItsBars() {
+        val recorder = Recorder(Math.round(16 * 5 * 60.0 / 200.0 * 48_000).toInt())
+        val vm = live(bpm = 200.0, beats = 5)
+        vm.padLive.played.sourceForTest = recorder
+        record(vm, recorder)
+        val bars = (vm.padLive.played.ui.value as PlayedTakeUi.Done).bars
+        assertTrue(vm.padLive.played.placeOnPad())
+        waitFor("on its pad") { vm.project.value.live.at(0) != null }
+        assertEquals("$bars bars of 5 beats", bars * 5, vm.project.value.live.at(0)!!.beats)
+    }
+
+    /** The tempo changed between the take's end and nothing else: a take is counted at the tempo it was played at. */
+    @Test
+    fun aTempoChangedDuringTheTakeDoesNotMiscountIt() {
+        val recorder = Recorder(Math.round(4 * 4 * 60.0 / 100.0 * 48_000).toInt())
+        val vm = live(bpm = 100.0)
+        vm.padLive.played.sourceForTest = recorder
+        vm.padLive.played.press()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        vm.setTempo(150.0)
+        vm.padLive.played.press()
+        waitFor("the take") { vm.padLive.played.ui.value is PlayedTakeUi.Done }
+        assertEquals("four bars played at 100", PlayedTakeUi.Done(4), vm.padLive.played.ui.value)
+    }
+
+    /** The phone full: the take is said lost or kept, never a crash, and it can be placed again. */
+    @Test
+    fun aFullPhoneDoesNotLoseTheTake() {
+        val recorder = Recorder(Math.round(2 * 4 * 60.0 / 124.0 * 48_000).toInt())
+        val vm = live()
+        vm.padLive.played.sourceForTest = recorder
+        record(vm, recorder)
+        val samples = File(File(File(app.filesDir, "projects"), vm.projectId), "samples")
+        samples.deleteRecursively()
+        samples.parentFile?.mkdirs()
+        samples.writeText("not a folder")
+        var crash: Throwable? = null
+        val was = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { _, e -> crash = e }
+        try {
+            vm.padLive.played.placeOnPad()
+            runCatching { settle() }.onFailure { crash = it }
+        } finally {
+            Thread.setDefaultUncaughtExceptionHandler(was)
+        }
+        assertEquals("no crash", null, crash)
+        assertNotEquals("said", null, vm.padLive.played.message.value ?: vm.notice.value)
+        assertTrue("the take still waits for a place: ${vm.padLive.played.ui.value}", vm.padLive.played.ui.value is PlayedTakeUi.Done)
+    }
+
+    /** A pad of the challenge emptied while it is open: the challenge can still be finished. */
+    @Test
+    fun aChallengePadEmptiedDoesNotBlockIt() {
+        val vm = live(pads = arrayOf(8 to LiveClip("c.wav", "Clap", 1, oneShot = true), 9 to LiveClip("d.wav", "Clap", 1, oneShot = true)))
+        val ctl = vm.padLive.challenge
+        ctl.open(1)
+        val c = (ctl.ui.value as ChallengeUi.Ready).c
+        ctl.yourTurn()
+        val gone = c.hits.map { it.pad }.first()
+        vm.clearLive(gone)
+        c.hits.forEach { h -> vm.padLive.touch(h.pad, true); vm.padLive.touch(h.pad, false) }
+        assertTrue("played to its end or closed: ${ctl.ui.value}", ctl.ui.value !is ChallengeUi.YourTurn)
+    }
+
+    /** Two takes put in bricks: two names. */
+    @Test
+    fun twoTakesInBricksHaveTwoNames() {
+        val recorder = Recorder(Math.round(2 * 4 * 60.0 / 124.0 * 48_000).toInt())
+        val vm = live()
+        vm.padLive.played.sourceForTest = recorder
+        repeat(2) { i ->
+            record(vm, recorder)
+            assertTrue(vm.padLive.played.placeInBrick())
+            waitFor("take ${i + 1} in its brick") { vm.project.value.audioTracks.count { it.clip != null } == i + 1 }
+            settle()
+        }
+        val names = vm.project.value.audioTracks.mapNotNull { it.clip?.name }
+        assertEquals("$names", names.size, names.toSet().size)
+    }
+}

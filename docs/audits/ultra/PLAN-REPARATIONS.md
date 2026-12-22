@@ -4,8 +4,8 @@ Base lue : intégration `ccr-80af1a1b-mn0wec` à 32bd4b9ad. Audit de lecture : r
 
 ## 1. En bref
 
-- **337 défauts ouverts** : 0 bloquant, 6 graves, 159 gênes, 172 détails, dont 154 du tour 17 (3 graves, 94 gênes, 57 détails). 107 sont des doutes (« ouvert (doute) ») : le lot commence par les rejouer, et une bonne part sortira « déjà fait » (3 des 4 vieux doutes sondés l'étaient).
-- **41 fiches prêtes** dans `docs/lots/REP-*.md` : 39 lots et deux micro-lots d'ouverture (REP-TEXTES-0, REP-T17-TEXTES-0). Quatre fichiers sont tenus par plusieurs lots, toujours dans des vagues différentes (§ 3). Aucun fichier n'est dans deux lots d'une même vague (prouvé par `verifie-fiches.py`).
+- **372 défauts au tableau** (337 le 2026-12-21, 35 ajoutés le 2026-12-22 ; les lots déjà finis y restent) : 0 bloquant, 8 graves, 171 gênes, 193 détails, dont 154 du tour 17 (3 graves, 94 gênes, 57 détails). 110 sont des doutes (« ouvert (doute) ») : le lot commence par les rejouer, et une bonne part sortira « déjà fait » (3 des 4 vieux doutes sondés l'étaient).
+- **44 fiches prêtes** dans `docs/lots/REP-*.md` : 42 lots et deux micro-lots d'ouverture (REP-TEXTES-0, REP-T17-TEXTES-0). Quatre fichiers sont tenus par plusieurs lots, toujours dans des vagues différentes (§ 3). Aucun fichier n'est dans deux lots d'une même vague (prouvé par `verifie-fiches.py`).
 - **Recommandation : 10 discussions, chef non compris : 8 lots et 2 discussions d'entrée** (chacune mène un paquet, l'un empilé sur l'autre). Environ 25 h après la fin de la vague du tour 17, 330 à 420 $.
 - **Ce qui part tout de suite** : REP-TEXTES-0, puis les 10 lots de la vague 1, pendant que le tour 17 finit. Ils s'écrivent sur leurs branches ; rien n'entre avant la fin de cette vague de testeurs.
 - **Le goulot** n'est pas le nombre de discussions : c'est la chaîne du tuto (5 lots l'un après l'autre) et l'entrée des paquets.
@@ -45,42 +45,45 @@ Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 m
 | 1 | [REP-PARTAGE](../../lots/REP-PARTAGE.md) | la feuille Partager, le bilan d'export, Mes exports | 7 : 1 gêne, 6 détails | 110 min | 11 $ | rien |
 | 1 | [REP-PADLIVE](../../lots/REP-PADLIVE.md) | Pad Live et ses défis | 10 : 2 gênes, 8 détails | 110 min | 15 $ | rien |
 | 1 | [REP-TUTO-1](../../lots/REP-TUTO-1.md) | le tuto : ce que fait le chapitre (TutoController) | 7 : 7 gênes | 105 min | 11 $ | rien |
-| 2 | [REP-T17-PRISES](../../lots/REP-T17-PRISES.md) | ce que je viens de jouer ne se perd plus | 4 : 2 graves, 1 gêne, 1 détail | 68 min | 8 $ | PADLIVE, RVM |
+| 1 | [REP-TUTO-PARTIES](../../lots/REP-TUTO-PARTIES.md) | « Comprendre les parties » dans tous les tutos (ajouté le 2026-12-22) | 4 : 2 graves, 2 gênes | 90 min | 12 $ | TUTO-1 |
+| 2 | [REP-T17-PRISES](../../lots/REP-T17-PRISES.md) | ce que je viens de jouer ne se perd plus | 6 : 2 graves, 1 gêne, 3 détails | 76 min | 10 $ | PADLIVE, RVM |
 | 2 | [REP-MOTS](../../lots/REP-MOTS.md) | les mots coupés ou étrangers, le Live, les pistes audio | 11 : 2 gênes, 9 détails | 135 min | 16 $ | COUPE, GUIDE, MIX, RVM |
 | 2 | [REP-ASSISTANT](../../lots/REP-ASSISTANT.md) | l'assistant « Fais-moi un morceau », Mes sons et les noms donnés d'office | 13 : 4 gênes, 9 détails | 127 min | 18 $ | rien |
-| 2 | [REP-AIDE](../../lots/REP-AIDE.md) | les aides « ? », le projecteur, le glossaire | 11 : 1 gêne, 10 détails | 131 min | 17 $ | GUIDE, MIX, PARTAGE |
-| 2 | [REP-BANC-SCRIPTS](../../lots/REP-BANC-SCRIPTS.md) | les scripts du banc des sièges | 4 : 4 détails | 105 min | 8 $ | rien |
+| 2 | [REP-AIDE](../../lots/REP-AIDE.md) | les aides « ? », le projecteur, le glossaire | 13 : 1 gêne, 12 détails | 141 min | 19 $ | GUIDE, MIX, PARTAGE |
+| 2 | [REP-BANC-SCRIPTS](../../lots/REP-BANC-SCRIPTS.md) | les scripts du banc des sièges | 5 : 1 gêne, 4 détails | 105 min | 8 $ | rien |
 | 2 | [REP-MORCEAU](../../lots/REP-MORCEAU.md) | le Morceau, la frise, le Rythme, les pistes audio | 8 : 3 gênes, 5 détails | 112 min | 12 $ | rien |
-| 2 | [REP-TUTO-2](../../lots/REP-TUTO-2.md) | le tuto : ce que dit le panneau (TutoPanel) | 8 : 6 gênes, 2 détails | 112 min | 12 $ | T17-REPRISE, TUTO-1 |
+| 2 | [REP-TUTO-2](../../lots/REP-TUTO-2.md) | le tuto : ce que dit le panneau (TutoPanel) | 9 : 7 gênes, 2 détails | 120 min | 14 $ | T17-REPRISE, TUTO-1 |
 | 2 | [REP-TESTS](../../lots/REP-TESTS.md) | les tests qui tombent sans raison | 5 : 3 gênes, 2 détails | 100 min | 9 $ | rien |
 | 2 | [REP-ECOUTE](../../lots/REP-ECOUTE.md) | l'écoute en direct et le moteur | 4 : 2 gênes, 2 détails | 90 min | 8 $ | rien |
-| 2 | [REP-SYNTHE](../../lots/REP-SYNTHE.md) | la grille des notes, le synthé, l'acid | 10 : 5 gênes, 5 détails | 108 min | 15 $ | RVM |
+| 2 | [REP-SYNTHE](../../lots/REP-SYNTHE.md) | la grille des notes, le synthé, l'acid | 11 : 5 gênes, 6 détails | 116 min | 16 $ | RVM |
 | 2 | [REP-T17-PETITS](../../lots/REP-T17-PETITS.md) | le Guide et les petites pages libres | 9 : 4 gênes, 5 détails | 103 min | 14 $ | GUIDE |
-| 2 | [REP-T17-REMIX](../../lots/REP-T17-REMIX.md) | le Remix et l'atelier de découpe, suite | 8 : 7 gênes, 1 détail | 89 min | 11 $ | COUPE, PLANCHE |
-| 3 | [REP-TUTO-3](../../lots/REP-TUTO-3.md) | le tuto : les textes des parcours | 11 : 4 gênes, 7 détails | 141 min | 17 $ | BANC-SIEGES, MIX, MOTS, TUTO-1, TUTO-2 |
+| 2 | [REP-T17-REMIX](../../lots/REP-T17-REMIX.md) | le Remix et l'atelier de découpe, suite | 10 : 8 gênes, 2 détails | 101 min | 15 $ | COUPE, PLANCHE |
+| 3 | [REP-TUTO-3](../../lots/REP-TUTO-3.md) | le tuto : les textes des parcours | 14 : 6 gênes, 8 détails | 161 min | 20 $ | BANC-SIEGES, MIX, MOTS, TUTO-1, TUTO-2, TUTO-PARTIES |
 | 3 | [REP-APPROOT](../../lots/REP-APPROOT.md) | la coquille : AppRoot et AppSpaces | 14 : 12 gênes, 2 détails | 171 min | 20 $ | AIDE, MIX, MOTS, T17-REPRISE |
 | 3 | [REP-BARRES](../../lots/REP-BARRES.md) | les barres du haut et du pouce, Mes projets, le mot « morceau » | 14 : 4 gênes, 10 détails | 154 min | 19 $ | ASSISTANT, MIX, RVM, TESTS |
 | 3 | [REP-ACCUEIL](../../lots/REP-ACCUEIL.md) | l'accueil et la bienvenue | 11 : 5 gênes, 6 détails | 122 min | 16 $ | T17-PETITS |
 | 3 | [REP-T17-LIVE](../../lots/REP-T17-LIVE.md) | la page Live | 9 : 4 gênes, 5 détails | 103 min | 14 $ | MOTS |
 | 3 | [REP-T17-PADLIVE](../../lots/REP-T17-PADLIVE.md) | Pad Live et ses défis, suite | 14 : 12 gênes, 2 détails | 138 min | 20 $ | PADLIVE, T17-PRISES |
-| 3 | [REP-T17-PARTAGE](../../lots/REP-T17-PARTAGE.md) | le partage et l'export, suite | 8 : 4 gênes, 4 détails | 96 min | 13 $ | AIDE, PARTAGE |
+| 3 | [REP-T17-PARTAGE](../../lots/REP-T17-PARTAGE.md) | le partage et l'export, suite | 10 : 4 gênes, 6 détails | 106 min | 15 $ | AIDE, PARTAGE, RVM, T17-PRISES |
+| 3 | [REP-RESTES-A](../../lots/REP-RESTES-A.md) | ce que le Remix, le Guide et les tests ont laissé en route (ajouté le 2026-12-22) | 7 : 2 gênes, 5 détails | 95 min | 11 $ | ASSISTANT, ECOUTE, GUIDE, MORCEAU, PARTAGE, TESTS |
 | 4 | [REP-TUTO-4](../../lots/REP-TUTO-4.md) | le tuto : les gestes de « Fais-le pour moi » à revoir | 7 : 2 gênes, 5 détails | 102 min | 11 $ | ACCUEIL, AIDE, GUIDE, TUTO-1, TUTO-2, TUTO-3 |
-| 4 | [REP-T17-SONS](../../lots/REP-T17-SONS.md) | Mes sons et l'assistant, suite | 8 : 3 gênes, 5 détails | 96 min | 13 $ | APPROOT, ASSISTANT, BARRES, GUIDE, T17-PETITS |
-| 4 | [REP-T17-MIX](../../lots/REP-T17-MIX.md) | le Mix, les courbes et la barre d'enregistrement, suite | 10 : 8 gênes, 2 détails | 103 min | 14 $ | AIDE, APPROOT, MIX, RVM, T17-PRISES |
+| 4 | [REP-T17-SONS](../../lots/REP-T17-SONS.md) | Mes sons et l'assistant, suite | 10 : 3 gênes, 7 détails | 106 min | 15 $ | APPROOT, ASSISTANT, BARRES, GUIDE, T17-PETITS |
+| 4 | [REP-T17-MIX](../../lots/REP-T17-MIX.md) | le Mix, les courbes et la barre d'enregistrement, suite | 13 : 9 gênes, 4 détails | 119 min | 19 $ | AIDE, APPROOT, MIX, RVM, T17-PRISES |
 | 4 | [REP-T17-RETOUR](../../lots/REP-T17-RETOUR.md) | la règle du retour dans toute l'appli | 14 : 12 gênes, 2 détails | 138 min | 20 $ | APPROOT, BARRES, T17-REPRISE |
 | 4 | [REP-T17-MOTS](../../lots/REP-T17-MOTS.md) | les mots faux ou étrangers, suite | 13 : 1 gêne, 12 détails | 131 min | 19 $ | PARTAGE |
+| 4 | [REP-RESTES-B](../../lots/REP-RESTES-B.md) | les noms dans les rapports publics, deux détails du Pad Live (ajouté le 2026-12-22) | 3 : 1 gêne, 2 détails | 35 min | 7 $ | T17-PADLIVE |
 | 5 | [REP-TUTO-5](../../lots/REP-TUTO-5.md) | le tuto : les finitions du panneau | 7 : 7 détails | 92 min | 11 $ | AIDE, BARRES, T17-REPRISE, TUTO-1, TUTO-2, TUTO-3, TUTO-4 |
-| 5 | [REP-T17-ANNULER](../../lots/REP-T17-ANNULER.md) | chaque effacement prévient et s'annule | 14 : 12 gênes, 2 détails | 138 min | 20 $ | ACCUEIL, AIDE, APPROOT, MIX, MORCEAU, MOTS, RVM, SYNTHE, T17-MIX, T17-PRISES, T17-REPRISE, T17-RETOUR |
-| 6 | [REP-T17-FEUILLES](../../lots/REP-T17-FEUILLES.md) | les feuilles et messages de la coquille, suite | 8 : 5 gênes, 3 détails | 96 min | 13 $ | APPROOT, MORCEAU, T17-ANNULER, T17-REPRISE, T17-RETOUR, T17-SONS |
+| 5 | [REP-T17-ANNULER](../../lots/REP-T17-ANNULER.md) | chaque effacement prévient et s'annule | 14 : 12 gênes, 2 détails | 138 min | 20 $ | ACCUEIL, AIDE, APPROOT, MIX, MORCEAU, MOTS, RVM, SYNTHE, T17-MIX, T17-PARTAGE, T17-PRISES, T17-REPRISE, T17-RETOUR |
+| 6 | [REP-T17-FEUILLES](../../lots/REP-T17-FEUILLES.md) | les feuilles et messages de la coquille, suite | 10 : 6 gênes, 4 détails | 108 min | 15 $ | APPROOT, MORCEAU, T17-ANNULER, T17-REPRISE, T17-RETOUR, T17-SONS |
 | 7 | [REP-CAPTURES](../../lots/REP-CAPTURES.md) | les captures d'écran périmées | 1 : 1 gêne | 85 min | 4 $ | tous les autres |
 
-34 lots sur 39 dépassent les 90 minutes visées (jusqu'à 171). C'est assumé : graves et gênes seules demandent 62 minutes par lot en moyenne, les détails sont en fin de liste, et « rends la main » les coupe sans rien perdre. Quatre lots ont moins de 6 défauts (BANC-SCRIPTS, ECOUTE, ACCUEIL, TESTS), plus REP-CAPTURES qui n'a qu'une tâche : c'est la séparation des fichiers qui l'impose.
+36 lots sur 42 dépassent les 90 minutes visées (jusqu'à 171). C'est assumé : graves et gênes seules demandent 62 minutes par lot en moyenne, les détails sont en fin de liste, et « rends la main » les coupe sans rien perdre. Ont aussi moins de 6 défauts : T17-REPRISE, TUTO-PARTIES et RESTES-B. Trois autres lots ont moins de 6 défauts (BANC-SCRIPTS, ECOUTE, TESTS), plus REP-CAPTURES qui n'a qu'une tâche : c'est la séparation des fichiers qui l'impose.
 
 `StemBoardScreen.kt` et `RemixScreen.kt` : REP-TEXTES-0 d'abord (un paramètre facultatif, rien de visible), puis REP-PLANCHE pour l'un et REP-COUPE pour l'autre.
 
 Doublons probables, comptés deux fois et toujours dans le même lot : T16-02 et T12-49, T18-STEM et L-R1, T12-85 et SEA-73. Une seule correction chacun.
 
-Un seul propriétaire pour chaque fichier que tout le monde touche : `I18n.kt` = REP-TEXTES-0 ; `RhythmViewModel.kt` = REP-RVM ; `AppRoot.kt` et `AppSpaces.kt` = REP-APPROOT ; `TopBar.kt` = REP-BARRES ; `Spaces.kt` : aucun lot n'en a besoin, il reste libre. Ajout du tour 17, seule faute admise de `verifie-fiches.py`, toujours dans des vagues différentes : `I18n.kt` = puis REP-T17-TEXTES-0 ; `RhythmViewModel.kt` = puis T17-PRISES (2), T17-ANNULER (5) ; `AppRoot.kt` = T17-REPRISE (1), APPROOT (3), T17-RETOUR (4), T17-ANNULER (5), T17-FEUILLES (6) ; `AppSpaces.kt` = APPROOT (3), T17-RETOUR (4). `scripts/ci/shards.py` : REP-BANC-SIEGES, puis REP-TUTO-3.
+Un seul propriétaire pour chaque fichier que tout le monde touche : `I18n.kt` = REP-TEXTES-0 ; `RhythmViewModel.kt` = REP-RVM ; `AppRoot.kt` et `AppSpaces.kt` = REP-APPROOT ; `TopBar.kt` = REP-BARRES ; `Spaces.kt` : aucun lot n'en a besoin, il reste libre. Ajout du tour 17, seule faute admise de `verifie-fiches.py`, toujours dans des vagues différentes : `I18n.kt` = puis REP-T17-TEXTES-0 ; `RhythmViewModel.kt` = puis T17-PRISES (2), T17-PARTAGE (3), T17-ANNULER (5) ; `AppRoot.kt` = T17-REPRISE (1), APPROOT (3), T17-RETOUR (4), T17-ANNULER (5), T17-FEUILLES (6) ; `AppSpaces.kt` = APPROOT (3), T17-RETOUR (4). `scripts/ci/shards.py` : REP-BANC-SIEGES, puis REP-TUTO-3.
 
 Textes et captures, pour que dix lots ne se marchent pas dessus :
 - chaque lot écrit ses textes dans son propre fichier `I/<langue>/rep_<lot>.json` (`tuto_repN.json` pour le tuto), déjà déclaré par REP-TEXTES-0 ;
@@ -113,7 +116,7 @@ Paquets de 3 lots au plus (P1 a en plus les deux micro-lots), dans cet ordre :
 | P1 | REP-TEXTES-0, REP-T17-TEXTES-0, REP-T17-REPRISE, REP-PLANCHE, REP-BANC-SIEGES | 4 graves d'abord ; les deux micro-lots en tête, l'un après l'autre |
 | P2 | REP-RVM, REP-PADLIVE, REP-GUIDE | libère les 2 autres graves (T17-PRISES) |
 | P3 | REP-MIX, REP-PARTAGE, REP-COUPE | libère MOTS |
-| P4 | REP-T17-PRISES, REP-TUTO-1, REP-ASSISTANT | T17-01 et T17-02, graves |
+| P4 | REP-T17-PRISES, REP-TUTO-1 avec REP-TUTO-PARTIES (une seule branche), REP-ASSISTANT | T17-01 et T17-02, graves |
 | P5 | REP-TESTS, REP-ECOUTE, REP-SYNTHE |  |
 | P6 | REP-AIDE, REP-ROBOT, REP-TUTO-2 |  |
 | P7 | REP-MOTS, REP-MORCEAU, REP-T17-PETITS |  |
@@ -121,8 +124,8 @@ Paquets de 3 lots au plus (P1 a en plus les deux micro-lots), dans cet ordre :
 | P9 | REP-T17-REMIX, REP-T17-PADLIVE, REP-T17-LIVE |  |
 | P10 | REP-TUTO-3, REP-ACCUEIL, REP-T17-PARTAGE |  |
 | P11 | REP-TUTO-4, REP-T17-MIX, REP-T17-SONS |  |
-| P12 | REP-T17-RETOUR, REP-T17-MOTS | la règle du retour, après APPROOT et BARRES |
-| P13 | REP-TUTO-5, REP-T17-ANNULER |  |
+| P12 | REP-T17-RETOUR, REP-T17-MOTS, REP-RESTES-A | la règle du retour, après APPROOT et BARRES |
+| P13 | REP-TUTO-5, REP-T17-ANNULER, REP-RESTES-B | RESTES-B touche des noms privés : il peut avancer à P11 ou P12 si une place est libre |
 | P14 | REP-T17-FEUILLES |  |
 | P15 | REP-CAPTURES | seul, après tout le reste |
 
@@ -154,6 +157,8 @@ Chiffres refaits après le tri du tour 17 (39 lots au lieu de 26). `simule.py` n
 Le levier qui compte plus que le nombre : la deuxième discussion d'entrée (38,4 h avec une seule, 33,4 h avec deux, à 10 discussions). Quand il n'y a plus de lot ouvrable, on ne remplit pas les places pour les remplir.
 
 **Prix prévu** : lots 522 $ + les deux micro-lots 7 $ + 19 paquets environ à 4 $ (hypothèse) + 4 à 5 réparations à 1 à 5 $ (mesuré 0,90 à 4,71 $) : environ 620 $, fourchette 580 à 730 $. Les doutes qui sortent « déjà fait » le feront baisser.
+
+**Ajout du 2026-12-22** (restes des lots finis, `RESTES-REPARATIONS.md`) : `simule.py` n'a pas été relancé, les chiffres du tableau et du prix ci-dessus sont ceux d'avant. Somme des prix de fiches, lots finis compris : 577 $ au lieu de 522 $.
 
 **Si le quota serre** : la décision du 2026-12-11 (`docs/DECISIONS.md:2018`) ne réparait que bloquants et graves. Ce plan prépare tout, dans l'ordre graves, gênes, détails. S'arrêter après les gênes : 37 lots, environ 309 $ au lieu de 522 $. Recommandé : tout faire, parce que rouvrir plus tard une discussion par lot pour les mêmes fichiers repaierait sa lecture d'arrivée.
 
@@ -210,7 +215,7 @@ Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-
 
 1. **Rouge sur un test d'une autre zone** : c'est la cause la plus fréquente des paquets rouges (I18nCatalogTest, KoreanRegisterTest, tuto en arabe). Parade : `garde-transverse.sh` dans chaque fiche, et `:project-model:test` en entier.
 2. **Fiche trop étroite** : un fichier oublié fait dire « bloqué ». Les tests anciens touchés viennent d'une recherche de texte, la liste peut manquer un nom. Le chef vérifie avec `lots-ouverts.sh --libres` avant de réécrire la fiche.
-3. **Doutes déjà faits** : 107 lignes. Un test vert d'emblée ferme la ligne ; il ne faut rien « réparer » pour rien.
+3. **Doutes déjà faits** : 110 lignes. Un test vert d'emblée ferme la ligne ; il ne faut rien « réparer » pour rien.
 4. **Branches parties d'une base non entrée** pendant le tour 17 : la base n'ajoute que des noms de fichiers à une liste et un paramètre facultatif sans effet, le risque est faible ; tout lot fusionne l'intégration avant « fini ».
 5. **Chaîne du tuto** : un lot tuto rouge retarde tous les suivants. Ne jamais en ouvrir deux.
 6. **Paquets empilés** : un rouge en bas oblige à refaire celui du dessus. Au-delà de 2 rouges de suite, revenir à un paquet à la fois.
@@ -244,7 +249,7 @@ Faite le 2026-12-21 par un sous-agent qui n'avait rien écrit, sur f63b5867b. Co
 
 Ces corrections ont repassé les contrôles automatiques, pas une seconde relecture.
 
-## 12. Les 337 défauts ouverts
+## 12. Les 372 défauts ouverts
 
 La phrase d'acceptation et l'endroit sont coupés ici ; la version complète est dans la fiche du lot et dans le rapport cité.
 
@@ -587,3 +592,38 @@ La phrase d'acceptation et l'endroit sont coupés ici ; la version complète est
 | T17-80 | ouvert (doute) | détail | REP-AIDE | Chaque cadre jaune a son étiquette lisible | Cause non trouvée (« Arrêter » et « Partager » encadrés sans mot visible). A/learn/Spotlight.kt:279-430 est le lieu probable. Manque : un test qui … | TRI17 |
 | T17-108 | ouvert | gêne | REP-ASSISTANT | Dans les 14 langues, la piste audio posée par l'assistant porte le mot de la langue et non « Boucle » | la clé existe dans les 14 langues (I/(langue)/mixer.json:31) ; le code n'appelle pas la traduction : LOOP_TRACK = « Boucle » … | TRI17 |
 | T17-97 | ouvert (doute) | détail | REP-MORCEAU | Sur la Ligne du temps, un bloc qui contient des notes les montre | cause non trouvée. Le dessin prend les notes par partie (PM/SongTimeline.kt:42-55) et les trace (A/session/TimelineScreen.kt:1701-1740) : rien lu … | TRI17 |
+| AIDE-CRETE | ouvert | détail | REP-AIDE | La crête s'écrit partout de la même façon | A/mixer/MasterLoudness.kt:63 (« crête … dBTP ») et 65 (« TP … »). Tests anciens : non trouvé. | RESTES |
+| AIDE-MESURE | ouvert | détail | REP-AIDE | Quand le morceau joue déjà, le conseil de volume ne me dit plus de toucher ▶ ou « Écouter » (le bouton dit alors « Arrêter ») : il me dit d'attendre la mesure | A/mixer/MasterLoudness.kt:62 ; A/export/ShareSheet.kt:1208 et le bouton vers 627. Tests anciens : les `RepMix*Test` et `RepPartage*Test` à garder … | RESTES |
+| PREVOL-257 | ouvert | gêne | REP-BANC-SCRIPTS | Banc : le pré-vol d'un lot dont l'ancêtre est déjà entré ne le refuse plus pour les fichiers de cet ancêtre | scripts/bench/pre-vol.sh:257 (`git merge-base`) ne garde qu'un des deux ancêtres communs, le plus vieux. Preuve : docs/audits/ultra/PAQUET-41.md:29. … | PAQUET-41 |
+| ECOUTE-COPIE | ouvert | gêne | REP-RESTES-A | Quand je lance ▶ loin dans le morceau pendant que ma chanson est encore en train d'être mise au tempo, je l'entends au bon endroit, avant et après l'arrivée de la version au tempo | PM/Remix.kt `remixStemStart` (vers 143) compte les pas du projet comme des images de la chanson d'origine ; tant que la copie se calcule, … | RESTES |
+| GUIDE-EFFET | ouvert | détail | REP-RESTES-A | Quand une piste n'a que de la réverbe ou de l'écho d'envoi, sa fiche ne dit plus « Aucun effet : le son passe tel quel » au-dessus de « Envois : réverbe 20 % » | A/guide/TrackSheet.kt:301 et `noEffectWords` (328-334) ne regardent pas `sheet.sends`. Tests anciens : TrackSheetTest, GuideJourneyTest. | RESTES |
+| HI-SNARE | ouvert | détail | REP-RESTES-A | En hindi, l'aide de la caisse claire l'appelle « Snare », comme le pad | I/hi/rep_assistant.json:5 écrit « स्नेयर » ; le pad : I/hi/model.json:67. Les autres « स्नेयर » (I/hi/model.json, f60b.json) restent : les citer dans … | RESTES |
+| JA-PACKS | ouvert | détail | REP-RESTES-A | En japonais, « à télécharger seulement si tu veux » ne se lit plus « télécharge quand tu veux » (« ダウンロードは好きなときに ») | I/ja/home.json:124 et 125, I/ja/rep_assistant.json:6, I/ja/tools.json:218. La ligne 222 de home.json est orpheline : ne pas la toucher. Test : la … | RESTES |
+| L-R2-SUITE | ouvert | détail | REP-RESTES-A | Quand un projet Remix de l'appli est enregistré pour le banc, l'écoute en direct joue sa chanson | T/bench/RecordingSink.kt:91 n'écrit que « STEMS » après un son simple, il faut `SONGSTEMS` et `SONGSTRETCH` (format déjà lu par … | RESTES |
+| T12-20-SUITE | ouvert | gêne | REP-RESTES-A | Quand le Guide m'envoie toucher une partie et que toutes sont rangées sous des lignes « Intro ×2 », c'est la première ligne de partie qui s'allume, pas « Ajouter » ni une partie loin plus bas | A/guide/GuideNav.kt:104 (`song.parts` ne connaît que `part_play_*`) ; A/session/SessionScreen.kt `SectionRow` (vers 1070-1100) n'a pas de repère du … | RESTES |
+| WIZARD-INSTABLE | ouvert | détail | REP-RESTES-A | WizardPlainWordsTest#inTheModeSimpleTheKickStepExplainsTwoStepAndHidesTheLetters passe quel que soit l'ordre des classes. Cause trouvée par lecture, à prouver : `LocalFoldStore` (U/Components.kt:110) … |  | RESTES |
+| LP-45-SUITE | ouvert | détail | REP-RESTES-B | La longueur d'un pad se dit avec les mêmes mots ici et dans le Pad Live (« 1 mesure ») | A/session/LivePadsCard.kt:283, « Repart tous les : » suivi d'une durée en temps. Tests anciens : RepPadliveStateTest#oneBarIsOneBarEverywhere, … | RESTES |
+| LP-PETITS | ouvert | détail | REP-RESTES-B | Aucun texte des défis et des pages n'est plus petit que 10 sp ; en allemand à 130 %, le bouton rouge « … Aufnehmen » se lit en entier | A/padlive/Challenge.kt:447, PadLivePages.kt:199 (8 sp) ; PlayedTakeSheet.kt, `PlayedButton` … | RESTES |
+| PLANTAGE-NOMS | ouvert | gêne | REP-RESTES-B | Quand j'envoie un rapport de plantage ou un problème, l'issue publique ne contient aucun nom de piste, de pack ou de son à moi ; la cause de l'erreur reste lisible | A/report/LogTail.kt `forPublicIssue` ne masque que les noms entre « », alors que des lignes du journal les écrivent sans : … | RESTES |
+| SONS-31-SUITE | ouvert | détail | REP-SYNTHE | Quand deux notes n'en font plus qu'une après un déplacement, la note qui reste est encore choisie | A/synth/PianoRoll.kt:439 ne garde dans la sélection que les notes identiques ; la note réunie a une autre longueur ou une autre force (PM/Notes.kt … | RESTES |
+| T12-38-SUITE | ouvert | détail | REP-T17-FEUILLES | Hors du mode Simple aussi, « Annuler » dit ce qu'il vient de défaire | A/ui/AppRoot.kt (vers 3129), `if (simple) rhythmVm.undoneSaid…`. CMA-45 l'avait voulu pour le mode Simple seulement (commentaire du code, vers 3128 ; … | RESTES |
+| T17-03-SUITE | ouvert | gêne | REP-T17-FEUILLES | Quand je touche deux fois vite « Recommencer le tuto », une seule chanson neuve est créée | A/ui/AppRoot.kt `startTuto` (vers 1047-1073) : `projectsVm.create` part sans regarder `switching`. Non joué, lu dans le code : écrire le test rouge … | RESTES |
+| MIX-BITS | ouvert | détail | REP-T17-MIX | La phrase sur le changement de bits part dès que je fais un autre choix | A/mixer/MixerScreen.kt `rememberBitsChange` (vers 784-799) : son effet ne se relance que sur `stems` et `bits`. Tests anciens : les `RepMix*Test` à … | RESTES |
+| MIX-JOUE | ouvert | détail | REP-T17-MIX | « Ce qui joue » (liste « Qui joue où ») ne compte pas une piste dont toutes les notes sont après la fin de la boucle, et nomme le Remix quand il joue | A/mixer/WhatPlays.kt `filledKeys` (vers 148-165) regarde `notes.isNotEmpty()` sans la longueur de la partie ; le Remix manque là et dans … | RESTES |
+| MIX-PARTIES | ouvert | gêne | REP-T17-MIX | Quand j'exporte piste par piste une partie du morceau choisie dans « Avancé », l'aide ne dit plus « sur tout le morceau » | A/mixer/MixerScreen.kt `stemsHelp` (vers 765-780) ne reçoit que `song`, pas les parties choisies. Tests anciens : les `RepMix*Test` à garder verts. | RESTES |
+| PARTAGE-SILENCE | ouvert | détail | REP-T17-PARTAGE | Quand le fichier est silencieux, le bilan le dit, au lieu de « crête non mesurée dans ce fichier » | A/export/ExportBilan.kt:30-32 traite une crête de −100 ou moins comme une mesure absente. Tests anciens : les `RepPartage*Test` à garder verts. | RESTES |
+| T12-81-SUITE | ouvert | détail | REP-T17-PARTAGE | Quand un partage en vidéo donne son nom à mon morceau, « Annuler » ne s'allume pas, comme à l'export audio ; l'interrupteur « renomme » garde son effet | A/export/ShareSheet.kt (vers 1169) appelle `renameProject` sans passer par `shareTakesRename` (A/rhythm/RhythmViewModel.kt, vers 11366, privé), que … | RESTES |
+| LP-40-SUITE | ouvert | détail | REP-T17-PRISES | Quand j'annule la mise en brique, « Ta prise est dans une brique du Live » disparaît | A/padlive/PlayedTake.kt `placeInBrick` (vers 246-256) pose `_message`, rien ne l'efface à l'annulation. Tests anciens : PadLiveSceneTest, … | RESTES |
+| PRISES-RYTHME | ouvert | détail | REP-T17-PRISES | En mode Simple, les messages disent « Rythme », le nom de la page, jamais « Batterie » | A/rhythm/RhythmViewModel.kt:7033, 7048 et 7093. Tests anciens : non trouvé. | RESTES |
+| COUPE-DOUBLE | ouvert | détail | REP-T17-REMIX | Quand j'annule un envoi puis que je déplace le morceau, l'atelier n'en garde pas deux | A/remix/CutModel.kt `settle` (vers 214-222) libère la place dans CutShelfStore, `undo()` (vers 513) ne la reprend pas. Jamais une perte, seulement un … | RESTES |
+| COUPE-ENVOI | ouvert | gêne | REP-T17-REMIX | Quand un envoi est refusé, rien ne bouge : le passage de la piste que je regardais n'est pas posé | A/remix/CutModel.kt `sent()` (vers 95-100) appelle `settle` avant que l'envoi soit accepté. Tests anciens : les `RepCoupe*Test` à garder verts. | RESTES |
+| SONS-LETTRES | ouvert | détail | REP-T17-SONS | Avec de grandes lettres (plus de 115 %), « Avec le rythme » se voit encore sur une carte repliée | A/library/WizardScreen.kt `TitleWithButton` (vers 179), `bigLetters()`. Tests anciens : L35WizardFoldsTest (tenu par RESTES-A : à lancer, pas à … | RESTES |
+| SONS-ROTATION | ouvert (doute) | détail | REP-T17-SONS | Quand je tourne le téléphone, les nouveautés restent où je les ai laissées | A/library/LibraryScreen.kt:155, `newsAtTop` est un simple `remember` ; mais l'activité n'est pas recréée à la rotation (`configChanges` du manifeste) … | RESTES |
+| TUTO-DOUBLE | ouvert | gêne | REP-TUTO-2 | Quand je touche deux fois vite « C'est fait » ou « J'ai compris », le tuto n'avance que d'une étape | A/tuto/TutoController.kt `markDone()` (vers 493) n'a pas la garde du double toucher que « Suivant » a reçue dans REP-TUTO-1 ; boutons TutoPanel.kt … | RESTES |
+| FIN-MOTS | ouvert | détail | REP-TUTO-3 | Pendant l'écoute de la Fin, en Pop et en Dubstep, le texte dit ce qui reste | RS/tutos/pop.json (« les briques s'en vont, la mélodie reste » : le kick et les charleys restent aussi) et dubstep.json (la percussion joue sans être … | RESTES |
+| INTRO-MOTS | ouvert | gêne | REP-TUTO-3 | Pendant l'écoute de l'Intro, le texte ne nomme que ce que j'entends, dans tous les tutos | étape `map_intro` de RS/tutos/ : « sans batterie » alors que les charleys jouent (reggaeton, synthwave, pop : le kick aussi, et pas de piano) ; … | RESTES |
+| TECHNO-FIN | ouvert | gêne | REP-TUTO-3 | Dans le tuto Techno, « Comprendre les parties » a une étape d'écoute pour le Drop 2 et une pour la Fin, à leur place dans le morceau | RS/tutos/techno.json, de `map_intro` à `map_phrases` (vers 368-403) ; modèle : les huit tutos complétés par REP-TUTO-PARTIES. Tests anciens qui … | RESTES |
+| ETAPE-3SUR5 | ouvert | gêne | REP-TUTO-PARTIES | Le compteur du chapitre (« 3/5 ») compte les étapes neuves, et passer d'une étape à la suivante ne montre jamais « Déjà fait ! » sur une partie pas encore écoutée, en Acid Techno et en House |  | EN-COURS |
+| PARTIES-TOUS | ouvert (doute) | gêne | REP-TUTO-PARTIES | Dans chaque tuto, toute partie présente dans le morceau du style a son étape au chapitre des parties, dans l'ordre du morceau, sans saut ni étape pour une partie absente | à juger par un test qui lit tous les `tutos/*.json` et les compare aux parties réelles du morceau ; `deep_house`, `acid_house`, `trance`, `gabber` et … | EN-COURS |
+| RET-326-BIS | ouvert | grave | REP-TUTO-PARTIES | Tutos acid_techno, acidcore, hard_techno, retro_techno, minimal, detroit, industrial_techno, house : au chapitre des parties, après l'Intro, l'Intro 2 a sa propre étape d'écoute, puis le Drop | `PM/tutos/<style>.json`, étape `map_intro2` absente ; modèle : `techno.json`, vers 368-403. | EN-COURS |
+| RET-327-BIS | ouvert | grave | REP-TUTO-PARTIES | Tutos acid_techno, acidcore, hard_techno, retro_techno, minimal, detroit, industrial_techno : la Montée a sa propre étape d'écoute, à sa place dans le morceau | étape `map_montee` absente, même modèle. | EN-COURS |

@@ -1,6 +1,6 @@
 # REP-T17-SONS : Mes sons et l'assistant, suite
 
-Rôle : CORRECTEUR. Vague 4. Branche `eq/rep-t17-sons`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 96 min, prix prévu 13 $.
+Rôle : CORRECTEUR. Vague 4. Branche `eq/rep-t17-sons`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 106 min, prix prévu 15 $.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
 
 ## Défauts, dans l'ordre (« doute » = rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
@@ -12,6 +12,8 @@ Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `a
 6. **T17-134** (détail) Un pack d'un seul son se lit « 1 son ». Où : « %s · %d sons » sans accord : A/library/WizardScreen.kt:414, 566, 578 ; LibraryScreen.kt:259, 501, 502. Tests anciens : CountWordsTest.kt:102-104 (« a pack has 2 sounds or more ») : à remplacer.
 7. **T17-123** (détail, doute) « Joue dans … » ne cite que des parties du morceau. Où : A/library/WizardScreen.kt:878-890, plan.sections PM/StarterWizard.kt:1969-1972 : cite les parties du plan. Il manque la longueur choisie par le siège.
 8. **T17-125** (détail, doute) Une suite d'accords écrite en chiffres romains dit aussi ce qu'elle donne. Où : PM/Harmony.kt:184-187 ; A/library/WizardScreen.kt:936 ne montre les chiffres qu'à qui les demande. Endroit exact du siège non vérifié.
+9. **SONS-ROTATION** (détail, doute) Quand je tourne le téléphone, les nouveautés restent où je les ai laissées. Où : A/library/LibraryScreen.kt:155, `newsAtTop` est un simple `remember` ; mais l'activité n'est pas recréée à la rotation (`configChanges` du manifeste) : ne se perd que si la mise en page change de branche. Tests anciens : les `RepAssistant*Test` à garder verts.
+10. **SONS-LETTRES** (détail) Avec de grandes lettres (plus de 115 %), « Avec le rythme » se voit encore sur une carte repliée. Où : A/library/WizardScreen.kt `TitleWithButton` (vers 179), `bigLetters()`. Tests anciens : L35WizardFoldsTest (tenu par RESTES-A : à lancer, pas à modifier).
 
 Détail et preuves : `docs/audits/ultra/tri-tour17/TRI.md` (chercher l'identifiant).
 
@@ -24,7 +26,7 @@ Tout autre fichier, d'abord `TopBar.kt`, `Spaces.kt`, `RhythmViewModel.kt`, `I18
 ## Travail et tests de fin
 Par défaut : commit « rouge: <sujet> », puis « vert: <même sujet> ». État écrit « tenté », jamais « corrigé ». Les détails passent après tout le reste ; au message « rends la main », finir le défaut en cours et dire ce qui reste.
 Textes neufs : dans `rep_t17_sons.json` seulement (zone déjà déclarée). Clé devenue orpheline dans un json d'un autre lot : ne pas la retirer, la citer dans le « fini » (l'entrée du paquet la purge). C'est le seul rouge admis : `I18nCatalogTest.noTranslationIsLeftUnused`, et seulement pour ces clés (preuve : `python3 scripts/i18n/purge-orphans.py` le rend vert, puis annuler ce changement). Captures : les regarder, ne pas les commiter (REP-CAPTURES le fait).
-Fin : `scripts/bench/gradle-file.sh :app:testDebugUnitTest` avec `--tests` pour `RepT17Sons*` et : TrackSoundNameTest, MyPiecesFolderFirstTest, CountWordsTest ; `./gradlew :project-model:test --tests '*I18nCatalogTest' --tests '*NoteNamesTest' :app:testDebugUnitTest --tests 'com.pocketstudio.app.CountWordsTest' --tests '*TutoReadabilityBudgetTest' --tests '*TutoLot4Test' --tests '*Coquille2SeatTest'` (pré-vol « textes ») ; `scripts/bench/garde-transverse.sh` en entier.
+Fin : `scripts/bench/gradle-file.sh :app:testDebugUnitTest` avec `--tests` pour `RepT17Sons*`, `RepAssistant*` et : L35WizardFoldsTest, TrackSoundNameTest, MyPiecesFolderFirstTest, CountWordsTest ; `./gradlew :project-model:test --tests '*I18nCatalogTest' --tests '*NoteNamesTest' :app:testDebugUnitTest --tests 'com.pocketstudio.app.CountWordsTest' --tests '*TutoReadabilityBudgetTest' --tests '*TutoLot4Test' --tests '*Coquille2SeatTest'` (pré-vol « textes ») ; `scripts/bench/garde-transverse.sh` en entier.
 Puis : `rep-t17-sons-rapport.md` (« tests: <filtres> » ou « tests: aucun : <raison> », « fichiers: <ceux de la fiche> », « chemin: <écran> | test: Classe#méthode ») ; relecture neuve par un sous-agent, seule dans le dernier commit (`rep-t17-sons-relecture.md` : « relu : <sha> », dernière ligne « Verdict : 0 bloquant, 0 grave ») ; `ANDROID_HOME=/opt/android-sdk scripts/bench/pre-vol.sh rep t17-sons` dit PRÊT, lancé depuis une copie à jour de l'intégration.
 
 **Demander au chef.** Un fichier hors de ta liste, un doute sur la phrase d'acceptation, un conflit avec un autre lot, un test qui casse hors de ta zone : tu laisses ce point, tu finis le reste, et tu le dis dans ton seul message. Aucun complément n'arrive par message : le chef réécrit la fiche. Jamais de question à Benjamin, jamais de décision hors de ta fiche.

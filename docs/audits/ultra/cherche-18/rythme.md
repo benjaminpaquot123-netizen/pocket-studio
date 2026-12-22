@@ -1681,8 +1681,8 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Remix, barre « Calage de la chanson au tempo… »
 - Gestes : Chanson en place à 120 → passer le tempo à 130 → pendant la barre de calage, descendre à 50. Ou bien : chanson calée à 130 → 135 → pendant la barre, revenir à 130.
 - Vu : À 50, le mot « trop loin » s'affiche, mais la barre de calage reste, même le calcul fini. En revenant à 130 (déjà calé), même barre sans fin.
-- Cause : `rhythm/RhythmViewModel.kt:6549-6553` (`stretchStems`) sort sans annuler le calcul en cours ni baisser `_remixStretching` ; ce calcul, devenu inutile, sort à son tour en `:6564-6567` sans le baisser.
-- Acceptation : Quand le tempo est trop loin pour caler la chanson, l'appli le dit et la barre de calage disparaît.
+- Cause : `rhythm/RhythmViewModel.kt:6549-6553` (`stretchStems`) sort sans annuler le calcul en cours ni baisser `_remixStretching` ; ce calcul, devenu inutile, sort à son tour en `:6564-6567` sans le baisser. Second cas : `pushRemix` (`:6650`) n'appelle pas `stretchStems` quand la copie à 130 est déjà prête ; le calcul pour 135 n'est donc pas annulé et sort de même.
+- Acceptation : Quand le tempo est trop loin pour caler la chanson, l'appli le dit et la barre de calage disparaît ; elle disparaît aussi quand je reviens à un tempo déjà calé.
 - Tests rouges : `Cherche18RythmeCalculTest#theFittingEndsWhenTheTempoGoesOutOfReach`, `Cherche18RythmeDrapeauxTest#theFittingEndsWhenTheTempoIsTakenBack`
 
 ### C18-rythme-215 (gêne) Un kit intégré choisi pendant qu'un pack se charge est remplacé par le pack
@@ -1784,7 +1784,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-227 (gêne) Accords essayés pendant que le morceau joue : il se met à tourner en boucle sur la partie entendue
 - Écran : « Accords du morceau » (Session)
 - Gestes : Morceau de deux parties. Le morceau joue déjà : toucher une progression. Ou musique arrêtée : en toucher une (le morceau part), puis une autre pour comparer, ou « Annuler ».
-- Vu : « ⟳ Partie » s'allume toute seule derrière la feuille : la suite du morceau ne vient plus, alors que la feuille dit « tu l'entends tout de suite, sur tout le morceau ».
+- Vu : « ⟳ Boucler » s'allume toute seule derrière la feuille : la suite du morceau ne vient plus, alors que la feuille dit « tu l'entends tout de suite, sur tout le morceau ».
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3501-3509` (`loopOnEdit`, appelé en `:10844`) : l'essai, ou son annulation, passe pour une note modifiée à la main dans la partie affichée. DECISIONS:421 ne parle que d'un coup, d'un pas ou d'une note touchés.
 - Acceptation : J'essaie des progressions pendant que le morceau joue, j'en compare, j'en refuse : il continue jusqu'au bout, partie après partie.
 - Tests rouges : `Cherche18RythmeAccordsEssayesTest#theSongMovesOnWhenItAlreadyPlayed` ; `Cherche18RythmeAccordsEssayesTest#theSongMovesOnAfterASecondTry` ; `Cherche18RythmeAccordsEssayesTest#theSongMovesOnAfterTheChordsAreRefused`
@@ -2477,17 +2477,17 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Revenir au son du kit efface aussi le message du fichier refusé.
 - Test rouge : `Cherche18RythmeBandeauxTest#theRefusalGoesWithTheReturnToTheKitsSound` ; témoin vert `#control_theRefusalIsShownAndTheMicrophoneClearsIt`
 
-### C18-rythme-316 (gêne) « ⟳ Partie » allumée toute seule reste allumée pour de bon si l'appli est fermée pendant la lecture
-- Écran : Rythme (ou Notes, Acid) pendant que le morceau joue, puis Morceau
-- Gestes : Morceau de deux parties en lecture → poser un coup (« ⟳ Partie » s'allume d'elle-même) → quitter l'appli sans toucher ■ → la rouvrir → ▶.
-- Vu : ▶ joue la partie en boucle au lieu du morceau, et plus rien ne dit que « ⟳ Partie » s'est allumée toute seule. Avec ■ avant de fermer, elle s'éteint bien.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3509-3510` (`loopOnEdit`) et `:3708-3712` (`selectScene`) écrivent dans le projet une boucle que personne n'a choisie (`keepListenChoice`, `:3619-3622`) ; `:3441` la relit à l'ouverture sans savoir qu'elle venait d'elle-même. Seul l'arrêt la retire.
-- Acceptation : Quand je rouvre mon projet, ▶ joue mon morceau si je n'ai jamais demandé de boucle.
+### C18-rythme-316 (détail) « ⟳ Boucler » allumé tout seul reste allumé pour de bon si on ouvre un autre projet pendant la lecture
+- Écran : Rythme (ou Notes, Acid) pendant que le morceau joue, puis « Mes projets » et Remix
+- Gestes : Morceau de deux parties en lecture → poser un coup (« ⟳ Boucler » s'allume de lui-même) → sans toucher ■, ouvrir un autre projet → revenir au premier → Remix, « Jouer ».
+- Vu : « ⟳ Boucler » est encore allumé et « Jouer » joue la partie en boucle ; « ▶ le morceau », lui, joue bien le morceau et l'éteint. Avec ■ avant de changer de projet, il s'éteint bien. Le test rouvre le projet par un second modèle, comme le fait le changement de projet ; l'appli tuée laisse la même trace (lu, pas joué).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3509-3510` (`loopOnEdit`) et `:3708-3712` (`selectScene`) écrivent dans le projet une boucle que personne n'a choisie (`keepListenChoice`, `:3619-3622`) ; `:3441` la relit à l'ouverture sans savoir qu'elle venait d'elle-même. Seul l'arrêt la retire, et `onCleared` (`:12900`) coupe le moteur sans passer par là.
+- Acceptation : Quand je rouvre mon projet, « ⟳ Boucler » est éteint si je ne l'ai jamais allumé moi-même.
 - Test rouge : `Cherche18RythmeDrapeauxTest#aLoopThatWentOnByItselfIsNotThereWhenTheProjectIsOpenedAgain`
 
 ### C18-rythme-317 (gêne) Un ▶ qui attend « Chargement des pistes… » oublie lequel c'était
 - Écran : Morceau et Remix, juste après l'ouverture d'un projet qui a une chanson séparée
-- Gestes : Pendant « Chargement des pistes… » : « ▶ cette partie » sur une partie plus longue que son motif ; ou « ▶ le morceau » sans structure, avec « À la fin : arrêter ».
+- Gestes : Pendant « Chargement des pistes… » : « ▶ cette partie » sur une partie plus longue que son motif ; ou « ▶ le morceau » quand la structure a été vidée, avec « À la fin : s'arrêter » (le réglage de départ).
 - Vu : Chargement fini, la partie ne boucle que son motif au lieu de toute sa longueur ; et le morceau réglé pour s'arrêter tourne sans fin. Chanson déjà chargée, les deux gestes font ce qu'ils disent.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10504` (`stemsLoadEnded`) appelle `startPlaying(null)` pour tous : `partPlayAsked` est déjà retombé (`togglePart`, `:10549-10551`), et `toggleWholeSong` (`:10580`) n'arme sa fin que si la lecture a déjà commencé.
 - Acceptation : Le bouton que j'ai touché pendant le chargement fait, une fois la chanson prête, ce qu'il fait d'habitude.
@@ -2495,19 +2495,27 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-318 (détail) ▶ pendant le chargement, puis ● et ■ : la musique repart toute seule
 - Écran : Rythme ou Remix, chanson séparée en cours de chargement
-- Gestes : ▶ pendant « Chargement des pistes… » → ● (la prise part) → ■ avant la fin du chargement.
+- Gestes : ▶ pendant « Chargement des pistes… » → ● et choisir ses pads ou ses touches (la prise part) → ■ avant la fin du chargement.
 - Vu : Tout est arrêté, puis la musique démarre toute seule quand la chanson est prête.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10467-10469` (`togglePlay` en lecture) et `:9466-9480` (`toggleRecord`) ne lèvent pas `playWhenStemsReady`, que `stemsLoadEnded` (`:10500-10505`) honore ensuite. Même attente que 259 et 272, par une autre sortie.
 - Acceptation : Après ■, rien ne repart sans moi.
 - Test rouge : `Cherche18RythmeDrapeauxTest#theLastStopIsObeyedWhateverWaited`
 
 ### C18-rythme-319 (détail) « À la fin : recommencer » choisi pendant la lecture n'est pas suivi quand il n'y a pas encore de structure
-- Écran : Morceau, sans partie dans la structure
-- Gestes : « À la fin : arrêter » → « ▶ le morceau » → pendant qu'il joue, choisir « recommencer ».
+- Écran : Morceau (Mode Pro), « Réglages du morceau », sans partie dans la structure
+- Gestes : « À la fin : s'arrêter » → « ▶ le morceau » → pendant qu'il joue, choisir « recommencer ».
 - Vu : Le réglage affiche « recommencer », mais la musique s'arrête quand même au bout du passage.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3643-3646` (`setSongLoops`) ne revoit la fin que si un morceau structuré joue ; la fin armée par `endAloneAfterOnePass` (`:10589`) reste.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3645-3648` (`setSongLoops`) ne revoit la fin que si un morceau structuré joue ; la fin armée par `endAloneAfterOnePass` (`:10589`) reste.
 - Acceptation : Si je choisis « recommencer » pendant la lecture, la musique recommence.
 - Test rouge : `Cherche18RythmeDrapeauxTest#startOverChosenDuringTheSinglePassIsHeard`
+
+### C18-rythme-320 (gêne) une prise Live où je touche un réglage réécrit faux sa courbe « Sur toute la partie », avant même mon geste
+- Écran : Live, ● ; carte « Courbes », « Sur toute la partie »
+- Gestes : Batterie d'une mesure, partie de plusieurs mesures ; courbe « Boucle » du filtre (ou du volume) « Sur toute la partie », un point à la première mesure et un autre à la deuxième → en Live, ●, laisser jouer deux mesures ou plus → bouger ce même réglage → ■ → écouter le morceau écrit.
+- Vu : Du début de la prise jusqu'au geste, le réglage reste à la valeur de la première mesure : le reste de la courbe, entendu pendant la prise, n'est pas dans le morceau (0,2 partout au lieu de 0,2 puis 0,8). Une courbe d'une mesure, elle, est bien gardée.
+- Cause : `bakedBeats` (PM/Performance.kt:487) lit la courbe sur la longueur de la batterie et ignore `loopSteps`, que le moteur suit (`engine/src/main/cpp/core/Engine.cpp:1453-1455`). Même oubli que 116, dans une autre fonction.
+- Acceptation : Une prise Live garde la courbe « Sur toute la partie » telle que je l'ai entendue, jusqu'à mon geste.
+- Test rouge : `Cherche18RythmeModelPriseCourbeTest#aWholePartCurveIsKeptAsHeardUpToTheGesture` (témoin vert : `Cherche18RythmeModelPriseCourbeTest#control_aOneBarCurveIsKeptAsHeardUpToTheGesture`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2561,4 +2569,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 192 gênes, 103 détails, 22 soupçons
+Total : 19 graves, 192 gênes, 104 détails, 22 soupçons

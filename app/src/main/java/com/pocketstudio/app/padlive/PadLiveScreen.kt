@@ -64,6 +64,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -1105,8 +1106,13 @@ internal fun HeldEffect(
         FitText(title, MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), Neon.TextPrimary, "padlive_fx_${tag}_title")
         FitText(line, MaterialTheme.typography.labelSmall, Neon.TextSecondary, "padlive_fx_${tag}_line")
         progress?.let { left ->
+            // Drawn in the button's own bottom margin (4 + 3 of its 8 dp), taking no room: with a larger text the button
+            // grew while held, and the pads moved under the playing finger.
             Box(
-                Modifier.padding(top = 4.dp).fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(Neon.SurfaceHigh)
+                Modifier.layout { measurable, c ->
+                    val bar = measurable.measure(c.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
+                    layout(bar.width, 0) { bar.place(0, 0) }
+                }.padding(top = 4.dp).fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp)).background(Neon.SurfaceHigh)
                     .testTag("padlive_fx_${tag}_progress"),
             ) { Box(Modifier.fillMaxWidth(left).height(3.dp).background(Neon.Amber)) }
         }

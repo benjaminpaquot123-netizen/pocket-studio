@@ -2,7 +2,7 @@
 
 Relecteur : agent neuf, lecture seule. Aucun test lancé, rien vu à l'écran, rien mesuré : « vérifié » = lu dans le code ; « supposé » = déduit du code, à confirmer par un test.
 
-relu : 31903b48
+relu : 89c43dc2
 
 | n° | gravité | constat (fichier:ligne) | état |
 |---|---|---|---|
@@ -17,7 +17,7 @@ relu : 31903b48
 | 9 | mineur | L'avertissement de limite n'est cherché coupé par aucun test du lot : `gridStays` ne regarde que la place de la grille. Long, il pourrait être coupé sur un petit écran ; avant le lot, il était déjà limité à deux lignes, sans rapetisser. | trou vérifié ; coupe supposée |
 | 10 | mineur | Portugais, `pt-BR/rep_t17_live.json` : « Sair para o take: … » se lit aussi « sortir vers la prise ». « Sair encerra o take » serait net. | vérifié |
 | 11 | mineur | La note ne dit plus que les pads, eux, sont enregistrés (l'ancienne le disait) ; la décision n'explique pas cette perte. | vérifié |
-| 12 | mineur | Le rapport ne nomme ni le dernier couple rouge / vert (`f959d279`, `6087d13c`) dans « Rouge puis vert », ni la tête actuelle (il dit `4ef240ca`). | vérifié |
+| 12 | mineur | `rep-t17-live-rapport.md` : le dernier couple rouge / vert et la tête du code y sont maintenant (constat précédent réglé). Restes : le rouge `efb105ac` n'est pas nommé, seul son vert l'est, et la garde transverse et `:project-model:test` sont donnés sans le sha joué. | vérifié |
 | 13 | mineur | Déjà là avant le lot : « Break : ■ » se lit à côté de « ■ Arrêter » (même signe, deux effets), et `LiveCellMenu.kt:193` (hors liste) garde « ■ Fin » pour arrêter l'enregistrement d'une case. Pour un autre lot. | vérifié |
 
 ## Le point neuf : `besideButtons` et la ligne « Morceau écrit »
@@ -34,7 +34,7 @@ relu : 31903b48
 ## Constats de la relecture précédente (faite sur caeec899)
 
 - Encore valables : ses n° 1, 2, 3, 4, 5, 6, 8 et 9 (ici n° 1, 2, 8, 9, 10, 11 et 13).
-- Son n° 7 (rapport en retard) : réglé pour le second couple rouge / vert ; reste le dernier (ici n° 12).
+- Son n° 7 (rapport en retard) : réglé pour le second couple rouge / vert ; le dernier est réglé aussi ; petits restes au n° 12.
 - Son n° 10 (deux étages) : réduit, la phrase reste à côté des boutons quand elle y tient ; le reste est au n° 4.
 
 ## Sans défaut trouvé, par lecture
@@ -42,5 +42,12 @@ relu : 31903b48
 - T17-06, T17-19, T17-67, T17-69, T17-133, T17-136, T17-145, T17-146 : le code répond à la phrase d'acceptation. T17-68 : non pris, dit « bloqué » au rapport.
 - T17-06 : l'ancienne chanson est bien gardée dans « Versions » (`SongVersions.kt`, `keepingVersion`), la promesse du dialogue est vraie.
 - Le saut entre « Prêt » et REC avec un morceau déjà écrit est donné comme antérieur au lot ; cette mesure n'a pas été refaite ici.
+
+## Le rapport, relu à 89c43dc2
+
+- De `31903b48` à `89c43dc2`, un seul fichier change : `rep-t17-live-rapport.md`. Aucun code, aucun test, aucun texte de l'appli.
+- Les 30 lignes « chemin: » nomment 30 tests qui existent tous dans `RepT17LiveTest.kt`, qui en a 30.
+- États, points laissés et limites de la grille : conformes au code et à la décision ; rien de promis en trop.
+- Les résultats de tests (nombres, verts, rouges, et le rouge dit hérité de `F58HindiSimpleTest`) sont ceux de l'équipe : non rejoués ici.
 
 Verdict : 0 bloquant, 0 grave

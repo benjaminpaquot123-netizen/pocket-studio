@@ -835,7 +835,7 @@ class ControlSeats(ControlSeatsDepot):
 
 
 class TesterFinger(ControlSeatsDepot):
-    """Lot « rep-banc-scripts »: what a seat may run (T12-47)."""
+    """Lot « rep-banc-scripts »: what a seat may run (T12-47), its measures when it ends (T12-88)."""
 
     def setUp(self):
         super().setUp()
@@ -920,6 +920,51 @@ class TesterFinger(ControlSeatsDepot):
         incidents = self.after()[1]
         self.assertNotIn("cmd-2.txt", incidents, "the bench replayed it")
         self.assertIn("cmd-3.txt", incidents, "handed over to a tester: his gestures go through human-act.py")
+
+
+    def bench_ends(self, delay=0.6, state=True):
+        """A bench that is alive and ends the seat as HumanTester does: fin.txt first, the state (etat/) only after."""
+        write(os.path.join(self.lot, ".banc-en-cours"), str(os.getpid()))
+        write(os.path.join(self.seat, "journal.txt"), "#0 SIEGE lang=fr\n#1 ROUTE home | MODE simple | EMPREINTE aaaa | project=p-1\n")
+
+        def play():
+            end = time.time() + 30
+            while not os.path.isfile(os.path.join(self.seat, "cmd-1.txt")) and time.time() < end:
+                time.sleep(0.02)
+            write(os.path.join(self.seat, "fin.txt"), "fin")
+            os.makedirs(os.path.join(self.seat, "etat"), exist_ok=True)
+            time.sleep(delay)
+            if state:
+                write(os.path.join(self.seat, "etat", "resume.json"), '{"prefs": {"simpleMode": true}}')
+        t = threading.Thread(target=play, daemon=True)
+        t.start()
+        self.addCleanup(t.join, 31)
+
+    def test_the_measures_are_there_with_their_verdict_when_the_tester_writes_the_report(self):
+        for last in ("fin", "touche"):  # the tester ends the seat, or the bench does after a gesture
+            with self.subTest(last=last):
+                for f in ("cmd-1.txt", "fin.txt", "mesures.json", os.path.join("etat", "resume.json")):
+                    if os.path.exists(os.path.join(self.seat, f)):
+                        os.remove(os.path.join(self.seat, f))
+                self.screen(1)
+                self.bench_ends()
+                r = self.finger(*(["fin"] if last == "fin" else ["touche", "10", "10"]))
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                path = os.path.join(self.seat, "mesures.json")
+                self.assertTrue(os.path.isfile(path), "no mesures.json when the seat ends:\n" + r.stdout + r.stderr)
+                during = json.loads(read(path))
+                self.assertEqual(during["resultat"], "reussie", "read in the whole state, never before it is saved")
+                self.assertIn("mission simple : reussie", r.stdout, "the verdict the report copies")
+                code, out = script("seat-metrics.py", self.seat)  # the lot's end measures again: the same verdict
+                self.assertEqual((code, json.loads(read(path))["resultat"]), (0, during["resultat"]), out)
+
+    def test_no_verdict_is_written_from_a_state_that_is_not_saved_yet(self):
+        self.screen(1)
+        self.bench_ends(delay=0, state=False)
+        r = subprocess.run([sys.executable, self.act, self.seat, "fin"], capture_output=True, text=True, timeout=60,
+                           env=dict(os.environ, PS_ATTENTE_FIN="1"))
+        self.assertFalse(os.path.exists(os.path.join(self.seat, "mesures.json")), "a « non » that looks measured")
+        self.assertIn("mesures.json n'est pas encore là", r.stdout, r.stderr)
 
 
 SEAT_REPORT = """siege: a | profil: t6-Ba gaucher | lang: es | device: phone | font: 100 | mode: simple

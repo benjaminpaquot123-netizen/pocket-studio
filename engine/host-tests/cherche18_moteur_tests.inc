@@ -689,6 +689,98 @@ void testSynthKnobCurvesHaveNoSteps() {
     }
 }
 
+/** « Lancer réverbe » lasts one beat, also when it is pressed just before ▶ or written on a take's first step. */
+void testThrowPressedBeforePlayLastsOneBeat() {
+    using C = ps::CommandType;
+    const int macro = ps::Mixer::kThrowMacro;
+    // Pressed [ahead] frames before ▶ (−1: never pressed): the sound of a synth note at 4 s, dry strip.
+    auto tailAt4s = [&](int ahead, bool& stuck) {
+        ps::Engine engine(kRate);
+        if (ahead >= 0) {
+            engine.post({C::SetMacro, 1.0f, 2, macro});
+            engine.post({C::SetMacro, 0.0f, 2, macro});
+            renderOut(engine, ahead);
+        }
+        engine.post({C::SetTransport, 1.0f, 0});
+        renderOut(engine, 4 * kRate);
+        stuck = engine.mixer().throwing(2, 0);
+        engine.post({C::SynthNoteOn, 0.9f, 60});
+        renderOut(engine, kRate / 2);
+        engine.post({C::SynthNoteOff, 0.0f, 60});
+        renderOut(engine, kRate / 2);
+        return peakOf(renderOut(engine, kRate / 4));
+    };
+    bool never = false, justBefore = false, longBefore = false;
+    const float dry = tailAt4s(-1, never), wet = tailAt4s(kRate / 5, justBefore), early = tailAt4s(kRate, longBefore);
+    std::printf("  tail of a note at 4 s: no throw %.5f, thrown 1 s before play %.5f (open %d), 0.2 s before %.5f (open %d)\n", dry, early,
+                longBefore, wet, justBefore);
+    // Written on step 0, played, stopped at 5 s and played again.
+    ps::Engine engine(kRate);
+    engine.post({C::SetAutomationTarget, 0.0f, 0, ps::Automation::pack(ps::Automation::Macro, 2, 0, macro)});
+    engine.post({C::SetAutomationPoint, 1.0f, 0, 0});
+    for (int step = 1; step < 128; ++step) engine.post({C::SetAutomationPoint, 0.0f, 0, step});
+    bool open[2] = {};
+    for (bool& o : open) {
+        engine.post({C::SetTransport, 1.0f, 0});
+        renderOut(engine, 15 * 6000 - 1000);
+        o = engine.mixer().throwing(2, 0);
+        renderOut(engine, 5 * kRate);
+        engine.post({C::SetTransport, 0.0f, 0});
+        renderOut(engine, kRate);
+    }
+    std::printf("  written on step 0, open at step 14: first play %d, second %d\n", open[0], open[1]);
+    CHECK(!never && !longBefore);
+    CHECK(!open[0]);
+    CHECK(!justBefore);
+    CHECK(wet < 1.5f * dry + 1e-4f);
+    CHECK(!open[1]);
+}
+
+/** « Grave en mono sous … Hz » and a return's « coupe-aigu », touched while playing: no click. */
+void testMixerSwitchesDoNotClick() {
+    using C = ps::CommandType;
+    // The biggest step around the switch over the biggest just before it, worst of 12 instants.
+    const auto worst = [&](const char* name, auto prepare, auto turn) {
+        float own = 0.0f, jump = 0.0f;
+        for (int k = 0; k < 12; ++k) {
+            ps::Engine engine(kRate);
+            prepare(engine);
+            renderOut(engine, kRate);
+            const auto before = renderOut(engine, kRate / 5 + k * 64);
+            turn(engine);
+            const auto after = renderOut(engine, kRate / 20);
+            own = std::max(own, biggestStep(before, 0, before.size() / 2));
+            const float seam = std::fabs(after[0] - before[before.size() - 2]);
+            jump = std::max({jump, seam, biggestStep(after, 0, after.size() / 2)});
+        }
+        std::printf("  %-34s own %.4f, at the switch %.4f\n", name, own, jump);
+        return jump / own;
+    };
+    // A low sine-like synth note, hard left.
+    const auto bass = [&](ps::Engine& e) {
+        e.post({C::SynthParam, 0.0f, ps::Synth::Osc1Wave});
+        e.post({C::SynthParam, 0.25f, ps::Synth::Cutoff});
+        e.post({C::SetChannelPan, -1.0f, 2});
+        e.post({C::SynthNoteOn, 0.9f, 33});
+    };
+    const float on = worst("mono bass on, 160 Hz", bass, [&](ps::Engine& e) { e.post({C::SetMaster, 160.0f, 7}); });
+    const float off = worst(
+        "mono bass off", [&](ps::Engine& e) { bass(e); e.post({C::SetMaster, 160.0f, 7}); },
+        [&](ps::Engine& e) { e.post({C::SetMaster, 0.0f, 7}); });
+    // The reverb alone: its « coupe-aigu » brought down a touch from fully open.
+    const auto wet = [&](ps::Engine& e) {
+        bass(e);
+        e.post({C::SetSend, 1.0f, 2, 0});
+        e.post({C::SetBusParam, 1.0f, 0, 0});
+    };
+    const float cut = worst("reverb high cut, first notch", wet, [&](ps::Engine& e) { e.post({C::SetBusParam, 0.95f, 0, ps::Mixer::kBusHighCut}); });
+    const float low = worst("reverb low cut, first notch", wet, [&](ps::Engine& e) { e.post({C::SetBusParam, 0.05f, 0, ps::Mixer::kBusLowCut}); });
+    CHECK(on < 3.0f);
+    CHECK(off < 3.0f);
+    CHECK(cut < 3.0f);
+    CHECK(low < 3.0f);
+}
+
 }  // namespace cherche18
 
 #define PS_CHERCHE18_TESTS \
@@ -718,4 +810,6 @@ void testSynthKnobCurvesHaveNoSteps() {
     {"end_of_an_overlapped_808_note_is_not_a_hit", cherche18::testEndOfAnOverlapped808NoteIsNotAHit}, \
     {"track_removed_while_it_sounds_does_not_click", cherche18::testTrackRemovedWhileItSoundsDoesNotClick}, \
     {"sampled_settings_turned_do_not_click", cherche18::testSampledSettingsTurnedDoNotClick}, \
-    {"synth_knob_curves_have_no_steps", cherche18::testSynthKnobCurvesHaveNoSteps},
+    {"synth_knob_curves_have_no_steps", cherche18::testSynthKnobCurvesHaveNoSteps}, \
+    {"throw_pressed_before_play_lasts_one_beat", cherche18::testThrowPressedBeforePlayLastsOneBeat}, \
+    {"mixer_switches_do_not_click", cherche18::testMixerSwitchesDoNotClick},

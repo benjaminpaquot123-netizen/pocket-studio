@@ -56,3 +56,8 @@ Candidats lus, à prouver : Distorsion « Type », Écrêteur « Douceur », Arr
 - `AudioEdits.kt:74-130` : passage refait, début gardé. `Cherche18MoteurPrisesTest`
 - `Headphones.kt:26-46`, `AudioDecoder.kt:244-272` : sortie HDMI prise pour le haut-parleur ; 5.1 : voix à gauche. `Cherche18MoteurPrisesTest`
 - `Challenge.kt:336`, `PcmPlayer.kt:19-53` : exemple muet à 44,1 kHz ; écoute qui continue casque débranché. `Cherche18MoteurEcouteTest`
+
+### Passe 3 (prouvé, tests rouges)
+- `Mixer.cpp:1163-1173`, `:577-587`, `:1140`, `:1202` : « Lancer réverbe / écho » pressé juste avant ▶, ou écrit au pas 0 d'une courbe, ne se referme jamais. `testThrowPressedBeforePlayLastsOneBeat` : fin de note encore 0,0783 à 4 s au lieu de 0.
+- `Mixer.cpp:903-945` : le premier cran du « coupe-aigu » d'un retour change le filtre d'un coup. `testMixerSwitchesDoNotClick` : marche 0,4794 pour 0,0075 au naturel.
+- `Mixer.cpp:447-456`, `:997-1005` : « Grave en mono sous » remis sur « Non » pendant la lecture claque. Même test : 0,1576 pour 0,0011.

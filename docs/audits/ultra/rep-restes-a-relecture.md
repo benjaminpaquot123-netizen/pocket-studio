@@ -1,8 +1,8 @@
 # Relecture neuve : lot REP-RESTES-A
 
-relu : 77c25be41
+relu : bb13b9fb4
 
-Relecteur : sous-agent neuf, n'a pas écrit le code ; lecture seule, aucun test lancé par lui. Lu à 225bbcf80 ; depuis, seuls des textes de `docs/` ont changé, aucun code.
+Relecteur : sous-agent neuf, n'a pas écrit le code ; lecture seule, aucun test lancé par lui. Lu à 225bbcf80 ; depuis, aucun code du lot n'a changé : seulement son rapport, et l'intégration du moment (paquets 42 et 44) fusionnée sans conflit, que ce relecteur n'a pas relue.
 
 - Mineur : `RecordingSink.kt`, `stemsStretched` calcule la durée de la copie avec le seul rapport demandé ; une copie étirée plusieurs fois de suite serait fausse. Pas atteignable : l'appli n'étire que l'original. Laissé, noté au rapport.
 - Mineur : `RecordingSink.kt`, `declaredSongs` n'est pas vidée au début d'un second enregistrement en direct (`declared` avait déjà ce défaut avant le lot) ; `ps_live` dirait « unknown song ». Laissé, noté au rapport.

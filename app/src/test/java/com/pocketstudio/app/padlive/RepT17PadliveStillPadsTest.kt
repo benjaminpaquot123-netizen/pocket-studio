@@ -17,6 +17,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.LiveClip
@@ -135,11 +136,37 @@ class RepT17PadliveStillPadsTest {
             compose.mainClock.advanceTimeByFrame()
             compose.waitForIdle()
             heights += padsNow()[0].height
-            line += node("padlive_two_takes")?.layoutInfo?.isPlaced == true
+            line += placed("padlive_two_takes")
         }
         compose.mainClock.autoAdvance = true
         assertTrue("« Plus » took room from the pads: $open, then $heights", heights.last() > open)
         assertTrue("the pads shrank while « Plus » folded: $heights", heights.zipWithNext().all { (a, b) -> b >= a })
         assertTrue("the line flashed while « Plus » folded: $line, pads $heights", !line.last() && line.none { it })
     }
+
+    /** Held, « Filtre » shows its bar without taking room: the pads stay, the line of both takes too, whatever the phone. */
+    @Test
+    fun thePadsStayStillWhileTheFilterIsHeld() {
+        moved(listOf(Phone(360, 780, 1.3f)))
+        kept = false
+        val problems = ArrayList<String>()
+        var barSeen = 0
+        for (text in listOf(1f, 1.15f, 1.3f, 1.5f)) for (width in listOf(360, 411)) for (height in 760..920 step 8) {
+            phone = Phone(width, height, text)
+            compose.waitForIdle()
+            val line = placed("padlive_two_takes")
+            val before = padsNow()
+            compose.onNodeWithTag("padlive_fx_filter").performTouchInput { down(center) }
+            compose.waitForIdle()
+            if (placed("padlive_fx_filter_progress")) barSeen++
+            val after = padsNow()
+            if (before != after || placed("padlive_two_takes") != line) problems += "$phone line $line: ${before.last()} -> ${after.last()}"
+            compose.onNodeWithTag("padlive_fx_filter").performTouchInput { up() }
+            compose.waitForIdle()
+        }
+        assertTrue("the filter's bar shows", barSeen > 0)
+        assertTrue("${problems.size} moved: $problems", problems.isEmpty())
+    }
+
+    private fun placed(tag: String) = node(tag)?.layoutInfo?.isPlaced == true
 }

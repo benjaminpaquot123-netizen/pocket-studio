@@ -77,6 +77,23 @@ echo "gradle $*" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_GRADLE_RED:-}" ] || { echo "FooTest > works FAILED"; exit 1; }
 """
 
+# The registry's stand-in: asks the piece to stop while the portal writes zone b's traces (PS_TOY_STOP).
+STOPS = """import os, signal, sys, time
+with open("docs/audits/registre-echecs.tsv", "a") as f:
+    f.write("d\\t" + "\\t".join(sys.argv[2:]) + "\\n")
+if os.environ.get("PS_TOY_STOP") and sys.argv[2].endswith("-b"):
+    p = os.getppid()
+    while p > 1:
+        with open(f"/proc/{p}/cmdline", "rb") as f:
+            args = f.read().split(b"\\0")
+        if args[1:3] == [b"-I", b"-"] and b"--morceau" in args:
+            os.kill(p, signal.SIGTERM)
+            time.sleep(3)
+            break
+        with open(f"/proc/{p}/stat") as f:
+            p = int(f.read().rsplit(")", 1)[1].split()[1])
+"""
+
 # The judge's stand-in reads the summary as the real one does (« unsealed »), and says whether the boost reaches it.
 JUDGE = """
 
@@ -478,7 +495,29 @@ class Sentence2(Wide):
             rows = f.read()
         self.assertEqual(rows.count("old row"), 1, rows)
         self.assertEqual(rows.count("\techec\t"), 2, rows)
+        self.assertNotIn("\tok\t", rows)  # (zone a's entry went away with its traces)
+        # The same refusal the same day is one more row: the alert counts them.
         git(self.shop, "update-ref", "refs/heads/eq/tour-9-b", "refs/toy/b")
+        os.remove(os.path.join(self.shop, ".git", "toy-calls.txt.new"))
+        write(registry, "".join(r for r in rows.splitlines(keepends=True) if "old row" not in r))
+        self.assertEqual(self.play("traces", PS_TOY_MOVE="eq/tour-9-b")[0], 1)
+        with open(registry, encoding="utf-8") as f:
+            self.assertEqual(f.read().count("\techec\t"), 2)
+        git(self.shop, "update-ref", "refs/heads/eq/tour-9-b", "refs/toy/b")
+        self.assertEqual(self.play("traces")[0], 0)
+
+    def test_traces_stopped_half_way_leave_a_clean_workshop(self):
+        write(os.path.join(self.shop, "scripts", "bench", "alerte-repetition.py"), STOPS)
+        registry = os.path.join(self.shop, "docs", "audits", "registre-echecs.tsv")
+        write(registry, "date\tchantier\tsujet\tresultat\tcause\tsource\n")
+        git(self.shop, "add", "scripts/bench/alerte-repetition.py", "docs/audits/registre-echecs.tsv")
+        self.to_integration("toy: registry")
+        head = self.opened("a", "b", "--", "*FooTest")
+        self.played("rejeux-1", "rejeux-2", "filtres")
+        code, out, _ = self.play("traces", PS_TOY_STOP="1")
+        self.assertEqual(code, 143, out)
+        self.assertEqual(self.sha(self.shop), head)
+        self.assertEqual(git(self.shop, "status", "--porcelain", "-uall"), "")
         self.assertEqual(self.play("traces")[0], 0)
 
     def test_the_traces_are_a_piece_too(self):

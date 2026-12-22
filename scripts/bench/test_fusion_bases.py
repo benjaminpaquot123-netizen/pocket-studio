@@ -348,6 +348,52 @@ class AfterReview(Toy):
                 found = [f"{name}:{n}" for n, line in enumerate(f, 1) if re.search(r"\|\s*head\b", line.partition(" # ")[0])]
             self.assertEqual(found, [])
 
+    def test_what_the_merge_gives_passes(self):
+        """A json both sides extend, the register as a set of lines, a deletion, a screenshot in boost mode."""
+        register = "docs/audits/ultra/corrections.tsv"
+        start, lot, moves = self.start, self.lot, self.integration_moves
+
+        def with_files():
+            start()
+            self.write("app/a.json", '{\n  "a": "1"\n}\n')
+            self.write(register, "a\n")
+            self.write("app/vieux.kt", "vieux\n")
+            self.write("app/ecran.png", "png\n")
+            self.write("docs/audits/ultra/EN-COURS.md", "- boost: actif 2026-12-01 (fin de tour)\n")
+            self.commit("more files")
+
+        def lot_too():
+            self.write("app/a.json", '{\n  "a": "1",\n  "lot": "2"\n}\n')
+            self.write("app/ecran.png", "png du lot\n")
+            lot()
+
+        def moves_too():
+            self.write("app/a.json", '{\n  "a": "1",\n  "integration": "3"\n}\n')
+            self.write(register, "a\nintégration\n")
+            self.write("app/ecran.png", "png de l'intégration\n")
+            os.remove(self.path("app/vieux.kt"))
+            moves()
+
+        def merge_by_hand():
+            self.write("app/a.json", '{\n  "a": "1",\n  "integration": "3",\n  "lot": "2"\n}\n')
+            self.write("app/ecran.png", "png refait\n")
+        self.start, self.lot, self.integration_moves = with_files, lot_too, moves_too
+        real = self.git
+
+        def git(*args):
+            if args[0] != "merge":
+                return real(*args)
+            try:
+                return real(*args)
+            except AssertionError:
+                merge_by_hand()
+                return self.commit("merged by hand")
+        self.git = git
+        self.accepted(PS_JUGE_BOOST="1", PS_BOOST_NOW="1796122800")
+        self.alone()
+        code, out = self.portal()
+        self.refused(code, out, "app/ecran.png", "a.json", register, "vieux")
+
 
 class BenchPath(Toy):
     """« chemin: <endroit> | test: scripts/…/test_x.py » (or .sh), in the report the portal and the pre-flight read."""

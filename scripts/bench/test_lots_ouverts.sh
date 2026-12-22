@@ -79,6 +79,15 @@ stack quatre deux src/commun.txt
 check "2: two lots side by side on one third lot: refused" 1 "« src/commun.txt » : eq/tour-9-quatre et eq/tour-9-trois" tour-9
 check_not "2: these two are not told to merge each other" "fusionne la tête" tour-9
 git branch -q -D eq/tour-9-quatre
+# A relay just opened has its predecessor's very head: the two pass, and their files stay held for a third lot.
+git branch -q eq/tour-9-neuf eq/tour-9-trois
+check "1: a relay with no commit yet" 0 "aucun fichier commun entre les 4 lot(s)" tour-9
+check "1: the files of two lots on one head stay held" 1 "« src/commun.txt »" tour-9 --libres src/commun.txt
+lot tiers "$now" src/commun.txt
+git branch -q -D eq/tour-9-un eq/tour-9-deux
+check "2: a third lot against two lots on one head: refused" 1 "eq/tour-9-neuf et eq/tour-9-tiers" tour-9
+git branch -q eq/tour-9-un eq/tour-9-trois~2; git branch -q eq/tour-9-deux eq/tour-9-trois~1
+git branch -q -D eq/tour-9-tiers eq/tour-9-neuf
 # 3. --libres --depuis: the files of the lots the new one starts from are free, those of any other lot are taken.
 check "3: without --depuis, the predecessor's file is taken" 1 "« src/un.txt » est déjà dans un lot ouvert (eq/tour-9-un)" tour-9 --libres src/un.txt
 check "3: free when only the predecessor holds it" 0 "fichiers libres" tour-9 --depuis eq/tour-9-trois --libres src/commun.txt
@@ -97,13 +106,13 @@ start="$(git rev-parse eq/tour-9-un)"
 on un src/commun.txt
 check "4: the relay is told to merge the head" 1 "fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9 --branche eq/tour-9-deux
 check "4: every pair: the message names the head too" 1 "fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9
-check "4: --libres from the old head: the same advice" 1 "fusionne la tête de eq/tour-9-un" tour-9 --depuis "$start" --libres src/commun.txt
 git checkout -q eq/tour-9-deux && { git merge -q eq/tour-9-un > /dev/null 2>&1 || { git checkout -q --theirs src/commun.txt; git add src/commun.txt; git commit -q -m "merge un"; }; }
 git checkout -q fx-int
 check "4: the head merged, the pair passes" 0 "aucun fichier commun" tour-9
 # A correction on another file: no common file, the pair passes but the relay is told.
 on un src/correction.txt
 check "4: a correction elsewhere: passes, with the advice" 0 "fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9
+check "4: --libres from the old head: the same advice" 1 "fusionne la tête de eq/tour-9-un" tour-9 --depuis "$start" --libres src/correction.txt
 # What both hold stays held: a third lot on the predecessor's first file is refused whatever the correction.
 lot six "$now" src/un.txt
 check "4: the predecessor's first files stay held after its correction" 1 "« src/un.txt »" tour-9 --branche eq/tour-9-six

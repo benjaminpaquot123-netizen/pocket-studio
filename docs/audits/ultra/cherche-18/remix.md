@@ -1405,6 +1405,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si l'appli se ferme pendant que je refais un passage de ma voix, je retrouve ma voix entière sur la piste, et ce que je venais de chanter n'est pas perdu. »
 - Test : `Cherche18RemixPassageFermeTest#theWholeTakeStillPlaysWhenTheAppGoesWhileOneBarIsSungAgain` (témoin vert : `#controlAPlainTakeLeftTheSameWayIsOnItsTrack`)
 
+### C18-remix-197 (gêne) : « Copie d'avant la dernière séance » revient sans sa chanson, l'appli l'a jetée
+- Écran : Remix, puis Mes projets. Gestes : ouvrir un projet qui joue la chanson X, « Retirer du morceau », séparer d'autres chansons (trois au plus ; une seule suffit si X n'était plus parmi les 3 dernières), puis « Mes projets › ⋮ › Copie d'avant la dernière séance » et ouvrir la copie.
+- On voit : « Copie faite », puis la chanson muette et « Les pistes de « X » ne sont plus sur l'appareil… Sépare à nouveau le morceau. » Contournement : séparer de nouveau le même fichier, s'il est encore sur le téléphone (lu).
+- Cause : `PM/ProjectCatalog.kt:206-216` (`stemSetUsers`) lit les projets et la corbeille, jamais la copie d'ouverture (`project.open.json`, `PM/ProjectStore.kt:91-100`) ; `remix/StemStore.kt:163-179` (`prune`) croit donc X libre. Même trou lu, non joué : ↶ après « Retirer du morceau » quand une séparation est passée entre-temps.
+- Acceptation : « Tant que l'appli me propose la copie d'avant la séance, la chanson que joue cette copie reste sur le téléphone. »
+- Test : `Cherche18RemixMenageTest#theSongOfTheCopyBeforeTheSessionStaysOnThePhone` (témoin vert : `#controlTheSongNoCopyPlaysAnyMoreGoes`)
+
+### C18-remix-198 (gêne) : je rechoisis une chanson déjà séparée, l'appli la jette puis la sépare de nouveau
+- Écran : Remix. Gestes : une chanson séparée depuis longtemps (plus parmi les 3 dernières), encore dans la liste parce qu'un projet la jouait ; « Retirer du morceau », puis choisir de nouveau le même fichier.
+- On voit : toute la séparation recommence, alors qu'une chanson déjà séparée revient d'habitude tout de suite. Si on annule, ou si la place ou la mémoire manque, elle est perdue (lu). Contournement : toucher sa carte dans la liste au lieu de rechoisir le fichier.
+- Cause : `remix/SeparationService.kt:220` fait le ménage avant de chercher la chanson demandée (`:226-228`).
+- Acceptation : « Si je choisis une chanson que l'appli a encore, elle s'ouvre tout de suite, sans être séparée une deuxième fois. »
+- Test : `Cherche18RemixMenageTest#aSongStillInTheListIsFoundAgainWithoutSeparatingItAgain` (témoin vert : `#controlARecentSongIsFoundAgainAtOnce`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1481,6 +1495,10 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 72. Séparer avec un téléphone presque plein : la chanson est décodée dans le cache (`remix/SeparationService.kt:223`) avant que la place soit regardée (`:231`) : texte technique au lieu de « Stockage plein ».
 73. « Versions du morceau » touché juste après une prise ne regarde pas si elle est encore en train de s'écrire (`rhythm/RhythmViewModel.kt:6291`), au contraire de ses voisins ; fenêtre très courte.
 74. « Générer » écrit un tempo entier dans son exemple (« 93 BPM » pour un projet à 93,8 : `GenerateUi.projectBpm`).
+75. « Déjà sur un pad » suit l'atelier ouvert, pas le projet : pad vidé, ou projet rouvert, la question se pose à tort ou ne se pose plus (`remix/PadPick.kt:95`, `:146-150`).
+76. Dupliquer un projet dont la dernière voix attend encore d'être rangée (appli fermée pendant l'enregistrement) : la copie n'a pas cette voix (`PM/ProjectCatalog.kt:113-120` ne copie que `samples/`) ; l'original la garde.
+77. Le nom d'un bout en train d'être écrit se perd si la fenêtre s'en va (même famille que le soupçon 49).
+78. Une deuxième séparation demandée pendant la première ne dit rien ; aucun chemin simple trouvé pour y arriver.
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.
@@ -1509,6 +1527,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 - Zone 4 (morceau), « Voix » : poser un autre fichier sur une piste réglée sur « Tout le morceau » (mesure 9, volume, fondus) la remet en boucle à la mesure 1, réglages perdus, et l'avis « boucle au bout de 64 mesures » se tait, car il regarde l'ancien son (`rhythm/RhythmViewModel.kt:2246` et `:2307`). Lu, non joué.
 - Zone 6 (`live`), prise du Live jouée aux pads, huit pistes audio déjà prises et une autre limite dépassée dans la même prise (plus de 16 réglages, ou morceau plein) : l'avis « les pads live de cette prise n'ont pas été gardés » (`rhythm/RhythmViewModel.kt:6011`) serait aussitôt remplacé par l'autre (`:6131`) ; les pads manqueraient sans un mot. Lu, non joué.
 - Doublons entre zones, vus en comparant les rapports le 2026-12-22 (textes seulement, code non relu) : 41 défauts d'ici ont la même cause qu'un défaut d'un autre rapport ; une seule réparation suffit pour les deux. Au chef de choisir le lot qui la porte. Le numéro d'abord d'ici, puis C18- de l'autre zone : 41 = rythme-88 ; 42 = rythme-89 ; 44 = rythme-261 ; 45 = rythme-32 ; 46 = rythme-30 ; 47 = rythme-24 ; 50 = live-19, rythme-147 ; 51 = live-20, rythme-108 ; 52 = rythme-26 ; 53 = rythme-114 ; 54 = rythme-214 ; 55 = rythme-31 ; 66 = rythme-233 ; 69 = rythme-27 ; 71 = live-42 ; 77 = rythme-112 ; 84 = rythme-161 ; 87 = rythme-29 ; 91 = rythme-267 ; 92 = rythme-28 ; 95 = rythme-148 ; 98 = rythme-159 ; 99 = rythme-160, notes-15 ; 103 = rythme-199 ; 105 = live-15, rythme-34 ; 106 = rythme-270 ; 111 = rythme-41 ; 114 = rythme-209 ; 116 = rythme-142 ; 117 = rythme-198 ; 118 = rythme-146, rythme-96 ; 126 = rythme-239 ; 127 = rythme-212 ; 128 = rythme-92 ; 129 = rythme-45 ; 130 = live-91 ; 138 = rythme-201 ; 139 = live-90 ; 142 = rythme-95 ; 155 = rythme-101 ; 158 = rythme-43.
+- Mes projets : la même démo ouverte deux fois donne deux projets du même nom (`ui/AppRoot.kt:1139`, `projects/ProjectsViewModel.kt:204-208`), alors que la décision du 2026-10-22 veut « jamais deux noms pareils ». Lu, non joué.
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

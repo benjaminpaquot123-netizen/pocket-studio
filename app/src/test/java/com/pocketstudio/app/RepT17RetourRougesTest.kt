@@ -1,0 +1,344 @@
+package com.pocketstudio.app
+
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.app.nav.Tour6Shell
+import com.pocketstudio.app.nav.appViewModelsOfThisTest
+import com.pocketstudio.app.nav.songWithTracks
+import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.app.projects.projectCatalog
+import com.pocketstudio.app.record.TakeSource
+import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.SongPart
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowToast
+
+/**
+ * Lot REP-T17-RETOUR, the reds written ahead (docs/lots/REP-ROUGES-APPROOT.md): where Retour leads, one acceptance
+ * phrase of the owner's list each, seen on the screen. The setups are checked with `check` (« mise en place »): only an
+ * assertion that quotes the defect's number is the defect. What each one says today:
+ * docs/audits/ultra/rep-rouges-approot-rapport.md.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)  // the texts take their real width
+@Config(qualifiers = "w360dp-h780dp")
+class RepT17RetourRougesTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val h = AppHarness(compose)
+    private val shell = Tour6Shell(compose)
+
+    @Before
+    fun quiet() = ShadowToast.reset()
+
+    @After
+    fun end() = h.finish()
+
+    // --- What the user sees -----------------------------------------------------------------------
+
+    private fun settle() = repeat(10) { shell.idle(100) }
+
+    private fun setup(ok: Boolean, what: String) = check(ok) { "mise en place : $what ; à l'écran : ${seen()}" }
+
+    private fun tap(tag: String) {
+        setup(shell.reached(10_000) { shell.has(tag) }, "« $tag » absent")
+        shell.tap(tag)
+        settle()
+    }
+
+    private fun back() {
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+    }
+
+    /** Every text on the screen (windows over it too), one line per node. */
+    private fun words(): List<String> {
+        val out = mutableListOf<String>()
+        fun walk(n: SemanticsNode) {
+            n.config.getOrNull(SemanticsProperties.Text)?.forEach { out += it.text }
+            n.children.forEach(::walk)
+        }
+        compose.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().forEach(::walk)
+        return out.filter { it.isNotBlank() }
+    }
+
+    private fun seen(): String = words().take(14).toString()
+
+    /** The screen the user is on is the one tagged [tag] (and « Que veux-tu faire ? » does not cover it). */
+    private fun on(tag: String): Boolean = shell.reached(3_000) { shell.has(tag) && (tag.startsWith("launch") || !shell.has("launch_page")) }
+
+    private fun play() {
+        h.vm.playingForTest = true
+        h.vm.togglePlay()
+        settle()
+        setup(h.vm.transport.value.playing, "la musique ne joue pas")
+    }
+
+    private fun assertPlaying(id: String) = assertTrue("$id : le retour a arrêté la musique", h.vm.transport.value.playing)
+
+    /** The « Live » project of Pad Live is the one open. */
+    private fun startOnPadLiveProject() = h.start(launchChoice = true) {
+        session.edit { p -> PadLive.newProject().let { n -> p.copy(name = n.name, tempoBpm = n.tempoBpm, live = n.live, padLive = n.padLive) } }
+    }
+
+    // --- The defects ------------------------------------------------------------------------------
+
+    private fun padLiveFromMyProjects() {
+        startOnPadLiveProject()
+        tap("launch_projects")
+        val card = "project_" + h.vm.projectId
+        setup(shell.reached(10_000) { shell.has(card) }, "la carte du projet Live est absente")
+        // The top of the card, its name: its middle is its « Partager » button.
+        compose.onNodeWithTag(card).performTouchInput { click(Offset(width * 0.25f, height * 0.15f)) }
+        settle()
+        setup(on("padlive"), "le projet Live de « Mes projets » n'ouvre pas Pad Live")
+    }
+
+    /** T17-08, the phone's Retour. */
+    @Test
+    fun t17_08_backFromPadLiveGivesMyProjectsBack() {
+        padLiveFromMyProjects()
+        back()
+        assertTrue("T17-08 : Pad Live ouvert de « Mes projets », le retour ne rend pas « Mes projets » ; à l'écran : ${seen()}", on("projects"))
+    }
+
+    /** T17-08, the page's « ← ». */
+    @Test
+    fun t17_08_theArrowOfPadLiveGivesMyProjectsBack() {
+        padLiveFromMyProjects()
+        tap("padlive_back")
+        assertTrue("T17-08 : Pad Live ouvert de « Mes projets », « ← » ne rend pas « Mes projets » ; à l'écran : ${seen()}", on("projects"))
+    }
+
+    /** T17-08, its other half (true today, to keep): opened from the home screen, it gives the home screen back. */
+    @Test
+    fun t17_08_padLiveOpenedFromHomeGivesHomeBack() {
+        startOnPadLiveProject()
+        tap("launch_padlive")
+        setup(on("padlive"), "Pad Live ne s'ouvre pas de l'accueil")
+        back()
+        assertTrue("T17-08 : Pad Live ouvert de l'accueil, le retour ne rend pas l'accueil ; à l'écran : ${seen()}", on("launch_page"))
+    }
+
+    /** T17-09. */
+    @Test
+    fun t17_09_backFromAPartOpenedOnTheTimelineGivesTheTimelineBack() {
+        h.start()
+        tap("tab_Structure")
+        setup(on("timeline_grid"), "la Timeline n'est pas là")
+        val at = h.clip(1, SongPart.DRUMS)
+        val origin = compose.onNodeWithTag("timeline_grid").fetchSemanticsNode().boundsInRoot.topLeft
+        compose.onNodeWithTag("timeline_grid").performTouchInput { doubleClick(at - origin) }
+        settle()
+        setup(on("rhythm") && !shell.has("timeline_grid"), "l'écran de la partie ne s'ouvre pas")
+        back()
+        assertTrue("T17-09 : écran de la partie ouvert d'un bloc de la Timeline, le retour ne rend pas la Timeline ; à l'écran : ${seen()}", on("timeline_grid"))
+    }
+
+    /** T17-10: « Voir le potard » of a curve of the acid line. */
+    @Test
+    fun t17_10_backFromTheSettingOfACurveGivesTheMixBack() {
+        h.start {
+            songWithTracks()
+            addAutomation(AutoTarget.acid(0))
+        }
+        setup(h.vm.project.value.automation.size == 1, "la courbe n'est pas faite")
+        tap("tab_Mix")
+        play()
+        tap("auto_show_0")
+        setup(!shell.has("automation"), "le réglage de la courbe ne s'ouvre pas")
+        back()
+        assertTrue("T17-10 : réglage ouvert d'une courbe du Mix, le retour ne rend pas le Mix ; à l'écran : ${seen()}", on("automation"))
+        assertPlaying("T17-10")
+    }
+
+    /** T17-11. */
+    @Test
+    fun t17_11_backFromTheTimelineDuringATakeGivesTheScreenOfTheTakeBack() {
+        h.start()
+        tap("tab_Sons")
+        tap("sons_Rythme")
+        setup(on("rhythm"), "le Rythme n'est pas là")
+        h.vm.recordTake(TakeSource.PADS)
+        setup(shell.reached(5_000) { h.vm.recording.value }, "aucune prise en cours")
+        settle()
+        tap("tab_Structure")
+        setup(on("timeline_grid") && h.vm.recording.value, "la Timeline ne s'ouvre pas pendant la prise")
+        back()
+        assertTrue("T17-11 : Timeline ouverte pendant la prise, le retour ne rend pas l'écran où j'enregistrais ; à l'écran : ${seen()}", on("rhythm"))
+        assertTrue("T17-11 : le retour a arrêté l'enregistrement", h.vm.recording.value)
+    }
+
+    /** T17-12. */
+    @Test
+    fun t17_12_backFromTheOtherFilesGivesTheScreenISharedFromBack() {
+        h.start()
+        tap("tab_Sons")
+        tap("sons_Rythme")
+        play()
+        tap("thumb_share")
+        setup(on("share_sheet"), "« Partager » ne s'ouvre pas")
+        tap("share_other")
+        setup(!shell.has("share_sheet") && !shell.has("rhythm"), "« Autres fichiers » n'ouvre pas le Mix")
+        back()
+        assertTrue("T17-12 : « Autres fichiers » ouvert de « Partager », le retour ne rend pas l'écran d'où j'ai partagé ; à l'écran : ${seen()}", on("rhythm"))
+        assertPlaying("T17-12")
+    }
+
+    /** T17-13. */
+    @Test
+    fun t17_13_backClosesTheGuideThenGivesTheHelpPageBack() {
+        h.start()
+        tap("tab_Plus")
+        tap("tool_Aide")
+        setup(on("help_page"), "la page Aide n'est pas là")
+        tap("help_steps")
+        setup(on("guide_panel"), "le Guide ne s'ouvre pas de la page Aide")
+        back()
+        setup(!shell.has("guide_panel"), "le retour ne ferme pas le Guide")
+        if (!shell.has("help_page")) back()
+        assertTrue("T17-13 : Guide ouvert de la page Aide, le retour ne rend pas la page Aide ; à l'écran : ${seen()}", on("help_page"))
+    }
+
+    /** T17-14: Plus holds « Ma voix » in the Mode simple. */
+    @Test
+    fun t17_14_backFromMyVoiceOpenedInPlusGivesPlusBack() {
+        h.start(simple = true)
+        tap(compose.oneMore())
+        tap("plus_voice")
+        setup(on("audio_tracks"), "« Ma voix » ne s'ouvre pas")
+        back()
+        assertTrue("T17-14 : « Ma voix » ouverte de Plus, le retour ne rend pas Plus ; à l'écran : ${seen()}", on("plus"))
+    }
+
+    /** T17-15. */
+    @Test
+    fun t17_15_backFromMyVoiceOpenedAtHomeGivesHomeBack() {
+        h.start(simple = true, launchChoice = true)
+        tap("launch_voice")
+        setup(on("audio_tracks"), "« Enregistrer ma voix » n'ouvre pas la voix")
+        back()
+        assertTrue("T17-15 : voix ouverte de l'accueil, le retour ne rend pas l'accueil ; à l'écran : ${seen()}", on("launch_page"))
+    }
+
+    /** T17-16. */
+    @Test
+    fun t17_16_closingTheShareSheetGivesMyProjectsBack() {
+        h.start(launchChoice = true)
+        tap("launch_projects")
+        tap("project_share_song")
+        setup(on("share_sheet"), "« Partager mon morceau » n'ouvre pas la feuille")
+        tap("share_close")
+        setup(!shell.has("share_sheet"), "la feuille ne se ferme pas")
+        assertTrue("T17-16 : partage ouvert de « Mes projets », la feuille fermée ne rend pas « Mes projets » ; à l'écran : ${seen()}", on("projects"))
+    }
+
+    /** T17-20. */
+    @Test
+    fun t17_20_backFromTheLibraryGivesChangeTheSoundBack() {
+        startOnPadLiveProject()
+        h.appViewModelsOfThisTest()
+        tap("launch_padlive")
+        setup(on("padlive"), "Pad Live ne s'ouvre pas")
+        tap("padlive_pad_0")
+        setup(on("padlive_pick"), "« Changer le son » ne s'ouvre pas")
+        val pad = shell.textOf("padlive_pick").let { t -> Regex("pad \\d+", RegexOption.IGNORE_CASE).find(t)?.value }
+        tap("padlive_pick_more")
+        setup(on("library") && !shell.has("padlive_pick"), "la bibliothèque ne s'ouvre pas")
+        back()
+        assertTrue("T17-20 : de la bibliothèque, le retour ne rend pas « Changer le son » ; à l'écran : ${seen()}", on("padlive_pick"))
+        assertTrue("T17-20 : « Changer le son » n'est plus celui du même pad ($pad)", pad != null && pad in shell.textOf("padlive_pick"))
+    }
+
+    /** T17-59: the last song worked on is on disk; Pad Live's own « Live » project is the one open. */
+    @Test
+    fun t17_59_continueAfterPadLiveGivesTheLastSongBack() {
+        val app = RuntimeEnvironment.getApplication()
+        val song = projectCatalog(app).create(Project(name = "Ma chanson d'hier"))
+        startOnPadLiveProject()
+        setup(shell.reached(10_000) { shell.has("launch_name") }, "l'accueil n'est pas là")
+        settle()
+        val name = shell.textOf("launch_name")
+        assertTrue("T17-59 : après Pad Live, « Continuer » n'a pas le nom du dernier morceau écrit dessus ; il dit « $name »", "Ma chanson d'hier" in name)
+        tap("launch_continue")
+        assertEquals("T17-59 : « Continuer » n'ouvre pas le dernier morceau", song, CurrentProject.get(app))
+    }
+
+    /** T17-79. */
+    @Test
+    fun t17_79_backHidesTheLabelsAndKeepsThePage() {
+        h.start()
+        tap("tab_Plus")
+        tap("tool_Latence")
+        setup(on("plus_back"), "la page « Latence » n'est pas là")
+        tap("help_labels_button")
+        setup(on("help_labels"), "les étiquettes ne s'affichent pas")
+        back()
+        assertTrue("T17-79 : après le retour, la page n'est plus là ; à l'écran : ${seen()}", shell.has("plus_back"))
+        assertTrue("T17-79 : après le retour, les étiquettes sont encore là", !shell.has("help_labels"))
+    }
+
+    private fun top(tag: String): Float = checkNotNull(shell.bounds(tag)) { "mise en place : « $tag » absent ; à l'écran : ${seen()}" }.top
+
+    /** T17-22. */
+    @Test
+    fun t17_22_backFromAPageOfPlusKeepsTheHeightOfTheList() {
+        h.start()
+        tap("tab_Plus")
+        setup(on("tool_Recette"), "Plus n'est pas là")
+        val atTop = compose.onNodeWithTag("plus_projects").fetchSemanticsNode().positionInRoot.y
+        // Down the list, as a finger does: « Latence » on the screen, the list's start above it.
+        compose.onNodeWithTag("plus").performTouchInput {
+            down(Offset(centerX, height * 0.8f))
+            repeat(8) { moveBy(Offset(0f, -height * 0.06f)); advanceEventTime(50) }
+            advanceEventTime(400)
+            up()
+        }
+        settle()
+        val before = compose.onNodeWithTag("plus_projects").fetchSemanticsNode().positionInRoot.y
+        setup(before < atTop - 50f, "la liste de Plus ne descend pas ($atTop, puis $before)")
+        tap("tool_Latence")
+        setup(on("plus_back"), "« Latence » ne s'ouvre pas")
+        val opened = before
+        back()
+        setup(on("tool_Latence"), "le retour ne rend pas Plus")
+        val after = compose.onNodeWithTag("plus_projects").fetchSemanticsNode().positionInRoot.y
+        assertEquals("T17-22 : de retour de « Latence », la liste de Plus n'est plus à la même hauteur (elle est remontée)", opened, after, 4f)
+    }
+
+    /** T17-72. */
+    @Test
+    fun t17_72_theSettingsHoldTheDeviceSettingsToo() {
+        h.start()
+        tap("tab_Plus")
+        tap("tool_Reglages")
+        setup(on("settings"), "Réglages n'est pas là")
+        val said = words().map { it.lowercase() }
+        val missing = listOf("Latence", "Lecture en arrière-plan", "Son de test", "Clavier MIDI").filter { w -> said.none { it.startsWith(w.lowercase()) } }
+        assertEquals("T17-72 : absents de Réglages", emptyList<String>(), missing)
+    }
+}

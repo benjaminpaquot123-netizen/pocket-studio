@@ -970,7 +970,8 @@ internal fun ExportCard(
                 export.noLimiter -> tr("Le mix garde sa marge, sans limiteur. En WAV, fichier 32 bits flottants : rien n'est écrêté.")
                 else -> null
             }
-            pro?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
+            // Packet 43: a running export locks these choices: their explanation folds, « Annuler » comes up whole.
+            pro?.takeIf { !export.running }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
             // Lot E: the file's final form (rate, bits, dither, range, start and end, stems, tags, report).
             com.pocketstudio.app.export.ExportOptionsPanel(export, hasSong, actions.pro)
         }

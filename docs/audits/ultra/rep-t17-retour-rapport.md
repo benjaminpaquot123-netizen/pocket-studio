@@ -39,7 +39,7 @@ Sauf mention, les tests ci-dessous sont dans `RepT17RetourRougesTest` : rouges a
 ## Anciens tests réécrits
 
 - `HomeAndPadsTest#backGoesFromTheProjectHomeThenOut` : Ma voix ouverte de Plus rend Plus (T17-14).
-- `SimpleModeAuditTest#theVoiceHasItsWayIn` : 0 piste à l'ouverture de la page voix au lieu de 1 (T17-66, reste de REP-APPROOT).
+- `SimpleModeAuditTest#theVoiceHasItsWayIn` : 0 piste à l'ouverture de la page voix au lieu de 1 (T17-66, reste de REP-APPROOT) ; « ← » dit « Plus » et y ramène, au lieu de Mon morceau (T17-14).
 
 ## Mineurs des relectures, laissés tels quels
 
@@ -91,5 +91,5 @@ chemin: Accueil après Pad Live, « Continuer » | test: RepT17RetourRougesTest#
 chemin: Plus, étiquettes affichées, retour | test: RepT17RetourRougesTest#t17_79_backHidesTheLabelsAndKeepsThePage
 chemin: Plus, Latence, retour, hauteur de la liste | test: RepT17RetourRougesTest#t17_22_backFromAPageOfPlusKeepsTheHeightOfTheList
 chemin: Réglages, carte « Son » | test: RepT17RetourRougesTest#t17_72_theSettingsHoldTheDeviceSettingsToo
-chemin: Pro, chaque écran ouvert par un bouton, retour | test: RepT17RetourScreensTest#everyScreenOfTheProGivesBackWhereItWasOpened
-chemin: Mode simple, chaque écran ouvert par un bouton, retour | test: RepT17RetourScreensTest#everyScreenOfTheModeSimpleGivesBackWhereItWasOpened
+chemin: Pro, trois onglets, pages de Plus et quatre pages de Réglages, retour | test: RepT17RetourScreensTest#everyScreenOfTheProGivesBackWhereItWasOpened
+chemin: Mode simple, quatre onglets, pages de Plus et de Réglages, Ma voix et Remix, retour | test: RepT17RetourScreensTest#everyScreenOfTheModeSimpleGivesBackWhereItWasOpened

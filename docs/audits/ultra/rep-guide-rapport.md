@@ -27,7 +27,7 @@ Après une première relecture neuve (8da391f5) : les noms des macros sont écri
 - REV-L1032 : un morceau enregistré par une version plus ancienne ne contient que son texte ; il garde sa langue.
 - T12-20 : si toutes les parties d'un morceau sont repliées dans des sections, aucune n'a de repère à entourer, et le guide entoure « Ajouter » comme avant. Il faudrait un repère sur la ligne de section (`session/SessionScreen.kt`, hors liste).
 - REV-L1042 : à l'ouverture d'une carte (360 × 780), les choix sont encore sous le pli ; « ↓ Les choix » le dit, le premier apparaît au premier toucher, la 3e option au deuxième, la fiche de la piste au troisième.
-- Hors liste, état d'avant ce lot : une piste sans effet dont seuls les envois sont montés dit « Aucun effet : le son passe tel quel. », puis « Envois : réverbe 20 %… ». Aucun préréglage n'est dans ce cas, seulement un réglage à la main.
+- Hors de la phrase TUTOA-48, état d'avant ce lot : une piste sans effet dont seuls les envois sont montés dit « Aucun effet : le son passe tel quel. », puis « Envois : réverbe 20 %… ». Aucun préréglage n'est dans ce cas, mais un réglage à la main ou l'assistant peut le créer.
 
 ## Tests
 

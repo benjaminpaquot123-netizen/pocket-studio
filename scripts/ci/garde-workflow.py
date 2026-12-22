@@ -90,21 +90,26 @@ def problems(root):
     # then: CI 1159, assumed skips written without their reason). In the build: the reason of an assumed skip is kept, one
     # rerun only, a red then skipped test stays red, both runs in the XML. In the job: the list of the rerun tests, played
     # on a red job too, whose own red counts.
-    gradle = re.sub(r"(?m)^\s*(//|/?\*).*$", "", read("app", "build.gradle.kts"))
+    gradle = re.sub(r"(?s)/\*.*?\*/", "", read("app", "build.gradle.kts"))
+    gradle = [re.sub(r"(^|\s)//.*$", "", line).strip() for line in gradle.splitlines()]
     needed = ("it.doFirst { KeepAssumptionReason.install(this as Test) }", "maxRetries.set(1)", "maxFailures.set(10)",
-              "failOnPassedAfterRetry.set(false)", "failOnSkippedAfterRetry.set(true)", "mergeReruns.set(true)")
+              "failOnPassedAfterRetry.set(false)", "failOnSkippedAfterRetry.set(true)", "it.reports.junitXml.mergeReruns.set(true)")
+    # A command whose exit code is the step's: nothing chained, piped or put in the background.
+    alone = lambda run: not re.search(r"[;&|\n#]", str(run).replace("\\\n", " ").strip())
     for name, job in jobs.items():
         steps = job.get("steps", [])
-        at = [i for i, s in enumerate(steps) if "-Ptest.retry" in str(s.get("run", ""))]
+        at = [i for i, s in enumerate(steps) if "test.retry" in str(s.get("run", "")) + str(s.get("env", ""))]
         if not at:
             continue
         for line in needed:
-            if line not in gradle:
-                bad.append(f"FR-6: the job « {name} » reruns its red tests, but app/build.gradle.kts has no « {line} »")
+            key = re.search(r"(\w+\.install|\w+\.set)\(", line).group(1)
+            if [l for l in gradle if key in l] != [line]:
+                bad.append(f"FR-6: the job « {name} » reruns its red tests, but app/build.gradle.kts does not hold « {line} », "
+                           "once, alone on its line")
         if len(at) > 1:
             bad.append(f"FR-6: the job « {name} » switches -Ptest.retry on in {len(at)} steps: one rerun per test in a job")
         if not any(str(s.get("run", "")).strip().startswith("python3 -I scripts/ci/tests-relances.py liste ")
-                   and s.get("if") == "always()" and not s.get("continue-on-error") and "||" not in s["run"]
+                   and s.get("if") == "always()" and not s.get("continue-on-error") and alone(s["run"])
                    for s in steps[at[-1] + 1:]):
             bad.append(f"FR-6: the job « {name} » reruns its red tests without naming them (scripts/ci/tests-relances.py "
                        "liste, if: always(), its red not swallowed)")
@@ -123,11 +128,20 @@ def problems(root):
         for w in (s.get("with", {}) for s in job.get("steps", []) if "actions/download-artifact@" in str(s.get("uses", ""))):
             if "-essai-" not in str(w.get("name") or w.get("pattern") or ""):
                 bad.append(f"FR-7: the job « {name} » downloads « {w.get('name') or w.get('pattern')} » without its attempt")
-        # A shard dead before its artifact leaves its older attempt to read: only its job's result says it is red.
-        if any("tests-relances.py reprise" in str(s.get("run", "")) for s in job.get("steps", [])) and not any(
-                '[ "${{ needs.tests.result }}" = "success" ]' in str(s.get("run", "")) and s.get("if") == "always()"
-                for s in job["steps"]):
-            bad.append(f"FR-7: the job « {name} » reads the shards' last attempts without the shards' own result")
+    # A shard dead before its artifact leaves its older attempt to read: only its job's result says it is red. That
+    # result, the reading and the check of the classes each redden the job « build » by themselves.
+    for name in ("tests", "build"):
+        job = jobs.get(name, {})
+        if job.get("continue-on-error") or any(s.get("continue-on-error") for s in job.get("steps", [])):
+            bad.append(f"FR-7: the job « {name} » swallows a red (continue-on-error)")
+    steps = jobs.get("build", {}).get("steps", [])
+    if not any(s.get("if") == "always()" and re.match(
+            r'\[ "\$\{\{ needs\.tests\.result \}\}" = "success" \] \|\| \{ echo "[^"]*"; exit 1; \}$', str(s.get("run", "")).strip())
+            for s in steps):
+        bad.append("FR-7: the job « build » reads the shards' last attempts without the shards' own result")
+    for command in ("scripts/ci/tests-relances.py reprise", "scripts/ci/shards.py check"):
+        if not any(str(s.get("run", "")).strip().startswith(f"python3 -I {command} ") and alone(s["run"]) for s in steps):
+            bad.append(f"FR-7: the job « build » does not play « {command} » alone in a step, its red not swallowed")
     return bad, warn
 
 

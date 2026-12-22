@@ -11,7 +11,8 @@
         up to A to <dir>/<k>, where « shards.py check » reads it (« rerun failed jobs » replays the red shards only: a
         green one keeps its first attempt; a shard dead before its artifact stays red by needs.tests.result). Writes the
         list of the whole run: the tests rerun in the attempts read, and those of an older attempt, red or rerun
-        there, that are green in the one read.
+        there, that are green in the one read. Fails (exit 1) when a red of an older attempt is skipped or absent in
+        the one read: nothing says it is flaky.
 
 Nothing is pushed: the lines enter docs/audits/ultra/INSTABLES.md at the packet's entry commit.
 """
@@ -55,6 +56,23 @@ def is_red(case):
     return case.find("failure") is not None or case.find("error") is not None
 
 
+def replays(test, kept):
+    """What became, in the attempt read, of a test red in an older one: « vert », « rouge », or None (skipped, absent).
+    A red of the class itself (its set-up, its loading, its machine) has no testcase once it plays: its tests answer."""
+    if test in kept:
+        return kept[test]
+    owner, _, method = test.partition("#")
+    if owner.startswith("Gradle Test "):  # name = the class, or « failed to execute tests » (the test machine died)
+        verdicts = {v for t, v in kept.items() if t.split("#")[0] == method or t.split("#")[0].endswith("." + method)}
+        if not verdicts:  # no class to look at: a class without a result is refused by « shards.py check »
+            verdicts = set(kept.values()) if " " in method else set()
+    elif method in ("classMethod", "initializationError", "executionError"):
+        verdicts = {v for t, v in kept.items() if t.split("#")[0] == owner}
+    else:
+        return None
+    return "rouge" if "rouge" in verdicts else "vert" if "vert" in verdicts else None
+
+
 def write(path, rows):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -90,7 +108,7 @@ def cmd_liste(args):
 
 
 def cmd_reprise(args):
-    rows = []
+    rows, lost = [], []
     for k in range(1, args.shards + 1):
         found = {}
         for path in glob.glob(os.path.join(args.dir, f"tests-shard-{k}-essai-*")):
@@ -102,8 +120,8 @@ def cmd_reprise(args):
             continue
         last = max(found)
         print(f"shard {k}/{args.shards} : tentative {last}" + ("" if last == args.essai else f" (rien de la tentative {args.essai})"))
-        green = {test for test, case in shard_cases(found[last])
-                 if not is_red(case) and case.find("skipped") is None}
+        kept = {test: "rouge" if is_red(case) else None if case.find("skipped") is not None else "vert"
+                for test, case in shard_cases(found[last])}
         lines = {}
         for attempt, path in sorted(found.items()):
             relances = os.path.join(path, RELANCES)
@@ -111,19 +129,27 @@ def cmd_reprise(args):
                 test, _, message = line.partition("\t")
                 if attempt == last:
                     lines[test] = message
-                elif test in green:
+                elif kept.get(test) == "vert":
                     lines[test] = f"(relancé à la tentative {attempt}) {message}"
             if attempt == last:
                 continue
             for test, case in shard_cases(path):
-                if is_red(case) and test in green:
+                if not is_red(case):
+                    continue
+                now = replays(test, kept)
+                if now is None:
+                    lost.append(f"{test} est rouge à la tentative {attempt}, puis sauté ou absent à la tentative {last} : "
+                                "toujours un rouge")
+                elif now == "vert":
                     node = case.find("failure") if case.find("failure") is not None else case.find("error")
                     message = " ".join((node.get("message") or "").split())[:200]
                     lines[test] = f"(rouge à la tentative {attempt}) {message}"
         rows.extend(f"{test}\t{message}" for test, message in lines.items())
         os.rename(found[last], os.path.join(args.dir, str(k)))
     write(args.out, sorted(rows))
-    return 0
+    for p in lost:
+        print(f"::error title=Relance::{p}")
+    return 1 if lost else 0
 
 
 def main():

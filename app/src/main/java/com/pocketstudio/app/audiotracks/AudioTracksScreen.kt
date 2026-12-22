@@ -336,7 +336,7 @@ private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTr
     NeonCard(accent = Neon.Red, modifier = Modifier.testTag("audio_recording").bringIntoViewRequester(inSight)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Filled.FiberManualRecord, contentDescription = null, tint = Neon.Red)
-            Box(Modifier.weight(1f)) {
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 // T17-25: the count-in's words, the longest, keep their room all along, so « Arrêter et garder » and
                 // « Annuler » stay put under the finger when the take starts.
                 Text(

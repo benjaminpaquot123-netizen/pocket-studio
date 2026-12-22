@@ -5468,9 +5468,9 @@ private fun TakeLoopLine(rhythmVm: RhythmViewModel, landscape: Boolean, top: () 
                     tr("Tu as 4 mesures pour jouer ta mélodie, puis elle recommence."),
                     style = MaterialTheme.typography.bodySmall, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
                 )
-                // T12-68: the loop is longer now, and the song's parts that play it with it: said, never silently.
+                // T12-68: the melody is longer now, and the song's parts that play it with it: said, never silently (SONS-51: no « boucle »).
                 Text(
-                    tr("Ta boucle fait maintenant 4 mesures.") + if (loopSong) " " + tr("Les parties du morceau qui la jouent s'allongent aussi.") else "",
+                    tr("Ta mélodie dure maintenant 4 mesures.") + if (loopSong) " " + tr("Les parties du morceau qui la jouent s'allongent aussi.") else "",
                     style = MaterialTheme.typography.bodySmall, color = Neon.Amber, maxLines = if (landscape) 2 else 4, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag("take_loop_longer"),
                 )

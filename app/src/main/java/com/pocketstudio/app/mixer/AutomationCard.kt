@@ -2,6 +2,8 @@
 
 package com.pocketstudio.app.mixer
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.draw.alpha
 import com.pocketstudio.model.i18n.inSentence
 import com.pocketstudio.ui.ScaledAlertDialog
 
@@ -693,10 +695,16 @@ internal fun LaneBlock(
         }
         // A loop repeats every bar or so: a change over a part of the song is the song's curve. Lot REP-T17-MIX, T17-26: said
         // under the grid: above it, the sentence gone at the first point pulled the grid up from under the finger.
-        if (!song && ui.songBars > 0 && !lane.hasPoints) {
+        // Once shown, its place is kept, blank and unsaid: in the « Automatiser » sheet, held by its foot, a line gone under
+        // the grid brings the grid down.
+        val tip = !song && ui.songBars > 0 && !lane.hasPoints
+        var tipPlace by remember(song) { mutableStateOf(tip) }
+        androidx.compose.runtime.SideEffect { if (tip) tipPlace = true }
+        if (tip || (tipPlace && !song)) {
             Text(
                 tr("Pour changer ce réglage sur une partie du morceau (plus fort au début…), choisis « Morceau »."),
-                style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("auto_song_tip_$i"),
+                style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
+                modifier = if (tip) Modifier.testTag("auto_song_tip_$i") else Modifier.alpha(0f).clearAndSetSemantics {},
             )
         }
     }

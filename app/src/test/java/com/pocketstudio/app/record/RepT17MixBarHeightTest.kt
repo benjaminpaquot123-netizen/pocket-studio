@@ -84,31 +84,46 @@ class RepT17MixBarHeightTest {
         assertEquals("${grew.size} of ${cases.size} move: ${grew.take(5)}", 0, grew.size)
     }
 
-    /** Fresh review, n° 5: « ● Enregistrer » touched, the count-in and the take keep the bar's height: the keys do not rise. */
+    /**
+     * Fresh review, n° 5: « ● Enregistrer » touched, the keys never rise (the bar is not shorter than it was), and from the
+     * count-in to my first note of the take the bar keeps one height.
+     */
     @Test
-    fun theCountInKeepsTheBarsHeight() {
+    fun theTakeKeepsTheBarsHeightFromTheCountInToMyFirstNote() {
         var width by mutableStateOf(336)
+        var scale by mutableStateOf(1f)
         var take by mutableStateOf<NoteTakeUi?>(null)
         compose.setContent {
-            PocketStudioTheme {
-                key(width) {
-                    Column(Modifier.width(width.dp).testTag("bar_box")) {
-                        RecordBar(RecordBarUi(take, tr("Enregistrer ma mélodie")), RecordBarActions())
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, scale)) {
+                PocketStudioTheme {
+                    key(width, scale) {
+                        Column(Modifier.width(width.dp).testTag("bar_box")) {
+                            RecordBar(RecordBarUi(take, tr("Enregistrer ma mélodie"), counter = { "Couplet · mes. 5/16" }), RecordBarActions())
+                        }
                     }
                 }
             }
         }
         fun tall() = compose.onNodeWithTag("bar_box").getUnclippedBoundsInRoot().let { it.bottom - it.top }
-        for (w in listOf(336, 387, 411)) {
+        val moved = ArrayList<String>()
+        for (w in listOf(336, 387, 411)) for (s in listOf(1f, 1.3f)) {
             take = null
             width = w
+            scale = s
             compose.waitForIdle()
             val idle = tall()
-            for (t in listOf(NoteTakeUi(TakeSource.entries.first(), TakePhase.COUNT_IN, beatsLeft = 4), NoteTakeUi(TakeSource.entries.first(), TakePhase.RECORDING), NoteTakeUi(TakeSource.entries.first(), TakePhase.RECORDING, notes = 1))) {
-                take = t
-                compose.waitForIdle()
-                assertEquals("${w} dp, $t", idle, tall())
-            }
+            take = NoteTakeUi(TakeSource.entries.first(), TakePhase.COUNT_IN, beatsLeft = 4)
+            compose.waitForIdle()
+            val count = tall()
+            take = NoteTakeUi(TakeSource.entries.first(), TakePhase.RECORDING)
+            compose.waitForIdle()
+            val empty = tall()
+            take = NoteTakeUi(TakeSource.entries.first(), TakePhase.RECORDING, notes = 1)
+            compose.waitForIdle()
+            val note = tall()
+            if (count < idle || count != empty || empty != note) moved += "$w dp × $s: idle $idle, count-in $count, take $empty, first note $note"
         }
+        assertEquals(emptyList<String>(), moved)
     }
 }

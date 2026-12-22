@@ -1,6 +1,7 @@
 package com.pocketstudio.app.mixer
 
 
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -568,6 +569,11 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
                     SoundRow(l, pad, padNames(l), channels.getOrElse(pad) { Channel() }, actions) { lane = l; listed = false }
                 }
                 return@Column
+            }
+            // The way back to the list this sound was picked from.
+            if (sounds) TextButton(onClick = { listed = true }, modifier = Modifier.testTag("pad_sheet_back")) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, Modifier.size(18.dp))
+                Text(tr("Voir ses sons"), Modifier.padding(start = 8.dp))
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (l in 0 until com.pocketstudio.model.DrumPattern.PAD_COUNT) {

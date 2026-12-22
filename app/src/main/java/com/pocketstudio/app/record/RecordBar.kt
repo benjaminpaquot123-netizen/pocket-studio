@@ -1,5 +1,11 @@
 package com.pocketstudio.app.record
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import com.pocketstudio.app.learn.spot
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -96,10 +102,14 @@ class RecordBarActions(
 @Composable
 fun RecordBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier = Modifier, compact: Boolean = false) {
     val take = ui.take
+    // Lot REP-T17-MIX, T17-24: the count-in and the take stand as tall as « ● Enregistrer » and its second line did: the
+    // keys under the bar do not rise under the fingers as the take starts.
+    var idleHeight by remember(compact) { mutableStateOf(0.dp) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
     when {
-        take == null -> IdleBar(ui, actions, modifier, compact)
+        take == null -> IdleBar(ui, actions, modifier.onSizeChanged { idleHeight = with(density) { it.height.toDp() } }, compact)
         take.phase == TakePhase.DONE -> DoneCard(take, ui.grew, actions, modifier)
-        else -> RunningBar(ui, take, actions, modifier)
+        else -> RunningBar(ui, take, actions, modifier, maxOf(56.dp, idleHeight))
     }
 }
 
@@ -261,10 +271,13 @@ private fun sharedWholeWordsSize(texts: List<Pair<String, androidx.compose.ui.te
 }
 
 @Composable
-private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier) {
+private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier, height: Dp) {
     val counting = take.phase == TakePhase.COUNT_IN
+    // T17-24: one height from the count-in to the last note, the tallest it has been.
+    var tallest by remember { mutableStateOf(0.dp) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
     Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
+        modifier.fillMaxWidth().onSizeChanged { tallest = maxOf(tallest, with(density) { it.height.toDp() }) }.heightIn(min = maxOf(height, tallest)).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
             .padding(horizontal = 12.dp, vertical = 4.dp).testTag("record_running"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -276,9 +289,17 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.widthIn(min = 40.dp).testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite },
             )
-            Column(Modifier.weight(1f)) {
-                Text(tr("Prêt ?"), style = MaterialTheme.typography.titleMedium)
-                Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 3)
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                // The place of the take's three lines, blank (34 dp: its « Annuler » less this big figure): the bar does not grow as the take starts.
+                Column(Modifier.padding(end = 34.dp).graphicsLayer { alpha = 0f }.clearAndSetSemantics {}) {
+                    Text(tr("Enregistrement"), style = MaterialTheme.typography.titleMedium)
+                    Text(ui.counter() ?: " ", style = MonoStyle, maxLines = 2)
+                    Text(take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2)
+                }
+                Column {
+                    Text(tr("Prêt ?"), style = MaterialTheme.typography.titleMedium)
+                    Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 3)
+                }
             }
         } else {
             RecDot()
@@ -290,6 +311,12 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                     Text(
                         take.summary(), style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary, maxLines = 2,
                         modifier = Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                } else {
+                    // Its place, blank until the first note: the keys under the bar do not go down under the finger.
+                    Text(
+                        take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2,
+                        modifier = Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {},
                     )
                 }
             }

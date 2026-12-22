@@ -2,6 +2,7 @@
 
 package com.pocketstudio.app.mixer
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.app.learn.spot
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -84,6 +85,34 @@ const val MASTER_CHANNEL = 4
 
 /** Drums, acid, the first instrument track, the remix: a project with no added track (names shown through tr()). */
 val BASIC_STRIPS = listOf(StripInfo(0, "Batterie"), StripInfo(1, com.pocketstudio.model.DefaultNames.ACID), StripInfo(2, "Synthé"), StripInfo(3, "Remix"))
+
+/**
+ * Lot REP-T17-MIX, T17-78: the open project's pads by the name each shows (a sound of my own keeps its name), as « Ce qui
+ * joue » and the Mode simple say them. The screen's own view model is only read, never made: without one (the console
+ * drawn alone), the kit's names.
+ */
+@Composable
+private fun openPadNames(): (Int) -> String {
+    val owner = androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current
+    val open: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.model.Project?> = androidx.compose.runtime.remember(owner) { owner?.let(::openViewModel)?.project ?: kotlinx.coroutines.flow.MutableStateFlow(null) }
+    val p = open.collectAsStateWithLifecycle().value
+    val names = List(com.pocketstudio.model.DrumPattern.PAD_COUNT) { lane ->
+        com.pocketstudio.model.DefaultNames.shownPad(lane, p?.drums?.lanes?.getOrNull(lane)?.sample?.name, p?.padVoices?.get(lane)?.kind)
+    }
+    return androidx.compose.runtime.remember(names) { { lane -> names.getOrElse(lane) { "" } } }
+}
+
+/** The project's view model already made for [owner], or null (its factory makes none). */
+private fun openViewModel(owner: androidx.lifecycle.ViewModelStoreOwner): com.pocketstudio.app.rhythm.RhythmViewModel? {
+    val none = object : androidx.lifecycle.ViewModelProvider.Factory {
+        override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = throw NoSuchElementException(modelClass.name)
+    }
+    return try {
+        androidx.lifecycle.ViewModelProvider(owner, none)[com.pocketstudio.app.rhythm.RhythmViewModel::class.java]
+    } catch (_: NoSuchElementException) {
+        null
+    }
+}
 
 /** Index of the limiter gain in the meters (after one peak per mixer channel). */
 const val LIMITER_METER = com.pocketstudio.engine.NativeEngine.METER_LIMITER
@@ -290,6 +319,7 @@ fun MixerScreen(
             openCurves = { ch -> preferChannel(ch); scope.launch { automationCard.bringIntoView() } },
             faderHeight = faderHeight, hint = hint,
             modifier = Modifier.bringIntoViewRequester(consoleTop).onSizeChanged { shorter.consoleHeight = it.height },
+            padNames = openPadNames(),
             focus = focus,
         )
         songTracks?.invoke()

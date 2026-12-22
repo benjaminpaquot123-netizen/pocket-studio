@@ -3008,7 +3008,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `Cherche18RythmeCoupeTest#theHalfKeptOfALoopThatFollowsTheTempoStaysOnItsBar` (témoin vert `#control_atTheLoopsOwnTempo`)
 
 ### C18-rythme-380 (gêne) Essayer un résultat de recherche dans « Sons prêts à jouer » efface la recherche
-- Écran : Instruments, « Sons prêts à jouer » (Clavier ; Acid 303 › Son)
+- Écran : Instruments, « Sons prêts à jouer » (Clavier : joué ; Acid 303 › Son : lu, pas joué)
 - Gestes : Une basse joue ; ← jusqu'aux familles, taper « future », toucher « Accords future bass » (famille Nappes).
 - Vu : Le son est mis, mais le mot tapé et la liste disparaissent et le dossier « Nappes » s'ouvre : pour essayer « Pluck future », il faut remonter et retaper. Si le résultat est de la famille déjà jouée, la recherche reste.
 - Cause : La clé d'état suit la famille du son joué (`sounds/SoundBrowser.kt:130-142`, `stateKey = "${ui.tag}:$start"`) : le choix de l'utilisateur la change, et `at` et `query` repartent de zéro (`library/SoundShelfBrowser.kt:346-347`). Cette remise à zéro n'est voulue que pour un son venu d'ailleurs (commentaire `SoundBrowser.kt:128-129`)
@@ -3017,18 +3017,18 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-381 (gêne) Acid 303 : tourner un potard change le dossier de sons, et le potard file sous le doigt
 - Écran : Instruments, Acid 303 › Son
-- Gestes : Choisir « Hurleur » (dossier « Sales »), puis tourner Cutoff.
-- Vu : Au premier mouvement, la liste passe de « Sales » à « Classiques », plus haute d'une ligne : le potard descend de 66 points pendant qu'on le tient (mesuré, 808 à 874, écran de 400 × 890).
-- Cause : `acidSoundBrowser` (`ui/AppRoot.kt:5359-5363`) ne donne plus de son joué dès qu'un potard bouge ; `SoundBrowser.kt:133` retombe alors sur la première famille. Même défaut que SYNTH-6 / SONS-35, réparé pour le synthé seul : `steadyFamily` (`synth/SynthScreen.kt:722`) manque dans `acid/AcidScreen.kt:456`
+- Gestes : Choisir « Hurleur » (dossier « Sales »), puis tourner « Coupure ».
+- Vu : Au premier mouvement, la liste passe de « Sales » à « Classiques », plus haute d'une ligne : le potard descend de 66 points pendant qu'on le tient (mesuré, 808 à 874, écran de 400 × 890). « Accordage » et « Volume » ne le font pas.
+- Cause : `acidSoundBrowser` (`ui/AppRoot.kt:5359-5376`) ne donne plus de son joué dès qu'une valeur diffère ; `SoundBrowser.kt:133` retombe alors sur la première famille. Même défaut que SYNTH-6 / SONS-35, réparé pour le synthé seul : `steadyFamily` (`synth/SynthScreen.kt:733`, appelé en :722) manque dans `acid/AcidScreen.kt:456`.
 - Acceptation : Quand je tourne un potard de l'acid, la liste des sons garde son dossier et le potard reste sous mon doigt.
 - Tests rouges : `Cherche18RythmeDossierDeSonsTest#turningAnAcidKnobLeavesTheKnobsUnderTheFinger`, `#turningAnAcidKnobLeavesTheFolderOpen` (témoin vert `#control_aSoundOfTheFirstFolder`)
 
 ### C18-rythme-382 (gêne) « ▲ octave » puis « ▼ octave » rend les notes, mais le son reste une octave plus bas
 - Écran : Piano roll d'une piste jouée par un son « au clavier »
-- Gestes : Son dont la note d'origine est La 3 (57), notes autour de Do 4 (60) ; « Tout », « ▲ octave », puis « ▼ octave » ; ■ puis ▶, réouverture ou export.
+- Gestes : Piste qui n'a de notes que dans une partie ; son dont la note d'origine est La 3 (57), notes autour de Do 4 (60) ; « ⬚ Sélectionner », « Tout », « ▲ octave », puis « ▼ octave » ; ■ puis ▶, réouverture ou export.
 - Vu : Les notes sont celles du départ, mais le son est lu une octave plus bas et « Note d'origine » est passée à La 4 sans qu'on y touche. Dans l'autre sens (origine 64), une octave plus haut. « Annuler », lui, rend tout.
-- Cause : À chaque retouche, le recalage (`PM/Tracks.kt:300-311`, appelé par `PM/Project.kt:217`) suit les notes au-delà d'une octave, mais ne revient pas quand elles reviennent (écart de 9, sous le seuil de 12). Le recalage est voulu (`docs/DECISIONS.md:163`), pas cet aller sans retour. Voisin 355 (son pas envoyé au moteur) : autre cause, ne règle pas celui-ci
-- Acceptation : Des notes montées d'une octave puis redescendues sonnent exactement comme avant, sans que « Note d'origine » ait changé.
+- Cause : À chaque retouche, le recalage (`PM/Tracks.kt:300-311`, appelé par `PM/Project.kt:217`) suit les notes au-delà d'une octave, mais ne revient pas quand elles reviennent (écart de 9, sous le seuil de 12). Le recalage est voulu (`docs/DECISIONS.md:163`), pas cet aller sans retour. Garder en mémoire la note d'origine d'avant le recalage, oubliée dès qu'on la règle à la main ; baisser le seuil casserait le réglage à l'oreille (`TracksTest.kt:162-164`). Même motif dans les couches (`PM/Tracks.kt:312-326`) : lu, pas joué. Voisin 355 (son pas envoyé au moteur) : autre cause.
+- Acceptation : Des notes montées d'une octave puis redescendues sonnent exactement comme avant, et « Note d'origine » est revenue à sa valeur de départ.
 - Tests rouges : `Cherche18RythmeModelOctaveAllerRetourTest#anOctaveUpThenDownSoundsAsBefore`, `#anOctaveDownThenUpSoundsAsBefore` (témoins verts `#control_aSemitoneUpThenDown`, `#control_theOriginalPitchIsKeptAtTheStart`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)

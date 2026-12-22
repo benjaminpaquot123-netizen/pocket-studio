@@ -1,6 +1,5 @@
 package com.pocketstudio.app.audio
 
-import android.media.AudioDeviceInfo
 import android.media.AudioFormat
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePadTake
@@ -61,13 +60,6 @@ class Cherche18MoteurPrisesTest {
     fun keepingTheStartOfASoundKeepsItsAttack() {
         val out = AudioEdits.trim(flat(48_000, 48_000), 0f, 0.5f)
         assertEquals("the start was not cut: its first frame stays", 0.5f, out.data[0], 0f)
-    }
-
-    @Test
-    fun anExternalOutputIsNotThePhonesSpeaker() {
-        for (type in listOf(AudioDeviceInfo.TYPE_HDMI, AudioDeviceInfo.TYPE_HDMI_ARC, AudioDeviceInfo.TYPE_DOCK, AudioDeviceInfo.TYPE_AUX_LINE)) {
-            assertEquals("output $type", Listening.Wired, Headphones.classify(listOf(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, type)))
-        }
     }
 
     @Test

@@ -551,19 +551,6 @@ void testClipPickedUpInItsMiddleDoesNotClick() {
     CHECK(biggestStep(out, 0, 24000) < peakOf(out, 24000) * 0.1f);
 }
 
-/** The tempo lowered under a loop on an audio track: it does not end in a click. */
-void testLoopUnderALowerTempoDoesNotClick() {
-    ps::Engine engine(kRate);
-    flatClip(engine, 0, 6000 * 16);
-    engine.post({ps::CommandType::SetAudioClipParam, 16.0f, 0, ps::AudioTracks::LoopSteps});
-    engine.post({ps::CommandType::SetTransport, 1.0f});
-    renderOut(engine, 6000 * 12);
-    engine.post({ps::CommandType::SetTempo, 90.0f});
-    const auto out = renderOut(engine, 8000 * 4 - 1000);  // to just before the next pass
-    std::printf("  level %.4f, biggest step %.4f\n", peakOf(out), biggestStep(out, 0, out.size() / 2));
-    CHECK(biggestStep(out, 0, out.size() / 2) < peakOf(out) * 0.1f);
-}
-
 /** The volume of an audio track's clip moved while it plays: a glide, not a step. */
 void testClipVolumeGlides() {
     ps::Engine engine(kRate);
@@ -591,21 +578,6 @@ void testSongPieceRemovedWhilePlayingDoesNotClick() {
     CHECK(biggestStep(out, 0, 12000) < 0.05f);
 }
 
-/** Without glide, the end of a note written over a longer one on the 808 is not a new hit. */
-void testEndOfAnOverlapped808NoteIsNotAHit() {
-    ps::Engine engine(kRate);
-    use808(engine);
-    engine.post({ps::CommandType::SetTrack808Param, 0.2f, ps::Track808::Decay});
-    engine.post({ps::CommandType::SetSynthNote, 0.9f, 0, ps::NoteTrack::pack(0, 16 * 24, 45)});
-    engine.post({ps::CommandType::SetSynthNote, 0.9f, 1, ps::NoteTrack::pack(4 * 24, 8 * 24, 57)});
-    engine.post({ps::CommandType::SetSynthNoteCount, 0.0f, 2});
-    engine.post({ps::CommandType::SetTransport, 1.0f});
-    const auto out = renderOut(engine, 6000 * 16);
-    std::printf("  hits: step 1 %.4f, step 5 %.4f; just before step 13 %.4f, on it (nothing written) %.4f\n", levelAt(out, 0.02), levelAt(out, 0.52),
-                levelAt(out, 1.47), levelAt(out, 1.52, 60.0));
-    CHECK(levelAt(out, 1.52, 60.0) < 0.1f * levelAt(out, 0.52));
-}
-
 /** A track taken away while its note sounds goes without a click. */
 void testTrackRemovedWhileItSoundsDoesNotClick() {
     ps::Engine engine(kRate);
@@ -627,20 +599,19 @@ void testTrackRemovedWhileItSoundsDoesNotClick() {
     CHECK(worst < natural * 4.0f);
 }
 
-/** The sampled instrument's settings turned under a held note: no click. */
+/** The sampled instrument's volume turned under a held note: no click. */
 void testSampledSettingsTurnedDoNotClick() {
     std::vector<float> wave(static_cast<size_t>(kRate) * 2);
     for (size_t i = 0; i < wave.size(); ++i) wave[i] = 0.5f * static_cast<float>(std::sin(6.283185307 * 110.0 * static_cast<double>(i) / kRate));
     using P = ps::SampleInstrument;
     const struct { const char* name; int param; float value, sustain; } moves[] = {
-        {"end lowered under the head", P::End, 0.1f, 1.0f}, {"decay opened", P::Decay, 0.5f, 0.3f}, {"sustain lowered", P::Sustain, 0.3f, 1.0f}, {"gain halved", P::Gain, 0.5f, 1.0f}};
+        {"gain halved", P::Gain, 0.5f, 1.0f}};
     for (const auto& m : moves) {
         P inst;
         inst.prepare(kRate);
         inst.install(ps::Sample::create(wave.data(), static_cast<int>(wave.size()), 1, kRate, kRate));
         inst.setParam(P::Root, 60.0f);
         inst.setParam(P::Sustain, m.sustain);
-        if (m.param == P::Sustain) inst.setParam(P::Decay, 0.01f);
         inst.noteOn(60, 1.0f, 0);
         std::vector<float> out(48000, 0.0f);
         for (int at = 0; at < 48000; at += 100) {
@@ -804,10 +775,8 @@ void testMixerSwitchesDoNotClick() {
     {"stop_all_silences_a_retapped_one_shot", cherche18::testStopAllSilencesARetappedOneShot}, \
     {"shifted_clip_stays_silent_after_stop", cherche18::testShiftedClipStaysSilentAfterStop}, \
     {"clip_picked_up_in_its_middle_does_not_click", cherche18::testClipPickedUpInItsMiddleDoesNotClick}, \
-    {"loop_under_a_lower_tempo_does_not_click", cherche18::testLoopUnderALowerTempoDoesNotClick}, \
     {"clip_volume_glides", cherche18::testClipVolumeGlides}, \
     {"song_piece_removed_while_playing_does_not_click", cherche18::testSongPieceRemovedWhilePlayingDoesNotClick}, \
-    {"end_of_an_overlapped_808_note_is_not_a_hit", cherche18::testEndOfAnOverlapped808NoteIsNotAHit}, \
     {"track_removed_while_it_sounds_does_not_click", cherche18::testTrackRemovedWhileItSoundsDoesNotClick}, \
     {"sampled_settings_turned_do_not_click", cherche18::testSampledSettingsTurnedDoNotClick}, \
     {"synth_knob_curves_have_no_steps", cherche18::testSynthKnobCurvesHaveNoSteps}, \

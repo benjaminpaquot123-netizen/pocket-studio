@@ -130,7 +130,7 @@ object MyExports {
 
     /** DIALOG-136: how to send one of these files again and how to delete it (the app itself deletes none), for the « ? ». */
     fun resendOrDelete(): String =
-        tr("Renvoyer un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».")
+        tr("Partager de nouveau un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».")
 }
 
 /**

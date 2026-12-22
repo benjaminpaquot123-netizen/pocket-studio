@@ -8,7 +8,7 @@
   "Apple Music (−16)": "Apple Music（−16）",
   "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "聞かせたいもののスライダーを上げ、じゃまなものを下げよう。「出力」の下の言葉が最終的な音量を判定します。「良い」か「大きくてクリア」ならシェアの準備OK、「音割れ」なら出力を下げて。「すべて標準に戻す」は最初の音量に戻します。",
   "Tout remettre à normal": "すべて標準に戻す",
-  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », le bouton s'appelle %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "アプリは曲を4つのトラック(ドラム、ベース、ボーカル、その他)に分けます。曲の下の「%1$s」（ライブラリの「%2$s」では、ボタン名は %3$s）で部分を選び、パッドやLive、トラックに置こう。または Live の Remix マスでフレーズを鳴らそう。",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », c'est %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "アプリは曲を4つのトラック(ドラム、ベース、ボーカル、その他)に分けます。曲の下の「%1$s」（ライブラリの「%2$s」では、ボタン名は %3$s）で部分を選び、パッドやLive、トラックに置こう。または Live の Remix マスでフレーズを鳴らそう。",
   "Volume et crête : en cours de mesure, attends un instant": "音量とピーク：測定中です。少し待ってね",
   "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · ピークを測定中：少し待ってね",
   "Ouvrir l'écran du réglage": "設定の画面を開く",

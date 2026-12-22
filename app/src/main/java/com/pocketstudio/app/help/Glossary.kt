@@ -340,7 +340,7 @@ object Glossary {
         // Audit ultra round 1, n° 1: the help says where the cutting is (the song's card), as it is.
         // T17-127: the button is called otherwise in the library (« Découper « Boys » »): both names, as each screen writes them.
         tr(
-            "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1\$s » (dans la bibliothèque, sous « %2\$s », le bouton s'appelle %3\$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.",
+            "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1\$s » (dans la bibliothèque, sous « %2\$s », c'est %3\$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.",
             tr("Découper ce que je veux"), tr("Tes chansons séparées"), tr("Découper « %s »", "…"),
         ),
     )

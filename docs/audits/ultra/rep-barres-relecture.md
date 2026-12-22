@@ -1,4 +1,9 @@
 # Relecture neuve : lot REP-BARRES
+
+relu : c4758fdcc379845a74560bd25daf2909fd2a7a01
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : seule une fusion de l'intégration (textes) est venue depuis ffbe259d. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
 relu : ffbe259d40064c2181df6d481c44fb2dd96cbea2
 
 Relecteurs : trois sous-agents neufs, en lecture seule, n'ont pas écrit le code. Le premier a relu le lot entier à `b3b77dfc0`. Le second a relu, à `36e2f5b7e`, ce qui a changé depuis, puis les deux barres du lot entier et la liste des fichiers permis. Le troisième a relu le rapport et les décisions face au code, à `c061b205b` puis `ffbe259d4` (hors `docs/`, rien n'a changé depuis `36e2f5b7e`). Aucun n'a lancé de test ni regardé de capture ; les traductions n'ont pas eu de relecteur natif.

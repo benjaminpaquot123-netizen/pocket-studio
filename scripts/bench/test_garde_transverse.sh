@@ -54,7 +54,9 @@ preflight() { # <name of the file that receives the calls>
 import os, re, subprocess, sys, time
 ROOT = sys.argv[1]
 with open(os.path.join(ROOT, "scripts/bench/entree-paquet.sh"), encoding="utf-8") as f:
-    body = re.search(r"(?ms)^def preflight\(\):\n.*?(?=^def )", f.read()).group()
+    text = f.read()
+# (Since the wide gate, the list of the steps lives in preflight_steps(), which preflight() plays.)
+body = "".join(re.search(rf"(?ms)^def {name}\(.*?(?=^def )", text).group() for name in ("preflight_steps", "preflight"))
 os.environ.pop("PS_ENTREE_PREVOL", None)
 real = subprocess.run
 class Green:

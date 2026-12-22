@@ -344,6 +344,34 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand j'enlève ce que je viens de garder, ma boucle redevient comme avant, sa longueur aussi. »
 - Test : `Cherche18RemixGarderTest#takingAwayWhatWasKeptGivesTheLoopBack`
 
+### C18-remix-50 (gêne) : une brique qui n'a qu'un passage de la chanson est prise pour une brique libre
+- Écran : Live et Morceau. Gestes : envoyer deux bouts « Dans le Live » (cases Remix des briques A et B), poser une batterie sur A, puis « Dupliquer » ou nouvelle partie.
+- On voit : la copie de A se pose sur B et joue le passage de B (« Voix ») ; une nouvelle partie, annoncée vide, joue déjà un passage.
+- Cause : `project-model/…/model/Scenes.kt:433` (`firstEmptyScene`) écarte les prises et les briques du morceau, pas celles qui ont une case Remix. `canRemoveScene` (`rhythm/RhythmViewModel.kt:3724`), lui, les protège.
+- Acceptation : « Une nouvelle partie ou une copie ne se pose jamais sur une brique où j'ai rangé un passage de la chanson. »
+- Test : `Cherche18RemixBriquesTest#duplicatingNeverLandsOnABrickThatHoldsAPassage`, `Cherche18RemixBriquesTest#aNewPartHoldsNoPassageOfAnother`
+
+### C18-remix-51 (gêne) : la copie d'une brique perd son passage de la chanson
+- Écran : Live et Morceau. Gestes : une brique avec batterie et passage « Refrain », « Dupliquer ».
+- On voit : la batterie est copiée, la case Remix de la copie est vide.
+- Cause : `project-model/…/model/Scenes.kt:391-406` (`copySceneTo`) copie le contenu, les courbes et les effets, pas la case. Déplacer une brique (`moveScene`, REV-216) l'emporte.
+- Acceptation : « Quand je duplique une brique, la copie joue le même passage de la chanson. »
+- Test : `Cherche18RemixBriquesTest#aCopiedBrickKeepsItsPassage`
+
+### C18-remix-52 (gêne) : un coup enregistré sur un pad à boucle courte ne s'entend jamais
+- Écran : Rythme, « Enregistrer ». Gestes : régler la boucle d'un pad sur 12 pas dans un rythme de 16, enregistrer, frapper ce pad vers la fin de la boucle.
+- On voit : la carte compte 1 coup, écrit au pas 14 d'un pad qui n'en joue que 12 : on ne l'entend jamais.
+- Cause : `rhythm/RhythmViewModel.kt:9699` (`recordPad`) replie sur la longueur du rythme, pas sur celle du pad (`DrumLane.length`), alors que le moteur boucle le pad sur la sienne (`engine/…/core/Engine.h:883`). Même repli dans « Garder » (`PlayedMemory.kt:194`, lu).
+- Acceptation : « Un coup que j'enregistre se réécoute là où je l'ai frappé, même sur un pad à boucle courte. »
+- Test : `Cherche18RemixPriseSuiteTest#aHitRecordedOnAPadWithItsOwnLoopIsHeard`
+
+### C18-remix-53 (gêne) : « Refaire » une prise de basse acid efface les courbes dessinées depuis
+- Écran : Clavier 303, puis Automation. Gestes : une prise en tournant un bouton, dessiner une courbe de volume sur une autre piste, « Refaire » sur la carte encore là.
+- On voit : la courbe de volume a disparu, sans un mot (↶ la rend).
+- Cause : `rhythm/RhythmViewModel.kt:10032` (`removeTake`) remet toutes les courbes du début de la prise, pas seulement celles que la prise a écrites.
+- Acceptation : « « Refaire » n'enlève que ce que ma prise a écrit. »
+- Test : `Cherche18RemixPriseSuiteTest#redoingAnAcidTakeKeepsTheCurvesDrawnSince`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -356,6 +384,8 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 8. Accordeur : la dernière note reste affichée dans le silence, sans fin, alors que le code promet « un moment » (`rhythm/RhythmViewModel.kt:8945-8946`) ; non jouable sans le vrai micro.
 9. Partager : aucun rappel des droits quand la chanson n'est là que par des bouts posés (`remix/RightsNotice.kt`, `setId == null`) ; voulu ou non, à trancher.
 10. Carte de prise encore ouverte, puis « Remettre » une version du morceau : la carte reste, et « Enlever » agirait sur la version remise (`rhythm/RhythmViewModel.kt:6291`, `restoreSongVersion` ne ferme pas la carte).
+11. Brique déplacée ou retirée pendant que « Dans le Live » prépare un passage : il se poserait sur la mauvaise brique, le numéro étant pris avant (`remix/StemBoardRouter.kt:323-331`, `live/LiveRemixCells.kt`, `choose`).
+12. Morceau en 3/4 : le menu de la case Remix compte ses mesures à quatre temps (`live/LiveRemixCellMenu.kt:53-57`, 240/BPM) ; voulu ou non, à trancher.
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

@@ -910,6 +910,14 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Ce que je change sur une piste pendant qu'un son se prépare reste comme je l'ai mis, et aucune prise ne disparaît. »
 - Test : `Cherche18RemixPendantNormaliserTest#theTakeChosenWhileNormaliserWorksIsNotLost`, `#theVolumeSetWhileNormaliserWorksStays`, `#aTrackEmptiedWhileNormaliserWorksStaysEmpty`
 
+### C18-remix-130 (grave) : dans une case du Live, le micro s'arrête tout seul à 40 s et l'écran dit qu'il enregistre toujours
+
+- Écran : Live, case vide d'une piste audio. Gestes : à 120 BPM, « Jouer et enregistrer ici », chanter une minute, puis « ■ Fin ».
+- On voit : rien. À 40 s (50 s à 90 BPM, 30 s à 174) le micro se coupe, la prise se pose dans la case et se lance toute seule ; « ■ Fin » et le cadre rouge restent, aucun message. Tout ce qui est chanté ensuite est perdu : la case garde les 16 dernières mesures des 40 premières secondes, pas celles qu'on vient de chanter.
+- Cause : `rhythm/RhythmViewModel.kt:5763-5795`, `recordAudioCell` borne le micro (`maxSeconds` = 16 mesures + 8 s) et, quand il revient seul, pose la prise sans vider `_cellRecording` ni rien dire. La règle écrite est l'inverse : « Pas de durée maximale », « on garde les dernières mesures » (`docs/DECISIONS.md:951`).
+- Acceptation : « Je chante une minute dans une case du Live, je touche ■ Fin : la case joue les dernières mesures que j'ai chantées ; tant que ■ Fin est affiché, le micro écoute. »
+- Test : `Cherche18RemixCaseMicroTest#theCellDoesNotSayItRecordsOnceTheMicrophoneHasStopped`, `#aLongTakeKeepsItsLastBars` (témoin vert : `#control_aShortTakeIsPlacedAtItsEnd`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -946,7 +954,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 32. « Nouvelle prise » sur une piste qui portait une boucle de la bibliothèque : la voix garderait le réglage « suit le tempo » et serait étirée (`PM/AudioTracks.kt`, `withTake`, `fit` gardé) ; voulu ou non, à trancher.
 33. Séparer une chanson dont le fichier n'a pas d'extension mais un point dans son titre : le nom serait coupé au point (`remix/RemixViewModel.kt:85`, `substringBeforeLast('.')`).
 34. Couper le début ou la fin d'une voix qui tourne en boucle : la longueur de la boucle ne changerait pas, d'où un blanc (`rhythm/RhythmViewModel.kt:2899-2905`, `loopSteps` gardé) ; voulu ou non, à trancher.
-- « Dans le morceau » pour un seul bout, dans un projet sans morceau dont la brique tourne depuis un moment : le bout se poserait au nombre de pas joués depuis ▶ (mesure 25 par exemple), donc très loin ; avec deux bouts, à la mesure 1 (`remix/StemBoardRouter.kt:286` et `:535`). Le message donne la mesure, et un test ancien protège ce choix quand il y a un morceau. Lu, non joué.
+35. « Dans le morceau » pour un seul bout, dans un projet sans morceau dont la brique tourne depuis un moment : le bout se poserait au nombre de pas joués depuis ▶ (mesure 25 par exemple), donc très loin ; avec deux bouts, à la mesure 1 (`remix/StemBoardRouter.kt:286` et `:535`). Le message donne la mesure, et un test ancien protège ce choix quand il y a un morceau. Lu, non joué.
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.
@@ -961,6 +969,10 @@ Lus dans le code, jamais joués : non comptés comme défauts.
   - Import d'un fichier MIDI : la mélodie et la batterie arrondies à 16 pas, donc au milieu d'une mesure (`PM/MidiFile.kt`, `importInto`).
   - « Génère-moi un pattern » : la ligne acide rallongée à 32 pas (`PM/Acid.kt:153`, `PM/WizardAcid.kt:112`).
 - Zone morceau (lu, non joué) : « Garder la sélection » sur une boucle qui suit le tempo la décale quand le projet n'est pas à son tempo : `rhythm/RhythmViewModel.kt:2899-2905` coupe en secondes du fichier et `afterCutStart` (`PM/AudioTracks.kt:183`) compte au tempo du projet, sans regarder `follows`.
+- Synthé, importer un son du téléphone pour la piste 1 puis toucher la piste 2 pendant le décodage : le son se poserait sur la piste 2 (`rhythm/RhythmViewModel.kt:3184-3197`, `:3030`). Lu, non joué.
+- Clavier MIDI : associer un réglage à la molette (CC 1) ou à la pédale (CC 64) est accepté et affiché, mais ne ferait rien (`rhythm/RhythmViewModel.kt:2973-2986`). Lu, non joué.
+- Pads, « Garder dans ma bibliothèque » d'un son « Calé au tempo » : gardé avec le tempo du projet, alors que le fichier gardé est à son tempo d'origine (`rhythm/RhythmViewModel.kt:3113-3115`). Lu, non joué.
+- Pads, « Découpe » : toucher « Grille » avant la fin de l'analyse laisserait « Sur les pads » gris (`rhythm/RhythmViewModel.kt:8674-8678`, `:8708-8724`). Lu, non joué.
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

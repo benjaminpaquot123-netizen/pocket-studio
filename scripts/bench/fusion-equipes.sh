@@ -61,8 +61,10 @@ common_base() { # <commit> <commit>
   done
   printf '%s\n' "$one"
 }
-# The files that are not the same in two commits (sorted, as comm reads them).
-differ() { git diff --name-only "$1" "$2" | sort; }
+# The files that are not the same in two commits (sorted, as comm reads them; [<path>…]: among those only). A file
+# renamed is its old name and its new one: git shows the new one alone, and what was dropped or taken over goes unseen.
+# A name with an accent as it is written: quoted, no file has it, and every « is it the same? » says yes.
+differ() { local a="$1" b="$2"; shift 2; git -c core.quotePath=false diff --no-renames --name-only "$a" "$b" -- "$@" | sort; }
 mode_of() { git ls-tree --full-tree "$1" -- "$2" | cut -d ' ' -f 1; } # <commit> <file> (nothing: not there)
 zone=""
 trap 'rc=$?; [ "$rc" -eq 0 ] || [ -z "$zone" ] || note echec; exit "$rc"' EXIT
@@ -141,7 +143,8 @@ for zone in "${zones[@]}"; do
     by_hand="$({ differ "$side" "eq/$tour-$zone"; differ "$side_base" "$read_sha"; } | sort -u)"
     to_read="$(comm -12 <(printf '%s\n' "$to_read") <(printf '%s\n' "$by_hand"))"
   done
-  for f in $(printf '%s\n' "$to_read" "$lost" | grep -vxF "$review" | sort -u || true); do
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
     if git cat-file -e "eq/$tour-$zone:$f" 2>/dev/null && git cat-file -e "$read_sha:$f" 2>/dev/null && git cat-file -e "$fx:$f" 2>/dev/null; then
       tdir="$(mktemp -d)"
       git show "$read_sha:$f" > "$tdir/o"; git show "$fx:$f" > "$tdir/t"
@@ -164,7 +167,7 @@ for zone in "${zones[@]}"; do
     # Boost mode: screenshots are re-checked by the tests after the merge.
     if [ "${PS_JUGE_BOOST:-0}" = 1 ]; then case "$f" in *.png) continue ;; esac; fi
     after="$after $f"
-  done
+  done <<< "$(printf '%s\n' "$to_read" "$lost" | grep -vxF "$review" | sort -u || true)"
   [ -z "$after" ] || { echo "$zone: changed after the review ($read_sha): $after: not merged." >&2; exit 3; }
   # Audit « banc crédible » 2, P1: the verdict is the review's LAST line, no table row « bloquant »/« grave » is left
   # without « corrigé », and each replay the branch takes out of rejeux/ is named with its reason (relecture-verdict.py).
@@ -176,21 +179,21 @@ for zone in "${zones[@]}"; do
     git diff --quiet "$base" "eq/$tour-$zone" -- "docs/audits/ultra/rejeux/$id" || echo "changé:$id"; done)"
   # Second review of the « portail » lot (G2): red evidence (rouges-constates/<sha>/) the branch brings or changes is
   # named in its review (« rouge constaté : <sha> : rejoué sur <parent> : … »; third review, M9: the parent passed).
-  evidence="$(git diff --name-only "$base" "eq/$tour-$zone" -- docs/audits/ultra/rouges-constates \
+  evidence="$(differ "$base" "eq/$tour-$zone" docs/audits/ultra/rouges-constates \
     | sed -n 's#^docs/audits/ultra/rouges-constates/\([^/]*\)/.*#\1#p' | sort -u | while read -r sha; do
       echo "constat:$sha:$(git rev-parse -q --verify "$sha^1" 2>/dev/null || true)"; done)"
   # shellcheck disable=SC2086
   why="$(printf '%s\n' "$text" | python3 -I scripts/bench/relecture-verdict.py $removed $changed $evidence)" \
     || { echo "$zone: review refused: $why: not merged." >&2; exit 3; }
   # Only this script writes the portal's traces (D1): a branch never brings or changes one.
-  touched="$(git diff --name-only "$base" "eq/$tour-$zone" -- "$traces_root")"
+  touched="$(differ "$base" "eq/$tour-$zone" "$traces_root")"
   [ -z "$touched" ] || { echo "$zone: the branch touches the portal's traces: $touched: not merged." >&2; exit 3; }
   # Socle du banc, point 2: a lot writes its decisions in docs/decisions/<tour-N>-<zone>.md only (never in
   # docs/DECISIONS.md, which the portal alone extends, nor in another lot's file).
-  decisions="$(git diff --name-only "$base" "eq/$tour-$zone" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ' || true)"
+  decisions="$(differ "$base" "eq/$tour-$zone" docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ' || true)"
   if from_paquet 2 && [ -n "$decisions" ]; then echo "$zone: decisions written outside docs/decisions/$tour-$zone.md (docs/DECISIONS.md or another lot's file): $decisions: not merged." >&2; exit 3; fi
   # Socle du banc (review, moyen 3): only the main discussion moves the batch, when it opens one.
-  moved_batch="$(git diff --name-only "$base" "eq/$tour-$zone" -- scripts/bench/portail-paquet.txt)"
+  moved_batch="$(differ "$base" "eq/$tour-$zone" scripts/bench/portail-paquet.txt)"
   if from_paquet 2 && [ -n "$moved_batch" ]; then echo "$zone: the branch moves the batch (scripts/bench/portail-paquet.txt): not merged." >&2; exit 3; fi
   # PLAN-RESTE 7.1 (from batch 2): the zone's report, read in the branch (docs/audits/ultra/<tour-N>-<zone>-rapport.md):
   # its « tests: » line gives the team's targeted tests, added to the filters given here; its list of paths names a

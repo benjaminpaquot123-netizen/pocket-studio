@@ -1173,7 +1173,8 @@ class TutoController(
         val finishes = !u.finished && u.copy(progress = u.progress.copy(done = done)).finished
         save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = (moveOn && after == null) || finishes)
         // L29-TUTO-1, TUTOA-34: the step shown, now done, is not said skipped (the line was the step before's).
-        if (!moveOn && u.current.id in ids && u.made == skippedLine()) _ui.value = _ui.value?.copy(made = null)
+        // REP-TUTO-1, T12-11: nor is what was left to hear asked for any more.
+        if (!moveOn && u.current.id in ids && u.made != null && (u.made == skippedLine() || u.made == leftToHear)) _ui.value = _ui.value?.copy(made = null)
     }
 
     /**

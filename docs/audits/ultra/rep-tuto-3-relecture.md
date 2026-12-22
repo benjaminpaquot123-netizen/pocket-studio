@@ -1,5 +1,10 @@
 # REP-TUTO-3 : relecture finale
 
+relu : 305d249a8d2d581048f069c786e1adfbd7191492
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : les cinq filtres retirés vivent dans project-model, joué en entier par son propre morceau ; ligne 53 reformulée, même sens ; aucun code changé. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
+
 relecteur : agent neuf, lecture seule, n'a pas écrit le code
 
 relu : 5a9acc5f6c2de73a7553e533ebc2b9d528f51c26

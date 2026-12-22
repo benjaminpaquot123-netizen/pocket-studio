@@ -1669,6 +1669,38 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Les notes tirées de la chanson arrivent dans la partie où on les a demandées, même si une autre est affichée entre-temps.
 - Tests rouges : `Cherche18RythmePendantTest#theBassFallsInTheSceneItWasAskedInEvenWhenAnotherIsShown`, `#theBassOnThe303NeverReplacesAnotherScenesPattern`
 
+### C18-rythme-213 (gêne) « Depuis ma prise » et « Tout le morceau » partent d'une partie où la prise est coupée
+- Écran : Pistes audio, bouton « ▶ Depuis ma prise » et feuille « Où elle joue »
+- Gestes : Chanson A, A avec une voix gardée sur A → frise : toucher le bloc de la voix dans la première partie (elle s'y tait) → « ▶ Depuis ma prise », ou « Où elle joue » › « Tout le morceau ».
+- Vu : La lecture part d'une partie où la voix est coupée ; avec « Tout le morceau », la prise recule au début de cette partie coupée et ne s'entend plus. Même chose pour une voix de la scène B lancée par-dessus la scène A dans une prise du Live : B joue seule, ou la prise saute à la mesure 1.
+- Cause : `rhythm/RhythmViewModel.kt:2150-2159` (`setAudioSong`) et `rhythm/RhythmViewModel.kt:2217` (`playFromTake`) prennent la première partie qui porte la scène de la prise, alors que l'écoute suit `audioPlays` (`AudioTracks.kt:300-304`), qui tient compte des pistes coupées et lancées partie par partie.
+- Acceptation : « Depuis ma prise » et « Tout le morceau » partent de la première partie où l'on entend la prise.
+- Tests rouges : `Cherche18RythmeDepuisPriseTest#fromMyTakeStartsWhereTheTakeIsHeard`, `#theWholeSongKeepsTheTakeHeard`, `#fromMyTakeFindsTheVoiceLaunchedOverAnotherScene`, `#theWholeSongFindsTheVoiceLaunchedOverAnotherScene`
+
+### C18-rythme-214 (gêne) « Calage de la chanson au tempo… » tourne sans fin quand le tempo sort de la plage pendant le calcul
+- Écran : Remix, barre « Calage de la chanson au tempo… »
+- Gestes : Chanson en place à 120 → passer le tempo à 130 → pendant la barre de calage, descendre à 50.
+- Vu : Le mot « trop loin » s'affiche, mais la barre de calage reste, même le calcul fini.
+- Cause : `rhythm/RhythmViewModel.kt:6549-6553` (`stretchStems`) sort sans annuler le calcul en cours ni baisser `_remixStretching` ; ce calcul, devenu inutile, sort à son tour en `:6564-6567` sans le baisser.
+- Acceptation : Quand le tempo est trop loin pour caler la chanson, l'appli le dit et la barre de calage disparaît.
+- Test rouge : Cherche18RythmeCalculTest#theFittingEndsWhenTheTempoGoesOutOfReach
+
+### C18-rythme-215 (gêne) Un kit intégré choisi pendant qu'un pack se charge est remplacé par le pack
+- Écran : Rythme, « Kit ▾ »
+- Gestes : « Kit ▾ » → un pack téléchargé → aussitôt « Kit ▾ » → « Studio ».
+- Vu : « Studio » est mis, puis les pads prennent les sons du pack demandé avant. Aucun mot.
+- Cause : `rhythm/RhythmViewModel.kt:7834-7885` (`chooseKit`) : les kits intégrés ne regardent pas si un kit se charge (un second pack, lui, est refusé par « Patiente un instant… », `:8013-8017`) ; à la fin du chargement `putKit` (`:7892`) écrit les 16 pads sans vérifier que le kit est toujours voulu.
+- Acceptation : Le dernier kit choisi est celui qui joue, ou l'appli dit de patienter.
+- Test rouge : Cherche18RythmeCalculTest#theLastKitChosenIsTheOneOnThePads
+
+### C18-rythme-216 (détail) Un passage refait est perdu si la piste est vidée pendant « Écriture de la prise… »
+- Écran : Pistes audio, « Refaire » puis ⋮ › « Vider la piste »
+- Gestes : « Refaire » une mesure → pendant « Écriture de la prise… », ⋮ › « Vider la piste ».
+- Vu : Le passage chanté n'est nulle part : ni sur la piste, ni dans les autres prises, ni proposé à la réouverture. Annuler rend l'ancienne prise, pas le passage.
+- Cause : `rhythm/RhythmViewModel.kt:2822` (`placePunch`) abandonne sans rien dire quand la prise a changé pendant le raccord (la vérification de `:2801` a déjà passé), puis `:2831` efface la note de secours.
+- Acceptation : Un passage que l'on vient de chanter est gardé, ou « Vider la piste » attend la fin de l'écriture.
+- Test rouge : Cherche18RythmeCalculTest#aRedoneBarIsNeverLostWhenTheTrackIsEmptied
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1708,4 +1740,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 15 graves, 132 gênes, 62 détails, 15 soupçons
+Total : 15 graves, 135 gênes, 63 détails, 15 soupçons

@@ -1,6 +1,6 @@
 # REP-BANC-SIEGES : rapport
 
-Branche `eq/rep-banc-sieges`, code `bf4fec85`, intégration `9453c95b` fusionnée en `44676277`. Le lot ne touche que le banc et ses tests, pas l'appli. États : « tenté », à constater par un testeur neuf.
+Branche `eq/rep-banc-sieges`, code `dd127c2c`, intégration `9453c95b` fusionnée en `44676277`. Le lot ne touche que le banc et ses tests, pas l'appli. États : « tenté », à constater par un testeur neuf.
 
 | Défaut | État | Rouge → vert | Test qui le garde |
 |---|---|---|---|

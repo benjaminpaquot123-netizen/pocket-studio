@@ -59,4 +59,42 @@ class RepT17PetitsGuideTest {
         assertTrue(raw(undone) < high)
         assertEquals(raw(undone), progress.shown(undone, style, raw(undone)))
     }
+
+    /** The song whose parts are only « Partie 1 » and « Partie 2 » (neither intro nor verse, as in the tester's). */
+    private val twoParts: Project by lazy {
+        val scenes = song.scenes.take(2).mapIndexed { i, s -> s.copy(name = "Partie ${i + 1}", label = "Partie ${i + 1}") }
+        song.copy(scenes = scenes, scene = 0, song = song.song.map { it.copy(scene = it.scene % 2) })
+    }
+
+    /** Every choice of the plan that finds nothing to change: card, option, what the Guide answers. */
+    private fun nothingToChange(p: Project): List<Triple<GuideCard, GuideProposal, GuideOutcome>> =
+        GuideAnalyzer.analyze(p).cards.filter { it.applicable && !it.settled }.flatMap { c ->
+            c.card.proposals.filter { it.action.edits && it.action.type != GuideAction.BALANCE }
+                .map { o -> Triple(c.card, o, GuideActions.tryApply(p, c.card.id, o.id, 700L)) }
+        }.filter { (_, _, out) -> out.problem != null }
+
+    /** T17-62: a step with nothing to change says so and is passed over: one more touch never finds it still there. */
+    @Test
+    fun aStepWithNothingToChangeSaysSoAndIsPassed() {
+        val found = nothingToChange(twoParts)
+        assertTrue("a song of Partie 1 and 2 has such steps", found.isNotEmpty())
+        val stuck = ArrayList<String>()
+        for ((card, option, out) in found) {
+            val others = card.proposals.any { o -> o.id != option.id && o.action.edits && o.action.type != GuideAction.BALANCE && GuideActions.tryApply(twoParts, card.id, o.id, 700L).problem == null }
+            val passed = out.project.guide.statusOf(card.id) == GuideStatus.SKIPPED && "Le Guide passe à la suite." in out.problem!!
+            // Another choice of the step does change something: the step stays, the words do not say it is passed.
+            if (if (others) out.project !== twoParts || "passe à la suite" in out.problem!! else !passed) stuck += "${card.id}/${option.id}: ${out.problem}"
+        }
+        assertEquals("steps where the Guide stays", emptyList<String>(), stuck)
+        assertTrue("at least one is passed", found.any { (c, _, out) -> out.project.guide.statusOf(c.id) == GuideStatus.SKIPPED })
+    }
+
+    /** T17-62: « la piste n'a pas cet effet » is said of effects only, never of a part the song does not have. */
+    @Test
+    fun aMissingPartIsNotSaidToBeAMissingEffect() {
+        val parts = setOf(GuideAction.SUBTRACT, GuideAction.CURVE, GuideAction.FILL, GuideAction.MUTE)
+        val found = nothingToChange(twoParts).filter { (_, o, _) -> o.action.type in parts }
+        assertTrue("a song of Partie 1 and 2 has such steps", found.isNotEmpty())
+        assertEquals(emptyList<String>(), found.filter { (_, _, out) -> "cet effet" in out.problem!! }.map { (c, o, out) -> "${c.id}/${o.id}: ${out.problem}" })
+    }
 }

@@ -2727,7 +2727,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-347 (détail) 303 : une « Glisse » suivie d’un pas vide dure deux fois et demie trop longtemps dans le fichier MIDI
 - Écran : Acid 303, puis « Créer le fichier MIDI des notes » (Mix)
-- Gestes : Une note avec « Glisse » au pas 1, le pas 2 vide ; créer le fichier MIDI et l’ouvrir dans un autre logiciel. Sans rien régler : la recette « Rétro techno » a deux glisses de ce genre (pas 9 et 15).
+- Gestes : Une note avec « Glisse » (« Slide » en Pro) au pas 1, le pas 2 vide ; créer le fichier MIDI et l’ouvrir dans un autre logiciel. Sans rien régler : la recette « Rétro techno » a deux glisses de ce genre (pas 9 et 15).
 - Vu : Dans l’appli la note s’arrête à la moitié du pas. Dans le fichier elle déborde sur le silence (30 tics au lieu de 12). « Basse en fantôme », dans la grille de notes, la dessine aussi sur un pas entier.
 - Cause : Le moteur ne tient la note que si le pas suivant a une note (`engine/src/main/cpp/core/AcidTrack.cpp:129-136`, `s.slide && next.gate`) ; `acidNotes` (`PM/MidiFile.kt:141`) et `ghostsOf` (`PM/Notes.kt:290`) ne regardent que la glisse. Même oubli dans l’aperçu de la ligne du temps (`acidPreview`, `PM/SongTimeline.kt:80`), non joué.
 - Acceptation : Dans le fichier MIDI comme dans la grille de notes, une note de la 303 s’arrête là où je l’entends s’arrêter.
@@ -2735,7 +2735,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-348 (grave) Changer les accords d’un morceau de rap laisse la 808 sur les anciens accords
 - Écran : « Accords du morceau »
-- Gestes : « Fais-moi un morceau », style Trap avec les sons proposés ; ouvrir « Accords du morceau », choisir une autre suite, « Appliquer ».
+- Gestes : « Fais-moi un morceau », style Trap avec les sons proposés ; ouvrir « Accords du morceau », choisir une autre suite, « Appliquer à tout le morceau ». Pareil en drill, phonk, jersey club et reggaeton.
 - Vu : Les accords et la mélodie changent, la 808 (la basse du morceau) rejoue les notes d’avant : dans les quatre mesures du test, elle ne joue jamais la note de l’accord affiché. Rien ne le dit : la feuille annonce que les pistes de « Fais-moi un morceau » suivent, et la 808 n’est pas dans la liste.
 - Cause : Dans les styles à 808, la basse est écrite en coups accordés sur le pad 808 (`PM/StarterWizard.kt:752`, `StudioDrums.bassOn808`) ; `ChordTrack.withChordsOf` (`PM/ChordTrack.kt:151-170`) ne déplace que les accords, les pistes de notes et la 303, jamais `Scene.drums`. La liste « Pistes qui suivent les accords » (`app/src/main/java/com/pocketstudio/app/session/SongChords.kt:109-117`) n’a pas de ligne pour elle.
 - Acceptation : Quand je change les accords d’un morceau de trap, la 808 suit comme le ferait une basse, ou la feuille me montre qu’elle ne suit pas et me laisse choisir.
@@ -2744,14 +2744,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-349 (gêne) Dans un morceau à 808, les accords affichés ne sont pas ceux du morceau
 - Écran : « Accords du morceau »
 - Gestes : « Fais-moi un morceau », style Trap ou Drill, sans toucher aux accords ; ouvrir « Accords du morceau » et lire les accords du Couplet.
-- Vu : En drill, le Couplet affiche huit fois le premier accord alors que la suite en a quatre différents ; en trap, il affiche d’autres accords que ceux écrits. En choisir de nouveaux déplace alors les notes à partir d’un mauvais départ.
+- Vu : En drill, le Couplet affiche huit fois le premier accord alors que la suite en a quatre différents ; en trap, il affiche d’autres accords que ceux écrits. En choisir de nouveaux déplace alors les notes à partir d’un mauvais départ. La feuille les dit « trouvés dans tes notes ».
 - Cause : `ChordTrack.guess` (`PM/ChordTrack.kt:82-95`) lit les accords dans les pistes d’instruments ; la fondamentale est jouée par la 808 sur son pad, qu’il ne lit pas. Avec le même style et une basse sur une piste, la lecture est juste.
 - Acceptation : Dans un morceau de trap ou de drill que l’appli vient de me faire, « Accords du morceau » montre les accords qu’elle a écrits.
 - Tests rouges : `Cherche18RythmeModelBasse808Test#theChordsOfAnAssistantTrapAreReadOnItsProgression`, `#theChordsOfAnAssistantDrillAreReadOnItsProgression` (témoins verts : les deux mêmes morceaux avec leur basse sur une piste)
 
-### C18-rythme-350 (gêne) 303 : « Générer » dans une partie change la hauteur de la ligne des autres parties
+### C18-rythme-350 (gêne) 303 : « Génère-moi un pattern » dans une partie change la hauteur de la ligne des autres parties
 - Écran : Acid 303
-- Gestes : Écrire une ligne dans la partie A (note de base Do), mettre le morceau en La mineur ; aller dans la partie B, vide, et toucher « Générer » ; réécouter A.
+- Gestes : Écrire une ligne dans la partie A (note de base Do), mettre le morceau en La mineur ; aller dans la partie B, vide, et toucher « Génère-moi un pattern » (« Écris-moi une ligne » en Mode simple) ; réécouter A.
 - Vu : La ligne de A joue trois demi-tons plus bas, sans que je l’aie touchée.
 - Cause : `WizardAcid.generateFor` (`PM/WizardAcid.kt:110`, `onKeyRoot`) change la note de base, commune à toutes les parties (`PM/Scenes.kt:294`), sans réécrire les autres lignes ; `setHarmony` (RVM:8069-8078) refuse pourtant ce déplacement dès qu’une ligne existe (décision HARMONIE-303 : une ligne écrite n’est jamais déplacée en douce). Appel : RVM:10388.
 - Acceptation : Quand je génère une ligne dans une partie, les lignes des autres parties sonnent exactement comme avant.
@@ -2759,7 +2759,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-351 (détail) 303 : une mesure cachée en raccourcissant la ligne revient sur les anciens accords
 - Écran : Acid 303, « Accords du morceau »
-- Gestes : Une ligne de 303 de deux mesures ; la raccourcir à une mesure ; changer les accords ; la rallonger à deux mesures.
+- Gestes : Une ligne de 303 de deux mesures ; la raccourcir à une mesure, dans une partie d’une mesure ; changer les accords ; la rallonger à deux mesures.
 - Vu : La première mesure suit les nouveaux accords, la deuxième joue encore les anciens. Sur une piste de notes, la partie cachée suit.
 - Cause : `reharmonizedAcid` (`PM/ChordTrack.kt:274`) laisse tels quels les pas au-delà de la longueur ; `reharmonized` (`PM/ChordTrack.kt:242`) déplace aussi les notes cachées, exprès.
 - Acceptation : Quand je rallonge une ligne de 303, ce qui revient est dans les accords du moment.
@@ -2767,15 +2767,15 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-352 (gêne) « Les mots de la musique » : les exemples à écouter jouent des notes fausses
 - Écran : « Les mots de la musique, à écouter »
-- Gestes : Ouvrir le mot « Refrain » (ou « Basse », « Drop », « Mixage ») et toucher ▶.
-- Vu : La basse tient un Fa♯, étranger à La mineur, pendant toute la première mesure ; l’exemple qui doit montrer un refrain sonne faux. Une dizaine de mots ont une note hors de leur gamme.
+- Gestes : Plus › « Les mots de la musique, à écouter » (en Mode simple : Plus › « Aide ») ; ouvrir le mot « Refrain » (ou « Basse », « Drop », « Mixage ») et toucher ▶.
+- Vu : La basse répète un Fa♯, étranger à La mineur, pendant toute la première mesure ; l’exemple qui doit montrer un refrain sonne faux. Dix mots partagent cette basse.
 - Cause : `PM/learn/SoundGlossary.kt:245-246` donne à `octaveRoot` un La (33, 57) alors que `Harmony.degreeRoot` (`PM/Harmony.kt:79`) attend un Do et ajoute la tonique : elle est comptée deux fois.
 - Acceptation : Chaque exemple des « mots de la musique » joue dans sa tonalité : la basse du « Refrain » commence sur La.
 - Tests rouges : `Cherche18RythmeModelExemplesTest#theChorusExampleStartsOnTheKeysNote`, `#theExamplesOfTheGlossaryStayInTheirKey` (témoin vert : l’exemple « Gamme »)
 
 ### C18-rythme-353 (détail) La démo « Funk en Sol mineur » ne joue pas la suite d’accords prévue et finit sur un accord diminué
 - Écran : Nouveau morceau, « Écouter une démo »
-- Gestes : Écouter la démo « Funk en Sol mineur », ou l’ouvrir et regarder la piste « Orgue ».
+- Gestes : Écouter la démo « Funk en Sol mineur », ou l’ouvrir et regarder la piste « Synthé » (son « Orgue »).
 - Vu : Les accords sont Si♭, Sol m, Ré m, La diminué au lieu de Mi♭, Do m, Sol m, Ré m : la boucle finit sur l’accord bancal que l’appli évite partout ailleurs.
 - Cause : `PM/Demos.kt:37` : même erreur que le 352, `octaveRoot = 55` (un Sol) au lieu d’un Do.
 - Acceptation : La démo en Sol mineur joue sa suite de quatre accords, sans accord diminué.
@@ -2784,8 +2784,8 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-354 (gêne) Plaits : choisir un autre modèle garde le renfort caché du son d’avant (jusqu’à +26 dB)
 - Écran : Synthé, moteur Plaits
 - Gestes : Choisir le son prêt « Basse pincée », puis toucher le modèle « Analogique » et jouer une note.
-- Vu : « Analogique » reçoit un renfort de 26 dB, mesuré pour la seule corde pincée ; aucun bouton ne montre ce renfort ni ne permet de l’enlever.
-- Cause : `setPlaitsModel` (RVM:3404) ne change que `model` ; `gain` reste celui de `SoundLibrary.PLAITS_GAIN_DB` (`PM/SoundLibrary.kt:56`), que le moteur applique (`engine/src/main/cpp/core/PlaitsSynth.cpp:134`).
+- Vu : « Analogique » garde le renfort de 26 dB réglé pour la seule corde pincée : il part beaucoup trop fort et le limiteur du master l’écrase avec le reste (lu dans le moteur, non mesuré au son). Aucun bouton ne montre ce renfort ; il faut baisser « Volume » à la main.
+- Cause : `setPlaitsModel` (RVM:3404) ne change que `model` ; `gain` reste celui de `SoundLibrary.PLAITS_GAIN_DB` (`PM/SoundLibrary.kt:57`), que le moteur applique (`engine/src/main/cpp/core/PlaitsSynth.cpp:134`).
 - Acceptation : Le même modèle sonne aussi fort quel que soit le son choisi juste avant.
 - Test rouge : `Cherche18RythmeGainPlaitsTest#aModelTappedAfterThePluckedBassDoesNotKeepItsCorrection` (témoin vert : après un son sans renfort)
 

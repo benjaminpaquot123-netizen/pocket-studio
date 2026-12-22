@@ -102,6 +102,7 @@ posée, comme sur le téléphone. Le test joue la livraison de la réponse, pas 
   `test_pre_vol.sh`, `test_selftest_couvre.sh`, `controles-rapides.sh` : verts.
 - `selftest.sh` sur 55a7c255e : vert, 392 verts, 0 rouge, 0 en quarantaine, 168 sautés (tous dans la liste des sauts
   connus). Coupé trois fois par la limite de 10 minutes de l'outil, repris où il en était.
+- `garde-transverse.sh` (jouée car `BenchPristine` touche toutes les classes) : VERT, 48 classes, 754 tests.
 
 ## Rouges hérités, notés, non réparés
 `Coquille2SeatTest#n2_theExportsCancelIsWholeWhileTheSoundIsMade`, `TutoJourneyPart1/2/3Test#theWholeCourse` (réparés

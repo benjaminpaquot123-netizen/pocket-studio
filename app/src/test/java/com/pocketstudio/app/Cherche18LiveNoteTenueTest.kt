@@ -146,6 +146,37 @@ class Cherche18LiveNoteTenueTest {
     @Test
     fun aCellEmptiedWhileItWaitsIsSilent() = assertEquals("the kick of an emptied cell", 0f, kick(late = true, row = false), 0f)
 
+    /** The kick heard after the line, brick B's drums (no kick) replaced by A's (with it) once waiting ([late]) or before. */
+    private fun kickCopied(late: Boolean): Float {
+        val ears = Heard()
+        NativeEngine.sink = ears
+        val v = song()
+        v.clearCell(SongPart.DRUMS, 1)
+        v.selectScene(1)
+        v.toggleHit(1, 6)
+        v.selectScene(0)
+        v.togglePlay()
+        v.takeClockForTest = 5
+        ears.posts.clear()
+        fun copy() = assertTrue("copied", v.copyCell(SongPart.DRUMS, 0, SongPart.DRUMS, 1))
+        if (!late) copy()
+        v.launchPad(SongPart.DRUMS, 1)
+        assertEquals("the drums wait", 1, v.liveGrid.value?.slot(LiveSlots.DRUMS)?.pending)
+        if (late) copy()
+        assertTrue("B shows the kick", v.project.value.sceneView(1).drums.lanes[0].hits[4] != null)
+        ears.line()
+        v.liveLaunchedForTest(LiveSlots.DRUMS, 1, 16)
+        return ears.kickAfterLaunch()
+    }
+
+    /** Witness: filled before the launch, it is heard. */
+    @Test
+    fun aCellFilledBeforeTheLaunchIsHeard() = assertTrue(kickCopied(late = false) > 0f)
+
+    /** Filled while it waits: what the cell shows is what starts. */
+    @Test
+    fun aCellFilledWhileItWaitsPlaysWhatItShows() = assertTrue("the kick copied into B is not heard", kickCopied(late = true) > 0f)
+
     /** One minute recorded at 120 BPM, then the tempo goes up: the clock does not go back. */
     @Test
     fun theClockOfTheTakeDoesNotGoBackWithTheTempo() {

@@ -58,7 +58,8 @@ class Cherche18LiveTenuTest {
         val p by vm.project.collectAsState()
         val fx by vm.liveFx.collectAsState()
         val chops by vm.liveChops.collectAsState()
-        if (shown) LiveScreen(LiveScreenUi(p, LiveState.on(0), clock = 5, playing = true, chops = chops, fx = fx), actions, initialTab = tab)
+        val transport by vm.transport.collectAsState()
+        if (shown) LiveScreen(LiveScreenUi(p, LiveState.on(0), clock = 5, playing = transport.playing, chops = chops, fx = fx), actions, initialTab = tab)
     }
 
     private fun show(vm: RhythmViewModel, tab: LivePanelTab = LivePanelTab.Effets, actions: LiveActions = liveActionsOf(vm)) =
@@ -78,13 +79,13 @@ class Cherche18LiveTenuTest {
 
     private fun said(): String = compose.onNodeWithTag("xy_pad").fetchSemanticsNode().config[SemanticsProperties.ContentDescription].joinToString()
 
-    /** The three « Sans … » buttons of « Tenu »: their heights as drawn, in dp. */
+    /** The three « Sans … » buttons of « Tenu »: their heights as laid out, in dp (in a page that scrolls, whole even when below). */
     private fun killHeights(): List<Int> {
         val vm = freshVm()
         show(vm)
         compose.onNodeWithTag("live_page_HOLDS").performClick()
         compose.waitForIdle()
-        return (0..2).map { i -> compose.onNodeWithTag("live_kill_$i").fetchSemanticsNode().boundsInRoot.let { (it.height / compose.density.density).toInt() } }
+        return (0..2).map { i -> compose.onNodeWithTag("live_kill_$i").fetchSemanticsNode().size.let { (it.height / compose.density.density).toInt() } }
     }
 
     /** Witness: on a tall phone, the three buttons are whole. */
@@ -141,7 +142,7 @@ class Cherche18LiveTenuTest {
     fun afterStopTheFilterIsSaidOpen() {
         val vm = freshVm()
         show(vm)
-        vm.togglePlay()
+        compose.runOnIdle { vm.togglePlay() }
         compose.waitForIdle()
         filter("← Passe-bas")
         compose.runOnIdle { vm.togglePlay() }

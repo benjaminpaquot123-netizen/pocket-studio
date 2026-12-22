@@ -2,7 +2,7 @@
 
 Code cherché : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Branche `eq/cherche-live`. Rien n'est réparé : chaque défaut a son test rouge joué, relu par un relecteur neuf qui a cherché à le réfuter.
 Chemins : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`.
-Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; soixante-huit tests témoins de ces classes sont verts.
+Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; soixante-neuf tests témoins de ces classes sont verts.
 Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 
 ## Défauts prouvés
@@ -991,28 +991,28 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 - Acceptation : Une note va dans la brique qui jouait quand j’ai appuyé.
 - Test rouge : `Cherche18LiveNoteTenueTest#aKeyHeldOverALaunchStaysInItsBrick`
 
-### C18-live-124 (grave) Une case vidée pendant qu’elle attend son tour joue quand même
+### C18-live-124 (grave) Une case changée pendant qu’elle attend son tour part avec son ancien contenu
 - Écran : Live, la grille. Lot : C18-LIVE-10.
-- Gestes : La musique tourne ; toucher une case de batterie (ou le ▶ de sa rangée), et la vider avant qu’elle parte.
-- On voit : La case est vide à l’écran, mais son ancien rythme part quand même et continue.
-- Cause : A/rhythm/RhythmViewModel.kt:5948-5951 (`cellChanged` renvoie la case seulement si elle joue déjà ; la copie préparée par `armSlots`, l. 5345, n’est pas refaite)
-- Acceptation : Une case que je vide avant son départ reste silencieuse.
-- Test rouge : `Cherche18LiveNoteTenueTest#aCellEmptiedWhileItWaitsIsSilent`, `Cherche18LiveNoteTenueTest#aCellEmptiedWhileItsRowWaitsIsSilent`
+- Gestes : La musique tourne ; toucher une case de batterie (ou le ▶ de sa rangée), et la vider avant qu’elle parte. Ou y copier une autre case.
+- On voit : La case est vide à l’écran, mais son ancien rythme part quand même et continue. Remplie, c’est encore l’ancien contenu qui part.
+- Cause : A/rhythm/RhythmViewModel.kt:5948-5951 (`cellChanged` renvoie la case seulement si elle joue déjà ; la copie préparée par `armSlots`, l. 5345, n’est pas refaite) ; l. 5430-5445 (`onLaunched` ne renvoie la case que si sa brique est celle montrée)
+- Acceptation : Ce que je change dans une case qui attend est ce qui part : vidée, elle se tait ; remplie, elle joue son nouveau contenu.
+- Test rouge : `Cherche18LiveNoteTenueTest#aCellFilledWhileItWaitsPlaysWhatItShows`, `Cherche18LiveNoteTenueTest#aCellEmptiedWhileItWaitsIsSilent`, `Cherche18LiveNoteTenueTest#aCellEmptiedWhileItsRowWaitsIsSilent`
 
 ### C18-live-125 (grave) Une boucle déjà lancée quand la prise commence est enregistrée depuis son début
 - Écran : Live et Pad Live, prise ●. Lot : C18-LIVE-10.
 - Gestes : Lancer une boucle de plusieurs mesures ; la prise ● commence alors que la boucle est en son milieu ; réécouter.
 - On voit : Dans la prise, la boucle repart de zéro : tout son contenu est décalé par rapport à ce qu’on a entendu.
-- Cause : PM/LivePadTake.kt (`spans` : les pads déjà allumés démarrent à `start`) ; A/rhythm/RhythmViewModel.kt:5643 (`performancePadsAtStart` ne garde que les numéros des pads) ; A/audio/PadBounce.kt (lit toujours depuis le début). Le commentaire du code l’annonce (« they count from its start ») : simplification écrite, que l’utilisateur entend.
+- Cause : PM/LivePadTake.kt (`spans` : les pads déjà allumés démarrent à `start`) ; A/rhythm/RhythmViewModel.kt:5643 (`performancePadsAtStart` ne garde que les numéros des pads) ; A/audio/PadBounce.kt (lit toujours depuis le début). Le commentaire du code l’annonce (« they count from its start ») : simplification écrite, que l’utilisateur entend
 - Acceptation : Ma prise garde les boucles déjà lancées là où je les entendais.
-- Test rouge : `Cherche18LivePhaseModelTest#aLoopInItsMiddleWhenTheTakeStartsKeepsItsPlace`
+- Test rouge : `Cherche18LiveForceTest#aLoopInItsMiddleWhenTheTakeStartsKeepsItsPlace`
 
 ### C18-live-126 (gêne) Deux doigts qui alternent vite sur le même pad perdent des coups
 - Écran : Pad Live et « Gros pads ». Lot : C18-LIVE-10.
-- Gestes : Un pad « Coup », deux doigts en roulement : le second se pose avant que le premier se lève.
+- Gestes : Lecture arrêtée, un pad « Coup », deux doigts en roulement : le second se pose avant que le premier se lève.
 - On voit : Trois touchers, un seul coup entendu.
 - Cause : A/padlive/PadLiveScreen.kt:755-782 (`awaitFirstDown` puis `waitForUpOrCancellation` : un second doigt n’est vu que quand tous sont levés) ; même forme dans A/padlive/PartyMode.kt vers 258-272 (lu, pas joué)
-- Acceptation : Chaque doigt posé sur un pad « Coup » donne un coup.
+- Acceptation : Lecture arrêtée et aucun autre pad allumé, chaque doigt posé sur un pad « Coup » donne un coup (pendant la lecture, l’attente du temps suivant reste le choix écrit).
 - Test rouge : `Cherche18LiveDeuxDoigtsTest#twoFingersRollingLoseNoHit`
 
 ### C18-live-127 (gêne) « Sans graves », « Sans médiums » et « Sans aigus » sont écrasés
@@ -1026,8 +1026,8 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 ### C18-live-128 (gêne) Le premier pas du filtre change aussi la résonance
 - Écran : Live, « Effets », filtre DJ, avec TalkBack. Lot : C18-LIVE-10.
 - Gestes : TalkBack ; filtre DJ au repos ; une action qui monte ou baisse le filtre.
-- On voit : La résonance passe de 30 % à 50 % sans qu’on l’ait demandé.
-- Cause : A/live/LiveXy.kt (`nudge` : sans doigt, part du milieu du pavé, 0,5 et 0,5 ; la résonance au repos vaut 0,3)
+- On voit : La résonance passe de 30 % à 50 % sans qu’on l’ait demandé ; de même, le premier « ↑ Résonance » saute à 60 %.
+- Cause : A/live/LiveXy.kt:368 (`nudge` : sans doigt, part du milieu du pavé, 0,5 et 0,5 ; la résonance au repos vaut 0,3 ; le pavé sert à d’autres effets, chacun a son repos)
 - Acceptation : Monter ou baisser le filtre ne touche que le filtre.
 - Test rouge : `Cherche18LiveTenuTest#theFirstStepOfTheFilterLeavesTheResonance`
 
@@ -1035,27 +1035,28 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 - Écran : Live, « Effets », filtre DJ, avec TalkBack. Lot : C18-LIVE-10.
 - Gestes : Régler le filtre DJ avec TalkBack, ■, revenir sur le pavé.
 - On voit : TalkBack dit « Filtre DJ : 40 % » ; le filtre, lui, est revenu au repos.
-- Cause : A/live/LiveFx.kt:257 (lit `state.djAt`) ; A/rhythm/RhythmViewModel.kt:5159 et 5277 (`liveBackToRest`, `endLiveGestures` : rien ne prévient l’écran, `djAt` n’est effacé que par « Remettre »)
+- Cause : A/live/LiveFx.kt:252 (lit `state.djAt`) ; A/rhythm/RhythmViewModel.kt:5159 et 5277 (`liveBackToRest`, `endLiveGestures` : la remise au repos par ■ ne remet pas `djAt` ; seuls un doigt levé et « Remettre » le font)
 - Acceptation : Après ■, TalkBack annonce le filtre tel qu’il est.
 - Test rouge : `Cherche18LiveTenuTest#afterStopTheFilterIsSaidOpen`
 
-### C18-live-130 (détail) Changer la mesure pendant une prise déplace ce qui a déjà été joué
-- Écran : Live, prise ●, puis réglages du morceau. Lot : C18-LIVE-10.
-- Gestes : ● allumé à 4 temps, lancer des cases, passer le morceau à 3 temps pendant la prise, arrêter.
-- On voit : Les parties de la prise sont recoupées selon la nouvelle mesure : les lancements d’avant le changement ne tombent plus où on les a faits.
-- Cause : PM/Performance.kt vers 195-305 (`takeParts` compte toute la prise avec le `stepsPerBar` de la fin)
-- Acceptation : Ce que j’ai joué avant de changer la mesure reste à sa place.
-- Test rouge : `Cherche18LivePhaseModelTest#theMeasureChangedDuringATakeKeepsItsLaunches`
-
-### C18-live-131 (détail) Le chrono de la prise recule quand on monte le tempo
+### C18-live-130 (détail) Le chrono de la prise recule quand on monte le tempo
 - Écran : Live, prise ●. Lot : C18-LIVE-10.
 - Gestes : ● allumé depuis une minute à 80, passer le tempo à 120.
 - On voit : Le chrono passe de 1:00 à 0:40.
-- Cause : A/rhythm/RhythmViewModel.kt:6157 (`tickPerformance` recalcule tout le temps écoulé avec le tempo du moment). Voisin de C18-live-77, qui parle de la longueur du son gardé.
+- Cause : A/rhythm/RhythmViewModel.kt:6190 (`tickPerformance` recalcule tout le temps écoulé avec le tempo du moment). Voisin de C18-live-77, qui parle de la longueur du son gardé
 - Acceptation : Le chrono de la prise ne recule jamais.
 - Test rouge : `Cherche18LiveNoteTenueTest#theClockOfTheTakeDoesNotGoBackWithTheTempo`
 
+### C18-live-131 (gêne) Une boucle lancée doucement avant la prise y revient à pleine force
+- Écran : Pad Live, prise ●, avec un contrôleur. Lot : C18-LIVE-10.
+- Gestes : Lecture ; frapper doucement un pad du contrôleur (boucle à 30 % de force) ; ● ; « Fin » ; réécouter.
+- On voit : La boucle, douce quand on jouait, est écrite à pleine force dans la prise. La même frappe pendant la prise garde sa force.
+- Cause : A/rhythm/RhythmViewModel.kt:5643 (`performancePadsAtStart` ne garde que les numéros des pads) et 1000-1006 (la force d’un pad frappé hors d’une prise n’est notée nulle part) ; PM/LivePadTake.kt (`spans` : sans force connue, 1). Mêmes lignes que C18-live-125
+- Acceptation : Une boucle déjà lancée garde dans ma prise la force avec laquelle je l’ai frappée.
+- Test rouge : `Cherche18LiveForceTest#aLoopStruckSoftlyBeforeTheTakeKeepsItsStrength`
+
 ## Soupçons (sans preuve jouée, non comptés)
+- Changer la mesure du morceau pendant une prise ● déplacerait ce qui est déjà joué (`takeParts`, PM/Performance.kt:224, compte tout avec la mesure de la fin ; `setBeatsPerBar`, RVM, n’a pas de garde). Mais aucun chemin de l’écran n’y mène : quitter Live termine d’abord la prise. Réfuté à la relecture comme geste d’utilisateur.
 - Pad « Coup » touché pendant que son premier coup résonne encore : il attend le temps suivant au lieu de partir tout de suite. Mesuré dans le moteur, mais DECISIONS:1439 l’écrit (« aucun autre pad allumé ») : choix, à réécouter au doigt.
 - « Ta première boucle tourne » resterait affiché une fois la boucle arrêtée (lu, pas joué).
 - « Hauteur » d’un pad en boucle changerait aussi sa durée (docs/lots/B.md:37 ; lu, pas joué).
@@ -1134,4 +1135,4 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 - Très gros projets et parties très longues ou d’un seul pas.
 - L’effet audible réel des filtres et effets (aucun rendu mesuré), l’affichage dans les autres langues.
 
-Total : 15 graves, 75 gênes, 41 détails, 45 soupçons
+Total : 15 graves, 76 gênes, 40 détails, 46 soupçons

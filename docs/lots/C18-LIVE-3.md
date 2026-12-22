@@ -1,7 +1,7 @@
 # C18-LIVE-3 : l’écran du Live et le contrôleur
 
 Rôle : CORRECTEUR. Branche `eq/c18-live-3`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Ne pas fusionner `eq/cherche-live` : les tests rouges de tous les lots y sont mêlés ; les lire par `git show origin/eq/cherche-live:<chemin>`.
-**Après : REP-T17-LIVE (`LiveXy.kt`, `LiveFx.kt`) ; REP-SYNTHE (`ScaleKeys.kt`). Aucun fichier commun avec les C18-LIVE 1 à 8 : peut marcher à côté d’eux (C18-LIVE-9 vient après).**
+**Après : REP-T17-LIVE (`LiveXy.kt`, `LiveFx.kt`) ; REP-SYNTHE (`ScaleKeys.kt`). Aucun fichier commun avec les C18-LIVE 1 à 8 : peut marcher à côté d’eux (C18-LIVE-9 puis C18-LIVE-10 viennent après).**
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RVM = A/rhythm/RhythmViewModel.kt. Lignes notées sur `3d7ac8d15`.
 
 ## Défauts, dans l'ordre (tests déjà écrits ; vert d'emblée = « déjà fait », avec le test en preuve)

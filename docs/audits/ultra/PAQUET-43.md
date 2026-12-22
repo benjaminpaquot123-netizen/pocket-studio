@@ -1,4 +1,4 @@
-# Paquet 43 (réparations) : pré-vol VERT, CI complète à jouer
+# Paquet 43 (réparations) : pré-vol VERT sauf deux rouges hérités, CI complète pas lancée
 
 Branche `eq/paquet-43`, partie de l'intégration `e9c10afc1`. Elle contient l'intégration `f87a7c9da`, donc les paquets 42, 44 et 45. Le pré-vol a été joué sur `261712047` ; après lui, seuls des textes de `docs/` ont bougé.
 
@@ -14,7 +14,7 @@ Branche `eq/paquet-43`, partie de l'intégration `e9c10afc1`. Elle contient l'in
 
 Un premier essai, à 12:13:58Z, a été refusé en 30 secondes sans rien fusionner : la ligne « tests: » de REP-PARTAGE nommait `*I18nCatalogTest`, une classe de `:project-model`, alors que la porte ne cherche que dans `app/src/test*`. Le lot a corrigé sa ligne (deux textes changés, aucun code).
 
-## Pré-vol final, sur `261712047` : VERT
+## Pré-vol final, sur `261712047` : VERT, deux rouges hérités à côté
 
 | Étape | Résultat |
 |---|---|
@@ -90,7 +90,10 @@ Le chef compte aussi 17 rouges `TutoJourneyPart1/2/3Test#theWholeCourse` hérit�
 
 ## Ce qui n'est pas vert, ce qui reste
 
-- **CI complète** : pas encore jouée sur cette tête.
+- **Deux rouges hérités de l'intégration**, déjà rouges aux deux essais de la CI 1233 (`ab641c27d`), sans rapport avec les trois lots. Joués ici à part, après le pré-vol (deux classes seules) :
+  - `Tour11SAcidHeaderTest#wholeWithThePhonesFontAt200` : « ko: « 베이스 라인 · 루트 도 » on 2 lines ». Venu du paquet 45, remède acid-coreen. La classe n'est pas dans `garde-classes.txt`, donc le pré-vol ne la joue pas.
+  - `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead` : rouge jouée avec cette seule autre classe, verte dans le pré-vol au milieu de 229 classes. Remède REP-TESTS (paquet 44).
+- **CI complète** : pas lancée. Base connue rouge = pas de CI (`CLAUDE.md`) ; elle attend ces deux remèdes ou un mot du chef.
 - **Siège de contrôle du tuto** : pas joué (mode boost). Il reste dû à la vérification de fin, avant toute BenStudio Test.
 - **Juge** : 473 → 901 écarts à l'entrée de REP-MIX, 901 avec REP-COUPE, 902 avec REP-PARTAGE (`5b96c38a7`, « vert sans rouge du même test avant lui »). Dit, non refusé (boost). La hausse de 473 à 901 n'est pas expliquée ici. Après la passe commune : 917.
 - REP-MIX : T12-41 non pris (conflit avec `DisclosureEverywhereTest`) ; textes neufs non relus par un natif ; rien vu sur un téléphone.

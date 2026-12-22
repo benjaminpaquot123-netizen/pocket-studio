@@ -27,7 +27,7 @@ played() { grep -Eq "^[^#]*(python3 -I|bash) $2([[:space:]]|\$)" "$1"; }
 for t in test_fusion_bases.py test_ci_rouge_relances.py test_verifie_fiches.py; do
   check "selftest.sh runs $t" played scripts/bench/selftest.sh "scripts/bench/${t/./\\.}"
 done
-for t in scripts/ci/test_shards.py scripts/bench/test_garde_transverse.sh; do
+for t in scripts/ci/test_shards.py scripts/bench/test_garde_transverse.sh scripts/bench/test_controles_rapides.sh scripts/bench/test_gradle_file.sh; do
   check "controles-rapides.sh runs $t" played scripts/ci/controles-rapides.sh "${t/./\\.}"
 done
 # TUYAU-CASSE, TUYAU-SUITE: no verdict at random. « … | grep -q » (or « -m1 ») leaves at the first match, the writer dies of

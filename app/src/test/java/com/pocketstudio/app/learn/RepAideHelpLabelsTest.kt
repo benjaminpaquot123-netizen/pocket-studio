@@ -64,7 +64,7 @@ class RepAideHelpLabelsTest {
     /** How far [a] is from [b], in pixels (0: they touch). */
     private fun apart(a: Rect, b: Rect) = max(max(a.left - b.right, b.left - a.right), max(a.top - b.bottom, b.top - a.bottom)).coerceAtLeast(0f)
 
-    private fun everyFrameHasItsLabel(what: String) {
+    private fun everyFrameHasItsLabel(what: String, far: Float) {
         tap("help_labels_button")
         compose.mainClock.advanceTimeBy(500)
         compose.waitForIdle()
@@ -80,7 +80,7 @@ class RepAideHelpLabelsTest {
             when {
                 l.left < -0.5f || l.top < -0.5f || l.right > screen.right + 0.5f || l.bottom > screen.bottom + 0.5f -> "$id's label $l off the screen"
                 // No room left beside it: a stroke ties it to its control, touching both, and it stays close all the same.
-                apart(l, r) > NEAR && lines[id]?.let { apart(it, l) <= 2f && apart(it, r) <= 2f && apart(l, r) <= FAR } != true -> "$id (at $r) has its label ${apart(l, r)} px away from it ($l), stroke ${lines[id]}"
+                apart(l, r) > NEAR && lines[id]?.let { apart(it, l) <= 2f && apart(it, r) <= 2f && apart(l, r) <= far } != true -> "$id (at $r) has its label ${apart(l, r)} px away from it ($l), stroke ${lines[id]}"
                 else -> null
             }
         }
@@ -96,10 +96,10 @@ class RepAideHelpLabelsTest {
         assertTrue("$what, ${labels.size} labels of ${controls.size}:\n${wrong.joinToString("\n")}", wrong.isEmpty())
     }
 
-    private fun screen(lang: Lang, simple: Boolean, tab: String? = null) {
-        h.start(simple = simple, lang = lang)
+    private fun screen(lang: Lang, simple: Boolean, tab: String? = null, scale: Float = 1f) {
+        h.start(simple = simple, lang = lang, scale = scale)
         tab?.let(::tap)
-        everyFrameHasItsLabel("${if (simple) "Simple" else "Complet"} $lang ${tab.orEmpty()}")
+        everyFrameHasItsLabel("${if (simple) "Simple" else "Complet"} $lang ${tab.orEmpty()}", if (scale > 1f) FAR_BIG else FAR)
     }
 
     @Test fun simpleDutch() = screen(Lang.NL, simple = true)
@@ -128,11 +128,21 @@ class RepAideHelpLabelsTest {
 
     @Test @Config(qualifiers = "w860dp-h400dp-land") fun lyingDownDutch() = screen(Lang.NL, simple = false)
 
+    /** Bigger writing, the same small phone: each control keeps its label. */
+    @Test fun biggerWritingDutch() = screen(Lang.NL, simple = false, scale = 1.3f)
+
+    @Test fun biggerWritingGermanSimple() = screen(Lang.DE, simple = true, scale = 1.3f)
+
+    @Test @Config(qualifiers = "w1280dp-h800dp-land") fun biggerWritingTabletDutch() = screen(Lang.NL, simple = false, scale = 1.3f)
+
     private companion object {
         /** « Touche presque »: less than half a label's height (about 22 px here). */
         const val NEAR = 10f
 
         /** The longest stroke allowed. */
         const val FAR = 120f
+
+        /** At a font of 130 %, sixteen labels fill the small phone: a label may go further, never missing. */
+        const val FAR_BIG = 180f
     }
 }

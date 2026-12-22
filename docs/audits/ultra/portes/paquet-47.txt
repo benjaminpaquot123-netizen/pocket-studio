@@ -72,3 +72,27 @@ filtre: rep t17-petits com.pocketstudio.app.PseudoLocaleTest
 filtre: rep t17-petits com.pocketstudio.app.latency.LatencyScreenTest
 correction: ea7954f9f40eff2bb1cd324032a8c2df8c7f006e lot REP-BANC-FUSION 8174123fa1629920c74095a3d5cfdffa7b598555, relu 0/0, fusionné à la main : seul refus de la porte, prouvé faux : scripts/ci/shards.py partagé avec tuto-3, qui n'entre qu'après le remède de banc-fusion (bases communes) ; fusion sans conflit
 correction: 32129209483417e5a59f460c7254abd4f485ab6e lot REP-BANC-ETIQUETTE 65705a27f3d4afb083ffcaf8c12b2d96ff70955f, relu 0/0, fusionné à la main : seul refus de la porte, prouvé faux : garde-classes.txt partagé avec acid-coreen, conflit connu, les deux lignes gardées ; fusion sans conflit
+zone: rep accueil d5c4442af147ddc9df6e354711968c38d8ba23b1
+filtre: rep accueil com.pocketstudio.app.onboarding.RepAccueilHomeTest
+filtre: rep accueil com.pocketstudio.app.projects.RepAccueilNewSongTest
+filtre: rep accueil com.pocketstudio.app.projects.RepAccueilNameBackTest
+filtre: rep accueil com.pocketstudio.app.sounds.RepAccueilSoundNameTest
+filtre: rep accueil com.pocketstudio.app.projects.NewProjectNameTest
+filtre: rep accueil com.pocketstudio.app.onboarding.Accueil1HomeTest
+filtre: rep accueil com.pocketstudio.app.onboarding.HomeScreensSayTheyScrollTest
+filtre: rep accueil com.pocketstudio.app.onboarding.Accueil1HomeLayoutTest
+filtre: rep accueil com.pocketstudio.app.guide.Tour7Guide2LookTest
+zone: rep t17-prises 8467d85354dd8d11aa04ee3e42074a56edc4e3f4
+filtre: rep t17-prises *RepT17Prises*
+filtre: rep t17-prises *T17TakeSheetBackTest
+filtre: rep t17-prises *T17StopKeepsPlayedTest
+filtre: rep t17-prises *RecordWithoutFearTest
+filtre: rep t17-prises *RecordZone4Test
+filtre: rep t17-prises *F15TakeUndoConfirmTest
+zone: rep aide bd40124ed365bfafc9b7509c9ce2fe3994c08e7c
+filtre: rep aide *RepAide*
+filtre: rep aide *RepMix*
+filtre: rep aide *RepPartage*
+filtre: rep aide *HelpLabels*Test
+filtre: rep aide *Tour5AppProof4Test
+filtre: rep aide *BugReportFlowTest

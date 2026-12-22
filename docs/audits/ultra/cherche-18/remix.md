@@ -467,10 +467,10 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-67 (détail) : « Coupes : » nomme la coupe d'une autre piste
 - Écran : découpe, chanson au tempo connu. Gestes : Voix en « Phrases », puis toucher « Batterie » pour la première fois.
-- On voit : la batterie est coupée en mesures, le menu dit toujours « Phrases », à chaque retour sur cette piste.
+- On voit : la batterie est coupée en mesures, le menu dit toujours « Phrases », à chaque retour sur cette piste. Pareil après ↶ : « Phrases », « Mesures », ↶ rend les phrases, le menu dit encore « Mesures ».
 - Cause : `remix/CutScreen.kt:680` montre `model.mode`, commun aux quatre pistes (`remix/CutModel.kt:146`) ; `firstCuts` (`remix/CutScreen.kt:263-275`) coupe avec la coupe propre à la piste sans y toucher.
 - Acceptation : « Le menu « Coupes : » dit la coupe de la piste que je regarde. »
-- Test : `Cherche18RemixEcouteCoupeTest#theMenuNamesTheCutOfTheStemShown`
+- Test : `Cherche18RemixEcouteCoupeTest#theMenuNamesTheCutOfTheStemShown`, `Cherche18RemixCochesTest#undoingACutGivesBackItsNameInTheMenu`
 
 ### C18-remix-68 (détail) : la notification ne dit pas que la chanson est en train d'être lue, quand le modèle est déjà là
 - Écran : notification du téléphone. Gestes : modèle déjà là, séparer une chanson, baisser le volet pendant la lecture du fichier (notifications acceptées).
@@ -735,6 +735,41 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Refaire remet la 303 comme avant la prise, bouton compris. »
 - Test : `Cherche18RemixPriseArretTest#redoingAnAcidTakePutsTheKnobBackToo`
 
+### C18-remix-105 (grave) : ■ pendant l'enregistrement d'une case du Live fait perdre la prise
+- Écran : Live. Gestes : l'appli ouverte depuis un moment, case vide, « Jouer et enregistrer ici », jouer deux mesures, ■ en haut (ou l'arrêt du clavier MIDI), puis finir la case (la toucher, « ■ Fin », ou quitter le Live).
+- On voit : la case dit toujours qu'elle enregistre ; à la fin, « Rien n'a été joué : la case reste vide. » Tout ce que j'ai joué est perdu, « Garder ce que je viens de jouer » s'éteint aussi (lu). Avec l'appli ouverte depuis peu, la case garde trop de mesures (lu).
+- Cause : `rhythm/RhythmViewModel.kt:10635-10693` (`toggleTransport` ne finit pas la case) ; `:5842-5871` (`stopCellRecording` lit `playedClock()`), `:10156-10163` (à l'arrêt, cette horloge est le temps depuis l'ouverture de l'appli, plus celui de la musique) ; `PM/LiveCells.kt` (`withRecordedCell` ne garde que les 16 dernières mesures). Même changement d'horloge que T17-02, autre chemin : la correction de T17-02 ne le répare pas (rejoué).
+- Acceptation : « J'arrête la musique pendant que j'enregistre une case : ce que j'ai joué est dans la case. »
+- Test : `Cherche18RemixCaseEnregistreeTest#stoppingTheMusicKeepsWhatTheCellRecorded`
+
+### C18-remix-106 (gêne) : la pédale du clavier MIDI est entendue, mais pas gardée
+- Écran : Live, clavier MIDI avec pédale. Gestes : case en enregistrement, pédale enfoncée, une note courte, pédale relevée plus tard, finir la case ; ou jouer pareil puis « Garder ce que je viens de jouer ».
+- On voit : la note tenue pendant que je joue ressort courte (24 au lieu de 192).
+- Cause : `rhythm/RhythmViewModel.kt:2966-2978` (`midiControl` ne donne la pédale qu'à la prise ●, `recordSustain`) ; `:5686-5690` (`liveNoteReleased`) et `:10176` (`playedNoteOff`) ne la lisent pas. Le 44 est le « Sustain » de l'écran dans la prise ● : une même réparation peut servir aux deux.
+- Acceptation : « Une note tenue à la pédale est gardée aussi longue que je l'ai entendue. »
+- Test : `Cherche18RemixCaseEnregistreeTest#aNoteHeldByThePedalIsHeldInTheCell`, `#aNoteHeldByThePedalIsHeldInWhatIsKeptAfterwards`
+
+### C18-remix-107 (gêne) : « Enlever » retire un bout que je n'ai pas coché
+- Écran : découpe, « Mesures » ou « Phrases », la tête sur le bout 1. Gestes : cocher le bout 3 (son numéro), tirer le trait de sa fin, « Enlever ». Autre chemin : cocher le bout 4, refaire « Mesures » (la coche s'éteint), toucher le bout 7, « Enlever ».
+- On voit : le bout 3 reste coché mais c'est le bout 1 qui part ; sur l'autre chemin, c'est le 4 au lieu du 7 (↶ les rend).
+- Cause : `remix/CutModel.kt:124`, `:237-243` : l'écran montre `chosen`, `remove` lit `ticked`, tenue à part ; `moveTo` (428-450) et `applyAuto` (317-320) ne mettent à jour que la première. Même racine que le 64 (↶) : une seule liste de coches réparerait les trois.
+- Acceptation : « « Enlever » retire les bouts que je vois cochés, et aucun autre. »
+- Test : `Cherche18RemixCochesTest#removeTakesTheTickedPieceEvenAfterItsEndWasMoved`, `#aTickClearedByANewCutNoLongerCountsForRemove`
+
+### C18-remix-108 (détail) : « Phrases » glisse peu à peu à côté du temps
+- Écran : découpe d'une chanson à 128 BPM, Voix. Gestes : « Coupes » › « Phrases », puis un bout après trois minutes.
+- On voit : le début du mot est mangé : 33 ms de retard à 3:07. 128 est le pire cas ; 90, 100, 120 et 125 tombent juste.
+- Cause : `remix/CutModel.kt:523` et `remix/StemBoardRouter.kt:672` arrondissent le temps à un nombre entier de pas de 8 échantillons, et l'écart s'ajoute à chaque temps.
+- Acceptation : « Une phrase qui commence sur le temps est entière, au début comme à la fin de la chanson. »
+- Test : `Cherche18RemixCochesTest#aPhraseFoundAfterThreeMinutesIsStillWhole`
+
+### C18-remix-109 (gêne) : « Boucle » à côté d'un autre bout donne une boucle qui n'est pas en mesure
+- Écran : découpe, « Phrases » ou « Attaques ». Gestes : la tête dans un bout serré contre le suivant, « Boucle ».
+- On voit : une boucle ⟲ de 7 temps, ou de 1 temps et demi, qui se décale tout de suite.
+- Cause : `PM/SongCuts.kt:393-402` (`loopPiece` choisit un nombre rond de temps, puis le rogne contre les voisins en gardant `loop = true`). Ne pas déborder sur le voisin est voulu (`SongCutsTest:119-122`) : choisir la longueur ronde qui tient. Même phrase que le 08, autre chemin.
+- Acceptation : « Un bout marqué boucle fait un nombre entier de temps, et ne mange pas son voisin. »
+- Test : `Cherche18RemixCochesTest#aLoopNextToAnotherPieceLastsAWholeNumberOfBeats`, `#aHitLoopedNextToAnotherLastsAWholeNumberOfBeats`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -763,9 +798,11 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 24. Micro annulé puis ● touché de nouveau dans la seconde : la seconde prise partirait sans micro ou serait refusée (`rhythm/RhythmViewModel.kt`) ; non jouable sans vrai micro.
 25. « Garder ce que je viens de jouer » aux pads, boucle d'une mesure : plusieurs mesures jouées se replient sur une seule (DECISIONS.md:474 ne tranche pas) ; voulu ou non, à trancher.
 26. Chanson en attente d'être posée dont les pistes sont illisibles : rien n'est dit (`ui/AppRoot.kt:1646-1650`).
-27. Accueil, « Remixer une chanson » : après un choix de fichier annulé, l'attente resterait armée (`remix/RemixFromHome.kt:205-245`, `startedHere`).
+27. Accueil, page Remix de « Que veux-tu faire ? » : après un choix de fichier annulé, l'attente resterait armée (`remix/RemixFromHome.kt:205-245`, `startedHere`).
 28. « Faire des briques avec ses parties » sans assez de briques libres : rien ne se fait et rien n'est dit (`PM/SongSections.kt`, `withSongSections` rend `null`).
 29. Tempo changé pendant l'enregistrement d'une case du Live au micro : le son serait coupé avec le tempo de la fin et daté avec celui du début (`rhythm/RhythmViewModel.kt`, `placeMicTake`).
+30. Atelier : un bout et sa copie aux mêmes bornes s'allumeraient ensemble, et toucher la copie arrêterait le bout au lieu de la jouer (`remix/WorkshopScreen.kt:163-168`, `:404` : reconnu par ses bornes).
+31. Clavier, « Arpège » allumé pendant une prise : les touches tenues sont écrites, pas l'arpège entendu (`rhythm/RhythmViewModel.kt:10171`) ; voulu ou non, à trancher.
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

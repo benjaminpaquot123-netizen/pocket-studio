@@ -18,20 +18,19 @@ Sauf mention, les tests ci-dessous sont dans `RepApprootRougesTest`, écrits par
 | T17-21 | tenté | t17_21_openedOnTheFavouritesOneBackCloses, t17_21_aFolderIWentIntoGoesUpOnBack (vert avant et après) |
 | T12-37 | déjà fait | t12_37_goingHomeStopsTheTake, t12_37_leavingTheAppStopsTheTakeOrSaysSo, verts sans toucher à l'appli |
 | REV-L1157 | déjà fait | revL1157_theProBarStaysPutFromTabToTab, vert sans toucher à l'appli |
-| T12-35 | bloqué | `eq/rep-accueil` n'est pas finie (tête cfbc3d73, toujours sans relecture le 2026-12-22) ; rien n'a été changé pour ce point |
+| T12-35 | tenté | t12_35_aStarOnEverySynthSound (rouge avant, vert après), `RepApprootPresetStarsTest` (un seul dossier « Favoris », une marque par son ; mineur de la relecture, rouge puis vert : toucher un favori ne sort plus du dossier) ; `eq/rep-accueil` finie (0c4e3810) et fusionnée avant |
 
 ## Ce qui n'est pas vert
 
-- `RepApprootRougesTest#t12_35_aStarOnEverySynthSound` : T12-35, bloqué. Pour la suite : `RhythmViewModel.kt` (interdit) ne sait garder que le son en cours ; garder une autre tuile demande de l'appliquer d'abord, ou une fonction neuve.
 - `SimpleModeAuditTest#theVoiceHasItsWayIn`, ligne 56 : exige une piste audio dès l'ouverture de la page voix, le contraire de T17-66. Rouge causé par ce lot. Le fichier n'est pas dans la liste : non touché. Changement attendu : `1` devient `0`, comme `RecordVoiceWaysTest`.
 - Hérités, annoncés par la fiche d'ouverture : `F58HindiSimpleTest`, `I18nCatalogTest.noTranslationIsLeftUnused`. `Coquille2SeatTest` est redevenu vert avec REP-CI-42, entré par l'intégration.
 - Clés orphelines : 4 (56 lignes sur 14 langues), aucune de ce lot, dans `master.json`, `mode.json`, `ultra1z1.json`, `ultra3z5.json`. `I18nCatalogTest` est vert après `purge-orphans.py` (essai annulé).
 
 ## Mesuré
 
-- Après la fusion de l'intégration (3412c571) : 396 tests de l'appli (la liste de la fiche, les lecteurs de `AppRoot`, les tests entrés avec les paquets 42 et 44) et `:project-model:test` en entier (1630 tests) : seuls les 4 rouges ci-dessus.
-- `scripts/bench/selftest.sh` avant cette fusion : 391 verts, 0 rouge, 168 sautés ; rejoué après, voir la relecture.
-- `garde-transverse.sh` : 14 classes, 551 tests, verts ; sa partie langues est rouge sur les seules clés orphelines.
+- Première série, avant T12-35 : 396 tests de l'appli, `:project-model:test` en entier et `selftest.sh` (391 verts, 0 rouge, 168 sautés).
+- Avec T12-35 : 969 tests de l'appli (liste de la fiche, navigateurs de sons, classes de la garde) et `:project-model:test` en entier (1638). Rouge neuf trouvé et réparé : `ScreenScanTest` (`addLayer`), les ☆ y manquaient d'explication. `RemixSongEverywhereTest` a rougi une fois (un Toast hors du fil principal, code non touché par ce lot), vert rejoué seul : instable sous charge.
+- Série finale après la fusion du paquet 45 et self-test final : voir la relecture.
 - Captures 360 × 780 dp des écrans touchés regardées en entier, non commitées. Vu et repris : le point rouge de la prise n'était plus en face de son texte.
 
 ## Mineurs de la relecture, laissés tels quels
@@ -41,15 +40,18 @@ Sauf mention, les tests ci-dessous sont dans `RepApprootRougesTest`, écrits par
 - T17-49 : TalkBack n'annonce plus « désactivé » sur la moitié grisée ; la raison vient au toucher.
 - T17-50 : la page Remix de l'accueil pourrait revenir après un sauvetage au premier lancement (soupçonné, non prouvé) ; la notification de séparation touchée pendant Pad Live ouvre le Remix dessous (antérieur au lot).
 - T17-21 : si le dossier de départ disparaît pendant la lecture des paquets, Retour remonte d'un cran au lieu de fermer (soupçonné).
-- `AppRoot()` est à environ 1 Ko de la limite de 64 Ko d'une méthode compilée : T17-RETOUR, T17-SONS et T17-MIX devront en sortir un morceau avant d'y ajouter.
+- `AppRoot()` compile à 64 479 octets pour une limite de 65 535 : T17-RETOUR, T17-SONS et T17-MIX devront en sortir un morceau avant d'y ajouter.
+- T12-35 : une étoile suit le nom du son tout fait ; renommer un son dans le code perdrait son étoile.
+- T12-35 : pas de ☆ sur les sons de l'assistant de création (`library/WizardScreen.kt`, hors liste) : la phrase « chaque son que je choisis » n'est tenue que dans le navigateur de sons.
+- T12-35 : « Sons de synthé gardés » de Ma bibliothèque ne montre que les sons gardés, pas les étoilés ; un son étoilé puis gardé est deux fois dans « Favoris » ; le carnet de 200 étoiles est partagé avec les autres sons, la plus ancienne part sans un mot.
 
 ## Pas vérifié
 
 Rien n'a été vu sur un téléphone ; les textes neufs dans les 14 langues n'ont pas été relus par un natif ; les écrans touchés n'ont pas été regardés en paysage ni à 200 %.
 
-tests: --tests '*RepApproot*' --tests '*L17StructureSwitchTest' --tests '*Tour9TabsWholeTest' --tests '*SeparationProgressLinkTest' --tests '*RecordVoiceWaysTest' --tests '*Barre4ProjectsAtThumbTest' --tests '*PlusSameInBothModesTest' --tests '*F08PlusOpensAtTopTest' --tests '*TakeLoopTest' --tests '*Zone3Round3LogicTest' --tests '*ShelfBrowserTest' --tests '*Restes3SliderFavoriteTest' --tests '*SimpleMelodyTest' --tests '*TakeLoopLineTest' --tests '*C01NothingMovesTest'
+tests: --tests '*RepApproot*' --tests '*L17StructureSwitchTest' --tests '*Tour9TabsWholeTest' --tests '*SeparationProgressLinkTest' --tests '*RecordVoiceWaysTest' --tests '*Barre4ProjectsAtThumbTest' --tests '*PlusSameInBothModesTest' --tests '*F08PlusOpensAtTopTest' --tests '*TakeLoopTest' --tests '*Zone3Round3LogicTest' --tests '*ShelfBrowserTest' --tests '*Restes3SliderFavoriteTest' --tests '*Biblio2StarHintTest' --tests '*SoundBrowserCurrentTest' --tests '*F10SoundBrowserTest' --tests '*TrackSoundFamilyTest' --tests '*SimpleMelodyTest' --tests '*TakeLoopLineTest' --tests '*C01NothingMovesTest'
 
-fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt, app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt, app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt, app/src/test/java/com/pocketstudio/app/nav/RecordVoiceWaysTest.kt, app/src/test/java/com/pocketstudio/app/RepApprootRougesTest.kt, app/src/test/java/com/pocketstudio/app/RepApprootKeptPlaitsTest.kt, project-model/src/main/resources/i18n/*/rep_approot.json, docs/decisions/rep-approot.md, docs/audits/ultra/rep-approot-rapport.md, docs/audits/ultra/rep-approot-relecture.md
+fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/main/java/com/pocketstudio/app/ui/AppSpaces.kt, app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt, app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt, app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt, app/src/test/java/com/pocketstudio/app/nav/RecordVoiceWaysTest.kt, app/src/test/java/com/pocketstudio/app/RepApprootRougesTest.kt, app/src/test/java/com/pocketstudio/app/RepApprootKeptPlaitsTest.kt, app/src/test/java/com/pocketstudio/app/RepApprootPresetStarsTest.kt, project-model/src/main/resources/i18n/*/rep_approot.json, docs/decisions/rep-approot.md, docs/audits/ultra/rep-approot-rapport.md, docs/audits/ultra/rep-approot-relecture.md
 
 chemin: retour à l'accueil pendant un export | test: RepApprootRougesTest#t12_01_homeDuringAnExportSaysWhatBecomesOfIt
 chemin: Mix en mode Pro, tranches | test: RepApprootRougesTest#t12_40_theMixShowsTheAcidAndTheRemixOnlyWhenTheSongHasThem
@@ -64,3 +66,6 @@ chemin: Pistes audio, décompte et prise | test: RepApprootRougesTest#t17_25_sto
 chemin: fiche des sons, Retour depuis Favoris | test: RepApprootRougesTest#t17_21_openedOnTheFavouritesOneBackCloses
 chemin: fiche des sons, Retour depuis un dossier | test: RepApprootRougesTest#t17_21_aFolderIWentIntoGoesUpOnBack
 chemin: Plus, « Ma bibliothèque », son Plaits gardé | test: RepApprootKeptPlaitsTest#aKeptPlaitsSoundTakesThePlaceOfTheInstrument
+chemin: Structure, feuille des sons d'une piste synthé, ☆ | test: RepApprootRougesTest#t12_35_aStarOnEverySynthSound
+chemin: navigateur de sons de synthé, dossier « Favoris » | test: RepApprootPresetStarsTest#theKeptAndTheStarredShareOneFolder
+chemin: navigateur de sons de synthé, essayer ses favoris l'un après l'autre | test: RepApprootPresetStarsTest#aStarredSoundTouchedStaysInFavoris

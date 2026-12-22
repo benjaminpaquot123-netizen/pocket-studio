@@ -11348,7 +11348,28 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Renames the open project (one undo step). */
     fun renameProject(name: String) {
         val clean = name.trim().take(com.pocketstudio.model.ProjectCatalog.MAX_NAME)
-        if (clean.isNotEmpty()) session.edit { it.copy(name = clean) }
+        val old = project.value.name
+        if (clean.isEmpty() || clean == old) return
+        val key = "rename-${++renames}"  // its own key: never merged with another rename
+        session.edit(key) { it.copy(name = clean) }
+        renamed = Renamed(key, old, clean, session.undoTop, System.currentTimeMillis())
+    }
+
+    private class Renamed(val key: String, val old: String, val name: String, val step: Any?, val at: Long)
+    private var renamed: Renamed? = null
+    private var renames = 0
+
+    /**
+     * T12-81 (« Exporter n'allume pas “Annuler” »): « Partager » renames the project ([renameProject]) then shares it
+     * under that name at once: that rename is part of the sharing, no undo step. One made by hand before stays a step.
+     */
+    private fun shareTakesRename(title: String?) {
+        val r = renamed ?: return
+        renamed = null
+        // Well within the burst an edit back to its start erases its step in ([com.pocketstudio.model.History]).
+        if (title != r.name || project.value.name != r.name || session.undoTop !== r.step || System.currentTimeMillis() - r.at !in 0..300) return
+        session.edit(r.key) { it.copy(name = r.old) }
+        session.editEverywhere { if (it.name == r.old) it.copy(name = r.name) else it }
     }
 
     /** A hit and its roll (rolls only travel with hits: an empty step needs nothing more). */
@@ -11961,6 +11982,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * export card's own choices stay as they were.
      */
     fun shareSong(format: ExportFormat = ExportFormat.M4a, title: String? = null) {
+        shareTakesRename(title)
         val p = project.value
         // Testers (lot « tuto 5 »): « Partager » touched twice in a row makes one song, one share menu.
         if (_export.value.running || exportJobLive || shareWaiting) return

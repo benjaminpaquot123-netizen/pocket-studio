@@ -2249,6 +2249,7 @@ fun AppRoot() {
                 key.startsWith("inst:") -> {
                     key.removePrefix("inst:").toIntOrNull()?.let(rhythmVm::selectTrack)
                     notesRequest++
+                    trail.notesOfBlock = true
                     go(AppTab.Synthe)
                 }
                 key.startsWith("audio:") -> { audioShown = key.removePrefix("audio:").toIntOrNull(); go(AppTab.Audio); audioPage = 0 }
@@ -2819,7 +2820,8 @@ fun AppRoot() {
     ) { val from = synthFrom ?: AppTab.Rythme; synthFrom = null; go(from) }
     // Tour 9, F131 (t9-09, t9-55): the tutorial's panel folded over the grid (« Je le fais », its « ⌄ ») is what is open:
     // Back unfolds it, on the same tab; the project is left only by the next Back, the panel unfolded.
-    androidx.activity.compose.BackHandler(enabled = homeBackOn && tutoUi?.let { !it.open && it.demo == null } == true) { tuto.toggleOpen() }
+    val tutoFolded = homeBackOn && tutoUi?.let { !it.open && it.demo == null } == true
+    androidx.activity.compose.BackHandler(enabled = tutoFolded) { tuto.toggleOpen() }
     val guideTakesBack = !sheetOver && (guideOpen && guideShown || guideSpot != null)
     androidx.activity.compose.BackHandler(enabled = guideTakesBack) { if (guideSpot != null) guideSpot = null else guideOpen = false }
     // F01, SEA-83 (« perdu », the song's name on « Envoyer » being typed): Retour drops the keyboard, never the project.
@@ -3699,7 +3701,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
 WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                                         SynthScreen(
                                 modifier = partModifier,
-                                backOn = synthBackOn(showTimeline, guideOpen, guideSpot, helpLabels),
+                                backOn = !trail.notesOfBlock && synthBackOn(showTimeline, guideOpen, guideSpot, helpLabels),
                                 record = { compact ->
                                     com.pocketstudio.app.record.RecordBar(
                                         com.pocketstudio.app.record.recordBarUi(rhythmVm, tr("Enregistrer ma mélodie"), com.pocketstudio.app.record.TakeSource.KEYS),
@@ -4042,7 +4044,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                             // Owner (2026-10-29): opened from elsewhere in the project, the Remix shows its way back there.
                             val from = trail.last
                             if (from != null) {
-                                androidx.activity.compose.BackHandler(enabled = !guideTakesBack, onBack = trailBack)
+                                androidx.activity.compose.BackHandler(enabled = !guideTakesBack && !tutoFolded, onBack = trailBack)
                                 TextButton(onClick = trailBack, modifier = Modifier.heightIn(min = 48.dp).testTag("remix_back")) {
                                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Text(" " + from.label)

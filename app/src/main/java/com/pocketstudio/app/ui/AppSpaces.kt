@@ -1,5 +1,6 @@
 package com.pocketstudio.app.ui
 
+import kotlinx.coroutines.flow.first
 import com.pocketstudio.ui.ScaledBottomSheet
 
 import androidx.compose.foundation.ScrollState
@@ -299,6 +300,8 @@ internal class ReturnTrail(places: List<Place> = emptyList(), var projectId: Str
     var toolFrom by mutableStateOf(toolFrom)
     /** « Prêt à partager ? » opened from « Mes projets »: closed, it gives them back. */
     var sharedFromProjects by mutableStateOf(sharedFromProjects)
+    /** T17-09: the Notes on screen are what a block of the timeline opened: Retour gives the timeline, not the keys. */
+    var notesOfBlock by mutableStateOf(false)
     /** The Plus list's height, kept while its pages are read, its top each time Plus is opened. */
     var plusScroll by mutableStateOf(ScrollState(0))
         private set
@@ -309,7 +312,7 @@ internal class ReturnTrail(places: List<Place> = emptyList(), var projectId: Str
 
     fun plusTop() { plusScroll = ScrollState(0) }
 
-    fun clear() { places = emptyList(); toolFrom = null }
+    fun clear() { places = emptyList(); toolFrom = null; notesOfBlock = false }
 
     /** A button or a link of [from] opens the tab [to]. */
     fun leave(from: Place, to: AppTab) {
@@ -329,6 +332,7 @@ internal class ReturnTrail(places: List<Place> = emptyList(), var projectId: Str
     fun back(current: Place): Place? {
         val left = places.dropLastWhile { it.same(current) }
         places = left.dropLast(1)
+        notesOfBlock = false
         return left.lastOrNull()
     }
 
@@ -364,6 +368,14 @@ internal fun rememberReturnTrail(rhythmVm: com.pocketstudio.app.rhythm.RhythmVie
         val live = rhythmVm.project.value.padLive.home
         trail.project(rhythmVm.projectId, live)
         if (!live && !com.pocketstudio.app.projects.CurrentProject.isNone(rhythmVm.projectId)) LastSong.set(context, rhythmVm.projectId)
+    }
+    // Over once the Notes shown for the block are closed or left (the keys touched, another tab).
+    LaunchedEffect(trail.notesOfBlock) {
+        if (!trail.notesOfBlock) return@LaunchedEffect
+        val shown = androidx.compose.runtime.snapshotFlow { com.pocketstudio.app.synth.NotesView.shown }
+        shown.first { it }
+        shown.first { !it }
+        trail.notesOfBlock = false
     }
     LaunchedEffect(rhythmVm) {
         kotlinx.coroutines.flow.combine(rhythmVm.recording, rhythmVm.audioRecording) { a, b -> a || b != null }.collect { if (!it) trail.takeEnded() }

@@ -291,6 +291,14 @@ undone "the integration still"
 git checkout -q fx-int && sed -i 's/^1$/un/' defait.txt && sed -i 's/echo a/echo c/' droits.sh && git commit -q -am "the integration moves these files"
 undone "the integration moved on"
 git checkout -q eq/tour-9-pris && git checkout -q fx-int -- defait.txt droits.sh && git commit -q -m "two files taken from the integration" && git checkout -q fx-int
+# (Both sides changed the file: the reviewed fix lost in a conflict, or taken out after a clean merge.)
+team perdu && sed -i 's/^2$/fix/' defait.txt && git commit -q -am "the fix" && review perdu
+team retire && sed -i 's/^10$/fix/' defait.txt && git commit -q -am "the fix" && review retire
+git checkout -q fx-int && sed -i 's/^2$/deux/' defait.txt && git commit -q -am "the integration moves the same file"
+git checkout -q eq/tour-9-perdu && { git merge -q --no-edit fx-int > /dev/null 2>&1 || true; } && git checkout -q --theirs defait.txt && git add defait.txt && git commit -q -m "merged, the integration's side kept"
+git checkout -q eq/tour-9-retire && git merge -q --no-edit fx-int && sed -i 's/^fix$/10/' defait.txt && git commit -q -am "the fix undone after a merge" && git checkout -q fx-int
+expect "APRES-DOCS: a reviewed fix lost in a conflict: refused" 1 "changé après la relecture.*defait.txt" non tour-9 perdu
+expect "APRES-DOCS: a reviewed fix taken out after a clean merge: refused" 1 "changé après la relecture.*defait.txt" non tour-9 retire
 expect "APRES-DOCS: files the team had not touched, taken from the integration: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 pris
 
 # TESTS-MODELE: the portal gives the « tests: » line to :app's tests only: a class of project-model there finds nothing,

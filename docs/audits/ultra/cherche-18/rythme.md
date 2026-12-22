@@ -2585,8 +2585,8 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Morceau, « Accords du morceau (toutes les parties) », « Pistes qui suivent les accords ».
 - Gestes : morceau fait à la main en Do majeur, une basse sur Do pendant quatre mesures (aucune piste ne suit au départ) ; « Accords du morceau », « Pop », « Appliquer à tout le morceau » ; rouvrir, cocher la basse ; « Pop », « Appliquer » de nouveau.
 - Vu : la grille montre Do Sol La m Fa et la basse est cochée, mais elle joue toujours Do Do Do Do, même en réappliquant. Avec une autre suite (La m Fa Do Sol), elle part de travers : La Si Mi Ré.
-- Cause : `setFollowsChords` hors essai (RVM:11622) allume le suivi sans toucher aux notes ; `ChordTrack.withChordsOf` (PM/ChordTrack.kt:159) décale ensuite depuis les accords **écrits** de la partie, que cette piste n’a jamais joués : même suite, décalage nul.
-- Acceptation : une piste que je coche dans « Pistes qui suivent les accords » joue les accords affichés, au plus tard quand je touche « Appliquer ».
+- Cause : `setFollowsChords` hors essai (RVM:11622) allume le suivi sans toucher aux notes ; `ChordTrack.withChordsOf` (PM/ChordTrack.kt:159) décale ensuite depuis les accords **écrits** de la partie, que cette piste n’a jamais joués : même suite, décalage nul. La racine est là, `setFollowsChords` n’est que la porte la plus courante. À la réparation : une piste déjà jouée sur les accords affichés doit se décaler de zéro.
+- Acceptation : une piste que je coche dans « Pistes qui suivent les accords » suit les accords affichés, au plus tard quand je touche « Appliquer », en gardant sa forme ; une piste déjà jouée sur ces accords ne bouge pas.
 - Tests rouges : `Cherche18RythmeSuitAccordsTest#aTrackAskedToFollowLaterJoinsTheChordsWhenTheyAreAppliedAgain`, `Cherche18RythmeSuitAccordsTest#aTrackAskedToFollowLaterPlaysTheNextProgression` (témoin vert : `Cherche18RythmeSuitAccordsTest#control_aTrackAskedToFollowDuringTheTrialPlaysTheChords`)
 
 ### C18-rythme-330 (détail) « Dupliquer » du menu d’une note ne fait rien, sans un mot, quand la place manque
@@ -2600,8 +2600,8 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-331 (grave) Une partie déplacée pendant qu’elle joue : la prise Live écrit une autre partie que celle entendue
 - Écran : Structure (briques), puis Live.
 - Gestes : trois parties A, B, C ; C joue seule ; la faire glisser sur la case F ; ouvrir Live, enregistrer la performance, puis Stop.
-- Vu : Live allume encore la rangée C, vide, alors que la musique entendue est en F ; la prise remplace le morceau par la partie C (vide, ou l’autre partie si les deux ont été échangées), pas par ce qu’on a entendu.
-- Cause : `followSceneMove` (RVM:3803) traduit la partie entendue et celle qui attend, jamais `_liveGrid` ; `armPerformance` part de `liveNow()` (RVM:4555), qui la lit. Appelants : `moveScene` (RVM:3759), `removeEmptyScene` (RVM:3731), annuler et rétablir.
+- Vu : Live allume encore la rangée C, vide, alors que la musique entendue est en F ; la prise remplace le morceau par la partie C (vide, ou l’autre partie si les deux ont été échangées), pas par ce qu’on a entendu. Portée : une partie qui joue seule, ou une grille Live lancée à la main ; dans le morceau, `leaveSongForLive` (RVM:5325) refait la grille avant la prise. L’ancien morceau reste dans « Versions du morceau » ; c’est la performance qui est perdue.
+- Cause : `followSceneMove` (RVM:3803) traduit la partie entendue et celle qui attend, jamais `_liveGrid`, qu’il faut traduire en entier (rangée, rangée en attente, ce qui joue et attend dans chaque colonne) ; `armPerformance` part de `liveNow()` (RVM:4555), qui la lit. Appelants : `moveScene` (RVM:3759), `removeEmptyScene` (RVM:3731), annuler et rétablir.
 - Acceptation : quand je déplace une partie qui joue, Live allume sa nouvelle rangée, et la prise écrit la partie que j’entends.
 - Tests rouges : `Cherche18RythmeNumeroRepriseTest#aLiveTakeAfterAPartMovedWritesThePartHeard`, `Cherche18RythmeNumeroRepriseTest#theLiveGridFollowsAPartMovedWhileItPlays` (témoin vert : `Cherche18RythmeNumeroRepriseTest#control_aLiveTakeWithNothingMovedWritesThePartHeard`)
 
@@ -2609,9 +2609,9 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : « Versions du morceau ».
 - Gestes : une courbe de volume du morceau qui descend à zéro sur « Piste 2 » ; une prise Live remplace le morceau (l’ancienne version est gardée) ; supprimer « Piste 2 », « + Piste » ; « Versions du morceau », « Ramener ».
 - Vu : la piste neuve baisse jusqu’au silence, par une courbe que personne n’a dessinée sur elle.
-- Cause : `restoreVersion` (PM/SongVersions.kt:126-132) vérifie seulement que le numéro de piste existe, et une piste neuve reprend le numéro libéré ; `removeInstrumentTrack` (PM/Tracks.kt:152-161) ne nettoie pas les courbes des versions gardées. Règle écrite dans la fonction : « a lane of a track deleted since stays gone ».
+- Cause : `restoreVersion` (PM/SongVersions.kt:126-132) vérifie seulement que le numéro de piste existe, et une piste neuve reprend le numéro libéré ; `removeInstrumentTrack` (PM/Tracks.kt:152-161) ne nettoie pas les courbes des versions gardées. Règle écrite dans la fonction : « a lane of a track deleted since stays gone ». Les notes, elles, sont bien nettoyées (témoin joué).
 - Acceptation : « Ramener » une version ne pose jamais sur une piste neuve la courbe d’une piste supprimée.
-- Test rouge : `Cherche18RythmeModelNumeroRepriseTest#aVersionBroughtBackPutsNoCurveOfADeletedTrackOnTheNewOne` (témoin vert : `Cherche18RythmeModelNumeroRepriseTest#control_aVersionBroughtBackGivesTheTrackItsOwnCurve`)
+- Test rouge : `Cherche18RythmeModelNumeroRepriseTest#aVersionBroughtBackPutsNoCurveOfADeletedTrackOnTheNewOne` (témoins verts : `Cherche18RythmeModelNumeroRepriseTest#control_aVersionBroughtBackGivesTheTrackItsOwnCurve`, `Cherche18RythmeModelNumeroRepriseTest#control_theNotesOfADeletedTrackStayGone`)
 
 ### C18-rythme-333 (gêne) La fiche d’une piste neuve montre l’historique de la piste supprimée, et « Ramener » lui pose sa couche
 - Écran : Guide, fiche d’une piste, « Historique ».

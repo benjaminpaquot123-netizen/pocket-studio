@@ -31,6 +31,27 @@ class Cherche18RythmeModelNumeroRepriseTest {
         assertEquals(1, kept().copy(automation = emptyList()).restoreVersion(0, 2L).fades().size)
     }
 
+    private fun Project.playing(id: Int, clip: NoteClip) = copy(tracks = tracks.map { if (it.id == id) it.copy(notes = clip) else it }).sanitized()
+
+    /** The same, with one note on the second track, in the version kept only. */
+    private fun keptWithNotes(): Project {
+        val p = Project().addTrack()!!.copy(song = listOf(SongPart(0)))
+        return p.playing(1, NoteClip(16, listOf(Note(0, 24, 60)))).withVersionKept(SongVersion.BEFORE_TAKE, 1L)
+    }
+
+    @Test
+    fun control_theNotesOfADeletedTrackStayGone() {
+        val p = keptWithNotes().removeTrack(1).sanitized().addTrack()!!.sanitized()
+        assertEquals("the new track starts empty", 0, p.track(1).notes.notes.size)
+        assertEquals("notes nobody wrote on it", 0, p.restoreVersion(0, 2L).track(1).notes.notes.size)
+    }
+
+    @Test
+    fun control_aVersionBroughtBackGivesTheTrackItsOwnNotes() {
+        val p = keptWithNotes().let { it.playing(1, NoteClip(16, emptyList())) }
+        assertEquals(1, p.restoreVersion(0, 2L).track(1).notes.notes.size)
+    }
+
     private val air = LayerSound.synth(SoundLibrary.SYNTH.first().sound)
 
     /** A layer put on the second track then taken off: two lines in its history. */

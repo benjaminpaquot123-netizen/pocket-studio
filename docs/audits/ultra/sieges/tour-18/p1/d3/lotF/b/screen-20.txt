@@ -1,0 +1,67 @@
+Écran 20 (588x1278)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 210,42
+texte « 124 BPM » @ 282,42
+icône + @ 354,42
+texte « ■ Parado » @ 447,42
+texte « REC » @ 540,42
+bouton « ? » @ 543,114
+texte « Toque em ● para gravar sua tomada. » @ 294,192
+bouton « Disparar em 1 compasso » @ 155,282
+bouton « ? » @ 320,282
+icône − @ 128,360
+icône + @ 216,360
+texte « Casas » @ 59,360
+texte « 8 » @ 172,360
+texte « Bateria » @ 175,431
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 175,486
+texte « Acid 303 » @ 337,431
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 337,486
+texte « Synth » @ 499,431
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 499,486
+bouton « ? » @ 51,465
+bouton « A » @ 51,564
+dessin @ 175,564
+dessin « Acid 303 · A · vazio » @ 337,564
+dessin @ 499,564
+bouton « B » @ 51,633
+dessin @ 175,633
+dessin « Acid 303 · B · vazio » @ 337,633
+dessin @ 499,633
+bouton « C » @ 51,702
+dessin @ 175,702
+dessin « Acid 303 · C · vazio » @ 337,702
+dessin @ 499,702
+bouton « D » @ 51,771
+dessin @ 175,771
+dessin « Acid 303 · D · vazio » @ 337,771
+dessin @ 499,771
+bouton « E » @ 51,840
+dessin @ 175,840
+dessin « Acid 303 · E · vazio » @ 337,840
+dessin @ 499,840
+bouton « F » [coupé] @ 51,889
+dessin [coupé] @ 175,889
+dessin « Acid 303 · F · vazio » [coupé] @ 337,889
+dessin [coupé] @ 499,889
+bouton « ■ Tudo » @ 51,945
+bouton « ■ » @ 175,945
+bouton « ■ » @ 337,945
+bouton « ■ » @ 499,945
+icône (quatre carrés) « Blocos » [sélectionné] @ 61,1044
+icône (neuf points) « Pads » @ 142,1044
+icône (étincelles) « Efeitos » @ 223,1044
+icône ♪ « Notas » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Estrutura » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Mais » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

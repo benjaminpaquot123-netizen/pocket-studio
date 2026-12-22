@@ -1,0 +1,20 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+tab_Structure
+dialogue:record_choice
+tab_Sons
+dialogue:play_from_menu
+console/tab_Mix
+audio_tracks/tab_Sons
+dialogue:mode_switch
+audio_tracks
+simple_tracks/tab_simple_Morceau
+plus
+dialogue:« Piste audio »
+help_labels
+help_page
+tab_simple_Morceau
+audio_track_0
+audio_track_0/tab_Sons
+dialogue:audio_cancel_confirm

@@ -1,0 +1,8 @@
+Écran 6 (1200x540)
+icône ← @ 114,48
+texte « Neuer Song » @ 636,48
+image ♪ @ 0,0
+bouton (chapeau de diplômé) « Ich lerne Du baust den ganzen Track selbst, Schritt für Schritt: Ich erkläre und prüfe. » → [coupé] @ 600,144
+bouton (crayon) « Ich fange bei null an Noch keine Noten: Ein Schlagzeug und ein Synthesizer warten auf deine Noten. » → @ 600,279
+texte « Stil des leeren Songs: Ohne Stil ▾ » @ 274,402
+bouton « Andere Wege zu starten Alle Stile · Start-Beat · Demos · Remix · Song importieren » ⌄ @ 600,490

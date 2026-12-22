@@ -1,0 +1,11 @@
+Écran 112 (1200x540)
+texte « Farbe von „Bass“ » @ 527,181
+bouton @ 400,251
+bouton @ 457,251
+bouton @ 514,251
+bouton @ 571,251
+bouton @ 628,251
+bouton @ 685,251
+bouton @ 742,251
+bouton @ 799,251
+texte « Schließen » @ 751,346

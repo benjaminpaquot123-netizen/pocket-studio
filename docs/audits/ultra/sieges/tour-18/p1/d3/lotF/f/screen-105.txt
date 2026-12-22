@@ -1,0 +1,47 @@
+Écran 105 (1200x540)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 268,42
+texte « Pro » @ 563,42
+bouton « C · Drop » ▾ @ 670,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « dieser Teil » @ 996,42
+bouton ▶ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 1/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1052,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » @ 60,182
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,247
+onglet (curseurs) « Mix » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « Mehr » @ 60,442
+onglet « Drums 16 Pads » @ 196,183
+onglet « Acid 303 Acid-Loop » @ 348,183
+onglet « Vocals Mikrofon » @ 506,183
+onglet « Remix Trennen » @ 653,183
+bouton « Synth » @ 781,183
+bouton « Bass Runder » ⋮ @ 918,183
+icône ♪ « Sound » @ 1067,183
+bouton « Melodie Lead » [coupé] @ 1159,183
+image → @ 1189,184
+image (flèches en boucle) @ 150,243
+texte « Teil: C · Drop » @ 235,243
+texte « Im Loop (⟳ Loop). ▶ spielt nur diesen Teil. » @ 332,271
+bouton « Akkorde » @ 223,313
+bouton « Ghost-Bass » @ 378,313
+texte « Im Takt 50 % » [coupé] @ 552,316
+texte « 100 % » [coupé] @ 691,316
+bouton « ? » @ 766,312
+texte « Löschen » [coupé] @ 853,316
+texte « Takt » @ 183,369
+bouton « 1 » @ 687,381
+dessin « A#3 » @ 183,429
+dessin « A3 » @ 183,459
+dessin « G#3 » [coupé] @ 183,477
+dessin « Notenraster: 3 Noten » [coupé] @ 687,447
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

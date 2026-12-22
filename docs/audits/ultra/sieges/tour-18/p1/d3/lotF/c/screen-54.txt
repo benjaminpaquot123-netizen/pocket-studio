@@ -1,0 +1,50 @@
+Écran 54 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/2 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 37,186
+onglet « Voix Micro » @ 118,186
+onglet « Remix Séparer » @ 248,186
+bouton « Synthé » ⋮ @ 401,186
+icône ♪ « Son » @ 540,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+dessin « Fa#1 » [coupé] @ 69,273
+dessin « Fa1 » @ 69,292
+dessin « Mi1 » @ 69,322
+dessin « Ré#1 » @ 69,352
+dessin « Ré1 » @ 69,382
+dessin « Do#1 » @ 69,412
+texte « Do1 » [coupé] @ 69,431
+dessin « Grille des notes : 0 note » [coupé] @ 335,352
+texte « Force » @ 69,456
+texte « Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force. » @ 308,591
+titre « IMPORTER DES NOTES » @ 182,726
+texte « Chante, siffle ou joue une mélodie (ou choisis un enregistrement, ou un fichier MIDI) : ses notes remplacent celles du piano roll. Annuler les ramène. » @ 308,796
+bouton (micro) «   Au micro » @ 172,885
+bouton (feuille et flèche) «   Un son » @ 444,885
+bouton (feuille et flèche) «   Un fichier MIDI (.mid) » @ 308,969
+titre « GAMME ET ACCORDS » @ 196,1089
+bouton « ? » @ 329,1089
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 134,1155
+icône ↷ « Rétablir » @ 205,1155
+bouton ■ « le morceau » @ 291,1155
+texte « 120 Tempo » @ 389,1155
+icône (trois points reliés) « Partager » @ 472,1155
+icône (boussole) « Guide 23 % » [état « replié »] @ 559,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

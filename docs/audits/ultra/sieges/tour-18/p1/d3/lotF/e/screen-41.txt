@@ -1,0 +1,11 @@
+Écran 41 (900x1509)
+dessin @ 450,754
+dessin @ 450,1113
+texte « Pad 16 : qu'est-ce que tu mets dessus ? » @ 336,1170
+texte « Maintenant : « Go! » » @ 123,1224
+bouton (notes sur une pile) « Ma bibliothèque » @ 162,1323
+bouton (barres de son) « Sons de l'appli » @ 450,1323
+bouton (micro) « Enregistrer » @ 738,1323
+bouton (curseurs) «  Régler » @ 162,1443
+bouton (marque-page et +) «  Garder » @ 450,1443
+bouton (poubelle) «  Vider » @ 738,1443

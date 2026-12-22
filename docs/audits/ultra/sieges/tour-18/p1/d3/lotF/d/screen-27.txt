@@ -1,0 +1,29 @@
+Écran 27 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120 Tempo » @ 83,144
+texte « Refrain mesure 3/20 » @ 296,144
+bouton « ? » @ 543,144
+icône ← «  Mon morceau » @ 174,244
+texte « Remix » @ 406,244
+bouton (barres de son) «  Ouvrir le tableau des pistes » [coupé] @ 294,323
+texte « La chanson entre à la mesure 1, au début de « Refrain ». » @ 294,459
+texte « Glisse la chanson sur ton morceau, ou place-la au début de : » @ 294,729
+bouton ✂ «  Découper la chanson » @ 294,871
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 294,959
+icône ■ « le morceau » @ 273,1047
+texte « 120 Tempo » @ 432,1046
+icône ↶ « Annuler » @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

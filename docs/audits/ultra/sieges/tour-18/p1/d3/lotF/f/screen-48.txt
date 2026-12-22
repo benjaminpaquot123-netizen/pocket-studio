@@ -1,0 +1,38 @@
+Écran 48 (1200x540)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 339,42
+texte « Pro » @ 705,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « dieser Teil » @ 996,42
+bouton ■ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « Groove im Loop Takt 7/8 » [désactivé] @ 239,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » @ 60,180
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Mehr » ⋮ [coupé] @ 60,396
+onglet « Drums 16 Pads » @ 196,180
+onglet « Vocals Mikrofon » @ 341,180
+onglet « Remix Trennen » [sélectionné] @ 488,180
+bouton « Synth » @ 616,180
+bouton « Bass Runder » @ 735,180
+bouton « Melodie Lead » @ 865,180
+bouton + «  Spur » @ 1014,180
+onglet « Audiospuren » @ 221,252
+onglet « Remix » [sélectionné] @ 378,252
+onglet « Stimmgerät » @ 528,252
+onglet « Erzeugen » @ 683,252
+titre « SONG TRENNEN » @ 290,351
+bouton « ? » @ 396,351
+texte « Wähl einen Song vom Gerät: Die App zerlegt ihn in Drums, Bass, Vocals und den Rest. Das dauert ein paar Minuten; du kannst den Bildschirm ausschalten. » [coupé] @ 660,396
+bouton (boussole) « Guide  · Die Länge und das 8-Takt-Raster 4 % » ⌃ [état « eingeklappt »] @ 600,444
+texte « Melodie geschrieben: 4 Takte in der Tonart des Songs, in Teil A · Groove. „Rückgängig“ entfernt sie. » @ 536,303
+texte « Verstanden » @ 1092,354
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

@@ -1,0 +1,6 @@
+Écran 71 (616x1371)
+texte « Renommer le son » @ 185,570
+champ « Nom du son » contenu « Acide du chef » @ 308,667
+icône ✕ @ 544,674
+texte « Annuler » @ 402,788
+texte « Garder » @ 526,788

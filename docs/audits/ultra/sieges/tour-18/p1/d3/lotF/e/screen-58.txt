@@ -1,0 +1,33 @@
+Écran 58 (900x1509)
+dessin @ 450,121
+texte « Pad A16 : Micro 15:36:23 » @ 218,178
+texte « Quand je touche le pad » @ 142,239
+bouton « ? » @ 281,238
+bouton « Coup : il joue une fois » [sélectionné] @ 159,314
+bouton « Boucle : un toucher lance, un autre arrête » @ 542,314
+bouton « Tenir : il joue tant que j'appuie » @ 203,398
+texte « Un seul à la fois » @ 105,474
+bouton « ? » @ 208,473
+texte « Les pads d'un même groupe se coupent entre eux (charley ouvert et fermé). » @ 401,528
+bouton « Aucun » [sélectionné] @ 82,597
+bouton « Groupe 1 » @ 221,597
+bouton « Groupe 2 » @ 374,597
+bouton « Groupe 3 » @ 529,597
+bouton « Groupe 4 » @ 685,597
+texte « Volume » @ 63,666
+curseur [état « 100 % », à 50 %, poignée @ 450,735] @ 450,735
+bouton « − » @ 624,825
+texte « normale » @ 728,825
+bouton « + » @ 832,825
+texte « Hauteur » @ 296,825
+bouton « À l'envers » @ 100,915
+bouton « ? » @ 195,990
+texte « Attaque : nette » @ 99,991
+curseur [état « nette », à 0 %, poignée @ 30,1066] @ 450,1066
+texte « Fin : nette » @ 75,1135
+curseur [état « nette », à 0 %, poignée @ 30,1204] @ 450,1204
+bouton « Changer le son » @ 234,1294
+bouton « Vider » @ 666,1294
+champ « Nom 14/24 » contenu « Micro 15:36:23 » @ 428,1413
+icône ✕ @ 797,1404
+bouton « ? » @ 854,1413

@@ -1,0 +1,24 @@
+welcome
+mode_step
+remix_page
+dialogue:remix_model_ask
+dialogue:song_import
+?
+live_screen
+live_pads_grid
+share_sheet/tab_simple_Envoyer
+tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Partager mon morceau · Remix-m »
+dialogue:share_bilan
+session/tab_simple_Morceau
+help_labels
+plus
+help_page
+dialogue:mode_step
+dialogue:tuto_chooser
+tuto_panel/tab_simple_Rythme
+dialogue:tuto_chapter_list
+tuto_panel/tab_simple_Envoyer
+dialogue:projects
+simple_mix/tab_simple_Mix

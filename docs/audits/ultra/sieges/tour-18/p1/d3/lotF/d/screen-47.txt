@@ -1,0 +1,39 @@
+Écran 47 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120 Tempo » @ 83,144
+texte « Refrain mesure 1/20 » @ 296,144
+bouton « ? » @ 543,144
+icône ← «  Mon morceau » @ 174,244
+texte « Remix » @ 406,244
+texte « Tableau des pistes » @ 132,333
+texte « Tout voir » [désactivé] @ 277,360
+icône ← @ 54,360
+bouton « Aimant » [sélectionné] @ 478,360
+texte « Ma chanson préférée · 120 BPM » @ 132,391
+bouton ▶ «  Écouter » @ 412,515
+texte « Voix · 0:16.5 → 0:24.5 » @ 154,515
+texte « Fondu » @ 99,603
+bouton « Court » [sélectionné] @ 244,603
+bouton « Moyen » @ 421,603
+bouton « Aucun » @ 129,681
+bouton « Sur un pad » @ 160,766
+bouton « Dans le morceau » @ 216,846
+bouton « Dans le Live » [coupé] @ 172,897
+bouton (boussole) « Guide  · Pose un rythme 14 % » ⌃ [état « replié »] @ 294,959
+icône ▶ « le morceau » @ 273,1047
+texte « 120 Tempo » @ 432,1046
+icône ↶ « Annuler » @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

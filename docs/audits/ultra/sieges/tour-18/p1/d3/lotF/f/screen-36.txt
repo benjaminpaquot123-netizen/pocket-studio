@@ -1,0 +1,5 @@
+Écran 36 (1200x540)
+texte « Teil zum Bearbeiten » @ 785,111
+icône ✓ « A » @ 792,168
+icône + « Neuer leerer Teil » @ 792,242
+icône (crayon) « Umbenennen » @ 792,314

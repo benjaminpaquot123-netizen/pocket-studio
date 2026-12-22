@@ -1,0 +1,68 @@
+Écran 45 (900x1509)
+icône − @ 247,48
+texte « 124 Tempo » @ 322,48
+icône + @ 397,48
+texte « 1.1 » @ 473,48
+bouton ■ [sélectionné] @ 640,48
+texte « REC » @ 727,48
+bouton (carré dans un rond) « Tout couper » @ 825,48
+icône ← @ 45,48
+texte « Pads live » @ 141,48
+icône − [désactivé] @ 743,135
+icône + [désactivé] @ 849,135
+texte « Pads » @ 680,135
+texte « 16 » @ 796,135
+texte « Touche : jouer · appui long : changer » @ 330,135
+icône ◎ @ 119,576
+texte « Boucle de kick » @ 119,582
+texte « 1 mes. » @ 120,610
+icône (main) @ 340,576
+texte « Clap » @ 341,582
+texte « une fois » @ 340,610
+icône ♪ @ 561,576
+texte « Boucle Acid 303 » @ 561,583
+texte « 1 mes. » @ 562,624
+icône (vagues) @ 781,576
+texte « Boucle de basse » @ 781,583
+texte « 2 mes. » @ 782,624
+icône ♪ @ 119,797
+texte « Klaxon » @ 120,803
+texte « une fois » @ 120,831
+icône ♪ @ 340,797
+texte « Laser » @ 340,803
+texte « une fois » @ 340,831
+icône ♪ @ 561,797
+texte « Sirène » @ 562,803
+texte « une fois » @ 561,831
+icône ♪ @ 781,797
+texte « Cri « Go go go! » » @ 781,804
+texte « une fois » @ 781,845
+icône ◎ @ 119,1018
+texte « Kick » @ 119,1024
+texte « une fois » @ 119,1052
+icône ○ @ 340,1018
+texte « Caisse » @ 340,1024
+texte « une fois » @ 340,1052
+icône (points en rond) @ 561,1018
+texte « Charley » @ 562,1024
+texte « une fois » @ 562,1052
+icône (points en rond) @ 781,1018
+texte « Charley ouvert » @ 781,1025
+texte « une fois » @ 781,1066
+icône ♪ @ 119,1239
+texte « Montée » @ 119,1245
+texte « une fois » @ 119,1273
+icône (étincelles) @ 340,1239
+texte « Impact » @ 341,1245
+texte « une fois » @ 341,1273
+icône ♪ @ 561,1239
+texte « Chute » @ 561,1245
+texte « une fois » @ 561,1273
+icône ♪ [allumé] @ 781,1239
+texte « Micro 15:36:23 » @ 781,1246
+texte « 2 mes. » @ 782,1287
+bouton (curseurs) « Effets live » ⌃ @ 450,1398
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

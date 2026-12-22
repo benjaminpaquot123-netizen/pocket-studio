@@ -1,0 +1,66 @@
+Écran 32 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/2 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton (vagues) (dents de scie) « Squelchy Scie · piquant » @ 308,308
+bouton (vagues) (créneaux) « Da Funk Carré » @ 308,407
+bouton (dé) « Au hasard » @ 172,499
+bouton ★ « Garder ce son » @ 444,499
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 308,574
+bouton ● « Enregistrer » @ 141,649
+texte « Enregistre tes mouvements de bouton pendant la lecture. » @ 413,649
+curseur [état « 48 », à 47 %, poignée @ 95,730] @ 96,730
+texte « Coupure » @ 95,781
+texte « 48 » @ 96,809
+curseur [état « 70 », à 70 %, poignée @ 207,730] @ 203,730
+texte « Réso. » @ 202,781
+texte « 70 » @ 203,809
+curseur [état « 79 », à 79 %, poignée @ 316,730] @ 309,730
+texte « Env. » @ 309,781
+texte « 79 » @ 309,809
+curseur [état « 30 », à 30 %, poignée @ 410,730] @ 415,730
+texte « Déclin » @ 415,781
+texte « 30 » @ 415,809
+curseur [état « 60 », à 60 %, poignée @ 523,730] @ 521,730
+texte « Accent » @ 521,781
+texte « 60 » @ 521,809
+curseur [état « +0,0 », à 50 %, poignée @ 96,862] @ 96,862
+texte « Accordage » @ 96,913
+texte « +0,0 » @ 96,941
+curseur [état « carré », à 100 %, poignée @ 215,862] @ 203,862
+texte « Onde » @ 202,913
+texte « carré » @ 202,941
+curseur [état « 90 », à 90 %, poignée @ 318,862] @ 309,862
+texte « Satur. » @ 309,913
+texte « 90 » @ 309,941
+curseur [état « 35 », à 35 %, poignée @ 411,862] @ 415,862
+texte « Volume » @ 415,913
+texte « 35 » @ 415,941
+texte « Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage de départ. » @ 308,988
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

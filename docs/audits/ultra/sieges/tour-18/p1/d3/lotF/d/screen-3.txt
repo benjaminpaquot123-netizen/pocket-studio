@@ -1,0 +1,9 @@
+Écran 3 (588x1278)
+bouton (étincelles) « Fais-moi un morceau L'appli compose, tu écoutes et tu changes. » [coupé] @ 294,82
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,389
+bouton (casque) « Écouter une démo Un morceau déjà prêt, pour découvrir ce qu'on peut faire. » @ 294,792
+bouton + « Partir de zéro Aucune note : une batterie et un synthé attendent les tiennes. » [coupé] @ 294,1106
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

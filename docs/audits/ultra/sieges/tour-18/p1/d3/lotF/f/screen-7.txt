@@ -1,0 +1,9 @@
+Écran 7 (1200x540)
+texte « Ohne Stil » @ 204,48
+texte « Techno » @ 204,120
+texte « Detroit Techno » @ 204,192
+texte « Acid Techno » @ 204,264
+texte « Hard Techno » @ 204,336
+texte « Industrial Techno » @ 204,408
+texte « Retro-Techno » @ 204,480
+texte « Acidcore » [coupé] @ 204,522

@@ -1,0 +1,49 @@
+Écran 84 (1200x540)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 339,42
+texte « Pro » @ 705,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « dieser Teil » @ 996,42
+bouton ▶ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 1/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 1052,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » @ 60,180
+onglet (touches de piano) « Sounds » @ 60,240
+onglet (curseurs) « Mix » [sélectionné] @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Mehr » ⋮ [coupé] @ 60,396
+image (courbe) @ 0,0
+bouton « ? » @ 301,177
+icône (étincelles) «  Pad-Effekte » @ 543,178
+texte « Lautstärken » @ 218,178
+texte « Drums » @ 204,257
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,340
+bouton (casque) [état « aus »] @ 231,340
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 216,393] @ 204,393
+texte « Acid 303 » @ 324,257
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,340
+bouton (casque) [état « aus »] @ 351,340
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 336,393] @ 324,393
+texte « Synth » @ 444,257
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,340
+bouton (casque) [état « aus »] @ 471,340
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 456,393] @ 444,393
+texte « Bass » [coupé] @ 558,257
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 537,340
+bouton (casque) [coupé, état « aus »] @ 585,340
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 574,393] @ 562,393
+bouton › [coupé] @ 627,391
+titre « KURVEN » @ 823,222
+bouton « ? » @ 846,222
+bouton ● « Aufnehmen » @ 1055,222
+texte « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » @ 925,310
+bouton + «  Eine Einstellung automatisieren » [coupé] @ 912,385
+bouton (boussole) « Guide  · Wofür: Handy, Streaming oder Club? 15 % » ⌃ [état « eingeklappt »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

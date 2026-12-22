@@ -1,0 +1,14 @@
+Écran 94 (1200x540)
+dessin @ 600,53
+texte « Bereit zum Teilen? » @ 258,125
+bouton « ↓ Weiter unten » @ 882,125
+icône ✕ @ 1014,125
+champ « Name » contenu « Mein Song » @ 600,228
+icône ✕ @ 1014,235
+texte « 0:48 » @ 186,315
+texte « 3 Teile » @ 270,320
+texte « Lautstärke: −13,6, wie Streaming-Musik (−14 LUFS, der Pegel von Spotify und YouTube) » @ 498,362
+bouton ■ «  Stoppen » @ 954,364
+texte « Details » @ 760,411
+bouton « ? » @ 825,410
+interrupteur « Der Song behält seinen Namen „Mein Projekt 1“. » [non coché] @ 600,486

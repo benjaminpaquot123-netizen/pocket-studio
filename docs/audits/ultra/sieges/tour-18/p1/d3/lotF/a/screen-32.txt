@@ -1,0 +1,49 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « B » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  BPM » @ 73,114
+icône « Couplet mes. 5/100 » ▾ @ 228,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Voix 1 piste » [sélectionné] @ 214,183
+onglet « Remix Séparer » @ 348,183
+bouton « Basse 808 1 · Sélection Pop » [coupé] @ 495,183
+image → @ 577,184
+onglet « Pistes audio » [sélectionné] @ 98,258
+onglet « Remix » @ 252,258
+onglet « Accordeur » @ 397,258
+onglet « Générer » [coupé] @ 531,258
+image › @ 573,258
+texte « Partie : B · Couplet » @ 116,315
+bouton ● «  Nouvelle prise » [coupé] @ 294,341
+bouton « Fichier son » @ 294,400
+icône (chronomètre) «   Décompte : 1 mesure » @ 185,484
+texte « Effets de cette piste » [coupé] @ 440,484
+texte « Prise 1 · 22,5 s » @ 108,545
+dessin @ 294,763
+curseur [état « 0.0 », à 0 %, poignée @ 45,796] @ 45,763
+curseur [état « 1.0 », à 100 %, poignée @ 543,730] @ 543,763
+bouton « Garder la sélection » [désactivé] @ 175,847
+bouton « Normaliser » @ 410,847
+bouton « Inverser » [coupé] @ 529,847
+bouton (marque-page et +) «  Garder dans ma bibliothèque » [coupé] @ 294,927
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 28 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 116 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

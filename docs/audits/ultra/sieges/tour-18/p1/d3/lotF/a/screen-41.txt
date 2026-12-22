@@ -1,0 +1,53 @@
+Écran 41 (588x1278)
+icône (dossier ouvert) ✓ « Pop Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « E » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 116  BPM » @ 73,114
+icône « Pré-refrain mes. 13/100 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Voix 2 pistes » [sélectionné] @ 221,183
+onglet « Remix Séparer » @ 362,183
+bouton « Basse 808 1 · Sélection Pop » [coupé] @ 502,183
+image → @ 577,184
+onglet « Pistes audio » [sélectionné] @ 98,258
+onglet « Remix » @ 252,258
+onglet « Accordeur » @ 397,258
+onglet « Générer » [coupé] @ 531,258
+image › @ 573,258
+texte « Partie : E · Pré-refrain » @ 132,315
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 294,357
+curseur [état « 0,00 s », à 0 %, poignée @ 48,429] @ 294,429
+texte « Fondu à la fin » @ 261,492
+texte « 0,01 s » @ 513,492
+curseur [état « 0,01 s », à 0 %, poignée @ 50,555] @ 294,555
+texte « Décaler la prise » @ 268,618
+texte « 0 ms » @ 520,618
+bouton « −50 » @ 102,681
+bouton « −5 » @ 230,681
+bouton « +5 » @ 358,681
+bouton « +50 » @ 486,681
+texte « « − » : plus tôt, « + » : plus tard (en millisecondes). » @ 271,742
+icône ⋮ @ 510,855
+texte « Audio 2 » @ 239,855
+bouton « ? » @ 440,855
+bouton ● «  Enregistrer » [coupé] @ 294,931
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 28 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ■ « le morceau » @ 335,1062
+texte « 116 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

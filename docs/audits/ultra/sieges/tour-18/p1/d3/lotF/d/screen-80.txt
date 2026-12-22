@@ -1,0 +1,33 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120 Tempo » @ 83,144
+texte « Refrain mesure 9/20 » @ 296,144
+bouton « ? » @ 543,144
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » [coupé] @ 297,212
+texte « Acid 303 » @ 75,303
+curseur [état « Normal », à 80 %, poignée @ 75,416] @ 75,499
+texte « Normal » @ 75,662
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 58,737
+bouton ▶ @ 109,718
+texte « Sortie » @ 210,303
+curseur [état « −6 », à 60 %, poignée @ 210,471] @ 210,499
+texte « Bien » @ 210,676
+texte « Aucun conseil pour l'instant : règle à l'oreille. » [coupé] @ 294,874
+bouton (boussole) « Guide  · Pose un rythme 14 % » ⌃ [état « replié »] @ 294,959
+icône ■ « le morceau » @ 273,1047
+texte « 120 Tempo » @ 432,1046
+icône ↶ « Annuler » [désactivé] @ 49,1047
+image ↷ @ 135,1035
+icône ⋮ « Plus » @ 539,1046
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

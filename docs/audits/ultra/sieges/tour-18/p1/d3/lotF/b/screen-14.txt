@@ -1,0 +1,32 @@
+Écran 14 (588x1278)
+texte « Efeitos · Pad Live » @ 197,60
+texte « Efeitos no lugar: 0 de 8 » @ 169,123
+texte « Nenhum por enquanto: adicione um efeito ou toque num clima pronto. » @ 294,171
+bouton + «   Adicionar um efeito » @ 294,240
+texte « Climas prontos » @ 129,313
+bouton « ? » @ 229,312
+bouton « Para: Áudio » [sélectionné] @ 135,382
+bouton ★ « Favoritos » @ 313,382
+bouton « Ambiência » [coupé] @ 471,382
+bouton « Acid » @ 163,466
+bouton « Techno » @ 283,466
+bouton « DnB » @ 401,466
+bouton « Dubstep » [coupé] @ 496,466
+texte « Estilo: » @ 78,466
+bouton « Voz de rap » @ 129,550
+bouton « Voz clara » @ 289,550
+bouton « Sala pequena » @ 145,622
+bouton « Dub profundo » @ 343,622
+bouton « Rádio velho » @ 136,694
+bouton « Telefone » @ 299,694
+bouton « Catedral enorme » @ 160,766
+bouton « Sem efeito » [sélectionné] @ 357,766
+texte « O som do jeito que está: sem efeitos, macros em repouso. » @ 294,841
+texte « Segure o dedo num clima para ouvi-lo; solte e seu som volta. » @ 294,907
+bouton « ? » @ 267,967
+texte « Pad XY, cima-baixo: » @ 144,967
+bouton « Espaço » [sélectionné] @ 113,1037
+bouton « Sujeira » @ 245,1037
+bouton « Movimento » @ 397,1037
+texte « ↑ Distante » @ 294,1097
+texte « Fechar » @ 483,1206

@@ -1,0 +1,22 @@
+Écran 83 (616x1371)
+texte « Arrêter » @ 35,13
+texte « Partie modifiée » @ 73,13
+texte « Mes projets » @ 57,13
+texte « Projets, aide » @ 60,13
+texte « Enregistrer » @ 455,99
+texte « Tes pistes » @ 543,243
+texte « Tempo » @ 73,251
+texte « Jouer d'une partie » @ 252,248
+texte « Le Guide : où en est ton morceau » @ 503,950
+bouton « Masquer les étiquettes » @ 183,1061
+bouton « 🐞 Signaler un bug » @ 457,1061
+texte « Jouer en direct » @ 433,1129
+texte « Ordre des parties » @ 95,1169
+texte « Tes pistes » @ 301,1169
+texte « Volumes » @ 420,1169
+texte « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » @ 308,999
+texte « Compris » @ 523,1065
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

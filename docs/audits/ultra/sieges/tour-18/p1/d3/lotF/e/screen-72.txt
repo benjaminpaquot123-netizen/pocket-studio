@@ -1,0 +1,14 @@
+Écran 72 (900x1509)
+texte « Changer le son » @ 124,528
+texte « Fermer » @ 809,541
+texte « le pad live 10 » @ 96,559
+onglet (éclair) « Stabs et hoovers » [sélectionné] @ 157,616
+onglet ◎ « Kicks » @ 351,616
+onglet ○ « Caisses claires » @ 537,616
+onglet (main) « Claps » @ 723,616
+onglet (points en rond) « Charleys fermés » [coupé] @ 830,616
+bouton (horloge et flèche) « Récents 2 sons » › @ 450,698
+bouton (cotillons) « Fête 22 sons » › @ 450,797
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 289,866
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad live 10. » @ 362,905
+bouton « Bibliothèque de sons » @ 450,967

@@ -1,0 +1,8 @@
+Écran 84 (900x1509)
+dessin @ 450,754
+dessin @ 450,1083
+texte « Ta prise : 4 mesures » @ 184,1140
+texte « Où la mettre ? Elle tourne en boucle au tempo du morceau. » @ 314,1194
+bouton « Sur le pad vide B7 » @ 450,1263
+bouton « Dans une brique du Live » @ 450,1353
+texte « Jeter la prise » @ 450,1443

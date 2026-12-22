@@ -1,0 +1,49 @@
+Écran 66 (900x1509)
+bouton (éclair) « Sirène de police » @ 450,196
+icône ▶ @ 611,193
+icône ☆ @ 683,193
+bouton « Poser » @ 785,193
+bouton (éclair) « Laser » @ 450,301
+icône ▶ @ 611,301
+icône ☆ @ 683,301
+bouton « Poser » @ 785,301
+bouton (éclair) « Triple laser » @ 450,409
+icône ▶ @ 611,409
+icône ☆ @ 683,409
+bouton « Poser » @ 785,409
+bouton (éclair) « Zap électrique » @ 450,517
+icône ▶ @ 611,517
+icône ☆ @ 683,517
+bouton « Poser » @ 785,517
+bouton (éclair) « Montée » @ 450,625
+icône ▶ @ 611,625
+icône ☆ @ 683,625
+bouton « Poser » @ 785,625
+bouton (éclair) « Montée courte » @ 450,733
+icône ▶ @ 611,733
+icône ☆ @ 683,733
+bouton « Poser » @ 785,733
+bouton (éclair) « Chute » @ 450,841
+icône ▶ @ 611,841
+icône ☆ @ 683,841
+bouton « Poser » @ 785,841
+bouton (éclair) « Impact » @ 450,949
+icône ▶ @ 611,949
+icône ☆ @ 683,949
+bouton « Poser » @ 785,949
+bouton (éclair) « « Go go go! » » @ 450,1057
+icône ▶ @ 611,1057
+icône ☆ @ 683,1057
+bouton « Poser » @ 785,1057
+bouton (éclair) « « Go! » » @ 450,1165
+icône ▶ @ 611,1165
+icône ☆ @ 683,1165
+bouton « Poser » @ 785,1165
+bouton (éclair) « « Ready » » @ 450,1273
+icône ▶ @ 611,1273
+icône ☆ @ 683,1273
+bouton « Poser » @ 785,1273
+bouton (éclair) « « Level up! » » [coupé] @ 450,1345
+icône ▶ [coupé] @ 611,1354
+icône ☆ [coupé] @ 683,1354
+bouton « Poser » [coupé] @ 785,1354

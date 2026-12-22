@@ -1,0 +1,131 @@
+Écran 21 (900x1509)
+icône ← @ 51,45
+bouton ▶ @ 549,45
+icône − @ 627,45
+texte « 124 Tempo » @ 693,45
+icône + @ 759,45
+texte « REC » @ 840,45
+texte « Pad Live » @ 277,45
+bouton « ? » @ 491,45
+onglet « A » @ 57,135
+onglet « B » [sélectionné] @ 126,135
+onglet « C » @ 195,135
+onglet « D » @ 264,135
+bouton (notes sur une pile) « Pack : House » ▾ @ 452,135
+bouton ★ «  Défi » @ 813,135
+bouton « ? » @ 711,135
+bouton @ 116,273
+dessin « Réglages du pad, pad B1 » @ 40,210
+image (curseurs) @ 40,210
+texte « boucle » @ 164,207
+texte « Batterie » @ 69,337
+bouton @ 322,273
+dessin « Réglages du pad, pad B2 » @ 246,210
+image (curseurs) @ 246,210
+texte « boucle » @ 370,207
+texte « Basse » @ 265,337
+bouton @ 528,273
+dessin « Réglages du pad, pad B3 » @ 452,210
+image (curseurs) @ 452,210
+texte « boucle » @ 576,207
+texte « Stabs » @ 470,337
+bouton @ 734,273
+dessin « Réglages du pad, pad B4 » @ 658,210
+image (curseurs) @ 658,210
+texte « boucle » @ 782,207
+texte « Doublure » @ 693,337
+bouton ▶ @ 862,273
+bouton @ 116,454
+dessin « Réglages du pad, pad B5 » @ 40,391
+image (curseurs) @ 40,391
+texte « coup » @ 173,388
+texte « Impact » @ 63,518
+bouton @ 322,454
+dessin « Réglages du pad, pad B6 » @ 246,391
+image (curseurs) @ 246,391
+texte « boucle » @ 370,388
+texte « Sub drop » @ 280,518
+bouton @ 528,454
+texte « + » @ 528,455
+bouton @ 734,454
+dessin « Réglages du pad, pad B8 » @ 658,391
+image (curseurs) @ 658,391
+texte « coup » @ 791,388
+texte « Sirène de police » @ 729,518
+bouton ▶ @ 862,454
+bouton @ 116,635
+dessin « Réglages du pad, pad B9 » @ 40,572
+image (curseurs) @ 40,572
+texte « coup » @ 173,569
+texte « Sifflet » @ 59,699
+bouton @ 322,635
+dessin « Réglages du pad, pad B10 » @ 246,572
+image (curseurs) @ 246,572
+texte « coup » @ 379,569
+texte « « Ready » » @ 286,699
+bouton @ 528,635
+dessin « Réglages du pad, pad B11 » @ 452,572
+image (curseurs) @ 452,572
+texte « coup » @ 585,569
+texte « Montée » @ 480,699
+bouton @ 734,635
+dessin « Réglages du pad, pad B12 » @ 658,572
+image (curseurs) @ 658,572
+texte « coup » @ 791,569
+texte « Klaxon dancehall » @ 734,699
+bouton ▶ @ 862,635
+bouton @ 116,815
+dessin « Réglages du pad, pad B13 » @ 40,753
+image (curseurs) @ 40,753
+texte « coup » @ 173,750
+texte « Laser » @ 57,878
+bouton @ 322,815
+dessin « Réglages du pad, pad B14 » @ 246,753
+image (curseurs) @ 246,753
+texte « coup » @ 379,750
+texte « Chute » @ 265,878
+bouton @ 528,815
+dessin « Réglages du pad, pad B15 » @ 452,753
+image (curseurs) @ 452,753
+texte « coup » @ 585,750
+texte « « Power up! » » @ 511,878
+bouton @ 734,815
+dessin « Réglages du pad, pad B16 » @ 658,753
+image (curseurs) @ 658,753
+texte « coup » @ 791,750
+texte « Impact » @ 681,878
+bouton ▶ @ 862,815
+bouton « ? » @ 161,935
+texte « EFFETS LIVE » @ 79,935
+texte « Appuie et maintiens » @ 786,935
+bouton @ 158,1014
+texte « Filtre » @ 158,1002
+texte « grave ↔ aigu » @ 158,1029
+bouton @ 450,1014
+texte « Écho » @ 450,1002
+texte « en sortie » @ 450,1029
+bouton @ 742,1014
+texte « Roulement » @ 742,1002
+texte « 1/16 » @ 742,1029
+bouton @ 158,1116
+texte « Montée » @ 158,1104
+texte « 4 mesures » @ 158,1131
+bouton @ 450,1116
+texte « Chute » @ 450,1104
+texte « freinage » @ 450,1131
+bouton @ 742,1116
+texte « Bégaie » @ 742,1104
+texte « 1/16 » @ 742,1131
+bouton ↶ « Annuler » @ 159,1212
+bouton (quatre carrés) « Briques » @ 450,1212
+bouton (curseurs) « Effets » @ 741,1212
+bouton (cotillons) « Gros pads » @ 218,1293
+bouton (trois points reliés) « Partager » @ 629,1293
+bouton « ? » @ 860,1293
+bouton ■ « Tout couper » @ 66,1390
+bouton « Enregistrer ce que je joue » @ 414,1383
+bouton ⌃ « Moins » @ 798,1383
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

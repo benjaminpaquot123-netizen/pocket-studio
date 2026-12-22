@@ -1,0 +1,8 @@
+Écran 51 (1200x540)
+texte « Spur hinzufügen » @ 374,51
+bouton (étincelles) «   Schreib mir eine Melodie » @ 600,126
+texte « Eine Melodie-Spur mit 4 Takten, schon in der Tonart des Songs geschrieben. „Rückgängig“ entfernt sie. » @ 600,207
+bouton (vagues) « Acid 303 Der quietschende Bass des Acid House, Kästchen für Kästchen » @ 600,295
+texte « Oder eine Spur, die du selbst füllst, mit dem passenden Sound: » @ 549,372
+bouton (éclair) « Melodie (Lead) Ein hoher Sound für eine kleine Melodie » @ 600,448
+bouton (nuage) « Akkorde (Pad) Gehaltene Akkorde für die Stimmung » [coupé] @ 600,522

@@ -1,0 +1,53 @@
+Écran 29 (1200x540)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 300,42
+texte « Pro » @ 627,42
+bouton « A » ▾ @ 702,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ▶ « dieser Teil » @ 996,42
+bouton ▶ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » @ 60,182
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,247
+onglet (curseurs) « Mix » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « Mehr » @ 60,442
+onglet « Drums 16 Pads » @ 196,183
+onglet « Vocals Mikrofon » @ 341,183
+onglet « Remix Trennen » @ 488,183
+bouton « Synth » @ 616,183
+bouton « Bass Runder » ⋮ @ 753,183
+icône ♪ « Sound » @ 902,183
+bouton « Effekte » @ 1047,183
+bouton «  Spur » + [coupé] @ 1154,183
+image → @ 1189,184
+bouton ● «  Meine Melodie aufnehmen » [coupé] @ 354,248
+icône (chronomètre) «  1 » [coupé] @ 632,248
+bouton (horloge et flèche) «  Behalten, was ich gerade gespielt habe » [désactivé, coupé] @ 910,248
+bouton « ? » [coupé] @ 1166,238
+texte « − » @ 811,349
+texte « + » @ 898,349
+bouton « ✏ Zeichnen » [sélectionné] @ 242,349
+bouton « ⬚ Auswählen » @ 431,349
+bouton « Alle zeigen » @ 614,349
+texte «   Zoom » @ 736,349
+texte « − » [désactivé] @ 255,430
+texte « + » @ 402,430
+bouton « 1/16 » @ 562,430
+bouton « 1/8 » [sélectionné] @ 656,430
+bouton « 1/4 » @ 745,430
+bouton « 1/2 » @ 835,430
+bouton « 1/8 » @ 1002,430
+bouton « 1/16 » [sélectionné] @ 1095,430
+bouton « 1/16 t » [coupé] @ 1156,430
+texte « Loop » @ 179,430
+texte « 1 Takt » @ 329,430
+texte «   Note » @ 482,430
+texte «   Raster » @ 918,430
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

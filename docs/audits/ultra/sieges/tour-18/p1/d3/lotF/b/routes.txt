@@ -1,0 +1,7 @@
+launch
+padlive
+dialogue:« Tocar os efeitos live »
+dialogue:effects_box_3
+padlive_party
+live_grid/tab_Live
+live_screen/tab_Live

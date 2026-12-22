@@ -1,0 +1,67 @@
+Écran 55 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 2/2 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 37,186
+onglet « Voix Micro » @ 118,186
+onglet « Remix Séparer » @ 248,186
+bouton « Synthé » ⋮ @ 401,186
+icône ♪ « Son » @ 540,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton (feuille et flèche) «   Un fichier MIDI (.mid) » [coupé] @ 308,270
+titre « GAMME ET ACCORDS » @ 196,361
+bouton « ? » @ 329,361
+bouton « Accords du morceau (toutes les parties) » @ 308,431
+bouton « Libre » [sélectionné] @ 218,515
+bouton « Majeure » @ 344,515
+bouton « Mineure » @ 485,515
+bouton « Dorienne » [coupé] @ 567,515
+texte « Gamme » @ 78,515
+bouton « I–V–vi–IV » [sélectionné] @ 275,599
+bouton « vi–IV–I–V » @ 428,599
+bouton « ii–V–I–I » [coupé] @ 541,599
+texte « Progression » @ 96,599
+bouton « ? » @ 172,599
+texte « Accords » @ 229,683
+texte « Ligne de basse » @ 396,683
+texte « Arpège » [coupé] @ 537,683
+texte « Créer » @ 68,683
+texte « Remplace les notes de la piste choisie (Annuler les rend). Une piste par rôle : basse, accords, arpège. » @ 308,758
+texte « Jeu des accords » @ 125,821
+texte « Agit sur les accords (plusieurs notes en même temps). » @ 289,861
+bouton « Non » [sélectionné] @ 214,923
+bouton « ↑ » [désactivé] @ 305,923
+bouton « ↓ » [désactivé] @ 386,923
+bouton « ↑↓ » [désactivé] @ 475,923
+bouton « Hasard » [désactivé, coupé] @ 551,923
+texte « Arpège » @ 76,923
+bouton « ? » @ 132,923
+bouton « Non » [sélectionné] @ 214,1007
+bouton « Léger » [désactivé] @ 322,1007
+bouton « Moyen » [désactivé] @ 444,1007
+bouton « Lent » [désactivé, coupé] @ 543,1007
+texte « Strum » @ 69,1007
+texte « Pas d'accord dans ces notes : rien à changer ici. Le son, lui, est le même pour toute la piste et se règle plus bas. » @ 308,1082
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 134,1155
+icône ↷ « Rétablir » @ 205,1155
+bouton ■ « le morceau » @ 291,1155
+texte « 120 Tempo » @ 389,1155
+icône (trois points reliés) « Partager » @ 472,1155
+icône (boussole) « Guide 23 % » [état « replié »] @ 559,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

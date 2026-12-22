@@ -1,0 +1,69 @@
+Écran 39 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 2/2 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton (vagues) (dents de scie) « Squelchy Scie · piquant » @ 308,308
+bouton (vagues) (créneaux) « Da Funk Carré » @ 308,407
+bouton (dé) « Au hasard » @ 172,499
+bouton ★ « Garder ce son » @ 444,499
+texte « Enregistre tes mouvements de bouton pendant la lecture. » @ 413,583
+bouton ● « Enregistrer » @ 141,583
+curseur [état « 23 », à 22 %, poignée @ 89,664] @ 96,664
+texte « Coupure » @ 95,715
+texte « 23 » @ 96,743
+curseur [état « 74 », à 73 %, poignée @ 208,664] @ 203,664
+texte « Réso. » @ 202,715
+texte « 74 » @ 203,743
+curseur [état « 35 », à 34 %, poignée @ 305,664] @ 309,664
+texte « Env. » @ 309,715
+texte « 35 » @ 309,743
+curseur [état « 59 », à 58 %, poignée @ 417,664] @ 415,664
+texte « Déclin » @ 415,715
+texte « 59 » @ 415,743
+curseur [état « 43 », à 42 %, poignée @ 519,664] @ 521,664
+texte « Accent » @ 521,715
+texte « 43 » @ 521,743
+curseur [état « +0,0 », à 50 %, poignée @ 96,796] @ 96,796
+texte « Accordage » @ 96,847
+texte « +0,0 » @ 96,875
+curseur [état « scie », à 0 %, poignée @ 191,796] @ 203,796
+texte « Onde » @ 202,847
+texte « scie » @ 203,875
+curseur [état « 12 », à 12 %, poignée @ 299,796] @ 309,796
+texte « Satur. » @ 309,847
+texte « 12 » @ 309,875
+curseur [état « 35 », à 35 %, poignée @ 411,796] @ 415,796
+texte « Volume » @ 415,847
+texte « 35 » @ 415,875
+texte « Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage de départ. » @ 308,922
+titre « EFFETS » [coupé] @ 126,1029
+bouton « ? » [coupé] @ 188,1029
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « Son gardé dans tes favoris : « Acide du chef ». » @ 273,942
+texte « Compris » @ 523,993
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

@@ -1,0 +1,10 @@
+Écran 95 (1200x540)
+dessin @ 600,53
+bouton (notes sur une pile) › « Weitere Dateien Spur für Spur, MIDI, FLAC… in Mix » [coupé] @ 578,89
+bouton (boîte, flèche vers le bas) « Song teilen (.zip) Für ein anderes Gerät oder als Sicherungskopie » › @ 578,150
+bouton « ? » @ 1028,150
+bouton « M4A · zum Teilen » [sélectionné] @ 263,300
+bouton « WAV · max. Qualität » @ 514,300
+bouton (trois points reliés) «   Teilen » @ 600,396
+bouton (dossier) « Meine Dateien » › @ 578,498
+bouton « ? » @ 1028,498

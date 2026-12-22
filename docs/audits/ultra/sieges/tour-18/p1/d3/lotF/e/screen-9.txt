@@ -1,0 +1,113 @@
+Écran 9 (900x1509)
+icône ← @ 51,45
+bouton ▶ @ 549,45
+icône − @ 627,45
+texte « 124 Tempo » @ 693,45
+icône + @ 759,45
+texte « REC » @ 840,45
+texte « Pad Live » @ 277,45
+bouton « ? » @ 491,45
+onglet « A » [sélectionné] @ 57,135
+onglet « B » @ 126,135
+onglet « C » @ 195,135
+onglet « D » @ 264,135
+bouton (notes sur une pile) « Pack : Trap » ▾ @ 442,135
+bouton ★ «  Défi » @ 813,135
+bouton « ? » @ 711,135
+bouton @ 116,296
+dessin « Réglages du pad, pad A1 » @ 40,210
+image (curseurs) @ 40,210
+texte « boucle » @ 164,207
+texte « Batterie » @ 69,383
+bouton @ 322,296
+dessin « Réglages du pad, pad A2 » @ 246,210
+image (curseurs) @ 246,210
+texte « boucle » @ 370,207
+texte « Nappe » @ 267,383
+bouton @ 528,296
+dessin « Réglages du pad, pad A3 » @ 452,210
+image (curseurs) @ 452,210
+texte « coup » @ 585,207
+texte « Impact » @ 475,383
+bouton @ 734,296
+dessin « Réglages du pad, pad A4 » @ 658,210
+image (curseurs) @ 658,210
+texte « boucle » @ 782,207
+texte « Voix » @ 669,383
+bouton ▶ @ 862,296
+bouton @ 116,523
+dessin « Réglages du pad, pad A5 » @ 40,437
+image (curseurs) @ 40,437
+texte « boucle » @ 164,434
+texte « Morceau 4 mesures » @ 116,595
+bouton @ 322,523
+texte « + » @ 322,524
+bouton @ 528,523
+texte « + » @ 528,524
+bouton @ 734,523
+texte « + » @ 734,524
+bouton ▶ @ 862,523
+bouton @ 116,750
+dessin « Réglages du pad, pad A9 » @ 40,664
+image (curseurs) @ 40,664
+texte « coup » @ 173,661
+texte « Klaxon » @ 63,837
+bouton @ 322,750
+dessin « Réglages du pad, pad A10 » @ 246,664
+image (curseurs) @ 246,664
+texte « coup » @ 379,661
+texte « « Go! » » @ 271,837
+bouton @ 528,750
+dessin « Réglages du pad, pad A11 » @ 452,664
+image (curseurs) @ 452,664
+texte « coup » @ 585,661
+texte « Chute » @ 471,837
+bouton @ 734,750
+dessin « Réglages du pad, pad A12 » @ 658,664
+image (curseurs) @ 658,664
+texte « coup » @ 791,661
+texte « Klaxon long » @ 706,837
+bouton ▶ @ 862,750
+bouton @ 116,977
+dessin « Réglages du pad, pad A13 » @ 40,891
+image (curseurs) @ 40,891
+texte « coup » @ 173,888
+texte « Impact » @ 63,1064
+bouton @ 322,977
+dessin « Réglages du pad, pad A14 » @ 246,891
+image (curseurs) @ 246,891
+texte « coup » @ 379,888
+texte « Laser » @ 263,1064
+bouton @ 528,977
+dessin « Réglages du pad, pad A15 » @ 452,891
+image (curseurs) @ 452,891
+texte « coup » @ 585,888
+texte « « Go go go! » » @ 508,1064
+bouton @ 734,977
+dessin « Réglages du pad, pad A16 » @ 658,891
+image (curseurs) @ 658,891
+texte « tenir » @ 792,888
+texte « Sirène » @ 680,1064
+bouton ▶ @ 862,977
+icône ↶ «  Annuler » @ 805,1133
+texte « Pads du pack Trap » @ 379,1133
+bouton « ? » @ 161,1205
+texte « EFFETS LIVE » @ 79,1205
+texte « Appuie et maintiens » @ 786,1205
+bouton @ 158,1284
+texte « Filtre » @ 158,1272
+texte « grave ↔ aigu » @ 158,1299
+bouton @ 450,1284
+texte « Écho » @ 450,1272
+texte « en sortie » @ 450,1299
+bouton @ 742,1284
+texte « Roulement » @ 742,1272
+texte « 1/16 » @ 742,1299
+bouton ■ « Tout couper » @ 66,1390
+bouton « Enregistrer ce que je joue » @ 398,1383
+bouton ⋯ « Plus » @ 809,1383
+bouton « ? » @ 703,1390
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

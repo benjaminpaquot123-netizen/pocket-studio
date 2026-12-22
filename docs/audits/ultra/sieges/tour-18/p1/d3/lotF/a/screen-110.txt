@@ -1,0 +1,5 @@
+Écran 110 (588x1278)
+texte « Jeter cette prise ? » @ 248,558
+texte « Elle dure 20 s et ne sera pas gardée. » @ 275,621
+texte « Continuer la prise » @ 203,708
+texte « Jeter la prise » @ 409,708

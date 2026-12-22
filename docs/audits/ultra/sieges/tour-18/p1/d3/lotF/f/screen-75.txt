@@ -1,0 +1,19 @@
+Écran 75 (1200x540)
+texte « Teil B benennen » @ 352,60
+texte « Welcher Moment im Song ist das? » @ 384,123
+bouton « Intro » @ 264,186
+bouton « Strophe » @ 387,186
+bouton « Pre-Chorus » @ 545,186
+bouton « Refrain » @ 699,186
+bouton « Post-Chorus » @ 860,186
+bouton « Bridge » @ 274,258
+bouton « Groove » @ 402,258
+bouton « Build-up » @ 542,258
+bouton « Fake-Drop » @ 699,258
+bouton « Break » @ 840,258
+bouton « Drop » @ 265,330
+bouton « Ende » @ 373,330
+bouton « Fill » @ 473,330
+champ « Oder ein anderer Name 0/20 » contenu «  » @ 600,387
+texte « Abbrechen » @ 810,468
+texte « OK » @ 940,468

@@ -1,0 +1,7 @@
+Écran 43 (900x1509)
+dessin @ 450,754
+dessin @ 450,1227
+texte « Pad 16 : qu'est-ce que tu mets dessus ? » @ 336,1284
+texte « Maintenant : « Go! » » @ 123,1338
+bouton « Arrêter » @ 786,1425
+texte « Enregistrement… 3,1 s » @ 396,1425

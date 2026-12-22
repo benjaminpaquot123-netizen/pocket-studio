@@ -95,6 +95,9 @@ object I18n {
         "rep_planche", "rep_coupe", "rep_mix", "rep_partage", "rep_padlive", "rep_rvm", "rep_guide", "rep_synthe", "rep_morceau",
         "rep_assistant", "rep_aide", "rep_mots", "tuto_rep1", "tuto_rep2", "tuto_rep3", "tuto_rep4", "rep_approot", "rep_barres",
         "rep_accueil", "tuto_rep5",
+        // Repairs of round 17 (REP-T17-TEXTES-0): the same, one file per REP-T17 lot.
+        "rep_t17_prises", "rep_t17_petits", "rep_t17_remix", "rep_t17_live", "rep_t17_padlive", "rep_t17_partage", "rep_t17_sons",
+        "rep_t17_mix", "rep_t17_retour", "rep_t17_mots", "rep_t17_annuler", "rep_t17_feuilles",
         "plurals", "listen", "tuto", "mixsimple", "retours",
         "remixvoix",
         // Lot AIDE-SYNTH-1 (2026-12-11): new help and piano-roll texts.

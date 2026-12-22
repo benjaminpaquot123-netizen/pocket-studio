@@ -1411,7 +1411,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le téléchargement est arrêté et ce qui était reçu est jeté, sans question ni message. La piste porte le nom du piano et joue le synthé de remplacement.
 - Cause : `RealInstruments.kt:104-110` : un toucher sur la tuile en téléchargement appelle `cancel` ; `cancelDownload` et la branche `CancelledException` (SLVM:427) ne disent rien.
 - Acceptation : retoucher un instrument qui se télécharge ne l'annule pas ; pour l'arrêter, il y a un bouton à part ou une question.
-- Test rouge : Cherche18RythmeTelechargeTest#touchingAnInstrumentTwiceDoesNotThrowItsDownloadAway
+- Test rouge : `Cherche18RythmeTelechargeTest#touchingAnInstrumentTwiceDoesNotThrowItsDownloadAway`
 
 ### C18-rythme-181 (gêne) Pendant « Tout compléter », un vrai instrument déjà essayé une fois n'arrive jamais
 - Écran : Changer le son, vrais instruments
@@ -1419,7 +1419,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La piste prend le nom du piano et joue le synthé de remplacement ; rien ne se télécharge, ni tout de suite ni à la fin de la file, et rien n'est dit. Un piano jamais essayé, lui, arrive à son tour, mais sans que rien ne le dise.
 - Cause : `downloadPack` (SLVM) sort sans un mot quand une file tourne : `if (_packs.value.queue != null) return` ; l'appel de `AppRoot.kt:5320-5324` n'en sait rien.
 - Acceptation : l'instrument choisi pendant un gros téléchargement arrive à son tour, ou l'appli dit pourquoi il attend.
-- Test rouge : Cherche18RythmeTelechargeTest#anInstrumentAskedForDuringTheQueueIsNotForgotten
+- Test rouge : `Cherche18RythmeTelechargeTest#anInstrumentAskedForDuringTheQueueIsNotForgotten`
 
 ### C18-rythme-182 (gêne) Liste des sons jamais reçue : les vrais instruments sont dits « Bientôt disponible »
 - Écran : Changer le son, vrais instruments
@@ -1427,7 +1427,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Les pianos, cordes et cuivres pas encore téléchargés affichent « Bientôt disponible » et ne répondent pas au toucher : on croit qu'ils n'existent pas encore. (Une fois la liste reçue, elle est gardée et le défaut ne se voit plus.)
 - Cause : `AppRoot.kt:5312` ne garde que `IndexState.Ready` ; liste en panne ou en chargement = `RealState.Unavailable` (`RealInstruments.kt:41, 98-104`).
 - Acceptation : sans réseau, l'appli dit qu'il faut une connexion pour télécharger les vrais instruments, et propose de réessayer.
-- Test rouge : Cherche18RythmeTelechargeTest#offlineTheRealInstrumentsAreNotSaidToComeSoon
+- Test rouge : `Cherche18RythmeTelechargeTest#offlineTheRealInstrumentsAreNotSaidToComeSoon`
 
 ### C18-rythme-183 (détail) Fiche d'un pad : plusieurs sons cochés « sur le pad » en même temps
 - Écran : Rythme, fiche du pad
@@ -1435,7 +1435,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Deux ou trois tuiles sont allumées, cochées et lues « sur le pad » : impossible de savoir laquelle joue.
 - Cause : `KitAndPadSheets.kt:286` compare le nom sans le pack : `name.substringBefore(" · ") == ui.name`.
 - Acceptation : dans la fiche du pad, une seule tuile est marquée : celle que j'entends.
-- Test rouge : Cherche18RythmeListesTest#oneSoundOnlyIsMarkedOnThePad
+- Test rouge : `Cherche18RythmeListesTest#oneSoundOnlyIsMarkedOnThePad`
 
 ### C18-rythme-184 (détail) Mode simple : un son gardé « Basse FM » s'affiche « Basse »
 - Écran : Changer le son, mes sons
@@ -1443,7 +1443,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le nom donné est changé ; deux sons gardés « Basse » et « Basse FM » deviennent impossibles à distinguer.
 - Cause : `presetOption` (`SoundBrowser.kt:243-248`) passe aussi mes noms par `plainName`, fait pour les sons fournis.
 - Acceptation : un son que j'ai gardé porte partout le nom que je lui ai donné.
-- Test rouge : Cherche18RythmeListesTest#aSoundIKeptHasTheNameIGaveItInSimpleMode
+- Test rouge : `Cherche18RythmeListesTest#aSoundIKeptHasTheNameIGaveItInSimpleMode`
 
 ### C18-rythme-185 (détail) Fiche d'un pad ouverte trop tôt : les sons n'y arrivent jamais
 - Écran : Rythme, fiche du pad (depuis le Guide)
@@ -1451,7 +1451,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La fiche garde sa liste courte, même une fois les packs lus ; il faut la fermer et la rouvrir.
 - Cause : `RhythmScreen.kt:309` : `remember(lane, sample)` ne relit pas `actions.padSounds` quand la liste change.
 - Acceptation : les sons apparaissent dans la fiche ouverte dès qu'ils sont prêts.
-- Test rouge : Cherche18RythmeListesTest#theOpenSheetShowsTheSoundsOnceRead
+- Test rouge : `Cherche18RythmeListesTest#theOpenSheetShowsTheSoundsOnceRead`
 
 ### C18-rythme-186 (gêne) En 3/4, une mesure chantonnée devient une boucle de 4 temps
 - Écran : Clavier, « Importer des notes »
@@ -1459,7 +1459,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le motif obtenu dure 16 pas au lieu de 12 : un temps de silence à chaque tour, et la piste se décale.
 - Cause : `Transcription.toClip` (`Transcription.kt:28`) arrondit à des mesures de 16 pas ; appel en RVM:8209.
 - Acceptation : en 3/4, ce que je chantonne sur une mesure boucle sur 3 temps.
-- Test rouge : Cherche18RythmeModelLongueurTest#aHummedBarOfThreeFourIsOneBar
+- Test rouge : `Cherche18RythmeModelLongueurTest#aHummedBarOfThreeFourIsOneBar`
 
 ### C18-rythme-187 (grave) Dans un morceau fait par l'assistant, « Fondu de sortie », « Fondu d'entrée » et « Ajouter une fin » baissent le son au mauvais endroit
 - Écran : Chanson, fiche d'une partie
@@ -1515,7 +1515,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La chanson se remet à jouer et rien n'est dit. Le haut-parleur de la même partie, lui, dit « La chanson dure … de plus que ta boucle » et offre « Allonger le morceau ».
 - Cause : `RhythmViewModel.kt:6925` `toggleStemSolo` ne passe pas par `sayRemixPastEnd`, contrairement à `toggleStemMute` (`:6895-6900`).
 - Acceptation : Le casque qui fait réentendre une chanson plus longue que la boucle le dit, avec « Allonger le morceau », comme le haut-parleur.
-- Test rouge : Cherche18RythmeEnvoisTest#theHeadphonesOfAPartSayTheSongRunsPastTheLoop
+- Test rouge : `Cherche18RythmeEnvoisTest#theHeadphonesOfAPartSayTheSongRunsPastTheLoop`
 
 ### C18-rythme-194 (grave) « Fondu de sortie » sur une partie d'une mesure éteint tout le morceau avant elle
 - Écran : Structure, fiche d'une partie
@@ -1531,7 +1531,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La première mesure, jouée avant le geste, prend elle aussi le nouveau volume (0,3 au lieu de 0,8) à la réécoute.
 - Cause : `RhythmViewModel.kt:6469-6500` `recordGesture` écrit un seul point ; la courbe tient sa première valeur avant lui. `writeTake` (`Performance.kt:400-432`) pose, lui, le point d'avant. À revoir avec le correctif : `BenchEngineTest#aKnobMovedWhileTheSongPlaysWritesOnTheSongsBar` attend un seul point.
 - Acceptation : Un volume bougé pendant l'enregistrement change la chanson à partir de la mesure du geste (du temps, pour une courbe au temps) ; les mesures d'avant restent comme on les a entendues.
-- Test rouge : Cherche18RythmeGesteTest#theBarBeforeTheGestureKeepsItsVolume
+- Test rouge : `Cherche18RythmeGesteTest#theBarBeforeTheGestureKeepsItsVolume`
 
 ### C18-rythme-196 (gêne) « Variation » et « Break » font taire la voix enregistrée de la partie
 - Écran : Structure, fiche d'une partie
@@ -1547,7 +1547,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Quatre mesures de plus, à plein volume jusqu'au bout, et « Fait : une fin… ».
 - Cause : `PartIntents.kt:375` `withEnding` finit par `fadeOut`, qui rend le morceau tel quel quand il n'y a plus de place pour une courbe (`:327`, `?: this`) ; le projet a changé, donc aucun refus n'est dit. `PartIntent.refusal()` (`PartSheet.kt:165-167`) ne donne la raison « 16 courbes » que pour la montée et les fondus : l'ajouter pour la fin. `DECISIONS.md:428` promet : rien ne bouge s'il n'y a plus de place, et un message le dit.
 - Acceptation : Quand 16 réglages bougent déjà, « Ajouter une fin » ne change rien et dit pourquoi ; sinon la fin s'éteint jusqu'au silence.
-- Test rouge : Cherche18RythmeModelPleinTest#anEndingWithSixteenCurvesFadesOrIsRefused
+- Test rouge : `Cherche18RythmeModelPleinTest#anEndingWithSixteenCurvesFadesOrIsRefused`
 
 ### C18-rythme-198 (gêne) Une version du morceau ramenée fait bouger le nouvel effet avec la courbe de l'ancien
 - Écran : « Versions du morceau »
@@ -1555,7 +1555,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le chorus reste, mais son premier réglage se met à bouger tout seul avec la courbe du filtre disparu.
 - Cause : `SongVersions.kt:126-151` `withSongCurvesOf` regarde seulement si la piste existe, pas quel effet est dans la case ; la version gardée ne retient pas quel effet c'était (`SongVersion`, `:14-24`), il faut donc qu'elle le note (et décider pour les versions déjà gardées).
 - Acceptation : Ramener une version ne fait jamais bouger un effet avec la courbe d'un autre ; la courbe revient si le même effet est toujours là.
-- Test rouge : Cherche18RythmeModelPleinTest#aVersionLeavesTheEffectThatReplacedTheOldOneAlone
+- Test rouge : `Cherche18RythmeModelPleinTest#aVersionLeavesTheEffectThatReplacedTheOldOneAlone`
 
 ### C18-rythme-199 (gêne) « Enregistrer » un réglage de trop ne garde rien et ne dit rien
 - Écran : Courbes
@@ -1563,7 +1563,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le bouton reste où on l'a laissé, pour tout le morceau ; le mouvement n'est pas gardé, et aucun message ; « Automatiser » au doigt long, lui, dit « 16 réglages bougent déjà… ».
 - Cause : `RhythmViewModel.kt:6482` `recordGesture` sort sans rien dire à 16 courbes ; le message existe à `:11771`.
 - Acceptation : Quand il n'y a plus de place pour un réglage de plus, l'enregistrement du geste le dit, avec la même phrase que « Automatiser ».
-- Test rouge : Cherche18RythmePleinTest#aSeventeenthSettingNotRecordedIsSaid
+- Test rouge : `Cherche18RythmePleinTest#aSeventeenthSettingNotRecordedIsSaid`
 
 ### C18-rythme-200 (gêne) « Déplacer ce bout d'une mesure plus tôt » peut le bouger de moins d'une mesure, hors du temps
 - Écran : Ligne du temps, pistes du Remix
@@ -1571,7 +1571,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La seconde fois, le bout glisse d'un tiers de seconde seulement : il joue à côté du rythme, et « plus tard » ne le remet pas en place.
 - Cause : `StemEdits.kt:60` `(c.at + by).coerceAtLeast(0.0)` rogne le déplacement au début du fichier au lieu de le refuser ; le bouton reste actif tant que `at > 0` (`TimelineScreen.kt:1965`).
 - Acceptation : Un bout de piste ne bouge que d'une mesure entière ; quand il n'y a plus une mesure devant lui, le bouton est gris.
-- Test rouge : Cherche18RythmePleinTest#aPieceNeverMovesByAFractionOfABar
+- Test rouge : `Cherche18RythmePleinTest#aPieceNeverMovesByAFractionOfABar`
 
 ### C18-rythme-201 (gêne) « Fill à la fin » fait recommencer le passage de la chanson à sa première mesure
 - Écran : Structure, fiche d'une partie
@@ -1579,7 +1579,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Sous le fill, le passage saute à son début au lieu de jouer sa quatrième mesure ; les instruments, eux, continuent.
 - Cause : `PartIntents.kt:230-233` : la suite (`from`) n'est écrite que pour `partKeys` (`Scenes.kt:481`), qui ne contient pas `SongPart.REMIX`. À regarder avec : `splitSongPart` (`SongTimeline.kt:184`) et `DrumArrangement.kt:149`, même liste.
 - Acceptation : Sous un fill de fin, le passage de la chanson continue où il en était.
-- Test rouge : Cherche18RythmeModelMelangeTest#underAFillThePassageOfTheSongGoesOn
+- Test rouge : `Cherche18RythmeModelMelangeTest#underAFillThePassageOfTheSongGoesOn`
 
 ### C18-rythme-202 (gêne) « Énergie » à 4 puis à 3 perd la batterie choisie pour la partie
 - Écran : Structure, fiche d'une partie
@@ -1587,7 +1587,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La partie joue la batterie de sa propre scène : le choix d'avant est perdu.
 - Cause : `PartIntents.kt:473` écrit la couche d'énergie à la place du choix ; `:475` retire la couche sans remettre ce qu'il y avait.
 - Acceptation : « Énergie » à 4 puis retour à 3 : la partie joue exactement la batterie d'avant.
-- Test rouge : Cherche18RythmeModelMelangeTest#energyFourThenThreeGivesTheChosenDrumsBack
+- Test rouge : `Cherche18RythmeModelMelangeTest#energyFourThenThreeGivesTheChosenDrumsBack`
 
 ### C18-rythme-203 (gêne) « Accords du morceau » oublie les scènes qu'on n'entend que par une prise Live
 - Écran : Accords du morceau
@@ -1595,7 +1595,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Les autres pistes changent d'accords, celle-là garde les anciens : elles jouent faux ensemble.
 - Cause : `ChordTrack.kt:26-27` `songScenes` ne lit que `SongPart.scene`, jamais `SongPart.play` ; `withProgression` et `acidPlays` s'en servent. N'ajouter que les scènes entendues par une piste qui suit les accords (ou la 303) : une scène de fill ou de batterie prendrait une ligne dans la feuille et décalerait la suite.
 - Acceptation : Une suite d'accords choisie pour le morceau s'applique à toute piste qu'on y entend et qui suit les accords.
-- Test rouge : Cherche18RythmeModelMelangeTest#theChordsMoveASceneHeardThroughATake
+- Test rouge : `Cherche18RythmeModelMelangeTest#theChordsMoveASceneHeardThroughATake`
 
 ### C18-rythme-204 (gêne) « Fill à la fin » d'une partie sans batterie : « Fait », la partie est coupée, aucun fill
 - Écran : Structure, fiche d'une partie
@@ -1603,7 +1603,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : « Fait : fill… », la partie est coupée en deux et rien ne s'entend de plus.
 - Cause : `PartIntents.kt:231` garde `muted` avec la batterie sur la mesure du fill ; le bouton n'est gris que si la partie finit déjà par un fill (`PartSheet.kt`, `partChoices`).
 - Acceptation : « Fill à la fin » fait toujours entendre un fill, ou refuse et dit que la batterie de la partie est muette.
-- Test rouge : Cherche18RythmeModelMelangeTest#aFillOnAPartWithoutDrumsIsHeardOrRefused
+- Test rouge : `Cherche18RythmeModelMelangeTest#aFillOnAPartWithoutDrumsIsHeardOrRefused`
 
 ### C18-rythme-205 (gêne) « Break » et « Ajouter une fin » après une partie mélangée jouent autre chose, ou du silence
 - Écran : Structure, fiche d'une partie
@@ -1619,7 +1619,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le Couplet joue encore cette mélodie ; celles des autres pistes sont parties.
 - Cause : `PartIntents.kt:553-557` `withCouplet` vide `trackNotes` et la 303, jamais `synthNotes` (la première piste) ; sa note dit « its drums and its basses only ».
 - Acceptation : Le Couplet ajouté ne garde que la batterie et les basses, quelle que soit la piste de la mélodie ; si la première piste est la basse, elle reste.
-- Test rouge : Cherche18RythmeModelMelangeTest#theCoupletDropsTheFirstTracksMelody
+- Test rouge : `Cherche18RythmeModelMelangeTest#theCoupletDropsTheFirstTracksMelody`
 
 ### C18-rythme-207 (gêne) « Break après » une partie de kick et de basse seuls : des mesures de silence
 - Écran : Structure, fiche d'une partie
@@ -1627,7 +1627,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Quatre (ou huit) mesures muettes au milieu du morceau, annoncées comme un break.
 - Cause : `PartIntents.kt:256-259` `breakAfter` retire le kick et toutes les basses sans regarder s'il reste un son ; `withEnding` (`:355-360`) a ce garde-fou.
 - Acceptation : Le break laisse toujours au moins un son, comme « Ajouter une fin » ; une voix enregistrée ou la chanson du Remix compte comme un son.
-- Test rouge : Cherche18RythmeModelMelangeTest#theBreakAfterKickAndBassAloneIsHeard
+- Test rouge : `Cherche18RythmeModelMelangeTest#theBreakAfterKickAndBassAloneIsHeard`
 
 ### C18-rythme-208 (gêne) « Humaniser » arrête l'arpège (ou le balayage) d'une piste d'accords
 - Écran : Piano roll
@@ -1635,7 +1635,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : L'arpège s'arrête ou perd des notes ; s'il ne reste plus deux notes au même départ, les boutons du jeu des accords passent au gris, comme s'il n'y avait plus d'accord.
 - Cause : `NoteEdits.kt:78-85` `humanize` décale chaque note au hasard, une par une ; or le jeu des accords (`Harmony.kt:226-228`) et `hasChords` (`NoteEdits.kt:166`) demandent des débuts strictement égaux. L'humaniseur de l'assistant (`MelodyBuilder.kt`) fait déjà un seul décalage par position.
 - Acceptation : Après « Humaniser », un accord reste un accord : son arpège ou son balayage continue de jouer.
-- Test rouge : Cherche18RythmeModelBriquesTest#aHumanisedChordStillPlaysItsArpeggio
+- Test rouge : `Cherche18RythmeModelBriquesTest#aHumanisedChordStillPlaysItsArpeggio`
 
 ### C18-rythme-209 (gêne) Une chanson mise en briques dans un projet en 3/4 : la fin manque et les parties tombent à côté
 - Écran : Mettre une chanson dans mon projet (« briques »)
@@ -1659,7 +1659,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Un fichier « effets-live » entièrement silencieux.
 - Cause : `StemExports.kt:122-127` `hasLiveNoises` accepte la valeur de n'importe quelle scène ; la lecture ne prend que celle de la scène jouée (`Automation.kt:221` `valuesFor`).
 - Acceptation : Le fichier « effets-live » n'existe que si la scène ou le morceau exporté fait entendre un de ces effets.
-- Test rouge : Cherche18RythmeFichiersTest#aRiserOfAnotherSceneMakesNoSilentFile
+- Test rouge : `Cherche18RythmeFichiersTest#aRiserOfAnotherSceneMakesNoSilentFile`
 
 ### C18-rythme-212 (gêne) « Rejouer la basse en notes » écrit dans une autre partie si la partie affichée change pendant le calcul
 - Écran : Remix
@@ -1683,7 +1683,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le mot « trop loin » s'affiche, mais la barre de calage reste, même le calcul fini.
 - Cause : `rhythm/RhythmViewModel.kt:6549-6553` (`stretchStems`) sort sans annuler le calcul en cours ni baisser `_remixStretching` ; ce calcul, devenu inutile, sort à son tour en `:6564-6567` sans le baisser.
 - Acceptation : Quand le tempo est trop loin pour caler la chanson, l'appli le dit et la barre de calage disparaît.
-- Test rouge : Cherche18RythmeCalculTest#theFittingEndsWhenTheTempoGoesOutOfReach
+- Test rouge : `Cherche18RythmeCalculTest#theFittingEndsWhenTheTempoGoesOutOfReach`
 
 ### C18-rythme-215 (gêne) Un kit intégré choisi pendant qu'un pack se charge est remplacé par le pack
 - Écran : Rythme, « Kit ▾ »
@@ -1691,7 +1691,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : « Studio » est mis, puis les pads prennent les sons du pack demandé avant. L'appli annonce « Fait : kit (nom du pack) sur les 16 pads », sans dire que « Studio » vient d'être remplacé.
 - Cause : `rhythm/RhythmViewModel.kt:7834-7885` (`chooseKit`) : les kits intégrés ne regardent pas si un kit se charge (un second pack, lui, est refusé par « Patiente un instant… », `:8013-8017`) ; à la fin du chargement `putKit` (défini en `:7892`, appelé en `:8036`) écrit les 16 pads sans vérifier que le kit est toujours voulu. Même trou pour « Trap (808) », « Drill (808) » et « Drum & bass » (`:7859-7887`), et quand c'est un kit General MIDI qui se charge (`loadKit`, lu, pas joué).
 - Acceptation : Le dernier kit choisi est celui qui joue, ou l'appli dit de patienter.
-- Test rouge : Cherche18RythmeCalculTest#theLastKitChosenIsTheOneOnThePads
+- Test rouge : `Cherche18RythmeCalculTest#theLastKitChosenIsTheOneOnThePads`
 
 ### C18-rythme-216 (détail) Un passage refait est perdu si la piste est vidée pendant « Écriture de la prise… »
 - Écran : Pistes audio, « Refaire » puis ⋮ › « Vider la piste »
@@ -1699,7 +1699,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le passage chanté n'est nulle part : ni sur la piste, ni dans les autres prises, ni proposé à la réouverture. Annuler rend l'ancienne prise, pas le passage.
 - Cause : `rhythm/RhythmViewModel.kt:2822` (`placePunch`) abandonne sans rien dire quand la prise a changé pendant le raccord (la vérification de `:2801` a déjà passé), puis `:2829-2831` efface la note de secours.
 - Acceptation : Un passage que l'on vient de chanter est gardé, ou « Vider la piste » et « Supprimer la piste » attendent la fin de l'écriture.
-- Test rouge : Cherche18RythmeCalculTest#aRedoneBarIsNeverLostWhenTheTrackIsEmptied
+- Test rouge : `Cherche18RythmeCalculTest#aRedoneBarIsNeverLostWhenTheTrackIsEmptied`
 
 ### C18-rythme-217 (gêne) « Tous les pads » : la page tourne sous le doigt pendant qu'on pose les coups
 - Écran : Rythme, « Tous les pads »
@@ -1707,7 +1707,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La grille passe à la mesure suivante : le coup posé quitte l'écran et le prochain toucher tombe dans une autre mesure. La grille d'un seul pad, elle, garde exprès la mesure touchée.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:966` (`AllPadsGrid` reçoit la mesure sans moyen de la retenir) et `:1988` (toucher une case ne touche pas à `chosenBar`), alors que `:1005-1009` et `:1108-1111` la retiennent pour un seul pad. Voisins : 68 et 69 (autres gestes).
 - Acceptation : Dans « Tous les pads », musique en marche, je touche une case : la mesure que je remplis reste à l'écran, comme avec un seul pad.
-- Test rouge : Cherche18RythmePageTest#aCellTouchedAmongAllThePadsHoldsItsBar
+- Test rouge : `Cherche18RythmePageTest#aCellTouchedAmongAllThePadsHoldsItsBar`
 
 ### C18-rythme-218 (détail) Instruments : la famille ouverte reste celle de la piste d'avant
 - Écran : Synthé, carte « Instrument », banque d'instruments
@@ -1715,7 +1715,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La liste montre toujours les pianos, aucune tuile n'est marquée ; seul le texte dit « Joue : Violon ».
 - Cause : `app/src/main/java/com/pocketstudio/app/instruments/InstrumentPanel.kt` (`Browser` : `var family by rememberSaveable { … }` sans clé, donc lue une seule fois). `sounds/SoundBrowser.kt:128-129` suit la piste, exprès. Voisin : 54 (autre état).
 - Acceptation : Je passe à une autre piste : la liste s'ouvre sur la famille de son instrument, sa tuile marquée.
-- Test rouge : Cherche18RythmePageTest#theListShowsTheInstrumentOfTheTrackShown
+- Test rouge : `Cherche18RythmePageTest#theListShowsTheInstrumentOfTheTrackShown`
 
 ### C18-rythme-219 (gêne) « Refaire » un passage, appli fermée : la voix n'est plus que le passage refait
 - Écran : Pistes audio, « Refaire »
@@ -1731,7 +1731,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le fichier de la voix est livré sans aucun son ; l'export dit que tout s'est bien passé.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12508` (`describe` va rechercher les sons en mémoire à chaque fichier, avec le projet du départ) et `:2202` (`chooseTake` appelle `padSamples.prune`, qui retire de la mémoire la prise du départ) ; `pushAudio` (`:2024`) installe alors « aucun son » sans rien dire. Les autres `prune` (`:2248`, `:2790`, `:2833`, `:3066`, `:5942`) ont le même effet. Même famille que 94, autre victime : un fichier livré.
 - Acceptation : Je change de prise pendant que mes fichiers se font : le fichier de la voix a bien la voix du moment où j'ai lancé l'export.
-- Test rouge : Cherche18RythmePistesSepareesTest#theVoicesFileHasItsSoundWhenAnotherTakeIsChosenMeanwhile
+- Test rouge : `Cherche18RythmePistesSepareesTest#theVoicesFileHasItsSoundWhenAnotherTakeIsChosenMeanwhile`
 
 ### C18-rythme-221 (gêne) « Piste par piste » annulé : des fichiers restent dans Musique
 - Écran : Mixeur, export « Piste par piste »
@@ -1739,7 +1739,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : L'appli ne montre aucun résultat, mais des pistes sont dans Musique › BenStudio et dans « Mes fichiers ». Recommencer en ajoute un second jeu.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12697-12703` (copie fichier par fichier) et `:12722-12725` (l'annulation n'efface que les fichiers du cache) ; `copyToMusic` (`app/src/main/java/com/pocketstudio/app/export/WavExporter.kt:67-103`) ne rend pas l'adresse de la copie. Noté sans preuve ni lot dans `docs/REVIEW.md:886` (« Mineurs restants ») ; ici il est joué.
 - Acceptation : J'annule l'export : rien n'en reste dans « Mes fichiers ».
-- Test rouge : Cherche18RythmePistesSepareesTest#aCancelledExportLeavesNothingInMyFiles
+- Test rouge : `Cherche18RythmePistesSepareesTest#aCancelledExportLeavesNothingInMyFiles`
 
 ### C18-rythme-222 (détail) « Piste par piste » : le nom d'une piste en hindi est abîmé dans le nom du fichier
 - Écran : Mixeur, export « Piste par piste »
@@ -1747,7 +1747,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le fichier dit « ह-द » : les signes voyelles deviennent un tiret. Le nom du projet, dans le même nom de fichier, est juste.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt:71` (`[^\p{L}\p{N}]+` oublie `\p{M}`, que `WavExporter.fileName` garde exprès).
 - Acceptation : Une piste nommée « हिंदी » donne un fichier qui porte ce nom, entier.
-- Test rouge : Cherche18RythmePistesSepareesTest#theFileSaysTheTracksNameInHindi
+- Test rouge : `Cherche18RythmePistesSepareesTest#theFileSaysTheTracksNameInHindi`
 
 ### C18-rythme-223 (détail) Téléphone plein pendant une prise : la prise annulée revient à la réouverture
 - Écran : Pistes audio
@@ -1755,7 +1755,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La prise annulée est de retour sur sa piste, avec « Ta dernière prise a été gardée ».
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2780-2786` : la note d'attente ne part que si cette sauvegarde-là réussit ; aucune sauvegarde suivante ne l'enlève.
 - Acceptation : J'annule une prise : elle ne revient pas toute seule, même si le téléphone était plein quand je l'ai faite.
-- Test rouge : Cherche18RythmeFermeTest#aTakeUndoneStaysUndoneAfterAFullPhone
+- Test rouge : `Cherche18RythmeFermeTest#aTakeUndoneStaysUndoneAfterAFullPhone`
 
 ### C18-rythme-224 (grave) Accords seulement essayés : ils s'enregistrent dans le morceau dès que la musique passe à la partie suivante
 - Écran : « Accords du morceau » (Session)
@@ -1763,7 +1763,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Les accords essayés sont dans le morceau, sans « Appliquer » ; aucun ↶ ne rend les notes d'avant.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11561` : la session n'écrit le morceau d'avant que si le projet est exactement l'essai (`p === chordCandidate`) ; suivre la partie jouée change ce projet (`:4505`, aussi `:4295` et `:11314`). G2 (`docs/REVIEW.md:860`, qui a remplacé l'accord donné en DECISIONS:483) revient donc dès qu'il y a deux parties. À couvrir aussi, lu sans être joué : « ⟳ Partie » qui s'allume (227) change le projet de la même façon.
 - Acceptation : J'essaie des accords pendant que tout le morceau joue et je quitte sans « Appliquer » : je retrouve mes accords d'avant.
-- Test rouge : Cherche18RythmeAccordsEssayesTest#chordsOnlyTriedAreNotSavedWhenTheSongMovesOn
+- Test rouge : `Cherche18RythmeAccordsEssayesTest#chordsOnlyTriedAreNotSavedWhenTheSongMovesOn`
 
 ### C18-rythme-225 (gêne) Un son qui arrive sur un pad pendant un essai d'accords est effacé par « Annuler », et ↶ ramène les accords refusés
 - Écran : « Accords du morceau » (Session), Pads
@@ -1779,7 +1779,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le son atterrit sur la piste neuve, que personne n'a visée.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2133` : la piste est retrouvée par son numéro seul, et une piste neuve reprend le premier numéro libre (`AudioTracks.kt:253`).
 - Acceptation : Je supprime la piste qui attendait un son : ma piste neuve reste vide.
-- Test rouge : Cherche18RythmeAccordsEssayesTest#aSoundWhoseTrackIsGoneIsNotPlacedOnAnotherTrack
+- Test rouge : `Cherche18RythmeAccordsEssayesTest#aSoundWhoseTrackIsGoneIsNotPlacedOnAnotherTrack`
 
 ### C18-rythme-227 (gêne) Accords essayés pendant que le morceau joue : il se met à tourner en boucle sur la partie entendue
 - Écran : « Accords du morceau » (Session)
@@ -1795,7 +1795,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : « Sans fichier : Basse (vide) » : la piste n'est pas vide, son son est dans le fichier de sa piste gelée.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt:55-59` compte une piste gelée comme sans son, et `stemSkips` (`:94-112`) n'a que deux mots : « (coupée) » ou « (vide) ».
 - Acceptation : J'exporte piste par piste avec une piste gelée : on ne me dit jamais qu'elle est vide.
-- Test rouge : Cherche18RythmeGeleeTest#aFrozenTrackFullOfNotesIsNotSaidEmpty
+- Test rouge : `Cherche18RythmeGeleeTest#aFrozenTrackFullOfNotesIsNotSaidEmpty`
 
 ### C18-rythme-229 (détail) « Glisse (808) » éteinte puis rallumée : le temps de glisse réglé est perdu
 - Écran : Instruments, « Ton sample »
@@ -1803,7 +1803,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Le temps est revenu à 0,08 s, sans un mot.
 - Cause : `app/src/main/java/com/pocketstudio/app/instruments/SampledPanel.kt:80` : éteindre écrit 0 à la place du temps réglé, rallumer met la valeur d'usine.
 - Acceptation : J'éteins la glisse puis je la rallume : mon temps de glisse est toujours là.
-- Test rouge : Cherche18RythmeGlisse808Test#theGlideTimeComesBackWithTheGlide
+- Test rouge : `Cherche18RythmeGlisse808Test#theGlideTimeComesBackWithTheGlide`
 
 ### C18-rythme-230 (gêne) « Découper en tranches » pendant une prise au micro : « Arrêter » disparaît, le micro continue
 - Écran : Rythme, carte du pad (Mode pro)
@@ -1811,7 +1811,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : « Enregistrement… » et « Arrêter » ont disparu : rien ne dit que le micro tourne encore (jusqu'à 30 s), et la prise remplace le son qu'on découpe.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:1588-1592` : la découpe remplace toute la fin de la carte, dont la prise en cours (`:1621`) ; « Découper en tranches » (`:1616`) reste permis alors que « Changer le son » s'éteint.
 - Acceptation : Tant que le micro enregistre, je vois « Arrêter » sur la carte du pad, quoi que j'ouvre.
-- Test rouge : Cherche18RythmeCarteDuPadTest#aTakeCanBeStoppedWhateverIsOpened
+- Test rouge : `Cherche18RythmeCarteDuPadTest#aTakeCanBeStoppedWhateverIsOpened`
 
 ### C18-rythme-231 (détail) L'erreur d'un pad s'affiche aussi sur les autres
 - Écran : Rythme, carte du pad (Mode pro)
@@ -1819,7 +1819,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La carte du pad 2 dit en rouge « Ce fichier n'a pas pu être lu », alors que rien n'y a été essayé.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10914` (`hitPad`) et `:10963` (`selectPad`) : changer de pad ferme la découpe mais garde l'erreur, qui ne dit pas son pad.
 - Acceptation : Une erreur ne se lit que sur le pad où j'ai essayé.
-- Test rouge : Cherche18RythmeCarteDuPadTest#anErrorOfOnePadIsNotShownOnAnother
+- Test rouge : `Cherche18RythmeCarteDuPadTest#anErrorOfOnePadIsNotShownOnAnother`
 
 ### C18-rythme-232 (gêne) Après une fermeture par Android, la feuille du pad 6 revient mais change le son du pad 1
 - Écran : Rythme, « Réglages du pad »
@@ -1827,7 +1827,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La feuille dit « Pad 6 », et c'est le pad 1 qui change de son.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:273` : la feuille est retenue, pas le pad choisi (`RhythmViewModel.kt:524` repart au premier), et le son choisi va sur le pad choisi, pas sur celui de la feuille (`:2322` ; `AppRoot.kt:3510-3514` reçoit le pad de la feuille et ne le transmet pas).
 - Acceptation : Un son choisi dans la feuille du pad 6 va sur le pad 6, même après un long détour par une autre appli.
-- Test rouge : Cherche18RythmeCarteDuPadTest#aSheetBroughtBackStillChangesItsPad
+- Test rouge : `Cherche18RythmeCarteDuPadTest#aSheetBroughtBackStillChangesItsPad`
 
 ### C18-rythme-233 (gêne) « Refaire » laisse une note de l'ancienne prise si je l'ai retouchée
 - Écran : Clavier, carte de la prise finie
@@ -1835,15 +1835,15 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : La note retouchée reste, et la nouvelle prise s'enregistre par-dessus. Lu, non joué : la note que la prise avait remplacée revient en plus.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10014` : les notes de la prise sont cherchées à l'identique dans `takeNotes`, que `changeNote` (`:8271`) ne met pas à jour.
 - Acceptation : quand je touche « Refaire », il ne reste rien de l'ancienne prise, même d'une note que j'ai retouchée ; ou la carte se ferme quand je retouche.
-- Test rouge : Cherche18RythmeCarteDePriseTest#redoTakesTheWholeTakeAwayEvenTouchedUp
+- Test rouge : `Cherche18RythmeCarteDePriseTest#redoTakesTheWholeTakeAwayEvenTouchedUp`
 
 ### C18-rythme-234 (gêne) « Refaire » après une version remise efface un coup de la version
-- Écran : Rythme, carte de la prise finie ; « Versions du morceau »
-- Gestes : Enregistrer un coup de pad. Remettre une ancienne version du morceau. Revenir aux pads et toucher « Refaire ».
+- Écran : Structure, carte de la prise finie ; « Versions du morceau »
+- Gestes : Avec une version gardée par une prise du Live : enregistrer un coup de pad, remettre la version dans Structure, puis toucher « Refaire » sur la carte, toujours là.
 - Vu : Le coup que la version remise avait au même pas du même pad disparaît, sans un mot.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6291` (`restoreSongVersion`) ferme la carte de la prise du Live, pas celle des notes ; `removeTake` (`:10002`) enlève ensuite par numéro de partie et de pas. Annuler et Rétablir, eux, ferment la carte.
 - Acceptation : une version remise garde tous ses coups ; la carte d'une prise d'avant n'est plus proposée.
-- Test rouge : Cherche18RythmeCarteDePriseTest#redoLeavesTheVersionPutBackAlone
+- Test rouge : `Cherche18RythmeCarteDePriseTest#redoLeavesTheVersionPutBackAlone`
 
 ### C18-rythme-235 (détail) « Refaire » écrit les notes d'une piste supprimée dans une piste neuve
 - Écran : Clavier, carte de la prise finie ; « Mes pistes »
@@ -1851,15 +1851,55 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Vu : Les anciennes notes de la piste supprimée apparaissent dans la piste neuve, qui était vide.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1264` (`removeTrack`) laisse la carte et ses notes remplacées ; la piste neuve reprend le même numéro et `removeTake` (`:10002`) ne regarde que ce numéro.
 - Acceptation : une piste neuve reste vide tant que je n'y joue rien.
-- Test rouge : Cherche18RythmeCarteDePriseTest#redoWritesNothingInANewTrack
+- Test rouge : `Cherche18RythmeCarteDePriseTest#redoWritesNothingInANewTrack`
 
 ### C18-rythme-236 (gêne) Une ambiance tenue pendant le chargement de la chanson se trompe de lecture
-- Écran : Remix, effets d'une piste
-- Gestes : Pendant « Chargement des pistes… », tenir une ambiance puis la lâcher. Ou : toucher ▶ pendant le chargement, puis tenir et lâcher une ambiance.
+- Écran : Remix, bouton « Effets » de la chanson ou d'une piste
+- Gestes : Pendant « Chargement des pistes… », tenir une ambiance puis la lâcher. Ou : toucher ▶ pendant le chargement, ouvrir « Effets », tenir et lâcher une ambiance.
 - Vu : Dans le premier cas, la chanson part toute seule à la fin du chargement, le doigt levé depuis longtemps. Dans le second, le ▶ demandé est oublié et rien ne part.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9308` : `auditionFx` appelle `togglePlay()`, qui pendant le chargement arme ou annule l'attente (`:10470-10481`) ; au lâcher, `playing` est faux et rien n'est défait (`:9315`).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9312` : `auditionFx` appelle `togglePlay()`, qui pendant le chargement arme ou annule l'attente (`:10470-10478`) ; au lâcher, `playing` est faux et rien n'est défait (`:9315-9317`).
 - Acceptation : tenir puis lâcher une ambiance ne lance jamais la chanson plus tard, et n'annule pas un ▶ qui attend.
 - Tests rouges : `Cherche18RythmeAmbianceChargeTest#anAmbienceLetGoDoesNotStartTheSongLater` ; `Cherche18RythmeAmbianceChargeTest#anAmbienceHeldDoesNotCallOffAWaitingPlay`
+
+### C18-rythme-237 (gêne) Ligne du temps : la partie en boucle est retirée, « Boucle » reste allumé et ▶ ne fait plus rien
+- Écran : Structure › ligne du temps, « Boucle », ▶
+- Gestes : À l'arrêt, mettre la dernière partie en boucle, puis la retirer (ou annuler l'ajout de cette partie) et toucher ▶.
+- Vu : « Boucle » reste allumé, ▶ ne répond plus : ni son ni message, jusqu'à ce qu'on éteigne « Boucle ».
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:4089` : `removeSongPart` (comme ↶ et le retour d'une version) ne touche pas `_songLoop`, écrit seulement par `setSongLoop` (`:4170-4176`) ; `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:5189-5190` appelle `playSongPart(l.first)`, qui sort sans un mot (`:4264`).
+- Acceptation : Je retire la partie en boucle : « Boucle » s'éteint (ou se réduit à ce qui reste) et ▶ joue le morceau.
+- Tests rouges : `Cherche18RythmeResteTest#playStartsTheSongOnceTheLoopedPartIsGone`, `#theLoopGoesWithThePartItCovered`, `#theLoopGoesWhenUndoTakesItsPartAway`
+
+### C18-rythme-238 (gêne) Un fichier MIDI trop long ou à trop de canaux est coupé sans un mot
+- Écran : Clavier › « Importer des notes » › « Un fichier MIDI (.mid) »
+- Gestes : Importer un morceau entier : plus de 16 mesures, ou plus de 8 canaux de notes (l'appli elle-même en écrit 9 avec 8 pistes et la 303).
+- Vu : Seules les 16 premières mesures arrivent, le 9e canal manque ; aucun message, l'import a l'air complet.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt:329-335` : ce qui dépasse 16 mesures est filtré et `addTrack(…) ?: return@forEachIndexed` saute le canal en trop ; `importMidi` (app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12801-12828`) ne le dit pas.
+- Acceptation : J'importe un fichier trop grand : l'appli me dit ce qu'elle a laissé de côté.
+- Tests rouges : `Cherche18RythmeLimitesTest#aMidiFileTooLongSaysWhatWasLeftOut`, `#aMidiFileWithTooManyChannelsSaysOneWasLeftOut`
+
+### C18-rythme-239 (gêne) « Rejouer la basse en notes » (et la voix, et la 303) ne répond pas sur une partie placée après la fin de la chanson
+- Écran : Remix
+- Gestes : Séparer une chanson plus courte que le morceau, montrer une partie placée après sa fin (un final ajouté), toucher « Rejouer la basse en notes », « … sur l'Acid 303 » ou « Rejouer la voix en notes ».
+- Vu : Rien : ni calcul, ni message, ni notes. Les boutons voisins disent « Ce passage est après la fin du morceau. »
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:7213-7226` : `stemToNotes` sort sans un mot quand la partie commence après la fin (`partStart >= source.frames`) ; les voisins parlent (`:7056`, `:7087`, `:7347`).
+- Acceptation : Je touche un de ces boutons : j'ai des notes, ou une phrase qui dit pourquoi non.
+- Test rouge : `Cherche18RythmeLimitesTest#replayingAStemAfterTheEndOfTheSongAnswers`
+
+### C18-rythme-240 (gêne) Acid 303 : la carte du pas règle un pas qui n'est pas sur la grille
+- Écran : Sons › Acid 303, carte sous la grille
+- Gestes : Ligne de 2 mesures, toucher le pas 21, puis passer à une partie dont la ligne fait 1 mesure (ou ↶ jusqu'à 1 mesure) et changer la note ou « Accent ».
+- Vu : 16 pas à l'écran, aucun choisi, mais la carte dit « Pas 21 » : les réglages ne changent ni la grille ni le son, et chacun ajoute un ↶.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10367` : `_selectedAcidStep` n'est ramené dans la ligne que par `setAcidBars` (`:10378`), pas par `selectScene` (`:3691`) ni par ↶/↷ ; `editAcidStep` (`:10394-10397`) écrit sans vérifier.
+- Acceptation : Le pas réglé sous la grille est toujours un pas de la ligne à l'écran.
+- Tests rouges : `Cherche18RythmeResteTest#the303StepIsOnTheLineShownAfterAnotherPart`, `#the303StepIsOnTheLineShownAfterUndo`
+
+### C18-rythme-241 (détail) 24 parties prises : « vide-en une pour recommencer », je le fais, et l'appli refuse encore
+- Écran : Menu « Partie à modifier » › « Nouvelle partie vide »
+- Gestes : Avec 24 parties remplies, toucher « Nouvelle partie vide », vider la partie montrée comme demandé, toucher de nouveau « Nouvelle partie vide ».
+- Vu : Le même refus, alors qu'une partie vient d'être vidée ; il faut d'abord en montrer une autre.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:433` : `firstEmptyScene` écarte la partie montrée (`it != scene`), la seule que « Vider » sait vider ; message : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3810-3815`.
+- Acceptation : Je vide une partie comme l'appli le demande : elle ne me refuse plus la nouvelle partie.
+- Test rouge : `Cherche18RythmeLimitesTest#emptyingAPartAsToldMakesRoomForANewOne`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -1903,4 +1943,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 17 graves, 146 gênes, 70 détails, 17 soupçons
+Total : 17 graves, 150 gênes, 71 détails, 17 soupçons

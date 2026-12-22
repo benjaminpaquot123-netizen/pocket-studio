@@ -16,6 +16,8 @@ object NoteNames {
         // Tour 7, lot 6 D3 (seat 2b): Portuguese writes Dó, Fá and Lá with the accent (« Lá menor »).
         com.pocketstudio.model.i18n.Lang.PT_BR -> names.map { n -> PORTUGUESE.entries.firstOrNull { n.startsWith(it.key) }?.let { it.value + n.drop(2) } ?: n }
         com.pocketstudio.model.i18n.Lang.AR -> names.map { n -> ARABIC.entries.fold(n) { acc, (fr, ar) -> acc.replace(fr, ar) } }
+        // LP-74: Korean writes them 도 레 미 (« La 단조 » for « 라 단조 »).
+        com.pocketstudio.model.i18n.Lang.KO -> names.map { n -> KOREAN.entries.fold(n) { acc, (fr, ko) -> acc.replace(fr, ko) } }
         else -> names
     }
 
@@ -29,6 +31,8 @@ object NoteNames {
     private val GERMAN = mapOf("B" to "H", "B♭" to "B", "B♯" to "H♯")
 
     private val ARABIC = linkedMapOf("Sol" to "صول", "Do" to "دو", "Ré" to "ري", "Mi" to "مي", "Fa" to "فا", "La" to "لا", "Si" to "سي")
+
+    private val KOREAN = linkedMapOf("Sol" to "솔", "Do" to "도", "Ré" to "레", "Mi" to "미", "Fa" to "파", "La" to "라", "Si" to "시")
 
     private val PORTUGUESE = mapOf("Do" to "Dó", "Fa" to "Fá", "La" to "Lá")
 

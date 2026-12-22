@@ -326,6 +326,20 @@
           "why": "Sans pause, le Drop suivant ne ferait plus d'effet."
         },
         {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
+        },
+        {
           "id": "map_phrases",
           "text": "Regarde la carte : chaque case est une partie avec sa durée en mesures. L'Intro (16 mesures) et la Montée (8 mesures) font 24 mesures ; le Break (16 mesures) et la Montée qui le suit (8 mesures) aussi.",
           "check": "manual",

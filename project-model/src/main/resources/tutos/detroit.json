@@ -282,6 +282,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_intro2",
+          "text": "Écoute l'Intro 2 : la caisse claire et la basse arrivent.",
+          "why": "Une brique de plus toutes les 8 ou 16 mesures : l'énergie monte sans qu'on s'en rende compte.",
+          "check": "listen",
+          "listen": "parts:kick,snare,hat,open_hat,perc,bass,pad"
+        },
+        {
           "id": "map_drop",
           "text": "Écoute le Drop : la basse, la cloche et la ride, tout joue.",
           "why": "Le cœur du morceau, 32 mesures.",
@@ -294,6 +301,20 @@
           "why": "À Detroit, on change le motif plutôt que de faire un grand roulement : le Break respire.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : la batterie et les accords, sans la basse.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:kick,snare,hat,open_hat,perc,ride,pad"
         },
         {
           "id": "map_phrases",

@@ -789,8 +789,11 @@ def main(argv):
         out.update({"mission": name, "resultat": result, "pourquoi": why})
     else:
         out.update({"mission": None, "resultat": "non", "pourquoi": "pas de mission (mission= dans start.txt)"})
-    with open(os.path.join(seat, "mesures.json"), "w", encoding="utf-8") as f:
+    # T12-88: written when the seat ends and again at the lot's end; a reader never sees half a file.
+    tmp = os.path.join(seat, f"mesures.json.{os.getpid()}")
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, os.path.join(seat, "mesures.json"))
     print(json.dumps(out, ensure_ascii=False, indent=2))
     print(f"mission={out['resultat']}")
     return 0

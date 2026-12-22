@@ -1545,7 +1545,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Structure
 - Gestes : Un morceau où 16 réglages ont leur courbe (aucune sur le volume général) → « Ajouter une fin ».
 - Vu : Quatre mesures de plus, à plein volume jusqu'au bout, et « Fait : une fin… ».
-- Cause : `PartIntents.kt:379` `withEnding` finit par `fadeOut`, qui rend le morceau tel quel quand il n'y a plus de place pour une courbe (`:327`, `?: this`) ; le projet a changé, donc aucun refus n'est dit. `DECISIONS.md:428` promet : rien ne bouge s'il n'y a plus de place, et un message le dit.
+- Cause : `PartIntents.kt:375` `withEnding` finit par `fadeOut`, qui rend le morceau tel quel quand il n'y a plus de place pour une courbe (`:327`, `?: this`) ; le projet a changé, donc aucun refus n'est dit. `PartIntent.refusal()` (`PartSheet.kt:165-167`) ne donne la raison « 16 courbes » que pour la montée et les fondus : l'ajouter pour la fin. `DECISIONS.md:428` promet : rien ne bouge s'il n'y a plus de place, et un message le dit.
 - Acceptation : Quand 16 réglages bougent déjà, « Ajouter une fin » ne change rien et dit pourquoi ; sinon la fin s'éteint jusqu'au silence.
 - Test rouge : Cherche18RythmeModelPleinTest#anEndingWithSixteenCurvesFadesOrIsRefused
 
@@ -1553,14 +1553,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : « Versions du morceau »
 - Gestes : Un filtre sur une piste, avec sa courbe dans le morceau → une version est gardée → remplacer le filtre par un chorus → « Versions du morceau » → « Ramener ».
 - Vu : Le chorus reste, mais son premier réglage se met à bouger tout seul avec la courbe du filtre disparu.
-- Cause : `SongVersions.kt:127-131` `withSongCurvesOf` regarde seulement si la piste existe, pas quel effet est dans la case ; `withoutStaleInsertLanes` (`Automation.kt:337-348`) existe pour ça et n'est pas appelé.
+- Cause : `SongVersions.kt:126-151` `withSongCurvesOf` regarde seulement si la piste existe, pas quel effet est dans la case ; la version gardée ne retient pas quel effet c'était (`SongVersion`, `:14-24`), il faut donc qu'elle le note (et décider pour les versions déjà gardées).
 - Acceptation : Ramener une version ne fait jamais bouger un effet avec la courbe d'un autre ; la courbe revient si le même effet est toujours là.
 - Test rouge : Cherche18RythmeModelPleinTest#aVersionLeavesTheEffectThatReplacedTheOldOneAlone
 
 ### C18-rythme-199 (gêne) « Enregistrer » un réglage de trop ne garde rien et ne dit rien
 - Écran : Courbes
 - Gestes : 16 réglages bougent déjà → « Enregistrer » les gestes → tourner un 17e bouton pendant la lecture.
-- Vu : Le bouton revient, rien n'est gardé, aucun message ; « Automatiser » au doigt long, lui, dit « 16 réglages bougent déjà… ».
+- Vu : Le bouton reste où on l'a laissé, pour tout le morceau ; le mouvement n'est pas gardé, et aucun message ; « Automatiser » au doigt long, lui, dit « 16 réglages bougent déjà… ».
 - Cause : `RhythmViewModel.kt:6482` `recordGesture` sort sans rien dire à 16 courbes ; le message existe à `:11771`.
 - Acceptation : Quand il n'y a plus de place pour un réglage de plus, l'enregistrement du geste le dit, avec la même phrase que « Automatiser ».
 - Test rouge : Cherche18RythmePleinTest#aSeventeenthSettingNotRecordedIsSaid
@@ -1583,7 +1583,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-202 (gêne) « Énergie » à 4 puis à 3 perd la batterie choisie pour la partie
 - Écran : Structure, fiche d'une partie
-- Gestes : Une partie dont la batterie joue celle d'une autre scène (ligne du temps, ou prise Live) → « Énergie » 4 → « Énergie » 3.
+- Gestes : Une partie seule de sa section, dont la batterie joue celle d'une autre scène (ligne du temps, doigt long sur la batterie, « Changer de partie… », ou prise Live) → « Énergie » 4 → « Énergie » 3 (ou 2, ou 1).
 - Vu : La partie joue la batterie de sa propre scène : le choix d'avant est perdu.
 - Cause : `PartIntents.kt:473` écrit la couche d'énergie à la place du choix ; `:475` retire la couche sans remettre ce qu'il y avait.
 - Acceptation : « Énergie » à 4 puis retour à 3 : la partie joue exactement la batterie d'avant.
@@ -1591,9 +1591,9 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-203 (gêne) « Accords du morceau » oublie les scènes qu'on n'entend que par une prise Live
 - Écran : Accords du morceau
-- Gestes : Garder une prise Live où une piste joue une autre scène que la partie → choisir une suite d'accords.
+- Gestes : Garder une prise Live où une piste joue une autre scène que la partie (ou « Changer de partie… » sur cette piste, dans la ligne du temps) → choisir une suite d'accords → « Appliquer ».
 - Vu : Les autres pistes changent d'accords, celle-là garde les anciens : elles jouent faux ensemble.
-- Cause : `ChordTrack.kt:26-27` `songScenes` ne lit que `SongPart.scene`, jamais `SongPart.play` ; `withProgression` et `acidPlays` s'en servent.
+- Cause : `ChordTrack.kt:26-27` `songScenes` ne lit que `SongPart.scene`, jamais `SongPart.play` ; `withProgression` et `acidPlays` s'en servent. N'ajouter que les scènes entendues par une piste qui suit les accords (ou la 303) : une scène de fill ou de batterie prendrait une ligne dans la feuille et décalerait la suite.
 - Acceptation : Une suite d'accords choisie pour le morceau s'applique à toute piste qu'on y entend et qui suit les accords.
 - Test rouge : Cherche18RythmeModelMelangeTest#theChordsMoveASceneHeardThroughATake
 
@@ -1607,26 +1607,26 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-205 (gêne) « Break » et « Ajouter une fin » après une partie mélangée jouent autre chose, ou du silence
 - Écran : Structure, fiche d'une partie
-- Gestes : Garder une prise Live où les pistes jouent d'autres scènes que la partie → « Break » après elle, ou « Ajouter une fin ».
-- Vu : Les quatre mesures ajoutées copient la scène de la partie, pas ce qu'on y entend : du silence si cette scène est vide.
+- Gestes : Garder une prise Live où les pistes jouent d'autres scènes que la partie (ou « Changer de partie… » dans la ligne du temps) → « Break après » elle, ou « Ajouter une fin ».
+- Vu : Les mesures ajoutées jouent le contenu de la scène de la partie, pas ce qu'on y entendait : du silence si cette scène est vide.
 - Cause : `PartIntents.kt:256` `breakAfter` et `:343` `withEnding` : `copyScene(part.scene…)` sans regarder `part.play`.
 - Acceptation : Le break et la fin reprennent ce qu'on entend dans la partie qui précède.
 - Tests rouges : `Cherche18RythmeModelMelangeTest#theBreakAfterATakeIsHeard`, `#theEndingAfterATakeIsHeard`
 
 ### C18-rythme-206 (détail) « Ajouter un Couplet » garde la mélodie de la première piste
-- Écran : Structure
+- Écran : Structure, fiche d'une partie (tant qu'aucune scène ne s'appelle Couplet)
 - Gestes : Un Drop avec batterie, basse et une mélodie sur la première piste → « Ajouter un Couplet ».
 - Vu : Le Couplet joue encore cette mélodie ; celles des autres pistes sont parties.
 - Cause : `PartIntents.kt:553-557` `withCouplet` vide `trackNotes` et la 303, jamais `synthNotes` (la première piste) ; sa note dit « its drums and its basses only ».
-- Acceptation : Le Couplet ajouté ne garde que la batterie et les basses, quelle que soit la piste de la mélodie.
+- Acceptation : Le Couplet ajouté ne garde que la batterie et les basses, quelle que soit la piste de la mélodie ; si la première piste est la basse, elle reste.
 - Test rouge : Cherche18RythmeModelMelangeTest#theCoupletDropsTheFirstTracksMelody
 
-### C18-rythme-207 (gêne) « Break » après une partie de kick et de basse seuls : quatre mesures de silence
+### C18-rythme-207 (gêne) « Break après » une partie de kick et de basse seuls : des mesures de silence
 - Écran : Structure, fiche d'une partie
-- Gestes : Une partie qui n'a qu'un kick et une basse → « Break ».
-- Vu : Quatre mesures muettes au milieu du morceau, annoncées comme un break.
+- Gestes : Une partie qui n'a qu'un kick et une basse → « Break après · 4 mes. » (ou 8).
+- Vu : Quatre (ou huit) mesures muettes au milieu du morceau, annoncées comme un break.
 - Cause : `PartIntents.kt:256-259` `breakAfter` retire le kick et toutes les basses sans regarder s'il reste un son ; `withEnding` (`:355-360`) a ce garde-fou.
-- Acceptation : Le break laisse toujours au moins un son, comme « Ajouter une fin ».
+- Acceptation : Le break laisse toujours au moins un son, comme « Ajouter une fin » ; une voix enregistrée ou la chanson du Remix compte comme un son.
 - Test rouge : Cherche18RythmeModelMelangeTest#theBreakAfterKickAndBassAloneIsHeard
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)

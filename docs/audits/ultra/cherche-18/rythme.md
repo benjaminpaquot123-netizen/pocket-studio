@@ -2859,15 +2859,15 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme (mode Complet), grille d’un pad
 - Gestes : « Kit ▾ » › « Trap (808) », choisir le pad 808, toucher « Hauteur », puis un coup.
 - Vu : Le texte dit « seulement pour un son importé, enregistré ou généré » et aucun curseur ne vient : impossible de changer ici la note d’un coup de basse, alors que les coups de l’assistant en ont une et que le moteur la joue.
-- Cause : `RhythmScreen.kt:812` (`ownSound` ne regarde que `sample != null`), utilisé en :1299 et :1309 ; `setHitPitch` (`RhythmViewModel.kt:11080`) ferait déjà le travail. Le choix « sons importés seulement » (`docs/DECISIONS.md:123`) date d’avant la voix 808.
+- Cause : `RhythmScreen.kt:812` (`ownSound` ne regarde que `sample != null`), utilisé en :1299 et :1309 ; `setHitPitch` (`RhythmViewModel.kt:11080`) ferait déjà le travail. Le choix « sons importés seulement » (`docs/DECISIONS.md:123`) date d’avant la voix 808 ; `docs/DECISIONS.md:884` note encore la limite (« on ne peut pas écrire notes et glissés sur un pad ») pour expliquer le tuto, sans en faire un choix : au chef de trancher si l’outil s’ouvre ou si le texte change.
 - Acceptation : Sur le pad 808, « Hauteur » me laisse régler la note de chaque coup.
 - Test rouge : `Cherche18RythmeHauteur808Test#theNoteOfAn808HitCanBeSet`
 
 ### C18-rythme-364 (gêne) Choisir un pack comme kit remplace la basse 808 par un kick, sans le dire
 - Écran : Rythme, « Kit ▾ »
 - Gestes : Un morceau trap de l’assistant, puis « Kit ▾ » et un pack téléchargé qui contient des kicks.
-- Vu : Le message dit « Fait : kit … sur les 16 pads » ; la ligne de basse est maintenant jouée par un deuxième kick, le morceau n’a plus de basse.
-- Cause : `RhythmViewModel.kt:7892` (`putKit`) pose un son sur tous les pads que le pack remplit, le pad 808 compris (`PM/PackKits.kt:13`, deux premiers pads « kick ») ; un son posé passe avant la voix du pad. Jumeau de 360 (kits intégrés), autre fonction.
+- Vu : Le message dit « Fait : kit … sur les 16 pads » ; la ligne de basse est maintenant jouée par le kick suivant du pack (ou le même s’il n’en a qu’un) ; si la 808 était la seule basse, le morceau n’en a plus.
+- Cause : `RhythmViewModel.kt:7892` (`putKit`) pose un son sur tous les pads que le pack remplit, le pad 808 compris (`PM/PackKits.kt:13`, deux premiers pads « kick ») ; un son posé passe avant la voix du pad. Jumeau de 360 (kits intégrés) et de C18-remix-154 (`drumsToKit`), autre fonction. Lu, non joué : le rumble du pad 4 est remplacé de même par une caisse claire du pack.
 - Acceptation : Quand je choisis un pack, ma ligne de 808 reste une basse, ou l’appli me dit qu’elle est remplacée.
 - Test rouge : `Cherche18RythmePack808Test#aPackKitKeepsThe808BassOrSaysSo`
 
@@ -2875,15 +2875,15 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme, « Kit ▾ »
 - Gestes : Un morceau techno avec le rumble sur son pad, puis « Kit ▾ » › « Trap (808) » ou « Drill (808) ».
 - Vu : La voix du rumble s’en va mais ses doubles croches restent : c’est le son ordinaire de ce pad, une caisse claire, qui les joue.
-- Cause : `PM/StudioDrums.kt:279` (`with808Kit`) remplace toutes les voix par la seule 808 et ne touche pas aux coups écrits pour le rumble.
+- Cause : `PM/StudioDrums.kt:279` (`with808Kit`) remplace toutes les voix par la seule 808 et ne touche pas aux coups écrits pour le rumble. Que sa voix parte est voulu (KDoc, :265-269), mais `docs/DECISIONS.md:457` dit qu’un kit garde le rumble : la réparation choisit l’un des deux ; le défaut est le reste de coups.
 - Acceptation : Quand je change de kit, les coups du grondement ne se mettent pas à jouer une caisse claire.
 - Test rouge : `Cherche18RythmeModelPads808Test#the808KitDoesNotPlayTheRumblesHitsOnASnare`
 
 ### C18-rythme-366 (détail) « Ajouter une fin » après une partie de kick et 808 donne une fin muette
 - Écran : Morceau, « Ajouter une fin »
 - Gestes : Une dernière partie où ne jouent que le kick et la 808 d’un pad, puis « Ajouter une fin ».
-- Vu : La « Fin » dure ses mesures dans le silence complet. La même partie avec une basse sur une piste garde sa basse.
-- Cause : `PM/PartIntents.kt:109` (`withoutKick`) vide les deux pads de kick, 808 comprise ; `withEnding` (:331) ne garde les basses « quand rien d’autre ne joue » que pour les pistes.
+- Vu : La « Fin » dure ses mesures dans le silence complet (sans piste de montée ; avec elle, on n’entend que son impact). La même partie avec une basse sur une piste garde sa basse.
+- Cause : `PM/PartIntents.kt:109` (`withoutKick`) vide les deux pads de kick, 808 comprise ; `withEnding` (:337, choix en :359-360) ne garde les basses « quand rien d’autre ne joue » que pour les pistes.
 - Acceptation : Une fin ajoutée après une partie de kick et de 808 fait encore entendre la 808 qui s’éteint.
 - Test rouge : `Cherche18RythmeModelPads808Test#anEndingOfAKickAnd808PartIsNotSilent`
 
@@ -2899,9 +2899,9 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-368 (grave) Allonger une partie pendant que le morceau joue : la voix posée plus loin reste à son ancienne place dans le son
 - Écran : Rythme ou Instruments, longueur en mesures ; Morceau
-- Gestes : Un morceau A puis B, une voix « Tout le morceau » posée au début de B, ▶ ; pendant A, passer la batterie (ou les notes) de 1 à 2 mesures, puis couper « ⟳ Partie » pour que le morceau continue.
+- Gestes : Un morceau A puis B, une voix « Tout le morceau » posée au début de B, ▶ ; pendant A, passer la batterie (ou les notes) de 1 à 2 mesures, puis couper « ⟳ Partie », que l’appli a allumée toute seule à cette retouche (`loopOnEdit`), pour que le morceau continue.
 - Vu : À l’écran la voix a suivi B, une mesure plus loin ; on l’entend une mesure trop tôt, sur A. ■ puis ▶ le répare.
-- Cause : `RhythmViewModel.kt:10922` (`setDrumBars`) et `:8278` (`setNoteClipSteps`) n’envoient que le motif, alors que `followArrangement` a déplacé la voix et les courbes ; `setAcidBars` (:10376) est écrit de même (lu, non joué). Même oubli que 250, par d’autres fonctions.
+- Cause : `RhythmViewModel.kt:10922` (`setDrumBars`) et `:8278` (`setNoteClipSteps`) n’envoient que le motif, alors que `followArrangement` a déplacé la voix et les courbes (courbes : lu, non joué) ; `setAcidBars` (:10376) est écrit de même (lu, non joué). Même oubli que 250, par d’autres fonctions : les réparer ensemble, au point commun (`ProjectSession.kt:156`).
 - Acceptation : Quand j’allonge une partie pendant la lecture, la voix s’entend là où la frise la montre.
 - Tests rouges : 
   - `Cherche18RythmeFantomeTest#aVoiceFollowsItsPartWhenTheDrumsBeforeItGrow`

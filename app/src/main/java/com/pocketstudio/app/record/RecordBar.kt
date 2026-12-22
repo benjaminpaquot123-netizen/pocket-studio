@@ -8,6 +8,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.pocketstudio.app.learn.spot
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -140,23 +144,29 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
     // of « Garder ce que je viens de jouer » came): where the second place stands depends on the room only, never on
     // whether there is something to keep or to say, so the bar's height never changes.
     // - side by side while both read in full (G-3);
-    // - else a 48 dp square in the row, as long as the words of « ● Enregistrer » read in full beside it (RECBAR-48),
-    //   without its ● on a short screen if they need its room (lots C02-R, CŒUR-R2);
+    // - else a square in the row, an icon and its word « Garder » (48 dp at least), as long as the words of
+    //   « ● Enregistrer » read in full beside it (RECBAR-48), without its ● if they need its room (lots C02-R, CŒUR-R2);
     // - a line of its own only where the square does not fit: always kept, it pushes the notes under the tabs, on a
     //   phone of 852 dp too (BenchTour1Test).
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-    val shortScreen = !compact && androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < KEYS_ROOM
+    // One width for « Garder » and « Vide »: « ● Enregistrer » does not move after an empty take.
+    val square = run {
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val word = listOf(tr("Garder"), tr("Vide")).maxOf { measurer.measure(it, squareWord(fontScale), maxLines = 1).size.width }
+        maxOf(48.dp, with(density) { word.toDp() } + 4.dp)
+    }
     val besideSquare = run {
         val labels = MaterialTheme.typography.labelLarge
         val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
         val density = androidx.compose.ui.platform.LocalDensity.current
         val countIn = measurer.measure(" 1", labels).size.width.let { with(density) { it.toDp() } } + 16.dp + 18.dp
         val help = if (ui.help != null) 48.dp + 8.dp else 0.dp
-        maxWidth - countIn - help - 48.dp - 16.dp
+        maxWidth - countIn - help - square - 16.dp
     }
     val words = listOf(" " + ui.label to MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold))
     val squareFits = (!compact || fontScale < LARGE_TEXT) && sharedWholeWordsSize(words, besideSquare - BUTTON_ICON_ROOM, IDLE_READS) != null
-    val tight = !sideBySide && !squareFits && shortScreen && sharedWholeWordsSize(words, besideSquare - TIGHT_ROOM, IDLE_READS) != null
+    val tight = !sideBySide && !squareFits && (!compact || fontScale < LARGE_TEXT) && sharedWholeWordsSize(words, besideSquare - TIGHT_ROOM, IDLE_READS) != null
     val ownLine = !sideBySide && !tight && !squareFits
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -172,7 +182,7 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
         // Audit ultra round 1 (n° 31): the count-in beside « Enregistrer » (it was at the bottom of Réglages), on the same line.
         CountInChoice(compact = true, modifier = Modifier.heightIn(min = height))
         if (sideBySide) SecondPlace(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
-        else if (!ownLine) SecondSquare(ui, actions, keepWords.trim())
+        else if (!ownLine) SecondSquare(ui, actions, keepWords.trim(), Modifier.width(square).heightIn(min = 48.dp))
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
     if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
@@ -196,18 +206,35 @@ private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: Strin
     }
 }
 
-/** The second place on a short page: a 48 dp square in the row, its words said to TalkBack. */
+/** The second place in the row: an icon over its word, the whole sentence said to TalkBack. */
 @Composable
-private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String) {
+private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
     if (ui.empty) {
         val said = tr("Rien n'a été joué pendant la prise.")
-        Box(Modifier.size(48.dp).semantics { contentDescription = said }.testTag("take_empty"), contentAlignment = Alignment.Center) {
-            Icon(Icons.Filled.Info, contentDescription = null, Modifier.size(24.dp), tint = Neon.Amber)
-        }
+        SquareWords(Icons.Filled.Info, tr("Vide"), "empty_word", Neon.Amber, modifier.semantics { contentDescription = said }.testTag("take_empty"))
     } else {
-        IconButton(onClick = actions.keepPlayed, enabled = ui.enabled && ui.canKeepPlayed, modifier = Modifier.testTag("keep_played")) {
-            Icon(Icons.Filled.History, contentDescription = words)
-        }
+        val on = ui.enabled && ui.canKeepPlayed
+        val ink = MaterialTheme.colorScheme.onSurface
+        SquareWords(
+            Icons.Filled.History, tr("Garder"), "keep_word", if (on) ink else ink.copy(alpha = 0.38f),
+            modifier.clip(RoundedCornerShape(12.dp)).clickable(enabled = on, role = Role.Button, onClick = actions.keepPlayed)
+                .semantics { contentDescription = words }.testTag("keep_played"),
+        )
+    }
+}
+
+/** The word under the icon: it grows with the text up to 130 %, then leaves its room to « ● Enregistrer ». */
+@Composable
+private fun squareWord(fontScale: Float) = MaterialTheme.typography.labelSmall.let {
+    val less = minOf(1f, 1.3f / fontScale)
+    it.copy(fontSize = it.fontSize * less, lineHeight = it.lineHeight * less)
+}
+
+@Composable
+private fun SquareWords(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, ink: Color, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Icon(icon, contentDescription = null, Modifier.size(24.dp), tint = ink)
+        Text(word, style = squareWord(androidx.compose.ui.platform.LocalDensity.current.fontScale), color = ink, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics { testTag = tag })
     }
 }
 
@@ -231,9 +258,6 @@ private const val IDLE_READS = 12f
 
 /** The same without its icon, on a short screen (lot REP-T17-MIX): 6 dp on each side of the words. */
 private val TIGHT_ROOM = 12.dp
-
-/** Under this screen height (dp), the keys have no room for a second line of the bar over them (lot REP-T17-MIX). */
-private const val KEYS_ROOM = 780
 
 /** Lot CŒUR-R, RECBAR-48: from this text size up, the second place keeps its own line (no square in the row). */
 private const val LARGE_TEXT = 1.5f

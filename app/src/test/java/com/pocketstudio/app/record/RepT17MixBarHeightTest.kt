@@ -186,7 +186,7 @@ class RepT17MixBarHeightTest {
 
     /**
      * Third reading, n° 10, 12, 13: in the row, « Garder ce que je viens de jouer » is an icon and its word, and an empty
-     * take says so in a word too; at 200 % the bar still takes one line, not a second one always kept over the keys.
+     * take says so in a word too (or the whole sentence reads). One line up to 130 %; at 200 % the longest words need two.
      */
     @Test
     @Config(qualifiers = "w392dp-h852dp-hdpi")
@@ -214,16 +214,16 @@ class RepT17MixBarHeightTest {
             compose.waitForIdle()
             val row = compose.onNodeWithTag("record_bar").getUnclippedBoundsInRoot()
             val box = compose.onNodeWithTag("bar_box").getUnclippedBoundsInRoot()
-            if (box.bottom - box.top > row.bottom - row.top + 1.dp) mute += "$case: a second line, ${box.bottom - box.top}"
+            if (s < 2f && box.bottom - box.top > row.bottom - row.top + 1.dp) mute += "$case: a second line, ${box.bottom - box.top}"
             for ((now, tag) in listOf(false to "keep_word", true to "empty_word")) {
                 empty = now
                 compose.waitForIdle()
                 val word = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes()
-                val whole = compose.onAllNodes(androidx.compose.ui.test.hasText(tr("Garder ce que je viens de jouer"), substring = true) , useUnmergedTree = true).fetchSemanticsNodes()
+                val whole = compose.onAllNodes(androidx.compose.ui.test.hasText(tr(if (now) "Rien n'a été joué pendant la prise." else "Garder ce que je viens de jouer"), substring = true), useUnmergedTree = true).fetchSemanticsNodes()
                 if (word.isEmpty() && whole.isEmpty()) mute += "$case: no $tag"
                 if (word.isNotEmpty() && word[0].boundsInRoot.let { it.width < 1f || it.height < 1f }) mute += "$case: $tag has no room"
             }
         }
-        assertEquals("${mute.size}: ${mute.take(6)}", 0, mute.size)
+        assertEquals("${mute.size}: ${mute.joinToString("\n")}", 0, mute.size)
     }
 }

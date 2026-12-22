@@ -69,6 +69,38 @@ common_base() { # <head> <branch>
   printf '%s\n' "$one"
 }
 
+# The files to look at after a review: what differs between the commit read and the branch, and what the integration
+# brought since (from the commit read to $base, the integration as the team last merged it) that the team had not
+# touched and that is not in the branch: a file dropped or put back during that merge is in neither side of the first list.
+after_review() { # <commit read> <base> <branch>
+  local mb
+  names() { git -c core.quotePath=false diff --no-renames --name-only "$@" | sort; }
+  names "$1" "$3"
+  mb="$(common_base "$1" "$2")" || return 0
+  comm -12 <(comm -23 <(names "$mb" "$2") <(names "$mb" "$1")) <(names "$2" "$3")
+}
+
+# Is this file, in the branch, what merging the integration into the reviewed commit gives? Then the team did not write
+# it after its review, however far the integration has gone since. The portal's own rule (fusion-equipes.sh, « changed
+# after the review »), read against the same base.
+came_by_merge() ( # <file> <commit read> <base> <branch>
+  git diff --quiet "$head" "$4" -- "$1" && exit 0
+  git diff --quiet "$3" "$4" -- "$1" && exit 0
+  for rev in "$2" "$3" "$4"; do git cat-file -e "$rev:$1" 2>/dev/null || exit 1; done
+  mb="$(common_base "$2" "$3")" || exit 1
+  d="$(mktemp -d)" || exit 1
+  trap 'rm -rf "${d:?}"' EXIT
+  git show "$2:$1" > "$d/o"; git show "$3:$1" > "$d/t"; git show "$4:$1" > "$d/l"
+  git show "$mb:$1" > "$d/b" 2>/dev/null || : > "$d/b"
+  if [ "$1" = docs/audits/ultra/corrections.tsv ]; then
+    # (A set of lines: all of the integration's, and nothing beyond them and the reviewed ones.)
+    sort -u "$d/t" > "$d/ts"; sort -u "$d/o" "$d/t" > "$d/us"; sort -u "$d/l" > "$d/ls"
+    [ -z "$(comm -23 "$d/ts" "$d/ls")" ] && [ -z "$(comm -23 "$d/ls" "$d/us")" ] && exit 0
+  elif [ "${1##*.}" = json ] && python3 -I scripts/bench/json-merge-ok.py "$d/o" "$d/b" "$d/t" "$d/l" 2>/dev/null; then exit 0
+  elif git merge-file -p "$d/o" "$d/b" "$d/t" > "$d/m" 2>/dev/null && cmp -s "$d/m" "$d/l"; then exit 0; fi
+  [ "${PS_JUGE_BOOST:-0}" = 1 ] && [ "${1##*.}" = png ] # (the tests look at the screenshots again after the merge)
+)
+
 # --- Before a pull request to main -----------------------------------------------------------------------------------
 if [ "${1:-}" = "--main" ]; then
   ref="${2:-origin/main}"
@@ -293,9 +325,9 @@ for zone in "$@"; do
       bad "la relecture ne nomme pas le commit qu'elle a lu (ligne « relu : <sha> »${read_sha:+ ; « $read_sha » est inconnu ici})" "ajouter « relu : <sha du commit relu> » dans $review"
     else
       after=""
-      for f in $(git diff --name-only "$read_sha" "$branch" | grep -vxF "$review" || true); do
-        git diff --quiet "$head" "$branch" -- "$f" || after="$after $f"
-      done
+      while IFS= read -r f; do
+        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" && after="$after $f"
+      done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
       if [ -z "$after" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"
       else

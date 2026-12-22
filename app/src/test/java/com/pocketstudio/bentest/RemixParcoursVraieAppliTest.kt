@@ -83,15 +83,19 @@ internal abstract class RemixParcoursSeance {
         override fun scrollTo(tag: String) = doigt.scrollTo(tag)
         override fun longClick(tag: String) = doigt.longClick(tag)
         var playing = false
+
+        /** « Boucle » in the cut screen: a preview, the transport stays still (L-B2). */
+        var boucle = false
         var trace = false
         override fun click(tag: String) {
             if (tag in TOGGLES) playing = !playing
+            if (tag == "cut_loop") boucle = !boucle
             if (tag.startsWith("live_pad_") || tag.startsWith("live_full_pad_") || tag.startsWith("cut_piece_play_")) playing = true
             if (tag in STOPS) playing = false
             if (trace) println("    TOUCHE $tag ${d.bornes(tag)} dans ${d.bornes("cut_screen")}")
             doigt.click(tag)
         }
-        override fun lire() = Sonde.Lecture(0, 0.2f, if (playing) 0.5f else 0f, false, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
+        override fun lire() = Sonde.Lecture(0, 0.2f, if (playing || boucle) 0.5f else 0f, false, true, playing, cpuWorst = 0.3f, gapWorst = 1f)
         override fun ouvrirStudio() = Unit
         override fun export() = Appli.ExportVu(false, emptyList(), null)
         override fun capture(file: File) = false
@@ -173,6 +177,7 @@ internal abstract class RemixParcoursSeance {
             if (only != null && only.none { etape.name.endsWith(it) }) continue
             val from = carnet.lines().size
             t.playing = false
+            t.boucle = false
             driver.deadlineMs = System.currentTimeMillis() + etape.maxMs
             val err = runCatching { etape.work(driver.deadlineMs) }.exceptionOrNull()
             val lines = carnet.lines().drop(from)
@@ -198,7 +203,7 @@ internal abstract class RemixParcoursSeance {
     protected companion object {
         val SETS = listOf("remix-parcours-a", "remix-parcours-b")
         const val SECONDS = 12
-        val TOGGLES = setOf("thumb_play", "top_song", "live_play", "padlive_play", "remix_play", "board_play", "cut_loop")
+        val TOGGLES = setOf("thumb_play", "top_song", "live_play", "padlive_play", "remix_play", "board_play")
         val STOPS = setOf("live_stop_all", "live_pads_full_stop")
         val DEBUG_TAGS = listOf("cut_screen", "cut_here", "cut_remove", "cut_count", "cut_piece_0", "cut_piece_play_0", "cut_to_track", "remix_cut_thumb", "top_mode", "live_pad_chooser")
     }

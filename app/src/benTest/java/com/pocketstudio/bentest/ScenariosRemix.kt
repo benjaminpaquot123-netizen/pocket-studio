@@ -74,8 +74,8 @@ object ScenariosRemix {
             "Le menu de l'aimant dit « Libre », puis « Au temps » : avec « Au temps », un coup de « Couper ici » tombe sur un temps.", 25,
             "$DECOUPE;tap=cut_magnet;tap=cut_magnet_2;texte=cut_magnet~Libre;tap=cut_magnet;tap=cut_magnet_0;texte=cut_magnet~Au temps"),
         scen("boucle", "Découper en « Phrases », coche le premier bout, « Boucle », écoute, puis « Boucle » encore",
-            "Le bout se répète sans trou ni clic ; le second « Boucle » l'arrête.", 30,
-            "$PHRASES;tap=cut_piece_0;tap=cut_loop;sonne;tap=cut_loop;arret"),
+            "Le bout se répète sans trou ni clic ; le second « Boucle » l'arrête.", 40,
+            "$PHRASES;tap=cut_piece_0;tap=cut_loop;crete;ecoute=10000@bout;tap=cut_loop;silence"),
         scen("etagere", "Découper en « Phrases », écoute le premier bout, « Couper ici », puis « Voir » dans le bandeau",
             "Le bandeau dit « … rangé(s) dans l'atelier » ; « Voir » ouvre l'atelier avec tes bouts, chacun de sa couleur.", 35,
             "$PHRASES;tap=cut_wave;tap=cut_piece_play_0;pause=1000;tap=cut_here;vu=cut_shelved@8000;texte=cut_shelved~rangés? dans l'atelier;tap=cut_shelved_see;vu=workshop@5000;vuexp=^workshop_tile_"),
@@ -131,9 +131,9 @@ object ScenariosRemix {
             "Le robot ouvre Remix et vérifie que tes 2 chansons préparées sont dans « Mes chansons » ; " +
                 "s'il n'y a pas encore de chanson dans le morceau, il en met une avec « Jouer avec mon morceau », puis l'écoute",
         ),
-        Scenarios.NIVEAU_MESURE, 2 * 60_000L, 30,
+        Scenarios.NIVEAU_MESURE, 2 * 60_000L, 40,
         "« Mes chansons » montre les deux chansons séparées ; une chanson est dans le morceau ; ▶ la joue sans silence ni saturation.",
-        PREFIXE + "$REMIX;compte=stems_.+~2@8000;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$@8000~il faut une chanson séparée en Remix;pause=6000;paslit=Chargement des pistes;tap=remix_play;sonne;pause=3000;propre;tap=remix_play;arret",
+        PREFIXE + "$REMIX;compte=stems_.+~2@8000;tapexpsans=use_.+~remix_project;tapsi=import_go;grissans=^remix_project$@8000~il faut une chanson séparée en Remix;pause=6000;paslit=Chargement des pistes;tap=remix_play;sonne;ecoute=12000;propre;tap=remix_play;arret",
         "REMIX-PRET",
     )
 

@@ -11,7 +11,11 @@ import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.guide.GuideActions
 import com.pocketstudio.model.guide.GuideAnalyzer
 import com.pocketstudio.model.guide.GuideRoles
+import com.pocketstudio.model.guide.GuideStatus
 import com.pocketstudio.model.guide.guideTracks
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -62,5 +66,24 @@ class RepT17PetitsGuideScreenTest {
         await("the melody's cards") { guide.ui.value.total > total }
         assertTrue("the plan alone drops", GuideAnalyzer.analyze(vm.project.value).percent < before)
         assertEquals("the percentage held", before, guide.ui.value.percent)
+    }
+
+    /** T17-62: the step that finds nothing to change: said as it is, the Guide on the next one, never « C'est fait ». */
+    @Test
+    fun aStepWithNothingToChangeIsPassedAndNotSaidDone() {
+        val full = song()
+        val scenes = full.scenes.take(2).mapIndexed { i, s -> s.copy(name = "Partie ${i + 1}", label = "Partie ${i + 1}") }
+        val vm = vmWith(full.copy(scenes = scenes, scene = 0, song = full.song.map { it.copy(scene = it.scene % 2) }))
+        val guide = vm.guide
+        val notices = ArrayList<String>()
+        val job = CoroutineScope(Dispatchers.Unconfined).launch { guide.notices.collect { notices += it } }
+        await("first analysis") { !guide.ui.value.loading && guide.ui.value.next != null }
+        guide.apply("arr.subtract", "lighten")
+        await("the step passed") { vm.project.value.guide.statusOf("arr.subtract") == GuideStatus.SKIPPED }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(200))
+        job.cancel()
+        assertEquals("one sentence", 1, notices.size)
+        assertTrue(notices.single(), "Le Guide passe à la suite." in notices.single())
+        assertEquals("nothing done", 0, guide.edits)
     }
 }

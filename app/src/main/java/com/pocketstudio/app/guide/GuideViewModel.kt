@@ -434,6 +434,8 @@ class GuideViewModel(
             session.edit(tag = GuideEdit(cardId, what)) { cur -> if (cur === now) out.project.also { applied = true } else cur }
             // L24, REV-228: overtaken by another change (the edit's own beforeChange included), nothing went in: nothing said.
             if (!applied || session.project.value === now) return@launch
+            // T17-62: the step passed over for want of anything to change: its problem is said, nothing was done.
+            if (out.problem != null) return@launch
             onEdited(now)
             done?.let(said)
             edits++

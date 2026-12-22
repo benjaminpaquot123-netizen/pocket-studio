@@ -129,6 +129,42 @@ class RepPadliveMessageTest {
             val under = (0 until PadLive.PAGE_SIZE).maxOf { node("padlive_pad_$it").boundsInRoot.bottom }
             val top = node("padlive_message").boundsInRoot.top
             if (top < under) problems += "${l.code}: ${(under - top) / density} dp over the pads"
+            // LP-54: the kept performance's band stays, its ✕ with it, and the word is whole in it.
+            for (tag in listOf("padlive_perf", "padlive_perf_close")) if (nodes(tag).isEmpty()) problems += "${l.code}: no $tag"
+            nodes("padlive_perf").singleOrNull()?.let { if (it.boundsInRoot.top < under) problems += "${l.code}: the band over the pads" }
+            if (cut(node("padlive_message"))) problems += "${l.code}: cut"
+        }
+        assertTrue("$problems", problems.isEmpty())
+    }
+
+    /** Every word Pad Live says, the long ones too, is whole in the kept performance's band (360 dp, 130 %). */
+    @Test
+    fun everyWordIsWholeInTheKeptBand() {
+        RuntimeEnvironment.setFontScale(1.3f)
+        var word by mutableStateOf(0)
+        val words = listOf<() -> String>(
+            { com.pocketstudio.model.i18n.tr("▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.") },
+            { com.pocketstudio.model.i18n.tr("La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.") },
+            { com.pocketstudio.model.i18n.tr("Pas assez de mémoire pour enregistrer : ferme d'autres applis et réessaie.") },
+            { com.pocketstudio.model.i18n.tr("Aucun pad vide : vide un pad, ou mets la prise dans une brique.") },
+            { com.pocketstudio.model.i18n.tr("Ta prise est dans une brique du Live (Plus › Briques).") },
+        )
+        compose.setContent {
+            I18n.lang = lang
+            androidx.compose.runtime.key(lang, word) {
+                PocketStudioTheme { PadLiveScreen(ui(message = words[word](), takeDone = true), PadLiveActions(), clockOf = { -1 }, still = true) }
+            }
+        }
+        val problems = ArrayList<String>()
+        for (l in Lang.entries) for (w in words.indices) {
+            lang = l
+            word = w
+            compose.waitForIdle()
+            val n = node("padlive_message")
+            val under = (0 until PadLive.PAGE_SIZE).maxOf { node("padlive_pad_$it").boundsInRoot.bottom }
+            if (cut(n)) problems += "${l.code} $w: cut"
+            if (n.size.height - n.boundsInRoot.height > 1f) problems += "${l.code} $w: hidden in part"
+            if (node("padlive_perf").boundsInRoot.top < under) problems += "${l.code} $w: over the pads"
         }
         assertTrue("$problems", problems.isEmpty())
     }

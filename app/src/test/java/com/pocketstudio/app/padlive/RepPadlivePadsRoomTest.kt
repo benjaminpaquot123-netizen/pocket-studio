@@ -104,4 +104,28 @@ class RepPadlivePadsRoomTest {
         val close = node("padlive_challenge_close").boundsInRoot
         assertTrue("the challenge can still be closed: ${close.height / density} dp", close.height / density >= 47f)
     }
+
+    /** Karim (HumanPadLivePersonasTest): « Plus » left open, then « Défi »: « À moi ! » under the finger, LP-23's line shown or not. */
+    @Test
+    @Config(qualifiers = com.pocketstudio.app.human.HumanTester.PHONE)
+    fun aChallengeOpenedWithMoreLeftOpenShowsItsButtons() {
+        var shown by mutableStateOf(ui())
+        compose.setContent { PocketStudioTheme { PadLiveScreen(shown, PadLiveActions(), clockOf = { -1 }, still = true) } }
+        val problems = ArrayList<String>()
+        for (bpm in listOf(100.0, 125.0)) {
+            shown = ui(bpm)
+            compose.waitForIdle()
+            if (nodes("padlive_more_fold").isEmpty()) compose.onNodeWithTag("padlive_more").performClick()
+            compose.waitForIdle()
+            assertEquals("« Plus » open", 1, nodes("padlive_more_fold").size)
+            shown = ui(bpm, challenge = challenge(bpm))
+            compose.waitForIdle()
+            assertEquals("LP-23's line at $bpm", if (bpm > 120) 1 else 0, nodes("padlive_challenge_why").size)
+            for (tag in listOf("padlive_challenge_listen", "padlive_challenge_go")) {
+                val seen = node(tag).boundsInRoot.height / density
+                if (seen < 47.5f) problems += "$bpm BPM, $tag: $seen dp seen"
+            }
+        }
+        assertTrue("$problems", problems.isEmpty())
+    }
 }

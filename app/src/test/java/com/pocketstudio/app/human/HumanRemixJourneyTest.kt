@@ -106,11 +106,13 @@ class HumanRemixJourneyTest : HumanTester("remix-journey") {
 
         // The model comes down, the song is read and separated: each state is on the screen.
         val seen = LinkedHashSet<String>()
+        var looks = 0
         val until = System.currentTimeMillis() + 300_000
         while (SeparationJob.state.value.busy || SeparationJob.state.value == SeparationState.Idle && seen.isEmpty()) {
             assertTrue("the separation never ended", System.currentTimeMillis() < until)
             if (states.isNotEmpty()) seen += states
-            if (centerOf("remix_progress") != null) seen += "progress shown"
+            // VOIX-REMIX: the first look never counts. On a loaded machine it comes before the page is drawn again.
+            if (looks++ > 0 && centerOf("remix_progress") != null) seen += "progress shown"
             act("attends 1")
         }
         sampling.set(false)

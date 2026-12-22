@@ -19,6 +19,8 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.text.TextLayoutResult
+import com.pocketstudio.model.Note
+import com.pocketstudio.model.NoteClip
 import java.security.MessageDigest
 
 /**
@@ -47,6 +49,7 @@ internal class ScreenText(private val compose: ComposeTestRule, private val scre
     private val density get() = screen.density
 
     fun read(): Snapshot {
+        everything = null
         val wins = shownWindows()
         val roots = composeRoots()
         val lines = mutableListOf<String>()
@@ -211,8 +214,9 @@ internal class ScreenText(private val compose: ComposeTestRule, private val scre
             // person sees the notes; a name with no number (an icon's TalkBack name) stays unsaid (R1).
             desc?.takeIf { word == "dessin" && it.any(Char::isDigit) }?.let { "« $it »" },
             look.after.joinToString(" ").ifEmpty { null },
-        ).joinToString(" ")
+        ).joinToString(" ").replace(LINE_BREAK, " ")
         val states = buildList {
+            dottedNotes(n, r)?.let(::add)
             if (c.contains(SemanticsProperties.Disabled)) add("désactivé")
             // R.8: drawn in part only (a scrolling parent or the screen's edge cuts it), as a person sees a cut card.
             if (n.size.height > 0 && n.size.width > 0 && (r.height < 0.9f * n.size.height || r.width < 0.9f * n.size.width)) add("coupé")
@@ -252,6 +256,41 @@ internal class ScreenText(private val compose: ComposeTestRule, private val scre
         }
         val at = "@ ${r.center.x.toInt()},${r.center.y.toInt()}"
         return listOf(word, name, states.takeIf { it.isNotEmpty() }?.joinToString(", ", "[", "]").orEmpty(), at).filter { it.isNotEmpty() }.joinToString(" ")
+    }
+
+    /**
+     * T12-48: the tutorial's dotted notes on the piano roll's grid (one drawing, no node each), read in what the grid was
+     * last given to draw: its clip, its hints and its step's width are its touches' keys. The count is of those left (one
+     * written on is no longer dotted); a place (its first step, where a touch writes it) only for those in sight ([r]), at most [DOTTED_MAX].
+     */
+    private fun dottedNotes(n: SemanticsNode, r: Rect): String? {
+        if (n.config.getOrNull(SemanticsProperties.TestTag) != "piano_roll") return null
+        val keys = n.layoutInfo.getModifierInfo().firstNotNullOfOrNull { m ->
+            (field(m.modifier, "keys") as? Array<*>)?.takeIf { k -> k.any { it is NoteClip } }
+        } ?: return null
+        val clip = keys.firstNotNullOf { it as? NoteClip }
+        val stepPx = keys.firstNotNullOfOrNull { it as? Float } ?: return null
+        val left = (keys.lastOrNull() as? List<*>)?.filterIsInstance<Note>().orEmpty()
+            .filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } }
+        if (left.isEmpty()) return null
+        val rows = everything().mapNotNull { it.config.getOrNull(SemanticsProperties.TestTag)?.takeIf { t -> t.startsWith("roll_key_") }?.removePrefix("roll_key_")?.toIntOrNull() }
+        val high = rows.maxOrNull() ?: return null
+        val rowPx = n.size.height.toFloat() / (high - rows.min() + 1)
+        val shift = r.topLeft - n.boundsInWindow.topLeft
+        val origin = n.positionInWindow + shift
+        val places = left.map { Offset(origin.x + (it.start + minOf(it.length, NoteClip.TICKS_PER_STEP) / 2f) / NoteClip.TICKS_PER_STEP * stepPx, origin.y + (high - it.pitch + 0.5f) * rowPx) }
+            .filter { r.contains(it) && !hiddenAt(n, it) }
+        return "${left.size} en pointillé" + places.take(DOTTED_MAX).joinToString("") { ", pointillé @ ${it.x.toInt()},${it.y.toInt()}" } +
+            (if (places.size > DOTTED_MAX) ", +${places.size - DOTTED_MAX}" else "")
+    }
+
+    /** At [at], a layer drawn after [n] hides it (the tutorial's card over the roll). */
+    private fun hiddenAt(n: SemanticsNode, at: Offset): Boolean {
+        val view = BenchWindows.windowOf(n)?.view
+        return everything().any { c ->
+            layer(c) && !passThrough(c) && drawn(c).contains(at) && BenchWindows.windowOf(c)?.view === view && placed(c) &&
+                generateSequence(c.parent) { it.parent }.none { it.id == n.id } && generateSequence(n) { it.parent }.none { it.id == c.id } && drawnAfter(c, n)
+        }
     }
 
     /** The ids of the merged tree's nodes (each its own line): a node's drawing stops where another line's starts. */
@@ -670,6 +709,12 @@ internal class ScreenText(private val compose: ComposeTestRule, private val scre
             val norm = lines.joinToString("\n") { l -> normalized(l).let { if (places) it else it.replace(PLACE, "") } }
             return MessageDigest.getInstance("SHA-1").digest(norm.toByteArray()).joinToString("") { "%02x".format(it) }.take(10)
         }
+
+        /** The most dotted notes given a place on the roll's line ([dottedNotes]). */
+        private const val DOTTED_MAX = 24
+
+        /** A label drawn on two lines is one line of the screen's text. */
+        private val LINE_BREAK = Regex("\\s*\\n\\s*")
 
         /** Where a line of the screen sits (« @ x,y » at its end). */
         private val PLACE = Regex(" @ -?\\d+,-?\\d+$")

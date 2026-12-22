@@ -8,9 +8,9 @@ fichiers: RemixScreen.kt, CutScreen.kt, CutWave.kt, CutModel.kt, i18n/*/rep_coup
 ## Tentés (rouge puis vert)
 - T12-52 : à 130 % sur 360 × 480 dp, les quatre haut-parleurs sont entiers à l'arrivée.
   chemin: Remix, chanson dans le projet | test: RepCoupePanelTest#theFourSpeakersAreSeenOnArrival
-- T15-R12 : le bout choisi reste quand on change de piste, même vers une piste qui avait le sien.
+- T15-R12 : le bout choisi reste quand on change de piste, même vers une piste qui avait le sien ; ce dernier reste à l'atelier et « Annuler » le ramène.
   chemin: Remix, Découper, Un bout | test: RepCoupeCutTest#anotherTrackKeepsMyPiece
-- T15-R14 (« Coupée » à l'arrêt) : « À l'arrêt » tant que rien n'est écouté.
+- T15-R14 (« Coupée » à l'arrêt) : « À l'arrêt » tant que rien ne joue.
   chemin: Remix, chansons séparées | test: RepCoupePanelTest#noPartIsSaidMutedWhileNothingWasListenedTo
 - T15-R16 : une ligne nomme les pistes coupées.
   chemin: Remix, chanson dans le projet | test: RepCoupePanelTest#aMutedVoiceIsSaid
@@ -21,8 +21,8 @@ fichiers: RemixScreen.kt, CutScreen.kt, CutWave.kt, CutModel.kt, i18n/*/rep_coup
 - T15-R8 : chemin: Remix, tempo | test: RepCoupePanelTest#theTempoSwitchSaysWhatItDoesInSpanish
 - T15-R14 (« ← » au premier appui) : chemin: Remix, Découper | test: RepCoupeCutTest#theArrowClosesAtTheFirstTouch
 - T15-R2 : chemin: Remix, Découper | test: RepCoupeSongKeepsPlayingTest#cuttingTheProjectsSongMutesNothing
-- T15-R7 : chemin: Remix, Découper, Un bout | test: RepCoupeCutTest#barsAndSecondsAgree
-- T15-R11 : chemin: Remix, placement | test: RepCoupePanelTest#onlyPartsOfTheSongAreNamed
+- T15-R7 : chemin: Remix, Découper, Un bout | test: RepCoupeCutTest#barsAndSecondsAgree (preuve partielle : mesures et secondes du bout ; les autres écrans de l'atelier, hors liste, non comparés)
+- T15-R11 : chemin: Remix, placement | test: RepCoupePanelTest#onlyPartsOfTheSongAreNamed (preuve partielle : les places calculées, pas la phrase à l'écran)
 - DIALOG-20 : chemin: Remix, pt-BR 200 % | test: RepCoupePanelTest#theSentenceOverTheButtonReadsWhole
 - CMA-01 : chemin: Remix, Découper, arabe 130 % | test: RepCoupeCutTest#theButtonsReadWholeInArabic
 

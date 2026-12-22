@@ -65,6 +65,8 @@ cas_scripts() {
   if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/puis") >/dev/null 2>&1; then
     echo "cas B3 rouge : un rejeu qui passe la main a démarré sur le tampon du lot rejoué" >&2; rc=1; fi
   rm -rf "$toy"
+  # A RETURN trap outlives its function: left here, it ran again when the caller returned, on a $toy that was gone.
+  trap - RETURN
   [ "$rc" -eq 0 ] && echo "cas des scripts : verts"
   return "$rc"
 }
@@ -91,7 +93,7 @@ scripts/bench/tampon.sh code > "$lot/selftest-code.txt"
 resume_dir="$lot/.selftest-reprise"
 work_tree() {
   local idx rc=0 aside=()
-  case "$lot" in "$PWD"/*) aside=(":!${lot#"$PWD"/}") ;; esac
+  case "$lot" in "$PWD"/*) git check-ignore -q "$lot" || aside=(":!${lot#"$PWD"/}") ;; esac
   idx="$(mktemp -u)"
   { GIT_INDEX_FILE="$idx" git add -A -- . "${aside[@]}" >/dev/null 2>&1 && GIT_INDEX_FILE="$idx" git write-tree; } || rc=1
   rm -f "$idx"
@@ -122,7 +124,7 @@ script_test() {
   local what="$1" mark; shift
   mark="$resume_dir/$(printf '%s' "$*" | tr -c 'A-Za-z0-9_' '-')"
   if [ -f "$mark" ]; then echo "reprise : $what, déjà vert avant la coupure"; return; fi
-  "$@" >>"$lot/selftest-scripts.log" 2>&1 || fail "$what (voir $lot/selftest-scripts.log)"
+  "$@" >>"$lot/selftest-scripts.log" 2>&1 || { rm -rf "$resume_dir"; fail "$what (voir $lot/selftest-scripts.log)"; }
   : > "$mark"
 }
 script_test "scripts du banc" python3 -I scripts/bench/test_ultra_bench.py

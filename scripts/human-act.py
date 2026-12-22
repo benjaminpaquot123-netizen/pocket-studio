@@ -144,16 +144,22 @@ RECORD = "gestes-human-act.tsv"
 
 def calling_shell():
     """The shell call this gesture was typed in, « pid:start », when its command line itself names human-act.py or a script
-    file: two gestures with the same one were played in one call. "" when unknown (no /proc, a shell kept open from call
-    to call, a tool that starts this script directly): never told then."""
+    file: two gestures with the same one were played in one call. Otherwise this very process: a shell becomes its last
+    command (« a; b »), which then keeps the « pid:start » its earlier gestures saw. "" without /proc: never told then."""
+    shell = process(os.getppid())
+    return shell if shell else process(os.getpid(), own=True)
+
+
+def process(pid, own=False):
     try:
-        pid = os.getppid()
         with open(f"/proc/{pid}/cmdline", encoding="utf-8", errors="replace") as f:
             argv = f.read().rstrip("\0").split("\0")
         with open(f"/proc/{pid}/stat", encoding="utf-8", errors="replace") as f:
             began = f.read().rsplit(")", 1)[1].split()[19]
     except (OSError, IndexError):
         return ""
+    if own:
+        return f"{pid}:{began}"
     if os.path.basename(argv[0]).lstrip("-") not in ("bash", "sh", "dash", "zsh"):
         return ""
     script_file = len(argv) > 1 and not argv[1].startswith("-") and os.path.isfile(argv[1])
@@ -221,7 +227,8 @@ def first_screen(seat, word):
     lot = os.path.dirname(marker)
     queued = any(turn(os.path.join(lot, s)) > 0 and ended(os.path.join(lot, s)) is None for s in "abcdef")
     if since > OPENING_MAX and not queued:
-        said = (f"L'appli ne s'est pas ouverte ({OPENING_MAX // 60} min) : écris une ligne « incidents-banc: » et préviens le "
+        said = (f"L'appli ne s'est pas ouverte ({OPENING_MAX // 60} min depuis le lancement du banc, "
+                "attente d'un autre Gradle comprise) : écris une ligne « incidents-banc: » et préviens le "
                 "coordinateur du lot.")
     else:
         said = (f"Le banc démarre encore (lancé il y a {int(since)} s, pas encore d'écran). Ce n'est ni un défaut de l'appli ni un "

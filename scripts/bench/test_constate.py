@@ -967,6 +967,41 @@ class TesterFinger(ControlSeatsDepot):
         self.assertIn("mesures.json n'est pas encore là", r.stdout, r.stderr)
 
 
+    def first_look(self, *words, env=None):
+        """The first « regarde » while the bench starts (alive, no screen yet): its answer, or None after 8 s."""
+        try:
+            return subprocess.run([sys.executable, self.act, self.seat, *(words or ("regarde",))], capture_output=True, text=True,
+                                  timeout=8, env=dict(os.environ, PS_ATTENTE_PREMIER="1", **(env or {})))
+        except subprocess.TimeoutExpired:
+            return None
+
+    def test_the_first_look_answers_while_the_bench_starts(self):
+        marker = os.path.join(self.lot, ".banc-en-cours")
+        write(marker, str(os.getpid()))
+        r = self.first_look()
+        self.assertIsNotNone(r, "the first « regarde » still waits for the bench")
+        self.assertIn("démarre encore", r.stdout)
+        self.assertIn("refais « regarde »", r.stdout)
+        r = self.first_look("touche", "1", "1")
+        self.assertIn("n'a pas été joué", r.stdout, "a gesture without a screen is said not played")
+        self.assertFalse(os.path.exists(os.path.join(self.seat, "cmd-0.txt")))
+        # Past 15 min the bench is not « starting » any more.
+        os.utime(marker, (time.time() - 1000, time.time() - 1000))
+        self.assertIn("ne s'est pas ouverte", self.first_look().stdout)
+
+    def test_the_first_look_never_waits_a_minute(self):
+        spec = importlib.util.spec_from_file_location("human_act", self.act)
+        mod = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+        except ImportError as e:  # (Pillow missing here)
+            self.skipTest(f"human-act.py needs {e}")
+        self.assertLess(getattr(mod, "FIRST_WAIT", 900), 60)
+        self.addCleanup(os.environ.pop, "PS_ATTENTE_PREMIER", None)
+        os.environ["PS_ATTENTE_PREMIER"] = "900"
+        self.assertLess(mod.bounded("PS_ATTENTE_PREMIER", mod.FIRST_WAIT), 60, "no setting makes it longer")
+
+
 SEAT_REPORT = """siege: a | profil: t6-Ba gaucher | lang: es | device: phone | font: 100 | mode: simple
 mission: remix-voix | buts: separe, decoupe, pose
 defauts-avant:

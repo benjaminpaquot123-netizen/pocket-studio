@@ -1,0 +1,17 @@
+Écran 5 (588x1278)
+dessin @ 294,36
+texte « Dźwięk: Syntezator » @ 179,108
+texte « Zamknij » @ 504,108
+texte « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » @ 294,186
+icône ← @ 60,264
+texte « Basy » @ 330,264
+bouton (vagues) (dents de scie) « Okrągły bas Jasny · trzymany » @ 294,355
+bouton (vagues) (zigzag) « Sub bas Miękki · trzymany » @ 294,454
+bouton (vagues) (dents de scie) « Bas reese Jasny · trzymany » @ 294,553
+bouton (vagues) (dents de scie) « Nowoczesny reese Jasny · gęsty » @ 294,652
+bouton (vagues) (dents de scie) « Bas wobble Jasny · trzymany » @ 294,751
+bouton (vagues) (dents de scie) « Mówiący bas Jasny · trzymany » @ 294,850
+bouton (vagues) (dents de scie) « Bas growl Jasny · gęsty » @ 294,949
+bouton (vagues) (dents de scie) « Reese DnB Jasny · gęsty » @ 294,1048
+bouton (vagues) (créneaux) « Bas riddim Pusty · trzymany » @ 294,1147
+bouton (vagues) (dents de scie) « Bas neuro Jasny · gęsty » [coupé] @ 294,1240

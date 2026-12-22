@@ -1,0 +1,20 @@
+Écran 46 (540x1170)
+texte « Sur quel pad ? » @ 159,306
+texte « Le son du pad touché est remplacé (la flèche retour le remet). » @ 270,381
+bouton « 1 Kick » @ 91,456
+bouton « 2 Kick 2 » @ 211,456
+bouton « 3 Caisse » @ 330,456
+bouton « 4 Caisse 2 » @ 449,456
+bouton « 5 Clap » @ 91,543
+bouton « 6 Charley » @ 211,543
+bouton « 7 Charley ouvert » @ 330,549
+bouton « 8 Tom grave » @ 449,549
+bouton « 9 Tom médium » @ 91,648
+bouton « 10 Tom aigu » @ 211,642
+bouton « 11 Rim » @ 330,642
+bouton « 12 Cowbell » @ 449,642
+bouton « 13 Cymbale » @ 91,741
+bouton « 14 Shaker » @ 211,741
+bouton « 15 Conga » @ 330,741
+bouton « 16 Zap » @ 449,741
+texte « Annuler » @ 445,852

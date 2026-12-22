@@ -1,0 +1,15 @@
+Écran 95 (616x1371)
+icône (maison) «  Home » @ 87,54
+texte « I miei progetti » @ 377,54
+bouton (étincelles) «   Fammi un brano » @ 308,147
+bouton + «   Nuovo brano: stile, demo o vuoto » @ 308,243
+bouton (boîte, flèche vers le haut) « Importa un brano (.zip) » › @ 308,339
+bouton (dossier) « I miei file Ritrova e condividi: M4A, WAV, video, .zip » › @ 286,438
+bouton « ? » @ 576,438
+bouton « Jersey club APERTO proprio ora · 140 BPM · 20 batt. · 0:34 · remix » @ 308,577
+icône ⋮ @ 562,578
+icône (trois points reliés) « Condividi il mio brano » @ 192,609
+bouton « Ma chanson préférée 3 min fa · 120 BPM · 20 batt. · 0:40 · remix » @ 308,723
+icône ⋮ @ 562,723
+bouton « Il mio primo ritmo 4 min fa · 120 BPM · Loop di 1 batt. » @ 308,837
+icône ⋮ @ 562,837

@@ -1,0 +1,61 @@
+Écran 99 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ■ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A w pętli takt 8/8 » [désactivé] @ 253,114
+bouton « ? » @ 543,114
+bouton « Lead trance Melodia » @ 95,186
+bouton « Moja melodia trance » ⋮ @ 298,186
+icône ♪ « Dźwięk » @ 486,186
+bouton + «  Ścieżka » [coupé] @ 565,186
+image → @ 577,187
+icône « Część: A » ▾ @ 80,264
+titre « SKALA I AKORDY » [coupé] @ 175,308
+bouton « ? » [coupé] @ 286,308
+bouton « Akordy utworu (wszystkie części) » @ 294,365
+texte « E♭ durowa » @ 238,449
+texte « G molowa » @ 387,449
+texte « B♭ durowa » [coupé] @ 506,449
+texte « Zgadnij » @ 77,449
+bouton « Wolny » @ 225,533
+bouton « Durowa » @ 355,533
+bouton « Molowa » [sélectionné] @ 487,533
+texte « Skala » @ 67,533
+bouton « C » [sélectionné] @ 204,617
+bouton « C♯ » @ 287,617
+bouton « D » @ 371,617
+bouton « E♭ » @ 452,617
+bouton « E » [coupé] @ 524,617
+texte « Tonacja » @ 78,617
+bouton « ? » @ 206,686
+texte « Zablokuj skalę » @ 113,687
+bouton [allumé] @ 507,714
+texte « Klawiatura, pady akordów i MIDI grają tylko nuty ze skali: żadnych fałszywych nut. » @ 255,735
+texte « Zmiana skali nie przesuwa już ułożonych nut. » @ 248,787
+bouton « i–v–VI–iv » [sélectionné] @ 252,849
+bouton « VI–iv–i–v » @ 402,849
+bouton « iv–v–i–i » [coupé] @ 514,849
+texte « Progresja » @ 86,849
+bouton « ? » @ 151,849
+texte « Akordy » @ 223,933
+texte « Linia basu » @ 358,933
+texte « Arpeggio » [coupé] @ 492,933
+texte « Utwórz » @ 75,933
+texte « Zastępuje nuty wybranej ścieżki (Cofnij je przywraca). Jedna ścieżka na rolę: bas, akordy, arpeggio. » [coupé] @ 294,1003
+icône ↶ « Cofnij » @ 49,1062
+image ↷ @ 133,1052
+bouton ■ « utwór » @ 218,1062
+texte « 120 Tempo » @ 309,1062
+icône ⋮ « Więcej » @ 400,1062
+icône (boussole) « Przewodnik 9 % » [état « zwinięte »] @ 511,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

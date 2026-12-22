@@ -1,0 +1,31 @@
+Écran 11 (540x1170)
+dessin @ 270,36
+texte « Partie 2 · B » @ 109,96
+texte « Fermer » @ 461,108
+texte « 1 mes. » @ 58,129
+bouton (étincelles) « Variation » @ 144,201
+bouton (crayon) « Toutes les parties » [désactivé] @ 396,201
+bouton (barres de son) « Fill à la fin » @ 144,300
+bouton ❚❚ « Break après · 4 mes. » @ 396,300
+bouton ❚❚ « Break après · 8 mes. » @ 144,399
+bouton (courbe qui monte) « Montée avant · 4 mes. » @ 396,399
+bouton (courbe qui monte) « Montée avant · 8 mes. » @ 144,498
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 396,498
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 144,597
+bouton (drapeau) « Ajouter une fin » @ 396,597
+bouton + « Ajouter un Couplet » @ 144,696
+texte « Énergie : 3 » @ 77,768
+bouton « 1 · nappes » @ 100,834
+bouton « 2 · + basse » @ 265,834
+bouton « 3 · + batterie » [sélectionné] @ 112,915
+bouton « 4 · à fond » @ 282,915
+texte « Longueur » @ 72,981
+champ « mesures » contenu « 1 » @ 364,1060
+icône ✕ @ 411,1067
+texte « OK » [désactivé] @ 486,1060
+icône − [désactivé] @ 60,1060
+icône + @ 141,1060
+texte « ×2 » @ 229,1060
+texte « Partie » @ 54,1139
+icône (crayon) « Renommer » [coupé] @ 114,1169
+icône ↑ « Monter » [coupé] @ 282,1169

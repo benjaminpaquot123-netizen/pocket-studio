@@ -1,0 +1,48 @@
+{
+  "siege": "e",
+  "niveau": "2",
+  "options": {
+    "lang": "fr",
+    "device": "phone360",
+    "font": "100",
+    "mode": "simple",
+    "amenee": "remix",
+    "gestes.max": "140",
+    "mission": "remix-voix",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 110,
+    "images": 13,
+    "gestes_premier_son": 44,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 24,
+    "touchers_desactives": 1,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 119,
+    "ecrans_revisites": 30,
+    "defilements_sans_toucher": 8,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 1,
+    "constats_layout": 111,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.4,
+      "simule": 2.4,
+      "jvm": 344.5,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "remix-voix",
+  "resultat": "reussie",
+  "pourquoi": "chanson séparée et un pad « Voix »"
+}

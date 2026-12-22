@@ -1,0 +1,10 @@
+padlive
+dialogue:« Suonare gli effetti live »
+dialogue:tempo_sheet
+dialogue:padlive_pack_fete
+dialogue:padlive_pick
+dialogue:library
+dialogue:« Registra quello che suono »
+dialogue:padlive_settings
+padlive_party
+dialogue:padlive_undo_confirm

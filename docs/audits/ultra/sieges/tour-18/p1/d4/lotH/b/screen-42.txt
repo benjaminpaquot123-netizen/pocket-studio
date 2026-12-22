@@ -1,0 +1,37 @@
+Écran 42 (900x1509)
+dessin @ 450,112
+texte « Part 1 · E · Intro 2 » @ 154,172
+texte « Close » @ 828,184
+texte « 8 bars » @ 57,205
+texte « Done: fade in over E · Intro 2 » @ 166,250
+bouton (étincelles) « Variation » @ 234,322
+bouton (crayon) « Every part » [désactivé] @ 666,322
+bouton (barres de son) « Fill at the end » @ 234,421
+bouton ❚❚ « Break after · 4 bars » @ 666,421
+bouton ❚❚ « Break after · 8 bars » @ 234,520
+bouton (courbe qui monte) « Build-up before · 4 bars » [désactivé] @ 666,520
+bouton (courbe qui monte) « Build-up before · 8 bars » [désactivé] @ 234,619
+bouton (haut-parleur et ondes) « Fade in » @ 666,619
+bouton (haut-parleur et une onde) « Fade out » @ 234,718
+bouton (drapeau) « Add an ending » @ 666,718
+bouton + « Add a Verse » @ 234,817
+texte « Energy: 3 » @ 72,889
+bouton « 1 · pads » @ 87,955
+bouton « 2 · + bass » @ 234,955
+bouton « 3 · + drums » [sélectionné] @ 400,955
+bouton « 4 · all out » @ 564,955
+texte « Length » @ 59,1021
+champ « bars » contenu « 8 » @ 364,1100
+icône ✕ @ 411,1107
+icône − @ 60,1100
+icône + @ 141,1100
+texte « ×2 » @ 229,1100
+texte « OK » [désactivé] @ 499,1100
+texte « Part » @ 45,1179
+icône (crayon) « Rename » @ 100,1245
+icône ↑ « Move up » [désactivé] @ 262,1245
+icône ↓ « Move down » @ 441,1245
+icône (deux feuilles) « Duplicate » @ 626,1245
+icône + « Insert after » @ 115,1317
+icône (poubelle) « Remove » @ 288,1317
+bouton (curseurs) « What's playing » › @ 450,1410

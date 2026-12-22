@@ -1,0 +1,55 @@
+Écran 22 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « Intro batt. 4/104 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Linea del tempo » [sélectionné] @ 117,183
+onglet « Parti » @ 268,183
+bouton » [sélectionné] @ 360,183
+bouton (flèches en boucle) @ 432,183
+icône (courbe) [sélectionné] @ 507,183
+icône (quatre coins) @ 580,183
+texte « Parti » @ 41,245
+texte « Battute » @ 54,285
+dessin @ 395,262
+icône (loupe +) @ 562,310
+icône (loupe −) @ 562,382
+icône (flèches vers les coins) @ 562,454
+texte « Batteria » @ 66,327
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,370
+bouton (casque) [état « disattivo »] @ 125,370
+texte « Lead » @ 51,411
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,454
+bouton (casque) [état « disattivo »] @ 125,454
+bouton (courbe) « Mandata reverb » [coupé] @ 87,491
+dessin « Linea del tempo: 26 passaggi · 9 parti diverse, 6 tracce » [coupé] @ 395,407
+bouton (boussole) « Guida  · La cassa: suono, pattern, dove suona 28 % » ⌄ [état « aperto »] @ 308,547
+texte « CAPITOLO 1 · I SUONI E I PATTERN » @ 308,625
+texte « La cassa: suono, pattern, dove suona » @ 308,691
+texte « I cinque colpi “bum, bum, bum-bum-bum”: la firma dello stile. » @ 308,775
+texte « → » @ 61,841
+texte « Tocca a te: ascolta questo suono da solo, poi decidi. » @ 197,874
+bouton ▶ « Ascolta da solo » @ 449,874
+bouton « Tieni questo suono » @ 308,979
+texte « Fa il suo lavoro: passiamo al prossimo. » @ 223,1034
+texte « ↓ Più in basso » @ 153,1089
+texte « ↓ Le scelte » @ 462,1089
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » [désactivé] @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ■ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

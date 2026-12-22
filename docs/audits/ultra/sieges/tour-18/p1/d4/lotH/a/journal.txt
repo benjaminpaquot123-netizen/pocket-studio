@@ -1,0 +1,521 @@
+#0 SIEGE lang=it device=phone411 font=100 mode=pro theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=9.8 simule_s=2.4 jvm_s=20.0 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 308 829 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 3f2679ded8 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 308 373
+#1 DOIGT remix_pick « Scegli una canzone »
+#2 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE ec2b536e30 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « Non sei in Wi-Fi: questi 174 MB verranno presi dal tuo traffico dati. » 3.59:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « Scegli la canzone, poi scarica il modello » 3.72:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « Più tardi » 2.00:1 (needs 4.5:1, 14 sp)
+#2 > touche 337 796
+#2 DOIGT remix_model_ask_ok « Scegli la canzone, poi scarica il modell »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 0313efe196 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 60
+#4 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE b2da19d955 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Un brano vuoto; la canzone importata ti aspetta nel Remix per prenderne dei passaggi. » 4.14:1 (needs 4.5:1, 13 sp)
+#4 LAYOUT CONTRAST « In un brano esistente » 2.11:1 (needs 3.0:1, 14 sp)
+#4 LAYOUT CONTRAST « Scegli quale: la canzone arriva nel suo Remix. » 3.70:1 (needs 4.5:1, 13 sp)
+#4 LAYOUT CONTRAST « Consigliato » 2.53:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « Un nuovo brano al suo tempo e nella sua tonalità (120 BPM, La minore), con le sue tracce pronte. » 3.50:1 (needs 4.5:1, 13 sp)
+#4 > touche 308 679
+#4 DOIGT remix_dest_existing « In un brano esistente »
+#5 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE ddd7534e31 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 506 799
+#5 DOIGT remix_dest_back «  Indietro »
+#6 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE b2da19d955 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 308 830
+#6 DOIGT remix_dest_build « Consigliato »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE a0a94524c9 | project=p-662cdec3 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#7 LAYOUT CUT « Canzone: Ma chanson préférée » ellipsized (« … »)
+#7 LAYOUT CONTRAST « Canzone: Ma chanson préférée » 3.41:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « Effetti » 4.30:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « Parti dalla battuta 1 della canzone » 4.18:1 (needs 4.5:1, 14 sp)
+#7 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#7 > touche 557 258
+#7 DOIGT audio_page_3 « Genera »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 8c21d88d2d | project=p-662cdec3 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « Genera » 4.03:1 (needs 4.5:1, 14 sp)
+#8 > touche 48 1155
+#8 DOIGT thumb_projects « I miei progetti »
+#9 ROUTE dialogue:projects | MODE pro | EMPREINTE cc3380ba87 | project=p-662cdec3 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 308 243
+#9 DOIGT project_new «   Nuovo brano: stile, demo o vuoto »
+#10 ROUTE dialogue:new_project | MODE pro | EMPREINTE 24fea400c6 | project=p-662cdec3 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 308 1155
+#10 DOIGT start_others « Altri modi per iniziare »
+#11 ROUTE dialogue:new_project | MODE pro | EMPREINTE 015e215398 | project=p-662cdec3 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 474 1305
+#11 DOIGT scroll_hint « ↓ Più in basso »
+#12 ROUTE dialogue:new_project | MODE pro | EMPREINTE 17b9670e61 | project=p-662cdec3 no tuto
+#12 SON Son : rien ne joue.
+#12 > glisse 308 1200 308 300
+#12 DOIGT rien (texte « Un tocco, un brano completo da 2 a 6 min »)
+#13 ROUTE dialogue:new_project | MODE pro | EMPREINTE de92a36099 | project=p-662cdec3 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 308 567
+#13 DOIGT quick_family_Bass music « Bass music »
+#14 ROUTE dialogue:new_project | MODE pro | EMPREINTE 6ccfc2b6c9 | project=p-662cdec3 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « 174 BPM · 5 min » 2.91:1 (needs 4.5:1, 13 sp)
+#14 LAYOUT CONTRAST «  Crea il brano » 3.63:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT CONTRAST « 140 BPM · 5 min » 2.91:1 (needs 4.5:1, 13 sp)
+#14 > glisse 308 1200 308 250
+#14 DOIGT quick_style_dubstep « Dubstep »
+#15 ROUTE dialogue:new_project | MODE pro | EMPREINTE 1b26fc3b29 | project=p-662cdec3 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « 165 BPM · 5 min 30 » 2.91:1 (needs 4.5:1, 13 sp)
+#15 LAYOUT CONTRAST « 140 BPM · 5 min 10 » 2.91:1 (needs 4.5:1, 13 sp)
+#15 > glisse 308 1200 308 250
+#15 DOIGT quick_style_jungle « Jungle »
+#16 ROUTE dialogue:new_project | MODE pro | EMPREINTE fae4657625 | project=p-662cdec3 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « L'antenato della drum & bass, a metà anni '90: una batteria tagliata da vecchi dischi funk, velocissima, su un basso profondo che viene dal reggae. » 4.11:1 (needs 4.5:1, 13 sp)
+#16 > touche 308 695
+#16 DOIGT quick_family_Autres « Altri »
+#17 ROUTE dialogue:new_project | MODE pro | EMPREINTE edb0201347 | project=p-662cdec3 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « 96 BPM · 3 min 30 » 2.91:1 (needs 4.5:1, 13 sp)
+#17 LAYOUT CONTRAST « 105 BPM · 3 min 10 » 2.91:1 (needs 4.5:1, 13 sp)
+#17 > touche 308 599
+#17 DOIGT quick_family_Hip-hop « Hip-hop »
+#18 ROUTE dialogue:new_project | MODE pro | EMPREINTE c75272e6a1 | project=p-662cdec3 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « 140 BPM · 3 min » 2.91:1 (needs 4.5:1, 13 sp)
+#18 LAYOUT CONTRAST « 142 BPM · 3 min » 2.91:1 (needs 4.5:1, 13 sp)
+#18 LAYOUT CONTRAST « 130 BPM · 3 min 10 » 2.91:1 (needs 4.5:1, 13 sp)
+#18 > glisse 308 1250 308 200
+#18 DOIGT quick_style_phonk « Phonk »
+#19 ROUTE dialogue:new_project | MODE pro | EMPREINTE 427423dd7a | project=p-662cdec3 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « 92 BPM · 2 min 50 » 2.91:1 (needs 4.5:1, 13 sp)
+#19 LAYOUT CONTRAST « 84 BPM · 3 min » 2.91:1 (needs 4.5:1, 13 sp)
+#19 > touche 308 984
+#19 DOIGT quick_style_jersey_club « Jersey club »
+#20 ROUTE dialogue:mode_step | MODE pro | EMPREINTE b1dc2eacdd | project=p-662cdec3 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 308 921
+#20 DOIGT mode_card_pro « Pro »
+#21 ROUTE dialogue:? | MODE pro | EMPREINTE 33e6544790 | project=p-c2b4ee55 no tuto
+#21 SON Son : le morceau joue (partie « A »).
+#21 LAYOUT TARGET « Suono di Batteria Muta Batteria attivo » 40 x 22 dp (touch 48 x 48)
+#21 LAYOUT TARGET « Ascolta solo la traccia Batteria disattivo » 40 x 22 dp (touch 48 x 48)
+#21 LAYOUT TARGET « Suono di Lead Muta Lead attivo » 40 x 22 dp (touch 48 x 48)
+#21 LAYOUT TARGET « Ascolta solo la traccia Lead disattivo » 40 x 22 dp (touch 48 x 48)
+#21 LAYOUT TARGET « Suono di Controcanto Muta Controcanto attivo » 40 x 22 dp (touch 48 x 48)
+#21 LAYOUT TARGET « Ascolta solo la traccia Controcanto disattivo » 40 x 22 dp (touch 48 x 48)
+#21 LAYOUT TARGET « Suono di Texture Muta Texture attivo » 40 x 22 dp (touch 48 x 48)
+#21 LAYOUT TARGET « Ascolta solo la traccia Texture disattivo » 40 x 22 dp (touch 48 x 48)
+#21 > attends 5
+#22 ROUTE tab_Structure | MODE pro | EMPREINTE 79046bb768 | project=p-c2b4ee55 no tuto
+#22 SON Son : le morceau joue (partie « A »).
+#22 LAYOUT CONTRAST « CAPITOLO 1 · I SUONI E I PATTERN » 4.30:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « Fa il suo lavoro: passiamo al prossimo. » 4.38:1 (needs 4.5:1, 13 sp)
+#22 > touche 181 1251
+#22 DOIGT tab_Sons « Suoni »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE c96c776e0f | project=p-c2b4ee55 no tuto
+#23 SON Son : le morceau joue (partie « A »).
+#23 LAYOUT CUT « Voix 1 · Voix découpées » ellipsized (« … »)
+#23 LAYOUT CUT «  · La cassa: suono, pattern, dove suona » ellipsized (« … »)
+#23 > touche 380 183
+#23 DOIGT sons_Remix « Remix »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 2a7b29bee4 | project=p-c2b4ee55 no tuto
+#24 SON Son : le morceau joue (partie « A »).
+#24 > touche 308 736
+#24 DOIGT use_3a02635f77d71cd9a979f25b « Suona con il mio brano »
+#25 ROUTE dialogue:song_import | MODE pro | EMPREINTE 9b94c7204f | project=p-c2b4ee55 no tuto
+#25 SON Son : le morceau joue (partie « A »).
+#25 LAYOUT CONTRAST « Ma chanson préférée segue il mio tempo (140 BPM) » 4.10:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « I miei synth e bassi suonano in La minore » 2.05:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « Solo la voce sul mio beat » 1.98:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « Parti » 1.77:1 (needs 3.0:1, 14 sp)
+#25 > touche 431 1186
+#25 DOIGT import_go « Metti nel mio progetto »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 085e3ed6e6 | project=p-c2b4ee55 no tuto
+#26 SON Son : le morceau joue (partie « C ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#26 LAYOUT CONTRAST « Canzone: Ma chanson préférée » 3.36:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « Effetti » 4.24:1 (needs 4.5:1, 14 sp)
+#26 > touche 433 1251
+#26 DOIGT tab_Live « Live »
+#27 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 0608134b8b | project=p-c2b4ee55 no tuto
+#27 SON Son : le morceau joue (partie « C ») ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#27 LAYOUT CUT « Controcanto » ellipsized (« … »)
+#27 LAYOUT OVERLAP « Ma chanson préférée » over the touchable « Vedi le altre tracce » (7 x 19 dp)
+#27 LAYOUT CONTRAST « Nuova versione » 3.34:1 (needs 4.5:1, 13 sp)
+#27 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#27 LAYOUT TARGET « Vedi le altre tracce » 24 x 20 dp (touch 48 x 48)
+#27 > touche 261 817
+#27 DOIGT live_pad_inst:0_5 « Lead · F · Strofa 2 · pronto »
+#28 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE a4d9ee1dad | project=p-c2b4ee55 no tuto
+#28 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#28 > touche 586 335
+#28 DOIGT live_columns_more « Vedi le altre tracce »
+#29 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 24c7af607d | project=p-c2b4ee55 no tuto
+#29 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#29 LAYOUT CONTRAST « Batteria » 1.46:1 (needs 4.5:1, 8 sp)
+#29 > appui-long 571 541
+#29 DOIGT live_pad_remix_1 « Ma chanson préférée · B · Strofa · pront »
+#30 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE bfb6fce5dc | project=p-c2b4ee55 no tuto
+#30 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#30 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#30 > touche 200 642
+#30 DOIGT remix_cell_stem_3 « Voce »
+#31 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE f8fc4f001b | project=p-c2b4ee55 no tuto
+#31 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#31 > tape 541 804 4 300
+#31 DOIGT remix_cell_later « Più tardi »
+#32 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 1050660d79 | project=p-c2b4ee55 no tuto
+#32 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#32 > touche 308 1026
+#32 DOIGT remix_cell_put « Metti nella casella »
+#33 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE d12f5f4171 | project=p-c2b4ee55 no tuto
+#33 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#33 > touche 571 541
+#33 DOIGT live_pad_remix_1 « Ma chanson préférée · B · Strofa · pront »
+#34 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE a7aafc6952 | project=p-c2b4ee55 no tuto
+#34 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#34 > appui-long 571 541
+#34 DOIGT live_pad_remix_1 « Ma chanson préférée · B · Strofa · suona »
+#35 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 8c68fe7a0a | project=p-c2b4ee55 no tuto
+#35 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#35 LAYOUT OVERLAP « Voce nella casella Remix del blocco B. » over the touchable « Chiudi » (253 x 20 dp)
+#35 LAYOUT OVERLAP « Capito » over the touchable « Chiudi » (44 x 20 dp)
+#35 LAYOUT OVERLAP « Capito » floats over the touchable « Annulla » (63 x 30 dp)
+#35 > touche 308 1112
+#35 COUVERT « Voce nella casella Remix del blocco B. » couvre « Annulla »
+#35 REFUS doigt couvert : « Voce nella casella Remix del blocco B. » couvre « Annulla »
+BENCH-FLAG where=gesture:touche n=35 target="remix_cell_cancel « Annulla »" found=oui covered_by="Voce nella casella Remix del blocco B." bounds=39,1080,577,1152 why=doigt-couvert at=308,1112
+#36 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE e77241a8a2 | project=p-c2b4ee55 no tuto
+#36 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#36 > appui-long 571 748
+#36 DOIGT remix_cell_later « Più tardi »
+#37 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 8c68fe7a0a | project=p-c2b4ee55 no tuto
+#37 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#37 > touche 308 1116
+#37 COUVERT « Voce nella casella Remix del blocco B. » couvre « Annulla »
+#37 REFUS doigt couvert : « Voce nella casella Remix del blocco B. » couvre « Annulla »
+BENCH-FLAG where=gesture:touche n=37 target="remix_cell_cancel « Annulla »" found=oui covered_by="Voce nella casella Remix del blocco B." bounds=39,1080,577,1152 why=doigt-couvert at=308,1116
+#38 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE e77241a8a2 | project=p-c2b4ee55 no tuto
+#38 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#38 > touche 534 1137
+#38 DOIGT notice_close « Capito »
+#39 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 9ae75cbb5e | project=p-c2b4ee55 no tuto
+#39 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#39 > touche 308 1116
+#39 DOIGT remix_cell_cancel « Annulla »
+#40 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE d2682f9d57 | project=p-c2b4ee55 no tuto
+#40 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#40 > appui-long 571 748
+#40 DOIGT live_pad_remix_4 « Ma chanson préférée · E · Ritornello 2 · »
+#41 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 70c410556d | project=p-c2b4ee55 no tuto
+#41 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#41 > touche 308 1026
+#41 DOIGT remix_cell_put « Metti nella casella »
+#42 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE d0ff2d0493 | project=p-c2b4ee55 no tuto
+#42 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#42 LAYOUT CUT « Ma chanson préférée · 4 » ellipsized (« … »)
+#42 LAYOUT OVERLAP « Ma chanson préférée nella casella Remix del blocco E. » over the touchable « Ferma la traccia » (11 x 22 dp)
+#42 LAYOUT OVERLAP « Ma chanson préférée nella casella Remix del blocco E. » over the touchable « Ferma la traccia » (44 x 22 dp)
+#42 LAYOUT OVERLAP « Ma chanson préférée nella casella Remix del blocco E. » over the touchable « Ferma la traccia » (12 x 22 dp)
+#42 > appui-long 571 748
+#42 DOIGT live_pad_remix_4 « Ma chanson préférée · E · Ritornello 2 · »
+#43 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE a7023d33ea | project=p-c2b4ee55 no tuto
+#43 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#43 LAYOUT OVERLAP « Ma chanson préférée nella casella Remix del blocco E. » over the touchable « Chiudi » (342 x 40 dp)
+#43 > touche 308 1029
+#43 COUVERT « Ma chanson préférée nella casella Remix del blocco E. » couvre « Tutta la canzone qui »
+#43 REFUS doigt couvert : « Ma chanson préférée nella casella Remix del blocco E. » couvre « Tutta la canzone qui »
+BENCH-FLAG where=gesture:touche n=43 target="remix_cell_clear « Tutta la canzone qui »" found=oui covered_by="Ma chanson préférée nella casella Remix del blocco E." bounds=39,993,577,1065 why=doigt-couvert at=308,1029
+#44 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 67cafbeec5 | project=p-c2b4ee55 no tuto
+#44 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#44 > touche 534 1137
+#44 DOIGT notice_close « Capito »
+#45 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 9c26e84a0d | project=p-c2b4ee55 no tuto
+#45 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#45 > touche 308 1029
+#45 DOIGT remix_cell_clear « Tutta la canzone qui »
+#46 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE f78c011f7b | project=p-c2b4ee55 no tuto
+#46 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#46 > attends 3
+#47 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE a0329f8632 | project=p-c2b4ee55 no tuto
+#47 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#47 > appui-long 571 748
+#47 DOIGT live_pad_remix_4 « Ma chanson préférée · E · Ritornello 2 · »
+#48 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE f6a7e33c91 | project=p-c2b4ee55 no tuto
+#48 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#48 > touche 308 1026
+#48 DOIGT remix_cell_put « Metti nella casella »
+#49 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE aefe26ea80 | project=p-c2b4ee55 no tuto
+#49 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#49 > touche 534 1137
+#49 COUVERT « Ma chanson préférée nella casella Remix del blocco E. » couvre « live_panel_fold »
+#49 REFUS doigt couvert : « Ma chanson préférée nella casella Remix del blocco E. » couvre « live_panel_fold »
+BENCH-FLAG where=gesture:touche n=49 target="live_panel_fold" found=oui covered_by="Ma chanson préférée nella casella Remix del blocco E." bounds=529,1107,589,1167 why=doigt-couvert at=534,1137
+#50 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 1abc940f34 | project=p-c2b4ee55 no tuto
+#50 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#50 > appui-long 571 748
+#50 DOIGT live_pad_remix_4 « Ma chanson préférée · E · Ritornello 2 · »
+#51 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE a7023d33ea | project=p-c2b4ee55 no tuto
+#51 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#51 > touche 308 1029
+#51 COUVERT « Ma chanson préférée nella casella Remix del blocco E. » couvre « Tutta la canzone qui »
+#51 REFUS doigt couvert : « Ma chanson préférée nella casella Remix del blocco E. » couvre « Tutta la canzone qui »
+BENCH-FLAG where=gesture:touche n=51 target="remix_cell_clear « Tutta la canzone qui »" found=oui covered_by="Ma chanson préférée nella casella Remix del blocco E." bounds=39,993,577,1065 why=doigt-couvert at=308,1029
+#52 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 67cafbeec5 | project=p-c2b4ee55 no tuto
+#52 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#52 > touche 534 1137
+#52 DOIGT notice_close « Capito »
+#53 ROUTE remix_cell_menu/tab_Live | MODE pro | EMPREINTE 9c26e84a0d | project=p-c2b4ee55 no tuto
+#53 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#53 > touche 308 1029
+#53 DOIGT remix_cell_clear « Tutta la canzone qui »
+#54 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE b1b94076b6 | project=p-c2b4ee55 no tuto
+#54 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#54 > touche 568 42
+#54 DOIGT live_record « Registra la performance »
+#55 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE c2f6e42f3e | project=p-c2b4ee55 no tuto
+#55 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#55 > touche 322 1137
+#55 DOIGT live_tab_Notes « Note »
+#56 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 1d66bf2acd | project=p-c2b4ee55 no tuto
+#56 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#56 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « Le tue note si aggiungono al loop della parte che suona la traccia, come un looper, ognuna sulla sua semicroma. » 3.42:1 (needs 4.5:1, 13 sp)
+#56 LAYOUT CONTRAST « 1 » 3.00:1 (needs 4.5:1, 12 sp)
+#56 LAYOUT CONTRAST « 2 » 3.22:1 (needs 4.5:1, 12 sp)
+#56 LAYOUT CONTRAST « 3 » 3.22:1 (needs 4.5:1, 12 sp)
+#56 LAYOUT CONTRAST « 4 » 3.22:1 (needs 4.5:1, 12 sp)
+#56 LAYOUT CONTRAST « 5 » 3.22:1 (needs 4.5:1, 12 sp)
+#56 LAYOUT CONTRAST « 6 » 3.17:1 (needs 4.5:1, 12 sp)
+#56 LAYOUT CONTRAST « 7 » 3.22:1 (needs 4.5:1, 12 sp)
+#56 LAYOUT CONTRAST « 8 » 3.00:1 (needs 4.5:1, 12 sp)
+#56 > touche 211 867
+#56 DOIGT live_notes_track_1 « Controcanto »
+#57 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE f933f5c9cd | project=p-c2b4ee55 no tuto
+#57 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#57 > touche 197 1123
+#57 DOIGT live_note_68 « La♭ 3 »
+#58 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE c90246c91e | project=p-c2b4ee55 no tuto
+#58 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière ; 1 note du synthé.
+#58 > tape 345 1123 3 400
+#58 DOIGT live_note_72 « Do 4 »
+#59 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE a2118cee78 | project=p-c2b4ee55 no tuto
+#59 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière ; 3 notes du synthé.
+#59 > touche 565 951
+#59 DOIGT dans:live_notes
+#60 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 3f7195a8af | project=p-c2b4ee55 no tuto
+#60 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#60 > touche 196 951
+#60 DOIGT live_notes_piano « Tastiera »
+#61 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE c5b33d6565 | project=p-c2b4ee55 no tuto
+#61 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#61 LAYOUT OVERLAP « Do » over the touchable « Do# 4 Suona » (4 x 18 dp)
+#61 LAYOUT OVERLAP « Do » over the touchable « Do# 5 Suona » (4 x 18 dp)
+#61 LAYOUT TARGET « Do# 4 Suona » 18 x 78 dp (touch 48 x 78)
+#61 LAYOUT TARGET « Re# 4 Suona » 18 x 78 dp (touch 48 x 78)
+#61 LAYOUT TARGET « Sol# 4 Suona » 18 x 78 dp (touch 48 x 78)
+#61 LAYOUT TARGET « La# 4 Suona » 18 x 78 dp (touch 48 x 78)
+#61 LAYOUT TARGET « Do# 5 Suona » 18 x 78 dp (touch 48 x 78)
+#61 LAYOUT TARGET « Re# 5 Suona » 18 x 78 dp (touch 48 x 78)
+#61 LAYOUT TARGET « Sol# 5 Suona » 18 x 78 dp (touch 48 x 78)
+#61 LAYOUT TARGET « La# 5 Suona » 18 x 78 dp (touch 48 x 78)
+#61 > touche 78 1140
+#61 DOIGT rien
+#62 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE e6db5cc367 | project=p-c2b4ee55 no tuto
+#62 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#62 > touche 330 1150
+#62 DOIGT live_note_84 « Do 5 »
+#63 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 8e7a429564 | project=p-c2b4ee55 no tuto
+#63 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière ; 1 note du synthé.
+#63 > touche 433 951
+#63 DOIGT dans:live_notes
+#64 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 1f1a9a7ab2 | project=p-c2b4ee55 no tuto
+#64 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#64 LAYOUT OVERLAP « Do » over the touchable « Do# 3 Suona » (4 x 18 dp)
+#64 LAYOUT TARGET « Do# 3 Suona » 18 x 78 dp (touch 48 x 78)
+#64 LAYOUT TARGET « Re# 3 Suona » 18 x 78 dp (touch 48 x 78)
+#64 LAYOUT TARGET « Sol# 3 Suona » 18 x 78 dp (touch 48 x 78)
+#64 LAYOUT TARGET « La# 3 Suona » 18 x 78 dp (touch 48 x 78)
+#64 > touche 391 786
+#64 DOIGT live_tab_Acide « Acid 303 »
+#65 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 017a0d36a3 | project=p-c2b4ee55 no tuto
+#65 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#65 > touche 45 478
+#65 DOIGT live_row_1 « B »
+#66 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 77b39573bd | project=p-c2b4ee55 no tuto
+#66 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#66 > attends 4
+#67 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE a0bed541a8 | project=p-c2b4ee55 no tuto
+#67 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#67 > touche 548 186
+#67 DOIGT live_take_end « ■ Fine »
+#68 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE ed991dd23f | project=p-c2b4ee55 no tuto
+#68 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#68 LAYOUT CUT « Brano scritto: 2 parti, 0 parametri » lines dropped (more lines than room)
+#68 > touche 181 1251
+#68 DOIGT tab_Sons « Suoni »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE dd1a20520f | project=p-c2b4ee55 no tuto
+#69 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#69 > glisse 550 183 100 183
+#69 DOIGT sons_Remix « Ma chanson préférée »
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 3ff1a393c1 | project=p-c2b4ee55 no tuto
+#70 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#70 > glisse 580 183 50 183
+#70 DOIGT track_2 « Texture »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 604ce9f0e7 | project=p-c2b4ee55 no tuto
+#71 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#71 > touche 510 183
+#71 DOIGT track_add «  Traccia »
+#72 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 4508dce29e | project=p-c2b4ee55 no tuto
+#72 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#72 LAYOUT CONTRAST « Acid 303 » 1.20:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « Il basso che squittisce dell'acid house, casella per casella » 4.10:1 (needs 4.5:1, 12 sp)
+#72 LAYOUT CONTRAST « Accordi (pad) » 1.69:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « Arpeggio » 4.41:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST «   Voce (microfono): canta o rappa sul brano » 1.76:1 (needs 4.5:1, 14 sp)
+#72 > touche 308 337
+#72 DOIGT track_add_acid « Acid 303 »
+#73 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f85113572f | project=p-c2b4ee55 no tuto
+#73 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#73 > touche 308 405
+#73 DOIGT acid_generate « Generami un pattern »
+#74 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f3212d00ad | project=p-c2b4ee55 no tuto
+#74 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#74 LAYOUT CONTRAST « Fa » 4.34:1 (needs 4.5:1, 12 sp)
+#74 LAYOUT CONTRAST « Do » 4.30:1 (needs 4.5:1, 12 sp)
+#74 LAYOUT CONTRAST « ↑ » 2.44:1 (needs 4.5:1, 11 sp)
+#74 LAYOUT CONTRAST « ↑ » 3.79:1 (needs 4.5:1, 11 sp)
+#74 LAYOUT CONTRAST « Re# » 4.36:1 (needs 4.5:1, 12 sp)
+#74 LAYOUT CONTRAST « ↑ » 2.48:1 (needs 4.5:1, 11 sp)
+#74 LAYOUT CONTRAST « Fa » 4.36:1 (needs 4.5:1, 12 sp)
+#74 LAYOUT CONTRAST « Do » 4.36:1 (needs 4.5:1, 12 sp)
+#74 > touche 433 1251
+#74 DOIGT tab_Live « Live »
+#75 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 4463813482 | project=p-c2b4ee55 no tuto
+#75 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#75 > touche 408 1137
+#75 DOIGT live_tab_Acide « Acid 303 »
+#76 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 2b75f6c695 | project=p-c2b4ee55 no tuto
+#76 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#76 LAYOUT CONTRAST « D » 2.19:1 (needs 3.0:1, 16 sp)
+#76 > glisse 220 930 500 890
+#76 DOIGT rien
+#77 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 7b9735dce1 | project=p-c2b4ee55 no tuto
+#77 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#77 > glisse 158 1130 250 1130
+#77 DOIGT live_acid_2 « Inviluppo »
+#78 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE a91db4044f | project=p-c2b4ee55 no tuto
+#78 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#78 > glisse 307 1160 307 900
+#78 DOIGT rien
+#79 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 1e8873b427 | project=p-c2b4ee55 no tuto
+#79 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#79 LAYOUT CONTRAST « Inviluppo » 3.53:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « Durata » 3.21:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « Accento » 3.49:1 (needs 4.5:1, 14 sp)
+#79 > glisse 408 1044 520 1044
+#79 DOIGT live_acid_3 « Durata »
+#80 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE ab80202ba6 | project=p-c2b4ee55 no tuto
+#80 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#80 LAYOUT CONTRAST « Durata » 3.52:1 (needs 4.5:1, 14 sp)
+#80 > glisse 183 1140 270 1140
+#80 DOIGT live_acid_4 « Accento »
+#81 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE e52c92ef9e | project=p-c2b4ee55 no tuto
+#81 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#81 LAYOUT CONTRAST « Accento » 3.57:1 (needs 4.5:1, 14 sp)
+#81 > glisse 408 1140 500 1140
+#81 DOIGT live_acid_7 « Saturazione »
+#82 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 87020df325 | project=p-c2b4ee55 no tuto
+#82 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#82 LAYOUT CONTRAST « Saturazione » 3.49:1 (needs 4.5:1, 14 sp)
+#82 > touche 382 186
+#82 DOIGT live_take_append « Aggiungi dopo »
+#83 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 7695c2994b | project=p-c2b4ee55 no tuto
+#83 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#83 LAYOUT CONTRAST « Aggiungi dopo » 3.34:1 (needs 4.5:1, 13 sp)
+#83 > touche 568 42
+#83 DOIGT live_record « Registra la performance »
+#84 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 70ac69421c | project=p-c2b4ee55 no tuto
+#84 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#84 > touche 303 786
+#84 DOIGT live_tab_Notes « Note »
+#85 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 6300b94586 | project=p-c2b4ee55 no tuto
+#85 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#85 > tape 197 1123 4 250
+#85 DOIGT live_note_68 « La♭ 3 »
+#86 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE c8d6b2485a | project=p-c2b4ee55 no tuto
+#86 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière ; 4 notes du synthé.
+#86 > touche 493 1123
+#86 DOIGT live_note_75 « Mi♭ 4 »
+#87 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 3c85620b54 | project=p-c2b4ee55 no tuto
+#87 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière ; 1 note du synthé.
+#87 > touche 548 186
+#87 DOIGT live_take_end « ■ Fine »
+#88 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE f593e10cf4 | project=p-c2b4ee55 no tuto
+#88 SON Son : la musique du projet joue en boucle ; avec la chanson « Ma chanson préférée » entière.
+#88 LAYOUT CUT « Brano scritto: 1 parte, 0 parametri » lines dropped (more lines than room)
+#88 LAYOUT CONTRAST « 1 » 3.03:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « 2 » 3.20:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « 3 » 3.20:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « 4 » 3.20:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « 5 » 3.20:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « 6 » 3.20:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « 8 » 3.03:1 (needs 4.5:1, 12 sp)
+#88 > touche 123 42
+#88 DOIGT live_play « Ferma »
+#89 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 1e465f4d58 | project=p-c2b4ee55 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 456 186
+#89 DOIGT live_take_versions « Versioni »
+#90 ROUTE dialogue:versions_sheet | MODE pro | EMPREINTE 7f1f7756e8 | project=p-c2b4ee55 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT OVERLAP « Versioni del brano » over the touchable « Chiudi pannello » (192 x 28 dp)
+#90 LAYOUT OVERLAP « Chiudi » over the touchable « Chiudi pannello » (45 x 20 dp)
+#90 LAYOUT OVERLAP « Ogni take Live crea una nuova versione: la vecchia resta qui. “Riporta” la ripristina e conserva quella attuale al suo posto. » over the touchable « Chiudi pannello » (367 x 36 dp)
+#90 LAYOUT OVERLAP « Il brano attuale » over the touchable « Chiudi pannello » (100 x 20 dp)
+#90 LAYOUT OVERLAP « 3 passaggi · 2 parti diverse · 20 batt. » over the touchable « Chiudi pannello » (252 x 17 dp)
+#90 LAYOUT OVERLAP « Prima della take delle 15:32 » over the touchable « Chiudi pannello » (183 x 20 dp)
+#90 LAYOUT OVERLAP « 2 parti · 16 batt. » over the touchable « Chiudi pannello » (110 x 17 dp)
+#90 LAYOUT OVERLAP « Riporta » over the touchable « Chiudi pannello » (50 x 20 dp)
+#90 LAYOUT OVERLAP « Prima della take delle 15:31 » over the touchable « Chiudi pannello » (181 x 20 dp)
+#90 LAYOUT OVERLAP « 26 passaggi · 9 parti diverse · 104 batt. » over the touchable « Chiudi pannello » (196 x 33 dp)
+#90 LAYOUT CONTRAST « Riporta » 3.63:1 (needs 4.5:1, 14 sp)
+#90 > retour
+#90 RETOUR
+#91 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 1e465f4d58 | project=p-c2b4ee55 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 325 186
+#91 DOIGT live_take_listen « Ascolta »
+#92 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 6eab90ea69 | project=p-c2b4ee55 no tuto
+#92 SON Son : le morceau joue (partie « B ») ; avec la chanson « Ma chanson préférée » entière — la voix chante en ce moment.
+#92 LAYOUT CONTRAST « Ascolta » 3.84:1 (needs 4.5:1, 14 sp)
+#92 > appui-long 189 479
+#92 DOIGT live_pad_acid_1 « Acid 303 · B · Strofa · suona »
+#93 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE cc3e5d8062 | project=p-c2b4ee55 no tuto
+#93 SON Son : le morceau joue (partie « B ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#93 LAYOUT LABEL « live_full_cell_scrim » touchable without text nor description
+#93 > retour
+#93 RETOUR
+#94 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 4ece17f3ad | project=p-c2b4ee55 no tuto
+#94 SON Son : le morceau joue (partie « B ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant.
+#94 > touche 123 42
+#94 DOIGT top_projects « Jersey club »
+#95 ROUTE dialogue:projects | MODE pro | EMPREINTE 1e710fa4a5 | project=p-c2b4ee55 no tuto
+#95 SON Son : rien ne joue.
+#95 > fin
+#95 BENCH-VERDICT ok where=seat.fin
+#95 FIN : fin

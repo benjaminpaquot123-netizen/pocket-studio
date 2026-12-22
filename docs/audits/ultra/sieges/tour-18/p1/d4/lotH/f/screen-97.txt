@@ -1,0 +1,37 @@
+Écran 97 (1200x540)
+bouton ✕ @ 54,54
+bouton ▶ @ 1146,54
+onglet « A » [sélectionné] @ 483,54
+onglet « B » @ 561,54
+onglet « C » @ 639,54
+onglet « D » @ 717,54
+bouton « Loop di cassa » @ 155,133
+bouton « Clap » @ 451,133
+bouton « Loop Acid 303 » @ 747,133
+bouton « Loop di basso » @ 1043,133
+bouton « Tromba da DJ » @ 155,199
+bouton « Laser » @ 451,199
+bouton « Sirena » @ 747,199
+bouton « Grido “Go go go!” » @ 1043,199
+bouton « Kick » @ 155,265
+bouton « Rullante » @ 451,265
+bouton « Hi-hat » @ 747,265
+bouton « Hi-hat aperto » @ 1043,265
+bouton « Build-up » @ 155,331
+bouton « Impact » @ 451,331
+bouton « Discesa » @ 747,331
+bouton « Tromba lunga » @ 1043,331
+bouton ■ « Ferma tutto » @ 63,418
+bouton @ 296,419
+texte « Eco » @ 296,407
+texte « in uscita » @ 296,434
+bouton @ 654,419
+texte « Discesa » @ 654,407
+texte « frenata » @ 654,434
+bouton @ 1012,419
+texte « Balbettio » @ 1012,407
+texte « 1/16 » @ 1012,434
+texte « ●  REC » @ 972,510
+texte « ✎  Annota » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modalità feedback » @ 468,510

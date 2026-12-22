@@ -1,0 +1,51 @@
+Écran 71 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône (flèches en boucle) « Strofa in loop batt. 8/8 » ▾ @ 249,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+bouton « Controcanto Pluck » [coupé] @ 31,183
+bouton « Texture Soffio » @ 111,183
+bouton « Riser Synth » @ 232,183
+bouton « Voce Kick it 1 » @ 354,183
+bouton + «  Traccia » @ 510,183
+image ← @ 10,184
+image → @ 605,184
+onglet « Tracce audio » @ 101,258
+onglet « Remix » [sélectionné] @ 258,258
+onglet « Accordatore » @ 412,258
+onglet « Genera » [coupé] @ 557,258
+image › @ 601,258
+titre « Canzone: Ma chanson préférée » @ 178,360
+bouton ■ «  Ferma » @ 401,372
+texte « Effetti » @ 530,372
+texte « 0:00 / 0:40 · partenza » @ 154,387
+texte « Tonalità: il tuo brano in Fa minore, la canzone importata in La minore » @ 308,447
+bouton (barres de son) «  Apri il tabellone delle tracce » @ 308,522
+texte « La canzone importata (120 BPM) si aggancia al tempo del tuo brano (140 BPM), senza cambiare intonazione. » @ 223,618
+bouton [allumé] @ 495,606
+texte « Allinea al tempo » @ 495,654
+texte « La canzone entra alla battuta 1, all'inizio di “Ritornello”. » @ 308,708
+texte « Trascina la canzone sul tuo brano, o mettila all'inizio di: » @ 294,859
+bouton « Inizio » [sélectionné] @ 95,921
+bouton « Strofa » @ 212,921
+bouton ✂ «  Taglia il brano » @ 308,996
+bouton (boussole) « Guida  · La durata e la griglia di 8 battute 26 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ■ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

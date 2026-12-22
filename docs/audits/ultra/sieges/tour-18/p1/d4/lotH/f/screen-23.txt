@@ -1,0 +1,118 @@
+Écran 23 (1200x540)
+icône ← @ 51,45
+bouton ■ @ 858,45
+icône − @ 936,45
+texte « 120 BPM » @ 997,45
+icône + @ 1059,45
+texte « REC » @ 1140,45
+texte « Pad Live » @ 431,45
+bouton « ? » @ 800,45
+bouton [allumé] @ 203,126
+dessin « Impostazioni del pad, pad A1 » @ 176,110
+image (curseurs) @ 176,110
+texte « loop » @ 221,107
+texte « Batteria » @ 199,141
+bouton @ 305,126
+dessin « Impostazioni del pad, pad A2 » @ 278,110
+image (curseurs) @ 278,110
+texte « loop » @ 323,107
+texte « Basso » @ 294,141
+bouton @ 407,126
+dessin « Impostazioni del pad, pad A3 » @ 380,110
+image (curseurs) @ 380,110
+texte « loop » @ 425,107
+texte « Stab » @ 390,141
+bouton @ 509,126
+dessin « Impostazioni del pad, pad A4 » @ 482,110
+image (curseurs) @ 482,110
+texte « colpo » @ 527,107
+texte « Impact » @ 502,141
+bouton ▶ @ 585,126
+bouton @ 203,205
+dessin « Impostazioni del pad, pad A5 » @ 176,189
+image (curseurs) @ 176,189
+texte « loop » @ 221,186
+texte « Sub drop » @ 202,221
+bouton @ 305,205
+dessin « Impostazioni del pad, pad A6 » @ 278,189
+image (curseurs) @ 278,189
+texte « loop » @ 323,186
+texte « Brano 4 battute » @ 305,224
+bouton @ 407,205
+texte « + » @ 407,206
+bouton @ 509,205
+texte « + » @ 509,206
+bouton ▶ @ 585,205
+bouton @ 203,284
+dessin « Impostazioni del pad, pad A9 » @ 176,268
+image (curseurs) @ 176,268
+texte « colpo » @ 221,265
+texte « Laser » @ 190,299
+bouton @ 305,284
+dessin « Impostazioni del pad, pad A10 » @ 278,268
+image (curseurs) @ 278,268
+texte « colpo » @ 323,265
+texte « Build-up » @ 302,300
+bouton @ 407,284
+dessin « Impostazioni del pad, pad A11 » @ 380,268
+image (curseurs) @ 380,268
+texte « colpo » @ 425,265
+texte « Impact » @ 400,299
+bouton @ 509,284
+dessin « Impostazioni del pad, pad A12 » @ 482,268
+image (curseurs) @ 482,268
+texte « colpo » @ 527,265
+texte « Laser triplo » @ 506,302
+bouton ▶ @ 585,284
+bouton @ 203,363
+dessin « Impostazioni del pad, pad A13 » @ 176,347
+image (curseurs) @ 176,347
+texte « colpo » @ 221,344
+texte « Scarica elettrica » @ 203,382
+bouton @ 305,363
+dessin « Impostazioni del pad, pad A14 » @ 278,347
+image (curseurs) @ 278,347
+texte « colpo » @ 323,344
+texte « Discesa » @ 302,378
+bouton @ 407,363
+dessin « Impostazioni del pad, pad A15 » @ 380,347
+image (curseurs) @ 380,347
+texte « colpo » @ 425,344
+texte « “Level up!” » @ 407,381
+bouton @ 509,363
+dessin « Impostazioni del pad, pad A16 » @ 482,347
+image (curseurs) @ 482,347
+texte « tieni » @ 527,344
+texte « Sirena » @ 500,378
+bouton ▶ @ 585,363
+bouton [coupé] @ 828,122
+texte « Filtro » [coupé] @ 828,103
+texte « grave ↔ acuto » @ 828,122
+bouton [coupé] @ 972,122
+texte « Eco » [coupé] @ 972,101
+texte « in uscita » @ 972,122
+bouton [coupé] @ 1116,122
+texte « Rullata » [coupé] @ 1116,101
+texte « 1/16 » @ 1116,122
+bouton @ 828,209
+texte « Build-up » @ 828,197
+texte « 4 battute » @ 828,224
+bouton @ 972,209
+texte « Discesa » @ 972,197
+texte « frenata » @ 972,224
+bouton @ 1116,209
+texte « Balbettio » @ 1116,197
+texte « 1/16 » @ 1116,224
+bouton ↶ « Annulla » @ 829,305
+bouton (quatre carrés) « Blocchi » @ 972,305
+bouton (curseurs) « Effetti » @ 1115,305
+bouton (cotillons) « Pad grandi » @ 852,386
+bouton (trois points reliés) « Condividi » @ 1040,386
+bouton « ? » @ 1160,386
+bouton ■ « Ferma tutto » [coupé] @ 811,458
+bouton « Registra quello che suono » [coupé] @ 939,458
+bouton ⌃ « Meno » [coupé] @ 1101,458
+texte « ●  REC » @ 972,510
+texte « ✎  Annota » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modalità feedback » @ 468,510

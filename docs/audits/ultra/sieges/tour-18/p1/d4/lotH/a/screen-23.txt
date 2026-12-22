@@ -1,0 +1,40 @@
+Écran 23 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « Intro batt. 5/104 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Batteria 16 pad » @ 79,183
+onglet « Voce Microfono » @ 232,183
+onglet « Remix Separa » @ 380,183
+bouton « Lead Voix 1 · Voix découpées » [coupé] @ 522,183
+image → @ 605,184
+onglet « Tracce audio » @ 81,258
+onglet « Remix » @ 229,258
+onglet « Accordatore » @ 383,258
+onglet « Genera » [sélectionné] @ 536,258
+image › @ 15,258
+titre « CREA UN SUONO CON UNA FRASE » @ 263,357
+bouton « ? » @ 462,357
+texte « Scrivi cosa vuoi sentire (“drum loop”, “warm pad”…) e l'app lo crea. Prima serve il modello: 858 MB, una volta sola. Meglio in Wi-Fi. » @ 308,436
+bouton « Scarica il modello (858 MB) » @ 308,529
+texte « Powered by Stability AI · Stable Audio Open Small, licenza Stability AI Community. Il suono viene creato sul dispositivo, senza internet. » @ 308,647
+bouton (boussole) « Guida  · La cassa: suono, pattern, dove suona 28 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » [désactivé] @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ■ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

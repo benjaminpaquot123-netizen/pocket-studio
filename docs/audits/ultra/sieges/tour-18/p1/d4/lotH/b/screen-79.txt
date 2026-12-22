@@ -1,0 +1,22 @@
+Écran 79 (900x1509)
+icône ← @ 54,48
+texte « New song » @ 486,48
+image ♪ @ 0,0
+bouton « Other ways to start All styles · Starter beat · Demos · Remix · Import a song » ⌃ @ 450,133
+titre « START FROM A STYLE » @ 149,204
+texte « One tap, a whole song of 2 to 6 minutes depending on the style, ready to listen to. » @ 424,246
+bouton (lune) « Calm (Chill, Lo-fi) 6 styles » ⌄ [état « closed »] @ 450,318
+bouton (éclair) « Techno 10 styles » ⌄ [état « closed »] @ 450,414
+bouton (disque) « House 9 styles » ⌄ [état « closed »] @ 450,510
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « closed »] @ 450,606
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « closed »] @ 450,702
+bouton ♪ « Other 4 styles » ⌄ [état « closed »] @ 450,798
+bouton (barres de son) « Starter beat A beat and an acid line ready to roll. » → @ 450,904
+titre « LISTEN TO A DEMO » @ 134,999
+bouton « Acid house 126 BPM, two blocks and a song: 4/4 drums and a rising acid line. » → @ 450,1077
+bouton ▶ @ 69,1077
+bouton « Funk in G minor 111 BPM, funky groove, synth chords and a soft Acid 303. » → @ 450,1194
+bouton ▶ @ 69,1194
+bouton « Chill 88 BPM, relaxed beat and electric piano over a melancholic progression. » → @ 450,1311
+bouton ▶ @ 69,1311
+bouton (disque) « Extract the vocals from a song The app splits a song into drums, bass, vocals and the rest: play it again your way. » → @ 450,1437

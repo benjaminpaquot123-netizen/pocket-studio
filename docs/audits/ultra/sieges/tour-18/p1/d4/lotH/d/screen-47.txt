@@ -1,0 +1,54 @@
+Écran 47 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+icône « B 小節 2/5 » ▾ @ 218,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+bouton « ? » @ 99,195
+icône (étincelles) «  パッドのエフェクト » @ 429,195
+texte « 音量 » @ 57,195
+texte « ドラム » @ 84,275
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 57,358
+bouton (casque) [état « オフ »] @ 111,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,430] @ 84,481
+texte « +0.0 » @ 84,585
+texte « Acid 303 » @ 204,275
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 177,358
+bouton (casque) [état « オフ »] @ 231,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,430] @ 204,481
+texte « +0.0 » @ 204,585
+texte « シンセ » @ 324,275
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 297,358
+bouton (casque) [état « オフ »] @ 351,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,430] @ 324,481
+texte « +0.0 » @ 324,585
+texte « リミックス » @ 444,275
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 417,358
+bouton (casque) [état « オフ »] @ 471,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 444,430] @ 444,481
+texte « +0.0 » @ 444,585
+bouton › « 音を表示 » @ 84,653
+image (courbe) @ 60,783
+texte « カーブとエフェクト » @ 200,755
+texte « まだ何も動きません。フィルターを開く、音量を上げる… » @ 319,800
+bouton « オートメーション » @ 165,876
+bouton « 鳴っているもの » @ 423,876
+bouton (boussole) « ガイド  · メロディを足そう 35 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ▶ « 曲 » @ 333,1062
+texte « 120 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

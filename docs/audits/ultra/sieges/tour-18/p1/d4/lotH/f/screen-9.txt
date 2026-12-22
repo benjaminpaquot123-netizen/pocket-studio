@@ -1,0 +1,4 @@
+Écran 9 (1200x540)
+texte « Suonare gli effetti live » @ 402,144
+texte « Tieni il dito su un effetto: suona finché premi, poi tutto torna com'era. Filtro e Rullata: sposta il dito in alto per regolare il suono o la velocità dei colpi. Con “Altro”: Build-up (un soffio che sale), Discesa (la musica frena), Balbettio (il suono si spezzetta). » @ 600,252
+texte « Capito » @ 932,384

@@ -1,0 +1,24 @@
+Écran 20 (900x1509)
+icône ← [désactivé] @ 54,48
+texte « New song » @ 486,48
+image ♪ @ 81,159
+texte « A style in one touch » @ 299,144
+texte « Touch a style: a whole song, ready to hear. » @ 354,180
+bouton « Techno » [désactivé] @ 122,252
+dessin @ 78,252
+bouton « House » [désactivé] @ 272,252
+bouton « Trap » [désactivé] @ 389,252
+bouton « Pop » [désactivé] @ 493,252
+bouton « Lo-fi hip-hop » [désactivé] @ 641,252
+bouton « Dubstep » [désactivé] @ 109,336
+bouton (éclair) « Make me a song Pick a style: the app makes the song, the Guide helps you finish it. » → [désactivé] @ 450,483
+texte « Song name: Night at the museum  ✎ » [désactivé] @ 450,606
+bouton (chapeau de diplômé) « I'm learning You make the whole song yourself, step by step: I explain and I check. » → [désactivé] @ 450,732
+bouton (crayon) « I'll start from scratch No notes yet: a drum kit and a synth are waiting for yours. » → [désactivé] @ 450,894
+texte « Empty song's style: No style ▾ » [désactivé] @ 202,1017
+bouton « Other ways to start All styles · Starter beat · Demos · Remix · Import a song » ⌃ @ 450,1105
+titre « START FROM A STYLE » @ 149,1176
+texte « One tap, a whole song of 2 to 6 minutes depending on the style, ready to listen to. » @ 424,1218
+bouton (lune) « Calm (Chill, Lo-fi) 6 styles » ⌄ [état « closed »] @ 450,1290
+bouton (éclair) « Techno 10 styles » ⌃ [coupé, état « open »] @ 450,1372
+bouton « ↓ More below » @ 761,1443

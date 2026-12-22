@@ -1,0 +1,7 @@
+Écran 38 (900x1509)
+texte « What next? » @ 121,610
+texte « To start: tap ▶, then the squares in Rhythm. » @ 278,667
+texte « To share: the Share tab. » @ 165,721
+texte « You'll find this tour again in ⋮ › Help. » @ 231,775
+texte « Back » @ 663,883
+bouton « Let's go! » @ 788,883

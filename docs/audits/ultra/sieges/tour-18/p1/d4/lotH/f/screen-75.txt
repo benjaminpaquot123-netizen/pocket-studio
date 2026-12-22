@@ -1,0 +1,19 @@
+Écran 75 (1200x540)
+texte « Cambia il suono » @ 129,77
+texte « Chiudi » @ 1112,90
+texte « sul pad live 16 » @ 101,108
+onglet (éclair) « Stab e hoover » [sélectionné] @ 141,165
+onglet ◎ « Kick » @ 314,165
+onglet ○ « Rullanti » @ 455,165
+onglet (main) « Clap » @ 597,165
+onglet (points en rond) « Hi-hat chiusi » @ 766,165
+onglet (points en rond) « Hi-hat aperti » @ 977,165
+onglet (disque) « Percussioni » [coupé] @ 1125,165
+icône ← @ 72,240
+texte « Recenti » @ 636,240
+bouton (éclair) « Tromba lunga » @ 315,336
+icône ▶ @ 361,336
+icône ☆ @ 433,336
+bouton « Usa » @ 525,336
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad live 16. » @ 313,409
+bouton « Libreria suoni » [coupé] @ 600,463

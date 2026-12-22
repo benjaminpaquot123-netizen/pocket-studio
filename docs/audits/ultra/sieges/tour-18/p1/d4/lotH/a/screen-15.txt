@@ -1,0 +1,15 @@
+Écran 15 (616x1371)
+icône ← @ 54,48
+texte « Nuovo brano » @ 344,48
+image ♪ @ 0,0
+bouton (étincelles) « Jump up DnB 174 BPM · 5 min La drum & bass dei grandi dancefloor: un basso grasso che ringhia come nel dubstep, su una batteria veloce a 174 BPM.  Crea il brano » [coupé] @ 308,125
+icône (curseurs) « Regola prima di creare » [coupé] @ 192,120
+bouton (étincelles) « Dubstep 140 BPM · 5 min Un basso che fa “wob wob” su un ritmo pesante che sembra suonato al rallentatore: il dubstep originale, nato a Londra verso il 2005, più cupo e più lento di quello di Skrillex.  Crea il brano » @ 308,301
+icône (curseurs) « Regola prima di creare » @ 192,397
+bouton (étincelles) « Liquid DnB 174 BPM · 5 min La drum & bass morbida e calda: lo stesso ritmo veloce, ma con accordi jazzy al piano elettrico e un basso rotondo.  Crea il brano » @ 308,569
+icône (curseurs) « Regola prima di creare » @ 192,652
+bouton (étincelles) « Neurofunk 174 BPM · 5 min La drum & bass più cupa, stile fantascienza: una batteria secca come una macchina e un basso che ruggisce e si contorce senza sosta.  Crea il brano » @ 308,824
+icône (curseurs) « Regola prima di creare » @ 192,907
+bouton (étincelles) « Jungle 165 BPM · 5 min 30 L'antenato della drum & bass, a metà anni '90: una batteria tagliata da vecchi dischi funk, velocissima, su un basso profondo che viene dal reggae.  Crea il brano » @ 308,1079
+icône (curseurs) « Regola prima di creare » @ 192,1162
+bouton (étincelles) « Riddim 140 BPM · 5 min 10 Il dubstep ridotto all'essenziale: un basso che ringhia come un robot ripete la stessa piccola frase, tra i silenzi. La batteria colpisce a metà velocità: la senti due volte più lenta del suo tempo.  Crea il brano » [coupé] @ 308,1286

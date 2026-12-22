@@ -1,0 +1,10 @@
+Écran 4 (900x1509)
+icône ← @ 54,48
+texte « Simple or Pro? » @ 486,48
+texte « How do you want to see this song? You can change any time with the chip at the top. » @ 450,138
+bouton « Simple To get started: 5 tabs, big buttons and everyday words. » @ 450,895
+bouton « Pro To go further: every tool, structure, sounds, mix and live. » @ 450,1093
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

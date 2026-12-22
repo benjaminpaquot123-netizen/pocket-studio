@@ -1,0 +1,821 @@
+#0 SIEGE lang=it device=phoneLand font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=padlive
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=362.9 travail=non vide=non attente_s=0.0
+#0 AMENEE padlive
+#0 AMENEE > touche 910 313 (launch_padlive)
+#0 AMENEE prête (padlive)
+#1 ROUTE padlive | MODE pro | EMPREINTE 7986ba097f | project=p-e9c5e9d2 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CUT « loop » ellipsized (« … »)
+#1 LAYOUT CUT « Loop di cassa » ellipsized (« … »)
+#1 LAYOUT CUT « colpo » ellipsized (« … »)
+#1 LAYOUT CUT « Loop Acid 303 » ellipsized (« … »)
+#1 LAYOUT CUT « Loop di basso » ellipsized (« … »)
+#1 LAYOUT CUT « Grido “Go go go!” » ellipsized (« … »)
+#1 LAYOUT CUT « Hi-hat aperto » ellipsized (« … »)
+#1 LAYOUT CUT « Registra quello che suono » ellipsized (« … »)
+#1 LAYOUT OVERLAP « Kick » over « colpo » (6 x 11 dp)
+#1 LAYOUT OVERLAP « Rullante » over « colpo » (13 x 11 dp)
+#1 LAYOUT OVERLAP « Clap » over « colpo » (7 x 11 dp)
+#1 LAYOUT OVERLAP « Hi-hat » over « colpo » (13 x 11 dp)
+#1 LAYOUT OVERLAP « Hi-hat aperto » over « colpo » (7 x 11 dp)
+#1 LAYOUT OVERLAP « Hi-hat aperto » over « Discesa » (8 x 5 dp)
+#1 LAYOUT OVERLAP « Hi-hat aperto » over « “Go!” » (13 x 5 dp)
+#1 LAYOUT OVERLAP « ? » over « EFFETTI LIVE » (5 x 14 dp)
+#1 LAYOUT OVERLAP « ? » over « ? » (4 x 7 dp)
+#1 LAYOUT OVERLAP « Kick » over the touchable « Kick, colpo, pronto, pad A9 » (31 x 17 dp)
+#1 LAYOUT OVERLAP « Kick » over the touchable « Impostazioni del pad, pad A9 Impostazion » (13 x 17 dp)
+#1 LAYOUT OVERLAP « Rullante » over the touchable « Hi-hat, colpo, pronto, pad A11 » (23 x 17 dp)
+#1 LAYOUT OVERLAP « Rullante » over the touchable « Hi-hat aperto, colpo, pronto, pad A12 » (25 x 17 dp)
+#1 LAYOUT OVERLAP « Rullante » over the touchable « Impostazioni del pad, pad A12 Impostazio » (24 x 17 dp)
+#1 LAYOUT OVERLAP « Clap » over the touchable « Build-up, colpo, pronto, pad A13 » (32 x 17 dp)
+#1 LAYOUT OVERLAP « Clap » over the touchable « Impostazioni del pad, pad A13 Impostazio » (13 x 17 dp)
+#1 LAYOUT OVERLAP « Hi-hat » over the touchable « Impact, colpo, pronto, pad A14 » (36 x 17 dp)
+#1 LAYOUT OVERLAP « Hi-hat aperto » over the touchable « Discesa, colpo, pronto, pad A15 » (17 x 29 dp)
+#1 LAYOUT OVERLAP « Hi-hat aperto » over the touchable « “Go!”, colpo, pronto, pad A16 » (19 x 29 dp)
+#1 LAYOUT OVERLAP « Hi-hat aperto » over the touchable « Impostazioni del pad, pad A16 Impostazio » (19 x 23 dp)
+#1 LAYOUT OVERLAP « ? » over the touchable « Cos'è “Pagine e pack”? » (9 x 14 dp)
+#1 LAYOUT OVERLAP « 124 » over the touchable « Suona questa parte Suona questa parte » (38 x 24 dp)
+#1 LAYOUT OVERLAP « BPM » over the touchable « Suona questa parte Suona questa parte » (29 x 16 dp)
+#1 LAYOUT OVERLAP « ? » over the touchable « Etichetta la schermata » (7 x 15 dp)
+#1 LAYOUT OVERLAP « EFFETTI LIVE » over the touchable « Chiudi » (85 x 18 dp)
+#1 LAYOUT OVERLAP « EFFETTI LIVE » over the touchable « Cos'è “Passo”? » (17 x 18 dp)
+#1 LAYOUT OVERLAP « Filtro » over the touchable « Kick, Passo 2 Aggiungi o togli vuoto » (17 x 5 dp)
+#1 LAYOUT OVERLAP « Filtro » over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (15 x 5 dp)
+#1 LAYOUT OVERLAP « Eco » over the touchable « Kick, Passo 5 Aggiungi o togli vuoto » (21 x 7 dp)
+#1 LAYOUT OVERLAP « Rullata » over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (23 x 7 dp)
+#1 LAYOUT OVERLAP « Rullata » over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (21 x 7 dp)
+#1 LAYOUT OVERLAP « Ferma tutto » over the touchable « Apri la Guida chiuso » (40 x 32 dp)
+#1 LAYOUT OVERLAP « Registra quello che suono » over the touchable « Kick, Passo 5 Aggiungi o togli vuoto » (7 x 15 dp)
+#1 LAYOUT OVERLAP « Registra quello che suono » over the touchable « Apri la Guida chiuso » (7 x 23 dp)
+#1 LAYOUT OVERLAP « ? » over the touchable « Apri la Guida chiuso » (7 x 15 dp)
+#1 LAYOUT OVERLAP « Altro » over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (35 x 8 dp)
+#1 LAYOUT OVERLAP « Altro » over the touchable « Apri la Guida chiuso » (37 x 16 dp)
+#1 LAYOUT OVERLAP « Ferma tutto » floats over the touchable « Kick, Passo 2 Aggiungi o togli vuoto » (27 x 22 dp)
+#1 LAYOUT OVERLAP « Ferma tutto » floats over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (33 x 22 dp)
+#1 LAYOUT OVERLAP « Registra quello che suono » floats over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (34 x 22 dp)
+#1 LAYOUT OVERLAP « Registra quello che suono » floats over the touchable « Kick, Passo 5 2 Aggiungi o togli vuoto » (23 x 22 dp)
+#1 LAYOUT OVERLAP « Altro » floats over the touchable « Kick, Passo 6 Aggiungi o togli vuoto » (7 x 22 dp)
+#1 LAYOUT OVERLAP « Altro » floats over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (35 x 22 dp)
+#1 LAYOUT OVERLAP « Altro » floats over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (35 x 22 dp)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A1 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A2 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A3 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A4 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A5 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A6 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A7 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A8 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A9 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A10 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A11 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A12 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A13 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A14 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A15 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 LAYOUT TARGET « Impostazioni del pad, pad A16 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#1 > touche 215 128
+#1 DOIGT padlive_pad_0 « Loop di cassa, loop, pronto, pad A1 »
+#2 ROUTE padlive | MODE pro | EMPREINTE 3d1c1a18f1 | project=p-e9c5e9d2 no tuto
+#2 SON Son : le pad live 1 joue en boucle.
+#2 > appui-long 828 347
+#2 DOIGT padlive_fx_filter « Filtro · grave ↔ acuto »
+#3 ROUTE padlive | MODE pro | EMPREINTE 3d1c1a18f1 | project=p-e9c5e9d2 no tuto
+#3 SON Son : le pad live 1 joue en boucle.
+#3 > glisse 1050 300 1050 180
+#3 DOIGT rien (texte « Premi e tieni premuto »)
+#4 ROUTE padlive | MODE pro | EMPREINTE 576b258466 | project=p-e9c5e9d2 no tuto
+#4 SON Son : le pad live 1 joue en boucle.
+#4 LAYOUT CUT « grave ↔ acuto » ellipsized (« … »)
+#4 LAYOUT OVERLAP « ? » over the touchable « Filtro · grave ↔ acuto » (7 x 15 dp)
+#4 LAYOUT OVERLAP « ? » over the touchable « Sfida: rifai questo ritmo » (9 x 7 dp)
+#4 LAYOUT OVERLAP « Filtro » over the touchable « Chiudi » (36 x 16 dp)
+#4 > glisse 1050 340 1050 120
+#4 DOIGT padlive_fx_roll « Rullata · 1/16 »
+#5 ROUTE padlive | MODE pro | EMPREINTE 576b258466 | project=p-e9c5e9d2 no tuto
+#5 SON Son : le pad live 1 joue en boucle.
+#5 > appui-long 828 315
+#5 DOIGT padlive_fx_filter « Filtro · grave ↔ acuto »
+#6 ROUTE padlive | MODE pro | EMPREINTE 576b258466 | project=p-e9c5e9d2 no tuto
+#6 SON Son : le pad live 1 joue en boucle.
+#6 RIEN NE CHANGE (3 écrans identiques)
+#6 > touche 1106 414
+#6 DOIGT padlive_more « Altro »
+#7 ROUTE padlive | MODE pro | EMPREINTE 24102a4adc | project=p-e9c5e9d2 no tuto
+#7 SON Son : le pad live 1 joue en boucle.
+#7 LAYOUT OVERLAP « Build-up » over the touchable « Kick, Passo 2 Aggiungi o togli vuoto » (17 x 12 dp)
+#7 LAYOUT OVERLAP « Build-up » over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (35 x 12 dp)
+#7 LAYOUT OVERLAP « Build-up » over the touchable « Apri la Guida chiuso » (59 x 8 dp)
+#7 LAYOUT OVERLAP « 4 battute » over the touchable « Apri la Guida chiuso » (60 x 16 dp)
+#7 LAYOUT OVERLAP « Discesa » over the touchable « Kick, Passo 5 Aggiungi o togli vuoto » (35 x 12 dp)
+#7 LAYOUT OVERLAP « Discesa » over the touchable « Kick, Passo 6 Aggiungi o togli vuoto » (11 x 12 dp)
+#7 LAYOUT OVERLAP « Discesa » over the touchable « Apri la Guida chiuso » (55 x 8 dp)
+#7 LAYOUT OVERLAP « frenata » over the touchable « Apri la Guida chiuso » (47 x 16 dp)
+#7 LAYOUT OVERLAP « Balbettio » over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (23 x 12 dp)
+#7 LAYOUT OVERLAP « Balbettio » over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (35 x 12 dp)
+#7 LAYOUT OVERLAP « Balbettio » over the touchable « Apri la Guida chiuso » (62 x 8 dp)
+#7 LAYOUT OVERLAP « 1/16 » over the touchable « Apri la Guida chiuso » (26 x 16 dp)
+#7 > appui-long 828 417
+#7 DOIGT padlive_fx_riser « Build-up · 4 battute »
+#8 ROUTE padlive | MODE pro | EMPREINTE 24102a4adc | project=p-e9c5e9d2 no tuto
+#8 SON Son : le pad live 1 joue en boucle.
+#8 > touche 913 236
+#8 DOIGT help_Suonare gli effetti live « Cos'è “Suonare gli effetti live”? »
+#8 AIDE help_Suonare
+#9 ROUTE dialogue:« Suonare gli effetti live » | MODE pro | EMPREINTE 124bc3b6af | project=p-e9c5e9d2 no tuto
+#9 SON Son : le pad live 1 joue en boucle.
+#9 > touche 932 384
+#9 DOIGT #7131 « Capito »
+#10 ROUTE padlive | MODE pro | EMPREINTE 24102a4adc | project=p-e9c5e9d2 no tuto
+#10 SON Son : le pad live 1 joue en boucle.
+#10 > appui-long 1116 417
+#10 DOIGT padlive_fx_stutter « Balbettio · 1/16 »
+#11 ROUTE padlive | MODE pro | EMPREINTE 24102a4adc | project=p-e9c5e9d2 no tuto
+#11 SON Son : le pad live 1 joue en boucle.
+#11 > appui-long 972 315
+#11 DOIGT padlive_fx_echo « Eco · in uscita »
+#12 ROUTE padlive | MODE pro | EMPREINTE 24102a4adc | project=p-e9c5e9d2 no tuto
+#12 SON Son : le pad live 1 joue en boucle.
+#12 RIEN NE CHANGE (3 écrans identiques)
+#12 > touche 1059 45
+#12 DOIGT padlive_tempo_more
+#13 ROUTE padlive | MODE pro | EMPREINTE 433cee6c5e | project=p-e9c5e9d2 no tuto
+#13 SON Son : le pad live 1 joue en boucle.
+#13 LAYOUT OVERLAP « 125 » over the touchable « Suona questa parte Suona questa parte » (38 x 24 dp)
+#13 > touche 997 45
+#13 DOIGT padlive_tempo « 125 »
+#14 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 2c0cb2e34e | project=p-e9c5e9d2 no tuto
+#14 SON Son : le pad live 1 joue en boucle.
+#14 LAYOUT OVERLAP « 2 » over the touchable « Discesa · frenata » (7 x 16 dp)
+#14 LAYOUT OVERLAP « Tempo » over the touchable « Chiudi pannello » (73 x 28 dp)
+#14 LAYOUT OVERLAP « ? » over the touchable « Chiudi pannello » (7 x 15 dp)
+#14 LAYOUT OVERLAP « 125 » over the touchable « Chiudi pannello » (70 x 43 dp)
+#14 LAYOUT OVERLAP «  BPM » over the touchable « Chiudi pannello » (39 x 24 dp)
+#14 LAYOUT OVERLAP « Chiudi » over the touchable « Chiudi pannello » (45 x 20 dp)
+#14 LAYOUT OVERLAP « 1 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 2 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 3 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 4 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 5 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 6 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 7 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 8 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 9 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « 0 » over the touchable « Chiudi pannello » (14 x 27 dp)
+#14 LAYOUT OVERLAP « OK » over the touchable « Chiudi pannello » (33 x 27 dp)
+#14 LAYOUT OVERLAP « Tra 40 e 300 » over the touchable « Chiudi pannello » (87 x 20 dp)
+#14 LAYOUT OVERLAP « 70 » over the touchable « Chiudi pannello » (21 x 19 dp)
+#14 LAYOUT OVERLAP « 90 » over the touchable « Chiudi pannello » (21 x 19 dp)
+#14 LAYOUT OVERLAP « 120 » over the touchable « Chiudi pannello » (32 x 19 dp)
+#14 LAYOUT OVERLAP « 140 » over the touchable « Chiudi pannello » (32 x 19 dp)
+#14 LAYOUT OVERLAP « 174 » over the touchable « Chiudi pannello » (32 x 19 dp)
+#14 LAYOUT OVERLAP « ½ » over the touchable « Chiudi pannello » (14 x 24 dp)
+#14 LAYOUT OVERLAP « ×2 » over the touchable « Chiudi pannello » (21 x 24 dp)
+#14 LAYOUT OVERLAP « Batti a tempo » over the touchable « Chiudi pannello » (101 x 24 dp)
+#14 LAYOUT OVERLAP « Tocca qui a ogni battito: il tempo segue. » over the touchable « Chiudi pannello » (198 x 36 dp)
+#14 > touche 838 297
+#14 DOIGT tempo_preset_120 « 120 »
+#15 ROUTE padlive | MODE pro | EMPREINTE 9b976d70a1 | project=p-e9c5e9d2 no tuto
+#15 SON Son : le pad live 1 joue en boucle.
+#15 LAYOUT OVERLAP « 120 » over the touchable « Suona questa parte Suona questa parte » (38 x 24 dp)
+#15 > touche 856 161
+#15 DOIGT padlive_pack « Pack: Festa »
+#16 ROUTE dialogue:padlive_pack_fete | MODE pro | EMPREINTE 35470676c8 | project=p-e9c5e9d2 no tuto
+#16 SON Son : le pad live 1 joue en boucle.
+#16 > touche 847 336
+#16 DOIGT padlive_pack_house « House »
+#17 ROUTE padlive | MODE pro | EMPREINTE 2242e5e685 | project=p-e9c5e9d2 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CUT « Brano 4 battute » ellipsized (« … »)
+#17 LAYOUT CUT « Tromba dancehall » ellipsized (« … »)
+#17 LAYOUT OVERLAP « Batteria » over « colpo » (13 x 3 dp)
+#17 LAYOUT OVERLAP « Batteria » over the touchable « Batteria, loop, pronto, pad A1 » (51 x 5 dp)
+#17 LAYOUT OVERLAP « Batteria » over the touchable « Impact, colpo, pronto, pad A5 » (51 x 7 dp)
+#17 LAYOUT OVERLAP « Batteria » over the touchable « Impostazioni del pad, pad A5 Impostazion » (15 x 7 dp)
+#17 LAYOUT OVERLAP « Pad del pack House » over the touchable « Apri la Guida chiuso » (133 x 20 dp)
+#17 LAYOUT OVERLAP «  Annulla » over the touchable « Apri la Guida chiuso » (57 x 20 dp)
+#17 > touche 670 444
+#17 DOIGT padlive_pack_undo «  Annulla »
+#18 ROUTE padlive | MODE pro | EMPREINTE 80c7bb1bbe | project=p-e9c5e9d2 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 856 161
+#18 DOIGT padlive_pack « Pack: Festa »
+#19 ROUTE dialogue:padlive_pack_fete | MODE pro | EMPREINTE d74d54579f | project=p-e9c5e9d2 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 847 192
+#19 DOIGT padlive_pack_techno « Techno »
+#20 ROUTE padlive | MODE pro | EMPREINTE c3c6a82b0f | project=p-e9c5e9d2 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CUT « Scarica elettrica » ellipsized (« … »)
+#20 LAYOUT CUT « tieni » ellipsized (« … »)
+#20 LAYOUT OVERLAP « Batteria » over « loop » (11 x 3 dp)
+#20 LAYOUT OVERLAP « Batteria » over the touchable « Sub drop, loop, pronto, pad A5 » (51 x 7 dp)
+#20 LAYOUT OVERLAP « Pad del pack Techno » over the touchable « Apri la Guida chiuso » (139 x 20 dp)
+#20 > touche 215 128
+#20 DOIGT padlive_pad_0 « Batteria, loop, pronto, pad A1 »
+#21 ROUTE padlive | MODE pro | EMPREINTE c674ed93b5 | project=p-e9c5e9d2 no tuto
+#21 SON Son : le pad live 1 joue en boucle.
+#21 LAYOUT OVERLAP « Batteria » over the touchable « Batteria, loop, suona, pad A1 » (51 x 5 dp)
+#21 > attends 12
+#22 ROUTE padlive | MODE pro | EMPREINTE 601cefc7fb | project=p-e9c5e9d2 no tuto
+#22 SON Son : le pad live 1 joue en boucle.
+#22 > glisse 1030 340 1030 120
+#22 DOIGT padlive_fx_echo « Eco · in uscita »
+#23 ROUTE padlive | MODE pro | EMPREINTE 98d23a1d52 | project=p-e9c5e9d2 no tuto
+#23 SON Son : le pad live 1 joue en boucle.
+#23 LAYOUT OVERLAP « ? » over the touchable « Rullata · 1/16 » (9 x 24 dp)
+#23 LAYOUT OVERLAP « Rullata » over the touchable « Etichetta la schermata » (11 x 11 dp)
+#23 LAYOUT OVERLAP « Annulla » over the touchable « Chiudi » (49 x 15 dp)
+#23 LAYOUT OVERLAP « Annulla » over the touchable « Cos'è “Passo”? » (13 x 15 dp)
+#23 LAYOUT OVERLAP « Pad grandi » over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (29 x 18 dp)
+#23 LAYOUT OVERLAP « Pad grandi » over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (35 x 18 dp)
+#23 LAYOUT OVERLAP « Condividi » over the touchable « Kick, Passo 6 Aggiungi o togli vuoto » (18 x 18 dp)
+#23 LAYOUT OVERLAP « Condividi » over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (35 x 18 dp)
+#23 LAYOUT OVERLAP « Registra quello che suono » over the touchable « Apri la Guida chiuso » (39 x 21 dp)
+#23 LAYOUT OVERLAP « Meno » over the touchable « Apri la Guida chiuso » (44 x 15 dp)
+#23 LAYOUT OVERLAP « Annulla » floats over the touchable « PASSI: KICK Chiudi » (89 x 29 dp)
+#23 LAYOUT OVERLAP « Annulla » floats over the touchable « Cos'è “Passo”? ? » (21 x 29 dp)
+#23 LAYOUT OVERLAP « Blocchi » floats over the touchable « Tutti i pad » (21 x 32 dp)
+#23 LAYOUT OVERLAP « Effetti » floats over the touchable « Tutti i pad » (73 x 32 dp)
+#23 LAYOUT OVERLAP « Pad grandi » floats over the touchable « Kick, Passo 2 Aggiungi o togli vuoto » (27 x 39 dp)
+#23 LAYOUT OVERLAP « Pad grandi » floats over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (35 x 39 dp)
+#23 LAYOUT OVERLAP « Pad grandi » floats over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (35 x 39 dp)
+#23 LAYOUT OVERLAP « Pad grandi » floats over the touchable « Kick, Passo 5 2 Aggiungi o togli vuoto » (9 x 39 dp)
+#23 LAYOUT OVERLAP « Condividi » floats over the touchable « Kick, Passo 5 2 Aggiungi o togli vuoto » (20 x 39 dp)
+#23 LAYOUT OVERLAP « Condividi » floats over the touchable « Kick, Passo 6 Aggiungi o togli vuoto » (35 x 39 dp)
+#23 LAYOUT OVERLAP « Condividi » floats over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (35 x 39 dp)
+#23 LAYOUT OVERLAP « Condividi » floats over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (17 x 39 dp)
+#23 > touche 829 305
+#23 DOIGT padlive_undo « Annulla »
+#24 ROUTE padlive | MODE pro | EMPREINTE e3ea58f9a8 | project=p-e9c5e9d2 no tuto
+#24 SON Son : le pad live 1 joue en boucle.
+#24 > glisse 1030 150 1030 440
+#24 DOIGT padlive_fx_echo « Eco · in uscita »
+#25 ROUTE padlive | MODE pro | EMPREINTE 5d85d4b374 | project=p-e9c5e9d2 no tuto
+#25 SON Son : le pad live 1 joue en boucle.
+#25 LAYOUT OVERLAP « Filtro » over the touchable « Kick, Passo 2 Aggiungi o togli vuoto » (17 x 20 dp)
+#25 LAYOUT OVERLAP « Filtro » over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (15 x 20 dp)
+#25 LAYOUT OVERLAP « grave ↔ acuto » over the touchable « Kick, Passo 2 Aggiungi o togli vuoto » (17 x 12 dp)
+#25 LAYOUT OVERLAP « grave ↔ acuto » over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (35 x 12 dp)
+#25 LAYOUT OVERLAP « grave ↔ acuto » over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (6 x 12 dp)
+#25 LAYOUT OVERLAP « Eco » over the touchable « Kick, Passo 5 Aggiungi o togli vuoto » (21 x 20 dp)
+#25 LAYOUT OVERLAP « in uscita » over the touchable « Kick, Passo 5 Aggiungi o togli vuoto » (35 x 16 dp)
+#25 LAYOUT OVERLAP « in uscita » over the touchable « Kick, Passo 6 Aggiungi o togli vuoto » (12 x 16 dp)
+#25 LAYOUT OVERLAP « Rullata » over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (23 x 20 dp)
+#25 LAYOUT OVERLAP « Rullata » over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (21 x 20 dp)
+#25 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (23 x 16 dp)
+#25 LAYOUT OVERLAP « Build-up » over the touchable « Apri la Guida chiuso » (59 x 19 dp)
+#25 LAYOUT OVERLAP « Discesa » over the touchable « Apri la Guida chiuso » (55 x 19 dp)
+#25 LAYOUT OVERLAP « Balbettio » over the touchable « Apri la Guida chiuso » (62 x 19 dp)
+#25 > touche 853 132
+#25 DOIGT padlive_page_B « Pagina B · vuoto »
+#26 ROUTE padlive | MODE pro | EMPREINTE 0eef97eef2 | project=p-e9c5e9d2 no tuto
+#26 SON Son : le pad live 1 joue en boucle.
+#26 LAYOUT OVERLAP « Batteria » over the touchable « Batteria, loop, pronto, pad B1 » (51 x 5 dp)
+#26 LAYOUT OVERLAP « Batteria » over the touchable « Impact, colpo, pronto, pad B5 » (51 x 7 dp)
+#26 LAYOUT OVERLAP « Batteria » over the touchable « Impostazioni del pad, pad B5 Impostazion » (15 x 7 dp)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B1 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B2 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B3 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B4 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B5 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B6 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B7 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B9 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B10 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B11 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B12 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B13 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B14 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B15 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 LAYOUT TARGET « Impostazioni del pad, pad B16 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#26 > touche 509 206
+#26 DOIGT padlive_pad_23 « vuoto, pad B8 »
+#27 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 252e1ac0e2 | project=p-e9c5e9d2 no tuto
+#27 SON Son : le pad live 1 joue en boucle.
+#27 LAYOUT OVERLAP « Kick » over the touchable « Fischietto, colpo, pronto, pad B9 » (31 x 17 dp)
+#27 LAYOUT OVERLAP « Kick » over the touchable « Impostazioni del pad, pad B9 Impostazion » (13 x 17 dp)
+#27 LAYOUT OVERLAP « Clap » over the touchable « Laser, colpo, pronto, pad B13 » (32 x 17 dp)
+#27 LAYOUT OVERLAP « Clap » over the touchable « Impostazioni del pad, pad B13 Impostazio » (13 x 17 dp)
+#27 LAYOUT CONTRAST « Kick » 3.59:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « Clap » 2.16:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « Hi-hat aperti » 2.42:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « Libreria suoni » 2.83:1 (needs 4.5:1, 14 sp)
+#27 > touche 600 263
+#27 DOIGT padlive_pick_folder_Fête « Festa »
+#28 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 803f907e13 | project=p-e9c5e9d2 no tuto
+#28 SON Son : le pad live 1 joue en boucle.
+#28 LAYOUT CONTRAST « Fischietto » 1.98:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Usa » 2.04:1 (needs 4.5:1, 14 sp)
+#28 > touche 72 240
+#28 DOIGT padlive_pick_back
+#29 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 252e1ac0e2 | project=p-e9c5e9d2 no tuto
+#29 SON Son : le pad live 1 joue en boucle.
+#29 > touche 600 433
+#29 DOIGT padlive_pick_more « Libreria suoni »
+#29 DIALOGUE 0.3 s
+#30 ROUTE dialogue:library | MODE pro | EMPREINTE 9aa308450b | project=p-e9c5e9d2 no tuto
+#30 SON Son : le pad live 1 joue en boucle.
+#30 > glisse 1080 129 100 129
+#30 DOIGT library_kind_perc « Percussioni »
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:library | MODE pro | EMPREINTE 6161854b01 | project=p-e9c5e9d2 no tuto
+#31 SON Son : le pad live 1 joue en boucle.
+#31 > glisse 1080 129 100 129
+#31 DOIGT library_kind_lead « Suoni lead »
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:library | MODE pro | EMPREINTE 130b2454aa | project=p-e9c5e9d2 no tuto
+#32 SON Son : le pad live 1 joue en boucle.
+#32 LAYOUT OVERLAP « Voce » over the touchable « Basso, loop, pronto, pad B2 » (21 x 5 dp)
+#32 LAYOUT OVERLAP « Voce » over the touchable « Stab, loop, pronto, pad B3 » (4 x 5 dp)
+#32 LAYOUT OVERLAP « Voce » over the touchable « Sub drop, loop, pronto, pad B6 » (21 x 7 dp)
+#32 LAYOUT OVERLAP « Voce » over the touchable « Brano 4 battute, loop, pronto, pad B7 » (4 x 7 dp)
+#32 LAYOUT OVERLAP « Voce » over the touchable « Impostazioni del pad, pad B7 Impostazion » (4 x 7 dp)
+#32 > glisse 1080 129 100 129
+#32 DOIGT library_kind_foley « Effetti sonori »
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:library | MODE pro | EMPREINTE d29d5af744 | project=p-e9c5e9d2 no tuto
+#33 SON Son : le pad live 1 joue en boucle.
+#33 > touche 710 129
+#33 DOIGT library_kind_vocal « Voce »
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:library | MODE pro | EMPREINTE 1d81441c89 | project=p-e9c5e9d2 no tuto
+#34 SON Son : le pad live 1 joue en boucle.
+#34 > glisse 600 480 600 200
+#34 DOIGT rien (texte « Tocca un suono per ascoltarlo; “Usa” lo  »)
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:library | MODE pro | EMPREINTE c372344749 | project=p-e9c5e9d2 no tuto
+#35 SON Son : le pad live 1 joue en boucle.
+#35 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#35 > touche 600 128
+#35 DOIGT library_folder_Fête « Festa »
+#35 DIALOGUE 0.3 s
+#36 ROUTE dialogue:library | MODE pro | EMPREINTE d86ce8def4 | project=p-e9c5e9d2 no tuto
+#36 SON Son : le pad live 1 joue en boucle.
+#36 > touche 500 326
+#36 DOIGT library_sound_2 « Tromba lunga »
+#36 DIALOGUE 0.3 s
+#37 ROUTE dialogue:library | MODE pro | EMPREINTE d86ce8def4 | project=p-e9c5e9d2 no tuto
+#37 SON Son : le pad live 1 joue en boucle.
+#37 > touche 1029 326
+#37 DOIGT library_sound_use_2 « Usa »
+#37 DIALOGUE 0.3 s
+#38 ROUTE padlive | MODE pro | EMPREINTE 7944ac8b2b | project=p-e9c5e9d2 no tuto
+#38 SON Son : le pad live 1 joue en boucle.
+#38 LAYOUT CUT « Tromba lunga » ellipsized (« … »)
+#38 LAYOUT TARGET « Impostazioni del pad, pad B8 Impostazioni del pad » 24 x 23 dp (touch 48 x 48)
+#38 > touche 509 226
+#38 DOIGT padlive_pad_23 « Tromba lunga, colpo, pronto, pad B8 »
+#39 ROUTE padlive | MODE pro | EMPREINTE 00bb8f8ed6 | project=p-e9c5e9d2 no tuto
+#39 SON Son : le pad live 24 (« Klaxon long ») a joué une fois ; le pad live 1 joue en boucle.
+#39 > touche 862 222
+#39 DOIGT padlive_pack « Pack: House »
+#40 ROUTE dialogue:padlive_pack_fete | MODE pro | EMPREINTE 35470676c8 | project=p-e9c5e9d2 no tuto
+#40 SON Son : le pad live 1 joue en boucle.
+#40 > touche 847 264
+#40 DOIGT padlive_pack_trap « Trap »
+#41 ROUTE padlive | MODE pro | EMPREINTE 1c378cec3e | project=p-e9c5e9d2 no tuto
+#41 SON Son : le pad live 1 joue en boucle.
+#41 LAYOUT OVERLAP « Batteria » over the touchable « Brano 4 battute, loop, pronto, pad B5 » (51 x 7 dp)
+#41 LAYOUT OVERLAP « Voce » over the touchable « Pad, loop, pronto, pad B2 » (21 x 5 dp)
+#41 LAYOUT OVERLAP « Voce » over the touchable « Impact, colpo, pronto, pad B3 » (4 x 5 dp)
+#41 LAYOUT OVERLAP « Voce » over the touchable « vuoto, pad B6 » (21 x 7 dp)
+#41 LAYOUT OVERLAP « Voce » over the touchable « vuoto, pad B7 » (4 x 7 dp)
+#41 LAYOUT OVERLAP « Pad del pack Trap » over the touchable « Apri la Guida chiuso » (121 x 20 dp)
+#41 LAYOUT CONTRAST « Voce » 2.99:1 (needs 4.5:1, 14 sp)
+#41 > touche 851 222
+#41 DOIGT padlive_pack « Pack: Trap »
+#42 ROUTE dialogue:padlive_pack_fete | MODE pro | EMPREINTE 35470676c8 | project=p-e9c5e9d2 no tuto
+#42 SON Son : le pad live 1 joue en boucle.
+#42 > touche 847 336
+#42 DOIGT padlive_pack_house « House »
+#43 ROUTE padlive | MODE pro | EMPREINTE 5b19cbd3f8 | project=p-e9c5e9d2 no tuto
+#43 SON Son : le pad live 1 joue en boucle.
+#43 > touche 670 444
+#43 DOIGT padlive_pack_undo «  Annulla »
+#44 ROUTE padlive | MODE pro | EMPREINTE 16ef0dcde7 | project=p-e9c5e9d2 no tuto
+#44 SON Son : le pad live 1 joue en boucle.
+#44 > glisse 1030 440 1030 130
+#44 DOIGT padlive_fx_brake « Discesa · frenata »
+#45 ROUTE padlive | MODE pro | EMPREINTE b7d45ae15a | project=p-e9c5e9d2 no tuto
+#45 SON Son : le pad live 1 joue en boucle.
+#45 LAYOUT OVERLAP « ? » over the touchable « Rullata · 1/16 » (9 x 18 dp)
+#45 LAYOUT OVERLAP « Annulla » over the touchable « Chiudi » (49 x 12 dp)
+#45 LAYOUT OVERLAP « Annulla » over the touchable « Cos'è “Passo”? » (13 x 12 dp)
+#45 LAYOUT OVERLAP « Ferma tutto » over the touchable « Apri la Guida chiuso » (40 x 22 dp)
+#45 LAYOUT OVERLAP « Registra quello che suono » over the touchable « Apri la Guida chiuso » (39 x 37 dp)
+#45 LAYOUT OVERLAP « Meno » over the touchable « Apri la Guida chiuso » (44 x 24 dp)
+#45 LAYOUT OVERLAP « Annulla » floats over the touchable « PASSI: KICK Chiudi » (89 x 27 dp)
+#45 LAYOUT OVERLAP « Annulla » floats over the touchable « Cos'è “Passo”? ? » (21 x 27 dp)
+#45 LAYOUT OVERLAP « Blocchi » floats over the touchable « Tutti i pad » (21 x 28 dp)
+#45 LAYOUT OVERLAP « Effetti » floats over the touchable « Tutti i pad » (73 x 28 dp)
+#45 LAYOUT OVERLAP « Pad grandi » floats over the touchable « Kick, Passo 2 Aggiungi o togli vuoto » (27 x 34 dp)
+#45 LAYOUT OVERLAP « Pad grandi » floats over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (35 x 34 dp)
+#45 LAYOUT OVERLAP « Pad grandi » floats over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (35 x 34 dp)
+#45 LAYOUT OVERLAP « Pad grandi » floats over the touchable « Kick, Passo 5 2 Aggiungi o togli vuoto » (9 x 34 dp)
+#45 LAYOUT OVERLAP « Condividi » floats over the touchable « Kick, Passo 5 2 Aggiungi o togli vuoto » (20 x 34 dp)
+#45 LAYOUT OVERLAP « Condividi » floats over the touchable « Kick, Passo 6 Aggiungi o togli vuoto » (35 x 34 dp)
+#45 LAYOUT OVERLAP « Condividi » floats over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (35 x 34 dp)
+#45 LAYOUT OVERLAP « Condividi » floats over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (17 x 34 dp)
+#45 LAYOUT CONTRAST « ? » 1.83:1 (needs 3.0:1, 16 sp)
+#45 > touche 829 276
+#45 DOIGT padlive_undo « Annulla »
+#46 ROUTE padlive | MODE pro | EMPREINTE 2a2b6769e6 | project=p-e9c5e9d2 no tuto
+#46 SON Son : le pad live 1 joue en boucle.
+#46 > touche 1101 444
+#46 DOIGT padlive_more « Meno »
+#47 ROUTE padlive | MODE pro | EMPREINTE 637c5c8ea5 | project=p-e9c5e9d2 no tuto
+#47 SON Son : le pad live 1 joue en boucle.
+#47 > touche 996 421
+#47 DOIGT help_Registra quello che suono « Cos'è “Registra quello che suono”? »
+#47 AIDE help_Registra
+#48 ROUTE dialogue:« Registra quello che suono » | MODE pro | EMPREINTE 64ed898da1 | project=p-e9c5e9d2 no tuto
+#48 SON Son : le pad live 1 joue en boucle.
+#48 LAYOUT CONTRAST « Capito » 2.02:1 (needs 4.5:1, 14 sp)
+#48 > touche 932 369
+#48 DOIGT #9238 « Capito »
+#49 ROUTE padlive | MODE pro | EMPREINTE 637c5c8ea5 | project=p-e9c5e9d2 no tuto
+#49 SON Son : le pad live 1 joue en boucle.
+#49 > touche 1140 45
+#49 DOIGT live_record « Registra la performance »
+#50 ROUTE padlive | MODE pro | EMPREINTE b0d497efd0 | project=p-e9c5e9d2 no tuto
+#50 SON Son : la musique du projet joue en boucle ; le pad live 1 joue en boucle.
+#50 LAYOUT OVERLAP « 120 » over the touchable « Ferma Ferma » (38 x 24 dp)
+#50 LAYOUT OVERLAP « BPM » over the touchable « Ferma Ferma » (29 x 16 dp)
+#50 LAYOUT OVERLAP « loop » over the touchable « Suona da una parte » (11 x 11 dp)
+#50 LAYOUT OVERLAP « Batteria » over the touchable « Suona da una parte » (43 x 14 dp)
+#50 LAYOUT OVERLAP « loop » over the touchable « Suona da una parte » (4 x 11 dp)
+#50 LAYOUT OVERLAP « Basso » over the touchable « Suona da una parte » (34 x 14 dp)
+#50 > touche 305 135
+#50 DOIGT padlive_pad_17 « Basso, loop, pronto, pad B2 »
+#51 ROUTE padlive | MODE pro | EMPREINTE fcfd0d2cbd | project=p-e9c5e9d2 no tuto
+#51 SON Son : la musique du projet joue en boucle ; les pads live 1, 18 jouent en boucle.
+#51 > touche 509 220
+#51 DOIGT padlive_pad_23 « Tromba lunga, colpo, pronto, pad B8 »
+#52 ROUTE padlive | MODE pro | EMPREINTE e4c52edc38 | project=p-e9c5e9d2 no tuto
+#52 SON Son : la musique du projet joue en boucle ; le pad live 24 (« Klaxon long ») a joué une fois ; les pads live 1, 18 jouent en boucle.
+#52 > glisse 1116 340 1116 285
+#52 DOIGT padlive_fx_roll « Rullata · 1/16 »
+#53 ROUTE padlive | MODE pro | EMPREINTE ba129f7921 | project=p-e9c5e9d2 no tuto
+#53 SON Son : la musique du projet joue en boucle ; les pads live 1, 18 jouent en boucle.
+#53 > attends 6
+#54 ROUTE padlive | MODE pro | EMPREINTE ba129f7921 | project=p-e9c5e9d2 no tuto
+#54 SON Son : la musique du projet joue en boucle ; les pads live 1, 18 jouent en boucle.
+#54 > touche 811 421
+#54 DOIGT padlive_stop_all « Ferma tutto »
+#55 ROUTE padlive | MODE pro | EMPREINTE 39b4063a95 | project=p-e9c5e9d2 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT OVERLAP « Basso » over the touchable « Suona da una parte » (14 x 14 dp)
+#55 LAYOUT OVERLAP « Performance salvata · 0:16 » over the touchable « Apri la Guida chiuso » (151 x 40 dp)
+#55 LAYOUT OVERLAP « Ascolta » over the touchable « Apri la Guida chiuso » (52 x 20 dp)
+#55 LAYOUT OVERLAP « Condividi » over the touchable « Apri la Guida chiuso » (67 x 20 dp)
+#55 LAYOUT OVERLAP « I pad live della tua take sono sulla traccia audio “Pads live”. » over the touchable « Fischietto, colpo, pronto, pad B9 » (60 x 20 dp)
+#55 LAYOUT OVERLAP « I pad live della tua take sono sulla traccia audio “Pads live”. » over the touchable « “Ready”, colpo, pronto, pad B10 » (60 x 20 dp)
+#55 LAYOUT OVERLAP « I pad live della tua take sono sulla traccia audio “Pads live”. » over the touchable « Build-up, colpo, pronto, pad B11 » (60 x 20 dp)
+#55 LAYOUT OVERLAP « I pad live della tua take sono sulla traccia audio “Pads live”. » over the touchable « Tromba dancehall, colpo, pronto, pad B12 » (60 x 20 dp)
+#55 LAYOUT OVERLAP « I pad live della tua take sono sulla traccia audio “Pads live”. » over the touchable « Avvia la riga 3 sulla battuta Avvia la r » (26 x 20 dp)
+#55 LAYOUT OVERLAP « Capito » over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (10 x 18 dp)
+#55 LAYOUT OVERLAP « Capito » over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (30 x 18 dp)
+#55 LAYOUT OVERLAP « Capito » over the touchable « Rullata · 1/32 » (44 x 14 dp)
+#55 LAYOUT OVERLAP « Capito » floats over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (22 x 28 dp)
+#55 LAYOUT OVERLAP « Capito » floats over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (35 x 28 dp)
+#55 LAYOUT OVERLAP « Capito » floats over the touchable « Rullata · 1/32 » (69 x 24 dp)
+#55 > touche 375 444
+#55 DOIGT padlive_perf_listen « Ascolta »
+#56 ROUTE padlive | MODE pro | EMPREINTE df0e93ed48 | project=p-e9c5e9d2 no tuto
+#56 SON Son : le morceau joue (partie « A »).
+#56 LAYOUT OVERLAP « Ferma tutto » floats over the touchable « PASSI: KICK Chiudi » (64 x 6 dp)
+#56 LAYOUT OVERLAP « Registra quello che suono » floats over the touchable « PASSI: KICK Chiudi » (25 x 6 dp)
+#56 LAYOUT OVERLAP « Registra quello che suono » floats over the touchable « Cos'è “Passo”? ? » (25 x 6 dp)
+#56 LAYOUT OVERLAP « Altro » floats over the touchable « Tutti i pad » (85 x 8 dp)
+#56 LAYOUT OVERLAP « Capito » floats over the touchable « Tutti i pad » (61 x 30 dp)
+#56 > attends 10
+#57 ROUTE padlive | MODE pro | EMPREINTE df0e93ed48 | project=p-e9c5e9d2 no tuto
+#57 SON Son : le morceau joue (partie « A »).
+#57 > touche 1118 354
+#57 DOIGT notice_close « Capito »
+#58 ROUTE padlive | MODE pro | EMPREINTE c7c7404522 | project=p-e9c5e9d2 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 811 421
+#58 DOIGT padlive_stop_all « Ferma tutto »
+#59 ROUTE padlive | MODE pro | EMPREINTE c7c7404522 | project=p-e9c5e9d2 no tuto
+#59 SON Son : rien ne joue.
+#59 > glisse 1030 200 1030 330
+#59 DOIGT rien
+#60 ROUTE padlive | MODE pro | EMPREINTE 52678cf7f4 | project=p-e9c5e9d2 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « A » over the touchable « Batteria, loop, pronto, pad B1 » (9 x 14 dp)
+#60 LAYOUT OVERLAP « A » over the touchable « Impostazioni del pad, pad B1 Impostazion » (9 x 14 dp)
+#60 > touche 796 132
+#60 DOIGT padlive_page_A « Pagina A »
+#61 ROUTE padlive | MODE pro | EMPREINTE 54e39baa9b | project=p-e9c5e9d2 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT OVERLAP « A » over the touchable « Loop di cassa, loop, pronto, pad A1 » (9 x 14 dp)
+#61 LAYOUT OVERLAP « A » over the touchable « Impostazioni del pad, pad A1 Impostazion » (9 x 14 dp)
+#61 LAYOUT OVERLAP « Loop di cassa » over the touchable « Suona da una parte » (43 x 9 dp)
+#61 LAYOUT OVERLAP « Clap » over the touchable « Suona da una parte » (14 x 14 dp)
+#61 > touche 482 347
+#61 DOIGT padlive_mode_15 « Impostazioni del pad, pad A16 »
+#61 DIALOGUE 0.3 s
+#62 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE f7fd6fd9f1 | project=p-e9c5e9d2 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « Pad A16: “Go!” » over the touchable « Chiudi pannello » (156 x 28 dp)
+#62 LAYOUT OVERLAP « Quando tocco il pad » over the touchable « Chiudi pannello » (136 x 20 dp)
+#62 LAYOUT OVERLAP « Colpo: suona una volta » over the touchable « Chiudi pannello » (157 x 20 dp)
+#62 LAYOUT OVERLAP « Loop: un tocco lo avvia, un altro lo ferma » over the touchable « Chiudi pannello » (277 x 20 dp)
+#62 LAYOUT OVERLAP « Tieni: suona finché premo » over the touchable « Chiudi pannello » (179 x 20 dp)
+#62 LAYOUT OVERLAP « Uno alla volta » over the touchable « Chiudi pannello » (93 x 20 dp)
+#62 LAYOUT OVERLAP « I pad dello stesso gruppo si interrompono a vicenda (charleston aperto e chiuso). » over the touchable « Chiudi pannello » (539 x 20 dp)
+#62 LAYOUT OVERLAP « Nessuno » over the touchable « Chiudi pannello » (61 x 20 dp)
+#62 LAYOUT OVERLAP « Gruppo 1 » over the touchable « Chiudi pannello » (61 x 20 dp)
+#62 LAYOUT OVERLAP « Gruppo 2 » over the touchable « Chiudi pannello » (63 x 20 dp)
+#62 LAYOUT OVERLAP « Gruppo 3 » over the touchable « Chiudi pannello » (63 x 20 dp)
+#62 LAYOUT OVERLAP « Gruppo 4 » over the touchable « Chiudi pannello » (64 x 20 dp)
+#62 > glisse 1000 440 1000 80
+#62 DOIGT rien
+#62 DIALOGUE 0.2 s
+#63 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 114c198619 | project=p-e9c5e9d2 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT OVERLAP « Volume » over the touchable « Chiudi pannello » (52 x 20 dp)
+#63 LAYOUT OVERLAP « Pitch » over the touchable « Chiudi pannello » (35 x 20 dp)
+#63 LAYOUT OVERLAP « − » over the touchable « Chiudi pannello » (9 x 20 dp)
+#63 LAYOUT OVERLAP « normale » over the touchable « Chiudi pannello » (64 x 24 dp)
+#63 LAYOUT OVERLAP « + » over the touchable « Chiudi pannello » (9 x 20 dp)
+#63 LAYOUT OVERLAP « Al contrario » over the touchable « Chiudi pannello » (80 x 20 dp)
+#63 > glisse 1000 440 1000 80
+#63 DOIGT rien
+#63 DIALOGUE 0.2 s
+#64 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE aa4333ffc8 | project=p-e9c5e9d2 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT OVERLAP « Attacco: secco » over the touchable « Chiudi pannello » (102 x 20 dp)
+#64 LAYOUT OVERLAP « Rilascio: secco » over the touchable « Chiudi pannello » (104 x 20 dp)
+#64 LAYOUT OVERLAP « Cambia il suono » over the touchable « Chiudi pannello » (110 x 20 dp)
+#64 LAYOUT OVERLAP « Svuota » over the touchable « Chiudi pannello » (48 x 20 dp)
+#64 > touche 369 511
+#64 DOIGT padlive_change_sound « Cambia il suono »
+#64 DIALOGUE 0.2 s
+#65 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 71e2eac418 | project=p-e9c5e9d2 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « Kick » 3.54:1 (needs 4.5:1, 14 sp)
+#65 > touche 600 247
+#65 DOIGT padlive_pick_recents « Recenti »
+#65 DIALOGUE 0.2 s
+#66 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 4114db0cf3 | project=p-e9c5e9d2 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « Libreria suoni » 3.65:1 (needs 4.5:1, 14 sp)
+#66 > touche 1112 90
+#66 DOIGT padlive_pick_close « Chiudi »
+#66 DIALOGUE 0.2 s
+#67 ROUTE padlive | MODE pro | EMPREINTE 54e39baa9b | project=p-e9c5e9d2 no tuto
+#67 SON Son : rien ne joue.
+#67 > appui-long 515 378
+#67 DOIGT padlive_pad_15 « “Go!”, colpo, pronto, pad A16 »
+#68 ROUTE padlive | MODE pro | EMPREINTE 7dc30f5e8a | project=p-e9c5e9d2 no tuto
+#68 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#68 > glisse 1000 440 1000 40
+#68 DOIGT help_Registra quello che suono « Cos'è “Registra quello che suono”? »
+#68 AIDE help_Registra
+#69 ROUTE padlive | MODE pro | EMPREINTE 54e39baa9b | project=p-e9c5e9d2 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 482 347
+#69 DOIGT padlive_mode_15 « Impostazioni del pad, pad A16 »
+#69 DIALOGUE 0.3 s
+#70 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE f7fd6fd9f1 | project=p-e9c5e9d2 no tuto
+#70 SON Son : rien ne joue.
+#70 > glisse 1000 440 1000 40
+#70 DOIGT rien
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 9d5fd615fd | project=p-e9c5e9d2 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 1000 440 1000 40
+#71 DOIGT rien
+#71 DIALOGUE 0.2 s
+#72 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 51c33262de | project=p-e9c5e9d2 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « Nome » over the touchable « Chiudi pannello » (36 x 18 dp)
+#72 > glisse 1000 400 1000 40
+#72 DOIGT rien
+#72 DIALOGUE 0.2 s
+#73 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 03bad5e660 | project=p-e9c5e9d2 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT OVERLAP « 5/24 » over the touchable « Chiudi pannello » (28 x 18 dp)
+#73 > touche 369 325
+#73 DOIGT padlive_change_sound « Cambia il suono »
+#73 DIALOGUE 0.3 s
+#74 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 71e2eac418 | project=p-e9c5e9d2 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 600 247
+#74 DOIGT padlive_pick_recents « Recenti »
+#74 DIALOGUE 0.3 s
+#75 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 4114db0cf3 | project=p-e9c5e9d2 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 525 336
+#75 DOIGT padlive_pick_sound_use_0 « Usa »
+#75 DIALOGUE 0.3 s
+#76 ROUTE padlive | MODE pro | EMPREINTE 1054144fa2 | project=p-e9c5e9d2 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « Hi-hat aperto » over the touchable « Tromba lunga, loop, pronto, pad A16 » (19 x 29 dp)
+#76 > touche 515 382
+#76 DOIGT padlive_pad_15 « Tromba lunga, loop, pronto, pad A16 »
+#77 ROUTE padlive | MODE pro | EMPREINTE 6af607647e | project=p-e9c5e9d2 no tuto
+#77 SON Son : le pad live 16 joue en boucle.
+#77 LAYOUT OVERLAP « Hi-hat aperto » over the touchable « Tromba lunga, loop, suona, pad A16 » (19 x 29 dp)
+#77 > attends 6
+#78 ROUTE padlive | MODE pro | EMPREINTE 6af607647e | project=p-e9c5e9d2 no tuto
+#78 SON Son : le pad live 16 joue en boucle.
+#78 > touche 482 347
+#78 DOIGT padlive_mode_15 « Impostazioni del pad, pad A16 »
+#78 DIALOGUE 0.3 s
+#79 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 3edf26399e | project=p-e9c5e9d2 no tuto
+#79 SON Son : le pad live 16 joue en boucle.
+#79 LAYOUT OVERLAP « Pad A16: Tromba lunga » over the touchable « Chiudi pannello » (241 x 28 dp)
+#79 > touche 287 229
+#79 DOIGT padlive_mode_shot « Colpo: suona una volta »
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 3e0e58905d | project=p-e9c5e9d2 no tuto
+#80 SON Son : rien ne joue.
+#80 > retour
+#80 RETOUR
+#80 DIALOGUE 0.2 s
+#81 ROUTE padlive | MODE pro | EMPREINTE f8eb929816 | project=p-e9c5e9d2 no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « Hi-hat aperto » over the touchable « Tromba lunga, colpo, suona, pad A16 » (19 x 29 dp)
+#81 > touche 515 382
+#81 DOIGT padlive_pad_15 « Tromba lunga, colpo, suona, pad A16 »
+#82 ROUTE padlive | MODE pro | EMPREINTE e651b50aa7 | project=p-e9c5e9d2 no tuto
+#82 SON Son : le pad live 16 (« Klaxon long ») a joué une fois.
+#82 LAYOUT OVERLAP « Hi-hat aperto » over the touchable « Tromba lunga, colpo, pronto, pad A16 » (19 x 29 dp)
+#82 > touche 176 189
+#82 DOIGT padlive_mode_4 « Impostazioni del pad, pad A5 »
+#82 DIALOGUE 0.3 s
+#83 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE ebe98d524e | project=p-e9c5e9d2 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « Pad A5: Tromba » over the touchable « Chiudi pannello » (168 x 28 dp)
+#83 > glisse 1000 440 1000 40
+#83 DOIGT rien
+#83 DIALOGUE 0.2 s
+#84 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 4691b3852a | project=p-e9c5e9d2 no tuto
+#84 SON Son : rien ne joue.
+#84 > glisse 1000 440 1000 40
+#84 DOIGT rien
+#84 DIALOGUE 0.2 s
+#85 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 5472b85655 | project=p-e9c5e9d2 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 369 433
+#85 DOIGT padlive_change_sound « Cambia il suono »
+#85 DIALOGUE 0.2 s
+#86 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE c2b6ca4f7a | project=p-e9c5e9d2 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 600 346
+#86 DOIGT padlive_pick_folder_Fête « Festa »
+#86 DIALOGUE 0.3 s
+#87 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 676965403a | project=p-e9c5e9d2 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT CONTRAST « Usa » 3.65:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « Fischietto » 2.67:1 (needs 4.5:1, 14 sp)
+#87 > touche 525 336
+#87 DOIGT padlive_pick_sound_use_0 « Usa »
+#87 DIALOGUE 0.3 s
+#88 ROUTE padlive | MODE pro | EMPREINTE a32e928f45 | project=p-e9c5e9d2 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CUT « Tromba da DJ » ellipsized (« … »)
+#88 > touche 215 220
+#88 DOIGT padlive_pad_4 « Tromba da DJ, loop, pronto, pad A5 »
+#89 ROUTE padlive | MODE pro | EMPREINTE 14e11c5ef8 | project=p-e9c5e9d2 no tuto
+#89 SON Son : le pad live 5 joue en boucle.
+#89 > touche 811 421
+#89 DOIGT padlive_stop_all « Ferma tutto »
+#90 ROUTE padlive | MODE pro | EMPREINTE a32e928f45 | project=p-e9c5e9d2 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 1141 222
+#90 DOIGT padlive_challenge_open « Sfida: rifai questo ritmo »
+#91 ROUTE padlive | MODE pro | EMPREINTE 48a5e9ba24 | project=p-e9c5e9d2 no tuto
+#91 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#91 > attends 4
+#92 ROUTE padlive | MODE pro | EMPREINTE 48a5e9ba24 | project=p-e9c5e9d2 no tuto
+#92 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#92 > glisse 850 330 850 130
+#92 DOIGT rien (texte « Sfida 1 · Bum bum »)
+#93 ROUTE padlive | MODE pro | EMPREINTE 13c008ff57 | project=p-e9c5e9d2 no tuto
+#93 SON Son : défi « Boum boum » : pulsation ~120 BPM.
+#93 LAYOUT OVERLAP « ? » over the touchable « Sfida 2 · Ping-pong · stelle: 0 su 3 » (7 x 15 dp)
+#93 LAYOUT OVERLAP « ? » over the touchable « Ripeti la parte invece di suonare il bra » (7 x 14 dp)
+#93 LAYOUT OVERLAP « 1 » over the touchable « Chiudi » (6 x 20 dp)
+#93 LAYOUT OVERLAP « 2 » over the touchable « Chiudi » (9 x 20 dp)
+#93 LAYOUT OVERLAP « 2 » over the touchable « Cos'è “Passo”? » (9 x 20 dp)
+#93 LAYOUT CONTRAST « 2 » 2.25:1 (needs 4.5:1, 12 sp)
+#93 > touche 1128 139
+#93 DOIGT padlive_challenge_close
+#94 ROUTE padlive | MODE pro | EMPREINTE 63fa8d9cb2 | project=p-e9c5e9d2 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 1106 414
+#94 DOIGT padlive_more « Altro »
+#95 ROUTE padlive | MODE pro | EMPREINTE e43edfcdb5 | project=p-e9c5e9d2 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 1030 340 1030 120
+#95 DOIGT padlive_fx_echo « Eco · in uscita »
+#96 ROUTE padlive | MODE pro | EMPREINTE 44919be5e8 | project=p-e9c5e9d2 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT OVERLAP « ? » over the touchable « Rullata · 1/32 » (9 x 24 dp)
+#96 LAYOUT OVERLAP « in uscita » over the touchable « Ripeti la parte invece di suonare il bra » (7 x 16 dp)
+#96 LAYOUT OVERLAP « Rullata » over the touchable « Ripeti la parte invece di suonare il bra » (30 x 11 dp)
+#96 LAYOUT OVERLAP « 1/32 » over the touchable « Ripeti la parte invece di suonare il bra » (28 x 16 dp)
+#96 > touche 852 386
+#96 DOIGT padlive_party_open « Pad grandi »
+#97 ROUTE padlive_party | MODE pro | EMPREINTE f09f54657e | project=p-e9c5e9d2 no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT OVERLAP « Rullante » over « Rullante » (50 x 16 dp)
+#97 LAYOUT OVERLAP « Clap » over « Build-up » (15 x 6 dp)
+#97 LAYOUT OVERLAP « Hi-hat aperto » over « Impact » (39 x 14 dp)
+#97 LAYOUT OVERLAP « Rullante » over the touchable « Rullante, colpo, pronto, pad A10 » (57 x 17 dp)
+#97 LAYOUT OVERLAP « Clap » over the touchable « Build-up, colpo, pronto, pad A13 » (32 x 14 dp)
+#97 LAYOUT OVERLAP « Hi-hat » over the touchable « Impact, colpo, pronto, pad A14 » (34 x 14 dp)
+#97 LAYOUT OVERLAP « Hi-hat aperto » over the touchable « Impact, colpo, pronto, pad A14 » (44 x 22 dp)
+#97 LAYOUT OVERLAP « A » over the touchable « Loop di cassa, loop, pronto, pad A1 » (11 x 4 dp)
+#97 LAYOUT OVERLAP « C » over the touchable « Modalità Pro. Tocca per cambiare modalit » (12 x 24 dp)
+#97 LAYOUT OVERLAP « D » over the touchable « Parte attuale: A. Tocca per cambiare par » (11 x 22 dp)
+#97 LAYOUT OVERLAP « Loop di cassa » over the touchable « Tempo: 120 BPM Cambia il tempo » (32 x 17 dp)
+#97 LAYOUT OVERLAP « Loop di cassa » over the touchable « Suona da una parte » (51 x 17 dp)
+#97 LAYOUT OVERLAP « Loop di basso » over the touchable « Ripeti la parte invece di suonare il bra » (77 x 17 dp)
+#97 LAYOUT OVERLAP « Hi-hat » over the touchable « Chiudi » (42 x 5 dp)
+#97 LAYOUT OVERLAP « Eco » over the touchable « Apri la Guida chiuso » (25 x 9 dp)
+#97 LAYOUT OVERLAP « in uscita » over the touchable « Apri la Guida chiuso » (56 x 16 dp)
+#97 LAYOUT OVERLAP « Discesa » over the touchable « Apri la Guida chiuso » (55 x 9 dp)
+#97 LAYOUT OVERLAP « Balbettio » over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (6 x 11 dp)
+#97 LAYOUT OVERLAP « Balbettio » over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (35 x 11 dp)
+#97 LAYOUT OVERLAP « Balbettio » over the touchable « Kick, Passo 5 Aggiungi o togli vuoto » (13 x 11 dp)
+#97 LAYOUT OVERLAP « Balbettio » over the touchable « Apri la Guida chiuso » (62 x 9 dp)
+#97 LAYOUT OVERLAP « Ferma tutto » floats over the touchable « Live » (64 x 12 dp)
+#97 LAYOUT CONTRAST « Kick » 1.93:1 (needs 4.5:1, 14 sp)
+#97 LAYOUT CONTRAST « Hi-hat » 1.97:1 (needs 4.5:1, 14 sp)
+#97 > touche 54 54
+#97 DOIGT padlive_party_leave « Esci dai pad grandi »
+#98 ROUTE padlive | MODE pro | EMPREINTE a32e928f45 | project=p-e9c5e9d2 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 829 305
+#98 DOIGT rien (texte « EFFETTI LIVE »)
+#99 ROUTE padlive | MODE pro | EMPREINTE a32e928f45 | project=p-e9c5e9d2 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 1106 414
+#99 DOIGT padlive_more « Altro »
+#100 ROUTE padlive | MODE pro | EMPREINTE 9a431208d0 | project=p-e9c5e9d2 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 203 140
+#100 DOIGT padlive_pad_0 « Loop di cassa, loop, pronto, pad A1 »
+#101 ROUTE padlive | MODE pro | EMPREINTE e1a912a258 | project=p-e9c5e9d2 no tuto
+#101 SON Son : le pad live 1 joue en boucle.
+#101 LAYOUT OVERLAP « A » over the touchable « Loop di cassa, loop, suona, pad A1 » (9 x 14 dp)
+#101 > appui-long 972 460
+#101 DOIGT padlive_fx_brake « Discesa · frenata »
+#102 ROUTE padlive | MODE pro | EMPREINTE e1a912a258 | project=p-e9c5e9d2 no tuto
+#102 SON Son : le pad live 1 joue en boucle.
+#102 > glisse 1045 420 1045 200
+#102 DOIGT rien
+#103 ROUTE padlive | MODE pro | EMPREINTE 10bab7824f | project=p-e9c5e9d2 no tuto
+#103 SON Son : le pad live 1 joue en boucle.
+#103 LAYOUT OVERLAP « ? » over « Premi e tieni premuto » (9 x 5 dp)
+#103 LAYOUT OVERLAP « ? » over the touchable « Build-up · 4 battute » (7 x 15 dp)
+#103 LAYOUT OVERLAP « ? » over the touchable « Rullata · 1/16 » (9 x 6 dp)
+#103 LAYOUT OVERLAP « Premi e tieni premuto » over the touchable « Ripeti la parte invece di suonare il bra » (77 x 7 dp)
+#103 LAYOUT OVERLAP « Premi e tieni premuto » over the touchable « Etichetta la schermata » (41 x 7 dp)
+#103 LAYOUT OVERLAP « Rullata » over the touchable « Ripeti la parte invece di suonare il bra » (30 x 6 dp)
+#103 LAYOUT OVERLAP « Rullata » over the touchable « Etichetta la schermata » (11 x 6 dp)
+#103 LAYOUT OVERLAP « 4 battute » over the touchable « Chiudi » (60 x 16 dp)
+#103 LAYOUT OVERLAP « Annulla » over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (35 x 18 dp)
+#103 LAYOUT OVERLAP « Annulla » over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (10 x 18 dp)
+#103 LAYOUT OVERLAP « Blocchi » over the touchable « Kick, Passo 5 Aggiungi o togli vuoto » (18 x 18 dp)
+#103 LAYOUT OVERLAP « Blocchi » over the touchable « Kick, Passo 6 Aggiungi o togli vuoto » (25 x 18 dp)
+#103 LAYOUT OVERLAP « Effetti » over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (35 x 18 dp)
+#103 LAYOUT OVERLAP « Pad grandi » over the touchable « Apri la Guida chiuso » (68 x 18 dp)
+#103 LAYOUT OVERLAP « Annulla » floats over the touchable « Kick, Passo 2 Aggiungi o togli vuoto » (27 x 40 dp)
+#103 LAYOUT OVERLAP « Annulla » floats over the touchable « Kick, Passo 3 Aggiungi o togli vuoto » (35 x 40 dp)
+#103 LAYOUT OVERLAP « Annulla » floats over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (18 x 40 dp)
+#103 LAYOUT OVERLAP « Blocchi » floats over the touchable « Kick, Passo 4 Aggiungi o togli vuoto » (11 x 40 dp)
+#103 LAYOUT OVERLAP « Blocchi » floats over the touchable « Kick, Passo 5 2 Aggiungi o togli vuoto » (35 x 40 dp)
+#103 LAYOUT OVERLAP « Blocchi » floats over the touchable « Kick, Passo 6 Aggiungi o togli vuoto » (35 x 40 dp)
+#103 LAYOUT OVERLAP « Effetti » floats over the touchable « Kick, Passo 7 Aggiungi o togli vuoto » (34 x 40 dp)
+#103 LAYOUT OVERLAP « Effetti » floats over the touchable « Kick, Passo 8 Aggiungi o togli vuoto » (35 x 40 dp)
+#103 LAYOUT CONTRAST « ? » 2.11:1 (needs 3.0:1, 16 sp)
+#103 > touche 829 366
+#103 DOIGT padlive_undo « Annulla »
+#104 ROUTE dialogue:padlive_undo_confirm | MODE pro | EMPREINTE 2c3e143e31 | project=p-e9c5e9d2 no tuto
+#104 SON Son : le pad live 1 joue en boucle.
+#104 > touche 615 339
+#104 DOIGT padlive_undo_keep « Tieni »
+#105 ROUTE padlive | MODE pro | EMPREINTE 10bab7824f | project=p-e9c5e9d2 no tuto
+#105 SON Son : le pad live 1 joue en boucle.
+#105 > touche 829 366
+#105 DOIGT padlive_undo « Annulla »
+#106 ROUTE dialogue:padlive_undo_confirm | MODE pro | EMPREINTE 2c3e143e31 | project=p-e9c5e9d2 no tuto
+#106 SON Son : le pad live 1 joue en boucle.
+#106 > touche 615 339
+#106 DOIGT padlive_undo_keep « Tieni »
+#107 ROUTE padlive | MODE pro | EMPREINTE 10bab7824f | project=p-e9c5e9d2 no tuto
+#107 SON Son : le pad live 1 joue en boucle.
+#107 > touche 858 45
+#107 DOIGT padlive_play « Ferma »
+#108 ROUTE padlive | MODE pro | EMPREINTE 5b8d1385a0 | project=p-e9c5e9d2 no tuto
+#108 SON Son : rien ne joue.
+#108 > fin
+#108 BENCH-VERDICT ok where=seat.fin
+#108 FIN : fin

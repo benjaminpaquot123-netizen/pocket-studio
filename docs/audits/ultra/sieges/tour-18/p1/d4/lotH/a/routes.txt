@@ -1,0 +1,16 @@
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+dialogue:projects
+dialogue:new_project
+dialogue:mode_step
+dialogue:?
+tab_Structure
+dialogue:song_import
+live_grid/tab_Live
+remix_cell_menu/tab_Live
+live_screen/tab_Live
+dialogue:track_add_sheet
+acid/tab_Sons
+dialogue:versions_sheet

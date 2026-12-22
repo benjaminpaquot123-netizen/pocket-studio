@@ -1,0 +1,15 @@
+Écran 18 (616x1371)
+icône ← @ 54,48
+texte « Nuovo brano » @ 344,48
+image ♪ @ 0,0
+bouton (étincelles) « Jungle 165 BPM · 5 min 30 L'antenato della drum & bass, a metà anni '90: una batteria tagliata da vecchi dischi funk, velocissima, su un basso profondo che viene dal reggae.  Crea il brano » [coupé] @ 308,179
+icône (curseurs) « Regola prima di creare » @ 192,224
+bouton (étincelles) « Riddim 140 BPM · 5 min 10 Il dubstep ridotto all'essenziale: un basso che ringhia come un robot ripete la stessa piccola frase, tra i silenzi. La batteria colpisce a metà velocità: la senti due volte più lenta del suo tempo.  Crea il brano » @ 308,410
+icône (curseurs) « Regola prima di creare » @ 192,506
+bouton (micro) « Hip-hop 7 stili » ⌃ [état « aperto »] @ 308,599
+bouton (étincelles) « Trap 140 BPM · 3 min Il rap di oggi, nato ad Atlanta: una 808 che fa tremare, hi-hat che rullano velocissimi, un clap pesante e una melodia che gira.  Crea il brano » @ 308,774
+icône (curseurs) « Regola prima di creare » @ 192,857
+bouton (étincelles) « Drill 142 BPM · 3 min La trap in versione cupa, da Londra a Parigi: una 808 che scivola, un rullante sfasato e hi-hat che saltellano.  Crea il brano » @ 308,1016
+icône (curseurs) « Regola prima di creare » @ 192,1085
+bouton (étincelles) « Phonk 130 BPM · 3 min 10 Il suono dei video di drift: una melodia di cowbell in loop, una 808 distorta che ringhia e una batteria che picchia forte.  Crea il brano » @ 308,1247
+icône (curseurs) « Regola prima di creare » [coupé] @ 192,1334

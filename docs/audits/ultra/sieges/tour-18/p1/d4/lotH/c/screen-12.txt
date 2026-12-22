@@ -1,0 +1,56 @@
+Écran 12 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton « Lead trance Melodia » ⋮ @ 115,186
+icône ♪ « Dźwięk » @ 295,186
+bouton + «  Ścieżka » @ 466,186
+icône « Część: A » ▾ @ 80,264
+bouton « C 1 » [coupé] @ 70,375
+bouton « D 2 » [coupé] @ 133,375
+bouton « E 3 » [coupé] @ 197,375
+bouton « F 4 » [coupé] @ 261,375
+bouton « G 5 » [coupé] @ 325,375
+bouton « A 6 » [coupé] @ 389,375
+bouton « B 7 » [coupé] @ 453,375
+bouton « C 8 » [coupé] @ 517,375
+bouton « Akordy » @ 103,498
+bouton « Pady akordów » @ 270,498
+bouton « 2 oktawy » @ 113,582
+bouton « 1 oktawa » @ 263,582
+bouton « Skala » [sélectionné] @ 395,582
+texte « Tonacja » @ 78,643
+bouton « C » @ 78,705
+bouton « C♯ » @ 161,705
+bouton « D » @ 245,705
+bouton « E♭ » @ 326,705
+bouton « E » @ 407,705
+bouton « F » @ 488,705
+bouton « F♯ » @ 79,786
+bouton « G » @ 161,786
+bouton « A♭ » @ 242,786
+bouton « A » @ 323,786
+bouton « B♭ » @ 404,786
+bouton « B » @ 485,786
+texte « Skala » @ 67,847
+bouton « Durowa » @ 106,909
+bouton « Molowa » @ 244,909
+bouton « Dorycka » @ 386,909
+bouton (boussole) « Przewodnik  · Dodaj bit 5 % » ⌃ [état « zwinięte »] @ 294,990
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « utwór » @ 288,1062
+texte « 120 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

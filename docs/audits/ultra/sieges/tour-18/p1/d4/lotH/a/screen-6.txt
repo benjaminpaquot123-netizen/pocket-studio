@@ -1,0 +1,6 @@
+Écran 6 (616x1371)
+texte « Cosa fare di “Ma chanson préférée”? » @ 308,400
+icône ⊕ « In un nuovo brano Un brano vuoto; la canzone importata ti aspetta nel Remix per prenderne dei passaggi. » @ 308,539
+icône (dossier ouvert) « In un brano esistente Scegli quale: la canzone arriva nel suo Remix. » @ 308,679
+icône (étincelles) « Consigliato Fare un brano partendo da questa canzone Un nuovo brano al suo tempo e nella sua tonalità (120 BPM, La minore), con le sue tracce pronte. » @ 308,830
+texte « Annulla » @ 522,982

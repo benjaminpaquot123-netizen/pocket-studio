@@ -1,0 +1,14 @@
+Écran 93 (616x1371)
+bouton @ 308,595
+bouton « Acid 303 · blocco B » @ 308,1029
+bouton (poubelle et traits) « Svuota la casella Si può annullare » @ 308,1014
+texte « Annulla » @ 308,1116
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » [sélectionné] @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

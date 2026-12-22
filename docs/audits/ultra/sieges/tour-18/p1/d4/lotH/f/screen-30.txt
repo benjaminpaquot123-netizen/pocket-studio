@@ -1,0 +1,17 @@
+Écran 30 (1200x540)
+texte « Cambia il suono » @ 210,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Da mettere sul pad B8 » @ 185,69
+onglet ◎ « Kick » @ 136,129
+onglet ○ « Rullanti » @ 277,129
+onglet (main) « Clap » @ 419,129
+onglet (points en rond) « Hi-hat chiusi » @ 588,129
+onglet (points en rond) « Hi-hat aperti » @ 799,129
+onglet (disque) « Percussioni » @ 1004,129
+onglet « Tom » (disque) [coupé] @ 1115,129
+titre « SUONI » @ 158,216
+champ (loupe) « Cerca un suono (rullante, conga, sirena…) » contenu «  » @ 600,288
+bouton (cotillons) « Festa 22 suoni » › @ 600,385
+texte « Tocca ☆ su un suono per ritrovarlo in “Preferiti”. » @ 320,454
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad B8. » @ 363,493

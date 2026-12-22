@@ -1,0 +1,11 @@
+Écran 36 (900x1509)
+texte « The spaces » @ 122,529
+texte « At the bottom of the screen, or on the left when the screen is sideways: » @ 436,586
+texte « My song: the song's parts, in order; tap one to open it. » @ 339,640
+texte « Rhythm: the drums, square by square. » @ 246,694
+texte « Keyboard: play and record your melody, always in the scale. » @ 370,748
+texte « Share: check the song, then share it as a file or a video. » @ 345,802
+texte « ⋮ at the top: your projects, Live, Remix, the settings and the help. » @ 394,856
+texte « Skip » @ 73,964
+texte « Back » @ 705,964
+bouton « Next » @ 809,964

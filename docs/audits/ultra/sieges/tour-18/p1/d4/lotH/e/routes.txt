@@ -1,0 +1,19 @@
+?
+session/tab_simple_Morceau
+rhythm/tab_simple_Rythme
+dialogue:part_header_menu
+dialogue:part_sheet
+dialogue:section_Intro
+launch
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+dialogue:song_import
+dialogue:pad_pick
+cut_screen
+dialogue:tempo_sheet
+dialogue:« Renommer »
+dialogue:projects
+dialogue:new_project
+tab_simple_Rythme
+plus

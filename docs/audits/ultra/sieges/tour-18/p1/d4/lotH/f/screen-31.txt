@@ -1,0 +1,18 @@
+Écran 31 (1200x540)
+texte « Cambia il suono » @ 210,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Da mettere sul pad B8 » @ 185,69
+onglet (disque) « Percussioni » [coupé] @ 105,129
+onglet (disque) « Tom » @ 198,129
+onglet (points en rond) « Piatti » @ 326,129
+onglet (enceinte) « Bassi 808 » @ 483,129
+onglet (vagues) « Bassi » @ 642,129
+onglet (éclair) « Stab e hoover » [sélectionné] @ 820,129
+onglet (nuage) « Pad » @ 990,129
+onglet (éclair) « Suoni lead » [coupé] @ 1088,129
+titre « SUONI » @ 158,216
+champ (loupe) « Cerca un suono (rullante, conga, sirena…) » contenu «  » @ 600,288
+bouton (cotillons) « Festa 22 suoni » › @ 600,385
+texte « Tocca ☆ su un suono per ritrovarlo in “Preferiti”. » @ 320,454
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad B8. » @ 363,493

@@ -1,0 +1,12 @@
+Écran 64 (1200x540)
+dessin @ 600,36
+bouton « − » [coupé] @ 804,73
+bouton « + » [coupé] @ 1012,73
+bouton « Al contrario » @ 228,134
+texte « Attacco: secco » @ 221,210
+bouton « ? » @ 319,209
+curseur [état « secco », à 0 %, poignée @ 150,285] @ 600,285
+texte « Rilascio: secco » @ 223,354
+curseur [état « secco », à 0 %, poignée @ 150,423] @ 600,423
+bouton « Cambia il suono » @ 369,511
+bouton « Svuota » @ 831,511

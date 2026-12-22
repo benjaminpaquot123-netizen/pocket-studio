@@ -1,0 +1,10 @@
+Écran 73 (1200x540)
+dessin @ 600,36
+curseur [état « secco », à 0 %, poignée @ 150,97] @ 600,97
+texte « Rilascio: secco » @ 223,166
+curseur [état « secco », à 0 %, poignée @ 150,235] @ 600,235
+bouton « Cambia il suono » @ 369,325
+bouton « Svuota » @ 831,325
+champ « Nome 5/24 » contenu « “Go!” » @ 578,444
+icône ✕ @ 977,435
+bouton « ? » @ 1034,444

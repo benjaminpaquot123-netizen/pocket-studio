@@ -1,0 +1,8 @@
+Écran 3 (616x1371)
+icône ← «  Indietro » @ 80,36
+texte « Remix » @ 190,36
+titre « SEPARA UNA CANZONE » @ 207,135
+bouton « ? » @ 351,135
+texte « Scegli un brano dal dispositivo: l'app lo divide in batteria, basso, voce e il resto. Ci vuole qualche minuto; puoi spegnere lo schermo. » @ 308,214
+texte « Download del modello per “Ma chanson préférée”… 1 % » @ 308,307
+bouton « Annulla » @ 308,421

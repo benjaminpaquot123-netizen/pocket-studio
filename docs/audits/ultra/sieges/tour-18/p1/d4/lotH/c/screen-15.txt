@@ -1,0 +1,4 @@
+Écran 15 (588x1278)
+texte « Nagrywanie na klawiszach » @ 268,483
+texte « Dotknij czerwonego przycisku i graj: aplikacja zapisuje twoje nuty w części, znajdziesz je w „Nuty”. Liczba obok to odliczanie: takty, które słyszysz przed graniem. „Zachowaj to, co właśnie zagrane” odzyskuje to, co właśnie zagrałeś, bez grania od nowa. » @ 294,621
+texte « Jasne » @ 502,783

@@ -1,0 +1,15 @@
+Écran 12 (900x1509)
+bouton ✓ « Keep going Simple Demo · Acid house 7 bars · 0:13 Saved just now » → @ 450,100
+bouton (étincelles) « New song A style in one tap, or “Make me a song”. » → @ 450,291
+bouton (dossier ouvert) « My projects Open another song, copy or rename it. » → @ 450,447
+bouton (quatre vagues) « Remix Track separation: drums, bass, vocals and the rest. » → @ 450,603
+bouton (grille de pads) « Pad Live NEW Pads ready to play, your sounds, live effects. It sounds right away. » → @ 450,763
+bouton ★ ★ ★ « Challenges Listen to a rhythm, play it back on the pads: win stars. » → @ 450,924
+bouton (micro) « Record my voice or guitar The mic records over your music, right on the beat. » → @ 450,1080
+bouton (chapeau de diplômé) « I'm learning You make the whole song yourself, step by step: I explain and I check. » → @ 450,1240
+icône (drapeau) « My first song, with the Guide » @ 328,1371
+icône (casque) « Listen to a demo » @ 636,1371
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

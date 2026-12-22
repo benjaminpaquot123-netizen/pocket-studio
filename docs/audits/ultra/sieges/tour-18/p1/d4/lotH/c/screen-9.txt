@@ -1,0 +1,4 @@
+Écran 9 (588x1278)
+texte « Klawiatura » @ 163,558
+texte « Klawiatura: graj, żeby próbować nut na bicie. » @ 293,621
+texte « Jasne » @ 467,708

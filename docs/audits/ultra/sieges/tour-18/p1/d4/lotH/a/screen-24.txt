@@ -1,0 +1,48 @@
+Écran 24 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « Intro batt. 6/104 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Batteria 16 pad » @ 79,183
+onglet « Voce Microfono » @ 232,183
+onglet « Remix Separa » [sélectionné] @ 380,183
+bouton « Lead Voix 1 · Voix découpées » [coupé] @ 522,183
+image → @ 605,184
+onglet « Tracce audio » @ 101,258
+onglet « Remix » [sélectionné] @ 258,258
+onglet « Accordatore » @ 412,258
+onglet « Genera » [coupé] @ 557,258
+image › @ 601,258
+titre « SEPARA UNA CANZONE » @ 207,357
+bouton « ? » @ 351,357
+texte « 7 minuti al massimo. Vengono tenuti gli ultimi 3 brani separati, e quelli che usa uno dei tuoi brani. » @ 308,418
+titre « Ma chanson préférée » @ 174,534
+icône (poubelle) @ 538,547
+texte « 0:40 · 120 BPM · La minore » @ 163,565
+texte « Il tuo brano: 140 BPM · Fa minore » @ 190,608
+texte « Scegli pezzi di ogni traccia e mettili sui tuoi pad, nel Live o su una traccia. » @ 308,661
+bouton « Suona con il mio brano » @ 308,736
+bouton ▶ «  Ascolta » @ 138,820
+texte « Accendi o spegni ogni traccia, anche in piena riproduzione. » @ 410,820
+bouton + «  Scegli una canzone » @ 308,909
+bouton ✂ «  Taglia quello che voglio » @ 308,996
+bouton (boussole) « Guida  · La cassa: suono, pattern, dove suona 28 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » [désactivé] @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ■ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

@@ -1,0 +1,36 @@
+Écran 62 (540x1170)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 90  Tempo » @ 75,114
+icône « Refrain mesure 3/4 » ▾ @ 232,114
+bouton « ? » @ 495,114
+icône ← «  Mon morceau » @ 111,180
+texte « Ma voix » @ 262,180
+icône « Partie : B · Refrain » ▾ @ 127,252
+icône (chronomètre) «   Décompte : 1 mesure » @ 185,332
+texte « Effets de cette piste » [coupé] @ 416,332
+texte « Voix 1 · 3,0 s » @ 98,393
+texte « Enregistrée à 120 BPM, le morceau est à 90 BPM : elle ne tombe plus pile sur le temps. » @ 270,446
+bouton « Recaler sur le tempo (90 BPM) » @ 233,521
+dessin @ 270,761
+curseur [état « 0.0 », à 0 %, poignée @ 45,794] @ 45,761
+curseur [état « 1.0 », à 100 %, poignée @ 495,728] @ 495,761
+bouton « Garder la sélection » [désactivé, coupé] @ 175,830
+bouton « Volume au max » [coupé] @ 407,830
+bouton (boussole) « Guide  · Ajoute une basse 17 % » ⌃ [état « replié »] @ 270,882
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 90 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

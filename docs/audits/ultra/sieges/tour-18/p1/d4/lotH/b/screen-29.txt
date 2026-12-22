@@ -1,0 +1,74 @@
+Écran 29 (900x1509)
+icône (dossier ouvert) ✓ « Night at the museum Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ■ « this part » @ 855,42
+bouton « 132  Tempo » @ 83,114
+icône (flèches en boucle) « Drop looping bar 3/8 » ▾ @ 267,114
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 752,114
+bouton « ? » @ 855,114
+icône (flèches en boucle) « Part: C · Drop » ▾ @ 118,180
+texte « It loops while you edit it. ⟳ Loop, at the top, to get the song back. » @ 314,223
+bouton « Studio kick FX » @ 123,319
+bouton « Kick 2 » @ 341,319
+bouton « Snare » @ 559,319
+bouton « Kick 3 FX » @ 777,319
+bouton « Clap 3 FX » @ 123,442
+bouton « Hi-hat 2 L 30 » @ 341,442
+bouton « Open hi-hat 2 R 30 » @ 559,442
+bouton « Low tom » @ 777,442
+bouton « Mid tom R 45 » @ 123,565
+bouton « High tom » @ 341,565
+bouton « Percu 1 FX R 50 » @ 559,565
+bouton « Cowbell » @ 777,565
+bouton « Ride R 40 » @ 123,688
+bouton « Shaker L 50 » @ 341,688
+bouton « Conga » @ 559,688
+bouton « Zap » @ 777,688
+bouton (horloge et flèche) «  Keep what I just played » @ 746,795
+bouton ● «  Record my pads » @ 363,795
+icône (chronomètre) «  1 » @ 554,795
+bouton « Kit: Custom » ▾ @ 116,795
+titre « STEPS: COWBELL · DROP » @ 216,908
+bouton « ? » @ 369,908
+bouton « All pads » @ 791,909
+texte « ◀ » [désactivé] @ 164,993
+bouton « 1 » [sélectionné] @ 245,993
+bouton « 2 » @ 326,993
+bouton « 3 » @ 407,993
+bouton « 4 » @ 488,993
+texte « ▶ » @ 569,993
+bouton « Follow » @ 672,993
+texte « Bar » @ 59,994
+bouton « ? » @ 97,993
+bouton « 1 » [état « empty »] @ 90,1078
+bouton [état « empty »] @ 192,1078
+bouton [état « hit, strength 100 % »] @ 294,1078
+bouton [état « empty »] @ 397,1078
+bouton « 2 » [état « empty »] @ 500,1078
+bouton [état « empty »] @ 603,1078
+bouton [état « hit, strength 100 % »] @ 706,1078
+bouton [état « empty »] @ 809,1078
+bouton « 3 » [coupé, état « empty »] @ 90,1153
+bouton [coupé, état « empty »] @ 192,1153
+bouton [coupé, état « empty »] @ 294,1153
+bouton [coupé, état « empty »] @ 397,1153
+bouton « 4 » [coupé, état « empty »] @ 500,1153
+bouton [coupé, état « empty »] @ 603,1153
+bouton [coupé, état « empty »] @ 706,1153
+bouton [coupé, état « empty »] @ 809,1153
+bouton (boussole) « Guide  · The “tchak” answering the kick 29 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » @ 124,1293
+image ↷ @ 284,1283
+bouton ▶ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

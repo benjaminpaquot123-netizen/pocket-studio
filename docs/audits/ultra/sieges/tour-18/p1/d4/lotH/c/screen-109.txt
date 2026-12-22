@@ -1,0 +1,52 @@
+Écran 109 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ■ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A w pętli takt 2/8 » [désactivé] @ 253,114
+bouton « ? » @ 543,114
+bouton « Lead trance Mój dźwięk 1 » @ 97,186
+bouton « Moja melodia Mój dźwięk 1 » ⋮ @ 303,186
+icône ♪ « Dźwięk » @ 491,186
+image → @ 577,187
+icône « Część: A » ▾ @ 80,264
+texte « takt » [coupé] @ 69,301
+bouton « 1 » [coupé] @ 124,313
+bouton « 2 » [coupé] @ 180,313
+bouton « 3 » [coupé] @ 236,313
+bouton « 4 » [coupé] @ 292,313
+bouton « 5 » [coupé] @ 348,313
+bouton « 6 » [coupé] @ 404,313
+bouton « 7 » [coupé] @ 460,313
+bouton « 8 » [coupé] @ 516,313
+dessin « E5 » @ 69,365
+dessin « E♭5 » @ 69,425
+dessin « D5 » @ 69,485
+dessin « D♭5 » @ 69,545
+texte « C5 » @ 69,605
+dessin « B4 » @ 69,665
+dessin « B♭4 » @ 69,725
+dessin « A4 » @ 69,785
+dessin « A♭4 » @ 69,845
+dessin « G4 » [coupé] @ 69,890
+dessin « Siatka nut: 32 nuty » [coupé] @ 321,620
+texte « Siła » @ 69,926
+texte « Dotknij nut albo narysuj ramkę, żeby je zaznaczyć; przeciągnij zaznaczoną nutę, żeby przesunąć wszystkie. Dolny pas: velocity każdej nuty. » [coupé] @ 294,1016
+icône ↶ « Cofnij » @ 49,1062
+image ↷ @ 133,1052
+bouton ■ « utwór » @ 218,1062
+texte « 120 Tempo » @ 309,1062
+icône ⋮ « Więcej » @ 400,1062
+icône (boussole) « Przewodnik 9 % » [état « zwinięte »] @ 511,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « Dźwięk zachowany w ulubionych: „Mój dźwięk 1”. » @ 288,921
+texte « Jasne » @ 508,972
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

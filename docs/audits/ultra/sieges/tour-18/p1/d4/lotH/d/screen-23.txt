@@ -1,0 +1,43 @@
+Écran 23 (588x1278)
+icône (dossier ouvert) ✓ « はじめてのビート 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « オート（スタイル） · −9 LUFS » [coupé] @ 213,156
+bouton « オフ » [coupé] @ 440,156
+texte « 曲全体で −14 LUFS：Spotify と YouTube がすべての曲をそろえる音量です。 » @ 294,213
+texte « フェードアウト » @ 115,268
+bouton « なし » [sélectionné] @ 88,332
+bouton « ショート (3秒) » @ 238,332
+bouton « ロング (8秒) » @ 426,332
+bouton « 詳細 トラックごと · FLAC · 48 kHz · 256 kb/s » ⌄ @ 294,418
+bouton « 8 小節のファイルを作る » @ 294,505
+texte « ミュージック › BenStudio に保存：はじめてのビート-ループ-ストリーミング-20261222-153351.m4a » @ 294,580
+texte « ✓ シェアの準備OK » @ 132,635
+texte « 長さ：16秒 » @ 91,668
+texte « レベル：目標どおり（ストリーミング） » @ 215,699
+texte « ピーク：上限以下、クリップなし » @ 186,730
+texte « M4A、48 kHz、256 kb/s » @ 155,761
+bouton « ? » @ 384,808
+texte « 統合 −14.2 LUFS · ピーク −3.4 dBTP » @ 202,809
+texte « 目標: ストリーミング · −14 LUFS » @ 185,856
+bouton « シェア » @ 294,918
+bouton (boussole) « ガイド  · メロディを足そう 31 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ▶ « 曲 » @ 333,1062
+texte « 120 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

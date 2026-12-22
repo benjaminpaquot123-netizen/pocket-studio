@@ -1,0 +1,111 @@
+Écran 76 (616x1371)
+icône ← @ 42,42
+bouton ■ @ 123,42
+icône − @ 224,42
+texte « 140 BPM » @ 296,42
+icône + @ 368,42
+texte « 65.4 battuta » @ 475,42
+texte « REC » @ 568,42
+icône (flèches en boucle) « Strofa in loop batt. 5/8 » [désactivé] @ 98,114
+bouton « ? » @ 571,114
+bouton « Nuova versione » @ 191,186
+bouton « Aggiungi dopo » @ 382,186
+texte « Versioni (1) » @ 175,264
+texte « La take: » @ 51,225
+bouton « Lancia a 1 battuta » @ 120,351
+icône − @ 480,351
+icône + @ 568,351
+texte « Caselle » @ 405,351
+texte « 8 » @ 524,351
+bouton « ? » @ 250,351
+texte « Batteria » @ 117,415
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 117,451
+texte « Acid 303 » @ 189,415
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 189,451
+texte « Lead » @ 261,415
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 261,451
+texte « Controcanto » @ 333,415
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 333,451
+texte « Texture » @ 405,415
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 405,451
+texte « Riser » @ 477,415
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 477,451
+texte « Voce » @ 549,415
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 549,451
+texte « Ma chanson préférée » [coupé] @ 597,415
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 599,451
+bouton › @ 586,413
+bouton « ? » @ 45,435
+bouton « A » @ 45,505
+dessin @ 117,505
+dessin « Acid 303 · A · Intro · vuoto » @ 189,505
+dessin @ 261,505
+dessin @ 333,505
+dessin @ 405,505
+dessin @ 477,505
+dessin @ 549,505
+dessin [coupé] @ 596,505
+bouton « B » @ 45,556
+dessin [allumé] @ 117,556
+dessin « Acid 303 · B · Strofa · suona » [allumé] @ 189,556
+dessin [allumé] @ 261,556
+dessin @ 333,556
+dessin [allumé] @ 405,556
+dessin [allumé] @ 477,556
+dessin @ 549,556
+texte « Voce · 4 » [coupé, allumé] @ 596,556
+bouton « C » @ 45,607
+dessin @ 117,607
+dessin « Acid 303 · C · Ritornello · vuoto » @ 189,607
+dessin @ 261,607
+dessin @ 333,607
+dessin @ 405,607
+dessin @ 477,607
+dessin @ 549,607
+dessin [coupé] @ 596,607
+bouton « D » [coupé] @ 45,648
+dessin [coupé] @ 117,648
+dessin « Acid 303 · D · Bridge · vuoto » [coupé] @ 189,648
+dessin [coupé] @ 261,648
+dessin [coupé] @ 333,648
+dessin [coupé] @ 405,648
+dessin [coupé] @ 477,648
+dessin [coupé] @ 549,648
+dessin [coupé] @ 596,648
+bouton « ■ Tutto » @ 45,699
+bouton « ■ » @ 117,699
+bouton « ■ » @ 189,699
+bouton « ■ » @ 261,699
+bouton « ■ » @ 333,699
+bouton « ■ » @ 405,699
+bouton « ■ » @ 477,699
+bouton « ■ » @ 549,699
+bouton « ■ » [coupé] @ 596,699
+texte « Blocchi » @ 64,786
+texte « Pad » @ 142,786
+texte « Effetti » @ 220,786
+texte « Note » @ 303,786
+bouton « Acid 303 » [sélectionné] @ 391,786
+icône (quatre coins) @ 490,786
+icône ⌄ @ 568,786
+texte « ↑ Risonanza » @ 82,843
+texte « Due tocchi: suono salvato » @ 378,843
+dessin « Pad 303: cutoff 35%, risonanza 70% » @ 308,963
+texte « ← Chiuso » @ 144,1083
+texte « Cutoff » @ 307,1083
+texte « Aperto → » @ 471,1083
+curseur [coupé, à 50 %, poignée @ 158,1144] @ 158,1144
+texte « Inviluppo » @ 133,1149
+texte « 50% » @ 259,1149
+curseur [coupé, à 30 %, poignée @ 408,1144] @ 457,1144
+texte « Durata » @ 432,1149
+texte « 30% » @ 558,1149
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » [sélectionné] @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

@@ -1,0 +1,20 @@
+Écran 7 (588x1278)
+dessin @ 294,36
+texte « Dźwięk: Syntezator » @ 179,108
+texte « Zamknij » @ 504,108
+texte « Dotknij dźwięku: zastąpi dźwięk tej ścieżki w całym utworze. » @ 294,186
+icône ← @ 60,264
+texte « Melodie » @ 330,264
+bouton (éclair) (dents de scie) « Melodia Jasny · trzymany » @ 294,355
+bouton (éclair) (créneaux) « Kwadratowa melodia Pusty · trzymany » @ 294,454
+bouton (éclair) (dents de scie) « Kwasowa melodia Jasny · trzymany » @ 294,553
+bouton (éclair) (dents de scie) « Supersaw Jasny · gęsty » @ 294,652
+bouton (éclair) (dents de scie) « Melodia trance Jasny · gęsty » @ 294,751
+bouton (éclair) (dents de scie) « Hoover Jasny · gęsty » @ 294,850
+bouton (dé) « Losowo » @ 156,948
+bouton ★ « Zachowaj ten dźwięk » @ 432,948
+texte « „Zachowaj ten dźwięk” zapisuje go w ulubionych, dla wszystkich twoich projektów. » @ 294,1029
+titre « PRAWDZIWE INSTRUMENTY » @ 184,1083
+texte « Nagrany nuta po nucie. Pobierz raz (najlepiej przez Wi-Fi); do tego czasu ścieżka gra dźwiękiem syntezatora. » @ 294,1134
+bouton (touches de piano) « Fortepian Do pobrania: 11 MB » @ 294,1221
+icône ▶ @ 516,1221

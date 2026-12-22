@@ -1,0 +1,42 @@
+Écran 100 (588x1278)
+icône (dossier ouvert) ✓ « Mój projekt 1 Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ■ « ta część » @ 543,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A w pętli takt 1/8 » [désactivé] @ 253,114
+bouton « ? » @ 543,114
+bouton « Lead trance Melodia » @ 95,186
+bouton « Moja melodia trance » ⋮ @ 298,186
+icône ♪ « Dźwięk » @ 486,186
+bouton + «  Ścieżka » [coupé] @ 565,186
+image → @ 577,187
+icône « Część: A » ▾ @ 80,264
+dessin « A♭4 » [coupé] @ 69,303
+dessin « G4 » [coupé] @ 69,321
+dessin « Siatka nut: 32 nuty » [coupé] @ 321,318
+texte « Siła » @ 69,357
+texte « Dotknij nut albo narysuj ramkę, żeby je zaznaczyć; przeciągnij zaznaczoną nutę, żeby przesunąć wszystkie. Dolny pas: velocity każdej nuty. » @ 294,478
+titre « IMPORTUJ NUTY » @ 152,600
+texte « Zaśpiewaj, zagwiżdż albo zagraj melodię (albo wybierz nagranie lub plik MIDI): jej nuty zastąpią te z piano rolla. Cofnij je przywraca. » @ 294,670
+bouton (micro) «   Mikrofon » @ 165,759
+bouton (feuille et flèche) «   Dźwięk » @ 423,759
+bouton (feuille et flèche) «   Plik MIDI (.mid) » @ 294,843
+titre « SKALA I AKORDY » @ 175,963
+bouton « ? » @ 286,963
+bouton « Akordy utworu (wszystkie części) » [coupé] @ 294,1014
+icône ↶ « Cofnij » @ 49,1062
+image ↷ @ 133,1052
+bouton ■ « utwór » @ 218,1062
+texte « 120 Tempo » @ 309,1062
+icône ⋮ « Więcej » @ 400,1062
+icône (boussole) « Przewodnik 9 % » [état « zwinięte »] @ 511,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » [sélectionné] @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

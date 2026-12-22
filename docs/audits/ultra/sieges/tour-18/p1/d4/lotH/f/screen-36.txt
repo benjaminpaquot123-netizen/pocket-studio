@@ -1,0 +1,20 @@
+Écran 36 (1200x540)
+texte « Cambia il suono » @ 210,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Da mettere sul pad B8 » @ 185,69
+bouton (étincelles) « Tromba da DJ » [coupé] @ 600,121
+icône ☆ @ 937,112
+bouton « Usa » @ 1029,112
+bouton (étincelles) « Tromba dancehall » @ 600,218
+icône ☆ @ 937,218
+bouton « Usa » @ 1029,218
+bouton (étincelles) « Tromba lunga » @ 600,326
+icône ☆ @ 937,326
+bouton « Usa » @ 1029,326
+bouton (étincelles) « Fischietto » @ 600,434
+icône ☆ @ 937,434
+bouton « Usa » @ 1029,434
+bouton (étincelles) « Sirena dub » [coupé] @ 600,517
+icône ☆ [coupé] @ 937,526
+bouton « Usa » [coupé] @ 1029,526

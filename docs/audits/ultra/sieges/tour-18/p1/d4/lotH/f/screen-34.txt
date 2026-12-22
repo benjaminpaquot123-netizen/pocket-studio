@@ -1,0 +1,16 @@
+Écran 34 (1200x540)
+texte « Cambia il suono » @ 210,35
+icône ▶ @ 1026,48
+icône ✕ @ 1098,48
+texte « Da mettere sul pad B8 » @ 185,69
+onglet (points épars) « Pluck » [coupé] @ 121,129
+onglet (touches de piano) « Tastiere » @ 249,129
+onglet (cloche) « Percussioni melodiche » @ 487,129
+onglet (tête qui parle) « Voce » [sélectionné] @ 710,129
+onglet (téléphone qui vibre) « Effetti sonori » @ 881,129
+onglet (étincelles) « Effetti » @ 1056,129
+titre « SUONI » @ 158,216
+champ (loupe) « Cerca un suono (rullante, conga, sirena…) » contenu «  » @ 600,288
+bouton (cotillons) « Festa 22 suoni » › @ 600,385
+texte « Tocca ☆ su un suono per ritrovarlo in “Preferiti”. » @ 320,454
+texte « Tocca un suono per ascoltarlo; “Usa” lo mette sul pad B8. » @ 363,493

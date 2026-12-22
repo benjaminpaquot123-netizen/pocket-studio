@@ -1,0 +1,30 @@
+Écran 26 (588x1278)
+dessin @ 294,36
+texte « シェアの準備はいい？ » @ 194,97
+icône ✕ @ 522,119
+bouton « ↓ 下に続きがあります » @ 156,146
+image ⚠ @ 45,200
+texte « ドラム でソロ中：ほかのトラックは聞こえません。 » @ 316,213
+bouton « 全部また聞こえるように » @ 227,292
+image (i dans un rond) @ 45,357
+texte « まだ曲になっていません。パートがループとして書き出されます（8 小節）。 » @ 316,370
+bouton « 曲を編集 » @ 154,449
+champ « 名前 » contenu « はじめてのビート » @ 294,552
+icône ✕ @ 522,559
+texte « 0:16 » @ 66,639
+texte « ループするパート » @ 200,643
+texte « 音量：−14.0、ストリーミング音楽並み（−14 LUFS、Spotify や YouTube の音量） » @ 214,700
+bouton ▶ «  試聴 » @ 484,703
+texte « 詳細 » @ 326,764
+bouton « ? » @ 376,764
+texte « ループの長さ » @ 92,820
+bouton « 4 » @ 66,872
+bouton « 8 » [sélectionné] @ 150,872
+bouton « 16 » @ 234,872
+bouton « 32 » @ 320,872
+interrupteur « 曲名も変更 » [coupé, non coché] @ 294,955
+bouton « M4A · シェア向け » [sélectionné] @ 140,1038
+bouton « WAV · 最高品質 » @ 363,1038
+bouton (trois points reliés) «   シェア » @ 294,1134
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 272,1236
+bouton « ? » @ 536,1236

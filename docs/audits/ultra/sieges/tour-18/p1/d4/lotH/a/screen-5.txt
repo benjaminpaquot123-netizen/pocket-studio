@@ -1,0 +1,4 @@
+Écran 5 (616x1371)
+texte « In quale brano? » @ 168,559
+icône (dossier ouvert) « Il mio primo ritmo brano aperto · 120 BPM » @ 308,667
+icône ← «  Indietro » @ 506,799

@@ -1,0 +1,54 @@
+Écran 23 (900x1509)
+icône (dossier ouvert) ✓ « Night at the museum Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 132  Tempo » @ 83,114
+icône « Build-up 2 bar 61/176 » ▾ @ 248,114
+bouton « ? » @ 855,114
+bouton « Lead Change the sound » › [coupé] @ 316,166
+bouton ▶ « Hear alone » [coupé] @ 688,163
+icône (curseurs) [coupé] @ 822,160
+bouton « Riser Change the sound » › @ 316,257
+bouton ▶ « Hear alone » @ 688,257
+icône (curseurs) @ 822,257
+bouton « Sub drop Change the sound » › [coupé] @ 316,346
+bouton ▶ « Hear alone » [coupé] @ 688,349
+icône (curseurs) [coupé] @ 822,352
+bouton (boussole) « Guide  · The “tchak” answering the kick 29 % » ⌄ [état « open »] @ 450,403
+texte « CHAPTER 1 · SOUNDS AND PATTERNS » @ 450,481
+texte « The “tchak” answering the kick » @ 293,526
+texte « On beats 2 and 4: it moves things forward. » @ 253,574
+texte « → » @ 61,625
+texte « Your turn: listen to this sound on its own, then decide. » @ 365,640
+bouton ▶ « Play alone » @ 760,640
+bouton « Keep this sound » @ 450,727
+texte « It does its job: on to the next one. » @ 197,782
+texte « SHOW THE SETTING » @ 142,826
+texte « ↗ The sheet of the “Clap” track » @ 450,886
+texte « ↗ Another sound idea » @ 450,970
+texte « ↗ Where it plays » @ 450,1054
+texte « ↗ Keep this sound in my favourites » [coupé] @ 450,1112
+texte « ↓ More below » @ 224,1152
+texte « ↓ The choices » @ 675,1152
+texte « Later » @ 62,1218
+texte « Skip » @ 157,1218
+bouton « Learn more » @ 284,1218
+bouton « Don't suggest again » @ 491,1218
+icône ↶ « Undo » @ 124,1293
+image ↷ @ 284,1283
+bouton ■ « the song » @ 444,1293
+texte « 132 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+bouton ✓ @ 234,42
+texte « Cancel » @ 390,42
+texte « Done: Keep this sound. » @ 202,42
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

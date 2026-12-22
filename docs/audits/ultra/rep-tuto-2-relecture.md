@@ -1,5 +1,10 @@
 # Relecture neuve : REP-TUTO-2
 
+relu : 2f0f40f7ebbca093c0d83b3c8569717355f12137
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : le filtre retiré, *I18nCatalogTest, vit dans project-model, joué en entier par son propre morceau ; aucun test perdu, aucun code changé. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
+
 Relecteurs : deux agents neufs, lecture seule, qui n'ont pas écrit le code. Le premier a lu c640332c (deux graves, réglés en b95b0c776) ; le second a lu 55d9127e6, puis la suite jusqu'à 46ab62d8e.
 
 relu : 46ab62d8e

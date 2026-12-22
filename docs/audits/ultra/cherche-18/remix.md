@@ -1607,6 +1607,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 85. Coupes relues du disque : un bout trop court écarté décalerait les bouts cochés d'après (`PM/SongCuts.kt:68-77`).
 86. Live, les quatre pistes de la chanson coupées et un passage dans la case : la colonne serait montrée coupée alors que le passage s'entend, et son haut-parleur rouvrirait toute la chanson au lieu de couper le passage (`rhythm/RhythmViewModel.kt:4757-4793`).
 87. Boucle exportée sans morceau : si seules des pistes coupées de la chanson durent plus loin, l'export finirait par un blanc (`PM/Remix.kt:180`, `rhythm/RhythmViewModel.kt:11831`). Même cause que C18-remix-208.
+88. « Refaire » un passage : si la voix change pendant le court collage du passage (« Normaliser », autre prise), le passage chanté serait perdu sans un mot, son attente retirée quand même (`rhythm/RhythmViewModel.kt:2822-2832`). Famille de C18-remix-110 : à jouer avec sa réparation.
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

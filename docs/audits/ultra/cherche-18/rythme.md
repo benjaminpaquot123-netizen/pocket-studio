@@ -2037,13 +2037,13 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Si je quitte l'appli pendant le chargement, rien ne démarre tout seul ; je retouche ▶ à mon retour.
 - Test rouge : `Cherche18RythmeQuitteTest#aPlayStillWaitingForTheSongIsForgottenWhenTheAppIsLeft`
 
-### C18-rythme-260 (gêne) « Notes depuis le son · Au micro » : le micro reste ouvert quand l'appli est quittée
-- Écran : Notes, « Notes depuis le son ».
-- Gestes : « Au micro », puis l'accueil du téléphone sans toucher « Arrêter ».
-- Vu : L'écoute reste ouverte, jusqu'à 30 secondes, l'appli quittée ; ce qui a été capté est ensuite écrit dans la piste, ou « Rien n'a été entendu » s'affiche au retour. (Android peut rendre ce micro muet dehors : non mesurable ici.)
-- Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1325` (« never keep the microphone open in the background ») n'arrête que `recorder` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8631`) ; l'écoute des notes a le sien, `noteRecorder` (`:8172`), que seul le bouton de sa carte arrête (`:8182`).
+### C18-rythme-260 (gêne) Le micro reste ouvert quand l'appli est quittée : « Notes depuis le son · Au micro », case audio du Live
+- Écran : Notes, « Notes depuis le son » ; Live, case d'une piste audio.
+- Gestes : « Au micro », ou « Jouer et enregistrer ici » sur la case, puis l'accueil du téléphone sans rien arrêter.
+- Vu : L'écoute reste ouverte, jusqu'à 30 secondes, l'appli quittée ; ce qui a été capté est ensuite écrit dans la piste, ou « Rien n'a été entendu » s'affiche au retour. La case du Live reste en enregistrement, trois minutes au plus selon le tempo. Le micro d'un pad, lui, se ferme. (Android peut rendre ce micro muet dehors : non mesurable ici.)
+- Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1325` (« never keep the microphone open in the background ») n'arrête que `recorder` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8631`) ; l'écoute des notes a le sien, `noteRecorder` (`:8172`), que seul le bouton de sa carte arrête (`:8182`), et la case du Live aussi, `cellMic` (`:5752`). La notification « micro » ne couvre que les prises des pistes audio (`:10882`).
 - Acceptation : Dès que je quitte l'appli, elle n'écoute plus rien au micro.
-- Test rouge : `Cherche18RythmeQuitteTest#theMicrophoneOfNotesFromSoundClosesWhenTheAppIsLeft`
+- Tests rouges : `Cherche18RythmeQuitteTest#theMicrophoneOfNotesFromSoundClosesWhenTheAppIsLeft`, `Cherche18RythmeQuitteTest#theMicrophoneOfALiveCellClosesWhenTheAppIsLeft`
 
 ### C18-rythme-261 (gêne) « Sustain » du clavier tient la note à l'oreille, mais la prise ● l'écrit courte
 - Écran : Clavier (hors Mode simple), pendant une prise ●.
@@ -2081,21 +2081,21 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Pad Live, pages B à D.
 - Gestes : Poser une boucle de la bibliothèque sur un pad de la page B (aucune boucle au tempo en page A ni en piste audio), puis changer le tempo.
 - Vu : La batterie prend le nouveau tempo ; la boucle de la page B garde l'ancien et se décale. La même boucle en page A suit.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11131` (`pushTempo`) ne renvoie les boucles que si `live.clips` en a une qui suit le tempo : ce sont les seuls pads de la page A. `pushLive` (`:884`), lui, parcourt bien toutes les pages (`live.all`).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11131` (`pushTempo`) ne renvoie les boucles que si `live.clips` en a une qui suit le tempo : ce sont les seuls pads de la page A. `pushLive` (`:883-893`), lui, parcourt bien toutes les pages (`live.all`).
 - Acceptation : Quand je change le tempo, toutes mes boucles Pad Live suivent, quelle que soit leur page.
 - Test rouge : `Cherche18RythmeTempoEtPrisesTest#aNewTempoReachesTheLoopsOfPageB`
 
 ### C18-rythme-266 (gêne) ● Clavier allonge la boucle de la partie montrée, pas celle de la partie entendue où vont les notes
-- Écran : Clavier, le morceau en lecture, réglage « rester sur ma partie ».
+- Écran : Clavier, le morceau en lecture, hors Mode simple, réglage « Pendant la lecture : rester sur ma partie ».
 - Gestes : L'écran reste sur A, le morceau joue B, les deux mélodies font 1 mesure. ● et jouer une phrase de plusieurs mesures.
 - Vu : La mélodie de A passe à 4 mesures alors que rien n'y est enregistré ; dans B, où les notes s'écrivent, elle reste à 1 mesure et la phrase se replie sur elle-même.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9452-9461` (`toggleRecord`) agrandit `currentTrack` par `editNotes`, la partie montrée ; `recordNoteOn` écrit dans la partie entendue (`recordAt`, `:9577-9597`).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9452-9461` (`toggleRecord`) agrandit `currentTrack` par `editNotes`, la partie montrée ; `recordNoteOn` écrit dans la partie entendue (`recordAt`, `:9578-9594`).
 - Acceptation : Quand j'enregistre pendant une partie, c'est cette partie qui gagne la place pour ma phrase, et l'autre ne change pas.
 - Test rouge : `Cherche18RythmeTempoEtPrisesTest#aKeysTakeMakesRoomInThePartHeard`
 
 ### C18-rythme-267 (détail) ● Pads : un coup joué un poil avant la partie suivante s'écrit au début de la partie d'avant
 - Écran : Rythme, ● pendant le morceau.
-- Gestes : Un morceau A puis B. ● et taper un pad juste en avance sur le « 1 » de B (moins d'un demi-pas).
+- Gestes : Un morceau A puis B. ● et taper un pad juste en avance sur le « 1 » de B (moins d'un demi-pas, mais plus que le retard du son : à 120 BPM, entre 20 à 40 ms et 62 ms d'avance, calculé).
 - Vu : Le coup manque au « 1 » de B et apparaît au « 1 » de A : il s'entend chaque fois que A revient.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9697-9699` (`recordPad`) arrondit au pas le plus proche puis replie dans la même partie, même quand une autre suit. Arrivé un instant après le changement, le même coup va bien au « 1 » de B.
 - Acceptation : Un coup joué à peine en avance sur une partie est écrit sur le premier temps de cette partie.
@@ -2105,14 +2105,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Clavier, ● avec un clavier MIDI.
 - Gestes : « Do majeur », notes verrouillées sur la gamme. ● puis do, et do dièse (ramené à do) avant de lâcher le do ; lâcher le do, puis le do dièse.
 - Vu : On a entendu deux notes ; la prise n'en garde qu'une, coupée au lâcher de la première touche alors que le son continuait. Sans le verrou, les deux y sont.
-- Cause : `app/src/main/java/com/pocketstudio/app/midi/MidiViewModel.kt:512-521` compte les touches pour le son, mais envoie toujours le lâcher à la prise ; `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9615-9616` (`recordNoteOn`) écrase la note déjà tenue sans l'écrire.
+- Cause : `app/src/main/java/com/pocketstudio/app/midi/MidiViewModel.kt:512-526` compte les touches pour le son, mais envoie toujours le lâcher à la prise ; `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9615-9616` (`recordNoteOn`) écrase la note déjà tenue sans l'écrire.
 - Acceptation : Toutes les notes que j'entends en jouant sont dans la prise, avec leur vraie durée.
 - Test rouge : `Cherche18RythmeClavierMidiTest#twoKeysOnTheSameNoteOfTheScaleAreBothInTheTake`
 
-### C18-rythme-269 (gêne) « Garder ce que je viens de jouer » : une touche MIDI lâchée après un changement de piste donne une note interminable
+### C18-rythme-269 (gêne) « Garder ce que je viens de jouer » : une touche MIDI lâchée après un changement de piste donne une note beaucoup trop longue
 - Écran : Clavier MIDI, jeu libre, puis « Garder ».
 - Gestes : Tenir une touche MIDI, toucher une autre piste, lâcher la touche. Plus tard, « Garder ce que je viens de jouer ».
-- Vu : Sur la première piste, la note d'un pas dure jusqu'au moment où « Garder » est touché (12 pas dans l'essai).
+- Vu : Sur la première piste, la note d'un pas dure jusqu'au moment où « Garder » est touché, huit mesures au plus (12 pas dans l'essai).
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9747-9750` (`midiNote`) ferme la note sur la piste montrée (`track`) ; la ligne du Live, juste dessous, prend bien la piste où la touche a commencé (`midiKeyTrack`).
 - Acceptation : La note gardée a la durée où j'ai tenu la touche, même si j'ai changé de piste entre-temps.
 - Test rouge : `Cherche18RythmeClavierMidiTest#aKeyLetGoOnAnotherTrackEndsInWhatIsKept`
@@ -2125,18 +2125,10 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Ce que je joue à la pédale est enregistré comme je l'entends, partout où l'appli enregistre mon jeu.
 - Tests rouges : `Cherche18RythmeClavierMidiTest#thePedalHoldsTheNotesOfALiveCell`, `Cherche18RythmeClavierMidiTest#thePedalHoldsTheNotesThatAreKept`
 
-### C18-rythme-271 (gêne) Quitter l'appli laisse ouvert le micro d'une case audio du Live
-- Écran : Live, « Jouer et enregistrer ici » sur la case d'une piste audio.
-- Gestes : Lancer l'enregistrement de la case, puis revenir à l'accueil du téléphone.
-- Vu : L'appli continue d'écouter une fois quittée, jusqu'à 10 à 180 secondes selon le tempo. Le micro d'un pad, lui, se ferme. (Android peut rendre ce micro muet dehors : non mesurable ici.)
-- Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1325` ne ferme que `recorder` (`stopRecording`) ; la case a son propre micro (`cellMic`, `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:5752`), et la notification « micro » ne couvre que les prises des pistes audio (`:10881`).
-- Acceptation : Quand je quitte l'appli, aucun micro ne reste ouvert à mon insu.
-- Test rouge : `Cherche18RythmeQuitteTest#theMicrophoneOfALiveCellClosesWhenTheAppIsLeft`
-
 ### C18-rythme-272 (détail) ■ du contrôleur MIDI ne fait rien pendant que ▶ attend la chanson
 - Écran : Morceau séparé en cours de chargement, contrôleur MIDI.
 - Gestes : Ouvrir un morceau séparé, ▶ pendant « Chargement des pistes… », puis ■ sur le contrôleur.
-- Vu : ■ est ignoré : le morceau démarre tout seul à la fin du chargement. Le ■ de l'appli annule bien l'attente.
+- Vu : ■ est ignoré : le morceau démarre tout seul à la fin du chargement. Dans l'appli, retoucher ▶ annule bien l'attente.
 - Cause : `app/src/main/java/com/pocketstudio/app/midi/AutoKnobsVm.kt:329` n'agit que si le morceau joue déjà ; même test dans `ui/AppRoot.kt:1464` (Stop d'une horloge MIDI, lu, pas joué).
 - Acceptation : Si j'appuie sur ■, rien ne démarre après.
 - Test rouge : `Cherche18RythmeQuitteTest#theStopOfAControllerForgetsAPlayWaitingForTheSong`
@@ -2183,4 +2175,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 18 graves, 168 gênes, 82 détails, 17 soupçons
+Total : 18 graves, 167 gênes, 82 détails, 17 soupçons

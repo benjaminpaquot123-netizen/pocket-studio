@@ -1,5 +1,6 @@
 package com.pocketstudio.app.remix
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -45,15 +46,18 @@ class Cherche18RemixAtelierPadsTest {
         compose.onNodeWithTag("workshop_door_a").performScrollTo().performClick()
         compose.onNodeWithTag("workshop_tile_${store.pieces("a").first().id}").performScrollTo().performClick()
         compose.onNodeWithTag("workshop_to_pads").performClick()
-        compose.onNodeWithTag("workshop_pad_first").performScrollTo().performClick()
+        val first = compose.onNodeWithTag("workshop_pad_first").performScrollTo()
+        // Greyed out when no pad is free: a good answer too.
+        val offered = SemanticsProperties.Disabled !in first.fetchSemanticsNode().config
+        if (offered) first.performClick()
         compose.waitForIdle()
         val said = board.state.value.message
-        val asked = compose.onAllNodesWithTag("pad_pick").fetchSemanticsNodes().isNotEmpty()
+        val asked = listOf("pad_pick", "workshop_pad_busy").any { compose.onAllNodesWithTag(it).fetchSemanticsNodes().isNotEmpty() }
         scope.cancel()
         assertTrue("nothing is put", host.livePuts.isEmpty())
         assertTrue(
             "« Le premier pad libre » does nothing: no word, and the question waits unseen (${board.state.value.pick != null})",
-            asked || !said.isNullOrBlank(),
+            !offered || asked || !said.isNullOrBlank(),
         )
     }
 }

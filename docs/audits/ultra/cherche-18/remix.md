@@ -325,22 +325,22 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-47 (gêne) : en 3/4, ce que je garde tourne sur une boucle bancale
 - Écran : Clavier. Gestes : morceau en 3/4, jouer trois mesures librement, « Garder ce que je viens de jouer ».
-- On voit : la boucle passe à 64 doubles-croches, soit cinq mesures et un tiers ; à chaque tour, la mélodie se décale contre la batterie. Une seule mesure jouée donne 16 au lieu de 12.
+- On voit : la boucle passe à 64 doubles-croches, soit cinq mesures et un tiers ; à chaque tour, la mélodie se décale contre la batterie. Une seule mesure jouée donne 16 au lieu de 12 (lu).
 - Cause : `PM/PlayedMemory.kt:172` prend la longueur dans `NoteClip.LENGTHS_IN_STEPS` (`PM/Notes.kt:272` : 16, 32, 64, 128, 256, des mesures à quatre temps) ; le nombre de mesures `:173` est faux aussi.
 - Acceptation : « Quand je garde ce que je viens de jouer, la boucle fait des mesures entières de mon morceau, en 3/4 comme en 4/4. »
 - Test : `Cherche18RemixGarderTest#whatIsKeptInThreeFourLoopsOnWholeBars`
 
 ### C18-remix-48 (gêne) : atelier, « Le premier pad libre » muet quand tout est pris
 - Écran : Remix, atelier. Gestes : les 16 pads du Live pris, toucher un bout, « Sur un pad », « Le premier pad libre ».
-- On voit : rien, aucun mot. La question « quel pad ? » est posée mais aucun écran ouvert ne la montre ; elle attend.
-- Cause : `remix/WorkshopDock.kt:144` envoie `StemDestination.Pad()`, `remix/StemBoardRouter.kt:253` appelle `ask` (`:621`), qui efface le message et remplit `pick` ; `pick` n'est dessiné que par `remix/StemBoardScreen.kt:175` et `remix/CutScreen.kt:198`.
+- On voit : le panneau des pads se ferme comme si le bout était posé, aucun mot ; pareil dans « Mes bouts ». La question « quel pad ? » est posée mais aucun écran ouvert ne la montre : elle attend. Contournement : toucher un pad pris propose « Remplacer ».
+- Cause : `remix/WorkshopDock.kt:144` envoie `StemDestination.Pad()`, `remix/StemBoardRouter.kt:253` appelle `ask` (`:620`), qui efface le message et remplit `pick` ; `pick` n'est dessiné que par `remix/StemBoardScreen.kt:175` et `remix/CutScreen.kt:198`.
 - Acceptation : « Quand aucun pad n'est libre, l'atelier me le dit ou me demande lequel remplacer. »
 - Test : `Cherche18RemixAtelierPadsTest#theFirstFreePadWithNoneFreeAnswersInTheWorkshop`
 
 ### C18-remix-49 (gêne) : « Enlever » laisse la boucle rallongée
 - Écran : Clavier, carte « Garder ce que je viens de jouer ». Gestes : boucle d'une mesure, jouer quatre mesures, garder, puis « Enlever ».
 - On voit : les notes partent mais la boucle reste à quatre mesures, dont des vides. ↶ la remet, « Enlever » non.
-- Cause : `rhythm/RhythmViewModel.kt:10002` (`removeTake`) remet les notes, jamais `steps`.
+- Cause : `rhythm/RhythmViewModel.kt:10018` (`removeTake` remet les notes, jamais `steps`).
 - Acceptation : « Quand j'enlève ce que je viens de garder, ma boucle redevient comme avant, sa longueur aussi. »
 - Test : `Cherche18RemixGarderTest#takingAwayWhatWasKeptGivesTheLoopBack`
 

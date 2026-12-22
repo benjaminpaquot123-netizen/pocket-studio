@@ -81,6 +81,10 @@ class RepT17MixKeepTest {
 
     @Test fun myFirstNoteMovesNoKeyInBigText() = keys(simple = true, scale = 1.3f)
 
+    @Test
+    @Config(qualifiers = "w360dp-h740dp-xhdpi")
+    fun myFirstNoteMovesNoKeyOnAShortScreen() = keys(simple = true, scale = 1f)
+
     @Test fun myFirstPadMovesNoPad() = pads(1f)
 
     @Test fun myFirstPadMovesNoPadInBigText() = pads(1.3f)

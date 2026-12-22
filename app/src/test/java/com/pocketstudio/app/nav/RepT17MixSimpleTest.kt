@@ -9,6 +9,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -176,9 +178,13 @@ class RepT17MixSimpleTest {
     @Test
     fun oneHandReachesEveryTracksCap() {
         start()
-        val strips = listOf("mix_fader_0", "mix_fader_1")
-        for (tag in strips) for (hand in listOf(SeatOptions.Hand.LEFT, SeatOptions.Hand.RIGHT)) {
-            assertTrue("$tag out of the $hand thumb's reach", capInReach(tag, hand))
+        val faders = SemanticsMatcher("a track's fader") { n -> n.config.getOrNull(SemanticsProperties.TestTag)?.matches(Regex("mix_fader_\\d+")) == true }
+        val strips = compose.onAllNodes(faders).fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }
+        assertTrue("every track of the song: $strips", strips.size >= 3)
+        for (tag in strips) {
+            compose.onNodeWithTag(tag).performScrollTo()
+            idle()
+            for (hand in listOf(SeatOptions.Hand.LEFT, SeatOptions.Hand.RIGHT)) assertTrue("$tag out of the $hand thumb's reach", capInReach(tag, hand))
         }
     }
 }

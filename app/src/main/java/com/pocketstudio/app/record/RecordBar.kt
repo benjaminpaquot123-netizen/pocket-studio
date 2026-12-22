@@ -223,7 +223,7 @@ private const val IDLE_READS = 12f
 private val TIGHT_ROOM = 12.dp
 
 /** Under this screen height (dp), the keys have no room for a second line of the bar over them (lot REP-T17-MIX). */
-private const val KEYS_ROOM = 700
+private const val KEYS_ROOM = 780
 
 /** Lot CŒUR-R, RECBAR-48: from this text size up, the second place keeps its own line (no square in the row). */
 private const val LARGE_TEXT = 1.5f

@@ -177,8 +177,6 @@
   "Télécharger le modèle (%s)": "下载模型（%s）",
   "Un effet peut ne jouer que dans certaines parties : touche ses lettres.": "效果可以只在某些段落播放：点它们的字母。",
   "Un export est déjà en cours : attends qu'il finisse.": "已有导出正在进行：等它完成。",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s.": "每条音轨一个文件（鼓、Acid、合成器、Remix），方便在别处使用。空的或静音的音轨会被跳过。时长 %s。",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau.": "每条音轨一个文件（鼓、Acid、合成器、Remix），方便在别处使用。空的或静音的音轨会被跳过。覆盖整首歌。",
   "Un téléchargement de modèle est en cours : réessaie quand il sera fini.": "正在下载模型：下载完成后再试。",
   "Une génération de son est en cours : relance quand elle sera finie.": "正在生成声音：完成后再试。",
   "Une séparation est en cours : attends qu'elle finisse.": "正在分离：等它完成。",

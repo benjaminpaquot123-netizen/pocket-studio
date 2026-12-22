@@ -122,6 +122,30 @@ class Cherche18RythmeAccordsEssayesTest {
     @Test
     fun theSongMovesOnAfterASecondTry() = songMovesOnAfter(2)
 
+    /** The whole song already plays when the first progression is touched. */
+    @Test
+    fun theSongMovesOnWhenItAlreadyPlayed() {
+        val vm = open(song())
+        vm.toggleWholeSong()
+        waitUntil("the song never plays") { vm.transport.value.playing && vm.sessionUi.value.songIndex == 0 }
+        vm.tryProgression(Progression.entries.first { p -> p.degrees.distinct().size > 1 })
+        idle(300)
+        assertEquals("« ⟳ Partie » went on by itself", false, vm.loopPart.value)
+    }
+
+    /** One try, refused while the song plays: nothing is left behind. */
+    @Test
+    fun theSongMovesOnAfterTheChordsAreRefused() {
+        val vm = open(song())
+        vm.tryProgression(Progression.entries.first { p -> p.degrees.distinct().size > 1 })
+        waitUntil("the song never plays") { vm.transport.value.playing }
+        idle(300)
+        assertEquals(false, vm.loopPart.value)
+        vm.cancelChords()
+        idle(300)
+        assertEquals("« ⟳ Partie » went on by itself", false, vm.loopPart.value)
+    }
+
     private fun horn() = Pcm(FloatArray(24_000 * 2) { i -> sin(i / 2 * 0.05).toFloat() * 0.4f }, 2, 48_000)
 
     /** A sound sent to the first pad, lands before or while chords are tried; the sheet is then closed with « Annuler ». */

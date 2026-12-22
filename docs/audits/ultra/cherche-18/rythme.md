@@ -1761,7 +1761,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : « Accords du morceau » (Session)
 - Gestes : Morceau de deux parties, une piste qui suit les accords. Toucher une progression (la musique part toute seule), laisser le morceau arriver à la deuxième partie, passer à une autre appli ; Android ferme Pocket Studio. Rouvrir.
 - Vu : Les accords essayés sont dans le morceau, sans « Appliquer » ; aucun ↶ ne rend les notes d'avant.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11561` : la session n'écrit le morceau d'avant que si le projet est exactement l'essai (`p === chordCandidate`) ; suivre la partie jouée change ce projet (`:4505`, aussi `:4295` et `:11314`). G2 de `docs/REVIEW.md:860` (même perte, corrigée pour une seule partie) revient donc dès qu'il y en a deux.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11561` : la session n'écrit le morceau d'avant que si le projet est exactement l'essai (`p === chordCandidate`) ; suivre la partie jouée change ce projet (`:4505`, aussi `:4295` et `:11314`). G2 (`docs/REVIEW.md:860`, qui a remplacé l'accord donné en DECISIONS:483) revient donc dès qu'il y a deux parties. À couvrir aussi, lu sans être joué : « ⟳ Partie » qui s'allume (227) change le projet de la même façon.
 - Acceptation : J'essaie des accords pendant que tout le morceau joue et je quitte sans « Appliquer » : je retrouve mes accords d'avant.
 - Test rouge : Cherche18RythmeAccordsEssayesTest#chordsOnlyTriedAreNotSavedWhenTheSongMovesOn
 
@@ -1769,25 +1769,25 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : « Accords du morceau » (Session), Pads
 - Gestes : Envoyer un son sur un pad, ouvrir aussitôt « Accords du morceau » et toucher une progression ; le son arrive ; « Annuler ». Puis ↶.
 - Vu : Le son placé a disparu sans un mot. ↶ remet les accords qui viennent d'être refusés.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11659` (et `:11591` au deuxième essai) : « Annuler » remet le projet entier d'avant l'essai, alors que le son est entré entre-temps comme une vraie étape (`:8780`, un kit en `:7758`), dont la version d'avant contient les accords essayés.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11659` (et `:11591` au deuxième essai) : « Annuler » remet le projet entier d'avant l'essai, alors que le son est entré entre-temps comme une vraie étape (`:8780`, un kit en `:7761`), dont la version d'avant contient les accords essayés. La limite acceptée (`:11574`, REVIEW:866) ne parle que d'un réglage bougé entre deux essais.
 - Acceptation : Je refuse des accords : seuls les accords reviennent en arrière, le son que j'ai placé reste, et ↶ ne ramène jamais les accords refusés.
 - Tests rouges : `Cherche18RythmeAccordsEssayesTest#theSoundLandedDuringTheTryStays`, `Cherche18RythmeAccordsEssayesTest#undoNeverBringsBackRefusedChords`
 
 ### C18-rythme-226 (détail) Un son en route vers une piste audio supprimée se pose sur la piste créée après
 - Écran : Pistes audio
-- Gestes : Envoyer un son sur une piste audio, supprimer cette piste avant qu'il arrive, en ajouter une neuve.
+- Gestes : Envoyer un son sur une piste audio (un long fichier du téléphone laisse le plus de temps), supprimer cette piste avant qu'il arrive, en ajouter une neuve.
 - Vu : Le son atterrit sur la piste neuve, que personne n'a visée.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2133` : la piste est retrouvée par son numéro seul, et une piste neuve reprend le premier numéro libre (`AudioTracks.kt:253`).
 - Acceptation : Je supprime la piste qui attendait un son : ma piste neuve reste vide.
 - Test rouge : Cherche18RythmeAccordsEssayesTest#aSoundWhoseTrackIsGoneIsNotPlacedOnAnotherTrack
 
-### C18-rythme-227 (gêne) Deuxième progression essayée : le morceau se met à tourner en boucle sur sa première partie
+### C18-rythme-227 (gêne) Accords essayés pendant que le morceau joue : il se met à tourner en boucle sur la partie entendue
 - Écran : « Accords du morceau » (Session)
-- Gestes : Morceau de deux parties, musique arrêtée. Toucher une progression (le morceau part), puis en toucher une autre pour comparer.
+- Gestes : Morceau de deux parties. Le morceau joue déjà : toucher une progression. Ou musique arrêtée : en toucher une (le morceau part), puis une autre pour comparer, ou « Annuler ».
 - Vu : « ⟳ Partie » s'allume toute seule derrière la feuille : la suite du morceau ne vient plus, alors que la feuille dit « tu l'entends tout de suite, sur tout le morceau ».
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3499-3509` (`loopOnEdit`, appelé en `:10844`) : l'essai passe pour une note modifiée à la main dans la partie affichée. DECISIONS:421 ne parle que d'un coup, d'un pas ou d'une note touchés.
-- Acceptation : Je compare deux progressions pendant que le morceau joue : il continue jusqu'au bout, partie après partie.
-- Test rouge : Cherche18RythmeAccordsEssayesTest#theSongMovesOnAfterASecondTry
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3501-3509` (`loopOnEdit`, appelé en `:10844`) : l'essai, ou son annulation, passe pour une note modifiée à la main dans la partie affichée. DECISIONS:421 ne parle que d'un coup, d'un pas ou d'une note touchés.
+- Acceptation : J'essaie des progressions pendant que le morceau joue, j'en compare, j'en refuse : il continue jusqu'au bout, partie après partie.
+- Tests rouges : `Cherche18RythmeAccordsEssayesTest#theSongMovesOnWhenItAlreadyPlayed` ; `Cherche18RythmeAccordsEssayesTest#theSongMovesOnAfterASecondTry` ; `Cherche18RythmeAccordsEssayesTest#theSongMovesOnAfterTheChordsAreRefused`
 
 ### C18-rythme-228 (gêne) « Piste par piste » dit « (vide) » d'une piste gelée pleine de notes
 - Écran : Mix, « Exporter », « Piste par piste »
@@ -1796,6 +1796,38 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt:55-59` compte une piste gelée comme sans son, et `stemSkips` (`:94-112`) n'a que deux mots : « (coupée) » ou « (vide) ».
 - Acceptation : J'exporte piste par piste avec une piste gelée : on ne me dit jamais qu'elle est vide.
 - Test rouge : Cherche18RythmeGeleeTest#aFrozenTrackFullOfNotesIsNotSaidEmpty
+
+### C18-rythme-229 (détail) « Glisse (808) » éteinte puis rallumée : le temps de glisse réglé est perdu
+- Écran : Instruments, « Ton sample »
+- Gestes : Régler « Temps de glisse » à 0,30 s ; éteindre « Glisse (808) » pour comparer ; la rallumer.
+- Vu : Le temps est revenu à 0,08 s, sans un mot.
+- Cause : `app/src/main/java/com/pocketstudio/app/instruments/SampledPanel.kt:80` : éteindre écrit 0 à la place du temps réglé, rallumer met la valeur d'usine.
+- Acceptation : J'éteins la glisse puis je la rallume : mon temps de glisse est toujours là.
+- Test rouge : Cherche18RythmeGlisse808Test#theGlideTimeComesBackWithTheGlide
+
+### C18-rythme-230 (gêne) « Découper en tranches » pendant une prise au micro : « Arrêter » disparaît, le micro continue
+- Écran : Rythme, carte du pad (Mode pro)
+- Gestes : Un pad avec son propre son : ouvrir « Régler le son », toucher « Micro », puis « Découper en tranches » pendant que ça enregistre.
+- Vu : « Enregistrement… » et « Arrêter » ont disparu : rien ne dit que le micro tourne encore (jusqu'à 30 s), et la prise remplace le son qu'on découpe.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:1588-1592` : la découpe remplace toute la fin de la carte, dont la prise en cours (`:1621`) ; « Découper en tranches » (`:1616`) reste permis alors que « Changer le son » s'éteint.
+- Acceptation : Tant que le micro enregistre, je vois « Arrêter » sur la carte du pad, quoi que j'ouvre.
+- Test rouge : Cherche18RythmeCarteDuPadTest#aTakeCanBeStoppedWhateverIsOpened
+
+### C18-rythme-231 (détail) L'erreur d'un pad s'affiche aussi sur les autres
+- Écran : Rythme, carte du pad (Mode pro)
+- Gestes : Pad 1 : importer un fichier que l'appli ne sait pas lire. Toucher le pad 2.
+- Vu : La carte du pad 2 dit en rouge « Ce fichier n'a pas pu être lu », alors que rien n'y a été essayé.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10910` et `:10959` : changer de pad ferme la découpe mais garde l'erreur, qui ne dit pas son pad.
+- Acceptation : Une erreur ne se lit que sur le pad où j'ai essayé.
+- Test rouge : Cherche18RythmeCarteDuPadTest#anErrorOfOnePadIsNotShownOnAnother
+
+### C18-rythme-232 (gêne) Après une fermeture par Android, la feuille du pad 6 revient mais change le son du pad 1
+- Écran : Rythme, « Réglages du pad »
+- Gestes : Ouvrir la feuille du pad 6, passer dans une autre appli assez longtemps pour qu'Android ferme Pocket Studio, revenir, choisir un son dans la feuille.
+- Vu : La feuille dit « Pad 6 », et c'est le pad 1 qui change de son.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:273` : la feuille est retenue, pas le pad choisi (`RhythmViewModel.kt:524` repart au premier), et le son choisi va sur le pad choisi, pas sur celui de la feuille (`:2322`).
+- Acceptation : Un son choisi dans la feuille du pad 6 va sur le pad 6, même après un long détour par une autre appli.
+- Test rouge : Cherche18RythmeCarteDuPadTest#aSheetBroughtBackStillChangesItsPad
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -1839,4 +1871,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 17 graves, 141 gênes, 67 détails, 17 soupçons
+Total : 17 graves, 143 gênes, 69 détails, 17 soupçons

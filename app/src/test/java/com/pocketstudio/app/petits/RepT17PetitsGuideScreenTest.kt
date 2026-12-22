@@ -86,4 +86,18 @@ class RepT17PetitsGuideScreenTest {
         assertTrue(notices.single(), "Le Guide passe à la suite." in notices.single())
         assertEquals("nothing done", 0, guide.edits)
     }
+
+    /** T17-63: the option « C'est fait » answers « C'est fait. », not « C'est fait : C'est fait. ». */
+    @Test
+    fun theOptionDoneIsAnsweredOnce() {
+        val vm = vmWith(song())
+        val guide = vm.guide
+        await("first analysis") { !guide.ui.value.loading && guide.ui.value.next != null }
+        val card = GuideAnalyzer.analyze(vm.project.value).cards.first { c -> c.applicable && !c.settled && (c.card.proposals + c.card.elsewhere).any { it.label == "C'est fait" } }.card
+        val option = (card.proposals + card.elsewhere).first { it.label == "C'est fait" }
+        guide.apply(card.id, option.id)
+        await("the answer") { vm.done.value != null }
+        assertEquals("C'est fait.", vm.done.value)
+        assertEquals("the card is decided", GuideStatus.DONE, vm.project.value.guide.statusOf(card.id))
+    }
 }

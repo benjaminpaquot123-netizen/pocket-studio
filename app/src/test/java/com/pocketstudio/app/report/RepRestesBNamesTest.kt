@@ -83,6 +83,31 @@ class RepRestesBNamesTest {
         assertEquals("Pack … : échec (HTTP 404)", LogTail.forPublicIssue("Pack Où?$NAME : échec (HTTP 404)"))
     }
 
+    /**
+     * The journal is already through [LogTail.redact] when it is written (AppLog.add): a « ? » in a name has
+     * then eaten what follows it, up to the next space, with the bracket, the comma or the quote mark that ended the name.
+     */
+    @Test
+    fun aQuestionMarkInANameLetsNothingThroughOnceInTheJournal() {
+        val root = listOf(File("src/main/java"), File("app/src/main/java")).first { it.isDirectory }
+        val written = root.walkTopDown().filter { it.extension == "kt" }.flatMap { f -> journalLines(f.readText()) }.map(::filled).toList()
+        val shown = Lang.entries.flatMap { lang ->
+            I18n.lang = lang
+            listOf(
+                tr("Le pack « %s » n'a pas pu être téléchargé : %s.", NAME, "HTTP 404"),
+                tr("%1\$s ; %2\$s (%3\$s) : touche « Tout compléter » pour réessayer.", "3 packs", "2 packs", "$NAME, $NAME"),
+            )
+        }
+        val all = (lines.map { it.first } + written + shown).filter { NAME in it }
+        assertTrue("the names are found: ${all.size}", all.size > 80)
+        val leaks = listOf("$MARK ?", "$MARK?", "$MARK?Now", "$MARK d'été ? Oui", "Où ?$MARK").flatMap { name ->
+            all.map { LogTail.redact(it.replace(NAME, name)) }.filter { MARK in LogTail.forPublicIssue(it) }
+        }
+        assertEquals("a name would reach the public issue", emptyList<String>(), leaks)
+        assertEquals("Piste gelée : … 12.5 s", LogTail.forPublicIssue(LogTail.redact("Piste gelée : ❄ Tu viens ?, 12.5 s")))
+        assertEquals("Pack … : échec (HTTP 404)", LogTail.forPublicIssue(LogTail.redact("Pack Tu viens ? : échec (HTTP 404)")))
+    }
+
     /** The two download messages are logged in the language of the interface, each with its own quote marks. */
     @Test
     fun theTranslatedLinesLoseTheirNamesToo() {

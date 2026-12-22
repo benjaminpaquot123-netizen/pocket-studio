@@ -282,7 +282,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixChansonTest#theSameSongSeparatedAgainUnderItsNewNameTakesIt`
 
 ### C18-remix-41 (gêne) : « Rien n'a été joué pendant la prise. » alors que des coups ont changé
-- Écran : Rythme, prise de pads. Gestes : un rythme déjà écrit, ● Enregistrer, retaper un coup qui est déjà là, plus doucement, arrêter.
+- Écran : Rythme, prise de pads. Gestes : un rythme déjà écrit, ● Enregistrer, retaper un coup qui est déjà là (sa force change : 1 dans la grille, 0,9 au doigt, ou la nuance d'un clavier de pads), arrêter.
 - On voit : « Rien n'a été joué pendant la prise. », sans « Garder » ni « Refaire » ; la force du coup a pourtant changé.
 - Cause : `rhythm/RhythmViewModel.kt:9715` (un coup rejoué n'est pas noté) et `:9914` (`takeReplacedHits` pas regardé).
 - Acceptation : « Quand je rejoue par-dessus un rythme déjà écrit, ma prise n'est pas dite vide, et je peux la garder ou la refaire. »
@@ -291,16 +291,37 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 ### C18-remix-42 (détail) : « Ta prise : 4 notes » pour une seule note écrite
 - Écran : Clavier, prise de notes. Gestes : ● Enregistrer, rejouer la même touche au même endroit à chaque tour de boucle, arrêter.
 - On voit : le compte monte d'une note par tour ; la piste n'en a qu'une.
-- Cause : `rhythm/RhythmViewModel.kt:10067` (`noteTaken` ajoute la note sans enlever celle de la prise qu'elle remplace).
+- Cause : `rhythm/RhythmViewModel.kt:10067` (`noteTaken` ajoute la note sans enlever celle de la prise qu'elle remplace ; compte montré : `:10076`, `:9908`).
 - Acceptation : « Le nombre de notes que l'appli annonce pour ma prise est celui des notes que je retrouve sur la piste. »
 - Test : `Cherche18RemixPriseTest#aNotePlayedAgainOnEachPassIsCountedOnce`
 
 ### C18-remix-43 (détail) : l'accordeur est vert et dit « trop haut de 5 cents »
 - Écran : Audio, Accordeur. Gestes : jouer une note presque juste (entre 4,5 et 5 cents d'écart).
 - On voit : la note et l'aiguille vertes (juste), et dessous « trop haut de 5 cents ».
-- Cause : `analysis/AnalysisViews.kt:109` (écart exact) et `:132-134` (écart arrondi).
+- Cause : `analysis/AnalysisViews.kt:109` (écart exact, aussi `:161` pour la corde) et `:131-135` (écart arrondi). Même chose vers le bas (« trop bas »).
 - Acceptation : « Quand l'accordeur passe au vert, il dit « juste ». »
 - Test : `Cherche18RemixJusteTest#aNoteShownInTuneIsNotSaidTooHigh`
+
+### C18-remix-44 (gêne) : « Sustain » s'entend mais ne s'enregistre pas
+- Écran : Clavier (mode Pro), puce « Sustain ». Gestes : ● Enregistrer, tenir « Sustain », jouer une note, la lâcher, relâcher « Sustain » plus tard, arrêter.
+- On voit : la note tenue à l'oreille est écrite courte, à la longueur du doigt ; avec une pédale MIDI, elle est écrite tenue.
+- Cause : `rhythm/RhythmViewModel.kt:2928-2931` (`setSustain` ne parle qu'au moteur ; seul `:2976`, la pédale MIDI, appelle `recordSustain`).
+- Acceptation : « Ce que je joue avec « Sustain » allumé se réécoute tenu, comme je l'ai entendu. »
+- Test : `Cherche18RemixNotesTest#theSustainOfTheScreenHoldsTheTakesNotesLikeThePedal`
+
+### C18-remix-45 (détail) : « Remettre en rythme » puis « Comme joué » : une note a disparu
+- Écran : Clavier, carte de la prise. Gestes : jouer la même touche deux fois très vite (moins d'une double-croche), arrêter, « Remettre en rythme », puis « Comme joué ».
+- On voit : une seule note, à sa place mise en rythme ; les deux notes jouées ne reviennent pas.
+- Cause : `rhythm/RhythmViewModel.kt:9946` (`editTakeNotes` : `sanitized()` fond les deux notes tombées au même endroit, `PM/Notes.kt:118`), alors que `takeInTime` promet « nothing is lost ».
+- Acceptation : « « Comme joué » me rend toutes les notes de ma prise, là où je les ai jouées. »
+- Test : `Cherche18RemixNotesTest#asPlayedBringsBackEveryNoteOfTheTake`
+
+### C18-remix-46 (détail) : une touche tenue plus longtemps que la boucle est écrite toute courte
+- Écran : Clavier, prise de notes. Gestes : ● Enregistrer, tenir une touche plus d'un tour de boucle (68 doubles-croches pour 4 mesures), lâcher, arrêter.
+- On voit : une nappe tenue plus de 4 mesures devient une note d'un quart de mesure.
+- Cause : `rhythm/RhythmViewModel.kt:9664-9672` (`writeNoteOff` : la longueur est prise modulo la boucle ; les tours entiers sont oubliés).
+- Acceptation : « Une note que je tiens plus d'un tour est écrite sur tout le tour, jamais plus courte. »
+- Test : `Cherche18RemixNotesTest#aKeyHeldLongerThanTheLoopIsNotWrittenShort`
 
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
@@ -317,6 +338,8 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.
 - Même menu : déplacer un bout sur un autre cache celui de dessous sans le dire (`StemEdits.kt:54-61`). Lu, non joué.
+
+- Voix, « Refaire un passage » après avoir déplacé la prise de la mesure 1 à la mesure 5 : le bouton dit encore « Refaire mes. 1-4 », et ce qu'on rechante là serait perdu (`audiotracks/AudioTracksScreen.kt:718-719`, mesures retenues par fichier seul ; `audio/AudioEdits.kt:99`). Lu, non joué ; à regarder en premier, un chant peut se perdre.
 
 ## Pas regardé
 - `generate/T5Tokenizer.kt` (découpage du texte pour le modèle).

@@ -145,6 +145,7 @@ private:
     int64_t playStart_ = 0;
     int pendingStart_ = -1;
     bool playing_ = false;
+    bool unheard_ = false;    // handed over while the transport ran, not one frame of it played yet
     int fadeLeft_ = 0;
     int fadeLength_ = 240;
     int fadeIn_ = 0;          // > 0: fading in (start, or the new bundle of a crossfade)

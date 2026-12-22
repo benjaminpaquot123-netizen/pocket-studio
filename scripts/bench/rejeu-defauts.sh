@@ -53,13 +53,22 @@ tag_proof() {
 lot="$work/lot"
 mkdir -p "$lot"
 # The replays asked, as they are in $dir: the copies below are played, so a replay corrected meanwhile must not be held.
-sources() { local i; for i in "${ids[@]}"; do echo "$i"; cat "$dir/$i/"*.txt | sha256sum; (cd "$dir/$i" && ls -- *.txt); done; }
-ids=("${ids[@]%/}")
+sources() { local i; for i in "${ids[@]}"; do echo "$i"; (cd "$dir/$i" && sha256sum -- *.txt); done; }
+# « t1-02/ » (the shell's completion) and « ./t1-02 » are t1-02. A name with « .. » leaves $dir: PS_REJEUX_DIR is for that.
+for k in "${!ids[@]}"; do
+  id="$(sed -E 's|/+|/|g; s|^(\./)+||; s|/$||' <<< "${ids[k]}")"
+  case "/$id/" in //|*/../*|*/./*) echo "rejeu « ${ids[k]} » : hors de $dir (un autre dossier se donne par PS_REJEUX_DIR)"; exit 1 ;; esac
+  ids[k]="$id"
+done
 asked="$(sources)"
 names=()
+declare -A name_of=() id_of=()
 for id in "${ids[@]}"; do
-  # One folder a replay: « <kept folder>/<id> » is named « <kept folder>__<id> » in the lot.
-  name="${id//\//__}"; names+=("$name")
+  # One folder a replay: « <kept folder>/<id> » is named « <kept folder>__<id> » in the lot. Two replays never share one:
+  # the second's gestures would be played for both.
+  name="${id//\//__}"
+  while [ -n "${id_of[$name]:-}" ] && [ "${id_of[$name]}" != "$id" ]; do name="${name}_"; done
+  names+=("$name"); name_of[$id]="$name"; id_of[$name]="$id"
   mkdir -p "$lot/$name"
   cp "$dir/$id/"*.txt "$lot/$name/"
   # PLAN-RESTE 7.5: the seat the replay was made from (oracle.txt's « source=<folder> (…) »), for a verdict that says
@@ -115,13 +124,15 @@ for ((start = 0; start < ${#ids[@]}; start += 6)); do
   # Provisional (2026-12-14): a phone has them since d79007d81; this flag goes once HumanTester resets them per seat.
   if unchanged > "$run/gradle.log"; then
     GRADLE_ARGS="${GRADLE_ARGS:-} -Pdefault.sounds=0" "$root/scripts/human-tester.sh" "$run" > "$run/gradle.log" 2>&1 || true
-    unchanged >> "$run/gradle.log" || rm -f "$run"/[a-f]/rejeu.txt
+    # After it, no human-tester.sh follows to refuse a stamp gone meanwhile.
+    { { [ -f "$lot/selftest.ok" ] || { echo "tampon : il n'est plus là après la série"; false; }; } && unchanged; } >> "$run/gradle.log" \
+      || rm -f "$run"/[a-f]/rejeu.txt
   fi
   # A refused stamp: said, no replay of this batch is held (« pas de verdict (banc) » for each).
   grep '^tampon : ' "$run/gradle.log" || true
   for s in "${seats[@]}"; do
     [ -f "$run/$s/id.txt" ] || continue
-    id="$(cat "$run/$s/id.txt")"; name="${id//\//__}"
+    id="$(cat "$run/$s/id.txt")"; name="${name_of[$id]}"
     verdict="$(cat "$run/$s/rejeu.txt" 2>/dev/null || echo "pas de verdict (banc)")"
     # Tour 5 (rejeux6): the journal of every run is kept, « tenu » or not (the zone report and the next tour read it), and a « tenu »
     # needs its proof (review of rejeux6, grave 1): EVERY gesture the replay aims at by a tag, up to rejeu.n, was really touched

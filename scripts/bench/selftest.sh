@@ -73,7 +73,7 @@ cas_scripts() {
 if [ "${1:-}" = "--cas" ]; then cas_scripts; exit; fi
 # Lot REP-BANC-REJEUX: the stamp names the folders it covers, « dossier: <sha256> <name> » for each folder of the lot with
 # a start.txt: that file and its gestures (cmd-*.txt, oracle.txt), names and contents. rejeu-defauts.sh reads them again
-# before each batch (the « sieges: » line covers the start.txt's contents only, not the names nor the gestures).
+# before and after each batch (the « sieges: » line covers the start.txt's contents only, not the names nor the gestures).
 #   scripts/bench/selftest.sh --dossiers <lot folder>   -> those lines only
 folders() {
   local st

@@ -113,7 +113,7 @@ has "self-test rouge : c'est dit" "selftest rouge : rejeux non joués" "$out"
 has "self-test rouge : la raison est montrée" "FAIL: the toy bench script" "$out"
 
 # 2: the stamp is checked before EVERY batch. After the first one, someone touches it (\$lot: the stamped folder): the
-# seven replays left are refused, with the reason. The six played keep their verdict, unless the folders themselves are no
+# seven replays left are refused, with the reason. The six played keep their verdict, unless the stamp is gone or the folders are no
 # longer those of the self-test: they may have changed under the running batch, so it has no verdict either (13).
 refused() { # <label> <needle> <what is done after the first batch> <replays without a verdict>
   { echo 'src1="$(sed -n "s/^rejeu=//p" "$d/a/start.txt" | tail -1)"; lot="$(dirname "$src1")"'
@@ -130,7 +130,7 @@ refused "tampon copié d'ailleurs" "celui d'un autre lot" 'cp "$PS_TOY/garde/sel
 refused "tampon d'un autre commit" "le code a changé" 'git -C "$PS_TOY/w" commit -q --allow-empty -m other' 7
 refused "code changé sans commit" "le code a changé" 'echo x >> "$PS_TOY/w/app/neuf.txt"' 7
 rm -f "$w/app/neuf.txt"
-refused "tampon effacé" "aucun selftest.ok" 'rm -f "$lot/selftest.ok"' 7
+refused "tampon effacé" "aucun selftest.ok" 'rm -f "$lot/selftest.ok"' 13
 refused "tampon qui ne nomme pas le dossier joué" "ne nomme pas le dossier" 'sed -i "/^dossier: .* t1-09\$/d" "$lot/selftest.ok"' 13
 refused "tampon sans aucun dossier nommé" "ne nomme pas le dossier" 'sed -i "/^dossier: /d" "$lot/selftest.ok"' 13
 refused "gestes changés depuis le self-test" "ne nomme pas le dossier" 'echo "touche autre" > "$lot/t1-09/cmd-1.txt"' 13

@@ -619,7 +619,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         scope = viewModelScope,
         io = Dispatchers.IO,
         // Lot 1: no project open (the last one deleted): a blank one in memory, never written.
-        persist = !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
+        // REV-L680: nor over a project that could be neither read nor moved aside.
+        persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
     ).apply { beforeChange = { endTutoDemoShown() } }
     val project: StateFlow<Project> = session.project
 

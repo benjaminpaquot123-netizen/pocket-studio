@@ -628,22 +628,37 @@ private fun TwoTakesLine(ui: PadLiveUi, more: Boolean) {
 @Composable
 private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, twoTakes: Boolean, toggleMore: () -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
     if (twoTakes) TwoTakesLine(ui, more)
-    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
-        StopAllButton(actions.stopAll)
-        PlayedButton(ui.played, actions.played, Modifier.weight(1f))
-        // « Plus » open, « Moins » takes the room (« Aufnehmen, was ich spiele » must not be cut): the « ? » waits.
-        if (!more) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED, Modifier.align(Alignment.CenterVertically), about = listOf("padlive_played"))
-        Row(
-            Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(if (more) Neon.SurfaceHigh else Neon.Surface)
-                .clickable(role = Role.Button, onClick = toggleMore).padding(horizontal = 16.dp).testTag("padlive_more"),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        // LP-PETITS: a small phone or a big font (German at 130 % on 360 dp): « Plus » goes under its dots, as « Tout couper »
+        // under its square, and leaves its width to « Enregistrer ce que je joue », which is read whole.
+        val tight = maxWidth < 360.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (tight) 6.dp else 8.dp)) {
+            // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
+            StopAllButton(actions.stopAll)
+            PlayedButton(ui.played, actions.played, Modifier.weight(1f), tight)
+            // « Plus » open, « Moins » takes the room (« Aufnehmen, was ich spiele » must not be cut): the « ? » waits.
+            if (!more) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED, Modifier.align(Alignment.CenterVertically), about = listOf("padlive_played"))
+            val button = Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(if (more) Neon.SurfaceHigh else Neon.Surface)
+                .clickable(role = Role.Button, onClick = toggleMore).padding(horizontal = if (tight) 6.dp else 16.dp).testTag("padlive_more")
             // Audit lot 6, U18: open, it folds (« Moins », « Tutup », « 閉じる »), no more the ⋯ of a menu still to open.
-            if (more) Icon(Icons.Filled.ExpandLess, contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.testTag("padlive_more_fold"))
-            else Icon(Icons.Filled.MoreHoriz, contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.testTag("padlive_more_dots"))
-            Text(if (more) tr("Moins") else tr("Plus"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
+            val icon: @Composable () -> Unit = {
+                Icon(
+                    if (more) Icons.Filled.ExpandLess else Icons.Filled.MoreHoriz, contentDescription = null, tint = Neon.TextPrimary,
+                    modifier = Modifier.testTag(if (more) "padlive_more_fold" else "padlive_more_dots"),
+                )
+            }
+            val word = if (more) tr("Moins") else tr("Plus")
+            if (tight) {
+                Column(button.widthIn(min = 44.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    icon()
+                    Text(word, style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp), color = Neon.TextPrimary, maxLines = 1, softWrap = false)
+                }
+            } else {
+                Row(button, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    icon()
+                    Text(word, style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
+                }
+            }
         }
     }
 }

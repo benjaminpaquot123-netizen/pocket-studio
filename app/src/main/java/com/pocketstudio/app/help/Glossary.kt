@@ -213,6 +213,11 @@ object Glossary {
         tr("Filtre"),
         tr("Rend le son plus sourd (fermé) ou plus brillant (ouvert). La résonance le fait siffler autour de sa fréquence."),
     )
+    /** T17-113: « Coupure », the word on the Acid's and the automation's sliders. */
+    val CUTOFF: Help get() = Help(
+        tr("Coupure"),
+        tr("Règle où le filtre coupe : plus bas, le son devient sourd ; plus haut, il redevient brillant. La bouger pendant que ça joue fait monter la tension."),
+    )
     val ACCENT_SLIDE: Help get() = Help(
         tr("Accent et glisse"),
         tr("Accent : la note tape plus fort et plus brillante. Glisse : elle se lie à la suivante en glissant, typique de l'acide."),
@@ -333,7 +338,11 @@ object Glossary {
     val REMIX: Help get() = Help(
         tr("Remix"),
         // Audit ultra round 1, n° 1: the help says where the cutting is (the song's card), as it is.
-        tr("L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « Découper ce que je veux » : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live."),
+        // T17-127: the button is called otherwise in the library (« Découper « Boys » »): both names, as each screen writes them.
+        tr(
+            "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1\$s » (dans la bibliothèque, sous « %2\$s », le bouton s'appelle %3\$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.",
+            tr("Découper ce que je veux"), tr("Tes chansons séparées"), tr("Découper « %s »", "…"),
+        ),
     )
     val AUDIO_TRACK: Help get() = Help(
         tr("Piste audio"),
@@ -367,7 +376,7 @@ object Glossary {
         SCENE, BRICK, SONG, TIMELINE, LIVE, LIVE_TAKE, LIVE_PADS, LOOP, TEMPO, BAR, STEP, SWING, METRONOME, COUNT_IN, TIME_SIGNATURE,
         PAD, KIT, VELOCITY, PAN, PITCH, SAMPLE, ROLL, FIT_TEMPO, SLICE, ENVELOPE, CHOKE, SOUND_LIBRARY, SOUND_PACK,
         TRACK, SOURCE, PIANO_ROLL, SCALE, SCALE_LOCK, CHORD, PROGRESSION, ARPEGGIO, QUANTIZE, SYNTH, PLAITS, GENERAL_MIDI,
-        UNISON, SAMPLED, ROOT_NOTE, GLIDE, ACID, FILTER, ACCENT_SLIDE, MIDI, MIDI_LEARN, BEND, SUSTAIN,
+        UNISON, SAMPLED, ROOT_NOTE, GLIDE, ACID, FILTER, CUTOFF, ACCENT_SLIDE, MIDI, MIDI_LEARN, BEND, SUSTAIN,
         MIXER, MUTE_SOLO, INSERT, SEND, REVERB, DELAY, COMPRESSOR, EQ, MACROS, XY_PAD, FX_PRESET, AUTOMATION, PERFORMANCE,
         MASTER, REVERB_DELAY, HARMONY, ACID_STEP, LIMITER, SPECTRUM, FORMATS, LUFS, STEMS, EXPORT_MIDI, REMIX, AUDIO_TRACK, GENERATE, TUNER, LATENCY,
     )

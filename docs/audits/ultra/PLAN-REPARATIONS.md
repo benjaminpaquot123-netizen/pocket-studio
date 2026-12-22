@@ -1,15 +1,16 @@
-# Plan des réparations (PREP-REPARATIONS, 2026-12-21)
+# Plan des réparations (PREP-REPARATIONS, 2026-12-21 ; tour 17 ajouté le même jour, `docs/audits/ultra/tri-tour17/TRI.md`)
 
 Base lue : intégration `ccr-80af1a1b-mn0wec` à 32bd4b9ad. Audit de lecture : rien n'est réparé, aucun siège joué. « Fait » veut dire réparé et gardé, pas constaté par un testeur.
 
 ## 1. En bref
 
-- **183 défauts ouverts** : 0 bloquant, 3 graves, 65 gênes, 115 détails. 89 sont des doutes (« ouvert (doute) ») : le lot commence par les rejouer, et une bonne part sortira « déjà fait » (3 des 4 vieux doutes sondés l'étaient).
-- **27 fiches prêtes** dans `docs/lots/REP-*.md` : 26 lots et un micro-lot d'ouverture (REP-TEXTES-0). Aucun fichier n'est dans deux lots d'une même vague (prouvé par `verifie-fiches.py`).
+- **337 défauts ouverts** : 0 bloquant, 6 graves, 159 gênes, 172 détails, dont 154 du tour 17 (3 graves, 94 gênes, 57 détails). 107 sont des doutes (« ouvert (doute) ») : le lot commence par les rejouer, et une bonne part sortira « déjà fait » (3 des 4 vieux doutes sondés l'étaient).
+- **41 fiches prêtes** dans `docs/lots/REP-*.md` : 39 lots et deux micro-lots d'ouverture (REP-TEXTES-0, REP-T17-TEXTES-0). Quatre fichiers sont tenus par plusieurs lots, toujours dans des vagues différentes (§ 3). Aucun fichier n'est dans deux lots d'une même vague (prouvé par `verifie-fiches.py`).
 - **Recommandation : 10 discussions, chef non compris : 8 lots et 2 discussions d'entrée** (chacune mène un paquet, l'un empilé sur l'autre). Environ 25 h après la fin de la vague du tour 17, 330 à 420 $.
 - **Ce qui part tout de suite** : REP-TEXTES-0, puis les 10 lots de la vague 1, pendant que le tour 17 finit. Ils s'écrivent sur leurs branches ; rien n'entre avant la fin de cette vague de testeurs.
 - **Le goulot** n'est pas le nombre de discussions : c'est la chaîne du tuto (5 lots l'un après l'autre) et l'entrée des paquets.
-- Les 3 graves : T16-01 et T16-02 (partage du dernier chapitre du tuto, REP-BANC-SIEGES), T12-51 (« → Pad » : on ne voit pas où est parti le son, REP-PLANCHE). Ils entrent dans le premier paquet.
+- Les 3 graves du tour 17 passent devant les vagues 2 et 3 : T17-03 (« Recommencer le tuto » ne recommence pas, REP-T17-REPRISE, ouvrable tout de suite) ; T17-01 (« Ta prise » jetée par le retour) et T17-02 (ce que je viens de jouer oublié à l'arrêt), REP-T17-PRISES, dès que PADLIVE et RVM sont entrés.
+- Les 3 graves d'avant : T16-01 et T16-02 (partage du dernier chapitre du tuto, REP-BANC-SIEGES), T12-51 (« → Pad » : on ne voit pas où est parti le son, REP-PLANCHE). Ils entrent dans le premier paquet.
 
 Relancer les contrôles :
 ```
@@ -32,40 +33,54 @@ Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 m
 | Vague | Lot | Sujet | Défauts | Durée | Prix | Après |
 |---|---|---|---|---|---|---|
 | 0 | [REP-TEXTES-0](../../lots/REP-TEXTES-0.md) | déclarer les 20 fichiers de textes neufs (`I18n.kt`) ; passer le fil de « Voir » après « → Pad » (T12-51) | 0 | 25 min | 4 $ | rien |
+| 1 | [REP-T17-TEXTES-0](../../lots/REP-T17-TEXTES-0.md) | déclarer les 12 fichiers de textes neufs du tour 17 (`I18n.kt`) | 0 | 20 min | 3 $ | TEXTES-0 |
+| 1 | [REP-T17-REPRISE](../../lots/REP-T17-REPRISE.md) | « Recommencer le tuto » repart du début | 1 : 1 grave | 47 min | 4 $ | rien |
 | 1 | [REP-COUPE](../../lots/REP-COUPE.md) | l'écran Remix et l'écran de découpe | 13 : 4 gênes, 9 détails | 135 min | 19 $ | rien |
 | 1 | [REP-BANC-SIEGES](../../lots/REP-BANC-SIEGES.md) | le banc des sièges : ce que HumanTester fait et lit | 6 : 2 graves, 1 gêne, 3 détails | 135 min | 10 $ | rien |
 | 1 | [REP-GUIDE](../../lots/REP-GUIDE.md) | le Guide | 6 : 3 gênes, 3 détails | 125 min | 10 $ | rien |
 | 1 | [REP-ROBOT](../../lots/REP-ROBOT.md) | le robot de BenStudio Test | 6 : 4 gênes, 2 détails | 125 min | 10 $ | rien |
-| 1 | [REP-PLANCHE](../../lots/REP-PLANCHE.md) | la planche des stems (Remix), l'import d'une chanson | 8 : 1 grave, 2 gênes, 5 détails | 120 min | 13 $ | rien |
-| 1 | [REP-MIX](../../lots/REP-MIX.md) | la table de mixage, la feuille « Qui joue où », l'export du mixeur | 9 : 4 gênes, 5 détails | 115 min | 14 $ | rien |
+| 1 | [REP-PLANCHE](../../lots/REP-PLANCHE.md) | la planche des stems (Remix), l'import d'une chanson | 7 : 1 grave, 2 gênes, 4 détails | 120 min | 13 $ | rien |
+| 1 | [REP-MIX](../../lots/REP-MIX.md) | la table de mixage, la feuille « Qui joue où », l'export du mixeur | 8 : 3 gênes, 5 détails | 115 min | 14 $ | rien |
 | 1 | [REP-RVM](../../lots/REP-RVM.md) | RhythmViewModel : ses messages, ses garde-fous, et le projet illisible | 8 : 5 gênes, 3 détails | 115 min | 13 $ | rien |
 | 1 | [REP-PARTAGE](../../lots/REP-PARTAGE.md) | la feuille Partager, le bilan d'export, Mes exports | 7 : 1 gêne, 6 détails | 110 min | 11 $ | rien |
 | 1 | [REP-PADLIVE](../../lots/REP-PADLIVE.md) | Pad Live et ses défis | 10 : 2 gênes, 8 détails | 110 min | 15 $ | rien |
 | 1 | [REP-TUTO-1](../../lots/REP-TUTO-1.md) | le tuto : ce que fait le chapitre (TutoController) | 7 : 7 gênes | 105 min | 11 $ | rien |
+| 2 | [REP-T17-PRISES](../../lots/REP-T17-PRISES.md) | ce que je viens de jouer ne se perd plus | 4 : 2 graves, 1 gêne, 1 détail | 68 min | 8 $ | PADLIVE, RVM |
 | 2 | [REP-MOTS](../../lots/REP-MOTS.md) | les mots coupés ou étrangers, le Live, les pistes audio | 11 : 2 gênes, 9 détails | 135 min | 16 $ | COUPE, GUIDE, MIX, RVM |
-| 2 | [REP-ASSISTANT](../../lots/REP-ASSISTANT.md) | l'assistant « Fais-moi un morceau », Mes sons et les noms donnés d'office | 12 : 3 gênes, 9 détails | 120 min | 17 $ | rien |
-| 2 | [REP-AIDE](../../lots/REP-AIDE.md) | les aides « ? », le projecteur, le glossaire | 8 : 1 gêne, 7 détails | 110 min | 13 $ | GUIDE, MIX, PARTAGE |
+| 2 | [REP-ASSISTANT](../../lots/REP-ASSISTANT.md) | l'assistant « Fais-moi un morceau », Mes sons et les noms donnés d'office | 13 : 4 gênes, 9 détails | 127 min | 18 $ | rien |
+| 2 | [REP-AIDE](../../lots/REP-AIDE.md) | les aides « ? », le projecteur, le glossaire | 11 : 1 gêne, 10 détails | 131 min | 17 $ | GUIDE, MIX, PARTAGE |
 | 2 | [REP-BANC-SCRIPTS](../../lots/REP-BANC-SCRIPTS.md) | les scripts du banc des sièges | 4 : 4 détails | 105 min | 8 $ | rien |
-| 2 | [REP-MORCEAU](../../lots/REP-MORCEAU.md) | le Morceau, la frise, le Rythme, les pistes audio | 7 : 3 gênes, 4 détails | 105 min | 11 $ | rien |
-| 2 | [REP-TUTO-2](../../lots/REP-TUTO-2.md) | le tuto : ce que dit le panneau (TutoPanel) | 7 : 5 gênes, 2 détails | 105 min | 11 $ | TUTO-1 |
+| 2 | [REP-MORCEAU](../../lots/REP-MORCEAU.md) | le Morceau, la frise, le Rythme, les pistes audio | 8 : 3 gênes, 5 détails | 112 min | 12 $ | rien |
+| 2 | [REP-TUTO-2](../../lots/REP-TUTO-2.md) | le tuto : ce que dit le panneau (TutoPanel) | 8 : 6 gênes, 2 détails | 112 min | 12 $ | T17-REPRISE, TUTO-1 |
 | 2 | [REP-TESTS](../../lots/REP-TESTS.md) | les tests qui tombent sans raison | 5 : 3 gênes, 2 détails | 100 min | 9 $ | rien |
 | 2 | [REP-ECOUTE](../../lots/REP-ECOUTE.md) | l'écoute en direct et le moteur | 4 : 2 gênes, 2 détails | 90 min | 8 $ | rien |
-| 2 | [REP-SYNTHE](../../lots/REP-SYNTHE.md) | la grille des notes, le synthé, l'acid | 6 : 1 gêne, 5 détails | 80 min | 10 $ | RVM |
-| 3 | [REP-TUTO-3](../../lots/REP-TUTO-3.md) | le tuto : les textes des parcours | 8 : 3 gênes, 5 détails | 120 min | 13 $ | BANC-SIEGES, MIX, MOTS, TUTO-1, TUTO-2 |
-| 3 | [REP-APPROOT](../../lots/REP-APPROOT.md) | la coquille : AppRoot et AppSpaces | 6 : 5 gênes, 1 détail | 115 min | 10 $ | AIDE, MIX |
-| 3 | [REP-BARRES](../../lots/REP-BARRES.md) | les barres du haut et du pouce, Mes projets, le mot « morceau » | 7 : 1 gêne, 6 détails | 105 min | 11 $ | ASSISTANT, MIX, RVM, TESTS |
-| 3 | [REP-ACCUEIL](../../lots/REP-ACCUEIL.md) | l'accueil et la bienvenue | 5 : 1 gêne, 4 détails | 80 min | 9 $ | rien |
-| 4 | [REP-TUTO-4](../../lots/REP-TUTO-4.md) | le tuto : les gestes de « Fais-le pour moi » à revoir | 6 : 1 gêne, 5 détails | 95 min | 10 $ | ACCUEIL, AIDE, GUIDE, TUTO-1, TUTO-2, TUTO-3 |
-| 5 | [REP-CAPTURES](../../lots/REP-CAPTURES.md) | les captures d'écran périmées | 1 : 1 gêne | 85 min | 4 $ | tous les autres |
-| 5 | [REP-TUTO-5](../../lots/REP-TUTO-5.md) | le tuto : les finitions du panneau | 6 : 6 détails | 85 min | 10 $ | AIDE, BARRES, TUTO-1, TUTO-2, TUTO-3, TUTO-4 |
+| 2 | [REP-SYNTHE](../../lots/REP-SYNTHE.md) | la grille des notes, le synthé, l'acid | 10 : 5 gênes, 5 détails | 108 min | 15 $ | RVM |
+| 2 | [REP-T17-PETITS](../../lots/REP-T17-PETITS.md) | le Guide et les petites pages libres | 9 : 4 gênes, 5 détails | 103 min | 14 $ | GUIDE |
+| 2 | [REP-T17-REMIX](../../lots/REP-T17-REMIX.md) | le Remix et l'atelier de découpe, suite | 8 : 7 gênes, 1 détail | 89 min | 11 $ | COUPE, PLANCHE |
+| 3 | [REP-TUTO-3](../../lots/REP-TUTO-3.md) | le tuto : les textes des parcours | 11 : 4 gênes, 7 détails | 141 min | 17 $ | BANC-SIEGES, MIX, MOTS, TUTO-1, TUTO-2 |
+| 3 | [REP-APPROOT](../../lots/REP-APPROOT.md) | la coquille : AppRoot et AppSpaces | 14 : 12 gênes, 2 détails | 171 min | 20 $ | AIDE, MIX, MOTS, T17-REPRISE |
+| 3 | [REP-BARRES](../../lots/REP-BARRES.md) | les barres du haut et du pouce, Mes projets, le mot « morceau » | 14 : 4 gênes, 10 détails | 154 min | 19 $ | ASSISTANT, MIX, RVM, TESTS |
+| 3 | [REP-ACCUEIL](../../lots/REP-ACCUEIL.md) | l'accueil et la bienvenue | 11 : 5 gênes, 6 détails | 122 min | 16 $ | T17-PETITS |
+| 3 | [REP-T17-LIVE](../../lots/REP-T17-LIVE.md) | la page Live | 9 : 4 gênes, 5 détails | 103 min | 14 $ | MOTS |
+| 3 | [REP-T17-PADLIVE](../../lots/REP-T17-PADLIVE.md) | Pad Live et ses défis, suite | 14 : 12 gênes, 2 détails | 138 min | 20 $ | PADLIVE, T17-PRISES |
+| 3 | [REP-T17-PARTAGE](../../lots/REP-T17-PARTAGE.md) | le partage et l'export, suite | 8 : 4 gênes, 4 détails | 96 min | 13 $ | AIDE, PARTAGE |
+| 4 | [REP-TUTO-4](../../lots/REP-TUTO-4.md) | le tuto : les gestes de « Fais-le pour moi » à revoir | 7 : 2 gênes, 5 détails | 102 min | 11 $ | ACCUEIL, AIDE, GUIDE, TUTO-1, TUTO-2, TUTO-3 |
+| 4 | [REP-T17-SONS](../../lots/REP-T17-SONS.md) | Mes sons et l'assistant, suite | 8 : 3 gênes, 5 détails | 96 min | 13 $ | APPROOT, ASSISTANT, BARRES, GUIDE, T17-PETITS |
+| 4 | [REP-T17-MIX](../../lots/REP-T17-MIX.md) | le Mix, les courbes et la barre d'enregistrement, suite | 10 : 8 gênes, 2 détails | 103 min | 14 $ | AIDE, APPROOT, MIX, RVM, T17-PRISES |
+| 4 | [REP-T17-RETOUR](../../lots/REP-T17-RETOUR.md) | la règle du retour dans toute l'appli | 14 : 12 gênes, 2 détails | 138 min | 20 $ | APPROOT, BARRES, T17-REPRISE |
+| 4 | [REP-T17-MOTS](../../lots/REP-T17-MOTS.md) | les mots faux ou étrangers, suite | 13 : 1 gêne, 12 détails | 131 min | 19 $ | PARTAGE |
+| 5 | [REP-TUTO-5](../../lots/REP-TUTO-5.md) | le tuto : les finitions du panneau | 7 : 7 détails | 92 min | 11 $ | AIDE, BARRES, T17-REPRISE, TUTO-1, TUTO-2, TUTO-3, TUTO-4 |
+| 5 | [REP-T17-ANNULER](../../lots/REP-T17-ANNULER.md) | chaque effacement prévient et s'annule | 14 : 12 gênes, 2 détails | 138 min | 20 $ | ACCUEIL, AIDE, APPROOT, MIX, MORCEAU, MOTS, RVM, SYNTHE, T17-MIX, T17-PRISES, T17-REPRISE, T17-RETOUR |
+| 6 | [REP-T17-FEUILLES](../../lots/REP-T17-FEUILLES.md) | les feuilles et messages de la coquille, suite | 8 : 5 gênes, 3 détails | 96 min | 13 $ | APPROOT, MORCEAU, T17-ANNULER, T17-REPRISE, T17-RETOUR, T17-SONS |
+| 7 | [REP-CAPTURES](../../lots/REP-CAPTURES.md) | les captures d'écran périmées | 1 : 1 gêne | 85 min | 4 $ | tous les autres |
 
-21 lots sur 26 dépassent les 90 minutes visées (jusqu'à 135). C'est assumé : graves et gênes seules demandent 62 minutes par lot en moyenne, les détails sont en fin de liste, et « rends la main » les coupe sans rien perdre. Quatre lots ont moins de 6 défauts (BANC-SCRIPTS, ECOUTE, ACCUEIL, TESTS), plus REP-CAPTURES qui n'a qu'une tâche : c'est la séparation des fichiers qui l'impose.
+34 lots sur 39 dépassent les 90 minutes visées (jusqu'à 171). C'est assumé : graves et gênes seules demandent 62 minutes par lot en moyenne, les détails sont en fin de liste, et « rends la main » les coupe sans rien perdre. Quatre lots ont moins de 6 défauts (BANC-SCRIPTS, ECOUTE, ACCUEIL, TESTS), plus REP-CAPTURES qui n'a qu'une tâche : c'est la séparation des fichiers qui l'impose.
 
 `StemBoardScreen.kt` et `RemixScreen.kt` : REP-TEXTES-0 d'abord (un paramètre facultatif, rien de visible), puis REP-PLANCHE pour l'un et REP-COUPE pour l'autre.
 
 Doublons probables, comptés deux fois et toujours dans le même lot : T16-02 et T12-49, T18-STEM et L-R1, T12-85 et SEA-73. Une seule correction chacun.
 
-Un seul propriétaire pour chaque fichier que tout le monde touche : `I18n.kt` = REP-TEXTES-0 ; `RhythmViewModel.kt` = REP-RVM ; `AppRoot.kt` et `AppSpaces.kt` = REP-APPROOT ; `TopBar.kt` = REP-BARRES ; `Spaces.kt` : aucun lot n'en a besoin, il reste libre pour le tour 17. `scripts/ci/shards.py` : REP-BANC-SIEGES, puis REP-TUTO-3.
+Un seul propriétaire pour chaque fichier que tout le monde touche : `I18n.kt` = REP-TEXTES-0 ; `RhythmViewModel.kt` = REP-RVM ; `AppRoot.kt` et `AppSpaces.kt` = REP-APPROOT ; `TopBar.kt` = REP-BARRES ; `Spaces.kt` : aucun lot n'en a besoin, il reste libre. Ajout du tour 17, seule faute admise de `verifie-fiches.py`, toujours dans des vagues différentes : `I18n.kt` = puis REP-T17-TEXTES-0 ; `RhythmViewModel.kt` = puis T17-PRISES (2), T17-ANNULER (5) ; `AppRoot.kt` = T17-REPRISE (1), APPROOT (3), T17-RETOUR (4), T17-ANNULER (5), T17-FEUILLES (6) ; `AppSpaces.kt` = APPROOT (3), T17-RETOUR (4). `scripts/ci/shards.py` : REP-BANC-SIEGES, puis REP-TUTO-3.
 
 Textes et captures, pour que dix lots ne se marchent pas dessus :
 - chaque lot écrit ses textes dans son propre fichier `I/<langue>/rep_<lot>.json` (`tuto_repN.json` pour le tuto), déjà déclaré par REP-TEXTES-0 ;
@@ -78,72 +93,84 @@ Textes et captures, pour que dix lots ne se marchent pas dessus :
 La vague TOUR-17-LIBRE joue le code 3cae7f63c. Règle : pendant une vague, rien n'entre dans l'appli ni dans le banc.
 
 - **Partent sans l'attendre** : REP-TEXTES-0, les 10 lots de la vague 1 et 5 de la vague 2 qui n'attendent personne (ASSISTANT, TESTS, ECOUTE, MORCEAU, BANC-SCRIPTS). Les 4 autres (AIDE, MOTS, SYNTHE, TUTO-2) attendent l'entrée d'un lot de la vague 1, donc la fin de la vague de testeurs. Pendant la vague, les lots partent de la tête de `eq/rep-textes-0` (micro-lot testé, non entré), puis fusionnent l'intégration avant leur « fini ».
-- **Attendent son tri** : REP-APPROOT, REP-BARRES, REP-ACCUEIL. Ce sont les fichiers de navigation, donc ceux que le tour 17 visera. Le tri ajoute ses défauts à ces trois fiches **avant** leur ouverture, jamais par message ; au-delà de 15 défauts, un second lot suit le premier.
-- **Places gardées** : après la vague 1, il reste des places libres pour des lots `T17-…` neufs. Avant d'en ouvrir un : `scripts/bench/lots-ouverts.sh --libres <fichiers>`. Un défaut du tour 17 qui tombe dans un fichier d'un lot ouvert attend l'entrée de ce lot.
-- **Un grave du tour 17** passe avant les vagues 2 et 3.
+- **Tri fait** (2026-12-21, `docs/audits/ultra/tri-tour17/TRI.md`) : 154 défauts, dont 36 ajoutés aux fiches pas encore ouvertes (APPROOT, BARRES, ACCUEIL, SYNTHE, AIDE, ASSISTANT, MORCEAU, TUTO-2 à 5) et 118 dans 13 lots neufs `REP-T17-…`. REP-APPROOT, REP-BARRES et REP-ACCUEIL peuvent s'ouvrir quand leur colonne « Après » est entrée.
+- **Aucun lot `REP-T17-…` avant REP-T17-TEXTES-0**, sauf REP-T17-REPRISE (aucun texte neuf). REP-T17-TEXTES-0 part de la tête de `eq/rep-textes-0` ou de l'intégration quand REP-TEXTES-0 y est.
+- **REP-T17-RETOUR** applique la règle du retour proposée dans TRI.md, sauf à trois écrans que Benjamin a lui-même choisis (N6b, N6c, N7a ; `docs/DECISIONS.md:907` et 595) : aucun lot ne les a. S'il veut la règle partout, un second lot vient après celui-ci.
+- **Les graves du tour 17** passent avant les vagues 2 et 3.
 - Le tour 18 (300 sièges) ne part qu'une fois les réparations entrées, sur un commit nommé : sinon il re-trouve ce qui est déjà réparé.
 
 ## 5. Vagues et entrées
 
 Ouverture **en continu**, pas par vagues fermées : une place se libère, le premier lot dont la colonne « Après » est entrée s'ouvre. Toujours deux par deux, 10 min entre deux paires (Maven Central répond 429 au-delà).
 
-Ordre d'ouverture de la vague 1 : PLANCHE + BANC-SIEGES, puis GUIDE + MIX, RVM + PARTAGE, COUPE + TUTO-1, ROBOT + PADLIVE. Tant que le tour 17 empêche toute entrée, les deux places d'entrée servent à deux lots : les 10 lots partent d'un coup.
-Ensuite, dès qu'une place est libre : ASSISTANT, TESTS, ECOUTE, MORCEAU, BANC-SCRIPTS (aucun prédécesseur), puis les autres selon « Après ».
+Ordre d'ouverture de la vague 1 : T17-REPRISE + T17-TEXTES-0, PLANCHE + BANC-SIEGES, puis RVM + PADLIVE (ils tiennent T17-PRISES, deux graves), GUIDE + MIX, PARTAGE + COUPE, TUTO-1 + ROBOT. Tant que le tour 17 empêche toute entrée, les deux places d'entrée servent à deux lots : les 10 lots partent d'un coup, les deux petits du tour 17 en tête.
+Ensuite, dès qu'une place est libre : T17-PRISES en premier, ASSISTANT, TESTS, ECOUTE, MORCEAU, BANC-SCRIPTS (aucun prédécesseur), puis les autres selon « Après ».
 
-Paquets de 3 lots au plus (P1 a en plus le micro-lot), dans cet ordre :
+Paquets de 3 lots au plus (P1 a en plus les deux micro-lots), dans cet ordre :
 
 | Paquet | Lots | Pourquoi là |
 |---|---|---|
-| P1 | REP-TEXTES-0 (seul ou en tête), REP-PLANCHE, REP-BANC-SIEGES, REP-GUIDE | les 3 graves d’abord |
-| P2 | REP-MIX, REP-RVM, REP-PARTAGE | ils libèrent 6 lots |
-| P3 | REP-COUPE, REP-TUTO-1, REP-ASSISTANT | libère MOTS et TUTO-2 |
-| P4 | REP-TESTS, REP-ECOUTE, REP-PADLIVE | libère BARRES |
-| P5 | REP-AIDE, REP-ROBOT, REP-SYNTHE | libère APPROOT |
-| P6 | REP-TUTO-2, REP-MOTS, REP-MORCEAU | libère TUTO-3 et ACCUEIL |
-| P7 | REP-BARRES, REP-APPROOT, REP-BANC-SCRIPTS | après le tri du tour 17 |
-| P8 | REP-TUTO-3, REP-ACCUEIL |  |
-| P9 | REP-TUTO-4 |  |
-| P10 | REP-TUTO-5 |  |
-| P11 | REP-CAPTURES | seul, après tout le reste, tour 17 compris |
+| P1 | REP-TEXTES-0, REP-T17-TEXTES-0, REP-T17-REPRISE, REP-PLANCHE, REP-BANC-SIEGES | 4 graves d'abord ; les deux micro-lots en tête, l'un après l'autre |
+| P2 | REP-RVM, REP-PADLIVE, REP-GUIDE | libère les 2 autres graves (T17-PRISES) |
+| P3 | REP-MIX, REP-PARTAGE, REP-COUPE | libère MOTS |
+| P4 | REP-T17-PRISES, REP-TUTO-1, REP-ASSISTANT | T17-01 et T17-02, graves |
+| P5 | REP-TESTS, REP-ECOUTE, REP-SYNTHE |  |
+| P6 | REP-AIDE, REP-ROBOT, REP-TUTO-2 |  |
+| P7 | REP-MOTS, REP-MORCEAU, REP-T17-PETITS |  |
+| P8 | REP-BARRES, REP-APPROOT, REP-BANC-SCRIPTS | la coquille, tour 17 compris |
+| P9 | REP-T17-REMIX, REP-T17-PADLIVE, REP-T17-LIVE |  |
+| P10 | REP-TUTO-3, REP-ACCUEIL, REP-T17-PARTAGE |  |
+| P11 | REP-TUTO-4, REP-T17-MIX, REP-T17-SONS |  |
+| P12 | REP-T17-RETOUR, REP-T17-MOTS | la règle du retour, après APPROOT et BARRES |
+| P13 | REP-TUTO-5, REP-T17-ANNULER |  |
+| P14 | REP-T17-FEUILLES |  |
+| P15 | REP-CAPTURES | seul, après tout le reste |
 
-- Les lots `T17-…` prennent une place dans P7 et après, ou un paquet à eux s'ils portent un grave.
 - Un lot en retard ne retient pas son paquet : il passe au suivant, sauf s'il est dans la colonne « Après » d'un lot du même paquet.
 - Deux paquets à la fois, **empilés** : le paquet k+1 est construit sur la tête du paquet k. Si k est rouge, k+1 est reconstruit après sa réparation. `scripts/bench/entree-paquet.sh` refuse un paquet qui ne contient pas la tête de l'intégration : k+1 passe son pré-vol pendant la CI de k, et n'entre qu'après lui.
 - Chaque paquet : fusion de l'intégration du moment, purge des clés orphelines, `garde-transverse.sh`, `:project-model:test`, classes de `garde-classes.txt`, puis CI. Vérifier que la CI est bien partie (un oubli a déjà coûté 2 h).
 - Un rouge revient à la discussion qui a écrit le lot, avec l'extrait : on n'archive un lot que paquet vert.
 
+Vérification de fin, avant toute BenStudio Test :
+- [ ] siège de contrôle du tuto, reporté par le mode boost du 2026-12-22 (REP-TEXTES-0 et lots REP-TUTO).
+
 ## 6. Combien de discussions ?
 
 Calcul par `simule.py`, une prévision et pas une mesure. Hypothèses : durées des fiches, entrée d'un paquet 90 min (mesuré : pré-vol 21 à 25 min, CI 35 à 67 min), 35 % des paquets rouges une fois (hypothèse, plus douce que le passé), 90 min pour réparer, graves d'abord. Heure 0 = fin de la vague du tour 17, sans compter l'avance prise pendant qu'elle joue. Le chef ne travaille pas lui-même : chaque entrée occupe une discussion, comptée dans le total.
 
-| Discussions | dont lots | Tout fini | Hors tuto et captures | Avec 6 lots du tour 17 | Prix | Fichiers en conflit |
+Chiffres refaits après le tri du tour 17 (39 lots au lieu de 26). `simule.py` ne sait pas que les lots `T17-…` attendent REP-T17-TEXTES-0 : sans effet ici, il entre dans le premier paquet.
+
+| Discussions | dont lots | Tout fini | Hors tuto et captures | Paquets | Prix | Fichiers en conflit |
 |---|---|---|---|---|---|---|
-| 4 (1 entrée) | 3 | 29 h | 19 h | 32 h | ~345 $ | 0 |
-| 6 (2 entrées) | 4 | 26 h | 15 h | 27 h | ~355 $ | 0 |
-| 8 (2 entrées) | 6 | 27 h | 17 h | 26 h | ~355 $ | 0 |
-| **10 (2 entrées)** | **8** | **24,5 h** | **14 h** | **25 h** | **~355 $** | **0** |
+| 4 (1 entrée) | 3 | 40,3 h | 35,8 h | 18 | ~615 $ | 0 |
+| 6 (2 entrées) | 4 | 33,3 h | 30,3 h | 22 | ~630 $ | 0 |
+| 8 (2 entrées) | 6 | 33,8 h | 30,8 h | 19 | ~620 $ | 0 |
+| **10 (2 entrées)** | 8 | 33,4 h | 30,4 h | 19 | ~620 $ | 0 |
 
-**Réponse recommandée : 10.** Deux vérités à ne pas cacher :
-- de 6 à 10, le gain n'est que d'une à deux heures, dans la marge d'erreur du calcul : le tuto se fait à la file, et les paquets entrent un par un ;
-- 10 ne coûte pas plus cher (mêmes lots, mêmes paquets) et n'ajoute aucun conflit de fichier. Il sert surtout maintenant, pendant que le tour 17 ferme la porte : 10 lots s'écrivent en même temps au lieu d'attendre.
+**Réponse recommandée : 10, ou 6 si le quota serre.** Deux vérités à ne pas cacher :
+- de 6 à 10, le calcul ne montre aucun vrai gain : le tuto se fait à la file, `AppRoot.kt` passe par cinq lots, et les paquets entrent un par un ;
+- 10 ne coûte pas plus cher et n'ajoute aucun conflit de fichier. Il sert surtout tant que rien ne peut entrer : 10 lots s'écrivent en même temps au lieu d'attendre.
 
-Le levier qui compte plus que le nombre : la deuxième discussion d'entrée (28 h avec une seule, 24,5 h avec deux, à 10 discussions). Quand il n'y a plus de lot ouvrable, on ne remplit pas les places pour les remplir.
+Le levier qui compte plus que le nombre : la deuxième discussion d'entrée (38,4 h avec une seule, 33,4 h avec deux, à 10 discussions). Quand il n'y a plus de lot ouvrable, on ne remplit pas les places pour les remplir.
 
-**Prix prévu** : lots 296 $ + REP-TEXTES-0 4 $ + 11 à 14 paquets à environ 4 $ (hypothèse) + 4 réparations à 1 à 5 $ (mesuré 0,90 à 4,71 $) : environ 355 à 365 $, fourchette 330 à 420 $. Hors lots du tour 17. Les doutes qui sortent « déjà fait » le feront baisser.
+**Prix prévu** : lots 522 $ + les deux micro-lots 7 $ + 19 paquets environ à 4 $ (hypothèse) + 4 à 5 réparations à 1 à 5 $ (mesuré 0,90 à 4,71 $) : environ 620 $, fourchette 580 à 730 $. Les doutes qui sortent « déjà fait » le feront baisser.
 
-**Si le quota serre** : la décision du 2026-12-11 (`docs/DECISIONS.md:2018`) ne réparait que bloquants et graves. Ce plan prépare tout, dans l'ordre graves, gênes, détails. S'arrêter après les gênes : 24 lots, environ 154 $ au lieu de 296 $ (REP-BANC-SCRIPTS et REP-TUTO-5 n'ont que des détails). Recommandé : tout faire, parce que rouvrir plus tard 24 discussions pour les mêmes fichiers repaierait leur lecture d'arrivée.
+**Si le quota serre** : la décision du 2026-12-11 (`docs/DECISIONS.md:2018`) ne réparait que bloquants et graves. Ce plan prépare tout, dans l'ordre graves, gênes, détails. S'arrêter après les gênes : 37 lots, environ 309 $ au lieu de 522 $. Recommandé : tout faire, parce que rouvrir plus tard une discussion par lot pour les mêmes fichiers repaierait sa lecture d'arrivée.
 
 ## 7. Tests rouges
 
-Trois graves ouverts, deux prouvés en rouge. Ces commits sont dans la branche `eq/prep-reparations` et annulés juste après, pour ne pas laisser la base rouge ; la fiche dit de commencer par `git cherry-pick <sha>`.
+Six graves ouverts, cinq prouvés en rouge. Les commits des graves d'avant le tour 17 sont dans la branche `eq/prep-reparations` et annulés juste après, pour ne pas laisser la base rouge ; la fiche dit de commencer par `git cherry-pick <sha>`.
 
 | Défaut | Commit rouge | Test | Rejoué |
 |---|---|---|---|
 | T16-01 (REP-BANC-SIEGES) | `644734a0cc7eca291b5987f32be73d6aee9ed72d` | `T/human/BenchShareMenuPicksTest.kt` | rouge pour la bonne raison ; c'est un siège : l'ajouter à `KNOWN_SKIPS`, daté, dans le même commit |
 | T12-51 et T12-57 (REP-PLANCHE) | `e61df7f34459c92955cdd51d4422c6d339c5cff0` | `T/remix/BoardAnswerInSightTest.kt` (100 et 130 %) | rouge pour la bonne raison |
+| T17-01 (REP-T17-PRISES) | `fbe1cb387ff452acb7bb25f7e7b3f8767c53fe82` (branche `eq/tri-tour-17`) | `T/human/T17TakeSheetBackTest.kt` | rouge pour la bonne raison ; pas un siège |
+| T17-02 (REP-T17-PRISES) | `028b1cf6a1d3d63c6c3853426068d5fe09535e18` (même branche) | `T/human/T17StopKeepsPlayedTest.kt` | rouge pour la bonne raison |
+| T17-03 (REP-T17-REPRISE) | `e49ef0ba360fea576877d26fecdbc511a05b2e69` (même branche) | `T/human/T17TutoRestartTest.kt` | rouge pour la bonne raison |
 | T16-02 (REP-BANC-SIEGES, doute) | aucun | la durée et l'écran d'arrivée ne se rejouent pas en 15 min | à faire par le lot |
 
-Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-11, RET-326, RET-327 (TUTO-1) ; T12-74, T12-41 (MIX) ; SONS-31 (RVM) ; DIALOG-136 (PARTAGE) ; L-R3 (PADLIVE) ; DIALOG-51 (PLANCHE) ; TUTOA-48 (GUIDE) ; V25-07, L-B2, L-B4a (ROBOT) ; L-T8 (SYNTHE) ; T12-25, LP-74, DIALOG-117, REV-L1209 (ASSISTANT) ; L-M1, REV-L530 (MORCEAU) ; DIALOG-97 (MOTS) ; TUTOB-63 (BARRES) ; TUTOA-62 (TUTO-3) ; SEA-73, T12-85 (ACCUEIL).
+Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-11, RET-326, RET-327 (TUTO-1) ; T12-74 (MIX) ; T12-41 (T17-MIX) ; SONS-31 (RVM) ; DIALOG-136 (PARTAGE) ; L-R3 (PADLIVE) ; DIALOG-51 (PLANCHE) ; TUTOA-48 (GUIDE) ; V25-07, L-B2, L-B4a (ROBOT) ; L-T8 (SYNTHE) ; T12-25, LP-74, DIALOG-117, REV-L1209 (ASSISTANT) ; L-M1, REV-L530 (MORCEAU) ; DIALOG-97 (MOTS) ; TUTOB-63 (BARRES) ; TUTOA-62 (TUTO-3) ; SEA-73, T12-85 (ACCUEIL).
 
 ## 8. Décisions prises (option recommandée, le chef peut les renverser avant l'ouverture)
 
@@ -183,11 +210,12 @@ Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-
 
 1. **Rouge sur un test d'une autre zone** : c'est la cause la plus fréquente des paquets rouges (I18nCatalogTest, KoreanRegisterTest, tuto en arabe). Parade : `garde-transverse.sh` dans chaque fiche, et `:project-model:test` en entier.
 2. **Fiche trop étroite** : un fichier oublié fait dire « bloqué ». Les tests anciens touchés viennent d'une recherche de texte, la liste peut manquer un nom. Le chef vérifie avec `lots-ouverts.sh --libres` avant de réécrire la fiche.
-3. **Doutes déjà faits** : 89 lignes. Un test vert d'emblée ferme la ligne ; il ne faut rien « réparer » pour rien.
+3. **Doutes déjà faits** : 107 lignes. Un test vert d'emblée ferme la ligne ; il ne faut rien « réparer » pour rien.
 4. **Branches parties d'une base non entrée** pendant le tour 17 : la base n'ajoute que des noms de fichiers à une liste et un paramètre facultatif sans effet, le risque est faible ; tout lot fusionne l'intégration avant « fini ».
 5. **Chaîne du tuto** : un lot tuto rouge retarde tous les suivants. Ne jamais en ouvrir deux.
 6. **Paquets empilés** : un rouge en bas oblige à refaire celui du dessus. Au-delà de 2 rouges de suite, revenir à un paquet à la fois.
-7. **Le tour 17 peut trouver un grave** dans un fichier d'un lot ouvert : on attend l'entrée du lot, on ne modifie pas sa fiche en route.
+7. **Les graves T17-01 et T17-02 attendent PADLIVE et RVM**, qui tiennent leurs fichiers : ces deux lots s'ouvrent et entrent tôt.
+8. **`AppRoot.kt` passe par cinq lots à la file** (vagues 1, 3, 4, 5, 6) : un retard sur l'un retarde les suivants, et les numéros de ligne des fiches bougent d'un lot à l'autre ; chercher par nom de fonction.
 
 ## 11. Ce qui n'a pas pu être vérifié
 
@@ -202,7 +230,7 @@ Rouges courts (15 min au plus) repérés, à écrire par leur lot : T12-12, T12-
 - T12-38 : le message d'annulation ne s'affiche qu'en Simple (`A/ui/AppRoot.kt:3129`) ; le cas Pro reste à trancher.
 - Durées et prix : modèle tiré des coûts passés, pas une mesure. Le prix d'une discussion d'entrée est une hypothèse.
 
-**Ce qui n'est pas vert** : les 3 graves (T12-51, T16-01, T16-02), les 4 instables de REP-TESTS côté CI, les 316 captures périmées.
+**Ce qui n'est pas vert** : les 6 graves (T12-51, T16-01, T16-02, T17-01, T17-02, T17-03), les 4 instables de REP-TESTS côté CI, les 316 captures périmées.
 
 ## Relecture neuve
 
@@ -216,7 +244,7 @@ Faite le 2026-12-21 par un sous-agent qui n'avait rien écrit, sur f63b5867b. Co
 
 Ces corrections ont repassé les contrôles automatiques, pas une seconde relecture.
 
-## 12. Les 183 défauts ouverts
+## 12. Les 337 défauts ouverts
 
 La phrase d'acceptation et l'endroit sont coupés ici ; la version complète est dans la fiche du lot et dans le rapport cité.
 
@@ -226,7 +254,7 @@ La phrase d'acceptation et l'endroit sont coupés ici ; la version complète est
 | T12-57 | ouvert | gêne | REP-PLANCHE | Tableau des pistes, « → Piste » : le message et « Voir » sont visibles sans défiler (360 dp, 100 et 130 %) | Le message dit où (35e428573, TrackSendSaysWhereTest) mais reste sous le bord : A/remix/StemBoardScreen.kt:724-736, dernière ligne de la carte. … | R6 |
 | T15-R13 | ouvert (doute) | détail | REP-PLANCHE | « → Piste » range la piste de batterie au nom de son stem, pas sous « Voix » | siège Ic, tour 15 ; chemin dans StemBoardRouter.kt, à trouver | (reste) |
 | T12-86 | ouvert | détail | REP-PLANCHE | Le chemin donné existe dans mon mode : « Ritmo » en espagnol simple, « Diğer » en turc. | A/remix/StemBoardRouter.kt:611 dit « Sons › Batterie » quel que soit le mode (I/es/f53.json:6) ; même chemin dans I/es/nav.json … | R3 |
-| T15-R5 | ouvert | détail | REP-PLANCHE | « Découper la voix en phrases » pose sur les pads 9 à 16 inoccupés et dit quels sons de réserve sont remplacés | voulu : PM/RemixVoice.kt:16 (`padIsFree`) ; il ne manque que la phrase | (reste) |
+| T15-R5 | ouvert | détail | REP-T17-REMIX | « Découper la voix en phrases » pose sur les pads 9 à 16 inoccupés et dit quels sons de réserve sont remplacés | voulu : PM/RemixVoice.kt:16 (`padIsFree`) ; il ne manque que la phrase | (reste) |
 | L-R6 | ouvert (doute) | gêne | REP-PLANCHE | Après une séparation en nouveau projet, même après plusieurs Simple ↔ Pro, je retrouve en Simple un bouton clair vers mes pistes séparées | Point B4 de docs/audits/ultra/TRI-RETOURS-1214.md:49-52 : son test rouge `StemsSurviveModeSwitchTest` n'a jamais été écrit (nom présent dans le seul … | R6 |
 | DIALOG-51 | ouvert | détail | REP-PLANCHE | À l'import, le choix du tempo ne s'affiche que si celui de la chanson diffère de celui du morceau ; destination en espagnol naturel | A/remix/SongImportSheet.kt:69-77 : les deux choix apparaissent dès que `info.bpm > 0`, même égaux. La moitié « espagnol » est bonne … | R6 |
 | REV-L1074 | ouvert (doute) | détail | REP-PLANCHE | Tableau du Remix : « → Pad » me laisse choisir le pad | A/remix/StemBoardRouter.kt:655, 795 prend le premier pad libre ; choix voulu ou non : à trancher ; zone de R6 | R7 |
@@ -253,7 +281,7 @@ La phrase d'acceptation et l'endroit sont coupés ici ; la version complète est
 | T12-88 | ouvert | détail | REP-BANC-SCRIPTS | Banc : `mesures.json` existe quand le siège écrit son rapport, et ses buts disent le même verdict que lui | scripts/human-tester.sh:70-79 : seat-metrics.py ne part qu'à la fin du lot (trap EXIT). L'écart de verdict n'est pas rejouable | R8 |
 | T12-89 | ouvert | détail | REP-BANC-SCRIPTS | Banc : le self-test finit dans la limite du shell (10 min), ou reprend où il s'est arrêté | scripts/bench/selftest.sh : 4 passes Gradle enchaînées, sans reprise (seulement `--cas`) ; docs/AIDE-FUSIONS-TESTS.md:100 dit environ 40 min. … | R8 |
 | T12-87 | ouvert (doute) | détail | REP-BANC-SCRIPTS | Banc : le premier « regarde » d'un siège répond en moins d'une minute | scripts/human-act.py:185 attend jusqu'à 900 s ; un banc absent est dit tout de suite (:178-184) et le démarrage est mesuré (HumanTester.kt:228), mais … | R8 |
-| T12-41 | ouvert | gêne | REP-MIX | Quand j'ai choisi WAV, « Avancé » fermé ne dit pas « FLAC » ; il dit le format choisi. | A/mixer/MixerScreen.kt:756 : « FLAC » est toujours écrit, choisi ou non (seule la couleur change) | R5 |
+| T12-41 | ouvert | gêne | REP-T17-MIX | Quand j'ai choisi WAV, « Avancé » fermé ne dit pas « FLAC » ; il dit le format choisi. | A/mixer/MixerScreen.kt:756 : « FLAC » est toujours écrit, choisi ou non (seule la couleur change) | R5 |
 | T12-44 | ouvert | gêne | REP-MIX | Export « Piste par piste » : l'aide nomme mes pistes et dit ce que je vais recevoir | A/mixer/MixerScreen.kt:830-833 : liste figée « (batterie, acide, synthé, remix) », quelles que soient mes pistes (voix, pistes audio et instruments … | R6 |
 | T12-74 | ouvert | gêne | REP-MIX | « Qui joue où » ne cite que des pistes qui ont des notes ou un son dans la partie. | A/mixer/WhatPlays.kt:122-133 : seule l'acid vide est écartée ; un synthé vide est cité | R3 |
 | T12-28 | ouvert (doute) | gêne | REP-MIX | En arabe, « L 30 » et « R 45 » se lisent dans le bon ordre et du bon côté du curseur. | A/rhythm/RhythmScreen.kt:1780-1784, A/mixer/AutomationCard.kt:328-329 : aucune marque de sens, alors que `ltrNumber` existe (PM/i18n/I18n.kt:455) … | R3 |
@@ -405,3 +433,157 @@ La phrase d'acceptation et l'endroit sont coupés ici ; la version complète est
 | TUTOA-59 | ouvert (doute) | détail | REP-TUTO-5 | Quand la partie dure 4 mesures, le compteur du tuto compte sur 4. | A/tuto/TutoPanel.kt:460 et A/rhythm/RhythmScreen.kt:949 : le compteur suit la longueur du motif, pas celle dite par l'étape. Tour6TutoBuildBarsTest … | R2 |
 | TUTOA-55 | ouvert (doute) | détail | REP-TUTO-5 | Quand je touche « Je le fais », l'écran suivant s'affiche tout de suite, et TalkBack dit ce que l'anneau montre. | A/tuto/TutoPanel.kt:2571-2583 : l'anneau n'a pas de texte pour TalkBack ; lenteur non mesurable en lecture (TRI-BASE.tsv:791-792) | R2 |
 | TUTOB-39 | ouvert (doute) | détail | REP-TUTO-5 | Quand j'ouvre la feuille de tonalité (coréen, petite hauteur), je vois « Revenir au tuto » en entier. | A/tuto/TutoPanel.kt:2520-2540 : bouton en dernier d'une feuille qui défile ; aucun test ne vérifie qu'il est visible sans défiler | R2 |
+| T17-03 | ouvert | grave | REP-T17-REPRISE | Quand je touche « Recommencer le tuto », je suis au chapitre 1 avec une chanson vide | A/ui/AppRoot.kt:2344 `restartTuto` → `startTuto` (l. 1046) commence par `TutoResume.pick` (A/tuto/TutoResume.kt:16), qui reprend le chapitre en … | TRI17 |
+| T17-01 | ouvert | grave | REP-T17-PRISES | Quand je ferme « Ta prise » par le retour ou en touchant à côté, ma prise est gardée, ou l'appli me demande avant de la jeter | A/padlive/PlayedTakeSheet.kt (`ScaledBottomSheet(onDismissRequest = actions.dropTake…)`) → A/padlive/PlayedTake.kt `cancel()`. Rouge déjà écrit : … | TRI17 |
+| T17-02 | ouvert | grave | REP-T17-PRISES | Quand j'arrête la lecture, ce que je viens de jouer est encore là : je peux le garder | A/rhythm/RhythmViewModel.kt:10126-10129 `playedClockChanged` ouvre une époque neuve et remet `_canKeepPlayed` à faux ; PM/PlayedMemory.kt:109-130 … | TRI17 |
+| T17-94 | ouvert | gêne | REP-T17-PRISES | Quand garder ce que j'ai joué allonge la boucle, le message le dit (« 7 mesures, maintenant 11 ») | PM/PlayedMemory.kt:162-184 agrandit la boucle à la longueur captée ; message de fin RhythmViewModel.kt:10196-10200 muet là-dessus. L'agrandissement … | TRI17 |
+| T17-92 | ouvert | détail | REP-T17-PRISES | Le bouton « garder » ne s'offre que s'il a quelque chose à garder pour cet instrument | A/rhythm/RhythmViewModel.kt:10107-10141 compte toutes les sources, keepPlayed (10155-10166) filtre par source ; bouton A/record/RecordBar.kt:194 et … | TRI17 |
+| T17-60 | ouvert | gêne | REP-T17-PETITS | Après un toucher sur « ↓ 4 autres », la puce reste et dit combien il en reste, jusqu'au dernier | U/ScrollHint.kt:126 `chip = scroll.value == 0 && overflow > 0` : la puce part dès le premier mouvement ; l. 84-91 : un seul choix amené. Contredit … | TRI17 |
+| T17-61 | ouvert | gêne | REP-T17-PETITS | Le pourcentage du Guide ne baisse pas quand j'ajoute quelque chose | PM/guide/GuideAnalyzer.kt:83 `percentOf(applicable, applicable - toDecide)` et l. 128 : le total grandit quand une carte devient applicable | TRI17 |
+| T17-62 | ouvert | gêne | REP-T17-PETITS | Si le Guide n'a rien à changer pour une étape, il le dit et la passe, ou ne la propose pas | PM/guide/GuideActions.kt:137 : phrase unique « la piste n'a pas cet effet ou il est déjà réglé », carte laissée à faire ; fausse quand le morceau n'a … | TRI17 |
+| T17-128 | ouvert | gêne | REP-T17-PETITS | « Tous les faders sont à 0 dB » ne s'affiche que si tous ceux du Mix y sont | PM/guide/GuideAnalyzer.kt:343-348 : regarde seulement les pistes mélodiques et la batterie | TRI17 |
+| T17-63 | ouvert | détail | REP-T17-PETITS | « C'est fait » ne répond pas « C'est fait : C'est fait. » | A/guide/GuideViewModel.kt:279 et 283 : la phrase répète le libellé du bouton. Cocher sans contrôle : GuideActions.kt:146 ; voisin REV-L1037 … | TRI17 |
+| T17-07 | ouvert | détail | REP-T17-PETITS | Dans « Les mots de la musique », chercher « accent » ou « glissé » (slide) donne une explication | A/learn/GlossaryPage.kt cherche dans PM/learn/SoundGlossary.kt:55 (recherche l. 165-185), qui n'a pas ces mots ; A/help/Glossary.kt:217 les a | TRI17 |
+| T17-52 | ouvert | détail | REP-T17-PETITS | Dans une piste sans grille à l'écran, l'aide ne dit pas « Touche la grille » | A/ui/PartHeader.kt:64 : phrase « Le morceau joue : touche la grille… » (I/de/common.json:49) | TRI17 |
+| T17-129 | ouvert | détail | REP-T17-PETITS | « N pistes, toutes au centre » donne le même nombre que le Mix, ou dit lesquelles | PM/guide/GuideAnalyzer.kt:338-341 : graves, voix et montées non comptés | TRI17 |
+| T17-53 | ouvert (doute) | détail | REP-T17-PETITS | « Mesurer la latence » grisé dit pourquoi | A/latency/LatencyScreen.kt:100-107 `enabled = engineAvailable && …`, sans phrase. Au banc, pas de moteur natif : le gris vient sans doute du banc, … | TRI17 |
+| T17-36 | ouvert | gêne | REP-T17-REMIX | Une chanson déjà ouverte, je trouve « Choisir une chanson » sans faire défiler toute la page | A/remix/RemixScreen.kt:491-530 et 697-702 : le bouton fixe du bas devient « Découper la chanson » dès qu'une chanson est là ; « Choisir une chanson » … | TRI17 |
+| T17-103 | ouvert | gêne | REP-T17-REMIX | Je lis le numéro de chaque bout (« Voix · Phrase 3 ») et il garde ce nom une fois posé | noms faits par A/remix/CutShelfStore.kt:211-219 ; tuile qui coupe et nom « Voix 1 » à la pose : lignes non trouvées | TRI17 |
+| T17-104 | ouvert | gêne | REP-T17-REMIX | Le bouton flottant « Mes bouts » ne couvre aucun mot ni bouton | A/remix/MyPieces.kt:98 et 102-115 : posé en bas à droite par-dessus la page ; aucune place réservée dans ce bloc | TRI17 |
+| T17-106 | ouvert | gêne | REP-T17-REMIX | J'ouvre un autre morceau : l'atelier quitté dans l'ancien n'y revient pas | A/remix/RemixScreen.kt:313 : workshopOpen est gardé sans lien avec le projet | TRI17 |
+| T17-105 | ouvert (doute) | gêne | REP-T17-REMIX | Une phrase de 4 s posée joue entière, ou un message dit qu'elle est coupée à la mesure | cause non trouvée (endroit de la pose non lu). T15-R7 et T15-R2 parlent d'autre chose | TRI17 |
+| T17-107 | ouvert (doute) | gêne | REP-T17-REMIX | Quand « Annuler » retire la chanson du morceau, un message le dit | geste sur ↶ (thumb_undo) ; cause non trouvée | TRI17 |
+| T17-100 | ouvert (doute) | gêne | REP-T17-REMIX | « Usa » (Poser) ne coupe pas la musique, ou l'écran le dit | cause non trouvée ; le siège marque « banc?: son ». Il manque un test sans banc. Voisin T15-R16 | TRI17 |
+| T17-06 | ouvert | gêne | REP-T17-LIVE | Avant de remplacer ma chanson par une prise du Live, l'appli me le dit et me propose de garder les deux | A/live/LiveScreen.kt, vers 656-672 : `LeaveDuringTake` ne dit pas que la chanson est remplacée ; le bandeau `live_take_versions` (l. 907) n'est pas … | TRI17 |
+| T17-19 | ouvert | gêne | REP-T17-LIVE | Dans les réglages d'un effet du Live, le retour ferme les réglages ; je reste dans le Live | A/live/LiveXy.kt:304-311 et LiveFx.kt:608 : page SETTINGS sans BackHandler ; le retour tombe sur A/live/LiveScreen.kt:377-388 (quitter) | TRI17 |
+| T17-67 | ouvert | gêne | REP-T17-LIVE | L'écran ouvert par « Briques » porte le nom « Briques » en haut, à côté de la flèche | A/live/LiveScreen.kt:705 : la barre commence par la flèche, puis ▶, le tempo et l'état ; aucun titre (écrans Hb 118, Jd 64). Pad Live, lui, a son … | TRI17 |
+| T17-69 | ouvert | gêne | REP-T17-LIVE | Des boucles tournent dans Pad Live, j'ouvre Briques : l'écran ne dit pas « Arrêté » | A/live/LiveScreen.kt:1036 et 1041-1046 : « ■ Arrêté » suit la seule horloge du morceau ; les boucles des pads (`padsOn`, 681 et 709) ne changent que … | TRI17 |
+| T17-68 | ouvert | détail | REP-T17-LIVE | Dans les briques, l'onglet des pads ne se confond pas avec l'écran « Pad Live » | A/live/LiveScreen.kt:1680 : onglet « Pads », qui ouvre une page de pads plein écran différente de Pad Live | TRI17 |
+| T17-133 | ouvert | détail | REP-T17-LIVE | Au Live, « Morceau écrit » ne se coupe pas au milieu d'un mot | A/live/LiveScreen.kt vers 898-907 : texte serré par ses boutons | TRI17 |
+| T17-136 | ouvert | détail | REP-T17-LIVE | Le message de prise au Live nomme le bouton « M » (muet) en clair | A/live/LiveScreen.kt:891 « Pads enregistrés, pas M » | TRI17 |
+| T17-145 | ouvert | détail | REP-T17-LIVE | En arabe, la flèche « autres pistes » du Live ne couvre pas un nom | A/live/LiveScreen.kt:1339 ; placement non lu | TRI17 |
+| T17-146 | ouvert | détail | REP-T17-LIVE | En arabe, arrêter la prise ne porte pas le nom de la partie Fin | A/live/LiveScreen.kt:763 et 894 : même clé « Fin » (I/ar/rhythm.json:72) que la partie. Le même mot sert aussi aux deux en français | TRI17 |
+| T17-05 | ouvert | gêne | REP-T17-PADLIVE | Je réussis le défi 1 en tenant le téléphone d'une seule main | PM/PadChallenge.kt `make` prend `shots[it.voice % shots.size]` parmi tous les pads de la page (`shotsOf`), sans regarder la portée du pouce ; … | TRI17 |
+| T17-64 | ouvert | gêne | REP-T17-PADLIVE | Le retour ferme le défi et me laisse sur mes pads | A/padlive/PadLiveRoute.kt:50 (BackHandler unique, ne regarde pas vm.padLive.challenge.open) ; panneau PadLiveScreen.kt:522-524 | TRI17 |
+| T17-65 | ouvert | gêne | REP-T17-PADLIVE | Le retour replie « Plus » et me laisse sur mes pads | PadLiveRoute.kt:50 ; PadLiveScreen.kt:229 (more) et 238 (settingsOf) sans BackHandler | TRI17 |
+| T17-28 | ouvert | gêne | REP-T17-PADLIVE | Dans Pad Live, quand « Annuler » du pack s'en va, aucun autre bouton ne prend sa place | A/padlive/PadLiveScreen.kt:323-327 : une seule ligne sous les pads ; `PackUndoLine` partie (délai `PACK_UNDO_MS`, 276-285), l'ancienne « Perf gardée … | TRI17 |
+| T17-29 | ouvert | gêne | REP-T17-PADLIVE | Pendant « Préparation… », toucher un pad encore vide n'ouvre pas la liste des sons | A/padlive/PadLiveScreen.kt:447 : `empty = { actions.browse(pad) }` sans regarder `ui.busy`, posé dans A/padlive/PadLiveRoute.kt:108-109. Contraire à … | TRI17 |
+| T17-34 | ouvert | gêne | REP-T17-PADLIVE | J'ouvre un défi : « Écouter » et « À moi ! » sont visibles sans défiler | A/padlive/Challenge.kt:506-515 : les deux boutons sont la dernière ligne du panneau, sous les consignes, les niveaux, le rythme et les étoiles … | TRI17 |
+| T17-55 | ouvert | gêne | REP-T17-PADLIVE | Dans Pad Live, avant de toucher, je sais ce que garde « REC » et ce que garde l'autre bouton rouge, et où je le retrouve | Deux prises différentes sur un écran : « REC » en haut (la perf) et « Enregistrer ce que je joue » en bas (le son, A/padlive/PlayedTakeSheet.kt:44). … | TRI17 |
+| T17-45 | ouvert | gêne | REP-T17-PADLIVE | « Vider » un pad live montre « Annuler » sur la page des pads, sans passer par « Plus » | RVM:1090 `clearLive`, appelé sans avis par A/session/LivePadsFullScreen.kt:293-299 et LivePadsCard.kt:294 ; sur Pad Live (`padlive_clear`), … | TRI17 |
+| T17-87 | ouvert | gêne | REP-T17-PADLIVE | Un pad ou une pastille dit « vide » seulement si rien ne joue quand je le touche | page remplie de sons de réserve par fillShownPage, A/padlive/PadLiveController.kt:262-268 (appel PadLiveRoute.kt:68-70 ; voulu … | TRI17 |
+| T17-130 | ouvert | gêne | REP-T17-PADLIVE | Dès que la prise compte ses mesures, le message « appuie sur ▶ » a disparu | A/padlive/PlayedTake.kt:109 pose le message à l'armement ; le bouton passe à « 1 mesure » (PlayedTakeSheet.kt:43-48) ; endroit où le message devrait … | TRI17 |
+| T17-84 | ouvert | gêne | REP-T17-PADLIVE | Je lis le nom du pack en entier dans le Pad Live, dans toutes les langues et à 100 % de taille de texte | A/padlive/PadLivePages.kt:174-196 : largeur bornée, une ligne, points de suspension. La fiche LP-25 ne vise que le japonais à 130 % | TRI17 |
+| T17-121 | ouvert | gêne | REP-T17-PADLIVE | En allemand, le défi dit « Bumm » sur le kick, pas sur le Clap | I/de/padlive.json:64, défi PM/PadChallenge.kt ; premier coup sur Clap à l'écran ; faute du texte ou du défi : non tranché, autres langues non … | TRI17 |
+| T17-46 | ouvert | détail | REP-T17-PADLIVE | Un pack qui remplace mes pads dit que ma prise part aussi | A/padlive/PadLivePages.kt:257-270 : l'avis et « Annuler » existent, mais la phrase ne parle pas de la prise | TRI17 |
+| T17-99 | ouvert | détail | REP-T17-PADLIVE | Quand j'ai choisi où ranger ma prise, l'appli me dit d'abord où elle est ; elle ne parle du tempo que s'il a changé | A/padlive/PadLiveScreen.kt:316-326 : `bannerOnly` masque `ui.message` tant que le bandeau de tempo est là ; le bandeau, posé en RVM:949-957 (interdit … | TRI17 |
+| T17-48 | ouvert | gêne | REP-T17-PARTAGE | Quand « Partager » est gris parce que le nom est vide, une phrase dit « Donne un nom à ton morceau » | A/export/ShareSheet.kt:721 `enabled = ui.name.isNotBlank() && !busy` ; seul « busy » a sa phrase (l. 710-718) ; la phrase du nom l. 538-547 dit même … | TRI17 |
+| T17-82 | ouvert | gêne | REP-T17-PARTAGE | Sans volume visé, la ligne du partage dit « Entendu jusqu'ici » et non le volume du fichier | A/export/ShareSheet.kt:590-597 : `exportLufs ?: lufs` sous le même mot « Volume » ; sans cible, `lufs` = mesure de l'écoute depuis ▶ … | TRI17 |
+| T17-144 | ouvert | gêne | REP-T17-PARTAGE | En arabe, un nom de fichier, « 84 BPM » et « −12 LUFS » se lisent dans le bon ordre | aucune isolation de sens trouvée dans A, PM et U ; seule trace A/mixer/MixerScreen.kt:152 | TRI17 |
+| T17-83 | ouvert (doute) | gêne | REP-T17-PARTAGE | Le chiffre annoncé est celui du fichier à 0,5 LU près | voir la section plus bas | TRI17 |
+| T17-139 | ouvert | détail | REP-T17-PARTAGE | La liste vide de Mes fichiers dit Musique, Films et Documents | A/export/MyExports.kt:197 dit Musique seul, :129 dit les trois | TRI17 |
+| T17-148 | ouvert | détail | REP-T17-PARTAGE | Le nom du fichier vidéo ne mêle pas « video » au nom arabe | A/export/video/VideoExport.kt:149 : « -video » fixe, donc dans toutes les langues | TRI17 |
+| T17-101 | ouvert | détail | REP-T17-PARTAGE | Dans Mes fichiers, je peux écouter un fichier avant de l'envoyer | A/export/MyExports.kt:146 ; l'absence d'écoute n'est pas dans la phrase de DIALOG-136 | TRI17 |
+| T17-17 | ouvert (doute) | détail | REP-T17-PARTAGE | Je ferme « Mes fichiers » et le Mix est à la même hauteur qu'avant | cause non trouvée ; fenêtre fermée en A/export/ShareSongUi.kt:83 | TRI17 |
+| T17-109 | ouvert | gêne | REP-T17-SONS | Dans les 14 langues, un son de la famille « Sélection… » porte le mot de la langue partout | clés présentes (model.json:890-902), le code n'appelle pas la traduction : A/library/SoundLibraryViewModel.kt:244 et 274, SoundShelfBrowser.kt:112, … | TRI17 |
+| T17-110 | ouvert | gêne | REP-T17-SONS | Dans les 14 langues, la phrase qui cite les packs de l'assistant est toute dans la langue | clés présentes (model.json:876 et suivantes), pas d'appel : A/library/WizardScreen.kt:506, LibraryScreen.kt:453 | TRI17 |
+| T17-117 | ouvert | gêne | REP-T17-SONS | L'exemple écrit dans la recherche donne au moins un résultat pour cet instrument ; sans pack à télécharger, le message n'en … | A/library/SoundShelfBrowser.kt:387 : exemple fixe (caisse, conga, sirène) ; message vers :397 même sans pack proposé | TRI17 |
+| T17-111 | ouvert | détail | REP-T17-SONS | En de, en, hi, id, ja, ko, nl, pl et zh-CN, aucune note ne s'écrit « Ré » avec l'accent français | PM/NoteNames.kt:13-22 et vers 39 : seuls it, es et tr ont « Re » sans accent (langues relevées dans le code, pas à l'écran) | TRI17 |
+| T17-112 | ouvert | détail | REP-T17-SONS | Le nom « Caisse claire (snare) + » est dans la langue de l'appli | clé présente dans les 14 langues (f60b.json:2), pas d'appel : SoundLibraryViewModel.kt:1441, titre PM/StarterWizard.kt:25 | TRI17 |
+| T17-134 | ouvert | détail | REP-T17-SONS | Un pack d'un seul son se lit « 1 son » | « %s · %d sons » sans accord : A/library/WizardScreen.kt:414, 566, 578 ; LibraryScreen.kt:259, 501, 502 | TRI17 |
+| T17-123 | ouvert (doute) | détail | REP-T17-SONS | « Joue dans … » ne cite que des parties du morceau | A/library/WizardScreen.kt:878-890, plan.sections PM/StarterWizard.kt:1969-1972 : cite les parties du plan. Il manque la longueur choisie par le siège | TRI17 |
+| T17-125 | ouvert (doute) | détail | REP-T17-SONS | Une suite d'accords écrite en chiffres romains dit aussi ce qu'elle donne | PM/Harmony.kt:184-187 ; A/library/WizardScreen.kt:936 ne montre les chiffres qu'à qui les demande. Endroit exact du siège non vérifié | TRI17 |
+| T17-26 | ouvert | gêne | REP-T17-MIX | Je dessine une courbe : la grille reste sous mon doigt du premier au dernier point | A/mixer/AutomationCard.kt:623-629 : l'astuce « Pour changer ce réglage sur une partie du morceau… » disparaît dès que `lane.hasPoints`, donc en plein … | TRI17 |
+| T17-32 | ouvert | gêne | REP-T17-MIX | Après « Nouvelle courbe : dessine-la ci-dessous », la grille à dessiner est à l'écran | A/mixer/AutomationCard.kt:502-503 : `bringIntoView()` vise la piste entière, plus haute que l'écran ; on voit son titre, la grille reste dessous | TRI17 |
+| T17-35 | ouvert | gêne | REP-T17-MIX | Dans le Mix, le ▶ de chaque piste annoncé par l'astuce est à l'écran, ou une puce « ↓ » dit qu'il y a une suite | A/mixer/SimpleMix.kt:236-240 (astuce « Touche ▶… »), 304 (curseurs de 184 dp, ▶ dessous), 214 (défilement sans puce, contraire à DESIGN règle 17) | TRI17 |
+| T17-18 | ouvert | gêne | REP-T17-MIX | Je ferme « Ce qui bouge » et le panneau de ma piste est toujours là | A/mixer/Console.kt:198 (sheetFor = null avant openMoves) ; ouverture AppRoot:3850, MixerScreen.kt:289 | TRI17 |
+| T17-78 | ouvert | gêne | REP-T17-MIX | « Voir ses sons » ouvre la liste des sons de la batterie, sous ce nom, en Simple comme en Pro | A/mixer/Console.kt:304 (Pro), branché en 181 sur `padsOpen`, ouvre `PadSheet` (189), titré « Effets du pad » (545) ; en Simple, … | TRI17 |
+| T17-24 | ouvert | gêne | REP-T17-MIX | Quand je joue ma première note (clavier) ou mon premier pad (Rythme), les touches et la grille ne bougent pas d'un pixel | A/record/RecordBar.kt:145 (`ownLine` devient vrai avec `canKeepPlayed`) et 164 (`SecondPlace` ajouté en ligne pleine sous la barre) : tout ce qui … | TRI17 |
+| T17-27 | ouvert (doute) | gêne | REP-T17-MIX | Je lance ▶ sur une piste du Mix : les curseurs ne descendent pas | +52 px mesurés à l'écran après le ▶ d'une piste. Piste non prouvée : la carte d'astuce qui change de hauteur, A/mixer/SimpleMix.kt:276 et 528-540, ou … | TRI17 |
+| T17-135 | ouvert | détail | REP-T17-MIX | Une courbe posée par l'assistant ne dit pas « Écrite depuis la page Live » | A/mixer/WhatPlays.kt:115 : vrai aussi pour toute courbe songPerBeat | TRI17 |
+| T17-71 | ouvert (doute) | détail | REP-T17-MIX | D'une seule main, je baisse le volume de chaque piste du Mix | A/mixer/SimpleMix.kt:304 : curseurs de 184 dp, le haut passe la zone du pouce ; refus à y 521, réussi à y 640 du même curseur : on y arrive en … | TRI17 |
+| T17-08 | ouvert | gêne | REP-T17-RETOUR | J'ouvre Pad Live depuis « Mes projets » ; ← et le retour me rendent « Mes projets ». Ouvert de l'accueil, ils me rendent l'accueil | AppRoot:4585-4594 (close → goHome toujours) ; A/padlive/PadLiveRoute.kt:50 | TRI17 |
+| T17-09 | ouvert | gêne | REP-T17-RETOUR | Je touche deux fois un bloc de la Timeline, l'écran de la partie s'ouvre ; le retour me rend la Timeline | AppRoot:2125-2144 (openFromTimeline : seul le synthé note sa provenance) puis 662 | TRI17 |
+| T17-10 | ouvert | gêne | REP-T17-RETOUR | Depuis une courbe du Mix, j'ouvre le réglage qu'elle bouge ; le retour me rend le Mix, la musique joue toujours | AppRoot:662 (go sans provenance, 1586-1592) ; bouton exact du lien non relu | TRI17 |
+| T17-11 | ouvert | gêne | REP-T17-RETOUR | J'enregistre et j'ouvre la Timeline ; le retour me rend l'écran où j'enregistrais, l'enregistrement tourne encore | AppRoot:3936-3940 (timeline incrustée, sans provenance) puis 662 et goHome 633-657 | TRI17 |
+| T17-12 | ouvert | gêne | REP-T17-RETOUR | Depuis « Partager », « Autres fichiers » m'amène au Mix ; le retour me rend l'écran d'où j'ai partagé, la musique joue toujours | AppRoot:2108-2115 (otherExports : bascule en Pro puis go(Mixeur)) ; même chose page Envoyer, 4474 | TRI17 |
+| T17-13 | ouvert | gêne | REP-T17-RETOUR | Le retour ferme le guide, puis me rend la page Aide d'où je l'ai ouvert | AppRoot:2721 (ferme le guide) puis 662 ; l'ouverture passe sur Structure sans provenance | TRI17 |
+| T17-14 | ouvert | gêne | REP-T17-RETOUR | J'ouvre « Ma voix » depuis Plus ; le retour me rend Plus | AppRoot:1659-1663 (openVoice ne note aucune provenance) | TRI17 |
+| T17-15 | ouvert | gêne | REP-T17-RETOUR | J'ouvre « Enregistrer ma voix » de l'accueil ; le retour me rend l'accueil, comme pour « Mes projets » et « Remixer » | AppRoot:1932-1944 (launch.choose() sans comeBack, alors que 1917-1926 l'ont) | TRI17 |
+| T17-16 | ouvert | gêne | REP-T17-RETOUR | Je partage depuis « Mes projets » ; quand je ferme, je retrouve « Mes projets » | AppRoot:1217 (shareSong ferme Mes projets et efface la provenance avant d'ouvrir la feuille) | TRI17 |
+| T17-20 | ouvert | gêne | REP-T17-RETOUR | De la bibliothèque, le retour me rend « Changer le son » du même pad | AppRoot:723 (livePick = -1 en ouvrant la bibliothèque), fermeture 703-747 | TRI17 |
+| T17-59 | ouvert | gêne | REP-T17-RETOUR | Après Pad Live, « Continuer » me rend le dernier morceau sur lequel je travaillais, et son nom est écrit dessus ; Pad Live garde … | AppRoot:1877-1892 (Pad Live ouvre son propre projet, qui devient le projet ouvert) et 1901-1908 (Continuer rouvre le projet ouvert, et Pad Live si … | TRI17 |
+| T17-79 | ouvert | gêne | REP-T17-RETOUR | Étiquettes affichées, je fais retour : les étiquettes s'en vont, et la page reste | Promis par docs/DECISIONS.md:759. A/ui/AppRoot.kt:2723 les ferme, mais la page Plus pose son propre retour en s'ouvrant (A/ui/AppSpaces.kt:430) : … | TRI17 |
+| T17-22 | ouvert | détail | REP-T17-RETOUR | Je descends dans Plus, j'ouvre « Latence », je reviens : la liste est à la même hauteur. En rouvrant Plus, elle est en haut | A/ui/AppSpaces.kt:361-363, 386-387 (hauteur recréée à 0 ; la liste sort de l'écran quand une page s'ouvre) | TRI17 |
+| T17-72 | ouvert | détail | REP-T17-RETOUR | Latence, lecture en arrière-plan, son de test et clavier MIDI sont aussi dans Réglages | A/ui/AppSpaces.kt:289-303 : entrées séparées de Plus ; liste voulue telle quelle par docs/DECISIONS.md:526 (phase 36), à amender ; pas d'entrée … | TRI17 |
+| T17-89 | ouvert | gêne | REP-T17-MOTS | Le bouton qui jette ma prise pour en refaire une ne porte pas le même mot que « Rétablir » | A/record/RecordBar.kt:362-363, clé « Refaire » record.json:35, traduite comme « Rétablir » (common.json:30, rhythm.json:123) en ar, en, es, id, ja, … | TRI17 |
+| T17-114 | ouvert | détail | REP-T17-MOTS | En japonais, le compte des couches se lit « 1 son sur 4 », pas « 1/4 de son » | clé « Couches (%1$d/%2$d sons) », A/guide/TrackSheet.kt:219, I/ja/nav.json:197 | TRI17 |
+| T17-120 | ouvert | détail | REP-T17-MOTS | En portugais, un seul mot pour le charley | « Chimbal » padlive.json:9, restes.json:29, audit1z56.json:20, model.json:573 et 888, tuto.json:168 ; « Hi-hat » model.json:79-85 | TRI17 |
+| T17-126 | ouvert | détail | REP-T17-MOTS | En italien, l'endroit où poser le son porte un seul nom | I/it/remixc.json:34 « Su un pad » et :17 « Nel Live » | TRI17 |
+| T17-140 | ouvert | détail | REP-T17-MOTS | En espagnol, « Añádelas » s'accorde avec ce qu'on ajoute | I/es/guide.json:29, affiché A/session/SessionScreen.kt:490 | TRI17 |
+| T17-142 | ouvert | détail | REP-T17-MOTS | En espagnol simple, l'étape s'appelle « Bombo » une seule fois | « Kick (grosse caisse) » vaut « Kick (bombo) » (I/es/model.json:249), puis le Mode simple change kick en bombo (I/es/mots_simples.json:17, … | TRI17 |
+| T17-147 | ouvert | détail | REP-T17-MOTS | En arabe, le dossier des vidéos se lit dans la langue ou comme le téléphone le nomme | « Movies » écrit dans la traduction : I/ar/learn.json:106, I/ar/partage.json:6 ; langues avec ce mot : ar en hi id it | TRI17 |
+| T17-149 | ouvert | détail | REP-T17-MOTS | En arabe, le style « Techno industrielle » est écrit d'une seule écriture | I/ar/model.json:536 ; mélange voisin en zh-CN (même ligne) | TRI17 |
+| T17-150 | ouvert | détail | REP-T17-MOTS | Sur la page Son de test, « Volume » est dans la langue de l'appli | clé présente en ko (mixer.json:190), pas d'appel : A/studio/StudioScreen.kt:104 et 107. Visible là où le mot diffère : ar, de, es, hi, ja, ko, pl, … | TRI17 |
+| T17-152 | ouvert | détail | REP-T17-MOTS | En coréen, le partage en .zip porte un seul nom | I/ko/tour10mots.json:13 (ProjectsScreen.kt:398 et 405, ShareSheet.kt:688) et I/ko/partage.json:2, tour10mots.json:24 | TRI17 |
+| T17-90 | ouvert | détail | REP-T17-MOTS | En japonais et en néerlandais, « recommencer » (la boucle repart) ne se lit pas comme « Rétablir » | A/session/SessionScreen.kt:691, song.json:315 : même mot que Rétablir | TRI17 |
+| T17-138 | ouvert | détail | REP-T17-MOTS | Le suivi des essais n'affiche plus un jalon de chantier | app/src/main/assets/recette.json:3 : texte français figé, écran A/recette | TRI17 |
+| T17-122 | ouvert | détail | REP-T17-MOTS | En Mode simple, le message « Nouveau son » donne le même nom que la liste | PM/i18n/I18n.kt:258 change « Lead chiptune » en « Mélodie chiptune » par tr ; named (:247) garde « Lead » pour les pistes, exprès (DIALOG-24). Ligne … | TRI17 |
+| T17-38 | ouvert | gêne | REP-T17-ANNULER | Quand je touche un bloc de la ligne du temps, une phrase dit que cette piste est éteinte (ou rallumée) dans cette partie, avec « … | A/session/TimelineScreen.kt:1458-1462 : un simple toucher appelle `togglePartTrack` ; RVM:3831 modifie le projet sans avis. Relu gêne et non grave : … | TRI17 |
+| T17-39 | ouvert | gêne | REP-T17-ANNULER | « Effacer » dans les Notes dit combien de notes sont parties et montre « Annuler » au même endroit | A/synth/PianoRoll.kt:560 vers RVM:8247 `clearNotes`, sans avis ; pourtant « Vider » du synthé devient « ↶ Annuler » (A/synth/SynthScreen.kt:845-870) | TRI17 |
+| T17-40 | ouvert | gêne | REP-T17-ANNULER | La poubelle d'une courbe dit « Courbe retirée » avec « Annuler » | A/mixer/AutomationCard.kt:551 vers RVM:6414 `removeAutomation` ; même manque pour « Vider » (l. 550, RVM:6420) | TRI17 |
+| T17-42 | ouvert | gêne | REP-T17-ANNULER | « Génère-moi un pattern » sur une ligne déjà écrite dit qu'elle est remplacée, avec « Annuler » | A/acid/AcidScreen.kt:147-166 vers RVM:10320 `generateAcid` : remplace sans avis | TRI17 |
+| T17-43 | ouvert | gêne | REP-T17-ANNULER | Quand je supprime un son gardé, « Annuler » se voit tout de suite, sans fermer la fiche | RVM:10249-10253 pose bien l'avis ; A/ui/AppRoot.kt:237-262 le montre dans la fenêtre de l'appli, donc derrière la fiche des sons | TRI17 |
+| T17-44 | ouvert | gêne | REP-T17-ANNULER | « Poser » depuis la bibliothèque dit sur quel pad le son est mis et ce qu'il remplace, avec « Annuler » | A/ui/AppRoot.kt:758-776 (`placeOnPad` puis `close()`) ; RVM:2318 vise le pad sélectionné ; seul un texte d'attente « Pose du son sur le pad %d… » … | TRI17 |
+| T17-51 | ouvert | gêne | REP-T17-ANNULER | « ■ Tout » arrête aussi les pads live qui jouent, même quand la lecture est arrêtée | RVM:4711-4716 `stopLiveAll` sort tout de suite si le transport ne joue pas, et n'arme que les pistes de la grille ; les pads live ne sont pas visés | TRI17 |
+| T17-31 | ouvert | gêne | REP-T17-ANNULER | J'écoute une piste seule : si l'appli change de partie pour la faire entendre, elle me le dit | A/rhythm/AloneListen.kt:51-61 (`sceneIn` prend la première partie où la piste joue), puis A/rhythm/RhythmViewModel.kt `toggleAlone` (~10652-10685) … | TRI17 |
+| T17-57 | ouvert | gêne | REP-T17-ANNULER | Dans le Live ou Pad Live, un message ne couvre ni Blocs/Pads/Effets, ni « Écouter » et « Partager » | A/ui/AppRoot.kt:4546-4547 : la carte se pose au-dessus de `bottomBarPx`, la barre des espaces ; le Live et Pad Live ont leurs propres commandes au … | TRI17 |
+| T17-131 | ouvert | gêne | REP-T17-ANNULER | J'annule un changement de son : le message dit « le son », pas « les notes » | undoneWhat, RhythmViewModel.kt:13003-13020 : compare la piste entière, son compris, sous « les notes » ; affiché :11169 | TRI17 |
+| T17-96 | ouvert | gêne | REP-T17-ANNULER | Je choisis un kit : la puce porte son nom, ou le message dit que mes propres sons sont restés | RhythmViewModel.kt:7787-7791 et 7805-7809 : un son dont la fin du nom n'est pas celle du pad reste, mais :7818 annonce toujours « sur les 16 pads » ; … | TRI17 |
+| T17-81 | ouvert (doute) | gêne | REP-T17-ANNULER | Après un refus puis un accord du micro, la prise part et aucune fenêtre ne me renvoie aux réglages | A/ui/AppRoot.kt:1524-1528 n'ouvre l'aide que si la réponse est « non », et rien ne l'efface sur un « oui » ; journal : « accordée », aide pourtant à … | TRI17 |
+| T17-41 | ouvert | détail | REP-T17-ANNULER | « ↺ Tout à zéro » du Mix dit que les volumes sont revenus au départ, avec « Annuler » | A/mixer/SimpleMix.kt:120 vers RVM:8960 `resetMixLevels` : un pas d'annulation, aucun avis | TRI17 |
+| T17-56 | ouvert | détail | REP-T17-ANNULER | Sur l'Acide, « Enregistrer les boutons » dit que ce sont les mouvements de réglage, pas les notes | A/ui/AppRoot.kt:3565 : « Enregistrer les boutons » à côté du ● général ; le même geste s'appelle « Enregistrer ce que je joue sur la 303 » dans … | TRI17 |
+| T17-118 | ouvert | gêne | REP-T17-FEUILLES | Je touche « Basse » : la feuille s'appelle « Son de : Basse » | A/ui/AppRoot.kt:5335 : le nom vient de la liste tracks, où la piste 0 manque, d'où le repli « Synthé » ; titre vers :5344 | TRI17 |
+| T17-132 | ouvert | gêne | REP-T17-FEUILLES | Seule la copie dit « Copie de la partie A » ; la partie A ne se dit pas copie de B | A/ui/AppRoot.kt:4687, copyOf PM/Scenes.kt:422-426 : symétrique, rend la première partie identique. Clé song.json:263, français et 14 langues | TRI17 |
+| T17-88 | ouvert | gêne | REP-T17-FEUILLES | Sur un pad vide, la feuille s'appelle « Choisir un son » ; sur un pad plein, « Changer le son » | A/ui/AppRoot.kt:5771 : titre fixe, alors que le son du pad est connu vers :5743 | TRI17 |
+| T17-91 | ouvert | gêne | REP-T17-FEUILLES | J'arrête ma prise de voix depuis un autre onglet : un message dit qu'elle est gardée et où la retrouver | A/ui/AppRoot.kt:2861-2880 : le rond du haut appelle seulement stopAudioRecording ; aucun message lu à cet endroit, suite dans RhythmViewModel non lue | TRI17 |
+| T17-95 | ouvert | gêne | REP-T17-FEUILLES | Dans la feuille des sons, un seul son est coché : celui qui joue | A/ui/AppRoot.kt:5277 coche le réglage de synthé (project.synth) sans regarder si la piste joue un vrai instrument ; useMultiInstrument y a posé le … | TRI17 |
+| T17-151 | ouvert | détail | REP-T17-FEUILLES | En coréen, le fil d'Ariane porte le même nom que la page | A/ui/AppRoot.kt:427 dit « Fond » (song.json:96, coréen « décor »), la page dit « lecture en arrière-plan » ; même écart pour Son de test | TRI17 |
+| T17-124 | ouvert | détail | REP-T17-FEUILLES | « Crash » et « Fill » ont un nom clair ou une explication là où je lis la partie | PM/DrumArrangement.kt:22, PM/PartIntents.kt:12 ; lexique PM/learn/SoundGlossary.kt:114. Constantes comparées par le code (PartIntents.kt:245) : … | TRI17 |
+| T17-154 | ouvert (doute) | détail | REP-T17-FEUILLES | Le bouton de lecture nomme ce qui joue quand la partie n'est plus dans le morceau | cause non trouvée | TRI17 |
+| T17-49 | ouvert | gêne | REP-APPROOT | Toucher « Ligne du temps » grisée dit « Ajoute d'abord une partie au morceau » | A/ui/AppSpaces.kt:207-240 ; A/ui/AppRoot.kt:3913 et 3925 : `hasSong = project.song.isNotEmpty()`, une voix posée seule ne compte pas. Le grisé est … | TRI17 |
+| T17-74 | ouvert | gêne | REP-APPROOT | « Aller au morceau » me montre la voix que je viens d'y mettre, même si mon morceau n'a qu'une partie | A/ui/AppRoot.kt:3900-3902 : la ligne du temps ne s'ouvre que si `song` n'est pas vide ; sinon on tombe sur Parties, sans la piste. L'onglet est … | TRI17 |
+| T17-50 | ouvert | gêne | REP-APPROOT | À l'accueil, toucher la carte « Séparation… % » ferme l'accueil et montre la page Remix | A/remix/RemixFromHome.kt:304 `requestOpen` ; A/ui/AppRoot.kt:1608-1612 appelle `openRemix` (l. 1599-1603), qui change l'onglet mais ne ferme pas … | TRI17 |
+| T17-66 | ouvert | gêne | REP-APPROOT | J'ouvre la page voix puis je reviens sans enregistrer : mon morceau n'a aucune piste de plus, et rien à annuler | A/ui/AppRoot.kt:1659-1663 `openVoice` : `addAudioTrack()` dès l'ouverture s'il n'y a pas de piste audio. `startMicTake` (1665~) sait déjà créer la … | TRI17 |
+| T17-75 | ouvert | gêne | REP-APPROOT | « Ma bibliothèque » montre d'abord les sons que j'ai gardés, ceux du synthé compris | A/ui/AppRoot.kt:706, 802, 4335-4337 : même navigateur, ouvert sur le dossier MINE (SoundShelfBrowser.kt:94) ; « Garder ce son » du synthé va dans les … | TRI17 |
+| T17-70 | ouvert | gêne | REP-APPROOT | En Simple, d'une seule main, j'atteins « Mes projets » en deux gestes | A/ui/AppSpaces.kt:306-331 : première rangée des tuiles, donc en haut d'une page qui ne défile pas. En Pro il est déjà dans la barre du pouce … | TRI17 |
+| T17-25 | ouvert (doute) | gêne | REP-APPROOT | Pendant le décompte puis la prise audio, « Arrêter et garder » et « Annuler » restent à la même place ; un toucher au même … | A/audiotracks/AudioTracksScreen.kt:337-352 : en largeur étroite, « Arrêter et garder » au-dessus de « Annuler », et une prise courte est annulée sans … | TRI17 |
+| T17-21 | ouvert | détail | REP-APPROOT | La fiche s'ouvre sur Favoris ; un seul retour la ferme. Si je suis descendu moi-même dans un dossier, le retour remonte d'un … | A/library/SoundShelfBrowser.kt:379-380 (remonte au parent même si c'est le dossier d'ouverture) | TRI17 |
+| T17-04 | ouvert | gêne | REP-SYNTHE | En touchant une case de la 303, je vois comment mettre un accent, un glissé ou un silence | A/acid/AcidScreen.kt:177-179 : le réglage du pas s'ouvre sous le bord, la page n'est jamais ramenée dessus (même cause que N10-a). Annoncé grave, … | TRI17 |
+| T17-33 | ouvert | gêne | REP-SYNTHE | J'ouvre Notes sur un téléphone : je vois au moins la moitié d'écran de grille | A/synth/SynthScreen.kt:305-338 : partie, Clavier/Notes, « Régler le son », barre d'enregistrement et outils passent avant `PianoRoll` ; la grille … | TRI17 |
+| T17-73 | ouvert | gêne | REP-SYNTHE | Je touche « Régler le son de la piste ↓ » : les réglages du son sont à l'écran, pas une liste de sons à traverser | A/synth/SynthScreen.kt:263-268 : `toSound` ramène en vue le début de la zone Son (386), qui commence par la liste des sons ; il ne va jusqu'aux … | TRI17 |
+| T17-58 | ouvert | gêne | REP-SYNTHE | Dans le synthé, chaque retour change ce que je vois : Notes → Clavier → l'écran d'où je viens | A/synth/SynthScreen.kt:454-456 passe avant 217 : il fait remonter la page si elle a un peu défilé et si le clavier est jugé hors de vue ; 241 et 253 … | TRI17 |
+| T17-47 | ouvert | gêne | REP-ACCUEIL | Si je fais Retour pendant que je tape un nom, le nom tapé est encore là quand je rouvre la fenêtre | A/projects/NewProjectPage.kt:246 (`editing = false`, le texte vit dans la fenêtre l. 244) ; A/sounds/SoundBrowser.kt:208-213 (`onDismissRequest = … | TRI17 |
+| T17-85 | ouvert | gêne | REP-ACCUEIL | La page annonce « Mon projet 1 » : le morceau créé s'appelle ainsi, ou la page annonce le nom qu'il aura | A/projects/ProjectsViewModel.kt:205-208 et 226-229 : le nom affiché n'est gardé que s'il a été changé (NewProjectPage.kt:226-227 rend null sinon), et … | TRI17 |
+| T17-98 | ouvert | gêne | REP-ACCUEIL | « Écouter une démo » montre les démos tout de suite, sans défiler | le bouton ouvre la page Nouveau morceau en haut, les démos sont plus bas ; boutons A/onboarding/Welcome.kt:216, LaunchChoice.kt:391, … | TRI17 |
+| T17-37 | ouvert (doute) | gêne | REP-ACCUEIL | Sur le premier accueil, toucher la partie visible de la carte Pad Live l'ouvre | U/ScrollHint.kt:126-140 : tant que la page est en haut, la puce « ↓ » a sa propre bande sous la liste ; les touchers (y 1185-1200) semblent tomber … | TRI17 |
+| T17-23 | ouvert | détail | REP-ACCUEIL | Je reviens du Remix et l'accueil est à la hauteur où je l'ai laissé | A/onboarding/LaunchChoice.kt:345 (défilement recréé à chaque ouverture) | TRI17 |
+| T17-153 | ouvert | détail | REP-ACCUEIL | La carte « Continuer » n'écrit pas deux fois le même mot | A/onboarding/LaunchChoice.kt, bloc launch_name puis ui.style : le morceau porte le nom de son style | TRI17 |
+| T17-115 | ouvert | gêne | REP-BARRES | L'aide dit où est « Partager » sur l'écran que je vois, dans les 15 langues | A/settings/GuideDialog.kt:83 : « tout en haut à droite, sur chaque écran », faux dans le français aussi (nav.json:57 dans les 14 langues) | TRI17 |
+| T17-116 | ouvert | gêne | REP-BARRES | L'aide compte les onglets du Mode simple comme ils sont à l'écran, Mix compris | A/settings/GuideDialog.kt:68 : « quatre : Mon morceau, Rythme, Clavier, Partager » | TRI17 |
+| T17-86 | ouvert (doute) | gêne | REP-BARRES | Dans Mes projets, deux cartes du même morceau se distinguent d'un coup d'œil (date, raison de la copie) | la copie « avant cette séance » vient de restoreOpening, ProjectsViewModel.kt:369-375, voulue (docs/DECISIONS.md:697) et créée par le menu seulement. … | TRI17 |
+| T17-54 | ouvert | détail | REP-BARRES | Quand l'appli range « Mon premier rythme » dans la corbeille, elle me le dit une fois | A/projects/ProjectsViewModel.kt:137-168 : `catalog.delete(id)` l. 158, journal seulement ; créé par A/rhythm/ProjectOpening.kt:39-46. Le rangement … | TRI17 |
+| T17-137 | ouvert | détail | REP-BARRES | Dans la liste des parties, deux parties n'ont pas le même nom (« Fill 1 », « Fill 2 ») | PM/DrumArrangement.kt:125 crée chaque Crash ou Fill avec le même nom ; liste A/ui/TopBar.kt:715-733. Le nom sert au code (PM/Scenes.kt:229) : … | TRI17 |
+| T17-93 | ouvert | détail | REP-BARRES | Après avoir supprimé le morceau ouvert, le message dit lequel s'ouvre, et « Annuler » rouvre l'ancien | A/projects/ProjectsScreen.kt:231 ne nomme pas le morceau ouvert ; undoDelete, ProjectsViewModel.kt:391-398, restaure sans rouvrir | TRI17 |
+| T17-102 | ouvert | détail | REP-BARRES | Après avoir jeté la copie, le message « Copie faite… Touche-la pour l'ouvrir » disparaît | delete, A/projects/ProjectsViewModel.kt:276-296, ne vide pas message (posé :373, montré ProjectsScreen.kt:237-240) | TRI17 |
+| T17-76 | ouvert | gêne | REP-TUTO-2 | Si je ne change que la gamme, elle est prise en compte tout de suite ; si le tuto en demande une autre, il le dit | A/tuto/TutoPanel.kt:2480-2483 : la gamme ne se pose que si une tonique est choisie, or `fresh` l'a vidée | TRI17 |
+| T17-143 | ouvert (doute) | gêne | REP-TUTO-3 | Quand le texte cite les cases 12 et 16, je vois ces numéros sur la grille | cause non trouvée (dessin des cases non lu) | TRI17 |
+| T17-119 | ouvert | détail | REP-TUTO-3 | En allemand, un seul mot pour la Ligne du temps | I/de/song.json:164 « Timeline », I/de/tuto.json:56 « Zeitleiste » | TRI17 |
+| T17-141 | ouvert | détail | REP-TUTO-3 | En espagnol, une seule case se dit « la casilla 16 » | I/es/tuto.json:174 : pas de singulier | TRI17 |
+| T17-30 | ouvert | gêne | REP-TUTO-4 | Je règle la partie B, à l'arrêt : le haut de l'écran ne me dit pas « A », ou il dit clairement que A est le départ du morceau | A/ui/PlayStrip.kt:119-124 : à l'arrêt, la bande nomme la partie où part le ▶ du morceau ; A/ui/PartHeader.kt:55 nomme la partie réglée. TUTOB-35 … | TRI17 |
+| T17-77 | ouvert | détail | REP-TUTO-5 | Le choix du style du tuto dit qu'il reste des styles plus bas, et je trouve Trap sans parcourir toute la liste | A/tuto/TutoPanel.kt:2340-2355 : une colonne, ni familles, ni recherche, ni « ↓ n autres » (contraire à docs/DESIGN.md:25). Ordre voulu : … | TRI17 |
+| T17-113 | ouvert | détail | REP-AIDE | Le lexique explique « Coupure » (カットオフ) | aucune entrée dans A/help/Glossary.kt (recherche faite : « Filtre » l. 213 seulement) ; mot affiché A/acid/AcidScreen.kt:98 et 521, … | TRI17 |
+| T17-127 | ouvert | détail | REP-AIDE | L'aide cite le bouton tel qu'il est écrit à ce moment | I/it/ultra1z1.json:3 et 5, A/help/Glossary.kt:336 ; le bouton change de nom selon la chanson choisie | TRI17 |
+| T17-80 | ouvert (doute) | détail | REP-AIDE | Chaque cadre jaune a son étiquette lisible | Cause non trouvée (« Arrêter » et « Partager » encadrés sans mot visible). A/learn/Spotlight.kt:279-430 est le lieu probable. Manque : un test qui … | TRI17 |
+| T17-108 | ouvert | gêne | REP-ASSISTANT | Dans les 14 langues, la piste audio posée par l'assistant porte le mot de la langue et non « Boucle » | la clé existe dans les 14 langues (I/(langue)/mixer.json:31) ; le code n'appelle pas la traduction : LOOP_TRACK = « Boucle » … | TRI17 |
+| T17-97 | ouvert (doute) | détail | REP-MORCEAU | Sur la Ligne du temps, un bloc qui contient des notes les montre | cause non trouvée. Le dessin prend les notes par partie (PM/SongTimeline.kt:42-55) et les trace (A/session/TimelineScreen.kt:1701-1740) : rien lu … | TRI17 |

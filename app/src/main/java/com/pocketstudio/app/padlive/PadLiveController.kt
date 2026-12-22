@@ -193,8 +193,12 @@ class PadLiveController(private val vm: RhythmViewModel) {
         vm.session.editQuietly { it.copy(padLive = it.padLive.copy(page = p)) }
     }
 
-    /** LP-34: pad [pad] named [name]. */
-    fun rename(pad: Int, name: String) = Unit
+    /** LP-34: pad [pad] named [name] (none: it keeps the one it has). What is typed makes one undo step. */
+    fun rename(pad: Int, name: String) {
+        val kept = name.trim().take(PAD_NAME_MAX)
+        if (kept.isEmpty() || vm.project.value.live.at(pad)?.name == kept) return
+        vm.editLive(pad, "padlive-name-$pad") { it.copy(name = kept) }
+    }
 
     fun setMode(pad: Int, mode: PadMode) {
         // A held pad switched to another mode while it sounds: stopped first (no finger to let go).

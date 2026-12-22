@@ -252,6 +252,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Cause : `PM/Remix.kt:271-283` (`MAX_BARS`), message `remix/StemBoardRouter.kt` (branche `StemDestination.Live`), qui n'en parle pas.
 - Acceptation : « Quand mon passage est trop long pour une case du Live, l'appli me dit qu'elle n'en garde que 32 mesures. »
 - Test : `Cherche18RemixEnvoisSuiteTest#aPassageOfFortyBarsPutInTheLiveIsNotCutWithoutAWord`
+- Déjà réparé sur la tête finie de REP-T17-REMIX, pas encore fusionnée (test rejoué vert le 2026-12-22) : à rejouer d'abord.
 
 ### C18-remix-37 (détail) : un bout que j'ai renommé perd son nom sur le pad
 - Écran : Remix, atelier. Gestes : renommer un bout « Refrain », le mettre sur un pad du Live.
@@ -259,6 +260,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Cause : `remix/StemBoardRouter.kt:395` (`nextName` : le nom de l'atelier n'est jamais lu) ; même oubli `:258`, `:272`, `:285`, `:330` et `:534` pour les autres destinations (lu, non joué).
 - Acceptation : « Quand je pose un bout que j'ai nommé « Refrain », le pad s'appelle « Refrain ». »
 - Test : `Cherche18RemixEnvoisSuiteTest#aRenamedPieceKeepsItsNameOnThePad`
+- Déjà réparé sur la tête finie de REP-T17-REMIX, pas encore fusionnée (test rejoué vert le 2026-12-22) : à rejouer d'abord.
 
 ### C18-remix-38 (détail) : importer un passage propose plus de mesures qu'il n'en reste
 - Écran : mettre une chanson dans le projet, « Un passage ». Gestes : chanson de 20 mesures, départ à la mesure 17.
@@ -483,6 +485,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Cause : `rhythm/RhythmViewModel.kt:10156-10163` (à l'arrêt, `playedClock` multiplie tout le temps depuis l'ouverture par le tempo du moment : au bout de dix minutes, un cran déplace l'horloge de 40 pas) ; `pushTempo` (11128) ne prévient pas la mémoire ; `PM/PlayedMemory.kt:112-118` jette ce qui tombe hors des 8 dernières mesures ou après « maintenant ».
 - Acceptation : « Je joue, je change le tempo, et « Garder ce que je viens de jouer » garde quand même mes notes. »
 - Test : `Cherche18RemixMemoireTempoTest#oneTouchOfTheTempoDownKeepsWhatWasPlayed`, `#aFasterTempoKeepsWhatWasPlayed`
+- Déjà réparé sur la tête finie de REP-T17-PRISES, pas encore fusionnée (test rejoué vert le 2026-12-22) : à rejouer d'abord.
 
 ### C18-remix-70 (gêne) : tableau des pistes, « Arrêter » disparaît pendant que le passage joue
 - Écran : Remix, tableau des pistes d'une chanson. Gestes : choisir un passage, « Écouter », puis toucher une courbe.
@@ -507,24 +510,39 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-73 (gêne) : la bande « où la chanson entre » ne suit plus le doigt
 - Écran : page Remix, chanson posée dans un morceau en parties. Gestes : toucher la bande du morceau, toucher « Drop » (la chanson dépasse alors la fin du morceau), toucher ou glisser de nouveau la bande.
-- On voit : la chanson se pose avant l'endroit touché (3 mesures plus tôt dans le test : 336 au lieu de 384 doubles croches). Un premier toucher, lui, tombe juste (test témoin vert).
+- On voit : au toucher, la chanson se pose avant l'endroit touché (3 mesures plus tôt dans le test : 336 au lieu de 384 doubles croches) ; au glissement, elle avance moins que le doigt. Un premier toucher, lui, tombe juste (test témoin vert).
 - Cause : `remix/RemixScreen.kt:981` (l'échelle `total` change avec la place de la chanson) ; `:995-996` (les deux gestes gardent l'échelle du premier toucher, le dessin prend la neuve).
 - Acceptation : « Où que je touche la bande, la chanson se pose sous mon doigt, à chaque fois. »
 - Test : `Cherche18RemixBandeTest#aLaterTouchStillLandsUnderTheFinger`
 
 ### C18-remix-74 (gêne) : « Garder ce que je viens de jouer » perd tout si on réfléchit vingt secondes
 - Écran : clavier ou pads, musique arrêtée. Gestes : jouer quelques notes, attendre 20 secondes (à 120), toucher « Garder ce que je viens de jouer », encore allumé.
-- On voit : « Rien à garder : joue quelques notes d'abord. », le bouton s'éteint. Avec une attente plus courte, seul le début manque, sans un mot.
+- On voit : « Rien à garder : joue quelques notes d'abord. », le bouton s'éteint. Avec une attente plus courte, seul le début manque, sans un mot. En lecture aussi (lu, non joué).
 - Cause : `PM/PlayedMemory.kt:112-118` compte les 8 mesures (16 s à 120) depuis le toucher du bouton, pas depuis la dernière note ; `rhythm/RhythmViewModel.kt:10156-10164` fait avancer l'horloge pendant le silence ; rien n'éteint le bouton quand la fenêtre est passée.
 - Acceptation : « Tant que le bouton est allumé, il garde les 8 dernières mesures que j'ai jouées, même si j'ai attendu avant de le toucher. »
 - Test : `Cherche18RemixMemoireAttenteTest#theButtonStillOnAfterTwentySecondsKeepsTheNotes`
+- Déjà réparé sur la tête finie de REP-T17-PRISES, pas encore fusionnée (test rejoué vert le 2026-12-22) : à rejouer d'abord.
 
 ### C18-remix-75 (détail) : garder au clavier fait oublier les pads joués juste avant
 - Écran : Rythme et clavier, musique arrêtée. Gestes : frapper des pads, aller au clavier, y jouer ou non, « Garder ce que je viens de jouer », revenir sur Rythme (l'inverse aussi).
-- On voit : le bouton est éteint sur Rythme, les coups de pads ne peuvent plus être gardés.
+- On voit : si j'ai joué au clavier, garder efface aussi les coups de pads : une fois la carte fermée, le bouton est éteint sur Rythme et ils sont perdus. Si je n'y ai rien joué, le bouton s'éteint seulement ; un nouveau coup de pad le rallume.
 - Cause : `rhythm/RhythmViewModel.kt:10195-10227` (`keepPlayed` ne prend que l'instrument de l'écran, mais efface la mémoire et éteint le bouton pour tous). Voisin de T17-92 (le bouton offert à tort), à réparer ensemble.
 - Acceptation : « Garder au clavier ne touche pas à ce que j'ai joué sur les pads : je peux encore le garder. »
 - Test : `Cherche18RemixMemoireAttenteTest#keepingTheKeysLeavesThePadsToKeep`, `#nothingOnTheKeysDoesNotTakeThePadsButtonAway`
+- Déjà réparé sur la tête finie de REP-T17-PRISES, pas encore fusionnée (test rejoué vert le 2026-12-22) : à rejouer d'abord.
+
+### C18-remix-76 (gêne) : la chanson s'entend avant sa place quand on la fait partir plus loin
+- Écran : page Remix, chanson séparée dans un morceau en parties. Gestes : « Mesure suivante » jusqu'à « Partir de la mesure 5 de la chanson », poser la chanson à la mesure 5 du morceau, ▶ depuis le début.
+- On voit : la chanson joue dès la mesure 1, alors que la bande la montre à partir de la mesure 5. Sans « Partir de la mesure… », le silence d'avant est respecté (test témoin vert). L'export lit la même place (lu, non joué).
+- Cause : `PM/Remix.kt:143-146` (`remixStemStart` additionne le départ dans la chanson et l'attente avant sa place : le silence n'existe que si l'attente dépasse les mesures sautées) ; seul appel `rhythm/RhythmViewModel.kt:6695` ; le moteur ne se tait que pour un départ négatif (`engine/src/main/cpp/core/StemPlayer.cpp:446-450`).
+- Acceptation : « Quelle que soit la mesure d'où part la chanson, je ne l'entends pas avant l'endroit où je l'ai posée. »
+- Test : `Cherche18RemixEntreeTest#aSongStartedFurtherInStillWaitsForItsPlace`
+### C18-remix-77 (gêne) : « La voix en notes » tombe à côté du temps
+- Écran : page Remix, chanson séparée dont le premier temps n'est pas à zéro seconde. Gestes : « La voix en notes ».
+- On voit : la mélodie arrive décalée de la batterie, du retard du premier temps (une demi-seconde, 4 doubles croches, dans le test ; juste quand le premier temps est à zéro, test témoin vert). « La basse en notes » et la ligne Acid passent par le même calcul (lu, non joué).
+- Cause : `rhythm/RhythmViewModel.kt:7235-7241` (`stemToNotes` compte les mesures depuis le début du fichier : `pick * barFrames`), alors que `:7224` tient compte du premier temps.
+- Acceptation : « La voix mise en notes tombe sur les mêmes temps que dans la chanson. »
+- Test : `Cherche18RemixEntreeTest#theVoiceInNotesKeepsTheSongsBars`
 
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
@@ -544,6 +562,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 14. Passer le morceau de 4/4 à 3/4 : ni les cases Remix ni l'entrée de la chanson ne sont converties (`PM/Scenes.kt`, `withBeatsPerBar`).
 15. « Un bout » envoyé, supprimé dans l'atelier, puis un geste dans la découpe : il reviendrait dans l'atelier sous un nom neuf (`PM/CutShelf.kt:240-256`, `remove` laisse la découpe comme elle est quand le bout est libre). « Un bout » est toujours rangé par choix : voulu ou non, à trancher.
 16. L'atelier rejoue sans boucle un bout réglé « Boucle » (`remix/WorkshopScreen.kt:167`), alors que la découpe le joue en boucle (`remix/CutScreen.kt:931`) ; voulu ou non, à trancher.
+17. Chanson envoyée « Dans un nouveau projet » depuis l'accueil : le « morceau vide » promis (`remix/RemixFromHome.kt:138`) reçoit une partie aussi longue que la chanson, pistes muettes (`:90`) ; voulu ou non, à trancher.
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

@@ -1002,7 +1002,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 - Écran : page Remix. Gestes : ajouter une chanson à un projet qui garde son tempo (ou changer le tempo, ou rouvrir le projet) ; pendant « Calage de la chanson au tempo… », toucher « Retirer du morceau » ou choisir une autre chanson.
 - On voit : plus rien ne répond jusqu'à la fin du calage. Mesuré sur PC : 17 à 22 s pour une chanson de 4 min, 6 s pour 1 min. Au-delà de 5 s, le téléphone peut dire que l'appli ne répond pas. Seules les 600 premières ms y échappent.
-- Cause : `engine/src/main/java/com/pocketstudio/engine/NativeStems.kt:16-43` : `extract`, `peaks`, `stretched` et `close` partagent un verrou, tenu pendant tout le calage ; `rhythm/RhythmViewModel.kt:6664`, `:6878` et `:6887` appellent `close()` sur le fil de l'écran. Le bouton n'est jamais grisé (`remix/RemixScreen.kt:922`). Lu, non joué : ouvrir un autre projet (`RhythmViewModel.kt:820`) passe par la même fermeture, et ▶ du tableau attend le même verrou.
+- Cause : `engine/src/main/java/com/pocketstudio/engine/NativeStems.kt:16-43` : `extract`, `peaks`, `stretched` et `close` partagent un verrou, tenu pendant tout le calage ; `rhythm/RhythmViewModel.kt:6664` (`pushRemix`, atteint aussi par `useSong`) et `:6887` appellent `close()` sur le fil de l'écran. Le bouton n'est jamais grisé (`remix/RemixScreen.kt:922`). Lu, non joué : ouvrir un autre projet (`RhythmViewModel.kt:820`) passe par la même fermeture, et ▶ du tableau attend le même verrou.
 - Acceptation : « Je retire ou je change la chanson pendant le calage : l'écran répond tout de suite. »
 - Test : `Cherche18RemixTravauxCroisesTest#takingTheSongOffWhileItIsFittedDoesNotFreezeTheScreen` (témoin vert : `#takingTheSongOffOnceItPlaysIsImmediate`)
 

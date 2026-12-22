@@ -175,3 +175,8 @@ filtre: rep tuto-2 com.pocketstudio.app.CountWordsTest
 filtre: rep tuto-2 *TutoReadabilityBudgetTest
 filtre: rep tuto-2 *TutoLot4Test
 filtre: rep tuto-2 *Coquille2SeatTest
+zone: rep restes-a 18fd637c405aeebb2ffe877215627d391034be29
+filtre: rep restes-a RepRestesASongStemsTest
+filtre: rep restes-a RepRestesASendsTest
+filtre: rep restes-a RepRestesAGuidePartTest
+filtre: rep restes-a GuideNavTest

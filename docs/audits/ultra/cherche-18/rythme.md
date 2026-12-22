@@ -568,23 +568,23 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-75 (détail) « Tempo calé sur… · Annuler » reste affiché après ↶
 - Écran : Rythme ou Clavier, après l'ajout d'une boucle qui règle le tempo.
 - Gestes : ajouter la boucle (le tempo se cale), ↶, puis toucher « Annuler » du bandeau.
-- Vu : le bandeau reste alors que le tempo est déjà revenu ; son « Annuler » fait une modification de plus, donc « Rétablir » se perd.
-- Cause : `undo()` (RVM:953-972) ne vide jamais `_tempoSet` ; A/ui/TempoBanner.kt ne se ferme que par son délai.
+- Vu : le bandeau reste alors que le tempo est déjà revenu ; son « Annuler » ne fait plus rien.
+- Cause : `undo()` (RVM:11223) ne vide jamais `_tempoSet` (RVM:953) ; A/ui/TempoBanner.kt ne se ferme que par son délai.
 - Acceptation : quand j'annule la boucle, le bandeau s'en va avec elle.
 - Test rouge : `Cherche18RythmeAudioTest#theTempoBannerGoesWithTheLoopUndone`
 
-### C18-rythme-76 (détail) Retirer une partie vide pendant une prise : l'appli parle de déplacer
+### C18-rythme-76 (détail) Supprimer une partie vide pendant une prise : l'appli parle de déplacer
 - Écran : barre du haut, menu des parties (TopBar.kt:757).
-- Gestes : pendant un enregistrement, retirer une partie vide.
+- Gestes : pendant un enregistrement, montrer une partie vide, menu des parties, « Supprimer ».
 - Vu : « Arrête d'abord l'enregistrement pour déplacer une partie. »
 - Cause : RVM:3735 : une seule phrase pour les deux gestes.
-- Acceptation : le message parle de retirer une partie.
+- Acceptation : le message parle de supprimer une partie.
 - Test rouge : `Cherche18RythmePrisesTest#takingOutAnEmptyPartDuringATakeSaysTheRightThing`
 
-### C18-rythme-77 (grave) Une prise Live annulée pendant « Écriture des pads live… » revient toute seule
+### C18-rythme-77 (grave) Prise Live annulée pendant « Écriture des pads live… » : sa piste « Pads live » revient seule et « Rétablir » est perdu
 - Écran : Live, prise du morceau entier avec des pads joués.
 - Gestes : ● , jouer un pad, ●, puis ↶ avant la fin de « Écriture des pads live… ».
-- Vu : la prise part, puis la piste « Pads live » revient dans le morceau, et « Rétablir » est perdu : la prise annulée n'est plus récupérable.
+- Vu : la prise part, puis sa seule piste « Pads live » revient dans le morceau ; « Rétablir » est perdu, le reste de la prise n'est plus récupérable.
 - Cause : `bouncePerformancePads` (RVM:6007-6051) écrit sa piste quand le rendu finit ; `undo()` (RVM:11223) n'arrête pas ce travail.
 - Acceptation : une prise annulée reste annulée, et « Rétablir » la rend entière.
 - Test rouge : `Cherche18RythmeLiveTest#aTakeUndoneWhileItsPadsAreWrittenStaysUndone`
@@ -607,23 +607,23 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-80 (gêne) « Annuler » de « Morceau écrit » défait une modification faite après
 - Écran : Live, carte « Morceau écrit » après une prise.
-- Gestes : ↶ , changer autre chose (un pas de batterie), puis « Annuler » sur la carte.
-- Vu : c'est le pas que je viens de poser qui s'en va.
+- Gestes : ↶, changer un réglage du Live (une macro, un envoi), puis « Annuler » sur la carte et confirmer.
+- Vu : c'est ce réglage que je viens de changer qui s'en va.
 - Cause : `canUndoPerformance` (RVM:6244-6245) ne compare que la profondeur de l'historique ; `undo()` ne ferme pas la carte (`_take`).
 - Acceptation : « Annuler » de la carte ne défait que la prise ; si la prise est déjà défaite, il n'est plus proposé.
 - Test rouge : `Cherche18RythmeLiveTest#theWrittenSongLineNeverUndoesALaterChange`
 
-### C18-rythme-81 (gêne) Une note tenue au changement de partie est écrite dans la partie suivante
+### C18-rythme-81 (grave) Une note tenue au changement de partie est écrite dans la partie suivante
 - Écran : Live, prise du morceau entier, clavier.
 - Gestes : jouer une note à la fin d'une partie, la relâcher dans la suivante.
 - Vu : la note est absente de la partie où je l'ai jouée, et sonne dans l'autre.
-- Cause : `writeLiveNote` (RVM:5959-5976) lit la partie et son départ au relâcher, pas à l'appui.
+- Cause : `writeLiveNote` (RVM:5959-5976) lit la partie et son départ au relâcher, pas à l'appui (la prise de notes ordinaire, `writeNoteOff`, écrit dans la partie de l'appui).
 - Acceptation : la note est écrite là où j'ai appuyé.
 - Test rouge : `Cherche18RythmeLiveTest#aNoteHeldAcrossAPartChangeIsWrittenWhereItWasPlayed` (témoin vert : `control_aNoteLetGoBeforeThePartChangeIsWrittenWhereItWasPlayed`)
 
 ### C18-rythme-82 (grave) « Ma mélodie » enregistrée dans une seconde partie ne s'entend pas dans le morceau
 - Écran : Mode simple, mélodie.
-- Gestes : enregistrer « Ma mélodie » dans la partie 1, puis en enregistrer une autre dans la partie 2 ; ▶ le morceau, ou exporter.
+- Gestes : enregistrer « Ma mélodie » dans la partie 1, puis, morceau arrêté, en enregistrer une autre dans la partie 2 ; ▶ le morceau, ou exporter.
 - Vu : la mélodie de la partie 2 n'est jamais jouée, ni dans le morceau ni dans le fichier.
 - Cause : `SimpleMelody.spread` (PM/SimpleMelody.kt:46-66), appelé par `spreadMelody()` (RVM:9533-9540), fait jouer aux autres parties les notes de la première et ne revient pas dessus. Même famille : `removeTake` (RVM:10002) laisse ce renvoi en place.
 - Acceptation : ce que j'enregistre dans une partie s'entend quand le morceau joue cette partie.
@@ -632,7 +632,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-83 (gêne) Exporter une seule partie change le volume du morceau en direct
 - Écran : Exporter, Pro › Avancé, « une partie ».
 - Gestes : exporter une partie, revenir jouer le morceau.
-- Vu : le niveau du morceau en direct a changé (poussée 9,0 au lieu de 3,5).
+- Vu : le niveau du direct prend la poussée de la partie exportée au lieu de celle du morceau (moteur simulé du test : 9,0 au lieu de 3,5 ; l'écart réel n'a pas été mesuré).
 - Cause : RVM vers 12575-12585 : la condition `settings.what == ExportWhat.Song` ne regarde pas `settings.pro.ranged` (A/export/ExportOptions.kt:74).
 - Acceptation : exporter une partie ne change pas ce que j'entends en direct.
 - Test rouge : `Cherche18RythmeExportTest#exportingOnePartLeavesTheSongsLiveLevelAlone` (témoin vert : `control_exportingTheWholeSongSetsItsLiveLevel`)
@@ -647,7 +647,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-85 (détail) Deux prises récupérées après un plantage : une seule est annoncée
 - Écran : ouverture du projet.
-- Gestes : l'appli est tuée avec une prise audio et une prise Live en attente ; rouvrir.
+- Gestes : lancer la prise Live pendant que la prise audio finit de se ranger, puis l'appli plante ; rouvrir (très rare ; le test fabrique les deux fichiers).
 - Vu : seule la prise Live est dite ; la prise audio est là, mais personne ne le sait.
 - Cause : A/rhythm/ProjectOpening.kt:81 : `notice` est écrasé par `withWaitingLiveTake` (vers 107).
 - Acceptation : les deux prises gardées sont dites.
@@ -672,7 +672,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-88 (gêne) Une prise de pads qui rejoue des coups existants dit « Rien n'a été joué »
 - Écran : Rythme, « ● Enregistrer » les pads.
 - Gestes : des coups doux déjà posés ; les rejouer plus fort pendant la prise ; ●.
-- Vu : les coups ont changé de force, mais l'appli dit « Rien n'a été joué » : pas de carte, donc pas de « Refaire ».
+- Vu : les coups ont changé de force, mais l'appli dit « Rien n'a été joué » : pas de carte, donc pas de « Refaire » (↶ reste possible).
 - Cause : `takeEnded` (RVM:9914) ne regarde que `notes` et `takeHits`, pas `takeReplacedHits` (les coups rejoués).
 - Acceptation : la prise est reconnue, et « Refaire » rend les anciennes forces.
 - Test rouge : `Cherche18RythmePrisesTest#aPadsTakeOverHitsAlreadyThereIsNotSaidEmpty`
@@ -685,15 +685,45 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : la carte dit le nombre de notes qui sont vraiment là.
 - Test rouge : `Cherche18RythmePrisesTest#theTakeCardCountsTheNotesThereAre`
 
+### C18-rythme-90 (gêne) Clavier MIDI débranché pédale enfoncée : toutes les notes suivantes de la prise restent tenues
+- Écran : Clavier, « ● Enregistrer », clavier MIDI branché.
+- Gestes : jouer avec la pédale enfoncée, débrancher le clavier (ou perdre le Bluetooth), continuer sur les touches de l'écran.
+- Vu : une note courte jouée à l'écran est écrite tenue jusqu'à la fin de la prise (8 pas au lieu d'un).
+- Cause : `disconnect()` et `releaseHeld()` (A/midi/MidiViewModel.kt:262-291) lâchent les touches, jamais la pédale ; `sustainDown` reste vrai (RVM, `recordSustain` et `recordNoteOff`).
+- Acceptation : clavier débranché, la pédale est lâchée : mes notes suivantes gardent leur longueur.
+- Test rouge : `Cherche18RythmeSoupconsTest#aPedalHeldWhenTheKeyboardIsUnpluggedIsLetGo` (témoin vert : `control_unpluggedWithoutThePedal`)
+
+### C18-rythme-91 (gêne) « Accords » après « Arpège » joue encore un arpège
+- Écran : Clavier, grille des notes, « Créer ».
+- Gestes : toucher « Arpège », puis « Accords » sur la même piste.
+- Vu : les notes sont bien des accords, mais on entend toujours un arpège qui monte et descend.
+- Cause : `applyArpeggio` (RVM:8105) allume l'arpégiateur de la piste ; `applyProgression` (RVM:8091) remplace les notes et le laisse allumé.
+- Acceptation : « Accords » fait entendre des accords.
+- Test rouge : `Cherche18RythmeSoupconsTest#chordsMadeAfterAnArpeggioArePlayedAsChords` (témoin vert : `control_chordsMadeFirstArePlayedAsChords`)
+
+### C18-rythme-92 (gêne) « Refaire mes. » jette la plus vieille des huit prises sans le dire
+- Écran : Pistes audio, feuille de la piste.
+- Gestes : piste qui garde déjà huit prises ; « Refaire mes. » d'une mesure.
+- Vu : la plus vieille prise quitte la liste sans un mot ; une prise ordinaire, elle, prévient (« Huit prises gardées… »).
+- Cause : `placePunch` (RVM:2790-2835) n'appelle pas `takeForgets`, au contraire de `placeTake` (RVM:2766-2777).
+- Acceptation : quand une prise est oubliée, l'appli me le dit, quelle que soit la façon d'enregistrer.
+- Test rouge : `Cherche18RythmeSoupconsTest#aRedoneBarThatPushesOutTheOldestTakeSaysSo` (témoin vert : `control_aNinthTakeSaysWhichOneIsForgotten`)
+
+### C18-rythme-93 (détail) Un son nommé « v1.2 kick » s'appelle « v1 »
+- Écran : Batterie, « Importer un son » ; pistes audio, « Importer ».
+- Gestes : importer un son dont le nom contient un point et n'a pas d'extension (cas des fichiers partagés par certaines applis).
+- Vu : la fin du nom est perdue.
+- Cause : `PadSamples.nameFrom` (A/rhythm/PadSamples.kt:222) coupe au dernier point, sans regarder si c'est une extension.
+- Acceptation : le son garde son nom entier.
+- Test rouge : `Cherche18RythmeSoupconsTest#aNameWithADotAndNoExtensionIsKeptWhole` (témoin vert : `control_theExtensionLeaves`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
 - S01. « Fait : … · Annuler » peut rester après une modification qui ne touche pas la page visée (import MIDI, feuille dans sa propre fenêtre) ; reste du défaut 04, retiré.
 - S02. Un kit de pack qui ne remplit pas tous les pads laisse les voix de studio du kit d'avant sur les pads vides (`putKit`, RVM:7892).
-- S03. Un son nommé « v1.2 kick » perd la fin de son nom, prise pour une extension (`PadSamples.kt:222`).
 - S04. Live : deux cases enregistrées au micro coup sur coup, la seconde ne s'arrête plus (RVM:5768-5784, `cellMic = null`).
-- S05. « Accords » choisi après « Arpège » continue d'arpéger.
 - S06. Un clip à 512 notes perd sa dernière note sur une prise (même cause que 39).
 - S07. La feuille du son d'un pad ouverte par le Guide n'a pas les sons des packs (`RhythmScreen.kt:309`).
 - S08. « Tous les pads » : une case au-delà de la boucle de la batterie reste touchable (`RhythmScreen.kt:1988`), et un coup au-delà de la boucle du pad est dessiné à pleine force.
@@ -705,8 +735,6 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S14. Changer la sensibilité de la découpe efface les coupes posées à la main, sans retour.
 - S15. « Vider · Mesure N » change de mesure sous le doigt quand la grille suit la musique (`RhythmScreen.kt`, vers 1270).
 - S16. Figer une piste peut finir sans figer et sans rien dire (RVM, vers 11680, `?: q`).
-- S17. « Refaire mes. » sur une piste à huit prises jette la plus vieille sans le dire (RVM:2790-2835, alors que `placeTake` 2766-2777 le dit).
-- S18. La pédale MIDI tenue quand on débranche le clavier reste enfoncée (`midi/MidiViewModel.kt:262-274`, RVM:9620-9629).
 - S19. Une prise Live sans aucune partie écrite peut laisser des notes très douces sans étape d'annulation (`finishPerformance`).
 - S20. « Importer des notes » tombe sur une autre piste si on en change pendant le choix du fichier (même famille que 65).
 
@@ -724,3 +752,5 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
 Total : 8 graves, 52 gênes, 26 détails, 20 soupçons
+
+Total : 9 graves, 54 gênes, 27 détails, 16 soupçons

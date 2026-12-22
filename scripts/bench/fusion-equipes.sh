@@ -138,7 +138,7 @@ for zone in "${zones[@]}"; do
   to_read="$(printf '%s\n' "$to_read" "$lost" | sort -u)"
   # The integration's own version (fx-int's as last merged, or today's) of a file the team had not changed when it was
   # read: a merge brought it. When the team had changed it, the integration's text alone means that the reviewed change
-  # was undone since: only the plain 3-way merge of both sides goes on (below; pre-vol.sh « came_by_merge », same rule).
+  # was taken back since: only the plain 3-way merge of both sides goes on (below; pre-vol.sh « came_by_merge », same rule).
   for side in "$fx" HEAD; do
     side_base="$(common_base "$read_sha" "$side")"
     by_hand="$({ differ "$side" "eq/$tour-$zone"; differ "$side_base" "$read_sha"; } | sort -u)"

@@ -2397,6 +2397,22 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Une piste que l’écran nomme « Mélodie » est la piste de mélodie, quelle que soit la langue où elle a été nommée.
 - Test rouge : `Cherche18RythmeLangueTest#aMelodyTrackNamedInAnotherLanguageIsStillTheMelody`, `#myMelodyTakesTheSoundOfTheMelodyNamedInEnglish` ; témoin vert `#control_inEnglishMyMelodyTakesThatSound`
 
+### C18-rythme-306 (gêne) la chanson choisie pendant qu’une autre se charge ne se charge jamais si la première échoue
+- Écran : Remix, puis ▶ (Rythme, Morceau)
+- Gestes : Mettre la chanson A dans le projet ; pendant « Chargement des pistes… », mettre la chanson B et appuyer sur ▶. Les fichiers de A sont illisibles, ou la mémoire manque.
+- Vu : « Chargement des pistes… » reste affiché, la lecture ne part jamais, et B, pourtant la chanson du projet, n’est pas lue. Rien n’est dit. Quand A se charge bien, B suit et la lecture part.
+- Cause : `rhythm/RhythmViewModel.kt:6705-6760` (`loadStems`) : la branche d’échec sort (`return@launch`) sans regarder si une autre chanson est voulue ; la branche de réussite, elle, relance `pushRemix()`. `stemsLoadEnded`, qui règle le ▶ en attente, n’est pas appelé non plus.
+- Acceptation : La dernière chanson mise dans le projet se charge et part au ▶, même si la précédente n’a pas pu être lue.
+- Tests rouges : `Cherche18RythmeEchecTest#theSongChosenWhileAnotherFailsToLoadIsLoaded`, `#aWaitingPlayStartsEvenWhenTheFirstSongFailed` ; témoin vert `#control_theSongChosenWhileAnotherLoadsIsLoadedAndPlays`
+
+### C18-rythme-307 (gêne) « Caler au tempo » raté une fois : l’éteindre et le rallumer ne réessaie pas et ne dit rien
+- Écran : Remix, « Caler au tempo »
+- Gestes : Chanson à 120, morceau à 90, « Caler au tempo ». La mémoire manque, l’appli le dit. Libérer de la mémoire, éteindre « Caler au tempo », le rallumer.
+- Vu : Aucun nouvel essai, aucun message : la chanson garde sa vitesse, bouton allumé, jusqu’à la fermeture de l’appli. Quand le premier calage réussit, éteindre puis rallumer le refait bien.
+- Cause : `rhythm/RhythmViewModel.kt:6548` : l’échec est retenu dans `stretchFailed` (voulu pour les réglages du mixage, REVIEW.md:136) et rien ne l’oublie ; `setRemixFollowTempo` (`:6597`) devrait le faire.
+- Acceptation : Rallumer « Caler au tempo » après un échec réessaie, et redit pourquoi si ça rate encore.
+- Test rouge : `Cherche18RythmeEchecTest#switchingTheTempoFitOffAndOnTriesAgain` ; témoin vert `#control_aFitThatWorksIsMadeAgainAfterOffAndOn`
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2435,6 +2451,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Éditeur de notes (prouvé rouge) : faire glisser une seule note change aussi ce que le doigt n'a pas touché. (a) Une note hors de la grille (jouée, humanisée), montée ou descendue tout droit, saute aussi dans le temps sur la grille (et, à la lecture du code, oublie sa place jouée). (b) Avec une gamme choisie et « Verrouiller la gamme » éteint, une note hors gamme glissée de côté change de hauteur, alors que l'écran dit « Changer de gamme ne déplace pas les notes déjà posées ». À plusieurs notes choisies, ou en mode « Sélectionner », tout reste juste. Cause : `app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt:1428-1432`, qui cale le résultat et non le mouvement (le groupe, lui, le fait bien : `:1283`). Acceptation : quand je monte une note, elle ne bouge pas dans le temps ; quand je la décale, elle garde sa hauteur. Tests rouges : `Cherche18RythmeNoteGlisseeTest#aNoteMovedStraightUpKeepsItsPlaceInTime`, `#aNoteMovedSidewaysKeepsItsPitch`.
 - Mode Pro, mots : `session/TimelineScreen.kt:551` « Ouvrir dans Rythme » et `ui/AppRoot.kt:4687` « Remplis-la dans Rythme, Acide ou Synthé » emploient des noms d'écrans du Mode Pro (même famille que 288 et 289).
 - `sounds/SoundBrowser.kt:137` : « télécharge d'autres packs ci-dessous » sans liste dessous (voir T17-117).
+- Remix, chanson à 60 dans un morceau à 174, « Caler au tempo » allumé : la ligne sous la chanson dit pour toujours qu’elle « se cale sur le tempo », alors que l’appli l’a refusée (plus du double). Cause : `remix/RemixScreen.kt:1262` (`tempoLine`) ne regarde pas l’écart permis. Prouvé : `Cherche18RythmeEchecTest#aSongTooFarFromTheTempoIsNotSaidToFollowIt`. Voisin de 214 et 307.
 
 ## Pas regardé
 
@@ -2445,4 +2462,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 183 gênes, 98 détails, 19 soupçons
+Total : 19 graves, 185 gênes, 98 détails, 19 soupçons

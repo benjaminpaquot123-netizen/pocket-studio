@@ -67,8 +67,10 @@ class Cherche18LiveSonTest {
         put(vm, 0, "Ancien")
         vm.setLiveGain(0, 0.4f)
         vm.padLive.setGroup(0, 2)
+        vm.padLive.setSound(0, pitch = -5, reverse = true, attack = 0.2f, release = 0.5f)
         val set = vm.project.value.live.at(0)!!
         assertEquals("the group is set", 2, set.group)
+        assertEquals("the sound is set", listOf(-5, true, 0.2f, 0.5f), listOf(set.pitch, set.reverse, set.attack, set.release))
         put(vm, 0, "Nouveau")
         return vm.project.value.live.at(0)!!
     }
@@ -78,6 +80,11 @@ class Cherche18LiveSonTest {
 
     @Test
     fun aNewSoundKeepsThePadsVolume() = assertEquals(0.4f, changed().gain, 0.001f)
+
+    /** Its pitch, its direction and its fades stay too. */
+    @Test
+    fun aNewSoundKeepsThePadsPitchDirectionAndFades() =
+        changed().let { assertEquals(listOf(-5, true, 0.2f, 0.5f), listOf(it.pitch, it.reverse, it.attack, it.release)) }
 
     /** A pack of one sound (first pad) asked, « Mon son » put on pad [pad] before or after it lands. */
     private fun withPack(pad: Int, during: Boolean): RhythmViewModel {

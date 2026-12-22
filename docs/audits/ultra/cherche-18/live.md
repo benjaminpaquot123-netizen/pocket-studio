@@ -1055,27 +1055,27 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 - Acceptation : Une boucle déjà lancée garde dans ma prise la force avec laquelle je l’ai frappée.
 - Test rouge : `Cherche18LiveForceTest#aLoopStruckSoftlyBeforeTheTakeKeepsItsStrength`
 
-### C18-live-132 (gêne) Faire défiler la grille à deux doigts lance une case ou une rangée
+### C18-live-132 (gêne) Faire défiler la grille avec deux doigts sur la même colonne (ou sur deux ▶ de rangée) lance une case ou une rangée
 - Écran : Live, la grille, pendant la lecture. Lot : C18-LIVE-10.
 - Gestes : Lecture ; deux doigts sur deux cases (ou deux ▶ de rangée) d’une même colonne, faire défiler, lever.
-- On voit : La case du premier doigt clignote et part au temps suivant, alors qu’on n’a fait que défiler. À un doigt, rien ne part.
-- Cause : A/rhythm/RhythmViewModel.kt:4690-4729 (`beforePress` garde un seul « avant » par colonne : l’avant du second doigt est « la case du premier attend », et c’est ce que `retractLive` remet) ; A/live/LivePress.kt:140-151 (`retract` : le premier doigt n’est plus jamais repris). REV-130 (L21) ne traite que le doigt qui glisse seul pendant que l’autre reste
-- Acceptation : Quand tous les doigts posés sur la grille ont glissé, ce qui attend est ce qui attendait avant.
+- On voit : La case (ou la rangée) du premier doigt reste en attente et part à la prochaine ligne de « Lancer à » (1 mesure d’office), alors qu’on n’a fait que défiler. À un doigt, rien ne part.
+- Cause : A/rhythm/RhythmViewModel.kt:4698-4729 (`beforePress` garde un seul « avant » par colonne : l’avant du second doigt est « la case du premier attend », et c’est ce que `retractLive` remet) ; A/live/LivePress.kt:140-150 (`retract` : le premier doigt n’est plus jamais repris). REV-130 (L21) ne traite que le doigt qui glisse seul pendant que l’autre reste
+- Acceptation : Quand tous les doigts posés sur la grille ont glissé, ce qui attend est ce qui attendait avant eux ; ce qui est déjà parti reste.
 - Test rouge : `Cherche18LiveDefileTest#onThePageTwoFingersScrollingLaunchNothing`, `Cherche18LiveDefileTest#twoFingersTheFirstSlidingFirstLaunchesNothing`, `Cherche18LiveDefileTest#twoFingersTheLastSlidingFirstLaunchesNothing`, `Cherche18LiveDefileTest#twoFingersOnTwoRowsLaunchNothing`, `Cherche18LiveDefileTest#twoFingersOnTwoRowsTheLastFirstLaunchNothing`
 
 ### C18-live-133 (gêne) Changer le son d’un pad efface ses réglages
 - Écran : Pad Live, appui long sur un pad, « Changer le son ». Lot : C18-LIVE-9.
 - Gestes : Régler un pad : volume à 40 %, « Un seul à la fois » groupe 2 ; « Changer le son », choisir un autre son.
-- On voit : Le pad revient à pleine force et sort de son groupe : il ne coupe plus les autres, sans un mot.
-- Cause : A/rhythm/RhythmViewModel.kt:8755-8775 (`sampleJob` pose un `LiveClip` tout neuf au lieu de partir de celui du pad)
-- Acceptation : Quand je change le son d’un pad, son volume et son groupe restent.
-- Test rouge : `Cherche18LiveSonTest#aNewSoundKeepsThePadsVolume`, `Cherche18LiveSonTest#aNewSoundKeepsThePadsGroup`
+- On voit : Le pad revient à pleine force et sort de son groupe : il ne coupe plus les autres, sans un mot. Hauteur, sens, attaque et fin se perdent aussi, et « Tenir » (lu). « Annuler » rend l’ancien son avec ses réglages.
+- Cause : A/rhythm/RhythmViewModel.kt:8769-8774 (`sampleJob` pose un `LiveClip` tout neuf au lieu de partir de celui du pad)
+- Acceptation : Quand je change le son d’un pad, son volume et son groupe restent (les autres réglages du pad aussi) ; sa longueur et son tempo sont ceux du nouveau son.
+- Test rouge : `Cherche18LiveSonTest#aNewSoundKeepsThePadsVolume`, `Cherche18LiveSonTest#aNewSoundKeepsThePadsPitchDirectionAndFades`, `Cherche18LiveSonTest#aNewSoundKeepsThePadsGroup`
 
-### C18-live-134 (détail) Un son posé pendant la préparation d’un pack disparaît, même sur un pad que le pack laisse vide
+### C18-live-134 (détail) Un son posé pendant la préparation d’un pack disparaît quand le pack arrive
 - Écran : Pad Live, pendant qu’un pack se prépare. Lot : C18-LIVE-9.
-- Gestes : Choisir un pack ; pendant qu’il se prépare, poser son propre son sur un pad libre ; attendre le pack.
-- On voit : Le son posé est effacé quand le pack arrive ; posé une fois le pack arrivé, il reste.
-- Cause : A/padlive/PadLiveController.kt:216-250 (`put`) et PM/PadLive.kt:204-208 (`placed` : remplace les 16 pads) ; A/rhythm/RhythmViewModel.kt:2433 (`placeOnLivePad` ne regarde pas si un pack arrive)
+- Gestes : Choisir un pack ; pendant « Préparation du pack… », poser son propre son sur un pad de la même page (pad vide, ou « Changer le son » d’un pad plein) ; attendre le pack.
+- On voit : Le son posé est effacé sans un mot quand le pack arrive ; « Annuler » le ramène, mais enlève tout le pack. Posé une fois le pack arrivé, il reste.
+- Cause : A/padlive/PadLiveController.kt:245-250 (`put`), PM/PadLive.kt:204-208 (`placed`), A/rhythm/RhythmViewModel.kt:2434 (`placeOnLivePad` ne regarde pas si un pack arrive). Voisin de T17-29 (REP-T17-PADLIVE), qui ne ferme que le pad vide
 - Acceptation : Un son que je pose pendant la préparation d’un pack y est encore après, ou l’appli me dit d’attendre.
 - Test rouge : `Cherche18LiveSonTest#aSoundPutWhileThePackIsPreparedStays`
 
@@ -1129,6 +1129,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 - Passer une prise en « À la suite » pendant qu’elle tourne ne recompte pas les parties restantes (`setTakeAppend`, A/rhythm/RhythmViewModel.kt:5539 et 5629).
 
 ## Vu ailleurs
+- Paquets `session` et `remix` : un son envoyé sur un pad live au-delà de la taille montrée agrandit d’abord la grille par une modification à part (A/rhythm/RhythmViewModel.kt:2349 et 7344) : il faudrait deux ↶, et la grille resterait agrandie si le son échoue (lu, pas joué).
 - Paquet `session` : changer la mesure pendant que le morceau joue ne refait pas la partie déjà préparée (`setBeatsPerBar`, A/rhythm/RhythmViewModel.kt:3845, sans `stageSongPart`) (lu, pas joué).
 - Paquet `audio` : casque débranché pendant une préécoute de la bibliothèque ou du Remix : rien n’arrêterait le son sur le haut-parleur (A/audio/PcmPlayer.kt) (lu, pas joué).
 - Paquet `ui` : essayer 5, 6 ou 7 temps puis revenir à 4 temps raccourcit les boucles les plus longues (`withBeatsPerBar`, PM/Scenes.kt:529-575, coupe à la longueur maximale sans se souvenir du nombre de mesures) (lu, pas joué).

@@ -1,0 +1,48 @@
+# REP-BANC-FUSION : rapport
+
+tests: aucun : lot du banc, aucun code ni test de l'appli touché (tests du lot : les six fichiers de la ligne « fichiers: » qui commencent par `test_`)
+fichiers: scripts/bench/fusion-equipes.sh scripts/bench/test_fusion_bases.py scripts/ci/shards.py scripts/ci/test_shards.py scripts/bench/ci-rouge.sh scripts/bench/test_ci_rouge_relances.py scripts/bench/test_pre_vol.sh scripts/bench/test_ultra_bench.py docs/audits/ultra/prep-reparations/verifie-fiches.py scripts/bench/test_verifie_fiches.py docs/audits/ultra/rep-banc-fusion-rapport.md docs/audits/ultra/rep-banc-fusion-relecture.md
+chemin: scripts/bench/fusion-equipes.sh | test: scripts/bench/test_fusion_bases.py
+chemin: scripts/ci/shards.py durations | test: scripts/ci/test_shards.py
+chemin: scripts/bench/ci-rouge.sh | test: scripts/bench/test_ci_rouge_relances.py
+chemin: scripts/bench/test_pre_vol.sh | test: scripts/bench/test_pre_vol.sh
+chemin: docs/audits/ultra/prep-reparations/verifie-fiches.py | test: scripts/bench/test_verifie_fiches.py
+
+Branche `eq/rep-banc-fusion`, partie de `eq/rep-banc-rejeux`, avec `eq/rep-banc-relance` et l'intégration fusionnées. Rien dans l'appli. Aucun « déjà fait ».
+
+| Défaut | État | Ce qui change |
+|---|---|---|
+| FUSION-BASES | tenté | Le portail compare un lot empilé à toutes ses bases communes, réunies en une seule. Un fichier d'autrui ou un code changé après la relecture reste refusé, avec une ou deux bases. |
+| DUREES-DOUBLE | tenté | Une classe rejouée, dans le même job ou par une relance GitHub, compte une fois. |
+| ROUGE-RELANCE | tenté | `ROUGE` = vrai rouge ; `INSTABLE` = rouge puis vert à la relance. Rouge puis sauté ou absent reste `ROUGE`. Une tentative qu'on ne peut pas lire est dite et n'efface rien. |
+| PREVOL-G4 | tenté | Voir « Cause de G4 ». |
+| DESCRIPTION | tenté | Phrase remise juste ; pas de test (un commentaire). |
+| FICHES-PARTAGE | tenté | Un partage passe si le plan nomme tous ses lots pour ce fichier, chacun dans sa vague ; sinon il échoue et nomme les lots non écrits. |
+
+## Cause de G4
+C'est une course dans le test, pas une faute de l'outil jugé. Le test cherchait une phrase par `printf … | grep -q` sous `pipefail` : `grep` s'en va dès qu'il a trouvé, `printf` est tué en écrivant la suite, et « trouvé » se lit « absent ». Mesuré : 0 fausse absence sur 3000 essais au calme, 4 sur 24000 avec huit boucles sur quatre processeurs. Les 21 endroits lisent maintenant sans tuyau, et un cas neuf le garde. Le journal du rouge d'origine n'a pas été retrouvé : la cause est reproduite, son lien avec ce passage-là est déduit.
+
+## Lignes à ajouter (fichiers interdits à ce lot)
+Dans `scripts/bench/selftest.sh`, après la ligne de `test_porte_paquet.py` :
+
+```
+[ ! -f scripts/bench/test_fusion_bases.py ] || script_test "scripts du banc, bases de fusion" python3 -I scripts/bench/test_fusion_bases.py
+[ ! -f scripts/bench/test_ci_rouge_relances.py ] || script_test "scripts du banc, ci-rouge et relances" python3 -I scripts/bench/test_ci_rouge_relances.py
+[ ! -f scripts/bench/test_verifie_fiches.py ] || script_test "scripts du banc, fiches partagées" python3 -I scripts/bench/test_verifie_fiches.py
+```
+
+Dans `scripts/ci/controles-rapides.sh`, après `test_shards_policy.py` (rien ne joue `test_shards.py` tout seul aujourd'hui) :
+
+```
+python3 -I scripts/ci/test_shards.py
+```
+
+## Trouvé en route, pas corrigé
+- `scripts/bench/pre-vol.sh:407` (interdit ici) garde le tuyau fautif de G4 : la ligne « mesure avant: » d'un lot moteur peut être lue comme absente, donc un refus à tort, rare.
+- `scripts/bench/fusion-equipes.sh:213` aussi, en mode boost seulement : là, un état réservé pourrait passer. Hors des six défauts : non touché.
+- `verifie-fiches.py` sort encore en erreur sur le vrai dossier : 19 fautes au lieu de 859, plus aucune sur les fichiers partagés. Ce sont des fiches du banc (vague 0) sans ligne « fichiers: » ni appel du pré-vol, ou avec un fichier introuvable. À corriger dans les fiches.
+- La baisse de 859 à 19 vient surtout de ceci : l'outil prenait pour « permis » les fichiers nommés après « Interdits : » dans le même paragraphe.
+
+## Ce qui n'est pas vert ou pas mesuré
+- Le vrai cas `eq/rep-tuto-parties` n'a pas été rejoué (fusion introuvable par son nom) ; les deux bases communes sont jouées sur un dépôt jouet.
+- Aucune vraie CI n'a encore d'artefacts numérotés : `INSTABLE` n'est vu que sur de faux rapports. Lu sur deux vraies CI d'avant : 51001193890 (18 rouges) et 49875254557 (verte à la tentative 2 : ses 7 rouges restent écrits `ROUGE`, avec une ligne qui prévient que la relance a pu les verdir).

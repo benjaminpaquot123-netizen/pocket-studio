@@ -274,10 +274,29 @@ team rapnopath && rapport rapnopath "$(printf '# Rapport\n\ntests: FooTest')" &&
 expect "a zone report without its list of paths: refused" 1 "no list of paths" oui tour-9 rapnopath
 team rapbadtest && rapport rapbadtest "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: BarTest#works')" && review rapbadtest
 expect "a path whose test does not exist: refused" 1 "BarTest#works is not a @Test of app/src/test" oui tour-9 rapbadtest
+# APRES-DOCS, second half: what the team changes after its review is refused too when it puts back the integration's own
+# text (a reviewed fix undone, a reviewed file dropped) or touches the file's mode alone; whether the integration has
+# moved on in these files or not. A file the team had not touched, taken from the integration, is still not its work.
+git checkout -q fx-int && seq 20 > defait.txt && printf '#!/bin/sh\necho a\n' > droits.sh && git add defait.txt droits.sh && git commit -q -m "files to undo"
+team undo && sed -i 's/^10$/fix/' defait.txt && git commit -q -am "the fix" && review undo && sed -i 's/^fix$/10/' defait.txt && git commit -q -am "the fix undone"
+team drop && review drop && git rm -q travail-drop.txt && git commit -q -m "the reviewed file dropped"
+team mode && echo 'echo b' >> droits.sh && git commit -q -am "the script grows" && review mode && chmod +x droits.sh && git add droits.sh && git commit -q -m "its mode"
+team pris && rapport pris "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: FooTest#works')" && review pris
+undone() { # <when>
+  expect "APRES-DOCS: a reviewed fix undone, $1: refused" 1 "changé après la relecture.*defait.txt" non tour-9 undo
+  expect "APRES-DOCS: a reviewed file dropped, $1: refused" 1 "changé après la relecture.*travail-drop.txt" non tour-9 drop
+  expect "APRES-DOCS: a mode changed after the review, $1: refused" 1 "changé après la relecture.*droits.sh" non tour-9 mode
+}
+undone "the integration still"
+git checkout -q fx-int && sed -i 's/^1$/un/' defait.txt && sed -i 's/echo a/echo c/' droits.sh && git commit -q -am "the integration moves these files"
+undone "the integration moved on"
+git checkout -q eq/tour-9-pris && git checkout -q fx-int -- defait.txt droits.sh && git commit -q -m "two files taken from the integration" && git checkout -q fx-int
+expect "APRES-DOCS: files the team had not touched, taken from the integration: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 pris
+
 # TESTS-MODELE: the portal gives the « tests: » line to :app's tests only: a class of project-model there finds nothing,
 # hours later. Refused at once, in clear words; an unknown name is still left to the check that runs with Gradle's.
 git checkout -q fx-int && mkdir -p project-model/src/test/java/m && printf 'package m\n\nclass ModelTest {\n}\n' > project-model/src/test/java/m/ModelTest.kt && git add project-model && git commit -q -m "a test of the model"
-for form in ModelTest 'ModelTest#works' m.ModelTest '*ModelTest'; do
+for form in ModelTest 'ModelTest#works' m.ModelTest '*ModelTest' '*.ModelTest.*'; do
   zone="rapmodele$((++modele))"
   team "$zone" && rapport "$zone" "$(printf '# Rapport\n\ntests: FooTest, %s\n- chemin: Accueil | test: FooTest#works' "$form")" && review "$zone"
   expect "TESTS-MODELE: « $form » on the « tests: » line: refused at once" 1 "classe de project-model" oui tour-9 "$zone"

@@ -16,7 +16,7 @@ Phrases de la fiche, toutes tentées, chacune avec son test dans `scripts/bench/
 
 - 1 : rouge 2835bbcc5, vert 2db1cbcdf.
 - 2 à 7 : rouge 492eab5e5, vert 1d95b8c99.
-- Suites des relectures : rouges e724dae8f, 6f7fbc289, 89f9f7618 et 39fd87c7a ; verts e583d9973, 11c4a4034, 35dabfe66 et 814ca928f. Quatre réglages de 814ca928f n'ont pas de test à eux : arrêt demandé pendant les traces, effacement impossible des anciens résultats, un document de plus lu par le self-test, charge du self-test dite par l'entrée.
+- Suites des relectures : rouges e724dae8f, 6f7fbc289, 89f9f7618, 39fd87c7a et 8d24cab61 ; verts e583d9973, 11c4a4034, 35dabfe66, 814ca928f et df247fe0f. Quatre réglages de 814ca928f n'ont pas de test à eux : arrêt demandé pendant les traces, effacement impossible des anciens résultats, un document de plus lu par le self-test, charge du self-test dite par l'entrée.
 
 ## Mesures : l'essai réel
 
@@ -48,7 +48,7 @@ Gradle, vérifié en vrai sur un petit test du modèle : relancé tel quel, il r
 - L'ouverture `--large` (fusion des zones) aussi : en jouet seulement.
 - L'étape GitHub de l'entrée a parlé à un faux GitHub : aucune CI n'a été lancée.
 - Les traces étaient déjà dans la tête : leur vraie durée n'est pas mesurée.
-- L'essai a joué une version de mes scripts d'avant les deux dernières corrections (35dabfe66 et 814ca928f).
+- L'essai a joué une version de mes scripts d'avant les trois dernières corrections (35dabfe66, 814ca928f et df247fe0f).
 
 ## Limites
 
@@ -58,6 +58,9 @@ Gradle, vérifié en vrai sur un petit test du modèle : relancé tel quel, il r
 - `GRADLE_OPTS` et `JAVA_TOOL_OPTIONS` de la machine ne sont pas filtrés.
 - Une machine tuée net pendant les traces laisse son atelier à remettre en ordre ; un arrêt demandé, non.
 - L'effacement des anciens résultats se fait avant le verrou de Gradle : un seul morceau Gradle à la fois par atelier.
+
+- Un document changé puis remis tel quel pendant un morceau n'est pas vu : la comparaison se fait à la fin.
+- Des fichiers de traces écrits à la main sous `docs/audits/ultra/portail/` par un commit direct ne sont pas signalés (lu, pas prouvé ; il faut le faire exprès).
 
 ## Trouvé en route, non pris
 

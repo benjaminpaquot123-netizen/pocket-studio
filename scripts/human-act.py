@@ -17,10 +17,13 @@ Prints the next screen as text (screen-N.txt: what TalkBack reads, each line wit
 and what is heard. The image is asked with « regarde image »: allowed at the first screen of a new
 route, or one image for 5 gestures (Audit ultra §3.1); with lit=non (texts unreadable) always; the last screen's
 once the seat has ended (« fin »).
-When the bench ends the seat (budget, nothing changes, the end), says why (fin.txt).
+When the bench ends the seat (budget, nothing changes, the end), says why (fin.txt). At the seat's end, whoever ends it,
+writes its mesures.json (scripts/bench/seat-metrics.py) and says its verdict, for the report.
 """
+import json
 import os
 import re
+import subprocess
 import sys
 import time
 
@@ -61,6 +64,7 @@ def wait_beyond(seat, n, seconds, what):
         why = ended(seat)
         if why is not None and turn(seat) <= n:
             print(f"Fin du siège : {why}.")
+            seat_over(seat)
             sys.exit(0)
         if time.time() > end:
             print(what)
@@ -197,6 +201,47 @@ def report_reminder(seat):
               "garde ces lignes en tête, écris ton bloc dessous.")
 
 
+END_WAIT = 60
+
+
+def bounded(name, most):
+    """A wait in seconds: `most`, or less when the environment's `name` says so (never more)."""
+    try:
+        return min(most, float(os.environ.get(name, most)))
+    except ValueError:
+        return most
+
+
+def measure(seat):
+    """T12-88: mesures.json exists when the tester writes his report. The bench writes fin.txt, then saves the state (etat/,
+    resume.json last): only then is the seat measured, so that its verdict is the one the lot's end finds again. Without
+    a saved state nothing is written: a verdict read too early would look measured."""
+    state, out = os.path.join(seat, "etat", "resume.json"), os.path.join(seat, "mesures.json")
+    end = time.time() + bounded("PS_ATTENTE_FIN", END_WAIT)
+    while bench_running(seat) and not (ended(seat) is not None and os.path.isfile(state)) and time.time() < end:
+        time.sleep(0.2)
+    fresh = os.path.isfile(state) and not (os.path.isfile(out) and os.path.getmtime(out) >= os.path.getmtime(state))
+    if ended(seat) is not None and fresh:
+        tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bench", "seat-metrics.py")
+        try:
+            subprocess.run([sys.executable, "-I", tool, seat], stdout=subprocess.DEVNULL, timeout=100, check=True)
+        except (OSError, subprocess.SubprocessError) as e:
+            print(f"Mesures : seat-metrics.py a échoué ({type(e).__name__}) : écris une ligne « incidents-banc: ».")
+    try:
+        m = json.loads(read(out))
+    except ValueError:
+        print("Mesures : mesures.json n'est pas encore là (le banc n'a pas fini de sauver l'état du siège) : refais « fin » "
+              "avant d'écrire ton rapport.")
+        return
+    print(f"Mesures : {out} : mission {m.get('mission') or '-'} : {m.get('resultat')} ({m.get('pourquoi')}). "
+          "C'est ce verdict que ton rapport reprend pour tes buts ; si tu as vu autre chose, écris-le à côté.")
+
+
+def seat_over(seat):
+    measure(seat)
+    report_reminder(seat)
+
+
 def main():
     if len(sys.argv) < 3:
         print(__doc__)
@@ -231,7 +276,7 @@ def main():
     why = ended(seat)
     if why is not None:
         print(f"Fin du siège : {why}.")
-        report_reminder(seat)
+        seat_over(seat)
         return
     cmd = " ".join(words)
     tmp = os.path.join(seat, f"cmd-{n}.tmp")
@@ -241,7 +286,7 @@ def main():
     os.rename(tmp, os.path.join(seat, f"cmd-{n}.txt"))
     if cmd == "fin":
         print("Fin du test.")
-        report_reminder(seat)
+        seat_over(seat)
         return
     n = wait_beyond(seat, n, 300, "L'appli ne répond plus (5 min sans nouvel écran).")
     show_text(seat, n)

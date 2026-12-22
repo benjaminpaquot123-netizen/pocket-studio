@@ -117,5 +117,31 @@ check "4: --libres from the old head: the same advice" 1 "fusionne la tête de e
 lot six "$now" src/un.txt
 check "4: the predecessor's first files stay held after its correction" 1 "« src/un.txt »" tour-9 --branche eq/tour-9-six
 check "4: and are not free" 1 "« src/un.txt »" tour-9 --libres src/un.txt
+# Fresh review: a chain of three whose first lot is corrected; siblings whose third lot moved; names and options.
+wipe() { local b; for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/eq/*'); do git branch -q -D "$b"; done; }
+wipe
+lot un "$now" src/f.txt
+stack deux un src/c.txt
+stack trois deux src/f.txt
+start="$(git rev-parse eq/tour-9-un)"
+on un src/g.txt
+check "review: a chain, its first lot corrected elsewhere: passes, with the advice" 0 "fusionne la tête de eq/tour-9-un dans eq/tour-9-trois" tour-9 --branche eq/tour-9-trois
+on un src/f.txt
+check "review: a chain, its first lot corrected on the same file: the head to merge" 1 "fusionne la tête de eq/tour-9-un dans eq/tour-9-trois" tour-9 --branche eq/tour-9-trois
+wipe
+lot un "$now" src/a.txt
+start="$(git rev-parse eq/tour-9-un)"
+stack deux un src/z.txt
+stack trois un src/z.txt
+on un src/b.txt
+check "review: siblings of a third lot that moved: refused" 1 "« src/z.txt »" tour-9 --branche eq/tour-9-trois
+check "review: they are told not to merge each other" 1 "partis d'un même troisième lot, ne les fusionne pas entre eux" tour-9 --branche eq/tour-9-trois
+git branch -q -D eq/tour-9-trois
+stack aval un src/y.txt
+check "review: --libres names the lot that changed the file" 1 "fusionne la tête de eq/tour-9-un" tour-9 --depuis "$start" --libres src/b.txt src/y.txt
+check "review: an empty starting point is a usage error" 2 "usage" tour-9 --depuis "" --libres src/a.txt
+check "review: --branche on an unknown branch is an error, not a green" 2 "introuvable" tour-9 --branche eq/tour-9-faute
+lot accent "$now" "src/é b.txt"
+check "review: a file with an accent is held" 1 "« src/é b.txt »" tour-9 --libres "src/é b.txt"
 echo "lots-ouverts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

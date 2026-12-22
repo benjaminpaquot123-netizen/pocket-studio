@@ -2162,3 +2162,4 @@
 - 2026-12-22 · lot « t17-prises » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-prises.md`
 - 2026-12-22 · lot « aide » (rep) : 13 décision(s) dans `docs/decisions/rep-aide.md`
 - 2026-12-22 · lot « mots » (rep) : 5 décision(s) dans `docs/decisions/rep-mots.md`
+- 2026-12-22 · lot « t17-mots » (rep) : 11 décision(s) dans `docs/decisions/rep-t17-mots.md`

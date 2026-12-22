@@ -1,7 +1,7 @@
 # CHERCHE-18, zone « remix »
 
 Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`). Tests rouges neufs, dans
-`app/src/test/java/com/pocketstudio/app/`. Rien n'est réparé. Les défauts 01 à 26 ont été relus par une relecture neuve (le 13, réfuté, est sorti de la liste : l'écran n'a pas ce bouton « Annuler »). Chemins courts : `remix/…` = `app/src/main/java/com/pocketstudio/app/remix/…`,
+`app/src/test/java/com/pocketstudio/app/`. Rien n'est réparé. Tous les défauts ont été relus par une relecture neuve (le 13, réfuté, est sorti de la liste : l'écran n'a pas ce bouton « Annuler »). Chemins courts : `remix/…` = `app/src/main/java/com/pocketstudio/app/remix/…`,
 `PM/…` = `project-model/src/main/kotlin/com/pocketstudio/model/…`.
 
 ## Défauts prouvés
@@ -303,16 +303,16 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Test : `Cherche18RemixJusteTest#aNoteShownInTuneIsNotSaidTooHigh`
 
 ### C18-remix-44 (gêne) : « Sustain » s'entend mais ne s'enregistre pas
-- Écran : Clavier (mode Pro), puce « Sustain ». Gestes : ● Enregistrer, tenir « Sustain », jouer une note, la lâcher, relâcher « Sustain » plus tard, arrêter.
+- Écran : Clavier (mode Pro), puce « Sustain ». Gestes : ● Enregistrer, allumer « Sustain », jouer une note, la lâcher, éteindre « Sustain » plus tard, arrêter.
 - On voit : la note tenue à l'oreille est écrite courte, à la longueur du doigt ; avec une pédale MIDI, elle est écrite tenue.
-- Cause : `rhythm/RhythmViewModel.kt:2928-2931` (`setSustain` ne parle qu'au moteur ; seul `:2976`, la pédale MIDI, appelle `recordSustain`).
+- Cause : `rhythm/RhythmViewModel.kt:2928-2931` (`setSustain` ne parle qu'au moteur ; seul `:2976`, la pédale MIDI, appelle `recordSustain`). `movePlay` éteint aussi la puce sans passer par `setSustain`.
 - Acceptation : « Ce que je joue avec « Sustain » allumé se réécoute tenu, comme je l'ai entendu. »
 - Test : `Cherche18RemixNotesTest#theSustainOfTheScreenHoldsTheTakesNotesLikeThePedal`
 
 ### C18-remix-45 (détail) : « Remettre en rythme » puis « Comme joué » : une note a disparu
-- Écran : Clavier, carte de la prise. Gestes : jouer la même touche deux fois très vite (moins d'une double-croche), arrêter, « Remettre en rythme », puis « Comme joué ».
-- On voit : une seule note, à sa place mise en rythme ; les deux notes jouées ne reviennent pas.
-- Cause : `rhythm/RhythmViewModel.kt:9946` (`editTakeNotes` : `sanitized()` fond les deux notes tombées au même endroit, `PM/Notes.kt:118`), alors que `takeInTime` promet « nothing is lost ».
+- Écran : Clavier, carte de la prise. Gestes : jouer la même touche deux fois très vite (entre une demi et une double-croche d'écart, les deux tombant sur la même case ; 100 ms à 120 BPM), arrêter, « Remettre en rythme », puis « Comme joué ».
+- On voit : une seule note ; l'autre ne revient pas (« Annuler », lui, rend les deux). Dans le test, celle qui reste n'est même pas à sa place jouée.
+- Cause : `rhythm/RhythmViewModel.kt:9946` et `:9964` (`editTakeNotes` : `sanitized()` fond les deux notes tombées au même endroit, `PM/Notes.kt:118`), alors que `takeInTime` promet « nothing is lost ».
 - Acceptation : « « Comme joué » me rend toutes les notes de ma prise, là où je les ai jouées. »
 - Test : `Cherche18RemixNotesTest#asPlayedBringsBackEveryNoteOfTheTake`
 
@@ -338,7 +338,6 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.
 - Même menu : déplacer un bout sur un autre cache celui de dessous sans le dire (`StemEdits.kt:54-61`). Lu, non joué.
-
 - Voix, « Refaire un passage » après avoir déplacé la prise de la mesure 1 à la mesure 5 : le bouton dit encore « Refaire mes. 1-4 », et ce qu'on rechante là serait perdu (`audiotracks/AudioTracksScreen.kt:718-719`, mesures retenues par fichier seul ; `audio/AudioEdits.kt:99`). Lu, non joué ; à regarder en premier, un chant peut se perdre.
 
 ## Pas regardé

@@ -100,6 +100,12 @@ class RepT17PartageOrderTest {
         assertTrue(said, Regex("\u2068[^\u2066-\u2069]+\u2069 · \u2068[^\u2066-\u2069]+\u2069").matches(said))
     }
 
+    // T17-144: the phrase's own two figures.
+    @Test
+    fun aTempoAndALevelAreEachOneBlock() {
+        assertEquals("السرعة \u206684 BPM\u2069، \u2066−12 LUFS\u2069", wholeFigures("السرعة 84 BPM، −12 LUFS"))
+    }
+
     @Test
     fun leftToRightTextIsUntouched() {
         I18n.lang = Lang.FR

@@ -1,10 +1,15 @@
 package com.pocketstudio.app.export
 
+import android.content.Intent
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
+import android.os.Looper
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -12,6 +17,10 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.pocketstudio.app.mixer.MixerActions
 import com.pocketstudio.app.mixer.MixerScreen
 import com.pocketstudio.engine.NativeEngine
@@ -28,6 +37,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowMediaPlayer
 import org.robolectric.shadows.util.DataSource
@@ -57,7 +67,7 @@ class RepT17PartageFilesTest {
 
     private fun uri(id: Int) = Uri.parse("content://media/external/audio/media/$id")
     private fun sound(id: Int) = MyExport("Mon-tube-$id.m4a", uri(id), 1_200_000, 1_797_000_000L + id, "audio/mp4")
-    private fun playing() = players.filter { p -> org.robolectric.Shadows.shadowOf(p).state == ShadowMediaPlayer.State.STARTED }
+    private fun playing() = players.filter { p -> shadowOf(p).state == ShadowMediaPlayer.State.STARTED }
 
     // T17-139: the empty list names the three folders, as the full one does.
     @Test
@@ -92,6 +102,61 @@ class RepT17PartageFilesTest {
         compose.onNodeWithTag("my_exports_close").performClick()
         compose.waitForIdle()
         assertEquals("closed: silence", 0, playing().size)
+    }
+
+    /** « Mes fichiers » with one sound, played. */
+    private fun heard(owner: LifecycleOwner? = null) {
+        compose.setContent {
+            CompositionLocalProvider(LocalLifecycleOwner provides (owner ?: LocalLifecycleOwner.current)) {
+                PocketStudioTheme { MyExportsDialog(shown = listOf(sound(1))) {} }
+            }
+        }
+        compose.onNodeWithTag("my_export_listen").performClick()
+        compose.waitForIdle()
+        assertEquals("one sound plays", 1, playing().size)
+    }
+
+    // T17-101: what is sent is no longer heard here.
+    @Test
+    fun sendingTheFileStopsIt() {
+        heard()
+        compose.onNodeWithTag("my_export_send").performClick()
+        compose.waitForIdle()
+        assertEquals(0, playing().size)
+    }
+
+    // T17-101: the app left, silence.
+    @Test
+    fun leavingTheAppStopsIt() {
+        val owner = object : LifecycleOwner { override val lifecycle = LifecycleRegistry(this) }
+        compose.runOnUiThread { owner.lifecycle.currentState = Lifecycle.State.RESUMED }
+        heard(owner)
+        compose.runOnUiThread { owner.lifecycle.currentState = Lifecycle.State.CREATED }
+        compose.waitForIdle()
+        assertEquals(0, playing().size)
+    }
+
+    // T17-101: headphones pulled out, the file never goes on aloud (as the song, PlaybackService).
+    @Test
+    fun headphonesPulledOutStopIt() {
+        heard()
+        RuntimeEnvironment.getApplication().sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        shadowOf(Looper.getMainLooper()).idle()
+        compose.waitForIdle()
+        assertEquals(0, playing().size)
+    }
+
+    // T17-101: during a call Android refuses the sound: nothing plays over it, and it is said.
+    @Test
+    fun aSoundAndroidRefusesIsNotPlayedAndIsSaid() {
+        compose.setContent {
+            shadowOf(LocalContext.current.getSystemService(AudioManager::class.java)).setNextFocusRequestResponse(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
+            PocketStudioTheme { MyExportsDialog(shown = listOf(sound(1))) {} }
+        }
+        compose.onNodeWithTag("my_export_listen").performClick()
+        compose.waitForIdle()
+        assertEquals(0, playing().size)
+        compose.onNodeWithTag("my_exports_listen_failed").assertExists()
     }
 
     // T17-101: a project's .zip is no sound.

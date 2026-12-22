@@ -111,6 +111,14 @@ class RepT17PartageVideoTest {
         assertFalse(name, name.any { it in 'a'..'z' || it in 'A'..'Z' })
     }
 
+    // T17-148: one Latin word in it does not bring « video » back.
+    @Test
+    fun aNameInTwoScriptsTakesNoVideoMark() {
+        val name = videoNameOf("ليلة remix")
+        assertTrue(name, name.startsWith("ليلة-remix-"))
+        assertFalse(name, "video" in name)
+    }
+
     // T17-148: a name in Latin letters keeps its « -video » (the sound and the video of one song stay told apart).
     @Test
     fun aLatinNameKeepsItsVideoMark() {

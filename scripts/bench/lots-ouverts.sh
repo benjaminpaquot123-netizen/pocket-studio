@@ -191,7 +191,7 @@ for ((i = 0; i < ${#open[@]}; i++)); do
     fi
     f="$(head -1 <<< "$shared")"
     if [ -n "$f" ]; then
-      ! by="$(settled "$a" "$b" "$f")" || advice="$by"
+      ! by="$(settled "$a" "$b" "$f")" || advice="$by${advice:+ ; $advice}"
       echo "lots-ouverts : deux lots ouverts touchent « $f » : $a et $b ; ${advice:+$advice ; sinon, }un fichier = un seul lot ouvert, le second attend l'entrée du premier"
       exit 1
     fi

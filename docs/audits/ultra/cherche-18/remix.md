@@ -770,6 +770,48 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Un bout marqué boucle fait un nombre entier de temps, et ne mange pas son voisin. »
 - Test : `Cherche18RemixCochesTest#aLoopNextToAnotherPieceLastsAWholeNumberOfBeats`, `#aHitLoopedNextToAnotherLastsAWholeNumberOfBeats`
 
+### C18-remix-110 (grave) : la prise chantée disparaît si je touche « Normaliser » pendant qu'elle s'enregistre
+- Écran : Voix, piste qui a déjà une prise. Gestes : « Nouvelle prise », chanter, toucher « Normaliser » ou « Inverser » plus bas dans la même carte, arrêter.
+- On voit : la nouvelle prise n'est ni sur la piste ni dans « Prises », et rien n'est dit. ↶ et la réouverture ne la rendent pas (lu) : le fichier part à la corbeille interne, effacée au bout de sept jours.
+- Cause : `rhythm/RhythmViewModel.kt:2867-2899` (ces réglages ne regardent pas si le micro enregistre ; boutons jamais gris, `audiotracks/AudioTracksScreen.kt:584-588`) ; `PM/Takes.kt:61` (`withTake` refuse, le fichier de la piste a changé) ; `rhythm/RhythmViewModel.kt:2763-2782` (`placeTake` efface quand même la note de prise en attente). « Garder la sélection » et le passage refait ont le même chemin (lu).
+- Acceptation : « Quoi que je touche pendant que je chante, ma prise est là quand j'arrête. »
+- Test : `Cherche18RemixMicroTest#aTakeIsKeptWhenNormaliserIsTouchedWhileItRecords`, `#aTakeIsKeptWhenInverserIsTouchedWhileItRecords`
+
+### C18-remix-111 (gêne) : « Refaire » un passage pendant qu'une autre partie joue fait chanter sur la mauvaise partie
+- Écran : Voix. Gestes : une prise sur la partie A, choisir la partie B, ▶, puis « Refaire mes. 1-1 » de la prise de A.
+- On voit : c'est la partie B qui joue pendant que je rechante le passage de A.
+- Cause : `rhythm/RhythmViewModel.kt:2523-2530` (`recordPunch` appelle `selectScene`, qui en lecture ne fait que préparer la partie, `:3691` ; `recordAudio` arrête aussitôt la musique et l'attente est perdue). `docs/DECISIONS.md:750` promet que la musique repart au début de la partie.
+- Acceptation : « Quand je refais un passage, j'entends la partie où il se trouve. »
+- Test : `Cherche18RemixMicroTest#aPassageSungAgainWhileAnotherPartPlaysPlaysThePartOfTheTake`
+
+### C18-remix-112 (gêne) : un réglage fait pendant qu'on rechante un passage est annulé
+- Écran : Voix. Gestes : « Refaire mes. 1-1 », baisser le volume de la prise pendant l'enregistrement, laisser finir.
+- On voit : le volume remonte tout seul à la fin (de 0,5 à 1,15). Pareil pour les fondus, le décalage et le départ (lu).
+- Cause : `rhythm/RhythmViewModel.kt:2798-2825` (`placePunch` repart de la prise telle qu'elle était au début du passage) ; réglages actifs pendant la prise, `audiotracks/AudioTracksScreen.kt:600-680`.
+- Acceptation : « Ce que je règle pendant que je rechante un passage reste réglé. »
+- Test : `Cherche18RemixMicroTest#aVolumeSetWhileAPassageIsSungAgainStays`
+
+### C18-remix-113 (gêne) : la fin de la chanson est coupée quand ses parties deviennent des briques
+- Écran : Remix, « Jouer avec mon morceau ». Gestes : une chanson qui finit au début d'une mesure, projet sans parties, « Mettre dans mon projet » sans rien changer.
+- On voit : la feuille dit que le morceau va s'allonger pour durer autant que la chanson, puis « La chanson dépasse la fin du morceau de 0:01 : sa fin sera coupée. » Moins d'une demi-mesure, et un bouton du message permet d'allonger.
+- Cause : `remix/SongEnergy.kt:51` (une dernière mesure à moitié vide ne compte pas : bon pour trouver les parties) et `PM/SongSections.kt:115` (la durée du morceau est refaite avec ces mesures-là).
+- Acceptation : « J'importe une chanson sans rien changer : je l'entends jusqu'à la dernière note. »
+- Test : `Cherche18RemixFinDeChansonTest#theEndOfASongWhosePartsBecameBricksIsNotCut`
+
+### C18-remix-114 (gêne) : en 3/4, les briques ne tombent pas sur les parties de la chanson
+- Écran : Remix, « Jouer avec mon morceau », morceau en 3/4 sans parties. Gestes : « Mettre dans mon projet » sans rien changer.
+- On voit : chaque brique dure les trois quarts de la partie qu'elle nomme (« Fin » commence au pas 480 au lieu de 640), et le dernier quart de la chanson est coupé (0:24).
+- Cause : `PM/SongSections.kt:115` (les mesures trouvées, à quatre temps, sont posées comme des mesures du morceau).
+- Acceptation : « Quelle que soit la mesure du morceau, la brique « Refrain » commence quand le refrain commence, et la chanson est entière. »
+- Test : `Cherche18RemixFinDeChansonTest#inThreeBeatsABarTheBricksFallOnThePartsOfTheSong`, `#inThreeBeatsABarTheSongIsWhole`
+
+### C18-remix-115 (détail) : la feuille annonce une coupe qui n'a pas lieu
+- Écran : Remix, « Jouer avec mon morceau », chanson de plus de 256 mesures (près de 7 minutes, ou très rapide), briques cochées.
+- On voit : « La fin de … sera coupée », alors que les briques la prennent entière.
+- Cause : `remix/SongImportSheet.kt:165-187` (`importNotes` ne regarde pas si les briques sont cochées). La phrase reste juste sans briques ; elle vient de F53, qui ne couvre pas ce cas.
+- Acceptation : « La feuille n'annonce une coupe que si la chanson sera coupée. »
+- Test : `Cherche18RemixFinDeChansonTest#theSheetDoesNotAnnounceACutTheBricksAvoid`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

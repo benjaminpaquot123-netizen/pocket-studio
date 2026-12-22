@@ -19,7 +19,7 @@ Rôle : CORRECTEUR. Branche `eq/c18-remix-1`, partie de l'intégration du moment
 A/`remix/{CutScreen,CutModel}.kt` ; PM/`SongCuts.kt` ; tests T/ : T/`Cherche18RemixPlafondTest.kt`, T/`Cherche18RemixOutilsTest.kt`, T/`Cherche18RemixCoupesPresseesTest.kt` (déjà rouges, à rendre verts ; en élargir un seulement comme écrit ci-dessus).
 Neufs : tests T/`C18Remix1*Test.kt` ; textes I/*/`c18_remix_1.json` (14 langues ; le chef déclare la zone dans `I18n.kt` à l'ouverture) ; `docs/decisions/c18-remix-1.md` ; `docs/audits/ultra/c18-remix-1-{rapport,relecture}.md`.
 ## Interdits
-Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `RhythmViewModel.kt`, `I18n.kt`, `scripts/ci/shards.py`, et A/`remix/PadPick.kt`, les fichiers des lots C18-REMIX-2 à 6 et 8. `CutScreen.kt` et `CutModel.kt` servent aussi au lot 7, qui part de ta tête finie. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté, aucun test neuf qui hérite de `HumanTester`.
+Tout autre fichier, d'abord `AppRoot.kt`, `AppSpaces.kt`, `TopBar.kt`, `Spaces.kt`, `RhythmViewModel.kt`, `I18n.kt`, `scripts/ci/shards.py`, et A/`remix/PadPick.kt`, les fichiers des lots C18-REMIX-2 à 6, 8 et 9. `CutScreen.kt` et `CutModel.kt` servent aussi au lot 7, qui part de ta tête finie. Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté, aucun test neuf qui hérite de `HumanTester`.
 
 ## Travail et tests de fin
 Rouge déjà écrit : le jouer, puis commit « vert: <sujet> » ; test neuf = « rouge: » avant « vert: ». État « tenté », jamais « corrigé ». Captures : les regarder, ne pas les commiter. Point hors de la liste de fichiers : le laisser et le dire dans le « fini ».

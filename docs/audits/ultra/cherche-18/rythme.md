@@ -434,7 +434,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Gestes : une piste audio a déjà un son dans la brique A ; A joue ; toucher sa case vide de la brique B, « Jouer et enregistrer ici », chanter, retoucher la case.
 - Vu : la prise se pose dans une autre colonne, muette ; c'est la case vide d'origine qui se lance, donc le son de la brique A s'arrête à la mesure et la prise ne s'entend pas.
 - Cause : `RhythmViewModel.kt:5806` pose la prise par `withAudioInCell`, qui prend une autre piste quand celle-ci a déjà son clip (`LiveCells.kt:290-295`) ; `RhythmViewModel.kt:5808-5809` relance ensuite `key`, la colonne d'origine.
-- Acceptation : « Quand j'enregistre au micro dans une case, je réentends ma prise à la mesure suivante, et ce qui jouait dans la colonne d'à côté ne s'arrête pas. »
+- Acceptation : quand j'enregistre au micro dans une case, je réentends ma prise à la mesure suivante, et ce qui jouait dans la colonne d'à côté ne s'arrête pas.
 - Test rouge : `Cherche18RythmeAudioTest#aMicCellBesideAFullOneLaunchesTheTake` (témoin vert : `control_aMicCellInAnEmptyColumnLaunchesTheTake`)
 
 ### C18-rythme-59 (détail) « Capturer tout le morceau ? » nomme le pad par son nom d'usine

@@ -1,0 +1,40 @@
+# REP-PARTAGE : rapport
+
+Branche `eq/rep-partage`, code 5b96c38a (intégration 9453c95b fusionnée). État : fiche faite, un point non pris.
+
+Phrase d'acceptation : « sur Partager, Mes fichiers et le Mix, chaque chiffre et chaque « ? » se comprend sans demander : la crête a une valeur ou dit comment l'obtenir, et l'aide dit où sont les fichiers ».
+
+## Fait
+| Défaut | État | Ce que voit l'utilisateur |
+|---|---|---|
+| DIALOG-136 | tenté | Le « ? » de « Mes fichiers » dit où sont les fichiers, comment les renvoyer et comment les supprimer. |
+| T12-79 | tenté | Partager, détails du Mix, bilan : crête en chiffres, ou une phrase (« touche « Écouter » pour la mesurer »), jamais « — » seul. |
+| REV-L1213 | tenté / déjà fait | Japonais : リズム補正 dit dans l'aide de Caler, « ベースを薄く表示 » pour la basse en fantôme, シンセ「Plaits」. Déjà faits : 小節 et Plaits au glossaire, nom du morceau au-dessus de M4A/WAV. |
+| CMA-76 | déjà fait | Aucune image au coin haut gauche : page et feuille regardées entières, boucle et morceau, 360 dp. |
+| T12-42 | déjà fait | Le plus récent d'abord, chacun avec son heure. À confirmer sur téléphone. |
+| REV-L1225 | déjà fait | Rien sous « Mes fichiers » : le bas de la feuille est le bas du bouton (0 dp). |
+| REV-L1153 | non pris | Benjamin a tranché « laisser tel quel, le message suffit » ; voir `docs/decisions/rep-partage.md`. Le message, lui, existe déjà (`TargetReachTest`, vert). |
+
+## Rouge puis vert
+- `RepPartageTest` sur le code d'avant : 6 rouges sur 15 (aide des fichiers, crête de Partager avant et pendant l'écoute, détails du Mix, bilan, mots japonais). Les 9 autres étaient verts d'emblée, dont 4 captures sans assertion.
+- Après correction : tous verts. Les 4 captures sont retirées du fichier une fois regardées.
+
+## À savoir
+- CMA-76 n'a pas de test : c'est l'œil sur les captures qui tranche, comme la fiche le demandait.
+- Les captures viennent de Robolectric, pas d'un téléphone.
+- Un tiret de volume (« Volume : — » avant toute lecture) reste au Mix : le défaut ne parle que de la crête.
+- Mots japonais à reprendre par REP-TUTO-3 : tableau de `docs/decisions/rep-partage.md`.
+- Clés orphelines : aucune (`I18nCatalogTest` entier vert).
+
+## Tests
+tests: *RepPartage*, *MyFilesBenchClockTest, :project-model:test, *I18nCatalogTest, com.pocketstudio.app.CountWordsTest, *TutoReadabilityBudgetTest, *TutoLot4Test, *Coquille2SeatTest
+fichiers: app/src/main/java/com/pocketstudio/app/export/ShareSheet.kt, app/src/main/java/com/pocketstudio/app/export/ExportBilan.kt, app/src/main/java/com/pocketstudio/app/export/MyExports.kt, app/src/main/java/com/pocketstudio/app/mixer/MasterLoudness.kt, project-model/src/main/resources/i18n/ja/{learn,synth,tools,nav}.json, project-model/src/main/resources/i18n/*/rep_partage.json, app/src/test/java/com/pocketstudio/app/export/RepPartageTest.kt
+chemin: Partager, Mes fichiers, « ? » | test: RepPartageTest#theFilesHelpSaysWhereHowToSendAgainAndHowToDelete
+chemin: Partager, détails du volume | test: RepPartageTest#beforeListeningTheSheetSaysHowToMeasureThePeak
+chemin: Mix, détails du volume | test: RepPartageTest#theMixDetailsExplainAPeakNotMeasuredYet
+chemin: Partager, bilan du fichier | test: RepPartageTest#theReportExplainsAPeakItDoesNotHave
+
+- Tests de fin de la fiche : verts, `:project-model:test` entier compris.
+- Voisins : *MasterLoudnessUnitsTest, *Tour9L8ShareWordsTest, *ShareSignedRtlTest, *OneTargetExportTest, *OneLoudnessExportTest, *RollToolsWordsTest, *Tour6WordsOnScreenTest, *TargetReachTest : verts.
+- `garde-transverse.sh` : VERT, 14 classes, 551 tests.
+- `selftest.sh` : vert, 389 verts, 0 rouge, 167 sautés (sauts connus du banc).

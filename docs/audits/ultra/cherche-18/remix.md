@@ -1086,6 +1086,14 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je coche un petit bout, le total ne dit jamais 0:00. »
 - Test : `Cherche18RemixPoseBoutTest#aShortPieceTickedDoesNotTellNothing` (témoin vert : `#aLongPieceTickedTellsItsLength`)
 
+### C18-remix-152 (détail) : après « Retoucher dans la chanson », « Coupes › Mesures » montre une liste vide
+
+- Écran : Remix › « Découper la chanson ». Gestes : une chanson dont seule la voix est déjà découpée dans l'atelier ; ouvrir un projet d'avant l'atelier qui porte ses propres bouts de batterie de cette chanson, puis « Découper la chanson » ; dans l'atelier, sur un de ces bouts de batterie, ⋯ › « Retoucher dans la chanson » ; toucher « Coupes », puis « Mesures ».
+- On voit : « Tes bouts · 0 » et une liste vide, sans un mot, alors que le menu dit « Mesures ». Attendu : les mesures de toute la chanson (30 dans le test). La liste vide est rangée : les premières coupes de cette piste ne viendront plus toutes seules. Rien n'est perdu.
+- Cause : `PM/CutShelf.kt:351-358` (`retouch` range une piste jamais coupée avec une liste vide) ; `remix/CutModel.kt:166` (`cutYet` la prend pour une piste déjà coupée, car elle n'est pas égale à la piste entière) ; `remix/CutScreen.kt:281` et le choix du menu (vers `:305`) ne lancent donc aucune coupe. Même cause pour les autres pistes.
+- Acceptation : « Après avoir retouché un bout, Mesures me montre les mesures de toute la chanson. »
+- Test : `Cherche18RemixRetoucheCoupesTest#theBarsAreThereAfterARetouch` (témoin vert : `#theBarsAreThereWhenNothingWasRetouched`). Le test part de l'atelier déjà rempli ; le passage par le vieux projet a été lu, pas joué.
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1147,6 +1155,8 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 - Morceau, après la coupe d'une partie à sa propre longueur : la forme d'onde d'une voix de brique serait dessinée là où rien ne joue (`PM/AudioTracks.kt:343-368`, `audioSpans` ne regarde pas `fromBars`). Lu, non joué.
 - Partager (ou « La scène » à l'export), projet sans morceau : une boucle du Live qui suit le tempo est comptée à sa durée d'origine. Une boucle de 8 mesures à 120 BPM, projet passé à 121 : le fichier ferait 9 mesures ; une de 16 mesures ramenée à 100 BPM : il s'arrêterait à 14 (`PM/AudioTracks.kt:197` et `:286`, `follows` ignoré). Lu, non joué ; à regarder en premier, le fichier partagé serait faux.
 - Pad Live, pages B à D : quand la page A n'a aucune boucle calée, changer le tempo ne recalerait pas celles des autres pages (`rhythm/RhythmViewModel.kt:11131`, `live.clips` au lieu de `live.all`). Lu, non joué.
+- Zone 3 (`notes`), Notes › « Importer des notes » › « Un fichier MIDI », ouvert depuis la piste 2 : le premier canal irait toujours sur la piste 1 et remplacerait son air, hors de l'écran, sans un mot ; la carte parle pourtant du piano roll montré. ↶ le rendrait (`ui/AppRoot.kt:3720`, `rhythm/RhythmViewModel.kt:12801-12820`, `PM/MidiFile.kt:318`). À regarder en premier. Lu, non joué.
+- Zone 3 (`notes`), même carte : ce qui dépasse 16 mesures (un son long, un .mid de 20 mesures, « Au micro » au-dessus de 128 BPM) serait jeté sans un mot (`PM/Transcription.kt:28-29`, `rhythm/RhythmViewModel.kt:8208-8210`). La limite est voulue, pas le silence. Lu, non joué.
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

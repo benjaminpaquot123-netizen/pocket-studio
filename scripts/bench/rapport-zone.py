@@ -10,6 +10,8 @@ And its « liste des chemins » (docs/audits/AUDIT-ULTRA.md §12.6): at least on
 « chemin: <écran> | test: Classe#méthode », every « chemin: » line in that format, and each Classe#méthode a test of
 app/src/test in the branch that runs (@Test, no @Ignore): the class owns the function, read as the judge reads it
 (verifie-chantier.py: class_methods, still_runs).
+A place of the bench is proven by a test of the bench: « chemin: <endroit> | test: scripts/…/test_x.py » (or .sh), a
+file of the branch that can fail (CHEMIN-BANC; script_test_fault says what is refused). It is never a Gradle filter.
 And each replay the branch adds to docs/audits/ultra/rejeux/ has its last verdict in the report, the line
 rejeu-defauts.sh prints (« <id> : oracle tenu »): the last such line is « oracle tenu ». No verdict is committed
 anywhere else (rejeu-defauts.sh keeps no trace of a waiting replay), so a replay without one is refused too: a
@@ -78,6 +80,7 @@ hand in the branch (code-teste.tsv is not read).
 Prints one line per refusal, exit 1. Accepted: « tuto: … » (the zone's files and the seats) when the lot touches the
 zone, nothing at all when it does not.
 """
+import ast
 import importlib.util
 import os
 import re
@@ -95,6 +98,8 @@ TESTS = re.compile(r"^\s*(?:[-*]\s*)?tests\s*:(.*)$", re.M)
 NONE = re.compile(r"^aucun\s*[:—-]\s*\S", re.I)
 PATH_LINE = re.compile(r"^\s*(?:[-*]\s*)?(?:\[[ xX]\]\s*)?`?chemin\s*:(.*)$", re.M)
 PATH = re.compile(r"^\s*(\S[^|]*?)\s*\|\s*test\s*:\s*([A-Za-z_][A-Za-z0-9_]*)#([A-Za-z_][A-Za-z0-9_]*)\s*`?\s*$")
+SCRIPT_PATH = re.compile(r"^\s*(\S[^|]*?)\s*\|\s*test\s*:\s*(scripts/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*test_[A-Za-z0-9_]+\.(?:py|sh))\s*`?\s*$")
+PATH_SHAPE = "« chemin: <écran> | test: Classe#méthode » (or, for the bench, « | test: scripts/…/test_x.py » or .sh)"
 APP_TESTS = "app/src/test"
 
 
@@ -112,6 +117,51 @@ def is_app_test(branch, cls, method):
 def show(branch, path):
     r = subprocess.run(["git", "show", f"{branch}:{path}"], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
+
+
+def python_test_runs(text):
+    """The Python text holds a test function that is not skipped or, without any, a check of its own (assert, exit)."""
+    try:
+        tree = ast.parse(text)
+    except (SyntaxError, ValueError):
+        return False
+    functions = (ast.FunctionDef, ast.AsyncFunctionDef)
+
+    def skipped(node):
+        for mark in node.decorator_list:
+            mark = mark.func if isinstance(mark, ast.Call) else mark
+            # (skipIf and skipUnless depend on the machine: the test still runs somewhere.)
+            if (mark.attr if isinstance(mark, ast.Attribute) else getattr(mark, "id", "")) == "skip":
+                return True
+        return False
+
+    def tests(node, off):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, functions) and child.name.startswith("test"):
+                yield not (off or skipped(child))
+            else:
+                yield from tests(child, off or isinstance(child, ast.ClassDef) and skipped(child))
+
+    found = list(tests(tree, False))
+    if found:
+        return any(found)
+    called = [n.func for n in ast.walk(tree) if isinstance(n, ast.Call)]
+    return any(isinstance(n, ast.Assert) for n in ast.walk(tree)) or any(
+        (f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")) in ("exit", "_exit", "SystemExit") for f in called)
+
+
+def script_test_fault(branch, path):
+    """Why the script is no test of the branch, None when it is one. A test is a plain file (no link, no folder) that
+    can fail: a Python file with a test function or its own check, a shell file with an « exit »."""
+    r = subprocess.run(["git", "ls-tree", "-z", branch, "--", path], capture_output=True, text=True)
+    if not r.stdout.startswith("100"):
+        return "is not a file of"
+    text = show(branch, path) or ""
+    if path.endswith(".py"):
+        runs = python_test_runs(text)
+    else:
+        runs = any(re.search(r"\bexit\b", line) for line in text.split("\n") if not line.lstrip().startswith("#"))
+    return None if runs else "holds no test that runs, in"
 
 
 def replay_refusals(text, path, added):
@@ -139,12 +189,18 @@ def check(branch, path, added=()):
     refusals = replay_refusals(text, path, added)
     lines = [m.group(0).strip() for m in PATH_LINE.finditer(text)]
     if not lines:
-        refusals.append(f"no list of paths in {path} (one line « chemin: <écran> | test: Classe#méthode » per place "
-                        "that reads or shows the same data)")
+        refusals.append(f"no list of paths in {path} (one line {PATH_SHAPE} per place that reads or shows the same data)")
     for line in lines:
-        m = PATH.match(PATH_LINE.match(line).group(1))
+        said = PATH_LINE.match(line).group(1)
+        script = SCRIPT_PATH.match(said)
+        if script:
+            fault = script_test_fault(branch, script.group(2))
+            if fault:
+                refusals.append(f"chemin « {script.group(1)[:40]} »: {script.group(2)} {fault} {branch}")
+            continue
+        m = PATH.match(said)
         if not m:
-            refusals.append(f"« {line[:80]} » is not « chemin: <écran> | test: Classe#méthode »")
+            refusals.append(f"« {line[:80]} » is not {PATH_SHAPE}")
         elif not is_app_test(branch, m.group(2), m.group(3)):
             refusals.append(f"chemin « {m.group(1)[:40]} »: {m.group(2)}#{m.group(3)} is not a @Test of {APP_TESTS} in {branch}")
     if refusals:

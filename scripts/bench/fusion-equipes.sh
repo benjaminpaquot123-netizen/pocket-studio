@@ -177,7 +177,7 @@ for zone in "${zones[@]}"; do
   if from_paquet 2 && [ -n "$moved_batch" ]; then echo "$zone: the branch moves the batch (scripts/bench/portail-paquet.txt): not merged." >&2; exit 3; fi
   # PLAN-RESTE 7.1 (from batch 2): the zone's report, read in the branch (docs/audits/ultra/<tour-N>-<zone>-rapport.md):
   # its « tests: » line gives the team's targeted tests, added to the filters given here; its list of paths names a
-  # test of app/src/test for each place; each replay the branch adds to rejeux/ has its last verdict there, « oracle
+  # test of app/src/test (or, for the bench, a scripts/…/test_x.py or .sh) for each place; each replay the branch adds to rejeux/ has its last verdict there, « oracle
   # tenu » (scripts/bench/rapport-zone.py).
   report="docs/audits/ultra/$tour-$zone-rapport.md"
   added="$(comm -13 <(replays "$base") <(replays "eq/$tour-$zone") | sed 's/^/ajout:/')"

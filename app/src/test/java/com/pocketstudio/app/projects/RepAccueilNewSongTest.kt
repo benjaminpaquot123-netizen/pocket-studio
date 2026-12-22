@@ -93,6 +93,13 @@ class RepAccueilNewSongTest {
         assertTrue(wholeInView("starter_demo_0"))
         assertTrue(wholeInView("starter_demo_1"))
         compose.onNodeWithTag("new_project_name").assertTextContains("Mon projet 5", substring = true)
+        // And the plain « Nouveau morceau » after that is the plain page again.
+        shown.value = false
+        compose.waitForIdle()
+        DemoShortcut.plain()
+        shown.value = true
+        compose.waitForIdle()
+        assertFalse(wholeInView("starter_demo_0"))
     }
 
     /** T12-16: in Korean on a 360 dp phone, « J'apprends » is whole in view as the page opens. */

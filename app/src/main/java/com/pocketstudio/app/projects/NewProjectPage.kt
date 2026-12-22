@@ -106,14 +106,25 @@ internal fun NewProjectPage(
     // Before the steps below: « Autres façons de commencer » stays open on the way back from them.
     // Lot F07, SEA-28: the home's « Écouter une démo » opens the page on its demos.
     // T17-98: and those demos come first on the page, in view without a scroll.
-    val demosFirst = androidx.compose.runtime.saveable.rememberSaveable { DemoShortcut.take() }
+    // A page opened from the home starts afresh: its kept state comes back after a song made from it.
+    val opened = androidx.compose.runtime.remember { DemoShortcut.opening() }
+    var demosFirst by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(opened == true) }
     var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(demosFirst) }
     // CS-G2: the style of the empty project (null: none, as before).
     var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     // Lot TUTO-ECRANS, P-g12: the new song's name, the next free one written in already (see [NameField]).
     // Saved with the name: after a restart (language changed), the untouched default is still recognised as such.
-    val defaultName = androidx.compose.runtime.saveable.rememberSaveable { com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested) }
+    var defaultName by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested)) }
     var name by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(defaultName) }
+    androidx.compose.runtime.remember {
+        if (opened != null) {
+            demosFirst = opened
+            others = opened
+            defaultName = com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested)
+            name = defaultName
+        }
+        opened
+    }
     if (learning) {
         // Retour: back on « Simple ou Pro ? », one step at a time.
         androidx.activity.compose.BackHandler { learning = false }
@@ -214,12 +225,16 @@ internal fun NewProjectPage(
 
 /**
  * Lot F07, SEA-28: the home's « Écouter une démo » asks the next « Nouveau morceau » page to open on its demos
- * (« Autres façons de commencer » unfolded): once, taken by the page.
+ * (« Autres façons de commencer » unfolded): once, taken by the page. The home's « Nouveau morceau » says [plain].
  */
 internal object DemoShortcut {
-    private val asked = java.util.concurrent.atomic.AtomicBoolean(false)
-    fun ask() = asked.set(true)
-    fun take(): Boolean = asked.getAndSet(false)
+    private val next = java.util.concurrent.atomic.AtomicReference<Boolean?>(null)
+    fun ask() = next.set(true)
+    fun plain() = next.set(false)
+
+    /** How the home opened the page: on its demos (true), plainly (false); null: not from the home, or taken already. */
+    fun opening(): Boolean? = next.getAndSet(null)
+    fun take(): Boolean = opening() == true
 }
 
 private const val START_LEARN = "learn"

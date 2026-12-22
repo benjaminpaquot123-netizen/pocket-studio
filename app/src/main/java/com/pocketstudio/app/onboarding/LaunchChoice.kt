@@ -482,7 +482,7 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
     Counted {
         Choice(
             Icons.Filled.AutoAwesome, tr("Nouveau morceau"), tr("Un style en une touche, ou « Fais-moi un morceau »."),
-            Neon.Cyan, actions.newSong, "launch_new",
+            Neon.Cyan, { com.pocketstudio.app.projects.DemoShortcut.plain(); actions.newSong() }, "launch_new",
         )
     }
     Counted {

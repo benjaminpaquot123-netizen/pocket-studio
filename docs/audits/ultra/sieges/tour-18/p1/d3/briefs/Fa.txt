@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d3/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d3/lotF/a (seat a, lot F; lang fr, device phone, font 100, mode pro, options -, mission voix, budget 120 gestures).
+Profile (id t181-Fa): 37 ans, entraîne une équipe de foot ; débutant motivé, a regardé deux vidéos, veut y arriver ; veut finir avant d'embellir. Création : Chante un couplet sur ton morceau, jette la prise ratée, garde la bonne. Fonctions : ACC-007 = Aller enregistrer sa voix ou sa guitare + aller enregistrer sa voix, en Simple ; SYN-101 = Ajouter une piste audio ; SYN-102 = Enregistrer sa voix ou sa guitare, ou une nouvelle prise, puis Arrêter et garder ; SYN-103 = Jeter la prise en cours ; SYN-105 = Choisir où la prise s'enregistre : la partie, tout le morceau, ou à partir d'une partie ; SYN-106 = Mettre un fichier son sur la piste audio. Act as this person (habits, patience, vocabulary).
+Mission voix; its 3 goals (ids, the bench checks them): prise (une prise de voix existe), ecoute (elle s'entend dans le morceau), garde (elle est encore là après Retour).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P007 | « Enregistrer ma voix ou ma guitare : le micro enregistre par-dessus ta musique, pile en rythme. »
+  - id=P052 | « Ta voix : enregistre-la par-dessus le morceau (mets des écouteurs, sinon le micro entend la musique). »
+Your report docs/audits/ultra/sieges/tour-18/p1/d3/lotF/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

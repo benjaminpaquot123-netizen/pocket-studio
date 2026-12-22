@@ -173,7 +173,7 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
 /** Beside « ● Enregistrer » (or under it), always in its place: « Rien n'a été joué » after an empty take, else « Garder… ». */
 @Composable
 private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
-    if (ui.empty && !ui.canKeepPlayed) {
+    if (ui.empty) {
         Box(modifier, contentAlignment = Alignment.Center) {
             Text(
                 tr("Rien n'a été joué pendant la prise."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
@@ -188,7 +188,7 @@ private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: Strin
 /** The second place on a short page: a 48 dp square in the row, its words said to TalkBack. */
 @Composable
 private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String) {
-    if (ui.empty && !ui.canKeepPlayed) {
+    if (ui.empty) {
         val said = tr("Rien n'a été joué pendant la prise.")
         Box(Modifier.size(48.dp).semantics { contentDescription = said }.testTag("take_empty"), contentAlignment = Alignment.Center) {
             Icon(Icons.Filled.Info, contentDescription = null, Modifier.size(24.dp), tint = Neon.Amber)

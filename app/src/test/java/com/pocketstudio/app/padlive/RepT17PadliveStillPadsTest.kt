@@ -15,6 +15,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.LiveClip
@@ -24,6 +26,7 @@ import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -90,6 +93,7 @@ class RepT17PadliveStillPadsTest {
             val before = padsNow()
             kept = true
             compose.waitForIdle()
+            assertNotNull("« Perf gardée » shows: $p", node("padlive_perf"))
             val after = padsNow()
             if (before == after) null else "$p: ${before.last()} -> ${after.last()}"
         }
@@ -112,5 +116,30 @@ class RepT17PadliveStillPadsTest {
     fun thePadsStayStillInEveryLanguage() {
         val moved = moved(Lang.entries.flatMap { l -> listOf(Phone(360, 800, 1f, l), Phone(360, 800, 1.3f, l), Phone(411, 891, 1.3f, l)) })
         assertTrue("pads moved: $moved", moved.isEmpty())
+    }
+
+    /** « Plus » folding gives its room back to the pads: they only grow, the line does not flash in and out meanwhile. */
+    @Test
+    fun thePadsOnlyGrowWhilePlusFolds() {
+        moved(listOf(Phone(360, 780, 1.3f)))
+        kept = false
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_more").performClick()
+        compose.waitForIdle()
+        val open = padsNow()[0].height
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("padlive_more").performClick()
+        val heights = ArrayList<Float>()
+        val line = ArrayList<Boolean>()
+        repeat(60) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+            heights += padsNow()[0].height
+            line += node("padlive_two_takes") != null
+        }
+        compose.mainClock.autoAdvance = true
+        assertTrue("« Plus » took room from the pads: $open, then $heights", heights.last() > open)
+        assertTrue("the pads shrank while « Plus » folded: $heights", heights.zipWithNext().all { (a, b) -> b >= a })
+        assertTrue("the line flashed while « Plus » folded: $line, pads $heights", !line.last() && line.none { it })
     }
 }

@@ -598,6 +598,25 @@ expect "G6: a token: refused" 1 "motif de secret" non tour-9 g6secret
 lot10 g6mdp "fichiers: src/g6m/" src/g6m/conf.txt
 git checkout -q eq/tour-9-g6mdp && echo "SIGNING""_PASSWORD=motdepasse123" >> src/g6m/conf.txt && git commit -q -am "a password" && review g6mdp
 expect "G6: a password: refused" 1 "motif de secret" non tour-9 g6mdp
+# FICHES-TROU: git shows a renamed file under its new name alone; the old one, taken away, is told too.
+git checkout -q fx-int && mkdir -p src/ren docs/decisions docs/sons \
+  && seq 40 > src/ren/vieux.txt && seq 40 > docs/decisions/tour-8-autre.md && seq 40 > docs/sons/permis.wav && seq 41 > docs/sons/pris.wav \
+  && git add src/ren docs/decisions/tour-8-autre.md docs/sons && git commit -q -m "files to rename"
+renames() { # <zone> <report's « fichiers: »> <old path> <new path> [<a line more>]
+  git checkout -q -b "eq/tour-9-$1" fx-int && mkdir -p "$(dirname "$4")" && git mv "$3" "$4" && { [ -z "${5:-}" ] || echo "$5" >> "$4"; } \
+    && git add "$4" && git commit -q -m "rename of $1" \
+    && rapport "$1" "$(printf '# Rapport\n\ntests: FooTest\n\n- chemin: Accueil | test: FooTest#works\nfichiers: %s' "$2")" && review "$1"
+}
+renames renvieux "src/ren/neuf.txt" src/ren/vieux.txt src/ren/neuf.txt
+expect "a renamed file whose old name is not listed: refused" 1 "hors de la liste « fichiers: » du rapport : src/ren/vieux.txt" non tour-9 renvieux
+renames rendecision "" docs/decisions/tour-8-autre.md docs/decisions/tour-9-rendecision.md
+expect "another lot's decisions file renamed as one's own: refused" 1 "décisions écrites ailleurs.*docs/decisions/tour-8-autre.md" non tour-9 rendecision
+renames renwav "src/ren/" docs/sons/pris.wav src/ren/chanson.wav "un son de plus"
+expect "an audio file renamed and changed: refused" 1 "fichier audio hors liste blanche : src/ren/chanson.wav" non tour-9 renwav
+renames renpermis "docs/sons/" docs/sons/permis.wav docs/sons/deplace.wav
+expect "an audio file already there, only moved, is ready" 0 "PRÊT" non tour-9 renpermis
+renames renok "src/ren/" src/ren/vieux.txt src/ren/neuf.txt
+expect "a renamed file, both names listed, is ready" 0 "PRÊT" non tour-9 renok
 # G11: engine/ without « mesure avant: ».
 lot10 g11 "fichiers: engine/" engine/src/x.cpp
 expect "G11: engine/ without « mesure avant: »: refused" 1 "mesure avant" non tour-9 g11

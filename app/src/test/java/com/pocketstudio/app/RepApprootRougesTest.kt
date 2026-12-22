@@ -276,7 +276,7 @@ class RepApprootRougesTest {
         setup(h.vm.takeLoopGrown.value && h.vm.recording.value, "la boucle n'a pas grandi")
         setup(shell.has("take_loop_grown"), "aucune ligne pendant la prise")
         val longer = Regex(
-            "allong|plus long|rallong|agrandi|passée? (de|à) .*mesure|(fait|dure|a|ont|font) (maintenant |désormais )4 mesures|" +
+            "allong|plus long|rallong|agrandi|pass(e|é|ée) (de|à) .*mesure|(fait|dure|a|ont|font) (maintenant |désormais )4 mesures|" +
                 "4 mesures (maintenant|désormais|au lieu)|(maintenant|désormais),? .*(fait|dure|font) 4 mesures|boucle (fait|dure) 4 mesures",
             RegexOption.IGNORE_CASE,
         )

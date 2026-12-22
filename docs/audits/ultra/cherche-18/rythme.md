@@ -3064,18 +3064,18 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `theStudioKitBackHasNoEffectOfTheKitTried` ; témoin vert `control_theClassicKitAndBack`. Pas de test pour « ceux que j'ai réglés moi-même restent » : le lot l'ajoute.
 
 ### C18-rythme-387 (détail) Choisir le kit « Drum & bass » efface la réverbe et l'écho réglés sur le kick et la caisse claire
-- Écran : Mix (« Réverbe », « Écho » d'un pad) et Rythme, « Kit ▾ ».
-- Gestes : kit Studio, aucun effet sur la caisse claire, sa « Réverbe » montée à 60 % dans le Mix. « Kit ▾ », « Drum & bass ».
-- Vu : l'envoi de la caisse claire vers la réverbe est retombé à 0 : elle devient sèche, et rien ne le dit. « Classique » choisi à la place le garde.
+- Écran : Mix (Mode Pro), « Effets du pad », réglages « Envoi réverbe » et « Envoi écho » ; Rythme, « Kit ▾ ».
+- Gestes : Mode Pro, kit Studio, aucun effet sur la caisse claire ; dans « Effets du pad », son « Envoi réverbe » monté à 60 %. « Kit ▾ », « Drum & bass ».
+- Vu : l'« Envoi réverbe » de la caisse claire est retombé à 0 : elle devient sèche, et l'appli dit seulement « Fait : kit Drum & bass sur les 16 pads ». « Classique » choisi à la place le garde.
 - Cause : `project-model/src/main/kotlin/com/pocketstudio/model/StudioDrums.kt:308-320` (`withDnbKit`) regarde seulement si la tranche n'a pas d'effet, puis `withFx` (`project-model/src/main/kotlin/com/pocketstudio/model/FxPresets.kt:218-222`) remplace aussi les envois et les macros par ceux de « Punch », tous à zéro. La règle écrite est de ne toucher que les tranches sans rien à elles. Voisin : 386 (le « Punch » qui reste).
-- Acceptation : « Quand je choisis le kit « Drum & bass », la réverbe et l'écho que j'avais réglés sur le kick et la caisse claire restent. »
-- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `theDrumAndBassKitKeepsTheReverbSetOnTheSnare` ; témoin vert `control_theClassicKitKeepsTheReverbSetOnTheSnare`.
+- Acceptation : « Quand je choisis le kit « Drum & bass », la réverbe, l'écho et les macros que j'avais réglés sur le kick et la caisse claire restent. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAllerRetourTest.kt` : `theDrumAndBassKitKeepsTheReverbSetOnTheSnare` ; témoin vert `control_theClassicKitKeepsTheReverbSetOnTheSnare`. Il ne couvre que la réverbe de la caisse claire : le lot ajoute l'écho, le kick et les macros.
 
 ### C18-rythme-388 (gêne) La feuille d'un coup reste ouverte quand le morceau passe à la partie suivante, et règle le coup de l'autre partie
-- Écran : Rythme, le morceau joue et les écrans le suivent.
+- Écran : Rythme, le morceau joue et les écrans le suivent (« Suivre » allumé et « ⟳ Partie » éteint, comme au départ).
 - Gestes : parties A et B, un kick sur la première case dans les deux. Pendant A, appui long sur ce coup : la feuille « Coup 1 » s'ouvre. Le morceau passe à B. Toucher « Doux ».
 - Vu : la feuille n'a pas bougé, mais c'est le coup de B qui devient doux ; celui de A garde sa force. Si B n'a pas de coup à cette case, la feuille disparaît, puis se rouvre toute seule quand A revient.
-- Cause : `rhythm/RhythmScreen.kt:802` : `rollStep` ne retient que le numéro de la case, pas la partie ; `:1213-1216` montre et règle le coup de la partie affichée à l'instant. La partie change dessous (`RhythmViewModel.kt:4505`), et la garde « l'édition ne bouge plus sous le doigt » (`loopOnEdit`, `docs/DECISIONS.md:421`) ne s'allume qu'à la première modification, pas à l'ouverture de la feuille. Voisin : 68 (la page tourne dans la même partie, la feuille se ferme) ; retenir la page ne suffit pas ici.
+- Cause : `rhythm/RhythmScreen.kt:802` : `rollStep` ne retient que le numéro de la case, pas la partie ; `:1213-1216` montre et règle le coup de la partie affichée à l'instant. La partie change dessous (`RhythmViewModel.kt:4505`), et la garde « l'édition ne bouge plus sous le doigt » (`loopOnEdit`, `docs/DECISIONS.md:421`) ne s'allume qu'à la première modification, pas à l'ouverture de la feuille. Voisins : 68 (la page tourne dans la même partie, la feuille se ferme) et 172 (la feuille se rouvre seule quand la page revient, même `rollStep`) ; retenir la page ne suffit pas ici.
 - Acceptation : « La feuille d'un coup règle toujours le coup sur lequel je l'ai ouverte, même si le morceau passe à une autre partie ; elle ne se rouvre jamais seule. »
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeFeuillePartieTest.kt` : `theSheetNeverSetsTheHitOfAnotherPart`, `theSheetDoesNotOpenAgainByItself` ; témoin vert `control_theSheetSetsItsHit`. Le test rejoue le changement de partie sur l'écran (pas le moteur).
 

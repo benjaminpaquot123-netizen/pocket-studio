@@ -1206,12 +1206,12 @@ def replayed_red(root, sha, open_reds):
         full = _git(root, "rev-parse", sha + "^{commit}").strip()
     except (subprocess.SubprocessError, OSError):
         return None
-    if not commit_exists(root, REPLAYS_UNTIL) or not _ancestor(root, full, REPLAYS_UNTIL):
-        return None
     folder = os.path.join(root, REPLAYED, full)
     try:
         facts = open(os.path.join(folder, "rejeu.txt"), encoding="utf-8", errors="replace").read()
     except OSError:
+        return None  # before the ancestry below: few greens have a replay, and git takes 54 ms to answer
+    if not commit_exists(root, REPLAYS_UNTIL) or not _ancestor(root, full, REPLAYS_UNTIL):
         return None
     red = re.search(r"^rouge:\s*([0-9a-f]{40})\s*$", facts, re.M)
     test = re.search(r"^test:\s*" + TEST_NAME + r"\s*$", facts, re.M)
@@ -1338,13 +1338,15 @@ def mutated_red(root, sha):
         files = _git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", full + "^", full).split("\n")
     except (subprocess.SubprocessError, OSError):
         return False
-    if len(parents) != 1 or not commit_exists(root, REPLAYS_UNTIL) or not _ancestor(root, full, REPLAYS_UNTIL):
+    if len(parents) != 1:
         return False
     folder = os.path.join(root, MUTATED, full)
     try:
         facts = open(os.path.join(folder, "rejeu.txt"), encoding="utf-8", errors="replace").read()
         patch_text = open(os.path.join(folder, "mutation.patch"), encoding="utf-8", errors="replace").read()
     except OSError:
+        return False
+    if not commit_exists(root, REPLAYS_UNTIL) or not _ancestor(root, full, REPLAYS_UNTIL):
         return False
     test = re.search(r"^test:\s*" + TEST_NAME + r"\s*$", facts, re.M)
     if not test:

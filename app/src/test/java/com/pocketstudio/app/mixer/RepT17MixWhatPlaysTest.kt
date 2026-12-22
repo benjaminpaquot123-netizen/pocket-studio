@@ -36,7 +36,7 @@ class RepT17MixWhatPlaysTest {
     private val drums = DrumPattern(steps = 16).toggle(0, 0)
 
     private fun synth(vararg steps: Int, loop: Int = 16) =
-        NoteClip(steps = loop, notes = steps.map { Note(60, it * NoteClip.TICKS_PER_STEP, NoteClip.TICKS_PER_STEP) })
+        NoteClip(steps = loop, notes = steps.map { Note(start = it * NoteClip.TICKS_PER_STEP, length = NoteClip.TICKS_PER_STEP, pitch = 60) })
 
     private fun who(p: Project) = whoPlaysWhere(p.sanitized()).map { it.second }
 
@@ -45,7 +45,7 @@ class RepT17MixWhatPlaysTest {
     @Test
     fun notesAllPastTheLoopsEndAreNotSaidToPlay() {
         val p = Project(drums = drums, synthNotes = synth(20, 24)).copy(song = listOf(SongPart(0)))
-        assertTrue("the notes are kept past the loop's end", p.sanitized().synthNotes.notes.isNotEmpty())
+        assertTrue("the notes are kept past the loop's end", p.sanitized().synthNotes.let { it.notes.isNotEmpty() || it.hidden.isNotEmpty() })
         assertFalse("${who(p)}", synthName(p) in who(p)[0])
         val heard = p.copy(synthNotes = synth(4, 24))
         assertTrue("${who(heard)}", synthName(heard) in who(heard)[0])

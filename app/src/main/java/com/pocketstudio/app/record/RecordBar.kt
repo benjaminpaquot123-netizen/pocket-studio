@@ -140,11 +140,10 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
     // of « Garder ce que je viens de jouer » came): where the second place stands depends on the room only, never on
     // whether there is something to keep or to say, so the bar's height never changes.
     // - side by side while both read in full (G-3);
-    // - on the keys at ordinary text sizes, on a screen tall enough for the keys under it: a line of its own, in words,
-    //   greyed until there is something to keep;
-    // - elsewhere (the pads' short page, large text, a short screen or the display at 130 %, where the line would push the
-    //   keys under the tabs: lots C02-R, CŒUR-R2): a 48 dp square in the row, as long as the words of « ● Enregistrer »
-    //   read in full beside it (RECBAR-48), without its ● on a short screen if they need its room; else the line.
+    // - else a 48 dp square in the row, as long as the words of « ● Enregistrer » read in full beside it (RECBAR-48),
+    //   without its ● on a short screen if they need its room (lots C02-R, CŒUR-R2);
+    // - a line of its own only where the square does not fit: always kept, it pushes the notes under the tabs, on a
+    //   phone of 852 dp too (BenchTour1Test).
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     val shortScreen = !compact && androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < KEYS_ROOM
     val besideSquare = run {
@@ -158,7 +157,7 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
     val words = listOf(" " + ui.label to MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold))
     val squareFits = (!compact || fontScale < LARGE_TEXT) && sharedWholeWordsSize(words, besideSquare - BUTTON_ICON_ROOM, IDLE_READS) != null
     val tight = !sideBySide && !squareFits && shortScreen && sharedWholeWordsSize(words, besideSquare - TIGHT_ROOM, IDLE_READS) != null
-    val ownLine = !sideBySide && !tight && (!squareFits || (!compact && !shortScreen && fontScale < LARGE_TEXT))
+    val ownLine = !sideBySide && !tight && !squareFits
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Button(

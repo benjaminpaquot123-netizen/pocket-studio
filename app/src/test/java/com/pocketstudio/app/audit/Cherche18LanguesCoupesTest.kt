@@ -133,15 +133,51 @@ class Cherche18LanguesCoupesTest {
     @Test
     fun thePluggedKeyboardKeepsItsName_frenchLargeText() = whole("ScreenshotTest.midi", "fr", 1.3f, "=Arturia MiniLab 3", "=Clavier Bluetooth")
 
+    @Test
+    fun theSamplerButtonsSayWhereTheSoundComesFrom_french() = whole("ScreenshotTest.sampledInstrument", "fr", 1f, "  Bibliothèque", "  Un fichier")
+
+    @Test
+    fun theSamplerButtonsSayWhereTheSoundComesFrom_dutch() = whole("ScreenshotTest.sampledInstrument", "nl", 1f, "  Bibliothèque", "  Un fichier")
+
+    @Test
+    fun theOctaveOfTheChordPadsIsWhole_frenchLargeText() = whole("ScreenshotTest.synthChordPads", "fr", 1.3f, "Octave %d")
+
+    @Test
+    fun theModulationKeepsItsName_frenchLargeText() = whole("ScreenshotTest.playPanel", "fr", 1.3f, "Modul.")
+
+    @Test
+    fun whatPlaysKeepsItsEnd_frenchLargeText() = whole("ScreenshotTest.foldedCards", "fr", 1.3f, "Ce qui joue dans le morceau")
+
+    @Test
+    fun theSixteenPadsKeepTheirNames_french() = whole("ScreenshotTest.allPads", "fr", 1f, "Charley ouvert", "Tom médium")
+
+    @Test
+    fun theNotificationTitleIsNotSplit_german() = whole("ScreenshotTest.background", "de", 1f, "=1. WIEDERGABE-BENACHRICHTIGUNG")
+
+    // ---- A phone lying down
+
+    @Test
+    fun lyingDownThePadLiveRecordButtonSaysWhatItDoes() = whole("PadLiveScreenshotTest.padLive", "fr", 1f, "Enregistrer ce que je joue", qualifiers = LYING)
+
+    @Test
+    fun lyingDownThePadSaysWhatItsHeightDoes() = whole("PadLiveScreenshotTest.padLive", "fr", 1f, "grave ↔ aigu", qualifiers = LYING)
+
+    @Test
+    fun lyingDownThePadSaysHowItPlays() = whole("PadLiveScreenshotTest.padLive", "fr", 1f, "boucle", "coup · #", qualifiers = LYING)
+
+    @Test
+    fun lyingDownAWaitingPadSaysSo() = whole("ScreenshotTest.livePadsFullFx", "fr", 1f, "en attente", qualifiers = LYING)
+
     /** Fails when a finding of kind CUT on [screen] is one of [french] (keys; `%…` and `#` stand for a value, « = » opens a name shown as it is). */
-    private fun whole(screen: String, code: String, font: Float, vararg french: String) {
+    private fun whole(screen: String, code: String, font: Float, vararg french: String, qualifiers: String? = null) {
+        qualifiers?.let { RuntimeEnvironment.setQualifiers(it) }
         val lang = Lang.entries.first { it.code == code }
         val wanted = french.map { key ->
             if (key.startsWith("=")) return@map Regex(Regex.escape(key.drop(1)))
             val word = key.removeSuffix(" · #")
             if (lang != Lang.FR) assertTrue("« $word » is no longer a key of the catalogue", I18n.table(lang).containsKey(word))
             val said = (I18n.table(lang)[word] ?: word) + if (key.endsWith(" · #")) " · %d" else ""
-            Regex(said.split(Regex("""%(?:\d\$)?[ds]""")).joinToString(".*") { Regex.escape(it) })
+            Regex(said.trim().split(Regex("""%(?:\d\$)?[ds]""")).joinToString(".*") { Regex.escape(it) })
         }
         val cut = cuts(screens.getValue(screen), lang, font).filter { f ->
             val text = f.what.trim().removePrefix("▾").removePrefix("▸").trim()
@@ -179,5 +215,9 @@ class Cherche18LanguesCoupesTest {
         for (r in rules) statement = r.apply(statement, Description.createTestDescription(cls, s.method))
         statement.evaluate()
         return checkNotNull(found) { "${s.id} was not measured" }
+    }
+
+    private companion object {
+        const val LYING = "w780dp-h360dp-land-xxhdpi"
     }
 }

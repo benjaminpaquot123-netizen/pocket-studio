@@ -70,3 +70,5 @@ filtre: rep t17-petits com.pocketstudio.app.export.Tour11ShareMoreBelowTest
 filtre: rep t17-petits com.pocketstudio.app.CountWordsTest
 filtre: rep t17-petits com.pocketstudio.app.PseudoLocaleTest
 filtre: rep t17-petits com.pocketstudio.app.latency.LatencyScreenTest
+correction: ea7954f9f40eff2bb1cd324032a8c2df8c7f006e lot REP-BANC-FUSION 8174123fa1629920c74095a3d5cfdffa7b598555, relu 0/0, fusionné à la main : seul refus de la porte, prouvé faux : scripts/ci/shards.py partagé avec tuto-3, qui n'entre qu'après le remède de banc-fusion (bases communes) ; fusion sans conflit
+correction: 32129209483417e5a59f460c7254abd4f485ab6e lot REP-BANC-ETIQUETTE 65705a27f3d4afb083ffcaf8c12b2d96ff70955f, relu 0/0, fusionné à la main : seul refus de la porte, prouvé faux : garde-classes.txt partagé avec acid-coreen, conflit connu, les deux lignes gardées ; fusion sans conflit

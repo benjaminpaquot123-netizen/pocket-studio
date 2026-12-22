@@ -2581,6 +2581,22 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : une piste gelée qu’on vide n’a plus de lien avec l’instrument : ce qu’on y pose ensuite ne le fait pas taire et n’est jamais effacé par « Dégeler ».
 - Tests rouges : `Cherche18RythmePisteGeleeTest#aLoopOnAnEmptiedFrozenTrackLeavesTheInstrumentPlaying`, `Cherche18RythmePisteGeleeTest#aLoopOnAnEmptiedFrozenTrackIsNotUnfrozenAway` (l’état « vidée, donc dégelée » est vérifié au passage dans les deux)
 
+### C18-rythme-329 (gêne) Une piste cochée « suit les accords » après coup ne rejoint jamais les accords affichés
+- Écran : Morceau, « Accords du morceau (toutes les parties) », « Pistes qui suivent les accords ».
+- Gestes : morceau fait à la main en Do majeur, une basse sur Do pendant quatre mesures (aucune piste ne suit au départ) ; « Accords du morceau », « Pop », « Appliquer à tout le morceau » ; rouvrir, cocher la basse ; « Pop », « Appliquer » de nouveau.
+- Vu : la grille montre Do Sol La m Fa et la basse est cochée, mais elle joue toujours Do Do Do Do, même en réappliquant. Avec une autre suite (La m Fa Do Sol), elle part de travers : La Si Mi Ré.
+- Cause : `setFollowsChords` hors essai (RVM:11622) allume le suivi sans toucher aux notes ; `ChordTrack.withChordsOf` (PM/ChordTrack.kt:159) décale ensuite depuis les accords **écrits** de la partie, que cette piste n’a jamais joués : même suite, décalage nul.
+- Acceptation : une piste que je coche dans « Pistes qui suivent les accords » joue les accords affichés, au plus tard quand je touche « Appliquer ».
+- Tests rouges : `Cherche18RythmeSuitAccordsTest#aTrackAskedToFollowLaterJoinsTheChordsWhenTheyAreAppliedAgain`, `Cherche18RythmeSuitAccordsTest#aTrackAskedToFollowLaterPlaysTheNextProgression` (témoin vert : `Cherche18RythmeSuitAccordsTest#control_aTrackAskedToFollowDuringTheTrialPlaysTheChords`)
+
+### C18-rythme-330 (détail) « Dupliquer » du menu d’une note ne fait rien, sans un mot, quand la place manque
+- Écran : Notes (piano roll), menu d’une note.
+- Gestes : une note sur le dernier temps de la boucle ; appui long sur elle, « Dupliquer ».
+- Vu : le menu se ferme et rien ne se passe. Le même « Dupliquer » de la barre de sélection dit, lui, « Plus de place : allonge la boucle pour que tout y tienne. »
+- Cause : `synth/PianoRoll.kt:1576` ignore `dropped`, que la barre lit (`PianoRoll.kt:705-709`, « copies that do not fit in the loop are said, not silently lost »).
+- Acceptation : « Dupliquer » du menu d’une note dit « Plus de place… » quand une copie ne tient pas dans la boucle, comme la barre.
+- Test rouge : `Cherche18RythmeMenuNoteTest#duplicatingTheLastNoteFromItsMenuSaysThereIsNoRoom` (témoin vert : `Cherche18RythmeMenuNoteTest#control_duplicatingAnEarlyNoteFromItsMenuCopiesIt`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -2634,4 +2650,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 19 graves, 198 gênes, 106 détails, 22 soupçons
+Total : 19 graves, 199 gênes, 107 détails, 22 soupçons

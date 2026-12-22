@@ -134,7 +134,8 @@ def cmd_reprise(args):
             if attempt == last:
                 continue
             for test, case in shard_cases(path):
-                if not is_red(case):
+                half = first_message(case) if case.find("skipped") is not None else None  # red, then skipped: « liste »
+                if not is_red(case) and half is None:
                     continue
                 now = replays(test, kept)
                 if now is None:
@@ -142,7 +143,7 @@ def cmd_reprise(args):
                                 "toujours un rouge")
                 elif now == "vert":
                     node = case.find("failure") if case.find("failure") is not None else case.find("error")
-                    message = " ".join((node.get("message") or "").split())[:200]
+                    message = half if node is None else " ".join((node.get("message") or "").split())[:200]
                     lines[test] = f"(rouge à la tentative {attempt}) {message}"
         rows.extend(f"{test}\t{message}" for test, message in lines.items())
         os.rename(found[last], os.path.join(args.dir, str(k)))

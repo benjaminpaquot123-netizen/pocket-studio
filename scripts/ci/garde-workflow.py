@@ -94,18 +94,20 @@ def problems(root):
     gradle = [re.sub(r"(^|\s)//.*$", "", line).strip() for line in gradle.splitlines()]
     needed = ("it.doFirst { KeepAssumptionReason.install(this as Test) }", "maxRetries.set(1)", "maxFailures.set(10)",
               "failOnPassedAfterRetry.set(false)", "failOnSkippedAfterRetry.set(true)", "it.reports.junitXml.mergeReruns.set(true)")
-    # A command whose exit code is the step's: nothing chained, piped or put in the background.
-    alone = lambda run: not re.search(r"[;&|\n#]", str(run).replace("\\\n", " ").strip())
+    # A command whose exit code is the step's: nothing chained, piped or put in the background (outside ${{ }}).
+    alone = lambda run: not re.search(r"[;&|\n#]", re.sub(r"\$\{\{.*?\}\}", "", str(run)).replace("\\\n", " ").strip())
     for name, job in jobs.items():
         steps = job.get("steps", [])
         at = [i for i, s in enumerate(steps) if "test.retry" in str(s.get("run", "")) + str(s.get("env", ""))]
         if not at:
             continue
         for line in needed:
-            key = re.search(r"(\w+\.install|\w+\.set)\(", line).group(1)
+            key = re.search(r"(\w+\.install|\w+(?=\.set))\(?", line).group(1)
             if [l for l in gradle if key in l] != [line]:
                 bad.append(f"FR-6: the job « {name} » reruns its red tests, but app/build.gradle.kts does not hold « {line} », "
                            "once, alone on its line")
+        if not all(alone(steps[i].get("run", "")) for i in at):
+            bad.append(f"FR-7: the job « {name} » swallows a red: Gradle is not alone in the step that reruns the red tests")
         if len(at) > 1:
             bad.append(f"FR-6: the job « {name} » switches -Ptest.retry on in {len(at)} steps: one rerun per test in a job")
         if not any(str(s.get("run", "")).strip().startswith("python3 -I scripts/ci/tests-relances.py liste ")
@@ -140,7 +142,8 @@ def problems(root):
             for s in steps):
         bad.append("FR-7: the job « build » reads the shards' last attempts without the shards' own result")
     for command in ("scripts/ci/tests-relances.py reprise", "scripts/ci/shards.py check"):
-        if not any(str(s.get("run", "")).strip().startswith(f"python3 -I {command} ") and alone(s["run"]) for s in steps):
+        if not any(str(s.get("run", "")).strip().startswith(f"python3 -I {command} ") and alone(s["run"])
+                   and s.get("if", "always()") == "always()" for s in steps):
             bad.append(f"FR-7: the job « build » does not play « {command} » alone in a step, its red not swallowed")
     return bad, warn
 

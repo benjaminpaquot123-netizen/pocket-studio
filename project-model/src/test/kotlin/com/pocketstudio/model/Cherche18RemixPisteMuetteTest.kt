@@ -45,5 +45,5 @@ class Cherche18RemixPisteMuetteTest {
         assertEquals(0, voiceCutAtTheEnd(cut).remixOverrunSeconds())
     }
 
-    private companion object { const val VOICE = 0 }
+    private companion object { const val VOICE = 3 }
 }

@@ -1478,6 +1478,22 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je déplace un bout de la chanson plus loin que l'endroit où est la musique, je l'entends quand elle y arrive, même si la chanson avait fini. »
 - Test : `engine/host-tests/cherche18_remix_bout_apres_fin.cpp` (mesure à lancer seule, commande en tête : 0,000 ; témoin vert dans la même mesure : le même geste avant la fin, 0,050)
 
+### C18-remix-207 (grave) : la chanson du Remix ne suit pas quand le morceau recommence ou saute à une autre partie
+
+- Écran : Morceau. Gestes : une chanson du Remix dans un morceau en parties ; « À la fin : recommencer », ou « Boucle » sur des parties de la ligne du temps, ou toucher une autre partie pendant la lecture.
+- On voit : au retour, la batterie et les pistes audio reprennent à leur place, mais la chanson continue tout droit : muette au deuxième tour si elle a fini, ou décalée d'autant si elle dure encore ; au saut, elle ne va pas à l'endroit de la partie. Contournement : pour un saut, ■, choisir la partie, ▶ ; pour écouter en boucle, aucun simple.
+- Cause : `engine/src/main/cpp/core/Engine.cpp:897-898` ne place la chanson qu'au premier pas de la lecture ; `:1219-1230` (et `:913-920`) replace les pistes audio par `songJump()`, rien pour les pistes de la chanson. L'appli ne compense pas (`rhythm/RhythmViewModel.kt:4355`, `:4485` ; `setStemStart` ne sert qu'au ▶ suivant, `:6692`).
+- Acceptation : « Quand mon morceau recommence ou que je saute à une autre partie, la chanson reprend à l'endroit du morceau, comme mes pistes audio. »
+- Test : `engine/host-tests/cherche18_remix_morceau_boucle.cpp` (mesure à lancer seule, commande en tête : 0,000 au deuxième tour et au saut ; témoins verts dans la même mesure : premier tour, et la même musique en piste audio dans les deux cas, 0,200)
+
+### C18-remix-208 (gêne) : une piste de la chanson qu'on n'entend pas compte encore dans sa fin
+
+- Écran : Morceau, puis « Prêt à partager ? ». Gestes : ne garder que la voix (les trois autres pistes coupées, à zéro, ou la voix en solo), couper la voix à la fin du morceau, « Enlever ce bout » sur la suite, puis partager.
+- On voit : « La chanson dépasse la fin du morceau de 0:48 : sa fin sera coupée. », alors que la seule piste entendue finit avec le morceau ; « Allonger le morceau » ajoute 24 mesures où la chanson se tait. Contournement : ignorer l'avis ; ↶ après « Allonger ».
+- Cause : `PM/StemEdits.kt:84-86` (`heardEnd`) prend la fin la plus lointaine des quatre pistes sans regarder muet, volume ni solo ; `PM/Remix.kt:128-136` et `PM/RemixOverrun.kt:14-50` s'en servent ; `PM/Remix.kt:163-174` ne traite que « toutes muettes ». L'avis : `export/ShareSheet.kt:259`.
+- Acceptation : « Seules les pistes de la chanson que j'entends comptent pour dire qu'elle dépasse la fin du morceau. »
+- Test : `Cherche18RemixPisteMuetteTest#theStemsSwitchedOffDoNotMakeTheSongTooLong`, `#theVoiceInSoloIsTheOnlyOneCounted`, `#lengtheningAddsNoSilentPart` dans `:project-model:test` (témoins verts : `control_theStemsHeardAreCounted`, `control_everyStemCutThereSaysNothing`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

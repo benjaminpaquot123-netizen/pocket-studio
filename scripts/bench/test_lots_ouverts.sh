@@ -48,5 +48,65 @@ check "a branch with no commit for 30 days is not an open lot" 0 "eq/tour-9-vieu
 PS_LOTS_ABANDON_JOURS=60 check "with 60 days asked, it is open" 1 "eq/tour-9-a et eq/tour-9-vieux" tour-9
 # The pre-flight asks for one branch: an abandoned one asked explicitly still counts (it is the lot being checked).
 check "the branch asked by --branche always counts" 1 "eq/tour-9-a et eq/tour-9-vieux" tour-9 --branche eq/tour-9-vieux
+# REP-BANC-RELAIS: a relay lot starts from the finished head of another open lot (docs/audits/ultra/METHODE-RAPIDE.md).
+for b in $(git for-each-ref --format='%(refname:short)' 'refs/heads/eq/*'); do git branch -q -D "$b"; done
+on() { # <zone> <file> …: one more commit on this lot's branch
+  local zone="$1" f; shift
+  git checkout -q "eq/tour-9-$zone"
+  for f in "$@"; do echo "$zone" >> "$f"; git add "$f"; done
+  git commit -q -m "more work of $zone"
+  git checkout -q fx-int
+}
+stack() { # <zone> <its predecessor> <file> …: a lot that starts from another one's head
+  git branch -q "eq/tour-9-$1" "eq/tour-9-$2"
+  on "$1" "${@:3}"
+}
+check_not() { # <label> <text the output must not hold> <args…>
+  local label="$1" bad="$2" out; shift 2
+  out="$(scripts/bench/lots-ouverts.sh "$@" 2>&1)"
+  if printf '%s' "$out" | grep -qF -- "$bad"; then reds=$((reds + 1)); echo "ROUGE $label: output: $out"; else echo "vert  $label"; fi
+}
+# 1. The head of one is an ancestor of the other: the same file is allowed, along a whole chain.
+lot un "$now" src/commun.txt src/un.txt
+stack deux un src/commun.txt src/deux.txt
+check "1: a lot stacked on another may change the same file" 0 "aucun fichier commun entre les 2 lot(s)" tour-9
+check "1: the same, asked for the relay" 0 "aucun fichier commun" tour-9 --branche eq/tour-9-deux
+check "1: the same, asked for the predecessor" 0 "aucun fichier commun" tour-9 --branche eq/tour-9-un
+stack trois deux src/commun.txt
+check "1: a chain of three lots" 0 "aucun fichier commun entre les 3 lot(s)" tour-9
+# 2. Side by side: refused, also when both start from one same third lot.
+stack quatre deux src/commun.txt
+check "2: two lots side by side on one third lot: refused" 1 "« src/commun.txt » : eq/tour-9-quatre et eq/tour-9-trois" tour-9
+check_not "2: these two are not told to merge each other" "fusionne la tête" tour-9
+git branch -q -D eq/tour-9-quatre
+# 3. --libres --depuis: the files of the lots the new one starts from are free, those of any other lot are taken.
+check "3: without --depuis, the predecessor's file is taken" 1 "« src/un.txt » est déjà dans un lot ouvert (eq/tour-9-un)" tour-9 --libres src/un.txt
+check "3: free when only the predecessor holds it" 0 "fichiers libres" tour-9 --depuis eq/tour-9-trois --libres src/commun.txt
+check "3: free too for the predecessor's own predecessor" 0 "fichiers libres" tour-9 --depuis eq/tour-9-trois --libres src/un.txt src/deux.txt
+check "3: the option may follow the files" 0 "fichiers libres" tour-9 --libres src/un.txt --depuis eq/tour-9-trois
+check "3: a commit is a starting point too" 0 "fichiers libres" tour-9 --depuis "$(git rev-parse eq/tour-9-deux)" --libres src/un.txt
+check "3: taken as soon as another lot holds it" 1 "(eq/tour-9-trois)" tour-9 --depuis eq/tour-9-deux --libres src/commun.txt
+lot cinq "$now" src/cinq.txt
+check "3: a lot outside the chain holds its file" 1 "(eq/tour-9-cinq)" tour-9 --depuis eq/tour-9-trois --libres src/cinq.txt
+check "3: free with both starting points" 0 "fichiers libres" tour-9 --depuis eq/tour-9-trois --depuis eq/tour-9-cinq --libres src/cinq.txt src/un.txt
+check "3: an unknown starting point is an error" 2 "introuvable" tour-9 --depuis eq/tour-9-faute --libres src/un.txt
+check "3: --depuis goes with --libres" 2 "usage" tour-9 --depuis eq/tour-9-trois
+git branch -q -D eq/tour-9-cinq eq/tour-9-trois
+# 4. The predecessor pushes a correction after the relay started: the message says which head to merge.
+start="$(git rev-parse eq/tour-9-un)"
+on un src/commun.txt
+check "4: the relay is told to merge the head" 1 "fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9 --branche eq/tour-9-deux
+check "4: every pair: the message names the head too" 1 "fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9
+check "4: --libres from the old head: the same advice" 1 "fusionne la tête de eq/tour-9-un" tour-9 --depuis "$start" --libres src/commun.txt
+git checkout -q eq/tour-9-deux && { git merge -q eq/tour-9-un > /dev/null 2>&1 || { git checkout -q --theirs src/commun.txt; git add src/commun.txt; git commit -q -m "merge un"; }; }
+git checkout -q fx-int
+check "4: the head merged, the pair passes" 0 "aucun fichier commun" tour-9
+# A correction on another file: no common file, the pair passes but the relay is told.
+on un src/correction.txt
+check "4: a correction elsewhere: passes, with the advice" 0 "fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9
+# What both hold stays held: a third lot on the predecessor's first file is refused whatever the correction.
+lot six "$now" src/un.txt
+check "4: the predecessor's first files stay held after its correction" 1 "« src/un.txt »" tour-9 --branche eq/tour-9-six
+check "4: and are not free" 1 "« src/un.txt »" tour-9 --libres src/un.txt
 echo "lots-ouverts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

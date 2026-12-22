@@ -323,6 +323,27 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Une note que je tiens plus d'un tour est écrite sur tout le tour, jamais plus courte. »
 - Test : `Cherche18RemixNotesTest#aKeyHeldLongerThanTheLoopIsNotWrittenShort`
 
+### C18-remix-47 (gêne) : en 3/4, ce que je garde tourne sur une boucle bancale
+- Écran : Clavier. Gestes : morceau en 3/4, jouer trois mesures librement, « Garder ce que je viens de jouer ».
+- On voit : la boucle passe à 64 doubles-croches, soit cinq mesures et un tiers ; à chaque tour, la mélodie se décale contre la batterie. Une seule mesure jouée donne 16 au lieu de 12.
+- Cause : `PM/PlayedMemory.kt:172` prend la longueur dans `NoteClip.LENGTHS_IN_STEPS` (`PM/Notes.kt:272` : 16, 32, 64, 128, 256, des mesures à quatre temps) ; le nombre de mesures `:173` est faux aussi.
+- Acceptation : « Quand je garde ce que je viens de jouer, la boucle fait des mesures entières de mon morceau, en 3/4 comme en 4/4. »
+- Test : `Cherche18RemixGarderTest#whatIsKeptInThreeFourLoopsOnWholeBars`
+
+### C18-remix-48 (gêne) : atelier, « Le premier pad libre » muet quand tout est pris
+- Écran : Remix, atelier. Gestes : les 16 pads du Live pris, toucher un bout, « Sur un pad », « Le premier pad libre ».
+- On voit : rien, aucun mot. La question « quel pad ? » est posée mais aucun écran ouvert ne la montre ; elle attend.
+- Cause : `remix/WorkshopDock.kt:144` envoie `StemDestination.Pad()`, `remix/StemBoardRouter.kt:253` appelle `ask` (`:621`), qui efface le message et remplit `pick` ; `pick` n'est dessiné que par `remix/StemBoardScreen.kt:175` et `remix/CutScreen.kt:198`.
+- Acceptation : « Quand aucun pad n'est libre, l'atelier me le dit ou me demande lequel remplacer. »
+- Test : `Cherche18RemixAtelierPadsTest#theFirstFreePadWithNoneFreeAnswersInTheWorkshop`
+
+### C18-remix-49 (gêne) : « Enlever » laisse la boucle rallongée
+- Écran : Clavier, carte « Garder ce que je viens de jouer ». Gestes : boucle d'une mesure, jouer quatre mesures, garder, puis « Enlever ».
+- On voit : les notes partent mais la boucle reste à quatre mesures, dont des vides. ↶ la remet, « Enlever » non.
+- Cause : `rhythm/RhythmViewModel.kt:10002` (`removeTake`) remet les notes, jamais `steps`.
+- Acceptation : « Quand j'enlève ce que je viens de garder, ma boucle redevient comme avant, sa longueur aussi. »
+- Test : `Cherche18RemixGarderTest#takingAwayWhatWasKeptGivesTheLoopBack`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -334,11 +355,13 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 7. Générer un son : appli tuée, le son fabriqué et le texte sont perdus (seulement en mémoire, `generate/GenerateViewModel.kt`).
 8. Accordeur : la dernière note reste affichée dans le silence, sans fin, alors que le code promet « un moment » (`rhythm/RhythmViewModel.kt:8945-8946`) ; non jouable sans le vrai micro.
 9. Partager : aucun rappel des droits quand la chanson n'est là que par des bouts posés (`remix/RightsNotice.kt`, `setId == null`) ; voulu ou non, à trancher.
+10. Carte de prise encore ouverte, puis « Remettre » une version du morceau : la carte reste, et « Enlever » agirait sur la version remise (`rhythm/RhythmViewModel.kt:6291`, `restoreSongVersion` ne ferme pas la carte).
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.
 - Même menu : déplacer un bout sur un autre cache celui de dessous sans le dire (`StemEdits.kt:54-61`). Lu, non joué.
 - Voix, « Refaire un passage » après avoir déplacé la prise de la mesure 1 à la mesure 5 : le bouton dit encore « Refaire mes. 1-4 », et ce qu'on rechante là serait perdu (`audiotracks/AudioTracksScreen.kt:718-719`, mesures retenues par fichier seul ; `audio/AudioEdits.kt:99`). Lu, non joué ; à regarder en premier, un chant peut se perdre.
+- Morceau en 3/4 : les notes tirées d'un enregistrement ou d'un fichier MIDI prennent la même liste de longueurs à quatre temps que C18-remix-47 (`PM/Transcription.kt:28`, `PM/MidiFile.kt:329`). Lu, non joué.
 
 ## Pas regardé
 - `generate/T5Tokenizer.kt` (découpage du texte pour le modèle).

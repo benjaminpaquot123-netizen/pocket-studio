@@ -1,1 +1,9 @@
-{}
+{
+  "%s LUFS intégrés · crête non mesurée dans ce fichier": "整体 %s LUFS · 此文件未测量峰值",
+  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · 峰值：点“试听”即可测量",
+  "%s LUFS · crête pas encore mesurée": "%s LUFS · 峰值尚未测量",
+  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "试听时测得：%s LUFS · 峰值尚未测量",
+  "Partager de nouveau un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "再次分享文件：点它那一行的“分享”。删除文件：打开设备的“文件”应用，进入它所在的文件夹，长按文件，再点“删除”。",
+  "Volume et crête : touche ▶ pour les mesurer": "音量和峰值：点 ▶ 即可测量",
+  "Volume pas encore mesuré · crête %s dBTP": "音量尚未测量 · 峰值 %s dBTP"
+}

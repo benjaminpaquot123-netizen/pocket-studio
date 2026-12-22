@@ -634,7 +634,7 @@ private fun StemChips(model: CutModel, top: androidx.compose.ui.unit.Dp = 8.dp, 
             val name = Demucs.STEMS[stem]
             FilterChip(
                 selected = model.stem == stem,
-                onClick = { if (model.stem != stem) { onChange(); model.stem = stem } },
+                onClick = { if (model.stem != stem) { onChange(); model.switchStem(stem) } },
                 label = { Text(StemStore.label(name), style = MaterialTheme.typography.titleSmall) },
                 leadingIcon = { Box(Modifier.size(10.dp).background(cutStemColor(stem), CircleShape)) },
                 colors = pillColors(),

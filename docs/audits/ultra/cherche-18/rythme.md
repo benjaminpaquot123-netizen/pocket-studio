@@ -2940,7 +2940,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 ### C18-rythme-372 (gêne) « ▶ le morceau » ne repart plus du début après une écoute lancée par l’appli elle-même
 - Écran : Rythme, barre du morceau ; « Ton morceau est prêt ! »
 - Gestes : (a) « Écouter » sur « Ton morceau est prêt ! », ■, « ▶ le morceau ». (b) Morceau A puis B, ouvrir B, « ▶ cette partie », couper « ⟳ » pendant que ça boucle, ■, « ▶ le morceau ».
-- Vu : Le morceau démarre juste avant le Drop (a) ou à la partie B (b), et recommence ainsi à chaque ▶, alors que personne n’a choisi ce départ. Il ne revient au début qu’après une écoute jusqu’à la toute fin ou « Depuis le début ».
+- Vu : Le morceau démarre juste avant le Drop (a) ou à la partie B (b), et recommence ainsi à chaque ▶, alors que personne n’a choisi ce départ. (a) arrive aussi sans toucher « Écouter » : un morceau tout neuf se joue seul. Il ne revient au début qu’après une écoute jusqu’à la toute fin, « Depuis le début », un autre départ choisi ou une version restaurée.
 - Cause : `playSongPart` (`RhythmViewModel.kt:4262-4267`) note toujours `playFromChosen = index`, le départ « choisi à la main », même appelé par l’appli : `listenFromDrop` (`:4238`) et `setLoopPart(false)` (`:3480`). `toggleWholeSong` (`:10574`) relit cette mémoire. Contraire au commentaire `:3524-3528`. Continuer depuis la partie quand on coupe « ⟳ » est voulu (DECISIONS) ; seule la mémoire laissée derrière est fausse. Voisin 63 : autre cause.
 - Acceptation : Après une écoute lancée par l’appli ou une boucle coupée, ■ puis « ▶ le morceau » part de la mesure 1 ; une partie touchée à la main reste, elle, le départ.
 - Tests rouges : 
@@ -2951,7 +2951,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 ### C18-rythme-373 (gêne) « ▶ Depuis ma prise » laisse la boucle « ⟳ » allumée : le morceau tourne sur place et son bouton ne l’arrête plus
 - Écran : Rythme, « ▶ Depuis ma prise »
 - Gestes : Toucher « ▶ cette partie » (qui allume « ⟳ »), ■, puis « ▶ Depuis ma prise » ; toucher ensuite « ▶ le morceau » pour arrêter.
-- Vu : Le bouton « ▶ le morceau » relance le morceau à la mesure 1 au lieu de l’arrêter, et, si la partie dure plus que son motif, le morceau la répète sans fin au lieu de passer à la suivante.
+- Vu : Le bouton du morceau montre ▶ alors que le morceau joue : c’est « cette partie » qui montre ■. Toucher « ▶ le morceau » le relance à la mesure 1 au lieu de l’arrêter, et, si la partie dure plus que son motif, le morceau la répète sans fin au lieu de passer à la suivante.
 - Cause : `playFromTake` (`RhythmViewModel.kt:2217-2224`) appelle `playSongFrom` sans `loopPartOff()` (`:4247`), que les autres départs du morceau appellent. `toggleWholeSong` (`:10564`) lit encore la boucle, `loopNow` (`:4154`) aussi. Même oubli lu, pas joué, dans `listenPerformance` (`:6259-6263`, « Écouter » d’une prise du Live). Voisins 73 et 213 : autres causes.
 - Acceptation : Après « ▶ Depuis ma prise », le morceau avance de partie en partie et un toucher sur son bouton l’arrête, que « ⟳ » ait été allumé avant ou non.
 - Tests rouges : 
@@ -2959,37 +2959,53 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
   - `Cherche18RythmeDepartMorceauTest#theSongStartedFromMyTakeGoesOnToTheNextPart`
   - témoins verts : `Cherche18RythmeDepartMorceauTest#control_withoutALoopBeforeItsButtonStopsIt`, `#control_withoutALoopBeforeTheSongGoesOn`
 
-### C18-rythme-374 (gêne) « Normaliser » une prise douce la fait saturer
+### C18-rythme-374 (gêne) « Normaliser » une prise douce la pousse bien au-dessus du maximum
 - Écran : Rythme, piste audio, « Normaliser » (« Volume au max » en Mode simple)
 - Gestes : Enregistrer une prise douce au micro, puis toucher « Normaliser ».
-- Vu : La prise passe à près de quatre fois le niveau maximal (3,56 au plus fort, environ +11 dB) au lieu de rester juste sous le maximum.
-- Cause : La première prise reçoit un volume de clip de 1 à 4 (`RhythmViewModel.kt:2770-2772`). `normalizeAudio` (`:2896`) monte ensuite le fichier à 0,89, mais `putClip(… keep ?: clip)` (`:2871`) garde l’ancien volume : les deux gains se multiplient. Contraire à la KDoc (`:2895`, « Loudest point at -1 dBFS ») et à DECISIONS (« sans dépasser +3 dBFS en crête »). Voisins remix-110 et remix-129 : autres causes.
-- Acceptation : Après « Normaliser », le point le plus fort entendu d’une prise est juste sous le maximum, même si l’appli l’avait déjà remontée à l’enregistrement.
+- Vu : La prise est jouée trop fort : jusqu’à +11 dB au-dessus du maximum dans le pire cas (fichier à 0,89 et volume de clip ×4, soit 3,56), mesuré avant le limiteur de sortie, qui doit alors l’écraser.
+- Cause : La première prise reçoit un volume de clip de 1 à 4 (`RhythmViewModel.kt:2770-2772`). `normalizeAudio` (`:2896`) monte ensuite le fichier à 0,89, mais `putClip(… keep ?: clip)` (`:2871`) garde l’ancien volume : les deux gains se multiplient. Contraire à la KDoc (`:2895`, « Loudest point at -1 dBFS »). Voisins remix-110 et remix-129 : autres causes.
+- Acceptation : Après « Normaliser », le point le plus fort d’une prise, volume du clip compris, ne dépasse pas le plafond des prises (+3 dB, 1,41), même si l’appli l’avait déjà remontée à l’enregistrement.
 - Test rouge : `Cherche18RythmeVolumePriseTest#normaliseLeavesAQuietTakeUnderItsCeiling` (témoin vert `#control_aTakeAtItsPlainVolume`)
 
 ### C18-rythme-375 (détail) « Garder dans ma bibliothèque » oublie le volume de la prise
 - Écran : Rythme, piste audio, « Garder dans ma bibliothèque »
 - Gestes : Enregistrer une prise douce (l’appli la remonte), puis « Garder dans ma bibliothèque » et la rejouer depuis « Mes sons ».
-- Vu : Le son gardé est quatre fois plus faible que sur la piste (0,2 au plus fort, contre 0,8 entendu).
-- Cause : `RhythmViewModel.kt:3149-3172` écrit le fichier brut : `clip.gain`, `fadeIn` et `fadeOut` ne sont pas lus, alors que la KDoc promet « its sound file as it plays ».
+- Vu : Le son gardé est plus faible que sur la piste, jusqu’à quatre fois (0,2 au plus fort, contre 0,8 entendu).
+- Cause : `RhythmViewModel.kt:3149-3172` écrit le fichier brut : `clip.gain`, `fadeIn` et `fadeOut` ne sont pas lus, alors que la KDoc promet « its sound file as it plays » (volume joué par le test, fondus lus seulement).
 - Acceptation : Un son gardé depuis une piste audio se rejoue au volume, et avec les fondus, entendus sur la piste.
 - Test rouge : `Cherche18RythmeVolumePriseTest#aKeptTakeSoundsAsLoudAsOnItsTrack` (témoin vert `#control_aKeptTakeAtItsPlainVolume`)
 
 ### C18-rythme-376 (gêne) Le conseil du mixage prend « Kick 2 » pour la basse
 - Écran : Mix, conseils
-- Gestes : Kit ordinaire, des coups sur « Kick » et « Kick 2 », aucune basse dans le morceau ; ouvrir les conseils du mixage.
+- Gestes : Kit ordinaire, des coups sur « Kick » et « Kick 2 », aucune basse dans le morceau ; dans le mixage, ouvrir les sons de la batterie et monter « Kick 2 » d’au moins 2 dB ; lire les conseils.
 - Vu : « La basse et le kick se gênent. », avec le bouton « Baisser la basse un peu » : il n’y a pas de basse, et c’est la deuxième grosse caisse qui baisserait.
 - Cause : `GuideTracks.kt:128-129` range le pad 2 (`BASS_808_LANE`) dans la famille basse sans regarder `padVoices` ; `MixTips.kt:38-57` s’y fie. Le jumeau `bassChannels()` (`TrackRoles.kt`) filtre bien sur `PadVoice.BASS_808`. Même racine, lu et pas joué : « Écouter seul » d’une carte de basse (`AloneListen.kt:87-92`).
-- Acceptation : Sans basse ni 808, aucun conseil ne parle de la basse ; avec une 808 sur ce pad, le conseil reste.
+- Acceptation : Sans basse ni 808 (ni voix 808, ni son de 808 posé), aucun conseil ne parle de la basse ; avec une 808 sur ce pad, le conseil reste.
 - Test rouge : `Cherche18RythmeModelBasseKick2Test#aSecondKickIsNotCalledTheBass` (témoin vert `#control_an808OnThatPadIsTheBass`)
 
 ### C18-rythme-377 (gêne) Une piste gelée se coupe net à la fin du morceau
 - Écran : Rythme, menu de la piste, « Geler la piste » ; export
-- Gestes : Un morceau qui finit sur une note à longue traîne ; « Geler la piste », puis exporter ou écouter jusqu’au bout.
-- Vu : La dernière note s’arrête d’un coup : 50 à 300 ms après la fin, la piste vivante sonne encore (0,19 au plus fort), la piste gelée est à zéro. Geler devait ne rien changer au son.
+- Gestes : Mode Pro, un morceau qui s’arrête à la fin (réglage de départ) sur une note à longue traîne ; « Geler la piste », puis exporter ou écouter jusqu’au bout.
+- Vu : La dernière note s’arrête d’un coup : 50 à 300 ms après la fin, la piste vivante sonne encore (0,19 au plus fort), la piste gelée est à zéro. Geler devait ne rien changer au son. Export joué par le test ; écoute en direct lue seulement (même arrêt).
 - Cause : Le gel rend bien une seconde de traîne, mais l’arrêt du transport coupe les clips audio en 5 ms (`AudioTracks.cpp`, `stop()` ; `declick_`, `AudioTracks.h:35`), à l’export aussi (`OfflineRenderer.cpp`, `renderEngine`, `SetTransport 0` à la dernière image du morceau). Un ■ touché à la main doit, lui, continuer de couper tout de suite.
 - Acceptation : Un morceau avec une piste gelée finit comme avec la piste vivante : la dernière note s’éteint d’elle-même.
 - Test rouge : `engine/host-tests/cherche18_rythme_main.cpp`, `aFrozenTrackRingsOnAfterTheSongLikeTheTrack` (témoin vert dans le même programme ; hors de `CMakeLists.txt` exprès, commande en tête de ce rapport)
+
+### C18-rythme-378 (gêne) Une mesure rechantée après « Normaliser » revient bien plus basse que ses voisines
+- Écran : Rythme, piste audio, « Normaliser » puis « Refaire un passage »
+- Gestes : Enregistrer une prise douce, toucher « Normaliser », puis refaire une seule mesure à la même distance du téléphone.
+- Vu : La mesure rechantée est 11 dB sous les autres (0,25 contre 0,89 mesurés). Le volume du clip monte les deux ensemble : rien à l'écran ne rattrape l'écart.
+- Cause : « Normaliser » amplifie le fichier et ne garde nulle part le gain appliqué (`audio/AudioEdits.kt:8-13`, `RhythmViewModel.kt:2896`) ; `placePunch` (vers `:2808-2816`) colle ensuite le micro brut dans ce fichier amplifié, et `AudioEdits.punch` (`:99-132`) ne fait que des fondus. Voisin 374 (volume du clip multiplié) : le réparer en touchant au volume plutôt qu'au fichier règlerait les deux.
+- Acceptation : Après « Normaliser », une mesure refaite à la même distance s'entend au niveau des mesures gardées.
+- Test rouge : `Cherche18RythmeCoupeTest#aBarSungAgainAfterNormaliseIsAsLoudAsItsNeighbours` (témoin vert `#control_aBarSungAgainAlone`)
+
+### C18-rythme-379 (gêne) « Garder la sélection » déplace une boucle qui suit le tempo
+- Écran : Rythme, piste audio, « Garder la sélection »
+- Gestes : Projet à 90 BPM ; une boucle de deux mesures faite à 120, « suit le tempo » ; ne garder que sa deuxième moitié.
+- Vu : La mesure gardée ne joue plus à sa place : elle part au pas 12 au lieu du pas 16, une noire trop tôt.
+- Cause : `trimAudio` (`RhythmViewModel.kt:2899-2905`) compte la coupe en secondes du fichier non étiré, et `afterCutStart` (`PM/AudioTracks.kt:183-190`) la convertit au tempo du projet sans regarder `fit`, contre sa KDoc (« what remains stays where it was heard »). Voisin 22 (`fit` oublié ailleurs) ; signalé non joué par la zone remix, « Vu ailleurs ».
+- Acceptation : Après « Garder la sélection », ce qui reste d'une boucle qui suit le tempo joue exactement où on l'entendait, à tout tempo.
+- Test rouge : `Cherche18RythmeCoupeTest#theHalfKeptOfALoopThatFollowsTheTempoStaysOnItsBar` (témoin vert `#control_atTheLoopsOwnTempo`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -3044,4 +3060,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 24 graves, 230 gênes, 118 détails, 22 soupçons
+Total : 24 graves, 232 gênes, 118 détails, 22 soupçons

@@ -252,6 +252,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_intro2",
+          "text": "Écoute l'Intro 2 : le clap, la caisse et la basse arrivent.",
+          "why": "Une brique de plus toutes les 8 ou 16 mesures : l'énergie monte sans qu'on s'en rende compte.",
+          "check": "listen",
+          "listen": "parts:kick,clap,open_hat,hat,snare,perc,bass"
+        },
+        {
           "id": "map_drop",
           "text": "Écoute le Drop : le hoover arrive, tout joue.",
           "why": "Le riff n'arrive qu'après 32 mesures : on l'attend, il frappe.",
@@ -263,6 +270,20 @@
           "text": "Écoute le Break : sans kick ni basse, le hoover seul avec les charleys.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : la 909 seule.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:kick,clap,hat,open_hat,snare"
         },
         {
           "id": "map_phrases",

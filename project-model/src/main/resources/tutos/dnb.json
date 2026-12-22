@@ -368,6 +368,13 @@
           "listen": "part:Drop 2"
         },
         {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
+        },
+        {
           "id": "map_phrases",
           "text": "Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie.",
           "why": "Les DJ comptent en phrases de 8 mesures : le Drop tombe toujours au début d'une phrase (l'Intro et sa Montée font 24 + 8 = 32 mesures).",

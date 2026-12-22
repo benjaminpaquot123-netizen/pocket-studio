@@ -191,6 +191,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_intro2",
+          "text": "Écoute l'Intro 2 : le clap, le charley ouvert et la 303 arrivent.",
+          "why": "Une brique de plus toutes les 8 ou 16 mesures : l'énergie monte sans qu'on s'en rende compte.",
+          "check": "listen",
+          "listen": "parts:kick,clap,open_hat,hat,acid"
+        },
+        {
           "id": "map_drop",
           "text": "Écoute le Drop : la ride arrive, la 303 s'ouvre en grand.",
           "check": "listen",
@@ -202,6 +209,27 @@
           "why": "La 303 seule, c'est le moment où la salle crie.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_montee",
+          "text": "Écoute la Montée : le clap va de plus en plus vite, puis tout se tait un temps.",
+          "why": "La tension monte parce que tout s'accélère.",
+          "check": "listen",
+          "listen": "part:Montée"
+        },
+        {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : le kick, les charleys et la 303.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:kick,hat,acid"
         },
         {
           "id": "map_phrases",

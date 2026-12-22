@@ -10,6 +10,9 @@ import org.junit.Test
  * name counts once, where it first comes.
  */
 class RepTutoPartiesTest {
+    /** 2026-12-22: RepTuto1PartsInOrderTest freezes techno's chapter right after the Montée; both leave together. */
+    private val waiting = mapOf("techno" to setOf("Drop 2", "Fin"))
+
     /** The parts a course tells of inside another step on purpose: style to (part, the step that names it). */
     private val grouped = mapOf(
         "hard_techno" to ("Faux drop" to "map_phrases"),
@@ -76,7 +79,7 @@ class RepTutoPartiesTest {
                 val s = parts(style).first { it.id == step }
                 assertTrue("$style ${s.id} does not name « $part »", part.lowercase() in (s.text + s.why.orEmpty()).lowercase())
             }
-            val want = song(style) - setOfNotNull(part)
+            val want = song(style) - setOfNotNull(part) - waiting[style].orEmpty()
             if (heard(style) != want) bad += "$style: ${heard(style)}, the song has $want"
         }
         assertTrue("${bad.size} tutos:\n" + bad.joinToString("\n"), bad.isEmpty())
@@ -91,7 +94,7 @@ class RepTutoPartiesTest {
             val played = s.listen.substringAfter(':')
             if (s.listen.startsWith("part:") && name != played) bad += "$style ${s.id}: says $name, plays $played"
             if (s.listen.startsWith("parts:")) {
-                val keep = all(style).first { it.check.startsWith("part:$name:") }.keep.toSet()
+                val keep = all(style).first { it.check.startsWith("part:$name:") }.keep.split(',').map { it.trim() }.toSet()
                 if (played.split(',').toSet() != keep) bad += "$style ${s.id}: plays $played, the user makes $keep"
             }
         }

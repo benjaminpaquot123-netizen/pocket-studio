@@ -287,6 +287,13 @@
           "listen": "part:Intro"
         },
         {
+          "id": "map_intro2",
+          "text": "Écoute l'Intro 2 : la basse et les accords arrivent.",
+          "why": "Une brique de plus toutes les 8 ou 16 mesures : l'énergie monte sans qu'on s'en rende compte.",
+          "check": "listen",
+          "listen": "parts:kick,clap,open_hat,hat,bass,pad"
+        },
+        {
           "id": "map_montee",
           "text": "Écoute la Montée : sans kick, le clap va de plus en plus vite, les accords s'ouvrent, puis tout se tait un temps.",
           "why": "La pause d'un temps avant le Drop, c'est le moment où toute la salle retient son souffle.",
@@ -305,6 +312,20 @@
           "why": "Le Break est long en trance (24 mesures) : c'est le moment de l'émotion.",
           "check": "listen",
           "listen": "part:Break"
+        },
+        {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "part:Fin"
         },
         {
           "id": "map_phrases",

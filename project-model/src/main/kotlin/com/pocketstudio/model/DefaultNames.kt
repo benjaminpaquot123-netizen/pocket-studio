@@ -34,6 +34,8 @@ object DefaultNames {
                 "Synthé", "Basse", "Nappe", "Lead", "Batterie", ACID, "Remix", "Piste", "Sample",
                 "Son importé", "Morceau 1 mesure", "Voix", SimpleMelody.NAME, StarterWizard.RISER_TRACK, StarterWizard.OLD_RISER_TRACK, StarterWizard.SUB_TRACK, StarterWizard.SUB_DROP_TRACK,
                 StarterWizard.COUNTER_TRACK, PADS_LIVE,
+                // REP-ASSISTANT, T12-25, T17-108: the other tracks the assistant makes.
+                StarterWizard.DOUBLE_TRACK, StarterWizard.TEXTURE_TRACK, StarterWizard.LOOP_TRACK,
             ) + TrackKind.entries.map { it.trackName } + StarterWizard.CHORD_TRACK_NAMES + Demos.ALL.map { it.first } + StarterWizard.STYLES.map { it.name } +
                 // The ready-to-play live pads and the party sounds put on a pad (Benjamin's list n° 12).
                 LiveStarter.PADS.map { it.name } + PartySounds.ALL.map { it.name } +

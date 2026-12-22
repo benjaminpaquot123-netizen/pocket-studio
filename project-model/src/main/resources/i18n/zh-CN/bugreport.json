@@ -11,7 +11,6 @@
   "Ajouter une capture": "添加截图",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "已添加 %1$d / %2$d 张图片。“截图”：去要展示的界面，然后点 📸。",
   "%1$d / %2$d images : c'est le maximum.": "%1$d / %2$d 张图片：已达上限。",
-  "Joindre le projet": "附上项目",
   "« %s » : le fichier du morceau, sans ses sons": "“%s”：歌曲文件，不含音色",
   "Ce qui sera envoyé": "将发送的内容",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "不会自动发送任何东西：“分享”会打开 Android 的菜单，由你选择发给谁。",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "最近 %1$d 个界面和操作，以及 %2$d 个错误",
   "Le rapport du plantage de la dernière fois": "上次崩溃的报告",
   "Captures d'écran : %d": "截图：%d",
-  "Le projet « %s » (sans ses sons)": "项目“%s”（不含音色）",
   "La capture n'a pas marché.": "截图失败了。",
   "Une image n'a pas pu être ajoutée.": "有一张图片无法添加。",
   "Rapport de bug": "Bug 报告",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "无法准备报告。",
   "Voir le rapport tel qu'il partira": "查看将要发送的报告",
   "Masquer le rapport": "隐藏报告",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "当前项目的名称和设置（风格、速度、位置）",
   "%d images au plus : les autres ne sont pas ajoutées.": "最多 %d 张图片：其余的不会添加。"
 }

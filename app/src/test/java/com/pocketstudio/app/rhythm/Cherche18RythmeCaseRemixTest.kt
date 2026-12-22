@@ -118,7 +118,7 @@ class Cherche18RythmeCaseRemixTest {
         val dir = StemStore.dirFor(app, "song-d2")
         dir.mkdirs()
         listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
-        return StemStore.commit(dir, "Boys", 20.0, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
+        return StemStore.commit(dir, "Titre", 20.0, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
     }
 
     private fun open(id: String): RhythmViewModel {
@@ -243,4 +243,27 @@ class Cherche18RythmeCaseRemixTest {
 
     @Test
     fun control_aRemixCellIsHeardAfterOpeningWithoutTheSong() { reopened(songGone = true, slow = false); assertHeard() }
+
+    // The notice « Les pistes de … ne sont plus sur l'appareil », read once and closed.
+
+    private fun noticesWhileChangingScene(songGone: Boolean): List<String> {
+        val vm = reopened(songGone, slow = false)
+        vm.duplicateScene()
+        idle(2000)
+        val said = mutableListOf<String>()
+        for (scene in listOf(0, 1, 0)) {
+            vm.dismissNotice()
+            vm.selectScene(scene)
+            Thread.sleep(300)
+            idle(2000)
+            vm.notice.value?.let { said += it }
+        }
+        return said
+    }
+
+    @Test
+    fun theSongsAbsenceIsNotSaidAgainAtEachScene() = org.junit.Assert.assertEquals(emptyList<String>(), noticesWhileChangingScene(songGone = true))
+
+    @Test
+    fun control_changingSceneSaysNothing() = org.junit.Assert.assertEquals(emptyList<String>(), noticesWhileChangingScene(songGone = false))
 }

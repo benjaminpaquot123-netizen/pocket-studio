@@ -1261,6 +1261,14 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : « Refaire » réenregistre sur la piste de la prise, quelle que soit la piste choisie.
 - Test rouge : `Cherche18RythmeRepriseTest#aTakeDoneAgainFromAnotherTrackIsOnItsOwnTrack` (témoin : `#control_aTakeDoneAgainIsOnItsTrack`)
 
+### C18-rythme-162 (gêne) « Les pistes ne sont plus sur l'appareil » revient à chaque changement de scène
+- Écran : Tous les onglets, projet dont le morceau séparé n'est plus sur le téléphone
+- Gestes : Ouvrir un projet dont les pistes du Remix ont été effacées (ou un projet reçu), fermer le message, changer de scène.
+- Vu : Le même message revient à chaque changement de scène ; il revient aussi à la lecture du code en déplaçant ou dupliquant une scène et en lançant le Live.
+- Cause : `rhythm/RhythmViewModel.kt:6669` (`pushRemix` relance `loadStems` à chaque renvoi complet du projet tant que rien n'est chargé) et `:6728-6736` (chaque échec redit le message) ; `:3697` (`selectScene` renvoie tout).
+- Acceptation : Le message est dit une fois à l'ouverture ; changer de scène ne le redit pas.
+- Test rouge : `Cherche18RythmeCaseRemixTest#theSongsAbsenceIsNotSaidAgainAtEachScene` (témoin : `#control_changingSceneSaysNothing`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1295,4 +1303,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 12 graves, 97 gênes, 49 détails, 16 soupçons
+Total : 12 graves, 98 gênes, 49 détails, 16 soupçons

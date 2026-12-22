@@ -678,6 +678,63 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Un seul ↶ défait tout l'envoi : le son et la grille agrandie. »
 - Test : `Cherche18RemixVersLeLiveTest#oneUndoTakesTheWholeGestureBack`
 
+### C18-remix-97 (grave) : « Juste la voix sur mon beat » joue la voix sans le beat
+- Écran : Remix, « Jouer avec mon morceau ». Gestes : un beat dans la brique A, morceau sans parties ; Sons › Remix › une chanson séparée › « Jouer avec mon morceau » › « Juste la voix sur mon beat » › « Mettre dans mon projet » (« Faire des briques avec ses parties » est déjà coché) ; ▶.
+- On voit : le morceau joue les parties de la chanson sur des briques neuves et vides : la voix est seule, le beat de la brique A n'est dans aucune partie. Le choix qui promet le beat est justement celui qui l'enlève. Même chose avec « Toute la chanson ».
+- Cause : `PM/SongSections.kt:102-117` (`withSongSections` ne prend que des briques vides), `PM/SongSections.kt:144` (case cochée dès que le morceau n'a pas de parties).
+- Acceptation : « Quand je mets juste la voix sur mon beat, ▶ joue mon beat sous la voix, sans rien décocher. »
+- Test : `Cherche18RemixVoixSurMonBeatTest#theVoiceAloneOnMyBeatIsHeardWithMyBeat` ; `#theWholeSongFromBriqueAIsHeardWithMyBeat`
+
+### C18-remix-98 (gêne) : Sub et « Basse 2 » ne suivent plus une prise corrigée
+- Écran : Clavier, piste avec une piste liée (Sub ou Basse 2). Gestes : enregistrer une prise, « Arrêter », puis « Remettre en rythme » ou « Refaire » ; ou « Garder ce que je viens de jouer ».
+- On voit : la piste liée garde les anciennes notes : elle joue à côté de la mélodie, ou une prise jetée continue de sonner dessous. Le lien demande deux pistes égales : ensuite, plus rien ne la fait suivre.
+- Cause : `rhythm/RhythmViewModel.kt:9946` (`editTakeNotes`), `:10002` (`removeTake`), `:10195` (`keepPlayed`) n'appellent pas `LinkedNotes.sync`, alors que `editTrackNotes` (`:8235`) et `followTakeNotes` (`:8249`) le font.
+- Acceptation : « Quoi que je fasse de ma prise, la piste liée joue les mêmes notes. »
+- Test : `Cherche18RemixPriseArretTest#theSubFollowsTheTakePutInTime` ; `#theSubLetsGoOfTheTakeRedone` ; `#theSubFollowsWhatIsKeptAfterwards`
+
+### C18-remix-99 (gêne) : une prise sur une piste gelée s'écrit sans qu'on l'entende
+- Écran : Clavier, piste gelée. Gestes : « Enregistrer », jouer, « Arrêter », ▶.
+- On voit : les notes s'écrivent en silence dans la piste gelée ; le morceau joue toujours l'ancien son gelé, sans un mot. Avec une boucle d'une mesure, l'appli dit « Piste gelée… » mais la prise part quand même.
+- Cause : `rhythm/RhythmViewModel.kt:9606` (`recordNoteOn`), `writeNoteOff` et `recordTake` sans `Freeze.isFrozen` ; `:9454-9460` (`toggleRecord`) ; ● toujours actif (`record/RecordBar.kt:463`).
+- Acceptation : « Sur une piste gelée, ● me dit de la dégeler d'abord et n'enregistre rien. »
+- Test : `Cherche18RemixPriseArretTest#aTakeOnAFrozenTrackIsRefusedAndSaysWhy`
+
+### C18-remix-100 (gêne) : « Importer des notes » remplace l'air d'une autre piste
+- Écran : Clavier, « Importer des notes ». Gestes : piste 1 › Notes › Importer des notes › Un son (ou Au micro) ; pendant l'attente, toucher la piste 2.
+- On voit : les notes trouvées arrivent sur la piste 2 et remplacent son air ; la piste 1 reste comme avant. Si la piste 2 est gelée, les notes trouvées sont perdues.
+- Cause : `rhythm/RhythmViewModel.kt:8180-8218` : la piste n'est lue qu'à la fin, par `editNotes` (`:8221-8229`).
+- Acceptation : « Les notes trouvées arrivent sur la piste où je les ai demandées, même si j'en regarde une autre. »
+- Test : `Cherche18RemixNotesImporteesTest#theNotesGoOnTheTrackTheyWereAskedForEvenIfAnotherIsShownMeanwhile`
+
+### C18-remix-101 (détail) : ■ coupe à un pas la note encore tenue
+- Écran : Clavier. Gestes : « Enregistrer », tenir une touche une mesure, puis ■ (ou la barre d'espace) sans la lâcher.
+- On voit : la note gardée dure un seul pas au lieu d'une mesure. Avec « Arrêter » de la barre de prise, la longueur est juste.
+- Cause : `rhythm/RhythmViewModel.kt:10635` (`toggleTransport` éteint la lecture avant `stopRecordingTake`, `:10657`), `:9561` (plus de position), `:9655` (`writeNoteOff` écrit un pas).
+- Acceptation : « La note que je tiens quand j'arrête la musique garde sa vraie longueur. »
+- Test : `Cherche18RemixPriseArretTest#aKeyHeldWhenTheMusicStopsKeepsItsLength`
+
+### C18-remix-102 (détail) : « Garder ce que je viens de jouer » double une prise déjà gardée
+- Écran : Clavier. Gestes : ▶ › « Enregistrer » › jouer › « Arrêter » › « Remettre en rythme » › rejouer une note › « Garder ce que je viens de jouer ».
+- On voit : les notes de la prise reviennent une seconde fois, à côté de celles remises en rythme : on entend un bégaiement.
+- Cause : `rhythm/RhythmViewModel.kt:10170` (`playedNoteOn` remplit la mémoire aussi pendant une prise).
+- Acceptation : « Garder ce que je viens de jouer n'ajoute que ce qui n'est pas déjà dans ma prise. »
+- Test : `Cherche18RemixPriseArretTest#whatIsKeptAfterwardsDoesNotDoubleTheTakeAlreadyKept`
+- Déjà réparé sur la tête finie de REP-T17-PRISES, pas encore fusionnée (test rejoué vert le 2026-12-22) : à rejouer d'abord.
+
+### C18-remix-103 (détail) : 303 : bouton tourné pendant la prise, « Rien n'a été joué »
+- Écran : 303, morceau qui a déjà seize courbes. Gestes : « Enregistrer », tourner Coupure, « Arrêter ».
+- On voit : la carte dit « Rien n'a été joué » ; la vraie raison (plus de place pour une courbe) n'est pas dite, alors qu'elle l'est quand on demande la courbe à la main.
+- Cause : `rhythm/RhythmViewModel.kt:6482` (`recordGesture` sort sans rien dire), `:9912` (`takeEnded`) ; limite `PM/Automation.kt:314` ; le bon message : `rhythm/RhythmViewModel.kt:11771`.
+- Acceptation : « Si le bouton que je tourne ne peut pas être gardé, l'appli me dit pourquoi. »
+- Test : `Cherche18RemixPriseArretTest#anAcidTakeWithNoCurveLeftSaysWhy`
+
+### C18-remix-104 (détail) : 303 : « Refaire » ne remet pas le bouton
+- Écran : 303. Gestes : « Enregistrer », tourner Coupure, « Arrêter », « Refaire ».
+- On voit : la courbe s'en va mais le bouton reste où la prise jetée l'avait mis : le son de départ est perdu.
+- Cause : `rhythm/RhythmViewModel.kt:10032` (`removeTake` ne rend que les courbes), `:10412` (`setAcidSound` a écrit le son).
+- Acceptation : « Refaire remet la 303 comme avant la prise, bouton compris. »
+- Test : `Cherche18RemixPriseArretTest#redoingAnAcidTakePutsTheKnobBackToo`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -703,6 +760,12 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 21. « Retoucher » un bout dont les pistes ne se chargent pas, puis découper une autre chanson : « Retour » ouvrirait l'atelier de la première (`remix/RemixScreen.kt`, `cutBack`).
 22. Atelier vide avec des chansons séparées mais aucune dans le morceau : « Découper une chanson » ne ferait que fermer l'atelier (`remix/RemixScreen.kt:336-342`) ; voulu ou non, à trancher.
 23. Générer un son : « Pad N » et « Piste audio » sans un mot de réussite (`ui/AppRoot.kt:4017-4021`), et « Générer un autre essai » remplace le précédent sans retour (`generate/GenerateViewModel.kt:150`) ; voulu ou non, à trancher.
+24. Micro annulé puis ● touché de nouveau dans la seconde : la seconde prise partirait sans micro ou serait refusée (`rhythm/RhythmViewModel.kt`) ; non jouable sans vrai micro.
+25. « Garder ce que je viens de jouer » aux pads, boucle d'une mesure : plusieurs mesures jouées se replient sur une seule (DECISIONS.md:474 ne tranche pas) ; voulu ou non, à trancher.
+26. Chanson en attente d'être posée dont les pistes sont illisibles : rien n'est dit (`ui/AppRoot.kt:1646-1650`).
+27. Accueil, « Remixer une chanson » : après un choix de fichier annulé, l'attente resterait armée (`remix/RemixFromHome.kt:205-245`, `startedHere`).
+28. « Faire des briques avec ses parties » sans assez de briques libres : rien ne se fait et rien n'est dit (`PM/SongSections.kt`, `withSongSections` rend `null`).
+29. Tempo changé pendant l'enregistrement d'une case du Live au micro : le son serait coupé avec le tempo de la fin et daté avec celui du début (`rhythm/RhythmViewModel.kt`, `placeMicTake`).
 
 ## Vu ailleurs
 - Morceau, appui long sur une piste séparée : à 32 bouts, « Couper … à la mesure N » reste actif et ne fait rien (`session/TimelineScreen.kt:1953-1957`, `StemEdits.kt:44`). Lu, non joué.

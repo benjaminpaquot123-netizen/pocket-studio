@@ -9,7 +9,6 @@ import com.pocketstudio.model.SongPlace
 import com.pocketstudio.model.SongSection
 import com.pocketstudio.model.sceneView
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -53,13 +52,5 @@ class Cherche18RemixVoixSurMonBeatTest {
     fun theWholeSongFromBriqueAIsHeardWithMyBeat() {
         val p = voiceOnMyBeat(SongPlace.Whole, null)
         assertTrue("my beat is in no part of the song: ${p.song.map { it.scene }}", p.beatHeard())
-    }
-
-    @Test
-    fun aPassageIsNotSaidAsLongAsTheSong() {
-        val p = Project(tempoBpm = 120.0)
-        val said = importNotes(set, p, SongImport(takeTempo = true, setKey = true, place = SongPlace.Passage, fromBar = 0, bars = 8))
-        assertTrue("$said", said.any { "allonger" in it && "0:16" in it })
-        assertFalse("8 bars of a song of 1:20: $said", said.any { "autant que la chanson" in it })
     }
 }

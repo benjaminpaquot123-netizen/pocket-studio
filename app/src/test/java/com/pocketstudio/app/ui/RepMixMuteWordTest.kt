@@ -54,6 +54,16 @@ class RepMixMuteWordTest {
         }
     }
 
+    /** Fresh review: on a track that plays, German read « Stumm », Italian « Muto »: the word of the state it is not in. */
+    @Test
+    fun aTrackThatPlaysIsNeverCalledMuted() {
+        val bad = Lang.entries.filter { l ->
+            I18n.lang = l
+            MuteSolo.muteCaption(false) == com.pocketstudio.model.i18n.tr("Muet")
+        }
+        assertTrue("a track that plays reads « muted » in ${bad.map { it.code }}", bad.isEmpty())
+    }
+
     /** Under the Mix's narrow button too (30 dp), each word is whole at 7 sp or more and never widens it (it would push the ▶ beside it). */
     @Test
     fun theWordIsWholeUnderANarrowButtonInEveryLanguage() {

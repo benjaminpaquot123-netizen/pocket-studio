@@ -1717,11 +1717,11 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Je passe à une autre piste : la liste s'ouvre sur la famille de son instrument, sa tuile marquée.
 - Test rouge : Cherche18RythmePageTest#theListShowsTheInstrumentOfTheTrackShown
 
-### C18-rythme-219 (grave) « Refaire » un passage, appli fermée : la voix n'est plus que le passage refait
+### C18-rythme-219 (gêne) « Refaire » un passage, appli fermée : la voix n'est plus que le passage refait
 - Écran : Pistes audio, « Refaire »
 - Gestes : Une piste porte une voix de 4 mesures. « Refaire » la mesure 2, puis fermer l'appli pendant l'enregistrement, ou pendant « Écriture de la prise… ». Rouvrir le projet.
 - Vu : La piste ne joue plus que le nouvel enregistrement, dans une boucle recalculée sur sa longueur ; le reste de la voix ne sonne plus. L'appli dit pourtant « Ta dernière prise a été gardée ». L'ancienne voix reste dans « Prises ».
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2661-2690` (`takeRequest` note la prise remplacée, jamais le passage) et `:12887` ; `PendingTake` (`project-model/src/main/kotlin/com/pocketstudio/model/Takes.kt:28-45`) n'a pas de champ pour le passage ; à la réouverture `withTake` (`Takes.kt:51`) remplace tout le clip, alors que `placePunch` raccorde les deux.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2661-2690` (`takeRequest` note la prise remplacée, jamais le passage) et `:12883-12886` (l'appli qui se ferme finit la prise ainsi) ; `PendingTake` (`project-model/src/main/kotlin/com/pocketstudio/model/Takes.kt:28-45`) n'a pas de champ pour le passage ; à la réouverture `withTake` (`Takes.kt:51`) remplace tout le clip, alors que `placePunch` (`RhythmViewModel.kt:2798`) raccorde les deux.
 - Acceptation : Je refais une mesure et l'appli se ferme : à la réouverture, ma voix est entière, avec la mesure refaite à sa place (ou ma voix d'avant, la nouvelle prise rangée dans « Prises »).
 - Tests rouges : `Cherche18RythmeFermeTest#aPassageSungAgainKeepsTheRestOfTheVoiceWhenTheAppCloses`, `#aPassageSungAgainKeepsTheRestOfTheVoiceWhenTheAppClosesDuringTheRecording`
 
@@ -1737,7 +1737,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Mixeur, export « Piste par piste »
 - Gestes : Lancer « Piste par piste », puis « Annuler » pendant que les fichiers se rangent, un premier fichier étant déjà copié.
 - Vu : L'appli ne montre aucun résultat, mais des pistes sont dans Musique › BenStudio et dans « Mes fichiers ». Recommencer en ajoute un second jeu.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12697-12703` (copie fichier par fichier) et `:12719-12727` (l'annulation n'efface que les fichiers du cache) ; `copyToMusic` (`app/src/main/java/com/pocketstudio/app/export/WavExporter.kt:67-103`) ne rend pas l'adresse de la copie.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12697-12703` (copie fichier par fichier) et `:12722-12725` (l'annulation n'efface que les fichiers du cache) ; `copyToMusic` (`app/src/main/java/com/pocketstudio/app/export/WavExporter.kt:67-103`) ne rend pas l'adresse de la copie. Noté sans preuve ni lot dans `docs/REVIEW.md:886` (« Mineurs restants ») ; ici il est joué.
 - Acceptation : J'annule l'export : rien n'en reste dans « Mes fichiers ».
 - Test rouge : Cherche18RythmePistesSepareesTest#aCancelledExportLeavesNothingInMyFiles
 
@@ -1745,7 +1745,7 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Mixeur, export « Piste par piste »
 - Gestes : Nommer une piste « हिंदी », puis « Piste par piste ».
 - Vu : Le fichier dit « ह-द » : les signes voyelles deviennent un tiret. Le nom du projet, dans le même nom de fichier, est juste.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt:71` (`[^\\p{L}\\p{N}]+` oublie `\\p{M}`, que `WavExporter.fileName` garde exprès).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/StemExports.kt:71` (`[^\p{L}\p{N}]+` oublie `\p{M}`, que `WavExporter.fileName` garde exprès).
 - Acceptation : Une piste nommée « हिंदी » donne un fichier qui porte ce nom, entier.
 - Test rouge : Cherche18RythmePistesSepareesTest#theFileSaysTheTracksNameInHindi
 
@@ -1776,6 +1776,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S16. Figer une piste peut finir sans figer et sans rien dire (RVM, vers 11680, `?: q`).
 - S19. Une prise Live sans aucune partie écrite peut laisser des notes très douces sans étape d'annulation (`finishPerformance`).
 - S20. « Importer des notes » tombe sur une autre piste si on en change pendant le choix du fichier (même famille que 65).
+- S21. « Notes depuis le son » écrit sa mélodie dans la partie et la piste montrées à l'arrivée, pas dans celles du départ (`RhythmViewModel.kt:8210`, même famille que 212) : la reconnaissance ne tourne pas sur machine, donc pas joué.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
@@ -1786,6 +1787,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Bibliothèque, « Supprimer le pack ? » (prouvé rouge) : pour un vrai instrument, le message promet « Tes projets gardent ceux qu'ils utilisent », alors qu'un projet ne garde que le nom de l'instrument et retombe sur le synthé (`multiManifest`, RVM:3309). Cause : `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt:547`. Acceptation : supprimer un vrai instrument dit que les pistes qui l'utilisent joueront leur synthé jusqu'au prochain téléchargement (phrase neuve à traduire dans `project-model/src/main/resources/i18n/*/home.json`). Test rouge : `Cherche18RythmeVraisInstrumentsTest#deletingAnInstrumentDoesNotPromiseThatProjectsKeepIt`.
 
 - Pads live (prouvé rouge) : en 5/4, 6/4 ou 7/4, une prise de 16 mesures mise sur un pad est coupée à 64 temps, donc avant sa fin, sans un mot. Cause : `app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt:226` borne à `LivePads.MAX_BEATS`, alors que la prise accepte 16 mesures (`:255`). Acceptation : ma prise s'entend jusqu'à sa dernière mesure. Test : `Cherche18RythmeLongueursTest#aLongTakeInFiveFourKeepsItsLastBarsOnItsPad`.
+- Mixeur, courbes le long du morceau (lu, pas prouvé) : « 1 point par temps (¼ de mesure) » se lit aussi en 3/4 et en 5/4, où un temps n'est pas un quart de mesure. Cause : `app/src/main/java/com/pocketstudio/app/mixer/AutomationCard.kt:609` et `:618`.
 
 ## Pas regardé
 
@@ -1796,4 +1798,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 17 graves, 137 gênes, 66 détails, 15 soupçons
+Total : 16 graves, 138 gênes, 66 détails, 16 soupçons

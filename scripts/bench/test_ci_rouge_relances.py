@@ -139,6 +139,13 @@ class RelancesTest(unittest.TestCase):
         self.assertIn("ROUGE a.One#t", out)
         self.assertIn("relances : pas lues", out)
 
+    def test_a_run_from_before_the_numbered_attempts_says_so(self):
+        self.report(f"unit-test-reports/{MERGED.format(3)}", "a.One", t=RED.format("boom"))
+        out = self.read(GH_ATTEMPTS="2")
+        self.assertIn("ROUGE a.One#t", out)
+        self.assertIn("2 tentatives sans numéro dans leurs artefacts", out)
+        self.assertNotIn("sans numéro", self.read(GH_ATTEMPTS="1"))
+
     def test_a_folder_downloaded_by_hand(self):
         self.report(f"tests-shard-3-essai-2/{XML}", "a.One", t=RED.format("boom"))
         self.report(f"tests-shard-3-essai-10/{XML}", "a.One", t="")

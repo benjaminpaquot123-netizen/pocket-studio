@@ -619,20 +619,24 @@ private fun PanelRail(ui: LiveScreenUi, onTab: (LivePanelTab) -> Unit, immersive
             val label = tabLabel(t)
             val idle = t == LivePanelTab.Acide && !ui.hasAcid
             Box(
-                Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))
+                // CMA-100: on a rail too short for them all (Taille 130 %) they share its height; the last had none.
+                Modifier.weight(1f, fill = false).size(48.dp).clip(RoundedCornerShape(12.dp))
                     .clickable { onTab(t) }.testTag("live_rail_${t.name}")
                     .semantics { contentDescription = tr("Ouvrir %s", label) },
                 contentAlignment = Alignment.Center,
             ) {
-                // « Acid 303 » on two lines in the 48 dp rail.
-                Text(
-                    label, style = MaterialTheme.typography.labelSmall, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                // « Acid 303 » on two lines in the 48 dp rail; smaller before a word is cut (« Effecten », or 200 %).
+                com.pocketstudio.ui.WholeWordsText(
+                    label, style = MaterialTheme.typography.labelSmall.shrinking(), maxLines = if (oneWord(label)) 1 else 2, minScale = 0.5f, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     color = if (idle) Neon.TextSecondary.copy(alpha = 0.6f) else Neon.TextPrimary,
                 )
             }
         }
     }
 }
+
+/** The line and the gaps between letters as shares of the size: in sp they stayed as large when the letters shrank, and the word was cut. */
+private fun androidx.compose.ui.text.TextStyle.shrinking() = copy(lineHeight = 1.2.em, letterSpacing = 0.em)
 
 /** The folded panel lying down. */
 private val RAIL_WIDTH = 56.dp
@@ -1368,11 +1372,13 @@ private fun ColumnHeader(c: LiveColumn, muted: Boolean, width: Dp, height: Dp, n
         // Report 0.22.1 (« Batterie » small, « Acid 303 » big on two lines, « Souffle montant » small): every name at the
         // size the hardest one needs ([sharedNameSize]), so the row of heads reads as one.
         val oneWord = oneWord(c.name)
+        val song = c.key == com.pocketstudio.model.SongPart.REMIX
         com.pocketstudio.ui.FitText(
             // Lines a little closer than the style's: two of them fit over a short M (a header 56 dp high).
             c.name, Modifier.fillMaxWidth().weight(1f).padding(horizontal = NAME_PAD_H, vertical = NAME_PAD_V).testTag("live_col_name_${c.key}"),
             style = nameStyle().copy(fontSize = nameSize, lineHeight = nameSize * NAME_LINE),
-            maxLines = if (oneWord) 1 else 2, min = if (oneWord) 7.sp else 8.sp, textAlign = TextAlign.Center,
+            // CMA-101: the song's own title goes on three lines, a little smaller, before its end is cut.
+            maxLines = if (oneWord) 1 else if (song) 3 else 2, min = nameFloor(if (song) 6f else if (oneWord) 7f else 8f).sp, textAlign = TextAlign.Center,
         )
         // Under the name: a finger that misses it does not land on a pad (which would launch a
         // scene, into the take). Lying down it is shorter, as wide as the column.
@@ -1395,6 +1401,12 @@ private val NAME_PAD_V = 1.dp
 private const val ONE_LINE_GIVE = 2f
 /** A name's line height over its size (15 sp lines for a 13 sp name). */
 private const val NAME_LINE = 15f / 13f
+
+/** The smallest size of a column's name, in sp: past 100 % it stays as small on the glass as at 100 %, so a long word keeps its end. */
+private fun nameFloor(sp: Float, fontScale: Float): Float = sp / fontScale.coerceAtLeast(1f)
+
+@Composable
+private fun nameFloor(sp: Float): Float = nameFloor(sp, androidx.compose.ui.platform.LocalDensity.current.fontScale)
 
 /**
  * The one size every column name is written at: the largest at which each name stands whole in its head (one line for
@@ -1422,16 +1434,18 @@ private fun sharedNameSize(columns: List<LiveColumn>, width: Dp, height: Dp): an
                 )
                 return !r.hasVisualOverflow && r.size.height <= h + 0.5f
             }
-            val floor = if (columns.all { oneWord(it.name) }) 7f else 8f
+            val floor = nameFloor(if (columns.all { oneWord(it.name) }) 7f else 8f, fontScale)
             fun largest(name: String, oneLine: Boolean = false): Float {
                 var s = top
                 while (s > floor && !fits(name, s, oneLine)) s -= 0.5f
                 return s
             }
-            var shared = columns.minOfOrNull { largest(it.name) } ?: top
+            // CMA-101: a song's long title that no shared size can hold shrinks alone ([ColumnHeader]): the others stay readable.
+            val sharing = columns.filterNot { it.key == com.pocketstudio.model.SongPart.REMIX && !fits(it.name, floor) }
+            var shared = sharing.minOfOrNull { largest(it.name) } ?: top
             // A short name of two words (« Acid 303 ») that a little smaller keeps on one line: all go that little smaller
             // rather than it alone on two lines among names on one.
-            columns.filter { !oneWord(it.name) }.forEach { c ->
+            sharing.filter { !oneWord(it.name) }.forEach { c ->
                 val line = largest(c.name, oneLine = true)
                 if (line < shared && line >= shared - ONE_LINE_GIVE) shared = line
             }
@@ -1664,10 +1678,11 @@ private fun StopButton(label: String, modifier: Modifier, waiting: Boolean, blin
         contentAlignment = Alignment.Center,
     ) {
         // « ■ Tout » in a narrow scene column (six tracks on a phone): smaller, never cut.
-        val style = MaterialTheme.typography.titleSmall
+        val style = MaterialTheme.typography.titleSmall.shrinking()
         // Audit stage 1: two lines before a cut word (« ■ Wszys » in Polish on a phone): « ■ » then the word.
-        com.pocketstudio.ui.FitText(
-            label, Modifier.padding(horizontal = 2.dp), style, color = Neon.TextPrimary, maxLines = 2, min = 7.sp,
+        // T12-27: a Chinese, Japanese or Korean word is not split either (« 전 / 체 »).
+        com.pocketstudio.ui.WholeWordsText(
+            label, Modifier.padding(horizontal = 2.dp), style, color = Neon.TextPrimary, maxLines = 2, minScale = 0.5f,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }

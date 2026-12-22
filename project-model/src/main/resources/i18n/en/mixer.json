@@ -177,8 +177,6 @@
   "Télécharger le modèle (%s)": "Download the model (%s)",
   "Un effet peut ne jouer que dans certaines parties : touche ses lettres.": "An effect can play in some parts only: tap their letters.",
   "Un export est déjà en cours : attends qu'il finisse.": "An export is already running: wait for it to finish.",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s.": "One file per track (drums, acid, synth, remix) to reuse elsewhere. Empty or muted tracks are skipped. Over %s.",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau.": "One file per track (drums, acid, synth, remix) to reuse elsewhere. Empty or muted tracks are skipped. Over the whole song.",
   "Un téléchargement de modèle est en cours : réessaie quand il sera fini.": "A model download is running: try again when it's done.",
   "Une génération de son est en cours : relance quand elle sera finie.": "A sound is being generated: try again when it's done.",
   "Une séparation est en cours : attends qu'elle finisse.": "A split is running: wait for it to finish.",

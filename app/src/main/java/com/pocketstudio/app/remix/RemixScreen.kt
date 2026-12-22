@@ -769,6 +769,12 @@ private fun Progress(text: String, fraction: Float?, cancel: () -> Unit) {
     OutlinedButton(onClick = { cancel(); SeparationJob.cancelled() }, modifier = Modifier.fillMaxWidth().testTag("remix_cancel")) { Text(tr("Annuler")) }
 }
 
+/** The colour of stem [i], beside its name. */
+@Composable
+private fun StemDot(i: Int) {
+    androidx.compose.foundation.layout.Box(Modifier.size(10.dp).background(stemColor(i), androidx.compose.foundation.shape.CircleShape))
+}
+
 @Composable
 private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit, openCut: () -> Unit) {
     val r = ui.remix
@@ -805,6 +811,29 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         if (ui.projectKey != null && songKey != null) {
             Text(tr("Tonalité : ton morceau en %1\$s, la chanson en %2\$s", ui.projectKey, songKey), style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary, modifier = Modifier.testTag("remix_keys"))
+        }
+        // T12-52: the four parts and their speakers come first, seen as the page opens (they sat under the placement).
+        // Step 5a: the four stems of the song, voice first (as in Structure and Mix), each in its colour.
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Remix.SHOWN_ORDER.forEach { i ->
+                val name = StemStore.label(Demucs.STEMS[i])
+                val m = r.stems[i]
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StemDot(i)
+                    Text(name, Modifier.weight(1f).testTag("song_stem_name_$i"), style = MaterialTheme.typography.bodyLarge)
+                    com.pocketstudio.app.ui.MuteToggle(m.mute, name, "stem_mute_$i") { actions.toggleStemMute(i) }
+                    com.pocketstudio.app.ui.SoloToggle(m.solo, name, "stem_solo_$i", color = Neon.Acid) { actions.toggleStemSolo(i) }
+                }
+            }
+        }
+        // n° 23: « Dans un nouveau projet » keeps the song silent (a store of sounds): said, not a mystery.
+        if (r.stems.all { it.mute }) {
+            Text(tr("La chanson est en silence ici : elle sert de réserve de sons. Touche un haut-parleur pour l'entendre."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("remix_all_muted"))
+        } else if (r.stems.any { it.mute } && r.stems.none { it.solo }) {
+            // T15-R16: a song that came in with some parts muted says which ones.
+            Text(tr("Coupé dans la chanson : %s. Touche le haut-parleur pour l'entendre.", Remix.SHOWN_ORDER.filter { r.stems[it].mute }.joinToString(", ") { StemStore.label(Demucs.STEMS[it]) }),
+                style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("remix_some_muted"))
         }
         if (ui.board != null) {
             // Tour 6, seat B a #A8 (« deux Cortar la canción »): « Découper la chanson » lives only in the thumb row
@@ -863,17 +892,12 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
                 )
             }
         }
-        // Step 5a: the four stems of the song, voice first (as in Structure and Mix), each in its colour.
+        // Each part's curve, volume and sends; its speaker is in the list on top.
         Remix.SHOWN_ORDER.forEach { i ->
-            val stem = Demucs.STEMS[i]
             val m = r.stems[i]
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                androidx.compose.foundation.layout.Box(
-                    Modifier.size(10.dp).background(stemColor(i), androidx.compose.foundation.shape.CircleShape),
-                )
-                Text(StemStore.label(stem), Modifier.weight(1f).testTag("song_stem_name_$i"), style = MaterialTheme.typography.bodyLarge)
-                com.pocketstudio.app.ui.MuteToggle(m.mute, StemStore.label(stem), "stem_mute_$i") { actions.toggleStemMute(i) }
-                com.pocketstudio.app.ui.SoloToggle(m.solo, StemStore.label(stem), "stem_solo_$i", color = Neon.Acid) { actions.toggleStemSolo(i) }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                StemDot(i)
+                Text(StemStore.label(Demucs.STEMS[i]), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                 TextButton(onClick = { actions.stemToPad(i, ui.padBars) }, modifier = Modifier.testTag("stem_pad_$i")) { Text("→ Pad") }
                 TextButton(onClick = { actions.stemToLive(i, ui.padBars) }, modifier = Modifier.testTag("stem_live_$i")) { Text("→ Live") }
             }
@@ -888,11 +912,6 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
                 )
             }
             ProSlider(value = m.volume, onValueChange = { actions.setStemVolume(i, it) }, label = tr("Volume de %s", StemStore.label(Demucs.STEMS[i])), valueText = com.pocketstudio.model.i18n.percent((m.volume * 100).roundToInt()), modifier = Modifier.testTag("stem_volume_$i"))
-        }
-        // n° 23: « Dans un nouveau projet » keeps the song silent (a store of sounds): said, not a mystery.
-        if (r.stems.all { it.mute }) {
-            Text(tr("La chanson est en silence ici : elle sert de réserve de sons. Touche un haut-parleur pour l'entendre."),
-                style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("remix_all_muted"))
         }
         // Step 5d, n° 22: « Piocher dans la chanson » (was « Faire de la matière », not understood): the
         // song's stems turned into pads, a kit, notes, one touch each; each button says what it does.
@@ -1212,7 +1231,8 @@ private fun StemCard(
                     // Lot F52, DIALOG-54: TalkBack says whether the part plays (« Active ») or is muted (« Coupée »).
                     modifier = Modifier.weight(1f).height(56.dp).testTag("stem_${set.id}_$stem").semantics {
                         role = Role.Switch
-                        stateDescription = if (on) tr("Active") else tr("Coupée")
+                        // T15-R14: nothing playing, no part is muted: « À l'arrêt ».
+                        stateDescription = if (on) tr("Active") else if (playing) tr("Coupée") else tr("À l'arrêt")
                     },
                 ) {
                     Text(StemStore.label(stem), fontSize = 13.sp, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)

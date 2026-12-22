@@ -177,8 +177,6 @@
   "Télécharger le modèle (%s)": "मॉडल डाउनलोड करो (%s)",
   "Un effet peut ne jouer que dans certaines parties : touche ses lettres.": "कोई इफ़ेक्ट सिर्फ़ कुछ पार्ट्स में बज सकता है: उनके अक्षरों पर टैप करो।",
   "Un export est déjà en cours : attends qu'il finisse.": "एक एक्सपोर्ट पहले से चल रहा है: उसके ख़त्म होने का इंतज़ार करो।",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s.": "हर ट्रैक की एक फ़ाइल (ड्रम्स, एसिड, सिंथ, रीमिक्स), कहीं और इस्तेमाल करने के लिए। खाली या चुप ट्रैक छोड़ दिए जाते हैं। %s पर।",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau.": "हर ट्रैक की एक फ़ाइल (ड्रम्स, एसिड, सिंथ, रीमिक्स), कहीं और इस्तेमाल करने के लिए। खाली या चुप ट्रैक छोड़ दिए जाते हैं। पूरे गाने पर।",
   "Un téléchargement de modèle est en cours : réessaie quand il sera fini.": "एक मॉडल डाउनलोड चल रहा है: ख़त्म होने पर फिर कोशिश करो।",
   "Une génération de son est en cours : relance quand elle sera finie.": "एक साउंड जनरेट हो रहा है: ख़त्म होने पर फिर कोशिश करो।",
   "Une séparation est en cours : attends qu'elle finisse.": "एक सेपरेशन चल रहा है: उसके ख़त्म होने का इंतज़ार करो।",

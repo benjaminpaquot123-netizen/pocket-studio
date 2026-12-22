@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -12,15 +13,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,11 +40,12 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.ProjectCatalog
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
+import com.pocketstudio.ui.WholeWordsText
 
 /**
  * Renames the open project where its name is (a long press on it in the top bar): a bar right
  * under it, the name selected and the keyboard up, ready to be typed over. OK or the keyboard's ✓
- * keeps it (one undo step); ✕ or Retour leaves it as it was. F01, SEA-83: Retour while typing only drops the
+ * keeps it (one undo step); « Annuler » or Retour leaves it as it was. F01, SEA-83: Retour while typing only drops the
  * keyboard (the name typed stays); the next one closes the bar. Lot F31, SEA-63: a name typed and not kept is not lost
  * without a word: that Retour says so first (OK keeps it), and only the one after it closes the bar.
  */
@@ -86,9 +86,11 @@ fun RenameProjectBar(current: String, onDone: (String) -> Unit, onDismiss: () ->
             modifier = Modifier.weight(1f).focusRequester(focus).onFocusChanged { typing = it.hasFocus }.testTag("rename_project_field"),
             onDone = { if (ok) onDone(name.text) },
         )
-        IconButton(onClick = onDismiss, modifier = Modifier.testTag("rename_project_cancel")) {
-            Icon(Icons.Filled.Close, contentDescription = tr("Annuler"), tint = Neon.TextSecondary)
-        }
+        // DIALOG-97: in words. A second ✕ beside the field's own (« Effacer ») read as the same button.
+        TextButton(
+            onClick = onDismiss, contentPadding = PaddingValues(horizontal = 6.dp),
+            modifier = Modifier.widthIn(max = 88.dp).testTag("rename_project_cancel"),
+        ) { WholeWordsText(tr("Annuler"), maxLines = 1) }
         Button(
             onClick = { onDone(name.text) }, enabled = ok,
             colors = ButtonDefaults.buttonColors(containerColor = Neon.Cyan, contentColor = Neon.OnAccent),

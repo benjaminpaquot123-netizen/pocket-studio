@@ -1,0 +1,79 @@
+banc-rejeux: judge: 25 « fusion sans trace » of this batch's next zones, traced next: not counted
+banc-rejeux: judge: 1417 écarts (previous portal trace: 917, docs/audits/ultra/portail/2026-12-22-rep-partage-2)
+banc-rejeux: the judge goes up (917 → 1417 écarts since docs/audits/ultra/portail/2026-12-22-rep-partage-2); new gap(s): T4-19 : « corrigé », commit d3eccff introuvable;T4-01 : « corrigé », commit c423455d introuvable;T4-17 : « corrigé », commit ffd58ce introuvable;T5-Cc-27 : « corrigé », commit 0d049be introuvable;T5-Cd-83 : « corrigé », commit f3c283e introuvable;T5-Cd-68 : « corrigé », commit f3c283e introuvable;T5-Cc-41a : « corrigé », commit f3c283e introuvable;T5-Ec-28 : « corrigé », commit e0be831a introuvable;T5-Cc-30 : « corrigé », commit 2e6e828 introuvable;T5-Fa-11 : « corrigé », commit 88e36490 introuvable;T5-Aa-43 : « corrigé », commit 88e36490 introuvable;T5-Fc-8 : « corrigé », commit ffd58ce introuvable; — said, not refused (PS_JUGE_BOOST, boost mode)
+banc-rejeux: the judge goes up (917 → 1417 écarts since docs/audits/ultra/portail/2026-12-22-rep-partage-2); new gap(s): T4-19 : « corrigé », commit d3eccff introuvable;T4-01 : « corrigé », commit c423455d introuvable;T4-17 : « corrigé », commit ffd58ce introuvable;T5-Cc-27 : « corrigé », commit 0d049be introuvable;T5-Cd-83 : « corrigé », commit f3c283e introuvable;T5-Cd-68 : « corrigé », commit f3c283e introuvable;T5-Cc-41a : « corrigé », commit f3c283e introuvable;T5-Ec-28 : « corrigé », commit e0be831a introuvable;T5-Cc-30 : « corrigé », commit 2e6e828 introuvable;T5-Fa-11 : « corrigé », commit 88e36490 introuvable;T5-Aa-43 : « corrigé », commit 88e36490 introuvable;T5-Fc-8 : « corrigé », commit ffd58ce introuvable; — refused from batch 4 (batch in progress: 10)
+banc-rejeux: merged (b57ac7a96), traces in docs/audits/ultra/portail/2026-12-22-rep-banc-rejeux
+banc-relance: judge: 24 « fusion sans trace » of this batch's next zones, traced next: not counted
+banc-relance: judge: 1417 écarts (previous portal trace: 1442, docs/audits/ultra/portail/2026-12-22-rep-banc-rejeux)
+banc-relance: merged (0dcbaf960), traces in docs/audits/ultra/portail/2026-12-22-rep-banc-relance
+banc-instables: judge: 23 « fusion sans trace » of this batch's next zones, traced next: not counted
+banc-instables: judge: 1417 écarts (previous portal trace: 1441, docs/audits/ultra/portail/2026-12-22-rep-banc-relance)
+banc-instables: merged (e1190e8a2), traces in docs/audits/ultra/portail/2026-12-22-rep-banc-instables
+morceau: judge: 22 « fusion sans trace » of this batch's next zones, traced next: not counted
+morceau: judge: 1417 écarts (previous portal trace: 1440, docs/audits/ultra/portail/2026-12-22-rep-banc-instables)
+morceau: merged (6cef10592), traces in docs/audits/ultra/portail/2026-12-22-rep-morceau-2
+robot: judge: 21 « fusion sans trace » of this batch's next zones, traced next: not counted
+robot: judge: 1417 écarts (previous portal trace: 1439, docs/audits/ultra/portail/2026-12-22-rep-morceau-2)
+robot: merged (be6d47036), traces in docs/audits/ultra/portail/2026-12-22-rep-robot-2
+tests: judge: 20 « fusion sans trace » of this batch's next zones, traced next: not counted
+tests: judge: 1417 écarts (previous portal trace: 1438, docs/audits/ultra/portail/2026-12-22-rep-robot-2)
+tests: merged (4edbfee9f), traces in docs/audits/ultra/portail/2026-12-22-rep-tests-2
+mix: judge: 19 « fusion sans trace » of this batch's next zones, traced next: not counted
+mix: judge: 1417 écarts (previous portal trace: 1437, docs/audits/ultra/portail/2026-12-22-rep-tests-2)
+mix: merged (cbe558c6a), traces in docs/audits/ultra/portail/2026-12-22-rep-mix-3
+coupe: judge: 18 « fusion sans trace » of this batch's next zones, traced next: not counted
+coupe: judge: 1417 écarts (previous portal trace: 1436, docs/audits/ultra/portail/2026-12-22-rep-mix-3)
+coupe: merged (dcb667a39), traces in docs/audits/ultra/portail/2026-12-22-rep-coupe-3
+partage: judge: 17 « fusion sans trace » of this batch's next zones, traced next: not counted
+partage: judge: 1417 écarts (previous portal trace: 1435, docs/audits/ultra/portail/2026-12-22-rep-coupe-3)
+partage: merged (8c883711a), traces in docs/audits/ultra/portail/2026-12-22-rep-partage-3
+t17-petits: judge: 16 « fusion sans trace » of this batch's next zones, traced next: not counted
+t17-petits: judge: 1417 écarts (previous portal trace: 1434, docs/audits/ultra/portail/2026-12-22-rep-partage-3)
+t17-petits: merged (5856d8fad), traces in docs/audits/ultra/portail/2026-12-22-rep-t17-petits
+accueil: judge: 15 « fusion sans trace » of this batch's next zones, traced next: not counted
+accueil: judge: 1417 écarts (previous portal trace: 1433, docs/audits/ultra/portail/2026-12-22-rep-t17-petits)
+accueil: merged (d5c4442af), traces in docs/audits/ultra/portail/2026-12-22-rep-accueil
+t17-prises: judge: 14 « fusion sans trace » of this batch's next zones, traced next: not counted
+t17-prises: judge: 1417 écarts (previous portal trace: 1432, docs/audits/ultra/portail/2026-12-22-rep-accueil)
+t17-prises: merged (8467d8535), traces in docs/audits/ultra/portail/2026-12-22-rep-t17-prises
+aide: judge: 13 « fusion sans trace » of this batch's next zones, traced next: not counted
+aide: judge: 1417 écarts (previous portal trace: 1431, docs/audits/ultra/portail/2026-12-22-rep-t17-prises)
+aide: merged (bd40124ed), traces in docs/audits/ultra/portail/2026-12-22-rep-aide
+mots: judge: 12 « fusion sans trace » of this batch's next zones, traced next: not counted
+mots: judge: 1417 écarts (previous portal trace: 1430, docs/audits/ultra/portail/2026-12-22-rep-aide)
+mots: merged (b762410ff), traces in docs/audits/ultra/portail/2026-12-22-rep-mots
+t17-mots: judge: 11 « fusion sans trace » of this batch's next zones, traced next: not counted
+t17-mots: judge: 1417 écarts (previous portal trace: 1429, docs/audits/ultra/portail/2026-12-22-rep-mots)
+t17-mots: merged (87df11e80), traces in docs/audits/ultra/portail/2026-12-22-rep-t17-mots
+t17-remix: judge: 10 « fusion sans trace » of this batch's next zones, traced next: not counted
+t17-remix: judge: 1417 écarts (previous portal trace: 1428, docs/audits/ultra/portail/2026-12-22-rep-t17-mots)
+t17-remix: merged (9e332b0c9), traces in docs/audits/ultra/portail/2026-12-22-rep-t17-remix
+t17-padlive: judge: 9 « fusion sans trace » of this batch's next zones, traced next: not counted
+t17-padlive: judge: 1417 écarts (previous portal trace: 1427, docs/audits/ultra/portail/2026-12-22-rep-t17-remix)
+t17-padlive: merged (9afc7e349), traces in docs/audits/ultra/portail/2026-12-22-rep-t17-padlive
+t17-partage: judge: 8 « fusion sans trace » of this batch's next zones, traced next: not counted
+t17-partage: judge: 1417 écarts (previous portal trace: 1426, docs/audits/ultra/portail/2026-12-22-rep-t17-padlive)
+t17-partage: merged (90405b0b4), traces in docs/audits/ultra/portail/2026-12-22-rep-t17-partage
+barres: judge: 7 « fusion sans trace » of this batch's next zones, traced next: not counted
+barres: judge: 1417 écarts (previous portal trace: 1425, docs/audits/ultra/portail/2026-12-22-rep-t17-partage)
+barres: merged (61de32f36), traces in docs/audits/ultra/portail/2026-12-22-rep-barres
+t17-live: judge: 6 « fusion sans trace » of this batch's next zones, traced next: not counted
+t17-live: judge: 1417 écarts (previous portal trace: 1424, docs/audits/ultra/portail/2026-12-22-rep-barres)
+t17-live: merged (24be4a252), traces in docs/audits/ultra/portail/2026-12-22-rep-t17-live
+tuto-2: judge: 5 « fusion sans trace » of this batch's next zones, traced next: not counted
+tuto-2: judge: 1417 écarts (previous portal trace: 1423, docs/audits/ultra/portail/2026-12-22-rep-t17-live)
+tuto-2: merged (554ad6ece), traces in docs/audits/ultra/portail/2026-12-22-rep-tuto-2
+restes-a: judge: 4 « fusion sans trace » of this batch's next zones, traced next: not counted
+restes-a: judge: 1417 écarts (previous portal trace: 1422, docs/audits/ultra/portail/2026-12-22-rep-tuto-2)
+restes-a: merged (18fd637c4), traces in docs/audits/ultra/portail/2026-12-22-rep-restes-a
+restes-c: judge: 3 « fusion sans trace » of this batch's next zones, traced next: not counted
+restes-c: judge: 1417 écarts (previous portal trace: 1421, docs/audits/ultra/portail/2026-12-22-rep-restes-a)
+restes-c: merged (089568523), traces in docs/audits/ultra/portail/2026-12-22-rep-restes-c
+tuto-3: judge: 2 « fusion sans trace » of this batch's next zones, traced next: not counted
+tuto-3: judge: 1417 écarts (previous portal trace: 1420, docs/audits/ultra/portail/2026-12-22-rep-restes-c)
+tuto-3: merged (d1dfc38c3), traces in docs/audits/ultra/portail/2026-12-22-rep-tuto-3
+synthe: judge: 1 « fusion sans trace » of this batch's next zones, traced next: not counted
+synthe: judge: 1417 écarts (previous portal trace: 1419, docs/audits/ultra/portail/2026-12-22-rep-tuto-3)
+synthe: merged (3d27e4249), traces in docs/audits/ultra/portail/2026-12-22-rep-synthe
+tuto-3: judge: 1417 écarts (previous portal trace: 1418, docs/audits/ultra/portail/2026-12-22-rep-synthe)
+tuto-3: merged (fb2a29dfb), traces in docs/audits/ultra/portail/2026-12-22-rep-tuto-3-2

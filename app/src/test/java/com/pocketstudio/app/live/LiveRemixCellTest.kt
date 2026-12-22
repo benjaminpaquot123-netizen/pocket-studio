@@ -280,7 +280,7 @@ class LiveRemixCellTest {
     /**
      * Lot REMIX-3, LP-01: a 2nd piece sent from « Découper » to the Live goes in brick B's remix cell
      * of a project with one brick: brick B is there (its cell full, launchable, kept after a save), named
-     * after the piece; emptied again, the brick goes back to nothing.
+     * after the piece; its passage taken off, the brick stays and plays the whole song.
      */
     @Test
     fun eachPieceSentToTheRemixColumnGetsItsOwnNameAndGridLabel() {
@@ -315,8 +315,8 @@ class LiveRemixCellTest {
         val again = store.load(id)!!
         assertEquals(2, again.allScenes.size)
         assertTrue(again.cellHasContent(SongPart.REMIX, 1))
-        // Emptied, brick B is no longer kept for it.
+        // Its passage taken off, brick B stays: its cell plays the whole song (REP-V1-GRAVES, V1-003).
         vm.liveRemix.clear(1)
-        assertEquals(1, vm.project.value.allScenes.size)
+        assertEquals(2, vm.project.value.allScenes.size)
     }
 }

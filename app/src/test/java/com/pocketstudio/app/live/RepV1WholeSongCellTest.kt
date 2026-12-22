@@ -30,6 +30,7 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.allScenes
 import com.pocketstudio.ui.PocketStudioTheme
 import kotlinx.coroutines.launch
 import org.junit.After
@@ -117,10 +118,10 @@ class RepV1WholeSongCellTest {
         return StemStore.commit(dir, "Boys", 20.0, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
     }
 
-    /** Three bricks with drums, a separated song, a passage in A and in B; C plays the whole song. */
-    private fun studio(id: String): RhythmViewModel {
+    /** [bricks] bricks with drums (three by default), a separated song, a passage in A and in B; C plays the whole song. */
+    private fun studio(id: String, bricks: Int = 3): RhythmViewModel {
         val drums = DrumPattern(steps = 16).toggle(0, 0)
-        store.save(id, Project(name = id, tempoBpm = 120.0, drums = drums, scenes = listOf(Scene("A", drums), Scene("B", drums), Scene("C", drums))).sanitized())
+        store.save(id, Project(name = id, tempoBpm = 120.0, drums = drums, scenes = Scene.NAMES.take(bricks).map { Scene(it, drums) }).sanitized())
         CurrentProject.set(app, id)
         NativeEngine.sink = sink
         val vm = RhythmViewModel(app)
@@ -201,5 +202,62 @@ class RepV1WholeSongCellTest {
         assertEquals(before.remix.cells, vm.project.value.remix.cells)
         assertEquals("prêt", said(1))
         compose.onNodeWithTag("${pad(1)}_label", useUnmergedTree = true).assertExists()
+    }
+
+    /** Brick B is there only because a passage was put in its row: the song takes its place, the brick stays. */
+    @Test
+    fun theWholeSongStaysInABrickThatAPassageMade() {
+        val id = "rep-v1-003b-${System.nanoTime()}"
+        val vm = studio(id, bricks = 1)
+        grid(vm)
+        val before = vm.project.value
+        assertEquals("the passage made brick B", 2, before.allScenes.size)
+        val depth = vm.session.undoDepth
+        compose.onNodeWithTag(pad(1)).performScrollTo().performTouchInput { longClick() }
+        compose.onNodeWithTag("remix_cell_clear").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertNull(vm.project.value.remix.cell(1))
+        assertEquals("the cell shows the whole song", "prêt", said(1))
+        assertEquals("the brick has the song's name, not the passage's", "Boys", vm.project.value.allScenes[1].label)
+
+        vm.togglePlay()
+        sink.clear()
+        compose.onNodeWithTag(pad(1)).performClick()
+        compose.onNodeWithTag("remix_cell_menu").assertDoesNotExist()
+        assertEquals("it plays the whole song", listOf(-1), sink.remixCells())
+        vm.togglePlay()
+
+        // Saved, the brick is still there.
+        var saved: Boolean? = null
+        vm.viewModelScope.launch { saved = vm.flushNow() }
+        waitUntil("saved") { saved != null }
+        val again = store.load(id)!!
+        assertEquals(2, again.allScenes.size)
+        assertNull(again.remix.cell(1))
+
+        // One ↶ puts the passage back, and the brick's name with it.
+        assertEquals(depth + 1, vm.session.undoDepth)
+        vm.undo()
+        assertEquals(before.remix.cells, vm.project.value.remix.cells)
+        assertEquals(before.allScenes.map { it.label }, vm.project.value.allScenes.map { it.label })
+    }
+
+    /** The same on the brick being edited, which has no name yet: it stays once another brick is opened. */
+    @Test
+    fun theWholeSongStaysInTheBrickBeingEditedOnceItIsLeft() {
+        val vm = studio("rep-v1-003c-${System.nanoTime()}", bricks = 1)
+        vm.undo() // brick B's passage goes, and the brick with it
+        assertEquals(1, vm.project.value.allScenes.size)
+        vm.selectScene(1)
+        val pcm = Pcm(FloatArray(2 * 96_000) { 0.3f }, 2, 48_000)
+        var placed = false
+        vm.viewModelScope.launch { vm.liveRemix.place(1, pcm, "Voix", 120.0, 3, 0.0); placed = true }
+        waitUntil("the passage placed") { placed }
+        assertEquals("", vm.project.value.allScenes[1].label)
+        vm.liveRemix.clear(1)
+        vm.selectScene(0)
+        grid(vm)
+        assertEquals(0, vm.project.value.scene)
+        assertEquals("prêt", said(1))
     }
 }

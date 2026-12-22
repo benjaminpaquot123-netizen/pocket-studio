@@ -11,7 +11,6 @@ import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
-import com.pocketstudio.model.tuto.TutoNeed
 import com.pocketstudio.model.tuto.TutoPlay
 import com.pocketstudio.model.tuto.TutoProgress
 import com.pocketstudio.model.tuto.TutoTarget
@@ -33,7 +32,7 @@ import java.time.Duration
 
 /**
  * REP-TUTO-4: « Je le fais » on another part's gesture says which part (DIALOG-61), chapter 5's screen is its own in
- * Chinese (T12-64), no dotted cell before « Passer à 2 mesures » (TUTOB-48), the tempo is back after « Montre-moi » (DIALOG-91).
+ * Chinese (T12-64), the tempo is back after « Montre-moi » (DIALOG-91).
  */
 @RunWith(RobolectricTestRunner::class)
 class RepTuto4TutoTest {
@@ -151,39 +150,6 @@ class RepTuto4TutoTest {
             seen++
         }
         assertTrue("no chapter 5 with a screen", seen > 0)
-    }
-
-    /** TUTOB-48: quand l'étape dit de passer à 2 mesures, la grille d'une mesure ne demande pas d'abord des cases. */
-    @Test
-    fun noDottedCellBeforeTheTwoBars() {
-        var seen = 0
-        for (style in listOf("techno", "house", "dnb", "boom_bap", "jungle", "trap")) {
-            val target = TutoTarget.of(style) ?: continue
-            for (level in listOf(TutoLevel.Facile, TutoLevel.Pro)) {
-                val blank = target.blank()
-                val flow = MutableStateFlow(blank.copy(drums = blank.drums.copy(steps = blank.stepsPerBar)).sanitized())
-                val c = controller(flow)
-                c.start(style, level)
-                idle()
-                for (step in TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.filter { it.check.startsWith("lane:") }) {
-                    stepOf(c, step.id)
-                    if (c.ui.value!!.need !is TutoNeed.Bars) continue
-                    assertNull("$style $level ${step.id}: cells asked before the 2 bars", c.hint(flow.value.drums.steps))
-                    val was = flow.value
-                    c.fulfilNeed()
-                    idle(300)
-                    assertTrue("$style ${step.id}: still one bar", flow.value.drums.steps > blank.stepsPerBar)
-                    assertNotNull("$style $level ${step.id}: no cell once the 2 bars are there (need ${c.ui.value!!.need}, ${c.ui.value!!.current.id})", c.hint(flow.value.drums.steps))
-                    seen++
-                    flow.value = was
-                    idle(300)
-                    break
-                }
-                c.quit()
-                idle()
-            }
-        }
-        assertTrue("no step asks for 2 bars", seen > 0)
     }
 
     /** DIALOG-91: quand la démo du tempo finit, le tempo revient à 120 pour que je le fasse moi-même. */

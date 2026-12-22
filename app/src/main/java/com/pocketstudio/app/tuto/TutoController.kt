@@ -994,9 +994,6 @@ class TutoController(
     /** The dotted cells of the step shown on a pad ([TutoChecks.hint]), null when none. */
     fun hint(steps: Int): Pair<Int, Set<Int>>? {
         val u = _ui.value ?: return null
-        // REP-TUTO-4, TUTOB-48: the bars first (« Passer à 2 mesures »), the cells once they are there: read on the grid
-        // itself, [TutoUi.need] being the last look's (T14 N7: the bars made, the cells were still held back).
-        if (u.need is TutoNeed.Bars && steps < u.need.bars * project.value.stepsPerBar) return null
         // Testers (lot « tuto 4 »): the crash « tout au début » of the Drop, dotted on its first cell (the grid
         // showed the second bar), once the Drop is the part shown.
         return target?.let { TutoPlay.hint(u.current, project.value, it, steps, u.need, u.current.id in u.progress.done) }

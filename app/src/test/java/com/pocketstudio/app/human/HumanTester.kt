@@ -775,6 +775,7 @@ abstract class HumanTester(
         }
         // Tour 18 (« partage muet »): the share folders of the app before (BenchTwoSeatsShareTest).
         BenchPristine.forgetShareFolders()
+        BenchAudioTrack.forgetOutings()
         // The app's ViewModels with this test's application (the default factory keeps the first one).
         ViewModelProvider.AndroidViewModelFactory::class.java.getDeclaredField("_instance").apply { isAccessible = true }.set(null, null)
     }
@@ -1438,6 +1439,17 @@ abstract class HumanTester(
             is com.pocketstudio.app.library.SoundRef.MoodDemo -> "l'assistant fait écouter les accords de l'ambiance « ${ref.mood.label} » sur le rythme du style"
             else -> "un son de la bibliothèque joue (écoute)"
         }
+    }
+
+    /**
+     * Tour 18 (seats Ee, Fe, Hf, Ie, Ce): what Android's player let out since the last screen and no source above names: a
+     * library sound already over, the Guide's « Sans / Avec ». [named]: what plays now is already told.
+     */
+    private fun playerHeard(named: Boolean): String? {
+        val out = BenchAudioTrack.heardSince()
+        if (out.any { it.playing }) return if (named) null else "une écoute joue (lecteur du téléphone)"
+        val last = out.lastOrNull() ?: return null
+        return (if (last.library) "un son de la bibliothèque" else "une écoute") + " a joué depuis l'écran d'avant (fini)"
     }
 
     /** T15-Ia: « Écouter un exemple » of a help or of the glossary: its own player, as its button shows it. */
@@ -2430,11 +2442,12 @@ abstract class HumanTester(
             stemPads().filter { it.value.second }.forEach { (pad, s) -> add("le pad ${pad + 1} (« ${s.first} ») sonne dans la boucle") }
         }
         previewHeard()?.let(::add)
-        libraryHeard()?.let(::add)
-        exampleHeard()?.let(::add)
+        val library = libraryHeard()?.also(::add)
+        val example = exampleHeard()?.also(::add)
         // Round 1 (lot banc): « Écouter le bout » of the cut screen (and the stem board's « Écouter ») plays through Android's
         // player on the bench (the engine's preview player falls back to it): heard, as on a phone.
-        v?.let { pieceHeard(it) }?.let(::add)
+        val piece = v?.let { pieceHeard(it) }?.also(::add)
+        playerHeard(named = library != null || example != null || piece != null || ears.playing)?.let(::add)
         // The pads and notes the app sent to the bench's engine (« Montre-moi », each of its gestures heard).
         v?.let { engineHitsHeard(it) }?.let(::add)
         // Plan 4.1 (P3): the challenge's pulse, what its example and its tempo light beat (the project's tempo kept between 80

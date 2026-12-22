@@ -1,5 +1,10 @@
 # REP-TUTO-3 : relecture finale
 
+relu : cefb5de2dd7d9dfaec82a724f008f4a6448ae199
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : RhythmScreen.kt, TutoJourneyTest.kt, RepTuto3GridTest.kt, l'oracle t9-d02-cases-grille et la ligne « fichiers: », 4 remarques : le test des 16 numéros exige leur présence, pas qu'ils soient à l'écran ; les pointillés suivent TutoHints.cells, pas tutoActive ; à 320 dp de large les deux numéros d'une case se frôlent (calculé, pas mesuré) ; l'oracle, sous docs/, n'est pas dans la ligne « fichiers: ». 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
+
 relu : 305d249a8d2d581048f069c786e1adfbd7191492
 
 Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : les cinq filtres retirés vivent dans project-model, joué en entier par son propre morceau ; ligne 53 reformulée, même sens ; aucun code changé. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
@@ -55,3 +60,5 @@ Verdict : 0 bloquant, 0 grave
 rejeu changé : t9-d02-cases-grille : relu, l'oracle n'est pas assoupli (« 1 1 » = temps 1 et case 1 ; « [état « » juste après le nom refuse toujours « coupé »). Aucun autre oracle ne cite une case par son chiffre.
 
 0 bloquant, 0 grave, 4 remarques. Le « 1 » à 2,82:1 du rejeu : expliqué ensuite par la capture (fondu de défilement). Test qui pouvait passer sans numéro à l'écran : réglé, les 16 numéros sont exigés. Contraste de « 1 → » en arabe non mesuré, et numéro du temps sur un coup très doux (ancien) : laissés, dits dans le rapport. Relu sans lancer de test.
+
+Verdict : 0 bloquant, 0 grave

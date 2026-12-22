@@ -7,4 +7,4 @@
 - 2026-12-22 · T17-131 : « le son » se dit avant « le mixage » et sort de « les notes ». Raison : choisir un son peut aussi régler sa voie. Retour arrière : `undoneWhat`.
 - 2026-12-22 · T17-96 : un kit choisi alors que des pads portent mes sons dit « Tes sons sont restés sur leurs pads » ; les sons ne sont pas remplacés. Retour arrière : le message `_done` de `chooseKit`.
 - 2026-12-22 · T17-56 : un seul nom, « Enregistrer les mouvements de réglage », sur la page Acide, dans le choix du ● et pour TalkBack. Raison : DESIGN règle 20. Retour arrière : `RecordChoice.kt` et la barre de la page Acide dans `AppRoot.kt`.
-- « Vider » une courbe ouverte depuis un bouton (T17-40) ferme sa fiche, comme la poubelle : le message et « Annuler » étaient cachés derrière. Retour arrière : retirer `closeAutomateLane()` de `clearAutomation`.
+- 2026-12-22 · T17-40 : « Vider » une courbe ouverte depuis un bouton ferme sa fiche, comme la poubelle : le message et « Annuler » étaient cachés derrière. Retour arrière : retirer `closeAutomateLane()` de `clearAutomation`.

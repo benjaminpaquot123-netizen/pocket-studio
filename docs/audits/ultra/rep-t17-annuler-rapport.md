@@ -37,6 +37,10 @@ Rouge avant : 15 tests, 14 rouges, 1 vert (T17-81, retiré de la fiche). Vert ap
 
 ## Ce qui n'est pas vert
 
+- `RepT17RetourRougesTest#t17_59_continueAfterPadLiveGivesTheLastSongBack` : rouge par moments, hérité, non réparé, pas dans la liste annoncée. Il a rougi au dernier passage des tests de la fiche (201 tests, 1 rouge, 1 sauté). Mesuré seul, 40 fois de chaque côté : 7 rouges avec ce lot, 6 sans (`08e9cfaa3^`), avec la même trace.
+  - Ce qui se voit : à l'ouverture de « Mes projets », la liste relue contient les 3 morceaux (`ProjectsViewModel.state`, `loading=false`), mais l'écran n'en montre qu'un, l'ancien, et ne se met plus à jour.
+  - Écarté par la mesure : une relecture lente (retenue exprès, le test reste vert), l'attente du premier projet (finie), l'envoi des changements à Compose (relancé, rien ne change). La cause exacte n'est pas trouvée. On ne sait pas si un téléphone peut le montrer.
+  - Fichiers en jeu, hors liste : `projects/ProjectsScreen.kt`, `projects/ProjectsViewModel.kt`, et la lecture de `projectsVm.state` dans `ui/AppRoot.kt` (vers la ligne 1184), que ce lot n'a pas changée.
 - `I18nCatalogTest.noTranslationIsLeftUnused` : 13 clés orphelines. Deux viennent de ce lot (T17-56) : « Enregistrer les boutons » (`record.json`) et « Enregistrer ce que je joue sur la 303 » (`ultra1_export.json`). Les 11 autres sont héritées, dans `access`, `home`, `master`, `mode`, `nav`, `partage`, `rep_rvm`, `ultra1z1`, `ultra3z5`. Vert après `purge-orphans.py` (essai annulé).
 - `RepRestesCWordsTest.noFrenchWordIsDead` : hérité de `eq/rep-t17-retour` (`464d6c71e`) : 22 mots morts dans `FrenchWords.kt` sur sa tête, 0 à l'intégration `27794fe57`. Fichier hors liste, non touché. N'était pas dans la liste des rouges annoncés.
 - `F58HindiSimpleTest` : rouge hérité pour `rep_coupe` seulement. Un mot de ce lot y était aussi, il est changé.

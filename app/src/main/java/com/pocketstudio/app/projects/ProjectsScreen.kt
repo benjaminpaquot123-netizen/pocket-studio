@@ -154,6 +154,14 @@ fun ProjectsScreen(
     var showTrash by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     // A deletion for good is asked first: the trash entry (or EMPTY_ALL for the whole trash).
     var confirmingDelete by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    // T17-93: « Annuler » after the open song was deleted opens it again, once it is back in the list.
+    val back = ui.reopen?.takeIf { !ui.busy }?.let { id -> ui.projects.firstOrNull { it.id == id } }
+    androidx.compose.runtime.LaunchedEffect(back?.id) {
+        if (back != null) {
+            actions.dismissDeleted()
+            actions.open(back)
+        }
+    }
     // A list to read: centred at a comfortable width on a tablet.
     com.pocketstudio.ui.ReadingWidth {
         // « Nouveau projet » takes the screen (a song being prepared keeps it there).
@@ -228,7 +236,15 @@ fun ProjectsScreen(
             ui.deleted?.let { (_, name) ->
                 Card(colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh), modifier = Modifier.testTag("project_deleted")) {
                     Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(tr("« %s » est dans la corbeille (30 jours).", name), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        // T17-93: the open song deleted opened another one: which one is said here too.
+                        val nowOpen = if (ui.deletedWasOpen) ui.projects.firstOrNull { it.id == currentId } else null
+                        Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+                            Text(tr("« %s » est dans la corbeille (30 jours).", name), style = MaterialTheme.typography.bodyMedium)
+                            if (nowOpen != null) Text(
+                                tr("« %s » est ouvert maintenant.", com.pocketstudio.model.DefaultNames.shown(nowOpen.name)),
+                                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                            )
+                        }
                         TextButton(onClick = actions.undoDelete, enabled = !ui.busy, modifier = Modifier.testTag("project_undo_delete")) { Text(tr("Annuler")) }
                         TextButton(onClick = actions.dismissDeleted) { Text(tr("OK")) }
                     }
@@ -329,6 +345,7 @@ fun ProjectsScreen(
 @Composable
 private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: ProjectsActions, busy: Boolean = false, onRename: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
+    val (name, reason) = remember(p.name, I18n.lang) { copyReason(p.name) }
     Card(
         shape = RoundedCornerShape(10.dp),
         colors = CardDefaults.cardColors(containerColor = Neon.Surface),
@@ -345,13 +362,20 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
         Row(Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(com.pocketstudio.model.DefaultNames.shown(p.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1,
+                    Text(name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2,
                         overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                     // A plain badge: a section heading's accent bar drew a stray « ▌ » after the name (APK 181).
                     if (open) {
                         Text(tr("ouvert").upperShown(), style = MaterialTheme.typography.labelSmall, color = Neon.Acid, maxLines = 1,
                             modifier = Modifier.padding(start = 10.dp).testTag("project_open_badge"))
                     }
+                }
+                // T17-86: why this card looks like another one, on its own line (cut off at the end of a long name before).
+                if (reason != null) {
+                    Text(
+                        reason, style = MaterialTheme.typography.bodySmall, color = Neon.Cyan, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.testTag("project_reason_${p.id}"),
+                    )
                 }
                 if (p.unreadable) {
                     Text(
@@ -360,7 +384,7 @@ private fun ProjectCard(p: ProjectInfo, open: Boolean, now: Long, actions: Proje
                     )
                 } else Text(
                     listOfNotNull(
-                        whenText(p.modified, now),
+                        savedText(p.modified, now),
                         if (p.tempoBpm > 0) "${p.tempoBpm.toInt()} BPM" else null,
                         // n° 23: the song's length as the home and the studio count it (SongLength).
                         com.pocketstudio.app.ui.lengthWords(com.pocketstudio.model.SongLength(p.bars, p.seconds, p.parts)),
@@ -469,6 +493,28 @@ private fun TrashedCard(t: TrashedProject, now: Long, actions: ProjectsActions, 
             }
         }
     }
+}
+
+/**
+ * T17-86: a stored project name in two: the song's name as shown, and what kind of copy it is (null: not one). « Ma
+ * chanson (avant la séance) » → « Ma chanson » and « Version d'avant la séance »; « Ma chanson (copie 2) » → « Copie 2 ».
+ */
+internal fun copyReason(stored: String): Pair<String, String?> {
+    val before = com.pocketstudio.model.DefaultNames.BEFORE_SESSION.removePrefix("%s")
+    if (stored.endsWith(before) && stored.length > before.length) {
+        return com.pocketstudio.model.DefaultNames.shown(stored.removeSuffix(before)) to tr("Version d'avant la séance")
+    }
+    val copy = COPY_NAME.matchEntire(stored) ?: return com.pocketstudio.model.DefaultNames.shown(stored) to null
+    val (name, n) = copy.destructured
+    return com.pocketstudio.model.DefaultNames.shown(name) to (n.toIntOrNull()?.let { tr("Copie %d", it) } ?: tr("Copie"))
+}
+
+private val COPY_NAME = Regex("""^(.+) \(copie(?: (\d+))?\)$""")
+
+/** [whenText] with the hour once it says a day: two versions saved the same day are told apart (T17-86). */
+private fun savedText(time: Long, now: Long): String {
+    val day = whenText(time, now)
+    return if ((now - time) / 60_000 < 24 * 60) day else day + ", " + SimpleDateFormat("HH:mm", I18n.lang.locale).format(Date(time))
 }
 
 /** "à l'instant", "il y a 5 min", "il y a 3 h", "hier", "le 12/10/2026". */

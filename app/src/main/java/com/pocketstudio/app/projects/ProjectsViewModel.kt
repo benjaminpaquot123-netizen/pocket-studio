@@ -32,6 +32,12 @@ data class ProjectsUi(
     val message: String? = null,
     /** [message] is good news (a project imported), not an error. */
     val messageOk: Boolean = false,
+    /** The project [message] asks to touch (a copy, an import): the message goes when that project does (T17-102). */
+    val messageAbout: String? = null,
+    /** [deleted] was the open project: the screen says which one is open now, and « Annuler » opens it again (T17-93). */
+    val deletedWasOpen: Boolean = false,
+    /** The open project deleted then brought back: the screen opens it, once ([ProjectsViewModel.dismissDeleted] ends it). */
+    val reopen: String? = null,
     /** Deleted projects, kept [ProjectCatalog.TRASH_DAYS] days. */
     val trash: List<TrashedProject> = emptyList(),
     /** A change to the list is under way (a deletion, a restore, an import…): the others wait, their buttons off. */
@@ -105,14 +111,14 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     private val starterPending = java.util.concurrent.atomic.AtomicBoolean(false)
 
     init {
-        io(tr("Liste des projets"), counts = false) {
+        io(tr("Liste des morceaux"), counts = false) {
             catalog.purgeTrash(ProjectCatalog.TRASH_DAYS * 24 * 3600 * 1000)
             // Folders of a creation, import or copy the app was killed in (sounds, no project): lost room.
             val orphans = runCatching { catalog.cleanOrphans(keep = setOf(CurrentProject.get(app))) }.getOrDefault(0)
             if (orphans > 0) AppLog.add("Dossiers de projet inachevés effacés : $orphans")
             forgetGoneJournals()
             // The open project deleted from the list: trashed now that another one is open.
-            CurrentProject.takeDeleteLater(app)?.let { id -> catalog.info(id)?.let(::delete) }
+            CurrentProject.takeDeleteLater(app)?.let { id -> catalog.info(id)?.let { trash(it, wasOpen = true) } }
             // P4b (CI 46707717312, tablet: 20 s of « Chargement de la liste… », then no other project in the list): the
             // clean-up below waits up to 2 x 10 s for the closing saves and the takes; it waits outside the queue, so
             // the list asked meanwhile is read at once. Until it is done, the first project it may take away is never
@@ -144,7 +150,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             if (e is kotlinx.coroutines.CancellationException) throw e
             false
         }
-        io(tr("Liste des projets"), counts = false) {
+        io(tr("Liste des morceaux"), counts = false) {
             try {
                 if (CurrentProject.pendingStarter(app)?.let { it in keptStarters(app) } == true) {
                     // Lot F07, DIALOG-47: the home said it « Sauvegardé »: a project like the others, never trashed.
@@ -157,7 +163,11 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
                         journaled = { id -> com.pocketstudio.app.rhythm.LiveTakeJournals.of(app).file(id).exists() },
                     )?.let { id ->
                         // REV-229 (m1): to the trash, never gone for good at once (a comparison wrong one day leaves a way back).
-                        runCatching { catalog.delete(id) }.onSuccess { AppLog.add("Premier projet inutilisé mis à la corbeille") }
+                        runCatching { catalog.delete(id) }.onSuccess {
+                            AppLog.add("Premier projet inutilisé mis à la corbeille")
+                            // T17-54: said, once (this clean-up runs once): a song gone from the list with no word looked lost.
+                            say(tr("Le premier rythme de l'appli, jamais touché, est dans la corbeille (30 jours)."), ok = true)
+                        }
                         forgetGoneJournals()
                     }
                 }
@@ -168,7 +178,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun refresh() = io(tr("Liste des projets"), counts = false) { refreshNow() }
+    fun refresh() = io(tr("Liste des morceaux"), counts = false) { refreshNow() }
 
     /**
      * Lot F07, DIALOG-47 (« Mes projets » without the song the home showed « Sauvegardé »): the project shown on the
@@ -197,7 +207,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Creates [project] (a blank or a demo) named after the next free number unless it has a name; returns its id. */
-    fun create(project: Project, replacing: String? = null, then: (String) -> Unit) = modeOfNew().let { simple -> io(tr("Nouveau projet")) {
+    fun create(project: Project, replacing: String? = null, then: (String) -> Unit) = modeOfNew().let { simple -> io(tr("Nouveau morceau")) {
         // [replacing]: a project about to go to the trash; its name is free again (no « Mon projet 1 » / « 2 » seesaw).
         // P-g12: the name typed in « Nom du morceau » first (never twice the same name in the list).
         val typed = NewProjectName.take()
@@ -241,7 +251,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      * [saveFirst]: saves the open project first (when [info] is it); false (not saved: a full
      * phone) stops here, rather than copying the older version on disk without a word.
      */
-    fun duplicate(info: ProjectInfo, saveFirst: suspend () -> Boolean = { true }) = io(tr("Copie du projet")) {
+    fun duplicate(info: ProjectInfo, saveFirst: suspend () -> Boolean = { true }) = io(tr("Copie du morceau")) {
         if (!saved(saveFirst)) return@io
         // Saved in French, shown translated (DefaultNames).
         val copy = catalog.duplicate(info.id, catalog.copyName(info.name))
@@ -260,7 +270,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         catalog.deleteForever(item.entry)
         forgetGoneJournals()
         AppLog.add("Projet supprimé définitivement : « ${item.name} »")
-        if (_state.value.deleted?.first == item.entry) _state.update { it.copy(deleted = null) }
+        if (_state.value.deleted?.first == item.entry) _state.update { it.copy(deleted = null, deletedWasOpen = false) }
         refreshNow()
     }
 
@@ -269,11 +279,14 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         val n = catalog.emptyTrash()
         forgetGoneJournals()
         AppLog.add("Corbeille vidée : $n projet(s)")
-        _state.update { it.copy(deleted = null) }
+        _state.update { it.copy(deleted = null, deletedWasOpen = false) }
         refreshNow()
     }
 
-    fun delete(info: ProjectInfo) = io(tr("Suppression")) {
+    fun delete(info: ProjectInfo) = trash(info, wasOpen = false)
+
+    /** [wasOpen]: the project that was open (the next one is open by now, [CurrentProject.deleteLater]). */
+    private fun trash(info: ProjectInfo, wasOpen: Boolean) = io(tr("Suppression")) {
         // The last saves of the screen just closed on it (another project opened) first: a save
         // after the move would bring its folder back, in the list and in the trash at once.
         // Still writing after that (a stuck write): nothing moves, the user tries again.
@@ -286,17 +299,24 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             catalog.deleteForever(entry)
             forgetGoneJournals()
             AppLog.add("Projet vide supprimé : « ${info.name} »")
+            forgetMessageAbout(info.id)
             refreshNow()
             return@io
         }
         val entry = catalog.delete(info.id)
         AppLog.add("Projet mis à la corbeille : « ${info.name} »")
-        _state.update { it.copy(deleted = entry to com.pocketstudio.model.DefaultNames.shown(info.name)) }
+        _state.update { it.copy(deleted = entry to com.pocketstudio.model.DefaultNames.shown(info.name), deletedWasOpen = wasOpen, reopen = null) }
+        forgetMessageAbout(info.id)
         refreshNow()
     }
 
+    /** T17-102: « Copie faite… Touche-la pour l'ouvrir » goes with the copy (or the import) it is about. */
+    private fun forgetMessageAbout(id: String) {
+        _state.update { if (it.messageAbout == id) it.copy(message = null, messageOk = false, messageAbout = null) else it }
+    }
+
     /** [then] (main thread) gets whether project [id], as saved, is a blank one nobody edited. */
-    fun checkUntouched(id: String, then: (Boolean) -> Unit) = io(tr("Liste des projets"), counts = false) {
+    fun checkUntouched(id: String, then: (Boolean) -> Unit) = io(tr("Liste des morceaux"), counts = false) {
         val untouched = untouched(id)
         withContext(Dispatchers.Main) { then(untouched) }
     }
@@ -320,7 +340,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A line under the buttons of « Mes projets ». */
     fun say(message: String, ok: Boolean = false) {
-        _state.update { it.copy(message = message, messageOk = ok) }
+        _state.update { it.copy(message = message, messageOk = ok, messageAbout = null) }
     }
 
     /** The project and its sounds as a .zip in the export folder; [then] gets the file (to share it). [saveFirst]: see [duplicate]. */
@@ -343,7 +363,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             .let { File(it.parentFile, it.name.removeSuffix(".wav") + ".pocketstudio.zip") }
         val missing = file.outputStream().use { catalog.exportZip(id, it) }
         AppLog.add("Projet exporté : ${file.length() / 1024} Ko, sons absents : $missing")
-        if (missing > 0) _state.update { it.copy(message = tr("%d son(s) du projet ne sont plus sur l'appareil : le .zip part sans eux.", missing), messageOk = false) }
+        if (missing > 0) say(tr("Sons du morceau absents de l'appareil : %d. Le .zip part sans eux.", missing))
         val kept = com.pocketstudio.app.export.WavExporter.copyToDocuments(app, file, "application/zip")
         AppLog.add("Projet exporté : copie dans Documents › BenStudio : $kept")
         withContext(Dispatchers.Main) { then(SavedZip(file, kept)) }
@@ -366,16 +386,16 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
      * « La version d'avant la séance » of [info] as a new project in the list (« … (avant la
      * séance) »), its sounds copied: the project itself is not touched.
      */
-    fun restoreOpening(info: ProjectInfo) = io(tr("Copie du projet")) {
+    fun restoreOpening(info: ProjectInfo) = io(tr("Copie du morceau")) {
         val name = ProjectCatalog.beforeSessionName(info.name)
-        catalog.restoreOpening(info.id, name)
+        val copy = catalog.restoreOpening(info.id, name)
         AppLog.add("Version d'avant la séance copiée")
-        _state.update { it.copy(message = tr("Copie faite : « %s ». Touche-la pour l'ouvrir.", com.pocketstudio.model.DefaultNames.shown(name)), messageOk = true) }
+        _state.update { it.copy(message = tr("Copie faite : « %s ». Touche-la pour l'ouvrir.", com.pocketstudio.model.DefaultNames.shown(name)), messageOk = true, messageAbout = copy) }
         refreshNow()
     }
 
     /** A project .zip (from this app) becomes a new project in the list. */
-    fun importZip(uri: android.net.Uri) = io(tr("Import du projet")) {
+    fun importZip(uri: android.net.Uri) = io(tr("Import du morceau")) {
         val app = getApplication<Application>()
         val stream = app.contentResolver.openInputStream(uri) ?: throw java.io.IOException(tr("fichier introuvable"))
         val imported = stream.use { catalog.importZip(it) }
@@ -383,16 +403,16 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         val name = catalog.info(imported.id)?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) }
         val whole = imported.missingSounds == 0
         // Imported all the same: a sound missing from the .zip no longer refuses the whole project.
-        val message = if (whole) tr("Projet importé : « %s ». Touche-le pour l'ouvrir.", name) else tr("Projet importé : « %s », sans %d son(s) absent(s) du .zip.", name, imported.missingSounds)
-        _state.update { it.copy(message = message, messageOk = whole) }
+        val message = if (whole) tr("Morceau importé : « %s ». Touche-le pour l'ouvrir.", name) else tr("Morceau importé : « %s ». Sons absents du .zip, laissés de côté : %d.", name, imported.missingSounds)
+        _state.update { it.copy(message = message, messageOk = whole, messageAbout = imported.id) }
         refreshNow()
     }
 
     fun undoDelete() {
         val (entry, _) = _state.value.deleted ?: return
         io(tr("Restauration")) {
-            catalog.restore(entry)
-            _state.update { it.copy(deleted = null) }
+            val id = catalog.restore(entry)
+            _state.update { it.copy(deleted = null, reopen = if (it.deletedWasOpen) id else null, deletedWasOpen = false) }
             refreshNow()
         }
     }
@@ -401,23 +421,23 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     fun restore(item: TrashedProject) = io(tr("Restauration")) {
         catalog.restore(item.entry)
         AppLog.add("Projet restauré : « ${item.name} »")
-        if (_state.value.deleted?.first == item.entry) _state.update { it.copy(deleted = null) }
+        if (_state.value.deleted?.first == item.entry) _state.update { it.copy(deleted = null, deletedWasOpen = false) }
         refreshNow()
     }
 
     fun dismissDeleted() {
-        _state.update { it.copy(deleted = null) }
+        _state.update { it.copy(deleted = null, deletedWasOpen = false, reopen = null) }
     }
 
     fun dismissMessage() {
-        _state.update { it.copy(message = null, messageOk = false) }
+        _state.update { it.copy(message = null, messageOk = false, messageAbout = null) }
     }
 
     /** Runs [saveFirst]; false: says the open project could not be saved (and the caller stops). */
     private suspend fun saved(saveFirst: suspend () -> Boolean): Boolean {
         if (withContext(Dispatchers.Main) { saveFirst() }) return true
         AppLog.add("Projet ouvert non sauvegardé : copie ou envoi refusé")
-        _state.update { it.copy(message = tr("Le projet n'a pas pu être sauvegardé (appareil plein ?) : libère de la place (la corbeille peut se vider), puis réessaie."), messageOk = false) }
+        say(tr("Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place (la corbeille peut se vider), puis réessaie."))
         return false
     }
 
@@ -454,7 +474,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Exception) {
                 AppLog.add("$what impossible : ${e.message}")
                 val message = tr("%s impossible (%s).", what, e.message ?: tr("erreur"))
-                _state.update { it.copy(message = message, messageOk = false, loading = starterPending.get()) }
+                _state.update { it.copy(message = message, messageOk = false, messageAbout = null, loading = starterPending.get()) }
                 withContext(Dispatchers.Main) { failed(message) }
             } finally {
                 if (counts) {

@@ -201,11 +201,11 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         fun withBrickFor(p: Project, scene: Int, name: String): Project {
             if (scene !in 0 until Scene.MAX) return p
             val all = p.allScenes
-            val grown = all + List((scene + 1 - all.size).coerceAtLeast(0)) { Scene() }
+            val grown = grownTo(p, scene)
             val brick = grown[scene]
             val label = labelOf(name)
-            // The brick being edited is never tidied away: it keeps its own (blank) name.
-            val toName = scene != p.scene && brick.isEmpty && brick.label.isBlank()
+            // The brick being edited too (V1-003): it is tidied away as soon as another one is opened. Brick A never is.
+            val toName = (scene > 0 || scene != p.scene) && brick.isEmpty && brick.label.isBlank()
             if (grown.size == all.size && !toName) return p
             val named = if (toName) grown.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s } else grown
             return p.copy(scenes = named)
@@ -224,16 +224,22 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         /**
          * REP-V1-GRAVES (V1-003): brick [scene], whose cell's passage [name] goes, takes the [song]'s name when it is
          * empty and had only the passage's (or none, the brick being edited). With no name it would be tidied away and
-         * its cell, given the whole song, would read « vide » and not launch. Brick A is always there: it just loses
-         * the passage's name.
+         * its cell, given the whole song, would read « vide » and not launch. A row whose brick was already tidied away
+         * (a project saved so) gets it back. Brick A is always there: it just loses the passage's name.
          */
         fun withSongFor(p: Project, scene: Int, name: String, song: String): Project {
-            val brick = p.allScenes.getOrNull(scene) ?: return p
+            if (scene !in 0 until Scene.MAX) return p
+            val all = grownTo(p, scene)
+            val brick = all[scene]
             if (!brick.isEmpty || (brick.label.isNotBlank() && brick.label != labelOf(name))) return p
             val label = if (scene > 0) labelOf(song) else ""
             if (brick.label == label) return p
-            return p.copy(scenes = p.allScenes.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s })
+            return p.copy(scenes = all.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s })
         }
+
+        /** [p]'s bricks, with empty ones added until brick [scene] exists. */
+        private fun grownTo(p: Project, scene: Int): List<Scene> =
+            p.allScenes.let { all -> all + List((scene + 1 - all.size).coerceAtLeast(0)) { Scene() } }
 
         /** [name] as a brick's name: one line, not too long. */
         private fun labelOf(name: String) = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)

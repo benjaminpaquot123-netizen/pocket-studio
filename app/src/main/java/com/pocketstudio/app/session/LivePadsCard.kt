@@ -80,6 +80,8 @@ class LivePadsUi(
     val busy: String? = null,
     /** Seconds recorded so far while the microphone records onto a live pad (null: not recording). */
     val recording: Float? = null,
+    /** The project's bar, in beats (3/4: 3): the lengths are said in its bars, as in Pad Live. */
+    val beatsPerBar: Int = 4,
 )
 
 class LivePadsActions(

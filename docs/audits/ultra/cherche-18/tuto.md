@@ -71,10 +71,10 @@ Code testé : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` (branche partie de `341
 ### C18-tuto-09 : la copie d'un morceau en tuto perd son tuto (détail)
 - Écran : « Mes projets ».
 - Gestes : « Dupliquer » un morceau dont le tuto est en cours, ouvrir la copie.
-- On voit : la copie garde le mode Simple ou Pro, mais plus aucun « Reprendre le tuto ».
-- Cause : `ProjectsViewModel.kt:244-251` copie `ProjectModes`, jamais `PrefsTutoStore`. « La version d'avant la séance » (l. 369-375) fait pareil, lu et non joué.
+- On voit : la copie garde le mode Simple ou Pro, mais plus aucun « Reprendre le tuto ». « La version d'avant la séance » perd les deux.
+- Cause : `ProjectsViewModel.kt:244-251` copie `ProjectModes`, jamais `PrefsTutoStore`. `restoreOpening` (l. 369-375) ne copie ni le mode ni le tuto.
 - Acceptation : la copie d'un morceau en tuto reprend au même chapitre que l'original.
-- Test rouge : `Cherche18TutoCopieTest#laCopieDunMorceauEnTutoGardeSonTuto`.
+- Test rouge : `Cherche18TutoCopieTest#laCopieDunMorceauEnTutoGardeSonTuto`, `#laVersionDAvantLaSeanceGardeSonModeEtSonTuto`.
 
 ### C18-tuto-10 : téléphone plein au premier lancement : la carte touchée ne répond plus (gêne)
 - Écran : la bienvenue (premier lancement).
@@ -91,3 +91,20 @@ Code testé : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` (branche partie de `341
 - Cause : l'échec va dans `ProjectsUi.message` (`ProjectsViewModel.kt:455-458`), affiché seulement par « Mes projets » (`ProjectsScreen.kt:238`) ; les appels de `AppRoot.kt` (vers 1064 et 1251-1262) ne donnent rien à faire en cas d'échec.
 - Acceptation : si un morceau n'a pas pu être créé, l'appli me dit pourquoi, là où je suis.
 - Test rouge : `Cherche18TutoPleinTest#bienvenueSurUnTelephonePleinLeDit`, `#leTutoSurUnTelephonePleinLeDit`.
+
+## Soupçons (lus, non prouvés, non comptés)
+- Un rendu qui lève une erreur (mémoire pleine) pendant une écoute du Guide (`GuideListen.kt`) ou du tuto (`TutoController.kt, `listen``) : aucun `try`, l'écoute pourrait rester « en préparation » ou fermer l'appli.
+- `TutoController.kt:264` : une étape « ta boucle, puis l'exemple » ne se souvient que de la dernière étape écoutée ; aller voir une autre étape du même genre et revenir obligerait à réécouter les deux.
+- `TrackSheet.kt:666-675` : une couche transposée d'un nombre de demi-tons qui n'est pas une octave ronde (réglée ailleurs) serait arrondie dès qu'on touche les boutons d'octave.
+- `TutoPanel.kt` (`TutoChooser`) : au-delà de trois tutos en cours, « + 2 » s'affiche sans dire lesquels.
+
+## Vu ailleurs
+- `ProjectsViewModel.kt:455-458` : tout échec sur un projet n'est dit que dans « Mes projets » ; les autres écrans qui créent un morceau (zone accueil) sont à regarder.
+
+## Pas regardé
+- Le son des exemples et des tutos (aucune écoute), les 37 cours note à note, les langues autres que le français, le toucher réel sur téléphone.
+- Un appel entrant pendant une écoute du tuto ou du Guide.
+
+## Passages
+- Lecture des quatre paquets, puis des derniers fichiers (ouverture animée, aide, projecteur) : rien de neuf au dernier passage.
+- Robot au hasard, non gardé : 14 parties de 260 gestes, dont 8 dans un tuto en cours (Facile et Pro, 8 styles) et 3 menées au bout dans le Guide et l'aide ; aucun plantage. Les 3 autres se sont arrêtées à l'ouverture d'un tuto : l'écran se recrée, limite du test.

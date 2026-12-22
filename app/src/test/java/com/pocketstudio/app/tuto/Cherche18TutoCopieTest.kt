@@ -40,4 +40,18 @@ class Cherche18TutoCopieTest {
         val copy = catalog.list().first { it.id != id }.id
         assertEquals("the copy's tutorial", "house", store.load(copy)?.style)
     }
+
+    @Test
+    fun laVersionDAvantLaSeanceGardeSonModeEtSonTuto() {
+        val catalog = projectCatalog(app)
+        val id = catalog.create(Project(name = "Mon tuto"))
+        catalog.store.keepOpening(id)
+        PrefsTutoStore(app).save(id, TutoProgress("house", TutoLevel.Pro, done = setOf("tempo"), current = "kick"))
+        com.pocketstudio.app.settings.ProjectModes.set(app, id, false)
+        val vm = ProjectsViewModel(app)
+        vm.restoreOpening(catalog.info(id)!!)
+        waitFor("the copy") { catalog.list().size == 2 && !vm.state.value.busy }
+        val copy = catalog.list().first { it.id != id }.id
+        assertEquals("Pro kept, tutorial kept", "false house", "${com.pocketstudio.app.settings.ProjectModes.of(app, copy)} ${PrefsTutoStore(app).load(copy)?.style}")
+    }
 }

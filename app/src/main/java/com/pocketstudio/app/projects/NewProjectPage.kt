@@ -82,12 +82,25 @@ import kotlin.math.roundToInt
  * Benjamin's answer 3A (tour 5, chantier 5): only until a mode was chosen once; then a new song
  * takes the last choice (« J'apprends » still asks, for its level).
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun NewProjectPage(
     starters: List<ProjectStarter>, quick: QuickUi, actions: ProjectsActions, close: () -> Unit,
     /** Before a starter or the assistant: the page closes (back on the list), or stays under it when it is the whole screen. */
     leave: () -> Unit = close,
+) {
+    // T17-98: a page opened from the home starts afresh, unscrolled: its kept state came back after a song made from it.
+    // A turn of the screen is not an opening ([DemoShortcut.opening] is null then): the page stays as it was.
+    val opened = androidx.compose.runtime.remember { DemoShortcut.opening() }
+    var visit by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
+    androidx.compose.runtime.remember { if (opened != null) visit++; visit }
+    androidx.compose.runtime.key(visit) { NewProjectVisit(opened == true, starters, quick, actions, close, leave) }
+}
+
+/** One opening of [NewProjectPage]; [onDemos]: asked by « Écouter une démo ». */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun NewProjectVisit(
+    onDemos: Boolean, starters: List<ProjectStarter>, quick: QuickUi, actions: ProjectsActions, close: () -> Unit, leave: () -> Unit,
 ) {
     // While a song is being prepared, every other choice waits.
     val busy = quick.creating != null
@@ -106,25 +119,14 @@ internal fun NewProjectPage(
     // Before the steps below: « Autres façons de commencer » stays open on the way back from them.
     // Lot F07, SEA-28: the home's « Écouter une démo » opens the page on its demos.
     // T17-98: and those demos come first on the page, in view without a scroll.
-    // A page opened from the home starts afresh: its kept state comes back after a song made from it.
-    val opened = androidx.compose.runtime.remember { DemoShortcut.opening() }
-    var demosFirst by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(opened == true) }
+    val demosFirst = androidx.compose.runtime.saveable.rememberSaveable { onDemos }
     var others by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(demosFirst) }
     // CS-G2: the style of the empty project (null: none, as before).
     var emptyStyle by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     // Lot TUTO-ECRANS, P-g12: the new song's name, the next free one written in already (see [NameField]).
     // Saved with the name: after a restart (language changed), the untouched default is still recognised as such.
-    var defaultName by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested)) }
+    val defaultName = androidx.compose.runtime.saveable.rememberSaveable { com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested) }
     var name by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(defaultName) }
-    androidx.compose.runtime.remember {
-        if (opened != null) {
-            demosFirst = opened
-            others = opened
-            defaultName = com.pocketstudio.model.DefaultNames.shown(NewProjectName.suggested)
-            name = defaultName
-        }
-        opened
-    }
     if (learning) {
         // Retour: back on « Simple ou Pro ? », one step at a time.
         androidx.activity.compose.BackHandler { learning = false }

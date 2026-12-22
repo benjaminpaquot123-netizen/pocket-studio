@@ -52,7 +52,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
@@ -167,11 +166,12 @@ fun ThumbBar(
 /**
  * REP-BARRES, L-C6 (200 %: « Annuler » at 5 sp next to « le morceau » at 11): one size for every word of the bar, the
  * largest up to 11 sp that shows them all whole in [room] px: the [shared] buttons' words in a third each of what ▶
- * and the tempo leave.
+ * and the tempo leave. The line keeps its 12 sp: the bar stays as tall as before when its words shrink (at 200 % it lost
+ * 13 dp, and the screen behind moved).
  */
 @Composable
 private fun thumbWordStyle(room: Int, shared: List<String>, song: String, tempo: String, bpm: String): TextStyle {
-    val base = LocalTextStyle.current.merge(TextStyle(fontSize = WORD_SP.sp, lineHeight = (12f / WORD_SP).em))
+    val base = LocalTextStyle.current.merge(TextStyle(fontSize = WORD_SP.sp, lineHeight = 12.sp))
     val number = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer(cacheSize = 0)

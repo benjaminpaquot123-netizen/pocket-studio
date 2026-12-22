@@ -1,6 +1,6 @@
 # REP-PARTAGE : rapport
 
-Branche `eq/rep-partage`, code 5b96c38a (intégration 9453c95b fusionnée). État : fiche faite, un point non pris.
+Branche `eq/rep-partage`, code `9fe74800` (intégration `3215aa8c` fusionnée). État : fiche faite, un point non pris.
 
 Phrase d'acceptation : « sur Partager, Mes fichiers et le Mix, chaque chiffre et chaque « ? » se comprend sans demander : la crête a une valeur ou dit comment l'obtenir, et l'aide dit où sont les fichiers ».
 
@@ -16,7 +16,7 @@ Phrase d'acceptation : « sur Partager, Mes fichiers et le Mix, chaque chiffre e
 | REV-L1153 | non pris | Benjamin a tranché « laisser tel quel, le message suffit » ; voir `docs/decisions/rep-partage.md`. Le message, lui, existe déjà (`TargetReachTest`, vert). |
 
 ## Rouge puis vert
-- `RepPartageTest` sur le code d'avant : 6 rouges sur 15 (aide des fichiers, crête de Partager avant et pendant l'écoute, détails du Mix, bilan, mots japonais). Les 9 autres étaient verts d'emblée, dont 4 captures sans assertion.
+- `RepPartageTest` (14 tests, dont 4 captures sans assertion) sur le code d'avant : 6 rouges (aide des fichiers, crête de Partager avant et pendant l'écoute, détails du Mix, bilan, mots japonais), 8 verts d'emblée.
 - Après correction : tous verts. Les 4 captures sont retirées du fichier une fois regardées.
 
 ## À savoir

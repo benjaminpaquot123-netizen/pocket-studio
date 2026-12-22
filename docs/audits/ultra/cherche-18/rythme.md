@@ -1944,8 +1944,8 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 ### C18-rythme-247 (gêne) Une courbe enlevée, vidée ou privée de son dernier point pendant la lecture laisse le réglage là où elle l'avait mis
 - Écran : Mix › « Courbes » (ou « Courbes et effets »).
 - Gestes : Une courbe qui ferme le filtre de la 303 (ou un bouton du Synthé, ou de Plaits), ▶, puis « Supprimer » ou « Vider » pendant que ça joue. Ou une courbe de volume avec un seul point à 0, ▶, deux touches rapides sur ce point.
-- Vu : Le son reste fermé (ou la piste muette) alors que le bouton montre sa valeur d'origine. ■ puis ▶ le répare. « Supprimer » et « Vider » rendent bien un volume, pas les autres réglages.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6447-6457` (`removeAutomation`, `clearAutomation`) ne renvoie que le mixeur (`pushMixer`), jamais les boutons de la 303, du Synthé et de Plaits ; `:6394-6431` et `:6460-6468` (`setAutomationMode`, `setAutomationSongPoint`, `editAutomationLane`, `setAutomationPoint` avec `null`) n'envoient que le point effacé. Le moteur saute une courbe vide et garde la dernière valeur.
+- Vu : Le son reste fermé (ou la piste muette) alors que le bouton montre sa valeur d'origine. ■ puis ▶ le répare. « Supprimer » et « Vider » rendent les réglages du mixage, pas les boutons de la 303, du Synthé et de Plaits.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6447-6457` (`removeAutomation`, `clearAutomation`) et `:6394-6407` (`setAutomationMode`) ne renvoient que le mixeur (`pushMixer`), jamais les boutons de la 303, du Synthé et de Plaits ; `:6408-6431` et `:6460-6468` (`setAutomationSongPoint`, `editAutomationLane`, `setAutomationPoint` avec `null`) n'envoient que le point effacé. Le moteur saute une courbe vide et garde la dernière valeur.
 - Acceptation : Dès qu'aucune courbe ne pilote plus un réglage (retirée, vidée, dernier point effacé), il reprend tout de suite la valeur que l'écran montre, pour un volume, la 303, le Synthé et Plaits.
 - Tests rouges : `Cherche18RythmeMoteurTest#a303KnobComesBackWhenItsCurveIsRemoved`, `#a303KnobComesBackWhenItsCurveIsEmptied`, `#aSynthsKnobComesBackWhenItsCurveIsRemoved`, `#aPlaitsKnobComesBackWhenItsCurveIsRemoved`, `#aVolumeComesBackWhenTheLastPointOfItsCurveIsErased`, `#aVolumeComesBackWhenTheLastPointOfItsSongCurveIsErased`
 
@@ -1957,25 +1957,25 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Ce que le bouton « Écouter seule » montre est ce que j'entends : éteint, toutes les couches jouent.
 - Test rouge : `Cherche18RythmeMoteurTest#aLayersNewSoundLetsGoOfItsListening`
 
-### C18-rythme-250 (grave) Répéter, dupliquer ou déplacer une partie pendant que le morceau joue : la voix et les courbes restent à leur ancienne place dans le son
+### C18-rythme-250 (grave) Répéter, dupliquer, insérer ou déplacer une partie pendant que le morceau joue : la voix et les courbes restent à leur ancienne place dans le son
 - Écran : Morceau (la frise), une voix « Tout le morceau » ou une courbe « le long du morceau ».
-- Gestes : Un morceau A puis B, une voix posée au début de B, ▶ morceau, puis « ×2 » (ou « Dupliquer ») sur A pendant que A joue.
+- Gestes : Un morceau A puis B, une voix posée au début de B, ▶ morceau, puis « + » sur la ligne de A (ou, dans la frise, « Une fois de plus » ou « Dupliquer la partie ») pendant que A joue.
 - Vu : À l'écran la voix a suivi B, une mesure plus loin. On l'entend à son ancienne place, sur la reprise de A. Même chose pour une courbe de volume. ■ puis ▶ le répare.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:4119-4123` (`setSongRepeats`), et de même `insertSongPart` :3943, `duplicateSongPart` :4003, `moveSongPart` :4017, `followSongEdit` :4031, `removeSongPart` :4089, `splitSongPart` :4130 : seule la partie est renvoyée (`stageSongPart`), jamais les pistes audio (`pushAudio` :2013) ni les courbes (`pushAutomation` :6332), que `followArrangement` a pourtant déplacées dans le projet.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:4119-4123` (`setSongRepeats`), et de même `insertSongPart` :3943, `duplicateSongPart` :4003, `moveSongPart` :4017, `followSongEdit` :4031, `removeSongPart` :4089 : seule la partie est renvoyée (`stageSongPart`), jamais les pistes audio (`pushAudio` :2013) ni les courbes (`pushAutomation` :6332), que `followArrangement` a pourtant déplacées dans le projet. Annuler, lui, renvoie tout (`followPlaybackAfterHistory`), comme « ×2 » de la fiche de partie.
 - Acceptation : Quand je change l'ordre ou la répétition des parties pendant que ça joue, la voix et les courbes s'entendent tout de suite là où la frise les montre.
 - Tests rouges : `Cherche18RythmeStructureTest#aVoiceFollowsItsPartWhenAnEarlierOneIsRepeated`, `#aVoiceFollowsItsPartWhenAnEarlierOneIsDuplicated`, `#aCurveFollowsItsPartWhenAnEarlierOneIsRepeated`
 
-### C18-rythme-251 (gêne) Écouter une démo ou un exemple du glossaire décharge la chanson séparée du projet ouvert
-- Écran : Remix, après une écoute dans la bibliothèque de sons ou dans le glossaire.
-- Gestes : Un projet avec une chanson séparée chargée ; dans la bibliothèque (ou le glossaire), écouter une démo ; revenir au Remix.
-- Vu : Les quatre ondes ont disparu et la chanson se recharge depuis le début ; le premier réglage touché ensuite la retire du moteur le temps du rechargement.
+### C18-rythme-251 (gêne) Écouter la démo d'un style ou un exemple de l'aide décharge la chanson séparée du projet ouvert
+- Écran : Remix, après une écoute dans « Nouveau projet » ou « Mes projets », ou un « ▶ Écouter un exemple » d'un « ? » ou du Guide.
+- Gestes : Un projet avec une chanson séparée chargée ; toucher « ▶ Écouter un exemple » dans l'aide (ou la démo d'un style dans « Nouveau projet »), puis revenir au Remix.
+- Vu : Les quatre ondes ont disparu ; au premier réglage touché ensuite, la chanson quitte le moteur le temps d'être rechargée.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6638-6673` (`pushRemix`) range `stems`, `stemsId` et `_stemOverview` selon le projet reçu, même quand c'est celui d'une écoute à part (`NativeEngine.isCapturing`), appelé par `ui/AppRoot.kt:495` et `learn/LearnLayer.kt:53`.
 - Acceptation : Écouter une démo ou un exemple ne change rien à mon projet : ma chanson séparée reste chargée, avec ses ondes.
 - Tests rouges : `Cherche18RythmeExempleTest#anExampleListenedToLeavesTheSeparatedSongLoaded`, `#aStemsVolumeAfterAnExampleDoesNotTakeTheSongAway`
 
-### C18-rythme-252 (gêne) Écouter une démo ou un exemple du glossaire change la piste choisie
-- Écran : Notes, clavier et pads de notes, après une écoute.
-- Gestes : Choisir la deuxième piste d'instrument, écouter un exemple du glossaire, revenir jouer au clavier.
+### C18-rythme-252 (gêne) Écouter la démo d'un style ou un exemple de l'aide change la piste choisie
+- Écran : Notes, clavier et pads de notes, après la démo d'un style ou un « ▶ Écouter un exemple » de l'aide.
+- Gestes : Choisir la deuxième piste d'instrument, toucher « ▶ Écouter un exemple » dans un « ? », revenir jouer au clavier.
 - Vu : C'est la première piste qui est choisie et qui sonne sous les doigts.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1320-1325` (`pushTracks`) remet `_selectedTrack` et `NativeEngine.liveTrack` à 0 quand le projet reçu n'a pas cette piste, même pour une écoute à part.
 - Acceptation : Après une démo ou un exemple, la piste que j'avais choisie l'est toujours, et c'est elle que le clavier joue.
@@ -2005,13 +2005,13 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : Un pack porte le même nom, dans ma langue, dans la feuille des kits et dans la bibliothèque.
 - Test rouge : `Cherche18RythmeNomDeKitTest#aPacksKitIsNamedInTheAppsLanguage`
 
-### C18-rythme-256 (gêne) « Effacer », ⇠ et ⇢ restent actifs sur une grille vide et effacent en silence la mesure cachée
+### C18-rythme-256 (gêne) « Effacer » reste actif sur une grille vide et efface en silence la mesure cachée
 - Écran : Rythme, un pad choisi.
 - Gestes : Deux mesures, un coup dans la deuxième, revenir à une mesure : la grille du pad est vide. Toucher « Effacer », puis revenir à deux mesures.
-- Vu : Rien ne se passe à l'écran, et pourtant le coup gardé de la deuxième mesure est perdu.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:1265-1270` regarde `hits.isNotEmpty()`, sans tenir compte de la longueur ; `clearPad` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11090`) vide tout.
-- Acceptation : Sur une grille où je ne vois aucun coup, « Effacer », ⇠ et ⇢ sont grisés.
-- Tests rouges : `Cherche18RythmeDitTest#anEmptyLookingGridHasNothingToErase`, `#anEmptyLookingGridHasNothingToShift`
+- Vu : Rien ne se passe à l'écran, et pourtant le coup gardé de la deuxième mesure est effacé (« Annuler » le rend, encore faut-il le savoir). ⇠ et ⇢ restent actifs aussi, sans aucun effet, comme « Autre tirage des coups au hasard » quand le seul coup au hasard est caché.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:1265-1270` regarde `hits.isNotEmpty()`, sans tenir compte de la longueur ; `clearPad` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:11090`) vide tout. Même oubli pour « Autre tirage » :915.
+- Acceptation : Sur une grille où je ne vois aucun coup, « Effacer », ⇠ et ⇢ sont grisés ; « Autre tirage » ne se montre que si un coup joué est au hasard.
+- Tests rouges : `Cherche18RythmeDitTest#anEmptyLookingGridHasNothingToErase`, `#anEmptyLookingGridHasNothingToShift`, `Cherche18RythmeLongueurDiteTest#noNewDrawWhenNoHitPlayedIsLeftToChance`
 
 ### C18-rythme-257 (détail) Le lecteur d'écran annonce comme les autres un coup placé après la boucle du pad
 - Écran : Rythme, la grille d'un pad qui a sa propre boucle, TalkBack allumé.
@@ -2025,9 +2025,57 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Rythme, les 16 pads, TalkBack allumé.
 - Gestes : Choisir un pad, en couper un autre, passer le doigt sur les pads.
 - Vu : Tous se disent pareil ; à l'écran l'un est encadré, l'autre éteint.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:611-640` (`DrumPad`) ne pose ni `selected` ni `stateDescription`, alors que les pads du Live les ont.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:611-640` (`DrumPad`) ne pose ni `selected` ni `stateDescription`, alors que d'autres boutons du Live disent leur état.
 - Acceptation : TalkBack dit « sélectionné » sur le pad choisi et « muet » sur un pad coupé.
 - Tests rouges : `Cherche18RythmeDitTest#thePadChosenIsSaid`, `#aMutedPadIsSaid`
+
+### C18-rythme-259 (gêne) ▶ touché pendant « Chargement des pistes… », puis l'appli quittée : le morceau démarre tout seul
+- Écran : Remix, puis l'accueil du téléphone (ou un appel, l'écran éteint).
+- Gestes : Choisir une chanson séparée, toucher ▶ pendant « Chargement des pistes… », quitter l'appli avant la fin du chargement.
+- Vu : Le chargement fini, la lecture démarre alors que l'appli n'est plus à l'écran : la notification de lecture apparaît, et au retour le morceau joue déjà.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10476` (`playWhenStemsReady`) attend la fin du chargement, et `:10500-10505` (`stemsLoadEnded`) démarre sans regarder si l'appli est là ; la sortie de l'appli (`app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1315-1330`) coupe tout sauf cette attente. `stop()` (`:10697`), lui, l'annule exprès.
+- Acceptation : Si je quitte l'appli pendant le chargement, rien ne démarre tout seul ; je retouche ▶ à mon retour.
+- Test rouge : `Cherche18RythmeQuitteTest#aPlayStillWaitingForTheSongIsForgottenWhenTheAppIsLeft`
+
+### C18-rythme-260 (gêne) « Notes depuis le son · Au micro » : le micro reste ouvert quand l'appli est quittée
+- Écran : Notes, « Notes depuis le son ».
+- Gestes : « Au micro », puis l'accueil du téléphone sans toucher « Arrêter ».
+- Vu : Le micro écoute encore, jusqu'à 30 secondes, l'appli quittée ; des notes venues de n'importe quel bruit sont ensuite écrites dans la piste, ou « Rien n'a été entendu » s'affiche au retour.
+- Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1325` (« never keep the microphone open in the background ») n'arrête que `recorder` (app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8631`) ; l'écoute des notes a le sien, `noteRecorder` (`:8172`), que seul le bouton de sa carte arrête (`:8182`).
+- Acceptation : Dès que je quitte l'appli, elle n'écoute plus rien au micro.
+- Test rouge : `Cherche18RythmeQuitteTest#theMicrophoneOfNotesFromSoundClosesWhenTheAppIsLeft`
+
+### C18-rythme-261 (gêne) « Sustain » du clavier tient la note à l'oreille, mais la prise ● l'écrit courte
+- Écran : Clavier, pendant une prise ●.
+- Gestes : Allumer « Sustain » (avant ou pendant la prise), jouer une note, lever le doigt, éteindre « Sustain » plus tard.
+- Vu : La note a sonné cinq pas ; la prise n'en garde qu'un, le temps du doigt. Avec une pédale MIDI, la même note est écrite entière.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2928-2931` (`setSustain`) prévient le moteur et l'écran, pas la prise ; seule la pédale MIDI (`:2976`) appelle `recordSustain` (`:9628`), que `recordNoteOff` (`:9649`) regarde.
+- Acceptation : Une note tenue par « Sustain » est écrite avec la longueur que j'ai entendue, comme avec une pédale.
+- Tests rouges : `Cherche18RythmeSustainTest#theSustainButtonHoldsTheNoteWritten`, `#theSustainButtonLitBeforeTheTakeHoldsTheNoteWritten`
+
+### C18-rythme-262 (gêne) Un coup ajouté n'est pas entendu dans la partie suivante qui joue la même batterie
+- Écran : Rythme, le morceau en lecture, réglage « rester sur ma partie ».
+- Gestes : Un morceau A puis B, où la batterie de B est celle de A (« Changer de partie… »). ▶ le morceau, puis ajouter un coup pendant que A joue.
+- Vu : Le coup s'entend dans A ; B, qui joue la même batterie, passe tout son tour sans lui. Au tour d'après il y est.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:4325-4327` (`restageIfEditingUpcoming`) ne renvoie la partie en attente que si sa scène principale est celle de l'écran ; une piste empruntée à cette scène (`part.play`) n'est pas regardée, là non plus que dans la même question reposée 150 ms après.
+- Acceptation : Un coup ajouté s'entend dès la partie suivante si elle joue cette même batterie.
+- Test rouge : `Cherche18RythmeAttenteTest#aNextPartWithTheDrumsOfThisOneGetsTheHit`
+
+### C18-rythme-263 (détail) « Longueur » n'allume aucune case quand la boucle de batterie dépasse 4 mesures
+- Écran : Rythme, « Longueur ».
+- Gestes : Importer un fichier MIDI de 8 mesures de batterie, ouvrir Rythme.
+- Vu : « 1 mesure · 2 · 3 · 4 », rien d'allumé : la longueur en cours n'est pas dite là.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:909-910` : les cases vont de 1 à 4, la longueur en cours n'y est pas ajoutée quand elle est autre (jusqu'à 16 mesures possibles, `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt:344`).
+- Acceptation : La longueur de la boucle est toujours une case allumée, 8 mesures comprises.
+- Test rouge : `Cherche18RythmeLongueurDiteTest#aLoopOfEightBarsShowsItsLength`
+
+### C18-rythme-264 (détail) Lecteur d'écran : « − » et « + » de « Ce pad boucle sur » ne disent pas ce qu'ils changent
+- Écran : Rythme, carte du pad.
+- Gestes : TalkBack allumé, un pad choisi, aller sur « − » puis « + » de la longueur du pad.
+- Vu : Seulement « moins », « plus » : rien ne dit que c'est la boucle du pad. Les boutons voisins du décalage et du swing se nomment.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:1346` et `:1348` (`PadLoopRow`) : un simple texte, sans `contentDescription`, au contraire de `:1266` et `:1397`.
+- Acceptation : TalkBack dit que ces deux boutons raccourcissent ou allongent la boucle du pad.
+- Test rouge : `Cherche18RythmeLongueurDiteTest#theButtonsOfThePadsLoopSayWhatTheyChange`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2071,4 +2119,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 18 graves, 158 gênes, 78 détails, 17 soupçons
+Total : 18 graves, 162 gênes, 80 détails, 17 soupçons

@@ -32,11 +32,12 @@ Branche `eq/rep-assistant`, code `2faf9338` (intégration `07d3a80d` fusionnée)
 
 ## Tests
 tests: RepAssistant*, F02MelodySoundTest, Tour8NewPartShownTest, Tour8RepeatsHelpTest, Tour8PlusRowsFitTest, Restes3TalkBackNamesTest, :project-model:test
-fichiers: app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt, app/src/main/java/com/pocketstudio/app/library/PlainWords.kt, app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt, project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt, project-model/src/main/kotlin/com/pocketstudio/model/DefaultNames.kt, project-model/src/main/kotlin/com/pocketstudio/model/NoteNames.kt, project-model/src/main/resources/i18n/*/rep_assistant.json
+fichiers: app/src/main/java/com/pocketstudio/app/library/WizardScreen.kt, app/src/main/java/com/pocketstudio/app/library/PlainWords.kt, app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt, project-model/src/main/kotlin/com/pocketstudio/model/StarterWizard.kt, project-model/src/main/kotlin/com/pocketstudio/model/DefaultNames.kt, project-model/src/main/kotlin/com/pocketstudio/model/NoteNames.kt, project-model/src/main/resources/i18n/*/rep_assistant.json, app/src/test/java/com/pocketstudio/app/library/RepAssistantScreenTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/RepAssistantKitVoicesTest.kt, app/src/test/java/com/pocketstudio/app/session/Tour8NewPartShownTest.kt, app/src/test/java/com/pocketstudio/app/session/Tour8RepeatsHelpTest.kt, app/src/test/java/com/pocketstudio/app/ui/Tour8PlusRowsFitTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/i18n/RepAssistantNamesTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/i18n/RepAssistantTextsTest.kt
 chemin: Fais-moi un morceau | test: RepAssistantScreenTest#noWordIsCutInTwoAt130
 chemin: Fais-moi un morceau, étape caisse claire | test: RepAssistantScreenTest#theSnaresStepExplainsTheSnareNotTheKick
 chemin: Bibliothèque de sons | test: RepAssistantScreenTest#theNewSoundsNeverPushTheListWhenTheyComeLate
 
 - Tests de l'appli de la fiche : verts. Pré-vol « textes » (CountWordsTest, TutoReadabilityBudgetTest, TutoLot4Test, Coquille2SeatTest) : vert.
 - `garde-transverse.sh` : appli verte, 14 classes, 551 tests ; langues : la clé orpheline ci-dessus. Jouée avant l'alignement de « Changer » (deux marges) ; rejoués après : les tests de la fiche, sauf `:project-model:test`, que ce changement ne touche pas.
+- Siège de contrôle du tuto : pas joué (le lot touche `PlainWords.kt`, zone tuto). Sans `PS_JUGE_BOOST=1`, le pré-vol le réclame ; la ligne « boost: actif » du 2026-12-22 le reporte à la vérification de fin.
 - Captures regardées en entier (360 dp, 100 % et 130 %) : bibliothèque, étapes 1, 2, 4 et 9 de l'assistant. Non commitées.

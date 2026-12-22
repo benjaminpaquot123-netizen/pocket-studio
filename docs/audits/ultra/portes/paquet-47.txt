@@ -59,3 +59,14 @@ filtre: rep partage com.pocketstudio.app.CountWordsTest
 filtre: rep partage *TutoReadabilityBudgetTest
 filtre: rep partage *TutoLot4Test
 filtre: rep partage *Coquille2SeatTest
+zone: rep t17-petits 5856d8fadb031c04e19880eb89b6f1a88f88a992
+filtre: rep t17-petits com.pocketstudio.app.petits.RepT17PetitsScrollHintTest
+filtre: rep t17-petits com.pocketstudio.app.petits.RepT17PetitsGuideScreenTest
+filtre: rep t17-petits com.pocketstudio.app.petits.RepT17PetitsLatencyTest
+filtre: rep t17-petits com.pocketstudio.app.onboarding.HomeScreensSayTheyScrollTest
+filtre: rep t17-petits com.pocketstudio.app.remix.PiecesChipBringsThemUpV376Test
+filtre: rep t17-petits com.pocketstudio.app.remix.Ec17ThumbRowAfterSeparationTest
+filtre: rep t17-petits com.pocketstudio.app.export.Tour11ShareMoreBelowTest
+filtre: rep t17-petits com.pocketstudio.app.CountWordsTest
+filtre: rep t17-petits com.pocketstudio.app.PseudoLocaleTest
+filtre: rep t17-petits com.pocketstudio.app.latency.LatencyScreenTest

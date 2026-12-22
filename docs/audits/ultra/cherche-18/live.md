@@ -36,3 +36,9 @@ Code cherché : `3d7ac8d15` (même appli que `3412c5719`). Rapport en cours d'é
 - S11. `LiveScreen.kt:1302` : glisser depuis une case Remix coupée au Mix la remet au son.
 - S12. `RhythmViewModel.kt:5539` : choix « Nouvelle version » en attente de prise : alerte « Plus aucune partie » fausse.
 - S14. `Performance.kt:315` : « Cases » (nombre de lignes) revient en arrière avec « Annuler la prise ».
+
+Miettes, passage 3 (rouges) :
+- `Pads#aTakeRefusedByTheBricksIsKept` : PlayedTake.kt `placeInBrick` rend la prise avant que `placeInCell` ait fini ; huit pistes audio prises : prise perdue, « Ta prise est dans une brique » dit quand même.
+- `Perf#aFullPhoneIsSaidInWords` : PerfShare.kt:188-192 montre `e.message` brut (chemin et anglais).
+- `Grille#aColumnSilencedByASoloInMixIsShownMuted` : RhythmViewModel.kt:4758 `liveCutElsewhere` ignore le solo.
+- `playback/Cherche18LiveAppelTest#playDuringACallDoesNotPlayOverIt` : PlaybackService.kt:114 ignore la réponse de `requestAudioFocus`.

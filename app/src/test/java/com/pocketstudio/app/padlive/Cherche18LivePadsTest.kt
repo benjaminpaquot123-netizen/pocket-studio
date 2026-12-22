@@ -8,9 +8,11 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadLiveSet
+import com.pocketstudio.model.addAudioTrack
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.After
 import androidx.lifecycle.viewModelScope
@@ -257,5 +259,24 @@ class Cherche18LivePadsTest {
         val vm = live(pads = arrayOf(0 to LiveClip("a.wav", "Kick", 1, oneShot = true)))
         listOf("Kic", "Ki", "K", "").forEach { vm.padLive.rename(0, it) }
         assertEquals("Kick", vm.project.value.live.at(0)?.name)
+    }
+
+    /** The eight audio tracks taken: « Dans une brique » is refused in words, the take still waits for a place. */
+    @Test
+    fun aTakeRefusedByTheBricksIsKept() {
+        val recorder = Recorder(Math.round(2 * 4 * 60.0 / 124.0 * 48_000).toInt())
+        val vm = live()
+        vm.session.edit { p ->
+            var q = p
+            while (true) q = q.addAudioTrack() ?: break
+            q.copy(audioTracks = q.audioTracks.mapIndexed { i, t -> t.copy(clip = AudioClip("v$i.wav", "Voix $i", 2.0)) })
+        }
+        assertEquals("the eight taken", 8, vm.project.value.audioTracks.count { it.clip != null })
+        vm.padLive.played.sourceForTest = recorder
+        record(vm, recorder)
+        vm.padLive.played.placeInBrick()
+        waitFor("refused") { vm.sampleTask.value is com.pocketstudio.app.rhythm.SampleTask.Failed }
+        assertTrue("in no brick", vm.project.value.audioTracks.none { !it.clip!!.name.startsWith("Voix") })
+        assertNotNull("the take is lost, said: « ${vm.padLive.played.message.value} »", vm.padLive.played.takeForTest)
     }
 }

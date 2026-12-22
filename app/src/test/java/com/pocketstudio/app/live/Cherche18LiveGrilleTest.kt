@@ -158,4 +158,13 @@ class Cherche18LiveGrilleTest {
             com.pocketstudio.engine.NativeEngine.sink = null
         }
     }
+
+    /** « Solo » put on another track in Mix: the columns it silences are shown muted on Live, as those Mix mutes. */
+    @Test
+    fun aColumnSilencedByASoloInMixIsShownMuted() {
+        val vm = RhythmViewModel(app)
+        vm.toggleHit(0, 0)
+        vm.toggleSolo(1) // the 303's strip
+        assertTrue("columns shown cut: ${vm.liveCutElsewhere()}", com.pocketstudio.model.SongPart.DRUMS in vm.liveCutElsewhere())
+    }
 }

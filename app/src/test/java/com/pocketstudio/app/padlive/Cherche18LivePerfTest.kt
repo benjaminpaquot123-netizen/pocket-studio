@@ -223,4 +223,23 @@ class Cherche18LivePerfTest {
     }
 
     private fun settleShort() = repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(5) }
+
+    /** The phone full while the pads' files are written: said in French words, not the system's own line. */
+    @Test
+    fun aFullPhoneIsSaidInWords() {
+        val vm = liveWithSounds()
+        take(vm)
+        val exports = File(app.cacheDir, "exports")
+        exports.deleteRecursively()
+        exports.writeText("not a folder")
+        try {
+            vm.padLive.perf.shareForTest = {}
+            vm.padLive.perf.shareStems(app)
+            waitFor("the end") { vm.padLive.perf.stems.value.let { it is PerfStemsUi.Done || it is PerfStemsUi.Failed } }
+            val said = (vm.padLive.perf.stems.value as PerfStemsUi.Failed).message
+            assertTrue("said: $said", "/" !in said && "java" !in said)
+        } finally {
+            exports.delete()
+        }
+    }
 }

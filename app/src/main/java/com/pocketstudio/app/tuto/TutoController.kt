@@ -284,6 +284,9 @@ class TutoController(
     /** REP-TUTO-1, T12-11: the line saying which of the two (own music, example) is left to hear, as it was said. */
     private var leftToHear: String? = null
 
+    /** REP-TUTO-4, DIALOG-61: the line naming the part the step works in, as it was said ([elsewhere]). */
+    private var otherPart: String? = null
+
     /** The step whose « Suivant » already said what leaving it undone costs (the next touch lets it go). */
     private var skipSaid: String? = null
 
@@ -794,7 +797,8 @@ class TutoController(
         // Lot L01, TUTOA-29 (t9-14): the console moved a little and nothing said what to do; the folded line names the
         // ringed fader and the gesture (the user still makes it).
         val said = go?.strip?.let { ch -> stripName(project.value, ch) }?.takeIf { it != "?" }?.let { com.pocketstudio.model.i18n.tr(LOWER_STRIP, it) }
-        _ui.value = u.copy(bravo = false, open = false, made = said ?: elsewhere(u.current) ?: u.made)
+        otherPart = if (said == null) elsewhere(u.current) else null
+        _ui.value = u.copy(bravo = false, open = false, made = said ?: otherPart ?: u.made)
     }
 
     /**
@@ -1297,6 +1301,11 @@ class TutoController(
         }
         else if (_ui.value?.current?.id == u.current.id && (_ui.value?.need != need || _ui.value?.partEmpty != TutoPlay.emptyPart(p, need))) {
             _ui.value = _ui.value?.let { it.copy(need = need, partEmpty = TutoPlay.emptyPart(p, need), firstPart = it.firstPart || need != null) }
+        }
+        // REP-TUTO-4, DIALOG-61: the step's part shown at last, the line that sent there is said no more.
+        if (otherPart != null && _ui.value?.current?.id == u.current.id && elsewhere(u.current) == null) {
+            if (_ui.value?.made == otherPart) _ui.value = _ui.value?.copy(made = null)
+            otherPart = null
         }
         // Tour 6, seat Da-3: the cells all hit, only their softness missing, the panel folded: it opens once on its words
         // (« appui long dessus, puis « Doux » »), which say what is left to do.

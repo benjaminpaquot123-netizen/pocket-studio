@@ -394,6 +394,19 @@ class AfterReview(Toy):
         code, out = self.portal()
         self.refused(code, out, "app/ecran.png", "a.json", register, "vieux")
 
+    def test_today_s_version_of_the_integration_passes(self):
+        """The integration moved again since the merge: the team took that one file from it, as it stands there."""
+        self.alone()
+        self.write("voisin.txt", "voisin 1\n")
+        self.write("app/tiers.kt", "un tiers, encore\n")
+        self.commit("the integration goes on again")
+        self.git("checkout", "-q", LOT)
+        self.git("checkout", "int", "--", "voisin.txt", "app/tiers.kt")
+        self.commit("takes two files as they are today")
+        self.git("checkout", "-q", "int")
+        code, out = self.portal()
+        self.assertEqual(code, 0, out)
+
 
 class BenchPath(Toy):
     """« chemin: <endroit> | test: scripts/…/test_x.py » (or .sh), in the report the portal and the pre-flight read."""

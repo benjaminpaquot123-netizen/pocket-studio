@@ -1,0 +1,10 @@
+# Lot REP-T17-PETITS : décisions
+
+- 2026-12-22 (T17-61) : le pourcentage du Guide ne redescend pas quand on ajoute quelque chose (`GuideProgress`) : il garde sa valeur jusqu'à ce que le plan la rattrape. Il redescend seulement si on défait un choix ou si on enlève quelque chose. En mémoire seulement : pas de champ neuf dans le projet enregistré, donc calcul brut à la réouverture. Retour arrière : commit vert 463b7a06.
+- 2026-12-22 (T17-62) : une étape sans rien à changer le dit et le Guide la passe (« Sauter »), sans l'inscrire comme faite. Elle n'est pas passée si un autre choix de la même carte changerait quelque chose, si la carte ne va pas avec le morceau, ou si elle est déjà réglée. Retour arrière : `nothingToChange` (`guide/GuideActions.kt`), commit f9d16e2a.
+- 2026-12-22 (T17-128) : « Tous les faders sont à 0 dB » se lit sur toutes les tranches que montre le Mix, plus seulement sur les pistes mélodiques et la batterie. Retour arrière : commit 672fd203.
+- 2026-12-22 (T17-129) : la phrase « N pistes, toutes au centre » reste mot pour mot (deux tests la gardent) et une seconde phrase nomme les pistes comptées : « Pistes à placer : … ». Raison : le compte exclut exprès ce qui doit rester au centre ; le nommer vaut mieux que gonfler le nombre. Retour arrière : commit 05a82219.
+- 2026-12-22 (T17-63) : le choix nommé « C'est fait » répond « C'est fait. » ; les autres gardent « C'est fait : <choix>. ». Retour arrière : `doneWords` (`guide/GuideViewModel.kt`), commit 5652f122.
+- 2026-12-22 (T17-07) : deux mots neufs, « Accent » et « Glisse » (alias « Slide »), après « Acide » ; chacun s'écoute sur une même ligne écrite à la main, sans puis avec. Retour arrière : commit 0707a02d.
+- 2026-12-22 (T17-53) : le bouton « Mesurer la latence » grisé faute de moteur audio reprend la phrase déjà traduite « Le moteur audio n'a pas démarré : ferme l'appli puis rouvre-la. ». Raison : pas de texte neuf, et elle dit quoi faire. Retour arrière : commit ec0ec9ce.
+- 2026-12-22 (T17-52) : pas fait, bloqué : la phrase est gardée mot pour mot par un test hors liste, et l'en-tête ne sait pas quel écran il surmonte (voir le rapport).

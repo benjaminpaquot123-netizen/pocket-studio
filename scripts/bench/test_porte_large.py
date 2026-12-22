@@ -80,7 +80,13 @@ echo "gradle $*" >> "$PS_TOY_CALLS"
 JUDGE = """
 
 if __name__ == "__main__":
-    import sys
+    import subprocess, sys
+    moved = os.environ.get("PS_TOY_MOVE")  # (a team commits on this zone's branch while the traces run)
+    if moved and not os.path.exists(os.environ["PS_TOY_CALLS"] + ".new"):
+        made = subprocess.run(["git", "commit-tree", moved + "^{tree}", "-p", moved, "-m", "team works"], capture_output=True, text=True, check=True).stdout.strip()
+        subprocess.run(["git", "update-ref", "refs/heads/" + moved, made], check=True)
+        with open(os.environ["PS_TOY_CALLS"] + ".new", "w") as f:
+            f.write(made)
     with open(os.environ["PS_TOY_CALLS"], "a") as f:
         f.write(f"juge boost={os.environ.get('PS_JUGE_BOOST', '')}\\n")
     why = unsealed(".", sys.argv[sys.argv.index("--resume") + 1]) if "--resume" in sys.argv else None
@@ -433,6 +439,33 @@ class Sentence2(Wide):
         code, out, _ = self.enter()
         self.assertEqual(code, 0, out)
 
+    def test_a_team_s_commit_during_the_traces_is_never_lost(self):
+        self.opened("a", "b", "--", "*FooTest")
+        self.played("rejeux-1", "rejeux-2", "filtres")
+        out = self.play("traces", PS_TOY_MOVE="eq/tour-9-a")[1]
+        with open(os.path.join(self.shop, ".git", "toy-calls.txt.new"), encoding="utf-8") as f:
+            self.assertEqual(self.sha(self.shop, "eq/tour-9-a"), f.read())
+        self.assertIn("eq/tour-9-a a bougé", out)
+
+    def test_red_traces_after_a_green_zone_leave_a_red_stamp_and_a_clean_workshop(self):
+        shutil.copy(os.path.join(HERE, "alerte-repetition.py"), os.path.join(self.shop, "scripts", "bench"))
+        registry = os.path.join(self.shop, "docs", "audits", "registre-echecs.tsv")
+        if not os.path.exists(registry):
+            write(registry, "date\tchantier\tsujet\tresultat\tcause\tsource\n")
+        git(self.shop, "add", "scripts/bench/alerte-repetition.py", "docs/audits/registre-echecs.tsv")
+        self.to_integration("toy: registry")
+        head = self.opened("a", "b", "--", "*FooTest")
+        self.played("rejeux-1", "rejeux-2", "filtres")
+        git(self.shop, "update-ref", "refs/toy/b", "eq/tour-9-b")
+        code, out, _ = self.play("traces", PS_TOY_MOVE="eq/tour-9-b")
+        self.assertEqual(code, 1, out)
+        self.assertEqual(self.sha(self.shop), head)
+        self.assertIn("verdict: rouge", self.stamp("traces")["tampon.txt"])
+        with open(registry, encoding="utf-8") as f:
+            self.assertIn("echec", f.read())
+        git(self.shop, "update-ref", "refs/heads/eq/tour-9-b", "refs/toy/b")
+        self.assertEqual(self.play("traces")[0], 0)
+
     def test_the_traces_are_a_piece_too(self):
         head = self.opened("a", "b", "c", "--", "*FooTest")
         other = self.machine("m2")
@@ -674,6 +707,19 @@ class Sentence3(Wide):
         self.push_docs(CARD, "".join(x + "\n" for x in card.splitlines() if not x.startswith("filtre: ")))
         self.played(*(p for p in self.ALL if p != "filtres"))
         self.assertRefused(self.enter(), "filtre: tour-9 a *FooTest", "a disparu de la fiche")
+
+    def test_a_replay_taken_off_or_changed_by_a_direct_commit_is_named(self):
+        self.opened("a", "b", "--", "*FooTest")
+        git(self.shop, "rm", "-rq", "docs/audits/ultra/rejeux/r05-cas")
+        git(self.shop, "commit", "-q", "-m", "docs: tidy")
+        git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
+        gone = self.sha(self.shop)
+        self.played(*self.pieces())
+        self.assertRefused(self.enter(), gone[:9], "docs/audits/ultra/rejeux/r05-cas")
+        self.push_docs(CARD, git(self.shop, "show", f"HEAD:{CARD}") + f"\ncorrection: {gone} cas remplacé\n")
+        self.played("prevol-controles")
+        code, out, _ = self.enter()
+        self.assertEqual(code, 0, out)
 
     def test_a_filter_whose_class_is_gone_may_leave_the_card(self):
         self.opened("a", "b", "--", "*FooTest")

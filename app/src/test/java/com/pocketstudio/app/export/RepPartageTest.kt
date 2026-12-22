@@ -145,6 +145,7 @@ class RepPartageTest {
         // A peak already heard stays in figures while the 3 s reading is not there yet.
         val peak = loudnessDetailsText(none.copyOf().also { it[NativeEngine.LOUDNESS_TRUE_PEAK] = -1.2f })
         assertTrue(peak, "1,2 dBTP" in peak)
+        assertFalse(peak, "—" in peak)
     }
 
     @Test

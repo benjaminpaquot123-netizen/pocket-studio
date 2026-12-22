@@ -1070,6 +1070,22 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « J'importe ma sauvegarde avec sa chanson : la chanson joue, même si le téléphone en gardait un reste incomplet. »
 - Test : `Cherche18RemixZipAbimeTest#aSongWithoutItsCardIsRepairedByTheZip`, `#aSongMissingATrackIsRepairedByTheZip` (témoins verts : `#aSongNotThereComesWithTheZip`, `#aWholeSongIsKept`)
 
+### C18-remix-150 (gêne) : sur la batterie, la basse ou le reste, « Un bout » est posé sur un seul temps, parfois à côté des temps
+
+- Écran : « Découper la chanson », « Un bout ». Gestes : une chanson au tempo connu, dont le premier temps ne tombe pas à 0 s ; montrer « Batterie », une piste jamais découpée, puis « Écouter le bout ».
+- On voit : à 120 BPM, premier temps à 0,2 s : un bout d'un seul temps (une demi-seconde), tout au début de la chanson, au lieu d'une mesure. Premier temps à 0,3 s : un seul temps aussi, et ses deux bords à côté des temps, malgré l'aimant. La longueur est écrite juste (« 1 temps »), « Fin » se tire à la main. La voix n'est pas touchée (elle part des phrases). Cas courant : l'analyse rend un premier temps entre 0 et un temps, rarement 0 (`engine/src/main/cpp/core/Analysis.cpp:104-108`) ; aucune vraie chanson mesurée. Avec REP-COUPE (le bout choisi suit d'une piste à l'autre), ce bout-là se verrait au retour dans la découpe, qui rouvre sur la dernière piste (lu, non joué).
+- Cause : `PM/SongCuts.kt:158` (`firstSpan` prend la première coupe trouvée, qui est le reste d'avant la première mesure dès qu'il dépasse 50 ms), puis `spanOnGrid`, appelé par `remix/CutModel.kt:280`, l'étire à un temps et ramène à 0 un début négatif, hors des temps.
+- Acceptation : « Quand la découpe pose « Un bout » toute seule sur la batterie, la basse ou le reste, il fait au moins une mesure et commence sur un temps. »
+- Test : `Cherche18RemixPoseBoutTest#theFirstPieceIsAWholeBarWhenTheFirstBeatComesLate`, `#theFirstPieceIsOnTheBeatsWhenTheFirstBeatComesLate` (témoin vert : `#theFirstPieceIsABarWhenTheSongStartsOnItsBeat`)
+
+### C18-remix-151 (détail) : un petit bout coché s'annonce « 0:00 au total »
+
+- Écran : « Découper la chanson », « Coupes » › « Attaques ». Gestes : ne cocher qu'un petit bout (0,4 s).
+- On voit : « 1 bout choisi · 0:00 au total ». La ligne du bout, elle, dit bien ses dixièmes.
+- Cause : `remix/CutScreen.kt:1036` coupe les dixièmes (`substringBefore('.')`), que `boardClock` donne (`remix/StemBoardModel.kt:278`). Le total est toujours coupé vers le bas (3,9 s : « 0:03 »).
+- Acceptation : « Quand je coche un petit bout, le total ne dit jamais 0:00. »
+- Test : `Cherche18RemixPoseBoutTest#aShortPieceTickedDoesNotTellNothing` (témoin vert : `#aLongPieceTickedTellsItsLength`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

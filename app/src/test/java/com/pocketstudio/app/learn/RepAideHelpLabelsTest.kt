@@ -19,6 +19,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import kotlin.math.max
 
 /**
@@ -27,6 +28,7 @@ import kotlin.math.max
  * T17-80: « Chaque cadre jaune a son étiquette lisible ». LP-11: the Live's ▶ has its label on the screen.
  */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE) // The real fonts: without them a label is 8 px wide.
 @Config(qualifiers = "w360dp-h780dp")
 class RepAideHelpLabelsTest {
     @get:Rule
@@ -66,17 +68,20 @@ class RepAideHelpLabelsTest {
         compose.waitForIdle()
         val screen = compose.onRoot().fetchSemanticsNode().boundsInRoot
         val labels = tagged("help_label_")
-        val controls = framed()
+        val lines = tagged("help_line_")
+        // The frame drawn, where the lot tells it (several strips may share one id: the last one is framed).
+        val drawn = tagged("help_frame_")
+        val controls = framed().mapValues { (id, r) -> drawn[id] ?: r }
         assertTrue("$what: ${controls.size} controls framed", controls.size >= 5)
         val wrong = controls.mapNotNull { (id, r) ->
             val l = labels[id] ?: return@mapNotNull "$id framed at $r without a label"
             when {
                 l.left < -0.5f || l.top < -0.5f || l.right > screen.right + 0.5f || l.bottom > screen.bottom + 0.5f -> "$id's label $l off the screen"
-                apart(l, r) > NEAR -> "$id's label is ${apart(l, r)} px away from it"
+                // No room left beside it: a stroke ties it to its control, touching both, and it stays close all the same.
+                apart(l, r) > NEAR && lines[id]?.let { apart(it, l) <= 2f && apart(it, r) <= 2f && apart(l, r) <= FAR } != true -> "$id (at $r) has its label ${apart(l, r)} px away from it ($l), stroke ${lines[id]}"
                 else -> null
             }
         }
-        println("REPAIDE $what ${labels.size}/${controls.size} max=${controls.mapNotNull { (id, r) -> labels[id]?.let { apart(it, r) } }.maxOrNull()} $wrong")
         assertTrue("$what, ${labels.size} labels of ${controls.size}:\n${wrong.joinToString("\n")}", wrong.isEmpty())
     }
 
@@ -109,5 +114,8 @@ class RepAideHelpLabelsTest {
     private companion object {
         /** « Touche presque »: less than half a label's height (about 22 px here). */
         const val NEAR = 10f
+
+        /** The longest stroke allowed. */
+        const val FAR = 120f
     }
 }

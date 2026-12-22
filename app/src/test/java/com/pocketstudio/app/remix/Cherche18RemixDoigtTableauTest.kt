@@ -80,7 +80,15 @@ class Cherche18RemixDoigtTableauTest {
         assertEquals(0f, pageScroll(), 0f)
         drag(0f, -120f)
         assertEquals("the stretch chosen (stem, first beat, end beat)", Triple(3, 4L, 40L), chosen(view))
-        assertTrue("the page scrolled under the finger", pageScroll() > 0f)
+    }
+
+    @Test
+    fun slidingThePageUpWithAFingerOnACurveMovesThePage() {
+        val view = show(BoardTestKit.PRO_GUIDE_HEIGHT_DP)
+        choose(view, 4, 40)
+        drag(0f, -120f)
+        val dp = pageScroll() / compose.density.density
+        assertTrue("the page moved $dp dp for a finger that moved 120 dp", dp >= 60f)
     }
 
     @Test

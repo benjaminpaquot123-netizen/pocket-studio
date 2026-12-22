@@ -92,6 +92,23 @@ class Cherche18RemixCoucheTest {
     @Test
     fun lyingDownTheChoiceOfThe303IsWhole() { record(acid = true); assertReached("record_choice_acid", 52) }
 
+    /** Whole, and on nobody else's place. */
+    private fun assertCountInAlone() {
+        assertReached("record_count_in", 48)
+        val mine = node("record_count_in").boundsInWindow
+        for (other in listOf("record_choice_mic", "record_choice_keys", "record_choice_pads", "record_choice_acid", "record_choice_cancel")) {
+            val o = node(other).boundsInWindow
+            assertTrue("« record_count_in » $mine lies on « $other » $o", mine.intersect(o).let { it.width <= 1f || it.height <= 1f })
+        }
+    }
+
+    @Test
+    fun lyingDownTheCountInBelowThe303HasItsOwnPlace() { record(acid = true); assertCountInAlone() }
+
+    @Test
+    @Config(qualifiers = "w400dp-h890dp-port-xxhdpi")
+    fun standingUpTheCountInBelowThe303HasItsOwnPlace() { record(acid = true); assertCountInAlone() }
+
     @Test
     fun lyingDownTheMicrophoneIsWhole() { record(acid = true); assertReached("record_choice_mic", 52) }
 

@@ -1137,6 +1137,69 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je pose un autre son sur la piste d'un instrument gelé, l'instrument rejoue ses notes. »
 - Test : `Cherche18RemixSonSurPisteTest#aSoundFileOverTheFrozenSoundGivesTheNotesBack`, `#aGeneratedSoundOnTheEmptiedTrackDoesNotSilenceTheSynth` (témoins verts : `controlFrozenThenEmptiedTheNotesComeBack`, `controlATakeOverTheFrozenSoundGivesTheNotesBack`)
 
+### C18-remix-159 (gêne) : en arabe, le bout soulevé fuit le doigt
+- Écran : l'atelier, ou « Mes bouts » sur le morceau. Gestes : appli en arabe, appui long sur un bout, le glisser vers « Dans le Live ».
+- On voit : l'étiquette du bout part à l'opposé du doigt (255 dp plus loin dans la preuve ; rien au milieu de l'écran, le pire aux bords). La cible s'allume pourtant au bon endroit et le bout est bien posé.
+- Cause : `remix/WorkshopDrag.kt:122-129` (`WorkshopLifted`, `Modifier.offset` retourné de droite à gauche), dessiné en `remix/WorkshopScreen.kt:240` ; `mixer/QuickFx.kt:355` force déjà la gauche à droite pour le même besoin. Contraire à X1, « le bout volant suit le doigt » (`CODE-REMIX-1215.md`). Même famille que live-29 et live-59.
+- Acceptation : « Dans toutes les langues, le bout soulevé reste sous mon doigt. »
+- Test : `Cherche18RemixBoutPorteTest#inArabicTheLiftedPieceFollowsTheFinger` (témoin vert : `inFrenchTheLiftedPieceFollowsTheFinger`)
+
+### C18-remix-160 (gêne) : « Mes bouts » sur le morceau : un bout porté au doigt n'atteint pas les pads 9 à 16
+- Écran : « Mes bouts », la demi-feuille sous le morceau. Gestes : appui long sur un bout, le tenir sur « Sur un pad » ; les 16 pads s'ouvrent ; aller vers le pad 16.
+- On voit : les pads 9 à 16 sont sous le bord du panneau, qui ne défile pas tant que le doigt porte le bout. Contournement : lâcher sur « Sur un pad », faire défiler, puis toucher le pad ; ou ouvrir la page entière.
+- Cause : `remix/WorkshopScreen.kt:199` (panneau limité à 40 %) et `:237` ; `remix/MyPieces.kt:84` et `:118` ; `remix/WorkshopDrag.kt:77-81` ; `remix/WorkshopDock.kt:194-235`. Limite en partie déjà écrite dans `CODE-REMIX-1215.md`, X1 (« pas de défilement automatique du dock pendant le glisser ») ; ce qui est neuf : dans la demi-feuille, elle rend la moitié des pads inatteignable. `MyPiecesHalfSheetTest#aPieceDraggedOnAPartOfTheSongIsPutThereWithoutLeavingTheSong` la cache, car il fait défiler pendant le port.
+- Acceptation : « Quand je porte un bout, je peux le lâcher sur n'importe lequel des 16 pads. »
+- Test : `Cherche18RemixBoutPorteTest#overTheSongAPieceCarriedByTheFingerReachesTheLastPads` (témoins verts : `overTheSongAPieceCarriedByTheFingerReachesTheFirstPads`, `onItsWholePageAPieceCarriedByTheFingerReachesTheLastPads`)
+
+### C18-remix-161 (gêne) : le nom tapé pour un bout est perdu si on touche le morceau au-dessus
+- Écran : « Mes bouts » sur le morceau. Gestes : « ⋯ » d'un bout, taper « Couplet », toucher le morceau au-dessus de la feuille.
+- On voit : tout se ferme et le bout garde son ancien nom, sans un mot. Fermer la même fiche par son propre voile, elle, garde le nom.
+- Cause : `remix/MyPieces.kt:73` et `:77-81` (`my_pieces_scrim`) ; le nom n'est écrit que par `keep()` et `close()` (`remix/WorkshopPieceSheet.kt:169-178`), contrairement à son commentaire (`:149-155`). Autre cause que le 153.
+- Acceptation : « Le nom que je tape est gardé, quelle que soit la façon dont je ferme. »
+- Test : `Cherche18RemixBoutPorteTest#aNameTypedIsKeptWhenTheSongAboveIsTouched` (témoin vert : `aNameTypedIsKeptWhenTheVeilOfTheSheetIsTouched`)
+
+### C18-remix-162 (détail) : les pads ouverts dans l'atelier se referment quand on tourne le téléphone
+- Écran : l'atelier. Gestes : choisir un bout, « Sur un pad », tourner le téléphone.
+- On voit : le panneau des pads est refermé ; il faut toucher « Sur un pad » de nouveau.
+- Cause : `remix/WorkshopScreen.kt:230-238` (le panneau vit dans deux branches, debout et couché) ; `remix/WorkshopDock.kt:85-86` (`panel`, `asking`).
+- Acceptation : « Quand je tourne le téléphone, les pads ouverts le restent. »
+- Test : `Cherche18RemixBoutPorteTest#thePadsOpenStayOpenWhenThePhoneIsTurned` (témoin vert : `thePadsOpenStayOpenWhenTheScreenOnlyGetsShorter`)
+
+### C18-remix-163 (gêne) : tableau des pistes : faire défiler la page depuis une courbe change le passage choisi, et la page bouge à peine
+- Écran : « Ouvrir le tableau des pistes », debout, quand la page défile (mode Pro, Guide ouvert, petit écran). Gestes : choisir un passage, puis glisser le doigt vers le haut en partant d'une courbe.
+- On voit : le passage soigneusement choisi est remplacé par un temps d'une autre piste, et la page n'avance que de 14 dp quand le doigt en fait 120. Contournement : défiler depuis les boutons du bas, ou fermer le Guide.
+- Cause : `remix/StemBoardScreen.kt:555` (distance parcourue, sans regarder la direction), `:576-587` (choisit aussitôt), `:604-617` (`follow` garde le geste pour lui) ; la page qui défile est en `:231`.
+- Acceptation : « Glisser vers le haut fait défiler la page, même depuis une courbe, et mon passage reste choisi ; glisser de côté choisit toujours. »
+- Test : `Cherche18RemixDoigtTableauTest#slidingThePageUpWithAFingerOnACurveKeepsTheStretchChosen`, `#slidingThePageUpWithAFingerOnACurveMovesThePage` (témoin vert : `slidingAlongACurveOnTheSamePageStillChooses`)
+
+### C18-remix-164 (détail) : tableau des pistes : un pincement commencé près d'une poignée déplace la fin du passage
+- Écran : le tableau des pistes. Gestes : un doigt se pose près d'une poignée et bouge un peu, le second arrive, on écarte pour zoomer.
+- On voit : le passage a changé de longueur (fin au temps 85 au lieu de 70). Le même pincement parti d'ailleurs remet tout en place.
+- Cause : `remix/StemBoardScreen.kt:568-575` ignore la réponse de `follow` ; la branche voisine (`:583-586`) remet le passage (« it was a pinch, not a selection »). `docs/lots/FIX-2.md:8` croyait ce retour arrière déjà partout.
+- Acceptation : « Zoomer à deux doigts ne change jamais le passage choisi. »
+- Test : `Cherche18RemixDoigtTableauTest#aPinchBegunNearAHandleLeavesTheStretchAsItWas` (témoin vert : `aPinchBegunAwayFromTheHandlesLeavesTheStretchAsItWas`)
+
+### C18-remix-165 (gêne) : téléphone couché, « Sur quel pad ? » cache la dernière rangée
+- Écran : la question du pad, depuis le tableau des pistes, la découpe ou la page Remix. Gestes : téléphone couché (800 × 360 dp), demander un pad, chercher le pad 16.
+- On voit : le pad 16 n'est pas à l'écran et rien ne défile ; par calcul, toute la rangée 13 à 16. Contournement : redresser le téléphone.
+- Cause : `remix/PadPick.kt:43` (colonne sans défilement), ouverte par `remix/StemBoardScreen.kt:175`, `remix/CutScreen.kt:199` et `remix/RemixScreen.kt:926`. Contraire à la règle 22 de `docs/DESIGN.md` ; `remix/RemixFromHome.kt:131` a déjà le bon modèle. Voisin de live-43, autre fichier.
+- Acceptation : « Téléphone couché, je peux choisir n'importe lequel des 16 pads. »
+- Test : `Cherche18RemixCoucheTest#lyingDownTheLastPadCanBeChosen` (témoins verts : `lyingDownTheFirstPadCanBeChosen`, `standingUpTheLastPadCanBeChosen`)
+
+### C18-remix-166 (détail) : téléphone couché sur l'Acide, « Que veux-tu enregistrer ? » : le décompte est posé sur la 303
+- Écran : le ● du haut, depuis l'onglet Acide. Gestes : téléphone couché, toucher ●.
+- On voit : « Enregistrer ce que je joue sur la 303 » n'a plus que 12 dp de haut sur 52, « Décompte » est dessiné par-dessus et mord sur « Les pads » ; rien ne défile. Sans la 303 (les autres onglets), tout tient. Contournement : « Enregistrer les boutons », ou redresser le téléphone.
+- Cause : `record/RecordChoice.kt:56` (colonne sans défilement, quatre choix et le décompte), ouverte par `ui/AppRoot.kt:2889`. Contraire à la règle 22 de `docs/DESIGN.md`.
+- Acceptation : « Téléphone couché, chaque choix de la question est entier et à sa place. »
+- Test : `Cherche18RemixCoucheTest#lyingDownTheChoiceOfThe303IsWhole`, `#lyingDownTheCountInBelowThe303HasItsOwnPlace` (témoins verts : `lyingDownTheMicrophoneIsWhole`, `lyingDownTheCountInOfTheRecordQuestionIsWhole`, `standingUpTheRecordQuestionIsWhole`, `standingUpTheCountInBelowThe303HasItsOwnPlace`)
+
+### C18-remix-167 (détail) : en arabe, la légende du spectre dit l'inverse de ses barres
+- Écran : le spectre du Mixage. Gestes : appli en arabe, regarder la légende sous les barres.
+- On voit : les barres vont des graves (gauche) aux aigus (droite), la légende met « graves » à droite et « aigus » à gauche.
+- Cause : `analysis/AnalysisViews.kt:60-73` (barres dessinées de gauche à droite, légende en une seule phrase). Contraire à son commentaire (« lows on the left, highs on the right ») et à la règle des courbes de gauche à droite dans toutes les langues (`docs/decisions/t13-mix-export.md:14`).
+- Acceptation : « Dans toutes les langues, le mot "graves" est sous les barres des graves. »
+- Test : `Cherche18RemixCoucheTest#inArabicTheLegendOfTheSpectrumFollowsItsBars` (témoin vert : `inFrenchTheLegendOfTheSpectrumFollowsItsBars`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

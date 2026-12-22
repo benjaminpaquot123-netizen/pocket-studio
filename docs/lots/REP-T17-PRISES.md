@@ -1,6 +1,6 @@
 # REP-T17-PRISES : ce que je viens de jouer ne se perd plus
 
-Rôle : CORRECTEUR. Vague 2. Branche `eq/rep-t17-prises`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 68 min, prix prévu 8 $.
+Rôle : CORRECTEUR. Vague 2. Branche `eq/rep-t17-prises`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 76 min, prix prévu 10 $.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
 Deux graves : s'ouvre dès que PADLIVE et RVM sont entrés, devant tout le reste de la vague 2.
 
@@ -9,6 +9,8 @@ Deux graves : s'ouvre dès que PADLIVE et RVM sont entrés, devant tout le reste
 2. **T17-02** (grave) Quand j'arrête la lecture, ce que je viens de jouer est encore là : je peux le garder. Où : A/rhythm/RhythmViewModel.kt:10126-10129 `playedClockChanged` ouvre une époque neuve et remet `_canKeepPlayed` à faux ; PM/PlayedMemory.kt:109-130 `capture` ne prend que l'époque courante. Piste : la dernière époque jouée reste gardable. Rouge déjà écrit : `git cherry-pick 028b1cf6a` (T17StopKeepsPlayedTest). Tests anciens : RecordTakesTest:62-132, RecordWithoutFearTest:117-132, F18MelodyTakeTest:94, RecordZone4Test, GestureBudgetTest:639-647 : à garder verts.
 3. **T17-94** (gêne) Quand garder ce que j'ai joué allonge la boucle, le message le dit (« 7 mesures, maintenant 11 »). Où : PM/PlayedMemory.kt:162-184 agrandit la boucle à la longueur captée ; message de fin RhythmViewModel.kt:10196-10200 muet là-dessus. L'agrandissement lui-même est documenté dans le code.
 4. **T17-92** (détail) Le bouton « garder » ne s'offre que s'il a quelque chose à garder pour cet instrument. Où : A/rhythm/RhythmViewModel.kt:10107-10141 compte toutes les sources, keepPlayed (10155-10166) filtre par source ; bouton A/record/RecordBar.kt:194 et 203. Tests anciens : non trouvé.
+5. **PRISES-RYTHME** (détail) En mode Simple, les messages disent « Rythme », le nom de la page, jamais « Batterie ». Où : A/rhythm/RhythmViewModel.kt:7033, 7048 et 7093. Tests anciens : non trouvé.
+6. **LP-40-SUITE** (détail) Quand j'annule la mise en brique, « Ta prise est dans une brique du Live » disparaît. Où : A/padlive/PlayedTake.kt `placeInBrick` (vers 246-256) pose `_message`, rien ne l'efface à l'annulation. Tests anciens : PadLiveSceneTest, F15TakeUndoConfirmTest.
 
 Détail et preuves : `docs/audits/ultra/tri-tour17/TRI.md` (chercher l'identifiant).
 

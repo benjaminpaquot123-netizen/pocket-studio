@@ -10,17 +10,20 @@ Base : `ccr-80af1a1b-mn0wec`. Branche : `eq/rep-ecoute`. Tout est « tenté » (
 mesure avant: chanson finie, niveau le plus fort après le changement de tempo 0,074 ; stem arrêté 0,162 ; banc : sortie 2, « unknown line: SONGSTEMS »
 mesure après: 0,000 et 0,000 ; banc : chanson entendue de la 2e à la 11e seconde, vers -17 dBFS, tempo changé à 3 s
 
-tests: *RepEcouteTrioletTest
+tests: aucun : lot du moteur, du banc et du modèle, sans test dans l'appli ; joué par :project-model:test (RepEcouteTrioletTest), scripts/host-tests.sh et scripts/live-bench.sh
 tests moteur: remixson_finished_song_stays_over_across_tempo, remixson_stopped_song_stays_stopped_across_tempo
-fichiers: engine/bench/ps_live.cpp, scripts/live-bench.sh, engine/src/main/cpp/core/StemPlayer.cpp, engine/host-tests/remixson_tests.inc
+fichiers: engine/bench/ps_live.cpp scripts/live-bench.sh engine/src/main/cpp/core/StemPlayer.cpp engine/host-tests/remixson_tests.inc project-model/src/test/kotlin/com/pocketstudio/model/RepEcouteTrioletTest.kt docs/decisions/rep-ecoute.md docs/audits/ultra/rep-ecoute-rapport.md docs/audits/ultra/rep-ecoute-relecture.md
 
 ## Chemins
 
-chemin: Remix, une piste finie, puis le tempo changé pendant la lecture | test: remixson_tests.inc#remixson_finished_song_stays_over_across_tempo
-chemin: Remix, un stem arrêté, puis le tempo changé | test: remixson_tests.inc#remixson_stopped_song_stays_stopped_across_tempo
-chemin: Rythme, triolet au bout de la boucle, boucle du pad raccourcie | test: RepEcouteTrioletTest#aPadLoopShortenedUnderATripletLeavesNoStrokeOnTheNextTurn
-chemin: Rythme, triolet au bout du motif, motif raccourci | test: RepEcouteTrioletTest#aPatternShortenedUnderATripletLeavesNoStrokeOnTheNextTurn
-chemin: Rythme, boucle rallongée ensuite | test: RepEcouteTrioletTest#theLoopLengthenedAgainTheTripletIsWhole
+chemin: banc, écoute en direct | test: LiveSongRecorder#recordsTheLivePlaybackOfEveryStyle
+
+Ce test est celui que lance `scripts/live-bench.sh` : il enregistre les styles, il ne contient pas de chanson séparée. Les vraies preuves du lot sont ailleurs que dans `app/src/test`, seul dossier que le contrôle du rapport accepte :
+
+- Banc, chanson séparée jouée, au nouveau tempo, retirée, numéro inconnu : bloc « separated song » de `scripts/live-bench.sh`.
+- Remix, une piste finie puis le tempo changé : `remixson_finished_song_stays_over_across_tempo`.
+- Remix, un stem arrêté puis le tempo changé : `remixson_stopped_song_stays_stopped_across_tempo`.
+- Rythme, triolet au bout, boucle du pad raccourcie, motif raccourci, boucle rallongée : les trois tests de `RepEcouteTrioletTest`.
 
 ## Ce qui reste, hors des fichiers de la fiche
 

@@ -126,7 +126,7 @@ private fun reportLines(export: ExportUi, simple: Boolean): List<String> {
 
 /** « C'est prêt » once the song is made and its share menu open: its file, and its copy in Musique when there is one. */
 internal fun shareReadyText(files: List<java.io.File>, savedInMusic: Boolean): String {
-    val name = files.joinToString(", ") { it.name }
+    val name = files.joinToString(", ") { wholeName(it.name) }
     return if (savedInMusic) tr("%s, une copie est aussi dans Musique › BenStudio.", name)
     else tr("%s. Choisis l'appli pour l'envoyer.", name)
 }
@@ -205,5 +205,5 @@ fun ShareProgressDialog(export: ExportUi, cancel: () -> Unit, dismiss: () -> Uni
  * screen; [picked]: an app was chosen in the menu.
  */
 internal fun shareBack(ready: List<String>, names: List<String>, returned: Boolean, picked: Boolean): Pair<String, List<String>> =
-    if (returned && !picked) tr("Pas envoyé") to listOf(tr("Le fichier est dans Mes fichiers : %s.", names.joinToString(", ")))
+    if (returned && !picked) tr("Pas envoyé") to listOf(tr("Le fichier est dans Mes fichiers : %s.", names.joinToString(", ") { wholeName(it) }))
     else tr("C'est prêt") to ready

@@ -536,12 +536,12 @@ fun ShareSheetContent(
             )
             // Testers (lot « tuto 4 »): « Mon projet 1 » became « Mon morceau » without a word.
             // Tour 9, F122: the sentence is the switch's own label (one line, not two): the bars under it stay whole in sight.
-            val old = ui.projectName?.let { DefaultNames.shown(it).trim() }?.takeIf { it.isNotEmpty() && it != ui.name.trim() }
+            val old = ui.projectName?.let { DefaultNames.shown(it).trim() }?.takeIf { it.isNotEmpty() && it != ui.name.trim() && ui.name.isNotBlank() }
             val sentence: (@Composable (Modifier) -> Unit)? = old?.let {
                 { m: Modifier ->
-                    if (renames) Text(tr("« Partager » renomme « %s » en « %s ».", it, ui.name.trim()), style = MaterialTheme.typography.bodySmall,
+                    if (renames) Text(tr("« Partager » renomme « %s » en « %s ».", wholeName(it), wholeName(ui.name.trim())), style = MaterialTheme.typography.bodySmall,
                         color = Neon.TextSecondary, modifier = m.testTag("share_renames"))
-                    else Text(tr("Le morceau garde son nom « %s ».", it), style = MaterialTheme.typography.bodySmall,
+                    else Text(tr("Le morceau garde son nom « %s ».", wholeName(it)), style = MaterialTheme.typography.bodySmall,
                         color = Neon.TextSecondary, modifier = m.testTag("share_keeps_name"))
                 }
             }
@@ -595,6 +595,11 @@ fun ShareSheetContent(
                         Text(
                             shareSigned(tr("Volume : %s, %s", String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", lufs).replace('-', '−'), shareLevelWords(lufs, ui.exportLufs?.let { ui.target?.choice }))),
                             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.fillMaxWidth().testTag("share_loudness"),
+                        )
+                        // T17-82: without a volume aimed at, the figure is what was heard since ▶, not the file's: it says so.
+                        if (ui.exportLufs == null) Text(
+                            tr("Entendu jusqu'ici : le fichier peut avoir un autre volume."),
+                            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.fillMaxWidth().testTag("share_loudness_heard"),
                         )
                         if (!simple) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                             Text(
@@ -715,6 +720,13 @@ fun ShareSheetContent(
                 style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp).testTag("share_running"),
             )
+        } else if (ui.name.isBlank()) {
+            // T17-48: « Partager » greyed for want of a name says what it waits for.
+            Text(
+                tr("Donne un nom à ton morceau pour le partager."),
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp).testTag("share_needs_name"),
+            )
         }
         Button(
             onClick = actions.share, enabled = ui.name.isNotBlank() && !busy,
@@ -829,14 +841,10 @@ internal fun shareStreamingWords(): String = tr("comme la musique en streaming (
 
 /**
  * Tour 9, F030: in a right-to-left interface each signed number of « Partager » (« −14 », « −14,4 ») keeps its minus
- * on its left, glued to its digits: the sign and the digits form one left-to-right isolate ([ltrNumber]). Arabic
- * read « 14− » (the bidi algorithm put a bare minus on the right). Unchanged left to right.
+ * on its left, glued to its digits: the sign and the digits form one left-to-right isolate ([wholeFigures]). Arabic
+ * read « 14− » (the bidi algorithm put a bare minus on the right). T17-144: its unit with it. Unchanged left to right.
  */
-internal fun shareSigned(text: String): String =
-    if (!com.pocketstudio.model.i18n.I18n.lang.rtl) text
-    else SIGNED.replace(text) { com.pocketstudio.model.i18n.ltrNumber(it.value) }
-
-private val SIGNED = Regex("""[−\-+][0-9٠-٩۰-۹](?:[0-9٠-٩۰-۹.,٫٬]*[0-9٠-٩۰-۹])?""")
+internal fun shareSigned(text: String): String = wholeFigures(text)
 
 /**
  * One line of [SnapColumn]: where it starts and ends, in pixels; [whole]: never to be cut by the edge ([WHOLE_LINE]);
@@ -1165,7 +1173,8 @@ fun ShareSheetRoute(
             otherExports = { if (!page) close(); otherExports() },
             video = {
                 val clean = name.trim()
-                if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameProject(clean)
+                // T12-81: this rename is part of the sharing too, no undo step of its own.
+                if (renameOn && shareRenamesProject(project.name, clean)) rhythmVm.renameForShare(clean)
                 edited = null
                 if (!page) close()
                 video()

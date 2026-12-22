@@ -213,13 +213,13 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
             val mode = actions.mode
             val changeMode = actions.changeMode
             if (mode != null && changeMode != null) {
-                Row(Modifier.padding(start = 16.dp, end = 4.dp).testTag("wizard_mode"), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.padding(start = 16.dp, end = 16.dp).testTag("wizard_mode"), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         tr("Ce morceau sera en mode %s.", com.pocketstudio.app.ui.modeName(mode)),
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.weight(1f, fill = false),
                     )
                     // DIALOG-112: an outline, so it is seen as a button.
-                    OutlinedButton(onClick = changeMode, modifier = Modifier.padding(start = 8.dp).heightIn(min = 48.dp).testTag("wizard_mode_change")) {
+                    OutlinedButton(onClick = changeMode, modifier = Modifier.padding(start = 4.dp).heightIn(min = 48.dp).testTag("wizard_mode_change")) {
                         Text(tr("Changer"))
                     }
                 }

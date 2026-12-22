@@ -236,17 +236,18 @@ fun ProjectsScreen(
             ui.deleted?.let { (_, name) ->
                 Card(colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh), modifier = Modifier.testTag("project_deleted")) {
                     Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        // T17-93: the open song deleted opened another one: which one is said here too.
-                        val nowOpen = if (ui.deletedWasOpen) ui.projects.firstOrNull { it.id == currentId } else null
-                        Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                            Text(tr("« %s » est dans la corbeille (30 jours).", name), style = MaterialTheme.typography.bodyMedium)
-                            if (nowOpen != null) Text(
-                                tr("« %s » est ouvert maintenant.", com.pocketstudio.model.DefaultNames.shown(nowOpen.name)),
-                                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-                            )
-                        }
+                        Text(tr("« %s » est dans la corbeille (30 jours).", name), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                         TextButton(onClick = actions.undoDelete, enabled = !ui.busy, modifier = Modifier.testTag("project_undo_delete")) { Text(tr("Annuler")) }
                         TextButton(onClick = actions.dismissDeleted) { Text(tr("OK")) }
+                    }
+                    // T17-93: the open song deleted opened another one: which one is said here too, on the whole width.
+                    val nowOpen = if (ui.deletedWasOpen) ui.projects.firstOrNull { it.id == currentId } else null
+                    if (nowOpen != null) {
+                        Text(
+                            tr("« %s » est ouvert maintenant.", com.pocketstudio.model.DefaultNames.shown(nowOpen.name)),
+                            Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp),
+                            style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+                        )
                     }
                 }
             }

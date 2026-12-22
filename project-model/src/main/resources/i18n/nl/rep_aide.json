@@ -1,1 +1,17 @@
-{}
+{
+  "%s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent tous les morceaux.": "%s LUFS over de hele loop: het volume waarop Spotify en YouTube alle nummers zetten.",
+  "%s LUFS sur toute la boucle : le volume où Apple Music ramène les morceaux.": "%s LUFS over de hele loop: het volume waarop Apple Music de nummers zet.",
+  "%s LUFS sur toute la boucle, la valeur que tu choisis.": "%s LUFS over de hele loop, de waarde die je kiest.",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "Het doelvolume, in LUFS: dichter bij 0 is luider. Eén doel per project, hetzelfde in Mix en bij het delen. Auto (%1$s LUFS, het volume van je stijl) en Club (%2$s LUFS) worden gemeten op het luidste stuk; %3$s over het hele nummer. Zou het geluid geplet worden, dan stopt de app eerder en zegt het je.",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur toute la boucle. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "Het doelvolume, in LUFS: dichter bij 0 is luider. Eén doel per project, hetzelfde in Mix en bij het delen. Auto (%1$s LUFS, het volume van je stijl) en Club (%2$s LUFS) worden gemeten op het luidste stuk; %3$s over de hele loop. Zou het geluid geplet worden, dan stopt de app eerder en zegt het je.",
+  "Streaming (−14 LUFS)": "Streaming (−14 LUFS)",
+  "Apple Music (−16)": "Apple Music (−16)",
+  "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "Schuif omhoog wat gehoord moet worden, omlaag wat stoort. Onder ‘Uitgang’ beoordeelt een woord het eindvolume: ‘Goed’ of ‘Luid en schoon’ betekent klaar om te delen; ‘Het vervormt’, zet de uitgang lager. ‘Alles weer normaal’ zet de beginvolumes terug.",
+  "Tout remettre à normal": "Alles weer normaal",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », le bouton s'appelle %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "De app splitst een nummer in 4 sporen (drums, bas, zang, de rest). Onder het nummer: ‘%1$s’ (in de bibliotheek, onder ‘%2$s’, heet de knop %3$s): kies stukjes en zet ze op je pads, je Live of een spoor. Of speel passages in de Remix-vakjes van de Live.",
+  "Volume et crête : en cours de mesure, attends un instant": "Volume en piek: wordt gemeten, wacht even",
+  "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · piek wordt gemeten: wacht even",
+  "Ouvrir l'écran du réglage": "Open het scherm van de instelling",
+  "Ouvrir l'écran : %s": "Open het scherm: %s",
+  "Règle où le filtre coupe : plus bas, le son devient sourd ; plus haut, il redevient brillant. La bouger pendant que ça joue fait monter la tension.": "Bepaalt waar het filter afsnijdt: lager wordt het geluid dof, hoger weer helder. Beweeg je hem tijdens het spelen, dan stijgt de spanning."
+}

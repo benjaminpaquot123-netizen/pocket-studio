@@ -537,12 +537,48 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Cause : `PM/Remix.kt:143-146` (`remixStemStart` additionne le départ dans la chanson et l'attente avant sa place : le silence n'existe que si l'attente dépasse les mesures sautées) ; seul appel `rhythm/RhythmViewModel.kt:6695` ; le moteur ne se tait que pour un départ négatif (`engine/src/main/cpp/core/StemPlayer.cpp:446-450`).
 - Acceptation : « Quelle que soit la mesure d'où part la chanson, je ne l'entends pas avant l'endroit où je l'ai posée. »
 - Test : `Cherche18RemixEntreeTest#aSongStartedFurtherInStillWaitsForItsPlace`
+
 ### C18-remix-77 (gêne) : « Rejouer la voix en notes » tombe à côté du temps
 - Écran : page Remix, chanson séparée dont le premier temps n'est pas à zéro seconde. Gestes : « Rejouer la voix en notes ».
 - On voit : la mélodie arrive en retard sur la chanson et la batterie, du retard du premier temps, toujours moins d'un temps (0,25 s à 120, 2 doubles croches, dans le test ; juste quand le premier temps est à zéro, test témoin vert). « Rejouer la basse en notes » et « Rejouer la basse sur l'Acid 303 » passent par le même calcul (lu, non joué).
 - Cause : `rhythm/RhythmViewModel.kt:7237-7241` (`stemToNotes` compte les mesures depuis le début du fichier, `pick * barFrames`, au lieu de les compter depuis `partStart`, `:7224`, l'endroit que la chanson joue au début de la partie). Le même décalage viendrait d'un départ avancé quand la chanson n'est pas calée au tempo, ou en 3/4 (lu, non joué).
 - Acceptation : « La voix mise en notes tombe sur les mêmes temps que dans la chanson. »
 - Test : `Cherche18RemixEntreeTest#theVoiceInNotesKeepsTheSongsBars`
+
+### C18-remix-78 (gêne) : après un échec, le modèle téléchargé n'ouvre plus le choix de la chanson
+- Écran : Remix, modèle absent. Gestes : « Télécharger le modèle », réseau coupé (ou « Annuler »), « Télécharger le modèle » encore, attendre la fin.
+- On voit : le modèle arrive et rien ne s'ouvre. Au premier essai réussi, le choix de la chanson s'ouvre tout seul (test témoin vert).
+- Cause : `remix/RemixScreen.kt:399` (l'ancien « Échec » ou « Annulé », encore affiché, efface la demande neuve de `:394` avant que le service n'annonce le téléchargement).
+- Acceptation : « Quand je relance le téléchargement et qu'il réussit, le choix de la chanson s'ouvre, comme la première fois. »
+- Test : `Cherche18RemixDemandesTest#aDownloadAskedAgainAfterAFailureOpensTheSongsChoice`, `#aDownloadAskedAgainAfterACancelOpensTheSongsChoice`
+
+### C18-remix-79 (gêne) : « Mes bouts » vidé offre un bouton qui ne fait rien
+- Écran : « Mon morceau » ou Structure, « Mes bouts ». Gestes : supprimer la seule chanson (ou le dernier bout), « Découper une chanson ».
+- On voit : la feuille reste sur « Pas encore de bouts » avec ce gros bouton ; on le touche, rien, aucun mot.
+- Cause : `remix/MyPieces.kt:90-94` (la demi-feuille n'est pas branchée sur la découpe) ; `remix/WorkshopScreen.kt:115` et `:221` (l'action vide, le bouton affiché quand même).
+- Acceptation : « Dans « Mes bouts » vidé, le bouton m'emmène découper une chanson, ou il n'est pas là. »
+- Test : `Cherche18RemixDemandesTest#myPiecesEmptiedNeverOffersADeadButton`
+
+### C18-remix-80 (gêne) : « Mes bouts » promet d'effacer les pistes d'une chanson et les garde
+- Écran : « Mon morceau » ou Structure, « Mes bouts ». Gestes : poubelle d'une chanson qu'aucun morceau n'utilise, « Supprimer ».
+- On voit : la question dit « Ses bouts et ses pistes séparées seront effacés. » Les bouts partent ; la chanson et la place qu'elle prend restent sur le téléphone, sans un mot.
+- Cause : `remix/WorkshopScreen.kt:263` (`onDeleteSong`, vide par défaut `:116`), que `remix/MyPieces.kt:90-94` ne branche pas ; seul l'atelier entier le fait (`remix/RemixScreen.kt:344`).
+- Acceptation : « Quand « Mes bouts » me dit que les pistes seront effacées, elles le sont ; sinon il ne le dit pas. »
+- Test : `Cherche18RemixDemandesTest#myPiecesNeverPromisesToEraseTheTracksItKeeps`
+
+### C18-remix-81 (gêne) : pendant l'écoute, « Enlever » et « Boucle » prennent un autre bout que celui qu'on entend
+- Écran : « Découper la chanson », plusieurs bouts, aucun coché. Gestes : ligne orange dans le bout 1, ▶ ; pendant le bout 3, « Enlever » (ou « Boucle »).
+- On voit : le bout 1 part (ou tourne). « Couper ici », sur la même rangée, prend bien le bout entendu (test témoin vert), et l'aide promet la même chose pour les cinq outils : « Place la tête orange ou écoute, puis : … ».
+- Cause : `remix/CutScreen.kt:741-743` (ces deux outils ne passent pas par `here()`, `:731`, comme les trois autres `:735-740`) ; `remix/CutModel.kt:174`.
+- Acceptation : « Pendant que j'écoute, « Enlever » et « Boucle » prennent le bout que j'entends, comme « Couper ici ». »
+- Test : `Cherche18RemixDemandesTest#removeTakesThePieceHeard`, `#loopTakesThePieceHeard`
+
+### C18-remix-82 (gêne) : « Attaques » juste après l'ouverture ne coupe que quelques secondes de la chanson
+- Écran : « Découper la chanson », qui s'ouvre sur « Un bout ». Gestes : ne rien zoomer, « Coupes », « Attaques ».
+- On voit : seules les 8 premières secondes d'une chanson de 60 sont coupées en attaques ; le reste garde ses « Phrases », sans un mot.
+- Cause : `remix/CutScreen.kt:247-248` (prend l'écran zoomé pour un choix de l'utilisateur) et `:285-293` (l'écran zoome tout seul à l'ouverture).
+- Acceptation : « Si je n'ai pas zoomé moi-même, « Attaques » coupe toute la chanson ; sinon l'écran dit que seule la partie montrée est coupée. »
+- Test : `Cherche18RemixDemandesTest#attacksRightAfterOpeningCutTheWholeSongOrSayWhichPart`
 
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.

@@ -452,3 +452,19 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Cause : `rhythm/RhythmScreen.kt:1994`.
 - Acceptation : la case se lit comme sur la grille du pad.
 - Test rouge : `Cherche18RythmeEcransTest#allPadsDoesNotSayATripletsCellEmpty`
+
+### C18-rythme-58 (gêne) Le son pris au micro dans une case du Live n'est pas celui qui se lance
+- Écran : Live, colonne d'une piste audio.
+- Gestes : une piste audio a déjà un son dans la brique A ; A joue ; toucher sa case vide de la brique B, « Jouer et enregistrer ici », chanter, retoucher la case.
+- Vu : la prise se pose dans une autre colonne, muette ; c'est la case vide d'origine qui se lance, donc le son de la brique A s'arrête à la mesure et la prise ne s'entend pas.
+- Cause : `RhythmViewModel.kt:5806` pose la prise par `withAudioInCell`, qui prend une autre piste quand celle-ci a déjà son clip (`LiveCells.kt:290-295`) ; `RhythmViewModel.kt:5808-5809` relance ensuite `key`, la colonne d'origine.
+- Acceptation : « Quand j'enregistre au micro dans une case, je réentends ma prise à la mesure suivante, et ce qui jouait dans la colonne d'à côté ne s'arrête pas. »
+- Test rouge : `Cherche18RythmeAudioTest#aMicCellBesideAFullOneLaunchesTheTake` (témoin vert : `control_aMicCellInAnEmptyColumnLaunchesTheTake`)
+
+### C18-rythme-59 (détail) « Capturer tout le morceau ? » nomme le pad par son nom d'usine
+- Écran : Rythme, « Son du pad ».
+- Gestes : un pad porte mon son « Ma voix » ; « Capturer tout le morceau : 1 mesure ».
+- Vu : la question parle du pad d'usine, pas de « Ma voix » : on ne sait pas quel son va être remplacé.
+- Cause : `RhythmScreen.kt:1678-1679` lit `DrumKitInfo.names[lane]` au lieu de `padName(project, lane)`.
+- Acceptation : « La question me dit le nom que je lis sur le pad. »
+- Test rouge : `Cherche18RythmeEcransTest#theCaptureQuestionNamesThePadByItsSound`

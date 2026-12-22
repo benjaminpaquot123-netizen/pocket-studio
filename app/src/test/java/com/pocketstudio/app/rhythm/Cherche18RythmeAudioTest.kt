@@ -166,6 +166,42 @@ class Cherche18RythmeAudioTest {
         vm.cancelAudioRecording()
     }
 
+    /** Row A plays; the microphone recorded in the row B cell of [full]'s column: the column its sound landed in. */
+    private fun columnOfAMicCell(full: Boolean): Pair<RhythmViewModel, Int> {
+        val base = twoParts()
+        val vm = if (full) open(withClip(clip.copy(scene = 0), base), "a.wav") else open(base.addAudioTrack("Voix")!!)
+        val first = vm.project.value.audioTracks[0].id
+        val perStep = 48_000 * 15.0 / vm.project.value.tempoBpm
+        val take = FloatArray((38 * perStep).toInt()) { i -> if (i >= (4 * perStep).toInt()) 0.3f * kotlin.math.sin(i * 0.05f) else 0f }
+        vm.launchRow(0)
+        pass(300)
+        vm.cellMicForTest = Pcm(take, 1, 48_000) to 12.0
+        vm.recordCell(com.pocketstudio.model.SongPart.audio(first), 1)
+        assertNotNull("the cell records", vm.cellRecording.value)
+        vm.stopCellRecording()
+        waitUntil("the take never reached a cell: ${vm.notice.value}") { vm.project.value.audioTracks.any { it.clip?.scene == 1 } }
+        waitUntil("nothing launched") { vm.liveGrid.value?.slots?.any { it.pending == 1 || it.playing == 1 } == true }
+        return vm to com.pocketstudio.model.LiveSlots.audio(vm.project.value.audioTracks.first { it.clip?.scene == 1 }.id)
+    }
+
+    /** The microphone in the empty cell of a column that has a sound in another row: the take is what is launched. */
+    @Test
+    fun aMicCellBesideAFullOneLaunchesTheTake() {
+        val (vm, slot) = columnOfAMicCell(full = true)
+        val s = vm.liveGrid.value!!.slot(slot)
+        assertTrue("the take's column $slot: $s, all: ${vm.liveGrid.value!!.slots.map { it.pending }}", s.pending == 1 || s.playing == 1)
+        vm.togglePlay()
+    }
+
+    /** The same in a column with no sound yet. */
+    @Test
+    fun control_aMicCellInAnEmptyColumnLaunchesTheTake() {
+        val (vm, slot) = columnOfAMicCell(full = false)
+        val s = vm.liveGrid.value!!.slot(slot)
+        assertTrue("the take's column $slot: $s", s.pending == 1 || s.playing == 1)
+        vm.togglePlay()
+    }
+
     /** ● cancelled while the microphone opens, then ● again: the first microphone is closed. */
     @Test
     fun aTakeCancelledWhileTheMicrophoneOpensClosesIt() {

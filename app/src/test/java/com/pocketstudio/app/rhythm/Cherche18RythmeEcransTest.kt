@@ -1,5 +1,7 @@
 package com.pocketstudio.app.rhythm
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -9,6 +11,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.app.instruments.InstrumentPanel
@@ -118,5 +121,18 @@ class Cherche18RythmeEcransTest {
         compose.waitForIdle()
         assertEquals("covered", 4, p.drums.lanes[1].covering(5))
         assertFalse(config("cell_1_5").getOrNull(SemanticsProperties.StateDescription) == tr("vide"))
+    }
+
+    /** « Capturer tout le morceau ? » names the pad as the pad does. */
+    @Test
+    fun theCaptureQuestionNamesThePadByItsSound() {
+        val p = pads { it.copy(sample = PadSample("a.wav", "Ma voix")) }
+        compose.setContent {
+            PocketStudioTheme { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.verticalScroll(rememberScrollState())) { PadSoundCard(p, 1, PadSoundUi(), RhythmActions()) } }
+        }
+        compose.onNodeWithTag("resample_1").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("resample_confirm").assertExists()
+        compose.onNodeWithText("« ${padName(p, 1)} »", substring = true).assertExists()
     }
 }

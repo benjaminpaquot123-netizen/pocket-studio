@@ -284,6 +284,12 @@ abstract class HumanTester(
                 .mapNotNull { l -> Regex("^#(\\d+) DOIGT (.*)$").find(l)?.groupValues?.let { it[1].toInt() to it[2] } }
                 .groupBy({ it.first }, { it.second }).mapValues { it.value.first() }
         }
+        // Tour 18 (SONS-GARDES): a seat committed without its sound-N.txt or cmd-N.txt: its journal holds the fingerprint of
+        // each of its screens, sound included, and each of its gestures.
+        fun journalOf(d: File?, line: Regex): Map<Int, String> = d?.let { File(it, "journal.txt") }?.takeIf { it.isFile }?.readLines().orEmpty()
+            .mapNotNull { l -> line.find(l)?.groupValues?.let { it[1].toInt() to it[2] } }.groupBy({ it.first }, { it.second }).mapValues { it.value.first() }
+        val originPrints: Map<Int, String> by lazy { journalOf(origin, Regex("^#(\\d+) ROUTE .*\\| EMPREINTE (\\w+)")) }
+        val sourceGestures: Map<Int, String> by lazy { journalOf(source, Regex("^#(\\d+) > (.*)$")) }
         // Tour 8, banc9 (point f): this turn's difference (null when the screen sticks again) and the last one, for the verdict.
         val diffs = ReplayDiffs()
         val moved = mutableListOf<String>()
@@ -351,19 +357,24 @@ abstract class HumanTester(
                 // changes them), then reads the last screen and sound against its oracle.
                 val oracle = o.replayExpect != null || o.replayAbsent != null
                 val wasText = File(origin, "screen-$n.txt").takeIf { it.isFile }
-                val was = wasText?.let { fingerprint(it, File(origin, "sound-$n.txt")) }
+                val wasSound = File(origin, "sound-$n.txt")
+                // No sound file at the origin: the fingerprint its journal wrote then; without it either, the screens alone.
+                val deaf = wasText != null && !wasSound.isFile
+                val screenAlone = deaf && n !in originPrints
+                val was = if (deaf && !screenAlone) originPrints[n] else wasText?.let { fingerprint(it, wasSound) }
+                val now = if (screenAlone) fingerprint(File(dir, "screen-$n.txt"), wasSound) else print
                 fun seen(d: File) = File(d, "screen-$n.txt").readLines().drop(1) +
-                    File(d, "sound-$n.txt").takeIf { it.isFile }?.readLines().orEmpty().filterNot { it.startsWith("Rien ne change") }
+                    File(d, "sound-$n.txt").takeIf { !deaf && it.isFile }?.readLines().orEmpty().filterNot { it.startsWith("Rien ne change") }
                 diffs.turn(
-                    if (wasText != null && was != print) "écran $n, empreinte $print (origine $was), première ligne différente : " +
+                    if (wasText != null && was != now) "écran $n, empreinte $now (origine $was), première ligne différente : " +
                         (ScreenText.firstDifference(seen(origin!!), seen(dir)) ?: "aucune (le son ?)") else null,
                 )
                 if (o.replayHandBack) {
                     // Tour 7, banc B2: the same words in other places (a dialog the app moved within the thumb's reach) are the
                     // origin's screen; its moved buttons are aimed at by their tags below.
-                    val loose = wasText?.let { fingerprint(it, File(origin, "sound-$n.txt"), places = false) }
-                    SeatOptions.handBackWhy(n, o.replayN, diverged = loose != fingerprint(File(dir, "screen-$n.txt"), File(dir, "sound-$n.txt"), places = false), originHasGesture = true)?.let(::handBack)
-                } else if (!oracle && was != print) {
+                    val loose = wasText?.let { fingerprint(it, wasSound, places = false) }
+                    SeatOptions.handBackWhy(n, o.replayN, diverged = loose != fingerprint(File(dir, "screen-$n.txt"), if (deaf) wasSound else File(dir, "sound-$n.txt"), places = false), originHasGesture = true)?.let(::handBack)
+                } else if (!oracle && was != now) {
                     replayVerdict("divergé au pas ${n - 1}" + if (was == null) " (pas d'écran-texte $n à l'origine)" else ""); return
                 }
                 if (!o.replayHandBack && n > o.replayN) {
@@ -382,10 +393,10 @@ abstract class HumanTester(
             if (same == 3) journal.appendText("#$n RIEN NE CHANGE (3 écrans identiques)\n")
             val cmdFile = File(dir, "cmd-$n.txt")
             if (replaying) {
-                val from = File(source, "cmd-$n.txt")
-                if (o.replayHandBack && !from.isFile) handBack(SeatOptions.handBackWhy(n, o.replayN, false, originHasGesture = false)!!, originDone = true)
-                else if (!from.isFile) { replayVerdict("divergé au pas $n (pas de geste $n à l'origine)"); return }
-                else cmdFile.writeText(from.readText())
+                val from = File(source, "cmd-$n.txt").takeIf { it.isFile }?.readText() ?: sourceGestures[n]
+                if (o.replayHandBack && from == null) handBack(SeatOptions.handBackWhy(n, o.replayN, false, originHasGesture = false)!!, originDone = true)
+                else if (from == null) { replayVerdict("divergé au pas $n (pas de geste $n à l'origine)"); return }
+                else cmdFile.writeText(from)
             }
             val waitEnd = System.currentTimeMillis() + timeoutMs
             while (!cmdFile.isFile) {

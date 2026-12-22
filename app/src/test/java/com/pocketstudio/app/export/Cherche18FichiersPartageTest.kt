@@ -10,6 +10,7 @@ import android.provider.MediaStore
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
+import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -22,6 +23,12 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 class Cherche18FichiersPartageTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
+
+    @After
+    fun end() {
+        ExportRun.end(null)
+        ExportRun.startedAt = null
+    }
 
     /** Android's shared folders with no room left: they take no new file and hold none. */
     class FullMedia : ContentProvider() {
@@ -47,12 +54,36 @@ class Cherche18FichiersPartageTest {
         assertTrue("said « $said », but « Mes fichiers » lists $listed", "Mes fichiers" !in said || file.name in listed)
     }
 
+    /**
+     * The same after « Partager mon morceau », the menu closed with no app picked. The window has [savedInMusic] at hand
+     * but does not hand it over: a repair may add it as a parameter here.
+     */
+    @Test
+    fun aSongNotSentIsNotSaidInMyFilesEither() {
+        I18n.lang = Lang.FR
+        Robolectric.setupContentProvider(FullMedia::class.java, MediaStore.AUTHORITY)
+        val file = made("Mon morceau")
+        val ready = listOf(shareReadyText(listOf(file), WavExporter.copyToMusic(app, file)))
+        val said = shareBack(ready, listOf(file.name), returned = true, picked = false).second.joinToString(" ")
+        val listed = MyExports.list(app).map { it.name }
+        assertTrue("said « $said », but « Mes fichiers » lists $listed", "Mes fichiers" !in said || file.name in listed)
+    }
+
+    /** A song exported, over an hour goes by, a video or a performance's files are made, then Mix's « Partager » on the song. */
     @Test
     fun aFileGoneSinceIsNotOfferedToTheOtherApp() {
+        ExportRun.begin(app, "Premier") {}
         val first = made("Premier")
-        assertTrue(first.setLastModified(System.currentTimeMillis() - 61 * 60_000L))
-        made("Second")
-        assertFalse("the test's own premise: an hour later, another export took the first file away", first.exists())
+        ExportRun.end(null)
+        val then = System.currentTimeMillis() - 61 * 60_000L
+        assertTrue(first.setLastModified(then))
+        ExportRun.startedAt = then - 1_000
+        made("Sauvegarde")
+        assertTrue("the test's own premise: with no newer export begun, the file stays", first.exists())
+        ExportRun.begin(app, "Vidéo") {}
+        made("Video")
+        ExportRun.end(null)
+        assertFalse("the test's own premise: the newer export took the first file away", first.exists())
         assertFalse("Android's share menu opens on ${first.name}, a file that is gone", WavExporter.share(app, first))
     }
 }

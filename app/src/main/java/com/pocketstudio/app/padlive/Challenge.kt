@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.guide.GuideListenPlayer
@@ -432,23 +433,25 @@ internal fun ChallengePanel(
             else -> null
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                c?.let { challengeTitle(it) } ?: tr("Défi"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                color = Neon.Amber, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).testTag("padlive_challenge_title"),
-            )
+            Column(Modifier.weight(1f).heightIn(max = 48.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f))) {
+                Text(
+                    c?.let { challengeTitle(it) } ?: tr("Défi"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                    color = Neon.Amber, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_challenge_title"),
+                )
+                // LP-23: the project's tempo is out of the challenge's (80 to 120): the panel says why it plays at another
+                // one. Beside ✕, in the title's height: a line of its own pushed « À moi ! » out of the finger's reach.
+                val played = screenBpm?.let(::challengeBpm)
+                if (c != null && played != null && Math.round(screenBpm) != Math.round(played)) {
+                    com.pocketstudio.ui.FitText(
+                        tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", Math.round(if (ui is ChallengeUi.Ready) played else c.bpm).toInt(), PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
+                        Modifier.testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium.copy(lineHeight = 16.sp), color = Neon.TextSecondary, maxLines = 2, min = 8.sp,
+                    )
+                }
+            }
             com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_CHALLENGE, about = listOf("padlive_challenge_slower", "padlive_challenge_faster", "padlive_challenge_listen", "padlive_challenge_go", "padlive_challenge_finish", "padlive_challenge_again", "padlive_challenge_next") + (1..PadChallenge.LEVELS.size).map { "padlive_challenge_level_$it" })
             IconButton(onClick = actions.close, modifier = Modifier.size(48.dp).testTag("padlive_challenge_close")) {
                 Icon(Icons.Filled.Close, contentDescription = tr("Fermer le défi"), tint = Neon.TextSecondary)
             }
-        }
-        // LP-23: the project's tempo is out of the challenge's (80 to 120): the panel says why it plays at another one. In
-        // every state (nothing moves under the finger as the try is scored).
-        val played = screenBpm?.let(::challengeBpm)
-        if (c != null && played != null && Math.round(screenBpm) != Math.round(played)) {
-            com.pocketstudio.ui.FitText(
-                tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", Math.round(if (ui is ChallengeUi.Ready) played else c.bpm).toInt(), PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
-                Modifier.fillMaxWidth().testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, maxLines = 2,
-            )
         }
         val line = when (ui) {
             ChallengeUi.NoShots -> tr("Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.")

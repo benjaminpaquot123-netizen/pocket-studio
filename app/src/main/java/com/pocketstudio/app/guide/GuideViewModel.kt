@@ -278,11 +278,17 @@ class GuideViewModel(
                     if (!measureNow()) return@launch
                 }
                 // The faders moved: the song's loudness, its sections and mono are measured again, as any measure.
-                edit(cardId, "apply:$optionId", after = { measure() }, done = tr("C'est fait : %s.", option.labelFor(report?.simple ?: false))) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+                edit(cardId, "apply:$optionId", after = { measure() }, done = doneWords(option)) { GuideActions.tryApply(it, cardId, optionId, clock()) }
             }
             return
         }
-        edit(cardId, "apply:$optionId", done = tr("C'est fait : %s.", option.labelFor(report?.simple ?: false))) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+        edit(cardId, "apply:$optionId", done = doneWords(option)) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+    }
+
+    /** What choice [option] is answered with. T17-63: the one named « C'est fait » is not repeated (« C'est fait : C'est fait. »). */
+    private fun doneWords(option: com.pocketstudio.model.guide.GuideProposal): String {
+        val label = option.labelFor(report?.simple ?: false)
+        return if (label == tr("C'est fait")) tr("C'est fait.") else tr("C'est fait : %s.", label)
     }
 
     /** The song's measures are those of the song as it is. */

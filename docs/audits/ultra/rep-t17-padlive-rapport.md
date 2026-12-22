@@ -1,0 +1,64 @@
+# REP-T17-PADLIVE : rapport
+
+Branche `eq/rep-t17-padlive`, code `5842ec7b` (intégration `456ecdce`, `eq/rep-t17-prises` `4f0a536e` et `eq/rep-padlive` `50591ca0` contenues). État : 13 défauts sur 14 « tenté », 1 non pris (T17-29).
+
+## Phrases d'acceptation et état
+| Défaut | Phrase | État |
+|---|---|---|
+| T17-05 | Je réussis le défi 1 en tenant le téléphone d'une seule main. | tenté |
+| T17-64 | Le retour ferme le défi et me laisse sur mes pads. | tenté |
+| T17-65 | Le retour replie « Plus » et me laisse sur mes pads. | tenté |
+| T17-28 | Dans Pad Live, quand « Annuler » du pack s'en va, aucun autre bouton ne prend sa place. | tenté |
+| T17-29 | Pendant « Préparation… », toucher un pad encore vide n'ouvre pas la liste des sons. | non pris |
+| T17-34 | J'ouvre un défi : « Écouter » et « À moi ! » sont visibles sans défiler. | tenté |
+| T17-55 | Dans Pad Live, avant de toucher, je sais ce que garde « REC » et ce que garde l'autre bouton rouge, et où je le retrouve. | tenté, avec deux limites ci-dessous |
+| T17-45 | « Vider » un pad live montre « Annuler » sur la page des pads, sans passer par « Plus ». | tenté dans Pad Live ; question « Vider ? » sur les deux autres écrans |
+| T17-87 | Un pad ou une pastille dit « vide » seulement si rien ne joue quand je le touche. | tenté |
+| T17-130 | Dès que la prise compte ses mesures, le message « appuie sur ▶ » a disparu. | tenté |
+| T17-84 | Je lis le nom du pack en entier dans le Pad Live, dans toutes les langues et à 100 % de taille de texte. | tenté |
+| T17-121 | En allemand, le défi dit « Bumm » sur le kick, pas sur le Clap. | tenté |
+| T17-46 | Un pack qui remplace mes pads dit que ma prise part aussi. | tenté |
+| T17-99 | Quand j'ai choisi où ranger ma prise, l'appli me dit d'abord où elle est ; elle ne parle du tempo que s'il a changé. | tenté |
+
+## Rouge puis vert
+- T17-05, T17-121 : rouge `5c326dcd`, vert `7a9126eb`.
+- T17-64, T17-65, T17-28, T17-99, T17-34 : rouge `8fa20947`, vert `35aaa9f6`.
+- T17-55, T17-45, T17-46, T17-87, T17-130, T17-84 : rouge `7cbbe55f`, vert `d15c9247`.
+- T17-55, suite des captures (la ligne cachait les effets, téléphone couché) : rouge `7c882a82`, vert `5842ec7b`. Dans ce rouge, `bothTakesAreSaidLyingDown`, test neuf de ce lot, défile d'abord jusqu'à la ligne.
+
+## T17-29, non pris : ce qu'il faut pour l'entrer
+`T/padlive/V36PadChangeSoundTest#changingAPadsSoundChangesThePadAndTheProject`, hors de ma liste, touche un pad vide pendant « Préparation… » et exige la liste des sons sous 10 s. C'est l'inverse de la phrase. Le verrou est donc retiré du code, avec ses tests.
+Essayé et vert avec les deux points suivants (V36 et `PadLivePickTest` compris) :
+1. dans `V36PadChangeSoundTest`, avant de toucher le pad : `assertTrue("the pads are ready", shell.reached(30_000) { !h.vm.liveStarting.value })` ;
+2. dans `PadsGrid` (`PadLiveScreen.kt`) : tant que `ui.busy` est là et que la page n'a aucun son, le toucher est retenu ; la préparation finie, 300 ms après, la liste s'ouvre seulement si ce pad est resté vide.
+Le verrou simple de `35aaa9f6` ne suffit pas : il rougit aussi `PadLivePickTest`.
+
+## À savoir
+- T17-55 : sur un écran court (moins de 700 dp) avec un texte de plus de 115 %, la ligne n'est pas affichée. Téléphone couché et bas (360 dp), il faut défiler sous les effets pour la lire.
+- T17-45 : `LivePadsActions` n'a pas d'annulation et se construit dans `AppRoot.kt`, interdit ici. Pour un vrai « Annuler » sur ces deux écrans, il faut ce fichier.
+- **Vu, déjà là avant ce lot, hors fiche** : téléphone couché (780 × 360), le bouton « Enregistrer ce que je joue » se lit « E .. ». Même image sur `4f0a536e`.
+- **Rouge d'avant ce lot** : `Coquille2SeatTest#n2_theExportsCancelIsWholeWhileTheSoundIsMade` (« the export is not running »). `TutoJourneyPart1/2/3Test#theWholeCourse`, annoncés rouges par le chef, n'ont pas été joués ici.
+- Clés orphelines : aucune (`purge-orphans.py` : 0).
+- Écrans regardés en français : Pad Live, défi ouvert et liste des packs, à 360 × 640, 411 × 914 et 780 × 360. La ligne « Annuler » après « Vider » et la question « Vider ? » sont prouvées par test, pas regardées en image.
+
+## Tests
+Verts : `:project-model:test` en entier, `garde-transverse.sh` (14 classes, 551 tests), les tests de fin de la fiche sauf le rouge d'avant ce lot. La liste large des tests de Pad Live a été jouée verte sur `d15c9247`, avant la dernière retouche de la ligne ; après elle, les classes nommées ci-dessous.
+tests: *RepT17Padlive*, *PadLiveChallengeTest, *ChallengeControllerTest, *Lot7ChallengePadTest, *PadLive1ReachTest, *F43PackButtonNamedTest, *PadLivePickTest, *V36PadChangeSoundTest, *T11RPadLiveFitTest, *PadLivePlayShowsTest, :project-model:test
+fichiers: app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLivePages.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLiveRoute.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt, app/src/main/java/com/pocketstudio/app/padlive/PerfShare.kt, app/src/main/java/com/pocketstudio/app/padlive/PlayedTake.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsCard.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsFullScreen.kt, app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveScreenTest.kt, app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveTakeTest.kt, app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveWordsTest.kt, project-model/src/main/kotlin/com/pocketstudio/model/PadChallenge.kt, project-model/src/main/resources/i18n/ar/rep_t17_padlive.json, project-model/src/main/resources/i18n/de/rep_t17_padlive.json, project-model/src/main/resources/i18n/en/rep_t17_padlive.json, project-model/src/main/resources/i18n/es/rep_t17_padlive.json, project-model/src/main/resources/i18n/hi/rep_t17_padlive.json, project-model/src/main/resources/i18n/id/rep_t17_padlive.json, project-model/src/main/resources/i18n/it/rep_t17_padlive.json, project-model/src/main/resources/i18n/ja/rep_t17_padlive.json, project-model/src/main/resources/i18n/ko/rep_t17_padlive.json, project-model/src/main/resources/i18n/nl/rep_t17_padlive.json, project-model/src/main/resources/i18n/pl/rep_t17_padlive.json, project-model/src/main/resources/i18n/pt-BR/rep_t17_padlive.json, project-model/src/main/resources/i18n/tr/rep_t17_padlive.json, project-model/src/main/resources/i18n/zh-CN/rep_t17_padlive.json, project-model/src/test/kotlin/com/pocketstudio/model/PadChallengeTest.kt, docs/decisions/rep-t17-padlive.md, docs/audits/ultra/rep-t17-padlive-rapport.md, docs/audits/ultra/rep-t17-padlive-relecture.md
+chemin: Pad Live, défi 1 à une main, sur le kick | test: PadChallengeTest#theFirstChallengesAreUnderTheThumbAndStartOnTheKick
+chemin: Pad Live, défi ouvert, retour | test: RepT17PadliveScreenTest#backClosesTheChallenge
+chemin: Pad Live, « Plus » ouvert, retour | test: RepT17PadliveScreenTest#backFoldsMore
+chemin: Pad Live, « Annuler » du pack s'en va | test: RepT17PadliveScreenTest#theOldPerfDoesNotTakeThePlaceOfThePacksUndo
+chemin: Pad Live, prise rangée, puis le tempo | test: RepT17PadliveScreenTest#whereTheTakeIsComesBeforeTheTempo
+chemin: Pad Live, tempo inchangé | test: RepT17PadliveScreenTest#aTempoThatDidNotChangeIsNotSaid
+chemin: Pad Live, défi ouvert, « Écouter » et « À moi ! » | test: RepT17PadliveScreenTest#theChallengesButtonsShowOnASmallPhone
+chemin: Pad Live, les deux boutons rouges | test: RepT17PadliveWordsTest#bothTakesAreSaidOnASmallPhone
+chemin: Pad Live couché, effets entiers | test: RepT17PadliveWordsTest#lyingDownTheLineLeavesTheEffectsWhole
+chemin: Partager ma perf, sans perf | test: RepT17PadliveWordsTest#noPerfSaysWhereTheOtherTakeIs
+chemin: Pad Live, vider un pad | test: RepT17PadliveWordsTest#aClearedPadShowsItsUndo
+chemin: Live, carte des pads, « Vider ? » | test: RepT17PadliveWordsTest#theCardsClearAsksASecondTouch
+chemin: Pad Live, un pack enlève ma prise | test: RepT17PadliveWordsTest#aPackThatTakesMyTakeAwaySaysIt
+chemin: Pad Live, page B en réserve | test: RepT17PadliveWordsTest#aPageWithItsPackInReserveIsNotEmpty
+chemin: « Ta prise », pad libre | test: RepT17PadliveTakeTest#aPadThatWillPlayIsNotSaidEmpty
+chemin: Pad Live, prise qui compte ses mesures | test: RepT17PadliveTakeTest#theWordToPressPlayLeavesWhenTheBarsCount
+chemin: Pad Live, nom du pack | test: RepT17PadliveWordsTest#packNamesAreWholeAt360

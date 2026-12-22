@@ -155,7 +155,7 @@ class RepT17AnnulerRougesTest {
         compose.runOnUiThread { h.vm.dismissNotice(); h.vm.dismissDone() }
         ShadowToast.reset()
         settle()
-        assertSaidWithUndo("T17-38", "bloc « Lead » de « Refrain » touché encore, la piste joue de nouveau", re("Lead|Refrain"), re("rallum|rejou|remis|joue (de nouveau|à nouveau|encore)|joue dans"), re("^(?!.*(éteint|coupée|muet)).*$")) {
+        assertSaidWithUndo("T17-38", "bloc « Lead » de « Refrain » touché encore, la piste joue de nouveau", re("Lead|Refrain"), re("rallum|rejou|remis|joue(?!\\w| pas| plus)|plus (éteint|coupé|muet)"), re("^(?!.*(?<!plus )(éteint|coupé|muet)).*$")) {
             val at = h.clip(1, key)
             val node = compose.onNodeWithTag("timeline_grid")
             val origin = node.fetchSemanticsNode().boundsInRoot.topLeft
@@ -308,10 +308,11 @@ class RepT17AnnulerRougesTest {
         return generateSequence(text) { it.parent }.takeWhile { !holds(it) && it.boundsInWindow.height < page.height / 2 }.last().boundsInWindow
     }
 
-    /** Whatever shows the message (a card, a line): its box is measured; said nowhere any more, it covers nothing. */
+    /** Whatever shows the message (a card, a line): its box is measured. A system message has none: it floats over the buttons. */
     private fun assertNothingUnderTheMessage(id: String, tags: List<String>) {
-        val card = cardOf("Le remix joue", tags) ?: return
-        val hidden = tags.filter { card.overlaps(box(it)) }
+        val card = cardOf("Le remix joue", tags)
+        assertTrue("$id : le message n'est pas dans la page, il flotte par-dessus", card != null)
+        val hidden = tags.filter { card!!.overlaps(box(it)) }
         assertTrue("$id : le message $card couvre $hidden", hidden.isEmpty())
     }
 
@@ -381,7 +382,7 @@ class RepT17AnnulerRougesTest {
         val said = listOfNotNull(h.vm.done.value?.toString(), h.vm.notice.value)
         assertTrue(
             "T17-96 : kit « Classique » choisi, la puce dit « $chip » et le message $said ne dit pas que mes sons sont restés",
-            "Classique" in chip || (said + words()).any { re("(\\b(tes|mes|ton|mon|propres?)\\b.*\\bsons?\\b|Ma voix).*(rest|gard)|(rest|gard).*(\\b(tes|mes|ton|mon|propres?)\\b.*\\bsons?\\b|Ma voix)").containsMatchIn(it) },
+            "Classique" in chip || (said + words()).any { re("(\\b(tes|mes|ton|mon|propres?)\\b.*\\bsons?\\b|Ma voix).*(rest|gard)|(rest|gard).*(\\b(tes|mes|ton|mon|propres?)\\b.*\\bsons?\\b|Ma voix)").containsMatchIn(it) && !re("pas (été )?(rest|gard)").containsMatchIn(it) || re("(sons?|Ma voix).* pas (été )?(chang|touch)").containsMatchIn(it) },
         )
     }
 

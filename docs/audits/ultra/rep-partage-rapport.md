@@ -17,6 +17,7 @@ Phrase d'acceptation : « sur Partager, Mes fichiers et le Mix, chaque chiffre e
 
 ## Rouge puis vert
 - `RepPartageTest` (14 tests, dont 4 captures sans assertion) sur le code d'avant : 6 rouges (aide des fichiers, crête de Partager avant et pendant l'écoute, détails du Mix, bilan, mots japonais), 8 verts d'emblée.
+- Second couple, après la première relecture : une crête lue avant le volume laissait « — LUFS » au Mix, rouge en `426e7f37`, vert en `9fe74800`.
 - Après correction : tous verts. Les 4 captures sont retirées du fichier une fois regardées.
 
 ## À savoir
@@ -34,7 +35,7 @@ chemin: Partager, détails du volume | test: RepPartageTest#beforeListeningTheSh
 chemin: Mix, détails du volume | test: RepPartageTest#theMixDetailsExplainAPeakNotMeasuredYet
 chemin: Partager, bilan du fichier | test: RepPartageTest#theReportExplainsAPeakItDoesNotHave
 
-- Tests de fin de la fiche : verts, `:project-model:test` entier compris.
-- Voisins : *MasterLoudnessUnitsTest, *Tour9L8ShareWordsTest, *ShareSignedRtlTest, *OneTargetExportTest, *OneLoudnessExportTest, *RollToolsWordsTest, *Tour6WordsOnScreenTest, *TargetReachTest : verts.
-- `garde-transverse.sh` : VERT, 14 classes, 551 tests.
-- `selftest.sh` : vert, 389 verts, 0 rouge, 167 sautés (sauts connus du banc).
+- Tests de fin de la fiche : verts en `9fe74800`, `:project-model:test` entier compris.
+- Voisins : *MasterLoudnessUnitsTest, *Tour9L8ShareWordsTest, *ShareSignedRtlTest, *OneTargetExportTest, *OneLoudnessExportTest, *RollToolsWordsTest, *Tour6WordsOnScreenTest, *TargetReachTest : verts en `5b96c38a` ou avant ; *MasterLoudnessUnitsTest et *Tour9L8ShareWordsTest rejoués verts en `9fe74800`.
+- `garde-transverse.sh` : VERT, 14 classes, 551 tests, rejouée entière en `9fe74800`.
+- `selftest.sh` : joué en `612ab035`, avant la dernière petite correction (une phrase du Mix et des textes, rien du banc), pas rejoué depuis : vert, 389 verts, 0 rouge, 167 sautés (sauts connus du banc).

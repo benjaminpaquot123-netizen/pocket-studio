@@ -899,7 +899,7 @@ class TesterFinger(ControlSeatsDepot):
 
     def test_two_gestures_in_one_call_are_told_and_two_calls_are_not(self):
         one = f"{sys.executable} {self.act} {self.seat} touche "
-        for calls, told in (([one + "1 1; " + one + "2 2; true"], True), ([one + "1 1; true", one + "2 2; true"], False)):
+        for calls, told in (([one + "1 1; " + one + "2 2; true"], True), ([one + "1 1; " + one + "2 2"], True), ([one + "1 1; true", one + "2 2; true"], False)):
             with self.subTest(calls=len(calls)):
                 for f in os.listdir(self.seat):
                     if f != "start.txt":
@@ -1375,6 +1375,32 @@ class SelfTestResumes(unittest.TestCase):
         self.assertIn("reprise", out)
         self.assertTrue(self.stamped(), out)
         self.assertTrue(read(os.path.join(self.lot, "selftest-resume.txt")).startswith("5 verts, 0 rouges"), out)
+
+    def test_the_first_call_goes_through_the_launch_scripts_own_cases(self):
+        # Review of the lot: cas_scripts left its trap to its caller, and every new self-test died right after it.
+        for name in ("human-replay.sh", "human-tester.sh", "real-projects.sh"):
+            write(os.path.join(self.root, "scripts", name), read(os.path.join(HERE, "..", name)))
+        self.commit()
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (0, ["scripts", "banc", "renommage", "charge", "defauts"]), out)
+        self.assertIn("cas des scripts : verts", read(os.path.join(self.lot, "selftest-scripts.log")))
+
+    def test_a_red_script_test_ends_the_run_too(self):
+        write(os.path.join(self.bench, "test_stable.py"),
+              "import os, sys\nsys.exit(os.environ.get('PS_TOY_SCRIPT_RED') == '1')\n")
+        self.commit()
+        self.assertEqual(self.play(PS_TOY_SCRIPT_RED="1")[0], 1)
+        self.assertEqual(self.play()[2], ["scripts", "banc", "renommage", "charge", "defauts"], "a verdict closes the run")
+
+    def test_a_lot_in_a_folder_git_ignores(self):
+        write(os.path.join(self.root, ".gitignore"), "sorties/\n")
+        git(self.root, "add", ".gitignore")
+        self.commit()
+        self.lot = os.path.join(self.root, "sorties", "lot")
+        write(os.path.join(self.lot, "a", "start.txt"), "lang=fr\n")
+        self.assertEqual(self.cut("charge"), ["scripts", "banc", "renommage", "charge"])
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (0, ["charge", "defauts"]), out)
 
     def test_a_cut_run_leaves_no_loop_of_the_loaded_pass_behind(self):
         self.cut("charge")

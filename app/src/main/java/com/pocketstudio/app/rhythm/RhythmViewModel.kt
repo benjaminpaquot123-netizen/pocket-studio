@@ -562,7 +562,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun dismissNotice() {
         _notice.value = null
         _noticeLengthen.value = null
-        favoritesBeforeDelete = null
+        favoritesDelete = null
     }
 
     /** The journals of the Live takes in progress ([com.pocketstudio.model.TakeJournal]): one writer for the whole app. Declared before `session`. */
@@ -619,7 +619,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         scope = viewModelScope,
         io = Dispatchers.IO,
         // Lot 1: no project open (the last one deleted): a blank one in memory, never written.
-        persist = !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
+        // REV-L680: nor over a project that could be neither read nor moved aside.
+        persist = opened.writable && !com.pocketstudio.app.projects.CurrentProject.isNone(projectId),
     ).apply { beforeChange = { endTutoDemoShown() } }
     val project: StateFlow<Project> = session.project
 
@@ -1656,7 +1657,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val before = _favorites.value
             editFavorites { when (c.kind) { "synth" -> it.copy(synth = swap(it.synth)); "plaits" -> it.copy(plaits = swap(it.plaits)); else -> it.copy(acid = swap(it.acid)) } }
             _notice.value = tr("Son renommé : « %s ».", clean)
-            favoritesBeforeDelete = before
+            favoritesDelete = before to _favorites.value
             return
         }
         if (clean != c.name || list.none { it.name == clean }) {
@@ -2120,7 +2121,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (_audioRecording.value?.track == made.id) return
         val track = project.value.audioTracks.firstOrNull { it.id == made.id } ?: return
         if (track.clip != null) return
-        if (session.undoDepth == made.depth && project.value == made.after) session.undo()
+        if (session.undoDepth == made.depth && project.value == made.after) stepBack()
         else session.edit { it.removeAudioTrack(made.id) }
         if (lastRecordTrack == made.id) lastRecordTrack = -1
         pushAudio()
@@ -2363,8 +2364,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun fillLiveStarter(make: suspend (Double) -> Map<Int, Pair<Pcm, Int>>) {
         if (!NativeEngine.isAvailable || !com.pocketstudio.model.LiveStarter.wanted(project.value) || liveStarterJob?.isActive == true) return
-        liveStarterJob = viewModelScope.launch {
-            _liveStarting.value = true
+        // Asked again: why the last try failed is no longer true.
+        if (_sampleTask.value === liveStarterFailure) _sampleTask.value = SampleTask.Idle
+        val job = viewModelScope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
             try {
                 awaitSoundsLoaded()
                 val madeAt = project.value.tempoBpm
@@ -2388,14 +2390,40 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: OutOfMemoryError) {
                 AppLog.add("Pads prêts à jouer : mémoire insuffisante")
+                sayLiveStarterFailed()
             } catch (e: Throwable) {
                 // Audit ultra round 2, zone 1: an engine that cannot take a sound ends the set here, never the app.
                 AppLog.add("Pads prêts à jouer : échec (${e.message ?: e.javaClass.simpleName})")
+                sayLiveStarterFailed()
             } finally {
-                _liveStarting.value = false
+                // One given up on ([LIVE_STARTER_MS]) never hides the « Préparation… » of the next.
+                if (liveStarterJob === coroutineContext[kotlinx.coroutines.Job]) _liveStarting.value = false
             }
         }
+        liveStarterJob = job
+        _liveStarting.value = true
+        job.start()
+        // T12-56: « Préparation… » never stays, even when making a sound blocks its thread (a cancel alone would wait for it).
+        viewModelScope.launch {
+            if (kotlinx.coroutines.withTimeoutOrNull(LIVE_STARTER_MS) { job.join() } != null) return@launch
+            AppLog.add("Pads prêts à jouer : trop long, abandonné")
+            job.cancel()
+            if (liveStarterJob !== job) return@launch
+            liveStarterJob = null
+            _liveStarting.value = false
+            sayLiveStarterFailed()
+        }
     }
+
+    /** T12-56: why Pad Live opens without its ready pads; a sound being loaded or recorded keeps its own message. */
+    private fun sayLiveStarterFailed() {
+        if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
+        _sampleTask.value = SampleTask.Failed(tr("Les pads prêts à jouer n'ont pas pu être préparés : pose tes sons, ou rouvre Pad Live pour réessayer.")).also { liveStarterFailure = it }
+    }
+    private var liveStarterFailure: SampleTask? = null
+
+    /** Past this, the ready pads are given up on (they take a few seconds on a slow phone). */
+    private val LIVE_STARTER_MS = 90_000L
 
     /**
      * On live pad [pad] (from the sound library), its length in beats fitted to the tempo; false
@@ -2740,7 +2768,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // (03 G2; one undo step with the take). A retake keeps the volume chosen.
         val first = project.value.audioTracks.firstOrNull { it.id == r.take.track }?.clip == null
         val gain = if (first) withContext(Dispatchers.Default) { AudioEdits.voiceLevelGain(r.pcm, AudioClip.MAX_GAIN) } else 1f
+        val top = session.undoTop
         session.edit { p -> p.withTake(r.take).let { if (first) it.withFirstTakeLevel(r.take.track, r.take.file, gain) else it } }
+        if (session.undoTop !== top) markTakeStep()
         // The ninth take: the oldest leaves the take picker (its sound waits a week aside; Annuler brings it back).
         if (forgotten != null) {
             AppLog.add("Prise : la plus ancienne (${forgotten.file}) quitte les prises gardées")
@@ -2786,6 +2816,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(spliced, old.name) }
         padSamples.register(prepared)
+        val top = session.undoTop
         session.edit { p ->
             val t = p.audioTracks.firstOrNull { it.id == id } ?: return@edit p
             if (t.clip?.file != old.file) return@edit p
@@ -2793,6 +2824,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             // Round 2, n° 18: the passage sung again is a take of its own, numbered after the others.
             p.withAudioTrack(t.copy(clip = old.copy(file = sample.file, seconds = spliced.seconds, take = t.nextTake()), previous = kept.first(), older = kept.drop(1)))
         }
+        if (session.undoTop !== top) markTakeStep()
         AppLog.add("Prise audio : mesures ${punch.from / project.value.stepsPerBar + 1} à ${punch.until / project.value.stepsPerBar} refaites")
         if (withContext(NonCancellable) { session.flush() }) {
             withContext(Dispatchers.IO) { PendingTakes.remove(store.folder(projectId), r.take.file) }
@@ -6081,6 +6113,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Its undo step takes the take back, not the tempo, mixer or effects changed meanwhile.
         val undoTo = project.value.takeUndoTarget(before, t.gestureTargets)
         session.commitQuietEdits(undoTo, performanceDepth)
+        markTakeStep()
         performanceDoneDepth = session.undoDepth
         dropTakeJournalOnceSaved(t.id)
         // The live pads it played: one more audio track, written in the background.
@@ -9435,6 +9468,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val countsIn = !_transport.value.playing && countIn > 0 && (NativeEngine.isAvailable || liveCountInForTest)
         _recording.value = true
         if (!countsIn) _liveTaking.value = true
+        takeStartedPlay = !_transport.value.playing
         AppLog.add("Enregistrement en direct")
         if (!_transport.value.playing) {
             _transport.value = _transport.value.copy(playing = true)
@@ -9446,6 +9480,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             PlaybackService.start(getApplication())
         }
     }
+
+    /** T12-69: the live take started the music: its « Arrêter » stops both. Music already playing goes on. */
+    private var takeStartedPlay = false
 
     /** REV-66: the live take really records (a take started stopped counts in first: its chronometer waits). */
     private val _liveTaking = MutableStateFlow(false)
@@ -9483,7 +9520,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _liveTaking.value = false
         val before = recordBefore
         before?.let { followTakeNotes(it) }
+        val top = session.undoTop
         before?.let { session.commitQuietEdits(it, recordDepth) }
+        if (session.undoTop !== top) markTakeStep()
         recordBefore = null
         takeEnded(before)
     }
@@ -9801,6 +9840,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun recordTake(source: com.pocketstudio.app.record.TakeSource, melody: Boolean = false) {
         if (_recording.value) {
             stopRecordingTake()
+            if (takeStartedPlay && _transport.value.playing) togglePlay()
             return
         }
         if (_audioRecording.value != null || performanceTaking) return
@@ -10220,8 +10260,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     val favorites: StateFlow<Favorites> = _favorites.asStateFlow()
 
     private val favoritesWriter = kotlinx.coroutines.sync.Mutex()
-    /** The favourites before the last delete, for "Annuler". */
-    private var favoritesBeforeDelete: Favorites? = null
+    /** The favourites before and just after the last delete (or replacing rename), for "Annuler". */
+    private var favoritesDelete: Pair<Favorites, Favorites>? = null
 
     private fun editFavorites(transform: (Favorites) -> Favorites) {
         val next = transform(_favorites.value).sanitized()
@@ -10247,21 +10287,49 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun saveAcidFavorite(name: String? = null) = keepAcidSound(name)
 
     private fun deleteFavorite(name: String, transform: (Favorites) -> Favorites) {
-        favoritesBeforeDelete = _favorites.value
+        val before = _favorites.value
         editFavorites(transform)
+        favoritesDelete = before to _favorites.value
         _notice.value = tr("Favori « %s » supprimé.", name)
     }
     fun deleteSynthFavorite(i: Int) = _favorites.value.synth.getOrNull(i)?.let { deleteFavorite(it.name) { f -> f.copy(synth = f.synth.filterIndexed { k, _ -> k != i }) } }
     fun deletePlaitsFavorite(i: Int) = _favorites.value.plaits.getOrNull(i)?.let { deleteFavorite(it.name) { f -> f.copy(plaits = f.plaits.filterIndexed { k, _ -> k != i }) } }
     fun deleteAcidFavorite(i: Int) = _favorites.value.acid.getOrNull(i)?.let { deleteFavorite(it.name) { f -> f.copy(acid = f.acid.filterIndexed { k, _ -> k != i }) } }
-    /** Brings back the favourites as they were before the last delete. */
+    /**
+     * Takes the last delete back, and only it (L-C3): what was kept or renamed since stays. A full list loses none of
+     * its sounds: the deleted one stays out, and it is said.
+     */
     fun undoFavoriteDelete() {
-        val before = favoritesBeforeDelete ?: return
-        favoritesBeforeDelete = null
-        editFavorites { before }
+        val (before, after) = favoritesDelete ?: return
+        favoritesDelete = null
+        val now = _favorites.value
+        val back = Favorites(
+            undoneDelete(before.synth, after.synth, now.synth),
+            undoneDelete(before.plaits, after.plaits, now.plaits),
+            undoneDelete(before.acid, after.acid, now.acid),
+        )
+        if (maxOf(back.synth.size, back.plaits.size, back.acid.size) > Favorites.MAX) {
+            _notice.value = tr("Tu as déjà %d favoris de ce son : supprime-en un pour en garder un nouveau.", Favorites.MAX)
+            return
+        }
+        editFavorites { back }
         _notice.value = null
     }
-    val canUndoFavoriteDelete get() = favoritesBeforeDelete != null
+
+    /** [now] with what went from [before] to [after] back at its place, under a free name when its own was taken since. */
+    private fun <T> undoneDelete(before: List<NamedSound<T>>, after: List<NamedSound<T>>, now: List<NamedSound<T>>): List<NamedSound<T>> {
+        // A replacing rename put its new sound in [after]: it goes as the two come back.
+        val out = (now - (after - before.toSet()).toSet()).toMutableList()
+        before.forEachIndexed { i, s ->
+            if (s in after) return@forEachIndexed
+            val names = out.map { it.name }
+            // Short enough for the number to stay within a kept sound's name.
+            val name = if (s.name in names) com.pocketstudio.model.MySounds.freeName(s.name.take(Favorites.NAME_MAX - 4), names) else s.name
+            out.add(i.coerceAtMost(out.size), s.copy(name = name))
+        }
+        return out
+    }
+    val canUndoFavoriteDelete get() = favoritesDelete != null
 
     fun randomSynth() = applySynthPreset(SoundLibrary.randomSynth(), hear = true)
 
@@ -11124,6 +11192,34 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     var undoneSaid: String? = null
         private set
 
+    /**
+     * T12-38 (« Quand Annuler efface ma prise, le message dit “ta prise” »): the undo steps that are takes, by their
+     * depth (it stays through a rebase, unlike [ProjectSession.undoTop]), and for each redo step whether it is one.
+     */
+    private val takeSteps = HashSet<Int>()
+    private val redoTakes = ArrayDeque<Boolean>()
+
+    /** The last undo step is a take just written. */
+    private fun markTakeStep() {
+        takeSteps.removeAll { it > session.undoDepth }
+        takeSteps += session.undoDepth
+    }
+
+    /** The session's undo; whether the step was a take goes to its redo step ([redoTakes]' last). */
+    private fun stepBack(): Any? {
+        if (!session.canUndo.value) return session.undo()
+        if (!session.canRedo.value) redoTakes.clear()  // an edit since dropped the redo steps
+        redoTakes.addLast(takeSteps.remove(session.undoDepth))
+        return session.undo()
+    }
+
+    private fun stepForward(): Any? {
+        val take = session.canRedo.value && redoTakes.removeLastOrNull() == true
+        val tag = session.redo()
+        if (take) takeSteps += session.undoDepth else takeSteps -= session.undoDepth
+        return tag
+    }
+
     fun undo() {
         undoneSaid = null
         // A take ends first: a live one then undoes in one step; a mic take keeps its track.
@@ -11144,9 +11240,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             (choice != com.pocketstudio.model.TargetChoice.FREE || before.mixer.pro?.targetLufs?.toDouble() == e.targetLufs)
         val exported = before.mixer.takeIf { fresh && sameTarget }
         // A scene move undone: the scene playing goes on from its old place (not the one now there).
-        var tag = session.undo()
+        var tag = stepBack()
         if (exported != null) {
-            while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = session.undo()
+            while (session.canUndo.value && ExportUi.withTargetOf(project.value, exported) == ExportUi.withTargetOf(before, exported)) tag = stepBack()
             if (ExportUi.withTargetOf(project.value, exported) != project.value) session.editQuietly { ExportUi.withTargetOf(it, exported) }
         } else if (fresh && e.targetChoice != com.pocketstudio.model.TargetChoice.OFF) {
             val back = com.pocketstudio.model.LoudnessTargets.choose(project.value.mixer, e.targetChoice, e.targetLufs?.toFloat())
@@ -11166,7 +11262,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Audit ultra round 3, zone 1, n° 4 (seat E d 22): « “Voix 2” remplace “Tom aigu”… » stayed on screen once undone.
         stemBoardMade?.dismissMessage()
         _remixCut.value = null
-        if (could) undoneSaid = tr("Annulé : %s", undoneWhat(before, project.value))
+        if (could) undoneSaid = if (redoTakes.lastOrNull() == true) tr("Annulé : ta prise. Touche ↷ pour la retrouver.")
+            else tr("Annulé : %s", undoneWhat(before, project.value))
     }
 
     fun redo() {
@@ -11175,7 +11272,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         keepNoteTake()
         val heard = sceneHeard()
         val before = project.value
-        val move = session.redo() as? SceneMove
+        val move = stepForward() as? SceneMove
         move?.let { followSceneMove(it::forward) }
         keepListenChoice()
         keepLiveSettings(before)
@@ -11251,7 +11348,28 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Renames the open project (one undo step). */
     fun renameProject(name: String) {
         val clean = name.trim().take(com.pocketstudio.model.ProjectCatalog.MAX_NAME)
-        if (clean.isNotEmpty()) session.edit { it.copy(name = clean) }
+        val old = project.value.name
+        if (clean.isEmpty() || clean == old) return
+        val key = "rename-${++renames}"  // its own key: never merged with another rename
+        session.edit(key) { it.copy(name = clean) }
+        renamed = Renamed(key, old, clean, session.undoTop, System.currentTimeMillis())
+    }
+
+    private class Renamed(val key: String, val old: String, val name: String, val step: Any?, val at: Long)
+    private var renamed: Renamed? = null
+    private var renames = 0
+
+    /**
+     * T12-81 (« Exporter n'allume pas “Annuler” »): « Partager » renames the project ([renameProject]) then shares it
+     * under that name at once: that rename is part of the sharing, no undo step. One made by hand before stays a step.
+     */
+    private fun shareTakesRename(title: String?) {
+        val r = renamed ?: return
+        renamed = null
+        // Well within the burst an edit back to its start erases its step in ([com.pocketstudio.model.History]).
+        if (title != r.name || project.value.name != r.name || session.undoTop !== r.step || System.currentTimeMillis() - r.at !in 0..300) return
+        session.edit(r.key) { it.copy(name = r.old) }
+        session.editEverywhere { if (it.name == r.old) it.copy(name = r.name) else it }
     }
 
     /** A hit and its roll (rolls only travel with hits: an empty step needs nothing more). */
@@ -11864,6 +11982,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * export card's own choices stay as they were.
      */
     fun shareSong(format: ExportFormat = ExportFormat.M4a, title: String? = null) {
+        shareTakesRename(title)
         val p = project.value
         // Testers (lot « tuto 5 »): « Partager » touched twice in a row makes one song, one share menu.
         if (_export.value.running || exportJobLive || shareWaiting) return

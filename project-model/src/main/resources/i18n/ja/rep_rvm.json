@@ -1,1 +1,5 @@
-{}
+{
+  "Annulé : ta prise. Touche ↷ pour la retrouver.": "元に戻しました：あなたのテイク。↷をタップすると戻ります。",
+  "L'ancien reste tel quel : ce que tu fais ici ne sera pas enregistré, commence un projet dans « Mes projets » pour le garder.": "前のプロジェクトはそのまま残ります。ここでの作業は保存されません。残すには「マイプロジェクト」でプロジェクトを始めてね。",
+  "Les pads prêts à jouer n'ont pas pu être préparés : pose tes sons, ou rouvre Pad Live pour réessayer.": "すぐ弾けるパッドを準備できませんでした。自分の音を置くか、Pad Live を開き直してもう一度試してね。"
+}

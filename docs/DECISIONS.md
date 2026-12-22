@@ -2105,3 +2105,4 @@
 - 2026-12-22 : pardon d'office de 182b83f46, 53aad73c4 et 3d504372c (fusions à la main du paquet 41) dans scripts/bench/garde-integration.sh, règle « je pardonne tout le temps les rate ». Raison : pré-vol vert, aucun conflit, raisons des refus dans docs/audits/ultra/PAQUET-41.md. Retour arrière : retirer les trois sha des pardons et cette ligne.
 - 2026-12-22 : REP-GUIDE passe de P2 au paquet 42, avec REP-T17-REPRISE et REP-BANC-SIEGES. Raison : il est fini, aucun conflit, et il ouvre REP-AIDE et REP-T17-PETITS plus tôt. Retour arrière : le retirer d'eq/paquet-42 et le remettre dans P2.
 - 2026-12-22 : REP-BANC-SIEGES a coûté 23,01 $ pour 6 défauts, au-dessus du seuil. Raison : lot du banc, un self-test complet et une relecture neuve pour les deux graves du tour 16. La taille des lots ne change pas. Retour arrière : couper les lots du banc à 4 défauts.
+- 2026-12-22 · lot « t17-reprise » (rep) : 3 décision(s) dans `docs/decisions/rep-t17-reprise.md`

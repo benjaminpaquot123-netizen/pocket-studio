@@ -83,7 +83,7 @@ Run 51054405548 (CI 1231), sur l'intégration `3d7ac8d15d30e19d5bdab0566cf1ba6e2
 
 `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead` a tourné et est vert dans les deux.
 
-Durées (`PS_STALL_MIN=75`) : porte 97 min (13:07 à 14:44Z) ; premier pré-vol 40 min (14:44 à 15:24Z) ; second environ 45 min (15:24 à 16:10Z), dont garde transverse 14, project-model 7, classes de l'appli environ 25.
+Durées (`PS_STALL_MIN=75`) : porte 97 min (13:07 à 14:44Z) ; premier pré-vol 40 min (14:44 à 15:24Z) ; second 48 min (15:24 à 16:13Z), dont garde transverse 14, project-model 7, classes de l'appli 28.
 
 ## Ce qui n'est pas vert, ce qui reste
 

@@ -108,6 +108,26 @@ class RepRestesBNamesTest {
         assertEquals("Pack … : échec (HTTP 404)", LogTail.forPublicIssue(LogTail.redact("Pack Tu viens ? : échec (HTTP 404)")))
     }
 
+    /** Fresh review: a « ? » in a line that names nothing costs it neither its cause nor the line after it. */
+    @Test
+    fun aQuestionMarkElsewhereKeepsTheCauseAndTheNextLine() {
+        for (line in listOf("Son au clavier : échec (stockage plein ?) HTTP 404", "Son du pad : échec (https://h.org/a?x=1 HTTP 404)")) {
+            val journal = LogTail.redact(line)
+            assertEquals(journal, LogTail.forPublicIssue(journal))
+        }
+        assertEquals(
+            "<chemin>: open failed",
+            LogTail.forPublicIssue(LogTail.redact("/storage/emulated/0/Nuit (Tu viens ?) $MARK.mp4: open failed")),
+        )
+        assertEquals(
+            "Le pack «…» manque : HTTP 404\nMoteur : arrêt net\nLecture «…» (120 BPM)",
+            LogTail.forPublicIssue(
+                listOf("Le pack «Tu viens?» manque : HTTP 404", "Moteur : arrêt net", "Lecture « Nuit » (120 BPM)")
+                    .joinToString("\n") { LogTail.redact(it) },
+            ),
+        )
+    }
+
     /** The two download messages are logged in the language of the interface, each with its own quote marks. */
     @Test
     fun theTranslatedLinesLoseTheirNamesToo() {

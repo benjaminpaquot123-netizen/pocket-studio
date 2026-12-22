@@ -1,6 +1,6 @@
 # REP-RESTES-B : rapport
 
-Branche `eq/rep-restes-b`, code `b3ed8c8b` (intégration `2ddcf969`, paquet 45 compris, et `eq/rep-t17-padlive` `2d73565c` contenues). État : 4 défauts sur 4 « tenté », un branchement laissé (LP-45-SUITE, morceaux à trois temps).
+Branche `eq/rep-restes-b`, code `a914610e` (intégration `2ddcf969`, paquet 45 compris, et `eq/rep-t17-padlive` `2d73565c` contenues). État : 4 défauts sur 4 « tenté », un branchement laissé (LP-45-SUITE, morceaux à trois temps).
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
@@ -11,16 +11,20 @@ Branche `eq/rep-restes-b`, code `b3ed8c8b` (intégration `2ddcf969`, paquet 45 c
 | T17-29 | Quand je touche un pad vide pendant « Préparation… », la liste des sons s'ouvre dès que la préparation est finie, si le pad est toujours vide. | tenté |
 
 ## Rouge puis vert
-- PLANTAGE-NOMS : rouge `73a9b99e`, vert `3c384769`.
+- PLANTAGE-NOMS : rouge `73a9b99e`, vert `3c384769`. Suite de la relecture neuve (la fin d'un nom à parenthèse ou à « ? » passait) : rouge `81d7f78d`, vert `a914610e`.
 - LP-45-SUITE : rouge `4e1926d9`, vert `b767b1ca`. Déjà fait avant ce lot : à quatre temps, une longueur ordinaire se disait déjà « 1 mes. » aux deux endroits.
 - LP-PETITS : rouge `a779bbcc`, vert `41b4e2ce`.
 - T17-29 : rouge `238cb48e`, vert `151268c7`. Ce vert retouche aussi `RepRestesBEmptyPadTest` : le test avançait l'horloge avant que l'écran ait vu la fin de la préparation ; il attend maintenant l'écran. Aucune attente (résultat exigé) n'a changé.
 
 ## Laissé, hors de ma liste
 - `AppRoot.kt` construit `LivePadsUi` à deux endroits. Pour un morceau à trois temps, il doit y passer `beatsPerBar = project.beatsPerBar` ; sans cela, la carte compte en mesures de quatre temps. À quatre temps, rien ne manque.
+- `LivePadsFullScreen.kt` (717-720) écrit des mesures de quatre temps en dur : même reste, pour les morceaux à trois temps.
 
 ## À savoir
-- PLANTAGE-NOMS : le fichier .zip joint au rapport garde les noms ; la description tapée à la main n'est pas filtrée. Les choix fixes de l'appli (progression, ligne de basse, style de l'assistant) restent écrits.
+- PLANTAGE-NOMS : le fichier .zip joint au rapport garde les noms ; la description tapée à la main n'est pas filtrée. Un nom qui contient lui-même « » » peut laisser sa fin. Une cause écrite entre « » est masquée (comme avant ce lot). Les choix fixes de l'appli (progression, ligne de basse, style de l'assistant) restent écrits.
+- La garde `noLineOfTheAppSendsANameOut` lit les appels `AppLog.add("…` et reconnaît un nom à celui de sa variable : la plupart des lignes, pas toutes (ni `AppLog.add(if …)`, ni un nom porté par `e.message`).
+- T17-29 : un téléphone tourné pendant « Préparation… » oublie le toucher ; il faut toucher à nouveau. Si une autre feuille est ouverte à ce moment, la liste peut passer par-dessus.
+- LP-PETITS est mesuré à 360 dp, à 100 % et 130 % seulement.
 - `V36PadChangeSoundTest` attend la fin de « Préparation… » avant de vider les pads, pas juste avant de toucher le pad comme le disait la fiche : posée là, l'attente laissait les sons prêts à jouer remplir le pad que le test venait de vider, et la liste ne s'ouvrait pas.
 - `LivePads.BEATS` (`project-model`) n'est plus utilisé par le code de l'appli.
 - Vu sur les captures, hors fiche : les pastilles « boucle » et « coup » des pads sont coupées sur un écran étroit (« bou… », « Sc… » ; en allemand, « beim Auskl… »). « Tout couper » et les noms des pads peuvent encore descendre sous 10 sp.
@@ -28,7 +32,8 @@ Branche `eq/rep-restes-b`, code `b3ed8c8b` (intégration `2ddcf969`, paquet 45 c
 - Aucun texte neuf, aucune clé orpheline (`purge-orphans.py` : 0).
 
 ## Tests
-Verts sur `b3ed8c8b` : les tests de fin de la fiche et leurs voisins (101 tests), les tests de textes, `garde-transverse.sh` (14 classes), le self-test (391 verts, 0 rouge ; les 168 sautés sont les sièges et sauts connus du banc).
+Verts sur `a914610e` : les tests du rapport public et du journal (82 tests).
+Verts sur `b3ed8c8b`, avant la suite de la relecture, qui ne touche que `LogTail.kt` et son test : les tests de fin de la fiche et leurs voisins (101 tests), les tests de textes, `garde-transverse.sh` (14 classes), le self-test (391 verts, 0 rouge ; les 168 sautés sont les sièges et sauts connus du banc).
 tests: *RepRestesB*, *RepPadlive*, *RepT17Padlive*, *AppLogTest, *JournalLogicTest, *V36PadChangeSoundTest, *PadLivePickTest, *T11RPadLiveFitTest, *PadLive1ReachTest, *PadLiveChallengeTest, *F43PackButtonNamedTest
 fichiers: app/src/main/java/com/pocketstudio/app/report/LogTail.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsCard.kt, app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLivePages.kt, app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt, app/src/main/java/com/pocketstudio/app/padlive/PlayedTakeSheet.kt, app/src/test/java/com/pocketstudio/app/padlive/V36PadChangeSoundTest.kt, app/src/test/java/com/pocketstudio/app/padlive/RepRestesBEmptyPadTest.kt, app/src/test/java/com/pocketstudio/app/padlive/RepRestesBLengthTest.kt, app/src/test/java/com/pocketstudio/app/padlive/RepRestesBSmallTextTest.kt, app/src/test/java/com/pocketstudio/app/report/RepRestesBNamesTest.kt, docs/decisions/rep-restes-b.md, docs/audits/ultra/rep-restes-b-rapport.md, docs/audits/ultra/rep-restes-b-relecture.md
 chemin: Rapport de plantage et problème, texte de l'issue publique | test: RepRestesBNamesTest#theCrashAndProblemIssuesHoldNoName

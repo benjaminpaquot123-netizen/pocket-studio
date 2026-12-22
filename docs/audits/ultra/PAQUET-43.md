@@ -57,8 +57,8 @@ Le chef compte aussi 17 rouges `TutoJourneyPart1/2/3Test#theWholeCourse` hérit�
 
 ## À faire, dans l'ordre
 
-1. Fusionner la réparation de REP-CI-42 (sha à recevoir). Elle passe la première : les tests ciblés de REP-COUPE et de REP-PARTAGE contiennent `Coquille2SeatTest`, donc le portail déferait leurs fusions tant qu'elle est rouge.
-2. Par le portail : les suites de REP-MIX, REP-COUPE (`82f8a85c0`) et REP-PARTAGE.
+1. Fusionner l'intégration une fois la réparation de REP-CI-42 entrée dedans (par le paquet 42 ; jamais `eq/rep-ci-42` directement). Elle passe la première : les tests ciblés de REP-COUPE et de REP-PARTAGE contiennent `Coquille2SeatTest`, donc le portail déferait leurs fusions tant qu'elle est rouge.
+2. Les suites de REP-MIX, REP-COUPE (`82f8a85c0`) et REP-PARTAGE en une seule passe : `PS_JUGE_BOOST=1 scripts/bench/porte-paquet.sh --limite 120 rep mix coupe partage`. Contrôle préalable essayé pour `82f8a85c0` : `pre-vol.sh` dit PRÊT.
 3. Un pré-vol complet sur la tête fusionnée, avec les quatre classes ajoutées à `garde-classes.txt`.
 
 ## Pré-vol de fusion (`pre-vol.sh`) : RECALÉ à tort

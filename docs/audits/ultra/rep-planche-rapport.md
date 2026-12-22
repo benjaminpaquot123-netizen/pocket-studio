@@ -13,7 +13,7 @@ Fiche : `docs/lots/REP-PLANCHE.md`. Branche : `eq/rep-planche`. Rien n'est « co
 - **T15-R13** (détail, doute), déjà fait : une piste prend le nom de son propre stem, même après une « Voix » (`aStretchOnATrackTakesItsOwnStemsName`). Piste pour la suite : l'écran de découpe se rouvre sur la dernière piste choisie (`CutScreen.kt`, `CutVisits`, hors de la fiche), ce qui peut expliquer le « Voix » vu par le siège.
 - **REV-L1074** (détail, doute), déjà fait : « Choisir le pad » est sur la planche et demande même s'il reste des pads libres.
 
-À savoir : planche courte (Mode Pro, Guide ouvert) : la réponse cache la planche jusqu'à « OK » ; à 200 %, il ne reste qu'une ligne visible du message, le reste défile dedans.
+À savoir : planche courte (Mode Pro, Guide ouvert) : la réponse cache la planche jusqu'à « OK » ; à 200 %, il ne reste qu'environ une ligne visible du message (calcul), le reste défile dedans, sans flèche ni fondu pour le dire. Le second appui sur « → Pad » n'a pas de test à lui.
 
 La feuille d'import n'a pas été regardée sur une capture (les captures du dialogue sortent vides dans le test) : sa présence et son absence sont prouvées par les tests seulement.
 
@@ -37,4 +37,4 @@ chemin: Remix, planche en Simple, aucun pad libre | test: RepPlancheRouterTest#n
 chemin: Import d'une chanson, même tempo | test: RepPlancheImportTest#theSameTempoAsksNothing
 chemin: Import d'une chanson, autre tempo | test: RepPlancheImportTest#anotherTempoStillAsks
 
-fichiers: app/src/main/java/com/pocketstudio/app/remix/StemBoardScreen.kt, app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt, app/src/main/java/com/pocketstudio/app/remix/RemixFromHome.kt, app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt, project-model/src/main/kotlin/com/pocketstudio/model/RemixVoice.kt, project-model/src/main/resources/i18n/tr/padlive.json, project-model/src/main/resources/i18n/*/rep_planche.json, app/src/test/java/com/pocketstudio/app/remix/RepPlanche*Test.kt, app/src/test/java/com/pocketstudio/app/remix/BoardAnswerInSightTest.kt, app/src/test/java/com/pocketstudio/app/remix/TrackSendSaysWhereTest.kt
+fichiers: app/src/main/java/com/pocketstudio/app/remix/StemBoardScreen.kt, app/src/main/java/com/pocketstudio/app/remix/StemBoardRouter.kt, app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt, project-model/src/main/resources/i18n/tr/padlive.json, project-model/src/main/resources/i18n/*/rep_planche.json, app/src/test/java/com/pocketstudio/app/remix/RepPlanche*Test.kt, app/src/test/java/com/pocketstudio/app/remix/BoardAnswerInSightTest.kt, app/src/test/java/com/pocketstudio/app/remix/TrackSendSaysWhereTest.kt

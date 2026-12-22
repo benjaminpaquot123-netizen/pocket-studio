@@ -7,7 +7,7 @@ Phrase d'acceptation : « sur Partager, Mes fichiers et le Mix, chaque chiffre e
 ## Fait
 | Défaut | État | Ce que voit l'utilisateur |
 |---|---|---|
-| DIALOG-136 | tenté | Le « ? » de « Mes fichiers » dit où sont les fichiers, comment les renvoyer et comment les supprimer. |
+| DIALOG-136 | tenté | Le « ? » de « Mes fichiers » dit où sont les fichiers, comment les partager de nouveau et comment les supprimer. |
 | T12-79 | tenté | Partager, détails du Mix, bilan : crête en chiffres, ou une phrase (« touche « Écouter » pour la mesurer »), jamais « — » seul. |
 | REV-L1213 | tenté / déjà fait | Japonais : リズム補正 dit dans l'aide de Caler, « ベースを薄く表示 » pour la basse en fantôme, シンセ「Plaits」. Déjà faits : 小節 et Plaits au glossaire, nom du morceau au-dessus de M4A/WAV. |
 | CMA-76 | déjà fait | Aucune image au coin haut gauche : page et feuille regardées entières, boucle et morceau, 360 dp. |

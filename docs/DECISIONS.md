@@ -2115,3 +2115,4 @@
 - 2026-12-22 : REP-FICHES-RESTES a coûté 19,55 $ pour 37 restes jugés (environ 0,55 $ par reste) : au-dessus de 10 $, sous 3 $ par défaut. Un seul passage de ce genre par vague de lots, jamais un par lot.
 - 2026-12-22 · lot « banc-scripts » (rep) : 7 décision(s) dans `docs/decisions/rep-banc-scripts.md`
 - 2026-12-22 · lot « tuto-1 » (rep) : 4 décision(s) dans `docs/decisions/rep-tuto-1.md`
+- 2026-12-22 · lot « assistant » (rep) : 9 décision(s) dans `docs/decisions/rep-assistant.md`

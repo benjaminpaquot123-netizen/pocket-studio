@@ -1,0 +1,20 @@
+fusion: 3790ba2187e47879fd719ec81c74b1af41f80ec8
+branche: eq/rep-assistant
+tete: 64499745fddcfe07f802bfff5eefe3c1e4b54a27
+relecture: docs/audits/ultra/rep-assistant-relecture.md
+relu: 90e37fb0
+filtres: *RepTutoParties* *RepTuto1* TutoTest CountWordsTest TutoRead* RepAssistant* F02MelodySoundTest Tour8NewPartShownTest Tour8RepeatsHelpTest Tour8PlusRowsFitTest Restes3TalkBackNamesTest
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

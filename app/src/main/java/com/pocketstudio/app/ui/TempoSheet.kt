@@ -244,7 +244,7 @@ private fun TempoRest(tempoBpm: Double, draft: TempoDraft, typed: (TempoDraft) -
     val outOfRange: @Composable () -> Unit = {
         val refused = draft.refused
         Text(
-            if (refused != null) tr("%1\$d est trop grand : %2\$d au plus", refused, Project.MAX_TEMPO.toInt())
+            if (refused != null) tr("%1\$d : trop grand, au plus %2\$d", refused, Project.MAX_TEMPO.toInt())
             else tr("Entre %1\$d et %2\$d", Project.MIN_TEMPO.toInt(), Project.MAX_TEMPO.toInt()), style = MaterialTheme.typography.bodyMedium,
             color = if (refused != null || (typing && draft.bpm == null)) Neon.Amber else Neon.TextSecondary, textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().testTag("tempo_range"),

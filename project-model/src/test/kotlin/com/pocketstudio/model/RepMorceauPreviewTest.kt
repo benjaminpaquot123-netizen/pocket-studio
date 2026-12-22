@@ -1,8 +1,8 @@
 package com.pocketstudio.model
 
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 /** T17-97: the notes of a block of the timeline sit where they play, in steps (the piano roll keeps ticks). */
 class RepMorceauPreviewTest {

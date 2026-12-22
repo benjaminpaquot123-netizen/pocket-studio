@@ -2,7 +2,7 @@
 
 Code cherché : `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160`. Branche `eq/cherche-live`. Rien n'est réparé : chaque défaut a son test rouge joué, relu par un relecteur neuf qui a cherché à le réfuter.
 Chemins : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`.
-Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; soixante-neuf tests témoins de ces classes sont verts.
+Rejouer : `./gradlew --continue :project-model:test --tests '*Cherche18Live*' :app:testDebugUnitTest --tests '*Cherche18Live*'`. Dernier passage : tous les tests cités sont rouges, chacun pour sa raison ; soixante-douze tests témoins de ces classes sont verts.
 Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 
 ## Défauts prouvés
@@ -1055,6 +1055,30 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 - Acceptation : Une boucle déjà lancée garde dans ma prise la force avec laquelle je l’ai frappée.
 - Test rouge : `Cherche18LiveForceTest#aLoopStruckSoftlyBeforeTheTakeKeepsItsStrength`
 
+### C18-live-132 (gêne) Faire défiler la grille à deux doigts lance une case ou une rangée
+- Écran : Live, la grille, pendant la lecture. Lot : C18-LIVE-10.
+- Gestes : Lecture ; deux doigts sur deux cases (ou deux ▶ de rangée) d’une même colonne, faire défiler, lever.
+- On voit : La case du premier doigt clignote et part au temps suivant, alors qu’on n’a fait que défiler. À un doigt, rien ne part.
+- Cause : A/rhythm/RhythmViewModel.kt:4690-4729 (`beforePress` garde un seul « avant » par colonne : l’avant du second doigt est « la case du premier attend », et c’est ce que `retractLive` remet) ; A/live/LivePress.kt:140-151 (`retract` : le premier doigt n’est plus jamais repris). REV-130 (L21) ne traite que le doigt qui glisse seul pendant que l’autre reste
+- Acceptation : Quand tous les doigts posés sur la grille ont glissé, ce qui attend est ce qui attendait avant.
+- Test rouge : `Cherche18LiveDefileTest#onThePageTwoFingersScrollingLaunchNothing`, `Cherche18LiveDefileTest#twoFingersTheFirstSlidingFirstLaunchesNothing`, `Cherche18LiveDefileTest#twoFingersTheLastSlidingFirstLaunchesNothing`, `Cherche18LiveDefileTest#twoFingersOnTwoRowsLaunchNothing`, `Cherche18LiveDefileTest#twoFingersOnTwoRowsTheLastFirstLaunchNothing`
+
+### C18-live-133 (gêne) Changer le son d’un pad efface ses réglages
+- Écran : Pad Live, appui long sur un pad, « Changer le son ». Lot : C18-LIVE-9.
+- Gestes : Régler un pad : volume à 40 %, « Un seul à la fois » groupe 2 ; « Changer le son », choisir un autre son.
+- On voit : Le pad revient à pleine force et sort de son groupe : il ne coupe plus les autres, sans un mot.
+- Cause : A/rhythm/RhythmViewModel.kt:8755-8775 (`sampleJob` pose un `LiveClip` tout neuf au lieu de partir de celui du pad)
+- Acceptation : Quand je change le son d’un pad, son volume et son groupe restent.
+- Test rouge : `Cherche18LiveSonTest#aNewSoundKeepsThePadsVolume`, `Cherche18LiveSonTest#aNewSoundKeepsThePadsGroup`
+
+### C18-live-134 (détail) Un son posé pendant la préparation d’un pack disparaît, même sur un pad que le pack laisse vide
+- Écran : Pad Live, pendant qu’un pack se prépare. Lot : C18-LIVE-9.
+- Gestes : Choisir un pack ; pendant qu’il se prépare, poser son propre son sur un pad libre ; attendre le pack.
+- On voit : Le son posé est effacé quand le pack arrive ; posé une fois le pack arrivé, il reste.
+- Cause : A/padlive/PadLiveController.kt:216-250 (`put`) et PM/PadLive.kt:204-208 (`placed` : remplace les 16 pads) ; A/rhythm/RhythmViewModel.kt:2433 (`placeOnLivePad` ne regarde pas si un pack arrive)
+- Acceptation : Un son que je pose pendant la préparation d’un pack y est encore après, ou l’appli me dit d’attendre.
+- Test rouge : `Cherche18LiveSonTest#aSoundPutWhileThePackIsPreparedStays`
+
 ## Soupçons (sans preuve jouée, non comptés)
 - Changer la mesure du morceau pendant une prise ● déplacerait ce qui est déjà joué (`takeParts`, PM/Performance.kt:224, compte tout avec la mesure de la fin ; `setBeatsPerBar`, RVM, n’a pas de garde). Mais aucun chemin de l’écran n’y mène : quitter Live termine d’abord la prise. Réfuté à la relecture comme geste d’utilisateur.
 - Pad « Coup » touché pendant que son premier coup résonne encore : il attend le temps suivant au lieu de partir tout de suite. Mesuré dans le moteur, mais DECISIONS:1439 l’écrit (« aucun autre pad allumé ») : choix, à réécouter au doigt.
@@ -1094,7 +1118,8 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 - Ouvrir un autre projet pendant la coupe d’un passage de chanson : le passage pourrait tomber dans le nouveau (`place`, A/live/LiveRemixCells.kt:161-174, ne revérifie pas la chanson).
 - ↶ après avoir enlevé une brique vide pendant qu’une autre attend son tour : le numéro de celle qui attend n’est pas décalé (même cause que C18-live-22).
 - Défi : le temps zéro est le premier toucher ; premier coup oublié ou toucher de trop avant, et tout le reste est compté faux (PM/PadChallenge.kt:84 ; peut-être voulu).
-- « Partager » un morceau sans perf : « Ta perf : m:ss » donne la longueur du morceau entier (`perfSeconds`, A/padlive/PerfShare.kt:265, 324).
+- « Partager » un morceau sans perf : « Ta perf : m:ss » donne la longueur du morceau entier (`perfSeconds`, A/padlive/PerfShare.kt:265, 324). Après deux ● de suite, la durée compte les deux perfs, mais « pads joués » et « Pistes séparées » la dernière seulement (`takeOf`, PerfShare.kt:90).
+- Changer de projet ou fermer l’appli juste après « Fin » : si « Écriture des pads live… » n’est pas fini, la prise reste mais sans ses pads, sans un mot (A/rhythm/RhythmViewModel.kt:6007-6050, tâche annulée avec l’écran). Vu en ralentissant exprès l’écriture ; sans cela elle a pris ici moins d’un dixième de seconde pour 3 minutes de prise : trop court pour l’affirmer à l’usage.
 - « Gros pads » ouvert pendant un défi ou une prise : ni coup suivant, ni message, ni fiche de prise.
 - « Tout couper » pendant une prise : l’état « fin de prise » pourrait rester (A/padlive/PlayedTake.kt:99-116).
 - Une boucle passée en « Coup » ne suit plus le tempo (peut-être voulu).
@@ -1135,4 +1160,4 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-10.md`.
 - Très gros projets et parties très longues ou d’un seul pas.
 - L’effet audible réel des filtres et effets (aucun rendu mesuré), l’affichage dans les autres langues.
 
-Total : 15 graves, 76 gênes, 40 détails, 46 soupçons
+Total : 15 graves, 78 gênes, 41 détails, 47 soupçons

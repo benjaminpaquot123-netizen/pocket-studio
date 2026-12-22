@@ -104,7 +104,8 @@ fun RecordBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier = M
     val take = ui.take
     // Lot REP-T17-MIX, T17-24: the count-in and the take stand as tall as « ● Enregistrer » and its second line did: the
     // keys under the bar do not rise under the fingers as the take starts.
-    var idleHeight by remember(compact) { mutableStateOf(0.dp) }
+    val screenWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+    var idleHeight by remember(compact, screenWidth) { mutableStateOf(0.dp) }
     val density = androidx.compose.ui.platform.LocalDensity.current
     when {
         take == null -> IdleBar(ui, actions, modifier.onSizeChanged { idleHeight = with(density) { it.height.toDp() } }, compact)
@@ -274,7 +275,7 @@ private fun sharedWholeWordsSize(texts: List<Pair<String, androidx.compose.ui.te
 private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier, height: Dp) {
     val counting = take.phase == TakePhase.COUNT_IN
     // T17-24: one height from the count-in to the last note, the tallest it has been.
-    var tallest by remember { mutableStateOf(0.dp) }
+    var tallest by remember(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp) { mutableStateOf(0.dp) }
     val density = androidx.compose.ui.platform.LocalDensity.current
     Row(
         modifier.fillMaxWidth().onSizeChanged { tallest = maxOf(tallest, with(density) { it.height.toDp() }) }.heightIn(min = maxOf(height, tallest)).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))

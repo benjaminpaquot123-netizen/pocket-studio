@@ -698,7 +698,7 @@ internal fun LaneBlock(
         // Once shown, its place is kept, blank and unsaid: in the « Automatiser » sheet, held by its foot, a line gone under
         // the grid brings the grid down.
         val tip = !song && ui.songBars > 0 && !lane.hasPoints
-        var tipPlace by remember(song) { mutableStateOf(tip) }
+        var tipPlace by remember(song, lane.target) { mutableStateOf(tip) }
         androidx.compose.runtime.SideEffect { if (tip) tipPlace = true }
         if (tip || (tipPlace && !song)) {
             Text(

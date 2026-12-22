@@ -184,12 +184,13 @@ class RepSyntheScreenTest {
     // CMA-34: in a flat key the keys say and show the roll's own names.
     @Test
     fun theKeysAreNamedInTheirKey() {
-        val harmony = Harmony(0, Scale.Minor)
+        // Mi♭ mineur: its Si is written Do♭, on a white key (the black ones carry no written name).
+        val harmony = Harmony(3, Scale.Minor)
         compose.setContent {
             PocketStudioTheme { PlayKeys(KeyLayout.OneOctave, 4, 1, harmony, false, { _, _ -> }, {}, 200.dp) }
         }
         idle()
-        assertEquals("shown", 1, compose.onAllNodes(hasText(harmony.noteName(63, false)), useUnmergedTree = true).fetchSemanticsNodes().size)
+        assertEquals("shown", 1, compose.onAllNodes(hasText("Do♭"), useUnmergedTree = true).fetchSemanticsNodes().size)
         val said = compose.onAllNodes(hasTestTag("key_63"), useUnmergedTree = true).fetchSemanticsNodes().single().config[SemanticsProperties.ContentDescription].joinToString()
         assertTrue("said « $said »", said.startsWith("Mi♭ "))
     }

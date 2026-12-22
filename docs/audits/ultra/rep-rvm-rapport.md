@@ -1,6 +1,6 @@
 # REP-RVM : rapport
 
-Branche `eq/rep-rvm`, base `6e4a9abc`, code `e2d96329` (intégration `6707700b` fusionnée). État : les 8 défauts de la fiche sont pris, 7 « tenté », 1 « déjà fait ».
+Branche `eq/rep-rvm`, base `6e4a9abc`, code `e2d96329` (intégration `653dd533` fusionnée). État : les 8 défauts de la fiche sont pris, 7 « tenté », 1 « déjà fait ».
 
 ## Phrases d'acceptation et état
 | Défaut | Phrase | État |
@@ -50,5 +50,7 @@ Résultats sur le code `e2d96329`, intégration `6707700b` fusionnée :
 - `:project-model:test` seul : 1627 joués, 0 rouge. Au premier passage, lancé en même temps que ceux de l'appli, `Tour7TutoNeedCostTest` (une mesure au chronomètre) était rouge ; rejoué seul : 15 ms au pire pour 60 permis ;
 - `scripts/bench/garde-transverse.sh` : 14 classes, 551 tests, vert ;
 - `scripts/bench/selftest.sh` : 389 verts, 0 rouge, 167 sautés.
+
+Puis rejoué après la fusion du paquet 41 (`8020c3ce`) : `:project-model:test` 1627, 0 rouge ; tests de la fiche 77, 0 rouge, 1 sauté (siège) ; garde-transverse 551, vert ; self-test 389 verts, 0 rouge. `com.pocketstudio.app.synth` en entier n'a pas été rejoué après cette fusion.
 
 Clés orphelines : aucune (`I18nCatalogTest` vert).

@@ -889,6 +889,20 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je demande la voix ou la basse en notes, j'ai toujours une piste ou une phrase qui dit pourquoi non. »
 - Test : `Cherche18RemixNotesApresFinTest#theVoiceInNotesAnswersFromABrickAfterTheSong`, `#theBassInNotesAnswersFromABrickAfterTheSong`
 
+### C18-remix-127 (gêne) : la basse ou la voix en notes s'écrit dans la mauvaise brique si une autre s'affiche pendant l'analyse
+- Écran : page Remix. Gestes : brique A montrée, « Rejouer la basse sur l'Acid 303 » (ou « Rejouer la voix en notes »), puis montrer la brique B avant la fin de l'analyse.
+- On voit : la ligne Acid de B est remplacée par la basse de A, à la longueur de A, et A n'a rien ; pour la voix, la piste neuve joue dans B et reste vide dans A. Le message ne nomme pas la brique. Un ↶ rend B. Sans changer de brique, tout va bien (témoins verts). Lu, non joué : quand le morceau joue et que l'écran le suit, la brique change toute seule ; la basse sur une piste à elle passe par le même chemin.
+- Cause : `rhythm/RhythmViewModel.kt:7213-7280` (`stemToNotes` compte les mesures avec la brique du geste, puis écrit par un `session.edit` simple, donc dans la brique montrée à la fin) ; les autres résultats tardifs gardent leur brique (`placeInCell`, `writeLiveNote`). Voulu : `docs/DECISIONS.md:987`, « la brique affichée ».
+- Acceptation : « Quand je demande la basse ou la voix en notes, elles arrivent dans la brique où je les ai demandées, même si une autre s'affiche entre-temps. »
+- Test : `Cherche18RemixNotesAutreBriqueTest#theBassOnThe303StaysInTheBrickItWasAskedFrom`, `#theVoiceInNotesStaysInTheBrickItWasAskedFrom`
+
+### C18-remix-128 (détail) : « Refaire » un passage sur une piste pleine oublie la plus vieille prise sans le dire
+- Écran : Voix, choix des prises. Gestes : une piste qui a déjà ses huit prises, « Refaire » la mesure 1.
+- On voit : la plus vieille prise n'est plus dans la liste, sans un mot. Une prise entière, elle, prévient (« Huit prises gardées : la plus ancienne… Annuler la ramène. », témoin vert). La limite de huit est voulue, seule la phrase manque.
+- Cause : `rhythm/RhythmViewModel.kt:2798-2836` (`placePunch` n'appelle pas `takeForgets` et n'écrit pas `_done`, comme le fait `placeTake`, `:2766-2778`) ; la coupe est dans `PM/AudioTracks.kt:44-48`.
+- Acceptation : « Quand je refais un passage et que la piste a déjà huit prises, l'appli me dit laquelle est oubliée et qu'Annuler la ramène. »
+- Test : `Cherche18RemixHuitPrisesTest#aPassageSungAgainOnAFullTrackSaysWhichTakeGoes`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -938,6 +952,7 @@ Lus dans le code, jamais joués : non comptés comme défauts.
   - « Accords du morceau » : une boucle d'une mesure reste sur le premier accord dans une partie de deux mesures (`PM/ChordTrack.kt:225`).
   - Import d'un fichier MIDI : la mélodie et la batterie arrondies à 16 pas, donc au milieu d'une mesure (`PM/MidiFile.kt`, `importInto`).
   - « Génère-moi un pattern » : la ligne acide rallongée à 32 pas (`PM/Acid.kt:153`, `PM/WizardAcid.kt:112`).
+- Zone morceau (lu, non joué) : « Garder la sélection » sur une boucle qui suit le tempo la décale quand le projet n'est pas à son tempo : `rhythm/RhythmViewModel.kt:2899-2905` coupe en secondes du fichier et `afterCutStart` (`PM/AudioTracks.kt:183`) compte au tempo du projet, sans regarder `follows`.
 
 ## Pas regardé
 - Rien sur un vrai téléphone : ni vraie séparation, ni vraie génération, ni appel entrant, ni disque vraiment plein. Les preuves sont des tests de l'appli sur ordinateur.

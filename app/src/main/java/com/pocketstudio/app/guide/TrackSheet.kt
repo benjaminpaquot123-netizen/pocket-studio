@@ -326,9 +326,11 @@ private fun ChainColumn(sheet: GuideSheet, actions: TrackSheetActions) {
  * l'eau » add none and turn the track's [macros] only: « Aucun effet » beside « C'est la chaîne « Petite pièce » » was false.
  */
 internal fun noEffectWords(macros: List<Float>): String {
-    val turned = macros.withIndex().filter { (i, v) -> i < Macros.COUNT && percentOf(v) != percentOf(Macros.DEFAULTS[i]) }
+    // The words of Macros.NAMES, in its order, written out: the catalogue's test reads them here.
+    val names = listOf(tr("Couleur"), tr("Saleté"), tr("Mouvement"), tr("Espace"))
+    val turned = macros.withIndex().filter { (i, v) -> i < names.size && percentOf(v) != percentOf(Macros.DEFAULTS[i]) }
     if (turned.isEmpty()) return tr("Aucun effet : le son passe tel quel.")
-    return tr("Pas d'effet ajouté ; ces réglages changent le son : %s.", turned.joinToString(listComma()) { (i, v) -> tr(Macros.NAMES[i]) + " " + percent(percentOf(v)) })
+    return tr("Pas d'effet ajouté ; ces réglages changent le son : %s.", turned.joinToString(listComma()) { (i, v) -> names[i] + " " + percent(percentOf(v)) })
 }
 
 private fun percentOf(v: Float): Int = (v * 100).roundToInt()

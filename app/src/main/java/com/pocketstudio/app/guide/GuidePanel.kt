@@ -303,7 +303,7 @@ fun GuidePanel(
             val cardGoesOn = pageMore && scroll.canScrollForward && shown != null && (shown.options.isNotEmpty() || shown.sheet != null)
             MoreBelow(
                 // Once the card moved, its choices may be above: the line names the card, no longer the choices.
-                cardWords = if (scroll.canScrollBackward) tr("La carte") else tr("Les choix"),
+                cardWords = if (scroll.canScrollBackward || shown?.options.isNullOrEmpty()) tr("La carte") else tr("Les choix"),
                 toCard = if (cardGoesOn) ({ scope.launch { scroll.animateScrollBy(scroll.viewportSize * MORE_BELOW_SHARE) } }) else null,
             ) {
                 scope.launch {

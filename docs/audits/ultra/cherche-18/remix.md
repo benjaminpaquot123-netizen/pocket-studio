@@ -580,6 +580,34 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Si je n'ai pas zoomé moi-même, « Attaques » coupe toute la chanson ; sinon l'écran dit que seule la partie montrée est coupée. »
 - Test : `Cherche18RemixDemandesTest#attacksRightAfterOpeningCutTheWholeSongOrSayWhichPart`
 
+### C18-remix-83 (gêne) : « Refaire » pendant que le micro enregistre efface la mélodie et n'enregistre rien
+- Écran : Voix, carte de la dernière prise du clavier encore ouverte. Gestes : une prise au clavier, onglet Voix, « ● Enregistrer » au micro, puis « Refaire » sur la carte.
+- On voit : les notes de la mélodie partent, la carte se ferme, aucune prise ne commence ; rien ne le dit (↶ les ramène). Les autres boutons de la barre, eux, sont grisés pendant le micro.
+- Cause : `rhythm/RhythmViewModel.kt:9995-10000` (`redoTake` enlève la prise avant de savoir si la suivante peut partir) ; `:9846` (`recordTake` rend la main sans un mot quand le micro ou le Live enregistre) ; `record/RecordBar.kt:98` (la carte ne reçoit pas `enabled`, `:402`).
+- Acceptation : « « Refaire » n'efface ma prise que si la nouvelle peut commencer. »
+- Test : `Cherche18RemixRefaireTest#redoWhileTheMicrophoneRecordsNeverErasesTheMelody`
+
+### C18-remix-84 (gêne) : « Refaire » enregistre sur une autre piste que celle de la prise
+- Écran : Clavier ou Notes, mode complet, deux pistes d'instruments. Gestes : une prise sur la piste 1, choisir la piste 2, « Refaire » sur la carte restée là, jouer, arrêter.
+- On voit : la prise de la piste 1 est effacée et la nouvelle s'écrit sur la piste 2, par-dessus ce qu'elle a.
+- Cause : `rhythm/RhythmViewModel.kt:9995-10000` (`redoTake` relance `recordTake` sur la piste choisie du moment) ; `:1182-1190` (`selectTrack` laisse la carte ouverte).
+- Acceptation : « « Refaire » réenregistre sur la piste de ma prise. »
+- Test : `Cherche18RemixRefaireTest#redoRecordsOnTheTrackOfTheTake`
+
+### C18-remix-85 (gêne) : la carte du dernier bout, sur la page Remix, règle un autre son que celui qu'elle nomme
+- Écran : Remix, carte du bout envoyé sur un pad. Gestes : envoyer « Voix 1 » sur le pad 9, poser un autre son sur ce pad, revenir à Remix, bouger « Début ».
+- On voit : la carte dit toujours « Voix 1 » sur le pad 9 ; ses réglages (et son ▶) changent l'autre son.
+- Cause : `rhythm/RhythmViewModel.kt:7010` (`RemixCut` ne garde que le numéro du pad), `:7316-7325` (`editCut`, `playCut`) ; `ui/AppRoot.kt:4228-4232` (la carte prend le son du pad, quel qu'il soit).
+- Acceptation : « La carte ne règle que le bout qu'elle nomme ; quand son pad a changé de son, elle s'en va. »
+- Test : `Cherche18RemixCarteDuBoutTest#theCardNeverChangesAnotherSoundThanTheOneItNames`
+
+### C18-remix-86 (détail) : la notification du modèle de « Générer un son » ouvre la page Remix
+- Écran : notification du téléphone. Gestes : « Générer un son », télécharger le modèle, quitter l'appli, toucher la notification.
+- On voit : l'appli s'ouvre sur Remix, qui ne parle pas de ce téléchargement.
+- Cause : `remix/SeparationService.kt:340-343` (`openApp()` demande toujours Remix), `:364` ; le bouton « Annuler » de la même notification, lui, connaît sa tâche (`:353-358`).
+- Acceptation : « Toucher la notification du modèle de « Générer un son » ne m'emmène pas sur Remix. »
+- Test : `Cherche18RemixNotificationGenererTest#theGenerationModelsNotificationDoesNotOpenTheRemixPage`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

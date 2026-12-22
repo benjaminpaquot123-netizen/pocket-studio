@@ -1,0 +1,47 @@
+{
+  "siege": "f",
+  "niveau": "3",
+  "options": {
+    "lang": "de",
+    "device": "phoneLand",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "120",
+    "mission": "projet-vide",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 111,
+    "images": 20,
+    "gestes_premier_son": 30,
+    "gestes_premier_partage": 94,
+    "touchers_a_vide": 17,
+    "touchers_desactives": 2,
+    "retours": 3,
+    "retours_immediats": 1,
+    "ecrans": 114,
+    "ecrans_revisites": 34,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 0,
+    "abandon": "abandon : budget (120 gestes, 111 faits, 19 images)",
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 259,
+    "plantage": false,
+    "fin": "abandon : budget (120 gestes, 111 faits, 19 images)",
+    "premier_ecran_s": {
+      "reel": 0.5,
+      "simule": 2.4,
+      "jvm": 334.2,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "projet-vide",
+  "resultat": "partielle",
+  "pourquoi": "manque : 6 pistes (il y en a 2), 8 parties (il y en a 0) (fait : export)"
+}

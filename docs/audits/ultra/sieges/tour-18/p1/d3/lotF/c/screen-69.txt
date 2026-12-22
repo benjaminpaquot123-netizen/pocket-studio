@@ -1,0 +1,70 @@
+Écran 69 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 8/8 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,186
+onglet « Acid 303 Boucle acide » @ 246,186
+onglet « Voix Micro » @ 401,186
+onglet « Remix Séparer » @ 530,186
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton « ✏ Dessiner » [coupé, sélectionné] @ 126,271
+bouton « ⬚ Sélectionner » [coupé] @ 319,271
+bouton « Tout voir » [coupé] @ 498,271
+texte « − » @ 157,330
+texte « + » @ 314,330
+texte « Boucle » @ 73,330
+texte « 8 mes. » @ 236,330
+texte «   Note » @ 394,330
+bouton « 1/16 » @ 474,330
+bouton « 1/8 » [coupé, sélectionné] @ 551,330
+bouton « Accords » @ 109,411
+bouton « Basse en fantôme » @ 296,411
+texte « En rythme 50 % » [coupé] @ 494,411
+texte « mes. » @ 69,468
+bouton « 1 » @ 126,480
+bouton « 2 » @ 186,480
+bouton « 3 » @ 246,480
+bouton « 4 » @ 306,480
+bouton « 5 » @ 366,480
+bouton « 6 » @ 426,480
+bouton « 7 » @ 486,480
+bouton « 8 » @ 546,480
+dessin « La#5 » @ 69,532
+dessin « La5 » @ 69,570
+dessin « Sol#5 » @ 69,608
+dessin « Sol5 » @ 69,646
+dessin « Fa#5 » @ 69,684
+dessin « Fa5 » @ 69,722
+dessin « Mi5 » @ 69,760
+dessin « Ré#5 » @ 69,798
+dessin « Ré5 » @ 69,836
+dessin « Do#5 » @ 69,874
+texte « Do5 » @ 69,912
+dessin « Si4 » @ 69,950
+dessin « La#4 » @ 69,988
+dessin « La4 » @ 69,1026
+dessin « Sol#4 » @ 69,1064
+dessin « Grille des notes : 32 notes » [coupé] @ 335,798
+texte « Force » @ 69,1104
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 134,1155
+icône ↷ « Rétablir » [désactivé] @ 204,1155
+bouton ■ « le morceau » @ 290,1155
+texte « 120 Tempo » @ 388,1155
+icône (trois points reliés) « Partager » @ 471,1155
+icône (boussole) « Guide 30 % » [état « replié »] @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

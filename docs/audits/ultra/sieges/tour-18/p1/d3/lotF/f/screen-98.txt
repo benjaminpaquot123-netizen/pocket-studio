@@ -1,0 +1,8 @@
+Écran 98 (1200x540)
+texte « Fertig » @ 267,124
+texte « Mein-Song-20261222-154213.m4a, eine Kopie liegt auch in Musik › BenStudio. » @ 600,202
+texte « −14,3 LUFS integriert · Spitze −2,1 dBTP » @ 396,251
+texte « M4A, 48 kHz, 256 kbit/s · 48 s » @ 354,284
+texte « Ziel: keins (Ziellautheit aus) » @ 341,317
+texte « Meine Dateien ansehen » @ 747,403
+texte « OK » @ 940,403

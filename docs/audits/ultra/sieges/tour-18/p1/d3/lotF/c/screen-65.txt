@@ -1,0 +1,33 @@
+Écran 65 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 192,42
+texte « Pro » @ 412,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 4/8 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+bouton (maison) « Accueil Continuer, nouveau morceau, Remix… » › @ 308,210
+bouton (dossier ouvert) « Mes projets Ouvrir, créer, dupliquer, partager un morceau » › @ 308,315
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 308,420
+bouton (? dans un rond) « Aide La visite rapide, le Guide, le lexique » › @ 308,525
+bouton (drapeau) « Mon premier morceau, avec le Guide Ses premières cartes, du style au partage » › @ 308,630
+bouton (livre ouvert) « Les mots de la musique, à écouter Chaque mot avec un exemple sonore » › @ 308,735
+bouton (roue dentée) « Réglages Langue, thème, taille, son, mode simple » › @ 308,840
+bouton (interrupteur) « Passer en mode Simple Cinq onglets : Mon morceau, Rythme, Clavier, Mix, Partager » › @ 308,951
+bouton (touches de piano) « Clavier MIDI Brancher un clavier, apprendre des potards » › [coupé] @ 308,1030
+bouton (boussole) « Guide  · Fais une deuxième partie 30 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

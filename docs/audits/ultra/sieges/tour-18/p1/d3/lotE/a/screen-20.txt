@@ -1,0 +1,38 @@
+Écran 20 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « تصاعد 2 المازورة 31/96 » ▾ @ 353,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+bouton ← « المزيد  · الإعدادات » @ 294,204
+titre « العرض » @ 500,300
+texte « وضع هذه الأغنية » @ 481,348
+bouton « بسيط: 5 تبويبات » @ 453,414
+bouton « محترف: كل الأدوات » [sélectionné] @ 249,414
+texte « تغيير طريقة العمل لا يغيّر شيئًا في أغانيك. » @ 400,478
+texte « اللغة » @ 529,525
+bouton « 🇸🇦   العربية » ⌄ @ 464,591
+texte « المظهر » @ 522,657
+bouton « استوديو (رمادي وبرتقالي) » [sélectionné] @ 419,723
+bouton « ليلي (أغمق) » @ 474,807
+bouton « مناسب لعمى الألوان » @ 444,891
+texte « حجم الواجهة » [coupé] @ 496,944
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » [sélectionné] @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

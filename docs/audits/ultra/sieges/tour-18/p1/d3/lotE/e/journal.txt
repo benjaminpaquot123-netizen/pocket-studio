@@ -1,0 +1,598 @@
+#0 SIEGE lang=zh-CN device=phone360 font=130 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=left amenee=-
+#0 PREMIER ECRAN reel_s=0.7 simule_s=2.4 jvm_s=236.0 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 67c7df6905 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 417 1056
+#1 DOIGT scroll_hint « ↓ 还有 5 个 »
+#2 ROUTE welcome | MODE simple | EMPREINTE 8c05bc2db9 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 270 900 270 200
+#2 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=2 target="rien (texte « 欢迎！用你的设备做音乐。从哪里开始？ »)" found=non covered_by=- bounds=- why=hors-de-portee at=270,200 more="main d'une main, la gauche, écran 540x1170"
+#3 ROUTE welcome | MODE simple | EMPREINTE da028401e1 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 150 950 150 550
+#3 DOIGT welcome_empty « 从零开始 »
+#4 ROUTE welcome | MODE simple | EMPREINTE dc9ea85774 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « 应用来作曲，你来听、来改。 » 1.66:1 (needs 4.5:1, 14 sp)
+#4 > glisse 150 950 150 550
+#4 DOIGT welcome_remix « 从歌曲中提取人声 »
+#5 ROUTE welcome | MODE simple | EMPREINTE a2e24cb4a8 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 150 950 150 550
+#5 DOIGT welcome_voice « 录我的人声或吉他 »
+#6 ROUTE welcome | MODE simple | EMPREINTE 98189c17f0 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 150 550 150 1080
+#6 DOIGT welcome_voice « 录我的人声或吉他 »
+#7 ROUTE welcome | MODE simple | EMPREINTE bfbcd38bd4 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 150 550 150 1080
+#7 DOIGT welcome_remix « 从歌曲中提取人声 »
+#8 ROUTE welcome | MODE simple | EMPREINTE 32e11addea | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « 你的音乐工作室，就在口袋里。 » 1.44:1 (needs 4.5:1, 14 sp)
+#8 > touche 270 217
+#8 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=8 target="welcome_guided « 帮我做一首 »" found=oui covered_by=- bounds=- why=hors-de-portee at=270,217 more="main d'une main, la gauche, écran 540x1170"
+#9 ROUTE welcome | MODE simple | EMPREINTE daea32825b | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > glisse 150 550 150 1080
+#9 DOIGT rien
+#10 ROUTE welcome | MODE simple | EMPREINTE 67c7df6905 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 200 500
+#10 DOIGT welcome_guided « 帮我做一首 »
+#11 ROUTE mode_step | MODE simple | EMPREINTE db302b5239 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 200 666
+#11 DOIGT mode_card_simple « 简单 »
+#12 ROUTE dialogue:wizard | MODE simple | EMPREINTE cc2d3bef94 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 200 927
+#12 DOIGT wizard_family_Bass music « 贝斯音乐 »
+#13 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2127b22aba | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CUT « Drum & bass » ellipsized (« … »)
+#13 LAYOUT CUT « 参考： Chase & Status x Bou – Baddadan (2023) » ellipsized (« … »)
+#13 LAYOUT CUT « Jump up DnB » ellipsized (« … »)
+#13 LAYOUT CUT « 大舞池的 鼓 & 贝斯：像 Dubstep 一样咆哮的肥厚贝斯，配上 174 BPM 的快鼓。 » ellipsized (« … »)
+#13 > glisse 150 1080 150 540
+#13 DOIGT wizard_style_jump_up « Jump up DnB »
+#14 ROUTE dialogue:wizard | MODE simple | EMPREINTE d3abc3db5c | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CUT « 一个在仿佛慢动作播放的沉重节奏上“wob wob”的贝斯：原汁原味的 Dubstep，2005 年前后诞生于伦敦，比 Skrillex 的更暗、更慢。 » ellipsized (« … »)
+#14 LAYOUT CUT « 参考： Skrillex – Scary Monsters and Nice Sprites (2010) » ellipsized (« … »)
+#14 LAYOUT CUT « 柔和温暖的 鼓 & 贝斯：同样快的节奏，但有爵士风的电钢琴和弦和圆润的贝斯。 » ellipsized (« … »)
+#14 LAYOUT CUT « 最黑暗的 鼓 & 贝斯，科幻风格：像机器一样干的鼓，加上不停咆哮、扭曲的贝斯。 » ellipsized (« … »)
+#14 > glisse 150 1080 150 540
+#14 DOIGT wizard_style_neurofunk « Neurofunk »
+#15 ROUTE dialogue:wizard | MODE simple | EMPREINTE 837ab2224b | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CUT « 鼓 & 贝斯 的前身，90 年代中期：从老 Funk 唱片里切出来的鼓，非常快，配上来自雷鬼的深沉贝斯。 » ellipsized (« … »)
+#15 LAYOUT CUT « 参考： M-Beat feat. General Levy – Incredible (1994) » ellipsized (« … »)
+#15 LAYOUT CUT « 精简到骨子里的 Dubstep：像机器人一样咆哮的贝斯，在静默之间重复同一小段乐句。鼓以半速敲击：感觉比它的速度慢一倍。 » ellipsized (« … »)
+#15 LAYOUT CUT « 参考： Marshmello & Svdden Death – Sell Out (2019) » ellipsized (« … »)
+#15 > touche 57 792
+#15 DOIGT wizard_style_listen_jungle
+#16 ROUTE dialogue:wizard | MODE simple | EMPREINTE 39588bfbbd | project=projet-1 no tuto
+#16 SON Son : l'assistant fait écouter un extrait du style « Jungle ».
+#16 > touche 270 841
+#16 DOIGT wizard_style_jungle « Jungle »
+#17 ROUTE dialogue:wizard | MODE simple | EMPREINTE 5f5e4ad1d3 | project=projet-1 no tuto
+#17 SON Son : l'assistant fait écouter un extrait du style « Jungle ».
+#17 > touche 298 1055
+#17 DOIGT wizard_style_choose_jungle « 选这个风格并继续 »
+#18 ROUTE dialogue:wizard | MODE simple | EMPREINTE 05e05f4c0e | project=projet-1 no tuto
+#18 SON Son : l'assistant fait écouter un extrait du style « Jungle ».
+#18 > touche 270 464
+#18 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=18 target="wizard_length_medium « 中 »" found=oui covered_by=- bounds=- why=hors-de-portee at=270,464 more="main d'une main, la gauche, écran 540x1170"
+#19 ROUTE dialogue:wizard | MODE simple | EMPREINTE a6bcf8dc61 | project=projet-1 no tuto
+#19 SON Son : l'assistant fait écouter un extrait du style « Jungle ».
+#19 > touche 230 530
+#19 DOIGT wizard_length_medium « 中 »
+#20 ROUTE dialogue:wizard | MODE simple | EMPREINTE 01811e2b38 | project=projet-1 no tuto
+#20 SON Son : l'assistant fait écouter un extrait du style « Jungle ».
+#20 LAYOUT CONTRAST « 中 » 4.44:1 (needs 4.5:1, 16 sp)
+#20 > glisse 150 950 150 500
+#20 DOIGT rien (texte « 想要真正的 Jungle 味道：Sélection Drum & bass, J »)
+#21 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3eaf866b5b | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « 暗黑 / 史诗 » 4.24:1 (needs 4.5:1, 16 sp)
+#21 > touche 400 1116
+#21 DOIGT wizard_next « 下一步 »
+#22 ROUTE dialogue:wizard | MODE simple | EMPREINTE 60cb12ae55 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 400 1116
+#22 DOIGT wizard_next « 下一步 »
+#23 ROUTE dialogue:wizard | MODE simple | EMPREINTE 8f746b8fac | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CUT « 3 » wider than its box (by 2.7 dp) + drawn past its parent's edge (across, 7 dp shown of 10)
+#23 LAYOUT CONTRAST « 3 » 4.39:1 (needs 4.5:1, 12 sp)
+#23 > touche 150 249
+#23 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=23 target="wizard_create_now « 用推荐选项立即创建 »" found=oui covered_by=- bounds=- why=hors-de-portee at=150,249 more="main d'une main, la gauche, écran 540x1170"
+#24 ROUTE dialogue:wizard | MODE simple | EMPREINTE fb2f8d778a | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 400 1116
+#24 DOIGT wizard_next « 下一步 »
+#25 ROUTE dialogue:wizard | MODE simple | EMPREINTE b25b614124 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 400 1116
+#25 DOIGT wizard_next « 下一步 »
+#26 ROUTE dialogue:wizard | MODE simple | EMPREINTE 9a4499aa8e | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 400 1116
+#26 DOIGT wizard_next « 下一步 »
+#27 ROUTE dialogue:wizard | MODE simple | EMPREINTE 04f1adc83d | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 400 1116
+#27 DOIGT wizard_next « 下一步 »
+#28 ROUTE dialogue:wizard | MODE simple | EMPREINTE ac0a97c7df | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 推荐 » 4.13:1 (needs 4.5:1, 12 sp)
+#28 > touche 400 1116
+#28 DOIGT wizard_next « 下一步 »
+#29 ROUTE dialogue:wizard | MODE simple | EMPREINTE 4114a2b7c9 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 400 1116
+#29 DOIGT wizard_next « 下一步 »
+#30 ROUTE dialogue:wizard | MODE simple | EMPREINTE d79cd039ba | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 400 1116
+#30 DOIGT wizard_next « 下一步 »
+#31 ROUTE dialogue:wizard | MODE simple | EMPREINTE 042c59648a | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 400 1116
+#31 DOIGT wizard_create « 创建歌曲 »
+#32 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 129c325dc2 | project=p-c5b80819 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 264 944
+#32 DOIGT thumb_play « 播放歌曲 »
+#33 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6d9e5e41a6 | project=p-c5b80819 no tuto
+#33 SON Son : le morceau joue (partie « E »).
+#33 LAYOUT CONTRAST « 开始 » 1.23:1 (needs 4.5:1, 12 sp)
+#33 > touche 270 805
+#33 DOIGT guide_open_melody « 查看设置：旋律的音色 »
+#34 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 9db01c19b5 | project=p-c5b80819 no tuto
+#34 SON Son : le morceau joue (partie « E »).
+#34 LAYOUT OVERLAP « 音色：Pad » over the touchable « 关闭面板 » (118 x 37 dp)
+#34 LAYOUT OVERLAP « 关闭 » over the touchable « 关闭面板 » (37 x 27 dp)
+#34 LAYOUT OVERLAP « 点一个音色：它会替换整首歌里这条音轨的音色。 » over the touchable « 关闭面板 » (319 x 49 dp)
+#34 LAYOUT OVERLAP « 铺底音色 » over the touchable « 关闭面板 » (80 x 31 dp)
+#34 LAYOUT OVERLAP « 铺底音色 » over the touchable « 关闭面板 » (75 x 27 dp)
+#34 LAYOUT OVERLAP « 明亮 · 缓缓上升 » over the touchable « 关闭面板 » (106 x 23 dp)
+#34 LAYOUT OVERLAP « 温暖 铺底音色 » over the touchable « 关闭面板 » (117 x 27 dp)
+#34 LAYOUT OVERLAP « 柔和 · 缓缓上升 » over the touchable « 关闭面板 » (106 x 23 dp)
+#34 LAYOUT OVERLAP « Future 贝斯 和弦 » over the touchable « 关闭面板 » (142 x 27 dp)
+#34 LAYOUT OVERLAP « 明亮 · 厚实 » over the touchable « 关闭面板 » (75 x 23 dp)
+#34 LAYOUT OVERLAP « 弦乐 » over the touchable « 关闭面板 » (37 x 27 dp)
+#34 LAYOUT OVERLAP « 随机 » over the touchable « 关闭面板 » (39 x 27 dp)
+#34 LAYOUT OVERLAP « 保留这个声音 » over the touchable « 关闭面板 » (109 x 27 dp)
+#34 LAYOUT OVERLAP « “保留这个声音”会把它存进你的收藏，所有项目都能用。 » over the touchable « 关闭面板 » (317 x 49 dp)
+#34 LAYOUT OVERLAP « 真实乐器 » over the touchable « 关闭面板 » (66 x 23 dp)
+#34 LAYOUT OVERLAP « 逐个音符录制。只需下载一次（建议用 Wi-Fi）；下载前，音轨先用合成器音色演奏。 » over the touchable « 关闭面板 » (312 x 73 dp)
+#34 LAYOUT OVERLAP « 三角钢琴 » over the touchable « 关闭面板 » (75 x 7 dp)
+#34 > touche 200 713
+#34 DOIGT synth_sounds_25 « 弦乐 »
+#35 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9594d65f91 | project=p-c5b80819 no tuto
+#35 SON Son : le morceau joue (partie « E »).
+#35 LAYOUT OVERLAP « 这个段落 » over « 取消 » (30 x 6 dp)
+#35 LAYOUT OVERLAP « 简单 » over the touchable « 关闭 » (37 x 27 dp)
+#35 LAYOUT OVERLAP « 这个段落 » over the touchable « 关闭 » (47 x 20 dp)
+#35 LAYOUT OVERLAP « 取消 » over the touchable « 播放这个段落 播放这个段落 » (32 x 27 dp)
+#35 LAYOUT CONTRAST « 取消 » 3.63:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT LABEL « done_bar » touchable without text nor description
+#35 > retour
+#35 RETOUR
+#36 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 7bb978bd19 | project=p-c5b80819 no tuto
+#36 SON Son : le morceau joue (partie « E »).
+#36 > touche 200 868
+#36 DOIGT guide_bar « 向导 »
+#37 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d624675189 | project=p-c5b80819 no tuto
+#37 SON Son : le morceau joue (partie « E »).
+#37 > touche 134 874
+#37 DOIGT guide_more_below « ↓ 下面还有 »
+#38 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ff0ef18123 | project=p-c5b80819 no tuto
+#38 SON Son : le morceau joue (partie « E »).
+#38 > touche 405 874
+#38 DOIGT guide_card_below « ↓ 卡片 »
+#39 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 749f593edc | project=p-c5b80819 no tuto
+#39 SON Son : le morceau joue (partie « A »).
+#39 LAYOUT CUT « 歌曲里搭配在一起好听的音，从低到高排列。听：一个音阶，一个音一个音往上弹。 » ellipsized (« … »)
+#39 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « 查看音符 » 3.97:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « 歌曲里搭配在一起好听的音，从低到高排列。听：一个音阶，一个音一个音往上弹。 » 2.34:1 (needs 4.5:1, 13 sp)
+#39 > touche 405 874
+#39 DOIGT guide_card_below « ↓ 卡片 »
+#40 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 819f39c30a | project=p-c5b80819 no tuto
+#40 SON Son : le morceau joue (partie « A »).
+#40 > touche 405 874
+#40 DOIGT guide_card_below « ↓ 卡片 »
+#41 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 51ec735648 | project=p-c5b80819 no tuto
+#41 SON Son : le morceau joue (partie « A »).
+#41 > touche 405 874
+#41 DOIGT guide_card_below « ↓ 卡片 »
+#42 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f3fecb3d85 | project=p-c5b80819 no tuto
+#42 SON Son : le morceau joue (partie « A »).
+#42 LAYOUT CONTRAST « 计划 » 1.67:1 (needs 4.5:1, 12 sp)
+#42 > touche 200 653
+#42 DOIGT guide_stage_1 « 0/6 »
+#43 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8e8245c0d6 | project=p-c5b80819 no tuto
+#43 SON Son : le morceau joue (partie « A »).
+#43 > touche 200 725
+#43 DOIGT guide_item_sound.kick « ○ »
+#44 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2d061cfaf5 | project=p-c5b80819 no tuto
+#44 SON Son : le morceau joue (partie « A »).
+#44 LAYOUT CONTRAST « 第 1 章 · 音色和 节奏型 » 4.24:1 (needs 4.5:1, 12 sp)
+#44 > touche 405 874
+#44 DOIGT guide_card_below « ↓ 选项 »
+#45 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ed5ff2ea55 | project=p-c5b80819 no tuto
+#45 SON Son : le morceau joue (partie « B »).
+#45 LAYOUT CONTRAST « → » 1.43:1 (needs 3.0:1, 22 sp)
+#45 > touche 411 562
+#45 DOIGT guide_alone « 单独循环播放“底鼓” »
+#46 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c809291651 | project=p-c5b80819 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT CONTRAST « 显示设置 » 1.54:1 (needs 4.5:1, 12 sp)
+#46 > touche 200 682
+#46 DOIGT rien
+#47 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0780b785f9 | project=p-c5b80819 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 200 731
+#47 DOIGT guide_option_keep « 保留这个声音 »
+#48 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 352d63a9dd | project=p-c5b80819 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT OVERLAP « 简单 » over « 已完成：保留这个声音。 » (37 x 27 dp)
+#48 LAYOUT OVERLAP « 已完成：保留这个声音。 » over the touchable « 简单模式。轻触切换模式。 切换模式 » (59 x 27 dp)
+#48 LAYOUT CONTRAST « 开始 » 4.24:1 (needs 4.5:1, 12 sp)
+#48 LAYOUT CONTRAST « ↗ » 1.32:1 (needs 4.5:1, 14 sp)
+#48 LAYOUT CONTRAST « 打开键盘 » 1.41:1 (needs 3.0:1, 16 sp)
+#48 > touche 469 42
+#48 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=48 target="done_undo « 取消 »" found=oui covered_by=- bounds=- why=hors-de-portee at=469,42 more="main d'une main, la gauche, écran 540x1170"
+#49 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ee22e42d65 | project=p-c5b80819 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 64 944
+#49 DOIGT thumb_undo « 撤销 »
+#50 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7ec28f7886 | project=p-c5b80819 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > glisse 150 810 150 540
+#50 DOIGT rien
+#51 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 45a59953cb | project=p-c5b80819 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT CONTRAST « → » 2.24:1 (needs 3.0:1, 22 sp)
+#51 LAYOUT CONTRAST « 轮到你了：点“打开键盘”。 » 3.63:1 (needs 4.5:1, 16 sp)
+#51 > glisse 150 830 150 540
+#51 DOIGT dans:guide_word « 词语：音阶 »
+#52 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE af8d89d97d | project=p-c5b80819 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « 词语：音阶 » 2.79:1 (needs 3.0:1, 14 sp)
+#52 > glisse 150 830 150 540
+#52 DOIGT rien
+#53 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5a0b5a42bc | project=p-c5b80819 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 200 798
+#53 DOIGT guide_stage_1 « 0/6 »
+#54 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 88f8479efc | project=p-c5b80819 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > glisse 150 830 150 560
+#54 DOIGT guide_stage_1 « 0/6 »
+#55 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f3957c1eba | project=p-c5b80819 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT CONTRAST « 更进一步 » 2.23:1 (needs 4.5:1, 16 sp)
+#55 LAYOUT CONTRAST « 还有 14 步 » 1.53:1 (needs 4.5:1, 13 sp)
+#55 > touche 200 690
+#55 DOIGT guide_stage_6 « 0/6 »
+#56 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fafd84b764 | project=p-c5b80819 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « ○ » 4.03:1 (needs 4.5:1, 16 sp)
+#56 > touche 200 762
+#56 DOIGT guide_item_mix.balance « ○ »
+#57 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7f969316d9 | project=p-c5b80819 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT CONTRAST « 第 6 章 · 音量 » 4.24:1 (needs 4.5:1, 12 sp)
+#57 > glisse 150 830 150 600
+#57 DOIGT rien (texte « 轮到你了：点“帮我摆放每条音轨”。 »)
+#58 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE cf9d838033 | project=p-c5b80819 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT CONTRAST « 所有推子都在 0 dB：平衡还没做。 » 2.15:1 (needs 4.5:1, 14 sp)
+#58 > touche 200 698
+#58 DOIGT guide_option_balance « 帮我摆放每条音轨 »
+#59 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE dc20dc504e | project=p-c5b80819 no tuto
+#59 SON Son : rien ne joue.
+#59 > attends 10
+#60 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE dc20dc504e | project=p-c5b80819 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 381 1047
+#60 DOIGT tab_simple_Mix « 混音 »
+#61 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9f932d850a | project=p-c5b80819 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « Pad » 2.48:1 (needs 4.5:1, 13 sp)
+#61 > touche 200 868
+#61 DOIGT guide_bar « 向导 »
+#62 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 718970a395 | project=p-c5b80819 no tuto
+#62 SON Son : rien ne joue.
+#62 > glisse 150 830 150 540
+#62 DOIGT guide_open_keys « 查看设置：打开键盘 »
+#63 ROUTE tab_simple_Mix | MODE simple | EMPREINTE c4366ccae2 | project=p-c5b80819 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT CONTRAST « ↗ » 4.38:1 (needs 4.5:1, 14 sp)
+#63 > glisse 150 830 150 540
+#63 DOIGT dans:guide_word « 词语：音阶 »
+#64 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 455ea1ab8a | project=p-c5b80819 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 150 830 150 540
+#64 DOIGT guide_where_toggle « 进度 »
+#65 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 75516c2877 | project=p-c5b80819 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « 进度 » 2.36:1 (needs 3.0:1, 14 sp)
+#65 LAYOUT CONTRAST « 19 项待决定 » 2.65:1 (needs 4.5:1, 13 sp)
+#65 > touche 200 838
+#65 DOIGT rien
+#66 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 75516c2877 | project=p-c5b80819 no tuto
+#66 SON Son : rien ne joue.
+#66 > glisse 150 830 150 640
+#66 DOIGT guide_stage_4 « 3/6 »
+#67 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 907c91fb09 | project=p-c5b80819 no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « 更进一步 » 1.21:1 (needs 4.5:1, 16 sp)
+#67 > touche 200 698
+#67 DOIGT guide_stage_6 « 0/6 »
+#68 ROUTE tab_simple_Mix | MODE simple | EMPREINTE ce9aef26af | project=p-c5b80819 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « ○ » 2.65:1 (needs 4.5:1, 16 sp)
+#68 LAYOUT CONTRAST « 左、右、居中 » 2.67:1 (needs 4.5:1, 14 sp)
+#68 > touche 200 770
+#68 DOIGT guide_item_mix.balance « ○ »
+#69 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 7b4717afa4 | project=p-c5b80819 no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « → » 1.24:1 (needs 3.0:1, 22 sp)
+#69 LAYOUT CONTRAST « 轮到你了：点“帮我摆放每条音轨”。 » 2.10:1 (needs 4.5:1, 16 sp)
+#69 > glisse 150 830 150 600
+#69 DOIGT rien (texte « 轮到你了：点“帮我摆放每条音轨”。 »)
+#70 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 464c980300 | project=p-c5b80819 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « 向导正在听每条音轨… » 1.55:1 (needs 4.5:1, 13 sp)
+#70 > attends 20
+#71 ROUTE tab_simple_Mix | MODE simple | EMPREINTE d19c84ac33 | project=p-c5b80819 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « 位置不对：贝斯 4.6 dB, Pad 15.0 dB。 » 1.72:1 (needs 4.5:1, 14 sp)
+#71 > touche 78 792
+#71 DOIGT guide_listen_balance « 试听“帮我摆放每条音轨”：先没有，再加上 »
+#72 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 0424c5e33d | project=p-c5b80819 no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 150 830 150 640
+#72 DOIGT guide_option_balance « 帮我摆放每条音轨 »
+#73 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 7f1602e636 | project=p-c5b80819 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « 轮到你了：点“帮我摆放每条音轨”。 » 2.54:1 (needs 4.5:1, 16 sp)
+#73 > attends 6
+#74 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 427fd423d2 | project=p-c5b80819 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 270 614
+#74 DOIGT guide_option_balance « 帮我摆放每条音轨 »
+#75 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 9e9c893d54 | project=p-c5b80819 no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT OVERLAP « 简单 » over « 已完成：帮我摆放每条音轨。 » (37 x 27 dp)
+#75 LAYOUT OVERLAP « 这个段落 » over « 取消 » (30 x 9 dp)
+#75 LAYOUT OVERLAP « 165 » over the touchable « 关闭 » (38 x 4 dp)
+#75 LAYOUT OVERLAP « 律动 » over the touchable « 关闭 » (37 x 5 dp)
+#75 LAYOUT OVERLAP « 已完成：帮我摆放每条音轨。 » over the touchable « 简单模式。轻触切换模式。 切换模式 » (59 x 48 dp)
+#75 LAYOUT CONTRAST « 词语：音阶 » 2.56:1 (needs 3.0:1, 14 sp)
+#75 > touche 64 944
+#75 DOIGT thumb_undo « 撤销 »
+#76 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 1af29fe0c1 | project=p-c5b80819 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 164 944
+#76 DOIGT thumb_redo « 重做 »
+#77 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 0cdfb93f3c | project=p-c5b80819 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 200 619
+#77 DOIGT guide_open_keys « 查看设置：打开键盘 »
+#78 ROUTE mission_overlay/tab_simple_Clavier | MODE simple | EMPREINTE 83e46db97b | project=p-c5b80819 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « C » over « 设置在这里。向导在底部的横条里等你。 » (12 x 24 dp)
+#78 LAYOUT OVERLAP « 八度 4 » over « 知道了 » (31 x 21 dp)
+#78 LAYOUT OVERLAP « 设置在这里。向导在底部的横条里等你。 » over the touchable « F 4 播放 » (21 x 37 dp)
+#78 LAYOUT OVERLAP « 设置在这里。向导在底部的横条里等你。 » over the touchable « G 4 播放 » (21 x 37 dp)
+#78 LAYOUT OVERLAP « 设置在这里。向导在底部的横条里等你。 » over the touchable « A 4 播放 » (21 x 37 dp)
+#78 LAYOUT OVERLAP « 设置在这里。向导在底部的横条里等你。 » over the touchable « C 5 播放 » (21 x 37 dp)
+#78 LAYOUT OVERLAP « 设置在这里。向导在底部的横条里等你。 » over the touchable « D 5 播放 » (21 x 37 dp)
+#78 LAYOUT OVERLAP « 设置在这里。向导在底部的横条里等你。 » over the touchable « F 5 播放 » (21 x 37 dp)
+#78 LAYOUT OVERLAP « 设置在这里。向导在底部的横条里等你。 » over the touchable « G 5 播放 » (21 x 37 dp)
+#78 LAYOUT OVERLAP « 设置在这里。向导在底部的横条里等你。 » over the touchable « A 5 播放 » (19 x 37 dp)
+#78 LAYOUT OVERLAP « 知道了 » floats over the touchable « 升八度 » (44 x 41 dp)
+#78 LAYOUT CONTRAST « 贝斯 » 4.28:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « 圆润贝斯 » 3.07:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « 弦乐 » 3.09:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « 音色 » 2.74:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « 上升音效 » 4.28:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « 合成器 » 3.07:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « 段落：B · 律动 » 2.88:1 (needs 3.0:1, 14 sp)
+#78 LAYOUT CONTRAST «  1 » 2.91:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « ? » 2.89:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « 和弦 » 3.42:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « 和弦打击垫 » 3.42:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « 简单 » 2.72:1 (needs 3.0:1, 14 sp)
+#78 LAYOUT CONTRAST « 速度 » 3.92:1 (needs 4.5:1, 12 sp)
+#78 LAYOUT CONTRAST « 第 17/96 小节 » 3.69:1 (needs 4.5:1, 11 sp)
+#78 LAYOUT CONTRAST « 33 % » 3.69:1 (needs 4.5:1, 13 sp)
+#78 LAYOUT CONTRAST « 撤销 » 3.62:1 (needs 4.5:1, 11 sp)
+#78 LAYOUT CONTRAST « 速度 » 3.62:1 (needs 4.5:1, 11 sp)
+#78 LAYOUT CONTRAST « 更多 » 3.62:1 (needs 4.5:1, 11 sp)
+#78 LAYOUT CONTRAST « 我的歌曲 » 3.72:1 (needs 4.5:1, 13 sp)
+#78 LAYOUT CONTRAST « 节奏 » 3.72:1 (needs 4.5:1, 13 sp)
+#78 LAYOUT CONTRAST « 键盘 » 3.07:1 (needs 4.5:1, 13 sp)
+#78 LAYOUT CONTRAST « 混音 » 3.72:1 (needs 4.5:1, 13 sp)
+#78 LAYOUT CONTRAST « 分享 » 3.72:1 (needs 4.5:1, 13 sp)
+#78 LAYOUT TARGET « C 4 C 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « D 4 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « F 4 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « G 4 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « A 4 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « C 5 C 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « D 5 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « F 5 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « G 5 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « A 5 播放 » 21 x 150 dp (touch 48 x 150)
+#78 LAYOUT TARGET « D# 4 播放 » 15 x 91 dp (touch 48 x 91)
+#78 LAYOUT TARGET « A# 4 播放 » 15 x 91 dp (touch 48 x 91)
+#78 LAYOUT TARGET « D# 5 播放 » 15 x 91 dp (touch 48 x 91)
+#78 LAYOUT TARGET « A# 5 播放 » 15 x 91 dp (touch 48 x 91)
+#78 > touche 400 748
+#78 DOIGT guide_spot_close « 知道了 »
+#79 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ec70ed9267 | project=p-c5b80819 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 100 390
+#79 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=79 target="record_start « 录下我的旋律 »" found=oui covered_by=- bounds=- why=hors-de-portee at=100,390 more="main d'une main, la gauche, écran 540x1170"
+#80 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fb8d3202e4 | project=p-c5b80819 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 476 944
+#80 DOIGT thumb_more « 更多选择 »
+#81 ROUTE plus | MODE simple | EMPREINTE 1f533f7fbd | project=p-c5b80819 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 398 657
+#81 DOIGT tool_Aide « 帮助 »
+#82 ROUTE help_page | MODE simple | EMPREINTE 8da9832bdb | project=p-c5b80819 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 200 510
+#82 DOIGT help_missions « 我的第一首歌，跟着向导做 »
+#82 AIDE help_missions
+#83 ROUTE dialogue:wizard | MODE simple | EMPREINTE cc2d3bef94 | project=p-c5b80819 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 200 927
+#83 DOIGT wizard_family_Bass music « 贝斯音乐 »
+#84 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2127b22aba | project=p-c5b80819 no tuto
+#84 SON Son : rien ne joue.
+#84 > retour
+#84 RETOUR
+#85 ROUTE plus | MODE simple | EMPREINTE 1f533f7fbd | project=p-c5b80819 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 398 657
+#85 DOIGT tool_Aide « 帮助 »
+#86 ROUTE help_page | MODE simple | EMPREINTE 8da9832bdb | project=p-c5b80819 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 200 594
+#86 DOIGT help_guide « 再看一遍快速导览 »
+#86 AIDE help_guide
+#87 ROUTE dialogue:guide | MODE simple | EMPREINTE 99f5d75e34 | project=p-c5b80819 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 400 750
+#87 DOIGT guide_next « 下一步 »
+#88 ROUTE dialogue:guide | MODE simple | EMPREINTE b7febde429 | project=p-c5b80819 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « ↶ ↷ 撤销和重做：随时都能回退。 » 2.12:1 (needs 4.5:1, 16 sp)
+#88 > touche 400 892
+#88 DOIGT guide_next « 下一步 »
+#89 ROUTE dialogue:guide | MODE simple | EMPREINTE 7b7270d225 | project=p-c5b80819 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 400 924
+#89 DOIGT guide_next « 下一步 »
+#90 ROUTE dialogue:guide | MODE simple | EMPREINTE 6e78f8c4e7 | project=p-c5b80819 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT CONTRAST « 在旋钮上：上下滑动；点两下恢复默认。 » 2.17:1 (needs 4.5:1, 16 sp)
+#90 > touche 400 805
+#90 DOIGT guide_next « 下一步 »
+#91 ROUTE dialogue:guide | MODE simple | EMPREINTE 6e282de39d | project=p-c5b80819 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « 分享：分享 标签页。 » 2.12:1 (needs 4.5:1, 16 sp)
+#91 LAYOUT CONTRAST « 这个导览可以在 ⋮ › 帮助 里再找到。 » 4.44:1 (needs 4.5:1, 16 sp)
+#91 > touche 400 759
+#91 DOIGT guide_next « 开始吧！ »
+#92 ROUTE help_page | MODE simple | EMPREINTE 8da9832bdb | project=p-c5b80819 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 491 1047
+#92 DOIGT tab_simple_Envoyer « 分享 »
+#93 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 5d16f6a301 | project=p-c5b80819 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 230 604
+#93 DOIGT share_go «   分享 »
+#94 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c7c587cb81 | project=p-c5b80819 no tuto
+#94 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#94 LAYOUT CONTRAST « 然后选择用哪个应用发送。 » 1.29:1 (needs 4.5:1, 13 sp)
+#94 > attends 15
+#95 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c7c587cb81 | project=p-c5b80819 no tuto
+#95 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#95 > attends 15
+#95 PARTAGE Jungle-歌曲-20261222-150023.m4a
+#96 ROUTE dialogue:« 分享我的歌 · Jungle-歌曲-20261222-150 » | MODE simple | EMPREINTE e33431215d | project=p-c5b80819 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 200 501
+#96 DOIGT vue « WhatsApp »
+#97 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE d17b4f3125 | project=p-c5b80819 no tuto
+#97 SON Son : rien ne joue.
+#97 > glisse 200 760 200 480
+#97 DOIGT rien
+#98 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE c3dbf05865 | project=p-c5b80819 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 460 812
+#98 DOIGT share_bilan_ok « 好 »
+#99 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 3dab37eada | project=p-c5b80819 no tuto
+#99 SON Son : rien ne joue.
+#99 > glisse 200 780 200 400
+#99 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=99 target="share_name « 名称 »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,400 more="main d'une main, la gauche, écran 540x1170"
+#100 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE cb82f24fa4 | project=p-c5b80819 no tuto
+#100 SON Son : rien ne joue.
+#100 > glisse 150 830 150 560
+#100 DOIGT share_my_exports « 我的文件 »
+#101 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 3dab37eada | project=p-c5b80819 no tuto
+#101 SON Son : rien ne joue.
+#101 > glisse 60 740 60 500
+#101 DOIGT rien
+#102 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 3dab37eada | project=p-c5b80819 no tuto
+#102 SON Son : rien ne joue.
+#102 > glisse 420 625 420 475
+#102 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=102 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=420,475 more="main d'une main, la gauche, écran 540x1170"
+#103 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE cb82f24fa4 | project=p-c5b80819 no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 476 944
+#103 DOIGT thumb_more « 更多选择 »
+#104 ROUTE plus | MODE simple | EMPREINTE 1f533f7fbd | project=p-c5b80819 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 398 657
+#104 DOIGT tool_Aide « 帮助 »
+#105 ROUTE help_page | MODE simple | EMPREINTE 8da9832bdb | project=p-c5b80819 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 200 678
+#105 DOIGT help_steps « 打开我这首歌的向导 »
+#105 AIDE help_steps
+#106 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 34fe56d570 | project=p-c5b80819 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 476 944
+#106 DOIGT thumb_more « 更多选择 »
+#107 ROUTE plus | MODE simple | EMPREINTE 1f533f7fbd | project=p-c5b80819 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 100 320
+#107 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=107 target="plus_home « 首页 »" found=oui covered_by=- bounds=- why=hors-de-portee at=100,320 more="main d'une main, la gauche, écran 540x1170"
+#108 ROUTE plus | MODE simple | EMPREINTE 9b5c18c120 | project=p-c5b80819 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 49 1047
+#108 DOIGT tab_simple_Morceau « 我的歌曲 »
+#109 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bd4c6915b3 | project=p-c5b80819 no tuto
+#109 SON Son : rien ne joue.
+#109 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#109 > glisse 150 800 150 500
+#109 DOIGT help_歌曲 « “歌曲”是什么？ »
+#109 AIDE help_
+#110 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE fc89bc4e79 | project=p-c5b80819 no tuto
+#110 SON Son : rien ne joue.
+#110 > glisse 150 810 150 490
+#110 DOIGT rien (texte « 96 小节 · 2:20 »)
+#111 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE dc6ee993f8 | project=p-c5b80819 no tuto
+#111 SON Son : rien ne joue.
+#111 LAYOUT CUT « Gm  Gm  Gm  Gm  Gm  Gm  Gm  Gm » ellipsized (« … »)
+#111 > touche 264 944
+#111 DOIGT thumb_play « 播放歌曲 »
+#112 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ae3917d290 | project=p-c5b80819 no tuto
+#112 SON Son : le morceau joue (partie « E »).
+#112 > fin
+#112 BENCH-VERDICT ok where=seat.fin
+#112 FIN : fin

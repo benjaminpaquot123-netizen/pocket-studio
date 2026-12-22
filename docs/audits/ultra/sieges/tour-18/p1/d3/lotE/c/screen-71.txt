@@ -1,0 +1,26 @@
+Écran 71 (588x1278)
+dessin @ 294,36
+texte « Seviye: −8,0, yüksek, kulüp müziği gibi » [coupé] @ 209,80
+bouton « ? » @ 366,110
+bouton ▶ «  Dinle » [coupé] @ 479,92
+texte « ayrıntılar » @ 291,111
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,186
+bouton « Streaming » @ 322,276
+bouton « Kulüp » [sélectionné] @ 462,276
+texte « Hedef ses yüksekliği » @ 133,276
+bouton « Otomatik (stil) » @ 128,357
+bouton « Kapalı » @ 292,357
+bouton « ? » @ 379,357
+texte (rond coché) « Her şey hazır: unutulmuş solo yok, susturulmuş kanal yok. » @ 294,441
+bouton (clap de cinéma) «   Sosyal medya için video · 30 sn » @ 294,525
+bouton (notes sur une pile) « Diğer dosyalar Kanal kanal, MIDI, FLAC… Mix'te » › @ 272,621
+bouton « ? » @ 536,621
+bouton (boîte, flèche vers le bas) « Şarkıyı paylaş (.zip) Başka bir cihaz ya da yedek kopya için » › @ 272,723
+bouton « ? » @ 536,723
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,873
+bouton « WAV · en yüksek kalite » @ 170,954
+image (i dans un rond) @ 42,1041
+texte « "Ma chanson préférée" sahiplerine aittir: bu remiksi kişisel kullanım için sakla. » @ 310,1041
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

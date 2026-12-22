@@ -1,0 +1,76 @@
+Écran 14 (1200x540)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 300,42
+texte « Pro » @ 627,42
+bouton « A » ▾ @ 702,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ▶ « dieser Teil » @ 996,42
+bouton ▶ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » @ 60,180
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,240
+onglet (curseurs) « Mix » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « Mehr » ⋮ [coupé] @ 60,396
+onglet « Drums 16 Pads » [sélectionné] @ 196,180
+onglet « Vocals Mikrofon » @ 341,180
+onglet « Remix Trennen » @ 488,180
+bouton « Synth » @ 616,180
+bouton + «  Spur » @ 754,180
+bouton « Kick » @ 198,270
+bouton « Kick 2 » @ 328,270
+bouton « Snare » @ 459,270
+bouton « Snare 2 » @ 590,270
+bouton « Clap » @ 198,351
+bouton « Hi-Hat » @ 328,351
+bouton « Offene Hi-Hat » @ 459,351
+bouton « Tiefes Tom » @ 590,351
+bouton « Mittleres Tom » [coupé] @ 198,402
+bouton « Hohes Tom » [coupé] @ 328,402
+bouton « Rim » [coupé] @ 459,402
+bouton « Cowbell » [coupé] @ 590,402
+titre « STEPS: ALLE PADS » @ 835,293
+bouton « ? » @ 955,293
+bouton « Alle Pads » [sélectionné] @ 1085,294
+texte « Kick » @ 747,359
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 814,358
+bouton [état « leer »] @ 837,358
+bouton [état « leer »] @ 860,358
+bouton [état « leer »] @ 883,358
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 906,358
+bouton [état « leer »] @ 928,358
+bouton [état « leer »] @ 950,358
+bouton [état « leer »] @ 972,358
+bouton [état « leer »] @ 994,358
+bouton [état « leer »] @ 1016,358
+bouton [état « leer »] @ 1038,358
+bouton [état « leer »] @ 1060,358
+bouton [état « leer »] @ 1082,358
+bouton [état « leer »] @ 1104,358
+bouton [état « leer »] @ 1126,358
+bouton [état « leer »] @ 1148,358
+texte « Kick 2 » @ 747,395
+bouton [état « leer »] @ 814,393
+bouton [état « leer »] @ 837,393
+bouton [état « leer »] @ 860,393
+bouton [état « leer »] @ 883,393
+bouton [état « leer »] @ 906,393
+bouton [état « leer »] @ 928,393
+bouton [état « leer »] @ 950,393
+bouton [état « leer »] @ 972,393
+bouton [état « leer »] @ 994,393
+bouton [état « leer »] @ 1016,393
+bouton [état « leer »] @ 1038,393
+bouton [état « leer »] @ 1060,393
+bouton [état « leer »] @ 1082,393
+bouton [état « leer »] @ 1104,393
+bouton [état « leer »] @ 1126,393
+bouton [état « leer »] @ 1148,393
+bouton (boussole) « Guide  · Die Länge und das 8-Takt-Raster 6 % » ⌃ [état « eingeklappt »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

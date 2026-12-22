@@ -1,0 +1,68 @@
+Écran 53 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 2/2 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 37,186
+onglet « Voix Micro » @ 118,186
+onglet « Remix Séparer » @ 248,186
+bouton « Synthé » ⋮ @ 401,186
+icône ♪ « Son » @ 540,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton « ✏ Dessiner » [sélectionné] @ 126,309
+bouton « ⬚ Sélectionner » @ 319,309
+bouton « Tout voir » @ 498,309
+texte « Boucle » @ 73,390
+texte « − » [désactivé] @ 157,390
+texte « 1 mes. » @ 234,390
+texte « + » @ 310,390
+texte «   Note » @ 390,390
+bouton « 1/16 » @ 470,390
+bouton « 1/8 » [coupé, sélectionné] @ 549,390
+bouton « Accords » @ 109,471
+bouton « Basse en fantôme » @ 296,471
+texte « En rythme 50 % » [coupé] @ 494,471
+texte « mes. » @ 69,528
+bouton « 1 » @ 335,540
+dessin « Sol2 » [coupé] @ 69,584
+dessin « Fa#2 » @ 69,610
+dessin « Fa2 » @ 69,640
+dessin « Mi2 » @ 69,670
+dessin « Ré#2 » @ 69,700
+dessin « Ré2 » @ 69,730
+dessin « Do#2 » @ 69,760
+texte « Do2 » @ 69,790
+dessin « Si1 » @ 69,820
+dessin « La#1 » @ 69,850
+dessin « La1 » @ 69,880
+dessin « Sol#1 » @ 69,910
+dessin « Sol1 » @ 69,940
+dessin « Fa#1 » @ 69,970
+dessin « Fa1 » @ 69,1000
+dessin « Mi1 » @ 69,1030
+dessin « Ré#1 » @ 69,1060
+dessin « Ré1 » @ 69,1090
+dessin « Do#1 » [coupé] @ 69,1112
+dessin « Grille des notes : 0 note » [coupé] @ 335,846
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 134,1155
+icône ↷ « Rétablir » @ 205,1155
+bouton ■ « le morceau » @ 291,1155
+texte « 120 Tempo » @ 389,1155
+icône (trois points reliés) « Partager » @ 472,1155
+icône (boussole) « Guide 23 % » [état « replié »] @ 559,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

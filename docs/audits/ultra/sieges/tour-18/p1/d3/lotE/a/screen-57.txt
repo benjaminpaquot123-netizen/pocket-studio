@@ -1,0 +1,7 @@
+Écran 57 (588x1278)
+texte « أرسل ملاحظاتي · notes.zip » @ 294,460
+bouton « WhatsApp » @ 294,534
+bouton « Messages » @ 294,606
+bouton « Gmail » @ 294,678
+bouton « Drive » @ 294,750
+bouton « Files » @ 294,822

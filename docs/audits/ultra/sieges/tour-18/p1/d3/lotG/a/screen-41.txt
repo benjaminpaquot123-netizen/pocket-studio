@@ -1,0 +1,28 @@
+Écran 41 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « Pro » @ 330,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120 BPM » @ 61,144
+texte « B mes. 2/2 » @ 214,144
+bouton (flèches en boucle) [état « désactivé »] @ 414,144
+bouton « ? » @ 495,144
+bouton (livre ouvert) › « Les mots de la musique, à écouter Chaque mot avec un exemple sonore » [coupé] @ 270,248
+bouton (roue dentée) « Réglages Langue, thème, taille, son, mode simple » › @ 270,420
+bouton (interrupteur) « Passer en mode Simple Cinq onglets : Mon morceau, Rythme, Clavier, Mix, Partager » › [coupé] @ 270,681
+bouton (boussole) « Guide  · Ajoute une mélodie 27 % » ⌃ [état « replié »] @ 270,851
+icône ▶ « le morceau » @ 301,939
+texte « 120 Tempo » @ 459,938
+icône ↶ « Annuler » @ 187,939
+icône « Rétablir » ↷ [désactivé] @ 200,939
+icône « Partager » (trois points reliés) @ 528,939
+icône (dossier ouvert) « Morceaux » @ 90,938
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » [sélectionné] @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

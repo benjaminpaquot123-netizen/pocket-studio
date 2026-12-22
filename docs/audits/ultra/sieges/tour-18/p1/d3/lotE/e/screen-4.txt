@@ -1,0 +1,11 @@
+Écran 4 (540x1170)
+bouton (étincelles) « 帮我做一首 应用来作曲，你来听、来改。 » [coupé] @ 270,26
+bouton (chapeau de diplômé) « 我要学 整首曲子由你自己一步步完成：我来讲解和检查。 » @ 270,173
+bouton (casque) « 听一首 Demo 一首做好的歌，带你看看能做什么。 » @ 270,389
+bouton + « 从零开始 还没有音符：鼓组和合成器在等你的音符。 » @ 270,605
+bouton (tête qui parle) « 从歌曲中提取人声 从手机里选一首歌：应用会分离出人声、鼓、贝斯和其余部分。 » @ 270,841
+bouton (grille de pads) « Pad Live 新 即弹即用的打击垫、你的声音、Live 效果。马上就有声音。 » → [coupé] @ 270,1046
+texte « ●  REC » @ 311,1140
+texte « ✎  记一笔 » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 137,1140

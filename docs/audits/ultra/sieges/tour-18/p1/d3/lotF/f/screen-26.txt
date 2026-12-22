@@ -1,0 +1,8 @@
+Écran 26 (1200x540)
+texte « Oder eine Spur, die du selbst füllst, mit dem passenden Sound: » [coupé] @ 549,9
+bouton (éclair) « Melodie (Lead) Ein hoher Sound für eine kleine Melodie » @ 600,80
+bouton (nuage) « Akkorde (Pad) Gehaltene Akkorde für die Stimmung » @ 600,179
+bouton (vagues) « Bass Die tiefen Töne unter den Drums » @ 600,278
+bouton (vagues) « 808-Bass Der Trap-Bass, der von Note zu Note gleitet » @ 600,377
+bouton (points épars) « Arpeggio Halte einen Akkord: seine Töne einzeln » @ 600,476
+bouton « Pluck / perkussiv Ein kurzer, knackiger Sound » (points épars) [coupé] @ 600,536

@@ -1,0 +1,505 @@
+#0 SIEGE lang=fr device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.3 simule_s=2.4 jvm_s=21.0 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 08e5bd9dc0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 499
+#1 DOIGT launch_new « Nouveau morceau »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 5462b0c7cb | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 457 276
+#2 DOIGT one_touch_pop « Pop »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE f1cf09e982 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 933
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 6fc33cb2f7 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT TARGET « Son de Batterie Couper le son de Batterie activé » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Écouter la piste Batterie seule désactivé » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Son de Basse Couper le son de Basse activé » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Écouter la piste Basse seule désactivé » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Son de Nappe Couper le son de Nappe activé » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Écouter la piste Nappe seule désactivé » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Son de Lead Couper le son de Lead activé » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Écouter la piste Lead seule désactivé » 40 x 22 dp (touch 48 x 48)
+#4 > attends 5
+#5 ROUTE tab_Structure | MODE pro | EMPREINTE c7661318c0 | project=p-10d06528 no tuto
+#5 SON Son : le morceau joue (partie « E »).
+#5 LAYOUT CONTRAST « CHAPITRE 1 · LES SONS ET LES MOTIFS » 4.30:1 (needs 4.5:1, 12 sp)
+#5 > touche 456 42
+#5 DOIGT top_record
+#6 ROUTE dialogue:record_choice | MODE pro | EMPREINTE 542644a2f6 | project=p-10d06528 no tuto
+#6 SON Son : le morceau joue (partie « E »).
+#6 > touche 294 489
+#6 DOIGT record_choice_mic «   Le micro : ta voix, une guitare, un in »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE 0b43165120 | project=p-10d06528 no tuto
+#7 SON Son : le morceau joue (partie « F »).
+#7 LAYOUT CUT « 808 1 · Sélection Pop » ellipsized (« … »)
+#7 > attends 6
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 7bb0cfb6cd | project=p-10d06528 no tuto
+#8 SON Son : le morceau joue (partie « F »).
+#8 > touche 294 888
+#8 DOIGT audio_cancel « Annuler »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE 7f5cec3747 | project=p-10d06528 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 295 579
+#9 DOIGT dans:audio_target « 2. B · Couplet »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 89360875e6 | project=p-10d06528 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 294 927
+#10 DOIGT audio_record_0 «  Enregistrer »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE 7244d113c5 | project=p-10d06528 no tuto
+#11 SON Son : le morceau joue (partie « B »).
+#11 > attends 17
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE cd1c06fc17 | project=p-10d06528 no tuto
+#12 SON Son : le morceau joue (partie « E »).
+#12 > touche 294 804
+#12 DOIGT audio_stop « Arrêter et garder »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE b174e4449f | project=p-10d06528 no tuto
+#13 SON Son : rien ne joue.
+#13 > glisse 294 880 294 480
+#13 DOIGT rien
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE ccfb836692 | project=p-10d06528 no tuto
+#14 SON Son : rien ne joue.
+#14 > glisse 294 880 294 380
+#14 DOIGT rien
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE ccfb836692 | project=p-10d06528 no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 100 740 100 350
+#15 DOIGT record_count_in « Décompte : 1 mesure »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE d2cdb880b6 | project=p-10d06528 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 335 1062
+#16 DOIGT thumb_play « Jouer le morceau »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 8ed8eed4af | project=p-10d06528 no tuto
+#17 SON Son : le morceau joue (partie « E »).
+#17 > attends 14
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 433483eafc | project=p-10d06528 no tuto
+#18 SON Son : le morceau joue (partie « F »).
+#18 > touche 236 114
+#18 DOIGT top_position « Refrain »
+#19 ROUTE dialogue:play_from_menu | MODE pro | EMPREINTE cb38c7d7ce | project=p-10d06528 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 > touche 328 234
+#19 DOIGT play_from_1 « 2 · Couplet »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE 2e72745185 | project=p-10d06528 no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 > attends 12
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 1afb202c59 | project=p-10d06528 no tuto
+#21 SON Son : le morceau joue (partie « B »).
+#21 > attends 5
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE c6c5bce23e | project=p-10d06528 no tuto
+#22 SON Son : le morceau joue (partie « B »).
+#22 > touche 335 1062
+#22 DOIGT thumb_play « Arrêter »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 8fb8bc901b | project=p-10d06528 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 100 400 100 850
+#23 DOIGT rien (texte « Prise 1 · 22,5 s »)
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE ba6dfcbe54 | project=p-10d06528 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 294 602
+#24 DOIGT audio_record_0 «  Nouvelle prise »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 98261e64bc | project=p-10d06528 no tuto
+#25 SON Son : le morceau joue (partie « B »).
+#25 > attends 5
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE dab5b0a404 | project=p-10d06528 no tuto
+#26 SON Son : le morceau joue (partie « B »).
+#26 > touche 294 1158
+#26 DOIGT tab_Mix « Mix »
+#27 ROUTE console/tab_Mix | MODE pro | EMPREINTE 633ba47b2e | project=p-10d06528 no tuto
+#27 SON Son : le morceau joue (partie « B »).
+#27 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#27 > touche 456 42
+#27 DOIGT top_record
+#28 ROUTE console/tab_Mix | MODE pro | EMPREINTE deb31db398 | project=p-10d06528 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 174 1158
+#28 DOIGT tab_Sons « Sons »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 012aa97750 | project=p-10d06528 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 60 840 60 340
+#29 DOIGT rien
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 9dc0a2d08a | project=p-10d06528 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 141 652
+#30 DOIGT audio_take_0_1 « Prise 1 · 22,5 s »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE a8986d0f1a | project=p-10d06528 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 260 730
+#31 DOIGT audio_take_forget_0_2
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE d4765e75cd | project=p-10d06528 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 543 763 412 763
+#32 DOIGT dans:audio_trim_0 « Fin de plage »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE cf8e3a31c3 | project=p-10d06528 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 175 847
+#33 DOIGT dans:audio_track_0 « Garder la sélection »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE da9d38e502 | project=p-10d06528 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 100 545 100 60
+#34 DOIGT rien (texte « Prise 1 · 17,5 s »)
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 3b53c1dfc8 | project=p-10d06528 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 174 935
+#35 DOIGT audio_play_from_0 « ▶ Depuis ma prise »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 887d64e77b | project=p-10d06528 no tuto
+#36 SON Son : le morceau joue (partie « B »).
+#36 > attends 8
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 68acebe199 | project=p-10d06528 no tuto
+#37 SON Son : le morceau joue (partie « B »).
+#37 > glisse 100 740 100 200
+#37 DOIGT rien (texte « Ta prise commence dans la partie 2. B ·  »)
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 55f701bc09 | project=p-10d06528 no tuto
+#38 SON Son : le morceau joue (partie « B »).
+#38 > glisse 40 860 40 360
+#38 DOIGT rien
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 00e4567ed3 | project=p-10d06528 no tuto
+#39 SON Son : le morceau joue (partie « B »).
+#39 LAYOUT CONTRAST « La musique repart du début de la partie ; seul ce passage est remplacé, la prise entière reste dans les prises. » 4.39:1 (needs 4.5:1, 13 sp)
+#39 LAYOUT TARGET « 0 ms » 34 x 17 dp (touch 48 x 48)
+#39 > glisse 30 900 30 400
+#39 DOIGT rien
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE fc823cf885 | project=p-10d06528 no tuto
+#40 SON Son : le morceau joue (partie « B »).
+#40 > touche 294 831
+#40 DOIGT audio_add «   Piste audio »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE f38a5e49cd | project=p-10d06528 no tuto
+#41 SON Son : le morceau joue (partie « E »).
+#41 > glisse 30 840 30 440
+#41 DOIGT rien
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE c147cac77d | project=p-10d06528 no tuto
+#42 SON Son : le morceau joue (partie « E »).
+#42 > touche 294 636
+#42 DOIGT audio_import_1 « Fichier son »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE d2a7b508d3 | project=p-10d06528 no tuto
+#43 SON Son : le morceau joue (partie « E »).
+#43 > touche 147 1062
+#43 DOIGT thumb_undo « Annuler la dernière action »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 65f2e854db | project=p-10d06528 no tuto
+#44 SON Son : le morceau joue (partie « F »).
+#44 > touche 335 1062
+#44 DOIGT thumb_play « Arrêter »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 90ee043e5a | project=p-10d06528 no tuto
+#45 SON Son : rien ne joue.
+#45 > retour
+#45 RETOUR
+#46 ROUTE launch | MODE pro | EMPREINTE 4ec4622fad | project=p-10d06528 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 485 1164
+#46 DOIGT scroll_hint « ↓ 4 autres »
+#47 ROUTE launch | MODE pro | EMPREINTE 280ef92d19 | project=p-10d06528 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 294 1200
+#47 DOIGT launch_voice « Enregistrer ma voix ou ma guitare »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 18a5ddb1fa | project=p-10d06528 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 193 456
+#48 DOIGT audio_target_scene « La partie F · Pré-refrain 2 »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 4352fe447d | project=p-10d06528 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 294 807
+#49 DOIGT audio_record_0 «  Nouvelle prise »
+#50 ROUTE audio_tracks/tab_Sons | MODE pro | EMPREINTE fb381b86d5 | project=p-10d06528 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#50 > attends 6
+#51 ROUTE audio_tracks/tab_Sons | MODE pro | EMPREINTE 0edcc8854c | project=p-10d06528 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > retour
+#51 RETOUR
+#52 ROUTE launch | MODE pro | EMPREINTE 10d1824870 | project=p-10d06528 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 294 294
+#52 DOIGT launch_continue « Continuer »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 148c0ad0b5 | project=p-10d06528 no tuto
+#53 SON Son : rien ne joue.
+#53 > glisse 40 860 40 340
+#53 DOIGT rien
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 6bde40a4a6 | project=p-10d06528 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 137 635
+#54 DOIGT audio_take_0_1 « Prise 1 · 17,5 s »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 8bd1f5579a | project=p-10d06528 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 40 774 40 280
+#55 DOIGT rien
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 057fe722a3 | project=p-10d06528 no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 40 740 40 1234
+#56 DOIGT rien
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE 8bd1f5579a | project=p-10d06528 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 438 551
+#57 DOIGT audio_alone_0 « Écouter « Audio 1 » seul, en boucle »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 6e7d60cc4d | project=p-10d06528 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > attends 3
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 7fbbf22ae8 | project=p-10d06528 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 260 713
+#59 DOIGT audio_take_forget_0_2
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE fb33001d1a | project=p-10d06528 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 147 1062
+#60 DOIGT thumb_undo « Annuler la dernière action »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE 8d623b7b83 | project=p-10d06528 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 294 1158
+#61 DOIGT tab_Mix « Mix »
+#62 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2778181769 | project=p-10d06528 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 423 948
+#62 DOIGT rien
+#63 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2778181769 | project=p-10d06528 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 174 1158
+#63 DOIGT tab_Sons « Sons »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 0a2536ce01 | project=p-10d06528 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 40 860 40 340
+#64 DOIGT rien
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 70870546a5 | project=p-10d06528 no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 40 715 40 1235
+#65 DOIGT rien
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 0a2536ce01 | project=p-10d06528 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 438 551
+#66 DOIGT audio_alone_0 « Écouter « Audio 1 » seul, en boucle »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 790b3fe46a | project=p-10d06528 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > attends 9
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 616a8905d9 | project=p-10d06528 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 260 713
+#68 DOIGT audio_take_forget_0_2
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE b7ad74098b | project=p-10d06528 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > attends 3
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE fb33001d1a | project=p-10d06528 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 335 1062
+#70 DOIGT thumb_play « Arrêter »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 87e43d3338 | project=p-10d06528 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 306 42
+#71 DOIGT top_mode « Mode Pro. Toucher pour changer de mode. »
+#72 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 7176844a61 | project=p-10d06528 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « Pour débuter : 5 onglets, de gros boutons et des mots de tous les jours. » 3.30:1 (needs 4.5:1, 16 sp)
+#72 > touche 294 585
+#72 DOIGT mode_card_simple « Simple »
+#73 ROUTE audio_tracks | MODE simple | EMPREINTE 7962697ff4 | project=p-10d06528 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 111 180
+#73 DOIGT remix_back «  Mon morceau »
+#74 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 20e0e834ed | project=p-10d06528 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 519 1062
+#74 DOIGT thumb_more « Plus de choix »
+#75 ROUTE plus | MODE simple | EMPREINTE 4314b837db | project=p-10d06528 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 107 504
+#75 DOIGT plus_voice « Enregistrer ma voix »
+#76 ROUTE audio_tracks | MODE simple | EMPREINTE 7962697ff4 | project=p-10d06528 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 440 675
+#76 DOIGT help_Piste audio « Qu'est-ce que « Piste audio » ? »
+#76 AIDE help_Piste
+#77 ROUTE dialogue:« Piste audio » | MODE simple | EMPREINTE e11d6440ce | project=p-10d06528 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « Compris » 2.91:1 (needs 4.5:1, 14 sp)
+#77 > touche 489 753
+#77 DOIGT #9608 « Compris »
+#78 ROUTE audio_tracks | MODE simple | EMPREINTE 7962697ff4 | project=p-10d06528 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 543 114
+#78 DOIGT help_labels_button « Étiqueter l'écran »
+#78 AIDE help_labels_button
+#79 ROUTE help_labels | MODE simple | EMPREINTE 0f955bb879 | project=p-10d06528 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT OVERLAP « Tempo » over « Jouer, enregistrer » (35 x 13 dp)
+#79 LAYOUT OVERLAP « Jouer cette partie » over « Fichier ou vidéo » (102 x 18 dp)
+#79 LAYOUT OVERLAP « Parties et pistes » over the touchable « Annuler la dernière action » (56 x 18 dp)
+#79 LAYOUT OVERLAP « Parties et pistes » over the touchable « Rétablir » (22 x 18 dp)
+#79 LAYOUT OVERLAP « Rythme » over the touchable « Jouer le morceau Jouer le morceau » (48 x 18 dp)
+#79 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Tempo : 116 battements par minute Change » (62 x 18 dp)
+#79 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Plus de choix » (38 x 18 dp)
+#79 LAYOUT OVERLAP « Volumes » over the touchable « Tempo : 116 battements par minute Change » (55 x 16 dp)
+#79 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « Ouvrir le Guide replié » (139 x 9 dp)
+#79 LAYOUT OVERLAP « 🐞 Signaler un bug » over the touchable « Ouvrir le Guide replié » (108 x 9 dp)
+#79 > touche 169 968
+#79 DOIGT help_labels_hide « Masquer les étiquettes »
+#79 AIDE help_labels_hide
+#80 ROUTE audio_tracks | MODE simple | EMPREINTE 7962697ff4 | project=p-10d06528 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 519 1062
+#80 DOIGT thumb_more « Plus de choix »
+#81 ROUTE plus | MODE simple | EMPREINTE 4314b837db | project=p-10d06528 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 294 630
+#81 DOIGT tool_Aide « Aide »
+#82 ROUTE help_page | MODE simple | EMPREINTE 02e6f5d917 | project=p-10d06528 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 294 630
+#82 DOIGT help_steps « Ouvrir le Guide de mon morceau »
+#82 AIDE help_steps
+#83 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE bb097aaa84 | project=p-10d06528 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT CONTRAST « Il tient son rôle : on passe au suivant. » 4.43:1 (needs 4.5:1, 13 sp)
+#83 > touche 146 996
+#83 DOIGT guide_more_below « ↓ La suite »
+#84 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 89dc9baad0 | project=p-10d06528 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « Changer le son » over the touchable « Tempo : 116 battements par minute Change » (43 x 4 dp)
+#84 LAYOUT OVERLAP « Changer le son » over the touchable « Jouer depuis une partie » (42 x 4 dp)
+#84 > glisse 200 940 200 560
+#84 DOIGT rien (texte « Il tient son rôle : on passe au suivant. »)
+#85 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 28180aa53f | project=p-10d06528 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT CONTRAST « ↗ » 3.38:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « La fiche de la piste « Kick » » 3.91:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « Autre idée de son » 3.97:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « ↗ » 3.44:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « Où il joue » 4.02:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « ↗ » 3.50:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « Garder ce son dans mes favoris » 4.05:1 (needs 4.5:1, 14 sp)
+#85 > touche 146 996
+#85 DOIGT guide_more_below « ↓ La suite »
+#86 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0d2eba2bb8 | project=p-10d06528 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 441 996
+#86 DOIGT guide_card_below « ↓ La carte »
+#87 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 560c06b71e | project=p-10d06528 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT CUT « La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » ellipsized (« … »)
+#87 LAYOUT CONTRAST « ↗ » 1.45:1 (needs 4.5:1, 14 sp)
+#87 LAYOUT CONTRAST « Où il joue » 1.68:1 (needs 4.5:1, 14 sp)
+#87 > touche 441 996
+#87 DOIGT guide_card_below « ↓ La carte »
+#88 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE debaa85a87 | project=p-10d06528 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « 3/5 » 2.03:1 (needs 3.0:1, 14 sp)
+#88 LAYOUT CONTRAST « L'arrangement » 1.86:1 (needs 4.5:1, 16 sp)
+#88 > glisse 294 900 294 620
+#88 DOIGT guide_stage_1 « 0/7 »
+#89 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ca22df1a20 | project=p-10d06528 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 294 695
+#89 DOIGT guide_stage_4 « 3/5 »
+#90 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 026ac2fc0e | project=p-10d06528 no tuto
+#90 SON Son : rien ne joue.
+#90 LAYOUT CONTRAST « Un petit silence avant le grand moment · déjà en place » 2.03:1 (needs 4.5:1, 14 sp)
+#90 > glisse 294 900 294 600
+#90 DOIGT guide_item_arr.bass « ○ »
+#91 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 98af7a7841 | project=p-10d06528 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « ✓ » 3.58:1 (needs 4.5:1, 16 sp)
+#91 > touche 294 950
+#91 DOIGT guide_further_toggle « Aller plus loin »
+#92 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e83fda026e | project=p-10d06528 no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 294 900 294 560
+#92 DOIGT guide_stage_7 « 0/2 »
+#93 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 1030ddf0e5 | project=p-10d06528 no tuto
+#93 SON Son : rien ne joue.
+#93 LAYOUT CONTRAST « Le mouvement » 3.99:1 (needs 4.5:1, 16 sp)
+#93 > glisse 294 900 294 560
+#93 DOIGT guide_stage_3 « 0/8 »
+#94 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 43d1c902a1 | project=p-10d06528 no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT CONTRAST « 0/2 » 1.25:1 (needs 3.0:1, 14 sp)
+#94 LAYOUT CONTRAST « Partager le morceau » 1.44:1 (needs 4.5:1, 16 sp)
+#94 > touche 294 753
+#94 DOIGT guide_stage_2 « ✓ »
+#95 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9fe73563e8 | project=p-10d06528 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 294 900 294 620
+#95 DOIGT guide_stage_3 « 0/8 »
+#96 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 115ac77695 | project=p-10d06528 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « Aller plus loin » 3.60:1 (needs 4.5:1, 16 sp)
+#96 LAYOUT CONTRAST « 15 étapes de plus » 2.65:1 (needs 4.5:1, 13 sp)
+#96 > glisse 294 580 294 900
+#96 DOIGT guide_stage_0 « ✓ »
+#97 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9fd89e3c94 | project=p-10d06528 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 294 617
+#97 DOIGT guide_item_arr.yours « ○ »
+#98 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c315de7e83 | project=p-10d06528 no tuto
+#98 SON Son : rien ne joue.
+#98 LAYOUT CONTRAST « CHAPITRE 4 · L'ARRANGEMENT » 4.30:1 (needs 4.5:1, 12 sp)
+#98 LAYOUT CONTRAST « ↗ » 2.65:1 (needs 4.5:1, 14 sp)
+#98 LAYOUT CONTRAST « Un fill à moi » 2.98:1 (needs 4.5:1, 14 sp)
+#98 > glisse 294 920 294 640
+#98 DOIGT guide_open_fill « Montrer le bouton : Un fill à moi »
+#99 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE cdecc127be | project=p-10d06528 no tuto
+#99 SON Son : rien ne joue.
+#99 LAYOUT CONTRAST « C'est fait » 1.40:1 (needs 3.0:1, 16 sp)
+#99 LAYOUT CONTRAST « Un fill à moi » 3.89:1 (needs 4.5:1, 14 sp)
+#99 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#99 LAYOUT CONTRAST « Ma voix ou un bruit à moi » 3.95:1 (needs 4.5:1, 14 sp)
+#99 LAYOUT CONTRAST « ↗ » 3.47:1 (needs 4.5:1, 14 sp)
+#99 LAYOUT CONTRAST « Un son de mes favoris » 4.02:1 (needs 4.5:1, 14 sp)
+#99 LAYOUT CONTRAST « Un petit roulement de batterie à la fin d'une partie, pour annoncer la suivante. » 3.69:1 (needs 4.5:1, 13 sp)
+#99 > touche 294 761
+#99 DOIGT guide_open_voice « Montrer le bouton : Ma voix ou un bruit  »
+#100 ROUTE audio_tracks | MODE simple | EMPREINTE 06c656c9e2 | project=p-10d06528 no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT OVERLAP «  Nouvelle prise » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (102 x 16 dp)
+#100 LAYOUT OVERLAP « Compris » floats over the touchable « Fichier son » (96 x 26 dp)
+#100 LAYOUT CONTRAST «   Décompte : 1 mesure » 4.37:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST « Effets de cette piste » 4.37:1 (needs 4.5:1, 14 sp)
+#100 > touche 468 870
+#100 DOIGT guide_spot_close « Compris »
+#101 ROUTE audio_tracks | MODE simple | EMPREINTE 7962697ff4 | project=p-10d06528 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 294 759
+#101 DOIGT audio_record_0 «  Nouvelle prise »
+#102 ROUTE audio_track_0 | MODE simple | EMPREINTE 98ee2629ee | project=p-10d06528 no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 > attends 4
+#103 ROUTE audio_track_0 | MODE simple | EMPREINTE f0d429eb71 | project=p-10d06528 no tuto
+#103 SON Son : la musique du projet joue en boucle.
+#103 > touche 294 822
+#103 DOIGT rien
+#104 ROUTE audio_track_0 | MODE simple | EMPREINTE 2c1120b4b5 | project=p-10d06528 no tuto
+#104 SON Son : la musique du projet joue en boucle.
+#104 > touche 368 42
+#104 DOIGT top_mode « Mode Simple. Toucher pour changer de mod »
+#105 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE d8be9d1ddf | project=p-10d06528 no tuto
+#105 SON Son : la musique du projet joue en boucle.
+#105 LAYOUT CONTRAST « Simple » 2.91:1 (needs 3.0:1, 24 sp)
+#105 LAYOUT CONTRAST « Pour débuter : 5 onglets, de gros boutons et des mots de tous les jours. » 3.02:1 (needs 4.5:1, 16 sp)
+#105 LAYOUT CONTRAST « Fermer » 3.71:1 (needs 4.5:1, 14 sp)
+#105 > touche 294 813
+#105 DOIGT mode_card_pro « Pro »
+#106 ROUTE audio_tracks/tab_Sons | MODE pro | EMPREINTE 361dfb9dea | project=p-10d06528 no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > glisse 294 880 294 400
+#106 DOIGT rien
+#107 ROUTE audio_track_0/tab_Sons | MODE pro | EMPREINTE b3d9251ea1 | project=p-10d06528 no tuto
+#107 SON Son : la musique du projet joue en boucle.
+#107 > touche 294 366
+#107 DOIGT audio_cancel « Annuler »
+#108 ROUTE dialogue:audio_cancel_confirm | MODE pro | EMPREINTE 121f5a9f11 | project=p-10d06528 no tuto
+#108 SON Son : la musique du projet joue en boucle.
+#108 > touche 335 1062
+#108 DOIGT rien
+#109 ROUTE audio_track_0/tab_Sons | MODE pro | EMPREINTE 2ceed56903 | project=p-10d06528 no tuto
+#109 SON Son : la musique du projet joue en boucle.
+#109 > touche 294 366
+#109 DOIGT audio_cancel « Annuler »
+#110 ROUTE dialogue:audio_cancel_confirm | MODE pro | EMPREINTE cd40bfafbb | project=p-10d06528 no tuto
+#110 SON Son : la musique du projet joue en boucle.
+#110 > touche 409 708
+#110 DOIGT audio_cancel_confirm « Jeter la prise »
+#111 ROUTE tab_Sons | MODE pro | EMPREINTE 8066ef3a6e | project=p-10d06528 no tuto
+#111 SON Son : rien ne joue.
+#111 > fin
+#111 BENCH-VERDICT ok where=seat.fin
+#111 FIN : fin

@@ -1,0 +1,64 @@
+Écran 70 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « دروب المازورة 71/96 » ▾ @ 353,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+texte « المستويات » @ 510,222
+bouton « ? » @ 447,222
+icône (étincelles) «  مؤثرات الباد » @ 111,222
+texte « مرّر فيدر للمستوى؛ اضغط على اسم مسار لمؤثراته ومنحنياته. » @ 343,268
+texte « الطبول » @ 504,343
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 531,426
+bouton (casque) [état « متوقف »] @ 477,426
+curseur [état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 504,517] @ 504,597
+texte « ⁦+0.0⁩ » @ 504,748
+icône (étincelles) « 3 » @ 522,786
+image (courbe) @ 488,786
+texte « 1 » @ 470,786
+texte « Acid 303 » @ 384,343
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 411,426
+bouton (casque) [état « متوقف »] @ 357,426
+curseur [état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 384,517] @ 384,597
+texte « ⁦+0.0⁩ » @ 384,748
+texte « باص » @ 264,343
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 291,426
+bouton (casque) [état « متوقف »] @ 237,426
+curseur [état « ⁦-5.0 dB⁩ », à 59 %, poignée @ 264,570] @ 264,597
+texte « ⁦-5.0⁩ » @ 264,748
+icône (étincelles) « 4 » @ 284,786
+image (courbe) @ 250,786
+texte « 2 » @ 231,786
+texte « ستابات » @ 144,343
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 171,426
+bouton (casque) [état « متوقف »] @ 117,426
+curseur [état « ⁦+2.1 dB⁩ », à 90 %, poignée @ 144,490] @ 144,597
+texte « ⁦+2.1⁩ » @ 144,748
+icône (étincelles) « 7 » @ 164,786
+image (courbe) @ 131,786
+texte « 2 » @ 112,786
+texte « اللحن » [coupé] @ 70,343
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 70,426
+bouton › « عرض أصواتها » @ 504,852
+bouton › @ 42,589
+image (courbe) @ 0,0
+texte « المنحنيات والمؤثرات » [coupé] @ 404,943
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » [sélectionné] @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

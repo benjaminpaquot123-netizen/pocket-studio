@@ -1,0 +1,102 @@
+Écran 69 (588x1278)
+icône ← @ 42,36
+bouton ■ @ 123,36
+icône − @ 210,36
+texte « 124 BPM » @ 282,36
+icône + @ 354,36
+texte « 2.3 compasso » @ 447,36
+bouton « Fim » @ 540,36
+texte « REC 0:03 · compasso 2 » @ 166,90
+texte « ■ Fim » @ 523,115
+texte « Pads gravados, o M não: para um break, use ■. » @ 253,127
+bouton « Disparar em 1 compasso » @ 155,199
+bouton « ? » @ 320,199
+icône − @ 128,274
+icône + @ 216,274
+texte « Casas » @ 59,274
+texte « 8 » @ 172,274
+texte « Bateria » @ 153,338
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 153,374
+texte « Acid 303 » @ 274,338
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 274,374
+texte « Synth » @ 395,338
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 395,374
+texte « Pads live » @ 516,338
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 516,374
+bouton « ? » @ 51,358
+bouton « A » @ 51,428
+dessin @ 153,428
+dessin « Acid 303 · A · vazio » @ 274,428
+dessin @ 395,428
+dessin [allumé] @ 516,428
+bouton « B » @ 51,479
+dessin @ 153,479
+dessin « Acid 303 · B · vazio » @ 274,479
+dessin @ 395,479
+dessin @ 516,479
+bouton « C » @ 51,530
+dessin @ 153,530
+dessin « Acid 303 · C · vazio » @ 274,530
+dessin @ 395,530
+dessin @ 516,530
+bouton « D » @ 51,581
+dessin @ 153,581
+dessin « Acid 303 · D · vazio » @ 274,581
+dessin @ 395,581
+dessin @ 516,581
+bouton « E » @ 51,632
+dessin @ 153,632
+dessin « Acid 303 · E · vazio » @ 274,632
+dessin @ 395,632
+dessin @ 516,632
+bouton « F » [coupé] @ 51,665
+dessin [coupé] @ 153,665
+dessin « Acid 303 · F · vazio » [coupé] @ 274,665
+dessin [coupé] @ 395,665
+dessin [coupé] @ 516,665
+texte « Seu primeiro loop está tocando. Toque em um ponto para adicionar um som ali. » @ 333,538
+bouton « ■ Tudo » @ 51,709
+bouton « ■ » @ 153,709
+bouton « ■ » @ 274,709
+bouton « ■ » @ 395,709
+bouton « ■ » @ 516,709
+texte « Blocos » @ 55,796
+texte « Pads » @ 127,796
+bouton « Efeitos » [sélectionné] @ 203,796
+texte « Notas » @ 283,796
+texte « Acid 303 » @ 368,796
+icône (quatre coins rentrés) @ 462,796
+icône ⌄ @ 540,796
+bouton (flèche en rond) @ 51,877
+bouton (cadenas ouvert) [état « os efeitos param quando o dedo sai »] @ 135,877
+bouton (roue dentée) @ 219,877
+bouton « Filtro DJ » @ 328,877
+bouton « Espaço » @ 455,877
+texte « Faixas: » [coupé] @ 551,877
+texte « Toque » @ 66,955
+bouton « Sustentado » [sélectionné] @ 191,955
+texte « Repetir » @ 328,955
+texte « Dub » @ 425,955
+texte « Subida » @ 515,955
+bouton @ 104,1039
+texte « Freada » @ 104,1039
+bouton @ 294,1039
+texte « Rewind » @ 294,1039
+bouton @ 484,1039
+texte « Ao contrário » @ 484,1039
+bouton @ 104,1135
+texte « Picador » @ 104,1135
+bouton @ 294,1135
+texte « Meio tempo » @ 294,1135
+bouton @ 484,1135
+texte « Saída em eco » @ 484,1135
+bouton @ 104,1199
+texte « Sem graves » @ 104,1199
+bouton @ 294,1199
+texte « Sem médios » @ 294,1199
+bouton @ 484,1199
+texte « Sem agudos » @ 484,1199
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

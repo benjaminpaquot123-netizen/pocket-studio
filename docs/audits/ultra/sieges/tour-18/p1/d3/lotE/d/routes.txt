@@ -1,0 +1,15 @@
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+cut_screen/tab_Sons
+dialogue:cut_auto_0
+live_side_by_side/tab_Live
+workshop/tab_Sons
+timeline_grid/tab_Structure
+tab_Structure
+dialogue:« Coupes et aimant »
+dialogue:cut_pads_again
+mixer/tab_Mix
+plus/tab_Plus
+launch

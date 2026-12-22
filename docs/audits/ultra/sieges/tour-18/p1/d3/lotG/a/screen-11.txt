@@ -1,0 +1,12 @@
+Écran 11 (540x1170)
+texte « Mes projets » @ 383,90
+icône (maison) «  Accueil » @ 131,90
+bouton (étincelles) «   Fais-moi un morceau » @ 270,252
+bouton + «   Nouveau morceau : style, démo ou vide » @ 270,410
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 270,558
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 239,753
+bouton « ? » @ 491,753
+bouton « Mon premier rythme (copie) à l'instant · 120 BPM · Boucle de 1 mes. » [coupé] @ 270,939
+icône ⋮ [coupé] @ 486,905
+bouton « Mon premier rythme OUVERT à l'instant · 120 BPM · Boucle de 1 mes. » [coupé] @ 270,1079
+icône ⋮ [coupé] @ 486,1148

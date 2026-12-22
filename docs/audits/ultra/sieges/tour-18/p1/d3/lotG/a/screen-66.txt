@@ -1,0 +1,6 @@
+Écran 66 (540x1170)
+texte « Renommer » @ 176,421
+champ « Nom du morceau 38/40 » contenu « Mon premier rythme ( (avant la séance) » @ 270,574
+icône ✕ @ 468,557
+texte « Annuler » @ 303,744
+texte « OK » @ 456,744

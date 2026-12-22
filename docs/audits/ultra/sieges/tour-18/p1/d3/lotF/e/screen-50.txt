@@ -1,0 +1,74 @@
+Écran 50 (900x1509)
+icône ← @ 42,42
+bouton ▶ @ 123,42
+icône − @ 363,42
+texte « 124 Tempo » @ 438,42
+icône + @ 513,42
+texte « ■ Arrêté » @ 759,42
+texte « REC » @ 852,42
+bouton « ? » @ 855,114
+texte « Touche ● pour enregistrer ta prise. » @ 450,192
+icône − @ 764,285
+icône + @ 852,285
+texte « Cases » @ 695,285
+texte « 8 » @ 808,285
+bouton « Lancer à 1 mesure » @ 123,285
+bouton « ? » @ 256,285
+texte « Batterie » @ 231,356
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 231,411
+texte « Acid 303 » @ 420,356
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 420,411
+texte « Synthé » @ 609,356
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 609,411
+bouton « ? » @ 72,390
+bouton « A » @ 72,496
+dessin @ 231,496
+dessin « Acid 303 · A · vide » @ 420,496
+dessin @ 609,496
+bouton « B » @ 72,580
+dessin @ 231,580
+dessin « Acid 303 · B · vide » @ 420,580
+dessin @ 609,580
+bouton « C » @ 72,664
+dessin @ 231,664
+dessin « Acid 303 · C · vide » @ 420,664
+dessin @ 609,664
+bouton « D » @ 72,748
+dessin @ 231,748
+dessin « Acid 303 · D · vide » @ 420,748
+dessin @ 609,748
+bouton « E » @ 72,832
+dessin @ 231,832
+dessin « Acid 303 · E · vide » @ 420,832
+dessin @ 609,832
+bouton « F » @ 72,916
+dessin @ 231,916
+dessin « Acid 303 · F · vide » @ 420,916
+dessin @ 609,916
+bouton « G » @ 72,1000
+dessin @ 231,1000
+dessin « Acid 303 · G · vide » @ 420,1000
+dessin @ 609,1000
+bouton « H » @ 72,1084
+dessin @ 231,1084
+dessin « Acid 303 · H · vide » @ 420,1084
+dessin @ 609,1084
+bouton « ■ Tout » @ 72,1167
+bouton « ■ » @ 231,1167
+bouton « ■ » @ 420,1167
+bouton « ■ » @ 609,1167
+icône (quatre carrés) « Briques » [sélectionné] @ 110,1275
+icône (neuf points) « Pads » @ 288,1275
+icône (étincelles) « Effets et 303 » @ 466,1275
+icône ♪ « Notes » @ 645,1275
+icône (quatre coins) @ 771,1275
+icône ⌃ @ 843,1275
+onglet (lignes et note) « Mon morceau » @ 85,1389
+onglet (quatre carrés) « Rythme » @ 268,1389
+onglet (touches de piano) « Clavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Partager » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

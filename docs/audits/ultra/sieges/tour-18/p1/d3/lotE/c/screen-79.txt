@@ -1,0 +1,11 @@
+Écran 79 (588x1278)
+icône (maison) «  Ana sayfa » @ 108,54
+texte « Projelerim » @ 384,54
+bouton (étincelles) «   Bana bir parça yap » @ 294,147
+bouton + «   Yeni şarkı: stil, demo ya da boş » @ 294,243
+bouton (boîte, flèche vers le haut) « Şarkı içe aktar (.zip) » › @ 294,339
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,438
+bouton « ? » @ 548,438
+bouton « İlk ritmim AÇIK 1 dk önce · 120 BPM · 20 ölçü · 0:40 · remix » @ 294,577
+icône ⋮ @ 534,578
+icône (trois points reliés) « Şarkımı paylaş » @ 156,609

@@ -1,0 +1,7 @@
+Écran 80 (1200x540)
+texte « Teil zum Bearbeiten » @ 713,89
+texte « A · Groove » @ 720,146
+icône ✓ « B · Break » @ 720,218
+texte « C · Drop » @ 720,290
+icône + « Neuer leerer Teil » @ 720,364
+icône (crayon) « Umbenennen » @ 720,436

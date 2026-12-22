@@ -1,0 +1,28 @@
+Écran 39 (588x1278)
+dessin @ 294,104
+texte « Paylaşmaya hazır mısın? » @ 224,161
+icône ✕ @ 522,182
+bouton « ↓ Devamı aşağıda » @ 142,206
+image ⚠ @ 45,259
+texte « Şarkı parçanın sonunu 0:34 aşıyor: sonu kesilecek. » @ 316,272
+bouton « Parçayı uzat » @ 174,350
+bouton « Şarkıyı sonda kes » @ 413,350
+champ « Ad » contenu « İlk ritmim » @ 294,453
+icône ✕ @ 522,460
+texte « 0:06 » @ 66,540
+texte « 2 bölüm » @ 157,545
+bouton ▶ «  Dinle » @ 479,575
+texte « Seviye: −8,0, yüksek, kulüp müziği gibi » @ 209,573
+texte « ayrıntılar » @ 291,609
+bouton « ? » @ 366,608
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,684
+bouton « Streaming » @ 322,774
+bouton « Kulüp » [sélectionné] @ 462,774
+texte « Hedef ses yüksekliği » @ 133,774
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,873
+bouton « WAV · en yüksek kalite » @ 170,954
+image (i dans un rond) @ 42,1041
+texte « "Ma chanson préférée" sahiplerine aittir: bu remiksi kişisel kullanım için sakla. » @ 310,1041
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

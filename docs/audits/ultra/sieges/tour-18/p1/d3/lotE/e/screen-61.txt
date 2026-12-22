@@ -1,0 +1,43 @@
+Écran 61 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « 简单 » @ 332,42
+icône ● @ 412,42
+bouton ▶ « 这个段落 » @ 489,42
+bouton « 165 速度 » @ 46,123
+texte « 律动 第 17/96 小节 » @ 171,123
+bouton « ? » @ 495,123
+texte « 混音 » @ 55,202
+texte «  · Jungle » @ 150,202
+bouton « ? » @ 230,202
+bouton « ▶ 循环当前段落 » @ 141,275
+bouton « ↺ 全部复原 » @ 417,275
+bouton « ? » @ 287,275
+texte « 轮到你了：把该听清的调大，把碍事的调小。点 ▶ 单独听一条音轨。 » @ 273,376
+bouton « 鼓 ▸ » [état « 已关闭 »] @ 75,489
+curseur [état « 正常 », à 80 %, poignée @ 84,592] @ 84,675
+texte « 正常 » [coupé] @ 84,827
+texte « Acid 303 » @ 216,489
+curseur [état « 正常 », à 80 %, poignée @ 216,592] @ 216,675
+texte « 正常 » [coupé] @ 216,827
+texte « 贝斯 » @ 339,489
+curseur [état « 正常 », à 80 %, poignée @ 339,592] @ 339,675
+texte « 正常 » [coupé] @ 339,827
+texte « Pad » [coupé] @ 456,489
+curseur [coupé, état « 正常 », à 80 %, poignée @ 444,592] @ 444,675
+texte « 正常 » [coupé] @ 456,827
+bouton › @ 498,755
+bouton (boussole) « 向导  · 录一段旋律 29 % » ⌃ [état « 已收起 »] @ 270,868
+icône ↶ « 撤销 » @ 64,944
+icône ↷ « 重做 » @ 164,944
+bouton ▶ « 歌曲 » @ 264,944
+texte « 165 速度 » @ 370,944
+icône ⋮ « 更多 » @ 476,944
+onglet (lignes et note) « 我的歌曲 » @ 49,1047
+onglet (quatre carrés) « 节奏 » @ 160,1047
+onglet (touches de piano) « 键盘 » @ 271,1047
+onglet (curseurs) « 混音 » [sélectionné] @ 381,1047
+onglet (trois points reliés) « 分享 » @ 491,1047
+texte « ●  REC » @ 311,1140
+texte « ✎  记一笔 » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 137,1140

@@ -1,0 +1,9 @@
+Écran 96 (540x1170)
+texte « C'est prêt » @ 162,183
+texte « Pop-morceau-20261222-161526.m4a, une copie est aussi dans Musique › BenStudio. » @ 270,355
+texte « −10,6 LUFS intégrés · crête −1,9 dBTP » @ 270,525
+texte « M4A, 48 kHz, 256 kb/s · 3 min 43 s » @ 270,635
+texte « Cible : Auto (style) · −9 LUFS » @ 270,745
+texte « Écart avec la cible : −1,6 LU. » @ 270,855
+texte « Voir mes fichiers » @ 218,983
+texte « OK » @ 456,983

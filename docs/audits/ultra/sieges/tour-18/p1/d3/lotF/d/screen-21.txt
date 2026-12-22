@@ -1,0 +1,11 @@
+Écran 21 (588x1278)
+texte « Mettre Ma chanson préférée dans mon projet » @ 294,144
+texte « Où la mettre » [coupé] @ 151,280
+choix « Toute la chanson, à partir de la brique A » [sélectionné] @ 294,346
+choix « Seulement un passage » @ 294,444
+choix « Juste la voix sur mon beat » @ 294,542
+texte « Parties » @ 103,644
+interrupteur « Faire des briques avec ses parties Refrain » [coché] @ 294,760
+texte « Ton morceau va s'allonger pour durer autant que la chanson (0:40). » @ 294,944
+bouton « Mettre dans mon projet » @ 294,1104
+texte « Annuler » @ 458,1202

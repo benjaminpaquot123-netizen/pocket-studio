@@ -1,0 +1,82 @@
+Écran 88 (1920x1200)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 688,42
+texte « Pro » @ 1403,42
+icône ↶ @ 1475,42
+icône ↷ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « A mes. 1/20 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Structure » @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Plus » @ 60,541
+image (courbe) @ 0,0
+bouton « ? » @ 268,195
+icône (étincelles) «  Effets du pad » @ 897,196
+texte « Volumes » @ 201,196
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 562,236
+texte « Batterie » @ 204,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,391
+bouton (casque) [état « désactivé »] @ 231,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,482] @ 204,562
+texte « +0,0 » @ 204,713
+texte « Acid 303 » @ 324,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 297,391
+bouton (casque) [état « désactivé »] @ 351,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0,0 » @ 324,713
+texte « Synthé » @ 444,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 417,391
+bouton (casque) [état « désactivé »] @ 471,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0,0 » @ 444,713
+texte « Voix 1 » @ 564,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 537,391
+bouton (casque) [état « désactivé »] @ 591,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,482] @ 564,562
+texte « +0,0 » @ 564,713
+texte « Ma chanson préférée » @ 684,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 657,391
+bouton (casque) [état « désactivé »] @ 711,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,482] @ 684,562
+texte « +0,0 » @ 684,713
+bouton › « Voir ses sons » @ 204,786
+titre « LES 4 PISTES DE MA CHANSON PRÉFÉRÉE » @ 402,894
+texte « Toute la chanson passe par la tranche « Ma chanson préférée » du mixeur, avec ses effets. Ici, chaque piste a son volume, son casque (l'écouter seule) et son haut-parleur (la couper). » @ 574,964
+bouton (haut-parleur barré) [état « désactivé »] @ 897,1042
+bouton (casque) [état « désactivé »] @ 960,1042
+texte « Voix » @ 523,1044
+titre « COURBES » @ 1366,222
+bouton « ? » @ 1219,222
+bouton ● « Enregistrer » @ 1779,222
+texte « Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches). » @ 1465,297
+bouton + «  Automatiser un réglage » @ 1229,372
+bouton (vagues) «  Ce qui joue » @ 1528,372
+texte « Rien ne bouge encore. Idée : le filtre d'une nappe qui s'ouvre sur 8 mesures. » @ 1399,433
+titre « SORTIE GÉNÉRALE » @ 1193,531
+bouton « ? » @ 1312,531
+texte « Volume : — » @ 1465,577
+texte « Volume général » @ 1425,650
+texte « −6,0 dB » @ 1837,650
+curseur [état « −6,0 dB », à 60 %, poignée @ 1546,716] @ 1465,716
+texte « Pas de saturation : tout va bien. » @ 1465,777
+texte « Détails » @ 1104,839
+texte « Volume visé » @ 1112,909
+bouton « ? » @ 1193,908
+bouton « Auto (style) · −9 LUFS » @ 1189,978
+bouton « Club · −8 LUFS » @ 1435,978
+bouton « Streaming · −14 LUFS » @ 1678,978
+bouton « Apple Music · −16 LUFS » [coupé] @ 1198,1051
+bouton « Libre » [coupé] @ 1402,1051
+bouton « Désactivée » [coupé, sélectionné] @ 1543,1051
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

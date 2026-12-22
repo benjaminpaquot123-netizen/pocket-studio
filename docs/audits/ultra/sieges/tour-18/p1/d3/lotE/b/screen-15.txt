@@ -1,0 +1,8 @@
+Écran 15 (540x1170)
+bouton (étincelles) « Nouveau morceau Un style en une touche, ou « Fais-moi un morceau ». » → @ 270,185
+bouton (dossier ouvert) « Mes projets Ouvrir un autre morceau, le copier ou le renommer. » → @ 270,621
+bouton (quatre vagues) « Remix Séparation des pistes : batterie, basse, voix et le reste. » → [coupé] @ 270,991
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

@@ -1,0 +1,17 @@
+Écran 16 (540x1170)
+texte « 帮我做一首 » @ 116,40
+icône ✕ @ 498,59
+texte « 第 1 步：选一个风格 » @ 137,86
+bouton « 更换 » @ 373,141
+texte « 这首歌将使用简单模式。 » @ 163,141
+bouton « Dubstep 贝斯音乐 · 140 BPM 一个在仿佛慢动作播放的沉重节奏上“wob wob”的贝斯：原汁原味的 Dubstep，2005 年前后诞生于伦敦，比 Skrillex 的更暗、更慢。 参考： Skrillex – Scary Monsters and Nice Sprites (2010) » [coupé] @ 270,255
+icône ▶ [coupé] @ 57,198
+bouton « Liquid DnB 贝斯音乐 · 174 BPM 柔和温暖的 鼓 & 贝斯：同样快的节奏，但有爵士风的电钢琴和弦和圆润的贝斯。 参考： Netsky – Memory Lane (2010) » @ 270,439
+icône ▶ @ 57,390
+bouton « Neurofunk 贝斯音乐 · 174 BPM 最黑暗的 鼓 & 贝斯，科幻风格：像机器一样干的鼓，加上不停咆哮、扭曲的贝斯。 参考： Noisia – Stigma (2010) » @ 270,640
+icône ▶ @ 57,591
+bouton « Jungle 贝斯音乐 · 165 BPM 鼓 & 贝斯 的前身，90 年代中期：从老 Funk 唱片里切出来的鼓，非常快，配上来自雷鬼的深沉贝斯。 参考： M-Beat feat. General Levy – Incredible (1994) » @ 270,841
+icône ■ @ 57,792
+bouton « Riddim 贝斯音乐 · 140 BPM 精简到骨子里的 Dubstep：像机器人一样咆哮的贝斯，在静默之间重复同一小段乐句。鼓以半速敲击：感觉比它的速度慢一倍。 参考： Marshmello & Svdden Death – Sell Out (2019) » @ 270,1042
+icône ▶ @ 57,993
+bouton (micro) ⌄ « Hip-hop 7 种风格 » [coupé, état « 已关闭 »] @ 270,1159

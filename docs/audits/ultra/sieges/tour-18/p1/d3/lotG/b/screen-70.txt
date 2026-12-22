@@ -1,0 +1,5 @@
+Écran 70 (588x1278)
+texte « Terminar o take? » @ 180,543
+texte « Sair da página Live para o take e o escreve na música. » @ 294,621
+texte « Ficar » @ 409,723
+texte « Sair » @ 508,723

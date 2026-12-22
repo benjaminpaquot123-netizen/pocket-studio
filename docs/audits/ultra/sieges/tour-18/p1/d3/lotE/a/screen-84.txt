@@ -1,0 +1,64 @@
+Écran 84 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « مقدمة المازورة 81/96 » ▾ @ 353,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+texte « المستويات » @ 510,222
+bouton « ? » @ 447,222
+icône (étincelles) «  مؤثرات الباد » @ 111,222
+texte « مرّر فيدر للمستوى؛ اضغط على اسم مسار لمؤثراته ومنحنياته. » @ 343,268
+texte « ستابات » [coupé] @ 541,343
+bouton (haut-parleur et ondes) [coupé, allumé, état « يعمل »] @ 568,426
+bouton (casque) [état « متوقف »] @ 537,426
+curseur [coupé, état « ⁦+2.1 dB⁩ », à 90 %, poignée @ 546,490] @ 546,597
+texte « ⁦+2.1⁩ » [coupé] @ 557,748
+icône « 7 » (étincelles) [coupé] @ 567,786
+image (courbe) @ 551,786
+texte « 2 » @ 532,786
+texte « اللحن » @ 444,343
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 471,426
+bouton (casque) [état « متوقف »] @ 417,426
+curseur [état « ⁦-3.0 dB⁩ », à 67 %, poignée @ 444,550] @ 444,597
+texte « ⁦-3.0⁩ » @ 444,748
+icône (étincelles) « 5 » @ 464,786
+image (courbe) @ 431,786
+texte « 3 » @ 411,786
+texte « مضاعفة » @ 324,343
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 351,426
+bouton (casque) [état « متوقف »] @ 297,426
+curseur [état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 324,517] @ 324,597
+texte « ⁦+0.0⁩ » @ 324,748
+icône (étincelles) « 3 » @ 324,786
+texte « نسيج » @ 204,343
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 231,426
+bouton (casque) [état « متوقف »] @ 177,426
+curseur [état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 204,517] @ 204,597
+texte « ⁦+0.0⁩ » @ 204,748
+icône (étincelles) « 1 » @ 204,786
+texte « ريمكس » @ 84,343
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 111,426
+bouton (casque) [état « متوقف »] @ 57,426
+curseur [état « ⁦+0.0 dB⁩ », à 80 %, poignée @ 84,517] @ 84,597
+texte « ⁦+0.0⁩ » @ 84,748
+image (courbe) @ 0,0
+texte « المنحنيات والمؤثرات » [coupé] @ 404,943
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » [sélectionné] @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

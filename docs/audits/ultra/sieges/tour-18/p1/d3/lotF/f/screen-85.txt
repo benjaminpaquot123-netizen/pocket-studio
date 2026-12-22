@@ -1,0 +1,67 @@
+Écran 85 (1200x540)
+onglet (ligne brisée et points) « Struktur » @ 60,49
+onglet (touches de piano) « Sounds » @ 60,136
+onglet (curseurs) « Mix » @ 60,223
+onglet (neuf points) « Live » [sélectionné] @ 60,310
+onglet ⋮ « Mehr » @ 60,397
+icône ← @ 162,36
+bouton ■ @ 243,36
+icône − @ 576,36
+texte « 120 BPM » @ 648,36
+icône + @ 720,36
+texte « 50.3 Takt » @ 1059,36
+texte « REC » @ 1152,36
+icône (flèches en boucle) « Drop im Loop Takt 1/8 » [désactivé] @ 222,102
+bouton « ? » @ 1155,102
+bouton « Neue Version » @ 595,177
+bouton « Dahinter hinzufügen » [coupé] @ 762,177
+texte « Der Take: » @ 457,177
+icône − @ 980,177
+icône + @ 1068,177
+texte « Felder » @ 911,177
+texte « 8 » @ 1024,177
+bouton « Starten bei 1 Takt » @ 238,177
+bouton « ? » @ 365,177
+texte « Drums » @ 326,241
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 326,277
+texte « Acid 303 » @ 468,241
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 468,277
+texte « Synth » @ 610,241
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 610,277
+texte « Bass » @ 752,241
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 752,277
+texte « Melodie » @ 894,241
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 894,277
+texte « Melodie 2 » @ 1036,241
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 1036,277
+bouton « ? » @ 192,261
+bouton « A Groove » @ 192,339
+dessin @ 326,339
+dessin « Acid 303 · A · Groove · bereit » @ 468,339
+dessin @ 610,339
+dessin @ 752,339
+dessin @ 894,339
+dessin « Melodie 2 · A · Groove · bereit » @ 1036,339
+bouton « B Break » [coupé] @ 192,387
+dessin [coupé] @ 326,387
+dessin « Acid 303 · B · Break · bereit » [coupé] @ 468,387
+dessin [coupé] @ 610,387
+dessin [coupé] @ 752,387
+dessin [coupé] @ 894,387
+dessin « Melodie 2 · B · Break · bereit » [coupé] @ 1036,387
+bouton « ■ Alles » @ 192,438
+bouton « ■ » @ 326,438
+bouton « ■ » @ 468,438
+bouton « ■ » @ 610,438
+bouton « ■ » @ 752,438
+bouton « ■ » @ 894,438
+bouton « ■ » @ 1036,438
+icône (quatre coins) @ 1158,174
+texte « Pads » @ 1158,255
+texte « Effekte » @ 1158,336
+texte « Noten » @ 1158,417
+texte « Acid 303 » @ 1158,468
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

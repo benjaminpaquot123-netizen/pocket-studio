@@ -1,0 +1,87 @@
+Écran 27 (588x1278)
+icône ← @ 42,36
+bouton ■ @ 123,36
+icône − @ 210,36
+texte « 124 BPM » @ 282,36
+icône + @ 354,36
+texte « ■ Parado » @ 447,36
+texte « REC » @ 540,36
+bouton « Disparar em 1 compasso » @ 155,114
+bouton « ? » @ 320,114
+icône − @ 128,189
+icône + @ 216,189
+texte « Casas » @ 59,189
+texte « 8 » @ 172,189
+texte « Bateria » @ 174,253
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 174,289
+texte « Acid 303 » @ 336,253
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 336,289
+texte « Synth » @ 498,253
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 498,289
+bouton « ? » @ 51,273
+bouton « A » @ 51,343
+dessin @ 174,343
+dessin « Acid 303 · A · vazio » @ 336,343
+dessin @ 498,343
+bouton « B » @ 51,394
+dessin @ 174,394
+dessin « Acid 303 · B · vazio » @ 336,394
+dessin @ 498,394
+bouton « C » @ 51,445
+dessin @ 174,445
+dessin « Acid 303 · C · vazio » @ 336,445
+dessin @ 498,445
+bouton « D » @ 51,496
+dessin @ 174,496
+dessin « Acid 303 · D · vazio » @ 336,496
+dessin @ 498,496
+bouton « E » @ 51,547
+dessin @ 174,547
+dessin « Acid 303 · E · vazio » @ 336,547
+dessin @ 498,547
+bouton « F » [coupé] @ 51,580
+dessin [coupé] @ 174,580
+dessin « Acid 303 · F · vazio » [coupé] @ 336,580
+dessin [coupé] @ 498,580
+bouton « ■ Tudo » @ 51,624
+bouton « ■ » @ 174,624
+bouton « ■ » @ 336,624
+bouton « ■ » @ 498,624
+texte « Blocos » @ 55,711
+texte « Pads » @ 127,711
+bouton « Efeitos » [sélectionné] @ 203,711
+texte « Notas » @ 283,711
+texte « Acid 303 » @ 368,711
+icône (quatre coins rentrés) @ 462,711
+icône ⌄ @ 540,711
+bouton (flèche en rond) « Resetar tudo » @ 172,792
+bouton (cadenas ouvert) « Travar » [état « os efeitos param quando o dedo sai »] @ 415,792
+bouton (roue dentée) @ 537,792
+texte « O EFEITO » @ 81,850
+bouton « Filtro DJ » @ 76,909
+bouton « Espaço » @ 203,909
+bouton « Bateria » @ 417,909
+bouton « Acid 303 » [coupé] @ 532,909
+texte « Faixas: » @ 310,909
+texte « COMO TOCA » @ 99,967
+texte « Toque » @ 66,1023
+bouton « Sustentado » [sélectionné] @ 191,1023
+texte « Repetir » @ 328,1023
+texte « Dub » @ 425,1023
+texte « Subida » @ 515,1023
+bouton @ 104,1107
+texte « Freada » @ 104,1107
+bouton @ 294,1107
+texte « Rewind » @ 294,1107
+bouton @ 484,1107
+texte « Ao contrário » @ 484,1107
+bouton @ 104,1185
+texte « Picador » @ 104,1185
+bouton @ 294,1185
+texte « Meio tempo » @ 294,1185
+bouton @ 484,1185
+texte « Saída em eco » @ 484,1185
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

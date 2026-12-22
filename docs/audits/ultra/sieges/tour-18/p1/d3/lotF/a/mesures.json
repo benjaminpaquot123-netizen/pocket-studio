@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "1",
+  "options": {
+    "lang": "fr",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "120",
+    "mission": "voix",
+    "timeout.minutes": "30",
+    "niveau": "1"
+  },
+  "mesures": {
+    "gestes": 97,
+    "images": 14,
+    "gestes_premier_son": 3,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 19,
+    "touchers_desactives": 0,
+    "retours": 2,
+    "retours_immediats": 0,
+    "ecrans": 111,
+    "ecrans_revisites": 19,
+    "defilements_sans_toucher": 8,
+    "appels_aide": 4,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 67,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 9.3,
+      "simule": 2.4,
+      "jvm": 21.0,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "voix",
+  "resultat": "reussie",
+  "pourquoi": "1 prise(s) sur une piste audio"
+}

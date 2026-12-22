@@ -1,0 +1,7 @@
+Écran 34 (588x1278)
+texte « Önce ayrıştırma modeli gerekli » @ 294,471
+texte « Bir şarkıyı ayırmak için uygulama önce modelini indirir: 174 MB, yalnızca bir kez. » @ 294,573
+texte « Ardından uygulama şarkını davul, bas, vokal ve geri kalan olarak ayırır: remix'in için her şey hazır. » @ 294,645
+texte « Wi-Fi'de değilsin: bu 174 MB mobil verinden gidecek. » @ 294,717
+texte « Sonra » @ 107,819
+bouton « Şarkıyı seç, sonra modeli indir » @ 360,819

@@ -1,0 +1,13 @@
+Écran 90 (1200x540)
+icône (maison) «  Start » @ 142,54
+texte « Meine Projekte » @ 664,54
+bouton (étincelles) «   Mach mir einen Track » @ 248,147
+bouton + «   Neuer Song » @ 600,147
+bouton (boîte, flèche vers le haut) « Song importieren (.zip) » › @ 952,147
+bouton (dossier) « Meine Dateien » › @ 578,246
+bouton « ? » @ 1100,246
+bouton « Mein Projekt 1 OFFEN gerade eben · 120 BPM · 24 Takte · 0:48 » @ 600,385
+icône ⋮ @ 1086,386
+icône (trois points reliés) « Meinen Song teilen » @ 238,417
+bouton « Mein erster Beat vor 4 Min. · 120 BPM · Loop von 1 Takt » [coupé] @ 600,501
+icône ⋮ [coupé] @ 1086,511

@@ -1,0 +1,16 @@
+Écran 75 (588x1278)
+dessin @ 294,639
+dessin @ 294,687
+texte « Fechar » @ 510,759
+texte « Versões da música » @ 240,759
+texte « Cada take Live cria uma nova versão: a antiga fica aqui. “Trazer de volta” a restaura e guarda a atual no lugar dela. » @ 294,837
+texte « A música atual » @ 117,912
+texte « 1 parte · 4 comp. » @ 129,939
+texte « Antes do take de 16:15 » @ 154,1012
+texte « 3 trechos · 1 parte diferente · 18 comp. » @ 242,1039
+bouton « Trazer de volta » @ 364,1088
+icône ✕ @ 522,1088
+texte « Antes do take de 16:14 » @ 142,1181
+bouton « Trazer de volta » @ 364,1194
+icône ✕ @ 522,1194
+texte « 1 parte · 5 comp. » @ 129,1223

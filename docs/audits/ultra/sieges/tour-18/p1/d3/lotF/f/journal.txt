@@ -1,0 +1,737 @@
+#0 SIEGE lang=de device=phoneLand font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=334.2 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 3109a5d1c5 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 910 229
+#1 DOIGT launch_new « Neuer Song »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 9cfa6dd136 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 1014 474
+#2 DOIGT scroll_hint « ↓ 6 weitere »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE 1b8ad6a279 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 1050 450 1050 100
+#3 DOIGT rien
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE a4d271cbc0 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 274 520
+#4 DOIGT rien
+#5 ROUTE dialogue:new_project | MODE pro | EMPREINTE a4d271cbc0 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 1050 400 1050 200
+#5 DOIGT start_empty « Ich fange bei null an »
+#6 ROUTE dialogue:new_project | MODE pro | EMPREINTE 5786008764 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 274 402
+#6 DOIGT start_empty_style « Stil des leeren Songs: Ohne Stil ▾ »
+#7 ROUTE dialogue:start_empty_style_none | MODE pro | EMPREINTE 948549591b | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 204 500 204 60
+#7 DOIGT start_empty_style_retro_techno « Retro-Techno »
+#8 ROUTE dialogue:start_empty_style_industrial_techno | MODE pro | EMPREINTE 29e71bc5b7 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 204 340
+#8 DOIGT start_empty_style_deep_house « Deep House »
+#9 ROUTE dialogue:new_project | MODE pro | EMPREINTE 28350bf429 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 600 279
+#9 DOIGT start_empty « Ich fange bei null an »
+#10 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 910cabff16 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 865 414
+#10 DOIGT mode_card_pro « Pro »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE 7aa1b9e195 | project=p-70955aa1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CUT « Struktur » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Sounds » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Mix » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CUT « Live » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#11 LAYOUT CONTRAST « Struktur » 3.37:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Sounds » 1.82:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Mix » 3.67:1 (needs 4.5:1, 16 sp)
+#11 LAYOUT CONTRAST « Live » 2.63:1 (needs 4.5:1, 16 sp)
+#11 > touche 1085 294
+#11 DOIGT all_pads « Alle Pads »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE 6ecb254512 | project=p-70955aa1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT TARGET « Kick, Step 1 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 2 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 3 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 4 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 5 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 6 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 7 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 8 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 9 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 10 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 11 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 12 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 13 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 14 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 15 leer » 13 x 22 dp (touch 48 x 48)
+#12 LAYOUT TARGET « Kick, Step 16 leer » 13 x 22 dp (touch 48 x 48)
+#12 > touche 814 358
+#12 DOIGT cell_0_0 « Kick, Step 1 »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE af79eb8f2e | project=p-70955aa1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT TARGET « Kick, Step 1 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#13 > touche 906 358
+#13 DOIGT cell_0_4 « Kick, Step 5 »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE e70332e918 | project=p-70955aa1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT TARGET « Kick, Step 5 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#14 > touche 994 358
+#14 DOIGT cell_0_8 « Kick, Step 9 »
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE 4923c1544d | project=p-70955aa1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT TARGET « Kick, Step 9 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#15 > touche 1082 358
+#15 DOIGT cell_0_12 « Kick, Step 13 »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 9e3a41195b | project=p-70955aa1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT TARGET « Kick, Step 13 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#16 > glisse 747 390 747 260
+#16 DOIGT rien (texte « Kick 2 »)
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 5701237c14 | project=p-70955aa1 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT TARGET « Kick 2, Step 1 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 2 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 3 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 4 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 5 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 6 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 7 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 8 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 9 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 10 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 11 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 12 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 13 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 14 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 15 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Kick 2, Step 16 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 1 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 2 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 3 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 4 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 5 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 6 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 7 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 8 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 9 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 10 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 11 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 12 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 13 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 14 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 15 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare, Step 16 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 1 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 2 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 3 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 4 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 5 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 6 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 7 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 8 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 9 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 10 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 11 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 12 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 13 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 14 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 15 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Snare 2, Step 16 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 1 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 2 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 3 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 4 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 5 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 6 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 7 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 8 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 9 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 10 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 11 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 12 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 13 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 14 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 15 leer » 13 x 22 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Clap, Step 16 leer » 13 x 22 dp (touch 48 x 48)
+#17 > touche 906 385
+#17 DOIGT cell_4_4 « Clap, Step 5 »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 80f534c7e1 | project=p-70955aa1 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT TARGET « Clap, Step 5 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#18 > touche 1082 385
+#18 DOIGT cell_4_12 « Clap, Step 13 »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE e404735d01 | project=p-70955aa1 no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT TARGET « Clap, Step 13 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#19 > glisse 747 380 747 260
+#19 DOIGT rien (texte « Clap »)
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE f5832290f4 | project=p-70955aa1 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CUT « Offene Hi-Hat » ellipsized (« … »)
+#20 LAYOUT CUT « Tiefes Tom » ellipsized (« … »)
+#20 LAYOUT CONTRAST « Snare 2 » 4.31:1 (needs 4.5:1, 12 sp)
+#20 LAYOUT TARGET « Hi-Hat, Step 1 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 2 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 3 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 4 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 5 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 6 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 7 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 8 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 9 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 10 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 11 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 12 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 13 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 14 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 15 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Hi-Hat, Step 16 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 1 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 2 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 3 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 4 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 5 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 6 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 7 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 8 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 9 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 10 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 11 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 12 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 13 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 14 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 15 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Offene Hi-Hat, Step 16 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 1 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 2 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 3 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 4 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 5 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 6 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 7 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 8 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 9 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 10 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 11 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 12 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 13 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 14 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 15 leer » 13 x 22 dp (touch 48 x 48)
+#20 LAYOUT TARGET « Tiefes Tom, Step 16 leer » 13 x 22 dp (touch 48 x 48)
+#20 > touche 860 349
+#20 DOIGT cell_6_2 « Offene Hi-Hat, Step 3 »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 67c698a123 | project=p-70955aa1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT TARGET « Offene Hi-Hat, Step 3 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#21 > touche 950 349
+#21 DOIGT cell_6_6 « Offene Hi-Hat, Step 7 »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 9485f572bf | project=p-70955aa1 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT TARGET « Offene Hi-Hat, Step 7 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#22 > touche 1038 349
+#22 DOIGT cell_6_10 « Offene Hi-Hat, Step 11 »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE bb1e8df1ca | project=p-70955aa1 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT TARGET « Offene Hi-Hat, Step 11 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#23 > touche 1126 349
+#23 DOIGT cell_6_14 « Offene Hi-Hat, Step 15 »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 37aa021f99 | project=p-70955aa1 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT TARGET « Offene Hi-Hat, Step 15 Schlag, Stärke 100 % » 13 x 22 dp (touch 48 x 48)
+#24 > touche 754 180
+#24 DOIGT track_add «  Spur »
+#25 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 6225061cd3 | project=p-70955aa1 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Akkorde (Pad) » 2.04:1 (needs 4.5:1, 14 sp)
+#25 > glisse 600 480 600 100
+#25 DOIGT track_add_melody « Melodie (Lead) »
+#26 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE af96007492 | project=p-70955aa1 no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « Ein hoher Sound für eine kleine Melodie » 1.23:1 (needs 4.5:1, 12 sp)
+#26 LAYOUT CONTRAST « Halte einen Akkord: seine Töne einzeln » 2.04:1 (needs 4.5:1, 12 sp)
+#26 > touche 600 278
+#26 DOIGT track_add_bass « Bass »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 9055d9991c | project=p-70955aa1 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CUT « Struktur » drawn past its parent's edge (down, 19 dp shown of 24)
+#27 LAYOUT CUT « Sounds » drawn past its parent's edge (down, 19 dp shown of 24)
+#27 LAYOUT CUT « Mix » drawn past its parent's edge (down, 19 dp shown of 24)
+#27 LAYOUT CUT « Live » drawn past its parent's edge (down, 19 dp shown of 24)
+#27 LAYOUT CONTRAST « Struktur » 2.55:1 (needs 4.5:1, 16 sp)
+#27 LAYOUT CONTRAST « Mix » 3.08:1 (needs 4.5:1, 16 sp)
+#27 LAYOUT CONTRAST « Live » 1.93:1 (needs 4.5:1, 16 sp)
+#27 LAYOUT CONTRAST « Mehr » 3.08:1 (needs 4.5:1, 16 sp)
+#27 LAYOUT TARGET « C# 4 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « D# 4 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « F# 4 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « G# 4 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « A# 4 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « C# 5 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « D# 5 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « F# 5 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « G# 5 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 LAYOUT TARGET « A# 5 Spielen » 21 x 67 dp (touch 48 x 67)
+#27 > touche 330 270
+#27 DOIGT mode_notes « Noten »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 9673ee4995 | project=p-70955aa1 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 700 430 700 200
+#28 DOIGT désactivé keep_played «  Behalten, was ich gerade gespielt habe »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE d672a4feb9 | project=p-70955aa1 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#29 > glisse 700 430 700 150
+#29 DOIGT rien
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE 8355b99177 | project=p-70955aa1 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT TARGET « A3 Spielen » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « G#3 Spielen » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « G3 Spielen » 36 x 20 dp (touch 48 x 48)
+#30 LAYOUT TARGET « F#3 Spielen » 36 x 20 dp (touch 48 x 48)
+#30 > touche 360 360
+#30 DOIGT rien
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE ec143f3950 | project=p-70955aa1 no tuto
+#31 SON Son : 1 note du synthé.
+#31 > touche 840 360
+#31 DOIGT rien
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 5c94b14298 | project=p-70955aa1 no tuto
+#32 SON Son : 1 note du synthé.
+#32 > touche 1080 420
+#32 DOIGT rien
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE 090adcdccd | project=p-70955aa1 no tuto
+#33 SON Son : 1 note du synthé.
+#33 > touche 996 42
+#33 DOIGT top_play « Diesen Teil abspielen »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 32d6cb3a79 | project=p-70955aa1 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > attends 4
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 32d6cb3a79 | project=p-70955aa1 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 702 42
+#35 DOIGT top_scene « Aktueller Teil: A. Tippen, um den Teil z »
+#36 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE bab60ae7e9 | project=p-70955aa1 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 792 314
+#36 DOIGT scene_rename « Umbenennen »
+#36 DIALOGUE 0.3 s
+#37 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE ae5425af88 | project=p-70955aa1 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 LAYOUT CONTRAST « Ende » 1.31:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « Fill » 1.32:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « Abbrechen » 2.04:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « OK » 2.04:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT TARGET « Oder ein anderer Name 0/20 » 512 x 12 dp (touch 512 x 48)
+#37 > touche 402 258
+#37 DOIGT section_Groove « Groove »
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 1c5c38acf7 | project=p-70955aa1 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 LAYOUT TARGET « Oder ein anderer Name 6/20 Groove » 512 x 12 dp (touch 512 x 48)
+#38 LAYOUT TARGET « Löschen » 40 x 3 dp (touch 48 x 48)
+#38 > touche 940 468
+#38 DOIGT scene_name_ok « OK »
+#38 DIALOGUE 0.2 s
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE ae1a8e12a1 | project=p-70955aa1 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 616 183
+#39 DOIGT track_0 « Synth »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 4e9abba92d | project=p-70955aa1 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 LAYOUT TARGET « E5 Spielen » 36 x 20 dp (touch 48 x 48)
+#40 LAYOUT TARGET « D#5 Spielen » 36 x 20 dp (touch 48 x 48)
+#40 LAYOUT TARGET « D5 Spielen » 36 x 20 dp (touch 48 x 48)
+#40 LAYOUT TARGET « C#5 Spielen » 36 x 20 dp (touch 48 x 48)
+#40 > touche 240 360
+#40 DOIGT rien
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 4803ab84a6 | project=p-70955aa1 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 240 472
+#41 DOIGT rien
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 81d41b37fc | project=p-70955aa1 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 600 360
+#42 DOIGT rien
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 68d2d1a87c | project=p-70955aa1 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 600 472
+#43 DOIGT rien
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 8150094a6b | project=p-70955aa1 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 1154 183
+#44 DOIGT track_add «  Spur »
+#45 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE d4b1509528 | project=p-70955aa1 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 LAYOUT CONTRAST « Acid 303 » 2.36:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « Der quietschende Bass des Acid House, Kästchen für Kästchen » 2.08:1 (needs 4.5:1, 12 sp)
+#45 > touche 600 126
+#45 DOIGT track_add_write «   Schreib mir eine Melodie »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 4b2aac3d0f | project=p-70955aa1 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT OVERLAP « Melodie geschrieben: 4 Takte in der Tonart des Songs, in Teil A · Groove. „Rückgängig“ entfernt sie. » over the touchable « A#6 Spielen » (36 x 10 dp)
+#46 LAYOUT OVERLAP « Melodie geschrieben: 4 Takte in der Tonart des Songs, in Teil A · Groove. „Rückgängig“ entfernt sie. » over the touchable « A6 Spielen » (36 x 10 dp)
+#46 LAYOUT TARGET « A#6 Spielen » 36 x 20 dp (touch 48 x 48)
+#46 LAYOUT TARGET « A6 Spielen » 36 x 20 dp (touch 48 x 48)
+#46 LAYOUT TARGET « G#6 Spielen » 36 x 20 dp (touch 48 x 48)
+#46 LAYOUT TARGET « G6 Spielen » 36 x 20 dp (touch 48 x 48)
+#46 > touche 341 183
+#46 DOIGT sons_Audio « Vocals »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE b54fcb5b33 | project=p-70955aa1 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 488 183
+#47 DOIGT sons_Remix « Remix »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 818823b3b0 | project=p-70955aa1 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 196 183
+#48 DOIGT sons_Rythme « Drums »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE f0f9173fe0 | project=p-70955aa1 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT ? UnknownFormatConversionException: Conversion = ' '
+#49 > glisse 1000 183 500 183
+#49 DOIGT track_add «  Spur »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 728ff30806 | project=p-70955aa1 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT ? UnknownFormatConversionException: Conversion = ' '
+#50 > touche 1014 180
+#50 DOIGT track_add «  Spur »
+#51 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE d4b1509528 | project=p-70955aa1 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT ? UnknownFormatConversionException: Conversion = ' '
+#51 > touche 600 295
+#51 DOIGT track_add_acid « Acid 303 »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 8d2025a38d | project=p-70955aa1 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT OVERLAP « Melodie geschrieben: 4 Takte in der Tonart des Songs, in Teil A · Groove. „Rückgängig“ entfernt sie. » over the touchable « Zuklappen » (107 x 19 dp)
+#52 LAYOUT OVERLAP « Melodie geschrieben: 4 Takte in der Tonart des Songs, in Teil A · Groove. „Rückgängig“ entfernt sie. » over the touchable « Was ist „Bass-Step“? » (29 x 19 dp)
+#52 > touche 1092 354
+#52 DOIGT notice_close « Verstanden »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE d4edf6cf05 | project=p-70955aa1 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 394 357
+#53 DOIGT acid_generate « Erzeug mir ein Pattern »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 9ca0f730bc | project=p-70955aa1 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 1140 180
+#54 DOIGT track_add «  Spur »
+#55 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE d4b1509528 | project=p-70955aa1 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT CONTRAST « Der quietschende Bass des Acid House, Kästchen für Kästchen » 1.78:1 (needs 4.5:1, 12 sp)
+#55 > touche 600 126
+#55 DOIGT track_add_write «   Schreib mir eine Melodie »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE f40649a22e | project=p-70955aa1 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « Sound » 4.04:1 (needs 4.5:1, 14 sp)
+#56 > touche 60 182
+#56 DOIGT tab_Structure « Struktur »
+#57 ROUTE tab_Structure | MODE pro | EMPREINTE da7c020218 | project=p-70955aa1 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT CONTRAST « Sounds » 2.26:1 (needs 4.5:1, 16 sp)
+#57 > touche 211 186
+#57 DOIGT désactivé structure_timeline « Timeline »
+#58 ROUTE tab_Structure | MODE pro | EMPREINTE 91bec75c36 | project=p-70955aa1 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT CONTRAST « Struktur » 2.51:1 (needs 4.5:1, 16 sp)
+#58 > glisse 400 390 400 200
+#58 DOIGT rien (texte « Die Zeitleiste bringt deine Teile in Rei »)
+#59 ROUTE tab_Structure | MODE pro | EMPREINTE a63b241644 | project=p-70955aa1 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 261 306
+#59 DOIGT add_part_0 « + A · Groove »
+#60 ROUTE tab_Structure | MODE pro | EMPREINTE e77576c04e | project=p-70955aa1 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > glisse 400 390 400 210
+#60 DOIGT rien
+#61 ROUTE tab_Structure | MODE pro | EMPREINTE 1a936c1f27 | project=p-70955aa1 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 377 373
+#61 DOIGT add_part_new_copy « + Neuer Teil (Kopie von A · Groove) »
+#62 ROUTE tab_Structure | MODE pro | EMPREINTE 47b7517e6c | project=p-70955aa1 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > glisse 400 390 400 170
+#62 DOIGT rien
+#63 ROUTE tab_Structure | MODE pro | EMPREINTE 5ce9463ef7 | project=p-70955aa1 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 331 327
+#63 DOIGT add_part_new_copy « + Neuer Teil (Kopie von B) »
+#64 ROUTE tab_Structure | MODE pro | EMPREINTE 93e4ab1516 | project=p-70955aa1 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 211 186
+#64 DOIGT structure_timeline « Timeline »
+#65 ROUTE tab_Structure | MODE pro | EMPREINTE 47fb6a239c | project=p-70955aa1 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 LAYOUT CONTRAST « Folgen » 4.06:1 (needs 4.5:1, 14 sp)
+#65 > touche 326 186
+#65 DOIGT structure_parts « Teile »
+#66 ROUTE tab_Structure | MODE pro | EMPREINTE 641c437986 | project=p-70955aa1 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#66 > touche 60 247
+#66 DOIGT tab_Sons « Sounds »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 4170b90b90 | project=p-70955aa1 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 LAYOUT CONTRAST « Sounds » 1.73:1 (needs 4.5:1, 16 sp)
+#67 > touche 702 42
+#67 DOIGT top_scene « Aktueller Teil: C. Tippen, um den Teil z »
+#68 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 8098ef7b2b | project=p-70955aa1 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 792 436
+#68 DOIGT scene_rename « Umbenennen »
+#68 DIALOGUE 0.3 s
+#69 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 01180a9035 | project=p-70955aa1 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 LAYOUT CONTRAST « Fill » 1.82:1 (needs 4.5:1, 14 sp)
+#69 > touche 265 330
+#69 DOIGT section_Drop « Drop »
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 61138f985b | project=p-70955aa1 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 LAYOUT TARGET « Oder ein anderer Name 4/20 Drop » 512 x 12 dp (touch 512 x 48)
+#70 > touche 940 468
+#70 DOIGT scene_name_ok « OK »
+#70 DIALOGUE 0.2 s
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE ca551d7ce4 | project=p-70955aa1 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 656 42
+#71 DOIGT top_scene « Aktueller Teil: C · Drop. Tippen, um den »
+#72 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 0b55289f84 | project=p-70955aa1 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 728 218
+#72 DOIGT scene_pick_1 « B »
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE d16663725a | project=p-70955aa1 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 702 42
+#73 DOIGT top_scene « Aktueller Teil: B. Tippen, um den Teil z »
+#74 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 93e209962e | project=p-70955aa1 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > touche 792 436
+#74 DOIGT scene_rename « Umbenennen »
+#74 DIALOGUE 0.3 s
+#75 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 0d6ff75464 | project=p-70955aa1 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 840 258
+#75 DOIGT section_Break « Break »
+#75 DIALOGUE 0.2 s
+#76 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 140988ea31 | project=p-70955aa1 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT TARGET « Oder ein anderer Name 5/20 Break » 512 x 12 dp (touch 512 x 48)
+#76 > touche 940 468
+#76 DOIGT scene_name_ok « OK »
+#76 DIALOGUE 0.2 s
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE a3d899c6bf | project=p-70955aa1 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 654 183
+#77 DOIGT track_1 « Bass »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE 4a939a44b1 | project=p-70955aa1 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 LAYOUT TARGET « A#3 Spielen » 36 x 20 dp (touch 48 x 48)
+#78 > touche 853 312
+#78 DOIGT dans:synth « Löschen »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE c4e6fbe5e6 | project=p-70955aa1 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 666 42
+#79 DOIGT top_scene « Aktueller Teil: B · Break. Tippen, um de »
+#80 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 47deb676d9 | project=p-70955aa1 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 720 364
+#80 DOIGT scene_new « Neuer leerer Teil »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE efa61f042a | project=p-70955aa1 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 702 42
+#81 DOIGT top_scene « Aktueller Teil: D. Tippen, um den Teil z »
+#82 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE d4c3d96164 | project=p-70955aa1 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 LAYOUT CUT « Löschen » drawn past its parent's edge (down, 13 dp shown of 20)
+#82 > touche 792 508
+#82 DOIGT scene_remove « Löschen »
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE c820de539b | project=p-70955aa1 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 60 312
+#83 DOIGT tab_Mix « Mix »
+#84 ROUTE tab_Mix | MODE pro | EMPREINTE 3e1a69dc45 | project=p-70955aa1 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 LAYOUT CONTRAST « Mix » 2.71:1 (needs 4.5:1, 16 sp)
+#84 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#84 > touche 60 360
+#84 DOIGT tab_Live « Live »
+#85 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 33aeb8266f | project=p-70955aa1 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 LAYOUT CUT « Acid 303 » lines cut (taller than its box) + drawn past its parent's edge (down, 8 dp shown of 16)
+#85 LAYOUT CONTRAST « Neue Version » 3.38:1 (needs 4.5:1, 13 sp)
+#85 LAYOUT TARGET « Acid 303 öffnen Acid 303 » 48 x 8 dp (touch 48 x 48)
+#85 > touche 60 396
+#85 DOIGT tab_Plus « Mehr »
+#86 ROUTE tab_Plus | MODE pro | EMPREINTE 1141cd5f28 | project=p-70955aa1 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 > touche 705 42
+#86 DOIGT top_mode « Modus Pro. Tippen, um den Modus zu wechs »
+#87 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 4bc9004bea | project=p-70955aa1 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 LAYOUT CONTRAST « Modus dieses Songs » 1.23:1 (needs 3.0:1, 24 sp)
+#87 LAYOUT CONTRAST « Schließen » 3.21:1 (needs 4.5:1, 14 sp)
+#87 > touche 600 294
+#87 DOIGT mode_card_simple « Einfach »
+#88 ROUTE ? | MODE simple | EMPREINTE f10b1852e2 | project=p-70955aa1 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 LAYOUT CUT « Mein Song » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#88 LAYOUT CUT « Rhythmus » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#88 LAYOUT CUT « Tastatur » lines cut (taller than its box) + drawn past its parent's edge (down, 16 dp shown of 24)
+#88 LAYOUT CONTRAST « Mein Song » 2.55:1 (needs 4.5:1, 16 sp)
+#88 LAYOUT CONTRAST « Rhythmus » 2.44:1 (needs 4.5:1, 16 sp)
+#88 LAYOUT CONTRAST « Tastatur » 2.55:1 (needs 4.5:1, 16 sp)
+#88 > touche 60 180
+#88 DOIGT tab_simple_Morceau « Mein Song »
+#89 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e1404303ed | project=p-70955aa1 no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 LAYOUT CONTRAST « Mein Song » 2.22:1 (needs 4.5:1, 16 sp)
+#89 > touche 40 42
+#89 DOIGT top_projects « Mein Projekt 1 »
+#90 ROUTE dialogue:projects | MODE simple | EMPREINTE 5fb8e0e5ce | project=p-70955aa1 no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 > touche 600 385
+#90 DOIGT project_p-70955aa1 « Mein Projekt 1 »
+#91 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e1404303ed | project=p-70955aa1 no tuto
+#91 SON Son : la musique du projet joue en boucle.
+#91 LAYOUT CONTRAST « Mein Song » 2.00:1 (needs 4.5:1, 16 sp)
+#91 > touche 759 42
+#91 DOIGT top_mode « Modus Einfach. Tippen, um den Modus zu w »
+#92 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 7b506f0ff5 | project=p-70955aa1 no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 LAYOUT CONTRAST « Gerade aktiv » 1.79:1 (needs 4.5:1, 13 sp)
+#92 > touche 600 417
+#92 DOIGT mode_card_pro « Pro »
+#93 ROUTE tab_Structure | MODE pro | EMPREINTE f61aaa5a66 | project=p-70955aa1 no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > touche 1155 42
+#93 DOIGT top_share
+#93 DIALOGUE 0.5 s
+#94 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE e52498e450 | project=p-70955aa1 no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 LAYOUT OVERLAP « Bereit zum Teilen? » over the touchable « Bereich schließen » (144 x 24 dp)
+#94 LAYOUT OVERLAP « ↓ Weiter unten » over the touchable « Bereich schließen » (83 x 17 dp)
+#94 LAYOUT OVERLAP « Name » over the touchable « Bereich schließen » (36 x 18 dp)
+#94 LAYOUT OVERLAP « 0:48 » over the touchable « Bereich schließen » (48 x 27 dp)
+#94 LAYOUT OVERLAP « 3 Teile » over the touchable « Bereich schließen » (44 x 20 dp)
+#94 LAYOUT OVERLAP « Lautstärke: −13,6, wie Streaming-Musik (−14 LUFS, der Pegel von Spotify und YouTube) » over the touchable « Bereich schließen » (443 x 36 dp)
+#94 LAYOUT OVERLAP « Details » over the touchable « Bereich schließen » (36 x 9 dp)
+#94 LAYOUT OVERLAP « ? » over the touchable « Bereich schließen » (7 x 15 dp)
+#94 LAYOUT OVERLAP «  Stoppen » over the touchable « Bereich schließen » (61 x 20 dp)
+#94 LAYOUT OVERLAP « Der Song behält seinen Namen „Mein Projekt 1“. » over the touchable « Bereich schließen » (288 x 18 dp)
+#94 > touche 882 125
+#94 DOIGT share_more_below « Weiter unten »
+#94 DIALOGUE 0.2 s
+#95 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 5c52e7835d | project=p-70955aa1 no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 LAYOUT OVERLAP « Song teilen (.zip) » over the touchable « Bereich schließen » (115 x 20 dp)
+#95 LAYOUT OVERLAP « Für ein anderes Gerät oder als Sicherungskopie » over the touchable « Bereich schließen » (287 x 18 dp)
+#95 LAYOUT OVERLAP « M4A · zum Teilen » over the touchable « Bereich schließen » (118 x 20 dp)
+#95 LAYOUT OVERLAP « WAV · max. Qualität » over the touchable « Bereich schließen » (135 x 20 dp)
+#95 LAYOUT OVERLAP «   Teilen » over the touchable « Bereich schließen » (55 x 24 dp)
+#95 LAYOUT OVERLAP « Meine Dateien » over the touchable « Bereich schließen » (96 x 20 dp)
+#95 > touche 600 396
+#95 DOIGT share_go «   Teilen »
+#95 DIALOGUE 0.4 s
+#96 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 0f11998b4c | project=p-70955aa1 no tuto
+#96 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#96 > attends 15
+#96 PARTAGE Mein-Song-20261222-154213.m4a
+#96 DIALOGUE 8.6 s
+#97 ROUTE dialogue:« Meinen Song teilen · Mein-Song » | MODE pro | EMPREINTE ba1c871143 | project=p-70955aa1 no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > retour
+#97 RETOUR
+#97 DIALOGUE 0.2 s
+#98 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 3ccccd9008 | project=p-70955aa1 no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 LAYOUT CONTRAST « Ziel: keins (Ziellautheit aus) » 1.84:1 (needs 4.5:1, 13 sp)
+#98 > touche 60 240
+#98 DOIGT rien
+#98 DIALOGUE 0.2 s
+#99 ROUTE tab_Structure | MODE pro | EMPREINTE f61aaa5a66 | project=p-70955aa1 no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 > touche 60 240
+#99 DOIGT tab_Sons « Sounds »
+#100 ROUTE tab_Sons | MODE pro | EMPREINTE 4233d9b089 | project=p-70955aa1 no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 LAYOUT CONTRAST « Sounds » 1.61:1 (needs 4.5:1, 16 sp)
+#100 > touche 656 42
+#100 DOIGT top_scene « Aktueller Teil: C · Drop. Tippen, um den »
+#101 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 973f774a44 | project=p-70955aa1 no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 > touche 728 436
+#101 DOIGT scene_rename « Umbenennen »
+#101 DIALOGUE 0.3 s
+#102 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE caf4eb0bd6 | project=p-70955aa1 no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 LAYOUT CONTRAST « Ohne Namen » 4.26:1 (needs 4.5:1, 14 sp)
+#102 LAYOUT CONTRAST « Abbrechen » 2.67:1 (needs 4.5:1, 14 sp)
+#102 > touche 600 387
+#102 DOIGT scene_name_field « Oder ein anderer Name »
+#102 DIALOGUE 0.2 s
+#103 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE caf4eb0bd6 | project=p-70955aa1 no tuto
+#103 SON Son : la musique du projet joue en boucle.
+#103 > ecris Peak
+#103 DIALOGUE 0.2 s
+#104 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE cac8079c2f | project=p-70955aa1 no tuto
+#104 SON Son : la musique du projet joue en boucle.
+#104 > retour
+#104 RETOUR
+#104 DIALOGUE 0.2 s
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE 4233d9b089 | project=p-70955aa1 no tuto
+#105 SON Son : la musique du projet joue en boucle.
+#105 > touche 656 42
+#105 DOIGT top_scene « Aktueller Teil: C · Drop. Tippen, um den »
+#106 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 973f774a44 | project=p-70955aa1 no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 728 436
+#106 DOIGT scene_rename « Umbenennen »
+#106 DIALOGUE 0.3 s
+#107 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE caf4eb0bd6 | project=p-70955aa1 no tuto
+#107 SON Son : la musique du projet joue en boucle.
+#107 > touche 380 394
+#107 DOIGT scene_name_field « Oder ein anderer Name »
+#107 DIALOGUE 0.2 s
+#108 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE caf4eb0bd6 | project=p-70955aa1 no tuto
+#108 SON Son : la musique du projet joue en boucle.
+#108 > ecris Peak
+#108 DIALOGUE 0.2 s
+#109 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE d944292556 | project=p-70955aa1 no tuto
+#109 SON Son : la musique du projet joue en boucle.
+#109 LAYOUT TARGET « Oder ein anderer Name 4/20 Peak » 512 x 12 dp (touch 512 x 48)
+#109 > retour
+#109 RETOUR
+#109 DIALOGUE 0.3 s
+#110 ROUTE tab_Sons | MODE pro | EMPREINTE 4233d9b089 | project=p-70955aa1 no tuto
+#110 SON Son : la musique du projet joue en boucle.
+#110 > touche 918 183
+#110 DOIGT track_1 « Bass »
+#111 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE d93cabbbc9 | project=p-70955aa1 no tuto
+#111 SON Son : la musique du projet joue en boucle.
+#111 > touche 853 312
+#111 DOIGT #21877 « Farbe »
+#112 ROUTE dialogue:track_color_0 | MODE pro | EMPREINTE 6deea0f508 | project=p-70955aa1 no tuto
+#112 SON Son : la musique du projet joue en boucle.
+#112 LAYOUT CONTRAST « Schließen » 4.27:1 (needs 4.5:1, 14 sp)
+#112 LAYOUT LABEL « track_color_0 » touchable without text nor description
+#112 LAYOUT LABEL « track_color_1 » touchable without text nor description
+#112 LAYOUT LABEL « track_color_2 » touchable without text nor description
+#112 LAYOUT LABEL « track_color_3 » touchable without text nor description
+#112 LAYOUT LABEL « track_color_4 » touchable without text nor description
+#112 LAYOUT LABEL « track_color_5 » touchable without text nor description
+#112 LAYOUT LABEL « track_color_6 » touchable without text nor description
+#112 LAYOUT LABEL « track_color_7 » touchable without text nor description
+#112 > touche 777 42
+#112 DOIGT rien
+#113 ROUTE tab_Sons | MODE pro | EMPREINTE 4233d9b089 | project=p-70955aa1 no tuto
+#113 SON Son : la musique du projet joue en boucle.
+#113 > touche 853 312
+#113 DOIGT dans:synth « Löschen »
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE 54c507dd9d | project=p-70955aa1 no tuto
+#114 SON Son : la musique du projet joue en boucle.
+#114 BENCH-VERDICT ok where=seat.budget
+#114 FIN : abandon : budget (120 gestes, 111 faits, 19 images)

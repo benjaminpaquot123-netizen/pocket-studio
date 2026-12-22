@@ -1,0 +1,67 @@
+Écran 80 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 2/2 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Remix Séparer » [coupé] @ 25,186
+bouton « Synthé » ⋮ @ 117,186
+icône ♪ « Son » @ 256,186
+bouton « Effets » @ 382,186
+bouton + «  Piste » [coupé] @ 526,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton « ✏ Dessiner » [coupé, sélectionné] @ 126,271
+bouton « ⬚ Sélectionner » [coupé] @ 319,271
+bouton « Tout voir » [coupé] @ 498,271
+texte « − » [désactivé] @ 157,330
+texte « + » @ 310,330
+texte « Boucle » @ 73,330
+texte « 1 mes. » @ 234,330
+texte «   Note » @ 390,330
+bouton « 1/16 » @ 470,330
+bouton « 1/8 » [coupé, sélectionné] @ 549,330
+bouton « Accords » @ 109,411
+bouton « Basse en fantôme » @ 296,411
+texte « En rythme 50 % » [coupé] @ 494,411
+texte « mes. » @ 69,468
+bouton « 1 » @ 335,480
+dessin « Mi4 » @ 69,532
+dessin « Ré#4 » @ 69,570
+dessin « Ré4 » @ 69,608
+dessin « Do#4 » @ 69,646
+texte « Do4 » @ 69,684
+dessin « Si3 » @ 69,722
+dessin « La#3 » @ 69,760
+dessin « La3 » @ 69,798
+dessin « Sol#3 » @ 69,836
+dessin « Sol3 » @ 69,874
+dessin « Fa#3 » @ 69,912
+dessin « Fa3 » @ 69,950
+dessin « Mi3 » @ 69,988
+dessin « Ré#3 » @ 69,1026
+dessin « Ré3 » @ 69,1064
+dessin « Grille des notes : 0 note » [coupé] @ 335,798
+texte « Force » @ 69,1104
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 134,1155
+icône ↷ « Rétablir » @ 205,1155
+bouton ■ « le morceau » @ 291,1155
+texte « 120 Tempo » @ 389,1155
+icône (trois points reliés) « Partager » @ 472,1155
+icône (boussole) « Guide 23 % » [état « replié »] @ 559,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « Mélodie écrite : 4 mesures dans la tonalité du morceau, dans la partie A. « Annuler » la retire. » @ 308,999
+texte « Compris » @ 523,1065
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

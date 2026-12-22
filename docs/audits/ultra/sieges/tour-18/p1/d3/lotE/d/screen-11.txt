@@ -1,0 +1,5 @@
+Écran 11 (1920x1200)
+texte « Un bout » @ 222,618
+texte « Phrases » @ 222,690
+texte « Attaques » @ 222,762
+texte « Mesures » @ 222,834

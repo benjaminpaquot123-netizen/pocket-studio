@@ -1,0 +1,60 @@
+siege	geste	attente	vu
+a	16	-	lotF/a : 2 gestes en un seul appel : cmd-16.txt, cmd-17.txt
+a	19	-	lotF/a : 2 gestes en un seul appel : cmd-19.txt, cmd-20.txt
+a	21	-	lotF/a : 2 gestes en un seul appel : cmd-21.txt, cmd-22.txt
+a	24	-	lotF/a : 2 gestes en un seul appel : cmd-24.txt, cmd-25.txt
+a	36	-	lotF/a : 2 gestes en un seul appel : cmd-36.txt, cmd-37.txt
+a	43	-	lotF/a : 2 gestes en un seul appel : cmd-43.txt, cmd-44.txt
+a	49	-	lotF/a : 2 gestes en un seul appel : cmd-49.txt, cmd-50.txt
+a	54	-	lotF/a : 2 gestes en un seul appel : cmd-54.txt, cmd-55.txt
+a	57	-	lotF/a : 3 gestes en un seul appel : cmd-57.txt, cmd-58.txt, cmd-59.txt
+a	61	-	lotF/a : 2 gestes en un seul appel : cmd-61.txt, cmd-62.txt
+a	63	-	lotF/a : 2 gestes en un seul appel : cmd-63.txt, cmd-64.txt
+a	66	-	lotF/a : 4 gestes en un seul appel : cmd-66.txt, cmd-67.txt, cmd-68.txt, cmd-69.txt
+a	70	-	lotF/a : 2 gestes en un seul appel : cmd-70.txt, cmd-71.txt
+a	73	-	lotF/a : 2 gestes en un seul appel : cmd-73.txt, cmd-74.txt
+a	75	-	lotF/a : 2 gestes en un seul appel : cmd-75.txt, cmd-76.txt
+a	77	-	lotF/a : 2 gestes en un seul appel : cmd-77.txt, cmd-78.txt
+a	79	-	lotF/a : 3 gestes en un seul appel : cmd-79.txt, cmd-80.txt, cmd-81.txt
+a	83	-	lotF/a : 2 gestes en un seul appel : cmd-83.txt, cmd-84.txt
+a	85	-	lotF/a : 2 gestes en un seul appel : cmd-85.txt, cmd-86.txt
+a	89	-	lotF/a : 2 gestes en un seul appel : cmd-89.txt, cmd-90.txt
+a	91	-	lotF/a : 2 gestes en un seul appel : cmd-91.txt, cmd-92.txt
+a	94	-	lotF/a : 2 gestes en un seul appel : cmd-94.txt, cmd-95.txt
+a	100	-	lotF/a : 2 gestes en un seul appel : cmd-100.txt, cmd-101.txt
+a	102	-	lotF/a : 5 gestes en un seul appel : cmd-102.txt, cmd-103.txt, cmd-104.txt, cmd-105.txt, cmd-106.txt
+a	107	-	lotF/a : 2 gestes en un seul appel : cmd-107.txt, cmd-108.txt
+a	109	-	lotF/a : 2 gestes en un seul appel : cmd-109.txt, cmd-110.txt
+b	23	-	lotF/b : 3 gestes en un seul appel : cmd-23.txt, cmd-24.txt, cmd-25.txt
+e	5	-	lotF/e : 2 gestes en un seul appel : cmd-5.txt, cmd-6.txt
+f	8	-	lotF/f : 2 gestes en un seul appel : cmd-8.txt, cmd-9.txt
+f	12	-	lotF/f : 4 gestes en un seul appel : cmd-12.txt, cmd-13.txt, cmd-14.txt, cmd-15.txt
+f	17	-	lotF/f : 3 gestes en un seul appel : cmd-17.txt, cmd-18.txt, cmd-19.txt
+f	20	-	lotF/f : 5 gestes en un seul appel : cmd-20.txt, cmd-21.txt, cmd-22.txt, cmd-23.txt, cmd-24.txt
+f	30	-	lotF/f : 3 gestes en un seul appel : cmd-30.txt, cmd-31.txt, cmd-32.txt
+f	33	-	lotF/f : 2 gestes en un seul appel : cmd-33.txt, cmd-34.txt
+f	38	-	lotF/f : 2 gestes en un seul appel : cmd-38.txt, cmd-39.txt
+f	40	-	lotF/f : 5 gestes en un seul appel : cmd-40.txt, cmd-41.txt, cmd-42.txt, cmd-43.txt, cmd-44.txt
+f	46	-	lotF/f : 4 gestes en un seul appel : cmd-46.txt, cmd-47.txt, cmd-48.txt, cmd-49.txt
+f	50	-	lotF/f : 2 gestes en un seul appel : cmd-50.txt, cmd-51.txt
+f	52	-	lotF/f : 2 gestes en un seul appel : cmd-52.txt, cmd-53.txt
+f	54	-	lotF/f : 2 gestes en un seul appel : cmd-54.txt, cmd-55.txt
+f	57	-	lotF/f : 2 gestes en un seul appel : cmd-57.txt, cmd-58.txt
+f	63	-	lotF/f : 2 gestes en un seul appel : cmd-63.txt, cmd-64.txt
+f	65	-	lotF/f : 2 gestes en un seul appel : cmd-65.txt, cmd-66.txt
+f	68	-	lotF/f : 4 gestes en un seul appel : cmd-68.txt, cmd-69.txt, cmd-70.txt, cmd-71.txt
+f	72	-	lotF/f : 2 gestes en un seul appel : cmd-72.txt, cmd-73.txt
+f	74	-	lotF/f : 4 gestes en un seul appel : cmd-74.txt, cmd-75.txt, cmd-76.txt, cmd-77.txt
+f	78	-	lotF/f : 2 gestes en un seul appel : cmd-78.txt, cmd-79.txt
+f	80	-	lotF/f : 2 gestes en un seul appel : cmd-80.txt, cmd-81.txt
+f	83	-	lotF/f : 3 gestes en un seul appel : cmd-83.txt, cmd-84.txt, cmd-85.txt
+f	88	-	lotF/f : 2 gestes en un seul appel : cmd-88.txt, cmd-89.txt
+f	90	-	lotF/f : 2 gestes en un seul appel : cmd-90.txt, cmd-91.txt
+f	95	-	lotF/f : 2 gestes en un seul appel : cmd-95.txt, cmd-96.txt
+f	97	-	lotF/f : 2 gestes en un seul appel : cmd-97.txt, cmd-98.txt
+f	99	-	lotF/f : 2 gestes en un seul appel : cmd-99.txt, cmd-100.txt
+f	101	-	lotF/f : 4 gestes en un seul appel : cmd-101.txt, cmd-102.txt, cmd-103.txt, cmd-104.txt
+f	105	-	lotF/f : 4 gestes en un seul appel : cmd-105.txt, cmd-106.txt, cmd-107.txt, cmd-108.txt
+f	109	-	lotF/f : 2 gestes en un seul appel : cmd-109.txt, cmd-110.txt
+f	111	-	lotF/f : 2 gestes en un seul appel : cmd-111.txt, cmd-112.txt
+f	113	-	lotF/f : 2 gestes en un seul appel : cmd-113.txt, cmd-114.txt

@@ -1,0 +1,40 @@
+Écran 20 (900x1509)
+dessin @ 450,36
+texte « Pad B7 : Morceau 4 mesures » @ 249,93
+texte « Quand je touche le pad » @ 142,154
+bouton « ? » @ 281,153
+bouton « Coup : il joue une fois » @ 159,229
+bouton « Boucle : un toucher lance, un autre arrête » [sélectionné] @ 542,229
+bouton « Tenir : il joue tant que j'appuie » @ 203,313
+texte « Un seul à la fois » @ 105,389
+bouton « ? » @ 208,388
+texte « Les pads d'un même groupe se coupent entre eux (charley ouvert et fermé). » @ 401,443
+bouton « Aucun » [sélectionné] @ 82,512
+bouton « Groupe 1 » @ 221,512
+bouton « Groupe 2 » @ 374,512
+bouton « Groupe 3 » @ 529,512
+bouton « Groupe 4 » @ 685,512
+texte « Longueur de la boucle » @ 138,581
+bouton « 1 temps » @ 87,650
+bouton « 2 temps » @ 228,650
+bouton « 1 mes. » @ 363,650
+bouton « 2 mes. » @ 491,650
+bouton « 4 mes. » [sélectionné] @ 621,650
+bouton « 8 mes. » @ 752,650
+texte « Volume » @ 63,719
+curseur [état « 100 % », à 50 %, poignée @ 450,788] @ 450,788
+texte « Hauteur » @ 296,878
+bouton « − » @ 624,878
+texte « normale » @ 728,878
+bouton « + » @ 832,878
+bouton « À l'envers » @ 100,968
+bouton « ? » @ 195,1043
+texte « Attaque : nette » @ 99,1044
+curseur [état « nette », à 0 %, poignée @ 30,1119] @ 450,1119
+texte « Fin : nette » @ 75,1188
+curseur [état « nette », à 0 %, poignée @ 30,1257] @ 450,1257
+bouton « Changer le son » @ 234,1347
+bouton « Vider » @ 666,1347
+champ « Nom 17/24 » contenu « Morceau 4 mesures » [coupé] @ 428,1455
+icône ✕ @ 797,1457
+bouton « ? » @ 854,1466

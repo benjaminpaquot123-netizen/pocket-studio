@@ -1,0 +1,13 @@
+welcome
+padlive
+dialogue:padlive_pack_fete
+dialogue:padlive_pick
+dialogue:padlive_settings
+dialogue:library
+dialogue:« Pad Live »
+dialogue:« Pages et packs »
+dialogue:« Plus »
+live_grid
+live_pads_grid
+dialogue:live_pad_chooser
+dialogue:padlive_take_sheet

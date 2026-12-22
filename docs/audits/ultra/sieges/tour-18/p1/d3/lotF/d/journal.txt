@@ -1,0 +1,450 @@
+#0 SIEGE lang=fr device=phone font=200 mode=simple theme=- fresh=non gestes.max=140 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=331.4 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 6d3f9fdd7c | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 441 1164
+#1 DOIGT scroll_hint « ↓ 7 autres »
+#2 ROUTE welcome | MODE simple | EMPREINTE 0caf5e3936 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > glisse 294 1050 294 350
+#2 DOIGT welcome_learn « J'apprends »
+#3 ROUTE welcome | MODE simple | EMPREINTE bee9f449e4 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 294 1050 294 250
+#3 DOIGT welcome_empty « Partir de zéro »
+#4 ROUTE welcome | MODE simple | EMPREINTE 1bf61d0220 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « NOUVEAU » a word split over two lines
+#4 > touche 294 837
+#4 DOIGT welcome_remix « Extraire la voix d'une chanson »
+#5 ROUTE mode_step | MODE simple | EMPREINTE 0b9d317f08 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 294 691
+#5 DOIGT mode_card_simple « Simple »
+#6 ROUTE remix_page | MODE simple | EMPREINTE 90e58a448f | project=p-30ee1797 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#6 LAYOUT CUT «  · Pose un rythme » ellipsized (« … »)
+#6 > glisse 294 850 294 400
+#6 DOIGT rien (texte « Il faut d'abord le modèle de séparation  »)
+#7 ROUTE remix_page | MODE simple | EMPREINTE 3b958d9556 | project=p-30ee1797 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 294 552
+#7 DOIGT remix_pick « Choisir une chanson »
+#8 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 52011c2805 | project=p-30ee1797 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « Choisir la chanson, puis télécharger le modèle » over « Plus tard » (47 x 37 dp)
+#8 > touche 450 1054
+#8 DOIGT remix_model_ask_later « Plus tard »
+#9 ROUTE remix_page | MODE simple | EMPREINTE 3b958d9556 | project=p-30ee1797 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 294 552
+#9 DOIGT remix_pick « Choisir une chanson »
+#10 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 52011c2805 | project=p-30ee1797 no tuto
+#10 SON Son : rien ne joue.
+#10 > glisse 294 800 294 500
+#10 DOIGT rien (texte « Tu n'es pas en Wi-Fi : ces 174 Mo seront »)
+#11 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 52011c2805 | project=p-30ee1797 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 440 1050
+#11 DOIGT remix_model_ask_later « Plus tard »
+#12 ROUTE remix_page | MODE simple | EMPREINTE 3b958d9556 | project=p-30ee1797 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 294 552
+#12 DOIGT remix_pick « Choisir une chanson »
+#13 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 52011c2805 | project=p-30ee1797 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 200 955
+#13 DOIGT remix_model_ask_ok « Choisir la chanson, puis télécharger le  »
+#14 ROUTE remix_page | MODE simple | EMPREINTE 3a4265825e | project=p-30ee1797 no tuto
+#14 SON Son : rien ne joue.
+#14 > attends 30
+#15 ROUTE remix_page | MODE simple | EMPREINTE 5017aa80b3 | project=p-30ee1797 no tuto
+#15 SON Son : rien ne joue.
+#15 > glisse 294 850 294 350
+#15 DOIGT rien (texte « Ton morceau : 120 BPM »)
+#16 ROUTE remix_page | MODE simple | EMPREINTE 6c62a13dd7 | project=p-30ee1797 no tuto
+#16 SON Son : rien ne joue.
+#16 > glisse 294 850 294 350
+#16 DOIGT use_3a02635f77d71cd9a979f25b « Jouer avec mon morceau »
+#17 ROUTE remix_page | MODE simple | EMPREINTE 97e426c33a | project=p-30ee1797 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CUT « Batterie » lines dropped (more lines than room)
+#17 > touche 176 583
+#17 DOIGT listen_3a02635f77d71cd9a979f25b «  Écouter »
+#18 ROUTE remix_page | MODE simple | EMPREINTE 089701cced | project=p-30ee1797 no tuto
+#18 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse, les autres sons et la voix (0:01 / 0:40) — la voix ne chante pas à cet instant.
+#18 > touche 486 717
+#18 DOIGT stem_3a02635f77d71cd9a979f25b_vocals « Voix »
+#19 ROUTE remix_page | MODE simple | EMPREINTE c176809949 | project=p-30ee1797 no tuto
+#19 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse et les autres sons (0:03 / 0:40).
+#19 > touche 294 485
+#19 DOIGT use_3a02635f77d71cd9a979f25b « Jouer avec mon morceau »
+#20 ROUTE dialogue:song_import | MODE simple | EMPREINTE c4436223ac | project=p-30ee1797 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#20 > glisse 294 900 294 400
+#20 DOIGT import_voice « Juste la voix sur mon beat »
+#21 ROUTE dialogue:song_import | MODE simple | EMPREINTE d2fb85b05b | project=p-30ee1797 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 294 1104
+#21 DOIGT import_go « Mettre dans mon projet »
+#22 ROUTE ? | MODE simple | EMPREINTE bd12091bda | project=p-30ee1797 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 459 865
+#22 DOIGT notice_close « Compris »
+#23 ROUTE ? | MODE simple | EMPREINTE 5175a3810f | project=p-30ee1797 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 294 750 294 350
+#23 DOIGT rien
+#24 ROUTE ? | MODE simple | EMPREINTE 8dee52af14 | project=p-30ee1797 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 294 350 294 860
+#24 DOIGT rien
+#25 ROUTE ? | MODE simple | EMPREINTE 3713b7916c | project=p-30ee1797 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 273 1047
+#25 DOIGT thumb_play « Jouer le morceau »
+#26 ROUTE ? | MODE simple | EMPREINTE f11b212d85 | project=p-30ee1797 no tuto
+#26 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#26 > glisse 294 400 294 860
+#26 DOIGT rien
+#27 ROUTE ? | MODE simple | EMPREINTE ff9b92c617 | project=p-30ee1797 no tuto
+#27 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#27 > touche 294 323
+#27 DOIGT remix_open_board «  Ouvrir le tableau des pistes »
+#28 ROUTE ? | MODE simple | EMPREINTE a22c190417 | project=p-30ee1797 no tuto
+#28 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#28 LAYOUT CUT « Tableau des pistes » ellipsized (« … »)
+#28 LAYOUT CUT « Ma chanson préférée · 120 BPM » ellipsized (« … »)
+#28 > touche 422 869
+#28 DOIGT scroll_hint « ↓ 2 autres »
+#29 ROUTE ? | MODE simple | EMPREINTE 47c878f71c | project=p-30ee1797 no tuto
+#29 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#29 > glisse 250 747 350 747
+#29 DOIGT rien
+#30 ROUTE ? | MODE simple | EMPREINTE d5ad74f771 | project=p-30ee1797 no tuto
+#30 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#30 LAYOUT CUT « Voix · 0:16.5 → 0:24.5 » ellipsized (« … »)
+#30 > glisse 154 885 154 500
+#30 DOIGT rien (texte « Voix · 0:16.5 → 0:24.5 »)
+#31 ROUTE ? | MODE simple | EMPREINTE 8ee17ceab5 | project=p-30ee1797 no tuto
+#31 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#31 > touche 160 766
+#31 DOIGT board_to_pad « Sur un pad »
+#32 ROUTE ? | MODE simple | EMPREINTE 0e88a2b220 | project=p-30ee1797 no tuto
+#32 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#32 > touche 382 841
+#32 DOIGT board_message_see « Voir »
+#33 ROUTE live_screen | MODE simple | EMPREINTE 1163a2ba42 | project=p-30ee1797 no tuto
+#33 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#33 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Batterie · A · Refrain · vide » (39 x 23 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Acid 303 · A · Refrain · vide » (77 x 23 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Synthé · A · Refrain · vide » (77 x 23 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Ma chanson préférée · A · Refrain · joue » (36 x 23 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Batterie · B · vide » (39 x 40 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Acid 303 · B · vide » (77 x 40 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Synthé · B · vide » (77 x 40 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Ma chanson préférée · B · vide » (36 x 40 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Batterie · C · vide » (39 x 40 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Acid 303 · C · vide » (77 x 40 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Synthé · C · vide » (77 x 40 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Ma chanson préférée · C · vide » (36 x 40 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Batterie · D · vide » (39 x 34 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Acid 303 · D · vide » (77 x 34 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Synthé · D · vide » (77 x 34 dp)
+#33 LAYOUT OVERLAP « Ta première boucle tourne. Touche un point pour y ajouter un son. » over the touchable « Ma chanson préférée · D · vide » (36 x 34 dp)
+#33 LAYOUT CONTRAST « Nouvelle version » 3.34:1 (needs 4.5:1, 13 sp)
+#33 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#33 > touche 142 1044
+#33 DOIGT live_tab_Pads « Pads »
+#34 ROUTE live_pads_grid | MODE simple | EMPREINTE 7c2c1f416c | project=p-30ee1797 no tuto
+#34 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#34 LAYOUT CUT « Tempo » lines cut (taller than its box) + drawn past its parent's edge (down, 23 dp shown of 32)
+#34 LAYOUT CUT « Tout couper » ellipsized (« … »)
+#34 LAYOUT CUT « Touche : jouer · appui long : changer » lines dropped (more lines than room)
+#34 LAYOUT OVERLAP « 120 » over « 120 » (58 x 37 dp)
+#34 LAYOUT OVERLAP « Tempo » over « 120 » (66 x 2 dp)
+#34 LAYOUT OVERLAP « Tempo » over « Tempo » (85 x 23 dp)
+#34 LAYOUT OVERLAP « Tempo » over « Touche : jouer · appui long : changer » (74 x 2 dp)
+#34 LAYOUT OVERLAP « REC » over « REC » (43 x 29 dp)
+#34 LAYOUT OVERLAP « REC » over « Tout couper » (5 x 27 dp)
+#34 LAYOUT OVERLAP « 120 » over the touchable « Tempo : 120 battements par minute Change » (58 x 37 dp)
+#34 LAYOUT OVERLAP « Tempo » over the touchable « Tempo : 120 battements par minute Change » (87 x 25 dp)
+#34 LAYOUT OVERLAP « REC » over the touchable « Enregistrer la performance » (45 x 29 dp)
+#34 LAYOUT OVERLAP « REC » over the touchable « Tout couper Tout couper » (13 x 27 dp)
+#34 LAYOUT OVERLAP « 8 » over the touchable « Pad 3 · vide » (18 x 34 dp)
+#34 LAYOUT OVERLAP « 120 » over the touchable « Tempo : 120 battements par minute Change » (66 x 39 dp)
+#34 LAYOUT OVERLAP « Tempo » over the touchable « Tempo : 120 battements par minute Change » (87 x 23 dp)
+#34 LAYOUT OVERLAP « REC » over the touchable « Enregistrer la performance » (45 x 32 dp)
+#34 LAYOUT OVERLAP « REC » over the touchable « Tout couper Tout couper » (4 x 30 dp)
+#34 LAYOUT OVERLAP « Tout couper » over the touchable « Enregistrer la performance » (5 x 28 dp)
+#34 LAYOUT OVERLAP « Touche : jouer · appui long : changer » over the touchable « Jouer depuis une partie » (175 x 64 dp)
+#34 LAYOUT OVERLAP « + » over the touchable « Nouvelle version ✓ » (25 x 3 dp)
+#34 LAYOUT OVERLAP « + » over the touchable « Batterie · B · vide » (25 x 40 dp)
+#34 LAYOUT OVERLAP « + » over the touchable « Synthé · B · vide » (23 x 40 dp)
+#34 LAYOUT OVERLAP « + » over the touchable « Batterie · E · vide » (25 x 29 dp)
+#34 LAYOUT OVERLAP « + » over the touchable « Arrêter la piste » (25 x 9 dp)
+#34 LAYOUT OVERLAP « + » over the touchable « Synthé · E · vide » (23 x 29 dp)
+#34 LAYOUT OVERLAP « + » over the touchable « Arrêter la piste » (23 x 9 dp)
+#34 LAYOUT CONTRAST « 8 » 1.28:1 (needs 3.0:1, 16 sp)
+#34 LAYOUT TARGET « Tout couper Tout couper Tout couper » 13 x 54 dp (touch 48 x 54)
+#34 > touche 151 332
+#34 DOIGT live_full_pad_0 « Voix 1 · prêt »
+#35 ROUTE live_pads_grid | MODE simple | EMPREINTE 0c4d30a07d | project=p-30ee1797 no tuto
+#35 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée » ; le pad live 1 joue en boucle.
+#35 > attends 3
+#36 ROUTE live_pads_grid | MODE simple | EMPREINTE e24be93067 | project=p-30ee1797 no tuto
+#36 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée » ; le pad live 1 joue en boucle.
+#36 LAYOUT CONTRAST « 4 mes. » 3.47:1 (needs 4.5:1, 13 sp)
+#36 > touche 151 332
+#36 DOIGT live_full_pad_0 « Voix 1 · joue »
+#37 ROUTE live_pads_grid | MODE simple | EMPREINTE 7c2c1f416c | project=p-30ee1797 no tuto
+#37 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#37 > touche 45 48
+#37 DOIGT live_pads_full_close
+#38 ROUTE live_screen | MODE simple | EMPREINTE db64620830 | project=p-30ee1797 no tuto
+#38 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#38 > touche 42 53
+#38 DOIGT live_back
+#39 ROUTE ? | MODE simple | EMPREINTE 8177eb8d1e | project=p-30ee1797 no tuto
+#39 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#39 > touche 534 1158
+#39 DOIGT tab_simple_Envoyer « Partager »
+#40 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 29dc32eaed | project=p-30ee1797 no tuto
+#40 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#40 > touche 145 322
+#40 DOIGT share_more_below « La suite »
+#41 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 2b7398d896 | project=p-30ee1797 no tuto
+#41 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#41 > touche 294 645
+#41 DOIGT share_go «   Partager »
+#42 ROUTE dialogue:share_progress | MODE simple | EMPREINTE cd0fe66690 | project=p-30ee1797 no tuto
+#42 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée » ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#42 > attends 10
+#42 PARTAGE Remix-morceau-20261222-154039.m4a
+#43 ROUTE dialogue:« Partager mon morceau · Remix-m » | MODE simple | EMPREINTE f506c27813 | project=p-30ee1797 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 294 853
+#43 DOIGT vue « Files »
+#44 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE f6e56c57b6 | project=p-30ee1797 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « OK » 1.35:1 (needs 4.5:1, 14 sp)
+#44 > touche 54 1158
+#44 DOIGT rien
+#45 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE f61a428df0 | project=p-30ee1797 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 54 1158
+#45 DOIGT tab_simple_Morceau « Mon morceau »
+#46 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 532f3228e5 | project=p-30ee1797 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CUT « Remix · Ma chanson préférée » ellipsized (« … »)
+#46 > touche 294 262
+#46 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#47 ROUTE ? | MODE simple | EMPREINTE a0697aec16 | project=p-30ee1797 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 54 360
+#47 DOIGT board_close
+#48 ROUTE ? | MODE simple | EMPREINTE 2c0b4d1184 | project=p-30ee1797 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CUT « Chanson : Ma chanson préférée » ellipsized (« … »)
+#48 LAYOUT CUT « 0:00 / 0:40 · départ » lines dropped (more lines than room)
+#48 LAYOUT CONTRAST « Chanson : Ma chanson préférée » 3.30:1 (needs 4.5:1, 14 sp)
+#48 LAYOUT CONTRAST « Effets » 4.24:1 (needs 4.5:1, 14 sp)
+#48 > touche 294 959
+#48 DOIGT guide_bar « Guide »
+#49 ROUTE ? | MODE simple | EMPREINTE 7f309e3d84 | project=p-30ee1797 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CUT « → » wider than its box (by 7.3 dp) + drawn past its parent's edge (across, 26 dp shown of 33)
+#49 > touche 294 965
+#49 DOIGT guide_more_below « ↓ La suite »
+#50 ROUTE ? | MODE simple | EMPREINTE 379b542135 | project=p-30ee1797 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CUT « La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » ellipsized (« … »)
+#50 LAYOUT CONTRAST « À toi : touche « Aller à la grille ». » 2.94:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#50 LAYOUT CONTRAST « Choisir une batterie » 3.97:1 (needs 4.5:1, 14 sp)
+#50 LAYOUT CONTRAST « La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » 3.65:1 (needs 4.5:1, 13 sp)
+#50 > touche 543 144
+#50 DOIGT help_labels_button « Étiqueter l'écran »
+#50 AIDE help_labels_button
+#51 ROUTE help_labels | MODE simple | EMPREINTE 78be9279cb | project=p-30ee1797 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT CUT « Enregistrer » a word split over two lines
+#51 LAYOUT CUT « Jouer cette partie » ellipsized (« … »)
+#51 LAYOUT CUT « Le Guide : où en est ton morceau » ellipsized (« … »)
+#51 LAYOUT CUT « Jouer d'une partie » ellipsized (« … »)
+#51 LAYOUT CUT « Jouer, enregistrer » ellipsized (« … »)
+#51 LAYOUT OVERLAP « Tempo » over « Rythme » (4 x 21 dp)
+#51 LAYOUT OVERLAP « Tempo » over « Volumes » (48 x 21 dp)
+#51 LAYOUT OVERLAP « Jouer d'une partie » over « Jouer, enregistrer » (127 x 69 dp)
+#51 LAYOUT OVERLAP « Jouer d'une partie » over « Fichier ou vidéo » (123 x 69 dp)
+#51 LAYOUT OVERLAP « Jouer, enregistrer » over « Fichier ou vidéo » (123 x 69 dp)
+#51 LAYOUT OVERLAP « Le Guide : où en est ton morceau » over the touchable « Montrer le bouton : Aller à la grille Mo » (129 x 47 dp)
+#51 LAYOUT OVERLAP « Parties et pistes » over the touchable « Annuler la dernière action » (53 x 48 dp)
+#51 LAYOUT OVERLAP « Parties et pistes » over the touchable « Rétablir » (56 x 48 dp)
+#51 LAYOUT OVERLAP « Parties et pistes » over the touchable « Jouer le morceau Jouer le morceau » (7 x 58 dp)
+#51 LAYOUT OVERLAP « Rythme » over the touchable « Jouer le morceau Jouer le morceau » (85 x 35 dp)
+#51 LAYOUT OVERLAP « Rythme » over the touchable « Tempo : 120 battements par minute Change » (10 x 35 dp)
+#51 LAYOUT OVERLAP « Volumes » over the touchable « Tempo : 120 battements par minute Change » (55 x 35 dp)
+#51 LAYOUT OVERLAP « Volumes » over the touchable « Plus de choix » (52 x 30 dp)
+#51 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « Écouter un exemple : Kick Écouter un exe » (44 x 25 dp)
+#51 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « En savoir plus » (92 x 59 dp)
+#51 LAYOUT OVERLAP « 🐞 Signaler un bug » over the touchable « En savoir plus » (124 x 59 dp)
+#51 LAYOUT OVERLAP « Jouer d'une partie » over the touchable « Tempo : 120 battements par minute Change » (99 x 7 dp)
+#51 LAYOUT OVERLAP « Jouer d'une partie » over the touchable « Jouer depuis une partie » (21 x 7 dp)
+#51 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Tempo : 120 battements par minute Change » (99 x 7 dp)
+#51 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Jouer depuis une partie » (16 x 7 dp)
+#51 LAYOUT OVERLAP « Fichier ou vidéo » over the touchable « Tempo : 120 battements par minute Change » (99 x 7 dp)
+#51 LAYOUT OVERLAP « Fichier ou vidéo » over the touchable « Jouer depuis une partie » (12 x 7 dp)
+#51 > touche 150 877
+#51 DOIGT help_labels_hide « Masquer les étiquettes »
+#51 AIDE help_labels_hide
+#52 ROUTE ? | MODE simple | EMPREINTE 379b542135 | project=p-30ee1797 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 539 1046
+#52 DOIGT thumb_more « Plus de choix »
+#53 ROUTE plus | MODE simple | EMPREINTE 8d2de1d7c6 | project=p-30ee1797 no tuto
+#53 SON Son : rien ne joue.
+#53 > glisse 294 850 294 350
+#53 DOIGT rien
+#54 ROUTE plus | MODE simple | EMPREINTE 5bf09060b0 | project=p-30ee1797 no tuto
+#54 SON Son : rien ne joue.
+#54 > glisse 294 850 294 350
+#54 DOIGT plus_voice « Enregistrer ma voix »
+#55 ROUTE plus | MODE simple | EMPREINTE bc54a79825 | project=p-30ee1797 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 294 850 294 250
+#55 DOIGT plus_mine « Ma bibliothèque »
+#56 ROUTE plus | MODE simple | EMPREINTE 2cce3c1081 | project=p-30ee1797 no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 294 850 294 250
+#56 DOIGT tool_Aide « Aide »
+#57 ROUTE plus | MODE simple | EMPREINTE 08eff4059f | project=p-30ee1797 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 294 250
+#57 DOIGT tool_Aide « Aide »
+#58 ROUTE help_page | MODE simple | EMPREINTE beb3a1a0c2 | project=p-30ee1797 no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 294 850 294 350
+#58 DOIGT help_guide « Revoir la visite rapide »
+#58 AIDE help_guide
+#59 ROUTE help_page | MODE simple | EMPREINTE 95874e0a94 | project=p-30ee1797 no tuto
+#59 SON Son : rien ne joue.
+#59 > glisse 294 350 294 850
+#59 DOIGT help_guide « Revoir la visite rapide »
+#59 AIDE help_guide
+#60 ROUTE help_page | MODE simple | EMPREINTE beb3a1a0c2 | project=p-30ee1797 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 294 522
+#60 DOIGT help_tuto « J'apprends »
+#60 AIDE help_tuto
+#61 ROUTE dialogue:mode_step | MODE simple | EMPREINTE 34460bda13 | project=p-30ee1797 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « Ton dernier choix » 3.70:1 (needs 4.5:1, 13 sp)
+#61 > touche 294 740
+#61 DOIGT mode_card_simple « Simple »
+#62 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE f60cc610c8 | project=p-30ee1797 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 294 522
+#62 DOIGT tuto_style_techno « Techno »
+#63 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 19a804d4c9 | project=p-3c947ae9 tuto=techno/Facile active=true step=ref done=1 chapters=15 playing=false
+#63 SON Son : rien ne joue.
+#63 LAYOUT CUT « Partie : A » lines cut (taller than its box) + drawn past its parent's edge (down, 8 dp shown of 37)
+#63 LAYOUT TARGET « Partie : A Changer de partie » 137 x 8 dp (touch 137 x 48)
+#63 > touche 436 376
+#63 DOIGT tuto_chapters « Chapitres »
+#64 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 56ef7b3697 | project=p-3c947ae9 tuto=techno/Facile active=true step=ref done=1 chapters=15 playing=false
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#64 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#64 LAYOUT TARGET « Partie : A Changer de partie » 137 x 3 dp (touch 137 x 48)
+#64 > glisse 294 1000 294 200
+#64 DOIGT tuto_restart «  Recommencer le tuto (nouveau morceau vi »
+#65 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 56ef7b3697 | project=p-3c947ae9 tuto=techno/Facile active=true step=ref done=1 chapters=15 playing=false
+#65 SON Son : rien ne joue.
+#65 > glisse 294 720 294 150
+#65 DOIGT rien
+#66 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE ecc65256f3 | project=p-3c947ae9 tuto=techno/Facile active=true step=ref done=1 chapters=15 playing=false
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#66 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#66 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#66 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#66 > glisse 294 720 294 150
+#66 DOIGT tuto_chapter_7 « 8 »
+#67 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 3b5333ff80 | project=p-3c947ae9 tuto=techno/Facile active=true step=ref done=1 chapters=15 playing=false
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#67 LAYOUT CONTRAST « 9 » 3.63:1 (needs 4.5:1, 16 sp)
+#67 LAYOUT CONTRAST « 10 » 3.63:1 (needs 4.5:1, 16 sp)
+#67 LAYOUT CONTRAST « 11 » 3.63:1 (needs 4.5:1, 16 sp)
+#67 > glisse 294 720 294 150
+#67 DOIGT tuto_chapter_10 « 11 »
+#68 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 6696deed07 | project=p-3c947ae9 tuto=techno/Facile active=true step=ref done=1 chapters=15 playing=false
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « 12 » 3.63:1 (needs 4.5:1, 16 sp)
+#68 LAYOUT CONTRAST « 13 » 3.63:1 (needs 4.5:1, 16 sp)
+#68 LAYOUT CONTRAST « 14 » 3.63:1 (needs 4.5:1, 16 sp)
+#68 > touche 294 745
+#68 DOIGT tuto_chapter_14 « 15 »
+#69 ROUTE tuto_panel/tab_simple_Envoyer | MODE simple | EMPREINTE 1820ec9a11 | project=p-3c947ae9 tuto=techno/Facile active=true step=share done=1 chapters=15 playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « WAV · qualité max » 4.25:1 (needs 4.5:1, 14 sp)
+#69 > touche 439 918
+#69 DOIGT tuto_next_big « Étape suivante  »
+#70 ROUTE tuto_panel/tab_simple_Envoyer | MODE simple | EMPREINTE f64f6d5a3c | project=p-3c947ae9 tuto=techno/Facile active=true step=share done=1 chapters=15 playing=false
+#70 SON Son : rien ne joue.
+#70 LAYOUT CUT « Chapitre 1/15 · La vitesse et la couleur du morceau » ellipsized (« … »)
+#70 LAYOUT CUT « Écoute un extrait de techno finie : l'Intro, l'arrivée de la basse, puis le Drop. Un kick sur chaque temps, qui ne s'arrête jamais : c'est ce que tu vas construire. » ellipsized (« … »)
+#70 LAYOUT CUT « À toi : règle le tempo (la vitesse du morceau) sur 132 BPM, 132 battements par minute. « Y aller » ouvre la fiche Tempo. » ellipsized (« … »)
+#70 > touche 161 42
+#70 DOIGT top_projects
+#71 ROUTE dialogue:projects | MODE simple | EMPREINTE 5db49d8948 | project=p-3c947ae9 tuto=techno/Facile active=true step=share done=1 chapters=15 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 250 1235
+#71 DOIGT project_p-30ee1797 « Remix »
+#72 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8d7680722f | project=p-30ee1797 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 273 1047
+#72 DOIGT thumb_play « Jouer le morceau »
+#73 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f3a86c7d0c | project=p-30ee1797 no tuto
+#73 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#73 > touche 187 368
+#73 DOIGT fold_Mes pistes « MES PISTES »
+#74 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c93ee4d5ca | project=p-30ee1797 no tuto
+#74 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#74 LAYOUT CUT « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » drawn past its parent's edge (down, 8 dp shown of 104)
+#74 > glisse 294 850 294 350
+#74 DOIGT rien
+#75 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6b934c7b92 | project=p-30ee1797 no tuto
+#75 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#75 LAYOUT CUT « 20 mes. » lines dropped (more lines than room)
+#75 LAYOUT CONTRAST « 20 mes.  ·  joue » 4.38:1 (needs 4.5:1, 14 sp)
+#75 > glisse 294 350 294 880
+#75 DOIGT rien
+#76 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 41415a96f0 | project=p-30ee1797 no tuto
+#76 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#76 > touche 187 368
+#76 DOIGT fold_Mes pistes « MES PISTES »
+#77 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 24c344e619 | project=p-30ee1797 no tuto
+#77 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#77 > attends 2
+#78 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 44118d2ee2 | project=p-30ee1797 no tuto
+#78 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#78 > touche 414 1158
+#78 DOIGT tab_simple_Mix « Mix »
+#79 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7a4f3b7667 | project=p-30ee1797 no tuto
+#79 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#79 LAYOUT CONTRAST « Sortie » 4.33:1 (needs 4.5:1, 13 sp)
+#79 > glisse 294 850 294 350
+#79 DOIGT rien
+#80 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d2a6ccdac5 | project=p-30ee1797 no tuto
+#80 SON Son : le morceau joue (partie « A ») ; avec la batterie, la basse et les autres sons de « Ma chanson préférée ».
+#80 LAYOUT CONTRAST « Sortie » 4.22:1 (needs 4.5:1, 13 sp)
+#80 LAYOUT TARGET « Écouter « Acid 303 » seul, en boucle » 18 x 40 dp (touch 48 x 48)
+#80 > fin
+#80 BENCH-VERDICT ok where=seat.fin
+#80 FIN : fin

@@ -1,0 +1,73 @@
+Écran 47 (1920x1200)
+onglet (ligne brisée et points) « Structure » @ 60,49
+onglet (touches de piano) « Sons » [sélectionné] @ 60,136
+onglet (curseurs) « Mix » @ 60,223
+onglet (neuf points) « Live » @ 60,310
+onglet ⋮ « Plus » @ 60,397
+texte « Découper la chanson » @ 366,37
+bouton « ? » @ 556,36
+bouton ▶ @ 1140,51
+icône ← @ 162,51
+texte « Ma chanson préférée · 0:40 » @ 335,73
+titre « MES. 1 À 20 » @ 216,189
+texte « Pince pour zoomer » @ 1084,189
+dessin « Bout 1 » [allumé] @ 275,252
+dessin « Bout 2 » @ 399,252
+dessin « Bout 3 » @ 509,252
+dessin « Bout 4 » @ 712,252
+dessin « Bout 5 » @ 816,252
+dessin « Bout 6 » [allumé] @ 973,252
+bouton ✂ « Couper ici » @ 276,486
+bouton |‹ « Début » @ 514,486
+bouton ›| « Fin » @ 706,486
+bouton (poubelle) « Enlever » @ 898,486
+bouton (flèches en rond) « Boucle » @ 1090,486
+texte « Tout choisir » [coupé] @ 1102,567
+titre « TES BOUTS · 6 » [coupé] @ 222,576
+bouton « ? » [coupé] @ 328,571
+bouton « ↓ 6 autres » @ 1086,390
+bouton ✂ ▾ « Phrases » @ 360,630
+bouton (aimant) ▾ « Au temps » @ 814,630
+bouton « ? » @ 1066,630
+icône ↶ @ 1146,630
+bouton « Voix » [sélectionné] @ 192,708
+bouton « Batterie » @ 328,708
+bouton « Basse » @ 473,708
+bouton « Reste » @ 608,708
+texte « Voir » @ 1033,813
+texte « OK » @ 1120,813
+texte « 28 bouts rangés dans l'atelier » @ 573,813
+texte « Retirer » @ 1111,897
+texte « 2 bouts choisis · 0:06 au total » @ 607,897
+bouton (quatre carrés) « Sur un pad » @ 320,990
+bouton (bandes empilées) « Dans le morceau » @ 660,990
+bouton (bandes) « Dans le Live » @ 1000,990
+titre « LE MORCEAU » @ 1354,63
+bouton « ? » @ 1445,63
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 1560,124
+texte « 20 mesures · 0:40 » @ 1560,175
+bouton « Accords du morceau A Do Touche pour changer les accords de tout le morceau. » @ 1560,312
+icône ▶ @ 1278,446
+texte « A · Partie 1 20 mes. » @ 1440,446
+icône − @ 1602,446
+icône + @ 1770,446
+icône ⋮ @ 1842,446
+texte « 20 mes. » @ 1686,446
+texte « Ajouter : » @ 1283,515
+bouton « + A » @ 1296,578
+bouton « + Nouvelle partie vide » @ 1507,578
+texte « − / + : répétitions. Gris : durée fixée (conseillée ou Live) ou 1 seule fois. » @ 1560,653
+bouton (barres de son) «   Ce qui joue dans le morceau » @ 1560,728
+titre « RÉGLAGES DU MORCEAU » @ 1560,794
+texte « À la fin : » @ 1282,860
+bouton « s'arrêter » [sélectionné] @ 1402,860
+bouton « recommencer » @ 1574,860
+texte « Pendant la lecture : » @ 1337,944
+bouton « suivre le morceau » [sélectionné] @ 1559,944
+bouton « rester sur ma partie » @ 1366,1016
+texte « Les écrans montrent la partie qui joue. » [coupé] @ 1416,1066
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

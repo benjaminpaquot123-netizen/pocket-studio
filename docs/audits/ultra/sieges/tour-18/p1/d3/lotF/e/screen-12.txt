@@ -1,0 +1,13 @@
+Écran 12 (900x1509)
+texte « Changer le son » @ 124,578
+texte « Fermer » @ 809,591
+texte « le pad B8 » @ 80,609
+onglet (éclair) « Stabs et hoovers » [sélectionné] @ 157,666
+onglet ◎ « Kicks » @ 351,666
+onglet ○ « Caisses claires » @ 537,666
+onglet (main) « Claps » @ 723,666
+onglet (points en rond) « Charleys fermés » [coupé] @ 830,666
+bouton (cotillons) « Fête 22 sons » › @ 450,748
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 289,817
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad B8. » @ 346,856
+bouton « Bibliothèque de sons » @ 450,918

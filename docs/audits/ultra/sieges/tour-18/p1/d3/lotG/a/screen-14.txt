@@ -1,0 +1,11 @@
+Écran 14 (540x1170)
+texte « Mes projets » @ 383,90
+icône (maison) «  Accueil » @ 131,90
+bouton (étincelles) «   Fais-moi un morceau » @ 270,252
+bouton + «   Nouveau morceau : style, démo ou vide » @ 270,410
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 270,558
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 239,753
+bouton « ? » @ 491,753
+texte « « Mon premier rythme (copie 2) » est dans la corbeille (30 jours). » @ 138,1017
+texte « Annuler » @ 333,1018
+texte « OK » @ 474,1018

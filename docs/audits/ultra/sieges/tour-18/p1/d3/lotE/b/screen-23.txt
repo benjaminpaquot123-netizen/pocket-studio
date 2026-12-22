@@ -1,0 +1,43 @@
+Écran 23 (540x1170)
+icône ✓ « Mon premier rythme (copie) Sauvegardé » @ 274,82
+bouton « Pro » @ 489,82
+icône (dossier ouvert) @ 148,206
+bouton « B » ▾ @ 330,206
+icône ● @ 408,206
+bouton ▶ « cette partie » @ 487,206
+bouton « 120 BPM » @ 61,308
+texte « A mes. 1/1 » @ 214,308
+bouton (flèches en boucle) [état « désactivé »] @ 414,308
+bouton « ? » @ 495,308
+onglet « Batterie 16 pads » [sélectionné] @ 115,426
+onglet « Acid 303 Boucle acide » @ 373,426
+image → @ 529,427
+texte « Partie : B » @ 104,518
+bouton « Kick » @ 78,612
+bouton « Kick 2 » @ 206,612
+bouton « Caisse » @ 334,612
+bouton « Caisse 2 » @ 462,612
+bouton « Clap » @ 78,702
+bouton « Charley » @ 206,702
+bouton « Charley ouvert » @ 334,702
+bouton « Tom grave » @ 462,702
+bouton « Tom médium » [coupé] @ 78,782
+bouton « Tom aigu » [coupé] @ 206,782
+bouton « Rim » [coupé] @ 334,782
+bouton « Cowbell » [coupé] @ 462,782
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 270,851
+icône ▶ « le morceau » @ 301,939
+texte « 120 Tempo » @ 459,938
+icône ↶ « Annuler » @ 187,939
+icône « Rétablir » ↷ [désactivé] @ 200,939
+icône « Partager » (trois points reliés) @ 528,939
+icône (dossier ouvert) « Morceaux » @ 90,938
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

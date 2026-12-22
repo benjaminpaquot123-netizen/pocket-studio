@@ -1,0 +1,43 @@
+Écran 92 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « مقدمة 2 المازورة 1/96 » ▾ @ 360,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+image (courbe) @ 0,0
+texte « تلاشٍ تدريجي » [coupé] @ 493,179
+bouton « لا شيء » @ 493,238
+bouton « قصير (3 ث) » [sélectionné] @ 356,238
+bouton « طويل (8 ث) » @ 197,238
+bouton « متقدم مسارًا مسارًا · FLAC · 48 kHz · 256 kb/s » ⌄ @ 294,329
+bouton « إنشاء ملف الأغنية » @ 294,421
+texte « محفوظ في Music › BenStudio: Disco-funk-الأغنية-20261222-145620.m4a » @ 294,499
+texte « جاهز، لكنه أخفض من الهدف (−2.3 LU) » @ 386,559
+texte « المدة: 3 د 19 ث » @ 488,596
+texte « المستوى: أخفض من الهدف · تلقائي (النمط) » @ 397,632
+texte « الذروة: تحت الحد، بلا تشويه » @ 447,668
+texte « M4A، 48 kHz، 256 kb/s » @ 442,704
+bouton « ? » @ 215,754
+texte « −11.3 LUFS متكامل · الذروة −2.1 dBTP » @ 391,754
+texte « الهدف: تلقائي (النمط) · −9 LUFS » @ 424,804
+texte « الفرق عن الهدف: −2.3 LU. » @ 445,849
+bouton « مشاركة » @ 294,914
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 33 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ▶ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » [sélectionné] @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

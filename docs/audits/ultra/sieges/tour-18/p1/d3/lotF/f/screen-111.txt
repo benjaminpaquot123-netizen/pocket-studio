@@ -1,0 +1,9 @@
+Écran 111 (1200x540)
+texte « Spurblatt (Layer, Verlauf) » @ 784,48
+texte « Sound ändern » @ 784,120
+texte « Klang einstellen (Filter, Hüllkurve…) » @ 784,192
+texte « Umbenennen » @ 784,264
+texte « Farbe » @ 784,336
+texte « Duplizieren » @ 784,408
+texte « In Teil C · Drop leeren » @ 784,480
+texte « Spur einfrieren (Audio-Rendering, weniger CPU) » [coupé] @ 784,522

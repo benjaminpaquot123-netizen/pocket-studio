@@ -1,0 +1,6 @@
+Écran 96 (1200x540)
+texte « Ich bereite deinen Song vor… » @ 467,148
+texte « Sound wird erzeugt, dann als M4A komprimiert. » @ 452,211
+texte «   18 % » @ 954,253
+texte « Wähl dann die App, mit der du es sendest. » @ 408,293
+bouton « Abbrechen » @ 891,379

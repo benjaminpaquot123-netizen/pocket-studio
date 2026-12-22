@@ -1,0 +1,48 @@
+Écran 46 (1200x540)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 254,42
+texte « Pro » @ 536,42
+bouton « A · Groove » ▾ @ 656,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « dieser Teil » @ 996,42
+bouton ■ « der Song » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « Groove im Loop Takt 5/8 » [désactivé] @ 239,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Struktur » @ 60,182
+onglet (touches de piano) « Sounds » [sélectionné] @ 60,247
+onglet (curseurs) « Mix » @ 60,312
+onglet (neuf points) « Live » @ 60,377
+onglet ⋮ « Mehr » @ 60,442
+onglet « Drums 16 Pads » @ 196,183
+onglet « Vocals Mikrofon » @ 341,183
+onglet « Remix Trennen » @ 488,183
+bouton « Synth » @ 616,183
+bouton « Bass Runder » @ 735,183
+bouton « Melodie Lead » ⋮ @ 885,183
+icône ♪ « Sound » @ 1042,183
+bouton « Effekte » [coupé] @ 1147,183
+image → @ 1189,184
+bouton « Akkorde » @ 223,244
+bouton « Ghost-Bass » @ 378,244
+texte « Im Takt 50 % » [coupé] @ 552,247
+texte « 100 % » [coupé] @ 691,247
+bouton « ? » @ 766,243
+texte « Löschen » [coupé] @ 853,247
+texte « Takt » @ 183,300
+bouton « 1 » @ 570,312
+bouton « 2 » [coupé] @ 1048,312
+dessin « A#6 » @ 183,360
+dessin « A6 » @ 183,390
+dessin « G#6 » @ 183,420
+dessin « G6 » @ 183,450
+dessin « F#6 » [coupé] @ 183,472
+dessin « Notenraster: 32 Noten » [coupé] @ 687,412
+texte « Melodie geschrieben: 4 Takte in der Tonart des Songs, in Teil A · Groove. „Rückgängig“ entfernt sie. » @ 536,375
+texte « Verstanden » @ 1092,426
+texte « ●  REC » @ 972,510
+texte « ✎  Notieren » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback-Modus » @ 468,510

@@ -1,0 +1,30 @@
+Écran 3 (588x1278)
+dessin @ 294,36
+texte « Paylaşmaya hazır mısın? » @ 224,93
+icône ✕ @ 522,114
+bouton « ↓ Devamı aşağıda » @ 142,138
+champ « Ad » contenu « İlk ritmim » @ 294,223
+icône ✕ @ 522,230
+bouton ▶ «  Dinle » @ 479,326
+texte « 0:16 » @ 66,326
+texte « döngüdeki bir bölüm » @ 219,331
+texte « Döngü uzunluğu » @ 110,395
+bouton « 4 » @ 66,446
+bouton « 8 » [sélectionné] @ 150,446
+bouton « 16 » @ 234,446
+bouton « 32 » @ 320,446
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,536
+bouton « Streaming » @ 322,626
+bouton « Kulüp » @ 462,626
+texte « Hedef ses yüksekliği » @ 133,626
+bouton « Otomatik (stil) » @ 128,707
+bouton « Kapalı » [sélectionné] @ 292,707
+bouton « ? » @ 379,707
+image (i dans un rond) @ 45,778
+texte « Henüz şarkı yok: bölümün döngü olarak gidiyor (8 ölçü). » @ 316,791
+bouton « Şarkıyı düzenle » @ 191,868
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,957
+bouton « WAV · en yüksek kalite » @ 170,1038
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

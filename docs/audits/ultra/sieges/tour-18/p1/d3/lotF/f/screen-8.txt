@@ -1,0 +1,10 @@
+Écran 8 (1200x540)
+texte « Industrial Techno » [coupé] @ 204,14
+texte « Retro-Techno » @ 204,52
+texte « Acidcore » @ 204,124
+texte « Trance » @ 204,196
+texte « House » @ 204,268
+texte « Deep House » @ 204,340
+texte « Tech House » @ 204,412
+texte « Acid House » @ 204,484
+texte « UK Garage » [coupé] @ 204,524

@@ -1,0 +1,18 @@
+Écran 92 (1920x1200)
+icône ← «  Retour » @ 74,36
+texte « Remix » @ 179,36
+titre « SÉPARER UNE CHANSON » @ 214,510
+bouton « ? » @ 364,510
+texte « 7 minutes au maximum. Les 3 dernières chansons séparées sont gardées, et celles qu'un de tes morceaux utilise. » @ 484,571
+titre « Ma chanson préférée » @ 1125,398
+icône (poubelle) @ 1842,411
+texte « 0:40 · 120 BPM · La mineur » @ 1114,429
+texte « Autres choix… » @ 1435,495
+bouton ▶ «  Écouter » @ 1089,579
+texte « Allume ou coupe chaque piste, même en pleine lecture. » @ 1538,579
+bouton « Batterie » [état « Coupée »] @ 1100,669
+bouton « Basse » [état « Coupée »] @ 1323,669
+bouton « Reste » [état « Coupée »] @ 1546,669
+bouton « Voix » [état « Coupée »] @ 1770,669
+bouton + «  Choisir une chanson » @ 960,1062
+bouton (étincelles) « Faire un morceau avec cette chanson » @ 960,1149

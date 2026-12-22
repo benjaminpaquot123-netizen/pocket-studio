@@ -1,0 +1,23 @@
+launch
+dialogue:new_project
+dialogue:start_empty_style_none
+dialogue:start_empty_style_industrial_techno
+dialogue:mode_step
+tab_Sons
+dialogue:track_add_sheet
+dialogue:scene_menu
+dialogue:section_Intro
+tab_Structure
+tab_Mix
+live_screen/tab_Live
+tab_Plus
+dialogue:mode_switch
+?
+tab_simple_Morceau
+dialogue:projects
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Meinen Song teilen · Mein-Song »
+dialogue:share_bilan
+dialogue:track_menu_sheet
+dialogue:track_color_0

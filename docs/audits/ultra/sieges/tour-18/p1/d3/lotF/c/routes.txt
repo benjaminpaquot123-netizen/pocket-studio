@@ -1,0 +1,11 @@
+launch
+rhythm/tab_Sons
+acid/tab_Sons
+dialogue:acid_sounds_name_dialog
+dialogue:track_add_sheet
+tab_Sons
+synth/tab_Sons
+help_labels
+plus/tab_Plus
+help_page/tab_Plus
+session/tab_Structure

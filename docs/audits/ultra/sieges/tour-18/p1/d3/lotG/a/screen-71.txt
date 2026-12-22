@@ -1,0 +1,6 @@
+Écran 71 (540x1170)
+texte « Simple ou Pro ? » @ 306,48
+icône ← @ 54,48
+texte « Comment veux-tu voir ce morceau ? Tu pourras changer à tout moment avec la pastille en haut. » @ 270,259
+bouton « Simple Pour débuter : 5 onglets, de gros boutons et des mots de tous les jours. » @ 270,642
+bouton « Pro Pour aller loin : tous les outils, structure, sons, mix et live. » @ 270,1006

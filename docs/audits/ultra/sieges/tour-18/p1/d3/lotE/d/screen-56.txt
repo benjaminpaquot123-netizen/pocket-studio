@@ -1,0 +1,62 @@
+Écran 56 (1920x1200)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 688,42
+texte « Pro » @ 1403,42
+icône ↶ @ 1475,42
+icône ↷ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « A mes. 1/20 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Plus » @ 60,541
+onglet « Ligne du temps » [sélectionné] @ 233,183
+onglet « Parties » @ 394,183
+bouton » « Suivre » [sélectionné] @ 532,183
+bouton (flèches en boucle) « Boucle » @ 674,183
+icône ⇕ @ 785,183
+icône (loupe +) @ 1596,183
+icône (loupe −) @ 1668,183
+icône (flèches vers les coins) [sélectionné] @ 1740,183
+icône (? dans un rond) @ 1812,183
+icône (quatre coins) @ 1884,183
+texte « Parties » @ 173,245
+texte « Mesures » @ 180,285
+dessin @ 1161,262
+texte « Batterie » @ 202,351
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 294,351
+bouton (casque) [état « désactivé »] @ 363,351
+texte « Synthé » @ 202,446
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 294,446
+bouton (casque) [état « désactivé »] @ 363,446
+texte « Voix 1 » @ 202,541
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 294,541
+bouton (casque) [état « désactivé »] @ 363,541
+texte « ▾ Ma chanson préférée chanson · 4 pistes » @ 202,636
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 294,636
+bouton (casque) [état « désactivé »] @ 363,636
+texte « Voix » @ 209,731
+bouton (haut-parleur barré) [état « désactivé »] @ 294,731
+bouton (casque) [état « désactivé »] @ 363,731
+bouton (haut-parleur barré) [état « désactivé »] @ 294,826
+bouton (casque) [état « désactivé »] @ 363,826
+texte « Batterie » @ 209,826
+bouton (haut-parleur barré) [état « désactivé »] @ 294,921
+bouton (casque) [état « désactivé »] @ 363,921
+texte « Basse » @ 209,921
+texte « Reste » @ 209,1016
+bouton (haut-parleur barré) [état « désactivé »] @ 294,1016
+bouton (casque) [état « désactivé »] @ 363,1016
+dessin « Ligne du temps : 1 partie, 8 pistes » @ 1161,684
+bouton ✂ « Mes bouts » @ 1804,1014
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

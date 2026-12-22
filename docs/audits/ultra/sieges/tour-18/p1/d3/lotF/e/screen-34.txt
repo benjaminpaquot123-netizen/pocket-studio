@@ -1,0 +1,4 @@
+Écran 34 (900x1509)
+texte « Pages et packs » @ 197,628
+texte « Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. Le bouton au nom du style (▾) remplit la page affichée avec les sons d'un autre style. Juste après, « Annuler » apparaît sous les pads quelques secondes et remet la page comme avant. L'étoile « Défi » lance un défi. » @ 450,736
+texte « Compris » @ 771,868

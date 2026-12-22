@@ -1,0 +1,91 @@
+Écran 2 (1920x1200)
+icône (dossier ouvert) ✓ « 내 첫 비트 » @ 656,42
+bouton « 프로 » @ 1346,42
+bouton « A » ▾ @ 1427,42
+icône ↶ [désactivé] @ 1503,42
+icône ↷ [désactivé] @ 1575,42
+icône ● @ 1647,42
+bouton ▶ « 이 파트 » @ 1719,42
+bouton ▶ « 곡 » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « 구성 » @ 60,216
+onglet (touches de piano) « 사운드 » [sélectionné] @ 60,313
+onglet (curseurs) « 믹스 » @ 60,410
+onglet (neuf points) « Live » @ 60,507
+onglet ⋮ « 더보기 » @ 60,603
+onglet « 드럼 16패드 » [sélectionné] @ 195,202
+onglet « Acid 303 애시드 루프 » @ 356,202
+onglet « 보컬 마이크 » @ 514,202
+onglet « 리믹스 분리 » @ 651,202
+bouton « 신스 » @ 776,202
+bouton + «  트랙 » @ 915,203
+bouton « 킥 » @ 243,344
+bouton « 킥 2 » @ 463,344
+bouton « 스네어 » @ 684,344
+bouton « 스네어 2 » @ 905,344
+bouton « 클랩 » @ 243,520
+bouton « 하이햇 » @ 463,520
+bouton « 오픈 하이햇 » @ 684,520
+bouton « 로우 탐 » @ 905,520
+bouton « 미드 탐 » @ 243,696
+bouton « 하이 탐 » @ 463,696
+bouton « 림 » @ 684,696
+bouton « 카우벨 » @ 905,696
+bouton « 심벌 » @ 243,872
+bouton « 셰이커 » @ 463,872
+bouton « 콩가 » @ 684,872
+bouton « 잽 » @ 905,872
+bouton « 킷: 클래식 » ▾ @ 236,1002
+texte « 패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기. » @ 678,1001
+bouton ● «  내 패드 녹음 » [coupé] @ 328,1059
+icône (chronomètre) «  1 » [coupé] @ 574,1059
+bouton (horloge et flèche) «  방금 연주한 것 저장 » [désactivé, coupé] @ 820,1059
+titre « 스텝: 킥 » @ 1141,320
+bouton « ? » @ 1207,320
+bouton « 모든 패드 » @ 1797,321
+bouton « 1 » [état « 히트, 세기 100 % »] @ 1101,429
+bouton [état « 비어 있음 »] @ 1205,430
+bouton [état « 비어 있음 »] @ 1309,430
+bouton [état « 비어 있음 »] @ 1413,430
+bouton « 2 » [état « 히트, 세기 100 % »] @ 1517,430
+bouton [état « 비어 있음 »] @ 1621,430
+bouton [état « 비어 있음 »] @ 1725,430
+bouton [état « 비어 있음 »] @ 1829,430
+bouton « 3 » [état « 히트, 세기 100 % »] @ 1101,558
+bouton [état « 비어 있음 »] @ 1205,559
+bouton [état « 비어 있음 »] @ 1309,559
+bouton [état « 비어 있음 »] @ 1413,559
+bouton « 4 » [état « 히트, 세기 100 % »] @ 1517,559
+bouton [état « 비어 있음 »] @ 1621,559
+bouton [état « 비어 있음 »] @ 1725,559
+bouton [état « 비어 있음 »] @ 1829,559
+bouton « 히트 » [sélectionné] @ 1104,669
+bouton « 롤 » @ 1198,669
+bouton « 팬 » @ 1279,669
+bouton « 피치 » @ 1374,669
+bouton « 벨로시티 » @ 1508,669
+texte « 채우기 » @ 1088,753
+texte « 전체 » @ 1166,753
+texte « 1/2 » @ 1244,753
+texte « 1/4 » @ 1319,753
+texte « 시프트 » @ 1402,753
+texte « ⇠ » @ 1477,753
+texte « ⇢ » @ 1552,753
+texte « 지우기 » @ 1643,753
+texte « 칸을 탭하면 히트가 들어가고, 손가락을 밀면 여러 개를 그려요. 히트를 길게 누르면: 세기와 롤 (×2~×8). » @ 1465,837
+bouton « 1마디 » [sélectionné] @ 1171,922
+bouton « 2 » @ 1273,922
+bouton « 3 » @ 1354,922
+bouton « 4 » @ 1435,922
+texte « 길이 » @ 1079,922
+texte « 이 패드의 루프 길이 » @ 1169,1006
+texte « − » @ 1337,1006
+texte « 16스텝 » @ 1425,1006
+texte « + » [désactivé] @ 1512,1006
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌃ [état « 접힘 »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  메모 » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « 피드백 모드 » @ 828,1170

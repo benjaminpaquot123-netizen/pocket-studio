@@ -1,0 +1,6 @@
+Écran 68 (540x1170)
+texte « Renommer » @ 200,421
+champ « Nom du morceau 8/40 » contenu « Récupéré » @ 270,574
+icône ✕ @ 444,557
+texte « Annuler » @ 279,744
+texte « OK » @ 432,744

@@ -1,0 +1,4 @@
+Écran 77 (588x1278)
+texte « Piste audio » @ 131,513
+texte « Une piste qui joue un enregistrement (micro ou fichier) : une fois à chaque passage de sa partie, ou d'un bout à l'autre du morceau. Enregistre avec des écouteurs. » @ 294,621
+texte « Compris » @ 489,753

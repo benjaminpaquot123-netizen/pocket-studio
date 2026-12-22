@@ -1,0 +1,39 @@
+siege	geste	attente	vu
+a	8	-	lotG/a : 2 gestes en un seul appel : cmd-8.txt, cmd-9.txt
+a	14	-	lotG/a : 2 gestes en un seul appel : cmd-14.txt, cmd-15.txt
+a	18	-	lotG/a : 2 gestes en un seul appel : cmd-18.txt, cmd-19.txt
+a	22	-	lotG/a : 2 gestes en un seul appel : cmd-22.txt, cmd-23.txt
+a	24	-	lotG/a : 2 gestes en un seul appel : cmd-24.txt, cmd-25.txt
+a	27	-	lotG/a : 2 gestes en un seul appel : cmd-27.txt, cmd-28.txt
+a	31	-	lotG/a : 2 gestes en un seul appel : cmd-31.txt, cmd-32.txt
+a	35	-	lotG/a : 2 gestes en un seul appel : cmd-35.txt, cmd-36.txt
+a	38	-	lotG/a : 3 gestes en un seul appel : cmd-38.txt, cmd-39.txt, cmd-40.txt
+a	47	-	lotG/a : 2 gestes en un seul appel : cmd-47.txt, cmd-48.txt
+a	49	-	lotG/a : 2 gestes en un seul appel : cmd-49.txt, cmd-50.txt
+a	52	-	lotG/a : 3 gestes en un seul appel : cmd-52.txt, cmd-53.txt, cmd-54.txt
+a	56	-	lotG/a : 3 gestes en un seul appel : cmd-56.txt, cmd-57.txt, cmd-58.txt
+a	59	-	lotG/a : 2 gestes en un seul appel : cmd-59.txt, cmd-60.txt
+a	62	-	lotG/a : 2 gestes en un seul appel : cmd-62.txt, cmd-63.txt
+a	64	-	lotG/a : 2 gestes en un seul appel : cmd-64.txt, cmd-65.txt
+a	66	-	lotG/a : 2 gestes en un seul appel : cmd-66.txt, cmd-67.txt
+a	68	-	lotG/a : 2 gestes en un seul appel : cmd-68.txt, cmd-69.txt
+a	71	-	lotG/a : 3 gestes en un seul appel : cmd-71.txt, cmd-72.txt, cmd-73.txt
+a	75	-	lotG/a : 2 gestes en un seul appel : cmd-75.txt, cmd-76.txt
+a	77	-	lotG/a : 2 gestes en un seul appel : cmd-77.txt, cmd-78.txt
+a	79	-	lotG/a : 4 gestes en un seul appel : cmd-79.txt, cmd-80.txt, cmd-81.txt, cmd-82.txt
+a	83	-	lotG/a : 2 gestes en un seul appel : cmd-83.txt, cmd-84.txt
+a	85	-	lotG/a : 2 gestes en un seul appel : cmd-85.txt, cmd-86.txt
+a	88	-	lotG/a : 2 gestes en un seul appel : cmd-88.txt, cmd-89.txt
+a	90	-	lotG/a : 2 gestes en un seul appel : cmd-90.txt, cmd-91.txt
+a	92	-	lotG/a : 2 gestes en un seul appel : cmd-92.txt, cmd-93.txt
+a	94	-	lotG/a : 2 gestes en un seul appel : cmd-94.txt, cmd-95.txt
+a	96	-	lotG/a : 3 gestes en un seul appel : cmd-96.txt, cmd-97.txt, cmd-98.txt
+a	99	-	lotG/a : 3 gestes en un seul appel : cmd-99.txt, cmd-100.txt, cmd-101.txt
+b	52	-	lotG/b : 2 gestes en un seul appel : cmd-52.txt, cmd-53.txt
+b	58	-	lotG/b : 2 gestes en un seul appel : cmd-58.txt, cmd-59.txt
+b	62	-	lotG/b : 2 gestes en un seul appel : cmd-62.txt, cmd-63.txt
+b	64	-	lotG/b : 2 gestes en un seul appel : cmd-64.txt, cmd-65.txt
+b	66	-	lotG/b : 3 gestes en un seul appel : cmd-66.txt, cmd-67.txt, cmd-68.txt
+b	70	-	lotG/b : 2 gestes en un seul appel : cmd-70.txt, cmd-71.txt
+b	76	-	lotG/b : 3 gestes en un seul appel : cmd-76.txt, cmd-77.txt, cmd-78.txt
+b	79	-	lotG/b : 2 gestes en un seul appel : cmd-79.txt, cmd-80.txt

@@ -1,0 +1,464 @@
+#0 SIEGE lang=tr device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=12.8 simule_s=2.4 jvm_s=25.1 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 7cda3990e1 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 294
+#1 DOIGT launch_continue « Devam et »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 111258d16f | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 531 1062
+#2 DOIGT thumb_share « Şarkımı paylaş »
+#2 DIALOGUE 1.0 s
+#3 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 54e356b476 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « Paylaşmaya hazır mısın? » over the touchable « Paneli kapat » (258 x 28 dp)
+#3 LAYOUT OVERLAP « ↓ Devamı aşağıda » over the touchable « Paneli kapat » (104 x 17 dp)
+#3 LAYOUT OVERLAP « Ad » over the touchable « Paneli kapat » (17 x 18 dp)
+#3 LAYOUT OVERLAP « 0:16 » over the touchable « Paneli kapat » (48 x 27 dp)
+#3 LAYOUT OVERLAP « döngüdeki bir bölüm » over the touchable « Paneli kapat » (136 x 20 dp)
+#3 LAYOUT OVERLAP «  Dinle » over the touchable « Paneli kapat » (39 x 20 dp)
+#3 LAYOUT OVERLAP « Döngü uzunluğu » over the touchable « Paneli kapat » (107 x 20 dp)
+#3 LAYOUT OVERLAP « 4 » over the touchable « Paneli kapat » (9 x 20 dp)
+#3 LAYOUT OVERLAP « 8 » over the touchable « Paneli kapat » (9 x 20 dp)
+#3 LAYOUT OVERLAP « 16 » over the touchable « Paneli kapat » (15 x 20 dp)
+#3 LAYOUT OVERLAP « 32 » over the touchable « Paneli kapat » (17 x 20 dp)
+#3 LAYOUT OVERLAP « Şarkıyı da yeniden adlandır » over the touchable « Paneli kapat » (179 x 20 dp)
+#3 LAYOUT OVERLAP « Hedef ses yüksekliği » over the touchable « Paneli kapat » (137 x 20 dp)
+#3 LAYOUT OVERLAP « Streaming » over the touchable « Paneli kapat » (70 x 20 dp)
+#3 LAYOUT OVERLAP « Kulüp » over the touchable « Paneli kapat » (40 x 20 dp)
+#3 LAYOUT OVERLAP « Otomatik (stil) » over the touchable « Paneli kapat » (97 x 20 dp)
+#3 LAYOUT OVERLAP « Kapalı » over the touchable « Paneli kapat » (43 x 20 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « Paneli kapat » (7 x 15 dp)
+#3 LAYOUT OVERLAP « Henüz şarkı yok: bölümün döngü olarak gidiyor (8 ölçü). » over the touchable « Paneli kapat » (313 x 40 dp)
+#3 LAYOUT OVERLAP « M4A · paylaşmak için » over the touchable « Paneli kapat » (147 x 20 dp)
+#3 LAYOUT OVERLAP « WAV · en yüksek kalite » over the touchable « Paneli kapat » (154 x 20 dp)
+#3 LAYOUT OVERLAP «   Paylaş » over the touchable « Paneli kapat » (60 x 24 dp)
+#3 LAYOUT OVERLAP « Dosyalarım » over the touchable « Paneli kapat » (77 x 20 dp)
+#3 LAYOUT OVERLAP « Bul ve paylaş: M4A, WAV, video, .zip » over the touchable « Paneli kapat » (220 x 18 dp)
+#3 > touche 191 868
+#3 DOIGT share_fix_structure « Şarkıyı düzenle »
+#3 DIALOGUE 0.6 s
+#4 ROUTE session/tab_Structure | MODE pro | EMPREINTE 07cd42a253 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 96 457
+#4 DOIGT add_part_0 « + A »
+#5 ROUTE session/tab_Structure | MODE pro | EMPREINTE 5b6ebb6736 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « + A » 3.95:1 (needs 4.5:1, 14 sp)
+#5 > touche 438 331
+#5 DOIGT dans:part_0
+#6 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3d2dfb78c1 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 294 1158
+#6 DOIGT tab_Mix « Mix »
+#7 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 009855ccdd | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « ? » 3.93:1 (needs 4.5:1, 12 sp)
+#7 > touche 231 358
+#7 DOIGT solo_1 « Acid 303 kanalını tek başına dinle »
+#8 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d24601cc1f | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#8 > touche 531 1062
+#8 DOIGT thumb_share « Şarkımı paylaş »
+#8 DIALOGUE 0.5 s
+#9 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 9f72f5d2ad | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « Acid 303 üzerinde solo açık: diğer kanallar duyulmayacak. » over the touchable « Paneli kapat » (282 x 40 dp)
+#9 LAYOUT OVERLAP « Hepsini yeniden duy » over the touchable « Paneli kapat » (140 x 20 dp)
+#9 LAYOUT OVERLAP « 0:04 içinde tek bir bölüm var: bir kıta, bir nakarat, bir bitiş ekle… » over the touchable « Paneli kapat » (269 x 40 dp)
+#9 LAYOUT OVERLAP « Şarkıyı düzenle » over the touchable « Paneli kapat » (105 x 20 dp)
+#9 LAYOUT OVERLAP « 0:04 » over the touchable « Paneli kapat » (48 x 27 dp)
+#9 LAYOUT OVERLAP « 1 bölüm » over the touchable « Paneli kapat » (51 x 20 dp)
+#9 > touche 216 316
+#9 DOIGT share_fix_solo « Hepsini yeniden duy »
+#9 DIALOGUE 0.3 s
+#10 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 932657b887 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP «   Sosyal medya için video · 30 sn » over the touchable « Paneli kapat » (192 x 20 dp)
+#10 > touche 142 148
+#10 DOIGT share_more_below « Devamı aşağıda »
+#10 DIALOGUE 0.3 s
+#11 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE dc588ac8db | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « Diğer dosyalar » over the touchable « Paneli kapat » (98 x 20 dp)
+#11 LAYOUT OVERLAP « Kanal kanal, MIDI, FLAC… Mix'te » over the touchable « Paneli kapat » (196 x 18 dp)
+#11 LAYOUT OVERLAP « Şarkıyı paylaş (.zip) » over the touchable « Paneli kapat » (134 x 20 dp)
+#11 LAYOUT OVERLAP « Başka bir cihaz ya da yedek kopya için » over the touchable « Paneli kapat » (235 x 18 dp)
+#11 > touche 191 91
+#11 DOIGT share_fix_structure « Şarkıyı düzenle »
+#11 DIALOGUE 0.6 s
+#12 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3d2dfb78c1 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 167 538
+#12 DOIGT add_part_new_empty « + Yeni boş bölüm »
+#13 ROUTE session/tab_Structure | MODE pro | EMPREINTE a700b8b1a6 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 531 1062
+#13 DOIGT thumb_share « Şarkımı paylaş »
+#13 DIALOGUE 0.4 s
+#14 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 96a1208cfc | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 0:06 » over the touchable « Paneli kapat » (48 x 27 dp)
+#14 LAYOUT OVERLAP « 2 bölüm » over the touchable « Paneli kapat » (53 x 20 dp)
+#14 LAYOUT OVERLAP « Her şey hazır: unutulmuş solo yok, susturulmuş kanal yok. » over the touchable « Paneli kapat » (311 x 40 dp)
+#14 > retour
+#14 RETOUR
+#14 DIALOGUE 0.3 s
+#15 ROUTE session/tab_Structure | MODE pro | EMPREINTE a700b8b1a6 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 294 1158
+#15 DOIGT tab_Mix « Mix »
+#16 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6101e8a0a8 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 57 358
+#16 DOIGT mute_0 « Davul sesi »
+#17 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 954f76d0e1 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 531 1062
+#17 DOIGT thumb_share « Şarkımı paylaş »
+#17 DIALOGUE 0.4 s
+#18 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE facf478513 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « Susturulmuş, bu yüzden dosyada yok: Davul. » over the touchable « Paneli kapat » (297 x 20 dp)
+#18 > touche 216 292
+#18 DOIGT share_fix_muted « Hepsini yeniden duy »
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 96a1208cfc | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 322 506
+#19 DOIGT share_target_STREAMING « Streaming »
+#19 DIALOGUE 0.4 s
+#20 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE fbf614a4ed | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Seviye: −14,0, yayın müziği gibi (−14 LUFS, Spotify ve YouTube seviyesi) » over the touchable « Paneli kapat » (222 x 36 dp)
+#20 LAYOUT OVERLAP « ayrıntılar » over the touchable « Paneli kapat » (49 x 9 dp)
+#20 > touche 294 1134
+#20 DOIGT share_go «   Paylaş »
+#20 DIALOGUE 0.7 s
+#21 ROUTE dialogue:share_progress | MODE pro | EMPREINTE fbf8764d42 | project=projet-1 no tuto
+#21 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#21 LAYOUT CONTRAST « Sonra göndermek için uygulamayı seç. » 3.12:1 (needs 4.5:1, 13 sp)
+#21 > attends 5
+#21 PARTAGE İlk-ritmim-şarkı-streaming-20261222-145342.m4a
+#21 DIALOGUE 2.3 s
+#22 ROUTE dialogue:« Şarkımı paylaş · İlk-ritmim-şa » | MODE pro | EMPREINTE 4836655764 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 294 543
+#22 DOIGT vue « WhatsApp »
+#22 DIALOGUE 0.3 s
+#23 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE c912924633 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « −14,2 LUFS entegre · tepe −3,1 dBTP » 1.90:1 (needs 4.5:1, 13 sp)
+#23 > touche 327 772
+#23 DOIGT share_bilan_files « Dosyalarımı gör »
+#23 DIALOGUE 0.5 s
+#24 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 9ab0c7a45b | project=projet-1 no tuto
+#24 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#24 LAYOUT CONTRAST « Kapat » 1.91:1 (needs 4.5:1, 14 sp)
+#24 > touche 499 667
+#24 DOIGT my_export_send « Paylaş »
+#24 PARTAGE 1
+#24 DIALOGUE 0.3 s
+#25 ROUTE dialogue:« Dosyayı paylaş · İlk-ritmim-şa » | MODE pro | EMPREINTE cc3b9960b7 | project=projet-1 no tuto
+#25 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#25 > touche 294 615
+#25 DOIGT vue « Messages »
+#25 DIALOGUE 0.2 s
+#26 ROUTE dialogue:my_exports | MODE pro | EMPREINTE be7d558e2d | project=projet-1 no tuto
+#26 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#26 > touche 503 789
+#26 DOIGT my_exports_close « Kapat »
+#26 DIALOGUE 0.2 s
+#27 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8e78489dea | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT OVERLAP « Otomatik (stil) · −9 LUFS » over the touchable « Tempo: 120 BPM Tempoyu değiştir » (47 x 4 dp)
+#27 LAYOUT OVERLAP « Otomatik (stil) · −9 LUFS » over the touchable « Bir bölümden çal » (96 x 4 dp)
+#27 LAYOUT OVERLAP « Kapalı » over the touchable « Şarkıyı çalmak yerine bölümü döngüye al  » (9 x 4 dp)
+#27 > glisse 294 300 294 600
+#27 DOIGT rien
+#28 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8ea02f8405 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 425 362
+#28 DOIGT export_target_CLUB « Kulüp · −8 LUFS »
+#29 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 770c69ca37 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 294 854
+#29 DOIGT export « Parça dosyasını oluştur »
+#30 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 8ff83b47ed | project=projet-1 no tuto
+#30 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#30 LAYOUT OVERLAP « WAV · en yüksek kalite » over the touchable « Tempo: 120 BPM Tempoyu değiştir » (47 x 3 dp)
+#30 LAYOUT OVERLAP « WAV · en yüksek kalite » over the touchable « Bir bölümden çal » (96 x 3 dp)
+#30 > attends 5
+#31 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 15883545a5 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 174 1158
+#31 DOIGT tab_Sons « Sesler »
+#32 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7c5e9b25ba | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 513 183
+#32 DOIGT sons_Remix « Remix »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE aa77123035 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 294 595
+#33 DOIGT remix_pick « Bir şarkı seç »
+#34 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE f5ce2d0e64 | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Wi-Fi'de değilsin: bu 174 MB mobil verinden gidecek. » 4.25:1 (needs 4.5:1, 14 sp)
+#34 > touche 360 819
+#34 DOIGT remix_model_ask_ok « Şarkıyı seç, sonra modeli indir »
+#35 ROUTE remix_page/tab_Sons | MODE pro | EMPREINTE 3e3e0f8842 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > attends 60
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE d6bbf47833 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 294 736
+#36 DOIGT use_3a02635f77d71cd9a979f25b « Şarkımla birlikte çal »
+#37 ROUTE dialogue:song_import | MODE pro | EMPREINTE ff293683e1 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « Ma chanson préférée: La minör. » 3.10:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « Sadece bir pasaj » 2.05:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « Şarkının sonu (Ma chanson préférée) kesilecek: parçandan 0:34 daha uzun. » 1.93:1 (needs 4.5:1, 14 sp)
+#37 > touche 449 1038
+#37 DOIGT import_go « Projeme ekle »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE c7b329ab2a | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#38 LAYOUT CUT « Şarkı: Ma chanson préférée » ellipsized (« … »)
+#38 LAYOUT CONTRAST « Şarkı: Ma chanson préférée » 3.41:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « Efektler » 4.24:1 (needs 4.5:1, 14 sp)
+#38 > touche 531 1062
+#38 DOIGT thumb_share « Şarkımı paylaş »
+#38 DIALOGUE 0.3 s
+#39 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE feea5325f7 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT OVERLAP « Şarkı parçanın sonunu 0:34 aşıyor: sonu kesilecek. » over the touchable « Paneli kapat » (266 x 40 dp)
+#39 LAYOUT OVERLAP « Parçayı uzat » over the touchable « Paneli kapat » (84 x 20 dp)
+#39 LAYOUT OVERLAP « Şarkıyı sonda kes » over the touchable « Paneli kapat » (121 x 20 dp)
+#39 LAYOUT OVERLAP « Seviye: −8,0, yüksek, kulüp müziği gibi » over the touchable « Paneli kapat » (236 x 18 dp)
+#39 LAYOUT OVERLAP « "Ma chanson préférée" sahiplerine aittir: bu remiksi kişisel kullanım için sakla. » over the touchable « Paneli kapat » (311 x 36 dp)
+#39 > touche 413 350
+#39 DOIGT share_fix_remix_cut « Şarkıyı sonda kes »
+#39 DIALOGUE 0.2 s
+#40 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 376c1538c1 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 522 176
+#40 DOIGT share_close
+#40 DIALOGUE 0.2 s
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 05a7abf2c9 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 147 1062
+#41 DOIGT thumb_undo « Geri al »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE b2e3eac97c | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 531 1062
+#42 DOIGT thumb_share « Şarkımı paylaş »
+#42 DIALOGUE 0.3 s
+#43 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE feea5325f7 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 174 350
+#43 DOIGT share_fix_remix_longer « Parçayı uzat »
+#43 DIALOGUE 0.3 s
+#44 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 597447a4c4 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT OVERLAP « 0:40 » over the touchable « Paneli kapat » (48 x 27 dp)
+#44 LAYOUT OVERLAP « 3 geçiş · 2 farklı bölüm » over the touchable « Paneli kapat » (151 x 20 dp)
+#44 > touche 522 176
+#44 DOIGT share_close
+#44 DIALOGUE 0.3 s
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 666b409f56 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 354 900
+#45 DOIGT notice_lengthen « Parçayı uzat »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 04ac4f0f43 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 54 1158
+#46 DOIGT tab_Structure « Yapı »
+#47 ROUTE session/tab_Structure | MODE pro | EMPREINTE c851433167 | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 531 1062
+#47 DOIGT thumb_share « Şarkımı paylaş »
+#47 DIALOGUE 0.3 s
+#48 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 597447a4c4 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 294 1134
+#48 DOIGT share_go «   Paylaş »
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 70fa8781be | project=projet-1 no tuto
+#49 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#49 > touche 493 748
+#49 DOIGT share_cancel « İptal »
+#49 DIALOGUE 0.3 s
+#50 ROUTE session/tab_Structure | MODE pro | EMPREINTE c851433167 | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 531 1062
+#50 DOIGT thumb_share « Şarkımı paylaş »
+#50 DIALOGUE 0.3 s
+#51 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 597447a4c4 | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 294 1134
+#51 DOIGT share_go «   Paylaş »
+#51 DIALOGUE 0.3 s
+#52 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 70fa8781be | project=projet-1 no tuto
+#52 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#52 > attends 8
+#52 PARTAGE İlk-ritmim-şarkı-kulüp-20261222-145530.m4a
+#52 DIALOGUE 10.3 s
+#53 ROUTE dialogue:« Şarkımı paylaş · İlk-ritmim-şa » | MODE pro | EMPREINTE cf4657b4be | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 294 543
+#53 DOIGT vue « WhatsApp »
+#53 DIALOGUE 0.2 s
+#54 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 8b56ca9e6e | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 495 772
+#54 DOIGT share_bilan_ok « Tamam »
+#54 DIALOGUE 0.2 s
+#55 ROUTE session/tab_Structure | MODE pro | EMPREINTE c851433167 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 531 1062
+#55 DOIGT thumb_share « Şarkımı paylaş »
+#55 DIALOGUE 0.3 s
+#56 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE bab3699b04 | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « Müzik › BenStudio içine kaydedildi:
+⁨İlk-ritmim-şarkı-kulüp-20261222-145530.m4a⁩ » over the touchable « Paneli kapat » (305 x 40 dp)
+#56 > touche 536 1236
+#56 DOIGT help_Dosyalarım « “Dosyalarım” nedir? »
+#56 AIDE help_Dosyalar
+#56 DIALOGUE 0.3 s
+#57 ROUTE dialogue:« Dosyalarım » | MODE pro | EMPREINTE 2f6d165c02 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 491 753
+#57 DOIGT #5480 « Anladım »
+#57 DIALOGUE 0.2 s
+#58 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE bab3699b04 | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 272 1236
+#58 DOIGT share_my_exports « Dosyalarım »
+#58 DIALOGUE 0.3 s
+#59 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 172d02885d | project=projet-1 no tuto
+#59 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 LAYOUT CONTRAST « 22 Ara 2026 14:53 · 1,1 MB » 3.20:1 (needs 4.5:1, 13 sp)
+#59 > touche 499 568
+#59 DOIGT my_export_send « Paylaş »
+#59 PARTAGE 3
+#59 DIALOGUE 0.4 s
+#60 ROUTE dialogue:« Dosyayı paylaş · İlk-ritmim-şa » | MODE pro | EMPREINTE 31f6e41537 | project=projet-1 no tuto
+#60 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#60 > touche 294 687
+#60 DOIGT vue « Gmail »
+#60 DIALOGUE 0.2 s
+#61 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 72b3a8bce5 | project=projet-1 no tuto
+#61 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#61 > touche 225 753
+#61 DOIGT rien (texte « İlk-ritmim-şarkı-streaming-20261222-
+145 »)
+#61 DIALOGUE 0.2 s
+#62 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 172d02885d | project=projet-1 no tuto
+#62 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#62 > touche 503 888
+#62 DOIGT my_exports_close « Kapat »
+#62 DIALOGUE 0.2 s
+#63 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE bab3699b04 | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > retour
+#63 RETOUR
+#63 DIALOGUE 0.3 s
+#64 ROUTE session/tab_Structure | MODE pro | EMPREINTE c851433167 | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 534 1158
+#64 DOIGT tab_Plus « Diğer »
+#65 ROUTE plus/tab_Plus | MODE pro | EMPREINTE e7cfa9c525 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 294 420
+#65 DOIGT plus_files « Dosyalarım »
+#66 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 172d02885d | project=projet-1 no tuto
+#66 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#66 LAYOUT CONTRAST « son sürüm · 22 Ara 2026 14:55 · 7,3 MB » 3.10:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Paylaş » 3.10:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « önceki sürüm · 22 Ara 2026 14:54 · 1,1 MB » 2.47:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « 22 Ara 2026 14:53 · 1,1 MB » 3.10:1 (needs 4.5:1, 13 sp)
+#66 LAYOUT CONTRAST « Kapat » 3.10:1 (needs 4.5:1, 14 sp)
+#66 > retour
+#66 RETOUR
+#67 ROUTE plus/tab_Plus | MODE pro | EMPREINTE e7cfa9c525 | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 294 525
+#67 DOIGT tool_Aide « Yardım »
+#68 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 88749f8729 | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 531 1062
+#68 DOIGT thumb_share « Şarkımı paylaş »
+#68 DIALOGUE 0.3 s
+#69 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE bab3699b04 | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 142 200
+#69 DOIGT rien (texte « Müzik › BenStudio içine kaydedildi:
+⁨İlk »)
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE bab3699b04 | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 142 138
+#70 DOIGT share_more_below « Devamı aşağıda »
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 9dcaf549ed | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT OVERLAP « Seviye: −8,0, yüksek, kulüp müziği gibi » over the touchable « Paneli kapat » (236 x 11 dp)
+#71 LAYOUT OVERLAP «  Dinle » over the touchable « Paneli kapat » (39 x 13 dp)
+#71 LAYOUT CONTRAST « Seviye: −8,0, yüksek, kulüp müziği gibi » 1.69:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST «  Dinle » 1.82:1 (needs 4.5:1, 14 sp)
+#71 > touche 272 723
+#71 DOIGT share_project « Şarkıyı paylaş (.zip) »
+#71 PARTAGE İlk-ritmim-20261222-145617.pocketstudio.zip
+#71 DIALOGUE 1.8 s
+#72 ROUTE dialogue:« Şarkıyı paylaş (.zip) · İlk-ri » | MODE pro | EMPREINTE 7f2b1de4e9 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 > attends 3
+#72 DIALOGUE 0.2 s
+#73 ROUTE dialogue:« Şarkıyı paylaş (.zip) · İlk-ri » | MODE pro | EMPREINTE 7f2b1de4e9 | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 > retour
+#73 RETOUR
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE 567cbb3033 | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « Dosyalarımı gör » 1.69:1 (needs 4.5:1, 14 sp)
+#74 LAYOUT CONTRAST « Tamam » 1.69:1 (needs 4.5:1, 14 sp)
+#74 > retour
+#74 RETOUR
+#74 DIALOGUE 0.2 s
+#75 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 9dcaf549ed | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 > retour
+#75 RETOUR
+#75 DIALOGUE 0.2 s
+#76 ROUTE help_page/tab_Plus | MODE pro | EMPREINTE 88749f8729 | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 294 990
+#76 DOIGT guide_bar « Rehber »
+#77 ROUTE tab_Plus | MODE pro | EMPREINTE 6d615dda4c | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « BAŞLARKEN » 4.30:1 (needs 4.5:1, 12 sp)
+#77 > touche 441 996
+#77 DOIGT guide_card_below « ↓ Seçenekler »
+#78 ROUTE tab_Plus | MODE pro | EMPREINTE 41ae249df0 | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « ↗ » 3.23:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « Notaları yaz » 3.97:1 (needs 4.5:1, 14 sp)
+#78 > touche 48 1062
+#78 DOIGT thumb_projects « Projelerim »
+#79 ROUTE dialogue:projects | MODE pro | EMPREINTE 748f577d46 | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > attends 2
+#80 ROUTE dialogue:projects | MODE pro | EMPREINTE 748f577d46 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 534 578
+#80 DOIGT project_menu_projet-1
+#81 ROUTE dialogue:project_opening_projet-1 | MODE pro | EMPREINTE c883f4b735 | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > fin
+#81 BENCH-VERDICT ok where=seat.fin
+#81 FIN : fin

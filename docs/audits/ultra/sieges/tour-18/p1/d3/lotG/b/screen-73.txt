@@ -1,0 +1,5 @@
+Écran 73 (588x1278)
+texte « Cancelar o take? » @ 180,543
+texte « A música escrita pela tomada e sua faixa “Pads live” serão apagadas. » @ 294,621
+texte « Guardar » @ 372,723
+texte « Limpar » @ 498,723

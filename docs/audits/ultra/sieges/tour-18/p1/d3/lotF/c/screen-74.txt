@@ -1,0 +1,62 @@
+Écran 74 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 4/8 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton « Do » [coupé] @ 80,292
+bouton « Ré » [coupé] @ 156,292
+bouton « Mi » [coupé] @ 232,292
+bouton « Fa » [coupé] @ 308,292
+bouton « Sol » [coupé] @ 384,292
+bouton « La » [coupé] @ 460,292
+bouton « Si » [coupé] @ 536,292
+bouton « Note » [sélectionné] @ 91,370
+bouton « Accent » [sélectionné] @ 209,370
+bouton « Slide » @ 329,370
+icône − @ 452,454
+icône + @ 538,454
+texte « Octave (Down ↓ / Up ↑) » @ 229,454
+texte « 0 » @ 495,454
+texte « Note de base » @ 222,538
+icône − @ 438,538
+icône + @ 538,538
+texte « Do » @ 488,538
+bouton ● «  Enregistrer les boutons » @ 135,655
+icône (chronomètre) «  1 » @ 307,655
+bouton (horloge et flèche) «  Garder ce que je viens de jouer » [désactivé] @ 480,655
+titre « SON » @ 157,772
+bouton « ? » @ 155,772
+bouton « Panneau » [sélectionné] @ 351,772
+bouton « Curseurs » @ 502,772
+icône ← @ 78,856
+texte « Favoris » @ 344,856
+bouton ★ (créneaux) « Acide du chef Carré · saturé » [sélectionné] @ 308,952
+icône ✕ @ 526,952
+bouton (dé) « Au hasard » [coupé] @ 172,1029
+bouton ★ « Déjà dans tes favoris » [coupé] @ 444,1029
+bouton (boussole) « Guide  · Fais une deuxième partie 30 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

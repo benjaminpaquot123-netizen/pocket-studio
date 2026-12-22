@@ -1,0 +1,28 @@
+Écran 8 (1920x1200)
+texte « 사운드 라이브러리 » @ 583,40
+icône ▶ @ 1386,59
+icône ✕ @ 1458,59
+texte « “멜로디” 트랙용 » @ 529,86
+onglet ◎ « 킥 » @ 486,152
+onglet ○ « 스네어 » @ 617,152
+onglet (main) « 클랩 » @ 762,152
+onglet (points en rond) « 클로즈드 하이햇 » @ 963,152
+onglet (points en rond) « 오픈 하이햇 » @ 1207,152
+onglet (disque) « 퍼커션 » @ 1394,152
+onglet « 탐 » (disque) [coupé] @ 1480,152
+titre « 사운드 » @ 520,242
+champ (loupe) « 사운드 찾기 (스네어, 콩가, 사이렌…) » contenu «  » @ 960,319
+bouton (neuf points) « 기본 사운드 사운드 2개 » › @ 960,431
+bouton (neuf points) « 킷의 다른 사운드 사운드 14개 » › @ 960,550
+bouton (cotillons) « 파티 사운드 22개 » › @ 960,669
+texte « 사운드의 ☆를 누르면 “즐겨찾기”에서 다시 찾을 수 있어요. » @ 771,753
+texte « 사운드를 탭해서 듣고, “넣기”로 “멜로디” 트랙에 넣어요. » @ 757,802
+titre « 사운드 팩 » @ 558,909
+bouton « ? » @ 631,909
+texte « 원할 때만 다운로드하세요. 팩은 지워서 공간을 확보할 수 있어요. » @ 800,962
+bouton (nuage et flèche) «  모두 다운로드 (팩 84개, 337.9 MB) » @ 960,1029
+texte « 모던 808 » @ 522,1100
+bouton « 다운로드 » @ 1369,1119
+texte « 사운드 72개 · 2 MB » @ 569,1141
+texte « Acid house » [coupé] @ 541,1186
+bouton « 다운로드 » [coupé] @ 1369,1191

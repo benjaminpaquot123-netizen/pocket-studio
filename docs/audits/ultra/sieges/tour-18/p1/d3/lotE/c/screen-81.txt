@@ -1,0 +1,6 @@
+Écran 81 (588x1278)
+texte « Ad değiştir » @ 408,662
+texte « Çoğalt » @ 408,734
+texte « Şarkıyı paylaş (.zip) » @ 408,806
+texte « Bu oturumdan önceki kopya » @ 408,878
+texte « Sil » @ 408,950

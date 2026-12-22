@@ -1,0 +1,18 @@
+welcome
+mode_step
+dialogue:wizard
+tab_simple_Morceau
+dialogue:sound_chooser
+simple_tracks/tab_simple_Morceau
+simple_mix/tab_simple_Mix
+tab_simple_Mix
+mission_overlay/tab_simple_Clavier
+tab_simple_Clavier
+plus
+help_page
+dialogue:guide
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« 分享我的歌 · Jungle-歌曲-20261222-150 »
+dialogue:share_bilan
+session/tab_simple_Morceau

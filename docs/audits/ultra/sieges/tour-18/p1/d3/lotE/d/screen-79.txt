@@ -1,0 +1,5 @@
+Écran 79 (1920x1200)
+texte « Déjà sur un pad » @ 710,504
+texte « Ce bout est déjà sur un pad : l'envoyer encore en fait une copie sur un autre pad. » @ 960,582
+texte « Annuler » @ 1078,684
+texte « Envoyer encore » @ 1246,684

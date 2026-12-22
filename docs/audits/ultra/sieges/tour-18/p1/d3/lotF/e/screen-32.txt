@@ -1,0 +1,4 @@
+Écran 32 (900x1509)
+texte « Pad Live » @ 139,538
+texte « ▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout. Régler le tempo : Le tempo est la vitesse du morceau. Écris-le, ou touche « Taper en rythme » à chaque temps. Branché à une autre machine en MIDI, l'appli peut suivre son tempo : page MIDI, « Suivre l'horloge MIDI ». Enregistrer ma performance : Dans le Live, REC enregistre tout ce que tu joues (cases, pads, effets, notes). À l'arrêt, ta prise devient ton morceau : une nouvelle version, ou ajoutée à la suite. « Annuler » la retire d'un coup ; l'ancien morceau reste dans « Versions ». » @ 450,736
+texte « Compris » @ 771,958

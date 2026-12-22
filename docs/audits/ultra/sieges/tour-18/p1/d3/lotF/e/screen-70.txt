@@ -1,0 +1,120 @@
+Écran 70 (900x1509)
+icône ← @ 51,45
+bouton ▶ @ 549,45
+icône − @ 627,45
+texte « 124 Tempo » @ 693,45
+icône + @ 759,45
+texte « REC » @ 840,45
+texte « Pad Live » @ 277,45
+bouton « ? » @ 491,45
+onglet « A » [sélectionné] @ 57,135
+onglet « B » @ 126,135
+onglet « C » @ 195,135
+onglet « D » @ 264,135
+bouton (notes sur une pile) « Pack : Fête » ▾ @ 439,135
+bouton ★ «  Défi » @ 813,135
+bouton « ? » @ 711,135
+bouton @ 116,300
+dessin « Réglages du pad, pad A1 » @ 40,210
+image (curseurs) @ 40,210
+texte « boucle » @ 164,207
+texte « Boucle de kick » @ 102,391
+bouton @ 322,300
+dessin « Réglages du pad, pad A2 » @ 246,210
+image (curseurs) @ 246,210
+texte « coup » @ 379,207
+texte « Clap » @ 257,391
+bouton @ 528,300
+dessin « Réglages du pad, pad A3 » @ 452,210
+image (curseurs) @ 452,210
+texte « boucle » @ 576,207
+texte « Boucle Acid 303 » @ 525,391
+bouton @ 734,300
+dessin « Réglages du pad, pad A4 » @ 658,210
+image (curseurs) @ 658,210
+texte « boucle » @ 782,207
+texte « Boucle de basse » @ 731,391
+bouton ▶ @ 862,300
+bouton @ 116,535
+dessin « Réglages du pad, pad A5 » @ 40,445
+image (curseurs) @ 40,445
+texte « coup » @ 173,442
+texte « Klaxon » @ 63,626
+bouton @ 322,535
+dessin « Réglages du pad, pad A6 » @ 246,445
+image (curseurs) @ 246,445
+texte « coup » @ 379,442
+texte « Laser » @ 263,626
+bouton @ 528,535
+dessin « Réglages du pad, pad A7 » @ 452,445
+image (curseurs) @ 452,445
+texte « coup » @ 585,442
+texte « Sirène » @ 474,626
+bouton @ 734,535
+dessin « Réglages du pad, pad A8 » @ 658,445
+image (curseurs) @ 658,445
+texte « coup » @ 791,442
+texte « Cri « Go go go! » » @ 732,626
+bouton ▶ @ 862,535
+bouton @ 116,770
+dessin « Réglages du pad, pad A9 » @ 40,680
+image (curseurs) @ 40,680
+texte « boucle » @ 164,677
+texte « Zap électrique » @ 103,861
+bouton @ 322,770
+dessin « Réglages du pad, pad A10 » @ 246,680
+image (curseurs) @ 246,680
+texte « coup » @ 379,677
+texte « Caisse » @ 269,861
+bouton @ 528,770
+dessin « Réglages du pad, pad A11 » @ 452,680
+image (curseurs) @ 452,680
+texte « coup » @ 585,677
+texte « Charley » @ 481,861
+bouton @ 734,770
+dessin « Réglages du pad, pad A12 » @ 658,680
+image (curseurs) @ 658,680
+texte « coup » @ 791,677
+texte « Charley ouvert » @ 724,861
+bouton ▶ @ 862,770
+bouton @ 116,1005
+dessin « Réglages du pad, pad A13 » @ 40,915
+image (curseurs) @ 40,915
+texte « coup » @ 173,912
+texte « Montée » @ 68,1096
+bouton @ 322,1005
+dessin « Réglages du pad, pad A14 » @ 246,915
+image (curseurs) @ 246,915
+texte « coup » @ 379,912
+texte « Impact » @ 269,1096
+bouton @ 528,1005
+dessin « Réglages du pad, pad A15 » @ 452,915
+image (curseurs) @ 452,915
+texte « coup » @ 585,912
+texte « Chute » @ 471,1096
+bouton @ 734,1005
+dessin « Réglages du pad, pad A16 » @ 658,915
+image (curseurs) @ 658,915
+texte « coup » @ 791,912
+texte « Ma voix » @ 686,1096
+bouton ▶ @ 862,1005
+bouton « ? » @ 161,1205
+texte « EFFETS LIVE » @ 79,1205
+texte « Appuie et maintiens » @ 786,1205
+bouton @ 158,1284
+texte « Filtre » @ 158,1272
+texte « grave ↔ aigu » @ 158,1299
+bouton @ 450,1284
+texte « Écho » @ 450,1272
+texte « en sortie » @ 450,1299
+bouton @ 742,1284
+texte « Roulement » @ 742,1272
+texte « 1/16 » @ 742,1299
+bouton ■ « Tout couper » @ 66,1390
+bouton « Enregistrer ce que je joue » @ 398,1383
+bouton ⋯ « Plus » @ 809,1383
+bouton « ? » @ 703,1390
+texte « ●  REC » @ 672,1479
+texte « ✎  Noter » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Mode retours » @ 318,1479

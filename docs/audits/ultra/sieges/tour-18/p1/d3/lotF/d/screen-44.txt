@@ -1,0 +1,5 @@
+Écran 44 (588x1278)
+texte « C'est prêt » @ 162,457
+texte « Remix-morceau-20261222-154039.m4a, une copie est aussi dans Musique › BenStudio. » @ 294,629
+texte « Voir mes fichiers » @ 266,817
+texte « OK » @ 504,817

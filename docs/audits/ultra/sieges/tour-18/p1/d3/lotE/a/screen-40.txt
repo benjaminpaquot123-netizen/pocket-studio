@@ -1,0 +1,34 @@
+Écran 40 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « فاصل المازورة 49/96 » ▾ @ 353,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+bouton ← « المزيد  · قائمة الاختبار » @ 294,204
+texte « Défi 1 en rythme » @ 446,259
+texte « Mode : peu importe. 1. Accueil › carte « Défis » › Défi 1 « Boum boum ». 2. Touche « Écouter » pour entendre le rythme. 3. Tape 4 fois en rythme sur le pad montré, en suivant la musique. Réponse : le nombre d'étoiles obtenues (0 à 3). Si tu as bien tapé en rythme et que tu as 1 étoile, dis-le. » @ 294,383
+bouton « ✅ يعمل » @ 480,526
+bouton « ❌ مشكلة » @ 343,526
+texte « Prise micro à la fin du morceau » @ 360,646
+texte « Mode : peu importe. Il faut des écouteurs ou le haut-parleur, et autoriser le micro. 1. Accueil › « Enregistrer ma voix ou ma guitare » (ou Pro › Sons › Audio). 2. Lance la prise et parle ou chante jusqu'APRÈS la fin du morceau. Réponse : « la prise s'arrête à la fin du morceau » ou « elle continue ». » @ 294,784
+bouton « ✅ يعمل » [coupé] @ 480,933
+bouton « ❌ مشكلة » [coupé] @ 343,933
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » [sélectionné] @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

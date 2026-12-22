@@ -1,0 +1,27 @@
+Écran 20 (588x1278)
+dessin @ 294,65
+texte « Paylaşmaya hazır mısın? » @ 224,122
+icône ✕ @ 522,143
+bouton « ↓ Devamı aşağıda » @ 142,167
+champ « Ad » contenu « İlk ritmim » @ 294,252
+icône ✕ @ 522,259
+texte « 0:06 » @ 66,339
+texte « 2 bölüm » @ 157,344
+texte « Seviye: −14,0, yayın müziği gibi (−14 LUFS, Spotify ve YouTube seviyesi) » @ 209,386
+bouton ▶ «  Dinle » @ 479,388
+bouton « ? » @ 366,434
+texte « ayrıntılar » @ 291,435
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,510
+bouton « Streaming » [sélectionné] @ 322,600
+bouton « Kulüp » @ 462,600
+texte « Hedef ses yüksekliği » @ 133,600
+bouton « Otomatik (stil) » @ 128,681
+bouton « Kapalı » @ 292,681
+bouton « ? » @ 379,681
+texte (rond coché) « Her şey hazır: unutulmuş solo yok, susturulmuş kanal yok. » @ 294,765
+bouton (clap de cinéma) «   Sosyal medya için video · 30 sn » @ 294,849
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,957
+bouton « WAV · en yüksek kalite » @ 170,1038
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

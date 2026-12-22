@@ -2159,3 +2159,4 @@
 - 2026-12-22 · lot « banc-rejeux » (rep) : 6 décision(s) dans `docs/decisions/rep-banc-rejeux.md`
 - 2026-12-22 · lot « t17-petits » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-petits.md`
 - 2026-12-22 · lot « accueil » (rep) : 9 décision(s) dans `docs/decisions/rep-accueil.md`
+- 2026-12-22 · lot « t17-prises » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-prises.md`

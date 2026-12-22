@@ -1270,6 +1270,34 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je quitte l'appli, le son généré que j'écoute s'arrête, et un son fini pendant mon absence ne part pas tout seul. »
 - Test : `Cherche18RemixGenererQuitterTest#theSoundListenedToStopsWhenTheAppIsLeft`, `#aSoundReadyWhileTheAppIsLeftDoesNotPlayByItself` (témoin vert : `controlAnotherPageStopsTheSound`)
 
+### C18-remix-178 (gêne) : la ligne orange posée pendant l'écoute est ignorée
+- Écran : « Découper la chanson ». Gestes : en « Un bout », toucher la courbe puis « Début ici » (le bout se joue tout seul) ; pendant qu'il joue, toucher la courbe à la fin voulue ; « Fin ici ». Même chose avec ▶, un toucher sur la courbe, « Couper ici ».
+- On voit : la fin se pose là où ça joue, pas sur la ligne que je viens de poser ; « Couper ici » coupe un autre bout que celui touché. L'aide dit pourtant « touche la courbe puis « Début ici » ou « Fin ici » » (`help/ScreenHelp.kt:93`). Contournement : arrêter l'écoute avant, tirer la barre, ou ↶.
+- Cause : `remix/CutScreen.kt:732` et `:756` : `here()` rend l'endroit qui joue dès que ça joue ; un toucher de la courbe (`remix/CutWave.kt:255-269`) ne bouge que la ligne. Agir là où ça joue reste voulu quand on n'a rien touché depuis.
+- Acceptation : « Le dernier geste gagne : « Début ici », « Fin ici » et « Couper ici » agissent à la ligne que je viens de poser, sinon là où ça joue. »
+- Test : `Cherche18RemixLigneEcouteTest#endHereTakesTheLineJustPlacedWhileThePieceIsHeard`, `#cutHereCutsAtTheLineJustPlaced` (témoins verts : `#controlEndHereTakesTheLineOnceTheSoundIsOver`, `Cherche18RemixDemandesTest#controlCutHereCutsThePieceHeard`)
+
+### C18-remix-179 (gêne) : regarder une autre piste remplit l'atelier
+- Écran : « Découper la chanson ». Gestes : sur une chanson jamais découpée, couper une fois dans la Voix ; toucher ensuite « Batterie », seulement pour regarder.
+- On voit : les coupes automatiques de la batterie (neuf bouts dans le test, 64 au plus) sont dans l'atelier, alors qu'on n'y a rien coupé. Contournement : les supprimer un à un dans l'atelier ; ↶ n'aide pas.
+- Cause : `remix/CutModel.kt:79` : `touched` vaut pour toute la chanson, pas par piste ; `firstCuts` (`:257-264`), lancé à chaque piste montrée (`remix/CutScreen.kt:281`), range donc ses coupes. La règle écrite est de ne rien ranger à l'ouverture (`docs/audits/ultra/CODE-REMIX-1215.md:6`).
+- Acceptation : « Regarder une piste ne range rien dans l'atelier : ses bouts y entrent quand j'y touche. »
+- Test : `Cherche18RemixRegarderTest#aPartOnlyLookedAtPutsNothingInTheWorkshop` (témoin vert : `#controlAPartCutByHandIsInTheWorkshop`)
+
+### C18-remix-180 (gêne) : un ▶ qui attend la chanson part tout seul plus tard
+- Écran : Remix, et la barre du haut. Gestes : ▶ pendant « Chargement des pistes… », puis « Retirer du morceau » avant la fin ; plus tard, mettre une autre chanson. Ou : ▶ pendant le chargement, une prise lancée par ●, puis ■ avant la fin.
+- On voit : le bandeau « Chargement des pistes… » reste alors que plus rien ne charge ; la chanson mise plus tard démarre toute seule ; dans le second cas, la musique repart seule après ■. Contournement : toucher ▶ (ou ■) une fois de plus.
+- Cause : `playWhenStemsReady` (`rhythm/RhythmViewModel.kt:10487`) n'est remis à faux ni par `clearRemix` (`:6882-6892`), ni quand la chanson chargée n'est plus celle du projet (`:6737-6741`), ni par ● ou par le ■ d'un morceau qui joue (`:9443-9482`, `:10465`). Le commentaire de `:10493` promet pourtant « the song changed ».
+- Acceptation : « Si je touche ▶ pendant le chargement, puis que je retire la chanson ou touche ■, « Chargement des pistes… » s'en va et rien ne démarre tout seul ensuite. »
+- Test : `Cherche18RemixAttenteTest#theSongTakenOutTakesItsLoadingMessageAway`, `#anotherSongPutLaterDoesNotStartByItself`, `#recordingThenStopIsTheLastWord` (témoin vert : `#controlAnotherSongPutWithoutAWaitDoesNotStart`)
+
+### C18-remix-181 (gêne) : casque débranché pendant « Écouter », la chanson passe sur le haut-parleur
+- Écran : page Remix. Gestes : ▶ du projet arrêté, « Écouter » une chanson séparée au casque ; débrancher le casque (ou couper le Bluetooth) sans quitter l'appli.
+- On voit : la chanson continue tout haut sur le haut-parleur ; avec ▶ du projet, elle s'arrête (`docs/DECISIONS.md:148`). Contournement : « Arrêter ».
+- Cause : `remix/RemixViewModel.kt:118-170` joue sans `PlaybackService`, seul à écouter « casque débranché » (`playback/PlaybackService.kt:72`, `:113`) ; et ses arrêts ne coupent que le morceau, la prise et les pads (`rhythm/RhythmViewModel.kt:10885-10897`).
+- Acceptation : « Si je débranche mon casque pendant « Écouter », la chanson s'arrête, comme avec ▶. »
+- Test : `Cherche18RemixCasqueTest#headphonesOutStopsTheSongListenedTo` (témoin vert : `ChaosAndroidTest#headphonesOutOrACallStopTheSongButANotificationDoesNot`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).
@@ -1314,6 +1342,14 @@ Lus dans le code, jamais joués : non comptés comme défauts.
 40. Tableau des pistes : « Fondu » changé pendant qu'un passage joue garderait l'ancien fondu à l'écoute (`remix/StemBoardScreen.kt:661`).
 41. Tableau des pistes : « Découper la voix en phrases » avec un passage choisi couperait toute la chanson, sans le dire (`remix/StemBoardScreen.kt:712-713`).
 42. Tableau et atelier : « Annuler » du bandeau effacé par « Patiente un instant… » si l'on touche un autre envoi trop vite (`remix/StemBoardRouter.kt:438`, `:735-741`).
+43. ▶ en attente du chargement, puis l'appli quittée : la musique partirait seule au retour (`ui/AppRoot.kt:1315-1331`, `rhythm/RhythmViewModel.kt:10500-10505`) ; même cause que le 180, non joué.
+44. ● pendant « Chargement des pistes… » démarrerait la prise sans la chanson et sans prévenir (`rhythm/RhythmViewModel.kt:9437-9480`).
+45. ↷ ne refermerait ni le message du tableau ni la carte de découpe, alors que ↶ le fait.
+46. Kit tiré de la batterie et voix en phrases : les pads libres seraient choisis avant le travail ; un pad rempli entre-temps serait recouvert.
+47. Un son généré qui finit pendant que ▶ joue partirait par-dessus le morceau (`generate/GenerateViewModel.kt`).
+48. Découpe : les coches resteraient après une nouvelle coupe automatique ou « Enlever » (`remix/CutModel.kt:124`, `:237-243`) ; un bout refait aux mêmes bornes repartirait coché.
+49. Fiche d'un bout : « Supprimer » ne garderait pas le nom tapé juste avant ; « Annuler » rendrait l'ancien (`remix/WorkshopPieceSheet.kt:259`).
+50. Accueil, Remix : « Choisir une chanson » annulé, puis l'écran recréé : la question « Que faire de … ? » reviendrait pour la chanson d'avant (`remix/RemixFromHome.kt:222-233`).
 
 ## Vu ailleurs
 - Voix : une boucle de la bibliothèque qui suit le tempo est dite « Enregistrée à 140 BPM… elle ne tombe plus pile », et « Refaire un passage » s'y refuse (`PM/AudioTracks.kt:218`, `tempoDiffers` ignore `follows` ; `audiotracks/AudioTracksScreen.kt:569`). Lu, non joué.

@@ -40,8 +40,12 @@ python3 -I scripts/ci/test_shards.py
 ## Trouvé en route, pas corrigé
 - `scripts/bench/pre-vol.sh:407` (interdit ici) garde le tuyau fautif de G4 : la ligne « mesure avant: » d'un lot moteur peut être lue comme absente, donc un refus à tort, rare.
 - `scripts/bench/fusion-equipes.sh:213` aussi, en mode boost seulement : là, un état réservé pourrait passer. Hors des six défauts : non touché.
-- `verifie-fiches.py` sort encore en erreur sur le vrai dossier : 19 fautes au lieu de 859, plus aucune sur les fichiers partagés. Ce sont des fiches du banc (vague 0) sans ligne « fichiers: » ni appel du pré-vol, ou avec un fichier introuvable. À corriger dans les fiches.
-- La baisse de 859 à 19 vient surtout de ceci : l'outil prenait pour « permis » les fichiers nommés après « Interdits : » dans le même paragraphe.
+- `verifie-fiches.py` sort encore en erreur sur le vrai dossier : 28 fautes (859 avant la correction, avec une fiche de moins). Plus aucune sur les six fichiers que tout le monde touche. Restent des fiches du banc (vague 0) sans ligne « fichiers: » ni appel du pré-vol ou avec un fichier introuvable, `REP-RESTES-C` absente du plan (9), et deux dossiers partagés en vague 0 que le plan n'admet pas : `app/src/test/java/com/pocketstudio/app/` (REP-BANC-ETIQUETTE, REP-ROUGES-APPROOT) et `docs/audits/ultra/` (REP-BANC-INSTABLES, REP-ROUGES-APPROOT). À corriger dans les fiches ou le plan.
+- Déjà là avant ce lot, trouvé par la relecture : un lot relu qui fusionne l'intégration puis efface un fichier qu'elle vient d'apporter passe l'étape de contrôle du portail (boucle `git diff --name-only "$read_sha"` de `fusion-equipes.sh`), avec une ou deux bases.
+- Cette baisse vient surtout de ceci : l'outil prenait pour « permis » les fichiers nommés après « Interdits : » dans le même paragraphe.
+
+## Après la première relecture (8d7c430c)
+- Grave : avec trois tentatives, un test rouge, puis vert à sa relance dans le job, puis sauté ou absent, sortait `INSTABLE`. Il reste `ROUGE` ; un cas de test le garde.
 
 ## Ce qui n'est pas vert ou pas mesuré
 - Le vrai cas `eq/rep-tuto-parties` n'a pas été rejoué (fusion introuvable par son nom) ; les deux bases communes sont jouées sur un dépôt jouet.

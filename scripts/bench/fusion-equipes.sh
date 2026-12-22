@@ -45,8 +45,9 @@ note() { [ ! -f scripts/bench/alerte-repetition.py ] || python3 -I scripts/bench
 # The commit a team's branch is compared with: what it and the integration both hold already. A lot built on another lot
 # that entered since has several common ancestors (FUSION-BASES; pre-vol.sh's common_base, PREVOL-257, same method):
 # « git merge-base » names only one of them, and what the others hold reads as this lot's own. They are put together in
-# memory, as git's own merge does for its base. A file they disagree on keeps its conflict marks there: it differs from
-# the branch, so it is still checked. A git that cannot do it in memory: the single ancestor (stricter, never looser).
+# memory, as git's own merge does for its base. A text they disagree on keeps its conflict marks there: it differs
+# from the branch, so it is still checked (a binary, or a file one of them deleted, is one version whole: the merge
+# itself stops on it). A git that cannot do it in memory: the single ancestor (stricter, never looser).
 common_base() { # <commit> <commit>
   local bases one next tree rc
   bases="$(git merge-base --all "$1" "$2")" || return 1

@@ -165,8 +165,10 @@ fun SoundBrowser(ui: SoundBrowserUi) {
         ?: ui.favorites.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it, saved = true) }
     // Opened on the family of the sound playing now, whenever it changes (another track shown, a
     // sound chosen elsewhere): never the folder left open for the previous track.
+    // T12-35: a starred sound touched in « Favoris » stays there, to try the next one (a kept one does too).
+    var fromFavorites by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
     val start = when (current) {
-        is SoundRef.Preset -> if (current.saved) SAVED else ui.sounds[current.index].category
+        is SoundRef.Preset -> if (current.saved || (ui.current == fromFavorites && current.index in starred)) SAVED else ui.sounds[current.index].category
         // A sound of its own (not one of these): the track's family (n° 35), else the first one, its sounds one touch away.
         else -> ui.family?.takeIf { it in ui.categories } ?: ui.categories.firstOrNull()
     }
@@ -186,7 +188,12 @@ fun SoundBrowser(ui: SoundBrowserUi) {
             ),
             ShelfBrowserActions(
                 toggleFavorite = { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { r -> stars?.toggle?.invoke(presetMark(ui.sounds[r.index])) } },
-                choose = { o -> (o.ref as? SoundRef.Preset)?.let { r -> if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index) } },
+                choose = { o ->
+                    (o.ref as? SoundRef.Preset)?.let { r ->
+                        fromFavorites = if (!r.saved && mine.any { it === o }) ui.sounds[r.index].name else null
+                        if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index)
+                    }
+                },
                 remove = { o -> (o.ref as? SoundRef.Preset)?.takeIf { it.saved }?.let { ui.deleteFavorite(it.index) } },
             ),
         )

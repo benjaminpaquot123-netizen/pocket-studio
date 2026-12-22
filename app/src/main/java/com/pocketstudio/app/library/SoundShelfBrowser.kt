@@ -534,7 +534,9 @@ private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: Shel
                         }
                     }
                     starred?.let { fav ->
-                        IconButton(onClick = { actions.toggleFavorite(option) }, modifier = Modifier.testTag("${tag}_fav_$i")) {
+                        // As « Écouter »: its name says what it does, no « ? » to add.
+                        IconButton(onClick = { actions.toggleFavorite(option) }, modifier = Modifier.testTag("${tag}_fav_$i")
+                            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("${tag}_fav_$i")) }) {
                             Icon(if (fav) Icons.Filled.Star else Icons.Filled.StarBorder,
                                 contentDescription = if (fav) tr("Retirer des favoris") else tr("Ajouter aux favoris"),
                                 tint = if (fav) Color(0xFFFFD54F) else Neon.TextSecondary)

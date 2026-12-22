@@ -313,6 +313,13 @@
           "listen": "part:Pré-refrain"
         },
         {
+          "id": "map_refrain",
+          "text": "Écoute le Refrain : tout joue.",
+          "why": "C'est le cœur du morceau.",
+          "check": "listen",
+          "listen": "part:Refrain"
+        },
+        {
           "id": "map_post",
           "text": "Écoute le Post-refrain : la mélodie seule sur les percussions, sans les accords.",
           "check": "listen",
@@ -324,6 +331,13 @@
           "check": "listen",
           "listen": "part:Pont",
           "why": "Quand le kick revient au dernier refrain, la piste repart."
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : les briques s'en vont, la mélodie reste.",
+          "why": "La Fin reprend l'Intro : le morceau se referme comme il s'est ouvert.",
+          "check": "listen",
+          "listen": "part:Fin"
         }
       ]
     },

@@ -17,6 +17,11 @@
 # listed with its reason in <lot>/selftest-resume.txt. Never green on 0 test run. Audit « banc crédible » A.4: a class
 # skipped as a whole is red, and so is a skip that is not in scripts/bench/selftest-sauts-connus.txt. That list is
 # bounded: only the seat entry point `drive` of a class inheriting HumanTester may be there (selftest-attendus.py).
+# T12-89: longer than one call of the tester's shell (10 min). A run that was cut goes on where it stopped when the SAME
+# command is called again: each finished step (a script test, a Gradle pass, a part of the long « banc » pass) is kept in
+# <lot>/.selftest-reprise/ and said « reprise : … ». Kept only for the same commit, the same working files (docs/ too)
+# and, for a pass, the same arguments and seats' profiles and untouched results. A red seen before the cut stays red. A
+# verdict, green or red, ends the run: the next call starts from nothing.
 set -euo pipefail
 # Lot BANC-COMPO-2: the launch scripts' own cases (seconds, no Gradle: a stub gradlew/gradle-file.sh in a toy copy).
 #   scripts/bench/selftest.sh --cas   -> those cases only.
@@ -60,6 +65,8 @@ cas_scripts() {
   if (cd "$toy/b3" && bash scripts/human-tester.sh "$toy/b3/puis") >/dev/null 2>&1; then
     echo "cas B3 rouge : un rejeu qui passe la main a démarré sur le tampon du lot rejoué" >&2; rc=1; fi
   rm -rf "$toy"
+  # A RETURN trap outlives its function: left here, it ran again when the caller returned, on a $toy that was gone.
+  trap - RETURN
   [ "$rc" -eq 0 ] && echo "cas des scripts : verts"
   return "$rc"
 }
@@ -67,12 +74,38 @@ if [ "${1:-}" = "--cas" ]; then cas_scripts; exit; fi
 lot="$(cd "${1:?usage: scripts/bench/selftest.sh <lot folder>}" && pwd)"
 cd "$(dirname "$0")/../.."
 fail() { echo "SELFTEST ROUGE : $*" >&2; rm -f "$lot/selftest.ok"; exit 1; }
+# T12-89: one self-test at a time on a lot (a call the shell sent to the background still runs: two would mix their results).
+busy="$lot/.selftest-en-cours"
+other="$(cat "$busy" 2>/dev/null || true)"
+if [ -n "$other" ] && tr '\0' ' ' 2>/dev/null < "/proc/$other/cmdline" | grep -F 'selftest.sh' >/dev/null; then
+  echo "SELFTEST ROUGE : un self-test tourne déjà pour ce lot (processus $other) : attendre sa fin, puis relancer s'il a été coupé" >&2
+  exit 1
+fi
+echo "$$" > "$busy"
+trap 'rm -f "$busy"' EXIT
 # External audit: an old stamp never outlives a new run (whatever stops it); the code is fingerprinted BEFORE the tests
 # and again after: a change made while they ran is never stamped as tested.
 rm -f "$lot/selftest.ok"
 scripts/bench/tampon.sh empreinte > "$lot/selftest-empreinte.txt"
 # Audit « banc crédible » 2, P3: the code tested, named in the summary (the judge reads a summary of THIS code only).
 scripts/bench/tampon.sh code > "$lot/selftest-code.txt"
+# T12-89: what the kept steps were played on; anything else starts again. The lot's own files aside (a lot may lie in docs/).
+resume_dir="$lot/.selftest-reprise"
+work_tree() {
+  local idx rc=0 aside=()
+  case "$lot" in "$PWD"/*) git check-ignore -q "$lot" || aside=(":!${lot#"$PWD"/}") ;; esac
+  idx="$(mktemp -u)"
+  { GIT_INDEX_FILE="$idx" git add -A -- . "${aside[@]}" >/dev/null 2>&1 && GIT_INDEX_FILE="$idx" git write-tree; } || rc=1
+  rm -f "$idx"
+  return "$rc"
+}
+played_on="$(cat "$lot/selftest-empreinte.txt"; work_tree)" || fail "l'arbre de travail ne se lit pas (git)"
+if [ "$(cat "$resume_dir/cle" 2>/dev/null || true)" != "$played_on" ]; then
+  rm -rf "$resume_dir" "$lot/junit"
+  mkdir -p "$resume_dir"
+  printf '%s\n' "$played_on" > "$resume_dir/cle"
+  : > "$lot/selftest-scripts.log"
+fi
 
 free_gb=$(df -BG --output=avail / | tail -1 | tr -dc 0-9)
 [ "$free_gb" -ge 2 ] || fail "disque : ${free_gb} Go libres (< 2)"
@@ -86,29 +119,37 @@ orphans=$(ps -eo ppid=,args= | awk '$1 == 1 && /GradleWorkerMain/' | wc -l)
 [ "$orphans" -eq 0 ] || fail "workers Gradle orphelins : $orphans (pkill -f GradleWorkerMain)"
 machine="machine : ${free_gb} Go disque, ${mem_gb} Go mémoire, ${daemons:-0} démon(s), 0 orphelin"
 
-python3 -I scripts/bench/test_ultra_bench.py >"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/human-replay.sh ] || cas_scripts >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, cas des scripts de lancement (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_portail3.py ] || python3 -I scripts/bench/test_portail3.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail3 (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_stable.py ] || python3 -I scripts/bench/test_stable.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, ci-rouge (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_portail4.py ] || python3 -I scripts/bench/test_portail4.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, portail4 (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_constate.py ] || python3 -I scripts/bench/test_constate.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, constate (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_plan_couvre.py ] || python3 -I scripts/bench/test_plan_couvre.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, plan-couvre (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_porte_paquet.py ] || python3 -I scripts/bench/test_porte_paquet.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, porte-paquet (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_live_bench_report.py ] || python3 -I scripts/bench/test_live_bench_report.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, rapport d'écoute (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_seat_exports.py ] || python3 -I scripts/bench/test_seat_exports.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, exports des sièges (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_audit_emulator.py ] || python3 -I scripts/bench/test_audit_emulator.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, premier lancement (voir $lot/selftest-scripts.log)"
+# One test of the bench's scripts, once a run (T12-89): « script_test <what> <command…> ».
+script_test() {
+  local what="$1" mark; shift
+  mark="$resume_dir/$(printf '%s' "$*" | tr -c 'A-Za-z0-9_' '-')"
+  if [ -f "$mark" ]; then echo "reprise : $what, déjà vert avant la coupure"; return; fi
+  "$@" >>"$lot/selftest-scripts.log" 2>&1 || { rm -rf "$resume_dir"; fail "$what (voir $lot/selftest-scripts.log)"; }
+  : > "$mark"
+}
+script_test "scripts du banc" python3 -I scripts/bench/test_ultra_bench.py
+[ ! -f scripts/human-replay.sh ] || script_test "scripts du banc, cas des scripts de lancement" cas_scripts
+[ ! -f scripts/bench/test_portail3.py ] || script_test "scripts du banc, portail3" python3 -I scripts/bench/test_portail3.py
+[ ! -f scripts/bench/test_stable.py ] || script_test "scripts du banc, ci-rouge" python3 -I scripts/bench/test_stable.py
+[ ! -f scripts/bench/test_portail4.py ] || script_test "scripts du banc, portail4" python3 -I scripts/bench/test_portail4.py
+[ ! -f scripts/bench/test_constate.py ] || script_test "scripts du banc, constate" python3 -I scripts/bench/test_constate.py
+[ ! -f scripts/bench/test_plan_couvre.py ] || script_test "scripts du banc, plan-couvre" python3 -I scripts/bench/test_plan_couvre.py
+[ ! -f scripts/bench/test_porte_paquet.py ] || script_test "scripts du banc, porte-paquet" python3 -I scripts/bench/test_porte_paquet.py
+[ ! -f scripts/bench/test_live_bench_report.py ] || script_test "scripts du banc, rapport d'écoute" python3 -I scripts/bench/test_live_bench_report.py
+[ ! -f scripts/bench/test_seat_exports.py ] || script_test "scripts du banc, exports des sièges" python3 -I scripts/bench/test_seat_exports.py
+[ ! -f scripts/bench/test_audit_emulator.py ] || script_test "scripts du banc, premier lancement" python3 -I scripts/bench/test_audit_emulator.py
 # Tour 11 (T11-B) guards: integration merges, open lots, intended judge gaps, closed verdicts (seconds each).
-[ ! -f scripts/bench/test_garde_integration.sh ] || bash scripts/bench/test_garde_integration.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, garde-intégration (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_lots_ouverts.sh ] || bash scripts/bench/test_lots_ouverts.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, lots ouverts (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_juge_voulus.py ] || python3 -I scripts/bench/test_juge_voulus.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, juge voulus (voir $lot/selftest-scripts.log)"
-[ ! -f scripts/bench/test_verdicts_fermes.py ] || python3 -I scripts/bench/test_verdicts_fermes.py >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, verdicts fermés (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_garde_integration.sh ] || script_test "scripts du banc, garde-intégration" bash scripts/bench/test_garde_integration.sh
+[ ! -f scripts/bench/test_lots_ouverts.sh ] || script_test "scripts du banc, lots ouverts" bash scripts/bench/test_lots_ouverts.sh
+[ ! -f scripts/bench/test_juge_voulus.py ] || script_test "scripts du banc, juge voulus" python3 -I scripts/bench/test_juge_voulus.py
+[ ! -f scripts/bench/test_verdicts_fermes.py ] || script_test "scripts du banc, verdicts fermés" python3 -I scripts/bench/test_verdicts_fermes.py
 # SELF-REL (tour 11): the release-signing gate on toy promise files (≈ 75 s, Gradle offline).
-[ ! -f scripts/bench/test_release_demandee.sh ] || bash scripts/bench/test_release_demandee.sh >>"$lot/selftest-scripts.log" 2>&1 || fail "scripts du banc, release demandée (voir $lot/selftest-scripts.log)"
+[ ! -f scripts/bench/test_release_demandee.sh ] || script_test "scripts du banc, release demandée" bash scripts/bench/test_release_demandee.sh
 # test_pre_vol.sh (≈ 6 min) is not played here: its place is the CI « Quick checks », through pre-vol.sh --ci --rapide
 # (run_bare, a brand new runner), and every pre-vol.sh by hand; scripts/bench/test_selftest_couvre.sh keeps it so.
 
 junit="$lot/junit"
-rm -rf "$junit"; mkdir -p "$junit"
+mkdir -p "$junit"
 # Banc fiable 1.2: the rename tests run in a Gradle run (a JVM) of their own: alone they pass 8 times out of 8, among
 # the Bench* tests they went red 3 times out of 5 (state left by an earlier test; culprit still to find, journal 1.2).
 # Review of session 1: a run that produced nothing must not read as green: every test class of the patterns is expected
@@ -122,15 +163,29 @@ awk '{n = split($2, p, "."); print p[n]}' "$lot/selftest-passes.txt" | sort -u >
 # Review of lot 1: the list of known skips is bounded (a seat's `drive` only): any other entry forbids the lot.
 python3 -I scripts/bench/selftest-attendus.py --sauts-connus scripts/bench/selftest-sauts-connus.txt > "$lot/selftest-sauts-refuses.txt" \
   || fail "liste des sauts connus hors borne : $(tr '\n' ' ' < "$lot/selftest-sauts-refuses.txt")"
-gradle_failed=0
+# The sha256 of a pass's results, names and contents.
+results_sum() { (cd "$junit/$1" && find . -type f -name '*.xml' | LC_ALL=C sort | while read -r f; do echo "$f"; cat "$f"; done) | sha256sum | cut -d' ' -f1; }
 run_tests() {
   # PLAN-RESTE 4.3: each pass writes its XML straight into $junit/<pass>/ (never the shared build/test-results that
   # another self-test may wipe between its Gradle run and its copy).
-  local name="$1"; shift
+  # T12-89: a pass that ended (its results written) before a cut is not played again; its red, if any, is kept too.
+  local name="$1" mark="$resume_dir/passe-$1" asked rc=0; shift
+  asked="$(printf '%s\n' "$@"; [ ! -f "$lot/selftest-profils.txt" ] || [[ "$*" != *bench.profiles* ]] || cat "$lot/selftest-profils.txt")"
+  if [ -f "$mark" ] && [ -d "$junit/$name" ] && [ "$(tail -n +3 "$mark")" = "$asked" ] && [ "$(sed -n 1p "$mark")" = "$(results_sum "$name")" ]; then
+    echo "reprise : passe $name, déjà jouée avant la coupure"
+    [ "$(sed -n 2p "$mark")" = 0 ] || echo "$name" >> "$lot/selftest-gradle-echecs.txt"
+    return
+  fi
+  rm -rf "$mark" "${junit:?}/$name"
   mkdir -p "$junit/$name"
   PS_GRADLE_LOG="$lot/selftest-gradle-$name.log" scripts/bench/gradle-file.sh :app:testDebugUnitTest "$@" \
-      "-Ptest.results.dir=$junit/$name" --rerun --continue >/dev/null \
-    || echo "$name" >> "$lot/selftest-gradle-echecs.txt"
+      "-Ptest.results.dir=$junit/$name" --rerun --continue >/dev/null || rc=$?
+  [ "$rc" -eq 0 ] || echo "$name" >> "$lot/selftest-gradle-echecs.txt"
+  # Without results (a Gradle stopped by the cut, a compilation that failed) nothing is kept.
+  if [ -n "$(find "$junit/$name" -name '*.xml' -print -quit)" ]; then
+    { results_sum "$name"; echo "$rc"; printf '%s\n' "$asked"; } > "$mark.neuf"
+    mv "$mark.neuf" "$mark"
+  fi
 }
 rm -f "$lot/selftest-gradle-echecs.txt"
 # Banc fiable 3.2 (control 13): the amenées are checked on the profiles of THIS lot's seats (their start.txt, the
@@ -141,20 +196,33 @@ for st in "$lot"/*/start.txt; do
   line="$({ grep -E '^(lang|device|font|mode|main|lit|theme)=|^amenee=tuto:' "$st" || true; } | tr '\n' ' ' | sed 's/ *$//')"
   [ -n "$line" ] && profiles+=("$line")
 done
+rm -f "$lot/selftest-profils.txt"
 profile_arg=()
 if [ ${#profiles[@]} -gt 0 ]; then
   printf '%s\n' "${profiles[@]}" | sort -u > "$lot/selftest-profils.txt"
   profile_arg=("-Pbench.profiles=$lot/selftest-profils.txt")
 fi
-run_tests banc "${profile_arg[@]}" --tests 'com.pocketstudio.app.human.Bench*' --tests 'com.pocketstudio.app.human.Tour*AppProof*Test'
+# T12-89: Gradle writes a pass's results at its end only, and this pass is longer than the shell's limit: played in parts
+# (banc, banc-2, …) of a few classes each, so that a run cut again and again still goes forward.
+mapfile -t bench_classes < <(awk '$1 == "banc" {print $2}' "$lot/selftest-passes.txt")
+part_size=8
+for ((i = 0; i < ${#bench_classes[@]}; i += part_size)); do
+  part=banc; [ "$i" -eq 0 ] || part="banc-$((i / part_size + 1))"
+  part_args=()
+  for cls in "${bench_classes[@]:i:part_size}"; do part_args+=(--tests "$cls"); done
+  run_tests "$part" "${profile_arg[@]}" "${part_args[@]}"
+done
 run_tests renommage --tests 'com.pocketstudio.app.human.Tour*IdleTest'
 # Tour 9, banc A: the amenées once more with every processor busy, as when a whole round of seats shares the machine
 # (the refusal « les chapitres n'est jamais venu » of seats t9-16 and t9-38 only showed under load). The spinners are
 # this script's own children: stopped as soon as the pass ends, and by the trap whatever stops the script.
 spinners=()
 stop_load() { [ ${#spinners[@]} -eq 0 ] || kill "${spinners[@]}" 2>/dev/null || true; spinners=(); }
-trap stop_load EXIT
-for _ in $(seq "${PS_SELFTEST_LOAD:-$(nproc)}"); do ( while :; do :; done ) & spinners+=($!); done
+trap 'stop_load; rm -f "$busy"' EXIT
+# T12-89: no trap runs on a kill -9 (the shell's limit): each spinner looks for this script itself, and ends with it.
+for _ in $(seq "${PS_SELFTEST_LOAD:-$(nproc)}"); do
+  ( trap - EXIT; while [ -d "/proc/$$" ]; do for ((k = 0; k < 20000; k++)); do :; done; done ) & spinners+=($!)
+done
 run_tests charge "${profile_arg[@]}" --tests 'com.pocketstudio.app.human.BenchAmenee*' --tests 'com.pocketstudio.app.human.BenchFlagPathsTest'
 stop_load
 defect_args=()
@@ -166,6 +234,8 @@ if [ ${#defect_args[@]} -gt 0 ]; then
 fi
 
 verdict_ok=0
+# T12-89: every pass has its results: the run is over, the next call starts from nothing (whatever the verdict).
+rm -rf "$resume_dir"
 python3 -I scripts/bench/selftest-verdict.py "$junit" scripts/bench/selftest-quarantaine.txt "$lot/selftest-resume.txt" \
     "$lot/selftest-attendus.txt" "$lot/selftest-gradle-echecs.txt" scripts/bench/selftest-sauts-connus.txt || verdict_ok=1
 echo "$machine" >> "$lot/selftest-resume.txt"

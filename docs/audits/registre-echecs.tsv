@@ -23,6 +23,11 @@ date	chantier	lot	issue	defauts	source
 2026-12-22	rep-mix	mix	ok		portail
 2026-12-22	rep-coupe	coupe	ok		portail
 2026-12-22	rep-partage	partage	ok		portail
+2026-12-22	rep-banc-scripts	banc-scripts	ok		portail
+2026-12-22	rep-tuto-parties	tuto-parties	echec		portail
+2026-12-22	rep-tuto-1	tuto-1	ok		portail
+2026-12-22	rep-tuto-parties	tuto-parties	echec		portail
+2026-12-22	rep-assistant	assistant	ok		portail
 2026-12-22	rep-t17-reprise	t17-reprise	ok		portail
 2026-12-22	rep-banc-sieges	banc-sieges	ok		portail
 2026-12-22	rep-guide	guide	ok		portail

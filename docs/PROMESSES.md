@@ -129,3 +129,4 @@
 - [ ] 2026-12-21 : tester 12 fois la navigation en action libre (tour 17), trier, puis corriger, en autonomie. État : testeurs lancés.
 - [ ] 2026-12-21 : préparer la fiche de 300 testeurs IA qui essaient et notent toutes les fonctions en créant des choses (tour 18) ; la montrer avec son prix ; la lancer quand Benjamin dit « continue ». État : audit de préparation lancé.
 - [ ] 2026-12-22 Lancer les 300 testeurs IA (tour 18) juste après l'entrée des réparations, sans attendre un nouveau « continue ».
+- [ ] 2026-12-22 Dix chercheurs de défauts en Opus élevé, partis aujourd'hui à côté des réparations ; puis un tri, et de nouveaux lots de réparation avec ce qui est prouvé.

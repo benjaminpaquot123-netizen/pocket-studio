@@ -376,7 +376,7 @@
           "text": "Écoute l'Intro 2 : la basse et le stab arrivent.",
           "why": "Une brique de plus toutes les 8 ou 16 mesures : l'énergie monte sans qu'on s'en rende compte.",
           "check": "listen",
-          "listen": "part:Intro 2"
+          "listen": "parts:kick,rumble,clap,open_hat,hat,perc,bass,pad"
         },
         {
           "id": "map_drop",

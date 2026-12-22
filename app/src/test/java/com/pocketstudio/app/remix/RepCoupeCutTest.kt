@@ -187,6 +187,27 @@ class RepCoupeCutTest {
         assertEquals(2 * bar to 5 * bar, m.bounds())
     }
 
+    /** T15-R12, review 3: back on the voice, « Annuler » of a gesture made on the bass shows the passage as it was. */
+    @Test
+    fun undoingFromTheFirstTrackShowsThePassageAsItWas() {
+        val m = CutModel(
+            "song", BoardTestKit.FRAMES, 120.0, 0.0,
+            SongCuts("song", listOf(
+                StemCuts(1, listOf(CutPiece(0, 4 * bar)), auto = "Phrases", span = CutPiece(8 * bar, 9 * bar)),
+                StemCuts(VOCALS_STEM, listOf(CutPiece(0, 4 * bar)), auto = "Phrases", span = CutPiece(2 * bar, 4 * bar)),
+            )),
+            mode = AutoCut.Selection,
+        )
+        for (stem in listOf(1, 2)) {
+            m.switchStem(stem)
+            m.cursor = 5 * bar; m.setEnd()
+            m.switchStem(VOCALS_STEM)
+            assertEquals(2 * bar to 5 * bar, m.span!!.let { it.start to it.end })
+            m.undo()
+            assertEquals("after a gesture on $stem", 2 * bar to 4 * bar, m.span!!.let { it.start to it.end })
+        }
+    }
+
     /** T15-R12, review: what is sent from another track is that track's piece, kept in the workshop with its identity. */
     @Test
     fun aPassageSentFromAnotherTrackIsKept() {

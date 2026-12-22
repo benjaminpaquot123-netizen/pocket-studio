@@ -125,6 +125,8 @@ for a, k, d, rank, s, c, test in cases:
         continue
     end = final[k]
     if not relances.is_red(c) and c.find("skipped") is None:
+        if a != end and told.get((k, test), (False,))[0]:
+            continue    # red at an older attempt, and not green at the last one: this green in between clears nothing
         now, how = "vert", "rouge puis vert à la relance (dans le même job)"
     elif a == end:
         now, how = "rouge", "" if relances.is_red(c) else "rouge puis sauté à sa relance : toujours un rouge"

@@ -831,8 +831,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 8 graves, 52 gênes, 26 détails, 20 soupçons
-
-Total : 9 graves, 54 gênes, 27 détails, 16 soupçons
-
 Total : 11 graves, 57 gênes, 32 détails, 16 soupçons

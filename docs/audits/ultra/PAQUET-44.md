@@ -1,6 +1,6 @@
-# Paquet 44 (réparations) : EN COURS, pré-vol pas encore vert
+# Paquet 44 (réparations) : pré-vol vert sur `04c184fdc`, dernière intégration à fusionner
 
-Branche `eq/paquet-44`, partie de l'intégration après le paquet 41. Elle porte maintenant l'intégration `7e0296c61`, donc le paquet 42. Le paquet 43 et REP-CI-42 n'y sont pas encore.
+Branche `eq/paquet-44`, partie de l'intégration après le paquet 41. Elle porte l'intégration `7e0296c61` (paquet 42) et REP-CI-42. Elle passe **avant** le paquet 43 (chef, 10:39Z) : aucun de ses lots n'est ici.
 
 ## Lots entrés, dans l'ordre, tous par le portail (`PS_JUGE_BOOST=1`)
 
@@ -11,10 +11,14 @@ Branche `eq/paquet-44`, partie de l'intégration après le paquet 41. Elle porte
 | REP-ECOUTE | `fb8b254383d7a0b1d736c1de53733ac6431d4dc1` | `342224c2cad561e6ac86c78433dc4e9f624ec260` | `835ee74f0`, `portail/2026-12-22-rep-ecoute` |
 | REP-PADLIVE (réparée) | `50591ca083b55ecc32a741aa6eed8c1b0423bf06` | `56ffc8ae20c28c1f58f9dfdea76b370ae7279ee8` | `548f7ddf9`, `portail/2026-12-22-rep-padlive-2` |
 
-Shas vérifiés sur le dépôt distant. **Aucune fusion de lot à la main.** À chaque passe : self-test vert, 13 rejeux tenus sur 13, tests des lots verts.
+Shas vérifiés sur le dépôt distant. Les lots du paquet sont tous passés par le portail ; seule REP-CI-42 est entrée à la main (plus bas). À chaque passe : self-test vert, 13 rejeux tenus sur 13, tests des lots verts.
 
 - REP-ECOUTE : une première version (`90ba268c`) rendait `test_live_bench_report.py` rouge au portail ; réparée par son équipe avant l'entrée.
 - REP-PADLIVE : le premier pré-vol (`de924bb28`) était rouge sur `HumanPadLivePersonasTest#karimDjLaunchesRowsHoldsTheFilterAndLooksForTheShare`. Prouvé venu du lot : rouge avec PADLIVE seul, vert avec RVM seul et sur l'intégration. Réparé par son équipe ; vert ici.
+
+## Fusion à la main (pardon à écrire par le chef à l'entrée)
+
+- REP-CI-42, `b3738bf816f8c62c9b86065db6cbb69e48552847` → `04c184fdc19adca9e814bfee4e80b122a8f58841`, demandée par le chef, sans conflit. Elle répare les 18 rouges hérités du paquet 42 (`GuideNav.kt`, `Coquille2SeatTest.kt`). Elle n'a donc pas passé le portail dans ce paquet.
 
 ## Fusions de l'intégration
 
@@ -22,6 +26,18 @@ Shas vérifiés sur le dépôt distant. **Aucune fusion de lot à la main.** À 
 - Avant `80ce45b1d`, `pre-vol.sh` recalait PADLIVE parce que la branche portait le paquet 42, absent d'ici. Après : PRÊT, sans dérogation.
 
 `purge-orphans.py` : 0 ligne à retirer. Ajoutées à `garde-classes.txt`, à la demande du chef : `PadLiveTouchCountTest`, `PadLive1PartyTakeTest`, `HelpCoverageTest` (`HumanPadLivePersonasTest` y était déjà).
+
+## Pré-vol sur `04c184fdc` (avec REP-CI-42) : VERT
+
+| Étape | Résultat |
+|---|---|
+| `scripts/ci/controles-rapides.sh` | vert |
+| `scripts/bench/garde-transverse.sh` | vert |
+| `:project-model:test` en entier | vert, rendu par le cache de Gradle : aucune entrée n'a changé depuis le passage réel sur `be00dae1b` (1 630 tests) |
+| Dossier synth, `garde-classes.txt`, classes des lots | vert, 127 classes, 569 tests, 0 rouge, 17 sautés ; les 18 anciens rouges ont tourné et sont verts |
+| `./scripts/host-tests.sh` | vert, 477 contrôles, 0 échec |
+
+L'étape de l'appli a tourné deux fois : la première a été coupée (rc 124) par `gradle-file.sh`, qui arrête un Gradle sans aucune ligne pendant 20 min. Ce n'était pas un gel (les résultats s'écrivaient encore) : sans rouge à afficher, Gradle reste muet, et ce lot de classes dure 26 min. Rejouée en entier avec `PS_STALL_MIN=75`. À prévoir pour les prochains paquets.
 
 ## Pré-vol provisoire, sur `be00dae1b` : ROUGE, seulement par des rouges connus
 
@@ -41,12 +57,11 @@ Les 18 rouges sont ceux hérités du paquet 42 et confiés à REP-CI-42 : 17 `Tu
 
 ## À faire, dans l'ordre
 
-1. Fusionner `eq/paquet-43` une fois corrigé (il doit contenir `82f8a85c0` et REP-CI-42), ou le sha envoyé par le chef.
-2. `purge-orphans.py`, puis le pré-vol complet et `host-tests.sh` sur la tête fusionnée.
-3. La CI complète.
+1. Quand le paquet 42 corrigé sera entré, fusionner la tête d'intégration donnée par le chef. Si elle n'apporte que `docs/` et `scripts/bench/` : rejouer `controles-rapides.sh` ; sinon les classes touchées.
+2. La CI complète.
 
 ## Ce qui n'est pas vert, ce qui reste
 
-- **Pré-vol final** et **CI complète** : pas joués.
+- **Dernière fusion de l'intégration** et **CI complète** : pas faites.
 - **Siège de contrôle du tuto** : pas joué (mode boost). Il reste dû à la vérification de fin, avant toute BenStudio Test.
 - **Juge** : 473 → 903 écarts à l'entrée de REP-RVM, puis 903 avec la première PADLIVE ; à l'entrée de PADLIVE réparée, 911, contre 1 449 à la trace de REP-GUIDE. Dit, non refusé (boost). La hausse de 473 à 903 n'est pas expliquée ici.

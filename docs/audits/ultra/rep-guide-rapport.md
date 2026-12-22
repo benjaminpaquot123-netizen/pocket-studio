@@ -29,6 +29,15 @@ Après une première relecture neuve (8da391f5) : les noms des macros sont écri
 - REV-L1042 : à l'ouverture d'une carte (360 × 780), les choix sont encore sous le pli ; « ↓ Les choix » le dit, le premier apparaît au premier toucher, la 3e option au deuxième, la fiche de la piste au troisième.
 - Hors de la phrase TUTOA-48, état d'avant ce lot : une piste sans effet dont seuls les envois sont montés dit « Aucun effet : le son passe tel quel. », puis « Envois : réverbe 20 %… ». Aucun préréglage n'est dans ce cas, mais un réglage à la main ou l'assistant peut le créer.
 
+## Ce qui n'est pas vert : bloqué sur un fichier hors liste
+
+`scripts/bench/garde-transverse.sh` (0b7284fe) : 13 classes vertes sur 14, `ScreenScanTest` rouge sur 5 écrans du Guide. Ces rouges viennent du lot : avec `GuideNav.kt` et `GuidePanel.kt` d'avant, les cas `GuideScreenshotTest` passent (la marge de 2 du test était déjà prise sur back, panel, plan et review).
+
+- back, panel, plan, review : +1 contrôle sans « ? », « ↓ Les choix » à côté de « ↓ La suite » (elle non plus sans « ? »).
+- spot : 38 au lieu de 27. La page descend maintenant jusqu'à la partie entourée (dans ce morceau, vers la fin) ; plus de lignes de sections et de parties sont à l'écran, aucun contrôle n'est nouveau.
+
+Il faut relever cinq plafonds HELP dans `app/src/test/resources/audit/recensement-acceptes.tsv` (hors liste, pas touché) : `GuideScreenshotTest.back` 35 → 36, `.panel` 36 → 37, `.plan` 41 → 42, `.review` 41 → 42, `.spot` 30 → 38. Essayé en local sans le commiter : tous les cas `GuideScreenshotTest` du recensement sont verts.
+
 ## Tests
 
 tests: com.pocketstudio.app.library.RepGuideSongLanguageTest com.pocketstudio.app.guide.RepGuideMacrosSheetTest com.pocketstudio.app.nav.RepGuideScreenTest com.pocketstudio.app.library.SongGuideRestoreTest com.pocketstudio.app.library.SongGuideTest com.pocketstudio.app.library.RtlPunctuationTest com.pocketstudio.app.nav.GuideJourneyTest com.pocketstudio.app.session.Tour9DoneBarGoesTest

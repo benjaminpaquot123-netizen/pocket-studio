@@ -184,23 +184,23 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Tests : `Cherche18RemixDestinationTest#aProjectLeftOutOfTheListIsSaid`, `Cherche18RemixDestinationTest#projectsThatCannotBeReadAreNotSaidToBeNone`
 
 ### C18-remix-27 (gêne) : « Annuler » dans « Mettre dans mon projet » n'annule pas
-- Écran : fenêtre « Mettre … dans mon projet », morceau vide (« Faire des briques » coché). Gestes : « Mettre dans mon projet » pendant « Je cherche les parties… », puis « Annuler ».
-- On voit : la fenêtre se ferme, puis la chanson entre quand même, sans ses parties, et peut changer le tempo et la tonalité.
+- Écran : fenêtre « Mettre … dans mon projet », morceau encore sans parties (« Faire des briques » coché). Gestes : « Mettre dans mon projet » pendant « Je cherche les parties… », puis « Annuler ».
+- On voit : la fenêtre se ferme, puis, quelques instants après, la chanson entre quand même, sans ses parties, et peut changer le tempo et la tonalité. Un petit message peut le dire ; ↶ l'enlève.
 - Cause : `remix/SongImportSheet.kt:148` (`runCatching` avale l'arrêt demandé par la fermeture, `put` part quand même). Même promesse que DIALOG-73, chemin oublié.
 - Acceptation : « Si je touche Annuler pendant que l'appli cherche les parties, la chanson n'entre pas dans mon projet. »
 - Test : `Cherche18RemixImportTest#cancelWhileThePartsAreSoughtAddsNothing`
 
-### C18-remix-28 (gêne) : « Android a arrêté la séparation » s'efface aussitôt
-- Écran : Remix. Gestes : séparation arrêtée par la limite d'Android (temps maximum par jour, Android 15 et plus).
+### C18-remix-28 (détail) : « Android a arrêté la séparation » s'efface aussitôt
+- Écran : Remix. Gestes : séparation arrêtée par la limite d'Android (Android 15 et plus : 6 h de travail sans rouvrir l'appli, donc très rare).
 - On voit : la barre disparaît, la page revient à « Choisir une chanson », sans la raison.
-- Cause : `remix/SeparationService.kt:159-167` (`onTimeout` dit l'échec), puis `:141` (la passe qui finit écrit `Idle` par-dessus). Lu, non joué : même chose pour le modèle de sons (`:91`).
+- Cause : `remix/SeparationService.kt:159-167` (`onTimeout` dit l'échec), puis `:141` (la passe qui finit écrit `Idle` par-dessus) ; `:269` (pendant le modèle, la barre remplace déjà le message). Lu, non joué : même chose pour le modèle de sons (`:89`).
 - Acceptation : « Quand Android arrête la séparation, l'écran me dit pourquoi et le message reste. »
 - Test : `Cherche18RemixServiceTest#aSeparationStoppedByAndroidsDailyLimitKeepsSayingSo`
 
 ### C18-remix-29 (gêne) : sans réseau, l'erreur est un texte technique en anglais
 - Écran : Remix. Gestes : télécharger le modèle quand la connexion échoue.
 - On voit : « Échec : Connection refused (connect failed). » (texte du test ; sur téléphone, un autre texte du système, en anglais lui aussi).
-- Cause : `remix/SeparationService.kt:125-127` (`e.message` montré tel quel) ; `:82-84` pour le modèle de sons (lu, non joué).
+- Cause : `remix/SeparationService.kt:125-127` (`e.message` montré tel quel) ; `:82-84` pour le modèle de sons (lu, non joué). La phrase française existe déjà : `report/ErrorText.kt:15-16` (`forUser()`), dont les packs se servent.
 - Acceptation : « Sans connexion, l'appli me dit en français que je n'ai pas de réseau et quoi faire, sans texte technique. »
 - Test : `Cherche18RemixServiceTest#aDownloadWithoutNetworkIsSaidInPlainFrench`
 
@@ -214,7 +214,7 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 ### C18-remix-31 (détail) : écouter une chanson séparée joue par-dessus la musique d'une autre appli
 - Écran : Remix. Gestes : musique dans une autre appli, puis « Écouter » une chanson séparée.
 - On voit : les deux jouent ensemble. « Générer un son » a déjà été réparé pour cela (REV-30), pas Remix.
-- Cause : `remix/RemixViewModel.kt:118`, `:131`, `:144` (aucune demande du son au téléphone).
+- Cause : `remix/RemixViewModel.kt:122`, `:167` (la lecture part sans demander le son au téléphone).
 - Acceptation : « Quand j'écoute une chanson séparée, la musique de l'autre appli se tait ou baisse, et revient quand j'arrête. »
 - Test : `Cherche18RemixEcouteTest#listeningToASeparatedSongAsksForTheSound`
 

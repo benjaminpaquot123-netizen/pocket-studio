@@ -11,12 +11,14 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.ViewModelProvider
 import com.pocketstudio.model.CutPiece
+import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
 import com.pocketstudio.model.SongCuts
 import com.pocketstudio.model.StemCuts
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.appViewModelsOfThisTest
 import com.pocketstudio.app.projects.AppViewModels
+import com.pocketstudio.app.projects.projectCatalog
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -139,19 +141,46 @@ class Cherche18RemixPoubelleTest {
         assertTrue("$left pieces stay without a sound, and the window never named them: $asked", left == 0 || asked.any { "3 bouts" in it })
     }
 
-    private companion object {
-        const val SET = "song-binned"
+    private fun saved(name: String, binned: Boolean = false) {
+        val catalog = projectCatalog(h.app)
+        val id = catalog.create(Project(name = name, remix = Remix(setId = SET, name = "Boys", songBpm = 120.0, seconds = 64.0)))
+        if (binned) catalog.delete(id)
     }
 
-    /** One project plays it, the open one, saved: named once. */
-    @Test
-    fun theOnlyProjectThatPlaysTheSongIsNamedOnce() {
-        page(Remix(setId = SET, name = "Boys", songBpm = 120.0, seconds = 64.0))
+    /** Opens the bin's window and gives its refusal. */
+    private fun refusal(names: Int, projects: () -> Unit): String {
+        page()
+        projects()
         val remix = ViewModelProvider(AppViewModels.of(h.app))[RemixViewModel::class.java]
-        until("the project is known to play it") { remix.sets.value.any { it.id == SET && it.usedBy.isNotEmpty() } }
-        assertEquals("one project plays it", 1, usersOnDisk().size)
+        remix.refreshSets()
+        until("the projects are known to play it") { remix.sets.value.any { it.id == SET && it.usedBy.size == names } }
         bin()
-        val said = texts().single { "joue dans" in it }
-        assertFalse("two songs named for one: $said", "le morceau ouvert, «" in said)
+        return texts().single { "joue dans" in it }
+    }
+
+    /** « Retirer du morceau » is on the Remix page of an open project: one in the bin has to come back, or go, first. */
+    @Test
+    fun aSongPlayedByAProjectInTheBinSaysWhatToDoWithTheBin() {
+        val said = refusal(1) { saved("Vieux morceau", binned = true) }
+        assertTrue("the project is said to be in the bin: $said", "Vieux morceau (corbeille)" in said)
+        val advice = said.substringAfter("(corbeille)").lowercase()
+        assertTrue("nothing about the bin in what to do: $said", listOf("corbeille", "restaure", "vide").any { it in advice })
+    }
+
+    @Test
+    fun aSongPlayedByTwoProjectsIsNotAskedOutOfOneOnly() {
+        val said = refusal(2) { saved("Morceau un"); saved("Morceau deux") }
+        assertTrue("both named: $said", "Morceau un" in said && "Morceau deux" in said)
+        assertFalse("two songs named, « ce morceau » asked: $said", "de ce morceau" in said)
+    }
+
+    @Test
+    fun aSongPlayedByOneProjectNamesIt() {
+        val said = refusal(1) { saved("Morceau un") }
+        assertTrue("named, with what to do: $said", "Morceau un" in said && "Retirer du morceau" in said)
+    }
+
+    private companion object {
+        const val SET = "song-binned"
     }
 }

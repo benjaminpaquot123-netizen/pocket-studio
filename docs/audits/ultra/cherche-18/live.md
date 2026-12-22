@@ -833,7 +833,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 
 ### C18-live-104 (détail) La vitesse choisie pour « Roulement » se perd après un tour dans « Gros pads »
 - Écran : Pad Live, « Roulement ». Lot : C18-LIVE-6.
-- Gestes : Glisser sur « Roulement » jusqu’à 1/4, lâcher ; ouvrir « Gros pads », en sortir, tenir « Roulement ».
+- Gestes : Tenir « Roulement », glisser vers le haut puis à gauche jusqu’à 1/4, lâcher ; « Plus » › « Gros pads », ✕, tenir « Roulement ».
 - On voit : Il roule à 1/16 ; sans passer par « Gros pads », il garde 1/4.
 - Cause : A/padlive/PadLiveScreen.kt:225-230 et vers 250 (`remember { HeldFx() }` vient après le `return` de « Gros pads », alors que `HeldFx` promet « the last one chosen stays for the next press »)
 - Acceptation : La vitesse de « Roulement » que j’ai choisie reste, même après « Gros pads ».
@@ -851,15 +851,15 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Écran : Pad Live, les pads. Lot : C18-LIVE-6.
 - Gestes : Téléphone de 360 dp, taille de texte normale : ouvrir Pad Live avec les pads prêts à jouer.
 - On voit : « bou… » sur chaque pad en boucle ; « coup » est entier, et « boucle » aussi sur un téléphone de 411 dp.
-- Cause : A/padlive/PadLiveScreen.kt:823-830 (la place laissée par le bouton de réglages est trop courte pour « boucle » à 8 sp avec l’espacement des lettres)
+- Cause : A/padlive/PadLiveScreen.kt:823-830 (le coin du bouton de réglages est retiré de la largeur alors que le commentaire l. 821 dit « over the pad’s width ») ; `CaptureMatrixTest.kt:179-180` accepte tout texte coupé de Pad Live, donc ne le voit pas
 - Acceptation : Je lis « boucle » en entier sur mes pads, sur un téléphone courant.
 - Test rouge : `Cherche18LiveMotsTest#aLoopPadSaysBoucle`
 
 ### C18-live-107 (détail) « Il faut des pads « coup »… » perd la fin du conseil
-- Écran : Pad Live, « Défi », page sans « Coup », textes à 130 %. Lot : C18-LIVE-8.
-- Gestes : Téléphone de 360 dp, textes à 130 % ; page sans pad « Coup » ; « Défi ».
+- Écran : Pad Live, « Défi », aucun pad « Coup », textes à 130 %. Lot : C18-LIVE-8.
+- Gestes : Téléphone de 360 dp, textes à 130 % ; passer tous les pads « Coup » de toutes les pages en « Boucle » ; « Défi ».
 - On voit : « …choisis un pack ou une au… » : « autre page » manque. À taille normale, tout se lit.
-- Cause : A/padlive/Challenge.kt:456-468 (deux lignes au plus, puis « … »)
+- Cause : A/padlive/Challenge.kt:456-468 (deux lignes au plus, puis « … ») ; « ou une autre page » n’aide d’ailleurs pas : cet état veut qu’aucune page n’ait de « Coup » (l. 154-165)
 - Acceptation : Je lis en entier ce qu’il faut faire pour jouer un défi, même avec de gros caractères.
 - Test rouge : `Cherche18LiveMotsTest#aPageWithoutHitsSaysWhatToDoAt130`
 
@@ -872,7 +872,7 @@ Lots prêts : `docs/lots/C18-LIVE-1.md` à `C18-LIVE-8.md`.
 - Test rouge : `Cherche18LiveMotsTest#theHitToSeeAgainIsReadable`
 
 ### C18-live-109 (détail) Les numéros des touches sont trop pâles
-- Écran : Live, onglet « Notes », « Gamme ». Lot : C18-LIVE-3.
+- Écran : Live, onglet « Notes », « Gamme » (les mêmes touches servent dans l’écran Synthé). Lot : C18-LIVE-3.
 - Gestes : Live, onglet « Notes », regarder les chiffres 1 à 8 sous les noms.
 - On voit : 3 pour 1 ; il en faut 4,5 pour un si petit texte. Les noms au-dessus se lisent bien.
 - Cause : A/synth/ScaleKeys.kt:182 (encre à 60 %)

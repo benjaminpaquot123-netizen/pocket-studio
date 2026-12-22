@@ -1054,6 +1054,22 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Je touche "→ Pad" pendant le chargement : le bout arrive quand la chanson est prête, ou l'appli me dit d'attendre. »
 - Test : `Cherche18RemixPendantAttenteTest#aCutAskedWhileTheSongIsReadIsAnswered` (témoin vert : `#aCutAskedOnceTheSongIsReadIsAnswered`)
 
+### C18-remix-148 (détail) : atelier, une chanson touchée pendant un tri ne montre rien, mais se plie ou s'ouvre en cachette
+
+- Écran : l'atelier, avec les bouts de deux chansons. Gestes : toucher une puce de piste (« Voix »), toucher le titre d'une chanson, puis revenir à tout montrer.
+- On voit : la flèche propose de replier, le toucher ne change rien à l'écran. Le tri enlevé, la chanson qui était ouverte est repliée (ou une autre s'est ouverte à sa place). Rien n'est perdu : un toucher la rouvre. Même code avec la recherche (lu, non joué).
+- Cause : `remix/WorkshopScreen.kt:183` : pendant un tri, tout est déplié d'office ; la ligne reste pourtant touchable (`:375`) et `onFold` (`:187`) change quand même la chanson ouverte.
+- Acceptation : « Pendant un tri, toucher le titre d'une chanson la replie tout de suite, ou ne change rien du tout. »
+- Test : `Cherche18RemixAtelierTriTest#theOpenSongTouchedUnderAFilterAnswers`, `#theFoldedSongTouchedUnderAFilterAnswers` (témoins verts : `#aFilterAloneChangesNothing`, `#withoutAFilterTheSongFoldsAtOnce`)
+
+### C18-remix-149 (détail) : importer un .zip qui contient sa chanson ne remplace pas une chanson à moitié là
+
+- Écran : Projets, importer un .zip. Gestes : le téléphone garde un dossier incomplet de la même chanson (il manque une piste ou sa fiche) ; importer la sauvegarde du projet, l'ouvrir.
+- On voit : « Projet importé », puis, à l'ouverture, « Les pistes de « … » ne sont plus sur l'appareil […]. Sépare à nouveau le morceau. » Le .zip les apportait pourtant. Réimporter ne change rien ; séparer une chanson, puis réimporter, répare. Cas très rare : lu, non joué, il faut que l'appli ait été tuée pendant qu'elle effaçait une chanson (`remix/StemStore.kt:178`, `:185`) ou juste à la fin d'une séparation (`remix/SeparationService.kt:298-299`).
+- Cause : `PM/ProjectCatalog.kt:393` : `if (target.exists()) return` ne regarde pas si la chanson déjà là est complète ; la bonne copie est ensuite effacée (`:382`).
+- Acceptation : « J'importe ma sauvegarde avec sa chanson : la chanson joue, même si le téléphone en gardait un reste incomplet. »
+- Test : `Cherche18RemixZipAbimeTest#aSongWithoutItsCardIsRepairedByTheZip`, `#aSongMissingATrackIsRepairedByTheZip` (témoins verts : `#aSongNotThereComesWithTheZip`, `#aWholeSongIsKept`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

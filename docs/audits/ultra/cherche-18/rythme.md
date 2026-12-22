@@ -1865,41 +1865,57 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Structure › ligne du temps, « Boucle », ▶
 - Gestes : À l'arrêt, mettre la dernière partie en boucle, puis la retirer (ou annuler l'ajout de cette partie) et toucher ▶.
 - Vu : « Boucle » reste allumé, ▶ ne répond plus : ni son ni message, jusqu'à ce qu'on éteigne « Boucle ».
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:4089` : `removeSongPart` (comme ↶ et le retour d'une version) ne touche pas `_songLoop`, écrit seulement par `setSongLoop` (`:4170-4176`) ; `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:5189-5190` appelle `playSongPart(l.first)`, qui sort sans un mot (`:4264`).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:4089` : `removeSongPart` (comme ↶ et le retour d'une version) ne touche pas `_songLoop`, écrit seulement par `setSongLoop` (`:4173-4178`) ; `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:5188-5189` appelle `playSongPart(l.first)`, qui sort sans un mot (`:4264`).
 - Acceptation : Je retire la partie en boucle : « Boucle » s'éteint (ou se réduit à ce qui reste) et ▶ joue le morceau.
 - Tests rouges : `Cherche18RythmeResteTest#playStartsTheSongOnceTheLoopedPartIsGone`, `#theLoopGoesWithThePartItCovered`, `#theLoopGoesWhenUndoTakesItsPartAway`
 
 ### C18-rythme-238 (gêne) Un fichier MIDI trop long ou à trop de canaux est coupé sans un mot
 - Écran : Clavier › « Importer des notes » › « Un fichier MIDI (.mid) »
-- Gestes : Importer un morceau entier : plus de 16 mesures, ou plus de 8 canaux de notes (l'appli elle-même en écrit 9 avec 8 pistes et la 303).
-- Vu : Seules les 16 premières mesures arrivent, le 9e canal manque ; aucun message, l'import a l'air complet.
+- Gestes : Importer un morceau entier : plus de 16 mesures, ou plus de canaux de notes qu'il ne reste de pistes libres (8 pistes en tout ; l'appli elle-même écrit 9 canaux avec 8 pistes et la 303).
+- Vu : Seules les 16 premières mesures arrivent, le 9e canal manque ; aucun message, l'import a l'air complet. Lu, non joué : les coups de batterie après 16 mesures, ou sans pad correspondant, disparaissent aussi sans un mot (`MidiFile.kt:347-349`).
 - Cause : `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt:329-335` : ce qui dépasse 16 mesures est filtré et `addTrack(…) ?: return@forEachIndexed` saute le canal en trop ; `importMidi` (app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:12801-12828`) ne le dit pas.
 - Acceptation : J'importe un fichier trop grand : l'appli me dit ce qu'elle a laissé de côté.
 - Tests rouges : `Cherche18RythmeLimitesTest#aMidiFileTooLongSaysWhatWasLeftOut`, `#aMidiFileWithTooManyChannelsSaysOneWasLeftOut`
 
 ### C18-rythme-239 (gêne) « Rejouer la basse en notes » (et la voix, et la 303) ne répond pas sur une partie placée après la fin de la chanson
 - Écran : Remix
-- Gestes : Séparer une chanson plus courte que le morceau, montrer une partie placée après sa fin (un final ajouté), toucher « Rejouer la basse en notes », « … sur l'Acid 303 » ou « Rejouer la voix en notes ».
-- Vu : Rien : ni calcul, ni message, ni notes. Les boutons voisins disent « Ce passage est après la fin du morceau. »
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:7213-7226` : `stemToNotes` sort sans un mot quand la partie commence après la fin (`partStart >= source.frames`) ; les voisins parlent (`:7056`, `:7087`, `:7347`).
+- Gestes : Séparer une chanson plus courte que le morceau, montrer une partie placée après sa fin (un final ajouté), toucher « Rejouer la basse en notes », « … sur l'Acid 303 » ou « Rejouer la voix en notes ». Pareil pour « Faire un kit avec la batterie » quand « Partir de la mesure N » dépasse la fin.
+- Vu : Rien : ni calcul, ni message, ni notes. Les boutons voisins, eux, disent « Ce passage est après la fin du morceau. » quand la mesure choisie est après la fin.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:7213-7226` : `stemToNotes` sort sans un mot quand la partie commence après la fin (`partStart >= source.frames`), et `drumsToKit` (`:7147-7155`, `count <= 0`) aussi ; les voisins parlent (`:7056`, `:7087`, `:7347`).
 - Acceptation : Je touche un de ces boutons : j'ai des notes, ou une phrase qui dit pourquoi non.
-- Test rouge : `Cherche18RythmeLimitesTest#replayingAStemAfterTheEndOfTheSongAnswers`
+- Tests rouges : `Cherche18RythmeLimitesTest#replayingAStemAfterTheEndOfTheSongAnswers`, `Cherche18RythmeLimitesTest#aKitFromAfterTheEndOfTheSongAnswers`
 
 ### C18-rythme-240 (gêne) Acid 303 : la carte du pas règle un pas qui n'est pas sur la grille
 - Écran : Sons › Acid 303, carte sous la grille
 - Gestes : Ligne de 2 mesures, toucher le pas 21, puis passer à une partie dont la ligne fait 1 mesure (ou ↶ jusqu'à 1 mesure) et changer la note ou « Accent ».
-- Vu : 16 pas à l'écran, aucun choisi, mais la carte dit « Pas 21 » : les réglages ne changent ni la grille ni le son, et chacun ajoute un ↶.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10367` : `_selectedAcidStep` n'est ramené dans la ligne que par `setAcidBars` (`:10378`), pas par `selectScene` (`:3691`) ni par ↶/↷ ; `editAcidStep` (`:10394-10397`) écrit sans vérifier.
+- Vu : 16 pas à l'écran, aucun choisi, mais la carte dit « Pas 21 » : les réglages ne changent ni la grille ni le son, et chacun ajoute un ↶. Ces réglages invisibles sont gardés et ressortent si on rallonge la ligne.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:10367` : `_selectedAcidStep` n'est ramené dans la ligne que par `setAcidBars` (`:10378`), pas par `selectScene` (`:3691`) ni par ↶/↷ ; `editAcidStep` (`:10394-10397`) et `toggleAcidLock` (`:10400-10406`) écrivent sans vérifier.
 - Acceptation : Le pas réglé sous la grille est toujours un pas de la ligne à l'écran.
 - Tests rouges : `Cherche18RythmeResteTest#the303StepIsOnTheLineShownAfterAnotherPart`, `#the303StepIsOnTheLineShownAfterUndo`
 
 ### C18-rythme-241 (détail) 24 parties prises : « vide-en une pour recommencer », je le fais, et l'appli refuse encore
 - Écran : Menu « Partie à modifier » › « Nouvelle partie vide »
 - Gestes : Avec 24 parties remplies, toucher « Nouvelle partie vide », vider la partie montrée comme demandé, toucher de nouveau « Nouvelle partie vide ».
-- Vu : Le même refus, alors qu'une partie vient d'être vidée ; il faut d'abord en montrer une autre.
-- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:433` : `firstEmptyScene` écarte la partie montrée (`it != scene`), la seule que « Vider » sait vider ; message : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3810-3815`.
+- Vu : Le même refus, alors qu'une partie vient d'être vidée ; il faut d'abord en montrer une autre, ou la supprimer. Lu, non joué : si le morceau joue la partie vidée, le refus reste même depuis une autre partie.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:437` : `firstEmptyScene` écarte la partie montrée (`it != scene`), la seule que « Vider » sait vider ; message : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3810-3815`.
 - Acceptation : Je vide une partie comme l'appli le demande : elle ne me refuse plus la nouvelle partie.
 - Test rouge : `Cherche18RythmeLimitesTest#emptyingAPartAsToldMakesRoomForANewOne`
+
+### C18-rythme-242 (gêne) « Versions du morceau » › « Ramener » pendant un enregistrement : la feuille se ferme, rien ne revient, rien n'est dit
+- Écran : Mon morceau › « Versions du morceau »
+- Gestes : Lancer une prise de notes, de pads, de 303 ou de micro (●), ouvrir « Versions du morceau », toucher « Ramener ».
+- Vu : La feuille se ferme comme quand ça marche, le morceau n'a pas changé, et aucune phrase ne le dit. Déplacer une partie pendant la même prise dit, lui, d'arrêter d'abord l'enregistrement.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6291-6292` : `restoreSongVersion` sort sans un mot pendant une prise (`moveScene`, `:3764`, parle) ; `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:1797` et `:5037` ferment la feuille avant de demander.
+- Acceptation : Je touche « Ramener » : la version revient, ou l'appli me dit d'arrêter d'abord l'enregistrement.
+- Test rouge : `Cherche18RythmeVersionPriseTest#aVersionAskedForDuringATakeComesBackOrSaysWhy`
+
+### C18-rythme-243 (détail) « Solo actif… Tout désactiver » casse « Écouter seule » sur la même piste : tout s'entend, le bouton reste allumé
+- Écran : Bandeau « Solo actif » sous la barre du haut, avec Mix simple ou une piste audio à plusieurs prises
+- Gestes : Mettre une piste en solo (casque), toucher « Écouter seule » sur cette même piste, puis « Tout désactiver » sur le bandeau.
+- Vu : Toute la musique revient alors que « Écouter seule » est encore allumé. Enlever le même solo par le casque de la piste, lui, laisse la piste seule.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8972-8981` : `clearSolos` retire le solo du moteur sans rappeler `applyAlone()`, que `pushStrip` (`:9074`) rappelle.
+- Acceptation : Tant que « Écouter seule » est allumé, je n'entends que cette piste.
+- Test rouge : `Cherche18RythmeSoloSeulTest#theBannerLeavesTheTrackListenedAloneAlone`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -1943,4 +1959,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 17 graves, 150 gênes, 71 détails, 17 soupçons
+Total : 17 graves, 151 gênes, 72 détails, 17 soupçons

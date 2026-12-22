@@ -183,6 +183,33 @@ class Cherche18RythmeLimitesTest {
         assertTrue(answered(0) { it.bassToNotes(false) })
     }
 
+    /** The Remix start moved to [bar] of a 20 s song at 120 BPM, then [act]: whether anything at all was said. */
+    private fun answeredFrom(bar: Int, act: (RhythmViewModel) -> Unit) = answered(0) { vm ->
+        vm.setRemixStartBar(bar)
+        val before = vm.project.value
+        val task = vm.sampleTask.value
+        val notice = vm.notice.value
+        act(vm)
+        val until = System.currentTimeMillis() + 4_000
+        while (System.currentTimeMillis() < until && vm.sampleTask.value == task && vm.notice.value == notice && vm.project.value == before) { pass(20); Thread.sleep(5) }
+        kitAnswer = vm.sampleTask.value != task || vm.notice.value != notice || vm.project.value != before
+    }.let { kitAnswer }
+
+    private var kitAnswer = false
+
+    /** Remix starting after the end of the song, « Faire un kit avec la batterie »: something is said, as « Mettre la voix sur les pads » does. */
+    @Test
+    fun aKitFromAfterTheEndOfTheSongAnswers() {
+        assertTrue("the button does nothing at all", answeredFrom(500) { it.drumsToKit() })
+    }
+
+    /** Controls: the voice speaks from the same place, and the kit starts from inside the song. */
+    @Test
+    fun control_theVoiceSpeaksAndTheKitStartsInsideTheSong() {
+        assertTrue("the voice speaks", answeredFrom(500) { it.splitVoice() })
+        assertTrue("the kit starts", answeredFrom(0) { it.drumsToKit() })
+    }
+
     private fun full(): Project {
         val d = DrumPattern().toggle(0, 0)
         return Project(scenes = List(Scene.MAX) { Scene("P$it", d) }, scene = 0, drums = d).sanitized()

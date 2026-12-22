@@ -1,8 +1,8 @@
 # CHERCHE-18, zone « morceau » : défauts prouvés
 
 Code testé : `3d7ac8d15` (appli identique à `3412c5719`, base de `eq/cherche-morceau`). Rien n'est réparé.
-Tests rouges : `Cherche18MorceauPartsModelTest` (module `project-model`), `Cherche18MorceauPartSheetTest`,
-`Cherche18MorceauAppSheetTest` (module `app`, l'appli entière). Chemins abrégés : `PM/` = `project-model/src/main/kotlin/com/pocketstudio/model/`,
+Tests rouges : classes `Cherche18Morceau…Test` : `PartsModel`, `CurvesModel` (module `project-model`) ; `PartSheet`, `AppSheet`, `Curves`,
+`PadNames`, `Mix`, `Audio`, `Effects`, `Chain`, `LivePads`, `Timeline`, `SongLoop`, `SendWords`, `Colors`, `Waltz` (module `app`). Chemins abrégés : `PM/` = `project-model/src/main/kotlin/com/pocketstudio/model/`,
 `APP/` = `app/src/main/java/com/pocketstudio/app/`.
 
 ## Défauts
@@ -197,3 +197,62 @@ Tests rouges : `Cherche18MorceauPartsModelTest` (module `project-model`), `Cherc
 - Cause : `APP/mixer/MasterPro.kt:188` efface le fichier avant une modification annulable.
 - Acceptation : « J'annule : ma référence revient et je l'entends. »
 - Rouge : `Cherche18MorceauEffectsTest#undoingTheReferenceTakenOutBringsItsSoundBack`.
+
+### C18-morceau-28 · gêne · Pads live en plein écran : fermer la feuille laisse le micro ouvert, sans rien à l'écran
+- Écran : pads live en plein écran, feuille « Pad 1 : qu'est-ce que tu mets dessus ? ». Gestes : « Enregistrer », puis retour (ou toucher à côté).
+- On voit : la feuille se ferme ; rien sur la page ne dit que le micro enregistre, aucun « Arrêter ». Il tourne jusqu'à 30 s, puis le son se pose sur le pad.
+- Cause : `APP/session/LivePadsFullScreen.kt:244` ferme sans `stopRecord` ; la page ne lit pas `ui.recording`.
+- Acceptation : « Quand je ferme la feuille, le micro s'arrête, ou je vois qu'il enregistre et je peux l'arrêter. »
+- Rouge : `Cherche18MorceauLivePadsTest#theMicrophoneNeverStaysOnUnseen`.
+
+### C18-morceau-29 · gêne · La feuille d'un autre pad montre l'enregistrement du premier
+- Écran : même page, à la suite du 28. Gestes : ouvrir la feuille du pad 5 pendant que le pad 1 enregistre.
+- On voit : « Pad 5 : … Enregistrement… Arrêter » ; le son arrêté là va sur le pad 1.
+- Cause : `APP/session/LivePadsFullScreen.kt:254` lit `ui.recording`, qui ne dit pas quel pad enregistre (`APP/session/LivePadsCard.kt:81`).
+- Acceptation : « Chaque feuille ne montre que l'enregistrement de son pad. »
+- Rouge : `Cherche18MorceauLivePadsTest#anotherPadsSheetDoesNotShowThisPadsRecording`.
+
+### C18-morceau-30 · gêne · Ligne du temps : couper vite deux cases ouvre un éditeur et ne coupe rien
+- Écran : ligne du temps. Gestes : toucher une case, puis tout de suite (moins de 0,3 s) une autre, loin de la première.
+- On voit : l'éditeur de la seconde case s'ouvre ; aucune des deux n'est coupée.
+- Cause : `APP/session/TimelineScreen.kt:1457-1476`, `onDoubleTap` ne regarde pas si les deux touches visent la même case.
+- Acceptation : « Je touche vite deux cases : les deux se coupent. »
+- Rouge : `Cherche18MorceauTimelineTest#twoClipsTouchedFastAreBothCut`.
+
+### C18-morceau-31 · gêne · « Boucle » change de partie quand on retire ou copie une partie placée avant
+- Écran : ligne du temps. Gestes : boucler la partie 2, puis retirer (ou dupliquer) la partie 1.
+- On entend : la boucle joue une autre partie. La partie choisie dans « Exporter », elle, suit.
+- Cause : `APP/rhythm/RhythmViewModel.kt:4145-4177`, `_songLoop` garde des places et n'est recalculée par aucun retrait, ajout, copie ou coupe (`followExportPart` ne s'en occupe pas).
+- Acceptation : « La boucle reste sur la partie que j'ai choisie quand j'en retire, copie ou ajoute une autre. »
+- Rouge : `Cherche18MorceauSongLoopTest#theLoopStaysOnItsPartWhenAnEarlierOneIsRemoved`, `#theLoopStaysOnItsPartWhenAnEarlierOneIsCopied`.
+
+### C18-morceau-32 · détail · L'aide de la ligne du temps ne dit pas ce que fait un toucher sur un drapeau
+- Écran : ligne du temps, « ? ». On voit : « Appui long sur un drapeau de partie : sa feuille », « Toucher la règle : jouer depuis cette partie » ; un simple toucher sur le drapeau, en haut de la règle, ouvre la feuille et ne joue rien.
+- Cause : `APP/session/TimelineScreen.kt:904-920` (textes), `:1248` (geste, choix voulu P-g8).
+- Acceptation : « L'aide dit : toucher un drapeau ouvre la feuille de la partie. »
+- Rouge : `Cherche18MorceauTimelineTest#theHelpSaysWhatATouchOnAFlagDoes`.
+
+### C18-morceau-33 · gêne · Une prise perd sa mesure en passant par « Tout le morceau »
+- Écran : pistes audio, une prise qui commence à la mesure 3 de sa partie. Gestes : « Tout le morceau », puis de nouveau la partie.
+- On entend : la prise joue à la mesure 1, sans un mot.
+- Cause : `APP/rhythm/RhythmViewModel.kt:2161-2163` (`setAudioScene`) et `:2156` (`setAudioSong`) écrivent `start = 0` au retour.
+- Acceptation : « J'essaie “Tout le morceau” et je reviens : ma prise commence là où elle commençait. »
+- Rouge : `Cherche18MorceauSongLoopTest#aTakeKeepsItsBarThereAndBack`.
+
+### C18-morceau-34 · détail · Le même envoi se lit 28 % ici et 29 % là
+- Écran : Mix, boîte des effets d'une piste. On voit : le curseur d'envoi coupe les décimales (0,288 → « 28 % »), « Réglé aussi sur ce son » arrondit (« 29 % »).
+- Cause : `APP/mixer/EffectsPanel.kt:97` (`toInt`) contre `APP/mixer/EffectsBox.kt:448` (`roundToInt`).
+- Acceptation : « Un réglage a le même chiffre partout. »
+- Rouge : `Cherche18MorceauSendWordsTest#aSendOfTwentyNineReadsTwentyNine`.
+
+### C18-morceau-35 · détail · Couleur d'une piste audio : huit ronds sans nom pour TalkBack
+- Écran : pistes audio, « ⋯ », « Couleur ». On entend avec TalkBack : huit boutons muets, sans dire lequel est choisi.
+- Cause : `APP/audiotracks/AudioTracksScreen.kt:461-467`.
+- Acceptation : « TalkBack dit le nom de chaque couleur. »
+- Rouge : `Cherche18MorceauColorsTest#everyColourHasAName`.
+
+### C18-morceau-36 · détail · En 3/4, l'appli dit qu'un temps vaut « ¼ de mesure »
+- Écran : Mix, une courbe le long du morceau, morceau en 3/4. On voit : « 1 point par temps (¼ de mesure) » et « Une valeur par temps (¼ de mesure)… » ; il y a trois points par mesure.
+- Cause : `APP/mixer/AutomationCard.kt:610`, `:621`.
+- Acceptation : « En 3/4, le texte dit un tiers de mesure, ou ne dit rien. »
+- Rouge : `Cherche18MorceauWaltzTest#aBeatOfAWaltzIsNotAQuarterOfItsBar`.

@@ -10,7 +10,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadLiveSet
-import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.partSteps
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -73,38 +73,62 @@ class Cherche18LiveManetteTest {
     fun theControllersPlayLaunchesTheFirstLoopToo() =
         assertEquals("nothing is heard", listOf(PadLive.pad(0, 0)), rowsLaunchedBy { rhythmKnobHost(it).act(ControllerAction.TogglePlay(live = true)) })
 
-    /** Pads alone, the transport stopped: the screen shows ■ and stops them; the controller's ■ too. */
+    /** Pads alone, the transport stopped: the screen shows ■ and cuts them; the controller's ■ too. */
     @Test
     fun theControllersStopStopsPadsPlayingAlone() {
         val v = padLiveShown()
         v.livePadsSoundingForTest = setOf(PadLive.pad(0, 0))
-        val said = rhythmKnobHost(v).act(ControllerAction.Stop)
-        assertTrue("■ answers nothing while a loop plays: $said", said != null)
+        var cut = false
+        v.liveStoppedForTest = { cut = true }
+        rhythmKnobHost(v).act(ControllerAction.Stop)
+        assertTrue("■ leaves the loop playing", cut)
     }
 
-    /** A take already in the song: the next one goes after it, by the controller's ● as by the screen's. */
-    @Test
-    fun theControllersRecordKeepsTheFirstPerf() {
-        val v = padLiveShown()
-        v.session.edit { it.copy(song = List(4) { SongPart() }, liveTake = "take-1") }
+    /** A perf of [steps] steps from ● to « Fin », by the screen's button or the controller's; true when it cut the pads. */
+    private fun perf(v: RhythmViewModel, steps: Int, controller: Boolean): Boolean {
+        var cut = false
+        fun press() {
+            if (controller) rhythmKnobHost(v).act(ControllerAction.Record) else v.padLive.record { v.togglePerformance() }
+        }
         v.takeClockForTest = 0
-        rhythmKnobHost(v).act(ControllerAction.Record)
-        assertTrue("armed: ${v.take.value}", v.take.value is TakeUi.Armed || v.take.value is TakeUi.Recording)
-        assertTrue("the second perf replaces the first", v.takeAppend.value)
+        press()
+        v.tickPerformance()
+        assertTrue("recording: ${v.take.value}", v.take.value is TakeUi.Recording)
+        v.takeClockForTest = steps
+        v.liveStoppedForTest = { cut = true }
+        press()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertTrue("ended: ${v.take.value}", v.take.value is TakeUi.Done)
+        return cut
     }
 
-    /** « Fin » by the controller's ●: the set is over, everything stops as with the screen's. */
+    private fun stepsAfterTwoPerfs(controller: Boolean): Int {
+        val v = padLiveShown()
+        perf(v, 64, controller = false)
+        assertEquals("the first perf", 64, v.project.value.run { song.sumOf { partSteps(it) } })
+        perf(v, 32, controller)
+        return v.project.value.run { song.sumOf { partSteps(it) } }
+    }
+
+    /** The reference: the screen's ● writes the second perf after the first. */
+    @Test
+    fun theScreensRecordKeepsTheFirstPerf() = assertEquals(96, stepsAfterTwoPerfs(controller = false))
+
+    @Test
+    fun theControllersRecordKeepsTheFirstPerf() = assertEquals("steps of the song", 96, stepsAfterTwoPerfs(controller = true))
+
+    /** The reference: « Fin » on the screen cuts the playback and the pads. */
+    @Test
+    fun theScreensEndStopsEverything() {
+        val v = padLiveShown()
+        assertTrue("the pads", perf(v, 32, controller = false))
+        assertFalse("the playback", v.transport.value.playing)
+    }
+
     @Test
     fun theControllersEndStopsEverything() {
         val v = padLiveShown()
-        v.takeClockForTest = 0
-        v.padLive.record { v.togglePerformance() }
-        v.tickPerformance()
-        assertTrue("recording: ${v.take.value}", v.take.value is TakeUi.Recording)
-        v.takeClockForTest = 32
-        rhythmKnobHost(v).act(ControllerAction.Record)
-        shadowOf(Looper.getMainLooper()).idle()
-        assertTrue("ended: ${v.take.value}", v.take.value is TakeUi.Done)
-        assertFalse("the music goes on after the end", v.transport.value.playing)
+        val cut = perf(v, 32, controller = true)
+        assertTrue("pads cut: $cut, playback going on: ${v.transport.value.playing}", cut && !v.transport.value.playing)
     }
 }

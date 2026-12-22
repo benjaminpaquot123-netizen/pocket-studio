@@ -1263,19 +1263,19 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-162 (gêne) « Les pistes ne sont plus sur l'appareil » revient à chaque changement de scène
 - Écran : Tous les onglets, projet dont le morceau séparé n'est plus sur le téléphone
-- Gestes : Ouvrir un projet dont les pistes du Remix ont été effacées (ou un projet reçu), fermer le message, changer de scène.
+- Gestes : ouvrir un projet dont les pistes du Remix ont été effacées (ou un projet reçu), fermer le message, puis, lecture arrêtée, changer de scène.
 - Vu : Le même message revient à chaque changement de scène ; il revient aussi à la lecture du code en déplaçant ou dupliquant une scène et en lançant le Live.
 - Cause : `rhythm/RhythmViewModel.kt:6669` (`pushRemix` relance `loadStems` à chaque renvoi complet du projet tant que rien n'est chargé) et `:6728-6736` (chaque échec redit le message) ; `:3697` (`selectScene` renvoie tout).
 - Acceptation : Le message est dit une fois à l'ouverture ; changer de scène ne le redit pas.
 - Test rouge : `Cherche18RythmeCaseRemixTest#theSongsAbsenceIsNotSaidAgainAtEachScene` (témoin : `#control_changingSceneSaysNothing`)
 
-### C18-rythme-163 (gêne) Une voix ou une mélodie ajoutée après un « Fill à la fin » repart du début sur le fill
+### C18-rythme-163 (grave) Une mélodie ou une voix ajoutée après coup repart du début à chaque fill et à chaque crash
 - Écran : Morceau, feuille d'une partie, « Fill à la fin » (et les cassures de batterie d'un morceau) ; puis piste audio ou piste d'instrument neuve.
-- Gestes : partie ×8, « Fill à la fin », ajouter une piste audio, prendre la voix « une fois par partie » (ou ajouter une piste et une mélodie de plusieurs mesures), ▶ le morceau.
-- Vu : la voix est rechantée depuis son début sur la mesure du fill ; la mélodie neuve y joue sa première mesure au lieu de la dernière. Les pistes déjà là avant le fill continuent normalement.
+- Gestes : morceau fait par l'assistant (ses parties sont déjà coupées par les crashs et les fills), ou partie ×8 puis « Fill à la fin » ; ajouter une piste Mélodie ; ▶ le morceau. Pareil pour une voix enregistrée sur la scène (pas sur le morceau, choix par défaut).
+- Vu : la mélodie neuve repart de sa première mesure à chaque crash, à chaque fill et au bout de partie qui suit : elle est décalée des autres pistes. La voix de scène est rechantée depuis son début. Les pistes déjà là continuent normalement.
 - Cause : `fillAtEnd` (PM/PartIntents.kt:230-235) et la découpe de la batterie (PM/DrumArrangement.kt:159-170) n'écrivent la reprise `from` que pour les pistes présentes à ce moment ; `addAudioTrack` (PM/AudioTracks.kt:252), `addTrack` (PM/Tracks.kt:131) et `withTake` (PM/Takes.kt:51) ne la complètent pas. RVM:4406 envoie alors 0 au moteur.
-- Acceptation : une piste ajoutée après un fill passe dessus sans repartir du début, comme les pistes déjà là.
-- Tests rouges : `Cherche18RythmeModelFillPriseTest#aVoiceTrackAddedAfterTheFillCarriesOnOverIt`, `Cherche18RythmeModelFillPriseTest#aTakeRecordedAfterTheFillCarriesOnOverIt`, `Cherche18RythmeModelFillPriseTest#aMelodyTrackAddedAfterTheFillCarriesOnOverIt` (témoin vert : `Cherche18RythmeModelFillPriseTest#control_aVoiceThereBeforeTheFillCarriesOn`)
+- Acceptation : une piste ajoutée après un fill ou un crash passe dessus et continue dans la suite de la partie sans repartir du début, comme les pistes déjà là.
+- Tests rouges : `Cherche18RythmeModelFillPriseTest#aMelodyAddedToTheAssistantsSongStaysInStepWithTheOtherTracks`, `Cherche18RythmeModelFillPriseTest#aMelodyTrackAddedAfterTheFillCarriesOnOverIt`, `Cherche18RythmeModelFillPriseTest#aVoiceTrackAddedAfterTheFillCarriesOnOverIt`, `Cherche18RythmeModelFillPriseTest#aTakeRecordedAfterTheFillCarriesOnOverIt` (témoin vert : `Cherche18RythmeModelFillPriseTest#control_aVoiceThereBeforeTheFillCarriesOn`)
 
 ### C18-rythme-164 (gêne) « Couper la partie » sur une partie répétée fait rechanter la voix
 - Écran : Morceau, frise, appui long sur une partie, « Couper la partie ».
@@ -1303,9 +1303,9 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 
 ### C18-rythme-167 (gêne) Un vrai instrument qui ne se télécharge pas ne dit rien
 - Écran : « Changer le son », vrais instruments.
-- Gestes : sans réseau (ou serveur en panne), toucher un instrument à télécharger.
+- Gestes : liste des instruments affichée avec leur taille ; couper le réseau (ou serveur en panne) ; toucher un instrument à télécharger.
 - Vu : la barre disparaît, la piste garde son synthé de secours, aucun mot.
-- Cause : `pick` (A/ui/AppRoot.kt:5319-5322) lance `downloadPack` ; l'échec est écrit dans `packs.message` (A/library/SoundLibraryViewModel.kt:425-429), que seule la bibliothèque affiche.
+- Cause : `pick` (A/ui/AppRoot.kt:5319-5322) lance `downloadPack` ; l'échec est écrit dans `packs.message` (A/library/SoundLibraryViewModel.kt:425-429), que seule la bibliothèque affiche, et l'ouvrir efface ce message avant qu'on le lise ; même chemin depuis l'onglet Instruments (A/ui/AppRoot.kt:3708).
 - Acceptation : un téléchargement raté est dit sur l'écran où on l'a lancé, avec la raison.
 - Test rouge : `Cherche18RythmeVraisInstrumentsTest#aRealInstrumentThatCannotBeFetchedSaysSo`
 
@@ -1358,7 +1358,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
 - Export, vidéo (prouvé rouge) : la feuille « Vidéo » se ferme d'un glissement vers le bas pendant que la vidéo se fabrique, alors que le commentaire du code dit qu'elle doit rester. Cause : `app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt:109-114` (`rememberModalBottomSheetState` sans `confirmValueChange`). Acceptation : « Pendant que la vidéo se fabrique, la feuille reste ; elle ne se ferme que par son bouton. » Test rouge : `Cherche18RythmeEcransTest#theVideoSheetStaysWhileTheVideoIsMade`.
 
-- Bibliothèque, « Supprimer le pack ? » (prouvé rouge) : pour un vrai instrument, le message promet « Tes projets gardent ceux qu'ils utilisent », alors qu'un projet ne garde que le nom de l'instrument et retombe sur le synthé (`multiManifest`, RVM:3309). Cause : `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt:547`. Acceptation : le message dit que les pistes qui jouent cet instrument passeront au synthé. Test rouge : `Cherche18RythmeVraisInstrumentsTest#deletingAnInstrumentDoesNotPromiseThatProjectsKeepIt`.
+- Bibliothèque, « Supprimer le pack ? » (prouvé rouge) : pour un vrai instrument, le message promet « Tes projets gardent ceux qu'ils utilisent », alors qu'un projet ne garde que le nom de l'instrument et retombe sur le synthé (`multiManifest`, RVM:3309). Cause : `app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt:547`. Acceptation : supprimer un vrai instrument dit que les pistes qui l'utilisent joueront leur synthé jusqu'au prochain téléchargement (phrase neuve à traduire dans `project-model/src/main/resources/i18n/*/home.json`). Test rouge : `Cherche18RythmeVraisInstrumentsTest#deletingAnInstrumentDoesNotPromiseThatProjectsKeepIt`.
 
 ## Pas regardé
 
@@ -1369,4 +1369,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 12 graves, 101 gênes, 54 détails, 16 soupçons
+Total : 13 graves, 100 gênes, 54 détails, 16 soupçons

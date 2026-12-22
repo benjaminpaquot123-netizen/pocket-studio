@@ -51,6 +51,24 @@ class Cherche18RythmeModelFillPriseTest {
         assertEquals("the melody's place at the fill", 7, p.song[1].fromBars(SongPart.inst(p.tracks.last().id)))
     }
 
+    /** The assistant's song: its parts are cut at each crash and each fill, with no gesture from the user. */
+    @Test
+    fun aMelodyAddedToTheAssistantsSongStaysInStepWithTheOtherTracks() {
+        val style = StarterWizard.style("retro_techno")!!
+        val made = StarterWizard.build(
+            style, style.lines.associate { it.role to null as PadSample? }, StarterWizard.Mood.Dark,
+            StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() },
+        )
+        val old = SongPart.inst(made.tracks.first().id)
+        // A part's piece where the older track carries on, right after a one-bar piece of the same scene.
+        val at = made.song.indices.drop(1).first { made.song[it - 1].scene == made.song[it].scene && made.song[it].fromBars(old) % 4 != 0 }
+        val p = NewTracks.add(made, TrackKind.Melody, null, write = true)!!
+        val added = p.tracks.first { t -> made.tracks.none { it.id == t.id } }
+        assertTrue("control: a melody of four bars or more", added.notes.steps / p.stepsPerBar >= 4)
+        assertTrue("control: heard there", p.song[at].plays(SongPart.inst(added.id)))
+        assertEquals("the new melody's bar at piece $at", p.song[at].fromBars(old), p.song[at].fromBars(SongPart.inst(added.id)))
+    }
+
     // « Couper la partie ».
 
     @Test

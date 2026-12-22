@@ -100,6 +100,7 @@ class Workflow(unittest.TestCase):
                      (GRADLE, "maxRetries.set(1)", "maxRetries.set(3) // maxRetries.set(1)"),
                      (GRADLE, "maxRetries.set(1)", "/* maxRetries.set(1) */ maxRetries.set(3)"),
                      (GRADLE, "maxRetries.set(1)", "maxRetries.set(1)\n                        maxRetries.set(3)"),
+                     (GRADLE, "maxRetries.set(1)", "maxRetries.set(1)\n                        maxRetries = 3"),
                      (GRADLE, "failOnSkippedAfterRetry.set(true)", "if (false) failOnSkippedAfterRetry.set(true)"))
 
     def test_a_list_whose_red_is_lost_in_its_command_is_refused(self):
@@ -118,7 +119,9 @@ class Workflow(unittest.TestCase):
                       "- name: Unit tests and screenshots (this shard)\n        continue-on-error: true\n"),
                      (CI, "- name: Every shard green\n", "- name: Every shard green\n        continue-on-error: true\n"),
                      (CI, line, "# " + line), (CI, line, "true || " + line),
-                     (CI, check, check + " || true"))
+                     (CI, check, check + " || true"),
+                     (CI, "red tests by name\n        if: always()\n", "red tests by name\n        if: false\n"),
+                     (CI, "build/shard/classes.txt\n      # The tests that", "build/shard/classes.txt || true\n      # The tests that"))
 
     # FR-7: an attempt's artifacts carry its number.
     def test_an_artifact_without_its_attempt_is_refused(self):

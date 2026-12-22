@@ -158,6 +158,18 @@ class Reprise(Base):
         self.assertEqual(self.text("out/all.txt"), "", out)
         self.assertTrue(os.path.isdir(os.path.join(self.dir, "shards/2")))  # « shards.py check » still names the rest
 
+    def test_a_test_red_then_skipped_in_one_job_stays_a_red_for_the_next_attempt(self):
+        for after, code in ((ASSUMED, 1), (None, 1), (GREEN, 0)):
+            with self.subTest(after):
+                self.setUp()
+                self.shard(1, 1, a=GREEN, half=FLAKY + ASSUMED)
+                self.shard(1, 2, a=GREEN, **({} if after is None else {"half": after}))
+                self.shard(2, 1, b=GREEN)
+                rc, out = self.reprise(2)
+                self.assertEqual(rc, code, out)
+                named = "#half\t(rouge à la tentative 1) java.lang.AssertionError: late" in self.text("out/all.txt")
+                self.assertEqual(named, code == 0, out)
+
     def test_a_class_whose_set_up_was_red_then_plays_is_named(self):
         for red in ("classMethod", "initializationError"):
             with self.subTest(red):

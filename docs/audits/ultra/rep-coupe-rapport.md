@@ -31,3 +31,7 @@ fichiers: RemixScreen.kt, CutScreen.kt, CutWave.kt, CutModel.kt, i18n/*/rep_coup
 - SONS-12 : proposé à l'abandon (la pastille ne sert pas à Benjamin).
 
 Clés orphelines : aucune (I18nCatalogTest vert en entier).
+
+## Restes mineurs connus (T15-R12)
+- Un envoi refusé depuis une piste seulement regardée y pose quand même le passage (l’ancien bout reste à l’atelier).
+- Après « Annuler » sur une autre piste, déplacer son bout revenu peut en faire un second à l’atelier : un double, jamais une perte.

@@ -25,6 +25,16 @@ class F04TimelineUnfoldedTest {
         assertEquals(ROW_MAX, timelineRowHeight(available, 2, 0, tall = false))
     }
 
+    /** L-M1: « Sur téléphone déplié, « Pistes hautes » change toujours quelque chose. » */
+    @Test
+    fun tallRowsAlwaysGrowTheRows() {
+        for (roomy in listOf(true, false)) for (h in 200..1200 step 50) for (rows in 1..12) for (lanes in 0..2) {
+            val normal = timelineRowHeight(h.dp, rows, lanes, tall = false, roomy = roomy)
+            val tall = timelineRowHeight(h.dp, rows, lanes, tall = true, roomy = roomy)
+            assertTrue("$h dp, $rows rows, $lanes curves, roomy $roomy: $tall for $normal", tall > normal)
+        }
+    }
+
     @Test
     fun anUnfoldedPhoneShowsMoreOfALongSong() {
         // 64 bars on an unfolded grid of 650 dp: about 10 dp a bar shows the whole song, not 20 dp (half cut).

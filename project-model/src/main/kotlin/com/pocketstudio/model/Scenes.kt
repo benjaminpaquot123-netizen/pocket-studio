@@ -444,6 +444,19 @@ internal fun Project.scenesWithTakes(): Set<Int> =
 /** A project shaped as if [index] were current, for sending a scene to the engine ahead of time. */
 fun Project.sceneView(index: Int): Project = if (index == scene) this else switchScene(index)
 
+/**
+ * [clipPreview] with a piano roll's notes in steps (T17-97): they are stored in ticks, so drawn as they are only the
+ * very first one showed, over the whole clip. Drums and the 303 are in steps already.
+ */
+fun Project.clipPreviewInSteps(sceneIndex: Int, key: String): ClipPreview {
+    val id = key.takeIf { it.startsWith("inst:") }?.removePrefix("inst:")?.toIntOrNull() ?: return clipPreview(sceneIndex, key)
+    val s = (if (sceneIndex == scene) currentSceneContent() else allScenes.getOrNull(sceneIndex)) ?: return ClipPreview.EMPTY
+    if (instrumentTracks.none { it.id == id }) return ClipPreview.EMPTY
+    val clip = if (id == 0) s.synthNotes else s.trackNotes[id] ?: NoteClip()
+    val tick = NoteClip.TICKS_PER_STEP
+    return notesPreview(clip.copy(notes = clip.notes.map { it.copy(start = it.start / tick, length = ((it.length + tick - 1) / tick).coerceAtLeast(1)) }))
+}
+
 /** Steps scene [index] lasts in this project's time signature. */
 fun Project.sceneSteps(index: Int): Int = allScenes.getOrNull(index)?.stepsFor(stepsPerBar) ?: stepsPerBar
 

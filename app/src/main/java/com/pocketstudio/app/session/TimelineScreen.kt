@@ -150,7 +150,7 @@ import com.pocketstudio.model.Remix
 import com.pocketstudio.model.piecesOf
 import com.pocketstudio.model.pieceAt
 import com.pocketstudio.model.remixTimeAtStep
-import com.pocketstudio.model.clipPreview
+import com.pocketstudio.model.clipPreviewInSteps
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.partAtStep
@@ -280,6 +280,8 @@ internal val ROW_MIN = 56.dp
 internal val ROW_MAX = 132.dp
 internal val ROW_TALL_MIN = 96.dp
 internal val ROW_TALL_MAX = 200.dp
+/** « Pistes hautes » on an unfolded phone, where the usual rows already reach [ROW_TALL_MAX] (L-M1). */
+internal val ROW_ROOMY_TALL_MAX = 320.dp
 internal val LANE_H = 60.dp
 private val MIN_BAR = 6.dp
 private val MIN_FIT_BAR = 1.dp
@@ -333,7 +335,7 @@ internal fun timelineRowHeight(available: Dp, rows: Int, lanes: Int, tall: Boole
     val fit = (available - LANE_H * lanes) / rows
     // F04 (SEA-52): an unfolded phone ([roomy]) lets the rows grow up to the tall bound, no empty band under them.
     val normal = fit.coerceIn(ROW_MIN, if (roomy) ROW_TALL_MAX else ROW_MAX)
-    return if (tall) (normal * 1.6f).coerceIn(ROW_TALL_MIN, ROW_TALL_MAX) else normal
+    return if (tall) (normal * 1.6f).coerceIn(ROW_TALL_MIN, if (roomy) ROW_ROOMY_TALL_MAX else ROW_TALL_MAX) else normal
 }
 
 /**
@@ -600,6 +602,8 @@ fun TimelineScreen(
         val density = LocalDensity.current
         val landscape = maxWidth > maxHeight && maxWidth >= 600.dp
         val headerW = if (maxWidth >= 600.dp) 188.dp else 116.dp
+        // L-M1: an unfolded phone, told once for the opening zoom and the rows, so both grow together.
+        val roomy = maxWidth >= 600.dp && maxHeight >= 600.dp
         val gridWidth = maxWidth - headerW
         val bars = p.songBars.coerceAtLeast(1)
         // F41-B (SEA-51): a long song still fits on a phone (« Voir tout le morceau », the zoom out): under 6 dp a bar
@@ -608,7 +612,7 @@ fun TimelineScreen(
         val maxPx = with(density) { MAX_BAR.toPx() }
         val view = rememberSaveable(saver = TimelineView.Saver) {
             // The whole song on the screen when it fits at a readable size, else 20 dp a bar.
-            val start = barDp ?: timelineStartBar(gridWidth, bars, roomy = maxWidth >= 600.dp && maxHeight >= 600.dp)
+            val start = barDp ?: timelineStartBar(gridWidth, bars, roomy)
             TimelineView(with(density) { start.toPx() })
         }
         view.bars = bars
@@ -684,19 +688,19 @@ fun TimelineScreen(
             if (under != null && !immersive && !embedded) under()
             copySaid?.takeIf { it.first == p.song.size }?.let { (_, text) ->
                 Text(
-                    text, style = MaterialTheme.typography.bodySmall, color = Neon.Cyan,
+                    text, style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).testTag("tl_copy_said"),
                 )
             }
             if (p.song.isEmpty()) {
                 Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(tr("Le morceau est vide : ajoute des parties (Structure › Parties) pour les voir ici, piste par piste."), color = Neon.TextSecondary)
-                    OutlinedButton(onClick = actions.back, modifier = Modifier.testTag("timeline_empty_back")) { Text(if (embedded) tr("Voir les parties") else tr("Revenir au morceau")) }
+                    OutlinedButton(onClick = actions.back, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.testTag("timeline_empty_back")) { Text(if (embedded) tr("Voir les parties") else tr("Revenir au morceau")) }
                 }
                 return@Column
             }
             Box(Modifier.fillMaxWidth().weight(1f)) {
-                TimelineBody(ui, actions, view, scroller, showLanes, tallRows, headerW, minPx, maxPx, Modifier.fillMaxSize())
+                TimelineBody(ui, actions, view, scroller, showLanes, tallRows, headerW, minPx, maxPx, roomy, Modifier.fillMaxSize())
                 if (!landscape) {
                     // Narrow: the zoom floats over the grid's corner, always in reach (on its right in
                     // Arabic too: the grid stays left to right, its track names on the left).
@@ -872,7 +876,7 @@ private fun ToolPill(label: String, on: Boolean, tag: String, icon: ImageVector,
         horizontalArrangement = if (iconOnly) Arrangement.Center else Arrangement.spacedBy(6.dp),
     ) {
         Icon(icon, contentDescription = null, tint = if (on) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.size(if (iconOnly) 22.dp else 18.dp))
-        if (!iconOnly) Text(label, style = MaterialTheme.typography.labelLarge, color = if (on) Neon.Cyan else Neon.TextPrimary, maxLines = 1)
+        if (!iconOnly) Text(label, style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, maxLines = 1)
     }
 }
 
@@ -919,7 +923,7 @@ private fun TimelineHelp(close: () -> Unit) {
                 ).forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
             }
         },
-        confirmButton = { TextButton(onClick = close) { Text(tr("Compris")) } },
+        confirmButton = { TextButton(onClick = close) { Text(tr("Compris"), color = Neon.TextPrimary) } },
     )
 }
 
@@ -964,7 +968,7 @@ private fun timelinePalette(): TimelinePalette {
 @Composable
 private fun TimelineBody(
     ui: TimelineUi, actions: TimelineActions, view: TimelineView, scroller: TimelineScroller, showLanes: Boolean, tall: Boolean,
-    headerW: Dp, minPx: Float, maxPx: Float, modifier: Modifier,
+    headerW: Dp, minPx: Float, maxPx: Float, roomy: Boolean, modifier: Modifier,
 ) = com.pocketstudio.ui.LeftToRight {
     val p = ui.project
     val spans = remember(p) { p.partSpans }
@@ -981,7 +985,7 @@ private fun TimelineBody(
     val colors = timelinePalette()
     val density = LocalDensity.current
     BoxWithConstraints(modifier) {
-        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp, lines.count { it.row != null }, lines.count { it.lane != null }, tall, roomy = maxWidth >= 600.dp && maxHeight >= 480.dp)
+        val rowH = timelineRowHeight(maxHeight - RULER_H - 2.dp, lines.count { it.row != null }, lines.count { it.lane != null }, tall, roomy)
         val lineHeights = remember(lines, rowH, density) { FloatArray(lines.size) { with(density) { lines[it].height(rowH).toPx() } } }
         val lineTops = remember(lineHeights) { FloatArray(lineHeights.size).also { t -> for (i in 1 until t.size) t[i] = t[i - 1] + lineHeights[i - 1] } }
         val totalHeight = lines.fold(0.dp) { a, l -> a + l.height(rowH) }
@@ -1583,12 +1587,11 @@ private fun TimelineGrid(
                     // What it plays, drawn small, repeated over the part (from where it carries on).
                     val bodyTop = top + strip + 3.dp.toPx()
                     val bodyH = (h - strip - 6.dp.toPx()).coerceAtLeast(2f)
-                    if (stepPx >= 0.5f) {
-                        val preview = previews.getOrPut(scene to row.key) { p.clipPreview(scene, row.key) }
-                        if (!preview.isEmpty) {
-                            clipRect(left = cl, top = top, right = cl + cw, bottom = top + h) {
-                                drawPreview(preview, part.fromBars(row.key) * view.stepsPerBar, sp.steps, left, stepPx, bodyTop, bodyH, w, ink)
-                            }
+                    // T17-97: at any zoom (a long song drew nothing at all), the smallest ones a band.
+                    val preview = previews.getOrPut(scene to row.key) { p.clipPreviewInSteps(scene, row.key) }
+                    if (!preview.isEmpty) {
+                        clipRect(left = cl, top = top, right = cl + cw, bottom = top + h) {
+                            drawPreview(preview, part.fromBars(row.key) * view.stepsPerBar, sp.steps, left, stepPx, bodyTop, bodyH, w, ink)
                         }
                     }
                     // The repeats: soft dividers through the body.
@@ -1703,7 +1706,7 @@ private fun DrawScope.drawPreview(
 ) {
     val loop = preview.steps.coerceAtLeast(1)
     // Zoomed far out the marks would be too small to read (and thousands to draw): one soft band instead.
-    if (loop * stepPx < 20.dp.toPx()) {
+    if (loop * stepPx < 12.dp.toPx()) {
         val x = left.coerceAtLeast(0f)
         val end = minOf(left + partSteps * stepPx, width)
         if (end > x) drawRect(ink.copy(alpha = 0.28f), Offset(x, top + height * 0.36f), Size(end - x, height * 0.28f))
@@ -2003,13 +2006,13 @@ private fun TimelineScenePicker(title: String, p: Project, current: Int, onPick:
                         border = if (i == current) androidx.compose.foundation.BorderStroke(2.dp, Neon.Cyan) else androidx.compose.foundation.BorderStroke(1.dp, Neon.Outline),
                         modifier = Modifier.heightIn(min = 48.dp).testTag("tl_pick_$i"),
                     ) {
-                        Text(p.sceneTitle(i), maxLines = 1, softWrap = false)
+                        Text(p.sceneTitle(i), color = Neon.TextPrimary, maxLines = 1, softWrap = false)
                     }
                 }
             }
         },
         confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler"), color = Neon.TextPrimary) } },
     )
 }
 

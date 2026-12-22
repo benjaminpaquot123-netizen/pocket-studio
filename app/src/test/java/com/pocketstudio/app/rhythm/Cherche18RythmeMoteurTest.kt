@@ -7,6 +7,7 @@ import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LayerRole
 import com.pocketstudio.model.LayerSound
@@ -14,8 +15,10 @@ import com.pocketstudio.model.Layers
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.addLayer
 import com.pocketstudio.model.addTrack
@@ -155,10 +158,13 @@ class Cherche18RythmeMoteurTest {
         assertEquals("the 303's knob, as the screen shows it", 0.8f, sink.last(ACID_PARAM, 0) ?: -1f, 0.001f)
     }
 
-    @Test
-    fun aSynthsKnobComesBackWhenItsCurveIsRemoved() {
-        val v = open(bass())
-        v.addAutomation(AutoTarget.synth(1, CUTOFF))
+    /** The engine packs a track's sound (its number) above the parameter. */
+    private fun onTrack(param: Int) = param or (1 shl 16)
+
+    /** A curve on [target] of the bass, playing, then removed: what the engine was last told of the knob. */
+    private fun removedWhilePlaying(p: Project, target: AutoTarget, type: Int): Float {
+        val v = open(p)
+        v.addAutomation(target)
         assertEquals("the curve is there", 1, v.project.value.automation.size)
         v.setAutomationPoint(0, 0, 0f)
         v.togglePlay()
@@ -166,7 +172,19 @@ class Cherche18RythmeMoteurTest {
         sink.clear()
         v.removeAutomation(0)
         idle()
-        assertTrue("no knob of the synth sent again", synchronized(sink) { sink.posts.any { it.type == SYNTH_PARAM } })
+        return sink.last(type, onTrack(target.param)) ?: -1f
+    }
+
+    @Test
+    fun aSynthsKnobComesBackWhenItsCurveIsRemoved() {
+        val p = bass().let { p -> p.copy(tracks = p.tracks.map { it.copy(synth = SynthPatch().with(CUTOFF, 0.7f)) }) }
+        assertEquals("the synth's knob, as the screen shows it", 0.7f, removedWhilePlaying(p, AutoTarget.synth(1, CUTOFF), SYNTH_PARAM), 0.001f)
+    }
+
+    @Test
+    fun aPlaitsKnobComesBackWhenItsCurveIsRemoved() {
+        val p = bass().let { p -> p.copy(tracks = p.tracks.map { it.copy(engine = InstrumentTrack.ENGINE_PLAITS, plaits = PlaitsPatch(harmonics = 0.7f)) }) }
+        assertEquals("Plaits's knob, as the screen shows it", 0.7f, removedWhilePlaying(p, AutoTarget.plaits(1, 1), PLAITS_PARAM), 0.001f)
     }
 
     private fun volumeCurve(): RhythmViewModel {
@@ -201,6 +219,22 @@ class Cherche18RythmeMoteurTest {
         assertEquals("the fader, as the screen shows it", 0.8f, sink.last(CHANNEL_VOLUME, ch) ?: -1f, 0.001f)
     }
 
+    /** The same on a curve along the song (what a volume gets once the project has a song). */
+    @Test
+    fun aVolumeComesBackWhenTheLastPointOfItsSongCurveIsErased() {
+        val v = open(bass().copy(song = listOf(SongPart(0))))
+        v.setChannelVolume(ch, 0.8f)
+        v.addAutomation(AutoTarget(AutoTarget.VOLUME, ch))
+        assertEquals("along the song", AutomationLane.SONG, v.project.value.automation[0].mode)
+        v.setAutomationSongPoint(0, 0, 0f)
+        v.togglePlay()
+        idle()
+        sink.clear()
+        v.setAutomationSongPoint(0, 0, null)
+        idle()
+        assertEquals("the fader, as the screen shows it", 0.8f, sink.last(CHANNEL_VOLUME, ch) ?: -1f, 0.001f)
+    }
+
     // A layer heard alone, then its sound changed: the chip goes off, everything must be heard.
 
     private fun layered() = bass().addLayer(1, LayerSound.synth(SynthPatch()), LayerRole.AIR)!!.addLayer(1, LayerSound.synth(SynthPatch()), LayerRole.SUB)!!
@@ -228,6 +262,7 @@ class Cherche18RythmeMoteurTest {
     private companion object {
         const val ACID_PARAM = 15
         const val SYNTH_PARAM = 18
+        const val PLAITS_PARAM = 43
         const val CHANNEL_VOLUME = 20
         const val CHANNEL_SOLO = 23
         const val PAD_STRIP = 66

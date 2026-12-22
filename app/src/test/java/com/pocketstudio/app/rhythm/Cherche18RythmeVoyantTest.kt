@@ -61,6 +61,14 @@ class Cherche18RythmeVoyantTest {
         assertEquals("the light is on for a pad that never sounds", dark, light(DrumLane(hits = mapOf(12 to Hit()), length = 12)))
     }
 
+    /** The loop shortened to 16 steps after the pad got its own 24: its hit on step 21 still sounds. */
+    @Test
+    fun aPadStillHeardPastTheShortenedLoopKeepsItsLight() {
+        open()
+        val dark = light(DrumLane())
+        assertNotEquals("no light on a pad that sounds", dark, light(DrumLane(hits = mapOf(20 to Hit()), length = 24)))
+    }
+
     /** Control: a hit inside the pad's own loop lights it. */
     @Test
     fun control_aHitInsideTheLoopLightsIt() {

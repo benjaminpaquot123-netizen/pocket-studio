@@ -23,3 +23,16 @@ Code cherché : `3d7ac8d15` (même appli que `3412c5719`). Rapport en cours d'é
 - E7. `RhythmViewModel.kt:6120` : pad vidé ou remplacé pendant une prise : ce qu'il a joué disparaît.
 - E8. `LivePadTake.kt:61` : deux taps rapides sur un « Coup » : deux fois le coup au même endroit.
 - E9. `RhythmViewModel.kt:5643` : boucle en attente quand on appuie sur ● : absente de la prise.
+- S1. `RhythmViewModel.kt:5346` : « ■ Tout » puis ■ d'une colonne : la lecture continue en silence.
+- S2. `RhythmViewModel.kt:10635`, `5842` : ■ pendant l'enregistrement d'une case : prise perdue ou musique qui repart en quittant.
+- S3. `Scenes.kt:433` : « Dupliquer » et « Nouvelle partie » prennent une brique qui porte un passage Remix.
+- S4. `RhythmViewModel.kt:5809` : prise au micro posée dans une autre colonne, mais l'ancienne colonne est lancée.
+- S5. `LiveRemixCellMenu.kt:53` : hors 4 temps, « Début : mesure N » faux.
+- S6. `LiveScreen.kt:380` : Retour avec un menu de case ouvert quitte tout le Live.
+- S7. `LiveScreen.kt:426` : « Copier une autre case » se ferme sur une case refusée.
+- S8. `RhythmViewModel.kt:5736` : enregistrer une case audio pendant qu'un son se range : lecture lancée, rien d'enregistré.
+- S9. `Scenes.kt:391` : le passage Remix ne suit pas une brique dupliquée.
+- S10. `LiveCells.kt:275` : « Vider la case » vide toutes les cases du clip.
+- S11. `LiveScreen.kt:1302` : glisser depuis une case Remix coupée au Mix la remet au son.
+- S12. `RhythmViewModel.kt:5539` : choix « Nouvelle version » en attente de prise : alerte « Plus aucune partie » fausse.
+- S14. `Performance.kt:315` : « Cases » (nombre de lignes) revient en arrière avec « Annuler la prise ».

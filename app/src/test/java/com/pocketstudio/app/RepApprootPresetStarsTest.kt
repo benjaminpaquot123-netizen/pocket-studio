@@ -93,4 +93,36 @@ class RepApprootPresetStarsTest {
         compose.onAllNodesWithTag("synth_sounds_$index").assertCountEquals(0)
         compose.onNodeWithTag("synth_sounds_fav_0").assertExists()
     }
+
+    /** Trying the starred sounds one after the other: a touch never leaves « Favoris », whatever the family of the sound. */
+    @Test
+    fun aStarredSoundTouchedStaysInFavoris() {
+        val bass = SoundLibrary.SYNTH.first { it.category == "Basses" }
+        val leads = SoundLibrary.SYNTH.filter { it.category == "Leads" }.take(2)
+        favorites = leads.map { keyOf(presetMark(it))!! }
+        var current by mutableStateOf(bass.name)
+        compose.setContent {
+            PocketStudioTheme {
+                CompositionLocalProvider(LocalPresetStars provides SoundMarksUi(favorites = favorites, toggle = {})) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        SoundBrowser(SoundBrowserUi(SoundCategories.SYNTH, SoundLibrary.SYNTH, emptyList(), current = current, tag = "synth_sounds", pick = { current = SoundLibrary.SYNTH[it].name }))
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("synth_sounds_back").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("synth_sounds_shelf_mine").performClick()
+        compose.waitForIdle()
+        leads.forEach { sound ->
+            compose.onNodeWithTag("synth_sounds_${SoundLibrary.SYNTH.indexOf(sound)}").performClick()
+            compose.waitForIdle()
+            assertEquals(sound.name, current)
+            compose.onAllNodesWithText("Favoris").assertCountEquals(1)
+        }
+        // Chosen elsewhere (another track shown): its family again.
+        current = bass.name
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Favoris").assertCountEquals(0)
+    }
 }

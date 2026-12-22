@@ -148,6 +148,9 @@ class RepT17FeuillesRougesTest {
         setup(h.vm.project.value.scene == from, "la partie d'origine n'est pas à l'écran")
         val info = sceneInfo(h.vm.project.value, copy to from)
         assertTrue("T17-132 : la partie d'origine se dit copie de sa copie : « $info »", said !in info)
+        // The same once the app no longer holds which was copied from which (a song opened again).
+        val later = sceneInfo(h.vm.project.value)
+        assertTrue("T17-132 : sans souvenir de la copie, la partie d'origine se dit copie : « $later »", said !in later)
     }
 
     /** T17-88: an empty pad has no sound to change. */
@@ -229,7 +232,7 @@ class RepT17FeuillesRougesTest {
         if (!shell.has("part_header")) tap("sons_Rythme")
         setup(shell.has("part_header"), "le nom de la partie n'est pas à l'écran")
         val before = words()
-        val bare = listOf(DrumArrangement.CRASH_LABEL to re("cymbale"), PartIntents.FILL_LABEL to re("roulement")).mapNotNull { (label, clear) ->
+        val bare = listOf(DrumArrangement.CRASH_LABEL to re("cymbale"), PartIntents.FILL_LABEL to re("roulement|transition|relance")).mapNotNull { (label, clear) ->
             compose.runOnIdle { h.vm.renameScene(h.vm.project.value.scene, label) }
             settle()
             setup(h.vm.project.value.let { it.sceneLabel(it.scene) } == label, "la partie ne s'appelle pas « $label »")

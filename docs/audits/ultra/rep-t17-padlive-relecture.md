@@ -6,7 +6,7 @@ Passages précédents : `3a1e7168`, `3ff4bc33` ; depuis ce dernier, seul le rapp
 Chemins courts : `padlive/` = `app/src/main/java/com/pocketstudio/app/padlive/`.
 
 ## État des premiers constats
-1. **Grave (T17-28), « Partager » disparu : corrigé dans le code.** « Plus » suit maintenant la ligne « Perf gardée », et non l’état de la perf. Test neuf : `theOldPerfKeepsItsShareUnderMore`.
+1. **Grave** (T17-28), « Partager » disparu : **corrigé** dans le code. « Plus » suit maintenant la ligne « Perf gardée », et non l’état de la perf. Test neuf : `theOldPerfKeepsItsShareUnderMore`.
 2. **Gêne, nouvelle perf prise pour l'ancienne : corrigé dans le code.** Test neuf : `aNewPerfEndsThePacksUndo`.
 3. **Gêne, « Annuler » du pack ou du pad vidé défait la perf : corrigé dans le code.** L'offre se retire dès que la perf est gardée ; même test.
 4. **Détail (T17-46), prise renommée non citée : inchangé**, dit dans le rapport.

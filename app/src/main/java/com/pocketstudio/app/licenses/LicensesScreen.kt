@@ -20,27 +20,26 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.pocketstudio.app.R
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 
 /**
  * « Licences » (LOT-AUDIT-0-1): the open source bricks the app is made of and their licences.
- * Its place in the menus is wired by AppRoot (lot L17); this file only draws the list.
+ * Opened from the settings, card « Aide » (T18-LICENCES); this file only draws the list.
  */
 @Composable
 fun LicensesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize().background(Neon.Background).systemBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.licenses_back), tint = Neon.TextPrimary)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"), tint = Neon.TextPrimary)
             }
-            Text(stringResource(R.string.licenses_title), style = MaterialTheme.typography.titleLarge, color = Neon.TextPrimary)
+            Text(tr("Licences"), style = MaterialTheme.typography.titleLarge, color = Neon.TextPrimary)
         }
         Text(
-            stringResource(R.string.licenses_intro),
+            tr("Les logiciels libres dont BenStudio est fait, et leurs licences."),
             style = MaterialTheme.typography.bodyMedium,
             color = Neon.TextSecondary,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),

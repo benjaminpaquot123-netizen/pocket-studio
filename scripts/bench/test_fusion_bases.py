@@ -8,6 +8,7 @@ CHEMIN-BANC (lot « rep-banc-restes »): a bench lot proven by a Python or shell
 the zone report (rapport-zone.py), alone and through the portal.
   python3 -I scripts/bench/test_fusion_bases.py"""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -135,12 +136,13 @@ class Toy(unittest.TestCase):
             self.commit(f"writes {rel}")
         return act
 
-    def portal(self):
+    def portal(self, **env):
+        env = {"PS_JUGE_BOOST": "", **env}
         batch = tempfile.mkdtemp(dir=self.tmp)
         head = self.git("rev-parse", "int")
         r = subprocess.run(["bash", "scripts/bench/fusion-equipes.sh", "tour-9", "z"], cwd=self.repo, capture_output=True, text=True,
-                           env=dict(os.environ, PS_PAQUET_ETAPE="controle", PS_PAQUET_LOT=batch, PS_JUGE_BOOST="",
-                                    GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@localhost", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@localhost"))
+                           env=dict(os.environ, PS_PAQUET_ETAPE="controle", PS_PAQUET_LOT=batch,
+                                    GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@localhost", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@localhost", **env))
         self.assertEqual(self.git("rev-parse", "int"), head, "the checks move nothing")
         return r.returncode, r.stdout + r.stderr
 
@@ -292,6 +294,45 @@ class BenchPath(Toy):
         for path in ("MienTest#absente", "AutreTest#itHolds", "MienTest"):
             with self.subTest(path=path):
                 self.assertEqual(self.said(path)[0], 1)
+
+
+class BoostStates(Toy):
+    """TUYAU-CASSE (lot « rep-banc-restes »): in boost mode the portal reads what the register's check said, to refuse a
+    lot that gives itself a reserved state. Behind a pipe, « grep -q » leaves at the first match, the writer dies of
+    SIGPIPE and pipefail made « found » read as « missing »: the reserved state went in. Now and then for a short
+    answer, always for a long one."""
+
+    def register(self, state, lines):
+        with open(os.path.join(HERE, "reparations.py"), encoding="utf-8") as f:
+            columns = re.search(r"^COLUMNS = \[(.*?)\]", f.read(), re.M | re.S).group(1)
+        columns = re.findall(r'"([^"]+)"', columns)
+        rows = [dict.fromkeys(columns, "x") | {"tour": "tour-9", "item": f"n{i}", "siege": "a", "ecran": str(i), "etat": state}
+                for i in range(lines)]
+        return "\n".join("\t".join(r) for r in [columns] + [[row[c] for c in columns] for row in rows]) + "\n"
+
+    def boosted(self, state, lines):
+        def act():
+            self.write("docs/audits/ultra/corrections.tsv", self.register(state, lines))
+            read = self.commit("the lot's own lines")
+            self.write(REVIEW, f"# Relecture\nrelu : {read}\n\nVerdict : 0 bloquant, 0 grave\n")
+            self.commit("the review again")
+        self.alone(act)
+        self.git("checkout", "-q", "int")
+        self.write("docs/audits/ultra/EN-COURS.md", "- boost: actif 2026-12-01 (fin de tour)\n")
+        self.commit("boost")
+        return self.portal(PS_JUGE_BOOST="1", PS_BOOST_NOW="1796122800")
+
+    def test_a_reserved_state_is_refused_in_boost_mode(self):
+        for lines in (1, 2000):
+            with self.subTest(lines=lines):
+                code, out = self.boosted("corrigé", lines)
+                self.assertEqual(code, 11, out[-600:])
+                self.assertIn("gives itself a state of the repairs register", out[:2000])
+
+    def test_the_lot_s_own_lines_pass_in_boost_mode(self):
+        code, out = self.boosted("tenté", 3)
+        self.assertEqual(code, 0, out[-600:])
+        self.assertIn("accepted in boost mode", out)
 
 
 if __name__ == "__main__":

@@ -30,5 +30,12 @@ done
 for t in scripts/ci/test_shards.py scripts/bench/test_garde_transverse.sh; do
   check "controles-rapides.sh runs $t" played scripts/ci/controles-rapides.sh "${t/./\\.}"
 done
+# TUYAU-CASSE: no verdict at random. « … | grep -q » (or « -m1 ») leaves at the first match, the writer dies of SIGPIPE and
+# « pipefail » reads « found » as « missing »: write « | grep … > /dev/null » (it reads to the end) or « <<< ». The four
+# scripts that decide an entry and the ones that read them; « $( … ) » in a message is not a verdict.
+no_early_grep() { ! grep -nE '\|[[:space:]]*[ef]?grep[[:space:]]([^|]*[[:space:]])?(-[a-zA-Z]*[qm]|--quiet)' "$1" | grep -vE '^[0-9]+:[[:space:]]*#|"[^"]*\$\([^)]*grep -m1[^)]*\)' >&2; }
+for f in pre-vol.sh fusion-equipes.sh selftest.sh ci-rouge.sh; do
+  check "$f reads its pipes to the end" no_early_grep "scripts/bench/$f"
+done
 echo "selftest-couvre : $reds rouge(s)"
 [ "$reds" -eq 0 ]

@@ -2,7 +2,7 @@
 
 Rôle : CORRECTEUR. Vague 4. Branche `eq/rep-t17-retour`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment. Durée prévue 138 min, prix prévu 20 $.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, B/ et BT/ = `app/src/{benTest,test}/java/com/pocketstudio/bentest/`, PM/ et TM/ = `project-model/src/{main,test}/kotlin/com/pocketstudio/model/`, RS/ = `project-model/src/main/resources/`, I/ = RS/i18n/, U/ = `ui-components/src/main/java/com/pocketstudio/ui/`, C/ = `engine/src/main/cpp/core/`.
-La règle à appliquer est écrite dans `docs/audits/ultra/tri-tour17/TRI.md`, « La règle du retour ». Avec elle, N6b, N6c et N7a (choix anciens) changent aussi : la règle décide, les tests anciens cités dans TRI.md se réécrivent, chacun cité dans le rapport. Commencer par un test qui parcourt la liste des écrans.
+La règle à appliquer est écrite dans `docs/audits/ultra/tri-tour17/TRI.md`, « La règle du retour ». Elle ne change pas N6b, N6c et N7a, choix de Benjamin : le retour de Mes projets et « ← Mon morceau » du Remix restent comme ils sont. Les autres tests anciens cités dans TRI.md se réécrivent, chacun cité dans le rapport. Commencer par un test qui parcourt la liste des écrans.
 
 ## Défauts, dans l'ordre (« doute » = rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
 1. **T17-08** (gêne) J'ouvre Pad Live depuis « Mes projets » ; ← et le retour me rendent « Mes projets ». Ouvert de l'accueil, ils me rendent l'accueil. Où : AppRoot:4585-4594 (close → goHome toujours) ; A/padlive/PadLiveRoute.kt:50.

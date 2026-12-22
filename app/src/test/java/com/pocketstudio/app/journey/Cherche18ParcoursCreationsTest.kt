@@ -364,6 +364,23 @@ class Cherche18ParcoursCreationsTest {
         assertEquals("one « Live » in my list: ${names()}", 1, names().count { it == "Live" })
     }
 
+    /** 16. « Enregistrer ma voix » after Pad Live, the list still being read: the microphone goes over my song, not over « Live ». */
+    @Test
+    fun myVoiceAfterPadLiveNeverGoesOverLive() {
+        launch(); demo(); val song = currentId()
+        home(); tap("launch_padlive"); await("Pad Live's project") { openName() == "Live" }; home()
+        val read = java.util.concurrent.atomic.AtomicBoolean(false)
+        scenario!!.onActivity { a ->
+            ViewModelProvider(a)[com.pocketstudio.app.projects.ProjectsViewModel::class.java].apply {
+                beforeOperationForTest = { while (!read.get()) kotlinx.coroutines.delay(20) }; listNotReadYetForTest(); refresh()
+            }
+        }
+        await("the list is being read") { true }
+        tap("launch_voice"); read.set(true)
+        await("the microphone's page") { !shown("launch") }
+        assertEquals("the song the microphone goes over: ${openName()}", song, currentId())
+    }
+
     private fun allTags() = runCatching {
         compose.onAllNodes(SemanticsMatcher("tagged") { it.config.contains(SemanticsProperties.TestTag) })
             .fetchSemanticsNodes().joinToString(" ") { it.config[SemanticsProperties.TestTag] }

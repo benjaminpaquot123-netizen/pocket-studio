@@ -1,0 +1,47 @@
+Écran 32 (540x1170)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 423,42
+bouton « محترف » @ 273,42
+bouton « A » ▾ @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 122  BPM » @ 467,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » [sélectionné] @ 473,207
+onglet « الغناء الميكروفون » @ 344,207
+onglet « ريمكس تقسيم » @ 216,207
+bouton + «  المسار » [coupé] @ 86,207
+image → @ 10,208
+image ▾ @ 0,0
+bouton « كل البادات » [coupé] @ 432,249
+texte « ▶ » [désactivé] @ 423,313
+texte « ◀ » @ 180,313
+bouton « 2 » [sélectionné] @ 342,313
+bouton « 1 » @ 261,313
+bouton « ? » @ 113,313
+texte « مازورة » @ 67,314
+bouton « تتبّع » @ 82,394
+texte « المازورة 2/2 » @ 103,464
+texte « طبل كبير استوديو » @ 128,499
+texte « ما زالت بعض الضربات بحاجة إلى تليين، في الخانات المازورة 2: 15: اضغط مطوّلًا على كل واحدة، ثم «ناعم». » [coupé] @ 270,569
+icône « تابع القراءة » ⌄ @ 270,629
+bouton (doigt qui touche) «   سأفعلها » @ 270,701
+bouton ▶ «  استمع إلى المثال » @ 397,785
+bouton (œil) «  أرني » @ 142,785
+icône ← «  السابق » @ 458,866
+icône (liste) « الفصول » @ 267,866
+icône « التالي  » → @ 78,866
+icône (dossier ouvert) « الأغاني » @ 492,952
+icône ↶ « تراجع » @ 401,952
+icône ↷ « إعادة » [désactivé] @ 316,952
+bouton ▶ « الأغنية » @ 231,952
+texte « 122 السرعة » @ 140,952
+icône (trois points reliés) « مشاركة » @ 49,952
+onglet (ligne brisée et points) « البنية » @ 490,1050
+onglet (touches de piano) « الأصوات » [sélectionné] @ 379,1050
+onglet (curseurs) « المكس » @ 269,1050
+onglet (neuf points) « المباشر » @ 159,1050
+onglet ⋮ « المزيد » @ 49,1050
+texte « ●  REC » @ 228,1140
+texte « ✎  دوّن » @ 132,1140
+texte « ⋯ » @ 48,1140
+texte « وضع الملاحظات » @ 402,1140

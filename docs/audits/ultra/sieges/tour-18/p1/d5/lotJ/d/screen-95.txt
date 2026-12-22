@@ -1,0 +1,22 @@
+Écran 95 (1920x1200)
+icône ✕ @ 1420,273
+texte « Slag 12 » @ 1115,273
+texte « Kracht » @ 893,351
+bouton « Sterk » [sélectionné] @ 1012,351
+bouton « Middel » @ 1149,351
+bouton « Zacht » @ 1289,351
+texte « Verschuiving van slag 12 » @ 1109,413
+texte « +0 ms » @ 1414,414
+curseur [état « +0 ms », à 50 %, poignée @ 1151,476] @ 1151,476
+texte « Roll » @ 872,554
+bouton « ×1 » [sélectionné] @ 950,554
+bouton « ×2 » @ 1040,554
+bouton « ×3 » @ 1132,554
+bouton « ×4 » @ 1226,554
+bouton « ×6 » @ 1319,554
+bouton « ×8 » @ 1412,554
+texte « Triool » @ 886,616
+bouton « 3 over 2 vakjes » @ 974,679
+bouton « ↗ Stijgend » [désactivé] @ 942,757
+bouton « Gelijk » [désactivé, sélectionné] @ 1106,757
+bouton « ↘ Dalend » [désactivé] @ 1262,757

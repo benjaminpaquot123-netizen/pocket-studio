@@ -1,0 +1,61 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 136,42
+bouton « Pro » @ 302,42
+bouton « A » ▾ @ 380,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138 BPM » @ 46,123
+bouton « ? » @ 543,123
+onglet « Batterie 16 pads » [sélectionné] @ 94,204
+onglet « Acid 303 Boucle acide » @ 293,204
+onglet « Voix Micro » @ 472,204
+onglet « Remix Séparer » [coupé] @ 555,204
+image → @ 577,205
+image ▾ @ 0,0
+bouton « Tous les pads » [coupé] @ 428,259
+texte « Clap · Encore 2 cases en pointillé ici » @ 298,342
+texte « 1 coup en trop ici (barré) » @ 294,424
+bouton « 1 » [état « coup, force 100 %, barré : à enlever »] @ 70,495
+bouton [état « vide »] @ 133,495
+bouton [état « vide »] @ 197,496
+bouton [état « vide »] @ 261,496
+bouton « 2 » [état « vide, en pointillé : à toucher »] @ 325,496
+bouton [état « vide »] @ 389,496
+bouton [état « vide »] @ 453,496
+bouton [état « vide »] @ 517,496
+bouton « 3 » [état « vide »] @ 70,574
+bouton [état « vide »] @ 133,574
+bouton [état « vide »] @ 197,575
+bouton [état « vide »] @ 261,575
+bouton « 4 » [état « vide, en pointillé : à toucher »] @ 325,575
+bouton [état « vide »] @ 389,575
+bouton [état « vide »] @ 453,575
+bouton [état « vide »] @ 517,575
+bouton « Coups » [sélectionné] @ 110,660
+bouton « Roulements » @ 290,660
+bouton « Place » @ 464,660
+bouton « Hauteur » [coupé] @ 539,660
+texte « tout » @ 176,744
+texte « 1/2 » @ 255,744
+texte « 1/4 » @ 330,744
+texte « Remplir » @ 87,744
+texte « La batterie Chapitre 2/12 · Étape 3/7 · Pro » @ 201,852
+icône (liste) « Chapitres » @ 438,853
+icône ⌃ @ 531,853
+texte « À toi : le clap sur 2 et 4. » @ 294,965
+icône (doigt qui touche) «  Je le fais » @ 469,965
+icône (dossier ouvert) « Morceaux » @ 61,1061
+icône ↶ « Annuler » @ 162,1061
+icône ↷ « Rétablir » [désactivé] @ 240,1061
+bouton ▶ « le morceau » @ 343,1061
+texte « 138 Tempo » @ 455,1061
+icône (trois points reliés) « Partager » @ 542,1061
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

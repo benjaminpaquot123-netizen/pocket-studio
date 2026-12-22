@@ -1,0 +1,47 @@
+Écran 141 (1035x1243)
+— au-dessus : dialogue —
+image (rond coché) @ 375,48
+texte « ¡Bravo, lo has conseguido! » @ 538,48
+— dessous —
+texte « Efectos · Bajo » @ 205,60
+texte « Efectos en uso: 1 de 8 » @ 199,123
+bouton « 1. Bombeo » @ 373,180
+icône ⏻ @ 694,180
+icône ⌃ [désactivé] @ 766,180
+icône ⌄ [désactivé] @ 838,180
+icône ✕ @ 910,180
+bouton + «   Añadir un efecto » @ 517,258
+bouton « ? » @ 312,342
+texte « Ambientes ya listos » @ 189,343
+bouton « Para: Bajo » [sélectionné] @ 164,412
+bouton ★ « Favoritos » @ 334,412
+bouton « Ambiente » @ 500,412
+bouton « Color » @ 635,412
+bouton « Suciedad » @ 770,412
+bouton « Movimiento » [coupé] @ 899,412
+texte « Estilo: » @ 115,496
+bouton « Ácido » @ 206,496
+bouton « Techno » @ 333,496
+bouton « DnB » @ 451,496
+bouton « Dubstep » @ 573,496
+bouton « House » @ 708,496
+bouton « Lo-fi » @ 824,496
+bouton « Bajo gordo » @ 168,580
+bouton « Growl » @ 312,580
+bouton « Wob dubstep » @ 468,580
+bouton « Reese DnB » @ 649,580
+bouton « Bombeo EDM » @ 831,580
+bouton « Bombeo » [sélectionné] @ 155,652
+bouton « Crujiente » @ 302,652
+bouton « Distorsión » @ 460,652
+bouton « Sin efecto » @ 623,652
+texte « El sonido baja con cada kick y vuelve a subir: el efecto “house” que respira. » @ 481,736
+icône ☆ @ 910,736
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 429,797
+bouton « ? » @ 316,844
+texte « Pad XY, arriba-abajo: » @ 187,844
+bouton « Espacio » [sélectionné] @ 154,914
+bouton « Suciedad » @ 302,914
+bouton « Movimiento » @ 469,914
+texte « ↑ Lejano » @ 517,974
+texte « Cerrar » @ 895,1171

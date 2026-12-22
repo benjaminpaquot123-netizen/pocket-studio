@@ -1,0 +1,70 @@
+Écran 112 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+icône (flèches en boucle) « A en boucle 4/8 » [désactivé] @ 307,144
+bouton « ? » @ 495,144
+bouton « Basse ronde » [coupé] @ 49,262
+bouton « Mélodie Cloche FM » ⋮ @ 230,262
+icône ♪ « Son » @ 451,262
+image ← @ 10,263
+image → @ 529,263
+bouton « Mélodie · mesure 1/8 Encore 5 notes en pointillé à toucher » [coupé] @ 270,327
+texte « mes. » @ 69,368
+bouton « 1 » @ 297,368
+dessin « Fa♯5 » [coupé] @ 69,402
+dessin « Fa5 » @ 69,407
+dessin « Mi5 » @ 69,416
+dessin « Ré♯5 » @ 69,425
+dessin « Ré5 » @ 69,434
+dessin « Do♯5 » @ 69,443
+dessin « Do5 » @ 69,452
+dessin « Si4 » @ 69,461
+dessin « La♯4 » @ 69,470
+dessin « La4 » @ 69,479
+dessin « Sol♯4 » @ 69,488
+dessin « Sol4 » @ 69,497
+dessin « Fa♯4 » @ 69,506
+dessin « Fa4 » @ 69,515
+dessin « Mi4 » @ 69,524
+dessin « Ré♯4 » @ 69,533
+dessin « Ré4 » @ 69,542
+dessin « Do♯4 » @ 69,551
+dessin « Do4 » @ 69,560
+dessin « Si3 » @ 69,569
+dessin « La♯3 » @ 69,578
+dessin « La3 » @ 69,587
+dessin « Sol♯3 » @ 69,596
+dessin « Sol3 » @ 69,605
+dessin « Fa♯3 » @ 69,614
+dessin « Fa3 » @ 69,623
+dessin « Mi3 » @ 69,632
+dessin « Ré♯3 » @ 69,641
+dessin « Ré3 » @ 69,650
+dessin « Do♯3 » @ 69,659
+dessin « Do3 » @ 69,668
+dessin « Si2 » @ 69,677
+dessin « La♯2 » @ 69,686
+dessin « La2 » @ 69,695
+dessin « Sol♯2 » @ 69,704
+dessin « Sol2 » @ 69,713
+dessin « Fa♯2 » [coupé] @ 69,719
+dessin « Grille des notes : 1 note » [5 en pointillé, pointillé @ 158,560, pointillé @ 209,587, pointillé @ 309,524, pointillé @ 359,560, pointillé @ 410,587, coupé] @ 297,561
+icône « À toi : touche « Créer la piste Mélodie », puis les 6 notes en pointillé de la mesure 1. Lire » ⌃ @ 234,813
+icône ⌃ @ 483,813
+icône ■ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

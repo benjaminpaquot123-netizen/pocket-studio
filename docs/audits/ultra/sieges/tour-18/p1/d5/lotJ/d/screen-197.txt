@@ -1,0 +1,55 @@
+Écran 197 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 60,212
+onglet (quatre carrés) « Ritme » @ 60,301
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,390
+onglet (curseurs) « Mix » @ 60,479
+onglet (trois points reliés) « Delen » @ 60,567
+bouton « Akkoorden Elektrische piano » @ 263,201
+bouton « Bas Ronde » ⋮ @ 484,201
+icône ♪ « Geluid » @ 647,202
+bouton + «  Spoor » @ 824,202
+dessin « C♯5 » @ 198,245
+dessin « C5 » @ 198,254
+dessin « B4 » @ 198,263
+dessin « A♯4 » @ 198,272
+dessin « A4 » @ 198,281
+dessin « G♯4 » @ 198,290
+dessin « G4 » @ 198,299
+dessin « F♯4 » @ 198,308
+dessin « F4 » @ 198,317
+dessin « E4 » @ 198,326
+dessin « D♯4 » @ 198,335
+dessin « D4 » @ 198,344
+dessin « C♯4 » @ 198,353
+dessin « C4 » @ 198,362
+dessin « B3 » @ 198,371
+dessin « A♯3 » @ 198,380
+dessin « A3 » [coupé] @ 198,387
+dessin « Notenraster: 48 noten » [coupé] @ 1062,315
+texte « Kracht » @ 198,415
+texte « Tik op een vak: voegt een noot toe. Tik op een noot: haalt die weg. Lang drukken: het menu ervan (kopiëren, verwijderen…). Slepen: verplaatst, het eind: verlengt. Nummers bovenaan: een hele maat. Onderste baan: sleep om de kracht te zetten. » @ 1020,528
+texte « De melodie Hoofdstuk 7/15 · Stap 2/4 · 1/2 · Makkelijk » @ 866,667
+icône (liste) « Hoofdstukken » @ 1769,668
+icône ⌄ @ 1863,668
+texte « Voorbeeld overgeslagen zonder te luisteren. » @ 315,753
+texte « Jouw beurt: tik op ‘Spoor Melodie maken’. » @ 315,806
+texte « ▸ Waarom? » @ 960,858
+bouton ⊕ «   Spoor Melodie maken » @ 960,927
+bouton ▶ «  Luister naar het voorbeeld » @ 487,1011
+bouton (œil) «  Laat zien » @ 1432,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

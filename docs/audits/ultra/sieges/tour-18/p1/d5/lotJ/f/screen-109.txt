@@ -1,0 +1,70 @@
+Écran 109 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+icône (flèches en boucle) « A en boucle 1/8 » [désactivé] @ 307,144
+bouton « ? » @ 495,144
+bouton « Accords Machine à cordes » [coupé] @ 93,262
+bouton « Basse ronde » ⋮ @ 275,262
+icône ♪ « Son » @ 451,262
+image ← @ 10,263
+image → @ 529,263
+bouton « Basse · mesure 2/8 Toutes les notes en pointillé sont posées » [coupé] @ 270,327
+texte « mes. » @ 69,368
+bouton « 2 » @ 297,368
+dessin « Do♯3 » [coupé] @ 69,403
+dessin « Do3 » @ 69,410
+dessin « Si2 » @ 69,419
+dessin « La♯2 » @ 69,428
+dessin « La2 » @ 69,437
+dessin « Sol♯2 » @ 69,446
+dessin « Sol2 » @ 69,455
+dessin « Fa♯2 » @ 69,464
+dessin « Fa2 » @ 69,473
+dessin « Mi2 » @ 69,482
+dessin « Ré♯2 » @ 69,491
+dessin « Ré2 » @ 69,500
+dessin « Do♯2 » @ 69,509
+dessin « Do2 » @ 69,518
+dessin « Si1 » @ 69,527
+dessin « La♯1 » @ 69,536
+dessin « La1 » @ 69,545
+dessin « Sol♯1 » @ 69,554
+dessin « Sol1 » @ 69,563
+dessin « Fa♯1 » @ 69,572
+dessin « Fa1 » @ 69,581
+dessin « Mi1 » @ 69,590
+dessin « Ré♯1 » @ 69,599
+dessin « Ré1 » @ 69,608
+dessin « Do♯1 » @ 69,617
+dessin « Do1 » @ 69,626
+dessin « Si0 » @ 69,635
+dessin « La♯0 » @ 69,644
+dessin « La0 » @ 69,653
+dessin « Sol♯0 » @ 69,662
+dessin « Sol0 » @ 69,671
+dessin « Fa♯0 » @ 69,680
+dessin « Fa0 » @ 69,689
+dessin « Mi0 » @ 69,698
+dessin « Ré♯0 » @ 69,707
+dessin « Ré0 » @ 69,716
+dessin « Grille des notes : 48 notes » [coupé] @ 297,561
+icône (coupe) « Bravo, chapitre fini ! » @ 112,813
+icône « Chapitre suivant » → @ 325,813
+icône ⌃ @ 483,813
+icône ■ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

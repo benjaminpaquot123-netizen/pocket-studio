@@ -1,0 +1,18 @@
+Écran 195 (588x1278)
+texte « Partie modifiée » @ 96,18
+texte « Jouer en direct » @ 96,18
+texte « Mes projets » @ 173,96
+texte « Enregistrer » @ 410,104
+texte « Tempo » @ 54,283
+texte « Jouer cette partie » @ 475,292
+texte « Tes pistes » @ 294,365
+bouton « Masquer les étiquettes » @ 150,924
+bouton « 🐞 Signaler un bug » @ 450,924
+texte « Volumes » @ 294,1023
+texte « Ordre des parties » @ 112,1054
+texte « Tes pistes » @ 307,1072
+texte « Projets, aide » @ 498,1072
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

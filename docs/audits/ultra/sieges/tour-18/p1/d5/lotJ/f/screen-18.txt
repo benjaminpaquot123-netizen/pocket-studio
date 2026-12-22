@@ -1,0 +1,30 @@
+Écran 18 (540x1170)
+dessin @ 270,176
+texte « Fermer » @ 430,252
+texte « Tempo » @ 110,252
+bouton « ? » @ 227,252
+texte « 126 » @ 218,355
+icône − @ 60,356
+texte «  BPM » @ 342,357
+icône + @ 480,356
+texte « Entre 40 et 300 » @ 270,447
+bouton « 70 » @ 75,523
+bouton « 90 » @ 186,523
+bouton « 120 » @ 310,523
+bouton « 140 » @ 448,523
+bouton « ½ » @ 204,604
+bouton « ×2 » @ 307,604
+bouton « 174 » @ 88,604
+bouton « 1 » @ 103,688
+bouton « 2 » @ 270,688
+bouton « 3 » @ 437,688
+bouton « 4 » @ 103,769
+bouton « 5 » @ 270,769
+bouton « 6 » @ 437,769
+bouton « 7 » @ 103,850
+bouton « 8 » @ 270,850
+bouton « 9 » @ 437,850
+bouton ⌫ @ 103,931
+bouton « 0 » @ 270,931
+bouton « OK » @ 437,931
+bouton (doigt qui touche) « Taper en rythme Touche ici à chaque temps : le tempo suit. » @ 270,1062

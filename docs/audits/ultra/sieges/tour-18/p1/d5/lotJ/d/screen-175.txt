@@ -1,0 +1,88 @@
+Écran 175 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « Akkoorden Elektrische piano » @ 307,201
+bouton « Bas Ronde » ⋮ @ 528,201
+icône ♪ « Geluid » @ 691,202
+bouton + «  Spoor » @ 868,202
+bouton « Bas · maat 1/8 Nog 5 gestippelde noten om aan te tikken » @ 1042,307
+texte « mt » @ 242,399
+bouton « 1 » @ 644,407
+bouton « 2 » @ 1364,407
+bouton « 3 » [coupé] @ 1805,407
+dessin « E6 » [coupé] @ 242,442
+dessin « D♯6 » @ 242,449
+dessin « D6 » @ 242,458
+dessin « C♯6 » @ 242,467
+dessin « C6 » @ 242,476
+dessin « B5 » @ 242,485
+dessin « A♯5 » @ 242,494
+dessin « A5 » @ 242,503
+dessin « G♯5 » @ 242,512
+dessin « G5 » @ 242,521
+dessin « F♯5 » @ 242,530
+dessin « F5 » @ 242,539
+dessin « E5 » @ 242,548
+dessin « D♯5 » @ 242,557
+dessin « D5 » @ 242,566
+dessin « C♯5 » @ 242,575
+dessin « C5 » @ 242,584
+dessin « B4 » @ 242,593
+dessin « A♯4 » @ 242,602
+dessin « A4 » @ 242,611
+dessin « G♯4 » @ 242,620
+dessin « G4 » @ 242,629
+dessin « F♯4 » @ 242,638
+dessin « F4 » @ 242,647
+dessin « E4 » @ 242,656
+dessin « D♯4 » @ 242,665
+dessin « D4 » @ 242,674
+dessin « C♯4 » @ 242,683
+dessin « C4 » @ 242,692
+dessin « B3 » @ 242,701
+dessin « A♯3 » @ 242,710
+dessin « A3 » @ 242,719
+dessin « G♯3 » @ 242,728
+dessin « G3 » @ 242,737
+dessin « F♯3 » @ 242,746
+dessin « F3 » @ 242,755
+dessin « E3 » @ 242,764
+dessin « D♯3 » @ 242,773
+dessin « D3 » @ 242,782
+dessin « C♯3 » @ 242,791
+dessin « C3 » @ 242,800
+dessin « B2 » @ 242,809
+dessin « A♯2 » @ 242,818
+dessin « A2 » @ 242,827
+dessin « G♯2 » @ 242,836
+dessin « G2 » @ 242,845
+dessin « F♯2 » @ 242,854
+dessin « F2 » @ 242,863
+dessin « E2 » @ 242,872
+dessin « D♯2 » @ 242,881
+dessin « D2 » @ 242,890
+dessin « C♯2 » @ 242,899
+dessin « C2 » @ 242,908
+dessin « B1 » [coupé] @ 242,915
+dessin « Notenraster: 1 noot » [5 en pointillé, pointillé @ 486,872, pointillé @ 576,764, pointillé @ 666,872, pointillé @ 846,872, pointillé @ 936,809, coupé] @ 1084,679
+texte « De bas Hoofdstuk 6/15 · Stap 2/3 · 2/2 · Makkelijk » @ 866,968
+icône (liste) « Hoofdstukken » @ 1769,969
+icône ⌃ @ 1863,969
+icône « Voorbeeld overgeslagen zonder te luisteren. Lees » ⌃ @ 960,1081
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

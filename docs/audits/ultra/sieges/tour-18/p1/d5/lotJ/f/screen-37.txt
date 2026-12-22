@@ -1,0 +1,52 @@
+Écran 37 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+icône (flèches en boucle) « A en boucle 1/1 » [désactivé] @ 307,144
+bouton « ? » @ 495,144
+icône « Partie : A » ▾ @ 121,240
+image ▾ @ 0,0
+bouton « Tous les pads » [coupé] @ 197,290
+texte « Caisse · Encore 2 cases en pointillé ici » @ 266,339
+bouton « 1 » [état « vide »] @ 67,398
+bouton [état « vide »] @ 124,398
+bouton [état « vide »] @ 182,398
+bouton [état « vide »] @ 240,398
+bouton « 2 » [état « vide, en pointillé : à toucher »] @ 298,398
+bouton [état « vide »] @ 356,398
+bouton [état « vide »] @ 414,398
+bouton [état « vide »] @ 472,398
+bouton « 3 » [état « vide »] @ 67,469
+bouton [état « vide »] @ 124,469
+bouton [état « vide »] @ 182,469
+bouton [état « vide »] @ 240,469
+bouton « 4 » [état « vide, en pointillé : à toucher »] @ 298,469
+bouton [état « vide »] @ 356,469
+bouton [état « vide »] @ 414,469
+bouton [état « vide »] @ 472,469
+texte « tout » @ 232,550
+texte « 1/2 » @ 326,550
+texte « 1/4 » @ 411,550
+texte « Remplir » @ 110,550
+icône « À toi : sur le pad « Caisse » (le « clac »), touche les cases en pointillé : les temps 2 et 4. Lire » ⌃ @ 198,724
+icône ⌃ @ 411,724
+icône ⌄ @ 483,724
+icône ← « Précédent » @ 60,835
+bouton (doigt qui touche) «   Y aller » @ 270,835
+icône → « Suivant » @ 480,835
+icône ■ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

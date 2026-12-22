@@ -1,0 +1,32 @@
+Écran 165 (1920x1200)
+dessin @ 960,36
+texte « Geluid van: Synth » @ 660,108
+texte « Sluiten » @ 1350,108
+texte « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » @ 958,177
+icône ← @ 540,246
+texte « Melodieën » @ 996,246
+bouton (éclair) (dents de scie) « Melodie Helder · aangehouden » @ 729,339
+bouton (éclair) (créneaux) « Vierkante melodie Hol · aangehouden » @ 1191,339
+bouton (éclair) (dents de scie) « Acidmelodie Helder · aangehouden » @ 729,442
+bouton (éclair) (dents de scie) « Supersaw Helder · dik » @ 1191,442
+bouton (éclair) (dents de scie) « Trancemelodie Helder · dik » @ 729,545
+bouton (éclair) (dents de scie) « Hoover Helder · dik » [sélectionné] @ 1191,545
+bouton (dé) « Willekeurig » @ 729,639
+bouton ★ « Bewaar dit geluid » @ 1191,639
+texte « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » @ 881,705
+titre « ECHTE INSTRUMENTEN » @ 672,754
+texte « Noot voor noot opgenomen. Eén keer downloaden (wifi aangeraden); tot dan speelt het spoor een synthgeluid. » @ 960,818
+bouton (touches de piano) « Vleugel Te downloaden: 11 MB » @ 729,914
+icône ▶ @ 906,914
+bouton (touches de piano) « Concertpiano Te downloaden: 16 MB » @ 1191,914
+icône ▶ @ 1368,914
+bouton (vagues) « Strijkers Te downloaden: 9 MB » @ 729,1022
+icône ▶ @ 906,1022
+bouton (vagues) « Pizzicato-strijkers Te downloaden: 2 MB » @ 1191,1022
+icône ▶ @ 1368,1022
+bouton (mégaphone) « Koperblazers Te downloaden: 6 MB » @ 729,1130
+icône ▶ @ 906,1130
+bouton (souffle) « Houtblazers Te downloaden: 7 MB » @ 1191,1130
+icône ▶ @ 1368,1130
+bouton « Harp Te downloaden: 4 MB » ♪ [coupé] @ 729,1195
+bouton « 808-bas Hij glijdt van noot naar noot, niets te downloaden » (barres de son) [coupé] @ 1191,1195

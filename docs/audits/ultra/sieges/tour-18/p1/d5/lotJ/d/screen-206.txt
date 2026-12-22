@@ -1,0 +1,6 @@
+Écran 206 (1920x1200)
+icône ← @ 444,60
+texte « Eenvoudig of Pro? » @ 996,60
+texte « De modus kiest ook het niveau van de tutorial. Je kunt altijd van modus wisselen met het label bovenaan. » @ 960,160
+bouton « Eenvoudig Om te beginnen: 5 tabbladen, grote knoppen en gewone woorden. Met de tutorial Eenvoudig » @ 679,1007
+bouton « Pro Je laatste keuze Om verder te gaan: alle gereedschappen, structuur, klanken, mix en live. Met de Pro-tutorial » @ 1240,1007

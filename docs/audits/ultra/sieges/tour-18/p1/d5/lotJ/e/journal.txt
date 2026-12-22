@@ -1,0 +1,708 @@
+#0 SIEGE lang=fr device=phone360 font=100 mode=pro theme=Night fresh=non gestes.max=250 lit=oui main=both amenee=tuto:house:5
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=598.4 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:house:5
+#0 AMENEE > touche 270 913 (launch_learn)
+#0 AMENEE > touche 270 950 (mode_card_pro)
+#0 AMENEE > touche 270 1105 (tuto_style_house)
+#0 AMENEE chapitres 1 à 4 construits dans le projet
+#0 AMENEE > touche 396 336 (tuto_chapters)
+#0 AMENEE > touche 270 1110 (tuto_quit)
+#0 AMENEE > touche 135 882 (tuto_resume)
+#0 AMENEE chapitres 1 à 4 cochés (11 étapes)
+#0 AMENEE > touche 396 465 (tuto_chapters)
+#0 AMENEE > touche 270 517 (tuto_chapter_4)
+#0 AMENEE prête (tab_Sons)
+#1 ROUTE tab_Sons | MODE pro | EMPREINTE 51ce71d173 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_hear done=11 chapters=1,2,3,4 playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT TARGET « ▸ Pourquoi ? » 332 x 20 dp (touch 332 x 48)
+#1 > touche 270 786
+#1 DOIGT tuto_listen «  Écouter l'exemple »
+#2 ROUTE tab_Sons | MODE pro | EMPREINTE 5069a58221 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_hear done=11 chapters=1,2,3,4 playing=false
+#2 SON Son : l'exemple du tuto joue (encore 3 s).
+#2 > touche 270 723
+#2 DOIGT tuto_why « ▸ Pourquoi ? »
+#3 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 816ce3834c | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#3 SON Son : l'exemple du tuto joue (encore 1 s).
+#3 LAYOUT TARGET « ▾ Pourquoi ? » 332 x 20 dp (touch 332 x 48)
+#3 > attends 4
+#4 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE dfc748f632 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#4 SON Son : rien ne joue.
+#4 > touche 212 534
+#4 DOIGT tuto_kit_download « Télécharger le kit House (4 Mo) »
+#5 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 402b940912 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#5 SON Son : rien ne joue.
+#5 > touche 445 870
+#5 DOIGT tuto_next « Suivant  »
+#6 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 4ce4f3b512 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « Batterie » drawn past its parent's edge (down, 16 dp shown of 20)
+#6 LAYOUT CUT « Voix » drawn past its parent's edge (down, 16 dp shown of 20)
+#6 LAYOUT CUT « Remix » drawn past its parent's edge (down, 16 dp shown of 20)
+#6 LAYOUT TARGET « Batterie 16 pads » 93 x 16 dp (touch 93 x 48)
+#6 LAYOUT TARGET « Voix Micro » 74 x 16 dp (touch 74 x 48)
+#6 LAYOUT TARGET « Remix Séparer » 87 x 16 dp (touch 87 x 48)
+#6 > touche 270 699
+#6 DOIGT tuto_need «   Créer la piste Basse »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE 19b6ea663a | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT CUT « À toi : crée la piste Basse et écris la mesure 1 (La, saut d'octave), « Copier » (mesure 2 en La, mesure 3 transposée sur Ré, le IV), puis la mesure 4 : encore Ré, et sa tourne Mi–Sol qui ramène à La. » ellipsized (« … »)
+#7 LAYOUT TARGET « La2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Sol♯2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Sol2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Fa♯2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Fa2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Mi2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Ré♯2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Ré2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Do♯2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Do2 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Si1 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « La♯1 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « La1 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Sol♯1 Jouer » 36 x 11 dp (touch 48 x 48)
+#7 > touche 108 691
+#7 DOIGT rien
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE eb5c511b87 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#8 SON Son : 1 note du synthé.
+#8 > touche 183 691
+#8 DOIGT rien
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE 048f2067e3 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#9 SON Son : 1 note du synthé.
+#9 > touche 259 531
+#9 DOIGT rien
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 034536affe | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#10 SON Son : 1 note du synthé.
+#10 > touche 138 954
+#10 DOIGT thumb_undo « Annuler la dernière action »
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE 0df6196668 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 259 499
+#11 DOIGT rien
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE 4407d1df54 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#12 SON Son : 1 note du synthé.
+#12 > touche 309 691
+#12 DOIGT rien
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE c224a71c10 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#13 SON Son : 1 note du synthé.
+#13 > touche 384 691
+#13 DOIGT rien
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE 460728caab | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#14 SON Son : 1 note du synthé.
+#14 > touche 460 499
+#14 DOIGT rien
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE c5a998f835 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#15 SON Son : 1 note du synthé.
+#15 > touche 430 384
+#15 DOIGT tuto_roll_copy « Copier »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 1de9c3f166 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT TARGET « Sol1 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Fa♯1 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Fa1 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Mi1 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Ré♯1 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Ré1 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Do♯1 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Do1 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « Si0 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « La♯0 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 LAYOUT TARGET « La0 Jouer » 36 x 11 dp (touch 48 x 48)
+#16 > touche 384 595
+#16 DOIGT rien
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE fcce5407ac | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#17 SON Son : 1 note du synthé.
+#17 > touche 460 547
+#17 DOIGT rien
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 4d03b2253b | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#18 SON Son : 1 note du synthé.
+#18 > touche 430 384
+#18 DOIGT tuto_roll_copy « Copier »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE 4aa70f0646 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#19 SON Son : rien ne joue.
+#19 > appui-long 321 627
+#19 DOIGT rien
+#20 ROUTE dialogue:roll_note_menu | MODE pro | EMPREINTE 07c68a2fe1 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#20 SON Son : rien ne joue.
+#20 > retour
+#20 RETOUR
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 8a6acce66c | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#21 SON Son : rien ne joue.
+#21 > glisse 344 627 384 627
+#21 DOIGT rien
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 80260d74ba | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#22 SON Son : rien ne joue.
+#22 > glisse 372 702 398 702
+#22 DOIGT rien
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 80260d74ba | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#23 SON Son : rien ne joue.
+#23 > glisse 270 660 270 420
+#23 DOIGT rien
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 0631ff40de | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT TARGET « Sol♯0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Sol0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Fa♯0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Fa0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Mi0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Ré♯0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Ré0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Do♯0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 LAYOUT TARGET « Do0 Jouer » 36 x 11 dp (touch 48 x 48)
+#24 > glisse 270 460 270 320
+#24 DOIGT tuto_notes_left « Basse · mesure 4/8 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 9142dc1de9 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#25 SON Son : rien ne joue.
+#25 > glisse 60 382 60 180
+#25 DOIGT rien (texte « mes. »)
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE c1f49cf596 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 350 491
+#26 DOIGT rien
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE c1f49cf596 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#27 SON Son : rien ne joue.
+#27 > glisse 60 650 60 400
+#27 DOIGT roll_key_28 « Mi0 »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE b92ab36025 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#28 SON Son : 1 note du synthé.
+#28 > glisse 510 690 510 370
+#28 DOIGT rien
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE b56b9611b4 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#29 SON Son : rien ne joue.
+#29 > glisse 350 535 350 565
+#29 DOIGT rien
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE b56b9611b4 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#30 SON Son : rien ne joue.
+#30 > glisse 510 370 510 530
+#30 DOIGT rien
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE 5868a6ad5c | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 212 436
+#31 DOIGT rien
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE a7f52399b1 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 350 436
+#32 DOIGT rien
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE a7f52399b1 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 350 436
+#33 DOIGT rien
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE a7f52399b1 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#34 SON Son : rien ne joue.
+#34 RIEN NE CHANGE (3 écrans identiques)
+#34 > touche 350 436
+#34 DOIGT rien
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE a7f52399b1 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 211 436
+#35 DOIGT rien
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE e39dee15a6 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#36 SON Son : 1 note du synthé.
+#36 > touche 334 436
+#36 DOIGT rien
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE fa58d843ab | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 145 436
+#37 DOIGT rien
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE fa58d843ab | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=12 chapters=1,2,3,4 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 337 436
+#38 DOIGT rien
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE e39dee15a6 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=false
+#39 SON Son : 1 note du synthé.
+#39 > touche 487 114
+#39 DOIGT top_play « Jouer cette partie »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 9709372a21 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_do done=13 chapters=1,2,3,4,5 playing=true
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 401 870
+#40 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 839c0f2031 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_sub done=13 chapters=1,2,3,4,5 playing=true
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 270 699
+#41 DOIGT tuto_need «   Copier la basse une octave plus bas »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE ce7f56746e | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_sub done=14 chapters=1,2,3,4,5 playing=true
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 409 870
+#42 DOIGT tuto_next_big « Étape suivante  »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE ff2956d698 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 270 699
+#43 DOIGT tuto_do «   Y aller »
+#44 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE a80393f646 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 294 694
+#44 DOIGT fx_preset_pump « Pompe »
+#45 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 047d5cc4bd | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 270 180
+#45 DOIGT fx_chip_5_0 « 1. Pompe »
+#46 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 7036de868b | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#46 SON Son : la musique du projet joue en boucle.
+#46 > glisse 230 462 280 462
+#46 DOIGT fxp_5_0_1 « Relâche »
+#47 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 98a0ba5368 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 434 1098
+#47 DOIGT fx_close « Fermer »
+#48 ROUTE console/tab_Mix | MODE pro | EMPREINTE 9be701e315 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT CUT « À toi : dans Mix, mets l'effet « Pompe » sur la piste Sub, puis sur la piste Basse : elles se baissent à chaque kick (sidechain). » ellipsized (« … »)
+#48 > touche 324 335
+#48 DOIGT strip_more_2 « Basse »
+#49 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2b7f46fb62 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT OVERLAP « Basse » over the touchable « Fermer le panneau » (64 x 28 dp)
+#49 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#49 LAYOUT OVERLAP « Muet » over the touchable « Fermer le panneau » (34 x 20 dp)
+#49 LAYOUT OVERLAP « Solo » over the touchable « Fermer le panneau » (31 x 20 dp)
+#49 LAYOUT OVERLAP « Volume » over the touchable « Fermer le panneau » (57 x 24 dp)
+#49 LAYOUT OVERLAP « +0,0 dB » over the touchable « Fermer le panneau » (54 x 17 dp)
+#49 LAYOUT OVERLAP « Place » over the touchable « Fermer le panneau » (41 x 24 dp)
+#49 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#49 LAYOUT OVERLAP « Centre » over the touchable « Fermer le panneau » (45 x 17 dp)
+#49 LAYOUT OVERLAP «  Ce qui joue » over the touchable « Fermer le panneau » (74 x 20 dp)
+#49 LAYOUT OVERLAP «  Courbes » over the touchable « Fermer le panneau » (62 x 20 dp)
+#49 LAYOUT OVERLAP « Effets » over the touchable « Fermer le panneau » (39 x 20 dp)
+#49 LAYOUT OVERLAP « Effets en place : 1 sur 8 » over the touchable « Fermer le panneau » (156 x 20 dp)
+#49 LAYOUT OVERLAP « 1. EQ paramétrique » over the touchable « Fermer le panneau » (128 x 20 dp)
+#49 LAYOUT OVERLAP «   Ajouter un effet » over the touchable « Fermer le panneau » (112 x 20 dp)
+#49 LAYOUT OVERLAP « Ambiances toutes prêtes » over the touchable « Fermer le panneau » (169 x 20 dp)
+#49 LAYOUT OVERLAP « Pour : Basse » over the touchable « Fermer le panneau » (86 x 20 dp)
+#49 LAYOUT OVERLAP « Favoris » over the touchable « Fermer le panneau » (50 x 20 dp)
+#49 LAYOUT OVERLAP « Ambiance » over the touchable « Fermer le panneau » (69 x 20 dp)
+#49 LAYOUT OVERLAP « Style : » over the touchable « Fermer le panneau » (38 x 18 dp)
+#49 LAYOUT OVERLAP « Acide » over the touchable « Fermer le panneau » (39 x 20 dp)
+#49 LAYOUT OVERLAP « Techno » over the touchable « Fermer le panneau » (51 x 20 dp)
+#49 LAYOUT OVERLAP « DnB » over the touchable « Fermer le panneau » (28 x 20 dp)
+#49 LAYOUT OVERLAP « Dubstep » over the touchable « Fermer le panneau » (32 x 20 dp)
+#49 > touche 270 877
+#49 DOIGT fx_add_2 «   Ajouter un effet »
+#50 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d314d78c07 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT OVERLAP «   Fermer la liste des effets » over the touchable « Fermer le panneau » (173 x 20 dp)
+#50 LAYOUT OVERLAP « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » over the touchable « Fermer le panneau » (324 x 36 dp)
+#50 LAYOUT OVERLAP « Distorsion & couleur » over the touchable « Fermer le panneau » (139 x 20 dp)
+#50 LAYOUT OVERLAP « Égaliseur » over the touchable « Fermer le panneau » (64 x 20 dp)
+#50 LAYOUT OVERLAP « Saturation » over the touchable « Fermer le panneau » (71 x 20 dp)
+#50 LAYOUT OVERLAP « Bitcrusher » over the touchable « Fermer le panneau » (71 x 20 dp)
+#50 LAYOUT OVERLAP « EQ paramétrique » over the touchable « Fermer le panneau » (114 x 20 dp)
+#50 > glisse 270 1000 270 300
+#50 DOIGT rien
+#51 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 76f805175d | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT OVERLAP « Vieux vinyle » over the touchable « Fermer le panneau » (84 x 20 dp)
+#51 LAYOUT OVERLAP « Talkie-walkie » over the touchable « Fermer le panneau » (92 x 20 dp)
+#51 LAYOUT OVERLAP « Distorsion » over the touchable « Fermer le panneau » (71 x 20 dp)
+#51 LAYOUT OVERLAP « Basse audible » over the touchable « Fermer le panneau » (96 x 20 dp)
+#51 LAYOUT OVERLAP « Filtres & mouvement » over the touchable « Fermer le panneau » (139 x 20 dp)
+#51 LAYOUT OVERLAP « Chorus » over the touchable « Fermer le panneau » (50 x 20 dp)
+#51 LAYOUT OVERLAP « Filtre » over the touchable « Fermer le panneau » (34 x 20 dp)
+#51 LAYOUT OVERLAP « Flanger » over the touchable « Fermer le panneau » (51 x 20 dp)
+#51 LAYOUT OVERLAP « Phaser » over the touchable « Fermer le panneau » (48 x 20 dp)
+#51 LAYOUT OVERLAP « Trémolo » over the touchable « Fermer le panneau » (56 x 20 dp)
+#51 LAYOUT OVERLAP « Wah-wah » over the touchable « Fermer le panneau » (66 x 20 dp)
+#51 LAYOUT OVERLAP « Auto-pan » over the touchable « Fermer le panneau » (65 x 20 dp)
+#51 LAYOUT OVERLAP « Wobble » over the touchable « Fermer le panneau » (52 x 20 dp)
+#51 LAYOUT OVERLAP « Espace » over the touchable « Fermer le panneau » (50 x 20 dp)
+#51 LAYOUT OVERLAP « Élargisseur » over the touchable « Fermer le panneau » (77 x 20 dp)
+#51 LAYOUT OVERLAP « Écho » over the touchable « Fermer le panneau » (34 x 20 dp)
+#51 LAYOUT OVERLAP « Écho ping-pong » over the touchable « Fermer le panneau » (110 x 20 dp)
+#51 LAYOUT OVERLAP « Réverbe » over the touchable « Fermer le panneau » (55 x 20 dp)
+#51 > glisse 510 1000 510 300
+#51 DOIGT rien
+#52 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1c8669e018 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=14 chapters=1,2,3,4,5 playing=true
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT OVERLAP « Dynamique » over the touchable « Fermer le panneau » (77 x 20 dp)
+#52 LAYOUT OVERLAP « Compresseur » over the touchable « Fermer le panneau » (92 x 20 dp)
+#52 LAYOUT OVERLAP « Pompe » over the touchable « Fermer le panneau » (48 x 20 dp)
+#52 LAYOUT OVERLAP « Noise gate » over the touchable « Fermer le panneau » (73 x 20 dp)
+#52 LAYOUT OVERLAP « OTT multibande » over the touchable « Fermer le panneau » (110 x 20 dp)
+#52 LAYOUT OVERLAP « Écrêteur doux » over the touchable « Fermer le panneau » (95 x 20 dp)
+#52 LAYOUT OVERLAP « Créatifs » over the touchable « Fermer le panneau » (54 x 20 dp)
+#52 LAYOUT OVERLAP « Robot » over the touchable « Fermer le panneau » (40 x 20 dp)
+#52 LAYOUT OVERLAP « Hachoir » over the touchable « Fermer le panneau » (54 x 20 dp)
+#52 LAYOUT OVERLAP « Décalage de fréquence » over the touchable « Fermer le panneau » (156 x 20 dp)
+#52 LAYOUT OVERLAP « Arrêt de bande » over the touchable « Fermer le panneau » (100 x 20 dp)
+#52 > touche 317 566
+#52 DOIGT fx_pick_2_PUMP « Pompe »
+#53 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 5a7824547c | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT OVERLAP « 2. Pompe » over the touchable « Fermer le panneau » (65 x 20 dp)
+#53 LAYOUT OVERLAP « Profondeur » over the touchable « Fermer le panneau » (74 x 20 dp)
+#53 LAYOUT OVERLAP « 70 % » over the touchable « Fermer le panneau » (37 x 17 dp)
+#53 LAYOUT OVERLAP « Relâche » over the touchable « Fermer le panneau » (52 x 20 dp)
+#53 LAYOUT OVERLAP « 135 ms » over the touchable « Fermer le panneau » (53 x 17 dp)
+#53 LAYOUT OVERLAP « Déclenche » over the touchable « Fermer le panneau » (69 x 20 dp)
+#53 LAYOUT OVERLAP « Grosse caisse » over the touchable « Fermer le panneau » (97 x 17 dp)
+#53 LAYOUT OVERLAP « Réagit à » over the touchable « Fermer le panneau » (54 x 20 dp)
+#53 LAYOUT OVERLAP « Les coups de la grille » over the touchable « Fermer le panneau » (145 x 17 dp)
+#53 LAYOUT OVERLAP « Distorsion » over the touchable « Fermer le panneau » (71 x 18 dp)
+#53 LAYOUT OVERLAP « Basse audible » over the touchable « Fermer le panneau » (96 x 18 dp)
+#53 > touche 461 108
+#53 DOIGT strip_sheet_close « Fermer »
+#54 ROUTE console/tab_Mix | MODE pro | EMPREINTE 61d5646778 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 160 1050
+#54 DOIGT tab_Sons « Sons »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE d31817795e | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 222 258
+#55 DOIGT track_0 « Basse »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 6704763f02 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « ronde » 4.25:1 (needs 4.5:1, 12 sp)
+#56 > touche 375 258
+#56 DOIGT track_sound_0 « Changer le son de Basse »
+#57 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 49c4c12ebb | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT OVERLAP « Son de : Synthé » over the touchable « Fermer le panneau » (167 x 28 dp)
+#57 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (317 x 36 dp)
+#57 LAYOUT OVERLAP « Basses » over the touchable « Fermer le panneau » (55 x 24 dp)
+#57 LAYOUT OVERLAP « Basse ronde » over the touchable « Fermer le panneau » (84 x 17 dp)
+#57 LAYOUT OVERLAP « Scie · tenu » over the touchable « Fermer le panneau » (64 x 16 dp)
+#57 LAYOUT OVERLAP « Basse sub » over the touchable « Fermer le panneau » (70 x 17 dp)
+#57 LAYOUT OVERLAP « Triangle · tenu » over the touchable « Fermer le panneau » (86 x 16 dp)
+#57 LAYOUT OVERLAP « Basse reese » over the touchable « Fermer le panneau » (82 x 17 dp)
+#57 LAYOUT OVERLAP « Reese moderne » over the touchable « Fermer le panneau » (105 x 17 dp)
+#57 LAYOUT OVERLAP « Scie · 5 voix · tenu » over the touchable « Fermer le panneau » (109 x 16 dp)
+#57 LAYOUT OVERLAP « Basse wobble » over the touchable « Fermer le panneau » (94 x 17 dp)
+#57 LAYOUT OVERLAP « Basse qui parle » over the touchable « Fermer le panneau » (104 x 17 dp)
+#57 LAYOUT OVERLAP « Basse growl » over the touchable « Fermer le panneau » (83 x 17 dp)
+#57 LAYOUT OVERLAP « Scie · 3 voix · tenu » over the touchable « Fermer le panneau » (110 x 16 dp)
+#57 LAYOUT OVERLAP « Reese DnB » over the touchable « Fermer le panneau » (72 x 17 dp)
+#57 LAYOUT OVERLAP « Basse riddim » over the touchable « Fermer le panneau » (88 x 17 dp)
+#57 LAYOUT OVERLAP « Carré · tenu » over the touchable « Fermer le panneau » (70 x 14 dp)
+#57 > glisse 300 1050 300 300
+#57 DOIGT synth_sounds_7 « Reese DnB »
+#58 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 6303f9b137 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT OVERLAP « Carré · tenu » over the touchable « Fermer le panneau » (70 x 16 dp)
+#58 LAYOUT OVERLAP « Basse neuro » over the touchable « Fermer le panneau » (84 x 17 dp)
+#58 LAYOUT OVERLAP « Sub pur » over the touchable « Fermer le panneau » (53 x 17 dp)
+#58 LAYOUT OVERLAP « Basse roulante » over the touchable « Fermer le panneau » (100 x 17 dp)
+#58 LAYOUT OVERLAP « Basse pluck » over the touchable « Fermer le panneau » (82 x 17 dp)
+#58 LAYOUT OVERLAP « Scie · court » over the touchable « Fermer le panneau » (69 x 16 dp)
+#58 LAYOUT OVERLAP « 808 synthé » over the touchable « Fermer le panneau » (76 x 17 dp)
+#58 LAYOUT OVERLAP « Donk » over the touchable « Fermer le panneau » (35 x 17 dp)
+#58 LAYOUT OVERLAP « Triangle · court » over the touchable « Fermer le panneau » (91 x 16 dp)
+#58 LAYOUT OVERLAP « Sub chaud » over the touchable « Fermer le panneau » (72 x 17 dp)
+#58 > glisse 300 1050 300 300
+#58 DOIGT rien
+#59 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 10b0fc2b67 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT OVERLAP « Scie · court » over the touchable « Fermer le panneau » (69 x 14 dp)
+#59 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (70 x 20 dp)
+#59 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (96 x 20 dp)
+#59 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (323 x 36 dp)
+#59 LAYOUT OVERLAP « INSTRUMENTS RÉELS » over the touchable « Fermer le panneau » (147 x 16 dp)
+#59 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (327 x 54 dp)
+#59 LAYOUT OVERLAP « Piano à queue » over the touchable « Fermer le panneau » (95 x 17 dp)
+#59 LAYOUT OVERLAP « À télécharger : 11 Mo » over the touchable « Fermer le panneau » (124 x 16 dp)
+#59 LAYOUT OVERLAP « Piano de concert » over the touchable « Fermer le panneau » (114 x 17 dp)
+#59 LAYOUT OVERLAP « À télécharger : 16 Mo » over the touchable « Fermer le panneau » (127 x 16 dp)
+#59 LAYOUT OVERLAP « Cordes » over the touchable « Fermer le panneau » (48 x 17 dp)
+#59 LAYOUT OVERLAP « À télécharger : 9 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#59 LAYOUT OVERLAP « Cordes pizzicato » over the touchable « Fermer le panneau » (114 x 17 dp)
+#59 LAYOUT OVERLAP « À télécharger : 2 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#59 LAYOUT OVERLAP « Cuivres » over the touchable « Fermer le panneau » (52 x 9 dp)
+#59 > retour
+#59 RETOUR
+#59 DIALOGUE 0.4 s
+#60 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE d5547c4873 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (327 x 51 dp)
+#60 LAYOUT OVERLAP « Cuivres » over the touchable « Fermer le panneau » (52 x 17 dp)
+#60 LAYOUT OVERLAP « À télécharger : 6 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#60 LAYOUT OVERLAP « Bois » over the touchable « Fermer le panneau » (30 x 17 dp)
+#60 LAYOUT OVERLAP « À télécharger : 7 Mo » over the touchable « Fermer le panneau » (120 x 16 dp)
+#60 LAYOUT OVERLAP « Harpe » over the touchable « Fermer le panneau » (41 x 17 dp)
+#60 LAYOUT OVERLAP « À télécharger : 4 Mo » over the touchable « Fermer le panneau » (121 x 16 dp)
+#60 LAYOUT OVERLAP « Basse 808 » over the touchable « Fermer le panneau » (71 x 17 dp)
+#60 LAYOUT OVERLAP « Elle glisse d'une note à l'autre, rien à télécharger » over the touchable « Fermer le panneau » (220 x 32 dp)
+#60 LAYOUT OVERLAP « Enregistrements : Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domaine public), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Fermer le panneau » (313 x 72 dp)
+#60 > touche 302 258
+#60 DOIGT rien
+#60 DIALOGUE 0.2 s
+#61 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE d5547c4873 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#61 SON Son : la musique du projet joue en boucle.
+#61 > retour
+#61 RETOUR
+#61 DIALOGUE 0.3 s
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 4ed1091898 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 375 258
+#62 DOIGT track_sound_0 « Changer le son de Basse »
+#63 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 49c4c12ebb | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#63 SON Son : la musique du projet joue en boucle.
+#63 > retour
+#63 RETOUR
+#63 DIALOGUE 0.2 s
+#64 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 9105a1b202 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#64 SON Son : la musique du projet joue en boucle.
+#64 LAYOUT OVERLAP « Chercher un son (caisse, conga, sirène…) » over the touchable « Fermer le panneau » (190 x 48 dp)
+#64 LAYOUT OVERLAP « 16 sons » over the touchable « Fermer le panneau » (45 x 18 dp)
+#64 LAYOUT OVERLAP « Leads » over the touchable « Fermer le panneau » (47 x 24 dp)
+#64 LAYOUT OVERLAP « 6 sons » over the touchable « Fermer le panneau » (40 x 18 dp)
+#64 LAYOUT OVERLAP « Nappes » over the touchable « Fermer le panneau » (59 x 24 dp)
+#64 LAYOUT OVERLAP « 4 sons » over the touchable « Fermer le panneau » (40 x 18 dp)
+#64 LAYOUT OVERLAP « Pluck » over the touchable « Fermer le panneau » (43 x 24 dp)
+#64 LAYOUT OVERLAP « Claviers » over the touchable « Fermer le panneau » (63 x 24 dp)
+#64 LAYOUT OVERLAP « 2 sons » over the touchable « Fermer le panneau » (40 x 18 dp)
+#64 LAYOUT OVERLAP « Effets » over the touchable « Fermer le panneau » (44 x 24 dp)
+#64 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (327 x 18 dp)
+#64 > touche 270 288
+#64 DOIGT synth_sounds_search « Chercher un son (caisse, conga, sirène…) »
+#64 DIALOGUE 0.3 s
+#65 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 9105a1b202 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#65 SON Son : la musique du projet joue en boucle.
+#65 > ecris orgue
+#65 DIALOGUE 0.3 s
+#66 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 31bfbdaa0c | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT OVERLAP « Orgue » over the touchable « Fermer le panneau » (41 x 17 dp)
+#66 LAYOUT OVERLAP « Cuivres » over the touchable « Fermer le panneau » (52 x 7 dp)
+#66 > touche 270 367
+#66 DOIGT synth_sounds_30 « Orgue »
+#66 DIALOGUE 0.3 s
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 8b2b889ef2 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#67 SON Son : la musique du projet joue en boucle.
+#67 LAYOUT OVERLAP « A » over the touchable « Fermer » (11 x 20 dp)
+#67 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#67 LAYOUT OVERLAP « Annuler » over the touchable « Arrêter Arrêter » (35 x 20 dp)
+#67 LAYOUT CONTRAST « cette partie » 4.18:1 (needs 4.5:1, 11 sp)
+#67 LAYOUT LABEL « done_bar » touchable without text nor description
+#67 > touche 461 108
+#67 DOIGT top_play « Arrêter »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 02b020ee1c | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 218 954
+#68 DOIGT thumb_redo « Rétablir »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE d2b8fc1fa6 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 302 258
+#69 DOIGT track_0 « Basse »
+#70 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 0c5b9d459e | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 210 483
+#70 DOIGT track_menu_settings « Régler le son (filtre, enveloppe…) »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE ee6855a895 | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#71 SON Son : la musique du projet joue en boucle.
+#71 LAYOUT CONTRAST « Résonance » 4.39:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT LABEL « knob_8 » long press without text nor description
+#71 LAYOUT LABEL « knob_9 » long press without text nor description
+#71 > glisse 358 666 260 666
+#71 DOIGT dans:synth « Coupure »
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE c2b7774f6a | project=p-8cd5aec0 tuto=house/Pro active=true step=bass_pump done=15 chapters=1,2,3,4,5,6 playing=true
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 401 870
+#72 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 98ea650563 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_hear done=15 chapters=1,2,3,4,5,6 playing=true
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 270 786
+#73 DOIGT tuto_listen «  Écouter l'exemple »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE 2f1092c705 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_hear done=15 chapters=1,2,3,4,5,6 playing=false
+#74 SON Son : l'exemple du tuto joue (encore 3 s).
+#74 > attends 6
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE 665be4d28d | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_hear done=16 chapters=1,2,3,4,5,6 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 445 870
+#75 DOIGT tuto_next « Suivant  »
+#76 ROUTE tuto_panel/tab_Sons | MODE pro | EMPREINTE 438ca2862f | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#76 SON Son : rien ne joue.
+#76 > touche 270 699
+#76 DOIGT tuto_need «   Créer la piste Accords »
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE d41da56ac0 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#77 SON Son : rien ne joue.
+#77 LAYOUT CUT « À toi : crée la piste Accords et écris les stabs, sans fondamentale (la basse l'a) : Am9 = Do Mi Sol Si (mesures 1-2), D9 = Do Mi Fa♯ La (mesures 3-4). Deux notes restent, deux bougent : le « voice leading » des pianistes. Le rythme évite le 1er temps ; la mesure 4 varie pour fermer la phrase. » ellipsized (« … »)
+#77 > glisse 510 360 510 700
+#77 DOIGT rien
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE 19c539cb1a | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT TARGET « Mi4 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Ré♯4 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Ré4 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Do♯4 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Do4 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Si3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « La♯3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « La3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Sol♯3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Sol3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Fa♯3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Fa3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Mi3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Ré♯3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Ré3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Do♯3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Do3 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 LAYOUT TARGET « Si2 Jouer » 36 x 11 dp (touch 48 x 48)
+#78 > touche 158 614
+#78 DOIGT rien
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE cb72e0eddc | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#79 SON Son : 4 notes du synthé.
+#79 LAYOUT TARGET « La♯4 Jouer » 36 x 11 dp (touch 48 x 48)
+#79 LAYOUT TARGET « La4 Jouer » 36 x 11 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Sol♯4 Jouer » 36 x 11 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Sol4 Jouer » 36 x 11 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Fa♯4 Jouer » 36 x 11 dp (touch 48 x 48)
+#79 LAYOUT TARGET « Fa4 Jouer » 36 x 11 dp (touch 48 x 48)
+#79 > touche 158 550
+#79 DOIGT rien
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE 7b888d0ece | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 158 502
+#80 DOIGT rien
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE 7b888d0ece | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 158 438
+#81 DOIGT rien
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE 7b888d0ece | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#82 SON Son : rien ne joue.
+#82 RIEN NE CHANGE (3 écrans identiques)
+#82 > touche 259 646
+#82 DOIGT rien
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE 4975fc1109 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#83 SON Son : 4 notes du synthé.
+#83 > touche 359 646
+#83 DOIGT rien
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 05b9d8b1a4 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=16 chapters=1,2,3,4,5,6 playing=false
+#84 SON Son : 4 notes du synthé.
+#84 > touche 410 646
+#84 DOIGT rien
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE 83152c43b0 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_do done=17 chapters=1,2,3,4,5,6 playing=false
+#85 SON Son : 4 notes du synthé.
+#85 > touche 270 870
+#85 DOIGT tuto_next_folded « Réussi »
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 99d688cf29 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#86 SON Son : rien ne joue.
+#86 LAYOUT TARGET « La♯2 Jouer » 36 x 11 dp (touch 48 x 48)
+#86 > touche 483 702
+#86 DOIGT tuto_fold_down
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE a95ec179c6 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 270 870
+#87 DOIGT tuto_need_folded « Copier sur les mesures suivantes »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE c2b100505d | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#88 SON Son : rien ne joue.
+#88 LAYOUT CUT « À toi : touche « Copier sur les mesures suivantes », puis fais les mesures 3 et 4 : un autre accord, celui de Ré. » ellipsized (« … »)
+#88 > touche 158 371
+#88 DOIGT rien
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE 27a5475826 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#89 SON Son : 2 notes du synthé.
+#89 > touche 259 371
+#89 DOIGT rien
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 6efe097d16 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#90 SON Son : 2 notes du synthé.
+#90 > touche 359 371
+#90 DOIGT rien
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 11286fc844 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#91 SON Son : 2 notes du synthé.
+#91 > touche 410 371
+#91 DOIGT rien
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE b0452986fa | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#92 SON Son : 2 notes du synthé.
+#92 > glisse 510 380 510 700
+#92 DOIGT rien
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE 94154f1587 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 270 383
+#93 DOIGT tuto_notes_left « Accords · mesure 3/8 »
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE 23776f9cfc | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 158 531
+#94 DOIGT rien
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 8076a470a4 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#95 SON Son : 4 notes du synthé.
+#95 > touche 259 531
+#95 DOIGT rien
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE 26b2028dbc | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#96 SON Son : 4 notes du synthé.
+#96 > touche 309 531
+#96 DOIGT rien
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE daa510a82c | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#97 SON Son : 4 notes du synthé.
+#97 > touche 410 531
+#97 DOIGT rien
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE 589cc09d41 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#98 SON Son : 4 notes du synthé.
+#98 > touche 460 531
+#98 DOIGT rien
+#99 ROUTE tab_Sons | MODE pro | EMPREINTE b10735e8a9 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#99 SON Son : 4 notes du synthé.
+#99 > touche 430 383
+#99 DOIGT tuto_roll_copy « Copier »
+#100 ROUTE tab_Sons | MODE pro | EMPREINTE 5a57f37578 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 487 104
+#100 DOIGT top_play « Jouer cette partie »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE c23005519f | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#101 SON Son : la musique du projet joue en boucle.
+#101 > touche 468 258
+#101 DOIGT track_sound_2 « Changer le son de Accords »
+#102 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 4d59d2a160 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#102 SON Son : la musique du projet joue en boucle.
+#102 LAYOUT OVERLAP « Son de : Accords » over the touchable « Fermer le panneau » (179 x 28 dp)
+#102 LAYOUT OVERLAP « Lead » over the touchable « Fermer le panneau » (33 x 17 dp)
+#102 LAYOUT OVERLAP « Lead carré » over the touchable « Fermer le panneau » (71 x 17 dp)
+#102 LAYOUT OVERLAP « Lead acide » over the touchable « Fermer le panneau » (73 x 17 dp)
+#102 LAYOUT OVERLAP « Supersaw » over the touchable « Fermer le panneau » (68 x 17 dp)
+#102 LAYOUT OVERLAP « Scie · 7 voix · tenu » over the touchable « Fermer le panneau » (109 x 16 dp)
+#102 LAYOUT OVERLAP « Lead trance » over the touchable « Fermer le panneau » (79 x 17 dp)
+#102 LAYOUT OVERLAP « Scie · 4 voix · tenu » over the touchable « Fermer le panneau » (110 x 16 dp)
+#102 LAYOUT OVERLAP « Hoover » over the touchable « Fermer le panneau » (49 x 17 dp)
+#102 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (327 x 50 dp)
+#102 > touche 60 264
+#102 DOIGT synth_sounds_back
+#102 DIALOGUE 0.2 s
+#103 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE cf4d9b7ab3 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#103 SON Son : la musique du projet joue en boucle.
+#103 > touche 270 799
+#103 DOIGT synth_sounds_folder_Claviers « Claviers »
+#103 DIALOGUE 0.2 s
+#104 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE b8cb1b2e89 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#104 SON Son : la musique du projet joue en boucle.
+#104 LAYOUT OVERLAP « Claviers » over the touchable « Fermer le panneau » (64 x 24 dp)
+#104 LAYOUT OVERLAP « Piano électrique » over the touchable « Fermer le panneau » (109 x 17 dp)
+#104 LAYOUT OVERLAP « À télécharger : 2 Mo » over the touchable « Fermer le panneau » (121 x 3 dp)
+#104 LAYOUT CONTRAST « À télécharger : 2 Mo » 1.26:1 (needs 4.5:1, 12 sp)
+#104 > glisse 270 1000 270 300
+#104 DOIGT rien
+#104 DIALOGUE 0.2 s
+#105 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE d5547c4873 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#105 SON Son : la musique du projet joue en boucle.
+#105 > touche 240 208
+#105 DOIGT real_instrument_piano_salamander « Piano à queue »
+#105 DIALOGUE 0.3 s
+#106 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 47b2dba5c8 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#106 SON Son : la musique du projet joue en boucle.
+#106 LAYOUT OVERLAP « Téléchargement… 0 % » over the touchable « Fermer le panneau » (136 x 16 dp)
+#106 > attends 10
+#106 DIALOGUE 1.2 s
+#107 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 00b0f8797d | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#107 SON Son : la musique du projet joue en boucle.
+#107 LAYOUT OVERLAP « Un vrai piano à queue, enregistré note par note » over the touchable « Fermer le panneau » (197 x 32 dp)
+#107 > retour
+#107 RETOUR
+#107 DIALOGUE 0.2 s
+#108 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE bf28c47652 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#108 SON Son : la musique du projet joue en boucle.
+#108 LAYOUT OVERLAP « Pluck » over the touchable « Fermer le panneau » (43 x 7 dp)
+#108 > retour
+#108 RETOUR
+#108 DIALOGUE 0.2 s
+#109 ROUTE tab_Sons | MODE pro | EMPREINTE ae03723d50 | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#109 SON Son : la musique du projet joue en boucle.
+#109 > touche 468 258
+#109 DOIGT track_sound_2 « Changer le son de Accords »
+#110 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 688610cf9a | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#110 SON Son : la musique du projet joue en boucle.
+#110 > touche 270 355
+#110 DOIGT synth_sounds_30 « Orgue »
+#111 ROUTE tab_Sons | MODE pro | EMPREINTE 9dd969e77c | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#111 SON Son : la musique du projet joue en boucle.
+#111 > touche 461 108
+#111 DOIGT top_play « Arrêter »
+#112 ROUTE tab_Sons | MODE pro | EMPREINTE 9e3c4810de | project=p-8cd5aec0 tuto=house/Pro active=true step=pad_end done=18 chapters=1,2,3,4,5,6,7 playing=true
+#112 SON Son : la musique du projet joue en boucle.
+#112 > fin
+#112 BENCH-VERDICT ok where=seat.fin
+#112 FIN : fin

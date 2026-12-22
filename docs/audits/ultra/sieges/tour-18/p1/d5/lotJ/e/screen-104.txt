@@ -1,0 +1,22 @@
+Écran 104 (540x1170)
+dessin @ 270,36
+texte « Son de : Accords » @ 158,108
+texte « Fermer » @ 461,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 270,186
+icône ← @ 60,264
+texte « Claviers » @ 306,264
+bouton (touches de piano) (créneaux) « Orgue Carré · tenu » @ 270,355
+bouton (touches de piano) (zigzag) « Piano électrique Triangle · tenu » @ 270,454
+bouton (dé) « Au hasard » @ 144,546
+bouton ★ « Garder ce son » @ 396,546
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 270,621
+titre « INSTRUMENTS RÉELS » @ 152,675
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 270,739
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 270,840
+icône ▶ @ 468,840
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 270,948
+icône ▶ @ 468,948
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 270,1056
+icône ▶ @ 468,1056
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » [coupé] @ 270,1143
+icône ▶ [coupé] @ 468,1152

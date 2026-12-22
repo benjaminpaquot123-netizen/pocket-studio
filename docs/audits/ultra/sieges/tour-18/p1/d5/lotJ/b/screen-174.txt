@@ -1,0 +1,13 @@
+Écran 174 (588x1278)
+icône ← @ 60,48
+texte « J'apprends » @ 203,48
+texte « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,168
+texte « Tuto Trap (Pro) en cours dans le morceau « Mon projet 2 ». » @ 294,311
+texte « Tuto Acid techno (Pro) en cours dans le morceau « Mon projet 1 ». » @ 294,399
+texte « Un autre style ou un autre niveau part dans un nouveau morceau : celui-là t'attend dans ta liste de morceaux. » @ 294,500
+texte « Choisis ton style » @ 146,610
+bouton « Techno 132 BPM » → @ 294,710
+bouton « Techno de Detroit 126 BPM » → @ 294,843
+bouton « Acid techno 138 BPM » → @ 294,976
+bouton « Hard techno 150 BPM » → @ 294,1109
+bouton « Techno industrielle 136 BPM » → [coupé] @ 294,1223

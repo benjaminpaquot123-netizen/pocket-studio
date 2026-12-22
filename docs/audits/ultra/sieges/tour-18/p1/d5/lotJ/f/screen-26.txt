@@ -1,0 +1,42 @@
+Écran 26 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+bouton « ? » @ 495,144
+icône « Partie : A » ▾ @ 121,240
+bouton « Kick FX » @ 78,336
+bouton « Kick 2 » @ 206,336
+bouton « Caisse FX » @ 334,336
+bouton « Caisse 2 » @ 462,336
+bouton « Clap » @ 78,426
+bouton « Charley G 30 » @ 206,426
+bouton « Charley ouvert D 30 » @ 334,426
+bouton « Tom grave » @ 462,426
+bouton « Tom médium D 45 » @ 78,516
+bouton « Tom aigu » @ 206,516
+bouton « Rim FX D 50 » @ 334,516
+bouton « Cowbell » @ 462,516
+bouton « Crash D 40 » @ 78,606
+bouton « Shaker G 50 » @ 206,606
+bouton « Conga » @ 334,606
+bouton « Zap » @ 462,606
+image ▾ @ 494,720
+icône (coupe) « Bravo, chapitre fini ! » @ 112,813
+icône « Chapitre suivant » → @ 325,813
+icône ⌃ @ 483,813
+icône ▶ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

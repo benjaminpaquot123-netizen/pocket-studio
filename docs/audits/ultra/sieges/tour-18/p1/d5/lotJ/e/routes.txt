@@ -1,0 +1,9 @@
+tab_Sons
+tuto_panel/tab_Sons
+dialogue:roll_note_menu
+dialogue:effects_box_5
+console/tab_Mix
+dialogue:strip_sheet
+dialogue:tuto_ticked_toast
+dialogue:sound_chooser
+dialogue:track_menu_sheet

@@ -1,0 +1,31 @@
+Écran 45 (540x1170)
+texte « Effets · Sub » @ 149,60
+texte « Effets en place : 1 sur 8 » @ 169,123
+bouton « 1. Pompe » @ 270,180
+icône ⏻ @ 237,252
+icône ⌃ [désactivé] @ 309,252
+icône ⌄ [désactivé] @ 381,252
+icône ✕ @ 453,252
+bouton + «   Ajouter un effet » @ 270,330
+texte « Ambiances toutes prêtes » @ 179,403
+bouton « ? » @ 328,402
+bouton « Pour : Basse » [sélectionné] @ 140,472
+bouton ★ « Favoris » @ 312,472
+bouton « Ambiance » [coupé] @ 442,472
+bouton « Acide » @ 172,556
+bouton « Techno » @ 298,556
+bouton « DnB » @ 416,556
+bouton « Dubstep » [coupé] @ 480,556
+texte « Style : » @ 80,556
+bouton « Basse grasse » @ 144,640
+bouton « Growl » @ 302,640
+bouton « Wob dubstep » @ 143,712
+bouton « Reese DnB » @ 324,712
+bouton « Pompe EDM » @ 138,784
+bouton « Pompe » [sélectionné] @ 294,784
+bouton « Croustillant » @ 135,856
+bouton « Distorsion » @ 307,856
+bouton « Sans effet » @ 127,928
+texte « Le son se baisse à chaque kick puis remonte : l'effet « house » qui respire. » [coupé] @ 234,1005
+icône ☆ [coupé] @ 453,1004
+texte « Fermer » @ 434,1098

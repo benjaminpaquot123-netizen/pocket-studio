@@ -1,0 +1,6 @@
+Écran 124 (1920x1200)
+texte « Ik maak je nummer klaar… » @ 820,462
+texte « Het geluid wordt gemaakt als WAV, studiokwaliteit. » @ 911,533
+texte «   14% » @ 1306,586
+texte « Kies daarna de app om het te versturen. » @ 816,637
+bouton « Annuleren » @ 1237,727

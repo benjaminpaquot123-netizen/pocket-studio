@@ -1,0 +1,46 @@
+Écran 190 (540x1170)
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+texte « Drop mesure 41/128 » @ 287,144
+bouton « ? » @ 495,144
+texte « Acid 303 » @ 60,234
+curseur [état « Normal », à 80 %, poignée @ 61,328] @ 61,411
+texte « Normal » @ 61,574
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 45,649
+bouton ▶ @ 91,630
+texte « Accords » @ 180,234
+curseur [état « −4 », à 63 %, poignée @ 180,373] @ 180,411
+texte « −4 » @ 180,580
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 163,660
+bouton ▶ @ 214,641
+texte « Basse » @ 303,234
+curseur [état « Normal », à 80 %, poignée @ 303,328] @ 303,411
+texte « Normal » @ 303,574
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 286,649
+bouton ▶ @ 337,630
+texte « Mélodie » @ 426,234
+curseur [état « −9 », à 47 %, poignée @ 426,417] @ 426,411
+texte « −9 » @ 426,580
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 409,660
+bouton ▶ @ 460,641
+bouton › @ 498,503
+icône (coupe) « Bravo, chapitre fini ! » @ 112,813
+icône « Chapitre suivant » → @ 325,813
+icône ⌃ @ 483,813
+icône ▶ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

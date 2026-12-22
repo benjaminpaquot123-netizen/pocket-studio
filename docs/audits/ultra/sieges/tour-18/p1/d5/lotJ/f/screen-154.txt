@@ -1,0 +1,23 @@
+Écran 154 (540x1170)
+texte « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » @ 270,201
+texte « • Drop : le moment fort du morceau, quand tout revient d'un coup. » @ 270,477
+texte « • Break : un moment plus calme, le kick et la basse se taisent. » [coupé] @ 270,611
+icône « Lire la suite » ⌄ @ 270,699
+icône « Réduire » ⌃ @ 270,760
+icône ← « Précédent » @ 60,835
+bouton (doigt qui touche) «   Y aller » @ 270,835
+icône → « Suivant » @ 480,835
+icône ■ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

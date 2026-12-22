@@ -1,0 +1,60 @@
+Écran 51 (540x1170)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 423,42
+bouton « محترف » @ 273,42
+bouton « A » ▾ @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 122  BPM » @ 467,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » [sélectionné] @ 473,207
+onglet « الغناء الميكروفون » @ 344,207
+onglet « ريمكس تقسيم » @ 216,207
+bouton + «  المسار » [coupé] @ 86,207
+image → @ 10,208
+image ▾ @ 0,0
+bouton « تتبّع » @ 82,271
+texte « المازورة 2/2 » @ 103,341
+texte « تصفيق » @ 85,376
+texte « → » @ 68,427
+texte « 1 » @ 47,427
+bouton [état « فارغ »] @ 472,486
+bouton [état « فارغ »] @ 414,486
+bouton [état « فارغ »] @ 356,486
+bouton « 2 » [état « ضربة، القوة 100 % »] @ 298,486
+bouton [état « فارغ »] @ 240,486
+bouton [état « فارغ »] @ 182,486
+bouton [état « فارغ »] @ 124,486
+bouton « 1 » [état « فارغ »] @ 67,486
+bouton [état « فارغ »] @ 472,557
+bouton [état « فارغ »] @ 414,557
+bouton [état « فارغ »] @ 356,557
+bouton « 4 » [état « ضربة، القوة 100 % »] @ 298,557
+bouton [état « فارغ »] @ 240,557
+bouton [état « فارغ »] @ 182,557
+bouton [état « فارغ »] @ 124,557
+bouton « 3 » [état « فارغ »] @ 67,557
+texte « التصفيق الفصل 3/17 · تم · محترف » @ 342,638
+icône (liste) « الفصول » @ 129,638
+icône ⌄ @ 57,638
+texte « تم بالفعل! » @ 480,719
+texte « لقد قمت بهذه الخطوة بالفعل. » @ 420,753
+texte « ▸ لماذا؟ » @ 270,797
+icône ← « السابق » @ 480,863
+bouton ▶ «  استمع إلى أغنيتي » @ 366,863
+bouton ▶ «  استمع إلى المثال » @ 226,863
+bouton « الفصل التالي  » → @ 86,863
+icône (dossier ouvert) « الأغاني » @ 492,952
+icône ↶ « تراجع » @ 401,952
+icône ↷ « إعادة » [désactivé] @ 316,952
+bouton ▶ « الأغنية » @ 231,952
+texte « 122 السرعة » @ 140,952
+icône (trois points reliés) « مشاركة » @ 49,952
+onglet (ligne brisée et points) « البنية » @ 490,1050
+onglet (touches de piano) « الأصوات » [sélectionné] @ 379,1050
+onglet (curseurs) « المكس » @ 269,1050
+onglet (neuf points) « المباشر » @ 159,1050
+onglet ⋮ « المزيد » @ 49,1050
+texte « ●  REC » @ 228,1140
+texte « ✎  دوّن » @ 132,1140
+texte « ⋯ » @ 48,1140
+texte « وضع الملاحظات » @ 402,1140

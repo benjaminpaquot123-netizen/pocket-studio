@@ -1,0 +1,21 @@
+Écran 59 (540x1170)
+dessin @ 270,36
+bouton (vagues) (dents de scie) « Basse pluck Scie · court » [coupé] @ 270,91
+bouton (vagues) (zigzag) « 808 synthé Triangle · tenu » @ 270,166
+bouton (vagues) (zigzag) « Donk Triangle · court » @ 270,265
+bouton (vagues) (zigzag) « Sub chaud Triangle · tenu » @ 270,364
+bouton (dé) « Au hasard » @ 144,456
+bouton ★ « Garder ce son » @ 396,456
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 270,531
+titre « INSTRUMENTS RÉELS » @ 152,585
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 270,649
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 270,750
+icône ▶ @ 468,750
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » @ 270,858
+icône ▶ @ 468,858
+bouton (vagues) « Cordes À télécharger : 9 Mo » @ 270,966
+icône ▶ @ 468,966
+bouton (vagues) « Cordes pizzicato À télécharger : 2 Mo » @ 270,1074
+icône ▶ @ 468,1074
+bouton (mégaphone) « Cuivres À télécharger : 6 Mo » [coupé] @ 270,1152
+icône ▶ [coupé] @ 468,1161

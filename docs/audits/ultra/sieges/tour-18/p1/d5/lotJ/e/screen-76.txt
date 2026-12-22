@@ -1,0 +1,35 @@
+Écran 76 (540x1170)
+icône ✓ « Mon projet 1 Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ▶ « cette partie » @ 487,114
+bouton « 122  BPM » @ 73,186
+bouton « ? » @ 495,186
+icône (liste) « Chapitres » @ 396,264
+texte « Les stabs de piano Chapitre 7/17 · Étape 2/3 · 1/2 · Pro » @ 183,264
+icône ⌄ @ 483,264
+texte « À toi : crée la piste Accords et écris les stabs, sans fondamentale (la basse l'a) : Am9 = Do Mi Sol Si (mesures 1-2), D9 = Do Mi Fa♯ La (mesures 3-4). Deux notes restent, deux bougent : le « voice leading » des pianistes. Le rythme évite le 1er temps ; la mesure 4 varie pour fermer la phrase. » [coupé] @ 270,435
+texte « ▸ Pourquoi ? » @ 270,567
+icône « Lire la suite » ⌄ @ 270,615
+bouton ⊕ «   Créer la piste Accords » @ 270,699
+bouton ▶ «  Écouter l'exemple » @ 142,786
+bouton (œil) «  Montre-moi » @ 397,786
+icône ← «  Précédent » @ 107,870
+icône « Suivant  » → @ 445,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ▶ « le morceau » @ 308,954
+texte « 122 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

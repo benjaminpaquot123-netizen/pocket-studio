@@ -1,0 +1,11 @@
+Écran 158 (588x1278)
+bouton ★ ★ ★ « Défis Écoute un rythme, refais-le sur les pads : gagne des étoiles. » → [coupé] @ 294,88
+bouton (micro) « Enregistrer ma voix ou ma guitare Le micro enregistre par-dessus ta musique, pile en rythme. » → @ 294,353
+bouton (chapeau de diplômé) « Reprendre le tuto Chapitre 5/12 · Comprendre les parties » → @ 294,614
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » → @ 294,848
+icône (drapeau) « Mon premier morceau, avec le Guide » @ 294,1051
+icône (casque) « Écouter une démo » @ 294,1140
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

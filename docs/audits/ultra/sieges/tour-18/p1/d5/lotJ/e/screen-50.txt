@@ -1,0 +1,29 @@
+Écran 50 (540x1170)
+dessin @ 270,36
+texte « Basse » @ 224,108
+texte « Fermer » @ 461,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 229,258
+texte « +0,0 dB » @ 475,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 414,327] @ 270,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Centre » @ 482,399
+curseur [état « Centre », à 50 %, poignée @ 270,472] @ 270,472
+bouton (barres de son) «  Ce qui joue » @ 144,559
+bouton (courbe) «  Courbes » @ 396,559
+texte « Effets » @ 53,625
+texte « Effets en place : 1 sur 8 » @ 142,670
+bouton « 1. EQ paramétrique » @ 270,727
+icône ⏻ @ 264,799
+icône ⌃ [désactivé] @ 336,799
+icône ⌄ [désactivé] @ 408,799
+icône ✕ @ 480,799
+bouton ✕ «   Fermer la liste des effets » @ 270,877
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 270,946
+texte « Distorsion & couleur » @ 129,997
+bouton + « Égaliseur » @ 109,1057
+bouton + « Saturation » @ 293,1057
+bouton + « Bitcrusher » @ 114,1132
+bouton + « EQ paramétrique » @ 335,1132

@@ -1,0 +1,79 @@
+Écran 172 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « Akkoorden Elektrische piano » ⋮ @ 325,201
+icône ♪ « Geluid » @ 558,202
+bouton + «  Spoor » @ 735,202
+texte « mt » @ 242,257
+bouton « 1 » @ 644,265
+bouton « 2 » @ 1364,265
+bouton « 3 » [coupé] @ 1805,265
+dessin « F♯5 » [coupé] @ 242,301
+dessin « F5 » @ 242,309
+dessin « E5 » @ 242,318
+dessin « D♯5 » @ 242,327
+dessin « D5 » @ 242,336
+dessin « C♯5 » @ 242,345
+dessin « C5 » @ 242,354
+dessin « B4 » @ 242,363
+dessin « A♯4 » @ 242,372
+dessin « A4 » @ 242,381
+dessin « G♯4 » @ 242,390
+dessin « G4 » @ 242,399
+dessin « F♯4 » @ 242,408
+dessin « F4 » @ 242,417
+dessin « E4 » @ 242,426
+dessin « D♯4 » @ 242,435
+dessin « D4 » @ 242,444
+dessin « C♯4 » @ 242,453
+dessin « C4 » @ 242,462
+dessin « B3 » @ 242,471
+dessin « A♯3 » @ 242,480
+dessin « A3 » @ 242,489
+dessin « G♯3 » @ 242,498
+dessin « G3 » @ 242,507
+dessin « F♯3 » @ 242,516
+dessin « F3 » @ 242,525
+dessin « E3 » @ 242,534
+dessin « D♯3 » @ 242,543
+dessin « D3 » @ 242,552
+dessin « C♯3 » @ 242,561
+dessin « C3 » @ 242,570
+dessin « B2 » @ 242,579
+dessin « A♯2 » @ 242,588
+dessin « A2 » @ 242,597
+dessin « G♯2 » @ 242,606
+dessin « G2 » @ 242,615
+dessin « F♯2 » @ 242,624
+dessin « F2 » @ 242,633
+dessin « E2 » @ 242,642
+dessin « D♯2 » @ 242,651
+dessin « D2 » [coupé] @ 242,660
+dessin « Notenraster: 120 noten » [coupé] @ 1084,481
+texte « Kracht » @ 242,688
+texte « De bas Hoofdstuk 6/15 · Stap 1/3 · Makkelijk » @ 866,753
+icône (liste) « Hoofdstukken » @ 1769,754
+icône ⌄ @ 1863,754
+texte « Luister naar de bas met de kick. » @ 244,842
+texte « • Kick: de basdrum, de diepe ‘boem’ van de drums. » @ 329,892
+texte « ▸ Waarom? » @ 960,939
+bouton ▶ «  Luister naar het voorbeeld » @ 960,1008
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

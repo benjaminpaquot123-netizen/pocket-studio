@@ -1,0 +1,15 @@
+Écran 153 (588x1278)
+texte « Tuto de A à Z » @ 258,60
+icône ✕ @ 528,60
+bouton « 4 Ta première partie : le Groove » (rond coché) [coupé] @ 294,157
+bouton « 5 Comprendre les parties 8/9 » @ 294,256
+bouton « 6 Construis tes parties » (rond coché) @ 294,347
+bouton « 7 Range tes parties » (rond coché) @ 294,438
+bouton « 8 Les transitions » (rond coché) @ 294,529
+bouton « 9 Le geste du filtre 0/2 » @ 294,620
+bouton « 10 Le mix 0/3 » @ 294,711
+bouton « 11 Le mastering 0/1 » @ 294,802
+bouton « 12 Exporte ton morceau 0/2 » @ 294,893
+bouton « Revenir en Simple » @ 294,982
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 294,1083
+texte « Quitter le tuto (tu pourras le reprendre) » @ 294,1201

@@ -1,0 +1,17 @@
+Écran 145 (1035x1243)
+icône ✕ @ 975,60
+texte « Tutorial de la A a la Z » @ 481,60
+bouton « 1 El tempo y la tonalidad » (rond coché) @ 517,144
+bouton « 2 Las percusiones 9/10 » @ 517,225
+bouton « 3 El bajo » (rond coché) @ 517,306
+bouton « 4 El pad 0/1 » @ 517,387
+bouton « 5 La marimba 0/2 » @ 517,468
+bouton « 6 Tu primera parte: el Drop 1/2 » @ 517,549
+bouton « 7 Entender las partes » (rond coché) @ 517,630
+bouton « 8 Construye tus partes 0/6 » @ 517,711
+bouton « 9 Ordena tus partes 0/2 » @ 517,792
+bouton « 10 Las transiciones 0/1 » @ 517,873
+bouton « 11 Los efectos 0/2 » [coupé] @ 517,942
+bouton « Volver a Simple » @ 517,1015
+bouton ↺ «  Empezar de nuevo el tutorial (nueva canción vacía) » @ 517,1099
+texte « Salir del tutorial (podrás retomarlo) » @ 517,1183

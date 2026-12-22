@@ -1,0 +1,30 @@
+Écran 167 (1920x1200)
+dessin @ 960,36
+texte « Geluid van: Synth » @ 660,108
+texte « Sluiten » @ 1350,108
+texte « Tik op een geluid: het vervangt het geluid van dit spoor in het hele nummer. » @ 958,177
+icône ← @ 540,246
+texte « Toetsen » @ 996,246
+bouton (touches de piano) (créneaux) « Orgel Hol · aangehouden » @ 729,339
+bouton (touches de piano) (zigzag) « Elektrische piano Zacht · aangehouden » @ 1191,339
+bouton (dé) « Willekeurig » @ 729,433
+bouton ★ « Bewaar dit geluid » @ 1191,433
+texte « ‘Bewaar dit geluid’ zet het bij je favorieten, voor al je projecten. » @ 881,499
+titre « ECHTE INSTRUMENTEN » @ 672,548
+texte « Noot voor noot opgenomen. Eén keer downloaden (wifi aangeraden); tot dan speelt het spoor een synthgeluid. » @ 960,612
+bouton (touches de piano) « Vleugel Te downloaden: 11 MB » @ 729,708
+icône ▶ @ 906,708
+bouton (touches de piano) « Concertpiano Te downloaden: 16 MB » @ 1191,708
+icône ▶ @ 1368,708
+bouton (vagues) « Strijkers Te downloaden: 9 MB » @ 729,816
+icône ▶ @ 906,816
+bouton (vagues) « Pizzicato-strijkers Te downloaden: 2 MB » @ 1191,816
+icône ▶ @ 1368,816
+bouton (mégaphone) « Koperblazers Te downloaden: 6 MB » @ 729,924
+icône ▶ @ 906,924
+bouton (souffle) « Houtblazers Te downloaden: 7 MB » @ 1191,924
+icône ▶ @ 1368,924
+bouton ♪ « Harp Te downloaden: 4 MB » @ 729,1032
+icône ▶ @ 906,1032
+bouton (barres de son) « 808-bas Hij glijdt van noot naar noot, niets te downloaden » @ 1191,1045
+texte « Opnames: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, publiek domein), VS Chamber Orchestra (Versilian Studios, CC0). » [coupé] @ 960,1159

@@ -1,0 +1,48 @@
+{
+  "siege": "c",
+  "niveau": "3",
+  "options": {
+    "lang": "es",
+    "device": "foldable",
+    "font": "100",
+    "mode": "pro",
+    "theme": "daltonien",
+    "gestes.max": "250",
+    "mission": "tuto-pro",
+    "timeout.minutes": "30",
+    "niveau": "3"
+  },
+  "mesures": {
+    "gestes": 155,
+    "images": 17,
+    "gestes_premier_son": 9,
+    "gestes_premier_partage": null,
+    "touchers_a_vide": 19,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 162,
+    "ecrans_revisites": 9,
+    "defilements_sans_toucher": 3,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 235,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 12.1,
+      "simule": 2.4,
+      "jvm": 24.9,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-pro",
+  "resultat": "partielle",
+  "pourquoi": "« afro_house » en Pro : 15 étape(s), 2 chapitre(s) entier(s) sur 14, sans Bravo"
+}

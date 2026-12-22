@@ -1,0 +1,33 @@
+Écran 182 (540x1170)
+image ▾ @ 0,0
+icône (dossier ouvert) ✓ @ 137,42
+bouton « Simple » @ 319,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 126 Tempo » @ 83,144
+texte « Drop mesure 41/128 » @ 287,144
+bouton « ? » @ 495,144
+texte « Les effets Chapitre 11/13 · Fait · Facile » @ 175,296
+icône (liste) « Chapitres » @ 388,296
+icône ⌄ @ 483,296
+image (rond coché) @ 36,418
+texte « Écoute la réverbe : la caisse claire et les cordes, d'abord sans, puis avec. Le son prend de la place, comme dans une grande salle. » [coupé] @ 289,497
+texte « ▸ Pourquoi ? » @ 270,629
+icône « Lire la suite » ⌄ @ 270,692
+bouton ▶ «  Écouter l'exemple » @ 270,807
+icône ← « Précédent » @ 60,807
+icône → « Suivant » @ 480,807
+icône ▶ « le morceau » @ 242,939
+texte « 126 Tempo » @ 400,938
+icône ↶ « Annuler » @ 41,939
+image ↷ @ 111,929
+icône ⋮ « Plus » @ 498,939
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

@@ -1,0 +1,53 @@
+Écran 112 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 712,42
+bouton « Eenvoudig » @ 1469,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+icône « Refrein maat 21/100 » ▾ @ 306,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » @ 60,408
+onglet (curseurs) « Mix » [sélectionné] @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « ▶ Deel in een lus » @ 658,210
+bouton « ↺ Alles terug » @ 971,210
+texte « Mix » @ 215,210
+texte «  · Mijn project 1 » @ 348,210
+bouton « ? » @ 471,210
+bouton « ? » @ 821,210
+texte « Jouw beurt: zet harder wat je moet horen, zachter wat stoort. Tik op ▶ om een spoor alleen te horen. » @ 1045,290
+bouton « Drums ▸ » [état « gesloten »] @ 239,374
+curseur [état « Normaal », à 80 %, poignée @ 248,468] @ 248,551
+texte « Normaal » [coupé] @ 248,700
+texte « Acid 303 » @ 380,374
+curseur [état « Normaal », à 80 %, poignée @ 380,468] @ 380,551
+texte « Normaal » [coupé] @ 380,700
+texte « Akkoorden » @ 503,374
+curseur [état « −1 », à 75 %, poignée @ 503,480] @ 503,551
+texte « −1 » [coupé] @ 503,700
+texte « Bas » @ 626,374
+curseur [état « Normaal », à 80 %, poignée @ 626,468] @ 626,551
+texte « Normaal » [coupé] @ 626,700
+texte « Melodie » @ 749,374
+curseur [état « −1 », à 75 %, poignée @ 749,480] @ 749,551
+texte « −1 » [coupé] @ 749,700
+texte « Uitgang » @ 884,374
+curseur [état « −6 », à 60 %, poignée @ 884,523] @ 884,551
+texte « Druk op ▶ » [coupé] @ 884,700
+texte « Exporteer je nummer Hoofdstuk 15/15 · Stap 1/1 · Makkelijk » @ 866,752
+icône (liste) « Hoofdstukken » @ 1769,753
+icône ⌄ @ 1863,753
+texte « Nu jij: deel je nummer, de app maakt er een geluidsbestand van. ‘M4A’ maakt een licht bestand voor je vrienden, ‘WAV’ houdt de studiokwaliteit. » @ 960,864
+texte « ▸ Waarom? » @ 960,939
+bouton (doigt qui touche) «   Ik doe het » @ 960,1008
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

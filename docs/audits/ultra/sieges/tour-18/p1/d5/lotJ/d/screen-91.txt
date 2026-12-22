@@ -1,0 +1,86 @@
+Écran 91 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 712,42
+bouton « Eenvoudig » @ 1469,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ■ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+icône « Intro maat 1/100 » ▾ @ 297,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « Akkoorden van het nummer B · Intro, F · Brug E  B  C♯m  F♯m  E  B  C♯m  F♯m C · Couplet, A · Refrein, E · Post-refrein E  B  C♯m  A  E  B  C♯m  A D · Pre-refrein E  B  C♯m  A Tik om de akkoorden van het hele nummer te wijzigen. » [coupé] @ 607,182
+icône ▶ @ 242,257
+texte « B · Intro 4 maten  ·  speelt » @ 487,257
+icône − @ 733,257
+icône + @ 901,257
+icône ⋮ @ 973,257
+texte « 4 maten » @ 817,257
+icône ▶ @ 242,353
+texte « C · Couplet 8 maten  ·  hierna » @ 487,353
+icône − @ 733,353
+icône + @ 901,353
+icône ⋮ @ 973,353
+texte « 8 maten » @ 817,353
+icône ▶ @ 242,449
+texte « D · Pre-refrein 8 maten » @ 487,449
+icône − @ 733,449
+icône + @ 901,449
+icône ⋮ @ 973,449
+texte « 8 maten » @ 817,449
+icône ▶ @ 242,545
+texte « A · Refrein 16 maten » @ 487,545
+icône − @ 733,545
+icône + @ 901,545
+icône ⋮ @ 973,545
+texte « 16 maten » @ 817,545
+icône ▶ @ 242,641
+texte « E · Post-refrein 4 maten » @ 487,641
+icône − @ 733,641
+icône + @ 901,641
+icône ⋮ @ 973,641
+texte « 4 maten » @ 817,641
+icône ▶ @ 242,737
+texte « C · Couplet 8 maten » @ 487,737
+icône − @ 733,737
+icône + @ 901,737
+icône ⋮ @ 973,737
+texte « 8 maten » @ 817,737
+icône ▶ [coupé] @ 242,810
+texte « D · Pre-refrein 8 maten » [coupé] @ 487,810
+icône − [coupé] @ 733,816
+icône + [coupé] @ 901,816
+icône ⋮ [coupé] @ 973,816
+texte « 8 maten » [coupé] @ 817,823
+titre « MIJN SPOREN » @ 1188,222
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » @ 1476,288
+bouton « Drums Klank wijzigen » › @ 1272,383
+bouton ▶ « Alleen beluisteren » @ 1638,384
+icône (curseurs) @ 1842,384
+bouton « Akkoorden Klank wijzigen » › @ 1272,504
+bouton ▶ « Alleen beluisteren » @ 1638,505
+icône (curseurs) @ 1842,505
+bouton « Bas Klank wijzigen » › @ 1272,625
+bouton ▶ « Alleen beluisteren » @ 1638,626
+icône (curseurs) @ 1842,626
+bouton « Melodie Klank wijzigen » › @ 1272,746
+bouton ▶ « Alleen beluisteren » @ 1638,747
+icône (curseurs) @ 1842,747
+texte « Zet je delen op volgorde Hoofdstuk 11/15 · Klaar · Makkelijk » @ 866,880
+icône (liste) « Hoofdstukken » @ 1769,881
+icône ⌄ @ 1863,881
+image (coupe) @ 57,997
+texte « Goed gedaan, hoofdstuk klaar! » @ 300,978
+texte « Luister naar je nummer zoals het nu is en ga dan naar het volgende hoofdstuk: ‘De overgangen’. » @ 665,1017
+icône ← « Vorige » @ 60,1092
+bouton ■ «  Stoppen » @ 553,1092
+bouton « Volgend hoofdstuk  » → @ 1172,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

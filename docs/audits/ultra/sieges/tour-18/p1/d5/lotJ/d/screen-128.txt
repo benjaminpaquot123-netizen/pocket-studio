@@ -1,0 +1,67 @@
+Écran 128 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 60,203
+onglet (quatre carrés) « Ritme » [sélectionné] @ 60,273
+onglet (touches de piano) « Klavier » @ 60,343
+onglet (curseurs) « Mix » @ 60,413
+onglet (trois points reliés) « Delen » @ 60,482
+bouton « Kick FX » @ 243,216
+bouton « Kick 2 » @ 463,216
+bouton « Snare FX » @ 684,216
+bouton « Snare 2 » @ 905,216
+bouton « Clap FX » @ 243,297
+bouton « Hi-hat L 30 » @ 463,297
+bouton « Open hi-hat R 30 » @ 684,297
+bouton « Lage tom » @ 905,297
+bouton « Midtom R 45 » @ 243,378
+bouton « Hoge tom » @ 463,378
+bouton « Rim R 50 » @ 684,378
+bouton « Koebel » @ 905,378
+bouton « Bekken FX R 40 » @ 243,459
+bouton « Shaker L 50 » @ 463,459
+bouton « Conga » @ 684,459
+bouton « Zap » @ 905,459
+image ▾ @ 0,0
+texte « Kick » @ 1099,239
+bouton « 1 » [état « leeg »] @ 1101,348
+bouton [état « leeg »] @ 1205,349
+bouton [état « leeg »] @ 1309,349
+bouton [état « leeg »] @ 1413,349
+bouton « 2 » [état « leeg »] @ 1517,349
+bouton [état « leeg »] @ 1621,349
+bouton [état « leeg »] @ 1725,349
+bouton [état « leeg »] @ 1829,349
+bouton « 3 » [coupé, état « leeg »] @ 1101,469
+bouton [coupé, état « leeg »] @ 1205,469
+bouton [coupé, état « leeg »] @ 1309,469
+bouton [coupé, état « leeg »] @ 1413,469
+bouton « 4 » [coupé, état « leeg »] @ 1517,469
+bouton [coupé, état « leeg »] @ 1621,469
+bouton [coupé, état « leeg »] @ 1725,469
+bouton [coupé, état « leeg »] @ 1829,469
+texte « De snelheid en de kleur van het nummer Hoofdstuk 1/15 · Stap 2/3 · Makkelijk » @ 866,572
+icône (liste) « Hoofdstukken » @ 1769,573
+icône ⌄ @ 1863,573
+texte « Voorbeeld overgeslagen zonder te luisteren. » @ 315,658
+texte « Nu jij: zet het tempo (de snelheid van het nummer) op 116 BPM, 116 tellen per minuut. ‘Ik doe het’ opent het blad Tempo. » @ 858,711
+texte « Een nieuw nummer begint op 120 BPM: jij geeft het de snelheid van de stijl. » @ 518,763
+texte « • BPM: de snelheid van het nummer, in tellen per minuut. » @ 363,811
+texte « ▸ Waarom? » @ 960,858
+bouton (doigt qui touche) «   Ik doe het » @ 960,927
+bouton ▶ «  Luister naar het voorbeeld » @ 487,1011
+bouton (œil) «  Laat zien » @ 1432,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

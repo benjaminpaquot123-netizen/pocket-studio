@@ -1,0 +1,49 @@
+Écran 60 (540x1170)
+icône (dossier ouvert) ✓ « مشروعي 2 » @ 423,42
+bouton « محترف » @ 273,42
+bouton « A » ▾ @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 100  BPM » @ 467,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » [sélectionné] @ 473,207
+onglet « الغناء الميكروفون » @ 344,207
+onglet « ريمكس تقسيم » @ 216,207
+bouton + «  المسار » [coupé] @ 86,207
+image → @ 10,208
+image ▾ @ 0,0
+bouton [coupé, état « فارغ »] @ 472,289
+bouton [coupé, état « فارغ »] @ 414,289
+bouton [coupé, état « فارغ »] @ 356,289
+bouton « 2 » [coupé, état « فارغ »] @ 298,289
+bouton [coupé, état « فارغ »] @ 240,289
+bouton [coupé, état « فارغ »] @ 182,289
+bouton [coupé, état « فارغ »] @ 124,289
+bouton « 1 » [coupé, état « فارغ »] @ 67,289
+texte « الإيقاع والمقام الفصل 1/17 · الخطوة 2/3 · محترف » @ 342,347
+icône (liste) « الفصول » @ 129,347
+icône ⌄ @ 57,347
+texte « تم تخطي المثال دون الاستماع إليه. » @ 386,428
+texte « دورك: اضبط السرعة على 122 BPM، قلب الهاوس الكلاسيكية (119 إلى 125). » @ 270,494
+texte « المقطوعة الجديدة تبدأ عند 100 BPM: أنت من يعطيها سرعة الأسلوب. » @ 270,575
+texte « ▸ لماذا؟ » @ 270,635
+bouton (doigt qui touche) «   سأفعلها » @ 270,701
+bouton ▶ «  استمع إلى المثال » @ 397,785
+bouton (œil) «  أرني » @ 142,785
+icône ← «  السابق » @ 458,866
+icône « التالي  » → @ 78,866
+icône (dossier ouvert) « الأغاني » @ 492,952
+icône ↶ « تراجع » @ 401,952
+icône ↷ « إعادة » [désactivé] @ 316,952
+bouton ▶ « الأغنية » @ 231,952
+texte « 100 السرعة » @ 140,952
+icône (trois points reliés) « مشاركة » @ 49,952
+onglet (ligne brisée et points) « البنية » @ 490,1050
+onglet (touches de piano) « الأصوات » [sélectionné] @ 379,1050
+onglet (curseurs) « المكس » @ 269,1050
+onglet (neuf points) « المباشر » @ 159,1050
+onglet ⋮ « المزيد » @ 49,1050
+texte « ●  REC » @ 228,1140
+texte « ✎  دوّن » @ 132,1140
+texte « ⋯ » @ 48,1140
+texte « وضع الملاحظات » @ 402,1140

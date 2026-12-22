@@ -1,0 +1,6 @@
+Écran 36 (1920x1200)
+texte « Modus van dit nummer » @ 777,291
+texte « Je nummer verandert niet: alleen de schermen en de woorden veranderen. Het houdt de gekozen modus. » @ 960,382
+bouton « Eenvoudig Om te beginnen: 5 tabbladen, grote knoppen en gewone woorden. » @ 960,545
+bouton « Pro Nu actief Om verder te gaan: alle gereedschappen, structuur, klanken, mix en live. » @ 960,762
+texte « Sluiten » @ 1290,910

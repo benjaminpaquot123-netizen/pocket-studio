@@ -1,0 +1,71 @@
+Écran 26 (1035x1243)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 296,42
+texte « Pro » @ 619,42
+bouton « A » ▾ @ 694,42
+icône ↶ @ 769,42
+icône ↷ [désactivé] @ 841,42
+icône ● @ 913,42
+bouton ▶ « esta parte » @ 987,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Voz Micro » @ 206,183
+onglet « Remix Separar » @ 336,183
+bouton + «  Pista » @ 489,183
+image ▾ @ 0,0
+bouton « Kick de estudio FX » @ 75,288
+bouton « Kick 2 » @ 200,288
+bouton « Caja » @ 325,288
+bouton « Caja 2 » @ 450,288
+bouton « Clap FX » @ 75,394
+bouton « Hi-hat FX I 30 » @ 200,394
+bouton « Hi-hat abierto D 30 » @ 325,394
+bouton « Tom grave » @ 450,394
+bouton « Tom medio D 45 » @ 75,496
+bouton « Tom agudo » @ 200,496
+bouton « Rim D 50 » @ 325,496
+bouton « Cowbell » @ 450,496
+bouton « Todos los pads » [coupé] @ 890,234
+texte « Kick de estudio · Quedan 3 casillas punteadas aquí » @ 776,306
+texte « 1 golpe de más aquí (tachado) » @ 771,372
+bouton « 1 » [état « golpe, fuerza 100 % »] @ 575,434
+bouton [état « golpe, fuerza 100 %, tachado: quítalo »] @ 632,433
+bouton [état « vacío »] @ 688,433
+bouton [état « vacío »] @ 744,433
+bouton « 2 » [état « vacía, punteada: tócala »] @ 800,433
+bouton [état « vacío »] @ 856,433
+bouton [état « vacío »] @ 912,433
+bouton [état « vacío »] @ 968,433
+bouton « 3 » [état « vacía, punteada: tócala »] @ 575,504
+bouton [état « vacío »] @ 632,503
+bouton [état « vacío »] @ 688,503
+bouton [état « vacío »] @ 744,503
+bouton « 4 » [état « vacía, punteada: tócala »] @ 800,503
+bouton [état « vacío »] @ 856,503
+bouton [état « vacío »] @ 912,503
+bouton [état « vacío »] @ 968,503
+icône (liste) « Capítulos » @ 892,589
+texte « Las percusiones Capítulo 2/14 · Paso 2/10 · Pro » @ 431,589
+icône ⌄ @ 978,589
+texte « Te toca: el kick en los 4 tiempos, suave y sin clic: deja mandar a las percusiones. » @ 481,670
+texte « ▸ ¿Por qué? » @ 517,712
+bouton (doigt qui touche) «   Llévame » @ 517,778
+bouton ▶ «  Escuchar el ejemplo » @ 266,862
+bouton (œil) «  Muéstramelo » @ 768,862
+icône ← «  Anterior » @ 97,943
+icône « Siguiente  » → @ 930,943
+icône (dossier ouvert) « Canciones » @ 51,1027
+icône ↶ « Deshacer » @ 225,1027
+icône ↷ « Rehacer » [désactivé] @ 390,1027
+bouton ▶ « la canción » @ 557,1027
+texte « 122 Tempo » @ 731,1027
+icône (trois points reliés) « Compartir » @ 904,1027
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 385,1213

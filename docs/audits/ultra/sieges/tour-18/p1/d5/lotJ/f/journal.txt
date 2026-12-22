@@ -1,0 +1,1340 @@
+#0 SIEGE lang=fr device=phone360 font=200 mode=simple theme=- fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=467.2 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 5976cfb95b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CUT « Mode retours » ellipsized (« … »)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 391 1056
+#1 DOIGT scroll_hint « ↓ 8 autres »
+#2 ROUTE welcome | MODE simple | EMPREINTE c743d0096f | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « 🇫🇷 » 2.30:1 (needs 3.0:1, 20 sp)
+#2 LAYOUT CONTRAST «   Français » 1.59:1 (needs 3.0:1, 14 sp)
+#2 > touche 270 1045
+#2 DOIGT welcome_learn « J'apprends »
+#3 ROUTE mode_step | MODE simple | EMPREINTE b29f0a8805 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 673
+#3 DOIGT mode_card_simple « Simple »
+#4 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 514d335a49 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 270 688
+#4 DOIGT tuto_style_detroit « Techno de Detroit »
+#5 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 308304cb35 | project=p-d7cc5484 tuto=detroit/Facile active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#5 > touche 270 807
+#5 DOIGT tuto_listen «  Écouter l'exemple »
+#6 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 68c6608c9f | project=p-d7cc5484 tuto=detroit/Facile active=true step=ref done=0 chapters=- playing=false
+#6 SON Son : l'exemple du tuto joue (encore 7 s).
+#6 > touche 390 661
+#6 DOIGT tuto_text_more « Lire la suite »
+#7 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 5eebcb2cbd | project=p-d7cc5484 tuto=detroit/Facile active=true step=ref done=1 chapters=- playing=false
+#7 SON Son : l'exemple du tuto joue (encore 6 s).
+#7 LAYOUT OVERLAP « 120 » over « Écoute un extrait de techno de Detroit, la toute première techno (1985-1990) : des cordes mélancoliques, une basse funky, une boîte à rythmes qui roule. C'est ce que tu vas construire. » (43 x 31 dp)
+#7 LAYOUT OVERLAP « Tempo » over « Écoute un extrait de techno de Detroit, la toute première techno (1985-1990) : des cordes mélancoliques, une basse funky, une boîte à rythmes qui roule. C'est ce que tu vas construire. » (59 x 29 dp)
+#7 LAYOUT OVERLAP « Écoute un extrait de techno de Detroit, la toute première techno (1985-1990) : des cordes mélancoliques, une basse funky, une boîte à rythmes qui roule. C'est ce que tu vas construire. » over the touchable « Tempo : 120 battements par minute Change » (65 x 62 dp)
+#7 LAYOUT OVERLAP « Écoute un extrait de techno de Detroit, la toute première techno (1985-1990) : des cordes mélancoliques, une basse funky, une boîte à rythmes qui roule. C'est ce que tu vas construire. » over the touchable « Étiqueter l'écran » (32 x 48 dp)
+#7 > touche 270 704
+#7 DOIGT tuto_text_less « Réduire »
+#8 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 9eb0a26a18 | project=p-d7cc5484 tuto=detroit/Facile active=true step=ref done=1 chapters=- playing=false
+#8 SON Son : l'exemple du tuto joue (encore 4 s).
+#8 > attends 7
+#9 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 6586e4c8db | project=p-d7cc5484 tuto=detroit/Facile active=true step=ref done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 > touche 198 600
+#9 DOIGT tuto_kit_download « Télécharger le kit Techno de Detroit (6  »
+#10 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 2775015446 | project=p-d7cc5484 tuto=detroit/Facile active=true step=ref done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT CUT « ▸ Pourquoi ? » lines cut (taller than its box) + drawn past its parent's edge (down, 5 dp shown of 37)
+#10 LAYOUT TARGET « ▸ Pourquoi ? » 332 x 5 dp (touch 332 x 48)
+#10 > touche 480 807
+#10 DOIGT tuto_next « Suivant »
+#11 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE da14aba191 | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 397 734
+#11 DOIGT tuto_show «  Montre-moi »
+#12 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 5183291afb | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « Tempo » over the touchable « Fermer le panneau » (114 x 45 dp)
+#12 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (13 x 29 dp)
+#12 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (90 x 37 dp)
+#12 LAYOUT OVERLAP « 126 » over the touchable « Fermer le panneau » (96 x 61 dp)
+#12 LAYOUT OVERLAP «  BPM » over the touchable « Fermer le panneau » (70 x 42 dp)
+#12 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer le panneau » (193 x 37 dp)
+#12 LAYOUT OVERLAP « 70 » over the touchable « Fermer le panneau » (36 x 34 dp)
+#12 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (36 x 34 dp)
+#12 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (54 x 34 dp)
+#12 LAYOUT OVERLAP « 140 » over the touchable « Fermer le panneau » (54 x 34 dp)
+#12 LAYOUT OVERLAP « 174 » over the touchable « Fermer le panneau » (54 x 34 dp)
+#12 LAYOUT OVERLAP « ½ » over the touchable « Fermer le panneau » (25 x 42 dp)
+#12 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (36 x 42 dp)
+#12 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (23 x 43 dp)
+#12 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (51 x 43 dp)
+#12 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer le panneau » (225 x 42 dp)
+#12 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer le panneau » (254 x 69 dp)
+#12 > attends 3
+#13 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 5183291afb | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (96 x 61 dp)
+#13 > touche 430 252
+#13 DOIGT tempo_close « Fermer »
+#14 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a68c392dc5 | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=1 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT CUT « D 50 » lines dropped (more lines than room)
+#14 LAYOUT CUT « À toi : règle le tempo (la vitesse du morceau) sur 126 BPM, 126 battements par minute. « Y aller » ouvre la fiche Tempo. » ellipsized (« … »)
+#14 > touche 324 813
+#14 DOIGT tuto_demo_do «  Je le fais »
+#15 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 8f4748b6ba | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=1 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 103 688
+#15 DOIGT tempo_key_1 « 1 »
+#16 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE a80df4b8f0 | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=1 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (32 x 61 dp)
+#16 > touche 270 688
+#16 DOIGT tempo_key_2 « 2 »
+#17 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE ac30a63956 | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=1 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « 12 » over the touchable « Fermer le panneau » (64 x 61 dp)
+#17 > touche 437 769
+#17 DOIGT tempo_key_6 « 6 »
+#18 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 9ea0d7f586 | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=1 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 437 931
+#18 DOIGT tempo_key_ok « OK »
+#19 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 370d347b27 | project=p-d7cc5484 tuto=detroit/Facile active=true step=tempo done=2 chapters=- playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT CUT « Étape suivante » lines dropped (more lines than room)
+#19 > touche 234 813
+#19 DOIGT tuto_next_folded « Réussi »
+#20 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE d2785087cc | project=p-d7cc5484 tuto=detroit/Facile active=true step=key done=2 chapters=- playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 390 506
+#20 DOIGT tuto_text_more « Lire la suite »
+#21 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE db19a77c30 | project=p-d7cc5484 tuto=detroit/Facile active=true step=key done=2 chapters=- playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « Simple » over « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » (50 x 11 dp)
+#21 LAYOUT OVERLAP « cette partie » over « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » (45 x 13 dp)
+#21 LAYOUT OVERLAP « 126 » over « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » (54 x 34 dp)
+#21 LAYOUT OVERLAP « Tempo » over « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » (85 x 29 dp)
+#21 LAYOUT OVERLAP « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » over the touchable « Mode Simple. Toucher pour changer de mod » (71 x 16 dp)
+#21 LAYOUT OVERLAP « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » over the touchable « Jouer cette partie Jouer cette partie » (47 x 15 dp)
+#21 LAYOUT OVERLAP « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » over the touchable « Tempo : 126 battements par minute Change » (91 x 67 dp)
+#21 LAYOUT OVERLAP « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » over the touchable « Étiqueter l'écran » (37 x 48 dp)
+#21 > touche 390 595
+#21 DOIGT tuto_text_more « Lire la suite »
+#22 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 3c131040b5 | project=p-d7cc5484 tuto=detroit/Facile active=true step=key done=2 chapters=- playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT OVERLAP « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » over the touchable « Mode Simple. Toucher pour changer de mod » (71 x 45 dp)
+#22 LAYOUT OVERLAP « À toi : choisis la couleur du morceau, mélancolique mais lumineuse : La dorien. « Y aller » ouvre la fiche Tonalité, les bons boutons y sont entourés.
+Dorien (ou « Dorienne ») : une gamme mineure, douce et un peu jazz. » over the touchable « Jouer cette partie Jouer cette partie » (47 x 44 dp)
+#22 > touche 270 783
+#22 DOIGT tuto_do « Y aller »
+#23 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 2c605a2cc2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=key done=2 chapters=- playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « Tonalité du morceau » over the touchable « Fermer le panneau » (182 x 89 dp)
+#23 LAYOUT OVERLAP « Tonalité du morceau : aucune » over the touchable « Fermer le panneau » (264 x 75 dp)
+#23 LAYOUT OVERLAP « Gamme » over the touchable « Fermer le panneau » (96 x 37 dp)
+#23 LAYOUT OVERLAP « Majeure » over the touchable « Fermer le panneau » (107 x 42 dp)
+#23 LAYOUT OVERLAP « Mineure » over the touchable « Fermer le panneau » (108 x 42 dp)
+#23 LAYOUT OVERLAP « Dorienne » over the touchable « Fermer le panneau » (120 x 42 dp)
+#23 LAYOUT OVERLAP « Penta mineure » over the touchable « Fermer le panneau » (191 x 42 dp)
+#23 LAYOUT OVERLAP « Penta majeure » over the touchable « Fermer le panneau » (190 x 42 dp)
+#23 LAYOUT OVERLAP « Blues » over the touchable « Fermer le panneau » (72 x 42 dp)
+#23 LAYOUT OVERLAP « Phrygienne » over the touchable « Fermer le panneau » (151 x 42 dp)
+#23 LAYOUT OVERLAP « Mineure harmonique » over the touchable « Fermer le panneau » (274 x 42 dp)
+#23 LAYOUT OVERLAP « Tonique » over the touchable « Fermer le panneau » (101 x 37 dp)
+#23 LAYOUT OVERLAP « Do » over the touchable « Fermer le panneau » (37 x 42 dp)
+#23 LAYOUT OVERLAP « Do♯ » over the touchable « Fermer le panneau » (52 x 42 dp)
+#23 LAYOUT OVERLAP « Ré » over the touchable « Fermer le panneau » (34 x 42 dp)
+#23 LAYOUT OVERLAP « Mi♭ » over the touchable « Fermer le panneau » (42 x 42 dp)
+#23 LAYOUT OVERLAP « Mi » over the touchable « Fermer le panneau » (32 x 42 dp)
+#23 LAYOUT OVERLAP « Fa » over the touchable « Fermer le panneau » (32 x 42 dp)
+#23 LAYOUT OVERLAP « Fa♯ » over the touchable « Fermer le panneau » (47 x 42 dp)
+#23 LAYOUT OVERLAP « Sol » over the touchable « Fermer le panneau » (41 x 14 dp)
+#23 LAYOUT OVERLAP « La♭ » over the touchable « Fermer le panneau » (42 x 14 dp)
+#23 LAYOUT OVERLAP « La » over the touchable « Fermer le panneau » (32 x 14 dp)
+#23 LAYOUT OVERLAP « Si♭ » over the touchable « Fermer le panneau » (35 x 14 dp)
+#23 LAYOUT CONTRAST « La » 2.68:1 (needs 4.5:1, 16 sp)
+#23 > touche 144 536
+#23 DOIGT tuto_scale_Dorian « Dorienne »
+#24 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE bc742b4ada | project=p-d7cc5484 tuto=detroit/Facile active=true step=key done=2 chapters=- playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT OVERLAP « Dorienne » over the touchable « Fermer le panneau » (124 x 42 dp)
+#24 > touche 329 1157
+#24 DOIGT tuto_root_9 « La »
+#25 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE dd23c62b34 | project=p-d7cc5484 tuto=detroit/Facile active=true step=key done=3 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT OVERLAP « Tonalité du morceau : La · Dorienne » over the touchable « Fermer le panneau » (316 x 75 dp)
+#25 > touche 430 139
+#25 DOIGT tuto_key_close « Fermer »
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a10020056f | project=p-d7cc5484 tuto=detroit/Facile active=true step=key done=3 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CUT « Bravo, chapitre fini ! » ellipsized (« … »)
+#26 > touche 325 813
+#26 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#27 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 03478f7f5d | project=p-d7cc5484 tuto=detroit/Facile active=true step=ready done=3 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 270 807
+#27 DOIGT tuto_mark «   J'ai compris »
+#28 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 03d08221e4 | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CUT « À toi : sur le pad « Kick » (la grosse caisse), touche les cases en pointillé : une sur chaque temps. » ellipsized (« … »)
+#28 LAYOUT CONTRAST « Tous les pads » 1.68:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « 1 » 3.58:1 (needs 4.5:1, 12 sp)
+#28 > touche 67 401
+#28 DOIGT step_0 « Kick, Pas 1 »
+#29 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3768a4e778 | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « 2 » 3.38:1 (needs 4.5:1, 12 sp)
+#29 > touche 298 401
+#29 DOIGT step_4 « Kick, Pas 5 »
+#30 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d8e96d7396 | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « 3 » 3.58:1 (needs 4.5:1, 12 sp)
+#30 > touche 124 472
+#30 DOIGT step_9 « Kick, Pas 10 »
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5825676dfa | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Tous les pads » 1.76:1 (needs 4.5:1, 14 sp)
+#31 > tape 67 472 2 300
+#31 DOIGT rien (texte « 1 coup en trop ici (barré) »)
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5825676dfa | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 124 602
+#32 DOIGT step_9 « Kick, Pas 10 »
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d8e96d7396 | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 67 472
+#33 DOIGT step_8 « Kick, Pas 9 »
+#34 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 95b37f5f66 | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=4 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « 4 » 3.38:1 (needs 4.5:1, 12 sp)
+#34 > touche 298 472
+#34 DOIGT step_12 « Kick, Pas 13 »
+#35 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 0e183326a3 | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CUT « Partie : A » lines cut (taller than its box) + drawn past its parent's edge (down, 25 dp shown of 37)
+#35 > touche 142 679
+#35 DOIGT tuto_play_mine «  Écouter ton résultat »
+#36 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 8c7b3c6f9c | project=p-d7cc5484 tuto=detroit/Facile active=true step=kick_do done=5 chapters=1 playing=true
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 411 810
+#36 DOIGT tuto_next_big « Étape suivante  »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bfc3b25d47 | project=p-d7cc5484 tuto=detroit/Facile active=true step=snare_do done=5 chapters=1 playing=true
+#37 SON Son : la musique du projet joue en boucle.
+#37 LAYOUT CUT « À toi : sur le pad « Caisse » (le « clac »), touche les cases en pointillé : les temps 2 et 4. » ellipsized (« … »)
+#37 LAYOUT CONTRAST « Tous les pads » 1.60:1 (needs 4.5:1, 14 sp)
+#37 LAYOUT CONTRAST « 2 » 2.87:1 (needs 4.5:1, 12 sp)
+#37 > touche 298 398
+#37 DOIGT step_4 « Caisse, Pas 5 »
+#38 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5505b77ba8 | project=p-d7cc5484 tuto=detroit/Facile active=true step=snare_do done=5 chapters=1 playing=true
+#38 SON Son : la musique du projet joue en boucle.
+#38 LAYOUT CONTRAST « 4 » 2.93:1 (needs 4.5:1, 12 sp)
+#38 > touche 298 469
+#38 DOIGT step_12 « Caisse, Pas 13 »
+#39 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f872c3c9e1 | project=p-d7cc5484 tuto=detroit/Facile active=true step=snare_do done=6 chapters=1 playing=true
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 411 810
+#39 DOIGT tuto_next_big « Étape suivante  »
+#40 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8f2c7f1d0b | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=true
+#40 SON Son : la musique du projet joue en boucle.
+#40 LAYOUT CUT « À toi : sur le pad « Charley », touche les cases en pointillé : un coup fort, un coup doux, sans arrêt. » ellipsized (« … »)
+#40 LAYOUT CONTRAST « 1 » 3.22:1 (needs 4.5:1, 12 sp)
+#40 > touche 312 724
+#40 DOIGT tuto_folded_text « À toi : sur le pad « Charley », touche l »
+#41 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 1a10b5e857 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=true
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 397 734
+#41 DOIGT tuto_show «  Montre-moi »
+#42 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0c38998c83 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#42 SON Son : rien ne joue.
+#42 LAYOUT CUT « Regarde, je le fais… » ellipsized (« … »)
+#42 LAYOUT CONTRAST « Arrêter » 3.91:1 (needs 4.5:1, 14 sp)
+#42 > attends 3
+#43 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9fcca7f9f4 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#43 SON Son : le pad « Charley » sonne (5 coups).
+#43 > touche 361 813
+#43 DOIGT tuto_show « Arrêter »
+#44 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1a9a089127 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 67 428
+#44 DOIGT step_0 « Charley, Pas 1 »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 030de7315a | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 124 413
+#45 DOIGT step_1 « Charley, Pas 2 »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 31e92d86c4 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 240 413
+#46 DOIGT step_3 « Charley, Pas 4 »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 245459cf03 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « 2 » 3.04:1 (needs 4.5:1, 12 sp)
+#47 > touche 298 413
+#47 DOIGT step_4 « Charley, Pas 5 »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 703d14b941 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 356 413
+#48 DOIGT step_5 « Charley, Pas 6 »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d7315299c9 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 472 413
+#49 DOIGT step_7 « Charley, Pas 8 »
+#50 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2b4e410040 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « 3 » 3.22:1 (needs 4.5:1, 12 sp)
+#50 > touche 67 480
+#50 DOIGT step_8 « Charley, Pas 9 »
+#51 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 18ea7dd835 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 124 480
+#51 DOIGT step_9 « Charley, Pas 10 »
+#52 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d906be1b13 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 240 480
+#52 DOIGT step_11 « Charley, Pas 12 »
+#53 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f6b25a01e6 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « 4 » 3.08:1 (needs 4.5:1, 12 sp)
+#53 > touche 298 480
+#53 DOIGT step_12 « Charley, Pas 13 »
+#54 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e575de214b | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 356 480
+#54 DOIGT step_13 « Charley, Pas 14 »
+#55 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9510f92a4c | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#55 SON Son : rien ne joue.
+#55 > touche 472 480
+#55 DOIGT step_15 « Charley, Pas 16 »
+#56 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 711e6f6814 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 270 633
+#56 DOIGT tuto_do «   Y aller »
+#57 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 429f6b24c6 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#57 SON Son : rien ne joue.
+#57 LAYOUT CUT « Il reste à adoucir les coups des cases 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16 : appui long sur chacun, puis « Doux ». » ellipsized (« … »)
+#57 > appui-long 67 420
+#57 DOIGT step_0 « Charley, Pas 1 »
+#58 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 63e96c7686 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 92 276
+#58 DOIGT roll_force_2 « Doux »
+#59 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE e8932b976c | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#59 SON Son : rien ne joue.
+#59 > touche 486 126
+#59 DOIGT roll_close
+#60 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 99a06d664c | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#60 SON Son : rien ne joue.
+#60 LAYOUT CUT « Il reste à adoucir les coups des cases 2, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16 : appui long sur chacun, puis « Doux ». » ellipsized (« … »)
+#60 > appui-long 124 420
+#60 DOIGT step_1 « Charley, Pas 2 »
+#61 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 0955e639f4 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#61 SON Son : rien ne joue.
+#61 > touche 92 276
+#61 DOIGT roll_force_2 « Doux »
+#62 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 30dddf6860 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 486 126
+#62 DOIGT roll_close
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f39e060503 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#63 SON Son : rien ne joue.
+#63 LAYOUT CUT « Il reste à adoucir les coups des cases 4, 5, 6, 8, 9, 10, 12, 13, 14, 16 : appui long sur chacun, puis « Doux ». » ellipsized (« … »)
+#63 > touche 410 813
+#63 DOIGT tuto_folded_text « Il reste à adoucir les coups des cases 4 »
+#64 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE feb7deafab | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 410 835
+#64 DOIGT tuto_next « Suivant  »
+#65 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f67c6d41dc | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=6 chapters=1 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 410 835
+#65 DOIGT tuto_next « Suivant  »
+#66 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3b560b5aa9 | project=p-d7cc5484 tuto=detroit/Facile active=true step=open_hat_do done=6 chapters=1 playing=false
+#66 SON Son : rien ne joue.
+#66 LAYOUT CUT « Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera. » ellipsized (« … »)
+#66 > touche 182 420
+#66 DOIGT step_2 « Charley ouvert, Pas 3 »
+#67 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9ecfc107e1 | project=p-d7cc5484 tuto=detroit/Facile active=true step=open_hat_do done=6 chapters=1 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 414 413
+#67 DOIGT step_6 « Charley ouvert, Pas 7 »
+#68 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6959ae425e | project=p-d7cc5484 tuto=detroit/Facile active=true step=open_hat_do done=6 chapters=1 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 182 484
+#68 DOIGT step_10 « Charley ouvert, Pas 11 »
+#69 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a3f8616188 | project=p-d7cc5484 tuto=detroit/Facile active=true step=open_hat_do done=6 chapters=1 playing=false
+#69 SON Son : rien ne joue.
+#69 > touche 414 484
+#69 DOIGT step_14 « Charley ouvert, Pas 15 »
+#70 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE acfeb9c86f | project=p-d7cc5484 tuto=detroit/Facile active=true step=open_hat_do done=7 chapters=1 playing=false
+#70 SON Son : rien ne joue.
+#70 > touche 411 810
+#70 DOIGT tuto_next_big « Étape suivante  »
+#71 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3ecb078cc2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#71 SON Son : rien ne joue.
+#71 LAYOUT CUT « À toi : sur le pad « Rim » (le bord de la caisse, un « toc » sec), touche les cases en pointillé : il ne tombe jamais avec le kick. » ellipsized (« … »)
+#71 > touche 182 401
+#71 DOIGT step_2 « Rim, Pas 3 »
+#72 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 22abce2d5f | project=p-d7cc5484 tuto=detroit/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 356 401
+#72 DOIGT step_5 « Rim, Pas 6 »
+#73 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6e126ddc28 | project=p-d7cc5484 tuto=detroit/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#73 SON Son : rien ne joue.
+#73 > touche 472 401
+#73 DOIGT step_7 « Rim, Pas 8 »
+#74 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 178c9d2364 | project=p-d7cc5484 tuto=detroit/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 182 472
+#74 DOIGT step_10 « Rim, Pas 11 »
+#75 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 17aaf80aeb | project=p-d7cc5484 tuto=detroit/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 356 472
+#75 DOIGT step_13 « Rim, Pas 14 »
+#76 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 313c4c8bd0 | project=p-d7cc5484 tuto=detroit/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#76 SON Son : rien ne joue.
+#76 > touche 472 472
+#76 DOIGT step_15 « Rim, Pas 16 »
+#77 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 99dc6a0431 | project=p-d7cc5484 tuto=detroit/Facile active=true step=perc_do done=8 chapters=1 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 411 810
+#77 DOIGT tuto_next_big « Étape suivante  »
+#78 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 5a00703719 | project=p-d7cc5484 tuto=detroit/Facile active=true step=drums_hear done=8 chapters=1 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT CUT « Partie : A » lines cut (taller than its box) + drawn past its parent's edge (down, 8 dp shown of 37)
+#78 LAYOUT TARGET « Partie : A Changer de partie » 137 x 8 dp (touch 137 x 48)
+#78 > touche 270 663
+#78 DOIGT tuto_play_mine «   Écouter ton résultat »
+#79 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 0c7f4f3ad0 | project=p-d7cc5484 tuto=detroit/Facile active=true step=drums_hear done=8 chapters=1 playing=true
+#79 SON Son : la musique du projet joue en boucle.
+#79 > attends 5
+#80 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 0c7f4f3ad0 | project=p-d7cc5484 tuto=detroit/Facile active=true step=drums_hear done=8 chapters=1 playing=true
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 270 749
+#80 DOIGT tuto_listen «  Écouter l'exemple »
+#81 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 536fd87805 | project=p-d7cc5484 tuto=detroit/Facile active=true step=drums_hear done=8 chapters=1 playing=false
+#81 SON Son : l'exemple du tuto joue (encore 3 s).
+#81 > attends 4
+#82 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 374817e6f1 | project=p-d7cc5484 tuto=detroit/Facile active=true step=drums_hear done=9 chapters=1 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 410 835
+#82 DOIGT tuto_next « Suivant  »
+#83 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE a50fb0c947 | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_hear done=9 chapters=1 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 270 807
+#83 DOIGT tuto_listen «  Écouter l'exemple »
+#84 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7803301f89 | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_hear done=9 chapters=1 playing=false
+#84 SON Son : l'exemple du tuto joue (encore 3 s).
+#84 > touche 480 807
+#84 DOIGT tuto_next « Suivant »
+#85 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 9283a762df | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_do done=10 chapters=1 playing=false
+#85 SON Son : rien ne joue.
+#85 > touche 270 605
+#85 DOIGT tuto_need «   Créer la piste Accords »
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 50a5dd57f2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_do done=10 chapters=1 playing=false
+#86 SON Son : rien ne joue.
+#86 LAYOUT CUT « Machine à cordes » ellipsized (« … »)
+#86 LAYOUT CUT « 1 » drawn past its parent's edge (down, 32 dp shown of 37)
+#86 LAYOUT CUT « À toi : touche la note du bas de chaque accord en pointillé des mesures 1 et 2 : tout l'accord se pose. Mesure 1 : un accord de La ; mesure 2 : un accord de Ré. » ellipsized (« … »)
+#86 LAYOUT TARGET « Ré3 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Do♯3 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Do3 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Si2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « La♯2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « La2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Sol♯2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Sol2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Fa♯2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Fa2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Mi2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 LAYOUT TARGET « Ré♯2 Jouer » 36 x 9 dp (touch 48 x 48)
+#86 > touche 112 634
+#86 DOIGT rien
+#87 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 40213ab32d | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_do done=10 chapters=1 playing=false
+#87 SON Son : 4 notes du synthé.
+#87 LAYOUT CUT « Accords · mesure 1/4 » ellipsized (« … »)
+#87 > touche 270 556
+#87 DOIGT tuto_notes_left « Accords · mesure 1/4 »
+#88 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8bdd052f1a | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_do done=10 chapters=1 playing=false
+#88 SON Son : rien ne joue.
+#88 LAYOUT CUT « 2 » drawn past its parent's edge (down, 32 dp shown of 37)
+#88 > touche 150 628
+#88 DOIGT rien
+#89 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 097bb845da | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_do done=11 chapters=1 playing=false
+#89 SON Son : 4 notes du synthé.
+#89 > touche 234 813
+#89 DOIGT tuto_next_folded « Réussi »
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 77f7c87d87 | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_2 done=11 chapters=1 playing=false
+#90 SON Son : rien ne joue.
+#90 LAYOUT CUT « Accords · mesure 2/4 » ellipsized (« … »)
+#90 LAYOUT CUT « Motif posé ! « Copier » remplit la suite. » ellipsized (« … »)
+#90 LAYOUT CUT « Copier sur les mesures suivantes » ellipsized (« … »)
+#90 > touche 270 718
+#90 DOIGT tuto_need «   Copier sur les mesures suivantes »
+#91 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE d02428527a | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_2 done=12 chapters=1,3 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 142 686
+#91 DOIGT tuto_play_mine «  Écouter mon morceau »
+#92 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE ad7f1b665d | project=p-d7cc5484 tuto=detroit/Facile active=true step=pad_2 done=12 chapters=1,3 playing=true
+#92 SON Son : la musique du projet joue en boucle.
+#92 > touche 411 810
+#92 DOIGT tuto_next_big « Chapitre suivant  »
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9cd42ef686 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_do done=12 chapters=1,3 playing=true
+#93 SON Son : la musique du projet joue en boucle.
+#93 LAYOUT CUT « Machine à cordes » ellipsized (« … ») + drawn past its parent's edge (down, 21 dp shown of 32)
+#93 > touche 270 633
+#93 DOIGT tuto_need «   Créer la piste Basse »
+#94 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6ebe739404 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_do done=12 chapters=1,3 playing=true
+#94 SON Son : la musique du projet joue en boucle.
+#94 LAYOUT CUT « À toi : touche les 6 notes de la mesure 1 (sur La, avec des sauts vers le haut). » ellipsized (« … »)
+#94 LAYOUT TARGET « Ré2 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Do♯2 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Do2 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Si1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « La♯1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « La1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Sol♯1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Sol1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Fa♯1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Fa1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Mi1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Ré♯1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Ré1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Do♯1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Do1 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « Si0 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 LAYOUT TARGET « La♯0 Jouer » 36 x 9 dp (touch 48 x 48)
+#94 > touche 108 563
+#94 DOIGT rien
+#95 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 68b2bc4f3d | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_do done=12 chapters=1,3 playing=true
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 183 407
+#95 DOIGT rien
+#96 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e339782863 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_do done=12 chapters=1,3 playing=true
+#96 SON Son : la musique du projet joue en boucle.
+#96 > touche 259 563
+#96 DOIGT rien
+#97 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 83a80e2dc9 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_do done=12 chapters=1,3 playing=true
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 309 563
+#97 DOIGT rien
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE df58541248 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_do done=12 chapters=1,3 playing=true
+#98 SON Son : la musique du projet joue en boucle.
+#98 > touche 384 407
+#98 DOIGT rien
+#99 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 798011b534 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_do done=12 chapters=1,3 playing=true
+#99 SON Son : la musique du projet joue en boucle.
+#99 > touche 460 563
+#99 DOIGT rien
+#100 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c5a4e867cd | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_do done=13 chapters=1,3 playing=true
+#100 SON Son : la musique du projet joue en boucle.
+#100 > touche 234 813
+#100 DOIGT tuto_next_folded « Réussi »
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE dc17157f26 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=13 chapters=1,3 playing=true
+#101 SON Son : la musique du projet joue en boucle.
+#101 LAYOUT CUT « À toi : touche les 6 notes de la mesure 2 (sur Ré). » ellipsized (« … »)
+#101 > touche 270 835
+#101 DOIGT tuto_do «   Y aller »
+#102 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9ed4cf1707 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=13 chapters=1,3 playing=true
+#102 SON Son : la musique du projet joue en boucle.
+#102 LAYOUT TARGET « Do3 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Si2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « La♯2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « La2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Sol♯2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Sol2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Fa♯2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Fa2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Mi2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Ré♯2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Ré2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Do♯2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Do2 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Si1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « La♯1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « La1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Sol♯1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Sol1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Fa♯1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Fa1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Mi1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Ré♯1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Ré1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Do♯1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Do1 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Si0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « La♯0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « La0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Sol♯0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Sol0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Fa♯0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Fa0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Mi0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Ré♯0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 LAYOUT TARGET « Ré0 Jouer » 36 x 6 dp (touch 48 x 48)
+#102 > touche 108 608
+#102 DOIGT rien
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6748a487a2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=13 chapters=1,3 playing=true
+#103 SON Son : la musique du projet joue en boucle.
+#103 > touche 183 500
+#103 DOIGT rien
+#104 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 976df5651a | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=13 chapters=1,3 playing=true
+#104 SON Son : la musique du projet joue en boucle.
+#104 > touche 259 608
+#104 DOIGT rien
+#105 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 334e5094d2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=13 chapters=1,3 playing=true
+#105 SON Son : la musique du projet joue en boucle.
+#105 > touche 309 608
+#105 DOIGT rien
+#106 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 5c388db9d0 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=13 chapters=1,3 playing=true
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 384 545
+#106 DOIGT rien
+#107 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4c8199fb5f | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=13 chapters=1,3 playing=true
+#107 SON Son : la musique du projet joue en boucle.
+#107 > touche 460 608
+#107 DOIGT rien
+#108 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4409a61d4f | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=13 chapters=1,3 playing=true
+#108 SON Son : la musique du projet joue en boucle.
+#108 LAYOUT CONTRAST « Motif posé ! « Copier » remplit la suite. » 4.37:1 (needs 4.5:1, 14 sp)
+#108 > touche 234 813
+#108 DOIGT tuto_need_folded « Copier sur les mesures suivantes »
+#109 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3da7e59417 | project=p-d7cc5484 tuto=detroit/Facile active=true step=bass_2 done=14 chapters=1,3,4 playing=true
+#109 SON Son : la musique du projet joue en boucle.
+#109 > touche 325 813
+#109 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#110 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 0f867aca8d | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_do done=14 chapters=1,3,4 playing=true
+#110 SON Son : la musique du projet joue en boucle.
+#110 LAYOUT CUT « Basse » lines cut (taller than its box) + drawn past its parent's edge (down, 21 dp shown of 37)
+#110 LAYOUT CUT « Son » drawn past its parent's edge (down, 21 dp shown of 37)
+#110 LAYOUT TARGET « Options de Basse Basse ronde » 133 x 21 dp (touch 133 x 48)
+#110 LAYOUT TARGET « Changer le son de Basse Son » 90 x 21 dp (touch 90 x 48)
+#110 > touche 270 605
+#110 DOIGT tuto_need «   Créer la piste Mélodie »
+#111 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ba46032538 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_do done=14 chapters=1,3,4 playing=true
+#111 SON Son : la musique du projet joue en boucle.
+#111 LAYOUT CUT « À toi : touche « Créer la piste Mélodie », puis les 6 notes en pointillé de la mesure 1. » ellipsized (« … »)
+#111 LAYOUT TARGET « Fa5 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Mi5 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Ré♯5 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Ré5 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Do♯5 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Do5 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Si4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « La♯4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « La4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Sol♯4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Sol4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Fa♯4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Fa4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Mi4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Ré♯4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Ré4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Do♯4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Do4 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Si3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « La♯3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « La3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Sol♯3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Sol3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Fa♯3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Fa3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Mi3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Ré♯3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Ré3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 LAYOUT TARGET « Do♯3 Jouer » 36 x 6 dp (touch 48 x 48)
+#111 > touche 108 587
+#111 DOIGT rien
+#112 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0dacb6cb75 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_do done=14 chapters=1,3,4 playing=true
+#112 SON Son : la musique du projet joue en boucle.
+#112 > touche 158 560
+#112 DOIGT rien
+#113 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c0682ee97a | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_do done=14 chapters=1,3,4 playing=true
+#113 SON Son : la musique du projet joue en boucle.
+#113 > touche 209 587
+#113 DOIGT rien
+#114 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 5add3051a1 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_do done=14 chapters=1,3,4 playing=true
+#114 SON Son : la musique du projet joue en boucle.
+#114 > touche 309 524
+#114 DOIGT rien
+#115 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE de50480aef | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_do done=14 chapters=1,3,4 playing=true
+#115 SON Son : la musique du projet joue en boucle.
+#115 > touche 359 560
+#115 DOIGT rien
+#116 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 02bc8e5683 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_do done=14 chapters=1,3,4 playing=true
+#116 SON Son : la musique du projet joue en boucle.
+#116 > touche 410 587
+#116 DOIGT rien
+#117 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ab0058690e | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_do done=15 chapters=1,3,4 playing=true
+#117 SON Son : la musique du projet joue en boucle.
+#117 > touche 234 813
+#117 DOIGT tuto_next_folded « Réussi »
+#118 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE cbebe8de38 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_2 done=15 chapters=1,3,4 playing=true
+#118 SON Son : la musique du projet joue en boucle.
+#118 LAYOUT CUT « À toi : écris les 4 notes de la mesure 2 (la dernière est longue). » ellipsized (« … »)
+#118 > touche 108 536
+#118 DOIGT rien
+#119 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1f6b93fb2a | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_2 done=15 chapters=1,3,4 playing=true
+#119 SON Son : la musique du projet joue en boucle.
+#119 > touche 158 509
+#119 DOIGT rien
+#120 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 458b120fc3 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_2 done=15 chapters=1,3,4 playing=true
+#120 SON Son : la musique du projet joue en boucle.
+#120 > touche 209 536
+#120 DOIGT rien
+#121 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3893d08f99 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_2 done=15 chapters=1,3,4 playing=true
+#121 SON Son : la musique du projet joue en boucle.
+#121 > touche 309 473
+#121 DOIGT rien
+#122 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e3cd882c11 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_2 done=15 chapters=1,3,4 playing=true
+#122 SON Son : la musique du projet joue en boucle.
+#122 LAYOUT CUT «   Copier sur les mesures suivantes » lines cut (taller than its box)
+#122 > touche 270 835
+#122 DOIGT tuto_need «   Copier sur les mesures suivantes »
+#123 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 4ced3eb033 | project=p-d7cc5484 tuto=detroit/Facile active=true step=lead_2 done=16 chapters=1,3,4,5 playing=true
+#123 SON Son : la musique du projet joue en boucle.
+#123 > touche 411 810
+#123 DOIGT tuto_next_big « Chapitre suivant  »
+#124 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 414232803c | project=p-d7cc5484 tuto=detroit/Facile active=true step=groove_hear done=16 chapters=1,3,4,5 playing=true
+#124 SON Son : la musique du projet joue en boucle.
+#124 LAYOUT CUT « Basse » lines cut (taller than its box) + drawn past its parent's edge (down, 17 dp shown of 37)
+#124 LAYOUT CUT « Mélodie » lines cut (taller than its box) + drawn past its parent's edge (down, 17 dp shown of 37)
+#124 LAYOUT CUT « Son » drawn past its parent's edge (down, 16 dp shown of 37)
+#124 LAYOUT TARGET « Options de Mélodie Mélodie Cloche FM » 193 x 17 dp (touch 193 x 48)
+#124 LAYOUT TARGET « Changer le son de Mélodie Son » 90 x 17 dp (touch 90 x 48)
+#124 > touche 270 749
+#124 DOIGT tuto_listen «  Écouter l'exemple »
+#125 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE eab9aa3e4d | project=p-d7cc5484 tuto=detroit/Facile active=true step=groove_hear done=16 chapters=1,3,4,5 playing=false
+#125 SON Son : l'exemple du tuto joue (encore 3 s).
+#125 > attends 12
+#126 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE 2624e0ec04 | project=p-d7cc5484 tuto=detroit/Facile active=true step=groove_hear done=17 chapters=1,3,4,5 playing=false
+#126 SON Son : rien ne joue.
+#126 > touche 410 835
+#126 DOIGT tuto_next « Suivant  »
+#127 ROUTE tuto_panel/tab_simple_Clavier | MODE simple | EMPREINTE cbc692b584 | project=p-d7cc5484 tuto=detroit/Facile active=true step=groove_name done=17 chapters=1,3,4,5 playing=false
+#127 SON Son : rien ne joue.
+#127 > touche 270 605
+#127 DOIGT tuto_need «   Nommer la partie « Groove » »
+#128 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 31de51ba63 | project=p-d7cc5484 tuto=detroit/Facile active=true step=groove_name done=18 chapters=1,3,4,5,6 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 411 810
+#128 DOIGT tuto_next_big « Chapitre suivant  »
+#129 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE aa225df63e | project=p-d7cc5484 tuto=detroit/Facile active=true step=brick done=18 chapters=1,3,4,5,6 playing=false
+#129 SON Son : rien ne joue.
+#129 LAYOUT OVERLAP « 126 » over « Comprendre les parties » (54 x 18 dp)
+#129 LAYOUT OVERLAP « 126 » over « Chapitre 7/13 · Étape 1/8 · Facile » (54 x 16 dp)
+#129 LAYOUT OVERLAP « Tempo » over « Chapitre 7/13 · Étape 1/8 · Facile » (85 x 29 dp)
+#129 LAYOUT OVERLAP « Énergie » over «  Intro » (62 x 32 dp)
+#129 LAYOUT OVERLAP « Énergie » over «  Intro 2 » (84 x 32 dp)
+#129 LAYOUT OVERLAP « Énergie » over «  Drop » (65 x 32 dp)
+#129 LAYOUT OVERLAP « Énergie » over «  Break » (76 x 32 dp)
+#129 LAYOUT OVERLAP « Énergie » over «  Drop 2 » (88 x 32 dp)
+#129 LAYOUT OVERLAP « Énergie » over «  Fin » (43 x 32 dp)
+#129 LAYOUT OVERLAP « Énergie » over « Chaque nombre : la durée de la partie en mesures. » (98 x 32 dp)
+#129 LAYOUT OVERLAP «  Intro » over «  Intro 2 » (62 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro » over «  Drop » (62 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro » over «  Break » (62 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro » over «  Drop 2 » (62 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro » over «  Fin » (43 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro » over « Chaque nombre : la durée de la partie en mesures. » (62 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro 2 » over «  Drop » (65 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro 2 » over «  Break » (76 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro 2 » over «  Drop 2 » (84 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro 2 » over «  Fin » (43 x 35 dp)
+#129 LAYOUT OVERLAP «  Intro 2 » over « Chaque nombre : la durée de la partie en mesures. » (84 x 35 dp)
+#129 LAYOUT OVERLAP «  Drop » over «  Break » (65 x 35 dp)
+#129 LAYOUT OVERLAP «  Drop » over «  Drop 2 » (65 x 35 dp)
+#129 LAYOUT OVERLAP «  Drop » over «  Fin » (43 x 35 dp)
+#129 LAYOUT OVERLAP «  Drop » over « Chaque nombre : la durée de la partie en mesures. » (65 x 35 dp)
+#129 LAYOUT OVERLAP «  Break » over «  Drop 2 » (76 x 35 dp)
+#129 LAYOUT OVERLAP «  Break » over «  Fin » (43 x 35 dp)
+#129 LAYOUT OVERLAP «  Break » over « Chaque nombre : la durée de la partie en mesures. » (76 x 35 dp)
+#129 LAYOUT OVERLAP «  Drop 2 » over «  Fin » (43 x 35 dp)
+#129 LAYOUT OVERLAP «  Drop 2 » over « Chaque nombre : la durée de la partie en mesures. » (88 x 35 dp)
+#129 LAYOUT OVERLAP «  Fin » over « Chaque nombre : la durée de la partie en mesures. » (43 x 35 dp)
+#129 LAYOUT OVERLAP « Comprendre les parties » over the touchable « Mode Simple. Toucher pour changer de mod » (39 x 45 dp)
+#129 LAYOUT OVERLAP « Comprendre les parties » over the touchable « Tempo : 126 battements par minute Change » (91 x 20 dp)
+#129 LAYOUT OVERLAP « Chapitre 7/13 · Étape 1/8 · Facile » over the touchable « Tempo : 126 battements par minute Change » (91 x 47 dp)
+#129 LAYOUT CONTRAST « 16 » 3.85:1 (needs 4.5:1, 12 sp)
+#129 LAYOUT CONTRAST « 16 » 4.28:1 (needs 4.5:1, 12 sp)
+#129 LAYOUT CONTRAST « 16 » 4.08:1 (needs 4.5:1, 12 sp)
+#129 LAYOUT TARGET « Mon morceau » 66 x 8 dp (touch 66 x 48)
+#129 LAYOUT TARGET « Rythme » 66 x 8 dp (touch 66 x 48)
+#129 LAYOUT TARGET « Clavier » 65 x 8 dp (touch 65 x 48)
+#129 LAYOUT TARGET « Mix » 65 x 8 dp (touch 65 x 48)
+#129 LAYOUT TARGET « Partager » 65 x 8 dp (touch 65 x 48)
+#129 > touche 270 915
+#129 DOIGT tuto_mark «   J'ai compris »
+#130 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b57ae93895 | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_intro done=19 chapters=1,3,4,5,6 playing=false
+#130 SON Son : rien ne joue.
+#130 LAYOUT CUT « Mon morceau » lines cut (taller than its box) + drawn past its parent's edge (down, 1 dp shown of 17)
+#130 LAYOUT CUT « Rythme » lines cut (taller than its box) + drawn past its parent's edge (down, 1 dp shown of 17)
+#130 LAYOUT CUT « Clavier » lines cut (taller than its box) + drawn past its parent's edge (down, 1 dp shown of 17)
+#130 LAYOUT CUT « Mix » lines cut (taller than its box) + drawn past its parent's edge (down, 1 dp shown of 17)
+#130 LAYOUT CUT « Partager » lines cut (taller than its box) + drawn past its parent's edge (down, 1 dp shown of 17)
+#130 LAYOUT OVERLAP « 126 » over « Chapitre 7/13 · Étape 2/8 · Facile » (54 x 16 dp)
+#130 LAYOUT OVERLAP « Tempo » over « Chapitre 7/13 · Étape 2/8 · Facile » (85 x 29 dp)
+#130 LAYOUT OVERLAP « Énergie » over «  Intro » (64 x 32 dp)
+#130 LAYOUT OVERLAP «  Intro » over «  Intro 2 » (64 x 35 dp)
+#130 LAYOUT OVERLAP «  Intro » over «  Drop » (64 x 35 dp)
+#130 LAYOUT OVERLAP «  Intro » over «  Break » (64 x 35 dp)
+#130 LAYOUT OVERLAP «  Intro » over «  Drop 2 » (64 x 35 dp)
+#130 LAYOUT OVERLAP «  Intro » over « Chaque nombre : la durée de la partie en mesures. » (64 x 35 dp)
+#130 LAYOUT OVERLAP « Chapitre 7/13 · Étape 2/8 · Facile » over the touchable « Tempo : 126 battements par minute Change » (91 x 47 dp)
+#130 LAYOUT CONTRAST « Intro » 4.15:1 (needs 4.5:1, 12 sp)
+#130 LAYOUT CONTRAST « 16 » 2.79:1 (needs 4.5:1, 12 sp)
+#130 LAYOUT TARGET « Mon morceau » 66 x 11 dp (touch 66 x 48)
+#130 LAYOUT TARGET « Rythme » 66 x 11 dp (touch 66 x 48)
+#130 LAYOUT TARGET « Clavier » 65 x 11 dp (touch 65 x 48)
+#130 LAYOUT TARGET « Mix » 65 x 11 dp (touch 65 x 48)
+#130 LAYOUT TARGET « Partager » 65 x 11 dp (touch 65 x 48)
+#130 > touche 270 910
+#130 DOIGT tuto_listen «  Écouter l'exemple »
+#131 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 8648b323b0 | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_intro done=19 chapters=1,3,4,5,6 playing=false
+#131 SON Son : l'exemple du tuto joue (encore 3 s).
+#131 > attends 10
+#132 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE feeaf5b1f5 | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_intro done=20 chapters=1,3,4,5,6 playing=false
+#132 SON Son : rien ne joue.
+#132 > touche 480 910
+#132 DOIGT tuto_next « Suivant »
+#133 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 63a201aade | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_intro2 done=20 chapters=1,3,4,5,6 playing=false
+#133 SON Son : rien ne joue.
+#133 LAYOUT OVERLAP « 126 » over « Chapitre 7/13 · Étape 3/8 · Facile » (54 x 16 dp)
+#133 LAYOUT OVERLAP « Tempo » over « Chapitre 7/13 · Étape 3/8 · Facile » (85 x 29 dp)
+#133 LAYOUT OVERLAP « Intro » over « Énergie » (61 x 30 dp)
+#133 LAYOUT OVERLAP « Intro » over «  Intro » (58 x 32 dp)
+#133 LAYOUT OVERLAP « Intro » over «  Intro 2 » (61 x 32 dp)
+#133 LAYOUT OVERLAP « Intro » over «  Drop » (61 x 32 dp)
+#133 LAYOUT OVERLAP « Intro » over «  Break » (61 x 32 dp)
+#133 LAYOUT OVERLAP « Intro » over «  Drop 2 » (61 x 32 dp)
+#133 LAYOUT OVERLAP « Intro » over «  Fin » (39 x 32 dp)
+#133 LAYOUT OVERLAP « Intro » over « Chaque nombre : la durée de la partie en mesures. » (61 x 32 dp)
+#133 LAYOUT OVERLAP « 16 » over « Chaque nombre : la durée de la partie en mesures. » (28 x 32 dp)
+#133 LAYOUT OVERLAP « Intro 2 » over « Énergie » (23 x 30 dp)
+#133 LAYOUT OVERLAP « Intro 2 » over «  Intro 2 » (9 x 32 dp)
+#133 LAYOUT OVERLAP « Intro 2 » over «  Drop 2 » (13 x 32 dp)
+#133 LAYOUT OVERLAP « Intro 2 » over « Chaque nombre : la durée de la partie en mesures. » (86 x 32 dp)
+#133 LAYOUT OVERLAP « Drop » over « Chaque nombre : la durée de la partie en mesures. » (63 x 32 dp)
+#133 LAYOUT OVERLAP « 32 » over « Chaque nombre : la durée de la partie en mesures. » (32 x 32 dp)
+#133 LAYOUT OVERLAP « Chapitre 7/13 · Étape 3/8 · Facile » over the touchable « Tempo : 126 battements par minute Change » (91 x 47 dp)
+#133 > touche 270 771
+#133 DOIGT tuto_play_mine «   Écouter ton résultat »
+#134 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 9422180961 | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_intro2 done=21 chapters=1,3,4,5,6 playing=true
+#134 SON Son : la musique du projet joue en boucle.
+#134 LAYOUT OVERLAP « Comprendre les parties » over the touchable « Jouer depuis une partie » (105 x 20 dp)
+#134 LAYOUT OVERLAP « Chapitre 7/13 · Étape 3/8 · Facile » over the touchable « Jouer depuis une partie » (108 x 47 dp)
+#134 LAYOUT OVERLAP « Chapitres » over the touchable « Jouer depuis une partie » (73 x 18 dp)
+#134 > touche 410 943
+#134 DOIGT tuto_next « Suivant  »
+#135 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 33619a81c1 | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_drop done=21 chapters=1,3,4,5,6 playing=true
+#135 SON Son : la musique du projet joue en boucle.
+#135 LAYOUT OVERLAP « 126 » over « Chapitre 7/13 · Étape 4/8 · Facile » (54 x 16 dp)
+#135 LAYOUT OVERLAP « Tempo » over « Chapitre 7/13 · Étape 4/8 · Facile » (85 x 29 dp)
+#135 LAYOUT OVERLAP « Énergie » over «  Drop » (66 x 32 dp)
+#135 LAYOUT OVERLAP «  Intro 2 » over «  Drop » (66 x 35 dp)
+#135 LAYOUT OVERLAP «  Drop » over «  Break » (66 x 35 dp)
+#135 LAYOUT OVERLAP «  Drop » over «  Drop 2 » (66 x 35 dp)
+#135 LAYOUT OVERLAP «  Drop » over « Chaque nombre : la durée de la partie en mesures. » (66 x 35 dp)
+#135 LAYOUT OVERLAP « Chapitre 7/13 · Étape 4/8 · Facile » over the touchable « Tempo : 126 battements par minute Change » (91 x 47 dp)
+#135 LAYOUT OVERLAP « Chapitre 7/13 · Étape 4/8 · Facile » over the touchable « Jouer depuis une partie » (74 x 47 dp)
+#135 LAYOUT CONTRAST « Drop » 4.19:1 (needs 4.5:1, 12 sp)
+#135 LAYOUT CONTRAST « 32 » 2.81:1 (needs 4.5:1, 12 sp)
+#135 > touche 480 915
+#135 DOIGT tuto_next « Suivant »
+#136 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE dda8a0f7db | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_break done=22 chapters=1,3,4,5,6 playing=true
+#136 SON Son : la musique du projet joue en boucle.
+#136 LAYOUT OVERLAP « 126 » over « Chapitre 7/13 · Étape 5/8 · Facile » (54 x 16 dp)
+#136 LAYOUT OVERLAP « Tempo » over « Chapitre 7/13 · Étape 5/8 · Facile » (85 x 29 dp)
+#136 LAYOUT OVERLAP « Chapitre 7/13 · Étape 5/8 · Facile » over the touchable « Tempo : 126 battements par minute Change » (91 x 47 dp)
+#136 LAYOUT OVERLAP « Chapitre 7/13 · Étape 5/8 · Facile » over the touchable « Jouer depuis une partie » (108 x 47 dp)
+#136 LAYOUT CONTRAST « Break » 3.78:1 (needs 4.5:1, 12 sp)
+#136 LAYOUT CONTRAST « 16 » 2.53:1 (needs 4.5:1, 12 sp)
+#136 > touche 480 915
+#136 DOIGT tuto_next « Suivant »
+#137 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 505f2d749c | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_drop2 done=23 chapters=1,3,4,5,6 playing=true
+#137 SON Son : la musique du projet joue en boucle.
+#137 LAYOUT OVERLAP « 126 » over « Chapitre 7/13 · Étape 6/8 · Facile » (54 x 16 dp)
+#137 LAYOUT OVERLAP « Tempo » over « Chapitre 7/13 · Étape 6/8 · Facile » (85 x 29 dp)
+#137 LAYOUT OVERLAP « Chapitre 7/13 · Étape 6/8 · Facile » over the touchable « Tempo : 126 battements par minute Change » (91 x 47 dp)
+#137 LAYOUT OVERLAP « Chapitre 7/13 · Étape 6/8 · Facile » over the touchable « Jouer depuis une partie » (108 x 47 dp)
+#137 LAYOUT CONTRAST « Drop 2 » 3.99:1 (needs 4.5:1, 12 sp)
+#137 LAYOUT CONTRAST « 24 » 2.68:1 (needs 4.5:1, 12 sp)
+#137 > touche 480 915
+#137 DOIGT tuto_next « Suivant »
+#138 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE d966aed1a2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_fin done=25 chapters=1,3,4,5,6 playing=true
+#138 SON Son : la musique du projet joue en boucle.
+#138 LAYOUT OVERLAP « 126 » over « Chapitre 7/13 · Étape 7/8 · Facile » (54 x 16 dp)
+#138 LAYOUT OVERLAP « Tempo » over « Chapitre 7/13 · Étape 7/8 · Facile » (85 x 29 dp)
+#138 LAYOUT OVERLAP « Chapitre 7/13 · Étape 7/8 · Facile » over the touchable « Tempo : 126 battements par minute Change » (91 x 47 dp)
+#138 LAYOUT OVERLAP « Chapitre 7/13 · Étape 7/8 · Facile » over the touchable « Jouer depuis une partie » (107 x 47 dp)
+#138 > touche 480 915
+#138 DOIGT tuto_next « Suivant  »
+#139 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 781e376896 | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_phrases done=25 chapters=1,3,4,5,6 playing=true
+#139 SON Son : la musique du projet joue en boucle.
+#139 LAYOUT OVERLAP « 126 » over « Chapitre 7/13 · Étape 8/8 · Facile » (54 x 16 dp)
+#139 LAYOUT OVERLAP « Tempo » over « Chapitre 7/13 · Étape 8/8 · Facile » (85 x 29 dp)
+#139 LAYOUT OVERLAP « Chapitre 7/13 · Étape 8/8 · Facile » over the touchable « Tempo : 126 battements par minute Change » (91 x 47 dp)
+#139 LAYOUT OVERLAP « Chapitre 7/13 · Étape 8/8 · Facile » over the touchable « Jouer depuis une partie » (108 x 47 dp)
+#139 > touche 270 915
+#139 DOIGT tuto_mark «   J'ai compris »
+#140 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE f4fc1868ca | project=p-d7cc5484 tuto=detroit/Facile active=true step=map_phrases done=26 chapters=1,3,4,5,6,7 playing=true
+#140 SON Son : la musique du projet joue en boucle.
+#140 LAYOUT CONTRAST « Mon morceau » 2.50:1 (needs 4.5:1, 8 sp)
+#140 LAYOUT CONTRAST « Rythme » 3.33:1 (needs 4.5:1, 8 sp)
+#140 LAYOUT CONTRAST « Clavier » 3.06:1 (needs 4.5:1, 8 sp)
+#140 LAYOUT CONTRAST « Mix » 3.42:1 (needs 4.5:1, 8 sp)
+#140 LAYOUT CONTRAST « Partager » 3.66:1 (needs 4.5:1, 8 sp)
+#140 > touche 418 810
+#140 DOIGT tuto_next_big « Chapitre suivant  »
+#141 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 3c88d2417f | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_intro done=26 chapters=1,3,4,5,6,7 playing=true
+#141 SON Son : la musique du projet joue en boucle.
+#141 > touche 270 605
+#141 DOIGT tuto_need «   Créer la partie « Intro » »
+#142 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 9dd2d58e09 | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_intro done=27 chapters=1,3,4,5,6,7 playing=true
+#142 SON Son : la musique du projet joue en boucle.
+#142 > touche 411 810
+#142 DOIGT tuto_next_big « Étape suivante  »
+#143 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5c9176ea5a | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_intro2 done=27 chapters=1,3,4,5,6,7 playing=true
+#143 SON Son : la musique du projet joue en boucle.
+#143 > touche 270 605
+#143 DOIGT tuto_need «   Créer la partie « Intro 2 » »
+#144 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 6dfef86c2a | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_intro2 done=28 chapters=1,3,4,5,6,7 playing=true
+#144 SON Son : la musique du projet joue en boucle.
+#144 > touche 411 810
+#144 DOIGT tuto_next_big « Étape suivante  »
+#145 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 0ff26c37be | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_drop done=28 chapters=1,3,4,5,6,7 playing=true
+#145 SON Son : la musique du projet joue en boucle.
+#145 > touche 270 605
+#145 DOIGT tuto_need «   Créer la partie « Drop » »
+#146 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 534c05e250 | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_drop done=29 chapters=1,3,4,5,6,7 playing=true
+#146 SON Son : la musique du projet joue en boucle.
+#146 > touche 411 810
+#146 DOIGT tuto_next_big « Étape suivante  »
+#147 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5247caffd2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_break done=29 chapters=1,3,4,5,6,7 playing=true
+#147 SON Son : la musique du projet joue en boucle.
+#147 > touche 270 605
+#147 DOIGT tuto_need «   Créer la partie « Break » »
+#148 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 7e21875d31 | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_break done=30 chapters=1,3,4,5,6,7 playing=true
+#148 SON Son : la musique du projet joue en boucle.
+#148 > touche 411 810
+#148 DOIGT tuto_next_big « Étape suivante  »
+#149 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 12a2fdc27b | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_drop2 done=30 chapters=1,3,4,5,6,7 playing=true
+#149 SON Son : la musique du projet joue en boucle.
+#149 > touche 270 605
+#149 DOIGT tuto_need «   Créer la partie « Drop 2 » »
+#150 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE ccc7c42846 | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_drop2 done=31 chapters=1,3,4,5,6,7 playing=true
+#150 SON Son : la musique du projet joue en boucle.
+#150 > touche 411 810
+#150 DOIGT tuto_next_big « Étape suivante  »
+#151 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 11671197c9 | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_fin done=31 chapters=1,3,4,5,6,7 playing=true
+#151 SON Son : la musique du projet joue en boucle.
+#151 > touche 270 605
+#151 DOIGT tuto_need «   Créer la partie « Fin » »
+#152 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 16991a83d4 | project=p-d7cc5484 tuto=detroit/Facile active=true step=make_fin done=32 chapters=1,3,4,5,6,7,8 playing=true
+#152 SON Son : la musique du projet joue en boucle.
+#152 > touche 411 810
+#152 DOIGT tuto_next_big « Chapitre suivant  »
+#153 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 64980b7c12 | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#153 SON Son : la musique du projet joue en boucle.
+#153 > touche 270 500
+#153 DOIGT tuto_text_more « Lire la suite »
+#154 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE b6f008df0e | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#154 SON Son : la musique du projet joue en boucle.
+#154 LAYOUT OVERLAP « 126 » over « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » (54 x 34 dp)
+#154 LAYOUT OVERLAP « Tempo » over « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » (85 x 29 dp)
+#154 LAYOUT OVERLAP « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » over the touchable « Mode Simple. Toucher pour changer de mod » (71 x 45 dp)
+#154 LAYOUT OVERLAP « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » over the touchable « Arrêter Arrêter » (41 x 44 dp)
+#154 LAYOUT OVERLAP « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » over the touchable « Tempo : 126 battements par minute Change » (91 x 67 dp)
+#154 LAYOUT OVERLAP « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » over the touchable « Jouer depuis une partie » (187 x 67 dp)
+#154 LAYOUT OVERLAP « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » over the touchable « Étiqueter l'écran » (31 x 48 dp)
+#154 > touche 270 835
+#154 DOIGT tuto_do «   Y aller »
+#155 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d71d68370e | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#155 SON Son : la musique du projet joue en boucle.
+#155 LAYOUT CUT « À toi : dans « Mon morceau », sous « Ajouter », touche dans l'ordre Intro, Intro 2, Drop, Break, Drop 2 et Fin. » ellipsized (« … »)
+#155 LAYOUT CONTRAST « + A · Groove » 3.38:1 (needs 4.5:1, 14 sp)
+#155 > touche 180 706
+#155 DOIGT rien
+#156 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 31b9d48694 | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#156 SON Son : la musique du projet joue en boucle.
+#156 > touche 196 647
+#156 DOIGT add_part_0 « + A · Groove »
+#157 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f4ebc77c5f | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#157 SON Son : la musique du projet joue en boucle.
+#157 LAYOUT CUT « Encore : Intro, Intro 2, Drop, Break, Drop 2, Fin. » ellipsized (« … »)
+#157 > glisse 440 650 440 330
+#157 DOIGT rien
+#158 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE eb1c7f6c8f | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#158 SON Son : la musique du projet joue en boucle.
+#158 > touche 171 446
+#158 DOIGT add_part_1 « + B · Intro »
+#159 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d5faeadf97 | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#159 SON Son : la musique du projet joue en boucle.
+#159 LAYOUT CUT « Encore : Intro 2, Drop, Break, Drop 2, Fin. » ellipsized (« … »)
+#159 > touche 189 553
+#159 DOIGT add_part_2 « + C · Intro 2 »
+#160 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0c867f26a3 | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#160 SON Son : la musique du projet joue en boucle.
+#160 LAYOUT CUT « Encore : Drop, Break, Drop 2, Fin. » ellipsized (« … »)
+#160 > touche 173 660
+#160 DOIGT add_part_3 « + D · Drop »
+#161 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE acaf4562ec | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#161 SON Son : la musique du projet joue en boucle.
+#161 LAYOUT CONTRAST « + C · Intro 2 » 4.38:1 (needs 4.5:1, 14 sp)
+#161 > glisse 440 650 440 330
+#161 DOIGT rien
+#162 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3218b6edac | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#162 SON Son : la musique du projet joue en boucle.
+#162 > touche 180 459
+#162 DOIGT add_part_4 « + E · Break »
+#163 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6f4eef85ee | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#163 SON Son : la musique du projet joue en boucle.
+#163 > touche 188 566
+#163 DOIGT rien
+#164 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 48ca1c236e | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#164 SON Son : la musique du projet joue en boucle.
+#164 > touche 157 673
+#164 DOIGT rien
+#165 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a8b1235d17 | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#165 SON Son : la musique du projet joue en boucle.
+#165 > glisse 440 690 440 300
+#165 DOIGT rien
+#166 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b892b31345 | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#166 SON Son : la musique du projet joue en boucle.
+#166 > touche 188 662
+#166 DOIGT add_part_5 « + F · Drop 2 »
+#167 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6347a08af5 | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#167 SON Son : la musique du projet joue en boucle.
+#167 > glisse 440 700 440 240
+#167 DOIGT rien
+#168 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 32b8d35b1d | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=32 chapters=1,3,4,5,6,7,8 playing=true
+#168 SON Son : la musique du projet joue en boucle.
+#168 > touche 157 688
+#168 DOIGT add_part_6 « + G · Fin »
+#169 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a4d02807ea | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_order done=33 chapters=1,3,4,5,6,7,8 playing=true
+#169 SON Son : la musique du projet joue en boucle.
+#169 > touche 234 813
+#169 DOIGT tuto_next_folded « Réussi »
+#170 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE d4108fbf8f | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_phrases done=33 chapters=1,3,4,5,6,7,8 playing=true
+#170 SON Son : la musique du projet joue en boucle.
+#170 > touche 270 635
+#170 DOIGT tuto_need «   Donner les durées conseillées »
+#171 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 190178a0c4 | project=p-d7cc5484 tuto=detroit/Facile active=true step=song_phrases done=34 chapters=1,3,4,5,6,7,8,9 playing=true
+#171 SON Son : la musique du projet joue en boucle.
+#171 > touche 418 810
+#171 DOIGT tuto_next_big « Chapitre suivant  »
+#172 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE dfc39fe490 | project=p-d7cc5484 tuto=detroit/Facile active=true step=gap done=34 chapters=1,3,4,5,6,7,8,9 playing=true
+#172 SON Son : la musique du projet joue en boucle.
+#172 > touche 270 605
+#172 DOIGT tuto_need «   Aller dans la partie « Break » »
+#173 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0b2326a896 | project=p-d7cc5484 tuto=detroit/Facile active=true step=gap done=34 chapters=1,3,4,5,6,7,8,9 playing=false
+#173 SON Son : rien ne joue.
+#173 LAYOUT CUT « À toi : à la fin du Break, efface les coups du dernier temps : un silence avant le Drop 2. » ellipsized (« … »)
+#173 LAYOUT CONTRAST « Mon morceau » 3.22:1 (needs 4.5:1, 8 sp)
+#173 LAYOUT CONTRAST « Rythme » 2.60:1 (needs 4.5:1, 8 sp)
+#173 > touche 298 499
+#173 DOIGT step_12 « Charley, Pas 13 »
+#174 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0fc72a701f | project=p-d7cc5484 tuto=detroit/Facile active=true step=gap done=34 chapters=1,3,4,5,6,7,8,9 playing=false
+#174 SON Son : rien ne joue.
+#174 > touche 356 499
+#174 DOIGT step_13 « Charley, Pas 14 »
+#175 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6d2c5e0ab8 | project=p-d7cc5484 tuto=detroit/Facile active=true step=gap done=34 chapters=1,3,4,5,6,7,8,9 playing=false
+#175 SON Son : rien ne joue.
+#175 > touche 472 499
+#175 DOIGT step_15 « Charley, Pas 16 »
+#176 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 46a552e6e6 | project=p-d7cc5484 tuto=detroit/Facile active=true step=gap done=35 chapters=1,3,4,5,6,7,8,9 playing=false
+#176 SON Son : rien ne joue.
+#176 > touche 234 813
+#176 DOIGT tuto_next_folded « Réussi »
+#177 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 9d4461efec | project=p-d7cc5484 tuto=detroit/Facile active=true step=crash done=35 chapters=1,3,4,5,6,7,8,9 playing=false
+#177 SON Son : rien ne joue.
+#177 > touche 270 605
+#177 DOIGT tuto_need «   Aller dans la partie « Drop » »
+#178 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d6e38b33da | project=p-d7cc5484 tuto=detroit/Facile active=true step=crash done=35 chapters=1,3,4,5,6,7,8,9 playing=false
+#178 SON Son : rien ne joue.
+#178 LAYOUT CUT « À toi : dans la partie « Drop », touche la toute première case du pad de la cymbale. » ellipsized (« … »)
+#178 > touche 67 401
+#178 DOIGT step_0 « Crash, Pas 1 »
+#179 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 39aaf4c089 | project=p-d7cc5484 tuto=detroit/Facile active=true step=crash done=36 chapters=1,3,4,5,6,7,8,9,10 playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 234 813
+#179 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#180 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 25b34e0adf | project=p-d7cc5484 tuto=detroit/Facile active=true step=reverb_hear done=36 chapters=1,3,4,5,6,7,8,9,10 playing=false
+#180 SON Son : rien ne joue.
+#180 > touche 270 807
+#180 DOIGT tuto_listen «  Écouter l'exemple »
+#181 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 9a40dfe75c | project=p-d7cc5484 tuto=detroit/Facile active=true step=reverb_hear done=36 chapters=1,3,4,5,6,7,8,9,10 playing=false
+#181 SON Son : l'exemple du tuto joue (encore 7 s).
+#181 > attends 15
+#182 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE fcdef82f26 | project=p-d7cc5484 tuto=detroit/Facile active=true step=reverb_hear done=37 chapters=1,3,4,5,6,7,8,9,10,11 playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 480 807
+#182 DOIGT tuto_next « Suivant »
+#183 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 09505ad763 | project=p-d7cc5484 tuto=detroit/Facile active=true step=levels done=37 chapters=1,3,4,5,6,7,8,9,10,11 playing=false
+#183 SON Son : rien ne joue.
+#183 > touche 270 633
+#183 DOIGT tuto_do «   Y aller »
+#184 ROUTE tab_simple_Mix | MODE simple | EMPREINTE e740224d91 | project=p-d7cc5484 tuto=detroit/Facile active=true step=levels done=37 chapters=1,3,4,5,6,7,8,9,10,11 playing=false
+#184 SON Son : rien ne joue.
+#184 LAYOUT CUT « Glisse vers le bas le curseur entouré : « Mélodie ». » ellipsized (« … »)
+#184 LAYOUT CONTRAST « Mix » 2.65:1 (needs 4.5:1, 8 sp)
+#184 LAYOUT TARGET « Écouter « Acid 303 » seul, en boucle » 18 x 40 dp (touch 48 x 48)
+#184 LAYOUT TARGET « Écouter « Accords » seul, en boucle » 18 x 40 dp (touch 48 x 48)
+#184 LAYOUT TARGET « Écouter « Basse » seul, en boucle » 18 x 40 dp (touch 48 x 48)
+#184 LAYOUT TARGET « Écouter « Mélodie » seul, en boucle » 18 x 40 dp (touch 48 x 48)
+#184 > glisse 418 332 418 380
+#184 DOIGT mix_fader_6 « Volume de Mélodie »
+#185 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 11c7b87475 | project=p-d7cc5484 tuto=detroit/Facile active=true step=levels done=37 chapters=1,3,4,5,6,7,8,9,10,11 playing=false
+#185 SON Son : rien ne joue.
+#185 > glisse 418 373 418 420
+#185 DOIGT mix_fader_6 « Volume de Mélodie »
+#186 ROUTE tab_simple_Mix | MODE simple | EMPREINTE b4167191a5 | project=p-d7cc5484 tuto=detroit/Facile active=true step=levels done=37 chapters=1,3,4,5,6,7,8,9,10,11 playing=false
+#186 SON Son : rien ne joue.
+#186 > touche 390 813
+#186 DOIGT tuto_folded_text « Glisse vers le bas le curseur entouré :  »
+#187 ROUTE tuto_panel/tab_simple_Mix | MODE simple | EMPREINTE 5a3ac3af10 | project=p-d7cc5484 tuto=detroit/Facile active=true step=levels done=37 chapters=1,3,4,5,6,7,8,9,10,11 playing=false
+#187 SON Son : rien ne joue.
+#187 > touche 270 558
+#187 DOIGT tuto_text_more « Lire la suite »
+#188 ROUTE tuto_panel/tab_simple_Mix | MODE simple | EMPREINTE e7ff046bf2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=levels done=37 chapters=1,3,4,5,6,7,8,9,10,11 playing=false
+#188 SON Son : rien ne joue.
+#188 LAYOUT OVERLAP « 126 » over « Glisse vers le bas le curseur entouré : « Mélodie ». » (54 x 19 dp)
+#188 LAYOUT OVERLAP « Tempo » over « Glisse vers le bas le curseur entouré : « Mélodie ». » (85 x 29 dp)
+#188 LAYOUT OVERLAP « Glisse vers le bas le curseur entouré : « Mélodie ». » over the touchable « Tempo : 126 battements par minute Change » (91 x 50 dp)
+#188 LAYOUT OVERLAP « Glisse vers le bas le curseur entouré : « Mélodie ». » over the touchable « Jouer depuis une partie » (148 x 46 dp)
+#188 > touche 270 835
+#188 DOIGT tuto_do «   Y aller »
+#189 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 2f360b8f80 | project=p-d7cc5484 tuto=detroit/Facile active=true step=levels done=37 chapters=1,3,4,5,6,7,8,9,10,11 playing=false
+#189 SON Son : rien ne joue.
+#189 LAYOUT CUT « Glisse vers le bas le curseur entouré : « Accords ». » ellipsized (« … »)
+#189 LAYOUT CONTRAST « Accords » 3.73:1 (needs 4.5:1, 7 sp)
+#189 > glisse 172 332 172 380
+#189 DOIGT mix_fader_2 « Volume de Accords »
+#190 ROUTE tab_simple_Mix | MODE simple | EMPREINTE d4dbdc5621 | project=p-d7cc5484 tuto=detroit/Facile active=true step=levels done=38 chapters=1,3,4,5,6,7,8,9,10,11,12 playing=false
+#190 SON Son : rien ne joue.
+#190 > touche 325 813
+#190 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#191 ROUTE tuto_panel/tab_simple_Mix | MODE simple | EMPREINTE d07f66f1f2 | project=p-d7cc5484 tuto=detroit/Facile active=true step=share done=38 chapters=1,3,4,5,6,7,8,9,10,11,12 playing=false
+#191 SON Son : rien ne joue.
+#191 > touche 270 835
+#191 DOIGT tuto_do «   Y aller »
+#192 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE f6c4925102 | project=p-d7cc5484 tuto=detroit/Facile active=true step=share done=38 chapters=1,3,4,5,6,7,8,9,10,11,12 playing=false
+#192 SON Son : rien ne joue.
+#192 LAYOUT CUT « À toi : partage ton morceau : l'appli en fait un fichier son. « M4A » fait un fichier léger pour tes amis, « WAV » garde la qualité studio. » ellipsized (« … »)
+#192 LAYOUT CONTRAST « WAV · qualité max » 3.04:1 (needs 4.5:1, 14 sp)
+#192 LAYOUT CONTRAST « Partager » 2.83:1 (needs 4.5:1, 8 sp)
+#192 > touche 270 311
+#192 DOIGT share_go «   Partager »
+#193 ROUTE dialogue:share_progress | MODE simple | EMPREINTE fdb2572b7e | project=p-d7cc5484 tuto=detroit/Facile active=true step=share done=38 chapters=1,3,4,5,6,7,8,9,10,11,12 playing=false
+#193 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#193 > attends 15
+#193 PARTAGE Mon-morceau-20261222-155431.m4a
+#194 ROUTE dialogue:« Partager mon morceau · Mon-mor » | MODE simple | EMPREINTE 9d28b08b83 | project=p-d7cc5484 tuto=detroit/Facile active=true step=share done=38 chapters=1,3,4,5,6,7,8,9,10,11,12 playing=false
+#194 SON Son : rien ne joue.
+#194 > touche 270 799
+#194 DOIGT vue « Files »
+#195 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 996f5c0c61 | project=p-d7cc5484 tuto=detroit/Facile active=true step=share done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#195 SON Son : rien ne joue.
+#195 LAYOUT CUT « Mon-morceau-20261222-155431.m4a, une copie est aussi dans Musique › BenStudio. » a word split over two lines
+#195 > touche 456 957
+#195 DOIGT share_bilan_ok « OK »
+#196 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 801e093936 | project=p-d7cc5484 tuto=detroit/Facile active=true step=share done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#196 SON Son : rien ne joue.
+#196 LAYOUT CUT « Pour un autre appareil ou une copie de sécurité » lines dropped (more lines than room)
+#196 LAYOUT CONTRAST « ? » 1.70:1 (needs 4.5:1, 12 sp)
+#196 LAYOUT CONTRAST « Mes fichiers » 1.54:1 (needs 4.5:1, 14 sp)
+#196 LAYOUT CONTRAST « ? » 2.73:1 (needs 4.5:1, 12 sp)
+#196 > touche 234 813
+#196 DOIGT tuto_next_folded « Réussi »
+#197 ROUTE tuto_panel/tab_simple_Envoyer | MODE simple | EMPREINTE 390f3daea9 | project=p-d7cc5484 tuto=detroit/Facile active=true step=share done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#197 SON Son : rien ne joue.
+#197 LAYOUT CUT «  Écouter mon morceau » lines dropped (more lines than room)
+#197 LAYOUT CUT « Chapitre 2/13 · La batterie » ellipsized (« … »)
+#197 > touche 270 763
+#197 DOIGT tuto_left_hat_do « Chapitre 2/13 · La batterie »
+#198 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#198 SON Son : rien ne joue.
+#198 > appui-long 240 420
+#198 DOIGT step_3 « Charley, Pas 4 »
+#199 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 4ab04b676c | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#199 SON Son : rien ne joue.
+#199 > touche 92 276
+#199 DOIGT roll_force_2 « Doux »
+#200 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 4638faea07 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#200 SON Son : rien ne joue.
+#200 > touche 486 126
+#200 DOIGT roll_close
+#201 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#201 SON Son : rien ne joue.
+#201 > appui-long 298 420
+#201 DOIGT step_4 « Charley, Pas 5 »
+#202 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE b29dc2441e | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#202 SON Son : rien ne joue.
+#202 > touche 92 276
+#202 DOIGT roll_force_2 « Doux »
+#203 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE fa5bfcdb88 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#203 SON Son : rien ne joue.
+#203 > touche 486 126
+#203 DOIGT roll_close
+#204 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#204 SON Son : rien ne joue.
+#204 > appui-long 356 420
+#204 DOIGT step_5 « Charley, Pas 6 »
+#205 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 71633addc7 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#205 SON Son : rien ne joue.
+#205 > touche 92 276
+#205 DOIGT roll_force_2 « Doux »
+#206 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 34c85de3d3 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#206 SON Son : rien ne joue.
+#206 > touche 486 126
+#206 DOIGT roll_close
+#207 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#207 SON Son : rien ne joue.
+#207 > appui-long 472 420
+#207 DOIGT step_7 « Charley, Pas 8 »
+#208 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE f9e2eeb6fc | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#208 SON Son : rien ne joue.
+#208 > touche 92 276
+#208 DOIGT roll_force_2 « Doux »
+#209 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE d1a6611c7f | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#209 SON Son : rien ne joue.
+#209 > touche 486 126
+#209 DOIGT roll_close
+#210 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#210 SON Son : rien ne joue.
+#210 > appui-long 67 491
+#210 DOIGT step_8 « Charley, Pas 9 »
+#211 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE aa16beb611 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#211 SON Son : rien ne joue.
+#211 > touche 92 276
+#211 DOIGT roll_force_2 « Doux »
+#212 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE f9007d9a2a | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#212 SON Son : rien ne joue.
+#212 > touche 486 126
+#212 DOIGT roll_close
+#213 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#213 SON Son : rien ne joue.
+#213 > appui-long 124 491
+#213 DOIGT step_9 « Charley, Pas 10 »
+#214 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 2488732e21 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#214 SON Son : rien ne joue.
+#214 > touche 92 276
+#214 DOIGT roll_force_2 « Doux »
+#215 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE a46f0c6a04 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#215 SON Son : rien ne joue.
+#215 > touche 486 126
+#215 DOIGT roll_close
+#216 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#216 SON Son : rien ne joue.
+#216 > appui-long 240 491
+#216 DOIGT step_11 « Charley, Pas 12 »
+#217 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE fddc2487c3 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#217 SON Son : rien ne joue.
+#217 > touche 92 276
+#217 DOIGT roll_force_2 « Doux »
+#218 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 3d065c2bb3 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#218 SON Son : rien ne joue.
+#218 > touche 486 126
+#218 DOIGT roll_close
+#219 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#219 SON Son : rien ne joue.
+#219 > appui-long 298 491
+#219 DOIGT step_12 « Charley, Pas 13 »
+#220 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 229499e115 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#220 SON Son : rien ne joue.
+#220 > touche 92 276
+#220 DOIGT roll_force_2 « Doux »
+#221 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 0d74a53280 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#221 SON Son : rien ne joue.
+#221 > touche 486 126
+#221 DOIGT roll_close
+#222 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#222 SON Son : rien ne joue.
+#222 > appui-long 356 491
+#222 DOIGT step_13 « Charley, Pas 14 »
+#223 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 61da37a286 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#223 SON Son : rien ne joue.
+#223 > touche 92 276
+#223 DOIGT roll_force_2 « Doux »
+#224 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 699d9bfa36 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#224 SON Son : rien ne joue.
+#224 > touche 486 126
+#224 DOIGT roll_close
+#225 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 055de01587 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#225 SON Son : rien ne joue.
+#225 > appui-long 472 491
+#225 DOIGT step_15 « Charley, Pas 16 »
+#226 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 4af932656b | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=39 chapters=1,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#226 SON Son : rien ne joue.
+#226 > touche 92 276
+#226 DOIGT roll_force_2 « Doux »
+#227 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7e33231f11 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#227 SON Son : rien ne joue.
+#227 LAYOUT CUT «  Recommencer le tuto » ellipsized (« … »)
+#227 > touche 486 126
+#227 DOIGT help_labels_button « Étiqueter l'écran »
+#227 AIDE help_labels_button
+#228 ROUTE help_labels | MODE simple | EMPREINTE 87f6ab93de | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#228 SON Son : rien ne joue.
+#228 LAYOUT CUT « Enregistrer » a word split over two lines
+#228 LAYOUT CUT « Jouer cette partie » ellipsized (« … »)
+#228 LAYOUT CUT « Jouer, enregistrer » ellipsized (« … »)
+#228 LAYOUT CUT « Jouer d'une partie » ellipsized (« … »)
+#228 LAYOUT OVERLAP « Tempo » over « Jouer, enregistrer » (71 x 21 dp)
+#228 LAYOUT OVERLAP « Jouer d'une partie » over « Rythme » (95 x 35 dp)
+#228 LAYOUT OVERLAP « Jouer d'une partie » over « Volumes » (108 x 35 dp)
+#228 LAYOUT OVERLAP « Jouer d'une partie » over « Fichier ou vidéo » (123 x 69 dp)
+#228 LAYOUT OVERLAP « Rythme » over « Volumes » (95 x 35 dp)
+#228 LAYOUT OVERLAP « Rythme » over « Fichier ou vidéo » (95 x 35 dp)
+#228 LAYOUT OVERLAP « Volumes » over « Fichier ou vidéo » (108 x 35 dp)
+#228 LAYOUT OVERLAP « Enregistrer » over the touchable « Chapitres » (78 x 48 dp)
+#228 LAYOUT OVERLAP « Parties et pistes » over the touchable « Annuler la dernière action » (43 x 48 dp)
+#228 LAYOUT OVERLAP « Parties et pistes » over the touchable « Rétablir » (47 x 48 dp)
+#228 LAYOUT OVERLAP « Parties et pistes » over the touchable « Jouer le morceau Jouer le morceau » (28 x 58 dp)
+#228 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Jouer le morceau Jouer le morceau » (8 x 58 dp)
+#228 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Tempo : 126 battements par minute Change » (83 x 63 dp)
+#228 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Plus de choix » (36 x 48 dp)
+#228 LAYOUT OVERLAP « Jouer d'une partie » over the touchable « Tempo : 126 battements par minute Change » (99 x 7 dp)
+#228 LAYOUT OVERLAP « Fichier ou vidéo » over the touchable « Tempo : 126 battements par minute Change » (99 x 7 dp)
+#228 LAYOUT CONTRAST « Rythme » 1.69:1 (needs 4.5:1, 8 sp)
+#228 > touche 150 769
+#228 DOIGT help_labels_hide « Masquer les étiquettes »
+#228 AIDE help_labels_hide
+#229 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 7e33231f11 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#229 SON Son : rien ne joue.
+#229 > touche 270 659
+#229 DOIGT tuto_end_play «  Écouter mon morceau »
+#230 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE f2e5de1fa0 | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#230 SON Son : le morceau joue (partie « A »).
+#230 > attends 6
+#231 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE d1ca99cb1a | project=p-d7cc5484 tuto=detroit/Facile active=true step=hat_do done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#231 SON Son : le morceau joue (partie « A »).
+#231 > touche 270 835
+#231 DOIGT tuto_end_close «  Fermer le tuto »
+#232 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b97806e48f | project=p-d7cc5484 tuto=detroit/Facile active=false step=hat_do done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#232 SON Son : le morceau joue (partie « A »).
+#232 LAYOUT CUT «  · La basse ne tourne pas toujours pareil » ellipsized (« … »)
+#232 LAYOUT CONTRAST « Tous les pads » 1.64:1 (needs 4.5:1, 14 sp)
+#232 > fin
+#232 BENCH-VERDICT ok where=seat.fin
+#232 FIN : fin

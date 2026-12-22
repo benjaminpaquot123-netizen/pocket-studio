@@ -1,0 +1,63 @@
+Écran 35 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 691,42
+bouton « Pro » @ 1412,42
+icône ↶ @ 1487,42
+icône ↷ [désactivé] @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône (trois points reliés) @ 1875,42
+bouton « 116  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Structuur » [sélectionné] @ 60,216
+onglet (touches de piano) « Klanken » @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Meer » @ 60,600
+onglet « Tijdlijn » [désactivé] @ 213,204
+onglet « Onderdelen » [sélectionné] @ 386,204
+titre « HET NUMMER » @ 296,298
+bouton « ? » @ 408,298
+texte « De tijdlijn zet je delen op volgorde, elk met zijn lengte in maten. Voeg ze op volgorde toe. » @ 574,369
+texte « Toevoegen: » @ 239,437
+bouton « + A · Refrein » @ 283,511
+bouton « + Nieuw deel (kopie van A · Refrein) » @ 693,506
+bouton « + Nieuw leeg deel » @ 322,598
+bouton (barres de son) «   Wat speelt in het nummer » @ 574,682
+titre « INSTELLINGEN VAN HET NUMMER » @ 574,748
+bouton « stoppen » [coupé, sélectionné] @ 445,810
+bouton « opnieuw » [coupé] @ 617,810
+texte « Aan het einde: » [coupé] @ 257,812
+titre « BLOKKEN » @ 1160,298
+bouton « ? » @ 1244,298
+texte « Een blok = de drums, de acid en de noten van een deel. De delen van het nummer zijn ermee gemaakt. Tik erop om het aan te passen, houd vast en sleep om het te verplaatsen. » @ 1465,387
+bouton « 8 » [sélectionné] @ 1189,489
+bouton « 16 » @ 1274,489
+bouton « 24 » @ 1365,489
+texte « Tonen: » @ 1098,489
+bouton « A Refrein 8 maten » @ 1152,600
+bouton « B leeg » @ 1361,600
+bouton « C leeg » @ 1570,600
+bouton « D leeg » @ 1779,600
+bouton « E leeg » @ 1152,738
+bouton « F leeg » @ 1361,738
+bouton « G leeg » @ 1570,738
+bouton « H leeg » @ 1779,738
+bouton « Hernoemen » (crayon) [coupé] @ 1152,821
+bouton « Nieuw » + [coupé] @ 1361,821
+bouton « Dupliceren » (deux feuilles) [coupé] @ 1570,821
+bouton « Wissen » (poubelle et traits) [coupé] @ 1779,821
+texte « Je eerste deel: het Refrein Hoofdstuk 8/16 · Klaar · Pro » @ 866,880
+icône (liste) « Hoofdstukken » @ 1769,881
+icône ⌄ @ 1863,881
+image (coupe) @ 57,997
+texte « Goed gedaan, hoofdstuk klaar! » @ 300,978
+texte « Luister naar je nummer zoals het nu is en ga dan naar het volgende hoofdstuk: ‘De delen begrijpen’. » @ 687,1017
+icône ← « Vorige » @ 60,1092
+bouton ▶ «  Mijn nummer beluisteren » @ 403,1092
+bouton ▶ «  Luister naar het voorbeeld » @ 1003,1092
+bouton « Volgend hoofdstuk  » → @ 1472,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

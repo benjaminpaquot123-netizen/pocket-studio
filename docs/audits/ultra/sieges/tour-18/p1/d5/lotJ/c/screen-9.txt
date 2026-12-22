@@ -1,0 +1,71 @@
+Écran 9 (1035x1243)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 296,42
+texte « Pro » @ 619,42
+bouton « A » ▾ @ 694,42
+icône ↶ @ 769,42
+icône ↷ [désactivé] @ 841,42
+icône ● @ 913,42
+bouton ▶ « esta parte » @ 987,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Voz Micro » @ 206,183
+onglet « Remix Separar » @ 336,183
+bouton + «  Pista » @ 489,183
+image ▾ @ 0,0
+bouton « Kick de estudio FX » @ 75,288
+bouton « Kick 2 » @ 200,288
+bouton « Caja » @ 325,288
+bouton « Caja 2 » @ 450,288
+bouton « Clap FX » @ 75,394
+bouton « Hi-hat FX I 30 » @ 200,394
+bouton « Hi-hat abierto D 30 » @ 325,394
+bouton « Tom grave » @ 450,394
+bouton « Tom medio D 45 » [coupé] @ 75,489
+bouton « Tom agudo » [coupé] @ 200,489
+bouton « Rim D 50 » [coupé] @ 325,489
+bouton « Cowbell » [coupé] @ 450,489
+titre « PASOS: KICK DE ESTUDIO » @ 662,300
+bouton « ? » @ 753,300
+bouton « Todos los pads » @ 890,300
+texte « Kick de estudio » @ 646,384
+bouton « 1 » [état « vacío »] @ 575,464
+bouton [état « vacío »] @ 632,463
+bouton [état « vacío »] @ 688,463
+bouton [état « vacío »] @ 744,463
+bouton « 2 » [état « vacío »] @ 800,463
+bouton [état « vacío »] @ 856,463
+bouton [état « vacío »] @ 912,463
+bouton [état « vacío »] @ 968,463
+bouton « 3 » [coupé, état « vacío »] @ 575,514
+bouton [coupé, état « vacío »] @ 632,514
+bouton [coupé, état « vacío »] @ 688,514
+bouton [coupé, état « vacío »] @ 744,514
+bouton « 4 » [coupé, état « vacío »] @ 800,514
+bouton [coupé, état « vacío »] @ 856,514
+bouton [coupé, état « vacío »] @ 912,514
+bouton [coupé, état « vacío »] @ 968,514
+icône (liste) « Capítulos » @ 892,574
+texte « El tempo y la tonalidad Capítulo 1/14 · Paso 1/3 · Pro » @ 431,574
+icône ⌄ @ 978,574
+texte « Escucha un fragmento de afro house terminado: los toms y las congas que ruedan, la marimba, los pads que se abren poco a poco. » @ 517,673
+texte « ▾ ¿Por qué? » @ 517,733
+texte « El afro house, nacido en Sudáfrica: un tempo de house tranquilo, un color menor cálido y percusiones por todas partes. » @ 517,781
+bouton ▶ «  Escuchar el ejemplo » @ 517,859
+icône ← «  Anterior » [désactivé] @ 97,943
+icône « Siguiente  » → @ 930,943
+icône (dossier ouvert) « Canciones » @ 51,1027
+icône ↶ « Deshacer » @ 225,1027
+icône ↷ « Rehacer » [désactivé] @ 390,1027
+bouton ▶ « la canción » @ 557,1027
+texte « 100 Tempo » @ 731,1027
+icône (trois points reliés) « Compartir » @ 904,1027
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 385,1213

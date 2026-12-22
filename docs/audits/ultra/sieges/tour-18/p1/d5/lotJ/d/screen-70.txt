@@ -1,0 +1,34 @@
+Écran 70 (1920x1200)
+dessin @ 960,36
+texte « Deel 4 · F · Brug » @ 642,96
+texte « Sluiten » @ 1350,113
+texte « 8 maten » @ 559,137
+bouton (étincelles) « Variatie » @ 729,211
+bouton (crayon) « Alle delen » [désactivé] @ 1191,211
+bouton (barres de son) « Fill aan het einde » @ 729,310
+bouton ❚❚ « Break erna · 4 maten » @ 1191,310
+bouton ❚❚ « Break erna · 8 maten » @ 729,409
+bouton (courbe qui monte) « Opbouw ervoor · 4 maten » @ 1191,409
+bouton (courbe qui monte) « Opbouw ervoor · 8 maten » @ 729,508
+bouton (haut-parleur et ondes) « Fade-in » @ 1191,508
+bouton (haut-parleur et une onde) « Fade-out » @ 729,607
+bouton (drapeau) « Einde toevoegen » @ 1191,607
+texte « Energie: 3 » @ 573,684
+bouton « 1 · pads » @ 579,756
+bouton « 2 · + bas » @ 746,756
+bouton « 3 · + drums » [sélectionné] @ 939,756
+bouton « 4 · alles erin » @ 1157,756
+texte « Lengte » @ 551,827
+champ « maten » contenu « 8 » @ 844,918
+icône ✕ @ 891,926
+icône − @ 540,918
+icône + @ 621,918
+texte « ×2 » @ 709,918
+texte « OK » [désactivé] @ 979,918
+texte « Deel » @ 534,1008
+icône (crayon) « Hernoemen » @ 619,1080
+icône ↑ « Omhoog » @ 834,1080
+icône ↓ « Omlaag » [désactivé] @ 1021,1080
+icône (deux feuilles) « Dupliceren » @ 1224,1080
+icône + « Erna invoegen » @ 637,1152
+icône (poubelle) « Verwijderen » @ 893,1152

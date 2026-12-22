@@ -1,0 +1,75 @@
+Écran 81 (1035x1243)
+icône (dossier ouvert) ✓ « Mi proyecto 1 Guardado » @ 296,42
+texte « Pro » @ 619,42
+bouton « A » ▾ @ 694,42
+icône ↶ @ 769,42
+icône ↷ [désactivé] @ 841,42
+icône ● @ 913,42
+bouton ▶ « esta parte » @ 987,42
+bouton « 122  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Batería 16 pads » [sélectionné] @ 77,183
+onglet « Voz Micro » @ 206,183
+onglet « Remix Separar » @ 336,183
+bouton + «  Pista » @ 489,183
+image ▾ @ 0,0
+bouton « Kick de estudio FX » @ 75,288
+bouton « Kick 2 » @ 200,288
+bouton « Caja » @ 325,288
+bouton « Caja 2 » @ 450,288
+bouton « Clap FX » @ 75,394
+bouton « Hi-hat FX I 30 » @ 200,394
+bouton « Hi-hat abierto D 30 » @ 325,394
+bouton « Tom grave » @ 450,394
+bouton « Tom medio D 45 » [coupé] @ 75,460
+bouton « Tom agudo » [coupé] @ 200,460
+bouton « Rim D 50 » [coupé] @ 325,460
+bouton « Cowbell » [coupé] @ 450,460
+texte « Compás 2 · 6 casillas → » [coupé] @ 845,223
+texte « 1 golpe de más aquí (tachado) » @ 771,254
+bouton « 1 » [état « golpe, fuerza 100 % »] @ 575,316
+bouton [état « vacío »] @ 632,315
+bouton [état « vacío »] @ 688,315
+bouton [état « golpe, fuerza 100 % »] @ 744,315
+bouton « 2 » [état « vacío »] @ 800,315
+bouton [état « golpe, fuerza 100 %, tachado: quítalo »] @ 856,315
+bouton [état « golpe, fuerza 100 % »] @ 912,315
+bouton [état « vacío »] @ 968,315
+bouton « 3 » [état « golpe, fuerza 100 % »] @ 575,386
+bouton [état « vacío »] @ 632,385
+bouton [état « vacío »] @ 688,385
+bouton [état « golpe, fuerza 100 % »] @ 744,385
+bouton « 4 » [état « vacío »] @ 800,385
+bouton [état « vacío »] @ 856,385
+bouton [état « golpe, fuerza 100 % »] @ 912,385
+bouton [état « vacío »] @ 968,385
+bouton « Redobles » [coupé] @ 608,455
+bouton « Pan » [coupé] @ 716,455
+bouton « Tono » [coupé] @ 817,455
+bouton « Fuerza » [coupé] @ 933,455
+icône (liste) « Capítulos » @ 892,517
+texte « Las percusiones Capítulo 2/14 · Paso 5/10 · Pro » @ 431,517
+icône ⌄ @ 978,517
+texte « Paso saltado sin hacerlo: sigue pendiente, el final del tutorial te lo recordará. » @ 400,595
+texte « Te toca: en el pad de la madera, toca las casillas punteadas: un pequeño “toc” en 3-3-2 que se cruza con las congas. » @ 517,655
+texte « ▸ ¿Por qué? » @ 517,715
+bouton (doigt qui touche) «   Llévame » @ 517,778
+bouton ▶ «  Escuchar el ejemplo » @ 266,862
+bouton (œil) «  Muéstramelo » @ 768,862
+icône ← «  Anterior » @ 97,943
+icône « Siguiente  » → @ 930,943
+icône (dossier ouvert) « Canciones » @ 51,1027
+icône ↶ « Deshacer » @ 225,1027
+icône ↷ « Rehacer » [désactivé] @ 390,1027
+bouton ▶ « la canción » @ 557,1027
+texte « 122 Tempo » @ 731,1027
+icône (trois points reliés) « Compartir » @ 904,1027
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Anotar » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 385,1213

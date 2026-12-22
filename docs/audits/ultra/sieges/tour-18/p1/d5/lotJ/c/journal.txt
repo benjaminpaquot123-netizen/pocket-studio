@@ -1,0 +1,881 @@
+#0 SIEGE lang=es device=foldable font=100 mode=pro theme=Colorblind fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=12.1 simule_s=2.4 jvm_s=24.9 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE a8cf2cdfcb | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 876 1129
+#1 DOIGT scroll_hint « ↓ 4 más »
+#2 ROUTE launch | MODE pro | EMPREINTE 59d27dd45b | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « BenStudio » 1.64:1 (needs 3.0:1, 18 sp)
+#2 > glisse 518 1000 518 300
+#2 DOIGT launch_challenges « Retos: escucha un ritmo, repítelo en los »
+#3 ROUTE launch | MODE pro | EMPREINTE a89b863095 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 518 974
+#3 DOIGT launch_learn « Aprender »
+#4 ROUTE dialogue:mode_step | MODE pro | EMPREINTE e2bdeaf81b | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Con el tutorial Simple » 4.41:1 (needs 4.5:1, 14 sp)
+#4 LAYOUT CONTRAST « Con el tutorial Pro » 4.41:1 (needs 4.5:1, 14 sp)
+#4 > touche 517 1102
+#4 DOIGT mode_card_pro « Pro »
+#5 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 44e91d5904 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 517 1150 517 250
+#5 DOIGT tuto_style_house « House »
+#6 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE a9c89aada4 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 517 1150 517 220
+#6 DOIGT tuto_style_minimal « Minimal »
+#7 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE 70222da26d | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 517 499
+#7 DOIGT tuto_style_afro_house « Afro house »
+#8 ROUTE tab_Sons | MODE pro | EMPREINTE 6679634f54 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ref done=0 chapters=7 playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT TARGET « ▸ ¿Por qué? » 662 x 20 dp (touch 662 x 48)
+#8 > touche 517 796
+#8 DOIGT tuto_why « ▸ ¿Por qué? »
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE f70c489314 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ref done=0 chapters=7 playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « ▾ ¿Por qué? » 662 x 20 dp (touch 662 x 48)
+#9 > touche 517 859
+#9 DOIGT tuto_listen «  Escuchar el ejemplo »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 56d10fc28e | project=p-e3720c1a tuto=afro_house/Pro active=true step=ref done=0 chapters=7 playing=false
+#10 SON Son : l'exemple du tuto joue (encore 7 s).
+#10 > attends 9
+#11 ROUTE tab_Sons | MODE pro | EMPREINTE c0840f2374 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ref done=1 chapters=7 playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 930 943
+#11 DOIGT tuto_next « Siguiente  »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE 0ebd9b8076 | project=p-e3720c1a tuto=afro_house/Pro active=true step=tempo done=1 chapters=7 playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Siguiente  » 4.30:1 (needs 4.5:1, 14 sp)
+#12 > touche 73 114
+#12 DOIGT top_tempo « Tempo: 100 BPM »
+#13 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 33332a15ec | project=p-e3720c1a tuto=afro_house/Pro active=true step=tempo done=1 chapters=7 playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT OVERLAP « Tempo » over the touchable « Cerrar panel » (73 x 28 dp)
+#13 LAYOUT OVERLAP « ? » over the touchable « Cerrar panel » (7 x 15 dp)
+#13 LAYOUT OVERLAP « Cerrar » over the touchable « Cerrar panel » (43 x 20 dp)
+#13 LAYOUT OVERLAP « 100 » over the touchable « Cerrar panel » (86 x 53 dp)
+#13 LAYOUT OVERLAP «  BPM » over the touchable « Cerrar panel » (39 x 24 dp)
+#13 LAYOUT OVERLAP « Entre 40 y 300 » over the touchable « Cerrar panel » (99 x 20 dp)
+#13 LAYOUT OVERLAP « 70 » over the touchable « Cerrar panel » (21 x 19 dp)
+#13 LAYOUT OVERLAP « 90 » over the touchable « Cerrar panel » (21 x 19 dp)
+#13 LAYOUT OVERLAP « 120 » over the touchable « Cerrar panel » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 140 » over the touchable « Cerrar panel » (32 x 19 dp)
+#13 LAYOUT OVERLAP « 174 » over the touchable « Cerrar panel » (32 x 19 dp)
+#13 LAYOUT OVERLAP « ½ » over the touchable « Cerrar panel » (14 x 24 dp)
+#13 LAYOUT OVERLAP « ×2 » over the touchable « Cerrar panel » (21 x 24 dp)
+#13 LAYOUT OVERLAP « 1 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 2 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 3 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 4 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 5 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 6 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 7 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 8 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 9 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « 0 » over the touchable « Cerrar panel » (14 x 27 dp)
+#13 LAYOUT OVERLAP « OK » over the touchable « Cerrar panel » (33 x 27 dp)
+#13 LAYOUT OVERLAP « Marcar el ritmo » over the touchable « Cerrar panel » (118 x 24 dp)
+#13 LAYOUT OVERLAP « Toca aquí en cada tiempo: el tempo te sigue. » over the touchable « Cerrar panel » (271 x 18 dp)
+#13 LAYOUT CONTRAST « Cerrar » 4.22:1 (needs 4.5:1, 14 sp)
+#13 > touche 211 817
+#13 DOIGT tempo_key_1 « 1 »
+#14 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 0f119fbbd7 | project=p-e3720c1a tuto=afro_house/Pro active=true step=tempo done=1 chapters=7 playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « 1 » over the touchable « Cerrar panel » (29 x 53 dp)
+#14 > touche 518 817
+#14 DOIGT tempo_key_2 « 2 »
+#15 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE e93c8b0028 | project=p-e3720c1a tuto=afro_house/Pro active=true step=tempo done=1 chapters=7 playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « 12 » over the touchable « Cerrar panel » (57 x 53 dp)
+#15 > touche 518 817
+#15 DOIGT tempo_key_2 « 2 »
+#16 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE d288254fe4 | project=p-e3720c1a tuto=afro_house/Pro active=true step=tempo done=1 chapters=7 playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « 122 » over the touchable « Cerrar panel » (86 x 53 dp)
+#16 > touche 825 1078
+#16 DOIGT tempo_key_ok « OK »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 383a45d01b | project=p-e3720c1a tuto=afro_house/Pro active=true step=tempo done=2 chapters=7 playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 674 943
+#17 DOIGT tuto_next_big « Paso siguiente  »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE 4b00a758b5 | project=p-e3720c1a tuto=afro_house/Pro active=true step=key done=2 chapters=7 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 517 776
+#18 DOIGT tuto_do « Llévame »
+#19 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 0e6dea95b4 | project=p-e3720c1a tuto=afro_house/Pro active=true step=key done=2 chapters=7 playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « Tonalidad del tema » over the touchable « Cerrar panel » (200 x 28 dp)
+#19 LAYOUT OVERLAP « Tonalidad del tema: ninguna » over the touchable « Cerrar panel » (185 x 20 dp)
+#19 LAYOUT OVERLAP « Escala » over the touchable « Cerrar panel » (45 x 20 dp)
+#19 LAYOUT OVERLAP « Mayor » over the touchable « Cerrar panel » (47 x 24 dp)
+#19 LAYOUT OVERLAP « Menor » over the touchable « Cerrar panel » (49 x 24 dp)
+#19 LAYOUT OVERLAP « Dórico » over the touchable « Cerrar panel » (49 x 24 dp)
+#19 LAYOUT OVERLAP « Penta menor » over the touchable « Cerrar panel » (95 x 24 dp)
+#19 LAYOUT OVERLAP « Penta mayor » over the touchable « Cerrar panel » (93 x 24 dp)
+#19 LAYOUT OVERLAP « Blues » over the touchable « Cerrar panel » (42 x 24 dp)
+#19 LAYOUT OVERLAP « Frigio » over the touchable « Cerrar panel » (42 x 24 dp)
+#19 LAYOUT OVERLAP « Menor armónica » over the touchable « Cerrar panel » (123 x 24 dp)
+#19 LAYOUT OVERLAP « Tónica » over the touchable « Cerrar panel » (46 x 20 dp)
+#19 LAYOUT OVERLAP « Do » over the touchable « Cerrar panel » (21 x 24 dp)
+#19 LAYOUT OVERLAP « Do♯ » over the touchable « Cerrar panel » (29 x 24 dp)
+#19 LAYOUT OVERLAP « Re » over the touchable « Cerrar panel » (19 x 24 dp)
+#19 LAYOUT OVERLAP « Mi♭ » over the touchable « Cerrar panel » (24 x 24 dp)
+#19 LAYOUT OVERLAP « Mi » over the touchable « Cerrar panel » (19 x 24 dp)
+#19 LAYOUT OVERLAP « Fa » over the touchable « Cerrar panel » (18 x 24 dp)
+#19 LAYOUT OVERLAP « Fa♯ » over the touchable « Cerrar panel » (26 x 24 dp)
+#19 LAYOUT OVERLAP « Sol » over the touchable « Cerrar panel » (23 x 24 dp)
+#19 LAYOUT OVERLAP « La♭ » over the touchable « Cerrar panel » (23 x 24 dp)
+#19 LAYOUT OVERLAP « La » over the touchable « Cerrar panel » (18 x 24 dp)
+#19 LAYOUT OVERLAP « Si♭ » over the touchable « Cerrar panel » (19 x 24 dp)
+#19 LAYOUT OVERLAP « Si » over the touchable « Cerrar panel » (14 x 24 dp)
+#19 LAYOUT OVERLAP « ¡Logrado! El color de la canción está elegido. » over the touchable « Cerrar panel » (352 x 24 dp)
+#19 LAYOUT OVERLAP « Volver al tutorial » over the touchable « Cerrar panel » (116 x 20 dp)
+#19 > touche 265 709
+#19 DOIGT tuto_scale_Minor « Menor »
+#20 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 8c9c6715e7 | project=p-e3720c1a tuto=afro_house/Pro active=true step=key done=2 chapters=7 playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Menor » over the touchable « Cerrar panel » (51 x 24 dp)
+#20 > touche 499 922
+#20 DOIGT tuto_root_4 « Mi »
+#21 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 44d91483fb | project=p-e3720c1a tuto=afro_house/Pro active=true step=key done=3 chapters=1,7 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « Tonalidad del tema: Mi · Menor » over the touchable « Cerrar panel » (204 x 20 dp)
+#21 > touche 518 1168
+#21 DOIGT tuto_key_continue « Volver al tutorial »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE 8e23f2ee41 | project=p-e3720c1a tuto=afro_house/Pro active=true step=key done=3 chapters=1,7 playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « todo » 4.36:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 1/2 » 4.36:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 1/4 » 4.36:1 (needs 4.5:1, 14 sp)
+#22 > touche 892 943
+#22 DOIGT tuto_chapter_next_folded « Capítulo siguiente »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE d0731aba8b | project=p-e3720c1a tuto=afro_house/Pro active=true step=ready done=3 chapters=1,7 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 517 859
+#23 DOIGT tuto_mark «   Entendido »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 00dc326ed1 | project=p-e3720c1a tuto=afro_house/Pro active=true step=kick_do done=4 chapters=1,7 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Todos los pads » 1.27:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « 1 » 3.67:1 (needs 4.5:1, 12 sp)
+#24 > touche 575 386
+#24 DOIGT step_0 « Kick de estudio, Paso 1 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE d35c0fc29e | project=p-e3720c1a tuto=afro_house/Pro active=true step=kick_do done=4 chapters=1,7 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « 2 » 3.67:1 (needs 4.5:1, 12 sp)
+#25 > touche 632 385
+#25 DOIGT step_1 « Kick de estudio, Paso 2 »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE cc361d5ec2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=kick_do done=4 chapters=1,7 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 632 433
+#26 DOIGT step_1 « Kick de estudio, Paso 2 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE d35c0fc29e | project=p-e3720c1a tuto=afro_house/Pro active=true step=kick_do done=4 chapters=1,7 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 800 385
+#27 DOIGT step_4 « Kick de estudio, Paso 5 »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE b71d6816f3 | project=p-e3720c1a tuto=afro_house/Pro active=true step=kick_do done=4 chapters=1,7 playing=false
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST « 3 » 3.67:1 (needs 4.5:1, 12 sp)
+#28 > touche 575 456
+#28 DOIGT step_8 « Kick de estudio, Paso 9 »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 0907e5320b | project=p-e3720c1a tuto=afro_house/Pro active=true step=kick_do done=4 chapters=1,7 playing=false
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « 4 » 3.67:1 (needs 4.5:1, 12 sp)
+#29 > touche 800 455
+#29 DOIGT step_12 « Kick de estudio, Paso 13 »
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE bb511ce2d6 | project=p-e3720c1a tuto=afro_house/Pro active=true step=kick_do done=5 chapters=1,7 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Todos los pads » 1.28:1 (needs 4.5:1, 14 sp)
+#30 > touche 827 943
+#30 DOIGT tuto_next_big « Paso siguiente  »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE e8d97e407d | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 12 sp)
+#31 > touche 517 778
+#31 DOIGT tuto_need «   Pasar a 2 compases »
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 30182bcfc0 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Todos los pads » 1.26:1 (needs 4.5:1, 14 sp)
+#32 LAYOUT CONTRAST « ▶ » 4.15:1 (needs 4.5:1, 14 sp)
+#32 LAYOUT CONTRAST « 1 » 3.64:1 (needs 4.5:1, 12 sp)
+#32 > touche 575 620
+#32 DOIGT step_0 « Rim, Paso 1 »
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE df829ca608 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 744 619
+#33 DOIGT step_3 « Rim, Paso 4 »
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE 75d29f415d | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 912 619
+#34 DOIGT step_6 « Rim, Paso 7 »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE 708bb375bf | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 3 » 3.64:1 (needs 4.5:1, 12 sp)
+#35 > touche 575 690
+#35 DOIGT step_8 « Rim, Paso 9 »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 32adbc25dc | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 744 689
+#36 DOIGT step_11 « Rim, Paso 12 »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE b1d412b53f | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 912 689
+#37 DOIGT step_14 « Rim, Paso 15 »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 6231d545fe | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 846 471
+#38 DOIGT tuto_bar_go « Compás 2 · 7 casillas → »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE c5e3ffbfd3 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST « ◀ » 4.15:1 (needs 4.5:1, 14 sp)
+#39 > touche 965 943
+#39 DOIGT tuto_folded_text « Te toca: las congas en 3-3-2 en 2 compas »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 2a2a8c7530 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 768 862
+#40 DOIGT tuto_show «  Muéstramelo »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 407eae8b70 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « Detener » 3.48:1 (needs 4.5:1, 14 sp)
+#41 > attends 12
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 2a6b1c31d5 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#42 SON Son : le pad « Rim » sonne (7 coups).
+#42 > touche 575 551
+#42 DOIGT step_16 « Rim, Paso 1 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 7c8716d2d2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 744 550
+#43 DOIGT step_19 « Rim, Paso 4 »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE aa2613ef16 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 912 550
+#44 DOIGT step_22 « Rim, Paso 7 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE e98498d12f | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 575 621
+#45 DOIGT step_24 « Rim, Paso 9 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE f896bd5dca | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 688 620
+#46 DOIGT step_26 « Rim, Paso 11 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 54c0dda44c | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « 4 » 3.64:1 (needs 4.5:1, 12 sp)
+#47 > touche 800 620
+#47 DOIGT step_28 « Rim, Paso 13 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE 02bec1cbcc | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=5 chapters=1,7 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 912 620
+#48 DOIGT step_30 « Rim, Paso 15 »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 4c463752d2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=6 chapters=1,7 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 517 943
+#49 DOIGT tuto_next_folded « Conseguido »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 7e2c8fb748 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « Hi-hat » 4.06:1 (needs 4.5:1, 14 sp)
+#50 LAYOUT CONTRAST « Hi-hat · Quedan 16 casillas punteadas aquí » 2.38:1 (needs 3.0:1, 14 sp)
+#50 LAYOUT CONTRAST « 1 » 3.30:1 (needs 4.5:1, 12 sp)
+#50 > touche 978 556
+#50 DOIGT tuto_fold
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE a2b772fbb7 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « todo » 4.43:1 (needs 4.5:1, 14 sp)
+#51 LAYOUT CONTRAST « 1/2 » 4.43:1 (needs 4.5:1, 14 sp)
+#51 LAYOUT CONTRAST « 1/4 » 4.43:1 (needs 4.5:1, 14 sp)
+#51 > touche 200 606
+#51 DOIGT pad_13 « Shaker »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE b3fb4cc290 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#52 SON Son : le pad « Shaker » sonne.
+#52 LAYOUT CONTRAST « Hi-hat → » 1.57:1 (needs 3.0:1, 14 sp)
+#52 LAYOUT CONTRAST « todo » 4.41:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « 1/2 » 4.41:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « 1/4 » 4.41:1 (needs 4.5:1, 14 sp)
+#52 > touche 664 541
+#52 DOIGT fill_1 « todo »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 598c49a8c5 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « todo » 3.64:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « ⇠ » 3.88:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « ⇢ » 4.02:1 (needs 4.5:1, 14 sp)
+#53 > touche 922 242
+#53 DOIGT tuto_pad_go « Hi-hat → »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE a343ced4c5 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 225 1027
+#54 DOIGT thumb_undo « Deshacer »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 28fee6c909 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#55 SON Son : rien ne joue.
+#55 > glisse 770 690 770 380
+#55 DOIGT rien
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 7b3368c3f0 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 664 586
+#56 DOIGT fill_1 « todo »
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE c5e43e08a3 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « Tom agudo » 2.11:1 (needs 4.5:1, 14 sp)
+#57 > touche 517 778
+#57 DOIGT tuto_do «   Llévame »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE f1c3847551 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#58 SON Son : rien ne joue.
+#58 LAYOUT CUT « Aún hay golpes que suavizar, en las casillas compás 1: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; compás 2: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16: mantén pulsado cada uno y luego “Suave”. » ellipsized (« … »)
+#58 > appui-long 575 551
+#58 DOIGT step_0 « Hi-hat, Paso 1 »
+#59 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 828008918e | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « +0 ms » 4.22:1 (needs 4.5:1, 14 sp)
+#59 LAYOUT CONTRAST « Todo el tiempo en ×2 (ráfaga de 1/32) » 4.22:1 (needs 4.5:1, 14 sp)
+#59 > touche 720 288
+#59 DOIGT roll_force_2 « Suave »
+#60 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE eb979a1430 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 981 210
+#60 DOIGT roll_close
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE ff6ecf5e32 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT CUT « Aún hay golpes que suavizar, en las casillas compás 1: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; compás 2: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16: mantén pulsado cada uno y luego “Suave”. » ellipsized (« … »)
+#61 > glisse 940 701 620 701
+#61 DOIGT pitch_tool « Tono »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 0818efd36c | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 933 701
+#62 DOIGT velocity_tool « Fuerza »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 105894149f | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#63 SON Son : rien ne joue.
+#63 > glisse 770 730 770 480
+#63 DOIGT rien
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 7111d9da15 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#64 SON Son : rien ne joue.
+#64 > glisse 556 336 990 336
+#64 DOIGT rien
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 7111d9da15 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 632 336
+#65 DOIGT rien
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 8b3fd7e53d | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#66 SON Son : rien ne joue.
+#66 LAYOUT CUT « Aún hay golpes que suavizar, en las casillas compás 1: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; compás 2: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16: mantén pulsado cada uno y luego “Suave”. » ellipsized (« … »)
+#66 LAYOUT CONTRAST « ⇠ » 3.83:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « ⇢ » 3.99:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « Borrar » 4.41:1 (needs 4.5:1, 14 sp)
+#66 LAYOUT CONTRAST « Vaciar · Compás 1 » 4.43:1 (needs 4.5:1, 14 sp)
+#66 > touche 965 943
+#66 DOIGT tuto_folded_text « Aún hay golpes que suavizar, en las casi »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 347c262c24 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 768 862
+#67 DOIGT tuto_show «  Muéstramelo »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 3f8002ea4e | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#68 SON Son : rien ne joue.
+#68 > attends 8
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 38852aa03e | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#69 SON Son : rien ne joue.
+#69 > touche 688 572
+#69 DOIGT rien
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 0a18ac0839 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#70 SON Son : rien ne joue.
+#70 LAYOUT CUT « Aún hay golpes que suavizar, en las casillas compás 1: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16; compás 2: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16: mantén pulsado cada uno y luego “Suave”. » ellipsized (« … »)
+#70 > touche 912 262
+#70 DOIGT rien
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 635c88b222 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#71 SON Son : rien ne joue.
+#71 LAYOUT CUT « Aún hay golpes que suavizar, en las casillas compás 1: 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16; compás 2: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16: mantén pulsado cada uno y luego “Suave”. » ellipsized (« … »)
+#71 > touche 978 844
+#71 DOIGT tuto_fold
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 3c717a5636 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 930 943
+#72 DOIGT tuto_next « Siguiente  »
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 9712c0277a | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=6 chapters=1,7 playing=false
+#73 SON Son : rien ne joue.
+#73 > touche 930 943
+#73 DOIGT tuto_next « Siguiente  »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE 9952d64dbd | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « Shaker · Quedan 6 casillas punteadas aquí » 1.54:1 (needs 3.0:1, 14 sp)
+#74 > touche 575 367
+#74 DOIGT step_0 « Shaker, Paso 1 »
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE 8f485ea83c | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#75 SON Son : rien ne joue.
+#75 LAYOUT CONTRAST « Shaker · Quedan 5 casillas punteadas aquí » 1.54:1 (needs 3.0:1, 14 sp)
+#75 > touche 744 366
+#75 DOIGT step_3 « Shaker, Paso 4 »
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE 8c6e4b1fd5 | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#76 SON Son : rien ne joue.
+#76 LAYOUT CONTRAST « Shaker · Quedan 4 casillas punteadas aquí » 1.54:1 (needs 3.0:1, 14 sp)
+#76 > touche 912 366
+#76 DOIGT step_6 « Shaker, Paso 7 »
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE 255e947fec | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « Shaker · Quedan 3 casillas punteadas aquí » 1.54:1 (needs 3.0:1, 14 sp)
+#77 LAYOUT CONTRAST « 3 » 3.66:1 (needs 4.5:1, 12 sp)
+#77 > touche 575 437
+#77 DOIGT step_8 « Shaker, Paso 9 »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE ff44b27fa3 | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « Shaker · Quedan 2 casillas punteadas aquí » 1.54:1 (needs 3.0:1, 14 sp)
+#78 > touche 744 437
+#78 DOIGT step_11 « Shaker, Paso 12 »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE ee65a0e978 | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 912 437
+#79 DOIGT step_14 « Shaker, Paso 15 »
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE 8cfcc26453 | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 845 238
+#80 DOIGT step_5 « Shaker, Paso 6 »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE 7dd521bdfc | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 856 315
+#81 DOIGT step_5 « Shaker, Paso 6 »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE 8cfcc26453 | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#82 SON Son : rien ne joue.
+#82 > glisse 770 300 770 400
+#82 DOIGT rien
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE 978d13f203 | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#83 SON Son : rien ne joue.
+#83 > touche 845 276
+#83 DOIGT tuto_bar_go « Compás 2 · 6 casillas → »
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 569ec9c69e | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « Compás 2/2 » 3.72:1 (needs 4.5:1, 13 sp)
+#84 > touche 575 437
+#84 DOIGT step_24 « Shaker, Paso 9 »
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE 159a66308d | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#85 SON Son : rien ne joue.
+#85 > touche 744 437
+#85 DOIGT step_27 « Shaker, Paso 12 »
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 073f9f29bc | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 912 437
+#86 DOIGT step_30 « Shaker, Paso 15 »
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE f66e53794b | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 912 366
+#87 DOIGT step_22 « Shaker, Paso 7 »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE 829facd417 | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#88 SON Son : rien ne joue.
+#88 > touche 575 367
+#88 DOIGT step_16 « Shaker, Paso 1 »
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE 23803b3d17 | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=6 chapters=1,7 playing=false
+#89 SON Son : rien ne joue.
+#89 LAYOUT CONTRAST « Compás 2/2 » 3.79:1 (needs 4.5:1, 13 sp)
+#89 > touche 744 345
+#89 DOIGT step_19 « Shaker, Paso 4 »
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 195e283f4e | project=p-e3720c1a tuto=afro_house/Pro active=true step=wood_do done=7 chapters=1,7 playing=false
+#90 SON Son : rien ne joue.
+#90 LAYOUT CONTRAST « Compás 2/2 » 3.85:1 (needs 4.5:1, 13 sp)
+#90 > touche 827 943
+#90 DOIGT tuto_next_big « Paso siguiente  »
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 31c9e7088b | project=p-e3720c1a tuto=afro_house/Pro active=true step=tom_do done=7 chapters=1,7 playing=false
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « Tom medio » 4.16:1 (needs 4.5:1, 14 sp)
+#91 LAYOUT CONTRAST « Tom medio · Queda 1 casilla punteada aquí » 2.38:1 (needs 3.0:1, 14 sp)
+#91 > touche 912 476
+#91 DOIGT step_14 « Tom medio, Paso 15 »
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 694bed0251 | project=p-e3720c1a tuto=afro_house/Pro active=true step=tom_do done=7 chapters=1,7 playing=false
+#92 SON Son : rien ne joue.
+#92 LAYOUT CONTRAST « Compás 2 · 2 casillas → » 1.59:1 (needs 3.0:1, 14 sp)
+#92 > touche 518 1105
+#92 DOIGT tab_Mix « Mix »
+#93 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE eef0bb3eb2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=tom_do done=7 chapters=1,7 playing=false
+#93 SON Son : rien ne joue.
+#93 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#93 LAYOUT CONTRAST « +0,0 » 4.15:1 (needs 4.5:1, 12 sp)
+#93 LAYOUT CONTRAST « 3 » 4.05:1 (needs 4.5:1, 12 sp)
+#93 LAYOUT CONTRAST « Volumen: — » 4.09:1 (needs 4.5:1, 14 sp)
+#93 LAYOUT CONTRAST « −6,0 dB » 4.15:1 (needs 4.5:1, 14 sp)
+#93 > touche 978 844
+#93 DOIGT tuto_fold
+#94 ROUTE tab_Mix | MODE pro | EMPREINTE 889bf8c23b | project=p-e3720c1a tuto=afro_house/Pro active=true step=tom_do done=7 chapters=1,7 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 517 778
+#94 DOIGT tuto_do «   Llévame »
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 1c81c3f019 | project=p-e3720c1a tuto=afro_house/Pro active=true step=tom_do done=7 chapters=1,7 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 912 647
+#95 DOIGT step_30 « Tom medio, Paso 15 »
+#96 ROUTE tab_Sons | MODE pro | EMPREINTE 4c73794800 | project=p-e3720c1a tuto=afro_house/Pro active=true step=tom_do done=7 chapters=1,7 playing=false
+#96 SON Son : rien ne joue.
+#96 > touche 912 565
+#96 DOIGT step_22 « Tom medio, Paso 7 »
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE 10a420062c | project=p-e3720c1a tuto=afro_house/Pro active=true step=tom_do done=8 chapters=1,7 playing=false
+#97 SON Son : rien ne joue.
+#97 > touche 517 943
+#97 DOIGT tuto_next_folded « Conseguido »
+#98 ROUTE tab_Sons | MODE pro | EMPREINTE 57519ec64f | project=p-e3720c1a tuto=afro_house/Pro active=true step=clap_do done=8 chapters=1,7 playing=false
+#98 SON Son : rien ne joue.
+#98 LAYOUT CONTRAST « Clap » 4.09:1 (needs 4.5:1, 14 sp)
+#98 LAYOUT CONTRAST « Compás 1/2 » 3.40:1 (needs 4.5:1, 13 sp)
+#98 LAYOUT CONTRAST « 2 » 3.11:1 (needs 4.5:1, 12 sp)
+#98 > touche 800 476
+#98 DOIGT step_12 « Clap, Paso 13 »
+#99 ROUTE tab_Sons | MODE pro | EMPREINTE 4c21510775 | project=p-e3720c1a tuto=afro_house/Pro active=true step=clap_do done=8 chapters=1,7 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 517 715
+#99 DOIGT tuto_why « ▸ ¿Por qué? »
+#100 ROUTE tab_Sons | MODE pro | EMPREINTE 15f45f099f | project=p-e3720c1a tuto=afro_house/Pro active=true step=clap_do done=8 chapters=1,7 playing=false
+#100 SON Son : rien ne joue.
+#100 LAYOUT CONTRAST « Compás 1/2 » 3.36:1 (needs 4.5:1, 13 sp)
+#100 > touche 800 405
+#100 DOIGT step_4 « Clap, Paso 5 »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE 53f095aa6e | project=p-e3720c1a tuto=afro_house/Pro active=true step=clap_do done=8 chapters=1,7 playing=false
+#101 SON Son : rien ne joue.
+#101 LAYOUT CONTRAST « Compás 1/2 » 2.57:1 (needs 4.5:1, 13 sp)
+#101 > touche 517 778
+#101 DOIGT tuto_do «   Llévame »
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE 427e937faf | project=p-e3720c1a tuto=afro_house/Pro active=true step=clap_do done=8 chapters=1,7 playing=false
+#102 SON Son : rien ne joue.
+#102 LAYOUT CONTRAST « 2 » 2.36:1 (needs 4.5:1, 12 sp)
+#102 LAYOUT CONTRAST « 4 » 3.49:1 (needs 4.5:1, 12 sp)
+#102 > touche 800 620
+#102 DOIGT step_28 « Clap, Paso 13 »
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE 778f52e889 | project=p-e3720c1a tuto=afro_house/Pro active=true step=clap_do done=8 chapters=1,7 playing=false
+#103 SON Son : rien ne joue.
+#103 LAYOUT CONTRAST « 2 » 2.44:1 (needs 4.5:1, 12 sp)
+#103 > touche 800 550
+#103 DOIGT step_20 « Clap, Paso 5 »
+#104 ROUTE tab_Sons | MODE pro | EMPREINTE 4b47d18e91 | project=p-e3720c1a tuto=afro_house/Pro active=true step=clap_do done=9 chapters=1,7 playing=false
+#104 SON Son : rien ne joue.
+#104 > touche 517 943
+#104 DOIGT tuto_next_folded « Conseguido »
+#105 ROUTE tab_Sons | MODE pro | EMPREINTE 96061df87b | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#105 SON Son : rien ne joue.
+#105 LAYOUT CONTRAST « Compás 1/2 » 2.75:1 (needs 4.5:1, 13 sp)
+#105 > touche 912 508
+#105 DOIGT step_14 « Hi-hat abierto, Paso 15 »
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE a0e86004c3 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#106 SON Son : rien ne joue.
+#106 > touche 688 508
+#106 DOIGT step_10 « Hi-hat abierto, Paso 11 »
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE 1ceabd7f0d | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#107 SON Son : rien ne joue.
+#107 > touche 912 438
+#107 DOIGT step_6 « Hi-hat abierto, Paso 7 »
+#108 ROUTE tab_Sons | MODE pro | EMPREINTE 8324291ac1 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 688 418
+#108 DOIGT step_2 « Hi-hat abierto, Paso 3 »
+#109 ROUTE tab_Sons | MODE pro | EMPREINTE a610486e95 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 517 778
+#109 DOIGT tuto_do «   Llévame »
+#110 ROUTE tab_Sons | MODE pro | EMPREINTE 350fcc4511 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#110 SON Son : rien ne joue.
+#110 LAYOUT CONTRAST « PASOS: HI-HAT ABIERTO » 1.28:1 (needs 4.5:1, 12 sp)
+#110 > touche 912 647
+#110 DOIGT step_30 « Hi-hat abierto, Paso 15 »
+#111 ROUTE tab_Sons | MODE pro | EMPREINTE 1f032bd6a6 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#111 SON Son : rien ne joue.
+#111 > touche 688 647
+#111 DOIGT step_26 « Hi-hat abierto, Paso 11 »
+#112 ROUTE tab_Sons | MODE pro | EMPREINTE ee63ee7906 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#112 SON Son : rien ne joue.
+#112 > touche 912 577
+#112 DOIGT step_22 « Hi-hat abierto, Paso 7 »
+#113 ROUTE tab_Sons | MODE pro | EMPREINTE c826b32d5e | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=9 chapters=1,7 playing=false
+#113 SON Son : rien ne joue.
+#113 > touche 688 560
+#113 DOIGT step_18 « Hi-hat abierto, Paso 3 »
+#114 ROUTE tab_Sons | MODE pro | EMPREINTE 7b7f15636c | project=p-e3720c1a tuto=afro_house/Pro active=true step=ohat_do done=10 chapters=1,7 playing=false
+#114 SON Son : rien ne joue.
+#114 > touche 517 943
+#114 DOIGT tuto_next_folded « Conseguido »
+#115 ROUTE tab_Sons | MODE pro | EMPREINTE e6de666f99 | project=p-e3720c1a tuto=afro_house/Pro active=true step=swing done=10 chapters=1,7 playing=false
+#115 SON Son : rien ne joue.
+#115 LAYOUT CONTRAST « 0 % » 4.36:1 (needs 4.5:1, 14 sp)
+#115 > touche 219 463
+#115 DOIGT dans:rhythm_swing « Swing »
+#116 ROUTE tab_Sons | MODE pro | EMPREINTE 44f08eedb5 | project=p-e3720c1a tuto=afro_house/Pro active=true step=swing done=10 chapters=1,7 playing=false
+#116 SON Son : rien ne joue.
+#116 LAYOUT CONTRAST « 31 % » 4.36:1 (needs 4.5:1, 14 sp)
+#116 > tape 440 463 2 300
+#116 DOIGT swing_plus « Swing +1 »
+#117 ROUTE tab_Sons | MODE pro | EMPREINTE 197b7f39a4 | project=p-e3720c1a tuto=afro_house/Pro active=true step=swing done=11 chapters=1,7 playing=false
+#117 SON Son : rien ne joue.
+#117 LAYOUT CONTRAST « 33 % » 4.36:1 (needs 4.5:1, 14 sp)
+#117 LAYOUT CONTRAST « + » 3.80:1 (needs 4.5:1, 16 sp)
+#117 > touche 827 943
+#117 DOIGT tuto_next_big « Paso siguiente  »
+#118 ROUTE tab_Sons | MODE pro | EMPREINTE 272adf8761 | project=p-e3720c1a tuto=afro_house/Pro active=true step=drums_hear done=11 chapters=1,7 playing=false
+#118 SON Son : rien ne joue.
+#118 LAYOUT CONTRAST « 33 % » 4.41:1 (needs 4.5:1, 14 sp)
+#118 > touche 517 778
+#118 DOIGT tuto_play_mine «   Escuchar tu resultado »
+#119 ROUTE tab_Sons | MODE pro | EMPREINTE 62988d5208 | project=p-e3720c1a tuto=afro_house/Pro active=true step=drums_hear done=11 chapters=1,7 playing=true
+#119 SON Son : la musique du projet joue en boucle.
+#119 LAYOUT CONTRAST « − » 1.53:1 (needs 4.5:1, 16 sp)
+#119 LAYOUT CONTRAST « PASOS: HI-HAT ABIERTO » 1.21:1 (needs 4.5:1, 12 sp)
+#119 LAYOUT CONTRAST « Todos los pads » 1.32:1 (needs 4.5:1, 14 sp)
+#119 > attends 6
+#120 ROUTE tab_Sons | MODE pro | EMPREINTE 62988d5208 | project=p-e3720c1a tuto=afro_house/Pro active=true step=drums_hear done=11 chapters=1,7 playing=true
+#120 SON Son : la musique du projet joue en boucle.
+#120 > touche 517 862
+#120 DOIGT tuto_listen «  Escuchar el ejemplo »
+#121 ROUTE tab_Sons | MODE pro | EMPREINTE 6855a0fce2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=drums_hear done=11 chapters=1,7 playing=false
+#121 SON Son : l'exemple du tuto joue (encore 3 s).
+#121 > attends 9
+#122 ROUTE tab_Sons | MODE pro | EMPREINTE dc8a5938b4 | project=p-e3720c1a tuto=afro_house/Pro active=true step=drums_hear done=12 chapters=1,7 playing=false
+#122 SON Son : rien ne joue.
+#122 > touche 930 943
+#122 DOIGT tuto_next « Siguiente  »
+#123 ROUTE tab_Sons | MODE pro | EMPREINTE eead434f9c | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_hear done=12 chapters=1,7 playing=false
+#123 SON Son : rien ne joue.
+#123 LAYOUT CONTRAST «  Grabar mis pads » 2.23:1 (needs 4.5:1, 14 sp)
+#123 LAYOUT CONTRAST «  1 » 1.36:1 (needs 4.5:1, 14 sp)
+#123 > touche 517 859
+#123 DOIGT tuto_listen «  Escuchar el ejemplo »
+#124 ROUTE tab_Sons | MODE pro | EMPREINTE 67ffa1f6b2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_hear done=12 chapters=1,7 playing=false
+#124 SON Son : l'exemple du tuto joue (encore 3 s).
+#124 > attends 10
+#125 ROUTE tab_Sons | MODE pro | EMPREINTE f83ff5b379 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_hear done=13 chapters=1,7 playing=false
+#125 SON Son : rien ne joue.
+#125 > touche 930 943
+#125 DOIGT tuto_next « Siguiente  »
+#126 ROUTE tab_Sons | MODE pro | EMPREINTE cef0b7fd1e | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#126 SON Son : rien ne joue.
+#126 LAYOUT CONTRAST «  1 » 1.34:1 (needs 4.5:1, 14 sp)
+#126 > touche 517 778
+#126 DOIGT tuto_need «   Crear la pista Bajo »
+#127 ROUTE tab_Sons | MODE pro | EMPREINTE c6db31e90b | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#127 SON Son : rien ne joue.
+#127 LAYOUT CONTRAST « A tiempo 50 % » 4.22:1 (needs 4.5:1, 14 sp)
+#127 LAYOUT CONTRAST « 100 % » 4.22:1 (needs 4.5:1, 14 sp)
+#127 > touche 978 916
+#127 DOIGT tuto_fold
+#128 ROUTE tab_Sons | MODE pro | EMPREINTE 13d28306ac | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 240 686
+#128 DOIGT rien
+#129 ROUTE tab_Sons | MODE pro | EMPREINTE 30e9bc61f2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#129 SON Son : 1 note du synthé.
+#129 LAYOUT CONTRAST « Borrar » 4.22:1 (needs 4.5:1, 14 sp)
+#129 > touche 373 686
+#129 DOIGT rien
+#130 ROUTE tab_Sons | MODE pro | EMPREINTE 566a63a023 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#130 SON Son : 1 note du synthé.
+#130 > touche 598 686
+#130 DOIGT rien
+#131 ROUTE tab_Sons | MODE pro | EMPREINTE fefbde9fe0 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#131 SON Son : 1 note du synthé.
+#131 > touche 733 686
+#131 DOIGT rien
+#132 ROUTE tab_Sons | MODE pro | EMPREINTE f8d3faf499 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#132 SON Son : 1 note du synthé.
+#132 > touche 965 686
+#132 DOIGT rien
+#133 ROUTE tab_Sons | MODE pro | EMPREINTE 715f2a7fc2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#133 SON Son : 1 note du synthé.
+#133 > touche 517 402
+#133 DOIGT tuto_notes_left « Bajo · compás 1/8 »
+#134 ROUTE tab_Sons | MODE pro | EMPREINTE dd1f26e10e | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#134 SON Son : rien ne joue.
+#134 LAYOUT CONTRAST « Bajo · compás 2/8 » 4.21:1 (needs 4.5:1, 12 sp)
+#134 LAYOUT TARGET « Si1 Si Reproducir » 56 x 15 dp (touch 56 x 48)
+#134 LAYOUT TARGET « La♯1 La♯ Reproducir » 56 x 15 dp (touch 56 x 48)
+#134 LAYOUT TARGET « La1 La Reproducir » 56 x 15 dp (touch 56 x 48)
+#134 LAYOUT TARGET « Sol♯1 Sol♯ Reproducir » 56 x 15 dp (touch 56 x 48)
+#134 LAYOUT TARGET « Sol1 Sol Reproducir » 56 x 15 dp (touch 56 x 48)
+#134 LAYOUT TARGET « Fa♯1 Fa♯ Reproducir » 56 x 15 dp (touch 56 x 48)
+#134 LAYOUT TARGET « Fa1 Fa Reproducir » 56 x 15 dp (touch 56 x 48)
+#134 LAYOUT TARGET « Mi1 Mi Reproducir » 56 x 15 dp (touch 56 x 48)
+#134 > touche 373 691
+#134 DOIGT rien
+#135 ROUTE tab_Sons | MODE pro | EMPREINTE 56b24066d9 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#135 SON Son : 1 note du synthé.
+#135 > touche 598 691
+#135 DOIGT rien
+#136 ROUTE tab_Sons | MODE pro | EMPREINTE 10e429e4b7 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#136 SON Son : 1 note du synthé.
+#136 > touche 733 530
+#136 DOIGT rien
+#137 ROUTE tab_Sons | MODE pro | EMPREINTE f19778878b | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=13 chapters=1,7 playing=false
+#137 SON Son : 1 note du synthé.
+#137 LAYOUT CONTRAST « ¡Patrón colocado! “Copiar” rellena el resto. » 3.85:1 (needs 4.5:1, 14 sp)
+#137 > touche 925 402
+#137 DOIGT tuto_roll_copy « Copiar »
+#138 ROUTE tab_Sons | MODE pro | EMPREINTE f5643ea05c | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_do done=14 chapters=1,7 playing=false
+#138 SON Son : rien ne joue.
+#138 LAYOUT CONTRAST « Todas las notas punteadas están colocadas » 3.49:1 (needs 4.5:1, 14 sp)
+#138 LAYOUT TARGET « Re♯1 Re♯ Reproducir » 56 x 15 dp (touch 56 x 48)
+#138 LAYOUT TARGET « Re1 Re Reproducir » 56 x 15 dp (touch 56 x 48)
+#138 LAYOUT TARGET « Do♯1 Do♯ Reproducir » 56 x 15 dp (touch 56 x 48)
+#138 > touche 827 1015
+#138 DOIGT tuto_next_big « Paso siguiente  »
+#139 ROUTE tab_Sons | MODE pro | EMPREINTE 585e342e1b | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_pump done=14 chapters=1,7 playing=false
+#139 SON Son : rien ne joue.
+#139 > touche 517 850
+#139 DOIGT tuto_do «   Llévame »
+#140 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 1620ab5e94 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_pump done=14 chapters=1,7 playing=false
+#140 SON Son : rien ne joue.
+#140 LAYOUT CONTRAST « Ambientes ya listos » 3.55:1 (needs 4.5:1, 14 sp)
+#140 LAYOUT CONTRAST « ? » 3.99:1 (needs 4.5:1, 12 sp)
+#140 LAYOUT CONTRAST « Reese DnB » 1.80:1 (needs 4.5:1, 14 sp)
+#140 LAYOUT CONTRAST « Bombeo EDM » 3.24:1 (needs 4.5:1, 14 sp)
+#140 LAYOUT CONTRAST « Bombeo » 2.34:1 (needs 4.5:1, 14 sp)
+#140 LAYOUT CONTRAST « Crujiente » 2.34:1 (needs 4.5:1, 14 sp)
+#140 LAYOUT CONTRAST « Sin efecto » 3.65:1 (needs 4.5:1, 14 sp)
+#140 LAYOUT CONTRAST « El sonido tal cual: sin efectos, macros en reposo. » 2.38:1 (needs 4.5:1, 13 sp)
+#140 LAYOUT CONTRAST « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » 3.93:1 (needs 4.5:1, 13 sp)
+#140 LAYOUT CONTRAST « Espacio » 1.80:1 (needs 4.5:1, 14 sp)
+#140 LAYOUT CONTRAST « ↑ Lejano » 1.61:1 (needs 4.5:1, 12 sp)
+#140 LAYOUT CONTRAST « Cerrar » 3.26:1 (needs 4.5:1, 14 sp)
+#140 > touche 155 595
+#140 DOIGT fx_preset_pump « Bombeo »
+#141 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 57d31f06d6 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_pump done=15 chapters=1,3,7 playing=false
+#141 SON Son : rien ne joue.
+#141 LAYOUT CONTRAST « 1. Bombeo » 2.46:1 (needs 4.5:1, 14 sp)
+#141 LAYOUT CONTRAST «   Añadir un efecto » 4.03:1 (needs 4.5:1, 14 sp)
+#141 LAYOUT CONTRAST « Ambiente » 4.36:1 (needs 4.5:1, 14 sp)
+#141 LAYOUT CONTRAST « Bajo gordo » 2.30:1 (needs 4.5:1, 14 sp)
+#141 LAYOUT CONTRAST « Growl » 2.30:1 (needs 4.5:1, 14 sp)
+#141 LAYOUT CONTRAST « Bombeo » 2.38:1 (needs 4.5:1, 14 sp)
+#141 LAYOUT CONTRAST « Crujiente » 2.38:1 (needs 4.5:1, 14 sp)
+#141 LAYOUT CONTRAST « Distorsión » 1.82:1 (needs 4.5:1, 14 sp)
+#141 LAYOUT CONTRAST « El sonido baja con cada kick y vuelve a subir: el efecto “house” que respira. » 3.93:1 (needs 4.5:1, 13 sp)
+#141 > touche 895 1171
+#141 DOIGT fx_close « Cerrar »
+#142 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE f0f90aff82 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_pump done=15 chapters=1,3,7 playing=false
+#142 SON Son : rien ne joue.
+#142 LAYOUT CONTRAST « 1 » 4.05:1 (needs 4.5:1, 12 sp)
+#142 LAYOUT CONTRAST « +0,0 » 2.75:1 (needs 4.5:1, 12 sp)
+#142 > touche 892 844
+#142 DOIGT tuto_chapters « Capítulos »
+#143 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 009593e965 | project=p-e3720c1a tuto=afro_house/Pro active=true step=bass_pump done=15 chapters=1,3,7 playing=false
+#143 SON Son : rien ne joue.
+#143 LAYOUT CONTRAST « 1 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 2 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 4 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 5 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 6 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 7 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 8 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 9 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 10 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 LAYOUT CONTRAST « 11 » 3.29:1 (needs 4.5:1, 16 sp)
+#143 > touche 517 630
+#143 DOIGT tuto_chapter_6 « 7 »
+#144 ROUTE tab_Mix | MODE pro | EMPREINTE b5900b01b2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=map_intro done=15 chapters=1,3,7 playing=false
+#144 SON Son : rien ne joue.
+#144 LAYOUT OVERLAP « Energía » over « Intro » (10 x 10 dp)
+#144 LAYOUT OVERLAP « Energía » over «  Intro » (33 x 16 dp)
+#144 LAYOUT OVERLAP « Energía » over «  Groove » (47 x 16 dp)
+#144 LAYOUT OVERLAP « Energía » over «  Drop » (33 x 16 dp)
+#144 LAYOUT OVERLAP « Energía » over «  Break » (38 x 16 dp)
+#144 LAYOUT OVERLAP « Energía » over «  Drop 2 » (45 x 16 dp)
+#144 LAYOUT OVERLAP « Energía » over «  Fin » (22 x 16 dp)
+#144 LAYOUT OVERLAP « Energía » over « ▸ ¿Por qué? » (49 x 10 dp)
+#144 LAYOUT OVERLAP « Intro » over «  Groove » (8 x 12 dp)
+#144 LAYOUT OVERLAP « Intro » over «  Drop 2 » (6 x 12 dp)
+#144 LAYOUT OVERLAP « Intro » over « ▸ ¿Por qué? » (31 x 16 dp)
+#144 LAYOUT OVERLAP « 16 » over « ▸ ¿Por qué? » (14 x 4 dp)
+#144 LAYOUT OVERLAP «  Intro » over «  Groove » (33 x 18 dp)
+#144 LAYOUT OVERLAP «  Intro » over «  Drop » (33 x 18 dp)
+#144 LAYOUT OVERLAP «  Intro » over «  Break » (33 x 18 dp)
+#144 LAYOUT OVERLAP «  Intro » over «  Drop 2 » (33 x 18 dp)
+#144 LAYOUT OVERLAP «  Intro » over «  Fin » (22 x 18 dp)
+#144 LAYOUT OVERLAP «  Intro » over « ▸ ¿Por qué? » (33 x 12 dp)
+#144 LAYOUT OVERLAP «  Groove » over «  Drop » (33 x 18 dp)
+#144 LAYOUT OVERLAP «  Groove » over «  Break » (38 x 18 dp)
+#144 LAYOUT OVERLAP «  Groove » over «  Drop 2 » (45 x 18 dp)
+#144 LAYOUT OVERLAP «  Groove » over «  Fin » (22 x 18 dp)
+#144 LAYOUT OVERLAP «  Groove » over « ▸ ¿Por qué? » (47 x 12 dp)
+#144 LAYOUT OVERLAP «  Drop » over «  Break » (33 x 18 dp)
+#144 LAYOUT OVERLAP «  Drop » over «  Drop 2 » (33 x 18 dp)
+#144 LAYOUT OVERLAP «  Drop » over «  Fin » (22 x 18 dp)
+#144 LAYOUT OVERLAP «  Drop » over « ▸ ¿Por qué? » (33 x 12 dp)
+#144 LAYOUT OVERLAP «  Break » over «  Drop 2 » (38 x 18 dp)
+#144 LAYOUT OVERLAP «  Break » over «  Fin » (22 x 18 dp)
+#144 LAYOUT OVERLAP «  Break » over « ▸ ¿Por qué? » (38 x 12 dp)
+#144 LAYOUT OVERLAP «  Drop 2 » over «  Fin » (22 x 18 dp)
+#144 LAYOUT OVERLAP «  Drop 2 » over « ▸ ¿Por qué? » (45 x 12 dp)
+#144 LAYOUT OVERLAP «  Fin » over « ▸ ¿Por qué? » (22 x 12 dp)
+#144 LAYOUT CONTRAST « 16 » 1.64:1 (needs 4.5:1, 12 sp)
+#144 > touche 892 568
+#144 DOIGT tuto_chapters « Capítulos »
+#145 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 009593e965 | project=p-e3720c1a tuto=afro_house/Pro active=true step=map_intro done=15 chapters=1,3,7 playing=false
+#145 SON Son : rien ne joue.
+#145 LAYOUT CONTRAST « 3 » 3.29:1 (needs 4.5:1, 16 sp)
+#145 > touche 517 225
+#145 DOIGT tuto_chapter_1 « 2 »
+#146 ROUTE tab_Mix | MODE pro | EMPREINTE 93a63ff661 | project=p-e3720c1a tuto=afro_house/Pro active=true step=ready done=15 chapters=1,3,7 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 674 943
+#146 DOIGT tuto_next_big « Paso siguiente  »
+#147 ROUTE tab_Mix | MODE pro | EMPREINTE 3b84fa1fad | project=p-e3720c1a tuto=afro_house/Pro active=true step=kick_do done=15 chapters=1,3,7 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 827 943
+#147 DOIGT tuto_next_big « Paso siguiente  »
+#148 ROUTE tab_Mix | MODE pro | EMPREINTE fab3f81cd0 | project=p-e3720c1a tuto=afro_house/Pro active=true step=perc_do done=15 chapters=1,3,7 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 827 943
+#148 DOIGT tuto_next_big « Paso siguiente  »
+#149 ROUTE tab_Mix | MODE pro | EMPREINTE e8fd6df38a | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 517 715
+#149 DOIGT tuto_why « ▸ ¿Por qué? »
+#150 ROUTE tab_Mix | MODE pro | EMPREINTE 0856b89f87 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 517 778
+#150 DOIGT tuto_do «   Llévame »
+#151 ROUTE tab_Sons | MODE pro | EMPREINTE f29050c25e | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#151 SON Son : rien ne joue.
+#151 LAYOUT CONTRAST « 33 % » 4.43:1 (needs 4.5:1, 14 sp)
+#151 > glisse 770 740 770 490
+#151 DOIGT rien
+#152 ROUTE tab_Sons | MODE pro | EMPREINTE 8f6633d2ee | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#152 SON Son : rien ne joue.
+#152 > touche 664 547
+#152 DOIGT fill_1 « todo »
+#153 ROUTE tab_Sons | MODE pro | EMPREINTE 8f6633d2ee | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#153 SON Son : rien ne joue.
+#153 > touche 933 463
+#153 DOIGT velocity_tool « Fuerza »
+#154 ROUTE tab_Sons | MODE pro | EMPREINTE dd9e52c647 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#154 SON Son : rien ne joue.
+#154 LAYOUT CONTRAST « Vaciar · Compás 2 » 4.43:1 (needs 4.5:1, 14 sp)
+#154 > touche 575 336
+#154 DOIGT roll_tool « Redobles »
+#155 ROUTE tab_Sons | MODE pro | EMPREINTE 9817d93c53 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#155 SON Son : rien ne joue.
+#155 LAYOUT CONTRAST « ⇠ » 3.85:1 (needs 4.5:1, 14 sp)
+#155 LAYOUT CONTRAST « Borrar » 4.43:1 (needs 4.5:1, 14 sp)
+#155 > touche 933 316
+#155 DOIGT velocity_tool « Fuerza »
+#156 ROUTE tab_Sons | MODE pro | EMPREINTE dd9e52c647 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#156 SON Son : rien ne joue.
+#156 > touche 575 262
+#156 DOIGT rien (texte « 3 »)
+#157 ROUTE tab_Sons | MODE pro | EMPREINTE 937ff81afb | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 830 760
+#157 DOIGT dans:rhythm « Desfase del golpe 9 »
+#158 ROUTE tab_Sons | MODE pro | EMPREINTE 4cc65f8e55 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#158 SON Son : rien ne joue.
+#158 > touche 978 844
+#158 DOIGT tuto_fold
+#159 ROUTE tab_Sons | MODE pro | EMPREINTE 9d92d8b1e2 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#159 SON Son : rien ne joue.
+#159 > touche 930 943
+#159 DOIGT tuto_next « Siguiente  »
+#160 ROUTE tab_Sons | MODE pro | EMPREINTE adf48e5849 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 978 493
+#160 DOIGT rien
+#161 ROUTE tab_Sons | MODE pro | EMPREINTE adf48e5849 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#161 SON Son : rien ne joue.
+#161 > glisse 260 300 260 780
+#161 DOIGT rien (texte « Los pads suenan, las casillas guardan lo »)
+#162 ROUTE tab_Sons | MODE pro | EMPREINTE adf48e5849 | project=p-e3720c1a tuto=afro_house/Pro active=true step=hat_do done=15 chapters=1,3,7 playing=false
+#162 SON Son : rien ne joue.
+#162 RIEN NE CHANGE (3 écrans identiques)
+#162 > fin
+#162 BENCH-VERDICT ok where=seat.fin
+#162 FIN : fin

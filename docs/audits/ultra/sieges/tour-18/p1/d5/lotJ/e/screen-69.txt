@@ -1,0 +1,50 @@
+Écran 69 (540x1170)
+icône ✓ « Mon projet 1 Sauvegardé » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 151,114
+bouton « A » ▾ @ 333,114
+icône ● @ 408,114
+bouton ■ « cette partie » @ 487,114
+bouton « 122  BPM » @ 73,186
+icône (flèches en boucle) « A en boucle mes. 4/8 » [désactivé] @ 252,186
+bouton « ? » @ 495,186
+onglet « Remix Séparer » @ 94,258
+bouton « Basse Orgue » ⋮ @ 242,258
+icône ♪ « Son » @ 375,258
+bouton « Sub pur » @ 477,258
+image ← @ 10,259
+image → @ 529,259
+texte « Partie : A » @ 67,321
+dessin « La0 » [coupé] @ 69,344
+dessin « Sol♯0 » @ 69,355
+dessin « Sol0 » @ 69,371
+dessin « Fa♯0 » @ 69,387
+dessin « Fa0 » @ 69,403
+dessin « Mi0 » @ 69,419
+dessin « Ré♯0 » @ 69,435
+dessin « Ré0 » @ 69,451
+dessin « Do♯0 » @ 69,467
+dessin « Do0 » @ 69,483
+dessin « Grille des notes : 48 notes » [coupé] @ 297,416
+texte « Force » @ 69,512
+texte « Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force. » @ 270,658
+icône (liste) « Chapitres » @ 396,771
+texte « Le grave et la pompe Chapitre 6/17 · Fait · Pro » @ 183,771
+icône ⌃ @ 483,771
+icône (coupe) « Bravo, chapitre fini ! » @ 152,870
+icône « Chapitre suivant » → @ 401,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ■ « le morceau » @ 308,954
+texte « 122 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

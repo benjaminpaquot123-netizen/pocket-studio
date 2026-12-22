@@ -1,0 +1,64 @@
+Écran 59 (540x1170)
+icône (dossier ouvert) ✓ « مشروعي 2 » @ 423,42
+bouton « محترف » @ 273,42
+bouton « A » ▾ @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 100  BPM » @ 467,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » [sélectionné] @ 473,207
+onglet « الغناء الميكروفون » @ 344,207
+onglet « ريمكس تقسيم » @ 216,207
+bouton + «  المسار » [coupé] @ 86,207
+image → @ 10,208
+image ▾ @ 0,0
+bouton [état « فارغ »] @ 472,312
+bouton [état « فارغ »] @ 414,312
+bouton [état « فارغ »] @ 356,312
+bouton « 2 » [état « فارغ »] @ 298,312
+bouton [état « فارغ »] @ 240,312
+bouton [état « فارغ »] @ 182,312
+bouton [état « فارغ »] @ 124,312
+bouton « 1 » [état « فارغ »] @ 67,312
+bouton [état « فارغ »] @ 472,383
+bouton [état « فارغ »] @ 414,383
+bouton [état « فارغ »] @ 356,383
+bouton « 4 » [état « فارغ »] @ 298,383
+bouton [état « فارغ »] @ 240,383
+bouton [état « فارغ »] @ 182,383
+bouton [état « فارغ »] @ 124,383
+bouton « 3 » [état « فارغ »] @ 67,383
+bouton « قوة الضربة » [coupé] @ 485,464
+bouton « الطبقة » @ 416,464
+bouton « موضع » @ 312,464
+bouton « رولات » @ 210,464
+bouton « الضربات » [sélectionné] @ 99,464
+texte « 1/4 » @ 260,548
+texte « 1/2 » @ 185,548
+texte « الكل » @ 110,548
+texte « ملء » @ 56,548
+texte « مسح » [désactivé] @ 289,620
+texte « ⇢ » [désactivé] @ 214,620
+texte « ⇠ » [désactivé] @ 139,620
+texte « الإزاحة » @ 75,620
+texte « اضغط خانة لإضافة ضربة، ومرّر إصبعك لرسم عدة ضربات. ضغطة مطوّلة على ضربة: القوة والرولات (×2 إلى ×8). » [coupé] @ 270,690
+texte « الإيقاع والمقام الفصل 1/17 · الخطوة 2/3 · محترف » @ 342,761
+icône (liste) « الفصول » @ 129,761
+icône ⌃ @ 57,761
+texte « تم تخطي المثال دون الاستماع إليه. » @ 270,863
+icône (doigt qui touche) «  سأفعلها » @ 85,863
+icône (dossier ouvert) « الأغاني » @ 492,952
+icône ↶ « تراجع » @ 401,952
+icône ↷ « إعادة » [désactivé] @ 316,952
+bouton ▶ « الأغنية » @ 231,952
+texte « 100 السرعة » @ 140,952
+icône (trois points reliés) « مشاركة » @ 49,952
+onglet (ligne brisée et points) « البنية » @ 490,1050
+onglet (touches de piano) « الأصوات » [sélectionné] @ 379,1050
+onglet (curseurs) « المكس » @ 269,1050
+onglet (neuf points) « المباشر » @ 159,1050
+onglet ⋮ « المزيد » @ 49,1050
+texte « ●  REC » @ 228,1140
+texte « ✎  دوّن » @ 132,1140
+texte « ⋯ » @ 48,1140
+texte « وضع الملاحظات » @ 402,1140

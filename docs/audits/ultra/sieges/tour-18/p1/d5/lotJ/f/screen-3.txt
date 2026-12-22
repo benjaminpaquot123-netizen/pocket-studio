@@ -1,0 +1,10 @@
+Écran 3 (540x1170)
+texte « Simple ou Pro ? » @ 306,48
+icône ← @ 54,48
+texte « Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut. » @ 270,259
+bouton « Simple Pour débuter : 5 onglets, de gros boutons et des mots de tous les jours. Avec le tuto Simple » @ 270,673
+bouton « Pro Pour aller loin : tous les outils, structure, sons, mix et live. Avec le tuto Pro » [coupé] @ 270,1010
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

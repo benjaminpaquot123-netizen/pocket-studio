@@ -1,0 +1,63 @@
+Écran 16 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 60,213
+onglet (quatre carrés) « Ritme » @ 60,303
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,393
+onglet (curseurs) « Mix » @ 60,483
+onglet (trois points reliés) « Delen » @ 60,572
+bouton « Akkoorden Hoover » @ 227,201
+bouton « Bas Ronde » @ 394,201
+bouton « Melodie Korte klank » ⋮ @ 576,201
+icône ♪ « Geluid » @ 771,202
+bouton + «  Spoor » @ 948,202
+bouton « Melodie · maat 2/8 Nog 4 gestippelde noten om aan te tikken » @ 1020,307
+texte « mt » @ 198,399
+bouton « 2 » @ 600,407
+bouton « 3 » @ 1320,407
+bouton « 4 » [coupé] @ 1783,407
+dessin « D5 » [coupé] @ 198,443
+dessin « C♯5 » @ 198,451
+dessin « C5 » @ 198,460
+dessin « B4 » @ 198,469
+dessin « A♯4 » @ 198,478
+dessin « A4 » @ 198,487
+dessin « G♯4 » @ 198,496
+dessin « G4 » @ 198,505
+dessin « F♯4 » @ 198,514
+dessin « F4 » @ 198,523
+dessin « E4 » @ 198,532
+dessin « D♯4 » @ 198,541
+dessin « D4 » @ 198,550
+dessin « C♯4 » @ 198,559
+dessin « C4 » @ 198,568
+dessin « B3 » @ 198,577
+dessin « A♯3 » @ 198,586
+dessin « A3 » @ 198,595
+dessin « G♯3 » @ 198,604
+dessin « G3 » @ 198,613
+dessin « F♯3 » [coupé] @ 198,620
+dessin « Notenraster: 5 noten » [4 en pointillé, pointillé @ 262,451, pointillé @ 352,469, pointillé @ 442,496, pointillé @ 532,514, coupé] @ 1062,531
+texte « De melodie Hoofdstuk 7/15 · Stap 3/4 · Makkelijk » @ 866,672
+icône (liste) « Hoofdstukken » @ 1769,673
+icône ⌄ @ 1863,673
+texte « Nu jij: schrijf de 4 noten van maat 2. » @ 274,761
+texte « • Maat: één ronde van het ritme, vier tellen; je telt “1, 2, 3, 4”. » @ 387,811
+texte « ▸ Waarom? » @ 960,858
+bouton (doigt qui touche) «   Ik doe het » @ 960,927
+bouton ▶ «  Luister naar het voorbeeld » @ 487,1011
+bouton (œil) «  Laat zien » @ 1432,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

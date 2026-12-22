@@ -1,0 +1,65 @@
+Écran 208 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 3 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ [désactivé] @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 60,208
+onglet (quatre carrés) « Ritme » [sélectionné] @ 60,289
+onglet (touches de piano) « Klavier » @ 60,370
+onglet (curseurs) « Mix » @ 60,451
+onglet (trois points reliés) « Delen » @ 60,532
+bouton « Studiokick FX » @ 243,216
+bouton « Kick 2 » @ 463,216
+bouton « Snare » @ 684,216
+bouton « Rumble FX » @ 905,216
+bouton « Clap FX » @ 243,297
+bouton « Hi-hat L 30 » @ 463,297
+bouton « Open hi-hat R 30 » @ 684,297
+bouton « Lage tom » @ 905,297
+bouton « Midtom R 45 » @ 243,378
+bouton « Hoge tom » @ 463,378
+bouton « Rim FX R 50 » @ 684,378
+bouton « Koebel » @ 905,378
+bouton « Bekken R 40 » @ 243,459
+bouton « Shaker L 50 » @ 463,459
+bouton « Conga » @ 684,459
+bouton « Zap » @ 905,459
+image ▾ @ 330,571
+texte « Studiokick » @ 1141,239
+bouton « 1 » [état « leeg »] @ 1101,348
+bouton [état « leeg »] @ 1205,349
+bouton [état « leeg »] @ 1309,349
+bouton [état « leeg »] @ 1413,349
+bouton « 2 » [état « leeg »] @ 1517,349
+bouton [état « leeg »] @ 1621,349
+bouton [état « leeg »] @ 1725,349
+bouton [état « leeg »] @ 1829,349
+bouton « 3 » [état « leeg »] @ 1101,477
+bouton [état « leeg »] @ 1205,478
+bouton [état « leeg »] @ 1309,478
+bouton [état « leeg »] @ 1413,478
+bouton « 4 » [état « leeg »] @ 1517,478
+bouton [état « leeg »] @ 1621,478
+bouton [état « leeg »] @ 1725,478
+bouton [état « leeg »] @ 1829,478
+texte « De snelheid en de kleur van het nummer Hoofdstuk 1/15 · Stap 1/3 · Makkelijk » @ 866,629
+icône (liste) « Hoofdstukken » @ 1769,630
+icône ⌄ @ 1863,630
+texte « Luister naar een stukje afgewerkte techno: de Intro, de bas die binnenkomt, dan de Drop. Een kick op elke tel, die nooit stopt: dat ga je bouwen. » @ 960,741
+texte « • Kick: de basdrum, de diepe ‘boem’ van de drums. » @ 329,814
+texte « • Drop: het hoogtepunt van het nummer, als alles in één keer terugkomt. » @ 454,853
+texte « • Tel: elke “1, 2, 3, 4” van een maat, waar je met je voet tikt. » @ 378,892
+texte « ▸ Waarom? » @ 960,939
+bouton ▶ «  Luister naar het voorbeeld » @ 960,1008
+icône ← «  Vorige » [désactivé] @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

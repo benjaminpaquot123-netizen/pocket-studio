@@ -1,0 +1,73 @@
+Écran 181 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » [sélectionné] @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « Akkoorden Elektrische piano » @ 307,201
+bouton « Bas Ronde » ⋮ @ 528,201
+icône ♪ « Geluid » @ 691,202
+bouton + «  Spoor » @ 868,202
+texte « Bas · maat 2/8 » @ 962,267
+bouton « Kopiëren » @ 1789,308
+texte « Patroon staat erin! „Kopiëren” vult de rest. » @ 504,333
+texte « mt » @ 242,399
+bouton « 1 » @ 644,407
+bouton « 2 » @ 1364,407
+bouton « 3 » [coupé] @ 1805,407
+dessin « F5 » [coupé] @ 242,440
+dessin « E5 » @ 242,445
+dessin « D♯5 » @ 242,454
+dessin « D5 » @ 242,463
+dessin « C♯5 » @ 242,472
+dessin « C5 » @ 242,481
+dessin « B4 » @ 242,490
+dessin « A♯4 » @ 242,499
+dessin « A4 » @ 242,508
+dessin « G♯4 » @ 242,517
+dessin « G4 » @ 242,526
+dessin « F♯4 » @ 242,535
+dessin « F4 » @ 242,544
+dessin « E4 » @ 242,553
+dessin « D♯4 » @ 242,562
+dessin « D4 » @ 242,571
+dessin « C♯4 » @ 242,580
+dessin « C4 » @ 242,589
+dessin « B3 » @ 242,598
+dessin « A♯3 » @ 242,607
+dessin « A3 » @ 242,616
+dessin « G♯3 » @ 242,625
+dessin « G3 » @ 242,634
+dessin « F♯3 » @ 242,643
+dessin « F3 » @ 242,652
+dessin « E3 » @ 242,661
+dessin « D♯3 » @ 242,670
+dessin « D3 » @ 242,679
+dessin « C♯3 » @ 242,688
+dessin « C3 » @ 242,697
+dessin « B2 » [coupé] @ 242,705
+dessin « Notenraster: 6 noten » [coupé] @ 1084,574
+texte « De bas Hoofdstuk 6/15 · Stap 3/3 · 2/2 · Makkelijk » @ 866,759
+icône (liste) « Hoofdstukken » @ 1769,760
+icône ⌄ @ 1863,760
+texte « Nu jij: kopieer het naar de volgende maten. » @ 321,848
+texte « • Maat: één ronde van het ritme, vier tellen; je telt “1, 2, 3, 4”. » @ 387,898
+texte « ▸ Waarom? » @ 960,945
+bouton ▶ «  Luister naar het voorbeeld » @ 487,1011
+bouton (œil) «  Laat zien » @ 1432,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

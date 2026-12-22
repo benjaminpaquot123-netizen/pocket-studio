@@ -1,0 +1,15 @@
+Écran 40 (1920x1200)
+texte « Tutorial van A tot Z » @ 924,60
+icône ✕ @ 1860,60
+bouton « 1 De snelheid en de kleur van het nummer » (rond coché) @ 960,149
+bouton « 2 De kick » (rond coché) @ 960,240
+bouton « 3 Snare en clap » (rond coché) @ 960,331
+bouton « 4 De hi-hats » (rond coché) @ 960,422
+bouton « 5 De 4 akkoorden » (rond coché) @ 960,513
+bouton « 6 De bas » (rond coché) @ 960,604
+bouton « 7 De melodie » (rond coché) @ 960,695
+bouton « 8 Je eerste deel: het Refrein » (rond coché) @ 960,786
+bouton « 9 De delen begrijpen Bezig · stap 1 nog te doen 0/8 » [coupé] @ 960,880
+bouton « Verder in Pro (alle tools) » @ 960,972
+bouton ↺ «  Tutorial opnieuw beginnen (nieuw leeg nummer) » @ 960,1056
+texte « Tutorial stoppen (je kunt hem hervatten) » @ 960,1140

@@ -1,0 +1,50 @@
+Écran 54 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 154,42
+texte « Pro » @ 336,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 7/8 » [désactivé] @ 252,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+bouton « ? » @ 148,195
+icône (étincelles) «  Effets du pad » @ 408,196
+texte « Volumes » @ 81,196
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 270,250
+texte « Batterie » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 57,418
+bouton (casque) [état « désactivé »] @ 111,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,418
+bouton (casque) [état « désactivé »] @ 231,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « Basse » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 297,418
+bouton (casque) [état « désactivé »] @ 351,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « Sub » [coupé] @ 433,335
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 417,418
+bouton (casque) [coupé, état « désactivé »] @ 460,418
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 438,509] @ 438,589
+bouton › @ 498,586
+icône (liste) « Chapitres » @ 396,771
+texte « Le grave et la pompe Chapitre 6/17 · Fait · Pro » @ 183,771
+icône ⌃ @ 483,771
+icône (coupe) « Bravo, chapitre fini ! » @ 152,870
+icône « Chapitre suivant » → @ 401,870
+icône (dossier ouvert) « Morceaux » @ 49,954
+icône ↶ « Annuler » @ 138,954
+icône ↷ « Rétablir » [désactivé] @ 218,954
+bouton ■ « le morceau » @ 308,954
+texte « 122 Tempo » @ 406,954
+icône (trois points reliés) « Partager » @ 494,954
+onglet (ligne brisée et points) « Structure » @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

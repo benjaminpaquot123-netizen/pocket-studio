@@ -1,0 +1,48 @@
+Écran 51 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 712,42
+bouton « Eenvoudig » @ 1469,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 82,216
+onglet (quatre carrés) « Ritme » @ 60,312
+onglet (touches de piano) « Klavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+titre « HET NUMMER » @ 340,202
+bouton « ? » @ 452,202
+texte « De tijdlijn zet je delen op volgorde, elk met zijn lengte in maten. Voeg ze op volgorde toe. » @ 607,273
+texte « Toevoegen: » @ 283,341
+bouton « + A · Refrein » @ 327,415
+bouton « + Nieuw deel (kopie van A · Refrein) » @ 486,502
+bouton « + Nieuw leeg deel » @ 366,583
+bouton (barres de son) «   Wat speelt in het nummer » [coupé] @ 607,649
+titre « MIJN SPOREN » @ 1188,222
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » @ 1476,288
+bouton « Drums Klank wijzigen » › @ 1272,383
+bouton ▶ « Alleen beluisteren » @ 1638,384
+icône (curseurs) @ 1842,384
+bouton « Akkoorden Klank wijzigen » › @ 1272,504
+bouton ▶ « Alleen beluisteren » @ 1638,505
+icône (curseurs) @ 1842,505
+bouton « Bas Klank wijzigen » › @ 1272,622
+bouton ▶ « Alleen beluisteren » @ 1638,626
+icône (curseurs) @ 1842,626
+texte « Bouw je delen Hoofdstuk 10/15 · Stap 1/5 · 1/2 · Makkelijk » @ 866,717
+icône (liste) « Hoofdstukken » @ 1769,718
+icône ⌄ @ 1863,718
+texte « Jouw beurt: tik op ‘Deel Intro maken’. » @ 281,806
+texte « ▸ Waarom? » @ 960,858
+bouton ⊕ «   Deel ‘Intro’ maken » @ 960,927
+bouton ▶ «  Luister naar het voorbeeld » @ 487,1011
+bouton (œil) «  Laat zien » @ 1432,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

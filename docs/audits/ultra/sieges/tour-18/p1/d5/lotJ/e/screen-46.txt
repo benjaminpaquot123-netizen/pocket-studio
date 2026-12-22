@@ -1,0 +1,32 @@
+Écran 46 (540x1170)
+texte « Effets · Sub » @ 149,60
+texte « Effets en place : 1 sur 8 » @ 169,123
+bouton « 1. Pompe » [sélectionné] @ 270,180
+icône ⏻ @ 237,252
+icône ⌃ [désactivé] @ 309,252
+icône ⌄ [désactivé] @ 381,252
+icône ✕ @ 453,252
+texte « Profondeur » @ 242,309
+texte « 80 % » @ 461,309
+curseur [état « 80 % », à 80 %, poignée @ 388,360] @ 270,360
+texte « Relâche » @ 230,411
+texte « 135 ms » @ 449,411
+curseur [état « 135 ms », à 40 %, poignée @ 230,462] @ 270,462
+texte « Déclenche » @ 197,513
+texte « Grosse caisse » @ 416,513
+curseur [état « Grosse caisse », à 0 %, poignée @ 72,564] @ 270,564
+texte « Réagit à » @ 161,615
+texte « Les coups de la grille » @ 380,615
+curseur [état « Les coups de la grille », à 0 %, poignée @ 72,666] @ 270,666
+bouton + «   Ajouter un effet » @ 270,744
+texte « Ambiances toutes prêtes » @ 179,817
+bouton « ? » @ 328,816
+bouton « Pour : Basse » [sélectionné] @ 140,886
+bouton ★ « Favoris » @ 312,886
+bouton « Ambiance » [coupé] @ 442,886
+bouton « Acide » @ 172,970
+bouton « Techno » @ 298,970
+bouton « DnB » @ 416,970
+bouton « Dubstep » [coupé] @ 480,970
+texte « Style : » @ 80,970
+texte « Fermer » @ 434,1098

@@ -1,0 +1,7 @@
+Écran 71 (540x1170)
+texte « شارك أغنيتي · أغنيتي-تكرار-20261222-154006.m4a » @ 270,406
+bouton « WhatsApp » @ 270,500
+bouton « Messages » @ 270,572
+bouton « Gmail » @ 270,644
+bouton « Drive » @ 270,716
+bouton « Files » @ 270,788

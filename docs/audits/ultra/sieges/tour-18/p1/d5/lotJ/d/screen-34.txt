@@ -1,0 +1,69 @@
+Écran 34 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 652,42
+bouton « Pro » @ 1333,42
+bouton « A » ▾ @ 1411,42
+icône ↶ @ 1487,42
+icône ↷ [désactivé] @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône (trois points reliés) @ 1875,42
+bouton « 116  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Structuur » @ 60,216
+onglet (touches de piano) « Klanken » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Meer » @ 60,600
+onglet « Drums 16 pads » @ 207,201
+onglet « Zang Microfoon » @ 383,201
+onglet « Remix Splitsen » @ 561,201
+bouton « Akkoorden Hoover » @ 744,201
+bouton « Bas Ronde » @ 911,201
+bouton « Melodie Pluck » ⋮ @ 1079,201
+icône ♪ « Geluid » @ 1260,202
+bouton « Effecten » @ 1437,202
+bouton + «  Spoor » @ 1635,202
+bouton « Klavier » @ 204,289
+bouton « Noten » [sélectionné] @ 351,289
+icône (poubelle et traits) «  Wissen » @ 1821,289
+texte « Geluid van het spoor instellen ↓ » @ 368,376
+bouton ● «  Mijn melodie opnemen » @ 534,469
+icône (chronomètre) «  1 » @ 991,469
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » [désactivé] @ 1449,469
+bouton « ? » @ 1885,469
+texte « − » @ 920,586
+texte « + » @ 1085,586
+bouton « ✏ Tekenen » [sélectionné] @ 257,586
+bouton « ⬚ Selecteren » @ 481,586
+bouton « Alles zien » @ 693,586
+texte «   Zoom » @ 835,586
+texte « 100% » @ 1003,586
+texte « − » [coupé] @ 269,651
+texte « 8 maten » [coupé] @ 369,657
+texte « + » [coupé] @ 468,651
+bouton « 1/16 » [coupé] @ 654,655
+bouton « 1/8 » [coupé, sélectionné] @ 760,655
+bouton « 1/4 » [coupé] @ 861,655
+bouton « 1/2 » [coupé] @ 961,655
+bouton « 1/8 » [coupé] @ 1160,655
+bouton « 1/16 » [coupé, sélectionné] @ 1266,655
+bouton « 1/16 t » [coupé] @ 1387,655
+bouton « 1/32 » [coupé] @ 1510,655
+texte « Loop » [coupé] @ 186,658
+texte «   Noot » [coupé] @ 557,658
+texte «   Raster » [coupé] @ 1060,658
+texte « Je eerste deel: het Refrein Hoofdstuk 8/16 · Stap 2/2 · 1/2 · Pro » @ 866,717
+icône (liste) « Hoofdstukken » @ 1769,718
+icône ⌄ @ 1863,718
+texte « Nu jij: noem dit deel ‘Refrein’: het is je startdeel. » @ 352,806
+texte « ▸ Waarom? » @ 960,858
+bouton ⊕ «   Deel ‘Refrein’ een naam geven » @ 960,927
+bouton ▶ «  Luister naar het voorbeeld » @ 487,1011
+bouton (œil) «  Laat zien » @ 1432,1011
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

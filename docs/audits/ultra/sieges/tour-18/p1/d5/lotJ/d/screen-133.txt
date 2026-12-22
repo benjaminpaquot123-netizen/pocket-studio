@@ -1,0 +1,75 @@
+Écran 133 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 672,42
+bouton « Eenvoudig » @ 1390,42
+bouton « A » ▾ @ 1483,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » @ 82,216
+onglet (quatre carrés) « Ritme » [sélectionné] @ 60,312
+onglet (touches de piano) « Klavier » @ 60,408
+onglet (curseurs) « Mix » @ 60,504
+onglet (trois points reliés) « Delen » @ 60,600
+bouton « Kick FX » @ 285,255
+bouton « Kick 2 » @ 500,255
+bouton « Snare FX » @ 715,255
+bouton « Snare 2 » @ 930,255
+bouton « Clap FX » @ 285,414
+bouton « Hi-hat L 30 » @ 500,414
+bouton « Open hi-hat R 30 » @ 715,414
+bouton « Lage tom » @ 930,414
+bouton « Midtom R 45 » @ 285,573
+bouton « Hoge tom » @ 500,573
+bouton « Rim R 50 » @ 715,573
+bouton « Koebel » @ 930,573
+bouton « Bekken FX R 40 » @ 285,732
+bouton « Shaker L 50 » @ 500,732
+bouton « Conga » @ 715,732
+bouton « Zap » @ 930,732
+image ▾ @ 339,888
+texte « Kick » @ 1121,239
+bouton « 1 » [état « leeg »] @ 1123,348
+bouton [état « leeg »] @ 1224,347
+bouton [état « leeg »] @ 1325,347
+bouton [état « leeg »] @ 1426,347
+bouton « 2 » [état « leeg »] @ 1527,347
+bouton [état « leeg »] @ 1628,347
+bouton [état « leeg »] @ 1729,347
+bouton [état « leeg »] @ 1830,347
+bouton « 3 » [état « leeg »] @ 1123,474
+bouton [état « leeg »] @ 1224,473
+bouton [état « leeg »] @ 1325,473
+bouton [état « leeg »] @ 1426,473
+bouton « 4 » [état « leeg »] @ 1527,473
+bouton [état « leeg »] @ 1628,473
+bouton [état « leeg »] @ 1729,473
+bouton [état « leeg »] @ 1830,473
+texte « alles » @ 1198,582
+texte « 1/2 » @ 1281,582
+texte « 1/4 » @ 1356,582
+texte « ⇠ » [désactivé] @ 1599,582
+texte « ⇢ » [désactivé] @ 1674,582
+texte « Wissen » [désactivé] @ 1776,582
+texte « Vullen » @ 1113,582
+texte « Verschuiving » @ 1482,582
+texte « Tik op een vakje voor een slag, schuif je vinger om er meerdere te tekenen. Lang drukken op een slag: kracht en rolls (×2 tot ×8). » @ 1476,666
+texte « Lengte » @ 1120,750
+bouton « 1 maat » [sélectionné] @ 1243,750
+bouton « 2 » @ 1356,750
+bouton « 3 » @ 1437,750
+bouton « 4 » @ 1518,750
+titre « GELUID VAN DE PAD » @ 1253,868
+bouton « ? » @ 1409,868
+texte « Pop · Kick » [coupé] @ 1476,910
+texte « De snelheid en de kleur van het nummer Hoofdstuk 1/15 · Stap 2/3 · Makkelijk » @ 866,968
+icône (liste) « Hoofdstukken » @ 1769,969
+icône ⌃ @ 1863,969
+icône (rond coché) « Gelukt Volgende stap » → @ 960,1081
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

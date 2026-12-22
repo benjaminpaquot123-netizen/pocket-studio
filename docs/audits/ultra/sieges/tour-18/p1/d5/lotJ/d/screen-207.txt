@@ -1,0 +1,14 @@
+Écran 207 (1920x1200)
+icône ← @ 60,48
+texte « Ik leer » @ 153,48
+texte « Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » @ 531,122
+texte « Tutorial Pop (Makkelijk) loopt in het nummer „Mijn project 2”. » @ 458,198
+texte « Tutorial Pop (Makkelijk) loopt in het nummer „Mijn project 1”. » @ 455,245
+texte « Een andere stijl of een ander niveau start in een nieuw nummer: die wacht op je in je lijst met nummers. » @ 662,290
+texte « Kies je stijl » @ 103,364
+bouton « Techno 132 BPM » → @ 960,464
+bouton « Detroit techno 126 BPM » → @ 960,597
+bouton « Acid techno 138 BPM » → @ 960,730
+bouton « Hard techno 150 BPM » → @ 960,863
+bouton « Industriële techno 136 BPM » → @ 960,996
+bouton « Retro techno 128 BPM » → @ 960,1127

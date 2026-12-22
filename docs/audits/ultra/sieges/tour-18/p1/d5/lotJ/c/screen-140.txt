@@ -1,0 +1,38 @@
+Écran 140 (1035x1243)
+texte « Efectos · Bajo » @ 205,60
+texte « Efectos en uso: 0 de 8 » @ 202,123
+texte « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » @ 378,157
+bouton + «   Añadir un efecto » @ 517,213
+bouton « ? » @ 312,285
+texte « Ambientes ya listos » @ 189,286
+bouton « Para: Bajo » [sélectionné] @ 164,355
+bouton ★ « Favoritos » @ 334,355
+bouton « Ambiente » @ 500,355
+bouton « Color » @ 635,355
+bouton « Suciedad » @ 770,355
+bouton « Movimiento » [coupé] @ 899,355
+texte « Estilo: » @ 115,439
+bouton « Ácido » @ 206,439
+bouton « Techno » @ 333,439
+bouton « DnB » @ 451,439
+bouton « Dubstep » @ 573,439
+bouton « House » @ 708,439
+bouton « Lo-fi » @ 824,439
+bouton « Bajo gordo » @ 168,523
+bouton « Growl » @ 312,523
+bouton « Wob dubstep » @ 468,523
+bouton « Reese DnB » @ 649,523
+bouton « Bombeo EDM » @ 831,523
+bouton « Bombeo » @ 155,595
+bouton « Crujiente » @ 302,595
+bouton « Distorsión » @ 460,595
+bouton « Sin efecto » [sélectionné] @ 623,595
+texte « El sonido tal cual: sin efectos, macros en reposo. » @ 517,670
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 429,722
+bouton « ? » @ 316,769
+texte « Pad XY, arriba-abajo: » @ 187,769
+bouton « Espacio » [sélectionné] @ 154,839
+bouton « Suciedad » @ 302,839
+bouton « Movimiento » @ 469,839
+texte « ↑ Lejano » @ 517,899
+texte « Cerrar » @ 895,1171

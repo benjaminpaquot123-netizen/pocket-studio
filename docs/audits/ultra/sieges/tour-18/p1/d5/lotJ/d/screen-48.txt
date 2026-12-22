@@ -1,0 +1,63 @@
+Écran 48 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 1 » @ 712,42
+bouton « Eenvoudig » @ 1469,42
+icône ↶ @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône ⋮ @ 1875,42
+bouton « 116  Tempo » @ 98,123
+bouton « ? » @ 1875,123
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 60,198
+onglet (quatre carrés) « Ritme » @ 60,257
+titre « HET NUMMER » @ 296,226
+bouton « ? » @ 408,226
+texte « De tijdlijn zet je delen op volgorde, elk met zijn lengte in maten. Voeg ze op volgorde toe. » [coupé] @ 574,276
+titre « MIJN SPOREN » @ 1166,222
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » [coupé] @ 1465,272
+texte « De delen begrijpen Hoofdstuk 9/15 · Stap 7/8 · Makkelijk » @ 866,342
+icône (liste) « Hoofdstukken » @ 1769,343
+icône ⌄ @ 1863,343
+texte « Voorbeeld overgeslagen zonder te luisteren. » @ 315,428
+texte « Luister naar de Brug: geen kick en geen bas meer, alleen de akkoorden en de melodie. » @ 623,481
+texte « • Kick: de basdrum, de diepe ‘boem’ van de drums. » @ 329,531
+texte « • Akkoord: meerdere noten tegelijk gespeeld. » @ 294,570
+texte « Energie » @ 69,613
+texte « Intro » @ 58,708
+texte « 4 » @ 58,740
+texte « Couplet » @ 172,708
+texte « 8 » @ 172,740
+texte « Pre-refrein » @ 324,708
+texte « 8 » @ 325,740
+texte « Refrein » @ 551,708
+texte « 16 » @ 551,740
+texte « Post-refrein » @ 784,708
+texte « 4 » @ 784,740
+texte « Couplet » @ 944,708
+texte « 8 » @ 944,740
+texte « Pre-refrein » @ 1096,708
+texte « 8 » @ 1097,740
+texte « Refrein » @ 1323,708
+texte « 16 » @ 1323,740
+texte « Brug » @ 1548,708
+texte « 8 » @ 1548,740
+texte « Refrein » @ 169,781
+texte « 16 » @ 169,813
+texte « Einde » @ 361,781
+texte « 4 » @ 361,813
+texte «  Intro » @ 68,853
+texte «  Couplet » @ 181,853
+texte «  Pre-refrein » @ 333,853
+texte «  Refrein » @ 481,853
+texte «  Post-refrein » @ 636,853
+texte «  Brug » @ 777,853
+texte «  Einde » @ 879,853
+texte « Elk getal: de lengte van het deel in maten. » @ 272,892
+texte « ▸ Waarom? » @ 960,939
+bouton ▶ «  Luister naar het voorbeeld » @ 960,1008
+icône ← «  Vorige » @ 101,1092
+icône « Volgende  » → @ 1798,1092
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

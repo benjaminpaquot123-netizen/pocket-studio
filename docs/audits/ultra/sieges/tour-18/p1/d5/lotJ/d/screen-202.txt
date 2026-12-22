@@ -1,0 +1,59 @@
+Écran 202 (1920x1200)
+icône (dossier ouvert) ✓ « Mijn project 2 » @ 652,42
+bouton « Pro » @ 1333,42
+bouton « A » ▾ @ 1411,42
+icône ↶ @ 1487,42
+icône ↷ [désactivé] @ 1559,42
+icône ● @ 1631,42
+bouton ▶ « dit deel » @ 1703,42
+bouton ▶ « het nummer » @ 1795,42
+icône (trois points reliés) @ 1875,42
+bouton « 116  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Structuur » @ 60,216
+onglet (touches de piano) « Klanken » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Meer » @ 60,600
+onglet « Drums 16 pads » @ 207,201
+onglet « Zang Microfoon » @ 383,201
+onglet « Remix Splitsen » @ 561,201
+bouton « Akkoorden Elektrische piano » @ 780,201
+bouton « Bas Ronde » @ 983,201
+bouton « Melodie Future-pluck » ⋮ @ 1176,201
+icône ♪ « Geluid » @ 1381,202
+bouton « Effecten » @ 1558,202
+bouton + «  Spoor » @ 1756,202
+texte « − » [coupé] @ 269,242
+texte « + » [coupé] @ 468,242
+bouton « Akkoorden » @ 255,292
+bouton « Bas als schaduw » @ 494,292
+texte « In de maat 50% » @ 760,292
+texte « 100% » @ 945,292
+texte « Wissen » [désactivé] @ 1122,292
+bouton « ? » @ 1027,292
+bouton « Melodie · maat 1/8 Nog 5 gestippelde noten om aan te tikken » @ 1020,403
+texte « mt » @ 198,495
+bouton « 1 » @ 600,503
+bouton « 2 » @ 1320,503
+bouton « 3 » [coupé] @ 1783,503
+texte « C♯ » [coupé] @ 198,537
+texte « C5 » @ 198,559
+texte « B » @ 198,601
+texte « A♯ » @ 198,643
+texte « A » @ 198,685
+texte « G♯ » @ 198,727
+texte « G » @ 198,769
+texte « F♯ » @ 198,811
+texte « F » @ 198,853
+texte « E » @ 198,895
+texte « D♯ » [coupé] @ 198,917
+dessin « Notenraster: 0 noten » [5 en pointillé, pointillé @ 262,727, pointillé @ 352,727, pointillé @ 442,811, pointillé @ 532,895, pointillé @ 712,601, coupé] @ 1062,727
+texte « De melodie Hoofdstuk 7/15 · Stap 2/4 · 2/2 · Makkelijk » @ 866,968
+icône (liste) « Hoofdstukken » @ 1769,969
+icône ⌃ @ 1863,969
+icône « Voorbeeld overgeslagen zonder te luisteren. Lees » ⌃ @ 960,1081
+texte « ●  REC » @ 1677,1170
+texte « ✎  Noteren » @ 1780,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 820,1170

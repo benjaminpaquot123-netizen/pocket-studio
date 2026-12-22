@@ -288,7 +288,9 @@ private fun Pill(text: String, filled: Boolean, tag: String, selected: Boolean =
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, maxLines = 1,
+            text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+            // Whole at a font of 200 % (« Tout remettre à normal » is wider than a small phone then): over two lines, never cut.
+            maxLines = 2,
             color = if (filled) Neon.OnAccent else Neon.TextPrimary,
             modifier = Modifier.clip(shape).background(if (filled) Neon.Cyan else Neon.SurfaceHigh).padding(horizontal = 14.dp, vertical = 8.dp),
         )

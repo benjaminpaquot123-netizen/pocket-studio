@@ -6,7 +6,7 @@ Branche `eq/rep-v1-graves`, partie de `eq/rep-t17-retour` (`464d6c71e`), intégr
 |---|---|---|
 | V1-002 | tenté | `RepV1VideoSheetStaysTest` : backInTheSheetWhileTheVideoIsMadeKeepsIt, swipingDownWhileTheVideoIsMadeKeepsIt, touchingBesideWhileTheVideoIsMadeKeepsIt, onceTheVideoStopsASwipeClosesTheSheet, aSwipeAsksTheOwnerOfNowNotTheOneOfTheOpening |
 | V1-001 | tenté | `RepV1WholeSongCellTest`#aPassageInABrickLeavesTheSongInTheOthers ; `F12LiveTest`#aRemixBrickWithNoPassageKeepsTheSongAndIsLaunched ; `RepV1RemixCellTest` (project-model) |
-| V1-003 | tenté, sauf un cas bloqué (ci-dessous) | `RepV1WholeSongCellTest`#theWholeSongHereIsShownPlayedUndoneAndSaved ; `RepV1RemixCellTest` (project-model) |
+| V1-003 | tenté | `RepV1WholeSongCellTest`#theWholeSongHereIsShownPlayedUndoneAndSaved, theWholeSongStaysInABrickThatAPassageMade, theWholeSongStaysInTheBrickBeingEditedOnceItIsLeft ; `RepV1RemixCellTest` (project-model) |
 
 ## Ce qui a changé
 
@@ -16,16 +16,18 @@ Branche `eq/rep-v1-graves`, partie de `eq/rep-t17-retour` (`464d6c71e`), intégr
 - Format des projets inchangé : un projet enregistré s'ouvre avec ses passages, et la chanson dans les autres briques. ↶ rend le passage en un geste.
 - « Une case vidée exprès reste vide » : vrai pour les autres colonnes (testé sur la batterie). La colonne Remix n'a pas de « Vider la case » : retirer son passage rend la chanson.
 
-## Bloqué (hors liste) : un cas de V1-003
+## La brique créée par le passage (suite de V1-003, fiche réécrite)
 
-Un passage posé dans une ligne qui n'avait pas encore de brique crée la brique. « Toute la chanson ici » la retire alors avec le passage, si elle est restée sans notes et porte encore le nom du passage : la ligne redevient « vide ». La phrase d'acceptation n'est donc pas tenue dans ce cas.
-Vu dans le code (`LiveRemixCells.clear`, `withoutBrickFor`), et exigé par la fin de `LiveRemixCellTest#aSecondPieceSentToTheLiveIsInBrickBWithItsOwnName` (« Emptied, brick B is no longer kept for it »), fichier hors de la fiche.
-Pour le lever : ouvrir `LiveRemixCellTest.kt`, y attendre 2 briques au lieu de 1, et garder la brique dans `clear` avec un nom qui ne soit plus celui du passage.
+Un passage posé dans une ligne sans brique crée la brique et lui donne son nom. « Toute la chanson ici » effaçait ce nom : la brique, vide et en fin de liste, était rangée, et la case redisait « vide ».
+La brique prend maintenant le nom de la chanson (« Chanson » si elle n'en a pas, texte existant) : elle reste, la case affiche « prêt » et joue la chanson entière, y compris après enregistrement. ↶ rend le passage et l'ancien nom en un geste. Une brique qui a des notes, ou un nom choisi par l'utilisateur, garde le sien. La brique A, toujours présente, perd seulement le nom du passage, comme avant.
+Même soin pour la brique ouverte sans nom : elle ne disparaît plus quand on en ouvre une autre.
 
-## Ancien test remplacé (LP-16)
+## Anciens tests remplacés
 
 - `F12LiveTest#anEmptyRemixBrickSaysEmptyAndPicksAPassage` devient `aRemixBrickWithNoPassageKeepsTheSongAndIsLaunched`. Le menu du passage s'ouvre par un appui long sur la case, plus par un toucher.
-- Textes hors liste qui parlent encore de LP-16, non touchés : `app/src/benTest/…/RecetteReprise.kt:41` et `RecetteRobot.kt:230` ; commentaires de `LiveScreen.kt` (431, 1279, 1282) ; `docs/lots/F12.md` (gelé). La recette de `RecetteReprise.kt` attend l'ancien « vide » : à mettre à jour.
+- `LiveRemixCellTest#aSecondPieceSentToTheLiveIsInBrickBWithItsOwnName` : seule la dernière assertion change (2 briques au lieu de 1), avec le commentaire de la classe qui la décrivait.
+- `RecetteReprise.kt:41` (LP-16) demande maintenant de constater que les cases sans passage gardent la chanson (« prêt »).
+- Commentaires hors liste qui parlent encore de l'ancien « vide », non touchés : `LiveScreen.kt` (431, 1279, 1282) ; `docs/lots/F12.md` (gelé).
 
 ## Déjà fait
 
@@ -37,18 +39,23 @@ Pour le lever : ouvrir `LiveRemixCellTest.kt`, y attendre 2 briques au lieu de 1
 - `garde-transverse.sh` : ses 14 classes de l'appli sont vertes (551 tests) ; elle sort en échec sur sa partie « langues », qui contient `I18nCatalogTest`.
 - `AccessibilityScanTest` (mixer_export) et `Coquille5BackFromNotesTest` : annoncés rouges par la fiche, non rejoués.
 
+- `Oracles1215Test` (R5_p_g2_vide, R5_p_g10_vide) : 2 rouges trouvés en passant (« timeline_screen » n'apparaît pas). Rejoués seuls avec les sources de `0b6cea0e`, avant ce lot : mêmes 2 rouges. Hérités, non réparés, absents de la liste de la fiche. Le reste de cette classe n'a pas été joué jusqu'au bout.
+
 ## Mesuré
 
-- Sur `6d5531fd` : self-test 391 verts, 0 rouge, 168 sautés.
+- Sur `4a2fc884` : self-test 391 verts, 0 rouge, 168 sautés ; garde transverse rejouée, même résultat ; `RepV1…`, `F12LiveTest`, `LiveRemixCellTest`, `RestesARemoveSceneTest`, `HumanThreeTouches…`, `SameSendWordsEverywhereTest` et les tests de la recette : verts.
+- Rouge avant la suite de V1-003 : 3 tests sur 9.
+- `:project-model:test` en entier et la ligne suivante : mesurés sur `6d5531fd` ; `project-model` n'a pas changé depuis.
 - Tests ciblés et voisins du Live, du panneau vidéo et des panneaux : 230 tests, dont 137 images de `LiveRemixCellScreenshotTest` sautées hors enregistrement ; un seul rouge, mon test neuf qui laissait la musique jouer, réparé puis rejoué vert avec `RepV1…` et `F12LiveTest`.
 - Aucun texte neuf.
 
 ## Pas vérifié
 
+- Retour par geste (Android 14 et plus) pendant la création de la vidéo : d'après la bibliothèque, le panneau pourrait rester légèrement rétréci après le refus ; « Annuler » répond. À regarder sur téléphone.
 - Aucun essai sur téléphone, aucune capture regardée, aucun rejeu des sièges Ab #48, Ha #33 et Ha #46.
 
 tests: --tests '*RepV1VideoSheetStaysTest' --tests '*RepV1WholeSongCellTest' --tests '*F12LiveTest' --tests '*LiveRemixCellTest' --tests '*TempoSheetBackFirstTest' --tests '*F31bVideoProgressTest'
-fichiers: app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt, ui-components/src/main/java/com/pocketstudio/ui/Windows.kt, project-model/src/main/kotlin/com/pocketstudio/model/Live.kt, app/src/test/java/com/pocketstudio/app/live/F12LiveTest.kt, app/src/test/java/com/pocketstudio/app/live/RepV1WholeSongCellTest.kt, app/src/test/java/com/pocketstudio/app/export/video/RepV1VideoSheetStaysTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/RepV1RemixCellTest.kt
+fichiers: app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt, ui-components/src/main/java/com/pocketstudio/ui/Windows.kt, project-model/src/main/kotlin/com/pocketstudio/model/Live.kt, app/src/main/java/com/pocketstudio/app/live/LiveRemixCells.kt, app/src/benTest/java/com/pocketstudio/bentest/RecetteReprise.kt, app/src/test/java/com/pocketstudio/app/live/LiveRemixCellTest.kt, app/src/test/java/com/pocketstudio/app/live/F12LiveTest.kt, app/src/test/java/com/pocketstudio/app/live/RepV1WholeSongCellTest.kt, app/src/test/java/com/pocketstudio/app/export/video/RepV1VideoSheetStaysTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/RepV1RemixCellTest.kt
 
 chemin: Vidéo en création, retour du téléphone | test: RepV1VideoSheetStaysTest#backInTheSheetWhileTheVideoIsMadeKeepsIt
 chemin: Vidéo en création, glisser vers le bas | test: RepV1VideoSheetStaysTest#swipingDownWhileTheVideoIsMadeKeepsIt
@@ -58,3 +65,5 @@ chemin: Tous les panneaux, glisser sur un contenu qui défile | test: RepV1Video
 chemin: Live, colonne Remix, un passage dans une autre case | test: RepV1WholeSongCellTest#aPassageInABrickLeavesTheSongInTheOthers
 chemin: Live, colonne Remix, toucher une case sans passage | test: F12LiveTest#aRemixBrickWithNoPassageKeepsTheSongAndIsLaunched
 chemin: Live, menu de la case Remix, « Toute la chanson ici » | test: RepV1WholeSongCellTest#theWholeSongHereIsShownPlayedUndoneAndSaved
+chemin: Live, « Toute la chanson ici » dans une brique créée par le passage | test: RepV1WholeSongCellTest#theWholeSongStaysInABrickThatAPassageMade
+chemin: Live, « Toute la chanson ici » dans la brique ouverte, puis une autre brique | test: RepV1WholeSongCellTest#theWholeSongStaysInTheBrickBeingEditedOnceItIsLeft

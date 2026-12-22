@@ -175,6 +175,8 @@ class RepAccueilHomeTest {
         val texts = welcomeTexts()
         assertTrue(texts.isNotEmpty())
         assertFalse(texts.toString(), texts.any { "poche" in it || "chanson du téléphone" in it })
+        compose.onNodeWithText("Crée ta musique sur ton téléphone ou ta tablette.").assertExists()
+        compose.onNodeWithText("Choisis une chanson de l'appareil : l'appli la sépare en batterie, basse, voix et le reste.", useUnmergedTree = true).assertExists()
     }
 
     /** SEA-84: the welcome has no « ⋮ » nor « Plus »: its last line says that the help is in the app. */

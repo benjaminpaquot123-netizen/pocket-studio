@@ -1,5 +1,8 @@
 package com.pocketstudio.app.sounds
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.activity.ComponentDialog
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
@@ -40,12 +43,13 @@ class RepAccueilSoundNameTest {
     private fun typed(): String = compose.onNodeWithTag("s_name_field").fetchSemanticsNode().config[SemanticsProperties.EditableText].text
 
     private var kept = ""
+    private var playing by mutableStateOf(SoundLibrary.SYNTH[0].name)
 
     private fun open() {
         compose.setContent {
             PocketStudioTheme {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    SoundBrowser(SoundBrowserUi(SoundCategories.SYNTH, SoundLibrary.SYNTH, emptyList(), null, tag = "s", saveNamed = { kept = it }, nextName = "Mon son 1"))
+                    SoundBrowser(SoundBrowserUi(SoundCategories.SYNTH, SoundLibrary.SYNTH, emptyList(), playing, tag = "s", saveNamed = { kept = it }, nextName = "Mon son 1"))
                 }
             }
         }
@@ -89,6 +93,18 @@ class RepAccueilSoundNameTest {
         type("Orage")
         press("s_name_ok")
         assertEquals("Orage", kept)
+        press("s_save")
+        assertEquals("Mon son 1", typed())
+    }
+
+    /** Another sound playing: the name typed for the first one is not offered to it. */
+    @Test
+    fun anotherSoundDoesNotGetTheTypedName() {
+        open()
+        type("Pluie")
+        back()
+        playing = SoundLibrary.SYNTH[1].name
+        settle()
         press("s_save")
         assertEquals("Mon son 1", typed())
     }

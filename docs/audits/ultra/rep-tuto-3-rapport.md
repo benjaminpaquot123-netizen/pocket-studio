@@ -52,3 +52,10 @@ controle: tuto-sweep | code testé: 82e60366 | bloqués: 0 | graves neufs: 0
   - en arabe à 200 %, une case 1 qui porte une marque propre perd « 1 → » ;
   - tests : « basse reese » (dnb), sans guillemets, échappe au test du son affiché ; `RepTuto3PartsSayWhatPlaysTest` ignore un « charley » annoncé absent à tort, ne lit que le français et ne couvre pas `make_pre` ; `RepTuto3GridTest` ne vérifie pas que le numéro de case et celui du temps ne se touchent pas.
 - Rien n'a été vu sur un téléphone, aucun siège joué, aucune traduction relue par un locuteur natif.
+
+## Rouge du paquet 47 : TutoJourneyPart1Test « ready: ticked once done: not in time » (2026-12-22)
+
+- Rejeu de [techno Facile] : vert sur l'intégration ab641c27d (30 s), rouge sur c8e6aad76 et sur eq/paquet-47 5bb37d7a1.
+- Cause : 8627cade (REP-TUTO-2, TUTO-DOUBLE). « C'est fait » ignore un toucher à moins de 500 ms du précédent, exprès ; le robot du parcours touchait « C'est fait » 0 à 400 ms après « Suivant ». L'appli n'est pas en faute.
+- Correction bb3272e3, `TutoJourneyTest.kt` seul : le robot laisse passer `TWICE_MS` + 100 ms avant « C'est fait », comme il le fait déjà pour `DEMO_END_GRACE_MS`, et vérifie que l'étape ne s'est pas cochée seule. Aucun code de l'appli changé.
+- Tests : TutoJourneyPart1/2/3Test joués en entier, 74 cours sur 74 verts (25, 25, 24).

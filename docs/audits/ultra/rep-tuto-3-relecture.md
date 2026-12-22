@@ -40,3 +40,7 @@ Suite de la relecture de b8db75ea par le même relecteur ; ici, tout ce qui a ch
 Aucun constat neuf. Non faits et déclarés : n° 7, onglet Mix du n° 15, guide néerlandais du n° 11. Rouges hérités déclarés : `F58HindiSimpleTest`, `I18nCatalogTest.noTranslationIsLeftUnused` (« ROUGE langues » dans la garde transverse).
 
 Verdict : 0 bloquant, 0 grave
+
+## Relecture neuve de bb3272e3 (rouge du paquet 47, 2026-12-22)
+
+0 bloquant, 0 grave, 0 gêne, 2 remarques. Test non affaibli ; la garde reste testée par `RepTuto2ControllerTest` (deux touchers à 200 ms). Remarques : commentaire inexact sur le délai (corrigé) ; la limite de 500 ms et le vrai bouton ne sont pas essayés en double toucher (laissé).

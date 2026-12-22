@@ -55,9 +55,13 @@ class RepCoupeSongKeepsPlayingTest {
         val heard = List(4) { false }
         assertEquals(heard, vm.project.value.remix.stems.map { it.mute })
         val m = openCutModel(StemBoardUi(song.id, song.name, 30L * BOARD_RATE, 120.0, 0.0, vm.boardPeaks), vm.stemBoard).apply { mode = AutoCut.Phrases }
+        val before = vm.project.value
         m.cursor = 500_000
         assertTrue(m.cutHere())
         vm.closeApart()
-        assertEquals("the cut muted parts", heard, vm.project.value.remix.stems.map { it.mute })
+        val after = vm.project.value
+        assertEquals("the cut muted parts", heard, after.remix.stems.map { it.mute })
+        assertEquals("the cut changed the song's sound", before.remix.stems, after.remix.stems)
+        assertEquals("the cut changed another part of the project", before.copy(remix = after.remix, songCuts = after.songCuts), after)
     }
 }

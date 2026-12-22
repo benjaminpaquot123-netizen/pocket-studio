@@ -139,6 +139,24 @@ class RepCoupePanelTest {
         }
     }
 
+    /** T15-R14: listened to, then stopped: still nothing « Coupée »; the part chosen is still said. */
+    @Test
+    fun noPartIsSaidMutedOnceStopped() {
+        show(RemixUi(true, SeparationState.Idle, listOf(song), preview = StemPreview(song.id, listOf(false, false, false, true), playing = false)))
+        listOf("drums", "bass", "other", "vocals").forEach {
+            val said = compose.onNodeWithTag("stem_${song.id}_$it").fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
+            assertEquals(it, if (it == "vocals") tr("Active") else tr("À l'arrêt"), said)
+        }
+    }
+
+    /** T15-R16: with a solo on, a speaker would bring nothing back: the line stays away. */
+    @Test
+    fun aSoloKeepsTheLineAway() {
+        val stems = Remix.stemsHeard(listOf(true, true, true, false)).mapIndexed { i, s -> s.copy(solo = i == 0) }
+        show(panel(inProject.copy(stems = stems)))
+        assertTrue(!exists("remix_some_muted"))
+    }
+
     /** DIALOG-20: pt-BR at 200 % on a small phone: the page's last sentence and the button under it are read in full. */
     @Test
     fun theSentenceOverTheButtonReadsWhole() {

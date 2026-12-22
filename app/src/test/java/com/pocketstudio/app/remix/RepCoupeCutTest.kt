@@ -129,6 +129,37 @@ class RepCoupeCutTest {
         }
     }
 
+    /** T15-R12, review: a piece of the other track (named in the workshop) is not lost, and « Annuler » brings it back. */
+    @Test
+    fun theOtherTracksOwnPieceIsKept() {
+        val shelf = CutShelfStore(java.nio.file.Files.createTempDirectory("rep-coupe").toFile())
+        val m = CutModel("song", BoardTestKit.FRAMES, 120.0, 0.0, SongCuts("song"), mode = AutoCut.Selection, shelf = shelf, title = "Ma chanson")
+        fun place(stem: Int, start: Long, end: Long) {
+            m.stem = stem
+            m.ensureSpan()
+            m.cursor = start; m.setStart()
+            m.cursor = end; m.setEnd()
+            assertEquals(start to end, m.span!!.let { it.start to it.end })
+        }
+        place(1, 8 * bar, 9 * bar)
+        assertTrue(shelf.rename("song", m.span!!.id, "Ma basse"))
+        place(VOCALS_STEM, 2 * bar, 4 * bar)
+        val known = shelf.pieces("song").size
+
+        m.switchStem(1)
+        assertEquals("my piece follows", 2 * bar to 4 * bar, m.span!!.let { it.start to it.end })
+        assertTrue("the bass's own piece is lost", shelf.pieces("song").any { it.name == "Ma basse" && it.start == 8 * bar && it.end == 9 * bar })
+        m.undo()
+        assertEquals("« Annuler » brings it back", 8 * bar to 9 * bar, m.span!!.let { it.start to it.end })
+
+        m.switchStem(VOCALS_STEM)
+        m.switchStem(0)
+        m.switchStem(2)
+        m.switchStem(VOCALS_STEM)
+        assertTrue("looking at the tracks makes no piece: ${shelf.pieces("song").map { it.name }}", shelf.pieces("song").none { it.stem == 0 || it.stem == 2 })
+        assertTrue(known <= shelf.pieces("song").size)
+    }
+
     private fun assertWhole(tag: String) {
         runCatching { compose.onNodeWithTag(tag, useUnmergedTree = true).performScrollTo() }
         compose.waitForIdle()

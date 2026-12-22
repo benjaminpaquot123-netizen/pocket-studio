@@ -2364,8 +2364,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun fillLiveStarter(make: suspend (Double) -> Map<Int, Pair<Pcm, Int>>) {
         if (!NativeEngine.isAvailable || !com.pocketstudio.model.LiveStarter.wanted(project.value) || liveStarterJob?.isActive == true) return
-        liveStarterJob = viewModelScope.launch {
-            _liveStarting.value = true
+        // Asked again: why the last try failed is no longer true.
+        if (_sampleTask.value === liveStarterFailure) _sampleTask.value = SampleTask.Idle
+        val job = viewModelScope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
             try {
                 awaitSoundsLoaded()
                 val madeAt = project.value.tempoBpm
@@ -2389,14 +2390,40 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: OutOfMemoryError) {
                 AppLog.add("Pads prêts à jouer : mémoire insuffisante")
+                sayLiveStarterFailed()
             } catch (e: Throwable) {
                 // Audit ultra round 2, zone 1: an engine that cannot take a sound ends the set here, never the app.
                 AppLog.add("Pads prêts à jouer : échec (${e.message ?: e.javaClass.simpleName})")
+                sayLiveStarterFailed()
             } finally {
-                _liveStarting.value = false
+                // One given up on ([LIVE_STARTER_MS]) never hides the « Préparation… » of the next.
+                if (liveStarterJob === coroutineContext[kotlinx.coroutines.Job]) _liveStarting.value = false
             }
         }
+        liveStarterJob = job
+        _liveStarting.value = true
+        job.start()
+        // T12-56: « Préparation… » never stays, even when making a sound blocks its thread (a cancel alone would wait for it).
+        viewModelScope.launch {
+            if (kotlinx.coroutines.withTimeoutOrNull(LIVE_STARTER_MS) { job.join() } != null) return@launch
+            AppLog.add("Pads prêts à jouer : trop long, abandonné")
+            job.cancel()
+            if (liveStarterJob !== job) return@launch
+            liveStarterJob = null
+            _liveStarting.value = false
+            sayLiveStarterFailed()
+        }
     }
+
+    /** T12-56: why Pad Live opens without its ready pads; a sound being loaded or recorded keeps its own message. */
+    private fun sayLiveStarterFailed() {
+        if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
+        _sampleTask.value = SampleTask.Failed(tr("Les pads prêts à jouer n'ont pas pu être préparés : pose tes sons, ou rouvre Pad Live pour réessayer.")).also { liveStarterFailure = it }
+    }
+    private var liveStarterFailure: SampleTask? = null
+
+    /** Past this, the ready pads are given up on (they take a few seconds on a slow phone). */
+    private val LIVE_STARTER_MS = 90_000L
 
     /**
      * On live pad [pad] (from the sound library), its length in beats fitted to the tempo; false

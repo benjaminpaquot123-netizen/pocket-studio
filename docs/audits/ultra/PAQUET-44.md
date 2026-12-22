@@ -1,4 +1,4 @@
-# Paquet 44 (réparations) : pré-vol vert sur `04c184fdc`, dernière intégration à fusionner
+# Paquet 44 (réparations) : pré-vol vert, CI complète à suivre
 
 Branche `eq/paquet-44`, partie de l'intégration après le paquet 41. Elle porte l'intégration `7e0296c61` (paquet 42) et REP-CI-42. Elle passe **avant** le paquet 43 (chef, 10:39Z) : aucun de ses lots n'est ici.
 
@@ -26,6 +26,8 @@ Shas vérifiés sur le dépôt distant. Les lots du paquet sont tous passés par
 - Avant `80ce45b1d`, `pre-vol.sh` recalait PADLIVE parce que la branche portait le paquet 42, absent d'ici. Après : PRÊT, sans dérogation.
 
 `purge-orphans.py` : 0 ligne à retirer. Ajoutées à `garde-classes.txt`, à la demande du chef : `PadLiveTouchCountTest`, `PadLive1PartyTakeTest`, `HelpCoverageTest` (`HumanPadLivePersonasTest` y était déjà).
+
+- `c8bdd3130734edd9f592e4fb7918637b76caab28` : `eq/paquet-42` à `949806ace2ee4edb4a0366dc50394d66d2311e90` (REP-CI-42 et REP-BANC-RELAIS, passées par le portail de ce paquet, et l'intégration `e6cb39f6d`). Le paquet 44 entre **avec** le 42 corrigé (chef, 11:53Z). Même conflit de `registre-echecs.tsv`, les deux côtés gardés. Hors `docs/`, elle n'apporte que `scripts/bench/lots-ouverts.sh` et son test : `controles-rapides.sh` et `test_lots_ouverts.sh` rejoués dessus, verts ; le reste du pré-vol vaut depuis `04c184fdc`.
 
 ## Pré-vol sur `04c184fdc` (avec REP-CI-42) : VERT
 
@@ -57,11 +59,11 @@ Les 18 rouges sont ceux hérités du paquet 42 et confiés à REP-CI-42 : 17 `Tu
 
 ## À faire, dans l'ordre
 
-1. Quand le paquet 42 corrigé sera entré, fusionner la tête d'intégration donnée par le chef. Si elle n'apporte que `docs/` et `scripts/bench/` : rejouer `controles-rapides.sh` ; sinon les classes touchées.
-2. La CI complète.
+1. L'entrée, par avance rapide (le chef).
+2. La CI complète, qui couvrira les paquets 41, 42 et 44.
 
 ## Ce qui n'est pas vert, ce qui reste
 
-- **Dernière fusion de l'intégration** et **CI complète** : pas faites.
+- **CI complète** : pas encore jouée.
 - **Siège de contrôle du tuto** : pas joué (mode boost). Il reste dû à la vérification de fin, avant toute BenStudio Test.
 - **Juge** : 473 → 903 écarts à l'entrée de REP-RVM, puis 903 avec la première PADLIVE ; à l'entrée de PADLIVE réparée, 911, contre 1 449 à la trace de REP-GUIDE. Dit, non refusé (boost). La hausse de 473 à 903 n'est pas expliquée ici.

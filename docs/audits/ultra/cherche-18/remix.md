@@ -533,14 +533,14 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 
 ### C18-remix-76 (gêne) : la chanson s'entend avant sa place quand on la fait partir plus loin
 - Écran : page Remix, chanson séparée dans un morceau en parties. Gestes : « Mesure suivante » jusqu'à « Partir de la mesure 5 de la chanson », poser la chanson à la mesure 5 du morceau, ▶ depuis le début.
-- On voit : la chanson joue dès la mesure 1, alors que la bande la montre à partir de la mesure 5. Sans « Partir de la mesure… », le silence d'avant est respecté (test témoin vert). L'export lit la même place (lu, non joué).
+- On voit : dès la mesure 1 on entend les mesures 1 à 4 de la chanson, celles qu'on a sautées, alors que la bande la montre à partir de la mesure 5. Sans « Partir de la mesure… », le silence d'avant est respecté (test témoin vert). L'export passe par le même calcul (lu, non joué). Importer « un passage » et un morceau sans parties ne sont pas touchés.
 - Cause : `PM/Remix.kt:143-146` (`remixStemStart` additionne le départ dans la chanson et l'attente avant sa place : le silence n'existe que si l'attente dépasse les mesures sautées) ; seul appel `rhythm/RhythmViewModel.kt:6695` ; le moteur ne se tait que pour un départ négatif (`engine/src/main/cpp/core/StemPlayer.cpp:446-450`).
 - Acceptation : « Quelle que soit la mesure d'où part la chanson, je ne l'entends pas avant l'endroit où je l'ai posée. »
 - Test : `Cherche18RemixEntreeTest#aSongStartedFurtherInStillWaitsForItsPlace`
-### C18-remix-77 (gêne) : « La voix en notes » tombe à côté du temps
-- Écran : page Remix, chanson séparée dont le premier temps n'est pas à zéro seconde. Gestes : « La voix en notes ».
-- On voit : la mélodie arrive décalée de la batterie, du retard du premier temps (une demi-seconde, 4 doubles croches, dans le test ; juste quand le premier temps est à zéro, test témoin vert). « La basse en notes » et la ligne Acid passent par le même calcul (lu, non joué).
-- Cause : `rhythm/RhythmViewModel.kt:7235-7241` (`stemToNotes` compte les mesures depuis le début du fichier : `pick * barFrames`), alors que `:7224` tient compte du premier temps.
+### C18-remix-77 (gêne) : « Rejouer la voix en notes » tombe à côté du temps
+- Écran : page Remix, chanson séparée dont le premier temps n'est pas à zéro seconde. Gestes : « Rejouer la voix en notes ».
+- On voit : la mélodie arrive en retard sur la chanson et la batterie, du retard du premier temps, toujours moins d'un temps (0,25 s à 120, 2 doubles croches, dans le test ; juste quand le premier temps est à zéro, test témoin vert). « Rejouer la basse en notes » et « Rejouer la basse sur l'Acid 303 » passent par le même calcul (lu, non joué).
+- Cause : `rhythm/RhythmViewModel.kt:7237-7241` (`stemToNotes` compte les mesures depuis le début du fichier, `pick * barFrames`, au lieu de les compter depuis `partStart`, `:7224`, l'endroit que la chanson joue au début de la partie). Le même décalage viendrait d'un départ avancé quand la chanson n'est pas calée au tempo, ou en 3/4 (lu, non joué).
 - Acceptation : « La voix mise en notes tombe sur les mêmes temps que dans la chanson. »
 - Test : `Cherche18RemixEntreeTest#theVoiceInNotesKeepsTheSongsBars`
 

@@ -145,7 +145,7 @@ class Cherche18RemixEntreeTest {
         return set
     }
 
-    /** C18-remix-76: the song skips its first 8 bars and comes in on the project's bar 5. */
+    /** C18-remix-76: the song skips its first 4 bars and comes in on the project's bar 5. */
     @Test
     fun aSongStartedFurtherInStillWaitsForItsPlace() {
         val vm = open(beat())
@@ -182,10 +182,10 @@ class Cherche18RemixEntreeTest {
         return notes.filter { it.length > 2 * NoteClip.TICKS_PER_STEP }.minOf { it.start } % bar
     }
 
-    /** C18-remix-77: every phrase starts on a bar of the song (first beat at 0.5 s): so must its first note. */
+    /** C18-remix-77: every phrase starts on a bar of the song (first beat at 0.25 s): so must its first note. */
     @Test
     fun theVoiceInNotesKeepsTheSongsBars() {
-        assertEquals("ticks off the bar (24 a sixteenth)", 0, ticksOffTheBar(0.5))
+        assertEquals("ticks off the bar (24 a sixteenth)", 0, ticksOffTheBar(0.25))
     }
 
     /** Control: the same phrases with the first beat at 0 s fall on the bar. */

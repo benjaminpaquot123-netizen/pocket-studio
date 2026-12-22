@@ -30,6 +30,7 @@ import java.time.Duration
  * selection), every pad the kit names has its sound, the kick included, and the kit is said « Techno ».
  */
 @RunWith(RobolectricTestRunner::class)
+@com.pocketstudio.app.GardeTransverse
 class F02TutoKitWholeTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 

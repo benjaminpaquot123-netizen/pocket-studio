@@ -29,6 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class Ec17ThumbRowAfterSeparationTest : HumanTester("ec17-thumb-row") {
     // The download and the separation twice as fast (the test stays short); waited for on the real state.
     override val remixTimeScale = 0.5

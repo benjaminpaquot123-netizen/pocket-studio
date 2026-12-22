@@ -27,6 +27,7 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class HumanPadLivePersonasTest : HumanTester("padlive-personas") {
     @Before
     fun notOnTheBench() {

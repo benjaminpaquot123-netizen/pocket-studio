@@ -10,6 +10,7 @@ import java.io.File
  * everywhere, never « export ». The texts these screens show (each tr("…") of their files) and the guide's short
  * stage names say neither.
  */
+@com.pocketstudio.app.GardeTransverse
 class Tour11NoTechWordTest {
     private val app = "src/main/java/com/pocketstudio/app/"
     private val files = listOf(

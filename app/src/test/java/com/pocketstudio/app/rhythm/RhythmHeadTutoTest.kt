@@ -32,6 +32,7 @@ import java.io.File
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class RhythmHeadTutoTest(private val lang: String) : HumanTester("rhythm-tete") {
     // A cell counts only drawn whole and above the tutorial's panel (as Tour9TutoKickCellsTest): a sliver at the
     // panel's edge is no cell a person can see or touch.

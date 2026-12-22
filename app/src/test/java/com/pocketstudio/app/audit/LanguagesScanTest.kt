@@ -37,6 +37,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp-xxhdpi")
+@com.pocketstudio.app.GardeTransverse
 class LanguagesScanTest(private val screen: String, private val code: String, private val font: String) {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

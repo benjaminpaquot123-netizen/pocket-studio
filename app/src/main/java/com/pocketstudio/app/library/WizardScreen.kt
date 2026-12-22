@@ -43,6 +43,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -174,12 +176,28 @@ private fun ListenButton(ref: SoundRef, onClick: () -> Unit, modifier: Modifier 
 @Composable
 private fun bigLetters(): Boolean = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
 
-/** A card's [title] with its [button] at the end of the row; in big letters, the button goes under the title, so no word is cut in two. */
+/**
+ * A card's [title] with its [button] at the end of the row; in big letters, when a word of the title would be cut in
+ * two there, the button takes the line above it: never under it, where a folded card (cut under its title) hid it (SONS-LETTRES).
+ */
 @Composable
 private fun TitleWithButton(title: @Composable (Modifier) -> Unit, button: @Composable () -> Unit) {
     if (bigLetters()) {
-        title(Modifier.fillMaxWidth())
-        button()
+        androidx.compose.ui.layout.Layout(contents = listOf({ title(Modifier) }, button), modifier = Modifier.fillMaxWidth()) { (titles, buttons), constraints ->
+            val width = constraints.maxWidth
+            val end = buttons.map { it.measure(androidx.compose.ui.unit.Constraints(maxWidth = width)) }
+            val endWidth = end.maxOfOrNull { it.width } ?: 0
+            val endHeight = end.maxOfOrNull { it.height } ?: 0
+            val left = width - endWidth - 8.dp.roundToPx()
+            val beside = endWidth == 0 || titles.all { it.minIntrinsicWidth(constraints.maxHeight) <= left }
+            val titleWidth = if (beside && endWidth > 0) left else width
+            val start = titles.map { it.measure(androidx.compose.ui.unit.Constraints(minWidth = titleWidth, maxWidth = titleWidth, minHeight = if (beside) endHeight else 0)) }
+            val startHeight = start.maxOfOrNull { it.height } ?: 0
+            layout(width, if (beside) maxOf(startHeight, endHeight) else endHeight + startHeight) {
+                end.forEach { it.placeRelative(width - it.width, if (beside) (startHeight - it.height).coerceAtLeast(0) / 2 else 0) }
+                start.forEach { it.placeRelative(0, if (beside) 0 else endHeight) }
+            }
+        }
     } else Row(verticalAlignment = Alignment.CenterVertically) {
         title(Modifier.weight(1f))
         button()
@@ -429,7 +447,7 @@ private fun InstalledPacks(packs: PacksUi, actions: WizardActions) {
         SectionLabel(tr("Packs téléchargés"), help = Glossary.SOUND_PACK)
         packs.installed.forEach { m ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(tr("%s · %d sons", m.name, m.sounds.size), modifier = Modifier.weight(1f))
+                Text("${packShown(m.name)} · ${trCount(m.sounds.size, "1 son", "%d sons")}", modifier = Modifier.weight(1f))
                 TextButton(onClick = { actions.deletePack(m.id) }, modifier = Modifier.testTag("wizard_delete_${m.id}")) { Text(tr("Supprimer")) }
             }
         }
@@ -460,7 +478,7 @@ private fun LineStep(
         Text(styleTip(style, line.tip), style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = Neon.TextSecondary)
         PlainWordsLines(role.explanation, line.tip, role = role)
         PatternPreview(line.pattern, color)
-        plan.lines[role]?.let { SceneBadge(it, plan) }
+        plan.lines[role]?.let { SceneBadge(it, plan, style) { c -> role in c.lines } }
     }
     if (row == null || !row.enabled) {
         Text(tr("Cette ligne restera vide : tu pourras l'ajouter plus tard en touchant les cases de la grille."),
@@ -526,7 +544,7 @@ private fun StylePacks(style: StarterWizard.Style, packs: PacksUi, actions: Wiza
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("wizard_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
         Text(
-            tr("Pour que ça sonne vraiment %s : %s (%s). « Fais-moi un morceau » prendra ses sons dedans.", tr(style.name), missing.joinToString(com.pocketstudio.model.i18n.listComma()) { it.name }, mb(missing.sumOf { it.sizeBytes })),
+            tr("Pour que ça sonne vraiment %s : %s (%s). « Fais-moi un morceau » prendra ses sons dedans.", tr(style.name), missing.joinToString(com.pocketstudio.model.i18n.listComma()) { packShown(it.name) }, mb(missing.sumOf { it.sizeBytes })),
             style = MaterialTheme.typography.bodyMedium,
         )
         if (downloading.isNotEmpty()) {
@@ -586,7 +604,7 @@ private fun PackOffer(style: StarterWizard.Style, packs: PacksUi, actions: Wizar
     val progress = packs.downloading[style.id]
     when {
         installed != null -> Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(tr("Pack %s : %d sons sur l'appareil.", installed.name, installed.sounds.size), style = MaterialTheme.typography.bodySmall,
+            Text(tr("Pack %1\$s : %2\$s sur l'appareil.", packShown(installed.name), trCount(installed.sounds.size, "1 son", "%d sons")), style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary, modifier = Modifier.weight(1f))
             TextButton(onClick = { actions.deletePack(style.id) }, modifier = Modifier.testTag("wizard_delete_pack")) { Text(tr("Supprimer")) }
         }
@@ -598,7 +616,7 @@ private fun PackOffer(style: StarterWizard.Style, packs: PacksUi, actions: Wizar
             TextButton(onClick = { actions.cancelDownload(style.id) }) { Text(tr("Annuler")) }
         }
         entry != null -> NeonCard(modifier = Modifier.testTag("wizard_pack_offer")) {
-            Text(tr("Plus de sons %s : un pack de %d sons (%s), à télécharger seulement si tu veux.", tr(style.name), entry.sounds, entry.sizeLabel),
+            Text(tr("Plus de sons %1\$s : un pack de %2\$s (%3\$s), à télécharger seulement si tu veux.", tr(style.name), trCount(entry.sounds, "1 son", "%d sons"), entry.sizeLabel),
                 style = MaterialTheme.typography.bodyMedium)
             OutlinedButton(onClick = { actions.download(style.id) }, modifier = Modifier.fillMaxWidth().testTag("wizard_download")) {
                 Text(tr("Télécharger le pack %s (%s)", tr(style.name), entry.sizeLabel))
@@ -696,7 +714,7 @@ private fun AcidStep(style: StarterWizard.Style, ui: WizardUi, actions: WizardAc
             Text(tr("Pas de ligne acide : l'Acid 303 restera libre pour la tienne."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             return@NeonCard
         }
-        if (ui.acidPlays) SceneBadge(ui.plan.acid, ui.plan)
+        if (ui.acidPlays) ui.style?.let { style -> SceneBadge(ui.plan.acid, ui.plan, style) { it.acid } }
         else Text(tr("La ligne n'a plus aucune note : elle ne jouera pas."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
             modifier = Modifier.testTag("wizard_acid_silent"))
     }
@@ -900,15 +918,17 @@ internal fun sectionsIntro(plan: StarterWizard.ScenePlan): String = when {
     else -> tr("Comme une vraie chanson : chaque partie ajoute des sons à celle d'avant.")
 }
 
-/** "Joue dans Couplet et Refrain", after the letters of those sections. */
+/** "Joue dans Couplet et Refrain", after the letters of those sections: only sections [style]'s song has (T17-123). */
 @Composable
-private fun SceneBadge(scenes: Set<Int>, plan: StarterWizard.ScenePlan) {
-    if (scenes.isEmpty()) return
+private fun SceneBadge(scenes: Set<Int>, plan: StarterWizard.ScenePlan, style: StarterWizard.Style, inVariant: (com.pocketstudio.model.SongShape.Content) -> Boolean) {
+    val played = StarterWizard.sectionsPlayed(style, plan, scenes, inVariant)
+    if (played.isEmpty()) return
+    val all = scenes.size == plan.count || played.size == StarterWizard.songSectionTitles(style, plan).distinct().size
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.testTag("wizard_scene_badge")) {
         // Remix testers (Sarah): « A C » meant nothing in the Mode simple; the line says the parts' names.
-        if (!com.pocketstudio.app.settings.observedSettings().simpleMode) scenes.sorted().forEach { SceneLetter(it) }
+        if (!com.pocketstudio.app.settings.observedSettings().simpleMode) scenes.sorted().filter { plan.title(it) in played }.forEach { SceneLetter(it) }
         Text(
-            if (scenes.size == plan.count) tr("Joue dans toutes les parties") else tr("Joue dans %s", plan.sections(scenes)),
+            if (all) tr("Joue dans toutes les parties") else tr("Joue dans %s", plan.sections(played)),
             style = MaterialTheme.typography.bodyMedium, color = sceneColor(scenes.min()), modifier = Modifier.padding(start = 4.dp),
         )
     }
@@ -961,7 +981,7 @@ private fun MoodStep(style: StarterWizard.Style, mood: StarterWizard.Mood?, pack
                     Text(tr(m.description), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     // Lot 2: the scale and the chords' numerals only for whoever asks (« Gamme Fa phrygienne · accords i–i–i–II » scared beginners).
                     if (selected && details) {
-                        Text(tr("Gamme %s %s · accords %s", keyName(style.melody.root), tr(StarterWizard.progressionOf(style, m).first.label).inSentence(), StarterWizard.chordsLabel(style, m)),
+                        Text(tr("Gamme %s %s · accords %s", keyName(style.melody.root), tr(StarterWizard.progressionOf(style, m).first.label).inSentence(), StarterWizard.chordsNamed(style, m, com.pocketstudio.app.settings.observedSettings().englishNotes)),
                             style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("wizard_mood_theory"))
                     }
                 }
@@ -1054,6 +1074,16 @@ private fun LengthChoice(ui: WizardUi, style: StarterWizard.Style, actions: Wiza
 /** The song lengths [LengthChoice] offers. */
 private enum class Length { Short, Medium, Full }
 
+/** What a part's [sound] is starred by: the kit's voice, the pack's file or the ready-made sound; null: a sound without a key. */
+private fun partMark(sound: StarterWizard.PartSound, installed: List<com.pocketstudio.model.PackManifest>): SoundRef? {
+    if (sound.multi != null) return null
+    sound.kitVoice?.let { return SoundRef.Kit(it) }
+    sound.packFile?.let { (id, file) -> return installed.firstOrNull { it.id == id }?.sounds?.firstOrNull { it.file == file }?.let { SoundRef.Pack(id, it) } }
+    val ready = if (sound.plaits != null) com.pocketstudio.model.SoundLibrary.PLAITS else com.pocketstudio.model.SoundLibrary.SYNTH
+    val name = sound.name.removeSuffix(" (Plaits)")
+    return ready.firstOrNull { it.name == name }?.let { com.pocketstudio.app.sounds.presetMark(it) }
+}
+
 /** One melodic part: what it does, use it or not, and its sound from the library (heard on its first bar). */
 @Composable
 private fun PartStep(style: StarterWizard.Style, ui: WizardUi, packs: PacksUi, part: StarterWizard.Part, playing: SoundRef?, actions: WizardActions) {
@@ -1077,7 +1107,7 @@ private fun PartStep(style: StarterWizard.Style, ui: WizardUi, packs: PacksUi, p
             Text(tr("Créer cette piste"), modifier = Modifier.weight(1f))
             Switch(checked = row?.enabled ?: false, onCheckedChange = { actions.setPartEnabled(part, it) }, modifier = Modifier.testTag("wizard_part_enabled").named(tr("Créer cette piste")))
         }
-        ui.plan.parts[part]?.let { SceneBadge(it, ui.plan) }
+        ui.plan.parts[part]?.let { SceneBadge(it, ui.plan, style) { c -> part in c.parts } }
         if (row != null && !row.enabled && part !in StarterWizard.defaultParts(style)) {
             Text(tr("Ne fait pas partie du style au départ : active-la si tu veux l'essayer."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("wizard_part_not_in_recipe"))
@@ -1089,11 +1119,14 @@ private fun PartStep(style: StarterWizard.Style, ui: WizardUi, packs: PacksUi, p
         SectionLabel(tr("Choisis le son"), foldKey = "Choisis le son : ${part.id}")
         val sounds = StarterWizard.soundsFor(part, style, packs.installed)
         val listening = LocalListening.current
+        val marks = LocalSoundMarks.current
         TileGrid(sounds.size) { i, m ->
             val sound = sounds[i]
             val ref = SoundRef.Melodic(part, sound)
+            // T12-35: its ☆, the same mark as in the sound browsers (a multizone instrument has none there either).
+            val mark = androidx.compose.runtime.remember(sound, packs.installed) { partMark(sound, packs.installed) }
             SoundTile(
-                title = tr(sound.name), icon = if (listening.playing == ref) Icons.Filled.GraphicEq else look.icon, accent = look.color,
+                title = StarterWizard.shownLabel(sound.name), icon = if (listening.playing == ref) Icons.Filled.GraphicEq else look.icon, accent = look.color,
                 selected = sound == row.sound, onClick = { actions.choosePartSound(part, sound) },
                 subtitle = when {
                     listening.preparing == ref -> tr("Préparation…")
@@ -1107,6 +1140,17 @@ private fun PartStep(style: StarterWizard.Style, ui: WizardUi, packs: PacksUi, p
                 },
                 wave = if (sound.sampled == null && sound.plaits == null) SoundLooks.waveOf(sound.synth) else null,
                 modifier = m.testTag("wizard_part_sound_$i"),
+                trailing = mark?.let {
+                    {
+                        val fav = keyOf(mark) in marks.favorites
+                        IconButton(onClick = { marks.toggle(mark) }, modifier = Modifier.testTag("wizard_part_fav_$i")
+                            .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("wizard_part_fav_$i")) }) {
+                            Icon(if (fav) Icons.Filled.Star else Icons.Filled.StarBorder,
+                                contentDescription = if (fav) tr("Retirer des favoris") else tr("Ajouter aux favoris"),
+                                tint = if (fav) androidx.compose.ui.graphics.Color(0xFFFFD54F) else Neon.TextSecondary)
+                        }
+                    }
+                },
             )
         }
         Text(

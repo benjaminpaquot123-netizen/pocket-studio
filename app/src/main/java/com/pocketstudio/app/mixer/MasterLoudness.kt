@@ -55,9 +55,15 @@ internal fun chipAim(choice: TargetChoice, styleLufs: Float, freeLufs: Float?, s
 
 /** « −8,1 LUFS · TP −1,2 dBTP »: the master's short-term loudness and its true peak since ▶, each with its unit (REV-249). */
 internal fun loudnessDetailsText(values: FloatArray): String {
+    val lufs = loudnessText(values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE })
     val peak = loudnessText(values.getOrElse(NativeEngine.LOUDNESS_TRUE_PEAK) { NativeEngine.LOUDNESS_NONE })
-    return tr("%s LUFS · TP %s", loudnessText(values.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }),
-        if (peak == "—") peak else "$peak dBTP")
+    // T12-79: before a reading, words that say how to get one; a peak never reads as a bare « — ».
+    return when {
+        lufs == "—" && peak == "—" -> tr("Volume et crête : touche ▶ pour les mesurer")
+        lufs == "—" -> tr("Volume pas encore mesuré · crête %s dBTP", peak)
+        peak == "—" -> tr("%s LUFS · crête pas encore mesurée", lufs)
+        else -> tr("%s LUFS · TP %s", lufs, "$peak dBTP")
+    }
 }
 
 /**

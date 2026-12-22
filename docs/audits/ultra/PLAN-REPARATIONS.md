@@ -45,6 +45,7 @@ Durée = 15 min + 0,4 × minutes estimées par les lecteurs (mesuré : 5 à 19 m
 | 1 | [REP-PARTAGE](../../lots/REP-PARTAGE.md) | la feuille Partager, le bilan d'export, Mes exports | 7 : 1 gêne, 6 détails | 110 min | 11 $ | rien |
 | 1 | [REP-PADLIVE](../../lots/REP-PADLIVE.md) | Pad Live et ses défis | 10 : 2 gênes, 8 détails | 110 min | 15 $ | rien |
 | 1 | [REP-TUTO-1](../../lots/REP-TUTO-1.md) | le tuto : ce que fait le chapitre (TutoController) | 7 : 7 gênes | 105 min | 11 $ | rien |
+| 1 | [REP-TUTO-PARTIES](../../lots/REP-TUTO-PARTIES.md) | « Comprendre les parties » dans tous les tutos (ajouté le 2026-12-22) | 4 : 2 graves, 2 gênes | 90 min | 12 $ | TUTO-1 |
 | 2 | [REP-T17-PRISES](../../lots/REP-T17-PRISES.md) | ce que je viens de jouer ne se perd plus | 4 : 2 graves, 1 gêne, 1 détail | 68 min | 8 $ | PADLIVE, RVM |
 | 2 | [REP-MOTS](../../lots/REP-MOTS.md) | les mots coupés ou étrangers, le Live, les pistes audio | 11 : 2 gênes, 9 détails | 135 min | 16 $ | COUPE, GUIDE, MIX, RVM |
 | 2 | [REP-ASSISTANT](../../lots/REP-ASSISTANT.md) | l'assistant « Fais-moi un morceau », Mes sons et les noms donnés d'office | 13 : 4 gênes, 9 détails | 127 min | 18 $ | rien |
@@ -113,7 +114,7 @@ Paquets de 3 lots au plus (P1 a en plus les deux micro-lots), dans cet ordre :
 | P1 | REP-TEXTES-0, REP-T17-TEXTES-0, REP-T17-REPRISE, REP-PLANCHE, REP-BANC-SIEGES | 4 graves d'abord ; les deux micro-lots en tête, l'un après l'autre |
 | P2 | REP-RVM, REP-PADLIVE, REP-GUIDE | libère les 2 autres graves (T17-PRISES) |
 | P3 | REP-MIX, REP-PARTAGE, REP-COUPE | libère MOTS |
-| P4 | REP-T17-PRISES, REP-TUTO-1, REP-ASSISTANT | T17-01 et T17-02, graves |
+| P4 | REP-T17-PRISES, REP-TUTO-1 avec REP-TUTO-PARTIES (une seule branche), REP-ASSISTANT | T17-01 et T17-02, graves |
 | P5 | REP-TESTS, REP-ECOUTE, REP-SYNTHE |  |
 | P6 | REP-AIDE, REP-ROBOT, REP-TUTO-2 |  |
 | P7 | REP-MOTS, REP-MORCEAU, REP-T17-PETITS |  |

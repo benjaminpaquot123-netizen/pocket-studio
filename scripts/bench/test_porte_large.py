@@ -46,9 +46,13 @@ echo "selftest" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_SELFTEST_RED:-}" ] || { printf '3 verts, 1 rouges, 0 en quarantaine, 0 sautés\nrouge : ToyTest#works : full disk\n' > "$1/selftest-resume.txt"
   for i in $(seq 30); do echo "vert : ToyTest#n$i"; done >> "$1/selftest-resume.txt"; exit 1; }
 code="$(scripts/bench/tampon.sh code)"
-printf '1 verts, 0 rouges, 0 en quarantaine, 0 sautés\ncode testé : %s\n' "$code" > "$1/selftest-resume.txt"
+mkdir -p "$1/junit"
+printf '<testsuite><testcase classname="com.toy.ToyTest" name="works"/></testsuite>\n' > "$1/junit/TEST-Toy.xml"
+python3 -I scripts/bench/selftest-verdict.py "$1/junit" scripts/bench/selftest-quarantaine.txt "$1/selftest-resume.txt" > /dev/null
+printf 'code testé : %s\n' "$code" >> "$1/selftest-resume.txt"
 { git rev-parse HEAD; echo x; echo "lot: $1"; echo "sieges: x"; echo "resume: $(sha256sum < "$1/selftest-resume.txt" | cut -d' ' -f1)"
-  echo "junit: x"; echo "code: $code"; } > "$1/selftest.ok"
+  echo "junit: $(cd "$1/junit" && { echo ./TEST-Toy.xml; cat TEST-Toy.xml; } | sha256sum | cut -d' ' -f1)"; echo "code: $code"
+} > "$1/selftest.ok"
 echo "chantier : 0 écarts" > "$1/selftest-chantier.txt"
 """
 REJEUX = r"""#!/usr/bin/env bash
@@ -56,7 +60,7 @@ echo "rejeux $*" >> "$PS_TOY_CALLS"
 ids=("$@"); [ $# -gt 0 ] || mapfile -t ids < <(ls docs/audits/ultra/rejeux | grep -v '^_')
 lot="$(mktemp -d)"
 scripts/bench/selftest.sh "$lot" || { echo "selftest rouge : rejeux non joués"; cat "$lot/selftest-resume.txt"; exit 1; }
-[ -z "${PS_REJEUX_SELFTEST:-}" ] || cp "$lot"/selftest* "$PS_REJEUX_SELFTEST"/
+[ -z "${PS_REJEUX_SELFTEST:-}" ] || cp -r "$lot"/selftest* "$lot/junit" "$PS_REJEUX_SELFTEST"/
 rc=0
 for id in "${ids[@]}"; do
   if [ "$id" = "${PS_TOY_REJEU_MUET:-}" ]; then continue; fi
@@ -69,6 +73,22 @@ echo "gradle $*" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_GRADLE_ARGS_SEEN:-}" ] || echo "args=${GRADLE_ARGS:-}" >> "$PS_TOY_CALLS"
 [ -z "${PS_TOY_GRADLE_EDITS:-}" ] || echo "x" >> app/src/test/java/com/toy/FooTest.kt
 [ -z "${PS_TOY_GRADLE_RED:-}" ] || { echo "FooTest > works FAILED"; exit 1; }
+"""
+
+# The judge's stand-in reads the summary as the real one does (« unsealed »), and says whether the boost reaches it.
+JUDGE = """
+
+if __name__ == "__main__":
+    import sys
+    with open(os.environ["PS_TOY_CALLS"], "a") as f:
+        f.write(f"juge boost={os.environ.get('PS_JUGE_BOOST', '')}\\n")
+    why = unsealed(".", sys.argv[sys.argv.index("--resume") + 1]) if "--resume" in sys.argv else None
+    if why:
+        print(f"résumé refusé : {why}")
+    gaps = merge_trace_gaps(".")
+    for g in gaps:
+        print(g)
+    print(f"chantier : {len(gaps)} écarts")
 """
 
 
@@ -85,8 +105,11 @@ class Wide(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.d, ignore_errors=True)
         self.shop = tpp.toy(self.d, "chef", zones=self.zones)
         bench = os.path.join(self.shop, "scripts", "bench")
-        for f in ("tampon.sh", "entree-paquet.sh"):
+        for f in ("tampon.sh", "entree-paquet.sh", "selftest-attendus.py", "selftest-verdict.py", "selftest-quarantaine.txt",
+                  "selftest-sauts-connus.txt"):
             shutil.copy(os.path.join(HERE, f), os.path.join(bench, f))
+        with open(os.path.join(HERE, "verifie-chantier.py"), encoding="utf-8") as f:
+            write(os.path.join(bench, "verifie-chantier.py"), f.read().split('\nif __name__ == "__main__":', 1)[0] + JUDGE)
         os.makedirs(os.path.join(self.shop, "scripts", "ci"))
         shutil.copy(os.path.join(HERE, "..", "ci", "etendue.py"), os.path.join(self.shop, "scripts", "ci", "etendue.py"))
         for name, text in (("selftest.sh", SELFTEST), ("rejeu-defauts.sh", REJEUX), ("gradle-file.sh", GRADLE),
@@ -171,7 +194,8 @@ class Wide(unittest.TestCase):
         """{file: text} of a stamp, read on origin."""
         ref = "refs/heads/" + self.stamp_ref(piece)
         names = git(self.origin, "ls-tree", "--name-only", ref).split()
-        return {n: git(self.origin, "show", f"{ref}:{n}") for n in names}
+        return {n: subprocess.run(["git", "-C", self.origin, "cat-file", "blob", f"{ref}:{n}"], capture_output=True, check=True,
+                                  env=ENV).stdout.decode("utf-8", "surrogateescape") for n in names}
 
     def forge(self, piece, change, tete=None):
         """The stamp of a piece with its proofs changed by [change] (a dict of the files), sealed again by hand."""
@@ -181,7 +205,7 @@ class Wide(unittest.TestCase):
         if tete:
             text = re.sub(r"(?m)^tete: .*$", "tete: " + tete, text)
         lines = [x for x in text.splitlines() if not x.startswith(("fichier: ", "date: ", "sceau: "))]
-        lines += [f"fichier: {n} {hashlib.sha256(t.encode()).hexdigest()}" for n, t in sorted(files.items())] + ["date: x"]
+        lines += [f"fichier: {n} {hashlib.sha256(t.encode('utf-8', 'surrogateescape')).hexdigest()}" for n, t in sorted(files.items())] + ["date: x"]
         body = "\n".join(lines) + "\n"
         self.restamp(piece, dict(files, **{"tampon.txt": body + "sceau: " + hashlib.sha256(body.encode()).hexdigest() + "\n"}))
 
@@ -204,8 +228,8 @@ class Wide(unittest.TestCase):
         """Puts these files as the stamp of a piece, by hand (a copy, a forgery)."""
         rows = ""
         for n, text in files.items():
-            blob = subprocess.run(["git", "-C", self.origin, "hash-object", "-w", "--stdin"], input=text, text=True,
-                                  capture_output=True, check=True, env=ENV).stdout.strip()
+            blob = subprocess.run(["git", "-C", self.origin, "hash-object", "-w", "--stdin"], input=text.encode("utf-8", "surrogateescape"),
+                                  capture_output=True, check=True, env=ENV).stdout.decode().strip()
             rows += f"100644 blob {blob}\t{n}\n"
         tree = subprocess.run(["git", "-C", self.origin, "mktree"], input=rows, text=True, capture_output=True, check=True, env=ENV).stdout.strip()
         commit = git(self.origin, "commit-tree", tree, "-m", "by hand").strip()
@@ -388,6 +412,67 @@ class Sentence2(Wide):
             self.assertIn(f"-tour-9-{z}/fusion.txt", git(self.origin, "grep", "-l", f"^fusion: *{merge}", now, "--", "docs/audits/ultra/portail"))
         self.assertIn(f"tete: {now}\n", self.stamp("traces")["tampon.txt"])
 
+    def trace_files(self, *names):
+        """The texts of the committed portal traces."""
+        out = ""
+        for path in git(self.origin, "ls-tree", "-r", "--name-only", self.there(PACKET), "--", "docs/audits/ultra/portail").splitlines():
+            if os.path.basename(path) in names:
+                out += git(self.origin, "show", f"{self.there(PACKET)}:{path}")
+        return out
+
+    def test_the_traces_carry_a_self_test_the_judge_accepts(self):
+        self.opened("a", "b", "--", "*FooTest")
+        self.played("rejeux-1", "rejeux-2", "filtres")
+        self.played("traces", root=self.machine("m2"))
+        text = self.trace_files("selftest-chantier.txt")
+        self.assertIn("chantier : ", text)
+        self.assertNotIn("résumé refusé", text)
+
+    def test_the_boost_reaches_the_traces_alone_and_is_written(self):
+        write(os.path.join(self.shop, "docs/audits/ultra/EN-COURS.md"), "- boost: actif 2026-01-01 jusqu'à 2099-12-31 23:59 (raison : jouet)\n")
+        git(self.shop, "add", "docs/audits/ultra/EN-COURS.md")
+        self.to_integration("toy: boost")
+        self.opened("a", "--", "*FooTest")
+        self.played("rejeux-1", "rejeux-2", "filtres", PS_JUGE_BOOST="1")
+        code, out, called = self.play("traces", PS_JUGE_BOOST="1")
+        self.assertEqual(code, 0, out)
+        self.assertIn("juge boost=1", called)
+        self.assertIn("boost: actif", self.stamp("traces")["joue.txt"])
+        self.assertNotIn("boost", self.stamp("rejeux-1")["joue.txt"])
+
+    def other_tour(self):
+        """A second round's zone, eq/tour-8-c, reviewed."""
+        ultra = os.path.join(self.shop, "docs", "audits", "ultra")
+        git(self.shop, "checkout", "-q", "-b", "eq/tour-8-c", "fx-int")
+        write(os.path.join(self.shop, "zones", "c8.txt"), "c8\n")
+        write(os.path.join(ultra, "tour-8-c-rapport.md"), "# Rapport\n\ntests: FooTest\n\n- chemin: Accueil | test: FooTest#works\n")
+        git(self.shop, "add", "zones", "docs")
+        git(self.shop, "commit", "-q", "-m", "team c8")
+        write(os.path.join(ultra, "tour-8-c-relecture.md"), f"Relu : {self.sha(self.shop)}\n\nVerdict : 0 bloquant, 0 grave\n")
+        git(self.shop, "add", "docs")
+        git(self.shop, "commit", "-q", "-m", "review c8")
+        git(self.shop, "checkout", "-q", "fx-int")
+
+    def test_a_packet_of_two_rounds_gets_all_its_traces(self):
+        # (A first zone already on the integration, with its trace: the next traces are compared with it.)
+        self.assertEqual(self.do(self.shop, "scripts/bench/fusion-equipes.sh", "tour-9", "b")[0], 0)
+        git(self.shop, "push", "-q", "origin", "HEAD:fx-int")
+        self.ci()
+        self.other_tour()
+        self.opened("a")
+        code, out, _ = self.do(self.shop, GATE, "--large", PACKET, "tour-8", "c")
+        self.assertEqual(code, 0, out)
+        self.played(*self.ALL)
+        self.assertEqual(self.enter()[0], 0)
+
+    def test_traces_kept_from_before_are_said(self):
+        self.whole()
+        self.push_docs("docs/note.md")
+        self.played("rejeux-1", "rejeux-2", "filtres")
+        code, out, _ = self.play("traces")
+        self.assertEqual(code, 0, out)
+        self.assertIn("traces gardées", out)
+
 
 class Sentence3(Wide):
     """Green only when every expected piece is green on the same code; else the piece is named and the entry refused."""
@@ -553,6 +638,73 @@ class Sentence3(Wide):
         git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
         self.assertRefused(self.enter(), "zone c")
 
+    def test_code_that_came_neither_by_a_zone_nor_by_the_integration_is_refused(self):
+        self.opened("a", "b", "--", "*FooTest")
+        git(self.shop, "merge", "-q", "--no-ff", "-m", "Merge branch 'eq/tour-9-c'", "eq/tour-9-c")
+        git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
+        merge = self.sha(self.shop)
+        self.played(*self.ALL)
+        self.assertRefused(self.enter(), merge[:9], "zones/c.txt", "sans relecture")
+
+    def test_a_correction_written_on_the_card_is_accepted_and_said(self):
+        self.opened("a", "--", "*FooTest")
+        write(os.path.join(self.shop, "zones", "a.txt"), "fixed\n")
+        git(self.shop, "commit", "-q", "-am", "fix of the packet")
+        fix = self.sha(self.shop)
+        card = git(self.shop, "show", f"HEAD:{CARD}")
+        self.push_docs(CARD, card + f"correction: {fix} un rouge de paquet\n")
+        self.played(*self.ALL)
+        code, out, _ = self.enter()
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"correction directe {fix[:9]}", out)
+        self.assertIn("un rouge de paquet", out)
+
+    def test_the_integration_merged_into_the_packet_is_not_a_stray(self):
+        self.opened("a", "--", "*FooTest")
+        git(self.shop, "checkout", "-q", "-B", "work", "origin/fx-int")
+        write(os.path.join(self.shop, "zones", "new.txt"), "x\n")
+        git(self.shop, "add", "zones/new.txt")
+        self.to_integration("the integration goes on")
+        git(self.shop, "checkout", "-q", "fx-int")
+        git(self.shop, "merge", "-q", "--no-edit", "work")
+        git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
+        self.played(*self.ALL)
+        code, out, _ = self.enter()
+        self.assertEqual(code, 0, out)
+
+    def test_a_red_piece_that_changed_the_code_replaces_its_green_stamp(self):
+        self.whole()
+        code, out, _ = self.play("filtres", PS_TOY_GRADLE_EDITS="1", PS_TOY_GRADLE_RED="1")
+        self.assertEqual(code, 1, out)
+        self.assertIn("FooTest > works FAILED", out)
+        git(self.shop, "checkout", "-q", "--", "app")
+        self.assertRefused(self.enter(), "filtres : ", "rouge", code=1)
+
+    def test_a_filter_without_any_class_is_refused(self):
+        self.opened("a", "--", "*FooTest")
+        card = git(self.shop, "show", f"HEAD:{CARD}")
+        self.push_docs(CARD, card + "filtre: tour-9 a *NullePart\n")
+        self.assertRefused(self.play("filtres"), "sans aucune classe", "*NullePart")
+        self.assertRefused(self.enter(), "sans aucune classe", "*NullePart")
+
+    def test_an_integration_that_cannot_be_read_again_is_refused(self):
+        self.whole()
+        other = self.machine("m9")
+        self.ci()
+        self.assertEqual(self.do(other, ENTRY, "--large", PACKET)[0], 0)
+        git(self.shop, "checkout", "-q", "-B", "work", "origin/fx-int")
+        write(os.path.join(self.shop, "zones", "new.txt"), "x\n")
+        git(self.shop, "add", "zones/new.txt")
+        self.to_integration("the integration goes on")
+        write(os.path.join(other, ".git", "refs", "remotes", "origin", "fx-int.lock"), "")
+        self.ci()
+        self.assertRefused(self.do(other, ENTRY, "--large", PACKET), "origin ne donne pas fx-int")
+
+    def test_a_document_read_by_the_self_test_sends_the_replays_back(self):
+        self.whole()
+        self.push_docs("docs/audits/ultra/verdicts.tsv")
+        self.assertRefused(self.enter(), "rejeux-1 : un document lu par le self-test a changé depuis (docs/audits/ultra/verdicts.tsv)")
+
     def test_a_packet_without_a_card_is_refused(self):
         git(self.shop, "push", "-q", "origin", f"HEAD:refs/heads/{PACKET}")
         self.assertRefused(self.enter(), CARD)
@@ -615,10 +767,16 @@ class Sentence4(Wide):
         def twice(files):
             files["rejeux.txt"] += "r01-cas : oracle tenu\n"
 
+        def no_results(files):
+            files.pop("junit.tar.gz", None)
+
+        def no_archive(files):
+            files["junit.tar.gz"] = "x"
+
         def red_summary(files):
             files["selftest-resume.txt"] = files["selftest-resume.txt"].replace("0 rouges", "1 rouges")
         for change, words in ((other_code, "le self-test joint n'est pas celui de ce code"), (twice, "r01-cas"),
-                              (red_summary, "pas de résumé vert du self-test")):
+                              (red_summary, "pas de résumé vert du self-test"), (no_results, "junit"), (no_archive, "junit")):
             self.forge("rejeux-1", change)
             self.assertRefused(self.enter(), "rejeux-1 : ", words)
             self.restamp("rejeux-1", good)

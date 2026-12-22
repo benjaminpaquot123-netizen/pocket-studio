@@ -17,7 +17,7 @@ Branche `eq/rep-tuto-2`, code testé `b95b0c776`.
 Après le commit rouge, le test des longueurs a été retouché : il attend maintenant que le contrôleur ait fini son regard en arrière-plan. La phrase qu'il vérifie n'a pas changé.
 
 ## Tests
-tests: *RepTuto2*, *RepTuto1*, *Tour6TutoPanelListenSkipTest, *Tour9L14TutoPanelTest, *T11N6OneCopyButtonTest, *RhythmHeadTutoTest, *Tour9TutoKeySheetStillTest, *T14N8ShowMeKeyTest, *L28TutoShowMeThenDoTest, *L29Tuto2KeySheetEmptyTest, com.pocketstudio.app.CountWordsTest, *TutoReadabilityBudgetTest, *TutoLot4Test, *Coquille2SeatTest, *I18nCatalogTest
+tests: *RepTuto2*, *RepTuto1*, *Tour6TutoPanelListenSkipTest, *Tour9L14TutoPanelTest, *T11N6OneCopyButtonTest, *RhythmHeadTutoTest, *Tour9TutoKeySheetStillTest, *T14N8ShowMeKeyTest, *L28TutoShowMeThenDoTest, *L29Tuto2KeySheetEmptyTest, com.pocketstudio.app.CountWordsTest, *TutoReadabilityBudgetTest, *TutoLot4Test, *Coquille2SeatTest
 fichiers: app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt, app/src/main/java/com/pocketstudio/app/tuto/TutoPanel.kt, app/src/test/java/com/pocketstudio/app/tuto/RepTuto2ControllerTest.kt, app/src/test/java/com/pocketstudio/app/tuto/RepTuto2DemoTouchTest.kt, app/src/test/java/com/pocketstudio/app/tuto/RepTuto2GridLineTest.kt, app/src/test/java/com/pocketstudio/app/tuto/RepTuto2KeySheetTest.kt, app/src/test/java/com/pocketstudio/app/tuto/RepTuto2WholeWordsTest.kt, project-model/src/main/resources/i18n/*/tuto_rep2.json (14), docs/decisions/rep-tuto-2.md
 chemin: Tuto, feuille « Tonalité du morceau » | test: RepTuto2KeySheetTest#openedAgainItMarksTheSongsKeyAndTheHeaderFollows
 chemin: Tuto, ligne de la grille | test: RepTuto2GridLineTest#afterTheLastCellTheLineSaysWhatComesNext

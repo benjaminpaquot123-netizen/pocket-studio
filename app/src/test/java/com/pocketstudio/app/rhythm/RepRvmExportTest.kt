@@ -107,6 +107,68 @@ class RepRvmExportTest {
         assertEquals("its half file is gone", emptyList<File>(), filesOnDisk())
     }
 
+    @Test
+    fun aShareLeavesUndoUnlit() {
+        val vm = open()
+        vm.shareSong()
+        waitUntil("the share never rendered") { rendering.count == 0L }
+        assertFalse(vm.session.canUndo.value)
+        vm.cancelExport()
+        letGo.countDown()
+        waitUntil("the share never stopped") { !vm.export.value.running }
+        assertFalse(vm.session.canUndo.value)
+    }
+
+    @Test
+    fun aNameTypedWhenSharingLeavesUndoUnlit() {
+        val vm = open()
+        // What « Partager » does with a name typed (ShareSheet): the project renamed, then shared under that name.
+        vm.renameProject("Mon tube")
+        vm.shareSong(title = "Mon tube")
+        assertEquals("Mon tube", vm.project.value.name)
+        assertFalse("sharing lights no « Annuler »", vm.session.canUndo.value)
+        vm.cancelExport()
+    }
+
+    @Test
+    fun anOlderEditUndoneKeepsTheSharedName() {
+        val vm = open()
+        vm.setTempo(91.0)
+        val depth = vm.session.undoDepth
+        vm.renameProject("Mon tube")
+        vm.shareSong(title = "Mon tube")
+        assertEquals(depth, vm.session.undoDepth)
+        vm.cancelExport()
+        vm.undo()
+        assertEquals("Mon tube", vm.project.value.name)
+        assertFalse(vm.project.value.tempoBpm == 91.0)
+    }
+
+    @Test
+    fun aRenameByHandStaysAnUndoStep() {
+        val vm = open()
+        vm.renameProject("Un")
+        vm.renameProject("Deux")
+        idle(5_000)
+        assertEquals("two renames, two steps", 2, vm.session.undoDepth)
+        vm.undo()
+        assertEquals("Un", vm.project.value.name)
+        vm.undo()
+        assertEquals("Avant", vm.project.value.name)
+    }
+
+    @Test
+    fun aRenameMadeWellBeforeASharingStaysAnUndoStep() {
+        val vm = open()
+        vm.renameProject("Mon tube")
+        Thread.sleep(700)
+        vm.shareSong(title = "Mon tube")
+        assertTrue(vm.session.canUndo.value)
+        vm.cancelExport()
+        vm.undo()
+        assertEquals("Avant", vm.project.value.name)
+    }
+
     private fun failed(vm: RhythmViewModel) = (vm.sampleTask.value as? SampleTask.Failed)?.message
 
     @Test

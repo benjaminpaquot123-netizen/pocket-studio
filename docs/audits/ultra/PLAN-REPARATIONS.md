@@ -112,6 +112,9 @@ Paquets de 3 lots au plus (P1 a en plus le micro-lot), dans cet ordre :
 - Chaque paquet : fusion de l'intégration du moment, purge des clés orphelines, `garde-transverse.sh`, `:project-model:test`, classes de `garde-classes.txt`, puis CI. Vérifier que la CI est bien partie (un oubli a déjà coûté 2 h).
 - Un rouge revient à la discussion qui a écrit le lot, avec l'extrait : on n'archive un lot que paquet vert.
 
+Vérification de fin, avant toute BenStudio Test :
+- [ ] siège de contrôle du tuto, reporté par le mode boost du 2026-12-22 (REP-TEXTES-0 et lots REP-TUTO).
+
 ## 6. Combien de discussions ?
 
 Calcul par `simule.py`, une prévision et pas une mesure. Hypothèses : durées des fiches, entrée d'un paquet 90 min (mesuré : pré-vol 21 à 25 min, CI 35 à 67 min), 35 % des paquets rouges une fois (hypothèse, plus douce que le passé), 90 min pour réparer, graves d'abord. Heure 0 = fin de la vague du tour 17, sans compter l'avance prise pendant qu'elle joue. Le chef ne travaille pas lui-même : chaque entrée occupe une discussion, comptée dans le total.

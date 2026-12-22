@@ -1333,6 +1333,54 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : à l'ouverture, l'appli dit que la bibliothèque est abîmée et propose de la reprendre.
 - Test rouge : `Cherche18RythmeVraisInstrumentsTest#aDamagedBankIsSaidWhenTheProjectOpens`
 
+### C18-rythme-171 (gêne) Un doigt parti de l'onde d'un son ne fait pas défiler la page
+- Écran : Rythme, « Son du pad » (et « Pistes audio »)
+- Gestes : son à moi sur un pad ; poser le doigt sur l'onde et glisser vers le haut.
+- Vu : la page ne bouge pas ; il faut viser à côté de l'onde.
+- Cause : `detectTransformGestures` (rhythm/Waveform.kt:61) garde tout geste à un doigt, alors que seul `pan.x` sert ; ondes posées dans des pages qui défilent : RhythmScreen.kt:1609, 1876, AudioTracksScreen.kt:580.
+- Acceptation : quand je glisse vers le haut ou le bas depuis l'onde, la page défile ; pincer zoome toujours, et glisser de côté déplace l'onde zoomée.
+- Test rouge : `Cherche18RythmeGlisseTest#aSwipeStartingOnTheWaveScrollsThePage` ; témoin `#control_aSwipeBesideTheWaveScrollsThePage`.
+
+### C18-rythme-172 (détail) Triolet à cheval sur deux mesures : l'appui long sur sa deuxième moitié n'ouvre rien, puis la feuille s'ouvre toute seule
+- Écran : Rythme, grille
+- Gestes : triolet posé sur le dernier pas de la mesure 1 ; page 2, appui long sur la première case ; revenir page 1.
+- Vu : rien ne s'ouvre page 2 ; au retour page 1, la feuille de la frappe s'ouvre sans qu'on touche une case.
+- Cause : RhythmScreen.kt:1123 retient la case du début (`rollStep`), et la feuille n'est composée que dans cette case (:1213), absente de la page montrée.
+- Acceptation : l'appui long sur n'importe quelle moitié d'un triolet ouvre ses réglages tout de suite, sur la page montrée, et aucune feuille ne s'ouvre seule.
+- Tests rouges : `Cherche18RythmeGlisseTest#aTripletsSecondHalfOnTheNextPageOpensItsSettings`, `#noSheetOpensByItselfWhenThePageComesBack` ; témoin `#control_aTripletsSecondHalfOnTheSamePageOpensItsSettings`.
+
+### C18-rythme-173 (gêne) Mode simple : un kit en cours de chargement ou illisible ne dit rien
+- Écran : Rythme, Mode simple, « Kit ▾ »
+- Gestes : Mode simple ; « Kit ▾ », choisir un pack téléchargé (long à lire, ou abîmé).
+- Vu : rien pendant le chargement, rien après l'échec : on croit que le bouton ne marche pas. L'autre mode dit « Kit … » puis « Ce pack n'a pas pu être lu. »
+- Cause : `PadSoundCard` sort avant l'affichage de la tâche en Mode simple (RhythmScreen.kt:1569-1577, affichage à :1621) ; `loadPackKit` (RVM:8013) n'écrit que dans `_sampleTask`.
+- Acceptation : en Mode simple, je vois que le kit se charge, et je lis pourquoi s'il n'a pas pu être lu.
+- Tests rouges : `Cherche18RythmeGlisseTest#theModeSimpleSaysAKitCouldNotBeRead`, `#theModeSimpleSaysAKitIsOnItsWay` ; témoin `#control_theOtherModeSaysBoth`.
+
+### C18-rythme-174 (gêne) En 3/4 ou 5/4, une nouvelle partie vide n'a pas la mesure du morceau
+- Écran : Rythme et Morceau, « Nouvelle partie »
+- Gestes : morceau en 3/4, « Nouvelle partie », poser un kick sur le premier temps, lecture.
+- Vu : la partie dure 2 mesures au lieu d'une et la batterie tourne sur 16 pas dans une mesure de 12 : le kick se décale à chaque tour. En 5/4, la batterie repart un temps trop tôt.
+- Cause : `switchScene` (PM/Scenes.kt:281) ajoute des `Scene()` de 16 pas que rien ne convertit ; même `Scene()` nue à Scenes.kt:341 et 395, LiveCells.kt:154, PartIntents.kt:228.
+- Acceptation : en 3/4 comme en 5/4, une nouvelle partie vide dure une mesure du morceau, et ce que j'y pose tombe au même endroit à chaque tour.
+- Tests rouges : `Cherche18RythmeModelValseTest#aNewEmptyPartInThreeFourIsOneBar`, `#aNewEmptyPartInFiveFourIsOneBar`, `Cherche18RythmeValseTest#aNewPartInThreeFourLastsOneBar` ; témoins `#control_…` en 4/4.
+
+### C18-rythme-175 (gêne) En 3/4 ou 5/4, « Longueur : 1 mesure » de la 303 met 16 pas
+- Écran : 303, « Longueur »
+- Gestes : morceau en 3/4, écran 303, « Longueur », « 1 mesure ».
+- Vu : la ligne passe de 12 à 16 pas et se décale de la batterie. En 5/4, « 1 mesure » coupe la ligne à 16 pas sur 20.
+- Cause : `setAcidBars` (RVM:10377) compte des mesures de 16 pas ; la batterie, elle, prend `stepsPerBar` (RVM:10922). Même 16 dans AcidScreen.kt:245 pour le choix allumé.
+- Acceptation : « 1 mesure » de la 303 est une mesure du morceau, en 3/4 et 5/4 aussi, et le choix allumé est le bon.
+- Tests rouges : `Cherche18RythmeValseTest#theLinesOneBarIsABarOfThreeFour`, `#theLinesOneBarIsABarOfFiveFour` ; témoin `#control_theLinesOneBarInFourFour`.
+
+### C18-rythme-176 (gêne) Morceau de l'assistant : une piste dupliquée ou ajoutée ne s'efface plus sous le kick
+- Écran : Mes pistes, « Dupliquer » et « Nouvelle piste »
+- Gestes : morceau de l'assistant (techno, house) ; dupliquer une piste, ou en ajouter une.
+- Vu : les pistes d'origine baissent à chaque kick, la nouvelle reste à plein niveau et le couvre, avec les mêmes réglages.
+- Cause : `duplicateTrack` (PM/Tracks.kt:213) et `addTrack` ne touchent pas `mixer.musicBus.members`, que l'assistant remplit avec les seules pistes du moment (WizardMix.kt:452). Un projet neuf, lui, y met les huit d'avance.
+- Acceptation : une piste dupliquée ou ajoutée baisse sous le kick comme les autres ; « Sub drop » reste à part.
+- Tests rouges : `Cherche18RythmeModelValseTest#aDuplicatedTrackOfTheAssistantsSongStillDucksUnderTheKick`, `#aTrackAddedToTheAssistantsSongDucksUnderTheKick` ; témoin `#control_aSubDropStaysOut`.
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -1369,4 +1417,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 13 graves, 100 gênes, 54 détails, 16 soupçons
+Total : 13 graves, 105 gênes, 55 détails, 16 soupçons

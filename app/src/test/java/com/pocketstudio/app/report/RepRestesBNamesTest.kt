@@ -67,6 +67,22 @@ class RepRestesBNamesTest {
         assertEquals(lines.joinToString("\n") { it.second }, LogTail.forPublicIssue(lines.joinToString("\n") { it.first }))
     }
 
+    /** Fresh review: a bracket in a video's or a picture's name, and a « ? » in a pack's name, let the rest of the name through. */
+    @Test
+    fun aBracketOrAQuestionMarkInANameLetsNothingThrough() {
+        for (end in listOf("mp4", "webm", "mov", "aiff", "jpg", "png")) {
+            assertEquals(
+                "Import : <chemin>: open failed: ENOENT",
+                LogTail.forPublicIssue("Import : /storage/emulated/0/Movies/Nuit ($NAME).$end: open failed: ENOENT"),
+            )
+        }
+        assertEquals(
+            "Assistant : son de pack illisible (…), son intégré à la place",
+            LogTail.forPublicIssue("Assistant : son de pack illisible ($NAME?Now), son intégré à la place"),
+        )
+        assertEquals("Pack … : échec (HTTP 404)", LogTail.forPublicIssue("Pack Où?$NAME : échec (HTTP 404)"))
+    }
+
     /** The two download messages are logged in the language of the interface, each with its own quote marks. */
     @Test
     fun theTranslatedLinesLoseTheirNamesToo() {

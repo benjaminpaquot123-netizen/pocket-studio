@@ -127,3 +127,73 @@ Tests rouges : `Cherche18MorceauPartsModelTest` (module `project-model`), `Cherc
 - Cause : `APP/mixer/SimpleMix.kt:387` donne le niveau brut du moteur ; le garde de `Console.kt:257` n'y est pas.
 - Acceptation : « Une piste muette a son vumètre à zéro, en Simple comme en Pro. »
 - Rouge : `Cherche18MorceauMixTest#aMutedTracksMeterStaysDownInTheSimpleMix`.
+
+### C18-morceau-18 · grave · « Supprimer la piste (Annuler possible) » jette la prise en cours, sans question et sans retour
+- Écran : Pistes audio, une prise en cours depuis plus de 10 s. Gestes : « ⋮ » de la piste, « Supprimer la piste (Annuler possible) ».
+- On voit : la prise est perdue sur-le-champ. Le bouton « Annuler » de l'enregistrement, lui, demande « Jeter cette prise ? ». « Annuler » rend la piste vide, jamais la prise.
+- Cause : `APP/audiotracks/AudioTracksScreen.kt:405` (jamais grisé pendant une prise) ; `APP/rhythm/RhythmViewModel.kt:2063-2064` (`removeAudioTrack` appelle `cancelAudioRecording`).
+- Acceptation : « Pendant que je m'enregistre, supprimer la piste me demande d'abord si je jette la prise (ou attend la fin). »
+- Rouge : `Cherche18MorceauAudioTest#removingTheTrackWhileItRecordsAsksFirst`.
+
+### C18-morceau-19 · gêne · « Refaire un passage » reste sur les anciennes mesures quand la prise a bougé
+- Écran : Pistes audio, prise « Tout le morceau » de 4 mesures. Gestes : la mettre à la mesure 9 (« Commence à la mesure du morceau » ou « Mettre au début de »), puis « Refaire ».
+- On voit : le bouton dit toujours « Refaire mes. 1-4 » et enregistre là, avant la prise ; « − » est grisé.
+- Cause : `APP/audiotracks/AudioTracksScreen.kt:718-719` : `from` et `to` gardés tant que le fichier est le même.
+- Acceptation : « Je déplace ma prise : “Refaire un passage” propose ses mesures à elle. »
+- Rouge : `Cherche18MorceauAudioTest#redoingAPassageFollowsAMovedTake`.
+
+### C18-morceau-20 · gêne · « Commence à la mesure » 5 à 8 sur une partie de 4 mesures : la prise ne s'entend plus nulle part
+- Écran : Pistes audio, prise d'une partie. Gestes : toucher « 8 » alors que la partie dure 4 mesures.
+- On voit : le choix est accepté ; la prise ne joue plus dans le morceau, rien ne le dit.
+- Cause : `APP/audiotracks/AudioTracksScreen.kt:639` propose toujours 1 à 8 ; `APP/rhythm/RhythmViewModel.kt:2142` (`setAudioStart`) ne vérifie rien ; `project-model/.../AudioTracks.kt` (`audioSpans`) ne trouve plus aucun passage.
+- Acceptation : « Je ne peux choisir qu'une mesure où ma prise s'entend ; les autres sont grisées. »
+- Rouge : `Cherche18MorceauAudioTest#noStartBarSilencesTheTake`.
+
+### C18-morceau-21 · gêne · « Vider la piste » cache les autres prises, toujours gardées
+- Écran : Pistes audio, une piste avec « Prises (2) ». Gestes : « ⋮ », « Vider la piste ».
+- On voit : la liste des prises disparaît ; l'autre prise est encore dans le projet mais plus aucun bouton n'y mène. Elle revient seule dans « Prises » après une nouvelle prise.
+- Cause : `APP/audiotracks/AudioTracksScreen.kt:440` (`TakePicker` seulement si `t.clip != null`) ; `APP/rhythm/RhythmViewModel.kt:2238` ne touche que `clip`.
+- Acceptation : « Je vide la piste : mes autres prises restent à portée de doigt. »
+- Rouge : `Cherche18MorceauAudioTest#theOtherTakesStayInReachOfAnEmptiedTrack`.
+
+### C18-morceau-22 · détail · « Enregistrée à 120 BPM, le morceau est à 120 BPM : elle ne tombe plus pile »
+- Écran : Pistes audio, morceau à un tempo à virgule (119,5, suivi d'une horloge MIDI), prise faite à 120.
+- On lit : deux fois le même nombre dans une phrase qui dit qu'ils diffèrent.
+- Cause : `APP/audiotracks/AudioTracksScreen.kt:571` arrondit les deux tempos, `tempoDiffers` compare à 0,5 près (`project-model/.../AudioTracks.kt:218`).
+- Acceptation : « La phrase montre les deux vrais tempos, avec la virgule quand il le faut. »
+- Rouge : `Cherche18MorceauAudioTest#theTempoWarningNeverSaysTheSameTempoTwice`.
+
+### C18-morceau-23 · gêne · Déplacer un effet ouvert : les réglages d'un autre effet prennent sa place sous le doigt
+- Écran : boîte d'effets d'une piste ou du master. Gestes : ouvrir la distorsion, « Descendre l'effet ».
+- On voit : la distorsion descend, fermée ; les réglages ouverts sont maintenant ceux du compresseur.
+- Cause : `APP/mixer/EffectsBox.kt:195,310,313` : `open` est un numéro de place, pas mis à jour par `moveInsert`.
+- Acceptation : « Je déplace un effet : ce sont toujours ses réglages à lui qui restent ouverts. »
+- Rouge : `Cherche18MorceauChainTest#theOpenEffectStaysOpenWhenMoved`.
+
+### C18-morceau-24 · gêne · « Mettre la chaîne pro » : un bouton, cinq « Annuler »
+- Écran : Mix Pro, master, « Réglages pro ». Gestes : « Mettre la chaîne pro », puis « Annuler ».
+- On voit : seul le dernier morceau de la chaîne part ; il faut 5 « Annuler ».
+- Cause : `APP/mixer/MasterPro.kt:135-144` (`putChain`) : un `setInsertType` par étage, puis `setMonoBass`.
+- Acceptation : « Un seul Annuler enlève toute la chaîne pro. »
+- Rouge : `Cherche18MorceauEffectsTest#theProChainIsOneUndoStep`.
+
+### C18-morceau-25 · gêne · « Mettre la chaîne pro » ne fait rien pour un étage « absent » parce qu'il est coupé
+- Écran : même panneau, le compresseur du master coupé (bouton marche/arrêt).
+- On voit : « 2. Compresseur de bus (glue) · absent » ; le bouton ne change rien et ne dit rien.
+- Cause : `APP/mixer/MasterPro.kt:139` compte un étage coupé comme présent, `:356` l'affiche absent.
+- Acceptation : « Après “Mettre la chaîne pro”, les quatre étages sont “en place”. »
+- Rouge : `Cherche18MorceauEffectsTest#theProChainWakesAStageThatReadsAbsent`.
+
+### C18-morceau-26 · détail · « La chaîne du master, dans l'ordre » : un autre ordre joue quand un effet était déjà là
+- Écran : même panneau, une saturation déjà en 1re place du master. Gestes : « Mettre la chaîne pro ».
+- On voit : le panneau écrit « 1. Égaliseur … 4. Saturation douce » ; la saturation joue en premier.
+- Cause : `APP/mixer/MasterPro.kt:137-141` remplit les places libres ; `:355-358` numérote la liste fixe.
+- Acceptation : « L'ordre que je lis est l'ordre qui joue. »
+- Rouge : `Cherche18MorceauEffectsTest#theProChainIsInTheOrderItShows`.
+
+### C18-morceau-27 · gêne · Retirer le morceau de référence puis « Annuler » : son nom revient, pas son son
+- Écran : même panneau, « Morceau de référence ». Gestes : « Retirer », puis « Annuler ».
+- On voit : la référence est de nouveau affichée, avec son nom, mais son fichier a été effacé : rien à écouter, rien à comparer.
+- Cause : `APP/mixer/MasterPro.kt:188` efface le fichier avant une modification annulable.
+- Acceptation : « J'annule : ma référence revient et je l'entends. »
+- Rouge : `Cherche18MorceauEffectsTest#undoingTheReferenceTakenOutBringsItsSoundBack`.

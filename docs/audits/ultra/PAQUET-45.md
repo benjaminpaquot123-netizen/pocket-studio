@@ -1,4 +1,4 @@
-# Paquet 45 (réparations) : pré-vol vert
+# Paquet 45 (réparations) : pré-vol vert, entré, CI rouge
 
 Branche `eq/paquet-45`. Elle porte l'intégration `060ca0dace`, donc les paquets 42 et 44 déjà entrés. Le paquet 43 n'y est pas.
 
@@ -48,8 +48,10 @@ Joué en entier sur `e601dccce`. Ensuite, `d51ab1492` n'a changé hors de `docs/
 
 ## Ce qui n'est pas vert, ce qui reste
 
-- **CI complète de ce paquet** : pas encore jouée.
-- **CI de l'intégration `3d7ac8d15`** (n° 1231, 51054405548) : rouge sur un seul test, `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead`, l'instable déjà noté dans `INSTABLES.md`. Sa réparation, REP-TESTS (`f1ef78281`), n'est pas dans ce paquet : la CI d'ici peut donc le revoir rouge.
+- **CI complète : ROUGE.** N° 1232 (51068832328, `1f911e1b0`) et n° 1233 (51071806067, `ab641c27d`, le paquet entré), la 1233 relancée une fois. Restent rouges à la relance :
+  - `Tour11SAcidHeaderTest#wholeWithThePhonesFontAt200` : « ko: « 베이스 라인 · 루트 도 » on 2 lines ». **Vrai défaut du paquet**, venu de REP-ASSISTANT (`ceba0a0d66`, LP-74 : `NoteNames.kt` écrit les notes en coréen, « 도 » est plus large que « Do »). Vert dans la 1231, rouge aux trois passages des 1232 et 1233, et rouge ici classe jouée seule. Le pré-vol ne le voyait pas : la classe n'est dans aucune des listes jouées ; à ajouter à `garde-classes.txt`.
+  - `HumanLucasBugsTest#aPackIsNamedOnceWhenItsSoundsCannotBeRead` : « icône (dossier ouvert) « Boom bap » @ 163,42 ». Déjà rouge avant le paquet (1231). Rouge à tous ses passages depuis la 1231, relances comprises : en CI il ne se comporte plus comme un instable. Réparation : REP-TESTS (`f1ef78281`), hors de ce paquet.
+- **Instable, pour `INSTABLES.md`** : `HumanRemixJourneyTest#aSongsVoiceGoesIntoTheProjectWithTouchesOnly`, « no progress: [download, separate, analyse, decode] » : rouge au premier passage de la 1233, vert à la relance et dans la 1232.
 - **Siège de contrôle du tuto** : pas joué (mode boost, REP-TUTO-1 et REP-TUTO-PARTIES). Il reste dû à la vérification de fin, avant toute BenStudio Test.
 - **Finitions du robot du tuto** : les 32 lignes n'ont pas été comparées une à une à un balayage d'avant le paquet.
 - **Juge** : 473 → 901 écarts à l'entrée de REP-BANC-SCRIPTS, dans d'anciens commits ; 902 à REP-TUTO-1 (`570c535d58`, un « vert » sans rouge du même test avant lui) ; 902 à REP-ASSISTANT. Dit, non refusé (boost).

@@ -5,7 +5,9 @@ Every assumption is a named constant below. Standard library only."""
 import couverture
 
 # Real points: one discussion each (gestures played, dollars, seats). Round 15 A, round 15 B, round 16.
-REAL = [(454, 27.72, 8), (733, 38.07, 8), (2305, 84.43, 12)]
+# Round 18, wave 1, discussions d1, d2, d3: dollars estimated from counted tokens (no price shown any more), cut seats
+# included. Discussions d4 and d5 are left out: their ETAT.md only gives this very line's own estimate (49 $ and 61 $).
+REAL = [(454, 27.72, 8), (733, 38.07, 8), (2305, 84.43, 12), (1188, 43.0, 12), (1217, 75.0, 12), (1249, 88.0, 12)]
 PER_DISCUSSION = 12          # seats one discussion can hold (200 k memory rule; round 16 held 12)
 SEATS_PER_LOT = 6            # seats a to f on one self-test, played 3 by 3
 SELFTEST_MIN = 20            # rounds 15 and 16: 18 to 25 min

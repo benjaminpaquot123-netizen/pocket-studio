@@ -385,7 +385,8 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         // Audit final: placed means at least half of them apart from the centre (one track moved is not a stereo picture).
         predicates["pans"] = placed.isNotEmpty() && placed.count { abs(panOf(it)) > 0.01f } * 2 >= placed.size
         if (placed.isNotEmpty() && placed.all { abs(panOf(it)) <= 0.01f }) {
-            fact("mix.no_pans", GuideSeverity.WARN, tr("%d pistes, toutes au centre : rien n'est placé dans la stéréo.", placed.size), placed.map { it.key }, listOf(placed.size.toFloat()))
+            // T17-129: the Mix shows more strips than the tracks counted here (melodic ones that play): they are named.
+            fact("mix.no_pans", GuideSeverity.WARN, tr("%d pistes, toutes au centre : rien n'est placé dans la stéréo.", placed.size) + " " + tr("Pistes à placer : %s.", names(placed)), placed.map { it.key }, listOf(placed.size.toFloat()))
         }
         val faders = (melodic + song.tracks.filter { it.key == GuideTrack.DRUMS }).mapNotNull { p.mixer.channels.getOrNull(it.channel)?.volume }
         // Audit final: a balance means at least half of the faders moved (one fader moved is not a balance).

@@ -8,3 +8,4 @@
 - 2026-12-22 : T12-41 non pris : `DisclosureEverywhereTest` (hors liste) exige « FLAC » sur la carte fermée alors que le format rendu est WAV. À changer ensemble : « FLAC » → « WAV » dans ce test, et dans `advancedSummary` (`MixerScreen.kt`) le nom du format choisi à la place de « FLAC ».
 - 2026-12-22 : DIALOG-110 non pris : plainte d'origine introuvable, la fiche demande de la préciser d'abord.
 - 2026-12-22 : T12-74, une partie sans note ni son dit « aucune de tes pistes n'y joue » au lieu de « rien n'est allumé » (raison : les pistes y sont allumées mais vides, ou seul le remix joue ; retour arrière : `WhatPlaysContent` dans `WhatPlays.kt`).
+- 2026-12-22 : pendant un export, l'explication sous les choix d'« Avancé » se replie (raison : ces choix sont figés, et « Annuler » remonte en entier près de l'avancement ; retour arrière : `takeIf { !export.running }` dans `ExportCard`, `MixerScreen.kt`).

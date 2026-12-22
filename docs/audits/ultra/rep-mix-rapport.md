@@ -39,3 +39,10 @@ chemin: Mix en mode Simple, colonnes | test: RepMixSimpleAlignTest#everyColumnSt
 chemin: tout bouton muet en mode Simple | test: RepMixMuteWordTest#theWordSaysWhatATouchDoes
 chemin: réglage gauche-droite en arabe | test: RepMixPanArabicTest#theSideIsReadBeforeTheFigure
 chemin: Envoyer, « Plus de fichiers » | test: RepMixOtherFilesTest#theSendPageSaysItLeadsToTheTracks
+
+## Suite : le rouge du paquet 43 (2026-12-22)
+
+- Rouge : `AccessibilityScanTest.screenFits[mixer_export]`, « Annuler » vu sur 14 dp de haut. Reproduit sur la tête du paquet (87921097).
+- Cause mesurée : le nouveau texte de « Piste par piste » est plus court de 36 dp. Le bouton est donc remonté, pas descendu. Avant le lot, il était entièrement sous le cadre du test, qui ne le voyait pas : le vert d'avant ne prouvait rien. Le cadre du test ne défile pas ; dans l'appli, la page défile et amène « Annuler » à l'écran au départ de l'export.
+- Correction (tenté) : pendant l'export, les choix sont figés, leur explication se replie. « Annuler » est entier dans la capture (bouton dessiné de 40 dp de haut, zone de toucher de 48 dp). Le test n'a pas été touché.
+- Test ajouté : `RepMixExportTest.aRunningExportBringsCancelUpInsteadOfExplainingLockedChoices`, rouge avant, vert après.

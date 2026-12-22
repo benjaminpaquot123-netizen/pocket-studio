@@ -2109,3 +2109,4 @@
 - 2026-12-22 : REP-COUPE (12,27 $, 2 défauts non pris), REP-PARTAGE (12,08 $) et REP-TUTO-1 (12,71 $, sous 3 $ par défaut) dépassent un peu 10 $. Raison : démarrage et vérifications de fin, presque les mêmes pour tout lot. La taille des lots ne change pas. Retour arrière : sans objet.
 - 2026-12-22 · lot « mix » (rep) : 8 décision(s) dans `docs/decisions/rep-mix.md`
 - 2026-12-22 · lot « coupe » (rep) : 6 décision(s) dans `docs/decisions/rep-coupe.md`
+- 2026-12-22 · lot « partage » (rep) : 4 décision(s) dans `docs/decisions/rep-partage.md`

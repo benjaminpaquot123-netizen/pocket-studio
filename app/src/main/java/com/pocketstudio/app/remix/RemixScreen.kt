@@ -830,7 +830,7 @@ private fun InProject(ui: RemixUi, actions: RemixActions, openBoard: () -> Unit,
         if (r.stems.all { it.mute }) {
             Text(tr("La chanson est en silence ici : elle sert de réserve de sons. Touche un haut-parleur pour l'entendre."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("remix_all_muted"))
-        } else if (r.stems.any { it.mute }) {
+        } else if (r.stems.any { it.mute } && r.stems.none { it.solo }) {
             // T15-R16: a song that came in with some parts muted says which ones.
             Text(tr("Coupé dans la chanson : %s. Touche le haut-parleur pour l'entendre.", Remix.SHOWN_ORDER.filter { r.stems[it].mute }.joinToString(", ") { StemStore.label(Demucs.STEMS[it]) }),
                 style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("remix_some_muted"))
@@ -1231,8 +1231,8 @@ private fun StemCard(
                     // Lot F52, DIALOG-54: TalkBack says whether the part plays (« Active ») or is muted (« Coupée »).
                     modifier = Modifier.weight(1f).height(56.dp).testTag("stem_${set.id}_$stem").semantics {
                         role = Role.Switch
-                        // T15-R14: nothing being listened to, no part was muted by anyone: « À l'arrêt ».
-                        stateDescription = if (preview == null) tr("À l'arrêt") else if (on) tr("Active") else tr("Coupée")
+                        // T15-R14: nothing playing, no part is muted: « À l'arrêt ».
+                        stateDescription = if (on) tr("Active") else if (playing) tr("Coupée") else tr("À l'arrêt")
                     },
                 ) {
                     Text(StemStore.label(stem), fontSize = 13.sp, maxLines = 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center)

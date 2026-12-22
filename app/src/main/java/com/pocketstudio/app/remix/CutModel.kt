@@ -76,10 +76,11 @@ class CutModel(
      */
     private fun save(shelve: Boolean = true) {
         if (shelve) touched = true
-        if (touched) shelf?.sync(toSave(cuts), title, frames)?.let { stamped ->
+        val told = toSave(cuts).let { c -> c.copy(stems = c.stems.map { if (carried.holds(it.stem, it.span)) it.copy(span = null) else it }) }
+        if (touched) shelf?.sync(told, title, frames)?.let { stamped ->
             cuts = cuts.copy(stems = cuts.stems.map { sc ->
                 val st = stamped.of(sc.stem)
-                if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span)
+                if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span ?: sc.span)
             })
         }
         onChange(toSave(cuts))
@@ -93,6 +94,8 @@ class CutModel(
      * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is.
      */
     fun sent(those: List<StemSelection>) {
+        // Sent from this stem, the piece carried here becomes one of its own.
+        if (single) carried.remove(stem)
         save()
         waiting = those.singleOrNull()?.takeIf { single }?.let { sel -> span?.id?.takeIf { it.isNotEmpty() }?.let { sel to it } }
     }
@@ -186,16 +189,32 @@ class CutModel(
     /** Whether [frame] sits on a beat (or bar) of the song: « sur le temps ». */
     fun onBeat(frame: Long): Boolean = hasGrid && Cuts.magnet(frame, CutMagnet.Beat, beat, firstBeat) == frame
 
+    /** The bounds « Un bout » was given by [switchStem], by stem: not the user's piece of that stem, the workshop is not told. */
+    private val carried = HashMap<Int, CutPiece>()
+
+    /** The bounds the screen placed by itself ([firstCuts], [ensureSpan]), by stem: nothing to keep until the workshop knows it (it may be renamed there). */
+    private val placedByUs = HashMap<Int, CutPiece>()
+
+    private fun Map<Int, CutPiece>.holds(stem: Int, span: CutPiece?): Boolean =
+        this[stem]?.let { span != null && it.start == span.start && it.end == span.end } == true
+
     /**
      * T15-R12: shows stem [to]. In « Un bout » the piece chosen stays the one on screen: same start, same end on the
-     * new stem. The stem that already holds that very piece keeps it as the workshop knows it.
+     * new stem. A piece of the user's own on that stem is not lost: it stays in the workshop as it is, and « Annuler »
+     * brings it back under the bars.
      */
     fun switchStem(to: Int) {
         val piece = span.takeIf { single }
         stem = to
         val there = span
         if (piece == null || (there != null && there.start == piece.start && there.end == piece.end)) return
-        cuts = cuts.with(stemCuts().copy(span = CutPiece(piece.start, piece.end)))
+        if (there != null && !carried.holds(to, there) && (there.id.isNotEmpty() || !placedByUs.holds(to, there))) {
+            pushUndo()
+            if (there.id.isNotEmpty()) shelf?.free(setId, there.id)
+        }
+        val here = CutPiece(piece.start, piece.end)
+        carried[to] = here
+        cuts = cuts.with(stemCuts().copy(span = here))
         save(shelve = false)
     }
 
@@ -272,6 +291,7 @@ class CutModel(
         val pieces = if (found.isEmpty()) s.pieces else Cuts.replaceIn(s.pieces, from, to, found)
         val auto = if (found.isEmpty()) s.auto else mode.name
         val span = s.span ?: Cuts.firstSpan(found, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let(::onGrid)
+        if (s.span == null && span != null) placedByUs[stem] = span
         cuts = cuts.with(s.copy(pieces = pieces, chosen = keepChoice(s, pieces), auto = auto, span = span))
         save(shelve = false)
     }
@@ -282,6 +302,7 @@ class CutModel(
         val s = stemCuts()
         val first = s.pieces.takeIf { it != Cuts.whole(frames) }.orEmpty().map { it.start until it.end }
         val placed = Cuts.firstSpan(first, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let(::onGrid) ?: return
+        placedByUs[stem] = placed
         cuts = cuts.with(s.copy(span = placed))
         save(shelve = false)
     }

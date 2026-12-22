@@ -1,0 +1,9 @@
+lang=it
+device=phoneLand
+font=100
+mode=pro
+amenee=padlive
+gestes.max=120
+mission=padlive
+timeout.minutes=30
+niveau=2

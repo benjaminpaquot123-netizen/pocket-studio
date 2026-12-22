@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p1/d4/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p1/d4/lotG/a (seat a, lot G; lang fr, device phone411, font 100, mode pro, options theme=night, mission premier-morceau, budget 120 gestures).
+Profile (id t181-Ga): 43 ans, conduit un bus ; confirmé, connaît les pistes, les effets et le mixage ; a mal aux yeux le soir. Création : Pars d'un simple rythme, mets-le à la vitesse de ta danse, change trois coups et reviens en arrière si ça ne va pas. Fonctions : ACC-026 = Créer un morceau en choisissant dans la liste complète des styles + régler un style avant de créer le morceau ; ACC-028 = Partir d'un simple rythme de départ ; ACC-057 = Écrire le tempo au clavier de la feuille ; ACC-058 = Monter ou baisser le tempo d'un cran, ou prendre un tempo tout fait + changer le tempo cran par cran pendant le jeu en direct ; ACC-052 = Annuler le dernier geste ; RYT-004 = Poser ou retirer un coup. Act as this person (habits, patience, vocabulary).
+Mission premier-morceau; its 3 goals (ids, the bench checks them): son (un son joue), partie (une 2e partie existe), partage (un fichier est partagé).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P018 | « Plus tard : voir le rythme de départ » → « Un rythme et une ligne d'acide prêts à tourner. »
+  - id=P020 | « ↶ ↷ Annuler et rétablir : on peut toujours revenir en arrière. » / « Une erreur ? ↶ répare tout, autant de fois que tu veux. »
+Your report docs/audits/ultra/sieges/tour-18/p1/d4/lotG/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

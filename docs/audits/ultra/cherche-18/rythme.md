@@ -1501,13 +1501,13 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : « Écouter seul » sur un pad sans coup dit qu'il n'a pas encore de coup ; il n'annonce jamais une boucle quand rien ne joue.
 - Tests rouges : `Cherche18RythmeMuetTest#aPadWithoutAnyHitIsNotSaidToPlayInALoop` (témoin vert : `#control_aPadWithAHitLoops`)
 
-### C18-rythme-192 (gêne) « Sans les envois » perd la réverbe et l'écho des courbes, des lancers et d'« Espace »
+### C18-rythme-192 (gêne) « Sans les envois » perd la réverbe et l'écho des courbes, des lancers, d'« Espace » et des couches
 - Écran : Exporter, un fichier par piste, « Avancé »
-- Gestes : Donner de la réverbe à une piste par une courbe d'envoi, par un « Lancer » écrit dans la chanson ou par la macro « Espace » (l'envoi de la tranche reste à 0) → Exporter un fichier par piste, « sans les envois (réverbe et écho à part) ».
+- Gestes : Donner de la réverbe à une piste par une courbe d'envoi, par un « Lancer » écrit dans la chanson, par la macro « Espace » ou par l'envoi d'une de ses couches (l'envoi de la tranche reste à 0) → Exporter un fichier par piste, « sans les envois (réverbe et écho à part) ».
 - Vu : Aucun fichier « reverbe » ni « echo » : l'effet a disparu, les pistes additionnées ne redonnent plus le morceau. Avec un envoi réglé à la main, le fichier existe.
-- Cause : `RhythmViewModel.kt:12109-12112` : `returnStems` ne regarde que les envois enregistrés des tranches (`sends`), alors que le moteur nourrit aussi les bus par la courbe (`Engine.cpp:1466`), par « Espace » et par les lancers (`Mixer.cpp:517-524`). Piège : une courbe restée à 0 ne doit pas créer un fichier muet.
+- Cause : `RhythmViewModel.kt:12109-12112` : `returnStems` ne regarde que les envois enregistrés des tranches (`sends`), alors que le moteur nourrit aussi les bus par la courbe (`Engine.cpp:1466`), par « Espace » et par les lancers (`Mixer.cpp:517-524`), et par les envois des couches (`TrackLayer.sends`, `Layers.kt:82-83`). Piège : une courbe restée à 0 ne doit pas créer un fichier muet.
 - Acceptation : Les fichiers « sans les envois » additionnés redonnent tout le morceau, quelle que soit la façon dont la réverbe ou l'écho a été mis.
-- Tests rouges : `Cherche18RythmeEnvoisTest#theReverbOfASendCurveHasItsFile`, `#theReverbOfTheSpaceMacroHasItsFile`, `#theEchoOfAThrowHasItsFile`
+- Tests rouges : `Cherche18RythmeEnvoisTest#theReverbOfASendCurveHasItsFile`, `#theReverbOfTheSpaceMacroHasItsFile`, `#theEchoOfAThrowHasItsFile` ; `Cherche18RythmeEnvoisCouchesTest#theReverbOfALayerHasItsFile`, `#theEchoOfALayerHasItsFile`
 
 ### C18-rythme-193 (détail) Le casque d'une partie de la chanson ne dit pas que la chanson dépasse la boucle
 - Écran : Remix, les quatre parties de la chanson
@@ -2665,9 +2665,65 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Écran : Sons, Mode Pro, une piste jouée par un sample, un vrai instrument ou la 808.
 - Gestes : Choisir un sample (ou « Basse 808 ») pour la piste, descendre à « Réglages du son », tourner « Coupure » ou changer « Forme d'onde ». Même chemin par le menu de la piste, « Régler le son (filtre, enveloppe…) ».
 - Vu : Toute la carte est là, les curseurs bougent, une étape d'annulation s'ajoute, mais le son entendu ne change pas : ce sont les réglages du synthé, qui ne joue pas. Avec Plaits, la même carte est bien rangée.
-- Cause : `synth/SynthScreen.kt:565` (`SoundSections`) ne range la carte que pour Plaits (`synthEngine != 1`), pas pour 2 (sample), 3 (vrai instrument) ni 4 (808) ; `rhythm/RhythmViewModel.kt:9760` (`setSynthParam`) n'écrit que `track.synth` ; `engine/src/main/cpp/core/InstrumentTrack.h:110-115` (`noteOn`) joue le sample, l'instrument ou la 808 à la place du synthé. `applySynthPreset`, juste après `setSynthParam`, connaît le cas et ramène la piste au synthé. Limite : une piste « Sample » sans son choisi joue encore son synthé, la carte doit y rester.
-- Acceptation : Quand ma piste joue un sample, un vrai instrument ou la 808, je ne vois plus de réglages qui ne changent rien ; je vois ceux du son que j'entends.
+- Cause : `synth/SynthScreen.kt:565` (`SoundSections`) ne range la carte que pour Plaits (`synthEngine != 1`), pas pour 2 (sample), 3 (vrai instrument) ni 4 (808) ; `rhythm/RhythmViewModel.kt:9760` (`setSynthParam`) n'écrit que `track.synth` ; `engine/src/main/cpp/core/InstrumentTrack.h:110-115` (`noteOn`) joue le sample, l'instrument ou la 808 à la place du synthé. `applySynthPreset`, juste après `setSynthParam`, connaît le cas et ramène la piste au synthé. Limite : tant que le sample ou le vrai instrument n'est pas chargé (absent, illisible, en chargement, trop lourd), la piste joue son synthé (`InstrumentTrack.h:112-113`, `RhythmViewModel.kt:3308-3326`) : la carte doit y rester, et regarder le seul numéro du moteur serait une fausse réparation. Le vrai instrument (moteur 3) est lu, pas joué. L'entrée du menu « Régler le son (filtre, enveloppe…) » (`synth/TrackBar.kt:232`) promet un filtre : à accorder.
+- Acceptation : Quand ma piste joue un sample, un vrai instrument chargé ou la 808, je ne vois plus les réglages du synthé.
 - Tests rouges : `Cherche18RythmeReglagesMuetsTest#aTrackPlayedByASoundFileDoesNotShowTheSynthsSettings`, `#aTrackPlayedByThe808DoesNotShowTheSynthsSettings` (témoins verts : synthé, Plaits, sample sans son)
+
+### C18-rythme-340 (gêne) Un roulement « Montant » descend dans le fichier MIDI
+- Écran : Rythme (roulement d'un coup), puis Exporter, « Créer le fichier MIDI ».
+- Gestes : Tenir un coup → roulement × 4 → « ↗ Montant » → créer le fichier MIDI → l'ouvrir dans un autre logiciel.
+- Vu : Le roulement, qui monte dans l'appli, descend dans le fichier (forces 127, 108, 92, 78). « ↘ Descendant » y descend aussi, mais moins bas que ce qu'on entend (78 au lieu de 64).
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt:172` (`drumNotes`) baisse chaque coup de 15 % sans jamais lire `Hit.ramp` ; le moteur, lui, la suit (`engine/src/main/cpp/core/Engine.cpp:1030-1075`, de la moitié à la pleine force). Le commentaire du fichier promet « as the engine plays them ».
+- Acceptation : Dans le fichier MIDI, mon roulement monte ou descend comme je l'entends dans l'appli.
+- Tests rouges : `Cherche18RythmeModelFichierMidiTest#aRisingRollRisesInTheFile`, `#aFallingRollEndsAtHalfInTheFile` (témoin vert : `#control_aPlainRollFallsALittle`)
+
+### C18-rythme-341 (gêne) Un triolet boite dans le fichier MIDI dès qu'il y a du swing
+- Écran : Rythme (« Triolet » sur 2 pas), puis Exporter, « Créer le fichier MIDI ».
+- Gestes : Mettre du swing → poser un triolet sur 2 pas → créer le fichier MIDI.
+- Vu : Dans l'appli, les trois coups sont réguliers ; dans le fichier, le dernier arrive en retard (0, 16, 44 au lieu de 0, 16, 32).
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt:67-70` (`swung`) retarde chaque note selon le pas où elle tombe, donc un coup du triolet tombé dans un pas impair part seul en retard ; le moteur retarde le départ du triolet puis répartit les coups également (`engine/src/main/cpp/core/Engine.cpp:1030-1075`).
+- Acceptation : Dans le fichier MIDI, mes triolets restent réguliers, avec ou sans swing.
+- Test rouge : `Cherche18RythmeModelFichierMidiTest#aTripletStaysEvenWithTheSwing` (témoin vert : `#control_aTripletWithoutSwingIsEven`)
+
+### C18-rythme-342 (détail) « Décalage du coup » n'est pas écrit dans le fichier MIDI
+- Écran : Rythme (réglages d'un coup, « Décalage »), puis Exporter, « Créer le fichier MIDI ».
+- Gestes : Décaler un coup de 40 ms en retard → créer le fichier MIDI.
+- Vu : Le coup est écrit pile sur la grille : le jeu « en arrière » réglé à la main est perdu, sans un mot.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt:154-176` (`drumNotes`) ne lit jamais `Hit.offset` (`project-model/src/main/kotlin/com/pocketstudio/model/Project.kt:679-684`).
+- Acceptation : Un coup que j'ai décalé est décalé de la même façon dans le fichier MIDI.
+- Test rouge : `Cherche18RythmeModelFichierMidiTest#aHitMovedLateIsWrittenLate` (témoin vert : `#control_aHitOnTheGridIsWrittenOnTheGrid`)
+
+### C18-rythme-343 (gêne) Figer une piste coupée la fait entendre ; figer une piste en solo la fait taire
+- Écran : Piste, « Figer la piste ».
+- Gestes : Couper une piste (M) → la figer. Ou : mettre une piste en solo (S) → la figer.
+- Vu : La piste coupée se remet à jouer dans le morceau. La piste écoutée seule devient muette : le solo reste sur la tranche vidée, et la piste figée est rangée avec celles qu'on n'entend pas.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Freeze.kt:64-80` (`frozen`) crée la piste audio par `addAudioTrack`, avec une tranche neuve (`project-model/src/main/kotlin/com/pocketstudio/model/AudioTracks.kt:260`) ; ni elle ni `freezeTrack` (`RhythmViewModel.kt:11682-11742`) ne reprennent « coupé » et « solo » de la piste d'origine.
+- Acceptation : Figer une piste ne change pas ce que j'entends : coupée, elle reste coupée ; seule, elle reste seule.
+- Tests rouges : `Cherche18RythmeModelGelMuetteTest#aMutedTrackStaysMutedOnceFrozen`, `#aTrackHeardAloneStaysHeardOnceFrozen` (témoin vert : `#control_aTrackHeardIsStillHeardOnceFrozen`)
+
+### C18-rythme-344 (gêne) Plaits : « Déclin » et « Couleur » ne changent rien sur neuf modèles
+- Écran : Sons, Mode Pro, moteur Plaits.
+- Gestes : Choisir « Corde pincée », « Modal », « Grosse caisse », « Caisse claire », « Charley », « Chiptune » ou une banque « FM 6 op. » → tourner « Déclin » ou « Couleur ».
+- Vu : Le curseur bouge, le chiffre change, une étape d'annulation s'ajoute, et le son reste exactement le même. Mesuré sur le vrai moteur (note de 0,3 s, réglage à 10 % puis 90 %) : écart nul sur ces neuf modèles, 12 à 76 % pour « Déclin » sur quatorze autres ; « Voix parlée » est sourde aussi dans une partie de ses réglages.
+- Cause : `instruments/PlaitsPanel.kt:48-75` montre les sept réglages pour tous les modèles ; ceux-là font leur propre enveloppe et le moteur saute alors ces deux réglages (`engine/third_party/mutable/plaits/dsp/voice.cc:42-44`, `:61-65`, `:230`, et `engine2/chiptune_engine.cc:70`).
+- Acceptation : Avec un modèle qui n'écoute pas « Déclin » et « Couleur », je ne vois pas ces réglages (ou je lis qu'ils ne servent pas ici).
+- Tests rouges : `Cherche18RythmePlaitsMuetsTest#thePluckedStringOffersNoSilentKnob`, `#theKickOffersNoSilentKnob`, `#theSixOperatorFmOffersNoSilentKnob` (témoin vert : `#control_theAnalogueModelOffersThemAll`)
+
+### C18-rythme-345 (gêne) « Modul. » ne fait rien sur une piste jouée par un sample, un vrai instrument ou la 808
+- Écran : Sons, le clavier et ses curseurs « Bend » et « Modul. ».
+- Gestes : Choisir un sample (ou « Basse 808 ») pour la piste → jouer une note → pousser « Modul. ». Même chose avec la molette d'un clavier MIDI.
+- Vu : Le curseur bouge, rien ne change. « Bend », juste à côté, marche.
+- Cause : `engine/src/main/cpp/core/InstrumentTrack.h:200-203` (`setExpression`, `Mod`) ne parle qu'au synthé, à Plaits et aux couches, alors que `Bend` (`:194-199`) sert tous les moteurs ; `synth/PlayPanel.kt:42-117` montre « Modul. » sans connaître le moteur. Limite : tant que le sample ou l'instrument n'est pas chargé, c'est le synthé qui joue et « Modul. » agit ; une couche au synthé la reçoit aussi. Le vrai instrument et l'instrument General MIDI : lus, pas joués.
+- Acceptation : Quand je pousse « Modul. », j'entends un changement, ou le curseur n'est pas proposé pour ce son.
+- Tests rouges : `Cherche18RythmeModulationMuetteTest#aTrackPlayedByASoundFileOffersNoSilentModulation`, `#aTrackPlayedByThe808OffersNoSilentModulation` (témoins verts : synthé, Plaits, sample sans son)
+
+### C18-rythme-346 (détail) « Relâche » ne fait rien sur un pad « En boucle »
+- Écran : Rythme, Pro, réglages du son d'un pad, « Enveloppe, volume, groupe d'étouffement ».
+- Gestes : Allumer « En boucle » → tourner « Relâche ».
+- Vu : Le curseur bouge, la boucle s'arrête toujours de la même façon.
+- Cause : `rhythm/RhythmScreen.kt:1757` montre « Relâche » dans tous les cas ; `engine/src/main/cpp/core/Sampler.cpp:321-324` ne la lit que si le son ne boucle pas, et l'arrêt d'une boucle a son propre fondu, fixe et très court.
+- Acceptation : Sur un pad en boucle, « Relâche » agit à l'arrêt de la boucle, ou n'est pas proposée.
+- Test rouge : `Cherche18RythmeRelacheBoucleTest#aLoopingSoundOffersNoSilentRelease` (témoin vert : `#control_aSoundPlayedOnceHasBoth`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -2721,4 +2777,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 20 graves, 204 gênes, 110 détails, 21 soupçons
+Total : 20 graves, 209 gênes, 112 détails, 21 soupçons

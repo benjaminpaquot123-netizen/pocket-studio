@@ -68,3 +68,43 @@ Code cherché : `3412c571` (même appli que `3d7ac8d1`, gelée). Rien n'est rép
 - Acceptation : les tranches sonnent comme le pad qu'on vient de découper.
 - Test rouge : `Cherche18RythmePadsTest#theSlicesKeepThePadsPitchAndDirection`
 
+### C18-rythme-09 (gêne) « ⇠ ⇢ » laisse un triolet dépasser la fin de la boucle
+- Écran : Rythme, un pad avec un triolet sur deux pas.
+- Gestes : poser un triolet près de la fin, toucher « ⇢ » jusqu'au dernier pas.
+- Vu : le triolet, long de deux pas, commence au pas 16 sur 16 et déborde après la boucle.
+- Cause : project-model `Project.kt:327`, `rotate` déplace le début sans regarder la longueur (`span`).
+- Acceptation : un triolet décalé reste entier dans la boucle.
+- Test rouge : `Cherche18RythmeStepsTest#aTripletShiftedStaysInsideTheLoop`
+
+### C18-rythme-10 (gêne) Une rafale posée sur un triolet n'est plus la même après réouverture du morceau
+- Écran : Rythme, rafale à côté d'un triolet.
+- Gestes : poser un triolet, puis une rafale qui le chevauche ; fermer et rouvrir le morceau.
+- Vu : un coup de la rafale a disparu à la réouverture (3, 4, 5, 6, 7 devient 3, 5, 6, 7).
+- Cause : project-model `Project.kt:375`, `burst` écrit un coup sous un triolet, que la lecture du fichier retire.
+- Acceptation : ce qui est affiché avant de fermer est ce qui est affiché après.
+- Test rouge : `Cherche18RythmeStepsTest#aBurstBesideATripletIsTheSameOnceTheSongIsReopened`
+
+### C18-rythme-11 (gêne) « Remplir » un pad sur une boucle raccourcie : les coups manquent quand on rallonge
+- Écran : Rythme, « Remplir » et le nombre de mesures.
+- Gestes : passer de 2 mesures à 1, remplir le charley, repasser à 2 mesures.
+- Vu : le charley se tait pendant la deuxième mesure.
+- Cause : project-model `Project.kt:323`, `fill` s'arrête à la longueur courte alors que `withSteps` (303) ne recopie pas ce pad.
+- Acceptation : un pad rempli joue sur toute la boucle quand on la rallonge.
+- Test rouge : `Cherche18RythmeStepsTest#aPadFilledOnAShortLoopPlaysWhenItGrowsAgain`
+
+### C18-rythme-12 (gêne) Découpe zoomée : toucher à côté d'une coupe l'enlève au lieu d'en poser une
+- Écran : Rythme, « Découper », forme d'onde zoomée.
+- Gestes : zoomer au plus près, toucher nettement à côté d'une coupe.
+- Vu : la coupe voisine disparaît, aucune n'est posée sous le doigt.
+- Cause : A/rhythm/Slicer.kt `toggle` et RVM:8689 : tolérance fixe de 1,5 % du son entier, alors que l'écran peut n'en montrer que 1/64 (Waveform.kt:38).
+- Acceptation : zoomé, la coupe se pose là où est le doigt ; seule une coupe sous le doigt s'enlève.
+- Test rouge : `Cherche18RythmeStepsTest#zoomedInACutGoesWhereTheFingerIs`
+
+### C18-rythme-13 (détail) Un nom de son long coupé au milieu d'un emoji
+- Écran : nom d'un pad importé, noms des tranches.
+- Gestes : importer un son au nom long dont le 40e signe est un emoji.
+- Vu : un signe cassé à la fin du nom.
+- Cause : A/rhythm/PadSamples.kt:222 `take(40)` et A/rhythm/Slicer.kt `take(34)` ; `takeWhole` existe déjà (DefaultNames.kt).
+- Acceptation : un nom coupé finit toujours sur un signe entier.
+- Tests rouges : `Cherche18RythmeStepsTest#aLongNameIsNeverCutInTheMiddleOfAnEmoji`, `#aSliceNameIsNeverCutInTheMiddleOfAnEmoji`
+

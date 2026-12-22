@@ -1,0 +1,32 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « دروب 2 المازورة 42/96 » ▾ @ 353,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+bouton ← « المزيد  · قائمة الاختبار » @ 294,204
+texte « Mélodie après un passage par Pad Live » [coupé] @ 313,256
+texte « Mode : Pro. 1. Onglet Sons › Synthé (le clavier). 2. Lance l'enregistrement (rond rouge) et joue 3 ou 4 notes. 3. Pendant que ça enregistre encore, touche la flèche Retour du téléphone. 4. ⋮ › Accueil › Pad Live, puis reviens à ton projet (Continuer ou Mes projets). 5. Retourne dans Synthé et compte les notes. Réponse : le nombre de notes encore là (0 à 4). » @ 294,419
+bouton « ✅ يعمل » @ 480,602
+bouton « ❌ مشكلة » @ 343,602
+texte « Glisser sur les effets de Pad Live » @ 353,722
+texte « Mode : peu importe. 1. Accueil › Pad Live. 2. Trouve la colonne des effets (les grosses cases d'effets sur le côté). 3. Pose le doigt en haut de la colonne et glisse vers le bas, sans lever le doigt. Réponse : « la colonne défile » ou « un effet s'est déclenché ». » @ 294,851
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » [sélectionné] @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

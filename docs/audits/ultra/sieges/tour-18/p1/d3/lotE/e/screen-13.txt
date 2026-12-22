@@ -1,0 +1,16 @@
+Écran 13 (540x1170)
+texte « 帮我做一首 » @ 116,40
+icône ✕ @ 498,59
+texte « 第 1 步：选一个风格 » @ 137,86
+bouton « 更换 » @ 373,141
+texte « 这首歌将使用简单模式。 » @ 163,141
+texte « 选一个风格：我先准备好鼓，再准备歌曲的各个段落。之后什么都能改。 点卡片看介绍，点 ▶ 试听。 » @ 270,247
+texte « • BPM：歌曲的速度，即每分钟的拍数。 » @ 246,345
+bouton (lune) « 安静（Chill、Lo-fi） 6 种风格 » ⌄ [état « 已关闭 »] @ 270,440
+bouton (éclair) « Techno 10 种风格 » ⌄ [état « 已关闭 »] @ 270,552
+bouton (disque) « House 9 种风格 » ⌄ [état « 已关闭 »] @ 270,648
+bouton (enceinte) « 贝斯音乐 7 种风格 » ⌃ [état « 已打开 »] @ 270,744
+bouton « Drum & bass 贝斯音乐 · 174 BPM 飞快滚动的鼓，加上巨大的轰鸣贝斯：伦敦俱乐部的音乐，174 BPM。 参考： Chase & Status x Bou – Baddadan (2023) » @ 270,892
+icône ▶ @ 57,843
+bouton « Jump up DnB 贝斯音乐 · 174 BPM 大舞池的 鼓 & 贝斯：像 Dubstep 一样咆哮的肥厚贝斯，配上 174 BPM 的快鼓。 参考： Chase & Status x Bou – Baddadan (2023) » @ 270,1084
+icône ▶ @ 57,1044

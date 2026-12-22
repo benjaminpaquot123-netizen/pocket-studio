@@ -1,0 +1,5 @@
+Écran 58 (540x1170)
+texte « Supprimer définitivement ? » @ 270,375
+texte « « Mon premier rythme (copie 2) » et ses sons seront effacés pour de bon. Impossible de revenir en arrière. » @ 270,611
+texte « Annuler » @ 163,827
+texte « Supprimer » @ 386,827

@@ -1,0 +1,36 @@
+Écran 62 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « تصاعد 2 المازورة 64/96 » ▾ @ 353,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+bouton ← « المزيد  · قائمة الاختبار » @ 294,204
+champ contenu « التعليمات بالفرنسية، لا أفهمهانص قائمة الاختبار بالفرنسية » [coupé] @ 294,271
+texte « Glisser sur les effets de Pad Live » @ 353,387
+texte « Mode : peu importe. 1. Accueil › Pad Live. 2. Trouve la colonne des effets (les grosses cases d'effets sur le côté). 3. Pose le doigt en haut de la colonne et glisse vers le bas, sans lever le doigt. Réponse : « la colonne défile » ou « un effet s'est déclenché ». » @ 294,525
+bouton « ✅ يعمل » @ 480,681
+bouton « ❌ مشكلة » @ 343,681
+texte « « ■ Tout » de la vue Live » @ 397,801
+texte « Mode : Pro. 1. Ouvre un projet avec plusieurs pistes remplies. 2. Onglet « Live » en bas (la grille de cases). 3. Touche deux cases pour lancer deux briques ; attends qu'elles jouent. 4. Touche « ■ Tout » (en bas de la grille). Réponse : « tout s'arrête » ou « quelque chose joue encore ». » [coupé] @ 294,890
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » [sélectionné] @ 54,1158
+texte « أرسل ملاحظاتي » @ 467,570
+texte « لا شيء لإرساله الآن. » @ 454,624
+texte « إغلاق » @ 91,693
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

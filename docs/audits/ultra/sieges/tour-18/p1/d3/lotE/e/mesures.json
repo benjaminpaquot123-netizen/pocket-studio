@@ -1,0 +1,48 @@
+{
+  "siege": "e",
+  "niveau": "1",
+  "options": {
+    "lang": "zh-CN",
+    "device": "phone360",
+    "font": "130",
+    "mode": "simple",
+    "main": "gauche",
+    "gestes.max": "120",
+    "mission": "premier-morceau",
+    "timeout.minutes": "30",
+    "niveau": "1"
+  },
+  "mesures": {
+    "gestes": 106,
+    "images": 19,
+    "gestes_premier_son": 15,
+    "gestes_premier_partage": 90,
+    "touchers_a_vide": 11,
+    "touchers_desactives": 0,
+    "retours": 2,
+    "retours_immediats": 1,
+    "ecrans": 112,
+    "ecrans_revisites": 11,
+    "defilements_sans_toucher": 14,
+    "appels_aide": 4,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 9,
+    "constats_layout": 138,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.7,
+      "simule": 2.4,
+      "jvm": 236.0,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "premier-morceau",
+  "resultat": "reussie",
+  "pourquoi": "« Jungle » : 22 parties, 140 s ; partagé : Jungle-歌曲-20261222-150023.m4a"
+}

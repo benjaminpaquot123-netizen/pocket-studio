@@ -1,0 +1,47 @@
+{
+  "siege": "a",
+  "niveau": "4",
+  "options": {
+    "lang": "ar",
+    "device": "phone",
+    "font": "100",
+    "mode": "pro",
+    "gestes.max": "120",
+    "mission": "premier-morceau",
+    "timeout.minutes": "30",
+    "niveau": "4"
+  },
+  "mesures": {
+    "gestes": 106,
+    "images": 18,
+    "gestes_premier_son": 12,
+    "gestes_premier_partage": 55,
+    "touchers_a_vide": 22,
+    "touchers_desactives": 0,
+    "retours": 3,
+    "retours_immediats": 0,
+    "ecrans": 113,
+    "ecrans_revisites": 17,
+    "defilements_sans_toucher": 24,
+    "appels_aide": 1,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 5,
+    "constats_layout": 173,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 13.0,
+      "simule": 2.4,
+      "jvm": 24.4,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "premier-morceau",
+  "resultat": "reussie",
+  "pourquoi": "« Disco / funk » : 22 parties, 199 s ; partagé : notes.zip"
+}

@@ -1,0 +1,33 @@
+Écran 107 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « مقدمة 2 المازورة 1/96 » ▾ @ 360,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+bouton ← « المزيد  · قائمة الاختبار » @ 294,204
+texte « Premier écran après Pro » @ 399,320
+texte « Mode : Pro. 1. Ferme complètement BenStudio (balaye-le hors des applis récentes). 2. Rouvre-le et regarde l'écran juste après le logo. 3. Compte à voix basse jusqu'à ce que des boutons apparaissent (« Que veux-tu faire ? » ou ton projet). Réponse : combien de secondes tu as vu un écran presque vide (« Ouverture du projet… » ou rien), et ce qui est venu ensuite. » @ 294,471
+bouton « ✅ يعمل » @ 480,641
+bouton « ❌ مشكلة » @ 343,641
+texte « 1 / 11 فحوص منجزة » @ 490,735
+bouton « إرسال تقرير الاختبار » @ 294,803
+bouton « الإبلاغ عن مشكلة » @ 294,890
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 33 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ▶ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » [sélectionné] @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

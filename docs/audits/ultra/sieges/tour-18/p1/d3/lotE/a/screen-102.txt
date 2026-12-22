@@ -1,0 +1,35 @@
+Écran 102 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « مقدمة 2 المازورة 1/96 » ▾ @ 360,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+bouton ← « المزيد  · قائمة الاختبار » @ 294,204
+texte « Mode : Pro. 1. Accueil › Remix : sépare une chanson courte (moins d'une minute si possible). 2. Mets-la dans un projet plus long qu'elle (le morceau dure plus que la chanson). 3. Partager (en haut à droite) › « Prêt à partager ? » : lis ce qui est annoncé. 4. Exporte et écoute la fin. Réponse : « fin coupée » est-il annoncé (oui/non), et à l'écoute, est-ce vraiment coupé (oui/non). » [coupé] @ 294,264
+bouton « ✅ يعمل » @ 480,336
+bouton « ❌ مشكلة » @ 343,336
+texte « La démo s'arrête quand on la quitte ? » @ 325,456
+texte « Mode : peu importe. 1. Accueil › « Nouveau morceau ». 2. Dans la liste des styles, touche le bouton d'écoute (▶) d'un style : la démo joue. 3. Quitte la liste SANS choisir de style (flèche Retour ou croix). Réponse : « le son s'arrête » ou « il continue ». » @ 294,580
+bouton « ✅ يعمل » @ 480,723
+bouton « ❌ مشكلة » @ 343,723
+texte « Défi 1 en rythme » @ 446,843
+texte « Mode : peu importe. 1. Accueil › carte « Défis » › Défi 1 « Boum boum ». 2. Touche « Écouter » pour entendre le rythme. 3. Tape 4 fois en rythme sur le pad montré, en suivant la musique. Réponse : le nombre d'étoiles obtenues (0 à 3). Si tu as bien tapé en rythme et que tu as 1 étoile, dis-le. » [coupé] @ 294,911
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 33 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ▶ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » [sélectionné] @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

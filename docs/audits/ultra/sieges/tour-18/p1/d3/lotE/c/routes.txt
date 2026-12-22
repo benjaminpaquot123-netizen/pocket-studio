@@ -1,0 +1,21 @@
+launch
+rhythm/tab_Sons
+dialogue:share_sheet
+session/tab_Structure
+mixer/tab_Mix
+dialogue:share_progress
+dialogue:« Şarkımı paylaş · İlk-ritmim-şa »
+dialogue:share_bilan
+dialogue:my_exports
+dialogue:« Dosyayı paylaş · İlk-ritmim-şa »
+tab_Sons
+dialogue:remix_model_ask
+remix_page/tab_Sons
+dialogue:song_import
+dialogue:« Dosyalarım »
+plus/tab_Plus
+help_page/tab_Plus
+dialogue:« Şarkıyı paylaş (.zip) · İlk-ri »
+tab_Plus
+dialogue:projects
+dialogue:project_opening_projet-1

@@ -1,0 +1,15 @@
+Écran 93 (1920x1200)
+texte « BenStudio » @ 396,54
+texte « Que veux-tu faire ? » @ 460,114
+bouton ✓ « Continuer Pro Remix 20 mes. · 0:40 Sauvegardé à l'instant » → @ 633,288
+bouton (étincelles) « Nouveau morceau Un style en une touche, ou « Fais-moi un morceau ». » → @ 1334,229
+bouton (dossier ouvert) « Mes projets Ouvrir un autre morceau, le copier ou le renommer. » → @ 1334,388
+bouton (quatre vagues) « Remix Séparation des pistes : batterie, basse, voix et le reste. » → @ 1334,547
+bouton (grille de pads) « Pad Live NOUVEAU Des pads prêts à jouer, tes sons, des effets live. Ça sonne tout de suite. » → @ 1334,706
+bouton ★ ★ ★ « Défis Écoute un rythme, refais-le sur les pads : gagne des étoiles. » → @ 1334,865
+bouton (micro) « Enregistrer ma voix ou ma guitare Le micro enregistre par-dessus ta musique, pile en rythme. » → [coupé] @ 1334,999
+bouton « ↓ 3 autres » @ 1578,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

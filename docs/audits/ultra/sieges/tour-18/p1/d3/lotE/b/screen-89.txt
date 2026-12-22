@@ -1,0 +1,7 @@
+Écran 89 (540x1170)
+dessin @ 270,585
+dessin @ 270,760
+texte « 17 passages · 7 parties différentes » [coupé] @ 200,922
+bouton ▶ «  Écouter » @ 380,903
+texte « 3:14 » @ 88,1016
+texte « Volume : −12,0, le volume habituel de ton style » [coupé] @ 134,1109

@@ -1,0 +1,26 @@
+Écran 10 (588x1278)
+dessin @ 294,46
+texte « Paylaşmaya hazır mısın? » @ 224,103
+icône ✕ @ 522,124
+bouton « ↓ Devamı aşağıda » @ 142,148
+image (i dans un rond) @ 45,201
+texte « 0:04 içinde tek bir bölüm var: bir kıta, bir nakarat, bir bitiş ekle… » @ 316,214
+bouton « Şarkıyı düzenle » @ 191,292
+champ « Ad » contenu « İlk ritmim » @ 294,395
+icône ✕ @ 522,402
+bouton ▶ «  Dinle » @ 479,498
+texte « 0:04 » @ 66,498
+texte « 1 bölüm » @ 155,503
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,588
+bouton « Streaming » @ 322,678
+bouton « Kulüp » @ 462,678
+texte « Hedef ses yüksekliği » @ 133,678
+bouton « Otomatik (stil) » @ 128,759
+bouton « Kapalı » [sélectionné] @ 292,759
+bouton « ? » @ 379,759
+bouton (clap de cinéma) «   Sosyal medya için video · 30 sn » @ 294,849
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,957
+bouton « WAV · en yüksek kalite » @ 170,1038
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

@@ -1,0 +1,8 @@
+Écran 87 (540x1170)
+dessin @ 270,585
+dessin @ 270,760
+texte « Prêt à partager ? » @ 234,863
+icône ✕ @ 474,897
+bouton « ↓ La suite » @ 145,967
+champ « Nom » contenu « Lo-fi hip-hop » @ 270,1084
+icône ✕ @ 474,1096

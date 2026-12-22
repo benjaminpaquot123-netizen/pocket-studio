@@ -1,0 +1,34 @@
+Écran 108 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « 简单 » @ 332,42
+icône ● @ 412,42
+bouton ▶ « 这个段落 » @ 489,42
+bouton « 165 速度 » @ 46,123
+texte « 律动 第 17/96 小节 » @ 171,123
+bouton « ? » @ 495,123
+icône ← « 返回  · 更多 » @ 270,216
+bouton (maison) « 首页 » @ 141,306
+bouton (dossier ouvert) « 我的项目 » @ 398,306
+bouton (dossier) « 我的文件 » @ 141,423
+bouton (micro) « 录下我的声音 » @ 398,423
+bouton (notes sur une pile) « 音色库 » @ 141,540
+bouton ★ « 我的音色库 » @ 398,540
+bouton (insecte) « 报告问题 » @ 141,657
+bouton (? dans un rond) « 帮助 » @ 398,657
+bouton (roue dentée) « 设置 » @ 141,774
+bouton (interrupteur) « 切换到专业模式 » @ 398,774
+bouton (boussole) « 向导  · 录一段旋律 38 % » ⌃ [état « 已收起 »] @ 270,868
+icône ↶ « 撤销 » @ 64,944
+image ↷ @ 164,928
+bouton ▶ « 歌曲 » @ 264,944
+texte « 165 速度 » @ 370,944
+icône ⋮ « 更多 » @ 476,944
+onglet (lignes et note) « 我的歌曲 » @ 49,1047
+onglet (quatre carrés) « 节奏 » @ 160,1047
+onglet (touches de piano) « 键盘 » @ 271,1047
+onglet (curseurs) « 混音 » @ 381,1047
+onglet (trois points reliés) « 分享 » @ 491,1047
+texte « ●  REC » @ 311,1140
+texte « ✎  记一笔 » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 137,1140

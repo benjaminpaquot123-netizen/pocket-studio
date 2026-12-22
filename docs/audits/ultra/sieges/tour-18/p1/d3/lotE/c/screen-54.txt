@@ -1,0 +1,8 @@
+Écran 54 (588x1278)
+texte « Hazır » @ 83,493
+texte « İlk-ritmim-şarkı-kulüp-20261222-145530.m4a, bir kopyası da Müzik › BenStudio içinde. » @ 294,571
+texte « −8,0 LUFS entegre · tepe −2,2 dBTP » @ 199,620
+texte « M4A, 48 kHz, 256 kb/s · 40 sn » @ 174,653
+texte « Hedef: Kulüp · −8 LUFS » @ 143,686
+texte « Dosyalarımı gör » @ 327,772
+texte « Tamam » @ 495,772

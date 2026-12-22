@@ -1,0 +1,5 @@
+Écran 43 (540x1170)
+texte « Renommer » @ 312,759
+texte « Dupliquer » @ 312,831
+texte « Partager le morceau (.zip) » @ 312,923
+texte « Supprimer » @ 312,1015

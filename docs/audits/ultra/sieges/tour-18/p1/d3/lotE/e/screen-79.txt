@@ -1,0 +1,64 @@
+Écran 79 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « 简单 » @ 332,42
+icône ● @ 412,42
+bouton ▶ « 这个段落 » @ 489,42
+bouton « 165 速度 » @ 46,123
+texte « 律动 第 17/96 小节 » @ 171,123
+bouton « ? » @ 495,123
+bouton « 贝斯 圆润贝斯 » @ 83,205
+bouton « Pad 弦乐 » ⋮ @ 231,205
+icône ♪ « 音色 » @ 367,206
+bouton « 上升音效 合成器 » [coupé] @ 477,205
+image → @ 529,206
+icône « 段落：B · 律动 » ▾ @ 125,285
+bouton ● «  录下我的旋律 » @ 150,381
+icône (chronomètre) «  1 » @ 337,381
+icône (horloge et flèche) [désactivé] @ 429,381
+bouton « ? » @ 499,381
+bouton « C » @ 36,550
+dessin « C# 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 53,506
+bouton @ 72,550
+bouton @ 89,506
+dessin « E 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 108,550
+bouton @ 144,550
+dessin « F# 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 161,506
+bouton @ 180,550
+dessin « G# 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 197,506
+bouton @ 216,550
+bouton @ 233,506
+dessin « B 4 » [désactivé, état « 不在歌曲的音阶内 »] @ 252,550
+bouton « C » @ 288,550
+dessin « C# 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 305,506
+bouton @ 324,550
+bouton @ 341,506
+dessin « E 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 360,550
+bouton @ 396,550
+dessin « F# 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 413,506
+bouton @ 432,550
+dessin « G# 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 449,506
+bouton @ 468,550
+bouton @ 485,506
+dessin « B 5 » [désactivé, état « 不在歌曲的音阶内 »] @ 504,550
+titre « 键盘 » @ 113,738
+bouton « ? » @ 161,738
+icône − @ 308,738
+texte « 八度 4 » @ 385,738
+icône + @ 462,738
+bouton « 和弦 » [coupé] @ 95,815
+bouton « 和弦打击垫 » [coupé] @ 252,815
+bouton (boussole) « 向导  · 录一段旋律 33 % » ⌃ [état « 已收起 »] @ 270,868
+icône ↶ « 撤销 » @ 64,944
+image ↷ @ 164,928
+bouton ▶ « 歌曲 » @ 264,944
+texte « 165 速度 » @ 370,944
+icône ⋮ « 更多 » @ 476,944
+onglet (lignes et note) « 我的歌曲 » @ 49,1047
+onglet (quatre carrés) « 节奏 » @ 160,1047
+onglet (touches de piano) « 键盘 » [sélectionné] @ 271,1047
+onglet (curseurs) « 混音 » @ 381,1047
+onglet (trois points reliés) « 分享 » @ 491,1047
+texte « ●  REC » @ 311,1140
+texte « ✎  记一笔 » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 137,1140

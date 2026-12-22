@@ -1,0 +1,430 @@
+#0 SIEGE lang=fr device=phone360 font=200 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=13.3 simule_s=2.4 jvm_s=25.3 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 89cdeaa516 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CUT « Mode retours » ellipsized (« … »)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 610
+#1 DOIGT launch_continue « Continuer »
+#2 ROUTE tab_Sons | MODE pro | EMPREINTE e65cad4c0c | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CUT « A » ellipsized (« … »)
+#2 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#2 LAYOUT CUT «  · Ajoute une mélodie » ellipsized (« … »)
+#2 LAYOUT CUT « Annuler » ellipsized (« … »)
+#2 LAYOUT TARGET « Annuler la dernière action Annuler » 9 x 48 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Rétablir Rétablir » 8 x 48 dp (touch 48 x 48)
+#2 LAYOUT TARGET « Partager mon morceau Partager » 8 x 48 dp (touch 48 x 48)
+#2 > touche 90 938
+#2 DOIGT thumb_projects « Mes projets »
+#3 ROUTE dialogue:projects | MODE pro | EMPREINTE c068316da2 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CUT « Mon premier rythme » ellipsized (« … »)
+#3 > glisse 270 950 270 250
+#3 DOIGT project_projet-1 « Mon premier rythme »
+#4 ROUTE dialogue:projects | MODE pro | EMPREINTE 2399418a5a | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 270 850 270 300
+#4 DOIGT projects_my_exports « Mes fichiers »
+#5 ROUTE dialogue:projects | MODE pro | EMPREINTE 2399418a5a | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 486 986
+#5 DOIGT project_menu_projet-1
+#6 ROUTE dialogue:project_delete_projet-1 | MODE pro | EMPREINTE cac052ab80 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 312 718
+#6 DOIGT #1143 « Dupliquer »
+#7 ROUTE dialogue:projects | MODE pro | EMPREINTE 2399418a5a | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 270 1080 270 700
+#7 DOIGT project_share_song « Partager mon morceau »
+#8 ROUTE dialogue:projects | MODE pro | EMPREINTE 2399418a5a | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > attends 3
+#9 ROUTE dialogue:projects | MODE pro | EMPREINTE 2399418a5a | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > glisse 200 1100 200 900
+#9 DOIGT project_share_song « Partager mon morceau »
+#10 ROUTE dialogue:projects | MODE pro | EMPREINTE 2399418a5a | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 RIEN NE CHANGE (3 écrans identiques)
+#10 > touche 486 986
+#10 DOIGT project_menu_projet-1
+#11 ROUTE dialogue:project_delete_projet-1 | MODE pro | EMPREINTE cac052ab80 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 312 718
+#11 DOIGT #1161 « Dupliquer »
+#12 ROUTE dialogue:projects | MODE pro | EMPREINTE 2399418a5a | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 131 90
+#12 DOIGT projects_back «  Accueil »
+#13 ROUTE launch | MODE pro | EMPREINTE 7212e594e1 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 391 1056
+#13 DOIGT scroll_hint « ↓ 8 autres »
+#14 ROUTE launch | MODE pro | EMPREINTE ea9dd07e52 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > glisse 270 1000 270 150
+#14 DOIGT launch_new « Nouveau morceau »
+#15 ROUTE launch | MODE pro | EMPREINTE 49ad94a573 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CUT « Séparation des pistes : batterie, basse, voix et le reste. » ellipsized (« … »)
+#15 > touche 270 621
+#15 DOIGT launch_projects « Mes projets »
+#16 ROUTE dialogue:projects | MODE pro | EMPREINTE c8a95207f1 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CUT « Mon premier rythme (copie 2) » ellipsized (« … »)
+#16 LAYOUT CUT « Mon premier rythme (copie) » ellipsized (« … »)
+#16 > glisse 200 1100 200 900
+#16 DOIGT project_p-ecb0497b « Mon premier rythme (copie) »
+#17 ROUTE dialogue:projects | MODE pro | EMPREINTE 0da1fedc2c | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 200 1000
+#17 DOIGT project_p-ecb0497b « Mon premier rythme (copie) »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE d1a30f8b2c | project=p-ecb0497b no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 49 1050
+#18 DOIGT tab_Structure « Structure »
+#19 ROUTE tab_Structure | MODE pro | EMPREINTE 32feb8cf8b | project=p-ecb0497b no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 111 776
+#19 DOIGT add_part_0 « + A »
+#20 ROUTE tab_Structure | MODE pro | EMPREINTE 1229a5a0c3 | project=p-ecb0497b no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « + A » 3.95:1 (needs 4.5:1, 14 sp)
+#20 > touche 160 1050
+#20 DOIGT tab_Sons « Sons »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE c7b43d5450 | project=p-ecb0497b no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 330 206
+#21 DOIGT top_scene « Partie en cours : A. Toucher pour change »
+#22 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE c7ca174759 | project=p-ecb0497b no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 330 450
+#22 DOIGT scene_new « Nouvelle partie vide »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE c8c9dd2fb6 | project=p-ecb0497b no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 180 925
+#23 DOIGT rien
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE c8c9dd2fb6 | project=p-ecb0497b no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 187 939
+#24 DOIGT thumb_undo « Annuler la dernière action »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE e2a1fc20c0 | project=p-ecb0497b no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 400 975 100 975
+#25 DOIGT thumb_tempo « Tempo : 120 BPM »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE e2a1fc20c0 | project=p-ecb0497b no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 491 1050
+#26 DOIGT tab_Plus « Plus »
+#27 ROUTE plus/tab_Plus | MODE pro | EMPREINTE d1028f33b5 | project=p-ecb0497b no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 200 939
+#27 DOIGT thumb_redo « Rétablir »
+#28 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 51a16131bd | project=p-ecb0497b no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 270 750 270 250
+#28 DOIGT plus_projects « Mes projets »
+#29 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 4dc272c9cf | project=p-ecb0497b no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 270 790 270 220
+#29 DOIGT plus_missions « Mon premier morceau, avec le Guide »
+#30 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 9d97e5f345 | project=p-ecb0497b no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 270 790 270 220
+#30 DOIGT plus_glossary « Les mots de la musique, à écouter »
+#31 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 33d2d21002 | project=p-ecb0497b no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 270 790 270 220
+#31 DOIGT plus_mode « Passer en mode Simple »
+#32 ROUTE plus/tab_Plus | MODE pro | EMPREINTE d03e548f01 | project=p-ecb0497b no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 90 938
+#32 DOIGT thumb_projects « Mes projets »
+#33 ROUTE dialogue:projects | MODE pro | EMPREINTE 7ba7486412 | project=p-ecb0497b no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 486 893
+#33 DOIGT project_p-ecb0497b « Mon premier rythme (copie) »
+#34 ROUTE tab_Structure | MODE pro | EMPREINTE 5ae73adf88 | project=p-ecb0497b no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « ? » 4.38:1 (needs 4.5:1, 12 sp)
+#34 > touche 90 938
+#34 DOIGT thumb_projects « Mes projets »
+#35 ROUTE dialogue:projects | MODE pro | EMPREINTE edfb20376a | project=p-ecb0497b no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 270 920 270 1100
+#35 DOIGT project_p-ecb0497b « Mon premier rythme (copie) »
+#36 ROUTE dialogue:projects | MODE pro | EMPREINTE edfb20376a | project=p-ecb0497b no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 486 1050
+#36 DOIGT project_menu_p-ecb0497b
+#37 ROUTE dialogue:project_opening_p-ecb0497b | MODE pro | EMPREINTE 5bb9096f05 | project=p-ecb0497b no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 312 874
+#37 DOIGT project_opening_p-ecb0497b « Copie d'avant cette séance »
+#38 ROUTE dialogue:projects | MODE pro | EMPREINTE 9dc8683400 | project=p-ecb0497b no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 270 960
+#38 DOIGT dans:projects « Copie faite : « Mon premier rythme ( (av »
+#39 ROUTE dialogue:projects | MODE pro | EMPREINTE edfb20376a | project=p-ecb0497b no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 270 900 270 1120
+#39 DOIGT project_p-ecb0497b « Mon premier rythme (copie) »
+#40 ROUTE dialogue:projects | MODE pro | EMPREINTE b521723010 | project=p-ecb0497b no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT CUT « Mon premier rythme ( (avant la séance) » ellipsized (« … »)
+#40 > glisse 270 1130 270 900
+#40 DOIGT project_p-ecb0497b « Mon premier rythme (copie) »
+#41 ROUTE dialogue:projects | MODE pro | EMPREINTE f5c055e8d6 | project=p-ecb0497b no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 270 1130 270 900
+#41 DOIGT project_share_song « Partager mon morceau »
+#42 ROUTE dialogue:projects | MODE pro | EMPREINTE 5a8587f95d | project=p-ecb0497b no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 486 1099
+#42 DOIGT project_menu_p-15084ff3
+#43 ROUTE dialogue:project_delete_p-15084ff3 | MODE pro | EMPREINTE b4964dde2c | project=p-ecb0497b no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 312 1015
+#43 DOIGT project_delete_p-15084ff3 « Supprimer »
+#44 ROUTE dialogue:projects | MODE pro | EMPREINTE 7952b8cedc | project=p-ecb0497b no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT CUT « « Mon premier rythme (copie 2) » est dans la corbeille (30 jours). » lines cut (taller than its box)
+#44 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « OK » 3.63:1 (needs 4.5:1, 14 sp)
+#44 > touche 474 1018
+#44 DOIGT dans:project_deleted « OK »
+#45 ROUTE dialogue:projects | MODE pro | EMPREINTE 700edb3feb | project=p-ecb0497b no tuto
+#45 SON Son : rien ne joue.
+#45 > glisse 270 1130 270 890
+#45 DOIGT project_projet-1 « Mon premier rythme »
+#46 ROUTE dialogue:projects | MODE pro | EMPREINTE a47c95bb0f | project=p-ecb0497b no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CUT « ▸ Corbeille (1) » lines dropped (more lines than room)
+#46 LAYOUT CUT « gardés 30 jours » lines dropped (more lines than room)
+#46 > glisse 270 1130 270 890
+#46 DOIGT rien
+#47 ROUTE dialogue:projects | MODE pro | EMPREINTE a47c95bb0f | project=p-ecb0497b no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 270 1130 270 890
+#47 DOIGT rien
+#48 ROUTE dialogue:projects | MODE pro | EMPREINTE a47c95bb0f | project=p-ecb0497b no tuto
+#48 SON Son : rien ne joue.
+#48 RIEN NE CHANGE (3 écrans identiques)
+#48 > touche 69 1086
+#48 DOIGT project_trash « ▸ Corbeille (1) »
+#49 ROUTE dialogue:projects | MODE pro | EMPREINTE f538f41966 | project=p-ecb0497b no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CUT « ▾ Corbeille (1) » lines dropped (more lines than room)
+#49 > glisse 270 1130 270 890
+#49 DOIGT rien
+#50 ROUTE dialogue:projects | MODE pro | EMPREINTE 66aad256d8 | project=p-ecb0497b no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 339 1063
+#50 DOIGT restore_p-15084ff3@1797951272661 « Restaurer »
+#51 ROUTE dialogue:projects | MODE pro | EMPREINTE 02f6558187 | project=p-ecb0497b no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 270 900 270 1130
+#51 DOIGT project_p-15084ff3 « Mon premier rythme (copie 2) »
+#52 ROUTE dialogue:projects | MODE pro | EMPREINTE 589983bd49 | project=p-ecb0497b no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 486 1063
+#52 DOIGT project_menu_p-15084ff3
+#53 ROUTE dialogue:project_delete_p-15084ff3 | MODE pro | EMPREINTE 8e36648255 | project=p-ecb0497b no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 312 979
+#53 DOIGT project_delete_p-15084ff3 « Supprimer »
+#54 ROUTE dialogue:projects | MODE pro | EMPREINTE 7952b8cedc | project=p-ecb0497b no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 474 1018
+#54 DOIGT dans:project_deleted « OK »
+#55 ROUTE dialogue:projects | MODE pro | EMPREINTE af43a40c8c | project=p-ecb0497b no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 270 1130 270 890
+#55 DOIGT project_projet-1 « Mon premier rythme »
+#56 ROUTE dialogue:projects | MODE pro | EMPREINTE e3f986ba8d | project=p-ecb0497b no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 270 1130 270 890
+#56 DOIGT rien
+#57 ROUTE dialogue:projects | MODE pro | EMPREINTE 66aad256d8 | project=p-ecb0497b no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 486 1063
+#57 DOIGT delete_forever_p-15084ff3@1797951292534
+#58 ROUTE dialogue:project_delete_forever_ok | MODE pro | EMPREINTE cc7088a0ba | project=p-ecb0497b no tuto
+#58 SON Son : rien ne joue.
+#58 > retour
+#58 RETOUR
+#59 ROUTE dialogue:projects | MODE pro | EMPREINTE 66aad256d8 | project=p-ecb0497b no tuto
+#59 SON Son : rien ne joue.
+#59 > touch 1 1
+#59 BANC geste mal écrit : touch 1 1
+BENCH-FLAG where=gesture:touch n=59 target="touch 1 1" found=non covered_by=- bounds=- why=geste-mal-ecrit
+#60 ROUTE dialogue:projects | MODE pro | EMPREINTE a505d7f6a9 | project=p-ecb0497b no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 486 1063
+#60 DOIGT delete_forever_p-15084ff3@1797951292534
+#61 ROUTE dialogue:project_delete_forever_ok | MODE pro | EMPREINTE cc7088a0ba | project=p-ecb0497b no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 386 827
+#61 DOIGT project_delete_forever_ok « Supprimer »
+#62 ROUTE dialogue:projects | MODE pro | EMPREINTE 40435103de | project=p-ecb0497b no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 486 1054
+#62 DOIGT project_menu_projet-1
+#63 ROUTE dialogue:project_delete_projet-1 | MODE pro | EMPREINTE 56e4261458 | project=p-ecb0497b no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 312 970
+#63 DOIGT project_delete_projet-1 « Supprimer »
+#64 ROUTE dialogue:projects | MODE pro | EMPREINTE 47fe1c024e | project=p-ecb0497b no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CUT « « Mon premier rythme » est dans la corbeille (30 jours). » lines cut (taller than its box)
+#64 > touche 474 1018
+#64 DOIGT dans:project_deleted « OK »
+#65 ROUTE dialogue:projects | MODE pro | EMPREINTE 79d25e8cc1 | project=p-ecb0497b no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 270 1130 270 890
+#65 DOIGT rien
+#66 ROUTE dialogue:projects | MODE pro | EMPREINTE 02fa40d812 | project=p-ecb0497b no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 321 898
+#66 DOIGT project_empty_trash « Vider la corbeille »
+#67 ROUTE dialogue:project_delete_forever_ok | MODE pro | EMPREINTE 7b490979cf | project=p-ecb0497b no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 434 827
+#67 DOIGT project_delete_forever_ok « Vider »
+#68 ROUTE dialogue:projects | MODE pro | EMPREINTE 0bbeb63e02 | project=p-ecb0497b no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 270 900 270 1130
+#68 DOIGT project_p-ecb0497b « Mon premier rythme (copie) »
+#69 ROUTE dialogue:projects | MODE pro | EMPREINTE d51c9dbc35 | project=p-ecb0497b no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 270 900 270 1130
+#69 DOIGT project_p-6c1f8bbf « Mon premier rythme ( (avant la séance) »
+#70 ROUTE dialogue:projects | MODE pro | EMPREINTE d51c9dbc35 | project=p-ecb0497b no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 200 970
+#70 DOIGT project_p-6c1f8bbf « Mon premier rythme ( (avant la séance) »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 3c153da06b | project=p-6c1f8bbf no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 49 1050
+#71 DOIGT tab_Structure « Structure »
+#72 ROUTE tab_Structure | MODE pro | EMPREINTE da9888f283 | project=p-6c1f8bbf no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CUT «   Ce qui joue dans le morceau » ellipsized (« … »)
+#72 LAYOUT CONTRAST « recommencer » 1.63:1 (needs 4.5:1, 14 sp)
+#72 > touche 90 938
+#72 DOIGT thumb_projects « Mes projets »
+#73 ROUTE dialogue:projects | MODE pro | EMPREINTE 1bd28d9888 | project=p-6c1f8bbf no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 270 410
+#73 DOIGT project_new «   Nouveau morceau : style, démo ou vide »
+#74 ROUTE dialogue:new_project | MODE pro | EMPREINTE bc5edeeeba | project=p-6c1f8bbf no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 192 772
+#74 DOIGT one_touch_lofi « Lo-fi hip-hop »
+#75 ROUTE dialogue:mode_step | MODE pro | EMPREINTE cc6d6f9f1a | project=p-6c1f8bbf no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 270 1000
+#75 DOIGT mode_card_pro « Pro »
+#76 ROUTE tab_Structure | MODE pro | EMPREINTE 240a96317a | project=p-25401dbf no tuto
+#76 SON Son : le morceau joue (partie « A »).
+#76 LAYOUT CUT « Si♭  Fa  Ré m  Sol m  Si♭  Fa  Ré m  Sol m » ellipsized (« … »)
+#76 > touche 301 925
+#76 DOIGT thumb_play « Arrêter »
+#77 ROUTE tab_Structure | MODE pro | EMPREINTE 53796d2bc5 | project=p-25401dbf no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « CHAPITRE 1 · LES SONS ET LES MOTIFS » 4.30:1 (needs 4.5:1, 12 sp)
+#77 > glisse 270 600 270 230
+#77 DOIGT rien
+#78 ROUTE tab_Structure | MODE pro | EMPREINTE 1670b85ad9 | project=p-25401dbf no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT CUT « → » wider than its box (by 7.3 dp) + drawn past its parent's edge (across, 26 dp shown of 33)
+#78 LAYOUT CUT « À toi : écoute ce son tout seul, puis décide. » a word split over two lines
+#78 > touche 270 515
+#78 DOIGT guide_bar « Guide »
+#79 ROUTE tab_Structure | MODE pro | EMPREINTE bdb7e706e5 | project=p-25401dbf no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT CUT «  · Le kick : son, motif, où il joue » ellipsized (« … »)
+#79 > glisse 270 790 270 230
+#79 DOIGT song_chords « Accords du morceau »
+#80 ROUTE tab_Structure | MODE pro | EMPREINTE a103a40b18 | project=p-25401dbf no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 390 595
+#80 DOIGT dans:part_0
+#81 ROUTE tab_Structure | MODE pro | EMPREINTE 899555c05b | project=p-25401dbf no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 390 595
+#81 DOIGT dans:part_0
+#82 ROUTE tab_Structure | MODE pro | EMPREINTE a5ad52d427 | project=p-25401dbf no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 187 939
+#82 DOIGT thumb_undo « Annuler la dernière action »
+#83 ROUTE tab_Structure | MODE pro | EMPREINTE 16137ab486 | project=p-25401dbf no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 187 939
+#83 DOIGT thumb_undo « Annuler la dernière action »
+#84 ROUTE tab_Structure | MODE pro | EMPREINTE a2da224248 | project=p-25401dbf no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 200 939
+#84 DOIGT thumb_redo « Rétablir »
+#85 ROUTE tab_Structure | MODE pro | EMPREINTE 16137ab486 | project=p-25401dbf no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 90 938
+#85 DOIGT thumb_projects « Mes projets »
+#86 ROUTE dialogue:projects | MODE pro | EMPREINTE b4ed52b927 | project=p-25401dbf no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT CUT « Lo-fi hip-hop » ellipsized (« … »)
+#86 > touche 244 1108
+#86 DOIGT project_share_song « Partager mon morceau »
+#86 DIALOGUE 0.8 s
+#87 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 9031c1b16f | project=p-25401dbf no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT OVERLAP « Prêt à partager ? » over the touchable « Fermer le panneau » (170 x 89 dp)
+#87 LAYOUT OVERLAP « ↓ La suite » over the touchable « Fermer le panneau » (108 x 34 dp)
+#87 LAYOUT OVERLAP « Nom » over the touchable « Fermer le panneau » (55 x 35 dp)
+#87 > glisse 270 1050 270 300
+#87 DOIGT share_name « Nom »
+#87 DIALOGUE 0.3 s
+#88 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 2aa8dee3e3 | project=p-25401dbf no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CUT « 17 passages · 7 parties différentes » a word split over two lines
+#88 LAYOUT OVERLAP « 3:14 » over the touchable « Fermer le panneau » (77 x 43 dp)
+#88 LAYOUT OVERLAP « 17 passages · 7 parties différentes » over the touchable « Fermer le panneau » (50 x 168 dp)
+#88 LAYOUT OVERLAP « Volume : −12,0, le volume habituel de ton style » over the touchable « Fermer le panneau » (132 x 81 dp)
+#88 LAYOUT OVERLAP «  Écouter » over the touchable « Fermer le panneau » (106 x 37 dp)
+#88 > glisse 270 1100 270 860
+#88 COUVERT « Prêt à partager ? » couvre « Fermer le panneau »
+#88 REFUS doigt couvert : « Prêt à partager ? » couvre « Fermer le panneau »
+BENCH-FLAG where=gesture:glisse n=88 target="#6100 « Fermer le panneau »" found=oui covered_by="Prêt à partager ?" bounds=0,0,540,1170 why=doigt-couvert at=270,1100
+#89 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 8a643dab96 | project=p-25401dbf no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 270 1100 270 860
+#89 COUVERT « Prêt à partager ? » couvre « Fermer le panneau »
+#89 REFUS doigt couvert : « Prêt à partager ? » couvre « Fermer le panneau »
+BENCH-FLAG where=gesture:glisse n=89 target="#6100 « Fermer le panneau »" found=oui covered_by="Prêt à partager ?" bounds=0,0,540,1170 why=doigt-couvert at=270,1100
+#90 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 8a643dab96 | project=p-25401dbf no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 270 1100 270 860
+#90 COUVERT « Prêt à partager ? » couvre « Fermer le panneau »
+#90 REFUS doigt couvert : « Prêt à partager ? » couvre « Fermer le panneau »
+BENCH-FLAG where=gesture:glisse n=90 target="#6100 « Fermer le panneau »" found=oui covered_by="Prêt à partager ?" bounds=0,0,540,1170 why=doigt-couvert at=270,1100
+#91 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 8a643dab96 | project=p-25401dbf no tuto
+#91 SON Son : rien ne joue.
+#91 RIEN NE CHANGE (3 écrans identiques)
+#91 > glisse 270 760 270 200
+#91 COUVERT « Prêt à partager ? » couvre « Fermer le panneau »
+#91 REFUS doigt couvert : « Prêt à partager ? » couvre « Fermer le panneau »
+BENCH-FLAG where=gesture:glisse n=91 target="#6100 « Fermer le panneau »" found=oui covered_by="Prêt à partager ?" bounds=0,0,540,1170 why=doigt-couvert at=270,760
+#92 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 8a643dab96 | project=p-25401dbf no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 400 1020 400 820
+#92 COUVERT « Prêt à partager ? » couvre « Fermer le panneau »
+#92 REFUS doigt couvert : « Prêt à partager ? » couvre « Fermer le panneau »
+BENCH-FLAG where=gesture:glisse n=92 target="#6100 « Fermer le panneau »" found=oui covered_by="Prêt à partager ?" bounds=0,0,540,1170 why=doigt-couvert at=400,1020
+#93 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 8a643dab96 | project=p-25401dbf no tuto
+#93 SON Son : rien ne joue.
+#93 RIEN NE CHANGE (5 écrans identiques)
+#93 BENCH-FLAG where=seat.rien-ne-change want="un écran qui change" saw="5 écrans identiques" waited=209326 screen=dialogue:share_sheet
+#93 BENCH-VERDICT fail where=seat.rien-ne-change why="rien ne change (5 écrans identiques)"
+#93 FIN : rien ne change (5 écrans identiques)

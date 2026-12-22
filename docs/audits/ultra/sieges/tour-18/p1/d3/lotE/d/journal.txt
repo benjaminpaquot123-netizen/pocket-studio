@@ -1,0 +1,458 @@
+#0 SIEGE lang=fr device=tablet11Land font=100 mode=pro theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=382.7 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 1334 547 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE a755a1819c | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 960 635
+#1 DOIGT remix_pick « Choisir une chanson »
+#2 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE dcba381862 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « Plus tard » 2.63:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « Choisir la chanson, puis télécharger le modèle » 1.54:1 (needs 4.5:1, 14 sp)
+#2 > touche 1070 741
+#2 DOIGT remix_model_ask_ok « Choisir la chanson, puis télécharger le  »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 84358e3cbb | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 60
+#4 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 4ad1c52961 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Dans un morceau existant » 2.61:1 (needs 3.0:1, 14 sp)
+#4 LAYOUT CONTRAST « Conseillé » 3.69:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « Faire un morceau à partir de cette chanson » 2.61:1 (needs 3.0:1, 14 sp)
+#4 > touche 960 430
+#4 DOIGT remix_dest_new « Dans un nouveau morceau »
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE 9db7ed0dc8 | project=p-3e163508 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#5 LAYOUT CONTRAST « Chanson : Ma chanson préférée » 3.41:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « Effets » 4.30:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#5 > touche 1149 621
+#5 DOIGT listen_3a02635f77d71cd9a979f25b «  Écouter »
+#6 ROUTE tab_Sons | MODE pro | EMPREINTE e2e8e8c107 | project=p-3e163508 no tuto
+#6 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse, les autres sons et la voix (0:01 / 0:40) — la voix ne chante pas à cet instant.
+#6 > touche 1020 1017
+#6 DOIGT remix_cut_thumb «  Découper la chanson »
+#7 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 2c5b7e018e | project=p-3e163508 no tuto
+#7 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse, les autres sons et la voix (0:03 / 0:40) — la voix ne chante pas à cet instant.
+#7 > touche 1140 51
+#7 DOIGT cut_play « Écouter depuis la ligne orange »
+#8 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 737c8fe5e8 | project=p-3e163508 no tuto
+#8 SON Son : un bout de la chanson joue : la voix seule, 36,0 s.
+#8 > touche 328 726
+#8 DOIGT cut_stem_0 « Batterie »
+#9 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 6eb068796b | project=p-3e163508 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 192 726
+#9 DOIGT cut_stem_3 « Voix »
+#10 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 23ba72da82 | project=p-3e163508 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 373 534
+#10 DOIGT cut_auto « Coupes : Un bout »
+#11 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE b5ec11c802 | project=p-3e163508 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 222 690
+#11 DOIGT cut_auto_1 « Phrases »
+#12 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 31136e443c | project=p-3e163508 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « 0:03.0 » 2.38:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 0:02.0 » 4.40:1 (needs 4.5:1, 14 sp)
+#12 LAYOUT CONTRAST « 0:04.0 » 3.70:1 (needs 4.5:1, 14 sp)
+#12 > touche 308 667
+#12 DOIGT cut_piece_play_0 « Voix 1 »
+#13 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 0d57d61087 | project=p-3e163508 no tuto
+#13 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#13 LAYOUT CONTRAST « 0:03.0 » 3.56:1 (needs 4.5:1, 14 sp)
+#13 > touche 1086 660
+#13 DOIGT scroll_hint « ↓ 6 autres »
+#14 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 6e8c8daa71 | project=p-3e163508 no tuto
+#14 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#14 LAYOUT CONTRAST « 0:03.0 » 3.27:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT CONTRAST « 0:03.0 » 3.42:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT CONTRAST « 0:04.0 » 4.16:1 (needs 4.5:1, 14 sp)
+#14 > touche 660 507
+#14 DOIGT cut_piece_play_1 « Voix 2 »
+#15 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 5d6fa8717a | project=p-3e163508 no tuto
+#15 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#15 LAYOUT CONTRAST « 0:02.0 » 4.13:1 (needs 4.5:1, 14 sp)
+#15 > touche 1012 507
+#15 DOIGT cut_piece_play_2 « Voix 3 »
+#16 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE eb4739b564 | project=p-3e163508 no tuto
+#16 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#16 LAYOUT CONTRAST « 0:04.0 » 3.91:1 (needs 4.5:1, 14 sp)
+#16 > touche 308 633
+#16 DOIGT cut_piece_play_3 « Voix 4 »
+#17 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 2a3bd2ba51 | project=p-3e163508 no tuto
+#17 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#17 LAYOUT CONTRAST « 0:03.0 » 2.98:1 (needs 4.5:1, 14 sp)
+#17 > touche 1012 633
+#17 DOIGT cut_piece_play_5 « Voix 6 »
+#18 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 071d5d100c | project=p-3e163508 no tuto
+#18 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#18 LAYOUT CONTRAST « 0:04.0 » 3.57:1 (needs 4.5:1, 14 sp)
+#18 > glisse 816 232 730 232
+#18 DOIGT rien
+#19 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 31f9d33c73 | project=p-3e163508 no tuto
+#19 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#19 LAYOUT CONTRAST « 0:02.5 » 3.27:1 (needs 4.5:1, 14 sp)
+#19 > touche 442 486
+#19 DOIGT cut_piece_0 « Bout 1 »
+#20 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 7df4201c1c | project=p-3e163508 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « 0:03.0 » 3.18:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT CONTRAST « 0:02.0 » 4.27:1 (needs 4.5:1, 14 sp)
+#20 LAYOUT CONTRAST « 0:04.0 » 3.79:1 (needs 4.5:1, 14 sp)
+#20 > touche 1146 486
+#20 DOIGT cut_piece_2 « Bout 3 »
+#21 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE b6a9277714 | project=p-3e163508 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 1146 612
+#21 DOIGT cut_piece_5 « Bout 6 »
+#22 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 373c339dd9 | project=p-3e163508 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 320 990
+#22 DOIGT cut_to_pads « Sur un pad »
+#23 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE ba3ae25427 | project=p-3e163508 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 60 310
+#23 DOIGT tab_Live « Live »
+#24 ROUTE live_side_by_side/tab_Live | MODE pro | EMPREINTE 234cddb70d | project=p-3e163508 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « Effets » 4.37:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST «  Tout couper » 4.37:1 (needs 4.5:1, 14 sp)
+#24 > touche 1283 621
+#24 DOIGT live_pad_0 « Voix 1 »
+#25 ROUTE live_side_by_side/tab_Live | MODE pro | EMPREINTE bc50ea406e | project=p-3e163508 no tuto
+#25 SON Son : le pad live 1 joue en boucle.
+#25 > touche 1455 621
+#25 DOIGT live_pad_1 « Voix 2 »
+#26 ROUTE live_side_by_side/tab_Live | MODE pro | EMPREINTE b932813be7 | project=p-3e163508 no tuto
+#26 SON Son : les pads live 1, 2 jouent en boucle.
+#26 > touche 1627 621
+#26 DOIGT live_pad_2 « Voix 3 »
+#27 ROUTE live_side_by_side/tab_Live | MODE pro | EMPREINTE 911297df22 | project=p-3e163508 no tuto
+#27 SON Son : les pads live 1, 2, 3 jouent en boucle.
+#27 > touche 1780 351
+#27 DOIGT live_stop_all «  Tout couper »
+#28 ROUTE live_side_by_side/tab_Live | MODE pro | EMPREINTE 234cddb70d | project=p-3e163508 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT CONTRAST «  Tout couper » 3.65:1 (needs 4.5:1, 14 sp)
+#28 > touche 60 136
+#28 DOIGT tab_Sons « Sons »
+#29 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 086449026a | project=p-3e163508 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 700 405 700 650
+#29 DOIGT rien
+#30 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 75874e08f1 | project=p-3e163508 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Voix 1 » 2.01:1 (needs 3.0:1, 14 sp)
+#30 LAYOUT CONTRAST « Voix 3 » 2.45:1 (needs 3.0:1, 14 sp)
+#30 > touche 690 330
+#30 DOIGT rien
+#31 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 23125dd4fa | project=p-3e163508 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 1140 51
+#31 DOIGT cut_play « Écouter depuis la ligne orange »
+#32 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE be6633eb7e | project=p-3e163508 no tuto
+#32 SON Son : un bout de la chanson joue : la voix seule, 18,9 s.
+#32 > touche 1140 51
+#32 DOIGT cut_play « Arrêter »
+#33 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 23125dd4fa | project=p-3e163508 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 680 330
+#33 DOIGT rien
+#34 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 23125dd4fa | project=p-3e163508 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 514 486
+#34 DOIGT cut_start « Début »
+#35 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 49a8aa6fa9 | project=p-3e163508 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 550 330
+#35 DOIGT rien
+#36 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 49a8aa6fa9 | project=p-3e163508 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 706 486
+#36 DOIGT cut_end « Fin »
+#37 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE fed9975345 | project=p-3e163508 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 898 486
+#37 DOIGT cut_remove « Enlever »
+#38 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 4b28677f54 | project=p-3e163508 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « 0:02.0 » 2.38:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « 0:03.0 » 4.40:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « 0:02.0 » 3.78:1 (needs 4.5:1, 14 sp)
+#38 > touche 1146 714
+#38 DOIGT rien
+#39 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 4b28677f54 | project=p-3e163508 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 1146 756
+#39 DOIGT cut_undo
+#40 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 2a848eb250 | project=p-3e163508 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « TES BOUTS · 6 » 1.41:1 (needs 4.5:1, 12 sp)
+#40 LAYOUT CONTRAST « ? » 1.29:1 (needs 4.5:1, 12 sp)
+#40 LAYOUT CONTRAST « Tout choisir » 1.34:1 (needs 4.5:1, 14 sp)
+#40 > touche 1033 813
+#40 DOIGT cut_shelved_see « Voir »
+#41 ROUTE workshop/tab_Sons | MODE pro | EMPREINTE 96b0cac64b | project=p-3e163508 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 174 36
+#41 DOIGT workshop_back
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 03986a2eb6 | project=p-3e163508 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 1020 1017
+#42 DOIGT remix_cut_thumb «  Découper la chanson »
+#43 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 1abc2fd389 | project=p-3e163508 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 540 330
+#43 DOIGT rien
+#44 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 1abc2fd389 | project=p-3e163508 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 706 486
+#44 DOIGT cut_end « Fin »
+#45 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 1569fff5b3 | project=p-3e163508 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 898 486
+#45 DOIGT cut_remove « Enlever »
+#46 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE cfbed474b7 | project=p-3e163508 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « 0:02.5 » 4.44:1 (needs 4.5:1, 14 sp)
+#46 > touche 1146 756
+#46 DOIGT cut_undo
+#47 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 3180628016 | project=p-3e163508 no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 660 560 660 330
+#47 DOIGT rien
+#48 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE b3da16f854 | project=p-3e163508 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « 0:02.0 » 3.42:1 (needs 4.5:1, 14 sp)
+#48 > touche 1146 445
+#48 DOIGT cut_piece_2 « Bout 3 »
+#49 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 73b7852ea6 | project=p-3e163508 no tuto
+#49 SON Son : rien ne joue.
+#49 > glisse 660 364 660 590
+#49 DOIGT rien
+#50 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d286a897e8 | project=p-3e163508 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 515 330
+#50 DOIGT rien
+#51 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d286a897e8 | project=p-3e163508 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 706 486
+#51 DOIGT cut_end « Fin »
+#52 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE b2b635b3a0 | project=p-3e163508 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 898 486
+#52 DOIGT cut_remove « Enlever »
+#53 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 947e86b972 | project=p-3e163508 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « 0:02.0 » 4.09:1 (needs 4.5:1, 14 sp)
+#53 LAYOUT CONTRAST « 0:01.5 » 3.98:1 (needs 4.5:1, 14 sp)
+#53 > touche 1146 756
+#53 DOIGT cut_undo
+#54 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 3471c53281 | project=p-3e163508 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « TES BOUTS · 6 » 1.74:1 (needs 4.5:1, 12 sp)
+#54 LAYOUT CONTRAST « ? » 1.58:1 (needs 4.5:1, 12 sp)
+#54 LAYOUT CONTRAST « Tout choisir » 1.49:1 (needs 4.5:1, 14 sp)
+#54 > touche 660 990
+#54 DOIGT cut_to_track « Dans le morceau »
+#55 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 686c86d008 | project=p-3e163508 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 1033 813
+#55 DOIGT cut_message_see « Voir »
+#56 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE 03e8235035 | project=p-3e163508 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#56 LAYOUT CUT « chanson · 4 pistes » ellipsized (« … »)
+#56 LAYOUT CONTRAST « Suivre » 4.06:1 (needs 4.5:1, 14 sp)
+#56 > touche 1796 42
+#56 DOIGT top_song « Jouer le morceau »
+#57 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE e5db260943 | project=p-3e163508 no tuto
+#57 SON Son : le morceau joue (partie « A ») ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#57 > attends 5
+#58 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE e3cdf39f87 | project=p-3e163508 no tuto
+#58 SON Son : le morceau joue (partie « A ») ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#58 > touche 1796 42
+#58 DOIGT top_song « Arrêter »
+#59 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE 03e8235035 | project=p-3e163508 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 960 1104
+#59 DOIGT guide_bar « Guide »
+#60 ROUTE tab_Structure | MODE pro | EMPREINTE 95c484e10c | project=p-3e163508 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CUT « La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » ellipsized (« … »)
+#60 LAYOUT CONTRAST « POUR COMMENCER » 4.30:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « Choisir une batterie » 3.95:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « LE PLAN » 1.58:1 (needs 4.5:1, 12 sp)
+#60 > touche 1590 1110
+#60 DOIGT guide_more_below « ↓ La suite »
+#61 ROUTE tab_Structure | MODE pro | EMPREINTE 6d34e7ea07 | project=p-3e163508 no tuto
+#61 SON Son : rien ne joue.
+#61 > glisse 1590 1000 1590 300
+#61 DOIGT guide_stage_6 « 0/6 »
+#62 ROUTE tab_Structure | MODE pro | EMPREINTE 6d34e7ea07 | project=p-3e163508 no tuto
+#62 SON Son : rien ne joue.
+#62 > glisse 1590 1000 1590 300
+#62 DOIGT guide_stage_6 « 0/6 »
+#63 ROUTE tab_Structure | MODE pro | EMPREINTE 6d34e7ea07 | project=p-3e163508 no tuto
+#63 SON Son : rien ne joue.
+#63 RIEN NE CHANGE (3 écrans identiques)
+#63 > touche 1590 180
+#63 DOIGT guide_bar « Guide »
+#64 ROUTE timeline_grid/tab_Structure | MODE pro | EMPREINTE 03e8235035 | project=p-3e163508 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 60 280
+#64 DOIGT tab_Sons « Sons »
+#65 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 76102d5a87 | project=p-3e163508 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 1066 714
+#65 DOIGT help_Coupes et aimant « Qu'est-ce que « Coupes et aimant » ? »
+#65 AIDE help_Coupes
+#66 ROUTE dialogue:« Coupes et aimant » | MODE pro | EMPREINTE 982c8538a0 | project=p-3e163508 no tuto
+#66 SON Son : rien ne joue.
+#66 > retour
+#66 RETOUR
+#67 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 76102d5a87 | project=p-3e163508 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 360 714
+#67 DOIGT cut_auto « Coupes : Phrases »
+#68 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 3c13d8b2b9 | project=p-3e163508 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 222 1014
+#68 DOIGT cut_auto_3 « Mesures »
+#69 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 7b8e4f72ac | project=p-3e163508 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 1146 714
+#69 DOIGT rien
+#70 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 0cefcd1531 | project=p-3e163508 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « 0:02.0 » 3.94:1 (needs 4.5:1, 14 sp)
+#70 > touche 1146 756
+#70 DOIGT cut_undo
+#71 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c9501701c5 | project=p-3e163508 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 360 756
+#71 DOIGT rien
+#72 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c9501701c5 | project=p-3e163508 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 360 714
+#72 DOIGT cut_auto « Coupes : Mesures »
+#73 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 3c13d8b2b9 | project=p-3e163508 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 222 798
+#73 DOIGT cut_auto_0 « Un bout »
+#74 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 23ba72da82 | project=p-3e163508 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 1140 51
+#74 DOIGT cut_play « Écouter depuis la ligne orange »
+#75 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 737c8fe5e8 | project=p-3e163508 no tuto
+#75 SON Son : un bout de la chanson joue : la voix seule, 36,0 s.
+#75 > touche 1140 51
+#75 DOIGT cut_play « Arrêter »
+#76 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 23ba72da82 | project=p-3e163508 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 834 351 700 351
+#76 DOIGT rien
+#77 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 0707da00ca | project=p-3e163508 no tuto
+#77 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#77 > touche 925 630
+#77 DOIGT cut_span_play « Arrêter »
+#78 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 301be23b01 | project=p-3e163508 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 320 852
+#78 DOIGT cut_to_pads « Sur un pad »
+#79 ROUTE dialogue:cut_pads_again | MODE pro | EMPREINTE 8cb393156b | project=p-3e163508 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT CONTRAST « Annuler » 3.60:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « Envoyer encore » 3.60:1 (needs 4.5:1, 14 sp)
+#79 > touche 360 534
+#79 DOIGT rien
+#80 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 301be23b01 | project=p-3e163508 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 360 534
+#80 DOIGT cut_auto « Coupes : Un bout »
+#81 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE b5ec11c802 | project=p-3e163508 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 222 870
+#81 DOIGT rien
+#82 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE b5ec11c802 | project=p-3e163508 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 162 51
+#82 DOIGT rien
+#83 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 301be23b01 | project=p-3e163508 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 60 541
+#83 DOIGT rien
+#84 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 301be23b01 | project=p-3e163508 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 360 534
+#84 DOIGT cut_auto « Coupes : Un bout »
+#85 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE b5ec11c802 | project=p-3e163508 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 222 690
+#85 DOIGT cut_auto_1 « Phrases »
+#86 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 10a97c5af7 | project=p-3e163508 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 162 51
+#86 DOIGT cut_close
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 9a45a439d0 | project=p-3e163508 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 60 397
+#87 DOIGT tab_Mix « Mix »
+#88 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 20d21c1930 | project=p-3e163508 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#88 LAYOUT CONTRAST « LES 4 PISTES DE MA CHANSON PRÉFÉRÉE » 3.52:1 (needs 4.5:1, 12 sp)
+#88 > touche 60 541
+#88 DOIGT tab_Plus « Plus »
+#89 ROUTE plus/tab_Plus | MODE pro | EMPREINTE ad650a7d7e | project=p-3e163508 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 375 216
+#89 DOIGT plus_home « Accueil »
+#90 ROUTE launch | MODE pro | EMPREINTE 386620e5de | project=p-3e163508 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 1578 1086
+#90 DOIGT scroll_hint « ↓ 3 autres »
+#91 ROUTE launch | MODE pro | EMPREINTE 14b8e8b686 | project=p-3e163508 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 1334 547
+#91 DOIGT launch_remix « Remix »
+#92 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 052f24e576 | project=p-3e163508 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 74 36
+#92 DOIGT remix_home_back «  Retour »
+#93 ROUTE launch | MODE pro | EMPREINTE 386620e5de | project=p-3e163508 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 633 241
+#93 DOIGT launch_continue « Continuer »
+#94 ROUTE plus/tab_Plus | MODE pro | EMPREINTE ad650a7d7e | project=p-3e163508 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 60 280
+#94 DOIGT tab_Sons « Sons »
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 9a45a439d0 | project=p-3e163508 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 1020 1017
+#95 DOIGT remix_cut_thumb «  Découper la chanson »
+#96 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE ef395749ce | project=p-3e163508 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 360 714
+#96 DOIGT cut_auto « Coupes : Phrases »
+#97 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 3c13d8b2b9 | project=p-3e163508 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 222 1014
+#97 DOIGT cut_auto_3 « Mesures »
+#98 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 2c19650029 | project=p-3e163508 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 1146 672
+#98 DOIGT cut_undo
+#99 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE be7d63ade0 | project=p-3e163508 no tuto
+#99 SON Son : rien ne joue.
+#99 > fin
+#99 BENCH-VERDICT ok where=seat.fin
+#99 FIN : fin

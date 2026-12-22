@@ -1,0 +1,10 @@
+Écran 13 (540x1170)
+texte « BenStudio » @ 201,92
+texte « Que veux-tu faire ? » @ 270,219
+bouton ✓ « Continuer Pro Mon premier rythme Boucle de 1 mes. Sauvegardé il y a 1 min » → @ 270,610
+bouton (étincelles) → « Nouveau morceau Un style en une touche, ou « Fais-moi un morceau ». » [coupé] @ 270,971
+bouton « ↓ 8 autres » @ 391,1056
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

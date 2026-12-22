@@ -1,0 +1,20 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+timeline_screen/tab_Structure
+console/tab_Mix
+live_grid/tab_Live
+tab_Sons
+plus/tab_Plus
+settings/tab_Plus
+settings
+dialogue:mode_switch
+recette/tab_Plus
+dialogue:« الإبلاغ عن مشكلة »
+dialogue:retours_menu_send
+dialogue:« أرسل ملاحظاتي · notes.zip »
+help_page/tab_Plus
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« شارك أغنيتي · Disco-funk-الأغن »
+dialogue:share_bilan

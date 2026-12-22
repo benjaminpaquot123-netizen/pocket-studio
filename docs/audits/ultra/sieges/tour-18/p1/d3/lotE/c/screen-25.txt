@@ -1,0 +1,7 @@
+Écran 25 (588x1278)
+texte « Dosyayı paylaş · İlk-ritmim-şarkı-streaming-20261222-145342.m4a · 1 » @ 294,460
+bouton « WhatsApp » @ 294,543
+bouton « Messages » @ 294,615
+bouton « Gmail » @ 294,687
+bouton « Drive » @ 294,759
+bouton « Files » @ 294,831

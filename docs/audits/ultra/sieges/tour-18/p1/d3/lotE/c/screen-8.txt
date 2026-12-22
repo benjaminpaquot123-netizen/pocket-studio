@@ -1,0 +1,52 @@
+Écran 8 (588x1278)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « bu bölüm » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « A ölçü 1/2 » ▾ @ 218,114
+bouton (flèches en boucle) [état « kapalı »] @ 462,114
+bouton « ? » @ 543,114
+bouton (casque) « Acid 303 üzerinde solo açık Hepsini kapat » @ 294,174
+texte « Seviyeler » @ 86,256
+bouton « ? » @ 157,255
+icône (étincelles) «  Pad efektleri » @ 458,256
+texte « Seviye için bir fader'ı kaydır; efektleri ve eğrileri için bir kanalın adına dokun. » @ 294,310
+texte « Davul » @ 84,395
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 57,478
+bouton (casque) [état « kapalı »] @ 111,478
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,569] @ 84,649
+texte « +0,0 » @ 84,800
+texte « Acid 303 » @ 204,395
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 177,478
+bouton (casque) [allumé, état « açık »] @ 231,478
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,569] @ 204,649
+texte « +0,0 » @ 204,800
+texte « Synth » @ 324,395
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 297,478
+bouton (casque) [état « kapalı »] @ 351,478
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,569] @ 324,649
+texte « +0,0 » @ 324,800
+texte « Remix » @ 444,395
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 417,478
+bouton (casque) [état « kapalı »] @ 471,478
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,569] @ 444,649
+texte « +0,0 » @ 444,800
+bouton › « Seslerini göster » @ 84,873
+image (courbe) @ 0,0
+bouton (boussole) « Rehber  · Bir melodi ekle 23 % » ⌃ [état « daraltıldı »] @ 294,990
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 147,1062
+icône ↷ « Yinele » [désactivé] @ 240,1062
+bouton ▶ « şarkı » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Paylaş » @ 531,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

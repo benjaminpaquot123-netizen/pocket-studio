@@ -1,0 +1,28 @@
+Écran 40 (588x1278)
+dessin @ 294,98
+texte « Paylaşmaya hazır mısın? » @ 224,155
+icône ✕ @ 522,176
+bouton « ↓ Devamı aşağıda » @ 142,200
+champ « Ad » contenu « İlk ritmim » @ 294,285
+icône ✕ @ 522,292
+texte « 0:06 » @ 66,372
+texte « 2 bölüm » @ 157,377
+bouton ▶ «  Dinle » @ 479,407
+texte « Seviye: −8,0, yüksek, kulüp müziği gibi » @ 209,405
+texte « ayrıntılar » @ 291,441
+bouton « ? » @ 366,440
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,516
+bouton « Streaming » @ 322,606
+bouton « Kulüp » [sélectionné] @ 462,606
+texte « Hedef ses yüksekliği » @ 133,606
+bouton « Otomatik (stil) » @ 128,687
+bouton « Kapalı » @ 292,687
+bouton « ? » @ 379,687
+texte (rond coché) « Her şey hazır: unutulmuş solo yok, susturulmuş kanal yok. » @ 294,771
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,873
+bouton « WAV · en yüksek kalite » @ 170,954
+image (i dans un rond) @ 42,1041
+texte « "Ma chanson préférée" sahiplerine aittir: bu remiksi kişisel kullanım için sakla. » @ 310,1041
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

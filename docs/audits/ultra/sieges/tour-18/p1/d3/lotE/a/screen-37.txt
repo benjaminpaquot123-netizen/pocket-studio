@@ -1,0 +1,35 @@
+Écran 37 (588x1278)
+icône (dossier ouvert) ✓ « Disco / funk تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « دروب 2 المازورة 46/96 » ▾ @ 353,126
+bouton « 116  BPM » @ 515,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+bouton ← « المزيد  · قائمة الاختبار » @ 294,204
+texte « Mode : peu importe. 1. Accueil › Pad Live. 2. Trouve la colonne des effets (les grosses cases d'effets sur le côté). 3. Pose le doigt en haut de la colonne et glisse vers le bas, sans lever le doigt. Réponse : « la colonne défile » ou « un effet s'est déclenché ». » [coupé] @ 294,266
+bouton « ✅ يعمل » @ 480,340
+bouton « ❌ مشكلة » @ 343,340
+texte « « ■ Tout » de la vue Live » @ 397,460
+texte « Mode : Pro. 1. Ouvre un projet avec plusieurs pistes remplies. 2. Onglet « Live » en bas (la grille de cases). 3. Touche deux cases pour lancer deux briques ; attends qu'elles jouent. 4. Touche « ■ Tout » (en bas de la grille). Réponse : « tout s'arrête » ou « quelque chose joue encore ». » @ 294,598
+bouton « ✅ يعمل » @ 480,754
+bouton « ❌ مشكلة » @ 343,754
+texte « Changer de partie pendant la lecture » @ 327,874
+texte « Mode : Pro. 1. Ouvre un projet qui a au moins deux parties, A et B, différentes. 2. Lance la musique sur la partie A (gros ▶). 3. Pendant que ça joue, ouvre le menu des parties (en haut, le nom de la partie) et choisis B. Réponse : « on passe sur B » (le son change) ou « on reste sur A ». » [coupé] @ 294,927
+bouton (boussole) « المرشد  · الطبل الكبير: الصوت، النمط، أين يُعزف 28 % » ⌃ [état « مطويّ »] @ 294,986
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ■ « الأغنية » @ 255,1060
+texte « 116 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » [sélectionné] @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

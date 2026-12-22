@@ -1,0 +1,43 @@
+Écran 48 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « 简单 » @ 332,42
+icône ● @ 412,42
+bouton ▶ « 这个段落 » @ 489,42
+bouton « 165 速度 » @ 46,123
+icône (flèches en boucle) « 律动 循环中 第 4/8 小节 » @ 197,123
+bouton « ? » @ 495,123
+bouton « 鼓 更换音色 » › [coupé] @ 195,197
+bouton ▶ [coupé] @ 387,191
+icône (curseurs) [coupé] @ 462,188
+bouton « 贝斯 更换音色 » › @ 195,307
+bouton ▶ @ 387,307
+icône (curseurs) @ 462,307
+bouton « Pad 更换音色 » › [coupé] @ 195,414
+bouton ▶ [coupé] @ 387,420
+icône (curseurs) [coupé] @ 462,423
+bouton (boussole) « 向导  · 录一段旋律 32 % » ⌄ [état « 已打开 »] @ 270,484
+texte « 开始 » @ 270,567
+texte « 录一段旋律 » @ 134,624
+texte « 点“● 录下我的旋律”，弹几个音：键盘始终在音阶里，不会弹错音。 » @ 270,705
+texte « → » @ 61,785
+texte « 轮到你了：点“打开键盘”。 » @ 261,784
+bouton « ↗ 打开键盘 » [coupé] @ 270,831
+texte « ↓ 下面还有 » @ 134,874
+texte « ↓ 选项 » @ 405,874
+icône ↶ « 撤销 » @ 64,944
+image ↷ @ 164,928
+bouton ■ « 歌曲 » @ 264,944
+texte « 165 速度 » @ 370,944
+icône ⋮ « 更多 » @ 476,944
+onglet (lignes et note) « 我的歌曲 » [sélectionné] @ 49,1047
+onglet (quatre carrés) « 节奏 » @ 160,1047
+onglet (touches de piano) « 键盘 » @ 271,1047
+onglet (curseurs) « 混音 » @ 381,1047
+onglet (trois points reliés) « 分享 » @ 491,1047
+bouton ✓ @ 270,42
+texte « 取消 » @ 469,42
+texte « 已完成：保留这个声音。 » @ 245,42
+texte « ●  REC » @ 311,1140
+texte « ✎  记一笔 » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 137,1140

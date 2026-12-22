@@ -1,0 +1,7 @@
+Écran 90 (588x1278)
+texte « شارك أغنيتي · Disco-funk-الأغنية-20261222-145620.m4a » @ 294,460
+bouton « WhatsApp » @ 294,548
+bouton « Messages » @ 294,620
+bouton « Gmail » @ 294,692
+bouton « Drive » @ 294,764
+bouton « Files » @ 294,836

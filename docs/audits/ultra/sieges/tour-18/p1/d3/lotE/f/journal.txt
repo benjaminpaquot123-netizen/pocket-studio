@@ -1,0 +1,557 @@
+#0 SIEGE lang=ko device=tablet11Land font=130 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=1.1 simule_s=2.4 jvm_s=273.9 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE c7246613b9 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 633 313
+#1 DOIGT launch_continue « 계속 »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 703afdcbbd | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 915 203
+#2 DOIGT track_add «  트랙 »
+#3 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 3b529af5df | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « Acid 303 » 3.19:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « 애시드 하우스의 끽끽대는 베이스, 한 칸씩 » 2.66:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « 멜로디 (리드) » 4.28:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « 작은 멜로디용 높은 소리 » 2.73:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « 코드 (패드) » 2.41:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « 베이스 » 3.52:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « 노트 사이를 미끄러지는 트랩 베이스 » 2.75:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « 아르페지오 » 3.27:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « 코드를 누르고 있으면: 음을 하나씩 » 2.55:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « 빈 트랙 (기본 사운드) » 2.04:1 (needs 4.5:1, 14 sp)
+#3 > touche 960 468
+#3 DOIGT track_add_melody « 멜로디 (리드) »
+#4 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e3b69db413 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 502 591
+#4 DOIGT source_sampled « 샘플 »
+#5 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 9918d9af8e | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 1200 690 1200 440
+#5 DOIGT rien (texte « 어떤 소리든, 1초짜리 목소리도 돼요: 건반마다 더 낮게 또는 더 높게  »)
+#6 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dc2418f3a8 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 585 525
+#6 DOIGT sampled_choose «   라이브러리 »
+#6 DIALOGUE 0.4 s
+#7 ROUTE dialogue:library | MODE pro | EMPREINTE 8f51685f81 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#7 > touche 960 319
+#7 DOIGT library_search « 사운드 찾기 (스네어, 콩가, 사이렌…) »
+#7 DIALOGUE 0.3 s
+#8 ROUTE dialogue:library | MODE pro | EMPREINTE 8f51685f81 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > ecris 스네어
+#8 DIALOGUE 0.3 s
+#9 ROUTE dialogue:library | MODE pro | EMPREINTE 45192378db | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > ecris 콩가
+#9 DIALOGUE 0.2 s
+#10 ROUTE dialogue:library | MODE pro | EMPREINTE 9832f1db4b | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > ecris 사이렌
+#10 DIALOGUE 0.2 s
+#11 ROUTE dialogue:library | MODE pro | EMPREINTE a2cce3f115 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > ecris 목소리
+#11 DIALOGUE 0.2 s
+#12 ROUTE dialogue:library | MODE pro | EMPREINTE de7c8ca82d | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 1422 319
+#12 DOIGT dans:library_search
+#12 DIALOGUE 0.3 s
+#13 ROUTE dialogue:library | MODE pro | EMPREINTE 8f51685f81 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > ecris 콩가
+#13 DIALOGUE 0.3 s
+#14 ROUTE dialogue:library | MODE pro | EMPREINTE 5210fb1e6a | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 1422 319
+#14 DOIGT dans:library_search
+#14 DIALOGUE 0.2 s
+#15 ROUTE dialogue:library | MODE pro | EMPREINTE 8f51685f81 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > ecris 사이렌
+#15 DIALOGUE 0.2 s
+#16 ROUTE dialogue:library | MODE pro | EMPREINTE 8ad38c8cbe | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « Acid techno » 2.94:1 (needs 4.5:1, 16 sp)
+#16 > touche 1422 319
+#16 DOIGT dans:library_search
+#16 DIALOGUE 0.3 s
+#17 ROUTE dialogue:library | MODE pro | EMPREINTE 8f51685f81 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > ecris 목소리
+#17 DIALOGUE 0.3 s
+#18 ROUTE dialogue:library | MODE pro | EMPREINTE db3db41fdb | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 800 534
+#18 DOIGT library_result_1 « “Go!” »
+#18 DIALOGUE 0.4 s
+#19 ROUTE dialogue:library | MODE pro | EMPREINTE 75d546f423 | project=projet-1 no tuto
+#19 SON Son : un son de la bibliothèque joue (écoute).
+#19 > touche 1383 534
+#19 DOIGT library_result_use_1 « 넣기 »
+#19 DIALOGUE 0.4 s
+#20 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4814288a8f | project=projet-1 no tuto
+#20 SON Son : 1 note du synthé.
+#20 > touche 582 1050
+#20 DOIGT key_72 « C 5 »
+#21 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1ae79b8be1 | project=projet-1 no tuto
+#21 SON Son : 1 note du synthé.
+#21 > touche 1848 572
+#21 DOIGT root_up
+#22 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 81016f4421 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 1200 690 1200 440
+#22 DOIGT rien
+#23 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 96671c593b | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 423 418
+#23 DOIGT help_글라이드 « “글라이드”란 뭘까요? »
+#23 AIDE help_
+#24 ROUTE dialogue:« 글라이드 » | MODE pro | EMPREINTE a625d82c73 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > retour
+#24 RETOUR
+#25 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 96671c593b | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 274 418
+#25 DOIGT sampled_glide « 글라이드 (808) »
+#26 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d4a0a23c87 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 407 604 700 604
+#26 DOIGT sampled_glide_time « 글라이드 시간 »
+#27 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 988c9d8701 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 506 418
+#27 DOIGT sampled_loop « 루프 »
+#28 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b74b1a9b6f | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 1200 660 1200 400
+#28 DOIGT rien (texte « 어택 »)
+#29 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5a9d655492 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 162 493 350 493
+#29 DOIGT sampled_attack « 어택 »
+#30 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ba6ed52a0a | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 333 630 700 630
+#30 DOIGT sampled_release « 릴리스 »
+#31 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6e42be0f5c | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 1200 560 1200 380
+#31 DOIGT rien (texte « 릴리스 »)
+#32 ROUTE synth/tab_Sons | MODE pro | EMPREINTE bbd8e1c3ed | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 1020 599 1200 599
+#32 DOIGT sampled_gain « 볼륨 »
+#33 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 12e01abfb8 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 582 1050
+#33 DOIGT key_72 « C 5 »
+#34 ROUTE synth/tab_Sons | MODE pro | EMPREINTE eedb9aacae | project=projet-1 no tuto
+#34 SON Son : 1 note du synthé.
+#34 > glisse 1200 660 1200 380
+#34 DOIGT rien
+#35 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7460afc3dd | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 톱니파 · 길게 » 4.02:1 (needs 4.5:1, 12 sp)
+#35 > touche 294 291
+#35 DOIGT mode_notes « 노트 »
+#36 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 83e41e302c | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 300 1041
+#36 DOIGT rien
+#37 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 626dafa455 | project=projet-1 no tuto
+#37 SON Son : 1 note du synthé.
+#37 > touche 670 873
+#37 DOIGT rien
+#38 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2e2f2d80d7 | project=projet-1 no tuto
+#38 SON Son : 1 note du synthé.
+#38 > touche 1050 957
+#38 DOIGT rien
+#39 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 12540d8253 | project=projet-1 no tuto
+#39 SON Son : 1 note du synthé.
+#39 > touche 1440 1083
+#39 DOIGT rien
+#40 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 247a5bc411 | project=projet-1 no tuto
+#40 SON Son : 1 note du synthé.
+#40 > touche 1719 42
+#40 DOIGT top_play « 이 파트 재생 »
+#41 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4ea47fb9f4 | project=projet-1 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > attends 4
+#42 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4ea47fb9f4 | project=projet-1 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 1719 42
+#42 DOIGT top_play « 정지 »
+#43 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f7eccf9cff | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 1240 203
+#43 DOIGT track_effects « 이펙트 »
+#44 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE d0424710fb | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « 로파이 » 2.47:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « 스크리밍 리드 » 1.53:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « 멀리 » 1.79:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « 분위기에 손가락을 대고 있으면 들리고, 떼면 원래 소리로 돌아와요. » 1.26:1 (needs 4.5:1, 13 sp)
+#44 LAYOUT CONTRAST « XY 패드, 위아래: » 1.29:1 (needs 4.5:1, 13 sp)
+#44 LAYOUT CONTRAST « ? » 1.28:1 (needs 4.5:1, 12 sp)
+#44 LAYOUT CONTRAST « 모션 » 1.42:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « ↑ 멀리 » 1.42:1 (needs 4.5:1, 12 sp)
+#44 LAYOUT CONTRAST « 닫기 » 2.89:1 (needs 4.5:1, 14 sp)
+#44 > touche 1146 555
+#44 DOIGT fx_preset_dream « 드림 »
+#45 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 8e31de51b4 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « 40% » 3.00:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 스페이스 » 1.79:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 60% » 1.79:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 대상: 리드 » 3.18:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 즐겨찾기 » 3.18:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 앰비언스 » 1.29:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 색상 » 1.29:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 더트 » 1.29:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 모션 » 1.29:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 스타일: » 1.42:1 (needs 4.5:1, 13 sp)
+#45 LAYOUT CONTRAST « 애시드 » 1.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « Techno » 1.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « DnB » 1.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « House » 1.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 로파이 » 1.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 스크리밍 리드 » 1.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 넓고 생생하게 » 1.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 드림 » 1.42:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT CONTRAST « 디스토션 » 1.42:1 (needs 4.5:1, 14 sp)
+#45 > touche 973 387
+#45 DOIGT rien (texte « 색상 »)
+#46 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 8e31de51b4 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 1344 1128
+#46 DOIGT fx_close « 닫기 »
+#47 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f7eccf9cff | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 183 291
+#47 DOIGT mode_keyboard « 건반 »
+#48 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d742bce567 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST «   라이브러리 » 1.21:1 (needs 4.5:1, 14 sp)
+#48 LAYOUT CONTRAST «   파일 » 3.58:1 (needs 4.5:1, 14 sp)
+#48 > touche 975 202
+#48 DOIGT track_1 « 멜로디 »
+#49 ROUTE dialogue:track_menu_sheet | MODE pro | EMPREINTE 05e5d65272 | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > retour
+#49 RETOUR
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d742bce567 | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 1200 660 1200 360
+#50 DOIGT rien
+#51 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 82681f507f | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « 0.16초 » 3.17:1 (needs 4.5:1, 14 sp)
+#51 > glisse 1200 660 1200 360
+#51 DOIGT rien
+#52 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 474dea7f27 | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 1200 400 1200 550
+#52 DOIGT rien
+#53 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 59d7dab485 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 294 291
+#53 DOIGT mode_notes « 노트 »
+#54 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 99be6b6fe2 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 183 291
+#54 DOIGT mode_keyboard « 건반 »
+#55 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d742bce567 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 1200 660 1200 360
+#55 DOIGT rien
+#56 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 82681f507f | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 1503 42
+#56 DOIGT top_undo
+#57 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 398179aa64 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 1503 42
+#57 DOIGT top_undo
+#58 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 398179aa64 | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 1503 42
+#58 DOIGT top_undo
+#59 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 398179aa64 | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 1503 42
+#59 DOIGT top_undo
+#60 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 398179aa64 | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 1503 42
+#60 DOIGT top_undo
+#61 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e2ee99d206 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 1503 42
+#61 DOIGT top_undo
+#62 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e2ee99d206 | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 1575 42
+#62 DOIGT top_redo
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e2ee99d206 | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 294 291
+#63 DOIGT mode_notes « 노트 »
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f35be06b3d | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 300 1083
+#64 DOIGT rien
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f915f1b7fa | project=projet-1 no tuto
+#65 SON Son : 1 note du synthé.
+#65 > touche 183 291
+#65 DOIGT mode_keyboard « 건반 »
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d742bce567 | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 > glisse 1200 660 1200 360
+#66 DOIGT rien
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 82681f507f | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > glisse 1800 700 1800 345
+#67 DOIGT rien
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE fcccdb47d3 | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 1800 700 1800 345
+#68 DOIGT rien
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8ee9d91cb1 | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 1800 700 1800 345
+#69 DOIGT rien (texte « 리드 »)
+#70 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b4f7d0777f | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 > glisse 1800 700 1800 345
+#70 DOIGT rien
+#71 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3ffb8438a4 | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT LABEL « knob_8 » long press without text nor description
+#71 LAYOUT LABEL « knob_9 » long press without text nor description
+#71 LAYOUT LABEL « knob_10 » long press without text nor description
+#71 > touche 1455 346
+#71 DOIGT synth_sounds_save « 이 사운드 저장 »
+#71 DIALOGUE 0.3 s
+#72 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 46c22fef38 | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 1308 595
+#72 DOIGT name_clear
+#72 DIALOGUE 0.2 s
+#73 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 80cb194af6 | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 > ecris 꿈꾸는 고
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE db4d874dd9 | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 1299 711
+#74 DOIGT désactivé synth_sounds_name_ok « 저장 »
+#74 DIALOGUE 0.2 s
+#75 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 80cb194af6 | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 960 586
+#75 DOIGT synth_sounds_name_field « 사운드 이름 »
+#75 DIALOGUE 0.3 s
+#76 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 9248b49d2f | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > ecris 꿈꾸는 고
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 52ec900c3d | project=projet-1 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 1299 713
+#77 DOIGT synth_sounds_name_ok « 저장 »
+#77 DIALOGUE 0.2 s
+#78 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a90700bb91 | project=projet-1 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « 즐겨찾기에 저장된 사운드: “꿈꾸는 고”. » over the touchable « C 4 재생 » (37 x 27 dp)
+#78 LAYOUT OVERLAP « 즐겨찾기에 저장된 사운드: “꿈꾸는 고”. » over the touchable « D 4 재생 » (37 x 27 dp)
+#78 LAYOUT OVERLAP « 즐겨찾기에 저장된 사운드: “꿈꾸는 고”. » over the touchable « E 4 재생 » (37 x 27 dp)
+#78 LAYOUT OVERLAP « 즐겨찾기에 저장된 사운드: “꿈꾸는 고”. » over the touchable « F 4 재생 » (37 x 27 dp)
+#78 LAYOUT OVERLAP « 즐겨찾기에 저장된 사운드: “꿈꾸는 고”. » over the touchable « G 4 재생 » (37 x 27 dp)
+#78 LAYOUT OVERLAP « 즐겨찾기에 저장된 사운드: “꿈꾸는 고”. » over the touchable « A 4 재생 » (37 x 27 dp)
+#78 LAYOUT OVERLAP « 즐겨찾기에 저장된 사운드: “꿈꾸는 고”. » over the touchable « B 4 재생 » (5 x 27 dp)
+#78 > glisse 1200 400 1200 700
+#78 DOIGT rien
+#79 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a7e69065ad | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 1405 203
+#79 DOIGT track_add «  트랙 »
+#80 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 3b529af5df | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT CONTRAST « 코드 (패드) » 2.14:1 (needs 4.5:1, 14 sp)
+#80 LAYOUT CONTRAST « 분위기용 긴 코드 » 1.49:1 (needs 4.5:1, 12 sp)
+#80 LAYOUT CONTRAST « 베이스 » 2.16:1 (needs 4.5:1, 14 sp)
+#80 > touche 960 579
+#80 DOIGT track_add_chords « 코드 (패드) »
+#81 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ff762502cd | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > glisse 1800 690 1800 440
+#81 DOIGT rien
+#82 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c6e90d80c7 | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 1850 345 1850 1130
+#82 DOIGT rien
+#83 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7bdc7f4261 | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT LABEL « knob_15 » long press without text nor description
+#83 LAYOUT LABEL « knob_18 » long press without text nor description
+#83 LAYOUT LABEL « knob_2 » long press without text nor description
+#83 LAYOUT LABEL « knob_5 » long press without text nor description
+#83 LAYOUT LABEL « knob_24 » long press without text nor description
+#83 LAYOUT LABEL « knob_25 » long press without text nor description
+#83 > glisse 1850 345 1850 1130
+#83 DOIGT rien
+#84 ROUTE synth/tab_Sons | MODE pro | EMPREINTE aa75f6bef9 | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 502 527
+#84 DOIGT source_sampled « 샘플 »
+#85 ROUTE synth/tab_Sons | MODE pro | EMPREINTE fa805288b2 | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 > glisse 1850 690 1850 520
+#85 DOIGT sampled_import «   파일 »
+#86 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 54d724d009 | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 1455 541
+#86 DOIGT sampled_import «   파일 »
+#87 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 36c8ec185a | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 1819 1086
+#87 DOIGT notice_close « 알겠어요 »
+#88 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 5d238c98bb | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 1850 690 1850 440
+#88 DOIGT rien
+#89 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e59240442d | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 192 454
+#89 DOIGT rien
+#90 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e59240442d | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 192 486
+#90 DOIGT synth_sounds_back
+#91 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 4abfe8a0c3 | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 1020 609
+#91 DOIGT synth_sounds_shelf_mine « 즐겨찾기 »
+#92 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 35007bd6e9 | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 300 583
+#92 DOIGT synth_sounds_fav_0 « 꿈꾸는 고 »
+#93 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3b6b95fea9 | project=projet-1 no tuto
+#93 SON Son : 1 note du synthé.
+#93 LAYOUT OVERLAP « 내 첫 비트 » over « 새 사운드: 꿈꾸는 고 » (82 x 21 dp)
+#93 LAYOUT OVERLAP « 내 첫 비트 » over the touchable « 닫기 » (84 x 30 dp)
+#93 LAYOUT CONTRAST « 취소 » 3.63:1 (needs 4.5:1, 14 sp)
+#93 LAYOUT LABEL « done_bar » touchable without text nor description
+#93 > touche 520 1000
+#93 DOIGT key_71 « B 4 »
+#94 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c912d6b085 | project=projet-1 no tuto
+#94 SON Son : 1 note du synthé.
+#94 > glisse 1850 345 1850 620
+#94 DOIGT rien
+#95 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 05accdf133 | project=projet-1 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 902 202
+#95 DOIGT track_1 « 멜로디 »
+#96 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f6433444ef | project=projet-1 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 294 291
+#96 DOIGT mode_notes « 노트 »
+#97 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f61e110f88 | project=projet-1 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 300 1041
+#97 DOIGT rien
+#98 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c22db14e95 | project=projet-1 no tuto
+#98 SON Son : 1 note du synthé.
+#98 > touche 670 873
+#98 DOIGT rien
+#99 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b7150a040d | project=projet-1 no tuto
+#99 SON Son : 1 note du synthé.
+#99 > touche 1050 957
+#99 DOIGT rien
+#100 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b634811d4f | project=projet-1 no tuto
+#100 SON Son : 1 note du synthé.
+#100 > touche 1240 203
+#100 DOIGT track_2 « 코드 »
+#101 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f5a053373d | project=projet-1 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 1146 555
+#101 DOIGT rien
+#102 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f5a053373d | project=projet-1 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 902 202
+#102 DOIGT track_1 « 멜로디 »
+#103 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 305be66f21 | project=projet-1 no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 1391 203
+#103 DOIGT track_effects « 이펙트 »
+#104 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE d0424710fb | project=projet-1 no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT CONTRAST « 스페이스 » 4.08:1 (needs 4.5:1, 14 sp)
+#104 LAYOUT CONTRAST « 더트 » 4.08:1 (needs 4.5:1, 14 sp)
+#104 LAYOUT CONTRAST « 닫기 » 2.04:1 (needs 4.5:1, 14 sp)
+#104 > touche 1146 555
+#104 DOIGT fx_preset_dream « 드림 »
+#105 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 8e31de51b4 | project=projet-1 no tuto
+#105 SON Son : rien ne joue.
+#105 LAYOUT CONTRAST « 대상: 리드 » 1.29:1 (needs 4.5:1, 14 sp)
+#105 LAYOUT CONTRAST « 즐겨찾기 » 1.29:1 (needs 4.5:1, 14 sp)
+#105 LAYOUT CONTRAST « Techno » 4.08:1 (needs 4.5:1, 14 sp)
+#105 LAYOUT CONTRAST « 덥스텝 » 1.42:1 (needs 4.5:1, 14 sp)
+#105 > touche 1344 1128
+#105 DOIGT fx_close « 닫기 »
+#106 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 305be66f21 | project=projet-1 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 1720 26
+#106 DOIGT top_play « 이 파트 재생 »
+#107 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a125138c4a | project=projet-1 no tuto
+#107 SON Son : la musique du projet joue en boucle.
+#107 > touche 1720 26
+#107 DOIGT top_play « 정지 »
+#108 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 30dd9ea599 | project=projet-1 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 1235 202
+#108 DOIGT track_2 « 코드 »
+#109 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 94616bbab4 | project=projet-1 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 183 291
+#109 DOIGT mode_keyboard « 건반 »
+#110 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f24bb9574b | project=projet-1 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 502 591
+#110 DOIGT source_sampled « 샘플 »
+#111 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f4743f9d3c | project=projet-1 no tuto
+#111 SON Son : rien ne joue.
+#111 > glisse 1850 690 1850 520
+#111 DOIGT help_건반으로 샘플 연주 « “건반으로 샘플 연주”란 뭘까요? »
+#111 AIDE help_
+#112 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3b7581aa74 | project=projet-1 no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 585 605
+#112 DOIGT sampled_choose «   라이브러리 »
+#112 DIALOGUE 0.3 s
+#113 ROUTE dialogue:library | MODE pro | EMPREINTE 61b7f20dc1 | project=projet-1 no tuto
+#113 SON Son : rien ne joue.
+#113 > touche 960 431
+#113 DOIGT library_recents « 최근 »
+#113 DIALOGUE 0.2 s
+#114 ROUTE dialogue:library | MODE pro | EMPREINTE 18f4362fb2 | project=projet-1 no tuto
+#114 SON Son : rien ne joue.
+#114 > touche 1383 404
+#114 DOIGT library_sound_use_0 « 넣기 »
+#114 DIALOGUE 0.4 s
+#115 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 60e0ab8a58 | project=projet-1 no tuto
+#115 SON Son : 1 note du synthé.
+#115 > glisse 1850 700 1850 350
+#115 DOIGT rien
+#116 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 97c4e9392a | project=projet-1 no tuto
+#116 SON Son : rien ne joue.
+#116 BENCH-VERDICT ok where=seat.budget
+#116 FIN : abandon : budget (120 gestes, 114 faits, 13 images)

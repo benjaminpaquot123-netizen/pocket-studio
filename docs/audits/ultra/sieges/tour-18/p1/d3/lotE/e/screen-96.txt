@@ -1,0 +1,7 @@
+Écran 96 (540x1170)
+texte « 分享我的歌 · Jungle-歌曲-20261222-150023.m4a » @ 270,406
+bouton « WhatsApp » @ 270,501
+bouton « Messages » @ 270,573
+bouton « Gmail » @ 270,645
+bouton « Drive » @ 270,717
+bouton « Files » @ 270,789

@@ -1,0 +1,29 @@
+Écran 56 (588x1278)
+dessin @ 294,36
+texte « Paylaşmaya hazır mısın? » @ 224,93
+icône ✕ @ 522,114
+bouton « ↓ Devamı aşağıda » @ 142,138
+texte « Müzik › BenStudio içine kaydedildi: ⁨İlk-ritmim-şarkı-kulüp-20261222-145530.m4a⁩ » @ 294,204
+champ « Ad » contenu « İlk ritmim » @ 294,301
+icône ✕ @ 522,308
+texte « 0:40 » @ 66,388
+texte « 3 geçiş · 2 farklı bölüm » @ 230,393
+bouton ▶ «  Dinle » @ 479,423
+texte « Seviye: −8,0, yüksek, kulüp müziği gibi » @ 209,421
+texte « ayrıntılar » @ 291,457
+bouton « ? » @ 366,456
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,532
+bouton « Streaming » @ 322,622
+bouton « Kulüp » [sélectionné] @ 462,622
+texte « Hedef ses yüksekliği » @ 133,622
+bouton « Otomatik (stil) » @ 128,703
+bouton « Kapalı » @ 292,703
+bouton « ? » @ 379,703
+texte (rond coché) « Her şey hazır: unutulmuş solo yok, susturulmuş kanal yok. » @ 294,787
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,873
+bouton « WAV · en yüksek kalite » @ 170,954
+image (i dans un rond) @ 42,1041
+texte « "Ma chanson préférée" sahiplerine aittir: bu remiksi kişisel kullanım için sakla. » @ 310,1041
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

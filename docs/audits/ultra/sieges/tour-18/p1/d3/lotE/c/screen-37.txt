@@ -1,0 +1,14 @@
+Écran 37 (588x1278)
+texte « Ma chanson préférée projeme ekle » @ 294,252
+texte « Ton » @ 55,351
+texte « Ma chanson préférée: La minör. » @ 193,387
+case « Synth ve baslarım La minör çalsın » [non coché] @ 294,444
+texte « Nereye koyulsun » @ 123,513
+choix « Şarkının tamamı, A bloğundan » [sélectionné] @ 294,570
+choix « Sadece bir pasaj » @ 294,648
+choix « Sadece vokal, benim beat'imin üstünde » @ 294,726
+texte « Bölümler » @ 82,795
+interrupteur « Bölümlerinden blok yap Şarkının zaten bölümleri var » [désactivé, non coché] @ 294,852
+texte « Şarkının sonu (Ma chanson préférée) kesilecek: parçandan 0:34 daha uzun. » @ 294,936
+texte « İptal » @ 290,1038
+bouton « Projeme ekle » @ 449,1038

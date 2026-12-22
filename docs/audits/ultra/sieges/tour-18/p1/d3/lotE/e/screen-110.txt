@@ -1,0 +1,37 @@
+Écran 110 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « 简单 » @ 332,42
+icône ● @ 412,42
+bouton ▶ « 这个段落 » @ 489,42
+bouton « 165 速度 » @ 46,123
+texte « 律动 第 17/96 小节 » @ 171,123
+bouton « ? » @ 495,123
+bouton › « Pad 更换音色 » [coupé] @ 195,175
+bouton ▶ [coupé] @ 387,169
+icône (curseurs) [coupé] @ 462,166
+bouton « 上升音效 更换音色 » › @ 195,263
+bouton ▶ @ 387,263
+icône (curseurs) @ 462,263
+bouton « Sub Drop 更换音色 » › @ 195,385
+bouton ▶ @ 387,385
+icône (curseurs) @ 462,385
+titre « 歌曲 » @ 113,521
+bouton « ? » @ 161,521
+texte « 点一个段落设置长度；▶ 从那里开始播放歌曲。 » @ 270,592
+texte « 结构：前奏 → 律动 → 渐强段 → 高潮 → 间奏 → 渐强段 → 高潮 → 前奏 → 结束 » @ 270,702
+texte « 96 小节 · 2:20 » @ 270,796
+bouton (boussole) « 向导  · 录一段旋律 38 % » ⌃ [état « 已收起 »] @ 270,868
+icône ↶ « 撤销 » @ 64,944
+image ↷ @ 164,928
+bouton ▶ « 歌曲 » @ 264,944
+texte « 165 速度 » @ 370,944
+icône ⋮ « 更多 » @ 476,944
+onglet (lignes et note) « 我的歌曲 » [sélectionné] @ 49,1047
+onglet (quatre carrés) « 节奏 » @ 160,1047
+onglet (touches de piano) « 键盘 » @ 271,1047
+onglet (curseurs) « 混音 » @ 381,1047
+onglet (trois points reliés) « 分享 » @ 491,1047
+texte « ●  REC » @ 311,1140
+texte « ✎  记一笔 » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 137,1140

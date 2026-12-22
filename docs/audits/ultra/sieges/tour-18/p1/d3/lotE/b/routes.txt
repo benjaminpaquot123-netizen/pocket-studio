@@ -1,0 +1,13 @@
+launch
+tab_Sons
+dialogue:projects
+dialogue:project_delete_projet-1
+tab_Structure
+dialogue:scene_menu
+plus/tab_Plus
+dialogue:project_opening_p-ecb0497b
+dialogue:project_delete_p-15084ff3
+dialogue:project_delete_forever_ok
+dialogue:new_project
+dialogue:mode_step
+dialogue:share_sheet

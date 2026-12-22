@@ -1,0 +1,39 @@
+Écran 19 (1920x1200)
+texte « 사운드 라이브러리 » @ 583,40
+icône ▶ @ 1386,59
+icône ✕ @ 1458,59
+texte « “멜로디” 트랙용 » @ 529,86
+onglet ◎ « 킥 » @ 486,152
+onglet ○ « 스네어 » @ 617,152
+onglet (main) « 클랩 » @ 762,152
+onglet (points en rond) « 클로즈드 하이햇 » @ 963,152
+onglet (points en rond) « 오픈 하이햇 » @ 1207,152
+onglet (disque) « 퍼커션 » @ 1394,152
+onglet « 탐 » (disque) [coupé] @ 1480,152
+titre « 사운드 » @ 520,242
+champ (loupe) contenu « 목소리 » @ 960,319
+icône ✕ @ 1422,319
+bouton (tête qui parle) « “Go go go!” » @ 960,426
+bouton « 넣기 » @ 1383,426
+icône ☆ @ 1284,426
+bouton (barres de son) « “Go!” 재생 중… » [sélectionné] @ 960,534
+bouton « 넣기 » @ 1383,534
+icône ☆ @ 1284,534
+bouton (tête qui parle) « “Ready” » @ 960,642
+bouton « 넣기 » @ 1383,642
+icône ☆ @ 1284,642
+bouton (tête qui parle) « “Level up!” » @ 960,750
+bouton « 넣기 » @ 1383,750
+icône ☆ @ 1284,750
+bouton (tête qui parle) « “Power up!” » @ 960,858
+bouton « 넣기 » @ 1383,858
+icône ☆ @ 1284,858
+bouton (tête qui parle) « “Fire in the hole!” » @ 960,966
+bouton « 넣기 » @ 1383,966
+icône ☆ @ 1284,966
+bouton (tête qui parle) « “You win!” » @ 960,1074
+bouton « 넣기 » @ 1383,1074
+icône ☆ @ 1284,1074
+bouton (tête qui parle) « “Hurry up!” » [coupé] @ 960,1167
+bouton « 넣기 » [coupé] @ 1383,1175
+icône ☆ [coupé] @ 1284,1176

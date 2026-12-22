@@ -1,0 +1,44 @@
+Écran 94 (1920x1200)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 688,42
+texte « Pro » @ 1403,42
+icône ↶ @ 1475,42
+icône ↷ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « A mes. 1/20 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Structure » @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Plus » [sélectionné] @ 60,541
+bouton (maison) « Accueil Continuer, nouveau morceau, Remix… » › @ 375,216
+bouton (dossier ouvert) « Mes projets Ouvrir, créer, dupliquer, partager un morceau » › @ 375,333
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 375,450
+bouton (? dans un rond) « Aide La visite rapide, le Guide, le lexique » › @ 375,567
+bouton (drapeau) « Mon premier morceau, avec le Guide Ses premières cartes, du style au partage » › @ 375,699
+bouton (livre ouvert) « Les mots de la musique, à écouter Chaque mot avec un exemple sonore » › @ 375,846
+bouton (roue dentée) « Réglages Langue, thème, taille, son, mode simple » › [coupé] @ 375,948
+titre « AIDE » @ 824,204
+bouton « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 1275,274
+bouton « Mon premier morceau, avec le Guide » @ 1275,363
+bouton « Revoir la visite rapide » @ 1275,447
+bouton « Ouvrir le Guide de mon morceau » @ 1275,531
+bouton (notes sur une pile) «   Les mots de la musique, à écouter » @ 1275,615
+texte « Le « ? » au bout du bandeau sous la barre du haut étiquette l'écran : un toucher pour voir, un autre pour cacher. » @ 1275,690
+texte « Partout dans l'appli, le petit « ? » à côté d'un mot l'explique aussi. » @ 1075,742
+texte « Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ». » @ 1275,795
+titre « MODE RETOURS » @ 883,906
+bouton [allumé] @ 1734,972
+texte « Une bulle pour filmer l'écran avec le son et écrire des notes, à envoyer ensuite. » @ 1236,972
+bouton « Envoyer mes retours » [coupé] @ 1275,1047
+bouton « ↓ 8 autres » @ 528,1014
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

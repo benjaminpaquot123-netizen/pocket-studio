@@ -1,0 +1,61 @@
+Écran 87 (1920x1200)
+icône (dossier ouvert) ✓ « Remix Sauvegardé » @ 688,42
+texte « Pro » @ 1403,42
+icône ↶ @ 1475,42
+icône ↷ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « A mes. 1/20 » ▾ @ 221,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Structure » @ 60,193
+onglet (touches de piano) « Sons » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Plus » @ 60,541
+onglet « Batterie 16 pads » @ 199,180
+onglet « Voix 1 piste » @ 334,180
+onglet « Ma chanson préférée Chanson » [sélectionné] @ 523,180
+bouton « Synthé » @ 709,180
+bouton + «  Piste » @ 854,180
+onglet « Pistes audio » @ 218,252
+onglet « Remix » [sélectionné] @ 372,252
+onglet « Accordeur » @ 517,252
+onglet « Générer » @ 661,252
+titre « Chanson : Ma chanson préférée » @ 325,354
+bouton ▶ «  Jouer » @ 816,366
+texte « Effets » @ 943,366
+texte « 0:00 / 0:40 · départ » @ 262,381
+bouton (barres de son) «  Ouvrir le tableau des pistes » @ 574,450
+texte « La chanson entre à la mesure 1, au début de « A ». » @ 411,513
+texte « Glisse la chanson sur ton morceau, ou place-la au début de : » @ 437,649
+bouton « Début » [sélectionné] @ 217,711
+icône − [désactivé] @ 879,795
+icône + @ 951,795
+texte « Une mesure plus tôt ou plus tard » @ 502,795
+icône − [désactivé] @ 879,879
+icône + @ 951,879
+texte « Partir de la mesure 1 de la chanson » @ 502,879
+texte « Vers le pad : » [coupé] @ 219,958
+bouton « 1 mes. » [coupé, sélectionné] @ 342,952
+bouton « 2 mes. » [coupé] @ 467,952
+bouton « 4 mes. » [coupé] @ 594,952
+titre « Ma chanson préférée » @ 1185,482
+icône (poubelle) @ 1842,495
+texte « 0:40 · 120 BPM · La mineur » @ 1174,513
+texte « L'atelier · 28 bouts › » @ 1465,579
+bouton ▶ «  Écouter » @ 1149,663
+texte « Allume ou coupe chaque piste, même en pleine lecture. » @ 1568,663
+bouton « Batterie » [état « Coupée »] @ 1152,753
+bouton « Basse » [état « Coupée »] @ 1360,753
+bouton « Reste » [état « Coupée »] @ 1569,753
+bouton « Voix » [état « Coupée »] @ 1778,753
+bouton ✂ «  Découper la chanson » @ 1020,1017
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

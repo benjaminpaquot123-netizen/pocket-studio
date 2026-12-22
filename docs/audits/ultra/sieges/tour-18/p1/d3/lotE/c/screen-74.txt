@@ -1,0 +1,6 @@
+Écran 74 (588x1278)
+texte « Hazır » @ 83,513
+texte « Şarkı kaydedildi: İlk-ritmim-20261222-145617.pocketstudio.zip » @ 294,591
+texte « Bir kopyası Belgeler › BenStudio içinde: onu “Dosyalarım” altında bulursun. » @ 294,654
+texte « Dosyalarımı gör » @ 327,753
+texte « Tamam » @ 495,753

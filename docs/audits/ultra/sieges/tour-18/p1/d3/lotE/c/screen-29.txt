@@ -1,0 +1,42 @@
+Écran 29 (588x1278)
+icône (dossier ouvert) ✓ « İlk ritmim Kaydedildi » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « bu bölüm » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « Kıta ölçü 3/3 » ▾ @ 218,114
+bouton (flèches en boucle) [état « kapalı »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « WAV · en yüksek kalite » @ 182,190
+texte « Yaklaşık on kat daha hafif, her cihazda çalar: paylaşmak için. » @ 294,265
+bouton « ? » @ 269,325
+texte « Hedef ses yüksekliği » @ 145,326
+bouton « Streaming · −14 LUFS » @ 176,389
+bouton « Kulüp · −8 LUFS » [sélectionné] @ 425,389
+bouton « Otomatik (stil) · −9 LUFS » @ 191,470
+bouton « Kapalı » @ 407,470
+texte « Kulüpteki gibi yüksek (−8 LUFS), en yüksek bölümde ölçülür. Çıkış oraya varmak için yavaşça yükselir; dışa aktarma sesi ezmeden olabildiğince yaklaşır. » @ 294,552
+texte « Çıkış fade'i » @ 97,620
+bouton « Hiçbiri » @ 101,683
+bouton « Kısa (3 sn) » [sélectionné] @ 249,683
+bouton « Uzun (8 sn) » @ 422,683
+bouton « Gelişmiş Kanal kanal · FLAC · 48 kHz · 256 kb/s » ⌄ @ 294,768
+bouton « Parça dosyasını oluştur » @ 294,854
+texte « Müzik › BenStudio içine kaydedildi: İlk-ritmim-şarkı-streaming-20261222-145342.m4a » @ 294,928
+bouton (boussole) « Rehber  · Bir melodi ekle 31 % » ⌃ [état « daraltıldı »] @ 294,990
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 147,1062
+icône ↷ « Yinele » [désactivé] @ 240,1062
+bouton ▶ « şarkı » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Paylaş » @ 531,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

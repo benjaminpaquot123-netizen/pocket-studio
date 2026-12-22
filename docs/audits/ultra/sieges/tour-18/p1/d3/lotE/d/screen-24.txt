@@ -1,0 +1,108 @@
+Écran 24 (1920x1200)
+onglet (ligne brisée et points) « Structure » @ 60,49
+onglet (touches de piano) « Sons » @ 60,136
+onglet (curseurs) « Mix » @ 60,223
+onglet (neuf points) « Live » [sélectionné] @ 60,310
+onglet ⋮ « Plus » @ 60,397
+icône ← @ 162,36
+bouton ▶ @ 243,36
+icône − @ 936,36
+texte « 120 BPM » @ 1008,36
+icône + @ 1080,36
+texte « ■ Arrêté » @ 1779,36
+texte « REC » @ 1872,36
+texte « A mes. 1/20 » [désactivé] @ 201,102
+bouton « ? » @ 1875,102
+icône − @ 1028,177
+icône + @ 1116,177
+texte « Cases » @ 959,177
+texte « 8 » @ 1072,177
+bouton « Lancer à 1 mesure » @ 243,177
+bouton « ? » @ 376,177
+texte « Batterie » @ 351,248
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 351,303
+texte « Acid 303 » @ 540,248
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 540,303
+texte « Synthé » @ 729,248
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 729,303
+texte « Ma chanson préférée » @ 918,248
+bouton (haut-parleur barré) [état « désactivé »] @ 918,303
+bouton « ? » @ 192,282
+bouton « A » @ 192,390
+dessin @ 351,390
+dessin « Acid 303 · A · vide » @ 540,390
+dessin @ 729,390
+dessin @ 918,390
+bouton « B » @ 192,477
+dessin @ 351,477
+dessin « Acid 303 · B · vide » @ 540,477
+dessin @ 729,477
+dessin @ 918,477
+bouton « C » @ 192,564
+dessin @ 351,564
+dessin « Acid 303 · C · vide » @ 540,564
+dessin @ 729,564
+dessin @ 918,564
+bouton « D » @ 192,651
+dessin @ 351,651
+dessin « Acid 303 · D · vide » @ 540,651
+dessin @ 729,651
+dessin @ 918,651
+bouton « E » @ 192,738
+dessin @ 351,738
+dessin « Acid 303 · E · vide » @ 540,738
+dessin @ 729,738
+dessin @ 918,738
+bouton « F » @ 192,825
+dessin @ 351,825
+dessin « Acid 303 · F · vide » @ 540,825
+dessin @ 729,825
+dessin @ 918,825
+bouton « G » @ 192,912
+dessin @ 351,912
+dessin « Acid 303 · G · vide » @ 540,912
+dessin @ 729,912
+dessin @ 918,912
+bouton « H » @ 192,999
+dessin @ 351,999
+dessin « Acid 303 · H · vide » @ 540,999
+dessin @ 729,999
+dessin @ 918,999
+bouton « ■ Tout » @ 192,1083
+bouton « ■ » @ 351,1083
+bouton « ■ » @ 540,1083
+bouton « ■ » @ 729,1083
+bouton « ■ » @ 918,1083
+texte « Briques » @ 1260,177
+bouton « Pads » [sélectionné] @ 1397,177
+texte « Effets » @ 1526,177
+texte « Notes » @ 1663,177
+texte « Acid 303 » @ 1816,177
+icône (quatre coins) @ 1794,252
+icône › @ 1875,252
+texte « PADS » @ 1227,252
+texte « Effets » @ 1630,351
+icône ■ «  Tout couper » @ 1780,351
+titre « PADS LIVE » @ 1392,351
+bouton « ? » @ 1378,351
+texte « Touche un pad pour lancer son son, retouche-le pour l'arrêter. Tout reste calé sur le temps. » @ 1542,426
+bouton « 4 » @ 1309,501
+bouton « 6 » @ 1390,501
+bouton « 8 » [sélectionné] @ 1471,501
+bouton « 12 » @ 1552,501
+bouton « 16 » @ 1633,501
+texte « Pads : » @ 1233,501
+bouton « Voix 1 1 mes. » @ 1283,621
+bouton « Voix 2 2 mes. » @ 1455,621
+bouton « Voix 3 2 mes. » @ 1627,621
+bouton « + » @ 1800,621
+bouton « + » @ 1283,777
+bouton « + » @ 1455,777
+bouton « + » @ 1627,777
+bouton « + » @ 1800,777
+bouton « Régler les pads » @ 1369,897
+bouton (quatre coins) « Plein écran » @ 1714,897
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

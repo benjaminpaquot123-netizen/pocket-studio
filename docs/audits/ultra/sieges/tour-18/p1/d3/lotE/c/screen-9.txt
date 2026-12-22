@@ -1,0 +1,25 @@
+Écran 9 (588x1278)
+dessin @ 294,70
+texte « Paylaşmaya hazır mısın? » @ 224,127
+icône ✕ @ 522,148
+bouton « ↓ Devamı aşağıda » @ 142,172
+image ⚠ @ 45,225
+texte « Acid 303 üzerinde solo açık: diğer kanallar duyulmayacak. » @ 316,238
+bouton « Hepsini yeniden duy » @ 216,316
+image (i dans un rond) @ 45,381
+texte « 0:04 içinde tek bir bölüm var: bir kıta, bir nakarat, bir bitiş ekle… » @ 316,394
+bouton « Şarkıyı düzenle » @ 191,472
+champ « Ad » contenu « İlk ritmim » @ 294,575
+icône ✕ @ 522,582
+bouton ▶ «  Dinle » @ 479,678
+texte « 0:04 » @ 66,678
+texte « 1 bölüm » @ 155,683
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,768
+bouton « Streaming » @ 322,858
+bouton « Kulüp » @ 462,858
+texte « Hedef ses yüksekliği » @ 133,858
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,957
+bouton « WAV · en yüksek kalite » @ 170,1038
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

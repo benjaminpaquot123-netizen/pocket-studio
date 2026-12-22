@@ -1,0 +1,9 @@
+launch
+rhythm/tab_Sons
+dialogue:track_add_sheet
+synth/tab_Sons
+dialogue:library
+dialogue:« 글라이드 »
+dialogue:effects_box_5
+dialogue:track_menu_sheet
+dialogue:synth_sounds_name_dialog

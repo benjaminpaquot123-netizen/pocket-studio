@@ -1,0 +1,26 @@
+Écran 11 (588x1278)
+dessin @ 294,46
+image (i dans un rond) @ 0,0
+bouton « Şarkıyı düzenle » [coupé] @ 191,91
+champ « Ad » contenu « İlk ritmim » @ 294,167
+icône ✕ @ 522,174
+texte « 0:04 » @ 66,270
+bouton ▶ «  Dinle » @ 479,270
+texte « 1 bölüm » @ 155,275
+interrupteur « Şarkıyı da yeniden adlandır » [non coché] @ 294,360
+bouton « Streaming » @ 322,450
+bouton « Kulüp » @ 462,450
+texte « Hedef ses yüksekliği » @ 133,450
+bouton « Otomatik (stil) » @ 128,531
+bouton « Kapalı » [sélectionné] @ 292,531
+bouton « ? » @ 379,531
+bouton (clap de cinéma) «   Sosyal medya için video · 30 sn » @ 294,621
+bouton (notes sur une pile) « Diğer dosyalar Kanal kanal, MIDI, FLAC… Mix'te » › @ 272,717
+bouton « ? » @ 536,717
+bouton (boîte, flèche vers le bas) « Şarkıyı paylaş (.zip) Başka bir cihaz ya da yedek kopya için » › @ 272,819
+bouton « ? » @ 536,819
+bouton « M4A · paylaşmak için » [sélectionné] @ 164,957
+bouton « WAV · en yüksek kalite » @ 170,1038
+bouton (trois points reliés) «   Paylaş » @ 294,1134
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 272,1236
+bouton « ? » @ 536,1236

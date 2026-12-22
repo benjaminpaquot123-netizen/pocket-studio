@@ -1,0 +1,42 @@
+Écran 105 (1920x1200)
+texte « 이펙트 · 멜로디 » @ 653,64
+texte « 적용된 이펙트: 8개 중 1개 » @ 683,137
+bouton « 1. 페이저 » @ 816,200
+icône ⏻ @ 1137,200
+icône ⌃ [désactivé] @ 1209,200
+icône ⌄ [désactivé] @ 1281,200
+icône ✕ @ 1353,200
+bouton + «   이펙트 추가 » @ 960,278
+texte « “드림”가 같이 조절하는 것: » @ 691,349
+texte « 색상 » @ 885,393
+texte « 어둡게 20% » @ 1314,393
+curseur [état « 어둡게 20% », à 40 %, poignée @ 878,453] @ 960,453
+texte « 모션 » @ 928,512
+texte « 40% » @ 1357,513
+curseur [état « 40% », à 40 %, poignée @ 878,572] @ 960,572
+texte « 스페이스 » @ 928,631
+texte « 60% » @ 1357,632
+curseur [état « 60% », à 60 %, poignée @ 1041,691] @ 960,691
+texte « 기성 분위기 » @ 600,764
+bouton « ? » @ 692,764
+bouton « 대상: 리드 » [sélectionné] @ 615,835
+bouton ★ « 즐겨찾기 » @ 798,835
+bouton « 앰비언스 » @ 973,835
+bouton « 색상 » @ 1110,835
+bouton « 더트 » @ 1221,835
+bouton « 모션 » @ 1332,835
+bouton « 애시드 » @ 682,919
+bouton « Techno » @ 830,919
+bouton « DnB » @ 966,919
+bouton « 덥스텝 » @ 1092,919
+bouton « House » @ 1233,919
+bouton « 로파이 » [coupé] @ 1350,919
+texte « 스타일: » @ 570,919
+bouton « 스크리밍 리드 » @ 638,1003
+bouton « 넓고 생생하게 » @ 861,1003
+bouton « 딥 덥 » @ 1031,1003
+bouton « 드림 » [sélectionné] @ 1146,1003
+bouton « 디스토션 » @ 1283,1003
+bouton « 멀리 » [coupé] @ 582,1053
+bouton « 이펙트 없음 » [coupé] @ 735,1053
+texte « 닫기 » @ 1344,1128

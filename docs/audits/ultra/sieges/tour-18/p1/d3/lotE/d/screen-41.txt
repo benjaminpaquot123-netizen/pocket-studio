@@ -1,0 +1,58 @@
+Écran 41 (1920x1200)
+onglet (ligne brisée et points) « Structure » @ 60,49
+onglet (touches de piano) « Sons » [sélectionné] @ 60,136
+onglet (curseurs) « Mix » @ 60,223
+onglet (neuf points) « Live » @ 60,310
+onglet ⋮ « Plus » @ 60,397
+icône ← @ 174,36
+texte « L'atelier » @ 262,23
+texte « 28 bouts · 1 chanson » @ 309,54
+bouton « Tout » [sélectionné] @ 185,120
+bouton « Voix » @ 289,120
+bouton « Batterie » @ 410,120
+bouton « Basse » @ 539,120
+bouton « Reste » @ 657,120
+bouton « Récents » @ 786,120
+texte « Touche un bout pour l'écouter, puis choisis où le mettre. » @ 1677,114
+bouton (quatre carrés) « Sur un pad » [désactivé] @ 1677,198
+bouton (lignes et note) « Dans le morceau » [désactivé] @ 1677,291
+bouton (neuf points) « Dans le Live » [désactivé] @ 1677,384
+champ (loupe) « Chercher un bout par son nom » contenu «  » @ 786,210
+icône ⌃ «  Ma chanson préférée » @ 750,324
+icône (poubelle) @ 1374,324
+texte « 28 bouts » @ 244,385
+texte « · » @ 297,385
+texte « 56 Mo » @ 338,385
+bouton ▶ « Batterie · Bout 1 2,0 s · Batterie » @ 471,465
+icône ⋮ @ 744,465
+bouton ▶ « Batterie · Bout 21 2,0 s · Batterie » @ 1101,465
+icône ⋮ @ 1374,465
+bouton ▶ « Batterie · Bout 2 2,0 s · Batterie » @ 471,561
+icône ⋮ @ 744,561
+bouton ▶ « Batterie · Bout 3 2,0 s · Batterie » @ 1101,561
+icône ⋮ @ 1374,561
+bouton ▶ « Batterie · Bout 4 2,0 s · Batterie » @ 471,657
+icône ⋮ @ 744,657
+bouton ▶ « Batterie · Bout 5 2,0 s · Batterie » @ 1101,657
+icône ⋮ @ 1374,657
+bouton ▶ « Batterie · Bout 6 2,0 s · Batterie » @ 471,753
+icône ⋮ @ 744,753
+bouton ▶ « Batterie · Bout 7 2,0 s · Batterie » @ 1101,753
+icône ⋮ @ 1374,753
+bouton ▶ « Batterie · Bout 8 2,0 s · Batterie » @ 471,849
+icône ⋮ @ 744,849
+bouton ▶ « Batterie · Bout 9 2,0 s · Batterie » @ 1101,849
+icône ⋮ @ 1374,849
+bouton ▶ « Batterie · Bout 10 2,0 s · Batterie » @ 471,945
+icône ⋮ @ 744,945
+bouton ▶ « Batterie · Bout 11 2,0 s · Batterie » @ 1101,945
+icône ⋮ @ 1374,945
+bouton ▶ « Batterie · Bout 12 2,0 s · Batterie » [coupé] @ 471,1033
+icône ⋮ @ 744,1039
+bouton ▶ « Batterie · Bout 13 2,0 s · Batterie » [coupé] @ 1101,1033
+icône ⋮ @ 1374,1039
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

@@ -1,0 +1,75 @@
+Écran 65 (1920x1200)
+icône (dossier ouvert) ✓ « 내 첫 비트 » @ 656,42
+bouton « 프로 » @ 1346,42
+bouton « A » ▾ @ 1427,42
+icône ↶ @ 1503,42
+icône ↷ [désactivé] @ 1575,42
+icône ● @ 1647,42
+bouton ▶ « 이 파트 » @ 1719,42
+bouton ▶ « 곡 » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « 구성 » @ 60,216
+onglet (touches de piano) « 사운드 » [sélectionné] @ 60,313
+onglet (curseurs) « 믹스 » @ 60,410
+onglet (neuf points) « Live » @ 60,507
+onglet ⋮ « 더보기 » @ 60,603
+onglet « 드럼 16패드 » @ 195,202
+onglet « Acid 303 애시드 루프 » @ 356,202
+onglet « 보컬 마이크 » @ 514,202
+onglet « 리믹스 분리 » @ 651,202
+bouton « 신스 » @ 776,202
+bouton « 멜로디 « Go! » » ⋮ @ 920,202
+icône ♪ « 사운드 » @ 1085,203
+bouton « 이펙트 » @ 1240,203
+bouton + «  트랙 » @ 1405,203
+bouton « 건반 » @ 183,291
+bouton « 노트 » [sélectionné] @ 294,291
+icône (poubelle et traits) «  비우기 » @ 1833,291
+texte « 트랙 사운드 설정 ↓ » @ 265,378
+bouton ● «  내 멜로디 녹음 » @ 534,471
+icône (chronomètre) «  1 » @ 991,471
+bouton (horloge et flèche) «  방금 연주한 것 저장 » [désactivé] @ 1449,471
+bouton « ? » @ 1885,471
+texte « − » @ 743,588
+texte « + » [désactivé] @ 907,588
+bouton « ✏ 그리기 » [sélectionné] @ 238,588
+bouton « ⬚ 선택 » @ 394,588
+bouton « 모두 보기 » @ 548,588
+texte «   확대 » @ 669,588
+texte « 213% » @ 825,588
+texte « − » [désactivé] @ 256,669
+texte « + » @ 409,669
+bouton « 1/16 » @ 584,669
+bouton « 1/8 » [sélectionné] @ 690,669
+bouton « 1/4 » @ 791,669
+bouton « 1/2 » @ 891,669
+bouton « 1/8 » @ 1084,669
+bouton « 1/16 » [sélectionné] @ 1190,669
+bouton « 1/16 t » @ 1311,669
+bouton « 1/32 » @ 1434,669
+texte « 루프 » @ 180,669
+texte « 1마디 » @ 333,669
+texte «   노트 » @ 493,669
+texte «   그리드 » @ 987,669
+texte « 박자 맞춤 50% » @ 588,750
+texte « 100% » @ 758,750
+texte « 지우기 » @ 924,750
+bouton « 코드 » @ 207,750
+bouton « 고스트 베이스 » @ 368,750
+bouton « ? » @ 840,750
+texte « 마디 » @ 198,812
+bouton « 1 » @ 1008,819
+texte « E » @ 198,873
+texte « D♯ » @ 198,915
+texte « D » @ 198,957
+texte « C♯ » @ 198,999
+texte « C5 » @ 198,1041
+texte « B » @ 198,1083
+texte « A♯ » [coupé] @ 198,1122
+dessin « 노트 그리드: 노트 1개 » [coupé] @ 1008,996
+texte « ●  REC » @ 1692,1170
+texte « ✎  메모 » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « 피드백 모드 » @ 828,1170

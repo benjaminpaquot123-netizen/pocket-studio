@@ -66,7 +66,8 @@ fi
 python3 -I scripts/bench/sortie-de-siege.py avant "$dir"
 # Lot « constate » (PLAN-REPARATIONS-CONSTATEES.md § 4.3): the bench writes each seat's mesures.json itself when the lot
 # ends (scripts/bench/seat-metrics.py: the goals and the mission's verdict, read in the seat's state), a control seat's
-# too: in round 6 three control seats had none and guessed their goals.
+# too: in round 6 three control seats had none and guessed their goals. T12-88: scripts/human-act.py already measured each
+# seat when it ended, for its report; this run covers the seats nobody ended with it (a replay, a stopped tester).
 after_lot() {
   rm -f "$dir/.banc-en-cours"
   python3 -I scripts/bench/sortie-de-siege.py apres "$dir" || true

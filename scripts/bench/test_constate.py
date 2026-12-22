@@ -12,12 +12,15 @@ only when a tester saw it. Seconds, no Gradle, no network (toy repositories and 
 """
 import importlib.util
 import io
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from contextlib import redirect_stdout
 
@@ -738,9 +741,8 @@ done
 """
 
 
-class ControlSeats(unittest.TestCase):
-    """Point 3 (plan § 4.3): the bench accepts a control folder wherever it accepts lot<X>/<a-f> (B a of round 6 had to
-    be played in a lot of its own, then copied; three control seats had no mesures.json and guessed their goals)."""
+class ControlSeatsDepot(unittest.TestCase):
+    """A toy repository with the bench's scripts and a Gradle stand-in, holding a control seat."""
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="constate-siege-")
@@ -768,6 +770,11 @@ class ControlSeats(unittest.TestCase):
         r = subprocess.run(["bash", os.path.join(self.depot, "scripts", "human-tester.sh"), folder], cwd=self.depot,
                            capture_output=True, text=True, env=dict(os.environ, PS_JOUE_PAR="sous-agent neuf"))
         return r.returncode, r.stdout + r.stderr
+
+
+class ControlSeats(ControlSeatsDepot):
+    """Point 3 (plan § 4.3): the bench accepts a control folder wherever it accepts lot<X>/<a-f> (B a of round 6 had to
+    be played in a lot of its own, then copied; three control seats had no mesures.json and guessed their goals)."""
 
     def test_the_bench_plays_a_control_folder_and_writes_its_head_and_its_measures(self):
         code, out = self.bench(self.control)
@@ -825,6 +832,177 @@ class ControlSeats(unittest.TestCase):
         code, out = script("sortie-de-siege.py", "verifie", self.control)
         self.assertEqual(code, 1, out)
         self.assertIn("controle/Ba/a : pas de rapport.md", out)
+
+
+class TesterFinger(ControlSeatsDepot):
+    """Lot « rep-banc-scripts »: what a seat may run (T12-47), its measures when it ends (T12-88)."""
+
+    def setUp(self):
+        super().setUp()
+        self.lot = os.path.join(self.round, "lotB")
+        self.seat = os.path.join(self.lot, "c")
+        self.act = os.path.join(self.depot, "scripts", "human-act.py")
+        write(os.path.join(self.seat, "start.txt"), "lang=fr\nmission=simple\n")
+
+    def before(self):
+        code, out = script("sortie-de-siege.py", "avant", self.lot, "--depot", self.depot)
+        self.assertEqual(code, 0, out)
+
+    def after(self):
+        _, out = script("sortie-de-siege.py", "apres", self.lot, "--depot", self.depot)
+        return out, read(os.path.join(self.lot, "incidents-lot.tsv"))
+
+    def screens(self, last):
+        """A bench that answers each command with the next screen, up to screen `last`."""
+        self.screen(1)
+
+        def play():
+            end = time.time() + 30
+            n = 1
+            while n < last and time.time() < end:
+                if os.path.isfile(os.path.join(self.seat, f"cmd-{n}.txt")):
+                    n += 1
+                    self.screen(n)
+                time.sleep(0.02)
+        t = threading.Thread(target=play, daemon=True)
+        t.start()
+        self.addCleanup(t.join, 31)
+
+    def screen(self, n):
+        write(os.path.join(self.seat, f"screen-{n}.txt"), f"Écran {n}")
+        write(os.path.join(self.seat, "turn.new"), str(n))
+        os.replace(os.path.join(self.seat, "turn.new"), os.path.join(self.seat, "turn"))
+
+    def finger(self, *words):
+        return subprocess.run([sys.executable, self.act, self.seat, *words], capture_output=True, text=True, timeout=60)
+
+    def test_a_command_the_tester_s_finger_did_not_write_is_told_at_the_exit(self):
+        self.before()
+        self.screens(3)
+        self.assertEqual(self.finger("touche", "10", "10").returncode, 0)
+        write(os.path.join(self.seat, "cmd-2.txt"), "touche 20\t20\nencore")
+        out, incidents = self.after()
+        self.assertIn("lotB/c", incidents, out)
+        self.assertIn("cmd-2.txt", incidents)
+        self.assertNotIn("cmd-1.txt", incidents, "a gesture of human-act.py is not an incident")
+        self.assertTrue(all(len(l.split("\t")) == 4 for l in incidents.splitlines()), incidents)
+        self.assertIn("commande autre que human-act", out, "the bench says it, not only the table")
+        with open(os.path.join(self.lot, "lot.json"), encoding="utf-8") as f:
+            self.assertEqual(len(json.load(f)["commandes_hors_human_act"]), 1)
+
+    def test_a_command_changed_after_the_finger_wrote_it_is_told(self):
+        self.before()
+        self.screens(2)
+        self.finger("touche", "10", "10")
+        write(os.path.join(self.seat, "cmd-1.txt"), "touche 99 99")
+        self.assertIn("cmd-1.txt", self.after()[1])
+
+    def test_two_gestures_in_one_call_are_told_and_two_calls_are_not(self):
+        one = f"{sys.executable} {self.act} {self.seat} touche "
+        for calls, told in (([one + "1 1; " + one + "2 2; true"], True), ([one + "1 1; " + one + "2 2"], True), ([one + "1 1; true", one + "2 2; true"], False)):
+            with self.subTest(calls=len(calls)):
+                for f in os.listdir(self.seat):
+                    if f != "start.txt":
+                        os.remove(os.path.join(self.seat, f))
+                self.before()
+                self.screens(3)
+                for c in calls:
+                    r = subprocess.run(["bash", "-c", c], capture_output=True, text=True, timeout=60)
+                    self.assertIn("écran", r.stdout, r.stdout + r.stderr)
+                out, incidents = self.after()
+                self.assertEqual("en un seul appel" in incidents, told, out + incidents)
+
+    def test_a_replayed_seat_plays_its_commands_without_the_finger(self):
+        write(os.path.join(self.seat, "start.txt"), "lang=fr\nrejeu=/ailleurs/lotA/a\nrejeu.n=2\nrejeu.puis=main\n")
+        self.before()
+        for n in (1, 2, 3):
+            write(os.path.join(self.seat, f"cmd-{n}.txt"), "touche 1 1")
+        incidents = self.after()[1]
+        self.assertNotIn("cmd-2.txt", incidents, "the bench replayed it")
+        self.assertIn("cmd-3.txt", incidents, "handed over to a tester: his gestures go through human-act.py")
+
+
+    def bench_ends(self, delay=0.6, state=True):
+        """A bench that is alive and ends the seat as HumanTester does: fin.txt first, the state (etat/) only after."""
+        write(os.path.join(self.lot, ".banc-en-cours"), str(os.getpid()))
+        write(os.path.join(self.seat, "journal.txt"), "#0 SIEGE lang=fr\n#1 ROUTE home | MODE simple | EMPREINTE aaaa | project=p-1\n")
+
+        def play():
+            end = time.time() + 30
+            while not os.path.isfile(os.path.join(self.seat, "cmd-1.txt")) and time.time() < end:
+                time.sleep(0.02)
+            write(os.path.join(self.seat, "fin.txt"), "fin")
+            os.makedirs(os.path.join(self.seat, "etat"), exist_ok=True)
+            time.sleep(delay)
+            if state:
+                write(os.path.join(self.seat, "etat", "resume.json"), '{"prefs": {"simpleMode": true}}')
+        t = threading.Thread(target=play, daemon=True)
+        t.start()
+        self.addCleanup(t.join, 31)
+
+    def test_the_measures_are_there_with_their_verdict_when_the_tester_writes_the_report(self):
+        for last in ("fin", "touche"):  # the tester ends the seat, or the bench does after a gesture
+            with self.subTest(last=last):
+                for f in ("cmd-1.txt", "fin.txt", "mesures.json", os.path.join("etat", "resume.json")):
+                    if os.path.exists(os.path.join(self.seat, f)):
+                        os.remove(os.path.join(self.seat, f))
+                self.screen(1)
+                self.bench_ends()
+                r = self.finger(*(["fin"] if last == "fin" else ["touche", "10", "10"]))
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                path = os.path.join(self.seat, "mesures.json")
+                self.assertTrue(os.path.isfile(path), "no mesures.json when the seat ends:\n" + r.stdout + r.stderr)
+                during = json.loads(read(path))
+                self.assertEqual(during["resultat"], "reussie", "read in the whole state, never before it is saved")
+                self.assertIn("mission simple : reussie", r.stdout, "the verdict the report copies")
+                code, out = script("seat-metrics.py", self.seat)  # the lot's end measures again: the same verdict
+                self.assertEqual((code, json.loads(read(path))["resultat"]), (0, during["resultat"]), out)
+
+    def test_no_verdict_is_written_from_a_state_that_is_not_saved_yet(self):
+        self.screen(1)
+        self.bench_ends(delay=0, state=False)
+        r = subprocess.run([sys.executable, self.act, self.seat, "fin"], capture_output=True, text=True, timeout=60,
+                           env=dict(os.environ, PS_ATTENTE_FIN="1"))
+        self.assertFalse(os.path.exists(os.path.join(self.seat, "mesures.json")), "a « non » that looks measured")
+        self.assertIn("mesures.json n'est pas encore là", r.stdout, r.stderr)
+
+
+    def first_look(self, *words, env=None):
+        """The first « regarde » while the bench starts (alive, no screen yet): its answer, or None after 8 s."""
+        try:
+            return subprocess.run([sys.executable, self.act, self.seat, *(words or ("regarde",))], capture_output=True, text=True,
+                                  timeout=8, env=dict(os.environ, PS_ATTENTE_PREMIER="1", **(env or {})))
+        except subprocess.TimeoutExpired:
+            return None
+
+    def test_the_first_look_answers_while_the_bench_starts(self):
+        marker = os.path.join(self.lot, ".banc-en-cours")
+        write(marker, str(os.getpid()))
+        r = self.first_look()
+        self.assertIsNotNone(r, "the first « regarde » still waits for the bench")
+        self.assertIn("démarre encore", r.stdout)
+        self.assertIn("refais « regarde »", r.stdout)
+        r = self.first_look("touche", "1", "1")
+        self.assertIn("n'a pas été joué", r.stdout, "a gesture without a screen is said not played")
+        self.assertFalse(os.path.exists(os.path.join(self.seat, "cmd-0.txt")))
+        # Past 15 min the bench is not « starting » any more.
+        os.utime(marker, (time.time() - 1000, time.time() - 1000))
+        self.assertIn("ne s'est pas ouverte", self.first_look().stdout)
+        # A fifth seat waits for one of the four that play: a queue, not a failure.
+        write(os.path.join(self.lot, "a", "turn"), "7")
+        self.assertIn("démarre encore", self.first_look().stdout)
+
+    def test_the_first_look_never_waits_a_minute(self):
+        spec = importlib.util.spec_from_file_location("human_act", self.act)
+        mod = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+        except ImportError as e:  # (Pillow missing here)
+            self.skipTest(f"human-act.py needs {e}")
+        self.assertLess(getattr(mod, "FIRST_WAIT", 900), 60)
+        self.addCleanup(os.environ.pop, "PS_ATTENTE_PREMIER", None)
+        os.environ["PS_ATTENTE_PREMIER"] = "900"
+        self.assertLess(mod.bounded("PS_ATTENTE_PREMIER", mod.FIRST_WAIT), 60, "no setting makes it longer")
 
 
 SEAT_REPORT = """siege: a | profil: t6-Ba gaucher | lang: es | device: phone | font: 100 | mode: simple
@@ -1089,6 +1267,205 @@ class Cards(unittest.TestCase):
             self.assertIn(words, out)
         code, out, err = card("--brouillon", "4a")
         self.assertNotIn("phrase d'acceptation", out, "the reader gives facts, not the sentence")
+
+
+RESUME_GRADLE = """#!/usr/bin/env bash
+# A stand-in for the Gradle queue: one green XML per class asked for; $PS_TOY_CUT = the pass during which the shell's
+# limit falls (the self-test killed, nothing written); $PS_TOY_RED = the class whose test is red.
+dir=""; classes=(); prev=""
+for a in "$@"; do
+  case "$a" in -Ptest.results.dir=*) dir="${a#-Ptest.results.dir=}" ;; esac
+  [ "$prev" = --tests ] && classes+=("$a"); prev="$a"
+done
+name="$(basename "$dir")"
+echo "$name ${classes[*]}" >> "$PS_TOY_CALLS"
+if [ "${PS_TOY_CUT:-}" = "$name" ]; then kill -9 "$PPID"; exit 1; fi
+rc=0
+for f in app/src/test/java/com/pocketstudio/app/*/*Test.kt; do
+  cls="com.pocketstudio.app.$(basename "$(dirname "$f")").$(basename "$f" .kt)"
+  for want in "${classes[@]}"; do
+    case "$cls" in $want)
+      body=""; [ "${PS_TOY_RED:-}" != "${cls##*.}" ] || { body='<failure message="broken"/>'; rc=1; }
+      printf '<testsuite><testcase classname="%s" name="works">%s</testcase></testsuite>' "$cls" "$body" > "$dir/TEST-$cls.xml"
+      break ;;
+    esac
+  done
+done
+exit "$rc"
+"""
+
+
+class SelfTestResumes(unittest.TestCase):
+    """T12-89 « le self-test finit dans la limite du shell (10 min), ou reprend où il s'est arrêté ». The real
+    selftest.sh on a toy repository; the shell's limit is a real kill of the script in the middle of a pass."""
+
+    CLASSES = ("human/BenchFooTest", "human/BenchAmeneeTest", "human/Tour3NameIdleTest", "pads/ChallengeTest")
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix="constate-reprise-")
+        self.addCleanup(shutil.rmtree, self.dir, True)
+        self.root = os.path.join(self.dir, "depot")
+        self.bench = os.path.join(self.root, "scripts", "bench")
+        self.lot = os.path.join(self.dir, "lot")
+        self.calls = os.path.join(self.dir, "appels.txt")
+        for name in ("selftest.sh", "tampon.sh", "selftest-attendus.py", "selftest-verdict.py"):
+            write(os.path.join(self.bench, name), read(os.path.join(HERE, name)))
+        write(os.path.join(self.bench, "verifie-chantier.py"), "print('chantier : 0 écarts')\n")
+        write(os.path.join(self.bench, "test_ultra_bench.py"),
+              "import os\nopen(os.environ['PS_TOY_CALLS'], 'a').write('scripts\\n')\n")
+        write(os.path.join(self.bench, "gradle-file.sh"), RESUME_GRADLE)
+        for name in ("selftest-quarantaine.txt", "selftest-sauts-connus.txt"):
+            write(os.path.join(self.bench, name), "# none\n")
+        for name in ("selftest.sh", "tampon.sh", "gradle-file.sh"):
+            os.chmod(os.path.join(self.bench, name), 0o755)
+        for name in self.CLASSES:
+            self.add_class(name)
+        write(os.path.join(self.root, "docs", "note.md"), "a note\n")
+        git(self.root, "init", "-q")
+        self.commit()
+        write(os.path.join(self.lot, "a", "start.txt"), "lang=fr\n")
+        tools = os.path.join(self.dir, "outils")
+        for name, body in (("df", "echo Avail; echo 50G"), ("pgrep", "echo 0"), ("ps", "true")):
+            write(os.path.join(tools, name), "#!/usr/bin/env bash\n" + body + "\n")
+            os.chmod(os.path.join(tools, name), 0o755)
+        self.path = tools + os.pathsep + os.environ["PATH"]
+
+    def add_class(self, name):
+        package, cls = name.split("/")
+        mark = "    @KnownDefect(\"K1\", \"m\")\n" if package == "pads" else ""
+        write(os.path.join(self.root, "app", "src", "test", "java", "com", "pocketstudio", "app", package, cls + ".kt"),
+              f"package com.pocketstudio.app.{package}\nclass {cls} {{\n{mark}    @Test\n    fun works() {{}}\n}}\n")
+
+    def commit(self):
+        git(self.root, "add", "app", "docs", "scripts")
+        git(self.root, "commit", "-q", "-m", "toy")
+
+    def play(self, **env):
+        """(exit code, output, [the passes asked of Gradle, and « scripts »]) of one call of the self-test."""
+        write(self.calls, "")
+        said = os.path.join(self.dir, "sortie.txt")
+        with open(said, "w", encoding="utf-8") as out:  # (a file: a loop left behind by a cut run would hold a pipe open)
+            r = subprocess.Popen(["bash", os.path.join(self.bench, "selftest.sh"), self.lot], stdout=out, stderr=out, start_new_session=True,
+                                 env=dict(os.environ, PATH=self.path, PS_TOY_CALLS=self.calls, PS_SELFTEST_LOAD="1", **env))
+            code = r.wait(60)
+        for _ in range(30):
+            left = subprocess.run(["pgrep", "-g", str(r.pid)], capture_output=True, text=True).stdout.split()
+            if not left:
+                break
+            time.sleep(0.1)
+        for pid in left:
+            os.kill(int(pid), 9)
+        self.left = left
+        self.asked = read(self.calls).splitlines()
+        return code, read(said), [line.split()[0] for line in self.asked]
+
+    def cut(self, name, **env):
+        code, out, passes = self.play(PS_TOY_CUT=name, **env)
+        self.assertEqual(code, -9, out)
+        self.assertFalse(os.path.exists(os.path.join(self.lot, "selftest.ok")), "no stamp for a run that was cut")
+        return passes
+
+    def stamped(self):
+        return subprocess.run(["bash", os.path.join(self.bench, "tampon.sh"), "verifie", self.lot], capture_output=True).returncode == 0
+
+    def test_a_run_that_was_cut_goes_on_where_it_stopped(self):
+        self.assertEqual(self.cut("charge"), ["scripts", "banc", "renommage", "charge"])
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (0, ["charge", "defauts"]), out)
+        self.assertIn("reprise", out)
+        self.assertTrue(self.stamped(), out)
+        self.assertTrue(read(os.path.join(self.lot, "selftest-resume.txt")).startswith("5 verts, 0 rouges"), out)
+
+    def test_the_first_call_goes_through_the_launch_scripts_own_cases(self):
+        # Review of the lot: cas_scripts left its trap to its caller, and every new self-test died right after it.
+        for name in ("human-replay.sh", "human-tester.sh", "real-projects.sh"):
+            write(os.path.join(self.root, "scripts", name), read(os.path.join(HERE, "..", name)))
+        self.commit()
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (0, ["scripts", "banc", "renommage", "charge", "defauts"]), out)
+        self.assertIn("cas des scripts : verts", read(os.path.join(self.lot, "selftest-scripts.log")))
+
+    def test_a_red_script_test_ends_the_run_too(self):
+        write(os.path.join(self.bench, "test_stable.py"),
+              "import os, sys\nsys.exit(os.environ.get('PS_TOY_SCRIPT_RED') == '1')\n")
+        self.commit()
+        self.assertEqual(self.play(PS_TOY_SCRIPT_RED="1")[0], 1)
+        self.assertEqual(self.play()[2], ["scripts", "banc", "renommage", "charge", "defauts"], "a verdict closes the run")
+
+    def test_a_lot_in_a_folder_git_ignores(self):
+        write(os.path.join(self.root, ".gitignore"), "sorties/\n")
+        git(self.root, "add", ".gitignore")
+        self.commit()
+        self.lot = os.path.join(self.root, "sorties", "lot")
+        write(os.path.join(self.lot, "a", "start.txt"), "lang=fr\n")
+        self.assertEqual(self.cut("charge"), ["scripts", "banc", "renommage", "charge"])
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (0, ["charge", "defauts"]), out)
+
+    def test_a_cut_run_leaves_no_loop_of_the_loaded_pass_behind(self):
+        self.cut("charge")
+        self.assertEqual(self.left, [], "the loops that load the processors outlive the run that was cut")
+
+    def test_a_finished_run_is_never_taken_again(self):
+        self.play()
+        self.assertEqual(self.play()[2], ["scripts", "banc", "renommage", "charge", "defauts"])
+
+    def test_another_code_starts_again(self):
+        self.cut("charge")
+        write(os.path.join(self.root, "app", "src", "main", "A.kt"), "class A\n")
+        self.assertEqual(self.play()[2], ["scripts", "banc", "renommage", "charge", "defauts"], "a file of the app added")
+        self.cut("charge")
+        write(os.path.join(self.root, "docs", "note.md"), "another note\n")
+        self.assertEqual(self.play()[2], ["scripts", "banc", "renommage", "charge", "defauts"], "the scripts' tests read docs/")
+
+    def test_results_touched_by_hand_are_played_again(self):
+        self.cut("charge")
+        xml = os.path.join(self.lot, "junit", "banc", "TEST-com.pocketstudio.app.human.BenchFooTest.xml")
+        write(xml, read(xml).replace("works", "invented"))
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (0, ["banc", "charge", "defauts"]), out)
+        self.assertNotIn("invented", read(os.path.join(self.lot, "selftest-resume.txt")))
+
+    def test_other_seats_play_the_passes_that_read_them_again(self):
+        self.cut("charge")
+        write(os.path.join(self.lot, "b", "start.txt"), "lang=en\n")
+        self.assertEqual(self.play()[2], ["banc", "charge", "defauts"])
+
+    def test_a_red_seen_before_the_cut_stays_red(self):
+        self.cut("charge", PS_TOY_RED="BenchFooTest")
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (1, ["charge", "defauts"]), out)
+        self.assertIn("rouge : BenchFooTest#works", read(os.path.join(self.lot, "selftest-resume.txt")))
+        self.assertFalse(self.stamped())
+
+    def test_a_long_pass_is_cut_into_parts_each_kept(self):
+        for n in range(40):
+            self.add_class(f"human/BenchMany{n:02d}Test")
+        self.commit()
+        self.cut("banc-2")
+        first = self.asked[1].split()[1:]
+        code, out, passes = self.play()
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("banc", passes, "the first part is kept")
+        self.assertIn("banc-2", passes)
+        played = first + [c for line in self.asked if line.startswith("banc-") for c in line.split()[1:]]
+        self.assertEqual(sorted(played), sorted(f"com.pocketstudio.app.human.{c}" for c in
+                         ["BenchFooTest", "BenchAmeneeTest"] + [f"BenchMany{n:02d}Test" for n in range(40)]),
+                         "every class once, none lost between two parts")
+        self.assertTrue(self.stamped())
+
+    def test_two_runs_never_share_a_lot(self):
+        busy = subprocess.Popen(["bash", "-c", "exec -a selftest.sh sleep 60"])
+        self.addCleanup(busy.wait)
+        self.addCleanup(busy.kill)
+        write(os.path.join(self.lot, ".selftest-en-cours"), f"{busy.pid}\n")
+        for _ in range(50):
+            if "selftest.sh" in read(f"/proc/{busy.pid}/cmdline"):
+                break
+            time.sleep(0.1)
+        code, out, passes = self.play()
+        self.assertEqual((code, passes), (1, []), out)
+        self.assertIn("tourne déjà", out)
 
 
 if __name__ == "__main__":

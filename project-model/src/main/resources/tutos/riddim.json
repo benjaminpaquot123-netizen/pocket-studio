@@ -309,6 +309,13 @@
           "listen": "part:Drop 2"
         },
         {
+          "id": "map_fin",
+          "text": "Écoute la Fin : la nappe et les charleys.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:hat,pad"
+        },
+        {
           "id": "map_phrases",
           "text": "Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie.",
           "why": "Les DJ comptent en phrases de 8 mesures : l'Intro, la Montée et le Faux drop font 16 + 8 + 4 = 28 mesures, le Drop tombe à la 29e.",

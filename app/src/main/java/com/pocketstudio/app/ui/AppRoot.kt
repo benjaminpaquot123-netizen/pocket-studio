@@ -117,6 +117,7 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -465,6 +466,88 @@ private tailrec fun android.content.Context.findActivity(): androidx.activity.Co
 /** Tour 12, S-g10: from this window height (dp) up, the notes' grid leaves the thumb's bar where it is (an upright tablet). */
 internal const val NOTES_KEEP_THUMB_BAR_DP = 900
 
+/** Le Guide opens by itself: the song just made, back after a day, the old « missions ». Apart from [AppRoot], too big for more. */
+@Composable
+private fun GuideOpensByItself(rhythmVm: RhythmViewModel, open: () -> Unit) {
+    val context = LocalContext.current
+    // G5: a song just made (or « Mon premier morceau ») opens the Guide on its first card by itself,
+    // once per project and visit (« Ton morceau est prêt » was a card over the screen before).
+    // Followed apart from the screen (an edit does not recompose the whole app for it).
+    var welcomedFor by rememberSaveable(key = "guide_welcomed_for") { mutableStateOf<String?>(null) }
+    LaunchedEffect(rhythmVm) {
+        rhythmVm.project.collect { p ->
+            if (welcomedFor != rhythmVm.projectId && com.pocketstudio.model.guide.GuideStart.welcomes(p)) {
+                welcomedFor = rhythmVm.projectId
+                open()
+            }
+        }
+    }
+    // G6 (§3.6): back a day or more after the Guide was last used, it opens by itself on « Te revoilà »
+    // (where the song was, what is done, what is left), once per project and visit, as the welcome above.
+    LaunchedEffect(rhythmVm) {
+        rhythmVm.guide.ui.collect { ui ->
+            if (!ui.loading && ui.back && welcomedFor != rhythmVm.projectId) {
+                welcomedFor = rhythmVm.projectId
+                open()
+            }
+        }
+    }
+    // G5: a user mid-mission (the old « missions » settings) lands on the Guide's card of the step reached.
+    // Only once a project is open (G5 review: with none, the progress would be dropped).
+    LaunchedEffect(rhythmVm.projectId) {
+        if (CurrentProject.isNone(rhythmVm.projectId)) return@LaunchedEffect
+        com.pocketstudio.app.guide.GuideMigration.missions(context)?.let { (step, skipped) ->
+            rhythmVm.guide.fromMissions(step, skipped)
+            open()
+        }
+    }
+}
+
+/** What the Guide's panel does (its bar, its cards), apart from [AppRoot] for the same reason. */
+private fun guidePanelActions(
+    rhythmVm: RhythmViewModel, learn: com.pocketstudio.app.learn.LearnHost, guideListen: com.pocketstudio.app.guide.GuideListen,
+    open: MutableState<Boolean>, notice: MutableState<String?>, selected: MutableState<String?>, sheetKey: MutableState<String?>,
+    listenOrPick: (String, String) -> Unit, pickReference: () -> Unit,
+): com.pocketstudio.app.guide.GuidePanelActions {
+    var guideOpen by open
+    var guideNotice by notice
+    var guideSelected by selected
+    var trackSheetKey by sheetKey
+    val guideVm = rhythmVm.guide
+    return com.pocketstudio.app.guide.GuidePanelActions(
+        toggle = {
+            guideOpen = !guideOpen
+            // G5 review: folded on its welcome card, the card waits « plus tard » (it does not open by itself again).
+            if (!guideOpen) com.pocketstudio.model.guide.GuideStart.welcomeCard(rhythmVm.project.value)?.let(guideVm::markLater)
+            com.pocketstudio.app.report.Journal.action(if (guideOpen) "Guide ouvert" else "Guide replié")
+        },
+        stopListen = { guideListen.stop() },
+        apply = { card, option -> guideListen.stop(); guideNotice = null; guideVm.apply(card, option); if (guideSelected == card) guideSelected = null },
+        open = { card, option -> guideListen.stop(); guideVm.apply(card, option) },
+        listen = listenOrPick,
+        later = { card -> guideListen.stop(); guideVm.later(card); guideSelected = null },
+        skip = { card -> guideListen.stop(); guideVm.skip(card); guideSelected = null },
+        refuse = { card -> guideListen.stop(); guideVm.skip(card, forever = true); guideSelected = null },
+        undo = { card -> guideListen.stop(); guideVm.undoChoice(card) },
+        select = { card -> guideListen.stop(); guideSelected = card },
+        dismissNotice = { guideNotice = null },
+        sheet = { key -> guideListen.stop(); trackSheetKey = key },
+        // Measured only with the music stopped and nothing recording (the renders load the phone).
+        measure = {
+            if (!rhythmVm.transport.value.playing && !rhythmVm.recording.value && rhythmVm.audioRecording.value == null) guideVm.measure()
+        },
+        pickReference = { guideListen.stop(); pickReference() },
+        // « ▶ Écouter seul » (bug report, APK 224): the card's sound alone, looped by the engine (one sound at a time).
+        listenAlone = { card ->
+            guideListen.stop()
+            learn.stop()
+            val role = guideVm.ui.value.cards[card]?.target
+            if (role != null) rhythmVm.toggleAlone(com.pocketstudio.app.rhythm.AloneTarget.ofRole(rhythmVm.project.value, role), from = "card:$card")
+        },
+        holdAlone = rhythmVm::holdAlone,
+    )
+}
+
 @Composable
 fun AppRoot() {
     val context = LocalContext.current
@@ -537,43 +620,14 @@ fun AppRoot() {
     var helpLabels by rememberSaveable { mutableStateOf(false) }
     val spots = remember { com.pocketstudio.app.learn.SpotRegistry() }
     // Le Guide's panel (G2), opened by itself on a song just made (G5: « Ton morceau est prêt » is its first card).
-    var guideOpen by rememberSaveable(key = "guide_open") { mutableStateOf(false) }
+    val guideOpenState = rememberSaveable(key = "guide_open") { mutableStateOf(false) }
+    var guideOpen by guideOpenState
     // Tour 6, N1 (seat D c #55): « Ouvrir le Guide de mon morceau » touched during a tutorial: the Guide's panel shows in
     // the tutorial's place until it is folded (it only changed the tab, no Guide came).
     var guideOverTuto by rememberSaveable(key = "guide_over_tuto") { mutableStateOf(false) }
     // G5: the next song the assistant makes is « Mon premier morceau » (the welcome's guided song).
     var firstSongNext by rememberSaveable(key = "first_song_next") { mutableStateOf(false) }
-    // G5: a song just made (or « Mon premier morceau ») opens the Guide on its first card by itself,
-    // once per project and visit (« Ton morceau est prêt » was a card over the screen before).
-    // Followed apart from the screen (an edit does not recompose the whole app for it).
-    var welcomedFor by rememberSaveable(key = "guide_welcomed_for") { mutableStateOf<String?>(null) }
-    LaunchedEffect(rhythmVm) {
-        rhythmVm.project.collect { p ->
-            if (welcomedFor != rhythmVm.projectId && com.pocketstudio.model.guide.GuideStart.welcomes(p)) {
-                welcomedFor = rhythmVm.projectId
-                guideOpen = true
-            }
-        }
-    }
-    // G6 (§3.6): back a day or more after the Guide was last used, it opens by itself on « Te revoilà »
-    // (where the song was, what is done, what is left), once per project and visit, as the welcome above.
-    LaunchedEffect(rhythmVm) {
-        rhythmVm.guide.ui.collect { ui ->
-            if (!ui.loading && ui.back && welcomedFor != rhythmVm.projectId) {
-                welcomedFor = rhythmVm.projectId
-                guideOpen = true
-            }
-        }
-    }
-    // G5: a user mid-mission (the old « missions » settings) lands on the Guide's card of the step reached.
-    // Only once a project is open (G5 review: with none, the progress would be dropped).
-    LaunchedEffect(rhythmVm.projectId) {
-        if (CurrentProject.isNone(rhythmVm.projectId)) return@LaunchedEffect
-        com.pocketstudio.app.guide.GuideMigration.missions(context)?.let { (step, skipped) ->
-            rhythmVm.guide.fromMissions(step, skipped)
-            guideOpen = true
-        }
-    }
+    GuideOpensByItself(rhythmVm) { guideOpen = true }
     // « Ce qui joue »: -2 closed, -1 the whole song, else a scene; [overviewCh]: one track's (-1: all).
     var overviewScene by rememberSaveable { mutableStateOf(-2) }
     var overviewCh by rememberSaveable { mutableStateOf(-1) }
@@ -618,7 +672,8 @@ fun AppRoot() {
     // « Changer un son »: the sounds of an instrument track in a sheet (null: closed).
     var soundChooserTrack by rememberSaveable { mutableStateOf<Int?>(null) }
     // G3: a track's sheet (its Guide key) and an instrument track's layers editor.
-    var trackSheetKey by rememberSaveable { mutableStateOf<String?>(null) }
+    val trackSheetKeyState = rememberSaveable { mutableStateOf<String?>(null) }
+    var trackSheetKey by trackSheetKeyState
     var layersTrack by rememberSaveable { mutableStateOf<Int?>(null) }
     var songChordsOpen by rememberSaveable { mutableStateOf(false) }
     val shareSong: () -> Unit = { showShare = true }
@@ -2219,8 +2274,10 @@ fun AppRoot() {
     LaunchedEffect(guideVm, simple) { guideVm.setSimple(simple) }
     // Tour 6, G2: a new language writes the Guide's step again (it stayed in the old one until the song changed).
     LaunchedEffect(guideVm, navSettings.language) { guideVm.setLanguage(navSettings.language) }
-    var guideSelected by rememberSaveable { mutableStateOf<String?>(null) }
-    var guideNotice by remember { mutableStateOf<String?>(null) }
+    val guideSelectedState = rememberSaveable { mutableStateOf<String?>(null) }
+    var guideSelected by guideSelectedState
+    val guideNoticeState = remember { mutableStateOf<String?>(null) }
+    var guideNotice by guideNoticeState
     // The controls « Voir le réglage » lights, the first one on the screen (null: none).
     var guideSpot by remember { mutableStateOf<List<String>?>(null) }
     // The Scaffold's bottom bars' height (the Guide's bar, the thumb's): « Voir le réglage »'s bubble stays above them.
@@ -2714,38 +2771,9 @@ fun AppRoot() {
     androidx.activity.compose.BackHandler(enabled = helpLabels && !sheetOver) { helpLabels = false }
     // F01, SEA-83 (« perdu », the song's name on « Envoyer » being typed): Retour drops the keyboard, never the project.
     val studioTyping = typingBack()
-    val guideActions = com.pocketstudio.app.guide.GuidePanelActions(
-        toggle = {
-            guideOpen = !guideOpen
-            // G5 review: folded on its welcome card, the card waits « plus tard » (it does not open by itself again).
-            if (!guideOpen) com.pocketstudio.model.guide.GuideStart.welcomeCard(rhythmVm.project.value)?.let(guideVm::markLater)
-            com.pocketstudio.app.report.Journal.action(if (guideOpen) "Guide ouvert" else "Guide replié")
-        },
-        stopListen = { guideListen.stop() },
-        apply = { card, option -> guideListen.stop(); guideNotice = null; guideVm.apply(card, option); if (guideSelected == card) guideSelected = null },
-        open = { card, option -> guideListen.stop(); guideVm.apply(card, option) },
-        listen = guideListenOrPick,
-        later = { card -> guideListen.stop(); guideVm.later(card); guideSelected = null },
-        skip = { card -> guideListen.stop(); guideVm.skip(card); guideSelected = null },
-        refuse = { card -> guideListen.stop(); guideVm.skip(card, forever = true); guideSelected = null },
-        undo = { card -> guideListen.stop(); guideVm.undoChoice(card) },
-        select = { card -> guideListen.stop(); guideSelected = card },
-        dismissNotice = { guideNotice = null },
-        sheet = { key -> guideListen.stop(); trackSheetKey = key },
-        // Measured only with the music stopped and nothing recording (the renders load the phone).
-        measure = {
-            if (!rhythmVm.transport.value.playing && !rhythmVm.recording.value && rhythmVm.audioRecording.value == null) guideVm.measure()
-        },
-        pickReference = { guideListen.stop(); guideReferenceFor = null; runCatching { pickGuideReference.launch(arrayOf("audio/*")) } },
-        // « ▶ Écouter seul » (bug report, APK 224): the card's sound alone, looped by the engine (one sound at a time).
-        listenAlone = { card ->
-            guideListen.stop()
-            learn.stop()
-            val role = guideVm.ui.value.cards[card]?.target
-            if (role != null) rhythmVm.toggleAlone(com.pocketstudio.app.rhythm.AloneTarget.ofRole(rhythmVm.project.value, role), from = "card:$card")
-        },
-        holdAlone = rhythmVm::holdAlone,
-    )
+    val guideActions = guidePanelActions(
+        rhythmVm, learn, guideListen, guideOpenState, guideNoticeState, guideSelectedState, trackSheetKeyState, guideListenOrPick,
+    ) { guideReferenceFor = null; runCatching { pickGuideReference.launch(arrayOf("audio/*")) } }
     val aloneNow by rhythmVm.alone.collectAsStateWithLifecycle()
     val aloneCard = aloneNow?.from?.takeIf { it.startsWith("card:") }?.removePrefix("card:")
     // The sheets where a sound is changed keep « Écouter seul » going (« Autre idée de son » opens them).

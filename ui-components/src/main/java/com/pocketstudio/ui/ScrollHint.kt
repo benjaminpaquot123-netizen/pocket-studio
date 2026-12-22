@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -49,8 +50,9 @@ import kotlinx.coroutines.launch
 /**
  * Rule 17 of docs/DESIGN.md, « Tout défilement se voit » (hands-on audit G9; Benjamin, 2026-11-06: « la carte suivante est
  * coupée en bas mais rien ne le signale »): a list taller than the screen fades out at its bottom edge and carries a small
- * chip « ↓ 4 autres » under it while it is at its top and something is below. A touch on the chip brings the first of
- * them up; once the list is scrolled the chip is gone and the fade stays until the end of the list. The things counted are the ones marked [scrollHintItem] (the cards of a home screen);
+ * chip « ↓ 4 autres » under it while something is below. A touch on the chip brings the first of them up; the chip stays
+ * and says how many remain, until the last one is in view (T17-60: it used to go at the first touch, three cards still
+ * below). The things counted are the ones marked [scrollHintItem] (the cards of a home screen);
  * none marked below but more to see: « ↓ La suite ».
  */
 @Stable
@@ -110,8 +112,8 @@ fun Modifier.scrollHintItem(state: ScrollHintState): Modifier {
  *
  * Tour 5, lot « moyens » C (review of the home lot, M-a): the chip floated over the list's bottom-end corner, so it lay
  * over the card cut there (« Techno » under « Autres façons de commencer »): a touch on that card scrolled instead of
- * making its song. While it is shown (the list at its top), the chip has its own strip and lies over no card. Scrolled,
- * the strip goes and the list takes its room, growing downwards: nothing in view moves.
+ * making its song. While it is shown, the chip has its own strip and lies over no card. Once what is left below fits in
+ * the strip's room, the strip goes and the list takes it: the end is in view.
  */
 @Composable
 fun ScrollHintBox(state: ScrollHintState, modifier: Modifier = Modifier, bottom: Dp = 12.dp, content: @Composable BoxScope.() -> Unit) {
@@ -122,8 +124,9 @@ fun ScrollHintBox(state: ScrollHintState, modifier: Modifier = Modifier, bottom:
     var shown by remember { mutableStateOf(false) }
     // Only for a list taller than the whole frame (the strip given back to it): a list that would fit without the strip
     // never shows it, and never flickers between the two.
-    val overflow = state.scroll.maxValue.toLong() - (if (shown) strip else 0)
-    val chip = state.scroll.value == 0 && overflow > 0
+    val chip by remember(state, guess) {
+        derivedStateOf { state.scroll.value < state.scroll.maxValue.toLong() - (if (shown) strip else 0) }
+    }
     SideEffect { shown = chip }
     Column(modifier) {
         Box(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { state.viewport = it; state.recount() }) {
@@ -131,8 +134,7 @@ fun ScrollHintBox(state: ScrollHintState, modifier: Modifier = Modifier, bottom:
             // The fade's band, for the screen scans: what lies under it is meant to be faded (LayoutScan).
             if (more) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(SCROLL_FADE).testTag("scroll_hint_fade"))
         }
-        // The chip only while the list is at its top: once scrolled, the list has said it scrolls; the fade stays.
-        // At the end, as a chat's « ↓ ».
+        // The chip as long as something is below, at the end side, as a chat's « ↓ ».
         if (chip) {
             Box(Modifier.fillMaxWidth().onSizeChanged { strip = it.height }.padding(top = 4.dp, end = 16.dp, bottom = bottom), contentAlignment = Alignment.CenterEnd) {
                 ScrollHintChip(state, Modifier)

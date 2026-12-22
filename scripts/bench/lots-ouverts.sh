@@ -33,7 +33,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --base) [ $# -ge 2 ] || usage; base="$2"; shift 2 ;;
     --branche) [ $# -ge 2 ] || usage; only="$2"; shift 2 ;;
-    --depuis) [ $# -ge 2 ] && [ -n "$2" ] || usage; from+=("$2"); shift 2 ;;
+    --depuis) [ $# -ge 2 ] && [ -n "${2#origin/}" ] || usage; from+=("$2"); shift 2 ;;
     --libres) libres=1; shift ;;
     -*) usage ;;
     *) [ "$libres" = 1 ] || usage; free+=("$1"); shift ;;
@@ -91,7 +91,7 @@ for f in "${from[@]}"; do
 done
 
 # Each lot's own commits and files: what neither the base nor the open lots it is stacked on hold.
-declare -A under=() log=() files=() head=()
+declare -A under=() stacked=() log=() files=() head=()
 for name in "${open[@]}"; do head[$name]="$(git rev-parse "${ref[$name]}^{commit}")"; done
 own() { git -c core.quotePath=false log --no-merges --format='commit %H' --name-only "$@"; }
 files_of() { grep -v '^commit ' <<< "$1" | grep . | grep -v -e '^docs/audits/' -e '^docs/decisions/' | sort -u; }
@@ -106,6 +106,7 @@ for name in "${open[@]}"; do
     # Same head (a relay just opened): neither hides the other's files from a third lot.
     [ "${head[$o]}" = "${head[$name]}" ] || below+=("${ref[$o]}")
   done
+  stacked[$name]="${below[*]}"
   log[$name]="$(own "${ref[$name]}" --not "$base" "${below[@]}")"
   files[$name]="$(files_of "${log[$name]}")"
 done
@@ -153,6 +154,20 @@ while read -r pair; do share[$pair]=1; done < <(
         }
       }
     }' | sort -u)
+# The open lot that already settled <file> between <a> and <b>, if any: it holds all of one, and every commit by which the
+# other changes the file. The other one only inherits these commits: it started from that lot, which has moved since.
+settled() { # <a> <b> <file>
+  local k x y
+  for k in "${open[@]}"; do
+    for x in "$1 $2" "$2 $1"; do
+      y="${x#* }"; x="${x% *}"
+      [ "$k" != "$x" ] && [ -n "${under["$y $k"]:-}" ] || continue
+      # shellcheck disable=SC2086  # stacked: a list of refs, which hold no space
+      grep -qxF -- "$3" <<< "$(files_of "$(own "${ref[$x]}" --not "$base" ${stacked[$x]} "${ref[$k]}")")" || { echo "$k"; return 0; }
+    done
+  done
+  return 1
+}
 notes=()
 for ((i = 0; i < ${#open[@]}; i++)); do
   for ((j = i + 1; j < ${#open[@]}; j++)); do
@@ -163,15 +178,22 @@ for ((i = 0; i < ${#open[@]}; i++)); do
     if [ -n "${share["$a $b commit"]:-}" ]; then
       advice="$a et $b ont des commits en commun et ont avancé chacun de leur côté : si $b est parti de $a, fusionne la tête de $a dans $b ; si $a est parti de $b, fusionne la tête de $b dans $a ; si les deux sont partis d'un même troisième lot, ne les fusionne pas entre eux"
     fi
-    f=""
-    [ -z "${share["$a $b file"]:-}" ] || f="$(common "${files[$a]}" "${files[$b]}")"
-    if [ -n "$f" ] && [ -n "$advice" ]; then
+    shared=""
+    [ -z "${share["$a $b file"]:-}" ] || shared="$(common_all "${files[$a]}" "${files[$b]}")"
+    if [ -n "$shared" ] && [ -n "$advice" ]; then
       # The files of the common commits are no conflict: only what each changed on its own side.
-      f="$(common_all "${files[$a]}" "$(files_of "$(own "${ref[$a]}" --not "$base" "${ref[$b]}")")")"
-      f="$(common "$f" "$(common_all "${files[$b]}" "$(files_of "$(own "${ref[$b]}" --not "$base" "${ref[$a]}")")")")"
-      [ -z "$f" ] || { echo "lots-ouverts : deux lots ouverts touchent « $f » : $a et $b ; $advice ; sinon, un fichier = un seul lot ouvert, le second attend l'entrée du premier"; exit 1; }
+      shared="$(common_all "$shared" "$(files_of "$(own "${ref[$a]}" --not "$base" "${ref[$b]}")")")"
+      shared="$(common_all "$shared" "$(files_of "$(own "${ref[$b]}" --not "$base" "${ref[$a]}")")")"
     fi
-    [ -z "$f" ] || { echo "lots-ouverts : deux lots ouverts touchent « $f » : $a et $b ; un fichier = un seul lot ouvert, le second attend l'entrée du premier"; exit 1; }
+    by=""
+    while read -r f; do
+      [ -n "$f" ] || continue
+      by="$(settled "$a" "$b" "$f")" && continue
+      echo "lots-ouverts : deux lots ouverts touchent « $f » : $a et $b ; ${advice:+$advice ; sinon, }un fichier = un seul lot ouvert, le second attend l'entrée du premier"
+      exit 1
+    done <<< "$shared"
+    # Settled by a third lot: that lot's own pair says which head to merge.
+    [ -z "$by" ] || continue
     [ -z "$advice" ] || notes+=("lots-ouverts : à savoir : $advice")
   done
 done

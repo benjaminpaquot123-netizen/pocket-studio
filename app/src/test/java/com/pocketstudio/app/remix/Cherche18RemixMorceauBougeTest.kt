@@ -149,7 +149,7 @@ class Cherche18RemixMorceauBougeTest {
     }
 
     @Test
-    fun aPartInsertedBeforeWhileSingingKeepsTheVoiceOnItsPart() = voiceStaysOnPartB(during = { it.insertSongPart(0, 0) })
+    fun aPartInsertedBeforeWhileSingingKeepsTheVoiceOnItsPart() = voiceStaysOnPartB(during = { it.insertSongPart(1, 0) })
 
     @Test
     fun aPartRemovedBeforeWhileSingingKeepsTheVoiceOnItsPart() = voiceStaysOnPartB(during = { it.removeSongPart(0) })
@@ -161,5 +161,5 @@ class Cherche18RemixMorceauBougeTest {
     fun control_theSongUntouchedTheVoiceIsOnItsPart() = voiceStaysOnPartB()
 
     @Test
-    fun control_aPartInsertedOnceTheTakeIsPlacedMovesTheVoiceWithItsPart() = voiceStaysOnPartB(after = { it.insertSongPart(0, 0) })
+    fun control_aPartInsertedOnceTheTakeIsPlacedMovesTheVoiceWithItsPart() = voiceStaysOnPartB(after = { it.insertSongPart(1, 0) })
 }

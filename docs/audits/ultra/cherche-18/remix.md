@@ -1321,6 +1321,13 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Quand je vais au bout de la chanson et que je reviens avec −, je retombe sur les mêmes départs qu'à l'aller. »
 - Test : `Cherche18RemixPassageTest#backFromTheEndTheStartsAreTheSameAsOnTheWay` (témoin vert : départ au milieu, `#control_backFromTheMiddleTheStartsAreTheSame`)
 
+### C18-remix-185 (gêne) : une partie ajoutée, retirée ou répétée pendant que je chante : ma voix se pose à côté de sa partie
+- Écran : Pistes audio, puis Morceau. Gestes : un morceau de plusieurs parties, enregistrer une voix sur la dernière ; pendant la prise, aller dans Morceau et répéter, retirer ou insérer une partie avant celle que je chante ; arrêter.
+- On voit : la voix est posée à l'ancienne place (pas 32 alors que sa partie commence au pas 48, 64 ou 0), sans un mot. Contournement : la remettre avec « Commence à la mesure ».
+- Cause : `rhythm/RhythmViewModel.kt:2563-2566` (départ figé en pas au toucher), `:2661-2687` (rendu tel quel) ; aucune garde dans `:3943` (insérer), `:4003` (dupliquer), `:4017` (déplacer), `:4089` (retirer), `:4119` (répéter), alors que `:3764` et `:3984` demandent d'arrêter d'abord. Même réparation pour le soupçon 56 (« Refaire un passage »).
+- Acceptation : « Si je change les parties d'avant pendant que je chante, ma voix reste sur la partie où je l'ai chantée (ou l'appli me demande d'abord d'arrêter). »
+- Test : `Cherche18RemixMorceauBougeTest#aPartInsertedBeforeWhileSingingKeepsTheVoiceOnItsPart`, `#aPartRemovedBeforeWhileSingingKeepsTheVoiceOnItsPart`, `#aPartLengthenedBeforeWhileSingingKeepsTheVoiceOnItsPart` (témoins verts : `#control_theSongUntouchedTheVoiceIsOnItsPart`, `#control_aPartInsertedOnceTheTakeIsPlacedMovesTheVoiceWithItsPart`)
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

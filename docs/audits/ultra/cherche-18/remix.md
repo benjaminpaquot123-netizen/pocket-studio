@@ -608,6 +608,34 @@ Code cherché : `3d7ac8d15` (paquets `remix`, `record`, `analysis`, `generate`).
 - Acceptation : « Toucher la notification du modèle de « Générer un son » ne m'emmène pas sur Remix. »
 - Test : `Cherche18RemixNotificationGenererTest#theGenerationModelsNotificationDoesNotOpenTheRemixPage`
 
+### C18-remix-87 (gêne) : « Enlever » après « Garder » emporte aussi mes notes d'avant
+- Écran : Clavier ou « Ma mélodie », carte de la prise. Gestes : écrire une note, rejouer la même touche au même endroit dans une phrase, « Garder ce que je viens de jouer », puis « Enlever ». Ou : garder une phrase plus longue que la boucle, puis « Enlever ».
+- On voit : la phrase part, et ma note d'avant part avec elle ; dans le second cas, la note rangée après la fin de la boucle est perdue aussi.
+- Cause : `rhythm/RhythmViewModel.kt:10216` (`keepPlayed` tient pour ajouté tout ce qui diffère), `:10230` (`takeReplaced` vidé : la note remplacée n'est pas retenue), `:10002` (`removeTake` enlève sans rendre) ; `PM/Notes.kt:118` (`merged`) et `:137` (`withSteps` ramène les notes cachées).
+- Acceptation : « « Enlever » ne retire que la phrase gardée : toutes les notes que j'avais avant sont là. »
+- Test : `Cherche18RemixEnleverGardeTest#takingAwayAPhraseOnTheSameKeyLeavesTheNoteThatWasThere`, `#takingAwayALongPhraseLeavesTheNotesKeptPastTheLoop`
+
+### C18-remix-88 (gêne) : après une intro, « Garder » pose ma phrase deux mesures trop loin
+- Écran : Clavier, morceau en lecture. Gestes : intro de 2 mesures, puis un couplet dont la mélodie boucle sur 4 mesures ; jouer dans la première mesure du couplet, « Garder ce que je viens de jouer ».
+- On voit : la note est rangée dans la troisième mesure de la boucle, pas dans la première où je l'ai jouée. Avec ●, elle est bien dans la première.
+- Cause : `rhythm/RhythmViewModel.kt:10156-10160` (`playedClock` compte depuis le début du morceau, jamais depuis le début de la partie) ; `PM/PlayedMemory.kt:174` (et `:190` pour les pads) en tire la place dans la boucle. ● se sert de la position de la partie (`:9560`).
+- Acceptation : « Une phrase gardée tombe sur la mesure de la boucle où je l'ai jouée, quelle que soit la longueur de ce qui précède. »
+- Test : `Cherche18RemixMemoirePartieTest#afterAnIntroOfTwoBarsTheNoteKeptIsInTheFirstBar`
+
+### C18-remix-89 (gêne) : chanson retirée du morceau comme demandé, toujours impossible à supprimer
+- Écran : Remix, carte d'une chanson séparée. Gestes : la chanson joue dans le morceau ouvert ; poubelle (« Retire-la d'abord… « Retirer du morceau » »), OK, « Retirer du morceau », le morceau s'enregistre, poubelle à nouveau.
+- On voit : la même fenêtre, avec seulement « OK ». Il faut redémarrer l'appli, séparer une autre chanson ou passer par la page Remix de l'accueil.
+- Cause : `remix/RemixViewModel.kt:44-51` (la liste n'est relue qu'au départ et à la fin d'une séparation), `:61` (`refreshSets` n'est appelé que par `remix/RemixFromHome.kt:223`) ; la fenêtre croit l'ancienne liste (`remix/RemixScreen.kt:1068-1080`), alors que `remix/StemStore.kt:182` accepterait.
+- Acceptation : « Quand j'ai retiré la chanson du morceau comme l'appli me le demande, je peux la supprimer. »
+- Test : `Cherche18RemixPoubelleTest#onceTakenOutOfTheProjectTheSongCanBeDeleted`
+
+### C18-remix-90 (gêne) : supprimer une chanson rend ses bouts muets sans prévenir
+- Écran : Remix, carte d'une chanson avec « L'atelier · 3 bouts ». Gestes : poubelle, « Supprimer ».
+- On voit : la fenêtre ne parle que des pistes séparées. Les bouts restent dans l'atelier et dans « Mes bouts », et ne jouent plus.
+- Cause : `remix/RemixScreen.kt:1068-1080` et `:1139`, `remix/RemixViewModel.kt:218-226` (`delete` ne regarde pas l'atelier) ; la poubelle de l'atelier, elle, compte les bouts et les emporte (`remix/WorkshopScreen.kt:258-265`).
+- Acceptation : « Avant de supprimer une chanson, l'appli me dit ce que deviennent mes bouts ; aucun bout muet ne reste. »
+- Test : `Cherche18RemixPoubelleTest#deletingASongSaysWhatBecomesOfItsPieces`
+
 ## Soupçons
 Lus dans le code, jamais joués : non comptés comme défauts.
 1. Découpe demandée depuis une chanson dont les pistes ne se chargent jamais : le bouton resterait sur « Chargement des pistes… », et la découpe pourrait s'ouvrir plus tard par surprise (`remix/RemixScreen.kt:315-325`, `cutFor`).

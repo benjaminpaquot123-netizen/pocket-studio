@@ -148,7 +148,7 @@ def other_modules(branch, filters):
 
     def answers(classes, f):
         head, _, last = f.rpartition(".")
-        forms = [f] + ([head] if head and last[:1].islower() and "*" not in last else [])  # « class.method »
+        forms = [f] + ([head] if head and (last[:1].islower() or last[:1] == "*") else [])  # « class.method », « class.* »
         shapes = [re.compile(".*".join(re.escape(x) for x in form.split("*"))) for form in forms]
         simple = f.split(".")[0] if "*" not in f and f[:1].isupper() else None
         return any(simple == c.rsplit(".", 1)[-1] or any(s.fullmatch(c) for s in shapes) for c in classes)

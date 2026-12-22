@@ -84,10 +84,23 @@ after_review() { # <commit read> <base> <branch>
 # it after its review, however far the integration has gone since. The portal's own rule (fusion-equipes.sh, « changed
 # after the review »), read against the same base.
 came_by_merge() ( # <file> <commit read> <base> <branch>
-  git diff --quiet "$head" "$4" -- "$1" && exit 0
-  git diff --quiet "$3" "$4" -- "$1" && exit 0
+  # (mode and content; nothing when the file is not there)
+  entry() { git ls-tree --full-tree "$1" -- "$2" | cut -f1; }
+  read="$(entry "$2" "$1")"; now="$(entry "$4" "$1")"
+  # The integration's own version, today's or the one last merged: brought by a merge, unless only the team had changed
+  # this file when it was read. A merge keeps the team's change then: the integration's text means it was undone since.
+  for side in "$head" "$3"; do
+    [ "$(entry "$side" "$1")" = "$now" ] || continue
+    mb="$(common_base "$2" "$side")" || continue
+    was="$(entry "$mb" "$1")"
+    if [ "$read" = "$was" ] || [ "$now" != "$was" ]; then exit 0; fi
+  done
   for rev in "$2" "$3" "$4"; do git cat-file -e "$rev:$1" 2>/dev/null || exit 1; done
   mb="$(common_base "$2" "$3")" || exit 1
+  # The mode a merge gives: the side that changed it. Any other one was set by hand after the review.
+  was="$(entry "$mb" "$1")"; side="$(entry "$3" "$1")"; mode="${read%% *}"
+  [ "$mode" != "${was%% *}" ] || mode="${side%% *}"
+  [ "${now%% *}" = "$mode" ] || exit 1
   d="$(mktemp -d)" || exit 1
   trap 'rm -rf "${d:?}"' EXIT
   git show "$2:$1" > "$d/o"; git show "$3:$1" > "$d/t"; git show "$4:$1" > "$d/l"

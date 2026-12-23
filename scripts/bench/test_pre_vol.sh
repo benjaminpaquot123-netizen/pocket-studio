@@ -19,7 +19,7 @@ git config user.name essai
 git config user.email essai@localhost
 mkdir -p scripts/bench docs/audits/ultra/rejeux/r1
 cp "$src"/scripts/bench/pre-vol.sh "$src"/scripts/bench/relecture-verdict.py "$src"/scripts/bench/fusion-equipes.sh scripts/bench/
-for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
+for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh json-merge-ok.py; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
 # The batch of merges in this little repository: 1 (a rule « from_paquet 2 » waits).
 printf '# Paquet de fusions en cours\npaquet: 1\n' > scripts/bench/portail-paquet.txt
 echo oracle > docs/audits/ultra/rejeux/r1/oracle.txt
@@ -29,6 +29,7 @@ git add -A
 git commit -q -m base
 
 reds=0
+modele=0
 # A team branch with one commit of work and a clean review of it.
 review() { # <zone> [<verdict line>]
   mkdir -p docs/audits/ultra
@@ -121,6 +122,22 @@ git checkout -q -- README.md
 echo "du code" > code.txt && git add code.txt && git commit -q -m "the integration's code moves"
 expect "an older base is said after the review" 0 "ancienne base" non tour-9 ok
 expect "an older base is refused before the review" 1 "ancienne base" non --avant-relecture tour-9 norev
+
+# APRES-DOCS: the team merges the integration after its review, then the integration moves on under docs/ only, in files
+# the merge had brought: that is not the team's work, the lot stays ready. A real change after the review stays refused.
+mkdir -p docs/notes && printf 'l1\nl2\nl3\nl4\nl5\nl6\nl7\nl8\n' > docs/notes/etat.md && git add docs/notes && git commit -q -m "a note both sides write"
+team suite && echo "ligne du lot" >> docs/notes/etat.md && git commit -q -am "the lot's line in the note" && review suite
+git checkout -q fx-int && sed -i '1s/.*/l1 bis/' docs/notes/etat.md && echo "- 2026-11-12 · une autre" >> docs/DECISIONS.md && echo neuf > docs/notes/neuf.md \
+  && git add docs/notes/neuf.md && git commit -q -am "the integration's notes move" && git checkout -q eq/tour-9-suite && git merge -q --no-edit fx-int
+git checkout -q -b eq/tour-9-suitecode && echo "après" >> travail-suite.txt && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitecode-relecture.md && git commit -q -am "code after the review"
+git checkout -q -b eq/tour-9-suitedel eq/tour-9-suite && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitedel-relecture.md && git rm -q docs/notes/neuf.md && git commit -q -am "a file of the integration dropped after the review"
+git checkout -q -b eq/tour-9-suitenote eq/tour-9-suite && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitenote-relecture.md && sed -i '4s/.*/l4 du lot/' docs/notes/etat.md && git commit -q -am "a merged note changed after the review"
+git checkout -q fx-int && echo "- 2026-11-13 · encore une" >> docs/DECISIONS.md && echo encore >> docs/notes/neuf.md && sed -i '3s/.*/l3 bis/' docs/notes/etat.md && git commit -q -am "the notes move again"
+expect "APRES-DOCS: the integration moved on under docs/ only after the lot merged it: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 suite
+expect "APRES-DOCS: the lot's code changed after the review: refused" 1 "changé après la relecture.*travail-suite.txt" oui tour-9 suitecode
+expect "APRES-DOCS: a note merged then changed by hand after the review: refused" 1 "changé après la relecture.*docs/notes/etat.md" oui tour-9 suitenote
+# (The portal does not see this one: its list compares the reviewed commit with the branch, and the file is in neither.)
+expect "APRES-DOCS: a file the merge brought, dropped after the review: refused" 1 "changé après la relecture.*docs/notes/neuf.md" non tour-9 suitedel
 
 # The team's workshop: a tracked file that is a symbolic link there (a linked submodule, « T » in git status) is no
 # uncommitted work; a file really changed there is.
@@ -257,6 +274,41 @@ team rapnopath && rapport rapnopath "$(printf '# Rapport\n\ntests: FooTest')" &&
 expect "a zone report without its list of paths: refused" 1 "no list of paths" oui tour-9 rapnopath
 team rapbadtest && rapport rapbadtest "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: BarTest#works')" && review rapbadtest
 expect "a path whose test does not exist: refused" 1 "BarTest#works is not a @Test of app/src/test" oui tour-9 rapbadtest
+# APRES-DOCS, second half: what the team changes after its review is refused too when it puts back the integration's own
+# text (a reviewed fix undone, a reviewed file dropped) or touches the file's mode alone; whether the integration has
+# moved on in these files or not. A file the team had not touched, taken from the integration, is still not its work.
+git checkout -q fx-int && seq 20 > defait.txt && printf '#!/bin/sh\necho a\n' > droits.sh && git add defait.txt droits.sh && git commit -q -m "files to undo"
+team undo && sed -i 's/^10$/fix/' defait.txt && git commit -q -am "the fix" && review undo && sed -i 's/^fix$/10/' defait.txt && git commit -q -am "the fix undone"
+team drop && review drop && git rm -q travail-drop.txt && git commit -q -m "the reviewed file dropped"
+team mode && echo 'echo b' >> droits.sh && git commit -q -am "the script grows" && review mode && chmod +x droits.sh && git add droits.sh && git commit -q -m "its mode"
+team pris && rapport pris "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: FooTest#works')" && review pris
+undone() { # <when>
+  expect "APRES-DOCS: a reviewed fix undone, $1: refused" 1 "changé après la relecture.*defait.txt" non tour-9 undo
+  expect "APRES-DOCS: a reviewed file dropped, $1: refused" 1 "changé après la relecture.*travail-drop.txt" non tour-9 drop
+  expect "APRES-DOCS: a mode changed after the review, $1: refused" 1 "changé après la relecture.*droits.sh" non tour-9 mode
+}
+undone "the integration still"
+git checkout -q fx-int && sed -i 's/^1$/un/' defait.txt && sed -i 's/echo a/echo c/' droits.sh && git commit -q -am "the integration moves these files"
+undone "the integration moved on"
+git checkout -q eq/tour-9-pris && git checkout -q fx-int -- defait.txt droits.sh && git commit -q -m "two files taken from the integration" && git checkout -q fx-int
+expect "APRES-DOCS: files the team had not touched, taken from the integration: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 pris
+# (Both sides changed the file: the reviewed fix lost in a conflict, or taken out after a clean merge.)
+team perdu && sed -i 's/^2$/fix/' defait.txt && git commit -q -am "the fix" && review perdu
+team retire && sed -i 's/^10$/fix/' defait.txt && git commit -q -am "the fix" && review retire
+git checkout -q fx-int && sed -i 's/^2$/deux/' defait.txt && git commit -q -am "the integration moves the same file"
+git checkout -q eq/tour-9-perdu && { git merge -q --no-edit fx-int > /dev/null 2>&1 || true; } && git checkout -q --theirs defait.txt && git add defait.txt && git commit -q -m "merged, the integration's side kept"
+git checkout -q eq/tour-9-retire && git merge -q --no-edit fx-int && sed -i 's/^fix$/10/' defait.txt && git commit -q -am "the fix undone after a merge" && git checkout -q fx-int
+expect "APRES-DOCS: a reviewed fix lost in a conflict: refused" 1 "changé après la relecture.*defait.txt" non tour-9 perdu
+expect "APRES-DOCS: a reviewed fix taken out after a clean merge: refused" 1 "changé après la relecture.*defait.txt" non tour-9 retire
+
+# TESTS-MODELE: the portal gives the « tests: » line to :app's tests only: a class of project-model there finds nothing,
+# hours later. Refused at once, in clear words; an unknown name is still left to the check that runs with Gradle's.
+git checkout -q fx-int && mkdir -p project-model/src/test/java/m && printf 'package m\n\nclass ModelTest {\n}\n' > project-model/src/test/java/m/ModelTest.kt && git add project-model && git commit -q -m "a test of the model"
+for form in ModelTest 'ModelTest#works' m.ModelTest '*ModelTest' '*.ModelTest.*'; do
+  zone="rapmodele$((++modele))"
+  team "$zone" && rapport "$zone" "$(printf '# Rapport\n\ntests: FooTest, %s\n- chemin: Accueil | test: FooTest#works' "$form")" && review "$zone"
+  expect "TESTS-MODELE: « $form » on the « tests: » line: refused at once" 1 "classe de project-model" oui tour-9 "$zone"
+done
 team rapnontenu && mkdir -p docs/audits/ultra/rejeux/r9 && echo oracle > docs/audits/ultra/rejeux/r9/oracle.txt && git add docs/audits/ultra/rejeux \
   && rapport rapnontenu "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: FooTest#works\n\nr9 : oracle non tenu (écran 2)')" && review rapnontenu
 expect "a replay added « non tenu »: refused" 1 "r9 added to rejeux/: its last verdict" oui tour-9 rapnontenu
@@ -573,9 +625,33 @@ expect "G6: a token: refused" 1 "motif de secret" non tour-9 g6secret
 lot10 g6mdp "fichiers: src/g6m/" src/g6m/conf.txt
 git checkout -q eq/tour-9-g6mdp && echo "SIGNING""_PASSWORD=motdepasse123" >> src/g6m/conf.txt && git commit -q -am "a password" && review g6mdp
 expect "G6: a password: refused" 1 "motif de secret" non tour-9 g6mdp
+# FICHES-TROU: git shows a renamed file under its new name alone; the old one, taken away, is told too.
+git checkout -q fx-int && mkdir -p src/ren docs/decisions docs/sons \
+  && seq 40 > src/ren/vieux.txt && seq 40 > docs/decisions/tour-8-autre.md && seq 40 > docs/sons/permis.wav && seq 41 > docs/sons/pris.wav \
+  && git add src/ren docs/decisions/tour-8-autre.md docs/sons && git commit -q -m "files to rename"
+renames() { # <zone> <report's « fichiers: »> <old path> <new path> [<a line more>]
+  git checkout -q -b "eq/tour-9-$1" fx-int && mkdir -p "$(dirname "$4")" && git mv "$3" "$4" && { [ -z "${5:-}" ] || echo "$5" >> "$4"; } \
+    && git add "$4" && git commit -q -m "rename of $1" \
+    && rapport "$1" "$(printf '# Rapport\n\ntests: FooTest\n\n- chemin: Accueil | test: FooTest#works\nfichiers: %s' "$2")" && review "$1"
+}
+renames renvieux "src/ren/neuf.txt" src/ren/vieux.txt src/ren/neuf.txt
+expect "a renamed file whose old name is not listed: refused" 1 "hors de la liste « fichiers: » du rapport : src/ren/vieux.txt" non tour-9 renvieux
+renames rendecision "" docs/decisions/tour-8-autre.md docs/decisions/tour-9-rendecision.md
+expect "another lot's decisions file renamed as one's own: refused" 1 "décisions écrites ailleurs.*docs/decisions/tour-8-autre.md" non tour-9 rendecision
+renames renwav "src/ren/" docs/sons/pris.wav src/ren/chanson.wav "un son de plus"
+expect "an audio file renamed and changed: refused" 1 "fichier audio hors liste blanche : src/ren/chanson.wav" non tour-9 renwav
+renames renpermis "docs/sons/" docs/sons/permis.wav docs/sons/deplace.wav
+expect "an audio file already there, only moved, is ready" 0 "PRÊT" non tour-9 renpermis
+git checkout -q fx-int && git branch -q -D eq/tour-9-renvieux   # two open lots on one file: G3
+renames renok "src/ren/" src/ren/vieux.txt src/ren/neuf.txt
+expect "a renamed file, both names listed, is ready" 0 "PRÊT" non tour-9 renok
 # G11: engine/ without « mesure avant: ».
 lot10 g11 "fichiers: engine/" engine/src/x.cpp
 expect "G11: engine/ without « mesure avant: »: refused" 1 "mesure avant" non tour-9 g11
+# TUYAU-CASSE: the same line, first in a long report, is read every time (« grep -q » behind a pipe left early, the
+# writer died of SIGPIPE and pipefail made « found » read as « missing »).
+lot10 g11long "$(printf 'fichiers: engine/\nmesure avant: export 12 s sur la tête'; printf '\nune ligne de la suite%.0s' $(seq 20000))" engine/src/long.cpp
+expect "G11: « mesure avant: » early in a long report is read" 0 "PRÊT" non tour-9 g11long
 # G15: no SDK on the disk.
 export ANDROID_HOME="$t/pas-de-sdk"
 lot10 g15 "fichiers: src/g15/" src/g15/a.txt

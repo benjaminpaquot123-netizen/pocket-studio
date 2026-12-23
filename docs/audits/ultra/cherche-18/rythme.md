@@ -3664,16 +3664,16 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `Cherche18RythmeFichierChoisiTest#aFileChosenForAPadGoesToItAfterAndroidClosedTheApp` (témoin vert : `#control_aFileChosenForAPadGoesToIt`)
 
 ### C18-rythme-462 (gêne) écouter une démo fait sortir le prochain export avec la boucle « Calé au tempo » hors du tempo
-- Écran : Bibliothèque ou « Nouveau projet » (démo à écouter), « ▶ Écouter un exemple » d'un « ? », puis « Partager »
-- Gestes : Une boucle sur un pad, « Calé au tempo ». Écouter une démo, revenir, partager le morceau sans autre geste.
-- Vu : Le fichier exporté joue la boucle à sa vitesse d'origine, décalée du reste ; le téléphone, lui, la joue toujours bien calée. Rien ne le dit.
-- Cause : `A/ui/AppRoot.kt:495` : la démo est décrite à son moteur privé par `rhythmVm.syncEngine(p)`, donc par `pushPads` (RVM:8303-8308), sans garde de capture : `PadSamples.pushPads` (`A/rhythm/PadSamples.kt:153-172`) oublie `lastFitted` et ferme les copies étirées du projet ouvert. `awaitSoundsLoaded` (RVM:12204-12215) n'attend qu'un étirement déjà en cours, et n'en relance aucun : `describeInto` (RVM:12055) envoie le son brut. Même famille que 251 et 252 (la démo abîme le projet ouvert), autre cause.
+- Écran : « Nouveau projet », groupe « Démo » (pas la démo d'un style), ou « ▶ Écouter un exemple » d'un « ? », puis « Partager »
+- Gestes : Une boucle sur un pad, « Calé au tempo ». Écouter une démo, revenir, partager le morceau sans autre geste (ni ▶ du morceau, ni sortie de l'appli).
+- Vu : Le fichier exporté joue la boucle à sa vitesse d'origine, décalée du reste ; le téléphone, lui, la garde calée tant que rien n'est renvoyé au moteur. Un ▶ du morceau avant l'export refait la copie, et l'export suivant est juste (lu). Rien ne le dit.
+- Cause : `A/ui/AppRoot.kt:495` (et `A/learn/LearnLayer.kt:53` pour « ▶ Écouter un exemple ») : la démo est décrite à son moteur privé par `rhythmVm.syncEngine(p)`, donc par `pushPads` (RVM:8303-8308), sans garde de capture : `PadSamples.pushPads` (`A/rhythm/PadSamples.kt:153-172`) oublie `lastFitted` et ferme les copies étirées du projet ouvert. `awaitSoundsLoaded` (RVM:12204-12215) n'attend qu'un étirement déjà en cours, et n'en relance aucun : `describeInto` (RVM:12055) envoie le son brut. Même famille que 251 et 252 (la démo abîme le projet ouvert), autre cause.
 - Acceptation : Après avoir écouté une démo, mon export garde ma boucle calée au tempo.
 - Test rouge : `Cherche18RythmeDemoCaleeTest#aDemoListenedToKeepsThePadFittedInTheNextExport` (témoin vert : `#control_withoutADemoTheExportHasTheFittedPad`)
 
 ### C18-rythme-463 (détail) « ce pad repart tous les 1 pas »
 - Écran : Rythme, un pad, « Ce pad boucle sur »
-- Gestes : « − » jusqu'à 1 pas.
+- Gestes : « Tous les pads » éteint (en Simple : seulement si le pad a déjà sa propre boucle), « − » jusqu'à 1 pas.
 - Vu : « Polyrythme : ce pad repart tous les 1 pas, les autres tous les 16. »
 - Cause : `A/rhythm/RhythmScreen.kt:1353` : phrase sans singulier, alors que « − » descend à 1 (`:1346`, `withLaneLength`, `PM/Project.kt:408-411`). `CountWordsTest` (liste `never1`) dispense cette phrase à tort : la réparation retire aussi cette entrée.
 - Acceptation : À 1 pas, la phrase est en bon français (« repart à chaque pas »).
@@ -3682,8 +3682,8 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 ### C18-rythme-464 (gêne) visé « Streaming », le morceau démarre au volume trouvé pour « Auto », bien plus fort, puis baisse pendant dix secondes
 - Écran : « Volume visé » (Mix, master ou « Partager »), puis ▶ du morceau
 - Gestes : Ouvrir un morceau d'un style (fait par l'assistant), attendre quelques secondes, choisir « Streaming » (ou « Apple Music », « Libre ») avant la première écoute, puis ▶ le morceau.
-- Vu : Le morceau part bien plus fort que demandé et baisse à vue d'oreille. Mesuré dans le moteur sur une boucle : −7,7 LUFS pendant 4 s au lieu de −14, arrivé vers 10 s ; sans ce gain donné, −11,3 puis −14 dès 6 s. Le fichier exporté est juste.
-- Cause : `playSongFrom` (RVM:4305-4308) donne `liveDriveDb` dès que `liveDrivePlayedKey != liveDriveKey`, sans regarder si la cible a changé. L'estimation pour une cible « tout le morceau » ne rend pas de `loudLufs`, sort (RVM:12319) et laisse l'ancien gain. Le moteur l'applique tel quel (`MasterChain.cpp:185-200`) et ne redescend que de 1 dB/s après 3 s (`:514-523`). L'export, lui, vérifie `loudLufs` (RVM:12575-12579). Voisin : 396 (kit absent de la clé), autre cause.
+- Vu : Le morceau part bien plus fort que demandé et baisse à vue d'oreille. Mesuré dans le moteur sur une boucle : −7,7 LUFS pendant 4 s au lieu de −14, arrivé vers 10 s ; sur un moteur neuf sans ce gain, −11,3 puis −14 dès 6 s. Le fichier exporté est juste.
+- Cause : `playSongFrom` (RVM:4305-4308) donne `liveDriveDb` dès que `liveDrivePlayedKey != liveDriveKey`, sans regarder si la cible a changé. L'estimation pour une cible « tout le morceau » ne rend pas de `loudLufs`, sort (RVM:12319) et laisse l'ancien gain. Le moteur l'applique tel quel (`MasterChain.cpp:185-200`) et ne redescend que de 1 dB/s après 3 s (`:514-523`). L'export, lui, vérifie `loudLufs` (RVM:12575-12579). Si « Auto » était déjà actif dans le moteur, choisir « Streaming » avait pourtant baissé le gain (`:135-155`) : c'est ▶ qui remet l'ancien. Voisin : 396 (kit absent de la clé), autre cause.
 - Acceptation : Quand je choisis « Streaming », le morceau démarre au volume de « Streaming », jamais à celui d'« Auto ».
 - Tests rouges : `Cherche18RythmeVolumeViseTest#aSongAimedAtStreamingDoesNotStartWithTheGainOfAuto` (témoin vert : `#control_aSongLeftOnAutoStartsWithTheGainFoundForIt`) ; mesure : `engine/host-tests/cherche18_rythme_volume_main.cpp`
 

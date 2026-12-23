@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
@@ -46,7 +47,7 @@ import kotlinx.coroutines.delay
 
 /** « Enregistrer ce que je joue » (lot B2), as the mockup's red button: its words say where the take is. [tight]: a small phone or a big font, its words take the margins. */
 @Composable
-internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modifier, tight: Boolean = false) {
+internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modifier, tight: Boolean = false, narrow: Boolean = false) {
     val words = when (state) {
         PlayedTakeUi.Ready, is PlayedTakeUi.Done -> tr("Enregistrer ce que je joue")
         PlayedTakeUi.Armed -> tr("Touche un pad, ça part à la mesure")
@@ -68,10 +69,13 @@ internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modi
         Box(Modifier.size(if (tight) 12.dp else 14.dp).clip(CircleShape).background(if (state == PlayedTakeUi.Armed) Neon.Red.copy(alpha = 0.5f) else Neon.Red))
         // Next to « Moins » and « Tout couper » (G8) on a small phone: two lines, smaller before it is cut.
         val style = MaterialTheme.typography.titleMedium.let { if (tight) it.copy(letterSpacing = 0.sp) else it }
+        // C18-langues-04: in the narrow column of a phone lying down, « 12 mesures · touche pour finir » lost its end: a third
+        // line there, in the height the button has already.
+        val most = if (narrow) 48.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f) else androidx.compose.ui.unit.Dp.Unspecified
         Text(
-            words, style = style.copy(lineHeight = style.fontSize * 1.15f), color = Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            words, style = style.copy(lineHeight = 1.15.em), color = Neon.TextPrimary, maxLines = if (narrow) 3 else 2, overflow = TextOverflow.Ellipsis,
             autoSize = com.pocketstudio.ui.WholeWordsAutoSize(10.sp, style.fontSize),
-            modifier = Modifier.weight(1f).testTag("padlive_played_words"),
+            modifier = Modifier.weight(1f).heightIn(max = most).testTag("padlive_played_words"),
         )
     }
 }

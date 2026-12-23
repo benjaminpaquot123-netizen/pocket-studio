@@ -14,8 +14,10 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -184,5 +186,38 @@ class C18t31PadLiveCoucheTest {
             for ((tag, n) in names) if (sliced(n)) problems += "$p $tag « ${words(n)} »"
         }
         none("a name sliced", problems)
+    }
+
+    /** « Plus » folding: the line comes back once and stays, the pads only grow. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xxhdpi")
+    fun theLineDoesNotFlashWhilePlusFolds() {
+        val problems = ArrayList<String>()
+        var text by mutableStateOf(1f)
+        compose.setContent {
+            key(text) {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, text)) {
+                    PocketStudioTheme { PadLiveScreen(ui(), PadLiveActions(), clockOf = { -1 }, still = true) }
+                }
+            }
+        }
+        for (t in listOf(1f, 1.3f, 1.5f)) {
+            text = t
+            compose.waitForIdle()
+            compose.onNodeWithTag("padlive_more").performClick()
+            compose.waitForIdle()
+            compose.mainClock.autoAdvance = false
+            compose.onNodeWithTag("padlive_more").performClick()
+            val seen = List(60) {
+                compose.mainClock.advanceTimeByFrame()
+                compose.waitForIdle()
+                val line = compose.onAllNodes(hasTestTag("padlive_two_takes"), useUnmergedTree = true).fetchSemanticsNodes().any { it.layoutInfo.isPlaced }
+                line to compose.onNodeWithTag("padlive_pad_0").fetchSemanticsNode().size.height
+            }
+            compose.mainClock.autoAdvance = true
+            if (!seen.last().first || seen.zipWithNext().any { (a, b) -> a.first && !b.first }) problems += "$t line ${seen.map { it.first }}"
+            if (seen.zipWithNext().any { (a, b) -> b.second < a.second }) problems += "$t pads ${seen.map { it.second }}"
+        }
+        none("while « Plus » folded", problems)
     }
 }

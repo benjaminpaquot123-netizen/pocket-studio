@@ -347,14 +347,9 @@ class RepT17PadliveWordsTest {
         Big(Lang.AR, 2.0f, 411, 864, listOf(7)),
     )
 
-    /**
-     * Lot REP-T17-PADLIVE-2: the room kept for the corner's word never cuts a name that is whole without it (« Bucle de … »
-     * twice, the kick and the bass alike). The capture matrix lets Pad Live's « … » pass: only this test sees them.
-     */
-    @Test
-    @Config(qualifiers = "w480dp-h1040dp-port-hdpi")
-    fun aLargeTextLeavesTheNamesWhole() {
-        var now by mutableStateOf(bigTexts.first())
+    /** Pad Live on each of [phones], one after the other: [look] at it. */
+    private fun onEach(phones: List<Big>, look: (Big) -> Unit) {
+        var now by mutableStateOf(phones.first())
         compose.setContent {
             I18n.lang = now.lang
             androidx.compose.runtime.key(now) {
@@ -368,15 +363,42 @@ class RepT17PadliveWordsTest {
                 }
             }
         }
-        val problems = ArrayList<String>()
-        for (b in bigTexts) {
+        for (b in phones) {
             now = b
             compose.waitForIdle()
+            look(b)
+        }
+    }
+
+    /**
+     * Lot REP-T17-PADLIVE-2: the room kept for the corner's word never cuts a name that is whole without it (« Bucle de … »
+     * twice, the kick and the bass alike). The capture matrix lets Pad Live's « … » pass: only this test sees them.
+     */
+    @Test
+    @Config(qualifiers = "w480dp-h1040dp-port-hdpi")
+    fun aLargeTextLeavesTheNamesWhole() {
+        val problems = ArrayList<String>()
+        onEach(bigTexts) { b ->
             for (pad in b.whole) {
                 val name = node("padlive_name_$pad")!!
                 if (cut(name)) problems += "${b.lang.code} ${b.text} ${b.width}x${b.height}: ${words(name)}"
             }
         }
         assertTrue("names cut: $problems", problems.isEmpty())
+    }
+
+    /** Lot REP-T17-PADLIVE-2: pads a little lower for the line of both takes, their names stay under the corner's word (Arabic at 150 %). */
+    @Test
+    @Config(qualifiers = "w480dp-h1040dp-port-hdpi")
+    fun aLargeTextKeepsTheNamesUnderTheCornersWord() {
+        val problems = ArrayList<String>()
+        onEach(listOf(Big(Lang.AR, 1.5f, 411, 888, listOf(2, 7)), Big(Lang.AR, 1.5f, 411, 900, listOf(2, 7)))) { b ->
+            for (pad in b.whole) {
+                val name = node("padlive_name_$pad")!!.boundsInRoot
+                val word = node("padlive_word_$pad")!!.boundsInRoot
+                if (name.top < word.bottom - 1.5f) problems += "${b.height} pad $pad: $name over $word"
+            }
+        }
+        assertTrue("names over the corner's word: $problems", problems.isEmpty())
     }
 }

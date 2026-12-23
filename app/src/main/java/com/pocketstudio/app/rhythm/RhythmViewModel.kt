@@ -4228,15 +4228,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (!NativeEngine.isAvailable) return
         placesJob?.cancel()
         // A part taken out of the song plays to its end: the voices moved onto its time would sound over it.
-        placesWait = removedPlaying != null
+        // While singing, the engine's place is left alone until the next part ([alignSongPosition]): they wait with it.
+        placesWait = removedPlaying != null || songPlaying() && _audioRecording.value != null
         if (songPlaying()) stageSongPart()
         if (placesWait || removedPlaying != null) return
         if (!songMarked) { pushPlaces(); return }
-        // The voice heard would jump if its place moved before the engine's: both together, once the mark has landed.
+        // The voice heard would jump if its place moved before the engine's: sent during the step before the mark, both
+        // take effect on the mark's own step (AudioTracks.cpp picks a start up on the next step).
         val swaps = NativeEngine.sceneSwaps()
-        val until = NativeEngine.transportStep() + SONG_MARK_AHEAD
         placesJob = viewModelScope.launch {
-            while (songMarked && _transport.value.playing && NativeEngine.sceneSwaps() == swaps && NativeEngine.transportStep() < until) kotlinx.coroutines.delay(5)
+            while (songMarked && _transport.value.playing && NativeEngine.sceneSwaps() == swaps && NativeEngine.transportStep() < songMarkStep - 1) kotlinx.coroutines.delay(5)
             pushPlaces()
         }
     }
@@ -4268,6 +4269,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A song position on its way to the engine, not to be left there for another scene or the next ▶ ([dropAloneEnd]). */
     private var songMarked = false
+    private var songMarkStep = 0
 
     /**
      * The engine counts the song position from where the part on now began: a part before it made longer, moved or
@@ -4287,7 +4289,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val place = p.songStepOf(ui.songIndex) + local
         if (place == songStep) return
         songMarked = true
-        NativeEngine.markSong(step + SONG_MARK_AHEAD, place + SONG_MARK_AHEAD)
+        songMarkStep = step + SONG_MARK_AHEAD
+        NativeEngine.markSong(songMarkStep, place + SONG_MARK_AHEAD)
     }
 
     /**

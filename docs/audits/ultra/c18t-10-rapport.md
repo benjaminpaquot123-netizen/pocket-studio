@@ -28,6 +28,10 @@ Déjà faits : aucun. Non pris : aucun.
 - C18-remix-166 : couché, le quatrième choix et le décompte ne sont pas visibles d'emblée ; on fait défiler, le fondu le montre.
 - Zones de texte : `f3f6a91d` reprend tel quel le commit `563d42d340` de `eq/c18t-01` (cherry-pick). C'est lui, et lui seul, qui touche `I18n.kt`, fichier interdit à ce lot ; sans lui, `c18t_10.json` n'est pas lu. Contenu identique à C18T-01 : la fusion des deux branches ne doit pas faire de conflit, non essayé.
 
+## Entrée au paquet 49
+
+- `eq/c18t-01` (78d5a8414) est fusionnée ici (72190fdff). Conflits de catalogues seulement : `c18t_01.json` garde la version de C18T-01, `c18t_10.json` celle de ce lot. `PadLiveScreen.kt` est ajouté à la ligne « fichiers: ».
+
 ## Tests joués, sur le code d'appli de `1caf6799`
 
 | Quoi | Résultat |

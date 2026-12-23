@@ -6,7 +6,7 @@ Branche `eq/c18t-61`, base `eq/base-c18t` ddcdae61 avec `eq/c18t-18` 5cf21c4d. R
 - Rouge prouvé avant correction : 9 tests sur 14 côté modèle, 5 sur 10 côté appli (le journal de l'appli ne garde que le nombre, pas les noms) ; puis 3 sur 18 côté modèle pour les cas de la relecture. `aCopyPastTheLoopsEndIsStillLost` et les témoins `control_` étaient verts d'emblée.
 - Première relecture neuve (61fe0044) : 1 grave venu du lot (un accord tenu sur plusieurs mesures ne comptait que pour une), réparé ; deux boutons qui font naître chacun leur courbe demandaient encore 5 ↶, réparé aussi (2). Deuxième (2a3349c8) : 0 bloquant, 0 grave, 1 moyen, 3 mineurs.
 - Après le pré-vol, 5 tests de plus côté appli (4 chemins qui n'étaient prouvés qu'au modèle, et un témoin), rejoués avec les anciens fichiers du modèle : 8 rouges sur 15 avant le lot (noms et messages lus), 2 sur 15 avant la seconde correction (accord tenu, deux courbes), 15 sur 15 verts maintenant. Aucun code de l'appli n'a changé pour eux.
-- C18-rythme-82 est prouvé par deux prises dans l'appli de test (« ● Enregistrer », une touche, arrêt), partie 1 puis partie 2 ; la place dans la mesure est donnée par le test, sans moteur audio ni vrai téléphone.
+- C18-rythme-82 est prouvé par deux prises dans l'appli de test (« ● Enregistrer » puis arrêt, touchés à l'écran), partie 1 puis partie 2 ; la note, sa place dans la mesure et le changement de partie sont donnés par le test, sans moteur audio ni vrai téléphone.
 
 ## Restent, non réparés
 

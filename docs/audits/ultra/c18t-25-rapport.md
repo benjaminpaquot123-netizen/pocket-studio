@@ -56,18 +56,18 @@ chemin: Remix, passage d'une partie coupée | test: C18t25RemixPlaceTest#aPassag
 chemin: Remix, passage sous un Fill | test: C18t25RemixPlaceTest#aPassageOfTheSongGoesOnUnderTheFill
 chemin: Pistes audio, voix avant le « 1 » | test: C18t25EarlyVoiceTest#aLongerIntroMovesTheRefrainWithItsVoice
 chemin: Pistes audio, autre prise | test: C18t25OtherTakesTest#theOtherTakeStartsWhereTheFirstDid
-corrige: C18-morceau-01 | gravité: gêne
-corrige: C18-morceau-02 | gravité: gêne
-corrige: C18-morceau-03 | gravité: gêne
-corrige: C18-morceau-07 | gravité: gêne
-corrige: C18-morceau-05 | gravité: gêne
-corrige: C18-morceau-04 | gravité: gêne
-corrige: C18-remix-138 | gravité: gêne
-corrige: V1-058 | gravité: gêne
-corrige: C18-remix-137 | gravité: gêne
-corrige: C18-remix-135 | gravité: gêne
-corrige: C18-remix-118 | gravité: gêne
-corrige: V1-020 | gravité: gêne
-corrige: C18-morceau-06 | gravité: détail
-corrige: C18-morceau-08 | gravité: détail
-corrige: C18-langues-19 | gravité: détail
+corrige: C18-morceau-01 | gravité: moyen
+corrige: C18-morceau-02 | gravité: moyen
+corrige: C18-morceau-03 | gravité: moyen
+corrige: C18-morceau-07 | gravité: moyen
+corrige: C18-morceau-05 | gravité: moyen
+corrige: C18-morceau-04 | gravité: moyen
+corrige: C18-remix-138 | gravité: moyen
+corrige: V1-058 | gravité: moyen
+corrige: C18-remix-137 | gravité: moyen
+corrige: C18-remix-135 | gravité: moyen
+corrige: C18-remix-118 | gravité: moyen
+corrige: V1-020 | gravité: moyen
+corrige: C18-morceau-06 | gravité: mineur
+corrige: C18-morceau-08 | gravité: mineur
+corrige: C18-langues-19 | gravité: mineur

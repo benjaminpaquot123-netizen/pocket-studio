@@ -3407,6 +3407,38 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Une version ramenée retrouve ses fondus ; s'il manque de la place, l'appli dit lesquels ne sont pas revenus.
 - Tests rouges : `Cherche18RythmeModelLongMorceauTest#aVersionTakenBackHasItsFadeWithTheSixteenCurvesTaken`, `Cherche18RythmeLongMorceauTest#aVersionTakenBackWithoutItsFadeSaysSo` (2 témoins verts avec 15 courbes)
 
+### C18-rythme-430 (gêne) Mix du Mode simple : une basse coupée est accusée de gêner le kick
+- Écran : Mix du Mode simple, conseil en haut de la page.
+- Gestes : Morceau de l'assistant (Acid techno), Mode simple, Mix : monter la basse de 3 dB, puis la couper avec son haut-parleur.
+- Vu : « La basse et le kick se gênent. » et « Baisser la basse un peu » restent affichés alors que la basse est muette. Le bouton baisse de 2 dB une piste que personne n'entend : elle revient plus faible quand on la rallume.
+- Cause : `MixTips.of` (`project-model/src/main/kotlin/com/pocketstudio/model/guide/MixTips.kt:53-57`) ne regarde pas si la basse joue ; le conseil suivant, lui, le demande (`facts.song.plays`, ligne 59).
+- Acceptation : Une basse coupée ne donne aucun conseil ; rallumée trop fort, elle le donne de nouveau.
+- Test rouge : `Cherche18RythmeModelBasseMuetteTest#aMutedBassDoesNotClashWithTheKick` ; témoin `#control_aLoudBassClashesWithTheKick`.
+
+### C18-rythme-431 (détail) « Automatiser un réglage » s'ouvre sur l'ancienne piste quand on a changé de piste sans quitter Sons
+- Écran : Mix, « Automatiser un réglage ».
+- Gestes : Dans Sons, toucher la piste « Basse », puis la piste « Lead ». Aller dans Mix, « Automatiser un réglage ».
+- Vu : La feuille s'ouvre sur « Basse », pas sur « Lead » : toucher « Volume » tout de suite pose la courbe sur la mauvaise piste.
+- Cause : `workChannel` (`app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:586-594`) n'est relu qu'au changement d'onglet (`LaunchedEffect(tab)`), pas au changement de piste ; son commentaire promet « The track being worked on ».
+- Acceptation : « Automatiser un réglage » s'ouvre sur la dernière piste choisie dans Sons.
+- Test rouge : `Cherche18RythmePisteAutomatiserTest#thePickerOpensOnTheTrackChosenSinceInTheSameTab` ; témoin `#control_thePickerOpensOnTheTrackWorkedOn`.
+
+### C18-rythme-432 (détail) En 5/4, ● au Clavier sur une mélodie plus courte que la mesure laisse un trou à la fin des 4 mesures
+- Écran : Sons, une piste de notes, ● sur le Clavier.
+- Gestes : Morceau en 5/4, « Nouvelle partie » (sa boucle de notes fait 16 pas, C18-rythme-174), y dessiner une mélodie, puis ● sur le Clavier.
+- Vu : La boucle passe à 4 mesures pour jouer par-dessus. L'ancienne mélodie y est recopiée 4 fois bout à bout, hors des mesures, puis plus rien pendant les 4 derniers temps, à chaque tour.
+- Cause : `TakeLoop.grown` (`app/src/main/java/com/pocketstudio/app/synth/TakeLoop.kt:16-23`) espace les copies de la longueur de la boucle, mais compte la nouvelle longueur en mesures du morceau ; son commentaire promet « so it sounds the same ».
+- Acceptation : Après ● au Clavier, la mélodie déjà là s'entend jusqu'au bout des 4 mesures, en 5/4 aussi.
+- Test rouge : `Cherche18RythmeBoucleCourteTest#aMelodyShorterThanTheBarOfFiveFourSoundsTheSameOnceGrown` ; témoin `#control_aMelodyOfOneBarSoundsTheSameOnceGrown`.
+
+### C18-rythme-433 (détail) Le 201e son en favori efface le plus ancien sans le dire
+- Écran : Navigateur de sons, ☆, « Favoris ».
+- Gestes : Avec 200 sons en favori, toucher ☆ sur un autre son.
+- Vu : Le tout premier favori quitte « Favoris », sans un mot et sans « Annuler ». Les sons d'un pack supprimé comptent dans les 200 sans se voir.
+- Cause : `SoundMarks.toggled` (`project-model/src/main/kotlin/com/pocketstudio/model/SoundMarks.kt:26`) coupe la liste à 200 ; `toggleFavorite` (`app/src/main/java/com/pocketstudio/app/library/SoundLibraryViewModel.kt:683`) n'en dit rien. La limite de 200 est voulue (DECISIONS, 2026-10-30), l'effacement muet n'y est pas écrit. Les réglages favoris, eux, refusent et le disent (`addFavorite`).
+- Acceptation : À 200 favoris, ☆ sur un son de plus n'efface aucun ancien favori sans le dire.
+- Test rouge : `Cherche18RythmeFavorisPleinsTest#aStarOnAFullListErasesNoOldFavourite` ; témoin `#control_oneMoreStarErasesNoneOfTheOthers`.
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3462,4 +3494,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 265 gênes, 132 détails, 22 soupçons
+Total : 27 graves, 266 gênes, 135 détails, 22 soupçons

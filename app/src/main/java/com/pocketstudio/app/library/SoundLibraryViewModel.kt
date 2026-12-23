@@ -456,8 +456,8 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             // A pack asked for meanwhile that the queue did not hold: its turn, as it was told.
             val next = waiting.keys.filter { id -> id !in names && installed.none { it.id == id } }
             waiting.clear()
-            // A pack fetched on its own beside the queue failed, or is still coming: nothing says that all of them are there.
-            val aside = failedTogether.isNotEmpty() || _packs.value.downloading.isNotEmpty()
+            // A pack is still missing (stopped, failed or coming on its own): nothing says that all of them are there.
+            val missing = _packs.value.copy(installed = installed).toDownload.isNotEmpty()
             saidBefore = when {
                 result.failed.isNotEmpty() -> {
                     val failed = result.failed.keys.joinToString(", ") { id -> names[id] ?: id }
@@ -468,7 +468,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
                         .also { m -> AppLog.add(m) }
                 }
                 result.cancelled -> tr("Téléchargement arrêté : %s, le reste viendra avec « Tout compléter ».", packsInstalled(result.installed.size))
-                aside -> packsInstalled(result.installed.size)
+                missing -> packsInstalled(result.installed.size)
                 else -> tr("%s : toute la bibliothèque est à jour.", packsInstalled(result.installed.size))
             }
             _packs.update { it.copy(installed = installed, queue = null, message = said()) }
@@ -586,11 +586,18 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         }
     }
 
+    /** True while the library shows what is said ([dismissMessage] opens it, [closed] ends it; main thread). */
+    private var showing = false
+
+    /** The library opens: answers of another time go. What could not be fetched while it was closed is still to be read (C18-fichiers-17). */
     fun dismissMessage() {
+        showing = true
+        forgetAnswers()
+    }
+
+    private fun forgetAnswers() {
         trouble = null
-        saidBefore = null
-        failedTogether.clear()
-        _packs.update { it.copy(message = null, readyNote = null) }
+        _packs.update { it.copy(message = said(), readyNote = null) }
     }
 
     // --- « Ma bibliothèque » ---------------------------------------------------------------------
@@ -617,7 +624,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     }
 
     /** A line for the library's notice spot (shown at the top of the library). */
-    fun notice(text: String) = _packs.update { it.copy(message = text) }
+    fun notice(text: String) = sayTrouble(text)
 
     // --- Previews ------------------------------------------------------------------------------
 
@@ -684,7 +691,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         player.stop()
     }
 
-    /** V1-163: the ▶ that failed, said on the page where it was touched and gone with that page (main thread). */
+    /** V1-163: the ▶ that failed (or another touch answered by words), said on the page where it was touched and gone with that page (main thread). */
     private var trouble: String? = null
 
     private fun sayTrouble(text: String) {
@@ -719,7 +726,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     /** The sound as audio for a pad or a track ([then] on the main thread; nothing if unreadable). */
     fun use(ref: SoundRef, then: (Pcm) -> Unit) {
         stopPreview()
-        dismissMessage()
+        forgetAnswers()
         val opened = openings
         viewModelScope.launch {
             val pcm = load(ref)
@@ -740,7 +747,14 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
     fun closed() {
         openings++
         stopPreview()
-        forgetTrouble()
+        // Read by now, unless there is more to come.
+        if (showing && _packs.value.queue == null && _packs.value.downloading.isEmpty()) {
+            saidBefore = null
+            failedTogether.clear()
+        }
+        showing = false
+        trouble = null
+        _packs.update { it.copy(message = said()) }
     }
 
     /**

@@ -652,7 +652,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                         if (!compensated && push.y < 0f && rest > 0f) { slack += rest; owed = rest }
                     } else addRowY = y
                 }
-                .spot("song_add", roomAbove = addRoom(helpTop, addRowY, ui.song.isEmpty()), leastAbove = ADDED_ROW).testTag("song_add"),
+                .spot("song_add", roomAbove = addRoom(helpTop, addRowY, ui.song.isEmpty()), leastShown = ADD_ROWS).testTag("song_add"),
         ) {
             ui.scenes.forEachIndexed { i, s ->
                 if (s != null) AddPartButton(i, ui, enabled = ui.song.size < SongPart.MAX_PARTS, add = { touched(); actions.addPart(i) }, rename = rename, whatPlays = { actions.whatPlays(i) })
@@ -741,6 +741,9 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
 
 /** What an added part's row needs over the add buttons. */
 private val ADDED_ROW = 72.dp
+
+/** The first two rows of the add buttons in a very big font (C18T-53, V1-114). */
+private val ADD_ROWS = 144.dp
 
 /**
  * Tour 10, F106: the room kept over the add buttons when the tuto shows them. With no part yet, from the help sentence's

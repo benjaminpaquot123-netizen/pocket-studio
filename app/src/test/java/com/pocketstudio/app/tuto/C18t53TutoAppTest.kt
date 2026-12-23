@@ -132,7 +132,6 @@ class C18t53TutoAppTest {
         (listOf(said) + said.children).filter { it.config.getOrNull(SemanticsProperties.Text) != null }.mapNotNull(::cut).forEach { faults += it }
         val top = nodes("tuto_panel").first().boundsInRoot.top
         val rows = nodes("tuto_hint").map(::whole).groupBy { it.top.toInt() }
-        println("C53 kick $at panel $top rows ${rows.keys} folded=${nodes("tuto_text").isEmpty()}")
         rows.values.flatten().filter { it.bottom > top + 1f }.forEach { faults += "a cell under the panel: $it, panel at $top" }
         assertEquals(at, emptyList<String>(), faults)
     }

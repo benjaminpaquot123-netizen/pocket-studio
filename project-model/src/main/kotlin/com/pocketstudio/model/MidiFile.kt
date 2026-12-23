@@ -417,8 +417,9 @@ object MidiFile {
             fun barHolding(n: MidiNote): Int {
                 val at = n.start - first
                 val line = stepOf(n) * step
-                val onTheLine = line - at <= HAIR_TICKS && drumHits.none { it.pitch == n.pitch && it.start < n.start && it.start - first >= line - step }
-                return (if (onTheLine) stepOf(n) else at / step) / perBar
+                if (line - at !in 1..HAIR_TICKS || line / step % perBar != 0) return at / step / perBar
+                val endsARoll = drumHits.any { it.pitch == n.pitch && n.start - it.start in 1..ROLL_GAP_TICKS }
+                return (if (endsARoll) at else line) / step / perBar
             }
             val steps = ((drumHits.maxOf(::barHolding) + 1) * perBar).coerceIn(DrumPattern.MIN_STEPS, maxSteps)
             // Each pad over the whole pattern: a loop of its own, kept, would cut the file's hits.
@@ -440,6 +441,9 @@ object MidiFile {
 
     /** How early a hit still counts as played on the bar line: under a quarter of a step. */
     private const val HAIR_TICKS = NoteClip.TICKS_PER_STEP / 4 - 1
+
+    /** Two hits of one pad this close are a roll's: its last hit falls this near the bar line at every swing. */
+    private const val ROLL_GAP_TICKS = NoteClip.TICKS_PER_STEP / 4
 
     /** The pad playing a GM drum note: its own one, else the closest family (kick, snare, hats…). */
     fun padFor(note: Int): Int? {

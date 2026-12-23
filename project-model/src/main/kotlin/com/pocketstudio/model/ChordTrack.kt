@@ -111,6 +111,7 @@ object ChordTrack {
     private fun joined(before: Project, after: Project, id: Int): Project {
         val synced = after.syncScenes()
         val scenes = synced.allScenes
+        if (onChords(before, synced, id)) return after
         val list = scenes.mapIndexed { i, s ->
             if (s.chords.isEmpty()) return@mapIndexed s
             val written = chordsOf(synced, i)
@@ -120,6 +121,40 @@ object ChordTrack {
         if (list == scenes) return after
         return synced.showing(relinked(synced, list, setOf(id)), synced.scene)
     }
+
+    /**
+     * Whether the assistant's track [id] is on the song's chords, taken over the whole song: a bar where
+     * its bass leaves the root out, or voicings with a ninth, can be misread, so one scene alone may
+     * look off. Measured on all its styles: a bass that follows has at most an eighth of its bars off
+     * and one left behind almost a quarter or more; the other tracks that follow keep three quarters
+     * of their time in the chords written, most of those left behind less.
+     */
+    private fun onChords(before: Project, p: Project, id: Int): Boolean {
+        if (p.style == null || id == ACID) return false
+        val bass = id in p.bassTrackIds()
+        var off = 0.0
+        var total = 0.0
+        p.allScenes.forEachIndexed { i, s ->
+            val clip = clipOf(s, id)?.takeIf { s.chords.isNotEmpty() && it.notes.isNotEmpty() && it.ticks > 0 } ?: return@forEachIndexed
+            val written = chordsOf(p, i)
+            if (bass) {
+                val own = ownChords(before, p, i, id, written) ?: written
+                off += written.indices.count { own[it] != written[it] }
+                total += written.size
+            } else {
+                var played = 0.0
+                for (bar in written.indices) sounding(clip, bar * barTicks(p), (bar + 1) * barTicks(p)) { _, ticks -> played += ticks }
+                off += played - fit(p, clip, written)
+                total += played
+            }
+        }
+        return off <= total * (if (bass) BASS_OFF else OTHER_OFF)
+    }
+
+    private const val BASS_OFF = 0.17
+    private const val OTHER_OFF = 0.27
+
+    private fun barTicks(p: Project): Int = p.stepsPerBar * NoteClip.TICKS_PER_STEP
 
     /**
      * The chords track [id] plays in scene [scene], null when it is on the [written] ones already (or
@@ -133,28 +168,37 @@ object ChordTrack {
         else clipOf(s, id)
         if (clip == null || clip.notes.isEmpty() || clip.ticks <= 0) return null
         val bass = id == ACID || id in p.bassTrackIds()
+        // A note held over several bars (a wash, a drone) has no chord of its own.
+        if (!bass && clip.notes.any { it.length > barTicks(p) }) return null
         val alone = listOf(Heard(clip, 1.0, bass))
         val others = before.instrumentTracks.filter { it.id != id && !follows(before, it) }.map { it.id }.toSet()
         val own = read(p, bars(p, scene), if (bass) alone else heard(p, s, others + id))
+        // A bass says its root in each bar: only the bars clearly on another one are off.
+        if (bass) {
+            val said = fitBars(p, clip, own, root = true)
+            val asked = fitBars(p, clip, written, root = true)
+            return own.indices.map { if (asked[it] < said[it] * 0.6) own[it] else written[it] }.takeIf { it != written }
+        }
         // A melody read alone gives the chords that suit it best, not the ones it was written on: it must be further off.
-        val said = bass || id in p.padTrackIds() || others.any { it in p.bassTrackIds() || it in p.padTrackIds() }
-        val fit = { chords: List<Int> -> fit(p, clip, chords, root = bass) }
-        return own.takeIf { it != written && fit(written) < fit(it) * (if (said && !bass) 0.85 else 0.6) }
+        val said = id in p.padTrackIds() || others.any { it in p.bassTrackIds() || it in p.padTrackIds() }
+        return own.takeIf { it != written && fit(p, clip, written) < fit(p, clip, it) * (if (said) 0.85 else 0.6) }
     }
 
-    /** How much of [clip] belongs to [chords] (one per bar): the time its notes spend in them, or on their root. */
-    private fun fit(p: Project, clip: NoteClip, chords: List<Int>, root: Boolean): Double {
-        val barTicks = p.stepsPerBar * NoteClip.TICKS_PER_STEP
+    /** How much of [clip] belongs to [chords] (one per bar): the time its notes spend in them. */
+    private fun fit(p: Project, clip: NoteClip, chords: List<Int>): Double = fitBars(p, clip, chords, root = false).sum()
+
+    /** [fit] bar by bar; [root]: the time spent on the chord's root only. */
+    private fun fitBars(p: Project, clip: NoteClip, chords: List<Int>, root: Boolean): List<Double> {
+        val barTicks = barTicks(p)
         val tones = chordTones(p)
-        var sum = 0.0
-        for (bar in chords.indices) {
-            val chord = tones[chords[bar]]
+        return chords.mapIndexed { bar, degree ->
+            var sum = 0.0
             sounding(clip, bar * barTicks, (bar + 1) * barTicks) { n, ticks ->
                 val pc = Math.floorMod(n.pitch, 12)
-                if (if (root) pc == chord[0] else pc in chord) sum += ticks
+                if (if (root) pc == tones[degree][0] else pc in tones[degree]) sum += ticks
             }
+            sum
         }
-        return sum
     }
 
     /**
@@ -240,7 +284,7 @@ object ChordTrack {
 
     /** The chord [clips] play in each of [bars] bars ([guess]). */
     private fun read(p: Project, bars: Int, clips: List<Heard>): List<Int> {
-        val barTicks = p.stepsPerBar * NoteClip.TICKS_PER_STEP
+        val barTicks = barTicks(p)
         // The root is the bass's lowest note (any track's lowest when there is no bass).
         val anyBass = clips.any { it.isBass }
         val triads = chordTones(p)
@@ -407,7 +451,7 @@ object ChordTrack {
      */
     fun reharmonized(p: Project, clip: NoteClip, sceneSteps: Int, old: List<Int>, new: List<Int>): NoteClip {
         if (clip.notes.isEmpty() || clip.ticks <= 0 || old.isEmpty() || new.isEmpty()) return clip
-        val barTicks = p.stepsPerBar * NoteClip.TICKS_PER_STEP
+        val barTicks = barTicks(p)
         val sceneTicks = sceneSteps * NoteClip.TICKS_PER_STEP
         fun stepsAt(tick: Int): Int {
             val bar = (tick / barTicks).coerceAtLeast(0)

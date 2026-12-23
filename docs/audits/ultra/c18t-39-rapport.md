@@ -92,12 +92,12 @@ corrige: V1-204 | gravité: mineur
 Phrase demandée : « Je touche « Sur un pad » : l'appli me laisse choisir le pad. » `CutSpanJourneyTest` (l. 185-192), `CutStaleMessageTest` et `CutLeftThumbD2Test`, hors de la liste, exigent l'envoi direct sur le premier pad libre. `docs/DECISIONS.md` (2026-10-28) et `docs/decisions/rep-planche.md` (REV-L1074, le choix existe sur la planche) le veulent aussi. Il faut une décision. `RepPlancheRouterTest` n'est pas touché.
 
 ## Contrôles
-Tous joués sur le code final (`755eace3` ; seuls des textes ont changé ensuite).
+Tests joués sur le code final (`755eace3` ; seuls des textes ont changé ensuite).
 - Passage large (`*C18t39*`, `*remix*`, `*F51Cut*`, `*C18t09*`, `*C18t14*`, `*HelpCoverage*`, `*SameSendWords*`, `*AccessibilityScan*`, `*CaptureMatrix*`, `*BenchShortSeat*`) : 1456 cas, 282 sautés, 1 rouge (`CutLocalNoteScrollTest`, ci-dessus). Les classes `CaptureMatrix*` : 470 cas joués, verts.
 - `:project-model:test` en entier : 1711 cas, 1 sauté, 1 rouge hérité.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 754 tests, 2 rouges hérités.
 - `scripts/bench/selftest.sh` : vert (391 verts, 0 rouge, 0 en quarantaine, 168 sautés).
-- Captures regardées en entier (non commitées) : « Un bout » et « Phrases » à 400 dp, « Un bout » à 200 % sur 430 dp de haut, allemand et français 130 % à 360 dp, couché 800 × 360. Aucun bouton caché par le message.
+- Captures regardées en entier (non commitées), prises avant les deux derniers verts (`e076a42c`, `755eace3`) et non refaites depuis : « Un bout » et « Phrases » à 400 dp, « Un bout » à 200 % sur 430 dp de haut, allemand et français 130 % à 360 dp, couché 800 × 360. Aucun bouton caché par le message.
 
 ## Ce qui n'est pas vert
 - `CutLocalNoteScrollTest#theOldMessageBackUnderTheNoteDoesNotPullTheColumnDown` : rouge à cause de ce lot, hors de ma liste (voir plus haut).

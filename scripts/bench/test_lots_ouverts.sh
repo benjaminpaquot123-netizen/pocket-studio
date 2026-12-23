@@ -396,6 +396,18 @@ renames; move un src/j.txt; move deux src/k.txt
 check "copie: each renames the file its own way: refused" 1 "« src/i18n.txt »" tour-9
 renames; move un src/j.txt; move deux src/j.txt
 check "copie: the same renaming in both: accepted" 0 "aucun fichier commun" tour-9
+# A lot that renames a file changes the old name too: the other lot works on that one.
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+move un src/j.txt
+write un src/j.txt "un's own text"
+check "a file renamed by a lot: its old name is not free" 1 "« src/i18n.txt »" tour-9 --libres src/i18n.txt
+edit deux 3
+check "renamed then changed under the new name by one, changed by the other: refused" 1 "« src/i18n.txt »" tour-9
+check "the same, asked for one of the two lots" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
+renames; move un src/j.txt; write un src/j.txt "un's own text"
+check "copie: renamed then changed by one, the other only holds the copy: accepted" 0 "aucun fichier commun" tour-9
 # The same when the renaming is made inside a merge.
 move_in_merge() { # <zone> <new name>: the lot merges a branch of its own and renames src/i18n.txt in the merge commit
   git branch -q cote fx-int; git checkout -q cote; echo "$1" > "src/side-$1.txt"; git add "src/side-$1.txt"; git commit -q -m "side of $1"

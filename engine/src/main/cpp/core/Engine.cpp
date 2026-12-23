@@ -12,6 +12,18 @@ namespace ps {
 
 namespace {
 constexpr double kTwoPi = 6.28318530717958647692;
+// songStart_ after a start on a scene of its own, outside the song: no step of the song is known there.
+constexpr int kNoSongStart = std::numeric_limits<int>::min() / 2;
+
+// The song position moves on transport step `step`, `offset` frames into the block: the song began on
+// step `from`, it now begins on step `to`. The Remix's song goes there with it, as the audio tracks laid
+// along the song do. Coming from outside the song (from == kNoSongStart), the app placed its start frame
+// for the part heard (Remix.kt, remixFromStepAlone): the part entered is taken to be that one.
+void moveStems(StemPlayer& stems, int offset, int step, int from, int to, double stepFrames) {
+    if (from == to) return;
+    stems.start(-1, from == kNoSongStart ? std::numeric_limits<double>::quiet_NaN() : static_cast<double>(to) - from, 0.0);
+    stems.start(offset, step, -stepFrames);
+}
 
 }  // namespace
 
@@ -108,7 +120,7 @@ void Engine::applyCommand(const Command& command) {
                 // b < 0: a scene played on its own, outside the song (song automation and song
                 // clips wait for the song).
                 inSong_ = command.b >= 0;
-                songStart_ = -std::max(0, command.b);
+                songStart_ = inSong_ ? -command.b : kNoSongStart;
                 songRestart_ = false;
                 // Every slot counts from the first step (a song part carrying on: from where it was,
                 // SetSlotOffset); launches armed while stopped fire on it.
@@ -913,6 +925,7 @@ void Engine::onStep(int offset, int step) {
     if (markQuantum_ > 0 && step % markQuantum_ == 0) {
         const int start = step - markSongStep_;
         if (start != songStart_ || !inSong_) audio_.songJump();
+        moveStems(stems_, offset, step, songStart_, start, sequencer_.samplesPerStep());
         songStart_ = start;
         inSong_ = true;
         markQuantum_ = 0;
@@ -1222,6 +1235,7 @@ void Engine::swapScene(int step, int offset) {
         // clips pick up there.
         const int start = step - songRestartAt_;
         if (start != songStart_ || !inSong_) audio_.songJump();
+        moveStems(stems_, offset, step, songStart_, start, sequencer_.samplesPerStep());
         songStart_ = start;
         inSong_ = true;
     } else if (leaveSong_) {

@@ -1,2 +1,0 @@
-route=dialogue:« La canción pasa 0:38 del final »
-nouvelle=1

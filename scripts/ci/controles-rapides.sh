@@ -28,6 +28,7 @@ python3 -I scripts/ci/shards.py selftest
 # The permanent rule: no job without a time limit or above 50 minutes, the tests stay in shards, the quick job stays quick.
 python3 -I scripts/ci/shards.py policy
 python3 -I scripts/ci/test_shards_policy.py
+python3 -I scripts/ci/test_shards.py
 # G14 (tour 11): no lock, log or JNI call in the engine's render path (CLAUDE.md « Thread audio »), and its test.
 python3 -I scripts/ci/audio-thread-lint.py
 python3 -I scripts/ci/test_audio_thread_lint.py
@@ -38,6 +39,8 @@ python3 -I scripts/ci/test_sante_file.py
 python3 -I scripts/bench/test_entree_paquet.py
 # SELF-REL (tour 11): selftest.sh plays test_release_demandee.sh; test_pre_vol.sh keeps its place (pre-vol.sh).
 bash scripts/bench/test_selftest_couvre.sh
+# The cross-cutting guard's own test (lot « rep-banc-restes »): what it plays, and what the pre-flight asks of it.
+bash scripts/bench/test_garde_transverse.sh
 # Lot L03 (docs/lots/L03.md) and lot « file-rapide »: the rules the workflow itself must keep (one check per defect).
 python3 -I scripts/ci/garde-workflow.py
 # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's, or changes texts only.

@@ -338,7 +338,7 @@ for zone in "$@"; do
     else
       while IFS= read -r line; do
         [ -z "$line" ] || rule_from 2 "rapport de zone refusé : $line" \
-          "dans $report, commité dans la branche : une ligne « tests: <filtres Gradle> » (ou « tests: aucun : <raison> ») et la liste des chemins, une ligne « chemin: <écran> | test: Classe#méthode » par endroit, chaque test un @Test de app/src/test ; pour chaque rejeu ajouté à rejeux/, sa dernière ligne « <id> : oracle tenu » (rejeu-defauts.sh, joué avec la correction)"
+          "dans $report, commité dans la branche : une ligne « tests: <filtres Gradle> » (ou « tests: aucun : <raison> ») et la liste des chemins, une ligne « chemin: <écran> | test: Classe#méthode » par endroit, chaque test un @Test de app/src/test (ou, pour un endroit du banc, « test: scripts/…/test_x.py » ou .sh, un test présent dans la branche) ; pour chaque rejeu ajouté à rejeux/, sa dernière ligne « <id> : oracle tenu » (rejeu-defauts.sh, joué avec la correction)"
       done <<< "$why"
     fi
     # AUDIT-ULTRA §13.9 (from batch 4): a blocking or grave fix adds its replay (rapport-zone.py --corrections).
@@ -403,8 +403,8 @@ for zone in "$@"; do
     [ -z "$outside" ] || rule_lot "fichier(s) hors de la liste « fichiers: » du rapport :$outside" \
       "retirer ces changements de la branche, ou écrire « bloqué » au chef : il réécrit la fiche (hors liste, on ne touche à rien)"
   fi
-  # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »).
-  if [ -n "$(git diff --name-only "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -qiE '^[-* ]*mesure avant *:'; then
+  # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »). (grep reads to the end, as above.)
+  if [ -n "$(git diff --name-only "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -iE '^[-* ]*mesure avant *:' >/dev/null; then
     rule_lot "le lot touche engine/ sans ligne « mesure avant: » dans $report" \
       "mesurer AVANT de changer le moteur (scripts/live-bench.sh, export, test du moteur) et écrire « mesure avant: <ce qui a été mesuré, chiffre> » dans $report"
   fi

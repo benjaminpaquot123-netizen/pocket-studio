@@ -334,6 +334,7 @@ internal object BenchPristine {
      * seat (`-Phuman.dir`) is never made red: the next seat's rule puts it back and writes it in its journal.
      */
     fun afterATestWithTheRule(test: String) {
+        foldsAfresh()
         if (!System.getProperty("ps.human.dir").isNullOrBlank()) {
             uncaughtError(test)?.let { println("BenchPristine: ${it.message}") }
             return
@@ -391,9 +392,29 @@ internal object BenchPristine {
         runCatching { setStaticField(ViewModelProvider.AndroidViewModelFactory::class.java, "_instance", null) }
         BenchMic.unplug()
         com.pocketstudio.app.ui.DoubleTouchGuard.reset()
+        foldsAfresh()
         com.pocketstudio.app.rhythm.TakeVault.app.awaitIdleBlocking(15_000)
         File(app.filesDir, "projects").deleteRecursively()
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+    }
+
+    /**
+     * The cards' folds as a just-started process has them, after every test: what a test folded in the default store
+     * (`LocalFoldStore`'s, one for the process) is open again, « everything open » is over, and the header heights kept by
+     * title are forgotten (a folded card is only drawn folded once its header's height is known: a neighbour's height made
+     * the next class's first frame another). Never a red of the test that folded: folding is what it is there for.
+     * `FoldsStartAfreshBetweenClassesTest` is the proof, and the alarm if these names change (the app's or Compose's).
+     */
+    private fun foldsAfresh() {
+        com.pocketstudio.ui.FoldOverride.openAll = false
+        runCatching {
+            (staticField(Class.forName("com.pocketstudio.ui.ComponentsKt"), "headerBottoms") as MutableMap<*, *>).clear()
+            val holder = androidx.compose.runtime.CompositionLocal::class.java.getDeclaredField("defaultValueHolder")
+                .apply { isAccessible = true }.get(com.pocketstudio.ui.LocalFoldStore)
+            val store = holder.javaClass.getDeclaredField("current\$delegate").apply { isAccessible = true }.get(holder) as Lazy<*>
+            // Never read yet: no card was shown, nothing to open.
+            if (store.isInitialized()) (store.value as com.pocketstudio.ui.MemoryFoldStore).unfoldAll()
+        }.onFailure { e -> println("BenchPristine: the cards' folds not put back ($e)") }
     }
 
     private fun takeVaultBusy(): Int =

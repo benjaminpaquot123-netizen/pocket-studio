@@ -30,8 +30,10 @@ Sous 150 %, la disposition est celle d'avant.
 
 ## À savoir
 
-- **Un message cache la barre au début d'une prise** : quand la boucle passe d'une à quatre mesures, « Tu as 4 mesures pour jouer ta mélodie… » (`TakeLoopLine`, `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt` lignes 5599 à 5628) se pose par-dessus le haut de la page. À 200 % il couvre le titre et « Arrêter » de la barre, jusqu'à « Compris » ou la fin de la prise. Les touches, elles, restent libres. Ce code n'est pas touché par le lot ; l'écran d'avant n'a pas été capturé. Le test compare des positions et ne voit pas ce recouvrement. À traiter dans un autre lot.
+- **Un message cache la barre au début d'une prise** : quand la boucle passe d'une à quatre mesures, « Tu as 4 mesures pour jouer ta mélodie… » (`TakeLoopLine`, `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt` lignes 5599 à 5628) se pose par-dessus le haut de la page. À 200 % il couvre le titre et « Arrêter » de la barre, jusqu'à « Compris » ou la fin de la prise. Les touches, elles, restent libres. Ce code n'est pas touché par le lot ; l'écran d'avant n'a pas été capturé. Le test compare des positions et ne voit pas ce recouvrement. À traiter dans un autre lot. Selon le calcul du relecteur, « Arrêter » remonte d'environ 17 dp avec ce lot, donc un peu plus sous le message ; il resterait touchable dessous (lu, non joué).
 - Un cas a été retiré du test entre le rouge et le vert : 253 dp de large, police à 100 % (le zoom de l'appli à 130 %). La disposition y reste celle d'avant, et des mots y sont encore coupés (« Enregistre/ment »). Reste connu, non réparé. À sa place, le vert mesure 387 dp à 200 % et 336 dp à 150 %.
+- Non mesuré par `RepBarrePriseTest` : le saut des touches entre le repos et le décompte (elles ne bougent plus à partir du décompte) ; le compteur affiché dans la vraie appli (seule la barre seule le couvre, avec un texte fixe).
+- À 150 % et plus, sur un écran assez large pour garder les mots à côté, un nom de partie très long peut encore faire grandir la barre d'une ligne après le décompte, comme avant le lot (trouvé par le relecteur, lu dans le code).
 
 ## Tests joués, sur le code d'appli de `4a3ecd4a`
 
@@ -40,7 +42,7 @@ Sous 150 %, la disposition est celle d'avant.
 | tests de la barre, `C18t10*`, `RepT17MixKeepTest`, `Tour8KeyboardBigFontTest` (deux passes) | 332 tests, 138 sautés, 1 rouge : le défaut 1 |
 | les autres parcours et sièges qui citent la barre (12 classes) | 73 tests, 2 sautés, 0 rouge |
 | `RecordScreenshotTest`, comparé aux images de référence | 6 rouges hérités : `takePicker`, `takeDone`, `liveVersions`, `liveNotes`, `recordStates`, `livePadsFullRec`. Rejoué avec `RecordBar.kt` de `5ae50180` : les mêmes six, et des images identiques au pixel près avec et sans ce lot |
-| `scripts/bench/garde-transverse.sh` | GARDE |
+| `scripts/bench/garde-transverse.sh` | partie appli VERTE : 48 classes, 754 tests ; partie « langues » ROUGE par `I18nCatalogTest#noTranslationIsLeftUnused` seul : les 7 clés orphelines héritées, les mêmes que dans le rapport de C18T-10 |
 | `scripts/bench/selftest.sh` | SELFTEST |
 
 Captures regardées en entier, non commitées : le Clavier du mode Simple à 200 % pendant le décompte, la prise et les notes, avec le message puis sans.
@@ -49,6 +51,7 @@ Captures regardées en entier, non commitées : le Clavier du mode Simple à 200
 
 1. `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText` : défaut 1, bloqué ci-dessus. Laissé hors de la ligne « tests: ».
 2. Les six captures de `RecordScreenshotTest` ci-dessus : héritées, absentes de la liste des rouges connus de la fiche. Les images de référence n'ont pas été refaites.
+3. `I18nCatalogTest#noTranslationIsLeftUnused` : hérité, aucune clé de ce lot.
 
 Non vérifié : la CI ; un vrai téléphone.
 

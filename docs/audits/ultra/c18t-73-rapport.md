@@ -1,6 +1,6 @@
 # Rapport du lot C18T-73 (correcteur) : ajouter, copier, supprimer une piste
 
-Branche `eq/c18t-73`, partie de `eq/c18t-58` (da768d0f), avec `eq/c18t-01`, `eq/c18t-10` et l'intégration `ccr-80af1a1b-mn0wec` (f63bece5) fusionnées. État : « tenté » (un testeur neuf doit le constater).
+Branche `eq/c18t-73`, partie de `eq/c18t-58` (da768d0f), avec `eq/c18t-01`, `eq/c18t-10` et l'intégration `ccr-80af1a1b-mn0wec` (f63bece5) fusionnées ; puis, par 11acc3b28, la nouvelle tête d'`eq/c18t-10` (af30e0ef0), qui apporte le paquet 49 : ce lot doit donc entrer avec ou après lui. État : « tenté » (un testeur neuf doit le constater).
 Rouges : 241f5faa, 55d3d30a, b0df247c, 472dd63b, 7ba578dd. Verts : 794a77d3, c3cdc160, 47c5e540 (ce dernier répond à la première relecture). Aucun « déjà fait », aucun « non pris », aucun texte neuf, aucune clé orpheline de ce lot.
 
 | Défaut | État | Preuve (rouge avant, vert après) |
@@ -32,11 +32,11 @@ Choix et limites : `docs/decisions/c18t-73.md`. Ce qu'on verra de nouveau : un s
 - `RhythmScreen.kt:1557` montre encore le nom du kit devant le son du pad ; un nom que seul `StarterWizard.shownLabel` traduit n'est pas traduit sur le pad. Fichiers hors liste ; le second cas n'est pas prouvé.
 - La moitié « Accords » de C18-rythme-62 est au lot C18T-88.
 
-## Mesuré, sur 47c5e540
+## Mesuré, sur la fusion 11acc3b28
 
 - `:project-model:test` en entier : 1777 tests, 1 rouge (ci-dessus).
 - Appli, ligne « tests: » avec les classes CaptureMatrix, C18t01, C18t10 et C18t58 : 594 tests, 0 rouge.
-- `scripts/bench/garde-transverse.sh` : partie appli VERTE, 48 classes, 754 tests ; partie « langues » ROUGE par les clés orphelines ; code 1.
+- `scripts/bench/garde-transverse.sh` : partie appli VERTE, 48 classes, 754 tests ; partie « langues » ROUGE par les clés orphelines ; code 1. Joué sur 47c5e540 ; rejoué après la fusion, résultat dans la relecture.
 - `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.
 - Capture du panneau du clavier en anglais regardée en entier, non commitée.
 

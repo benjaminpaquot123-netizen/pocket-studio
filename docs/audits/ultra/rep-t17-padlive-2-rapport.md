@@ -2,9 +2,9 @@
 
 Branche `eq/rep-t17-padlive-2`, partie de `e703b6b1` (`eq/paquet-47`). Code : `633f2037` puis `29f13351`. État : « tenté ».
 
-## Phrase d'acceptation (décision du chef, option a ; remplace celle de la fiche)
-« À 100 %, la ligne « ● REC : ta perf… » se lit et ne couvre rien ; à 130 %, sur un petit écran où elle ne tient pas, elle est vraiment absente et TalkBack ne la lit pas. » `RepT17PadliveStillPadsTest` reste comme il est.
-Tenu dans la matrice (14 langues, français et pseudo-langue, téléphones 360 × 780 et 411 × 914, tablette 8 pouces). Un écart à 100 % hors matrice : voir « Où la ligne est absente ».
+## Phrase d'acceptation (chef, option a ; remplace les précédentes)
+« À toute taille de texte, là où la ligne est dite, elle se lit et ne couvre rien ; sinon elle est vraiment absente et TalkBack ne la lit pas. »
+Tenu dans la matrice, et par une sonde provisoire, retirée : 15 langues, texte à 100, 115, 130, 150 et 200 %, 360 et 411 de large, de 600 à 900 dp utiles tous les 20 dp. 2400 écrans : ligne dite sur 1579, jamais coupée, toujours à sa taille entière, sans recouvrir aucun élément ; absente de l'arbre sur les 821 autres, aucun fantôme. Téléphone debout, sans note affichée.
 
 ## Cause
 La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujours la ligne, mais ne la plaçait pas quand elle aurait fait bouger les pads (règle de `f6c621cd`). Une ligne mesurée et non placée reste en haut à gauche pour TalkBack et pour la matrice, par-dessus « Pad Live », « ? », « 124 » et « REC ». À l'écran, elle ne se voyait pas du tout.
@@ -16,16 +16,15 @@ La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujour
 - Aucun test, aucune attente, aucune exception de la matrice, aucun texte changé.
 
 ## Où la ligne est absente
-Sur des téléphones courts pour leur taille de texte (hauteurs utiles). Mesuré en français :
+Sur des téléphones courts pour leur taille de texte (hauteurs utiles). Mesuré en français, en ne regardant que de 760 à 920 dp :
 - 360 de large : à 115 %, 760 et 768 dp ; à 130 %, de 760 à 800 dp ; à 150 %, de 760 à 872 dp ;
 - 411 de large : à 130 %, de 784 à 800 dp ; à 150 %, de 800 à 848 dp.
 
 En hindi : 360 à 130 %, 708 dp.
 
-**À 100 % aussi, dans une bande étroite, hors des écrans de la matrice** : 360 de large, mesuré tous les 12 dp de 560 à 896 dp, dans les 15 langues : absente à 668 et 680 dp (fr, nl, es, pt-BR, de, it, tr, id), à 656, 668 et 680 (en, pl), à 668, 680 et 692 (ja), à 656 seulement (hi, ar, ko, zh-CN) ; dite partout ailleurs. 411 de large : dite partout. Un téléphone de 360 × 740 avec barre d'état et trois boutons (24 + 48 dp) tombe à 668 dp. Quand elle est absente, elle n'est pas dans l'arbre du tout. `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` exige l'absence à 360 × 780 à 130 % ; aucun test ne l'exige à 100 %. Avant ce lot, elle ne se voyait pas non plus sur ces écrans (à 100 %, dans la bande : déduit du code de la base par la relecture, pas mesuré).
+Plus bas que 760 dp, elle manque aussi : sur les 32 écrans de la sonde (360 et 411, de 600 à 900 dp), absente selon la langue sur 1 à 2 à 100 % ; 2 à 4 à 115 % ; 14 à 17 à 130 % ; 18 à 19 à 150 % ; 12 à 18 à 200 %.
 
-## À trancher par le chef
-La bande à 100 % contredit la phrase d'acceptation (1 grave à la relecture, pas un recul). Soit elle est acceptée par écrit, soit la ligne y est dite, avec des pads sous le seuil de 64 dp : code à changer, donc tests et relecture à refaire.
+**À 100 % aussi, dans une bande étroite, hors des écrans de la matrice** : 360 de large, mesuré tous les 12 dp de 560 à 896 dp, dans les 15 langues : absente à 668 et 680 dp (fr, nl, es, pt-BR, de, it, tr, id), à 656, 668 et 680 (en, pl), à 668, 680 et 692 (ja), à 656 seulement (hi, ar, ko, zh-CN) ; dite partout ailleurs. 411 de large : dite partout. Un téléphone de 360 × 740 avec barre d'état et trois boutons (24 + 48 dp) tombe à 668 dp. Quand elle est absente, elle n'est pas dans l'arbre du tout. `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` exige l'absence à 360 × 780 à 130 % ; aucun test ne l'exige à 100 %. Avant ce lot, elle ne se voyait pas non plus sur ces écrans (à 100 %, dans la bande : déduit du code de la base par la relecture, pas mesuré).
 
 ## À savoir
 - Prix : là où la ligne apparaît maintenant, les pads sont plus bas qu'avant. Mesuré en français, hauteur d'un pad, base puis lot : 360 × 708 à 100 %, 80 puis 69 dp ; 360 × 740 à 100 %, 87 puis 77 ; 411 × 842 à 130 %, 97 puis 83 (une première version donnait des pixels d'écran de test pour des dp) ; aucun changement à 360 × 780 et 411 × 891 à 100 %. La place gardée sous eux est vide, ou montre le tempo sur un écran d'au moins 760 dp.

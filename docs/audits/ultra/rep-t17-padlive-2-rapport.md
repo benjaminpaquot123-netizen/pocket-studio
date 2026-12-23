@@ -3,10 +3,16 @@
 Branche `eq/rep-t17-padlive-2`, partie de `e703b6b1` (`eq/paquet-47`). Code : `633f2037` puis `29f13351`. État : « tenté ».
 
 ## Phrase d'acceptation (chef, option a ; remplace les précédentes)
-« À toute taille de texte, là où la ligne est dite, elle se lit et ne couvre rien ; sinon elle est vraiment absente et TalkBack ne la lit pas. »
+« Téléphone debout : à toute taille de texte, là où la ligne est dite, elle se lit et ne couvre rien ; sinon elle est vraiment absente et TalkBack ne la lit pas. »
 Tenu dans la matrice, et par une sonde provisoire, retirée : 15 langues, texte à 100, 115, 130, 150 et 200 %, 360 et 411 de large, de 600 à 900 dp utiles tous les 20 dp. 2400 écrans : ligne dite sur 1579, jamais coupée, sans recouvrir aucun élément ; absente de l'arbre sur les 821 autres, aucun fantôme. Téléphone debout, sans note affichée. À 200 %, la ligne rétrécit pour tenir (calcul de la relecture : environ 15 dp au lieu de 22 en français sur 360, contre 11 à 100 %).
 
-**Pas tenu couché** (1 grave à la relecture, mesuré ensuite) : la ligne y est toujours dite, dans la colonne qui défile, et finit par « … » en allemand à 130, 150 et 200 % (640 à 752 dp de large utiles), en français à 200 % (640 et 692). Sonde : 15 langues, 5 tailles, 8 largeurs de 640 à 914, hauteurs 336 et 387 ; aucune autre coupure, aucun fantôme, aucun recouvrement. Résultat identique, ligne pour ligne, sur la base `a4433e741` : déjà là avant ce lot, qui ne l'a ni créé ni aggravé. À trancher par le chef.
+## Hors de ce lot : le défaut couché, pour un lot à part (décision du chef)
+- Ce qu'on voit : téléphone couché, la ligne des deux prises finit par « … », sa fin est perdue.
+- Où : `PadLiveScreen.kt:433` (dite sans condition de place) et `TwoTakesLine` (deux lignes au plus, `TWO_TAKES_LINES`), dans une colonne de 36 % de la largeur.
+- Mesuré (largeurs utiles jouées : 640, 692, 720, 752, 780, 800, 866, 914 ; hauteurs 336 et 387 ; 15 langues ; 100, 115, 130, 150, 200 %) : allemand à 130, 150 et 200 %, coupée à 640, 692, 720 et 752 ; français à 200 %, coupée à 640 et 692. Aucune autre coupure, aucun fantôme, aucun recouvrement.
+- Déjà là avant : résultat identique, ligne pour ligne, sur la base `a4433e741`.
+- Pourquoi rien ne le voit : la matrice tolère les « … » de Pad Live (`CaptureMatrixTest.kt:179`) et `RepT17PadliveWordsTest` ne joue le couché qu'à 100 %.
+- Piste, non essayée : couché, la colonne défile, donc permettre une troisième ligne à `TwoTakesLine` devrait suffire. Test rouge possible : 752 × 336, allemand, 130 %, la ligne ne finit pas par « … ».
 
 ## Cause
 La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujours la ligne, mais ne la plaçait pas quand elle aurait fait bouger les pads (règle de `f6c621cd`). Une ligne mesurée et non placée reste en haut à gauche pour TalkBack et pour la matrice, par-dessus « Pad Live », « ? », « 124 » et « REC ». À l'écran, elle ne se voyait pas du tout.

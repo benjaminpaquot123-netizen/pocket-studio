@@ -4776,10 +4776,12 @@ internal fun sceneInfo(p: Project, copied: Pair<Int, Int>? = null): String {
         val b = all.getOrNull(p.scene)
         a != null && b != null && !b.isEmpty && a.copy(name = "", label = "") == b.copy(name = "", label = "")
     }
+    // T17-132: the part the copy was made from never says it is a copy of its copy, even placed after it.
+    val from = source ?: p.copyOf(p.scene)?.takeUnless { copied?.second == p.scene && copied.first == it }
     val global = if (p.audioTracks.any { it.clip != null } || p.remix.setId != null) " " + tr("Les pistes audio et le remix jouent dans toutes les parties.") else ""
     return when {
         all.getOrNull(p.scene)?.isEmpty != false -> tr("Partie %s : nouvelle et vide. Remplis-la dans Rythme, Acide ou Synthé.", name) + global
-        else -> (source ?: p.copyOf(p.scene))?.let { tr("Partie %1\$s : copie de la partie %2\$s. Change-la pour en faire une variante, ou « Vider ».", name, Scene.NAMES[it]) } ?: ""
+        else -> from?.let { tr("Partie %1\$s : copie de la partie %2\$s. Change-la pour en faire une variante, ou « Vider ».", name, Scene.NAMES[it]) } ?: ""
     }
 }
 

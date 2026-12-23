@@ -30,6 +30,7 @@ object UpdateInstaller {
         withContext(Dispatchers.IO) {
             val apk = download(context, info.apkUrl, onProgress)
             try {
+                coroutineContext.ensureActive()
                 install(context, apk)
             } finally {
                 apk.delete()
@@ -65,6 +66,7 @@ object UpdateInstaller {
                         coroutineContext.ensureActive()  // "Annuler" stops it between two reads
                         val n = input.read(buffer)
                         if (n < 0) break
+                        coroutineContext.ensureActive()  // « Annuler » touched while this piece came: nothing said of it
                         output.write(buffer, 0, n)
                         done += n
                         if (total > 0) onProgress(done.toFloat() / total)

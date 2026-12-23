@@ -1,1 +1,11 @@
-{}
+{
+  "Le fichier de ce morceau était abîmé : il est revenu, repris de sa dernière sauvegarde.": "この曲のファイルが壊れていました。最後のバックアップから元に戻しました。",
+  "Huit prises gardées : la plus ancienne (« %s ») est oubliée.": "テイクは8つまで：一番古いもの（「%s」）は消えます。",
+  "Mise à jour annulée.": "アップデートをキャンセルしました。",
+  "Pas assez de place pour la mise à jour : libère de la place sur ton téléphone, puis réessaie.": "アップデートの空きが足りません。スマホの空きを増やして、もう一度試してください。",
+  "Ton téléphone a bloqué la mise à jour : autorise BenStudio à installer des applis dans ses réglages, puis réessaie.": "スマホがアップデートをブロックしました。設定でBenStudioにアプリのインストールを許可して、もう一度試してください。",
+  "Cette mise à jour ne va pas avec ton téléphone ou avec ta version de BenStudio : garde ta version, elle marche toujours.": "このアップデートは、お使いのスマホかBenStudioのバージョンに合いません。今のバージョンはそのまま使えます。",
+  "La mise à jour ne s'est pas installée : vérifie ta connexion, puis réessaie.": "アップデートをインストールできませんでした。接続を確認して、もう一度試してください。",
+  "« %s » est revenu dans tes morceaux.": "「%s」が曲の一覧に戻りました。",
+  "Remettre le morceau": "曲を元に戻す"
+}

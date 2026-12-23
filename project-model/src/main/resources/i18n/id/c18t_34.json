@@ -1,1 +1,11 @@
-{}
+{
+  "Le fichier de ce morceau était abîmé : il est revenu, repris de sa dernière sauvegarde.": "File lagu ini rusak: lagunya sudah kembali, diambil dari cadangan terakhirnya.",
+  "Huit prises gardées : la plus ancienne (« %s ») est oubliée.": "Delapan rekaman disimpan: yang paling lama (“%s”) dilupakan.",
+  "Mise à jour annulée.": "Update dibatalkan.",
+  "Pas assez de place pour la mise à jour : libère de la place sur ton téléphone, puis réessaie.": "Ruang tidak cukup untuk update: kosongkan ruang di ponselmu, lalu coba lagi.",
+  "Ton téléphone a bloqué la mise à jour : autorise BenStudio à installer des applis dans ses réglages, puis réessaie.": "Ponselmu memblokir update: izinkan BenStudio memasang aplikasi di setelan ponsel, lalu coba lagi.",
+  "Cette mise à jour ne va pas avec ton téléphone ou avec ta version de BenStudio : garde ta version, elle marche toujours.": "Update ini tidak cocok dengan ponselmu atau versi BenStudio-mu: tetap pakai versimu, masih berfungsi.",
+  "La mise à jour ne s'est pas installée : vérifie ta connexion, puis réessaie.": "Update tidak terpasang: periksa koneksimu, lalu coba lagi.",
+  "« %s » est revenu dans tes morceaux.": "“%s” sudah kembali ke lagu-lagumu.",
+  "Remettre le morceau": "Kembalikan lagu"
+}

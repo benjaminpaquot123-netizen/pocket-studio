@@ -11,11 +11,13 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -23,6 +25,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -204,6 +207,13 @@ fun ProjectsScreen(
                 measurer.measure(name, nameStyle, maxLines = 1, softWrap = false).size.width <= roomPx
             }
             val short = window.screenHeightDp < SHORT_HEIGHT_DP
+            // V1-070: half of the line each, a name on two lines at most and never cut inside a word (large text: one under the other).
+            val halfPad = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+            val halfPx = with(androidx.compose.ui.platform.LocalDensity.current) { ((maxWidth - 8.dp) / 2 - 24.dp - 32.dp).roundToPx() }
+            val halvesFit = halfPx > 0 && listOf(wizardName, newName).all { name ->
+                name.trim().split(' ').all { measurer.measure(it, nameStyle, maxLines = 1, softWrap = false).size.width <= halfPx } &&
+                    measurer.measure(name.trim(), nameStyle, constraints = androidx.compose.ui.unit.Constraints(maxWidth = halfPx)).lineCount <= 2
+            }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (short && namesFit) {
                 // The buttons as high as the link row beside them (56 dp): one even line.
@@ -219,6 +229,19 @@ fun ProjectsScreen(
                     // It opens Android's file picker: the shared link row here too (chantier 2, G3), never an orange sentence.
                     com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.weight(1f).testTag("project_import"), icon = Icons.Filled.Unarchive)
                 }
+            } else if (!short && halvesFit) {
+                // V1-070: the two ways to make a song side by side, so that the songs themselves keep more than half of the screen.
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = actions.wizard, contentPadding = halfPad, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp).testTag("project_wizard")) {
+                        Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+                        Text(wizardName.trim(), style = nameStyle, maxLines = 2, modifier = Modifier.padding(start = 8.dp))
+                    }
+                    OutlinedButton(onClick = { setChoosingStart(true) }, contentPadding = halfPad, modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp).testTag("project_new")) {
+                        Icon(Icons.Filled.Add, contentDescription = null)
+                        Text(newName.trim(), style = nameStyle, maxLines = 2, modifier = Modifier.padding(start = 8.dp))
+                    }
+                }
+                com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
             } else Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 // The guided song first: the main action for a beginner.
                 Button(onClick = actions.wizard, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("project_wizard")) {
@@ -232,15 +255,17 @@ fun ProjectsScreen(
                 // Chantier 2 (G3): it opens Android's file picker: the shared link row.
                 com.pocketstudio.ui.LinkRow(tr("Importer un morceau (.zip)"), onClick = actions.importZip, modifier = Modifier.testTag("project_import"), icon = Icons.Filled.Unarchive)
             }
-            // Lot F07, LP-61: « Mes fichiers » (the exports) found at once here too, as in « Plus »; its name alone on a low window.
-            com.pocketstudio.app.export.MyExportsButton("projects_my_exports", compact = short)
+            // Lot F07, LP-61: « Mes fichiers » (the exports) found at once here too, as in « Plus »; its name alone, so the songs keep the room (V1-070): what it holds is in its « ? ».
+            com.pocketstudio.app.export.MyExportsButton("projects_my_exports", compact = true)
             }
             }
             ui.deleted?.let { (_, name) ->
                 Card(colors = CardDefaults.cardColors(containerColor = Neon.SurfaceHigh), modifier = Modifier.testTag("project_deleted")) {
-                    Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(tr("« %s » est dans la corbeille (30 jours).", name), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                        TextButton(onClick = actions.undoDelete, enabled = !ui.busy, modifier = Modifier.testTag("project_undo_delete")) { Text(tr("Annuler")) }
+                    // V1-155, V1-195: the sentence on the whole width, down to its last word (beside the buttons it was four words
+                    // a line); under it a button that says what it does (« Annuler » alone was read as closing the message).
+                    Text(tr("« %s » est dans la corbeille (30 jours).", name), Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 10.dp), style = MaterialTheme.typography.bodyMedium)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = actions.undoDelete, enabled = !ui.busy, modifier = Modifier.weight(1f, fill = false).testTag("project_undo_delete")) { Text(tr("Remettre le morceau")) }
                         TextButton(onClick = actions.dismissDeleted, enabled = !ui.busy, modifier = Modifier.testTag("project_dismiss_deleted")) { Text(tr("OK")) }
                     }
                     // T17-93: the open song deleted opened another one: which one is said here too, on the whole width.
@@ -256,7 +281,15 @@ fun ProjectsScreen(
             }
             ui.message?.let {
                 Text(it, color = if (ui.messageOk) Neon.Acid else Neon.Amber, style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.clickable(onClick = actions.dismissMessage))
+                    // V1-015: « Touche-la pour l'ouvrir »: the song it speaks of opens, as its card does.
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        val about = ui.projects.firstOrNull { p -> p.id == ui.messageAbout && !p.unreadable }
+                        if (about == null) actions.dismissMessage()
+                        else if (!ui.busy) {
+                            actions.dismissMessage()
+                            if (about.id == currentId) (actions.resume ?: actions.back)() else actions.open(about)
+                        }
+                    }.heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically).testTag("projects_message"))
             }
             // Lot 1: no project at all (the last one deleted, or none saved yet): what to do next, big.
             // Lot 6, U23 (seat F a #36): while the catalogue is read (its queue may wait for a save closing), the screen says so:
@@ -271,7 +304,11 @@ fun ProjectsScreen(
                 }
             }
             if (!ui.loading && ui.projects.isEmpty()) EmptyProjects(newSong = { setChoosingStart(true) }, importZip = actions.importZip)
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
+            // V1-010, V1-102: the song a message speaks of (a copy, one back from the trash) is in view with it, once.
+            val list = androidx.compose.foundation.lazy.rememberLazyListState()
+            val aboutAt = ui.messageAbout?.let { id -> ui.projects.indexOfFirst { it.id == id } } ?: -1
+            androidx.compose.runtime.LaunchedEffect(ui.messageAbout, aboutAt >= 0) { if (aboutAt >= 0) list.scrollToItem(aboutAt) }
+            LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
                 items(ui.projects, key = { it.id }) { p ->
                     ProjectCard(p, p.id == currentId, now, actions, busy = ui.busy, onRename = { renamingId = p.id })
                 }
@@ -280,16 +317,17 @@ fun ProjectsScreen(
                         // « Vider la corbeille » beside its heading (lot 1): there without unfolding it, asked first.
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             TextButton(onClick = { showTrash = !showTrash }, modifier = Modifier.weight(1f).testTag("project_trash")) {
-                                // Its name on one line, how long it keeps them under it (room for « Vider la corbeille »).
+                                // Its name, how long it keeps them under it (room for « Vider la corbeille »). C18-langues-16: on
+                                // more lines in large text, never cut.
                                 Column(Modifier.weight(1f)) {
-                                    Text((if (showTrash) "▾ " else "▸ ") + tr("Corbeille (%d)", ui.trash.size), color = Neon.TextSecondary, maxLines = 1)
+                                    Text((if (showTrash) "▾ " else "▸ ") + tr("Corbeille (%d)", ui.trash.size), color = Neon.TextSecondary)
                                     Text(tr("gardés %d jours", ProjectCatalog.TRASH_DAYS), color = Neon.TextSecondary, style = MaterialTheme.typography.bodySmall,
-                                        maxLines = 1, modifier = Modifier.padding(start = 14.dp))
+                                        modifier = Modifier.padding(start = 14.dp))
                                 }
                             }
-                            TextButton(onClick = { confirmingDelete = EMPTY_ALL }, enabled = !ui.busy, modifier = Modifier.testTag("project_empty_trash")) {
+                            TextButton(onClick = { confirmingDelete = EMPTY_ALL }, enabled = !ui.busy, modifier = Modifier.weight(1.2f, fill = false).testTag("project_empty_trash")) {
                                 Icon(Icons.Filled.DeleteSweep, contentDescription = null, tint = Neon.Amber, modifier = Modifier.padding(end = 6.dp))
-                                Text(tr("Vider la corbeille"), color = Neon.Amber, maxLines = 1)
+                                Text(tr("Vider la corbeille"), color = Neon.Amber)
                             }
                         }
                     }

@@ -277,8 +277,11 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     fun duplicate(info: ProjectInfo, saveFirst: suspend () -> Boolean = { true }) = io(tr("Copie du morceau")) {
         if (!saved(saveFirst)) return@io
         // Saved in French, shown translated (DefaultNames).
-        val copy = catalog.duplicate(info.id, catalog.copyName(info.name))
+        val name = catalog.copyName(info.name)
+        val copy = catalog.duplicate(info.id, name)
         ProjectModes.copy(getApplication(), info.id, copy)
+        // V1-010: said by its name, as the copy of before the session is; the list shows its card.
+        _state.update { it.copy(message = tr("Copie faite : « %s ». Touche-la pour l'ouvrir.", com.pocketstudio.model.DefaultNames.shown(name)), messageOk = true, messageAbout = copy) }
         refreshNow()
     }
 
@@ -450,8 +453,10 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Brings a project back from the trash ("Corbeille" list). */
     fun restore(item: TrashedProject) = io(tr("Restauration")) {
-        catalog.restore(item.entry)
+        val back = catalog.restore(item.entry)
         AppLog.add("Projet restauré : « ${item.name} »")
+        // V1-102: said, and its card shown (the list stayed on the trash, the song back out of sight above).
+        _state.update { it.copy(message = tr("« %s » est revenu dans tes morceaux.", com.pocketstudio.model.DefaultNames.shown(item.name)), messageOk = true, messageAbout = back) }
         if (_state.value.deleted?.first == item.entry) _state.update { it.copy(deleted = null, deletedWasOpen = false) }
         refreshNow()
     }

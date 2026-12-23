@@ -491,13 +491,15 @@ fun PianoRoll(
             r.dropped > 0 && now.steps + barSteps > NoteClip.MAX_STEPS -> RollSaid(tr("Plus de place : la boucle est déjà à sa longueur maximale."), now)
             r.dropped > 0 -> RollSaid(tr("Plus de place : allonge la boucle pour que tout y tienne."), now, longer = true)
             now.steps > clip.steps -> RollSaid(tr("La boucle s'est allongée pour que tout y tienne : %s.",
-                trCount((now.steps + barSteps - 1) / barSteps, "1 mesure", "%d mesures")), now)
+                trCount((now.steps + barSteps - 1) / barSteps, "1 mesure", "%d mesures")), now, news = true)
             else -> null
         }
     }
     LaunchedEffect(clip, said) {
         val words = said ?: return@LaunchedEffect
         if (words.isAbout(clip)) words.shown = true else if (words.shown) said = null
+        // Only news, nothing to do: it leaves the notes under it after the time to read it.
+        if (words.news) { kotlinx.coroutines.delay(8_000); said = null }
     }
     val duplicate: (Set<Note>) -> Unit = { chosen ->
         val copied = NoteEdits.duplicate(clip, chosen)
@@ -832,8 +834,8 @@ fun PianoRoll(
     }
 }
 
-/** What a paste or a copy did, said while the roll shows the notes it left ([clip]). [longer]: a longer loop makes room. */
-private class RollSaid(val words: String, private val clip: NoteClip, val longer: Boolean = false) {
+/** What a paste or a copy did, said while the roll shows the notes it left ([clip]). [longer]: a longer loop makes room; [news]: gone by itself. */
+private class RollSaid(val words: String, private val clip: NoteClip, val longer: Boolean = false, val news: Boolean = false) {
     /** Its notes were on the screen once: other notes after them, the words are over. */
     var shown = false
     fun isAbout(now: NoteClip) = now.steps == clip.steps && now.notes == clip.notes

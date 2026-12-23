@@ -140,7 +140,7 @@ class C18t31PadLiveCoucheTest {
     @Test
     fun theRecordButtonAndItsEndAreWholeInEveryLanguage() {
         val problems = ArrayList<String>()
-        val places = listOf("360x640", "360x688", "360x780", "780x336").flatMap { size -> Lang.entries.map { size to it } }
+        val places = listOf("360x640", "360x688", "360x780", "780x336", "720x336", "640x336", "640x312").flatMap { size -> Lang.entries.map { size to it } }
         var now by mutableStateOf<Pair<Pair<String, Lang>, PlayedTakeUi>>(places.first() to PlayedTakeUi.Ready)
         compose.setContent {
             val (place, played) = now

@@ -3105,11 +3105,11 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-392 (détail) Changer de son au synthé (« Au hasard » ou un son de la liste) remet son volume, alors que la 303 et Plaits gardent le leur
 - Écran : Sons, Synthé, liste des sons, « Au hasard » ; aussi « Changer un son ».
-- Gestes : baisser le bouton « Volume » du son, puis toucher « Au hasard », ou un son de la liste.
-- Vu : le volume revient à 0,6, celui de tous les sons de la liste (0,2 devient 0,6 dans les tests) : le nouveau son arrive bien plus fort. Les mêmes gestes gardent le volume réglé pour la 303 et Plaits.
-- Cause : `rhythm/RhythmViewModel.kt:10334` (`randomSynth`) pose le son tiré tel quel ; `:10348` (Plaits) et `:10358` (303, « same tuning and volume ») reprennent le volume en place. Même oubli pour un son touché dans la liste : `ui/AppRoot.kt` (`trackSoundBrowser`, `:5258`) passe le son entier à `applySynthPreset`, alors que Plaits y reprend le volume en place. Ne pas toucher au gain de calage du son (`GAIN`).
-- Acceptation : « Quand je touche « Au hasard » ou un son de la liste, le son change mais garde le volume que j'ai réglé, comme sur la 303 et Plaits. »
-- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAmbianceTest.kt` : `aRandomSynthSoundKeepsTheVolumeSet`, `aSynthSoundOfTheListKeepsTheVolumeSet` ; témoins verts `control_aRandomPlaitsSoundKeepsTheVolumeSet`, `control_aPlaitsSoundOfTheListKeepsTheVolumeSet`.
+- Gestes : baisser le bouton « Volume » du son, puis toucher « Au hasard », ou un son de la liste. De même avec un son échantillonné au clavier : « Volume » à 40 %, puis un autre son (« Bibliothèque » ou « Un fichier »).
+- Vu : le volume revient à 0,6, celui de tous les sons de la liste (0,2 devient 0,6 dans les tests) : le nouveau son arrive bien plus fort. Les mêmes gestes gardent le volume réglé pour la 303 et Plaits. Pour un son échantillonné, 40 % redevient 100 %.
+- Cause : `rhythm/RhythmViewModel.kt:10334` (`randomSynth`) pose le son tiré tel quel ; `:10348` (Plaits) et `:10358` (303, « same tuning and volume ») reprennent le volume en place. Même oubli pour un son touché dans la liste : `ui/AppRoot.kt` (`trackSoundBrowser`, `:5258`) passe le son entier à `applySynthPreset`, alors que Plaits y reprend le volume en place. Même oubli encore à `rhythm/RhythmViewModel.kt:3054-3058` (`useAsTrackSound`), qui bâtit un `SampledPatch` neuf sans le `gain` en place. Ne pas toucher au gain de calage du son (`GAIN`).
+- Acceptation : « Quand je touche « Au hasard » ou un autre son, au synthé comme au clavier échantillonné, le son change mais garde le volume que j'ai réglé, comme sur la 303 et Plaits. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAmbianceTest.kt` : `aRandomSynthSoundKeepsTheVolumeSet`, `aSynthSoundOfTheListKeepsTheVolumeSet` ; `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeSonRemplaceTest.kt` : `anotherSoundOnTheKeyboardKeepsTheVolumeSet` ; témoins verts `control_aRandomPlaitsSoundKeepsTheVolumeSet`, `control_aPlaitsSoundOfTheListKeepsTheVolumeSet`.
 
 ### C18-rythme-393 (gêne) Un simple réglage d'écoute fait dire « Le morceau a changé depuis cet export » et retire « Partager »
 - Écran : Mix et « Partager », après un export.
@@ -3158,6 +3158,38 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Cause : `rhythm/RhythmViewModel.kt:10562-10584` (`toggleWholeSong`) ne regarde pas si une prise est en cours, alors que `togglePart` (`:10543-10553`) le fait et dit que les deux boutons arrêtent une prise ; la face du bouton (`ui/AppRoot.kt:5555`, lue par `ui/TopBar.kt` et `ui/ThumbBar.kt`) ne regarde que « ⟳ ». Voisin 373 : même fonction, autre cause. À réparer aussi pendant le décompte (397).
 - Acceptation : « Pendant une prise, « ▶ cette partie » et « ▶ le morceau » montrent ■ et arrêtent, que « ⟳ » soit allumé ou non. »
 - Tests rouges : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePriseDecompteTest.kt` : `withTheLoopLitThePlaySongButtonStopsTheNotesTake`, `withTheLoopLitThePlaySongButtonStopsTheMicrophoneTake` ; témoin vert `control_withoutALoopThePlaySongButtonStopsTheTake`.
+
+### C18-rythme-399 (gêne) Changer le son d'un charley du kit : le charley fermé ne coupe plus le charley ouvert
+- Écran : Rythme, un kit fait de sons (téléchargé ou General MIDI), feuille du pad.
+- Gestes : toucher le charley fermé, lui donner un autre son (bibliothèque, sons rapides, fichier, micro), puis jouer le charley ouvert et le fermé.
+- Vu : le « groupe d'étouffement » du pad passe de 1 à « Aucun » sans un mot : le charley ouvert continue de sonner par-dessus le fermé.
+- Cause : `rhythm/RhythmViewModel.kt:8780` (`sampleJob`) pose un `PadSample` neuf, dont `choke` vaut 0 (`project-model/src/main/kotlin/com/pocketstudio/model/Project.kt:548`), à la place de l'ancien ; les kits posent pourtant ce groupe exprès (`:8030`, « The two hats cut each other, as on a drum machine » ; `:7759`). Ne garder que le groupe : le découpage et la hauteur vont avec l'ancien son.
+- Acceptation : « Quand je change le son d'un charley du kit, le charley fermé coupe toujours le charley ouvert. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeSonRemplaceTest.kt` : `anotherClosedHatStillCutsTheOpenOne`.
+
+### C18-rythme-400 (gêne) La partie choisie en jouant, ou la copie qu'on vient de faire, est oubliée si on touche ■ avant la mesure suivante
+- Écran : Les parties (A, B, C…), pendant la lecture.
+- Gestes : la partie A joue ; toucher B, « Dupliquer » ou « Nouvelle partie », puis ■ avant la barre de mesure.
+- Vu : l'écran reste sur A, sans un mot. Après « Dupliquer », la copie existe mais c'est l'original qui est montré : les retouches suivantes abîment l'original. Musique arrêtée, les mêmes gestes montrent la partie tout de suite.
+- Cause : le choix ne vit que dans `_sessionUi.pending` (`rhythm/RhythmViewModel.kt`, `selectScene`, vers `:3714`) ; l'arrêt (`toggleTransport`, vers `:10680`) l'efface, et `catchUpMissedSwap` (`:4342`) ne le suit que si le moteur a déjà changé de partie. Lu, non joué : une prise au micro lancée avant la barre arrête d'abord la musique (`:2554`), donc s'enregistre sur A.
+- Acceptation : « Quand je choisis ou copie une partie pendant la lecture puis que j'arrête avant la mesure suivante, la partie choisie est à l'écran. »
+- Tests rouges : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePartieAttendueTest.kt` : `aCopyMadeWhilePlayingIsShownAfterAStopBeforeTheBarLine`, `thePartChosenWhilePlayingIsShownAfterAStopBeforeTheBarLine` ; témoins verts `control_aCopyMadeWhilePlayingIsShownAtTheBarLine`, `control_aCopyMadeWithTheMusicStoppedIsShown`.
+
+### C18-rythme-401 (gêne) Sans morceau, une prise lancée pendant « ▶ le morceau » est coupée à la fin du passage
+- Écran : Projet sans morceau monté, « À la fin : s'arrêter » ; Rythme, Synthé ou pads.
+- Gestes : « ▶ le morceau », puis ● pendant que ça joue.
+- Vu : à la fin de la partie, la musique et la prise s'arrêtent toutes seules, sans un mot. La même prise lancée sur « ▶ cette partie » continue en boucle jusqu'à « Arrêter ».
+- Cause : `rhythm/RhythmViewModel.kt:10580` arme l'arrêt après un seul passage (`endAloneAfterOnePass`, `:10589`) ; `toggleRecord` (`:9443-9482`) ne le retire jamais, et `songEnded` finit la prise. Le retirer aussi dans le moteur (l'arrêt y est armé par `armSongEnd`), pas seulement la veille de l'appli.
+- Acceptation : « Quand je lance une prise pendant « ▶ le morceau » sans morceau monté, elle continue jusqu'à ce que je l'arrête. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePartieAttendueTest.kt` : `aTakeStartedDuringTheOnePassGoesOnUntilItsStop` ; témoin vert `control_aTakeOverThePartPlayingGoesOnUntilItsStop`.
+
+### C18-rythme-402 (détail) « Dupliquer » en jouant puis ↶ : l'appli passe quand même à la partie, redevenue vide, et la musique se tait
+- Écran : Les parties, pendant la lecture, avec une partie vide au milieu (A, B vide, C).
+- Gestes : A joue ; « Dupliquer » (la copie va dans B), puis ↶ avant la barre de mesure.
+- Vu : à la barre, l'écran passe à B, vide, et la musique se tait. Sans partie vide au milieu, ↶ annule bien aussi le passage.
+- Cause : `rhythm/RhythmViewModel.kt:11334-11335` (`followPlaybackAfterHistory`) veut écarter la copie annulée (« dropped, not played empty »), mais regarde seulement si la partie existe encore ; or `firstEmptyScene` (`project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:433`) remplit d'abord un trou, qui existe toujours après ↶. Ne pas écarter une partie vide choisie exprès (« Nouvelle partie », puis ↶ d'une retouche plus ancienne).
+- Acceptation : « Quand j'annule une copie de partie avant qu'elle joue, la partie en cours continue. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePartieAttendueTest.kt` : `aCopyInAnEmptyPartUndoneNoLongerWaits` ; témoin vert `control_aCopyAtTheEndUndoneNoLongerWaits`.
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -3213,4 +3245,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 25 graves, 245 gênes, 123 détails, 22 soupçons
+Total : 25 graves, 248 gênes, 124 détails, 22 soupçons

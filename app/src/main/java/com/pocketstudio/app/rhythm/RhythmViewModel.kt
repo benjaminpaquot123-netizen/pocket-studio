@@ -10781,7 +10781,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 runCatching { favoritesFile.save(_favorites.value) }.onFailure {
                     AppLog.add("Favoris non enregistrés : ${it.message}")
                     // C18-fichiers-36: « Son gardé » is no longer true (unreadable favourites, never written over, included).
-                    _notice.value = tr("Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.")
+                    // Said after the « gardé » of the touch that asked for it, however fast the write failed.
+                    viewModelScope.launch(Dispatchers.Main) {
+                        _notice.value = tr("Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.")
+                    }
                 }
             }
         }

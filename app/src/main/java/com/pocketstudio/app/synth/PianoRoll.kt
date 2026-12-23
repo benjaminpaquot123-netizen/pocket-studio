@@ -462,6 +462,17 @@ fun PianoRoll(
     // track left was chosen on this one too; the tools stay as they are.
     var selectionOf by remember { mutableStateOf(trackKey) }
     if (selectionOf != trackKey) { selectionOf = trackKey; selection = emptySet() }
+    // Lot C18T-48: « Sélectionner » is kept over « Clavier »; a tutorial's step with dotted notes to touch begins with
+    // « Dessiner » all the same, once per step (the user's own choice during the step stays).
+    var pencilSetFor by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(tutoStep, tutoOn, hints.isNotEmpty()) {
+        if (!tutoOn) pencilSetFor = null
+        else if (hints.isNotEmpty() && tutoStep != null && pencilSetFor != tutoStep) {
+            pencilSetFor = tutoStep
+            selectMode = false
+            selection = emptySet()
+        }
+    }
     // The bar a paste goes on (« Coller sur la mes. N »): the one chosen above the grid, or the one after a copy.
     var targetBar by rememberSaveable { mutableIntStateOf(0) }
     // Lot C18T-18 (V1-014): the bar touched above the grid (-1: none since the last copy or paste): « Coller » goes there
@@ -1768,9 +1779,10 @@ private fun Grid(
                         com.pocketstudio.ui.ProSlider(
                             value = n.velocity, valueRange = 0.05f..1f,
                             onValueChange = { v ->
-                                val r = NoteEdits.setVelocity(clip, chosen, v)
+                                // The note held alone: one held before stays chosen, its strength is not this one's.
+                                val r = NoteEdits.setVelocity(clip, setOf(n), v)
                                 // The notes chosen stay so; the menu stays on the note it was opened on.
-                                apply(NoteEdits.Result(r.clip, if (n in selection) r.selection else selection), "force-${n.start}-${n.pitch}")
+                                apply(NoteEdits.Result(r.clip, if (n in selection) selection - n + r.selection else selection), "force-${n.start}-${n.pitch}")
                                 menu = n.copy(velocity = v.coerceIn(0.05f, 1f)) to at
                             },
                             label = tr("Force"), valueText = force,

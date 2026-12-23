@@ -1,1 +1,7 @@
-{}
+{
+  "La prise s'arrête bientôt (mesures au plus : %d).": "Nagranie zaraz się zatrzyma (takty, najwyżej: %d).",
+  "Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.": "Nagranie jest zachowane, ale jeszcze nie zapisane: zwolnij miejsce na urządzeniu i spróbuj ponownie.",
+  "Touche un pad, ça part à la mesure": "Dotknij pada: start od taktu",
+  "Pads sans leur son : %s. Les autres pistes sont prêtes.": "Pady bez swojego dźwięku: %s. Pozostałe ścieżki są gotowe.",
+  "L'appareil est plein : libère de la place, puis réessaie.": "Urządzenie jest pełne: zwolnij miejsce i spróbuj ponownie."
+}

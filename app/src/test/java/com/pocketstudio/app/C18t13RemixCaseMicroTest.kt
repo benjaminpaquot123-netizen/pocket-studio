@@ -63,13 +63,13 @@ class C18t13RemixCaseMicroTest {
     }
 
     /** The microphone (Android's, not the app's): [seconds] sung, soft, then loud from the 41st second; then it waits. */
-    private class Singer(seconds: Int) : ShadowAudioRecord.AudioRecordSource {
+    private class Singer(seconds: Int, private val thenFails: Boolean = false) : ShadowAudioRecord.AudioRecordSource {
         private val total = seconds * RATE
         @Volatile var heard = 0
 
         override fun readInFloatArray(audioData: FloatArray, offsetInFloats: Int, sizeInFloats: Int, isBlocking: Boolean): Int {
             val n = minOf(sizeInFloats, total - heard)
-            if (n <= 0) { Thread.sleep(5); return 0 }
+            if (n <= 0) { Thread.sleep(5); return if (thenFails) android.media.AudioRecord.ERROR_DEAD_OBJECT else 0 }
             for (i in 0 until n) audioData[offsetInFloats + i] = (if (heard + i < 41 * RATE) SOFT else LOUD) * sin((heard + i) * 0.05f)
             heard += n
             return n
@@ -146,6 +146,15 @@ class C18t13RemixCaseMicroTest {
         vm.stopCellRecording()
         until("no take placed") { vm.clip() != null }
         assertEquals("the end of the minute, sung loud (heard ${singer.heard / RATE} s)", LOUD, sounds.peaks.last(), 0.02f)
+    }
+
+    /** C18-remix-130: a microphone taken away (a call): the cell stops saying it records, what was sung is kept. */
+    @Test
+    fun aMicrophoneTakenAwayEndsTheCellAndKeepsTheTake() {
+        val vm = record(Singer(8, thenFails = true))
+        until("« ■ Fin » still up") { vm.cellRecording.value == null }
+        until("no take placed") { vm.clip() != null }
+        assertEquals(SOFT, sounds.peaks.last(), 0.02f)
     }
 
     @Test

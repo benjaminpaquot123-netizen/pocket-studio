@@ -94,6 +94,7 @@ class C18t13LiveGrilleTest {
         val before = vm.notice.value
         vm.recordCell(SongPart.audio(vm.project.value.audioTracks.last().id), 1)
         assertNull(vm.cellRecording.value)
+        assertFalse("the music started with nothing to record", vm.transport.value.playing)
         assertTrue("nothing records and nothing is said (music playing: ${vm.transport.value.playing})", vm.notice.value != null && vm.notice.value != before)
     }
 

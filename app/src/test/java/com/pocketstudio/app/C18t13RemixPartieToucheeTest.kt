@@ -175,6 +175,22 @@ class C18t13RemixPartieToucheeTest {
     @Test
     fun loopThePartWhileSingingTheSongKeepsTheSongInOrder() = theSongGoesOnInOrder(times = 1) { it.setLoopPart(true) }
 
+    /** « Écouter » and « Depuis le début » of the Guide during a voice: said, and the take and the music go on. */
+    @Test
+    fun listeningToTheSongWhileSingingIsRefusedAndTheMusicGoesOn() {
+        val (vm, track) = opened(song = true)
+        sing(vm, track) {
+            for (listen in listOf(vm::listenFromDrop, vm::listenFromStart)) {
+                vm.dismissNotice()
+                listen()
+                assertTrue("the music stopped under the voice", vm.transport.value.playing)
+                pass(300)
+                assertTrue("not said: ${vm.notice.value}", vm.notice.value.orEmpty().startsWith("Arrête d'abord"))
+            }
+        }
+        stop(vm, track)
+    }
+
     @Test
     fun control_nothingTouchedTheVoiceIsOnItsPart() = theVoiceIsOnThePartHeard { }
 

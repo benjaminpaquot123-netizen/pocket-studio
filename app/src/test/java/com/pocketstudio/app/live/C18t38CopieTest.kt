@@ -46,4 +46,20 @@ class C18t38CopieTest {
     /** A touch held a little long copies it too. */
     @Test
     fun aLongTouchCopiesToo() = assertEquals(1, copies { longClick() })
+
+    /** C18-live-41: a cell the app refuses, then another one right away: the second is taken and the copy is over. */
+    @Test
+    fun aRefusedCellThenAnotherOne() {
+        val asked = ArrayList<Int>()
+        val full = project.copy(scenes = listOf(Scene("A", drums), Scene("B", drums), Scene("C")))
+        compose.setContent { PocketStudioTheme { LiveScreen(LiveScreenUi(full), LiveActions(copyCell = { _, from, _, _ -> asked += from; from == 1 })) } }
+        compose.onNodeWithTag("live_pad_${SongPart.DRUMS}_2").performClick()
+        compose.onNodeWithTag("live_cell_copy").performClick()
+        compose.onNodeWithTag("live_pad_${SongPart.DRUMS}_0").performClick()
+        compose.onNodeWithTag("live_cell_copy_bar").assertExists()
+        compose.onNodeWithTag("live_pad_${SongPart.DRUMS}_1").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(0, 1), asked)
+        compose.onNodeWithTag("live_cell_copy_bar").assertDoesNotExist()
+    }
 }

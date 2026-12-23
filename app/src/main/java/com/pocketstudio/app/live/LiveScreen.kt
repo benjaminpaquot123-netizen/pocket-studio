@@ -1384,7 +1384,7 @@ private fun LiveGrid(
         val firstLoop = !dense && !firstLoopClosed && single != null && ui.playing && marks.here == null && marks.recording == null
         // Its height is taken from the rows, so that it pushes none of them out of view.
         var firstLoopH by remember { mutableStateOf(48.dp) }
-        val cellH = ((innerH - (if (topLine) topRow + gap else 0.dp) - (if (firstLoop) firstLoopH + gap else 0.dp) - header - stopH - gap * (shown + 2)) / shown).coerceAtLeast(if (dense) ROW_MIN_DENSE else ROW_MIN_H)
+        val cellH = ((innerH - (if (topLine) topRow + gap else 0.dp) - (if (firstLoop) firstLoopH + gap else 0.dp) - header - stopH - gap * (shown + 2)) / shown).coerceAtLeast(if (dense) ROW_MIN_DENSE else if (firstLoop) ROW_MIN_BUBBLE else ROW_MIN_H)
         val look = CellLook(clock, cellW.value, cellH.value, gap.value)
         Column(Modifier.padding(horizontal = GRID_PAD_H, vertical = GRID_PAD_V).testTag("live_grid"), verticalArrangement = Arrangement.spacedBy(gap)) {
             // Tour 9 L11 (N3, Arabic at 200 %: « Lancer à » and « Cases » cut in a fixed 42 dp row): « Cases » goes under
@@ -2183,6 +2183,9 @@ private val MIN_CELL_H = 48.dp
 private val MAX_CELL_W = 120.dp
 /** Lot 4c: a brick's row stops shrinking here (« Cases » past what fits: the grid scrolls). */
 private val ROW_MIN_H = 40.dp
+
+/** V1-009: the rows a little closer while the first loop's word is there: all eight still hold on a 360 × 780 phone. */
+private val ROW_MIN_BUBBLE = 34.dp
 /** Lot 4d: lower with the tools open (about six bricks stay in view over the panel). */
 private val ROW_MIN_DENSE = 30.dp
 private val GRID_PAD_H = 8.dp

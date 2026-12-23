@@ -96,10 +96,6 @@ class C18t38EcranTest {
         compose.waitForIdle()
         assertEquals("Cette case ne va pas ici : choisis une case de la même piste ou du même genre.", vm.notice.value)
         compose.onNodeWithTag("live_cell_copy_bar").assertExists()
-        // Another cell, of the same track, right away: it is taken, the copy is over.
-        compose.onNodeWithTag("live_pad_${SongPart.inst(0)}_0").performClick()
-        compose.waitForIdle()
-        compose.onNodeWithTag("live_cell_copy_bar").assertDoesNotExist()
     }
 
     /** The grid scrolled with a finger put on a song cell cut in Mix: nothing is launched, Mix keeps it cut. */

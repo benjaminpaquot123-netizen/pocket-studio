@@ -188,4 +188,44 @@ class C18t26PadsTest {
         vm.padLive.saidShown()
         assertEquals(null, vm.padLive.said.value)
     }
+
+    private fun oneSound(bpm: Double) = listOf(PackSound(0, Pcm(FloatArray(96_000) { 0.2f }, 1, 48_000), "Batterie") { file -> LiveClip(file, "Batterie", 4, bpm = bpm) })
+
+    /** Page B's pack fails while page C waits for its own: the failure is still said once C is filled. */
+    @Test
+    fun aFailedPackIsStillSaidOnceTheNextPageIsFilled() {
+        val vm = live()
+        val gate = CompletableDeferred<Unit>()
+        var made = 0
+        vm.padLive.makerForTest = PackMaker { _, bpm, _ ->
+            if (made++ == 0) { gate.await(); error("no space left") }
+            oneSound(bpm)
+        }
+        vm.padLive.setPage(1)
+        vm.padLive.fillShownPage { emptyMap() }
+        settle()
+        vm.padLive.setPage(2)
+        vm.padLive.fillShownPage { emptyMap() }
+        gate.complete(Unit)
+        waitFor("page C filled") { vm.project.value.live.at(32) != null }
+        settle()
+        assertNotNull("page B's failure", vm.padLive.said.value)
+    }
+
+    /** Page B left and shown again while its own pack is made: that pack fails, it is not made again by itself. */
+    @Test
+    fun aPageLeftAndBackIsNotFilledTwice() {
+        val vm = live()
+        val gate = CompletableDeferred<Unit>()
+        var made = 0
+        vm.padLive.makerForTest = PackMaker { _, _, _ -> made++; gate.await(); error("no space left") }
+        for (page in listOf(1, 2, 1)) {
+            vm.padLive.setPage(page)
+            vm.padLive.fillShownPage { emptyMap() }
+            settle()
+        }
+        gate.complete(Unit)
+        settle()
+        assertEquals("packs made", 1, made)
+    }
 }

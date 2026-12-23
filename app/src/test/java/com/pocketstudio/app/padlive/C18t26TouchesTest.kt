@@ -62,7 +62,10 @@ class C18t26TouchesTest {
         assertEquals("the loop is stopped", listOf(loop), sent)
     }
 
-    /** Two loops « un seul à la fois » in a row: the engine is never asked to launch the second one (it launches every pad it is given). */
+    /**
+     * Two loops « un seul à la fois » in a row: one single order launches the row, so its pads start on the
+     * same line; the second loop, silent when it leaves, is switched off right after, its settings given back.
+     */
     @Test
     fun theEngineLaunchesOnePadOfAGroup() {
         val vm = live()
@@ -70,23 +73,57 @@ class C18t26TouchesTest {
         NativeEngine.sink = engine
         try {
             vm.session.edit { p ->
-                val l = LiveClip("b.wav", "Boucle", 4)
+                val l = LiveClip("b.wav", "Boucle", 4, gain = 0.8f, attack = 0.1f, release = 0.3f)
                 p.copy(live = p.live.withAt(4, l.copy(group = 1)).withAt(5, l.copy(group = 1)).withAt(6, l))
             }
             shadowOf(Looper.getMainLooper()).idle()
+            engine.sent.clear()
             vm.padLive.launchRow(0, 1)
             shadowOf(Looper.getMainLooper()).idle()
         } finally {
             NativeEngine.sink = null
         }
-        val pads = engine.rows.flatMap { (first, count) -> first until first + count }
-        assertTrue("pads launched: $pads", 4 in pads && 6 in pads && 5 !in pads)
+        val row = engine.sent.indexOfFirst { it.type == LAUNCH_CLIP_ROW }
+        assertEquals("one order, the whole row", listOf(4 to 4), engine.sent.filter { it.type == LAUNCH_CLIP_ROW }.map { it.a to it.b })
+        assertEquals("the loop left out goes off", listOf(5), engine.sent.drop(row).filter { it.type == TOGGLE_CLIP }.map { it.a })
+        fun param(from: List<Sent>, b: Int) = from.lastOrNull { it.type == CLIP_PARAM && it.a == 5 && it.b == b }?.value
+        assertEquals("silent when the row leaves", 0f, param(engine.sent.take(row), GAIN))
+        assertEquals("its volume is back", 0.8f, param(engine.sent, GAIN))
+        assertEquals("its attack is back", 0.1f, param(engine.sent, ATTACK))
+        assertEquals("its release is back", 0.3f, param(engine.sent, RELEASE))
+        assertTrue("the others are left alone", engine.sent.none { it.type == CLIP_PARAM && it.a != 5 })
     }
 
+    /** « Coup », « Tenir », « Boucle », then one beat chosen: « Tenir » tried again gives the beat back, not a bar. */
+    @Test
+    fun aBeatChosenIsKeptThroughHeld() {
+        val vm = live()
+        vm.padLive.setMode(hit, PadMode.HOLD)
+        vm.padLive.setMode(hit, PadMode.LOOP)
+        vm.editLive(hit) { it.copy(beats = 1) }
+        vm.padLive.setMode(hit, PadMode.HOLD)
+        vm.padLive.setMode(hit, PadMode.LOOP)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(1, vm.project.value.live.at(hit)?.beats)
+    }
+
+    /** A « coup » still ringing: ▶ launches the row its words announce. */
+    @Test
+    fun playWhileAHitRingsLaunchesTheRow() {
+        val vm = live()
+        val rows = mutableListOf<Int>()
+        vm.padLive.rowForTest = { first, _, _ -> rows += first }
+        vm.livePadsSoundingForTest = setOf(hit)
+        vm.padLive.play()
+        assertEquals(listOf(loop), rows)
+    }
+
+    private data class Sent(val type: Int, val value: Float, val a: Int, val b: Int)
+
     private class Engine : CommandSink {
-        val rows = mutableListOf<Pair<Int, Int>>()
+        val sent = mutableListOf<Sent>()
         override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
-            if (type == LAUNCH_CLIP_ROW) rows += a to b
+            sent += Sent(type, value, a, b)
         }
         override fun scheduleFrom(target: Long, frame: Long) = Unit
         override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
@@ -100,7 +137,14 @@ class C18t26TouchesTest {
     }
 
     private companion object {
-        /** NativeEngine's CMD_LAUNCH_CLIP_ROW. */
+        /** NativeEngine's CMD_LAUNCH_CLIP_ROW, CMD_TOGGLE_CLIP and CMD_CLIP_PARAM. */
         const val LAUNCH_CLIP_ROW = 150
+        const val TOGGLE_CLIP = 46
+        const val CLIP_PARAM = 45
+
+        /** ClipLauncher's parameters. */
+        const val GAIN = 2
+        const val ATTACK = 5
+        const val RELEASE = 6
     }
 }

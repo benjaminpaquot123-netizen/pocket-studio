@@ -1,6 +1,6 @@
 # REP-RESTES-B : relecture neuve
 
-relu : eb9d839f11413510d62557822fda61d442ebb316
+relu : d49c17753ccf095f0a6125e6ee4cb6ccb26de195
 
 Dernière tête de code du lot seul : `9d62f67f`. Le code a ensuite bougé par deux fusions, relues à part (section « Les fusions du paquet 49 »). Les numéros de lignes des constats 5 et 6 sont ceux d'avant ces fusions.
 
@@ -73,7 +73,7 @@ Non rejoué par cette relecture : les résultats des tests. L'auteur du lot les 
 
 ## Les fusions du paquet 49
 
-Relecteur neuf, par lecture et comparaison git seulement, de `53abb367` à la tête relue : fusion de `eq/rep-t17-padlive-2` (`692d3076`), puis du paquet (`204f4b29`). Le code propre du paquet n'est pas relu ici.
+Relecteur neuf, par lecture et comparaison git seulement, de `53abb367` à `eb9d839f11` : fusion de `eq/rep-t17-padlive-2` (`692d3076`), puis du paquet (`204f4b29`). Le code propre du paquet n'est pas relu ici.
 
 - **Conflit de `PadLiveScreen.kt` bien résolu.** Par rapport à la fusion automatique de git, seuls les deux endroits en conflit ont été réglés à la main. `PadLiveBottomRow` est identique, au caractère près, à celle de `ddcdae61`. `SOUNDS_LAND_MS` (T17-29) et `padWithRoom` (PADLIVE-2) sont gardés tous les deux.
 - **Rien de perdu ni de doublé.** Face à PADLIVE-2, le fichier n'ajoute que T17-29 et la rangée du bas ; face à `ddcdae61`, il n'ajoute que PADLIVE-2. L'ancien paramètre `twoTakes` de la rangée a disparu de ses trois appels ; debout comme couché, la ligne des deux prises n'a qu'un seul appel. Aucun import neuf n'est mort (`layout` sert à la ligne 1177).
@@ -89,5 +89,24 @@ Constats de ce passage :
 **Hérité, hors du compte de ce verdict, mais grave et ouvert** : la fusion apporte à cette branche la régression de PADLIVE-2 (`29f13351`), des noms de pads coupés debout à 130, 150 et 200 % (`PadLiveScreen.kt:968`). Elle est déjà dans le paquet 49 et l'intégration, et son lot est rouvert (`EN-COURS.md`, 2026-12-23 13:56Z). Cette fusion ne la crée pas et ne la répare pas.
 
 Non vérifié : compilation, tests, captures. Les mesures de PADLIVE-2 ont été prises avec l'ancienne rangée du bas ; à la lecture, « Tout couper », inchangé, en fixe d'ordinaire la hauteur, donc celle des pads ne devrait pas bouger. Ce n'est pas mesuré.
+
+## La seconde fusion de PADLIVE-2 (`fc45565501`)
+
+Relecteur neuf, de `eb9d839f11` à la tête relue, par lecture et calcul seulement. La réparation `385175ad02` (rouge `0aa8912128`) est jugée comme du code neuf. `PLS` = `A/padlive/PadLiveScreen.kt`.
+
+- **Le grave hérité est réparé, à la lecture.** La place agrandie pour le mot du coin n'est gardée que si le nom y tient entier à sa plus petite taille ; sinon elle revient à 24 dp, comme dans la base (PLS:969-970). À hauteur de pad égale, un nom entier dans la base le reste donc, à toute taille de texte et dans toute langue (seule réserve : constat 10). `nameFits` (PLS:986) mesure avec la police, l'interligne, les trois lignes et le plancher de `FitText`. Le paragraphe « Hérité » plus haut vaut pour `eb9d839f11`, plus pour cette tête.
+- **Taille des pads : inchangée.** Le nom est posé dans la boîte du pad ; la grille la fixe sans lui. À 100 %, la place vaut 24 dp dans les deux cas : même rendu. Les seuls écrans touchés sont ceux de Pad Live, texte agrandi, pads d'au moins 64 dp.
+- **Le test n'est pas affaibli.** Entre rouge et vert, la liste des 25 écrans, la mesure `cut` et l'attente sont identiques ; seule la boucle passe dans `onEach`. Le défaut (es, de, nl, 360 × 708 utiles, 130 %) se retrouve par calcul : 64,7 dp de pad laissent 29,5 dp au nom, deux lignes en demandent 29,7.
+- **Fusion propre.** Son arbre est celui de la fusion automatique de git, sans retouche. `PadLiveBottomRow`, T17-29 et la réparation y sont entiers. Par calcul, « Tout couper » fixe toujours la hauteur de la rangée à 130 % : les pads ne devraient pas bouger.
+
+Constats de ce passage :
+
+10. **mineur** : PLS:970 et `nameFits`, arrondi. La place est calculée d'un bloc (`maxHeight - grown - 4.dp`, `maxWidth - 12.dp`), l'écran arrondit chaque marge à part. À densité 2,625 (411 dp), le calcul peut donner 1 px de trop : un nom juste à la limite serait dit entier, puis coupé. Rare ; les tests, à densité 1,5, ne peuvent pas le voir.
+11. **mineur** : quand la place revient à 24 dp, le nom peut de nouveau toucher le mot du coin, comme dans la base (3 dp mesurés par PADLIVE-2 en arabe, 360, 130 %). C'est un choix défendable, un nom entier vaut mieux, mais le titre du commit (« and under the corner's word ») promet plus. Le test `aLargeTextKeepsTheNamesUnderTheCornersWord` ne joue que l'arabe à 150 % sur 411, là où la place agrandie tient.
+12. **mineur** : ce second test, qui couvre la place portée de 1,3 à 1,5 fois, est arrivé dans le commit vert : aucun rouge ne le précède. Le hindi manque à la liste des noms, alors que le rapport de PADLIVE-2 compte des pertes dans les 15 langues.
+13. **mineur** : coût. Une mesure de texte de plus par pad, retenue tant que rien ne change ; refaite à chaque image pendant le repli de « Plus », où le nom est déjà remesuré. Elle est aussi faite à 100 %, où son résultat ne sert à rien.
+14. **mineur** : papiers. `RepT17PadliveWordsTest.kt` n'est sur la ligne « fichiers: » ni de ce rapport ni de celui de PADLIVE-2 : le pré-vol peut le refuser. Le rapport de PADLIVE-2 dit encore la régression « ouverte » et ne cite pas `385175ad02`. Le constat 8 tient toujours : aucun test n'est donné comme joué sur la tête fusionnée.
+
+Non vérifié : compilation, rouge et vert réellement joués, captures, téléphone. À jouer sur la tête fusionnée avant l'entrée : `RepT17PadliveWordsTest`, `PadLiveNarrowWordsTest`, `F15bChallengeRoomTest`, `RepRestesBSmallTextTest`, `Lot6PadKeptBandTest`, `StillPadsEverywhereTest` et les six `CaptureMatrix*` (recouvrement du mot du coin).
 
 Verdict : 0 bloquant, 0 grave

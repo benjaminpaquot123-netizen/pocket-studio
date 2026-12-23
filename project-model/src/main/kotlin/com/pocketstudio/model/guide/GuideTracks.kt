@@ -123,13 +123,15 @@ data class GuideTrack(val key: String, val role: String, val name: String, val c
 
 /**
  * True when « Kick 2 »'s pad plays a bass (C18-rythme-376): the 808 voice, or a sound put on it that says
- * 808, or the one the assistant put there for a style whose bass is the 808. Else it is a second kick.
+ * 808 or bass (a « bass drum » is a kick), or the one the assistant put there for a style whose bass is the 808.
+ * Else it is a second kick.
  */
 private fun Project.secondKickIsBass(): Boolean {
     val sample = drums.lanes.getOrNull(GuideRoles.BASS_808_LANE)?.sample
         ?: return padVoices[GuideRoles.BASS_808_LANE]?.kind == PadVoice.BASS_808
     val name = sample.name.lowercase()
-    return "808" in name || (style in StudioDrums.BASS_808 && "kick" !in name)
+    if ("808" in name) return true
+    return "kick" !in name && "drum" !in name && (TrackRoles.isBassName(name) || style in StudioDrums.BASS_808)
 }
 
 /** Every track of [p] the Guide can talk about, in the pro order: the pads with hits, the drums, the 303 when it plays, the instruments, the audio tracks. */

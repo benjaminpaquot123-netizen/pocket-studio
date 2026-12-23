@@ -295,9 +295,143 @@ Les chercheurs ont noté des points hors de leur zone, lus et non joués. Ils ne
 - Les listes de fichiers viennent de la lecture : un lot à qui il en manque un répond « bloqué ».
 - Fichiers de langue vides (`{}`) posés d’avance par le lot 01 : acceptation par les tests de langues non essayée.
 
-## Passe 2 (rythme) : miettes, tri en cours
+## Passe 2 (rythme)
 
-80 doublons jugés texte contre texte (rapport `rythme.md` cbe0a812a contre les fiches C18T-01 à 57).
+Source : `docs/audits/ultra/cherche-18/rythme.md` et ses 41 fiches, sur `eq/cherche-rythme` cbe0a812a (à lire par `git show`, ne jamais fusionner). Tri fait en lisant le code d’`eq/base-c18t` ddcdae611 ; aucun test joué. Fiches neuves : `docs/lots/C18T-58.md` à `-91.md`. Les fiches 01 à 57 ne changent pas.
+
+### P2.1 Compte
+
+Aucun bloquant.
+
+| Gravité | Total lu | En lots | À part | Doublon | Déjà réparé | À rejouer |
+|---|---|---|---|---|---|---|
+| grave | 29 | 18 | 0 | 11 | 0 | 0 |
+| gêne | 294 | 239 | 0 | 55 | 0 | 0 |
+| détail | 144 | 129 | 0 | 14 | 1 | 0 |
+| soupçon | 23 | 0 | 0 | 0 | 0 | 23 |
+| **Total** | **490** | **386** | **0** | **80** | **1** | **23** |
+
+Vérifié par script : chaque numéro du rapport a un sort et un seul (4, 8, 10, 249 et 271 n’existent pas dans la source). 34 lots, de 6 à 15 défauts, 40 lignes au plus. Avec la passe 1 : 1 289 lus, 1 104 en lots, 91 lots.
+
+### P2.2 Ce que le chef doit trancher
+
+1. **La file de `RhythmViewModel.kt` devient un vrai bouchon.** Elle passe de 12 à 26 lots, un par un ; les 14 neufs sont 78 à 91. Dans l’ordre des numéros, il faut environ 30 vagues à dix lots de front, dont les neuf dernières (83 à 91) à un seul lot. Deux remèdes, qui se cumulent :
+   - **Graves d’abord** (avis du trieur : oui). Après 28, passer 67, 70, 72, 73, 78, 79, 80, 81, 82 avant 35, 41, 45, 47, 52, 54, 55 et 57. Le dernier grave de cette passe tombe alors en vague 11 au lieu de 21 ; le total monte à environ 33 vagues. Les nouveaux « Après » sont en P2.4. Aucun de 35, 41, 47, 52, 54 et 57 ne porte de grave.
+   - **Découper `RhythmViewModel.kt`** par un lot technique, une fois les graves passés : seul moyen de raccourcir la fin de file. Le risque touche toute l’appli, le gain vaut pour 83 à 91.
+2. **rythme-365** (C18T-60) : le code retire un grondement que `DECISIONS.md:457` garde. Avis : suivre la décision.
+3. **rythme-327** (C18T-85) : `DECISIONS.md:489` et `REVIEW.md:852` se contredisent. Avis : le refus, dit à l’écran ; le test rouge du rapport est à écrire dans ce sens (298 de même).
+4. **rythme-363** (C18T-64) : demande de remplacer `DECISIONS.md:123` par une ligne datée qui la cite.
+5. **rythme-409** (C18T-71) : demande une ligne datée qui précise `DECISIONS.md:813`.
+6. **rythme-202** (C18T-68) : où garder en mémoire la batterie de la partie ? L’équipe propose, le chef tranche.
+7. **rythme-390** (C18T-60) : rien ne distingue aujourd’hui un envoi posé par l’assistant d’un envoi réglé à la main.
+8. **rythme-394** (C18T-67) : `LiveCellsTest#padsPlayedGoIntoTheDrumCell` exige le contraire : le test change avec le défaut.
+9. **rythme-302** (C18T-90) : un nom tapé par l’utilisateur ne se traduit jamais, même s’il ressemble à un nom de l’appli.
+
+Anciens tests qui exigent le défaut, nommés dans les fiches :
+- rythme-463 (C18T-64) : `CountWordsTest#aCountedWordGoesThroughThePluralRule`
+- rythme-394 (C18T-67) : `LiveCellsTest#padsPlayedGoIntoTheDrumCell`
+- rythme-195 (C18T-86) : `BenchEngineTest#aKnobMovedWhileTheSongPlaysWritesOnTheSongsBar`
+- rythme-467 (C18T-91) : `StemBoardRouterTest#morePhrasesThanFreePadsTheLongestGo`
+- rythme-467 (C18T-91) : `RepPlancheRouterTest#noPadFreeSaysTheTabOfTheModeSimpleToo`
+- rythme-102 (C18T-91) : `CountWordsTest#aCountedWordGoesThroughThePluralRule`
+
+### P2.3 Lots
+
+**Ouvrables tout de suite : C18T-58, 59, 60, 61, 62** (aucun fichier partagé avec un lot en cours). Partir d’`eq/base-c18t` ; « Base en plus » : tête finie à y fusionner. 58 pose d’abord, seul, les zones de texte `c18t_58` à `c18t_91` ; les autres reprennent ce commit avant leur « fini ». Aucun défaut de cette passe ne touche `RecordBar.kt` (REP-BARRE-PRISE).
+
+| Lot | Sujet | Graves | Gênes | Détails | Après | Base en plus | RhythmViewModel.kt |
+|---|---|---|---|---|---|---|---|
+| C18T-58 | Import et export MIDI | 0 | 7 | 4 | aucun | 01 (78d5a8414) |  |
+| C18T-59 | Les accords du morceau | 1 | 6 | 3 | aucun | 18 (5cf21c4d8) |  |
+| C18T-60 | Kits du studio, rôles des pistes, conseils du mixage | 0 | 7 | 3 | aucun | — |  |
+| C18T-61 | Écrire, coller, annuler | 1 | 5 | 1 | aucun | 18 (5cf21c4d8) |  |
+| C18T-62 | Sons : couches, onde, écoute seule, paquets | 0 | 4 | 2 | aucun | — |  |
+| C18T-63 | La grille de batterie sous le doigt | 0 | 6 | 5 | 54 | — |  |
+| C18T-64 | La fiche du pad | 0 | 4 | 7 | 63 | — |  |
+| C18T-65 | Kits, voix du lecteur d’écran, boutons de la grille | 0 | 2 | 8 | 64 | — |  |
+| C18T-66 | Les noms dans toutes les langues | 0 | 1 | 5 | 24 | — |  |
+| C18T-67 | Live et mémoire de ce qu’on joue | 2 | 3 | 1 | 08, 35 | — |  |
+| C18T-68 | Variation, Break et Fill | 0 | 6 | 2 | 54 | — |  |
+| C18T-69 | Énergie, fins et fiche de la partie | 0 | 4 | 4 | 68 | — |  |
+| C18T-70 | Retrouver ses notes, longueur des parties | 2 | 3 | 1 | 45, 58, 59, 61 | 18 (5cf21c4d8) |  |
+| C18T-71 | Changer la mesure et la boucle | 0 | 7 | 5 | 51, 67, 69, 70 | — |  |
+| C18T-72 | Sons préparés et « Piste par piste » | 1 | 3 | 4 | 21 | — |  |
+| C18T-73 | Copier, supprimer, ajouter une piste | 2 | 5 | 4 | 55 | — |  |
+| C18T-74 | Pistes gelées et boucles audio | 0 | 8 | 3 | 71, 72, 73 | — |  |
+| C18T-75 | Le panneau de l’instrument et la 303 | 0 | 6 | 2 | 56, 74 | — |  |
+| C18T-76 | Vrais instruments, favoris, sauvegarde | 0 | 6 | 7 | 57, 75 | — |  |
+| C18T-77 | Raccords entre écrans | 0 | 4 | 5 | 65, 76 | — |  |
+| C18T-78 | Retoucher le morceau pendant qu’il joue | 3 | 11 | 1 | 57, 71 | — | oui |
+| C18T-79 | Accords essayés et ordre des parties en jouant | 1 | 13 | 1 | 78 | — | oui |
+| C18T-80 | Prises de notes et de coups | 2 | 8 | 4 | 79 | — | oui |
+| C18T-81 | Export pendant qu’on travaille, prises au micro | 2 | 6 | 7 | 80 | — | oui |
+| C18T-82 | Le son de la piste est celui qu’on entend | 1 | 8 | 6 | 81 | — | oui |
+| C18T-83 | Partir, s’arrêter, boucler | 0 | 12 | 3 | 77, 82 | — | oui |
+| C18T-84 | Écouter seul et chanson séparée | 0 | 9 | 4 | 62, 83 | — | oui |
+| C18T-85 | Geler, capturer, régler une voix | 0 | 12 | 3 | 84 | — | oui |
+| C18T-86 | Courbes, effets et fin du morceau | 0 | 12 | 2 | 37, 85 | — | oui |
+| C18T-87 | Choisir un kit ou un pack | 0 | 11 | 4 | 86 | — | oui |
+| C18T-88 | Découper, poser un fichier, mesures à 3 et 5 temps | 0 | 12 | 3 | 87 | — | oui |
+| C18T-89 | Sons gardés et versions | 0 | 8 | 5 | 88 | — | oui |
+| C18T-90 | La bonne piste après « Annuler », noms et styles | 0 | 9 | 6 | 66, 89 | — | oui |
+| C18T-91 | Remix, clips du Live et fichiers MIDI abîmés | 0 | 11 | 4 | 90 | — | oui |
+
+« Après » calculé par script sur les listes de fichiers de C18T-01 à 91 : deux lots qui partagent un fichier sont toujours l’un derrière l’autre. Liste réduite : un précédent déjà imposé par un autre n’est pas répété.
+
+### P2.4 Si le chef choisit « graves d’abord »
+
+Écrire ces « Après » dans les messages d’ouverture (les fiches portent l’ordre des numéros) :
+
+| Lot | Après |
+|---|---|
+| 67 | 08, 22 |
+| 72 | 21 |
+| 73 | 22 |
+| 70 | 25, 58, 59, 61 |
+| 78 | 28, 70 |
+| 79 | 78 |
+| 80 | 67, 79 |
+| 81 | 80 |
+| 82 | 81 |
+| 35 | ses précédents, plus 82 |
+| 41 | ses précédents, plus 70, 82 |
+| 45 | ses précédents, plus 70, 78 |
+| 47 | ses précédents, plus 73, 82 |
+| 52, 57 | leurs précédents, plus 82 |
+| 54 | ses précédents, plus 73, 82 |
+| 55 | ses précédents, plus 73 |
+| 74 | ses précédents, plus 55 |
+
+73 et 80 partent alors aussi de la tête finie de C18T-01 (78d5a8414). Contrôlé par script : dans cet ordre non plus, un lot neuf n’est jamais ouvert en même temps qu’un lot qui partage un de ses fichiers. Tous les autres « Après » restent.
+
+Vague du lot, ordre des numéros puis graves d’abord : 59 : 1, 1 ; 61 : 2, 1 ; 67 : 8, 5 ; 70 : 11, 6 ; 72 : 5, 5 ; 73 : 15, 5 ; 78 : 17, 7 ; 79 : 18, 8 ; 80 : 19, 9 ; 81 : 20, 10 ; 82 : 21, 11. Simulation à dix lots de front, chaque vague supposée de même durée.
+
+### P2.5 Les 18 graves
+
+| Défaut | Lot | Phrase d’acceptation |
+|---|---|---|
+| rythme-348 | C18T-59 | Je change les accords d'un morceau de trap et j'applique : la 808 joue les notes des nouveaux accords, comme le ferait une basse. |
+| rythme-82 | C18T-61 | Ce que j'enregistre dans une partie s'entend quand le morceau joue cette partie. |
+| rythme-394 | C18T-67 | Live : je m'arrête de jouer et finis la case plus tard, ce que j'ai joué y est ; si c'est plus long que la case, elle garde les dernières mesures jouées. |
+| rythme-25 | C18T-67 | « Garder » après plus de huit mesures garde toujours les dernières notes jouées ; ce sont les plus anciennes qui partent. |
+| rythme-411 | C18T-70 | J'applique « Pop », « Jazz », « Sad », puis « Pop » : mes pistes rejouent exactement leurs notes du début, à la même hauteur. |
+| rythme-139 | C18T-70 | Ajouter une piste ne change la longueur d'aucune partie, ni tout de suite ni en écoutant. |
+| rythme-94 | C18T-72 | Quand le kit est prêt, tous ses pads s'entendent, même si j'ai posé un autre son pendant sa préparation. |
+| rythme-285 | C18T-73 | La copie d'une piste garde ses notes quoi qu'on fasse à l'original ; la « Basse 2 » de l'assistant suit toujours la sienne. |
+| rythme-403 | C18T-73 | Quand je vide ou change la copie d'une basse, le Sub et la « Basse 2 » de l'original ne bougent pas ; ils suivent toujours l'original. |
+| rythme-250 | C18T-78 | Quand je change l'ordre ou la répétition des parties en jouant, la voix et les courbes s'entendent tout de suite là où la frise les montre. |
+| rythme-367 | C18T-78 | Quand je supprime une piste gelée pendant la lecture, je ne l'entends plus. |
+| rythme-368 | C18T-78 | Quand j'allonge une partie pendant la lecture, la voix s'entend là où la frise la montre. |
+| rythme-224 | C18T-79 | J'essaie des accords pendant que tout le morceau joue et je quitte sans « Appliquer » : je retrouve mes accords d'avant. |
+| rythme-27 | C18T-80 | Ce que je viens de jouer se garde, même après un changement de tempo. |
+| rythme-450 | C18T-80 | Ce que j'enregistre pendant le morceau s'écrit dans la mesure de la boucle que j'entends, même dans une partie qui reprend au milieu. |
+| rythme-220 | C18T-81 | Je change de prise pendant que mes fichiers se font : le fichier de la voix a bien la voix du moment où j'ai lancé l'export. |
+| rythme-465 | C18T-81 | Quand je change un instrument pendant l'export, chaque fichier garde le son que la piste avait au départ. |
+| rythme-355 | C18T-82 | Le son entendu en écrivant mes notes est celui que je retrouve après ■, à la réouverture et dans l'export. |
+
+### P2.6 Doublons écartés (80)
+
+Jugés texte contre texte. Le lot nommé répare les deux.
 
 | Écarté | Gravité | Gardé | Lot | Sujet |
 |---|---|---|---|---|
@@ -381,3 +515,60 @@ Les chercheurs ont noté des points hors de leur zone, lus et non joués. Ils ne
 | rythme-331 | grave | C18-live-21 | C18T-41 | Une partie déplacée pendant qu’elle joue : la prise Live écrit une autre partie que celle entendue |
 | rythme-332 | gêne | C18-remix-117 | C18T-22 | « Ramener » une version pose la courbe d’une piste supprimée sur la nouvelle piste |
 | rythme-335 | gêne | C18-remix-85 | C18T-52 | La carte de la dernière découpe reste après le départ du son, et taille le son suivant |
+
+Correction de la passe 1 (§ 3) : fichiers-36 vaut rythme-130, pas 129.
+
+### P2.7 Déjà réparé (1)
+
+| Défaut | Gravité | Preuve lue |
+|---|---|---|
+| rythme-289 | détail | `RhythmViewModel.kt:7086, 7095-7096` nomme la page « Rythme » ou « Batterie » selon le mode ; `F53cCutPadSaidTest#theRemixPageSaysWhichPadGotTheCut` et `RepPlancheRouterTest#noPadFreeSaysTheTabOfTheModeSimpleToo` (lus, non joués) |
+
+### P2.8 À part : aucun
+
+Aucun défaut ne contredit une décision au point d’être écarté ; les cas à trancher sont en P2.2.
+
+### P2.9 À rejouer avant tout lot (23 soupçons)
+
+Lus dans le code par la zone, jamais joués, sans gravité. Un testeur neuf les joue ; ceux qui sont rouges font un lot. À voir ensemble : S06 et rythme-39 ; S20 et S21 avec 65 et 212 ; S23 et 297 ; S28 avec 352 et 353 ; S29 et 455.
+
+- **S01** : « Fait : … · Annuler » peut rester après une modification qui ne touche pas la page visée (import MIDI, feuille dans sa propre fenêtre) ; reste du défaut 04, retiré.
+- **S02** : Un kit de pack qui ne remplit pas tous les pads laisse les voix de studio du kit d'avant sur les pads vides (`putKit`, RVM:7892).
+- **S04** : Live : deux cases enregistrées au micro coup sur coup, la seconde ne s'arrête plus (RVM:5768-5784, `cellMic = null`).
+- **S06** : Un clip à 512 notes perd sa dernière note sur une prise (même cause que 39).
+- **S08** : « Tous les pads » : une case au-delà de la boucle de la batterie reste touchable (`RhythmScreen.kt:1988`) ; le reste de ce soupçon est devenu le défaut 86.
+- **S09** : Un message technique brut peut s'afficher quand un kit refuse de s'ouvrir (`loadKit` RVM:7737, `loadPackKit` RVM:8013).
+- **S10** : Manque de mémoire non rattrapé dans `loadKit`, `loadPackKit` et `importPack` : l'appli se fermerait.
+- **S11** : `importSample` ne regarde pas si un autre son se prépare déjà ; `loadKit` ne regarde pas si on enregistre.
+- **S12** : « Découper » un pad dont le son n'est pas chargé n'ouvre rien et ne dit rien (`openSlicer`).
+- **S13** : Changer de banque pendant qu'un kit se charge pourrait fermer la banque en usage (`releaseUnusedFonts`, RVM:7643).
+- **S14** : Changer la sensibilité de la découpe efface les coupes posées à la main, sans retour.
+- **S15** : « Vider · Mesure N » change de mesure sous le doigt quand la grille suit la musique (`RhythmScreen.kt`, vers 1270).
+- **S16** : Figer une piste peut finir sans figer et sans rien dire (RVM, vers 11680, `?: q`).
+- **S19** : Une prise Live sans aucune partie écrite peut laisser des notes très douces sans étape d'annulation (`finishPerformance`).
+- **S20** : « Importer des notes » tombe sur une autre piste si on en change pendant le choix du fichier (même famille que 65).
+- **S21** : « Notes depuis le son » écrit sa mélodie dans la partie et la piste montrées à l'arrivée, pas dans celles du départ (`RhythmViewModel.kt:8210`, même famille que 212) : la reconnaissance ne tourne pas sur machine, donc pas joué.
+- **S22** : « Calé au tempo : 4 temps » reste affiché quand le calage d'un son trop court a échoué (seul le journal le dit : RVM:8303-8324, texte `RhythmScreen.kt:1722-1739`) : la bibliothèque de calage n'est pas sur machine, la durée limite n'est pas mesurée.
+- **S23** : Mode simple : un volume qui suit une courbe dessinée en Pro revient tout seul à la courbe, et « ↺ Tout à zéro » n'y change rien ; rien ne le dit (`mixer/SimpleMix.kt` ne parle pas des courbes). À voir avec 297.
+- **S24** : Un instrument téléchargé mis à jour pendant qu'une piste le joue garderait ses anciens sons jusqu'à la réouverture du projet (`loadMultiBanks`, RVM:3297-3361 : un pack déjà en mémoire n'est jamais relu). Pas atteignable aujourd'hui : tous les instruments du dépôt sont en version 1.
+- **S25** : Clavier : pendant « Écoute des notes… » (un son long), un fichier MIDI importé depuis la page MIDI efface la progression ; l’écoute continue sans se montrer, puis ses notes remplacent celles de la piste (`rhythm/RhythmViewModel.kt:12801-12826` écrit `_transcription`, l’état de l’écoute). Pas de preuve : le décodage ne se retient pas sur la JVM.
+- **S26** : Clavier, « Sample » : un second fichier importé pendant que le premier se prépare est ignoré sans un mot (`rhythm/RhythmViewModel.kt:3185-3198` ne regarde pas la réponse de `useAsTrackSound`). Pas de preuve : fenêtre d’une seconde ou deux, non mesurée.
+- **S28** : Même double compte de la tonique que 352 dans `vocalNotes` (`PM/StarterWizard.kt:1371-1372`) : la « quinte » de la voix (dnb, jump up, phonk, en Fa) est la tonique à l’octave ; reste dans la gamme, à corriger avec 352 et 353.
+- **S29** : Même compte que 455 à deux autres endroits : la ligne de lecture des Notes (`A/ui/AppRoot.kt:3661`, `A/synth/PianoRoll.kt:1557`) et la case éclairée d’un pad à boucle propre (`A/rhythm/RhythmScreen.kt:785`), fausses après une coupe en cours de boucle ; pendant un fill, la ligne des Notes est fausse aussi, et la case du pad s’éclaire alors que c’est la batterie du fill qu’on entend (retirer un décalage n’y suffit pas) ; dessinées, donc pas jouées en test. À réparer avec 455.
+
+### P2.10 Vu ailleurs (hors compte)
+
+- `MySounds.cleanUp` : peut effacer des sons si la liste est abîmée ; ce serait un grave, rare. À confier à un testeur en premier.
+- Live, « Copier une autre case » (à voir avec live-124) ; import MIDI d’un fichier à deux canaux ; `CutModel` en 3/4 ; `VideoSheet` qui se ferme ; question « Supprimer le pack ? ».
+- `PlayedTake` : une prise en 5/4 est coupée à 64 temps ; `AutomationCard` : « ¼ de mesure » ; `PianoRoll` : glisser une note.
+- Mots du Mode Pro : `TimelineScreen.kt:551`, `AppRoot.kt:4687` ; `SoundBrowser.kt:137` (T17-117) ; `LibraryScreen.kt:174-181`.
+- `Remix` tempoLine ; `WhatActs.shapeIn` ; `GuideAnalyzer.sound` (deux endroits) ; `MySounds.shortName` ; `DefaultNames.STEMS` (même oubli que 300) ; `AppRoot.kt:901` et `:6018` (même défaut que 293).
+
+### P2.11 Ce qui n’est pas vérifié
+
+- Aucun test joué : « présent » veut dire lu dans `eq/base-c18t`. Le premier geste de chaque lot reste le test rouge.
+- Lectures faites par des sous-agents ; les 18 graves ont été recoupés dans le code par le trieur, pas les gênes ni les détails un par un.
+- Des lots en cours (02, 03, 05 à 08, 15, 16) peuvent avoir déjà déplacé des lignes citées, ou réparé un voisin : « déjà fait », avec le test en preuve.
+- Les listes de fichiers viennent de la lecture : un lot à qui il en manque un répond « bloqué ».
+- Tests à écrire en plus de ceux du rapport : 386, 398, 213, 139, 260 ; à réécrire dans le sens du refus : 327, 298.
+- `PLAN-REPARATIONS.md` § 12 n’a pas été rapproché ligne à ligne.

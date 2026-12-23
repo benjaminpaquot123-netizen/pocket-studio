@@ -147,20 +147,30 @@ class Cherche18RythmeRenduFideleTest {
         song = listOf(SongPart(0), SongPart(1)),
     )
 
+    private val fade = AutoTarget(AutoTarget.VOLUME, Mixer.MASTER)
+
+    /** A song that fades in, then comes back to full: heard in the song only, at its own bars. */
+    private fun fadedIn() = twoScenes(shown = 1).copy(automation = listOf(AutomationLane(fade, songValues = List(32) { minOf(1f, it / 16f) })))
+
+    /** The song's fade is in the private engine, which starts at the song's bar 1 unless told to leave the song. */
+    private fun outsideTheSong(said: List<Cmd>): Boolean {
+        assertTrue("the song's curve is not there: nothing to hear", said.any { it.type == CMD_AUTOMATION_TARGET && it.b == fade.pack() })
+        return said.any { it.type == CMD_ARM_SCENE_SWAP && it.a == -1 && it.b == 3 }
+    }
+
     @Test
     fun capturingAPartOfASongLeavesTheSongsPlace() {
-        val vm = open(twoScenes(shown = 1))
+        val vm = open(fadedIn())
         vm.resampleSong(1)
-        // As the loop's export: the scene alone, not the part's notes under bar 1 of the song's curves.
-        assertTrue("never told to leave the song", last("capture").any { it.type == CMD_ARM_SCENE_SWAP && it.a == -1 && it.b == 3 })
+        assertTrue("the part shown is captured under the song's first bar", outsideTheSong(last("capture")))
     }
 
     @Test
     fun control_theLoopsExportLeavesTheSong() {
-        val vm = open(twoScenes(shown = 1))
+        val vm = open(fadedIn())
         vm.setExportWhat(ExportWhat.Loop)
         vm.exportWav()
-        assertTrue("never told to leave the song", last("export").any { it.type == CMD_ARM_SCENE_SWAP && it.a == -1 && it.b == 3 })
+        assertTrue("the loop is exported under the song's first bar", outsideTheSong(last("export")))
     }
 
     private fun multi() = Project(

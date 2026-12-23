@@ -2756,8 +2756,8 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Gestes : Écrire une ligne dans la partie A (note de base Do), mettre le morceau en La mineur ; aller dans la partie B, vide, et toucher « Génère-moi un pattern » (« Écris-moi une ligne » en Mode simple) ; réécouter A.
 - Vu : La ligne de A joue trois demi-tons plus bas, sans que je l’aie touchée.
 - Cause : `WizardAcid.generateFor` (`PM/WizardAcid.kt:110`, `onKeyRoot`) change la note de base, commune à toutes les parties (`PM/Scenes.kt:294`), sans réécrire les autres lignes ; `setHarmony` (RVM:8069-8078) refuse pourtant ce déplacement dès qu’une ligne existe (décision HARMONIE-303 : une ligne écrite n’est jamais déplacée en douce). Appel : RVM:10388.
-- Acceptation : Quand je génère une ligne dans une partie, les lignes des autres parties sonnent exactement comme avant.
-- Test rouge : `Cherche18RythmeModelBasse808Test#generateInOnePartLeavesTheLineOfTheOthers` (témoin vert : morceau déjà sur la note de base)
+- Acceptation : Quand je génère une ligne dans une partie, les lignes des autres parties sonnent exactement comme avant. La mesure mise de côté en raccourcissant la même ligne revient aussi à sa hauteur (même cause).
+- Test rouge : `Cherche18RythmeModelBasse808Test#generateInOnePartLeavesTheLineOfTheOthers` (témoin vert : morceau déjà sur la note de base) ; mesure cachée : `Cherche18RythmeAcideMesureCacheeTest#theBarPutAsideComesBackAtItsOwnPitch` (témoin : `#control_inTheSameKeyItComesBackAsWritten`)
 
 ### C18-rythme-351 (détail) 303 : une mesure cachée en raccourcissant la ligne revient sur les anciens accords
 - Écran : Acid 303, « Accords du morceau »
@@ -3474,24 +3474,24 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 ### C18-rythme-438 (gêne) « Geler la piste » baisse la piste du volume général une fois de trop
 - Écran : Mode Pro, menu de la piste, « Geler la piste ».
 - Gestes : Dans un nouveau projet (volume général de départ : −6 dB) avec un morceau, geler un instrument et réécouter.
-- Vu : Le son gelé est fabriqué déjà baissé du volume général, puis passe encore par ce volume à l'écoute et à l'export : l'instrument sonne deux fois moins fort (−6 dB) que vivant, d'office dans tout nouveau projet.
-- Cause : `rhythm/RhythmViewModel.kt:11704-11712` (`freezeTrack`) ne retire que la courbe du volume général ; `pushMixer` (`:9106`) envoie quand même `mixer.masterGain` au moteur du rendu, et `masterFx = false` ne saute que les effets de l'ensemble (`Mixer.cpp:967`, `:988`, `:1018`). Départ à −6 dB : `project-model/…/Project.kt:862`.
+- Vu : Le son gelé est fabriqué déjà baissé du volume général, puis passe encore par ce volume à l'écoute et à l'export : à −6 dB, le volume de départ d'un projet, l'instrument gelé sonne deux fois moins fort que vivant.
+- Cause : `rhythm/RhythmViewModel.kt:11704-11712` (`freezeTrack`) ne retire que la courbe du volume général ; `pushMixer` (`:9106`) envoie quand même `mixer.masterGain` au moteur du rendu, et `masterFx = false` ne saute que les effets de l'ensemble (`Mixer.cpp:967`, `:988`, `:1018`). `docs/DECISIONS.md:489` dit le contraire : le volume général reste au mix.
 - Acceptation : Geler une piste ne change pas son niveau, quel que soit le volume général.
 - Test rouge : `Cherche18RythmeRenduFideleTest#theFrozenSoundIsNotTurnedDownByTheGeneralVolume` (témoins : `#control_atZeroDbTheFrozenSoundIsWhole`, `#control_theWholeMixsVolumeCurveIsLeftOut`)
 
 ### C18-rythme-439 (gêne) « Geler la piste » enferme dans le son gelé le filtre dessiné sur tout le morceau
 - Écran : Mode Pro, menu de la piste, « Geler la piste ».
 - Gestes : Un morceau où une courbe de filtre de l'ensemble a été dessinée (geste du Live enregistré) ; geler un instrument, réécouter ce passage.
-- Vu : La courbe est rendue dans le son gelé, puis rejouée sur l'ensemble : cet instrument passe deux fois dans le filtre. Effacer la courbe ensuite ne la retire pas de la piste gelée.
-- Cause : `rhythm/RhythmViewModel.kt:11704-11712` (`freezeTrack`) n'écarte que la courbe du volume général ; les autres courbes de l'ensemble partent avec le rendu.
+- Vu : La courbe est rendue dans le son gelé, puis rejouée sur l'ensemble : cet instrument passe deux fois dans le filtre. Effacer la courbe ensuite ne la retire pas de la piste gelée, et rien ne dit que la piste n'est plus à jour.
+- Cause : `rhythm/RhythmViewModel.kt:11704-11712` (`freezeTrack`) n'écarte que la courbe du volume général ; les autres courbes de l'ensemble partent avec le rendu. À corriger là, pas dans `describe`, que l'export piste par piste partage.
 - Acceptation : Une piste gelée ne contient que son propre son : les courbes de l'ensemble ne s'entendent qu'une fois.
 - Test rouge : `Cherche18RythmeRenduFideleTest#theFrozenSoundDoesNotHoldTheWholeMixsFilterCurve` (témoin : `#control_theWholeMixsVolumeCurveIsLeftOut`)
 
-### C18-rythme-440 (gêne) « Capturer tout le morceau » capture depuis l'endroit du morceau, pas la partie affichée
+### C18-rythme-440 (gêne) « Capturer tout le morceau » capture la partie sous les courbes et les sons du début du morceau
 - Écran : Rythme, « Son du pad », « Capturer tout le morceau : N mesures ».
-- Gestes : Un projet qui a un morceau, le mode Morceau utilisé, puis capturer 1 mesure.
-- Vu : Le rendu ne quitte jamais le morceau, alors que l'export de la boucle le fait : le moteur garde les places et les courbes du morceau pendant la capture.
-- Cause : `rhythm/RhythmViewModel.kt:8456-8475` (`resampleSong`) se contente de `syncEngine()` et `setMetronome(false)` ; l'export de la boucle appelle en plus `applySongCurves`, `leaveSong` et `captureAt` (`describeInto`).
+- Gestes : Un projet avec un morceau qui commence par un fondu (courbe de volume), un son audio posé sur le morceau ou une piste gelée ; afficher une autre partie ; « 1 mesure », « Capturer ».
+- Vu : La partie affichée est capturée comme si elle était à la mesure 1 du morceau : fondu et filtres du début, sons audio et pistes gelées du début par-dessus. ▶ et l'export de la boucle ne font pas ça. Sans courbe, son audio ni piste gelée, rien ne s'entend.
+- Cause : `rhythm/RhythmViewModel.kt:8456-8475` (`resampleSong`) se contente de `syncEngine()` et `setMetronome(false)` : le rendu démarre dans le morceau (`OfflineRenderer.cpp:351`, `AudioTracks.cpp:151`) ; l'export de la boucle appelle en plus `applySongCurves` et `leaveSong`.
 - Acceptation : Ce que je capture sur un pad est ce que l'export de la même boucle donne.
 - Test rouge : `Cherche18RythmeRenduFideleTest#capturingAPartOfASongLeavesTheSongsPlace` (témoin : `#control_theLoopsExportLeavesTheSong`)
 
@@ -3503,11 +3503,11 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Une capture attend, comme un export, que tous les sons soient là.
 - Test rouge : `Cherche18RythmeRenduFideleTest#capturingWaitsForTheInstrumentBeingRead` (témoin : `#control_capturingRendersOnceTheInstrumentIsIn`)
 
-### C18-rythme-442 (gêne) L'écoute avant / après du Guide joue la partie avec les effets d'une autre
-- Écran : Guide, écoute avant / après.
+### C18-rythme-442 (gêne) L'écoute « Sans » / « Avec » du Guide joue le Drop avec les effets d'une autre partie
+- Écran : Guide, écoute « Sans » puis « Avec ».
 - Gestes : Un effet réglé « Joue dans : Drop » ; afficher une autre partie, puis demander l'écoute au Guide, qui rend le Drop.
-- Vu : Le Drop est rendu sans son effet. Le même rendu, le Drop affiché, l'a bien.
-- Cause : `rhythm/RhythmViewModel.kt:9184-9187` (`pushInsertScenes`) lit la partie affichée (`project.value`), pas celle du projet rendu ; chemin `renderGuideAB` (`:1815`), `renderGuidePeak` (`:1891`), `renderOffline` (`:1981`).
+- Vu : Le Drop est rendu sans son effet, dans les deux écoutes ; à l'inverse, un effet réservé à la partie affichée s'entend sur le Drop. Le même rendu, le Drop affiché, est juste.
+- Cause : `rhythm/RhythmViewModel.kt:9184-9187` (`pushInsertScenes`) lit la partie affichée (`project.value`), pas celle du projet rendu ; chemin `renderGuideAB` (`:1815`), `renderGuidePeak` (`:1886`), `renderOffline` (`:1981`).
 - Acceptation : L'écoute du Guide joue chaque partie avec ses propres effets, quelle que soit la partie affichée.
 - Test rouge : `Cherche18RythmeRenduFideleTest#theGuidePlaysTheDropWithItsOwnEffectWhateverSceneIsShown` (témoin : `#control_theGuidePlaysTheDropsEffectWhenTheDropIsShown`)
 
@@ -3520,8 +3520,8 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `Cherche18RythmeDeuxDoigtsTest#twoFingersOnTwoRowsEachPaintTheirOwn` (témoin : `#control_oneFingerAfterTheOtherPaintBothRows`)
 
 ### C18-rythme-444 (gêne) Tenir un curseur du pad et frapper un autre pad règle l'autre pad
-- Écran : Tablette ou grand écran couché, « Son du pad » à côté des pads.
-- Gestes : Tenir « Volume » du pad 1, frapper le pad 2 de l'autre main pour comparer, continuer de baisser.
+- Écran : Tablette, ou téléphone couché assez large pour deux colonnes : « Son du pad » à côté des pads.
+- Gestes : Tenir « Volume du pad » sur le pad 1, frapper le pad 2 de l'autre main pour comparer, continuer de baisser.
 - Vu : Le pad 2, seulement frappé, tombe de 0,8 à 0,2 ; le pad 1 ne bouge plus.
 - Cause : `rhythm/RhythmScreen.kt:1566`, `:1584`, `:1586` : le curseur tenu écrit sur le pad de la dernière composition ; de même `editPadSample` (`rhythm/RhythmViewModel.kt:8643`), qui relit le pad choisi.
 - Acceptation : Un curseur tenu règle jusqu'au bout le pad sur lequel je l'ai pris.
@@ -3530,10 +3530,18 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 ### C18-rythme-445 (gêne) Deux boutons tournés ensemble laissent des dizaines d'étapes à annuler
 - Écran : Acide, Synthé, Mixage.
 - Gestes : Tourner la coupure et la résonance ensemble, deux doigts, ou bouger deux volumes à la fois ; puis ↶.
-- Vu : Dix pas de chaque doigt laissent vingt étapes : ↶ ne recule que d'une miette, et l'historique se vide de ce qui précédait.
+- Vu : Dix pas de chaque doigt laissent vingt étapes : ↶ ne recule que d'une miette, et ce qui précédait est enterré dessous.
 - Cause : `project-model/…/History.kt:40` ne fond une étape que dans la précédente de même clé ; deux clés qui alternent (`rhythm/RhythmViewModel.kt:10408`, `:9760`, `:9041`) ne fondent jamais. Même endroit que le 158, qui parle d'un seul doigt avec une courbe.
 - Acceptation : Un geste à deux doigts s'annule en deux ↶ au plus.
 - Tests rouges : `Cherche18RythmeDeuxDoigtsTest#twoKnobsOfTheAcidTurnedTogetherAreUndoneInTwoTouchesAtMost`, `#twoFadersMovedTogetherAreUndoneInTwoTouchesAtMost` (témoin : `#control_oneKnobIsUndoneInOneTouch`)
+
+### C18-rythme-446 (détail) 303 : le son tout prêt « Bulle » perd du volume quand on rouvre le projet
+- Écran : Acid 303, sons tout prêts.
+- Gestes : Dans un projet sans aucune note de 303, choisir « Bulle », quitter, rouvrir, puis écrire la ligne.
+- Vu : Le volume était à 70, il est revenu à 48, sans un mot : la ligne sonne 3 dB moins fort que le son choisi, toujours affiché comme choisi.
+- Cause : `PM/ProjectJson.kt:31-35` (`quietUnusedAcid`) ramène à chaque ouverture toute 303 muette au volume 0,7 vers 0,48, marque des vieux projets ; « Bulle » (`PM/SoundLibrary.kt:181`) est justement calibré à 0,7. Garder `Phase30FixesTest#aSavedSilent303ComesBackAtTheCalibratedLevel` vert.
+- Acceptation : Un son de 303 choisi garde son volume quand je rouvre le projet, même avant d'avoir écrit la ligne.
+- Test rouge : `Cherche18RythmeAcideBulleTest#aReadyMadeSoundKeepsItsVolumeWhenTheProjectIsReopened` (témoins : `#control_theOtherReadyMadeSoundsKeepTheirs`, `#control_withALineWrittenItKeepsIt`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -3564,7 +3572,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
-- Clavier MIDI (prouvé rouge ; c'est la suspicion 9 de la zone « notes ») : gamme verrouillée, la même touche hors gamme jouée sur deux canaux puis lâchée laisse une note qui sonne sans fin. Cause : `midi/MidiViewModel.kt:440-560`, `playedAs[note]` est effacé au premier lâcher ; le second lâche la touche brute (61), jamais la note jouée (60). Test : `Cherche18RythmeDeuxCanauxTest#aKeyOnTwoChannelsIsLetGoUnderTheScaleLock` (témoin : `#control_aKeyOnTwoChannelsIsLetGo`).
+- Clavier MIDI (prouvé rouge ; c'est la suspicion 9 de la zone « notes ») : gamme verrouillée, la même touche hors gamme jouée sur deux canaux puis lâchée laisse une note qui sonne jusqu'à ce qu'on quitte l'écran ou l'appli ; il faut un clavier partagé sur deux canaux, ou deux claviers. Cause : `midi/MidiViewModel.kt:440-560`, `playedAs[note]` est effacé au premier lâcher ; le second lâche la touche brute (61), jamais la note jouée (60). Test : `Cherche18RythmeDeuxCanauxTest#aKeyOnTwoChannelsIsLetGoUnderTheScaleLock` (témoin : `#control_aKeyOnTwoChannelsIsLetGo`).
 
 - « Découper la chanson » (lu, pas prouvé) : dans un projet en 3/4 ou 5/4, la coupe « Mesures », l'aimant et les longueurs affichées comptent toujours quatre temps. Cause : `remix/CutModel.kt:520`, `remix/CutScreen.kt:652` et `:841`, `SongCuts.kt:139`, qui ne reçoivent jamais le nombre de temps du projet.
 
@@ -3592,4 +3600,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 274 gênes, 139 détails, 22 soupçons
+Total : 27 graves, 274 gênes, 140 détails, 22 soupçons

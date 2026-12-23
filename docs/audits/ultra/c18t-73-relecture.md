@@ -1,11 +1,11 @@
 # Relecture du lot C18T-73
-relu : aba0209cf
+relu : 7e7c861af597811a3901591378b1667c7201bb19
 
-Relecteur neuf (troisième passe), lecture seule : aucun test, script ni Gradle lancé par lui. Après ce commit, seul le rapport a changé, aucun code. Les deux premières passes (703caeab, puis 47c5e540) : 0 bloquant, 0 grave ; les constats 1 à 3 de la première sont pris dans 47c5e540, le quatrième (256 essais au plus) est écrit dans les décisions.
+Relecteur neuf (troisième passe) sur aba0209cf, lecture seule : aucun test, script ni Gradle lancé par lui. Puis il a relu l'écart jusqu'à 06d66ef2e : quatre fichiers de `docs/audits/ultra/`, aucun code ni test. Le dernier commit du rapport ne fait que prendre son constat 7 ; il ne l'a pas relu. Les deux premières passes (703caeab, puis 47c5e540) : 0 bloquant, 0 grave ; les constats 1 à 3 de la première sont pris dans 47c5e540, le quatrième (256 essais au plus) est écrit dans les décisions.
 
 Le code tient les onze phrases sur les chemins normaux ; pour C18-rythme-166, deux chemins du Guide restent ouverts.
 
-## Constats, tous laissés ouverts et écrits dans le rapport
+## Constats (1 à 5 laissés ouverts et écrits dans le rapport)
 
 1. **Moyen, hérité, fichier hors liste** : `guide/GuideActions.kt:453-462`. Le « coupe-bas » du Guide met un égaliseur en tête et décale les effets ; les courbes suivent, pas les boutons MIDI appris. Remède : décaler aussi la `midiMap`.
 2. **Moyen, hérité, fichier hors liste, dans le champ de la phrase 166** : `guide/GuideActions.kt:217-245` (`tryRevert`). « Copier cette chaîne sur… », bouton appris sur le nouvel effet, puis « Ramener » : le bouton pilote l'effet revenu, et celui oublié à la copie n'est pas rendu. « Annuler » n'est pas concerné. Remède : retirer les boutons dont la case a changé d'effet.
@@ -13,6 +13,7 @@ Le code tient les onze phrases sur les chemins normaux ; pour C18-rythme-166, de
 4. **Détail, hérité, hors liste** : `tuto/TutoChecks.kt:1708`. Le tuto fait revenir la première piste sans `intoFirstTrack` ; ne compte que pour une piste supprimée avant ce lot.
 5. **Détail, preuves plus étroites que la phrase** : `C18t73MidiKnobTest` ne joue que `setInsertType` ; `C18t73FirstTrackPartsTest` ne joue que `muted`, `play` et `from` sont prouvés par `C18t73TracesTest`.
 6. **Détail** : le rapport attendait encore ses dernières mesures. Fait depuis.
+7. **Détail, pris** : « aucun siège du banc ne duplique puis vide une basse » était trop absolu ; le rapport parle maintenant des journaux et rejeux gardés, et nomme les sièges proposés 2-Ce et 3-Ee du tour 18.
 
 ## Contrôlé
 

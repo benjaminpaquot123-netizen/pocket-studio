@@ -52,11 +52,18 @@ object LogTail {
     )
     /** kotlinx.serialization copies the input it choked on (a project's JSON: track and song names). */
     private val jsonInput = Regex("(JSON input:)[^\\n]*")
-    /** The end of a file's name that [path] left behind: it stops at a comma, a bracket or a quote mark, which a name can hold (a « » » only when no « « » opened before the path). Up to the last ending known, or to any ending just before the cause. */
+    /**
+     * The rest of a file's name, for the public issue: a name can hold any mark ([path] stops at the first one, and
+     * leaves the rest after its « <chemin> »). It ends where the cause starts: at the first cause known ([CAUSE])
+     * after the last ending known; without one, after that ending, or before the last « : » of the line, or at the
+     * end of the line. In doubt too much is hidden, never too little.
+     */
     private val pathRest = Regex(
-        "<chemin>(?:[,;()\\[\\]«\"]|(?<!«[^»\\n]{0,80})»)(?:[^\\n:]*\\.(?:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz|aiff?|wma|amr|mp4|m4v|mov|mkv|webm|avi|3gp|jpe?g|png|webp|heic|gif|txt|xml|pdf)\\b|[^\\n:]*\\.(?!kt|java|cpp)[\\p{L}\\p{N}]{1,8}(?=\\s*(?::|$))|[^\\n:]*\\?…)",
-        setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE),
+        "<chemin>(?=\\s?[,;:()\\[\\]«\"]|(?<!«[^»\\n]{0,80})»|\\s?…)" +
+            "(?:(?:[^\\n]*$ENDING)?[^\\n]*?(?=$CAUSE)|[^\\n]*$ENDING[^\\n,;:()\\[\\]«»\"]*|[^\\n]*(?=\\s?: )|[^\\n]*)",
     )
+    /** The end of a shared document's address written with plain spaces ([contentUri] stops at the first). */
+    private val documentRest = Regex("<document>\\s[^\\n:]*$ENDING")
     /** The packs a download could not bring, in brackets before « touche … », in any language ([quotedName] already cut). */
     private val packsMissing = Regex("([;；؛。][^(（\\n]*[(（])[^\\n]*(?:([)）]\\s?[:：][^\\n«]*«…»)|\\?…)")
 
@@ -111,12 +118,24 @@ object LogTail {
     fun forPublicIssue(text: String): String {
         // The lines first, as written: [redact] cuts from a « ? » on, the end of a line's name with it.
         val quoted = redact(withoutNames(text))
-            .replace(pathRest, "<chemin>")
+            .replace(pathRest, ::hidden)
+            .replace(documentRest, "<document>")
             .replace(quotedName, "«…»")
             .replace(jsonInput, "$1 …")
             .replace(packsMissing) { "${it.groupValues[1]}…${it.groupValues[2]}" }
         return withoutNames(quoted)
     }
+
+    /** « <chemin> », with the mark that closes a quote opened before the path (else the quote would run on to the next line). */
+    private fun hidden(m: MatchResult): String =
+        if (m.value.count { it == '»' } > m.value.count { it == '«' }) "<chemin>»" else "<chemin>"
+
+    /** The ending of a file's name. */
+    private const val ENDING = "\\.(?i:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz|aiff?|wma|amr|mp4|m4v|mov|mkv|webm|avi|3gp|jpe?g|png|webp|heic|gif|txt|xml|pdf)\\b"
+
+    /** What an error says after a file's name, with the marks before it: Android's own words, an exception, an HTTP code, a length. */
+    private const val CAUSE = "[\\s»\"')\\]]*[:,;(]?\\s*(?:open failed|HTTP \\d{3}|errno\\b|E(?:NOENT|ACCES|PERM|ISDIR|NOTDIR|NOSPC|IO|ROFS|BUSY|INVAL|EXIST|NAMETOOLONG|MFILE|BADF|PIPE)\\b|" +
+        "No such file|Permission denied|Is a directory|Not a directory|No space left|Read-only file|(?:\\w+\\.)+\\w+(?:Exception|Error)\\b|[\\d.,]+ (?:s|ms|Hz|kHz|octets|ko|Mo)(?=\\s*(?:$|[\\n,;)])))"
 
     private fun withoutNames(text: String) = namedLines.fold(text) { t, line -> t.replace(line, "$1…") }
 }

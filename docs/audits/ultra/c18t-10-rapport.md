@@ -26,11 +26,15 @@ Déjà faits : aucun. Non pris : aucun.
 - Barre d'enregistrement, mesuré : au départ d'une prise en grand texte, la barre grandit et les touches descendent. Hérité pour l'essentiel : le décompte et la prise ont exactement la même hauteur avec et sans ce lot. À 336 dp de large et 200 % (aide affichée), le saut passe de 77 dp (190 → 267) à 120 dp (147 → 267), parce que la barre au repos est plus basse. À 387 et 411 dp, rien ne change (86 → 225, 91 → 225) ; à 130 %, rien ne change (70 → 162 à 336 dp). Aucun ancien test ne va au-delà de 130 % sur ce point. À traiter dans un lot à part : montrer les touches entières au repos et garder la hauteur de la prise ne tiennent pas ensemble sans raccourcir la barre de prise.
 - C18-remix-32 : prouvé sur des sons de synthèse, pas sur une vraie basse devant un micro de téléphone. Un ronflement secteur de 50 Hz peut maintenant s'afficher comme un sol grave (vu en simulation par le relecteur).
 - C18-remix-166 : couché, le quatrième choix et le décompte ne sont pas visibles d'emblée ; on fait défiler, le fondu le montre.
-- Zones de texte : `f3f6a91d` reprend tel quel le commit `563d42d340` de `eq/c18t-01` (cherry-pick). C'est lui, et lui seul, qui touche `I18n.kt`, fichier interdit à ce lot ; sans lui, `c18t_10.json` n'est pas lu. Contenu identique à C18T-01 : la fusion des deux branches ne doit pas faire de conflit, non essayé.
+- Zones de texte : `f3f6a91d` reprend tel quel le commit `563d42d340` de `eq/c18t-01` (cherry-pick). C'est lui, et lui seul, qui touche `I18n.kt`, fichier interdit à ce lot ; sans lui, `c18t_10.json` n'est pas lu. Contenu identique à C18T-01 : fusionné depuis : conflits dans les catalogues seulement (voir « Entrée au paquet 49 »).
 
 ## Entrée au paquet 49
 
 - `eq/c18t-01` (78d5a8414) est fusionnée ici (72190fdff). Conflits de catalogues seulement : `c18t_01.json` garde la version de C18T-01, `c18t_10.json` celle de ce lot. `PadLiveScreen.kt` est ajouté à la ligne « fichiers: ».
+
+- `PadLiveScreen.kt` est dans la liste à cause de BASE-C18T, d'où part ce lot ; aucun commit du lot n'y touche.
+- Deuxième passage (2026-12-23) : la tête de C18T-01 (e012ad25f) et celle du paquet (beda72747, avec PADLIVE-2) sont fusionnées sans conflit. Rejoué sur cette tête, REP-T17-MIX et sa réparation de T17-24 posés dessus : 122 tests de l'appli (`C18t10*`, `C18t01*`, `Tour8KeyboardBigFontTest`, `RepT17Mix*`, `RepRestesB*`, Pad Live…), 0 rouge, 1 sauté ; `:project-model` `C18t*`, `I18n*`, `RepRestesA*` : 30 tests, 1 rouge, les huit clés orphelines du train (« Ride (cymbale) » en plus, de C18T-01), purgées après la dernière zone.
+- Le rouge 1 de « Ce qui n'est pas vert » est réparé dans REP-T17-MIX (`SynthScreen.kt`), qui entre juste après ce lot.
 
 ## Tests joués, sur le code d'appli de `1caf6799`
 

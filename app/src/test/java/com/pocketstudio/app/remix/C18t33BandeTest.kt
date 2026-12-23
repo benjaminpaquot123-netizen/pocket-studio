@@ -65,4 +65,15 @@ class C18t33BandeTest {
         touchBar25()
         assertEquals("the strip still reads the finger on its old scale", 384, at)
     }
+
+    /** The strip does not change its scale under the finger: the same spot touched again is the same place. */
+    @Test
+    fun theSongStaysUnderTheFingerThatPutIt() {
+        page()
+        rule.onNodeWithTag("remix_place_2").performScrollTo().performClick()
+        repeat(3) {
+            touchBar25()
+            assertEquals("touch ${it + 1}", 384, at)
+        }
+    }
 }

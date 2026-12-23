@@ -138,7 +138,7 @@ class C18t33PoubelleTest {
         compose.onNodeWithTag("delete_stems_confirm", useUnmergedTree = true).performClick()
         until("the stems are gone") { !StemStore.dirFor(h.app, SET).isDirectory }
         val left = CutShelfStore.of(h.app).shelf.value.song(SET)?.pieces?.size ?: 0
-        assertTrue("$left pieces stay without a sound, and the window never named them: $asked", left == 0 || asked.any { "3 bouts" in it })
+        assertTrue("$left pieces stay without a sound, and the window never named them: $asked", left == 0 || asked.any { "bouts" in it && "3" in it })
     }
 
     private fun saved(name: String, binned: Boolean = false) {

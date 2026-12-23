@@ -11,6 +11,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -169,5 +170,27 @@ class C18t33RetourTest {
         }
         compose.waitForIdle()
         assertEquals("the home still says it is ready", null, news)
+    }
+
+    /** The Remix page of the home has no workshop door: its bin still says the pieces go too. */
+    @Test
+    fun deletingASongFromTheHomeSaysItsPiecesGoToo() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val set = WorkshopTestKit.song(tmp.newFolder("stems"), "a", "Chanson A")
+        WorkshopTestKit.seed(CutShelfStore.of(app), "a", "Chanson A", 3)
+        try {
+            show { RemixScreen(RemixUi(true, SeparationState.Idle, listOf(set), home = true), RemixActions()) }
+            compose.onNodeWithTag("delete_a").performScrollTo().performClick()
+            compose.onNodeWithText("Ses bouts de l'atelier partiront avec elle : 3.").assertExists()
+        } finally {
+            CutShelfStore.of(app).removeSong("a")
+        }
+    }
+
+    /** A long title is not cut short on its way to the separation. */
+    @Test
+    fun aLongSongTitleIsKeptWhole() {
+        val title = "Une tres longue chanson avec son titre entier et la version de fin"
+        assertEquals(title, nameGiven("$title.mp3"))
     }
 }

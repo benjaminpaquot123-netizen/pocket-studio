@@ -1,0 +1,143 @@
+package com.pocketstudio.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.io.File
+
+/** Lot C18T-93: [MySoundStore.cleanUp] never takes a kept sound because the list is damaged, lost or partly refused. */
+class C18t93MySoundsCleanUpTest {
+    @get:Rule val tmp = TemporaryFolder()
+
+    private val dir get() = File(tmp.root, MySoundStore.DIR)
+    private val index get() = File(dir, MySoundStore.INDEX)
+
+    private fun keep(name: String): File {
+        val store = MySoundStore(dir)
+        val f = store.newFile()
+        f.writeBytes(ByteArray(64))
+        store.add(MySound(f.nameWithoutExtension, name, "vocal", f.name, seconds = 2.0, createdAt = 1L))
+        return f
+    }
+
+    /** The application started again hours later, when every file is old enough to be removed. */
+    private fun hoursLater() {
+        val now = System.currentTimeMillis()
+        dir.listFiles()!!.forEach { it.setLastModified(now - 2 * MySoundStore.STALE_MS) }
+        val store = MySoundStore(dir)
+        store.cleanUp(now)
+        store.list()
+    }
+
+    /** [damage] done to the list of two sounds: they outlive two starts, a new sound, and two more starts. */
+    private fun soundsOutlive(damage: () -> Unit) {
+        val sounds = listOf(keep("Voix"), keep("Boucle"))
+        damage()
+        repeat(2) {
+            hoursLater()
+            assertEquals("after start ${it + 1}", 2, sounds.count { f -> f.exists() })
+        }
+        val new = keep("Nouveau")
+        repeat(2) {
+            hoursLater()
+            assertEquals("after a new sound, start ${it + 1}", 2, sounds.count { f -> f.exists() })
+        }
+        assertTrue(new.exists())
+        assertTrue("the new sound is listed", MySoundStore(dir).list().any { it.name == "Nouveau" })
+    }
+
+    // ---- 1 and 3: unreadable, set aside, then started again
+
+    @Test fun anUnreadableList() = soundsOutlive { index.writeText("{ pas du json") }
+
+    @Test fun aListCutInTheMiddle() = soundsOutlive { index.readBytes().let { index.writeBytes(it.copyOf(it.size / 2)) } }
+
+    @Test fun anEmptyFile() = soundsOutlive { index.writeBytes(ByteArray(0)) }
+
+    @Test fun aFileOfZeros() = soundsOutlive { index.writeBytes(ByteArray(index.length().toInt())) }
+
+    /** Whole JSON, but no list in it: not the list of someone who keeps nothing. */
+    @Test fun aFileWithoutItsList() = soundsOutlive { index.writeText("{}") }
+
+    @Test fun aNullList() = soundsOutlive { index.writeText("""{"version":1,"sounds":null}""") }
+
+    // ---- 2: no list at all
+
+    @Test fun aLostList() = soundsOutlive { assertTrue(index.delete()) }
+
+    /** The new sound comes before any clean-up: the list it starts names it alone. */
+    @Test
+    fun aLostListThenANewSoundFirst() {
+        val old = keep("Voix")
+        assertTrue(index.delete())
+        keep("Nouveau")
+        repeat(2) { hoursLater() }
+        assertTrue(old.exists())
+    }
+
+    // ---- 4: readable, some entries refused
+
+    private fun edit(from: String, to: String) {
+        val text = index.readText()
+        assertTrue("nothing to damage", from in text)
+        index.writeText(text.replace(from, to))
+    }
+
+    @Test fun anEntryWhoseIdIsRefused() = soundsOutlive { MySoundStore(dir).list().first().let { edit("\"id\":\"${it.id}\"", "\"id\":\"../${it.id}\"") } }
+
+    @Test fun anEntryWhoseFileIsRefused() = soundsOutlive { MySoundStore(dir).list().first().let { edit("\"file\":\"${it.file}\"", "\"file\":\"\"") } }
+
+    @Test fun twoEntriesWithTheSameId() = soundsOutlive { MySoundStore(dir).list().let { (a, b) -> edit("\"id\":\"${b.id}\"", "\"id\":\"${a.id}\"") } }
+
+    /** A name damaged into another plausible one: the entry has no file, the file no entry. */
+    @Test fun anEntryThatNamesAnotherFile() = soundsOutlive { MySoundStore(dir).list().first().let { edit("\"file\":\"${it.file}\"", "\"file\":\"x${it.file}\"") } }
+
+    /** The refused entry leaves the list at its next writing: what it said is kept beside. */
+    @Test
+    fun whatARefusedEntrySaidIsNotLost() {
+        val voice = keep("Voix")
+        keep("Boucle")
+        edit("\"id\":\"${voice.nameWithoutExtension}\"", "\"id\":\"../x\"")
+        keep("Nouveau")
+        assertEquals(listOf("Boucle", "Nouveau"), MySoundStore(dir).list().map { it.name })
+        assertTrue(dir.listFiles()!!.any { it.name.endsWith(".json") && "Voix" in it.readText() })
+    }
+
+    // ---- 5: controls, the ordinary clean-up
+
+    @Test
+    fun controlAnOldLeftoverBesideAWholeListIsRemoved() {
+        val kept = keep("Voix")
+        val leftover = File(dir, "reste.wav").apply { writeBytes(ByteArray(8)) }
+        val half = File(dir, "reste2.wav.tmp").apply { writeBytes(ByteArray(8)) }
+        hoursLater()
+        assertFalse(leftover.exists())
+        assertFalse(half.exists())
+        assertTrue(kept.exists())
+    }
+
+    /** Every sound deleted by the user: an empty list is a whole one. */
+    @Test
+    fun controlAnOldLeftoverBesideAListEmptiedByTheUserIsRemoved() {
+        val kept = keep("Voix")
+        assertTrue(MySoundStore(dir).delete(kept.nameWithoutExtension))
+        val leftover = File(dir, "reste.wav").apply { writeBytes(ByteArray(8)) }
+        hoursLater()
+        assertFalse(leftover.exists())
+    }
+
+    /** The first sounds ever kept, in a folder that had no list: still an ordinary library. */
+    @Test
+    fun controlTheFirstSoundsLeaveTheCleanUpAtWork() {
+        keep("Voix")
+        keep("Boucle")
+        assertEquals("nothing beside the list and the sounds", 3, dir.listFiles()!!.size)
+        val leftover = File(dir, "reste.wav").apply { writeBytes(ByteArray(8)) }
+        hoursLater()
+        assertFalse(leftover.exists())
+        assertEquals(2, MySoundStore(dir).list().size)
+    }
+}

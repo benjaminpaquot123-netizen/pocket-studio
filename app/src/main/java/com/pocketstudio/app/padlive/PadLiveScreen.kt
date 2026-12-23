@@ -936,7 +936,7 @@ private fun PadLivePad(
             // The corner's word grows with the phone's text (Arabic, Chinese at 130 %: 3 dp over the name); a low pad has no
             // room for that, nor a name that would lose its end for it (« Bucle de … » twice at 130 %).
             val grown = 24.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
-            val word = if (maxHeight < PADS_KEPT_ROW || !nameFits(name.orEmpty(), style, maxWidth - 12.dp, maxHeight - grown - 4.dp)) 24.dp else grown
+            val word = if (maxHeight < PADS_KEPT_ROW || !nameFits(name.orEmpty(), style, maxWidth, maxHeight - grown)) 24.dp else grown
             // Lot D2: a word is never split over two lines (« Monté/e »): smaller first.
             com.pocketstudio.ui.FitText(
                 name.orEmpty(),
@@ -950,7 +950,7 @@ private fun PadLivePad(
     }
 }
 
-/** A pad's [name] is whole in [w] × [h] at the smallest size its text may take (as [com.pocketstudio.ui.FitText] lays it out: 3 lines, 8 sp, that floor held past 130 %). */
+/** A pad's [name] is whole in [w] × [h], its margins (6 dp at the sides, 4 under it) rounded as the screen does, at the smallest size its text may take (as [com.pocketstudio.ui.FitText] lays it out: 3 lines, 8 sp, that floor held past 130 %). */
 @Composable
 private fun nameFits(name: String, style: androidx.compose.ui.text.TextStyle, w: Dp, h: Dp): Boolean {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
@@ -960,7 +960,11 @@ private fun nameFits(name: String, style: androidx.compose.ui.text.TextStyle, w:
             fontSize = (8f / (density.fontScale / 1.3f).coerceAtLeast(1f)).sp, fontWeight = FontWeight.Bold,
             lineHeight = androidx.compose.ui.unit.TextUnit(style.lineHeight.value / style.fontSize.value, androidx.compose.ui.unit.TextUnitType.Em),
         )
-        val room = with(density) { androidx.compose.ui.unit.Constraints(maxWidth = w.roundToPx().coerceAtLeast(0), maxHeight = h.roundToPx().coerceAtLeast(0)) }
+        val room = with(density) {
+            androidx.compose.ui.unit.Constraints(
+                maxWidth = (w.roundToPx() - 6.dp.roundToPx() * 2).coerceAtLeast(0), maxHeight = (h.roundToPx() - 4.dp.roundToPx()).coerceAtLeast(0),
+            )
+        }
         com.pocketstudio.ui.WholeWordsAutoSize.fits(
             measurer.measure(name, small, androidx.compose.ui.text.style.TextOverflow.Ellipsis, maxLines = 3, constraints = room), name,
         )

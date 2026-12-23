@@ -596,7 +596,7 @@ private fun PadLiveUpright(
         val lineRoom = if (line == null) 0 else lineHeight(w) + above
         val folded = room + (mores.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + gap } ?: 0)
         val free = noteCost(w.toDp(), (folded - lineRoom).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
-        val kept = !free && padWithRoom((folded - lineRoom).toDp()) >= PADS_KEPT_ROW * fontScale.coerceAtLeast(1f)
+        val kept = !free && padWithRoom((folded - lineRoom).toDp()) >= PADS_KEPT_ROW * (1f + (fontScale - 1f).coerceAtLeast(0f) / 2)
         val said = line != null && lineRoom < room && (free || kept)
         val lines = if (said) subcompose("line", line!!).map { it.measure(loose) } else emptyList()
         val lineH = if (said) (lines.maxOfOrNull { it.height } ?: 0) + above else 0
@@ -933,11 +933,13 @@ private fun PadLivePad(
         // A short pad (a small phone with « Plus » open): its name a little smaller, clear of the corner's word.
         BoxWithConstraints(Modifier.matchParentSize()) {
             val style = MaterialTheme.typography.titleSmall
+            // The corner's word grows with the phone's text (Arabic, Chinese at 130 %: 3 dp over the name); a low pad has no room for that.
+            val word = if (maxHeight < PADS_KEPT_ROW) 24.dp else 24.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.3f)
             // Lot D2: a word is never split over two lines (« Monté/e »): smaller first.
             com.pocketstudio.ui.FitText(
                 name.orEmpty(),
                 // (Audit stage 1: room for its second line on a short pad; 24 dp keeps it clear of the corner word in tall scripts, Arabic at 360 dp.)
-                Modifier.align(Alignment.BottomStart).heightIn(max = (maxHeight - 24.dp).coerceAtLeast(16.dp))
+                Modifier.align(Alignment.BottomStart).heightIn(max = (maxHeight - word).coerceAtLeast(16.dp))
                     .padding(horizontal = 6.dp).padding(bottom = 4.dp).testTag("padlive_name_$pad"),
                 // Tour 11, mo13: a third line and a little less margin before the name is cut on a small phone (« Boucle Acid… »).
                 style, color = Neon.TextPrimary, fontWeight = FontWeight.Bold, maxLines = 3, min = 8.sp,

@@ -16,7 +16,7 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
 class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
-    // ---- V1-041: « J'écoute une seule partie, puis je joue le morceau : il se joue en entier, pas en boucle. »
+    // ---- V1-041: « Le morceau joue, j'écoute un son seul dans le Mix, je reviens : le morceau continue en entier. »
 
     /** ▶ until something plays (a first touch may stop what still loops). */
     private fun playTheSong(): String = tap("thumb_play").let { if ("rien ne joue" in it) tap("thumb_play") else it }
@@ -33,7 +33,7 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         assertTrue("▶ after it", "le morceau joue" in playTheSong())
     }
 
-    /** The same, up to « ▶ le morceau », touched once: no stop first. */
+    /** The same, up to « ▶ le morceau », touched once at most: the song already whole on the way back is right too (C18-rythme-371). */
     @Test
     fun v1_041_playStartsTheSongAfterOneSoundAlone() {
         seat("phone411", 130, Lang.NL)
@@ -41,8 +41,8 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         tap("tab_simple_Mix")
         tap("mix_drums_open")
         assertTrue("the kick alone, looping", "en boucle" in tap("mix_pad_alone_0"))
-        tap("tab_simple_Morceau")
-        val said = tap("thumb_play")
+        val back = tap("tab_simple_Morceau")
+        val said = if ("le morceau joue" in back && "en boucle" !in back) back else tap("thumb_play")
         println("V1-041 play $said${screen()}")
         assertTrue("▶ after it: $said", "le morceau joue" in said && "en boucle" !in said)
     }

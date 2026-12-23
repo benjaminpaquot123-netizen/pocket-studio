@@ -61,3 +61,23 @@ Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, PM/ = `project-model
 - S13 et S24 dans le code. Aucun essai sur un vrai téléphone.
 
 Verdict : 0 bloquant, 1 grave
+
+## Deuxième passage
+
+relu : 73017c485
+
+Rejoué : les sept tests V1-023 et V1-041 de `C18tDoutesSieges2Test`. Trois rouges (`v1_023_theCellToSoftenIsMarked`, `v1_041_theSongPlaysWholeAfterOneSoundAlone`, `v1_041_playStartsTheSongAfterOneSoundAlone`), quatre verts dont les trois témoins. Captures de V1-023 regardées en entier.
+
+- **V1-023 : réglé.** Le test compare la case 15, demandée, à la 13, que personne ne demande : 0 % d'écart ; le témoin voit 68 % sur une case à poser et 0 % entre deux cases ordinaires. La capture dit la même chose. Limite (détail) : seuls les 27 % de droite de la case sont lus ; une marque posée à gauche, ou tout autour hors de la case, resterait rouge.
+- **V1-041, la cause est juste** : quitter le Mix appelle `stopAlone` (`A/ui/AppRoot.kt` 2869), qui laisse tourner la boucle parce que la musique jouait avant (`resume`) ; `toggleWholeSong` voit « ça joue » sans « ⟳ Partie » et arrête. C18T-83 est le bon lot.
+- Comptes recomptés : 46 (19 S et 27 V1), 6, 3, soit 55 lignes, sans doublon. Les remarques 2 et 4 à 9 sont bien reprises.
+
+### Ce qui reste faux
+
+1. **Grave : V1-041, la nouvelle phrase et le nouveau test contredisent C18-rythme-371, réparé dans le même lot.** Dans ce parcours, le morceau joue déjà (`demo_play`) avant « Écouter seul ». 371 demande que ce morceau continue quand l'écoute seule s'éteint, et `docs/DECISIONS.md:1255` que la musique continue. Une fois 371 réparé, le morceau joue donc déjà au retour sur « Mon morceau » : la touche unique sur ▶ est alors un ■, elle l'arrête, et `v1_041_playStartsTheSongAfterOneSoundAlone` reste rouge (déduit du code de `toggleWholeSong` 10644-10650, non joué). Pour le verdir, le réparateur devrait casser 371 ou le bouton d'arrêt.
+   À faire : phrase « Le morceau joue, j'écoute un son seul dans le Mix, je reviens : le morceau continue en entier, partie après partie. » Le test à verdir est l'ancien, `v1_041_theSongPlaysWholeAfterOneSoundAlone`. Garder le nouveau comme constat du défaut d'aujourd'hui, en écrivant qu'il ne doit pas être copié dans le lot, ou lui faire accepter « le morceau joue » avant ▶.
+2. Détail : la ligne V1-041 doit dire que le morceau jouait avant (parti du silence, `stopAlone` arrête la boucle et ▶ marche, à la lecture) et citer `docs/DECISIONS.md:1255`.
+
+Non vérifié de plus : les autres tests n'ont pas été rejoués, leur code n'a pas changé.
+
+Verdict : 0 bloquant, 1 grave

@@ -141,6 +141,12 @@ class C18t63EcransTest {
         assertTrue(lights(pads { it.copy(hits = mapOf(8 to Hit(1f))) }))
     }
 
+    /** The second cell of a triplet is heard too: it lights, as on the pad's own grid. */
+    @Test
+    fun allPadsLightsTheSecondCellOfATriplet() {
+        assertTrue(lights(pads { it.copy(hits = mapOf(7 to Hit(1f, repeats = 3, span = 2))) }))
+    }
+
     private var live by mutableStateOf(LiveUi())
 
     /** A pad on its own 6-step loop lights the cell it really plays, whatever the bar's own playhead. */

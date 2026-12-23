@@ -68,6 +68,18 @@ class C18t63GrilleTest {
         compose.onAllNodesWithText("Force du coup 5", substring = true).assertCountEquals(0)
     }
 
+    /** Back on bar 1: the slider does not come back by itself. */
+    @Test
+    fun theForceOfAHitDoesNotComeBackByItself() {
+        forceOfHitFive()
+        compose.onNodeWithTag("drum_page_1").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("drum_page_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("step_4").assertExists()
+        compose.onAllNodesWithText("Force du coup 5", substring = true).assertCountEquals(0)
+    }
+
     @Test
     fun control_theForceOfTheHitTouchedIsShown() {
         forceOfHitFive()

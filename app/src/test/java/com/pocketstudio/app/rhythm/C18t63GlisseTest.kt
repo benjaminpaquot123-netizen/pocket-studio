@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import com.pocketstudio.app.tuto.TutoHints
 import com.pocketstudio.model.DrumLane
@@ -74,6 +75,19 @@ class C18t63GlisseTest {
         val there = count("roll_menu")
         if (there == 0) page("drum_page_0")
         assertEquals("a sheet opened with no touch on a cell", there, count("roll_menu"))
+    }
+
+    /** The bar turned under an open sheet: it closes, and stays closed when its bar comes back. */
+    @Test
+    fun aSheetClosesWithItsBarForGood() {
+        screen(4)
+        hold("step_4")
+        assertEquals("the sheet opens", 1, count("roll_menu"))
+        compose.onNodeWithTag("drum_page_1").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertEquals("the sheet leaves with its bar", 0, count("roll_menu"))
+        page("drum_page_0")
+        assertEquals("the sheet came back by itself", 0, count("roll_menu"))
     }
 
     /** The same triplet inside one page. */

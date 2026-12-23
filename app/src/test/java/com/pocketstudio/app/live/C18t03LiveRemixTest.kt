@@ -104,7 +104,7 @@ class C18t03LiveRemixTest {
         val dir = StemStore.dirFor(app, "song-d2")
         dir.mkdirs()
         listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
-        return StemStore.commit(dir, "Boys", 20.0, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
+        return StemStore.commit(dir, "Chanson A", 20.0, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
     }
 
     private fun open(id: String): RhythmViewModel {

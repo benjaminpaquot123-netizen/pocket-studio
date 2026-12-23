@@ -16,10 +16,15 @@ La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujour
 - Aucun test, aucune attente, aucune exception de la matrice, aucun texte changé.
 
 ## Où la ligne est absente
-À 130 % de taille de texte, sur certains téléphones de 360 : mesuré en français pour 760 à 800 dp de haut utiles, en hindi pour 708 dp. `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` l'exige à 360 × 780. Avant ce lot, elle ne se voyait pas non plus sur ces écrans.
+Sur des téléphones courts pour leur taille de texte (hauteurs utiles). Mesuré en français :
+- 360 de large : à 115 %, 760 et 768 dp ; à 130 %, de 760 à 800 dp ; à 150 %, de 760 à 872 dp ;
+- 411 de large : à 130 %, de 784 à 800 dp ; à 150 %, de 800 à 848 dp.
+
+En hindi : 360 à 130 %, 708 dp. Par calcul seulement : 360 à 100 %, vers 656 à 690 dp. `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` l'exige à 360 × 780. Avant ce lot, elle ne se voyait pas non plus sur ces écrans.
 
 ## À savoir
-- Prix : là où la ligne apparaît maintenant, les pads sont un peu plus bas qu'avant, et une bande vide reste sous eux pour les notes.
+- Prix : là où la ligne apparaît maintenant, les pads sont plus bas qu'avant. Mesuré en français, hauteur d'un pad, base puis lot : 360 × 708 à 100 %, 120 puis 103 dp ; 360 × 740 à 100 %, 130 puis 115 ; 411 × 842 à 130 %, 145 puis 125 ; aucun changement à 360 × 780 et 411 × 891 à 100 %. La place gardée sous eux est vide, ou montre le tempo sur un écran d'au moins 760 dp.
+- Repli de « Plus » (constat 2 de la relecture, calculé) : mesuré ensuite image par image par une sonde provisoire, retirée, sur 8 téléphones où la ligne est dite. Les pads ne passent jamais sous leur taille de départ. Aucun test permanent ne le garde.
 - Déjà rouges avant ce lot, hors matrice, vus par une sonde provisoire (toutes les langues, 100 et 130 %, retirée) : arabe 360 à 130 %, le mot du coin touche deux noms de pads de 3 dp ; allemand 411 à 130 %, « Acid-303-Loop » coupé entre deux lignes.
 - Déjà là aussi : sur un écran court à 130 %, une note prend encore 14 dp aux pads.
 - Le commentaire de `PadLiveScreen.kt:592` promet que la ligne se tait dès que les pads sont trop bas : ce n'est vérifié que quand la place des notes est réservée. Laissé tel quel, pour ne pas changer le code après la relecture.

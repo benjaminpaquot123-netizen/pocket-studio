@@ -219,11 +219,13 @@ fun Project.cellHasContent(key: String, scene: Int): Boolean {
 }
 
 /**
- * Lot F12 (LP-16): a brick of the remix column with no passage while other bricks have one: shown
- * « vide », a touch picks its passage (it never plays the whole song by surprise).
+ * A row of the remix column that plays nothing: no brick there yet (shown « vide », a touch picks a
+ * passage, which makes the brick). A brick with no passage is not empty: the engine plays it the whole
+ * song ([remixCellOf] is -1), whatever the other bricks hold (REP-V1-GRAVES, V1-001 and V1-003: lot F12,
+ * LP-16, called it « vide » as soon as another brick had a passage).
  */
 fun Project.remixCellEmpty(scene: Int): Boolean =
-    remix.setId != null && remix.cells.isNotEmpty() && remix.cell(scene) == null
+    remix.setId != null && allScenes.getOrNull(scene) == null
 
 /**
  * Lot F12 (CMA-102, LP-16): the remix is silent because of Mix (its strip muted, or every part of

@@ -1,0 +1,111 @@
+package com.pocketstudio.app.live
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.audit.CutWords
+import com.pocketstudio.model.DrumPattern
+import com.pocketstudio.model.LiveState
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
+import com.pocketstudio.model.liveRowsShown
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** V1-009, V1-100, V1-227: the first loop's bubble, the rows' letters under an open panel, the tab kept in full screen. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h780dp-xxhdpi")
+class C18t38GrilleTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @After
+    fun tearDown() = RuntimeEnvironment.setFontScale(1f)
+
+    private val one = Project(scenes = emptyList(), drums = DrumPattern().toggle(0, 0)).sanitized()
+    private var visit by mutableIntStateOf(0)
+
+    private fun show(tab: LivePanelTab = LivePanelTab.Effets, p: Project = one) = compose.setContent {
+        key(visit) { PocketStudioTheme { LiveScreen(LiveScreenUi(p, LiveState.on(0), clock = 3, playing = true, reducedMotion = true), LiveActions(), initialTab = tab) } }
+    }
+
+    private fun there(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun bubbleClearOfTheDots() {
+        show()
+        val bubble = compose.onNodeWithTag("live_first_loop").assertIsDisplayed().getBoundsInRoot()
+        val under = liveColumnsOf(one).flatMap { c -> (0 until one.liveRowsShown).map { "live_pad_${c.key}_$it" } }.filter(::there).filter {
+            // What is seen of the dot (the rows scrolled out are clipped).
+            val d = compose.onNodeWithTag(it).fetchSemanticsNode().boundsInRoot
+            val r = compose.density.density
+            d.width > 0f && d.height > 0f && d.top / r < bubble.bottom.value - 0.5f && d.bottom / r > bubble.top.value + 0.5f && d.left / r < bubble.right.value && d.right / r > bubble.left.value
+        }
+        assertEquals("dots under the bubble", emptyList<String>(), under)
+    }
+
+    @Test fun theFirstLoopBubbleCoversNoDot() = bubbleClearOfTheDots()
+
+    @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi") fun theFirstLoopBubbleCoversNoDotOnASmallPhone() = bubbleClearOfTheDots()
+
+    @Test @Config(qualifiers = "w780dp-h360dp-land-xxhdpi") fun theFirstLoopBubbleCoversNoDotLyingDown() = bubbleClearOfTheDots()
+
+    @Test
+    fun theFirstLoopBubbleClosedStaysClosed() {
+        show()
+        compose.onNodeWithTag("live_first_loop").assertIsDisplayed()
+        compose.onNodeWithTag("live_first_loop_close").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("live_first_loop").assertDoesNotExist()
+        visit++ // The Live left, then opened again.
+        compose.waitForIdle()
+        compose.onNodeWithTag("live_first_loop").assertDoesNotExist()
+    }
+
+    private fun lettersWhole(font: Float) {
+        RuntimeEnvironment.setFontScale(font)
+        show(p = one.copy(scenes = List(6) { Scene() }).sanitized())
+        assertTrue("the panel is open", there("live_fx_acid"))
+        val wrong = (0..5).flatMap { row ->
+            val b = compose.onNodeWithTag("live_row_$row").getBoundsInRoot()
+            val cut = CutWords.under(compose, "live_row_$row").map { "row $row: $it" }
+            if (b.bottom - b.top < 29.5.dp) cut + "row $row is ${b.bottom - b.top} high" else cut
+        }
+        assertEquals("at $font", emptyList<String>(), wrong)
+    }
+
+    @Test fun everyRowLetterIsWholeUnderAnOpenPanel() = lettersWhole(1f)
+
+    @Test fun everyRowLetterIsWholeUnderAnOpenPanelAt130() = lettersWhole(1.3f)
+
+    @Test fun everyRowLetterIsWholeUnderAnOpenPanelAt200() = lettersWhole(2f)
+
+    @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi") fun everyRowLetterIsWholeOnASmallPhoneAt200() = lettersWhole(2f)
+
+    /** V1-227: « Effets » open, full screen: « Effets » stays open; a folded panel stays folded. */
+    @Test
+    fun fullScreenKeepsTheOpenTab() {
+        show()
+        compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
+        compose.onNodeWithTag("live_fullscreen").performClick()
+        compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
+        compose.onNodeWithTag("live_fullscreen").performClick()
+        compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
+    }
+}

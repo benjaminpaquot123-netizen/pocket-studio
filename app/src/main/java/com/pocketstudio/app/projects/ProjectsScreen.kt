@@ -280,6 +280,8 @@ fun ProjectsScreen(
                 }
             }
             ui.message?.let {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                androidx.compose.runtime.LaunchedEffect(it) { RepairedSongs.shown(context, it) }
                 Text(it, color = if (ui.messageOk) Neon.Acid else Neon.Amber, style = MaterialTheme.typography.bodySmall,
                     // V1-015: « Touche-la pour l'ouvrir »: the song it speaks of opens, as its card does.
                     modifier = Modifier.fillMaxWidth().clickable {

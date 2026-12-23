@@ -10,7 +10,8 @@
 # to merge (git cannot tell which of the two came first, so the sentence gives both cases).
 # Copies (BANC-LOTS-01): two lots that each carry their own copy of the same change of a file (two commits, one patch-id
 # for this file, at the same place), or whose heads hold the very same file, are no conflict; as soon as each also
-# changes that file its own way, or one of them undoes the copy by its exact opposite, they are.
+# changes that file its own way (a renaming is a change), or one of them undoes the copy by its exact opposite, they
+# are. A copy undone among other changes, or inside a merge, counts as a change of this lot alone: no conflict.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -268,24 +269,27 @@ list() { # <lot>: its commits, $tmp/own.<n> (without those of the lots under it)
   # shellcheck disable=SC2086
   git rev-list "${ref[$1]}" --not "$base" ${stacked[$1]} > "$tmp/own.${listed[$1]}" || lost
   git rev-list "${ref[$1]}" --not "$base" > "$tmp/all.${listed[$1]}" || lost
-  # A file renamed: the log gives its new name only, so this change of the old one is noted here, « rename <new name> ».
+  # A file renamed: the new name says nothing of the old one, so the old one gets a line too, « rename <new name> ».
   git -c core.quotePath=false log --no-merges -M --diff-filter=R --name-status --format='commit %H' "${ref[$1]}" --not "$base" \
-    | awk -F'\t' -v OFS='\t' '/^commit / { sha = substr($0, 8); next } NF == 3 { print sha, $2, "rename " $3, "", "" }' > "$tmp/renames.${listed[$1]}" || lost
-  cat "$tmp/renames.${listed[$1]}" >> "$tmp/changes" || lost
+    | awk -F'\t' -v OFS='\t' '/^commit / { sha = substr($0, 8); next } NF == 3 { print sha, $2, "rename " $3, "", "" }' >> "$tmp/changes" || lost
   git rev-list --merges "${ref[$1]}" --not "$base" | awk 'FILENAME != "-" { done[$0] = 1; next } !($0 in done)' "$tmp/merges" - > "$tmp/new" || lost
-  [ -s "$tmp/new" ] || return 0
   cat "$tmp/new" >> "$tmp/merges" || lost
   # What a merge changes by itself: all that differs from git's own merge (one side kept whole in a conflict too, which
   # --cc does not show); --cc for the merges of more than two heads, which --remerge-diff leaves out.
   for how in --remerge-diff --cc; do
-    git -c core.quotePath=false log --no-walk=unsorted --stdin "$how" --name-only --format='commit %H' --no-ext-diff --no-textconv < "$tmp/new" | awk -v OFS='\t' '
-      /^commit / { sha = $2; next }
-      $0 != "" { print sha, $0, "commit " sha, "", "" }' >> "$tmp/changes" || lost
+    [ -s "$tmp/new" ] || break
+    git -c core.quotePath=false log --no-walk=unsorted --stdin "$how" -M --name-status --format='commit %H' --no-ext-diff --no-textconv < "$tmp/new" | awk -F'\t' -v OFS='\t' '
+      /^commit / { sha = substr($0, 8); next }
+      NF > 1 { print sha, $NF, "commit " sha, "", "" }
+      NF == 3 && /^R/ { print sha, $2, "rename " $3, "", "" }' >> "$tmp/changes" || lost
   done
+  awk -F'\t' 'FILENAME == ARGV[1] { mine[$1] = 1; next } ($1 in mine) && $3 ~ /^rename / { print $2 }' \
+    "$tmp/all.${listed[$1]}" "$tmp/changes" > "$tmp/renames.${listed[$1]}" || lost
 }
 work_out() { # <files> <a> <b>: the changes of these files in these two lots join $tmp/changes
   printf '%s\n' "$1" > "$tmp/files" || lost
-  own "${ref[$2]}" "${ref[$3]}" --not "$base" | awk -v OFS='\t' '
+  # (--no-renames: a file renamed is a file gone and a file made, each with its opposite)
+  own --no-renames "${ref[$2]}" "${ref[$3]}" --not "$base" | awk -v OFS='\t' '
     kind == "files" { wanted[$0] = 1; next }
     kind == "done" { done[$0] = 1; next }
     /^commit / { sha = $2; next }
@@ -347,7 +351,7 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       shared="$(apart "$shared" "$b" "$a" "$kind")" || lost
       # The same file in both heads, byte for byte: nothing to wait for (gone from both by a renaming is not that).
       unlike="$(git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "${head[$a]}" "${head[$b]}")" || lost
-      renamed="$(cut -f2 "$tmp/renames.${listed[$a]}" "$tmp/renames.${listed[$b]}")" || lost
+      renamed="$(cat "$tmp/renames.${listed[$a]}" "$tmp/renames.${listed[$b]}")" || lost
       shared="$(common_all "$shared" "$unlike"$'\n'"$renamed")" || lost
     fi
     f="$(head -1 <<< "$shared")"

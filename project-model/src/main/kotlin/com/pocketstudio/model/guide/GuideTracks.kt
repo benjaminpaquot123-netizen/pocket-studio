@@ -5,10 +5,12 @@ import com.pocketstudio.model.Channel
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Mixer
+import com.pocketstudio.model.PadVoice
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.SoundKind
 import com.pocketstudio.model.StarterWizard
+import com.pocketstudio.model.StudioDrums
 import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.instrumentTracks
@@ -50,7 +52,7 @@ object GuideRoles {
         RUMBLE to listOf(StarterWizard.Role.Rumble.lane),
     )
 
-    /** The 808 played by a pad (the trap songs' bass when no 808 sample is on the phone). */
+    /** The pad an 808 plays on (the trap songs' bass when no 808 sample is on the phone); else it is « Kick 2 ». */
     val BASS_808_LANE = StarterWizard.Role.Bass808.lane
 
     /** Roles whose low end belongs in the centre, without a low cut. */
@@ -72,7 +74,8 @@ object GuideRoles {
             fr == "Lead" -> LEAD
             TrackRoles.isPadName(fr) -> PAD
             TrackRoles.isBassName(fr) -> BASS
-            else -> when (t.soundKind()) {
+            // A bassoon by its sound only: its name alone would say « bass ».
+            else -> when ((if (TrackRoles.isBassoonName(t.name)) t.copy(name = "") else t).soundKind()) {
                 SoundKind.BASS -> BASS
                 SoundKind.PAD, SoundKind.KEYS -> PAD
                 else -> LEAD
@@ -118,6 +121,17 @@ data class GuideTrack(val key: String, val role: String, val name: String, val c
     }
 }
 
+/**
+ * True when « Kick 2 »'s pad plays a bass (C18-rythme-376): the 808 voice, or a sound put on it that says
+ * 808, or the one the assistant put there for a style whose bass is the 808. Else it is a second kick.
+ */
+private fun Project.secondKickIsBass(): Boolean {
+    val sample = drums.lanes.getOrNull(GuideRoles.BASS_808_LANE)?.sample
+        ?: return padVoices[GuideRoles.BASS_808_LANE]?.kind == PadVoice.BASS_808
+    val name = sample.name.lowercase()
+    return "808" in name || (style in StudioDrums.BASS_808 && "kick" !in name)
+}
+
 /** Every track of [p] the Guide can talk about, in the pro order: the pads with hits, the drums, the 303 when it plays, the instruments, the audio tracks. */
 fun Project.guideTracks(): List<GuideTrack> {
     val out = ArrayList<GuideTrack>()
@@ -126,7 +140,7 @@ fun Project.guideTracks(): List<GuideTrack> {
         val hits = scenes.any { s -> s.drums.lanes.getOrNull(lane)?.hits?.keys?.any { it < s.drums.steps } == true }
         if (!hits) continue
         val role = GuideRoles.PAD_LANES.entries.firstOrNull { lane in it.value }?.key
-            ?: if (lane == GuideRoles.BASS_808_LANE) GuideRoles.BASS else GuideRoles.PERC
+            ?: if (lane == GuideRoles.BASS_808_LANE) (if (secondKickIsBass()) GuideRoles.BASS else GuideRoles.KICK) else GuideRoles.PERC
         out += GuideTrack(GuideTrack.pad(lane), role, DefaultNames.KIT_PADS.getOrElse(lane) { "Pad ${lane + 1}" }, Mixer.padChannel(lane))
     }
     if (out.isNotEmpty()) out += GuideTrack(GuideTrack.DRUMS, GuideRoles.DRUMS, "Batterie", 0)

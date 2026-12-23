@@ -80,9 +80,9 @@ class PlayedTake(private val vm: RhythmViewModel) {
     /** A word for the player (too short, no room, placed), shown once. */
     val message: StateFlow<String?> = _message.asStateFlow()
 
-    private val _unwritten = MutableStateFlow(false)
-    /** The take waiting came back from a write that failed: its sheet, over the messages, says it as long as it waits. */
-    val unwritten: StateFlow<Boolean> = _unwritten.asStateFlow()
+    private val _unwritten = MutableStateFlow<String?>(null)
+    /** Why the take waiting could not be placed (null: it was not tried): its sheet, over the messages, says it as long as it waits. */
+    val unwritten: StateFlow<String?> = _unwritten.asStateFlow()
 
     fun messageShown() {
         _message.value = null
@@ -277,7 +277,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         take = Pcm(data.copyOf(frames * 2), 2, ResampleSource.RATE)
         takeBpm = bpm
         takeBeats = count.beatsPerBar
-        _unwritten.value = false
+        _unwritten.value = null
         _ui.value = PlayedTakeUi.Done(bars)
         AppLog.add("Pad Live : prise de $bars mesures à ${"%.1f".format(bpm)} BPM")
     }
@@ -337,7 +337,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 take = pcm
                 takeBpm = bpm
                 takeBeats = beats
-                _unwritten.value = true
+                _unwritten.value = unwrittenWords()
                 _ui.value = PlayedTakeUi.Done(bars)
                 _message.value = unwrittenWords()
             } else {

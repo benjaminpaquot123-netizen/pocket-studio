@@ -185,6 +185,7 @@ class C18t05PerfTest {
             waitFor("the end") { vm.padLive.perf.stems.value.let { it is PerfStemsUi.Done || it is PerfStemsUi.Failed } }
             val said = (vm.padLive.perf.stems.value as PerfStemsUi.Failed).message
             assertTrue("said: $said", "/" !in said && "java" !in said)
+            assertEquals("Le fichier n'a pas pu être créé.", said)
         } finally {
             exports.delete()
         }

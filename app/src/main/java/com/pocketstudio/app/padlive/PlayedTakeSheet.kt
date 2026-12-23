@@ -77,7 +77,7 @@ internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modi
 }
 
 /** The take waiting could not be written ([PlayedTake.unwritten]): given by the page around [PlayedTakeSheet]. */
-internal val LocalTakeUnwritten = staticCompositionLocalOf { false }
+internal val LocalTakeUnwritten = staticCompositionLocalOf<String?> { null }
 
 /** The take recorded: on an empty pad ([emptyPad], « A12 »; null: none free), in a brick of the Live, or thrown away.
  * T17-01: back, a touch beside or a swipe down never throws it away: the sheet stays and asks; only « Jeter la prise » does. */
@@ -101,8 +101,8 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
                 return@Column
             }
             // Over the page's own messages, the sheet hides them: said here too.
-            if (LocalTakeUnwritten.current) {
-                Text(unwrittenWords(), style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("padlive_take_unwritten"))
+            LocalTakeUnwritten.current?.let {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("padlive_take_unwritten"))
             }
             Text(tr("Où la mettre ? Elle tourne en boucle au tempo du morceau."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             Button(onClick = actions.placeOnPad, enabled = emptyPad != null, modifier = Modifier.fillMaxWidth().testTag("padlive_take_pad")) {

@@ -8,6 +8,8 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.AudioClip
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadLiveSet
@@ -266,5 +268,56 @@ class C18t05TakeTest {
         waitFor("said") { vm.padLive.played.message.value?.contains("gardée") == true }
         assertEquals(PlayedTakeUi.Done(4), vm.padLive.played.ui.value)
         assertTrue(vm.project.value.audioTracks.none { it.clip != null })
+    }
+
+    /** The eight audio tracks taken: the take waits, and the reason said is that one, not a full phone. */
+    @Test
+    fun noTrackLeftIsSaidAsItIs() {
+        val recorder = Recorder(4 * 4 * 48_000 / 2)
+        val vm = live(bpm = 120.0)
+        vm.session.edit { p -> p.copy(audioTracks = (0 until AudioTrack.MAX).map { AudioTrack(it, "Piste $it", clip = AudioClip("s$it.wav", "s$it", 2.0)) }) }
+        vm.padLive.played.sourceForTest = recorder
+        record(vm, recorder)
+        assertTrue(vm.padLive.played.placeInBrick())
+        waitFor("the take back") { vm.padLive.played.ui.value is PlayedTakeUi.Done }
+        assertEquals("Les huit pistes audio sont prises : vide-en une pour poser ce son.", vm.padLive.played.message.value)
+        assertEquals("in its sheet too", vm.padLive.played.message.value, vm.padLive.played.unwritten.value)
+    }
+
+    /** Armed at 60, played at 120: a pad's sixteen bars are full after 32 seconds, the take ends there. */
+    @Test
+    fun aTempoRaisedWhileArmedEndsTheTakeAtItsLastBar() {
+        val recorder = Recorder(20 * 48_000)
+        val vm = live(bpm = 60.0)
+        vm.padLive.played.sourceForTest = recorder
+        vm.padLive.played.press()
+        vm.setTempo(120.0)
+        settle()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        recorder.frames = Math.round(32.1 * 48_000).toInt()
+        waitFor("the take, not stopped by hand") { vm.padLive.played.ui.value is PlayedTakeUi.Done }
+        assertEquals(PlayedTakeUi.Done(16), vm.padLive.played.ui.value)
+    }
+
+    /** Armed at 120 (33 seconds asked of the engine), played at 60: the stop that comes at 33 seconds is said before. */
+    @Test
+    fun theLimitIsSaidWhenTheTempoIsLoweredWhileArmed() {
+        val recorder = Recorder(10 * 48_000)
+        val vm = live(bpm = 120.0)
+        vm.padLive.played.sourceForTest = recorder
+        vm.padLive.played.press()
+        vm.setTempo(60.0)
+        settle()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        settle()
+        assertEquals("ten seconds in, nothing to say", null, vm.padLive.played.message.value)
+        recorder.frames = 27 * 48_000
+        settle()
+        val said = vm.padLive.played.message.value
+        assertTrue("the limit before the stop: $said", said != null && "mesures au plus : 8" in said)
+        recorder.state = 2
+        waitFor("the take") { vm.padLive.played.ui.value is PlayedTakeUi.Done }
     }
 }

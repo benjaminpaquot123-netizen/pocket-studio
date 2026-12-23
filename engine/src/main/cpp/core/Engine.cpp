@@ -1571,8 +1571,14 @@ bool curveSlides(int type, int param) {
     }
 }
 
+// The same for the echo and the reverb every track shares: the reverb's width, the echo's feedback
+// and ping-pong. Their other settings glide by themselves or are choices (the echo's time), and a
+// pre-delay would tick at each move.
+bool busCurveSlides(int bus, int param) { return bus == 0 ? param == 2 : bus == 1 && (param == 1 || param == 2); }
+
 bool slides(const Automation::Lane& lane, const Mixer& mixer) {
     const int ch = Automation::channelOf(lane.target), slot = (lane.target >> 8) & 0xF;
+    if (Automation::kindOf(lane.target) == Automation::BusParam) return busCurveSlides(slot, lane.target & 0xFF);
     return Automation::kindOf(lane.target) == Automation::InsertParam && ch < Mixer::kChannels && slot < Mixer::kInserts &&
            curveSlides(mixer.insert(ch, slot).type(), lane.target & 0xFF);
 }
@@ -1594,8 +1600,10 @@ void slideCurves(const Automation& automation, Mixer& mixer, const CurveStep& no
         const float told = curveValue(lane, next, bar, after);
         const float c = told < 0.0f ? a : told;
         const double t = flat || std::fabs(c - a) > kCurveJump ? (done - 1.0 + jump) / jump : done;
-        mixer.setInsertParam(Automation::channelOf(lane.target), (lane.target >> 8) & 0xF, InsertSlot::kParams + (lane.target & 0xFF),
-                             a + static_cast<float>(std::clamp(t, 0.0, 1.0)) * (c - a));
+        const float v = a + static_cast<float>(std::clamp(t, 0.0, 1.0)) * (c - a);
+        const int slot = (lane.target >> 8) & 0xF, param = lane.target & 0xFF;
+        if (Automation::kindOf(lane.target) == Automation::BusParam) mixer.setBusParam(slot, param, v);
+        else mixer.setInsertParam(Automation::channelOf(lane.target), slot, InsertSlot::kParams + param, v);
     }
 }
 
@@ -1619,7 +1627,10 @@ void Engine::applyAutomation(int patternStep, int songStep, int offset, int loca
                 if (slides(lane, mixer_) && lastLocal_ >= 0 && (local != 0 || lane.mode == Automation::Song)) break;
                 mixer_.setInsertParam(ch, slot, param, v);
                 break;
-            case Automation::BusParam: mixer_.setBusParam(slot, param, v); break;
+            case Automation::BusParam:
+                if (slides(lane, mixer_) && lastLocal_ >= 0 && (local != 0 || lane.mode == Automation::Song)) break;
+                mixer_.setBusParam(slot, param, v);
+                break;
             case Automation::Acid:
                 if (param < AcidTrack::ParamCount) acid_.automate(static_cast<AcidTrack::Param>(param), v, offset);
                 break;

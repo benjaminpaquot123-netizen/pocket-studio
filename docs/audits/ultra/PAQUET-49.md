@@ -142,7 +142,7 @@ En attente, dans cet ordre, chacun relu à « 0 bloquant, 0 grave » :
 | rep banc-lots | à venir | lot ouvert par le chef : `lots-ouverts.sh` prend le même patch recopié pour deux lots ouverts |
 | c18t 01 | `2050821089eefbda5ec88c6fe69f12e06345631c` | seul refus : « deux lots ouverts », `I18n.kt` ; attend banc-lots |
 | c18t 10 | `8069dbc63a9c8093321fb84133c7b88dd1db6b04` | le même ; ses deux autres refus viennent de l'absence de 01 |
-| rep t17-mix, seconde passe | `dc4f0d61d1946731c2a5d8ab391259248fe17c2f` | après c18t-10, jamais avant : sans lui, `phone360At200` est rouge |
+| rep t17-mix, seconde passe | `9fb2dbc4f34f0ae854f80da37583ee46eef1b2e7` | après c18t-10, jamais avant : sans lui, `phone360At200` est rouge |
 | rep barre-prise | `e6c317c163d3e968d7abb659282b225a110008ec` | après c18t-10 |
 
 Joué sur t17-mix posé sur c18t-10, c18t-01 et cette tête : 122 tests de l'appli, 0 rouge, 1 sauté ; 30 de `:project-model`, 1 rouge
@@ -160,6 +160,16 @@ puis 10 avec 01 dans la base. Dit au chef.
 (`5870994821`) ; relectures neuves : 0 bloquant, 0 grave chacune. Posé dans le paquet lui-même, il laissait 01 refusé (l'outil retire les
 commits de la base par leur sha, pas par leur patch) et le mettait en conflit. Essayé avec l'outil à `76cdc8480c`, aucun lot mis de côté :
 01, puis 10, t17-mix et barre-prise sont acceptés, sans conflit. `:project-model:test` entier sur cet arbre purgé : 1718 tests, 0 rouge, 1 sauté.
+
+Rejoué avec l'outil à `548678153c` et les têtes du moment : même résultat. t17-mix : la case du grave n° 21, levé depuis C18T-10, disait encore
+« ouvert » et aurait fait refuser le lot ; un relecteur neuf l'a vérifié et remis d'accord (`9fb2dbc4f3`, 0 bloquant, 0 grave).
+
+Répétition générale sur l'arbre jetable (paquet `cd2e6e9318`, puis 01, 10, t17-mix, barre-prise et la purge de 112 traductions) :
+- `CaptureMatrix*`, `padlive.*`, StillPadsEverywhere, Lot6PadKeptBand (avant la purge) : 999 tests, 0 rouge, 274 sautés (captures du Pad Live, non prouvées) ;
+- contrôles rapides : un seul rouge, `test_porte_large.py` « traces … closed terminal », dû au lancement sous `nohup` (le signal HUP y est ignoré) :
+  rejoué seul, vert sans `nohup`, rouge avec. La liste, arrêtée là, a été reprise à la ligne suivante jusqu'au bout : tout vert.
+  Leçon : ne jamais lancer `controles-rapides.sh` sous `nohup` ; environ 23 min en entier.
+Ce sont des répétitions : le pré-vol du paquet se joue sur sa vraie tête.
 
 **padlive-couche** `2a037c10bb2ef098a8e933ed3b6c94efd941f4d2`, wagon ajouté par le chef, est entré par la porte au premier essai (tête du paquet
 `0e39a2294e0c82c9bc7d889181de1b9fb6718a83`).

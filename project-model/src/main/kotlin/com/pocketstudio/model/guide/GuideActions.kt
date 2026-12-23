@@ -392,7 +392,12 @@ object GuideActions {
             }
             else -> c
         }
-        return if (next == c) p else withStrip(p, t.channel, next)
+        if (next == c) return p
+        // C18T-73: a learned knob left on a free slot does not take the effect put there.
+        val knobs = p.midiMap.movedOn(t.channel) { slot ->
+            slot.takeIf { c.inserts.getOrNull(it)?.effect != EffectType.NONE || next.inserts.getOrNull(it)?.effect == EffectType.NONE }
+        }
+        return withStrip(p, t.channel, next).let { if (knobs == p.midiMap) it else it.copy(midiMap = knobs) }
     }
 
     /** The actions on a track's strip (the bass's reach its Basse 2 too). */

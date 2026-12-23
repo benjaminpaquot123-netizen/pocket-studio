@@ -43,6 +43,7 @@ import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.separation.Demucs
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import org.junit.Assert.assertEquals
 import org.junit.After
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -2342,8 +2343,7 @@ abstract class HumanTester(
                 if (granted && mic) NativeEngine.sink = NativeEngine.sink ?: engine
                 val results = IntArray(perms.size) { if (granted) android.content.pm.PackageManager.PERMISSION_GRANTED else android.content.pm.PackageManager.PERMISSION_DENIED }
                 seatDir?.let { File(it, "journal.txt").appendText("#$turnNow PERMISSION ${perms.joinToString { p -> p.substringAfterLast('.') }} ${if (granted) "accordée" else "refusée"}\n") }
-                @Suppress("DEPRECATION")
-                a.onRequestPermissionsResult(req.requestCode, perms, results)
+                PermissionDelivery.deliver(a, req.requestCode, perms, results)
             }
             android.app.AlertDialog.Builder(a)
                 .setTitle(title)
@@ -2355,6 +2355,18 @@ abstract class HumanTester(
     }
 
     private var permissionAsked: Any? = null
+
+    /**
+     * The answer given to the app as Android does (`Activity.dispatchRequestPermissionsResult`): its question is closed
+     * first. Left open, the next question of this activity would be turned down at once, with an empty answer the app
+     * reads as a refusal (T17-81).
+     */
+    internal object PermissionDelivery {
+        fun deliver(a: android.app.Activity, requestCode: Int, perms: Array<String>, results: IntArray) {
+            org.robolectric.util.ReflectionHelpers.setField(android.app.Activity::class.java, a, "mHasCurrentPermissionsRequest", false)
+            a.onRequestPermissionsResult(requestCode, perms, results)
+        }
+    }
 
     /** The system's permission question as a phone in the seat's language shows it (P0-A-1: stub, French or English). */
     internal object PermissionQuestion {
@@ -2811,3 +2823,31 @@ class HumanTesterE : HumanTester("e")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
 class HumanTesterF : HumanTester("f")
+
+/**
+ * T17-81: a permission asked again after « Ne pas autoriser » is a question of its own. The robot's answer left Android's
+ * first question open: the second one was turned down at once, before any dialog, and the app read a refusal.
+ */
+@RunWith(RobolectricTestRunner::class)
+class BenchPermissionAskedAgainTest {
+    @Test
+    fun aSecondQuestionWaitsForItsOwnAnswer() {
+        val a = org.robolectric.Robolectric.buildActivity(androidx.activity.ComponentActivity::class.java).setup().get()
+        val answers = ArrayList<Boolean>()
+        val ask = a.activityResultRegistry.register("bench", androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { answers += it }
+        val mic = android.Manifest.permission.RECORD_AUDIO
+        fun answer(result: Int) = shadowOf(a).lastRequestedPermission!!.let { HumanTester.PermissionDelivery.deliver(a, it.requestCode, it.requestedPermissions, intArrayOf(result)) }
+
+        ask.launch(mic)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("the first question waits", emptyList<Boolean>(), answers)
+        answer(android.content.pm.PackageManager.PERMISSION_DENIED)
+        assertEquals("refused", listOf(false), answers)
+
+        ask.launch(mic)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("the second question waits for its own answer", listOf(false), answers)
+        answer(android.content.pm.PackageManager.PERMISSION_GRANTED)
+        assertEquals("then allowed", listOf(false, true), answers)
+    }
+}

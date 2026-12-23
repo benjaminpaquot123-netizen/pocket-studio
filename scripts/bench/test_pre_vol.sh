@@ -576,6 +576,10 @@ expect "G6: a password: refused" 1 "motif de secret" non tour-9 g6mdp
 # G11: engine/ without « mesure avant: ».
 lot10 g11 "fichiers: engine/" engine/src/x.cpp
 expect "G11: engine/ without « mesure avant: »: refused" 1 "mesure avant" non tour-9 g11
+# TUYAU-CASSE: the same line, first in a long report, is read every time (« grep -q » behind a pipe left early, the
+# writer died of SIGPIPE and pipefail made « found » read as « missing »).
+lot10 g11long "$(printf 'fichiers: engine/\nmesure avant: export 12 s sur la tête'; printf '\nune ligne de la suite%.0s' $(seq 20000))" engine/src/long.cpp
+expect "G11: « mesure avant: » early in a long report is read" 0 "PRÊT" non tour-9 g11long
 # G15: no SDK on the disk.
 export ANDROID_HOME="$t/pas-de-sdk"
 lot10 g15 "fichiers: src/g15/" src/g15/a.txt

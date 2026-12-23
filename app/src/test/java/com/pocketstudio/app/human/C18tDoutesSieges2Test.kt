@@ -353,7 +353,6 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         waitFor("the note") { node("retours_note_text") != null }
         act("ecris نص القائمة")
         val b = seen("retours_note_save")
-        val later = seen("remix_model_ask_later")
         act("touche ${b.center.x} ${b.top + b.height * share}")
         act("attends 1")
         return node("retours_note_text") == null

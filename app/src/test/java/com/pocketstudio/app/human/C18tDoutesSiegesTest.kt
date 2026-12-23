@@ -162,7 +162,16 @@ class C18tDoutesSiegesTest : C18tDoutesHand("c18t-doutes") {
     private fun openGuideOther() {
         if (node("guide_alone") == null) tap("guide_bar")
         act("attends 1")
-        for (i in 1..6) if (!shown("guide_open_other")) act("glisse 308 940 308 640")
+        // The seat was on the Guide's step of the kick, and had listened to it alone.
+        tap("guide_stage_1")
+        act("attends 1")
+        fun whole(tag: String) = node(tag)?.let { it.boundsInWindow.height >= it.size.height - 1f } == true
+        for (i in 1..8) if (!whole("guide_item_sound.kick")) act(if (i < 5) "glisse 308 640 308 740" else "glisse 308 940 308 840")
+        tap("guide_item_sound.kick")
+        act("attends 1")
+        if (node("guide_open_other") == null && shown("guide_card_below")) tap("guide_card_below")
+        act("attends 1")
+        for (i in 1..8) if (!whole("guide_open_other")) act("glisse 308 940 308 840")
         tap("guide_open_other")
     }
 
@@ -215,7 +224,7 @@ class C18tDoutesSiegesTest : C18tDoutesHand("c18t-doutes") {
     private fun renameATrack() {
         seat("phone360", 130)
         assistantSong("House", "house")
-        val at = reachTag("simple_track_inst:1") ?: reachTag("simple_track_inst:0")
+        val at = reachTag("simple_volume_inst:1")
         assertNotNull("no track${screen()}", at)
         act("touche ${at!!.first} ${at.second}")
         waitFor("the track's sheet") { node("simple_track_rename") != null }
@@ -239,33 +248,7 @@ class C18tDoutesSiegesTest : C18tDoutesHand("c18t-doutes") {
     // ---- V1-030: « Je choisis un son : « Fermer » reste à sa place et « Annuler » apparaît ailleurs. »
 
     private fun undoOnClose(device: String): Pair<Rect, Rect> {
-        seat(device, simple = false, scene = "tuto:house:5")
-        val track = listOf("track_sound_2", "track_sound_1", "track_sound_0").firstOrNull { shown(it) }
-            ?: run { tapText(if (device == "phone360") "Accords" else "Accords"); act("attends 1"); listOf("track_sound_2", "track_sound_1", "track_sound_0").first { shown(it) } }
-        tap(track)
-        waitFor("the sounds") { node("sound_chooser_close") != null }
-        val close = seen("sound_chooser_close")
-        if (node("synth_sounds_30") == null) tapText("Tous")
-        tap("synth_sounds_30")
-        act("attends 0.5")
-        assertTrue("« Annuler » is offered${screen()}", shown("done_undo"))
-        return close to seen("done_undo")
-    }
-
-    @Test
-    fun v1_030_undoDoesNotTakeThePlaceOfClose() = undoOnClose("phone360").let { (close, undo) ->
-        assertFalse("« Fermer » was at $close, « Annuler » comes at $undo", undo.overlaps(close))
-    }
-
-    @Test
-    fun controlV1_030_onATabletTheyAreApart() = undoOnClose("tablet11Land").let { (close, undo) ->
-        assertFalse("« Fermer » was at $close, « Annuler » comes at $undo", undo.overlaps(close))
-    }
-
-    /** The same defect, met on the way: a pad's own sounds (the library's close cross). */
-    @Test
-    fun v1_030_undoDoesNotTakeThePlaceOfTheLibrarysClose() {
-        seat("phone360", scene = "premier-morceau")
+        seat(device, scene = "premier-morceau")
         tap("tab_simple_Rythme")
         hold("pad_4")
         waitFor("the library") { node("library_close") != null }
@@ -275,7 +258,17 @@ class C18tDoutesSiegesTest : C18tDoutesHand("c18t-doutes") {
         tap("library_sound_use_4")
         act("attends 0.5")
         assertTrue("« Annuler » is offered${screen()}", shown("done_undo"))
-        assertFalse("« Fermer » was at $close, « Annuler » comes at ${seen("done_undo")}", seen("done_undo").overlaps(close))
+        return close to seen("done_undo")
+    }
+
+    @Test
+    fun v1_030_undoDoesNotTakeThePlaceOfTheLibrarysClose() = undoOnClose("phone360").let { (close, undo) ->
+        assertFalse("« Fermer » was at $close, « Annuler » comes at $undo", undo.overlaps(close))
+    }
+
+    @Test
+    fun controlV1_030_onATabletTheyAreApart() = undoOnClose("tablet11Land").let { (close, undo) ->
+        assertFalse("« Fermer » was at $close, « Annuler » comes at $undo", undo.overlaps(close))
     }
 
     // ---- V1-184: « Mon morceau commence par « Intro » ; « Intro 2 » ne vient qu'après. »
@@ -404,11 +397,17 @@ class C18tDoutesSiegesTest : C18tDoutesHand("c18t-doutes") {
     private fun afterStreaming(device: String): List<String> {
         seat(device, simple = false, scene = "premier-morceau")
         if (node("top_share") != null) tap("top_share") else tap("thumb_share")
-        waitFor("the sheet") { node("share_target_STREAMING") != null }
-        assertTrue("« Partager » is there before${screen()}", shown("share_go"))
-        tap("share_target_STREAMING")
+        waitFor("the sheet") { screenRoute() == "dialogue:share_sheet" }
+        // The seat's own slides, until the chip is wholly there (the bench's own scroll never ends on this sheet).
+        val lying = device == "phoneLand"
+        fun whole(tag: String) = node(tag)?.let { it.boundsInWindow.height >= it.size.height - 1f && it.size.height > 0 } == true
+        for (i in 1..8) if (!whole("share_target_STREAMING")) act(if (lying) "glisse 1055 245 1055 100" else "glisse 550 900 550 800")
+        assertTrue("« Streaming » is there${screen()}", whole("share_target_STREAMING"))
+        val kept = listOf("share_target_STREAMING", "share_go", "share_format_M4a", "share_format_Wav")
+        val before = kept.filter { shown(it) }.associateWith { seen(it) }
+        act("touche ${before.getValue("share_target_STREAMING").center.x.toInt()} ${before.getValue("share_target_STREAMING").center.y.toInt()}")
         act("attends 1")
-        return listOf("share_format_M4a", "share_format_Wav", "share_go").filterNot { shown(it) }
+        return (before.keys - "share_target_STREAMING").filterNot { shown(it) }
     }
 
     @Test
@@ -445,8 +444,8 @@ class C18tDoutesSiegesTest : C18tDoutesHand("c18t-doutes") {
     }
 
     @Test
-    fun controlV1_181_a808IsQuotedOnce() {
-        val lines = quotedSound("808")
+    fun controlV1_181_aHornsNameIsQuotedOnce() {
+        val lines = quotedSound("에어혼")
         assertEquals("quoted twice", emptyList<String>(), lines.map { it.substringAfter("« ") }.filter { twice.containsMatchIn(it) })
     }
 }

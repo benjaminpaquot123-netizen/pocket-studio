@@ -204,8 +204,6 @@ class CutModel(
         sc.copy(chosen = sc.chosen.filter { i -> sc.pieces.getOrNull(i)?.let { Triple(sc.stem, it.start, it.end) in ticked } == true })
     })
 
-    private fun tickedOnPurpose(i: Int): Boolean = pieces.getOrNull(i)?.let { Triple(stem, it.start, it.end) in ticked } == true
-
     /** The orange play head: where « Couper ici », « Début » and « Fin » act; a touch on the curve moves it. */
     var cursor by mutableLongStateOf(0L)
 

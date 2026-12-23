@@ -255,7 +255,9 @@ fun CutScreen(
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
                 model.stem == stem -> {
+                    // Refused, the menu goes back to what made the pieces still there.
                     model.applyAuto(mode, from, to, found)
+                    if (model.refused != null) model.mode = model.auto
                     note = refusalText(model.refused) ?: stopText(mode, found, to)
                 }
             }
@@ -303,7 +305,7 @@ fun CutScreen(
     }
 
     /** ↶: what was said goes; back on another stem, its sound stops as with the stem's own button. */
-    fun undo() {
+    fun takeBack() {
         note = null
         val shown = model.stem
         model.undo()
@@ -444,7 +446,7 @@ fun CutScreen(
                         // Tour 6, seat B a (A4): in « Phrases » the menus stay under the curve, out of the scroll (below).
                         // Tour 7, lot 2 D1 (pt-BR at 200 %): Início / Fim / Ouvir right under the curve, the menus after, so
                         // the curve and its three buttons are in view together.
-                        if (model.single && !bigText) AutoRow(model, finding, onUndo = ::undo, onAuto = { pick(it) })
+                        if (model.single && !bigText) AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                         if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
                             // Lot CODE-REMIX (v36), D1: the chip « ↓ N autres » knows where the tools are, to never sit on « Boucle ».
                             androidx.compose.foundation.layout.Box(if (hint != null) Modifier.onGloballyPositioned { hint.tools = it; hint.recount() } else Modifier) {
@@ -455,7 +457,7 @@ fun CutScreen(
                         // Tour 6, seat B a #A2 (a left thumb): in « Un bout » that fits without scrolling, « Voz / Batería /
                         // Bajo / Resto » go to the bottom of the controls (under the tools), in the lower third a one-handed
                         // left thumb reaches — the big curve above keeps them off the top, out of reach.
-                        if (model.single && bigText) AutoRow(model, finding, onUndo = ::undo, onAuto = { pick(it) })
+                        if (model.single && bigText) AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                         if (model.single && !bigText) StemChips(model, top = 0.dp) { note = null; actions.stop() }
                         if (foldOverview) OverviewFold { CutOverview(model, view, levels, it) }
                     }
@@ -474,7 +476,7 @@ fun CutScreen(
                         Column(Modifier.width(360.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = 8.dp)) {
                             Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 StemChips(model) { note = null; actions.stop() }
-                                AutoRow(model, finding, onUndo = ::undo, onAuto = { pick(it) })
+                                AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                                 if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
                                     ToolRow(model, actions, work) { note = it }
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
@@ -494,7 +496,7 @@ fun CutScreen(
                     // Tour 7, lot 2 D2 (2c #20, es, left thumb): « Voz / Batería / Bajo / Resto » under the menus, in the lower
                     // part a one-handed left thumb reaches (on top of the curve they were out of it), as in « Un bout ».
                     Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp)) {
-                        AutoRow(model, finding, onUndo = ::undo, onAuto = { pick(it) })
+                        AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                         if (!bigText) StemChips(model, top = 4.dp) { note = null; actions.stop() }
                     }
                     SendBar(model, actions, work, note, onSee = onSee, shelved = shelved, onWorkshop = onWorkshop, dismissShelved = { shelved = null }) { note = null }

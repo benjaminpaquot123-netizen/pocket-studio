@@ -167,6 +167,22 @@ class Cherche18RythmePlacePerdueTest {
         assertEquals(listOf("0:0", "0:1", "1:2"), heard(vm, 3) { if (it == 0) vm.setDrumBars(2) })
     }
 
+    @Test
+    fun aPartMadeLongerByItsNotesWhileItPlaysIsHeardWhole() {
+        val vm = playing(listOf(0, 1, 0, 1), 1)
+        vm.setFollowSong(false)
+        vm.showSceneToEdit(0)
+        assertEquals(listOf("0:0", "0:1", "1:2"), heard(vm, 3) { if (it == 0) vm.setNoteClipSteps(32) })
+    }
+
+    @Test
+    fun aPartMadeLongerByIts303WhileItPlaysIsHeardWhole() {
+        val vm = playing(listOf(0, 1, 0, 1), 1)
+        vm.setFollowSong(false)
+        vm.showSceneToEdit(0)
+        assertEquals(listOf("0:0", "0:1", "1:2"), heard(vm, 3) { if (it == 0) vm.setAcidBars(2) })
+    }
+
     /** The same length given by the part's number of times, a gesture that tells the engine at once. */
     @Test
     fun control_aPartRepeatedWhileItPlaysIsHeardWhole() {

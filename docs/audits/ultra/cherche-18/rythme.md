@@ -3583,13 +3583,13 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Si je remets le tempo comme avant dans la feuille, ↶ annule mon geste d'avant.
 - Test rouge : `Cherche18RythmeFeuilleTempoTest#aTempoTriedThenPutBackLeavesNothingToUndo` (témoin : `#control_aTempoChangedInTheSheetIsOneUndo`)
 
-### C18-rythme-452 (gêne) Allonger la batterie de la partie qui joue : le morceau passe à la suite à l'ancienne longueur
-- Écran : Rythme, longueur en mesures ; le morceau joue, « Rester sur ma scène ».
-- Gestes : Morceau A, B, A, B (une mesure chacune), ▶, « Rester sur ma scène », A à l'écran ; pendant la première mesure, passer la batterie de 1 à 2 mesures.
+### C18-rythme-452 (gêne) Allonger la batterie, les notes ou la 303 de la partie qui joue : le morceau passe à la suite à l'ancienne longueur
+- Écran : Rythme, Instruments ou Acide, longueur en mesures ; le morceau joue, « Rester sur ma scène ».
+- Gestes : Morceau A, B, A, B (une mesure chacune), ▶, « Rester sur ma scène », A à l'écran ; pendant la première mesure, passer la batterie (ou les notes, ou la 303) de 1 à 2 mesures.
 - Vu : La frise montre A sur deux mesures, mais B arrive au bout d'une seule. La place dans le morceau saute alors d'une mesure (mesure 3 affichée à la deuxième), et la suite avec elle.
-- Cause : `setDrumBars` (`rhythm/RhythmViewModel.kt:10922`) n'envoie que le motif ; la fin de la partie, armée avant sur l'ancienne longueur (`stageSongPart`, :4436), n'est pas renvoyée, alors que `setSongRepeats` le fait. Même fonction que 368 (la voix pas déplacée) et 319 (une seule lecture) : à réparer ensemble. Longueur des notes et de la 303 : écrites de même, non jouées ici.
+- Cause : `setDrumBars` (`rhythm/RhythmViewModel.kt:10922`), `setNoteClipSteps` (:8278) et `setAcidBars` (:10376) n'envoient que le motif ; la fin de la partie, armée avant sur l'ancienne longueur (`stageSongPart`, :4436), n'est pas renvoyée, alors que `setSongRepeats` le fait. Mêmes fonctions que 368 (la voix pas déplacée) et 319 (une seule lecture) : à réparer ensemble, au point commun.
 - Acceptation : Quand j'allonge la partie que j'entends, elle se joue en entier avant la suivante.
-- Test rouge : `Cherche18RythmePlacePerdueTest#aPartMadeLongerWhileItPlaysIsHeardWhole` (témoin : `#control_aPartRepeatedWhileItPlaysIsHeardWhole`)
+- Tests rouges : `Cherche18RythmePlacePerdueTest#aPartMadeLongerWhileItPlaysIsHeardWhole`, `#aPartMadeLongerByItsNotesWhileItPlaysIsHeardWhole`, `#aPartMadeLongerByIts303WhileItPlaysIsHeardWhole` (témoin : `#control_aPartRepeatedWhileItPlaysIsHeardWhole`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 

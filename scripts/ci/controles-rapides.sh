@@ -44,6 +44,8 @@ bash scripts/bench/test_garde_transverse.sh
 # Lot « rep-banc-restes-2 »: a head not pushed yet in this very list, and the Gradle launcher's watch on silent tests.
 bash scripts/bench/test_controles_rapides.sh
 bash scripts/bench/test_gradle_file.sh
+# Lot « rep-banc-traces »: the judge compiles an expression once a run, and its verdicts stay the plain ones.
+python3 -I scripts/bench/test_juge_rapide.py
 # Lot L03 (docs/lots/L03.md) and lot « file-rapide »: the rules the workflow itself must keep (one check per defect).
 python3 -I scripts/ci/garde-workflow.py
 # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's, or changes texts only.

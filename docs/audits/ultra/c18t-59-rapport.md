@@ -26,7 +26,7 @@ Les autres défauts sont prouvés dans `:project-model:test`, classes C18t59Bass
 
 Dans les lignes suivantes, « gêne » du tri = moyen et « détail » = mineur (mots admis par le portail).
 
-corrige: C18-rythme-348 | gravité: grave
+corrige: C18-rythme-348 | gravité: grave | rejeu impossible : trouvé par un test de recherche, aucun siège à rejouer, et le dossier des rejeux est hors de la liste de la fiche ; preuve rouge (57b512b0) puis vert (3baeff07) par C18t59Bass808Test#theBassOnThe808PadFollowsTheNewChords
 corrige: C18-rythme-349 | gravité: moyen
 corrige: C18-rythme-119 | gravité: moyen
 corrige: C18-rythme-203 | gravité: moyen

@@ -239,6 +239,7 @@ class C18tDoutesEcransTest {
             }
             show(LiveUi(currentStep = step, absoluteStep = step, songStep = index * 48 + step))
             row().let { now -> now.indices.firstOrNull { now[it] != rest[it] } ?: -1 }
+        }
     }
 
     @Test

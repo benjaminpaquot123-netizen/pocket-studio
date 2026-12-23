@@ -11,6 +11,7 @@ import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.currentSceneContent
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneLabel
+import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.track
 import com.pocketstudio.model.tuto.TutoChapter
 import com.pocketstudio.model.tuto.TutoChecks
@@ -282,6 +283,9 @@ class TutoController(
     private var heldBySong: Set<String> = emptySet()
     /** REP-TUTO-1, T12-11: the line saying which of the two (own music, example) is left to hear, as it was said. */
     private var leftToHear: String? = null
+
+    /** REP-TUTO-4, DIALOG-61: the line naming the part the step works in, as it was said ([elsewhere]). */
+    private var otherPart: String? = null
 
     /** The step whose « Suivant » already said what leaving it undone costs (the next touch lets it go). */
     private var skipSaid: String? = null
@@ -793,7 +797,24 @@ class TutoController(
         // Lot L01, TUTOA-29 (t9-14): the console moved a little and nothing said what to do; the folded line names the
         // ringed fader and the gesture (the user still makes it).
         val said = go?.strip?.let { ch -> stripName(project.value, ch) }?.takeIf { it != "?" }?.let { com.pocketstudio.model.i18n.tr(LOWER_STRIP, it) }
-        _ui.value = u.copy(bravo = false, open = false, made = said ?: u.made)
+        otherPart = if (said == null) elsewhere(u.current) else null
+        _ui.value = u.copy(bravo = false, open = false, made = said ?: otherPart ?: u.made)
+    }
+
+    /**
+     * REP-TUTO-4, DIALOG-61: the gesture of [step] belongs to another part of the song than the one shown: the line says
+     * which one (the part shown stays the user's choice). Null: it is made here, or that part does not exist yet.
+     */
+    private fun elsewhere(step: TutoStep): String? {
+        val p = project.value
+        val t = target ?: return null
+        val label = when {
+            !TutoPlay.inItsPart(step, p) -> TutoChecks.partsOf(step).firstOrNull { part -> p.allScenes.any { it.label.equals(part, ignoreCase = true) } }
+            TutoChecks.heldElsewhere(step, p, t) ->
+                p.allScenes.indices.firstOrNull { it != p.scene && !TutoChecks.heldElsewhere(step, p.switchScene(it), t) }?.let { p.allScenes[it].label }
+            else -> null
+        }?.takeIf { it.isNotBlank() } ?: return null
+        return com.pocketstudio.model.i18n.tr(OTHER_PART, com.pocketstudio.model.Scene.shownLabel(label))
     }
 
     /** The step's main button ([TutoUi.need]): what it needs, made in one undo step, then its screen. */
@@ -1279,6 +1300,11 @@ class TutoController(
         else if (_ui.value?.current?.id == u.current.id && (_ui.value?.need != need || _ui.value?.partEmpty != TutoPlay.emptyPart(p, need))) {
             _ui.value = _ui.value?.let { it.copy(need = need, partEmpty = TutoPlay.emptyPart(p, need), firstPart = it.firstPart || need != null) }
         }
+        // REP-TUTO-4, DIALOG-61: the step's part shown at last, the line that sent there is said no more.
+        if (otherPart != null && _ui.value?.current?.id == u.current.id && elsewhere(u.current) == null) {
+            if (_ui.value?.made == otherPart) _ui.value = _ui.value?.copy(made = null)
+            otherPart = null
+        }
         // Tour 6, seat Da-3: the cells all hit, only their softness missing, the panel folded: it opens once on its words
         // (« appui long dessus, puis « Doux » »), which say what is left to do.
         if (found.isEmpty() && _ui.value?.current?.id == u.current.id && softSaid != u.current.id && TutoChecks.onlySoftnessMissing(u.current, p, t)) {
@@ -1415,6 +1441,8 @@ class TutoController(
 
         /** « Je le fais » on a volumes step: the ringed fader, named, and the gesture to make. */
         internal const val LOWER_STRIP = "Glisse vers le bas le curseur entouré : « %s »."
+        /** REP-TUTO-4, DIALOG-61: where « Je le fais » works when that is not the part shown. */
+        internal const val OTHER_PART = "Ce geste se fait dans la partie « %s »."
 
         /** [made] as shown: a soft hint in the app's language of the moment, any other text as made. */
         fun shownMade(made: String?): String? = made?.let { if (it in SOFT_HINTS) com.pocketstudio.model.i18n.tr(it) else it }

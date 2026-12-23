@@ -228,3 +228,5 @@ filtre: rep barre-prise *Tour8KeyboardBigFontTest
 filtre: rep barre-prise *C18t10*
 filtre: rep barre-prise *RepT17MixBarHeightTest
 filtre: rep barre-prise *T11RRecordBarTest
+correction: eb672507e83c0f15dbd7fe062ea9bf464ebfc5e9 test seul : GuideViewModelTest lisait « mélodie », mot retiré exprès par C18T-01 ; il lit les deux formes du verdict (accord du chef)
+correction: 4662f976fca7e86d9360f2f08cfa743b096e41e7 purge des traductions orphelines laissées par les lots du paquet (purge-orphans.py, prévue par la fiche)

@@ -1,1 +1,9 @@
-{}
+{
+  "Toutes les parties de « Mon morceau », dans l'ordre.": "“Şarkım” içindeki tüm bölümler, sırasıyla.",
+  "Le morceau est vide : ajoute des parties dans « Mon morceau ».": "Şarkı boş: “Şarkım” içinde bölüm ekle.",
+  "1 point par temps": "Vuruş başına 1 nokta",
+  "Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.": "Tüm şarkı boyunca vuruş başına bir değer; noktadan noktaya kayar.",
+  "La chaîne pro est en place.": "Pro zincir yerinde.",
+  "Prêt pour le mastering : moins fort, c'est normal sans limiteur": "Mastering için hazır: daha kısık, limiter olmadan bu normal",
+  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "Mastering için hazır: tepeler sınırı aşıyor, limiter olmadan bu normal"
+}

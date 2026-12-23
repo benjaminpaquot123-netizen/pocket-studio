@@ -197,6 +197,11 @@ fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: 
     // Tour 9 L2 (F029): the effect just added from the list, brought into view (it lands above the list, often off screen).
     var added by remember(ch) { mutableIntStateOf(-1) }
     val used = inserts.indices.filter { inserts[it].effect != EffectType.NONE }
+    // C18-morceau-23: the open effect stays the open one when it, or the one beside it, moves (its slot changes, not the effect).
+    val moving = actions.copy(moveInsert = { c, from, to ->
+        actions.moveInsert(c, from, to)
+        open = when (open) { from -> to; to -> from; else -> open }
+    })
     val busy by actions.cpuBusy.collectAsState()
     val labels by actions.scenes.collectAsState()
     // C8: only the parts the song plays are offered (a part taken out of the song is not).
@@ -236,7 +241,7 @@ fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: 
                 InsertRow(
                     ch, i, pos, ins, open == i,
                     before = used.getOrNull(pos - 1), after = used.getOrNull(pos + 1),
-                    toggle = { open = if (open == i) -1 else i }, actions = actions,
+                    toggle = { open = if (open == i) -1 else i }, actions = moving,
                     removed = { if (open == i) open = -1 }, level = level,
                 )
             }

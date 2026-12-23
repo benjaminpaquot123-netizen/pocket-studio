@@ -35,12 +35,14 @@ class C18t16SimpleOutTest {
 
     @Test
     fun theLevelReplacesPressPlayAsSoonAsItSounds() {
+        // Each reading is a new array in a state, as the app gives it (rhythmVm.meters).
+        val read = androidx.compose.runtime.mutableStateOf(meters)
         compose.setContent {
-            PocketStudioTheme { SimpleMixScreen(SimpleMixUi("Essai", emptyList(), emptyMap(), 0f, false, null, null), { meters }, { noLoudness }, SimpleMixActions()) }
+            PocketStudioTheme { SimpleMixScreen(SimpleMixUi("Essai", emptyList(), emptyMap(), 0f, false, null, null), { read.value }, { noLoudness }, SimpleMixActions()) }
         }
         compose.waitForIdle()
         assertEquals("at rest", "Lance ▶", words())
-        meters[NativeEngine.METER_MASTER_IN] = 0.5f
+        read.value = meters.copyOf().also { it[NativeEngine.METER_MASTER_IN] = 0.5f }
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
         assertNotEquals("the song plays", "Lance ▶", words())

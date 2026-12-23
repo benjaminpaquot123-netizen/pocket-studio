@@ -1,1 +1,9 @@
-{}
+{
+  "Toutes les parties de « Mon morceau », dans l'ordre.": "「マイソング」のパートを全部、順番に。",
+  "Le morceau est vide : ajoute des parties dans « Mon morceau ».": "曲が空です。「マイソング」でパートを追加してね。",
+  "1 point par temps": "1拍に1ポイント",
+  "Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.": "曲全体で1拍に1つの値。ポイント間はなめらかに変化します。",
+  "La chaîne pro est en place.": "プロのチェーンが入っています。",
+  "Prêt pour le mastering : moins fort, c'est normal sans limiteur": "マスタリングの準備OK：音は小さめですが、リミッターなしでは普通です",
+  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "マスタリングの準備OK：ピークが上限を超えていますが、リミッターなしでは普通です"
+}

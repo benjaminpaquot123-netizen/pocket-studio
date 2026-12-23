@@ -112,9 +112,11 @@ class C18t16MixTest {
         compose.mainClock.advanceTimeBy(500)
         fun shot(tag: String) = compose.onNodeWithTag(tag).captureToImage().asAndroidBitmap()
         val still = shot("mix_fader_2")
+        // The card's background is a gradient: one shade out of 255 apart from one strip to the next is no meter.
+        fun apart(a: Int, b: Int) = listOf(16, 8, 0).any { kotlin.math.abs((a shr it and 0xFF) - (b shr it and 0xFF)) > 8 }
         fun diff(b: android.graphics.Bitmap): Int {
             var n = 0
-            for (x in 0 until minOf(b.width, still.width)) for (y in 0 until minOf(b.height, still.height)) if (b.getPixel(x, y) != still.getPixel(x, y)) n++
+            for (x in 0 until minOf(b.width, still.width)) for (y in 0 until minOf(b.height, still.height)) if (apart(b.getPixel(x, y), still.getPixel(x, y))) n++
             return n
         }
         assertTrue("control: a track that plays shows its level", diff(shot("mix_fader_1")) > 0)

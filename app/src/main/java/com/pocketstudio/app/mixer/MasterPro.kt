@@ -28,6 +28,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.audio.AudioDecoder
@@ -131,15 +134,40 @@ class MasterProController(
         if (_live.value.compare || _live.value.listen != NativeEngine.LISTEN_MASTER) setCompare(false)
     }
 
-    /** The master's chain in order, each stage in the master's slots (the effects already there kept). */
-    fun putChain() {
+    /**
+     * The master's chain in order, each stage in the master's slots. A stage already there is kept, switched on again
+     * if it was off (C18-morceau-25) and moved to its turn (C18-morceau-26: the order read is the order that plays);
+     * the user's other effects do not move. [wake] and [move] keep a stage's settings (the Mix's own actions);
+     * without them it starts again from its defaults.
+     */
+    fun putChain(
+        wake: ((slot: Int) -> Unit)? = null,
+        move: ((from: Int, to: Int) -> Unit)? = null,
+    ) {
         val master = project.value.mixer.master
-        val free = master.indices.filter { master[it].effect == EffectType.NONE }.toMutableList()
-        for (type in CHAIN) {
-            if (master.any { it.effect in stageTypes(type) }) continue
-            val slot = free.removeFirstOrNull() ?: break
-            setInsertType(Mixer.MASTER, slot, type)
+        // Where each stage already there stands, the one that plays first.
+        val at = CHAIN.mapNotNull { stage -> stageSlot(master, stage)?.let { stage to it } }.toMap().toMutableMap()
+        at.values.filter { master[it].bypass }.forEach { s -> if (wake != null) wake(s) else setInsertType(Mixer.MASTER, s, master[s].effect) }
+        val free = master.indices.filter { master[it].effect == EffectType.NONE }
+        val missing = CHAIN.filter { it !in at }.take(free.size)
+        val turns = (at.values + free.take(missing.size)).sorted()
+        val types = master.map { it.effect }.toMutableList()
+        val chain = CHAIN.filter { it in at || it in missing }.zip(turns)
+        for ((stage, to) in chain) {
+            val from = at[stage] ?: continue
+            if (from == to) continue
+            val here = types[from]
+            val there = types[to]
+            if (move != null) move(from, to) else {
+                setInsertType(Mixer.MASTER, from, there)
+                setInsertType(Mixer.MASTER, to, here)
+            }
+            types[from] = there
+            types[to] = here
+            at.entries.firstOrNull { it.value == to }?.setValue(from)
+            at[stage] = to
         }
+        for ((stage, slot) in chain) if (stage in missing) setInsertType(Mixer.MASTER, slot, stage)
         if (project.value.mixer.monoBassHz <= 0f) setMonoBass(DEFAULT_MONO_BASS)
     }
 
@@ -285,6 +313,21 @@ class MasterProController(
         /** The effects that count as [stage] (any EQ is the EQ). */
         fun stageTypes(stage: EffectType): Set<EffectType> = if (stage == EffectType.PARAM_EQ) setOf(EffectType.PARAM_EQ, EffectType.EQ) else setOf(stage)
 
+        /** Where [stage] stands on the master: the first one that works, else the first one switched off; null: absent. */
+        private fun stageSlot(master: List<Insert>, stage: EffectType): Int? {
+            val all = master.indices.filter { master[it].effect in stageTypes(stage) }
+            return all.firstOrNull { !master[it].bypass } ?: all.firstOrNull()
+        }
+
+        /** [stage] is on the master and works. */
+        fun inPlace(master: List<Insert>, stage: EffectType): Boolean = stageSlot(master, stage)?.let { !master[it].bypass } == true
+
+        /** [CHAIN] as it is listed: the stages in place in the order they play, an absent one at its own turn. */
+        fun shownChain(master: List<Insert>): List<EffectType> {
+            val playing = CHAIN.filter { inPlace(master, it) }.sortedBy { stageSlot(master, it) }.iterator()
+            return CHAIN.map { if (inPlace(master, it)) playing.next() else it }
+        }
+
         fun stageName(stage: EffectType): String = when (stage) {
             EffectType.PARAM_EQ -> tr("Égaliseur")
             EffectType.COMPRESSOR -> tr("Compresseur de bus (glue)")
@@ -300,6 +343,9 @@ data class MasterProActions(
     val live: StateFlow<MasterProLive> = MutableStateFlow(MasterProLive()),
     /** « Avancé » › the file's final form (ExportUi.pro). */
     val setExportOptions: (com.pocketstudio.app.export.ExportOptions) -> Unit = {},
+    /** « Mettre la chaîne pro »: a master effect switched on again, two of them swapped, their settings kept (null: the controller's own way). */
+    val wake: ((slot: Int) -> Unit)? = null,
+    val move: ((from: Int, to: Int) -> Unit)? = null,
 )
 
 /** « Avancé » under the master (Pro mode). [limiterGain]: the limiter's gain now (linear, the meters' [LIMITER_METER]). */
@@ -352,8 +398,10 @@ internal fun MasterProPanel(pro: MasterPro?, master: List<Insert>, monoBassHz: F
         ) {
             Text(tr("La chaîne du master, dans l'ordre"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
         }
-        MasterProController.CHAIN.forEachIndexed { i, stage ->
-            val there = master.any { it.effect in MasterProController.stageTypes(stage) && !it.bypass }
+        // C18-morceau-26: the stages in place are listed in the order they play, whatever the order they were put in.
+        val shown = MasterProController.shownChain(master)
+        shown.forEachIndexed { i, stage ->
+            val there = MasterProController.inPlace(master, stage)
             Text("${i + 1}. ${MasterProController.stageName(stage)} · " + if (there) tr("en place") else tr("absent"),
                 style = small, color = if (there) Neon.Acid else Neon.TextSecondary, modifier = Modifier.testTag("pro_stage_$i"))
         }
@@ -372,8 +420,13 @@ internal fun MasterProPanel(pro: MasterPro?, master: List<Insert>, monoBassHz: F
         ProSlider(value = p.attack, onValueChange = { c.setAttack((it * 20).roundToInt() / 20f) }, valueRange = 0.2f..1f, label = tr("Attaque"), valueText = tr("Attaque : %d %% du look-ahead", (p.attack * 100).roundToInt()), modifier = Modifier.testTag("pro_attack"))
         Text(releaseText(p.release), style = small)
         ProSlider(value = p.release, onValueChange = { c.setRelease((it * 4).roundToInt() / 4f) }, valueRange = 0.25f..4f, label = tr("Relâchement"), valueText = releaseText(p.release), modifier = Modifier.testTag("pro_release"))
-        OutlinedButton(onClick = c::putChain, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pro_chain")) {
+        OutlinedButton(onClick = { c.putChain(actions.wake, actions.move) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("pro_chain")) {
             Text(tr("Mettre la chaîne pro (réglages dans « Effets »)"))
+        }
+        // V1-045: the touch is answered beside the button (the stages' lines stand higher, often off screen).
+        if (shown == MasterProController.CHAIN && shown.all { MasterProController.inPlace(master, it) }) {
+            Text(tr("La chaîne pro est en place."), style = small, color = Neon.Acid,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("pro_chain_state"))
         }
         // 3. A/B and the reference at the same loudness.
         com.pocketstudio.ui.WithHelp(

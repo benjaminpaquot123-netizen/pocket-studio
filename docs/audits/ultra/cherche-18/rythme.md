@@ -3543,6 +3543,14 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Un son de 303 choisi garde son volume quand je rouvre le projet, même avant d'avoir écrit la ligne.
 - Test rouge : `Cherche18RythmeAcideBulleTest#aReadyMadeSoundKeepsItsVolumeWhenTheProjectIsReopened` (témoins : `#control_theOtherReadyMadeSoundsKeepTheirs`, `#control_withALineWrittenItKeepsIt`)
 
+### C18-rythme-447 (gêne) Couper en deux la partie qui joue, derrière la tête de lecture, fait revenir le morceau en arrière
+- Écran : Morceau, menu d'une partie ; fiche d'une partie, « Fill à la fin ».
+- Gestes : Morceau : A quatre fois, puis B. ▶ sur tout le morceau ; pendant la mesure 3, appui long sur la mesure 2, « Couper la partie à la mesure 2 ». Ou, pendant la mesure 4, « Fill à la fin » sur A.
+- Vu : À la barre suivante, le morceau rejoue les mesures 2 et 3 (entendu : 1, 2, 3, 2, 3, 4) ; avec le fill : 1, 2, 3, 4, 4, 5. Les sons et les courbes posés sur le morceau reviennent en arrière avec lui.
+- Cause : `splitSongPart` (`rhythm/RhythmViewModel.kt:4125-4143`) garde toujours la première moitié comme partie en cours (`followSongEdit`), même quand la lecture est déjà dans la seconde ; `stageSongPart` (`:4436-4467`) arme alors la suite sur une longueur déjà passée, et le moteur (`Engine.cpp:922-930`) y saute à la barre suivante. Même chose par `partIntent` et `followPlaybackAfterHistory` (`:11307`). Le commentaire de la fonction et `docs/DECISIONS.md:368` promettent que le morceau sonne pareil. La seconde moitié en cours, le moteur compte encore depuis le début de la première : armer à la longueur d'origine.
+- Acceptation : Quand je coupe en deux la partie qui joue, ou que je lui ajoute un fill, le morceau continue à sa place, où que soit la coupure.
+- Tests rouges : `Cherche18RythmeCouperEnLectureTest#cuttingThePartBehindThePlayheadDoesNotSendTheSongBack`, `#aFillAskedDuringThePartsLastBarDoesNotSendTheSongBack` (témoins : `#control_cuttingThePartAheadOfThePlayheadKeepsTheSongsPlace`, `#control_aFillAskedEarlierKeepsTheSongsPlace`, `#control_untouchedTheSongGoesOn`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3600,4 +3608,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 274 gênes, 140 détails, 22 soupçons
+Total : 27 graves, 275 gênes, 140 détails, 22 soupçons

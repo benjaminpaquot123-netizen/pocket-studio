@@ -2,7 +2,7 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-rythme-16`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`. Les lignes citées sont celles du code figé `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` : les retrouver par le nom de la fonction.
-Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (7bad2b8a9) et partir d'eux.
+Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (<sha>) et partir d'eux.
 **Après :** C18-RYTHME-13 (fichiers communs) ; REP-MORCEAU (Scenes, TimelineScreen) ; REP-T17-ANNULER (TimelineScreen) ; REP-T17-FEUILLES (Scenes). Un lot déjà entré ne compte plus.
 
 ## Défauts, dans l'ordre (rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)

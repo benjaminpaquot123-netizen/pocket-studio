@@ -2,7 +2,7 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-rythme-35`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`. Les lignes citées sont celles du code figé `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` : les retrouver par le nom de la fonction.
-Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (7bad2b8a9) et partir d'eux.
+Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (<sha>) et partir d'eux.
 **Après :** C18-RYTHME-33 (fichiers communs) ; C18-RYTHME-34 (fichiers communs) ; REP-ACCUEIL (SoundBrowser) ; REP-APPROOT (SoundBrowser) ; REP-ECOUTE (Project) ; REP-MORCEAU (Scenes) ; REP-RVM (RhythmViewModel) ; REP-T17-ANNULER (RhythmViewModel, SoundBrowser) ; REP-T17-FEUILLES (Scenes) ; REP-T17-PARTAGE (RhythmViewModel) ; REP-T17-PRISES (RhythmViewModel). Un lot déjà entré ne compte plus.
 
 ## Défauts, dans l'ordre (rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)

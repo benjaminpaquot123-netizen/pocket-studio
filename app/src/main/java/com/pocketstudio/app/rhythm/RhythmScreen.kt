@@ -2097,9 +2097,9 @@ internal fun AllPadsGrid(
                 for (col in 0 until project.stepsPerBar) {
                     val step = bar * project.stepsPerBar + col
                     val hit = l.hits[step]
-                    // n° 25: only a hit lights under the playhead; an empty cell never moves.
-                    val sounds = step == laneStep && hit != null
                     val owner = if (hit == null) l.covering(step) else null
+                    // n° 25: only a hit (or the triplet over the cell) lights under the playhead; an empty cell never moves.
+                    val sounds = step == laneStep && (hit != null || owner != null)
                     val light = com.pocketstudio.ui.rememberPadLight()
                     Box(
                         Modifier.weight(1f).height(22.dp).clip(RoundedCornerShape(3.dp))

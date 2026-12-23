@@ -1,8 +1,8 @@
 # REP-RESTES-B : relecture neuve
 
-relu : 53abb367cd9173d659f838bf4067032937e91494
+relu : eb9d839f11413510d62557822fda61d442ebb316
 
-Dernière tête de code : `9d62f67f`. Le commit suivant ne touche que le rapport et les décisions.
+Dernière tête de code du lot seul : `9d62f67f`. Le code a ensuite bougé par deux fusions, relues à part (section « Les fusions du paquet 49 »). Les numéros de lignes des constats 5 et 6 sont ceux d'avant ces fusions.
 
 Relecture faite seulement par lecture, en cinq passes sur la même branche, plus une copie des expressions de `LogTail.kt` en Python, hors du dépôt. Aucun Gradle, aucun test du projet, aucun téléphone ni émulateur : la copie ne prouve pas le comportement du moteur d'expressions d'Android. `eq/rep-t17-padlive` et l'intégration, contenues dans la branche, ne sont pas relues ici.
 
@@ -70,5 +70,24 @@ Par la copie en Python :
 - le coût des expressions de `f07892a6` : rien d'exponentiel ; le pire cas fabriqué (5 600 caractères) prend environ 2 s, un coût qui existait avant les corrections nées de la relecture. L'ajout de `9d62f67f` n'a pas été chronométré ; à la lecture, il s'arrête au premier « « » ou « » », donc sans risque visible.
 
 Non rejoué par cette relecture : les résultats des tests. L'auteur du lot les donne verts sur `9d62f67f` (105 tests ciblés, `garde-transverse.sh` avec 551 tests, self-test). Le pré-vol cité par le rapport date de `b3ed8c8b`. Les captures n'ont pas été regardées ici.
+
+## Les fusions du paquet 49
+
+Relecteur neuf, par lecture et comparaison git seulement, de `53abb367` à la tête relue : fusion de `eq/rep-t17-padlive-2` (`692d3076`), puis du paquet (`204f4b29`). Le code propre du paquet n'est pas relu ici.
+
+- **Conflit de `PadLiveScreen.kt` bien résolu.** Par rapport à la fusion automatique de git, seuls les deux endroits en conflit ont été réglés à la main. `PadLiveBottomRow` est identique, au caractère près, à celle de `ddcdae61`. `SOUNDS_LAND_MS` (T17-29) et `padWithRoom` (PADLIVE-2) sont gardés tous les deux.
+- **Rien de perdu ni de doublé.** Face à PADLIVE-2, le fichier n'ajoute que T17-29 et la rangée du bas ; face à `ddcdae61`, il n'ajoute que PADLIVE-2. L'ancien paramètre `twoTakes` de la rangée a disparu de ses trois appels ; debout comme couché, la ligne des deux prises n'a qu'un seul appel. Aucun import neuf n'est mort (`layout` sert à la ligne 1177).
+- **État Compose cohérent.** Le toucher retenu (`waiting`, ligne 499) vit dans les pads, composés sous une clé fixe : un changement de hauteur ne l'oublie pas.
+- **Deuxième fusion.** `PadLiveScreen.kt` n'y change pas : le paquet portait déjà la version de PADLIVE-2. Les autres fichiers de code et de test du lot sont inchangés depuis `53abb367`. Les lignes de journal arrivées avec le paquet n'écrivent aucun nom.
+- **Rapport.** Les cinq lignes « chemin: » pointent chacune un `@Test` existant, sans `@Ignore`. « fichiers: » couvre tous les fichiers hors `docs/` qui diffèrent du paquet.
+
+Constats de ce passage :
+
+8. **mineur** : le rapport ne donne aucun test joué sur le code fusionné. Sa section « Tests » s'arrête à `9d62f67f`, encore appelée « la dernière tête de code », et sa ligne « tests: » ne nomme ni `CaptureMatrix*`, ni `Lot6PadKeptBandTest`, ni `StillPadsEverywhereTest`, qui gardent la réparation PADLIVE-2. Les six `CaptureMatrix*` sont dans `garde-classes.txt`, pas les deux autres. À jouer sur la tête fusionnée.
+9. **mineur** : numéros de lignes décalés par la fusion. Dans `PadLiveScreen.kt`, 494 devient 499, 911 devient 961, 924 devient 976, 1210 devient 1267, 1278 devient 1335 ; le rapport cite encore 1278.
+
+**Hérité, hors du compte de ce verdict, mais grave et ouvert** : la fusion apporte à cette branche la régression de PADLIVE-2 (`29f13351`), des noms de pads coupés debout à 130, 150 et 200 % (`PadLiveScreen.kt:968`). Elle est déjà dans le paquet 49 et l'intégration, et son lot est rouvert (`EN-COURS.md`, 2026-12-23 13:56Z). Cette fusion ne la crée pas et ne la répare pas.
+
+Non vérifié : compilation, tests, captures. Les mesures de PADLIVE-2 ont été prises avec l'ancienne rangée du bas ; à la lecture, « Tout couper », inchangé, en fixe d'ordinaire la hauteur, donc celle des pads ne devrait pas bouger. Ce n'est pas mesuré.
 
 Verdict : 0 bloquant, 0 grave

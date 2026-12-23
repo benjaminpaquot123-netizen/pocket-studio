@@ -1214,12 +1214,8 @@ private fun keptWhy(name: String, why: Kept): String = when (why) {
 private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, pieces: Int?, onDelete: () -> Unit, onDismiss: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var usedBy by remember(set) { mutableStateOf(set.usedBy) }
-    var going by remember(set, pieces) { mutableStateOf(pieces) }
-    if (pieces == null) {
-        androidx.compose.runtime.LaunchedEffect(set) {
-            going = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { CutShelfStore.of(context).pieces(set.id).size }
-        }
-    }
+    // Known as the window opens (one small index, read once, kept in memory): the button never goes ahead of the sentence.
+    val going = remember(set, pieces) { pieces ?: CutShelfStore.of(context).pieces(set.id).size }
     // The open project, as its file names it (C18-remix-205: it is « le morceau ouvert » already); "" until read.
     var openName by remember { mutableStateOf<String?>("") }
     // C18-remix-89: taken out of the project as asked, the song is free as soon as the project is saved: followed on disk.
@@ -1256,13 +1252,11 @@ private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, pieces: Int?, on
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(tr("Les pistes séparées de « %s » seront effacées. Pour les retrouver, il faudra séparer la chanson à nouveau.", set.name))
                     // C18-remix-90: a piece without its song has no sound left: said, then it goes with it.
-                    going?.takeIf { it > 0 }?.let { n -> Text(tr("Ses bouts de l'atelier partiront avec elle : %d.", n), color = Neon.Amber) }
+                    if (going > 0) Text(tr("Ses bouts de l'atelier partiront avec elle : %d.", going), color = Neon.Amber)
                 }
             },
             confirmButton = {
-                TextButton(onClick = { onDismiss(); onDelete() }, enabled = going != null, modifier = Modifier.testTag("delete_stems_confirm")) {
-                    Text(tr("Supprimer"), color = if (going != null) Neon.RedText else androidx.compose.ui.graphics.Color.Unspecified)
-                }
+                TextButton(onClick = { onDismiss(); onDelete() }, modifier = Modifier.testTag("delete_stems_confirm")) { Text(tr("Supprimer"), color = Neon.RedText) }
             },
             dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Annuler")) } },
             modifier = Modifier.testTag("delete_stems_dialog"),

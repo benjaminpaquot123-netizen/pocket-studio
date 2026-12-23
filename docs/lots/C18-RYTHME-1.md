@@ -2,7 +2,7 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-rythme-1`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`. Les lignes citées sont celles du code figé `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` : les retrouver par le nom de la fonction.
-Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (8179e287d27ac7ee3f6e57ed2e4b20fd54705c5c) et partir d'eux.
+Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (f4d5173e09fb2a745ef757126351c3e84255485f) et partir d'eux.
 **Après :** REP-ASSISTANT (StarterWizard) ; REP-ECOUTE (Project) ; REP-MORCEAU (Scenes) ; REP-RVM (Notes) ; REP-T17-FEUILLES (Scenes) ; REP-T17-SONS (Harmony, StarterWizard, Tracks). Un lot déjà entré ne compte plus.
 ## Défauts, dans l'ordre (rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
 1. **C18-rythme-02** (gêne) Décaler un pad garde tous ses coups dans sa boucle ; le premier va sur le dernier pas de sa boucle. Où : PM/Project.kt:327-328, `rotate` tourne sur `steps`, pas sur la boucle du pad (`loopSteps`). Test : `Cherche18RythmePadsTest#shiftingAPadWithItsOwnLoopKeepsEveryHitHeard`.

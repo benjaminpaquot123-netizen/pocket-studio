@@ -77,6 +77,22 @@ class C18t02PisteAudioTest {
         assertEquals("« Jeter la prise » removes it", 1, removed)
     }
 
+    /** The question goes with the take it was about: one that ended by itself leaves nothing for the next recording. */
+    @Test
+    fun theQuestionDoesNotComeBackOnTheNextTake() {
+        val running = AudioTracksUi(listOf(AudioTrack(0, "Voix")), recording = com.pocketstudio.app.rhythm.AudioRecordingUi(0, waiting = false, seconds = 25f))
+        val ui = mutableStateOf(running)
+        show({ ui.value })
+        compose.onNodeWithContentDescription("Options de Voix").performScrollTo().performClick()
+        compose.onNodeWithText("Supprimer la piste (Annuler possible)").performClick()
+        compose.onNodeWithText("Jeter cette prise ?").assertExists()
+        ui.value = AudioTracksUi(listOf(AudioTrack(0, "Voix", clip = clip("a.wav", 1))))
+        compose.waitForIdle()
+        ui.value = running
+        compose.waitForIdle()
+        compose.onNodeWithText("Jeter cette prise ?").assertDoesNotExist()
+    }
+
     /**
      * V1-032: « Arrêter et garder » on a small screen: the take kept is in sight (the « Enregistrer sur » card comes back
      * above the tracks and pushed it under the fold).

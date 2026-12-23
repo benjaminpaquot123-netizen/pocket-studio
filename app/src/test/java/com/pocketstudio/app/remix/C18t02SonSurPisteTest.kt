@@ -170,12 +170,11 @@ class C18t02SonSurPisteTest {
     fun theTakePlayingStaysInTheTakesUnderASoundFile() {
         val (vm, id) = two()
         val playing = vm.audio(id).clip!!
-        val said = vm.notice.value
         vm.importAudio(id, phoneFile(2))
         until("the file never came: ${vm.sampleTask.value}") { vm.audio(id).clip!!.file != playing.file }
         pass(300)
         val takes = vm.audio(id).takesInOrder().map { it.first.file }
-        assertTrue("take ${playing.take} still in the takes (${takes.size} left), or said: ${vm.notice.value}", playing.file in takes || vm.notice.value != said)
+        assertTrue("take ${playing.take} still in the takes (${takes.size} left; said: ${vm.notice.value})", playing.file in takes)
     }
 
     @Test

@@ -71,6 +71,16 @@ class C18t02TakesTest {
     }
 
     @Test
+    fun aLoopNudgedByHandKeepsItsLengthWhenItsFirstBarIsSungAgain() {
+        // The loop starts on its bar, 20 ms late by hand: the 20 ms put before it are no new bar (a silent one each turn).
+        val old = AudioClip("a.wav", "a", 2.0, start = 0, loopSteps = 16, bpm = 120.0, offsetMs = 20f)
+        val c = song(AudioTrack(1, "V", clip = old)).withPassage(punched(old), old, "w.wav", 2.02, 0.02).audioTracks.single().clip!!
+        assertEquals(0, c.start)
+        assertEquals(0f, c.offsetMs, 1e-3f)
+        assertEquals(16, c.loopSteps)
+    }
+
+    @Test
     fun aPassageGoesIntoTheVoiceItWasSungFor() {
         val old = voice(0)
         fun base(clip: AudioClip?) = song(AudioTrack(1, "V", clip = clip)).passageBase(punched(old))?.file
@@ -88,6 +98,7 @@ class C18t02TakesTest {
         val t = p.withTakes(listOf(late)).audioTracks.single()
         assertEquals("newer.wav", t.clip?.file)
         assertEquals(listOf("late.wav"), t.otherTakes.map { it.file })
+        assertEquals("a number no other take has", 4, t.otherTakes.single().take)
         assertEquals("read twice, once in the takes", t, p.withTakes(listOf(late, late)).audioTracks.single())
     }
 

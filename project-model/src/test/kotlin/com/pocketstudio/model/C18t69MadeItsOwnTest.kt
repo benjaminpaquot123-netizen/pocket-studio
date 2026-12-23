@@ -81,6 +81,43 @@ class C18t69MadeItsOwnTest {
         assertTrue("the other part moved", 7 !in e.drumsOf(0).lanes[kick].hits)
     }
 
+    /** Two bars of drums that start on their second bar (a part cut in two) at energy 4: made its own, it starts on that bar still. */
+    @Test
+    fun aPartAtEnergyFourThatStartsOnItsSecondBarStillDoes() {
+        val p = Project(drums = DrumPattern(steps = 32).toggle(kick, 0).toggle(snare, 20)).sanitized().renameScene(0, "Drop")
+            .copy(song = listOf(SongPart(0, bars = 3, from = mapOf(SongPart.DRUMS to 1)))).sanitized().withPartEnergy(0, 4).sanitized()
+        assertEquals("control: it starts on its second bar", 1, p.song[0].from[SongPart.DRUMS])
+        val v = p.variationOfPart(0).sanitized()
+        assertTrue("its drums are its own", SongPart.DRUMS !in v.song[0].play)
+        assertEquals("its drums moved by a bar", 1, v.song[0].from[SongPart.DRUMS])
+    }
+
+    private fun with808(): Project =
+        Project(padVoices = mapOf(1 to PadVoice(PadVoice.BASS_808)), drums = DrumPattern().toggle(kick, 0).toggle(1, 0).toggle(1, 14).toggle(snare, 4)).sanitized()
+            .renameScene(0, "Drop").copy(song = listOf(SongPart(0, 4))).sanitized()
+
+    /** « 2 », « 3 », « 2 »…: one layer, not a new scene each time. */
+    @Test
+    fun goingBackAndForthTakesOneSceneOnly() {
+        for (level in listOf(2, 4)) {
+            var p = with808().withPartEnergy(0, level).sanitized()
+            val scenes = p.allScenes.count { it.label.isNotBlank() }
+            repeat(4) { p = p.withPartEnergy(0, 3).sanitized().withPartEnergy(0, level).sanitized() }
+            assertEquals("« $level » takes a scene each time", scenes, p.allScenes.count { it.label.isNotBlank() })
+            assertEquals(level, p.partEnergy(0))
+        }
+    }
+
+    /** A fill at « 2 · + basse » (its 808 alone) is still the fill of its part. */
+    @Test
+    fun aFillAtEnergyTwoIsStillAFill() {
+        val p = with808().fillAtEnd(0, null).sanitized().withPartEnergy(1, 2).sanitized()
+        assertTrue("control: the 808 alone", p.drumsOf(1).lanes.withIndex().all { (i, l) -> i == 1 || l.hits.isEmpty() } && p.drumsOf(1).lanes[1].hits.isNotEmpty())
+        assertTrue("no longer a fill", p.isFillPart(p.song[1]))
+        assertTrue("a second fill is offered", p.endsOnFill(0))
+        assertEquals("the break plays the fill's bar", beat(p, 0), beat(p.breakAfter(1), 2))
+    }
+
     /** At « 2 » with the 808 alone, « 3 » brings back the drums of the part made its own, those written since too. */
     @Test
     fun aPartOnThe808AloneMadeItsOwnGetsItsDrumsBack() {

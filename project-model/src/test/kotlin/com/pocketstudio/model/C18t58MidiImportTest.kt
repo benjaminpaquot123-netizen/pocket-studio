@@ -144,4 +144,13 @@ class C18t58MidiImportTest {
         assertEquals(32, p.drums.steps)
         assertEquals(listOf(0, 15, 16), p.drums.lanes.flatMap { it.hits.keys }.sorted())
     }
+
+    /** A roll of two or three hits on the last step, played a little late: its bar is still one bar. */
+    @Test
+    fun aBarEndingOnALateRollStaysOneBar() {
+        for (hits in listOf(listOf(369, 381), listOf(363, 371, 379))) {
+            val file = MidiFile.Content((listOf(0) + hits).map { MidiNote(9, 42, it, 6, 100) }, null)
+            assertEquals("$hits", 16, MidiFile.importInto(Project(), file).drums.steps)
+        }
+    }
 }

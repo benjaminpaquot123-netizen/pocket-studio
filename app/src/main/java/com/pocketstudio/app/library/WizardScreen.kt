@@ -38,6 +38,7 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.getValue
@@ -229,6 +230,10 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
             // From the third step on, closing loses real choices: asked first.
             var confirmClose by rememberSaveable { mutableStateOf(false) }
             val total = wizardStepCount(ui)
+            // V1-106: the styles are searched from a button above the families; in larger text, from a magnifier beside the ✕,
+            // which takes no height (the button pushed the first families off the screen).
+            val searchAtTop = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.1f
+            var searching by rememberSaveable(ui.step) { mutableStateOf(false) }
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(tr("Fais-moi un morceau"), style = MaterialTheme.typography.titleLarge)
@@ -237,6 +242,11 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                         if (style == null) tr("Étape 1 : choisis un style") else tr("Étape %d sur %d", ui.step + 1, total) + " · ${tr(style.name)}",
                         style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("wizard_step"),
                     )
+                }
+                if (searchAtTop && ui.current == StarterWizard.Step.Style) {
+                    IconButton(onClick = { searching = !searching }, modifier = Modifier.testTag("wizard_style_search_open")) {
+                        Icon(Icons.Filled.Search, contentDescription = tr("Chercher un style"), tint = if (searching) Neon.Cyan else Neon.TextPrimary)
+                    }
                 }
                 IconButton(
                     onClick = { if (ui.step >= CONFIRM_CLOSE_FROM) confirmClose = true else actions.close() },
@@ -308,7 +318,7 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                     ) { Text(if (ui.creating) tr("Préparation…") else tr("Créer tout de suite avec les choix conseillés"), textAlign = TextAlign.Center) }
                 }
                 when (val current = ui.current) {
-                    StarterWizard.Step.Style -> StyleStep(ui.styleId, chosenIn, { chosenIn = it }, chosenCard, packs, actions, room = Modifier.weight(1f, fill = false))
+                    StarterWizard.Step.Style -> StyleStep(ui.styleId, chosenIn, { chosenIn = it }, chosenCard, packs, actions, searching, { searching = it }, searchAtTop, room = Modifier.weight(1f, fill = false))
                     StarterWizard.Step.Mood -> {
                         LengthChoice(ui, style!!, actions)
                         MoodStep(style, ui.mood, packs, actions)
@@ -412,36 +422,46 @@ private fun StepProgress(step: Int, total: Int) {
 @Composable
 private fun StyleStep(
     chosen: String?, chosenIn: String?, setChosenIn: (String?) -> Unit, chosenCard: BringIntoViewRequester,
-    packs: PacksUi, actions: WizardActions, room: Modifier,
+    packs: PacksUi, actions: WizardActions, searching: Boolean, setSearching: (Boolean) -> Unit, searchAtTop: Boolean, room: Modifier,
 ) {
-    var said by remember { mutableStateOf(0) }
-    Text(
-        tr("Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer.") + " " +
-            tr("Touche une carte pour lire sa description, ▶ pour l'écouter."),
-        style = MaterialTheme.typography.bodyMedium,
-        modifier = Modifier.onSizeChanged { said = it.height },
-    )
-    // Every card says « 174 BPM »: the word explained once, above them (Mode simple).
-    PlainWordsLines("BPM")
-    // V1-106: a style found by its name, whatever its family.
-    var query by rememberSaveable { mutableStateOf("") }
-    // F11 (DIALOG-123): the families lower, within the thumb's reach of a phone held in one hand; the words stay under
-    // the title (V1-141), and the space goes when the page, or a longer text, leaves none.
-    if (query.isBlank()) {
+    // V1-106: a style found by its name, whatever its family. The field takes the place of the first words.
+    var query by rememberSaveable(searching) { mutableStateOf("") }
+    if (searching) {
+        val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+        androidx.compose.runtime.LaunchedEffect(Unit) { focus.requestFocus() }
+        OutlinedTextField(
+            value = query, onValueChange = { query = it }, singleLine = true,
+            placeholder = { Text(tr("Chercher un style")) },
+            leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+            trailingIcon = {
+                IconButton(onClick = { setSearching(false) }, modifier = Modifier.testTag("wizard_style_search_clear")) {
+                    Icon(Icons.Filled.Close, contentDescription = tr("Effacer"))
+                }
+            },
+            modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("wizard_style_search"),
+        )
+    } else {
+        var said by remember { mutableStateOf(0) }
+        Text(
+            tr("Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer.") + " " +
+                tr("Touche une carte pour lire sa description, ▶ pour l'écouter."),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.onSizeChanged { said = it.height },
+        )
+        // Every card says « 174 BPM »: the word explained once, above them (Mode simple).
+        PlainWordsLines("BPM")
+        // F11 (DIALOG-123): the families lower, within the thumb's reach of a phone held in one hand; the words stay under
+        // the title (V1-141), and the space goes when the page, or a longer text, leaves none.
         val left = THUMB_ROOM - with(androidx.compose.ui.platform.LocalDensity.current) { said.toDp() }
-        androidx.compose.foundation.layout.Spacer(room.height(left.coerceAtLeast(0.dp)))
+        if (left > 0.dp) androidx.compose.foundation.layout.Spacer(room.height(left))
+        if (!searchAtTop) OutlinedButton(
+            onClick = { setSearching(true) }, shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("wizard_style_search_open"),
+        ) {
+            Icon(Icons.Filled.Search, contentDescription = null, modifier = Modifier.padding(end = 8.dp))
+            Text(tr("Chercher un style"), modifier = Modifier.weight(1f))
+        }
     }
-    OutlinedTextField(
-        value = query, onValueChange = { query = it }, singleLine = true,
-        placeholder = { Text(tr("Chercher un style")) },
-        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-        trailingIcon = {
-            if (query.isNotEmpty()) IconButton(onClick = { query = "" }, modifier = Modifier.testTag("wizard_style_search_clear")) {
-                Icon(Icons.Filled.Close, contentDescription = tr("Effacer"))
-            }
-        },
-        modifier = Modifier.fillMaxWidth().testTag("wizard_style_search"),
-    )
     // The card opened to be read (the chosen style's when coming back).
     var open by rememberSaveable { mutableStateOf(chosen) }
     // [family]: where the card stands (null: among the results of the search).

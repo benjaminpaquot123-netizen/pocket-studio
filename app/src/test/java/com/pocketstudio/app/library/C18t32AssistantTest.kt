@@ -196,8 +196,8 @@ class C18t32AssistantTest {
         val text = compose.onNode(hasText("Choisis un style", substring = true) and hasText("Touche une carte", substring = true)).getUnclippedBoundsInRoot().top
         assertTrue("a hole of ${text - title} under the title", text - title <= 40.dp)
         val words = compose.onNode(hasText("Choisis un style", substring = true) and hasText("Touche une carte", substring = true)).getUnclippedBoundsInRoot()
-        val families = compose.onNodeWithTag("wizard_family_Techno").getUnclippedBoundsInRoot().top
-        assertTrue("words and space take ${families - words.top}", families - words.top <= 190.dp)
+        val search = compose.onNodeWithTag("wizard_style_search_open").getUnclippedBoundsInRoot().top
+        assertTrue("words and space take ${search - words.top}", search - words.top <= 190.dp)
     }
 
     /** V1-139: « Annuler », then nothing to choose comes under the finger; nor when the download ends by itself. */

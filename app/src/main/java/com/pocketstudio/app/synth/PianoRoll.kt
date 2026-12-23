@@ -502,9 +502,10 @@ fun PianoRoll(
         if (words.news) { kotlinx.coroutines.delay(8_000); said = null }
     }
     val duplicate: (Set<Note>) -> Unit = { chosen ->
-        val copied = NoteEdits.duplicate(clip, chosen)
+        // What is said is about the notes as they are laid down (a copy may shorten a note of its pitch, or be shortened).
+        val copied = NoteEdits.duplicate(clip, chosen).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
         sayPlace(copied)
-        if (copied.selection.isNotEmpty()) apply(laidDown(clip, copied), null)
+        if (copied.selection.isNotEmpty()) apply(copied, null)
     }
     val chipColors = pillColors()
     val hScroll = rememberScrollState()

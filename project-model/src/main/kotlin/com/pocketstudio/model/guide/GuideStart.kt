@@ -118,7 +118,7 @@ object GuideStart {
         val heard = !muted(LiveSlots.REMIX_CHANNEL) && stem != null && !stem.mute && stem.volume > 0f && (stem.solo || p.remix.stems.none { it.solo })
         if (heard && p.remix.setId != null && stem?.clips?.isEmpty() != true) return true
         if (heard && p.remix.cells.any { it.stem == DRUMS_STEM || it.stem == RemixCell.WHOLE }) return true
-        return p.audioTracks.any { t -> !muted(AudioTrack.mixerChannel(t.id)) && t.clip?.let { c -> listOf(t.name, c.name).any { (DefaultNames.french(it) ?: it).startsWith("Batterie ") } } == true }
+        return p.audioTracks.any { t -> !muted(AudioTrack.mixerChannel(t.id)) && t.clip?.let { c -> listOf(t.name, c.name).any { "${DefaultNames.french(it) ?: it} ".startsWith("Batterie ") } } == true }
     }
 
     private fun noted(p: Project): List<Pair<String, List<Int>>> {

@@ -349,8 +349,9 @@ fun GuidePanel(
         // the mix's faders stay whole above the panel (Coquille7GuideOnMixTest).
         val line = outside.indexOfFirst { it.layoutId == WAYS_OUT_ID }.let { if (it < 0) 0 else others[it].height }
         val ways = if (height == null) 0 else (line * ((TALL_PANEL - height) / (TALL_PANEL - SHORT_PANEL)).coerceIn(0f, 1f)).toInt()
-        // In large text the ways out alone would take nearly all of it: the card keeps [CARD_MIN], the panel grows by what is missing.
-        val wanted = if (height != null) (height.roundToPx() - bar - ways).coerceAtLeast(CARD_MIN.roundToPx()) else room
+        // In large text the ways out alone would take nearly all of it: the card keeps [CARD_MIN], the panel grows by what is
+        // missing; without them (the song being read) the panel is as low as asked.
+        val wanted = if (height != null) (height.roundToPx() - bar - ways).coerceAtLeast(if (line > 0) CARD_MIN.roundToPx() else 0) else room
         val scroll = measurables.first { it.layoutId == SCROLL_ID }
         // Unbounded and no height asked (never so today): the scroll part takes its own height rather than an infinite one.
         val scrollHeight = if (wanted == Int.MAX_VALUE) scroll.maxIntrinsicHeight(constraints.maxWidth)

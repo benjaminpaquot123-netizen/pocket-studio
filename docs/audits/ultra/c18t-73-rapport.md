@@ -46,6 +46,8 @@ Choix et limites : `docs/decisions/c18t-73.md`. Ce qu'on verra de nouveau : un s
 
 Les endroits prouvés sur le modèle seulement (vider la copie d'une basse, baisse sous le kick, boutons MIDI et volume de départ d'une piste supprimée) n'ont pas de ligne « chemin: » : leurs tests sont dans `project-model`.
 
+À jouer par le testeur neuf pour 285 et 403 : les sièges proposés 2-Ce et 3-Ee du tour 18 demandent ces gestes.
+
 ## Pas vérifié
 
 Rien n'a été écouté : la baisse sous le kick est prouvée par la présence de la piste dans le bus, pas à l'oreille. Aucun clavier MIDI branché. Aucun essai sur un téléphone.
@@ -60,8 +62,8 @@ chemin: Morceau, une piste ajoutée après la suppression de la première | test
 chemin: Mixer, un effet remplacé et son bouton MIDI | test: C18t73MidiKnobTest#theKnobOfAReplacedEffectLeavesTheNewOneAlone
 chemin: Panneau du clavier et nom du son de la piste | test: C18t73SoundNameTest#theKeyboardPanelNamesTheSoundAsThePadDoes
 
-corrige: C18-rythme-285 | gravité: grave | rejeu impossible : le défaut est dans le modèle (lien entre pistes jugé au nom), aucun siège du banc ne duplique puis vide une basse, et `rejeux/` est hors des fichiers de la fiche ; prouvé rouge puis vert par C18t73CopyTest
-corrige: C18-rythme-403 | gravité: grave | rejeu impossible : le défaut est dans le modèle (lien entre pistes jugé au nom), aucun siège du banc ne duplique puis vide une basse, et `rejeux/` est hors des fichiers de la fiche ; prouvé rouge puis vert par C18t73CopyModelTest
+corrige: C18-rythme-285 | gravité: grave | rejeu impossible : le défaut est dans le modèle (lien entre pistes jugé au nom), aucun journal ni rejeu gardé dans le dépôt ne duplique puis vide une basse, et `rejeux/` est hors des fichiers de la fiche ; prouvé rouge puis vert par C18t73CopyTest
+corrige: C18-rythme-403 | gravité: grave | rejeu impossible : le défaut est dans le modèle (lien entre pistes jugé au nom), aucun journal ni rejeu gardé dans le dépôt ne duplique puis vide une basse, et `rejeux/` est hors des fichiers de la fiche ; prouvé rouge puis vert par C18t73CopyModelTest
 corrige: C18-rythme-62 | gravité: moyen
 corrige: C18-rythme-107 | gravité: moyen
 corrige: C18-rythme-176 | gravité: moyen

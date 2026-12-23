@@ -1,0 +1,13 @@
+# C18T-DOUTES : les 55 doutes du tri, joués un par un
+
+Code testé : `ddcdae6119ab8c917058e1a718a624fdfd34ed0f` (`eq/base-c18t`). Rapport en cours, miettes au fil de l'eau.
+
+## Miettes (rejeux des sièges, avant les tests)
+
+- V1-046 : couché, `scene_name_field` mesure 768 x 18 px (12 dp de haut) ; le mot tapé ne se voit pas.
+- V1-169 : depuis Clavier, fermer `pad_sheet` mène à Rythme.
+- V1-235 : « Renommer » : texte choisi mais champ sans curseur, rien ne s'écrit.
+- V1-181 : guillemets doublés dans la phrase du clavier entier.
+- V1-030 : `sound_chooser_close` [407,78,516,138] puis `done_undo` [398,84,516,144] : même place.
+- V1-194 : `part_bars_*` : « 16 mes » sans sa fin à 130 % sur 392 dp (tuto acid techno, chapitre 7).
+- V1-216 : « Streaming » touché, couché : formats et « Partager » sortent de l'écran.

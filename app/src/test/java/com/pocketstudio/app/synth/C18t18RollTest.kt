@@ -175,7 +175,7 @@ class C18t18RollTest {
     @Test
     fun everyButtonOfTheChosenNotesHasASpokenName() {
         val notes = listOf(Note(0, t, 60), Note(t, t, 64))
-        show(notes, selection = notes.toSet(), steps = 32, harmony = Harmony(0, Scale.Major))
+        show(notes, selection = notes.toSet(), steps = 32, harmony = Harmony(0, Scale.Major), panel = true)
         compose.onNodeWithTag("sel_up").assertExists()
         val mute = compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().map { n ->
             (n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() + n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text }).joinToString(" ")
@@ -228,6 +228,8 @@ class C18t18RollTest {
         val notes = listOf(Note(224 * t, 2 * t, 72), Note(240 * t, 2 * t, 74))
         show(notes, selection = notes.toSet(), steps = 256)
         clickFar("sel_copy")
+        // Two bars on the last one: left to itself, « Coller » takes bars in sight where all of it fits.
+        clickFar("roll_bar_15")
         clickFar("sel_paste")
         assertTrue("nothing says the loop is at its longest", said("longueur maximale") > 0)
         assertEquals("asks for what cannot be done", 0, said("allonge la boucle"))

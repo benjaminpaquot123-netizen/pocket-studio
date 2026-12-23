@@ -115,7 +115,8 @@ val Project.styleFamily: String? get() = style?.let { StarterWizard.style(it)?.f
 /** How many parts of the song play the scene of part [index] (this one included; 0: no such part). */
 fun Project.partPlayedTimes(index: Int): Int {
     val s = song.getOrNull(index)?.scene ?: return 0
-    return song.count { it.scene == s || it.play.containsValue(s) }
+    // A voice or a passage of the song kept from the scene is not changed by editing it.
+    return song.count { part -> part.scene == s || part.play.any { (key, at) -> at == s && key != SongPart.REMIX && !key.startsWith("audio:") } }
 }
 
 /** The first slot free for a new scene (empty, unnamed, not shown, no take, not in the song), or null when all are taken. */
@@ -196,9 +197,10 @@ fun Project.partBar(index: Int): Int = songStepOf(index) / stepsPerBar
 fun Project.partBars(index: Int): Int = (partSteps(song[index]) / stepsPerBar).coerceAtLeast(1)
 
 /** True when [part]'s drums play a one-bar « Fill » or « Crash » scene (at energy 4 « Fill + »): a piece cut from a part, not its loop. */
-private fun Project.isDrumBrick(part: SongPart): Boolean =
-    part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.removeSuffix(Scene.ENERGY_SUFFIX) }
-        .let { it == PartIntents.FILL_LABEL || it == DrumArrangement.CRASH_LABEL }
+private fun Project.isDrumBrick(part: SongPart): Boolean {
+    val drums = part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it) }?.takeIf { it.drums.steps <= stepsPerBar } ?: return false
+    return drums.label.removeSuffix(Scene.ENERGY_SUFFIX).let { it == PartIntents.FILL_LABEL || it == DrumArrangement.CRASH_LABEL }
+}
 
 /**
  * Part [index] as a part made from it sounds: itself, or for a fill's or a crash's bar the same with the drums
@@ -208,7 +210,9 @@ fun Project.partToFollow(index: Int): SongPart {
     val part = song[index]
     if (!isDrumBrick(part)) return part
     val around = song.take(index).asReversed().takeWhile { it.scene == part.scene } + song.drop(index + 1).takeWhile { it.scene == part.scene }
-    val body = around.firstOrNull { !isDrumBrick(it) } ?: return part.copy(play = part.play - SongPart.DRUMS, from = part.from - SongPart.DRUMS)
+    // The part before made its own since: the fill is still its own ([endsOnFill]).
+    val before = song.getOrNull(index - 1)?.takeIf { !isDrumBrick(it) && endsOnFill(index - 1) }
+    val body = around.firstOrNull { !isDrumBrick(it) } ?: before ?: return part.copy(play = part.play - SongPart.DRUMS, from = part.from - SongPart.DRUMS)
     val drums = body.play[SongPart.DRUMS]
     return part.copy(
         play = if (drums == null) part.play - SongPart.DRUMS else part.play + (SongPart.DRUMS to drums),
@@ -644,9 +648,10 @@ private fun Project.energyBase(layer: Int, own: Int): Int {
     val named = (listOf(own) + allScenes.indices.filter { it != own }).filter { it in allScenes.indices && it != layer && !isEnergyLayer(it) && energyLabel(it) == label }
     // Two fills have the same name: the one it still sounds like; hits changed since, the name alone.
     return named.firstOrNull { layersDrumsOf(layer, it) }
+        ?: named.firstOrNull()
         // Renamed since the layer was made: the scene whose drums it still plays.
         ?: (listOf(own) + allScenes.indices).firstOrNull { it in allScenes.indices && it != layer && !isEnergyLayer(it) && layersDrumsOf(layer, it) }
-        ?: named.firstOrNull() ?: own
+        ?: own
 }
 
 /** Bars song part [index] lasts (0 when there is none). */

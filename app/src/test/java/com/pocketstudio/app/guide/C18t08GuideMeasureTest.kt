@@ -150,29 +150,23 @@ class C18t08GuideMeasureTest {
             fader(vm.project.value) < before || notices.isNotEmpty() || said.isNotEmpty())
     }
 
-    /** A setting asked for, then the measure it waits for is stopped (the panel folded, the song played): said, not dropped. */
+    /** Witness: a check rendered for a song edited meanwhile is still not played (G2 review). */
     @Test
-    fun unReglageDontLaMesureEstArreteeLeDit() {
+    fun uneEcouteDUnMorceauModifieNeSEntendPas() {
         val vm = vm()
-        val gate = CompletableDeferred<Unit>()
-        val guide = GuideViewModel(vm.session, scope, measurer = { p -> gate.await(); measuresOf(p) })
-        val notices = ArrayList<String>()
-        scope.launch { guide.notices.collect { notices += it } }
+        val rendered = CompletableDeferred<Unit>()
+        val guide = GuideViewModel(vm.session, scope, measurer = { p -> measuresOf(p) })
+        val player = Player()
+        val take = FloatArray(OfflineExport.SAMPLE_RATE * 2) { 0.1f }
+        val listen = GuideListen(scope, project = { vm.project.value }, render = { _, _ -> null }, player = player,
+            check = { _, _ -> rendered.await(); GuideCheckTakes(take, take, matched = false) })
         await("analysis") { !guide.ui.value.loading && guide.ui.value.cards.isNotEmpty() }
-        guide.apply("mix.balance", "balance")
-        await("measuring") { guide.ui.value.measuring }
-        guide.cancelMeasure()
+        listen.toggle("mix.mono", guide.ui.value.cards.getValue("mix.mono").options.first { it.listen == "mono" }.id)
+        idle(300)
+        vm.session.edit { it.copy(tempoBpm = it.tempoBpm + 1) }
+        rendered.complete(Unit)
         idle(500)
-        assertEquals("one word on it: $notices", 1, notices.size)
-        // The Guide's own measure, asked for by nobody, stops without a word; the setting can be asked for again.
-        guide.measure()
-        await("measuring again") { guide.ui.value.measuring }
-        guide.cancelMeasure()
-        idle(500)
-        assertEquals(1, notices.size)
-        val before = fader(vm.project.value)
-        gate.complete(Unit)
-        guide.apply("mix.balance", "balance")
-        await("placed the second time") { fader(vm.project.value) < before }
+        assertEquals("the edited song's old take is not played", 0, player.played)
+        assertEquals(null, listen.state.value)
     }
 }

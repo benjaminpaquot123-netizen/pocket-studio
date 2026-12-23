@@ -351,37 +351,53 @@ fun Project.chooseTake(id: Int, index: Int): Project {
     val chosen = others.getOrNull(index) ?: return this
     val kept = listOfNotNull(t.clip) + others.filterIndexed { i, _ -> i != index }
     // Another take on a frozen track's audio: no longer the frozen sound (the notes play again).
-    return playedFor(id, t.clip, chosen).withAudioTrack(t.copy(clip = chosen, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0, frozenContext = null))
+    return playedFor(t, chosen).withAudioTrack(t.copy(clip = chosen, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0, frozenContext = null))
 }
 
-/** The parts of scene [scene] played audio track [id] from scene [plays] ([AudioClip.instead]). */
+/**
+ * What the parts of a take's scene played before it was brought home ([AudioClip.instead]): the scene of
+ * take number [take] of the track (its number, not its place: scenes move). [from]: for each of those
+ * parts, in the song's order, the bar it carried on from ([SongPart.from]); -1: it played yet another
+ * scene, where that take was silent.
+ */
 @Serializable
-data class PlayedInstead(val scene: Int, val plays: Int)
+data class PlayedInstead(val take: Int, val from: List<Int>)
 
 /**
  * A take just sung on scene [scene] is heard in its parts (C18T-68): when each of them plays audio
  * track [id] from another scene (a variation made from a part with a voice), they all play it from
- * their own again. One that already does: the others were set otherwise on purpose, and stay so.
+ * their own again, from its start. One that already does: the others were set otherwise on purpose,
+ * and stay so. [over]: the take it replaces.
  */
-internal fun Project.broughtHome(id: Int, scene: Int): Pair<Project, PlayedInstead?> {
+internal fun Project.broughtHome(id: Int, scene: Int, over: AudioClip?): Pair<Project, PlayedInstead?> {
     val key = SongPart.audio(id)
     val parts = song.filter { it.scene == scene }
     if (parts.isEmpty() || parts.any { it.sceneFor(key) == scene }) return this to null
-    val home = song.map { if (it.scene == scene) it.copy(play = it.play - key) else it }
-    return copy(song = home) to PlayedInstead(scene, parts.first().sceneFor(key))
+    val home = song.map { if (it.scene == scene) it.withScene(key, scene) else it }
+    val before = parts.map { if (it.sceneFor(key) == over?.scene) it.fromBars(key) else -1 }
+    return copy(song = home) to over?.takeIf { before.any { from -> from >= 0 } }?.let { PlayedInstead(it.take, before) }
 }
 
-/** Going from take [from] to take [to] of audio track [id]: the parts one of them was brought home in ([AudioClip.instead]) follow. */
-private fun Project.playedFor(id: Int, from: AudioClip?, to: AudioClip): Project {
-    val key = SongPart.audio(id)
-    // An index that no longer says the takes' own scenes (scenes moved since) is left alone.
-    val back = from?.instead?.takeIf { it.scene == from.scene && it.plays == to.scene }
-    val home = to.instead?.takeIf { it.scene == to.scene }
+/** Audio track [track] going from the take playing to take [to]: the parts one of them was brought home in ([AudioClip.instead]) follow. */
+private fun Project.playedFor(track: AudioTrack, to: AudioClip): Project {
+    val key = SongPart.audio(track.id)
+    // The scene the parts of [take] played before it was sung (null: they were not brought home for it).
+    fun before(take: AudioClip?): Int? = take?.instead?.let { was ->
+        (listOfNotNull(track.clip) + track.otherTakes).firstOrNull { it !== take && it.take == was.take }?.scene?.takeIf { it != take.scene }
+    }
+    val from = track.clip
+    val back = before(from)?.takeIf { it == to.scene }
+    val home = before(to)
     if (back == null && home == null) return this
+    var nth = 0
     return copy(song = song.map { part ->
         when {
-            back != null && part.scene == back.scene && key !in part.play -> part.copy(play = part.play + (key to back.plays))
-            home != null && part.scene == home.scene && part.play[key] == home.plays -> part.copy(play = part.play - key)
+            back != null && part.scene == from?.scene -> {
+                val bars = from.instead?.from.orEmpty().let { it.getOrNull(nth++) ?: 0 }
+                if (key in part.play || bars < 0) part
+                else part.withScene(key, back).let { if (bars == 0) it else it.copy(from = it.from + (key to bars)) }
+            }
+            home != null && part.scene == to.scene && part.play[key] == home -> part.withScene(key, part.scene)
             else -> part
         }
     })

@@ -87,13 +87,14 @@ fun Project.withTake(take: PendingTake): Project {
     val track = p.audioTracks.first { it.id == take.track }
     val previous = track.clip
     if (previous?.file == take.file) return p
+    // Bars sung again that go into no voice ([passageBase]: over a loop stretched to the tempo): what the
+    // track plays stays, whatever it is by now, and they wait in « Prises ».
+    if (previous != null && take.punch != null) return p.withKeptTake(take)
     if (previous != null && previous.file != take.replaces) return this
-    // Bars sung over a loop stretched to the tempo ([passageBase]): the loop stays, they wait in « Prises ».
-    if (previous != null && take.punch != null && previous.stretchedAt(take.bpm)) return p.withKeptTake(take)
     val sameAnchor = previous != null && previous.song == take.song
     val bars = AudioClip.barsFor(take.seconds, take.bpm, beatsPerBar)
     val home = if (take.song) null else take.scene
-    val (heard, instead) = if (home == null) p to null else p.broughtHome(take.track, home)
+    val (heard, instead) = if (home == null) p to null else p.broughtHome(take.track, home, previous)
     val clip = (previous ?: AudioClip(take.file, take.name)).copy(
         file = take.file,
         name = take.name,
@@ -104,7 +105,7 @@ fun Project.withTake(take: PendingTake): Project {
         once = if (sameAnchor) previous!!.once else !take.song,
         bpm = take.bpm,
         scene = home,
-        instead = instead ?: previous?.instead?.takeIf { it.scene == home },
+        instead = instead ?: previous?.instead?.takeIf { previous.scene == home },
         // « Décaler la prise » corrects the latency: the new take needs it too. What a cut of the
         // old take left in its offset belonged to that recording only.
         offsetMs = previous?.manualOffsetMs ?: 0f,

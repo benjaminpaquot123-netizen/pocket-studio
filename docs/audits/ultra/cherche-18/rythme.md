@@ -3215,6 +3215,46 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : quand je retire une partie « ensuite » en la touchant encore, « ▶ le morceau » part comme si je ne l'avais jamais choisie.
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeCopieSansSuivreTest.kt` : `aPartTakenBackIsNoLongerTheStart` ; témoin vert `control_aPartStillWaitingIsTheStart`.
 
+### C18-rythme-406 (gêne) un fichier de plus de deux minutes posé sur un pad, au Live ou au clavier est coupé sans un mot
+- Écran : Rythme, « Importer » sur un pad ; Live, un son sur un pad ; un instrument, « Sample ».
+- Gestes : choisir un fichier de deux minutes et dix secondes.
+- Vu : le son arrive, la fin manque, rien ne le dit. Le même geste sur une piste audio dit « Ce fichier dure plus de 5 minutes : seul le début est gardé. »
+- Cause : `A/audio/AudioDecoder.kt:26-38` : `decode` coupe toujours à `MAX_SECONDS` (120) et ne rend pas qu'il a coupé ; `importSample` (RVM:8437-8450), `importLive` (RVM:1096-1108) et `importTrackSound` (RVM:3185-3198) n'ont donc rien à dire, alors que `importAudio` (RVM:2293-2315) compare la durée. La coupe est un choix (`docs/DECISIONS.md:102`), pas le silence : `docs/REVIEW.md:374` promet « un message le dit ».
+- Acceptation : quand mon fichier est trop long pour l'endroit choisi, l'appli me dit que seul le début est gardé, sur un pad, au Live et au clavier comme sur une piste audio.
+- Tests rouges : `Cherche18RythmeTropLongTest#aLongFileOnAPadIsSaidCut`, `#aLongFileOnALivePadIsSaidCut`, `#aLongFileOnTheKeyboardIsSaidCut` (témoins verts : `#control_aShortFileOnAPadSaysNothing`, `#control_aLongFileOnAnAudioTrackIsSaidCut`)
+
+### C18-rythme-407 (gêne) Acid 303 : toucher un son gardé écrase mes réglages non gardés sans demander
+- Écran : Acid 303, la liste des sons, « Favoris ».
+- Gestes : garder un son, tourner trois boutons, toucher le son gardé dans les favoris.
+- Vu : mes trois réglages sont remplacés tout de suite. Le synthé et le Plaits demandent d'abord « Tes réglages de ce son ne sont pas gardés. Les remplacer par … ? ». ↶ les ramène, comme sur les autres pistes, qui demandent quand même.
+- Cause : `A/ui/AppRoot.kt` (`acidSoundBrowser`, `pickFavorite`, vers 5367) appelle `applyAcidSound` (RVM:10350-10353), qui remplace sans regarder ; `applySynthFavorite` (RVM:1720-1729) et `applyPlaitsFavorite` (RVM:1734) passent par `tunedUnkept` et `_keptAsk`. `setAcidSound` (RVM:10408) ne note pas qu'un réglage est fait à la main, et `confirmKeptAsk` (RVM:1609-1614) ne connaît que « synth » et « plaits ». Reste de DIALOG-83, fait par COQUILLE-6 pour ces deux-là seulement.
+- Acceptation : quand je touche un son 303 gardé, mes réglages non gardés ne sont pas écrasés sans me demander, comme sur les autres pistes.
+- Test rouge : `Cherche18RythmeAcidGardeTest#aKept303SoundAsksBeforeItReplacesMySettings` (il appelle le bouton de la liste ; témoin vert : `#control_nothingTurnedNoQuestion`)
+
+### C18-rythme-408 (détail) kit « Trap (808) » : la piste « Basse 808 » qui joue aussi n'est plus signalée quand c'est la première piste
+- Écran : Rythme, « Kit ▾ ».
+- Gestes : supprimer la première piste, « Ajouter une piste » « 808 » (elle prend la première place), puis « Kit ▾ » « Trap (808) ». Ou donner le 808 à la première piste, puis le même kit.
+- Vu : « Fait : kit Trap (808) sur les 16 pads », et deux 808 dans le morceau. Sur toute autre piste, la ligne ajoute « Ta piste Basse 808 joue aussi : coupe-la si tu n'en veux qu'une. »
+- Cause : RVM:7882 (`chooseKit`) cherche dans `project.tracks`, qui ne contient que les pistes ajoutées ; le moteur de la première est dans `project.synthEngine` (`instrumentTracks` les a toutes).
+- Acceptation : quand je prends un kit 808, l'appli me dit qu'une piste Basse 808 joue déjà, quelle que soit sa place.
+- Tests rouges : `Cherche18RythmeDeux808Test#an808TrackInTheFirstPlaceIsTold`, `#theFirstTrackTurned808IsTold` (témoin vert : `#control_anAdded808TrackIsTold`)
+
+### C18-rythme-409 (gêne) un coup enlevé puis remis dans une partie s'ajoute au milieu de son « Fill »
+- Écran : Rythme, une partie qui a « Fill à la fin » dans le morceau.
+- Gestes : caisse claire au pas 12, « Fill à la fin » (le fill l'enlève pour ses toms) ; au Rythme, toucher ce coup pour l'enlever, le toucher encore pour le remettre.
+- Vu : la partie est exactement comme avant, mais le fill a maintenant une caisse claire au milieu de ses toms, dans le morceau et dans l'export.
+- Cause : `PM/Scenes.kt` (`withEditsInBarCopies`, vers 240-246) : un pas change dans la copie quand elle est d'accord avec ce que la partie avait juste avant. Coup enlevé : « rien » des deux côtés ; coup remis : pris pour un coup neuf, écrit dans le fill. L'écart voulu par le fill n'est retenu nulle part, contre le commentaire de la fonction (« its crash and its fill stay theirs ») et `docs/DECISIONS.md:813`.
+- Acceptation : quand j'enlève un coup puis le remets, le fill de la partie reste comme il était ; un coup vraiment neuf arrive toujours dans les mesures que le fill n'a pas changées.
+- Test rouge : `Cherche18RythmeModelFillCopiesTest#aHitRemovedThenPutBackLeavesTheFillAsItWas` (témoin vert : `#control_aHitTheFillSharesFollowsThePart`)
+
+### C18-rythme-410 (gêne) une brique de fill passée en « Celle-ci seulement » change encore l'autre brique
+- Écran : Structure, feuille d'une partie ; puis Rythme.
+- Gestes : « Fill à la fin », dupliquer la brique du fill, sur la copie « Celle-ci seulement », puis au Rythme poser un charley au pas 1.
+- Vu : l'appli a dit « à modifier seule », mais l'autre brique de fill reçoit aussi le charley, dans le morceau et dans l'export.
+- Cause : `PM/PartIntents.kt:195-200` (`variationOfPart`) donne une partie neuve à la brique mais garde `play[DRUMS]` vers la même partie « Fill » que l'autre ; `PM/Scenes.kt` (`withEditsInBarCopies`, vers 226-231) écrit dans cette partie sans regarder si une brique d'une autre partie la joue aussi.
+- Acceptation : quand je rends une brique de fill indépendante, ce que je change à la batterie ne s'entend que dans elle.
+- Test rouge : `Cherche18RythmeModelFillCopiesTest#aFillBrickMadeItsOwnChangesAlone` (témoin vert : `#control_aPlainPartMadeItsOwnChangesAlone`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3269,4 +3309,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 26 graves, 249 gênes, 125 détails, 22 soupçons
+Total : 26 graves, 253 gênes, 126 détails, 22 soupçons

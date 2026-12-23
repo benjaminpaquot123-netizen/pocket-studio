@@ -1,1 +1,19 @@
-{}
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · all done",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · to fix: %4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · step %4$d/%5$d: %6$s",
+  "%s : rien à changer. Les notes laissent des silences et vont bien avec les accords.": "%s: nothing to change. The notes leave silences and go well with the chords.",
+  "Les notes vont bien avec les accords.": "The notes go well with the chords.",
+  "Il y a de la place entre les notes.": "There is room between the notes.",
+  "L'idée est là.": "The idea is there.",
+  "À faire : mets plus de notes de l'accord, surtout sur le premier temps de chaque mesure.": "To do: put more notes of the chord, above all on the first beat of each bar.",
+  "À faire : enlève une ou deux notes, pour laisser un silence.": "To do: remove one or two notes, to leave a silence.",
+  "À faire : change la hauteur d'une ou deux notes.": "To do: change the pitch of one or two notes.",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "To do: make some notes louder and others softer.",
+  "À faire : allonge une note et raccourcis-en une autre.": "To do: make one note longer and another shorter.",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "To do: change a few notes from one bar to the next, they repeat too much.",
+  "À faire : fais une ligne de 8 mesures.": "To do: make a line of 8 bars.",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "To do: listen again with the chords and change the notes that bother you.",
+  "À faire : réécoute tout et change ce qui te plaît le moins.": "To do: listen to it all again and change what you like least.",
+  "%1$s : %2$s %3$s": "%1$s: %2$s %3$s"
+}

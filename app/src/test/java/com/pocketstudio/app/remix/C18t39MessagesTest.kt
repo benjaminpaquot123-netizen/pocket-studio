@@ -3,6 +3,7 @@ package com.pocketstudio.app.remix
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.DpRect
 import com.pocketstudio.model.AutoCut
@@ -63,6 +64,36 @@ class C18t39MessagesTest {
 
     @Test
     fun aMessageMovesNothingInLargeText() = messageMovesNothing(860, AutoCut.Selection, scale = 1.5f)
+
+    /** Large text: the message is taller, the tools are still all under the finger. */
+    private fun messageCoversNoTool(heightDp: Int, mode: AutoCut, scale: Float) {
+        val cuts = CutTestKit.cuts(6)
+        val board = CutTestKit.Board(cuts)
+        val model = CutModel("song", BoardTestKit.FRAMES, 120.0, 0.0, cuts, mode = mode).also { it.stem = VOCALS_STEM }
+        compose.setContent { CutTestKit.Screen(board, model, heightDp = heightDp, scale = scale) }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { board.state.value = StemBoardState(busy = long) }
+        compose.mainClock.advanceTimeBy(800)
+        val said = compose.onNodeWithTag("cut_message").getUnclippedBoundsInRoot()
+        val shown = compose.onNodeWithTag("cut_said").getUnclippedBoundsInRoot()
+        assertTrue("nothing is said: $said", said.bottom > said.top)
+        for (tag in listOf("cut_here", "cut_start", "cut_end", "cut_remove", "cut_auto", "cut_undo")) {
+            for (i in compose.onAllNodesWithTag(tag).fetchSemanticsNodes().indices) {
+                val b = compose.onAllNodesWithTag(tag)[i].getUnclippedBoundsInRoot()
+                assertTrue("$tag ($b) is under the message ($shown), $heightDp dp, ×$scale", b.top >= shown.bottom || b.bottom <= shown.top)
+            }
+        }
+    }
+
+    @Test
+    fun aMessageCoversNoToolOverThePiecesInTheLargestText() = messageCoversNoTool(860, AutoCut.Phrases, 2f)
+
+    @Test
+    fun aMessageCoversNoToolOverThePiecesInLargeText() = messageCoversNoTool(700, AutoCut.Phrases, 1.3f)
+
+    @Test
+    fun aMessageCoversNoToolAroundOnePieceInTheLargestText() = messageCoversNoTool(700, AutoCut.Selection, 2f)
 
     @Test
     fun undoStillTakesBackTheLastCutAfterAnotherTab() {

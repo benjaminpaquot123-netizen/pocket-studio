@@ -82,4 +82,42 @@ class C18t39HurriedCutsTest {
         compose.waitForIdle()
         assertTrue("the cut made by hand went, replaced by the first auto cuts", model.pieces.any { it.end == 5 * beat || it.start == 5 * beat })
     }
+
+    /** « Attaques » on a part never cut, then « Un bout » before they are found: the attacks are no longer wanted. */
+    @Test
+    fun onePieceAskedLastDropsTheAttacksStillSought() {
+        val cuts = SongCuts("song")
+        val board = Slow(cuts)
+        val model = CutTestKit.model(cuts)
+        compose.setContent { PocketStudioTheme { CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model) } }
+        compose.waitForIdle()
+        pick(AutoCut.Attacks)
+        pick(AutoCut.Selection)
+        compose.runOnIdle { board.asked[VOCALS_STEM to AutoCut.Attacks]!!.single().complete(bars) }
+        compose.waitForIdle()
+        assertTrue("the attacks came in with a step of ↶", !model.canUndo && model.pieces.size != bars.size)
+        // The part gets its own first cuts, as if « Attaques » had never been asked for.
+        compose.runOnIdle { board.asked.filterKeys { it.second != AutoCut.Attacks }.values.flatten().forEach { it.complete(phrases) } }
+        compose.waitForIdle()
+        assertEquals(phrases.map { it.first to it.last + 1 }, model.pieces.map { it.start to it.end })
+        assertTrue(!model.canUndo)
+        assertTrue(model.span != null)
+    }
+
+    @Test
+    fun aLoopMadeWhileThePiecesAreSoughtStays() {
+        val cuts = CutTestKit.cuts(4)
+        val board = Slow(cuts)
+        val model = CutTestKit.model(cuts)
+        compose.setContent { PocketStudioTheme { CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model) } }
+        compose.waitForIdle()
+        pick(AutoCut.Phrases)
+        val before = model.pieces.map { it.start to it.end }
+        compose.runOnIdle { model.cursor = model.pieces.first().start; model.loop() }
+        assertEquals("the loop alone changed", before, model.pieces.map { it.start to it.end })
+        assertTrue(model.pieces.any { it.loop })
+        compose.runOnIdle { board.asked[VOCALS_STEM to AutoCut.Phrases]!!.single().complete(phrases) }
+        compose.waitForIdle()
+        assertTrue("« Boucle » went, replaced by the phrases", model.pieces.any { it.loop })
+    }
 }

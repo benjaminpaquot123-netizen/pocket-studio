@@ -1,5 +1,7 @@
 package com.pocketstudio.app.audit
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.settings.SettingsStore
@@ -82,7 +84,13 @@ class C18t39ToolNamesTest {
                 I18n.lang = lang
                 try {
                     // Some screens end on a check of their French words: the screen is drawn all the same.
-                    try { ScreenRegistry.method(cls, s).invoke(target) } catch (_: InvocationTargetException) { }
+                    // Anything else that stopped it is no measure at all.
+                    try { ScreenRegistry.method(cls, s).invoke(target) } catch (e: InvocationTargetException) {
+                        val why = e.targetException
+                        if (why !is AssertionError) throw why
+                        val drawn = runCatching { compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)).fetchSemanticsNodes().size }.getOrDefault(0)
+                        if (drawn == 0) throw AssertionError("${s.id} was not drawn", why)
+                    }
                     val density = ApplicationProvider.getApplicationContext<android.content.Context>().resources.displayMetrics.density
                     found = LayoutScan.scan(compose, density, setOf(LayoutScan.Kind.CUT)).filterNot { "edge (" in it.detail }
                 } finally {

@@ -593,7 +593,7 @@ private fun SaidOver(
             val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = c.maxHeight))
             layout(c.maxWidth, c.maxHeight) { p.place(if (over.width > 0) over.left.toInt() else gap, place.top(p.height, gap)) }
         }
-            .shadow(6.dp, shape).clip(shape).background(Neon.SurfaceHigh).border(1.dp, Neon.Outline, shape)
+            .testTag("cut_said").shadow(6.dp, shape).clip(shape).background(Neon.SurfaceHigh).border(1.dp, Neon.Outline, shape)
             // A touch on it does nothing to what it covers.
             .pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } }
             .padding(start = 12.dp, end = 4.dp).heightIn(min = 48.dp),

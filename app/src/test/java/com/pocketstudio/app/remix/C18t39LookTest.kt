@@ -72,9 +72,7 @@ class C18t39LookTest {
     private fun shelf() = CutShelfStore.of(app)
 
     /** One cut made on the voice, then « Batterie » shown: its first auto cuts come, as the screen asks them. */
-    private fun voiceCutThenDrumsShown(): CutModel {
-        val vm = open()
-        val a = song("songA", "Chanson A")
+    private fun voiceCutThenDrumsShown(vm: RhythmViewModel = open(), a: StemSet = song("songA", "Chanson A")): CutModel {
         vm.useSong(a)
         val m = cutScreen(vm, a).apply { mode = AutoCut.Phrases }
         val voice = m.stem
@@ -101,5 +99,52 @@ class C18t39LookTest {
         m.cursor = 48_000L
         assertTrue(m.cutHere())
         assertTrue(shelf().pieces("songA", 0).isNotEmpty())
+    }
+
+    /** The bounds of what the workshop has of [stem], and those of the cut screen. */
+    private fun onShelf(stem: Int) = shelf().pieces("songA", stem).map { it.start to it.end }.toSet()
+
+    @Test
+    fun aPartOnlyLookedAtPutsNothingInTheWorkshopOnComingBack() {
+        val vm = open()
+        val a = song("songA", "Chanson A")
+        voiceCutThenDrumsShown(vm, a)
+        idle()
+        val again = cutScreen(vm, a)
+        assertEquals("« Batterie » was only looked at, the cut screen opened again", emptySet<Pair<Long, Long>>(), onShelf(0))
+        // Then a touch on the drums: the pieces shown are the pieces kept, none more.
+        again.mode = AutoCut.Bars
+        again.stem = 0
+        if (!again.cutYet) again.firstCuts(AutoCut.Bars, 0L, frames, (0L until 8L).map { it * 96_000L until (it + 1) * 96_000L })
+        again.cursor = 48_000L
+        assertTrue(again.cutHere())
+        val shown = (again.pieces + listOfNotNull(again.span)).map { it.start to it.end }.toSet()
+        assertEquals(shown, onShelf(0))
+    }
+
+    @Test
+    fun aSongOnlyLookedAtPutsNothingInTheWorkshopOnComingBack() {
+        val vm = open()
+        val a = song("songA", "Chanson A")
+        vm.useSong(a)
+        cutScreen(vm, a).firstCuts(AutoCut.Phrases, 0L, frames, listOf(0L until 480_000L, 480_000L until frames))
+        idle()
+        cutScreen(vm, a)
+        assertEquals("no gesture was made", 0, shelf().pieces("songA").size)
+    }
+
+    /** V1-031, with the workshop: another part looked at since the last gesture does not empty ↶. */
+    @Test
+    fun undoStillTakesBackTheLastCutWhenAnotherPartWasLookedAt() {
+        val vm = open()
+        val a = song("songA", "Chanson A")
+        val voice = voiceCutThenDrumsShown(vm, a).run { cuts.stems.first { it.stem != 0 } }
+        idle()
+        val again = cutScreen(vm, a)
+        assertTrue("↶ is dark", again.canUndo)
+        again.undo()
+        val back = again.cuts.of(voice.stem)!!.pieces.map { it.start to it.end }
+        assertEquals(listOf(0L to 480_000L, 480_000L to frames), back)
+        assertEquals("the undo is kept", back, shelf().cutsOf("songA")!!.of(voice.stem)!!.pieces.map { it.start to it.end })
     }
 }

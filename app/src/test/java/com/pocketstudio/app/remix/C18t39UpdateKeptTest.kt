@@ -2,12 +2,20 @@ package com.pocketstudio.app.remix
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.app.remix.WorkshopTestKit.BAR
 import com.pocketstudio.app.remix.WorkshopTestKit.FRAMES
+import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.model.AutoCut
+import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PieceUse
+import com.pocketstudio.model.Project
 import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -16,6 +24,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlin.coroutines.EmptyCoroutineContext
 
 /** C18-remix-62: « Tant que le pad joue l'ancien bout, l'écran me propose de le mettre à jour, même si je suis sorti entre-temps. » */
@@ -49,5 +61,89 @@ class C18t39UpdateKeptTest {
         compose.onNodeWithTag("cut_span_uses").assertExists()
         assertTrue("nothing was sent to the pad", board.sent.isEmpty())
         compose.onNodeWithTag("cut_span_update").assertExists()
+    }
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+
+    @After
+    fun tearDown() = scope.cancel()
+
+    /** The app's side, each sound put on a pad in a file of its own, as the app does. */
+    private class Host(val real: WorkshopTestKit.RouterHost) : StemBoardHost by real {
+        private var made = 0
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) = putOnLivePad(pcm, name, pad, bpm, 0)
+        override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) {
+            real.putOnLivePad(pcm, name, pad, bpm, color)
+            real.p = real.p.copy(live = real.p.live.with(pad, LiveClip("made${made++}.wav", name, color = color)))
+        }
+    }
+
+    /** The cut screen on a piece pad 5 plays, opened anew by [open] each time, as the app does after another tab. */
+    private inner class Visit {
+        val store = CutShelfStore(tmp.newFolder("shelf2"))
+        val host: Host
+        val board: StemBoardRouter
+        val ui = StemBoardUi("a", "Chanson A", FRAMES, 120.0, 0.0,
+            StemPeakSource { _ -> StemPeaks.of(FRAMES, 1) { _, count -> FloatArray(count) { 0.3f } } }, peaksContext = EmptyCoroutineContext)
+        val shown = mutableStateOf<CutModel?>(null)
+
+        init {
+            WorkshopTestKit.seed(store, "a", "Chanson A", 3)
+            val piece = store.pieces("a").first { it.start == 2 * BAR }
+            store.use("a", piece.stem, piece.start, piece.end, PieceUse(PieceUse.PAD, pad = 4).of("first.wav"))
+            assertTrue(store.retouch("a", piece.id))
+            val p: Project = WorkshopTestKit.project("a").let { it.copy(live = it.live.withAt(4, LiveClip("first.wav", "Voix"))) }
+            host = Host(WorkshopTestKit.RouterHost(p, store))
+            board = StemBoardRouter(scope, host, WorkshopTestKit.Edits(), WorkshopTestKit.Player())
+            compose.setContent { PocketStudioTheme { shown.value?.let { m -> CutScreen(ui, board, onClose = {}, model = m) } } }
+        }
+
+        fun open(): CutModel {
+            compose.runOnIdle { shown.value = null }
+            compose.waitForIdle()
+            compose.runOnIdle { shown.value = openCutModel(ui, board).also { it.stem = VOCALS_STEM; it.mode = AutoCut.Selection } }
+            compose.waitForIdle()
+            return shown.value!!
+        }
+
+        fun offered() = compose.onAllNodesWithTag("cut_span_update").fetchSemanticsNodes().size
+        fun update() { compose.onNodeWithTag("cut_span_update").performScrollTo().performClick(); compose.waitForIdle() }
+        fun onPad() = host.real.p.live.at(4)!!.file
+    }
+
+    @Test
+    fun theUpdateIsStillOfferedByAScreenOpenedAnew() {
+        val v = Visit()
+        val m = v.open()
+        compose.runOnIdle { assertTrue(m.setSpanEdge(end = true, at = 5 * BAR)) }
+        compose.waitForIdle()
+        assertEquals(1, v.offered())
+        v.open()
+        assertEquals("the pad still plays the old bounds", 1, v.offered())
+    }
+
+    /** « Annuler » of the project gives the pad its old sound back: the update is offered again, and goes through. */
+    @Test
+    fun theUpdateIsOfferedAgainOnceItIsUndone() {
+        val v = Visit()
+        val m = v.open()
+        compose.runOnIdle { assertTrue(m.setSpanEdge(end = true, at = 5 * BAR)) }
+        compose.waitForIdle()
+        val before = v.host.real.p
+        v.update()
+        assertTrue("the pad was not brought up to date", v.onPad() != "first.wav")
+        assertEquals(0, v.offered())
+        val after = v.host.real.p
+        v.host.real.p = before
+        v.open()
+        assertEquals("the pad plays the old sound again", 1, v.offered())
+        // « Rétablir »: up to date again.
+        v.host.real.p = after
+        v.open()
+        assertEquals("the pad plays the new sound again", 0, v.offered())
+        v.host.real.p = before
+        v.open()
+        v.update()
+        assertTrue("the update offered was refused: ${v.board.state.value.message}", v.onPad() != "first.wav")
     }
 }

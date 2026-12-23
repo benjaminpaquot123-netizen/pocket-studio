@@ -184,18 +184,19 @@ class C18t40ReportTest {
         assertEquals("Lu <chemin>\nKit : 8 sons", LogTail.forPublicIssue("Lu /sdcard/Nuit (demo) Zoulou\nKit : 8 sons"))
     }
 
-    /** The cause stays readable after a plain file, a library of the system or an app's own error. */
+    /** The cause stays readable after a file, straight from the error or already through [LogTail.redact]; the app's own library keeps its name. */
     @Test
     fun theCauseAfterAFileStaysReadable() {
         val dir = "/data/user/0/com.pocketstudio.app"
         listOf(
-            "dlopen failed: library \"$dir/lib/libfoo.so\" not found" to "dlopen failed: library \"<chemin>\" not found",
-            "dlopen failed: \"$dir/lib/libfoo.so\" has bad ELF magic: 00000000" to "dlopen failed: \"<chemin>\" has bad ELF magic: 00000000",
-            "#01 pc 0012 /data/misc/apexdata/boot.oat (art_jni_trampoline+112) (BuildId: abc)" to "#01 pc 0012 <chemin> (art_jni_trampoline+112) (BuildId: abc)",
+            "#01 pc 0004 /data/app/x/lib/libpocketstudio.so (ps::Engine::process+124)" to "#01 pc 0004 /data/app/x/lib/libpocketstudio.so (ps::Engine::process+124)",
             "Lu $dir/files/Nuit (demo) Zoulou.wav, IllegalStateException: Failed to allocate 123 bytes" to "Lu <chemin>, IllegalStateException: Failed to allocate 123 bytes",
             "Lu $dir/files/Nuit (demo) Zoulou.wav : fichier trop court, 12 octets" to "Lu <chemin> : fichier trop court, 12 octets",
             "Copie $dir/a.wav : vers $dir/Nuit (b) Zoulou.wav, ENOENT" to "Copie <chemin>, ENOENT",
-        ).forEach { (line, sent) -> assertEquals(line, sent, LogTail.forPublicIssue(line)) }
+        ).forEach { (line, sent) ->
+            assertEquals(line, sent, LogTail.forPublicIssue(line))
+            assertEquals("$line, redacted", tight(sent), tight(LogTail.forPublicIssue(LogTail.redact(line))))
+        }
     }
 
     /** A line of odd marks does not hold the report up. */

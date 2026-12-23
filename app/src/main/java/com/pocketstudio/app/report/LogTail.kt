@@ -55,16 +55,13 @@ object LogTail {
     /**
      * The rest of a file's name, for the public issue: a name can hold any mark ([path] stops at the first one, and
      * leaves the rest after its « <chemin> »). It ends where the cause starts: at the first cause known ([CAUSE])
-     * after the last ending known (or at the « : » right after that ending); without one, after that ending, or before the last « : » of the line, or at the
-     * end of the line. In doubt too much is hidden, never too little.
+     * after the last ending known (or at the « : » right after that ending); without one, after that
+     * ending, or before the last « : » of the line, or at the end of the line. In doubt, too much is hidden rather than too little (limits: docs/decisions/c18t-40.md).
      */
     private val pathRest = Regex(
         "<chemin>(?=\\s?[,;:()\\[\\]«\"]|(?<!«[^»\\n]{0,80})»|\\s?…)" +
             "(?:[^\\n]*$ENDING(?=\\s?: )(?![^\\n]*$ENDING)|(?>[^\\n]*$ENDING)?+[^\\n]*?(?=$CAUSE)|[^\\n]*$ENDING[^\\n,;:()\\[\\]«»\"]*|[^\\n]*(?=\\s?: )|[^\\n]*)",
     )
-    /** A library or a compiled file of the system: never the user's, its line says where the app stopped. [KEPT] marks what [pathRest] leaves alone. */
-    private val systemFile = Regex("/data/[^\\s,;:()\\[\\]«»\"]*\\.(?:so|oat|odex|vdex|dex|art|apk|jar)(?=[\\s:)\"]|$)")
-    private const val KEPT = "\u0000"
     /** The end of a shared document's address written with plain spaces ([contentUri] stops at the first). */
     private val documentRest = Regex("<document>\\s[^\\n:]*$ENDING")
     /** The packs a download could not bring, in brackets before « touche … », in any language ([quotedName] already cut). */
@@ -120,10 +117,9 @@ object LogTail {
      */
     fun forPublicIssue(text: String): String {
         // The lines first, as written: [redact] cuts from a « ? » on, the end of a line's name with it.
-        val quoted = redact(withoutNames(text).replace(systemFile, "<chemin>$KEPT"))
+        val quoted = redact(withoutNames(text))
             .replace(pathRest, ::hidden)
             .replace(documentRest, "<document>")
-            .replace(KEPT, "")
             .replace(quotedName, "«…»")
             .replace(jsonInput, "$1 …")
             .replace(packsMissing) { "${it.groupValues[1]}…${it.groupValues[2]}" }

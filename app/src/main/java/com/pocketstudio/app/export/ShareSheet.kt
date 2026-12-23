@@ -821,7 +821,7 @@ private fun MoreBelowHint(scroll: androidx.compose.foundation.ScrollState) {
 private fun FormatChips(ui: ShareSheetUi, actions: ShareSheetActions, simple: Boolean, modifier: Modifier = Modifier) {
     FlowRow(
         modifier, itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         val chips = listOf(ExportFormat.M4a to tr("M4A · pour partager"), ExportFormat.Wav to tr("WAV · qualité max"))
         // F09, SEA-61: FLAC is shown only when Mix picked it (the file goes out as FLAC).
@@ -833,7 +833,12 @@ private fun FormatChips(ui: ShareSheetUi, actions: ShareSheetActions, simple: Bo
         }
         // V1-240: « Sans limiteur » was only found folded in Mix. Not a chip: it opens Mix's export with it chosen.
         if (ui.format == ExportFormat.Wav && !simple) {
-            OutlinedButton(onClick = actions.noLimiter, enabled = !ui.running, modifier = Modifier.heightIn(min = 48.dp).testTag("share_no_limiter")) { Text(tr("Sans limiteur : dans Mix")) }
+            // Short, so that it stands on the WAV chip's own line, in big text too: a line more pushed « Volume visé » out of sight.
+            val spoken = tr("Sans limiteur : dans Mix")
+            OutlinedButton(
+                onClick = actions.noLimiter, enabled = !ui.running, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
+                modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken }.testTag("share_no_limiter"),
+            ) { Text(tr("Sans limiteur") + " ›", maxLines = 1) }
         }
     }
 }

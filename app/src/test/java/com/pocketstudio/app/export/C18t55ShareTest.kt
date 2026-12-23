@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -33,6 +34,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.util.Locale
 
 /** Lot C18T-55, « Prêt à partager ? »: V1-143, V1-240, C18-langues-29. */
@@ -126,5 +128,24 @@ class C18t55ShareTest {
         Locale.setDefault(Locale.forLanguageTag("ar-EG"))
         I18n.lang = Lang.AR
         assertEquals("3:05", shareClock(185))
+    }
+
+    /** V1-240, big text on a phone: « Sans limiteur » stands on the WAV chip's own line, it costs the sheet no line more. */
+    @Test
+    @Config(qualifiers = "w411dp-h914dp-xxhdpi")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // real letter widths
+    fun noLimiterStandsOnTheWavLineInBigText() {
+        compose.setContent {
+            com.pocketstudio.app.ui.UiScaled(1.3f) {
+                PocketStudioTheme {
+                    Box(Modifier.fillMaxSize()) {
+                        ShareSheetContent(ShareSheetUi("Mon beat", seconds = 96, parts = 3, checks = emptyList(), format = ExportFormat.Wav), ShareSheetActions())
+                    }
+                }
+            }
+        }
+        val wav = compose.onNodeWithTag("share_format_Wav").getUnclippedBoundsInRoot()
+        val without = compose.onNodeWithTag("share_no_limiter").getUnclippedBoundsInRoot()
+        assertEquals("one line: WAV ends at ${wav.right}, the button is ${without.right - without.left} wide, the line ends at ${compose.onNodeWithTag("share_name").getUnclippedBoundsInRoot().right}", wav.top.value, without.top.value, 1f)
     }
 }

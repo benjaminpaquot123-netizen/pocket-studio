@@ -392,6 +392,8 @@ fun PianoRoll(
      */
     frameAllAsked: Boolean = false,
     framed: () -> Unit = {},
+    /** Lot C18T-48 (C18-notes-08): which track is shown (two may have one name): another one, nothing is chosen. */
+    trackKey: Any? = null,
 ) = com.pocketstudio.ui.LeftToRight {
     val barSteps = stepsPerBar.coerceIn(1, NoteClip.MAX_STEPS)
     val givenStep by androidx.compose.runtime.rememberUpdatedState(playStep)

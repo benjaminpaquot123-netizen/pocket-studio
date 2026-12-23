@@ -267,6 +267,6 @@ Verdict : 0 bloquant, 0 grave
 
 - Run 51457667317 sur 36633d40c7cb81d70a53b678d2ccfc3da28355e4, essai 1 : 23 travaux, 0 rouge, aucune relance. Les deux rouges de la CI 1238 sont partis.
 - Les sept morceaux de la porte sont verts sur le même code (60f5be5dcb17) ; `prevol-controles` rejoué sur cette tête exacte (1119 s).
-- Juge : 1068 écarts, 1069 avant. Aucun lot décroché : les 18 lots prévus et c18t-01 sont dans le paquet.
+- Juge : 1068 écarts, 1069 avant. Aucun lot décroché : les 18 lots, c18t-01 compris, sont dans le paquet.
 - Pas vert, sans bloquer : 672 captures de référence périmées (avertissement ; 649 sur l'intégration).
 - Ce commit et le verdict d'`EN-COURS.md` sont des textes seuls, posés après la CI.

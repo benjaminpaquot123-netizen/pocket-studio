@@ -3746,6 +3746,22 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
   - `Cherche18RythmeVoixUneFoisTest#aVoicePlayedOnceComesBackWithItsPartWhenTheAcidLineGrows`
   - témoin vert : `control_setAfterThePartGrewItComesBackWithIt`
 
+### C18-rythme-471 (gêne) Ajouter une courbe ou une piste pendant le morceau : la partie suivante perd ses courbes
+- Écran : Mode Pro, « Courbes » (« Automatiser un réglage »), et « Ajouter une piste » ; le morceau joue, « rester sur ma partie », écran sur A. Pour une courbe, aussi quand les écrans suivent le morceau (lu).
+- Gestes : Morceau A puis B, une courbe « Par partie » différente dans A et B, ▶. Pendant A, ajouter une autre courbe, ou une piste. Ou : une piste coupée dans A, allumée dans B, avec une courbe « Boucle » ; pendant A, ajouter une autre courbe.
+- Vu : B joue avec la courbe de A au lieu de la sienne (0,2 au lieu de 0,9) pendant tout son tour ; juste au tour suivant (lu). Dans le second cas, la piste arrive dans B sans sa courbe, et ne la retrouve pas aux tours suivants : la partie n’envoie que les courbes « Par partie » ; ■ puis ▶ le répare (lu).
+- Cause : `pushAutomation` (`RhythmViewModel.kt:6332-6347`) renvoie la cible de toutes les courbes ; or `SetAutomationTarget` (`engine/src/main/cpp/core/Engine.cpp:564-579`) efface les points de la courbe et ceux préparés pour la partie suivante (`hasStaged = false`), et l’échange (`Engine.cpp:1198-1202`) garde alors ceux de A. La partie qui attend n’est pas renvoyée ; et une piste coupée est sautée (`?: continue`, « keeps what it had ») alors que ses points viennent d’être effacés. Même oubli que 141, 262, 456 et 458, autre fonction.
+- Acceptation : Quand j’ajoute une courbe ou une piste pendant une partie, la partie suivante garde ses propres courbes.
+- Test rouge : `Cherche18RythmeSuiteOublieeTest#aCurveAddedLeavesTheNextPartItsOwnCurve`, `#aTrackAddedLeavesTheNextPartItsOwnCurve`, `#aCurveAddedKeepsTheCurveOfATrackSilentFirst` ; témoins verts : `#control_theNextPartHasItsOwnCurve`, `#control_theCurveOfATrackSilentFirstIsThereForTheNextPart`.
+
+### C18-rythme-472 (gêne) « Dupliquer la piste » pendant le morceau : la copie se tait dans la partie suivante
+- Écran : Mode Pro, Synthé, menu d’une piste, « Dupliquer » ; le morceau joue, « rester sur ma partie », écran sur A.
+- Gestes : Morceau A puis B, une piste écrite dans les deux, ▶. Pendant A, « Dupliquer ».
+- Vu : La copie a bien ses notes dans B à l’écran, mais B passe sans elle, répétitions comprises ; elle revient au tour suivant (lu).
+- Cause : `duplicateTrack` (`RhythmViewModel.kt:1250-1261`) appelle `pushTracks` et `pushMixer`, jamais la partie qui attend, déjà envoyée (`stageSongPart`). Miroir de 141 ; autre cause que 97.
+- Acceptation : Une piste dupliquée pendant A s’entend dès B, comme l’original.
+- Test rouge : `Cherche18RythmeSuiteOublieeTest#aTrackDuplicatedPlaysInTheNextPartToo` ; témoin vert : `#control_theNextPartHasTheNoteOfTheFirstTrack`.
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3776,6 +3792,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
+- Live, la grille : « Copier une autre case » dans une case de la partie suivante du morceau, pendant que la précédente joue : la partie suivante joue encore l’ancienne case (prouvé rouge, `Cherche18RythmeSuiteOublieeTest#aCellCopiedIntoTheNextPartIsHeardThere`). Même fonction que C18-live-124 (`cellChanged`, `RhythmViewModel.kt:5948`), qui parle d’une case lancée : à réparer avec lui.
 - Clavier MIDI (prouvé rouge ; c'est la suspicion 9 de la zone « notes ») : gamme verrouillée, la même touche hors gamme jouée sur deux canaux puis lâchée laisse une note qui sonne jusqu'à ce qu'on quitte l'écran ou l'appli ; il faut un clavier partagé sur deux canaux, ou deux claviers. Cause : `midi/MidiViewModel.kt:440-560`, `playedAs[note]` est effacé au premier lâcher ; le second lâche la touche brute (61), jamais la note jouée (60). Test : `Cherche18RythmeDeuxCanauxTest#aKeyOnTwoChannelsIsLetGoUnderTheScaleLock` (témoin : `#control_aKeyOnTwoChannelsIsLetGo`).
 
 - « Découper la chanson » (lu, pas prouvé) : dans un projet en 3/4 ou 5/4, la coupe « Mesures », l'aimant et les longueurs affichées comptent toujours quatre temps. Cause : `remix/CutModel.kt:520`, `remix/CutScreen.kt:652` et `:841`, `SongCuts.kt:139`, qui ne reçoivent jamais le nombre de temps du projet.
@@ -3799,6 +3816,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
 ## Pas regardé
 
+- Essais au hasard (gestes tirés au sort, ce que le moteur a reçu comparé à un renvoi complet ; morceau arrêté, partie en boucle, morceau qui joue ; les deux dernières passes, sur des graines neuves, sans écart) : laissés de côté pendant la lecture, la frise, les longueurs, les scènes, la mesure, annuler et refaire ; le faux moteur ne change jamais de partie, donc ce qui suit le passage est lu, pas joué ; les voix et les courbes de la partie suivante ne sont plus comparées depuis 456 et 471.
 - Le vrai téléphone : latence, coupures de son, appel entrant réel, Bluetooth, clavier MIDI branché pour de bon. Tout est joué par des tests sur machine, avec un moteur de remplacement.
 - L'écoute : aucun son n'a été jugé à l'oreille ; les défauts de son sont prouvés par les commandes envoyées au moteur ou par le projet écrit.
 - L'appli tuée par le système pendant une écriture de fichier, hors des reprises de prise (85).
@@ -3806,4 +3824,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 29 graves, 292 gênes, 144 détails, 23 soupçons
+Total : 29 graves, 294 gênes, 144 détails, 23 soupçons

@@ -51,7 +51,7 @@ class C18t53TutoChecksTest {
     fun theBarsAfterTheLineAskedStayTheUsers() {
         val line = acid.acid!!
         val longer = line.copy(length = line.length * 2, steps = List(line.length * 2) { i -> if (i == line.length + 3) AcidStep(gate = true) else line.steps.getOrNull(i) ?: AcidStep() }).sanitized()
-        if (longer.length <= line.length) return
+        assertTrue("a longer line exists: ${line.length} -> ${longer.length}", longer.length > line.length)
         assertTrue(TutoChecks.done(acidStep, acid.blank().copy(acid = longer), acid))
     }
 

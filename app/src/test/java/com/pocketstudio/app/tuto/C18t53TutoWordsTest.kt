@@ -205,4 +205,69 @@ class C18t53TutoWordsTest {
         }
         assertTrue("a course ends on a « Fin » no part bears ($seen)", seen > 0)
     }
+
+    /** The kick step of the techno course, « Suivant » touched once too soon: its warning is said. */
+    private fun warned(flow: MutableStateFlow<Project>): TutoController {
+        val id = steps("techno", TutoLevel.Facile).first { it.check.startsWith("lane:") }.id
+        flow.value = upTo("techno", TutoLevel.Facile, id)
+        val c = course("techno", TutoLevel.Facile, id, flow)
+        c.next(); idle()
+        assertTrue("warned: ${c.ui.value!!.made}", c.ui.value!!.tooSoon)
+        return c
+    }
+
+    /** V1-255: « Je touche « Suivant » trop tôt : l'avertissement se lit en entier » ; back to the step, its instruction is there again. */
+    @Test
+    fun theWarningGoesOnceTheUserIsBackOnTheStep() {
+        val flow = MutableStateFlow(TutoTarget.of("techno")!!.blank())
+        val faults = ArrayList<String>()
+        fun back(what: String, act: (TutoController) -> Unit) {
+            val c = warned(flow)
+            val step = c.ui.value!!.current.id
+            act(c)
+            idle(300)
+            assertEquals("$what: still on the step", step, c.ui.value!!.current.id)
+            if (c.ui.value!!.tooSoon) faults += what
+            c.quit()
+            idle()
+        }
+        back("folded, unfolded") { it.toggleOpen(); idle(); it.toggleOpen() }
+        back("« Je le fais »") { it.doIt() }
+        back("« Montre-moi »") { c -> c.showMe(); await("the demonstration") { c.ui.value!!.demo != null }; await("its end") { c.ui.value!!.demo == null } }
+        back("the project changed") { c -> flow.value = flow.value.copy(name = "x"); await("the look, or its time") { !c.ui.value!!.tooSoon || run { idle(3000); true } } }
+        assertEquals("the warning stays over the instruction", emptyList<String>(), faults)
+    }
+
+    /** V1-199: the tempo handed over stays said when the panel is made again on the same step (the level changed). */
+    @Test
+    fun theTempoHandedOverIsStillSaidAfterTheLevelChanges() {
+        val step = steps("house", TutoLevel.Facile).first { it.check == "tempo" }
+        val c = course("house", TutoLevel.Facile, step.id, MutableStateFlow(TutoTarget.of("house")!!.blank()))
+        c.showMe()
+        await("the demonstration") { c.ui.value!!.demo != null }
+        await("its end") { c.ui.value!!.demo == null }
+        idle()
+        c.setLevel(TutoLevel.Pro); idle()
+        assertEquals(step.id, c.ui.value!!.current.id)
+        assertTrue("still to set, still said", c.ui.value!!.tempoLeft)
+    }
+
+    /** V1-259, V1-263: what the panel needs to name the ending and the part too many comes with the project. */
+    @Test
+    fun theSongStepSaysWhetherAnEndPartExistsAndWhichPartIsTooMany() {
+        val target = TutoTarget.of("techno")!!
+        val s = orderStep("techno", TutoLevel.Pro)
+        val right = TutoChecks.show(s, upTo("techno", TutoLevel.Pro, s.id), target)!!
+        val groove = right.allScenes.indexOfFirst { it.label == "Groove" }
+        val flow = MutableStateFlow(right.copy(song = listOf(right.song[0].copy(scene = groove)) + right.song))
+        val c = course("techno", TutoLevel.Pro, s.id, flow)
+        await("the look") { s.id in c.ui.value!!.progress.done }
+        idle(300)
+        assertEquals("Groove", c.ui.value!!.tooMany)
+        assertTrue("no « Fin » part", c.ui.value!!.noEnding)
+        flow.value = right.copy(scenes = right.scenes.mapIndexed { i, x -> if (i == groove) x.copy(label = "Fin") else x })
+        await("a « Fin » made") { !c.ui.value!!.noEnding }
+        idle(300)
+        assertNull(c.ui.value!!.tooMany)
+    }
 }

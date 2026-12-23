@@ -165,6 +165,10 @@ data class TutoUi(
      * step: a new project's own tempo, « 100 » under « House 122 BPM »); shown under them, null: nothing.
      */
     val note: String? = null,
+    /** C18T-53, V1-263: the part too many at the song's start [note] speaks of (its label), named on the folded line too. */
+    val tooMany: String? = null,
+    /** C18T-53, V1-259: the song has no « Fin » part, no button makes one: the step's words end on the Intro played again. */
+    val noEnding: Boolean = false,
     /**
      * Lot L28-TUTO-1, CMA-70 (seat, Mix: « 好了 现在轮到你 » and then nothing to touch): the step whose « Montre-moi » just
      * handed over; while it is still to do, its folded line keeps « Je le fais ».

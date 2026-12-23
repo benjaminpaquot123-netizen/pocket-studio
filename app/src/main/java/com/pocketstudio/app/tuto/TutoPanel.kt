@@ -1342,7 +1342,7 @@ fun TutoPanel(
                         if (alreadySaid == null && !warned) {
                             Row(verticalAlignment = Alignment.Top) {
                                 if (done) Icon(Icons.Filled.CheckCircle, contentDescription = tr("Fait"), tint = Neon.Acid, modifier = Modifier.padding(end = 6.dp).size(20.dp).testTag("tuto_step_done"))
-                                Text(copyWords ?: momentWords(ui) ?: (tutoWords(shownText(ui, step.id, kit != null || kitAway), names) + plainNotes(ui)), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
+                                Text(copyWords ?: momentWords(ui) ?: (tutoWords(ui, kit != null || kitAway, names) + plainNotes(ui)), style = MaterialTheme.typography.bodyLarge, onTextLayout = { laid[0] = it },
                                     modifier = Modifier.testTag("tuto_text").onGloballyPositioned { c ->
                                         val t = laid[0] ?: return@onGloballyPositioned
                                         put("text", c) { base -> (0 until t.lineCount).map { base + t.getLineTop(it) to base + t.getLineBottom(it) } }
@@ -1522,6 +1522,9 @@ private fun plainNotes(ui: TutoUi): String =
 
 /** The courses' first step, « ton kit est déjà celui du style… Tu n'as rien à régler »: no kit offer under it. */
 private const val READY_STEP = "ready"
+
+/** The step's words as shown ([shownText]), translated, each pad by its name on the screen ([names]). */
+internal fun tutoWords(ui: TutoUi, kitPending: Boolean, names: (String) -> String): String = tutoWords(shownText(ui, ui.current.id, kitPending), names)
 
 /**
  * Tour 9, F061: the current step's words as shown. The ready step does not speak of the style's kit as on the
@@ -1762,7 +1765,7 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             // Lot L01, TUTOA-29: what « Je le fais » left to do (« Glisse vers le bas le curseur entouré : … ») before the step's words.
             // C18T-53, V1-267: the strips done, counted (« 1 piste sur 2 »), come first: two lines hold little more.
             val count = ui.note?.takeIf { ui.current.check.startsWith("send:") }?.let { "$it · " }.orEmpty()
-            Text(TutoController.shownMade(ui) ?: copyWords ?: (count + tutoWords(shownText(ui, ui.current.id, kitPending), names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            Text(TutoController.shownMade(ui) ?: copyWords ?: (count + tutoWords(ui, kitPending, names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
             // CMA-70: the demonstration seen, the step still to do: « Je le fais » rather than « Lire » (the line still unfolds).
             if (ui.shown == ui.current.id && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)

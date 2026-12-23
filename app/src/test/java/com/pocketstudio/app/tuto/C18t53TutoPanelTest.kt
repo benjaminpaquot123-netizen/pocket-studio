@@ -161,6 +161,68 @@ class C18t53TutoPanelTest {
         }
         assertTrue("« Bravo » is longer than its room somewhere", scrolled > 0)
         assertEquals("${faults.size} lines", emptyList<String>(), faults.take(6))
-        assertFalse(faults.any())
+    }
+
+    /** V1-199, the panel folded as « Montre-moi » leaves it: the message stays once the demonstration has faded, until the tempo is set. */
+    @Test
+    fun theTempoLeftToSetIsSaidOnTheFoldedLine() {
+        val u = ui("house", TutoLevel.Facile) { it.check == "tempo" }
+        show(u.copy(open = false, handed = u.current.id, shown = u.current.id))
+        assertTrue("folded: ${texts().map(::said)}", texts().any { said(it) == "À toi : règle-le maintenant." })
+        show(u.copy(open = false, handed = u.current.id, shown = u.current.id, progress = u.progress.copy(done = setOf(u.current.id))))
+        assertFalse("set: said no more", texts().any { said(it) == "À toi : règle-le maintenant." })
+    }
+
+    /** V1-263 « J'ai une partie en trop au début : le tuto la nomme et propose de la retirer. » (the panel folded, the step done or not) */
+    @Test
+    fun thePartTooManyIsNamedOnTheFoldedLine() {
+        val faults = ArrayList<String>()
+        for (level in TutoLevel.entries) for (check in listOf("song:order", "song:phrases")) for (done in listOf(false, true)) for (f in listOf(1f, 1.3f)) {
+            font = f
+            val u = ui("techno", level) { it.check == check }.copy(open = false, tooMany = "Groove", note = "« Groove » est en trop au début du morceau : touche son ⋮, puis « Retirer la partie du morceau ».")
+            show(if (done) u.copy(bravo = true, progress = u.progress.copy(done = setOf(u.current.id))) else u)
+            val named = texts().filter { "« Groove » en trop au début" in said(it) }
+            if (named.isEmpty()) faults += "$level $check done=$done $f: ${texts().map(::said)}"
+            else named.flatMap(::halfLines).forEach { faults += "$level $check done=$done $f: $it" }
+            if (done && nodes("tuto_next_folded").isEmpty() && nodes("tuto_chapter_next_folded").isEmpty()) faults += "$level $check $f: no way on"
+        }
+        assertEquals("${faults.size}", emptyList<String>(), faults.take(4))
+    }
+
+    /** V1-259 « Le tuto demande une partie : un bouton porte exactement ce nom. » (the instruction itself, in every language) */
+    @Test
+    fun theInstructionAsksForNoEndPartNoButtonMakes() {
+        val faults = LinkedHashSet<String>()
+        var seen = 0
+        for (l in Lang.entries) {
+            lang = l
+            for (style in TutoCourse.STYLES) for (level in TutoLevel.entries) {
+                val steps = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.filter { it.check.startsWith("song:") }
+                for (s in steps) {
+                    if (!Regex("""(et|,) Fin\b""").containsMatchIn(s.textFor(level))) continue
+                    I18n.lang = l
+                    val u = ui(style, level) { it.id == s.id }
+                    val before = tutoWords(u.copy(noEnding = false), kitPending = false) { it }
+                    val after = tutoWords(u.copy(noEnding = true), kitPending = false) { it }
+                    val fin = com.pocketstudio.model.Scene.shownLabel("Fin")
+                    val intro = com.pocketstudio.model.Scene.shownLabel("Intro")
+                    seen++
+                    fun count(t: String, w: String) = t.windowed(w.length).count { it == w }
+                    if (count(after, intro) != count(before, intro) + 1) faults += "$l $style $level ${s.check}: $after"
+                    // The part's name alone (« am Ende », « 끝나는 » are the language's own words).
+                    if (l !in listOf(Lang.DE, Lang.AR, Lang.KO, Lang.HI) && fin in after) faults += "$l $style $level still « $fin »: $after"
+                }
+            }
+        }
+        assertTrue("$seen", seen > 1000)
+        assertEquals("${faults.size} of $seen", emptyList<String>(), faults.take(8))
+        lang = Lang.FR
+        val u = ui("techno", TutoLevel.Facile) { it.check == "song:order" }
+        for (open in listOf(true, false)) {
+            show(u.copy(noEnding = true, open = open))
+            assertTrue("shown, open=$open: ${texts().map(::said)}", texts().any { "Drop 2 et Intro" in said(it) })
+        }
+        show(u.copy(open = true))
+        assertTrue("a « Fin » part exists: its name stays", texts().any { "Drop 2 et Fin" in said(it) })
     }
 }

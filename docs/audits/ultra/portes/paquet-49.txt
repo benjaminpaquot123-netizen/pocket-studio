@@ -204,3 +204,4 @@ filtre: rep padlive-couche *RepPadliveCoucheTest
 filtre: rep padlive-couche *RepT17PadliveWordsTest
 filtre: rep padlive-couche *CaptureMatrix*
 filtre: rep padlive-couche com.pocketstudio.app.padlive.*
+zone: rep banc-lots 5a1bfe287ff3b4578b75e1c35deceb2efd8b9013

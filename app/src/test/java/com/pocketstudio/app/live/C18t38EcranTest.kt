@@ -117,4 +117,23 @@ class C18t38EcranTest {
         assertEquals("the launch was taken back", 1, back)
         assertEquals("nothing launched, but the song is given back in Mix", emptyList<String>(), given)
     }
+
+    /** Witness: the same cell simply touched does give the song back in Mix. */
+    @Test
+    fun touchingACutSongCellGivesItBackInMix() {
+        val p = Project().let { it.copy(remix = Remix(setId = "s", name = "Morceau", songBpm = 120.0, seconds = 180.0), mixer = it.mixer.copy(channels = it.mixer.channels.mapIndexed { i, c -> if (i == LiveSlots.REMIX_CHANNEL) c.copy(mute = true) else c })) }
+        assertTrue("the song is cut in Mix", p.remixCutInMix())
+        val given = ArrayList<String>()
+        var back = 0
+        compose.setContent {
+            PocketStudioTheme { LiveScreen(LiveScreenUi(p, playing = true), LiveActions(press = { _, _ -> true }, retract = { back++ }, toggleMute = { given += it })) }
+        }
+        compose.onNodeWithTag("live_pad_${SongPart.REMIX}_0").performTouchInput {
+            down(center)
+            up()
+        }
+        compose.waitForIdle()
+        assertEquals("the launch stays", 0, back)
+        assertEquals("the song is given back in Mix, once", 1, given.size)
+    }
 }

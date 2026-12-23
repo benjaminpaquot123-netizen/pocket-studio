@@ -5,12 +5,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
@@ -20,6 +24,7 @@ import com.pocketstudio.model.AcidStep
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.LiveState
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.cellHasContent
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -79,5 +84,26 @@ class C18t38AcideTest {
         compose.onNodeWithTag("live_cell_rec_bar").assertIsDisplayed()
         compose.onNodeWithTag("live_acid_none").assertDoesNotExist()
         compose.onNodeWithTag("live_notes").assertIsDisplayed()
+    }
+
+    /** V1-136: the keys that come up really write the line (the key touched on the page, not the view model called). */
+    @Test
+    fun theKeysOfTheButtonWriteTheLine() {
+        val vm = freshVm(acid = false)
+        vm.playedClockForTest = 14.0
+        compose.setContent { PocketStudioTheme { Page(vm, LiveState.on(0)) } }
+        compose.onNodeWithTag("live_acid_write").performClick()
+        compose.waitForIdle()
+        val key = compose.onAllNodes(SemanticsMatcher("a key") { (it.config.getOrNull(SemanticsProperties.TestTag) ?: "").matches(Regex("live_note_\\d+")) }).onFirst()
+        vm.playedClockForTest = 16.0
+        key.performTouchInput { down(center) }
+        compose.waitForIdle()
+        vm.playedClockForTest = 17.0
+        key.performTouchInput { up() }
+        compose.waitForIdle()
+        vm.playedClockForTest = 32.0
+        compose.onNodeWithTag("live_cell_rec_stop").performClick()
+        compose.waitForIdle()
+        assertTrue("the 303 line is written", vm.project.value.cellHasContent(SongPart.ACID, 0))
     }
 }

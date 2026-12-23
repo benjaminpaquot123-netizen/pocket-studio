@@ -69,6 +69,20 @@ class C18t38GrilleTest {
 
     @Test fun theFirstLoopBubbleCoversNoDotAt200() = bubbleClearOfTheDots(2f)
 
+    /** Where all the rows fit without the bubble, they still do under it: none is pushed out of view. */
+    private fun rowsAllSeenUnderTheBubble() {
+        show(LivePanelTab.Briques)
+        compose.onNodeWithTag("live_first_loop").assertIsDisplayed()
+        compose.waitForIdle()
+        val cut = (0 until one.liveRowsShown).filter { row ->
+            val n = compose.onNodeWithTag("live_row_$row").fetchSemanticsNode()
+            n.boundsInRoot.height < n.size.height - 1f
+        }
+        assertEquals("rows pushed out of view", emptyList<Int>(), cut)
+    }
+
+    @Test @Config(qualifiers = "w400dp-h890dp-xxhdpi") fun theFirstLoopBubblePushesNoRowOut() = rowsAllSeenUnderTheBubble()
+
     /** The panel open: every bit of height is the rows' (V1-100), the bubble waits for it to fold. */
     @Test
     fun theFirstLoopBubbleLeavesTheRowsAloneUnderAnOpenPanel() {

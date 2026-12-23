@@ -13,7 +13,9 @@ import com.pocketstudio.model.Remix
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,11 +36,14 @@ class C18t38CaseTest {
         return listOf(c.getOrNull(SemanticsProperties.ContentDescription), c.getOrNull(SemanticsProperties.Text)?.map { it.text }, c.getOrNull(SemanticsProperties.StateDescription), c.getOrNull(SemanticsProperties.Selected)).toString()
     }
 
+    private fun state(tag: String): String? = compose.onNodeWithTag(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
+
     /** TalkBack: two tracks' ■ do not say the same thing. */
     @Test
     fun theStopsSayTheirTrack() {
         compose.setContent { PocketStudioTheme { LiveScreen(LiveScreenUi(song), LiveActions()) } }
         assertNotEquals(said("live_stop_${SongPart.DRUMS}"), said("live_stop_${SongPart.inst(0)}"))
+        liveColumnsOf(song).forEach { c -> assertTrue("the ■ of « ${c.name} » names it: ${said("live_stop_${c.key}")}", c.name in said("live_stop_${c.key}")) }
     }
 
     /** TalkBack: a brick playing does not read as when it is off, nor a brick waiting. */
@@ -51,6 +56,8 @@ class C18t38CaseTest {
         compose.waitForIdle()
         assertNotEquals("brick A plays", off[0], said("live_row_0"))
         assertNotEquals("brick B waits", off[1], said("live_row_1"))
+        assertEquals("joue", state("live_row_0"))
+        assertEquals("en attente", state("live_row_1"))
     }
 
     /** Witness: a cell says the same two things. */

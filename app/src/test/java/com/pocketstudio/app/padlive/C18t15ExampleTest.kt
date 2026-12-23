@@ -50,6 +50,9 @@ class C18t15ExampleTest {
         assertTrue("control: the challenge is ready", c.ui.value is ChallengeUi.Ready)
         c.listen()
         waitFor { played != null || c.ui.value is ChallengeUi.YourTurn }
+        // The example's lights would run on after the test (this player never says it is over).
+        c.close()
+        shadowOf(Looper.getMainLooper()).idle()
         return played
     }
 

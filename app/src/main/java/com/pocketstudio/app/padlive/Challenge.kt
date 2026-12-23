@@ -333,10 +333,28 @@ class ChallengeController(private val vm: RhythmViewModel) {
         for (pad in c.hits.map { it.pad }.distinct()) {
             val clip: LiveClip = clips.at(pad) ?: continue
             val src = runCatching { PadSound.shaped(vm.padSamples.read(clip.file), clip) }.getOrNull() ?: continue
-            if (src.sampleRate != rate) continue
-            sounds[pad] = src
+            sounds[pad] = atRate(src, rate)
         }
         if (sounds.isEmpty()) return null
+    /** [src] at [rate], read between its frames as [PadSound.shaped] does: a sound made at another rate was left out. */
+    private fun atRate(src: Pcm, rate: Int): Pcm {
+        if (src.sampleRate == rate || src.sampleRate <= 0 || src.frames == 0) return src
+        val ch = src.channels
+        val step = src.sampleRate.toDouble() / rate
+        val out = FloatArray((src.frames / step).toInt().coerceAtLeast(1) * ch)
+        for (k in 0 until out.size / ch) {
+            val pos = k * step
+            val i = pos.toInt().coerceAtMost(src.frames - 1)
+            val next = (i + 1).coerceAtMost(src.frames - 1)
+            val frac = (pos - i).toFloat()
+            for (c in 0 until ch) {
+                val v = src.data[i * ch + c]
+                out[k * ch + c] = v + frac * (src.data[next * ch + c] - v)
+            }
+        }
+        return Pcm(out, ch, rate)
+    }
+
         val frames = PadChallenge.exampleFrames(c, rate)
         val out = FloatArray(frames * 2)
         for ((i, h) in c.hits.withIndex()) {

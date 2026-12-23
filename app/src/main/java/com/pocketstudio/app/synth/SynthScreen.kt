@@ -538,9 +538,9 @@ fun SynthScreen(
         }
         }
         // C18T-04 (V1-176): the grid fills the page, that card is under it: a foot leads there while it is still below. At the
-        // foot, not above the grid's tools: the grid keeps its place. Not under the tutorial (it leads by itself), nor
+        // foot, not above the grid's tools: the grid keeps its place. Not under the tutorial (it leads by itself), nor on a phone
         // lying down (the page is too short).
-        if (notes != null && showNotes && harmonyBelow && !landscape && !com.pocketstudio.app.tuto.TutoHints.active) {
+        if (notes != null && showNotes && harmonyBelow && (!landscape || screenHigh >= TALL_LANDSCAPE) && !com.pocketstudio.app.tuto.TutoHints.active) {
             androidx.compose.material3.TextButton(
                 // A page high: the card's top comes to the page's top.
                 onClick = { scope.launch { harmonyRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0])) } },

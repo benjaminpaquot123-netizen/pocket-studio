@@ -2,6 +2,8 @@ package com.pocketstudio.app
 
 import android.app.Application
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -104,6 +106,42 @@ class C18t06LibraryTest {
         assertTrue("the sound is still on the phone", File(dir, sound.file).exists())
     }
 
+    /** Said once: the library opened again says nothing more, and the sound is still there. */
+    @Test
+    fun aDamagedListIsSaidOnlyOnce() {
+        val sound = kept("Voix")
+        File(dir, MySoundStore.INDEX).writeText("{ pas du json")
+        runBlocking { MySoundLibrary.refresh(app) }
+        var open by mutableStateOf(true)
+        compose.setContent {
+            PocketStudioTheme { if (open) LibraryScreen(LibraryUi(PacksUi(IndexState.Ready(PackIndex(emptyList()))), target = "le pad 1", startKind = "vocal"), LibraryActions()) }
+        }
+        compose.waitUntil(5_000) { exists("library_message") && !MySoundLibrary.store(app).damaged }
+        open = false
+        compose.waitForIdle()
+        runBlocking { MySoundLibrary.refresh(app) }
+        open = true
+        compose.waitForIdle()
+        assertFalse("said again", exists("library_message"))
+        assertTrue(File(dir, sound.file).exists())
+    }
+
+    /** Two notices at once leave the end of the list readable above it. */
+    @Test
+    fun theNoticeNeverCoversTheEndOfTheList() {
+        kept("Voix")
+        File(dir, MySoundStore.INDEX).writeText("{ pas du json")
+        runBlocking { MySoundLibrary.refresh(app) }
+        // A pack's own error on top of it, as when the phone is full.
+        val packs = PacksUi(IndexState.Ready(PackIndex(emptyList())), message = "Le téléchargement du pack a été coupé : vérifie la connexion, puis touche « Télécharger ».")
+        compose.setContent { PocketStudioTheme { LibraryScreen(LibraryUi(packs, target = "le pad 1", startKind = "kick"), LibraryActions()) } }
+        compose.onNodeWithTag("library_list").performTouchInput { repeat(6) { swipeUp() } }
+        compose.waitForIdle()
+        val notice = compose.onNodeWithTag("library_message").fetchSemanticsNode().boundsInRoot
+        val last = compose.onNodeWithTag("library_list").fetchSemanticsNode().children.maxOf { it.boundsInRoot.bottom }
+        assertTrue("the list ends at $last, the notice starts at ${notice.top}", last <= notice.top)
+    }
+
     /** Storage full: the change is undone on the screen, and the library says why. */
     private fun changeRefused(change: suspend (String) -> Unit) {
         val sound = kept("Voix")
@@ -136,7 +174,7 @@ class C18t06LibraryTest {
 
     // ---- V1-039 and V1-212: a family shows its own sounds, or says there is none
 
-    /** Every sound tile on show in the open folder, « Voir plus » touched to the end. */
+    /** What « Fête » says of itself in the open family: its name and how many sounds it holds. */
     private fun partyCount(): String {
         compose.onNodeWithTag("library_folder_Fête").performScrollTo()
         return said("library_folder_Fête")
@@ -220,6 +258,25 @@ class C18t06LibraryTest {
         compose.onNodeWithTag("library_mine_name").performScrollTo()
         compose.onNodeWithTag("library_mine_kind_fx").assertIsSelected().assertIsDisplayed()
     }
+
+    /** The same from right to left: a noise (the end of the row) and a kick (its start). */
+    private fun inViewFromRightToLeft(sound: MySound) {
+        compose.setContent {
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Rtl) {
+                PocketStudioTheme { LibraryScreen(LibraryUi(PacksUi(IndexState.Ready(PackIndex(emptyList()))), target = "le pad 1", startKind = sound.kind, mine = listOf(sound)), LibraryActions()) }
+            }
+        }
+        compose.onNodeWithTag("library_mine_edit_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("library_mine_name").performScrollTo()
+        compose.onNodeWithTag("library_mine_kind_${sound.kind}").assertIsSelected().assertIsDisplayed()
+    }
+
+    @Test
+    fun theEditedNoisesFamilyIsInViewFromRightToLeft() = inViewFromRightToLeft(noise)
+
+    @Test
+    fun theEditedKicksFamilyIsInViewFromRightToLeft() = inViewFromRightToLeft(MySound("d4", "Boum", "kick", "d4.wav", seconds = 0.4))
 
     // ---- C18-langues-31: one pack left
 

@@ -162,7 +162,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             val notice = listOfNotNull(ui.packs.message, trouble?.let(::troubleNotice)).joinToString("\n").ifEmpty { null }
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Column(
-                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = if (notice != null) 72.dp else 12.dp),
+                Modifier.fillMaxSize().testTag("library_list").verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = if (notice != null) 72.dp else 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }

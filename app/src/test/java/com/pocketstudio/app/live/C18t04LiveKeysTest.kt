@@ -123,6 +123,26 @@ class C18t04LiveKeysTest {
     @Config(qualifiers = "w360dp-h780dp-xxhdpi", fontScale = 1.3f)
     fun thePianoOfASmallPhoneHasWideKeysInBigLetters() = whiteKeysAreWide(octave)
 
+    /** « Do » se lit en entier: the black keys stop above the names, however little height the panel leaves. */
+    private fun noBlackKeyOverTheNames() {
+        show()
+        choose("live_notes_piano")
+        val blacks = listOf(61, 63, 66, 68, 70).map { compose.onNodeWithTag("live_note_$it").fetchSemanticsNode().boundsInRoot }
+        for ((n, name) in octave.zip(listOf("Do", "Ré", "Mi", "Fa", "Sol", "La", "Si"))) {
+            val word = compose.onNode(hasText(name) and hasAnyAncestor(hasTestTag("live_note_$n")), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            assertTrue("$name is shown ($word)", word.height > 0f)
+            assertTrue("$name ($word) under a black key $blacks", blacks.none { it.overlaps(word) })
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    fun theNamesShowUnderTheBlackKeys() = noBlackKeyOverTheNames()
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi", fontScale = 1.3f)
+    fun theNamesShowUnderTheBlackKeysInBigLetters() = noBlackKeyOverTheNames()
+
     /** Witness: a tablet has the room, it keeps its two octaves. */
     @Test
     @Config(qualifiers = "w800dp-h1280dp-xhdpi")

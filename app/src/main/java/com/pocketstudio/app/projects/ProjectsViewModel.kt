@@ -277,8 +277,11 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     fun duplicate(info: ProjectInfo, saveFirst: suspend () -> Boolean = { true }) = io(tr("Copie du morceau")) {
         if (!saved(saveFirst)) return@io
         // Saved in French, shown translated (DefaultNames).
-        val copy = catalog.duplicate(info.id, catalog.copyName(info.name))
+        val name = catalog.copyName(info.name)
+        val copy = catalog.duplicate(info.id, name)
         ProjectModes.copy(getApplication(), info.id, copy)
+        // V1-010: said by its name, as the copy of before the session is; the list shows its card.
+        _state.update { it.copy(message = tr("Copie faite : « %s ». Touche-la pour l'ouvrir.", com.pocketstudio.model.DefaultNames.shown(name)), messageOk = true, messageAbout = copy) }
         refreshNow()
     }
 
@@ -450,8 +453,10 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Brings a project back from the trash ("Corbeille" list). */
     fun restore(item: TrashedProject) = io(tr("Restauration")) {
-        catalog.restore(item.entry)
+        val back = catalog.restore(item.entry)
         AppLog.add("Projet restauré : « ${item.name} »")
+        // V1-102: said, and its card shown (the list stayed on the trash, the song back out of sight above).
+        _state.update { it.copy(message = tr("« %s » est revenu dans tes morceaux.", com.pocketstudio.model.DefaultNames.shown(item.name)), messageOk = true, messageAbout = back) }
         if (_state.value.deleted?.first == item.entry) _state.update { it.copy(deleted = null, deletedWasOpen = false) }
         refreshNow()
     }
@@ -478,10 +483,41 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         // undoes what another thread wrote meanwhile.
         val pending = starterPending.get()
         val starter = if (pending) CurrentProject.pendingStarter(getApplication()) else null
-        val projects = catalog.list().filter { it.id != starter }
+        val projects = repaired(catalog.list()).filter { it.id != starter }
         val trash = catalog.trashed()
+        sayRepaired()
         _state.update { it.copy(projects = projects, trash = trash, loading = pending) }
         NewProjectName.suggested = catalog.nextName()
+    }
+
+    /**
+     * C18-fichiers-35: the songs of [listed] nothing can read, brought back from their copy and said by their name (the
+     * open one is its opening's to repair). [listed] as it is when there is none, or no copy.
+     */
+    private fun repaired(listed: List<ProjectInfo>): List<ProjectInfo> {
+        val open = CurrentProject.get(getApplication())
+        val back = listed.filter { it.unreadable && it.id != open }.mapNotNull { info -> catalog.repairFromCopy(info.id)?.let { info.id to it } }
+        if (back.isEmpty()) return listed
+        AppLog.add("Morceaux repris de leur copie : ${back.size}")
+        val names = back.map { (_, song) ->
+            tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", com.pocketstudio.model.DefaultNames.shown(song.first))
+        }
+        val lost = back.count { (_, song) -> song.second > 0 }
+        RepairedSongs.keep(getApplication(), (names + listOfNotNull(if (lost > 0) com.pocketstudio.app.rhythm.ProjectOpening.restoredNotice(lost) else null)).joinToString(" "), back.first().first)
+        return catalog.list()
+    }
+
+    /** Says the songs brought back ([RepairedSongs]) not read yet: after what was just said of something else, never in its place. */
+    private fun sayRepaired() {
+        val (said, about) = RepairedSongs.unread(getApplication()) ?: return
+        _state.update {
+            val before = it.message
+            when {
+                before == null -> it.copy(message = said, messageOk = true, messageAbout = about)
+                said in before -> it
+                else -> it.copy(message = "$before $said")
+            }
+        }
     }
 
     /**
@@ -568,4 +604,32 @@ object NewProjectName {
 
     /** [take] as if it were [now] (tests). */
     internal fun takeAt(now: Long): String? = asked.getAndSet(null)?.takeIf { now < it.until }?.name
+}
+
+/**
+ * C18-fichiers-35: what « Mes projets » has to say of the songs brought back from their copy, on disk until the page has
+ * shown it. They are repaired when the app opens: another song opened from the home first took the view model, and the
+ * words with it.
+ */
+internal object RepairedSongs {
+    private const val PREFS = "projects_repaired"
+    private const val SAID = "said"
+    private const val ABOUT = "about"
+
+    private fun prefs(context: android.content.Context) = context.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+
+    /** [said] of the song [about], after what still waits to be read. */
+    fun keep(context: android.content.Context, said: String, about: String) {
+        val waiting = unread(context)
+        prefs(context).edit().putString(SAID, listOfNotNull(waiting?.first, said).joinToString(" ")).putString(ABOUT, waiting?.second ?: about).commit()
+    }
+
+    /** The words not read yet and the song they speak of; null: none. */
+    fun unread(context: android.content.Context): Pair<String, String?>? =
+        prefs(context).let { p -> p.getString(SAID, null)?.let { it to p.getString(ABOUT, null) } }
+
+    /** The page shows [message]: the words in it are read. */
+    fun shown(context: android.content.Context, message: String) {
+        if (unread(context)?.first?.let { it in message } == true) prefs(context).edit().clear().apply()
+    }
 }

@@ -123,6 +123,8 @@ class C18t33PoubelleTest {
         val end = System.currentTimeMillis() + 5_000
         while (!has("delete_stems_confirm") && System.currentTimeMillis() < end) { Thread.sleep(50); compose.waitForIdle() }
         assertTrue("done as asked, and still refused: ${texts().filter { "Boys" in it }}", has("delete_stems_confirm"))
+        compose.onNodeWithTag("delete_stems_confirm", useUnmergedTree = true).performClick()
+        until("the song is gone, no 24 h pin holds it") { !StemStore.dirFor(h.app, SET).isDirectory }
     }
 
     /** The pieces cut from the song, kept in the workshop, go silent with its stems: the window says so, or takes them along. */

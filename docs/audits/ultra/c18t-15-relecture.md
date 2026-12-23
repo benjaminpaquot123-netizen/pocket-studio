@@ -1,33 +1,34 @@
-relu : 2c1bca839d48167fb95be0d49259e12877b2dd43
+relu : ecaca82493a24bc54adfb60cca007dd3691714f0
 
-Relecture neuve de `git diff b95e072e..aaef017e`, puis de `git diff aaef017e..2c1bca83`, sans Gradle. L'ancien et le nouveau `score` ont été recopiés en Python et comparés sur des essais simulés.
+Relecture neuve de tout le lot (`git diff b95e072e..ecaca824`), à la lecture, sans Gradle. L'ancien et le nouveau `score` ont été recopiés en Python et comparés (120 BPM, 600 à 1 200 essais par cas). La relecture précédente (sur `2c1bca83`) a été lue après coup.
 
 ## Trouvailles
-1. **gêne** (project-model/.../PadChallenge.kt, `score`, lignes `kept`/`bounced`) : régression mesurée de l'allure pour une main très irrégulière (±60 ms, 120 BPM, 1 000 essais par cas).
-   - Dans le tempo, premier et dernier coups justes, niveau 5 : 3,5 % mal jugés, contre 0 avant (annoncé dans les décisions).
-   - Dans le tempo, tous les coups irréguliers : 6,5 % des essais du niveau 5 et 2,7 % du niveau 6 étaient bien jugés et ne le sont plus. En net : 22,1 → 25,1 % et 24,6 → 26,0 % d'erreurs. Le niveau 6 n'est pas annoncé.
-   - Trop vite et non dit, cas non annoncé, 0,4 à 0,8 % : niveau 3 joué 20 % trop vite, coup1 à 0, 227, coup2 à 445, coup1 à 856, 944, coup2 à 1200 ms : avant « trop vite », maintenant rien. Le toucher à 944 (88 ms après) est pris pour un rebond.
-   - À ±40 ms, l'écart avec l'ancien est faible (0,4 % au plus de jugements perdus).
-   État : tient encore, code inchangé sur ce point. La hausse au niveau 5 est maintenant écrite dans les décisions ; celle du niveau 6 et le « trop vite » non dit du niveau 3 ne le sont pas.
-2. **réglé** (docs/decisions/c18t-15.md, C18-live-69) : la phrase dit maintenant que la mesure suppose le premier et le dernier coups justes, et donne 22 % avant, 25 % après sinon. Conforme à ma simulation (22,1 et 25,1 %). Le « 1 sur 36 000 » est du même ordre que la mienne (niveau 5 dans le tempo : 12 sur 20 000 ; 0 sur 1 500 pour chaque autre cas).
-3. **réglé** (PadChallenge.kt, `bounced`) : `taps.size == total` est vérifié avant `unlikeness`, donc plus de sortie de liste. `bounced` ne sert que dans ce cas : aucun autre résultat ne change. Le test `moreTouchesThanHitsAreScored` (8 touchers, 7 coups, 2 rebonds) atteint bien l'ancien défaut : 6 touchers gardés sur 7 coups.
-   Erreur de ma première version : mon exemple à 4 coups (0, 60, 500, 560, 1000 ms) ne plantait pas, car 2 rebonds sur 5 dépassent un sur trois et tous les touchers sont gardés. Le défaut était réel, l'exemple faux.
-4. **détail** (app/.../session/LivePadsFullScreen.kt:918) : `livePageColors` n'a plus aucun appelant. Fichier hors de la fiche : à signaler, pas à toucher ici. État : tient encore.
+1. **gêne** (project-model/src/main/kotlin/com/pocketstudio/model/PadChallenge.kt, `score`, `kept` / `bounced`) : recul de l'allure pour une main très irrégulière (±60 ms). Dans le tempo, niveau 5, premier et dernier coups justes : 0 → 4,4 % d'essais mal jugés. Niveau 3 joué 20 % trop vite : 0 → 0,4 % non dits. À ±40 ms, premier coup juste : 0,2 % au plus. Seule la phrase d'allure est touchée, pas les étoiles. Écrit dans les limites du rapport.
+2. **détail** (docs/audits/ultra/c18t-15-rapport.md, « Limites » ; docs/decisions/c18t-15.md, C18-live-68) : la limite du premier coup oublié ne nomme que « Boum boum ». Sur une page à un seul pad « coup », « Ping-pong » (niveau 2) est aussi quatre fois le même coup : premier coup oublié, le défi montre le dernier. Même cause, même comportement qu'avant ; il manque une ligne.
+3. **détail** (app/src/test/java/com/pocketstudio/app/padlive/C18t15ResultTest.kt, `wordsAfter`) : le test lit les mots dans l'arbre de l'écran ; il ne prouve pas qu'ils sont visibles ni entiers. Il injecte `ChallengeUi.Done` : ni les touchers ni `ChallengeController` ne sont joués. « Prouvé à l'écran » vaut donc pour les mots dits, pas pour le geste entier.
+4. **détail** (app/src/main/java/com/pocketstudio/app/session/LivePadsFullScreen.kt:918) : `livePageColors` n'a plus d'appelant, et sa logique est recopiée dans `padColors` (Challenge.kt). Hors fiche, signalé dans le rapport.
 
-Rien de neuf trouvé dans les deux commits ajoutés.
+## Le test neuf, C18t15ResultTest
+- Rouge sur l'ancien code : oui pour 3 tests sur 4, d'après la copie Python. Cinquième coup du roulement oublié : l'ancien montre le coup 7 et dit « trop lent », le nouveau montre le coup 5 et ne dit rien. Rebond 0, 60, 500, 1000 ms : l'ancien dit « trop vite », le nouveau rien. Conforme au « 3 rouges » du rapport.
+- Le témoin (`aRushIsSaidTooFast`, 0, 300, 600, 900 ms) est vert avant et après : il prouve que « trop vite » serait bien lu à l'écran. « Trop lent » n'a pas de témoin à lui ; le rouge sur l'ancien code en tient lieu.
 
 ## Défaut par défaut
-- C18-moteur-36 : tenu à la lecture. Son converti, durée et stéréo testées. Interpolation simple, sans filtre : un son à 96 kHz peut se replier un peu dans l'aigu, dans l'exemple seulement.
-- C18-live-68 : tenu. Simulé (un coup oublié, écart type 20 ms, page à trois pads) : mauvais coup montré au niveau 5, 38 % → 0,2 % ; « Boum boum » reste indécidable (limite écrite). Effet voulu : premier coup oublié = plus de coups reconnus, donc parfois plus d'étoiles ; aucune étoile perdue dans les essais simulés.
-- C18-live-103 : tenu à la lecture (320 dp : pages à 44 dp, ▶/■ à 52 dp).
-- C18-live-65 : tenu. Défi ouvert, un bout marqué de même couleur qu'un autre pad en change (limite écrite).
-- C18-live-107 : tenu pour la consigne sans pad « coup », seul cas testé. Les autres consignes gardent 2 lignes au plus.
+- C18-moteur-36 : tenu à la lecture. Le son est converti au lieu d'être sauté ; durée et stéréo testées. Sans filtre, limite écrite.
+- C18-live-68 : tenu. Coups exacts, 1 à 3 pads, 6 niveaux, chaque coup oublié tour à tour : le bon est montré partout, sauf le premier de quatre coups identiques (2). Avec ±30 ms, niveau 5 : 25,5 → 0 % de mauvais coup montré. Aucune étoile perdue sur 8 000 essais au hasard.
+- C18-live-103 : tenu au calcul. À 320 dp : pages 44 dp, ▶/■ et ✕ 52 dp ; à 360 dp, écarts de 8 dp comme avant.
+- C18-live-65 : tenu. Les couleurs de rechange ne recoupent aucune couleur de bout : un bout seul de sa couleur la garde bien. Défi ouvert, l'exception est écrite.
+- C18-live-107 : tenu pour la consigne sans pad « coup » à 100 et 130 %. À 200 %, panneau absent : dit dans le rapport, dans un fichier hors fiche et non modifié par le lot.
 - C18-live-108 : tenu à la lecture (`Neon.RedText`).
-- C18-live-69 : tenu pour le rebond simple (simulé, niveau 1, écart type 20 ms : 75 % → 2 % d'erreurs). Sur une page à un seul pad, niveaux 5 et 6, rebonds de 30 à 90 ms : encore environ 30 % d'erreurs (80 % avant), limite écrite. Voir aussi 1.
+- C18-live-69 : tenu pour le rebond de la fiche ; voir 1 et les limites écrites (page à un ou deux pads).
 
-Fichiers modifiés : tous permis par la fiche. Thread audio : non touché (exemple calculé hors du callback).
+## Relecture précédente (2c1bca83)
+- Son point 1 tient encore, code inchangé ; le niveau 6 et le « trop vite » non dit, qui manquaient, sont maintenant dans le rapport.
+- Ses points 2 et 3 restent réglés. Son point 4 tient encore et est signalé.
+- Depuis : un test et des textes seulement, aucun code d'appli.
+
+Fichiers : tous permis par la fiche ; les neuf commits rouges ne touchent que des tests du lot. Ni secret, ni audio, ni nom de modèle précis dans les commits (seulement « Claude » et le lien de session, déjà d'usage dans le dépôt). Thread audio non touché.
 
 ## Non vérifié
-Aucun test lancé (ni rouge, ni vert), aucune capture regardée, les 14 langues et les très gros caractères, le contraste mesuré, le moteur réel sur téléphone. La copie Python n'a pas été confrontée au Kotlin exécuté.
+Aucun test lancé : les chiffres de tests, de rouges hérités et de captures du rapport sont repris tels quels. Ni capture, ni contraste mesuré, ni téléphone. La copie Python n'a pas été confrontée au Kotlin exécuté. Les 22 → 25 % et les 30 % du rapport n'ont pas été remesurés.
 
 Verdict : 0 bloquant, 0 grave

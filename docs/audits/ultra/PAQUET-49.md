@@ -4,6 +4,8 @@ Base : `eq/paquet-47` `e703b6b1bc237bf3d69bcd5e29a6a1c12534e66b`. Essai : branch
 textes). L'essai ne sert pas de paquet : la porte rejoue tout par ses outils, aucune fusion à la main sur `eq/paquet-49`.
 Ni la porte ni la CI ne sont lancées : elles attendent le mot du chef.
 
+**Mise à jour (20 h 25 UTC) : la porte est passée, voir « La porte est finie » plus bas ; ce qui précède raconte l'essai.**
+
 ## Lots, dans l'ordre joué (aucune tête n'a bougé)
 
 | N° | Lot | Sha du lot | Fusion d'essai | Pré-vol sur la tête qui l'accueille |
@@ -208,6 +210,29 @@ Pour les trains suivants (relecture de c18t-01) : les lots restés à 57 zones (
 | `test_entree_paquet.py` au calme | 26 sur 26 (il avait été coupé par le temps) |
 
 C'est une répétition : elle ne remplace pas le pré-vol sur la tête finale du paquet. `controles-rapides` n'y a pas été joué.
+
+## La porte est finie (2026-12-23, 20 h 25 UTC)
+
+Tous les lots du train sont entrés. Les quatre derniers, après la mise à jour de c18t-64 par son auteur : c18t-01 (`e189891008`), c18t-10
+(`ae5acc8a1e`), t17-mix deuxième passe (`d5f1a5fa06`), barre-prise (`2743b167f8`). Aucun wagon décroché.
+
+Deux corrections du paquet, dites sur sa fiche :
+
+- `eb672507e8`, test seul : `GuideViewModelTest#theStylesSoundsComeFirstAndTheStepAgreesWithThePercent` cherchait « mélodie », mot que C18T-01 a
+  retiré exprès du verdict. Il lit maintenant les deux formes de la phrase (« rien à changer » ou « À faire : »). Rouge avant, 9 sur 9 après.
+- `4662f976fc` : 112 traductions orphelines retirées (8 phrases, 14 langues), par `scripts/i18n/purge-orphans.py`.
+
+| Morceau, joué sur `6b85ccfa9` en mode boost | Résultat |
+|---|---|
+| rejeux-1 (avec le self-test) | vert, 2556 s |
+| filtres | vert, 1871 s |
+| prevol-classes | vert, 1510 s |
+| prevol-garde | vert, 1061 s |
+| prevol-modele | vert, 305 s |
+| traces | vert, 1634 s |
+
+`prevol-controles` se joue en dernier, sur la tête finale ; son résultat et celui des classes touchées vont au chef, pas ici (une note de plus
+obligerait à le rejouer).
 
 ## Fusion à la main (la seule)
 

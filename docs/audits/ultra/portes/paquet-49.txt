@@ -159,3 +159,17 @@ filtre: rep t17-sons *MyPiecesFolderFirstTest
 filtre: rep t17-sons *CountWordsTest
 filtre: rep t17-sons *SoundSearchWordsTest
 filtre: rep t17-sons *RepApprootPresetStarsTest
+zone: rep tuto-4 feacf47d633c6f1a034fef7ab53d5962253a61f5
+filtre: rep tuto-4 *RepTuto4*
+filtre: rep tuto-4 *Tour9TutoDoItLeavesTheGestureTest
+filtre: rep tuto-4 *Tour8TutoGesturesDoItTest
+filtre: rep tuto-4 *T11N20ChapterFiveTest
+filtre: rep tuto-4 *GuideBarWholeTextTest
+filtre: rep tuto-4 *Tour7Guide2LookTest
+filtre: rep tuto-4 *Tour9PlayStripTest
+filtre: rep tuto-4 *T14N7DoItShowsTheBarTest
+filtre: rep tuto-4 *Tour6TutoCellsPanel100Test
+filtre: rep tuto-4 com.pocketstudio.app.CountWordsTest
+filtre: rep tuto-4 *TutoReadabilityBudgetTest
+filtre: rep tuto-4 *TutoLot4Test
+filtre: rep tuto-4 *Coquille2SeatTest

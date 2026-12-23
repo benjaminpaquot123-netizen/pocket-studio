@@ -286,6 +286,22 @@ void Synth::noteOn(int midiNote, float velocity, int frameOffset) {
 }
 
 void Synth::noteOff(int midiNote, int frameOffset) {
+    if (midiNote < 0 && frameOffset < 0) {
+        // C18T-19: no note, no frame: every voice stops now, without its release (a deleted track once it
+        // has faded out: given back, nothing of its last notes comes along).
+        allNotesOff();
+        for (auto& v : voices_) {
+            v.ampEnv.Init(static_cast<float>(sampleRate_));
+            v.filterEnv.Init(static_cast<float>(sampleRate_));
+            v.note = -1;
+            v.level = 0.0f;
+            updateVoiceSettings(v);
+        }
+        for (auto& d : drive_) d.reset();
+        midDrive_.reset();
+        midDelay_.fill(0.0f);
+        return;
+    }
     queue({std::max(0, frameOffset), midiNote, 0.0f, false});
 }
 

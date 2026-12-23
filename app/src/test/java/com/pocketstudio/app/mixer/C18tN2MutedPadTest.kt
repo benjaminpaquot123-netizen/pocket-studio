@@ -68,7 +68,7 @@ class C18tN2MutedPadTest {
         cut = setOf(one)
         compose.waitForIdle()
         assertNotEquals("nothing says the sound is cut", before, words("mix_pad_$one"))
-        compose.onNode(hasText("coupé") and hasAnyAncestor(hasTestTag("mix_pad_$one")), useUnmergedTree = true).assertTextContains("coupé")
+        compose.onNode(hasText("coupée") and hasAnyAncestor(hasTestTag("mix_pad_$one")), useUnmergedTree = true).assertTextContains("coupée")
         assertEquals("its neighbour plays: nothing new is said of it", beside, words("mix_pad_$other"))
         cut = emptySet()
         compose.waitForIdle()

@@ -280,7 +280,7 @@ fun SimpleMixScreen(
             ui.tracks.forEach { t ->
                 val trackAlone = alone != null && alone == AloneTarget.ofSongKey(t.key)
                 if (t.pads.isNotEmpty()) {
-                    DrumsGroup(t, drumsOpen, { drumsOpen = !drumsOpen }, trackAlone, ui.padVolumes, alone, meters, actions)
+                    DrumsGroup(t, drumsOpen, { drumsOpen = !drumsOpen }, trackAlone, ui.padVolumes, ui.padMutes, alone, meters, actions)
                 } else {
                     MixStrip(t, trackAlone, meters, actions)
                 }
@@ -441,7 +441,7 @@ private fun StripBody(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, 
 /** The drums: their strip, and (open) one small strip per sound, each with its level, meter and ▶. */
 @Composable
 private fun DrumsGroup(
-    t: SimpleTrack, open: Boolean, toggle: () -> Unit, alone: Boolean, padVolumes: Map<Int, Float>, target: AloneTarget?,
+    t: SimpleTrack, open: Boolean, toggle: () -> Unit, alone: Boolean, padVolumes: Map<Int, Float>, padMutes: Set<Int>, target: AloneTarget?,
     meters: () -> FloatArray, actions: SimpleMixActions,
 ) {
     Column(
@@ -465,6 +465,9 @@ private fun DrumsGroup(
             if (open) t.pads.forEach { pad ->
                 val ch = Mixer.padChannel(pad.lane)
                 val v = padVolumes[pad.lane] ?: Mixer.DEFAULT_VOLUME
+                // Cut on its own (its strip's mute): said in the level's place, and its meter rests.
+                val cut = pad.lane in padMutes
+                val words = if (cut) tr("coupée") else faderWords(v)
                 val on = target != null && target.channels.isEmpty() && target.pads == setOf(pad.lane)
                 Column(
                     Modifier.width(MINI_W).clip(RoundedCornerShape(8.dp)).background(Neon.Surface.copy(alpha = 0.7f)).padding(vertical = 4.dp)
@@ -477,10 +480,10 @@ private fun DrumsGroup(
                         min = 6.5.sp,
                     )
                     MixFader(
-                        v, { actions.setVolume(ch, it) }, { actions.resetVolume(ch) }, meterOf(ch, t.mute, meters),
-                        tr("Volume de %s", pad.name), faderWords(v), "mix_pad_fader_${pad.lane}", top = null, bottom = null, height = MINI_FADER_H, mini = true,
+                        v, { actions.setVolume(ch, it) }, { actions.resetVolume(ch) }, meterOf(ch, t.mute || cut, meters),
+                        tr("Volume de %s", pad.name), if (cut) faderWords(v) + ", " + words else words, "mix_pad_fader_${pad.lane}", top = null, bottom = null, height = MINI_FADER_H, mini = true,
                     )
-                    com.pocketstudio.ui.FitText(faderWords(v), style = MonoStyle.copy(fontSize = 11.sp), color = Neon.TextSecondary, min = 7.sp)
+                    com.pocketstudio.ui.FitText(words, style = MonoStyle.copy(fontSize = 11.sp), color = if (cut) Neon.Amber else Neon.TextSecondary, min = 7.sp)
                     PlayAlone(on, pad.name, "mix_pad_alone_${pad.lane}") { actions.listenPadAlone(pad.lane) }
                 }
             }

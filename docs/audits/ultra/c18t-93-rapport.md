@@ -43,6 +43,10 @@ Aucun n'est modifié et aucun ne change de sens.
 - Supprimer un son d'une liste abîmée peut laisser son fichier sur le téléphone.
 - Rien n'a été vu sur un téléphone.
 
+## Fusion de l'intégration : pas faite, à décider par le chef
+
+`origin/ccr-80af1a1b-mn0wec` a avancé (87063a71a) pendant le lot. Un seul conflit, dans `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt`, vers la ligne 535 : `SOUNDS_LAND_MS` (venu des bases de ce lot, `eq/base-c18t`) contre `padWithRoom` (paquet 47). Ce fichier est hors liste et le lot n'y touche pas : fusion essayée puis annulée. À la lecture, les deux ajouts sont indépendants et se gardent tous les deux. Toutes les branches parties de la même base auront ce conflit : mieux vaut le régler une fois.
+
 ## Mesuré, sur dd15bc70
 
 - `:project-model:test` en entier : 1734 tests, 1 rouge hérité (`I18nCatalogTest.noTranslationIsLeftUnused`, 8 textes orphelins d'autres lots), 1 sauté.

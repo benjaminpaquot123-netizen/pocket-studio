@@ -396,6 +396,30 @@ renames; move un src/j.txt; move deux src/k.txt
 check "copie: each renames the file its own way: refused" 1 "« src/i18n.txt »" tour-9
 renames; move un src/j.txt; move deux src/j.txt
 check "copie: the same renaming in both: accepted" 0 "aucun fichier commun" tour-9
+# The same when the renaming is made inside a merge.
+move_in_merge() { # <zone> <new name>: the lot merges a branch of its own and renames src/i18n.txt in the merge commit
+  git branch -q cote fx-int; git checkout -q cote; echo "$1" > "src/side-$1.txt"; git add "src/side-$1.txt"; git commit -q -m "side of $1"
+  git checkout -q "eq/tour-9-$1"; git merge -q --no-ff --no-commit cote > /dev/null 2>&1; git mv src/i18n.txt "$2"; git commit -q -m "merge in $1"
+  git checkout -q fx-int; git branch -q -D cote
+}
+renames; move_in_merge un src/j.txt
+check "copie: one lot renames the file in a merge, the other only holds the copy: accepted" 0 "aucun fichier commun" tour-9
+edit deux 3
+check "copie: one lot renames the file in a merge, the other one changes it: refused" 1 "« src/i18n.txt »" tour-9
+renames; move_in_merge un src/j.txt; move deux src/k.txt
+check "copie: each renames the file its own way, one in a merge: refused" 1 "« src/i18n.txt »" tour-9
+renames; move_in_merge un src/j.txt; move_in_merge deux src/k.txt
+check "copie: each renames the file its own way, both in a merge: refused" 1 "« src/i18n.txt »" tour-9
+# Renamed by both, then renamed back by one: a merge would lose the way back.
+renames; move un src/j.txt; move deux src/j.txt
+git checkout -q eq/tour-9-un; git mv src/j.txt src/i18n.txt; git commit -q -m "back in un"; git checkout -q fx-int
+check "copie: the same renaming in both, undone by one: refused" 1 "touchent « src/" tour-9
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+move un src/j.txt; move deux src/j.txt
+git checkout -q eq/tour-9-un; git mv src/j.txt src/i18n.txt; git commit -q -m "back in un"; git checkout -q fx-int
+check "copie: a renaming alone, undone by one: refused" 1 "« src/j.txt »" tour-9
 # A submodule moved by both lots: git holds no text for it.
 module() { # <zone> <commit>
   git checkout -q "eq/tour-9-$1"; git update-index --add --cacheinfo "160000,$2,src/module"; git commit -q -m "module in $1"; git checkout -q fx-int

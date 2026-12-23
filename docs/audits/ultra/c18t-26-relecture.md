@@ -12,12 +12,12 @@ Le rapport du lot n'existait pas encore au moment de cette lecture.
 
 ## Défauts (premier passage, sur 03b7f0c67 ; leur suite est au second passage)
 
-1. **Bloquant (règle, pas panne)** : un ancien test est supprimé dans un fichier hors de la liste. `app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveStillPadsTest.kt`, méthode `thePadsOnlyGrowWhilePlusFolds`, retirée par cdef0579.
+1. **Bloquant (règle, pas panne)** : un ancien test est supprimé dans un fichier hors de la liste. `app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveStillPadsTest.kt`, méthode `thePadsOnlyGrowWhilePlusFolds`, retirée par cdef0579. Depuis : **corrigé** sans toucher au code, par l'accord du chef (sa consigne ordonne ce retrait) et la ligne datée de `docs/decisions/c18t-26.md` qui cite l'ancien texte.
    - La fiche interdit « Tout autre fichier » que ses fichiers permis. `docs/DECISIONS.md:2184` dit ce test « gardé ». Ni le message du commit ni `docs/decisions/c18t-26.md` ne parlent du retrait, et aucun accord du chef n'a été trouvé dans le dépôt.
    - Sur le fond, le retrait se défend. Ce test veut la ligne des deux prises absente à 360 × 780 en texte à 130 % ; `C18t31PadLiveCoucheTest#theLineDoesNotFlashWhilePlusFolds`, déjà dans la base, la veut présente à la même taille. Les deux ne peuvent pas être verts ensemble, et le second vérifie aussi que les pads ne font que grandir. `docs/audits/ultra/c18t-31-rapport.md:81` demandait au chef de le retirer ou de le réécrire.
    - Pour lever : l'accord du chef et une ligne datée qui cite l'ancien texte, ou remettre le test et signaler le rouge au chef.
 
-2. **Grave** : une rangée coupée en morceaux peut partir décalée d'une mesure. `PadLiveController.kt:213-215`, avec `ClipLauncher.cpp:176-178`.
+2. **Grave** : une rangée coupée en morceaux peut partir décalée d'une mesure. `PadLiveController.kt:213-215`, avec `ClipLauncher.cpp:176-178`. Depuis : **corrigé** par aff739db (un seul ordre pour toute la rangée).
    - Scénario : lecture arrêtée, rien ne sonne. Dans une rangée, les pads 1 et 2 sont dans le même groupe « un seul à la fois », les pads 3 et 4 sont libres. On touche le ▶ de la rangée. Deux commandes partent : [1], puis [3, 4]. La première remet l'horloge à zéro et le pad 1 part tout de suite. Si le moteur a rendu un bloc entre les deux, l'horloge a avancé et la seconde vise la mesure suivante : les pads 3 et 4 entrent une mesure après.
    - Entre les deux commandes, `launchLiveRow` note les touches et démarre le service de lecture (`RhythmViewModel.kt:1034-1041`, `1070-1077`), ce qui allonge l'intervalle. La fréquence sur un téléphone n'est pas mesurée.
    - Avant le lot, une seule commande partait et la rangée démarrait ensemble : c'est une régression, sur le cas même de C18-live-61. Lecture en marche, le risque se limite à une barre de mesure tombant entre les deux commandes.
@@ -56,8 +56,8 @@ Le rapport du lot n'existait pas encore au moment de cette lecture.
 
 Lu dans les commits, rien rejoué. Le moteur a été suivi commande par commande (`toggle`, `launchRow`, `stopSlot`, `render`), y compris avec un bloc audio entre deux commandes.
 
-1. Bloquant 1 : **tenu**. La consigne d'ouverture du lot autorise bien ce fichier et ordonne ce retrait ; la dernière ligne de `docs/decisions/c18t-26.md` est datée, cite l'ancien texte de `docs/DECISIONS.md` et nomme les deux tests qui remplacent. La consigne demande aussi d'écrire ce remplacement dans le rapport et d'y dire ces deux tests verts : pas encore vérifiable ici.
-2. Grave 2 : **tenu**. Un seul ordre part pour la rangée : tous ses pads reçoivent le même départ. Le pad laissé de côté est éteint, qu'il attende encore ou qu'il ait déjà démarré ; dans ce cas il n'a joué qu'à volume nul, au début d'une montée de 2 s, et ses réglages reviennent ensuite. Le test neuf prouve l'ordre unique et les réglages rendus, pas le son du moteur.
+1. Bloquant 1 : **corrigé**, levé par l'accord du chef et la ligne datée, sans changement de code. La consigne d'ouverture du lot autorise bien ce fichier et ordonne ce retrait ; la dernière ligne de `docs/decisions/c18t-26.md` est datée, cite l'ancien texte de `docs/DECISIONS.md` et nomme les deux tests qui remplacent. La consigne demande aussi d'écrire ce remplacement dans le rapport et d'y dire ces deux tests verts : pas encore vérifiable ici.
+2. Grave 2 : **corrigé** par aff739db. Un seul ordre part pour la rangée : tous ses pads reçoivent le même départ. Le pad laissé de côté est éteint, qu'il attende encore ou qu'il ait déjà démarré ; dans ce cas il n'a joué qu'à volume nul, au début d'une montée de 2 s, et ses réglages reviennent ensuite. Le test neuf prouve l'ordre unique et les réglages rendus, pas le son du moteur.
 3. Mineur 3 : **tenu**. Un remplissage automatique n'efface plus le mot d'échec.
 4. Mineur 4 : **tenu** pour le scénario décrit ; voir le défaut neuf 8 pour « Annuler ».
 5. Mineur 5 : **tenu**. ▶ et sa note ignorent tous deux un Coup qui résonne.

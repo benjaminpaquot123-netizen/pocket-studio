@@ -31,7 +31,9 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -125,10 +127,14 @@ fun ScaledBottomSheet(
     header: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // REP-V1-GRAVES (V1-002): Material keeps, for a swipe down, the onDismissRequest of the sheet's opening. An owner whose
+    // answer changes meanwhile was asked with the old one: the sheet hidden, never closed, over a screen gone mute.
+    val ownerCloses by rememberUpdatedState(onDismissRequest)
+    val dismiss = remember { { ownerCloses() } }
     // BenStudio Test v18 (F131, RV-BACK): a Retour sent to the activity (predictive back, the robot) went to the
     // screen under the sheet (the timeline's handler: the tab changed, the sheet stayed). Registered after the screen's
     // own handlers, this one takes Retour first, on every sheet that rises from the bottom: the sheet closes, nothing else.
-    androidx.activity.compose.BackHandler { onDismissRequest() }
+    androidx.activity.compose.BackHandler { dismiss() }
     // Lot RESTES-PADLIVE (LP-50): TalkBack names the scrim that closes the sheet with Material's own words, in the
     // phone's language. Material builds the sheet's window on LocalView's context, so the sheet gets a stand-in view
     // whose context answers that one text in the app's language (« Fechar painel »). Inside, the content keeps the
@@ -138,7 +144,7 @@ fun ScaledBottomSheet(
     val sheetView = remember(appView) { CloseNameView(appView) { com.pocketstudio.model.i18n.tr("Fermer le panneau") } }
     CompositionLocalProvider(LocalView provides sheetView) {
         ModalBottomSheet(
-            onDismissRequest = onDismissRequest,
+            onDismissRequest = dismiss,
             modifier = modifier,
             sheetState = sheetState,
             containerColor = containerColor,

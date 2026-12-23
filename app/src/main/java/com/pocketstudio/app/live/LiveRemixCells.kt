@@ -61,7 +61,9 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
             }
             val want = TempoFits.want(slot(scene), cell.file, stored.frames, cell.bpm, p.tempoBpm)
             val pick = if (capturing) TempoFits.Pick(fits.ready(want), false) else fits.pick(slot(scene), want)
-            NativeEngine.setRemixCellSound(scene, pick.sample ?: stored, cell.loopSteps(p.stepsPerBar), pick.refit)
+            // C18-live-110: as many beats as the sound holds, whatever the project's bar is now.
+            val steps = cell.withBeatsOf(stored.frames.toLong(), StemSelection.SAMPLE_RATE).loopSteps(p.stepsPerBar)
+            NativeEngine.setRemixCellSound(scene, pick.sample ?: stored, steps, pick.refit)
             if (!capturing) sent += scene
         }
         if (!capturing) fitAll(p)
@@ -169,7 +171,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         vm.padSamples.register(prepared)
         vm.session.edit { q ->
             // Remix audit 1215, X7: the workshop piece's colour, kept by the cell.
-            val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds, color = color)
+            val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds, color = color, beats = RemixCell.beatsOf(p.beatsPerBar))
             withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell))
         }
         push(vm.project.value)

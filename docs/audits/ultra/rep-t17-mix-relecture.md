@@ -1,5 +1,5 @@
 # Relecture neuve : lot REP-T17-MIX
-relu : 2f632240010667ae60d59c2eb3780ed4119bbd6d
+relu : 2048af0215428fe0a7365625ebc957a87c3fca8f
 
 Relecteur : sous-agent neuf, n'a pas écrit le code. Lecture seule : aucun test lancé par lui, aucune capture regardée, rien essayé sur un téléphone. Sept passes ; le code final est `ba2eb1cff`, les deux dernières ne portent que sur le rapport et les décisions.
 
@@ -79,4 +79,55 @@ Non vérifié :
 - l'interface à 115 %, et l'interface à 130 % avec les lettres à 130 ou 200 %, n'ont pas de mesure ici ;
 - le contenu du paquet 49, déjà relu lot par lot.
 
-Verdict : 0 bloquant, 1 grave
+Verdict de cette passe : 0 bloquant, 1 grave (levé à la passe suivante).
+
+## 2026-12-23 (seconde passe) : le lot posé sur C18T-10 (relecteur neuf)
+
+Lu : `2048af0215`, soit la fusion `6b1e9afea5` de `eq/c18t-10` (`3f60507002`, lot relu à part, non relu ici) et trois lignes du rapport. Lecture seule : ni Gradle, ni self-test.
+
+**La fusion n'a rien perdu.** Refaite à blanc, elle donne exactement le même arbre, sans conflit.
+- `SynthScreen.kt:475-477` : la réparation T17-24 est là, inchangée. C'est le seul fichier d'appli qui sépare cette tête de `3f60507002`.
+- `RecordBar.kt` : identique à celui de C18T-10, qui partait déjà de la barre de ce lot. Le carré « Garder », la hauteur gardée du décompte à la première note et la ligne raccourcie à 150 % et plus y sont tous.
+
+**Le grave n° 21 est levé.** Résultats XML datés de 14:56 à 14:59 UTC, après la fusion (14:55:44) ; aucune source n'a changé depuis.
+- `Tour8KeyboardBigFontTest` : `phone360At100`, `At130`, `At200` et `tablet8At200` verts ; seul `drive`, un siège du banc, est sauté.
+- `RepT17MixKeepTest` : 5 sur 5 ; à 130 % d'interface la touche reste de 329,6 à 479,6 dp avant et après la première note.
+- Appli : 30 classes, 122 tests, 0 rouge, 1 sauté : la phrase du rapport est exacte.
+
+Effets croisés, à la lecture, téléphone de 360 dp, page Clavier du mode Simple :
+
+| Réglage | Effet de la réunion des deux lots |
+|---|---|
+| Interface 130 %, lettres normales | touches en haut (ce lot) ; la barre ne change pas (la branche de C18T-10 ne regarde que les lettres du téléphone) |
+| Lettres 150 et 200 % | les touches étaient déjà en haut ; la ligne « Garder » passe à 48 dp (C18T-10). Même hauteur avec « Garder » et « Vide » |
+| Interface 130 % et lettres 130 % | voir n° 27 |
+
+Mineurs anciens :
+
+| N° | État |
+|---|---|
+| 22 | levé : le rapport nomme la barre comme cause et compte le test sauté |
+| 23 | levé pour l'essentiel : l'ordre nouveau et l'absence de test à 115 % sont écrits (le titre et les puces ne sont pas cités) |
+| 24 | levé : la ligne « chemin: » neuve pointe `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText`, un vrai `@Test`, sans `@Ignore`. Les 25 lignes « chemin: » sont justes |
+| 25 | ouvert : `FloatingKeyboard.kt:135` et le commentaire de `BIG_LETTERS` (`SynthScreen.kt:704`) inchangés, rien au rapport |
+| 26 | levé en partie : `Tour6GuideCoversTest`, `ThumbBarBigTextTest` et `TabletUprightTest` verts. Pas rejoués : `SimpleModeAuditTest` (dont `theKeysAreAboveTheGuidesBarAt130`, qui passe par la ligne changée) et, dans « tests: », `RepMix*`, `MixDrumsExpandVisibleTest`, `DisclosureEverywhereTest`, `T11AppFlacLimiterTextTest`, `Coquille7GuideOnMixTest`, `SonsKeyboardTakeTest`, `HelpCoverageTest`, `BenchTour1Test` |
+
+Constats neufs :
+
+| N° | Gravité | Constat | État |
+|---|---|---|---|
+| 27 | Mineur | Les deux lots ne comptent pas la grande taille pareil : `SynthScreen.kt:477` multiplie lettres et interface, `RecordBar.kt:191` ne regarde que les lettres. À 130 % et 130 % (soit 169 % à l'œil, environ 277 dp de large), la ligne à part garde la phrase entière et reste haute. Pas pire qu'avant, mais aucun test ne joue ce mélange. | ouvert |
+| 28 | Mineur | Ordre d'entrée : le rapport le dit bien (`:48`, « posé sur C18T-10 et entre après lui »), mais la ligne d'avant (`:47`) dit encore que C18T-10 « entre après », et l'en-tête (`:3`) nomme toujours l'ancien code `ba2eb1cff` et l'ancienne tête fusionnée, sans C18T-10. C'est `:48` qui fait foi. | ouvert |
+| 29 | Mineur | Le rapport tait le rouge de `:project-model` sur cette tête : 30 tests, 1 rouge, `I18nCatalogTest#noTranslationIsLeftUnused`, huit clés orphelines (il en annonce sept ; la huitième, « Ride (cymbale) », vient de C18T-01). Aucune n'est de ce lot. | ouvert |
+| 30 | Mineur | « À savoir » annonce que la barre grandit de 12 à 35 dp au toucher d'« Enregistrer ». Avec C18T-10, à 360 dp et lettres 200 %, c'est 120 dp (147 à 267, mesure de son rapport) : les touches ne sont prouvées entières qu'au repos. Déjà déclaré par C18T-10 et confié à un lot à part ; à citer ici. | ouvert |
+
+À savoir pour l'entrée : `eq/c18t-10` a avancé d'un commit depuis la fusion (`f95c7eaffb`, son rapport seul, aucun code). À blanc, il se fusionne ici sans conflit.
+
+Non vérifié :
+- rien n'a été joué par moi, aucune capture regardée, rien sur un téléphone ;
+- les classes non rejouées du n° 26, `garde-transverse.sh` et le self-test sur cette tête ;
+- l'interface à 115 %, les lettres à 150 % exactement, et l'interface à 130 % avec de grandes lettres : lus, pas mesurés ;
+- les captures de référence `*simple_keys.png` à 130 %, faites avant l'ordre nouveau : sans doute à refaire ;
+- le contenu de C18T-10, de C18T-01 et du paquet 49.
+
+Verdict : 0 bloquant, 0 grave

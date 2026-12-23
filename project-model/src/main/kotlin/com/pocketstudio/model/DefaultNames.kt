@@ -203,7 +203,7 @@ object DefaultNames {
     fun shownSample(name: String): String {
         val whole = shown(name)
         if (whole != name || isDefault(name)) return whole
-        stemCut.matchEntire(name)?.destructured?.let { (stem, n) -> if (stem in STEMS) return "${tr(stem)} $n" }
+        stemCut.matchEntire(name)?.destructured?.let { (first, n) -> if (first in STEMS) return "${tr(first)} $n" }
         numberedPad(name, ::shownSample)?.let { return it }
         val cut = name.indexOf(JOIN)
         if (cut > 0) {

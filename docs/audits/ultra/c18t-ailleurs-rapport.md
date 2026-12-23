@@ -1,7 +1,354 @@
 # C18T-AILLEURS : les défauts notés en passant, vérifiés et rangés
 
-Code testé : `eq/base-c18t` ddcdae6119ab8c917058e1a718a624fdfd34ed0f. Cette base ne contient aucune correction des lots C18T : un défaut né d'une correction (« (lot) ») n'y existe pas.
-Préfixes : RVM = `A/rhythm/RhythmViewModel.kt`, A/ = `app/src/main/java/com/pocketstudio/app/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`.
+Code testé : `eq/base-c18t` ddcdae6119ab8c917058e1a718a624fdfd34ed0f. Cette base ne contient aucune correction des lots C18T : un défaut né d'une correction n'y existe pas.
+Préfixes : RVM = `A/rhythm/RhythmViewModel.kt` ; A/ = `app/src/main/java/com/pocketstudio/app/` ; PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/` ; C/ = `engine/src/main/cpp/core/`.
+
+## Compte
+
+| Verdict | Points |
+|---|---|
+| Confirmés | 51 (4 graves, 24 gênes, 23 détails), dont un déjà réparé par C18T-15 (15d) |
+| Écartés | 5 |
+| Doublons d'un défaut déjà placé | 68 |
+| Non jouables ici | 54, dont un défaut probable (Y3) |
+| **Total** | **178** |
+
+## 1. Confirmés
+
+Chaque test est rouge sur la base, son témoin vert. « Lot » : une fiche à venir qui tient déjà les fichiers, ou « À savoir » dit lequel manque ; N1 et N2 : lots neufs proposés au § 5. Aucun lot n'a été modifié.
+
+### Graves
+
+| N° | Point | Phrase d'acceptation | À réparer | Test rouge ; témoin vert | Lot | À savoir |
+|---|---|---|---|---|---|---|
+| AIL-01 | R21 | J'importe un fichier MIDI sur ma deuxième piste : la première garde ses notes. | RVM:12893-12920 ; PM/MidiFile.kt:318-358 | C18tAilleursGravesTest#notesImportedOnTheSecondTrackLeaveTheFirstAlone ; controlNotesImportedOnTheFirstTrackLandThere | C18T-91 | Attendu ([60,62],[72]), eu ([72],[48]). À garder verts : `ReplaceClipTest#aMidiImportReplacesTheSynthClip`, `MidiFileTest`. |
+| AIL-02 | 02a | Je supprime une piste pendant qu'elle enregistre : ma prise n'est pas perdue sans qu'on me le demande. | A/ui/AppRoot.kt:1980-1991 ; A/ui/AppSpaces.kt:909 ; RVM:2063 | C18tAilleursGravesTest#aTrackDeletedWhileItRecordsDoesNotLoseItsTake ; controlATrackAtRestIsDeletedAtOnce | C18T-43 | Même cause que morceau-18 (C18T-02, fini) : à rejouer sur la tête du lot 02, il ne manquerait alors que la question. Le test recopie le câblage d'AppRoot : à adapter si la question est posée dans la feuille. Règle : DECISIONS.md:1178-1179. RVM n'est pas à la fiche 43 : poser la question dans AppRoot et AppSpaces. |
+| AIL-03 | Y1 | Je copie une cellule dans la partie suivante : je l'entends dans cette partie. | RVM:4448, 5898, 5964-5967 | C18tAilleursNextPartTest#aCellCopiedIntoTheNextPartIsHeardThere ; controlTheNextPartHasTheNoteOfTheFirstTrack | C18T-13 | Attendu 1 note, eu 0. Même cause que live-124, déjà dans C18T-13 (branche ouverte) : lui donner ce test. |
+| AIL-04 | Y2 | Gamme verrouillée, je joue la même touche sur deux canaux MIDI puis je lâche les deux : plus rien ne sonne. | A/midi/MidiViewModel.kt:486, 511-512 | C18tAilleursTwoChannelsTest#aKeyOnTwoChannelsIsLetGoUnderTheScaleLock ; controlAKeyOnTwoChannelsIsLetGo | C18T-40 | La note 60 reste tenue. |
+
+### Gênes
+
+| N° | Point | Phrase d'acceptation | À réparer | Test rouge ; témoin vert | Lot | À savoir |
+|---|---|---|---|---|---|---|
+| AIL-05 | 12a | « Lancer » dure un temps, même si je retouche ▶ pendant la lecture. | C/Mixer.cpp:1124, 1163-1173, 1209-1213 ; C/Engine.cpp:1684 | moteur : testThrowOverPlayGivenAgain ; controlThrowLastsABeat | neuf N1 | 2,25 temps au lieu de 0,75 (témoin). |
+| AIL-06 | 12c | « Lancer » dure un temps, même si j'arrête et relance d'un coup. | C/Mixer.cpp:1124, 1163-1173, 1209-1213 ; C/Engine.cpp:1684 | moteur : testThrowOverStopAndPlay ; controlThrowLastsABeat | neuf N1 | 2,25 temps au lieu de 0,75 (témoin). |
+| AIL-07 | 58b | Un beat au swing marqué, exporté puis réimporté, revient sur ses pas. | PM/MidiFile.kt | C18tAilleursMidiModelTest#aSwungBeatComesBackOnItsOwnSteps ; controlALightlySwungBeatComesBackOnItsOwnSteps | C18T-91 | Swing 0,6 : [0,3,8] devient [0,4,8]. Réparer à l'import : `MidiFileTest#theSwingIsWrittenIntoTheTiming` garde l'export. |
+| AIL-08 | 58c | Une ligne acide qui finit par un glissé revient à sa longueur. | PM/MidiFile.kt:147, 397-399 | C18tAilleursMidiModelTest#aSlideOnTheLastStepDoesNotDoubleTheLoop ; controlALineWithoutASlideKeepsItsLength | C18T-91 | 16 pas deviennent 32. |
+| AIL-09 | 58d | Une piste qui ne joue qu'à la première mesure du fichier n'est pas répétée à chaque mesure. | PM/MidiFile.kt | C18tAilleursMidiModelTest#aChannelThatPlaysOnlyTheFirstBarDoesNotComeBackEveryBar ; controlTwoChannelsAsLongAsEachOtherHaveTheSameLoop | C18T-91 | Boucle de 16 pas au lieu de 64. |
+| AIL-10 | L19 | Les accords changent : l'acide d'une partie que je ne regarde pas les suit depuis sa vraie note de départ. | PM/ChordTrack.kt:166 | C18tAilleursModelTest#theAcidOfAPartNotShownFollowsTheChordsFromItsRealRoot ; controlWithTheRootOfTheStartBothAreTheSame | C18T-70 |  |
+| AIL-11 | Y14 | Afficher ou répéter une autre partie n'efface pas les mesures du guide ; changer le beat les refait. | PM/guide/GuideAnalyzer.kt:651 et suivantes | C18tAilleursModelTest#showingALongerPartKeepsTheMeasures, #loopingThePartKeepsTheMeasures, #anotherBeatInASongOfOnePartIsListenedToAgain ; controlShowingAPartOfTheSameLengthKeepsTheMeasures, controlAnotherBeatInASongOfTwoPartsIsListenedToAgain | C18T-55 |  |
+| AIL-12 | 11a | Mon beat est dans la brique B et j'importe « Toute la chanson » : ▶ joue mon beat. | PM/Remix.kt:230-238 ; A/remix/SongImportSheet.kt:94 | C18tAilleursModelTest#aSongImportedOverABeatInBrickBPlaysThatBeat ; controlASongImportedOverABeatInBrickAPlaysThatBeat | C18T-28 | **À TRANCHER** : décision contraire DECISIONS.md:979 ; test ancien contraire `RemixInProjectTest#aSongInAnEmptySongGetsAPartAsLongAsItOnBriqueA`. `SongImportSheet.kt` n'est à aucun lot à venir. |
+| AIL-13 | 11b | Je duplique une brique où j'ai enregistré ma voix : la copie a la voix. | PM/Scenes.kt:395-414 ; RVM:3830-3846 | C18tAilleursModelTest#aBrickDuplicatedKeepsTheVoiceRecordedInIt ; controlABrickDuplicatedKeepsItsBeat | C18T-41 |  |
+| AIL-14 | 15d | Dans le défi, j'oublie le premier coup : lui seul est à revoir. | PM/PadChallenge.kt:96-125 | C18tAilleursModelTest#theFirstHitForgottenIsTheOnlyOneToReview ; controlTheThirdHitForgottenIsTheOnlyOneToReview | aucun : réparé (C18T-15) | Rouge sur la base, **vert avec le `PadChallenge.kt` de la tête de `eq/c18t-15`** : réparé par C18T-15, rien à redistribuer. |
+| AIL-15 | R22 | Une longue voix changée en notes les garde toutes, ou l'appli me dit ce qu'elle coupe. | PM/Transcription.kt:28-29 ; RVM:8248 | C18tAilleursModelTest#aLongVoiceTurnedIntoNotesKeepsThemAll ; controlAShortVoiceTurnedIntoNotesKeepsThemAll | C18T-88 | 40 notes deviennent 16. La limite est voulue (DECISIONS.md:516), pas le silence : le test juge la coupe ; si le lot choisit l'avis, il écrit le test de l'avis. |
+| AIL-16 | Y18 | Je renomme mon morceau : une nouvelle mélodie garde son style. | A/ui/AppRoot.kt:901, 6018 ; RVM:1157, 1233, 7293 | C18tAilleursViewModelTest#aRenamedSongKeepsItsStyleForANewMelody ; controlTheSameSongGetsTheSameMelody | C18T-54 |  |
+| AIL-17 | L6 | Je garde dans ma bibliothèque un pad live joué à l'envers : le son gardé est celui que j'entends. | RVM:3161-3187 | C18tAilleursViewModelTest#aLivePadPlayedBackwardsIsKeptAsHeard ; controlALivePadPlayedStraightIsKeptAsHeard | C18T-85 |  |
+| AIL-18 | R12 | J'importe un son pour une piste et je passe à une autre pendant la lecture du fichier : il va sur la première. | RVM:3034-3037, 3190-3202 | C18tAilleursViewModelTest#anImportedSoundGoesOnTheTrackItWasAskedFor ; controlAnImportedSoundGoesOnItsTrack | C18T-82 | À joindre à rythme-65 (C18T-82). |
+| AIL-19 | L17 | Je coupe puis remets « Suivre l'horloge » : le morceau reprend le tempo de l'horloge. | A/midi/MidiViewModel.kt:149, 332-335, 547-556 | C18tAilleursClockTest#theClockFollowedAgainGivesTheSongItsTempoAgain ; controlTheClockGivesTheSongItsTempo | C18T-40 |  |
+| AIL-20 | L12 | Un bout posé sur la page B des pads se met à jour, et l'écran l'appelle « Pad B2 ». | A/remix/StemBoardRouter.kt:364 ; A/remix/WorkshopScreen.kt:283 ; A/remix/CutScreen.kt:798-839 | C18tAilleursRouterTest#aPieceIsUpdatedOnAPadOfPageB ; C18tAilleursPieceUseTest#aPadOfPageBIsCalledByTheNameItsScreenGives ; controlAPieceIsUpdatedOnAPadOfPageA ; controlAPadOfPageAIsNamed | C18T-42 | Deux moitiés : mise à jour (42 tient le routeur et l'atelier) ; le nom dans CutScreen.kt va à C18T-33. |
+| AIL-21 | L16 | La barre d'espace lance les boucles comme le bouton ▶. | A/ui/AppRoot.kt:1905-1909 ; A/padlive/PadLiveController.kt:132-142 | C18tAilleursSpaceTest#theSpaceBarStartsTheLoopsLikeThePlayButton ; controlThePlayButtonStartsTheLoops | C18T-56 |  |
+| AIL-22 | 09g | Je déplace un trait puis je le remets : aucune case ne se coche toute seule. | A/remix/CutModel.kt:320-326, 542-566 | C18tAilleursCutTest#aLineMovedAndBroughtBackTicksNothingNew ; controlALineMovedALittleAndBroughtBackTicksNothingNew | C18T-39 |  |
+| AIL-23 | 06a | Voix et Effets ne montrent pas le même dossier « Fête ». | A/library/SoundShelfBrowser.kt:140, 173-176 ; A/ui/AppRoot.kt:6015-6031 | C18tAilleursLibraryTest#voicesAndEffectsDoNotShowTheSamePartyFolder ; controlThePartyFolderIsThere | C18T-54 | **À TRANCHER** : tests anciens contraires `ShelfBrowserTest#fortyChipsBecomeAFewFoldersByMeaning` et `SonsLotOneTest:46`. L'autre moitié (« Ma bibliothèque » cache les autres familles) n'a pas été jouée. |
+| AIL-24 | Y5 | Je supprime un instrument à moi : l'appli ne promet pas que mes morceaux le gardent. | A/library/LibraryScreen.kt:554 | C18tAilleursLibraryTest#deletingAnInstrumentDoesNotPromiseThatProjectsKeepIt ; controlDeletingADrumPackSaysProjectsKeepTheirSounds | C18T-24 |  |
+| AIL-25 | R2 | Une piste déjà en 32 bouts : « Couper » est gris, ou me dit pourquoi il ne coupe plus. | A/session/TimelineScreen.kt:1953-1959 ; PM/StemEdits.kt:44 | C18tAilleursTimelineTest#aStemInAsManyPiecesAsItCanHoldSaysItCanNoLongerBeCut ; controlAStemWithRoomIsCut | C18T-49 | La limite de 32 est voulue (DECISIONS.md:981), pas le silence. |
+| AIL-26 | 17c | Je fais défiler la page d'une piste en partant d'un bouton de coupure : il ne reste pas allumé. | A/live/LiveFx.kt:115, 140, 383-385, 555-580, 720-733 | C18tAilleursLiveFxTest#scrollingATracksPageFromAKillDoesNotLeaveItOn ; controlATouchOnAKillLeavesItOn | C18T-47 |  |
+| AIL-27 | 10a | En texte à 130 % ou 200 %, les touches ne bougent pas quand la prise démarre. | A/record/RecordBar.kt:107-119, 298-310 ; A/synth/SynthScreen.kt:476-512 | C18tAilleursRecordKeysTest#theKeysStayWhenTheTakeStartsInBigText, #theKeysStayWhenTheTakeStartsInHugeText ; controlTheKeysStayWhenTheTakeStarts | C18T-35 | +110 dp à 130 %, +520 dp à 200 %. `SynthScreen.kt` est à C18T-48, 75, 76, 77 : à ajouter à la fiche 35 ou à empiler. |
+| AIL-28 | 10b | En texte à 130 %, sur un petit téléphone, je vois les touches au-dessus des onglets sans défiler. | A/record/RecordBar.kt:107-119, 298-310 ; A/synth/SynthScreen.kt:476-512 | C18tAilleursRecordKeysTest#theKeysAreSeenAboveTheTabsInBigText ; controlTheKeysAreSeenAboveTheTabs, controlMyFirstNoteMovesNoKey | C18T-35 | **Reformulé** : le point disait « la première note bouge les touches », c'est faux (`#myFirstNoteMovesNoKeyInBigText` vert). 41,5 dp vus sur 195. C'est la raison du rouge hérité `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText`. |
+
+### Détails
+
+| N° | Point | Phrase d'acceptation | À réparer | Test rouge ; témoin vert | Lot | À savoir |
+|---|---|---|---|---|---|---|
+| AIL-29 | 12b | Je retouche le frein pendant que la bande repart : pas de claquement. | C/LiveEffects.cpp:313-321, 487-505, 615-626 | moteur : testBrakeTouchedAgainDoesNotClick ; controlRestartAloneIsSmooth | neuf N1 | Saut 0,96 contre 0,016 (×60,9 ; témoin ×1,2). |
+| AIL-30 | 58a | Un roulement réimporté ne pose pas un coup de trop au pas suivant. | PM/MidiFile.kt | C18tAilleursMidiModelTest#aRollInOneStepDoesNotAddAHitOnTheNextStep ; controlAPlainHitComesBackAlone | C18T-91 |  |
+| AIL-31 | 58e | Des notes de batterie sans pad ne rallongent pas la boucle et n'effacent pas mon beat. | PM/MidiFile.kt | C18tAilleursMidiModelTest#aDrumNoteWithoutAPadDoesNotLengthenTheLoop, #aFileWhoseDrumNotesHaveNoPadLeavesTheBeatThere ; controlADrumNoteWithAPadLengthensTheLoop, controlAFileWithAKickReplacesTheBeat | C18T-91 | La seconde moitié efface un beat : gravité à revoir par le chef. |
+| AIL-32 | 58f | Une première note jouée un rien avant la mesure ne laisse pas une mesure vide devant. | PM/MidiFile.kt | C18tAilleursMidiModelTest#aFirstNoteJustBeforeABarDoesNotLeaveAnEmptyBarFirst ; controlAFirstNoteOnTheBarStartsTheLoop | C18T-91 |  |
+| AIL-33 | D3 | Deux copies « avant la séance » ont deux noms. | PM/ProjectCatalog.kt:80, 464 ; A/projects/ProjectsViewModel.kt:402-404 | C18tAilleursModelTest#twoCopiesFromBeforeTheSessionHaveTwoNames ; controlOneCopyFromBeforeTheSessionHasItsOwnName | C18T-24 |  |
+| AIL-34 | Y13 | Une montée coupée par une boucle plus courte est décrite comme je l'entends. | PM/WhatActs.kt:115-128 | C18tAilleursModelTest#aRiseCutByAShorterLoopEndsWhereItIsHeard, #aCurveWhosePointsAreAllPastTheLoopIsNotMoving ; controlTheWholeRiseIsHeardOverTwoBars | neuf N2 |  |
+| AIL-35 | Y15 | Le nom d'un bout s'affiche sans celui de sa chanson, même pour le deuxième ou un titre long. | PM/MySounds.kt:39 | C18tAilleursModelTest#theSecondPieceIsShownWithoutItsSongToo, #aPieceOfASongWithALongNameIsShownWithoutIt ; controlTheFirstPieceIsShownWithoutItsSong | C18T-24 |  |
+| AIL-36 | 60a | Un basson n'est pas traité comme une basse. | PM/FxPresets.kt:176-187 | C18tAilleursModelTest#aBassoonIsNotTreatedAsABass ; controlABassIsABass | neuf N2 |  |
+| AIL-37 | 02g | À l'ouverture, la prise la plus ancienne poussée dehors est nommée. | A/rhythm/ProjectOpening.kt:75-95 | C18tAilleursViewModelTest#theOldestTakePushedOutOnOpeningIsNamed ; controlATakeThatFitsIsSaidOnOpening | C18T-34 | `eq/c18t-20`, déjà ouverte, tient aussi ce fichier. |
+| AIL-38 | L10 | ↷ ferme le message de l'atelier, comme ↶. | RVM:11355-11370 (↶ le fait, 11349-11350) | C18tAilleursViewModelTest#redoClosesTheWorkshopsMessageLikeUndo ; controlUndoClosesTheWorkshopsMessage | C18T-57 | Voisin de V1-237 (C18T-57). ↷ ne remet pas non plus `_remixCut` à zéro : lu, pas joué. |
+| AIL-39 | L13 | En 3/4, une boucle de trois temps se dit « 1 mesure ». | A/session/LivePadsFullScreen.kt:710, 717-720 | C18tAilleursLoopLengthTest#threeBeatsAreABarInAWaltz ; controlFourBeatsAreABarInFourFour | C18T-57 |  |
+| AIL-40 | D6 | Chaque couleur de piste a un nom lu à voix haute. | A/synth/TrackBar.kt:319-331 | C18tAilleursTrackColourTest#everyColourHasAName ; controlTheColoursAreShown | C18T-54 | 8 couleurs sans nom. |
+| AIL-41 | 09c | Après ↶, le menu de coupe dit le mode des bouts montrés. | A/remix/CutModel.kt:585-603 ; A/remix/CutScreen.kt:310, 684 | C18tAilleursCutTest#undoGivesTheMenuTheModeOfThePiecesShown ; controlTheMenuSaysTheModeJustAsked | C18T-39 |  |
+| AIL-42 | 11c | Sans place pour les parties, la feuille d'import le dit avant. | PM/SongSections.kt:103-110 ; RVM:6885 ; A/remix/SongImportSheet.kt:107-131, 165-187 | C18tAilleursBricksFullTest#withoutRoomForThePartsTheSheetSaysSo ; controlWithRoomThePartsAreAnnouncedAndMade | neuf N2 |  |
+| AIL-43 | 14e | J'efface le nom que je tapais : le nom du bout revient. | A/remix/WorkshopPieceSheet.kt:259 | C18tAilleursPieceNameTest#aNameTypedThenDeletedComesBackWithThePiece ; controlANameTypedThenDuplicatedIsKept | neuf N2 |  |
+| AIL-44 | 03c | Deux bouts que j'ai nommés se distinguent dans la grille. | A/live/LiveRemixCells.kt:218-222 | C18tAilleursGridLabelTest#twoPiecesWithTheirOwnNamesAreToldApart ; controlNumberedPiecesAreToldApart | C18T-28 | À garder vert : `LiveRemixCellTest#eachPieceSentToTheRemixColumnGetsItsOwnNameAndGridLabel`. |
+| AIL-45 | 10d | L'accordeur dit la bonne octave d'une note grave à l'harmonique fort. | A/analysis/Spectrum.kt:99-106 | C18tAilleursTunerTest#aLowNoteWithALoudOctaveIsStillThatNote ; controlALowNoteWithASoftOctaveIsThatNote | neuf N2 | Attendu 45, eu 57. |
+| AIL-46 | 06b | En néerlandais, garder les réglages d'un son ne se dit pas « enregistrer au micro ». | `project-model/src/main/resources/i18n/nl/mixer.json:58` ; A/library/LibraryScreen.kt:404 | C18tAilleursLibraryTest#inDutchASoundsChangesAreNotRecorded ; controlInFrenchTheButtonSaysKeep | neuf N2 | Le catalogue `nl/mixer.json` n'est à aucun lot à venir. |
+| AIL-47 | Y16 | De deux sons du même nom, c'est celui que j'ai posé qui est coché. | A/library/LibraryScreen.kt:174-186 ; A/ui/AppRoot.kt:6034-6040 | C18tAilleursLibraryTest#ofTwoSoundsWithOneNameTheOnePlacedIsMarked ; controlTheSoundPlacedIsMarked | C18T-56 |  |
+| AIL-48 | 16b | Une note d'arpège à 59 % ne s'affiche pas « 58 % ». | A/synth/PlayPanel.kt:103, 105 | C18tAilleursArpLengthTest#fiftyNinePercentIsNotCalledFiftyEight ; controlHalfIsCalledFifty | C18T-75 | Seuls 53 et 59 % sont mal arrondis. |
+| AIL-49 | Y10 | Dans la frise, « Ouvrir dans… » nomme la batterie comme son onglet. | A/session/TimelineScreen.kt:552-558 ; A/ui/AppSpaces.kt:156 ; A/ui/AppRoot.kt:4780 | C18tAilleursTimelineTest#theDrumsAreOpenedByTheNameOfTheirChip ; controlTheAcidIsOpenedByTheNameOfItsChip | C18T-49 | Règle : docs/decisions/rep-planche.md. AppSpaces.kt n'est pas à la fiche 49 : le nom se corrige dans TimelineScreen.kt ou AppRoot.kt. |
+| AIL-50 | 17b | En allemand, le titre des effets se lit en entier. | A/live/LiveScreen.kt:1935 ; A/live/LiveFx.kt:106 | C18tAilleursLiveFxTest#theEffectsTitleIsWholeInGerman ; controlTheEffectsTitleIsWholeInFrench | C18T-51 | 127,5 px voulus, 114 donnés (360×890). |
+| AIL-51 | 16d | Un pad coupé est dit coupé dans le mélange simple. | A/mixer/SimpleMix.kt:436-472 | C18tAilleursMutedPadTest#aPadCutIsSaidToBeCut ; controlAPadTurnedDownIsSaidToBe | neuf N2 |  |
+
+Test ancien contraire : aucun trouvé, sauf AIL-12 et AIL-23. La recherche a porté sur les fichiers et les textes en cause, pas sur toute la suite de tests.
+
+## 2. Écartés, test vert en preuve
+
+| Point | Ce qui était dit | Preuve |
+|---|---|---|
+| 15a | Le défi cache les pads en gros texte | `C18tAilleursChallengeRoomTest`, 4 verts (138,7 dp vus à 200 %) |
+| D4 | « Annuler » ne rouvre pas le morceau supprimé | `RepBarresProjectsTest#theOpenSongDeletedSaysWhichOneOpensAndCancelOpensItAgain`, rejoué vert. Le cas « mon seul morceau » n'a pas été rejoué ; le nom du bouton est V1-155 (C18T-34) |
+| Y4 | La feuille vidéo se ferme pendant la fabrication | `C18tAilleursVideoSheetTest#theVideoSheetStaysWhileTheVideoIsMade` vert ; témoin `controlTheVideoSheetClosesWhenNothingRuns` vert |
+| Y11 | La bibliothèque promet des packs absents | `RepT17SonsScreenTest`, 13 tests rejoués verts |
+| 03b | En 3/4, un passage d'une mesure tourne sur quatre temps | `C18tAilleursModelTest#aPassageOfOneBarLoopsOverThreeBeatsInAWaltz` vert ; témoin à quatre temps vert. **Faux sur la base, mais semble vrai avec le lot 03** (`loopSteps` compte quatre temps si `beats` = 0) : lu, à vérifier par C18T-03 |
+
+La moitié « la première note bouge les touches » de 10b est écartée aussi ; le point reste confirmé sous une autre phrase (AIL-28).
+
+## 3. Doublons d'un défaut déjà placé
+
+Rapprochés à la lecture (même cause, même geste), pas rejoués ; les 68 numéros existent tous dans les fiches. « Ouvert » : le lot est fini mais a laissé ce défaut (bloqué, partiel ou non pris) ; « reste » : une part plus petite n'est pas réparée.
+
+| Point | Doublon de | Encore à faire | Où et pourquoi |
+|---|---|---|---|
+| R1 | C18-rythme-22 (C18T-74) |  | l'avis (AudioTracksScreen ~597) et « Refaire » (PunchRow, recordPunch) passent tous par tempoDiffers, PM/AudioTracks.kt:218, qui ignore fit. |
+| R4 | C18-morceau-19 (C18T-55) |  | anciennes bornes gardées par rememberSaveable(clip.file) dans PunchRow. La perte du chant vient de AudioEdits.kt:101-102 (coerceAtLeast(0)) = C18-moteur-32 (C18T-02, grave). Les deux causes sont placées ; le geste entier (déplacer puis refaire) est à rejouer après les deux lots. |
+| R5 | C18-rythme-186 (C18T-88) et C18-rythme-18 (C18T-58) |  | longueurs arrondies en 4/4 dans Transcription.kt:28 et MidiFile.kt:329. |
+| R6 | C18-rythme-38 (C18T-88) |  | suite d'accords en 3/4, PM/Notes.kt. |
+| R7 | C18-rythme-175 (C18T-88) |  | « 1 mesure » de la 303, RVM:10453-10465. |
+| R8 | C18-rythme-119 (C18T-59) |  | PM/ChordTrack.kt:225. |
+| R9 | C18-rythme-18 (C18T-58) |  | PM/MidiFile.kt:324-344. |
+| R10 | C18-rythme-179 (C18T-75) |  | PM/Acid.kt:153-163. |
+| R11 | C18-rythme-379 (C18T-74) |  | « Garder la sélection » d'une boucle qui suit le tempo. |
+| R13 | C18-notes-16 (C18T-35) |  | midiControl RVM:2978-2983 rend true pour CC 1 et CC 64 avant de lire midiMap (la pédale est dans la même branche de code). |
+| R14 | C18-rythme-66 (C18T-88) |  | RVM:3118. |
+| R15 | C18-rythme-1 (C18T-88) |  | RVM:8718-8722, 8759-8765. |
+| R16 | V1-074 (C18T-43) |  | même carte d'avis posée sur « Découper » (AppRoot.kt:4635, NoticePlace) ; seul le texte de l'avis change (RVM:6894) : l'ajouter au test du lot. |
+| R17 | C18-rythme-164 (C18T-70) |  | splitSongPart, PM/SongTimeline.kt:185-199, n'écrit pas `from`. |
+| R18 | C18-rythme-165 (C18T-74) |  | PM/AudioTracks.kt:343-367. |
+| R19 | C18-rythme-22 (C18T-74) |  | PM/AudioTracks.kt:197, 204. |
+| R20 | C18-live-73 (C18T-21) |  | pushTempo ne lit que live.clips, pas live.all. |
+| R23 | C18-rythme-44 (C18T-91) |  | importAudio appelle putClip sans `keep` (RVM:2311, 2241-2246). |
+| R24 | C18-rythme-284 (C18T-81) |  | RVM:6027 et 6147 s'écrasent dans _notice. |
+| R25 | C18-moteur-22 (C18T-19) |  | StemPlayer.cpp:394-402, 459-465, smooth_ pas recalé au départ. |
+| R26 | C18-parcours-08 (C18T-24) |  | noms des morceaux ajoutés par l'appli. |
+| L1 | C18-rythme-277 (C18T-91) |  | même défaut ; voir aussi C18-remix-96 (C18T-52) |
+| L2 | C18-rythme-140 (C18T-78) |  | même cause, même geste |
+| L3 | C18-moteur-35 (C18T-32) et C18-remix-181 (C18T-33) |  | les deux moitiés du point sont prises |
+| L4 | C18-rythme-143 (C18T-71) |  | même cause, même geste |
+| L5 | C18-rythme-175 (C18T-88) |  | même cause, même geste |
+| L8 | C18-rythme-17 (C18T-58) |  | même cause, même geste |
+| L9 | C18-rythme-222 (C18T-72) |  | même cause, même geste |
+| L11 | C18-remix-11 (C18T-03) |  | même cause, même geste |
+| L14 | C18-morceau-28 (C18T-57) |  | même cause, même geste |
+| L15 | C18-notes-01 et C18-live-26 (C18T-04) |  | même cause, même geste |
+| L18 | C18-notes-18 (C18T-40) |  | même cause, même geste |
+| Y6 | C18-live-76 (C18T-05) |  | même cause, même geste |
+| Y7 | C18-morceau-36 (C18T-16) |  | même cause, même geste |
+| Y8 | C18-fichiers-15 (C18T-06) |  | même cause, même geste |
+| Y9 | C18-notes-02 et 03 (C18T-18) |  | même cause, même geste |
+| Y12 | C18-remix-125 (C18T-28) |  | sa phrase couvre « l'écran ne dit pas qu'elle est calée » (RemixScreen.kt:1313). À ajouter à ce lot : test cherche-rythme T/rhythm/Cherche18RythmeEchecTest.kt#aSongTooFarFromTheTempoIsNotSaidToFollowIt ; restent hors du lot 28 SongImportSheet.kt:76, 170 (C18T-11) et AppRoot:~1762 |
+| Y17 | C18-rythme-300 et 299 (C18T-66) |  | même cause, même geste |
+| 01a | C18-langues-24 (C18T-01, point 1) | **ouvert** | ar/tools.json:90, ja/ko/pt-BR padlive.json:71, ja/zh-CN remixbout.json:14, hi/masterpro.json:43, hi/restes.json:66. Reste laissé par le lot : ENCORE OUVERT. L'exemple coréen « Stop » n'a pas été retrouvé. |
+| 01b | V1-175 (C18T-01, point 7) | **ouvert** | StyleRecipes.kt:777 et scripts/packs/recipes/techno_hard.json:374 « le plus rapide de tous ». Bloqué par le lot : ENCORE OUVERT. |
+| 01c | V1-137 (C18T-01, point 3) | **ouvert** | pl « Annuler » = « Anuluj » (mixer.json:18, rhythm.json:27, home.json:21, tools.json:15) alors que audit1z56.json:17 dit « Cofnij » ; sert aussi de ↶ (WorkshopDock.kt:277, WorkshopScreen.kt:503, ProjectsScreen.kt:243, LiveScreen.kt:961 et 978…). ENCORE OUVERT. |
+| 01d | V1-265 (C18T-01, point 6, fait en partie) | **ouvert** | GuideTracks.kt:130 « Crash » (DefaultNames.kt:63) contre « Cymbale » (:73) ; jungle.json:147. Reste ENCORE OUVERT. La part « Cymbale enregistrée » (Scenes.kt:54) n'a pas de symptôme sur la base. |
+| 03a | C18-remix-35 (C18T-03, point 13) | **ouvert** | StemBoardRouter.kt:403 colorOf. Bloqué par le lot : ENCORE OUVERT. |
+| 03d | C18-remix-208 (C18T-03, point 4) | reste | RVM vers :6929 remixPastEnd, Remix.kt:128-133, StemEdits.kt:84 heardEnd : même cause. La branche « sans chanson montée » reste ouverte après le lot. |
+| 03f | C18-remix-204 (C18T-03, point 2, grave) |  | engine/src/main/cpp/android/JniBridge.cpp:292-303 coupe à 60 s sur la base ; le plafond de 10 min vient du lot. |
+| 03g | C18-remix-11 (C18T-03, point 5) | reste | StemBoardRouter.kt:363-374 ; `holds()` est du code du lot. Reste ouvert pour les fichiers inconnus. |
+| 04b | V1-176 (C18T-04, point 7) | reste | SynthScreen.kt:403-412 ; reste du couché. |
+| 05a | C18-live-95 (C18T-20, point 6, grave) |  | LiveCells.kt:69-75 ; RVM:5938 et 5941. |
+| 05b | C18-live-75 (C18T-05, point 1) | reste | PlayedTake.kt placeOnPad oublie la prise avant une écriture non protégée ; « une autre prise armée entre-temps » est le cas rare laissé par le lot. |
+| 07a | C18-parcours-12 (C18T-07, point 10) | **ouvert** | AppRoot.kt:2063-2067, missions : launch.choose() sans comeBack. Test contraire : LaunchFlowTest#myFirstSongAsksTheModeFirst. ENCORE OUVERT. |
+| 07c | C18-parcours-07 (C18T-07, point 5) |  | pour les deux « Live » ; le choix par le nom est né du lot (la base lit `it.padLive`, AppRoot.kt:1892). |
+| 08c | C18-tuto-07 (C18T-08, point 6) |  | GuideViewModel.kt:267 envoie PLAY à chaque toucher ; laissé exprès par le lot pour pouvoir réécouter. |
+| 09a | V1-158 (C18T-09, point 13, non pris) | **ouvert** | CutWave.kt:264-269. Tests contraires : CutF50Test#aTouchOnAPhraseChoosesItAndLightsThePads, CutZoomGestureTest#placingThePlayHeadChoosesThePieceAndNeverUnticksIt ; DECISIONS.md:1300 pour, :1276 contre. ENCORE OUVERT. |
+| 09d | C18-remix-01 (C18T-09, point 2 ; voisin C18-remix-02) | reste | SongCuts.kt:306 s'arrête à MAX_PIECES (64) et replaceIn (:271) enlève tous les anciens bouts. Reste après le lot : les bouts au-delà de l'arrêt sont remplacés (↶ les rend). |
+| 09h | C18-remix-07 (C18T-09, point 6) | reste | un seul historique pour toutes les pistes (CutModel.kt:222, 585) ; chemin rare laissé par le lot. |
+| 14a | C18-remix-179 (C18T-39) |  | aussi V1-035 (C18T-14) ; CutModel.kt:69-85, 378-385 : `touched` vaut pour toute la chanson |
+| 16a | V1-246 (C18T-16) | reste | reste non réparé à AudioTracksScreen.kt:310, RVM:11778, 12528, TimelineScreen.kt:697 |
+| 16c | V1-215 (C18T-16) | reste | même double toucher caché, autre écran : reste possible à RhythmScreen.kt:1899-1908 (`PanRow`) |
+| 16f | C18-morceau-24 (C18T-47) |  | même geste, même cause |
+| 17a | C18-live-111 (C18T-17) | reste | « sur tous les pavés » ; reste non pris : `XyPad` de QuickFx.kt ~306-330 (fichier du lot 60) |
+| 18a | C18-rythme-157 (C18T-61) |  | même mécanisme, NoteEdits.kt:88-99, 111-129 ; cas de la note plus longue ou plus forte à ajouter |
+| 18d | C18-notes-08 (C18T-48) |  | changer de piste, état sans clé : PianoRoll.kt:457-466, 693 ; clé par id de piste, pas par nom |
+| 60b | C18-rythme-376 (C18T-60) |  | rôle du pad par son seul numéro, GuideTracks.kt:128-129 |
+| 61c | C18-rythme-158 (C18T-61) |  | PM/History.kt:38-62, étapes de clés alternées |
+| 61d | C18-rythme-208 (C18T-61) | reste | NoteEdits.kt:78-85 ; reste : sélection d'une partie d'accord |
+| 62a | C18-rythme-344 (C18T-62) | reste | KnobPages.kt:110-113, cité par le défaut, reste non réparé |
+| 62b | C18-rythme-126 (C18T-84) |  | RVM:10810-10816 |
+| 62c | C18-rythme-446 (C18T-62) | reste | ProjectJson.kt:31-36, reste non réparé |
+
+Y12 : ajouter à la fiche C18T-28 le test `Cherche18RythmeEchecTest#aSongTooFarFromTheTempoIsNotSaidToFollowIt` ; il touche aussi A/remix/SongImportSheet.kt:76, 170 et A/ui/AppRoot.kt vers 1762, hors de cette fiche.
+
+## 4. Non jouables ici
+
+« Né du lot NN » : le code en cause n'existe que sur `eq/c18t-NN`. À rejouer une fois ces lots entrés : rien ne dit que ces points sont faux.
+
+| Point | Raison |
+|---|---|
+| R3 | choix écrit : StemEdits.kt:59 « Moved on top: the piece moved is the one heard where it lands », figé par StemEditsTest (« Moved on top, its own seconds kept ») ; non destructif (DECISIONS.md:981), le bout caché est gardé et revient en redéplaçant ou par ↶. |
+| D1 | banc : app/src/test/…/audit/LayoutScan.kt:380 (et ~398, ~431) met le texte de l'écran dans la chaîne avant `.format` : un « % » le fait planter. Pas un défaut de l'appli ; à réparer dans un lot banc. |
+| D2 | banc : LanguagesScanTest.kt:68, écrans Pro à gros texte joués sur tablette par choix commenté ; trou de couverture, pas un symptôme. |
+| D5 | code mort sans symptôme : START_REMIX_NEW n'est que lu (AppRoot.kt:2146) et défini (5930), jamais posé dans modeAsk. |
+| L7 | code confirmé (RVM:1000-1010 `toggleLive(pad, velocity)` ne lit ni maintien ni groupe), mais choix écrit : docs/lots/B.md:47 « seul Pad Live a des pages et des modes […] les autres écrans gardent le leur » |
+| 01e | clés orphelines, rien à l'écran (make_guides.py:1221-1223, 1257-1258). |
+| 02b | né du lot 02 (`startedEarlier`, longueur arrondie au-dessus) ; le défaut de base est C18-moteur-32 (C18T-02). |
+| 02c | « attend dans Prises » est né du lot 02. À savoir : sur la base, une prise en attente dont la piste a changé est ignorée sans un mot (Takes.kt withTake ; ProjectOpening.kt:73-85) ; le lot 02 le répare, sans numéro propre dans index. |
+| 02d | né du lot 02. |
+| 02e | fenêtre de quelques dizaines de ms (RVM:2526-2533 contre 2554 et 4354), non prouvée par son auteur. |
+| 02f | né du lot 02 (withKeptTake) ; sur la base withTake rend le projet inchangé si le fichier remplacé ne correspond plus, donc pas de double. |
+| 03e | manque de mémoire lu, jamais reproduit par son auteur, rendu plus atteignable par le nouveau plafond du lot 03. L'étirement (RVM vers 6557-6700) n'a pas été relu en détail. |
+| 04a | ChordPads.kt:91 : fragilité sans symptôme. |
+| 05c | né du lot 05. |
+| 05d | clé orpheline, rien à l'écran. |
+| 06c | clé orpheline, rien à l'écran. |
+| 06d | né de la réparation de C18-fichiers-19 ; sur la base MySoundLibrary ne dit rien du tout. |
+| 07b | l'attente (`padLiveSong`, `refused()`) est née du lot 07 ; la base ouvre directement (AppRoot.kt:2057). |
+| 07d | né du lot 07 (retour à l'accueil). |
+| 07e | né du lot 07 ; la base met showPadLive = true aussitôt. |
+| 07f | né du lot 07 ; la base appelle firstLaunchSeen() avant de créer. |
+| 07g | `savedWithTake` est né du lot 07 ; défaut de base : C18-remix-199 (C18T-07, point 7). |
+| 08a | né du lot 08 (WaysOut, CARD_MIN), absent du GuidePanel de base. |
+| 08b | né du lot 08 (filtre `chords`) ; défaut de base : V1-068. |
+| 08d | né du lot 08 (V1-067 : batterie audio reconnue à son nom) ; `beat()` de base ne compte que les pads. |
+| 09b | né du lot 09 (menu remis après un refus) ; autoCut de base (CutScreen.kt:242-262) ne touche pas au mode. |
+| 09e | né du lot 09. |
+| 09f | message né du lot 09 ; la base ne dit rien (C18-remix-03 et 04). |
+| 10c | né de la correction du lot 10, absent de la base |
+| 11d | `PassageBars.stepped` est né du lot 11 |
+| 12d | crête née de la correction du lot 12 |
+| 14b | né du lot 14 |
+| 14c | phrase née de la correction de C18-remix-80 (C18T-14) ; sur la base StemStore.kt:163-181 (`prune`) garde les récents, ceux en usage et `songsWithPieces()` |
+| 14d | l'avertissement « pas gardés » naît du lot (C18-remix-25) |
+| 14f | « Aucun pad n'est libre » absent de WorkshopDock.kt sur la base, né du lot |
+| 15b | code mort seulement après le lot ; sur la base `livePageColors` sert à Challenge.kt:106 |
+| 15c | goût de couleur : jaunes voisins FFD54F (SoundLooks.kt:51) et FDD835 (CutWave.kt:80), réels, mais aucun seuil écrit à tester |
+| 15e | captures périmées, banc |
+| 16e | verdict selon le fichier, né du lot 16 (V1-146) |
+| 16g | ligne orange « master plein » née du lot ; base : MasterPro.kt:425-436, résumé des réglages seulement |
+| 18b | né du lot 18 |
+| 18c | né du lot 18 |
+| 58g | 808 du lot 58, absente de la base |
+| 58h | 808 du lot 58, absente de la base |
+| 59a | né du lot 59 ; base : `withChordsOf` (PM/ChordTrack.kt:159-186) ne touche jamais la batterie |
+| 59b | rattachement 329/412 du lot 59 |
+| 59c | 303 cochée en retard, née du lot (329) |
+| 59d | choix du lot, docs/decisions/c18t-59.md (348) |
+| 60c | reconnaissance par nom née du lot 60 ; la base classe par numéro |
+| 60d | née du lot 60 (390) |
+| 61a | né du lot 61 |
+| 61b | né du lot ; base : PM/SimpleMelody.kt:51-65 (`spread`) ne retire pas le renvoi ; le reste de `removeTake` (RVM:10051-10100) est déjà cité dans C18-rythme-82 (C18T-61) |
+| 62d | né du lot 62 |
+| Y3 | vu à la lecture, **défaut probable (gêne)** : en 3/4 la découpe compte quatre temps par mesure. A/remix/CutScreen.kt:654, 848 ; A/remix/CutModel.kt:252, 388, 646 ; SongCuts.kt:139 (`beatsPerBar: Int = 4`, jamais passé). Le test demanderait de changer la signature. À donner à C18T-39, avec CutModel.kt. |
+
+## 5. Où ranger les confirmés
+
+| Lot | Confirmés |
+|---|---|
+| C18T-13 | AIL-03 |
+| C18T-24 | AIL-24, AIL-33, AIL-35 |
+| C18T-28 | AIL-12, AIL-44 |
+| C18T-34 | AIL-37 |
+| C18T-35 | AIL-27, AIL-28 |
+| C18T-39 | AIL-22, AIL-41 |
+| C18T-40 | AIL-04, AIL-19 |
+| C18T-41 | AIL-13 |
+| C18T-42 | AIL-20 |
+| C18T-43 | AIL-02 |
+| C18T-47 | AIL-26 |
+| C18T-49 | AIL-25, AIL-49 |
+| C18T-51 | AIL-50 |
+| C18T-54 | AIL-16, AIL-23, AIL-40 |
+| C18T-55 | AIL-11 |
+| C18T-56 | AIL-21, AIL-47 |
+| C18T-57 | AIL-38, AIL-39 |
+| C18T-70 | AIL-10 |
+| C18T-75 | AIL-48 |
+| C18T-82 | AIL-18 |
+| C18T-85 | AIL-17 |
+| C18T-88 | AIL-15 |
+| C18T-91 | AIL-01, AIL-07, AIL-08, AIL-09, AIL-30, AIL-31, AIL-32 |
+
+Lots neufs, pour les fichiers qu'aucune fiche à venir ne tient :
+- **N1, moteur, effets du Live** : AIL-05, AIL-06, AIL-29. Fichiers : C/Mixer.cpp, C/LiveEffects.cpp, un test neuf. Trois défauts seulement, sous les 6 voulus : rien d'autre ne tient ces fichiers. C/Engine.cpp est à C18T-19 (ouvert), 28, 37 et 86 : réparer dans Mixer.cpp, sinon empiler.
+- **N2, petits fichiers libres** : AIL-34, AIL-36, AIL-42, AIL-43, AIL-45, AIL-46, AIL-51. Fichiers : PM/WhatActs.kt, PM/FxPresets.kt, A/remix/SongImportSheet.kt, A/remix/WorkshopPieceSheet.kt, A/analysis/Spectrum.kt, A/mixer/SimpleMix.kt, `i18n/nl/mixer.json`. AIL-42 se répare dans la feuille, sans toucher à RVM ni à SongSections.kt (C18T-49).
+
+Déjà ouverts et hors de la série lue : `eq/c18t-93` change LibraryScreen, SoundShelfBrowser et MySounds (AIL-23, AIL-46, AIL-24, AIL-47, AIL-35) ; `eq/c18t-92` change PlayPanel, SynthScreen et TrackBar (AIL-48, AIL-27, AIL-28, AIL-40). Je n'ai pas rejoué ces points sur leurs têtes : à faire avant de réparer.
+
+À trancher avant de réparer : AIL-12 (décision écrite contraire) et AIL-23 (deux tests anciens contraires).
+
+## 6. Commandes
+
+- Appli : `scripts/bench/gradle-file.sh :app:testDebugUnitTest --tests '*C18tAilleurs*'`. Modèle : `scripts/bench/gradle-file.sh :project-model:test --tests '*C18tAilleurs*'`. Les deux finissent en échec : c'est voulu, les tests des confirmés sont rouges.
+- Moteur : trois tests hors dépôt, car rien ne devait changer dans `engine/`. Le code est en annexe. Il s'inclut après `cherche18_moteur_tests.inc` (branche `eq/cherche-moteur`, pour `kRate`, `renderOut`, `jumpIn`), avec un `main` qui parcourt `AIL_TESTS`, lié à la bibliothèque `ps_core` des tests du moteur.
+
+## 7. Ce qui n'est pas vert, et ce qui n'a pas été fait
+
+- Les tests des confirmés sont rouges : cette branche ne peut pas entrer telle quelle, chaque lot reprend les siens avec leurs témoins.
+- Rouges hérités de la base, non jugés ici : `I18nCatalogTest#noTranslationIsLeftUnused`, `Tour8KeyboardBigFontTest#phone360At200`, `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText`, `AccessibilityScanTest` (mixer_export), parfois `F58HindiSimpleTest`.
+- La suite entière de `:app` n'a pas été jouée ; `python3 scripts/ci/shards.py selftest` : OK.
+- Rien n'a été essayé sur un téléphone. 02a se joue sur un câblage recopié d'AppRoot, pas sur l'écran entier.
+- Écart à la fiche (« sans fusion ») : j'ai lancé par erreur, dans mon conteneur et hors de toute branche, une fusion d'essai des lots finis ; deux sont passées (01 et 58), les autres ont été abandonnées. Rien n'a été poussé, `eq/c18t-ailleurs` n'a pas bougé, et aucun verdict n'en vient. Pour 15d, `PadChallenge.kt` du lot 15 a été posé le temps d'un test puis remis ; il n'a jamais été commité.
+- Ces essais ont montré des conflits entre lots finis sur les catalogues `i18n/*/c18t_NN.json` : à prévoir au portail.
+
+## Annexe : tests du moteur
+
+```cpp
+namespace ail {
+using namespace cherche18;
+// How long (in beats, 120 BPM) an echo « throw » lasts. [again]: 0 no restart, 1 play given again while playing, 2 stop and play in one block.
+float throwBeats(int again) {
+    ps::Engine engine(kRate);
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    renderOut(engine, kRate * 3 / 4);
+    engine.post({ps::CommandType::SetMacro, 1.0f, 2, ps::Mixer::kThrowMacro});
+    renderOut(engine, 256);
+    engine.post({ps::CommandType::SetMacro, 0.0f, 2, ps::Mixer::kThrowMacro});
+    int wait = 0;
+    while (!engine.mixer().throwing(2, 0) && wait < kRate * 2) { renderOut(engine, 256); wait += 256; }
+    CHECK(engine.mixer().throwing(2, 0));
+    if (again == 2) engine.post({ps::CommandType::SetTransport, 0.0f});
+    if (again) engine.post({ps::CommandType::SetTransport, 1.0f});
+    int on = 0;
+    while (engine.mixer().throwing(2, 0) && on < kRate * 10) { renderOut(engine, 256); on += 256; }
+    const float beats = static_cast<float>(on) / 24000.0f;
+    std::printf("  restart %d: the throw lasts %.2f beat(s)\n", again, beats);
+    return beats;
+}
+void controlThrowLastsABeat() { CHECK(throwBeats(0) < 1.2f); }
+void testThrowOverPlayGivenAgain() { CHECK(throwBeats(1) < 1.6f); }
+void testThrowOverStopAndPlay() { CHECK(throwBeats(2) < 1.6f); }
+
+// 12b: the brake let go, then touched again while the tape is starting up. [again]: with the second touch.
+float brakeJump(bool again) {
+    using P = ps::PerformanceFx;
+    constexpr int step = 6000;
+    float worst = 0.0f, tone = 0.0f;
+    for (int k = 0; k < 8; ++k) {
+        ps::PerformanceFx fx;
+        fx.prepare(kRate);
+        fx.setStepFrames(step);
+        fx.setParam(P::BrakeLength, 5.5f / 6.0f);
+        fx.setParam(P::BrakeRestart, 3.5f / 4.0f);
+        fx.setParam(P::Grid, 0.0f);  // at once, as the default
+        fx.setClock(true);
+        std::vector<float> l(step * 32), r;
+        const float hz = 220.0f + 3.0f * static_cast<float>(k);
+        for (size_t i = 0; i < l.size(); ++i) l[i] = 0.5f * std::sin(6.2831853f * hz * static_cast<float>(i) / kRate);
+        r = l;
+        tone = std::max(tone, jumpIn(l, 0, 6000));
+        for (int pos = 0; pos < step * 32; pos += 250) {
+            if (pos == step + 250) fx.setParam(P::TapeStop, 1.0f);
+            if (pos == step * 19) fx.setParam(P::TapeStop, 0.0f);       // fully stopped, then let go: starts at 20
+            if (again && pos == step * 19 + 9000) fx.setParam(P::TapeStop, 1.0f);  // starting up: touched again
+            if (pos % step == 0) fx.onStep(0, pos / step, 32);
+            fx.process(l.data() + pos, r.data() + pos, 250);
+        }
+        worst = std::max(worst, jumpIn(l, step * 19 + 6000, step * 19 + 12000));
+    }
+    std::printf("  second touch %d: tone's own step %.4f, worst while starting up %.4f (x%.1f)\n", again, tone, worst, worst / tone);
+    return worst / tone;
+}
+void controlRestartAloneIsSmooth() { CHECK(brakeJump(false) < 4.0f); }
+void testBrakeTouchedAgainDoesNotClick() { CHECK(brakeJump(true) < 4.0f); }
+}  // namespace ail
+#define AIL_TESTS {"controlThrowLastsABeat", ail::controlThrowLastsABeat}, {"testThrowOverPlayGivenAgain", ail::testThrowOverPlayGivenAgain}, \
+ {"testThrowOverStopAndPlay", ail::testThrowOverStopAndPlay}, {"controlRestartAloneIsSmooth", ail::controlRestartAloneIsSmooth}, {"testBrakeTouchedAgainDoesNotClick", ail::testBrakeTouchedAgainDoesNotClick}
+```
 
 ## Inventaire (matière brute, avant tri)
 
@@ -130,252 +477,3 @@ Autres zones
 - 60a « Basson » pris pour une basse (FxPresets.kt:179) ; 60b son sans « kick » sur « Kick 2 » pris pour la basse (GuideTracks.kt:134) ; 60c « Kick 808 » (GuideTracks.kt:133, RVM:8066) ; 60d question réverbe avec « Aucun »
 - 61a « Coller » enlève la note qui déborde (PianoRoll.kt:188, 239, lot) ; 61b « Refaire »/« Enlever » dans une seconde partie la vide (`removeTake`) ; 61c geste très bref = 3 étapes d'Annuler ; 61d « Humaniser » décale un accord
 - 62a KnobPages.kt:110-113, boutons sans effet sur neuf modèles ; 62b écoute seule = rythme-126 ; 62c « Bulle » 0,7 → 0,48 (ProjectJson.kt:34) ; 62d second doigt pendant un défilement (Waveform.kt:43-72, lot)
-
-## Tri à la lecture (Petit Poucet : brouillon, avant les tests)
-
-### Tri R1-R26, D1-D6 (base eq/base-c18t ddcdae61, lecture seule, aucun test joué)
-
-R1 | DOUBLON C18-rythme-22 (C18T-74) | l'avis (AudioTracksScreen ~597) et « Refaire » (PunchRow, recordPunch) passent tous par tempoDiffers, PM/AudioTracks.kt:218, qui ignore fit.
-R2 | À JOUER | gêne ; Morceau (frise), piste séparée déjà à 32 bouts, appui long, « Couper … à la mesure N » : actif, rien ne se passe, rien n'est dit. session/TimelineScreen.kt:1953-1959 (enabled ne regarde pas StemClip.MAX) ; PM/StemEdits.kt:44 (rend this). La limite de 32 est voulue (DECISIONS.md:981), pas le silence.
-   Test : l'écran seul est rouge (bouton `tl_stem_cut` gris ou mot dit, à 32 bouts). Projet fait par `fun Remix.cutStem(stem: Int, t: Double, seconds: Double = this.seconds): Remix` répété 31 fois (modèle : project-model StemEditsTest) ; écran `TimelineScreen(TimelineUi(p, rows=…), TimelineActions(cutStem = { _, _ -> }))` et appui long comme app/src/test/…/session/F41BTimelineTest.kt:69-73. Aucun test existant ne touche `tl_stem_cut`.
-   Lots : TimelineScreen 45, 49, 74 ; StemEdits 03, 49, 74.
-R3 | NON JOUABLE | choix écrit : StemEdits.kt:59 « Moved on top: the piece moved is the one heard where it lands », figé par StemEditsTest (« Moved on top, its own seconds kept ») ; non destructif (DECISIONS.md:981), le bout caché est gardé et revient en redéplaçant ou par ↶.
-R4 | DOUBLON C18-morceau-19 (C18T-55) | anciennes bornes gardées par rememberSaveable(clip.file) dans PunchRow. La perte du chant vient de AudioEdits.kt:101-102 (coerceAtLeast(0)) = C18-moteur-32 (C18T-02, grave). Les deux causes sont placées ; le geste entier (déplacer puis refaire) est à rejouer après les deux lots.
-R5 | DOUBLON C18-rythme-186 (C18T-88) et C18-rythme-18 (C18T-58) | longueurs arrondies en 4/4 dans Transcription.kt:28 et MidiFile.kt:329.
-R6 | DOUBLON C18-rythme-38 (C18T-88) | suite d'accords en 3/4, PM/Notes.kt.
-R7 | DOUBLON C18-rythme-175 (C18T-88) | « 1 mesure » de la 303, RVM:10453-10465.
-R8 | DOUBLON C18-rythme-119 (C18T-59) | PM/ChordTrack.kt:225.
-R9 | DOUBLON C18-rythme-18 (C18T-58) | PM/MidiFile.kt:324-344.
-R10 | DOUBLON C18-rythme-179 (C18T-75) | PM/Acid.kt:153-163.
-R11 | DOUBLON C18-rythme-379 (C18T-74) | « Garder la sélection » d'une boucle qui suit le tempo.
-R12 | À JOUER | gêne (le son de la piste 2 est remplacé sans un mot ; ↶ le rend) ; Synthé, piste 1, importer un son du téléphone, toucher la piste 2 pendant le décodage : le son va sur la piste 2. RVM:3190-3202 importTrackSound décode d'abord ; useAsTrackSound ne lit `val id = track` qu'ensuite (RVM:3037).
-   Voisin, même cause mais autre geste : C18-rythme-65 (C18T-82, padToKeyboard), dont la fiche cite déjà l'import « lu, non joué » : à lui joindre.
-   Test ViewModel : `selectTrack(0)` ; `importTrackSound(uri: Uri)` ; `selectTrack(second)` ; piste qui a `sampled.file`. Copier origin/eq/cherche-rythme:app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePadsTest.kt:215 ; fichier son : `soundFile(…)` de Cherche18RythmeTropLongTest.kt:166 (même branche). Lot : RVM, C18T-82.
-R13 | DOUBLON C18-notes-16 (C18T-35) | midiControl RVM:2978-2983 rend true pour CC 1 et CC 64 avant de lire midiMap (la pédale est dans la même branche de code).
-R14 | DOUBLON C18-rythme-66 (C18T-88) | RVM:3118.
-R15 | DOUBLON C18-rythme-1 (C18T-88) | RVM:8718-8722, 8759-8765.
-R16 | DOUBLON V1-074 (C18T-43) | même carte d'avis posée sur « Découper » (AppRoot.kt:4635, NoticePlace) ; seul le texte de l'avis change (RVM:6894) : l'ajouter au test du lot.
-R17 | DOUBLON C18-rythme-164 (C18T-70) | splitSongPart, PM/SongTimeline.kt:185-199, n'écrit pas `from`.
-R18 | DOUBLON C18-rythme-165 (C18T-74) | PM/AudioTracks.kt:343-367.
-R19 | DOUBLON C18-rythme-22 (C18T-74) | PM/AudioTracks.kt:197, 204.
-R20 | DOUBLON C18-live-73 (C18T-21) | pushTempo ne lit que live.clips, pas live.all.
-R21 | À JOUER | GRAVE (perte de travail hors de l'écran, sans un mot ; ↶ la rend tant qu'on s'en aperçoit) ; Synthé, choisir la piste 2, « Importer des notes », « Un fichier MIDI (.mid) » (`import_midi`) : l'air de la piste 1 est remplacé, la piste 2 ne reçoit rien. RVM:12893-12920 `importMidi(uri: Uri)` ne passe pas la piste ; PM/MidiFile.kt:319 `importInto(project: Project, content: Content): Project` écrit toujours `synthNotes` (piste 1) pour le premier canal. TRI.md §9 le cite « à faire jouer » (pas §5).
-   Test ViewModel : projet à 2 pistes, notes sur la 1 ; `selectTrack(second)` ; `importMidi(uri)` ; attendre ; la piste 1 garde ses notes et la piste 2 a celles du fichier. Copier origin/eq/cherche-rythme:app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeLimitesTest.kt (`open`, `midiOf`, `imported`, l.87-116 ; attendre un changement des notes, pas « notes non vides »).
-   Aucune décision contraire vue dans DECISIONS.md ; seul le commentaire MidiFile.kt « the first channel on the first track » le décrit. À garder verts : ReplaceClipTest#aMidiImportReplacesTheSynthClip, MidiFileTest (une seule piste).
-   Lots : MidiFile 58, 59, 70, 91 ; RVM importMidi 91 (rythme-238, même fonction) ; 81 tient aussi RVM.
-R22 | À JOUER | gêne ; « Un son » ou « Au micro » avec plus de 16 mesures de notes : la suite est jetée sans un mot. PM/Transcription.kt:28-29 (filter après MAX_STEPS = 256) ; RVM:8248 passe à Idle sans avis. Limite voulue (16 mesures, DECISIONS.md:516), pas le silence. La part « fichier .mid » est DOUBLON C18-rythme-238 (C18T-91).
-   Test : `Transcription.toClip(heard: List<HeardNote>, bpm: Double, snap: Boolean = true, base: NoteClip = NoteClip()): NoteClip` prouve seulement la perte (modèle : ReplaceClipTest.kt) ; l'avis n'est pas testable de bout en bout sur JVM (BasicPitch n'y tourne pas) : il faut une fonction pure « combien de notes laissées » à créer dans le lot. Lot : C18T-88 (Transcription, RVM).
-R23 | DOUBLON C18-rythme-44 (C18T-91) | importAudio appelle putClip sans `keep` (RVM:2311, 2241-2246).
-R24 | DOUBLON C18-rythme-284 (C18T-81) | RVM:6027 et 6147 s'écrasent dans _notice.
-R25 | DOUBLON C18-moteur-22 (C18T-19) | StemPlayer.cpp:394-402, 459-465, smooth_ pas recalé au départ.
-R26 | DOUBLON C18-parcours-08 (C18T-24) | noms des morceaux ajoutés par l'appli.
-D1 | NON JOUABLE | banc : app/src/test/…/audit/LayoutScan.kt:380 (et ~398, ~431) met le texte de l'écran dans la chaîne avant `.format` : un « % » le fait planter. Pas un défaut de l'appli ; à réparer dans un lot banc.
-D2 | NON JOUABLE | banc : LanguagesScanTest.kt:68, écrans Pro à gros texte joués sur tablette par choix commenté ; trou de couverture, pas un symptôme.
-D3 | À JOUER | détail ; Mes projets, menu d'un morceau, « avant la séance » demandé deux fois : deux copies au même nom. ProjectsViewModel.kt:402-404 et PM/ProjectCatalog.kt:80, 464 (`beforeSessionName(name: String)` sans numéro, `restoreOpening(id: String, name: String)` ne passe pas par freeName). T17-86 est déjà traité dans la base pour distinguer copie et original (copyReason, ProjectsScreen.kt:506 ; test RepBarresProjectsTest#threeCardsOfTheSameSongAreToldApart), mais pas deux copies du même jour. Contenu identique : aucune perte.
-   Test : origin/eq/cherche-parcours:project-model/src/test/kotlin/com/pocketstudio/model/Cherche18ParcoursCatalogueTest.kt#twoCopiesFromBeforeTheSessionHaveTwoNames. Voisin : C18-parcours-08 (C18T-24), dont la phrase couvre « chaque morceau que l'appli ajoute » sans citer ces lignes : à lui joindre. Lots citant ProjectCatalog : 07, 21, 24, 34, 76.
-D4 | FAUX À LA LECTURE | déjà réparé dans la base : ProjectsViewModel.kt:424-430 (`reopen = if (it.deletedWasOpen) id`) et ProjectsScreen.kt:157-167 rouvrent le morceau ; test RepBarresProjectsTest#theOpenSongDeletedSaysWhichOneOpensAndCancelOpensItAgain. Le test rouge offert vient d'une branche sans cette réparation (`deletedWasOpen` absent d'eq/cherche-parcours) ; son cas « mon seul morceau » n'a pas été rejoué. Le nom du bouton est V1-155 (C18T-34).
-D5 | NON JOUABLE | code mort sans symptôme : START_REMIX_NEW n'est que lu (AppRoot.kt:2146) et défini (5930), jamais posé dans modeAsk.
-D6 | À JOUER | détail ; Synthé, menu d'une piste, « Couleur de « … » », TalkBack : les ronds n'ont pas de nom. synth/TrackBar.kt:~323-329 (`track_color_$i`, clickable sans contentDescription). Même motif que C18-morceau-35 (C18T-55), mais autre écran et autre fichier, que C18T-55 ne tient pas.
-   Test écran : copier origin/eq/cherche-morceau:app/src/test/java/com/pocketstudio/app/audiotracks/Cherche18MorceauColorsTest.kt#everyColourHasAName avec les tags `track_color_`. Lots citant TrackBar : 04, 43, 54, 77, 90.
-
-### Tri L1-L19, Y1-Y18 (lecture seule : rien compilé, rien joué)
-A = app/src/main/java/com/pocketstudio/app ; T = app/src/test/java/com/pocketstudio/app ; PM = project-model/src/main/kotlin/com/pocketstudio/model ; TM = project-model/src/test/kotlin/com/pocketstudio/model ; RVM = A/rhythm/RhythmViewModel.kt. Tests à copier : `git show origin/eq/cherche-<zone>:<chemin>`. DECISIONS.md : aucune décision contraire trouvée par recherche, sauf mention.
-
-L1 | DOUBLON C18-rythme-277 (C18T-91) | même défaut ; voir aussi C18-remix-96 (C18T-52)
-L2 | DOUBLON C18-rythme-140 (C18T-78) | même cause, même geste
-L3 | DOUBLON C18-moteur-35 (C18T-32) et C18-remix-181 (C18T-33) | les deux moitiés du point sont prises
-L4 | DOUBLON C18-rythme-143 (C18T-71) | même cause, même geste
-L5 | DOUBLON C18-rythme-175 (C18T-88) | même cause, même geste
-L6 | À JOUER | gêne ; pad live à l'envers ou monté, « Garder dans ma bibliothèque », réécouter le son gardé : il est brut ; RVM:3161-3168 `keepLivePadInLibrary(pad: Int): Boolean` → `keepFileInLibrary` lit le fichier sans le LiveClip, alors que `keepPadInLibrary` (3117-3150) applique région et envers
-  test ViewModel : copier cherche-rythme T/rhythm/Cherche18RythmeVolumePriseTest.kt (`keptPeak`) avec `Project(live = LivePads().withAt(0, LiveClip(...)))` puis `vm.keepLivePadInLibrary(0)` ; comparer les échantillons de `MySoundLibrary.load(app, id)`. À réparer avec C18-rythme-375 (C18T-85), qui cite ces lignes mais dont phrase et test ne couvrent que la piste audio. Lots RVM : C18T-85 et les autres lots RVM
-L7 | NON JOUABLE | code confirmé (RVM:1000-1010 `toggleLive(pad, velocity)` ne lit ni maintien ni groupe), mais choix écrit : docs/lots/B.md:47 « seul Pad Live a des pages et des modes […] les autres écrans gardent le leur »
-L8 | DOUBLON C18-rythme-17 (C18T-58) | même cause, même geste
-L9 | DOUBLON C18-rythme-222 (C18T-72) | même cause, même geste
-L10 | À JOUER | détail ; découper un bout vers un pad (message), ↶, nouveau message, ↷ : l'ancien message reste ; RVM:11355-11370 `redo()` n'appelle ni `stemBoardMade?.dismissMessage()` ni `_remixCut.value = null`, que `undo()` fait (11347-11349)
-  test ViewModel : `vm.undo()`, action qui repose `vm.remixCut`, `vm.redo()`, attendre `vm.remixCut.value == null` ; copier T/remix/RemixVoiceVmTest.kt (dépôt). Attention : une édition neuve peut vider ↷, choisir un message qui n'édite pas. Voisin V1-237 (C18T-57, même fonction, autre cause). Lots RVM
-L11 | DOUBLON C18-remix-11 (C18T-03) | même cause, même geste
-L12 | À JOUER | gêne ; bout posé sur un pad des pages B à D, changer ses bornes, « Mettre à jour aussi » : rien ne change, rien n'est dit ; A/remix/StemBoardRouter.kt:364 `dest.pads.filter { it in 0 until LivePads.MAX }` (MAX 16, ALL 64), proposé quand même par A/remix/CutScreen.kt:798-839 ; second défaut : A/remix/WorkshopScreen.kt:283 dit « Pad 18 » au lieu de `padName(pad)` « B2 » (A/padlive/PadLiveRoute.kt:216)
-  test ViewModel : cherche-remix T/remix/Cherche18RemixMiseAJourTest.kt avec `StemDestination.LivePads(listOf(17))`, témoin pad 1 ; aussi Cherche18RemixAtelierPadsTest.kt. Lots StemBoardRouter 03,14,28,39,42,46,49,52,88,90,91 ; CutScreen 09,33,39,46,49 ; WorkshopScreen 14,33,42,55
-L13 | À JOUER | détail ; projet en 3/4, Pad live plein écran, boucle de 3 temps : la longueur n'est pas « 1 mes. » ; A/session/LivePadsFullScreen.kt:710 et 717-720 `private fun loopLabel(beats)` divise par 4. La carte est déjà juste (A/session/LivePadsCard.kt:119-121 `beatsLabel(beats, beatsPerBar)`) : cette part du point est fausse
-  test écran : copier T/LivePadsFullScreenTest.kt avec `beatsPerBar = 3` (ou rendre `loopLabel` interne et la tester seule). Lots 36,55,57
-L14 | DOUBLON C18-morceau-28 (C18T-57) | même cause, même geste
-L15 | DOUBLON C18-notes-01 et C18-live-26 (C18T-04) | même cause, même geste
-L16 | À JOUER | gêne ; clavier branché, Pad Live ouvert, barre d'espace : le morceau part au lieu des pads ; A/ui/AppRoot.kt:1906-1907 `KeyShortcuts.Handler(play = rhythmVm::togglePlay…)` ne regarde pas `showPadLive` (1662), alors que ▶ de l'écran fait `vm.padLive.play()`
-  test : aucun modèle direct ; partir de T/ui/KeyShortcutsTest.kt (`KeyShortcuts.dispatch(event, screen)`) et de cherche-live T/padlive/Cherche18LiveManetteTest.kt ; il faut l'écran AppRoot, ou sortir le choix du ▶ en fonction pure. Voisin live-33 (C18T-26, manette seule). KeyShortcuts libre ; AppRoot : 07,35,43,49,54,56,57,76,77,83,88,89
-L17 | À JOUER | gêne ; suivre l'horloge à 120, éteindre, mettre 90 à la main, rallumer : le tempo reste à 90 ; A/midi/MidiViewModel.kt:149 `lastTempoSent`, 332-335 `setFollowClock(on)` ne le remet pas à 0, 547-556 `clock()` n'envoie que si l'écart atteint 0,25
-  test ViewModel : `midi.receiveForTest(byteArrayOf(0xF8.toByte()))` et `setFollowClock` ; copier T/padlive/PadLiveMidiTest.kt:224. Réserve : `clock()` lit System.nanoTime, le tempo du test dépend de la machine. Lots 40,43
-L18 | DOUBLON C18-notes-18 (C18T-40) | même cause, même geste
-L19 | À JOUER | gêne ; changer la racine de l'acide, puis les accords d'une partie non montrée : son acide suit l'ancienne racine ; PM/ChordTrack.kt:166 donne `s.acid` à `reharmonizedAcid` (252-288, qui lit `base.root`), or la vraie racine est `p.acid.root` (PM/Scenes.kt:293-300)
-  test modèle : `ChordTrack.withChordsOf(p, chords: Map<Int,List<Int>>, followers: Set<Int>)`, comparer `sceneView(1).acid` à la même scène montrée ; copier `rootMoved()` de cherche-live TM/Cherche18LiveAcideModelTest.kt. Voisin C18-live-08 (LiveCells, autre fonction). Lots 59,70
-Y1 | À JOUER | grave (notes copiées pas entendues au premier passage) ; le morceau joue la partie 1, « Copier une autre case » vers la partie 2 : elle joue l'ancien contenu ; RVM:5964-5967 `cellChanged` ne refait pas la partie déjà préparée par `stageSongPart()` (4448)
-  test ViewModel : cherche-rythme T/rhythm/Cherche18RythmeSuiteOublieeTest.kt#aCellCopiedIntoTheNextPartIsHeardThere (`vm.copyCell(SongPart.inst(0), 0, SongPart.inst(0), 1): Boolean`, RVM:5898). Même cause que C18-live-124 (C18T-13), autre geste : à réparer ensemble. Lots RVM
-Y2 | À JOUER | grave (note coincée) ; gamme verrouillée, la même touche hors gamme tenue sur deux canaux, lâcher les deux : une note reste ; A/midi/MidiViewModel.kt:486 et 511-512 `playedAs[note]` sans le canal, effacé au premier lâcher
-  test : cherche-rythme T/rhythm/Cherche18RythmeDeuxCanauxTest.kt#aKeyOnTwoChannelsIsLetGoUnderTheScaleLock et son témoin. Lots 40,43
-Y3 | À JOUER | gêne ; projet en 3/4 ou 5/4, « Découper la chanson » : l'aimant et la longueur comptent des mesures de 4 temps ; A/remix/CutModel.kt:252, 388, 646, CutScreen.kt:654, 848, SongCuts.kt:139 (`beat * 4`)
-  test modèle : `spanLength(model, frames)` ; `Cuts.spanOnGrid(span, CutMagnet.Bar, beat, firstBeat, frames)` n'a pas de paramètre de mesure, à ajouter pour le rouge. Réserve : la chanson n'a pas de signature à elle (SongInfo), la phrase d'acceptation doit dire laquelle compte. Voisin C18-remix-187 (C18T-11, import seul). Lots 09,33,39,46,49
-Y4 | FAUX À LA LECTURE | A/export/video/VideoSheet.kt:112-122 : `confirmValueChange = mayMove` est déjà là, entré après le code figé de la zone (V1-002) ; preuve à faire jouer : cherche-rythme T/rhythm/Cherche18RythmeEcransTest.kt#theVideoSheetStaysWhileTheVideoIsMade
-Y5 | À JOUER | gêne ; supprimer un pack d'instruments : l'appli promet « Tes projets gardent ceux qu'ils utilisent », or la banque n'est pas copiée dans le projet ; A/library/LibraryScreen.kt:554 (texte unique)
-  test écran : cherche-rythme T/instruments/Cherche18RythmeVraisInstrumentsTest.kt#deletingAnInstrumentDoesNotPromiseThatProjectsKeepIt. Lots 06,24,56
-Y6 | DOUBLON C18-live-76 (C18T-05) | même cause, même geste
-Y7 | DOUBLON C18-morceau-36 (C18T-16) | même cause, même geste
-Y8 | DOUBLON C18-fichiers-15 (C18T-06) | même cause, même geste
-Y9 | DOUBLON C18-notes-02 et 03 (C18T-18) | même cause, même geste
-Y10 | À JOUER | détail ; en Pro, la partie dit « Ouvrir dans Rythme » alors que la puce s'appelle « Batterie » (A/ui/AppSpaces.kt:156) ; A/session/TimelineScreen.kt:553 et A/ui/AppRoot.kt:4780 ne regardent pas le mode (règle : docs/decisions/rep-planche.md)
-  test : `sceneInfo(p: Project, copied: Pair<Int,Int>? = null): String` (AppRoot, interne) ; `editorName` est privée ; copier cherche-rythme T/rhythm/Cherche18RythmeConseilTest.kt. Voisins C18-rythme-288 (C18T-65) et 291 (C18T-76). Lots TimelineScreen 45,49,74 ; AppRoot
-Y11 | FAUX À LA LECTURE | A/library/SoundShelfBrowser.kt:431 ne parle des packs « ci-dessous » que si `morePacks`, posé seulement par LibraryScreen.kt:207 quand il en reste (T17-117) ; preuve à rejouer : RepT17SonsScreenTest
-Y12 | DOUBLON C18-remix-125 (C18T-28) | sa phrase couvre « l'écran ne dit pas qu'elle est calée » (RemixScreen.kt:1313). À ajouter à ce lot : test cherche-rythme T/rhythm/Cherche18RythmeEchecTest.kt#aSongTooFarFromTheTempoIsNotSaidToFollowIt ; restent hors du lot 28 SongImportSheet.kt:76, 170 (C18T-11) et AppRoot:~1762
-Y13 | À JOUER | détail ; une courbe qui ne bouge qu'après la fin de la boucle est dite active ; PM/WhatActs.kt:115-128 `AutomationLane.shapeIn(p: Project, scene: Int?)` ignore la longueur de boucle
-  test modèle : cherche-rythme TM/Cherche18RythmeModelCeQuiJoueTest.kt (`p.whatActs(0)`, 2 rouges, 1 témoin). Aucun lot ne tient WhatActs
-Y14 | À JOUER | gêne ; mesures du Guide : périmées sans raison (longueur de boucle montrée, `loopPart`), et pas périmées quand on change les notes d'un projet à une seule partie ; PM/guide/GuideAnalyzer.kt:651+ `GuideSignatures.sound(p: Project): Int` garde longueurs et `loopPart`, et retire les notes montrées même si `scenes` est vide
-  tests modèle : cherche-rythme TM/Cherche18RythmeModelGuideMesureTest.kt et TM/Cherche18RythmeModelGuideUnePartieTest.kt (deux défauts, une réparation). Lots 01,55,73
-Y15 | À JOUER | détail ; deux sons gardés du même nom et de la même origine : l'origine réapparaît dans le nom court du second ; PM/MySounds.kt:39 `shortName` ôte la fin « · origine », mais `freeName` met le numéro après, et `sanitized` coupe le nom à 40 et l'origine à 80
-  test modèle : cherche-rythme TM/Cherche18RythmeNomDansLaBibliothequeTest.kt. Voisin C18-fichiers-31b. Lots 06,21,24
-Y16 | À JOUER | détail ; deux sons gardés du même nom, choisir le second : c'est le premier qui est coché ; A/library/LibraryScreen.kt:174-183 (et AppRoot.kt:6034-6040) compare le nom
-  test écran : `LibraryScreen(LibraryUi(PacksUi(...), target = "", mine = …, current = nom), LibraryActions())`. Voisins V1-243 (C18T-36) et C18-rythme-154/422 (C18T-76), autres écrans. Lots 06,24,56 ; AppRoot
-Y17 | DOUBLON C18-rythme-300 et 299 (C18T-66) | même cause, même geste
-Y18 | À JOUER | gêne ; renommer un morceau né d'un style, puis demander une mélodie : le style est oublié ; A/ui/AppRoot.kt:901 et 6018 `styleOfProject(project.name)` au lieu de `p.style ?: styleOfProject(p.name)` (modèle : A/onboarding/LaunchChoice.kt:198)
-  test : cherche-rythme T/rhythm/Cherche18RythmeNouveauNeTest.kt#aRenamedSongKeepsItsStyleForANewMelody. C18-rythme-293 (C18T-90) le signale sans le prendre ; même oubli lisible en RVM:1157, 1233, 7293 (non étudié). Lots AppRoot
-
-Compte (37) : DOUBLON 17, À JOUER 17, FAUX À LA LECTURE 2, NON JOUABLE 1, DOUTES 0. À JOUER graves : Y1, Y2.
-
-### Tri 01a-09h (base eq/base-c18t ddcdae61, lecture seule, aucun test joué)
-
-A = app/src/main/java/com/pocketstudio/app ; T = app/src/test/java/com/pocketstudio/app ; PM = project-model/src/main/kotlin/com/pocketstudio/model ; RVM = A/rhythm/RhythmViewModel.kt.
-« né du lot NN » = le code en cause n'existe que sur origin/eq/c18t-NN.
-Lots tenant AppRoot.kt : C18T-07, 35, 49, 56, 57, 76, 77, 83, 88, 89.
-
-01a | DOUBLON C18-langues-24 (C18T-01, point 1) | ar/tools.json:90, ja/ko/pt-BR padlive.json:71, ja/zh-CN remixbout.json:14, hi/masterpro.json:43, hi/restes.json:66. Reste laissé par le lot : ENCORE OUVERT. L'exemple coréen « Stop » n'a pas été retrouvé.
-01b | DOUBLON V1-175 (C18T-01, point 7) | StyleRecipes.kt:777 et scripts/packs/recipes/techno_hard.json:374 « le plus rapide de tous ». Bloqué par le lot : ENCORE OUVERT.
-01c | DOUBLON V1-137 (C18T-01, point 3) | pl « Annuler » = « Anuluj » (mixer.json:18, rhythm.json:27, home.json:21, tools.json:15) alors que audit1z56.json:17 dit « Cofnij » ; sert aussi de ↶ (WorkshopDock.kt:277, WorkshopScreen.kt:503, ProjectsScreen.kt:243, LiveScreen.kt:961 et 978…). ENCORE OUVERT.
-01d | DOUBLON V1-265 (C18T-01, point 6, fait en partie) | GuideTracks.kt:130 « Crash » (DefaultNames.kt:63) contre « Cymbale » (:73) ; jungle.json:147. Reste ENCORE OUVERT. La part « Cymbale enregistrée » (Scenes.kt:54) n'a pas de symptôme sur la base.
-01e | NON JOUABLE | clés orphelines, rien à l'écran (make_guides.py:1221-1223, 1257-1258).
-
-02a | À JOUER | grave (prise de chant perdue) ; mode Simple, « Mes pistes », supprimer la piste pendant qu'elle enregistre : aucune question, prise jetée. A/ui/AppRoot.kt:1990 ; AppSpaces.kt:909 (`simple_track_delete`) ; RVM:2063 (cancelAudioRecording). Même cause que C18-morceau-18 (C18T-02, point 6), autre geste.
-   Le lot 02 garde déjà la prise dans RVM (test C18t02MicroTest#aTrackRemovedWhileItRecordsComesBackWithItsTake) : une fois entré, il ne manque que la question (gêne). Test : ViewModel `removeAudioTrack(id: Int)`, ou écran : T/ui/Barre1SimpleTrackRenameTest.kt et origin/eq/cherche-morceau:T/audiotracks/Cherche18MorceauAudioTest.kt#removingTheTrackWhileItRecordsAsksFirst.
-   Décision voisine : DECISIONS.md:1178-1179 (suppression sans question, avec Annuler ; ne parle pas d'une prise en cours). Lots : AppRoot ci-dessus ; AppSpaces C18T-43 ; RVM est nommé dans la plupart des fiches de lots (dont C18T-02).
-02b | NON JOUABLE | né du lot 02 (`startedEarlier`, longueur arrondie au-dessus) ; le défaut de base est C18-moteur-32 (C18T-02).
-02c | NON JOUABLE | « attend dans Prises » est né du lot 02. À savoir : sur la base, une prise en attente dont la piste a changé est ignorée sans un mot (Takes.kt withTake ; ProjectOpening.kt:73-85) ; le lot 02 le répare, sans numéro propre dans index.
-02d | NON JOUABLE | né du lot 02.
-02e | NON JOUABLE | fenêtre de quelques dizaines de ms (RVM:2526-2533 contre 2554 et 4354), non prouvée par son auteur.
-02f | NON JOUABLE | né du lot 02 (withKeptTake) ; sur la base withTake rend le projet inchangé si le fichier remplacé ne correspond plus, donc pas de double.
-02g | À JOUER | détail ; piste à 8 prises, une de plus, appli tuée avant l'enregistrement ; à la réouverture la plus ancienne part sans un mot. ProjectOpening.kt:75-85 ne se sert pas de `Project.takeForgets(take: PendingTake): AudioClip?` (Takes.kt, vers :91) ; AudioTrack.MAX_TAKES = 8 (AudioTracks.kt:44-48, 82).
-   Test : `PendingTakes.write(folder, take)` puis ouverture par ProjectOpener : l'avis nomme la prise oubliée ; copier TakesTest.kt (project-model) et UnusedStarterTest.kt. Voisin, autre geste : C18-remix-128. Pas de décision contraire trouvée. Lots : ProjectOpening C18T-02, 20, 34, 49, 76 ; Takes C18T-02, 74.
-
-03a | DOUBLON C18-remix-35 (C18T-03, point 13) | StemBoardRouter.kt:403 colorOf. Bloqué par le lot : ENCORE OUVERT.
-03b | FAUX À LA LECTURE | Live.kt:255 passe par PM/Remix.kt:262 `bars * stepsPerBar`, la mesure du projet, et la case est coupée avec `barsFor(…, p.beatsPerBar)` (LiveRemixCells.kt:165) : trois temps en 3/4. (Changer la mesure APRÈS = C18-live-110, C18T-03.)
-   ATTENTION, vrai après le lot 03 : son loopSteps compte 4 temps quand `beats` = 0, et seul push() rétablit les temps d'une ancienne case (withBeatsOf) ; Live.kt:255 non. À joindre au lot 03, pas à jouer sur la base.
-03c | À JOUER | détail ; deux bouts d'atelier « Phrase 3 » et « Phrase 4 », même piste, même longueur, envoyés au Live : les deux cases disent « Voix · 1 ». LiveRemixCells.kt:218-222 ne reconnaît que « Voix N », contre son commentaire l. 215-216.
-   Test pur : `gridLabel(cell: RemixCell): String` sur deux `RemixCell(scene, file, name, bars, bpm, stem, …)`, libellés différents ; copier T/live/LiveRemixCellTest.kt. Voisin : C18-remix-200 (le message, pas la grille). Pas de décision contraire trouvée. Lots : C18T-03, 28, 51, 71.
-03d | DOUBLON C18-remix-208 (C18T-03, point 4) | RVM vers :6929 remixPastEnd, Remix.kt:128-133, StemEdits.kt:84 heardEnd : même cause. La branche « sans chanson montée » reste ouverte après le lot.
-03e | NON JOUABLE | manque de mémoire lu, jamais reproduit par son auteur, rendu plus atteignable par le nouveau plafond du lot 03. L'étirement (RVM vers 6557-6700) n'a pas été relu en détail.
-03f | DOUBLON C18-remix-204 (C18T-03, point 2, grave) | engine/src/main/cpp/android/JniBridge.cpp:292-303 coupe à 60 s sur la base ; le plafond de 10 min vient du lot.
-03g | DOUBLON C18-remix-11 (C18T-03, point 5) | StemBoardRouter.kt:363-374 ; `holds()` est du code du lot. Reste ouvert pour les fichiers inconnus.
-
-04a | NON JOUABLE | ChordPads.kt:91 : fragilité sans symptôme.
-04b | DOUBLON V1-176 (C18T-04, point 7) | SynthScreen.kt:403-412 ; reste du couché.
-
-05a | DOUBLON C18-live-95 (C18T-20, point 6, grave) | LiveCells.kt:69-75 ; RVM:5938 et 5941.
-05b | DOUBLON C18-live-75 (C18T-05, point 1) | PlayedTake.kt placeOnPad oublie la prise avant une écriture non protégée ; « une autre prise armée entre-temps » est le cas rare laissé par le lot.
-05c | NON JOUABLE | né du lot 05.
-05d | NON JOUABLE | clé orpheline, rien à l'écran.
-
-06a | À JOUER | gêne ; Pad Live, changer le son d'un pad : « Voix » et « Bruitages » montrent le même dossier « Fête » entier, et « Ma bibliothèque » cache les sons gardés des autres familles. A/ui/AppRoot.kt vers :6015-6020 (`mySounds.filter { it.kind == kind }`) ; A/library/SoundShelfBrowser.kt:140, 173-176. Mêmes causes que V1-039, V1-212, V1-038 (C18T-06, LibraryScreen.kt), autre écran, hors du lot 06.
-   Test pur : `shelvesOf(categories: List<SoundCategory>, installed: List<PackManifest>, styleId: String?, party: Boolean = false): List<SoundShelf>` ; écran : T/c10/PadLivePickTest.kt (`padlive_pick_kind_<k>`). Test ancien contraire : ShelfBrowserTest#fortyChipsBecomeAFewFoldersByMeaning. Lots : AppRoot ci-dessus.
-06b | À JOUER | détail ; en néerlandais, Bibliothèque, modifier un de mes sons : le bouton qui valide dit « Opnemen » (enregistrer au micro). LibraryScreen.kt:404 (`library_mine_save`) `tr("Enregistrer")` ; nl/mixer.json:58. Ailleurs le mot désigne bien l'enregistrement.
-   Test : traduction nl du libellé de ce bouton différente du mot du micro (modèle : un test i18n du dépôt, à choisir). Pas de décision contraire trouvée. Lots : LibraryScreen C18T-06, 24, 56 ; i18n/nl aucun.
-06c | NON JOUABLE | clé orpheline, rien à l'écran.
-06d | NON JOUABLE | né de la réparation de C18-fichiers-19 ; sur la base MySoundLibrary ne dit rien du tout.
-
-07a | DOUBLON C18-parcours-12 (C18T-07, point 10) | AppRoot.kt:2063-2067, missions : launch.choose() sans comeBack. Test contraire : LaunchFlowTest#myFirstSongAsksTheModeFirst. ENCORE OUVERT.
-07b | NON JOUABLE | l'attente (`padLiveSong`, `refused()`) est née du lot 07 ; la base ouvre directement (AppRoot.kt:2057).
-07c | DOUBLON C18-parcours-07 (C18T-07, point 5) | pour les deux « Live » ; le choix par le nom est né du lot (la base lit `it.padLive`, AppRoot.kt:1892).
-07d | NON JOUABLE | né du lot 07 (retour à l'accueil).
-07e | NON JOUABLE | né du lot 07 ; la base met showPadLive = true aussitôt.
-07f | NON JOUABLE | né du lot 07 ; la base appelle firstLaunchSeen() avant de créer.
-07g | NON JOUABLE | `savedWithTake` est né du lot 07 ; défaut de base : C18-remix-199 (C18T-07, point 7).
-
-08a | NON JOUABLE | né du lot 08 (WaysOut, CARD_MIN), absent du GuidePanel de base.
-08b | NON JOUABLE | né du lot 08 (filtre `chords`) ; défaut de base : V1-068.
-08c | DOUBLON C18-tuto-07 (C18T-08, point 6) | GuideViewModel.kt:267 envoie PLAY à chaque toucher ; laissé exprès par le lot pour pouvoir réécouter.
-08d | NON JOUABLE | né du lot 08 (V1-067 : batterie audio reconnue à son nom) ; `beat()` de base ne compte que les pads.
-
-09a | DOUBLON V1-158 (C18T-09, point 13, non pris) | CutWave.kt:264-269. Tests contraires : CutF50Test#aTouchOnAPhraseChoosesItAndLightsThePads, CutZoomGestureTest#placingThePlayHeadChoosesThePieceAndNeverUnticksIt ; DECISIONS.md:1300 pour, :1276 contre. ENCORE OUVERT.
-09b | NON JOUABLE | né du lot 09 (menu remis après un refus) ; autoCut de base (CutScreen.kt:242-262) ne touche pas au mode.
-09c | À JOUER | détail ; « Phrases », puis « Attaques », puis ↶ : les bouts de Phrases reviennent, le menu dit toujours « Attaques ». CutScreen.kt:310 pose `model.mode` ; CutModel.kt:585-603 undo() ne le remet jamais ; le menu lit model.mode (CutScreen.kt:684).
-   Test sur CutModel : mode = Phrases, `applyAuto(mode: AutoCut, from: Long, to: Long, found: List<LongRange>): Boolean`, pareil en Attaques, `undo()`, attendre `mode == auto` ; copier T/remix/CutModelTest.kt et CutTestKit.kt. Cause différente de C18-remix-07. Pas de décision contraire trouvée. Lots : CutModel C18T-09, 39, 46 ; CutScreen C18T-09, 33, 39, 46, 49.
-09d | DOUBLON C18-remix-01 (C18T-09, point 2 ; voisin C18-remix-02) | SongCuts.kt:306 s'arrête à MAX_PIECES (64) et replaceIn (:271) enlève tous les anciens bouts. Reste après le lot : les bouts au-delà de l'arrêt sont remplacés (↶ les rend).
-09e | NON JOUABLE | né du lot 09.
-09f | NON JOUABLE | message né du lot 09 ; la base ne dit rien (C18-remix-03 et 04).
-09g | À JOUER | gêne ; bout A (temps 0-8) coché, B (8-9) non : tirer leur ligne commune jusqu'au temps 5 puis revenir à 8 sans lever le doigt : B reste coché et part avec A vers les pads ou le Live. CutModel.kt:542-566 moveTo repart des bouts d'origine avec les coches déjà changées ; :322 keepChoice. « Enlever » l'ignore, chosenSelections() et toSend() non.
-   Test sur CutModel : `toggleChosen(i: Int)` (0), `beginMove(frame: Long, slop: Long): Boolean`, `moveTo(frame: Long)` deux fois, `endMove(): Boolean?`, attendre `chosen == listOf(0)` ; copier T/remix/CutModelTest.kt. Voisin, autre cause : C18-remix-107. Pas de décision contraire trouvée. Lots : C18T-09, 39, 46.
-09h | DOUBLON C18-remix-07 (C18T-09, point 6) | un seul historique pour toutes les pistes (CutModel.kt:222, 585) ; chemin rare laissé par le lot.
-
-### Tri des points 10, 11, 12, 14 à 18, 58 à 62 (base ddcdae61, lecture seule, aucun test joué)
-
-Abrégés : A/ = app/src/main/java/com/pocketstudio/app/ ; T/ = app/src/test/java/com/pocketstudio/app/ ; PM/ = project-model/src/main/kotlin/com/pocketstudio/model/ ; TM/ = project-model/src/test/kotlin/com/pocketstudio/model/ ; C/ = engine/src/main/cpp/core/ ; H/ = engine/host-tests/ ; RVM = A/rhythm/RhythmViewModel.kt.
-Les lots cités viennent d'un grep des fiches ; il peut manquer un fichier écrit en accolades.
-
-10a | À JOUER | gêne ; Clavier, 360 dp, texte 130 % puis 200 %, toucher « ● Enregistrer » : la barre grandit, les touches bougent ; A/record/RecordBar.kt:107-119, 298-310 et A/synth/SynthScreen.kt:476-512 (`recordTall`) ; test écran : copier T/record/RepT17MixKeepTest.kt (`keys(simple, scale)`), une touche mesurée avant et pendant la prise ; lots 10, 35 (barre), 04, 48, 75-77 (clavier)
-10b | À JOUER | gêne ; première note en texte 130 %, mode Simple : une touche bouge ; mêmes lignes que 10a, même famille ; rejouer tel quel T/record/RepT17MixKeepTest.kt#myFirstNoteMovesNoKeyInBigText (dit rouge hérité par la note, non rejoué ici) ; lots 10, 35
-10c | NON JOUABLE | né de la correction du lot 10, absent de la base
-10d | À JOUER | détail ; accordeur : note dont le 2e harmonique domine, lue une octave trop haut ; A/analysis/Spectrum.kt ~99-106 (`detect` garde le premier creux sous 0,15) ; test pur : `PitchDetector.detect(FloatArray(4096) { 0.3 * (0.2 sin t + sin 2t) }, 48_000)?.midi` à 110 Hz, attendu 45 (57 calculé de tête) ; copier origin/eq/cherche-remix:app/src/test/java/com/pocketstudio/app/remix/Cherche18RemixAccordeurTest.kt ; lot 10. L'autre moitié (ronflement 50 Hz) : NON JOUABLE, née du lot (base : retard borné à sampleRate/60, Spectrum.kt:82-83)
-11a | À JOUER | gêne ; beat seulement dans la brique B, morceau vide, importer « Toute la chanson » : ▶ joue la brique A, vide ; PM/Remix.kt:230-238 (`Project.withRemixPlaced()` pose `SongPart(scene = 0)`) ; test pur : copier TM/RemixInProjectTest.kt#aSongInAnEmptySongGetsAPartAsLongAsItOnBriqueA avec des coups dans la scène 1 seule ; DÉCISION CONTRAIRE docs/DECISIONS.md:979 (2026-10-31, partie sur la brique A) et texte A/remix/SongImportSheet.kt:94 : à trancher avant de réparer ; lots 03, 28, 49, 52
-11b | À JOUER | gêne ; dupliquer une brique qui porte une prise au micro : la voix manque dans la copie ; RVM:3830-3846 (`duplicateScene`), PM/Scenes.kt:395-414 (`copySceneTo` ne copie pas les clips), PM/AudioTracks.kt:121, 174 (`belongsTo`) ; test pur : projet avec un clip `scene = 0`, `copySceneTo(1)`, un clip doit répondre `belongsTo(1)` ; copier origin/eq/cherche-live:project-model/src/test/kotlin/com/pocketstudio/model/Cherche18LivePriseModelTest.kt ; pas de décision contraire trouvée ; un clip n'a qu'un `scene: Int?`, réparation plus lourde ; lots 22, 25, 41, 45, 70, 71, 78, 90
-11c | À JOUER | détail ; import « Faire des briques avec ses parties » coché, pas assez de briques libres : aucune brique faite, rien ne le dit ; PM/SongSections.kt ~110 (`withSongSections` rend null), RVM:6885 (`?: placed`), A/remix/SongImportSheet.kt:107-131 et `importNotes(set, project, choice)` 165-187 (muet là-dessus) ; test : `importNotes` d'un projet aux briques pleines, copier T/remix/RepPlancheImportTest.kt ; lot 11. L'autre moitié (coupe au-delà de 256 mesures non dite) : à la lecture, `importNotes` l'annonce sur la base (« La fin de … sera coupée »)
-11d | NON JOUABLE | `PassageBars.stepped` est né du lot 11
-12a | À JOUER | gêne ; « Lancer » en cours, puis départ MIDI reçu en lecture : l'envoi reste ouvert bien plus d'un temps ; C/Mixer.cpp:1124, 1163-1173, 1209-1213 et C/Engine.cpp:1684 (`setClockRunning` ne voit pas l'arrêt) ; RVM:10694-10701 (`midiStart` fait arrêt puis départ de suite, donc même chemin que 12c si les deux commandes tombent dans un même bloc) ; test : copier origin/eq/cherche-moteur:engine/host-tests/cherche18_moteur_tests.inc#testThrowPressedBeforePlayLastsOneBeat (l.664 ; `SetMacro 1.0f, 2, Mixer::kThrowMacro`, `SetTransport` 1 redonné, `engine.mixer().throwing(2, 0)`) ; voisin C18-moteur-12 (C18T-12) = avant ▶, autre cause ; lots 12, 19, 28, 37, 86
-12b | À JOUER | détail ; frein redemandé pendant la remise en route : claquement ; C/LiveEffects.cpp:313-321 (`startBrake` sans fondu), 487-505, 615-626 ; test : copier le même .inc#testBrakeLetGoEarlyDoesNotClick (l.323 ; `P::TapeStop` 1, 0, 1) ; voisin C18-moteur-16 (C18T-12), autre geste ; lot 12
-12c | À JOUER | gêne ; « Lancer » en cours, ■ puis ▶ très vite (traités dans le même bloc audio) : même cause et mêmes lignes que 12a, à réparer ensemble ; même test avec `SetTransport` 0 puis 1 avant un seul rendu ; lots 12, 19, 28, 37, 86
-12d | NON JOUABLE | crête née de la correction du lot 12
-14a | DOUBLON C18-remix-179 (C18T-39) | aussi V1-035 (C18T-14) ; CutModel.kt:69-85, 378-385 : `touched` vaut pour toute la chanson
-14b | NON JOUABLE | né du lot 14
-14c | NON JOUABLE | phrase née de la correction de C18-remix-80 (C18T-14) ; sur la base StemStore.kt:163-181 (`prune`) garde les récents, ceux en usage et `songsWithPieces()`
-14d | NON JOUABLE | l'avertissement « pas gardés » naît du lot (C18-remix-25)
-14e | À JOUER | détail ; fiche d'un bout : taper un nouveau nom sans OK, « Supprimer », Annuler : l'ancien nom revient ; A/remix/WorkshopPieceSheet.kt:265-272 (pas de `keep()` avant `store.remove(setId, piece.id)`, « Dupliquer » le fait) ; test écran : copier origin/eq/cherche-remix:app/src/test/java/com/pocketstudio/app/remix/Cherche18RemixBoutPorteTest.kt#aNameTypedIsKeptWhenTheSongAboveIsTouched (étiquette `piece_sheet_name`) ; voisin C18-remix-161 (C18T-14, MyPieces.kt:75), autre geste ; lot 14
-14f | NON JOUABLE | « Aucun pad n'est libre » absent de WorkshopDock.kt sur la base, né du lot
-15a | À JOUER | gêne ; Pad Live, page sans pad « coup », texte 200 %, 360×780, ouvrir le défi : son panneau n'a pas de place ; A/padlive/PadLiveScreen.kt:408-411 (`minTop` vaut 0 sans `more`) ; test écran : copier T/padlive/F15bChallengeRoomTest.kt ; voisin C18-live-107 (C18T-15, maxLines), autre cause ; lots 26, 31, 50
-15b | NON JOUABLE | code mort seulement après le lot ; sur la base `livePageColors` sert à Challenge.kt:106
-15c | NON JOUABLE | goût de couleur : jaunes voisins FFD54F (SoundLooks.kt:51) et FDD835 (CutWave.kt:80), réels, mais aucun seuil écrit à tester
-15d | À JOUER | gêne ; défi « Ping-pong » : oublier le premier coup, jouer juste les 3 autres : 0 sur 4 et « À revoir » nomme les 4 ; PM/PadChallenge.kt ~96-125 (`score(c, taps)` cale tout sur `taps.first()`), calculé de tête ; test pur : copier origin/eq/cherche-live:project-model/src/test/kotlin/com/pocketstudio/model/Cherche18LiveRoulementModelTest.kt, `without(2, 0)`, attendu `missed == listOf(0)` ; voisin C18-live-68 (C18T-15), autre cause sur la base mais docs/decisions/c18t-15.md dit que son lot traite aussi le premier coup oublié (sauf coups tous pareils) : rejouer sur la tête du lot 15 d'abord ; lot 15
-15e | NON JOUABLE | captures périmées, banc
-16a | DOUBLON V1-246 (C18T-16) | reste non réparé à AudioTracksScreen.kt:310, RVM:11778, 12528, TimelineScreen.kt:697
-16b | À JOUER | détail ; « Longueur des notes » de l'arpège à 0,29 : 28 % affiché ; PlayPanel.kt:103, 105 (`(play.arp.gate * 100).toInt()`) ; test écran : copier origin/eq/cherche-morceau:app/src/test/java/com/pocketstudio/app/mixer/Cherche18MorceauSendWordsTest.kt ; voisin C18-morceau-34 (C18T-16) = même faute, autre réglage (EffectsPanel) ; lots 04, 75
-16c | DOUBLON V1-215 (C18T-16) | même double toucher caché, autre écran : reste possible à RhythmScreen.kt:1899-1908 (`PanRow`)
-16d | À JOUER | détail ; couper un son de pad en Pro, passer en Simple : son niveau s'affiche, rien ne dit qu'il est coupé ; A/mixer/SimpleMix.kt:450-472 (les pistes ont `MuteToggle`, l.422) ; test écran : copier Cherche18MorceauMixTest (origin/eq/cherche-morceau, app/src/test/java/com/pocketstudio/app/mixer/) ; voisin C18-morceau-17 (C18T-16) = vumètre, autre cause ; lot 16
-16e | NON JOUABLE | verdict selon le fichier, né du lot 16 (V1-146)
-16f | DOUBLON C18-morceau-24 (C18T-47) | même geste, même cause
-16g | NON JOUABLE | ligne orange « master plein » née du lot ; base : MasterPro.kt:425-436, résumé des réglages seulement
-17a | DOUBLON C18-live-111 (C18T-17) | « sur tous les pavés » ; reste non pris : `XyPad` de QuickFx.kt ~306-330 (fichier du lot 60)
-17b | À JOUER | détail ; Live en allemand, 360 dp : titre « L'effet » coupé (estimé, jamais mesuré) ; A/live/LiveScreen.kt:1935, A/live/LiveFx.kt:106 (`SectionTitle(tr("L'effet"), weight(1f))`) ; test écran : copier origin/eq/cherche-live:app/src/test/java/com/pocketstudio/app/live/Cherche18LivePavesTest.kt (`Page(vm, tab, state)`), `I18n.lang` = DE ; lots 17, 38, 41, 47, 51
-17c | À JOUER | gêne ; Live, effets d'une piste, petit téléphone : faire défiler en partant d'un bouton allume l'effet (verrou mis : il reste) ; A/live/LiveFx.kt:115, 140, 383-385, 555-580 (`awaitFirstDown`) ; test écran : même copie que 17b, glisser vertical depuis le bouton, l'effet reste éteint ; lots 17, 47, 51
-18a | DOUBLON C18-rythme-157 (C18T-61) | même mécanisme, NoteEdits.kt:88-99, 111-129 ; cas de la note plus longue ou plus forte à ajouter
-18b | NON JOUABLE | né du lot 18
-18c | NON JOUABLE | né du lot 18
-18d | DOUBLON C18-notes-08 (C18T-48) | changer de piste, état sans clé : PianoRoll.kt:457-466, 693 ; clé par id de piste, pas par nom
-
-Points 58 : tests purs, copier TM/MidiFileTest.kt (`MidiFile.importInto(Project(), MidiFile.Content(notes, tempoBpm))`, `MidiFile.read(MidiFile.export(p, song = false))`, `MidiNote(channel, pitch, start, length, velocity)`, 24 tics par pas) ; fichier PM/MidiFile.kt ; lots 58, 70, 91.
-
-58a | À JOUER | détail ; importer un roulement de 2 coups dans un pas (tics 0 et 12) : un coup en trop au pas suivant ; MidiFile.kt:348 (`roundToInt()`), et deux coups au même pas : le dernier écrase la force du premier ; notes canal 9 aux tics 0 et 12, un seul pas attendu
-58b | À JOUER | gêne ; exporter puis réimporter un beat au swing 0,5 à 0,75 : les coups des pas impairs changent de pas ; MidiFile.kt:67-69 (retard = swing × 24) et 348, `MAX_SWING` Project.kt:267 ; aller-retour avec swing 0,6, mêmes pas attendus ; TM/MidiFileTest.kt#theSwingIsWrittenIntoTheTiming garde l'export : réparer à l'import
-58c | À JOUER | gêne ; exporter puis réimporter une note glissée au pas 15 : boucle deux fois trop longue ; MidiFile.kt:141 (30 tics), 329 (`>= lastEnd`, 390 > 384) ; aller-retour, longueur 16 attendue ; voisin C18-rythme-347 (C18T-70), autre cause
-58d | À JOUER | gêne ; importer un fichier de 4 mesures dont un canal ne joue que la première : il se répète à chaque mesure ; MidiFile.kt:327-338 et 344 (longueur prise canal par canal) ; deux canaux de longueurs différentes, longueur commune attendue ; pas de décision contraire trouvée
-58e | À JOUER | détail ; importer une batterie avec une note sans pad à la fin : boucle trop longue ; si aucune note n'a de pad, les coups déjà là sont effacés (↶ les rend) ; MidiFile.kt:343, 345 (`padFor` null compté)
-58f | À JOUER | détail ; importer un fichier dont la première note arrive un peu avant la mesure 2 (tic 380) : première mesure presque vide, tout commence mesure 2 ; MidiFile.kt:324, 342 (origine 0)
-58g | NON JOUABLE | 808 du lot 58, absente de la base
-58h | NON JOUABLE | 808 du lot 58, absente de la base
-59a | NON JOUABLE | né du lot 59 ; base : `withChordsOf` (PM/ChordTrack.kt:159-186) ne touche jamais la batterie
-59b | NON JOUABLE | rattachement 329/412 du lot 59
-59c | NON JOUABLE | 303 cochée en retard, née du lot (329)
-59d | NON JOUABLE | choix du lot, docs/decisions/c18t-59.md (348)
-60a | À JOUER | détail ; une piste nommée « Basson » reçoit les effets proposés pour une basse ; PM/FxPresets.kt:176-187 (`SoundKind.ofName` cherche « bass », lu avant `ofProgram`) ; test pur : `SoundKind.ofName("Basson")` différent de `BASS`, copier TM/FxPresetsTest.kt ; voisin C18-rythme-296 (C18T-60) = même mot, autre fonction (PM/TrackRoles.kt:25) ; lot 60 à confirmer
-60b | DOUBLON C18-rythme-376 (C18T-60) | rôle du pad par son seul numéro, GuideTracks.kt:128-129
-60c | NON JOUABLE | reconnaissance par nom née du lot 60 ; la base classe par numéro
-60d | NON JOUABLE | née du lot 60 (390)
-61a | NON JOUABLE | né du lot 61
-61b | NON JOUABLE | né du lot ; base : PM/SimpleMelody.kt:51-65 (`spread`) ne retire pas le renvoi ; le reste de `removeTake` (RVM:10051-10100) est déjà cité dans C18-rythme-82 (C18T-61)
-61c | DOUBLON C18-rythme-158 (C18T-61) | PM/History.kt:38-62, étapes de clés alternées
-61d | DOUBLON C18-rythme-208 (C18T-61) | NoteEdits.kt:78-85 ; reste : sélection d'une partie d'accord
-62a | DOUBLON C18-rythme-344 (C18T-62) | KnobPages.kt:110-113, cité par le défaut, reste non réparé
-62b | DOUBLON C18-rythme-126 (C18T-84) | RVM:10810-10816
-62c | DOUBLON C18-rythme-446 (C18T-62) | ProjectJson.kt:31-36, reste non réparé
-62d | NON JOUABLE | né du lot 62

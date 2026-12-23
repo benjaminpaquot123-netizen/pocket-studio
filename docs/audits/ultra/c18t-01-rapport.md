@@ -1,7 +1,7 @@
 # Rapport du lot C18T-01 (correcteur)
 
 Branche `eq/c18t-01`, partie de `eq/paquet-47` avec `eq/rep-t17-sons`. État : « tenté », jamais « corrigé » (un testeur neuf doit le constater).
-Zones de texte c18t_01 à c18t_57 déclarées d'abord : 563d42d3. Rouges : b62427f2, faa540d8. Verts : a18a0006, 327f8b87. Aucun « déjà fait ».
+Zones de texte c18t_01 à c18t_57 déclarées d'abord : 563d42d3. Rouges : b62427f2, faa540d8, 607b2d56. Verts : a18a0006, 327f8b87, 9bf45c0b. Aucun « déjà fait ».
 
 | Défaut | État | Preuve (rouge avant, vert après) |
 |---|---|---|
@@ -19,12 +19,15 @@ Zones de texte c18t_01 à c18t_57 déclarées d'abord : 563d42d3. Rouges : b6242
   - `I/ko/model.json` : « Stop »을 → « 정지 »를 (le test coréen de ce lot en est dispensé, en clair dans sa table) ;
   - `I/ar/tools.json` : «Velocity» → «قوة الضربة» ;
   - `I/*/padlive.json` : ja 「ヒット」 → 「ショット」, ko ‘한 번’ → ‘원샷’, pt-BR “toque” → “batida” ;
-  - `I/*/remixbout.json` : ja 「この部分を聴く」 → 「パーツを試聴」, zh-CN 「听这一段」 → 「试听片段」.
+  - `I/*/remixbout.json` : ja 「この部分を聴く」 → 「パーツを試聴」, zh-CN 「听这一段」 → 「试听片段」 ;
+  - `I/hi/masterpro.json:43` : “इफ़ेक्ट” → “इफ़ेक्ट्स” ; `I/hi/restes.json:66` : “शेयर करें” → “शेयर करो” (dispensés dans le test de ce lot).
 - **V1-175.** `StyleRecipes.kt` est permis, mais un script l'écrit depuis `scripts/packs/recipes/techno_hard.json`, hors liste. Changer le Kotlin seul rend `StyleRecipesUpToDateTest` rouge (essayé, annulé). Remède : dans la recette, « le plus rapide de tous » → « l'un des plus rapides », régénérer par `scripts/packs/recipes_to_kotlin.py`, traduire la nouvelle phrase en 14 langues.
 - **V1-137.** « Annuler » sert à la fois à renoncer (une cinquantaine de dialogues, « Anuluj » y est juste) et à défaire (bandeaux). Changer sa traduction dans `pl/home.json` rendrait les dialogues faux. Remède : écrire `tr("Annuler (défaire)")` (« Cofnij ») dans les bandeaux, tous hors liste : `WorkshopDock.kt:277`, `WorkshopScreen.kt:503`, `ProjectsScreen.kt:243`, `LiveScreen.kt:961` et `:978`, `AppRoot.kt:262`, `TempoBanner.kt:69`, `PadLivePages.kt:365`, `SynthScreen.kt:904` ; puis les phrases polonaises qui citent « Anuluj » pour défaire (`aide1.json:3`, `restes.json:18`, `tuto.json:81`, `song.json:18`).
 - **V1-265, restes.**
   - Le Guide, « Voilà ce que j'ai mis », écrit encore « CRASH » au-dessus des effets du pad (vu sur la capture). Cause : `GuideTracks.kt:130` prend le nom dans `KIT_PADS`, et `DefaultNames.shown` ne peut pas le traduire sans traduire aussi une piste que l'utilisateur a appelée « Crash ». Remède : `KIT_VOICES` traduit à cet endroit.
   - Les cours disent encore « la ride » : `tutos/{acid_techno,jungle,dnb,hard_techno,liquid_dnb,detroit,trance}.json`, `I/*/tuto_bass.json`, `I/*/tuto_techno.json`, et dix explications de `StyleRecipes.kt` (source générée).
+  - Un ancien projet dont le pad est enregistré « Ride » garde ce nom : le nom seul ne le distingue pas d'un son que l'utilisateur a appelé ainsi.
+  - En français, une partie renommée « Cymbale » s'enregistre « Crash », et le Guide la prend alors pour une mesure de batterie seule (voir `docs/decisions/c18t-01.md`). Remède : ne pas reconvertir ce mot à la saisie, `TopBar.kt:346` et `SessionScreen.kt:1503`, hors liste.
 
 ## Tests rouges retirés
 
@@ -36,7 +39,7 @@ Le commit rouge b62427f2 avait cinq tests que le vert a18a0006 a retirés, parce
 - Plus affichées sans que la garde le voie : trois en-têtes « … · %3$d pistes · … » et deux phrases « règles de mélodie » de `guide.json` ; `scripts/guides/make_guides.py:1221-1223` et `:1257-1258` les citent encore.
 - `AccessibilityScanTest` (mixer_export), annoncé rouge et hérité. `F58HindiSimpleTest`, annoncé rouge, est sorti vert dans la suite entière.
 
-## Mesuré, sur 327f8b87
+## Mesuré, sur 9bf45c0b
 
 - `:project-model:test` en entier : 1709 tests, 1 rouge (`noTranslationIsLeftUnused`, ci-dessus).
 - Appli, tests ciblés (ligne « tests: », plus Tour9TutoRideShaped, Tour6SimpleMixPadName, Tour9TutoL5aKitReady et GuideScreenshotTest) : 51 tests, 0 rouge.

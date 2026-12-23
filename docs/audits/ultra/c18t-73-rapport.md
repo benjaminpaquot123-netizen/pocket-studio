@@ -1,6 +1,6 @@
 # Rapport du lot C18T-73 (correcteur) : ajouter, copier, supprimer une piste
 
-Branche `eq/c18t-73`, partie de `eq/c18t-58` (da768d0f), avec `eq/c18t-01`, `eq/c18t-10` et l'intégration `ccr-80af1a1b-mn0wec` (f63bece5) fusionnées ; puis, par 11acc3b28, la nouvelle tête d'`eq/c18t-10` (af30e0ef0), qui apporte le paquet 49 : ce lot doit donc entrer avec ou après lui. État : « tenté » (un testeur neuf doit le constater).
+Branche `eq/c18t-73`, partie de `eq/c18t-58` (da768d0f), avec `eq/c18t-01`, `eq/c18t-10` et l'intégration `ccr-80af1a1b-mn0wec` (f63bece5) fusionnées ; puis, par 11acc3b28, la nouvelle tête d'`eq/c18t-10` (af30e0ef0), qui apporte le paquet 49 : ce lot doit donc entrer avec ou après lui. Enfin 8069dbc63, sa tête suivante (zones de texte vides 58 à 91, aucun code des écrans). État : « tenté » (un testeur neuf doit le constater).
 Rouges : 241f5faa, 55d3d30a, b0df247c, 472dd63b, 7ba578dd. Verts : 794a77d3, c3cdc160, 47c5e540 (ce dernier répond à la première relecture). Aucun « déjà fait », aucun « non pris », aucun texte neuf, aucune clé orpheline de ce lot.
 
 | Défaut | État | Preuve (rouge avant, vert après) |
@@ -44,6 +44,8 @@ Choix et limites : `docs/decisions/c18t-73.md`. Ce qu'on verra de nouveau : un s
 - `scripts/bench/selftest.sh` sur aba0209cf (même code) : vert, 401 verts, 0 rouge, 168 sautés connus.
 - Capture du panneau du clavier en anglais regardée en entier, non commitée.
 
+Les endroits prouvés sur le modèle seulement (vider la copie d'une basse, baisse sous le kick, boutons MIDI et volume de départ d'une piste supprimée) n'ont pas de ligne « chemin: » : leurs tests sont dans `project-model`.
+
 ## Pas vérifié
 
 Rien n'a été écouté : la baisse sous le kick est prouvée par la présence de la piste dans le bus, pas à l'oreille. Aucun clavier MIDI branché. Aucun essai sur un téléphone.
@@ -53,16 +55,13 @@ tests: --tests '*C18t73*' --tests '*TrackSoundNameTest' --tests '*Tour9TextesGui
 fichiers: app/src/main/java/com/pocketstudio/app/instruments/SampledPanel.kt, app/src/test/java/com/pocketstudio/app/instruments/C18t73SoundNameTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t73CopyTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t73FirstTrackPartsTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t73MidiKnobTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t73WaltzMelodyTest.kt, project-model/src/main/kotlin/com/pocketstudio/model/Automation.kt, project-model/src/main/kotlin/com/pocketstudio/model/LinkedNotes.kt, project-model/src/main/kotlin/com/pocketstudio/model/NewTracks.kt, project-model/src/main/kotlin/com/pocketstudio/model/SongVersions.kt, project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt, project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideAnalyzer.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t73CopyModelTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t73DuckTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t73FirstTrackVersionTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t73HistoryTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t73TracesTest.kt
 
 chemin: Mes pistes, dupliquer une basse | test: C18t73CopyTest#theCopyOfTheBassKeepsItsNotesWhenTheBassIsEmptied
-chemin: Mes pistes, vider la copie d'une basse (test du modèle) | test: C18t73CopyModelTest#aCopyOfTheBassEmptiedLeavesTheSubAlone
 chemin: Instruments, « Écrire une mélodie pour moi » en 3/4 et 5/4 | test: C18t73WaltzMelodyTest#theMelodyWrittenForMeInThreeFourHoldsWholeBars
 chemin: Morceau, une piste ajoutée après la suppression de la première | test: C18t73FirstTrackPartsTest#theTrackAddedAfterTheFirstIsDeletedIsHeardEverywhere
-chemin: Mixer, une piste ajoutée baisse sous le kick | test: C18t73DuckTest#aTrackAddedToTheAssistantsSongDucksUnderTheKick
 chemin: Mixer, un effet remplacé et son bouton MIDI | test: C18t73MidiKnobTest#theKnobOfAReplacedEffectLeavesTheNewOneAlone
-chemin: Mixer, bouton MIDI et volume de départ d'une piste supprimée | test: C18t73TracesTest#aKnobLearnedOnADeletedTrackDoesNotMoveTheNextOne
 chemin: Panneau du clavier et nom du son de la piste | test: C18t73SoundNameTest#theKeyboardPanelNamesTheSoundAsThePadDoes
 
-corrige: C18-rythme-285 | gravité: grave
-corrige: C18-rythme-403 | gravité: grave
+corrige: C18-rythme-285 | gravité: grave | rejeu impossible : le défaut est dans le modèle (lien entre pistes jugé au nom), aucun siège du banc ne duplique puis vide une basse, et `rejeux/` est hors des fichiers de la fiche ; prouvé rouge puis vert par C18t73CopyTest
+corrige: C18-rythme-403 | gravité: grave | rejeu impossible : le défaut est dans le modèle (lien entre pistes jugé au nom), aucun siège du banc ne duplique puis vide une basse, et `rejeux/` est hors des fichiers de la fiche ; prouvé rouge puis vert par C18t73CopyModelTest
 corrige: C18-rythme-62 | gravité: moyen
 corrige: C18-rythme-107 | gravité: moyen
 corrige: C18-rythme-176 | gravité: moyen

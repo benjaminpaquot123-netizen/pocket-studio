@@ -822,20 +822,20 @@ project-model/src/main/resources/i18n/zh-CN/c18t_56.json
 project-model/src/main/resources/i18n/zh-CN/c18t_57.json
 project-model/src/test/kotlin/com/pocketstudio/model/C18t05TakeRecordTest.kt
 
-corrige: C18-live-75 | gravité: grave
-corrige: C18-live-77 | gravité: gêne
-corrige: C18-live-78 | gravité: gêne
-corrige: C18-live-76 | gravité: gêne
-corrige: V1-098 | gravité: gêne
-corrige: C18-live-81 | gravité: gêne
-corrige: C18-live-88 | gravité: gêne
-corrige: C18-live-85 | gravité: détail
-corrige: V1-229 | gravité: détail
-corrige: C18-live-84 | gravité: détail
-corrige: C18-live-86 | gravité: détail
-corrige: C18-live-121 | gravité: détail
-corrige: C18-live-83 | gravité: détail
-corrige: C18-live-82 | gravité: détail
+corrige: C18-live-75 | gravité: grave | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-77 | gravité: moyen | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-78 | gravité: moyen | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-76 | gravité: moyen | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: V1-098 | gravité: moyen | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-81 | gravité: moyen | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-88 | gravité: moyen | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-85 | gravité: mineur | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: V1-229 | gravité: mineur | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-84 | gravité: mineur | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-86 | gravité: mineur | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-121 | gravité: mineur | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-83 | gravité: mineur | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
+corrige: C18-live-82 | gravité: mineur | rejeu impossible : aucun rejeu du banc joué dans ce lot, preuve par test Robolectric rouge puis vert (lignes « chemin: »)
 
 chemin: Pad Live, feuille « Ta prise », téléphone plein (pad) | test: C18t05TakeTest#aFullPhoneDoesNotLoseTheTake
 chemin: Pad Live, feuille « Ta prise », téléphone plein (brique) | test: C18t05TakeTest#aFullPhoneDoesNotLoseTheTakePutInABrick

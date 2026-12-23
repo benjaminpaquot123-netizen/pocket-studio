@@ -126,6 +126,50 @@ class C18t32BibliothequeTest {
         assertTrue("said: ${vm.packs.value.message} / ${vm.packs.value.readyNote}", "Pack a" in vm.packs.value.message.orEmpty())
     }
 
+    /** A pack fetched on its own fails while « Tout télécharger » runs: the end of the queue names it too. */
+    @Test
+    fun aPackThatFailedAloneIsStillSaidWhenTheQueueEnds() {
+        held["b.zip"] = CountDownLatch(1)
+        offer(publish("a", there = false), publish("b"))
+        vm.downloadPack("a")
+        vm.downloadAll(complete = false)
+        waitFor("a failed") { "a" !in vm.packs.value.downloading }
+        held.getValue("b.zip").countDown()
+        waitFor("queue over") { vm.packs.value.queue == null }
+        val said = vm.packs.value.message.orEmpty()
+        assertTrue("said: $said", "Pack a" in said)
+        assertTrue("not up to date without it: $said", "à jour" !in said)
+    }
+
+    /** The other way round: what the queue could not fetch is still said when a pack fetched on its own gets there. */
+    @Test
+    fun whatTheQueueCouldNotFetchIsStillSaidWhenAPackGetsThereAfterIt() {
+        held["b.zip"] = CountDownLatch(1)
+        offer(publish("a", there = false), publish("b"))
+        vm.downloadPack("b")
+        vm.downloadAll(complete = false)
+        waitFor("queue over") { vm.packs.value.queue == null }
+        assertTrue("said at first", "Pack a" in vm.packs.value.message.orEmpty())
+        held.getValue("b.zip").countDown()
+        waitFor("b there") { vm.packs.value.downloading.isEmpty() }
+        assertTrue("said: ${vm.packs.value.message}", "Pack a" in vm.packs.value.message.orEmpty())
+    }
+
+    /** V1-163: a pack that arrives does not wipe out the preview that failed. */
+    @Test
+    fun aFailedPreviewIsStillSaidWhenAPackArrives() {
+        held["b.zip"] = CountDownLatch(1)
+        offer(publish("b"))
+        vm.downloadPack("b")
+        waitFor("asked") { "b.zip" in asked }
+        vm.playForTest = { _, _ -> false }
+        vm.preview(SoundRef.Kit(0))
+        waitFor("the failure said") { "écoute" in vm.packs.value.message.orEmpty() }
+        held.getValue("b.zip").countDown()
+        waitFor("b there") { vm.packs.value.downloading.isEmpty() }
+        assertTrue("said: ${vm.packs.value.message}", "écoute" in vm.packs.value.message.orEmpty())
+    }
+
     /** A pack asked for in the assistant while « Tout télécharger » runs: something is said or shown. */
     @Test
     fun aPackAskedWhileAllAreDownloadingIsAnswered() {

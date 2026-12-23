@@ -133,7 +133,8 @@ object ChordTrack {
     /**
      * [q] ([p] on [scenes]) with track [id] doubling its bass again: a Sub or a second bass left out of
      * a change of chords still has the bass's rhythm, each bar moved as one from the bass's; with a note
-     * changed by hand it is its own line and keeps it.
+     * changed by hand, or put an octave away, it is its own line and keeps it. A bass that does not
+     * follow the chords is no model: the track went to them alone.
      */
     private fun doublingAgain(q: Project, p: Project, scenes: List<Scene>, id: Int): Project {
         if (id == ACID) return q
@@ -148,11 +149,14 @@ object ChordTrack {
             val pairs = sorted(double(bass)).zip(sorted(own))
             return bass.steps == own.steps && double(bass).notes.size == own.notes.size && pairs.all { (b, o) -> b.copy(pitch = 0) == o.copy(pitch = 0) } &&
                 pairs.groupBy { (b, _) -> b.start / barTicks(p) }.all { (at, bar) ->
-                    (0..6).any { k -> bar.all { (b, o) -> Math.floorMod(p.harmony.shiftDiatonic(b.pitch, k, chords[at % chords.size]) - o.pitch, 12) == 0 } }
+                    (-6..6).any { k ->
+                        // The Sub always plays in its own low octave, whatever the bass's.
+                        bar.all { (b, o) -> (p.harmony.shiftDiatonic(b.pitch, k, chords[at % chords.size]) - o.pitch).let { if (sub) it % 12 == 0 else it == 0 } }
+                    }
                 }
         }
         val bass = p.bassTrackIds().firstOrNull { b ->
-            b != id && scenes.any { clipOf(it, b)?.notes?.isNotEmpty() == true } &&
+            b != id && follows(p, p.track(b)) && scenes.any { clipOf(it, b)?.notes?.isNotEmpty() == true } &&
                 scenes.indices.all { i -> doubles(clipOf(scenes[i], b) ?: NoteClip(), clipOf(scenes[i], id) ?: NoteClip(), chordsOf(p, i)) }
         } ?: return q
         val out = scenes.map { s ->

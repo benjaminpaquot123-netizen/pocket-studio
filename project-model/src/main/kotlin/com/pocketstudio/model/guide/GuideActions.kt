@@ -7,6 +7,7 @@ import com.pocketstudio.model.Channel
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
 import com.pocketstudio.model.LoudnessTarget
+import com.pocketstudio.model.MidiMapping
 import com.pocketstudio.model.LoudnessTargets
 import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.MusicBus
@@ -23,6 +24,7 @@ import com.pocketstudio.model.Layers
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import com.pocketstudio.model.freeInsertSlot
+import com.pocketstudio.model.insertsOf
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.longFxLimitNotice
 import com.pocketstudio.model.longFxOverLimit
@@ -240,6 +242,7 @@ object GuideActions {
             if (q.automation.size + removed.size > AutomationLane.MAX_LANES) return GuideOutcome(p, tr("Trop de courbes dans le morceau pour ramener celle-ci."))
             q = q.copy(automation = q.automation + removed)
         }
+        q = knobsBack(p, q, group)
         val history = p.guide.history.map { if (it.id == id) it.copy(reverted = true) else it }
         return GuideOutcome(q.copy(guide = p.guide.copy(history = history, lastUsed = maxOf(p.guide.lastUsed, at))))
     }
@@ -453,7 +456,10 @@ object GuideActions {
                 (listOf(cut) + c.inserts.filterIndexed { i, _ -> i != free }).take(Mixer.INSERTS)
             }
             q = withStrip(q, t.channel, c.copy(inserts = inserts))
-            if (eq < 0) q = q.copy(automation = shiftedLanes(q, t.channel, c.inserts.indexOfFirst { it.effect == EffectType.NONE }))
+            if (eq < 0) {
+                val free = c.inserts.indexOfFirst { it.effect == EffectType.NONE }
+                q = q.copy(automation = shiftedLanes(q, t.channel, free), midiMap = q.midiMap.movedOn(t.channel) { slot -> if (slot < free) slot + 1 else slot.takeIf { it != free } })
+            }
         }
         return q
     }
@@ -462,6 +468,41 @@ object GuideActions {
     private fun shiftedLanes(p: Project, ch: Int, free: Int) = p.automation.map { l ->
         val t = l.target
         if (t.kind == AutoTarget.INSERT_PARAM && t.ch == ch && t.slot < free) l.copy(target = t.copy(slot = t.slot + 1)) else l
+    }
+
+    /** The learned knobs of strip [ch]'s effects, each at the slot [to] gives for its own (null: its effect is gone, the knob with it). */
+    private fun List<MidiMapping>.movedOn(ch: Int, to: (Int) -> Int?): List<MidiMapping> = mapNotNull { m ->
+        val t = m.target
+        if (t.kind != AutoTarget.INSERT_PARAM || t.ch != ch) m else to(t.slot)?.let { if (it == t.slot) m else m.copy(target = t.copy(slot = it)) }
+    }
+
+    /**
+     * [q] (the changes of [group] of [p] brought back) with the learned knobs of [p] on the effects they
+     * were learned on: moved back where a low cut had pushed the chain down a slot, dropped where the
+     * effect went. The curves have their own way back (their lines in the history).
+     */
+    private fun knobsBack(p: Project, q: Project, group: List<GuideChange>): Project {
+        var knobs = q.midiMap
+        for (ch in knobs.mapNotNull { m -> m.target.ch.takeIf { m.target.kind == AutoTarget.INSERT_PARAM } }.distinct()) {
+            val now = p.insertsOf(ch)
+            val was = q.insertsOf(ch)
+            if (now == was) continue
+            val free = pushedDown(now, was, group, ch)
+            knobs = knobs.movedOn(ch) { slot ->
+                if (free != null) when { slot == 0 -> null; slot <= free -> slot - 1; else -> slot }
+                else slot.takeIf { now.getOrNull(it)?.type == was.getOrNull(it)?.type }
+            }
+        }
+        return if (knobs == q.midiMap) q else q.copy(midiMap = knobs)
+    }
+
+    /** The slot that was free in [was] when chain [now] is the same one behind a new low cut ([lowCuts]), else null. */
+    private fun pushedDown(now: List<Insert>, was: List<Insert>, group: List<GuideChange>, ch: Int): Int? {
+        // A chain copied by hand is another chain, even when it looks like that one behind a cut.
+        if (group.any { it.origin == GuideChange.USER } || group.none { it.field == "${SLOT}0" && GuideTrack.channelOf(it.track) == ch }) return null
+        if (now.firstOrNull()?.effect != EffectType.PARAM_EQ) return null
+        val free = was.indexOfFirst { it.effect == EffectType.NONE }
+        return free.takeIf { it > 0 && now.size == was.size && (0 until it).all { i -> now[i + 1] == was[i] } && (it + 1 until was.size).all { i -> now[i] == was[i] } }
     }
 
     /** Each track at its place: the low end and the voice in the centre, the others a little apart, one side then the other. */

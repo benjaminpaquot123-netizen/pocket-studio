@@ -3079,6 +3079,38 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : « La feuille d'un coup règle toujours le coup sur lequel je l'ai ouverte, même si le morceau passe à une autre partie ; elle ne se rouvre jamais seule. »
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeFeuillePartieTest.kt` : `theSheetNeverSetsTheHitOfAnotherPart`, `theSheetDoesNotOpenAgainByItself` ; témoin vert `control_theSheetSetsItsHit`. Le test rejoue le changement de partie sur l'écran (pas le moteur).
 
+### C18-rythme-389 (gêne) Une courbe « Par partie » dessinée pendant que le morceau joue finit dans la partie suivante
+- Écran : Mix, « Courbes » (ou « Automatiser »), une courbe réglée sur « Par partie » ; le morceau joue et les écrans le suivent (« Suivre » allumé, « ⟳ Partie » éteint).
+- Gestes : deux parties A et B. Pendant A, commencer à dessiner la courbe au doigt ; le trait continue quand le morceau passe à B.
+- Vu : la partie ne tourne pas en boucle, comme elle le fait dès qu'on pose un coup ou une note : au passage à B, le début du trait reste dans A et la suite s'écrit dans la courbe de B, par-dessus son dessin.
+- Cause : `rhythm/RhythmViewModel.kt:6462` écrit chaque point dans la partie affichée à l'instant ; la garde `loopOnEdit` (`:3501-3510`) ne s'allume pas, car `patternShown` (`project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:720-721`) compare coups, notes et 303, pas les courbes propres à la partie. Même fonction que 325 (la boucle d'un pad), à réparer avec lui ; attention à l'enregistrement des courbes en jouant, qui passe par la même écriture et ne doit pas mettre la partie en boucle.
+- Acceptation : « Je dessine une courbe « Par partie » pendant que le morceau joue : la partie reste sous mon doigt, et tout mon trait va dans la partie où je l'ai commencé. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeCourbePartieTest.kt` : `aCurveBegunInAPartStaysInThatPart`, `aCurvePerPartDrawnLightsTheLoop` ; témoin vert `control_aHitBegunInAPartStaysInThatPart`.
+
+### C18-rythme-390 (gêne) Choisir une ambiance efface la réverbe et l'écho réglés à la main, sans la question prévue
+- Écran : « Effets » d'une piste ou d'un pad, « Ambiances toutes prêtes ».
+- Gestes : piste sans effet, ses quatre réglages rapides d'origine ; monter « Envoi réverbe ». Toucher « Sous l'eau » (ou « Aucun effet »).
+- Vu : l'envoi est remplacé aussitôt par celui de l'ambiance (0 pour « Aucun effet »), sans rien demander. Avec un effet posé ou un réglage rapide bougé, le même geste demande « Remplacer tes effets ? ».
+- Cause : `mixer/QuickFx.kt:111-112` : `handSet` regarde les effets et les réglages rapides, pas les envois ; `applyFx` (`rhythm/RhythmViewModel.kt:9260`) les remplace pourtant avec le reste (`withFx`, `project-model/src/main/kotlin/com/pocketstudio/model/FxPresets.kt:218`). Trou dans la réparation de DIALOG-85 (« l'appli me prévient avant d'écraser ma chaîne »). Voisin : 387 (un kit). Attention : l'assistant et les outils de mixage posent aussi des envois, la question ne doit pas venir pour ceux-là.
+- Acceptation : « Si j'ai réglé moi-même la réverbe ou l'écho d'une piste, l'appli me demande avant qu'une ambiance les remplace. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAmbianceTest.kt` : `anAmbienceOverSendsSetByHandAsksFirst` ; témoin vert `control_anAmbienceOverQuickControlsSetByHandAsksFirst`.
+
+### C18-rythme-391 (détail) Retoucher l'ambiance déjà allumée remet l'effet dans toutes les parties
+- Écran : « Effets » d'une piste, « Ambiances toutes prêtes » et « Joue dans ».
+- Gestes : poser « Grande cathédrale », la limiter à la partie B avec « Joue dans », puis toucher de nouveau « Grande cathédrale », toujours allumée.
+- Vu : rien ne change dans les ambiances, mais l'effet joue de nouveau dans toutes les parties, sans un mot. « Annuler » le ramène.
+- Cause : `mixer/QuickFx.kt:111-113, 163` : l'ambiance est reconnue sans regarder « Joue dans » (`matchingFx`, `project-model/src/main/kotlin/com/pocketstudio/model/FxPresets.kt:225-230`), donc rien n'est demandé, et `withFx` repose des effets neufs, sans choix de parties. Même condition que 390.
+- Acceptation : « Toucher l'ambiance déjà choisie ne change rien : l'effet reste dans les parties que j'ai cochées. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAmbianceTest.kt` : `theAmbienceAlreadyLitTouchedAgainKeepsItsParts`.
+
+### C18-rythme-392 (détail) « Au hasard » remet le volume du synthé, alors que la 303 et Plaits gardent le leur
+- Écran : Sons, Synthé, liste des sons, « Au hasard ».
+- Gestes : baisser le bouton « Volume » du son, puis toucher « Au hasard ».
+- Vu : le volume revient à celui d'un son de la liste (0,2 devient 0,6 dans le test) : le nouveau son arrive bien plus fort. Le même bouton garde le volume réglé pour la 303 et Plaits.
+- Cause : `rhythm/RhythmViewModel.kt:10334` (`randomSynth`) pose le son tiré tel quel ; `:10348` (Plaits) et `:10358` (303, « same tuning and volume ») reprennent le volume en place. Ne pas toucher au gain de calage du son (`GAIN`).
+- Acceptation : « Quand je touche « Au hasard », le son change mais garde le volume que j'ai réglé, comme sur la 303 et Plaits. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAmbianceTest.kt` : `aRandomSynthSoundKeepsTheVolumeSet` ; témoin vert `control_aRandomPlaitsSoundKeepsTheVolumeSet`.
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3132,4 +3164,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 24 graves, 239 gênes, 120 détails, 22 soupçons
+Total : 24 graves, 241 gênes, 122 détails, 22 soupçons

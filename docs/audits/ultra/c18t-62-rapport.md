@@ -44,12 +44,12 @@ Branche `eq/c18t-62`, partie de `eq/base-c18t` `ddcdae6119ab8c917058e1a718a624fd
 
 Non vérifié : la CI ; le son et les gestes sur un téléphone ; un `.zip` vide sur Android.
 
-corrige: C18-rythme-338 | gravité: gêne
-corrige: C18-rythme-117 | gravité: gêne
-corrige: C18-rythme-171 | gravité: gêne
-corrige: C18-rythme-344 | gravité: gêne
-corrige: C18-rythme-437 | gravité: détail
-corrige: C18-rythme-446 | gravité: détail
+corrige: C18-rythme-338 | gravité: moyen
+corrige: C18-rythme-117 | gravité: moyen
+corrige: C18-rythme-171 | gravité: moyen
+corrige: C18-rythme-344 | gravité: moyen
+corrige: C18-rythme-437 | gravité: mineur
+corrige: C18-rythme-446 | gravité: mineur
 tests: *C18t62AloneTest, *C18t62WaveSwipeTest, *C18t62NotAZipTest, *C18t62TrimmedPadLayersTest, *C18t62PlaitsSilentKnobsTest, *PadLayersTest, *AloneListenVmTest, *Tour10Place2Test, *ZipPackTest
 chemin: Rythme, couches d'un pad rogné | test: C18t62TrimmedPadLayersTest#theEngineGetsWhatItsRuleReads
 chemin: Mélodie, « Écouter seule » | test: C18t62AloneTest#aMelodyOfASongHeardAloneLoopsThePartWhereItPlays

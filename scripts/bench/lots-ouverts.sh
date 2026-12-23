@@ -8,6 +8,8 @@
 # is an ancestor of the other. Two lots side by side may not, even when both start from one same third lot. When the
 # predecessor pushes a correction after the relay started, its head is no longer an ancestor: the tool says which head
 # to merge (git cannot tell which of the two came first, so the sentence gives both cases).
+# Copies (BANC-LOTS-01): two lots that each carry their own copy of the same change of a file (two commits, one patch-id
+# for this file) are no conflict; as soon as each also changes that file its own way, they are.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -91,7 +93,7 @@ for f in "${from[@]}"; do
 done
 
 # Each lot's own commits and files: what neither the base nor the open lots it is stacked on hold.
-declare -A under=() log=() files=() head=()
+declare -A under=() log=() files=() head=() stacked=()
 for name in "${open[@]}"; do head[$name]="$(git rev-parse "${ref[$name]}^{commit}")"; done
 own() { git -c core.quotePath=false log --no-merges --format='commit %H' --name-only "$@"; }
 files_of() { grep -v '^commit ' <<< "$1" | grep . | grep -v -e '^docs/audits/' -e '^docs/decisions/' | sort -u; }
@@ -106,6 +108,7 @@ for name in "${open[@]}"; do
     # Same head (a relay just opened): neither hides the other's files from a third lot.
     [ "${head[$o]}" = "${head[$name]}" ] || below+=("${ref[$o]}")
   done
+  stacked[$name]="${below[*]}"
   log[$name]="$(own "${ref[$name]}" --not "$base" "${below[@]}")"
   files[$name]="$(files_of "${log[$name]}")"
 done
@@ -172,6 +175,58 @@ settled() { # <a> <b> <file>
   done
   return 1
 }
+# The changes of the files in question, one line each « <commit> TAB <file> TAB <change> », in $tmp/changes: worked out
+# once, in one pass, and only for the commits that touch a file two lots side by side both change. <change> is the
+# patch-id of this one file (--verbatim: --stable, with the margins too). When in doubt a change is like no other one:
+# without a patch-id (an odd file name) and inside a merge commit, it is named by its commit.
+declare -A held=() want=()
+for pair in "${!share[@]}"; do
+  read -r a b kind <<< "$pair"
+  [ "$kind" = file ] && [ -z "${under["$a $b"]:-}${under["$b $a"]:-}" ] || continue
+  [ -z "$only" ] || [ "$a" = "$only_name" ] || [ "$b" = "$only_name" ] || continue
+  held[$a]=1; held[$b]=1
+done
+if [ "${#held[@]}" -gt 0 ]; then
+  tmp="$(mktemp -d)" || exit 2
+  trap 'rm -rf "$tmp"' EXIT
+  for name in "${!held[@]}"; do printf '%s\n' "${files[$name]}"; done | grep . | LC_ALL=C sort | uniq -d > "$tmp/files"
+  for name in "${!held[@]}"; do want[$name]="${ref[$name]}"; done
+  own "${want[@]}" --not "$base" | awk -v OFS='\t' '
+    FILENAME != "-" { wanted[$0] = 1; next }
+    /^commit / { sha = $2; next }
+    $0 in wanted { print sha, $0 }' "$tmp/files" - > "$tmp/touched"
+  # One fake commit number per file of each commit: git patch-id then gives one patch-id per file.
+  cut -f1 "$tmp/touched" | sort -u \
+    | git -c core.quotePath=false log --no-walk=unsorted --stdin --format='commit %H' -p --full-index --no-renames --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ \
+    | awk -v names="$tmp/names" '
+        /^commit / { sha = $2; next }
+        /^diff --git / { rest = substr($0, 12); n = (length(rest) - 1) / 2; printf "%040d\t%s\t%s\n", ++id, sha, substr(rest, 3, n - 2) > names; printf "commit %040d\n", id }
+        { print }' \
+    | git patch-id --verbatim > "$tmp/ids"
+  touch "$tmp/names"
+  awk -F'\t' -v OFS='\t' '
+    FILENAME ~ /\/ids$/ { split($0, w, " "); id[w[2]] = w[1]; next }
+    FILENAME ~ /\/names$/ { if ($1 in id) change[$2 FS $3] = change[$2 FS $3] " " id[$1]; next }
+    { key = $1 FS $2; print $1, $2, (key in change) ? change[key] : "commit " $1 }' "$tmp/ids" "$tmp/names" "$tmp/touched" > "$tmp/changes"
+  git -c core.quotePath=false log --merges --cc -p --format='commit %H' --no-ext-diff --no-textconv --no-color "${want[@]}" --not "$base" | awk -v OFS='\t' '
+    FILENAME != "-" { wanted[$0] = 1; next }
+    /^commit / { sha = $2; next }
+    /^diff --cc / && (substr($0, 11) in wanted) { print sha, substr($0, 11), "commit " sha }' "$tmp/files" - >> "$tmp/changes"
+fi
+# Two lists per lot, « <file> TAB <change> »: $tmp/own.<n>, its own commits; $tmp/all.<n>, all it holds and the base does not.
+declare -A listed=()
+list() { # <lot>
+  [ -z "${listed[$1]:-}" ] || return 0
+  listed[$1]=$((${#listed[@]} + 1))
+  local kind
+  for kind in own all; do
+    # shellcheck disable=SC2046,SC2086
+    git rev-list "${ref[$1]}" --not "$base" $([ "$kind" = all ] || echo "${stacked[$1]}") \
+      | awk -F'\t' -v OFS='\t' 'FILENAME == "-" { mine[$0] = 1; next } $1 in mine { print $2, $3 }' - "$tmp/changes" \
+      | LC_ALL=C sort -u > "$tmp/$kind.${listed[$1]}"
+  done
+}
+apart() { LC_ALL=C comm -23 "$tmp/$3.${listed[$1]}" "$tmp/all.${listed[$2]}" | cut -f1; } # <a> <b> own|all: the files <a> changes in a way <b> does not hold
 notes=()
 for ((i = 0; i < ${#open[@]}; i++)); do
   for ((j = i + 1; j < ${#open[@]}; j++)); do
@@ -188,6 +243,12 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       # The files of the common commits are no conflict: only what each changed on its own side.
       shared="$(common_all "$shared" "$(files_of "$(own "${ref[$a]}" --not "$base" "${ref[$b]}")")")"
       shared="$(common_all "$shared" "$(files_of "$(own "${ref[$b]}" --not "$base" "${ref[$a]}")")")"
+    fi
+    if [ -n "$shared" ]; then
+      list "$a"; list "$b"
+      kind=own; [ -z "$advice" ] || kind=all
+      shared="$(common_all "$shared" "$(apart "$a" "$b" "$kind")")"
+      [ -z "$shared" ] || shared="$(common_all "$shared" "$(apart "$b" "$a" "$kind")")"
     fi
     f="$(head -1 <<< "$shared")"
     if [ -n "$f" ]; then

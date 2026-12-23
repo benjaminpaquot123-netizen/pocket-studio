@@ -106,6 +106,44 @@ class C18t93MySoundsCleanUpTest {
         assertTrue(dir.listFiles()!!.any { it.name.endsWith(".json") && "Voix" in it.readText() })
     }
 
+    /** Two entries on one file: the other file, a kept sound, is named by nobody. */
+    @Test fun twoEntriesOnTheSameFile() = soundsOutlive { MySoundStore(dir).list().let { (a, b) -> edit("\"file\":\"${a.file}\"", "\"file\":\"${b.file}\"") } }
+
+    /** Same list, then one of the two entries deleted: the file the other one plays stays, and so does the lost one. */
+    @Test
+    fun deletingOneOfTwoEntriesOnTheSameFileKeepsTheOther() {
+        val voice = keep("Voix")
+        val loop = keep("Boucle")
+        edit("\"file\":\"${voice.name}\"", "\"file\":\"${loop.name}\"")
+        assertTrue(MySoundStore(dir).delete(voice.nameWithoutExtension))
+        repeat(2) { hoursLater() }
+        assertTrue("the file still listed", loop.exists())
+        assertTrue("the file nobody lists", voice.exists())
+        assertEquals(listOf("Boucle"), MySoundStore(dir).list().map { it.name })
+    }
+
+    /** A second accident, after a first one already remembered: what its refused entry said is kept too. */
+    @Test
+    fun whatARefusedEntrySaidIsNotLostAfterAFirstAccident() {
+        keep("Voix")
+        assertTrue(index.delete())
+        val loop = keep("Boucle")
+        edit("\"id\":\"${loop.nameWithoutExtension}\"", "\"id\":\"../x\"")
+        keep("Nouveau")
+        assertEquals(listOf("Nouveau"), MySoundStore(dir).list().map { it.name })
+        assertTrue(dir.listFiles()!!.any { it.name.endsWith(".json") && "Boucle" in it.readText() })
+    }
+
+    /** Remembering stays small: later changes to a list that is whole again leave nothing more beside it. */
+    @Test
+    fun controlOneAccidentIsRememberedOnce() {
+        val voice = keep("Voix")
+        keep("Boucle")
+        edit("\"id\":\"${voice.nameWithoutExtension}\"", "\"id\":\"../x\"")
+        repeat(4) { keep("Nouveau") }
+        assertEquals("the list and one memory of it", 2, dir.listFiles()!!.count { !it.name.endsWith(".wav") })
+    }
+
     // ---- 5: controls, the ordinary clean-up
 
     @Test

@@ -8,11 +8,15 @@ import android.view.inputmethod.EditorInfo
 import android.view.inspector.WindowInspector
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
@@ -108,8 +112,10 @@ class C18t69PartSheetTest {
     private fun noticeAfterTheTick(typed: String?): Pair<Int, String?> {
         val vm = open(song())
         sheet(vm, 1)
-        compose.onNodeWithTag("part_bars_field").performScrollTo().performClick()
+        // On the number, left of the field's « clear » cross.
+        compose.onNodeWithTag("part_bars_field").performScrollTo().performTouchInput { click(centerLeft + Offset(40f, 0f)) }
         if (typed != null) compose.onNodeWithTag("part_bars_field").performTextReplacement(typed)
+        else compose.onNodeWithTag("part_bars_field").assert(androidx.compose.ui.test.hasText("4"))
         // ✓ as the phone's keyboard sends it, through the field's own input connection.
         compose.waitForIdle()
         compose.runOnIdle {

@@ -2755,9 +2755,9 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : Acid 303
 - Gestes : Écrire une ligne dans la partie A (note de base Do), mettre le morceau en La mineur ; aller dans la partie B, vide, et toucher « Génère-moi un pattern » (« Écris-moi une ligne » en Mode simple) ; réécouter A.
 - Vu : La ligne de A joue trois demi-tons plus bas, sans que je l’aie touchée.
-- Cause : `WizardAcid.generateFor` (`PM/WizardAcid.kt:110`, `onKeyRoot`) change la note de base, commune à toutes les parties (`PM/Scenes.kt:294`), sans réécrire les autres lignes ; `setHarmony` (RVM:8069-8078) refuse pourtant ce déplacement dès qu’une ligne existe (décision HARMONIE-303 : une ligne écrite n’est jamais déplacée en douce). Appel : RVM:10388.
-- Acceptation : Quand je génère une ligne dans une partie, les lignes des autres parties sonnent exactement comme avant. La mesure mise de côté en raccourcissant la même ligne revient aussi à sa hauteur (même cause).
-- Test rouge : `Cherche18RythmeModelBasse808Test#generateInOnePartLeavesTheLineOfTheOthers` (témoin vert : morceau déjà sur la note de base) ; mesure cachée : `Cherche18RythmeAcideMesureCacheeTest#theBarPutAsideComesBackAtItsOwnPitch` (témoin : `#control_inTheSameKeyItComesBackAsWritten`)
+- Cause : `WizardAcid.generateFor` (`PM/WizardAcid.kt:110`, `onKeyRoot`) change la note de base, commune à toutes les parties (`PM/Scenes.kt:294`), sans réécrire les autres lignes ; `setHarmony` (RVM:8069-8078) refuse pourtant ce déplacement dès qu’une ligne existe (décision HARMONIE-303 : une ligne écrite n’est jamais déplacée en douce). Appel : RVM:10388. Mesure mise de côté : deux causes, `onKeyRoot` ne réécrit que les pas verrouillés, et le passage final (`PM/WizardAcid.kt:120-128`) range dans la gamme tous les pas, même après la longueur de la ligne.
+- Acceptation : Quand je génère une ligne dans une partie, les lignes des autres parties sonnent exactement comme avant. La mesure mise de côté en raccourcissant la même ligne revient aussi à sa hauteur.
+- Test rouge : `Cherche18RythmeModelBasse808Test#generateInOnePartLeavesTheLineOfTheOthers` (témoin vert : morceau déjà sur la note de base) ; mesure cachée : `Cherche18RythmeAcideMesureCacheeTest#theBarPutAsideComesBackAtItsOwnPitch`, `#aNoteOutsideTheScaleInTheBarPutAsideIsLeftAlone` (témoin : `#control_inTheSameKeyItComesBackAsWritten`)
 
 ### C18-rythme-351 (détail) 303 : une mesure cachée en raccourcissant la ligne revient sur les anciens accords
 - Écran : Acid 303, « Accords du morceau »
@@ -3539,7 +3539,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : Acid 303, sons tout prêts.
 - Gestes : Dans un projet sans aucune note de 303, choisir « Bulle », quitter, rouvrir, puis écrire la ligne.
 - Vu : Le volume était à 70, il est revenu à 48, sans un mot : la ligne sonne 3 dB moins fort que le son choisi, toujours affiché comme choisi.
-- Cause : `PM/ProjectJson.kt:31-35` (`quietUnusedAcid`) ramène à chaque ouverture toute 303 muette au volume 0,7 vers 0,48, marque des vieux projets ; « Bulle » (`PM/SoundLibrary.kt:181`) est justement calibré à 0,7. Garder `Phase30FixesTest#aSavedSilent303ComesBackAtTheCalibratedLevel` vert.
+- Cause : `PM/ProjectJson.kt:31-35` (`quietUnusedAcid`) ramène à chaque ouverture toute 303 muette au volume 0,7 vers 0,48, marque des vieux projets ; « Bulle » (`PM/SoundLibrary.kt:181`) est justement calibré à 0,7. Garder `Phase30FixesTest#aSavedSilent303ComesBackAtTheCalibratedLevel` vert. `docs/DECISIONS.md:349` promet à la fois que rien d'audible ne change et qu'un son choisi prend son volume calibré.
 - Acceptation : Un son de 303 choisi garde son volume quand je rouvre le projet, même avant d'avoir écrit la ligne.
 - Test rouge : `Cherche18RythmeAcideBulleTest#aReadyMadeSoundKeepsItsVolumeWhenTheProjectIsReopened` (témoins : `#control_theOtherReadyMadeSoundsKeepTheirs`, `#control_withALineWrittenItKeepsIt`)
 

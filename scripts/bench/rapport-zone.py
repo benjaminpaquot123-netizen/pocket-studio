@@ -119,6 +119,43 @@ def show(branch, path):
     return r.stdout if r.returncode == 0 else None
 
 
+CLASS_LINE = re.compile(r"^\s*(?:(?:abstract|open|internal|private|public|data|sealed|final|static)\s+)*(?:class|object)\s+([A-Z]\w*)")
+
+
+def test_classes(branch):
+    """{module: full names of the classes in its src/test* folders} of the branch."""
+    r = subprocess.run(["git", "grep", "-z", "-I", "-E", r"^(package |\s*([a-z]+\s+)*(class|object)\s+[A-Z])", branch, "--",
+                        "*/src/test*/*.kt", "*/src/test*/*.java"], capture_output=True, text=True, errors="replace")
+    package, out = {}, {}
+    for line in r.stdout.splitlines():
+        name, _, text = line.partition("\0")
+        path = name.split(":", 1)[-1]
+        if text.startswith("package "):
+            package[path] = text[8:].strip().rstrip(";").replace("`", "") + "."
+        m = CLASS_LINE.match(text)
+        if m:
+            out.setdefault(path.split("/src/", 1)[0], set()).add(package.get(path, "") + m.group(1))
+    return out
+
+
+def other_modules(branch, filters):
+    """[(filter, module)] of the filters that no test class of the app answers to and a class of another module does.
+    (A name nobody knows is not said here: the opening of the gate and Gradle say it.)"""
+    if not filters:
+        return []
+    known = test_classes(branch)
+    app = known.pop(APP_TESTS.split("/", 1)[0], set())
+
+    def answers(classes, f):
+        head, _, last = f.rpartition(".")
+        forms = [f] + ([head] if head and (last[:1].islower() or last[:1] == "*") else [])  # « class.method », « class.* »
+        shapes = [re.compile(".*".join(re.escape(x) for x in form.split("*"))) for form in forms]
+        simple = f.split(".")[0] if "*" not in f and f[:1].isupper() else None
+        return any(simple == c.rsplit(".", 1)[-1] or any(s.fullmatch(c) for s in shapes) for c in classes)
+    return [(f, module) for f in dict.fromkeys(filters) if not answers(app, f)
+            for module in sorted(known) if answers(known[module], f)][:20]
+
+
 def python_test_runs(text):
     """The Python text holds a test function that is not skipped or, without any, a check of its own (assert, exit)."""
     try:
@@ -216,7 +253,9 @@ def check(branch, path, added=()):
             # no quotes), else Gradle gets « --tests » with no argument.
             words = [f.strip("'\"") for f in re.split(r"[\s,`]+", value)]
             filters += [f.replace("#", ".") for f in words if f and f != "--tests" and not f.startswith(":")]
-    return [], filters
+    return [f"« tests: {f} » in {path}: {f} est une classe de {module} ; la ligne « tests: » ne porte que des classes de "
+            f"{APP_TESTS} (le portail la donne à :app) : l'en ôter, et dire « :{module}:test » dans le texte du rapport"
+            for f, module in other_modules(branch, filters)], filters
 
 
 FIX_LINE = re.compile(r"^\s*(?:[-*]\s*)?`?corrige\s*:(.*)$", re.M | re.I)

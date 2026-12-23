@@ -29,7 +29,7 @@ old="$(date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)"
 check() { # <label> <expected exit> <needle> <args…>
   local label="$1" want="$2" needle="$3" rc=0 out; shift 3
   out="$(scripts/bench/lots-ouverts.sh "$@" 2>&1)" || rc=$?
-  if [ "$rc" -eq "$want" ] && printf '%s' "$out" | grep -qF -- "$needle"; then echo "vert  $label"
+  if [ "$rc" -eq "$want" ] && grep -qF -- "$needle" <<< "$out"; then echo "vert  $label"
   else reds=$((reds + 1)); echo "ROUGE $label: exit $rc (want $want), output: $out"; fi
 }
 lot a "$now" src/commun.txt
@@ -64,7 +64,7 @@ stack() { # <zone> <its predecessor> <file> …: a lot that starts from another 
 check_not() { # <label> <text the output must not hold> <args…>
   local label="$1" bad="$2" out; shift 2
   out="$(scripts/bench/lots-ouverts.sh "$@" 2>&1)"
-  if printf '%s' "$out" | grep -qF -- "$bad"; then reds=$((reds + 1)); echo "ROUGE $label: output: $out"; else echo "vert  $label"; fi
+  if grep -qF -- "$bad" <<< "$out"; then reds=$((reds + 1)); echo "ROUGE $label: output: $out"; else echo "vert  $label"; fi
 }
 # 1. The head of one is an ancestor of the other: the same file is allowed, along a whole chain.
 lot un "$now" src/commun.txt src/un.txt

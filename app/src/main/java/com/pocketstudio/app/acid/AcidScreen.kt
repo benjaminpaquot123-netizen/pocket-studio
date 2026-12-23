@@ -176,12 +176,13 @@ fun AcidScreen(
         )
     }
     // On a tablet the line (generator and steps) on the left; the chosen step and the sound on the right.
-    com.pocketstudio.ui.AdaptivePanes(Modifier.weight(1f), fadeTop = true, first = {
+    com.pocketstudio.ui.AdaptivePanes(Modifier.weight(1f), first = {
         AcidTitle(simple)
         NeonCard {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (simple) tr("Nombre de notes") else tr("Densité"), Modifier.weight(1f))
-                Text(com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()), style = MonoStyle, color = Neon.Cyan)
+                // Bold: the first line of its card now, on the lightest of its shade (4.37:1; AA asks 3:1 of bold words this size).
+                Text(com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()), style = MonoStyle.copy(fontWeight = FontWeight.Bold), color = Neon.Cyan)
             }
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
         }

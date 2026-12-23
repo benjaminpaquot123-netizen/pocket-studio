@@ -1,6 +1,6 @@
 {
   "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "खाने पर टैप: नोट जोड़ता है। नोट पर टैप: उसे हटाता है। लॉन्ग प्रेस: उसका मेन्यू (वेलोसिटी, कॉपी, हटाओ…)। ड्रैग: खिसकाता है, सिरा: लंबा करता है। ऊपर के नंबर: पूरा बार। नीचे की लेन: वेलोसिटी के लिए ड्रैग करो।",
-  "Appui long : plus fort ou plus doux.": "लॉन्ग प्रेस: ज़्यादा ज़ोर से या धीमा।",
+  "Appui long : plus fort ou plus doux.": "लॉन्ग प्रेस: और ज़ोर से या और धीमे।",
   "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "लॉक बंद: कीबोर्ड स्केल के बाहर के नोट भी बजाता है।",
   "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "लॉक बंद: बाकी कीबोर्ड पर सारे नोट बजते हैं।"
 }

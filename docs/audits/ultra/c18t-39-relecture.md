@@ -36,4 +36,6 @@ Chemins : `app/src/main/java/com/pocketstudio/app/remix/`.
 - Rendu réel : 360 dp en allemand, texte ×1,3, couché ; captures non vues.
 - `docs/audits/ultra/c18t-39-rapport.md` n'existe pas dans ce commit.
 
+Note du correcteur, ajoutée après la relecture : la contradiction de la trouvaille 1 est écrite dans `docs/decisions/c18t-39.md` (`74d049fa`) ; les trouvailles 2 et 3 sont dans le rapport ; aucun code changé depuis.
+
 Verdict : 0 bloquant, 0 grave

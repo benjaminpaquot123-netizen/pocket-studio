@@ -221,13 +221,15 @@ fun Project.withPadsSetAside(): Project = audioTracks.filter { t -> t.clip?.let 
 
 /**
  * The live pads a take played, bounced in [file] ([seconds] long), on a new audio track « Pads live » from
- * song step [songStart]; [pads]: how each played (kept for « Pistes séparées »). Null: no audio track left.
+ * song step [songStart]; [pads]: how each played (kept for « Pistes séparées », unless a take came since:
+ * not the [latest]). Not [heard]: a new version took its place, it waits in « Prises ». Null: no audio track left.
  */
-fun Project.withPadsTrack(file: String, seconds: Double, songStart: Int, pads: PadTakeRecord): Project? {
+fun Project.withPadsTrack(file: String, seconds: Double, songStart: Int, pads: PadTakeRecord, heard: Boolean = true, latest: Boolean = true): Project? {
     val grown = addAudioTrack(DefaultNames.PADS_LIVE) ?: return null
     val track = grown.audioTracks.firstOrNull { t -> audioTracks.none { it.id == t.id } } ?: return null
     val clip = AudioClip(file, DefaultNames.PADS_LIVE, seconds, start = songStart, song = true, bpm = pads.bpm)
-    return grown.withAudioTrack(track.copy(clip = clip)).let { g -> g.copy(padLive = g.padLive.copy(take = pads.copy(track = track.id))) }
+    val written = grown.withAudioTrack(if (heard) track.copy(clip = clip) else track.copy(clip = null, previous = clip))
+    return if (!latest) written else written.let { g -> g.copy(padLive = g.padLive.copy(take = pads.copy(track = track.id))) }
 }
 
 /**

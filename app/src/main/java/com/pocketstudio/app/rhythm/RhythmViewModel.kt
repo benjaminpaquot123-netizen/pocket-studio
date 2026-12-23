@@ -6260,27 +6260,33 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** C18-live-05: take [takeId]'s live pads being written: undone meanwhile, the writing stops; redone, it starts again. */
     private class PadsWriting(val takeId: String, val write: (PadsWriting) -> kotlinx.coroutines.Job?) {
         var job: kotlinx.coroutines.Job? = null
-        /** A new version of the song took the place of the take's since: its pads go to « Prises » (C18-live-09). */
-        var replaced = false
+        /** The takes written over this one's song since: true, a new version took its place (its pads go to « Prises », C18-live-09); false, « à la suite ». */
+        private val since = HashMap<String, Boolean>()
+        /** This take in the song take [live] made: null, it is not there; true, only as the version replaced. */
+        fun replacedIn(live: String): Boolean? = if (live == takeId) false else since[live]
+        /** Take [id] was written over the song take [live] made. */
+        fun followedBy(id: String, live: String, append: Boolean) { replacedIn(live)?.let { since[id] = it || !append } }
         /** Stopped by ↶ (never one that failed: it is not tried again behind the user's back). */
         var stopped = false
     }
 
-    private var padsWriting: PadsWriting? = null
+    /** Several at once: a short take ended while a long one's pads are still being written. */
+    private val padsWritings = ArrayList<PadsWriting>()
 
     /** After ↶ or ↷: the pads being written go or come with their take. */
     private fun followPadsWriting() {
-        val w = padsWriting ?: return
-        if (project.value.liveTake == w.takeId) {
-            w.replaced = false  // the new version undone: the song is the take's again
-            if (w.stopped) {
-                w.stopped = false
-                w.job = w.write(w)
+        val live = project.value.liveTake
+        padsWritings.toList().forEach { w ->
+            if (w.replacedIn(live) != null) {
+                if (w.stopped) {
+                    w.stopped = false
+                    w.job = w.write(w)
+                }
+            } else if (w.job?.isActive == true) {
+                w.stopped = true
+                w.job?.cancel()
+                if (padsWritings.none { it.job?.isActive == true } && (_sampleTask.value as? SampleTask.Busy)?.message == tr("Écriture des pads live…")) _sampleTask.value = SampleTask.Idle
             }
-        } else if (!w.replaced && w.job?.isActive == true) {
-            w.stopped = true
-            w.job?.cancel()
-            if ((_sampleTask.value as? SampleTask.Busy)?.message == tr("Écriture des pads live…")) _sampleTask.value = SampleTask.Idle
         }
     }
 
@@ -6298,7 +6304,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         val bpm = p.tempoBpm
         val writing = PadsWriting(p.liveTake) { w -> writePads(w, spans, clips, start, end, songStart, bpm, before) }
-        padsWriting = writing
+        padsWritings += writing
         writing.job = writing.write(writing)
     }
 
@@ -6310,7 +6316,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val sounds = withContext(Dispatchers.IO) { padSoundsOf(spans.map { it.pad }, clips) { padSamples.read(it) } }
             val pcm = withContext(Dispatchers.Default) { com.pocketstudio.app.audio.PadBounce.render(spans, clips, sounds, start, end, bpm) }
             if (pcm == null) {
-                if (padsWriting === writing) padsWriting = null
+                padsWritings -= writing
                 return@audioJob
             }
             val name = com.pocketstudio.model.DefaultNames.PADS_LIVE
@@ -6318,9 +6324,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             padSamples.register(prepared)
             // Pad Live B3: with how each pad played, for « Pistes séparées » (one file per pad).
             val record = com.pocketstudio.app.padlive.PerfExport.record(-1, spans, clips, start, end, bpm)
-            val add: (Project) -> Project = { q -> q.withPadsTrack(sample.file, pcm.seconds, songStart, record)?.let { if (writing.replaced) it.withPadsSetAside() else it } ?: q }
-            if (padsWriting === writing) padsWriting = null
-            if (session.undoDepth == performanceDoneDepth && performanceDoneDepth >= 0) {
+            val live = project.value.liveTake
+            val add: (Project) -> Project = { q ->
+                q.withPadsTrack(sample.file, pcm.seconds, songStart, record, heard = writing.replacedIn(live) != true, latest = live == writing.takeId) ?: q
+            }
+            padsWritings -= writing
+            if (session.undoDepth == performanceDoneDepth && performanceDoneDepth >= 0 && performanceDoneId == writing.takeId) {
                 // Nothing done since the take: the pads join its undo step.
                 session.editQuietly(add)
                 session.commitQuietEdits(before, performanceDoneDepth - 1)
@@ -6400,8 +6409,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         markTakeStep()
         performanceDoneDepth = session.undoDepth
         performanceDoneId = t.id
+        // Undone for good (a new take: no ↷ any more), its pads are let go.
+        padsWritings.removeAll { it.replacedIn(before.liveTake) == null }
+        padsWritings.forEach { it.followedBy(t.id, before.liveTake, performanceAppend) }
         if (!performanceAppend) {
-            padsWriting?.replaced = true
             if (undoTo.audioTracks != project.value.audioTracks) { pushAudio(); pushMixer() }
         }
         dropTakeJournalOnceSaved(t.id)

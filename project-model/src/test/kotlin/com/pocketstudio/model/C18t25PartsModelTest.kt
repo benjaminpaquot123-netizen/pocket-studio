@@ -40,9 +40,11 @@ class C18t25PartsModelTest {
 
     @Test
     fun theEndingOfAStyleSongFadesOutAtTheEnd() {
-        val wrong = styleSongs().mapNotNull { (id, p) ->
+        // Most styles already stop on their « Fin »: taken off first, so every style is measured.
+        val songs = styleSongs().mapValues { (_, p) -> if (p.hasEnding()) p.copy(song = p.song.dropLast(1)) else p }
+        val wrong = songs.mapNotNull { (id, p) ->
             val q = p.withEnding()
-            if (q == p) return@mapNotNull null
+            if (q == p) return@mapNotNull "$id: no ending added"
             val end = q.mixAt(q.songBars - 1)
             val early = (0 until p.songBars).filter { q.mixAt(it) < p.mixAt(it) - 0.05f }
             if (end < 0.2f && early.isEmpty()) null else "$id: last bar at $end, bars lowered before the ending $early"

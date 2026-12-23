@@ -32,7 +32,16 @@ class C18t25PartSheetTest {
         val once = PartIntent.FadeOut.applyTo(song(4, 4), 1)
         assertEquals("one curve in all", 1, once.automation.size)
         val line = said(once, 1, PartIntent.FadeOut)
-        assertFalse("said: $line", line.orEmpty().contains("16 courbes"))
+        assertEquals(tr("Rien n'a changé : le fondu est déjà là."), line)
+    }
+
+    /** A fade past the bars a curve can hold: no curve is lacking, so « the 16 curves are taken » is not said. */
+    @Test
+    fun aFadeTooFarInTheSongIsNotSaidToLackACurve() {
+        val p = song(1, 1, 8).let { it.copy(song = listOf(it.song[0].copy(bars = 128), it.song[1].copy(bars = 128), it.song[2])) }
+        val line = said(p, 2, PartIntent.FadeOut).orEmpty()
+        assertTrue("a refusal is said: $line", line.startsWith("Rien n'a changé"))
+        assertFalse("said: $line", line.contains("16 courbes"))
     }
 
     /** « Montée avant »: the part before with its drums off comes back with them in the added bars. */
@@ -49,8 +58,8 @@ class C18t25PartSheetTest {
     fun aSongWithItsEndingOffersNoOther() {
         val once = PartIntent.Ending.applyTo(song(4, 4), 1)
         val choice = partChoices(partSheetUi(once, once.song.lastIndex)!!).first { it.intent == PartIntent.Ending }
-        val twice = PartIntent.Ending.applyTo(once, once.song.lastIndex)
-        assertTrue("offered again, and it adds a part: ${once.song.size} parts, then ${twice.song.size}", !choice.enabled || twice.song.size == once.song.size)
+        assertFalse("« Ajouter une fin » still offered", choice.enabled)
+        assertEquals(once.song.size, PartIntent.Ending.applyTo(once, once.song.lastIndex).song.size)
     }
 
     /** « Fill à la fin » touched twice on a part of four bars: one fill. */
@@ -59,5 +68,13 @@ class C18t25PartSheetTest {
         val once = PartIntent.Fill.applyTo(song(4, 4), 0)
         val ui = partSheetUi(once, 0)!!
         assertFalse("« ${tr("Fill à la fin")} » still offered on the part that just got it", partChoices(ui).first { it.intent == PartIntent.Fill }.enabled)
+    }
+
+    /** « Fill à la fin », then « Variation » on the part: its fill still follows it, no other is offered. */
+    @Test
+    fun aVariationKeepsTheFillItEndsOn() {
+        val p = song(4, 4).let { it.copy(song = listOf(it.song[0], it.song[1], it.song[0])) }
+        val q = PartIntent.Variation.applyTo(PartIntent.Fill.applyTo(p, 0), 0)
+        assertFalse("another fill offered", partChoices(partSheetUi(q, 0)!!).first { it.intent == PartIntent.Fill }.enabled)
     }
 }

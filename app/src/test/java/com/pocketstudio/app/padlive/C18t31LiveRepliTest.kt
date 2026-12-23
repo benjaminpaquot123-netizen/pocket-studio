@@ -20,7 +20,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** CHERCHE-18, zone live: red proofs on « Montée » once « Moins » and « Plus » are touched, and on the tempo's − and + held. */
+/** Lot C18T-31: red proofs on « Montée » once « Moins » and « Plus » are touched, and on the tempo's − and + held. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp")
 class C18t31LiveRepliTest {

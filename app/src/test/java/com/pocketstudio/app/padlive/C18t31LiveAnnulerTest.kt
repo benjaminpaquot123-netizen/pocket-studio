@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 import java.time.Duration
 
-/** CHERCHE-18, zone live: Pad Live's « Annuler » offers name the pack or the take, and take back an effect changed since. */
+/** Lot C18T-31: Pad Live's « Annuler » offers name the pack or the take, and take back an effect changed since. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-port-hdpi")
 class C18t31LiveAnnulerTest {

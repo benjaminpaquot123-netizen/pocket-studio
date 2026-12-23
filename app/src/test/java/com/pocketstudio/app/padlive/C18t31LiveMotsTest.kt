@@ -23,7 +23,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** CHERCHE-18, zone live: the words of Pad Live that end in « … » (real letters, a usual phone 360 dp across). */
+/** Lot C18T-31: the words of Pad Live that end in « … » (real letters, a usual phone 360 dp across). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp-xxhdpi")

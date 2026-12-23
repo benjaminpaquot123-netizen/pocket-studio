@@ -20,7 +20,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** CHERCHE-18, zone live: the rolls in Arabic (right to left), and a Hindi sound's file name. */
+/** Lot C18T-31: the rolls in Arabic (right to left), and a Hindi sound's file name. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")
 class C18t31LiveSensTest {

@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** CHERCHE-18, zone live: « Gros pads », its way out, its ▶ and what it leaves behind. */
+/** Lot C18T-31: « Gros pads », its way out, its ▶ and what it leaves behind. */
 @RunWith(RobolectricTestRunner::class)
 class C18t31LiveGrosPadsTest {
     @get:Rule

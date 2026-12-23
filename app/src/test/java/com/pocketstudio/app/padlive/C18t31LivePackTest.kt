@@ -1,77 +1,12 @@
 package com.pocketstudio.app.padlive
 
-import android.app.Application
-import android.os.Looper
-import androidx.test.core.app.ApplicationProvider
-import com.pocketstudio.app.rhythm.ClosingSaves
-import com.pocketstudio.app.rhythm.RhythmViewModel
-import com.pocketstudio.engine.CommandSink
-import com.pocketstudio.engine.ExportResult
-import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
-import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.Shadows.shadowOf
-import java.io.File
-import java.time.Duration
 
-/** CHERCHE-18, zone live: a style's pack in a three-beat song, and « Annuler » offered after a pack that failed. */
-@RunWith(RobolectricTestRunner::class)
+/** Lot C18T-31: « Annuler » offered after a pack that failed. */
 class C18t31LivePackTest {
-    private val app: Application = ApplicationProvider.getApplicationContext()
-    private var last: RhythmViewModel? = null
-
-    /** In the engine's place: renders as many frames as asked, keeps each sound's real length. */
-    private class Sink : CommandSink {
-        private val lengths = ArrayList<Long>()
-        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
-        override fun scheduleFrom(target: Long, frame: Long) = Unit
-        override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
-        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long {
-            lengths += (data.size / channels).toLong()
-            return lengths.size.toLong()
-        }
-        @Synchronized override fun sampleFrames(handle: Long): Long = lengths[handle.toInt() - 1]
-        override fun sampleRelease(handle: Long) = Unit
-        override fun exportCreate(): Long = 1L
-        override fun exportCreatePreview(): Long = 1L
-        override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int) = ExportResult.Ok
-        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray =
-            FloatArray(((frames + tailFrames) * 2).toInt()) { 0.1f * kotlin.math.sin(it * 0.05f) }
-        override fun exportDestroy(target: Long) = Unit
-    }
-
-    @Before
-    fun setUp() {
-        File(app.filesDir, "projects").deleteRecursively()
-        NativeEngine.sink = Sink()
-    }
-
-    @After
-    fun quiet() {
-        last?.stop()
-        ClosingSaves.awaitIdleBlocking(15_000)
-        shadowOf(Looper.getMainLooper()).idle()
-        NativeEngine.sink = null
-    }
-
-    private fun vm() = RhythmViewModel(app).also { it.livePadsSoundingForTest = emptySet(); last = it }
-
-    private fun waitFor(what: String, done: () -> Boolean) {
-        val until = System.currentTimeMillis() + 20_000
-        while (!done()) {
-            assertTrue("never: $what", System.currentTimeMillis() < until)
-            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
-            Thread.sleep(5)
-        }
-    }
-
     /** A pack that fails while a pad is set by hand: nothing says « Pads du pack ». */
     @Test
     fun aFailedPackIsNotOfferedBack() {

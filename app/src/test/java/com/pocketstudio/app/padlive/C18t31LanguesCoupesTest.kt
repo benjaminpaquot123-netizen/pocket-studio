@@ -25,9 +25,9 @@ import org.robolectric.annotation.GraphicsMode
 import java.lang.reflect.InvocationTargetException
 
 /**
- * Searcher round 18, zone « langues »: words an app screen cuts on a small phone (360 × 780 dp), in French at the normal
+ * Lot C18T-31: the words Pad Live cut on a small phone (360 × 780 dp), in French at the normal
  * size, in French with Android's « large text » (130 %), or in another language at the normal size. Each test draws a real
- * registry screen and asks that the named words are whole. Red on the frozen commit 3d7ac8d15.
+ * registry screen and asks that the named words are whole.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -71,12 +71,6 @@ class C18t31LanguesCoupesTest {
 
     @Test
     fun theRunningTakeSaysHowToFinish_german() = whole("PadLiveScreenshotTest.padLiveRecording", "de", 1f, "%d mesures · touche pour finir")
-
-    // ---- Cutting a sound
-
-    // ---- Live
-
-    // ---- Everything else
 
     // ---- A phone lying down
 

@@ -18,7 +18,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** CHERCHE-18, zone live: « Filtre » held, « Roulement » touched by another finger meanwhile. */
+/** Lot C18T-31: « Filtre » held, « Roulement » touched by another finger meanwhile. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-port-hdpi")
 class C18t31LiveFiltreTest {

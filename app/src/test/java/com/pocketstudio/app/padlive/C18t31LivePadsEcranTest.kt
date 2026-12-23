@@ -20,7 +20,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** CHERCHE-18, zone live: red proofs on the Pad Live screen itself. */
+/** Lot C18T-31: red proofs on the Pad Live screen itself. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-port-hdpi")
 class C18t31LivePadsEcranTest {

@@ -18,7 +18,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** CHERCHE-18, zone live: the « Montée » button goes out when ■ cuts the Montée. */
+/** Lot C18T-31: the « Montée » button goes out when ■ cuts the Montée. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp")
 class C18t31LiveMonteeTest {

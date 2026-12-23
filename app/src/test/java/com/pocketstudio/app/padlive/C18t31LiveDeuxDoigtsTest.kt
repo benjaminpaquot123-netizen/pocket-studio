@@ -15,7 +15,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** CHERCHE-18, zone live: two fingers rolling on one pad, the held effects with TalkBack. */
+/** Lot C18T-31: two fingers rolling on one pad, the held effects with TalkBack. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp-port-hdpi")
 class C18t31LiveDeuxDoigtsTest {

@@ -71,7 +71,10 @@ class C18t61UndoTest {
 
     // --- A knob whose curve is recorded
 
-    private fun dragged(curve: Boolean): Pair<Float, Float> {
+    private fun dragged(curve: Boolean): Pair<Float, Float> = turned(curve, listOf(2)).let { (top, back) -> top[0] to back[0] }
+
+    /** The pans of [channels] turned together: where they stand, then after one ↶ (two with their curves). */
+    private fun turned(curve: Boolean, channels: List<Int>): Pair<List<Float>, List<Float>> {
         val id = "c18r-${System.nanoTime()}"
         ProjectStore(File(app.filesDir, "projects")).save(id, Project(name = id, tempoBpm = 100.0, drums = DrumPattern().toggle(0, 0)))
         CurrentProject.set(app, id)
@@ -88,13 +91,13 @@ class C18t61UndoTest {
         pass(20)
         if (curve) vm.toggleAutomationRecord()
         pass(800)
-        for (pan in listOf(0.1f, 0.2f, 0.3f, 0.4f, 0.5f)) vm.setChannelPan(2, pan)
+        for (pan in listOf(0.1f, 0.2f, 0.3f, 0.4f, 0.5f)) channels.forEach { vm.setChannelPan(it, pan) }
         assertEquals("a curve is made", curve, vm.project.value.automation.isNotEmpty())
-        val top = vm.project.value.mixer.channels[2].pan
+        val top = channels.map { vm.project.value.mixer.channels[it].pan }
         vm.undo()
         // Making the curve may be a step of its own.
         if (curve) vm.undo()
-        val back = vm.project.value.mixer.channels[2].pan
+        val back = channels.map { vm.project.value.mixer.channels[it].pan }
         vm.stop()
         pass(500)
         return top to back
@@ -105,6 +108,10 @@ class C18t61UndoTest {
 
     @Test
     fun aDragThatDrawsACurveIsUndoneInTwoTouchesAtMost() = assertEquals(0.5f to 0f, dragged(curve = true))
+
+    @Test
+    fun twoKnobsThatDrawTheirCurvesAreUndoneInTwoTouchesAtMost() =
+        assertEquals(listOf(0.5f, 0.5f) to listOf(0f, 0f), turned(curve = true, channels = listOf(2, 3)))
 
     // --- Two knobs turned together
 

@@ -470,11 +470,13 @@ private:
     bool lineWaits() const { return clock_ && perf_.gridSteps() > 0; }
     void throwEdge(int ch, int bus, bool on);
     void startThrow(int ch, int bus);
+    void throwsToFrames();
     void liveReset();
     void updateMasterSends();
     bool clock_ = false;
     double stepFrames_ = 6000.0;
     int lastStep_ = -1;
+    double sinceStep_ = 0.0;  // frames since lastStep_
     bool freezeWant_ = false, dropWant_ = false, resetWant_ = false, dropPending_ = false;
     struct Throw {
         bool want = false, pending = false, on = false;

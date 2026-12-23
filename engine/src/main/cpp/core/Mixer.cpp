@@ -660,6 +660,7 @@ void Mixer::process(const float* const* channels, const float* const* rights, co
         framesSinceBeat_ = beatAt >= 0 ? offset + n - beatAt : framesSinceBeat_ + n;
         flushTargets();
         processChunk(channels, rights, direct, out + static_cast<size_t>(offset) * outChannels, n, outChannels, offset);
+        sinceStep_ += n;
         if (anyThrow_) {
             for (auto& strip : throws_) {
                 for (auto& t : strip) {
@@ -1258,6 +1259,17 @@ void Mixer::startThrow(int ch, int bus) {
     updateMasterSends();
 }
 
+// The throws counting steps go on for what is left of their beat, counted in frames.
+void Mixer::throwsToFrames() {
+    for (auto& strip : throws_) {
+        for (auto& t : strip) {
+            if (!t.on || t.endStep < 0) continue;
+            t.framesLeft = std::max(1.0, (t.endStep - lastStep_) * stepFrames_ - sinceStep_);
+            t.endStep = -1;
+        }
+    }
+}
+
 void Mixer::updateMasterSends() {
     for (int b = 0; b < kBuses; ++b) {
         const float t = throws_[kMaster][static_cast<size_t>(b)].on ? 1.0f : perf_.buildSend(b);
@@ -1267,7 +1279,11 @@ void Mixer::updateMasterSends() {
 
 void Mixer::liveLine(int step, int stepsPerBar) {
     if (step < 0) return;
+    // C18T-N1: ▶ given again (or ■ then ▶ at once) starts the steps over with the clock never seen
+    // stopped: the last play's steps say nothing of these ones.
+    if (step <= lastStep_ && anyThrow_) throwsToFrames();
     lastStep_ = step;
+    sinceStep_ = 0.0;
     const int grid = perf_.gridSteps();
     const bool onGrid = grid <= 0 || step % grid == 0;
     if (dropPending_ && stepsPerBar > 0 && step % stepsPerBar == 0) liveReset();

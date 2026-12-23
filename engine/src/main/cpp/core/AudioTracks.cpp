@@ -162,14 +162,27 @@ void AudioTracks::songJump() {
     }
 }
 
+// Whether about a millisecond of `s` from frame `at` is as good as silent (under -60 dB): a start
+// there makes no click. Bounded: the audio thread calls it.
+bool AudioTracks::quietFrom(const Sample& s, int64_t at) const {
+    const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, declick_ / 5));
+    const float* d = s.data();
+    for (int64_t i = at * s.channels(); i < end * s.channels(); ++i) {
+        if (std::fabs(d[i]) >= 0.001f) return false;
+    }
+    return true;
+}
+
 // The clip `pos` frames past its step (before the offset) starts sounding `offset` frames into the block.
 void AudioTracks::startVoice(Track& t, int offset, int64_t pos, double zero) {
     // The previous pass, if still sounding, fades out under the new one.
     fadeAway(t);
     const int64_t at = pos - t.offset;  // a later clip (offset > 0) is that much behind
-    // Picked up in its middle (the song started from there), it rises over the declick: its first
-    // sample is anywhere on the wave. From its own start it keeps its attack whole.
-    const int rise = pos > 0 && at > 0 ? declick_ : 0;
+    // Picked up in its middle (the song started from there, or the clip moved earlier: C18T-N1), it
+    // rises over the declick: its first sample is anywhere on the wave. From its own start, or from
+    // the silence before its first sound (a take moved to make up for the latency), it keeps its
+    // attack whole.
+    const int rise = at > 0 && !quietFrom(*t.sample, at) ? declick_ : 0;
     t.voice = at >= 0 ? Voice{t.sample, at, offset, 0, rise, zero} : Voice{t.sample, 0, offset - at, 0, 0, zero};
 }
 

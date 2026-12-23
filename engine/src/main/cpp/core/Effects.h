@@ -1272,9 +1272,18 @@ private:
     double pendingSteps_ = 0.0;  // another division asked while repeating: taken at the slice's end
     float repeatMix_ = 0.0f, fadeIn_ = 1.0f;
     // Tape heads reading the ring: the brake (with its restart) and the backspin.
-    bool brakeRunning_ = false, brakeAuto_ = false, restarting_ = false, restartPending_ = false;
-    double brakePos_ = 0, brakeT_ = 0, brakeLen_ = 1, restartT_ = 0, restartLen_ = 1, restartFrom_ = 0;
+    bool brakeRunning_ = false, brakeAuto_ = false, restartPending_ = false;
+    struct Tape {
+        bool restarting = false;
+        double pos = 0, t = 0, len = 1;                       // slowing down
+        double restartT = 0, restartLen = 1, restartFrom = 0;  // starting up again
+    };
+    Tape tape_;
+    void playTape(Tape& tape, bool braking, float& l, float& r);  // one frame of it
     float brakeMix_ = 0.0f;
+    // C18T-N1: braked again while the tape is still heard: what it was doing fades out under the new brake.
+    Tape oldTape_;
+    float oldTapeMix_ = 0.0f;
     bool spinRunning_ = false, spinAuto_ = false;
     double spinPos_ = 0, spinT_ = 0, spinLen_ = 1;
     float spinMix_ = 0.0f;

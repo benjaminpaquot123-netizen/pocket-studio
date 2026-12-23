@@ -311,13 +311,47 @@ void PerformanceFx::startRepeat(double steps) {
 }
 
 void PerformanceFx::startBrake() {
+    // Still heard (starting up again, or fading back to the music): it fades out under the new brake.
+    // Two within 10 ms: the louder of the two.
+    if (brakeMix_ > 0.0f && oldTapeMix_ < 0.5f) {
+        oldTape_ = tape_;
+        oldTapeMix_ = 1.0f;
+    }
     brakeRunning_ = true;
-    restarting_ = false;
     restartPending_ = false;
-    brakePos_ = static_cast<double>(frame_);
-    brakeT_ = 0.0;
+    tape_ = Tape{};
+    tape_.pos = static_cast<double>(frame_);
     // Half its length is how far the head falls behind: within the ring.
-    brakeLen_ = beatsToFrames(kBrakeBeats[indexOf(settings_[BrakeLength], 6)], 2.0 * (kBufferSeconds - 0.25f));
+    tape_.len = beatsToFrames(kBrakeBeats[indexOf(settings_[BrakeLength], 6)], 2.0 * (kBufferSeconds - 0.25f));
+}
+
+void PerformanceFx::playTape(Tape& tape, bool braking, float& l, float& r) {
+    const double speed = std::max(0.0, 1.0 - tape.t / tape.len);
+    if (!tape.restarting) {
+        // Let go: the tape keeps the speed it had while it fades out (C18T-12: no click).
+        const float level = static_cast<float>(speed);
+        l = readRing(ringL_, tape.pos) * level;
+        r = readRing(ringR_, tape.pos) * level;
+        tape.pos += speed;
+        if (braking) tape.t += 1.0;
+        return;
+    }
+    const double u = std::min(1.0, tape.restartT / tape.restartLen);
+    // Speed 3u - 2u³: from rest up past normal and back to it, so the head catches up
+    // with the music exactly at the end (its position is then the live one, and stays so).
+    const double head = tape.restartFrom + tape.restartLen * (1.5 * u * u - 0.5 * u * u * u * u) +
+                        std::max(0.0, tape.restartT - tape.restartLen);
+    const float level = static_cast<float>(std::min(1.0, 3.0 * u - 2.0 * u * u * u));
+    l = readRing(ringL_, head) * level;
+    r = readRing(ringR_, head) * level;
+    // C18T-12: restarted before the halt, the braked head fades out in 10 ms at the speed it had.
+    const float left = static_cast<float>(speed * (1.0 - tape.restartT * fade_));
+    if (left > 0.0f) {
+        l += readRing(ringL_, tape.pos) * left;
+        r += readRing(ringR_, tape.pos) * left;
+        tape.pos += speed;
+    }
+    tape.restartT += 1.0;
 }
 
 void PerformanceFx::startSpin() {
@@ -343,7 +377,7 @@ void PerformanceFx::startRelease() {
     } else if (mode == ReleaseBrake) {
         brakeAuto_ = true;
         startBrake();
-        frames = brakeLen_;
+        frames = tape_.len;
     } else {
         spinAuto_ = true;
         startSpin();
@@ -407,7 +441,7 @@ void PerformanceFx::reset(bool hard) {
     for (auto& k : kills_) k = Hold{};
     for (int b = 0; b < Isolator::kBands; ++b) isolator_.setKill(b, false);
     pendingSteps_ = 0.0;
-    brakeRunning_ = brakeAuto_ = restarting_ = restartPending_ = false;
+    brakeRunning_ = brakeAuto_ = tape_.restarting = restartPending_ = false;
     spinRunning_ = spinAuto_ = false;
     echoAuto_ = false;
     returnStep_ = -1;
@@ -481,7 +515,8 @@ void PerformanceFx::updateHolds() {
     hold(spin_, [&] { startSpin(); }, false);
     if (!spin_.on && spinRunning_ && !spinAuto_) spinRunning_ = false;
     // The brake: let go, it stops (fading back) or restarts like a tape on the next grid line.
-    if (brake_.want && !brake_.on && now) {
+    // (Without a grid, a brake touched again within the 10 ms of the last one's fade waits for its end.)
+    if (brake_.want && !brake_.on && now && oldTapeMix_ <= 0.0f) {
         interruptRelease();
         brake_.on = true;
         startBrake();
@@ -494,10 +529,10 @@ void PerformanceFx::updateHolds() {
     }
     if (restartPending_ && now) {
         restartPending_ = false;
-        restarting_ = true;
-        restartFrom_ = static_cast<double>(frame_);
-        restartT_ = 0.0;
-        restartLen_ = beatsToFrames(kRestartBeats[indexOf(settings_[BrakeRestart], 4)], 2.0);
+        tape_.restarting = true;
+        tape_.restartFrom = static_cast<double>(frame_);
+        tape_.restartT = 0.0;
+        tape_.restartLen = beatsToFrames(kRestartBeats[indexOf(settings_[BrakeRestart], 4)], 2.0);
     }
     if (riserPending_ && (!clock_ || barLine())) startRiser(pendingDown_);
 }
@@ -612,42 +647,27 @@ void PerformanceFx::process(float* l, float* r, int n) {
         }
 
         // --- Brake: the tape slows to a halt behind the music; let go, it fades back or restarts.
-        if (restarting_) {
-            const double u = std::min(1.0, restartT_ / restartLen_);
-            // Speed 3u - 2u³: from rest up past normal and back to it, so the head catches up
-            // with the music exactly at the end (its position is then the live one).
-            const double head = restartFrom_ + restartLen_ * (1.5 * u * u - 0.5 * u * u * u * u);
-            const float level = static_cast<float>(std::min(1.0, 3.0 * u - 2.0 * u * u * u));
-            float sl = readRing(ringL_, head) * level, sr = readRing(ringR_, head) * level;
-            // C18T-12: restarted before the halt, the braked head fades out in 10 ms at the speed it had.
-            const double speed = std::max(0.0, 1.0 - brakeT_ / brakeLen_);
-            const float left = static_cast<float>(speed * (1.0 - restartT_ * fade_));
-            if (left > 0.0f) {
-                sl += readRing(ringL_, brakePos_) * left;
-                sr += readRing(ringR_, brakePos_) * left;
-                brakePos_ += speed;
+        if (!tape_.restarting) brakeMix_ = std::clamp(brakeMix_ + (brakeRunning_ ? 4.0f * fade_ : -fade_), 0.0f, 1.0f);
+        if (brakeMix_ > 0.0f || tape_.restarting) {
+            const bool restarting = tape_.restarting;
+            float sl = 0.0f, sr = 0.0f;
+            playTape(tape_, brakeRunning_, sl, sr);
+            if (oldTapeMix_ > 0.0f) {
+                float oldL = 0.0f, oldR = 0.0f;
+                playTape(oldTape_, false, oldL, oldR);
+                sl += oldTapeMix_ * (oldL - sl);
+                sr += oldTapeMix_ * (oldR - sr);
+                oldTapeMix_ = std::max(0.0f, oldTapeMix_ - fade_);
             }
             xl += brakeMix_ * (sl - xl);
             xr += brakeMix_ * (sr - xr);
-            restartT_ += 1.0;
-            if (u >= 1.0) {
-                restarting_ = false;
+            if (restarting && tape_.restartT >= tape_.restartLen + 1.0) {
+                tape_.restarting = false;
                 brakeRunning_ = false;
                 brakeMix_ = 0.0f;  // the head is on the live frame: no fade needed
             }
-        } else {
-            brakeMix_ = std::clamp(brakeMix_ + (brakeRunning_ ? 4.0f * fade_ : -fade_), 0.0f, 1.0f);
-            if (brakeMix_ > 0.0f) {
-                // Let go: the tape keeps the speed it had while it fades out (C18T-12: no click).
-                const double speed = std::max(0.0, 1.0 - brakeT_ / brakeLen_);
-                const float level = static_cast<float>(speed);
-                const float sl = readRing(ringL_, brakePos_) * level, sr = readRing(ringR_, brakePos_) * level;
-                brakePos_ += speed;
-                if (brakeRunning_) brakeT_ += 1.0;
-                xl += brakeMix_ * (sl - xl);
-                xr += brakeMix_ * (sr - xr);
-            }
         }
+        if (brakeMix_ <= 0.0f) oldTapeMix_ = 0.0f;
 
         // --- Chopper: on for the first half of each division, in time with the steps.
         if (chop_.on || chopGain_ < 1.0f) {

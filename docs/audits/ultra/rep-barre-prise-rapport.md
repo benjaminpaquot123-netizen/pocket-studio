@@ -43,7 +43,7 @@ Sous 150 %, la disposition est celle d'avant.
 | les autres parcours et sièges qui citent la barre (12 classes) | 73 tests, 2 sautés, 0 rouge |
 | `RecordScreenshotTest`, comparé aux images de référence | 6 rouges hérités : `takePicker`, `takeDone`, `liveVersions`, `liveNotes`, `recordStates`, `livePadsFullRec`. Rejoué avec `RecordBar.kt` de `5ae50180` : les mêmes six, et des images identiques au pixel près avec et sans ce lot |
 | `scripts/bench/garde-transverse.sh` | partie appli VERTE : 48 classes, 754 tests ; partie « langues » ROUGE par `I18nCatalogTest#noTranslationIsLeftUnused` seul : les 7 clés orphelines héritées, les mêmes que dans le rapport de C18T-10 |
-| `scripts/bench/selftest.sh` | SELFTEST |
+| `scripts/bench/selftest.sh` | vert : 391 verts, 0 rouge, 0 en quarantaine, 168 sautés (joué sur `789fa451`, même code d'appli) |
 
 Captures regardées en entier, non commitées : le Clavier du mode Simple à 200 % pendant le décompte, la prise et les notes, avec le message puis sans.
 

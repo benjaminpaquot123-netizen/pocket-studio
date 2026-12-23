@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.pocketstudio.app.learn.spot
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.width
@@ -185,7 +186,10 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
         else if (!ownLine) SecondSquare(ui, actions, keepWords.trim(), Modifier.width(square).heightIn(min = 48.dp))
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
-    if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
+    // Lot C18T-10: from 150 % up, the whole sentence on this line took 91 dp and hid the bottom of the keys (360 dp at
+    // 200 %): the icon and its word, side by side, 48 dp high.
+    if (ownLine && fontScale >= LARGE_TEXT) SecondSquare(ui, actions, keepWords.trim(), Modifier.fillMaxWidth().heightIn(min = 48.dp), inLine = true)
+    else if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
     }
     }
     }
@@ -206,19 +210,21 @@ private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: Strin
     }
 }
 
-/** The second place in the row: an icon over its word, the whole sentence said to TalkBack. */
+/** The second place in the row, an icon over its word, or [inLine] on its own line, an icon beside it; TalkBack says the whole sentence. */
 @Composable
-private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
+private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier, inLine: Boolean = false) {
     if (ui.empty) {
         val said = tr("Rien n'a été joué pendant la prise.")
-        SquareWords(Icons.Filled.Info, tr("Vide"), "empty_word", Neon.Amber, modifier.semantics { contentDescription = said }.testTag("take_empty"))
+        SquareWords(Icons.Filled.Info, tr("Vide"), "empty_word", Neon.Amber, modifier.semantics { contentDescription = said }.testTag("take_empty"), inLine)
     } else {
         val on = ui.enabled && ui.canKeepPlayed
         val ink = MaterialTheme.colorScheme.onSurface
         SquareWords(
             Icons.Filled.History, tr("Garder"), "keep_word", if (on) ink else ink.copy(alpha = 0.38f),
-            modifier.clip(RoundedCornerShape(12.dp)).clickable(enabled = on, role = Role.Button, onClick = actions.keepPlayed)
+            modifier.then(if (inLine) Modifier.border(1.dp, ink.copy(alpha = if (on) 0.5f else 0.12f), CircleShape).clip(CircleShape) else Modifier.clip(RoundedCornerShape(12.dp)))
+                .clickable(enabled = on, role = Role.Button, onClick = actions.keepPlayed)
                 .semantics { contentDescription = words }.testTag("keep_played"),
+            inLine,
         )
     }
 }
@@ -231,8 +237,13 @@ private fun squareWord(fontScale: Float) = MaterialTheme.typography.labelSmall.l
 }
 
 @Composable
-private fun SquareWords(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, ink: Color, modifier: Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+private fun SquareWords(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, ink: Color, modifier: Modifier, inLine: Boolean) {
+    if (inLine) {
+        Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, contentDescription = null, Modifier.size(24.dp), tint = ink)
+            Text(word, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics { testTag = tag })
+        }
+    } else Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, contentDescription = null, Modifier.size(24.dp), tint = ink)
         Text(word, style = squareWord(androidx.compose.ui.platform.LocalDensity.current.fontScale), color = ink, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics { testTag = tag })
     }
@@ -322,7 +333,7 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                 }
                 Column {
                     Text(tr("Prêt ?"), style = MaterialTheme.typography.titleMedium)
-                    Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 3)
+                    Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 }
             }
         } else {

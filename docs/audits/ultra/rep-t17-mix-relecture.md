@@ -1,5 +1,5 @@
 # Relecture neuve : lot REP-T17-MIX
-relu : 91dd06fe0d511163c9464d89110b56a7bb529b4e
+relu : d40c5b41175024f3007a07ffadd7e55cf1aa60a0
 
 Relecteur : sous-agent neuf, n'a pas écrit le code. Lecture seule : aucun test lancé par lui, aucune capture regardée, rien essayé sur un téléphone. Sept passes ; le code final est `ba2eb1cff`, les deux dernières ne portent que sur le rapport et les décisions.
 
@@ -24,5 +24,21 @@ Relecteur : sous-agent neuf, n'a pas écrit le code. Lecture seule : aucun test 
 | 17 | Mineur | Commentaire périmé sur `TIGHT_ROOM` dans `RecordBar.kt`. | fait, `ba2eb1cff` |
 | 18 | Mineur | Page Mix de moins de 280 dp (Guide ouvert ; sans doute téléphone couché ou écran partagé) : fondu seul, sans puce « ↓ La suite ». | limite notée |
 | 19 | Mineur | Le curseur ramené au-dessus du Guide finit dans le fondu du bas. | limite notée |
+
+## Huitième passe : le test de hauteur de la barre (relecteur neuf)
+
+Lu : `d40c5b411` (`RepT17MixBarHeightTest.kt` et une ligne du rapport ; aucun code d'appli). Lecture seule, aucun Gradle.
+
+- Compile à la lecture : `I18n`, `Lang` et `assertEquals` sont importés, `I18n.table(Lang)` est publique et rend une `Map`.
+- Pas affaibli : mêmes 4 pages, 3 langues, 4 largeurs, 3 tailles de texte, avec et sans aide (288 cas), même tolérance de 0,5 dp, même contrôle de la place du bouton. En plus, une page non traduite en allemand ou en anglais rend le test rouge.
+- Avant le renommage, le test prend « Enregistrer les boutons » (traduit dans `de/record.json` et `en/record.json`). Après, il prend « Enregistrer les mouvements de réglage » (traduit en allemand et en anglais dans `rep_t17_annuler.json`), que l'ancienne clé soit encore là ou non. Si les deux manquent, il échoue.
+- `eq/rep-t17-annuler` (`ac83f1c06`) garde l'ancienne version du test, sans l'avoir changée : la fusion à blanc des deux branches passe sans conflit.
+- Les 24 « chemin: » pointent un `@Test` existant, sans `@Ignore`. « fichiers: » couvre tous les fichiers propres au lot.
+
+| N° | Gravité | Constat | État |
+|---|---|---|---|
+| 20 | Mineur | La ligne ajoutée au rapport (« Entrée au paquet 49 ») ne donne aucun résultat pour le test changé, et le nouveau mot, plus long, n'a pas de mesure connue dans la barre. | ouvert : jouer `RepT17MixBarHeightTest` sur la tête fusionnée avec `eq/rep-t17-annuler` |
+
+Non vérifié : le test n'a pas été joué, ni ici ni sur la tête fusionnée.
 
 Verdict : 0 bloquant, 0 grave

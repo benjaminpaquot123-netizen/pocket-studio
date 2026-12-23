@@ -170,6 +170,13 @@ internal object CutVisits {
         noted(actions, seen, key)
     }
 
+    /** The update just asked for was refused (the board says why, nothing is being made): what arrives later is not it. */
+    fun refused(actions: StemBoardActions) {
+        val seen = of(actions) ?: return
+        val now = actions.state.value
+        if (now.busy == null && now.message != null && now.arrived === seen.before) seen.update = null
+    }
+
     /** What the pads of the piece [key] hold now sounds the bounds known of it now. */
     private fun noted(actions: StemBoardActions, seen: Seen, key: String) {
         val bounds = seen.onPad[key] ?: return

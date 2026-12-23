@@ -1002,13 +1002,18 @@ private fun SpanUses(model: CutModel, shelf: com.pocketstudio.model.CutShelf, ac
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary.copy(alpha = 0.85f))
         }
         if (moved && pads.isNotEmpty()) {
+            // As the send buttons: nothing is asked while a sound is being prepared.
+            val work = actions.state.collectAsState()
+            val free by remember(work) { derivedStateOf { work.value.busy == null } }
             TextButton(
+                enabled = free,
                 onClick = {
                     // C18-remix-24: refused, the button stays; it goes when the pads play the new bounds.
                     model.spanSelection()?.let { sel ->
                         model.updating()
                         CutVisits.updating(actions, sel, key)
                         actions.send(sel, StemDestination.LivePads(pads))
+                        CutVisits.refused(actions)
                     }
                 },
                 modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp).testTag("cut_span_update"),

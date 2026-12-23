@@ -1,0 +1,63 @@
+package com.pocketstudio.app
+
+import com.pocketstudio.app.session.PartIntent
+import com.pocketstudio.app.session.applyTo
+import com.pocketstudio.app.session.partChoices
+import com.pocketstudio.app.session.partSheetUi
+import com.pocketstudio.app.session.saidIn
+import com.pocketstudio.model.DrumPattern
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.i18n.tr
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Lot C18T-25: what the part sheet offers, does and says. */
+class C18t25PartSheetTest {
+    private val drums = DrumPattern(steps = 16).toggle(0, 0).toggle(1, 4)
+
+    private fun song(vararg bars: Int): Project = Project(
+        drums = drums, scenes = bars.indices.map { Scene(Scene.NAMES[it], drums, label = "Partie ${it + 1}") },
+        song = bars.mapIndexed { i, n -> SongPart(i, n) },
+    ).sanitized()
+
+    private fun said(p: Project, index: Int, intent: PartIntent) = intent.saidIn(p, index, partSheetUi(p, index)!!)
+
+    /** A fade already there, one curve in all: the reason said is « the 16 curves are taken ». */
+    @Test
+    fun aFadeAlreadyThereIsNotSaidToLackACurve() {
+        val once = PartIntent.FadeOut.applyTo(song(4, 4), 1)
+        assertEquals("one curve in all", 1, once.automation.size)
+        val line = said(once, 1, PartIntent.FadeOut)
+        assertFalse("said: $line", line.orEmpty().contains("16 courbes"))
+    }
+
+    /** « Montée avant »: the part before with its drums off comes back with them in the added bars. */
+    @Test
+    fun theAddedBarsOfABuildUpSoundLikeThePartBefore() {
+        val p = song(4, 4).let { it.copy(song = listOf(it.song[0].copy(muted = setOf(SongPart.DRUMS)), it.song[1])) }
+        val q = PartIntent.BuildUp(4).applyTo(p, 1)
+        assertEquals("four bars of their own were added", 3, q.song.size)
+        assertEquals(setOf(SongPart.DRUMS), q.song[1].muted)
+    }
+
+    /** « Ajouter une fin » once the song has its « Fin »: nothing left to add. */
+    @Test
+    fun aSongWithItsEndingOffersNoOther() {
+        val once = PartIntent.Ending.applyTo(song(4, 4), 1)
+        val choice = partChoices(partSheetUi(once, once.song.lastIndex)!!).first { it.intent == PartIntent.Ending }
+        val twice = PartIntent.Ending.applyTo(once, once.song.lastIndex)
+        assertTrue("offered again, and it adds a part: ${once.song.size} parts, then ${twice.song.size}", !choice.enabled || twice.song.size == once.song.size)
+    }
+
+    /** « Fill à la fin » touched twice on a part of four bars: one fill. */
+    @Test
+    fun aSecondTouchOnFillIsNotAnotherFill() {
+        val once = PartIntent.Fill.applyTo(song(4, 4), 0)
+        val ui = partSheetUi(once, 0)!!
+        assertFalse("« ${tr("Fill à la fin")} » still offered on the part that just got it", partChoices(ui).first { it.intent == PartIntent.Fill }.enabled)
+    }
+}

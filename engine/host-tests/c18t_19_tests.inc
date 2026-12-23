@@ -130,6 +130,70 @@ void testLongNoteFollowsTheNewTempo() {
     CHECK(late < 1e-3f);
 }
 
+/**
+ * Two piano-roll notes that touch stay two notes when the tempo moves under the first one: with Glide,
+ * the second starts on its own pitch. [moves]: {frame, BPM}, on the blocks' edges. Returns its pitch.
+ */
+float secondNoteAfter(const std::vector<std::pair<int, float>>& moves, float swing, int rate, double& startAt) {
+    constexpr int kBlock = 64, kStep = ps::NoteTrack::kTicksPerStep, kMeets = 9;  // the step where they touch
+    ps::Engine engine(rate);
+    plainSine(engine);
+    engine.post({ps::CommandType::SynthParam, 0.3f, ps::Synth::Glide});
+    engine.post({ps::CommandType::SetTempo, 120.0f});
+    engine.post({ps::CommandType::SetSwing, swing});
+    engine.post({ps::CommandType::SetSynthSteps, 0.0f, 64});
+    engine.post({ps::CommandType::SetSynthNote, 0.9f, 0, ps::NoteTrack::pack(0, kMeets * kStep, 57)});
+    engine.post({ps::CommandType::SetSynthNote, 0.9f, 1, ps::NoteTrack::pack(kMeets * kStep, 8 * kStep, 64)});
+    engine.post({ps::CommandType::SetSynthNoteCount, 0.0f, 2});
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    // The grid as the sequencer counts it: a step keeps the length it started with.
+    double grid = 0.0, length = rate * 15.0 / 120.0;
+    int step = 0;
+    size_t next = 0;
+    std::vector<float> out;
+    startAt = -1.0;
+    for (int frame = 0; startAt < 0.0 || frame < startAt + rate / 5; frame += kBlock) {
+        for (; next < moves.size() && moves[next].first <= frame; ++next) {
+            engine.post({ps::CommandType::SetTempo, moves[next].second});
+            length = rate * 15.0 / static_cast<double>(moves[next].second);
+        }
+        for (;;) {
+            const double at = grid + (step % 2 != 0 ? static_cast<double>(swing) * length : 0.0);
+            if (at >= frame + kBlock) break;
+            if (step == kMeets) startAt = at;
+            grid += length;
+            ++step;
+        }
+        const auto block = renderOut(engine, kBlock, kBlock);
+        out.insert(out.end(), block.begin(), block.end());
+    }
+    return hertzAt(out, (startAt + 0.02 * rate) / kRate, 0.05 * rate / kRate) * static_cast<float>(rate) / kRate;
+}
+
+/** The tempo moves under a long note, once or all along: the note it touches never slides from it. */
+void testTouchingNotesStayApartThroughTempoChanges() {
+    std::vector<std::pair<int, float>> slower, faster, shaken;
+    for (int i = 0; i < 60; ++i) {
+        slower.emplace_back(64 * 12 * i, 120.0f - 0.5f * static_cast<float>(i));
+        faster.emplace_back(64 * 8 * i, 80.0f + 0.7f * static_cast<float>(i));
+        shaken.emplace_back(64 * 10 * i, i % 2 != 0 ? 119.0f : 121.0f);
+    }
+    const std::pair<const char*, std::vector<std::pair<int, float>>> all[] = {
+        {"120 to 119.9", {{6144, 119.9f}}}, {"120 to 119", {{6144, 119.0f}}}, {"120 to 121", {{6144, 121.0f}}}, {"120 to 60", {{9088, 60.0f}}},
+        {"there and back in a step", {{6144, 60.0f}, {9088, 120.0f}}}, {"slower and slower", slower}, {"faster and faster", faster}, {"to and fro", shaken}};
+    for (const auto& [name, moves] : all) {
+        for (const float swing : {0.0f, 0.3f}) {
+            for (const int rate : {44100, 48000}) {
+                double at = 0.0;
+                const float heard = secondNoteAfter(moves, swing, rate, at);
+                const bool own = std::fabs(heard - 329.6f) < 2.5f;
+                if (!own) std::printf("  %s, swing %.1f, %d Hz: the second note starts at %.1f Hz, not 329.6\n", name, static_cast<double>(swing), rate, heard);
+                CHECK(own);
+            }
+        }
+    }
+}
+
 /** With Glide, letting go of the second key goes back to the first one, still held (as the 808 does). */
 void testGlideGoesBackToTheKeyStillHeld() {
     ps::Engine engine(kRate);
@@ -388,4 +452,5 @@ void testSongPieceLaidAfterTheEndIsHeard() {
     {"c18t19_pump_starts_with_the_shifted_kick", c18t19::testPumpStartsWithTheShiftedKick}, \
     {"c18t19_synth_knob_curves_have_no_steps", c18t19::testSynthKnobCurvesHaveNoSteps}, \
     {"c18t19_glide_goes_back_to_the_key_still_held", c18t19::testGlideGoesBackToTheKeyStillHeld}, \
-    {"c18t19_long_note_follows_the_new_tempo", c18t19::testLongNoteFollowsTheNewTempo},
+    {"c18t19_long_note_follows_the_new_tempo", c18t19::testLongNoteFollowsTheNewTempo}, \
+    {"c18t19_touching_notes_stay_apart_through_tempo_changes", c18t19::testTouchingNotesStayApartThroughTempoChanges},

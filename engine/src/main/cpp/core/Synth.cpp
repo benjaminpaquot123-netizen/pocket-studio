@@ -328,10 +328,11 @@ void Synth::noteOff(int midiNote, int frameOffset) {
         // has faded out: given back, nothing of its last notes comes along).
         allNotesOff();
         for (auto& v : voices_) {
-            v.ampEnv.Init(static_cast<float>(sampleRate_));
-            v.filterEnv.Init(static_cast<float>(sampleRate_));
             v.note = -1;
             v.level = 0.0f;
+            if (!v.ampEnv.IsRunning() && !v.filterEnv.IsRunning()) continue;  // already silent (a song load does this for every track)
+            v.ampEnv.Init(static_cast<float>(sampleRate_));
+            v.filterEnv.Init(static_cast<float>(sampleRate_));
             updateVoiceSettings(v);
         }
         for (auto& d : drive_) d.reset();

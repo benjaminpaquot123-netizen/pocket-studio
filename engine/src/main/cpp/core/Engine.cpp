@@ -47,6 +47,9 @@ void kickPumps(const Mixer& mixer, int offset) {
 constexpr float kRemovedFadeMs = 10.0f;
 constexpr int kRemovedDrainSeconds = 20;
 constexpr int kRemovedDrainSpeed = 4;
+// layerTail_ of a track just silenced and not rendered since: switched off and on again in the same block (a
+// song load may do it many times), it has nothing to fade and nothing to drop. That work is not free.
+constexpr int kStillSilent = -1;
 
 int removedFade(int sampleRate) { return std::max(1, static_cast<int>(kRemovedFadeMs * 0.001f * static_cast<float>(sampleRate))); }
 
@@ -397,14 +400,16 @@ void Engine::applyCommand(const Command& command) {
                     t.staged.count = 0;
                     t.allNotesOff();
                     // C18T-19: what sounds fades out instead of stopping dead (renderLayers).
-                    if (was) tails[0] = -(removedFade(sampleRate_) + kRemovedDrainSeconds * sampleRate_);
-                } else if (!was) {
+                    if (was && tails[0] != kStillSilent) tails[0] = -(removedFade(sampleRate_) + kRemovedDrainSeconds * sampleRate_);
+                } else if (!was && tails[0] != kStillSilent) {
                     // C18T-19: given back (undo): nothing of what it played before comes along.
                     silenceSound(t, sampleRate_);
                     for (int j = 0; j < kLayers; ++j) {
-                        silenceSound((*layers_)[static_cast<size_t>(command.a * kLayers + j)], sampleRate_);
+                        // A layer at 0 was dropped with the track's fade, or had ended before it.
+                        if (tails[j] != 0) silenceSound((*layers_)[static_cast<size_t>(command.a * kLayers + j)], sampleRate_);
                         tails[j] = 0;
                     }
+                    tails[0] = kStillSilent;
                 }
             }
             break;
@@ -1589,8 +1594,8 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
         if (!t.on) {
             // Just switched off: the track and its layers fade out, then their voices are dropped.
             int& tail = layerTail_[static_cast<size_t>(k * kLayers)];
-            if (tail >= 0) {
-                tail = 0;
+            if (tail >= kStillSilent) {
+                std::fill_n(&tail, kLayers, 0);
                 continue;
             }
             const int fadeLeft = -tail - kRemovedDrainSeconds * sampleRate_;
@@ -1598,6 +1603,7 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
             bool rest = false;
             for (int j = -1; j < kLayers; ++j) {
                 const auto i = static_cast<size_t>(k * kLayers + std::max(0, j));
+                if (j > 0 && layerTail_[i] <= 0) continue;  // not heard when the track went: nothing to fade
                 auto& sound = j < 0 ? t : (*layers_)[i];
                 float* left = j < 0 ? trackBuf_[static_cast<size_t>(k)].data() : (*layerL_)[i].data();
                 float* right = j < 0 ? trackBufR_[static_cast<size_t>(k)].data() : (*layerR_)[i].data();
@@ -1629,6 +1635,7 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
             const auto i = static_cast<size_t>(k * kLayers + j);
             int& tail = layerTail_[i];
             const bool on = t.layers[static_cast<size_t>(j)].on;
+            tail = std::max(tail, 0);  // kStillSilent: from here on it may sound
             if (on) tail = std::max(tail, static_cast<int>(kLayerTailSeconds * static_cast<float>(sampleRate_)));
             if (tail <= 0) continue;
             auto& l = (*layers_)[i];

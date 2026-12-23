@@ -541,7 +541,9 @@ fun LiveScreen(
                         val sixRows = GRID_PAD_V * 2 + HEADER_COMPACT + 44.dp + (ROW_MIN_DENSE + 4.dp) * 6 + 4.dp * 2
                         // At the usual size too (a song's « La prise » line, a top line of two lines in a long language): the
                         // panel gives way down to PANEL_MIN_SONG; short of that the top line waits for it to fold.
-                        val showTop = maxHeight - sixRows - topLine - 4.dp >= if (big) PANEL_MIN_BIG else PANEL_MIN_SONG
+                        // Weighed at its two lines, whatever it shows: a touch on « Lancer à » (longer words) never hides it.
+                        val showTop = if (big) maxHeight - sixRows - topLine - 4.dp >= PANEL_MIN_BIG
+                        else maxHeight - sixRows - maxOf(topLine, TOP_LINE_TWO) - 4.dp >= PANEL_MIN_SONG
                         val exact = maxHeight - sixRows - if (showTop) topLine + 4.dp else 0.dp
                         val panelMin = if (big) PANEL_MIN_BIG else if (exact >= PANEL_MIN_SONG && exact < PANEL_MIN) exact else PANEL_MIN
                         // The six rows and the edge of row G (it says that the grid scrolls), whatever the height of the top line
@@ -706,7 +708,9 @@ private val PANEL_MAX = 470.dp
 /** V1-100: the same past the phone's 100 % text size, where the six rows come first. */
 private val PANEL_MIN_BIG = 200.dp
 /** V1-100: how far the panel gives way at 100 % so that row F stays whole; short of that, [PANEL_MIN]. */
-private val PANEL_MIN_SONG = 264.dp
+private val PANEL_MIN_SONG = 224.dp
+/** « Lancer à » over « Cases » at 100 %, when both do not fit on one line. */
+private val TOP_LINE_TWO = 96.dp
 
 /**
  * « Finir la prise ? »: leaving the Live page during a take ends it (or drops it while armed). T17-06: when the take

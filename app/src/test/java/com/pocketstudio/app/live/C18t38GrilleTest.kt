@@ -144,7 +144,8 @@ class C18t38GrilleTest {
         compose.onNodeWithTag("live_cases_more").assertIsDisplayed()
     }
 
-    /** Touching « Lancer à » changes its words, never its place: the line does not go away under the finger, row F stays whole. */
+    /** Touching « Lancer à » changes its words, never its place: the line does not go away under the finger, row F stays
+     *  whole. Where « La prise » itself takes two lines the line waits for the panel to fold, whatever the value. */
     @Test fun launchAtStaysWhateverItsValue() {
         val song = com.pocketstudio.app.nav.acidTechnoSong()
         var p by mutableStateOf(song)
@@ -158,10 +159,12 @@ class C18t38GrilleTest {
                 p = song
                 visit++
                 compose.waitForIdle()
+                val shown = there("live_quantum")
+                if (l == com.pocketstudio.model.i18n.Lang.FR && !shown) wrong += "fr: hidden"
                 for ((bars, fine) in listOf(1 to 0, 2 to 0, 4 to 0, 1 to LiveSlots.QUANTUM_BEAT, 1 to LiveSlots.QUANTUM_HALF_BAR)) {
                     p = song.copy(liveQuantum = bars, liveQuantumFine = fine)
                     compose.waitForIdle()
-                    if (!there("live_quantum")) wrong += "${l.code} $bars/$fine: gone"
+                    if (there("live_quantum") != shown) wrong += "${l.code} $bars/$fine: ${if (shown) "gone" else "back"}"
                     val f = compose.onNodeWithTag("live_row_5").getBoundsInRoot()
                     if (f.bottom - f.top < 29.5.dp) wrong += "${l.code} $bars/$fine: row F is ${f.bottom - f.top} high"
                 }

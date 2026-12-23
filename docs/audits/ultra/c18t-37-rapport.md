@@ -73,7 +73,7 @@ Aucun.
 - Arpège en triolets de croches, que l'appli ne propose pas : une note part parfois trop tôt (`InstrumentTrack.h`, 36 ms à 140 BPM). Corriger d'abord cela si un lot ajoute ce rythme.
 - Lecture relancée quand la courbe remet d'un coup le coupe-bas de 1 à 0 : petit clic restant, 0,039 contre 0,108 avant.
 - Soupçonnés, lus seulement : un pas de courbe manqué pendant l'échange d'un effet ; l'aiguille du compresseur qui ne montre, pendant un glissé, que la fin du bloc.
-- Rien écouté sur un téléphone  ; l'essai des effets et les onze tests passent sous ASan et UBSan (seconde relecture, six fichiers du moteur instrumentés).
+- Rien écouté sur un téléphone ; l'essai des effets et les onze tests passent sous ASan et UBSan (seconde relecture, six fichiers du moteur instrumentés).
 
 ## Clés orphelines
 Aucune créée : pas de texte touché.

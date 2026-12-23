@@ -49,7 +49,6 @@
   "Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.": "오디오 트랙이 모두 차 있어요. 이 테이크의 라이브 패드는 저장되지 않았어요.",
   "Écriture des pads live…": "라이브 패드 기록 중…",
   "Les pads live de ta prise sont sur la piste audio « %s ».": "테이크의 라이브 패드는 오디오 트랙 “%s”에 있어요.",
-  "Pads enregistrés, pas M : pour un break, utilise ■.": "패드는 녹음되고 M은 안 돼요. 브레이크에는 ■를 쓰세요.",
   "Pas de piste à jouer : ajoute une piste dans Synthé.": "연주할 트랙이 없어요. 신스에서 트랙을 추가하세요.",
   "Octave plus grave": "옥타브 아래",
   "Octave plus aiguë": "옥타브 위",

@@ -135,7 +135,7 @@ class Remise(
             "track_menu_sheet" to emptyList(),
             "simple_track_sheet" to emptyList(),
             "song_chords_sheet" to emptyList(),
-            "padlive_take_sheet" to emptyList(),
+            "padlive_take_sheet" to listOf("padlive_take_drop"),
             // V26-01: drawn over the studio or the home screen, they blocked every recipe after them in the v26 run.
             "library" to listOf("library_close"),
             "padlive_pick" to listOf("padlive_pick_close"),

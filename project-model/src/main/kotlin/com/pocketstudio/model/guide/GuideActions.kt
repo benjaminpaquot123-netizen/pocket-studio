@@ -120,7 +120,8 @@ object GuideActions {
      * with that option (refused for good when the action says so), its changes in the history as one
      * group ([GuideChange.id]). Unchanged when there is no such card or option; unchanged with a
      * [GuideOutcome.problem] when the option finds nothing to change or would go past the engine's
-     * long effects ([com.pocketstudio.model.longFxOverLimit]).
+     * long effects ([com.pocketstudio.model.longFxOverLimit]). T17-62: a card none of whose options has anything to
+     * change is passed over ([GuideStatus.SKIPPED]), its [GuideOutcome.problem] saying so.
      */
     fun tryApply(p: Project, cardId: String, optionId: String, at: Long, parcours: GuideParcours = GuideLibrary.forProject(p)): GuideOutcome {
         val card = cardOf(p, cardId, parcours) ?: return GuideOutcome(p)
@@ -134,7 +135,7 @@ object GuideActions {
         if (!action.edits && action.type != GuideAction.REFUSE && !isAlert(card.id) && p.guide.statusOf(card.id) == GuideStatus.DONE) return GuideOutcome(p)
         val keys = if (isAlert(card.id)) GuideFacts.of(p).list.firstOrNull { it.id == card.id.removePrefix("alert.") }?.tracks else null
         val edited = if (action.edits) perform(p, card, action, keys) ?: return GuideOutcome(p, tr("Plus de place pour une courbe : le morceau en a déjà 16.")) else p
-        if (action.edits && edited == p) return GuideOutcome(p, tr("Rien à changer ici : la piste n'a pas cet effet ou il est déjà réglé."))
+        if (action.edits && edited == p) return nothingToChange(p, card, option, at, parcours)
         edited.mixer.longFxOverLimit(p.mixer)?.let { return GuideOutcome(p, longFxLimitNotice(it)) }
         // The edit's own state (« Placer chaque piste » moves the measures with the faders), its baseline from before.
         val base = edited.guide.withBase(p, parcours)
@@ -147,6 +148,27 @@ object GuideActions {
         if (action.type == GuideAction.REFUSE) state = state.withRefusal(card.id, "", at)
         state = state.copy(seen = seenAfter(state.seen, p, edited, card))
         return GuideOutcome(edited.copy(guide = state))
+    }
+
+    /** Actions on the song's parts (its Breaks, its verses, the ends of its parts), not on a track's effects. */
+    private val ON_THE_SONG = setOf(GuideAction.SUBTRACT, GuideAction.CURVE, GuideAction.FILL, GuideAction.MUTE)
+
+    /**
+     * T17-62: [option] of [card] has nothing to change: said as it is (the part the song does not have, or the
+     * effect). When no other option of the card has either, the card is passed over: the Guide does not stay on
+     * it. An alert, one effect put aside or back, or a card
+     * the song's plan does not offer, is left as it is. « Ailleurs ? » does not count: reusing or copying is no step of the plan.
+     */
+    private fun nothingToChange(p: Project, card: GuideCard, option: GuideProposal, at: Long, parcours: GuideParcours): GuideOutcome {
+        val why = if (option.action.type in ON_THE_SONG) tr("Rien à changer ici : le morceau n'a pas la partie qu'il faut, ou c'est déjà fait.")
+        else tr("Rien à changer ici : la piste n'a pas cet effet ou il est déjà réglé.")
+        val another = card.proposals.any { o ->
+            o.id != option.id && !p.guide.refused(card.id, o.id) && o.action.edits && (o.action.type == GuideAction.BALANCE || perform(p, card, o.action)?.let { it != p } == true)
+        }
+        // A card that does not go with the song (no drums at all) is not a step the Guide would stay on.
+        val step = GuideFacts.of(p).let { facts -> card.applicable.all { facts.holds(it, card.target) } }
+        if (!step || another || isAlert(card.id) || isDynamic(option.id) || p.guide.statusOf(card.id).settled) return GuideOutcome(p, why)
+        return GuideOutcome(skip(p, card.id, at, parcours = parcours), why + " " + tr("Le Guide passe à la suite."))
     }
 
     /** Card [cardId] passed over (« Sauter »); [forever]: refused, never offered again. An alert is only put off (or refused). */

@@ -299,7 +299,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : la mélodie seule. C'est là que le rappeur se prépare (et que le producteur glisse sa signature, le « tag »).",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:lead"
         },
         {
           "id": "map_refrain",
@@ -317,7 +317,7 @@
         },
         {
           "id": "map_pre",
-          "text": "Écoute le Pré-refrain : sans kick ni 808, deux mesures juste avant le Refrain.",
+          "text": "Écoute le Pré-refrain : sans kick, sans 808 et sans accords, deux mesures juste avant le Refrain.",
           "why": "On retire le kick pour créer un manque.",
           "check": "listen",
           "listen": "parts:clap,hat,lead"
@@ -363,7 +363,7 @@
         },
         {
           "id": "make_pre",
-          "text": "À toi : crée le Pré-refrain à partir du Refrain : sans kick ni 808, pour 2 mesures juste avant chaque Refrain.",
+          "text": "À toi : crée le Pré-refrain à partir du Refrain : sans kick, sans 808 et sans accords, pour 2 mesures juste avant chaque Refrain.",
           "why": "Quand la 808 se tait deux mesures, tout le monde attend son retour : le Refrain tombe deux fois plus fort.",
           "check": "part:Pré-refrain:nokick+nobass",
           "spot": "song.parts",

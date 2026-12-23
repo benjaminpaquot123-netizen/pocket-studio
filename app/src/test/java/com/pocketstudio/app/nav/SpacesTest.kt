@@ -33,6 +33,7 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
+@com.pocketstudio.app.GardeTransverse
 class SpacesTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

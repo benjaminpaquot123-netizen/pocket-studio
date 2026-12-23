@@ -24,6 +24,7 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class CutLeftThumbD2Test : HumanTester("decoupe2") {
     override val remixTimeScale = 0.25
     private val app: Application get() = ApplicationProvider.getApplicationContext()

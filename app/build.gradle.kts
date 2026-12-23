@@ -5,6 +5,9 @@ import java.net.HttpURLConnection
 import java.net.URI
 import java.security.MessageDigest
 import java.util.zip.Inflater
+import org.gradle.api.internal.tasks.testing.JvmTestExecutionSpec
+import org.gradle.api.internal.tasks.testing.TestExecuter
+import org.gradle.api.internal.tasks.testing.TestResultProcessor
 
 plugins {
     alias(libs.plugins.android.application)
@@ -12,6 +15,35 @@ plugins {
     alias(libs.plugins.roborazzi)
     // Réglage 2: jar on the root buildscript classpath (build.gradle.kts).
     id("org.gradle.test-retry")
+}
+
+/**
+ * -Ptest.retry: keeps the reason of a test skipped by an assumption. Gradle (DefaultTestExecuter) knows test-retry's
+ * processor by its class name and hides the assumption failures from it (the plugin would rerun them), so the XML gets
+ * a bare <skipped/>. This executer sits between the two: the plugin still never sees an assumption, the report behind
+ * it does. Any other event goes through the plugin untouched, so a red test stays its business. Internals of Gradle and
+ * of the plugin: if one moves, the reflection fails and the job is red; if the reason is lost, tests-relances.py is red.
+ */
+class KeepAssumptionReason(private val gradle: TestExecuter<JvmTestExecutionSpec>) : TestExecuter<JvmTestExecutionSpec> {
+    override fun execute(spec: JvmTestExecutionSpec, retry: TestResultProcessor) {
+        val report = retry.javaClass.getDeclaredField("delegate").apply { isAccessible = true }.get(retry) as TestResultProcessor
+        gradle.execute(spec, object : TestResultProcessor by retry {
+            override fun failure(testId: Any, result: TestFailure) =
+                (if (result.details.isAssumptionFailure) report else retry).failure(testId, result)
+        })
+    }
+
+    override fun stopNow() = gradle.stopNow()
+
+    companion object {
+        /** Before the plugin's own first action, which wraps the executer it finds. */
+        @Suppress("UNCHECKED_CAST")
+        fun install(test: Test) {
+            val create = Test::class.java.getDeclaredMethod("createTestExecuter").apply { isAccessible = true }
+            val set = Test::class.java.getDeclaredMethod("setTestExecuter", TestExecuter::class.java).apply { isAccessible = true }
+            set.invoke(test, KeepAssumptionReason(create.invoke(test) as TestExecuter<JvmTestExecutionSpec>))
+        }
+    }
 }
 
 // CI passes the workflow run number so every build installs over the previous one.
@@ -147,7 +179,9 @@ android {
                         maxRetries.set(1)
                         maxFailures.set(10)
                         failOnPassedAfterRetry.set(false)
+                        failOnSkippedAfterRetry.set(true)
                     }
+                    it.doFirst { KeepAssumptionReason.install(this as Test) }
                     it.reports.junitXml.mergeReruns.set(true)
                 }
                 // Robolectric's Android jar from Google's Maven Central mirror: repo1.maven.org rate-limits it

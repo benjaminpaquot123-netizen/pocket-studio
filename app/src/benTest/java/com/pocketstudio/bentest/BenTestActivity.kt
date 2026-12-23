@@ -68,6 +68,7 @@ class BenTestActivity : ComponentActivity() {
         enableEdgeToEdge()
         // Lot MENU-TEST-1215 (M3): the first start of this version wipes the old reports and results, once.
         Robot.nettoyerUneFois(this)
+        garderJournal()
         Robot.look(this)
         reprendre(intent)
         setContent {
@@ -149,6 +150,13 @@ class BenTestActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         reprendre(intent)
+    }
+
+    /** L-B4b: back after the app stopped in a test: its journal is kept for the report (never while a test runs: it did not stop). */
+    private fun garderJournal() {
+        val garde = java.io.File(Robot.dir(this), "journal-avant.txt")
+        Rapport.journalDAvant = { lines -> Reprise.journalGarde(garde, lines) }
+        if (!Robot.etat.value.running) runCatching { Reprise.garderJournal(garde, Robot.carnet(this).lines()) { com.pocketstudio.app.report.AppLog.previous(filesDir) } }
     }
 
     /** Relaunched by the run's guard after the app died in a step ([Garde]): the run picks up by itself, the next step reopening the studio. */
@@ -314,6 +322,7 @@ fun BenTestScreen(
                             color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_retest_aide"),
                         )
                     }
+                    AnnoncePolice(coches.filterValues { it }.keys.toSet())
                     val n = coches.count { it.value }
                     Button(
                         onClick = { actions.startRetest(coches.filterValues { it }.keys.toSet()); liste = false },
@@ -488,6 +497,7 @@ private fun Accueil(
                 "Avant : chargeur branché, volume à moitié. Le robot ne joue que ce qui est écrit sur le bouton.",
                 color = Neon.TextSecondary, modifier = Modifier.testTag("bentest_controler_prepa"),
             )
+            AnnoncePolice()
             Button(
                 onClick = { actions.startRetest(jamais) }, enabled = jamais.isNotEmpty(),
                 modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(top = 8.dp).testTag("bentest_jamais"),
@@ -547,6 +557,16 @@ private fun Accueil(
             }
         }
     }
+}
+
+/**
+ * V25-07: said before any run, the tests the phone's font leaves grey ([ids], null: all the home can launch); nothing
+ * with the big font. The font is read where [ScenariosTour10] reads it, so the two never disagree.
+ */
+@Composable
+private fun AnnoncePolice(ids: Set<String>? = null) {
+    val texte = ScenariosTour10.annoncePolice(android.content.res.Resources.getSystem().configuration.fontScale, ids) ?: return
+    Text(texte, color = Neon.Amber, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp).testTag("bentest_police"))
 }
 
 /** One line of « Autres tests »: its name and what it does, short. */

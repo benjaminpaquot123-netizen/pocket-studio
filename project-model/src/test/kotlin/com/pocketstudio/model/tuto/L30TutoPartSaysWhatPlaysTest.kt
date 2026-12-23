@@ -32,4 +32,22 @@ class L30TutoPartSaysWhatPlaysTest {
         assertTrue("the mix's landmarks step", ref.isNotEmpty())
         for (t in ref) assertTrue(t, "cordes" !in t && "cloche" !in t && "« Accords »" in t && "« Mélodie »" in t)
     }
+
+    /** TUTOA-41: a Pré-refrain or a Pont that says « sans … » and loses the chords too says so, heard and made, in the 37 tutos. */
+    @Test
+    fun aPartWithoutItsChordsSaysSo() {
+        val bad = ArrayList<String>()
+        for (style in TutoCourse.STYLES) {
+            val chords = "pad" in TutoCourse.of(style)!!.lines
+            val steps = TutoCourse.of(style)!!.chapters.flatMap { it.steps }
+            for (id in listOf("pre", "pont")) {
+                val made = steps.firstOrNull { it.id == "make_$id" } ?: continue
+                val keep = made.keep.split(',').map { it.trim() }
+                if (!chords || "pad" in keep) continue
+                for (s in listOfNotNull(steps.firstOrNull { it.id == "map_$id" }, made))
+                    if (("sans" in s.text || "plus de" in s.text) && "accords" !in s.text) bad += "$style ${s.id}: ${s.text}"
+            }
+        }
+        assertTrue("${bad.size} texts forget the chords:\n" + bad.joinToString("\n"), bad.isEmpty())
+    }
 }

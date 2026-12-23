@@ -1,1 +1,8 @@
-{}
+{
+  "La suite est sur %s": "接下来在 %s",
+  "La suite est dans la mesure %d": "接下来在第 %d 小节",
+  "La démo garde la main.": "演示正在操作。",
+  "Le tuto demande : %1$s · %2$s.": "教程要求：%1$s · %2$s。",
+  "Longueurs posées, en mesures : %s.": "已设好长度（小节数）：%s。",
+  "actuelle": "当前"
+}

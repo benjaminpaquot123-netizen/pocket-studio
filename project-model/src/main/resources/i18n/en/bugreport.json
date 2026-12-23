@@ -11,7 +11,6 @@
   "Ajouter une capture": "Add a screenshot",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "%1$d / %2$d pictures added. “Take a screenshot”: go to the screen to show, then tap 📸.",
   "%1$d / %2$d images : c'est le maximum.": "%1$d / %2$d pictures: that's the maximum.",
-  "Joindre le projet": "Attach the project",
   "« %s » : le fichier du morceau, sans ses sons": "“%s”: the song's file, without its sounds",
   "Ce qui sera envoyé": "What will be sent",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "Nothing leaves on its own: “Share” opens Android's menu and you choose who gets it.",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "The last %1$d screens and gestures, and %2$d errors",
   "Le rapport du plantage de la dernière fois": "The report of last time's crash",
   "Captures d'écran : %d": "Screenshots: %d",
-  "Le projet « %s » (sans ses sons)": "The project “%s” (without its sounds)",
   "La capture n'a pas marché.": "The screenshot didn't work.",
   "Une image n'a pas pu être ajoutée.": "A picture could not be added.",
   "Rapport de bug": "Bug report",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "The report could not be prepared.",
   "Voir le rapport tel qu'il partira": "See the report as it will be sent",
   "Masquer le rapport": "Hide the report",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "The open project's name and settings (style, tempo, position)",
   "%d images au plus : les autres ne sont pas ajoutées.": "%d pictures at most: the others are not added."
 }

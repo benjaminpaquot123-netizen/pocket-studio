@@ -139,9 +139,19 @@ fun Project.remixSteps(seconds: Double = remix.seconds): Int {
  * The stems' frame (at [rate], of the copy the engine plays: [playRatio] times the song's length)
  * heard on the transport's first step when playback starts on song step [fromStep]: the song comes in
  * on [Remix.atStep], so it is negative (silence first) when playback starts before that step.
+ *
+ * While the copy at the project's tempo is still being made the original plays ([playRatio] 1): the
+ * place is then the one the copy will have, told in the original's frames. The engine scales a place
+ * inside the song by the copy's length when the copy lands (StemPlayer::install), and keeps a wait
+ * before the song as it is, a time.
  */
 fun Project.remixStemStart(rate: Int, playRatio: Double, fromStep: Int): Long {
     val sixteenth = if (tempoBpm > 0) 15.0 / tempoBpm * rate else 0.0
+    val toCome = remix.stretchFor(tempoBpm)
+    if (playRatio == 1.0 && toCome != 1.0 && toCome in 0.5..2.0) {  // a copy is on its way
+        val place = remix.startFrame(rate) * toCome + (fromStep.toLong() - remix.atStep) * sixteenth
+        return Math.round(if (place > 0) place / toCome else place)
+    }
     return Math.round(remix.startFrame(rate) * playRatio + (fromStep.toLong() - remix.atStep) * sixteenth)
 }
 

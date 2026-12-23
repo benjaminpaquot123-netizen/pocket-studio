@@ -46,6 +46,15 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         return act("touche ${where!!.first} ${where.second}")
     }
 
+    /** Looks again until [done]; what the app does in the background takes longer under load. */
+    private fun waitFor(what: String, seconds: Int = 60, done: () -> Boolean) {
+        val until = System.currentTimeMillis() + seconds * 1_000L
+        while (!done()) {
+            assertTrue("$what never came\n" + screenLines().joinToString("\n"), System.currentTimeMillis() < until)
+            act("attends 0.5")
+        }
+    }
+
     /**
      * Brings the node tagged [tag] into the screen's middle part (a swipe at a time, at [x]: the
      * screen's edge by default, the middle for a list whose edge does not scroll), then its middle.
@@ -266,9 +275,10 @@ class HumanLucasBugsTest : HumanTester("lucas-bugs") {
         tap(reach("wizard_style_boom_bap"), "the Boom bap card")
         tap(reach("wizard_style_choose_boom_bap"), "Choisir ce style")
         tap(reach("wizard_create_now"), "Créer tout de suite avec les choix conseillés")
-        act("attends 3")
-        val said = screenLines().joinToString("\n")
-        assertTrue(said, "pas pu être lu" in said && "Kick 1" in said)
+        waitFor("« pas pu être lu »") { screenLines().any { "pas pu être lu" in it } }
+        // The message alone: until the song is saved, the top bar says « Boom bap » too.
+        val said = screenLines().filter { "pas pu être lu" in it }.joinToString("\n")
+        assertTrue(said, "Kick 1" in said)
         assertEquals(said, 1, said.split("« Boom bap »").size - 1)
         assertTrue(said, "Boom bap · Boom bap" !in said)
     }

@@ -245,7 +245,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : les stabs et le clic, sans kick ni basse.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:pad,perc"
         },
         {
           "id": "map_refrain",

@@ -12,6 +12,7 @@ import java.io.File
  *    with no button is either wired or listed here with its reason);
  *  - every command id NativeEngine declares is used by one of its functions (no orphan id).
  */
+@com.pocketstudio.app.GardeTransverse
 class AppContractsTest {
     private val engineH = File("../engine/src/main/cpp/core/Engine.h").readText()
     private val nativeEngine = File("../engine/src/main/java/com/pocketstudio/engine/NativeEngine.kt").readText()

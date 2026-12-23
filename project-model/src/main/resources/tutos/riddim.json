@@ -268,10 +268,10 @@
         },
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : la nappe sombre, presque seule.",
+          "text": "Écoute l'Intro : la nappe sombre et les charleys.",
           "why": "L'Intro installe une ambiance inquiétante avant le choc.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:hat,pad"
         },
         {
           "id": "map_montee",

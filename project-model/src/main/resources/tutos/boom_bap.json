@@ -283,7 +283,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : la boucle seule, comme le disque qu'on vient de poser.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:pad"
         },
         {
           "id": "map_couplet",

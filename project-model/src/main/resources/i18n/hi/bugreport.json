@@ -11,7 +11,6 @@
   "Ajouter une capture": "एक स्क्रीनशॉट जोड़ो",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "%1$d / %2$d तस्वीरें जुड़ीं। “स्क्रीनशॉट लो”: जो स्क्रीन दिखानी है वहाँ जाओ, फिर 📸 टैप करो।",
   "%1$d / %2$d images : c'est le maximum.": "%1$d / %2$d तस्वीरें: यही मैक्सिमम है।",
-  "Joindre le projet": "प्रोजेक्ट जोड़ो",
   "« %s » : le fichier du morceau, sans ses sons": "“%s”: गाने की फ़ाइल, उसके साउंड के बिना",
   "Ce qui sera envoyé": "क्या भेजा जाएगा",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "कुछ अपने आप नहीं जाता: “शेयर करो” Android का मेन्यू खोलता है और तुम चुनते हो किसे भेजना है।",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "आख़िरी %1$d स्क्रीन और जेस्चर, और %2$d एरर",
   "Le rapport du plantage de la dernière fois": "पिछली बार के क्रैश की रिपोर्ट",
   "Captures d'écran : %d": "स्क्रीनशॉट: %d",
-  "Le projet « %s » (sans ses sons)": "प्रोजेक्ट “%s” (उसके साउंड के बिना)",
   "La capture n'a pas marché.": "स्क्रीनशॉट नहीं हो पाया।",
   "Une image n'a pas pu être ajoutée.": "एक तस्वीर नहीं जुड़ सकी।",
   "Rapport de bug": "बग रिपोर्ट",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "रिपोर्ट तैयार नहीं हो सकी।",
   "Voir le rapport tel qu'il partira": "रिपोर्ट वैसे देखो जैसे भेजी जाएगी",
   "Masquer le rapport": "रिपोर्ट छिपाओ",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "खुले प्रोजेक्ट का नाम और सेटिंग्स (स्टाइल, टेम्पो, पोज़िशन)",
   "%d images au plus : les autres ne sont pas ajoutées.": "ज़्यादा से ज़्यादा %d तस्वीरें: बाकी नहीं जोड़ी जातीं।"
 }

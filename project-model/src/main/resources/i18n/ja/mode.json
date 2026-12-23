@@ -1,6 +1,6 @@
 {
   "Simple ou Pro ?": "シンプル？プロ？",
-  "Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.": "モードでチュートリアルのレベルも決まります。上のバッジでいつでもモードを変えられます。",
+  "Le mode choisit aussi le niveau du tuto. Tu pourras changer de mode à tout moment avec la pastille en haut.": "モードでチュートリアルのレベルも決まります。画面上部のボタンでいつでもモードを変えられます。",
   "Ton dernier choix": "前回の選択",
   "Pour débuter : %d onglets, de gros boutons et des mots de tous les jours.": "はじめての人に：%dつのタブ、大きなボタン、ふだんの言葉。",
   "Pour aller loin : tous les outils, structure, sons, mix et live.": "もっと深く：すべてのツール、構成、音、ミックス、ライブ。",
@@ -15,7 +15,6 @@
   "Pro : tous les outils": "プロ：すべてのツール",
   "Séparation des pistes : batterie, basse, voix et le reste.": "トラック分離：ドラム、ベース、ボーカル、その他。",
   "La basse qui couine de l'acid house. Touche « Écris-moi une ligne », puis touche une case pour changer sa note.": "アシッドハウスのキュンと鳴くベース。「ラインを書いて」をタップして、マスをタップすると音を変えられます。",
-  "La basse qui couine de l'acid house, case par case": "アシッドハウスのキュンと鳴くベースを、1マスずつ",
   "Écris-moi une ligne": "ラインを書いて",
   "Nombre de notes": "音の数",
   "Plus fort": "強く",

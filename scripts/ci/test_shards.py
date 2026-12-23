@@ -4,7 +4,9 @@
 A test class whose @Test methods all come from a base class of the project (the four TutoJourney seats and 97
 others, 101 classes on 2026-12-16) holds no « Lorg/junit/Test; » in its own class file: the plan must still list it in expected.txt, so
 « Every class ran once » sees it run. Abstract classes and interfaces never run on their own."""
+import importlib.util
 import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -89,6 +91,66 @@ class ScanInheritedTest(unittest.TestCase):
         self.put("com/x/PlainTest", holds_test=True)
         expected, _ = self.plan()
         self.assertEqual(expected, ["com.x.PlainTest"])
+
+
+def load_shards():
+    spec = importlib.util.spec_from_file_location("shards", os.path.join(ROOT, "scripts", "ci", "shards.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class DurationsOnceTest(unittest.TestCase):
+    """DUREES-DOUBLE (lot « banc-fusion »): a class played again, by « Rerun failed jobs » (a second tests-shard-*
+    artifact) or inside its job (-Ptest.retry), weighs one run in the shards' split."""
+
+    XML = os.path.join("app", "build", "test-results", "testDebugUnitTest")
+
+    def setUp(self):
+        self.shards = load_shards()
+        self.run_dir = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.run_dir, True)
+
+    def suite(self, artifact, name, seconds, cases=""):
+        folder = os.path.join(self.run_dir, artifact, self.XML)
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, f"TEST-{name}.xml"), "w", encoding="utf-8") as f:
+            f.write(f'<testsuite name="{name}" tests="1" skipped="0" failures="0" errors="0" time="{seconds}">{cases}</testsuite>')
+
+    def totals(self):
+        return self.shards.run_totals(self.run_dir)
+
+    def test_a_shard_played_again_counts_its_last_attempt_only(self):
+        self.suite("tests-shard-1-essai-1", "com.x.ATest", 10.0)
+        self.suite("tests-shard-1-essai-2", "com.x.ATest", 12.0)
+        self.suite("tests-shard-1-essai-10", "com.x.ATest", 11.0)
+        self.suite("tests-shard-2-essai-1", "com.x.BTest", 5.0)
+        self.assertEqual(self.totals(), {"com.x.ATest": 11.0, "com.x.BTest": 5.0})
+
+    def test_the_nested_classes_still_add_up(self):
+        for attempt, seconds in ((1, 3.0), (2, 4.0)):
+            self.suite(f"tests-shard-1-essai-{attempt}", "com.x.ATest", seconds)
+            self.suite(f"tests-shard-1-essai-{attempt}", "com.x.ATest$Inner", seconds)
+        self.assertEqual(self.totals(), {"com.x.ATest": 8.0})
+
+    def test_an_attempt_cut_short_keeps_what_the_first_one_measured(self):
+        self.suite("tests-shard-1-essai-1", "com.x.ATest", 3.0)
+        self.suite("tests-shard-1-essai-1", "com.x.BTest", 7.0)
+        self.suite("tests-shard-1-essai-2", "com.x.ATest", 4.0)
+        self.assertEqual(self.totals(), {"com.x.ATest": 4.0, "com.x.BTest": 7.0})
+
+    def test_an_artifact_without_its_attempt_is_still_read(self):
+        self.suite("tests-shard-1", "com.x.ATest", 3.0)
+        self.assertEqual(self.totals(), {"com.x.ATest": 3.0})
+
+    def test_a_test_rerun_inside_its_job_counts_once(self):
+        # As Gradle 9.8.1 and test-retry 1.6.6 write it (mergeReruns): the suite's time holds both runs, the case's one.
+        self.suite("tests-shard-1-essai-1", "com.x.ATest", 10.9,
+                   '<testcase name="red" classname="com.x.ATest" time="3.0"><failure message="no"/><rerunFailure message="no"/></testcase>'
+                   '<testcase name="good" classname="com.x.ATest" time="0.5"/>'
+                   '<testcase name="flaky" classname="com.x.ATest" time="2.0"><flakyFailure message="late"/></testcase>'
+                   '<testcase name="crash" classname="com.x.ATest" time="0.1"><flakyError message="late"/></testcase>')
+        self.assertAlmostEqual(self.totals()["com.x.ATest"], 5.8)
 
 
 if __name__ == "__main__":

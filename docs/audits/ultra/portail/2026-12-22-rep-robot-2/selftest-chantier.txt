@@ -1,0 +1,1439 @@
+T4-19 : « corrigé », commit d3eccff introuvable
+T4-01 : « corrigé », commit c423455d introuvable
+T4-17 : « corrigé », commit ffd58ce introuvable
+T5-Cc-27 : « corrigé », commit 0d049be introuvable
+T5-Cd-83 : « corrigé », commit f3c283e introuvable
+T5-Cd-68 : « corrigé », commit f3c283e introuvable
+T5-Cc-41a : « corrigé », commit f3c283e introuvable
+T5-Ca-14 : garde_id T5-DEFI-COULEURS porté par aucune de ses preuves (@KnownDefect("T5-DEFI-COULEURS") ou test moteur known_defect_t5_defi_couleurs)
+T5-Ad-13 : verdict « banc » sans garde Bench*
+T5-Ec-28 : « corrigé », commit e0be831a introuvable
+T5-Cc-30 : « corrigé », commit 2e6e828 introuvable
+T5-Ca-1 : verdict « appli » dont la preuve n'est ni @KnownDefect ni un essai ❌ daté (un test vert ne prouve pas un défaut ouvert)
+T5-Fa-11 : « corrigé », commit 88e36490 introuvable
+T5-Aa-43 : « corrigé », commit 88e36490 introuvable
+T5-Fc-8 : « corrigé », commit ffd58ce introuvable
+T5-Ec-61 : « corrigé », commit 2e6e828 introuvable
+T5-Ca-32 : « corrigé », commit 0f5efde introuvable
+T5-Ed-40 : « corrigé », commit 9aaaccf8 introuvable
+T5-Ab-27 : « corrigé », commit 87b6693 introuvable
+T5-Ab-27 : « corrigé », commit 2e650ca introuvable
+T5-Ed-11 : « corrigé », commit e6531060 introuvable
+T5-DEFI-TENDANCE : garde_id T5-DEFI-TENDANCE porté par aucune de ses preuves (@KnownDefect("T5-DEFI-TENDANCE") ou test moteur known_defect_t5_defi_tendance)
+T5-DEFI-TENDANCE : « corrigé » absent de base.tsv (padlive_challenge|padlive_challenge_go|incompris)
+T5-DEFI-ECOUTE : garde_id T5-DEFI-ECOUTE porté par aucune de ses preuves (@KnownDefect("T5-DEFI-ECOUTE") ou test moteur known_defect_t5_defi_ecoute)
+T5-DEFI-ECOUTE : « corrigé » absent de base.tsv (padlive_challenge|padlive_challenge_listen|rien)
+T5-PADRETRIG : « corrigé », commit 16f520d7 introuvable
+T5-AUTO-OPTION : « corrigé », commit a53e385e introuvable
+T5-VOIR-REGLAGE : garde_id CACHE-B20 porté par aucune de ses preuves (@KnownDefect("CACHE-B20") ou test moteur known_defect_cache_b20)
+T5-VOIR-REGLAGE : « corrigé » absent de base.tsv (mixer_automation|auto_show|reglage-hors-vue)
+D17 : verdict « appli » sans preuve (ni test sans banc existant, ni essai ❌ daté)
+D17 : « corrigé » absent de base.tsv (tuto_kit_download|kit|telechargement)
+957cdfde5 « vert: the report says how the phone opened the sound output » : vert sans rouge du même test avant lui
+cbd1416c1 « vert: the sound output ramps in and out instead of stepping (pop) » : vert sans rouge du même test avant lui
+ce88df050 « vert: keep the grown output buffer when the same setting is sent again » : vert sans rouge du même test avant lui
+4e0199609 « vert: tuto journey plays softer hits wherever a step's words ask them » : vert sans rouge du même test avant lui
+b38441e86 « vert: tuto journey scrolls to a soft cell off the screen before its lo » : vert sans rouge du même test avant lui
+81ef761a1 « vert: tuto journey softens off-screen cells through the hit's force » : vert sans rouge du même test avant lui
+40a577b2a « vert: self-test real list no longer needs a @KnownDefect once all are  » : vert sans rouge du même test avant lui
+3fde47e46 « vert: mo28 cut pieces list fades out while more pieces wait below » : vert sans rouge du même test avant lui
+bf8d46d7c « vert: mo26 cut screen says « Mesures » in full in the simple mode » : vert sans rouge du même test avant lui
+978aa2392 « vert: MISC-24 the tuner's title is said in every language » : vert sans rouge du même test avant lui
+49792fb76 « vert: A4-L5, mo25 a sound tile reads its name and subtitle in full at  » : vert sans rouge du même test avant lui
+73ab938ef « vert: mo6 mo7 a cut chip row shows an arrow at its cut end » : vert sans rouge du même test avant lui
+719b97b23 « vert: mo6 mo7 a cut sideways row draws a chevron at its cut end » : vert sans rouge du même test avant lui
+d2ab5fac4 « vert: tour 10 fix checks test import » : vert sans rouge du même test avant lui
+45b22fe9a « vert: G-5 MISC-16 help labels never on their own control, Rhythm tab s » : vert sans rouge du même test avant lui
+c6271b2a3 « vert: A4-G6 F105-reste solo banner keeps +n, part name reads whole at  » : vert sans rouge du même test avant lui
+58e57de87 « vert: V10 space bar keeps every tab's name under 52 dp » : vert sans rouge du même test avant lui
+fd7fc45c8 « vert: mo16 MISC-05 mode badge wraps whole, card words shrink, Fermer s » : vert sans rouge du même test avant lui
+88cf74aaa « vert: MISC-13 Plus list in landscape shows the scroll hint » : vert sans rouge du même test avant lui
+7f2a41d0d « vert: mo16 mode card keeps intrinsic sizes on tablets » : vert sans rouge du même test avant lui
+071387e4e « vert: mo16 mode card gives its own intrinsic heights, tablet cards sta » : vert sans rouge du même test avant lui
+c34ec1a25 « vert: techno Pro ghost clap says the long press on its cell and « Forc » : vert sans rouge du même test avant lui
+9ee9a9ea2 « vert: projects list no longer held in Coquille2 » : vert sans rouge du même test avant lui
+5fde8718f « vert: T10-MOTS lexicon (morceau, Partager), Remix tempo line, stem col » : vert sans rouge du même test avant lui
+0666fc19e « vert: G1 the portal writes each refusal and each entry in the failure  » : vert sans rouge du même test avant lui
+45cfa7ffa « vert: G5 the queue refuses to start on a late EN-COURS.md ledger (from » : vert sans rouge du même test avant lui
+f9ade6508 « vert: G8 ci-attente.sh waits for a commit's CI and plays paquet-verifi » : vert sans rouge du même test avant lui
+50d46917c « vert: G9 boost mode needs a dated « boost: actif » line in EN-COURS.md » : vert sans rouge du même test avant lui
+8df305b2f « vert: G10 the seat exit check refuses a seat with no verdict of its mi » : vert sans rouge du même test avant lui
+ca35157d6 « vert: G12 a release build outside CI needs Benjamin's dated request in » : vert sans rouge du même test avant lui
+d8cfcdf9a « vert: G3 G4 G6 G11 G15 pre-flight guards (open lots, file list, audio  » : vert sans rouge du même test avant lui
+8ff691f03 « vert: G13 plan-couvre.py checks the plan covers retours, known defects » : vert sans rouge du même test avant lui
+d3f7d4df4 « vert: G16 shards check refuses a skip outside the dated known list » : vert sans rouge du même test avant lui
+2ec049a7f « vert: G16 known classes may skip more by assumption, a new @Ignore is  » : vert sans rouge du même test avant lui
+cfb997609 « vert: G1 the queue tolerates the refusal rows left in the registry » : vert sans rouge du même test avant lui
+bfd2ce482 « vert: projects list no longer held in Coquille2 » : vert sans rouge du même test avant lui
+d5ee9a4c8 « vert: mo4-esp, technical words on the Plus page (catalog cleanup pendi » : vert sans rouge du même test avant lui
+873f0a196 « vert: acid header keeps title and notation chip on one line at 100 % ( » : vert sans rouge du même test avant lui
+492974d4b « vert: selftest runs test_release_demandee and places test_pre_vol (SEL » : vert sans rouge du même test avant lui
+fea211846 « vert: mo25 marquee cut, top bar captures re-recorded » : vert sans rouge du même test avant lui
+41ffa5be9 « vert: Pad Live names keep clear of the corner word (mo11+mo13 follow-u » : vert sans rouge du même test avant lui
+3cb159b7b « vert: share sheet test reads the song's rename line » : vert sans rouge du même test avant lui
+bb1e21ceb « vert: share hint wraps under a large title, captures » : vert sans rouge du même test avant lui
+29061964d « vert: N13 map energy curve runs with its blocks right to left » : vert sans rouge du même test avant lui
+f00e3f66e « vert: SWIPE a swipe on the folded panel stays on it » : vert sans rouge du même test avant lui
+7c8384ac5 « vert: tuto panel sheds over the cells on arrival only, read on stays w » : vert sans rouge du même test avant lui
+904f002b4 « vert: squeezed tuto panel keeps « Je le fais » under its compact row » : vert sans rouge du même test avant lui
+da9733ba1 « vert: FIN-1 FIN-2 FIN-4 tuto texts fit, count the demo's cells, keep t » : vert sans rouge du même test avant lui
+ec4221496 « vert: FIN-4 readability budget follows the shorter texts » : vert sans rouge du même test avant lui
+aa3d30964 « vert: N6 the journey taps the screen's single « Copier » » : vert sans rouge du même test avant lui
+4fb5e721a « vert: mo11 Uitdaging whole in the lying Live side column » : vert sans rouge du même test avant lui
+566d1e323 « vert: welcome guide test opens Aide by the thumb bar's ⋮ (MISC-07) » : vert sans rouge du même test avant lui
+4c41e87c5 « vert: CAP-INSTAB audio pages shots press without a finger's light » : vert sans rouge du même test avant lui
+d97e8feb6 « vert: synthwave example keeps the tom roll out of its Couplet » : vert sans rouge du même test avant lui
+2da4e3e78 « vert: tablet project-switch step says what « Mes projets » held when i » : vert sans rouge du même test avant lui
+8f4c700ff « vert: B1 a wrong note beside the dotted ones is crossed out and Copier » : vert sans rouge du même test avant lui
+ccecb7914 « vert: B2 going to a step left takes the screen to its place and closes » : vert sans rouge du même test avant lui
+d9485ae0b « vert: Montre-moi lights as many tom cells as the step asks » : vert sans rouge du même test avant lui
+e26bcd814 « vert: the key sheet says nothing done while Show me shows the key » : vert sans rouge du même test avant lui
+8e43a4fbb « vert: the step counter says which part of a two-part step the words ar » : vert sans rouge du même test avant lui
+c158faa1f « vert: the ready step no longer says the style's kit is loaded after «  » : vert sans rouge du même test avant lui
+093462503 « vert: the notes-left line over the roll keeps its height as notes are  » : vert sans rouge du même test avant lui
+12432b1cc « vert: the tuto panel stays folded on the next steps after « Je le fais » : vert sans rouge du même test avant lui
+974317a8b « vert: a row of the grid is in sight when the step is reached » : vert sans rouge du même test avant lui
+4b490308a « vert: G4 a part added at the end goes before the ending » : vert sans rouge du même test avant lui
+e1155b64a « vert: G5 the limiter chip, the fold and the line agree in M4A and FLAC » : vert sans rouge du même test avant lui
+e08196a94 « vert: a tall part row no longer pushes the add-part buttons from under » : vert sans rouge du même test avant lui
+4cd6bf5cb « vert: the new-curve note stays over the curve at the first stroke (T11 » : vert sans rouge du même test avant lui
+b2d8c06a8 « vert: damaged pack message test follows the November recipes » : vert sans rouge du même test avant lui
+36d18a95c « vert: listening tools review fixes (render lock, piste as text, stale  » : vert sans rouge du même test avant lui
+0610286f0 « vert: keep the default-sounds KDoc indented » : vert sans rouge du même test avant lui
+9f455b277 « vert: kick punch measures the blank project's kick from a kick-only re » : vert sans rouge du même test avant lui
+401850041 « vert: kick buried in 7 styles (phonk 4.28 dB, pop 4.47, liquid_dnb 4.4 » : vert sans rouge du même test avant lui
+4ebb17fbc « vert: new song page capture with dubstep » : vert sans rouge du même test avant lui
+cf9821a63 « vert: new song page captures with dubstep » : vert sans rouge du même test avant lui
+9df6e18ad « vert: default sounds from sons-packs-9 (D4); S3 variety test » : vert sans rouge du même test avant lui
+3271889f3 « vert: tuto readability ratchet » : vert sans rouge du même test avant lui
+10305dfe3 « vert: a medium (~3 min) length is offered and the empty start offers a » : vert sans rouge du même test avant lui
+ce6d31ee3 « vert: saved word no longer steals the projects touch (revert P-g12 att » : vert sans rouge du même test avant lui
+4dcac7206 « vert: empty-start style menu scaled, says morceau, style name from a c » : vert sans rouge du même test avant lui
+c4a37ee65 « vert: only « ▶ cette partie » plays a long part's whole song row » : vert sans rouge du même test avant lui
+e9fb0f793 « vert: drop orphan share repeats key » : vert sans rouge du même test avant lui
+28901d459 « vert: drop removed repeats key from share words test » : vert sans rouge du même test avant lui
+1ca3fc690 « vert: jungle break sits 6 dB under its kick (loop db -12) » : vert sans rouge du même test avant lui
+5a59ade7a « vert: rhythm head leaves the grid in sight at 200 % in a Pro tutorial  » : vert sans rouge du même test avant lui
+56dcb686c « vert: part sheet closing, remove confirm and build-up parts in journey » : vert sans rouge du même test avant lui
+a62a8c172 « vert: mixer effects badge seen 24 dp and self-explained (census mixerM » : vert sans rouge du même test avant lui
+a2398d013 « vert: sheet cancel closes again » : vert sans rouge du même test avant lui
+0a8397625 « vert: part sheet bar +/×2, C1 message, Couplet choice, song rows group » : vert sans rouge du même test avant lui
+b90a0ac2e « vert: captures of the part sheet (×2), song rows and moves » : vert sans rouge du même test avant lui
+120389c57 « vert: shards.py check counts and names :project-model:test reds » : vert sans rouge du même test avant lui
+0969a878b « vert: FIX-CM D1-D4 plural-free fold label, help patterns, sheet scroll » : vert sans rouge du même test avant lui
+43e305702 « vert: Indonesian part length buttons say « birama » » : vert sans rouge du même test avant lui
+b6f35d510 « vert: whole grid cells above the tuto panel (fr, ja, ar, 360 dp, 200 % » : vert sans rouge du même test avant lui
+44a51a0a6 « vert: no dark gap in « Simple ou Pro ? » » : vert sans rouge du même test avant lui
+ee1d210fb « vert: top position keeps « mes. » when no size fits its height » : vert sans rouge du même test avant lui
+964389182 « vert: ps_live/ps_render configure fetches missing engine submodules » : vert sans rouge du même test avant lui
+1dcf98a71 « vert: project-model results in tests-shard artifact; robolectric cache » : vert sans rouge du même test avant lui
+e8a38e6ab « vert: song clock and chords strip above the parts, same chords on one  » : vert sans rouge du même test avant lui
+85e8f5dbb « vert: S4 « Tous les pads » stays beside a step head of two whole lines » : vert sans rouge du même test avant lui
+402f9d230 « vert: B1 tour 9 L4/L15/L5b captures kept under app/screenshots, compar » : vert sans rouge du même test avant lui
+6af6fcee9 « vert: BenStudio Test v18, the robot gets back up » : vert sans rouge du même test avant lui
+b25e7c789 « vert: the typed song name also names « J'apprends » and « Fais-moi un  » : vert sans rouge du même test avant lui
+694f730f1 « vert: an empty song saved before the new kick is thrown away, not tras » : vert sans rouge du même test avant lui
+40c449592 « vert: LayoutScan CUT at real size, NATIVE only, both reasons, across i » : vert sans rouge du même test avant lui
+4986452fe « vert: bench says what it skips and does not pay the still wait twice ( » : vert sans rouge du même test avant lui
+29449adb9 « vert: seat sees how many notes the grid draws (LOT-SESSION-SYNTH-2) » : vert sans rouge du même test avant lui
+db8959878 « vert: permission dialogs speak the seat's language (LOT-ULTRA-P0-A-1) » : vert sans rouge du même test avant lui
+76b37b3bd « vert: three-touch rule checked for brick copy, Remix cell, cut, chords » : vert sans rouge du même test avant lui
+adc785b83 « vert: a busy worker holds the first wait again, only the next one skip » : vert sans rouge du même test avant lui
+c8ec2f20a « vert: bench waits for a calm after work was seen (REV-260) » : vert sans rouge du même test avant lui
+c94fba371 « vert: placePunch tested on the bench's microphone; timeline waits the  » : vert sans rouge du même test avant lui
+783dc4b06 « vert: a stopped blink is back at 1 where it is still drawn, tested in  » : vert sans rouge du même test avant lui
+64e3a5f68 « vert: the test waits for the journal and the closing saves before reop » : vert sans rouge du même test avant lui
+5ee18775d « vert: commitQuietEdits, redo and AutoTempo edges have mutant-killing t » : vert sans rouge du même test avant lui
+750c2520a « vert: lazy-list prefetch off the pausable composition (closing never c » : vert sans rouge du même test avant lui
+366588774 « vert: L03 delivery checks (R8 mapping on every Release, preview per br » : vert sans rouge du même test avant lui
+47fd4e694 « vert: benches build ps_render and export the real song by default (LOT » : vert sans rouge du même test avant lui
+791f2d2e3 « vert: nightly audit-chaos job runs scripts/audit-emulator.sh on the de » : vert sans rouge du même test avant lui
+7e8595955 « vert: tuto arrows keep their words at 200 % without squeezing the main » : vert sans rouge du même test avant lui
+6ffec804d « vert: the tuto's Drop keeps the assistant's mids (LOT-AUDIT-1-3) » : vert sans rouge du même test avant lui
+1c7e01db2 « vert: EC-41 live bench plays the lead alone and reports its level » : vert sans rouge du même test avant lui
+15f6cc3b8 « vert: LOT-ULTRA-P0-A-5 fabrique-sieges refuses a one-language round » : vert sans rouge du même test avant lui
+9898b5849 « vert: REV-157 ps_live counts valloc and pvalloc in the callback » : vert sans rouge du même test avant lui
+e9485aba9 « vert: Mes projets' short header keeps whole names at 130 % and imports » : vert sans rouge du même test avant lui
+99dc65efc « vert: 808 woken after sleep » : vert sans rouge du même test avant lui
+4b5c8f933 « vert: saturator compensation glides » : vert sans rouge du même test avant lui
+6936b2acf « vert: trance, hard techno and gabber break too close to the drop (L16, » : vert sans rouge du même test avant lui
+a9d6db931 « vert: REV-185 hard techno break keeps its hats, trance break test expe » : vert sans rouge du même test avant lui
+91522abad « vert: REV-185 trance break keeps its hats too (a break keeps two layer » : vert sans rouge du même test avant lui
+d4c0eb6f0 « vert: REV-185 gabber break keeps its hats too » : vert sans rouge du même test avant lui
+82aa0d0da « vert: translate the fitted pad layers hint (I18nCatalogTest) » : vert sans rouge du même test avant lui
+6e94e61e8 « vert: the ending scene counts as the outro's Intro in the song summary » : vert sans rouge du même test avant lui
+20211f823 « vert: the lying settings check holds in the census at upright size » : vert sans rouge du même test avant lui
+af1fa083e « vert: undo after an insertion forgets the part chosen next (REV-82, RE » : vert sans rouge du même test avant lui
+c0b08ec7a « vert: build-up before a part adds its bars to the list (acidcore grave » : vert sans rouge du même test avant lui
+b5737b503 « vert: energy 4 names the variant it makes (acidcore gene 8) » : vert sans rouge du même test avant lui
+e1cfc91f6 « vert: every part says its length in bars first, -/+ change a part of i » : vert sans rouge du même test avant lui
+c3e1cae23 « vert: muted remix column darkens its stems in the song band and timeli » : vert sans rouge du même test avant lui
+7c3d9ebb8 « vert: an empty scene can be removed, the others close up (REV-73) » : vert sans rouge du même test avant lui
+1be59fa85 « vert: sheet follows its part past a build-up; removing an empty scene  » : vert sans rouge du même test avant lui
+bca0c33d6 « vert: LinkRow margin only when its words wrap (SpacesTest key action b » : vert sans rouge du même test avant lui
+aaf23cf23 « vert: G1 loop filter curve gets a « Par partie » button that moves it  » : vert sans rouge du même test avant lui
+364942175 « vert: N1 reverb send on the named Accords strip ticks the step » : vert sans rouge du même test avant lui
+2c7fd99e3 « vert: T14 N9 Show me and the check use the level the card writes » : vert sans rouge du même test avant lui
+b827781c3 « vert: T14 N11 Take me there opens the pad an offset step names » : vert sans rouge du même test avant lui
+df804f811 « vert: T14 N32 the fill step waits for the roll's way the card asks » : vert sans rouge du même test avant lui
+c038f5e82 « vert: Acidcore grave 1, the Fin keeps the basses when nothing else pla » : vert sans rouge du même test avant lui
+3db5235c4 « vert: L34 reste 8, only Latin, Greek and Cyrillic accents are folded » : vert sans rouge du même test avant lui
+df739b3b6 « vert: REV-73, the view model can take out an empty unused scene » : vert sans rouge du même test avant lui
+9ce71b298 « vert: T14 N4 N25, the tick of the long press's own hit leaves the forc » : vert sans rouge du même test avant lui
+0b8c1cd43 « vert: Trap N3, T14 N16, the share says its passages and both names » : vert sans rouge du même test avant lui
+6fee6d023 « vert: L34 reste 6, AppRoot says morceau in what it shows » : vert sans rouge du même test avant lui
+f2bb9f5a5 « vert: L09 map ceiling 17, REV-5 FFT latency correlation » : vert sans rouge du même test avant lui
+196bd70cf « vert: L33 KICK-CORRIGE-3 the untouched new project duck is not the sid » : vert sans rouge du même test avant lui
+e555b6fd0 « vert: Acidcore grave 3 and TUTO-ECRANS-2 new song words in 15 language » : vert sans rouge du même test avant lui
+657f3f8e4 « vert: FIX-ER2 the ways in share one line only when their names fit who » : vert sans rouge du même test avant lui
+10e5a51c4 « vert: chord pads of the following keyboard get their own tags; load wa » : vert sans rouge du même test avant lui
+db3e126d4 « vert: assistant preview routes pads with their own effects to their st » : vert sans rouge du même test avant lui
+906ed66dd « vert: line card keeps its « Utiliser cette ligne » switch on its title » : vert sans rouge du même test avant lui
+c853f5311 « vert: a 303 knob turned in the assistant keeps its value in the song ( » : vert sans rouge du même test avant lui
+049fce66e « vert: load warning makes no native call on a stood-in engine (REV-104, » : vert sans rouge du même test avant lui
+2353074dd « vert: L34 words » : vert sans rouge du même test avant lui
+ddb4b150e « vert: copy or zip refused when the open song could not be saved (test  » : vert sans rouge du même test avant lui
+fa464502a « vert: T14-TUTO-2 the kit's style name is a checked tr() text (N12 N14) » : vert sans rouge du même test avant lui
+39595f286 « vert: T14-TUTO-3 tutorial texts, whole Bravo, master effects unfold, S » : vert sans rouge du même test avant lui
+ab8478e8e « vert: RESTES-D 6 tuto restart says song, in 15 languages » : vert sans rouge du même test avant lui
+5ffff9c00 « vert: REV-275 mixed chord softness hint says to select the soft note f » : vert sans rouge du même test avant lui
+7f11d6a14 « vert: guide check capture waits for the failed-measure notice » : vert sans rouge du même test avant lui
+cd22281f0 « vert: the robot opens a song again once Pad Live's project is the open » : vert sans rouge du même test avant lui
+cb2d8e96e « vert: a test to play again comes after the fresh ones, and the first c » : vert sans rouge du même test avant lui
+86db5c0b8 « vert: in the car or on a headset the round trip and the microphone ste » : vert sans rouge du même test avant lui
+e7504a3b8 « vert: the report opens with « En bref »: tests, greens, real bugs, set » : vert sans rouge du même test avant lui
+6d720265e « vert: BenStudio Test v20 (versionCode 20, title) » : vert sans rouge du même test avant lui
+f2dea9401 « vert: review findings (opening step stays first, summary only on Tout  » : vert sans rouge du même test avant lui
+baeac22be « vert: a real miss after a robot replay stays red » : vert sans rouge du même test avant lui
+3846683e4 « vert: time cap on light commands only » : vert sans rouge du même test avant lui
+7a75bb812 « vert: time cap on song-load commands only » : vert sans rouge du même test avant lui
+b43db1d0d « vert: robot counts the build-up's own part, closes the rename bar for  » : vert sans rouge du même test avant lui
+c793ff940 « vert: a test cut by an exit from the app is played again once, after t » : vert sans rouge du même test avant lui
+7260cf65d « vert: BenStudio Test titles are short French sentences, fix codes kept » : vert sans rouge du même test avant lui
+388660258 « vert: the exit test expects the one replay a cut test now gets » : vert sans rouge du même test avant lui
+91e1c2f94 « vert: a muted strip's meter stays at zero (CMA-69) » : vert sans rouge du même test avant lui
+8a4020881 « vert: jungle drums clear (one kick, snare low cut, fewer ghosts, quiet » : vert sans rouge du même test avant lui
+31c1b2165 « vert: dnb drop above its build-up on a phone » : vert sans rouge du même test avant lui
+ef9eb9b25 « vert: i18n paquet l02 screenshots » : vert sans rouge du même test avant lui
+cf3da83f2 « vert: SONS-16 two-strength hats checked soft » : vert sans rouge du même test avant lui
+20d7bdd67 « vert: TUTOA-34 skip line cleared once the step's own example plays or  » : vert sans rouge du même test avant lui
+1f081818f « vert: TUTOA-37 one step more than the short list is listed whole » : vert sans rouge du même test avant lui
+56edb433a « vert: TUTOA-35 squeezed card keeps a fold-down arrow that frees the wo » : vert sans rouge du même test avant lui
+7b41666ba « vert: SWING-TEXTES six styles say « N % pile » in all 14 languages » : vert sans rouge du même test avant lui
+62f5c9a23 « vert: TUTOA-32 keep the listening button in place when the step gets d » : vert sans rouge du même test avant lui
+a0f7535c3 « vert: CI-L04 status line test reads the pad's name up to « · » » : vert sans rouge du même test avant lui
+97ded902c « vert: SONS-78 after « Créer la piste Basse » the panel says « Acid 303 » : vert sans rouge du même test avant lui
+f92c3c0b2 « vert: SONS-78 each language's own quotes and Korean polite register » : vert sans rouge du même test avant lui
+cba908ceb « vert: TUTOA-32 journey and seat go on by « Suivant → »; « Bravo » keep » : vert sans rouge du même test avant lui
+636e91978 « vert: TUTOA-54 key sheet opens with nothing chosen until the user pick » : vert sans rouge du même test avant lui
+04e80c2a5 « vert: TUTOA-60 chapter's Bravo lands on its last step, seen ticked » : vert sans rouge du même test avant lui
+2c69b8ba8 « vert: CI-L05 panel test follows TUTOA-32's kept buttons (red in CI 104 » : vert sans rouge du même test avant lui
+345d70fc5 « vert: CI-L05 shorter German minimal swing consigne, Pro back under its » : vert sans rouge du même test avant lui
+13e8524cc « vert: TUTOA-65 the rolls step names the cells whose roll or triplet is » : vert sans rouge du même test avant lui
+69b9c5ab9 « vert: TUTOA-50 simple-mode steps explain trade words and figures like  » : vert sans rouge du même test avant lui
+880eec690 « vert: TUTOA-51 a step counting 2 bars wants both bars and shows them » : vert sans rouge du même test avant lui
+c80251841 « vert: TUTOA-67 a finished tutorial, once closed, is no longer resumabl » : vert sans rouge du même test avant lui
+826144c60 « vert: TUTOB-25 the count a step says is the dotted notes left, none le » : vert sans rouge du même test avant lui
+9c5d3f557 « vert: CI-L06 drop the 4 techno/share readability exceptions that now f » : vert sans rouge du même test avant lui
+aa965b751 « vert: TUTOB-28 Facile steps to do name their gesture » : vert sans rouge du même test avant lui
+06a3977f6 « vert: TUTOB-26 the names the steps quote are the names shown » : vert sans rouge du même test avant lui
+af9dd5a17 « vert: TUTOB-27 plain notes for the trade words a beginner meets (phryg » : vert sans rouge du même test avant lui
+edd184e5a « vert: TUTOB-29 the chapter title keeps its third line when two would c » : vert sans rouge du même test avant lui
+64df31bb6 « vert: TUTOB-28 gesture said in the step, readability kept in budget » : vert sans rouge du même test avant lui
+7b864ae11 « vert: TUTOB-33 Detroit's Fin keeps the whole kit; mix landmarks name t » : vert sans rouge du même test avant lui
+e8493a4c0 « vert: TUTOB-34 erase count says what to do, red crosses as on screen » : vert sans rouge du même test avant lui
+0f7f39f77 « vert: TUTOB-53 Next touched as the demo hands over stops there » : vert sans rouge du même test avant lui
+8a71ea986 « vert: TUTOB-62 a button the course names is shown by that name (not re » : vert sans rouge du même test avant lui
+cc094f47a « vert: TUTOB-56 hearing one side says the other is left, the step ticks » : vert sans rouge du même test avant lui
+1a21e3f10 « vert: TUTOB-57 the swing demo finger goes to the Swing setting (not re » : vert sans rouge du même test avant lui
+e604de67e « vert: TUTOB-66 the Drop 2 variation says 4 hits on the named pad, tick » : vert sans rouge du même test avant lui
+d7c9c3e25 « vert: TUTOB-46 going to the part while the song plays stops the music  » : vert sans rouge du même test avant lui
+2d9894a6a « vert: CI-PLURAL, Polish and Arabic forms for the stray-hits count » : vert sans rouge du même test avant lui
+cddc0d79a « vert: CI-ORPHANS, orphan translations purge (--check lists, plain run  » : vert sans rouge du même test avant lui
+12d63b0bd « vert: CI-SHARDS, measured durations of the L30 tuto tests » : vert sans rouge du même test avant lui
+e09c2f3dd « vert: CI-FREQSHIFT, cost read as the median of per-block ratios » : vert sans rouge du même test avant lui
+9d024f38a « vert: shards selftest knows the two L31 guide seats skip on the bench » : vert sans rouge du même test avant lui
+f4eabefc7 « vert: TUTOA-21, the kit's bar runs over every pack asked for and stays » : vert sans rouge du même test avant lui
+02caf67b4 « vert: TUTOA-47 the melody's sound opens the 303 in the acid styles, ne » : vert sans rouge du même test avant lui
+62a00d81d « vert: TUTOA-61 starting a course while another is under way names the  » : vert sans rouge du même test avant lui
+977678a96 « vert: TUTOB-57 a new step forgets the former step's finger place » : vert sans rouge du même test avant lui
+121cb1bd1 « vert: F02-C wait out the demo hand-over grace before the first Next » : vert sans rouge du même test avant lui
+a2392bba1 « vert: fold framed on the aimed chord notes (P01-C, Tour9 chord line ar » : vert sans rouge du même test avant lui
+9abe2d7f2 « vert: a short note on a long dotted target does not tick the step (SON » : vert sans rouge du même test avant lui
+26fce4b87 « vert: an Am7 written in another voicing at the dotted bar counts (SONS » : vert sans rouge du même test avant lui
+fcafdc868 « vert: F07 demo as a link beside the Guide's (SEA-28) » : vert sans rouge du même test avant lui
+77f188efa « vert: LP-62 MIDI file card capture, hint aligned » : vert sans rouge du même test avant lui
+e4e8abdb7 « vert: keep tr() calls on checked catalog expressions (F10) » : vert sans rouge du même test avant lui
+fc4bcd89d « vert: F12 take strings, quotes and words of each language » : vert sans rouge du même test avant lui
+f191b010b « vert: a pad played while playing holds the step grid's page (SONS-19) » : vert sans rouge du même test avant lui
+a32949730 « vert: the overview folds into a line within the left thumb (CMA-03) » : vert sans rouge du même test avant lui
+afd431d75 « vert: chips pinned and the message shown with the four buttons after a » : vert sans rouge du même test avant lui
+2b717570d « vert: i18n f30/f31, Korean share-refusal line in haeyo-che » : vert sans rouge du même test avant lui
+421e1e05a « vert: I18N-01 orphan share-in-progress key removed from tour11e (14 la » : vert sans rouge du même test avant lui
+e39d7837a « vert: CMA-99 the sound search keeps the pads' everyday words » : vert sans rouge du même test avant lui
+a924371c2 « vert: Tour11NoTechWordTest the running share says partage, not export » : vert sans rouge du même test avant lui
+2e3556003 « vert: LanguagesScanTest simple_rhythm pads Rim, Cowbell, Zap in hi and » : vert sans rouge du même test avant lui
+7182a6667 « vert: PlayingRecomposeTest the Mix target line no longer recomposes th » : vert sans rouge du même test avant lui
+e7563070f « vert: editing all parts opens the editor » : vert sans rouge du même test avant lui
+dd33c62a7 « vert: a timeline copy is said » : vert sans rouge du même test avant lui
+fb1e16294 « vert: DIALOG-62 SEA-10 SEA-11 rename warns every place, song plan line » : vert sans rouge du même test avant lui
+0653b0abf « vert: CHAINE-VERTE f38b area loaded, counted texts through trCount, or » : vert sans rouge du même test avant lui
+b4e11ed5e « vert: SEA-34 bring the last part's row into view at the tuto's lengths » : vert sans rouge du même test avant lui
+8337e3e55 « vert: SEA-85 SEA-50 SEA-51 pieces numbered, timeline sheet with rename » : vert sans rouge du même test avant lui
+0997f7726 « vert: SONS-53 Notes opens on the take's own rows when it lies out of D » : vert sans rouge du même test avant lui
+5f3f080a7 « vert: SONS-53 review: takes around the usual rows keep them, narrow ta » : vert sans rouge du même test avant lui
+7e7e55b68 « vert: SONS-36 the following keyboard comes folded on a page too short  » : vert sans rouge du même test avant lui
+ebcd1fa2c « vert: DIALOG-57 the song's choice opens only after a download seen und » : vert sans rouge du même test avant lui
+7ccdfba33 « vert: CMA-16 no second ✂ on another song's card while the thumb row cu » : vert sans rouge du même test avant lui
+53213d060 « vert: LP-07 Arabic wizard names every sound in Arabic » : vert sans rouge du même test avant lui
+92cf88c65 « vert: SEA-29 Hindi says undo, cancel, options, volume, mute, bank and  » : vert sans rouge du même test avant lui
+a1aa5f289 « vert: paquet 10 (f52 Korean register, es/it quotes) » : vert sans rouge du même test avant lui
+f318a13d4 « vert: drop the unused 'Télécharger, puis choisir la chanson' key from  » : vert sans rouge du même test avant lui
+c60478636 « vert: tuto quotes the renamed Arabic sounds and Hindi volume label » : vert sans rouge du même test avant lui
+b0b72c388 « vert: held panel keeps its height over the pads (LP-32) » : vert sans rouge du même test avant lui
+1568379ed « vert: LP-04 style packs fill both loop rows » : vert sans rouge du même test avant lui
+c4e6f5b2f « vert: LP-47 the pack button wears its icon and says its pack beside th » : vert sans rouge du même test avant lui
+e20139186 « vert: LP-05 lying down, the pads keep their place and size when the ta » : vert sans rouge du même test avant lui
+c236cf6ca « vert: LP-09 Pad Live « Fin » stops the playback and the pads » : vert sans rouge du même test avant lui
+15170db51 « vert: LP-48 Pad Live ▶ says it plays the project's music and the lit p » : vert sans rouge du même test avant lui
+a599d3df4 « vert: DIALOG-10 guide bar shows no step until it is written in the new » : vert sans rouge du même test avant lui
+a4b2151e9 « vert: SONS-06 board screenshots re-recorded » : vert sans rouge du même test avant lui
+5490e50b6 « vert: record button and keys stay in place when keep-played or empty-t » : vert sans rouge du même test avant lui
+2948aec8c « vert: screenshots of the idle record bar with the keep-played place re » : vert sans rouge du même test avant lui
+cc79c2f01 « vert: a written melody leaves the song's scale alone (DIALOG-101) » : vert sans rouge du même test avant lui
+6278b4c81 « vert: a cancelled microphone take takes away the empty track made for  » : vert sans rouge du même test avant lui
+fa06a7d26 « vert: during a take, the last note or hit played can be taken back (SO » : vert sans rouge du même test avant lui
+cdc624ceb « vert: the four bars' line floats over the page and the pads' record ba » : vert sans rouge du même test avant lui
+2ebc7f2ae « vert: the track made for a take is forgotten once taken again or kept  » : vert sans rouge du même test avant lui
+0fcef3c89 « vert: a loop that went on by itself ends with the music, play plays th » : vert sans rouge du même test avant lui
+a0aa01511 « vert: undo on the cut screen undoes the last piece setting only, the s » : vert sans rouge du même test avant lui
+448bd29c3 « vert: upright tablet, the pads' record bar sits beside the kit chip so » : vert sans rouge du même test avant lui
+b7def99cc « vert: census ceilings for the take screens follow lot C01's accepted d » : vert sans rouge du même test avant lui
+1294e51f6 « vert: re-record screenshots for the reworked record bar » : vert sans rouge du même test avant lui
+67534e918 « vert: SEA-53 the Mix opens at its top, on the volume strips » : vert sans rouge du même test avant lui
+1411bb53f « vert: letting go after a change keeps the user's play » : vert sans rouge du même test avant lui
+bf8f680f4 « vert: CMA-80 Back from Settings returns to the tab Plus was opened fro » : vert sans rouge du même test avant lui
+b832bf304 « vert: LP-33 Back from Briques opened from Pad Live returns to Pad Live » : vert sans rouge du même test avant lui
+7a22cfc27 « vert: SEA-03 the copy message names the part copied » : vert sans rouge du même test avant lui
+603ffcf1d « vert: SEA-02 the first part added keeps the parts' view » : vert sans rouge du même test avant lui
+d4d66f2a0 « vert: NOTECH-C04 undo names the song, not the project » : vert sans rouge du même test avant lui
+fb2f59257 « vert: RECBAR-48 the square stays in the record row only while the reco » : vert sans rouge du même test avant lui
+564c9c196 « vert: OPENPADS-SEA80 Continuer test follows SEA-80 (back on the tab le » : vert sans rouge du même test avant lui
+dfb47e3ef « vert: RENAME-IDLE wait for the welcome or the studio before touching P » : vert sans rouge du même test avant lui
+6e576d2b9 « vert: GARDE-TRANSVERSE one command for the app-wide tests » : vert sans rouge du même test avant lui
+ec83467aa « vert: RECBAR-48 large text keeps the record bar's second place on its  » : vert sans rouge du même test avant lui
+543afd9fd « vert: I18nCatalogTest checks the effect knob text as played (lot C06) » : vert sans rouge du même test avant lui
+8022fd3c4 « vert: record bar keeps the synth keys' room at 200 % (RECBAR-48 own li » : vert sans rouge du même test avant lui
+1b09b406a « vert: done line lies over the top bar, not the page (CMA-29, SEA-04) » : vert sans rouge du même test avant lui
+0009d9e2e « vert: Back closes an open drop-down first (SONS-87) » : vert sans rouge du même test avant lui
+a1594e2f0 « vert: a melodic track's sounds open on its family, not the basses (SON » : vert sans rouge du même test avant lui
+ce37769c2 « vert: the four bars' line goes with the take and says the same in Simp » : vert sans rouge du même test avant lui
+f24715f89 « vert: an empty live pad's + chooses a sound inside Pad Live (LP-29) » : vert sans rouge du même test avant lui
+5f6a58834 « vert: LP-29 pick a sound for a Pad Live pad without leaving it » : vert sans rouge du même test avant lui
+af692bdbd « vert: SEA-38 a picked synth sound plays a short note at once » : vert sans rouge du même test avant lui
+fc193d197 « vert: SEA-87 the pads' hint says what G/D and FX badges mean » : vert sans rouge du même test avant lui
+611ac6261 « vert: SEA-19 the keys say the octave the selector shows » : vert sans rouge du même test avant lui
+d99b00e48 « vert: SEA-32 listen-before-the-drop restarts there while playing » : vert sans rouge du même test avant lui
+f3e435b63 « vert: T13 « Annuler » off the parts' ⋮ with the line over the top bar » : vert sans rouge du même test avant lui
+0846fdf90 « vert: HomeAndPadsTest lets « Fait : kit » go before « Mes projets » » : vert sans rouge du même test avant lui
+0913073b2 « vert: SONS-41 pattern-placed line: German and Spanish/Italian quotes » : vert sans rouge du même test avant lui
+f08ac0bed « vert: part button touched as the demo hands over makes nothing, and th » : vert sans rouge du même test avant lui
+7253504df « vert: grace only after a demo's own end, forgotten by a new demo; part » : vert sans rouge du même test avant lui
+666f30a2b « vert: I18nCatalogTest checks AppRoot's pack kinds and drops the two ta » : vert sans rouge du même test avant lui
+ed782f520 « vert: the demo stops at the mode step as the list is left (P13-R) » : vert sans rouge du même test avant lui
+3280b04db « vert: es tuto Triolet wording and quotes match catalog » : vert sans rouge du même test avant lui
+97fc4baef « vert: tuto Triolet matches audit1z56 in 10 locales, it quotes match ca » : vert sans rouge du même test avant lui
+9dd647f9b « vert: TUTOA-13 bring the tuto's cells back in view with the bar choice » : vert sans rouge du même test avant lui
+593d3682a « vert: SONS-84 lying phone shows three pad rows and both rows of steps » : vert sans rouge du même test avant lui
+d06befbdb « vert: SONS-29 gabber pad chord of bar 2 on the same beat as bar 1 » : vert sans rouge du même test avant lui
+3cd5a26dc « vert: SONS-29 prove gabber bar 2 stays hand-written; pad texts say one » : vert sans rouge du même test avant lui
+78545e152 « vert: v23 program offers only the 4 failed scenarios » : vert sans rouge du même test avant lui
+4a02400c5 « vert: robot pauses while the app is in the background and resumes the  » : vert sans rouge du même test avant lui
+b948f30da « vert: BenStudio Test's screen in front during an exit brings the studi » : vert sans rouge du même test avant lui
+02f348d1b « vert: latency step names the phone's refusal of the fast output and th » : vert sans rouge du même test avant lui
+f1c961b4e « vert: Structure's playing part fills in a layer of its own » : vert sans rouge du même test avant lui
+baac8e7d8 « vert: Tout tester drops the 12 robot steps v23 saw green » : vert sans rouge du même test avant lui
+b294a99e6 « vert: robot reaches the timeline from Structure, reads merged-away tex » : vert sans rouge du même test avant lui
+4a5035377 « vert: the pill cuts the run in parts only for Tout tester; lot C2 note » : vert sans rouge du même test avant lui
+530c5ee09 « vert: recipes may use the long press step » : vert sans rouge du même test avant lui
+a4799b2bd « vert: V16 run order no longer expects the 12 robot steps v23 saw green » : vert sans rouge du même test avant lui
+cc61af2b6 « vert: CS-5 recipe follows the part sheet that stays open with its done » : vert sans rouge du même test avant lui
+59e8be8a6 « vert: Sons composes only the cells with a hit and the pad's light at e » : vert sans rouge du même test avant lui
+bf72f59e7 « vert: a cut pad dims its name and marks, not its fill nor its light » : vert sans rouge du même test avant lui
+41b5162ce « vert: keep the shared pad light inside DrumPad » : vert sans rouge du même test avant lui
+d58744d0a « vert: SONS-29 guard only with chords on, a single touch reaches the gr » : vert sans rouge du même test avant lui
+215db38ff « vert: DIALOG-80 scale word no longer names a fixed scale » : vert sans rouge du même test avant lui
+ec2162aa3 « vert: mix meters draw on their own layer and the Live counter composes » : vert sans rouge du même test avant lui
+b4b27a25c « vert: Sons pads paint their halo instead of a GPU shadow » : vert sans rouge du même test avant lui
+0e922b151 « vert: the robot plays 127 of the recette's 145 controls, 18 left to Be » : vert sans rouge du même test avant lui
+dc78cbae5 « vert: I1 freqshift cost counted in trig calls, not timed (50 runs, 50  » : vert sans rouge du même test avant lui
+0af4bedfa « vert: I2 and I3 pin the packs catalogue » : vert sans rouge du même test avant lui
+c02931c63 « vert: freqshift cost check gets a lower bound; note three flaky timed  » : vert sans rouge du même test avant lui
+e43f35498 « vert: re-record 90 stale screenshots explained by merged lots » : vert sans rouge du même test avant lui
+50088ed90 « vert: K1-K3 CPU budgets read against a reference timed in the same pas » : vert sans rouge du même test avant lui
+f53a56b9c « vert: lot H3 robot recipes, timing and menu » : vert sans rouge du même test avant lui
+975265a3b « vert: moteur seul, review fixes (engine meters read directly) » : vert sans rouge du même test avant lui
+f71d4a8cf « vert: count the render cost of master, 808 and wide synth instead of t » : vert sans rouge du même test avant lui
+8c5ac7a22 « vert: loadburst, silent strips and drive effects counted, not timed » : vert sans rouge du même test avant lui
+4a25d70a4 « vert: cost_count reads a counted clock, so the command time share no l » : vert sans rouge du même test avant lui
+dfc007e59 « vert: delegated CPU-only orange keeps the verdict, guard cuts get thei » : vert sans rouge du même test avant lui
+4b21e7426 « vert: a kept CPU-only orange no longer hides a grey end in the report » : vert sans rouge du même test avant lui
+da410e5c0 « vert: timed tests judged on the counted clock, bit-identical twice » : vert sans rouge du même test avant lui
+f39719d8a « vert: pure kick in techno, tech house, deep house and acid techno » : vert sans rouge du même test avant lui
+1d9b6b5a3 « vert: the rumble follows the pure kick's note » : vert sans rouge du même test avant lui
+4d46b645a « vert: V26-12 SEA-72 recipe lays a beat before the guide's acid card » : vert sans rouge du même test avant lui
+15b7bfdd6 « vert: suspect kicks no longer click at start, on re-hit or at a cut fi » : vert sans rouge du même test avant lui
+b8ca58547 « vert: library keeps pack 808s and refused kicks after the others, neve » : vert sans rouge du même test avant lui
+dfddde752 « vert: DrumFeelTest counts 8 free kicks, detroit refused (K3-2) » : vert sans rouge du même test avant lui
+ca7bc8b08 « vert: techno tuto kick pad keeps the studio kick (KICK-3b) » : vert sans rouge du même test avant lui
+73a86388c « vert: MS28-05 engine kick meter (lane 0 alone, on its hits, atomics on » : vert sans rouge du même test avant lui
+1e0171205 « vert: MS28-05 kick level in the Moteur seul report (JNI getter) » : vert sans rouge du même test avant lui
+4990a523d « vert: MS28-06 long-pass button on the Moteur seul screen, long report  » : vert sans rouge du même test avant lui
+78e09a8da « vert: T12-71 empty song plays the part once then stops; SHARE-1 share. » : vert sans rouge du même test avant lui
+5ec9ddb42 « vert: T12-71 replaces BenchTour1Test.theLiveMetersRead's endless song  » : vert sans rouge du même test avant lui
+bbb4bade4 « vert: INST-1 a reveal brings the head named above first, whatever the  » : vert sans rouge du même test avant lui
+9b7ffbfc2 « vert: SHARE-1 Mix's share ticks share.ready only once an app is picked » : vert sans rouge du même test avant lui
+2f62cd502 « vert: T12-18 on a phone the pads' page and the notes' grid fold the Gu » : vert sans rouge du même test avant lui
+6e939c969 « vert: T12-19 « ↓ La suite » shows the page's rest first, then the card » : vert sans rouge du même test avant lui
+57853e77c « vert: T12-19 read the panel's top as if « La suite » showed, no flicke » : vert sans rouge du même test avant lui
+ebf1729c1 « vert: SYNTH-1 T12-18 roll fits the box, T12-31 top note whole, T12-32  » : vert sans rouge du même test avant lui
+7c8f72bf5 « vert: SYNTH-1 package red, phone roll keeps 380 dp during the tutorial » : vert sans rouge du même test avant lui
+a3b101776 « vert: COQUILLE-2 T12-33 a fold's arrow under openAll folds as seen, ne » : vert sans rouge du même test avant lui
+83c06ad83 « vert: COQUILLE-2 INST-2 cause 1 a tuto reveal asked again with the sam » : vert sans rouge du même test avant lui
+6e28c4a19 « vert: COQUILLE-2 DIALOG-01 a sound sheet's description runs under Ferm » : vert sans rouge du même test avant lui
+ac8f92391 « vert: COQUILLE-3 DIALOG-69 a Simple track's Renommer renames it from A » : vert sans rouge du même test avant lui
+e9358223e « vert: SEA-77 one-touch styles first on the new song page » : vert sans rouge du même test avant lui
+823909d7e « vert: SEA-76 home offers « Reprendre le tuto » with its chapter » : vert sans rouge du même test avant lui
+4426566c0 « vert: T4GhostLongPressMenuTest Pro case checks nothing ticks on the hi » : vert sans rouge du même test avant lui
+42655fb61 « vert: paquet 9 Tour7Guide2LookTest#pro130, « Fais-moi un morceau » rig » : vert sans rouge du même test avant lui
+a209060f3 « vert: PADLIVE-1 screen scan, pad settings corner 24 dp seen, party too » : vert sans rouge du même test avant lui
+498ab8afc « vert: LP-64 greyed MIDI settings, DIALOG-118 short song announces its  » : vert sans rouge du même test avant lui
+cc5e7d4d9 « vert: DIALOG-118 club short song keeps its intro/build/drop line over  » : vert sans rouge du même test avant lui
+5d384a212 « vert: LP-64 greyed MIDI cards hidden from TalkBack, a drag on them scr » : vert sans rouge du même test avant lui
+2c82656d0 « vert: sweep shares the timbre list, no nuance finding on timbre words  » : vert sans rouge du même test avant lui
+cb1567f04 « vert: PADLIVE-1 a small pad touched in its middle plays » : vert sans rouge du même test avant lui
+a4f57f585 « vert: LP-10 Japanese live pads name, LP-50 pt close label and stutter  » : vert sans rouge du même test avant lui
+47e72378e « vert: pop kick alone, bass ducks and breathes, syncopated two-bar hook » : vert sans rouge du même test avant lui
+9fe8ae7a8 « vert: frozen pop re-recorded with its single kick and new hook (EPA-01 » : vert sans rouge du même test avant lui
+a63b7889e « vert: acid techno 303 comes into the second half of its intro (EPA-03) » : vert sans rouge du même test avant lui
+3183541a0 « vert: MoteurSeul3Test follows the new frozen pop (MS3-REF) » : vert sans rouge du même test avant lui
+82b57285f « vert: frozen acid techno re-recorded with its 303 in the intro (EPA-03 » : vert sans rouge du même test avant lui
+cb614c97b « vert: TechnoStylesTest follows the 303 into the acid techno intro (EPA » : vert sans rouge du même test avant lui
+e6095498c « vert: MS29-02 review fixes: exact NaN/inf/-0 cases » : vert sans rouge du même test avant lui
+f0723d0c0 « vert: DIALOG-98 Remix within either thumb in the simple Plus page » : vert sans rouge du même test avant lui
+4fde0113f « vert: DIALOG-58 last hat hit counts only past the line's own triplet r » : vert sans rouge du même test avant lui
+2b66d746c « vert: SONS-26 SONS-65 SEA-55 LP-65 SEA-27 CMA-95 DIALOG-108 LP-19 LP-6 » : vert sans rouge du même test avant lui
+ae62025eb « vert: keep Polish sound names in step with the tutorial » : vert sans rouge du même test avant lui
+2fd7ec30d « vert: CMA-97 the pads card help tells what the card does » : vert sans rouge du même test avant lui
+105fa889b « vert: DIALOG-116 Plaits sound line says the model's hint, not the name » : vert sans rouge du même test avant lui
+752738db4 « vert: TUTOB-34 Arabic erase step reads the same for 1 and 100 hits » : vert sans rouge du même test avant lui
+8ff2e1392 « vert: LP-71 checklist and news read in Hindi when a Hindi file exists » : vert sans rouge du même test avant lui
+11e96d468 « vert: check the assistant's announced track names in every language (D » : vert sans rouge du même test avant lui
+fec5a9486 « vert: BenchTour4Test follows DIALOG-43 (cursor at opening, kept by ✕,  » : vert sans rouge du même test avant lui
+d2b33d30b « vert: RESTES-2 curve 128 steps sent whole, the plan names each section » : vert sans rouge du même test avant lui
+5e7f78058 « vert: RESTES-2 a lone variation keeps its own name in the plan (review » : vert sans rouge du même test avant lui
+5b205407f « vert: SEA-52 unfolded phone timeline uses the room it gains (from eq/l » : vert sans rouge du même test avant lui
+6fda69f16 « vert: DIALOG-61 do-it on a step asking for a part shows that part (fro » : vert sans rouge du même test avant lui
+b87fa1578 « vert: SONS-85 share button help label names the song, not « Delen » » : vert sans rouge du même test avant lui
+f92e3cee5 « vert: DIALOG-19 mood listen button names its mood » : vert sans rouge du même test avant lui
+7b5366810 « vert: Pro thumb button says « Morceaux » (RestesAAppRootSongWordTest) » : vert sans rouge du même test avant lui
+629e6df3f « vert: DIALOG-61 do-it leaves the project untouched again » : vert sans rouge du même test avant lui
+9e091d7c5 « vert: Pro thumb bar keeps its buttons in place with « Morceaux » » : vert sans rouge du même test avant lui
+81c0ad893 « vert: 11 of 13 defect replays held; ec17 and s17 are app defects » : vert sans rouge du même test avant lui
+d72a36979 « vert: engine load per block (lazy mixer targets, live-voice loops, fus » : vert sans rouge du même test avant lui
+69d864a8d « vert: separation stem names readable (contrast 4.5:1) » : vert sans rouge du même test avant lui
+5111bdf85 « vert: stem name keeps its full 72 dp next to the dot » : vert sans rouge du même test avant lui
+f45c9bea7 « vert: cut pieces named, coloured apart and playable; library hint once » : vert sans rouge du même test avant lui
+e3036a1cf « vert: board gesture hint fits one line on narrow phones (R8) » : vert sans rouge du même test avant lui
+e59fd70f2 « vert: review follow-ups on the board hint (R8) » : vert sans rouge du même test avant lui
+66981f8ee « vert: workshop shelf wired to the cut screen (A2, kept on send, anothe » : vert sans rouge du même test avant lui
+ca46840c8 « vert: a library song is cut apart, the project's song stays (A8) » : vert sans rouge du même test avant lui
+13141415f « vert: a kept piece remembers its song and where (A9) » : vert sans rouge du même test avant lui
+26f16a137 « vert: the board opens the cut on the track looked at (P6) » : vert sans rouge du même test avant lui
+6f10ee9db « vert: the board and the cut come back after a mode switch (P7) » : vert sans rouge du même test avant lui
+1084d3f52 « vert: same three send words everywhere, no « Garder » (W5) » : vert sans rouge du même test avant lui
+4d28c9b97 « vert: my sounds shows a folder » : vert sans rouge du même test avant lui
+4c618d9f2 « vert: My pieces keeps its corner clear: the zoom rises, the song scrol » : vert sans rouge du même test avant lui
+c7445694b « vert: workshop titles translated one by one, the dock's pad icon is th » : vert sans rouge du même test avant lui
+c0a77f651 « vert: the shelved banner speaks of a cut made in the song open now » : vert sans rouge du même test avant lui
+8a4d27bd1 « vert: one undo path, plural forms, seats a8/a6 after A8 » : vert sans rouge du même test avant lui
+70185c275 « vert: takeBack with no step of its own undoes nothing » : vert sans rouge du même test avant lui
+eef5df032 « vert: Hindi changelog follows v35 » : vert sans rouge du même test avant lui
+e1793f3da « vert: robot back skips non-focusable popups, dialogs by their own disp » : vert sans rouge du même test avant lui
+fdfc395ea « vert: Loop seen on a 360 dp phone; snap label on one line (D1, D2) » : vert sans rouge du même test avant lui
+0b306e987 « vert: song panel on one row (D3) » : vert sans rouge du même test avant lui
+d3270cd20 « vert: the workshop's shelf is read behind, never on the screen's threa » : vert sans rouge du même test avant lui
+298b69a9d « vert: Remix texts say chanson and bout (D6) » : vert sans rouge du même test avant lui
+2c5c4541e « vert: T16-03 timbales steps name the Rim pad the grid shows, in every  » : vert sans rouge du même test avant lui
+b765229f5 « vert: SEA-39 Mix faders and export cancel come back above the open Gui » : vert sans rouge du même test avant lui
+230523a22 « vert: one knob drag is one hand tuning for the kept sounds' ask » : vert sans rouge du même test avant lui
+83020150a « vert: DIALOG-09 a help's example plays where it is and its button says » : vert sans rouge du même test avant lui
+c1e559aed « vert: DIALOG-113 the assistant's little grids say they are a preview » : vert sans rouge du même test avant lui
+c5e5c54ef « vert: DIALOG-113 the preview caption's area is loaded in every languag » : vert sans rouge du même test avant lui
+6acd39d4b « vert: pro mix faders whole above the Guide; hi reggaeton fill line fit » : vert sans rouge du même test avant lui
+c0eb2c150 « vert: scénarios Remix MP3, relecture neuve » : vert sans rouge du même test avant lui
+8ef64f97e « vert: robot checks for LP-26, TUTOB-22, DIALOG-36, LP-24 » : vert sans rouge du même test avant lui
+e2e774ae6 « vert: the whole list gets the remix songs guard » : vert sans rouge du même test avant lui
+372c4b724 « vert: the notice card reads over the screen » : vert sans rouge du même test avant lui
+3018f0529 « vert: Remix bench v37.4 review: tutorial gone check, probe read before » : vert sans rouge du même test avant lui
+3ed38cfa8 « vert: Remix MP3 bench series leaves an open tutorial; V36 recipe check » : vert sans rouge du même test avant lui
+b14bcbef2 « vert: Remix v37.6, tutorial stays quit, cut at the thumb, past-end not » : vert sans rouge du même test avant lui
+e15abdf57 « vert: the cut and the workshop take the whole height, the robot says w » : vert sans rouge du même test avant lui
+3a516ab02 « vert: the pieces chip scrolls in the screen's scope, the robot tidies  » : vert sans rouge du même test avant lui
+1a5c06bd6 « vert: the half sheet shows the song's card, the shape tests follow the » : vert sans rouge du même test avant lui
+016656805 « vert: the cut takes the bars' room only on a phone shorter than the re » : vert sans rouge du même test avant lui
+7da4bfc58 « vert: the workshop keeps the whole height on every phone » : vert sans rouge du même test avant lui
+8e5d29746 « vert: remix song handed over while the transport runs starts where the » : vert sans rouge du même test avant lui
+36b98ac7c « vert: remix sheet, compact workshop card and cut layout on short phone » : vert sans rouge du même test avant lui
+570c535d5 « vert: RET-326/327 a step chosen by hand is never taken for a double to » : vert sans rouge du même test avant lui
+9af8f21c6 « vert: the live report's test reads the report's own block, not the scr » : vert sans rouge du même test avant lui
+72ef40df9 « vert: T17-03 restart the tutorial opens a new empty song at chapter 1 » : vert sans rouge du même test avant lui
+3fba6b804 « vert: « À moi ! » within reach, the kept performance's band stays, « C » : vert sans rouge du même test avant lui
+5128163e8 « vert: the tuto's part to touch is whole again, the Guide rings one par » : vert sans rouge du même test avant lui
+13c99d7f3 « vert: the export's cancel test looks while the sound is made, the benc » : vert sans rouge du même test avant lui
+1d15dc1ed « vert: open lots check accepts a stacked lot » : vert sans rouge du même test avant lui
+af38957b1 « vert: test_entree_paquet.py plays the wide gate's classes side by side » : vert sans rouge du même test avant lui
+34ed5c075 « vert: the replays behind one self-test whose stamp names every folder » : vert sans rouge du même test avant lui
+c06aaffad « vert: replays changed during the self-test or the last batch are refus » : vert sans rouge du même test avant lui
+8c29abf50 « vert: each replay its own folder, ./ and .. names, a stamp erased duri » : vert sans rouge du même test avant lui
+67c08ce02 « vert: a stamp erased is refused, a self-test that never wrote one is l » : vert sans rouge du même test avant lui
+4ee4bc66d « vert: the in-job retry is on with the reasons kept, and each attempt p » : vert sans rouge du même test avant lui
+20f5dbabf « vert: a red then skipped across two attempts stays red, and the guard  » : vert sans rouge du même test avant lui
+e3498f666 « vert: a red then skipped in one job stays a red at the next attempt » : vert sans rouge du même test avant lui
+538d35756 « vert: the refused tempo figure passes the counted-words guard, report » : vert sans rouge du même test avant lui
+90363dcb3 « vert: the Remix robot listens to its songs over time, the cut loop as  » : vert sans rouge du même test avant lui
+8e2eb7b69 « vert: seats look once, too early (INST-Tour5BloquantsTest) » : vert sans rouge du même test avant lui
+070849ca6 « vert: the damaged pack's name is counted in its message alone (INST-Hu » : vert sans rouge du même test avant lui
+5b96c38a7 « vert: share texts follow the Spanish, Italian and Hindi wording rules; » : vert sans rouge du même test avant lui
+4575c3cb0 « vert: rep-coupe, everyday Hindi word for a muted part » : vert sans rouge du même test avant lui
+01071c685 « vert: T17-07 accent and slide wording in id, es and it » : vert sans rouge du même test avant lui
+229b14423 « vert: the portal compares a stacked lot with all its common ancestors » : vert sans rouge du même test avant lui
+8eba2d841 « vert: a class played again counts once in the shards' durations » : vert sans rouge du même test avant lui
+4b017d9ed « vert: ci-rouge.sh tells a red then green on its rerun from a true red » : vert sans rouge du même test avant lui
+e87e92661 « vert: verifie-fiches.py reads the written sharing, lot by lot, and ref » : vert sans rouge du même test avant lui
+a8c8ecd45 « vert: test_pre_vol.sh reads its answers without a pipe that can be cut » : vert sans rouge du même test avant lui
+267c4f292 « vert: the replays' one self-test described as it is played now » : vert sans rouge du même test avant lui
+e2bf79828 « vert: ci-rouge.sh says when the attempts of a run cannot be told apart » : vert sans rouge du même test avant lui
+231663c47 « vert: ci-rouge.sh keeps an older red that the last attempt did not pla » : vert sans rouge du même test avant lui
+a7246ee7f « vert: T12-75 T17-80 every help label beside its control or tied to it » : vert sans rouge du même test avant lui
+0d8dc4908 « vert: « Tout remettre à normal » is whole at a font of 200 % » : vert sans rouge du même test avant lui
+18251c9a2 « vert: T12-24 the Arabic Mix tab keeps the word the tutorial uses; Span » : vert sans rouge du même test avant lui
+482f72e92 « vert: CMA-83 Italian quotes, the Arabic bass as the rest of the app sa » : vert sans rouge du même test avant lui
+5d564e0da « vert: T12-39 review words, Korean quotes, one Arabic word for the bass » : vert sans rouge du même test avant lui
+f71cc0ed3 « vert: T17-36 another song picked without scrolling, T17-106 the old so » : vert sans rouge du même test avant lui
+618fccf0c « vert: T17-103 a piece's number is read and kept, T17-105, T17-100 what » : vert sans rouge du même test avant lui
+69157e1d8 « vert: T17-105 the count of beats said with the words already translate » : vert sans rouge du même test avant lui
+4f958d86c « vert: Hindi quotes of its own around the tab's name (T17-55) » : vert sans rouge du même test avant lui
+45c6c2901 « vert: Live page of tour 17, its Italian, Spanish and Japanese texts fo » : vert sans rouge du même test avant lui
+b95b0c776 « vert: a glued word too wide for its button still shrinks, whole words  » : vert sans rouge du même test avant lui
+8902ffce6 « vert: one hi-hat name in Brazilian Portuguese (CHIMBAL) » : vert sans rouge du même test avant lui
+f6d17e404 « vert: no dead French word (MOTS-MORTS) » : vert sans rouge du même test avant lui
+02ae0274c « vert: SONS-01 acidcore names Fa# as the 303's keys, TUTOA-62 German no » : vert sans rouge du même test avant lui
+a6e78be90 « vert: TECHNO-FIN, TUTOA-20 (texts), TUTOA-66, TUTOA-49, T17-119, T17-1 » : vert sans rouge du même test avant lui
+4fe1380b0 « vert: the Fin that differs from the Intro says so; a roll cell keeps i » : vert sans rouge du même test avant lui
+22ec24165 « vert: Dutch answers take their « op », Italian kicks agree » : vert sans rouge du même test avant lui
+82e60366b « vert: the retro techno Intro names its zap; no number sits on a triple » : vert sans rouge du même test avant lui
+37b4ede8e « vert: L-T8 the dots stay until the note is long enough » : vert sans rouge du même test avant lui
+5f518bbd7 « vert: SONS-31-SUITE the note left by a move stays chosen » : vert sans rouge du même test avant lui
+2cfe6b972 « vert: SONS-39 one to sixteen bars in two touches, CMA-34 the roll's sp » : vert sans rouge du même test avant lui
+393302e22 « vert: T17-04 a 303 step touched shows its marks » : vert sans rouge du même test avant lui
+e5ad97798 « vert: T17-33 T17-73 T17-58 MISC-12 CMA-34 the synth's grid, settings,  » : vert sans rouge du même test avant lui
+d04c7857a « vert: SONS-45 the Sub sound's name in Chinese and Hindi » : vert sans rouge du même test avant lui
+ea6710f4b « vert: ACCORDS-DE the German chord pads' word is proved whole at 200 % » : vert sans rouge du même test avant lui
+3769a7b79 « vert: the keys keep their room at 130 %, the zoom stays in reach after » : vert sans rouge du même test avant lui
+bb3272e37 « vert: the course robot reads a step before « C'est fait » (TUTO-DOUBLE » : vert sans rouge du même test avant lui
+72dc71511 « rouge: the report never says how the phone opened the sound output » : rouge sans vert du même test après lui
+8eda159ff « rouge: the sound output starts and stops on a step (pop) » : rouge sans vert du même test après lui
+254904234 « rouge: mo28 cut pieces list shows no fade when it goes on » : rouge sans vert du même test après lui
+572a6c19d « rouge: mo26 cut screen says « Mes. » in the simple mode » : rouge sans vert du même test après lui
+542490246 « rouge: MISC-24 the tuner's title reads « Tuner » in Turkish » : rouge sans vert du même test après lui
+bcc4623c7 « rouge: A4-L5, mo25 a sound tile's subtitle and long name are cut at 13 » : rouge sans vert du même test après lui
+abecf1313 « rouge: mo6 mo7 a cut chip row shows more to the side » : rouge sans vert du même test après lui
+8f5d8bc7d « rouge: mo6 mo7 the rows people see (fadingEdges) show an arrow at thei » : rouge sans vert du même test après lui
+ffb32cb4b « rouge: G-5 MISC-16 help labels on their own control at 130 %, Rhythm t » : rouge sans vert du même test après lui
+1cf13f96f « rouge: A4-G6 F105-reste solo list and part name cut on the play strip  » : rouge sans vert du même test après lui
+31c341fb4 « rouge: V10 space bar tabs fall to their icon alone at 130 % » : rouge sans vert du même test après lui
+992de6a9e « rouge: mo16 MISC-05 mode dialog cuts the badge and hides Fermer with b » : rouge sans vert du même test après lui
+1449958f7 « rouge: MISC-13 Plus list in landscape says nothing about the cut card » : rouge sans vert du même test après lui
+87b1ca471 « rouge: REV-2 a tuto test whose anchor misses a step fails » : rouge sans vert du même test après lui
+7126933ed « rouge: T10-MOTS lexicon, tempo line, pads, stem colours, guide bar, Re » : rouge sans vert du même test après lui
+a683b2795 « rouge: G1 portal refusals are not written in the failure registry » : rouge sans vert du même test après lui
+a09029be8 « rouge: G3 G4 G6 G11 G15 the pre-flight lets through shared files, unli » : rouge sans vert du même test après lui
+8722aee96 « rouge: G5 the queue starts on a late EN-COURS.md ledger » : rouge sans vert du même test après lui
+63c5cbead « rouge: G8 no program waits for the CI of a batch » : rouge sans vert du même test après lui
+da11e1474 « rouge: G9 PS_JUGE_BOOST=1 loosens the portal with no dated « boost: ac » : rouge sans vert du même test après lui
+a6fcfe919 « rouge: G10 the seat exit check counts a seat that never reached its or » : rouge sans vert du même test après lui
+8895ebee9 « rouge: G12 a local release build passes without any dated request from » : rouge sans vert du même test après lui
+da215a774 « rouge: G13 nothing checks that the plan covers open retours, known def » : rouge sans vert du même test après lui
+f38754a13 « rouge: G16 shards check lets an unknown skipped test through » : rouge sans vert du même test après lui
+737056f1d « rouge: G16 a new screenshot of a shared base turns CI red, a new @Igno » : rouge sans vert du même test après lui
+d48984e18 « rouge: G1 a refusal row left in the registry stops the next queue » : rouge sans vert du même test après lui
+4288b942a « rouge: mo4-esp, technical words on the Plus page » : rouge sans vert du même test après lui
+a83f65fda « rouge: selftest does not run test_release_demandee nor place test_pre_ » : rouge sans vert du même test après lui
+a6888aab6 « rouge: N13 map energy curve runs against its blocks right to left » : rouge sans vert du même test après lui
+b1176c5d9 « rouge: SWIPE a swipe on the folded panel scrolls the page behind » : rouge sans vert du même test après lui
+367e81d3a « rouge: FIN-1 instructions count cells « Montre-moi » does not lay » : rouge sans vert du même test après lui
+6b3382d2c « rouge: FIN-2 every instruction fits the open panel at 100 % » : rouge sans vert du même test après lui
+76fcb4d42 « rouge: mo11 Uitdaging cut in the lying Live side column » : rouge sans vert du même test après lui
+bf426b6b8 « rouge: welcome guide test touches the removed top ⋮ (MISC-07) » : rouge sans vert du même test après lui
+37cf71d77 « rouge: synthwave couplet asks for the toms the example plays » : rouge sans vert du même test après lui
+e9f92b4b5 « rouge: synthwave example's Couplet plays the tom roll the tutorial lea » : rouge sans vert du même test après lui
+56ba83120 « rouge: B1 a wrong note beside the dotted ones is offered as a motif to » : rouge sans vert du même test après lui
+be158905e « rouge: B2 going to a step left leaves the screen where it was » : rouge sans vert du même test après lui
+e63853d56 « rouge: Montre-moi lights 4 tom cells where the step asks 3 » : rouge sans vert du même test après lui
+6614b766c « rouge: Show me says Done! in the key sheet during the demonstration » : rouge sans vert du même test après lui
+95b0b0183 « rouge: the step counter stays when the step's words go from its button » : rouge sans vert du même test après lui
+96b00927e « rouge: the ready step says the style's kit is loaded after « Plus tard » : rouge sans vert du même test après lui
+6a7a69f43 « rouge: the notes-left line over the roll changes height as notes are w » : rouge sans vert du même test après lui
+ab92d7694 « rouge: the tuto panel opens again over the grid at each step after « J » : rouge sans vert du même test après lui
+f75845b59 « rouge: no cell of the grid in sight when the step is reached again fro » : rouge sans vert du même test après lui
+7ae604633 « rouge: G4 a part added at the end goes after the ending » : rouge sans vert du même test après lui
+e66e270c6 « rouge: G5 FLAC shows « sans limiteur » chosen while its line says the  » : rouge sans vert du même test après lui
+181a130ff « rouge: a tall part row pushes the add-part buttons from under the fing » : rouge sans vert du même test après lui
+a37826dc1 « rouge: the new-curve note goes at the first change of the curve (T11 G » : rouge sans vert du même test après lui
+19637a66b « rouge: club output keeps the kick punch » : rouge sans vert du même test après lui
+1ea5241ad « rouge: kick buried in 7 styles (phonk 0.09 dB, jungle 2.25, liquid_dnb » : rouge sans vert du même test après lui
+2e4a453ca « rouge: default sounds from sons-packs-9 (D4) » : rouge sans vert du même test après lui
+9177338dd « rouge: a medium (~3 min) length is offered (CS-G1, does not compile be » : rouge sans vert du même test après lui
+47d63767d « rouge: the empty start offers a style (CS-G2, does not compile before  » : rouge sans vert du même test après lui
+ec42c1471 « rouge: the general play with part loop on plays a long part's song row » : rouge sans vert du même test après lui
+d3052e5fb « rouge: jungle's break loop sits under its kick » : rouge sans vert du même test après lui
+3f0a36ce2 « rouge: Batterie head hides the grid at 200 % in Pro (tour 9 sweep) » : rouge sans vert du même test après lui
+65d022792 « rouge: part sheet + adds one bar with a ×2 button, song rows grouped b » : rouge sans vert du même test après lui
+46c79ace7 « rouge: shards.py check misses a red :project-model:test » : rouge sans vert du même test après lui
+24604b938 « rouge: FIX-CM D1-D4, the four reds of CI 924 reproduced » : rouge sans vert du même test après lui
+5225aac43 « rouge: Indonesian part length buttons say the English « bar » » : rouge sans vert du même test après lui
+f255401a4 « rouge: whole grid cells above the tuto panel in fr, ja, ar at 200 % » : rouge sans vert du même test après lui
+82b1c9089 « rouge: no dark gap in « Simple ou Pro ? » after « J'apprends » » : rouge sans vert du même test après lui
+780956e8e « rouge: ps_live/ps_render configure fails when engine submodules are no » : rouge sans vert du même test après lui
+26e24688a « rouge: project-model results missing from tests-shard artifact; nightl » : rouge sans vert du même test après lui
+0c6254a83 « rouge: song clock and chords strip above the parts » : rouge sans vert du même test après lui
+40dfdc6af « rouge: S4 « Tous les pads » keeps a line of its own beside a two-line  » : rouge sans vert du même test après lui
+7f6273123 « rouge: B1 tour 9 L4/L15/L5b captures have no reference under app/scree » : rouge sans vert du même test après lui
+6dcf2c3c2 « rouge: BenStudio Test v18 (real fix controls, clean screen, crash reas » : rouge sans vert du même test après lui
+b09bac736 « rouge: the typed song name is dropped by « J'apprends » and « Fais-moi » : rouge sans vert du même test après lui
+786faf461 « rouge: an empty song saved before the new kick goes to the trash » : rouge sans vert du même test après lui
+688b5e793 « rouge: LayoutScan CUT judges kept layouts, LEGACY screens, one reason, » : rouge sans vert du même test après lui
+c5675d36e « rouge: bench helpers give up in silence and wait the cap on a worker s » : rouge sans vert du même test après lui
+0845c70d1 « rouge: seat does not see how many notes the grid draws (LOT-SESSION-SY » : rouge sans vert du même test après lui
+b0b326a98 « rouge: permission dialogs only speak French or English (LOT-ULTRA-P0-A » : rouge sans vert du même test après lui
+c6f47b9c4 « rouge: bench misses app work taken but not yet run (REV-260) » : rouge sans vert du même test après lui
+3bb6e0992 « rouge: a slow journal write loses the take at the next opening (REV-16 » : rouge sans vert du même test après lui
+bad535d3a « rouge: commitQuietEdits, redo and AutoTempo edges had no mutant-killin » : rouge sans vert du même test après lui
+c810fd455 « rouge: L03 delivery checks in Quick checks (sounds by tag, R8 mapping, » : rouge sans vert du même test après lui
+df82eb108 « rouge: bench export without -Pbench.render is a test tone (LOT-BANC-CO » : rouge sans vert du même test après lui
+d0eea3248 « rouge: the audit's stage-3 emulator steps never run in CI (LOT-AUDIT-3 » : rouge sans vert du même test après lui
+af214cf15 « rouge: EC-41 live bench report gives the melody-alone level » : rouge sans vert du même test après lui
+9613b3e26 « rouge: LOT-ULTRA-P0-A-5 a round whose seats share one language is refu » : rouge sans vert du même test après lui
+817c6ea67 « rouge: REV-157 ps_live self-test probes valloc/pvalloc in the callback » : rouge sans vert du même test après lui
+4ce8fd243 « rouge: 808 woken after sleep, saturator compensation jump » : rouge sans vert du même test après lui
+5cb70741e « rouge: trance and hard techno break too close to the drop (L16, REV-18 » : rouge sans vert du même test après lui
+387e7f2b9 « rouge: gabber break too close to the drop (L16, REV-185) » : rouge sans vert du même test après lui
+adb0775df « rouge: undo after an insertion forgets the part chosen next (REV-82) » : rouge sans vert du même test après lui
+00f6d1741 « rouge: build-up before a part adds no bars (acidcore grave 2) » : rouge sans vert du même test après lui
+6390739c7 « rouge: energy 4 makes a variant in silence (acidcore gene 8) » : rouge sans vert du même test après lui
+ed935783e « rouge: part lengths said two ways, -/+ grey on a part of its own lengt » : rouge sans vert du même test après lui
+740afa47c « rouge: muted remix column still lit in the song band (REV-110) » : rouge sans vert du même test après lui
+a297d92b4 « rouge: an empty scene cannot be removed (REV-73) » : rouge sans vert du même test après lui
+f1fcfca7b « rouge: sheet left on the build-up; unnamed empty scene takes a full on » : rouge sans vert du même test après lui
+b6c058733 « rouge: G1 a rising curve on the app's new filter lane ticks the deep_h » : rouge sans vert du même test après lui
+07ebe3c29 « rouge: N1 reverb send on the named Accords strip does not tick » : rouge sans vert du même test après lui
+3850cb6c5 « rouge: T14 N9 Montre-moi and the check ignore the level the card write » : rouge sans vert du même test après lui
+c7109fc3b « rouge: T14 N10 Show me lays every hat at full strength although the ca » : rouge sans vert du même test après lui
+3b693f435 « rouge: T14 N11 Take me there stays on the pad the user was on instead  » : rouge sans vert du même test après lui
+1a9f013cf « rouge: T14 N32 the fill step ticks an even roll when the card asks a r » : rouge sans vert du même test après lui
+fa7d4992b « rouge: Acidcore grave 1, the Fin of a part without a pad falls silent » : rouge sans vert du même test après lui
+6eab9eec2 « rouge: L34 reste 8, the search folds Hindi vowel signs and dakuten awa » : rouge sans vert du même test après lui
+0848efc97 « rouge: REV-73, an empty scene cannot be taken out from the app » : rouge sans vert du même test après lui
+2864b2789 « rouge: T14 N4 N25, the force sheet closes by itself when the long pres » : rouge sans vert du même test après lui
+da970ba1c « rouge: Trap N3, T14 N16, the share hides the rows and the new name » : rouge sans vert du même test après lui
+e5286ad3c « rouge: L34 reste 6, AppRoot still says projet » : rouge sans vert du même test après lui
+098961201 « rouge: L09 map ceiling, Remix cut rotation guard, REV-5 fast latency a » : rouge sans vert du même test après lui
+f8d55a73f « rouge: L33 KICK-CORRIGE-3 new project duck validates the sidechain ste » : rouge sans vert du même test après lui
+f5c005b9b « rouge: Acidcore grave 3 and TUTO-ECRANS-2 new song words » : rouge sans vert du même test après lui
+0e712ccd3 « rouge: FIX-ER2 ways in row cut names below the fixed font threshold » : rouge sans vert du même test après lui
+bf885f03d « rouge: duplicate chord pad tags; load warning stuck when the stream st » : rouge sans vert du même test après lui
+bff7277aa « rouge: assistant preview with the beat leaves the pads' own effects ou » : rouge sans vert du même test après lui
+91483e80d « rouge: REV-107 test renders kit voices so the preview reaches its groo » : rouge sans vert du même test après lui
+30453a0b9 « rouge: folding a line card hides its « Utiliser cette ligne » switch ( » : rouge sans vert du même test après lui
+e59b639a0 « rouge: a 303 knob turned in the assistant is taken back by the style's » : rouge sans vert du même test après lui
+078b9f4b3 « rouge: L34 words (plurals, morceau, plain words, stems help, level lin » : rouge sans vert du même test après lui
+d37f9a432 « rouge: T14-TUTO-3 tutorial texts, whole Bravo, master effects unfold » : rouge sans vert du même test après lui
+e85c26388 « rouge: T14-TUTO-3 lit track's Son button whole » : rouge sans vert du même test après lui
+365de7cf0 « rouge: RESTES-D 6 tuto panel still says projet » : rouge sans vert du même test après lui
+e755f8db5 « rouge: REV-275 mixed chord softness hint » : rouge sans vert du même test après lui
+a3b3c27e7 « rouge: guide check capture misses the failed-measure notice on a busy  » : rouge sans vert du même test après lui
+0140728b7 « rouge: the robot waits for a studio that cannot come once Pad Live's p » : rouge sans vert du même test après lui
+5c4e5939c « rouge: a test to play again opens the next run, and two Pad Live check » : rouge sans vert du même test après lui
+df356d4ce « rouge: in the car the round trip and the microphone steps turn red ins » : rouge sans vert du même test après lui
+0e5c10a10 « rouge: the top of the report does not say how many tests, greens, real » : rouge sans vert du même test après lui
+2eef27089 « rouge: BenStudio Test still says v19 and installs as 19 » : rouge sans vert du même test après lui
+4e0b65094 « rouge: review findings (opening step order, summary only on Tout teste » : rouge sans vert du même test après lui
+5ee14d248 « rouge: a real miss after a robot replay is graded robot » : rouge sans vert du même test après lui
+302e5267d « rouge: robot expects no part after a build-up, loses the effect picker » : rouge sans vert du même test après lui
+ead33a6b9 « rouge: a test cut by an exit from the app is never played again » : rouge sans vert du même test après lui
+0fd8557df « rouge: BenStudio Test titles still show fix codes and « Correctif X :  » : rouge sans vert du même test après lui
+6fccc1c62 « rouge: a muted strip's meter stays at zero (CMA-69); CMA-73 side-slide » : rouge sans vert du même test après lui
+8f0b5c06f « rouge: jungle drums mush (snare lows, written ghosts, loud break loop) » : rouge sans vert du même test après lui
+bbb6c6f0d « rouge: jungle kick doubled by its kit layer » : rouge sans vert du même test après lui
+c26a39f50 « rouge: SONS-16 two-strength hats tick at full strength » : rouge sans vert du même test après lui
+2f80c9f35 « rouge: SONS-30 analog bass track carries its sound » : rouge sans vert du même test après lui
+7f42cba0d « rouge: TUTOA-34 skip line stays while the next example is heard » : rouge sans vert du même test après lui
+86009c878 « rouge: TUTOA-37 five steps left list only four » : rouge sans vert du même test après lui
+06dcea6e9 « rouge: TUTOA-35 squeezed card has no fold-down arrow » : rouge sans vert du même test après lui
+75e77eace « rouge: TUTOA-32 big button gone under the finger when a listening step » : rouge sans vert du même test après lui
+cb8708ac6 « rouge: SWING-TEXTES six styles still say « environ N % » on the swing  » : rouge sans vert du même test après lui
+343a85537 « rouge: SONS-78 nothing says which bass after « Créer la piste Basse »  » : rouge sans vert du même test après lui
+88aa79167 « rouge: SONS-78 test every style with a 303 line (retro_techno fails) » : rouge sans vert du même test après lui
+b7da97c96 « rouge: TUTOA-54 key sheet opens with the song's old key chosen » : rouge sans vert du même test après lui
+5e4dff51d « rouge: TUTOA-60 chapter's Bravo shown before its last step, already do » : rouge sans vert du même test après lui
+774e6ce2d « rouge: TUTOA-65 rolls step with cells hit and rolls or triplets missin » : rouge sans vert du même test après lui
+03ed6ed55 « rouge: TUTOA-50 simple-mode steps leave trade words and figures like - » : rouge sans vert du même test après lui
+003cc92a3 « rouge: TUTOA-51 a step counting 2 bars ticks on a one-bar loop » : rouge sans vert du même test après lui
+cf419f86b « rouge: TUTOA-67 closing a finished tutorial leaves its restart line ov » : rouge sans vert du même test après lui
+52dd04769 « rouge: TUTOB-25 the notes a step counts differ from the dotted notes l » : rouge sans vert du même test après lui
+85c864b66 « rouge: TUTOB-26 a name the course quotes is not the name the screen sh » : rouge sans vert du même test après lui
+32b765c83 « rouge: TUTOB-27 trade words in Facile steps have no plain note » : rouge sans vert du même test après lui
+c20ac812a « rouge: TUTOB-28 Facile steps to do that never name their gesture » : rouge sans vert du même test après lui
+5a9ca232d « rouge: TUTOB-29 every tuto panel's words and buttons read whole » : rouge sans vert du même test après lui
+2f890f0e5 « rouge: TUTOB-28 the gesture test reads accented verbs (écris) » : rouge sans vert du même test après lui
+28b786ec3 « rouge: TUTOB-29 chapter title cut at 320dp, 130 % (test runs acid_tech » : rouge sans vert du même test après lui
+a849b09b6 « rouge: TUTOB-33 Detroit's Fin says the drums but keeps no snare nor ri » : rouge sans vert du même test après lui
+2eb0737ff « rouge: TUTOB-34 the hits to erase are said as a fault (« en trop », «  » : rouge sans vert du même test après lui
+f01a5f93c « rouge: TUTOB-53 Next touched as the demo hands over goes on » : rouge sans vert du même test après lui
+d8cc1c2e2 « rouge: TUTOB-56 my result heard says nothing of the example left » : rouge sans vert du même test après lui
+17cd686dd « rouge: TUTOB-66 a step asking hits says how many and on which pad » : rouge sans vert du même test après lui
+304f984e4 « rouge: TUTOB-46 going to the part while the song plays stops it first » : rouge sans vert du même test après lui
+f3a4e2cdf « rouge: CI-ORPHANS, tests for the orphan translations purge » : rouge sans vert du même test après lui
+ea2046343 « rouge: TUTOA-21, the kit's bar goes back when a pack lands and the car » : rouge sans vert du même test après lui
+b67a19893 « rouge: TUTOA-47 the melody's sound opens the riser in the acid styles » : rouge sans vert du même test après lui
+cec67b451 « rouge: TUTOA-61 starting a course while another is under way says noth » : rouge sans vert du même test après lui
+729df8074 « rouge: F02-C first Next after the show-me demo says nothing (touched w » : rouge sans vert du même test après lui
+52099b89f « rouge: a short note on a long dotted target ticks the step (SONS-64) » : rouge sans vert du même test après lui
+fb89117b6 « rouge: an Am7 written in another voicing at the dotted bar does not co » : rouge sans vert du même test après lui
+ba1864025 « rouge: a pad played while playing turns the step grid's page under the » : rouge sans vert du même test après lui
+5d58e54a8 « rouge: Fin ici moves only the end of the piece (CMA-04) » : rouge sans vert du même test après lui
+7a7fcaf3a « rouge: left thumb reaches the cut overview (CMA-03) » : rouge sans vert du même test après lui
+42905a8b7 « rouge: left thumb reaches the whole cut screen (CMA-03) » : rouge sans vert du même test après lui
+c2a20bd4b « rouge: chips and send words stay after a send at twice the text (CMA-0 » : rouge sans vert du même test après lui
+627dc2622 « rouge: editing all parts opens the editor; a timeline copy is said » : rouge sans vert du même test après lui
+11e85f070 « rouge: DIALOG-62 SEA-10 SEA-11 rename warning, structure outline, max  » : rouge sans vert du même test après lui
+57651b821 « rouge: CHAINE-VERTE I18nCatalogTest and CountWordsTest red on base 7b5 » : rouge sans vert du même test après lui
+965068db6 « rouge: SEA-34 the last part's row stays under the tuto panel at the le » : rouge sans vert du même test après lui
+368600f09 « rouge: SEA-85 SEA-50 SEA-51 parts list, timeline sheet, fit; TUTOB-54  » : rouge sans vert du même test après lui
+a88cd19c1 « rouge: SONS-53 a take out of Do4-Do5 is out of sight when Notes opens » : rouge sans vert du même test après lui
+57c94e2bb « rouge: SONS-36 the following keyboard opens by itself over the sound s » : rouge sans vert du même test après lui
+4941715f6 « rouge: CMA-16 one button per action on Remix » : rouge sans vert du même test après lui
+5c13b02b8 « rouge: LP-07 Arabic wizard leaves sound names in Latin letters » : rouge sans vert du même test après lui
+70ed951d2 « rouge: SEA-29 Hindi Simple mode writes English words in Devanagari » : rouge sans vert du même test après lui
+3ee23cd14 « rouge: LP-04 a style pack leaves loop pads empty » : rouge sans vert du même test après lui
+71f64fb79 « rouge: LP-47 the pack button beside the pages says no name » : rouge sans vert du même test après lui
+1cc60a046 « rouge: LP-05 the take's line moves and shrinks the pads on a short pho » : rouge sans vert du même test après lui
+fe1aa3eef « rouge: LP-09 Pad Live « Fin » leaves the playback running » : rouge sans vert du même test après lui
+bc3cb9194 « rouge: LP-48 Pad Live ▶ starts the music without saying what plays » : rouge sans vert du même test après lui
+94af5b8fb « rouge: DIALOG-137 the Pages and packs help names buttons Pad Live does » : rouge sans vert du même test après lui
+70beeb6b2 « rouge: DIALOG-10 guide bar keeps the old language after a language cha » : rouge sans vert du même test après lui
+330e14d3e « rouge: record button and keys move when keep-played or empty-take line » : rouge sans vert du même test après lui
+fca0cd276 « rouge: a written melody changes the scale of a song without one (DIALO » : rouge sans vert du même test après lui
+a702fa7e7 « rouge: a cancelled microphone take leaves an empty track (SONS-77) » : rouge sans vert du même test après lui
+1f1453ecd « rouge: a take cannot take back what was just played (SONS-56) » : rouge sans vert du même test après lui
+2960effeb « rouge: the keys and the pads move when a take starts or the first pad  » : rouge sans vert du même test après lui
+e3c5e666f « rouge: a cancel drops a track made for an earlier take (C01 review) » : rouge sans vert du même test après lui
+473b5b9e1 « rouge: a loop that went on by itself keeps the song off after stop (SE » : rouge sans vert du même test après lui
+e3eee95c8 « rouge: undo on the cut screen takes the song's import away (CMA-13) » : rouge sans vert du même test après lui
+1c26663d1 « rouge: SEA-53 the Mix reopens scrolled down, not on its strips » : rouge sans vert du même test après lui
+c9b6d736f « rouge: CMA-80 Back from Settings goes home instead of the tab it came  » : rouge sans vert du même test après lui
+9759028ca « rouge: LP-33 Back from Pad Live's Briques lands on the studio » : rouge sans vert du même test après lui
+9fdba2f92 « rouge: LP-33 Back from Pad Live's Briques lands on the studio » : rouge sans vert du même test après lui
+d910d068f « rouge: SEA-03 copy message names the first identical part, not the cop » : rouge sans vert du même test après lui
+6d0ad39cf « rouge: SEA-02 the first part added swaps the parts' view for the timel » : rouge sans vert du même test après lui
+1db75cd08 « rouge: done line lies over the page's bottom, not the top bar (CMA-29, » : rouge sans vert du même test après lui
+d3a541a5a « rouge: Back with a drop-down open leaves the screen (SONS-87) » : rouge sans vert du même test après lui
+780a8e0db « rouge: a melodic track named « Piste 2 » opens its sounds on the basse » : rouge sans vert du même test après lui
+41083580e « rouge: the four bars' line stays after the take and differs between Si » : rouge sans vert du même test après lui
+beece2939 « rouge: an empty live pad's + opens the whole library instead of a choo » : rouge sans vert du même test après lui
+9a8e0c9d3 « rouge: SEA-38 a picked synth sound is not heard » : rouge sans vert du même test après lui
+0099999c6 « rouge: SEA-87 the pads' G/D and FX badges are not explained » : rouge sans vert du même test après lui
+dcf18aee3 « rouge: SEA-19 the keys say an octave above the selector in Do Re Mi » : rouge sans vert du même test après lui
+8034fb602 « rouge: SEA-32 listen-before-the-drop only stops a playing song » : rouge sans vert du même test après lui
+b54a8391d « rouge: part button touched as the demo hands over makes a part (TUTOB- » : rouge sans vert du même test après lui
+e77326cff « rouge: part made from the Groove said a copy of a richer Drop (TUTOB-5 » : rouge sans vert du même test après lui
+779de0ead « rouge: a new demo's card touch swallowed by the last demo's hand-over  » : rouge sans vert du même test après lui
+a3448e908 « rouge: read the song once the new demo is over (its frames show a Brea » : rouge sans vert du même test après lui
+292637da0 « rouge: TUTOA-13 bar choice hidden under the part head once the tuto ma » : rouge sans vert du même test après lui
+63a32b526 « rouge: SONS-84 lying phone hides the third pad row and the steps' seco » : rouge sans vert du même test après lui
+24df4f6d8 « rouge: SONS-29 gabber pad chord of bar 2 sits on another beat than bar » : rouge sans vert du même test après lui
+922a7d619 « rouge: output opens down an explicit ladder and sizes its buffer on th » : rouge sans vert du même test après lui
+c3458baa1 « rouge: v23 program still offers the 74 passed scenarios » : rouge sans vert du même test après lui
+d68408fcc « rouge: robot fails a scenario when the app goes to the background » : rouge sans vert du même test après lui
+65053f5b2 « rouge: robot loses the studio when BenStudio Test's screen comes in fr » : rouge sans vert du même test après lui
+9a3a2616d « rouge: latency step does not say the phone refuses the fast output mod » : rouge sans vert du même test après lui
+acf4772d1 « rouge: Structure's playing part redraws its whole row at each step » : rouge sans vert du même test après lui
+9baf5ef49 « rouge: Tout tester still offers the 12 robot steps v23 saw green » : rouge sans vert du même test après lui
+5ed33e3d6 « rouge: P-G2, P-g10 and REV-73 recipes stop before their measure on the » : rouge sans vert du même test après lui
+16d28641c « rouge: Sons composes every passed cell and every lit pad at each step » : rouge sans vert du même test après lui
+76dc8863b « rouge: DIALOG-80 scale word names a fixed scale » : rouge sans vert du même test après lui
+0f71b1dce « rouge: mix meters redraw their faders and the Live counter composes at » : rouge sans vert du même test après lui
+06a937392 « rouge: Sons pads and their LEDs carry a GPU shadow » : rouge sans vert du même test après lui
+e1fadc417 « rouge: H2b Benjamin keeps at most 25 recette controls » : rouge sans vert du même test après lui
+78528846c « rouge: I1 freqshift cost test sits on its 60 % bar (20 runs: 43 to 61  » : rouge sans vert du même test après lui
+4aeb71532 « rouge: I2 and I3 depend on the real packs catalogue arriving in real t » : rouge sans vert du même test après lui
+228eb4064 « rouge: 96 stale and 4 missing Roborazzi screenshots (CI 1097) » : rouge sans vert du même test après lui
+ff73f78f5 « rouge: K1-K3 timed CPU budgets follow the clock, not the code » : rouge sans vert du même test après lui
+718d17ae7 « rouge: lot H3 robot recipes, timing and menu tests » : rouge sans vert du même test après lui
+a4b1b97c4 « rouge: master_cpu_budget dispersion » : rouge sans vert du même test après lui
+ec8c781b9 « rouge: loadburst and silent strips judge wall-clock time » : rouge sans vert du même test après lui
+0ab8e3e3f « rouge: host tests still judge wall-clock durations » : rouge sans vert du même test après lui
+350257e08 « rouge: delegated CPU orange alone, dead pireBloc, guard cut on its own » : rouge sans vert du même test après lui
+cd51d13b3 « rouge: a kept CPU-only orange must not hide a grey end in the report » : rouge sans vert du même test après lui
+64731aa08 « rouge: timed tests not bit-identical twice on the counted clock » : rouge sans vert du même test après lui
+68c919dd3 « rouge: V26-12 SEA-72 recipe played against the real screens » : rouge sans vert du même test après lui
+30116c0e6 « rouge: suspect kicks click at start, on re-hit and at a cut file end ( » : rouge sans vert du même test après lui
+fa414b915 « rouge: library keeps pack 808s and refused kicks, suggestion never one » : rouge sans vert du même test après lui
+2a5c051da « rouge: MS28-05 kick column, MS28-06 long button and long report (Kotli » : rouge sans vert du même test après lui
+0b516206c « rouge: T12-71 empty song loops without end; SHARE-1 a cancelled share  » : rouge sans vert du même test après lui
+13e1ede7b « rouge: INST-1 T4BarPagesInSightTest settled before the touch leaves th » : rouge sans vert du même test après lui
+dbb14250f « rouge: SHARE-1 Mix's own share ticks share.ready before any app is pic » : rouge sans vert du même test après lui
+76ece7dc3 « rouge: T12-18 the pads' last row cut by the Guide's bar at 130 % (fr,  » : rouge sans vert du même test après lui
+2876a6c4a « rouge: T12-19 « ↓ La suite » shows the page's rest first (replaces Tou » : rouge sans vert du même test après lui
+1fb92061d « rouge: T12-19 more-below test skips nothing (CI 1112), nl 130 % sign n » : rouge sans vert du même test après lui
+4f4fb38d3 « rouge: SYNTH-1 T12-73 chords across tracks, T12-31 roll's top note, T1 » : rouge sans vert du même test après lui
+635c7e903 « rouge: SYNTH-1 T12-18 the notes' grid whole above the Guide at 130 % » : rouge sans vert du même test après lui
+b21df368c « rouge: Tour8PlusRowsFit, the song made on a busy machine (red every ru » : rouge sans vert du même test après lui
+86629b696 « rouge: COQUILLE-2 T12-33 a fold's arrow under openAll writes nothing a » : rouge sans vert du même test après lui
+681abb65f « rouge: COQUILLE-2 DIALOG-01 a sound sheet's Fermer stands apart from i » : rouge sans vert du même test après lui
+7f3f38384 « rouge: COQUILLE-3 DIALOG-69 a Simple track's Renommer from the whole a » : rouge sans vert du même test après lui
+977a02441 « rouge: SEA-77 one-touch styles out of view at a large font » : rouge sans vert du même test après lui
+c20959e5f « rouge: SEA-76 home offers the tuto under way with its chapter » : rouge sans vert du même test après lui
+1aa83a139 « rouge: LP-64 greyed MIDI settings, DIALOG-118 short song announces its » : rouge sans vert du même test après lui
+2ef834ffd « rouge: LP-64 greyed MIDI cards hidden from accessibility, page still s » : rouge sans vert du même test après lui
+df76d944d « rouge: sweep flags timbre words as an unchecked nuance (BAL7-01..03) » : rouge sans vert du même test après lui
+13d4df7e8 « rouge: PADLIVE-1 a small pad touched in its middle plays (paquet 10 re » : rouge sans vert du même test après lui
+48509a68d « rouge: restes padlive (LP-10, LP-50, LP-63) » : rouge sans vert du même test après lui
+4400766ce « rouge: pop kick doubled, droning 808, old-fashioned hook (EPA-01, EPA- » : rouge sans vert du même test après lui
+e9476abdf « rouge: acid techno 303 only comes in after a 55 s intro (EPA-03) » : rouge sans vert du même test après lui
+df4e34671 « rouge: SONS-26 SONS-65 SEA-55 LP-65 SEA-27 CMA-95 DIALOG-108 LP-19 LP- » : rouge sans vert du même test après lui
+cd14122d8 « rouge: CMA-97 the pads card help shows Pad Live's words » : rouge sans vert du même test après lui
+eb819d5ea « rouge: DIALOG-116 Plaits sound line repeats the sound's name » : rouge sans vert du même test après lui
+2b54cf35d « rouge: TUTOB-34 Arabic erase step reads differently for 100 hits » : rouge sans vert du même test après lui
+0ffaeb3e2 « rouge: LP-71 checklist and news stay French when the app is in Hindi » : rouge sans vert du même test après lui
+e4367ff01 « rouge: DIALOG-43 rename from My projects types at once » : rouge sans vert du même test après lui
+f08afa917 « rouge: RESTES-2 curve 128 steps, one Refrain per chorus in the plan, 3 » : rouge sans vert du même test après lui
+3ac7cd209 « rouge: SONS-01 acidcore names F♯/C♯ unlike the 303's keys » : rouge sans vert du même test après lui
+4d1de27d4 « rouge: SEA-52 unfolded phone timeline uses the room it gains » : rouge sans vert du même test après lui
+fd789033e « rouge: DIALOG-61 tutorial step asking for a part shows that part » : rouge sans vert du même test après lui
+5e1297c49 « rouge: SONS-85 Dutch share label is not the word for parts » : rouge sans vert du même test après lui
+44b387994 « rouge: 8 of 15 defect replays fail on d7cd66670 » : rouge sans vert du même test après lui
+dc03663d7 « rouge: counted engine load per style (worst 192-frame block over budge » : rouge sans vert du même test après lui
+53367107f « rouge: cut pieces' colours, touch, names, rows and the library hint (R » : rouge sans vert du même test après lui
+becef476f « rouge: workshop shelf not wired to the cut screen (A2, send keeps, ano » : rouge sans vert du même test après lui
+c338951c6 « rouge: identity stamps from the workshop count as a cut setting (extra » : rouge sans vert du même test après lui
+b9a424d6a « rouge: cutting a library song imports it into the project (A8) » : rouge sans vert du même test après lui
+912b5af75 « rouge: a kept piece forgets its song (A9) » : rouge sans vert du même test après lui
+8aa3ddd15 « rouge: the board has no way into the cut (P6) » : rouge sans vert du même test après lui
+26e4ebb7c « rouge: the board and the cut close when the mode changes (P7) » : rouge sans vert du même test après lui
+cb129ba8c « rouge: same three send words on the cut screen and the board (W5) » : rouge sans vert du même test après lui
+0dc268db5 « rouge: my sounds shows a person instead of a folder » : rouge sans vert du même test après lui
+f2ea271b6 « rouge: My pieces button covers the end of the song and the timeline zo » : rouge sans vert du même test après lui
+d458798ae « rouge: opening another song does not say its pieces were just shelved » : rouge sans vert du même test après lui
+286ca7aed « rouge: a song's shelved banner does not stay on the next song » : rouge sans vert du même test après lui
+da8aadb00 « rouge: packet 24 reds measured on the merge with ccr-80af1a1b-mn0wec » : rouge sans vert du même test après lui
+467ef3786 « rouge: takeBack with no step of its own undoes another gesture » : rouge sans vert du même test après lui
+ad0c2c333 « rouge: Remix cut page, Boucle hidden under the pieces chip at 360 dp ( » : rouge sans vert du même test après lui
+90889cc09 « rouge: Remix magnet value Au temps on two lines (D2) » : rouge sans vert du même test après lui
+e90fad73d « rouge: Remix song panel takes three lines (D3) » : rouge sans vert du même test après lui
+d606ad49d « rouge: cut shelf read on the thread that makes the store (D5) » : rouge sans vert du même test après lui
+f201e0391 « rouge: Remix calls the song and a stretch morceau (D6) » : rouge sans vert du même test après lui
+3fd081fdf « rouge: kit card on the Rhythm chapter reached by the chapter list (TUT » : rouge sans vert du même test après lui
+5ce25d2fd « rouge: the Acid line's root follows the song's key (SONS-21) » : rouge sans vert du même test après lui
+57aefec49 « rouge: kit card on the Rhythm chapter: no choice made on its ready ste » : rouge sans vert du même test après lui
+bf8765362 « rouge: T16-03 timbales steps name a pad the grid does not show » : rouge sans vert du même test après lui
+f7b08f8d0 « rouge: SEA-39 Mix faders and export cancel hidden under the open Guide » : rouge sans vert du même test après lui
+5ff6efbd0 « rouge: a long knob drag pushes an earlier hand tuning out of the kept  » : rouge sans vert du même test après lui
+91843fa57 « rouge: DIALOG-09 the help closes when its example is asked for » : rouge sans vert du même test après lui
+7b7cbe639 « rouge: DIALOG-113 the assistant's little grids do not say they are a p » : rouge sans vert du même test après lui
+9c430c46c « rouge: the Melodía strip comes into view once Acordes is lowered at th » : rouge sans vert du même test après lui
+41820faec « rouge: the whole list keeps the remix steps without the two songs » : rouge sans vert du même test après lui
+84df7d5f3 « rouge: Remix MP3 bench series leaves an open tutorial » : rouge sans vert du même test après lui
+54d4c9061 « rouge: Remix v37.6, tutorial back after Quit, cut out of reach, notice » : rouge sans vert du même test après lui
+406bee8e8 « rouge: Remix v37.6 robot, a piece of the nested list stays clipped, a  » : rouge sans vert du même test après lui
+2acf31eda « rouge: the cut has no curve on screen in the real app on a short phone » : rouge sans vert du même test après lui
+30ae498b4 « rouge: one touch on the pieces chip leaves the pieces out of sight » : rouge sans vert du même test après lui
+020cabfcf « rouge: remix song handed over while the transport runs stays silent » : rouge sans vert du même test après lui
+0eab640e2 « rouge: Mes bouts hides every piece on a short phone, the cut loses its » : rouge sans vert du même test après lui
+2b42578b2 « rouge: the board answers in sight after a send to a pad (T12-51, T12-5 » : rouge sans vert du même test après lui
+dcf640a29 « rouge: Pad Live take message over the pads and split Japanese pack nam » : rouge sans vert du même test après lui
+dc2b4e66a « rouge: T17-03 restart the tutorial takes the old one up again » : rouge sans vert du même test après lui
+b47dca6ed « rouge: T17-03 the two other restart buttons take an old tutorial up ag » : rouge sans vert du même test après lui
+f86d58553 « rouge: T17-03 read the song open from CurrentProject » : rouge sans vert du même test après lui
+e66101595 « rouge: an app picked in the bench share menu is told to the app (T16-0 » : rouge sans vert du même test après lui
+20806b0a5 « rouge: « À moi ! » out of reach when the challenge opens with « Plus » » : rouge sans vert du même test après lui
+8b3a689b3 « rouge: the kept performance's band hidden by a message (LP-06, LP-54), » : rouge sans vert du même test après lui
+e59722f3e « rouge: open lots check refuses a stacked lot » : rouge sans vert du même test après lui
+0d4306504 « rouge: the replays behind one self-test (test_rejeu_defauts.sh, 29 red » : rouge sans vert du même test après lui
+134ccd845 « rouge: replays changed during the self-test or the last batch, names w » : rouge sans vert du même test après lui
+6a209eacb « rouge: two replay names that become one, ./ and .. names, a stamp eras » : rouge sans vert du même test après lui
+02548e3ab « rouge: the in-job retry stays off and a rerun republishes under the sa » : rouge sans vert du même test après lui
+f778496b8 « rouge: a red then skipped across two attempts vanishes, and the guard  » : rouge sans vert du même test après lui
+1436cc2c8 « rouge: a red then skipped in one job vanishes at the next attempt » : rouge sans vert du même test après lui
+8ae638610 « rouge: the Remix robot listens to its songs over time (L-B1, L-R7) » : rouge sans vert du même test après lui
+651bccd13 « rouge: the cut loop is heard as a preview and must stop (L-B2) » : rouge sans vert du même test après lui
+1e9201e4a « rouge: seats look once, too early (INST-Tour5BloquantsTest, INST-Human » : rouge sans vert du même test après lui
+515813a43 « rouge: the damaged pack's name is counted over the whole screen (INST- » : rouge sans vert du même test après lui
+d92e77f45 « rouge: the portal compares a stacked lot with one common ancestor only » : rouge sans vert du même test après lui
+23b4335d6 « rouge: a class played again counts twice in the shards' durations » : rouge sans vert du même test après lui
+3acc32200 « rouge: ci-rouge.sh shows a test red then green as a true red » : rouge sans vert du même test après lui
+767188635 « rouge: test_pre_vol.sh can read a line it was given as missing (G4) » : rouge sans vert du même test après lui
+29856e626 « rouge: verifie-fiches.py refuses a sharing the plan admits » : rouge sans vert du même test après lui
+e3d0efee9 « rouge: ci-rouge.sh is silent on a run whose attempts have no number » : rouge sans vert du même test après lui
+c9c89cf00 « rouge: ci-rouge.sh lets a green rerun clear an older red, skipped or a » : rouge sans vert du même test après lui
+d2ded9e75 « rouge: T17-01 back on the take sheet throws the take away » : rouge sans vert du même test après lui
+f4f7ff0f4 « rouge: T17-02 stopping forgets what was just played » : rouge sans vert du même test après lui
+66779327c « rouge: T12-75 T17-80 every help label beside its control, every frame  » : rouge sans vert du même test après lui
+452e31af3 « rouge: T12-75 T17-80 every help label beside its control or tied to it » : rouge sans vert du même test après lui
+e8fe1f833 « rouge: T17-36 another song picked without scrolling » : rouge sans vert du même test après lui
+59934850c « rouge: T17-103 a piece's number is read and kept » : rouge sans vert du même test après lui
+fc8f085c4 « rouge: T17-106 the old song's workshop stays behind » : rouge sans vert du même test après lui
+e4a77f159 « rouge: T17-105, T17-100, T15-R5 what the board says » : rouge sans vert du même test après lui
+2217f0c4a « rouge: COUPE-ENVOI, COUPE-DOUBLE the send undone as the banner does it » : rouge sans vert du même test après lui
+1057474aa « rouge: one hi-hat name, no dead French word (CHIMBAL, MOTS-MORTS) » : rouge sans vert du même test après lui
+4e2b62256 « rouge: TUTOA-62 German notes, TUTOA-41 parts without chords, INTRO-MOT » : rouge sans vert du même test après lui
+e10055560 « rouge: SONS-01 acidcore names Fa# as the 303's keys » : rouge sans vert du même test après lui
+883e25f6b « rouge: TECHNO-FIN, TUTOA-20, TUTOA-66, TUTOA-49, T17-119, T17-141, T17 » : rouge sans vert du même test après lui
+a4764f510 « rouge: the retro techno Intro does not say its zap; a number sits on a » : rouge sans vert du même test après lui
+b03ed4fe3 « rouge: L-T8, SONS-31-SUITE, SONS-39, CMA-34 piano roll » : rouge sans vert du même test après lui
+8ca3e26f5 « rouge: T17-33, T17-73, T17-58, MISC-12, CMA-34 synth screen » : rouge sans vert du même test après lui
+67d13e490 « rouge: T17-04 303 step marks (T10-Acid green from the start) » : rouge sans vert du même test après lui
+9b863d3e6 « rouge: SONS-45 sub bass name in zh-CN and hi » : rouge sans vert du même test après lui
+journal, ligne cochée A.4 : paire rouge 004e366 / vert 7f5a0ce : commit introuvable
+journal, ligne cochée A.10 : paire rouge c3eebf7 / vert 7e33ec5 : commit introuvable
+journal, ligne cochée A.12 : paire rouge 03c768c / vert 8180d82 : commit introuvable
+journal, ligne cochée A.4 : paire rouge c39ca77 / vert 3dab50a : commit introuvable
+journal, ligne cochée A.3 : paire rouge 0a4d552 / vert a460613 : commit introuvable
+journal, ligne cochée A.4 : paire rouge 609f50b / vert 01fcb3c : commit introuvable
+journal, ligne cochée A.11 : paire rouge 7e34de9 / vert 1b8dd12 : commit introuvable
+journal, ligne cochée A.14 : paire rouge 5f0c5f8 / vert 12d6cca : commit introuvable
+journal, ligne cochée A.2 : paire rouge 4587080 / vert 7a6864d : commit introuvable
+journal, ligne cochée A.6 : paire rouge 0a38188 / vert f9a7b86 : commit introuvable
+journal, ligne cochée A.9 : paire rouge 0fcb63d / vert 419a5c4 : commit introuvable
+journal, ligne cochée A.7 : paire rouge 49c3325 / vert 2e650ca : commit introuvable
+journal, ligne cochée A.8 : paire rouge c6e9f7e / vert c9bb80d : commit introuvable
+journal, ligne cochée A.15 : paire rouge e3db5e2 / vert 7bfe58b : commit introuvable
+journal, ligne cochée A.13 : paire rouge ec9cc11 / vert dddbb0d : commit introuvable
+journal, ligne cochée A.16 : paire rouge 103f232 / vert 844dbcd : commit introuvable
+journal, ligne cochée A.16 : paire rouge f59af32 / vert 6c2f776 : commit introuvable
+journal, ligne cochée A.16 : paire rouge 0ac27a1 / vert 948d8ad : commit introuvable
+journal, ligne cochée A.18 : paire rouge 043332d / vert 1467e1b : commit introuvable
+journal, ligne cochée A.19 : paire rouge d3868c6 / vert de9d84d : commit introuvable
+journal, ligne cochée A.19 : paire rouge 6a81e3c / vert 81e0c68 : commit introuvable
+journal, ligne cochée A.19 : paire rouge b3be3c1 / vert 894033d : commit introuvable
+journal, ligne cochée A.19 : paire rouge de0df4e / vert ba7e1d3 : commit introuvable
+journal, ligne cochée A.19 : paire rouge 8bd0c866 / vert 7e993b81 : commit introuvable
+journal, ligne cochée A.22 : paire rouge 21c8018 / vert 6b9c72b : commit introuvable
+journal, ligne cochée A.22 : paire rouge 9bfb587 / vert 7539576 : commit introuvable
+journal, ligne cochée A.22 : paire rouge 7ee664e / vert f1da11f : commit introuvable
+journal, ligne cochée A.19 : paire rouge 90da09f8 / vert 68d0adc7 : commit introuvable
+journal, ligne cochée A.19 : paire rouge 34a5af69 / vert 07a79168 : commit introuvable
+journal, ligne cochée A.18 : paire rouge a678a94c / vert e507f9bc : commit introuvable
+journal, ligne cochée A.18 : paire rouge e26fde7e / vert c125176c : commit introuvable
+journal, ligne cochée A.18 : paire rouge 1bb1622f / vert 5e32afae : commit introuvable
+journal, ligne cochée A.19 : paire rouge 1d767cbb / vert 80c637eb : commit introuvable
+journal, ligne cochée A.19 : paire rouge 689872ac / vert f023003d : commit introuvable
+journal, ligne cochée A.19 : paire rouge a989d0b5 / vert 9a94aed0 : commit introuvable
+journal, ligne cochée A.18 : paire rouge 6be9442e / vert 6614d1ba : commit introuvable
+journal, ligne cochée A.23 : paire rouge 95de177 / vert 778c01e : commit introuvable
+journal, ligne cochée A.24 : paire rouge bb09927 / vert c094a6c : commit introuvable
+journal, ligne cochée A.24 : paire rouge 92d65e4 / vert c8bca8a : commit introuvable
+journal, ligne cochée R.8 : paire rouge 19d33b8 / vert f2a0a9a : commit introuvable
+journal, ligne cochée A.23 : paire rouge af6da683 / vert a74b389a : commit introuvable
+journal, ligne cochée A.23 : paire rouge f4d447ea / vert b89017a7 : commit introuvable
+journal, ligne cochée 4.4 : paire rouge ff69cb40 / vert cdab9801 : commit introuvable
+journal, ligne cochée 4.6 : paire rouge 7bb62944 / vert 516c8726 : commit introuvable
+journal, ligne cochée 4.6 : paire rouge d55884fa / vert e7756ba3 : commit introuvable
+journal, ligne cochée 4.7 : paire rouge 510a1e19 / vert 50ba6a28 : commit introuvable
+journal, ligne cochée A.19 : paire rouge a27f5070 / vert 60c6dea6 : commit introuvable
+journal, ligne cochée A.18 : paire rouge 18e455da / vert bf068ce0 : commit introuvable
+journal, ligne cochée A.19 : paire rouge 105236cc / vert 42cd01b5 : commit introuvable
+journal, ligne cochée A.19 : paire rouge 5c743b13 / vert f175438b : commit introuvable
+journal, ligne cochée 4.7 : paire rouge 8db74c19 / vert 727a99f6 : commit introuvable
+journal, ligne cochée 5.10 : paire rouge 96573c2c / vert 395576d2 : commit introuvable
+journal, ligne cochée 5.3 : paire rouge b2de5bc7 / vert 678ce5c3 : commit introuvable
+journal, ligne cochée 5.11 : paire rouge e22c78b6 / vert be759849 : commit introuvable
+journal, ligne cochée 6.3 : paire rouge bf9dbfd3 / vert 28435ec9 : commit introuvable
+journal, ligne cochée 6.3 : paire rouge 2cac6138 / vert e7f47614 : commit introuvable
+journal, ligne cochée 4.4 : paire rouge 9f4ac07b / vert 05487030 : commit introuvable
+journal, ligne cochée 6.2 : paire rouge f37a1827 / vert b116d4e0 : commit introuvable
+journal, ligne cochée 6.5 : paire rouge 4423d09f / vert 10db41c8 : commit introuvable
+journal, ligne cochée 6.3 : paire rouge ae1eda78 / vert 88e36490 : commit introuvable
+journal, ligne cochée 6.3 : paire rouge 338748e3 / vert a563a6dd : commit introuvable
+fb2a29dfb « Merge team tuto-3 of rep (audit ultra) » : fusion sans trace du portail
+3d27e4249 « Merge team synthe of rep (audit ultra) » : fusion sans trace du portail
+d1dfc38c3 « Merge team tuto-3 of rep (audit ultra) » : fusion sans trace du portail
+089568523 « Merge team restes-c of rep (audit ultra) » : fusion sans trace du portail
+18fd637c4 « Merge team restes-a of rep (audit ultra) » : fusion sans trace du portail
+554ad6ece « Merge team tuto-2 of rep (audit ultra) » : fusion sans trace du portail
+24be4a252 « Merge team t17-live of rep (audit ultra) » : fusion sans trace du portail
+61de32f36 « Merge team barres of rep (audit ultra) » : fusion sans trace du portail
+90405b0b4 « Merge team t17-partage of rep (audit ultra) » : fusion sans trace du portail
+9afc7e349 « Merge team t17-padlive of rep (audit ultra) » : fusion sans trace du portail
+9e332b0c9 « Merge team t17-remix of rep (audit ultra) » : fusion sans trace du portail
+87df11e80 « Merge team t17-mots of rep (audit ultra) » : fusion sans trace du portail
+b762410ff « Merge team mots of rep (audit ultra) » : fusion sans trace du portail
+bd40124ed « Merge team aide of rep (audit ultra) » : fusion sans trace du portail
+8467d8535 « Merge team t17-prises of rep (audit ultra) » : fusion sans trace du portail
+d5c4442af « Merge team accueil of rep (audit ultra) » : fusion sans trace du portail
+5856d8fad « Merge team t17-petits of rep (audit ultra) » : fusion sans trace du portail
+8c883711a « Merge team partage of rep (audit ultra) » : fusion sans trace du portail
+dcb667a39 « Merge team coupe of rep (audit ultra) » : fusion sans trace du portail
+cbe558c6a « Merge team mix of rep (audit ultra) » : fusion sans trace du portail
+4edbfee9f « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
+5f27c2c54 « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
+868163725 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
+0a4d97fb2 « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
+875447620 « Merge team paquet 24 (ECRANS-LENTS-1215, TRI-RAPPORT-1215) [skip ci] » : fusion sans trace du portail
+113f0e46c « Merge team paquet 23 (ECRANS-1214-V2, MOTEUR-1215, ROBOT-ORACLES-1215) » : fusion sans trace du portail
+c12b0b51d « Merge team paquet 22 (SON-STYLES-1214-V2, REGLE-SIEGES-V2, ROBOT-R4A-V » : fusion sans trace du portail
+e964857b0 « Merge team paquet 20 (MOTEUR-CHARGE-2, ROBOT-R1-V2, ROBOT-R2-V2) [skip » : fusion sans trace du portail
+e06ec81ed « Merge team bancrejeux: integration ccr-80af1a1b-mn0wec into eq/tour-9- » : fusion sans trace du portail
+42bf42abb « Merge team paquet 19 (PREUVES-1, COQUILLE-6, RESTES-3) [skip ci] » : fusion sans trace du portail
+05006faca « Merge team lot restes-3 fix (DIALOG-61 reverted) » : fusion sans trace du portail
+b59827f4b « Merge team lot coquille-6 fix (SEA-42 Morceaux) » : fusion sans trace du portail
+e1fc31f68 « Merge team lot restes-3 into paquet 19 » : fusion sans trace du portail
+a23e04102 « Merge team lot coquille-6 into paquet 19 » : fusion sans trace du portail
+c6aa80926 « Merge team lot preuves-1 into paquet 19 » : fusion sans trace du portail
+2149c1b54 « Merge team paquet 18 (ACCUEIL-ASSISTANT-1, MODELE-NOMS-1, RESTES-2) [s » : fusion sans trace du portail
+6206bd9d7 « Merge team eq/lot-modele-noms-1 (SpacesTest fix) into paquet 18 » : fusion sans trace du portail
+a31c42493 « Merge team eq/lot-restes-2 into paquet 18 » : fusion sans trace du portail
+be6fbbfe8 « Merge team eq/lot-modele-noms-1 into paquet 18 » : fusion sans trace du portail
+08c7eb6c0 « Merge team eq/lot-accueil-assistant-1 into paquet 18 » : fusion sans trace du portail
+0d0b89b39 « Merge team paquet 17 (ENREG-ARABE-1, AIDE-RESTES-1, AIDE-SYNTH-1) [ski » : fusion sans trace du portail
+54212f791 « Merge team aide-synth-1 » : fusion sans trace du portail
+ed32fce51 « Merge team aide-restes-1 » : fusion sans trace du portail
+bb3eac884 « Merge team enreg-arabe-1 » : fusion sans trace du portail
+9eb82c2ab « Merge team paquet 16b (ACID-REMIX-1, RESTES-1) [skip ci] » : fusion sans trace du portail
+588a981fb « Merge team RESTES-1 into paquet 16b » : fusion sans trace du portail
+73b16d726 « Merge team ACID-REMIX-1 into paquet 16b » : fusion sans trace du portail
+b6f95d5d1 « Merge team paquet 15 (TUTO-7, GUIDE-1, TEXTES-IT-PL-TR) [skip ci] » : fusion sans trace du portail
+060a17f8b « Merge team integration 16c98d5c into paquet-15 » : fusion sans trace du portail
+16c98d5c6 « Merge team paquet 14 (MORCEAU-7, RYTHME-3, COQUILLE-5) » : fusion sans trace du portail
+8c6d29afc « Merge team paquet-14 into paquet-15 » : fusion sans trace du portail
+b5369944c « Merge team paquet-15 into restes-3 base » : fusion sans trace du portail
+676510594 « Merge team lot 2f82c76cab9638c5c0b3d6b1179793ec9ed838c6 into base COQU » : fusion sans trace du portail
+1fbdaa5e2 « Merge team lot 0410b065 into base COQUILLE-6 » : fusion sans trace du portail
+4fc89a0d5 « Merge team integration into paquet 14 » : fusion sans trace du portail
+68b135bbd « Merge team lot ae62025eb into paquet 15 » : fusion sans trace du portail
+1821b8bb6 « Merge team lot e8cbadec4 into paquet 15 » : fusion sans trace du portail
+fe9d509ea « Merge team lot 4fde0113 into paquet 15 » : fusion sans trace du portail
+a367c451f « Merge team paquet-13 / CI 1129 green on d1a6f7144 [skip ci] » : fusion sans trace du portail
+7af63ae57 « Merge team paquet-12 / CI 1128 green on 09fab8ce1 [skip ci] » : fusion sans trace du portail
+fbb9ee10b « Merge team paquet-11b / CI 1127 green on 391dc908d [skip ci] » : fusion sans trace du portail
+a9c4684ee « Merge team paquet-10 / CI 1126 green on bf098fb3d [skip ci] » : fusion sans trace du portail
+a5164e72b « Merge team paquet-9 / CI 1124 green on 6d0954917 [skip ci] » : fusion sans trace du portail
+60e7c0ff1 « Merge team paquet-8 / CI 1121 green on 5c111cb6c » : fusion sans trace du portail
+599d91346 « Merge team balayage-p7 (docs only) [skip ci] » : fusion sans trace du portail
+8f0b4c50a « Merge team paquet-7 / CI 1118 green on 659118b87 » : fusion sans trace du portail
+b2213afe8 « Merge team paquet-5 / CI 1108 green on e4c39efc » : fusion sans trace du portail
+b02f3b3b4 « Merge team paquet-4 / CI 1105 green on f4be30219 » : fusion sans trace du portail
+a7a47c011 « Merge team paquet-3 / CI 1103 green on 786fc437a » : fusion sans trace du portail
+288d0bb37 « Merge team paquet-2 / CI 1102 green on 8d71aa75d [skip ci] » : fusion sans trace du portail
+a3afafafa « Merge team paquet-1 / CI 1101 green on dcb3ecf60 [skip ci] » : fusion sans trace du portail
+ec08163f2 « Merge team paquet-v26 / CI 1099 green on 11028e62 » : fusion sans trace du portail
+50c7a8cbe « Merge team paquet-v24b / CI 1096 green on 1639bc966 [skip ci] » : fusion sans trace du portail
+025170ff2 « Merge team paquet-v24 / CI 1095 green on 2c3153135 [skip ci] » : fusion sans trace du portail
+5cee31d8e « Merge team divers-2 / CI 1088 green on db231f0f » : fusion sans trace du portail
+4564b2eb3 « Merge team paquet-12 / CI 1086 green on 465ce86a » : fusion sans trace du portail
+d3734b6d4 « Merge team l02 into paquet-13 » : fusion sans trace du portail
+4e1fae92e « Merge team paquet-10 (F52, F58, F50, P10-R) » : fusion sans trace du portail
+bc963a761 « Merge team paquet-11 (F47, F48, F49) » : fusion sans trace du portail
+53a110907 « Merge team F57 chain into F53 base for F53-B » : fusion sans trace du portail
+9fff8f56c « Merge team paquet-morceau (F38, F38-B, F39, F40, F41, F41-B) » : fusion sans trace du portail
+e340ecdc3 « Merge team paquet-morceau (F38, F38-B, F39, F40, F41, F41-B) » : fusion sans trace du portail
+c9539fd83 « Merge team paquet-l33i (F30, F31, F31-B, I18R, L33I-R) » : fusion sans trace du portail
+bd2d8101f « Merge team l33-i18r (F30, F31, F31-B, I18R) » : fusion sans trace du portail
+7bb54c284 « Merge team paquet-l33h (F21, F22, F20-B) » : fusion sans trace du portail
+1e2e617a8 « Merge team paquet-l33d (F09, F10, F12, F12-C, F12-D) » : fusion sans trace du portail
+cf1a31034 « Merge team paquet-l33f (F07, F11, F16) » : fusion sans trace du portail
+9dadc5b8b « Merge team paquet-l33e (F06, F08, F15) » : fusion sans trace du portail
+5ca51359a « Merge team eq/l33-f16 into package l33f » : fusion sans trace du portail
+4db67148f « Merge team eq/l33-f11 into package l33f » : fusion sans trace du portail
+17e69daf2 « Merge team eq/l33-f19 into lot C02 base » : fusion sans trace du portail
+de7ff996a « Merge team paquet-l33c (F02, F13, F02-C) » : fusion sans trace du portail
+3d9273fbe « Merge team eq/l33-f08 into package l33e » : fusion sans trace du portail
+16bae6514 « Merge team l33-f12 into package l33d » : fusion sans trace du portail
+270815498 « Merge team l33-f10 into package l33d » : fusion sans trace du portail
+9ce6bb1b8 « Merge team l33-f09 into package l33d » : fusion sans trace du portail
+bd2513516 « Merge team l33-f13 into package l33c » : fusion sans trace du portail
+8c9e31d1b « Merge team l33-f02 into package l33c » : fusion sans trace du portail
+3d28246b3 « Merge team paquet-l33b (L31-CI, F14) » : fusion sans trace du portail
+b7d3fdcac « Merge team eq/l33-f14 into package l33b » : fusion sans trace du portail
+07cf220eb « Merge team eq/l31-ci into package l33b » : fusion sans trace du portail
+9de3a51bc « Merge team eq/l33-f14 into package l33a » : fusion sans trace du portail
+c20be116c « Merge team eq/l32-p01 into package l33a » : fusion sans trace du portail
+5dc9cd2c9 « Merge team eq/l31-ci into package l33a » : fusion sans trace du portail
+3bb1aa620 « Merge team paquet-l07 (L28-TUTO-2, L29-TUTO-1/2/3) » : fusion sans trace du portail
+6b5b6fcc0 « Merge team l29-tuto-3 (with paquet-l06) into paquet-l07 » : fusion sans trace du portail
+92fb4cc11 « Merge team l29-tuto-2 (with paquet-l05) into paquet-l06 » : fusion sans trace du portail
+ecad5a17b « Merge team paquet-l03 (L28-TUTO-1) » : fusion sans trace du portail
+b8fdc43d9 « Merge team paquet-l02 (L02-MIXAGE, L01-TUTO, L02-I18N) » : fusion sans trace du portail
+e8060c80e « Merge team l02-i18n (L02-I18N) » : fusion sans trace du portail
+854c8b58b « Merge team paquet-son (SON-BOOMBAP, SON-DNB-MELODIE, SON-JUNGLE, FIX-D » : fusion sans trace du portail
+a30d8c024 « Merge team paquet-instables (FABLE-INSTABLES) » : fusion sans trace du portail
+8260de11d « Merge team paquet-robot (ROBOT-V22) » : fusion sans trace du portail
+e066af28a « Merge team paquet-moteur (MOTEUR-V21) » : fusion sans trace du portail
+fdfa91226 « Merge team tri-base (TRI-BASE) » : fusion sans trace du portail
+585d86359 « Merge team paquet-v21 (ROBOT-V21) » : fusion sans trace du portail
+800c7b4d7 « Merge team paquet-v20 (FABLE-PADS-V20) » : fusion sans trace du portail
+f0cf256b2 « Merge team paquet-cv19 (CAPTURES-V19, FIX-CV19; CI 1027 green) » : fusion sans trace du portail
+d06168d43 « Merge team paquet-bv19 (BENTEST-V19; CI 1021 green) » : fusion sans trace du portail
+6ea2fec35 « Merge team paquet-t144 (T14-TUTO-4, T14C, RESTES-D, FIX-T144; CI 1019  » : fusion sans trace du portail
+87336f728 « Merge team paquet-rev128 (REV-128 light preview engine; CI 1017 green) » : fusion sans trace du portail
+40da967a4 « Merge team paquet-l34 (L34 words, FIX-L34; CI 1015 green) » : fusion sans trace du portail
+59360260d « Merge team paquet-l35 (L35 divers; CI 1011 green) » : fusion sans trace du portail
+09d9ec978 « Merge team paquet-rb (RESTES-B; CI 1006 green) » : fusion sans trace du portail
+782a92b20 « Merge team paquet-rc (RESTES-A, RESTES-C, Korean register fix; CI 1004 » : fusion sans trace du portail
+d2e9b78eb « Merge team paquet-t14a (T14-TUTO-1) » : fusion sans trace du portail
+11365a159 « Merge team paquet-mx2 (FIX-MX2) » : fusion sans trace du portail
+bd0ecf748 « Merge team paquet-l15 (L15 engine-app fixes) » : fusion sans trace du portail
+e76f35a61 « Merge team paquet-mo2 (FIX-MO fixes) » : fusion sans trace du portail
+b8a31fbd0 « Merge team paquet-l14 (L13, L14) » : fusion sans trace du portail
+6cd9603e8 « Merge team lot L09 (docs only) » : fusion sans trace du portail
+7a0169332 « Merge team paquet-rc (L16) » : fusion sans trace du portail
+572abc584 « Merge team paquet-l10 (L10, L11, L12, L13) » : fusion sans trace du portail
+c9d48c9b8 « Merge team paquet-er3 (fix-er2) » : fusion sans trace du portail
+fc2762c8c « Merge team paquet-rv18b (RETOUR-V18 follow-up) » : fusion sans trace du portail
+96e73ef04 « Merge team paquet-sb (L31, L08) » : fusion sans trace du portail
+fb48b46e9 « Merge team paquet-tu (L33, L32) » : fusion sans trace du portail
+6e1161598 « Merge team paquet-chm2 (L01, L02, L03, CHARGE-MOTEUR, FIX-CHM) » : fusion sans trace du portail
+d8e267471 « Merge team paquet-re (L24, L26) » : fusion sans trace du portail
+47e895786 « Merge team paquet-lv (L21, L05, L27) » : fusion sans trace du portail
+a89535da5 « Merge team paquet-hb (L04, L01) » : fusion sans trace du portail
+8c7a55d00 « Merge team paquet-l22 (L22, L19) » : fusion sans trace du portail
+82dd4c024 « Merge team paquet-dnb (SON-DNB) » : fusion sans trace du portail
+eaeaf6cb9 « Merge team l21 into paquet-lv » : fusion sans trace du portail
+8bcaca7e0 « Merge team l01 into paquet-hb » : fusion sans trace du portail
+194677e85 « Merge team l04-banc-humain (REV-233, REV-237, REV-238, REV-266, LOT-SE » : fusion sans trace du portail
+6e92d4d18 « Merge team paquet-p29 (L29 PROJETS) » : fusion sans trace du portail
+d967a253f « Merge team l19-partage (LOT-FIX-3-1, LOT-COMPO-SORTIE-3, LOT-AIDE-1) » : fusion sans trace du portail
+92ca87d1a « Merge team l22-pads-live (RET-177, LOT-AIDE-2) » : fusion sans trace du portail
+b4f570e6f « Merge team paquet-bv18 (BENTEST-V18) » : fusion sans trace du portail
+c0dbabda2 « Merge team paquet-bv17 (BENTEST-V17) » : fusion sans trace du portail
+65a77979e « Merge team paquet-cs (CAPTURES-SUITE, BENTEST-V16) » : fusion sans trace du portail
+29a169084 « Merge team paquet-cap (CAPTURES) » : fusion sans trace du portail
+565e10da5 « Merge team paquet-cm (COMPO-MODELE, FIX-CM, FIX-CM2) » : fusion sans trace du portail
+8fae5e9e0 « Merge team paquet-ters (te: Arabic 200% screens, FIX-TE, FIX-TE2; rs:  » : fusion sans trace du portail
+d63506303 « Merge team paquet-bc (BANC-COMPO) » : fusion sans trace du portail
+d248d814e « Merge team paquet-st2 (STABLE-2, BANC-COMPO-2) » : fusion sans trace du portail
+2c3dba3c1 « Merge team session-synth+mix-export+fix-session-synth+fix-ss2+fix-ss3  » : fusion sans trace du portail
+5436d68e8 « Merge team son-styles-3 (SON-STYLES-3) » : fusion sans trace du portail
+a24fbb953 « Merge team son-styles-3 (SON-STYLES-3) » : fusion sans trace du portail
+0dbd5996c « Merge team tuto-ecrans (TUTO-ECRANS) » : fusion sans trace du portail
+91c770027 « Merge team fix-ss2 into paquet ss2 » : fusion sans trace du portail
+556e84379 « Merge team session-synth+fix-session-synth into paquet ss2 » : fusion sans trace du portail
+a8dfb4577 « Merge team son-niveaux+rhythm-tete (SON-NIVEAUX, RHYTHM-TETE) » : fusion sans trace du portail
+fc318e5d7 « Merge team rhythm-tete into paquet sr2 » : fusion sans trace du portail
+ebbd2dbfa « Merge team son-niveaux into paquet sr2 » : fusion sans trace du portail
+1081aa438 « Merge team ui-restes+tuto-restes (UI-RESTES, FIX-UI-RESTES, FIX-UI-RES » : fusion sans trace du portail
+fb07d07e0 « Merge team fix-ui-restes-3 into paquet tuto-restes » : fusion sans trace du portail
+c52cdeeb0 « Merge team tuto-restes into paquet » : fusion sans trace du portail
+e0f9c24c7 « Merge team m2 (SON-INTEGRATION M2, SON-TUTO, FIX-M2) » : fusion sans trace du portail
+050b784d9 « Merge team shell (SHELL) » : fusion sans trace du portail
+30bcb7ae9 « Merge team kick-styles (KICK-STYLES) » : fusion sans trace du portail
+0ea83d68b « Merge team shell into paquet » : fusion sans trace du portail
+756795e03 « Merge team kick-styles into paquet » : fusion sans trace du portail
+8289eb016 « Merge team mix-export into package session-synth » : fusion sans trace du portail
+f2161d6e7 « Merge team banc-sons+kick (BANC-SONS D1-D3, KICK-CORRIGE, FIX-BANC-SON » : fusion sans trace du portail
+2593e78d1 « Merge team session-synth into package » : fusion sans trace du portail
+32ed88992 « Merge team kick (KICK-CORRIGE) » : fusion sans trace du portail
+26330c847 « Merge team banc-sons (BANC-SONS D1-D3) » : fusion sans trace du portail
+44b347814 « Merge team sons-d-office (SONS-D'OFFICE, OUTIL-ÉCOUTE, FIX-SONS-D-OFFI » : fusion sans trace du portail
+aadc2ca89 « Merge team kick-corrige (K1, K3 kept; K2 blocked) » : fusion sans trace du portail
+44595045d « Merge team son-reprise (November sounds back, sons-packs-9, CI 833 gre » : fusion sans trace du portail
+65b774f30 « Merge team paquet-t11 (tuto T11, app T11, craq) » : fusion sans trace du portail
+25e225dfd « Merge team paquet-restes (synthwave Couplet without toms, tablet scena » : fusion sans trace du portail
+174e4c5c0 « Merge team paquet-cap (CAP lot: bench fixes, stable screenshots) » : fusion sans trace du portail
+9bfec50cd « Merge team paquet-restes2 (mo11, MISC-07) » : fusion sans trace du portail
+d656ce34a « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusion sans trace du portail
+550aea442 « Merge team paquet-rer (RER-2 share pill, CI 46776022903 green) » : fusion sans trace du portail
+5f73b1533 « Merge team paquet-csb (T11-C, T11-S, T11-B, top bar fix) » : fusion sans trace du portail
+790c2c65d « Merge team paquet-p5b (MOTS, L7, P5 fix, project fixes) » : fusion sans trace du portail
+283f01e0f « Merge team paquet-p4b (L6 tuto, PLACE p2, P4 and projects fixes) » : fusion sans trace du portail
+954d3cb07 « Merge team paquet-p3b (help part 1) » : fusion sans trace du portail
+057cb2c13 « Merge team paquet-kicks-libres-2 (minimal and jungle back to studio ki » : fusion sans trace du portail
+8a2db8970 « Merge team paquet-bentest (BenStudio Test scenarios, tour 10) » : fusion sans trace du portail
+9fee269af « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
+e57e37803 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
+8f7493ae7 « Merge team tri-restes-10 (frozen list of remaining defects) » : fusion sans trace du portail
+scripts/bench/juge-ecarts-voulus.tsv, ligne 4 : 70e1b3d42 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 5 : 88357834e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 6 : c357c690a introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 7 : e04c85dea introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 8 : 0362a78b3 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 9 : 630ca6f77 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 10 : 7e793f8bb introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 11 : a05fa77d8 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 12 : d1525f73d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 13 : e52b8c917 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 14 : 46292564c introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 15 : 706e699a5 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 16 : 7cbad9b7e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 17 : 928995cb5 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 18 : 2c953e420 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 19 : 8b0fadf58 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 20 : dc1a71e4a introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 21 : 84867d2ee introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 22 : 4e0199609 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 23 : 81ef761a1 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 24 : b38441e86 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 25 : ebab732b6 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 26 : d769c17c2 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 27 : 9e195d6c3 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 28 : e73a70cd3 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 29 : fbf0fe0e1 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 30 : fc80fcfe2 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 31 : 1e856ac50 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 32 : ba319fe8d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 33 : b461924f3 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 34 : b9bea1b64 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 35 : de58dc7eb introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 36 : 2c00786d1 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 37 : 4d9cf5a57 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 38 : 5c1e5f989 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 39 : 9ba919d5e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 40 : e0d231a26 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 41 : dbbc78b21 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 42 : a50897e9f introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 43 : 509081a0e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 44 : f7f956c24 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 45 : 40a577b2a écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 46 : 254904234 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 47 : 542490246 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 48 : 572a6c19d écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 49 : 8f5d8bc7d écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 50 : abecf1313 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 51 : bcc4623c7 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 52 : 3fde47e46 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 53 : 49792fb76 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 54 : 719b97b23 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 55 : 73ab938ef écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 56 : 978aa2392 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 57 : bf8d46d7c écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 58 : 1dfac347e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 59 : 2140ae6f4 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 60 : 358f35fbe introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 61 : 58b298dd6 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 62 : 691e90784 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 63 : 8b5925516 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 64 : 96a7a7026 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 65 : 9b8fc4fd4 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 66 : a080ed62a introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 67 : ade1a1740 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 68 : ddfda4ca3 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 69 : 10a935e88 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 70 : 10da0221c introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 71 : 11c487081 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 72 : 16b3766e0 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 73 : 1f41ed8ca introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 74 : 2b34c2160 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 75 : 34cf6f18d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 76 : 3932c3ff7 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 77 : 3c44d1b6b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 78 : 411b2d512 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 79 : 6ed6127bb introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 80 : 924bf2165 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 81 : 9321d239e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 82 : a2a6ec585 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 83 : bc0e6f270 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 84 : ce3835b57 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 85 : e5c016d15 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 86 : f0f6cea24 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 87 : f786d2c89 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 88 : 031882493 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 89 : 329bc224c introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 90 : 35bb6522e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 91 : 36577ac18 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 92 : 85a43b5f2 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 93 : 8dafb29b7 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 94 : 99dc05898 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 95 : 9a2a03b0d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 96 : d7d1d9229 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 97 : e13750326 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 98 : ef9975d6d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 99 : 0b30a709e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 100 : 13230e4d8 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 101 : 1a669e4ec introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 102 : 211911f81 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 103 : 25d425109 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 104 : 2a5465d43 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 105 : 6e2d1d07c introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 106 : 725f17ccc introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 107 : 8789def16 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 108 : 8b36fd8ce introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 109 : cbdd3392d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 110 : fd25b5421 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 111 : 04094239f introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 112 : b2e19ae20 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 113 : d2ab5fac4 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 114 : 1449958f7 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 115 : 1cf13f96f écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 116 : 31c341fb4 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 117 : 992de6a9e écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 118 : ffb32cb4b écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 119 : 071387e4e écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 120 : 45b22fe9a écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 121 : 58e57de87 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 122 : 7f2a41d0d écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 123 : 88cf74aaa écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 124 : c6271b2a3 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 125 : fd7fc45c8 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 126 : 87b1ca471 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 127 : 63c5cbead écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 128 : 7126933ed écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 129 : 737056f1d écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 130 : 8722aee96 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 131 : 8895ebee9 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 132 : a09029be8 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 133 : a683b2795 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 134 : a6fcfe919 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 135 : d48984e18 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 136 : da11e1474 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 137 : da215a774 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 138 : f38754a13 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 139 : 0666fc19e écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 140 : 2ec049a7f écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 141 : 45cfa7ffa écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 142 : 50d46917c écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 143 : 5fde8718f écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 144 : 8df305b2f écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 145 : 8ff691f03 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 146 : ca35157d6 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 147 : cfb997609 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 148 : d3f7d4df4 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 149 : d8cfcdf9a écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 150 : f9ade6508 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 151 : 5adade2a1 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 152 : ce88df050 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 153 : 72dc71511 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 154 : 8eda159ff écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 155 : 957cdfde5 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 156 : cbd1416c1 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 157 : 4a64df7b1 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 158 : e63dfaede introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 159 : e92ec6eb4 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 160 : bfce7c01a introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 161 : 645148180 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 162 : 60d8a0716 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 163 : 7df064a66 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 164 : a9e5016a3 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 165 : ad0f2bf2f introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 166 : c7ba3091b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 167 : f27ff8c66 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 168 : f54f3d66c introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 169 : f7cd27c4b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 170 : 0d4db3d45 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 171 : 16fe74b97 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 172 : 2dfd1643e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 173 : 477d32748 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 174 : 656482326 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 175 : 698580c0d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 176 : 6d820ef86 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 177 : 74ef27e55 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 178 : 926ff5373 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 179 : ac6939645 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 180 : cf20dab51 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 181 : 135e9ba0e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 182 : b770fff9c introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 183 : 095b6b522 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 184 : 2496dca3b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 185 : 3ba011a9e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 186 : 61932c3ed introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 187 : a31216cdb introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 188 : d54acde1b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 189 : 107c9b806 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 190 : 1b0b14764 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 191 : 3a56d6e15 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 192 : 62bd75e35 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 193 : 644b936ea introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 194 : 669405e89 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 195 : e891bfa51 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 196 : f5f91b214 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 197 : 6dbcf5fa1 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 198 : 789ffa44f introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 199 : e1c1761bd introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 200 : 380f689cd introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 201 : 5cc268c7b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 202 : 2fb6c61b8 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 203 : 329b37c6d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 204 : 40f918f24 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 205 : 96e1fe814 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 206 : 9cab2b126 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 207 : a6483bfcb introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 208 : afdd4329b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 209 : 13d2d4966 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 210 : 1717e73b1 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 211 : 21771e7be introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 212 : abc116377 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 213 : ae8bfb101 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 214 : e24016e21 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 215 : ef049722d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 216 : 3a9535787 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 217 : 9a1a568e5 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 218 : a228ce276 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 219 : d6791763d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 220 : 6c1e16864 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 221 : 7e0e1e0b2 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 222 : 8931b187e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 223 : b122cb4c1 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 224 : 0836068ee introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 225 : 31b287167 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 226 : 870e384bc introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 227 : 8f4baad7f introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 228 : a49ba41f2 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 229 : dfb7f05ff introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 230 : 14b105635 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 231 : 33dba4034 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 232 : 36680fede introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 233 : 8619be5c3 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 234 : bdd05dccd introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 235 : fff2758dd introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 236 : 3473f4663 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 237 : 38ecf9bae introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 238 : 79fbc5078 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 239 : 855fb63ab introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 240 : a5676e63a introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 241 : b0e83e39e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 242 : b133dffc6 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 243 : c2cc72999 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 244 : cf073dc62 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 245 : ef87e3f37 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 246 : 9a2c5fe03 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 247 : f1ebc7431 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 248 : 4e27e680b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 249 : 71f3c2c7b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 250 : 428957c27 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 251 : 80a2b6986 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 252 : 010313736 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 253 : 2b1faf81b introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 254 : 128bae154 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 255 : 429c88124 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 256 : 779ff6501 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 257 : 9478f12ce introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 258 : af97d85db introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 259 : 33c8c1f72 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 260 : 460142ab6 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 261 : 496d85523 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 262 : 999ff0a01 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 263 : 33e4b848d introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 264 : 7801c5bf4 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 265 : 819ef6040 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 266 : 764eb403e introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 267 : fd4224529 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 268 : 472d0164a introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 269 : 32222750f introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 270 : 440c63f5a introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 271 : a82b33c07 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 272 : b7b7dae18 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 273 : fa22bdff6 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 274 : 8f7493ae7 écrit après le gel : un écart neuf se répare
+scripts/bench/juge-ecarts-voulus.tsv, ligne 275 : 8ee635e44 introuvable
+scripts/bench/juge-ecarts-voulus.tsv, ligne 276 : ea294587a introuvable
+chantier : 1438 écarts

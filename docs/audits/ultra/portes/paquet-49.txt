@@ -69,3 +69,16 @@ filtre: rep restes-b *T11RPadLiveFitTest
 filtre: rep restes-b *PadLive1ReachTest
 filtre: rep restes-b *PadLiveChallengeTest
 filtre: rep restes-b *F43PackButtonNamedTest
+zone: rep t17-mix 7f82be952243ca3135358c8c21baeace2ae99fa9
+filtre: rep t17-mix *RepT17Mix*
+filtre: rep t17-mix *RepMix*
+filtre: rep t17-mix *MixDrumsExpandVisibleTest
+filtre: rep t17-mix *DisclosureEverywhereTest
+filtre: rep t17-mix *T11AppFlacLimiterTextTest
+filtre: rep t17-mix *T11RRecordBarTest
+filtre: rep t17-mix *F18MelodyTakeTest
+filtre: rep t17-mix *C01NothingMovesTest
+filtre: rep t17-mix *Coquille7GuideOnMixTest
+filtre: rep t17-mix *SonsKeyboardTakeTest
+filtre: rep t17-mix *HelpCoverageTest
+filtre: rep t17-mix *BenchTour1Test

@@ -127,7 +127,7 @@ internal fun rememberFileShare(title: String, redoLabel: String, redo: (List<jav
  * beside OK (null: not offered), the way to the file just made.
  */
 @Composable
-internal fun ShareBilanDialog(lines: List<String>, dismiss: () -> Unit, seeFiles: (() -> Unit)? = null, title: String = tr("C'est prêt")) {
+internal fun ShareBilanDialog(lines: List<String>, dismiss: () -> Unit, seeFiles: (() -> Unit)? = null, title: String = tr("C'est prêt"), shareAgain: (() -> Unit)? = null) {
     ScaledAlertDialog(
         onDismissRequest = dismiss,
         title = { Text(title) },

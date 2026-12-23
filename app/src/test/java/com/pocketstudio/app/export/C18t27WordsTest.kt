@@ -6,6 +6,9 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import android.provider.MediaStore
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectCatalog
@@ -13,6 +16,7 @@ import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,6 +35,9 @@ import org.robolectric.annotation.Config
 class C18t27WordsTest {
     @get:Rule
     val tmp = TemporaryFolder()
+
+    @get:Rule
+    val compose = createComposeRule()
 
     /** A phone whose shared music folder takes no file more. */
     class FullMedia : ContentProvider() {
@@ -95,6 +102,16 @@ class C18t27WordsTest {
         assertTrue(lines, file.name in lines && "partage" in lines)
     }
 
+    // Review of C18-fichiers-38: « garder le fichier par le menu de partage » has its button in that same window.
+    @Test
+    fun theWindowOfAFileNotCopiedOpensTheShareMenuAgain() {
+        var again = 0
+        compose.setContent { PocketStudioTheme { ShareBilanDialog(listOf("a.wav"), dismiss = {}, shareAgain = { again++ }) } }
+        compose.onNodeWithText(tr("Partager")).performClick()
+        assertEquals(1, again)
+        compose.onNodeWithText(tr("Voir mes fichiers")).assertDoesNotExist()
+    }
+
     @Test
     fun controlAFileCopiedIsStillSaidInMyFiles() =
         assertTrue("Mes fichiers" in shareBack(emptyList(), listOf("a.wav"), returned = true, picked = false).second.single())
@@ -108,7 +125,8 @@ class C18t27WordsTest {
             catalog.create(Project(name = catalog.freeName(style)))
             val second = catalog.freeName(style)
             assertTrue(second, second != style && ShareSong.isDefaultName(second))
-            assertEquals("a number is no start for a name", style, ShareSong.suggestedName(second))
+            // Review: under the bare style name, two songs were two versions of one in « Mes fichiers ».
+            assertEquals("its own name, not the first song's", second, ShareSong.suggestedName(second))
         }
     }
 

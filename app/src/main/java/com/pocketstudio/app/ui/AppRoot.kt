@@ -32,6 +32,7 @@ import com.pocketstudio.model.remixStemSpans
 import com.pocketstudio.model.heardEnd
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.sceneTitle
+import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.audioSpans
 import com.pocketstudio.model.songStepOf
 import androidx.compose.runtime.remember
@@ -451,9 +452,9 @@ internal enum class ToolPage {
         Reglages -> tr("Réglages")
         Recette -> tr("Recette")
         Midi -> "MIDI"
-        Fond -> tr("Fond")
+        Fond -> tr("Lecture en arrière-plan")
         Latence -> tr("Latence")
-        Son -> tr("Son")
+        Son -> tr("Son de test")
     }
 
     companion object {
@@ -912,7 +913,7 @@ fun AppRoot() {
                         title = when {
                             libraryFromMenu && libraryMine -> tr("Ma bibliothèque")
                             libraryFromMenu || forTrack || cell != null -> null
-                            else -> tr("Changer le son")
+                            else -> padSoundTitle(live >= 0 && libProject.live.at(live) == null)
                         },
                         current = when {
                             forTrack || cell != null -> null
@@ -1128,6 +1129,8 @@ fun AppRoot() {
     // « Tuto de A à Z »: an empty project whose tutorial starts at once (its level sets the Mode simple or not).
     // [fresh] (T17-03): « Recommencer le tuto » asked for a new song, a course under way is not taken up.
     val startTuto: (String, com.pocketstudio.model.tuto.TutoLevel, Boolean) -> Unit = start@{ style, level, fresh ->
+        // T17-03: a second touch while the first one's song opens makes no other song.
+        if (switching) return@start
         // Audit ultra round 3, n° 19 (seat E b): that course already under way in a project: taken up there, said.
         val tutoStore = com.pocketstudio.app.tuto.PrefsTutoStore(context)
         if (!fresh) com.pocketstudio.app.tuto.TutoResume.pick(projectsVm.state.value.projects, tutoStore::load, style, level)?.let { (id, progress) ->
@@ -1682,6 +1685,7 @@ fun AppRoot() {
     var showTimeline by rememberSaveable { mutableStateOf(false) }
     // T17: the screen shown, as the trail keeps it when a button or a link leaves it.
     val here: () -> Place = { Place(tab, toolPage.takeIf { tab == AppTab.Outils }, audioPage, showTimeline, SettingsStore.state.value.simpleMode) }
+    SayTakesKept(rhythmVm) { tab == AppTab.Audio && audioPage == 0 }
     if (overviewScene >= -1) {
         val p by rhythmVm.project.collectAsStateWithLifecycle()
         val all = p.allScenes
@@ -1901,7 +1905,7 @@ fun AppRoot() {
     // Lot D: a physical keyboard's shortcuts on every screen (space = ▶/■, Ctrl+Z, Ctrl+Maj+Z), as the top bar's buttons.
     KeyShortcuts.Handler(
         play = rhythmVm::togglePlay,
-        undo = { com.pocketstudio.app.report.Journal.action("↶ Annuler (clavier)"); rhythmVm.undo() },
+        undo = { undoAndSay(rhythmVm, context, "↶ Annuler (clavier)") },
         redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir (clavier)"); rhythmVm.redo() },
     )
     // n° 9: an Acid 303 cell recording on the Live: the keyboard plays the 303 into it.
@@ -2955,7 +2959,7 @@ fun AppRoot() {
                 ),
                 TopBarActions(
                     projects = { showProjects = true }, rename = { renamingProject = true },
-                    undo = { com.pocketstudio.app.report.Journal.action("↶ Annuler"); rhythmVm.undo() },
+                    undo = { undoAndSay(rhythmVm, context, "↶ Annuler") },
                     redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir"); rhythmVm.redo() },
                     togglePlay = rhythmVm::togglePart,
                     playSong = rhythmVm::toggleWholeSong,
@@ -3223,12 +3227,7 @@ fun AppRoot() {
                             songPlaying = namedPlays(thumbTransport.playing, thumbLoopPart, thumbProject.song.isNotEmpty()).song,
                         ),
                         ThumbBarActions(
-                            undo = {
-                                com.pocketstudio.app.report.Journal.action("↶ Annuler")
-                                rhythmVm.undo()
-                                // CMA-45: in the Mode simple, a short message says what was undone.
-                                if (simple) rhythmVm.undoneSaid?.let { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
-                            },
+                            undo = { undoAndSay(rhythmVm, context, "↶ Annuler") },
                             redo = { com.pocketstudio.app.report.Journal.action("↷ Rétablir"); rhythmVm.redo() },
                             togglePlay = rhythmVm::toggleWholeSong,
                             tempo = { tempoSheetOpen = true },
@@ -3423,12 +3422,13 @@ fun AppRoot() {
                                 )
                             }
                             val sessionActions = remember(rhythmVm, openLive) {
+                                val keepCopy = { copy: Int, from: Int -> copyTarget = copy; copySource = from }
                                 SessionActions(
                                     openVersions = { songVersionsOpen = true },
                                     openChords = { songChordsOpen = true },
                                     partIntent = rhythmVm::partIntent,
                                     select = rhythmVm::selectScene,
-                                    duplicate = rhythmVm::duplicateScene,
+                                    duplicate = { copyPart(rhythmVm, keepCopy, rhythmVm::duplicateScene) },
                                     newScene = rhythmVm::newScene,
                                     clear = rhythmVm::clearScene,
                                     canRemoveScene = rhythmVm::canRemoveScene,
@@ -3438,12 +3438,7 @@ fun AppRoot() {
                                     addPart = rhythmVm::addSongPart,
                                     insertPart = rhythmVm::insertSongPart,
                                     newPart = { copy, at ->
-                                        val before = rhythmVm.project.value
-                                        val target = before.firstEmptyScene()
-                                        rhythmVm.newSongPart(copy, at)
-                                        if (copy && target != null && rhythmVm.project.value.scene == target) {
-                                            copyTarget = target; copySource = before.scene
-                                        }
+                                        if (copy) copyPart(rhythmVm, keepCopy) { rhythmVm.newSongPart(true, at) } else rhythmVm.newSongPart(false, at)
                                     },
                                     duplicatePart = rhythmVm::duplicateSongPart,
                                     movePart = rhythmVm::moveSongPart,
@@ -3571,7 +3566,7 @@ fun AppRoot() {
                                     nudgeTempo = rhythmVm::nudgeTempo,
                                     tapTempo = rhythmVm::tapTempo,
                                     setSwing = rhythmVm::setSwing,
-                                    undo = rhythmVm::undo,
+                                    undo = { undoAndSay(rhythmVm, context) },
                                     redo = rhythmVm::redo,
                                     importSample = { pickAudio.launch(arrayOf("audio/*")) },
                                     startRecording = {
@@ -4778,10 +4773,12 @@ internal fun sceneInfo(p: Project, copied: Pair<Int, Int>? = null): String {
         val b = all.getOrNull(p.scene)
         a != null && b != null && !b.isEmpty && a.copy(name = "", label = "") == b.copy(name = "", label = "")
     }
+    // T17-132: the part the copy was made from never says it is a copy of its copy, even placed after it.
+    val from = source ?: p.copyOf(p.scene)?.takeUnless { copied?.second == p.scene && copied.first == it }
     val global = if (p.audioTracks.any { it.clip != null } || p.remix.setId != null) " " + tr("Les pistes audio et le remix jouent dans toutes les parties.") else ""
     return when {
         all.getOrNull(p.scene)?.isEmpty != false -> tr("Partie %s : nouvelle et vide. Remplis-la dans Rythme, Acide ou Synthé.", name) + global
-        else -> (source ?: p.copyOf(p.scene))?.let { tr("Partie %1\$s : copie de la partie %2\$s. Change-la pour en faire une variante, ou « Vider ».", name, Scene.NAMES[it]) } ?: ""
+        else -> from?.let { tr("Partie %1\$s : copie de la partie %2\$s. Change-la pour en faire une variante, ou « Vider ».", name, Scene.NAMES[it]) } ?: ""
     }
 }
 
@@ -5266,6 +5263,7 @@ internal fun TimelineRoute(
     trackSound: ((String) -> Unit)? = null,
     whatPlays: (Int) -> Unit = {},
 ) {
+    val context = LocalContext.current
     val project by vm.project.collectAsStateWithLifecycle()
     val transport by vm.transport.collectAsStateWithLifecycle()
     val sessionUi by vm.sessionUi.collectAsStateWithLifecycle()
@@ -5329,7 +5327,7 @@ internal fun TimelineRoute(
             resetStem = vm::resetStem,
             setLoop = vm::setSongLoop,
             openLane = openLane,
-            undo = vm::undo,
+            undo = { undoAndSay(vm, context) },
             redo = vm::redo,
             partIntent = vm::partIntent,
             trackSound = trackSound,
@@ -5353,6 +5351,8 @@ private fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean 
     val loopPart by vm.loopPart.collectAsStateWithLifecycle()
     val armed by vm.loopArmedBySelf.collectAsStateWithLifecycle()
     val header = partHeader(project, transport.playing, transport.playing && sessionUi.songIndex >= 0, loopPart, armed, waiting = sessionUi.pending)
+    // T17-124: the note that only explains the part's name; it never makes the line show by itself.
+    val said = if (header.note == null) header.copy(note = partNameSaid(project.sceneLabel(project.scene))) else header
     // Lying down, the part's name alone is already in the top bar (its scene chip): the line is
     // shown only when it has something more to say, and the editor keeps its height.
     val lying = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -5361,11 +5361,11 @@ private fun WithPartHeader(vm: RhythmViewModel, simple: Boolean, shown: Boolean 
         // [chipSaysPart]: the top bar's part chip is there too, upright as well; the line only for its note.
         if (shown && ((!lying && !chipSaysPart) || header.note != null)) {
             if (simple && !lying) PartHeader(
-                header, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
+                said, parts = project.allScenes.indices.map { project.sceneTitle(it) }, current = project.scene, pick = vm::selectScene,
                 // DIALOG-35: under « + Nouvelle partie vide » (the part shown is empty), a really empty part, not a copy.
                 newPart = { vm.newSongPart(copy = !header.empty) },
             )
-            else PartHeader(header)
+            else PartHeader(said)
         }
         // T12-35: the ☆ of the ready-made sounds, in the editors' browsers.
         val fill = Modifier.weight(1f)
@@ -5397,7 +5397,9 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
     } else {
         SoundBrowserUi(
             SoundCategories.SYNTH, SoundLibrary.SYNTH, favorites.synth,
-            current = SoundLibrary.synthNameOf(project.synth, SoundLibrary.SYNTH + favorites.synth),
+            // T17-95: a real instrument, a sample or the 808 plays: the synth's patch under it (its fallback) is not ticked.
+            current = if (project.synthEngine == com.pocketstudio.model.InstrumentTrack.ENGINE_SYNTH && project.instrument == null)
+                SoundLibrary.synthNameOf(project.synth, SoundLibrary.SYNTH + favorites.synth) else null,
             pick = { vm.applySynthPreset(SoundLibrary.SYNTH[it].sound, name = SoundLibrary.SYNTH[it].name); afterPick() },
             pickFavorite = { vm.applySynthFavorite(it); afterPick() },
             deleteFavorite = vm::deleteSynthFavorite,
@@ -5455,7 +5457,8 @@ internal fun SoundChooserSheet(vm: RhythmViewModel, track: Int, close: () -> Uni
     val fullProject by vm.project.collectAsStateWithLifecycle()
     val favorites by vm.favorites.collectAsStateWithLifecycle()
     val project = remember(fullProject, track) { fullProject.viewOfTrack(track) }
-    val name = fullProject.tracks.firstOrNull { it.id == track }?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) } ?: tr("Synthé")
+    // T17-118: the first track is the song's own synth, not one of [Project.tracks].
+    val name = fullProject.instrumentTracks.firstOrNull { it.id == track }?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) } ?: tr("Synthé")
     val state = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("sound_chooser")) {
         Column(
@@ -6046,7 +6049,7 @@ private fun LivePadSoundPick(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(tr("Changer le son"), style = MaterialTheme.typography.titleMedium)
+                        Text(padSoundTitle(now == null), style = MaterialTheme.typography.titleMedium)
                         Text(com.pocketstudio.app.padlive.libraryTarget(pad), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                     }
                     TextButton(onClick = close, modifier = Modifier.testTag("padlive_pick_close")) { Text(tr("Fermer")) }
@@ -6100,6 +6103,68 @@ private fun LivePadSoundPick(
             }
         }
     }
+}
+
+/** T17-88: a pad with no sound yet has none to change. */
+private fun padSoundTitle(emptyPad: Boolean): String = if (emptyPad) tr("Choisir un son") else tr("Changer le son")
+
+/**
+ * T17-124: what « Crash » and « Fill » mean, for the part header's note (null for any other name). The names
+ * themselves stay: the song's structure and the tutorials compare them.
+ */
+private fun partNameSaid(label: String): String? = when (label) {
+    com.pocketstudio.model.DrumArrangement.CRASH_LABEL -> tr("Un coup de cymbale marque le début de la phrase : le public sait que ça commence.")
+    com.pocketstudio.model.PartIntents.FILL_LABEL -> tr("Un petit roulement de batterie à la fin d'une partie, pour annoncer la suivante.")
+    else -> null
+}
+
+/** The last « Annulé : … » shown: the next one takes its place (several quick ↶ would queue one behind the other). */
+private var undoToast: Toast? = null
+
+/** ↶, wherever it is touched (T12-38, CMA-45): one step back, then a short message says what was undone. */
+private fun undoAndSay(vm: RhythmViewModel, context: Context, journal: String? = null) {
+    if (journal != null) com.pocketstudio.app.report.Journal.action(journal)
+    vm.undo()
+    val said = vm.undoneSaid ?: return
+    undoToast?.cancel()
+    undoToast = Toast.makeText(context.applicationContext, said, Toast.LENGTH_SHORT).also { it.show() }
+}
+
+/**
+ * A microphone take that ends away from its own page (T17-91), whatever ended it (●, ■, the end of the song): a message
+ * says it is kept and on which track, once it is really there. A take that gives nothing says so itself
+ * ([RhythmViewModel.stopAudioRecording]).
+ */
+@Composable
+private fun SayTakesKept(vm: RhythmViewModel, onItsPage: () -> Boolean) {
+    val context = LocalContext.current
+    val shown by androidx.compose.runtime.rememberUpdatedState(onItsPage)
+    LaunchedEffect(vm) {
+        fun track(id: Int) = vm.project.value.audioTracks.firstOrNull { it.id == id }
+        while (true) {
+            val id = vm.audioRecording.first { it != null }?.track ?: continue
+            val before = track(id)?.clip
+            vm.audioRecording.first { it?.track != id }
+            val away = !shown()
+            // « Saving » goes up right after the take's end: a frame later it is up, then down once the take is on its track (or lost).
+            androidx.compose.runtime.withFrameNanos { }
+            vm.takeSaving.first { !it }
+            val kept = track(id)?.takeIf { away && it.clip != null && it.clip != before } ?: continue
+            val name = com.pocketstudio.model.DefaultNames.shown(kept.name)
+            // The Mode simple has no Sons space: the track's name alone, as « Mon morceau » lists it.
+            val said = if (SettingsStore.state.value.simpleMode) tr("Ta prise est gardée sur la piste « %s ».", name)
+                else tr("Ta prise est gardée sur la piste « %s » (Sons › Voix).", name)
+            Toast.makeText(context.applicationContext, said, Toast.LENGTH_LONG).show()
+        }
+    }
+}
+
+/** A copy of the part shown: [keep] gets the copy and its origin (T17-132), even when it is shown at the next bar only. */
+private fun copyPart(vm: RhythmViewModel, keep: (Int, Int) -> Unit, copy: () -> Unit) {
+    val before = vm.project.value
+    val target = before.firstEmptyScene()
+    copy()
+    if (target != null && vm.project.value.firstEmptyScene() != target) keep(target, before.scene)
 }
 
 /** A reveal of the tuto's step: compared by identity, so the same list asked twice is two asks. */

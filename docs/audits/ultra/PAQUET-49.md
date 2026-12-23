@@ -149,6 +149,26 @@ Joué sur t17-mix posé sur c18t-10, c18t-01 et cette tête : 122 tests de l'app
 (`noTranslationIsLeftUnused`, huit clés orphelines que la purge enlève). Tant que cette seconde passe n'est pas entrée,
 `myFirstNoteMovesNoKeyInBigText` reste rouge sur la tête du paquet.
 
+**t17-padlive-2** `3a08c6331abbea6c6c334cfed333bba917cc7a7e` est entré ensuite par la porte (tête du paquet `b7fa77d03cfee2d821aa49e6a863f0c51cc8c796`). Refusé une
+première fois, son rapport ayant bougé après sa relecture ; relu à neuf avec l'accord du chef : 0 bloquant, 0 grave.
+
+**banc-lots, essai de sa tête du moment** (`e0d25d338e`, pas encore finie) : c18t-01 et c18t-10 restent refusés sur `I18n.kt`. La cause est
+un second commit recopié, « zones: c18t text zones 58 to 91 », porté par c18t-58 à 62. Ces cinq lots mis de côté dans un clone jetable, 01 passe,
+puis 10 avec 01 dans la base. Dit au chef.
+
+### Joué à blanc (arbre jetable, jamais poussé : paquet, puis c18t-01, c18t-10, t17-mix, barre-prise et la purge)
+
+| Contrôle | Résultat |
+|---|---|
+| `:project-model:test` entier (sans padlive-2) | 1718 tests, 0 rouge, 1 sauté |
+| 85 classes de l'appli : classes du train, garde-classes, tuto 1 à 3, accessibilité, parcours remix (sans padlive-2) | 1004 tests, 0 rouge, 8 sautés, 29 min |
+| Captures `CaptureMatrix*` et Pad Live (avec padlive-2) | 1006 tests, 0 rouge, 274 sautés : captures du Pad Live, non prouvées |
+| `garde-transverse.sh` (avec padlive-2) | VERT, 48 classes, 757 tests, 17 min |
+| `test_pre_vol.sh` au calme | 141 verts, 0 rouge (il avait été coupé par le temps) |
+| `test_entree_paquet.py` au calme | 26 sur 26 (il avait été coupé par le temps) |
+
+C'est une répétition : elle ne remplace pas le pré-vol sur la tête finale du paquet. `controles-rapides` n'y a pas été joué.
+
 ## Fusion à la main (la seule)
 
 **banc-restes** `f700588175e84bd8be3de98c173df3b3856fcf1d`, relu 0/0, fusionné par `b5f50eae7cb07621cf8e3e3d75eecbc23e7e3af1` (sans conflit). La porte ne le refuse

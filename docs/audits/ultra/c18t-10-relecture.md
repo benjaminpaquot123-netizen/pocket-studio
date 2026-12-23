@@ -1,5 +1,5 @@
 # Relecture du lot C18T-10
-relu : 894ec05ef28d1eb418adc071349a58f6331c998d
+relu : f95c7eaffbb890c45f8a7ff4b56945e63c2b738e
 
 Deuxième passe : `git diff 2af73052 HEAD` ne contient qu'un test et le rapport, aucun code d'appli. Lecture seule, aucun Gradle lancé par moi.
 
@@ -45,5 +45,28 @@ Constats neufs :
 4. **Mineur** : les fichiers propres à C18T-01 (`DefaultNames.kt`, `StarterWizard.kt`, `GuideAnalyzer.kt`, `CountWordsTest.kt` et ses tests) ne sont que dans son rapport. C18T-01 doit entrer avant ce lot, sinon le pré-vol les dira hors liste.
 
 Non vérifié : aucun test rejoué sur la tête fusionnée, et le rapport n'en cite aucun ; la qualité des traductions. La réserve « fusion avec C18T-01 » de la passe précédente est levée à la lecture seulement.
+
+(Verdict de cette passe : 0 bloquant, 0 grave.)
+
+## Quatrième passe, 2026-12-23 : seconde fusion de C18T-01 et fusion du paquet 49 (relecteur neuf)
+
+Lu : `d19248016`, `3f6050700`, `f95c7eaff`. Lecture seule, ni Gradle ni self-test. Les lots du paquet ne sont pas relus.
+
+Vérifié :
+- **Les deux fusions n'ont rien perdu.** Refaites à blanc (`git merge-tree`), elles donnent les mêmes arbres au bit près (`94294f924`, `24672ef2a`), sans conflit. `d19248016` n'apporte que le rapport et la relecture de C18T-01.
+- **`PadLiveScreen.kt`** : identique au bit près à celui du paquet (`beda72747`). PADLIVE-2 (`385175ad0` : `nameFits`, le mot du coin) y est entière. `PadLiveBottomRow` (ligne 696) n'a plus de paramètre `twoTakes`, et ses trois appels (403, 434, 436) suivent ; `TwoTakesLine` n'est composée que là où elle est dite (402, 433). L'ancienne version apportée par BASE-C18T (`91cd0f88b`) était la fusion de deux commits déjà dans le paquet : rien d'elle ne manque.
+- **Fichiers propres au lot** : `RecordBar.kt`, `RecordChoice.kt`, `Generate*`, `Spectrum.kt`, `AnalysisViews.kt`, les tests `C18t10*`, `I18n.kt` et les 14 `c18t_10.json` sont inchangés depuis `894ec05ef`. Les 14 `c18t_01.json` sont ceux de `e012ad25f`. Aucune clé de ces deux zones n'est en double dans un autre catalogue.
+- **Tests, lus dans les XML** : appli 122 tests, 0 rouge, 1 sauté (`Tour8KeyboardBigFontTest#drive`) ; `:project-model` 30 tests, 1 rouge (`I18nCatalogTest#noTranslationIsLeftUnused`), avec exactement huit clés, dont « Ride (cymbale) ». Le code joué est `3f6050700` plus deux lignes de `SynthScreen.kt` (hors docs), comme le dit le rapport. `myFirstNoteMovesNoKeyInBigText` et `phone360At200` y sont verts ensemble.
+- **« fichiers: »** : une fois C18T-01 entré, le lot ne change plus que ses fichiers à lui, tous couverts.
+
+Constats :
+1. **Mineur, neuf** : `c18t-10-rapport.md:36` cite « Pad Live… » en plus de `RepRestesB*`. Les seules classes du dossier `padlive` jouées sont trois `RepRestesB*`. Les tests de PADLIVE-2 (`RepT17PadliveWordsTest`, `RepT17PadliveStillPadsTest`) ne sont pas dans ce rejeu, alors que la phrase le laisse croire. Risque faible : le fichier est celui du paquet.
+2. **Mineur, reste ouvert** : huit fichiers de C18T-01 (`CountWordsTest.kt`, `C18t01CymbalNameTest.kt`, `DefaultNames.kt`, `StarterWizard.kt`, `GuideAnalyzer.kt`, trois tests de `project-model`) sont hors de « fichiers: ». C18T-01 n'est pas dans `beda72747` : il doit entrer avant ce lot, sinon le pré-vol refuse. Le rapport ne le dit pas.
+3. **Mineur, à savoir** : ce lot seul ne rend pas vert `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText` ; c'est REP-T17-MIX, juste après, qui le fait. Entre les deux entrées ce rouge reste, hérité. Les deux lots doivent être dans la même CI de paquet.
+4. **Mineur** : « Ce qui n'est pas vert » du rapport dit encore « Non réparé » (point 1) et « 7 clés » (point 2) ; la section « Entrée au paquet 49 » les corrige plus haut, sans que les points eux-mêmes changent.
+
+Constats de la troisième passe : 1 et 2 fermés ; 3 fermé par le rejeu (huit clés, voir 4 ci-dessus) ; 4 reste ouvert (voir 2). Ceux des passes d'avant ne bougent pas, le code du lot n'ayant pas changé.
+
+Non vérifié : aucun test joué par moi, ni self-test ni garde transverse sur la tête fusionnée (le rapport n'en cite pas sur cette tête) ; la tête du lot sans REP-T17-MIX n'a pas de rejeu à elle ; la purge promise des huit clés ; la CI ; un vrai téléphone.
 
 Verdict : 0 bloquant, 0 grave

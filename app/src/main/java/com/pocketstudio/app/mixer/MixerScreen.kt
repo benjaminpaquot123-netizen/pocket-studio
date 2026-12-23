@@ -260,9 +260,10 @@ fun MixerScreen(
     androidx.compose.runtime.LaunchedEffect(focus) {
         when (focus) {
             // V1-122: the volume is in the card above. A remix's stems part the two: its master's effects, if any, come first.
+            // Not while the tutorial runs: its step names a control of the master's own card.
             Where.Master -> {
                 masterCard.bringIntoView()
-                if (songTracks == null || master.none { it.effect != com.pocketstudio.model.EffectType.NONE }) gainCard.bringIntoView()
+                if (!com.pocketstudio.app.tuto.TutoHints.active && (songTracks == null || master.none { it.effect != com.pocketstudio.model.EffectType.NONE })) gainCard.bringIntoView()
             }
             Where.Buses -> busesCard.bringIntoView()
             // Tour 9, T35: brought in by its foot, the card left « Avancé » cut in half under the tempo bar.

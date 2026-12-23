@@ -5,6 +5,5 @@
   "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "Para uma música da lixeira: restaure-a e tire esta dela, ou esvazie a lixeira.",
   "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "“%s” acabou de ser usada em uma música: o app a guarda caso você volte atrás. Você poderá excluí-la a partir de: %s.",
   "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "Não dá para ler suas músicas agora: “%s” fica guardada, caso alguma delas a use. Tente de novo mais tarde.",
-  "Dans l'atelier, 1 bout partira avec elle.": "Na oficina, 1 pedaço vai embora com ela.",
-  "Dans l'atelier, %d bouts partiront avec elle.": "Na oficina, %d pedaços vão embora com ela."
+  "Ses bouts de l'atelier partiront avec elle : %d.": "Os pedaços dela na oficina vão embora junto: %d."
 }

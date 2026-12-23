@@ -194,11 +194,11 @@ object StemStore {
     fun usersOf(context: Context, id: String): List<String>? =
         runCatching { users(context) }.getOrNull()?.let { it[id].orEmpty() }
 
-    /** Why [delete] just kept [set]. Blocking. */
-    internal fun refusal(context: Context, set: StemSet): Kept {
+    /** Why [delete] just kept [set]; null when nothing holds it any more (freed since). Blocking. */
+    internal fun refusal(context: Context, set: StemSet): Kept? {
         val users = usersOf(context, set.id) ?: return Kept.Unreadable
         if (users.isNotEmpty()) return Kept.Used(users)
-        val pin = pins(context).filter { it.first == set.id }.maxOfOrNull { it.second } ?: now()
+        val pin = pins(context).filter { it.first == set.id }.maxOfOrNull { it.second } ?: return null
         return Kept.Until(pin + PIN_HOURS * 3_600_000L)
     }
 

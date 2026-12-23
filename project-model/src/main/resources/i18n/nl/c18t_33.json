@@ -5,6 +5,5 @@
   "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "Voor een nummer in de prullenbak: zet het terug en haal dit eruit, of leeg de prullenbak.",
   "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "‘%s’ is net in een nummer gebruikt: de app bewaart het voor als je teruggaat. Je kunt het verwijderen vanaf: %s.",
   "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "Je nummers zijn nu niet te lezen: ‘%s’ blijft bewaard, voor als een ervan het speelt. Probeer het later opnieuw.",
-  "Dans l'atelier, 1 bout partira avec elle.": "In de werkplaats gaat 1 stuk mee weg.",
-  "Dans l'atelier, %d bouts partiront avec elle.": "In de werkplaats gaan %d stukken mee weg."
+  "Ses bouts de l'atelier partiront avec elle : %d.": "De stukken ervan in de werkplaats gaan mee weg: %d."
 }

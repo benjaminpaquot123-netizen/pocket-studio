@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -427,8 +428,14 @@ fun RemixScreen(
         })
         return
     }
-    // The song just separated is here, under the eyes: the home does not tell it again.
-    androidx.compose.runtime.LaunchedEffect(ui.state) { (ui.state as? SeparationState.Done)?.let(SeparationProgressLink::seen) }
+    // The song just separated is here, under the eyes: the home does not tell it again. Under the home (« Que veux-tu
+    // faire ? » laid over this page, which stays composed) nobody saw it: said there; built afresh when the home goes.
+    val root = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.LaunchedEffect(ui.state) {
+        val done = ui.state as? SeparationState.Done ?: return@LaunchedEffect
+        repeat(2) { androidx.compose.runtime.withFrameNanos {} }  // laid out first: the page's cards are composed at the layout
+        if (!pageCovered(root)) SeparationProgressLink.seen(done)
+    }
     val openBoard = { boardOpen = true }
     val openCut = { cutOpen = true }
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -1078,7 +1085,9 @@ private fun Placement(plan: SongPlan, atStep: Int, songSteps: Int, setAt: (Int) 
 @Composable
 private fun SongStrip(plan: SongPlan, atStep: Int, songSteps: Int, setAt: (Int) -> Unit) = com.pocketstudio.ui.LeftToRight {
     val spb = plan.stepsPerBar.coerceAtLeast(1)
-    val total = maxOf(plan.steps, atStep + songSteps.coerceAtLeast(spb), 1)
+    // C18-remix-73: put by the finger, the song stays under it: the scale it was touched on is kept until it moves otherwise.
+    var touched by remember(plan.steps, songSteps) { mutableStateOf<Pair<Int, Int>?>(null) }
+    val total = touched?.takeIf { it.first == atStep }?.second ?: maxOf(plan.steps, atStep + songSteps.coerceAtLeast(spb), 1)
     val text = androidx.compose.ui.text.rememberTextMeasurer()
     val style = androidx.compose.ui.text.TextStyle(color = Neon.TextPrimary, fontSize = 11.sp)
     var dragged by remember { mutableStateOf<Int?>(null) }
@@ -1086,7 +1095,7 @@ private fun SongStrip(plan: SongPlan, atStep: Int, songSteps: Int, setAt: (Int) 
     val latest = androidx.compose.runtime.rememberUpdatedState(atStep)
     // C18-remix-73: the strip's scale follows the song's place, and the gestures below outlive both.
     val scale = androidx.compose.runtime.rememberUpdatedState(total)
-    val put = androidx.compose.runtime.rememberUpdatedState(setAt)
+    val put = androidx.compose.runtime.rememberUpdatedState { step: Int -> touched = step to total; setAt(step) }
     val colors = listOf(Neon.SurfaceHigh, Neon.Surface)
     val band = Neon.Magenta
     fun snap(step: Float): Int = ((step / spb).roundToInt() * spb).coerceIn(0, (plan.steps / spb) * spb)
@@ -1121,7 +1130,7 @@ private fun SongStrip(plan: SongPlan, atStep: Int, songSteps: Int, setAt: (Int) 
         }
         // The song played along: from where it comes in, as long as it lasts (a stub when unknown).
         val v0 = shown.toFloat() / total * w
-        val v1 = (shown + songSteps.coerceAtLeast(spb)).toFloat() / total * w
+        val v1 = ((shown + songSteps.coerceAtLeast(spb)).toFloat() / total * w).coerceAtMost(w)
         drawRoundRect(band, Offset(v0, h * 0.05f), androidx.compose.ui.geometry.Size((v1 - v0).coerceAtLeast(6f), h * 0.32f), androidx.compose.ui.geometry.CornerRadius(6f, 6f))
         drawLine(band, Offset(v0, 0f), Offset(v0, h), strokeWidth = 4f)
     }
@@ -1166,6 +1175,14 @@ private val CUT_FADES = listOf(
     Triple({ tr("Long") }, 0.05f, 0.3f),
 )
 
+/** The page in [root] is covered by another: its content is then out of the semantics tree (AppRoot, studioCovered). */
+private fun pageCovered(root: android.view.View): Boolean {
+    val owner = (root as? androidx.compose.ui.node.RootForTest)?.semanticsOwner ?: return false
+    fun shown(n: androidx.compose.ui.semantics.SemanticsNode): Boolean =
+        n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag) == "remix_start" || n.children.any(::shown)
+    return !shown(owner.rootSemanticsNode)  // the unmerged tree keeps what the cover clears
+}
+
 /** What to do for each project playing [song]: [users] by saved name (the bin's say so), plus the open one when [open]. */
 private fun songInUse(song: String, users: List<String>, open: Boolean): String {
     val binned = users.count { it.endsWith(tr(" (corbeille)")) }
@@ -1192,15 +1209,21 @@ private fun keptWhy(name: String, why: Kept): String = when (why) {
     Kept.Unreadable -> tr("Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.", name)
 }
 
-/** Asks before deleting a separated song and its [pieces] of the workshop; refuses while a project plays it along. */
+/** Asks before deleting a separated song and its [pieces] of the workshop (null: no workshop on this page, read on the phone); refuses while a project plays it along. */
 @Composable
-private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, pieces: Int, onDelete: () -> Unit, onDismiss: () -> Unit) {
+private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, pieces: Int?, onDelete: () -> Unit, onDismiss: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var usedBy by remember(set) { mutableStateOf(set.usedBy) }
+    var going by remember(set, pieces) { mutableStateOf(pieces ?: 0) }
+    if (pieces == null) {
+        androidx.compose.runtime.LaunchedEffect(set) {
+            going = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { CutShelfStore.of(context).pieces(set.id).size }
+        }
+    }
     // The open project, as its file names it (C18-remix-205: it is « le morceau ouvert » already); "" until read.
     var openName by remember { mutableStateOf<String?>("") }
     // C18-remix-89: taken out of the project as asked, the song is free as soon as the project is saved: followed on disk.
-    androidx.compose.runtime.LaunchedEffect(set) {
+    androidx.compose.runtime.LaunchedEffect(set, inProject) {
         while (true) {
             val (users, open) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 val onDisk = StemStore.dirFor(context, set.id) == set.dir && set.dir.isDirectory
@@ -1210,6 +1233,7 @@ private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, pieces: Int, onD
             }
             if (users != null) usedBy = users
             openName = open
+            if (!inProject && users.isNullOrEmpty()) break
             kotlinx.coroutines.delay(500)
         }
     }
@@ -1232,7 +1256,7 @@ private fun DeleteStemsDialog(set: StemSet, inProject: Boolean, pieces: Int, onD
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(tr("Les pistes séparées de « %s » seront effacées. Pour les retrouver, il faudra séparer la chanson à nouveau.", set.name))
                     // C18-remix-90: a piece without its song has no sound left: said, then it goes with it.
-                    if (pieces > 0) Text(trCount(pieces, "Dans l'atelier, 1 bout partira avec elle.", "Dans l'atelier, %d bouts partiront avec elle."), color = Neon.Amber)
+                    if (going > 0) Text(tr("Ses bouts de l'atelier partiront avec elle : %d.", going), color = Neon.Amber)
                 }
             },
             confirmButton = {
@@ -1285,13 +1309,13 @@ private fun StemCard(
                 ).joinToString(" · ")
                 Text(details, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_info_${set.id}"))
             }
-            IconButton(onClick = { confirmDelete = true }, modifier = Modifier.testTag("delete_${set.id}")) {
+            IconButton(onClick = { KeptSongs.said.value = null; confirmDelete = true }, modifier = Modifier.testTag("delete_${set.id}")) {
                 Icon(Icons.Filled.Delete, contentDescription = tr("Supprimer"))
             }
         }
-        if (confirmDelete) DeleteStemsDialog(set, inProject, workshop, onDelete = { actions.delete(set) }, onDismiss = { confirmDelete = false })
+        if (confirmDelete) DeleteStemsDialog(set, inProject, workshop.takeIf { actions.board.cutShelf() != null }, onDelete = { actions.delete(set) }, onDismiss = { confirmDelete = false })
         val kept by KeptSongs.said.collectAsState()
-        kept?.takeIf { it.first == set.id }?.let { (_, why) ->
+        kept?.takeIf { it.first == set.id && (it.second as? Kept.Until)?.let { u -> u.at <= System.currentTimeMillis() } != true }?.let { (_, why) ->
             Text(
                 keptWhy(set.name, why), style = MaterialTheme.typography.bodyMedium, color = Neon.Amber,
                 modifier = Modifier.testTag("song_kept_${set.id}").semantics { liveRegion = LiveRegionMode.Polite },

@@ -90,7 +90,13 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
             }
         }.getOrNull() ?: uri.lastPathSegment ?: tr("Morceau")
         stop()
-        SeparationService.separate(app, uri, com.pocketstudio.app.rhythm.PadSamples.nameFrom(name))
+        SeparationService.separate(app, uri, songName(name))
+    }
+
+    /** The file's name without its sound ending (as the pads read it), however long; no other dot cuts it. */
+    private fun songName(name: String): String {
+        val ends = com.pocketstudio.app.rhythm.PadSamples.nameFrom("x." + name.substringAfterLast('.')) == "x"
+        return if (ends) name.substringBeforeLast('.').ifBlank { com.pocketstudio.app.rhythm.PadSamples.nameFrom(null) } else name
     }
 
     fun cancel() = SeparationService.cancel(getApplication())
@@ -287,13 +293,14 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val app = getApplication<Application>()
             val refusal = withContext(Dispatchers.IO) {
-                if (StemStore.delete(app, set)) {
+                var gone = StemStore.delete(app, set)
+                val why = if (gone) null else StemStore.refusal(app, set)
+                if (!gone && why == null) gone = StemStore.delete(app, set)  // freed between the two readings
+                if (gone) {
                     // C18-remix-90: its pieces have no sound any more, they leave with it (the window said so).
                     CutShelfStore.of(app).removeSong(set.id)
-                    null
-                } else {
-                    StemStore.refusal(app, set)
                 }
+                why
             }
             if (refusal != null) {
                 AppLog.add("Remix : « ${set.name} » gardé, un projet l'utilise")

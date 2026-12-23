@@ -5,9 +5,5 @@
   "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "لأغنية في السلة: استعدها وأزل هذه منها، أو أفرغ السلة.",
   "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "«%s» استُعملت للتو في أغنية: يحتفظ بها التطبيق إن أردت التراجع. يمكنك حذفها ابتداءً من: %s.",
   "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "لا يمكن قراءة أغانيك الآن: نحتفظ بـ«%s» لأن إحداها قد تعزفها. حاول لاحقًا.",
-  "Dans l'atelier, 1 bout partira avec elle.": "في الورشة، ستذهب معها قطعة واحدة.",
-  "Dans l'atelier, %d bouts partiront avec elle.": "في الورشة، ستذهب معها %d قطعة.",
-  "Dans l'atelier, %d bouts partiront avec elle.|two": "في الورشة، ستذهب معها قطعتان.",
-  "Dans l'atelier, %d bouts partiront avec elle.|few": "في الورشة، ستذهب معها %d قطع.",
-  "Dans l'atelier, %d bouts partiront avec elle.|many": "في الورشة، ستذهب معها %d قطعة."
+  "Ses bouts de l'atelier partiront avec elle : %d.": "قطعها في الورشة ستذهب معها: %d."
 }

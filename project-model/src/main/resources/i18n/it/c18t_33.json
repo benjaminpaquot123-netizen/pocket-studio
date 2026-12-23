@@ -5,6 +5,5 @@
   "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "Per un brano nel cestino: ripristinalo e togli la canzone, oppure svuota il cestino.",
   "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "“%s” è appena servita in un brano: l'app la tiene nel caso tu torni indietro. Potrai eliminarla a partire da: %s.",
   "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "I tuoi brani non si leggono in questo momento: “%s” resta, nel caso uno di loro la suoni. Riprova più tardi.",
-  "Dans l'atelier, 1 bout partira avec elle.": "Nel laboratorio, 1 pezzo andrà via con lei.",
-  "Dans l'atelier, %d bouts partiront avec elle.": "Nel laboratorio, %d pezzi andranno via con lei."
+  "Ses bouts de l'atelier partiront avec elle : %d.": "I suoi pezzi nel laboratorio andranno via con lei: %d."
 }

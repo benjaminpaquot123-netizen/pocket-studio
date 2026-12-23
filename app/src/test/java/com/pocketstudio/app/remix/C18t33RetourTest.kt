@@ -11,7 +11,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -181,7 +181,8 @@ class C18t33RetourTest {
         try {
             show { RemixScreen(RemixUi(true, SeparationState.Idle, listOf(set), home = true), RemixActions()) }
             compose.onNodeWithTag("delete_a").performScrollTo().performClick()
-            compose.onNodeWithText("Ses bouts de l'atelier partiront avec elle : 3.").assertExists()
+            // Read on the phone, behind.
+            compose.waitUntil(5_000) { compose.onAllNodesWithText("Ses bouts de l'atelier partiront avec elle : 3.").fetchSemanticsNodes().isNotEmpty() }
         } finally {
             CutShelfStore.of(app).removeSong("a")
         }

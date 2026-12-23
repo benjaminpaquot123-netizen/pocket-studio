@@ -5,6 +5,5 @@
   "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "对于回收站里的歌曲：请恢复它并移除这首，或清空回收站。",
   "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "“%s”刚刚在一首歌曲中用过：应用会保留它，以防你撤销。可以删除的时间：%s。",
   "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "现在无法读取你的歌曲：保留“%s”，以防其中某首在用它。请稍后再试。",
-  "Dans l'atelier, 1 bout partira avec elle.": "工坊里的 1 个片段会随它一起消失。",
-  "Dans l'atelier, %d bouts partiront avec elle.": "工坊里的 %d 个片段会随它一起消失。"
+  "Ses bouts de l'atelier partiront avec elle : %d.": "它在工坊里的片段会一起消失：%d。"
 }

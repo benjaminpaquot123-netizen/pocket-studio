@@ -57,7 +57,7 @@ data class InstrumentTrack(
 ) {
     fun sanitized(): InstrumentTrack = copy(
         layers = Layers.sanitize(layers),
-        name = name.take(MAX_NAME).ifBlank { "Piste ${id + 1}" },
+        name = name.takeWhole(MAX_NAME).ifBlank { "Piste ${id + 1}" },
         color = color.coerceIn(0, COLORS - 1),
         engine = engine.coerceIn(0, ENGINE_808),
         synth = synth.sanitized(),
@@ -135,16 +135,17 @@ fun Project.viewOfTrack(id: Int): Project {
  */
 fun Project.freeTrackName(base: String, numbered: Boolean = false): String {
     val taken = instrumentTracks.map { it.name }.toSet()
-    val whole = base.take(InstrumentTrack.MAX_NAME)
+    val whole = base.takeWhole(InstrumentTrack.MAX_NAME)
     if (!numbered && whole !in taken) return whole
-    return generateSequence(2) { it + 1 }.map { n -> "${base.take(InstrumentTrack.MAX_NAME - " $n".length).trimEnd()} $n" }.first { it !in taken }
+    return generateSequence(2) { it + 1 }.map { n -> "${base.takeWhole(InstrumentTrack.MAX_NAME - " $n".length).trimEnd()} $n" }.first { it !in taken }
 }
 
 /** A new track (or null when all eight exist), with a free id, a fresh mixer channel, the next colour and a name no other track has. */
 fun Project.addTrack(name: String? = null, engine: Int = 0): Project? {
     val id = (1 until InstrumentTrack.MAX).firstOrNull { free -> tracks.none { it.id == free } } ?: return null
     val color = (0 until InstrumentTrack.COLORS).firstOrNull { c -> instrumentTracks.none { it.color == c } } ?: (id % InstrumentTrack.COLORS)
-    val steps = maxOf(synthNotes.steps, tracks.maxOfOrNull { it.notes.steps } ?: 16)
+    // C18-rythme-139: no longer than the part shown (16 steps are more than a 3/4 bar).
+    val steps = currentSceneContent().emptyClip(maxOf(synthNotes.steps, tracks.maxOfOrNull { it.notes.steps } ?: 16)).steps
     val track = InstrumentTrack(id, (name?.let { freeTrackName(it) } ?: generateSequence(instrumentTracks.size + 1) { it + 1 }.map { "Piste $it" }.first { n -> instrumentTracks.none { it.name == n } }), color, engine, notes = NoteClip(steps = steps))
     val ch = InstrumentTrack.mixerChannel(id)
     // Also for a file saved before a deleted track took all of its own with it.
@@ -303,7 +304,8 @@ fun Project.duplicateTrack(id: Int): Project? {
     val to = InstrumentTrack.mixerChannel(newId)
     return added.withTrack(copy).copy(
         mixer = added.mixer.copy(channels = added.mixer.channels.mapIndexed { i, c -> if (i == to) added.mixer.channels[from] else c }),
-        scenes = added.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (newId to (s.trackNotes[id] ?: if (id == 0) s.synthNotes else NoteClip()))) },
+        // C18-rythme-139: a part where the track has no notes keeps its length too.
+        scenes = added.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (newId to (s.trackNotes[id] ?: if (id == 0) s.synthNotes else s.emptyClip(source.notes.steps)))) },
     ).withMusicMember(to, mixer.musicBus?.let { from in it.members } == true)
 }
 
@@ -311,6 +313,7 @@ fun Project.duplicateTrack(id: Int): Project? {
  * A sound played across the keys (track engine 2): a file in the project's samples folder, the
  * note it was recorded at and how it plays. A pack's 808 with [glide] makes trap slides.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class SampledPatch(
     /** File in the project's samples folder; null = none chosen yet (the track plays its synth). */
@@ -329,14 +332,34 @@ data class SampledPatch(
     /** The sound repeats while the key is held (pads, drones); else it plays once. */
     val loop: Boolean = false,
     val gain: Float = 1f,
+    /**
+     * C18-rythme-382: the root before [withFittedSampleRoots] moved it by octaves on its own; back near
+     * its notes, the sound takes it again. Null (left out of the file): [root] is the one found or set.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val fittedFrom: Float? = null,
 ) {
+    /** What is heard, as written before [fittedFrom] existed: [Freeze.signature] reads this text, a frozen track stays up to date. */
+    override fun toString(): String =
+        "SampledPatch(file=$file, name=$name, root=$root, start=$start, end=$end, attack=$attack, decay=$decay, " +
+            "sustain=$sustain, release=$release, glide=$glide, loop=$loop, gain=$gain)"
+
+    /** With its root in the octave of [notes]: the one found or set when it is near enough, else that one moved by octaves. */
+    internal fun fittedTo(notes: List<Note>): SampledPatch {
+        if (notes.isEmpty()) return this
+        val base = fittedFrom ?: root
+        val pitches = notes.map { it.pitch }.sorted()
+        return if (kotlin.math.abs(pitches[pitches.size / 2] - base) <= OCTAVE_SLACK) copy(root = base, fittedFrom = null)
+        else copy(root = fitRoot(base, notes), fittedFrom = base)
+    }
+
     /** The sound's name as shown: as the pad says it ([DefaultNames.shownOnPad]), else a library sound's and its pack's. */
     val shownName: String get() = DefaultNames.shownOnPad(name).takeIf { it != name } ?: StarterWizard.shownLabel(name)
 
     fun sanitized(): SampledPatch = copy(
         file = file?.takeIf { PadSample(it, "").isSafe },
-        name = name.take(40),
+        name = name.takeWhole(40),
         root = root.finiteOr(60f).coerceIn(0f, 127f),
+        fittedFrom = fittedFrom?.takeIf { it.isFinite() }?.coerceIn(0f, 127f),
         start = start.finiteOr(0f).coerceIn(0f, 0.999f),
         end = end.finiteOr(1f).coerceIn(0.001f, 1f),
         attack = attack.finiteOr(0f).coerceIn(0f, 2f),
@@ -381,7 +404,8 @@ data class SampledPatch(
 /**
  * Every sampled track keeps its sound in the octave of the notes it plays, in every scene: an old
  * project, notes recorded an octave up, a sound posed before this rule. Only a root more than an
- * octave away moves (by whole octaves, so the song stays in key and a semitone set by ear stays).
+ * octave away moves (by whole octaves, so the song stays in key and a semitone set by ear stays), and
+ * it comes back once the notes do (C18-rythme-382).
  */
 internal fun Project.withFittedSampleRoots(): Project {
     var p = this
@@ -389,10 +413,8 @@ internal fun Project.withFittedSampleRoots(): Project {
         if (t.engine != 2 || t.sampled.file == null) continue
         val notes = allScenes.flatMap { s -> if (t.id == 0) s.synthNotes.notes else s.trackNotes[t.id]?.notes.orEmpty() }
             .ifEmpty { t.notes.notes }
-        if (notes.isEmpty()) continue
-        val pitches = notes.map { it.pitch }.sorted()
-        if (kotlin.math.abs(pitches[pitches.size / 2] - t.sampled.root) <= SampledPatch.OCTAVE_SLACK) continue
-        p = p.withTrack(t.copy(sampled = t.sampled.copy(root = SampledPatch.fitRoot(t.sampled.root, notes))))
+        val fitted = t.sampled.fittedTo(notes)
+        if (fitted != t.sampled) p = p.withTrack(t.copy(sampled = fitted))
     }
     // G1b: a layer's sample likewise, in the octave of the notes it plays (its range, transposed).
     for (t in p.instrumentTracks) {
@@ -402,10 +424,8 @@ internal fun Project.withFittedSampleRoots(): Project {
             val sampled = l.sound.sampled
             if (l.sound.engine != 2 || sampled.file == null) return@map l
             val played = notes.filter { l.plays(it.pitch) }.map { it.copy(pitch = (it.pitch + l.transpose).coerceIn(0, 127)) }
-            if (played.isEmpty()) return@map l
-            val pitches = played.map { it.pitch }.sorted()
-            if (kotlin.math.abs(pitches[pitches.size / 2] - sampled.root) <= SampledPatch.OCTAVE_SLACK) l
-            else l.copy(sound = l.sound.copy(sampled = sampled.copy(root = SampledPatch.fitRoot(sampled.root, played))))
+            val fitted = sampled.fittedTo(played)
+            if (fitted == sampled) l else l.copy(sound = l.sound.copy(sampled = fitted))
         }
         if (layers != t.layers) p = p.withTrack(t.copy(layers = layers))
     }

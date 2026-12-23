@@ -158,4 +158,33 @@ class C18t74AudioTest {
     /** A pad's name holds sixty letters, a kit's name among them. */
     @Test
     fun aPadsNameHoldsSixtyLetters() = assertEquals(60, PadSample("a.wav", "a".repeat(80)).sanitized().name.length)
+
+    /** The wave drawn where a part carries on starts where the sound is: seven bars into the take. */
+    @Test
+    fun theWaveCarriesOnWithTheSound() {
+        val once = AudioClip("v.wav", "v", seconds = 15.0, once = true, bpm = 120.0)
+        assertEquals(0, once.playedBefore(0))
+        assertEquals(7 * 16, once.playedBefore(7 * 16))
+        assertEquals("a take started later", 7 * 16 - 8, once.copy(start = 8).playedBefore(7 * 16))
+        val loop = AudioClip("b.wav", "b", seconds = 4.0, loopSteps = 32, bpm = 120.0)
+        assertEquals(16, loop.playedBefore(7 * 16))
+        assertEquals(0, loop.playedBefore(8 * 16))
+    }
+
+    /** Bars sung over a loop stretched to the tempo: two speeds never go into one file, the loop stays and the bars wait in « Prises ». */
+    @Test
+    fun barsSungOverAStretchedLoopStayApart() {
+        fun after(fit: Boolean, bpm: Double): Pair<Project, PendingTake> {
+            val loop = AudioClip("boucle.wav", "Boucle", seconds = 4.8, loopSteps = 32, bpm = bpm, fit = fit, scene = 0)
+            val p = Project(audioTracks = listOf(AudioTrack(0, "Voix", clip = loop)))
+            return p to PendingTake(0, "prise.wav", "Prise", seconds = 2.0, bpm = 120.0, replaces = "boucle.wav", scene = 0, punch = PunchIn(loop, 0, 16))
+        }
+        val (p, take) = after(fit = true, bpm = 100.0)
+        assertEquals(null, p.passageBase(take))
+        val track = p.withTake(take).audioTracks.first { it.id == 0 }
+        assertEquals("boucle.wav", track.clip?.file)
+        assertTrue("the bars sung are lost", track.otherTakes.any { it.file == "prise.wav" })
+        val (q, same) = after(fit = true, bpm = 120.0)
+        assertEquals("at its own tempo nothing changes", "boucle.wav", q.passageBase(same)?.file)
+    }
 }

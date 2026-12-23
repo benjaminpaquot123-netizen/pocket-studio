@@ -62,6 +62,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.progressBarRangeInfo
@@ -90,6 +91,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.fadingEdges
+import com.pocketstudio.ui.fadingVerticalEdges
 import kotlin.math.log10
 import kotlin.math.roundToInt
 
@@ -212,9 +214,12 @@ fun SimpleMixScreen(
     val faders = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     var shrunk by remember { mutableStateOf(0) }
     var lastHeight by remember { mutableStateOf(0) }
+    // Lot REP-T17-MIX, T17-35 (DESIGN rule 17): the ▶ of each track lay under a short screen's edge with nothing to say so.
+    val hint = com.pocketstudio.ui.rememberScrollHint()
+    // The page itself, moved whole (its scrolls and states with it) between the two frames below.
+    val content by rememberUpdatedState<@Composable () -> Unit> {
     Column(
-        Modifier.fillMaxSize().onSizeChanged { if (lastHeight > 0 && it.height < lastHeight) shrunk++; lastHeight = it.height }
-            .verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp).testTag("simple_mix"),
+        Modifier.fillMaxSize().verticalScroll(hint.scroll).padding(horizontal = 12.dp, vertical = 8.dp).testTag("simple_mix"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         FlowRow(
@@ -230,7 +235,7 @@ fun SimpleMixScreen(
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Pill(if (ui.looping) "■ " + tr("Arrêter") else "▶ " + tr("Partie en boucle"), filled = true, tag = "mix_loop", selected = ui.looping, onClick = actions.loop)
+                Pill(if (ui.looping) "■ " + tr("Arrêter") else "▶ " + tr("Partie en boucle"), filled = true, tag = "mix_loop", selected = ui.looping, words = listOf("■ " + tr("Arrêter"), "▶ " + tr("Partie en boucle")), onClick = actions.loop)
                 com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.MIX_LOOP, about = listOf("mix_loop"))
             }
             Pill("↺ " + tr("Tout remettre à normal"), filled = false, tag = "mix_reset", onClick = actions.resetAll)
@@ -277,23 +282,39 @@ fun SimpleMixScreen(
         }
         TipCard(ui.tip, actions.applyTip)
     }
+    }
+    val page = remember { androidx.compose.runtime.movableContentOf { content() } }
+    // SEA-39: under the Guide's open panel the chip's strip would take the room of a whole fader: the fade alone, there.
+    val short = lastHeight > 0 && with(LocalDensity.current) { lastHeight.toDp() } < FADER_H + 8.dp + HINT_STRIP
+    Box(Modifier.fillMaxSize().onSizeChanged { if (lastHeight > 0 && it.height < lastHeight) shrunk++; lastHeight = it.height }) {
+        if (short) Box(Modifier.fadingVerticalEdges(hint.scroll)) { page() }
+        else com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize()) { page() }
+    }
+}
+
+/** Whole at a font of 200 % (« Tout remettre à normal » is wider than a small phone then): over two lines, never cut. */
+@Composable
+private fun PillText(text: String, color: Color, modifier: Modifier = Modifier) {
+    Text(text, modifier, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 2, color = color)
 }
 
 /** A pill of the header: the main one filled with the accent, the other quiet. */
 @Composable
-private fun Pill(text: String, filled: Boolean, tag: String, selected: Boolean = false, onClick: () -> Unit) {
+private fun Pill(text: String, filled: Boolean, tag: String, selected: Boolean = false, words: List<String> = emptyList(), onClick: () -> Unit) {
     val shape = RoundedCornerShape(24.dp)
     Box(
         Modifier.heightIn(min = 48.dp).clip(shape).clickable(role = Role.Button, onClick = onClick).semantics { this.selected = selected }.testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-            // Whole at a font of 200 % (« Tout remettre à normal » is wider than a small phone then): over two lines, never cut.
-            maxLines = 2,
-            color = if (filled) Neon.OnAccent else Neon.TextPrimary,
-            modifier = Modifier.clip(shape).background(if (filled) Neon.Cyan else Neon.SurfaceHigh).padding(horizontal = 14.dp, vertical = 8.dp),
-        )
+        // Lot REP-T17-MIX, T17-27: a pill whose words change ([words]: all of them) is as big as the biggest of them, so the
+        // line it stands on never wraps otherwise and nothing under it moves as the loop starts.
+        Box(
+            Modifier.clip(shape).background(if (filled) Neon.Cyan else Neon.SurfaceHigh).padding(horizontal = 14.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            words.filter { it != text }.forEach { PillText(it, Color.Transparent, Modifier.clearAndSetSemantics {}) }
+            PillText(text, if (filled) Neon.OnAccent else Neon.TextPrimary)
+        }
     }
 }
 
@@ -307,6 +328,9 @@ private fun Modifier.drawStartBar(color: Color): Modifier = this.drawBehind {
 private val STRIP_W = 76.dp
 
 private val FADER_H = 184.dp
+
+/** What « ↓ La suite » takes under the page (its strip, 64 dp) and the fade over its bottom edge. */
+private val HINT_STRIP = 64.dp + 24.dp
 private val MINI_W = 84.dp
 private val MINI_FADER_H = 120.dp
 
@@ -531,8 +555,15 @@ private fun OutputWordsText(wordsNow: () -> OutputWords) {
 /** The one tip shown, with the button that does it; when there is none, a word to trust one's ears. */
 @Composable
 private fun TipCard(tip: MixTip?, apply: (MixTip) -> Unit) {
+    val density = LocalDensity.current
+    // Lot REP-T17-MIX, T17-27: a tip gone as the music starts shortened the page, scrolled to its end, and the faders came
+    // down under the finger: the card keeps the tallest height it had (at this text size, in this width).
+    var width by remember { mutableStateOf(0) }
+    var tallest by remember(density, width) { mutableStateOf(0) }
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Neon.SurfaceHigh.copy(alpha = 0.6f)).padding(10.dp).testTag("mix_tip"),
+        Modifier.fillMaxWidth().onSizeChanged { width = it.width; tallest = maxOf(tallest, it.height) }
+            .heightIn(min = with(density) { tallest.toDp() })
+            .clip(RoundedCornerShape(12.dp)).background(Neon.SurfaceHigh.copy(alpha = 0.6f)).padding(10.dp).testTag("mix_tip"),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (tip == null) {

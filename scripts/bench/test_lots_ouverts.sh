@@ -217,7 +217,8 @@ write() { # <zone> <file> <text>: one more commit, the file now holds this text
   git checkout -q "eq/tour-9-$1"; printf "$3" > "$2"; git add "$2"; git commit -q -m "write $2 in $1"; git checkout -q fx-int
 }
 seq 1 40 > src/i18n.txt; printf 'un\0deux' > src/image.bin; printf 'if a:\n  b\nc\n' > src/marge.txt
-git add src/i18n.txt src/image.bin src/marge.txt; git commit -q -m "more base files"
+for block in 1 2 3; do printf 'a\nb\nc\nd\ne\nf\ng\n'; done > src/blocs.txt
+git add src/i18n.txt src/image.bin src/marge.txt src/blocs.txt; git commit -q -m "more base files"
 edit() { # <zone> <line number>: one more commit, this line of src/i18n.txt changed by this lot
   git checkout -q "eq/tour-9-$1"; sed -i "$2s/\$/ $1/" src/i18n.txt; git add src/i18n.txt; git commit -q -m "line $2 in $1"; git checkout -q fx-int
 }
@@ -329,6 +330,21 @@ done
 rm "$fake/mktemp"
 printf '#!/bin/sh\n[ "$1" != patch-id ] || { cat > /dev/null; exit 1; }\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
 PATH="$fake:$PATH" check "copie: git patch-id fails: not accepted" 2 "impossible de comparer" tour-9
+rm -rf "$fake"
+# The same text changed at two places that look alike is two changes.
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+write un src/blocs.txt "$(printf 'a\\nb\\nc\\nd\\ne\\nf\\ng\\n%.0s' 1 2 3 | sed 's/d/neuf/1')"
+write deux src/blocs.txt "$(printf 'a\\nb\\nc\\nd\\ne\\nf\\ng\\n%.0s' 1 2 3 | sed 's/d/neuf/2')"
+check "copie: the same text changed at two places: refused" 1 "« src/blocs.txt »" tour-9
+# The very first list of a lot that cannot be read is no « nothing in common » either.
+wipe
+lot un "$now" src/a.txt
+lot deux "$now" src/a.txt
+fake="$(mktemp -d)"
+printf '#!/bin/sh\ncase "$*" in *--no-merges*--name-only*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
+PATH="$fake:$PATH" check "copie: git log fails: not accepted" 2 "impossible de comparer" tour-9
 rm -rf "$fake"
 # Two merges that settle one conflict the same way leave the same file: nothing to wait for.
 wipe

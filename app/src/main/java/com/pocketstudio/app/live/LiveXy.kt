@@ -12,7 +12,11 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.sp
+import com.pocketstudio.ui.FitText
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.text.style.TextAlign
@@ -51,6 +55,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableIntState
@@ -255,64 +260,80 @@ internal fun releaseTrackLatch(actions: LiveActions, ch: Int, band: Int) {
 /**
  * The row that never scrolls away: « Tout remettre » (all back to the saved sound), the lock and
  * the effects' settings (⚙). On a narrow panel the lock shows its padlock alone; [iconsOnly] (a
- * short panel: the row shares its line with the pages) « Tout remettre » too.
+ * short panel: the row shares its line with the pages) « Tout remettre » too. V1-254: an icon
+ * alone has its word under it, as the settings always do.
  */
 @Composable
 internal fun LiveFxSafety(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, modifier: Modifier = Modifier.fillMaxWidth(), iconsOnly: Boolean = false) {
     BoxWithConstraints(modifier) {
-        val narrow = iconsOnly || maxWidth < 340.dp
+        // With a big text size the words need that much more width.
+        val narrow = iconsOnly || maxWidth < 340.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
         Row(if (iconsOnly) Modifier else Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             val red = Neon.Red
-            Row(
-                (if (iconsOnly) Modifier.width(48.dp) else Modifier.weight(1f)).height(48.dp).clip(RoundedCornerShape(24.dp)).background(red.copy(alpha = 0.2f))
-                    .border(1.5.dp, red, RoundedCornerShape(24.dp))
+            ToolBox(
+                iconsOnly,
+                (if (iconsOnly) Modifier.widthIn(TOOL_MIN, TOOL_MAX) else Modifier.weight(1f)).height(48.dp).clip(TOOL_SHAPE).background(red.copy(alpha = 0.2f))
+                    .border(1.5.dp, red, TOOL_SHAPE)
                     .clickable {
                         state.forget()
                         val reset = actions.resetAll
                         if (reset != null) reset() else resetLiveEffects(ui, actions)
                     }
-                    .padding(horizontal = if (iconsOnly) 0.dp else 10.dp).testTag("live_reset")
+                    .padding(horizontal = if (iconsOnly) 2.dp else 10.dp).testTag("live_reset")
                     .semantics { if (iconsOnly) contentDescription = tr("Tout remettre") },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                Icon(Icons.Filled.RestartAlt, contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.size(20.dp))
-                if (!iconsOnly) Text(tr("Tout remettre"), Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, maxLines = 1)
-            }
+                Icons.Filled.RestartAlt, if (iconsOnly) tr("Remettre") else tr("Tout remettre"), Neon.TextPrimary,
+            )
             val on = state.locked
             val lockText = if (on) tr("Verrouillé") else tr("Verrouiller")
-            Row(
-                Modifier.height(48.dp).then(if (narrow) Modifier.width(48.dp) else Modifier).clip(RoundedCornerShape(24.dp))
+            ToolBox(
+                narrow,
+                Modifier.height(48.dp).then(if (narrow) Modifier.widthIn(TOOL_MIN, TOOL_MAX) else Modifier).clip(TOOL_SHAPE)
                     .background(if (on) Neon.Amber else Neon.SurfaceHigh)
                     .clickable {
                         state.locked = !on
                         if (on) state.releaseAll(ui.fx.locks, actions.setLock) { ch, band -> releaseTrackLatch(actions, ch, band) }
                     }
-                    .padding(horizontal = if (narrow) 0.dp else 14.dp).testTag("live_lock")
+                    .padding(horizontal = if (narrow) 2.dp else 14.dp).testTag("live_lock")
                     .semantics {
                         selected = on
                         if (narrow) contentDescription = lockText
                         stateDescription = if (on) tr("les effets restent après le doigt") else tr("les effets s'arrêtent quand le doigt part")
                     },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                val ink = if (on) Color.Black else Neon.TextPrimary
-                Icon(if (on) Icons.Filled.Lock else Icons.Filled.LockOpen, contentDescription = null, tint = ink, modifier = Modifier.size(20.dp))
-                if (!narrow) Text(lockText, Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 1)
-            }
+                if (on) Icons.Filled.Lock else Icons.Filled.LockOpen, if (narrow) tr("Verrou") else lockText, if (on) Color.Black else Neon.TextPrimary,
+            )
             val settings = state.page == LivePage.SETTINGS && state.target < 0
-            Box(
-                Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).background(if (settings) Neon.Cyan else Neon.SurfaceHigh)
+            ToolBox(
+                true,
+                Modifier.height(48.dp).widthIn(TOOL_MIN, TOOL_MAX).clip(TOOL_SHAPE).background(if (settings) Neon.Cyan else Neon.SurfaceHigh)
                     .clickable {
                         state.target = -1
                         state.page = if (settings) LivePage.PAD else LivePage.SETTINGS
                     }
-                    .testTag("live_fx_settings").semantics { selected = settings; contentDescription = tr("Réglages des effets") },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.Filled.Settings, contentDescription = null, tint = if (settings) Neon.OnAccent else Neon.TextPrimary, modifier = Modifier.size(22.dp))
-            }
+                    .padding(horizontal = 2.dp).testTag("live_fx_settings").semantics { selected = settings; contentDescription = tr("Réglages des effets") },
+                Icons.Filled.Settings, tr("Régler"), if (settings) Neon.OnAccent else Neon.TextPrimary,
+            )
+        }
+    }
+}
+
+private val TOOL_SHAPE = RoundedCornerShape(14.dp)
+private val TOOL_MIN = 48.dp
+private val TOOL_MAX = 60.dp
+
+/** One of the three tools: its icon and its word, beside it or ([stacked]) small under it. */
+@Composable
+private fun ToolBox(stacked: Boolean, modifier: Modifier, icon: ImageVector, word: String, ink: Color) {
+    if (stacked) {
+        Column(modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(20.dp))
+            // The box keeps its width: at a big text size a long word may go down to its usual smallest size, whole.
+            val min = (8f / LocalDensity.current.fontScale.coerceAtLeast(1f)).sp
+            FitText(word, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = ink, min = min, textAlign = TextAlign.Center)
+        }
+    } else {
+        Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(20.dp))
+            FitText(word, Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelLarge, color = ink)
         }
     }
 }
@@ -341,6 +362,8 @@ internal fun XyModeRow(modes: List<XyMode>, chosen: XyMode, choose: (XyMode) -> 
  * spectrum faintly behind (read when drawn: the pad is redrawn, never recomposed, by the sound).
  * [hold] true when a finger lands, false when it leaves (also when the pad goes mid-gesture);
  * [move] with each position; [doubleTap] (two touches close together): back to its rest.
+ * Without a finger: [rest] is where the steps start when there is no dot, [reset] what « Remettre »
+ * does (by default what two touches do, or a finger that leaves).
  */
 @Composable
 internal fun LiveXyPad(
@@ -354,10 +377,13 @@ internal fun LiveXyPad(
     hold: (Boolean) -> Unit,
     move: (x: Float, y: Float) -> Unit,
     doubleTap: (() -> Unit)? = null,
+    rest: Offset = Offset(0.5f, 0.5f),
+    reset: (() -> Unit)? = null,
 ) {
     val onHold by rememberUpdatedState(hold)
     val onMove by rememberUpdatedState(move)
     val onDouble by rememberUpdatedState(doubleTap)
+    val onReset by rememberUpdatedState(reset ?: doubleTap)
     val lastUp = remember { longArrayOf(0L) }
     val lastAt = remember { arrayOf(Offset.Zero) }
     val grid = Neon.Outline.copy(alpha = 0.5f)
@@ -366,7 +392,7 @@ internal fun LiveXyPad(
     ShowsSpectrum()
     // Without a finger (TalkBack, switch access): a step each way, and back to its rest.
     val nudge: (Float, Float) -> Boolean = { dx, dy ->
-        val p = at() ?: Offset(0.5f, 0.5f)
+        val p = at() ?: rest
         onMove((p.x + dx).coerceIn(0f, 1f), (p.y + dy).coerceIn(0f, 1f))
         true
     }
@@ -376,7 +402,7 @@ internal fun LiveXyPad(
         CustomAccessibilityAction(top) { nudge(0f, 0.1f) },
         CustomAccessibilityAction(tr("Moins : %s", top)) { nudge(0f, -0.1f) },
         CustomAccessibilityAction(tr("Remettre")) {
-            val back = onDouble
+            val back = onReset
             if (back != null) back() else onHold(false)
             true
         },
@@ -450,8 +476,13 @@ class StartWait(private val clock: () -> Int) {
     private var at by mutableIntStateOf(-1)
     private var steps by mutableIntStateOf(0)
 
+    // The line came, or the transport stopped: this wait is over for good, wherever the clock goes
+    // next. Not a state: [left] is read while drawing, and nothing has to be redrawn for it.
+    private var over = false
+
     /** A touch now: the start waits for the next line of [lineSteps] (none under a beat: too short to see). */
     fun arm(lineSteps: Int) {
+        over = false
         val s = clock()
         if (lineSteps < 4 || s < 0) {
             at = -1
@@ -469,8 +500,10 @@ class StartWait(private val clock: () -> Int) {
     fun left(): Float? {
         val a = at
         if (a < 0) return null
+        // Read even when over: the drawing must follow the clock to show the next wait.
         val s = clock()
-        if (s < 0 || s >= a) return null
+        if (s < 0 || s >= a) over = true
+        if (over) return null
         return ((a - s).toFloat() / steps).coerceIn(0f, 1f)
     }
 }
@@ -568,7 +601,7 @@ internal fun LatchButton(
             },
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        FitText(
             label, Modifier.padding(horizontal = 4.dp), color = if (lit) Neon.Background else Neon.TextPrimary, style = MaterialTheme.typography.titleSmall,
             maxLines = 2, textAlign = TextAlign.Center,
         )

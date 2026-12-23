@@ -174,6 +174,24 @@ Ce sont des répétitions : le pré-vol du paquet se joue sur sa vraie tête.
 **padlive-couche** `2a037c10bb2ef098a8e933ed3b6c94efd941f4d2`, wagon ajouté par le chef, est entré par la porte au premier essai (tête du paquet
 `0e39a2294e0c82c9bc7d889181de1b9fb6718a83`).
 
+**REP-BANC-LOTS** `d7afa5b1e265812a389040fc43667f95a673a580` est entré par la porte (tête du paquet `a03d0e4603`).
+
+**Six lots finis d'autres trains mis à jour** (décision du chef : pas de fusion à la main dans le paquet). Chacun fusionne c18t-01 `2050821089`
+et c18t-10 `8069dbc63a` (36 par la nouvelle tête de 63). **À relire à l'entrée de leur propre train.**
+
+| Lot | Nouvelle tête |
+|---|---|
+| c18t 59 | `c7a3dfb2cca5879b314e45088ad7b7f9c0a7db8f` |
+| c18t 60 | `ef19f79aa7c59382d388669b3e55a6be8ae72f6e` |
+| c18t 61 | `fddb93bf2c31e9bf3a0782562599c22b2c6ad12a` |
+| c18t 62 | `0c34af666ef6b0eef42c54295e94369a3deaf1dd` |
+| c18t 63 | `9ca86f82b704563dbfc9dac80e5f0ba1f5e42456` |
+| c18t 36 | `54c709c749f3423daf805d623b03e0bfe030e4cb` |
+
+Conflits : des catalogues seulement, toujours un vide contre un rempli (le rempli gardé). Contrôlé sur les six : 3184 JSON valides, 91 zones C18T
+sans doublon, « Cymbale » là. Sur 36 (qui contient 63) : appli et tests compilés ; tests I18n de `:project-model`, 14 dont 1 rouge,
+`noTranslationIsLeftUnused` (clés orphelines, réglées par la purge). Les cinq autres n'ont pas été compilés.
+
 Pour les trains suivants (relecture de c18t-01) : les lots restés à 57 zones (02, 11, 20, 25, 92, 93 essayés) entreront en conflit sur `I18n.kt`
 (garder la liste jusqu'à 91) et sur `c18t_01.json` (garder la version de c18t-01), ainsi que c18t-59 à 62 sur `c18t_01.json` ; `c18t_60.json` et
 `c18t_62.json` : garder la version remplie de leur lot.

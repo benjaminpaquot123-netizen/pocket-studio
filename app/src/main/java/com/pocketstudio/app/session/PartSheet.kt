@@ -73,7 +73,7 @@ import com.pocketstudio.model.fadeOut
 import com.pocketstudio.model.fillAtEnd
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.insertSongPart
-import com.pocketstudio.model.isFillPart
+import com.pocketstudio.model.partToFollow
 import com.pocketstudio.model.endsOnFill
 import com.pocketstudio.model.hasEnding
 import com.pocketstudio.model.partBar
@@ -154,8 +154,8 @@ private fun Project.buildUpWithRoom(index: Int, bars: Int): Project {
     val added = insertSongPart(index, song[index - 1].scene).withPartBars(index, bars)
     if (added.song.size == song.size) return buildUpBefore(index, bars)
     // The bars play as the part before does: its silent tracks and its own choices (its drums, not its fill's roll).
-    val lead = song[index - 1]
-    val play = if (isFillPart(lead)) lead.play - SongPart.DRUMS else lead.play
+    val lead = partToFollow(index - 1)
+    val play = lead.play
     val roomed = added.copy(song = added.song.mapIndexed { i, part ->
         if (i != index) part
         else part.copy(muted = lead.muted, play = play, repeats = if (play.isEmpty()) part.repeats else 1, bars = if (play.isEmpty()) part.bars else added.partBars(index))

@@ -100,6 +100,31 @@ class C18t65KitTest {
     @Test
     fun theClassicKitChosenIsMarkedInTheSheet() = assertEquals(listOf("kit_choice_builtin:1"), ticked("builtin:1"))
 
+    /** The tiles of [kits] marked in « Kit ▾ » over project [p]. */
+    private fun marked(p: Project, vararg kits: KitChoice): List<String> {
+        compose.setContent { PocketStudioTheme { KitSheetContent(kitName(p), kits.toList(), {}, {}, chosenKitId(p)) } }
+        return compose.onAllNodes(SemanticsMatcher("a kit's tile, chosen") {
+            it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("kit_choice_") == true && it.config.getOrNull(SemanticsProperties.Selected) == true
+        }).fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }
+    }
+
+    /** A cut of a separated song on a free pad (« Voix 2 ») does not change the kit. */
+    @Test
+    fun aCutOnAFreePadLeavesTheTrapKitMarked() {
+        val trap = com.pocketstudio.model.StudioDrums.with808Kit(Project(), "trap")!!
+        val p = trap.copy(drums = trap.drums.copy(lanes = trap.drums.lanes.mapIndexed { i, l -> if (i == 15) l.copy(sample = PadSample("v.wav", "Voix 2")) else l }))
+        assertEquals(listOf("kit_choice_kit808:trap"), marked(p, KitChoice("kit808:trap", "Trap (808)", KitChoice.BUILT_IN), KitChoice("kit808:drill", "Drill (808)", KitChoice.BUILT_IN)))
+    }
+
+    /** A pack of 18 letters, then one of more: their tile stays marked though the chip's name ends with « … ». */
+    @Test
+    fun theTileOfAPackOfALongNameIsMarked() =
+        assertEquals(listOf("kit_choice_a"), marked(on("Sélection Boom bap"), KitChoice("a", "Sélection Boom bap", KitChoice.BUILT_IN), KitChoice("b", "Studio", KitChoice.BUILT_IN)))
+
+    @Test
+    fun theTileOfAPackOfAVeryLongNameIsMarked() =
+        assertEquals(listOf("kit_choice_a"), marked(on("Un kit au nom vraiment long"), KitChoice("a", "Un kit au nom vraiment long", KitChoice.BUILT_IN), KitChoice("b", "Studio", KitChoice.BUILT_IN)))
+
     // --- C18-rythme-253 (the part of the kit's chip): a long name
 
     /** The project once the pack [kit] is on its pads (« Kit ▾ » names each pad so). */
@@ -129,6 +154,14 @@ class C18t65KitTest {
     fun aKitMadeOfOneKindOnlyIsNotNamedAfterIt() {
         val two = kitName(made(0 to "Kick", 2 to "Caisse"))
         listOf("Kick", "Caisse", "Charley").forEach { assertEquals("only « $it »", two, kitName(made(0 to it, 1 to it))) }
+    }
+
+    /** Boom bap mixes two packs: a song's kit of two kinds is not taken for the style's. */
+    @Test
+    fun aSongsKitIsNamedTheSameWhateverTheStyle() {
+        val style = com.pocketstudio.model.StarterWizard.STYLES.first { it.kit.values.toSet().size >= 2 }.id
+        val one = kitName(made(0 to "Kick").copy(style = style))
+        assertEquals(one, kitName(made(0 to "Kick", 2 to "Caisse").copy(style = style)))
     }
 
     @Test

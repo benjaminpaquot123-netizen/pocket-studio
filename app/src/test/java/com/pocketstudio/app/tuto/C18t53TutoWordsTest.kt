@@ -110,6 +110,19 @@ class C18t53TutoWordsTest {
         assertFalse("a Groove in between is the user's choice: ${said()}", tr("Retirer la partie du morceau") in said())
     }
 
+    /** No course's own song has a part too many at its start. */
+    @Test
+    fun noCourseSongIsSaidToHaveAPartTooMany() {
+        for (style in TutoCourse.STYLES) {
+            val target = TutoTarget.of(style) ?: continue
+            for (level in TutoLevel.entries) {
+                val s = steps(style, level).firstOrNull { it.check.startsWith("song:") } ?: continue
+                val p = TutoChecks.show(s, upTo(style, level, s.id), target) ?: continue
+                assertEquals("$style $level", emptyList<String>(), TutoChecks.extraFirstParts(s, p))
+            }
+        }
+    }
+
     /** V1-267: « Je finis la première piste : la leçon écrit « 1 piste sur 2 ». » */
     @Test
     fun theFirstStripSentIsCountedInTheLesson() {
@@ -124,7 +137,7 @@ class C18t53TutoWordsTest {
         assertFalse("nothing done, nothing counted", c.ui.value!!.note.orEmpty().contains("sur 2"))
         fun send(ch: Int) { flow.value = flow.value.let { p -> p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, x -> if (i == ch) x.copy(sends = x.sends.mapIndexed { b, v -> if (b == bus) 0.5f else v }) else x })) } }
         send(chans[0])
-        idle(500)
+        await("the look") { c.ui.value!!.note != null }
         assertEquals("1 piste sur 2", c.ui.value!!.note)
         send(chans[1])
         await("the step ticks") { step.id in c.ui.value!!.progress.done }

@@ -1427,6 +1427,16 @@ object TutoChecks {
         return have == wanted
     }
 
+    /**
+     * Lot C18T-53, V1-263: the parts played before the first one [step]'s order names (a Groove left at the song's
+     * start): allowed, but nobody asked for them. Their labels, in order; none while the song holds no part it names.
+     */
+    fun extraFirstParts(step: TutoStep, p: Project): List<String> {
+        val named = specFor(p, step.song)
+        val first = named.indexOfFirst { it != null }
+        return if (first <= 0) emptyList() else runs(p).take(first).map { p.allScenes.getOrNull(it.scene)?.label.orEmpty().trim() }.filter { it.isNotEmpty() }
+    }
+
     /** The parts [step]'s order asks for, and the user's song's parts it names, in order (the others left out): (wanted, have). */
     fun orderOf(step: TutoStep, p: Project): Pair<List<String>, List<String>> {
         val wanted = barsOfList(step.song).map { it.first }

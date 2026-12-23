@@ -1,1 +1,8 @@
-{}
+{
+  "case à vider : %s": "boşaltılacak kutu: %s",
+  "cases à vider : %s": "boşaltılacak kutular: %s",
+  "%1$d piste sur %2$d": "%2$d kanaldan %1$d tanesi",
+  "%1$d pistes sur %2$d": "%2$d kanaldan %1$d tanesi",
+  "« %1$s » est en trop au début du morceau : touche son ⋮, puis « %2$s ».": "Şarkının başındaki “%1$s” fazla: yanındaki ⋮ simgesine, sonra “%2$s” seçeneğine dokun.",
+  "À toi : règle-le maintenant.": "Sıra sende: şimdi ayarla."
+}

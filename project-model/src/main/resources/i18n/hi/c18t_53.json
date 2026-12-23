@@ -1,1 +1,8 @@
-{}
+{
+  "case à vider : %s": "खाली करने का खाना: %s",
+  "cases à vider : %s": "खाली करने के खाने: %s",
+  "%1$d piste sur %2$d": "%2$d में से %1$d ट्रैक",
+  "%1$d pistes sur %2$d": "%2$d में से %1$d ट्रैक",
+  "« %1$s » est en trop au début du morceau : touche son ⋮, puis « %2$s ».": "गाने की शुरुआत में “%1$s” ज़्यादा है: उसका ⋮ छुओ, फिर “%2$s”।",
+  "À toi : règle-le maintenant.": "तुम्हारी बारी: अब इसे सेट करो।"
+}

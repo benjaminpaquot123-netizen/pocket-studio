@@ -1267,6 +1267,8 @@ fun TutoPanel(
                     ui.demo != null -> DemoCaption(ui.demo, demoTouched)
                     ui.bravo -> {
                         BravoBanner(mine, TutoController.shownMade(ui), nextChapter = ui.chapterDoneNext(), missing = ui.chapterLeft(), already = alreadyWords(ui))
+                        // C18T-53, V1-263: a part too many does not hold the step: it is said under « Bravo » too.
+                        ui.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("tuto_note")) }
                     }
                     else -> {
                         TutoController.shownMade(ui)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Acid, modifier = Modifier.testTag("tuto_made")) }

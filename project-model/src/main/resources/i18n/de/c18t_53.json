@@ -1,1 +1,8 @@
-{}
+{
+  "case à vider : %s": "zu leerendes Kästchen: %s",
+  "cases à vider : %s": "zu leerende Kästchen: %s",
+  "%1$d piste sur %2$d": "%1$d Spur von %2$d",
+  "%1$d pistes sur %2$d": "%1$d Spuren von %2$d",
+  "« %1$s » est en trop au début du morceau : touche son ⋮, puis « %2$s ».": "„%1$s“ ist am Anfang des Songs zu viel: Tippe auf das ⋮ daneben, dann auf „%2$s“.",
+  "À toi : règle-le maintenant.": "Du bist dran: Stell es jetzt ein."
+}

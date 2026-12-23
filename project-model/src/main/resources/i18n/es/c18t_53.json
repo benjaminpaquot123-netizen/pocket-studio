@@ -1,1 +1,8 @@
-{}
+{
+  "case à vider : %s": "casilla por vaciar: %s",
+  "cases à vider : %s": "casillas por vaciar: %s",
+  "%1$d piste sur %2$d": "%1$d pista de %2$d",
+  "%1$d pistes sur %2$d": "%1$d pistas de %2$d",
+  "« %1$s » est en trop au début du morceau : touche son ⋮, puis « %2$s ».": "“%1$s” sobra al principio de la canción: toca su ⋮ y luego “%2$s”.",
+  "À toi : règle-le maintenant.": "Te toca: ajústalo ahora."
+}

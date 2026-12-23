@@ -487,7 +487,7 @@ class TutoController(
         val leftUndone = by > 0 && skipSaid == u.current.id && u.current.id !in u.progress.done
         save(u.progress.copy(current = flat[i].id))
         if (leftUndone && _ui.value?.current?.id == flat[i].id && _ui.value?.made == null) {
-            _ui.value = _ui.value?.copy(made = com.pocketstudio.model.i18n.tr("Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera."))
+            _ui.value = _ui.value?.copy(made = passedLine())
         }
     }
 
@@ -649,7 +649,7 @@ class TutoController(
     /** Where the user's parts stand against the order [s] asks for: what is still to add, or the first one out of place. */
     private fun orderText(s: TutoStep, p: Project): String {
         val (wanted, have) = TutoChecks.orderOf(s, p)
-        return orderLine(wanted, have)
+        return orderLine(wanted, have, p.allScenes.mapNotNull { it?.label?.trim() })
     }
 
     /**
@@ -668,6 +668,18 @@ class TutoController(
         // REP-TUTO-2, T12-13: another key than the step's was chosen (F major for F minor): the one it asks for, by name.
         if (s.check == "key" && p.harmony.scale != com.pocketstudio.model.Scale.Off && !TutoChecks.done(s, p, t))
             return keyAsked(t.harmony, com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes)
+        // C18T-53, V1-267: the first strip of two sent, the lesson counts it (the step waited without a word).
+        if (s.check.startsWith("send:")) {
+            val bus = s.check.substringAfter(':').toIntOrNull() ?: return null
+            val strips = TutoChecks.sendChannels(p, bus, s)
+            val sent = strips.count { sends(p, it, bus) }
+            return if (sent in 1 until strips.size) com.pocketstudio.model.i18n.trCount(sent, "%1\$d piste sur %2\$d", "%1\$d pistes sur %2\$d", sent, strips.size) else null
+        }
+        // C18T-53, V1-263: a part before the song's first one is said, with the way to take it off (it does not hold the step).
+        if (s.check.startsWith("song:")) return TutoChecks.extraFirstParts(s, p).firstOrNull()?.let {
+            com.pocketstudio.model.i18n.tr("« %1\$s » est en trop au début du morceau : touche son ⋮, puis « %2\$s ».",
+                com.pocketstudio.model.Scene.shownLabel(it), com.pocketstudio.model.i18n.tr("Retirer la partie du morceau"))
+        }
         if (s.check != "tempo" || TutoChecks.done(s, p, t)) return null
         return com.pocketstudio.model.i18n.tr("Un morceau neuf démarre à %d BPM : c'est toi qui lui donnes la vitesse du style.", kotlin.math.round(t.startTempo).toInt())
     }
@@ -942,7 +954,9 @@ class TutoController(
                 // Not when its own card's button ended it ([endDemoNow], F036): the next touch there is meant (TUTOB-54 review).
                 if (_ui.value?.current?.id == step.id && demoJob === coroutineContext[Job]) demoEnded = step.id to now()
                 // CMA-70: handed over (the whole demonstration seen): its folded line keeps « Je le fais ».
-                if (restored && _ui.value?.current?.id == step.id) _ui.value = _ui.value?.copy(shown = step.id)
+                // C18T-53, V1-199: a tempo is no cell to touch: what is handed over is said (« règle-le »), until it is set.
+                if (restored && _ui.value?.current?.id == step.id)
+                    _ui.value = _ui.value?.let { ui -> ui.copy(shown = step.id, made = ui.made ?: tempoLine().takeIf { step.check == "tempo" && step.id !in ui.progress.done }) }
                 if (demoJob === coroutineContext[Job]) demoJob = null
                 look()
             }
@@ -1076,6 +1090,12 @@ class TutoController(
             }
         }
     }
+
+    /** What the step after one left undone says ([move]). */
+    private fun passedLine() = com.pocketstudio.model.i18n.tr("Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera.")
+
+    /** What « Montre-moi » says once it has shown a tempo and put the project's back. */
+    private fun tempoLine() = com.pocketstudio.model.i18n.tr("À toi : règle-le maintenant.")
 
     private fun skippedLine() = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter.")
 
@@ -1217,7 +1237,8 @@ class TutoController(
         save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = (moveOn && after == null) || finishes)
         // L29-TUTO-1, TUTOA-34: the step shown, now done, is not said skipped (the line was the step before's).
         // REP-TUTO-1, T12-11: nor is what was left to hear asked for any more.
-        if (!moveOn && u.current.id in ids && u.made != null && (u.made == skippedLine() || u.made == leftToHear)) _ui.value = _ui.value?.copy(made = null)
+        // C18T-53, V1-130, V1-199: nor the step before's (« Étape passée sans la faire »), nor the tempo still to set.
+        if (!moveOn && u.current.id in ids && u.made != null && (u.made == leftToHear || u.made in listOf(skippedLine(), passedLine(), tempoLine()))) _ui.value = _ui.value?.copy(made = null)
     }
 
     /**
@@ -1395,11 +1416,14 @@ class TutoController(
             )
 
         /** Where [have] (the user's parts) stands against [wanted] (the order a step asks for), as [orderText] says it. */
-        internal fun orderLine(wanted: List<String>, have: List<String>): String {
+        internal fun orderLine(wanted: List<String>, have: List<String>, parts: List<String>? = null): String {
+            // C18T-53, V1-259: no button makes a « Fin » either while the project ([parts], its parts' names) has none: a
+            // course's song ends on its Intro played again.
+            val noEnding = parts != null && com.pocketstudio.model.tuto.TutoTarget.ENDINGS.none { it in parts }
             // Tour 9, F078: a course's « Outro » is no part the user can add: it is made with the Intro button
             // (« puis Intro pour l'Outro », as TutoChecks counts it); a « Fin » keeps its name (« Ajouter une fin »).
             val button = { l: String ->
-                if (l in com.pocketstudio.model.tuto.TutoTarget.ENDINGS && l !in com.pocketstudio.model.Scene.SECTIONS) "Intro" else l
+                if (l in com.pocketstudio.model.tuto.TutoTarget.ENDINGS && (noEnding || l !in com.pocketstudio.model.Scene.SECTIONS)) "Intro" else l
             }
             val shown = { l: String -> com.pocketstudio.model.Scene.shownLabel(button(l)) }
             val k = have.indices.firstOrNull { have[it] != wanted.getOrNull(it) }

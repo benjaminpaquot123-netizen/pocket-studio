@@ -105,11 +105,51 @@ class C18t74AudioTest {
         return two.addAudioTrack()!!.let { q -> q.copy(audioTracks = q.audioTracks.map { it.copy(clip = AudioClip("v.wav", "Prise", seconds = 2.0, loopSteps = 16, scene = takeOn)) }) }.sanitized()
     }
 
+    private fun Project.sungOn(scene: Int, file: String = "w.wav") =
+        withTake(PendingTake(0, file, "Prise", seconds = 2.0, bpm = 120.0, replaces = audioTracks[0].clip?.file, scene = scene))
+
     @Test
     fun aTakeMadeOnAVariationIsHeardInItsPart() {
-        val p = varied(takeOn = 1)
+        val p = varied(takeOn = 0).sungOn(1)
         assertTrue("heard where it was sung", p.audioPlays(0, p.song[1]))
         assertFalse("not in the other part", p.audioPlays(0, p.song[0]))
+        assertEquals("the menu says the scene that is heard", 1, p.song[1].sceneFor(voice))
+    }
+
+    /** « Prise précédente » : the voice before is heard again in the variation, and the new one once chosen again. */
+    @Test
+    fun goingBackToTheTakeBeforeGivesTheVariationItsVoiceBack() {
+        val sung = varied(takeOn = 0).sungOn(1)
+        val back = sung.restorePreviousTake(0)
+        assertTrue(back.audioPlays(0, back.song[0]) && back.audioPlays(0, back.song[1]))
+        val again = back.restorePreviousTake(0)
+        assertTrue(again.audioPlays(0, again.song[1]) && !again.audioPlays(0, again.song[0]))
+        val twice = sung.sungOn(1, "x.wav")
+        val first = twice.chooseTake(0, twice.audioTracks[0].otherTakes.indexOfFirst { it.scene == 0 })
+        assertTrue(first.audioPlays(0, first.song[0]) && first.audioPlays(0, first.song[1]))
+    }
+
+    /** Read again from its file, a take still knows what the variation played before it. */
+    @Test
+    fun goingBackStillWorksOnceTheProjectIsReopened() {
+        val p = ProjectJson.decode(ProjectJson.encode(varied(takeOn = 0).sungOn(1))).restorePreviousTake(0)
+        assertTrue(p.audioPlays(0, p.song[1]))
+    }
+
+    /** A part set on another scene to silence a voice stays silent, in the projects already saved too. */
+    @Test
+    fun control_aVoiceSilencedByItsPartStaysSilent() {
+        val p = varied(takeOn = 1)
+        assertFalse(p.audioPlays(0, p.song[1]))
+    }
+
+    /** Sung again where another part already plays the scene: the silenced part keeps its choice. */
+    @Test
+    fun control_aRetakeLeavesTheOtherPartsAsTheyAreSet() {
+        val base = varied(takeOn = 1)
+        val p = base.copy(song = base.song + SongPart(1)).sungOn(1)
+        assertFalse(p.audioPlays(0, p.song[1]))
+        assertTrue(p.audioPlays(0, p.song[2]))
     }
 
     @Test

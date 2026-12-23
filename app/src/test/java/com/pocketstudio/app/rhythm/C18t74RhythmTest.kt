@@ -126,7 +126,8 @@ class C18t74RhythmTest {
     /** A sound whose name ends with an emoji at the cut: no half letter shown. */
     @Test
     fun aLongNameIsNeverCutInTheMiddleOfAnEmoji() {
-        assertFalse(PadSamples.nameFrom("a".repeat(39) + "\uD83D\uDD25 fin.wav").hasHalfLetter())
+        assertFalse(PadSamples.nameFrom("a".repeat(59) + "\uD83D\uDD25 fin.wav").hasHalfLetter())
+        assertEquals("an imported sound keeps sixty letters too", "a".repeat(60), PadSamples.nameFrom("a".repeat(80) + ".wav"))
     }
 
     /** The slices' names cut the pad's name the same way. */

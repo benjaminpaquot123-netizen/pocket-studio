@@ -55,6 +55,8 @@ class C18t20LiveCoupeeTest {
         vmUnderTest?.let {
             it.livePadsSoundingForTest = emptySet()
             it.stop()
+            // A take still running ends here, and its pads are written: the fake engine stays until they are.
+            settle { it.sampleTask.value !is com.pocketstudio.app.rhythm.SampleTask.Busy }
         }
         ClosingSaves.awaitIdleBlocking(15_000)
         shadowOf(Looper.getMainLooper()).idle()

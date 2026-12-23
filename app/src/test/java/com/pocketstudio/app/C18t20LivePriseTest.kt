@@ -85,7 +85,10 @@ class C18t20LivePriseTest {
         vm.tickPerformance()
         vm.takeClockForTest = 20
         vm.tickPerformance()
-        assertNull((vm.take.value as TakeUi.Recording).warning)
+        val warning = (vm.take.value as TakeUi.Recording).warning
+        vm.togglePerformance()  // the take ends with the test
+        vm.stop()
+        assertNull(warning)
     }
 
     /** A loop tapped just before ●, still waiting for its line: it plays in the take, so it is in the take. */

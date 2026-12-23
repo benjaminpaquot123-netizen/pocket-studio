@@ -1,1 +1,10 @@
-{}
+{
+  "J'attends que tous les sons soient chargés…": "أنتظر تحميل كل الأصوات…",
+  "La chanson de ton morceau a changé pendant la préparation : recommence.": "تغيّرت أغنية مقطوعتك أثناء التحضير: أعد المحاولة.",
+  "Kit « %1$s » sur les pads %2$s : touche-les pour les entendre, ou pose des pas.": "مجموعة «%1$s» على البادات %2$s: المسها لتسمعها، أو ضع خطوات.",
+  "Ta basse 808 reste sur le pad %d.": "يبقى باص الـ808 على الباد %d.",
+  "Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.": "تعذّر حفظ مفضلاتك على الهاتف (ربما لا توجد مساحة كافية): ستضيع عند إغلاق التطبيق.",
+  "Pour le ranger ailleurs : ouvre-le dans la bibliothèque et choisis sa famille.": "لوضعه في مكان آخر: افتحه في المكتبة واختر عائلته.",
+  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "أصوات غير موجودة على الهاتف في هذه النسخة السابقة: %d. ستعمل من دونها.",
+  "Le morceau n'a pas pu être calé au tempo (mémoire insuffisante) : ferme d'autres applis et réessaie.": "تعذّرت ملاءمة الأغنية مع السرعة (ذاكرة غير كافية): أغلق تطبيقات أخرى وحاول مجددًا."
+}

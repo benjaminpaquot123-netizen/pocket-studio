@@ -52,18 +52,21 @@ class C18t51TitleTest {
         compose.waitForIdle()
     }
 
+    private var seen = ""
+
     private fun titleCut(lang: Lang): Boolean {
         open(lang)
         val node = compose.onNode(hasText(tr("L'effet"), ignoreCase = true), useUnmergedTree = true).fetchSemanticsNode()
         val r = ArrayList<TextLayoutResult>().also { node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(it) }.first()
+        seen = "« ${r.layoutInput.text} » wants ${r.multiParagraph.maxIntrinsicWidth} px, has ${r.size.width}, on ${r.lineCount} lines"
         return r.multiParagraph.maxIntrinsicWidth > r.size.width + 0.5f || r.isLineEllipsized(r.lineCount - 1)
     }
 
     @Test
     @Config(qualifiers = "w360dp-h890dp-xhdpi")
-    fun theEffectsTitleIsWholeInGerman() = assertTrue("title cut", !titleCut(Lang.DE))
+    fun theEffectsTitleIsWholeInGerman() { val cut = titleCut(Lang.DE); assertTrue(seen, !cut) }
 
     @Test
     @Config(qualifiers = "w360dp-h890dp-xhdpi")
-    fun controlTheEffectsTitleIsWholeInFrench() = assertTrue("title cut", !titleCut(Lang.FR))
+    fun controlTheEffectsTitleIsWholeInFrench() { val cut = titleCut(Lang.FR); assertTrue(seen, !cut) }
 }

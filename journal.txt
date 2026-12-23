@@ -1,4 +1,4 @@
-Ran 18 tests in 0.904s
+Ran 18 tests in 1.117s
 
 OK
 ::warning::EC-42: scripts/packs/libraries.json points at raw commits of eq/ branches, not sons- tags
@@ -73,8 +73,8 @@ garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : c5864d085 M
 garde-integration : 207 fusion(s) de ccr-80af1a1b-mn0wec depuis le gel (9fee269af), toutes du portail, pardonnées, de textes seuls ou entrées de paquet.
 ...........
 ----------------------------------------------------------------------
-Ran 11 tests in 3.235s
+Ran 11 tests in 3.507s
 
 OK
-garde-marbre : f63bece5d..90d552d91 (base commune avec origin/ccr-80af1a1b-mn0wec) : 0 ligne(s) retirée(s) ou changée(s), 12 ligne(s) ajoutée(s) à docs/DECISIONS.md.
+garde-marbre : f63bece5d..36633d40c (base commune avec origin/ccr-80af1a1b-mn0wec) : 0 ligne(s) retirée(s) ou changée(s), 12 ligne(s) ajoutée(s) à docs/DECISIONS.md.
 controles-rapides : tout est vert

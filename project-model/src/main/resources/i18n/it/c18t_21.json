@@ -5,5 +5,6 @@
   "Ta basse 808 reste sur le pad %d.": "Il tuo basso 808 resta sul pad %d.",
   "Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.": "Non è stato possibile scrivere i tuoi preferiti sul telefono (forse manca spazio): andranno persi alla chiusura dell'app.",
   "Pour le ranger ailleurs : ouvre-le dans la bibliothèque et choisis sa famille.": "Per metterlo altrove: aprilo nella libreria e scegli la sua famiglia.",
-  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "Suoni introvabili sul telefono in questa versione precedente: %d. Suona senza di loro."
+  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "Suoni introvabili sul telefono in questa versione precedente: %d. Suona senza di loro.",
+  "Le morceau n'a pas pu être calé au tempo (mémoire insuffisante) : ferme d'autres applis et réessaie.": "Non è stato possibile adattare il brano al tempo (memoria insufficiente): chiudi altre app e riprova."
 }

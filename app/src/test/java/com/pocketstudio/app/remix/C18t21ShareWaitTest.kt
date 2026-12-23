@@ -317,9 +317,11 @@ class C18t21ShareWaitTest {
         waitUntil("the export never began") { sink.rendering.count == 0L }
         // Touched twice in a row: one share, nothing to say.
         vm.shareSong(ExportFormat.Wav)
+        pass(1)
         assertNull(vm.export.value.error)
         vm.cancelExport()
         vm.shareSong(ExportFormat.Wav)
+        pass(1)
         val wanted = "Un export est déjà en cours : attends qu'il finisse."
         assertEquals("« Partager » did nothing, without a word", wanted, vm.export.value.error)
         assertTrue("its window is not shown", vm.export.value.sharing)

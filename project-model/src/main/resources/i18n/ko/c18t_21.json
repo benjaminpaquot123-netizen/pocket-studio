@@ -5,5 +5,6 @@
   "Ta basse 808 reste sur le pad %d.": "808 베이스는 패드 %d에 그대로 있어요.",
   "Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.": "즐겨찾기를 휴대폰에 저장하지 못했어요(공간이 부족할 수 있어요): 앱을 닫으면 사라져요.",
   "Pour le ranger ailleurs : ouvre-le dans la bibliothèque et choisis sa famille.": "다른 곳에 두려면: 라이브러리에서 열고 종류를 고르세요.",
-  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "이 이전 버전에서 휴대폰에 없는 사운드: %d개. 그 사운드 없이 재생돼요."
+  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "이 이전 버전에서 휴대폰에 없는 사운드: %d개. 그 사운드 없이 재생돼요.",
+  "Le morceau n'a pas pu être calé au tempo (mémoire insuffisante) : ferme d'autres applis et réessaie.": "곡을 템포에 맞출 수 없었어요 (메모리 부족). 다른 앱을 닫고 다시 시도하세요."
 }

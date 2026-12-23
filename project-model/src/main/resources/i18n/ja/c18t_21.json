@@ -5,5 +5,6 @@
   "Ta basse 808 reste sur le pad %d.": "808 ベースはパッド %d に残ります。",
   "Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.": "お気に入りをスマホに保存できませんでした（空き容量が足りないかもしれません）。アプリを閉じると失われます。",
   "Pour le ranger ailleurs : ouvre-le dans la bibliothèque et choisis sa famille.": "別の場所に入れるには、ライブラリで開いてファミリーを選んでください。",
-  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "この前のバージョンでスマホに見つからない音：%d。それらなしで再生します。"
+  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "この前のバージョンでスマホに見つからない音：%d。それらなしで再生します。",
+  "Le morceau n'a pas pu être calé au tempo (mémoire insuffisante) : ferme d'autres applis et réessaie.": "曲をテンポに合わせられませんでした（メモリ不足）。ほかのアプリを閉じてもう一度試してください。"
 }

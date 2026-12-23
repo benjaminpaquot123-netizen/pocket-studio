@@ -377,6 +377,38 @@ copy un zones
 copy deux zones
 git branch -q -D eq/tour-9-zones
 check "copie: the copy sits lower in one of the two lots: accepted" 0 "aucun fichier commun" tour-9
+# A copied change does not hide that a lot has renamed the file: that is a change of its own.
+move() { # <zone> <new name>: one more commit, src/i18n.txt renamed
+  git checkout -q "eq/tour-9-$1"; git mv src/i18n.txt "$2"; git commit -q -m "rename in $1"; git checkout -q fx-int
+}
+renames() { # two lots with a copy of one change of src/i18n.txt
+  wipe
+  lot zones "$now" src/i18n.txt
+  copy un zones
+  copy deux zones
+  git branch -q -D eq/tour-9-zones
+}
+renames; move un src/j.txt
+check "copie: one lot renames the file, the other only holds the copy: accepted" 0 "aucun fichier commun" tour-9
+edit deux 3
+check "copie: one lot renames the file, the other one changes it: refused" 1 "« src/i18n.txt »" tour-9
+renames; move un src/j.txt; move deux src/k.txt
+check "copie: each renames the file its own way: refused" 1 "« src/i18n.txt »" tour-9
+renames; move un src/j.txt; move deux src/j.txt
+check "copie: the same renaming in both: accepted" 0 "aucun fichier commun" tour-9
+# A submodule moved by both lots: git holds no text for it.
+module() { # <zone> <commit>
+  git checkout -q "eq/tour-9-$1"; git update-index --add --cacheinfo "160000,$2,src/module"; git commit -q -m "module in $1"; git checkout -q fx-int
+}
+one="$(git rev-parse HEAD)"; two="$(git rev-parse HEAD~1)"
+git update-index --add --cacheinfo "160000,1234567890123456789012345678901234567890,src/module"; git commit -q -m "a submodule"
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+module un "$one"; module deux "$one"
+check "copie: the same submodule moved the same way: accepted" 0 "aucun fichier commun" tour-9
+module deux "$two"; module un "$(git rev-parse HEAD)"
+check "copie: the same submodule moved two ways: refused" 1 "« src/module »" tour-9
 # The very first list of a lot that cannot be read is no « nothing in common » either.
 wipe
 lot un "$now" src/i18n.txt

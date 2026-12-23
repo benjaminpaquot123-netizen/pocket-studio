@@ -249,3 +249,16 @@ la fiche du paquet.
 - Réparation : ff5301d702, banc seul, rien dans l'appli : un morceau sans partie = « non concluant ». 9 classes du robot et d'approot : 90 tests, 0 rouge. Oracles1215Test entre dans garde-classes.txt.
 - Le code a bougé : les sept morceaux de la porte sont à rejouer, puis la CI complète.
 - 672 captures de référence périmées (649 sur l'intégration) : simple avertissement.
+
+### Relecture neuve de la correction du banc (2026-12-23, après 22:31Z)
+
+relu : ff5301d702 et 90d552d91f, par un relecteur neuf, en lecture seule (aucun test rejoué par lui).
+
+- La condition ajoutée lit le même projet en mémoire que l'appli : gris seulement quand le morceau n'a aucune partie. Morceau non vide avec une ligne du temps cassée : le robot touche et rend rouge, le défaut reste vu.
+- P-G2, P-g10 et SEA-51 retrouvent leur « non concluant » d'avant T17-49 sur un morceau vide ; aucun verdict changé à tort trouvé, aucun autre endroit du robot en retard.
+- Petit, noté : `Oracles1215Test` est entrée à la main dans `garde-classes.txt:31` ; la voie normale est l'étiquette `GardeTransverse` dans sa source. Protection identique ; à ranger dans un prochain lot du banc.
+- Petit, ancien : `ScenariosTour10.kt:102` regarde le bouton une seule fois, sans l'attendre ; un écran très lent donnerait un faux rouge. Déduit du code, pas reproduit.
+- Petit : ces recettes ne lisent pas la phrase affichée sur un morceau vide ; `RepApprootRougesTest.kt:161` la couvre.
+- Précisions : la preuve des deux rouges de la CI 1238 est dans son essai 1 (l'essai 2 a été annulé, le run s'affiche donc « cancelled ») ; le changement de l'appli est b2d04805c0 (3eb4feeabf est son commit rouge), contenu dans 0b6cea0e et absent de l'intégration f63bece5d3.
+
+Verdict : 0 bloquant, 0 grave

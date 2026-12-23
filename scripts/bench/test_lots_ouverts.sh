@@ -593,6 +593,19 @@ check "base: the other lot takes out what the base got: refused" 1 "« src/i18n.
 check "base: the same, asked for the other lot" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
 git branch -q -f eq/tour-9-un fx-int; at un '30s/$/ un/'
 check "base: the other lot starts from there and keeps them: accepted" 0 "aucun fichier commun" tour-9
+# A relay that takes out a line of the lot it started from: the commit they share decides what git keeps, by who enters first.
+shared() { # un: C on line 10, then line 30; deux starts from its first commit; the base gets the copies of both
+  leave; wipe; lot un "$now" src/un.txt; at un '10s/$/ C/'; git branch -q eq/tour-9-deux eq/tour-9-un; at un '30s/$/ un/'
+  enter eq/tour-9-un~1 eq/tour-9-un
+}
+shared; at deux '10s/ C//' '20s/$/ deux/'
+check "base: a relay takes out a line of its first lot, held by the base: refused" 1 "« src/i18n.txt »" tour-9
+check "base: the same, asked for the relay" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
+shared; at deux '20s/$/ deux/'
+check "base: a relay that keeps the line: accepted" 0 "aucun fichier commun" tour-9
+git checkout -q eq/tour-9-un; git merge -q --no-edit fx-int; git checkout -q fx-int
+sed -i '10s/ C//' src/i18n.txt; git add src/i18n.txt; git commit -q -m "C undone in the base"
+check "base: the same, the first lot has merged the base, which then undid the line: refused" 1 "« src/i18n.txt »" tour-9
 leave; git branch -q -D avant
 # A submodule moved by both lots: git holds no text for it.
 module() { # <zone> <commit>

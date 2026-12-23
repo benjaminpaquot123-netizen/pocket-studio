@@ -379,8 +379,8 @@ git branch -q -D eq/tour-9-zones
 check "copie: the copy sits lower in one of the two lots: accepted" 0 "aucun fichier commun" tour-9
 # The very first list of a lot that cannot be read is no « nothing in common » either.
 wipe
-lot un "$now" src/a.txt
-lot deux "$now" src/a.txt
+lot un "$now" src/i18n.txt
+lot deux "$now" src/i18n.txt
 fake="$(mktemp -d)"
 printf '#!/bin/sh\ncase "$*" in *--no-merges*--name-only*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
 PATH="$fake:$PATH" check "copie: git log fails: not accepted" 2 "impossible de comparer" tour-9

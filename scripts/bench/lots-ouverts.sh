@@ -182,8 +182,9 @@ settled() { # <a> <b> <file>
 # The changes of the files two lots side by side both change, one line each « <commit> TAB <file> TAB <change> TAB <its
 # opposite> TAB <its place> », in $tmp/changes: each worked out once, when a pair first needs it, and only for the
 # commits that touch such a file. <change> is the patch-id of this one file (--verbatim: --stable, with the margins too).
-# It does not say where: <place> is empty when the lines it starts from are found only once in the file (the text is the
-# place, wherever other lines have pushed it); else it is the file as it was and the line numbers.
+# It does not say where: <place> says which of the lines it starts from the lots themselves have written (git blame), and,
+# unless these lines are found only once in the file (the text is the place, wherever other lines have pushed it), the
+# file as it was and the line numbers. A line with a NUL, which git patch-id reads in part, is like no other one.
 # When in doubt a change is like no other one: without a patch-id (an odd file name) and inside a merge commit, it is
 # named by its commit. A list that cannot be worked out is never read as « nothing in common »: the tool stops.
 tmp="$(mktemp -d)" || lost
@@ -203,21 +204,26 @@ patch_ids() { # <forward|back> <options of git log>: $tmp/names.<…> and $tmp/i
     && git patch-id --verbatim < "$tmp/patch.$way" > "$tmp/ids.$way"
 }
 places() { # $tmp/places from $tmp/patch.forward: « <fake commit number> TAB <place> », one line per file of a commit
-  python3 -I - "$tmp/patch.forward" > "$tmp/places" <<'PY'
+  python3 -I - "$tmp/patch.forward" "$tmp/names.forward" "$base" > "$tmp/places" <<'PY'
 import subprocess, sys
-parts, hunk = [], None  # each part: [its number, the old blob, [[first line, the old lines], ...]]
+names = {}  # fake commit number: its commit, its file
+for line in open(sys.argv[2], "rb").read().split(b"\n")[:-1]:
+    number, sha, name = line.split(b"\t", 2)
+    names[number] = (sha, name)
+parts, hunk = [], None  # each part: [its number, the old blob, [[where it starts, the old lines], ...], a NUL in it]
 for line in open(sys.argv[1], "rb").read().split(b"\n"):
     if line.startswith(b"commit "):
-        parts.append([line[7:].decode(), b"", []]); hunk = None
+        parts.append([line[7:], b"", [], False]); hunk = None
     elif not parts:
         continue
     elif line.startswith(b"@@ "):
-        hunk = [line.split(b" ")[1].decode(), []]; parts[-1][2].append(hunk)
+        hunk = [line.split(b" ")[1], []]; parts[-1][2].append(hunk)
     elif hunk is None and line.startswith(b"index "):
         parts[-1][1] = line[6:].split(b".")[0]
     elif hunk is not None and line[:1] in (b" ", b"-"):
         hunk[1].append(line[1:])
-blobs = sorted({blob for _, blob, hunks in parts if hunks and blob.strip(b"0")})
+    parts[-1][3] = parts[-1][3] or b"\0" in line
+blobs = sorted({blob for _, blob, hunks, _ in parts if hunks and blob.strip(b"0")})
 out = subprocess.run(["git", "cat-file", "--batch"], input=b"".join(b + b"\n" for b in blobs), stdout=subprocess.PIPE, check=True).stdout
 texts, at = {}, 0
 for blob in blobs:
@@ -231,9 +237,25 @@ def once(text, lines):
     wanted = b"\n" + b"\n".join(lines) + b"\n"
     first = text.find(wanted)
     return bool(lines) and first >= 0 and text.find(wanted, first + 1) < 0
-for number, blob, hunks in parts:
-    clear = blob not in texts or all(once(texts[blob], lines) for _, lines in hunks)
-    print(number, "" if clear else " ".join([blob.decode()] + [start for start, _ in hunks]), sep="\t")
+def written(sha, name, hunks):  # one letter per old line: l, a lot has written it; b, it comes from the base
+    ranges = [b"-L" + (start[1:] if b"," in start else start[1:] + b",1").replace(b",", b",+") for start, lines in hunks if lines]
+    if not ranges:
+        return b""
+    # « ^ » in front of a commit: blame stopped there, at what the base holds.
+    lines = subprocess.run([b"git", b"-c", b"blame.blankBoundary=false", b"-c", b"blame.ignoreRevsFile=", b"blame", b"-s", *ranges,
+                            sys.argv[3].encode() + b".." + sha + b"^", b"--", name],
+                           stdout=subprocess.PIPE, check=True).stdout.split(b"\n")[:-1]
+    return b"".join(b"b" if line.startswith(b"^") else b"l" for line in lines)
+for number, blob, hunks, nul in parts:
+    sha, name = names[number]
+    place = b""
+    if nul:
+        place = b"commit " + sha
+    elif blob in texts and not name.endswith(b'"'):  # (a name git quotes has no patch-id of its own)
+        place = written(sha, name, hunks)
+        if not all(once(texts[blob], lines) for _, lines in hunks):
+            place = b" ".join([place, blob] + [start for start, _ in hunks])
+    sys.stdout.buffer.write(number + b"\t" + place + b"\n")
 PY
 }
 declare -A listed=()

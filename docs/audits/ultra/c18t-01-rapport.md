@@ -58,11 +58,14 @@ fichiers: project-model/src/main/kotlin/com/pocketstudio/model/DefaultNames.kt, 
 chemin: batterie, pad 13, son du kit | test: C18t01CymbalNameTest#theTutorialsKitSound
 chemin: batterie, pad 13, cymbale de l'assistant | test: C18t01CymbalNameTest#theAssistantsShapedCymbal
 chemin: batterie, pad 13, voix du kit | test: C18t01CymbalNameTest#theKitsOwnVoice
-chemin: assistant, ligne de la cymbale | test: C18t01WordsTest#theAssistantNamesTheCymbalAsTheGridDoes
-chemin: Guide, en-tête avec une piste | test: C18t01GuideTextsTest#theHeaderSaysOneTrackInTheSingular
-chemin: Guide, conseil sur la basse | test: C18t01GuideTextsTest#theAdviceNeverContradictsItself
-chemin: mixeur, macro « Rêve » en coréen | test: C18t01WordsTest#theDreamMacroTakesTheRightKoreanParticle
 
-corrige: C18-langues-28 | gravité: détail
-corrige: V1-220 | gravité: détail
-corrige: V1-152 | gravité: détail
+Prouvés par un test du modèle (`project-model/src/test`), pas de l'appli, donc hors de la liste des chemins :
+
+- assistant, ligne de la cymbale : `C18t01WordsTest#theAssistantNamesTheCymbalAsTheGridDoes`
+- Guide, en-tête avec une piste : `C18t01GuideTextsTest#theHeaderSaysOneTrackInTheSingular`
+- Guide, conseil sur la basse : `C18t01GuideTextsTest#theAdviceNeverContradictsItself`
+- mixeur, macro « Rêve » en coréen : `C18t01WordsTest#theDreamMacroTakesTheRightKoreanParticle`
+
+corrige: C18-langues-28 | gravité: mineur
+corrige: V1-220 | gravité: mineur
+corrige: V1-152 | gravité: mineur

@@ -1329,7 +1329,7 @@ fun TutoPanel(
                     }
                     else -> {
                         TutoController.shownMade(ui)?.let { lined(it, MaterialTheme.typography.bodyMedium, Neon.Acid, Modifier.testTag("tuto_made"), null) }
-                        if (ui.tempoLeft) lined(tr(TEMPO_LEFT), MaterialTheme.typography.bodyMedium, Neon.Acid, Modifier.testTag("tuto_handed"), null)
+                        if (ui.tempoLeft) lined(tr("À toi : règle-le maintenant."), MaterialTheme.typography.bodyMedium, Neon.Acid, Modifier.testTag("tuto_handed"), null)
                         // Tour 6 (N20): reached done, never touched: said, not left to look like a mistake.
                         val alreadySaid = alreadyWords(ui)
                         alreadySaid?.let { words ->
@@ -1686,10 +1686,9 @@ private fun DemoCaption(phase: TutoDemoPhase, touched: Boolean, tempo: Boolean) 
 // Audit ultra round 1, n° 34 (seat B d): « À toi maintenant » was said while the shown value (174 BPM) was still set;
 // now said once it is put back as it was, « Je remets comme avant » meanwhile.
 // C18T-53, V1-199: on the tempo step, « À toi » says what there is to set.
-private const val TEMPO_LEFT = "À toi : règle-le maintenant."
 
 private fun demoWords(phase: TutoDemoPhase, touched: Boolean, tempo: Boolean): String = when {
-    phase == TutoDemoPhase.FADING && tempo -> tr(TEMPO_LEFT)
+    phase == TutoDemoPhase.FADING && tempo -> tr("À toi : règle-le maintenant.")
     phase == TutoDemoPhase.FADING -> tr("Voilà ! À toi maintenant.")
     touched -> tr("La démo garde la main.")
     phase == TutoDemoPhase.HOLDING -> tr("Voilà. Je remets comme avant…")
@@ -1799,7 +1798,7 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
             // C18T-53, V1-267: the strips done, counted (« 1 piste sur 2 »), come first: two lines hold little more.
             // V1-263: so does the part too many at the song's start; V1-199: the tempo « Montre-moi » left to set.
             val count = (ui.tooMany?.let(::tooManyWords) ?: ui.note?.takeIf { ui.current.check.startsWith("send:") })?.let { "$it · " }.orEmpty()
-            Text(TutoController.shownMade(ui) ?: tr(TEMPO_LEFT).takeIf { ui.tempoLeft } ?: copyWords ?: (count + tutoWords(ui, kitPending, names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            Text(TutoController.shownMade(ui) ?: tr("À toi : règle-le maintenant.").takeIf { ui.tempoLeft } ?: copyWords ?: (count + tutoWords(ui, kitPending, names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
             // CMA-70: the demonstration seen, the step still to do: « Je le fais » rather than « Lire » (the line still unfolds).
             if (ui.shown == ui.current.id && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)

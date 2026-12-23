@@ -203,7 +203,7 @@ data class TutoUi(
     /** C18T-53, V1-255: what is said, that warning gone (the user is back on the step: its instruction shows again). */
     internal val saidOnStep: String? get() = made.takeUnless { tooSoon }
 
-    /** C18T-53, V1-199: the tempo « Montre-moi » showed is still to set: said ([TEMPO_LEFT]) unless something newer is. */
+    /** C18T-53, V1-199: the tempo « Montre-moi » showed is still to set: said unless something newer is. */
     val tempoLeft: Boolean get() = handed == current.id && current.id !in progress.done && made == null && demo == null && !bravo
 
     /** Tour 6 (N23): every step of the chapter shown is settled ([settled]). */

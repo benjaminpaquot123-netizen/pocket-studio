@@ -134,4 +134,24 @@ class C18t58MidiExportTest {
         val at = MidiFile.read(MidiFile.export(p)).notes.map { it.start }
         assertEquals("written at $at", listOf(0, 384 - 8), at)
     }
+
+    /** The 808's last note ends with the song, as a track's does: read back, a bar is still one bar. */
+    @Test
+    fun aBarOfThe808ComesBackAsOneBar() {
+        val p = Project(tempoBpm = 120.0, padVoices = mapOf(1 to PadVoice(PadVoice.BASS_808)), drums = pattern(1 to line(0 to 0, 12 to 3))).sanitized()
+        val back = MidiFile.importInto(Project(), MidiFile.read(MidiFile.export(p, song = false)))
+        assertEquals(listOf(0, 12), back.synthNotes.notes.map { it.start / 24 })
+        assertEquals("steps", 16, back.synthNotes.steps)
+    }
+
+    /** Two 808 hits moved onto one instant: the later one is heard, so it is the one written. */
+    @Test
+    fun twoHitsOfThe808OnOneTickLeaveTheLaterOne() {
+        val d = pattern(1 to line(4 to 0, 5 to 5)).let { d ->
+            d.copy(lanes = d.lanes.mapIndexed { i, l -> if (i == 1) l.copy(hits = l.hits.mapValues { (s, h) -> h.copy(offset = if (s == 4) 40f else -40f) }) else l })
+        }
+        val p = Project(tempoBpm = 187.5, padVoices = mapOf(1 to PadVoice(PadVoice.BASS_808)), drums = d).sanitized()
+        val notes = MidiFile.read(MidiFile.export(p, song = false)).notes
+        assertEquals(listOf(4 * 24 + 12 to 41), notes.map { it.start to it.pitch })
+    }
 }

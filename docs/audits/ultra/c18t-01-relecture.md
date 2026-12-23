@@ -1,5 +1,5 @@
 # Relecture neuve du lot C18T-01
-relu : e04eb92120e1c50f28bd4ad36362f1c36021668a
+relu : 5ed3d7c0f087f715704f3fdd11e70c23f9507fdb
 
 Deux relecteurs neufs (sous-agents), en lecture seule, sans lancer de test. Le premier a relu a18a0006 : 0 bloquant, 0 grave, 9 constats, tous corrigés, déclarés bloqués (rapport) ou acceptés (`docs/decisions/c18t-01.md`). Le second a relu tout le lot sur fb4e77ae, puis les corrections sur 9bf45c0b, puis les textes sur ed28aad5 et d963ed8d.
 
@@ -51,5 +51,27 @@ Constats mineurs :
 Toujours pas vert : `I18nCatalogTest.noTranslationIsLeftUnused` (voir « Pas vert »), à purger à l'entrée du paquet.
 
 Pas vérifié : aucun test, self-test ni pré-vol relancé ; les chiffres du rapport ne sont pas rejoués ; la qualité des traductions ; rien sur un téléphone.
+
+## Relecture du 2026-12-23 : les zones de textes 58 à 91
+
+Relecteur neuf, en lecture seule. Tête lue : 5ed3d7c0. Depuis e04eb921, deux commits sans fusion : e012ad25 (la relecture précédente) et 5ed3d7c0 (`I18n.kt` et 476 catalogues neufs).
+
+Vérifié par script :
+
+- `I18n.AREAS` : 227 zones, aucun doublon ; c18t_01 à c18t_91 y sont toutes ; chaque zone déclarée a son fichier dans les 14 langues.
+- Les 476 fichiers ajoutés sont exactement c18t_58 à c18t_91 dans les 14 langues, tous du JSON valide et vide (`{}`), comme les zones vides d'avant.
+- Aucun catalogue existant n'a changé ; `c18t_01.json` reste le seul catalogue c18t rempli.
+- Dans `I18n.kt`, seule la liste des zones a changé : `FRENCH_SHOWN` et « Cymbale » sont intacts.
+- Lu dans les tests : aucun trouvé qui compte les zones ou interdise un catalogue vide. `I18nCatalogTest` compare les clés à l'anglais (vide partout, donc égal) et `LangTest` demande que chaque fichier existe (c'est le cas).
+
+Bloquant : aucun. Grave : aucun.
+
+Constat, qui complète le 13 :
+
+14. Moyen, à savoir avant l'entrée ; ce n'est pas un défaut du code. Fusions d'essai avec les branches telles que connues dans ce dépôt local (sans nouveau `fetch`) : celles restées à 57 zones (essayées : c18t-02, 11, 20, 25, 92, 93) sont maintenant aussi en conflit sur `I18n.kt` : garder la liste jusqu'à c18t_91. `c18t_01.json` est en conflit avec elles et avec c18t-59 à 62 : garder la version de ce lot. `c18t_60.json` (c18t-60) et `c18t_62.json` (c18t-62) le sont aussi : garder la version de leur lot, car celle d'ici est vide. Aucun conflit avec c18t-10 ni c18t-58. Les autres branches C18T n'ont pas été essayées.
+
+Toujours pas vert : `I18nCatalogTest.noTranslationIsLeftUnused` (voir « Pas vert ») ; ce commit n'y change rien.
+
+Pas vérifié : aucun test, self-test ni pré-vol lancé ; rien sur un téléphone.
 
 Verdict : 0 bloquant, 0 grave

@@ -44,7 +44,13 @@ class C18t39ToolNamesTest {
     }
 
     @Test
-    fun theCuttingToolsAreWhole_german() = whole("CutScreenshotTest.cutScreen", "de", 1f, "Couper ici", "Enlever", "Au temps")
+    fun theCuttingToolsAreWhole_german() = whole("CutScreenshotTest.cutScreen", "de", 1f, "Couper ici", "Enlever", "Boucle", "Au temps")
+
+    @Test
+    fun theToolsOfOnePieceAreWhole_german() = whole("CutScreenshotTest.cutScreenOnePiece", "de", 1f, "Début ici", "Fin ici", "Au temps")
+
+    @Test
+    fun theToolsOfOnePieceAreWhole_frenchLargeText() = whole("CutScreenshotTest.cutScreenOnePiece", "fr", 1.3f, "Début ici", "Fin ici", "Au temps")
 
     @Test
     fun theCuttingToolsAreWhole_frenchLargeText() = whole("CutScreenshotTest.cutScreen", "fr", 1.3f, "Couper ici", "Enlever", "Boucle", "Au temps")

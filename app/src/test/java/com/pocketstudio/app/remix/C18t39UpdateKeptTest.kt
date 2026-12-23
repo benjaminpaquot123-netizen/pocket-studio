@@ -73,8 +73,11 @@ class C18t39UpdateKeptTest {
         private var made = 0
         var busy = false
         override fun busy() = busy
+        /** The next sound waits for it, as on the phone. */
+        var gate: kotlinx.coroutines.CompletableDeferred<Unit>? = null
         override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) = putOnLivePad(pcm, name, pad, bpm, 0)
         override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) {
+            gate?.await()
             real.putOnLivePad(pcm, name, pad, bpm, color)
             real.p = real.p.copy(live = real.p.live.with(pad, LiveClip("made${made++}.wav", name, color = color)))
         }
@@ -165,5 +168,32 @@ class C18t39UpdateKeptTest {
         assertEquals("another sound was being made: refused", "first.wav", v.onPad())
         v.open()
         assertEquals("the pad still plays the old sound", 1, v.offered())
+    }
+
+    /** C18-remix-24: « Mettre à jour aussi » touched while « Sur un pad » is being prepared: what arrives is that send, not the update. */
+    @Test
+    fun aSendUnderWayIsNotTakenForTheUpdate() {
+        val v = Visit()
+        val m = v.open()
+        compose.runOnIdle { assertTrue(m.setSpanEdge(end = true, at = 5 * BAR)) }
+        compose.waitForIdle()
+        val sent = m.span!!
+        val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+        v.host.gate = gate
+        compose.onNodeWithTag("cut_to_pads").performClick()
+        compose.waitForIdle()
+        assertTrue("« Sur un pad » is being prepared", v.board.state.value.busy != null)
+        v.update()
+        compose.runOnIdle { v.host.gate = null; gate.complete(Unit) }
+        compose.waitForIdle()
+        assertEquals("the update was not made", "first.wav", v.onPad())
+        assertEquals("one other pad has the piece", 1, v.host.real.livePuts.size)
+        // The piece sent stays as it is: the bars moved again make another one.
+        compose.runOnIdle { assertTrue(m.setSpanEdge(end = true, at = 6 * BAR)) }
+        assertTrue("moving the bars moved the piece already sent", v.store.pieces("a", VOCALS_STEM).any { it.id == sent.id && it.end == sent.end })
+        // « Retoucher » on it: pad 5 still plays the old bounds.
+        assertTrue(v.store.retouch("a", sent.id))
+        v.open()
+        assertEquals("pad 5 still plays the old sound", 1, v.offered())
     }
 }

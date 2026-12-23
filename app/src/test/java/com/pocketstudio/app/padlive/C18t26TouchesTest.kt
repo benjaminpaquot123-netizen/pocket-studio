@@ -87,8 +87,8 @@ class C18t26TouchesTest {
         assertEquals("one order, the whole row", listOf(4 to 4), engine.sent.filter { it.type == LAUNCH_CLIP_ROW }.map { it.a to it.b })
         assertEquals("the loop left out goes off", listOf(5), engine.sent.drop(row).filter { it.type == TOGGLE_CLIP }.map { it.a })
         fun param(from: List<Sent>, b: Int) = from.lastOrNull { it.type == CLIP_PARAM && it.a == 5 && it.b == b }?.value
-        assertEquals("silent when the row leaves", 0f, param(engine.sent.take(row), GAIN))
-        assertEquals("its volume is back", 0.8f, param(engine.sent, GAIN))
+        assertEquals("nobody hears it leave: it fades in over the longest time", LiveClip.MAX_ATTACK, param(engine.sent.take(row), ATTACK))
+        assertTrue("its volume never moves (the end of its last sound)", engine.sent.filter { it.type == CLIP_PARAM && it.b == GAIN }.all { it.value == 0.8f })
         assertEquals("its attack is back", 0.1f, param(engine.sent, ATTACK))
         assertEquals("its release is back", 0.3f, param(engine.sent, RELEASE))
         assertTrue("the others are left alone", engine.sent.none { it.type == CLIP_PARAM && it.a != 5 })
@@ -105,6 +105,20 @@ class C18t26TouchesTest {
         vm.padLive.setMode(hit, PadMode.LOOP)
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(1, vm.project.value.live.at(hit)?.beats)
+    }
+
+    /** « Coup », « Tenir », « Boucle », « Annuler », « Boucle » again: a bar, as the first time. */
+    @Test
+    fun aHitUndoneBackToHeldStillMakesABar() {
+        val vm = live()
+        vm.padLive.setMode(hit, PadMode.HOLD)
+        vm.padLive.setMode(hit, PadMode.LOOP)
+        vm.session.undo()
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("back to held", true, vm.project.value.live.at(hit)?.hold)
+        vm.padLive.setMode(hit, PadMode.LOOP)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(4, vm.project.value.live.at(hit)?.beats)
     }
 
     /** A « coup » still ringing: ▶ launches the row its words announce. */

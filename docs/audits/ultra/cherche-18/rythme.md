@@ -3445,7 +3445,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Vu : L'écran reste sur une piste qui n'est plus dans la liste : vide, aucune pastille allumée, alors que d'autres pistes existent.
 - Cause : Après Annuler ou Rétablir, `pushTracks` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1320-1325`, appelé par `syncEngine`, `:818`) garde ou remet la piste 0 sans regarder `firstTrackDeleted` (`project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt:185`). C18-rythme-72 vise `removeTrack`, qui passe aussi par `pushTracks` (`:1269`) : une seule réparation à cet endroit peut couvrir les deux ; réparer `removeTrack` seul laisse ces trois chemins ouverts.
 - Acceptation : Après Annuler ou Rétablir, la piste montrée est toujours une piste de la liste.
-- Tests rouges : ['`Cherche18RythmePisteFantomeTest#undoingAnAddedTrackNeverShowsTheDeletedFirstTrack`', '`Cherche18RythmePisteFantomeTest#redoingTheDeletionNeverShowsTheDeletedFirstTrack`', '`Cherche18RythmePisteFantomeTest#undoingADuplicateNeverShowsTheDeletedFirstTrack`']
+- Tests rouges : `Cherche18RythmePisteFantomeTest#undoingAnAddedTrackNeverShowsTheDeletedFirstTrack`, `Cherche18RythmePisteFantomeTest#redoingTheDeletionNeverShowsTheDeletedFirstTrack`, `Cherche18RythmePisteFantomeTest#undoingADuplicateNeverShowsTheDeletedFirstTrack`
 
 ### C18-rythme-435 (détail) Un projet dont un son a disparu ou est abîmé s'ouvre sans un mot
 - Écran : Rythme, à l'ouverture d'un projet.

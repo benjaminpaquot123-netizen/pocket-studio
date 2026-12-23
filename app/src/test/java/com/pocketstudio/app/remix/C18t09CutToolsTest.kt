@@ -311,5 +311,6 @@ class C18t09CutToolsTest {
         compose.waitForIdle()
         assertEquals(before, model.pieces)
         assertTrue("70 pieces were refused without a word", says("Trop de bouts"))
+        assertEquals("the menu names a cut that was refused", model.auto, model.mode)
     }
 }

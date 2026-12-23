@@ -142,7 +142,7 @@ class C18t40ReportTest {
     /** A document's address, however it ends, with the cause after it still readable. */
     @Test
     fun aDocumentAddressKeepsTheCauseAfterIt() {
-        val u = "content://media/doc/Nuit%20(demo)%20d'un%20soir,Zoulou;(v2)"
+        val u = "content://media/doc/Nuit%20(demo)%20d'un%20soir,Zoulou;(v2).wav"
         assertEquals("Import raté : <document> : ENOENT", LogTail.redact("Import raté : $u : ENOENT"))
         assertEquals("Import raté : <document>: ENOENT", LogTail.redact("Import raté : $u: ENOENT"))
         assertEquals("échec (<document>) HTTP 404", LogTail.redact("échec ($u) HTTP 404"))

@@ -49,10 +49,10 @@ class C18t40WordsTest {
     @Test
     fun theNotificationTitleIsNotSplit_german() = whole("ScreenshotTest.background", "de", 1f, "=1. WIEDERGABE-BENACHRICHTIGUNG")
 
-    /** The other languages and the large text, on the same two pages. */
+    /** Every language, at the usual size and in large text. */
     @Test
     fun theTitlesOfThePlaybackPageAreWholeEverywhere() {
-        for (lang in Lang.entries) for (font in listOf(1f, 1.3f)) {
+        for (lang in Lang.entries) for (font in listOf(1f, 1.15f, 1.3f)) {
             val bad = cuts(screens.getValue("ScreenshotTest.background"), lang, font).filter { it.what.trim().take(2) in listOf("1.", "2.", "3.") }
             assertEquals("${lang.code} ×$font", emptyList<String>(), bad.map { "« ${it.what} » ${it.detail}" })
         }

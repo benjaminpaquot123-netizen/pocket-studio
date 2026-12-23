@@ -28,8 +28,8 @@ object LogTail {
      * The app's own code (/data/app/…/libpocketstudio.so) stays: a native crash needs it.
      */
     private val path = Regex("/(storage|sdcard|mnt|data(?!/app/))/[^\\n,;:()\\[\\]«»\"]*")
-    /** A shared document (content://…): its address can carry the file's name. */
-    private val contentUri = Regex("content://[^\\s,;)»\"']+")
+    /** A shared document (content://…): its address can carry the file's name, up to the next space (« ( ) , ' ; : » are written as they are), but for the marks that end it in the sentence. */
+    private val contentUri = Regex("content://[^\\s»\"]*[^\\s»\"'),;:\\]}]")
 
     /**
      * Strips what could say who the user is before it leaves the phone: e-mails, URL queries, file
@@ -41,12 +41,22 @@ object LogTail {
         .replace(path, "<chemin>")
         .replace(query, "?…")
 
-    /** A name between quote marks: « » as the app writes them, or those of the interface's language (two download messages are logged as shown). */
-    private val quotedName = Regex("«[^»\\n]*»|«[^«»]*»|„[^“”\\n]*[“”]|“[^”\\n]*”|「[^」\\n]*」|‘[^\\n]*?’(?![\\p{L}\\p{N}])|[«„“「‘][^»“”」\\n]*\\?…")
+    /**
+     * A name between quote marks: « » as the app writes them, or those of the interface's language (two download
+     * messages are logged as shown). The name can hold quote marks of its own (« Chanson « Zoé » de Marie »): pairs
+     * inside it, a closing mark more (up to the last one before the next opening), an opening one more.
+     */
+    private val quotedName = Regex(
+        "«[^«»\\n]*+(?:«[^«»\\n]*+»[^«»\\n]*+)*+»(?:[^«»\\n]*+»)*+|«[^«»\\n]*(?:«[^«»\\n]*»[^«»\\n]*)+\\?…|" +
+            "«[^»\\n]*»(?:[^«»\\n]*+»)*+|«[^«»]*»|„[^“”\\n]*[“”]|“[^”\\n]*”(?:[^“”\\n]*+”)*+|「[^」\\n]*」(?:[^「」\\n]*+」)*+|‘[^\\n]*?’(?![\\p{L}\\p{N}])|[«„“「‘][^»“”」\\n]*\\?…",
+    )
     /** kotlinx.serialization copies the input it choked on (a project's JSON: track and song names). */
     private val jsonInput = Regex("(JSON input:)[^\\n]*")
-    /** The end of a file's name that [path] left behind: it stops at a comma or a bracket, which a name can hold. */
-    private val pathRest = Regex("<chemin>[,;()\\[\\]](?:[^\\n:]*?\\.(?:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz|aiff?|wma|amr|mp4|m4v|mov|mkv|webm|avi|3gp|jpe?g|png|webp|heic|gif|txt|xml|pdf)\\b|[^\\n:]*\\?…)", RegexOption.IGNORE_CASE)
+    /** The end of a file's name that [path] left behind: it stops at a comma, a bracket or a quote mark, which a name can hold (a « » » only when no « « » opened before the path). Up to the last ending known, or to any ending just before the cause. */
+    private val pathRest = Regex(
+        "<chemin>(?:[,;()\\[\\]«\"]|(?<!«[^»\\n]{0,80})»)(?:[^\\n:]*\\.(?:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz|aiff?|wma|amr|mp4|m4v|mov|mkv|webm|avi|3gp|jpe?g|png|webp|heic|gif|txt|xml|pdf)\\b|[^\\n:]*\\.(?!kt|java|cpp)[\\p{L}\\p{N}]{1,8}(?=\\s*(?::|$))|[^\\n:]*\\?…)",
+        setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE),
+    )
     /** The packs a download could not bring, in brackets before « touche … », in any language ([quotedName] already cut). */
     private val packsMissing = Regex("([;；؛。][^(（\\n]*[(（])[^\\n]*(?:([)）]\\s?[:：][^\\n«]*«…»)|\\?…)")
 

@@ -3591,6 +3591,54 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Quand j'allonge la partie que j'entends, elle se joue en entier avant la suivante.
 - Tests rouges : `Cherche18RythmePlacePerdueTest#aPartMadeLongerWhileItPlaysIsHeardWhole`, `#aPartMadeLongerByItsNotesWhileItPlaysIsHeardWhole`, `#aPartMadeLongerByIts303WhileItPlaysIsHeardWhole` (témoin : `#control_aPartRepeatedWhileItPlaysIsHeardWhole`)
 
+### C18-rythme-453 (gêne) « Sur toute la partie » : la courbe repart du début dès que la partie est coupée
+- Écran : Mixage, « Automatiser », courbe « Sur toute la partie » ; Morceau, « Couper la partie ».
+- Gestes : Une partie de 4 mesures, une courbe de volume « Sur toute la partie » qui se ferme à la mesure 4. La couper à la mesure 4 (ou y mettre un crash ou un fill), puis ▶.
+- Vu : À la mesure 4 la courbe revient à sa mesure 1 : la note, coupée avant (0,000), sonne à plein (0,108). Les notes, elles, continuent bien où elles en étaient.
+- Cause : `Engine::applyAutomation` (`engine/src/main/cpp/core/Engine.cpp`, vers :1453) lit une courbe à longueur propre sur le pas compté depuis le début de la partie (`local`, :934) ; `swapScene` (:1203) remet ce compte à zéro et seules les pistes reçoivent leur décalage (`SetSlotOffset`, envoyé par RVM:4406). `docs/DECISIONS.md` (Phase 31, « Couper la partie ») : « Le morceau dure et sonne pareil, les courbes et les prises restent où elles sont. »
+- Acceptation : Quand je coupe une partie, sa courbe continue où elle en était : le morceau sonne pareil.
+- Test rouge : `engine/host-tests/cherche18_rythme_courbe_coupee_main.cpp`, `aCurveOfThePartsLengthCarriesOnOverTheCut` (témoins verts : `control_aCurveOfThePartsLengthInAWholePart`, `control_aCurveOfTheDrumsLoopInACutPart` ; même commande que le défaut 377). Si la réparation ajoute une commande au moteur, le programme doit l'envoyer avec les décalages de pistes.
+
+### C18-rythme-454 (gêne) « Fill à la fin » : les courbes des autres pistes repartent à la mesure 1 pendant le fill
+- Écran : Morceau, partie, « Fill à la fin » ; batterie de plusieurs mesures.
+- Gestes : Batterie de 4 mesures, une courbe de volume de la mélodie (réglage d'origine, sur la boucle de la batterie) qui se ferme à la mesure 4. « Fill à la fin », puis ▶.
+- Vu : Pendant le fill la mélodie revient à plein (0,108) au lieu de rester fermée (0,000). La même coupe sans fill est juste.
+- Cause : `fillAtEnd` (`PM/PartIntents.kt`, vers :232) donne à la batterie une scène d'une mesure, sans décalage ; le moteur lit toute courbe « Boucle » sur le pas de la batterie (`patternStep`, `Engine.cpp:965-971`), y compris celles des autres pistes. Voisin de 453 (même endroit, autre compteur).
+- Acceptation : Quand j'ajoute un fill à la fin d'une partie, les courbes des autres pistes continuent où elles en étaient.
+- Test rouge : `engine/host-tests/cherche18_rythme_courbe_coupee_main.cpp`, `aMelodysCurveCarriesOnOverTheFill` (témoins verts : `control_aCurveOfTheDrumsLoopInAWholePart`, `control_aCurveOfTheDrumsLoopInACutPart`).
+
+### C18-rythme-455 (gêne) Acide : pendant un fill ou après une coupe, « Suivre » montre la mauvaise mesure
+- Écran : Sons › Acide, ligne de plusieurs mesures, « Suivre » allumé ; le morceau joue.
+- Gestes : Partie de 4 mesures, 303 de 4 mesures, « Fill à la fin », puis ▶ et regarder l'Acide à la mesure 4.
+- Vu : On entend la mesure 4 ; la page allumée et le pas éclairé sont ceux de la mesure 1. Un pas touché à ce moment, ou « Copier → », change la mauvaise mesure.
+- Cause : `A/ui/AppRoot.kt:3575` donne à l'écran `live.absoluteStep`, compté depuis le début de la partie, sans le départ de la piste dans sa boucle (`SongPart.from`) ; `A/acid/AcidScreen.kt:198-204` en tire la page. La page Live, elle, retire le départ de chaque piste (`PM/Live.kt:147`).
+- Acceptation : Pendant que le morceau joue, l'Acide montre la mesure que j'entends, aussi après une coupe ou un fill.
+- Test rouge : `Cherche18RythmePageEntendueTest#overTheFillThe303ShowsTheBarHeard` (témoin vert : `#control_beforeTheFillThe303ShowsTheBarHeard`)
+
+### C18-rythme-456 (gêne) Piste audio : « Joue dans » changé pendant le morceau n'arrive pas à la partie suivante
+- Écran : Pistes audio, « Joue dans » ; le morceau joue.
+- Gestes : Morceau A puis B, une voix sur « Toutes les parties », ▶. Pendant A, la réserver à A. Ou l'inverse : réservée à A, la remettre partout.
+- Vu : L'écran dit que la voix ne joue que dans A, et elle sonne dans tout B ; à l'inverse, elle manque dans B. C'est juste au tour suivant.
+- Cause : `editAudio` (RVM:2132) appelle `pushAudio` (RVM:2013), qui n'écrit que la partie qui joue ; la suivante, déjà envoyée (`stageSongPart`, RVM:4436), n'est pas renvoyée, alors que `setPartScene` le fait. Même famille que 140, 141 et 262. Passent par le même `editAudio`, à vérifier en réparant : durée de la boucle, « une fois par partie », « Tout le morceau ».
+- Acceptation : Quand je change où joue une voix pendant le morceau, la partie suivante en tient compte.
+- Tests rouges : `Cherche18RythmeSuiteArmeeTest#aVoiceKeptToTheFirstPartIsSilentInTheNext`, `#aVoiceGivenToEveryPartIsHeardInTheNext` (témoin vert : `#control_aNextPartChangedTakesTheVoiceAlong`)
+
+### C18-rythme-457 (détail) Effet, « Joue dans » changé pendant le morceau : faux dans la suivante quand elle emprunte la piste
+- Écran : Mixage, effet de la batterie, « Joue dans » ; le morceau joue.
+- Gestes : Morceau A puis B, B jouant la batterie de A, une distorsion sur la batterie, ▶. Pendant A, régler l'effet sur A seulement.
+- Vu : B joue la batterie de A, mais sans son effet. Après ■ ▶, l'effet y est.
+- Cause : `pushInsertScenes` (RVM:9190-9193) prend la scène de la partie suivante (`pending`) ; `pushPart` (RVM:4389-4430) prend celle que la piste y joue vraiment (`sceneFor`).
+- Acceptation : L'effet d'une batterie empruntée s'entend dans la partie suivante comme il s'entendra au prochain ▶.
+- Test rouge : `Cherche18RythmeSuiteArmeeTest#anEffectOfThePartWhoseDrumsAreBorrowedIsHeardInTheNext` (témoin vert : `#control_anEffectOfTheFirstPartIsOffOverTheNextPartsOwnDrums`)
+
+### C18-rythme-458 (détail) « Ma mélodie » enregistrée pendant le morceau : la partie suivante joue sans elle
+- Écran : « ● Enregistrer ma mélodie » ; le morceau joue, « rester sur ma partie ».
+- Gestes : Morceau A puis B, « Ma mélodie » vide de 4 mesures, ▶, « rester sur ma partie ». Enregistrer quelques notes pendant A et arrêter la prise avant B.
+- Vu : Le morceau donne bien la mélodie à B, mais B passe sans elle cette fois-ci.
+- Cause : `spreadMelody` (RVM:9533-9540) change les autres parties et n'envoie que celle qui joue ; la suivante, déjà envoyée, n'est pas renvoyée. Même famille que 456.
+- Acceptation : Une mélodie enregistrée pendant A s'entend dès B quand le morceau l'y met.
+- Test rouge : `Cherche18RythmeSuiteArmeeTest#aMelodyRecordedInTheFirstPartIsHeardInTheNext`
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3617,6 +3665,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - S25. Clavier : pendant « Écoute des notes… » (un son long), un fichier MIDI importé depuis la page MIDI efface la progression ; l’écoute continue sans se montrer, puis ses notes remplacent celles de la piste (`rhythm/RhythmViewModel.kt:12801-12826` écrit `_transcription`, l’état de l’écoute). Pas de preuve : le décodage ne se retient pas sur la JVM.
 - S26. Clavier, « Sample » : un second fichier importé pendant que le premier se prépare est ignoré sans un mot (`rhythm/RhythmViewModel.kt:3185-3198` ne regarde pas la réponse de `useAsTrackSound`). Pas de preuve : fenêtre d’une seconde ou deux, non mesurée.
 - S28. Même double compte de la tonique que 352 dans `vocalNotes` (`PM/StarterWizard.kt:1371-1372`) : la « quinte » de la voix (dnb, jump up, phonk, en Fa) est la tonique à l’octave ; reste dans la gamme, à corriger avec 352 et 353.
+- S29. Même compte que 455 à deux autres endroits : la ligne de lecture des Notes (`A/ui/AppRoot.kt:3661`, `A/synth/PianoRoll.kt:1557`) et la case éclairée d’un pad à boucle propre (`A/rhythm/RhythmScreen.kt:785`), fausses après une coupe ou un fill ; dessinées, donc pas jouées en test. À réparer avec 455.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
@@ -3648,4 +3697,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 28 graves, 278 gênes, 141 détails, 22 soupçons
+Total : 28 graves, 282 gênes, 143 détails, 23 soupçons

@@ -90,6 +90,10 @@ maintenant jusqu'à la voir. L'exigence n'a pas baissé : sans progression montr
 - Une modification faite dans l'atelier, pendant les traces, à un fichier que le portail écrit lui-même est effacée sans copie.
 - Paquet supprimé d'origin juste après l'envoi de traces coupées : la porte refuse tant que la marque reste.
 
+## Entrée au paquet 49
+
+- La tête du paquet (fd5ce24c0) est fusionnée ici (e746b6053). Un seul conflit, `scripts/bench/test_garde_transverse.sh` : la version de ce lot est gardée ; rejouée après la fusion, 0 rouge.
+
 ## Contrôles joués
 Verts : `test_porte_large.py` (73), `test_entree_paquet.py` (26), `test_porte_paquet.py` (21, dont 1 sauté par lui-même),
 `test_pre_vol.sh`, `test_fusion_bases.py` (12), `test_portail3.py` (92), `test_portail4.py` (66, dont 2 sautés par

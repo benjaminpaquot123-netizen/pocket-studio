@@ -218,6 +218,10 @@ fun CutScreen(
     var finding by remember { mutableStateOf(false) }
     // C18-remix-09: one search at a time, the last one asked for.
     val search = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
+    /** Whether that search was asked for in the menu (else: a stem's own first cuts). */
+    val askedFor = remember { booleanArrayOf(false) }
+    /** Where a message too long for its place is read. */
+    val reading = rememberScrollState()
     val heardLine = remember(model, work) { HeardLine(model, work) }
     val sound by remember(work) { derivedStateOf { work.value.playing } }
     LaunchedEffect(heardLine, sound) { heardLine.follow() }
@@ -258,8 +262,9 @@ fun CutScreen(
     }
 
     /** Looks for the cuts of [mode], in the place of the search under way; [then] gets them unless another came since. */
-    fun look(stem: Int, mode: AutoCut, from: Long, to: Long, then: (List<LongRange>?) -> Unit) {
+    fun look(stem: Int, mode: AutoCut, from: Long, to: Long, asked: Boolean, then: (List<LongRange>?) -> Unit) {
         search[0]?.cancel()
+        askedFor[0] = asked
         finding = true
         note = null
         lateinit var mine: kotlinx.coroutines.Job
@@ -284,9 +289,9 @@ fun CutScreen(
         val from = if (part) view.start.toLong() else 0L
         val to = if (part) (view.start + view.width * view.framesPerPx).toLong() else ui.frames
         val stem = model.stem
-        fun bounds() = model.pieces.map { it.start to it.end }
+        fun bounds() = model.pieces.map { Triple(it.start, it.end, it.loop) }
         val before = bounds()
-        look(stem, mode, from, to) { found ->
+        look(stem, mode, from, to, asked = true) { found ->
             when {
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
@@ -307,7 +312,7 @@ fun CutScreen(
     fun firstCuts() {
         val stem = model.stem
         val mode = model.defaultAuto(stem)
-        look(stem, mode, 0L, ui.frames) { found ->
+        look(stem, mode, 0L, ui.frames, asked = false) { found ->
             if (model.stem != stem) return@look
             when {
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
@@ -358,6 +363,10 @@ fun CutScreen(
                 search[0]?.cancel()
                 search[0] = null
                 finding = false
+            } else if (finding && askedFor[0]) {
+                // The stem has no cuts at all yet: its own first ones are looked for instead, « Un bout » around them.
+                model.mode = mode
+                return firstCuts()
             }
             model.mode = mode
             model.ensureSpan(view.start.toLong())
@@ -378,6 +387,8 @@ fun CutScreen(
                     do {
                         val e = awaitPointerEvent(PointerEventPass.Initial)
                     } while (e.changes.any { it.pressed })
+                    // A long message slid to read its end is not taken away by that very finger.
+                    if (reading.isScrollInProgress && reading.maxValue > 0) return@awaitEachGesture
                     val w = work.value
                     if (w.message != null && w.busy == null) actions.dismissMessage()
                     // A note of this screen goes the same way (V1-099: laid over the screen, it must not stay there).
@@ -522,7 +533,7 @@ fun CutScreen(
                     SendBar(model, actions, work)
                 }
             }
-            SaidOver(said, actions, work, note, onSee, shelved, onWorkshop, dismissShelved = { shelved = null }) { note = null }
+            SaidOver(said, reading, actions, work, note, onSee, shelved, onWorkshop, dismissShelved = { shelved = null }) { note = null }
         }
     }
 }
@@ -539,8 +550,13 @@ private class SaidPlace {
     fun at(c: androidx.compose.ui.layout.LayoutCoordinates): androidx.compose.ui.geometry.Rect =
         page?.takeIf { it.isAttached && c.isAttached }?.localBoundingBoxOf(c, clipBounds = false) ?: androidx.compose.ui.geometry.Rect.Zero
 
+    private val ceiling get() = maxOf(view.top, chips.bottom).toInt()
+
     /** The top of a message [height] high: right above the curve, never over the chips nor out of the column. */
-    fun top(height: Int, gap: Int): Int = maxOf(curve.top.toInt() - gap / 2 - height, view.top.toInt(), chips.bottom.toInt())
+    fun top(height: Int, gap: Int): Int = maxOf(curve.top.toInt() - gap / 2 - height, ceiling)
+
+    /** The room a message has: down to the curve's bottom, where the tools start ([least] when the curve is scrolled away). */
+    fun room(least: Int): Int = maxOf(curve.bottom.toInt() - ceiling, least)
 }
 
 /**
@@ -569,12 +585,12 @@ private class HeardLine(private val model: CutModel, private val work: State<Ste
 
 /**
  * V1-099: the message (the work under way, a refusal, where a send went), or « 4 bouts rangés dans l'atelier », laid
- * over what is only read above the curve (the overview, the instruction). It takes no room and covers no button: the
- * cuts' row and ↶ stay under the finger.
+ * over what is only read above the curve (the overview, the instruction), then over the curve itself when the text is
+ * large; longer still, it scrolls. It takes no room and covers no tool: the cuts' row and ↶ stay under the finger.
  */
 @Composable
 private fun SaidOver(
-    place: SaidPlace, actions: StemBoardActions, work: State<StemBoardState>, note: String?, onSee: (() -> Unit)?,
+    place: SaidPlace, reading: androidx.compose.foundation.ScrollState, actions: StemBoardActions, work: State<StemBoardState>, note: String?, onSee: (() -> Unit)?,
     shelved: Int?, onWorkshop: (() -> Unit)?, dismissShelved: () -> Unit, dismissNote: () -> Unit,
 ) {
     val busy by remember(work) { derivedStateOf { work.value.busy } }
@@ -584,13 +600,14 @@ private fun SaidOver(
     // Remix audit 1215, W2: « 4 bouts rangés dans l'atelier · Voir », when nothing else is being said.
     val kept = shelved?.takeIf { said == null && onWorkshop != null }
     if (said == null && kept == null) return
+    LaunchedEffect(said) { reading.scrollTo(0) }
     val shape = RoundedCornerShape(14.dp)
     Row(
         Modifier.layout { m, c ->
             val gap = 8.dp.roundToPx()
             val over = place.curve
             val wide = if (over.width > 0) over.width.toInt() else c.maxWidth - 2 * gap
-            val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = c.maxHeight))
+            val p = m.measure(androidx.compose.ui.unit.Constraints(minWidth = wide, maxWidth = wide, maxHeight = place.room(96.dp.roundToPx()).coerceAtMost(c.maxHeight)))
             layout(c.maxWidth, c.maxHeight) { p.place(if (over.width > 0) over.left.toInt() else gap, place.top(p.height, gap)) }
         }
             .testTag("cut_said").shadow(6.dp, shape).clip(shape).background(Neon.SurfaceHigh).border(1.dp, Neon.Outline, shape)
@@ -600,7 +617,7 @@ private fun SaidOver(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (said != null) {
-            Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).padding(vertical = 6.dp).testTag("cut_message"))
+            Text(said, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.weight(1f).verticalScroll(reading).padding(vertical = 6.dp).testTag("cut_message"))
             // Remix audit 1215, P8: « Voir » after « Sur une piste » (the next touch clears [placed] first: never read it here).
             if (busy == null && note == null && placed && onSee != null) {
                 TextButton(onClick = { dismissNote(); actions.dismissMessage(); onSee() }, modifier = Modifier.testTag("cut_message_see")) { Text(tr("Voir")) }
@@ -961,7 +978,8 @@ private fun SpanUses(model: CutModel, shelf: com.pocketstudio.model.CutShelf, ac
     val known = CutVisits.padBounds(actions) ?: alone
     val key = "${model.setId}/${model.stem}/${sp.id}"
     // None of the pads known then left: these ones came with the bars where they are.
-    val base = known[key]?.takeIf { it.pads.isEmpty() || pads.isEmpty() || pads.any(it.pads::contains) } ?: CutVisits.PadBounds(pads.toSet(), sp.start, sp.end)
+    // An update undone (or done again) in the project: the pads play the bounds they had with that sound.
+    val base = (CutVisits.boundsPlayed(actions, key) ?: known[key])?.takeIf { it.pads.isEmpty() || pads.isEmpty() || pads.any(it.pads::contains) } ?: CutVisits.PadBounds(pads.toSet(), sp.start, sp.end)
     androidx.compose.runtime.SideEffect {
         val now = base.copy(pads = pads.toSet())
         if (known[key] != now) known[key] = now

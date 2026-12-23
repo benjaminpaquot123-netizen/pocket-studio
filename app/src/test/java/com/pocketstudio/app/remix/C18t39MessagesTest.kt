@@ -127,7 +127,8 @@ class C18t39MessagesTest {
         compose.runOnUiThread { board.state.value = StemBoardState(message = "$long $long") }
         compose.mainClock.advanceTimeBy(800)
         compose.onNodeWithTag("cut_message").performTouchInput { swipeUp() }
-        compose.mainClock.advanceTimeBy(400)
+        // The text comes to rest (a touch before that only stops it).
+        compose.mainClock.advanceTimeBy(3000)
         val slid = compose.onNodeWithTag("cut_message").fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
         assertTrue("the message did not slide", slid > 0f)
         assertEquals("$long $long", board.state.value.message)

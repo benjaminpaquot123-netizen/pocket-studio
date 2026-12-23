@@ -106,6 +106,8 @@ internal object CutVisits {
         val onPad = androidx.compose.runtime.mutableStateMapOf<String, PadBounds>()
         /** C18-remix-24: the update asked for, the piece's key, until it arrives. */
         var update: Pair<StemSelection, String>? = null
+        /** Per piece brought up to date: the bounds its pads sound with each set of files they were seen holding. */
+        val played = HashMap<String, HashMap<Map<Int, String>, PadBounds>>()
     }
 
     /** What the [pads] playing a piece sound: from [start] to [end], wherever its bars are now. */
@@ -160,7 +162,26 @@ internal object CutVisits {
 
     /** « Mettre à jour aussi » asked for the piece [key]: its pads play [sel] only once it arrived ([arrived]). */
     fun updating(actions: StemBoardActions, sel: StemSelection, key: String) {
-        of(actions)?.update = sel to key
+        val seen = of(actions) ?: return
+        seen.update = sel to key
+        noted(actions, seen, key)
+    }
+
+    /** What the pads of the piece [key] hold now sounds the bounds known of it now. */
+    private fun noted(actions: StemBoardActions, seen: Seen, key: String) {
+        val bounds = seen.onPad[key] ?: return
+        val files = files(actions, bounds.pads) ?: return
+        seen.played.getOrPut(key) { HashMap() }[files] = bounds
+    }
+
+    private fun files(actions: StemBoardActions, pads: Set<Int>): Map<Int, String>? =
+        (base(actions) as? StemBoardRouter)?.let { board -> pads.associateWith(board::livePadFile) }
+
+    /** The bounds the pads of [key] sound with the files they hold now, once it was updated: « Annuler » gives them the old ones back. */
+    fun boundsPlayed(actions: StemBoardActions, key: String): PadBounds? {
+        val seen = of(actions) ?: return null
+        val played = seen.played[key] ?: return null
+        return played[files(actions, seen.onPad[key]?.pads ?: return null)]
     }
 
     /** Another send: what arrives next is no longer the update. */
@@ -175,6 +196,7 @@ internal object CutVisits {
         if (asked != sel) return
         seen.update = null
         seen.onPad[key]?.let { seen.onPad[key] = it.copy(start = sel.startFrame, end = sel.endFrame) }
+        noted(actions, seen, key)
     }
 
     /** The same piece (song, stem, start and end) whatever its fades. */

@@ -51,6 +51,9 @@ class CutModel(
     val firstBeat: Long = Math.round(firstBeatSeconds.coerceAtLeast(0.0) * BOARD_RATE)
     val hasGrid: Boolean get() = beat > 0.0
 
+    /** The project's cuts the screen opened on because the shelf has none of them ([opened]); null: the shelf is read. */
+    private var projectOnly: SongCuts? = null
+
     var cuts by mutableStateOf(opened(saved))
         private set
 
@@ -65,7 +68,7 @@ class CutModel(
         val known = shelf.cutsOf(setId)?.sanitized(setId, frames)
         shelf.adopt(mine, title, frames)
         // Remix audit 1215, W12: a song thrown away in the workshop opens empty, its project's old cuts kept out.
-        return known ?: shelf.cutsOf(setId)?.sanitized(setId, frames) ?: if (shelf.gone(setId)) SongCuts(setId, emptyList()) else mine
+        return known ?: shelf.cutsOf(setId)?.sanitized(setId, frames) ?: if (shelf.gone(setId)) SongCuts(setId, emptyList()) else mine.also { projectOnly = it }
     }
 
     /**
@@ -84,7 +87,20 @@ class CutModel(
     private fun save(shelve: Boolean = true) {
         if (shelve) touched += stem
         if (touched.isNotEmpty()) stamp()
-        onChange(toSave(cuts))
+        onChange(kept())
+    }
+
+    /**
+     * What is kept of the cuts shown. C18-remix-179: a stem only looked at is not the user's work, neither here nor in
+     * the project (its cuts would come into the workshop from there the next time the song opens): the shelf's own
+     * version of it stays, or nothing, and its first cuts are looked for again.
+     */
+    private fun kept(): SongCuts {
+        val mine = toSave(cuts)
+        val shelf = shelf ?: return mine
+        val known = shelf.cutsOf(setId) ?: projectOnly
+        val ours = mine.stems.mapNotNull { if (it.stem in touched) it else known?.of(it.stem) }
+        return mine.copy(stems = ours + known?.stems.orEmpty().filter { k -> k.stem !in touched && ours.none { it.stem == k.stem } })
     }
 
     /** The cuts on the shelf, each piece given back with its identity, name and colour. */
@@ -92,11 +108,11 @@ class CutModel(
         val shelf = shelf ?: return
         // A stem the shelf already has goes with them: left out, the shelf would take its pieces for removed ones.
         val known = shelf.cutsOf(setId)
-        val told = toSave(cuts).let { c -> c.copy(stems = c.stems.filter { it.stem in touched || known?.of(it.stem) != null }) }
+        val told = kept().let { c -> c.copy(stems = c.stems.filter { it.stem in touched || known?.of(it.stem) != null }) }
         shelf.sync(told, title, frames).let { stamped ->
             cuts = cuts.copy(stems = cuts.stems.map { sc ->
                 val st = stamped.of(sc.stem)
-                if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span)
+                if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span ?: sc.span.takeIf { sc.stem !in touched })
             })
         }
     }
@@ -182,7 +198,7 @@ class CutModel(
         }
         // The project has just made the step the banner's « Annuler » takes back: a piece it already had there changing
         // would be another step on top. The workshop has it; the project follows with the next gesture.
-        if (shelf == null || own == null) onChange(toSave(cuts))
+        if (shelf == null || own == null) onChange(kept())
     }
 
     /**
@@ -363,8 +379,11 @@ class CutModel(
     /** The screen opens again on the song: ↶ takes back what it did, if the pieces are still those it left. */
     internal fun recall(past: Past) = past.into(this)
 
-    /** The pieces as they sound (bounds and loops), whatever their identities: another project's are not these. */
-    private fun shape(): List<Any?> = cuts.stems.sortedBy { it.stem }.map { sc ->
+    /**
+     * The pieces as they sound (bounds and loops), whatever their identities: another project's are not these. Only
+     * those kept: a stem only looked at has none when the screen opens again.
+     */
+    private fun shape(): List<Any?> = kept().stems.sortedBy { it.stem }.map { sc ->
         listOf(sc.stem, sc.pieces.map { Triple(it.start, it.end, it.loop) }, sc.span?.let { it.start to it.end })
     }
 

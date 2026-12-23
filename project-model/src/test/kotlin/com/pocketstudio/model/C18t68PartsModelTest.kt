@@ -10,7 +10,7 @@ import org.junit.Test
 /** Lot C18T-68: « Variation », « Break », « Fill à la fin », « Fin », « Couplet » and « Énergie » keep what the part sounds like. */
 class C18t68PartsModelTest {
     private val kick = 0
-    private val snare = 1
+    private val snare = 2
 
     // --- C18-rythme-196: the voice of a part.
 

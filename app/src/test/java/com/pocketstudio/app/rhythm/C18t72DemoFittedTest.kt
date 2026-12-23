@@ -151,4 +151,15 @@ class C18t72DemoFittedTest {
         assertTrue("a sound was sent", file != null && file != 0L)
         assertEquals(phone, file)
     }
+
+    /** A demo's own fitted pad, its copy not made: never the open project's sound in its place. */
+    @Test
+    fun aDemosFittedPadNeverGetsTheProjectsSound() {
+        val v = fitted()
+        val mine = exported(v).first
+        sink.clear()
+        val other = PadSample("b.wav", "Autre", fitBeats = 4)
+        listen(v, Project(tempoBpm = 90.0).let { p -> p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = other) else l })) })
+        assertTrue("the demo got ${sink.pads}", sink.pads.none { it.first != 0L && it.second == mine })
+    }
 }

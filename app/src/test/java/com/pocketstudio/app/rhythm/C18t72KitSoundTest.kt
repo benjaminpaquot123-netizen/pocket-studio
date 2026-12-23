@@ -108,4 +108,51 @@ class C18t72KitSoundTest {
 
     @Test
     fun control_theKitMadeAloneIsHeard() = kitWhile(other = false)
+
+    private fun sounds(now: () -> Long): PadSamples {
+        NativeEngine.sink = Sink()
+        return PadSamples(File(app.cacheDir, "c18t72-${System.nanoTime()}/samples"), now)
+    }
+
+    private fun PadSamples.made(seconds: Int = 1): PadSample {
+        val (s, prepared) = add(Pcm(FloatArray(48_000 * seconds) { 0.1f }, 1, 48_000), "x")
+        register(prepared)
+        return s
+    }
+
+    /** A sound made and never placed does not stay in memory for good. */
+    @Test
+    fun aSoundNeverPlacedIsFreedAfterTheWait() {
+        var now = 0L
+        val pads = sounds { now }
+        val s = pads.made()
+        now = PadSamples.WAITING_MS
+        pads.prune(emptySet())
+        assertTrue("still waiting", pads.native(s.file) != null)
+        now++
+        pads.prune(emptySet())
+        assertTrue("freed", pads.native(s.file) == null && s.file !in pads.info.value)
+    }
+
+    /** A sound placed, then removed, is freed at once: named by the project, or only put on a pad. */
+    @Test
+    fun aSoundPlacedThenRemovedIsFreedAtOnce() {
+        val pads = sounds { 0L }
+        val named = pads.made()
+        pads.prune(setOf(named.file))
+        val onPad = pads.made()
+        pads.pushPads(listOf(onPad), 120.0)
+        pads.prune(emptySet())
+        assertTrue(pads.native(named.file) == null)
+        assertTrue(pads.native(onPad.file) == null)
+    }
+
+    /** A whole clip left aside weighs too much to wait: freed at once, as before. */
+    @Test
+    fun aLongClipNeverPlacedIsFreedAtOnce() {
+        val pads = sounds { 0L }
+        val s = pads.made(seconds = 61)
+        pads.prune(emptySet())
+        assertTrue(pads.native(s.file) == null)
+    }
 }

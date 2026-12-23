@@ -1,1 +1,4 @@
-{}
+{
+  "Tu recevras un fichier %1$s par piste, sur la partie %2$d : %3$s.": "Du bekommst eine %1$s-Datei pro Spur, über Teil %2$d: %3$s.",
+  "Tu recevras un fichier %1$s par piste, de la mesure %2$d à la mesure %3$d : %4$s.": "Du bekommst eine %1$s-Datei pro Spur, von Takt %2$d bis Takt %3$d: %4$s."
+}

@@ -491,6 +491,19 @@ private fun PadsGrid(
         val colors = remember(ui.pads, ui.page, challenge) { padColors(ui.pads, ui.page, challenge) }
         // F15-B, LP-41: on the player's turn, the pad of the next hit to play is lit (its ring) and said.
         val next = (ui.challenge as? ChallengeUi.YourTurn)?.let { it.c.hits.getOrNull(it.taps)?.pad }
+        // T17-29: a pad touched while the page's sounds are on their way: its list waits for them, and opens only if the
+        // pad is still empty then (it opened over a pad about to be filled). Another page forgets it.
+        var waiting by remember(ui.page) { mutableStateOf<Int?>(null) }
+        val coming = ui.busy != null && PadLive.filled(ui.pads, ui.page) == 0
+        val pads by rememberUpdatedState(ui.pads)
+        val browse by rememberUpdatedState(actions.browse)
+        LaunchedEffect(waiting, ui.busy != null) {
+            val pad = waiting ?: return@LaunchedEffect
+            if (ui.busy != null) return@LaunchedEffect
+            kotlinx.coroutines.delay(SOUNDS_LAND_MS)
+            waiting = null
+            if (pads.at(pad) == null) browse(pad)
+        }
         Column(Modifier.align(Alignment.TopCenter), verticalArrangement = Arrangement.spacedBy(gap)) {
             for (row in 0 until 4) {
                 Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
@@ -504,7 +517,7 @@ private fun PadsGrid(
                             pad, clip, colors[pad], state, clock, ui.effectHeld,
                             Modifier.size(width = byWidth.coerceAtMost(side * 1.35f), height = side),
                             touch = actions.touch,
-                            empty = { actions.browse(pad) },
+                            empty = { if (coming) waiting = pad else { waiting = null; actions.browse(pad) } },
                             settings = { settings(pad) },
                             level = if (readLevels != null && ui.challengeLit != pad) ({ levels.of(pad) }) else null,
                             cue = next == pad && clip != null,
@@ -518,6 +531,9 @@ private fun PadsGrid(
         HeldFxPanel(held, Modifier.align(Alignment.BottomCenter).fillMaxWidth())
     }
 }
+
+/** T17-29: the sounds may land on the pads a moment after « Préparation… » goes. */
+private const val SOUNDS_LAND_MS = 300L
 
 /** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
 private fun gridLeavesRoom(width: Dp, height: Dp): Boolean = noteCost(width, height) <= 0.dp
@@ -646,22 +662,37 @@ private fun TwoTakesLine(ui: PadLiveUi, more: Boolean) {
 /** « Tout couper », what I play, « ? » and « Plus » / « Moins »: always in sight, by the thumb. */
 @Composable
 private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
-        StopAllButton(actions.stopAll)
-        PlayedButton(ui.played, actions.played, Modifier.weight(1f))
-        // « Plus » open, « Moins » takes the room (« Aufnehmen, was ich spiele » must not be cut): the « ? » waits.
-        if (!more) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED, Modifier.align(Alignment.CenterVertically), about = listOf("padlive_played"))
-        Row(
-            Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(if (more) Neon.SurfaceHigh else Neon.Surface)
-                .clickable(role = Role.Button, onClick = toggleMore).padding(horizontal = 16.dp).testTag("padlive_more"),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        // LP-PETITS: a small phone or a big font (German at 130 % on 360 dp): « Plus » goes under its dots, as « Tout couper »
+        // under its square, and leaves its width to « Enregistrer ce que je joue », which is read whole.
+        val tight = maxWidth < 360.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (tight) 6.dp else 8.dp)) {
+            // Plan of the audits, step 4, n° 7 (G8, 4A): « Tout couper » always in sight, by the thumb (it was behind « Plus »).
+            StopAllButton(actions.stopAll)
+            PlayedButton(ui.played, actions.played, Modifier.weight(1f), tight)
+            // « Plus » open, « Moins » takes the room (« Aufnehmen, was ich spiele » must not be cut): the « ? » waits.
+            if (!more) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED, Modifier.align(Alignment.CenterVertically), about = listOf("padlive_played"))
+            val button = Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(if (more) Neon.SurfaceHigh else Neon.Surface)
+                .clickable(role = Role.Button, onClick = toggleMore).padding(horizontal = if (tight) 6.dp else 16.dp).testTag("padlive_more")
             // Audit lot 6, U18: open, it folds (« Moins », « Tutup », « 閉じる »), no more the ⋯ of a menu still to open.
-            if (more) Icon(Icons.Filled.ExpandLess, contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.testTag("padlive_more_fold"))
-            else Icon(Icons.Filled.MoreHoriz, contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.testTag("padlive_more_dots"))
-            Text(if (more) tr("Moins") else tr("Plus"), style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
+            val icon: @Composable () -> Unit = {
+                Icon(
+                    if (more) Icons.Filled.ExpandLess else Icons.Filled.MoreHoriz, contentDescription = null, tint = Neon.TextPrimary,
+                    modifier = Modifier.testTag(if (more) "padlive_more_fold" else "padlive_more_dots"),
+                )
+            }
+            val word = if (more) tr("Moins") else tr("Plus")
+            if (tight) {
+                Column(button.widthIn(min = 44.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    icon()
+                    Text(word, style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp), color = Neon.TextPrimary, maxLines = 1, softWrap = false)
+                }
+            } else {
+                Row(button, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    icon()
+                    Text(word, style = MaterialTheme.typography.titleMedium, color = Neon.TextPrimary)
+                }
+            }
         }
     }
 }

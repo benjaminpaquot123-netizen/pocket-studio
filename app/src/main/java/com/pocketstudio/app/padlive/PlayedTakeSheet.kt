@@ -43,9 +43,9 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledBottomSheet
 import kotlinx.coroutines.delay
 
-/** « Enregistrer ce que je joue » (lot B2), as the mockup's red button: its words say where the take is. */
+/** « Enregistrer ce que je joue » (lot B2), as the mockup's red button: its words say where the take is. [tight]: a small phone or a big font, its words take the margins. */
 @Composable
-internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modifier) {
+internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modifier, tight: Boolean = false) {
     val words = when (state) {
         PlayedTakeUi.Ready, is PlayedTakeUi.Done -> tr("Enregistrer ce que je joue")
         PlayedTakeUi.Armed -> tr("Prêt : ça part à la mesure")
@@ -59,14 +59,14 @@ internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modi
             .background(if (on) Neon.Red.copy(alpha = 0.30f) else Neon.Red.copy(alpha = 0.12f))
             .border(1.dp, Neon.Red.copy(alpha = if (on || state == PlayedTakeUi.Armed) 0.9f else 0.45f), shape)
             .clickable(role = Role.Button, onClick = press)
-            .padding(horizontal = 14.dp)
+            .padding(horizontal = if (tight) 8.dp else 14.dp)
             .testTag("padlive_played"),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (tight) 6.dp else 10.dp),
     ) {
-        Box(Modifier.size(14.dp).clip(CircleShape).background(if (state == PlayedTakeUi.Armed) Neon.Red.copy(alpha = 0.5f) else Neon.Red))
+        Box(Modifier.size(if (tight) 12.dp else 14.dp).clip(CircleShape).background(if (state == PlayedTakeUi.Armed) Neon.Red.copy(alpha = 0.5f) else Neon.Red))
         // Next to « Moins » and « Tout couper » (G8) on a small phone: two lines, smaller before it is cut.
-        val style = MaterialTheme.typography.titleMedium
+        val style = MaterialTheme.typography.titleMedium.let { if (tight) it.copy(letterSpacing = 0.sp) else it }
         Text(
             words, style = style.copy(lineHeight = style.fontSize * 1.15f), color = Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
             autoSize = com.pocketstudio.ui.WholeWordsAutoSize(10.sp, style.fontSize),

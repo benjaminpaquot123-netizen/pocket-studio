@@ -423,11 +423,14 @@ fun Project.clearCurrentScene(): Project = copy(
     automation = automation.map { it.copy(sceneValues = it.sceneValues - scene) },
 ).syncScenes()
 
-/** Another scene that holds exactly what scene [index] holds (it was copied and not changed yet), or null. */
+/**
+ * The first scene before scene [index] that holds exactly what it holds (it was copied and not changed yet), or null.
+ * T17-132: only one before it, as a copy goes to a later place: the origin is not the copy of its copy.
+ */
 fun Project.copyOf(index: Int): Int? {
     val all = allScenes
     val s = all.getOrNull(index)?.takeUnless { it.isEmpty } ?: return null
-    return all.indices.firstOrNull { it != index && all[it].copy(name = "", label = "") == s.copy(name = "", label = "") }
+    return (0 until index).firstOrNull { all[it].copy(name = "", label = "") == s.copy(name = "", label = "") }
 }
 
 /**

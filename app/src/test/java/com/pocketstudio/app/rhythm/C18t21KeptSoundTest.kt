@@ -98,7 +98,7 @@ class C18t21KeptSoundTest {
         CurrentProject.set(app, "p-nuit")
         NativeEngine.sink = Sink()
         val vm = RhythmViewModel(app)
-        waitUntil("the project never opened") { vm.project.value.tracks.size > 1 }
+        waitUntil("the project never opened") { vm.project.value.name == "Nuit" }
         vm.selectPad(0)
         val whistle = com.pocketstudio.app.audio.Pcm(FloatArray(48_000 * 4 / 10) { i -> (0.5 * kotlin.math.sin(i * 0.3)).toFloat() }, 1, 48_000)
         waitUntil("the whistle never reached the pad") { vm.project.value.drums.lanes[0].sample != null || vm.placeOnPad(whistle, "Sifflet").let { false } }

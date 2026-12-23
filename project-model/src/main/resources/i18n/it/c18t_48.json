@@ -1,1 +1,6 @@
-{}
+{
+  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Tocca una casella: aggiunge una nota. Tocca una nota: la toglie. Pressione lunga: il suo menu (velocity, copia, elimina…). Trascina: sposta, la fine: allunga. Numeri in alto: tutta una battuta. Corsia in basso: trascina per regolare la velocity.",
+  "Appui long : plus fort ou plus doux.": "Pressione lunga: più forte o più piano.",
+  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "Blocco disattivato: la tastiera suona anche le note fuori dalla scala.",
+  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "Blocco disattivato: sulle altre tastiere suonano tutte le note."
+}

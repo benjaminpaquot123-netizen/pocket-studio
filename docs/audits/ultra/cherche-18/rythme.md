@@ -3569,7 +3569,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-450 (grave) Enregistrer pendant le morceau : dans une partie qui reprend en cours de boucle (fill, crash, partie coupée), notes et frappes s'écrivent dans la mauvaise mesure
 - Écran : Rythme, Instruments, Morceau : ● pendant que le morceau joue.
-- Gestes : Une mélodie de 4 mesures, sa partie une fois, « Fill à la fin » (ou un morceau de l'assistant, déjà coupé à ses crashs et à ses fills, sans geste de ma part). ● puis ▶ ; jouer une note ou un pad pendant la mesure du fill.
+- Gestes : Une mélodie de 4 mesures, sa partie une fois, « Fill à la fin » : ▶ le morceau, puis ●, et jouer une note pendant la mesure du fill. Ou un pad, dans un morceau où la batterie reprend en cours de boucle (après un crash ou un fill de l'assistant, seconde moitié d'une partie de longueur fixée et coupée).
 - Vu : La note jouée sur la quatrième mesure de la mélodie s'écrit dans la première. Dans un morceau de l'assistant, une note jouée au pas 114 de sa boucle s'écrit au pas 2. Au tour suivant, elle sonne ailleurs, et la mesure où je l'ai jouée est restée vide.
 - Cause : `recordAt` (`rhythm/RhythmViewModel.kt:9577-9594`) prend la place dans la PARTIE (`recordPosition`) pour la place dans la BOUCLE de la piste. Il ne lit jamais `SongPart.fromBars` ni le `start` de la piste (`LiveSlot.start`), alors que le moteur décale bien la boucle (`setSlotOffset`, RVM:4405-4406). La branche « juste avant le changement de partie » a le même oubli (`before.second + pos`, lu, non joué).
 - Acceptation : Ce que j'enregistre pendant le morceau s'écrit dans la mesure de la boucle que j'entends, même dans une partie qui reprend au milieu.
@@ -3577,16 +3577,16 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-451 (détail) Un tempo essayé puis remis comme avant laisse une annulation vide
 - Écran : Feuille du tempo.
-- Gestes : Poser une frappe ; ouvrir la feuille du tempo à 120, choisir 121, revenir à 120, fermer ; ↶.
-- Vu : ↶ dit « Annulé » mais rien ne change : il faut un second ↶ pour retirer la frappe.
+- Gestes : Poser une frappe ; ouvrir la feuille du tempo à 120, + puis −, fermer ; ↶.
+- Vu : ↶ ne change rien (en Mode simple, il dit pourtant « Annulé : la dernière action ») : il faut un second ↶ pour retirer la frappe.
 - Cause : `setSheetTempo` (`rhythm/RhythmViewModel.kt:11156-11161`) : le premier changement fait l'étape, les suivants s'y joignent par `editQuietly`, qui ne retire pas l'étape quand le projet redevient celui d'avant.
 - Acceptation : Si je remets le tempo comme avant dans la feuille, ↶ annule mon geste d'avant.
 - Test rouge : `Cherche18RythmeFeuilleTempoTest#aTempoTriedThenPutBackLeavesNothingToUndo` (témoin : `#control_aTempoChangedInTheSheetIsOneUndo`)
 
 ### C18-rythme-452 (gêne) Allonger la batterie, les notes ou la 303 de la partie qui joue : le morceau passe à la suite à l'ancienne longueur
-- Écran : Rythme, Instruments ou Acide, longueur en mesures ; le morceau joue, « Rester sur ma scène ».
-- Gestes : Morceau A, B, A, B (une mesure chacune), ▶, « Rester sur ma scène », A à l'écran ; pendant la première mesure, passer la batterie (ou les notes, ou la 303) de 1 à 2 mesures.
-- Vu : La frise montre A sur deux mesures, mais B arrive au bout d'une seule. La place dans le morceau saute alors d'une mesure (mesure 3 affichée à la deuxième), et la suite avec elle.
+- Écran : Rythme, Instruments ou Acide, longueur en mesures ; le morceau joue, « rester sur ma partie ».
+- Gestes : Morceau A, B, A, B (une mesure chacune), ▶, « rester sur ma partie », A à l'écran ; pendant la première mesure, passer la batterie (ou les notes, ou la 303) de 1 à 2 mesures. (Avec « suivre le morceau », la retouche allume « ⟳ Partie » : pas de défaut.)
+- Vu : La frise montre A sur deux mesures, mais B arrive au bout d'une seule. À la partie d'après, la place dans le morceau saute d'une mesure (mesure 4 affichée à la troisième).
 - Cause : `setDrumBars` (`rhythm/RhythmViewModel.kt:10922`), `setNoteClipSteps` (:8278) et `setAcidBars` (:10376) n'envoient que le motif ; la fin de la partie, armée avant sur l'ancienne longueur (`stageSongPart`, :4436), n'est pas renvoyée, alors que `setSongRepeats` le fait. Mêmes fonctions que 368 (la voix pas déplacée) et 319 (une seule lecture) : à réparer ensemble, au point commun.
 - Acceptation : Quand j'allonge la partie que j'entends, elle se joue en entier avant la suivante.
 - Tests rouges : `Cherche18RythmePlacePerdueTest#aPartMadeLongerWhileItPlaysIsHeardWhole`, `#aPartMadeLongerByItsNotesWhileItPlaysIsHeardWhole`, `#aPartMadeLongerByIts303WhileItPlaysIsHeardWhole` (témoin : `#control_aPartRepeatedWhileItPlaysIsHeardWhole`)

@@ -1,1 +1,22 @@
-{}
+{
+  "Bleu ciel": "Sky blue",
+  "Orange": "Orange",
+  "Vert": "Green",
+  "Violet": "Purple",
+  "Jaune": "Yellow",
+  "Turquoise": "Turquoise",
+  "Rose": "Pink",
+  "Lavande": "Lavender",
+  "la plus récente": "the latest",
+  "De %1$d à %2$d": "From %1$d to %2$d",
+  "Écrire la mesure": "Type the bar",
+  "Sans limiteur": "No limiter",
+  "Sans limiteur : dans Mix": "No limiter: in Mix",
+  "Réécouter avec le master": "Listen with the master",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "You are listening without the master: the file will go through the master.",
+  "Pad %d de Batterie": "Drums pad %d",
+  "Pad %d du Live": "Live pad %d",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "Live pad %d: what do you put on it?",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "Recorded at %1$s BPM, the song is at %2$s BPM: it no longer lands right on the beat.",
+  "Recaler sur le tempo (%s BPM)": "Fit to the tempo (%s BPM)"
+}

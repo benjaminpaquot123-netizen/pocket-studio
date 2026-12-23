@@ -34,7 +34,7 @@ abstract class C18tDoutesHand(seat: String) : HumanTester(seat) {
     protected fun screen() = "\n${screenRoute()}\n" + screenLines().joinToString("\n")
 
     internal fun seat(device: String = "phone360", font: Int = 100, lang: Lang = Lang.FR, simple: Boolean = true, scene: String? = null, hand: SeatOptions.Hand? = null) {
-        val main = hand?.let { mapOf("main" to it.name.lowercase()) }.orEmpty()
+        val main = hand?.let { mapOf("main" to if (it == SeatOptions.Hand.LEFT) "gauche" else "droite") }.orEmpty()
         val (o, warnings) = SeatOptions.parse(mapOf("lang" to lang.code, "device" to device, "font" to "$font", "mode" to if (simple) "simple" else "pro") + main)
         assertEquals("the seat's options", emptyList<String>(), warnings)
         begin(o)
@@ -110,10 +110,13 @@ abstract class C18tDoutesHand(seat: String) : HumanTester(seat) {
         tap("remix_model_ask_ok")
         act("attends 30")
         act("attends 5")
-        waitFor("the song cut in four") { shown("remix_dest_new") }
-        tap("remix_dest_new")
+        waitFor("the song cut in four") { shown("remix_dest_new") || cutInFour() }
+        if (shown("remix_dest_new")) tap("remix_dest_new")
         act("attends 2")
     }
+
+    /** The song is on the Remix page, cut (« Où la mettre » is not always asked). */
+    protected fun cutInFour() = screenLines().any { "Ma chanson préférée" in it }
 
     protected fun dp(px: Float) = px / compose.density.density
 }

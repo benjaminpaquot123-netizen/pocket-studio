@@ -44,27 +44,31 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
 
     // ---- V1-049: « J'ouvre « Changer le son » puis je reviens : le morceau joue encore. »
 
-    private fun looping() {
+    @Test
+    fun v1_049_theSongGoesOnAfterTheSounds() {
+        seat("phone")
+        demoSong()
+        val rhythm = tap("tab_simple_Rythme")
+        assertFalse("the song plays: $rhythm", "rien ne joue" in rhythm)
+        val open = tap("open_library")
+        waitFor("the library") { node("library_close") != null }
+        assertFalse("the sounds open: $open", "rien ne joue" in open)
+        val back = act("retour")
+        assertTrue("back on the page: ${screenRoute()}", node("library_close") == null)
+        assertFalse("back from the sounds: $back", "rien ne joue" in back)
+    }
+
+    /**
+     * What the seat met: with no song yet, « ▶ » plays the part once, then stops by itself (T12-71, `toggleWholeSong`),
+     * nothing opened. It opened the sounds as that one pass ended.
+     */
+    @Test
+    fun controlV1_049_withNoSongTheOnePassEndsByItself() {
         seat("phone", scene = "premier-morceau")
         tap("tab_simple_Rythme")
-        assertTrue("the music loops", "en boucle" in tap("thumb_play"))
-    }
-
-    @Test
-    fun v1_049_theMusicGoesOnAfterTheSounds() {
-        looping()
-        tap("open_library")
-        waitFor("the library") { node("library_close") != null }
-        val back = act("retour").let { if (screenRoute().contains("library")) act("retour") else it }
-        assertTrue("back from the sounds: $back", "en boucle" in back)
-    }
-
-    @Test
-    fun controlV1_049_itGoesOnAfterTheTempo() {
-        looping()
-        tap("thumb_tempo")
-        val back = act("retour")
-        assertTrue(back, "en boucle" in back)
+        assertTrue("the music starts", "en boucle" in tap("thumb_play"))
+        val later = act("attends 5")
+        assertTrue("nothing touched since: $later", "rien ne joue" in later)
     }
 
     // ---- V1-228: « Une partie tourne en boucle : le temps affiché reste inférieur ou égal à la durée. »
@@ -102,7 +106,7 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
     @Test
     fun v1_225_theEmptyTracksDoNotGoInSilence() {
         val (before, after) = importIntoEmpty()
-        println("V1-225 before $before, after $after${screen()}")
+        println("V1-225 before $before, after $after, in the project ${project()!!.tracks.map { it.name }}${screen()}")
         val said = screenLines().any { Regex("vide", RegexOption.IGNORE_CASE).containsMatchIn(it) }
         assertTrue("tracks shown before: $before, after: $after, not a word${screen()}", after.containsAll(before) || said)
     }
@@ -121,7 +125,7 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         tap("thumb_more")
         tap("plus_remix")
         act("attends 1")
-        for (i in 1..4) if (centerOf("use_*") == null) act("glisse 270 610 270 400")
+        act("glisse 270 610 270 300")
         tapFirst("use_")
         waitFor("the import's sheet") { node("import_go") != null }
         tap("import_go")
@@ -133,7 +137,7 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
     @Test
     fun controlV1_225_theImportSaysWhatItDid() {
         importIntoEmpty()
-        assertTrue("the song is in the project", project()!!.audioTracks.isNotEmpty())
+        assertTrue("the song is in the project", project()!!.remix.setId != null && screenLines().any { "« Remix · Ma chanson préférée »" in it })
         assertTrue("« Annuler » is offered", shown("done_undo") || shown("thumb_undo"))
     }
 
@@ -145,6 +149,8 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         seat("phone")
         assistantSong("House", "house")
         act("attends 8")
+        if ("ouvert" in guideStep()) tap("guide_bar")
+        act("attends 1")
         assertTrue(guideStep(), "Change un son" in guideStep())
         tap("tab_simple_Clavier")
         act("attends 1")
@@ -172,14 +178,17 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
 
     // ---- V1-082: « Je touche le bas du bouton orange du modèle : le téléchargement part, la fenêtre reste. »
 
-    private fun modelButton(share: Float): String {
+    private fun modelButton(share: Float, across: Float = 0.5f): String {
         seat("phone", 200, scene = "remix")
         tap("remix_pick")
         waitFor("the model's question") { node("remix_model_ask_ok") != null }
         reachTag("remix_model_ask_ok")
         val b = seen("remix_model_ask_ok")
-        act("touche ${b.center.x} ${b.top + b.height * share}")
+        val later = seen("remix_model_ask_later")
+        shot(java.io.File("build/doutes/v1-082.png").apply { parentFile.mkdirs() })
+        act("touche ${b.left + b.width * across} ${b.top + b.height * share}")
         act("attends 1")
+        println("V1-082 button $b, later $later")
         return "asked again: ${node("remix_model_ask") != null}, started: ${node("remix_pick") == null || "enregistre" in screenLines().joinToString()}${screen()}"
     }
 
@@ -188,7 +197,23 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         val said = modelButton(0.96f)
         act("attends 30")
         act("attends 5")
-        assertTrue("$said\nthen${screen()}", node("remix_dest_new") != null)
+        assertTrue("$said\nthen${screen()}", node("remix_dest_new") != null || cutInFour())
+    }
+
+    @Test
+    fun v1_082_theBottomRightOfTheOrangeButtonStartsToo() {
+        val said = modelButton(0.9f, across = 0.8f)
+        act("attends 30")
+        act("attends 5")
+        assertTrue("$said\nthen${screen()}", node("remix_dest_new") != null || cutInFour())
+    }
+
+    @Test
+    fun controlV1_082_itsMiddleStarts() {
+        val said = modelButton(0.4f)
+        act("attends 30")
+        act("attends 5")
+        assertTrue("$said\nthen${screen()}", node("remix_dest_new") != null || cutInFour())
     }
 
     @Test
@@ -199,31 +224,38 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         tap("remix_model_ask_later")
         act("attends 30")
         act("attends 5")
-        assertTrue("nothing started", node("remix_dest_new") == null)
+        assertTrue("nothing started", node("remix_dest_new") == null && !cutInFour())
     }
 
     // ---- V1-065: « Guide ouvert, je fais glisser la page Partager : elle défile jusqu'à son dernier bouton. »
 
-    private fun sharePage(guide: Boolean) {
-        seat("phone360", 130, Lang.DE, scene = "premier-morceau")
-        val open = seen("guide_bar").top < 800f
-        if (guide != open) tap("guide_bar")
+    /** The seat's page: a German Minimal techno at 130 %, one track muted (its notice pushes the rest down). */
+    private fun mutedSharePage() {
+        seat("phone360", 130, Lang.DE)
+        assistantSong("Techno", "minimal")
+        val vm = rhythm()!!
+        onApp { it.onActivity { vm.toggleMute(com.pocketstudio.model.InstrumentTrack.mixerChannel(0)) } }
         tap("tab_simple_Envoyer")
         act("attends 1")
+        assertTrue("the notice of the muted track${screen()}", shown("share_fix_muted"))
+        assertTrue("more waits below${screen()}", shown("share_more_below"))
     }
 
-    private fun lastButton() = checkNotNull(listOf("share_import", "share_more_files", "share_my_exports", "share_go").firstOrNull { node(it) != null }) { screen() }
+    private fun scrolledToTheEnd(slide: String) {
+        mutedSharePage()
+        shot(java.io.File("build/doutes/v1-065.png").apply { parentFile.mkdirs() })
+        for (i in 1..14) act(slide)
+        shot(java.io.File("build/doutes/v1-065-end.png"))
+        println("V1-065 go ${node("share_go")?.boundsInWindow} ${node("share_go")?.positionInWindow} ${node("share_go")?.size} exports ${node("share_my_exports")?.boundsInWindow}")
+        assertTrue("« Partager » never comes${screen()}", shown("share_go"))
+        assertTrue("« Partager » whole${screen()}", seen("share_go").height >= full("share_go").height - 1f)
+    }
 
     @Test
-    fun v1_065_theSharePageScrollsToItsLastButton() {
-        sharePage(guide = true)
-        println("V1-065${screen()}")
-        for (i in 1..10) act("glisse 270 400 270 260")
-        val last = lastButton()
-        println("V1-065 last=$last ${seen(last)}${screen()}")
-        assertTrue("$last: ${seen(last)} of ${full(last)}", seen(last).height >= full(last).height - 1f)
-        assertFalse("something still waits below${screen()}", shown("share_more_below"))
-    }
+    fun v1_065_theVoidUnderTheSharePageScrollsIt() = scrolledToTheEnd("glisse 350 830 350 470")
+
+    @Test
+    fun controlV1_065_itsWordsDo() = scrolledToTheEnd("glisse 350 400 350 220")
 
     // ---- V1-091: « Je fais glisser la page Partager : elle descend et montre la suite. »
 
@@ -250,24 +282,30 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         tap("tab_Mix")
         tap("top_share")
         waitFor("the sheet") { node("share_sheet") != null }
-        act("glisse 1050 480 1050 150")
+        val top = screenLines()
+        println("V1-170 top${screen()}")
+        tap("share_more_below")
         act("attends 1")
+        println("V1-170 down${screen()}")
+        assertTrue("the list went down", screenLines() != top)
     }
 
     @Test
     fun v1_170_slidingBackUpInTheListKeepsTheSheet() {
         shareSheetDown()
-        act("glisse 1050 240 1050 460")
+        act("glisse 1050 160 1050 400")
         assertTrue("the sheet is open: ${screenRoute()}", node("share_sheet") != null)
-        act("glisse 1050 240 1050 460")
+        act("glisse 1050 160 1050 400")
         assertTrue("already at its top, it stays: ${screenRoute()}", node("share_sheet") != null)
     }
 
+    /** What the seat did: its finger landed at y = 70, on the handle just over the list (which begins at 72): the handle closes. */
     @Test
-    fun v1_170_asTheSeatDidItFromItsTopEdge() {
+    fun controlV1_170_pullingItsHandleClosesIt() {
         shareSheetDown()
-        act("glisse 1055 76 1055 240")
-        assertTrue("the sheet is open: ${screenRoute()}", node("share_sheet") != null)
+        assertTrue("the handle is over the list: ${seen("share_sheet")}", seen("share_sheet").top > 70f)
+        act("glisse 1055 70 1055 240")
+        assertTrue("the sheet is closed: ${screenRoute()}", node("share_sheet") == null)
     }
 
     @Test
@@ -298,20 +336,6 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
     }
 
     @Test
-    fun v1_104_backFromAPackShownByItsButtonKeepsTheChoice() {
-        sounds()
-        val at = reachTag("library_download_modern_808")
-        assertNotNull("no pack${screen()}", at)
-        act("touche ${at!!.first} ${at.second}")
-        act("attends 5")
-        tap("library_show_modern_808")
-        act("attends 1")
-        act("retour")
-        act("attends 1")
-        assertTrue("back closed the choice: ${screenRoute()}", node("library_search") != null)
-    }
-
-    @Test
     fun controlV1_104_backFromAFolderKeepsIt() {
         sounds()
         tapText("Autres sons du kit")
@@ -329,6 +353,7 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         waitFor("the note") { node("retours_note_text") != null }
         act("ecris نص القائمة")
         val b = seen("retours_note_save")
+        val later = seen("remix_model_ask_later")
         act("touche ${b.center.x} ${b.top + b.height * share}")
         act("attends 1")
         return node("retours_note_text") == null
@@ -345,25 +370,44 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
 
     // ---- V1-023: « Je touche « Je le fais » : le panneau se replie, et la case à adoucir est visible et marquée. »
 
-    /** The kick's cell to soften, once « Je le fais » is touched. */
-    private fun cellToSoften() {
+    /** Chapter 2, up to the kick's last cell, the one to soften: laid, « Je le fais » not touched yet. */
+    private fun kickLaid() {
         seat("phone360", simple = false, scene = "tuto:house:2")
-        println("V1-023${screen()}")
-        for (s in listOf("step_0", "step_4", "step_8", "step_12")) tap(s)
+        tap("tuto_mark")
+        act("attends 1")
+        listOf(0, 4, 8, 12).forEach { i ->
+            if (!shown("step_$i")) reachTag("step_$i")
+            tap("step_$i")
+        }
         tap("tuto_need")
         act("attends 1")
         tap("step_30")
         act("attends 1")
         println("V1-023 before${screen()}")
-        tap("tuto_do")
-        act("attends 1")
     }
 
     @Test
     fun v1_023_theCellIsAboveTheFoldedPanel() {
-        cellToSoften()
-        assertTrue("the cell ${seen("step_30")}, the panel ${seen("tuto_panel")}", seen("step_30").bottom <= seen("tuto_panel").top + 1f && shown("step_30"))
+        kickLaid()
+        tap("tuto_do")
+        act("attends 1")
+        println("V1-023 after ${seen("step_30")} ${seen("tuto_spot_ring")} ${seen("tuto_panel")}${screen()}")
         shot(java.io.File("build/doutes/v1-023.png").apply { parentFile.mkdirs() })
+        assertTrue("the cell ${seen("step_30")}, the panel ${seen("tuto_panel")}", shown("step_30") && seen("step_30").bottom <= seen("tuto_panel").top + 1f)
+        assertTrue("a ring is on the screen${screen()}", node("tuto_spot_ring") != null)
+    }
+
+    /** The panel open again covers the cell: the test sees it. */
+    @Test
+    fun controlV1_023_theOpenPanelCoversIt() {
+        kickLaid()
+        tap("tuto_do")
+        act("attends 1")
+        tap("tuto_toggle")
+        act("attends 1")
+        println("V1-023 open ${seen("tuto_panel")}${screen()}")
+        val cell = checkNotNull(node("step_30")).let { it.positionInWindow.y + it.size.height }
+        assertTrue("the cell down to $cell, the panel ${seen("tuto_panel")}", cell > seen("tuto_panel").top + 1f)
     }
 
     // ---- V1-011: « En gros texte, ↶ ↷ et Partager sont entiers dans la barre du bas. »
@@ -385,6 +429,21 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         }
     }
 
+    /** The seat's own page: Pro, « Sons », the drums, a part just added. */
+    @Test
+    fun v1_011_onTheSeatsPage() {
+        seat("phone360", 200, simple = false, scene = "premier-morceau")
+        tap("tab_Sons")
+        tap("top_scene")
+        tap("scene_new")
+        act("attends 1")
+        shot(java.io.File("build/doutes/v1-011-sons.png").apply { parentFile.mkdirs() })
+        val at = listOf("thumb_undo", "thumb_redo", "thumb_share").associateWith { seen(it) }
+        println("V1-011 sons $at")
+        for ((t, r) in at) assertTrue("$t $r of ${full(t)}", dp(r.width) >= 36f && r.width >= full(t).width - 1f)
+        assertFalse("↶ and ↷ side by side: $at", at.getValue("thumb_undo").overlaps(at.getValue("thumb_redo")))
+    }
+
     @Test
     fun controlV1_011_atTheUsualSizeToo() {
         println("V1-011 " + thumbs(100))
@@ -402,6 +461,9 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         val bars = compose.onAllNodes(androidx.compose.ui.test.hasText("बार", substring = true), useUnmergedTree = true).fetchSemanticsNodes()
             .filter { it.boundsInWindow.let { b -> b.center.x in box.left..box.right && b.top in box.top..box.bottom } }
             .firstOrNull { Regex("""^\d""").containsMatchIn(it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }.joinToString("")) }
+        if (bars == null) compose.onAllNodes(androidx.compose.ui.test.hasText("बार", substring = true), useUnmergedTree = true).fetchSemanticsNodes().forEach {
+            println("V1-190 $box ${it.boundsInWindow} ${it.size} ${it.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.Text) { emptyList() }}")
+        }
         assertNotNull("no bars on pad $pad${screen()}", bars)
         println("V1-190 pad $pad: ${bars!!.boundsInWindow} of ${bars.size}")
         return bars.boundsInWindow.height

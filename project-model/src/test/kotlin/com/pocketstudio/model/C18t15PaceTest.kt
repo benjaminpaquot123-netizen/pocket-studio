@@ -111,4 +111,9 @@ class C18t15PaceTest {
             assertTrue("$pads pads, level $level: $wrong of 500 misjudged", wrong <= 2)
         }
     }
+
+    /** More touches than hits, bounces among them: scored all the same. */
+    @Test
+    fun moreTouchesThanHitsAreScored() =
+        assertEquals(0, paceAt(5, 120.0, 0 to 0L, 0 to 50L, 1 to 500L, 1 to 550L, 0 to 1000L, 2 to 1500L, 2 to 1625L, 2 to 1750L))
 }

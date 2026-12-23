@@ -1,7 +1,7 @@
 # Rapport du lot C18T-58 (correcteur) : import et export MIDI
 
 Branche `eq/c18t-58`, partie de `eq/base-c18t` (ddcdae61) avec `eq/c18t-01` (78d5a841). État : « tenté », jamais « corrigé » (un testeur neuf doit le constater).
-Zones de texte c18t_58 à c18t_91 déclarées d'abord : 2050eff0. Rouges : 33f54729, a8e9ae39, ce9b996f, 0eead244, 7fb69ec7. Verts : 7234da21, d0532ccb, 4c6f84a8, 104a8abc, f48d41cc (les trois derniers corrigent des constats de la relecture). Aucun « déjà fait », aucun « bloqué », aucun texte neuf.
+Zones de texte c18t_58 à c18t_91 déclarées d'abord : 2050eff0. Rouges : 33f54729, a8e9ae39, ce9b996f, 0eead244, 7fb69ec7, 7c5367d5. Verts : 7234da21, d0532ccb, 4c6f84a8, 104a8abc, f48d41cc, c49a32ba (les quatre derniers corrigent des constats de la relecture). Aucun « déjà fait », aucun « bloqué », aucun texte neuf.
 
 | Défaut | État | Preuve (rouge avant, vert après) |
 |---|---|---|
@@ -11,13 +11,13 @@ Zones de texte c18t_58 à c18t_91 déclarées d'abord : 2050eff0. Rouges : 33f54
 | C18-rythme-19 | tenté | C18t58MidiImportTest#importedNotesAreNotArpeggiatedByTheOldTrack |
 | C18-rythme-340 | tenté | C18t58MidiExportTest#aRisingRollRisesInTheFile, aFallingRollEndsAtHalfInTheFile |
 | C18-rythme-341 | tenté | C18t58MidiExportTest#aTripletStaysEvenWithTheSwing, aTripletFromAnOddStepStaysEvenWithTheSwing |
-| C18-rythme-362 | tenté | C18t58MidiExportTest#the808LineOfAPadKeepsItsNotesInTheMidiFile, the808OfAPadPlaysItsTuneOnAFreeChannel |
+| C18-rythme-362 | tenté | C18t58MidiExportTest#the808LineOfAPadKeepsItsNotesInTheMidiFile, the808OfAPadPlaysItsTuneOnAFreeChannel, aBarOfThe808ComesBackAsOneBar, twoHitsOfThe808OnOneTickLeaveTheLaterOne |
 | C18-rythme-20 | tenté | C18t58MidiImportTest#aLastHitSlightlyEarlyIsNotLostOnImport, aHitAHairBeforeTheBarLineIsOnIt, aLastHitOfTheLongestLoopIsKept, aBarEndingOnARollOrASwungHitStaysOneBar, aHandPlayedHitAfterOneOnTheLastStepIsKept, aBarEndingOnALateRollStaysOneBar |
 | C18-rythme-21 | tenté | C18t58MidiImportTest#aNoteStillHeldAtTheEndOfTheTrackIsRead |
 | C18-rythme-342 | tenté | C18t58MidiExportTest#aHitMovedLateIsWrittenLate, aHitMovedEarlyOnAFirstStepIsNotLost |
 | C18-rythme-361 | tenté | C18t58MidiExportTest#the808IsAnnouncedAsABass, anAdded808TrackIsAnnouncedAsABass |
 
-Gardes ajoutées, vertes dès leur écriture : `aHitAHairBeforeTheBarLineIsOnIt` (écrite après la première correction) et `aPadWithItsOwnSoundStaysADrum`.
+Gardes ajoutées, vertes dès leur écriture : `aHitAHairBeforeTheBarLineIsOnIt` (écrite après la première correction), `aPadWithItsOwnSoundStaysADrum` et `twoHitsOfThe808OnOneTickLeaveTheLaterOne`.
 
 Les choix et leurs limites sont dans `docs/decisions/c18t-58.md`. Ce qu'on verra de nouveau : un pad 808 sort du fichier MIDI en piste de notes « 808 », donc réimporté il devient une piste, plus des coups sur le pad.
 
@@ -28,13 +28,18 @@ Les choix et leurs limites sont dans `docs/decisions/c18t-58.md`. Ce qu'on verra
 
 ## Restes, écrits sans les réparer
 
-- Un roulement sur le dernier pas d'une mesure qui n'est pas la dernière donne encore, au réimport, un coup de trop sur le premier temps suivant : c'était déjà le cas avant ce lot.
+- Au réimport, la fin d'un roulement donne un coup de trop sur le pas suivant, sauf au dernier pas de la boucle : c'était déjà le cas avant ce lot.
+- Avec un swing de 0,5 ou plus, les coups des pas impairs reviennent sur le pas suivant : un charleston sur les 16 pas revient avec 9 coups (8 avant ce lot). L'import ne reconnaît pas le swing ; à remettre dans une fiche.
+- Un fichier dont le tout premier événement tombe un cheveu avant une barre commence par une mesure presque vide : c'était déjà le cas.
+- Une ligne de 303 dont le dernier pas est un glissé finit 6 tics après la barre : réimportée, sa boucle est deux fois trop longue, avec une moitié vide. C'était déjà le cas ; à remettre dans une fiche.
+- La 808 réimportée a sa propre longueur de boucle (1, 2, 4, 8 ou 16 mesures) : sur un morceau de 3 mesures, elle se décale de la batterie ; jouée dans la première mesure sur deux seulement, elle revient dans les deux. Nouveau pour la 808, déjà le cas des autres pistes.
+- Un coup de 808 que son retard amène sur la fin du morceau est écrit avec une durée d'un tic, presque muet. Rare.
 - Les notes du canal 10 qu'aucun pad ne joue comptent encore dans la longueur de la boucle : c'était déjà le cas.
 
-## Mesuré, sur f48d41cc
+## Mesuré, sur c49a32ba
 
 - Avant correction, tests du modèle du lot : 27 tests, 20 rouges ; les 7 verts sont les témoins et `aPadWithItsOwnSoundStaysADrum`.
-- `:project-model:test` en entier : 1749 tests, 1 rouge (ci-dessus).
+- `:project-model:test` en entier : 1751 tests, 1 rouge (ci-dessus).
 - Appli, ligne « tests: » : 19 tests, 0 rouge.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 754 tests, 1 rouge (`Tour8KeyboardBigFontTest`), et la partie « langues » rouge à cause des clés orphelines ; code 1.
 - `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.

@@ -1,5 +1,5 @@
 # Relecture neuve du lot C18T-01
-Relu : d963ed8d850aeb3d72782f657d02e386a96d2201
+relu : e04eb92120e1c50f28bd4ad36362f1c36021668a
 
 Deux relecteurs neufs (sous-agents), en lecture seule, sans lancer de test. Le premier a relu a18a0006 : 0 bloquant, 0 grave, 9 constats, tous corrigés, déclarés bloqués (rapport) ou acceptés (`docs/decisions/c18t-01.md`). Le second a relu tout le lot sur fb4e77ae, puis les corrections sur 9bf45c0b, puis les textes sur ed28aad5 et d963ed8d.
 
@@ -27,5 +27,29 @@ Deux relecteurs neufs (sous-agents), en lecture seule, sans lancer de test. Le p
 ## Pas vérifié
 
 Les traductions par des natifs ; le rendu sur un téléphone ; les captures du Guide après a18a0006.
+
+## Relecture du 2026-12-23 : la ligne « fichiers: » du rapport
+
+Relecteur neuf, en lecture seule. Tête lue : e04eb921. Depuis d963ed8d, trois commits (78d5a841, 7a59c3ee, e04eb921) : une seule ligne du rapport, « fichiers: », et cette relecture. Aucun code n'a bougé depuis 9bf45c0b.
+
+Vérifié :
+
+- Les 812 fichiers hors `docs/` changés par les commits du lot (563d42d3 à 9bf45c0b, sans les fusions) sont tous couverts par la ligne ; chacun de ses 15 éléments couvre au moins un fichier changé, rien en trop.
+- `i18n/*/c18t_*.json` : 563d42d3 crée 798 fichiers vides (57 zones, 14 langues) et les déclare dans `I18n.kt`. Seul `c18t_01.json` est rempli ensuite ; c18t_02 à c18t_57 sont toujours vides (`{}`) dans les 14 langues, soit 784 fichiers.
+- `c18t_01.json` : les mêmes 17 clés dans les 14 langues, aucune traduction vide, mêmes emplacements (`%s`, `%1$s`…) que le français.
+- Constats anciens non résolus (2, 3, 5, 7, « Bloqué » du rapport) : textes mal cités ou noms de pad, sans plantage ni perte de données. Aucun n'est bloquant ni grave.
+
+Bloquant : aucun. Grave : aucun.
+
+Constats mineurs :
+
+10. Mineur, à savoir. Le motif `c18t_*.json` couvre aussi les zones des autres lots C18T : la garde des fichiers ne verrait pas ce lot écrire dans l'une d'elles. Aujourd'hui il n'y a écrit que des fichiers vides.
+11. Mineur, à savoir. `WizardMix.kt:83` reconnaît la cymbale de l'assistant à son nom, devenu « Cymbale » : un son de pack nommé exactement « Cymbale » verrait son niveau réglé comme elle (avant, c'était un son nommé « Ride »). Ni le rapport ni les décisions ne le disent. Lu dans le code, non joué.
+12. Mineur, à faire. `eq/c18t-10` est empilé sur 78d5a841, pas sur la tête actuelle : il doit fusionner la nouvelle tête (règle du relais), même si seuls des textes ont changé.
+13. Moyen, à savoir avant l'entrée. Le commit des zones est recopié sous d'autres sha dans d'autres branches C18T (`eq/c18t-02` : 7c785905). `scripts/bench/lots-ouverts.sh c18t --branche eq/c18t-01 --base b0c09aeb4f` sort en erreur (`I18n.kt` touché par c18t-01 et c18t-02), et une fusion d'essai avec `origin/eq/c18t-02` donne 14 conflits, un par langue, tous dans `c18t_01.json` : garder la version de ce lot (17 clés), sinon ses textes restent en français. Ce n'est pas un défaut du code du lot. Les autres branches C18T n'ont pas été essayées.
+
+Toujours pas vert : `I18nCatalogTest.noTranslationIsLeftUnused` (voir « Pas vert »), à purger à l'entrée du paquet.
+
+Pas vérifié : aucun test, self-test ni pré-vol relancé ; les chiffres du rapport ne sont pas rejoués ; la qualité des traductions ; rien sur un téléphone.
 
 Verdict : 0 bloquant, 0 grave

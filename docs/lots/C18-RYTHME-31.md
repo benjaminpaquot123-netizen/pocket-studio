@@ -2,7 +2,7 @@
 
 Rôle : CORRECTEUR. Branche `eq/c18-rythme-31`, partie de l'intégration `ccr-80af1a1b-mn0wec` du moment.
 Règles : `CLAUDE.md`, puis `docs/audits/ultra/EN-COURS.md`. Préfixes : A/ = `app/src/main/java/com/pocketstudio/app/`, T/ = `app/src/test/java/com/pocketstudio/app/`, PM/ = `project-model/src/main/kotlin/com/pocketstudio/model/`, RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`. Les lignes citées sont celles du code figé `3d7ac8d15d30e19d5bdab0566cf1ba6e2700f160` : les retrouver par le nom de la fonction.
-Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (42b1b6394) et partir d'eux.
+Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (bd8300389) et partir d'eux.
 **Après :** C18-RYTHME-3 (fichiers communs) ; C18-RYTHME-30 (fichiers communs) ; REP-APPROOT (AppRoot) ; REP-ECOUTE (Project) ; REP-GUIDE (SoundLibraryViewModel) ; REP-MIX (RhythmScreen) ; REP-MORCEAU (Scenes) ; REP-MOTS (RhythmScreen) ; REP-RVM (RhythmViewModel) ; REP-T17-ANNULER (RhythmViewModel, AppRoot) ; REP-T17-FEUILLES (AppRoot, Scenes) ; REP-T17-PARTAGE (RhythmViewModel) ; REP-T17-PRISES (RhythmViewModel) ; REP-T17-REPRISE (AppRoot) ; REP-T17-RETOUR (AppRoot) ; REP-T17-SONS (SoundLibraryViewModel) ; REP-TUTO-3 (RhythmScreen). Un lot déjà entré ne compte plus.
 
 ## Défauts, dans l'ordre (rejouer d'abord : vert d'emblée = « déjà fait », avec le test en preuve)
@@ -21,7 +21,7 @@ Tests rouges déjà écrits : fusionner d'abord `origin/eq/cherche-rythme` (42b1
 Détail (écran, gestes, ce qu'on voit) et témoins verts : `docs/audits/ultra/cherche-18/rythme.md` (chercher le numéro).
 
 ## Fichiers permis
-`app/src/main/java/com/pocketstudio/app/rhythm/{RhythmViewModel,RhythmScreen}.kt` ; `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt` ; `mixer/QuickFx.kt` ; `library/SoundLibraryViewModel.kt` ; `project-model/src/main/kotlin/com/pocketstudio/model/{Scenes,StudioDrums,FxPresets,Project}.kt`
+`app/src/main/java/com/pocketstudio/app/rhythm/{RhythmViewModel,RhythmScreen}.kt` ; `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt` ; `app/src/main/java/com/pocketstudio/app/mixer/QuickFx.kt` ; `app/src/main/java/com/pocketstudio/app/library/SoundLibraryViewModel.kt` ; `project-model/src/main/kotlin/com/pocketstudio/model/{Scenes,StudioDrums,FxPresets,Project}.kt`
 Neufs : tests `C18Rythme31*Test.kt` ; textes `project-model/src/main/resources/i18n/*/c18_rythme_31.json` (14 langues ; zone à déclarer par le chef dans `I18n.kt` avant l'ouverture) ; `docs/decisions/c18-rythme-31.md` ; `docs/audits/ultra/c18-rythme-31-rapport.md` et `docs/audits/ultra/c18-rythme-31-relecture.md`.
 ## Interdits
 Tout autre fichier, d'abord `TopBar.kt`, `Spaces.kt`, `I18n.kt`, `scripts/ci/shards.py`, et les tests `Cherche18Rythme*` (on les rend verts, on ne les change pas). Pas de PR, rien sur l'intégration ni `main`, `git add` par chemin, aucun audio ni chanson, aucun test sauté, aucun test neuf qui hérite de `HumanTester`.

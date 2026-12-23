@@ -303,6 +303,11 @@ object MidiFile {
                     else -> throw IOException(tr("événement MIDI inconnu"))
                 }
             }
+            // A note the track never closes is held to the track's end (a sixteenth at least, to be heard).
+            open.forEach { (key, note) ->
+                val start = scale(note.first, division)
+                notes += MidiNote(key / 128, key % 128, start, maxOf(NoteClip.TICKS_PER_STEP, scale(tick, division) - start), note.second)
+            }
             r.pos = end
         }
         return Content(notes.sortedWith(compareBy({ it.start }, { it.pitch })), tempo)
@@ -311,26 +316,37 @@ object MidiFile {
     private fun scale(tick: Long, division: Int) = (tick * PPQ / division).coerceAtMost(Int.MAX_VALUE / 2L).toInt()
 
     /**
-     * Puts imported notes into the project's current scene: channel 10 onto the drum pads (up to
-     * 4 bars, nearest sixteenth), every other channel into the piano roll (up to 8 bars). The
-     * tempo follows the file when it has one.
+     * Puts imported notes into the project's current scene: channel 10 onto the drum pads (nearest
+     * sixteenth), every other channel into the piano roll, each in a loop of whole bars of the
+     * project's time signature (16 bars of 4/4 at most). All of them start on the bar of the file's
+     * first event, so the parts stay in time with each other. The tempo follows the file when it has one.
      */
     fun importInto(project: Project, content: Content): Project {
         val step = NoteClip.TICKS_PER_STEP
         val melodic = content.notes.filter { it.channel != DRUM_CHANNEL }
         val drumHits = content.notes.filter { it.channel == DRUM_CHANNEL }
+        val perBar = project.stepsPerBar
+        fun barOf(notes: List<MidiNote>) = notes.minOf { it.start } / (perBar * step) * (perBar * step)
+        val origin = if (content.notes.isEmpty()) 0 else barOf(content.notes)
+        // A part that only enters after the longest loop would be empty: it starts on its own bar instead.
+        fun originOf(part: List<MidiNote>, maxSteps: Int) =
+            if (part.minOf { it.start } - origin < maxSteps * step) origin else barOf(part)
         var p = project
         if (melodic.isNotEmpty()) {
-            val first = melodic.minOf { it.start } / (16 * step) * (16 * step)  // keep the bar position
+            // One, two, four… bars (as the piano roll's lengths), else as many whole bars as fit.
+            val mostBars = NoteClip.MAX_STEPS / perBar
+            val lengths = (generateSequence(1) { it * 2 }.takeWhile { it < mostBars } + mostBars).map { it * perBar }.toList()
             // One channel per instrument track: the first channel on the first track, the others on
             // new tracks (as long as there is room), all starting on the same bar.
             melodic.groupBy { it.channel }.toSortedMap().entries.forEachIndexed { i, (channel, group) ->
+                val first = originOf(group, lengths.last())
                 val lastEnd = group.maxOf { it.start + it.length } - first
-                val steps = NoteClip.LENGTHS_IN_STEPS.firstOrNull { it * step >= lastEnd } ?: NoteClip.MAX_STEPS
+                val steps = lengths.firstOrNull { it * step >= lastEnd } ?: lengths.last()
                 val notes = group.map { Note(it.start - first, it.length, it.pitch, it.velocity / 127f) }
                     .filter { it.start < steps * step }
                 if (i == 0) {
-                    p = p.copy(synthNotes = p.synthNotes.copy(steps = steps, notes = notes, hidden = emptyList()).sanitized())
+                    // The old track's arpeggio or strum is not the file's: its notes play as written.
+                    p = p.copy(synthNotes = p.synthNotes.copy(steps = steps, notes = notes, hidden = emptyList(), performance = Performance()).sanitized())
                 } else {
                     val next = p.addTrack("Canal ${channel + 1}") ?: return@forEachIndexed
                     val t = next.tracks.first { n -> p.tracks.none { it.id == n.id } }
@@ -339,19 +355,23 @@ object MidiFile {
             }
         }
         if (drumHits.isNotEmpty()) {
-            val first = drumHits.minOf { it.start } / (16 * step) * (16 * step)
-            val lastStep = (drumHits.maxOf { it.start } - first) / step
-            val steps = ((lastStep / 16 + 1) * 16).coerceIn(DrumPattern.MIN_STEPS, DrumPattern.MAX_STEPS)
-            var drums = p.drums.copy(steps = steps, lanes = p.drums.lanes.map { it.copy(hits = emptyMap()) })
+            val maxSteps = DrumPattern.MAX_STEPS / perBar * perBar
+            val first = originOf(drumHits, maxSteps)
+            fun stepOf(n: MidiNote) = ((n.start - first).toDouble() / step).roundToInt()
+            // The bars that hold the last hit where it lands: one a hair before a bar line is on it.
+            val steps = ((drumHits.maxOf(::stepOf) / perBar + 1) * perBar).coerceIn(DrumPattern.MIN_STEPS, maxSteps)
+            // Each pad over the whole pattern: a loop of its own, kept, would cut the file's hits.
+            val lanes = p.drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }.toMutableList()
             drumHits.forEach { n ->
                 val lane = padFor(n.pitch) ?: return@forEach
-                val s = ((n.start - first).toDouble() / step).roundToInt()
-                if (s in 0 until steps) {
-                    val l = drums.lanes[lane]
-                    drums = drums.copy(lanes = drums.lanes.toMutableList().also { it[lane] = l.copy(hits = l.hits + (s to Hit(n.velocity / 127f))) })
-                }
+                val s = stepOf(n)
+                val hits = lanes[lane].hits
+                val hit = Hit(n.velocity / 127f)
+                if (s in 0 until steps) lanes[lane] = lanes[lane].copy(hits = hits + (s to hit))
+                // The longest loop is full: a hit only rounded past its end stays on its last step.
+                else if (n.start - first < steps * step && steps - 1 !in hits) lanes[lane] = lanes[lane].copy(hits = hits + (steps - 1 to hit))
             }
-            p = p.copy(drums = drums)
+            p = p.copy(drums = p.drums.copy(steps = steps, lanes = lanes))
         }
         content.tempoBpm?.let { p = p.copy(tempoBpm = it) }
         return p.sanitized()

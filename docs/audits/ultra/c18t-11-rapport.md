@@ -10,6 +10,8 @@ Rouge : « rouge: a song's parts and the import sheet (C18T-11) » (21 tests rou
 - Vu, non pris : un beat dans la brique B seulement, briques décochées ou aucune partie trouvée : le morceau se pose sur la brique A, vide (`withRemixPlaced`, `Remix.kt`, hors liste).
 - Trouvé par la relecture, réparé : beat dans la brique A et chanson de plus de 256 mesures, sa fin était coupée ; les briques restent alors cochées d'avance.
 - Vu, non pris (relecture) : une prise au micro n'est pas copiée avec le beat dans les briques faites, et une brique qui n'a qu'une prise passe pour libre (`Scene.isEmpty`, `copySceneTo`, hors liste). Une chanson de plus de 256 mesures, quand il ne reste pas assez de briques libres, est coupée sans que la feuille le dise ; le message d'après le dit.
+- Zones de texte : le commit ad40fb97 est la reprise telle quelle de 563d42d340 (lot C18T-01), demandée par le chef ; il touche `I18n.kt` et des catalogues vides, rien d'autre de ce lot n'y touche.
+- Détails de la relecture, non pris : au bout de la chanson, « − » sur la longueur peut oublier la longueur voulue sans rien changer à l'écran ; aucun test ne garde l'annonce d'une vraie coupe (briques décochées, plus de 256 mesures).
 - Pas de texte neuf, donc aucune clé orpheline et pas de `c18t_11.json` rempli.
 
 Vérifications, sur 52c9d8b9 : `:project-model:test` entier et tests ciblés de l'appli, 1765 tests, 0 rouge, 3 sautés ; `garde-transverse.sh` vert (48 classes, 754 tests) ; `selftest.sh` vert (391 verts, 0 rouge, 168 sautés). Captures de la feuille d'import regardées entières, non commitées.
@@ -34,13 +36,15 @@ chemin: Remix > Mettre dans mon projet > Seulement un passage, 3/4 | test: C18t1
 chemin: Remix > Mettre dans mon projet > Seulement un passage, longueur | test: C18t11SheetTest#aPassageNeverAsksForMoreBarsThanTheSongHasLeft
 chemin: Remix > Mettre dans mon projet > Seulement un passage, De la mesure | test: C18t11SheetTest#backFromTheEndTheStartsAreTheSameAsOnTheWay
 
-## Corrigés à rejouer
+## À constater par un testeur neuf
+
+« moyen » = gêne et « mineur » = détail de la fiche. Les lignes « corrige: » suivent le format du portail ; l'état reste « tenté ».
 
 corrige: C18-remix-97 | gravité: grave | rejeu impossible : aucun rejeu du banc n'importe une chanson séparée ; gardé par C18t11BeatTest
-corrige: C18-remix-114 | gravité: gêne | gardé par C18t11SongEndTest
-corrige: C18-remix-113 | gravité: gêne | gardé par C18t11SongEndTest
-corrige: C18-remix-27 | gravité: gêne | gardé par C18t11SheetTest
-corrige: C18-remix-187 | gravité: détail | la feuille seulement ; gardé par C18t11SheetTest
-corrige: C18-remix-38 | gravité: détail | gardé par C18t11SheetTest
-corrige: C18-remix-184 | gravité: détail | gardé par C18t11SheetTest
-corrige: C18-remix-115 | gravité: détail | gardé par C18t11SongEndTest
+corrige: C18-remix-114 | gravité: moyen | rejeu impossible : aucun rejeu du banc n'importe une chanson séparée ; gardé par C18t11SongEndTest
+corrige: C18-remix-113 | gravité: moyen | rejeu impossible : aucun rejeu du banc n'importe une chanson séparée ; gardé par C18t11SongEndTest
+corrige: C18-remix-27 | gravité: moyen | rejeu impossible : aucun rejeu du banc n'importe une chanson séparée ; gardé par C18t11SheetTest
+corrige: C18-remix-187 | gravité: mineur | rejeu impossible : aucun rejeu du banc n'importe une chanson séparée ; la feuille seulement ; gardé par C18t11SheetTest
+corrige: C18-remix-38 | gravité: mineur | rejeu impossible : aucun rejeu du banc n'importe une chanson séparée ; gardé par C18t11SheetTest
+corrige: C18-remix-184 | gravité: mineur | rejeu impossible : aucun rejeu du banc n'importe une chanson séparée ; gardé par C18t11SheetTest
+corrige: C18-remix-115 | gravité: mineur | rejeu impossible : aucun rejeu du banc n'importe une chanson séparée ; gardé par C18t11SongEndTest

@@ -165,6 +165,8 @@ class C18t38GrilleTest {
                     p = song.copy(liveQuantum = bars, liveQuantumFine = fine)
                     compose.waitForIdle()
                     if (there("live_quantum") != shown) wrong += "${l.code} $bars/$fine: ${if (shown) "gone" else "back"}"
+                    val panel = compose.onNodeWithTag("live_panel").getBoundsInRoot()
+                    if (panel.bottom - panel.top < 264.dp) wrong += "${l.code} $bars/$fine: the panel is ${panel.bottom - panel.top} high"
                     val f = compose.onNodeWithTag("live_row_5").getBoundsInRoot()
                     if (f.bottom - f.top < 29.5.dp) wrong += "${l.code} $bars/$fine: row F is ${f.bottom - f.top} high"
                 }

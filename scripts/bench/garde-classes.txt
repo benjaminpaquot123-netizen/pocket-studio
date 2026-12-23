@@ -25,4 +25,5 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.CaptureMatrixPhone411Test
 *.CaptureMatrixPhoneLandTest
 *.CaptureMatrixTablet8Test
+*.CaptureMatrixBigFontTest
 *.CaptureMatrixTablet11LandTest

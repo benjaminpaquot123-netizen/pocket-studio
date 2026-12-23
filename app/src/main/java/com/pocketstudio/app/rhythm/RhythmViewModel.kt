@@ -179,10 +179,14 @@ import com.pocketstudio.model.acidKnobsDriven
 import com.pocketstudio.model.automationBefore
 import com.pocketstudio.model.songStepOf
 import com.pocketstudio.model.takeStart
+import com.pocketstudio.model.PunchIn
+import com.pocketstudio.model.passageBase
+import com.pocketstudio.model.passageForgets
+import com.pocketstudio.model.withKeptTake
+import com.pocketstudio.model.withPassage
 import com.pocketstudio.model.withTake
 import com.pocketstudio.model.withFirstTakeLevel
 import com.pocketstudio.model.takeForgets
-import com.pocketstudio.model.withTakes
 import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.model.cellHasContent
 import com.pocketstudio.model.exportEndBars
@@ -2237,13 +2241,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun setAudioFadeOut(id: Int, seconds: Float) = editClip(id, "audio-out-$id") { it.copy(fadeOut = seconds) }
     fun clearAudioClip(id: Int) = editAudio(id) { it.copy(clip = null) }
 
-    /** A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts. */
-    private suspend fun putClip(id: Int, pcm: Pcm, name: String, keep: AudioClip? = null) {
+    /** A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts. A take playing there goes to « Prises » (C18-remix-157). */
+    private suspend fun putClip(id: Int, pcm: Pcm, name: String) {
         val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
         padSamples.register(prepared)
         val bars = AudioClip.barsFor(pcm.seconds, project.value.tempoBpm, project.value.beatsPerBar)
-        val clip = (keep ?: AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar)).copy(file = sample.file, name = sample.name, seconds = pcm.seconds)
-        editAudio(id) { it.copy(clip = clip) }
+        val clip = AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar).copy(seconds = pcm.seconds)
+        fun sung(t: AudioTrack) = t.clip?.takeIf { (it.take > 0 || it.bpm > 0.0) && !it.fit && t.frozenFrom == null }
+        val forgotten = if (project.value.audioTracks.any { it.id == id && sung(it) != null }) project.value.passageForgets(id) else null
+        editAudio(id) { t ->
+            val kept = listOfNotNull(sung(t)) + t.otherTakes
+            t.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1))
+        }
+        sayForgotten(forgotten)
         // Long clips weigh tens of MB each: older takes and edits leave memory (Annuler reloads them).
         padSamples.prune(project.value.sampleFiles)
     }
@@ -2508,14 +2518,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         return if (songPart >= 0) TakeAnchor(song = true, from = p.songStepOf(songPart)) else TakeAnchor()
     }
 
-    /**
-     * A punch-in (« Refaire mes. 5-8 »): steps [from] until [until] (of the song for a song clip,
-     * of the scene otherwise) of [clip] are recorded again; the rest of it stays.
-     */
-    private class Punch(val clip: AudioClip, val from: Int, val until: Int)
-
     /** How the take in progress is placed once it ends (see [TakeVault.Request]). */
-    private class TakePlan(val track: Int, val anchor: TakeAnchor, val start: Int, val bpm: Double, val stepsPerBar: Int, val replaces: String? = null, val scene: Int? = null, val punch: Punch? = null)
+    private class TakePlan(val track: Int, val anchor: TakeAnchor, val start: Int, val bpm: Double, val stepsPerBar: Int, val replaces: String? = null, val scene: Int? = null, val punch: PunchIn? = null)
 
     /**
      * « Refaire mes. [fromBar]-[toBar] » on audio track [id]: the song starts from the part holding
@@ -2527,9 +2531,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val p = project.value
         val clip = p.audioTracks.firstOrNull { it.id == id }?.clip ?: return
         if (toBar < fromBar || fromBar < 1 || clip.tempoDiffers(p.tempoBpm)) return
+        if (_audioRecording.value != null) return
         val spb = p.stepsPerBar
+        // C18-remix-111: while the song plays, another part only comes on at the next bar: stopped first.
+        if (NativeEngine.isAvailable) {
+            if (_recording.value) stopRecordingTake()
+            if (_transport.value.playing) togglePlay()
+        }
         if (!clip.song) clip.scene?.takeIf { it != p.scene && it in p.allScenes.indices }?.let { selectScene(it) }
-        recordAudio(id, Punch(clip, (fromBar - 1) * spb, toBar * spb))
+        recordAudio(id, PunchIn(clip, (fromBar - 1) * spb, toBar * spb))
     }
     private var takePlan: TakePlan? = null
     /** The take plays the whole song: the song ends instead of starting over (the take stops there). */
@@ -2542,7 +2552,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun recordAudio(id: Int) = recordAudio(id, null)
 
-    private fun recordAudio(id: Int, punch: Punch?) {
+    private fun recordAudio(id: Int, punch: PunchIn?) {
         if (_audioRecording.value != null) return
         // Audit ultra round 1 (n° 29): never a silent « Enregistrer »: why, and what to do.
         if (!NativeEngine.isAvailable) {
@@ -2565,7 +2575,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val previous = p.audioTracks.firstOrNull { it.id == id }?.clip
         lastRecordTrack = id
         // A punch keeps the whole take from where it began (only its bars are used): nothing cut.
-        val start = if (punch != null) anchor.from else takeStart(previous, anchor)
+        val start = if (punch != null) anchor.from else p.takeStart(previous, anchor, p.scene)
         takePlan = TakePlan(id, anchor, start, p.tempoBpm, p.stepsPerBar, previous?.file, scene = if (anchor.song) null else p.scene, punch = punch)
         _audioRecording.value = AudioRecordingUi(id, waiting = true, song = songPart >= 0)
         viewModelScope.launch {
@@ -2682,12 +2692,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             // A retake that keeps a later start: what was sung before it is cut.
             cutFrames = Math.round((plan.start - plan.anchor.from) * sixteenth).toInt(),
             waiting = waiting,
-            replaces = plan.replaces,
+            // C18-remix-110: the clip as it is now (its sound normalised, another take chosen while singing).
+            replaces = project.value.audioTracks.firstOrNull { it.id == plan.track }?.let { it.clip?.file } ?: plan.replaces,
             scene = plan.scene,
             prerollFrames = takePreroll,
             // Sung ahead of the « 1 »: a song take from its anchor may start up to two beats
             // earlier. A scene clip cannot (before its scene's first step is the previous pass).
-            leadInSteps = if (plan.punch == null && plan.anchor.song && plan.start == plan.anchor.from) minOf(8, plan.start) else 0,
+            leadInSteps = if (plan.punch == null && plan.anchor.song && plan.start == plan.anchor.from) minOf(com.pocketstudio.model.LEAD_IN_STEPS, plan.start) else 0,
+            punch = plan.punch,
         )
     }
 
@@ -2752,7 +2764,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val r = written.await()
             if (r !is TakeVault.Outcome.Saved) dropTrackMadeForTake(made)
             when (r) {
-                is TakeVault.Outcome.Saved -> if (punch != null) placePunch(r, punch, request.bpm) else placeTake(r, request.latencyFrames)
+                is TakeVault.Outcome.Saved -> if (punch != null) placePunch(r, punch) else placeTake(r, request.latencyFrames)
                 TakeVault.Outcome.Nothing -> Unit  // stopped during the count-in: nothing was recorded
                 TakeVault.Outcome.TooShort -> throw UserMessage(tr("La prise est trop courte ou le micro n'a rien donné."))
                 TakeVault.Outcome.Silent -> throw UserMessage(tr("Le micro n'a rien entendu : rapproche-toi et réessaie."))
@@ -2768,19 +2780,18 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun placeTake(r: TakeVault.Outcome.Saved, latencyFrames: Int) {
         // On its track and saved first: whatever fails afterwards (memory for the engine's copy),
         // the take is in the project, and its sound comes back from its file.
-        val forgotten = project.value.takeForgets(r.take)
+        // Whatever was touched on the track while it was sung, it goes there (C18-remix-110).
+        fun onto(p: Project) = r.take.copy(replaces = p.audioTracks.firstOrNull { it.id == r.take.track }?.clip?.file)
+        val forgotten = project.value.let { it.takeForgets(onto(it)) }
         // The track's first take: brought to a usual voice level, « Voix claire » on a bare strip
         // (03 G2; one undo step with the take). A retake keeps the volume chosen.
         val first = project.value.audioTracks.firstOrNull { it.id == r.take.track }?.clip == null
         val gain = if (first) withContext(Dispatchers.Default) { AudioEdits.voiceLevelGain(r.pcm, AudioClip.MAX_GAIN) } else 1f
         val top = session.undoTop
-        session.edit { p -> p.withTake(r.take).let { if (first) it.withFirstTakeLevel(r.take.track, r.take.file, gain) else it } }
+        session.edit { p -> p.withTake(onto(p)).let { if (first) it.withFirstTakeLevel(r.take.track, r.take.file, gain) else it } }
         if (session.undoTop !== top) markTakeStep()
         // The ninth take: the oldest leaves the take picker (its sound waits a week aside; Annuler brings it back).
-        if (forgotten != null) {
-            AppLog.add("Prise : la plus ancienne (${forgotten.file}) quitte les prises gardées")
-            _done.value = tr("Huit prises gardées : la plus ancienne (« %s ») est oubliée. Annuler la ramène.", forgotten.name)
-        }
+        sayForgotten(forgotten)
         AppLog.add("Prise audio : ${"%.1f".format(r.take.seconds)} s, latence compensée ${latencyFrames * 1000 / OfflineExport.SAMPLE_RATE} ms")
         // The waiting note goes only once the project with the take is really on disk.
         if (withContext(NonCancellable) { session.flush() }) {
@@ -2795,45 +2806,66 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         padSamples.prune(project.value.sampleFiles)
     }
 
+    /** The ninth take pushed [forgotten] out of the takes kept. */
+    private fun sayForgotten(forgotten: AudioClip?) {
+        if (forgotten == null) return
+        AppLog.add("Prise : la plus ancienne (${forgotten.file}) quitte les prises gardées")
+        _done.value = tr("Huit prises gardées : la plus ancienne (« %s ») est oubliée. Annuler la ramène.", forgotten.name)
+    }
+
     /**
-     * A punch-in's take: its bars replace the clip's in a new sound file (one undo step); the
-     * clip as it was is kept first in the take picker. The track moved on meanwhile (another
-     * take): placed as a plain take instead.
+     * A punch-in's take: its bars replace the clip's in a new sound file (one undo step), the clip
+     * as it was kept first in the take picker. What was set on the clip meanwhile stays (C18-remix-112);
+     * its sound edited meanwhile, even during the splice, is the one the bars go into (C18-remix-110).
      */
-    private suspend fun placePunch(r: TakeVault.Outcome.Saved, punch: Punch, bpm: Double) {
-        val id = r.take.track
-        val track = project.value.audioTracks.firstOrNull { it.id == id }
-        if (track?.clip?.file != punch.clip.file) {
+    private suspend fun placePunch(r: TakeVault.Outcome.Saved, punch: PunchIn) {
+        val folder = store.folder(projectId)
+        var base = project.value.passageBase(r.take)
+        if (base == null) {
             placeTake(r, 0)
             return
         }
-        val old = punch.clip
-        val rate = OfflineExport.SAMPLE_RATE
-        val perStep = 15.0 / bpm * rate
-        val spliced = withContext(Dispatchers.Default) {
-            val before = padSamples.read(old.file)
-            AudioEdits.punch(
-                before, r.pcm,
-                oldAt = AudioEdits.punchOldAt(old, perStep, rate),
-                newAt = AudioEdits.punchNewAt(old, r.take.start, perStep, rate),
-                from = Math.round(punch.from * perStep), until = Math.round(punch.until * perStep),
-            )
+        while (base != null) {
+            val voice = base
+            val passage = try {
+                withContext(Dispatchers.Default) { AudioEdits.passage(padSamples.read(voice.file), punch, r.pcm, r.take.start, r.take.bpm) }
+            } catch (e: java.io.IOException) {
+                AppLog.add("Prise : la voix à compléter n'a pas pu être relue (${e.message})")
+                null
+            }
+            val top = session.undoTop
+            var forgotten: AudioClip? = null
+            if (passage == null) {
+                // The bars cannot go into the voice: kept on their own in « Prises ».
+                session.edit { it.withKeptTake(r.take) }
+            } else {
+                val (sample, prepared) = withContext(Dispatchers.IO) {
+                    padSamples.add(passage.pcm, voice.name).also {
+                        // The app may close from here on: the next opening knows which sound holds the passage.
+                        PendingTakes.write(folder, r.take.copy(spliced = it.first.file))
+                    }
+                }
+                padSamples.register(prepared)
+                val now = project.value.passageBase(r.take)
+                if (now != null && now.file != voice.file) {
+                    base = now
+                    continue
+                }
+                forgotten = project.value.passageForgets(r.take.track)
+                session.edit { p ->
+                    val onto = p.passageBase(r.take) ?: return@edit p.withTake(r.take)
+                    p.withPassage(r.take, onto, sample.file, passage.pcm.seconds, passage.leadSeconds)
+                }
+            }
+            if (session.undoTop !== top) markTakeStep()
+            sayForgotten(forgotten)
+            base = null
         }
-        val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(spliced, old.name) }
-        padSamples.register(prepared)
-        val top = session.undoTop
-        session.edit { p ->
-            val t = p.audioTracks.firstOrNull { it.id == id } ?: return@edit p
-            if (t.clip?.file != old.file) return@edit p
-            val kept = listOf(old) + t.otherTakes
-            // Round 2, n° 18: the passage sung again is a take of its own, numbered after the others.
-            p.withAudioTrack(t.copy(clip = old.copy(file = sample.file, seconds = spliced.seconds, take = t.nextTake()), previous = kept.first(), older = kept.drop(1)))
-        }
-        if (session.undoTop !== top) markTakeStep()
         AppLog.add("Prise audio : mesures ${punch.from / project.value.stepsPerBar + 1} à ${punch.until / project.value.stepsPerBar} refaites")
         if (withContext(NonCancellable) { session.flush() }) {
-            withContext(Dispatchers.IO) { PendingTakes.remove(store.folder(projectId), r.take.file) }
+            withContext(Dispatchers.IO) { PendingTakes.remove(folder, r.take.file) }
         }
+        reloadMissingSamples()
         pushAudio()
         padSamples.prune(project.value.sampleFiles)
     }
@@ -2868,13 +2900,43 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         dropTrackMadeForTake()
     }
 
-    /** Clip edits: a new sound file each time, so Annuler brings the previous one back. */
-    private fun editClipAudio(id: Int, label: String, keep: AudioClip? = null, transform: (Pcm) -> Pcm) {
-        val clip = project.value.audioTracks.firstOrNull { it.id == id }?.clip ?: return
+    /** Clip edits: a new sound file each time, so Annuler brings the previous one back. [change]: what else moves on the clip. */
+    private fun editClipAudio(id: Int, label: String, change: (AudioClip) -> AudioClip = { it }, transform: (Pcm) -> Pcm) {
+        val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return
+        val clip = track.clip ?: return
         audioJob("$label…") {
             val pcm = withContext(Dispatchers.Default) { transform(padSamples.read(clip.file)) }
-            putClip(id, pcm, clip.name, keep = keep ?: clip)
+            putEdited(track, clip, pcm, change)
         }
+    }
+
+    /**
+     * The edited sound [pcm] of [source], the clip of [touched] when the edit was asked, onto the
+     * track as it is now: what was set meanwhile stays, a take chosen or sung meanwhile stays in
+     * « Prises », a track emptied stays empty (C18-remix-129).
+     */
+    private suspend fun putEdited(touched: AudioTrack, source: AudioClip, pcm: Pcm, change: (AudioClip) -> AudioClip) {
+        val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, source.name) }
+        padSamples.register(prepared)
+        val known = touched.otherTakes.map { it.file }.toSet()
+        session.edit { p ->
+            val t = p.audioTracks.firstOrNull { it.id == touched.id } ?: return@edit p
+            val playing = t.clip ?: return@edit p
+            fun edited(c: AudioClip) = change(c).copy(file = sample.file, seconds = pcm.seconds)
+            if (playing.file == source.file) return@edit p.withAudioTrack(t.copy(clip = edited(playing)))
+            val aside = t.otherTakes.firstOrNull { it.file == source.file } ?: return@edit p
+            if (playing.file in known) {
+                // Another take was chosen: the edit asked for is heard, the one chosen is a touch away.
+                val kept = listOf(playing) + (t.otherTakes - aside)
+                p.withAudioTrack(t.copy(clip = edited(aside), previous = kept.first(), older = kept.drop(1)))
+            } else {
+                // A take sung since: it plays, the edited one waits among the others.
+                val kept = t.otherTakes.map { if (it.file == source.file) edited(it) else it }
+                p.withAudioTrack(t.copy(previous = kept.first(), older = kept.drop(1)))
+            }
+        }
+        pushAudio()
+        padSamples.prune(project.value.sampleFiles)
     }
 
     /**
@@ -2883,7 +2945,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * A new sound file: Annuler brings the old one back.
      */
     fun realignTake(id: Int) {
-        val clip = project.value.audioTracks.firstOrNull { it.id == id }?.clip ?: return
+        val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return
+        val clip = track.clip ?: return
         val bpm = project.value.tempoBpm
         // The stretch is the native library's (a test's command sink has none).
         if (!clip.tempoDiffers(bpm) || !NativeEngine.isNative || _audioRecording.value != null) return
@@ -2893,7 +2956,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val out = withContext(Dispatchers.Default) { NativeEngine.stretchPcm(pcm.data, pcm.channels, Math.round(pcm.frames * ratio), pcm.sampleRate) }
                 ?: throw UserMessage(tr("Cette prise n'a pas pu être recalée (trop courte ou trop longue)."))
             AppLog.add("Piste audio ${id + 1} : recalée de ${clip.bpm.toInt()} à ${bpm.toInt()} BPM")
-            putClip(id, Pcm(out, pcm.channels, pcm.sampleRate), clip.name, keep = clip.copy(bpm = bpm, offsetMs = (clip.offsetMs * ratio).toFloat()))
+            putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate)) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * ratio).toFloat()) }
         }
     }
 
@@ -2905,8 +2968,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val clip = project.value.audioTracks.firstOrNull { it.id == id }?.clip ?: return
         val cut = from.coerceIn(0f, 1f) * clip.seconds
         val p = project.value
-        val keep = clip.afterCutStart(cut, p.tempoBpm, p.sceneSteps(clip.scene ?: p.scene))
-        editClipAudio(id, tr("Découpe"), keep = keep) { AudioEdits.trim(it, from, to) }
+        val steps = p.sceneSteps(clip.scene ?: p.scene)
+        editClipAudio(id, tr("Découpe"), change = { it.afterCutStart(cut, p.tempoBpm, steps) }) { AudioEdits.trim(it, from, to) }
     }
 
     // --- Live playing: velocity, pitch bend, mod wheel, sustain, arpeggiator --------------------

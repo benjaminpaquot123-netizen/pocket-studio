@@ -122,6 +122,7 @@ class C18t13LiveGrilleTest {
             val slot = LiveSlots.of(SongPart.audio(taken()!!.id))!!
             val state = vm.liveGrid.value!!
             assertEquals("the column holding the take plays or waits for brick B: ${state.slots}", 1, state.slots[slot].let { it.pending ?: it.playing })
+            if (vm.transport.value.playing) vm.togglePlay()  // nothing left waiting for its launch line
         } finally {
             com.pocketstudio.engine.NativeEngine.sink = null
         }

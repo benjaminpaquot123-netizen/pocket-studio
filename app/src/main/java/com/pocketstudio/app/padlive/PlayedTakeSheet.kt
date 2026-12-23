@@ -48,7 +48,7 @@ import kotlinx.coroutines.delay
 internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modifier, tight: Boolean = false) {
     val words = when (state) {
         PlayedTakeUi.Ready, is PlayedTakeUi.Done -> tr("Enregistrer ce que je joue")
-        PlayedTakeUi.Armed -> tr("Prêt : ça part à la mesure")
+        PlayedTakeUi.Armed -> tr("Touche un pad, ça part à la mesure")
         is PlayedTakeUi.Recording -> com.pocketstudio.model.i18n.trCount(state.bars, "1 mesure · touche pour finir", "%d mesures · touche pour finir")
         PlayedTakeUi.Ending -> tr("Ça finit à la mesure…")
     }

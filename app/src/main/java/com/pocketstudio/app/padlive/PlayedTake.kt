@@ -5,11 +5,13 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.SampleTask
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -22,7 +24,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicLong
+import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.floor
 
 /** « Enregistrer ce que je joue », as the button shows it. */
 sealed interface PlayedTakeUi {
@@ -89,6 +93,81 @@ class PlayedTake(private val vm: RhythmViewModel) {
     /** The take recorded, waiting for its place, and the tempo it was played at. */
     private var take: Pcm? = null
     private var takeBpm = 0.0
+    private var takeBeats = 4
+    /** The bars of the take armed or recording, counted at the tempo they are played at. */
+    private var count = BarCount(120.0, 4)
+
+    /**
+     * C18-live-77: the beats a take has heard. The tempo can move while it records: each stretch of
+     * sound counts at the tempo it was played at, never the whole take at the last one.
+     */
+    private class BarCount(private var bpm: Double, val beatsPerBar: Int) {
+        /** The stretches heard: frames, and their tempo. */
+        private val parts = ArrayList<Pair<Long, Double>>()
+        private var frames = 0L
+
+        private fun beatsOf(frames: Long, bpm: Double) = frames.toDouble() / ResampleSource.RATE * bpm / 60.0
+
+        /** The tempo changed while it recorded. */
+        val moved: Boolean get() = parts.size > 1
+
+        val beats: Double get() = parts.sumOf { (n, b) -> beatsOf(n, b) }
+        val bars: Double get() = beats / beatsPerBar
+        val seconds: Double get() = frames.toDouble() / ResampleSource.RATE
+        val barSeconds: Double get() = beatsPerBar * 60.0 / bpm
+        /** The most bars a pad holds in this measure (C18-live-76), a take's most otherwise. */
+        val maxBars: Int get() = minOf(MAX_BARS, LivePads.MAX_BEATS / beatsPerBar).coerceAtLeast(1)
+
+        /** [total] frames heard so far, the ones since the last call at the tempo of that call; [next] from now on. */
+        fun heard(total: Long, next: Double) {
+            if (total > frames) {
+                val more = total - frames
+                val last = parts.lastOrNull()
+                if (last != null && last.second == bpm) parts[parts.size - 1] = last.first + more to bpm else parts += more to bpm
+                frames = total
+            }
+            bpm = next.coerceAtLeast(1.0)
+        }
+
+        /** The whole bars heard (the bar line may fall a few frames off; more when the tempo moved: it is read every [POLL_MS]). */
+        fun wholeBars(): Int {
+            val near = if (moved) MOVED_SLACK_BARS else SLACK_SECONDS / barSeconds
+            return floor(bars + near).toInt().coerceAtMost(maxBars)
+        }
+
+        /** The frame bar line [bar] falls on, at most the last one heard. */
+        fun frameOf(bar: Int): Int {
+            val target = bar.toDouble() * beatsPerBar
+            // The end is that bar line, give or take the slack: nothing to cut when the tempo moved.
+            if (moved && abs(beats - target) <= MOVED_SLACK_BARS * beatsPerBar) return frames.toInt()
+            var left = target
+            var at = 0.0
+            for ((n, b) in parts) {
+                val here = beatsOf(n, b)
+                if (here >= left) return Math.round(at + left * 60.0 / b * ResampleSource.RATE).coerceAtMost(frames).toInt()
+                left -= here
+                at += n
+            }
+            return frames.toInt()
+        }
+
+        /** The tempo that makes [bars] bars last [length] frames: the one played, or the mean when it moved. */
+        fun tempoFor(bars: Int, length: Int): Double =
+            if (parts.size == 1) parts[0].second else bars * beatsPerBar * 60.0 * ResampleSource.RATE / length.coerceAtLeast(1)
+    }
+
+    /** V1-098: the limit was said for this take. */
+    private var limitSaid = false
+
+    /** V1-098: the take is about to reach what it can hold: the player hears it before the stop. */
+    private fun sayLimit() {
+        val barSeconds = count.barSeconds
+        val left = minOf((count.maxBars - count.bars) * barSeconds, MAX_SECONDS - count.seconds)
+        if (limitSaid || left > maxOf(LIMIT_NOTICE_SECONDS, barSeconds)) return
+        limitSaid = true
+        val bars = floor(count.bars + left / barSeconds + SLACK_SECONDS / barSeconds).toInt().coerceIn(1, count.maxBars)
+        _message.value = tr("La prise s'arrête bientôt (mesures au plus : %d).", bars)
+    }
 
     /** The button: arms, ends on the bar line, or (armed, nothing heard yet) lets go. */
     fun press() {
@@ -128,15 +207,16 @@ class PlayedTake(private val vm: RhythmViewModel) {
         if (_ui.value == PlayedTakeUi.Armed || _ui.value is PlayedTakeUi.Recording) press()
     }
 
-    private fun framesPerBar(bpm: Double = vm.project.value.tempoBpm): Double =
-        60.0 / bpm.coerceAtLeast(1.0) * vm.project.value.beatsPerBar * ResampleSource.RATE
+    private fun newCount() = vm.project.value.let { BarCount(it.tempoBpm.coerceAtLeast(1.0), it.beatsPerBar.coerceAtLeast(1)) }
 
-    /** LP-45: the bars begun after [frames] (a bar just full is one bar, not two), as the take will say them. */
-    private fun barsBegun(frames: Long): Int = ceil((frames - 1).coerceAtLeast(0) / framesPerBar()).toInt().coerceAtLeast(1)
+    /** LP-45: the bars begun so far (a bar just full is one bar, not two), as the take will say them. */
+    private fun barsBegun(): Int = ceil(count.bars - SLACK_SECONDS / count.barSeconds).toInt().coerceIn(1, count.maxBars)
 
     private fun arm() {
         take = null
-        val seconds = ceil(minOf(MAX_SECONDS.toDouble(), MAX_BARS * framesPerBar() / ResampleSource.RATE)).toInt() + 1
+        count = newCount()
+        limitSaid = false
+        val seconds = ceil(minOf(MAX_SECONDS.toDouble(), count.maxBars * count.barSeconds)).toInt() + 1
         val h = source.start(seconds)
         if (h == 0L) {
             _message.value = tr("Pas assez de mémoire pour enregistrer : ferme d'autres applis et réessaie.")
@@ -150,9 +230,20 @@ class PlayedTake(private val vm: RhythmViewModel) {
             while (true) {
                 val status = source.status(h) ?: break
                 when (status[0].toInt()) {
-                    1 -> if (_ui.value !is PlayedTakeUi.Ending) {
-                        _ui.value = PlayedTakeUi.Recording(barsBegun(status[1]))
-                        hintDone()
+                    // Waiting for its bar line: the tempo and the measure it will start in.
+                    0 -> count = newCount()
+                    1 -> {
+                        count.heard(status[1], vm.project.value.tempoBpm)
+                        if (_ui.value !is PlayedTakeUi.Ending) {
+                            _ui.value = PlayedTakeUi.Recording(barsBegun())
+                            hintDone()
+                            sayLimit()
+                            // The tempo went up: full sooner than the buffer, what comes next would be cut.
+                            if (count.moved && count.bars >= count.maxBars) {
+                                source.stop(h)
+                                _ui.value = PlayedTakeUi.Ending
+                            }
+                        }
                     }
                     2 -> break
                 }
@@ -166,20 +257,22 @@ class PlayedTake(private val vm: RhythmViewModel) {
     private suspend fun collect(h: Long) {
         // Already taken out ([release], [cancel]): freed there.
         if (!handle.compareAndSet(h, 0L)) return
-        val bpm = vm.project.value.tempoBpm
         // Freed even when the screen closes meanwhile (the buffer is native: nothing else would free it).
         val data = withContext(NonCancellable + Dispatchers.IO) { source.finish(h) } ?: FloatArray(0)
-        val perBar = framesPerBar(bpm)
-        val bars = Math.round(data.size / 2 / perBar).toInt().coerceAtMost(MAX_BARS)
+        count.heard(data.size / 2L, vm.project.value.tempoBpm)
+        // Whole bars only: a bar begun and not finished would leave a hole in the loop (C18-live-78).
+        val bars = count.wholeBars()
         if (bars < 1) {
             _ui.value = PlayedTakeUi.Ready
             _message.value = tr("Trop court : joue au moins une mesure.")
             return
         }
-        // Whole bars (ended by the buffer's size, it stops anywhere): cut on the last bar line.
-        val frames = Math.round(bars * perBar).toInt().coerceAtMost(data.size / 2)
+        // Ended by the buffer's size, it stops anywhere: cut on the last bar line.
+        val frames = count.frameOf(bars)
+        val bpm = count.tempoFor(bars, frames)
         take = Pcm(data.copyOf(frames * 2), 2, ResampleSource.RATE)
         takeBpm = bpm
+        takeBeats = count.beatsPerBar
         _ui.value = PlayedTakeUi.Done(bars)
         AppLog.add("Pad Live : prise de $bars mesures à ${"%.1f".format(bpm)} BPM")
     }
@@ -218,9 +311,33 @@ class PlayedTake(private val vm: RhythmViewModel) {
         return all.firstOrNull { p.live.at(it) == null && it / PadLive.PAGE_SIZE !in reserved } ?: all.firstOrNull { p.live.at(it) == null }
     }
 
+    /** C18-live-85: a name no pad, brick, take or audio track has. */
     private fun takeName(): String {
-        val names = vm.project.value.live.all.mapNotNull { it?.name }.toSet()
+        val p = vm.project.value
+        val names = HashSet<String>()
+        p.live.all.mapNotNullTo(names) { it?.name }
+        for (t in p.audioTracks) {
+            names += t.name
+            t.mapTakes { c -> names += c.name; c }
+        }
         return (1..999).map { tr("Ma prise %d", it) }.first { it !in names }
+    }
+
+    /** Gives the take [pcm] of [bars] bars back when it could not be written, unless another one took its place, and says so. */
+    private fun keeper(pcm: Pcm, bars: Int): () -> Unit {
+        val bpm = takeBpm
+        val beats = takeBeats
+        return {
+            if (take == null && _ui.value == PlayedTakeUi.Ready) {
+                take = pcm
+                takeBpm = bpm
+                takeBeats = beats
+                _ui.value = PlayedTakeUi.Done(bars)
+                _message.value = tr("Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.")
+            } else {
+                _message.value = tr("Le fichier n'a pas pu être créé.")
+            }
+        }
     }
 
     /**
@@ -237,12 +354,25 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val bars = (_ui.value as? PlayedTakeUi.Done)?.bars ?: return false
         val name = takeName()
         val bpm = takeBpm
+        val beats = (bars * takeBeats).coerceIn(1, LivePads.MAX_BEATS)
+        val back = keeper(pcm, bars)
         take = null
         _ui.value = PlayedTakeUi.Ready
         vm.viewModelScope.launch {
-            val (sample, prepared) = withContext(Dispatchers.IO) { vm.padSamples.add(pcm, name) }
+            // C18-live-75: a full phone cannot write it: said, and the take waits again.
+            val (sample, prepared) = try {
+                withContext(Dispatchers.IO) { vm.padSamples.add(pcm, name) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                AppLog.add("Pad Live : prise non écrite (${e.message ?: e.javaClass.simpleName})")
+                back()
+                return@launch
+            } catch (e: OutOfMemoryError) {
+                back()
+                return@launch
+            }
             vm.padSamples.register(prepared)
-            val beats = (bars * vm.project.value.beatsPerBar).coerceIn(1, LivePads.MAX_BEATS)
             vm.session.edit { q -> q.copy(live = q.live.withAt(target, LiveClip(sample.file, name, beats, oneShot = false, bpm = bpm).sanitized())) }
             vm.pushLive()
             _message.value = tr("Ta prise est sur le pad %1\$s%2\$d.", PadLive.PAGE_NAMES[PadLive.pageOf(target)], target % PadLive.PAGE_SIZE + 1)
@@ -258,17 +388,25 @@ class PlayedTake(private val vm: RhythmViewModel) {
     /** The take in a brick of the Live grid (the scene shown, on a free audio track): one undo step. */
     fun placeInBrick(): Boolean {
         val pcm = take ?: return false
+        val bars = (_ui.value as? PlayedTakeUi.Done)?.bars ?: return false
         val p = vm.project.value
         val name = takeName()
         val before = p.audioTracks.mapNotNull { it.clip?.file }.toSet()
         if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, name, known = takeBpm)) return false
+        val back = keeper(pcm, bars)
         take = null
         _ui.value = PlayedTakeUi.Ready
         val said = tr("Ta prise est dans une brique du Live (Plus › Briques).")
         _message.value = said
         // LP-40-SUITE: undone (or emptied, or never placed), the take is in no brick: its word goes with it.
         vm.viewModelScope.launch {
-            vm.sampleTask.first { it !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+            if (vm.sampleTask.first { it !is SampleTask.Busy } is SampleTask.Failed) {
+                // C18-live-75: not written, so in no brick: the take waits again, in our words.
+                vm.dismissSampleError()
+                _message.compareAndSet(said, null)
+                back()
+                return@launch
+            }
             val file = vm.project.value.audioTracks.mapNotNull { it.clip }.firstOrNull { it.name == name && it.file !in before }?.file
             combine(vm.project, _message) { q, shown -> shown != said || q.audioTracks.none { it.clip != null && it.clip?.file == file } }.first { it }
             _message.compareAndSet(said, null)
@@ -284,5 +422,11 @@ class PlayedTake(private val vm: RhythmViewModel) {
         const val MAX_BARS = 16
         const val MAX_SECONDS = 60
         private const val POLL_MS = 40L
+        /** A bar line this close is reached: a few frames of rounding, never a hole one can hear. */
+        private const val SLACK_SECONDS = 0.005
+        /** The same when the tempo moved during the take (read every [POLL_MS]), in bars. */
+        private const val MOVED_SLACK_BARS = 0.1
+        /** V1-098: the limit is said this long before the take reaches it (a bar at least). */
+        private const val LIMIT_NOTICE_SECONDS = 8.0
     }
 }

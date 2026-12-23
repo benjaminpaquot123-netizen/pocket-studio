@@ -1,1 +1,7 @@
-{}
+{
+  "La prise s'arrête bientôt (mesures au plus : %d).": "سيتوقف التسجيل قريبًا (المازورات على الأكثر: %d).",
+  "Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.": "تسجيلك محفوظ لديك لكنه لم يُكتب بعد: أفرغ مساحة على الجهاز ثم أعد المحاولة.",
+  "Touche un pad, ça part à la mesure": "المس وسادة: يبدأ عند المازورة",
+  "Pads sans leur son : %s. Les autres pistes sont prêtes.": "أزرار بلا صوتها: %s. المسارات الأخرى جاهزة.",
+  "L'appareil est plein : libère de la place, puis réessaie.": "الجهاز ممتلئ: أفرغ مساحة ثم أعد المحاولة."
+}

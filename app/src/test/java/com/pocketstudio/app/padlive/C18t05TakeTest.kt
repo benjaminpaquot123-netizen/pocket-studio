@@ -185,7 +185,7 @@ class C18t05TakeTest {
         settle()
         assertTrue("still running: ${vm.padLive.played.ui.value}", vm.padLive.played.ui.value is PlayedTakeUi.Recording)
         val said = vm.padLive.played.message.value
-        assertTrue("the limit before the stop: $said", said != null && "15 mesures" in said)
+        assertTrue("the limit before the stop: $said", said != null && "mesures au plus : 15" in said)
         vm.padLive.played.messageShown()
         settle()
         assertEquals("said once", null, vm.padLive.played.message.value)
@@ -204,7 +204,9 @@ class C18t05TakeTest {
         waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
         settle()
         val said = vm.padLive.played.message.value
-        assertTrue("$said", said != null && "12 mesures" in said)
+        assertTrue("$said", said != null && "mesures au plus : 12" in said)
+        recorder.state = 2
+        waitFor("the take") { vm.padLive.played.ui.value is PlayedTakeUi.Done }
     }
 
     /** Two bars at 100 then two at 150: four bars, all their sound, looping at a tempo that fits it. */
@@ -230,5 +232,39 @@ class C18t05TakeTest {
         val clip = vm.project.value.live.at(0)!!
         assertEquals(16, clip.beats)
         assertEquals("its beats fill its sound", all / 48_000.0, clip.beats * 60.0 / clip.bpm, 0.01)
+    }
+
+    /** The tempo pushed up during the take: it ends once the pad's bars are full, not a minute later. */
+    @Test
+    fun aFasterTempoEndsTheTakeAtItsLastBar() {
+        val recorder = Recorder(48_000)
+        val vm = live(bpm = 100.0)
+        vm.padLive.played.sourceForTest = recorder
+        vm.padLive.played.press()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        vm.setTempo(200.0)
+        settle()
+        recorder.frames = 22 * 48_000
+        waitFor("the take, not stopped by hand") { vm.padLive.played.ui.value is PlayedTakeUi.Done }
+        assertEquals(PlayedTakeUi.Done(16), vm.padLive.played.ui.value)
+    }
+
+    /** The same full phone for « dans une brique »: the take waits again, in the same words. */
+    @Test
+    fun aFullPhoneDoesNotLoseTheTakePutInABrick() {
+        val recorder = Recorder(4 * 4 * 48_000 / 2)
+        val vm = live(bpm = 120.0)
+        vm.padLive.played.sourceForTest = recorder
+        record(vm, recorder)
+        vm.padLive.played.messageShown()
+        val samples = File(File(File(app.filesDir, "projects"), vm.projectId), "samples")
+        samples.deleteRecursively()
+        samples.parentFile?.mkdirs()
+        samples.writeText("not a folder")
+        assertTrue(vm.padLive.played.placeInBrick())
+        waitFor("said") { vm.padLive.played.message.value?.contains("gardée") == true }
+        assertEquals(PlayedTakeUi.Done(4), vm.padLive.played.ui.value)
+        assertTrue(vm.project.value.audioTracks.none { it.clip != null })
     }
 }

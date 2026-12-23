@@ -52,6 +52,8 @@ corrige: C18-remix-140 | gravité: moyen
 corrige: C18-remix-23 | gravité: mineur
 corrige: C18-remix-200 | gravité: mineur
 
+Dans « fichiers: », `I18n.kt` et les zones `c18t_01` à `c18t_57` viennent du commit de déclaration `6418ac55` (lot C18T-01), repris tel quel ; ce lot n'écrit que `c18t_03.json`.
+
 ## Déjà faits
 Aucun : les 14 tests étaient rouges.
 
@@ -67,8 +69,8 @@ Aucun : les 14 tests étaient rouges.
 ## Restes mineurs
 - Case Remix d'avant ce lot, coupée en 3/4 : le son garde sa vitesse, mais l'anneau de position et la durée d'enregistrement de Pad live comptent quatre temps (`slotLoopSteps`, `Live.kt`, hors liste) jusqu'à la prochaine coupe. Sans tempo connu, elle est lue comme en quatre temps.
 - C18-remix-200 : le message dit le nom du bout. La grille du Live, elle, n'écrit que la piste et son numéro : un bout nommé à l'atelier (« Voix · Phrase 3 ») s'y lit « Voix · 1 ». La phrase de la fiche (« Voix 2 ») est tenue pour un passage non rangé.
-- C18-remix-208 : la phrase est prouvée dans `project-model` seulement. Quand il n'y a pas de morceau, `RhythmViewModel.kt` (interdit) compte encore les pistes muettes.
-- C18-remix-204 : prouvé avec un moteur simulé et la lecture du plafond dans `JniBridge.cpp` ; l'extrait réel à travers JNI n'est pas joué. Au-delà de dix minutes, il est encore coupé sans un mot. Pas de test du moteur ajouté : ce plafond est dans la partie Android.
+- C18-remix-208 : la phrase est prouvée dans `project-model` seulement. Quand il n'y a pas de morceau, `RhythmViewModel.kt` (interdit) compte encore les pistes muettes, tant qu'une piste au moins s'entend.
+- C18-remix-204 : prouvé avec un moteur simulé et la lecture du plafond dans `JniBridge.cpp` ; l'extrait réel à travers JNI n'est pas joué, ni un passage à la fois long et étiré. Au-delà de dix minutes, il est encore coupé sans un mot. Pas de test du moteur ajouté : ce plafond est dans la partie Android.
 - Bout mis à jour sur un pad, puis « Annuler » : le bout ne reconnaît plus son pad et demande où se poser. Rien n'est perdu.
 - C18-remix-11 : un bout posé depuis la bibliothèque ne note pas son fichier ; le nom décide alors, et un autre son du même nom serait remplacé par « Mettre à jour » (la flèche retour le remet). Dans l'autre sens, un bout reposé par la bibliothèque sur son pad n'y est plus reconnu : l'appli demande.
 - C18-remix-204 : un passage prend environ 23 Mo par minute. Si la mémoire manque pendant la lecture de la copie au tempo, `RhythmViewModel.kt` (interdit) relirait la chanson non étirée. Lu dans le code, non reproduit ; mécanisme ancien, plus atteignable avec le nouveau plafond.
@@ -80,8 +82,10 @@ Aucun : les 14 tests étaient rouges.
 - `selftest.sh` (sur `c0b3b619`) : 391 verts, 0 rouge, 168 sautés.
 - `:project-model:test` entier : 1710 tests, 1 rouge, hérité.
 - `garde-transverse.sh` (sur `3da48ea3`) : 754 tests d'interface, 1 rouge hérité ; partie langues rouge pour deux raisons, l'une de ce lot (une clé polonaise en trop, retirée dans `c0b3b619`, langues rejouées avec `project-model`), l'autre héritée.
-- Appli, classes voisines (ligne « tests: ») : vertes. La garde entière n'a pas été rejouée après la retouche du texte polonais.
+- Appli, classes voisines (ligne « tests: ») : 997 tests, 0 rouge, 553 sautés (550 captures, qui ne se jouent qu'avec `verifyRoborazziDebug`, et 3 sièges) ; les 23 tests du lot côté appli ont tous tourné.
+- Ces captures, jouées à part (`verifyRoborazziDebug`) : 562 tests, 8 rouges, les mêmes 8 sur la base `6418ac55`. La garde entière n'a pas été rejouée après la retouche du texte polonais.
 
 ## Ce qui n'est pas vert (hérité, non réparé)
 - `I18nCatalogTest#noTranslationIsLeftUnused` : 7 clés orphelines, aucune de ce lot : cinq dans `home.json`, « Enregistrer les boutons » (`record.json`), « Enregistrer ce que je joue sur la 303 » (`ultra1_export.json`).
 - `Tour8KeyboardBigFontTest#phone360At200` (lot C18T-10).
+- Huit captures de référence en retard, avec des images identiques à l'octet entre la base et ce lot : `cut_bout`, `cut_bout_130`, `cut_bout_landscape`, `stem_board_selection`, `land_stem_board_selection`, `remix_board_button`, `live_remix_cells`, `live_remix_menu`.

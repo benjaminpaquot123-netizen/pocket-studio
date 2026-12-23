@@ -145,19 +145,22 @@ object ChordTrack {
         }
         fun double(clip: NoteClip) = if (sub) clip.copy(notes = StarterWizard.subNotes(clip.notes), hidden = StarterWizard.subNotes(clip.hidden)) else clip
         fun sorted(clip: NoteClip?) = clip?.notes.orEmpty().sortedWith(compareBy({ it.start }, { it.pitch }))
-        fun doubles(bass: NoteClip, own: NoteClip, chords: List<Int>): Boolean {
+        // By how many steps each bar of [own] is away from [bass]; null when it is not its double.
+        fun shifts(bass: NoteClip, own: NoteClip, chords: List<Int>): List<Int>? {
             val pairs = sorted(double(bass)).zip(sorted(own))
-            return bass.steps == own.steps && double(bass).notes.size == own.notes.size && pairs.all { (b, o) -> b.copy(pitch = 0) == o.copy(pitch = 0) } &&
-                pairs.groupBy { (b, _) -> b.start / barTicks(p) }.all { (at, bar) ->
-                    (-6..6).any { k ->
-                        // The Sub always plays in its own low octave, whatever the bass's.
-                        bar.all { (b, o) -> (p.harmony.shiftDiatonic(b.pitch, k, chords[at % chords.size]) - o.pitch).let { if (sub) it % 12 == 0 else it == 0 } }
-                    }
-                }
+            if (bass.steps != own.steps || double(bass).notes.size != own.notes.size || pairs.any { (b, o) -> b.copy(pitch = 0) != o.copy(pitch = 0) }) return null
+            return pairs.groupBy { (b, _) -> b.start / barTicks(p) }.map { (at, bar) ->
+                STEPS_AWAY.firstOrNull { k ->
+                    // The Sub always plays in its own low octave, whatever the bass's.
+                    bar.all { (b, o) -> (p.harmony.shiftDiatonic(b.pitch, k, chords[at % chords.size]) - o.pitch).let { if (sub) it % 12 == 0 else it == 0 } }
+                } ?: return null
+            }
         }
         val bass = p.bassTrackIds().firstOrNull { b ->
-            b != id && follows(p, p.track(b)) && scenes.any { clipOf(it, b)?.notes?.isNotEmpty() == true } &&
-                scenes.indices.all { i -> doubles(clipOf(scenes[i], b) ?: NoteClip(), clipOf(scenes[i], id) ?: NoteClip(), chordsOf(p, i)) }
+            if (b == id || !follows(p, p.track(b))) return@firstOrNull false
+            val away = scenes.indices.map { i -> shifts(clipOf(scenes[i], b) ?: NoteClip(), clipOf(scenes[i], id) ?: NoteClip(), chordsOf(p, i)) ?: return@firstOrNull false }.flatten()
+            // The same octave away all along was put there by hand; in some bars only, the changes of chords did it.
+            away.isNotEmpty() && away.distinct().singleOrNull().let { it == null || it == 0 || it % 7 != 0 }
         } ?: return q
         val out = scenes.map { s ->
             val own = clipOf(s, id)
@@ -165,6 +168,9 @@ object ChordTrack {
         }
         return if (out == scenes) q else p.showing(out, p.scene)
     }
+
+    /** How far several changes of chords in a row can leave a bar from its bass's: the nearest first. */
+    private val STEPS_AWAY = (0..14).flatMap { listOf(it, -it) }.distinct()
 
     private fun withClip(s: Scene, id: Int, clip: NoteClip): Scene =
         if (id == 0) s.copy(synthNotes = clip) else s.copy(trackNotes = s.trackNotes + (id to clip))

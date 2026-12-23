@@ -54,8 +54,15 @@ object DefaultNames {
     /** Names with a time of day: a microphone take ("Prise 21:14"), a pad recorded at the mic ("Micro 21:14:05"). */
     private val TIMED = listOf("Prise %s", "Micro %s")
 
-    /** The parts of a separated song, at the start of a pad cut from it ("Batterie · Da Funk"). */
-    private val STEMS = listOf("Batterie", "Basse", "Autres", "Voix")
+    /**
+     * The parts of a separated song, at the start of a pad cut from it ("Batterie · Da Funk", "Voix 2").
+     * Lot C18T-66 (C18-rythme-299): the third is « Reste » today, « Autres » in older versions. « Reste » is no whole
+     * name of [EXACT]: a track the user called so is never translated; only a pad's « Reste 2 » is ([shownSample]).
+     */
+    private val STEMS = listOf("Batterie", "Basse", "Reste", "Autres", "Voix")
+
+    /** The stems as the versions before the dot named them ([oldStemPad]): never « Reste », a name of the user's then. */
+    private val OLD_STEMS = STEMS - "Reste"
 
     /** A drum kit's 16 pads, in pad order, at the end of a pad's sound loaded from a kit ("Standard · Caisse"). */
     val KIT_PADS = listOf(
@@ -87,7 +94,7 @@ object DefaultNames {
     /** Every French text these names are made of (each one needs its translations). */
     val TEXTS: List<String> get() = EXACT.toList() + NUMBERED + TIMED + STEMS + KIT_PADS + KIT_VOICES + COPY + BEFORE_SESSION + com.pocketstudio.model.i18n.I18n.EVERYDAY.values
 
-    /** The pad's sound cut from the [stem] part (one of "Batterie", "Basse", "Autres", "Voix") of the separated song [song]. */
+    /** The pad's sound cut from the [stem] part (one of "Batterie", "Basse", "Reste", "Voix") of the separated song [song]. */
     fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".take(40)
 
     /**
@@ -96,12 +103,26 @@ object DefaultNames {
      */
     fun oldStemPad(name: String, song: String): String? {
         if (song.isBlank() || name.contains(JOIN)) return null
-        val stem = STEMS.firstOrNull { name == "$it $song".take(40) } ?: return null
+        val stem = OLD_STEMS.firstOrNull { name == "$it $song".take(40) } ?: return null
         return stemPad(stem, song)
     }
 
-    /** The sound of pad [pad] (0..15) loaded from the drum kit [kit] (its preset name, as `tr` knows it). */
-    fun kitPad(kit: String, pad: Int): String = "${kit.take(18)}$JOIN${KIT_PADS[pad]}"
+    /** A pad's sound keeps 40 characters: what the longest pad name leaves to its kit's, the same for the 16 pads. */
+    private val KIT_ROOM = 40 - JOIN.length - KIT_PADS.maxOf { it.length }
+
+    /**
+     * The sound of pad [pad] (0..15) loaded from the drum kit [kit] (its preset name, as `tr` knows it). Lot C18T-66
+     * (C18-rythme-253): a name too long ends with « … » after a whole word, never cut in the middle of one.
+     */
+    fun kitPad(kit: String, pad: Int): String = "${wholeWords(kit, KIT_ROOM)}$JOIN${KIT_PADS[pad]}"
+
+    /** [text] in at most [max] characters: whole, or its first words and « … » (one word too long: its first letters). */
+    private fun wholeWords(text: String, max: Int): String {
+        if (text.length <= max) return text
+        val start = text.takeWhole(max - 1)
+        val words = if (text[start.length].isWhitespace()) start else start.substringBeforeLast(' ', "")
+        return words.trimEnd { !it.isLetterOrDigit() && it != ')' }.ifEmpty { start.trimEnd() } + "…"
+    }
 
     /** The translations (in every language) of the whole names, back to their French. */
     private val fromTranslation: Map<String, String> by lazy {
@@ -126,6 +147,26 @@ object DefaultNames {
             }
         }
 
+    /** The translations (in every language) of the kit's own voices, back to their French; read before « (pad 9) » only. */
+    private val kitFromTranslation: Map<String, String> by lazy {
+        val map = HashMap<String, String>()
+        val words = (KIT_VOICES + KIT_PADS).distinct()
+        Lang.entries.filter { it != Lang.FR }.forEach { lang ->
+            val table = I18n.table(lang)
+            words.forEach { fr -> table[fr]?.takeIf { it.isNotBlank() && it !in words }?.let { map.putIfAbsent(it, fr) } }
+        }
+        map
+    }
+
+    /** « Kick 2 (pad 5) »: a sound put on pad 5 while another pad shows its name (RhythmViewModel.nameOfItsOwn). */
+    private val onItsPad = Regex("""^(.+) \(pad (\d{1,2})\)$""")
+
+    /** A cut of a separated song: « Reste 2 » ([RemixVoice.cutName]). */
+    private val stemCut = Regex("""^(.+) (\d{1,4})$""")
+
+    /** Before the name of a frozen track's audio twin (« ❄ Basse »). */
+    private const val FROZEN = "❄ "
+
     private val trailingNumber = Regex("""^(.+) (\d+)$""")
 
     /** [name] in the interface's language when the app gave it, else as it is; the same in both modes (DIALOG-24). */
@@ -136,6 +177,11 @@ object DefaultNames {
         numbered.forEach { (re, fr) -> re.matchEntire(name)?.groupValues?.get(1)?.toIntOrNull()?.let { return tr(fr, it) } }
         timed.forEach { (re, fr) -> re.matchEntire(name)?.let { return tr(fr, it.groupValues[1]) } }
         copies.forEach { (re, fr) -> re.matchEntire(name)?.let { return tr(fr, shown(it.groupValues[1])) } }
+        // Lot C18T-66 (C18-rythme-304): a frozen track, saved in the language of that moment.
+        if (name.startsWith(FROZEN)) {
+            val base = name.removePrefix(FROZEN)
+            return if (isDefault(base) || shown(base) != base) FROZEN + shown(base) else name
+        }
         // A copy of a default name ("Basse 2"), or "Mon projet 3".
         trailingNumber.matchEntire(name)?.let { m ->
             val (base, n) = m.destructured
@@ -150,22 +196,50 @@ object DefaultNames {
 
     /**
      * A pad's sound as shown: also "Batterie · <song>" for a part cut from a separated song and
-     * "<kit> · Caisse" for a kit's sound. Only these exact French forms, the ones the app saves, are
+     * "<kit> · Caisse" for a kit's sound, "Caisse · <song>" for the kit cut from a song's drums, "Reste 2" for a cut of
+     * its rest, and "Clap (pad 9)" for a sound another pad already shows (lot C18T-66). Only these exact French forms, the ones the app saves, are
      * translated: any other name (an imported file) stays as it is.
      */
     fun shownSample(name: String): String {
         val whole = shown(name)
         if (whole != name || isDefault(name)) return whole
+        stemCut.matchEntire(name)?.destructured?.let { (stem, n) -> if (stem in STEMS) return "${tr(stem)} $n" }
+        numberedPad(name, ::shownSample)?.let { return it }
         val cut = name.indexOf(JOIN)
         if (cut > 0) {
             val first = name.substring(0, cut)
             val rest = name.substring(cut + JOIN.length)
             if (first in STEMS && rest.isNotEmpty()) return tr(first) + JOIN + rest
             if (rest in KIT_PADS) return tr(first) + JOIN + kitWord(rest)
+            if (first in KIT_PADS && rest.isNotEmpty()) return kitWord(first) + JOIN + rest
         }
         // The cymbal the assistant shapes for its pad.
         if (name == StarterWizard.RIDE_NAME) return tr(name)
         return name
+    }
+
+    /**
+     * C18-rythme-303: « Charley ouvert (pad 9) » in the interface's language, its sound as [show] says it; null for any
+     * other name, a sound of the user's included (« Mon truc (pad 9) » stays as it is).
+     */
+    private fun numberedPad(name: String, show: (String) -> String): String? {
+        val (base, n) = onItsPad.matchEntire(name)?.destructured ?: return null
+        val shown = show(base)
+        val said = when {
+            shown != base || isDefault(base) -> shown
+            base in KIT_VOICES || base in KIT_PADS -> kitWord(base)
+            else -> kitFromTranslation[base]?.let(::kitWord) ?: return null
+        }
+        return "$said (${tr("pad %s", n)})"
+    }
+
+    /**
+     * V1-150: the name [shown] by pad [lane] where its number is already said (« Pad 5 · Clap », « pad 5 (Clap) »):
+     * without the « (pad 5) » that ends it, in French or in the interface's language. Another pad's number stays.
+     */
+    fun besideItsNumber(shown: String, lane: Int): String {
+        val n = "${lane + 1}"
+        return listOf(" (${tr("pad %s", n)})", " (pad $n)").firstOrNull { shown.endsWith(it) && shown.length > it.length }?.let { shown.removeSuffix(it) } ?: shown
     }
 
     /**
@@ -179,7 +253,7 @@ object DefaultNames {
             val rest = name.substring(cut + JOIN.length)
             if (rest in KIT_PADS) return kitWord(rest)
         }
-        return shownSample(name)
+        return numberedPad(name, ::shownOnPad) ?: shownSample(name)
     }
 
     /**

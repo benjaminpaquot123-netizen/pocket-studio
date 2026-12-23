@@ -2065,7 +2065,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun removeAudioTrack(id: Int) {
-        if (_audioRecording.value?.track == id) cancelAudioRecording()
+        if (_audioRecording.value?.track == id) {
+            // C18-morceau-18: the take running is kept first (thrown away only when asked), so that Annuler brings it back too.
+            stopAudioRecording()
+            val written = takeJob
+            viewModelScope.launch {
+                written?.join()
+                removeAudioTrack(id)
+            }
+            return
+        }
         val name = project.value.audioTracks.firstOrNull { it.id == id }?.name
         session.edit { it.removeAudioTrack(id) }
         pushAudio()

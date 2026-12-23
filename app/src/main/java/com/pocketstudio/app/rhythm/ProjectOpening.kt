@@ -105,7 +105,7 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             val passage = com.pocketstudio.app.audio.AudioEdits.passage(
                 com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, voice.file)), punch,
                 com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, take.file)), take.start, take.bpm,
-            )
+            ) ?: return withKeptTake(take)
             val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
             com.pocketstudio.app.audio.FloatWav.write(java.io.File(samples, file), passage.pcm)
             PendingTakes.write(folder, take.copy(spliced = file))

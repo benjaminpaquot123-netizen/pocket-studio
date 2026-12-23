@@ -487,7 +487,7 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
         ClipEditor(t.id, clip, ui.info[clip.file], color, actions, ui, t.takesInOrder().firstOrNull { it.first.file == clip.file }?.second ?: 1,
             keptOn = shownName.takeIf { kept == clip.file }, inSight = keptInSight)
     }
-    if (dropping && sung != null) DropTakeDialog(sung, onDrop = { dropping = false; actions.remove(t.id) }, onGoOn = { dropping = false })
+    if (dropping && sung != null) DropTakeDialog(sung, onDrop = { dropping = false; actions.cancel(); actions.remove(t.id) }, onGoOn = { dropping = false })
     if (renaming) {
         var name by rememberSaveable(t.id) { mutableStateOf(shownName) }
         ScaledAlertDialog(

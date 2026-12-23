@@ -144,16 +144,24 @@ object AudioEdits {
     /** A voice with a passage sung again in it, which begins [leadSeconds] before the voice did. */
     class Passage(val pcm: Pcm, val leadSeconds: Double)
 
-    /** The bars of [punch], sung in [take] (its clip on step [takeStart], at [bpm]), put into [voice], the sound of its clip. */
-    fun passage(voice: Pcm, punch: com.pocketstudio.model.PunchIn, take: Pcm, takeStart: Int, bpm: Double): Passage {
+    /**
+     * The bars of [punch], sung in [take] (its clip on step [takeStart], at [bpm]), put into [voice], the sound of
+     * its clip. A take left before the last of them (the app closed, C18-remix-196) goes in up to where it was sung, the
+     * voice goes on from there; null when it never reached the first one.
+     */
+    fun passage(voice: Pcm, punch: com.pocketstudio.model.PunchIn, take: Pcm, takeStart: Int, bpm: Double): Passage? {
         val rate = take.sampleRate
         val perStep = 15.0 / bpm * rate
         val oldAt = punchOldAt(punch.clip, perStep, rate)
         val from = Math.round(punch.from * perStep)
-        val pcm = punch(
-            voice, take, oldAt = oldAt, newAt = punchNewAt(punch.clip, takeStart, perStep, rate),
-            from = from, until = Math.round(punch.until * perStep),
-        )
+        val newAt = punchNewAt(punch.clip, takeStart, perStep, rate)
+        val fade = rate / 100
+        val sung = newAt + take.frames
+        val bars = Math.round(punch.until * perStep)
+        // The slope back to the voice ends with the last word (it is centred on the edge).
+        val until = if (sung < bars) sung - fade / 2 else bars
+        if (until - from < fade) return null
+        val pcm = punch(voice, take, oldAt = oldAt, newAt = newAt, from = from, until = until, fadeFrames = fade)
         return Passage(pcm, (oldAt - from).coerceAtLeast(0L).toDouble() / rate)
     }
 

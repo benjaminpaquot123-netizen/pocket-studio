@@ -163,6 +163,28 @@ class C18tAilleursViewModelTest {
         assertTrue("« Prise numéro 1 » went without a word: « $said »", said.contains("Prise numéro 1"))
     }
 
+    // --- 02c ---
+
+    /** Whether a take waiting since the app was closed is on its track or spoken of, its track now playing another take when [moved]. */
+    private fun waitingTakeKeptOrNamed(moved: Boolean): Boolean {
+        val clip = AudioClip("autre.wav", "Autre", seconds = 1.0)
+        val waiting = PendingTake(0, "neuve.wav", "Neuve", 1.0, 120.0, replaces = if (moved) "avant.wav" else clip.file)
+        val vm = open(Project(audioTracks = listOf(AudioTrack(0, "Voix", clip = clip)))) { folder ->
+            val sound = Pcm(FloatArray(48_000) { 0.3f }, 1, 48_000)
+            listOf("autre.wav", "neuve.wav").forEach { FloatWav.write(File(folder, "samples/$it").apply { parentFile!!.mkdirs() }, sound) }
+            PendingTakes.write(folder, waiting)
+        }
+        val on = vm.project.value.audioTracks.flatMap { listOfNotNull(it.clip) + it.otherTakes }.any { it.file == "neuve.wav" }
+        return on || listOfNotNull(vm.notice.value, vm.done.value).any { it.contains("prise", ignoreCase = true) }
+    }
+
+    @Test
+    fun controlATakeWaitingForItsTrackIsKept() = assertTrue(waitingTakeKeptOrNamed(moved = false))
+
+    @Test
+    fun aTakeWaitingForATrackThatMovedOnIsNotForgottenInSilence() =
+        assertTrue("the take is neither on the track nor spoken of", waitingTakeKeptOrNamed(moved = true))
+
     // --- Y18 ---
 
     /** The melody written for a song made as Acid house, now called [name]. */

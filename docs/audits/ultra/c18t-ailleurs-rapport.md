@@ -7,10 +7,10 @@ Préfixes : RVM = `A/rhythm/RhythmViewModel.kt` ; A/ = `app/src/main/java/com/po
 
 | Verdict | Points |
 |---|---|
-| Confirmés | 51 (4 graves, 24 gênes, 23 détails), dont un déjà réparé par C18T-15 (15d) |
+| Confirmés | 52 (4 graves, 25 gênes, 23 détails), dont deux que les lots finis réparent : 15d (joué) et 02c (lu) |
 | Écartés | 5 |
 | Doublons d'un défaut déjà placé | 68 |
-| Non jouables ici | 54, dont un défaut probable (Y3) |
+| Non jouables ici | 53, dont un défaut probable (Y3) |
 | **Total** | **178** |
 
 ## 1. Confirmés
@@ -21,15 +21,16 @@ Chaque test est rouge sur la base, son témoin vert. « Lot » : une fiche à ve
 
 | N° | Point | Phrase d'acceptation | À réparer | Test rouge ; témoin vert | Lot | À savoir |
 |---|---|---|---|---|---|---|
-| AIL-01 | R21 | J'importe un fichier MIDI sur ma deuxième piste : la première garde ses notes. | RVM:12893-12920 ; PM/MidiFile.kt:318-358 | C18tAilleursGravesTest#notesImportedOnTheSecondTrackLeaveTheFirstAlone ; controlNotesImportedOnTheFirstTrackLandThere | C18T-91 | Attendu ([60,62],[72]), eu ([72],[48]). À garder verts : `ReplaceClipTest#aMidiImportReplacesTheSynthClip`, `MidiFileTest`. |
-| AIL-02 | 02a | Je supprime une piste pendant qu'elle enregistre : ma prise n'est pas perdue sans qu'on me le demande. | A/ui/AppRoot.kt:1980-1991 ; A/ui/AppSpaces.kt:909 ; RVM:2063 | C18tAilleursGravesTest#aTrackDeletedWhileItRecordsDoesNotLoseItsTake ; controlATrackAtRestIsDeletedAtOnce | C18T-43 | Même cause que morceau-18 (C18T-02, fini) : à rejouer sur la tête du lot 02, il ne manquerait alors que la question. Le test recopie le câblage d'AppRoot : à adapter si la question est posée dans la feuille. Règle : DECISIONS.md:1178-1179. RVM n'est pas à la fiche 43 : poser la question dans AppRoot et AppSpaces. |
-| AIL-03 | Y1 | Je copie une cellule dans la partie suivante : je l'entends dans cette partie. | RVM:4448, 5898, 5964-5967 | C18tAilleursNextPartTest#aCellCopiedIntoTheNextPartIsHeardThere ; controlTheNextPartHasTheNoteOfTheFirstTrack | C18T-13 | Attendu 1 note, eu 0. Même cause que live-124, déjà dans C18T-13 (branche ouverte) : lui donner ce test. |
-| AIL-04 | Y2 | Gamme verrouillée, je joue la même touche sur deux canaux MIDI puis je lâche les deux : plus rien ne sonne. | A/midi/MidiViewModel.kt:486, 511-512 | C18tAilleursTwoChannelsTest#aKeyOnTwoChannelsIsLetGoUnderTheScaleLock ; controlAKeyOnTwoChannelsIsLetGo | C18T-40 | La note 60 reste tenue. |
+| AIL-01 | R21 | J'importe un fichier MIDI sur ma deuxième piste : la première garde ses notes. | RVM:12893-12920 ; PM/MidiFile.kt:318-358 | C18tAilleursGravesTest#notesImportedOnTheSecondTrackLeaveTheFirstAlone ; controlNotesImportedOnTheFirstTrackLandThere | C18T-91 | Attendu ([60,62],[72]), eu ([72],[48]). Un seul ↶ rend les notes. À garder verts : `ReplaceClipTest#aMidiImportReplacesTheSynthClip`, `MidiFileTest`. |
+| AIL-02 | 02a | Je supprime une piste pendant qu'elle enregistre : ma prise n'est pas perdue sans qu'on me le demande. | A/ui/AppRoot.kt:1980-1991 ; A/ui/AppSpaces.kt:909 ; RVM:2063 | C18tAilleursGravesTest#aTrackDeletedWhileItRecordsDoesNotLoseItsTake ; controlATrackAtRestIsDeletedAtOnce | C18T-43 | Même cause que morceau-18 (C18T-02, fini). « Grave » vaut pour la base : `eq/c18t-02` garde déjà la prise avant de supprimer (lu, pas joué), il n'y manque que la question. Le test exige un enregistrement encore en cours : il peut y rester rouge à tort, à adapter. Le test recopie le câblage d'AppRoot : à adapter si la question est posée dans la feuille. Règle : DECISIONS.md:1178-1179. RVM n'est pas à la fiche 43 : poser la question dans AppRoot et AppSpaces. |
+| AIL-03 | Y1 | Je copie une cellule dans la partie suivante : je l'entends dans cette partie. | RVM:4448, 5898, 5964-5967 | C18tAilleursNextPartTest#aCellCopiedIntoTheNextPartIsHeardThere ; controlTheNextPartHasTheNoteOfTheFirstTrack | C18T-13 | Attendu 1 note, eu 0. Voisin de live-124 (C18T-13), **mais pas réparé avec lui** : sur `eq/c18t-13`, `restageCell` ne regarde que la grille, pas la partie suivante du morceau (lu, pas joué). À ajouter à ce lot comme défaut à part. |
+| AIL-52 | 02c | Une prise attendait depuis la fermeture et sa piste a changé : à l'ouverture, elle est gardée ou on m'en parle. | PM/Takes.kt (`withTake`) ; A/rhythm/ProjectOpening.kt:73-85 | C18tAilleursViewModelTest#aTakeWaitingForATrackThatMovedOnIsNotForgottenInSilence ; controlATakeWaitingForItsTrackIsKept | aucun : C18T-02 | Ajouté après relecture, d'où son numéro. **Réparé par C18T-02 à la lecture** (`withWaitingTake` la met dans « Prises ») : rejouer ce test sur sa tête. L'autre moitié du point (l'avis ne dit pas qu'elle attend dans « Prises ») naît de ce lot : non jouable ici. |
 
 ### Gênes
 
 | N° | Point | Phrase d'acceptation | À réparer | Test rouge ; témoin vert | Lot | À savoir |
 |---|---|---|---|---|---|---|
+| AIL-04 | Y2 | Gamme verrouillée, je joue la même touche hors gamme sur deux canaux MIDI puis je lâche les deux : plus rien ne sonne. | A/midi/MidiViewModel.kt:486, 511-512 | C18tAilleursTwoChannelsTest#aKeyOnTwoChannelsIsLetGoUnderTheScaleLock ; controlAKeyOnTwoChannelsIsLetGo | C18T-40 | La touche 61, ramenée à 60, reste tenue. Noté « grave » à la source, ramené à « gêne » après relecture : cas étroit, et débrancher le clavier ou tout couper rend la note. |
 | AIL-05 | 12a | « Lancer » dure un temps, même si je retouche ▶ pendant la lecture. | C/Mixer.cpp:1124, 1163-1173, 1209-1213 ; C/Engine.cpp:1684 | moteur : testThrowOverPlayGivenAgain ; controlThrowLastsABeat | neuf N1 | 2,25 temps au lieu de 0,75 (témoin). |
 | AIL-06 | 12c | « Lancer » dure un temps, même si j'arrête et relance d'un coup. | C/Mixer.cpp:1124, 1163-1173, 1209-1213 ; C/Engine.cpp:1684 | moteur : testThrowOverStopAndPlay ; controlThrowLastsABeat | neuf N1 | 2,25 temps au lieu de 0,75 (témoin). |
 | AIL-07 | 58b | Un beat au swing marqué, exporté puis réimporté, revient sur ses pas. | PM/MidiFile.kt | C18tAilleursMidiModelTest#aSwungBeatComesBackOnItsOwnSteps ; controlALightlySwungBeatComesBackOnItsOwnSteps | C18T-91 | Swing 0,6 : [0,3,8] devient [0,4,8]. Réparer à l'import : `MidiFileTest#theSwingIsWrittenIntoTheTiming` garde l'export. |
@@ -46,7 +47,7 @@ Chaque test est rouge sur la base, son témoin vert. « Lot » : une fiche à ve
 | AIL-18 | R12 | J'importe un son pour une piste et je passe à une autre pendant la lecture du fichier : il va sur la première. | RVM:3034-3037, 3190-3202 | C18tAilleursViewModelTest#anImportedSoundGoesOnTheTrackItWasAskedFor ; controlAnImportedSoundGoesOnItsTrack | C18T-82 | À joindre à rythme-65 (C18T-82). |
 | AIL-19 | L17 | Je coupe puis remets « Suivre l'horloge » : le morceau reprend le tempo de l'horloge. | A/midi/MidiViewModel.kt:149, 332-335, 547-556 | C18tAilleursClockTest#theClockFollowedAgainGivesTheSongItsTempoAgain ; controlTheClockGivesTheSongItsTempo | C18T-40 |  |
 | AIL-20 | L12 | Un bout posé sur la page B des pads se met à jour, et l'écran l'appelle « Pad B2 ». | A/remix/StemBoardRouter.kt:364 ; A/remix/WorkshopScreen.kt:283 ; A/remix/CutScreen.kt:798-839 | C18tAilleursRouterTest#aPieceIsUpdatedOnAPadOfPageB ; C18tAilleursPieceUseTest#aPadOfPageBIsCalledByTheNameItsScreenGives ; controlAPieceIsUpdatedOnAPadOfPageA ; controlAPadOfPageAIsNamed | C18T-42 | Deux moitiés : mise à jour (42 tient le routeur et l'atelier) ; le nom dans CutScreen.kt va à C18T-33. |
-| AIL-21 | L16 | La barre d'espace lance les boucles comme le bouton ▶. | A/ui/AppRoot.kt:1905-1909 ; A/padlive/PadLiveController.kt:132-142 | C18tAilleursSpaceTest#theSpaceBarStartsTheLoopsLikeThePlayButton ; controlThePlayButtonStartsTheLoops | C18T-56 |  |
+| AIL-21 | L16 | La barre d'espace lance les boucles comme le bouton ▶. | A/ui/AppRoot.kt:1905-1909 ; A/padlive/PadLiveController.kt:132-142 | C18tAilleursSpaceTest#theSpaceBarStartsTheLoopsLikeThePlayButton ; controlThePlayButtonStartsTheLoops | C18T-56 | Le témoin appelle `padLive.play()`, l'action du bouton, sans toucher l'écran. |
 | AIL-22 | 09g | Je déplace un trait puis je le remets : aucune case ne se coche toute seule. | A/remix/CutModel.kt:320-326, 542-566 | C18tAilleursCutTest#aLineMovedAndBroughtBackTicksNothingNew ; controlALineMovedALittleAndBroughtBackTicksNothingNew | C18T-39 |  |
 | AIL-23 | 06a | Voix et Effets ne montrent pas le même dossier « Fête ». | A/library/SoundShelfBrowser.kt:140, 173-176 ; A/ui/AppRoot.kt:6015-6031 | C18tAilleursLibraryTest#voicesAndEffectsDoNotShowTheSamePartyFolder ; controlThePartyFolderIsThere | C18T-54 | **À TRANCHER** : tests anciens contraires `ShelfBrowserTest#fortyChipsBecomeAFewFoldersByMeaning` et `SonsLotOneTest:46`. L'autre moitié (« Ma bibliothèque » cache les autres familles) n'a pas été jouée. |
 | AIL-24 | Y5 | Je supprime un instrument à moi : l'appli ne promet pas que mes morceaux le gardent. | A/library/LibraryScreen.kt:554 | C18tAilleursLibraryTest#deletingAnInstrumentDoesNotPromiseThatProjectsKeepIt ; controlDeletingADrumPackSaysProjectsKeepTheirSounds | C18T-24 |  |
@@ -72,10 +73,10 @@ Chaque test est rouge sur la base, son témoin vert. « Lot » : une fiche à ve
 | AIL-39 | L13 | En 3/4, une boucle de trois temps se dit « 1 mesure ». | A/session/LivePadsFullScreen.kt:710, 717-720 | C18tAilleursLoopLengthTest#threeBeatsAreABarInAWaltz ; controlFourBeatsAreABarInFourFour | C18T-57 |  |
 | AIL-40 | D6 | Chaque couleur de piste a un nom lu à voix haute. | A/synth/TrackBar.kt:319-331 | C18tAilleursTrackColourTest#everyColourHasAName ; controlTheColoursAreShown | C18T-54 | 8 couleurs sans nom. |
 | AIL-41 | 09c | Après ↶, le menu de coupe dit le mode des bouts montrés. | A/remix/CutModel.kt:585-603 ; A/remix/CutScreen.kt:310, 684 | C18tAilleursCutTest#undoGivesTheMenuTheModeOfThePiecesShown ; controlTheMenuSaysTheModeJustAsked | C18T-39 |  |
-| AIL-42 | 11c | Sans place pour les parties, la feuille d'import le dit avant. | PM/SongSections.kt:103-110 ; RVM:6885 ; A/remix/SongImportSheet.kt:107-131, 165-187 | C18tAilleursBricksFullTest#withoutRoomForThePartsTheSheetSaysSo ; controlWithRoomThePartsAreAnnouncedAndMade | neuf N2 |  |
+| AIL-42 | 11c | Sans place pour les parties, la feuille d'import le dit avant. | PM/SongSections.kt:103-110 ; RVM:6885 ; A/remix/SongImportSheet.kt:107-131, 165-187 | C18tAilleursBricksFullTest#withoutRoomForThePartsTheSheetSaysSo ; controlWithRoomThePartsAreAnnouncedAndMade | neuf N2 | Le test ne voit que la liste des parties : le lot ajoute la vérification du texte dit à l'écran. |
 | AIL-43 | 14e | J'efface le nom que je tapais : le nom du bout revient. | A/remix/WorkshopPieceSheet.kt:259 | C18tAilleursPieceNameTest#aNameTypedThenDeletedComesBackWithThePiece ; controlANameTypedThenDuplicatedIsKept | neuf N2 |  |
 | AIL-44 | 03c | Deux bouts que j'ai nommés se distinguent dans la grille. | A/live/LiveRemixCells.kt:218-222 | C18tAilleursGridLabelTest#twoPiecesWithTheirOwnNamesAreToldApart ; controlNumberedPiecesAreToldApart | C18T-28 | À garder vert : `LiveRemixCellTest#eachPieceSentToTheRemixColumnGetsItsOwnNameAndGridLabel`. |
-| AIL-45 | 10d | L'accordeur dit la bonne octave d'une note grave à l'harmonique fort. | A/analysis/Spectrum.kt:99-106 | C18tAilleursTunerTest#aLowNoteWithALoudOctaveIsStillThatNote ; controlALowNoteWithASoftOctaveIsThatNote | neuf N2 | Attendu 45, eu 57. |
+| AIL-45 | 10d | L'accordeur dit la bonne octave d'une note grave à l'harmonique fort. | A/analysis/Spectrum.kt:99-106 | C18tAilleursTunerTest#aLowNoteWithALoudOctaveIsStillThatNote ; controlALowNoteWithASoftOctaveIsThatNote | neuf N2 | Attendu 45, eu 57. Signal synthétique, octave cinq fois plus forte que la note. |
 | AIL-46 | 06b | En néerlandais, garder les réglages d'un son ne se dit pas « enregistrer au micro ». | `project-model/src/main/resources/i18n/nl/mixer.json:58` ; A/library/LibraryScreen.kt:404 | C18tAilleursLibraryTest#inDutchASoundsChangesAreNotRecorded ; controlInFrenchTheButtonSaysKeep | neuf N2 | Le catalogue `nl/mixer.json` n'est à aucun lot à venir. |
 | AIL-47 | Y16 | De deux sons du même nom, c'est celui que j'ai posé qui est coché. | A/library/LibraryScreen.kt:174-186 ; A/ui/AppRoot.kt:6034-6040 | C18tAilleursLibraryTest#ofTwoSoundsWithOneNameTheOnePlacedIsMarked ; controlTheSoundPlacedIsMarked | C18T-56 |  |
 | AIL-48 | 16b | Une note d'arpège à 59 % ne s'affiche pas « 58 % ». | A/synth/PlayPanel.kt:103, 105 | C18tAilleursArpLengthTest#fiftyNinePercentIsNotCalledFiftyEight ; controlHalfIsCalledFifty | C18T-75 | Seuls 53 et 59 % sont mal arrondis. |
@@ -180,14 +181,13 @@ Y12 : ajouter à la fiche C18T-28 le test `Cherche18RythmeEchecTest#aSongTooFarF
 
 | Point | Raison |
 |---|---|
-| R3 | choix écrit : StemEdits.kt:59 « Moved on top: the piece moved is the one heard where it lands », figé par StemEditsTest (« Moved on top, its own seconds kept ») ; non destructif (DECISIONS.md:981), le bout caché est gardé et revient en redéplaçant ou par ↶. |
+| R3 | choix écrit : StemEdits.kt:59 « Moved on top: the piece moved is the one heard where it lands » ; non destructif (DECISIONS.md:981), le bout caché est gardé et revient en redéplaçant ou par ↶. |
 | D1 | banc : app/src/test/…/audit/LayoutScan.kt:380 (et ~398, ~431) met le texte de l'écran dans la chaîne avant `.format` : un « % » le fait planter. Pas un défaut de l'appli ; à réparer dans un lot banc. |
 | D2 | banc : LanguagesScanTest.kt:68, écrans Pro à gros texte joués sur tablette par choix commenté ; trou de couverture, pas un symptôme. |
 | D5 | code mort sans symptôme : START_REMIX_NEW n'est que lu (AppRoot.kt:2146) et défini (5930), jamais posé dans modeAsk. |
 | L7 | code confirmé (RVM:1000-1010 `toggleLive(pad, velocity)` ne lit ni maintien ni groupe), mais choix écrit : docs/lots/B.md:47 « seul Pad Live a des pages et des modes […] les autres écrans gardent le leur » |
 | 01e | clés orphelines, rien à l'écran (make_guides.py:1221-1223, 1257-1258). |
 | 02b | né du lot 02 (`startedEarlier`, longueur arrondie au-dessus) ; le défaut de base est C18-moteur-32 (C18T-02). |
-| 02c | « attend dans Prises » est né du lot 02. À savoir : sur la base, une prise en attente dont la piste a changé est ignorée sans un mot (Takes.kt withTake ; ProjectOpening.kt:73-85) ; le lot 02 le répare, sans numéro propre dans index. |
 | 02d | né du lot 02. |
 | 02e | fenêtre de quelques dizaines de ms (RVM:2526-2533 contre 2554 et 4354), non prouvée par son auteur. |
 | 02f | né du lot 02 (withKeptTake) ; sur la base withTake rend le projet inchangé si le fichier remplacé ne correspond plus, donc pas de double. |
@@ -233,7 +233,7 @@ Y12 : ajouter à la fiche C18T-28 le test `Cherche18RythmeEchecTest#aSongTooFarF
 | 61a | né du lot 61 |
 | 61b | né du lot ; base : PM/SimpleMelody.kt:51-65 (`spread`) ne retire pas le renvoi ; le reste de `removeTake` (RVM:10051-10100) est déjà cité dans C18-rythme-82 (C18T-61) |
 | 62d | né du lot 62 |
-| Y3 | vu à la lecture, **défaut probable (gêne)** : en 3/4 la découpe compte quatre temps par mesure. A/remix/CutScreen.kt:654, 848 ; A/remix/CutModel.kt:252, 388, 646 ; SongCuts.kt:139 (`beatsPerBar: Int = 4`, jamais passé). Le test demanderait de changer la signature. À donner à C18T-39, avec CutModel.kt. |
+| Y3 | vu à la lecture, **défaut probable (gêne)** : en 3/4 la découpe compte quatre temps par mesure. A/remix/CutScreen.kt:654, 848 ; A/remix/CutModel.kt:252, 388, 646 ; SongCuts.kt:139 (`beatsPerBar: Int = 4`, jamais passé). Le test demanderait de changer la signature. À donner à C18T-39 (CutModel, CutScreen), en lui ajoutant SongCuts.kt, sinon tenu par C18T-67. |
 
 ## 5. Où ranger les confirmés
 
@@ -265,6 +265,7 @@ Y12 : ajouter à la fiche C18T-28 le test `Cherche18RythmeEchecTest#aSongTooFarF
 
 Lots neufs, pour les fichiers qu'aucune fiche à venir ne tient :
 - **N1, moteur, effets du Live** : AIL-05, AIL-06, AIL-29. Fichiers : C/Mixer.cpp, C/LiveEffects.cpp, un test neuf. Trois défauts seulement, sous les 6 voulus : rien d'autre ne tient ces fichiers. C/Engine.cpp est à C18T-19 (ouvert), 28, 37 et 86 : réparer dans Mixer.cpp, sinon empiler.
+- Partir des têtes finies : les lots 10, 11, 12, 14, 16, 19 et 92 ont changé certains fichiers de N1 et N2.
 - **N2, petits fichiers libres** : AIL-34, AIL-36, AIL-42, AIL-43, AIL-45, AIL-46, AIL-51. Fichiers : PM/WhatActs.kt, PM/FxPresets.kt, A/remix/SongImportSheet.kt, A/remix/WorkshopPieceSheet.kt, A/analysis/Spectrum.kt, A/mixer/SimpleMix.kt, `i18n/nl/mixer.json`. AIL-42 se répare dans la feuille, sans toucher à RVM ni à SongSections.kt (C18T-49).
 
 Déjà ouverts et hors de la série lue : `eq/c18t-93` change LibraryScreen, SoundShelfBrowser et MySounds (AIL-23, AIL-46, AIL-24, AIL-47, AIL-35) ; `eq/c18t-92` change PlayPanel, SynthScreen et TrackBar (AIL-48, AIL-27, AIL-28, AIL-40). Je n'ai pas rejoué ces points sur leurs têtes : à faire avant de réparer.

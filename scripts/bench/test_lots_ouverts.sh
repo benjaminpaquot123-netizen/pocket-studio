@@ -601,6 +601,9 @@ shared() { # un: C on line 10, then line 30; deux starts from its first commit; 
 shared; at deux '10s/ C//' '20s/$/ deux/'
 check "base: a relay takes out a line of its first lot, held by the base: refused" 1 "« src/i18n.txt »" tour-9
 check "base: the same, asked for the relay" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
+git branch -q eq/tour-9-socle eq/tour-9-un~1
+check "base: the same, a third open lot holds the commit they share: refused" 1 "« src/i18n.txt »" tour-9
+git branch -q -D eq/tour-9-socle
 shared; at deux '20s/$/ deux/'
 check "base: a relay that keeps the line: accepted" 0 "aucun fichier commun" tour-9
 git checkout -q eq/tour-9-un; git merge -q --no-edit fx-int; git checkout -q fx-int

@@ -89,7 +89,10 @@ internal fun WorkshopDock(
     var panel by panelState
     var asking by askingState
     val shown = panel.takeIf { chosen != null }
+    // A piece in the air goes where its finger lets go (the drop puts it down first): another finger's touch sends nothing.
+    fun carried() = drag?.piece != null
     fun send(dest: StemDestination) {
+        if (carried()) return
         chosen?.let { actions.send(it, dest) }
         panel = null
         asking = null
@@ -145,7 +148,7 @@ internal fun WorkshopDock(
         when (shown) {
             DockPanel.Pads -> {
                 val pads = actions.livePads()
-                DockPads(pads, drag, onPad = { i -> if (pads[i] == null) send(StemDestination.LivePad(i)) else asking = i }, onFirst = { send(StemDestination.Pad()) })
+                DockPads(pads, drag, onPad = { i -> if (pads[i] == null) send(StemDestination.LivePad(i)) else if (!carried()) asking = i }, onFirst = { send(StemDestination.Pad()) })
             }
             DockPanel.Parts -> DockParts(actions.songParts(), drag) { step -> send(StemDestination.Track(atStep = step)) }
             null -> {}

@@ -149,7 +149,7 @@ internal fun WorkshopEdgeScroll(drag: WorkshopDrag, scroll: ScrollState) {
 
 private val EDGE_ZONE = 32.dp
 private val EDGE_SPEED = 160.dp
-private const val EDGE_WAIT_MS = 300L
+private const val EDGE_WAIT_MS = 600L
 
 /** Whether the lifted piece is over the target [key] (it lights). */
 internal fun WorkshopDrag?.lit(key: String): Boolean = this != null && hover == key

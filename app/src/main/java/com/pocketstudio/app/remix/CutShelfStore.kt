@@ -301,7 +301,7 @@ class CutShelfStore internal constructor(
     /** Not null while the last change could not be written. Apart from [health]: the clean-up of old songs goes on. */
     val unsaved: StateFlow<Unsaved?> get() = unsavedFlow
 
-    /** Told once, on the writing thread, when the pieces stop being kept (the cut screen says it at once). */
+    /** Told on the writing thread at each change that could not be kept (the cut screen says it at once). « Réessayer » answers by itself. */
     @Volatile
     var onUnsaved: ((SaveRefusal) -> Unit)? = null
 
@@ -318,7 +318,7 @@ class CutShelfStore internal constructor(
         }
         val why = file.refusal ?: SaveRefusal.Refused
         unsavedFlow.value = Unsaved(why, again = asked || before?.again == true)
-        if (before == null) onUnsaved?.invoke(why)
+        if (!asked) onUnsaved?.invoke(why)
     }
 
     companion object {

@@ -2187,3 +2187,4 @@
 - 2026-12-23 · REP-T17-PADLIVE-2 rouvert : sa correction, entrée par 87063a71a avant sa relecture neuve, coupe des noms de pads debout à 130, 150 et 200 % (81 écrans sur 3899, 15 langues). Le même lot corrige ; le deuxième train n'attend pas. Retour arrière : reprendre 24 dp partout (PadLiveScreen.kt:937).
 - 2026-12-23 · lot « banc-partage » (rep) : 5 décision(s) dans `docs/decisions/rep-banc-partage.md`
 - 2026-12-23 · lot « approot » (rep) : 13 décision(s) dans `docs/decisions/rep-approot.md`
+- 2026-12-23 · lot « t17-retour » (rep) : 10 décision(s) dans `docs/decisions/rep-t17-retour.md`

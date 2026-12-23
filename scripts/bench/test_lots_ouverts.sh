@@ -285,6 +285,23 @@ git checkout -q eq/tour-9-un; git merge -q --no-commit cote > /dev/null 2>&1; se
 git add src/i18n.txt; git commit -q -m "merge cote, and a change"; git checkout -q fx-int
 check "copie: a change made inside a merge counts: refused" 1 "« src/i18n.txt »" tour-9
 git branch -q -D cote
+# A merge that settles a conflict by keeping one side whole is a choice of this lot: « git log --cc » shows nothing of it.
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+for side in ici la; do
+  git checkout -q -b "$side" fx-int; sed -i "10s/\$/ $side/;30s/\$/ $side/" src/i18n.txt; git add src/i18n.txt; git commit -q -m "$side"
+done
+settle() { # <zone> <side kept> <other side>: this lot holds a copy of both sides, merged, and keeps the first one
+  git checkout -q "eq/tour-9-$1"; git cherry-pick "$2" > /dev/null 2>&1; git commit -q --amend -m "$2 in $1"
+  git branch -q -D autre 2> /dev/null; git checkout -q -b autre fx-int; git cherry-pick "$3" > /dev/null 2>&1; git commit -q --amend -m "$3 for $1"
+  git checkout -q "eq/tour-9-$1"; git merge -q autre > /dev/null 2>&1; git checkout -q "$2" -- src/i18n.txt; git add src/i18n.txt
+  git commit -q -m "merge, $2 kept"; git checkout -q fx-int
+}
+settle un ici la
+settle deux la ici
+check "copie: two merges that settle one conflict each its own way: refused" 1 "« src/i18n.txt »" tour-9
+git branch -q -D ici la autre
 # A copy held through the lot below: the stacked lot carries it as well.
 wipe
 lot zones "$now" src/i18n.txt

@@ -38,9 +38,9 @@ Rouge : 09564928a, puis fea5ff119 (relecture). Vert : cf0ff0b07, puis d1cf37e21.
 - `:project-model:test` en entier : 1962 tests, 1 rouge (ci-dessus).
 - Appli, anciens tests des fichiers touchés (ligne « tests: ») : 190 tests, 1 rouge, `ExportDoneShowsFileTest` ci-dessus, vert une fois changé.
 - `*C18t27*`, `ExportDoneShowsFileTest` changé, trois classes du banc et le siège v1_216 (copie temporaire, non commitée) : 53 tests, 0 rouge.
-- Après la correction de relecture, sur d1cf37e21 : `*C18t27*` et les anciens tests du nom et de la fenêtre de fin, 0 rouge. Les autres mesures datent de cf0ff0b07 ; la garde transverse n'a pas été rejouée depuis.
+- Après la correction de relecture, sur d1cf37e21 : `*C18t27*` et les anciens tests du nom et de la fenêtre de fin, 0 rouge. La garde transverse et le self-test y ont été rejoués ; les autres mesures datent de cf0ff0b07.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts ; sa partie « langues » est rouge (code 1) à cause des seules clés orphelines.
-- `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.
+- `scripts/bench/selftest.sh` : joué sur 841687dc1 (mêmes sources que d1cf37e21) ; son résultat est dans la relecture.
 - Captures regardées en entier, non commitées : page Partager en français et en allemand, interrupteur éteint, volume visé couché (avant et après), message de fin, partie choisie de la vidéo, lignes de « Mes fichiers ».
 
 ## Reste vu sur les captures

@@ -2195,3 +2195,4 @@
 - 2026-12-23 · lot « t17-sons » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-sons.md`
 - 2026-12-23 · lot « tuto-4 » (rep) : 4 décision(s) dans `docs/decisions/rep-tuto-4.md`
 - 2026-12-23 · lot « tuto-5 » (rep) : 5 décision(s) dans `docs/decisions/rep-tuto-5.md`
+- 2026-12-23 · lot « 01 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-01.md`

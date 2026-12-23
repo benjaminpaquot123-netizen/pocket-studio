@@ -30,14 +30,18 @@ Choix et limites : `docs/decisions/c18t-73.md`. Ce qu'on verra de nouveau : un s
 - Fichiers d'avant ce lot : une copie déjà faite reste liée à sa basse ; une piste ajoutée à la main reste hors du bus « Musique », sa copie aussi ; une première piste déjà supprimée puis remplacée peut encore retrouver ses anciennes notes par « Remettre ».
 - « Tout remettre à normal » met la copie d'une piste à 0 dB, pas au volume que l'assistant avait donné à l'original (hérité, hors fiche).
 - `RhythmScreen.kt:1557` montre encore le nom du kit devant le son du pad ; un nom que seul `StarterWizard.shownLabel` traduit n'est pas traduit sur le pad. Fichiers hors liste ; le second cas n'est pas prouvé.
+- `GuideActions.kt` (hors liste, hérité, lu et non prouvé par un test) : le « coupe-bas » du Guide décale les effets d'une case et leurs courbes, mais pas les boutons MIDI appris dessus (`:453-462`) ; « Ramener » après « Copier cette chaîne sur… » laisse un bouton appris sur l'effet copié piloter l'effet revenu (`:217-245`). C18-rythme-166 est donc tenu pour un effet remplacé à la main, pas par ces deux chemins du Guide.
+- Une ligne du Guide qui ne parlait que des silences d'une piste supprimée reste dans l'historique, sans effet.
+- `TutoChecks.kt:1708` (hors liste) fait revenir la première piste sans le ménage de ce lot ; sans effet si elle a été supprimée depuis ce lot.
+- `C18t73MidiKnobTest` ne joue que le remplacement à la main ; `C18t73FirstTrackPartsTest` ne joue que le silence d'une partie, le reste est prouvé sur le modèle par `C18t73TracesTest`.
 - La moitié « Accords » de C18-rythme-62 est au lot C18T-88.
 
 ## Mesuré, sur la fusion 11acc3b28
 
 - `:project-model:test` en entier : 1777 tests, 1 rouge (ci-dessus).
 - Appli, ligne « tests: » avec les classes CaptureMatrix, C18t01, C18t10 et C18t58 : 594 tests, 0 rouge.
-- `scripts/bench/garde-transverse.sh` : partie appli VERTE, 48 classes, 754 tests ; partie « langues » ROUGE par les clés orphelines ; code 1. Joué sur 47c5e540 ; rejoué après la fusion, résultat dans la relecture.
-- `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.
+- `scripts/bench/garde-transverse.sh` sur aba0209cf (même code) : partie appli VERTE, 48 classes, 757 tests ; partie « langues » ROUGE, par le seul `I18nCatalogTest` (clés orphelines ; `KoreanRegisterTest`, nommé avec lui, est vert dans la suite entière) ; code 1.
+- `scripts/bench/selftest.sh` sur aba0209cf (même code) : vert, 401 verts, 0 rouge, 168 sautés connus.
 - Capture du panneau du clavier en anglais regardée en entier, non commitée.
 
 ## Pas vérifié

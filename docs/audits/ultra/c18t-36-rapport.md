@@ -1,6 +1,6 @@
 # C18T-36 : les pads, leur feuille, « Tous les pads » et les pads en direct, rapport
 
-Branche `eq/c18t-36`, partie de la tête finie de `eq/c18t-63` (`cf4fe165`). Rouges : `ba0ef7c4` (19 tests rouges), puis `ffcf7369` et `d24074c9`. État : « tenté » pour les 12.
+Branche `eq/c18t-36`, partie de la tête finie de `eq/c18t-63` (`cf4fe165`). Rouges : `ba0ef7c4` (19 tests rouges). Corrections : `ffcf7369`, `d24074c9`, puis un mot turc après la première relecture. État : « tenté » pour les 12.
 
 ## Tentés
 - C18-langues-08 : la consigne des pads en direct s'écrit entière à 130 %, même pendant une prise.
@@ -19,7 +19,7 @@ Déjà faits : aucun.
 
 ## Non pris
 - V1-174 : un coup neuf a déjà la force la plus haute, « Fort » ne peut donc pas le dépasser. Il faut `RhythmViewModel.kt`, interdit au lot, et cela change le son de tout coup posé.
-- V1-239 : `PlayStripLogicTest.kt:65`, hors de la liste, exige l'ancien texte mot pour mot. Texte prêt : « Le morceau joue : dès que tu modifies cette partie, elle reste sous tes doigts, en boucle. »
+- V1-239 : `PlayStripLogicTest.kt:65`, hors de la liste, exige un morceau de l'ancien texte. Texte prêt : « Le morceau joue : dès que tu modifies cette partie, elle reste sous tes doigts, en boucle. »
 
 Clé orpheline créée : `%s (synthétisé)` dans `rhythm.json` (14 langues), à retirer par qui range les catalogues.
 
@@ -27,13 +27,17 @@ Clé orpheline créée : `%s (synthétisé)` dans `rhythm.json` (14 langues), à
 - `*C18t36*` : 22 tests verts sur le dernier code. Verts dès le départ : trois témoins (`aSoundOfTheListIsTicked`, `aGestureGivenUpLetsThePageFollowAgain`, `aPadsOwnEffectStillSaysFx`) et `aTouchWhileTheMusicStopsPutsTheHitWhereItWas`, écrit avec la correction, donc jamais vu rouge.
 - Anciennes classes de la liste, 480 cas, jouées sur `ffcf7369` : 1 rouge causé par ce lot, `GestureBudgetTest#aStrokeCutShortIsStillItsOwnUndoStep`, corrigé dans `d24074c9`. Rejouées depuis : 106 cas, verts, dont cette classe. Le reste des 480 n'a pas été rejoué après cette correction (3 lignes de `RhythmScreen.kt`).
 - Ancien test modifié : `PadHoldAndTrackDeleteTest#thePadsSoundNameIsShownWhole` attendait « (synthétisé) » ; il attend le nom du pad (phrase de V1-244).
-- Sur le dernier code : `:project-model:test` entier, 1 rouge, `I18nCatalogTest.noTranslationIsLeftUnused` : 7 clés héritées et la clé orpheline de ce lot.
+- Sur `d24074c9` : `:project-model:test` entier, 1 rouge, `I18nCatalogTest.noTranslationIsLeftUnused` : 7 clés héritées et la clé orpheline de ce lot.
 - `garde-transverse.sh` : 771 cas, ce même rouge et `Tour8KeyboardBigFontTest#phone360At200`, hérité.
 - `*CaptureMatrix*` : vert. `selftest.sh` : vert, 391 verts, 0 rouge.
 - Captures regardées en entier, en français : Rythme, « Tous les pads », feuille d'un pad (son du kit et son venu d'ailleurs), pad coupé, pads en direct (carte, plein écran, prise, effets). Rien de coupé.
+- Après la première relecture, seul le mot turc de « Temps %d » a changé (« Zaman », la durée, devient « Ana vuruş ») : `*C18t36*` et les tests des catalogues rejoués, même seul rouge ; le reste n'a pas été rejoué.
 
 ## À savoir
 - Feuille d'un coup : le titre dit « Temps 2 », la ligne du dessous dit encore « Décalage du coup 5 ».
+- VOISIN-63 est tenu pour la mesure, pas pour la partie. Défaut voisin, déjà là avant le lot, trouvé par la relecture (lu, pas rejoué) : si le morceau passe à une autre partie pendant que le doigt est posé, le coup s'écrit dans la partie qui arrive. Il faut `RhythmViewModel.kt`. À donner à un prochain lot.
+- Un appui long sur la case « 2 » couverte par un triolet commencé avant elle ouvre le coup du triolet, donc « Coup 4 ».
+- Si deux sons de la liste portent le même nom, le premier des deux est coché (lu, pas rejoué ; aucun cas réel connu).
 - Pendant un tuto, « Tous les pads » ne monte pas en haut de l'écran : le tuto place l'écran lui-même.
 - « Temps %d » : les traductions n'ont pas été relues par une personne dont c'est la langue, et les captures des autres langues n'ont pas été regardées.
 - Rien n'a été essayé sur un vrai téléphone.

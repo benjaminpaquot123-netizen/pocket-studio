@@ -444,6 +444,7 @@ fun CutScreen(
                   // fade said more waited below. Where the column scrolls over its pieces, « ↓ N autres » counts them.
                   // V1-044, V1-233: the chip sits right above the curve, at its end, over « Pince pour zoomer », which is only
                   // read (beside it where the width allows): nothing to tick, to pull or to choose is ever under it (it was over the curve, then the ticks).
+                  // Where the curve starts under the column's bottom (a small phone in very large text), the chip stays in the column.
                   val hint = if (tight) remember(scroll) { PiecesBelow(scroll) } else null
                   var pinch by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
                   @Composable
@@ -501,9 +502,14 @@ fun CutScreen(
                   }
                   // Tour 6, R3 (seat B a, screen 28: « plus aucun outil listé »): something waits below, the bottom fades.
                   if (scrolls && scroll.canScrollForward) ScrollMore(Modifier.align(Alignment.BottomCenter))
-                  if (hint != null && hint.shown) PiecesBelowChip(hint, scope, Modifier.layout { m, c ->
+                  // No room for its 48 dp under the parts: no chip over them, the bottom's fade says more waits.
+                  val chipHeight = with(androidx.compose.ui.platform.LocalDensity.current) { 48.dp.toPx() }
+                  val room by remember(chipHeight) { derivedStateOf { said.chips.bottom + chipHeight <= minOf(said.curve.top, said.view.bottom) } }
+                  if (hint != null && hint.shown && (room || !bigText)) PiecesBelowChip(hint, scope, Modifier.layout { m, c ->
                       val p = m.measure(c.copy(minWidth = 0, minHeight = 0))
-                      layout(c.maxWidth, c.maxHeight) { p.place((if (beside) (pinch.left - said.view.left).toInt() - 8.dp.roundToPx() else c.maxWidth) - p.width, (said.curve.top - said.view.top).toInt() - p.height - 2.dp.roundToPx()) }
+                      val x = (if (beside) (pinch.left - said.view.left).toInt() - 8.dp.roundToPx() else c.maxWidth) - p.width
+                      val y = minOf((said.curve.top - said.view.top).toInt() - 2.dp.roundToPx(), c.maxHeight) - p.height
+                      layout(c.maxWidth, c.maxHeight) { p.place(x, y) }
                   })
                 }
                 if (wide) {

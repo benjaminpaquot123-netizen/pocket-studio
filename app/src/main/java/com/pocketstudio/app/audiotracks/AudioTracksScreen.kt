@@ -240,8 +240,11 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
             }
         }
         if (!ui.latencyMeasured && ui.tracks.isNotEmpty()) {
+            // V1-246: no « Plus » tab in the Mode simple; its way is ⋮ › Réglages › Latence, said with the words that page shows.
+            val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
             Text(
-                tr("Astuce : mesure la latence une fois (Plus › Latence) pour que tes prises tombent pile sur le temps."),
+                if (simple) "${tr("Réglages")} › ${tr("Latence")}\n${tr("Mesurer le retard du micro pour des prises calées")}"
+                else tr("Astuce : mesure la latence une fois (Plus › Latence) pour que tes prises tombent pile sur le temps."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }

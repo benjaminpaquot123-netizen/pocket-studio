@@ -1,6 +1,6 @@
 # REP-BANC-LOTS : rapport
 
-Branche `eq/rep-banc-lots`, code `56b8f94af`. Le lot ne touche que le contrôle « un fichier = un seul lot ouvert » et son test ; rien dans l'appli.
+Branche `eq/rep-banc-lots`, code `2b79e4c60`. Le lot ne touche que le contrôle « un fichier = un seul lot ouvert » et son test ; rien dans l'appli.
 
 corrige: BANC-LOTS-01 | gravité: moyen
 
@@ -19,14 +19,14 @@ corrige: BANC-LOTS-01 | gravité: moyen
 - Aucun nom de lot, aucun sha, aucune dérogation dans le script.
 
 ## Copie déjà dans la base sous un autre sha (précision du chef, 2026-12-23)
-Rouge → vert : 8a6057862 puis d7a64be2e (test réparé) → 09431ed1b ; 883ea3bd2 → 56b8f94af (relais qui défait une ligne de son prédécesseur, trouvé par la relecture n° 12). L'ancienne tête af5a5306c ne le faisait pas.
+Rouge → vert : 8a6057862 puis d7a64be2e (test réparé) → 09431ed1b ; 883ea3bd2 → 56b8f94af (relais qui défait une ligne de son prédécesseur, trouvé par la relecture n° 12) ; da77025ab → 2b79e4c60 (le même, quand un troisième lot ouvert porte le commit partagé). L'ancienne tête af5a5306c ne le faisait pas.
 - Règle : si le lot, fusionné à blanc dans la base, laisse un fichier commun tel que la base le tient, sans conflit dedans, il n'y a plus rien à lui. Une seconde fusion à blanc vérifie qu'il ne défait rien chez l'autre lot. Le seul patch-id n'aurait pas suffi : la copie de 59 s'appuie sur une ligne écrite par une autre copie.
 - Cas réel rejoué (beda72747 + cherry-pick de 563d42d340 et 2050eff07f) : c18t-01, c18t-10 et c18t-59 acceptés (sortie 0) face à tous les lots c18t ; avant, 01 y était refusé face à 59, 60, 61, 62 et 63.
 - Sans ces commits dans la base, 01 reste refusé face à 59 : c'est juste (partie suivante).
 - Non essayé : c18t-10 une fois 01 entré dans la base ; il passe déjà avant.
-- Si les deux lots partagent un commit, l'outil essaie aussi l'autre ordre d'entrée : si le fichier ne finit pas pareil, refus.
-- Durée sur ce cas réel : 48 s pour 01, 50 s pour 10, 26 s pour 59.
-- Limite, ancienne : un relais qui défait un commit de son prédécesseur, sans que l'un ou l'autre ait rien d'autre dans ce fichier, est accepté avant comme après ; si la base tient déjà ce commit sous un autre sha, le résultat dépend alors de l'ordre d'entrée.
+- Pour ces fichiers, l'outil essaie les deux ordres d'entrée : si le fichier ne finit pas pareil, refus.
+- Durée sur ce cas réel : 50 s pour 01, 48 s pour 10, 25 s pour 59.
+- Limite, ancienne : un relais qui défait un commit de son prédécesseur, quand l'un des deux n'a rien d'autre dans ce fichier, est accepté avant comme après ; si la base tient déjà ce commit sous un autre sha, le résultat dépend alors de l'ordre d'entrée.
 - Faux refus restant, par prudence : la base a renommé le fichier après avoir reçu la copie.
 
 ## Résultat sur le vrai dépôt (base origin/eq/paquet-49, 2026-12-23, mesuré sur af5a5306c)
@@ -54,7 +54,7 @@ Ces refus sont de **vrais conflits**. Le faux refus face à c18t-02 a disparu ; 
 Une mesure par case. Sur c18t, l'ancien s'arrêtait au premier faux refus : le neuf va plus loin dans la liste et paie `git blame` et les fusions à blanc, d'où trois fois plus de temps. Rien ne change pour un tour sans fichier commun.
 
 ## Contrôles
-Les résultats joués sur ce code sont dans `rep-banc-lots-relecture.md`, écrit après eux ; `scripts/bench/test_lots_ouverts.sh` : 165 verts, 0 rouge.
+Les résultats joués sur ce code sont dans `rep-banc-lots-relecture.md`, écrit après eux ; `scripts/bench/test_lots_ouverts.sh` : 166 verts, 0 rouge.
 
 ## Ce qui n'est pas vert ou pas pris
 - Ancien, non pris : un fichier dont le nom commence par « commit » suivi d'une espace n'est jamais vu par l'outil.

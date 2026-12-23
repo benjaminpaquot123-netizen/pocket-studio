@@ -1,6 +1,6 @@
 # REP-RESTES-B : relecture neuve
 
-relu : d49c17753ccf095f0a6125e6ee4cb6ccb26de195
+relu : c4727ee5772ffd26bd74177547d10546befe53ab
 
 Dernière tête de code du lot seul : `9d62f67f`. Le code a ensuite bougé par deux fusions, relues à part (section « Les fusions du paquet 49 »). Les numéros de lignes des constats 5 et 6 sont ceux d'avant ces fusions.
 
@@ -108,5 +108,14 @@ Constats de ce passage :
 14. **mineur** : papiers. `RepT17PadliveWordsTest.kt` n'est sur la ligne « fichiers: » ni de ce rapport ni de celui de PADLIVE-2 : le pré-vol peut le refuser. Le rapport de PADLIVE-2 dit encore la régression « ouverte » et ne cite pas `385175ad02`. Le constat 8 tient toujours : aucun test n'est donné comme joué sur la tête fusionnée.
 
 Non vérifié : compilation, rouge et vert réellement joués, captures, téléphone. À jouer sur la tête fusionnée avant l'entrée : `RepT17PadliveWordsTest`, `PadLiveNarrowWordsTest`, `F15bChallengeRoomTest`, `RepRestesBSmallTextTest`, `Lot6PadKeptBandTest`, `StillPadsEverywhereTest` et les six `CaptureMatrix*` (recouvrement du mot du coin).
+
+## Les tests de la tête fusionnée (depuis `d49c17753c`)
+
+Relecteur neuf. Seuls le rapport et cette relecture ont bougé : aucun code. « fichiers: » couvre maintenant les douze fichiers hors `docs/` qui diffèrent du paquet 49 et de l'intégration, `RepT17PadliveWordsTest.kt` compris. Les résultats annoncés sont vrais, d'après les fichiers XML, sans rejeu de ma part : tous les filtres « tests: » du lot, ceux de PADLIVE-2, les six `CaptureMatrix*`, `PadLiveNarrowWordsTest` et `F15bChallengeRoomTest` ont tourné, 0 rouge. L'essai (`7324bf4cd4`) contient `d49c17753c`, et les douze fichiers y sont identiques à ceux du lot, `PadLiveScreen.kt` compris. Les constats 8 et 14 sont donc levés pour ce lot ; les papiers de PADLIVE-2 ne sont pas rejugés.
+
+15. **mineur** : le même essai a un rouge que le rapport ne dit pas, hors de ses filtres : `:project-model:test`, `RepRestesATextsTest#aPackIsOptionalInJapaneseNotToBeDownloadedSomeDay` (1 sur 1718). Une clé japonaise que ce test exige est retirée dans l'atelier d'essai (textes changés, non commités). Ce lot ne touche ni ce test ni ces textes : à régler au paquet, pas ici.
+16. **mineur** : le rapport appelle encore `9d62f67f` « la dernière tête de code » ; c'est vrai du lot seul, plus de la branche fusionnée.
+
+Non vérifié : aucun test rejoué, captures non regardées, garde transverse et self-test non rejoués sur la tête fusionnée.
 
 Verdict : 0 bloquant, 0 grave

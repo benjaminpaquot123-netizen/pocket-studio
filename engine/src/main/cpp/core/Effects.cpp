@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace ps {
 
@@ -1260,6 +1261,17 @@ std::array<float, InsertSlot::kParams> longDefaults(int type) {
         default: return {0.0f, 0.0f, 0.0f, 0.0f};
     }
 }
+
+// longParams_ in two halves, for every type: the settings as they play (-1: not told yet), then
+// where a curve is taking them by the end of the next block (-1: nowhere).
+constexpr int kGlideParams = InsertSlot::kParams / 2;
+// A gliding setting moves every so many frames (its steps are then too small and too close to be heard).
+constexpr int kGlideFrames = 8;
+
+// These keep the beat's place in the block they are given: never cut in pieces.
+bool wholeBlocks(int type) {
+    return type == InsertSlot::ChopperFx || type == InsertSlot::AutoPanFx || type == InsertSlot::WobbleFx;
+}
 }  // namespace
 
 void InsertSlot::releaseUnit() {
@@ -1282,16 +1294,16 @@ void InsertSlot::takeUnit() {
             if (echo_) {
                 echo_->setPingPong(type_ == PingPongFx);
                 // take() has just reset it (once: no second clear in the callback).
-                for (int k = 0; k < kParams; ++k) echo_->setParam(k, longParams_[static_cast<size_t>(k)]);
+                for (int k = 0; k < kGlideParams; ++k) echo_->setParam(k, longParams_[static_cast<size_t>(k)]);
             }
             break;
         case ReverbFx:
             reverb_ = pool_->reverbs.take();
-            if (reverb_) for (int k = 0; k < kParams; ++k) reverb_->setParam(k, longParams_[static_cast<size_t>(k)]);
+            if (reverb_) for (int k = 0; k < kGlideParams; ++k) reverb_->setParam(k, longParams_[static_cast<size_t>(k)]);
             break;
         case TapeStopFx:
             tape_ = pool_->tapeStops.take();
-            if (tape_) for (int k = 0; k < kParams; ++k) tape_->setParam(k, longParams_[static_cast<size_t>(k)]);
+            if (tape_) for (int k = 0; k < kGlideParams; ++k) tape_->setParam(k, longParams_[static_cast<size_t>(k)]);
             break;
         default: break;
     }
@@ -1341,8 +1353,10 @@ void InsertSlot::setType(int type) {
     if (type < 0 || type >= kTypes || type == type_) return;
     releaseUnit();
     type_ = type;
+    longParams_.fill(-1.0f);
     if (isLong(type_)) {
-        longParams_ = longDefaults(type_);
+        const auto defaults = longDefaults(type_);
+        std::copy_n(defaults.begin(), kGlideParams, longParams_.begin());
         takeUnit();
     }
     // A widener pushed with its two first params only does not inherit the spread of the last one here.
@@ -1370,7 +1384,19 @@ void InsertSlot::restartLfo() {
 }
 
 void InsertSlot::setParam(int p, float v) {
-    if (isLong(type_) && p >= 0 && p < kParams && std::isfinite(v)) longParams_[static_cast<size_t>(p)] = std::clamp(v, 0.0f, 1.0f);
+    // Past the settings (kParams + p, from the engine's curves): the setting p slides to v over the next block.
+    if (p >= kParams) {
+        p -= kParams;
+        if (p >= kGlideParams || !std::isfinite(v)) return;
+        if (longParams_[static_cast<size_t>(p)] >= 0.0f) {
+            longParams_[static_cast<size_t>(kGlideParams + p)] = std::clamp(v, 0.0f, 1.0f);
+            return;
+        }
+    }
+    if (p >= 0 && p < kGlideParams && std::isfinite(v)) {
+        longParams_[static_cast<size_t>(p)] = std::clamp(v, 0.0f, 1.0f);
+        longParams_[static_cast<size_t>(kGlideParams + p)] = -1.0f;
+    }
     switch (type_) {
         case Eq: eq_.setParam(p, v); break;
         case Comp: comp_.setParam(p, v); break;
@@ -1406,6 +1432,31 @@ void InsertSlot::setParam(int p, float v) {
 }
 
 void InsertSlot::process(float* l, float* r, int n) {
+    // Settings a curve is moving: they go straight to their place over the block, in small steps.
+    std::array<float, kGlideParams> from{}, to{};
+    bool gliding = false;
+    for (size_t k = 0; k < from.size(); ++k) {
+        from[k] = longParams_[k];
+        to[k] = std::exchange(longParams_[k + from.size()], -1.0f);
+        if (to[k] == from[k]) to[k] = -1.0f;
+        gliding = gliding || to[k] >= 0.0f;
+    }
+    if (gliding && n > 0) {
+        const float* key = key_;
+        const int piece = wholeBlocks(type_) ? n : kGlideFrames;
+        for (int at = 0; at < n; at += piece) {
+            const int m = std::min(piece, n - at);
+            const bool last = at + m >= n;
+            const float t = static_cast<float>(at + m) / static_cast<float>(n);
+            for (size_t k = 0; k < from.size(); ++k) {
+                if (to[k] >= 0.0f) setParam(static_cast<int>(k), last ? to[k] : from[k] + t * (to[k] - from[k]));
+            }
+            key_ = key ? key + at : nullptr;
+            process(l + at, r + at, m);  // nothing glides any more: one level deep
+        }
+        key_ = key;
+        return;
+    }
     switch (type_) {
         case Eq: eq_.process(l, r, n); break;
         case Comp: comp_.process(l, r, n); break;

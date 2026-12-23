@@ -76,7 +76,7 @@ internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modi
     }
 }
 
-/** The take waiting could not be written ([PlayedTake.unwritten]): given by the page around [PlayedTakeSheet]. */
+/** The take waiting could not be placed, and why ([PlayedTake.unwritten]): given by the page around [PlayedTakeSheet]. */
 internal val LocalTakeUnwritten = staticCompositionLocalOf<String?> { null }
 
 /** The take recorded: on an empty pad ([emptyPad], « A12 »; null: none free), in a brick of the Live, or thrown away.

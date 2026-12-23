@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.IOException
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -160,13 +161,17 @@ class PlayedTake(private val vm: RhythmViewModel) {
             if (parts.size == 1) parts[0].second else bars * beatsPerBar * 60.0 * ResampleSource.RATE / length.coerceAtLeast(1)
     }
 
+    /** The seconds asked of the engine when armed, at the tempo and measure of then: it stops there. */
+    private var armedSeconds = MAX_SECONDS
+    private var armedBar = 0.0
+
     /** V1-098: the limit was said for this take. */
     private var limitSaid = false
 
     /** V1-098: the take is about to reach what it can hold: the player hears it before the stop. */
     private fun sayLimit() {
         val barSeconds = count.barSeconds
-        val left = minOf((count.maxBars - count.bars) * barSeconds, MAX_SECONDS - count.seconds)
+        val left = minOf((count.maxBars - count.bars) * barSeconds, minOf(MAX_SECONDS, armedSeconds) - count.seconds)
         if (limitSaid || left > maxOf(LIMIT_NOTICE_SECONDS, barSeconds)) return
         limitSaid = true
         val bars = floor(count.bars + left / barSeconds + SLACK_SECONDS / barSeconds).toInt().coerceIn(1, count.maxBars)
@@ -221,6 +226,8 @@ class PlayedTake(private val vm: RhythmViewModel) {
         count = newCount()
         limitSaid = false
         val seconds = ceil(minOf(MAX_SECONDS.toDouble(), count.maxBars * count.barSeconds)).toInt() + 1
+        armedSeconds = seconds
+        armedBar = count.barSeconds
         val h = source.start(seconds)
         if (h == 0L) {
             _message.value = tr("Pas assez de mémoire pour enregistrer : ferme d'autres applis et réessaie.")
@@ -242,8 +249,8 @@ class PlayedTake(private val vm: RhythmViewModel) {
                             _ui.value = PlayedTakeUi.Recording(barsBegun())
                             hintDone()
                             sayLimit()
-                            // The tempo went up: full sooner than the buffer, what comes next would be cut.
-                            if (count.moved && count.bars >= count.maxBars) {
+                            // The tempo moved since it was armed: full sooner than the buffer, what comes next would be cut.
+                            if ((count.moved || count.barSeconds != armedBar) && count.bars >= count.maxBars) {
                                 source.stop(h)
                                 _ui.value = PlayedTakeUi.Ending
                             }
@@ -328,18 +335,18 @@ class PlayedTake(private val vm: RhythmViewModel) {
         return (1..999).map { tr("Ma prise %d", it) }.first { it !in names }
     }
 
-    /** Gives the take [pcm] of [bars] bars back when it could not be written, unless another one took its place, and says so. */
-    private fun keeper(pcm: Pcm, bars: Int): () -> Unit {
+    /** Gives the take [pcm] of [bars] bars back when it could not be placed, unless another one took its place, and says why. */
+    private fun keeper(pcm: Pcm, bars: Int): (String) -> Unit {
         val bpm = takeBpm
         val beats = takeBeats
-        return {
+        return { why ->
             if (take == null && _ui.value == PlayedTakeUi.Ready) {
                 take = pcm
                 takeBpm = bpm
                 takeBeats = beats
-                _unwritten.value = unwrittenWords()
+                _unwritten.value = why
                 _ui.value = PlayedTakeUi.Done(bars)
-                _message.value = unwrittenWords()
+                _message.value = why
             } else {
                 _message.value = tr("Le fichier n'a pas pu être créé.")
             }
@@ -372,10 +379,10 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 throw e
             } catch (e: Exception) {
                 AppLog.add("Pad Live : prise non écrite (${e.message ?: e.javaClass.simpleName})")
-                back()
+                back(if (e is IOException) unwrittenWords() else tr("Le fichier n'a pas pu être créé."))
                 return@launch
             } catch (e: OutOfMemoryError) {
-                back()
+                back(tr("Pas assez de mémoire pour enregistrer : ferme d'autres applis et réessaie."))
                 return@launch
             }
             vm.padSamples.register(prepared)
@@ -406,11 +413,13 @@ class PlayedTake(private val vm: RhythmViewModel) {
         _message.value = said
         // LP-40-SUITE: undone (or emptied, or never placed), the take is in no brick: its word goes with it.
         vm.viewModelScope.launch {
-            if (vm.sampleTask.first { it !is SampleTask.Busy } is SampleTask.Failed) {
-                // C18-live-75: not written, so in no brick: the take waits again, in our words.
+            val ended = vm.sampleTask.first { it !is SampleTask.Busy }
+            if (ended is SampleTask.Failed) {
+                // C18-live-75: in no brick: the take waits again. A full phone in our words, another reason (no track left) as it is.
                 vm.dismissSampleError()
                 _message.compareAndSet(said, null)
-                back()
+                val full = ended.message == tr("Le son n'a pas pu être rangé sur le téléphone : il manque peut-être de la place.")
+                back(if (full) unwrittenWords() else ended.message)
                 return@launch
             }
             val file = vm.project.value.audioTracks.mapNotNull { it.clip }.firstOrNull { it.name == name && it.file !in before }?.file

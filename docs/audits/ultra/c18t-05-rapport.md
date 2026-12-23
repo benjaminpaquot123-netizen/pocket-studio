@@ -859,12 +859,17 @@ chemin: Partager ma perf, nom long | test: C18t05PerfTest#aLongNameIsNeverCutIns
 chemin: Partager ma perf, gauche et droite | test: C18t05PerfTest#theStemsKeepTheSideOfTheStrip
 chemin: Partager ma perf, nouvelle perf | test: C18t05PerfTest#aNewPerfDoesNotShowTheFilesOfTheOld
 chemin: Partager ma perf, téléphone plein | test: C18t05PerfTest#aFullPhoneIsSaidInWords
+chemin: Pad Live, feuille « Ta prise », huit pistes audio prises | test: C18t05TakeTest#noTrackLeftIsSaidAsItIs
+chemin: Pad Live, prise armée puis tempo monté | test: C18t05TakeTest#aTempoRaisedWhileArmedEndsTheTakeAtItsLastBar
+chemin: Pad Live, prise armée puis tempo baissé | test: C18t05TakeTest#theLimitIsSaidWhenTheTempoIsLoweredWhileArmed
 
 Test du modèle, à part : `C18t05TakeRecordTest` (sons gardés avec la prise, prise oubliée avec sa piste).
 
 ## Non pris
 
-Rien : les 14 défauts sont tentés.
+Les 14 défauts sont tentés. Restent, hors des fichiers permis :
+- C18-live-78, dans une brique seulement : une brique ne boucle que sur 1, 2, 4, 8, 16… mesures (`RhythmViewModel.kt` `placeInCell`, `LiveCells.kt` `loopBars`). Une prise de 15 mesures y tourne sur 16, avec une mesure de silence. Sur un pad, la boucle est sans trou.
+- Détail : si une autre prise est armée dans l'instant où l'écriture échoue, la première est perdue ; l'appli dit « Le fichier n'a pas pu être créé. »
 
 ## Clés orphelines
 

@@ -27,7 +27,10 @@ import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Scale
 import com.pocketstudio.ui.Neon
+import com.pocketstudio.model.track
 import com.pocketstudio.ui.PocketStudioTheme
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.test.onAllNodesWithTag
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -48,6 +51,7 @@ class C18t18RollTest {
     private val t = NoteClip.TICKS_PER_STEP
     private val page = ScrollState(0)
     private var clip by mutableStateOf(NoteClip(steps = 16))
+    private var track by mutableStateOf<String?>(null)
 
     private fun idle() = repeat(6) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); compose.waitForIdle() }
 
@@ -66,7 +70,7 @@ class C18t18RollTest {
                 Surface(color = Neon.Background) {
                     // The page of the app: the roll, then the scale's panel, scrolled together.
                     Column(Modifier.verticalScroll(page)) {
-                        PianoRoll(clip, emptyList(), playStep, actions, initialSelection = selection, harmony = harmony)
+                        PianoRoll(clip, emptyList(), playStep, actions, initialSelection = selection, harmony = harmony, trackName = track)
                         if (panel) HarmonyPanel(harmony, clip, actions)
                     }
                 }
@@ -347,4 +351,67 @@ class C18t18RollTest {
     @Test
     @Config(qualifiers = "w360dp-h740dp")
     fun deleteIsInSightOnASmallPhone() = deleteIsWhole()
+
+    /** Fresh review: « − » on a loop already whole on the screen moves nothing, and « + » later keeps the rows looked at by then. */
+    @Test
+    fun aZoomThatChangedNothingIsForgotten() {
+        show(listOf(Note(4 * t, t, 72)))
+        click("zoom_out")
+        val before = bounds("roll_key_72").top
+        compose.onNodeWithTag("piano_roll", useUnmergedTree = true).performTouchInput {
+            swipe(Offset(width * 0.8f, height * 0.7f), Offset(width * 0.8f, height * 0.3f), 600)
+        }
+        idle()
+        val moved = visibleKeys()
+        assertTrue("the rows were scrolled", bounds("roll_key_72").top != before)
+        click("zoom_in")
+        assertEquals("the grid jumped back to other notes", moved, visibleKeys())
+    }
+
+    private fun visibleKeys() = (24..108).filter { k ->
+        compose.onAllNodesWithTag("roll_key_$k", useUnmergedTree = true).fetchSemanticsNodes().any { it.boundsInRoot.height > 1f }
+    }
+
+    /** Fresh review: the bar touched on one track is not the one « Coller » proposes on another. */
+    @Test
+    fun theBarTouchedIsForgottenOnAnotherTrack() {
+        track = "Mélodie"
+        show(listOf(Note(0, 2 * t, 72), Note(32 * t, 2 * t, 72)), steps = 64)
+        click("roll_bar_0")
+        clickFar("sel_copy")
+        clickFar("roll_bar_2")
+        val asked = pasteWords()
+        assertTrue("bar 3 asked: $asked", asked.contains("3"))
+        track = "Accords"
+        idle()
+        // Bar 3 has notes: left to itself, « Coller » does not choose it.
+        assertTrue("still bar 3 on the other track: ${pasteWords()}", !pasteWords().contains("3"))
+    }
+
+    private fun pasteWords() = compose.onNodeWithTag("sel_paste").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString { it.text }
+
+    /** C18-notes-05 by the real button and the app's own project: up a semitone onto the neighbour, then down: the chord is whole. */
+    @Test
+    fun theChordIsWholeInTheProjectToo() {
+        val app: android.app.Application = androidx.test.core.app.ApplicationProvider.getApplicationContext()
+        java.io.File(app.filesDir, "projects").deleteRecursively()
+        val vm = com.pocketstudio.app.rhythm.RhythmViewModel(app)
+        val c = Note(0, t, 72, 0.8f)
+        vm.replaceNoteClip(NoteClip(steps = 16, notes = listOf(c, Note(0, t, 73, 0.8f))), null)
+        fun now() = vm.project.value.track(vm.selectedTrack.value).notes
+        val start = now().notes
+        compose.setContent {
+            val project by vm.project.collectAsState()
+            PocketStudioTheme {
+                PianoRoll(project.track(vm.selectedTrack.value).notes, emptyList(), -1,
+                    PianoRollActions(add = {}, remove = {}, change = { _, _ -> }, replaceClip = vm::replaceNoteClip, setSteps = {}), initialSelection = setOf(c))
+            }
+        }
+        idle()
+        clickFar("sel_up")
+        assertEquals("one note on the other", 1, now().notes.size)
+        compose.onNode(androidx.compose.ui.test.hasText("▼ ½ ton")).performScrollTo().performClick()
+        idle()
+        assertEquals(start.toSet(), now().notes.toSet())
+    }
 }

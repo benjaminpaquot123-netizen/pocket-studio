@@ -106,6 +106,14 @@ class C18t30PlaceModeleTest {
         assertTrue(said, said.contains("Stockage plein"))
     }
 
+    /** The number said is what to free: here 300 Mo more than the room (the disk moves a little during the test). */
+    @Test
+    fun theMoToFreeAreTheOnesMissing() {
+        val said = separationModel(app.filesDir.usableSpace + 300_000_000L)
+        val mo = Regex("\\d+").find(said)?.value?.toInt() ?: 0
+        assertTrue(said, mo in 200..400)
+    }
+
     /** Control: with the room for it, the server is asked (the cut that follows is this server's). */
     @Test
     fun controlWithTheRoomTheDownloadStarts() {

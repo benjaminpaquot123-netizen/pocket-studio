@@ -32,6 +32,7 @@ class C18t30DestinationTest {
     fun projectsThatCannotBeReadAreNotSaidToBeNone() {
         compose.setContent { PocketStudioTheme { RemixDestinationDialog(set, listOf(info("un", true), info("deux", true)), null, {}, {}, {}) } }
         compose.onAllNodesWithText("Aucun morceau pour l'instant.", substring = true, useUnmergedTree = true).assertCountEquals(0)
+        compose.onAllNodesWithText("Tes morceaux sont abîmés", substring = true, useUnmergedTree = true).assertCountEquals(1)
     }
 
     @Test
@@ -39,10 +40,11 @@ class C18t30DestinationTest {
         compose.setContent { PocketStudioTheme { RemixDestinationDialog(set, listOf(info("un", false), info("deux", true)), null, {}, {}, {}) } }
         compose.onNodeWithTag("remix_dest_existing").performClick()
         compose.waitForIdle()
-        val said = listOf("Morceau deux", "illisible", "abîmé", "pas pu être lu")
-        assertTrue(
-            "« Morceau deux » cannot be read: missing from the list, and not one word about it",
-            said.any { compose.onAllNodesWithText(it, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() },
-        )
+        listOf("Morceau deux", "Ce morceau est abîmé").forEach {
+            assertTrue(
+                "« Morceau deux » cannot be read, and « $it » is not said",
+                compose.onAllNodesWithText(it, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty(),
+            )
+        }
     }
 }

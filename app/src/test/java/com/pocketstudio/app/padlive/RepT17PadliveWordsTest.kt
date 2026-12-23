@@ -376,9 +376,33 @@ class RepT17PadliveWordsTest {
      */
     @Test
     @Config(qualifiers = "w480dp-h1040dp-port-hdpi")
-    fun aLargeTextLeavesTheNamesWhole() {
+    fun aLargeTextLeavesTheNamesWhole() = namesAreWhole(bigTexts)
+
+    /** The same on a denser screen (2.625, a real phone's): one pixel of rounding cut the names again. */
+    @Test
+    @Config(qualifiers = "w480dp-h1040dp-port-420dpi")
+    fun aLargeTextLeavesTheNamesWholeOnADenserScreen() = namesAreWhole(
+        listOf(
+            Big(Lang.FR, 1.3f, 360, 657, listOf(0, 2, 3, 7, 11)),
+            Big(Lang.FR, 1.3f, 411, 657, listOf(0, 2, 3, 7, 11)),
+            Big(Lang.NL, 1.3f, 360, 706, listOf(2, 7, 11)),
+            Big(Lang.NL, 1.3f, 411, 706, listOf(2, 7)),
+            Big(Lang.ES, 1.3f, 360, 706, listOf(0, 2, 3, 7, 11)),
+            Big(Lang.ES, 1.3f, 411, 706, listOf(2, 7)),
+            Big(Lang.DE, 1.3f, 360, 706, listOf(2, 7, 11)),
+            Big(Lang.DE, 1.3f, 411, 706, listOf(7)),
+            Big(Lang.JA, 1.3f, 360, 720, listOf(0, 3, 7, 11, 12)),
+            Big(Lang.JA, 1.3f, 411, 720, listOf(0, 2, 3, 7, 11)),
+            Big(Lang.KO, 1.3f, 360, 720, listOf(2, 7)),
+            Big(Lang.ZH_CN, 1.3f, 360, 720, listOf(7)),
+            Big(Lang.ZH_CN, 1.3f, 411, 720, listOf(7)),
+            Big(Lang.ID, 1.5f, 360, 811, listOf(7)),
+        ),
+    )
+
+    private fun namesAreWhole(phones: List<Big>) {
         val problems = ArrayList<String>()
-        onEach(bigTexts) { b ->
+        onEach(phones) { b ->
             for (pad in b.whole) {
                 val name = node("padlive_name_$pad")!!
                 if (cut(name)) problems += "${b.lang.code} ${b.text} ${b.width}x${b.height}: ${words(name)}"

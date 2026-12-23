@@ -213,13 +213,15 @@ for line in open(sys.argv[2], "rb").read().split(b"\n")[:-1]:
 parts, hunk = [], None  # each part: [its number, the old blob, [[where it starts, the old lines], ...], a NUL in it]
 for line in open(sys.argv[1], "rb").read().split(b"\n"):
     if line.startswith(b"commit "):
-        parts.append([line[7:], b"", [], False]); hunk = None
+        parts.append([line[7:], b"", [], False]); hunk = None; module = False
     elif not parts:
         continue
     elif line.startswith(b"@@ "):
         hunk = [line.split(b" ")[1], []]; parts[-1][2].append(hunk)
     elif hunk is None and line.startswith(b"index "):
-        parts[-1][1] = line[6:].split(b".")[0]
+        parts[-1][1] = b"" if module or line.endswith(b" 160000") else line[6:].split(b".")[0]  # (no text in a submodule)
+    elif hunk is None and line.endswith(b"file mode 160000"):
+        module = True
     elif hunk is not None and line[:1] in (b" ", b"-"):
         hunk[1].append(line[1:])
     parts[-1][3] = parts[-1][3] or b"\0" in line
@@ -266,6 +268,10 @@ list() { # <lot>: its commits, $tmp/own.<n> (without those of the lots under it)
   # shellcheck disable=SC2086
   git rev-list "${ref[$1]}" --not "$base" ${stacked[$1]} > "$tmp/own.${listed[$1]}" || lost
   git rev-list "${ref[$1]}" --not "$base" > "$tmp/all.${listed[$1]}" || lost
+  # A file renamed: the log gives its new name only, so this change of the old one is noted here, « rename <new name> ».
+  git -c core.quotePath=false log --no-merges -M --diff-filter=R --name-status --format='commit %H' "${ref[$1]}" --not "$base" \
+    | awk -F'\t' -v OFS='\t' '/^commit / { sha = substr($0, 8); next } NF == 3 { print sha, $2, "rename " $3, "", "" }' > "$tmp/renames.${listed[$1]}" || lost
+  cat "$tmp/renames.${listed[$1]}" >> "$tmp/changes" || lost
   git rev-list --merges "${ref[$1]}" --not "$base" | awk 'FILENAME != "-" { done[$0] = 1; next } !($0 in done)' "$tmp/merges" - > "$tmp/new" || lost
   [ -s "$tmp/new" ] || return 0
   cat "$tmp/new" >> "$tmp/merges" || lost
@@ -339,9 +345,10 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       kind=own; [ -z "$advice" ] || kind=all
       shared="$(apart "$shared" "$a" "$b" "$kind")" || lost
       shared="$(apart "$shared" "$b" "$a" "$kind")" || lost
-      # The same file in both heads, byte for byte: nothing to wait for.
+      # The same file in both heads, byte for byte: nothing to wait for (gone from both by a renaming is not that).
       unlike="$(git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "${head[$a]}" "${head[$b]}")" || lost
-      shared="$(common_all "$shared" "$unlike")" || lost
+      renamed="$(cut -f2 "$tmp/renames.${listed[$a]}" "$tmp/renames.${listed[$b]}")" || lost
+      shared="$(common_all "$shared" "$unlike"$'\n'"$renamed")" || lost
     fi
     f="$(head -1 <<< "$shared")"
     if [ -n "$f" ]; then

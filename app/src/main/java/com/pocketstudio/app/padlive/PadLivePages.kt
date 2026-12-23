@@ -256,7 +256,7 @@ internal class PackUndo {
     private var tempo = 0.0
     private var since: Project? = null
 
-    /** The pads as my own hand left them while the pack was made: one pad at a time, a pack brings them together. */
+    /** The pads as my own hand left them while the pack was made: one pad at a time, a pack brings them together (null: it came). */
     private var byHand: LivePads? = null
 
     /** T17-45: the settings of this pad just closed, over these pads: « Vider » closes them, then empties the pad. */
@@ -301,12 +301,12 @@ internal class PackUndo {
         val a = asked
         if (a != null) {
             val hand = byHand
-            if (hand != null && pads != hand) byHand = pads.takeIf { (0 until LivePads.ALL).count { i -> pads.at(i) != hand.at(i) } == 1 }
+            if (busy && hand != null && pads != hand) byHand = pads.takeIf { (0 until LivePads.ALL).count { i -> pads.at(i) != hand.at(i) } == 1 }
             if (busy) {
                 sawBusy = true
                 return
             }
-            if (pads != a.second && canUndo && laid(a.first, song)) {
+            if (pads != a.second && canUndo && laid(a.first, pads, song)) {
                 offered = UndoOffer(pads, pack = a.first, takes = takesGone(a.second, pads))
                 tempo = tempoBpm
                 since = song?.undoKey()
@@ -315,19 +315,24 @@ internal class PackUndo {
             return
         }
         val o = offered ?: return
-        if (busy || !canUndo || pads != o.pads || tempoBpm != tempo || since != song?.undoKey()) offered = null
+        if (busy || !canUndo || pads != o.pads || tempoBpm != tempo) {
+            offered = null
+            return
+        }
+        val now = song?.undoKey()
+        if (sameStep(since, now)) since = now else offered = null
     }
 
     /**
      * C18-live-122: the pack really put its pads: its page took its name (with the sounds, in one step), or, that page
      * having had the same pack already (or no project told), the pads changed otherwise than by my hand.
      */
-    private fun laid(pack: String, song: Project?): Boolean {
+    private fun laid(pack: String, pads: LivePads, song: Project?): Boolean {
         val over = askedOver
         val named = if (song == null || over == null) null else over.padLive.shownPage.let { page ->
             (song.padLive.packOf(page) == pack).takeUnless { it && over.padLive.packOf(page) == pack }
         }
-        return named ?: (byHand == null)
+        return named ?: (pads != byHand)
     }
 
     fun drop() {
@@ -351,6 +356,20 @@ internal fun Project.undoKey(): Project = switchScene(0).copy(
     liveFx = com.pocketstudio.model.LiveFxSettings(), liveQuantum = 1, liveQuantumFine = 0, loopPart = false,
     guide = com.pocketstudio.model.guide.GuideState.EMPTY, songCuts = com.pocketstudio.model.SongCuts(), remix = remix.copy(seconds = 0.0),
 )
+
+/**
+ * From one [undoKey] to the other, no undo step was made: they are the same, or the pads of a performance were written
+ * on their track meanwhile, which comes a moment after it and is no step of its own (Project.withPadsTrack).
+ */
+internal fun sameStep(before: Project?, now: Project?): Boolean {
+    if (before == now) return true
+    if (before == null || now == null) return false
+    val written = now.audioTracks.filter { t -> before.audioTracks.none { it.id == t.id } }.ifEmpty { return false }
+    if (written.any { (it.clip ?: it.previous)?.name != DefaultNames.PADS_LIVE }) return false
+    val strips = written.map { com.pocketstudio.model.AudioTrack.mixerChannel(it.id) }
+    val without = now.mixer.channels.mapIndexed { i, c -> if (i in strips) before.mixer.channels.getOrNull(i) ?: c else c }
+    return now.copy(audioTracks = now.audioTracks - written.toSet(), mixer = now.mixer.copy(channels = without)) == before
+}
 
 /** [reservedPages], with the project they were read from: what « Annuler » needs to know if something else changed. */
 internal class ReservedPages(private val pages: Set<Int>, val song: Project) : Set<Int> by pages {
@@ -457,7 +476,8 @@ internal class TakeUndo {
                 if (pad != null) note(tr("Annuler retire ta prise du pad %s.", PadLive.PAGE_NAMES[PadLive.pageOf(pad)] + (pad % PadLive.PAGE_SIZE + 1)), ui)
                 else clear()
             }
-            what != null && (ui.pads != pads || ui.tempoBpm != tempo || !ui.canUndo || ui.song?.undoKey() != since) -> clear()
+            what != null && (ui.pads != pads || ui.tempoBpm != tempo || !ui.canUndo) -> clear()
+            what != null -> ui.song?.undoKey().let { now -> if (sameStep(since, now)) since = now else clear() }
         }
         wasTakeDone = ui.takeDone
         wasDone = done

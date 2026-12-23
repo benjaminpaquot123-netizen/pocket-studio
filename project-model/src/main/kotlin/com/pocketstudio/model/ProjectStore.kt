@@ -98,17 +98,20 @@ class ProjectStore(private val root: File, private val backup: File? = null) {
         return read.withoutSounds(gone)
     }
 
-    /** The files of [id] nothing could read, kept beside the ones about to be written (never erased on their own). */
-    fun keepUnreadable(id: String) {
+    /** The files of [id] nothing could read, kept beside the ones about to be written (never erased on their own). False: one could not be. */
+    fun keepUnreadable(id: String): Boolean {
+        var all = true
         val stamp = System.currentTimeMillis()
         for (name in listOf(MAIN, BACKUP)) {
             val f = File(folder(id), name)
             // Kept once: the same file met again (nothing could be written since) does not fill the phone.
-            val kept = folder(id).listFiles().orEmpty().any { it.name.startsWith("$name.illisible-") && it.length() == f.length() }
-            if (!f.isFile || kept) continue
+            if (!f.isFile) continue
+            val now = runCatching { f.readBytes() }.getOrNull()
+            if (now != null && folder(id).listFiles().orEmpty().any { it.name.startsWith("$name.illisible-") && it.length() == f.length() && runCatching { it.readBytes() }.getOrNull().contentEquals(now) }) continue
             val to = File(folder(id), "$name.illisible-$stamp")
-            runCatching { Files.copy(f.toPath(), to.toPath()) }.onFailure { to.delete() }
+            runCatching { Files.copy(f.toPath(), to.toPath()) }.onFailure { to.delete(); all = false }
         }
+        return all
     }
 
     /**

@@ -47,7 +47,7 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             val loaded = store.load(id)
             if (loaded != null) return withWaitingLiveTake(withWaitingTakes(loaded))
             // C18-fichiers-14: no file, but its copy is there (a restore that had no room yet): never the first song written over it.
-            fromCopy()?.let { return it }
+            fromCopy(damaged = false)?.let { return it }
             // Audit ultra round 1, n° 22 (seats A c, C e, F d): the project the home offers (« Continuer Mon premier
             // rythme ») is on the phone from its first opening: « Mes projets » lists it, and opening another one
             // (Pad Live's « Live ») never loses it. Not written (a full phone): the session saves it at its first change.
@@ -57,7 +57,7 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             }
         } catch (e: Exception) {
             AppLog.add("Projet illisible : ${e.message} / ${e.cause?.message}")
-            fromCopy()?.let { return it }
+            fromCopy(damaged = true)?.let { return it }
             // Never let the first autosave overwrite files we could not read: move them aside.
             val aside = File(store.folder(id).parentFile, "$id${com.pocketstudio.model.ProjectCatalog.UNREADABLE}${System.currentTimeMillis()}")
             val moved = store.folder(id).renameTo(aside)
@@ -75,17 +75,22 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
 
     /**
      * C18-fichiers-35: the song from its compact copy ([ProjectStore.loadMirror]) when its own files cannot be read: what
-     * waited for it goes on too, and the user is told. The damaged files stay beside. Null: no whole copy.
+     * waited for it goes on too, and the user is told. The [damaged] files stay beside (not [damaged]: there is no file
+     * at all). Null: no whole copy.
      */
-    private fun fromCopy(): Project? {
+    private fun fromCopy(damaged: Boolean): Project? {
         var lost = 0
         val copy = store.loadMirror(id) { lost = it.size } ?: return null
         AppLog.add("Projet repris de sa copie, sons absents : $lost")
-        store.keepUnreadable(id)
-        // Not written (a full phone): the session saves it at its first change.
-        runCatching { store.save(id, copy) }.onFailure { AppLog.add("Copie non écrite : ${it.message}") }
-        val back = if (lost == 0) tr("Le fichier de ce morceau était abîmé : il est revenu, repris de sa dernière sauvegarde.")
-        else ProjectOpening.restoredNotice(1)
+        // Not written (a full phone, the damaged files not kept beside yet): the session saves it at its first change.
+        if (store.keepUnreadable(id)) runCatching { store.save(id, copy) }.onFailure { AppLog.add("Copie non écrite : ${it.message}") }
+        else AppLog.add("Fichiers abîmés pas gardés à côté : copie pas écrite")
+        val name = com.pocketstudio.model.DefaultNames.shown(copy.name)
+        val back = when {
+            lost > 0 -> ProjectOpening.restoredNotice(1)
+            damaged -> tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", name)
+            else -> tr("« %s » est revenu dans tes morceaux.", name)
+        }
         val opened = withWaitingLiveTake(withWaitingTakes(copy))
         notice = listOfNotNull(back, notice).joinToString(" ")
         return opened
@@ -115,7 +120,7 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
                 notice = tr("Ta dernière prise a été gardée : elle est sur sa piste audio.")
                 if (forgotten.isNotEmpty()) {
                     AppLog.add("Prise : les plus anciennes (${forgotten.joinToString { it.file }}) quittent les prises gardées")
-                    notice += " " + tr("Huit prises gardées : la plus ancienne (« %s ») est oubliée.", forgotten.joinToString { com.pocketstudio.model.DefaultNames.shownSample(it.name) })
+                    notice += forgotten.joinToString("") { " " + tr("Huit prises gardées : la plus ancienne (« %s ») est oubliée.", com.pocketstudio.model.DefaultNames.shownSample(it.name)) }
                 }
             }
             p
@@ -173,7 +178,12 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             journals.drop(id, journal.takeId.ifEmpty { null })
             if (written.parts > 0) {
                 AppLog.add("Prise Live récupérée : ${written.parts} parties")
-                notice = com.pocketstudio.model.i18n.trCount(written.parts, "Ta prise Live a été gardée : elle est dans le morceau (1 partie).", "Ta prise Live a été gardée : elle est dans le morceau (%d parties).") + (padsLost?.let { " $it" } ?: "")
+                // After what was said of the waiting takes (AIL-37), never in its place.
+                notice = listOfNotNull(
+                    notice,
+                    com.pocketstudio.model.i18n.trCount(written.parts, "Ta prise Live a été gardée : elle est dans le morceau (1 partie).", "Ta prise Live a été gardée : elle est dans le morceau (%d parties)."),
+                    padsLost,
+                ).joinToString(" ")
                 written.project
             } else {
                 if (written.already) AppLog.add("Prise Live déjà dans le morceau : journal effacé")

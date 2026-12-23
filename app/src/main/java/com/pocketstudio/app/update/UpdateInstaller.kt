@@ -79,7 +79,7 @@ object UpdateInstaller {
         return target
     }
 
-    private fun install(context: Context, apk: File) {
+    private suspend fun install(context: Context, apk: File) {
         val installer = context.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(context.packageName)
@@ -89,7 +89,15 @@ object UpdateInstaller {
         installer.openSession(sessionId).use { session ->
             try {
                 session.openWrite("pocket-studio.apk", 0, apk.length()).use { out ->
-                    apk.inputStream().use { it.copyTo(out) }
+                    apk.inputStream().use { input ->
+                        val buffer = ByteArray(64 * 1024)
+                        while (true) {
+                            coroutineContext.ensureActive()  // « Annuler » stops the hand-over too
+                            val n = input.read(buffer)
+                            if (n < 0) break
+                            out.write(buffer, 0, n)
+                        }
+                    }
                     session.fsync(out)
                 }
                 val intent = Intent(context, InstallResultReceiver::class.java)
@@ -97,6 +105,7 @@ object UpdateInstaller {
                     context, sessionId, intent,
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
                 )
+                coroutineContext.ensureActive()  // past here, Android asks
                 session.commit(pending.intentSender)
             } catch (e: Exception) {
                 // Sessions survive reboots: never leave a broken one behind.

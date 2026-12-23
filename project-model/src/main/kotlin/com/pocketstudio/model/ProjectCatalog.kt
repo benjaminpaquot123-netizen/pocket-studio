@@ -186,9 +186,11 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
      */
     fun restoreFromBackup(failed: (id: String) -> Unit = {}): Int {
         val dir = backup ?: return 0
-        // A folder with no project file in it (a restore the phone had no room for) is not a project it has.
+        // A folder with no project file in it, or only half of one under its temporary name (a restore the phone had no
+        // room for, or cut in the middle), is not a project it has. A damaged one is (see [repairFromCopy]).
         val known = knownIds().filterNot { id ->
-            root.resolve(id).isDirectory && listOf(ProjectStore.MAIN, ProjectStore.BACKUP, ProjectStore.TMP).none { File(root.resolve(id), it).exists() } &&
+            root.resolve(id).isDirectory && listOf(ProjectStore.MAIN, ProjectStore.BACKUP).none { File(root.resolve(id), it).exists() } &&
+                runCatching { store.load(id) }.getOrNull() == null &&
                 trash.listFiles().orEmpty().none { it.isDirectory && it.name.substringBefore('@') == id }
         }
         var restored = 0
@@ -202,6 +204,18 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             }
         }
         return restored
+    }
+
+    /**
+     * C18-fichiers-35: the project [id], which nothing can read, written again from its compact copy ([ProjectStore.loadMirror]);
+     * its damaged files stay beside. Its name and how many sounds the copy could not bring back; null, nothing changed:
+     * no whole copy, or no room.
+     */
+    fun repairFromCopy(id: String): Pair<String, Int>? {
+        var lost = 0
+        val copy = store.loadMirror(id) { lost = it.size } ?: return null
+        if (!store.keepUnreadable(id)) return null
+        return runCatching { store.save(id, oneLiveOnly(id, copy)) }.map { copy.name to lost }.getOrNull()
     }
 
     /** A copy for the cloud backup of each project that has none (saved before the copies existed). */

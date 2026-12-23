@@ -483,10 +483,32 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         // undoes what another thread wrote meanwhile.
         val pending = starterPending.get()
         val starter = if (pending) CurrentProject.pendingStarter(getApplication()) else null
-        val projects = catalog.list().filter { it.id != starter }
+        val projects = repaired(catalog.list()).filter { it.id != starter }
         val trash = catalog.trashed()
         _state.update { it.copy(projects = projects, trash = trash, loading = pending) }
         NewProjectName.suggested = catalog.nextName()
+    }
+
+    /**
+     * C18-fichiers-35: the songs of [listed] nothing can read, brought back from their copy and said by their name (the
+     * open one is its opening's to repair). [listed] as it is when there is none, or no copy.
+     */
+    private fun repaired(listed: List<ProjectInfo>): List<ProjectInfo> {
+        val open = CurrentProject.get(getApplication())
+        val back = listed.filter { it.unreadable && it.id != open }.mapNotNull { info -> catalog.repairFromCopy(info.id)?.let { info.id to it } }
+        if (back.isEmpty()) return listed
+        AppLog.add("Morceaux repris de leur copie : ${back.size}")
+        val said = back.joinToString(" ") { (_, song) ->
+            val (name, lost) = song
+            tr("« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.", com.pocketstudio.model.DefaultNames.shown(name)) +
+                if (lost > 0) " " + com.pocketstudio.app.rhythm.ProjectOpening.restoredNotice(1) else ""
+        }
+        // After what was just said of something else, never in its place.
+        _state.update {
+            if (it.message == null) it.copy(message = said, messageOk = true, messageAbout = back.first().first)
+            else it.copy(message = "${it.message} $said")
+        }
+        return catalog.list()
     }
 
     /**

@@ -1,1 +1,6 @@
-{}
+{
+  "Supprimer le modèle ?": "मॉडल डिलीट करें?",
+  "Pour créer d'autres sons, il faudra le retélécharger (%s).": "और साउंड बनाने के लिए इसे फिर से डाउनलोड करना होगा (%s)।",
+  "Jeter ce son ?": "यह साउंड फेंक दें?",
+  "S'il n'est posé ni sur un pad ni sur une piste, il sera perdu.": "अगर यह किसी पैड या ट्रैक पर नहीं है, तो यह खो जाएगा।"
+}

@@ -13247,8 +13247,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         /** Longest microphone take (34 MB of memory). */
         /** A take lasts 5 minutes at most (a whole song: 57 MB of mono float in memory). */
         const val MAX_AUDIO_SECONDS = 300
-        /** App away: how long the engine still runs for a Pad Live take to reach its bar line (6 s at 40 BPM). */
-        const val TAKE_END_MS = 10_000L
+        /** App away: how long the engine still runs for a Pad Live take to reach its bar line (10.5 s for 7 beats at 40 BPM). */
+        const val TAKE_END_MS = 12_000L
         /** Audit ultra round 1 (n° 31): how long « Rien n'a été joué pendant la prise » stays. */
         const val TAKE_EMPTY_MS = 6000L
         const val MAX_EXPORT_BARS = 64

@@ -46,3 +46,26 @@ chemin: Structure, ▶ d'une autre partie pendant la voix | test: C18t13RemixPar
 chemin: Morceau, « ⟳ Partie » pendant la voix | test: C18t13RemixPartieToucheeTest#loopThePartWhileSingingTheSongKeepsTheSongInOrder
 chemin: Micro, tempo touché pendant le décompte | test: C18t13RemixSonSurPisteTest#aTakeSungAfterTheTempoChangedInTheCountInIsNotSaidOutOfTempo
 chemin: Live, enregistrer une case pendant qu'un son se prépare | test: C18t13LiveGrilleTest#recordingAnAudioCellWhileASoundIsPreparedIsSaid
+chemin: Pad Live, casque débranché pendant une prise, appli en arrière-plan | test: C18t13LivePadsTest#appAwayTheEngineStopsOnceTheTakeIsOver
+chemin: Guide, « Écouter » et « Depuis le début » pendant la voix | test: C18t13RemixPartieToucheeTest#listeningToTheSongWhileSingingIsRefusedAndTheMusicGoesOn
+chemin: Live, case audio, micro repris par le téléphone | test: C18t13RemixCaseMicroTest#aMicrophoneTakenAwayEndsTheCellAndKeepsTheTake
+
+## Preuves
+
+- `*C18t13*` : 42 tests verts. Lecture, Pad Live et « Écouter » d'avant : verts (510 tests avec les nôtres).
+- 83 anciennes classes voisines, plus ViewModelFuzz, ChaosAndroid, PairwiseInteractions, WeekInTheLife : jouées sur e92fe6e6, avant les deux dernières corrections (« Écouter », casque avec l'appli en arrière-plan). Rouges hérités seulement.
+- `:project-model:test` entier : 1713 tests, un seul rouge, hérité.
+- `garde-transverse.sh` entière, sur b4ae92ab : 754 tests, deux rouges, hérités. Après elle, seule la durée d'attente du moteur est passée de 10 à 12 s ; `*C18t13*` rejoué.
+
+## Rouges hérités, non touchés
+
+- I18nCatalogTest.noTranslationIsLeftUnused : 7 clés orphelines d'autres lots (en/home.json : 5 ; en/record.json « Enregistrer les boutons » ; en/ultra1_export.json « Enregistrer ce que je joue sur la 303 »). Aucune de ce lot.
+- Tour8KeyboardBigFontTest#phone360At200.
+- Oracles1215Test#theRobotJudgesTheRealAppRight[R5_p_g2_vide] et [R5_p_g10_vide] : absents de la liste de la fiche ; mêmes rouges avec le code d'avant les corrections du lot (172c1be0).
+
+## Non prouvé, laissé
+
+- Vrai téléphone : casque débranché, micro écran éteint, appel entrant.
+- « Rien n'a été entendu » se dit aussi quand le seul son était au début d'une très longue prise, sorti des mesures gardées.
+- « Pose du son… » peut disparaître pendant qu'une seconde pose travaille encore ; rien n'est perdu.
+- « Annuler » avant l'ouverture d'un micro en panne : « Le micro ne répond pas » s'affiche quand même.

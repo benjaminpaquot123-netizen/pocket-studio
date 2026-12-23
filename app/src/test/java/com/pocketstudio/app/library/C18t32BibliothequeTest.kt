@@ -9,6 +9,7 @@ import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -153,6 +154,54 @@ class C18t32BibliothequeTest {
         held.getValue("b.zip").countDown()
         waitFor("b there") { vm.packs.value.downloading.isEmpty() }
         assertTrue("said: ${vm.packs.value.message}", "Pack a" in vm.packs.value.message.orEmpty())
+    }
+
+    /** The library closed while the queue runs, opened again once it is over: what could not come is still to be read. */
+    @Test
+    fun whatTheQueueCouldNotFetchIsStillToReadWhenTheLibraryIsOpenedAgain() {
+        held["b.zip"] = CountDownLatch(1)
+        offer(publish("a", there = false), publish("b"))
+        vm.downloadAll(complete = false)
+        vm.closed()
+        held.getValue("b.zip").countDown()
+        waitFor("queue over") { vm.packs.value.queue == null }
+        vm.dismissMessage() // what opening the library does
+        assertTrue("said: ${vm.packs.value.message}", "Pack a" in vm.packs.value.message.orEmpty())
+        // Read, the library closed: it is not said for ever.
+        vm.closed()
+        vm.dismissMessage()
+        assertNull(vm.packs.value.message)
+    }
+
+    /** « À jour » is only said when nothing is missing: here a pack fetched on its own was stopped meanwhile. */
+    @Test
+    fun theLibraryIsNotSaidUpToDateWithoutThePackThatWasStopped() {
+        held["a.zip"] = CountDownLatch(1)
+        held["b.zip"] = CountDownLatch(1)
+        offer(publish("a"), publish("b"))
+        vm.downloadPack("a")
+        waitFor("a asked") { "a.zip" in asked }
+        vm.downloadAll(complete = false)
+        vm.cancelDownload("a")
+        held.getValue("a.zip").countDown()
+        waitFor("a stopped") { "a" !in vm.packs.value.downloading }
+        held.getValue("b.zip").countDown()
+        waitFor("queue over") { vm.packs.value.queue == null }
+        val said = vm.packs.value.message.orEmpty()
+        assertTrue("said: $said", said.isNotEmpty() && "à jour" !in said)
+    }
+
+    /** What a touch just got for an answer stays said when a pack arrives. */
+    @Test
+    fun aNoticeIsStillSaidWhenAPackArrives() {
+        held["b.zip"] = CountDownLatch(1)
+        offer(publish("b"))
+        vm.downloadPack("b")
+        waitFor("asked") { "b.zip" in asked }
+        vm.notice("Réessaie dans un instant.")
+        held.getValue("b.zip").countDown()
+        waitFor("b there") { vm.packs.value.downloading.isEmpty() }
+        assertEquals("Réessaie dans un instant.", vm.packs.value.message)
     }
 
     /** V1-163: a pack that arrives does not wipe out the preview that failed. */

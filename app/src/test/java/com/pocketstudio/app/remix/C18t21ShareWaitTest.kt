@@ -50,6 +50,9 @@ class C18t21ShareWaitTest {
         /** The ratio of each fitted copy, and whether one made a second time fails (no memory left). */
         val ratios = HashMap<Long, Double>()
         @Volatile var failsAgain = false
+        /** No copy can be made at all, and how many were asked for. */
+        @Volatile var noMemory = false
+        @Volatile var asked = 0
         /** The song each export engine holds (7: as it is; 8 and more: copies fitted to a tempo), and the files rendered with it. */
         val held = HashMap<Long, Long>()
         val rendered = ArrayList<Pair<String, Long>>()
@@ -103,7 +106,8 @@ class C18t21ShareWaitTest {
             stretching.countDown()
             stretchGate?.await(30, TimeUnit.SECONDS)
             return synchronized(this) {
-                if (failsAgain && ratio in ratios.values) 0L else (++copies).also { ratios[it] = ratio }
+                asked++
+                if (noMemory || failsAgain && ratio in ratios.values) 0L else (++copies).also { ratios[it] = ratio }
             }
         }
         override fun stemsRelease(handle: Long): Boolean = true
@@ -306,6 +310,36 @@ class C18t21ShareWaitTest {
         val said = vm.export.value.error.orEmpty()
         assertEquals(emptyList<Pair<String, Long>>(), files())
         assertTrue("« $said »", said.contains("mémoire") && !said.contains("il garde son tempo"))
+    }
+
+    /** The memory missing from the song's first fitting on (second review): said, and tried again at the next share. */
+    @Test
+    fun aSongThatCouldNotBeFittedIsNeverSharedOutOfTime() {
+        sink.noMemory = true
+        val vm = open(bpm = 100.0)
+        vm.useSong(song("chanson"))
+        waitUntil("the fitting never failed") { sink.asked > 0 && !vm.remixStretching.value }
+        vm.shareSong(ExportFormat.Wav)
+        ended(vm)
+        val said = vm.export.value.error.orEmpty()
+        assertEquals("said « $said »", emptyList<Pair<String, Long>>(), files())
+        assertTrue("« $said »", said.contains("mémoire"))
+        sink.noMemory = false
+        vm.dismissShare()
+        vm.shareSong(ExportFormat.Wav)
+        waitUntil("no file once the memory is back: ${vm.export.value.error}") { files().isNotEmpty() }
+        assertEquals("the copy at 100 BPM", 8L, files().single().second)
+    }
+
+    /** « Annuler » touched just as the export ended: nothing is left to stop, the next share goes out. */
+    @Test
+    fun aCancelWithNothingToStopNeverBlocksTheNextShare() {
+        val vm = open()
+        vm.cancelExport()
+        vm.shareSong(ExportFormat.Wav)
+        ended(vm)
+        assertNull(vm.export.value.error)
+        assertEquals(1, files().size)
     }
 
     /** « Annuler », then « Partager » again while the first one still ends: said, and it stays said. */

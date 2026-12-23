@@ -220,3 +220,5 @@ filtre: c18t 10 *Tour8KeyboardBigFontTest
 filtre: c18t 10 *RepT17MixBarHeightTest
 filtre: c18t 10 *RepT17MixSimpleTest
 filtre: c18t 10 *T11RRecordBarTest
+zone: rep t17-mix cf4aad0089010faf08c852a0edcbe8fdadd2aaa6
+filtre: rep t17-mix *Tour8KeyboardBigFontTest

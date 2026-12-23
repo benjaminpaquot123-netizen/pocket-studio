@@ -136,6 +136,10 @@ class C18t78PlaceDansLeMorceauTest {
     @Test
     fun aVoiceFollowsItsPartWhenAnEarlierOneIsRepeated() = voiceFollows { setSongRepeats(0, 2) }
 
+    /** B put first while A plays: its voice goes with it. */
+    @Test
+    fun aVoiceFollowsItsPartWhenItIsMovedFirst() = voiceFollows { moveSongPart(1, 0) }
+
     /** A volume curve along the song, low from B's first bar. */
     @Test
     fun aCurveFollowsItsPartWhenAnEarlierOneIsRepeated() {

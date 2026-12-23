@@ -118,6 +118,15 @@ class C18t78VoixUneFoisTest {
     @Test
     fun aVoicePlayedOnceComesBackWithItsPartWhenTheDrumsGrow() = assertEquals(64f, comesBackEvery { setDrumBars(4) })
 
+    /** The same, the part made longer while it plays. */
+    @Test
+    fun aVoicePlayedOnceComesBackWithItsPartMadeLongerWhilePlaying() {
+        assertEquals("one bar", 64f, comesBackEvery { togglePlay(); pass(300); setDrumBars(4); pass(300); told = sink.of(AUDIO_CLIP_PARAM, 0).lastOrNull { it.b == 1 }?.value; togglePlay() })
+        assertEquals("told while it plays", 64f, told)
+    }
+
+    private var told: Float? = null
+
     /** The voice set to « Une fois » once the part has its four bars. */
     @Test
     fun control_setAfterThePartGrewItComesBackWithIt() = assertEquals(64f, comesBackEvery { setDrumBars(4); setAudioOnce(0, false); setAudioOnce(0, true) })

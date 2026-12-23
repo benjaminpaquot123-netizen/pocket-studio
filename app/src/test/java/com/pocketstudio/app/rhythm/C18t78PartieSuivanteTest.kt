@@ -114,4 +114,13 @@ class C18t78PartieSuivanteTest {
         assertEquals("the next part is sent again, without the 303", 16, after { it.removeAcidLine() }.armed())
     }
 
+    /** An instrument that plays in the second part only, deleted during the first. */
+    @Test
+    fun anInstrumentDeletedIsGoneFromTheNextPart() {
+        val told = after { it.deleteTrack(0) }
+        assertEquals("the next part is sent again", 16, told.armed())
+        // CMD_SYNTH_NOTE_COUNT (27): the track above 16 bits, its number of notes under them.
+        assertEquals("without its notes", 0, told.last { it[0] == 27 && it[2].toInt() shr 16 == 0 }[2].toInt() and 0xFFFF)
+    }
+
 }

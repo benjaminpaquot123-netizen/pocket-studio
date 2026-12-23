@@ -635,14 +635,14 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
                 else -> tr("L'idée est là.")
             }
             val toDo = when {
-                "M9" in fails -> tr("À faire : sur le premier temps de chaque mesure, mets une note de l'accord.")
+                "M9" in fails -> tr("À faire : mets plus de notes de l'accord, surtout sur le premier temps de chaque mesure.")
                 "M10" in fails -> tr("À faire : réécoute avec les accords et change les notes qui te gênent.")
                 "M4" in fails -> tr("À faire : enlève une ou deux notes, pour laisser un silence.")
                 "M3" in fails -> tr("À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.")
                 "M11" in fails -> tr("À faire : change la hauteur d'une ou deux notes.")
                 "M12" in fails -> tr("À faire : mets certaines notes plus fort et d'autres plus doucement.")
                 "M14" in fails -> tr("À faire : allonge une note et raccourcis-en une autre.")
-                "M1" in fails -> tr("À faire : remplis 8 mesures.")
+                "M1" in fails -> tr("À faire : fais une ligne de 8 mesures.")
                 else -> tr("À faire : réécoute tout et change ce qui te plaît le moins.")
             }
             return tr("%1\$s : %2\$s %3\$s", name, fine, toDo)

@@ -205,13 +205,7 @@ void Engine::applyCommand(const Command& command) {
             }
             break;
         case CommandType::SetTempo: {
-            const double before = sequencer_.samplesPerStep();
             sequencer_.setTempo(command.value);
-            // The notes already started end on the step where they are written (C18T-19).
-            const double ratio = sequencer_.samplesPerStep() / before;
-            if (ratio != 1.0) {
-                for (auto& t : tracks_) t.notes.onStep(0, std::numeric_limits<int>::min(), ratio);
-            }
             // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
             clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
@@ -322,7 +316,8 @@ void Engine::applyCommand(const Command& command) {
             if (param == LayerGain) mixer_.setLayerGain(ch, command.value);
             else if (param == LayerThrough) mixer_.setLayerThrough(ch, command.value > 0.5f);
             else t.setLayer(layer, param, command.value);
-            if (param == InstrumentTrack::LayerOn && command.value > 0.5f) {
+            // (A track that is off keeps its fade there: renderLayers sets it when the track is back.)
+            if (param == InstrumentTrack::LayerOn && command.value > 0.5f && t.on) {
                 layerTail_[static_cast<size_t>(track * kLayers + layer)] = static_cast<int>(kLayerTailSeconds * static_cast<float>(sampleRate_));
             }
             break;

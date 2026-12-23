@@ -89,6 +89,20 @@ class C18t21KeptSoundTest {
         assertTrue("said « $first », then « $said »: the sound is lost at the next opening", said != null && said != first)
     }
 
+    /** Unreadable favourites (left as they are, nothing written): the message of the opening is long gone, it is said again. */
+    @Test
+    fun aKeptSoundIsNotSaidKeptWhenTheFavouritesAreReadOnly() {
+        ProjectStore(projects).save("p-nuit", Project(name = "Nuit").addTrack("Lead")!!)
+        CurrentProject.set(app, "p-nuit")
+        NativeEngine.sink = Sink()
+        val vm = RhythmViewModel(app)
+        waitUntil("the project never opened") { vm.project.value.name == "Nuit" }
+        val file = RhythmViewModel::class.java.getDeclaredField("favoritesFile").apply { isAccessible = true }.get(vm)
+        file.javaClass.declaredFields.single { it.name == "writable" }.apply { isAccessible = true }.setBoolean(file, false)
+        vm.saveSynthFavorite("Mon lead")
+        waitUntil("« ${vm.notice.value} » stays said: the sound is lost at the next opening") { vm.notice.value.orEmpty().contains("n'ont pas pu être écrits") }
+    }
+
     private fun whistleOnPadOne(): RhythmViewModel {
         val dir = com.pocketstudio.app.library.MySoundLibrary.store(app).dir
         dir.deleteRecursively()

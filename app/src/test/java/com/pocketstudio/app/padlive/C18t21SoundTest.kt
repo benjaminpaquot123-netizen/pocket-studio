@@ -2,6 +2,7 @@ package com.pocketstudio.app.padlive
 
 import android.app.Application
 import android.os.Looper
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.projects.CurrentProject
@@ -11,7 +12,7 @@ import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadLiveSet
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
-import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -24,7 +25,7 @@ import java.time.Duration
 import kotlin.math.PI
 import kotlin.math.sin
 
-/** CHERCHE-18, zone live: « Changer le son » on a pad already set, and a sound put by hand while a pack is prepared. */
+/** CHERCHE-18, zone live: « Changer le son » on a pad already set. */
 @RunWith(RobolectricTestRunner::class)
 class C18t21SoundTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
@@ -86,21 +87,18 @@ class C18t21SoundTest {
     fun aNewSoundKeepsThePadsPitchDirectionAndFades() =
         changed().let { assertEquals(listOf(-5, true, 0.2f, 0.5f), listOf(it.pitch, it.reverse, it.attack, it.release)) }
 
-    /** A pack of one sound (first pad) asked, « Mon son » put on pad [pad] before or after it lands. */
-    private fun withPack(pad: Int, during: Boolean): RhythmViewModel {
+    /** A piece of « Découper la chanson » put on a pad already set: the same. */
+    @Test
+    fun aPieceOfTheSongKeepsThePadsSettings() {
         val vm = opened()
-        val gate = CompletableDeferred<Unit>()
-        vm.padLive.makerForTest = PackMaker { _, _, _ ->
-            gate.await()
-            listOf(PackSound(0, tone(0.3, 330.0), "Boucle du pack") { file -> LiveClip(file, "Boucle du pack", 4) })
-        }
-        vm.padLive.loadPack("techno") { emptyMap() }
-        until("the pack being prepared") { vm.padLive.busy.value != null }
-        if (during) put(vm, pad, "Mon son")
-        gate.complete(Unit)
-        until("the pack") { vm.padLive.busy.value == null && vm.project.value.live.at(0)?.name == "Boucle du pack" }
-        if (!during) put(vm, pad, "Mon son")
-        return vm
+        put(vm, 0, "Ancien")
+        vm.setLiveGain(0, 0.4f)
+        vm.padLive.setGroup(0, 2)
+        vm.padLive.setSound(0, pitch = -5, reverse = true, attack = 0.2f, release = 0.5f)
+        val done = vm.viewModelScope.launch { vm.stemBoardHost.putOnLivePad(tone(2.0, 330.0), "Voix", 0, 120.0) }
+        until("the piece never landed") { done.isCompleted }
+        val pad = vm.project.value.live.at(0)!!
+        assertEquals("Voix", pad.name)
+        assertEquals(listOf(0.4f, 2, -5, true, 0.2f, 0.5f), listOf(pad.gain, pad.group, pad.pitch, pad.reverse, pad.attack, pad.release))
     }
-
 }

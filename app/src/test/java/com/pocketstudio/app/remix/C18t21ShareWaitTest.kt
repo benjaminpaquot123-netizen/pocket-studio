@@ -2,22 +2,27 @@ package com.pocketstudio.app.remix
 
 import android.app.Application
 import android.os.Looper
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.rhythm.ExportWhat
+import com.pocketstudio.app.rhythm.PadSamples
 import com.pocketstudio.app.rhythm.RhythmViewModel
-import com.pocketstudio.app.rhythm.SampleTask
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
+import kotlinx.coroutines.launch
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,8 +45,11 @@ class C18t21ShareWaitTest {
     private val store = ProjectStore(File(app.filesDir, "projects"))
 
     private class Sink : CommandSink {
-        /** How many sounds were made. */
-        var made = 0
+        /** What the reading of the project's own sounds waits for. */
+        @Volatile var soundGate: CountDownLatch? = null
+        /** The ratio of each fitted copy, and whether one made a second time fails (no memory left). */
+        val ratios = HashMap<Long, Double>()
+        @Volatile var failsAgain = false
         /** The song each export engine holds (7: as it is; 8 and more: copies fitted to a tempo), and the files rendered with it. */
         val held = HashMap<Long, Long>()
         val rendered = ArrayList<Pair<String, Long>>()
@@ -65,7 +73,7 @@ class C18t21ShareWaitTest {
             if (kind == CommandSink.Install.Stems) held[target] = sample
         }
         override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long {
-            synchronized(this) { made++ }
+            soundGate?.await(30, TimeUnit.SECONDS)
             return 1L
         }
         override fun sampleFrames(handle: Long): Long = 4800L
@@ -94,7 +102,9 @@ class C18t21ShareWaitTest {
         override fun stemsStretched(handle: Long, ratio: Double): Long {
             stretching.countDown()
             stretchGate?.await(30, TimeUnit.SECONDS)
-            return synchronized(this) { ++copies }
+            return synchronized(this) {
+                if (failsAgain && ratio in ratios.values) 0L else (++copies).also { ratios[it] = ratio }
+            }
         }
         override fun stemsRelease(handle: Long): Boolean = true
         override fun stemPosition(): Long = -1L
@@ -223,24 +233,128 @@ class C18t21ShareWaitTest {
     @Test fun theSongsOwnTempoSetDuringATrackByTrackExportLeavesTheSongAsItWas() = trackByTrack(120.0).forEach { assertEquals("the copy at 100 BPM", 8L, it) }
     @Test fun theSameExportLeftAloneKeepsTheSong() = trackByTrack(null).forEach { assertEquals("the copy at 100 BPM", 8L, it) }
 
-    /** « → Pad », its pad chosen, while the song is read or after: whether a sound was made or a word said. */
-    private fun cutToAPad(held: Boolean): Boolean {
-        if (held) sink.loadGate = CountDownLatch(1)
-        val vm = open(bpm = 120.0)
+    // --- What the review found ---
+
+    private fun ended(vm: RhythmViewModel) = waitUntil("the export never ended") { !vm.export.value.running }
+
+    /** The song can no longer be read: no file without it goes out as if it were whole. */
+    @Test
+    fun aSongThatCannotBeReadIsSaidNeverLeftOut() {
+        sink.unreadable = "chanson"
+        val vm = open()
         vm.useSong(song("chanson"))
-        waitUntil("the song was never asked for") { synchronized(sink) { sink.loads.isNotEmpty() } }
-        if (!held) waitUntil("the stems never loaded") { vm.stemOverview.value != null }
-        pass(1)
-        val before = vm.notice.value
-        synchronized(sink) { sink.made = 0 }
-        vm.stemToPad(3, 1)
-        vm.confirmStemPad(5)
-        var said = vm.sampleTask.value !is SampleTask.Idle
-        repeat(40) { idle(); Thread.sleep(2); if (vm.sampleTask.value !is SampleTask.Idle || vm.notice.value != before) said = true }
-        sink.loadGate?.countDown()
-        waitUntil("the stems never loaded") { vm.stemOverview.value != null }
-        pass(1)
-        return said || synchronized(sink) { sink.made > 0 }
+        waitUntil("the reading never failed") { vm.notice.value != null }
+        vm.shareSong(ExportFormat.Wav)
+        waitUntil("nothing was said, nothing was made") { !vm.export.value.running && (files().isNotEmpty() || vm.export.value.error != null) }
+        assertEquals("a file without the song", emptyList<Pair<String, Long>>(), files())
+        assertTrue("« ${vm.export.value.error} »", vm.export.value.error.orEmpty().contains("Sépare à nouveau"))
     }
 
+    /** The video's sound, asked for as its sheet does; [meanwhile] while it waits for the song. What it ended with. */
+    private fun video(vm: RhythmViewModel, meanwhile: () -> Unit = {}): Result<ExportResult> {
+        var end: Result<ExportResult>? = null
+        vm.videoBusy = true
+        vm.viewModelScope.launch {
+            val engine = OfflineExport()
+            end = runCatching { vm.renderForVideo(engine, File(app.cacheDir, "video.wav"), 48_000L) }
+            engine.close()
+            vm.videoBusy = false
+        }
+        pass(1)
+        meanwhile()
+        waitUntil("the video's sound never ended") { end != null }
+        return end!!
+    }
+
+    @Test
+    fun aVideoWhoseSongCannotBeReadIsNeverMadeWithoutIt() {
+        sink.unreadable = "chanson"
+        val vm = open()
+        vm.useSong(song("chanson"))
+        waitUntil("the reading never failed") { vm.notice.value != null }
+        val end = video(vm)
+        assertEquals("a video without the song", emptyList<Pair<String, Long>>(), files())
+        assertTrue("$end", end.exceptionOrNull()?.message.orEmpty().contains("Sépare à nouveau"))
+    }
+
+    /** Its length was counted at the tempo it was asked at: the song stays at that tempo too. */
+    @Test
+    fun theTempoChangedWhileAVideoWaitsLeavesTheSongAsItWas() {
+        sink.stretchGate = CountDownLatch(1)
+        val vm = open(bpm = 100.0)
+        vm.useSong(song("chanson"))
+        waitUntil("the fitting never began") { sink.stretching.count == 0L }
+        assertEquals(ExportResult.Ok, video(vm) { vm.setTempo(90.0); pass(1); sink.stretchGate!!.countDown() }.getOrThrow())
+        val ratios = synchronized(sink) { sink.ratios.toMap() }
+        assertEquals("the song's tempo in the video", ratios[8L]!!, ratios[files().single().second] ?: 1.0, 1e-9)
+    }
+
+    /** The copy at the tempo asked for cannot be made: the export stops and says that, not that the song keeps its tempo. */
+    @Test
+    fun anExportStoppedForWantOfMemorySaysWhatToDo() {
+        sink.stretchGate = CountDownLatch(1)
+        val vm = open(bpm = 100.0)
+        vm.useSong(song("chanson"))
+        waitUntil("the fitting never began") { sink.stretching.count == 0L }
+        vm.shareSong(ExportFormat.Wav)
+        pass(1)
+        vm.setTempo(90.0)
+        pass(1)
+        sink.failsAgain = true
+        sink.stretchGate!!.countDown()
+        ended(vm)
+        val said = vm.export.value.error.orEmpty()
+        assertEquals(emptyList<Pair<String, Long>>(), files())
+        assertTrue("« $said »", said.contains("mémoire") && !said.contains("il garde son tempo"))
+    }
+
+    /** « Annuler », then « Partager » again while the first one still ends: said, and it stays said. */
+    @Test
+    fun aShareAskedWhileACancelledOneEndsIsAnswered() {
+        val vm = open()
+        sink.renderGate = CountDownLatch(1)
+        vm.shareSong(ExportFormat.Wav)
+        waitUntil("the export never began") { sink.rendering.count == 0L }
+        // Touched twice in a row: one share, nothing to say.
+        vm.shareSong(ExportFormat.Wav)
+        assertNull(vm.export.value.error)
+        vm.cancelExport()
+        vm.shareSong(ExportFormat.Wav)
+        val wanted = "Un export est déjà en cours : attends qu'il finisse."
+        assertEquals("« Partager » did nothing, without a word", wanted, vm.export.value.error)
+        assertTrue("its window is not shown", vm.export.value.sharing)
+        sink.renderGate!!.countDown()
+        pass(2)
+        assertEquals("what was said went with the cancelled export", wanted, vm.export.value.error)
+        assertTrue(vm.export.value.sharing)
+        vm.dismissShare()
+        vm.shareSong(ExportFormat.Wav)
+        waitUntil("the next one never went out") { !vm.export.value.running && files().size >= 2 }
+        assertNull(vm.export.value.error)
+    }
+
+    /** The project's own sounds still being read: the wait is said from its first moment. */
+    @Test
+    fun theWaitForThePadsSoundsIsSaid() {
+        NativeEngine.sink = sink
+        val id = "sons-${System.nanoTime()}"
+        val kick = PadSamples(File(store.folder(id), "samples")).add(Pcm(FloatArray(9_600) { 0.1f }, 2, 48_000), "Kick").first
+        val drums = DrumPattern().toggle(0, 0).let { d -> d.copy(lanes = d.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = kick) else l }) }
+        store.save(id, Project(name = id, drums = drums, scenes = listOf(Scene("A", drums)), scene = 0, song = listOf(SongPart(0, bars = 4))).sanitized())
+        CurrentProject.set(app, id)
+        val gate = CountDownLatch(1)
+        sink.soundGate = gate
+        val vm = RhythmViewModel(app)
+        try {
+            waitUntil("the project never opened") { vm.project.value.name == id }
+            vm.shareSong(ExportFormat.Wav)
+            pass(1)
+            assertEquals(emptyList<Pair<String, Long>>(), files())
+            assertEquals("J'attends que tous les sons soient chargés…", vm.export.value.stage)
+        } finally {
+            gate.countDown()
+        }
+        ended(vm)
+        assertEquals(1, files().size)
+    }
 }

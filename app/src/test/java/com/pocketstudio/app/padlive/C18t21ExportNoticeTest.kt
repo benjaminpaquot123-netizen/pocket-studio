@@ -131,11 +131,6 @@ class C18t21ExportNoticeTest {
         waitFor("the pads' track") { vm.project.value.padLive.take != null }
     }
 
-    /** Whatever the fixed state may hold about a pad left out: any other field than the files and the folder. */
-    private fun PerfShare.missingSaid(state: PerfStemsUi): String? =
-        state.javaClass.declaredFields.filter { it.name !in setOf("files", "inMusic", "\$stable") && !java.lang.reflect.Modifier.isStatic(it.modifiers) }
-            .joinToString { it.isAccessible = true; "${it.name}=${it.get(state)}" }.ifBlank { null }
-
     /** The pads' files are being written: « Partager mon morceau » waits or refuses, it never takes their notification. */
     @Test
     fun aSongExportNeverTakesTheNotificationOfThePadsFiles() {
@@ -149,5 +144,34 @@ class C18t21ExportNoticeTest {
         val now = ExportRun.state.value?.title
         assertTrue("pads still being written", vm.padLive.perf.stems.value is PerfStemsUi.Running)
         assertEquals("the notification and its « Annuler » are now the other export's", first, now)
+    }
+
+    /** The other way round, and with the video: one at a time, and it is said. */
+    @Test
+    fun theVideoAndThePadsFilesNeverRunTogether() {
+        val vm = liveWithSounds()
+        take(vm)
+        vm.padLive.perf.shareForTest = {}
+        vm.videoBusy = true
+        vm.padLive.perf.shareStems(app)
+        assertEquals(PerfStemsUi.Failed("Une vidéo est en cours : attends qu'elle finisse."), vm.padLive.perf.stems.value)
+        assertNull("the video's notification was taken", ExportRun.state.value)
+        vm.videoBusy = false
+        vm.padLive.perf.shareStems(app)
+        assertTrue("pads still being written", vm.padLive.perf.stems.value is PerfStemsUi.Running)
+        assertTrue("a video may start meanwhile", vm.exportBusy)
+    }
+
+    /** « Annuler » on the pads' files, then « Partager le son » before they have ended: answered. */
+    @Test
+    fun theSoundAskedWhileThePadsFilesEndIsAnswered() {
+        val vm = liveWithSounds()
+        take(vm)
+        vm.padLive.perf.shareForTest = {}
+        vm.padLive.perf.shareStems(app)
+        vm.padLive.perf.cancel()
+        vm.padLive.perf.shareSound(ExportFormat.Wav)
+        assertEquals("Un export est déjà en cours : attends qu'il finisse.", vm.export.value.error)
+        waitFor("the pads' files ended") { vm.padLive.perf.stems.value == PerfStemsUi.Idle }
     }
 }

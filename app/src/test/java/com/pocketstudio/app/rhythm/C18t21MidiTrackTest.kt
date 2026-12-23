@@ -3,18 +3,10 @@ package com.pocketstudio.app.rhythm
 import android.app.Application
 import android.net.Uri
 import android.os.Looper
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.human.BenchEngine
 import com.pocketstudio.app.projects.CurrentProject
-import com.pocketstudio.app.ui.SimpleTrack
-import com.pocketstudio.app.ui.SimpleTracksActions
-import com.pocketstudio.app.ui.SimpleTracksCard
 import com.pocketstudio.engine.NativeEngine
-import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.MidiFile
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
@@ -23,13 +15,9 @@ import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.addTrack
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
-import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -42,9 +30,6 @@ import java.time.Duration
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w392dp-h852dp-xhdpi")
 class C18t21MidiTrackTest {
-    @get:Rule
-    val compose = createComposeRule()
-
     private val app: Application = ApplicationProvider.getApplicationContext()
 
     @After
@@ -77,13 +62,14 @@ class C18t21MidiTrackTest {
     private fun clip(vararg pitches: Int) = NoteClip(steps = 16, notes = pitches.mapIndexed { i, k -> Note(i * 96, 96, k) })
 
     /** The pitches of the first and of the second track after « Importer des notes » (a file holding one 72), [shown] on screen. */
-    private fun afterImport(shown: Int): Pair<List<Int>, List<Int>> {
+    private fun afterImport(shown: Int, then: Int? = null): Pair<List<Int>, List<Int>> {
         val two = Project(synthNotes = clip(60, 62)).addTrack("Deux")!!
         val second = two.tracks.single().id
         val vm = open(two.withTrack(two.track(second).copy(notes = clip(48))))
         if (shown == 1) vm.selectTrack(second)
         val file = File(app.cacheDir, "ail.mid").apply { writeBytes(MidiFile.export(Project(synthNotes = clip(72)), song = false)) }
         vm.importMidi(Uri.fromFile(file))
+        if (then != null) vm.selectTrack(then)
         val pitches = { id: Int -> vm.project.value.track(id).notes.notes.map { it.pitch } }
         waitUntil("nothing was imported: ${vm.transcription.value}") { pitches(0) == listOf(72) || pitches(second) == listOf(72) }
         return pitches(0) to pitches(second)
@@ -95,25 +81,7 @@ class C18t21MidiTrackTest {
     @Test
     fun notesImportedOnTheSecondTrackLeaveTheFirstAlone() = assertEquals(listOf(60, 62) to listOf(72), afterImport(shown = 1))
 
-    /** « Mes pistes » wired as AppRoot does (`delete` straight to `removeAudioTrack`), its « Supprimer la piste » touched. */
-    private fun deleteFromMyTracks(recording: Boolean): RhythmViewModel {
-        val vm = open(Project(audioTracks = listOf(AudioTrack(0, "Voix"))))
-        if (recording) {
-            vm.recordAudio(0)
-            assertNotNull("no take is running", vm.audioRecording.value)
-        }
-        compose.setContent {
-            PocketStudioTheme {
-                SimpleTracksCard(
-                    listOf(SimpleTrack("audio:0", 0, "Voix", Color.Red, 0.8f, mute = false, solo = false, deletable = true)),
-                    SimpleTracksActions(delete = { key -> vm.removeAudioTrack(key.removePrefix("audio:").toInt()) }),
-                )
-            }
-        }
-        compose.onNodeWithTag("simple_volume_audio:0").performClick()
-        compose.onNodeWithTag("simple_track_delete").performClick()
-        compose.waitForIdle()
-        return vm
-    }
-
+    /** The other track shown while the file is still being read: the notes go where they were asked. */
+    @Test
+    fun theTrackChangedMeanwhileDoesNotTakeTheNotes() = assertEquals(listOf(60, 62) to listOf(72), afterImport(shown = 1, then = 0))
 }

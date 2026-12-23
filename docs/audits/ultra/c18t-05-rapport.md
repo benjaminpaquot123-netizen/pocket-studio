@@ -883,3 +883,4 @@ Les 14 défauts sont tentés. Restent, hors des fichiers permis :
 - Première relecture (ae39d423a) : 1 grave et 2 gênes, corrigés ensuite, chacun par un test rouge puis vert ; relecture finale par un autre relecteur.
 - Détails connus, laissés : l'annonce peut dire une mesure de moins entre 59,1 et 59,9 BPM ; elle n'est dite qu'une fois, même si le tempo change après ; `aFullPhoneIsSaidInWords` ne prouve que la phrase générale, pas « L'appareil est plein ».
 - Capture regardée en entier : feuille « Ta prise » avec le mot du téléphone plein.
+- Self-test du banc : vert (391 verts, 0 rouge, 168 sautés).

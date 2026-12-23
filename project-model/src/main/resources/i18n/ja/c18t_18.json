@@ -1,1 +1,11 @@
-{}
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "空きがありません。このトラックには入るだけの音がもう入っています。",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "空きがありません。ループはもう最大の長さです。",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "全部入るようにループが長くなりました：%s。",
+  "Boucle plus courte": "ループを短く",
+  "Boucle plus longue": "ループを長く",
+  "Déplacer les notes plus tôt": "音を前へ動かす",
+  "Déplacer les notes plus tard": "音を後ろへ動かす",
+  "Pour coller ailleurs : touche un numéro de mesure.": "別の場所に貼るには：小節の番号をタッチしてね。",
+  "Notes mises dans la gamme.": "音をスケールに合わせました。"
+}

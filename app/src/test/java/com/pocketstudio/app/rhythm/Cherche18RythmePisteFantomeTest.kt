@@ -2,7 +2,11 @@ package com.pocketstudio.app.rhythm
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.engine.CommandSink
+import com.pocketstudio.engine.ExportResult
+import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.*
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -15,7 +19,38 @@ import java.io.File
 class Cherche18RythmePisteFantomeTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 
+    /** An engine that swallows everything: without one, the tracks are never sent again after « Annuler ». */
+    private class Sink : CommandSink {
+        private var next = 100L
+        override fun currentStep(): Int = -1
+        override fun playPosition(): Double = -1.0
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
+        override fun scheduleFrom(target: Long, frame: Long) = Unit
+        override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
+        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
+        override fun sampleFrames(handle: Long): Long = 4800L
+        override fun sampleRelease(handle: Long) = Unit
+        @Synchronized override fun exportCreate(): Long = next++
+        override fun exportRender(target: Long, path: String, frames: Long, tailFrames: Long, fadeOutFrames: Long, autoTail: Boolean, floatWav: Boolean, sampleRate: Int, bits: Int): ExportResult =
+            ExportResult.Cancelled
+        override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
+        override fun exportDestroy(target: Long) = Unit
+        override fun stemsLoad(paths: Array<String>): Long = 0L
+        override fun stemsFrames(handle: Long): Long = 0L
+        override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray = FloatArray(0)
+        override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray = FloatArray(buckets)
+        override fun stemsStretched(handle: Long, ratio: Double): Long = 0L
+        override fun stemsRelease(handle: Long): Boolean = true
+        override fun stemPosition(): Long = -1L
+    }
+
+    @After
+    fun tearDown() {
+        NativeEngine.sink = null
+    }
+
     private fun vm(): RhythmViewModel {
+        NativeEngine.sink = Sink()
         File(app.filesDir, "projects").deleteRecursively()
         return RhythmViewModel(app).also { v -> v.session.edit { p -> p.addTrack("Deux", 0)!!.addTrack("Trois", 0)!! } }
     }
@@ -64,5 +99,15 @@ class Cherche18RythmePisteFantomeTest {
         val vm = vm()
         vm.deleteTrack(0)
         vm.showsATrackThatExists()
+    }
+
+    /** A duplicate undone while the first track is there: the first track is shown, and it exists. */
+    @Test
+    fun control_undoingADuplicateShowsTheFirstTrackWhenItIsThere() {
+        val vm = vm()
+        vm.duplicateTrack(vm.project.value.tracks.last().id)
+        vm.undo()
+        assertTrue("the first track is there", !vm.project.value.firstTrackDeleted)
+        assertEquals("the first track is shown", 0, vm.selectedTrack.value)
     }
 }

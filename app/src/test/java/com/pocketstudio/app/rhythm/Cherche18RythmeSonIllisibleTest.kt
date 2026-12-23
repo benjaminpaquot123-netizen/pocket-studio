@@ -171,7 +171,7 @@ class Cherche18RythmeSonIllisibleTest {
             vm.refreshPacks()
             waitUntil({ "the pack is not seen" }) { vm.packsOnPhone.value.any { it.id == "c18pack" } }
             vm.chooseKit("pack:c18pack")
-            waitUntil({ "the pack never came: ${vm.sampleTask.value}" }) { vm.sampleTask.value is SampleTask.Idle && vm.project.value.drums.lanes[0].sample != null }
+            waitUntil({ "the pack never came: ${vm.sampleTask.value}" }) { vm.sampleTask.value !is SampleTask.Busy && vm.project.value.drums.lanes[0].sample != null }
             pass(100)
             return vm.project.value to said(vm)
         } finally {

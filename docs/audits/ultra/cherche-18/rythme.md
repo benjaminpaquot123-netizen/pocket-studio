@@ -3443,29 +3443,29 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : Clavier et Mes pistes.
 - Gestes : Trois pistes. Au choix : supprimer la première, « + Piste », puis Annuler ; ou supprimer la première, Annuler, la toucher, puis Rétablir ; ou supprimer la première, dupliquer une autre, puis Annuler.
 - Vu : L'écran reste sur une piste qui n'est plus dans la liste : vide, aucune pastille allumée, alors que d'autres pistes existent.
-- Cause : `pushTracks` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1322-1325`) retombe toujours sur la piste 0 quand la piste montrée n'existe plus, sans regarder `firstTrackDeleted` (`project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt:185`). Même symptôme que C18-rythme-72, mais 72 ne vise que `removeTrack` : le réparer seul laisse ces trois chemins ouverts.
+- Cause : Après Annuler ou Rétablir, `pushTracks` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1320-1325`, appelé par `syncEngine`, `:818`) garde ou remet la piste 0 sans regarder `firstTrackDeleted` (`project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt:185`). C18-rythme-72 vise `removeTrack`, qui passe aussi par `pushTracks` (`:1269`) : une seule réparation à cet endroit peut couvrir les deux ; réparer `removeTrack` seul laisse ces trois chemins ouverts.
 - Acceptation : Après Annuler ou Rétablir, la piste montrée est toujours une piste de la liste.
 - Tests rouges : ['`Cherche18RythmePisteFantomeTest#undoingAnAddedTrackNeverShowsTheDeletedFirstTrack`', '`Cherche18RythmePisteFantomeTest#redoingTheDeletionNeverShowsTheDeletedFirstTrack`', '`Cherche18RythmePisteFantomeTest#undoingADuplicateNeverShowsTheDeletedFirstTrack`']
 
 ### C18-rythme-435 (détail) Un projet dont un son a disparu ou est abîmé s'ouvre sans un mot
 - Écran : Rythme, à l'ouverture d'un projet.
-- Gestes : Ouvrir un projet dont le fichier d'un son de pad n'est plus lisible sur le téléphone (fichier perdu ou abîmé ; un .zip importé, lui, retire la référence et le dit).
+- Gestes : Remplacer un son enregistré, quitter, rouvrir le morceau, puis Mes projets › ⋯ › version d'avant la dernière séance, et ouvrir la copie : son fichier de son n'y est pas (perte déjà notée en C18-fichiers-01 et C18-parcours-02 ; ici, seul le silence à l'ouverture). Même silence si le fichier est abîmé. Un .zip importé, lui, retire la référence et le dit.
 - Vu : Le pad garde le nom « Mon clap », mais son son n'est pas chargé et rien n'est dit.
 - Cause : `PadSamples.loadAll` (`app/src/main/java/com/pocketstudio/app/rhythm/PadSamples.kt:78-82`) n'écrit l'échec que dans le journal, et `loadPadSamples` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8335-8359`) ne compare pas les sons demandés aux sons chargés.
 - Acceptation : À l'ouverture, un message nomme le son qui n'a pas pu être lu.
 - Test rouge : `Cherche18RythmeSonIllisibleTest#openingAProjectWithAMissingSoundSaysSo`
 
-### C18-rythme-436 (détail) Un kit de pack dont un son est illisible dit « Fait » et retire mon son du pad
+### C18-rythme-436 (détail) Un kit de pack dont un son est illisible dit « Fait » sans le signaler
 - Écran : Rythme, « Kit ▾ », un pack téléchargé.
 - Gestes : Mettre son propre son sur la caisse claire, puis choisir comme kit un pack dont le fichier de caisse claire est abîmé.
-- Vu : « Fait : kit … sur les 16 pads », mais la caisse claire n'a ni le son du pack ni le mien.
-- Cause : `loadPackKit` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8013-8048`) saute le son illisible (`?: continue`) sans le compter, puis `putKit` vide les pads sans son. `importPack` dit, lui, combien de fichiers ont été ignorés.
+- Vu : « Fait : kit … sur les 16 pads », mais la caisse claire est revenue au son intégré, sans un mot. Que le kit remplace mon son est voulu (DECISIONS, 2026-10-23) ; seul le message manque. Rare : les packs téléchargés sont vérifiés.
+- Cause : `loadPackKit` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8013-8048`) saute le son illisible (`?: continue`) sans le compter, contre la règle du 2026-10-28 (« son intégré + message »). `importPack`, lui, compte les fichiers ignorés.
 - Acceptation : Quand un son du pack n'a pas pu être lu, le message le dit.
 - Test rouge : `Cherche18RythmeSonIllisibleTest#aPackKitWithAnUnreadableSoundDoesNotTakeMineAwaySilently`
 
 ### C18-rythme-437 (détail) Un fichier qui n'est pas un .zip est annoncé comme un pack sans son
 - Écran : Rythme, import d'un pack .zip.
-- Gestes : Importer un pack et choisir un fichier qui n'est pas une archive (téléchargement raté, par exemple).
+- Gestes : Mode Pro, « .zip », choisir un fichier qui n'est pas une archive (par exemple une page web enregistrée sous un nom en .zip).
 - Vu : « Aucun son dans ce .zip (MP3, WAV, FLAC, M4A, OGG). » au lieu de « Ce fichier n'est pas un .zip lisible. », message qui existe déjà.
 - Cause : `ZipPack.extractAudio` (`app/src/main/java/com/pocketstudio/app/rhythm/ZipPack.kt:41-46`) avale l'erreur et relit en continu ; sur un fichier quelconque, cette lecture s'arrête aussitôt sans erreur. La relecture en continu est voulue pour une archive à la fin abîmée : la garder.
 - Acceptation : Un fichier qui n'est pas une archive est annoncé comme tel ; une vraie archive sans son garde « Aucun son ».

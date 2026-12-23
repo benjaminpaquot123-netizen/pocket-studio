@@ -15,10 +15,13 @@
 # undone in some other way, which would come back). « No conflict » does not promise a clean merge: the lot that changes
 # the file besides may have changed the copied lines again; git then stops there and says so. Each file is judged by
 # itself: the same lines taken out of a file by both, then put in other files, are a copy; a file deleted by both, when
-# each also has other files of its own, is not (its text may live on there twice), unless one same commit renames it.
+# each also has other files of its own that the other does not hold as they are, is not (its text may live on there
+# twice), unless one same commit deletes it and makes another file.
+# What the base has got from a lot meanwhile, even under other commits (a cherry-pick), is no change of that lot any more:
+# merged into the base, the lot leaves the file as it is there; a trial merge checks that it undoes nothing in the other.
 # Not recognised, so refused, as before: the same change cut into other commits (one here, two there), a copy next to a
 # line that a lot or its base had already changed, a copy in a text that repeats itself when the bases differ, a copy
-# undone then made again, one the base has meanwhile, one with a mode changed on one side only, one made after the file
+# undone then made again, one with a mode changed on one side only, one made after the file
 # was renamed, a copied line changed again in a file that itself holds « <<<<<<< » or « ======= » lines or that
 # .gitattributes merges its own way. What a merge commit does by hand is only looked at in files the other commits of
 # both change. Only git and python3 are watched for a breakdown, not awk, sort, comm, grep or sed.
@@ -345,9 +348,9 @@ apart() { # <files> <a> <b> own|all (the commits of <a> that count)
 }
 # The trial merges (git writes their files in $tmp, not in the repository).
 objects="$(git rev-parse --path-format=absolute --git-path objects)" && mkdir "$tmp/objects" || lost
-trial() { # <file> <commit> <commit>: merged without a checkout: <file> gets the tree, then the files in conflict
+trial() { # <file> <commit> <commit> <options>: merged without a checkout: <file> gets the tree, then the files in conflict
   local rc=0
-  git -c core.quotePath=false -c merge.conflictStyle=merge merge-tree --write-tree --no-messages "$2" "$3" > "$1" || rc=$?
+  git -c core.quotePath=false -c merge.conflictStyle=merge merge-tree --write-tree --no-messages "${@:4}" "$2" "$3" > "$1" || rc=$?
   [ "$rc" -le 1 ] && [ -s "$1" ]
 }
 # Those of <files> (or a new name of one that was renamed) that lot <a>, which has nothing of its own in them, changes
@@ -355,13 +358,16 @@ trial() { # <file> <commit> <commit>: merged without a checkout: <file> gets the
 # the file counts there. What <a> got from the base is not counted: <b> is compared as it will be with it. Without a
 # common start with the base, all of them.
 # <own>: files <a> does have changes of its own in, which a renaming may lead to: <b> is asked about those.
-revives() ( # <files> <a> <b> <own>
+# <held>: these files are those the base has got from <a> under other commits: <b> is compared as it will be with the
+# whole base (its own lines kept where the two clash).
+revives() ( # <files> <a> <b> <own> [held]
   export GIT_OBJECT_DIRECTORY="$tmp/objects" GIT_ALTERNATE_OBJECT_DIRECTORIES="$objects${GIT_ALTERNATE_OBJECT_DIRECTORIES:+:$GIT_ALTERNATE_OBJECT_DIRECTORIES}"
   [ -n "$1" ] || exit 0
   start="$(git merge-base "$base" "${head[$2]}")" || { printf '%s\n' "$1"; exit 0; }
-  alone="${head[$3]}"
+  alone="${head[$3]}"; ours=()
+  [ -z "${5:-}" ] || { start="$(git rev-parse "$base^{commit}")" || exit 1; ours=(-X ours); }
   if ! git merge-base --is-ancestor "$start" "$alone"; then
-    trial "$tmp/trial" "$alone" "$start" || exit 1
+    trial "$tmp/trial" "$alone" "$start" "${ours[@]}" || exit 1
     alone="$(git -c user.name=trial -c user.email=trial@localhost commit-tree -p "$alone" -p "$start" -m trial "$(head -1 "$tmp/trial")")" || exit 1
   fi
   trial "$tmp/trial" "$alone" "${head[$2]}" || exit 1
@@ -429,6 +435,19 @@ for name in sorted((asked & changed) - set(rows(tmp + "/besides"))):
     sys.stdout.buffer.write(name + b"\n")
 PY
 )
+# Those of <files> the base has already got from this lot, maybe under other commits (a cherry-pick): merged into the
+# base, the lot leaves them as they are there, without a conflict in them. A file gone from the base is not one.
+held() ( # <files> <lot>
+  export GIT_OBJECT_DIRECTORY="$tmp/objects" GIT_ALTERNATE_OBJECT_DIRECTORIES="$objects${GIT_ALTERNATE_OBJECT_DIRECTORIES:+:$GIT_ALTERNATE_OBJECT_DIRECTORIES}"
+  [ -n "$1" ] || exit 0
+  git merge-base "$base" "${head[$2]}" > /dev/null || exit 0
+  trial "$tmp/trial" "$base" "${head[$2]}" || exit 1
+  tree="$(head -1 "$tmp/trial")"
+  git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "$base" "$tree" > "$tmp/brought" || exit 1
+  sed -n '2,$s/^[^\t]*\t//p' "$tmp/trial" >> "$tmp/brought" || exit 1
+  git -c core.quotePath=false ls-tree -r --name-only "$base" > "$tmp/there" || exit 1
+  common_all "$(comm -23 <(printf '%s\n' "$1" | sort -u) <(sort -u "$tmp/brought"))" "$(cat "$tmp/there")"
+)
 # Those of <files> gone from both heads whose text may live on elsewhere, in each lot its own way: the merge would keep
 # both without a word. In doubt they are: a file deleted is only a copy when both delete it by one same whole commit that
 # also makes a file (a renaming), or when one of the two has no other file of its own.
@@ -481,9 +500,18 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       renamed="$(cat "$tmp/renames.${listed[$a]}" "$tmp/renames.${listed[$b]}")" || lost
       twice="$(moved_apart "$shared" "$a" "$b" "$unlike")" || lost
       shared="$(common_all "$shared" "$unlike"$'\n'"$renamed")" || lost
+      # What the base has got from one of the two is no change of that one any more.
+      held_a="" held_b=""
+      if [ -n "$(common "$shared" "$(common_all "$by_a" "$by_b")")" ]; then
+        held_a="$(held "$(common_all "$shared" "$by_a")" "$a")" && held_b="$(held "$(common_all "$shared" "$by_b")" "$b")" || lost
+        by_a="$(comm -23 <(common_all "$by_a" "$by_a") <(common_all "$held_a" "$held_a"))"
+        by_b="$(comm -23 <(common_all "$by_b" "$by_b") <(common_all "$held_b" "$held_b"))"
+      fi
       # Changed by both; or by one, or none, and the merge would change it all the same.
-      back="$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_a" "$by_a"))" "$a" "$b" "$by_a")" || lost
-      back+=$'\n'"$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_b" "$by_b"))" "$b" "$a" "$by_b")" || lost
+      back="$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_a"$'\n'"$held_a" "$by_a"$'\n'"$held_a"))" "$a" "$b" "$by_a")" || lost
+      back+=$'\n'"$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_b"$'\n'"$held_b" "$by_b"$'\n'"$held_b"))" "$b" "$a" "$by_b")" || lost
+      back+=$'\n'"$(revives "$held_a" "$a" "$b" "$by_a" held)" || lost
+      back+=$'\n'"$(revives "$held_b" "$b" "$a" "$by_b" held)" || lost
       shared="$(common_all "$shared" "$(common_all "$by_a" "$by_b")"; grep . <<< "$back"$'\n'"$twice" | sort -u)"
     fi
     f="$(head -1 <<< "$shared")"

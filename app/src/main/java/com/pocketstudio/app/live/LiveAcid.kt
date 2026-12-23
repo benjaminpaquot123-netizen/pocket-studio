@@ -14,13 +14,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -33,6 +36,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
@@ -40,9 +44,16 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.pocketstudio.app.settings.SettingsStore
+import com.pocketstudio.app.settings.KeyLayout
+import com.pocketstudio.app.synth.PlayKeys
 import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.LiveCells
 import com.pocketstudio.model.LiveSlots
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.ui.FitText
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.fadingVerticalEdges
 import kotlin.math.abs
@@ -72,7 +83,9 @@ fun LiveAcid(ui: LiveScreenUi, actions: LiveActions, modifier: Modifier) {
     // even its smallest size does not fit).
     BoxWithConstraints(modifier) {
         // The pad's ends are written above and under it (about 20 dp each).
-        val sliders = 56.dp * 2 + 8.dp * 2 + 40.dp + if (stopped) 48.dp else 0.dp
+        // C18-live-36: past the usual text size the value goes under the name, which has the slider's whole width.
+        val sliderH = if (LocalDensity.current.fontScale > 1.3f) 80.dp else 56.dp
+        val sliders = sliderH * 2 + 8.dp * 2 + 40.dp + if (stopped) 48.dp else 0.dp
         val padHeight = (maxHeight - sliders - 8.dp).coerceIn(140.dp, 220.dp)
     val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll).testTag("live_acid"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -83,23 +96,28 @@ fun LiveAcid(ui: LiveScreenUi, actions: LiveActions, modifier: Modifier) {
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Neon.SurfaceHigh).padding(12.dp).testTag("live_acid_none"),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            // V1-136: straight to writing one here, in the brick shown: the 303's keys come up, no track needed first.
+            val brick = ui.grid?.row?.takeIf { it >= 0 } ?: ui.project.scene
+            Button(onClick = { actions.recordCell(SongPart.ACID, brick) }, modifier = Modifier.heightIn(min = 48.dp).testTag("live_acid_write")) {
+                Text(tr("Écrire une ligne 303"))
+            }
             return@Column
         }
         if (stopped) {
             Text(
-                tr("Basse arrêtée : relance-la depuis la colonne Acide."),
+                tr("Basse arrêtée : relance-la depuis la colonne « %s ».", tr("Acid 303")),
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Neon.Amber.copy(alpha = 0.22f)).padding(8.dp).testTag("live_acid_stopped"),
                 style = MaterialTheme.typography.bodySmall,
             )
         }
         AcidXy(ui, actions, padHeight)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            BigSlider(tr("Enveloppe"), LiveAcidParams.ENV, value(LiveAcidParams.ENV), actions, Modifier.weight(1f))
-            BigSlider(tr("Durée"), LiveAcidParams.DECAY, value(LiveAcidParams.DECAY), actions, Modifier.weight(1f))
+            BigSlider(tr("Enveloppe"), LiveAcidParams.ENV, value(LiveAcidParams.ENV), actions, sliderH, Modifier.weight(1f))
+            BigSlider(tr("Durée"), LiveAcidParams.DECAY, value(LiveAcidParams.DECAY), actions, sliderH, Modifier.weight(1f))
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            BigSlider(tr("Accent"), LiveAcidParams.ACCENT, value(LiveAcidParams.ACCENT), actions, Modifier.weight(1f))
-            BigSlider(tr("Saturation"), LiveAcidParams.DRIVE, value(LiveAcidParams.DRIVE), actions, Modifier.weight(1f))
+            BigSlider(tr("Accent"), LiveAcidParams.ACCENT, value(LiveAcidParams.ACCENT), actions, sliderH, Modifier.weight(1f))
+            BigSlider(tr("Saturation"), LiveAcidParams.DRIVE, value(LiveAcidParams.DRIVE), actions, sliderH, Modifier.weight(1f))
         }
     }
     }
@@ -148,18 +166,18 @@ internal fun AcidXy(ui: LiveScreenUi, actions: LiveActions, height: androidx.com
 }
 
 /**
- * A wide slider for a finger (56 dp tall): the bar fills from the left with the name and the
+ * A wide slider for a finger (56 dp tall, 80 at a big text size): the bar fills from the left with the name and the
  * value written inside; it follows the finger, two quick touches bring back the saved setting.
  */
 @Composable
-private fun BigSlider(label: String, param: Int, value: Float, actions: LiveActions, modifier: Modifier) {
+private fun BigSlider(label: String, param: Int, value: Float, actions: LiveActions, height: androidx.compose.ui.unit.Dp, modifier: Modifier) {
     val act by rememberUpdatedState(actions)
     val lastUp = remember { longArrayOf(0L) }
     val lastAt = remember { arrayOf(Offset.Zero) }
     val accent = Neon.Acid
     val rail = Neon.SurfaceHigh
     Box(
-        modifier.height(56.dp).clip(RoundedCornerShape(14.dp)).systemGestureExclusion().testTag("live_acid_$param")
+        modifier.height(height).clip(RoundedCornerShape(14.dp)).systemGestureExclusion().testTag("live_acid_$param")
             // TalkBack: a slider it can read and move (like the knobs).
             .semantics {
                 contentDescription = label
@@ -219,9 +237,38 @@ private fun BigSlider(label: String, param: Int, value: Float, actions: LiveActi
                 )
             }
         }
-        Row(Modifier.matchParentSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1)
-            Text(percent((value * 100).roundToInt()), style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, maxLines = 1)
+        val name = @Composable { m: Modifier -> FitText(label, m, style = MaterialTheme.typography.titleSmall, min = 9.sp) }
+        val figure = @Composable { Text(percent((value * 100).roundToInt()), style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, maxLines = 1) }
+        if (height > 56.dp) Column(Modifier.matchParentSize().padding(horizontal = 12.dp), verticalArrangement = Arrangement.Center) {
+            name(Modifier.fillMaxWidth())
+            figure()
+        } else Row(Modifier.matchParentSize().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            name(Modifier.weight(1f))
+            figure()
         }
     }
 }
+
+/** V1-136: the 303's keys while its cell records and the song has no instrument track (Notes then has no key of its own). */
+@Composable
+internal fun LiveAcidKeys(ui: LiveScreenUi, actions: LiveActions, modifier: Modifier = Modifier) {
+    val settings by SettingsStore.state.collectAsState()
+    Column(modifier.testTag("live_notes"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            tr("Tes notes vont dans la case. Retouche-la pour arrêter : la boucle se cale sur la mesure."),
+            Modifier.padding(horizontal = 2.dp), style = MaterialTheme.typography.bodySmall, color = Neon.Red,
+        )
+        // A glissando from the screen's edge plays, it does not go back.
+        Box(Modifier.systemGestureExclusion()) {
+            PlayKeys(
+                KeyLayout.Scale, ACID_OCTAVE, 2, ui.project.harmony, settings.englishNotes,
+                onNoteOn = { pitch, velocity -> actions.noteOn(LiveCells.ACID_TRACK, pitch, velocity) },
+                onNoteOff = { pitch -> actions.noteOff(LiveCells.ACID_TRACK, pitch) },
+                height = 150.dp, tag = "live_notes_keys", keyTag = "live_note",
+            )
+        }
+    }
+}
+
+/** The 303's keys start low, where its bass lines are. */
+private const val ACID_OCTAVE = 2

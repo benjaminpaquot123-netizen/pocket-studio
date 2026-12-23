@@ -48,8 +48,9 @@ class C18t38GrilleTest {
 
     private fun there(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun bubbleClearOfTheDots() {
-        show()
+    private fun bubbleClearOfTheDots(font: Float = 1f) {
+        RuntimeEnvironment.setFontScale(font)
+        show(LivePanelTab.Briques)
         val bubble = compose.onNodeWithTag("live_first_loop").assertIsDisplayed().getBoundsInRoot()
         val under = liveColumnsOf(one).flatMap { c -> (0 until one.liveRowsShown).map { "live_pad_${c.key}_$it" } }.filter(::there).filter {
             // What is seen of the dot (the rows scrolled out are clipped).
@@ -66,9 +67,19 @@ class C18t38GrilleTest {
 
     @Test @Config(qualifiers = "w780dp-h360dp-land-xxhdpi") fun theFirstLoopBubbleCoversNoDotLyingDown() = bubbleClearOfTheDots()
 
+    @Test fun theFirstLoopBubbleCoversNoDotAt200() = bubbleClearOfTheDots(2f)
+
+    /** The panel open: every bit of height is the rows' (V1-100), the bubble waits for it to fold. */
+    @Test
+    fun theFirstLoopBubbleLeavesTheRowsAloneUnderAnOpenPanel() {
+        show()
+        compose.onNodeWithTag("live_first_loop").assertDoesNotExist()
+        compose.onNodeWithTag("live_row_0").assertIsDisplayed()
+    }
+
     @Test
     fun theFirstLoopBubbleClosedStaysClosed() {
-        show()
+        show(LivePanelTab.Briques)
         compose.onNodeWithTag("live_first_loop").assertIsDisplayed()
         compose.onNodeWithTag("live_first_loop_close").performClick()
         compose.waitForIdle()
@@ -102,10 +113,10 @@ class C18t38GrilleTest {
     @Test
     fun fullScreenKeepsTheOpenTab() {
         show()
-        compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
+        compose.onNodeWithTag("live_fx_settings").assertIsDisplayed()
         compose.onNodeWithTag("live_fullscreen").performClick()
-        compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
+        compose.onNodeWithTag("live_fx_settings").assertIsDisplayed()
         compose.onNodeWithTag("live_fullscreen").performClick()
-        compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
+        compose.onNodeWithTag("live_fx_settings").assertIsDisplayed()
     }
 }

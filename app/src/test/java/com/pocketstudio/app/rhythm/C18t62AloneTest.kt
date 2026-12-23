@@ -45,7 +45,12 @@ class C18t62AloneTest {
 
     /** No note anywhere: the part shown. */
     @Test
-    fun control_aMelodyWithoutNotesStaysInThePartShown() = assertEquals(0, looped(notesIn = 2))
+    fun control_aMelodyWithoutNotesStaysInThePartShown() {
+        val base = Project().addTrack()!!
+        val p = base.copy(scenes = listOf(Scene("A"), Scene("B", DrumPattern().setHit(0, 0, true)))).sanitized()
+        assertEquals(2, p.scenes.size)
+        assertEquals(0, AloneTarget.ofSongKey(SongPart.inst(base.tracks.last().id)).sceneIn(p))
+    }
 
     private fun scenesOf(b: Scene, a: Scene = Scene("A"), song: List<SongPart> = emptyList()) =
         Project(scenes = listOf(a, b), scene = 0, song = song).sanitized()

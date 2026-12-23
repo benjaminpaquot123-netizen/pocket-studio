@@ -65,4 +65,19 @@ class C18t46RetouchBarsTest {
 
     @Test
     fun theBarsAreThereAfterARetouch() = assertEquals("TES BOUTS · 30", barsOfTheDrums(retouched = true))
+
+    /** The other way round: a stem emptied by hand stays empty, its first cuts are not made again behind one's back. */
+    @Test
+    fun aStemEmptiedByHandStaysEmpty() {
+        // As a project of before the auto cuts' name was kept, or cuts made by hand where nothing was found.
+        val cuts = SongCuts("a", listOf(StemCuts(0, listOf(CutPiece(0, BAR), CutPiece(BAR, 2 * BAR)))))
+        val model = CutModel("a", FRAMES, 120.0, 0.0, cuts, {}, mode = AutoCut.Bars).also { it.stem = 0 }
+        assertTrue("two pieces, cut", model.cutYet)
+        model.pieces.indices.forEach { if (it !in model.chosen) model.toggleChosen(it) }
+        assertTrue(model.remove())
+        assertEquals(emptyList<CutPiece>(), model.pieces)
+        assertTrue("« Enlever » is no first visit", model.cutYet)
+        model.undo()
+        assertEquals("↶ gives them back", 2, model.pieces.size)
+    }
 }

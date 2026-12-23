@@ -10,7 +10,10 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.guide.GuideListenPlayer
+import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.SongCuts
+import com.pocketstudio.model.StemCuts
 import com.pocketstudio.ui.PocketStudioTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -84,7 +87,7 @@ class C18t46LoopHeardTest {
 
     private val player = Player()
     private val board = StemBoardRouter(scope, Host(), Edits(), player)
-    private val model = CutTestKit.model(CutTestKit.cuts(3))
+    private var model = CutTestKit.model(CutTestKit.cuts(3))
 
     private fun show() = compose.setContent {
         PocketStudioTheme { Box(Modifier.size(411.dp, 860.dp)) { CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model) } }
@@ -114,6 +117,26 @@ class C18t46LoopHeardTest {
         assertTrue("« Boucle » marked the piece heard", model.pieces[0].loop)
         assertNotNull("« Boucle » touched while the piece is heard: it falls silent", board.state.value.playing)
         assertTrue("it goes round", startsAgain())
+    }
+
+    /** Three bars become a clean loop of four: what is heard goes on, and the clean loop comes at its end. */
+    @Test
+    fun loopThatMovesTheEndsOfThePieceHeardDoesNotCutIt() {
+        val threeBars = CutPiece(0, 3 * 4 * 24_000L)
+        model = CutTestKit.model(SongCuts("song", listOf(StemCuts(VOCALS_STEM, listOf(threeBars), auto = "Phrases"))))
+        show()
+        tap("cut_piece_play_0")
+        compose.waitUntil(5_000) { player.ended != null }
+        val before = player.plays
+        tap("cut_loop")
+        val loop = model.pieces[0]
+        assertTrue("« Boucle » marked the piece heard", loop.loop)
+        assertTrue("the case asks for ends that move", loop.end != threeBars.end)
+        assertEquals("what is heard was cut and started again", before, player.plays)
+        assertNotNull("it falls silent", board.state.value.playing)
+        assertTrue("it goes round", startsAgain())
+        assertEquals("the clean loop is what goes round", loop.end, board.state.value.playing?.endFrame)
+        assertTrue("and it goes round again", startsAgain())
     }
 
     /** From silence, the same « Boucle » plays the piece and goes round. */

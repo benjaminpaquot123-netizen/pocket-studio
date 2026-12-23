@@ -1549,10 +1549,10 @@ float curveValue(const Automation::Lane& lane, const CurveStep& at, int bar, boo
 // (types, note values), nor what would tick at each move (a pre-delay, the crusher's two grains).
 bool curveSlides(int type, int param) {
     using I = InsertSlot;
+    if (type == I::Comp) return param < 5 || param == 8;
     if (param >= I::kParams / 2) return false;
     switch (type) {
         case I::None: return false;
-        case I::Comp: return param < 5;
         case I::Saturation:
         case I::Chorus: return param < 4;
         case I::Filter:

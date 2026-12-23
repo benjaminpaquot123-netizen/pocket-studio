@@ -224,7 +224,7 @@ void testLowCutAndCompressorMixCurvesDoNotClick() {
         engine.post({C::SetAutomationTarget, 0.0f, 0, ps::Automation::pack(ps::Automation::InsertParam, 2, 0, param)});
         for (int i = 0; i < 16; ++i) {
             const float triangle = static_cast<float>(i < 8 ? i : 16 - i) / 8.0f;
-            engine.post({C::SetAutomationPoint, shape == 0 ? triangle : static_cast<float>(i) / 15.0f, 0, i});
+            engine.post({C::SetAutomationPoint, shape == 0 ? triangle : shape == 1 ? static_cast<float>(i) / 15.0f : i < 8 ? 0.0f : 1.0f, 0, i});
         }
         engine.post({C::SynthNoteOn, 0.9f, 45});
         renderOut(engine, kRate);
@@ -236,10 +236,11 @@ void testLowCutAndCompressorMixCurvesDoNotClick() {
         return worst / peakOf(out);
     };
     for (const auto& [name, type, param] : {std::tuple<const char*, int, int>{"low cut", I::ParamEqFx, 3}, {"compressor, mix", I::Comp, 8}}) {
-        const float slow = bend(type, param, 0), sudden = bend(type, param, 1);
-        std::printf("  %-16s bend: up and down %.4f, back to 0 at once %.4f\n", name, slow, sudden);
+        const float slow = bend(type, param, 0), sudden = bend(type, param, 1), onOff = bend(type, param, 2);
+        std::printf("  %-16s bend: up and down %.4f, back to 0 at once %.4f, on and off at once %.4f\n", name, slow, sudden, onOff);
         CHECK(slow < 0.01f);
         CHECK(sudden < 0.03f);
+        CHECK(onOff < 0.03f);
     }
 }
 

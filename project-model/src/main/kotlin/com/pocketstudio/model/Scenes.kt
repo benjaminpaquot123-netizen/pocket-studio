@@ -742,10 +742,19 @@ fun Project.withPartScene(index: Int, key: String, scene: Int): Project {
  * the two: a hit, an acid step, a note of any track. Showing another scene, renaming one, or a
  * change to anything else (mixer, song, tempo) is not an edit of the shown scene. (Editing must
  * not move under the finger: while the song plays, such an edit makes the part shown loop.)
+ * [curves]: a point drawn on one of its « Par partie » curves counts too (C18-rythme-389).
  */
-fun editedShownScene(before: Project, after: Project): Boolean {
+fun editedShownScene(before: Project, after: Project, curves: Boolean = true): Boolean {
     if (before.scene != after.scene) return false
-    return before.patternShown() != after.patternShown()
+    return before.patternShown() != after.patternShown() || (curves && partCurveDrawn(before, after))
+}
+
+/** A « Par partie » curve that was already there got other values in the scene shown (not one added, removed or changed of kind). */
+private fun partCurveDrawn(before: Project, after: Project): Boolean {
+    if (before.automation === after.automation) return false
+    fun Project.partCurves() = automation.filter { it.mode == AutomationLane.PER_SCENE }.associate { it.target to it.valuesFor(scene) }
+    val old = before.partCurves()
+    return after.partCurves().any { (target, values) -> target in old && old[target] != values }
 }
 
 /**

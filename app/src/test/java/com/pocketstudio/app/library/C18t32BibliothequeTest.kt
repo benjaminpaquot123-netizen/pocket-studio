@@ -92,10 +92,10 @@ class C18t32BibliothequeTest {
         return PackEntry(id, "Pack $id", "$id.zip", sha, bytes.size.toLong())
     }
 
-    private fun offer(vararg entries: PackEntry) {
+    private fun offer(vararg entries: PackEntry, seen: Set<String> = emptySet()) {
         @Suppress("UNCHECKED_CAST")
         val packs = SoundLibraryViewModel::class.java.getDeclaredField("_packs").apply { isAccessible = true }.get(vm) as MutableStateFlow<PacksUi>
-        packs.value = packs.value.copy(index = IndexState.Ready(PackIndex(entries.toList())))
+        packs.value = packs.value.copy(index = IndexState.Ready(PackIndex(entries.toList())), seen = seen)
     }
 
     /** « Tout télécharger », the library closed, opened again while a pack is being unpacked: fetched once, whole. */
@@ -137,5 +137,20 @@ class C18t32BibliothequeTest {
         vm.downloadPack("b")
         val after = vm.packs.value
         assertTrue("nothing changed on the screen", after.message != before.message || after.downloading != before.downloading)
+        assertTrue("the pack waiting is named: ${after.message}", "Pack b" in after.message.orEmpty())
+        held.getValue("a.zip").countDown()
+        waitFor("all of them on the phone") { vm.packs.value.queue == null && vm.packs.value.installed.size == 2 }
+    }
+
+    @Test
+    fun aPackTheQueueDoesNotHoldHasItsTurnAfterIt() {
+        held["a.zip"] = CountDownLatch(1)
+        offer(publish("a"), publish("b"), seen = setOf("b"))
+        assertEquals("only the new pack is to complete", listOf("a"), vm.packs.value.toComplete.map { it.id })
+        vm.downloadAll(complete = true)
+        waitFor("asked") { "a.zip" in asked }
+        vm.downloadPack("b")
+        held.getValue("a.zip").countDown()
+        waitFor("the pack that waited, on the phone too") { vm.packs.value.downloading.isEmpty() && vm.packs.value.installed.any { it.id == "b" } }
     }
 }

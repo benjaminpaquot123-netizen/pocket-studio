@@ -1,1 +1,6 @@
-{}
+{
+  "Tout se télécharge en ce moment. Dans la file d'attente : %s.": "Gerade wird alles heruntergeladen. In der Warteschlange: %s.",
+  "Chercher un style": "Stil suchen",
+  "Aucun style ne correspond.": "Kein passender Stil.",
+  "Toutes les parties, sans les longues reprises.": "Alle Teile, ohne die langen Wiederholungen."
+}

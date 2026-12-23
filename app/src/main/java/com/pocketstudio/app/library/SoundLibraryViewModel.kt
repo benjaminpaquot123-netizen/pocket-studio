@@ -5,8 +5,16 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.app.report.forUser
 import android.app.Application
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioManager
 import android.net.Uri
+import android.os.Bundle
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.audio.AudioDecoder
 import com.pocketstudio.app.audio.Pcm
@@ -196,6 +204,69 @@ data class WizardUi(
 }
 
 /**
+ * The assistant as the phone keeps it when it closes the app in the background (C18-parcours-11): [ui] without its
+ * lines and parts, whose sounds are kept by name and found again among those of the phone.
+ */
+internal class WizardMemory(val ui: WizardUi, val rows: Map<Role, Row>, val parts: Map<StarterWizard.Part, Row>) {
+    /** A line or a part: its sound by [name], at [index] of its list (two sounds may share a name). */
+    class Row(val enabled: Boolean, val chosen: Boolean, val category: String, val name: String?, val index: Int) {
+        fun <T> find(options: List<T>, nameOf: (T) -> String): T? =
+            options.getOrNull(index)?.takeIf { nameOf(it) == name } ?: options.firstOrNull { nameOf(it) == name }
+    }
+
+    fun toBundle() = Bundle().apply {
+        putInt("step", ui.step)
+        putString("style", ui.styleId)
+        putString("mood", ui.mood?.name)
+        putBoolean("short", ui.short)
+        putBoolean("medium", ui.medium)
+        putBoolean("acid", ui.acid)
+        putString("acidNotes", ui.acidNotes?.let { JSON.encodeToString(AcidPattern.serializer(), it) })
+        putString("acidSound", ui.acidSound?.let { JSON.encodeToString(AcidSound.serializer(), it) })
+        putString("acidSoundName", ui.acidSoundName)
+        putIntArray("acidTurned", ui.acidTurned.toIntArray())
+        putFloat("acidDensity", ui.acidDensity)
+        putString("bassGrid", ui.bassGrid)
+        rows.forEach { (role, row) -> putBundle("row_${role.name}", row.toBundle()) }
+        parts.forEach { (part, row) -> putBundle("part_${part.name}", row.toBundle()) }
+    }
+
+    companion object {
+        private val JSON = kotlinx.serialization.json.Json { ignoreUnknownKeys = true; encodeDefaults = true }
+
+        private fun Row.toBundle() = Bundle().also {
+            it.putBoolean("enabled", enabled)
+            it.putBoolean("chosen", chosen)
+            it.putString("category", category)
+            it.putString("name", name)
+            it.putInt("index", index)
+        }
+
+        private fun row(b: Bundle) = Row(b.getBoolean("enabled"), b.getBoolean("chosen"), b.getString("category").orEmpty(), b.getString("name"), b.getInt("index", -1))
+
+        /** null: the assistant was closed. */
+        fun from(b: Bundle): WizardMemory? {
+            if (!b.containsKey("step")) return null
+            val style = b.getString("style")?.takeIf { StarterWizard.style(it) != null }
+            val ui = WizardUi(
+                open = true, step = if (style == null) 0 else b.getInt("step"), styleId = style,
+                mood = StarterWizard.Mood.entries.firstOrNull { it.name == b.getString("mood") },
+                short = b.getBoolean("short"), medium = b.getBoolean("medium"), acid = b.getBoolean("acid", true),
+                acidNotes = b.getString("acidNotes")?.let { runCatching { JSON.decodeFromString(AcidPattern.serializer(), it) }.getOrNull() },
+                acidSound = b.getString("acidSound")?.let { runCatching { JSON.decodeFromString(AcidSound.serializer(), it) }.getOrNull() },
+                acidSoundName = b.getString("acidSoundName"), acidTurned = b.getIntArray("acidTurned")?.toSet().orEmpty(),
+                acidDensity = b.getFloat("acidDensity", AcidPattern().density), bassGrid = b.getString("bassGrid"),
+            )
+            return WizardMemory(
+                ui,
+                Role.entries.mapNotNull { r -> b.getBundle("row_${r.name}")?.let { r to row(it) } }.toMap(),
+                StarterWizard.Part.entries.mapNotNull { p -> b.getBundle("part_${p.name}")?.let { p to row(it) } }.toMap(),
+            )
+        }
+    }
+}
+
+/**
  * « Nouveau projet › Partir d'un style »: the whole song made in one touch with the assistant's
  * advised choices. [creating]: the style whose song is being prepared; [error]: what went wrong.
  */
@@ -279,7 +350,10 @@ fun libraryCategories(kind: String, installed: List<PackManifest>): List<SoundCa
  * The sound library (built-in kit and downloaded packs, with previews) and the beginner's
  * assistant that builds a new song from it.
  */
-class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
+/** [handle]: what the phone keeps of the assistant when it closes the app in the background (C18-parcours-11; null: tests). */
+class SoundLibraryViewModel(app: Application, private val handle: SavedStateHandle?) : AndroidViewModel(app) {
+    constructor(app: Application) : this(app, null)
+
     private val _packs = MutableStateFlow(PacksUi())
     val packs: StateFlow<PacksUi> = _packs.asStateFlow()
 
@@ -311,12 +385,14 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     fun refreshPacks() {
         viewModelScope.launch {
             val app = getApplication<Application>()
-            val idle = _packs.value.downloading.isEmpty()
+            val idle = _packs.value.downloading.isEmpty() && _packs.value.queue == null
             val installed = withContext(Dispatchers.IO) {
                 if (idle) PackStore.cleanLeftovers(app)
                 PackStore.installed(app)
             }
             _packs.update { it.copy(installed = installed, seen = seenPacks() ?: it.seen) }
+            // The assistant given back after the phone closed the app: its sounds, now that the packs are known.
+            restoreSounds(last = true)
             // The assistant opened on a style before the packs were known: its lines move to them.
             refreshWizardDefaults()
             if (_packs.value.index is IndexState.Ready) return@launch
@@ -360,6 +436,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         val entries = (if (complete) ui.toComplete else ui.toDownload).filter { it.id !in ui.downloading }
         if (entries.isEmpty()) return
         queueStop.set(false)
+        waiting.clear()
         _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f), message = null) }
         viewModelScope.launch {
             val app = getApplication<Application>()
@@ -394,19 +471,43 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
                 AppLog.add("Packs installés : ${result.installed.joinToString()}")
                 refreshWizardDefaults()
             }
+            // A pack asked for meanwhile that the queue did not hold: its turn, as it was told.
+            val next = waiting.keys.filter { id -> id !in names && installed.none { it.id == id } }
+            waiting.clear()
+            if (!result.cancelled && next.isNotEmpty()) {
+                val summary = _packs.value.message
+                next.forEach { startPack(it, summary) }
+            }
         }
     }
 
+    /** Packs asked for by their own button while everything is downloading: id → name, in the order asked (main thread). */
+    private val waiting = LinkedHashMap<String, String>()
+
     fun cancelAll() = queueStop.set(true)
 
-    fun downloadPack(id: String) {
+    fun downloadPack(id: String) = startPack(id, null)
+
+    /** [before]: what the screen says and must go on saying (« Tout télécharger » has just ended with it). */
+    private fun startPack(id: String, before: String?) {
         val entry = (_packs.value.index as? IndexState.Ready)?.index?.packs?.firstOrNull { it.id == id } ?: return
         if (id in _packs.value.downloading) return
-        if (_packs.value.queue != null) return
+        if (_packs.value.queue != null) {
+            // C18-fichiers-18: the touch is answered, the pack waits for its turn.
+            waiting[id] = packShown(entry.name)
+            val names = waiting.values.joinToString(com.pocketstudio.model.i18n.listComma())
+            _packs.update { it.copy(message = tr("Tout se télécharge en ce moment. Dans la file d'attente : %s.", names)) }
+            return
+        }
         val stop = AtomicBoolean(false).also { cancelled[id] = it }
         markSeen(listOf(id))
-        if (_packs.value.downloading.isEmpty()) arrivedTogether.clear()
-        _packs.update { it.copy(downloading = it.downloading + (id to 0f), message = null, readyNote = null) }
+        if (_packs.value.downloading.isEmpty()) {
+            arrivedTogether.clear()
+            failedTogether.clear()
+            saidBefore = before
+        }
+        failedTogether.remove(id)
+        _packs.update { it.copy(downloading = it.downloading + (id to 0f), message = failedWords(), readyNote = null) }
         viewModelScope.launch {
             val app = getApplication<Application>()
             val error = withContext(Dispatchers.IO + NonCancellable) {
@@ -417,16 +518,16 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
             cancelled.remove(id)
             val installed = withContext(Dispatchers.IO) { PackStore.installed(app) }
             if (error == null) arrivedTogether += entry.name
+            else if (error !is VerifiedDownload.CancelledException) {
+                failedTogether[id] = tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m -> AppLog.add(m) }
+            }
+            val failed = failedWords()
             val ready = readyWords(arrivedTogether)
             _packs.update {
                 it.copy(
                     installed = installed,
                     downloading = it.downloading - id,
-                    message = when (error) {
-                        null -> null
-                        is VerifiedDownload.CancelledException -> null
-                        else -> tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m -> AppLog.add(m) }
-                    },
+                    message = failed,
                     readyNote = if (error == null) ready else it.readyNote,
                 )
             }
@@ -442,6 +543,15 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
      * les sons du style », four packs, « C'est prêt : le pack « Roland Juno-106 » » only): one note names them all.
      */
     private val arrivedTogether = ArrayList<String>()
+
+    /**
+     * What to say of each pack that could not come while others were still downloading, by id (main thread).
+     * C18-fichiers-17: the next pack to arrive wiped it out.
+     */
+    private val failedTogether = LinkedHashMap<String, String>()
+    private var saidBefore: String? = null
+
+    private fun failedWords(): String? = (listOfNotNull(saidBefore) + failedTogether.values).joinToString("\n").ifEmpty { null }
 
     private fun readyWords(names: List<String>): String =
         if (names.size <= 1) tr("C'est prêt : le pack « %s » est sur ton téléphone.", names.firstOrNull()?.let(::packShown).orEmpty())
@@ -517,6 +627,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     private fun startPreview(ref: SoundRef, waitMs: Long = 0) {
         // The last touch wins: an excerpt still rendering for another sound is dropped.
         previewJob?.cancel()
+        forgetTrouble()
         // Started only once it is known as the current job: on the main thread a cached sound (a
         // kit voice already rendered) runs to its end at start(), before an assignment after
         // launch, and its finally would not see itself as the current render (a spinner forever).
@@ -540,12 +651,17 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
             if (pcm == null) {
                 AppLog.add("Écoute impossible : $ref")
                 // Remix testers (Sarah, style ▶ twice): a preview that cannot be made says so, not nothing at all.
-                _packs.update { it.copy(message = tr("Cette écoute n'a pas pu être préparée : réessaie dans un instant.")) }
+                sayTrouble(tr("Cette écoute n'a pas pu être préparée : réessaie dans un instant."))
                 return@launch
             }
             // A line tried with the beat (a drum line, the 303) goes round until stopped, to compare in time.
-            if (playForTest?.invoke(pcm, loops(ref)) ?: player.play(pcm, loop = loops(ref))) _playing.value = ref
-            else AppLog.add("Le téléphone a refusé de jouer l'extrait (${pcm.frames} images)")
+            if (playForTest?.invoke(pcm, loops(ref)) ?: player.play(pcm, loop = loops(ref))) {
+                listenForUnplugging()
+                _playing.value = ref
+            } else {
+                AppLog.add("Le téléphone a refusé de jouer l'extrait (${pcm.frames} images)")
+                sayTrouble(tr("Cette écoute n'a pas pu être préparée : réessaie dans un instant."))
+            }
         }
         previewJob = job
         job.start()
@@ -555,6 +671,38 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         previewJob?.cancel()
         _preparing.value = null
         player.stop()
+    }
+
+    /** V1-163: the ▶ that failed, said on the page where it was touched and gone with that page (main thread). */
+    private var trouble: String? = null
+
+    private fun sayTrouble(text: String) {
+        trouble = text
+        _packs.update { it.copy(message = text) }
+    }
+
+    private fun forgetTrouble() {
+        val said = trouble ?: return
+        trouble = null
+        _packs.update { if (it.message == said) it.copy(message = null) else it }
+    }
+
+    /** C18-moteur-35: headphones unplugged (or gone): the excerpt stops rather than going on on the loudspeaker. */
+    private val unplugged = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            stopPreview()
+            _playing.value = null
+        }
+    }
+    private var listening = false
+
+    private fun listenForUnplugging() {
+        if (listening) return
+        listening = runCatching {
+            ContextCompat.registerReceiver(
+                getApplication(), unplugged, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+        }.isSuccess
     }
 
     /** The sound as audio for a pad or a track ([then] on the main thread; nothing if unreadable). */
@@ -567,7 +715,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
             // The library closed meanwhile (even across a rotation): the sound lands nowhere.
             if (opened != openings) return@launch
             if (pcm == null) {
-                _packs.update { it.copy(message = tr("Ce son n'a pas pu être lu.")) }
+                sayTrouble(tr("Ce son n'a pas pu être lu."))
                 return@launch
             }
             then(pcm)
@@ -581,6 +729,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     fun closed() {
         openings++
         stopPreview()
+        forgetTrouble()
     }
 
     /**
@@ -1034,6 +1183,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
 
     /** [styleId]: opened on that style's first step (« Personnaliser pas à pas »), else on the styles. */
     fun openWizard(styleId: String? = null) {
+        restoring = null
+        forgetTrouble()
         _wizard.value = WizardUi(open = true)
         refreshPacks()
         styleId?.let(::chooseStyle)
@@ -1055,13 +1206,19 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         createJob?.cancel()
         createJob = null
         wizardRun++
+        restoring = null
         stopPreview()
+        forgetTrouble()
         _wizard.value = WizardUi()
     }
 
     fun chooseStyle(id: String) {
         val style = StarterWizard.style(id) ?: return
         val installed = _packs.value.installed
+        restoring = null
+        // An excerpt of the styles' page still being prepared goes with its page: neither heard nor said on the next one.
+        if (_preparing.value != null) stopPreview()
+        forgetTrouble()
         _wizard.update { withStyle(it, style, installed) }
     }
 
@@ -1169,11 +1326,13 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
 
     fun next() {
         stopPreview()
+        forgetTrouble()
         _wizard.update { it.copy(step = (it.step + 1).coerceAtMost(it.lastStep)) }
     }
 
     fun back() {
         stopPreview()
+        forgetTrouble()
         _wizard.update { it.copy(step = (it.step - 1).coerceAtLeast(0), error = null) }
     }
 
@@ -1201,6 +1360,80 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun editRow(role: Role, transform: (WizardRow) -> WizardRow) =
         _wizard.update { w -> w.rows[role]?.let { w.copy(rows = w.rows + (role to transform(it))) } ?: w }
+
+    // --- The assistant kept when the phone closes the app (C18-parcours-11) ----------------------
+
+    /** The choices given back whose sounds wait for the packs to be read; null: nothing to give back. */
+    private var restoring: WizardMemory? = null
+
+    /** The rows and parts as [restoreSounds] last left them: one touched since is the user's, never overwritten. */
+    private var restoredRows: Map<Role, WizardRow> = emptyMap()
+    private var restoredParts: Map<StarterWizard.Part, PartRow> = emptyMap()
+
+    private fun keepWizard(): Bundle {
+        val w = _wizard.value
+        if (!w.open) return Bundle()
+        val installed = _packs.value.installed
+        val early = restoring
+        return WizardMemory(
+            w,
+            rows = w.rows.mapValues { (role, row) ->
+                early?.rows?.get(role)?.takeIf { row == restoredRows[role] } ?: WizardMemory.Row(
+                    row.enabled, row.chosen, row.category, row.sound?.name,
+                    soundCategories(role, w.styleId, installed).firstOrNull { it.id == row.category }?.options?.indexOf(row.sound) ?: -1,
+                )
+            },
+            parts = w.style?.let { style ->
+                w.parts.mapValues { (part, row) ->
+                    early?.parts?.get(part)?.takeIf { row == restoredParts[part] } ?: WizardMemory.Row(
+                        row.enabled, row.chosen, "", row.sound.name, StarterWizard.soundsFor(part, style, installed).indexOf(row.sound),
+                    )
+                }
+            }.orEmpty(),
+        ).toBundle()
+    }
+
+    /** The assistant as it was when the phone closed the app: open on the same step, its sounds as soon as they are known. */
+    private fun restoreWizard(kept: Bundle) {
+        val memory = WizardMemory.from(kept) ?: return
+        restoring = memory
+        _wizard.value = memory.ui
+        memory.ui.style?.let { style ->
+            _wizard.update { w -> withStyle(w, style, emptyList()).copy(step = w.step, mood = w.mood, acid = w.acid, acidNotes = w.acidNotes, acidSound = w.acidSound,
+                acidSoundName = w.acidSoundName, acidTurned = w.acidTurned, acidDensity = w.acidDensity, bassGrid = w.bassGrid) }
+        }
+        restoredRows = _wizard.value.rows
+        restoredParts = _wizard.value.parts
+        restoreSounds(last = false)
+        refreshPacks()
+    }
+
+    /** Finds the kept sounds among those of the phone; [last]: the packs are read, what is still missing takes the style's own. */
+    private fun restoreSounds(last: Boolean) {
+        val memory = restoring ?: return
+        val installed = _packs.value.installed
+        _wizard.update { w ->
+            val style = w.style ?: return@update w
+            w.copy(
+                rows = w.rows.mapValues { (role, row) ->
+                    val kept = memory.rows[role]
+                    if (kept == null || row != restoredRows[role]) return@mapValues row
+                    val sound = soundCategories(role, w.styleId, installed).firstOrNull { it.id == kept.category }?.options?.let { kept.find(it, SoundOption::name) }
+                    if (sound != null) WizardRow(kept.enabled, kept.category, sound, kept.chosen) else defaultRow(role, w.styleId, installed).copy(enabled = kept.enabled)
+                },
+                parts = w.parts.mapValues { (part, row) ->
+                    val kept = memory.parts[part]
+                    if (kept == null || row != restoredParts[part]) return@mapValues row
+                    val sounds = StarterWizard.soundsFor(part, style, installed)
+                    val sound = kept.find(sounds, StarterWizard.PartSound::name)
+                    PartRow(kept.enabled, sound ?: sounds.first(), kept.chosen && sound != null)
+                },
+            )
+        }
+        restoredRows = _wizard.value.rows
+        restoredParts = _wizard.value.parts
+        if (last) restoring = null
+    }
 
     /** After a download: lines and parts not picked by hand move to the style's sounds just downloaded. */
     private fun refreshWizardDefaults() {
@@ -1472,12 +1705,22 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         return StarterWizard.Extras(layers, loop, vocal, transition)
     }
 
+    init {
+        handle?.let { h ->
+            h.get<Bundle>(WIZARD_KEY)?.let(::restoreWizard)
+            h.setSavedStateProvider(WIZARD_KEY) { keepWizard() }
+        }
+    }
+
     override fun onCleared() {
+        if (listening) runCatching { getApplication<Application>().unregisterReceiver(unplugged) }
         player.stop()
         cancelled.values.forEach { it.set(true) }
     }
 
     companion object {
+        /** The assistant in the phone's saved state. */
+        private const val WIZARD_KEY = "wizard"
         /** A preview this short (2 s of stereo) is brought to its level on the spot. */
         private const val SHORT_PREVIEW_SAMPLES = 2 * 2 * OfflineExport.SAMPLE_RATE
         private const val KIT_FRAMES = OfflineExport.SAMPLE_RATE * 3L / 2

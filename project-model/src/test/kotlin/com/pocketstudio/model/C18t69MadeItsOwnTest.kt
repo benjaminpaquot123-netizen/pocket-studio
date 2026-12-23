@@ -118,6 +118,33 @@ class C18t69MadeItsOwnTest {
         assertEquals("the break plays the fill's bar", beat(p, 0), beat(p.breakAfter(1), 2))
     }
 
+    /** A fill at « 2 » made its own: « 3 » brings its roll back. */
+    @Test
+    fun aFillAtEnergyTwoMadeItsOwnGetsItsRollBack() {
+        val filled = with808().fillAtEnd(0, null).sanitized()
+        val v = filled.withPartEnergy(1, 2).sanitized().variationOfPart(1).sanitized()
+        assertTrue("« 2 »: the 808 alone", v.drumsOf(1).lanes.withIndex().all { (i, l) -> i == 1 || l.hits.isEmpty() })
+        assertEquals(filled.drumsOf(1).lanes.map { it.hits.keys }, v.withPartEnergy(1, 3).sanitized().drumsOf(1).lanes.map { it.hits.keys })
+    }
+
+    /** A part at « 2 » on the drums of another scene keeps the 808 it was playing. */
+    @Test
+    fun aPartOnTheDrumsOfAnotherKeepsIts808WhenMadeItsOwn() {
+        val p = with808().copySceneTo(1).renameScene(1, "Couplet").let { it.editScene(1) { s -> s.copy(drums = s.drums.toggle(1, 6)) } }
+            .copy(song = listOf(SongPart(0, 4), SongPart(1, 4, play = mapOf(SongPart.DRUMS to 0)))).sanitized().withPartEnergy(1, 2).sanitized()
+        assertEquals(setOf(0, 14), p.drumsOf(1).lanes[1].hits.keys)
+        assertEquals(setOf(0, 14), p.variationOfPart(1).sanitized().drumsOf(1).lanes[1].hits.keys)
+    }
+
+    /** The same fill made its own when the scene has no name. */
+    @Test
+    fun theBreakAfterAFillMadeItsOwnInASceneWithoutANamePlaysThePartsBeat() {
+        val p = Project(drums = DrumPattern().toggle(kick, 0).toggle(snare, 4).toggle(snare, 12).toggle(hat, 2)).sanitized()
+            .copy(song = listOf(SongPart(0, 4))).sanitized().fillAtEnd(0, null).sanitized().variationOfPart(1).sanitized()
+        assertNotEquals("the fill is still heard", beat(p, 0), beat(p, 1))
+        assertEquals("the break repeats the roll", beat(p, 0), beat(p.breakAfter(1), 2))
+    }
+
     /** At « 2 » with the 808 alone, « 3 » brings back the drums of the part made its own, those written since too. */
     @Test
     fun aPartOnThe808AloneMadeItsOwnGetsItsDrumsBack() {

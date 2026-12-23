@@ -33,6 +33,20 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         assertTrue("▶ after it", "le morceau joue" in playTheSong())
     }
 
+    /** The same, up to « ▶ le morceau », touched once: no stop first. */
+    @Test
+    fun v1_041_playStartsTheSongAfterOneSoundAlone() {
+        seat("phone411", 130, Lang.NL)
+        demoSong()
+        tap("tab_simple_Mix")
+        tap("mix_drums_open")
+        assertTrue("the kick alone, looping", "en boucle" in tap("mix_pad_alone_0"))
+        tap("tab_simple_Morceau")
+        val said = tap("thumb_play")
+        println("V1-041 play $said${screen()}")
+        assertTrue("▶ after it: $said", "le morceau joue" in said && "en boucle" !in said)
+    }
+
     @Test
     fun controlV1_041_theSongPlaysOnFromTheMixer() {
         seat("phone411", 130, Lang.NL)
@@ -407,6 +421,48 @@ class C18tDoutesSieges2Test : C18tDoutesHand("c18t-doutes-2") {
         println("V1-023 open ${seen("tuto_panel")}${screen()}")
         val cell = checkNotNull(node("step_30")).let { it.positionInWindow.y + it.size.height }
         assertTrue("the cell down to $cell, the panel ${seen("tuto_panel")}", cell > seen("tuto_panel").top + 1f)
+    }
+
+    /** How much of the right edge of [cell] (its number is on the left) is drawn otherwise than [plain]'s, a cell nobody asks for. */
+    private fun markedApartFrom(cell: String, plain: String, name: String): Float {
+        val file = java.io.File("build/doutes/$name.png").apply { parentFile.mkdirs() }
+        shot(file)
+        val picture = android.graphics.BitmapFactory.decodeFile(file.path)
+        val scale = picture.width / org.robolectric.RuntimeEnvironment.getApplication().resources.displayMetrics.widthPixels.toFloat()
+        val (a, b) = seen(cell) to seen(plain)
+        var differ = 0
+        var all = 0
+        for (i in 0 until 20) for (j in 0 until 60) {
+            val (x, y) = (0.72f + 0.27f * i / 20) to (0.02f + 0.96f * j / 60)
+            fun at(r: androidx.compose.ui.geometry.Rect) = picture.getPixel(((r.left + r.width * x) * scale).toInt(), ((r.top + r.height * y) * scale).toInt())
+            val (c, d) = at(a) to at(b)
+            all++
+            if (listOf(16, 8, 0).sumOf { s -> kotlin.math.abs((c shr s and 255) - (d shr s and 255)) } > 60) differ++
+        }
+        println("V1-023 $cell against $plain: ${100 * differ / all} % $a $b")
+        return differ / all.toFloat()
+    }
+
+    /** 13 and 15 are laid, the tutorial asks for 15 only (« adoucir … mesure 2 : 15 »): something on it must say so. */
+    @Test
+    fun v1_023_theCellToSoftenIsMarked() {
+        kickLaid()
+        tap("tuto_do")
+        act("attends 1")
+        val apart = markedApartFrom("step_30", "step_28", "v1-023-marked")
+        assertTrue("the cell to soften looks like its neighbour (${100 * apart} % apart), the ring goes round the whole grid", apart > 0.03f)
+    }
+
+    /** A cell still to lay is marked (dotted): the same measure sees it. */
+    @Test
+    fun controlV1_023_aCellToLayIsMarked() {
+        seat("phone360", simple = false, scene = "tuto:house:2")
+        tap("tuto_mark")
+        act("attends 1")
+        if (!shown("step_4")) reachTag("step_4")
+        val apart = markedApartFrom("step_4", "step_5", "v1-023-control")
+        assertTrue("${100 * apart} % apart", apart > 0.03f)
+        assertTrue("two cells nobody asks for look the same", markedApartFrom("step_6", "step_5", "v1-023-control2") <= 0.03f)
     }
 
     // ---- V1-011: « En gros texte, ↶ ↷ et Partager sont entiers dans la barre du bas. »

@@ -340,6 +340,8 @@ fun SynthScreen(
             ) {
                 tracks?.takeIf { it.showBar }?.let { TrackBar(it) }
                 ModeSwitch(showNotes, tracks, notes = notes, onChange = pickMode)
+                // C18T-75: the roll's keys, the tablet's keyboard and the floating one play through them too.
+                if (simple) play?.takeIf { it.sustain || it.arp.on }?.let { Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { LitPlayChips(it, playActions) } }
                 // Testers (lot « tuto 5 »): the track's sound was four screens under the notes, nothing said it was there.
                 // Tour 6, seats Bb-7/Bb-8 (H5, H7): a tutorial step on the track's sound brings this button into view by itself.
                 androidx.compose.runtime.DisposableEffect(Unit) {

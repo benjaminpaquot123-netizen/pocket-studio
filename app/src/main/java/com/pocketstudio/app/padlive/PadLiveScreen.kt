@@ -468,8 +468,8 @@ internal fun padLiveLying(width: androidx.compose.ui.unit.Dp, height: androidx.c
 /** Lying down, the controls' column: about a third of the screen. */
 private fun padLiveSidePanel(width: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp = (width * 0.36f).coerceIn(250.dp, 480.dp)
 
-/** Under it (phones 640 and 720 dp wide lying down), the red button takes the room of its « ? », whose words go in the bar's « ? ». */
-private val SIDE_WITH_HELP = 265.dp
+/** Under it (phones under about 800 dp wide lying down), the red button takes the room of its « ? », whose words go in the bar's « ? ». */
+private val SIDE_WITH_HELP = 280.dp
 
 /** The 16 pads of the page shown, each row's ▶ at its end, a held effect's panel over the last rows. */
 @Composable

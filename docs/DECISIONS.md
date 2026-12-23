@@ -2189,3 +2189,4 @@
 - 2026-12-23 · lot « approot » (rep) : 13 décision(s) dans `docs/decisions/rep-approot.md`
 - 2026-12-23 · lot « t17-retour » (rep) : 10 décision(s) dans `docs/decisions/rep-t17-retour.md`
 - 2026-12-23 · lot « restes-b » (rep) : 7 décision(s) dans `docs/decisions/rep-restes-b.md`
+- 2026-12-23 · lot « t17-mix » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-mix.md`

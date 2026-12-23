@@ -482,6 +482,31 @@ fake="$(mktemp -d)"
 printf '#!/bin/sh\ncase " $* " in *" --name-only "*" %s "*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(git rev-parse eq/tour-9-un~1)" "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
 PATH="$fake:$PATH" check "copie: --libres --depuis, git log fails: not free" 2 "impossible de comparer" tour-9 --depuis "$(git rev-parse eq/tour-9-un~1)" --libres src/i18n.txt
 rm -rf "$fake"
+# A file renamed in two commits (a copy of it, then the old one deleted): git follows it, so must the tool.
+twins; git checkout -q eq/tour-9-un; cp src/i18n.txt src/j.txt; git add src/j.txt; git commit -q -m "j"
+git rm -q src/i18n.txt; git commit -q -m "no more i18n"; git checkout -q fx-int
+check "copie: renamed in two commits, the copy kept: accepted" 0 "aucun fichier commun" tour-9
+at un '10s/ C//;20s/ C//'
+check "copie: renamed in two commits, then undone: refused" 1 "« src/j.txt »" tour-9
+check "copie: the same, asked for the other lot" 1 "« src/j.txt »" tour-9 --branche eq/tour-9-deux
+# The answer does not depend on the branch in the working folder.
+twins; git checkout -q eq/tour-9-un
+check "copie: asked from the branch of a lot: accepted" 0 "aucun fichier commun" tour-9 --base fx-int
+git checkout -q -b sans fx-int; git rm -q src/i18n.txt; git commit -q -m "without it"
+check "copie: asked from a branch without the file: accepted" 0 "aucun fichier commun" tour-9 --base fx-int
+git checkout -q fx-int; git branch -q -D sans
+# With a clash elsewhere in the file: the mode and the last empty lines come back too.
+wipe; lot zones "$now" src/zones.txt; git checkout -q eq/tour-9-zones
+sed -i '10s/$/ C/' src/i18n.txt; printf '\n\n' >> src/i18n.txt; chmod +x src/i18n.txt; git add src/i18n.txt; git commit -q -m "C, mode, end"; git checkout -q fx-int
+copy un zones; copy deux zones; git branch -q -D eq/tour-9-zones
+at un '10s/ C/ C2/'
+check "copie: with a mode and empty last lines, one line changed again: accepted" 0 "aucun fichier commun" tour-9
+git branch -q garde eq/tour-9-un
+git checkout -q eq/tour-9-un; chmod -x src/i18n.txt; git add src/i18n.txt; git commit -q -m "mode undone"; git checkout -q fx-int
+check "copie: the mode undone, with a clash in the file: refused" 1 "« src/i18n.txt »" tour-9
+git branch -q -f eq/tour-9-un garde; git branch -q -D garde
+at un '41,42d'
+check "copie: the last empty lines undone, with a clash in the file: refused" 1 "« src/i18n.txt »" tour-9
 # A relay that holds only the copy, on a lot that changes the file its own way.
 twins; at un '30s/$/ un/'
 git branch -q eq/tour-9-bas fx-int; at bas '2s/$/ bas/'

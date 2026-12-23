@@ -172,7 +172,7 @@ class Cherche18RythmePriseDecompteTest {
         vm.togglePart(); vm.togglePart()
         assertTrue("the loop stays lit", vm.loopPart.value)
         vm.toggleRecord()
-        assertTrue("a take on the song", vm.recording.value && vm.transport.value.playing)
+        assertTrue("a take runs, the open part plays", vm.recording.value && vm.transport.value.playing)
         vm.toggleWholeSong()
         assertFalse("the take ended", vm.recording.value)
         assertFalse("« ▶ le morceau » stops the take's music, it does not start the song", vm.transport.value.playing)

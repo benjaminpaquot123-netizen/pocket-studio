@@ -2552,7 +2552,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `Cherche18RythmeModelLecteursTest#aFillKeepsThePadThatLoopsOnItsOwn` (témoin vert : `Cherche18RythmeModelLecteursTest#control_aFillKeepsTheSameHitsWrittenOut`)
 
 ### C18-rythme-325 (détail) « Ce pad boucle sur » ne retient pas la partie pendant que le morceau joue
-- Écran : Rythme, un pad choisi, − et + de « Ce pad boucle sur »
+- Écran : Rythme, le morceau joue et les écrans le suivent (« Suivre » allumé et « ⟳ Boucler » éteint, comme au départ).
 - Gestes : Le morceau joue et les écrans le suivent ; un pad choisi (hors « Tous les pads »), toucher − puis + de « Ce pad boucle sur », ou « Comme la boucle ».
 - Vu : La partie passe à la suivante pendant le réglage. Un coup posé ou la longueur du motif, eux, allument « ⟳ Partie ».
 - Cause : `patternShown` (PM/Scenes.kt:720-721) compare les coups des pads, pas la longueur propre de chacun.
@@ -3144,18 +3144,18 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeVolumeKitTest.kt` : `anotherKitIsMeasuredAgain` ; témoin vert `control_anotherSoundOfATrackIsMeasuredAgain`.
 
 ### C18-rythme-397 (gêne) Voix : arrêter la musique pendant le décompte n'arrête pas la prise, et le prochain ▶ enregistre le micro
-- Écran : Barre du haut, prise au micro sur une piste audio, pendant le décompte.
-- Gestes : ● de la piste, puis, pendant le décompte, toucher ■ en haut (« ▶ cette partie » ou « ▶ le morceau »). Plus tard, ▶ pour écouter.
+- Écran : Barre du haut ou barre du pouce, prise au micro sur une piste audio, pendant le décompte.
+- Gestes : ● de la piste, puis, pendant le décompte, toucher ■ (« cette partie » ou « le morceau »). Plus tard, ▶ pour écouter.
 - Vu : la musique s'arrête, mais la carte reste sur « Décompte : 1… la prise commence sur le premier temps », avec ● allumé. Le ▶ suivant, touché seulement pour écouter, enregistre le micro. Une fois la prise partie, le même ■ l'arrête bien, et l'arrêt du casque ou de la notification l'arrête dans les deux cas.
-- Cause : `rhythm/RhythmViewModel.kt:10543-10584` passent par `togglePlay`, et `toggleTransport` ne finit que les prises de notes ; le moteur garde armée une prise qui attend son premier temps (`engine/src/main/cpp/core/Engine.cpp:856`, `:896-903`) et la boucle de `recordAudio` attend sans fin. Bon chemin déjà écrit : `PlaybackService.stops` (`:10888-10897`).
+- Cause : `rhythm/RhythmViewModel.kt:10543-10584` passent par `togglePlay`, et `toggleTransport` ne finit que les prises de notes ; le moteur garde armée une prise qui attend son premier temps (`engine/src/main/cpp/core/Engine.cpp:856`, `:896-903`) et la boucle de `recordAudio` attend sans fin. Bon chemin déjà écrit : `PlaybackService.stops` (`:10888-10897`). `docs/DECISIONS.md:1342` (« ■ pendant le décompte la laisse armée ») décrit ce que le faux moteur du banc doit copier, pas ce que l'utilisateur doit obtenir : la réparation va dans le modèle de vue, pas dans le moteur.
 - Acceptation : « Quand je touche ■ pendant le décompte, la prise est abandonnée avec la musique, et le ▶ suivant ne fait que jouer. »
 - Tests rouges : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePriseDecompteTest.kt` : `aStopDuringTheCountInEndsTheTake`, `aStopDuringTheCountInNeverRecordsAtTheNextPlay` ; témoin vert `control_aStopOnceTheTakeRecordsEndsIt`.
 
 ### C18-rythme-398 (gêne) « ⟳ » resté allumé : pendant une prise, « ▶ le morceau » relance le morceau au lieu d'arrêter
-- Écran : Barre du haut, prise au micro ou de notes sur le morceau.
-- Gestes : « ▶ cette partie » puis ■ (« ⟳ » reste allumé), lancer une prise sur le morceau, puis toucher « ▶ le morceau ».
-- Vu : pour une prise de notes, la prise est finie et le morceau repart du début. Pour une prise au micro, la prise est coupée, le morceau repart, puis s'arrête aussitôt. Sans « ⟳ », le même bouton montre ■ et arrête simplement.
-- Cause : `rhythm/RhythmViewModel.kt:10562-10584` (`toggleWholeSong`) ne regarde pas si une prise est en cours, alors que `togglePart` (`:10543-10553`) le fait et dit que les deux boutons arrêtent une prise ; la face du bouton (`ui/AppRoot.kt:5555`) ne regarde que « ⟳ ».
+- Écran : Barre du haut ou barre du pouce, prise au micro sur le morceau, ou prise de notes.
+- Gestes : « ▶ cette partie » puis ■ (« ⟳ » reste allumé), lancer une prise (au micro sur le morceau, ou de notes : la partie ouverte joue seule), puis toucher « ▶ le morceau ».
+- Vu : pendant la prise, « le morceau » montre ▶ alors que « cette partie » montre ■. Pour une prise de notes, le toucher finit la prise et lance le morceau. Pour une prise au micro, la prise est coupée, le morceau repart, puis s'arrête aussitôt. Sans « ⟳ », pendant une prise sur le morceau, le même bouton montre ■ et arrête simplement.
+- Cause : `rhythm/RhythmViewModel.kt:10562-10584` (`toggleWholeSong`) ne regarde pas si une prise est en cours, alors que `togglePart` (`:10543-10553`) le fait et dit que les deux boutons arrêtent une prise ; la face du bouton (`ui/AppRoot.kt:5555`, lue par `ui/TopBar.kt` et `ui/ThumbBar.kt`) ne regarde que « ⟳ ». Voisin 373 : même fonction, autre cause. À réparer aussi pendant le décompte (397).
 - Acceptation : « Pendant une prise, « ▶ cette partie » et « ▶ le morceau » montrent ■ et arrêtent, que « ⟳ » soit allumé ou non. »
 - Tests rouges : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmePriseDecompteTest.kt` : `withTheLoopLitThePlaySongButtonStopsTheNotesTake`, `withTheLoopLitThePlaySongButtonStopsTheMicrophoneTake` ; témoin vert `control_withoutALoopThePlaySongButtonStopsTheTake`.
 

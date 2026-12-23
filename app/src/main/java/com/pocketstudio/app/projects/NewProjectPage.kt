@@ -251,8 +251,8 @@ private fun NewProjectVisit(
     }
 }
 
-/** V1-060: how long, and how near, a second touch counts as the first one's double (as [com.pocketstudio.app.ui.DoubleTouchGuard]). */
-private const val SAME_TOUCH_MS = 1_500L
+/** V1-060: how long, and how near, a second touch counts as the first one's double; later there, it is a choice. */
+private const val SAME_TOUCH_MS = 500L
 private val SAME_TOUCH_SLOP = 24.dp
 
 /**
@@ -264,6 +264,8 @@ private fun Modifier.pageTouchesStayOnThePage(covered: Boolean): Modifier {
     val over by androidx.compose.runtime.rememberUpdatedState(covered)
     return pointerInput(Unit) {
         val slop = SAME_TOUCH_SLOP.toPx()
+        // As Android counts a double touch: never quicker than a finger can.
+        val double = viewConfiguration.doubleTapMinTimeMillis..SAME_TOUCH_MS
         val ofThePage = mutableSetOf<PointerId>()
         var last: PointerInputChange? = null  // the last finger put down on the page
         awaitPointerEventScope {
@@ -274,7 +276,7 @@ private fun Modifier.pageTouchesStayOnThePage(covered: Boolean): Modifier {
                         if (!over) {
                             ofThePage += c.id
                             last = c
-                        } else if (before != null && c.uptimeMillis - before.uptimeMillis <= SAME_TOUCH_MS && (c.position - before.position).getDistance() <= slop) {
+                        } else if (before != null && c.uptimeMillis - before.uptimeMillis in double && (c.position - before.position).getDistance() <= slop) {
                             ofThePage += c.id
                             last = null  // once: a third touch is meant
                         }

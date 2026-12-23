@@ -86,6 +86,7 @@ class C18t34NewSongTest {
         compose.onRoot().performTouchInput { click(at) }
         compose.waitForIdle()
         assertTrue("« Simple ou Pro ? » is not asked", shown("mode_step"))
+        compose.mainClock.advanceTimeBy(150) // a double touch, as a finger makes one
         compose.onRoot().performTouchInput { click(at) }
         compose.waitForIdle()
         assertEquals("the touch still going on chose a mode", emptyList<String>(), made)
@@ -115,7 +116,7 @@ class C18t34NewSongTest {
         val at = wayUnderACard()
         compose.onRoot().performTouchInput { click(at) }
         compose.waitForIdle()
-        compose.mainClock.advanceTimeBy(3_000)
+        compose.mainClock.advanceTimeBy(700) // the card read at once, touched where the finger already is
         compose.onRoot().performTouchInput { click(at) }
         compose.waitForIdle()
         assertEquals(1, made.size)

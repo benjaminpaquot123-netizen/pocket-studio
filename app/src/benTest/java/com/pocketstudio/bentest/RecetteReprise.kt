@@ -38,7 +38,7 @@ object RecetteReprise {
         Recette.Controle("DIALOG-125", "F11", "Assistant de départ", "grave", "Quand je crée un morceau après le téléchargement des sons du style", "Il utilise ces sons (pas de « n'ont pas pu être lus »)."),
         Recette.Controle("CMA-102", "F12", "Live", "grave", "Quand je lance un bout de voix depuis le Live", "Je l'entends."),
         Recette.Controle("CMA-103", "F12", "Live", "gêne", "Quand je lance REC", "La grille ne bouge pas et le pad sous mon doigt se lance."),
-        Recette.Controle("LP-16", "F12", "Live", "grave", "Quand je lance une case Remix", "Seule ma case passe à « joue » ; les cases vides restent « vide » et la colonne n'est pas coupée d'office."),
+        Recette.Controle("LP-16", "F12", "Live", "grave", "Quand je lance une case Remix", "Seule ma case passe à « joue » ; les cases sans passage gardent la chanson (« prêt ») et la colonne n'est pas coupée d'office."),
         Recette.Controle("LP-22", "F12", "Live", "grave", "Quand je touche « Annuler » sur ma prise du Live", "L'appli me demande confirmation avant d'effacer la piste Pads live."),
         Recette.Controle("CMA-49", "F13", "Mix", "gêne", "Quand je glisse vers le haut sur la courbe", "La page défile sans changer la courbe."),
         Recette.Controle("CMA-75", "F13", "Mix", "grave", "Va dans « Mix » et regarde", "Un petit glissé sur un curseur du Mix simple le règle d'un pas, sans zone morte ni saut."),

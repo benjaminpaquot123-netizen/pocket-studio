@@ -4224,10 +4224,27 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * the song plays the end of the part on now, what follows it and the song position ([alignSongPosition]).
      */
     private fun sendSongPlaces() {
+        lengthsSent = lengthsOf(project.value)
         if (!NativeEngine.isAvailable) return
         // A part taken out of the song plays to its end: the voices moved onto its time would sound over it.
         if (removedPlaying != null) placesWait = true else pushPlaces()
         if (songPlaying()) stageSongPart()
+    }
+
+    /** The lengths (scenes, song parts) the engine's places were last sent for. */
+    private var lengthsSent: List<List<Int>>? = null
+
+    private fun lengthsOf(p: Project) = listOf(p.allScenes.indices.map(p::sceneSteps), p.song.map(p::partSteps))
+
+    /** C18-rythme-368: whatever made a part longer or shorter while it plays (a take that makes room, « Annuler »...). */
+    private fun followLengths() {
+        if (lengthsOf(project.value) == lengthsSent) return
+        // Posted: this runs inside the edit, before its gesture has said which part plays now ([followSongEdit]).
+        viewModelScope.launch(Dispatchers.Main) {
+            val lengths = lengthsOf(project.value)
+            if (lengths == lengthsSent) return@launch
+            if (lengthsSent != null && _transport.value.playing) sendSongPlaces() else lengthsSent = lengths
+        }
     }
 
     private fun pushPlaces() {
@@ -4790,7 +4807,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (swapWatch?.isActive == true) return
         swapsSeen = NativeEngine.sceneSwaps()
         swapWatch = viewModelScope.launch {
-            while (_transport.value.playing && (_sessionUi.value.pending != null || _sessionUi.value.songIndex >= 0)) {
+            while (NativeEngine.isAvailable && _transport.value.playing && (_sessionUi.value.pending != null || _sessionUi.value.songIndex >= 0)) {
                 val swaps = NativeEngine.sceneSwaps()
                 if (swaps != swapsSeen) {
                     swapsSeen = swaps
@@ -11667,7 +11684,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     val keepsRunningInBackground: Boolean get() = _transport.value.playing || _padsAlone.value
 
     init {
-        viewModelScope.launch { project.collect { wallClock(); restageIfEditingUpcoming(); loopOnEdit(it) } }
+        viewModelScope.launch { project.collect { wallClock(); restageIfEditingUpcoming(); followLengths(); loopOnEdit(it) } }
         // A project with more long effects than the engine holds (made elsewhere, or by hand): said at once.
         if (_notice.value == null) warnLongFxOverLimit()
         loadPadSamples()

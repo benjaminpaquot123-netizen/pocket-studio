@@ -106,6 +106,8 @@ internal object CutVisits {
         val onPad = androidx.compose.runtime.mutableStateMapOf<String, PadBounds>()
         /** C18-remix-24: the update asked for, the piece's key, until it arrives. */
         var update: Pair<StemSelection, String>? = null
+        /** What had arrived when it was asked for: seen again on coming back, it is not this update. */
+        var before: Arrival? = null
         /** Per piece brought up to date: the bounds its pads sound with each set of files they were seen holding. */
         val played = HashMap<String, HashMap<Map<Int, String>, PadBounds>>()
     }
@@ -164,6 +166,7 @@ internal object CutVisits {
     fun updating(actions: StemBoardActions, sel: StemSelection, key: String) {
         val seen = of(actions) ?: return
         seen.update = sel to key
+        seen.before = actions.state.value.arrived
         noted(actions, seen, key)
     }
 
@@ -189,11 +192,12 @@ internal object CutVisits {
         of(actions)?.update = null
     }
 
-    /** [sel] arrived: when it is the update asked for, the pads play it from now on. */
-    fun arrived(actions: StemBoardActions, sel: StemSelection) {
+    /** [arrival] came: when it is the update asked for, the pads play it from now on. */
+    fun arrived(actions: StemBoardActions, arrival: Arrival) {
+        val sel = arrival.sel
         val seen = of(actions) ?: return
         val (asked, key) = seen.update ?: return
-        if (asked != sel) return
+        if (asked != sel || arrival === seen.before) return
         seen.update = null
         seen.onPad[key]?.let { seen.onPad[key] = it.copy(start = sel.startFrame, end = sel.endFrame) }
         noted(actions, seen, key)

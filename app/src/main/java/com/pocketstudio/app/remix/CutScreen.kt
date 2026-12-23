@@ -212,7 +212,7 @@ fun CutScreen(
     val message by remember(work) { derivedStateOf { work.value.message } }
     // Remix code 1215, R1: « Un bout » is let go only once it really arrived somewhere.
     val arrived by remember(work) { derivedStateOf { work.value.arrived } }
-    LaunchedEffect(arrived) { arrived?.let { model.arrived(it.sel); CutVisits.arrived(actions, it.sel) } }
+    LaunchedEffect(arrived) { arrived?.let { model.arrived(it.sel); CutVisits.arrived(actions, it) } }
     val see = remember(work, onSee) { derivedStateOf { onSee != null && work.value.placed != null } }
     val scope = rememberCoroutineScope()
     var finding by remember { mutableStateOf(false) }

@@ -82,10 +82,10 @@ class CutModel(
      * Every change goes to the shelf first, which gives each piece its identity, name and colour; the project then
      * keeps the cuts with them. The ticks stay ours: the shelf only knows the ones made on purpose. A change the
      * screen makes by itself ([shelve] false: the first auto cuts, « Un bout » placed) reaches the shelf only with
-     * the user's first gesture.
+     * the user's first gesture. [of]: the stem the gesture changed, the one shown but for [undo].
      */
-    private fun save(shelve: Boolean = true) {
-        if (shelve) touched += stem
+    private fun save(shelve: Boolean = true, of: Int = stem) {
+        if (shelve) touched += of
         if (touched.isNotEmpty()) stamp()
         onChange(kept())
     }
@@ -763,7 +763,7 @@ class CutModel(
             shelf?.takeBack(setId, it)
             setAside -= it
         }
-        save()
+        save(of = step.stem)
     }
 
     // --- What the actions take ---------------------------------------------------------------

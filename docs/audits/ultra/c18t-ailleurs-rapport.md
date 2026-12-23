@@ -233,7 +233,7 @@ Y12 : ajouter à la fiche C18T-28 le test `Cherche18RythmeEchecTest#aSongTooFarF
 | 61a | né du lot 61 |
 | 61b | né du lot ; base : PM/SimpleMelody.kt:51-65 (`spread`) ne retire pas le renvoi ; le reste de `removeTake` (RVM:10051-10100) est déjà cité dans C18-rythme-82 (C18T-61) |
 | 62d | né du lot 62 |
-| Y3 | vu à la lecture, **défaut probable (gêne)** : en 3/4 la découpe compte quatre temps par mesure. A/remix/CutScreen.kt:654, 848 ; A/remix/CutModel.kt:252, 388, 646 ; SongCuts.kt:139 (`beatsPerBar: Int = 4`, jamais passé). Le test demanderait de changer la signature. À donner à C18T-39 (CutModel, CutScreen), en lui ajoutant SongCuts.kt, sinon tenu par C18T-67. |
+| Y3 | vu à la lecture, **défaut probable (gêne)** : en 3/4 la découpe compte quatre temps par mesure. A/remix/CutScreen.kt:654, 848 ; A/remix/CutModel.kt:252, 388, 646 ; SongCuts.kt:139 (`beatsPerBar: Int = 4`, jamais passé). Le test demanderait de changer la signature. À donner à C18T-39 (CutModel, CutScreen), en lui ajoutant SongCuts.kt. |
 
 ## 5. Où ranger les confirmés
 

@@ -68,7 +68,8 @@ object StemStore {
      */
     private fun users(context: Context): Map<String, List<String>> {
         val files = context.filesDir
-        val signature = listOf("projects", "projects-trash").joinToString("|") { folder ->
+        // The bin's projects are named in the app's language: another language reads them again.
+        val signature = com.pocketstudio.model.i18n.I18n.lang.code + listOf("projects", "projects-trash").joinToString("|") { folder ->
             File(files, folder).listFiles().orEmpty().sortedBy { it.name }.joinToString(";") { dir ->
                 listOf(ProjectStore.MAIN, ProjectStore.BACKUP).joinToString(",") { f ->
                     val file = File(dir, f)
@@ -186,6 +187,38 @@ object StemStore {
         return true
     }
 
+    /**
+     * The saved projects playing the set [id] right now, by name (those of the bin say so). Null when the projects
+     * cannot be read. Blocking.
+     */
+    fun usersOf(context: Context, id: String): List<String>? =
+        runCatching { users(context) }.getOrNull()?.let { it[id].orEmpty() }
+
+    /** Why [delete] just kept [set]. Blocking. */
+    internal fun refusal(context: Context, set: StemSet): Kept {
+        val users = usersOf(context, set.id) ?: return Kept.Unreadable
+        if (users.isNotEmpty()) return Kept.Used(users)
+        val pin = pins(context).filter { it.first == set.id }.maxOfOrNull { it.second } ?: now()
+        return Kept.Until(pin + PIN_HOURS * 3_600_000L)
+    }
+
     private const val META = "stems.json"
     const val PIN_HOURS = 24L
+}
+
+/** Why a song asked to be deleted is still there. */
+internal sealed interface Kept {
+    /** Saved projects play it. */
+    data class Used(val by: List<String>) : Kept
+
+    /** The open project had it a moment ago (↶ can bring it back): free from [at] on. */
+    data class Until(val at: Long) : Kept
+
+    /** The projects cannot be read: nothing says it is free. */
+    data object Unreadable : Kept
+}
+
+/** C18-remix-16: the last song that could not be deleted and why; its card says it. */
+internal object KeptSongs {
+    val said = kotlinx.coroutines.flow.MutableStateFlow<Pair<String, Kept>?>(null)
 }

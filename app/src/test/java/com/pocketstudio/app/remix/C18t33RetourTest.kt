@@ -22,6 +22,8 @@ import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.onAllNodesWithTag
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -54,7 +56,10 @@ class C18t33RetourTest {
         val board = object : StemBoardActions by shelf {
             var kept: SongCuts = shelf.store.cutsOf("a")!!
             override fun savedCuts(setId: String, frames: Long) = kept
-            override fun saveCuts(cuts: SongCuts) { kept = cuts }
+            override fun saveCuts(cuts: SongCuts) {
+                kept = cuts
+                shelf.store.sync(cuts, "Chanson A", WorkshopTestKit.FRAMES)
+            }
         }
         CutVisits.keep(board, "a", AutoCut.Phrases, VOCALS_STEM)
         val peaks = StemPeakSource { StemPeaks.of(WorkshopTestKit.FRAMES, 1) { _, count -> FloatArray(count) { 0.3f } } }
@@ -62,24 +67,32 @@ class C18t33RetourTest {
         val set = WorkshopTestKit.song(tmp.newFolder("stems"), "a", "Chanson A")
         show { RemixScreen(RemixUi(true, SeparationState.Idle, listOf(set), remix = Remix("a", "Chanson A", 120.0, 0.0), board = ui), RemixActions(board = board)) }
         compose.onNodeWithTag("remix_cut_thumb").performClick()
+        // One tick changed by hand, so the ticks below are the user's and not the ones a cut starts with.
+        compose.onNodeWithTag("cut_piece_2").performScrollTo().performClick()
         compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(width * 0.05f, height * 0.6f)) }
         compose.onNodeWithTag("cut_here").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("cut_piece_2").performScrollTo().performClick()
-        compose.onNodeWithTag("cut_piece_2").assertIsOn()
         compose.onNodeWithTag("cut_undo").assertIsEnabled()
+        val ticks = ticks()
+        assertTrue("one piece ticked, one not: $ticks", true in ticks && false in ticks)
         compose.onNodeWithTag("cut_shelved_see").performClick()
         compose.onNodeWithTag("workshop").assertExists()
         compose.onNodeWithTag("workshop_back").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("workshop").assertDoesNotExist()
         compose.onNodeWithTag("cut_screen").assertExists()
-        compose.onNodeWithTag("cut_piece_2").performScrollTo().assertIsOn()
+        assertEquals("the ticks as they were left", ticks, ticks())
         compose.onNodeWithTag("cut_undo").assertIsEnabled()
         // The cut left in its turn: the Remix page, never the workshop again.
         compose.onNodeWithTag("cut_close").performClick()
         compose.onNodeWithTag("workshop").assertDoesNotExist()
         compose.onNodeWithTag("remix_project").assertExists()
+    }
+
+    /** Every piece in the list, ticked or not. */
+    private fun ticks(): List<Boolean> = (0 until 12).mapNotNull { i ->
+        compose.onAllNodesWithTag("cut_piece_$i").fetchSemanticsNodes().firstOrNull()
+            ?.config?.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ToggleableState)?.let { it == androidx.compose.ui.state.ToggleableState.On }
     }
 
     /** V1-103: under one screen from the top of the song's card. */
@@ -97,7 +110,8 @@ class C18t33RetourTest {
         var picks = 0
         show { RemixScreen(RemixUi(false, SeparationState.Idle, emptyList(), home = true), RemixActions(pickSong = { picks++ })) }
         var asked = 0
-        for (across in listOf(0.1f, 0.5f, 0.8f, 0.95f)) for (down in listOf(0.1f, 0.5f, 0.9f, 0.97f)) {
+        // (0.1 to 0.9 across: nearer the ends, the bottom corners are outside the rounded button.)
+        for (across in listOf(0.1f, 0.5f, 0.8f, 0.9f)) for (down in listOf(0.1f, 0.5f, 0.9f, 0.97f)) {
             compose.onNodeWithTag("remix_pick").performClick()
             compose.onNodeWithTag("remix_model_ask_ok").performTouchInput { click(Offset(width * across, height * down)) }
             compose.waitForIdle()

@@ -77,7 +77,7 @@ class C18t20LiveRetourTest {
     private class Taken(val vm: RhythmViewModel, val before: Triple<*, *, *>)
 
     /** A take with pads, just ended by its button: its audio track is still being written. */
-    private fun takeJustEnded(): Taken {
+    private fun takeJustEnded(end: Int = 80): Taken {
         File(app.filesDir, "projects").deleteRecursively()
         val sink = Silent()
         NativeEngine.sink = sink
@@ -112,7 +112,7 @@ class C18t20LiveRetourTest {
             sink.clock = at
             vm.toggleLive(pad)
         }
-        sink.clock = 80
+        sink.clock = end
         vm.togglePerformance()
         assertTrue("ended: ${vm.take.value}", vm.take.value is TakeUi.Done)
         assertFalse("the pads' track is still being written", hasPads(vm.project.value))
@@ -150,5 +150,64 @@ class C18t20LiveRetourTest {
         t.vm.undo()
         settle { !hasPads(t.vm.project.value) }
         assertFalse("the screen still says the take is kept: ${t.vm.take.value}", t.vm.take.value is TakeUi.Done)
+    }
+
+    /** A long take's pads still being written while a short new version is played and ended: neither takes the other's place. */
+    @Test
+    fun aNewVersionPlayedWhileThePadsOfTheTakeBeforeAreWrittenKeepsItsOwn() {
+        val t = takeJustEnded(end = 816)
+        val vm = t.vm
+        val sink = NativeEngine.sink as Silent
+        val first = vm.project.value.liveTake
+        val firstSong = vm.project.value.song
+        vm.setTakeAppend(false)
+        if (!vm.transport.value.playing) vm.togglePlay()
+        sink.clock = 820
+        vm.togglePerformance()
+        sink.clock = 832
+        sink.mark = 832
+        vm.tickPerformance()
+        assertTrue("recording: ${vm.take.value}", vm.take.value is TakeUi.Recording)
+        sink.clock = 833
+        vm.toggleLive(1)
+        sink.clock = 880
+        vm.togglePerformance()
+        val second = vm.project.value.liveTake
+        assertTrue("two takes", first != second)
+        fun tracks() = vm.project.value.audioTracks.filter { it.name == "Pads live" }
+        assertTrue("both still being written", tracks().isEmpty())
+        settle { tracks().size == 2 }
+        assertEquals("both written", 2, tracks().size)
+        val heard = tracks().filter { it.clip != null }
+        assertEquals("one is heard", 1, heard.size)
+        assertTrue("the new version's own: ${heard[0].clip!!.seconds} s", heard[0].clip!!.seconds < 20.0)
+        assertTrue("the other waits in « Prises »", tracks().first { it.clip == null }.previous!!.seconds > 60.0)
+        assertEquals("« Pistes séparées » is the new version's", heard[0].id, vm.project.value.padLive.take?.track)
+        // ↶ until the new version goes: the take before is still the song.
+        repeat(4) { if (vm.project.value.liveTake == second) vm.undo() }
+        assertEquals("the take before comes back, not the song before both", first, vm.project.value.liveTake)
+        assertEquals(firstSong, vm.project.value.song)
+    }
+
+    /** ↶ of a change made after a take « à la suite » leaves the writing of the take before alone. */
+    @Test
+    fun aTakeWrittenAfterDoesNotLoseThePadsOfTheTakeBefore() {
+        val t = takeJustEnded(end = 816)
+        val vm = t.vm
+        val sink = NativeEngine.sink as Silent
+        vm.setTakeAppend(true)
+        if (!vm.transport.value.playing) vm.togglePlay()
+        sink.clock = 820
+        vm.togglePerformance()
+        sink.clock = 832
+        sink.mark = 832
+        vm.tickPerformance()
+        sink.clock = 880
+        vm.togglePerformance()
+        assertTrue("ended: ${vm.take.value}", vm.take.value is TakeUi.Done)
+        vm.toggleHit(3, 6)
+        vm.undo()
+        settle { hasPads(vm.project.value) }
+        assertTrue("the first take's pads are in the song", vm.project.value.audioTracks.any { it.name == "Pads live" && it.clip != null })
     }
 }

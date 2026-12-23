@@ -2,6 +2,7 @@ package com.pocketstudio.model.guide
 
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.instrumentTracks
 
@@ -99,8 +100,23 @@ object GuideStart {
     /** Notes below this pitch (C3) make a track a bass line. */
     private const val BASS_BELOW = 48
 
-    /** Drum hits in some scene. */
-    fun beat(p: Project): Boolean = p.allScenes.any { s -> s.drums.lanes.any { lane -> lane.hits.keys.any { it < s.drums.steps } } }
+    /** A rhythm plays: drum hits in some scene, or the drums of a song put in the project ([songDrums]). */
+    fun beat(p: Project): Boolean = p.allScenes.any { s -> s.drums.lanes.any { lane -> lane.hits.keys.any { it < s.drums.steps } } } || songDrums(p)
+
+    /** The drums among a separated song's stems. */
+    private const val DRUMS_STEM = 0
+
+    /**
+     * C18T-08 (V1-067: « Pose un rythme » asked of a finished remix): the remixed song's own drums are heard (its
+     * drum stem on, or a passage of it in the Live grid), or an audio track holds a separated song's drums.
+     */
+    private fun songDrums(p: Project): Boolean {
+        val stem = p.remix.stems.getOrNull(DRUMS_STEM)
+        val heard = stem != null && !stem.mute && stem.volume > 0f && (stem.solo || p.remix.stems.none { it.solo })
+        if (heard && p.remix.setId != null && stem?.clips?.isEmpty() != true) return true
+        if (heard && p.remix.cells.any { it.stem == DRUMS_STEM || it.stem == RemixCell.WHOLE }) return true
+        return p.audioTracks.any { t -> t.clip?.let { c -> listOf(t.name, c.name).any { (DefaultNames.french(it) ?: it).startsWith("Batterie ") } } == true }
+    }
 
     private fun noted(p: Project): List<Pair<String, List<Int>>> {
         val scenes = p.allScenes

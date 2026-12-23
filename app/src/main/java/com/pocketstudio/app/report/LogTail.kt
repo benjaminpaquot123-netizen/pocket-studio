@@ -55,13 +55,16 @@ object LogTail {
     /**
      * The rest of a file's name, for the public issue: a name can hold any mark ([path] stops at the first one, and
      * leaves the rest after its « <chemin> »). It ends where the cause starts: at the first cause known ([CAUSE])
-     * after the last ending known; without one, after that ending, or before the last « : » of the line, or at the
+     * after the last ending known (or at the « : » right after that ending); without one, after that ending, or before the last « : » of the line, or at the
      * end of the line. In doubt too much is hidden, never too little.
      */
     private val pathRest = Regex(
         "<chemin>(?=\\s?[,;:()\\[\\]«\"]|(?<!«[^»\\n]{0,80})»|\\s?…)" +
-            "(?:(?:[^\\n]*$ENDING)?[^\\n]*?(?=$CAUSE)|[^\\n]*$ENDING[^\\n,;:()\\[\\]«»\"]*|[^\\n]*(?=\\s?: )|[^\\n]*)",
+            "(?:[^\\n]*$ENDING(?=\\s?: )(?![^\\n]*$ENDING)|(?>[^\\n]*$ENDING)?+[^\\n]*?(?=$CAUSE)|[^\\n]*$ENDING[^\\n,;:()\\[\\]«»\"]*|[^\\n]*(?=\\s?: )|[^\\n]*)",
     )
+    /** A library or a compiled file of the system: never the user's, its line says where the app stopped. [KEPT] marks what [pathRest] leaves alone. */
+    private val systemFile = Regex("/data/[^\\s,;:()\\[\\]«»\"]*\\.(?:so|oat|odex|vdex|dex|art|apk|jar)(?=[\\s:)\"]|$)")
+    private const val KEPT = "\u0000"
     /** The end of a shared document's address written with plain spaces ([contentUri] stops at the first). */
     private val documentRest = Regex("<document>\\s[^\\n:]*$ENDING")
     /** The packs a download could not bring, in brackets before « touche … », in any language ([quotedName] already cut). */
@@ -117,9 +120,10 @@ object LogTail {
      */
     fun forPublicIssue(text: String): String {
         // The lines first, as written: [redact] cuts from a « ? » on, the end of a line's name with it.
-        val quoted = redact(withoutNames(text))
+        val quoted = redact(withoutNames(text).replace(systemFile, "<chemin>$KEPT"))
             .replace(pathRest, ::hidden)
             .replace(documentRest, "<document>")
+            .replace(KEPT, "")
             .replace(quotedName, "«…»")
             .replace(jsonInput, "$1 …")
             .replace(packsMissing) { "${it.groupValues[1]}…${it.groupValues[2]}" }
@@ -134,8 +138,8 @@ object LogTail {
     private const val ENDING = "\\.(?i:wav|flac|ogg|opus|mp3|m4a|aac|mid|midi|json|zip|sf2|sfz|aiff?|wma|amr|mp4|m4v|mov|mkv|webm|avi|3gp|jpe?g|png|webp|heic|gif|txt|xml|pdf)\\b"
 
     /** What an error says after a file's name, with the marks before it: Android's own words, an exception, an HTTP code, a length. */
-    private const val CAUSE = "[\\s»\"')\\]]*[:,;(]?\\s*(?:open failed|HTTP \\d{3}|errno\\b|E(?:NOENT|ACCES|PERM|ISDIR|NOTDIR|NOSPC|IO|ROFS|BUSY|INVAL|EXIST|NAMETOOLONG|MFILE|BADF|PIPE)\\b|" +
-        "No such file|Permission denied|Is a directory|Not a directory|No space left|Read-only file|(?:\\w+\\.)+\\w+(?:Exception|Error)\\b|[\\d.,]+ (?:s|ms|Hz|kHz|octets|ko|Mo)(?=\\s*(?:$|[\\n,;)])))"
+    private const val CAUSE = "[\\s»\"')\\]]{0,4}[:,;(]?\\s{0,2}(?:open failed|HTTP \\d{3}|errno\\b|E(?:NOENT|ACCES|PERM|ISDIR|NOTDIR|NOSPC|IO|ROFS|BUSY|INVAL|EXIST|NAMETOOLONG|MFILE|BADF|PIPE)\\b|" +
+        "No such file|Permission denied|Is a directory|Not a directory|No space left|Read-only file|\\b(?:\\w{1,40}\\.){0,8}\\w{0,60}(?:Exception|Error)\\b|[\\d.,]{1,12} (?:s|ms|Hz|kHz|octets|ko|Mo)(?=\\s*(?:$|[\\n,;)])))"
 
     private fun withoutNames(text: String) = namedLines.fold(text) { t, line -> t.replace(line, "$1…") }
 }

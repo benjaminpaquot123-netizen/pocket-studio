@@ -101,6 +101,9 @@ class BugReportViewModel(private val app: Application) : AndroidViewModel(app) {
 
     fun close() = _state.update { it.copy(open = false, capturing = false, requested = null, message = null) }
 
+    /** The crash (and its journal) taken out of the report. */
+    fun removeCrash() = Unit
+
     fun setText(text: String) = _state.update { it.copy(text = text.take(MAX_TEXT)) }
     fun setAttachAuto(on: Boolean) = _state.update { it.copy(attachAuto = on) }
     fun setAttachProject(on: Boolean) = _state.update { it.copy(attachProject = on) }

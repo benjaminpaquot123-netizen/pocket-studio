@@ -1,0 +1,212 @@
+package com.pocketstudio.app
+
+import android.app.Application
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.report.BugReportViewModel
+import com.pocketstudio.app.report.HealthMonitor
+import com.pocketstudio.app.report.Journal
+import com.pocketstudio.app.report.LogTail
+import com.pocketstudio.app.report.ProjectSummary
+import com.pocketstudio.app.report.ReportProject
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import java.io.File
+import java.util.zip.ZipFile
+
+/** C18T-40: a report says only what it is about, holds what it announces, and its public part names nothing (C18-fichiers-10 to 13, 29). */
+@RunWith(RobolectricTestRunner::class)
+class C18t40ReportTest {
+    private val app: Application get() = ApplicationProvider.getApplicationContext()
+    private lateinit var vm: BugReportViewModel
+
+    @Before
+    fun fresh() {
+        Journal.clear()
+        HealthMonitor.reset()
+        vm = BugReportViewModel(app)
+        androidx.core.content.FileProvider::class.java.declaredFields
+            .filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && Map::class.java.isAssignableFrom(it.type) }
+            .forEach { f -> f.isAccessible = true; (f.get(null) as MutableMap<*, *>).clear() }
+    }
+
+    @After
+    fun back() {
+        Journal.clear()
+        HealthMonitor.reset()
+    }
+
+    private fun waitFor(what: String, ok: () -> Boolean) {
+        val until = System.currentTimeMillis() + 10_000
+        while (!ok()) {
+            check(System.currentTimeMillis() < until) { "timed out waiting for $what: ${vm.state.value}" }
+            Thread.sleep(10)
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+
+    /** A song's file name with a bracket or a comma: the public issue shows none of it. */
+    @Test
+    fun aFileNameWithABracketOrACommaIsNeverPublic() {
+        listOf(
+            "open failed: /storage/emulated/0/Music/Nuit (demo Zoulou).wav: ENOENT",
+            "open failed: /storage/emulated/0/Music/Nuit, version Zoulou.wav: ENOENT",
+            "open failed: /storage/emulated/0/Music/Nuit [Zoulou].mp3",
+        ).forEach { assertFalse(LogTail.forPublicIssue(it), LogTail.forPublicIssue(it).contains("Zoulou")) }
+    }
+
+    /** A crash report closed without sending it: the bug told later about something else does not carry the old crash. */
+    @Test
+    fun anOrdinaryReportDoesNotCarryTheCrashOfAReportClosed() {
+        vm.request("plantage", crash = "java.lang.IllegalStateException: hier", crashJournal = "{}")
+        vm.opened(null)
+        vm.close()
+        vm.request("menu")
+        vm.opened(null)
+        assertNull(vm.state.value.crash)
+        assertFalse(vm.reportText().contains("IllegalStateException"))
+    }
+
+    /** « Joindre le projet » ticked, its file could not be made: the report does not announce a file that is not there. */
+    @Test
+    fun aProjectFileThatCouldNotBeMadeIsNotAnnounced() {
+        val summary = ProjectSummary("Nuit d'été", "acid-techno", 128.0, "Drop", false, 6, 60, 5, -1.5f, "AUTO", masterLane = false)
+        vm.project = { ReportProject(summary) { error("illisible") } }
+        vm.opened(null)
+        vm.setAttachProject(true)
+        val exports = File(app.cacheDir, "exports")
+        exports.deleteRecursively()
+        vm.share()
+        waitFor("the zip") { exports.listFiles { f -> f.name.endsWith(".zip") }?.isNotEmpty() == true && !vm.state.value.busy }
+        ZipFile(exports.listFiles { f -> f.name.endsWith(".zip") }!!.single()).use { z ->
+            val names = z.entries().toList().map { it.name }
+            val md = z.getInputStream(z.getEntry("report.md")).bufferedReader().readText()
+            assertEquals("announced: ${md.contains("project.json")}, in the .zip: $names", names.contains("project.json"), md.contains("project.json"))
+        }
+    }
+
+    /** What is typed while the .zip is being made is kept: the box is still open under the finger. */
+    @Test
+    fun wordsTypedWhileTheReportIsPreparedAreNotLost() {
+        vm.opened(null)
+        vm.setText("Ça coupe")
+        vm.share()
+        val stillOpen = vm.state.value
+        assertTrue("$stillOpen", stillOpen.busy)
+        vm.setText("Ça coupe au drop")
+        waitFor("shared") { !vm.state.value.busy }
+        assertEquals("Ça coupe au drop", vm.state.value.text.ifEmpty { "(perdu)" })
+    }
+
+    /** A shared document whose name holds a bracket: Android writes « ( ) , ' » as they are in its address. */
+    @Test
+    fun aDocumentAddressWithABracketIsNeverPublic() {
+        val uri = android.net.Uri.parse("content://com.android.externalstorage.documents/document/").buildUpon()
+            .appendPath("primary:Music/Nuit (demo) d'un soir Zoulou.wav").build()
+        val line = LogTail.forPublicIssue("Import raté : $uri : ENOENT")
+        assertFalse(line, line.contains("Zoulou"))
+    }
+
+    /** A project name with « » of its own, in the line the app logs: none of it goes in the public issue. */
+    @Test
+    fun aNameWithQuotesOfItsOwnIsNeverPublic() {
+        val sent = LogTail.forPublicIssue("Projet restauré : « Chanson « Zoé » de Marie »")
+        assertFalse(sent, "Marie" in sent || "Chanson" in sent)
+    }
+
+    /** Quote marks of every shape in the name: nothing of it, and the rest of the line stays. */
+    @Test
+    fun quoteMarksInANameLetNothingThroughAndKeepTheCause() {
+        listOf(
+            "Chanson « Zoulou » de Zoulou", "Zoulou « Zoulou", "Zoulou » Zoulou", "« Zoulou »", "Zoulou « Zoulou « Zoulou » Zoulou » Zoulou",
+            "Chanson « Zoulou » de Zoulou?", "Chanson « Zoulou? » de Zoulou", "Zoulou « a » et « b » Zoulou",
+        ).forEach { name ->
+            for (line in listOf("Projet « $name » : échec (HTTP 404)", LogTail.redact("Projet « $name » : échec (HTTP 404)"), LogTail.redact("Projet «$name» : échec (HTTP 404)"))) {
+                val sent = LogTail.forPublicIssue(line)
+                assertFalse("$line → $sent", "Zoulou" in sent)
+                assertTrue("$line → $sent", "HTTP 404" in sent)
+                assertEquals("applied twice", sent, LogTail.forPublicIssue(sent))
+            }
+        }
+        assertEquals("Copie de «…» vers «…» : HTTP 404", LogTail.forPublicIssue("Copie de « Nuit » vers « Jour » : HTTP 404"))
+    }
+
+    /** A document's address, however it ends, with the cause after it still readable. */
+    @Test
+    fun aDocumentAddressKeepsTheCauseAfterIt() {
+        val u = "content://media/doc/Nuit%20(demo)%20d'un%20soir,Zoulou;(v2)"
+        assertEquals("Import raté : <document> : ENOENT", LogTail.redact("Import raté : $u : ENOENT"))
+        assertEquals("Import raté : <document>: ENOENT", LogTail.redact("Import raté : $u: ENOENT"))
+        assertEquals("échec (<document>) HTTP 404", LogTail.redact("échec ($u) HTTP 404"))
+        assertEquals("<document>, puis «<document>»", LogTail.redact("$u, puis «$u»"))
+    }
+
+    /** A file's name with quote marks, or an ending written twice. */
+    @Test
+    fun aFileNameWithQuoteMarksIsNeverPublic() {
+        listOf("Nuit « live » Zoulou.wav", "Nuit \"live\" Zoulou.wav", "Nuit (a.mp3) Zoulou.wav").forEach {
+            val sent = LogTail.forPublicIssue("open failed: /storage/emulated/0/Music/$it: ENOENT")
+            assertFalse(sent, "Zoulou" in sent)
+            assertTrue(sent, "ENOENT" in sent)
+        }
+    }
+
+    /** « Prendre une capture » in the middle of a crash report: still about the crash (witness). */
+    @Test
+    fun witnessACrashReportKeepsItsCrashThroughACapture() {
+        vm.request("plantage", crash = "java.lang.IllegalStateException: hier", crashJournal = "{}")
+        vm.opened(null)
+        vm.startCapture()
+        vm.captured(null)
+        assertEquals("java.lang.IllegalStateException: hier", vm.state.value.crash)
+    }
+
+    /** « Retirer » on the crash: it leaves the report, the words stay. */
+    @Test
+    fun theCrashCanBeTakenOutOfTheReport() {
+        vm.request("plantage", crash = "java.lang.IllegalStateException: hier", crashJournal = "{}")
+        vm.opened(null)
+        vm.setText("Autre chose")
+        vm.removeCrash()
+        assertNull(vm.state.value.crash)
+        assertNull(vm.state.value.crashJournal)
+        assertEquals("Autre chose", vm.state.value.text)
+        assertFalse(vm.reportText().contains("journal-plantage"))
+    }
+
+    /** The project that could not be made: the report says so. */
+    @Test
+    fun theReportSaysTheProjectIsMissing() {
+        val summary = ProjectSummary("Nuit d'été", "acid-techno", 128.0, "Drop", false, 6, 60, 5, -1.5f, "AUTO", masterLane = false)
+        vm.project = { ReportProject(summary) { error("illisible") } }
+        vm.opened(null)
+        vm.setAttachProject(true)
+        val exports = File(app.cacheDir, "exports")
+        exports.deleteRecursively()
+        vm.share()
+        waitFor("the zip") { exports.listFiles { f -> f.name.endsWith(".zip") }?.isNotEmpty() == true && !vm.state.value.busy }
+        ZipFile(exports.listFiles { f -> f.name.endsWith(".zip") }!!.single()).use { z ->
+            val md = z.getInputStream(z.getEntry("report.md")).bufferedReader().readText()
+            assertTrue(md, md.contains("n'a pas pu être joint"))
+        }
+    }
+
+    /** Nothing typed meanwhile: the report sent leaves an empty box (witness). */
+    @Test
+    fun witnessAReportSentStartsAfresh() {
+        vm.opened(null)
+        vm.setText("Ça coupe")
+        vm.share()
+        waitFor("shared") { !vm.state.value.busy }
+        assertEquals("", vm.state.value.text)
+        assertFalse(vm.state.value.open)
+    }
+}

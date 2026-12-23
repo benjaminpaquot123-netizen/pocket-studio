@@ -3336,44 +3336,76 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `Cherche18RythmeCourbeFiltreTest.theSweepRemovedTakesItsFilterAway` (témoin vert : `control_aFilterOfMyOwnStays`).
 
 ### C18-rythme-421 (gêne) Un coup joué à l'intérieur d'un triolet pendant une prise : compté par la carte, jamais écrit
-- Écran : Rythme, « ● Rec » des pads (Pro).
+- Écran : Rythme, la barre d'enregistrement des pads (Mode simple et Pro).
 - Gestes : Un pad porte un « Triolet » (3 coups sur 2 cases : cases 5 et 6). Enregistrer les pads, jouer ce pad une seule fois sur la case 6, arrêter.
 - Vu : La carte dit « Ta prise : 1 coup », mais la grille n'a rien de neuf et la boucle suivante ne joue pas ce coup. Si c'est le seul de la prise, l'appli devrait dire que rien n'a été écrit.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9700-9716` (`recordPad`) pose le coup sans regarder `covering(step)` ; le nettoyage (`project-model/src/main/kotlin/com/pocketstudio/model/Project.kt:516-527`, `uncovered`) l'enlève aussitôt, alors que la prise l'a déjà compté (`hitTaken`, vers 10137). Une case couverte n'a pas de coup à elle : c'est un choix écrit (DECISIONS) ; la perte sans un mot et le faux compte ne le sont pas.
-- Acceptation : Le nombre de coups annoncé par la carte de prise est le nombre de coups que je retrouve dans la grille.
+- Acceptation : Le nombre de coups annoncé par la carte de prise est le nombre de coups neufs que je retrouve dans la grille ; si la prise n'a rien changé, l'appli le dit.
 - Test rouge : `Cherche18RythmePriseTrioletTest#theHitInsideATripletIsNotOnlySaid` (témoin vert : `control_aHitElsewhereIsSaidAndWritten`)
 
 ### C18-rythme-422 (détail) « Renommer » proposé sur un son tout prêt, et c'est un son gardé du même nom qui est renommé
 - Écran : Jouer (ou Studio), la carte des sons d'un instrument.
-- Gestes : Prendre le son tout prêt « Nappe », changer un réglage (la « Résonance »), garder le son sous le nom « Nappe ». Reprendre ensuite la « Nappe » toute prête.
-- Vu : « Renommer « Nappe » » est proposé alors que le son en cours est celui de l'appli ; le toucher renomme l'autre, le son gardé.
+- Gestes : Prendre le son tout prêt « Nappe », changer sa « Résonance » (la « Coupure » seule ne suffit pas), garder le son sous le nom « Nappe ». Reprendre ensuite la « Nappe » toute prête.
+- Vu : « Renommer « Nappe » » est proposé alors que le son en cours est celui de l'appli ; le toucher renomme l'autre, le son gardé. Et quand je joue ma « Nappe » gardée, c'est la tuile de la « Nappe » toute prête qui est marquée (lu, non joué).
 - Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:5262, 5278` ne passe que le nom ; `app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt:126, 173` (`keptIndex`) cherche le son gardé par ce seul nom, et `keptNameFrom` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1542`) ne refuse un doublon qu'entre sons gardés. Voisin : C18-rythme-154 (mêmes réglages, autre nom), à réparer ensemble.
 - Acceptation : « Renommer » n'apparaît que lorsque le son que je joue est un de mes sons gardés, et c'est celui-là qu'il renomme.
 - Test rouge : `Cherche18RythmeSonMemeNomTest#renameIsNotForTheKeptSoundOfTheSameName` (témoin vert : `control_noRenameForAReadyMadeSound`)
 
-### C18-rythme-423 (gêne) Batterie raccourcie : un pad qui a sa propre boucle joue un coup qu'on ne voit plus et qu'on ne peut plus enlever
-- Écran : Rythme (Pro), « Ce pad boucle sur », puis la longueur de la batterie ou la mesure du morceau.
+### C18-rythme-423 (gêne) Batterie raccourcie : un pad qui a sa propre boucle joue un coup qui n'a plus de case dans la grille
+- Écran : Rythme, « Ce pad boucle sur » (Pro ; Mode simple aussi quand le pad a déjà sa boucle), puis la longueur de la batterie ou la mesure du morceau.
 - Gestes : Batterie sur 2 mesures, un coup au pas 21 d'un pad, « Ce pad boucle sur » ramené à 24 pas. Revenir à 1 mesure. Autre chemin : une mesure à 4/4, un pad qui boucle sur 14 pas avec un coup au pas 14, puis passer le morceau à 3/4.
-- Vu : La grille n'a plus que 16 (ou 12) cases, mais le coup sonne toujours : aucune case ne le montre, rien ne l'enlève. La ligne du pad dit « 24 pas » pour une batterie de 16, avec un « + » grisé.
+- Vu : La grille n'a plus que 16 (ou 12) cases, mais le coup sonne toujours : aucune case ne le montre ni ne l'enlève. Pour le faire taire, il faut effacer tout le pad, raccourcir sa boucle ou rallonger la batterie, et rien ne le dit. La ligne du pad dit « 24 pas » pour une batterie de 16, avec un « + » grisé.
 - Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Project.kt:306` (`withSteps`) et `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:539` (`withBeatsPerBar`) raccourcissent le motif sans toucher à `DrumLane.length` ; `loopSteps` (`Project.kt:492`) n'a pas de plafond, `setHit` (`:387`) ignore toute case hors du motif. Pourtant la longueur choisie à l'écran ne dépasse jamais celle du motif (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:1348`), et le commentaire de `withSteps` promet des coups gardés « unheard ». Voisin : C18-rythme-245 (le voyant du même pad) ; si la réparation ramène la boucle du pad à celle du motif, son second test est à remplacer.
-- Acceptation : Un coup que j'entends a toujours sa case dans la grille, et je peux l'enlever ; un coup sans case ne sonne pas.
+- Acceptation : Un coup que j'entends a toujours sa case dans la grille, et je peux l'enlever seul ; un coup sans case ne sonne pas. (Le test ne lit que le modèle : la longueur envoyée au moteur, `setDrumLaneSteps`, `RhythmViewModel.kt:3427` et `:11511`, suit la même règle.)
 - Tests rouges : `Cherche18RythmeModelBouclePadTest#aHitHeardAfterTheLoopIsShortenedCanBeTakenAway`, `#aHitHeardAfterTheSignatureChangeCanBeTakenAway` (module `project-model` ; deux témoins verts)
 
 ### C18-rythme-424 (détail) À 5/4, 6/4 ou 7/4, le message du fichier trop long annonce « 64 mesures », la piste boucle bien avant
 - Écran : Studio, une piste audio (hors « Tout le morceau »), importer un fichier.
-- Gestes : Morceau à 5/4, importer un fichier plus long que la boucle la plus longue (à 120 à la minute : plus de 2 min 8 s).
-- Vu : « À ce tempo, une piste audio boucle au bout de 64 mesures ». Elle boucle au bout de 51 mesures (42 à 6/4, 36 à 7/4).
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2288-2289` (`maxLoopSteps`) plafonne à 1 024 pas ; la phrase (`:2309`) a « 64 mesures » écrit en dur. Voisin : C18-rythme-23 (même plafond, retour hors du début d'une mesure), à réparer ensemble.
-- Acceptation : Le nombre de mesures annoncé est celui au bout duquel la piste recommence vraiment, dans la mesure de mon morceau.
+- Gestes : Morceau à 5/4, importer un fichier plus long que la boucle la plus longue et de moins de 5 minutes (à 120 à la minute : entre 2 min 8 s et 5 min).
+- Vu : « À ce tempo, une piste audio boucle au bout de 64 mesures ». Elle boucle au bout d'un peu plus de 51 mesures (42 à 6/4, 36 à 7/4).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2288-2289` (`maxLoopSteps`) plafonne à 1 024 pas ; la phrase (`:2309`) a « 64 mesures » écrit en dur. La correction notée dans `docs/REVIEW.md:414` n'est juste que jusqu'à 4/4. Voisin : C18-rythme-23 (même plafond, retour hors du début d'une mesure), à réparer ensemble.
+- Acceptation : Si le message annonce un nombre de mesures, c'est celui au bout duquel la piste recommence vraiment, dans la mesure de mon morceau.
 - Test rouge : `Cherche18RythmeMesuresAudioTest#theBarsSaidInFiveFourAreTheRealOnes` (témoin vert à 4/4)
 
 ### C18-rythme-425 (détail) « Faire un kit avec la batterie » d'un passage où il n'y a que des kicks : le kit s'appelle « Kick »
 - Écran : Rythme, le bouton « Kit : … », après Remix › « Faire un kit avec la batterie ».
-- Gestes : Morceau séparé, « Faire un kit avec la batterie » sur un passage où seuls des kicks (ou seules des caisses, ou seuls des charleys) sont trouvés, puis Rythme.
-- Vu : « Kit : Kick » (« Caisse », « Charley »). Avec deux sortes de coups, le bouton dit « Perso ».
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:7175` nomme les pads « Kick · Ma chanson » ; `kitName` (`app/src/main/java/com/pocketstudio/app/rhythm/KitAndPadSheets.kt:88`) prend ce qui est avant le point pour le nom d'un kit.
+- Gestes : Dans un morceau dont les autres pads gardent le kit de l'appli (Studio ou Classique) : morceau séparé, « Faire un kit avec la batterie » sur un passage où seuls des kicks (ou seules des caisses, ou seuls des charleys) sont trouvés, puis Rythme.
+- Vu : « Kit : Kick » (« Caisse », « Charley »). Avec deux sortes de coups, le bouton dit « Perso », ou le nom du style dans un morceau comme « Boom bap » (lu).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:7175` nomme les pads « Kick · Ma chanson » ; `kitName` (`app/src/main/java/com/pocketstudio/app/rhythm/KitAndPadSheets.kt:87`) prend ce qui est avant le point pour le nom d'un kit. Voisins : C18-rythme-300 et C18-rythme-301 (mêmes noms).
 - Acceptation : Un kit que j'ai tiré d'une chanson porte le même nom dans tous les cas, jamais celui d'une sorte de coup.
-- Test rouge : `Cherche18RythmeNomKitCoupsTest#aKitMadeOfKicksOnlyIsNotNamedKick` (témoin vert : `control_aKitMadeOfTwoKindsIsPerso`)
+- Test rouge : `Cherche18RythmeNomKitCoupsTest#aKitMadeOfKicksOnlyIsNotNamedKick` (témoin vert : `control_aKitMadeOfTwoKindsIsNotNamedAfterOne`)
+
+### C18-rythme-426 (gêne) « Arpège » ou « Sustain » laissé allumé en Pro joue encore en Mode simple, où rien ne permet de l'éteindre
+- Écran : Son, carte « Clavier », Mode simple.
+- Gestes : En Pro, allumer « Arpège » (ou « Sustain ») ; passer en Mode simple ; jouer au clavier.
+- Vu : Le clavier arpège toujours, et la carte ne montre ni l'arpège ni un bouton pour l'arrêter. Il faut repasser en Pro (ou rouvrir l'appli).
+- Cause : `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`, `KeyboardCard` (vers `:620`) sort avant `PlayPanel` en Mode simple, et `:418` aussi couché ; les deux boutons n'existent que dans `synth/PlayPanel.kt:66-69`. Changer de mode n'écrit que le réglage. Ailleurs l'appli fait l'inverse : « ⟳ Partie » reste montré en Mode simple quand il est allumé (`UnderTopBar.kt:73`).
+- Acceptation : Ce que j'entends au clavier en Mode simple peut toujours s'éteindre en Mode simple, ou s'arrête en y passant.
+- Tests rouges : `Cherche18RythmeArpegeCacheTest#theArpeggiatorOnCanBeTurnedOffInSimple`, `Cherche18RythmeArpegeCacheTest#theArpeggiatorOnCanBeTurnedOffInSimpleLyingDown`, `Cherche18RythmeArpegeCacheTest#sustainOnCanBeTurnedOffInSimple` (3 témoins verts en Pro)
+
+### C18-rythme-427 (gêne) Boucle de batterie de plus de 8 mesures : pendant la seconde moitié, les courbes du morceau se figent et un geste enregistré se perd
+- Écran : Mix, « Réglages qui bougent » sur tout le morceau ; Rythme.
+- Gestes : Importer un fichier de notes dont la batterie dure plus de 8 mesures (la boucle peut en faire 16). Dessiner une courbe de volume sur tout le morceau, écouter ; puis enregistrer un geste à la mesure 10.
+- Vu : De la mesure 9 à la mesure 16, le réglage reste où il était à la mesure 8 : une coupure dessinée mesure 11 ne s'entend pas (niveau mesuré mesure 13 : 0,0954 au lieu de 0,0000). Le geste enregistré à la mesure 10 n'est pas écrit.
+- Cause : `engine/src/main/cpp/core/Engine.cpp`, `applyAutomation` (vers `:1440`) : `if (!patternOk && lane.loopSteps == 0) continue;` passe avant la branche des courbes du morceau, qui n'a pas besoin du pas de la boucle ; l'appli envoie toujours 0 pour elles (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6352`). Le geste : `RhythmViewModel.kt:6479`, `step !in 0 until AutomationLane.STEPS` (128) refuse avant de regarder si la courbe suit le morceau.
+- Acceptation : Une courbe dessinée sur le morceau s'entend à chaque mesure, et un geste enregistré s'y écrit, quelle que soit la longueur de la boucle de batterie.
+- Tests rouges : `engine/host-tests/cherche18_rythme_courbe_main.cpp` (`aSongCurveIsFollowedOverALoopOfSixteenBars`, même commande que le défaut 377), `Cherche18RythmeGesteLongueBoucleTest#aGesturePastTheEighthBarIsWrittenToo` (un témoin vert dans chacun)
+
+### C18-rythme-428 (gêne) Morceau de plus de 256 mesures : les fondus ne se font pas ou s'arrêtent trop tôt, et l'appli accuse « les 16 courbes »
+- Écran : Morceau, fiche d'une partie ; « Ajouter une fin ».
+- Gestes : Un morceau de 400 mesures ; sur la dernière partie, « Fondu de sortie ». Ou un morceau de 300 mesures dont la dernière partie passe la mesure 256. Ou « Ajouter une fin » au bout du premier.
+- Vu : Partie après la mesure 256 : rien ne change et l'appli dit « les 16 courbes sont prises. Retires-en une dans Mix. » alors qu'il n'y en a aucune. Partie à cheval : le fondu finit à la mesure 255, puis le son revient d'un coup à plein volume jusqu'à la fin. « Ajouter une fin » : la fin est là, sans son fondu.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/PartIntents.kt`, `fade` : `last = MAX_SONG_BARS - 1; if (start >= last) return this`, et la fin est ramenée à `last` ; `buildUpBefore` a le même retour muet (lu). `PartIntent.refusal()` (`app/src/main/java/com/pocketstudio/app/session/PartSheet.kt:165`) ne connaît qu'une raison. Voisins : C18-rythme-197 et C18-rythme-278 (même phrase, autres causes).
+- Acceptation : Un fondu va jusqu'au bout de sa partie où qu'elle soit dans le morceau ; s'il ne peut pas se faire, l'appli dit la vraie raison et ne laisse pas un morceau qui remonte à plein volume.
+- Tests rouges : `Cherche18RythmeModelLongMorceauTest#aPartStartingPastBar256Fades`, `Cherche18RythmeModelLongMorceauTest#aFadeAcrossBar256GoesToTheEndOfItsPart`, `Cherche18RythmeModelLongMorceauTest#theEndingOfALongSongFades`, `Cherche18RythmeLongMorceauTest#aFadePastBar256DoesNotSayTheSixteenCurvesAreTaken` (2 témoins verts)
+
+### C18-rythme-429 (détail) Version du morceau ramenée quand 16 réglages bougent déjà : ses courbes sont perdues sans un mot
+- Écran : « Versions du morceau ».
+- Gestes : Garder une version qui a un fondu de sortie ; retirer le fondu, puis faire bouger 16 autres réglages en boucle ; ramener la version.
+- Vu : « Fait : version remise. » Le fondu n'est pas revenu, et rien ne le dit.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/SongVersions.kt:126-151` (`withSongCurvesOf`) met les courbes ramenées à la fin de la liste, et `AutomationLane.sanitize` (`project-model/src/main/kotlin/com/pocketstudio/model/Automation.kt:329`) coupe à 16. `restoreSongVersion` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6291`) dit « Fait » sans comparer.
+- Acceptation : Une version ramenée retrouve ses fondus ; s'il manque de la place, l'appli dit lesquels ne sont pas revenus.
+- Tests rouges : `Cherche18RythmeModelLongMorceauTest#aVersionTakenBackHasItsFadeWithTheSixteenCurvesTaken`, `Cherche18RythmeLongMorceauTest#aVersionTakenBackWithoutItsFadeSaysSo` (2 témoins verts avec 15 courbes)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -3430,4 +3462,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 262 gênes, 131 détails, 22 soupçons
+Total : 27 graves, 265 gênes, 132 détails, 22 soupçons

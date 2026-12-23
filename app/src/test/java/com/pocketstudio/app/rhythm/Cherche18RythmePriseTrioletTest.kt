@@ -35,7 +35,7 @@ class Cherche18RythmePriseTrioletTest {
         vm.recordTake(TakeSource.PADS)
         vm.at(step); vm.hitPad(1)
         vm.recordTake(TakeSource.PADS)
-        assertEquals("hits said = hits written", if (vm.hits() == before) 0 else 1, vm.noteTake.value?.hits ?: 0)
+        assertEquals("hits said = hits written", (vm.hits().keys - before.keys).size, vm.noteTake.value?.hits ?: 0)
     }
 
     @Test

@@ -151,7 +151,8 @@ class Cherche18RythmeMesuresAudioTest {
         val said = said(vm, { vm.project.value.audioTracks[0].clip != null }) { vm.importAudio(0, soundFile(56)) }
         val loop = vm.project.value.audioTracks[0].clip!!.loopSteps
         val number = Regex("au bout de (\\d+) mesures").find(said)?.groupValues?.get(1)?.toInt()
-        assertEquals("« $said », the track loops every $loop steps", loop / vm.project.value.stepsPerBar, number)
+        assertTrue("nothing said about the loop: « $said »", said.contains("Tout le morceau"))
+        if (number != null) assertEquals("« $said », the track loops every $loop steps", loop / vm.project.value.stepsPerBar, number)
     }
 
     @Test

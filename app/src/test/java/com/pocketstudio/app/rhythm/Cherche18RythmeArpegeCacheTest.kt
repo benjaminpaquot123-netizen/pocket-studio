@@ -1,0 +1,83 @@
+package com.pocketstudio.app.rhythm
+
+import android.os.Looper
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createComposeRule
+import com.pocketstudio.app.instruments.InstrumentUi
+import com.pocketstudio.app.synth.SynthActions
+import com.pocketstudio.app.synth.SynthScreen
+import com.pocketstudio.model.InstrumentTrack
+import com.pocketstudio.model.Project
+import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.time.Duration
+
+/**
+ * C18-rythme: « Arpège » and « Sustain » left on in Pro still play in Mode simple, whose Clavier has no control for
+ * them (SynthScreen.kt, KeyboardCard returns before PlayPanel). A repair may show the chip, or say it in any words.
+ */
+@RunWith(RobolectricTestRunner::class)
+class Cherche18RythmeArpegeCacheTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    /** Something to touch that carries the setting's tag, or its name. */
+    private fun canTurnOff(simple: Boolean, play: PlayUi, tag: String, word: String): Boolean {
+        compose.setContent {
+            PocketStudioTheme {
+                Box(Modifier.fillMaxSize()) {
+                    SynthScreen(
+                        Project().synth, 4, SynthActions(), play = play, simple = simple,
+                        instrument = InstrumentUi(LibraryState.Missing, null, synthEngine = InstrumentTrack.ENGINE_SYNTH),
+                    )
+                }
+            }
+        }
+        repeat(6) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(60)); compose.waitForIdle() }
+        val named = hasText(word, substring = true, ignoreCase = true) or hasContentDescription(word, substring = true, ignoreCase = true)
+        val touch = SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick)
+        return compose.onAllNodes(hasTestTag(tag) or (touch and (named or hasAnyDescendant(named)))).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    private fun arp(simple: Boolean) = canTurnOff(simple, PlayUi(arp = ArpUi(on = true)), "arp", "arpège")
+
+    private fun sustain(simple: Boolean) = canTurnOff(simple, PlayUi(sustain = true), "sustain", "sustain")
+
+    @Test
+    @Config(qualifiers = "w400dp-h3000dp")
+    fun control_proTurnsTheArpeggiatorOff() = assertTrue(arp(simple = false))
+
+    @Test
+    @Config(qualifiers = "w400dp-h3000dp")
+    fun control_proTurnsSustainOff() = assertTrue(sustain(simple = false))
+
+    @Test
+    @Config(qualifiers = "w900dp-h400dp-land")
+    fun control_proLyingDownTurnsTheArpeggiatorOff() = assertTrue(arp(simple = false))
+
+    @Test
+    @Config(qualifiers = "w400dp-h3000dp")
+    fun theArpeggiatorOnCanBeTurnedOffInSimple() = assertTrue("« Arpège » is on, nothing turns it off", arp(simple = true))
+
+    @Test
+    @Config(qualifiers = "w900dp-h400dp-land")
+    fun theArpeggiatorOnCanBeTurnedOffInSimpleLyingDown() = assertTrue("« Arpège » is on, nothing turns it off", arp(simple = true))
+
+    @Test
+    @Config(qualifiers = "w400dp-h3000dp")
+    fun sustainOnCanBeTurnedOffInSimple() = assertTrue("« Sustain » is on, nothing turns it off", sustain(simple = true))
+}

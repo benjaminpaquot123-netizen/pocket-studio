@@ -326,7 +326,9 @@ private fun ToolBox(stacked: Boolean, modifier: Modifier, icon: ImageVector, wor
     if (stacked) {
         Column(modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(20.dp))
-            FitText(word, style = MaterialTheme.typography.labelSmall, color = ink, min = 8.sp, textAlign = TextAlign.Center)
+            // The box keeps its width: at a big text size a long word may go down to its usual smallest size, whole.
+            val min = (8f / LocalDensity.current.fontScale.coerceAtLeast(1f)).sp
+            FitText(word, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = ink, min = min, textAlign = TextAlign.Center)
         }
     } else {
         Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {

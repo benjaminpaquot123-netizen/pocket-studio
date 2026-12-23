@@ -8,3 +8,16 @@ filtre: rep banc-restes *FoldsAsJustStartedTest
 filtre: rep banc-restes *L35WizardFoldsTest
 filtre: rep banc-restes *BenchPermissionAskedAgainTest
 filtre: rep banc-restes *BenchPristine*
+zone: rep banc-restes-2 69caeb7f5d461bb13c7275b5bfe040e1c3a7e1df
+filtre: rep banc-restes-2 *HumanRemixJourneyTest
+zone: rep banc-traces 83b78ea7aa98cf9c4587c281e0f659800e8326d9
+filtre: rep banc-traces *HumanRemixJourneyTest
+zone: rep banc-partage e03e3bcfb1cb3100337f38a6b4a104e0d35b120b
+filtre: rep banc-partage *BenchShareMenuPicksTest
+filtre: rep banc-partage *BenchRecetteTest
+filtre: rep banc-partage *BenchReplayReadableTest
+filtre: rep banc-partage *BenchJudgeSynthTracksTest
+filtre: rep banc-partage *BenchShareTest
+filtre: rep banc-partage *BenchTour1Test
+filtre: rep banc-partage *BenchShortSeatTest
+filtre: rep banc-partage *BenchSeatOptionsTest

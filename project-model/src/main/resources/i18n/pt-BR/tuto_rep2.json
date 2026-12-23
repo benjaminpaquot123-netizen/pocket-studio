@@ -1,1 +1,8 @@
-{}
+{
+  "La suite est sur %s": "A continuação está em %s",
+  "La suite est dans la mesure %d": "A continuação está no compasso %d",
+  "La démo garde la main.": "A demo está no controle.",
+  "Le tuto demande : %1$s · %2$s.": "O tutorial pede: %1$s · %2$s.",
+  "Longueurs posées, en mesures : %s.": "Durações definidas, em compassos: %s.",
+  "actuelle": "atual"
+}

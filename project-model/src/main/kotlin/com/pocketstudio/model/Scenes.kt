@@ -174,14 +174,19 @@ val Project.allScenes: List<Scene> get() = scenes.ifEmpty { listOf(currentSceneC
 /**
  * Keeps [Project.scenes] in step with the current content (called by [Project.sanitized]).
  * A project with a single scene keeps an empty list: older files stay byte-for-byte the same.
+ * A Remix passage always has its scene (V1-004): one tidied away (empty, unnamed) while its passage
+ * moved with it, or in a file saved so, comes back; without it the cell read « vide » and did not play.
  */
 internal fun Project.syncScenes(): Project {
-    if (scenes.isEmpty()) return copy(scene = 0, song = song.filter { it.scene == 0 }.take(SongPart.MAX_PARTS).map { it.sanitized(partKeys, 1, remix.setId != null) })
-    val index = scene.coerceIn(0, scenes.size.coerceAtMost(Scene.MAX) - 1)
+    val held = remix.cells.filter { it.scene < Scene.MAX }.maxOfOrNull { it.scene + 1 } ?: 0
+    if (scenes.isEmpty() && held <= 1) return copy(scene = 0, song = song.filter { it.scene == 0 }.take(SongPart.MAX_PARTS).map { it.sanitized(partKeys, 1, remix.setId != null) })
+    val base = allScenes
+    val index = scene.coerceIn(0, base.size.coerceAtMost(Scene.MAX) - 1)
     // Every other scene is cleaned too (a damaged or hand-edited file: a loop of 0 steps would hang
     // the MIDI export, an acid length of -1 crash the live grid). The current one is mirrored below.
     val trackIds = tracks.mapTo(HashSet()) { it.id }
-    val all = scenes.take(Scene.MAX).mapIndexed { i, s -> if (i == index) s else s.cleaned(trackIds) }
+    val all = base.take(Scene.MAX).mapIndexed { i, s -> if (i == index) s else s.cleaned(trackIds) } +
+        List((held - base.size).coerceAtLeast(0)) { Scene() }
     // Empty scenes at the end go when nothing uses them (a tap on a far slot leaves no trail of them).
     val used = scenesInUse()
     var size = all.size
@@ -191,7 +196,7 @@ internal fun Project.syncScenes(): Project {
         s.synthNotes.steps == fresh.synthNotes.steps &&
         s.trackNotes.all { (id, clip) -> clip.steps == fresh.synthNotes.steps || clip.steps == tracks.firstOrNull { it.id == id }?.notes?.steps }
     while (size - 1 > index && all[size - 1].isEmpty && all[size - 1].label.isBlank() && size - 1 !in used && tapped(all[size - 1])) size--
-    val list = if (index == scene) withEditsInBarCopies(all.take(size), index, scenes[index].drums, drums) else all.take(size)
+    val list = if (index == scene) withEditsInBarCopies(all.take(size), index, base[index].drums, drums) else all.take(size)
     return copy(
         scene = index,
         scenes = list.mapIndexed { i, s ->
@@ -378,11 +383,11 @@ fun Project.removeEmptyScene(index: Int): Project? {
     return p.showing(list, shown.coerceAtMost(list.size - 1)).syncScenes()
 }
 
-/** The scenes something names: the song's parts, per-scene curves, audio takes and effects played in some scenes only. */
+/** The scenes something names: the song's parts, per-scene curves, audio takes, effects played in some scenes only and Remix passages (V1-004). */
 internal fun Project.scenesInUse(): Set<Int> =
     song.flatMap { listOf(it.scene) + it.play.values }.toSet() +
         automation.flatMap { lane -> lane.sceneValues.filterValues { v -> v.any { it != null } }.keys } +
-        scenesWithTakes() + mixer.insertScenes
+        scenesWithTakes() + mixer.insertScenes + remix.cells.map { it.scene }
 
 /**
  * Copies the current scene into [index] (to start a variation from it), its per-scene automation
@@ -418,11 +423,14 @@ fun Project.clearCurrentScene(): Project = copy(
     automation = automation.map { it.copy(sceneValues = it.sceneValues - scene) },
 ).syncScenes()
 
-/** Another scene that holds exactly what scene [index] holds (it was copied and not changed yet), or null. */
+/**
+ * The first scene before scene [index] that holds exactly what it holds (it was copied and not changed yet), or null.
+ * T17-132: only one before it, as a copy goes to a later place: the origin is not the copy of its copy.
+ */
 fun Project.copyOf(index: Int): Int? {
     val all = allScenes
     val s = all.getOrNull(index)?.takeUnless { it.isEmpty } ?: return null
-    return all.indices.firstOrNull { it != index && all[it].copy(name = "", label = "") == s.copy(name = "", label = "") }
+    return (0 until index).firstOrNull { all[it].copy(name = "", label = "") == s.copy(name = "", label = "") }
 }
 
 /**
@@ -443,6 +451,19 @@ internal fun Project.scenesWithTakes(): Set<Int> =
 
 /** A project shaped as if [index] were current, for sending a scene to the engine ahead of time. */
 fun Project.sceneView(index: Int): Project = if (index == scene) this else switchScene(index)
+
+/**
+ * [clipPreview] with a piano roll's notes in steps (T17-97): they are stored in ticks, so drawn as they are only the
+ * very first one showed, over the whole clip. Drums and the 303 are in steps already.
+ */
+fun Project.clipPreviewInSteps(sceneIndex: Int, key: String): ClipPreview {
+    val id = key.takeIf { it.startsWith("inst:") }?.removePrefix("inst:")?.toIntOrNull() ?: return clipPreview(sceneIndex, key)
+    val s = (if (sceneIndex == scene) currentSceneContent() else allScenes.getOrNull(sceneIndex)) ?: return ClipPreview.EMPTY
+    if (instrumentTracks.none { it.id == id }) return ClipPreview.EMPTY
+    val clip = if (id == 0) s.synthNotes else s.trackNotes[id] ?: NoteClip()
+    val tick = NoteClip.TICKS_PER_STEP
+    return notesPreview(clip.copy(notes = clip.notes.map { it.copy(start = it.start / tick, length = ((it.length + tick - 1) / tick).coerceAtLeast(1)) }))
+}
 
 /** Steps scene [index] lasts in this project's time signature. */
 fun Project.sceneSteps(index: Int): Int = allScenes.getOrNull(index)?.stepsFor(stepsPerBar) ?: stepsPerBar

@@ -30,6 +30,7 @@ import java.time.Duration
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w392dp-h852dp-port-xxhdpi")
+@com.pocketstudio.app.GardeTransverse
 class T4GhostLongPressMenuTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()

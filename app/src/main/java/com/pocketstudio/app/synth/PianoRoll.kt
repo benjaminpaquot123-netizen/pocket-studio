@@ -13,6 +13,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.WithHelp
@@ -125,13 +127,25 @@ internal fun writeDotted(chord: List<Note>, clip: NoteClip, actions: PianoRollAc
 /** A bar of the piano roll (its lines are drawn every 16 sixteenths). */
 
 /**
+ * L-T8: the tutorial's dotted notes still to write, by its step's own rule ([com.pocketstudio.model.tuto.TutoChecks]):
+ * a dotted sixteenth waits for a note of any length, a longer one for a note as long, give or take half a sixteenth.
+ * A note drawn too short on a long dotted one leaves the dots there: they show how far to stretch it.
+ */
+internal fun dottedLeft(hints: List<Note>, notes: List<Note>): List<Note> = hints.filter { h ->
+    notes.none { n ->
+        n.pitch == h.pitch && n.start == h.start &&
+            (h.length <= NoteClip.TICKS_PER_STEP || n.length >= h.length - NoteClip.TICKS_PER_STEP / 2)
+    }
+}
+
+/**
  * The notes a touch on the tutorial's dotted note [dotted] writes: itself, or with « Accords » on its
  * whole dotted chord, the dotted notes at its start not written yet (testers, lot « tuto 5 »: « toucher
  * la note du bas pose les 3 », and it wrote one).
  */
 internal fun dottedTouch(dotted: Note, hints: List<Note>, clip: NoteClip, chordMode: Boolean): List<Note> =
     if (!chordMode) listOf(dotted)
-    else hints.filter { h -> h.start == dotted.start && clip.notes.none { it.pitch == h.pitch && it.start == h.start } }.ifEmpty { listOf(dotted) }
+    else dottedLeft(hints, clip.notes).filter { it.start == dotted.start }.ifEmpty { listOf(dotted) }
 
 /**
  * Tour 9 (F118, seat t9-27): the bar a paste goes on. While playing, the bar playing; else the bar chosen (or the one
@@ -197,13 +211,25 @@ internal fun laidDown(clip: NoteClip, r: NoteEdits.Result): NoteEdits.Result {
 internal fun carried(clip: NoteClip, group: Set<Note>, ticks: Int, semitones: Int): NoteEdits.Result {
     val by = ticks.coerceIn(NoteEdits.shiftRange(clip, group))
     val up = if (semitones in NoteEdits.transposeRange(group)) semitones else 0
-    if (by == 0) return NoteEdits.transpose(clip, group, up)
-    if (up == 0) return NoteEdits.shift(clip, group, by)
+    val spots = group.mapTo(HashSet()) { (it.start + by) to (it.pitch + up) }
+    if (by == 0) return stillChosen(NoteEdits.transpose(clip, group, up), spots)
+    if (up == 0) return stillChosen(NoteEdits.shift(clip, group, by), spots)
     val moved = group.associateWith { it.copy(start = it.start + by, pitch = it.pitch + up, played = null) }
     // The whole clip chosen: its notes past a shortened loop's end change key too, as [NoteEdits.transpose] does.
     val past = if (group.containsAll(clip.notes)) clip.hidden.map { if (it.pitch + up in 0..127) it.copy(pitch = it.pitch + up) else it } else clip.hidden
-    return NoteEdits.Result(clip.copy(notes = clip.notes.map { moved[it] ?: it }, hidden = past).sanitized(), moved.values.toSet())
+    return stillChosen(NoteEdits.Result(clip.copy(notes = clip.notes.map { moved[it] ?: it }, hidden = past).sanitized(), moved.values.toSet()), spots)
 }
+
+/**
+ * Lot REP-SYNTHE (SONS-31-SUITE): [r] with every note standing on [spots] (start, pitch) chosen. A note moved onto
+ * another one is made one with it, the longer and louder of the two: not the note that was moved, it left the choice.
+ */
+internal fun stillChosen(r: NoteEdits.Result, spots: Set<Pair<Int, Int>>): NoteEdits.Result =
+    r.copy(selection = r.clip.notes.filter { (it.start to it.pitch) in spots }.toSet())
+
+/** Where [edit] puts each note of [group] when it is alone in the clip: the spots [stillChosen] asks for. */
+internal fun spotsOf(group: Set<Note>, edit: (Note) -> NoteEdits.Result): Set<Pair<Int, Int>> =
+    group.flatMapTo(HashSet()) { n -> edit(n).selection.map { it.start to it.pitch } }
 
 /**
  * Lot F47 (SONS-43): [board] pasted on [bar], in the place of the notes there it would overlap (same pitch): never one
@@ -304,6 +330,9 @@ fun loopBars(steps: Int, barSteps: Int, by: Int): Int {
     val bars = if (by > 0) steps / bar + by else (steps + bar - 1) / bar + by
     return (bars.coerceAtLeast(1) * bar).coerceIn(bar.coerceAtMost(NoteClip.MAX_STEPS), NoteClip.MAX_STEPS)
 }
+
+/** The loop's usual lengths in bars, one touch each (SONS-39); « − » and « + » give the others. */
+private val LOOP_LENGTHS = listOf(1, 2, 4, 8, 16)
 
 /** Velocity steps a long press cycles through (same as the drum grid). */
 fun nextVelocity(v: Float) = when {
@@ -506,8 +535,24 @@ fun PianoRoll(
                 Text(tr("Boucle"), style = MaterialTheme.typography.bodySmall)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = { actions.setSteps(loopBars(clip.steps, barSteps, -1)) }, enabled = clip.steps > barSteps, modifier = Modifier.testTag("loop_minus")) { Text("−") }
-                    Text(com.pocketstudio.app.ui.barsShort(((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1)), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan, maxLines = 1, softWrap = false,
-                        modifier = Modifier.testTag("loop_bars"))
+                    // SONS-39: from 1 to 16 bars was fifteen touches on « + »: the number itself opens the usual lengths.
+                    var lengths by remember { mutableStateOf(false) }
+                    Box {
+                        TextButton(onClick = { lengths = true }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp)) {
+                            Text(com.pocketstudio.app.ui.barsShort(((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1)), style = MaterialTheme.typography.labelLarge, color = Neon.Cyan, maxLines = 1, softWrap = false,
+                                modifier = Modifier.testTag("loop_bars"))
+                            androidx.compose.material3.Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(18.dp))
+                        }
+                        com.pocketstudio.ui.ScaledDropdownMenu(expanded = lengths, onDismissRequest = { lengths = false }) {
+                            LOOP_LENGTHS.filter { it * barSteps <= NoteClip.MAX_STEPS }.forEach { bars ->
+                                androidx.compose.material3.DropdownMenuItem(
+                                    text = { Text(trCount(bars, "1 mesure", "%d mesures"), color = if (bars * barSteps == clip.steps) Neon.Cyan else Color.Unspecified) },
+                                    onClick = { lengths = false; actions.setSteps(bars * barSteps) },
+                                    modifier = Modifier.testTag("loop_bars_$bars"),
+                                )
+                            }
+                        }
+                    }
                     TextButton(onClick = { actions.setSteps(loopBars(clip.steps, barSteps, 1)) }, enabled = clip.steps + barSteps <= NoteClip.MAX_STEPS, modifier = Modifier.testTag("loop_plus")) { Text("+") }
                 }
             }
@@ -631,7 +676,7 @@ fun PianoRoll(
                     val strayKeys = com.pocketstudio.app.tuto.TutoHints.strays?.second.orEmpty().map { it.pitch to it.start }.toSet()
                     val strays = if (strayKeys.isEmpty()) 0 else clip.notes.count { (it.pitch to it.start) in strayKeys }
                     TutoNotesLeft(
-                        hints.filter { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }, hScroll, stepWidth, barSteps, strays = strays,
+                        dottedLeft(hints, clip.notes), hScroll, stepWidth, barSteps, strays = strays,
                         bars = ((clip.steps + barSteps - 1) / barSteps).coerceAtLeast(1), trackName = trackName, copy = copyMotif,
                         vScroll = rollV, rowHeight = rowHeight, high = maxOf(HIGH, clip.notes.maxOfOrNull { it.pitch } ?: HIGH),
                         low = minOf(LOW, clip.notes.minOfOrNull { it.pitch } ?: LOW),
@@ -643,7 +688,7 @@ fun PianoRoll(
                     if (selection.isNotEmpty() || selectMode) (if (board != null) pasteBar else targetBar) else -1, barSteps) { bar ->
                     // Tour 9, T8: while the tutorial waits for dotted notes, a bar touched does not choose its notes (the
                     // selection's tools would push the line and the grid down under the finger).
-                    if (tutoOn && !selectMode && selection.isEmpty() && hints.any { h -> clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }) return@BarRuler
+                    if (tutoOn && !selectMode && selection.isEmpty() && dottedLeft(hints, clip.notes).isNotEmpty()) return@BarRuler
                     // A bar touched: its notes chosen (Copier, Supprimer…), and the bar a paste goes on.
                     targetBar = bar
                     selection = NoteEdits.inBar(clip, bar, barTicks)
@@ -692,12 +737,12 @@ private fun SelectionBar(
                 style = MaterialTheme.typography.bodySmall, color = Neon.Cyan, modifier = Modifier.testTag("selection_count"))
             TextButton(onClick = { select(clip.notes.toSet()) }, modifier = Modifier.testTag("select_all")) { Text(tr("Tout")) }
             TextButton(onClick = { select(emptySet()) }, enabled = any) { Text(tr("Aucune")) }
-            TextButton(onClick = { apply(NoteEdits.transpose(clip, selection, 1), "sel-pitch") }, enabled = any, modifier = Modifier.testTag("sel_up")) { Text(tr("▲ ½ ton")) }
-            TextButton(onClick = { apply(NoteEdits.transpose(clip, selection, -1), "sel-pitch") }, enabled = any) { Text(tr("▼ ½ ton")) }
-            TextButton(onClick = { apply(NoteEdits.transpose(clip, selection, 12), "sel-pitch") }, enabled = any) { Text(tr("▲ octave")) }
-            TextButton(onClick = { apply(NoteEdits.transpose(clip, selection, -12), "sel-pitch") }, enabled = any) { Text(tr("▼ octave")) }
-            TextButton(onClick = { apply(NoteEdits.shift(clip, selection, -grid), "sel-move") }, enabled = any) { Text("◀") }
-            TextButton(onClick = { apply(NoteEdits.shift(clip, selection, grid), "sel-move") }, enabled = any) { Text("▶") }
+            TextButton(onClick = { apply(carried(clip, selection, 0, 1), "sel-pitch") }, enabled = any, modifier = Modifier.testTag("sel_up")) { Text(tr("▲ ½ ton")) }
+            TextButton(onClick = { apply(carried(clip, selection, 0, -1), "sel-pitch") }, enabled = any) { Text(tr("▼ ½ ton")) }
+            TextButton(onClick = { apply(carried(clip, selection, 0, 12), "sel-pitch") }, enabled = any) { Text(tr("▲ octave")) }
+            TextButton(onClick = { apply(carried(clip, selection, 0, -12), "sel-pitch") }, enabled = any) { Text(tr("▼ octave")) }
+            TextButton(onClick = { apply(carried(clip, selection, -grid, 0), "sel-move") }, enabled = any) { Text("◀") }
+            TextButton(onClick = { apply(carried(clip, selection, grid, 0), "sel-move") }, enabled = any) { Text("▶") }
         }
         ToolRow(wrap, spacing = 2.dp) {
             TextButton(
@@ -718,9 +763,9 @@ private fun SelectionBar(
                 },
                 enabled = clipboard != null, modifier = Modifier.testTag("sel_paste"),
             ) { Text(tr("Coller mes. %d", pasteBar + 1)) }
-            TextButton(onClick = { apply(NoteEdits.quantize(clip, selection, grid), null) }, enabled = any) { Text(tr("Remettre en rythme")) }
+            TextButton(onClick = { apply(stillChosen(NoteEdits.quantize(clip, selection, grid), spotsOf(selection) { NoteEdits.quantize(clip.copy(notes = listOf(it)), setOf(it), grid) }), null) }, enabled = any) { Text(tr("Remettre en rythme")) }
             if (selection.any { it.played != null }) {
-                TextButton(onClick = { apply(NoteEdits.asPlayed(clip, selection), null) }) { Text(tr("Comme joué")) }
+                TextButton(onClick = { apply(stillChosen(NoteEdits.asPlayed(clip, selection), spotsOf(selection) { NoteEdits.asPlayed(clip.copy(notes = listOf(it)), setOf(it)) }), null) }) { Text(tr("Comme joué")) }
             }
             TextButton(onClick = { apply(laidDown(clip, NoteEdits.legato(clip, selection)), null) }, enabled = any) { Text(tr("Legato (notes liées)")) }
             TextButton(onClick = { apply(NoteEdits.humanize(clip, selection), null) }, enabled = any) { Text(tr("Humaniser (temps moins raide)")) }
@@ -950,7 +995,7 @@ private fun Grid(
     // « Tuto de A à Z » (testers, lot « tuto 3 »): the dotted notes still to touch. Lot « tuto 5 »: the roll goes to the
     // next one only when asked (a touch on « Encore 3 notes… » or « Je le fais »), lit a moment; never after a note.
     val left = remember(hints, clip.notes) {
-        hints.filter { h -> h.pitch in low..high && clip.notes.none { n -> n.pitch == h.pitch && n.start == h.start } }.sortedWith(compareBy({ it.start }, { -it.pitch }))
+        dottedLeft(hints, clip.notes).filter { it.pitch in low..high }.sortedWith(compareBy({ it.start }, { -it.pitch }))
     }
     val inSight = sight?.value
     // Tour 6 repairs: the rows in sight once they have stopped moving (0.2 s; null while the roll has not one row in
@@ -1224,7 +1269,7 @@ private fun Grid(
                     // Audit final (22): the notes within TalkBack's reach (the grid is drawn).
                     .semantics {
                         contentDescription = tr("Grille des notes : %s", trCount(clip.notes.size, "1 note", "%d notes"))
-                        if (!locked) customActions = rollAccessibleActions(clip.notes, english, actions)
+                        if (!locked) customActions = rollAccessibleActions(clip.notes, english, actions, harmony)
                     }
                     .pointerInput(clip, newLength, harmony, chordMode, selectMode, selection, grid, stepPx, locked, hints) {
                         fun pitchAt(y: Float) = (high - (y / rowPx).toInt()).coerceIn(low, high)
@@ -1307,7 +1352,7 @@ private fun Grid(
                             // a touch's own reach (tutoTapTarget: a step aside, a row off), or a finger landing just beside the
                             // drawn note scrolled where a touch there writes it (bench replay of S17).
                             val drawn = if (found == null && selection.isEmpty() && com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty()) {
-                                tutoTapTarget(tickAt(down.position.x), pitchAt(down.position.y), hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } })
+                                tutoTapTarget(tickAt(down.position.x), pitchAt(down.position.y), dottedLeft(hints, clip.notes))
                             } else null
                             if (drawn != null) {
                                 while (true) {
@@ -1379,7 +1424,7 @@ private fun Grid(
                                     val tick = tickAt(down.position.x)
                                     // While the tutorial shows dotted notes, a tap snaps to the one it means even if the finger
                                     // was a hair off a note drawn as a sliver at the edge; else the exact note under the tap.
-                                    val waiting = if (com.pocketstudio.app.tuto.TutoHints.active) hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } } else emptyList()
+                                    val waiting = if (com.pocketstudio.app.tuto.TutoHints.active) dottedLeft(hints, clip.notes) else emptyList()
                                     val dotted = if (com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty())
                                         tutoTapTarget(tick, pitchAt(down.position.y), waiting)
                                     else hints.firstOrNull { it.pitch == pitchAt(down.position.y) && tick in it.start until it.end }
@@ -1404,7 +1449,7 @@ private fun Grid(
                             // place and the line, the bar numbers and the grid jumped down; the next taps missed the dotted
                             // notes. A tap writes the dotted note in its reach (if any); a long press opens the note's menu.
                             val tutoLeft = if (selection.isEmpty() && com.pocketstudio.app.tuto.TutoHints.active && hints.isNotEmpty())
-                                hints.filter { h -> clip.notes.none { it.pitch == h.pitch && it.start == h.start } } else emptyList()
+                                dottedLeft(hints, clip.notes) else emptyList()
                             val keepStill = tutoLeft.isNotEmpty()
                             down.consume()
                             val nearEnd = onRightEdge(down.position.x, note.start / TICK.toFloat() * stepPx, note.end / TICK.toFloat() * stepPx, edgePx)
@@ -1497,7 +1542,7 @@ private fun Grid(
                 }
                 // The tutorial's notes still to write: a soft fill and a dashed outline that stand out on the grid.
                 val dash = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 3.dp.toPx()))
-                hints.filter { it.pitch in low..high && clip.notes.none { n -> n.pitch == it.pitch && n.start == it.start } }.forEach { h ->
+                dottedLeft(hints, clip.notes).filter { it.pitch in low..high }.forEach { h ->
                     val (o, sz) = noteRect(h)
                     drawRoundRect(tutoHint.copy(alpha = 0.22f), o, sz, CornerRadius(4f))
                     drawRoundRect(tutoHint, o, sz, CornerRadius(4f), style = Stroke(2.dp.toPx(), pathEffect = dash))
@@ -1837,10 +1882,15 @@ fun HarmonyPanel(harmony: Harmony, clip: NoteClip, actions: PianoRollActions, to
 /** At most this many notes get TalkBack actions (three each), the first in time. */
 private const val ACCESSIBLE_NOTES = 40
 
+/** CMA-34: [pitch] and its octave, named as the roll's keys are: as the song's key writes it (« Mi♭2 » in Do mineur, never « Ré#2 »). */
+internal fun keyedName(pitch: Int, english: Boolean, harmony: Harmony): String =
+    if (harmony.scale == Scale.Off) com.pocketstudio.model.NoteNames.withOctave(pitch, english)
+    else harmony.noteName(pitch, english) + com.pocketstudio.model.NoteNames.octave(pitch, english)
+
 /** For TalkBack, each note (the first [ACCESSIBLE_NOTES]): remove it, a semitone up, a semitone down. */
-internal fun rollAccessibleActions(notes: List<Note>, english: Boolean, actions: PianoRollActions): List<androidx.compose.ui.semantics.CustomAccessibilityAction> =
+internal fun rollAccessibleActions(notes: List<Note>, english: Boolean, actions: PianoRollActions, harmony: Harmony = Harmony()): List<androidx.compose.ui.semantics.CustomAccessibilityAction> =
     notes.sortedWith(compareBy({ it.start }, { it.pitch })).take(ACCESSIBLE_NOTES).flatMap { n ->
-        val name = tr("%1\$s au pas %2\$d", com.pocketstudio.model.NoteNames.withOctave(n.pitch, english), n.start / NoteClip.TICKS_PER_STEP + 1)
+        val name = tr("%1\$s au pas %2\$d", keyedName(n.pitch, english, harmony), n.start / NoteClip.TICKS_PER_STEP + 1)
         listOf(
             androidx.compose.ui.semantics.CustomAccessibilityAction(tr("Supprimer %s", name)) { actions.remove(n); true },
             androidx.compose.ui.semantics.CustomAccessibilityAction(tr("%s : un demi-ton plus haut", name)) {

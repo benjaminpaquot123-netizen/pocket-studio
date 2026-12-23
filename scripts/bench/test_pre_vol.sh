@@ -19,7 +19,7 @@ git config user.name essai
 git config user.email essai@localhost
 mkdir -p scripts/bench docs/audits/ultra/rejeux/r1
 cp "$src"/scripts/bench/pre-vol.sh "$src"/scripts/bench/relecture-verdict.py "$src"/scripts/bench/fusion-equipes.sh scripts/bench/
-for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
+for f in portail-paquet.txt decisions-index.sh rapport-zone.py verifie-chantier.py reparations.py lots-ouverts.sh json-merge-ok.py; do [ ! -f "$src/scripts/bench/$f" ] || cp "$src/scripts/bench/$f" scripts/bench/; done
 # The batch of merges in this little repository: 1 (a rule « from_paquet 2 » waits).
 printf '# Paquet de fusions en cours\npaquet: 1\n' > scripts/bench/portail-paquet.txt
 echo oracle > docs/audits/ultra/rejeux/r1/oracle.txt
@@ -29,6 +29,7 @@ git add -A
 git commit -q -m base
 
 reds=0
+modele=0
 # A team branch with one commit of work and a clean review of it.
 review() { # <zone> [<verdict line>]
   mkdir -p docs/audits/ultra
@@ -42,15 +43,24 @@ team() { # <zone>
   git add "travail-$1.txt"
   git commit -q -m "work of $1"
 }
+# Does this text hold this pattern? <text> <grep's options and pattern…>
+shows() { local text="$1"; shift; grep -q "$@" <<< "$text"; }   # no pipe: nobody to kill
+# The test's own reading first (PREVOL-G4): a line found early in a long answer is found, every time. Behind a pipe,
+# « grep -q » leaves at the first match, the writer dies of SIGPIPE and pipefail made « found » read as « missing »:
+# now and then for a short answer on a loaded machine (4 times in 24000), always for this one.
+long="le motif cherché$(printf '\nune ligne de la suite%.0s' $(seq 20000))"
+if shows "$long" -- "le motif" && ! shows "$long" -- "un absent"; then echo "vert  a line found early in a long answer is found"
+else reds=$((reds + 1)); echo "ROUGE a line found early in a long answer is read as missing"; fi
+
 # The pre-flight's exit code and one line it must print; then the real portal must refuse too (when asked).
 expect() { # <label> <exit> <pattern> <portal: oui|non> <args…>
   local label="$1" want="$2" pattern="$3" portal="$4" out rc=0
   shift 4
   git checkout -q fx-int
   out="$(scripts/bench/pre-vol.sh "$@" 2>&1)" || rc=$?
-  if [ "$rc" -ne "$want" ] || ! printf '%s\n' "$out" | grep -q -- "$pattern"; then
+  if [ "$rc" -ne "$want" ] || ! shows "$out" -- "$pattern"; then
     reds=$((reds + 1))
-    echo "ROUGE $label: exit $rc (wanted $want), « $pattern » $(printf '%s\n' "$out" | grep -q -- "$pattern" && echo found || echo missing)"
+    echo "ROUGE $label: exit $rc (wanted $want), « $pattern » $(shows "$out" -- "$pattern" && echo found || echo missing)"
     printf '%s\n' "$out" | sed 's/^/      /'
     return
   fi
@@ -113,6 +123,22 @@ echo "du code" > code.txt && git add code.txt && git commit -q -m "the integrati
 expect "an older base is said after the review" 0 "ancienne base" non tour-9 ok
 expect "an older base is refused before the review" 1 "ancienne base" non --avant-relecture tour-9 norev
 
+# APRES-DOCS: the team merges the integration after its review, then the integration moves on under docs/ only, in files
+# the merge had brought: that is not the team's work, the lot stays ready. A real change after the review stays refused.
+mkdir -p docs/notes && printf 'l1\nl2\nl3\nl4\nl5\nl6\nl7\nl8\n' > docs/notes/etat.md && git add docs/notes && git commit -q -m "a note both sides write"
+team suite && echo "ligne du lot" >> docs/notes/etat.md && git commit -q -am "the lot's line in the note" && review suite
+git checkout -q fx-int && sed -i '1s/.*/l1 bis/' docs/notes/etat.md && echo "- 2026-11-12 · une autre" >> docs/DECISIONS.md && echo neuf > docs/notes/neuf.md \
+  && git add docs/notes/neuf.md && git commit -q -am "the integration's notes move" && git checkout -q eq/tour-9-suite && git merge -q --no-edit fx-int
+git checkout -q -b eq/tour-9-suitecode && echo "après" >> travail-suite.txt && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitecode-relecture.md && git commit -q -am "code after the review"
+git checkout -q -b eq/tour-9-suitedel eq/tour-9-suite && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitedel-relecture.md && git rm -q docs/notes/neuf.md && git commit -q -am "a file of the integration dropped after the review"
+git checkout -q -b eq/tour-9-suitenote eq/tour-9-suite && git mv docs/audits/ultra/tour-9-suite-relecture.md docs/audits/ultra/tour-9-suitenote-relecture.md && sed -i '4s/.*/l4 du lot/' docs/notes/etat.md && git commit -q -am "a merged note changed after the review"
+git checkout -q fx-int && echo "- 2026-11-13 · encore une" >> docs/DECISIONS.md && echo encore >> docs/notes/neuf.md && sed -i '3s/.*/l3 bis/' docs/notes/etat.md && git commit -q -am "the notes move again"
+expect "APRES-DOCS: the integration moved on under docs/ only after the lot merged it: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 suite
+expect "APRES-DOCS: the lot's code changed after the review: refused" 1 "changé après la relecture.*travail-suite.txt" oui tour-9 suitecode
+expect "APRES-DOCS: a note merged then changed by hand after the review: refused" 1 "changé après la relecture.*docs/notes/etat.md" oui tour-9 suitenote
+# (The portal does not see this one: its list compares the reviewed commit with the branch, and the file is in neither.)
+expect "APRES-DOCS: a file the merge brought, dropped after the review: refused" 1 "changé après la relecture.*docs/notes/neuf.md" non tour-9 suitedel
+
 # The team's workshop: a tracked file that is a symbolic link there (a linked submodule, « T » in git status) is no
 # uncommitted work; a file really changed there is.
 shop="$(mktemp -d)"
@@ -129,7 +155,7 @@ git -C "$shop/eq" checkout -q -- travail-shop.txt
 # A branch that is the integration itself (nothing to merge): said, never « duplicate parent » from git.
 git branch -q -f eq/tour-9-meme fx-int
 out="$(scripts/bench/pre-vol.sh --avant-relecture tour-9 meme 2>&1)"
-if printf '%s\n' "$out" | grep -q "déjà dans l'intégration" && ! printf '%s\n' "$out" | grep -qi "duplicate parent\|^error"; then
+if shows "$out" "déjà dans l'intégration" && ! shows "$out" -i "duplicate parent\|^error"; then
   echo "vert  a branch already in the integration is said, git stays quiet"
 else
   reds=$((reds + 1)); echo "ROUGE a branch already in the integration"; printf '%s\n' "$out" | sed 's/^/      /'
@@ -147,7 +173,7 @@ old="$(git rev-parse HEAD)"
 git branch -q -f main "$(git commit-tree "$old^{tree}" -p "$(git rev-list --max-parents=0 HEAD)" -m "squash of the branch so far")"
 echo "# titre d'après" > README.md && git commit -q -am "the branch goes on"
 out="$(scripts/bench/pre-vol.sh --main main 2>&1)"; rc=$?
-if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "git merge -s ours main"; then echo "vert  --main: a squashed main brings nothing new"; else reds=$((reds + 1)); echo "ROUGE --main squash: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+if [ "$rc" -eq 1 ] && shows "$out" "git merge -s ours main"; then echo "vert  --main: a squashed main brings nothing new"; else reds=$((reds + 1)); echo "ROUGE --main squash: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 before="$(git rev-parse 'HEAD^{tree}')"
 git merge -q -s ours main -m "Record main as merged"
 out="$(scripts/bench/pre-vol.sh --main main 2>&1)"; rc=$?
@@ -155,11 +181,11 @@ if [ "$rc" -eq 0 ] && [ "$before" = "$(git rev-parse 'HEAD^{tree}')" ]; then ech
 git checkout -q main && echo "# titre de main" > README.md && git commit -q -am "main moves on its own" && git checkout -q fx-int
 echo "# encore un titre" > README.md && git commit -q -am "and the branch too"
 out="$(scripts/bench/pre-vol.sh --main main 2>&1)"; rc=$?
-if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "fusionner main ici" && ! printf '%s\n' "$out" | grep -q "merge -s ours"; then echo "vert  --main: a real conflict is not papered over"; else reds=$((reds + 1)); echo "ROUGE --main real conflict: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+if [ "$rc" -eq 1 ] && shows "$out" "fusionner main ici" && ! shows "$out" "merge -s ours"; then echo "vert  --main: a real conflict is not papered over"; else reds=$((reds + 1)); echo "ROUGE --main real conflict: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 
 git branch -q -f ailleurs "$(git commit-tree "$(git rev-parse 'HEAD^{tree}')" -m "a history of its own")"
 out="$(scripts/bench/pre-vol.sh --main ailleurs 2>&1)"; rc=$?
-if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "aucun ancêtre commun"; then echo "vert  --main: no common ancestor is refused"; else reds=$((reds + 1)); echo "ROUGE --main unrelated: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+if [ "$rc" -eq 1 ] && shows "$out" "aucun ancêtre commun"; then echo "vert  --main: no common ancestor is refused"; else reds=$((reds + 1)); echo "ROUGE --main unrelated: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 
 # --ci: a bench test that needs a git identity is red here as on a new runner, in seconds.
 cat > scripts/bench/test_report.py <<'EOF'
@@ -173,7 +199,7 @@ if r.returncode != 0:
 EOF
 git add scripts/bench/test_report.py && git commit -q -m "a bench test that commits"
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
-if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "runner neuf"; then echo "vert  --ci: a test that needs a git identity is caught"; else reds=$((reds + 1)); echo "ROUGE --ci identity: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+if [ "$rc" -eq 1 ] && shows "$out" "runner neuf"; then echo "vert  --ci: a test that needs a git identity is caught"; else reds=$((reds + 1)); echo "ROUGE --ci identity: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 sed -i 's/\["git", "-C", d, "commit"/["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@localhost", "commit"/' scripts/bench/test_report.py
 git commit -q -am "the test brings its own identity"
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
@@ -192,7 +218,7 @@ esac
 GH
 chmod +x "$stub/gh"
 out="$(PATH="$stub:$PATH" scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
-if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "la CI de ce commit est déjà rouge"; then echo "vert  --ci: the CI's state from ci-etat.sh is read (red said)"; else reds=$((reds + 1)); echo "ROUGE --ci CI state: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+if [ "$rc" -eq 1 ] && shows "$out" "la CI de ce commit est déjà rouge"; then echo "vert  --ci: the CI's state from ci-etat.sh is read (red said)"; else reds=$((reds + 1)); echo "ROUGE --ci CI state: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 # Tour 10 B2: ci-etat.sh itself. A skipped job (« Packs », the publication) is no red; a gh and a public API that both
 # fail give « inconnu » (said by --ci), never a silent state.
 cietat() { # <runs line> <jobs lines>: ci-etat.sh's two state lines, with a gh that answers them
@@ -207,14 +233,14 @@ printf '#!/usr/bin/env bash\nexit 4\n' > "$stub/gh" && printf '#!/usr/bin/env ba
 got="$(PATH="$stub:$PATH" scripts/bench/ci-etat.sh HEAD 2>/dev/null | grep '^ci_' | tr '\t\n' ': ')"
 if [ "$got" = "ci_build:inconnu ci_emulateur:inconnu " ]; then echo "vert  ci-etat: gh and the public API down give « inconnu »"; else reds=$((reds + 1)); echo "ROUGE ci-etat gh down: $got"; fi
 out="$(PATH="$stub:$PATH" scripts/bench/pre-vol.sh --ci 2>&1)"
-if printf '%s\n' "$out" | grep -q "état de la CI inconnu"; then echo "vert  --ci: an unknown CI state is said"; else reds=$((reds + 1)); echo "ROUGE --ci unknown CI state not said"; fi
+if shows "$out" "état de la CI inconnu"; then echo "vert  --ci: an unknown CI state is said"; else reds=$((reds + 1)); echo "ROUGE --ci unknown CI state not said"; fi
 printf '#!/usr/bin/env bash\ncase "$2" in *"/runs?head_sha="*) printf "1\\tCI\\tcompleted\\tsuccess\\n" ;; *) exit 4 ;; esac\n' > "$stub/gh"
 got="$(PATH="$stub:$PATH" scripts/bench/ci-etat.sh HEAD 2>/dev/null | grep '^ci_' | tr '\t\n' ': ')"
 if [ "$got" = "ci_build:inconnu ci_emulateur:inconnu " ]; then echo "vert  ci-etat: a run whose jobs cannot be read is « inconnu »"; else reds=$((reds + 1)); echo "ROUGE ci-etat jobs unread: $got"; fi
 git checkout -q "$cur" && git branch -q -D essai-ci-etat && git remote remove origin && rm -rf "$stub"
 echo more >> README.md
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
-if [ "$rc" -eq 1 ] && printf '%s\n' "$out" | grep -q "la CI ne les verra pas"; then echo "vert  --ci: uncommitted changes are said"; else reds=$((reds + 1)); echo "ROUGE --ci dirty: exit $rc"; fi
+if [ "$rc" -eq 1 ] && shows "$out" "la CI ne les verra pas"; then echo "vert  --ci: uncommitted changes are said"; else reds=$((reds + 1)); echo "ROUGE --ci dirty: exit $rc"; fi
 git checkout -q -- README.md
 # Banc7b (signalé par la discussion principale): a linked third-party folder (« T » in git status) and the portal's kept
 # failures (docs/audits/ultra/rejeux/_echecs/) are no uncommitted work for --ci either, as for « tour-N <zone> ».
@@ -222,7 +248,7 @@ mkdir -p third/lib docs/audits/ultra/rejeux/_echecs/x && echo code > third/lib/a
 git add third docs/audits/ultra/rejeux/_echecs && git commit -q -m "a vendored file and a kept failure"
 rm third/lib/a.c && ln -s /etc/hostname third/lib/a.c && echo encore >> docs/audits/ultra/rejeux/_echecs/x/rejeu.txt
 out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
-if ! printf '%s\n' "$out" | grep -q "la CI ne les verra pas"; then echo "vert  --ci: a linked folder and the kept failures are no uncommitted work"; else reds=$((reds + 1)); echo "ROUGE --ci links and _echecs: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+if ! shows "$out" "la CI ne les verra pas"; then echo "vert  --ci: a linked folder and the kept failures are no uncommitted work"; else reds=$((reds + 1)); echo "ROUGE --ci links and _echecs: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 rm third/lib/a.c && git checkout -q -- third docs/audits/ultra/rejeux/_echecs
 
 # Point 2 and 5 of the bench's base: a lot writes its decisions in docs/decisions/<tour>-<zone>.md, never in
@@ -248,6 +274,41 @@ team rapnopath && rapport rapnopath "$(printf '# Rapport\n\ntests: FooTest')" &&
 expect "a zone report without its list of paths: refused" 1 "no list of paths" oui tour-9 rapnopath
 team rapbadtest && rapport rapbadtest "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: BarTest#works')" && review rapbadtest
 expect "a path whose test does not exist: refused" 1 "BarTest#works is not a @Test of app/src/test" oui tour-9 rapbadtest
+# APRES-DOCS, second half: what the team changes after its review is refused too when it puts back the integration's own
+# text (a reviewed fix undone, a reviewed file dropped) or touches the file's mode alone; whether the integration has
+# moved on in these files or not. A file the team had not touched, taken from the integration, is still not its work.
+git checkout -q fx-int && seq 20 > defait.txt && printf '#!/bin/sh\necho a\n' > droits.sh && git add defait.txt droits.sh && git commit -q -m "files to undo"
+team undo && sed -i 's/^10$/fix/' defait.txt && git commit -q -am "the fix" && review undo && sed -i 's/^fix$/10/' defait.txt && git commit -q -am "the fix undone"
+team drop && review drop && git rm -q travail-drop.txt && git commit -q -m "the reviewed file dropped"
+team mode && echo 'echo b' >> droits.sh && git commit -q -am "the script grows" && review mode && chmod +x droits.sh && git add droits.sh && git commit -q -m "its mode"
+team pris && rapport pris "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: FooTest#works')" && review pris
+undone() { # <when>
+  expect "APRES-DOCS: a reviewed fix undone, $1: refused" 1 "changé après la relecture.*defait.txt" non tour-9 undo
+  expect "APRES-DOCS: a reviewed file dropped, $1: refused" 1 "changé après la relecture.*travail-drop.txt" non tour-9 drop
+  expect "APRES-DOCS: a mode changed after the review, $1: refused" 1 "changé après la relecture.*droits.sh" non tour-9 mode
+}
+undone "the integration still"
+git checkout -q fx-int && sed -i 's/^1$/un/' defait.txt && sed -i 's/echo a/echo c/' droits.sh && git commit -q -am "the integration moves these files"
+undone "the integration moved on"
+git checkout -q eq/tour-9-pris && git checkout -q fx-int -- defait.txt droits.sh && git commit -q -m "two files taken from the integration" && git checkout -q fx-int
+expect "APRES-DOCS: files the team had not touched, taken from the integration: ready" 0 "PRÉ-VOL : PRÊT" non tour-9 pris
+# (Both sides changed the file: the reviewed fix lost in a conflict, or taken out after a clean merge.)
+team perdu && sed -i 's/^2$/fix/' defait.txt && git commit -q -am "the fix" && review perdu
+team retire && sed -i 's/^10$/fix/' defait.txt && git commit -q -am "the fix" && review retire
+git checkout -q fx-int && sed -i 's/^2$/deux/' defait.txt && git commit -q -am "the integration moves the same file"
+git checkout -q eq/tour-9-perdu && { git merge -q --no-edit fx-int > /dev/null 2>&1 || true; } && git checkout -q --theirs defait.txt && git add defait.txt && git commit -q -m "merged, the integration's side kept"
+git checkout -q eq/tour-9-retire && git merge -q --no-edit fx-int && sed -i 's/^fix$/10/' defait.txt && git commit -q -am "the fix undone after a merge" && git checkout -q fx-int
+expect "APRES-DOCS: a reviewed fix lost in a conflict: refused" 1 "changé après la relecture.*defait.txt" non tour-9 perdu
+expect "APRES-DOCS: a reviewed fix taken out after a clean merge: refused" 1 "changé après la relecture.*defait.txt" non tour-9 retire
+
+# TESTS-MODELE: the portal gives the « tests: » line to :app's tests only: a class of project-model there finds nothing,
+# hours later. Refused at once, in clear words; an unknown name is still left to the check that runs with Gradle's.
+git checkout -q fx-int && mkdir -p project-model/src/test/java/m && printf 'package m\n\nclass ModelTest {\n}\n' > project-model/src/test/java/m/ModelTest.kt && git add project-model && git commit -q -m "a test of the model"
+for form in ModelTest 'ModelTest#works' m.ModelTest '*ModelTest' '*.ModelTest.*'; do
+  zone="rapmodele$((++modele))"
+  team "$zone" && rapport "$zone" "$(printf '# Rapport\n\ntests: FooTest, %s\n- chemin: Accueil | test: FooTest#works' "$form")" && review "$zone"
+  expect "TESTS-MODELE: « $form » on the « tests: » line: refused at once" 1 "classe de project-model" oui tour-9 "$zone"
+done
 team rapnontenu && mkdir -p docs/audits/ultra/rejeux/r9 && echo oracle > docs/audits/ultra/rejeux/r9/oracle.txt && git add docs/audits/ultra/rejeux \
   && rapport rapnontenu "$(printf '# Rapport\n\ntests: FooTest\n- chemin: Accueil | test: FooTest#works\n\nr9 : oracle non tenu (écran 2)')" && review rapnontenu
 expect "a replay added « non tenu »: refused" 1 "r9 added to rejeux/: its last verdict" oui tour-9 rapnontenu
@@ -265,7 +326,7 @@ portal_says() { # <label> <zone> <yes|no>
   out="$(scripts/bench/fusion-equipes.sh tour-9 "$2" 2>&1)"
   git merge --abort 2> /dev/null || true
   git reset -q --hard fx-int
-  if { [ "$3" = yes ] && printf '%s\n' "$out" | grep -q "decisions written outside"; } || { [ "$3" = no ] && ! printf '%s\n' "$out" | grep -q "decisions written outside"; }; then
+  if { [ "$3" = yes ] && shows "$out" "decisions written outside"; } || { [ "$3" = no ] && ! shows "$out" "decisions written outside"; }; then
     echo "vert  $1"
   else
     reds=$((reds + 1)); echo "ROUGE $1"; printf '%s\n' "$out" | sed 's/^/      /'
@@ -282,7 +343,7 @@ git checkout -q -b eq/tour-9-paquet fx-int && sed -i 's/^paquet: .*/paquet: 9/' 
 expect "a lot that moves the batch: refused" 1 "portail-paquet.txt" oui tour-9 paquet
 git checkout -q fx-int
 out="$(scripts/bench/fusion-equipes.sh tour-9 paquet 2>&1)"; git merge --abort 2> /dev/null || true; git reset -q --hard fx-int
-if printf '%s\n' "$out" | grep -q "moves the batch"; then echo "vert  the portal names the batch rule"; else reds=$((reds + 1)); echo "ROUGE the portal names the batch rule"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+if shows "$out" "moves the batch"; then echo "vert  the portal names the batch rule"; else reds=$((reds + 1)); echo "ROUGE the portal names the batch rule"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 
 # --- §13.9, first point (lot « portail3 », rules « from_paquet 4 ») --------------------------------------------------
 # From here the toy's portal can go to the end of a merge: stand-ins for the replays with their self-test, for Gradle
@@ -322,7 +383,7 @@ portal() { # <zone>
 said() { # <label> <0 when what was wanted was seen>
   if [ "$2" -eq 0 ]; then echo "vert  $1"; else reds=$((reds + 1)); echo "ROUGE $1 (portal: exit $prc)"; printf '%s\n' "$pout" | sed 's/^/      /'; fi
 }
-has() { printf '%s\n' "$pout" | grep -qF -- "$1"; }
+has() { shows "$pout" -F -- "$1"; }
 # Nothing left of an undone merge: the head back where it was, no file changed or left behind, no trace folder.
 untouched() { [ "$(git rev-parse HEAD)" = "$pbefore" ] && [ -z "$(git status --porcelain)" ] && [ -z "$(ls docs/audits/ultra/portail 2>/dev/null | grep -- "-$1\$")" ]; }
 
@@ -461,9 +522,9 @@ expect "a line without the seat's report in the branch: refused" 1 "controle/Ha/
 team plain && fixes plain
 git checkout -q fx-int
 out="$(scripts/bench/pre-vol.sh tour-9 plain 2>&1)"; rc=$?
-if [ "$rc" -eq 0 ] && ! printf '%s\n' "$out" | grep -qi "tuto"; then echo "vert  a lot outside the tutorial: the pre-flight says nothing of the tutorial"; else reds=$((reds + 1)); echo "ROUGE a lot outside the tutorial (pre-flight: exit $rc)"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+if [ "$rc" -eq 0 ] && ! shows "$out" -i "tuto"; then echo "vert  a lot outside the tutorial: the pre-flight says nothing of the tutorial"; else reds=$((reds + 1)); echo "ROUGE a lot outside the tutorial (pre-flight: exit $rc)"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 portal plain
-said "the portal merges a lot outside the tutorial and says nothing of the tutorial" "$( [ "$prc" -eq 0 ] && has "plain: merged" && ! printf '%s\n' "$pout" | grep -qi "tuto" && echo 0 || echo 1)"
+said "the portal merges a lot outside the tutorial and says nothing of the tutorial" "$( [ "$prc" -eq 0 ] && has "plain: merged" && ! shows "$pout" -i "tuto" && echo 0 || echo 1)"
 # The whole way: the fix, the seat that played it, its line; the real portal merges the lot.
 tutofix tok && seat Ha "$tsha" && fixes tok "controle: Ha | code testé: $tsha | bloqués: 0 | graves neufs: 0"
 expect "a tutorial lot with its control seat is ready" 0 "tuto : .*siège(s) de contrôle" non tour-9 tok
@@ -515,7 +576,7 @@ STUB
   c2="$(git show HEAD:docs/audits/ultra/corrections.tsv | awk -F '\t' '$2 == "C2" {print $5}')"
   said "the portal merges the lot and sets « rejoué » itself where the replay held" "$( [ "$prc" -eq 0 ] && has "ctente: merged" && [ "$c1" = "rejoué" ] && [ "$c2" = "tenté" ] \
     && [ "$(git log -1 --format=%s HEAD)" = "Portal traces of the merge of ctente (tour-9)" ] && echo 0 || echo 1)"
-  said "« rejoué » is written by the commit of the traces, not by the lot" "$( [ "$(git show HEAD^:docs/audits/ultra/corrections.tsv | awk -F '\t' '$2 == "C1" {print $5}')" = "tenté" ] && git show --stat HEAD | grep -q corrections.tsv && echo 0 || echo 1)"
+  said "« rejoué » is written by the commit of the traces, not by the lot" "$( [ "$(git show HEAD^:docs/audits/ultra/corrections.tsv | awk -F '\t' '$2 == "C1" {print $5}')" = "tenté" ] && shows "$(git show --stat HEAD)" corrections.tsv && echo 0 || echo 1)"
 else
   reds=$((reds + 1)); echo "ROUGE scripts/bench/reparations.py is missing (the repairs register's rule)"
 fi
@@ -542,7 +603,7 @@ git checkout -q -b eq/tour-9-g3c eq/tour-9-g3a && echo c > src/g3/c.txt && git a
 rc=0; out="$(scripts/bench/lots-ouverts.sh tour-9 --branche eq/tour-9-g3c 2>&1)" || rc=$?
 [ "$rc" -eq 0 ] && echo "vert  G3: a lot stacked on another does not bring that one's files" || { reds=$((reds + 1)); echo "ROUGE G3: stacked lot: exit $rc: $out"; }
 rc=0; out="$(scripts/bench/lots-ouverts.sh tour-9 --libres src/g3/a.txt 2>&1)" || rc=$?
-[ "$rc" -eq 1 ] && printf '%s' "$out" | grep -q "« src/g3/a.txt » est déjà dans un lot ouvert (eq/tour-9-g3a)" && echo "vert  G3: the chief asks, the file is taken" || { reds=$((reds + 1)); echo "ROUGE G3: --libres taken: exit $rc: $out"; }
+[ "$rc" -eq 1 ] && shows "$out" "« src/g3/a.txt » est déjà dans un lot ouvert (eq/tour-9-g3a)" && echo "vert  G3: the chief asks, the file is taken" || { reds=$((reds + 1)); echo "ROUGE G3: --libres taken: exit $rc: $out"; }
 rc=0; out="$(scripts/bench/lots-ouverts.sh tour-9 --libres src/libre.txt 2>&1)" || rc=$?
 [ "$rc" -eq 0 ] && echo "vert  G3: the chief asks, the file is free" || { reds=$((reds + 1)); echo "ROUGE G3: --libres free: exit $rc: $out"; }
 git checkout -q fx-int && git branch -q -D eq/tour-9-g3b eq/tour-9-g3c
@@ -564,9 +625,33 @@ expect "G6: a token: refused" 1 "motif de secret" non tour-9 g6secret
 lot10 g6mdp "fichiers: src/g6m/" src/g6m/conf.txt
 git checkout -q eq/tour-9-g6mdp && echo "SIGNING""_PASSWORD=motdepasse123" >> src/g6m/conf.txt && git commit -q -am "a password" && review g6mdp
 expect "G6: a password: refused" 1 "motif de secret" non tour-9 g6mdp
+# FICHES-TROU: git shows a renamed file under its new name alone; the old one, taken away, is told too.
+git checkout -q fx-int && mkdir -p src/ren docs/decisions docs/sons \
+  && seq 40 > src/ren/vieux.txt && seq 40 > docs/decisions/tour-8-autre.md && seq 40 > docs/sons/permis.wav && seq 41 > docs/sons/pris.wav \
+  && git add src/ren docs/decisions/tour-8-autre.md docs/sons && git commit -q -m "files to rename"
+renames() { # <zone> <report's « fichiers: »> <old path> <new path> [<a line more>]
+  git checkout -q -b "eq/tour-9-$1" fx-int && mkdir -p "$(dirname "$4")" && git mv "$3" "$4" && { [ -z "${5:-}" ] || echo "$5" >> "$4"; } \
+    && git add "$4" && git commit -q -m "rename of $1" \
+    && rapport "$1" "$(printf '# Rapport\n\ntests: FooTest\n\n- chemin: Accueil | test: FooTest#works\nfichiers: %s' "$2")" && review "$1"
+}
+renames renvieux "src/ren/neuf.txt" src/ren/vieux.txt src/ren/neuf.txt
+expect "a renamed file whose old name is not listed: refused" 1 "hors de la liste « fichiers: » du rapport : src/ren/vieux.txt" non tour-9 renvieux
+renames rendecision "" docs/decisions/tour-8-autre.md docs/decisions/tour-9-rendecision.md
+expect "another lot's decisions file renamed as one's own: refused" 1 "décisions écrites ailleurs.*docs/decisions/tour-8-autre.md" non tour-9 rendecision
+renames renwav "src/ren/" docs/sons/pris.wav src/ren/chanson.wav "un son de plus"
+expect "an audio file renamed and changed: refused" 1 "fichier audio hors liste blanche : src/ren/chanson.wav" non tour-9 renwav
+renames renpermis "docs/sons/" docs/sons/permis.wav docs/sons/deplace.wav
+expect "an audio file already there, only moved, is ready" 0 "PRÊT" non tour-9 renpermis
+git checkout -q fx-int && git branch -q -D eq/tour-9-renvieux   # two open lots on one file: G3
+renames renok "src/ren/" src/ren/vieux.txt src/ren/neuf.txt
+expect "a renamed file, both names listed, is ready" 0 "PRÊT" non tour-9 renok
 # G11: engine/ without « mesure avant: ».
 lot10 g11 "fichiers: engine/" engine/src/x.cpp
 expect "G11: engine/ without « mesure avant: »: refused" 1 "mesure avant" non tour-9 g11
+# TUYAU-CASSE: the same line, first in a long report, is read every time (« grep -q » behind a pipe left early, the
+# writer died of SIGPIPE and pipefail made « found » read as « missing »).
+lot10 g11long "$(printf 'fichiers: engine/\nmesure avant: export 12 s sur la tête'; printf '\nune ligne de la suite%.0s' $(seq 20000))" engine/src/long.cpp
+expect "G11: « mesure avant: » early in a long report is read" 0 "PRÊT" non tour-9 g11long
 # G15: no SDK on the disk.
 export ANDROID_HOME="$t/pas-de-sdk"
 lot10 g15 "fichiers: src/g15/" src/g15/a.txt

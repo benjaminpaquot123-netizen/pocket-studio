@@ -1,6 +1,7 @@
 package com.pocketstudio.app.mixer
 
 
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -125,9 +126,14 @@ internal fun Console(
     /** The pads' names as the project has them (by lane); the built-in kit's names by default. */
     padNames: (Int) -> String = { com.pocketstudio.app.rhythm.DrumKitInfo.names.getOrElse(it) { "" } },
     modifier: Modifier = Modifier,
+    /** Where « Ce qui bouge » sends the user (null: nowhere): an open strip's sheet then makes way. */
+    focus: Where? = null,
 ) {
     var sheetFor by rememberSaveable { mutableStateOf<Int?>(null) }
     var padsOpen by rememberSaveable { mutableStateOf(false) }
+    // Lot REP-T17-MIX, T17-78: « Voir ses sons » opens the drums' sounds under that name, not « Effets du pad ».
+    var soundsOpen by rememberSaveable { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(focus) { if (focus != null) sheetFor = null }
     Column(
         modifier.fillMaxWidth().showcasePanel(RoundedCornerShape(16.dp))
             .padding(vertical = 8.dp).testTag("console"),
@@ -178,7 +184,7 @@ internal fun Console(
                         ConsoleStrip(
                             st, channels.getOrElse(st.ch) { Channel() }, { meters().getOrElse(st.ch) { 0f } }, actions, moves[st.ch] ?: 0,
                             open = { sheetFor = st.ch }, first = i == 0, faderHeight = faderHeight, width = stripW,
-                            openPads = if (st.ch == 0) ({ padsOpen = true }) else null,
+                            openPads = if (st.ch == 0) ({ soundsOpen = true }) else null,
                         )
                     }
                 }
@@ -187,6 +193,7 @@ internal fun Console(
         }
     }
     if (padsOpen) PadSheet(channels, actions, padNames) { padsOpen = false }
+    if (soundsOpen) PadSheet(channels, actions, padNames, sounds = true) { soundsOpen = false }
     sheetFor?.let { ch ->
         val st = strips.firstOrNull { it.ch == ch }
         val c = channels.getOrNull(ch)
@@ -195,7 +202,8 @@ internal fun Console(
         } else {
             StripSheet(
                 st, c, actions, moves[ch] ?: 0, close = { sheetFor = null },
-                openMoves = { sheetFor = null; openMoves(ch) }, openCurves = { sheetFor = null; openCurves(ch) },
+                // T17-18: « Ce qui bouge » opens over the sheet, still there once it is closed.
+                openMoves = { openMoves(ch) }, openCurves = { sheetFor = null; openCurves(ch) },
                 openPads = { sheetFor = null; padsOpen = true },
             )
         }
@@ -529,11 +537,13 @@ internal fun MoreTracksTab(scroll: androidx.compose.foundation.ScrollState, tag:
 
 /**
  * Tour 9 (D12, seats 18 49 59: « Envoi réverbe » on the pad « Caisse », not found from the Mix): the pads'
- * effects and sends, a pad picked by its name, without leaving the Mix.
+ * effects and sends, a pad picked by its name, without leaving the Mix. [sounds] (lot REP-T17-MIX, T17-78): opened by
+ * « Voir ses sons », it first lists the drums' sounds, each with its level and the way to its effects.
  */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class, androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (Int) -> String, close: () -> Unit) {
+private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (Int) -> String, sounds: Boolean = false, close: () -> Unit) {
+    var listed by rememberSaveable { mutableStateOf(sounds) }
     var lane by rememberSaveable { mutableStateOf(0) }
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     // Tour 9 (F025, the same as a strip's sheet): the title stays above what scrolls.
@@ -542,7 +552,7 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
         header = {
             Row(Modifier.padding(horizontal = 16.dp).padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 com.pocketstudio.ui.WholeWordsText(
-                    tr("  Effets du pad").trim(), Modifier.weight(1f).testTag("pad_sheet_head"), style = MaterialTheme.typography.titleLarge,
+                    if (listed) tr("Voir ses sons") else tr("  Effets du pad").trim(), Modifier.weight(1f).testTag("pad_sheet_head"), style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )
                 TextButton(onClick = close, modifier = Modifier.testTag("pad_sheet_close")) { Text(tr("Fermer")) }
@@ -553,6 +563,18 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
             Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            if (listed) {
+                for (l in 0 until com.pocketstudio.model.DrumPattern.PAD_COUNT) {
+                    val pad = com.pocketstudio.model.Mixer.padChannel(l)
+                    SoundRow(l, pad, padNames(l), channels.getOrElse(pad) { Channel() }, actions) { lane = l; listed = false }
+                }
+                return@Column
+            }
+            // The way back to the list this sound was picked from.
+            if (sounds) TextButton(onClick = { listed = true }, modifier = Modifier.testTag("pad_sheet_back")) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, Modifier.size(18.dp))
+                Text(tr("Voir ses sons"), Modifier.padding(start = 8.dp))
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (l in 0 until com.pocketstudio.model.DrumPattern.PAD_COUNT) {
                     FilterChip(
@@ -567,6 +589,23 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
                 androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides padNames(lane)) { EffectsBox(ch, channels.getOrElse(ch) { Channel() }, actions) }
             }
         }
+    }
+}
+
+/** One sound of the drums: its name, its level, its effects one touch away. */
+@Composable
+private fun SoundRow(lane: Int, index: Int, name: String, c: Channel, actions: MixerActions, effects: () -> Unit) {
+    Column(Modifier.fillMaxWidth().testTag("console_pad_$lane")) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(faderDb(c.volume), style = MonoStyle, color = Neon.Cyan)
+            val said = tr("Effets · %s", name)
+            TextButton(onClick = effects, modifier = Modifier.semantics { contentDescription = said }.testTag("console_pad_fx_$lane")) { Text(tr("Effets")) }
+        }
+        ProSlider(
+            value = c.volume, onValueChange = { actions.setVolume(index, it) }, label = tr("Volume de %s", name), valueText = faderDb(c.volume),
+            modifier = Modifier.testTag("sheet_volume_$index"),
+        )
     }
 }
 

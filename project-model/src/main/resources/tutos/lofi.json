@@ -266,7 +266,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : les accords seuls.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:pad"
         },
         {
           "id": "map_refrain",

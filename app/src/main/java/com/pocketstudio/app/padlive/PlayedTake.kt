@@ -17,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -107,7 +108,19 @@ class PlayedTake(private val vm: RhythmViewModel) {
      * that sounds and none comes, so a word says how to start it.
      */
     fun hitWithoutBars() {
-        if (_ui.value == PlayedTakeUi.Armed) _message.value = tr("La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.")
+        if (_ui.value != PlayedTakeUi.Armed) return
+        val said = tr("La prise part avec la musique : appuie sur ▶ Jouer ou lance une boucle.")
+        hint = said
+        _message.value = said
+    }
+
+    /** T17-130: the word of [hitWithoutBars], while it is worth something. */
+    private var hint: String? = null
+
+    /** T17-130: the take counts its bars (or is over): « appuie sur ▶ » goes, another word stays. */
+    private fun hintDone() {
+        hint?.let { _message.compareAndSet(it, null) }
+        hint = null
     }
 
     /** « Tout couper »: the same as the button when a take is armed or recording; nothing otherwise (never arms one). */
@@ -139,11 +152,13 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 when (status[0].toInt()) {
                     1 -> if (_ui.value !is PlayedTakeUi.Ending) {
                         _ui.value = PlayedTakeUi.Recording(barsBegun(status[1]))
+                        hintDone()
                     }
                     2 -> break
                 }
                 delay(POLL_MS)
             }
+            hintDone()
             collect(h)
         }
     }
@@ -177,6 +192,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         if (h != 0L) vm.viewModelScope.launch(NonCancellable + Dispatchers.IO) { source.finish(h) }
         take = null
         _ui.value = PlayedTakeUi.Ready
+        hintDone()
     }
 
     /**
@@ -196,7 +212,10 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val p = vm.project.value
         val page = p.padLive.shownPage
         val shown = (0 until PadLive.PAGE_SIZE).map { PadLive.pad(page, it) }
-        return shown.firstOrNull { p.live.at(it) == null } ?: (0 until LivePads.ALL).firstOrNull { p.live.at(it) == null }
+        val all = shown + (0 until LivePads.ALL)
+        // T17-87: a page whose pack is still to come plays at the first touch: its pads are not « vides », they come last.
+        val reserved = reservedPages(p)
+        return all.firstOrNull { p.live.at(it) == null && it / PadLive.PAGE_SIZE !in reserved } ?: all.firstOrNull { p.live.at(it) == null }
     }
 
     private fun takeName(): String {
@@ -240,10 +259,20 @@ class PlayedTake(private val vm: RhythmViewModel) {
     fun placeInBrick(): Boolean {
         val pcm = take ?: return false
         val p = vm.project.value
-        if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, takeName(), known = takeBpm)) return false
+        val name = takeName()
+        val before = p.audioTracks.mapNotNull { it.clip?.file }.toSet()
+        if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, name, known = takeBpm)) return false
         take = null
         _ui.value = PlayedTakeUi.Ready
-        _message.value = tr("Ta prise est dans une brique du Live (Plus › Briques).")
+        val said = tr("Ta prise est dans une brique du Live (Plus › Briques).")
+        _message.value = said
+        // LP-40-SUITE: undone (or emptied, or never placed), the take is in no brick: its word goes with it.
+        vm.viewModelScope.launch {
+            vm.sampleTask.first { it !is com.pocketstudio.app.rhythm.SampleTask.Busy }
+            val file = vm.project.value.audioTracks.mapNotNull { it.clip }.firstOrNull { it.name == name && it.file !in before }?.file
+            combine(vm.project, _message) { q, shown -> shown != said || q.audioTracks.none { it.clip != null && it.clip?.file == file } }.first { it }
+            _message.compareAndSet(said, null)
+        }
         return true
     }
 

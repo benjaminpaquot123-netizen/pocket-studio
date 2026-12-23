@@ -1,7 +1,17 @@
 package com.pocketstudio.app.record
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import com.pocketstudio.app.learn.spot
 import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -46,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.WholeWordsText
@@ -62,6 +73,8 @@ class RecordBarUi(
     val counter: () -> String? = { null },
     /** Something was played lately: « Garder ce que je viens de jouer » shows. */
     val canKeepPlayed: Boolean = false,
+    /** The loop's bars before and after what was played was kept, when it grew (T17-94). */
+    val grew: Pair<Int, Int>? = null,
     /** False while another recording (the microphone, the Live page) is on. */
     val enabled: Boolean = true,
     /** The last take ended with nothing played: said under the button. */
@@ -93,10 +106,15 @@ class RecordBarActions(
 @Composable
 fun RecordBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifier = Modifier, compact: Boolean = false) {
     val take = ui.take
+    // Lot REP-T17-MIX, T17-24: the count-in and the take stand as tall as « ● Enregistrer » and its second line did: the
+    // keys under the bar do not rise under the fingers as the take starts.
+    val screenWidth = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp
+    var idleHeight by remember(compact, screenWidth) { mutableStateOf(0.dp) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
     when {
-        take == null -> IdleBar(ui, actions, modifier, compact)
-        take.phase == TakePhase.DONE -> DoneCard(take, actions, modifier)
-        else -> RunningBar(ui, take, actions, modifier)
+        take == null -> IdleBar(ui, actions, modifier.onSizeChanged { idleHeight = with(density) { it.height.toDp() } }, compact)
+        take.phase == TakePhase.DONE -> DoneCard(take, ui.grew, actions, modifier)
+        else -> RunningBar(ui, take, actions, modifier, maxOf(56.dp, idleHeight))
     }
 }
 
@@ -122,43 +140,49 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
             listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold), keepWords to labels), button, IDLE_READS,
         ) != null
     }
-    // Lot C02-R (a full line always kept under the bar took the keys' and the notes' room on a phone): where the two
-    // do not fit side by side, the second place is a 48 dp square in the row; « Garder ce que je viens de jouer »
-    // takes its own line, in words (G-3), only once there is something to keep, the square's room kept in the row
-    // so « ● Enregistrer » does not move.
-    // Lot CŒUR-R, RECBAR-48 (de and ar at 200 % on a narrow phone: « Akkord-Pads » cut, the square's 48 dp taken from
-    // « ● Enregistrer »): the square (or its room) stays in the row only while « ● Enregistrer » still reads in full
-    // beside it in whole words (G-3's two lines at a size that reads), and on the pads never with large text (ar at
-    // 200 %: the steps' head was cut); else on the pads the second place goes back to its own line, always there.
-    // Lot CŒUR-R2 (synth keys at 200 % cut by that line, CI 1073): on the keys the square's room goes to
-    // « ● Enregistrer » and the second place takes its own line only once there is something to keep or say.
-    val squareFits = sideBySide || run {
+    // Lot REP-T17-MIX, T17-24 (the first note or pad pushed the keys and the grid down 64 dp under the finger, as the line
+    // of « Garder ce que je viens de jouer » came): where the second place stands depends on the room only, never on
+    // whether there is something to keep or to say, so the bar's height never changes.
+    // - side by side while both read in full (G-3);
+    // - else a square in the row, an icon and its word « Garder » (48 dp at least), as long as the words of
+    //   « ● Enregistrer » read in full beside it (RECBAR-48), without its ● if they need its room (lots C02-R, CŒUR-R2);
+    // - a line of its own only where the square does not fit: always kept, it pushes the notes under the tabs, on a
+    //   phone of 852 dp too (BenchTour1Test).
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    // One width for « Garder » and « Vide »: « ● Enregistrer » does not move after an empty take.
+    val square = run {
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val word = listOf(tr("Garder"), tr("Vide")).maxOf { measurer.measure(it, squareWord(fontScale), maxLines = 1).size.width }
+        maxOf(48.dp, with(density) { word.toDp() } + 4.dp)
+    }
+    val besideSquare = run {
         val labels = MaterialTheme.typography.labelLarge
         val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
         val density = androidx.compose.ui.platform.LocalDensity.current
         val countIn = measurer.measure(" 1", labels).size.width.let { with(density) { it.toDp() } } + 16.dp + 18.dp
         val help = if (ui.help != null) 48.dp + 8.dp else 0.dp
-        val button = maxWidth - countIn - help - 48.dp - 16.dp - BUTTON_ICON_ROOM
-        (!compact || density.fontScale < LARGE_TEXT) &&
-            sharedWholeWordsSize(listOf(" " + ui.label to labels.copy(fontWeight = FontWeight.SemiBold)), button, IDLE_READS) != null
+        maxWidth - countIn - help - square - 16.dp
     }
-    val ownLine = !sideBySide && (ui.canKeepPlayed || (!squareFits && (compact || ui.empty)))
+    val words = listOf(" " + ui.label to MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold))
+    val squareFits = (!compact || fontScale < LARGE_TEXT) && sharedWholeWordsSize(words, besideSquare - BUTTON_ICON_ROOM, IDLE_READS) != null
+    val tight = !sideBySide && !squareFits && (!compact || fontScale < LARGE_TEXT) && sharedWholeWordsSize(words, besideSquare - TIGHT_ROOM, IDLE_READS) != null
+    val ownLine = !sideBySide && !tight && !squareFits
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(Modifier.fillMaxWidth().testTag("record_bar"), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         Button(
             onClick = actions.record, enabled = ui.enabled,
             colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
-            contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+            contentPadding = if (tight) androidx.compose.foundation.layout.PaddingValues(horizontal = TIGHT_ROOM / 2) else ButtonDefaults.ButtonWithIconContentPadding,
             modifier = Modifier.weight(1f).heightIn(min = height).spot("record_start", tr("Enregistrer ici")).testTag("record_start"),
         ) {
-            Icon(Icons.Filled.FiberManualRecord, contentDescription = null, Modifier.size(18.dp))
+            if (!tight) Icon(Icons.Filled.FiberManualRecord, contentDescription = null, Modifier.size(18.dp))
             WholeWordsText(" " + ui.label, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         }
         // Audit ultra round 1 (n° 31): the count-in beside « Enregistrer » (it was at the bottom of Réglages), on the same line.
         CountInChoice(compact = true, modifier = Modifier.heightIn(min = height))
         if (sideBySide) SecondPlace(ui, actions, keepWords, Modifier.weight(1f).heightIn(min = height))
-        else if (ownLine || !squareFits) { if (squareFits) androidx.compose.foundation.layout.Spacer(Modifier.size(48.dp)) }
-        else SecondSquare(ui, actions, keepWords.trim())
+        else if (!ownLine) SecondSquare(ui, actions, keepWords.trim(), Modifier.width(square).heightIn(min = 48.dp))
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
     if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
@@ -170,7 +194,7 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
 /** Beside « ● Enregistrer » (or under it), always in its place: « Rien n'a été joué » after an empty take, else « Garder… ». */
 @Composable
 private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
-    if (ui.empty && !ui.canKeepPlayed) {
+    if (ui.empty) {
         Box(modifier, contentAlignment = Alignment.Center) {
             Text(
                 tr("Rien n'a été joué pendant la prise."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber,
@@ -182,18 +206,35 @@ private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: Strin
     }
 }
 
-/** The second place on a short page: a 48 dp square in the row, its words said to TalkBack. */
+/** The second place in the row: an icon over its word, the whole sentence said to TalkBack. */
 @Composable
-private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String) {
-    if (ui.empty && !ui.canKeepPlayed) {
+private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
+    if (ui.empty) {
         val said = tr("Rien n'a été joué pendant la prise.")
-        Box(Modifier.size(48.dp).semantics { contentDescription = said }.testTag("take_empty"), contentAlignment = Alignment.Center) {
-            Icon(Icons.Filled.Info, contentDescription = null, Modifier.size(24.dp), tint = Neon.Amber)
-        }
+        SquareWords(Icons.Filled.Info, tr("Vide"), "empty_word", Neon.Amber, modifier.semantics { contentDescription = said }.testTag("take_empty"))
     } else {
-        IconButton(onClick = actions.keepPlayed, enabled = ui.enabled && ui.canKeepPlayed, modifier = Modifier.testTag("keep_played")) {
-            Icon(Icons.Filled.History, contentDescription = words)
-        }
+        val on = ui.enabled && ui.canKeepPlayed
+        val ink = MaterialTheme.colorScheme.onSurface
+        SquareWords(
+            Icons.Filled.History, tr("Garder"), "keep_word", if (on) ink else ink.copy(alpha = 0.38f),
+            modifier.clip(RoundedCornerShape(12.dp)).clickable(enabled = on, role = Role.Button, onClick = actions.keepPlayed)
+                .semantics { contentDescription = words }.testTag("keep_played"),
+        )
+    }
+}
+
+/** The word under the icon: it grows with the text up to 130 %, then leaves its room to « ● Enregistrer ». */
+@Composable
+private fun squareWord(fontScale: Float) = MaterialTheme.typography.labelSmall.let {
+    val less = minOf(1f, 1.3f / fontScale)
+    it.copy(fontSize = it.fontSize * less, lineHeight = it.lineHeight * less)
+}
+
+@Composable
+private fun SquareWords(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, ink: Color, modifier: Modifier) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Icon(icon, contentDescription = null, Modifier.size(24.dp), tint = ink)
+        Text(word, style = squareWord(androidx.compose.ui.platform.LocalDensity.current.fontScale), color = ink, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics { testTag = tag })
     }
 }
 
@@ -214,6 +255,9 @@ private val BUTTON_ICON_ROOM = 16.dp + 24.dp + 18.dp
 
 /** The record bar's words read at this size or larger (12 sp of 14), or take a line of their own. */
 private const val IDLE_READS = 12f
+
+/** The same without its icon, where the words need its room (lot REP-T17-MIX): 6 dp on each side of the words. */
+private val TIGHT_ROOM = 12.dp
 
 /** Lot CŒUR-R, RECBAR-48: from this text size up, the second place keeps its own line (no square in the row). */
 private const val LARGE_TEXT = 1.5f
@@ -251,10 +295,13 @@ private fun sharedWholeWordsSize(texts: List<Pair<String, androidx.compose.ui.te
 }
 
 @Composable
-private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier) {
+private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier, height: Dp) {
     val counting = take.phase == TakePhase.COUNT_IN
+    // T17-24: one height from the count-in to the last note, the tallest it has been.
+    var tallest by remember(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp) { mutableStateOf(0.dp) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
     Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
+        modifier.fillMaxWidth().onSizeChanged { tallest = maxOf(tallest, with(density) { it.height.toDp() }) }.heightIn(min = maxOf(height, tallest)).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
             .padding(horizontal = 12.dp, vertical = 4.dp).testTag("record_running"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -266,9 +313,17 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.widthIn(min = 40.dp).testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite },
             )
-            Column(Modifier.weight(1f)) {
-                Text(tr("Prêt ?"), style = MaterialTheme.typography.titleMedium)
-                Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 3)
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                // The place of the take's three lines, blank (34 dp: its « Annuler » less this big figure): the bar does not grow as the take starts.
+                Column(Modifier.padding(end = 34.dp).graphicsLayer { alpha = 0f }.clearAndSetSemantics {}) {
+                    Text(tr("Enregistrement"), style = MaterialTheme.typography.titleMedium)
+                    Text(ui.counter() ?: " ", style = MonoStyle, maxLines = 2)
+                    Text(take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2)
+                }
+                Column {
+                    Text(tr("Prêt ?"), style = MaterialTheme.typography.titleMedium)
+                    Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 3)
+                }
             }
         } else {
             RecDot()
@@ -280,6 +335,12 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
                     Text(
                         take.summary(), style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary, maxLines = 2,
                         modifier = Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                } else {
+                    // Its place, blank until the first note: the keys under the bar do not go down under the finger.
+                    Text(
+                        take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2,
+                        modifier = Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {},
                     )
                 }
             }
@@ -325,13 +386,20 @@ internal fun RecDot() {
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun DoneCard(take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier) {
+private fun DoneCard(take: NoteTakeUi, grew: Pair<Int, Int>?, actions: RecordBarActions, modifier: Modifier) {
     Column(
         modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Neon.SurfaceHigh)
             .padding(10.dp).testTag("take_done"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(take.summary(), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("take_summary"))
+        // T17-94: the loop the user plays over got longer: said here, where the keeping is.
+        if (grew != null && take.source == TakeSource.CAPTURE) {
+            Text(
+                tr("La boucle s'allonge : %1\$s, maintenant %2\$d.", trCount(grew.first, "1 mesure", "%d mesures"), grew.second),
+                style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("take_loop_grew"),
+            )
+        }
         // Tour 11, mo17 (« ✓ Remettre en rythme » smaller than on the card above; Opnieuw, Weghalen under Houden): the
         // three words share one size, the same on every card (the longest of each place's words decides, ✓ included).
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -386,7 +454,13 @@ private fun DoneCard(take: NoteTakeUi, actions: RecordBarActions, modifier: Modi
 fun recordBarUi(vm: com.pocketstudio.app.rhythm.RhythmViewModel, label: String, source: TakeSource): RecordBarUi {
     val take by vm.noteTake.collectAsStateWithLifecycle()
     val empty by vm.takeEmpty.collectAsStateWithLifecycle()
-    val canKeep by vm.canKeepPlayed.collectAsStateWithLifecycle()
+    // T17-92: only what this bar's own button keeps (see [com.pocketstudio.app.rhythm.RhythmViewModel.keepPlayed]).
+    val canKeep by when (source) {
+        TakeSource.KEYS -> vm.canKeepKeys
+        TakeSource.PADS -> vm.canKeepPads
+        else -> vm.canKeepPlayed
+    }.collectAsStateWithLifecycle()
+    val grew by vm.keptLoop.collectAsStateWithLifecycle()
     val mic by vm.audioRecording.collectAsStateWithLifecycle()
     val live by vm.take.collectAsStateWithLifecycle()
     val canUndoLast by vm.takeCanUndo.collectAsStateWithLifecycle()
@@ -399,6 +473,7 @@ fun recordBarUi(vm: com.pocketstudio.app.rhythm.RhythmViewModel, label: String, 
         counter = { takeCounter(project, session.shownSongIndex, bar.value) },
         // The 303's take records its knobs: nothing played on keys or pads to keep there.
         canKeepPlayed = canKeep && source != TakeSource.ACID,
+        grew = grew,
         enabled = mic == null && !live.running,
         empty = empty,
         canUndoLast = canUndoLast,

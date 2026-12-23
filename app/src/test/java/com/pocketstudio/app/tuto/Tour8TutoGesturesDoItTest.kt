@@ -33,6 +33,7 @@ import java.time.Duration
  * courbe est tracée, l'étape se coche ».
  */
 @RunWith(RobolectricTestRunner::class)
+@com.pocketstudio.app.GardeTransverse
 class Tour8TutoGesturesDoItTest {
     private class MemoryStore : TutoStore {
         val saved = HashMap<String, TutoProgress>()

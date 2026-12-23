@@ -321,7 +321,7 @@
           "text": "Écoute l'Intro (le début du morceau) : la batterie et la nappe froide, sans la basse.",
           "why": "Avec sa Montée, elle fait 32 mesures : le DJ a le temps de mélanger.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:kick,snare,hat,perc,pad"
         },
         {
           "id": "map_montee",

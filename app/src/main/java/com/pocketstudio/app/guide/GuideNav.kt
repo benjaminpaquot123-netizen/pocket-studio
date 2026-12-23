@@ -89,6 +89,16 @@ object GuideNav {
         "song.make",
     )
 
+    /** The place « touche une partie » lights on « Mon morceau » (an empty song: the first part's, to come). */
+    private fun firstPartSpot(p: Project): String {
+        val sections = p.songSections()
+        sections.take(TOP_LINES).firstOrNull { it.count() == 1 }?.let { return "part_play_${it.first}" }
+        return sections.firstOrNull()?.let { "song_section_open_${it.first}" } ?: "part_play_0"
+    }
+
+    /** How many lines of the song count as its top: seen together, on a small phone too. */
+    private const val TOP_LINES = 2
+
     /**
      * Where [open] goes in [p], in the Mode simple ([simple]: its four tabs, no mixer: the tracks'
      * volumes are on « Mon morceau », the master on « Envoyer ») or in the full app.
@@ -104,7 +114,9 @@ object GuideNav {
             // that has no ▶ of a part: the Guide then lit the « Ajouter : » buttons for « touche une partie ».
             // REP-CI-42: that one part only, never every part of the song: once the first had scrolled away, the next one, half
             // under the page's head, became the place a tuto step and « Montre-moi »'s finger pointed at (17 courses red).
-            "song.parts" -> GuideGo.Tab(AppTab.Morceau, listOf("part_play_${p.songSections().firstOrNull { it.count() == 1 }?.first ?: 0}", "structure_switch", "song_add", "timeline_ruler"), partsView = !simple)
+            // T12-20-SUITE: that part only at the top of the song (its first or second line). Else the song's first line, folded or
+            // not: a song with every part folded lit « Ajouter : » again, another a part far below the one just under the eyes.
+            "song.parts" -> GuideGo.Tab(AppTab.Morceau, listOf(firstPartSpot(p), "structure_switch", "song_add", "timeline_ruler"), partsView = !simple)
             "song.add" -> GuideGo.Tab(AppTab.Morceau, listOf("song_add"), partsView = !simple)
             "song.make" -> GuideGo.Tab(AppTab.Morceau, listOf("song_add", "part_play_0", "structure_switch", "timeline_ruler"), partsView = !simple)
             "sounds.track", "sounds.favorite" -> soundOf(track) ?: structure

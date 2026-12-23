@@ -6,6 +6,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,12 +44,13 @@ import com.pocketstudio.ui.Neon
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * X3: the room « Mes bouts » keeps in the bottom-end corner of the song (12 dp, the 48 dp button, 12 dp): what floats
- * in that corner (the timeline's zoom) rises above it, and a page that scrolls ends that much lower, clear of it.
- * 0 when there is no button.
+ * X3: the room something floating keeps in the bottom-end corner of the song: what floats there too (the timeline's
+ * zoom) rises above it, and a page that scrolls ends that much lower. T17-104: « Mes bouts » has a strip of its own
+ * under the page now and asks for none.
  */
 val LocalFloatingRoom = compositionLocalOf { 0.dp }
 
+/** The strip « Mes bouts » sits in (its 48 dp button, 12 dp over and under). */
 private val MY_PIECES_ROOM: Dp = 72.dp
 
 /**
@@ -72,7 +74,16 @@ fun MyPiecesHost(
     // A sheet put away leaves nothing sounding that no button could stop any more.
     val close = { actions.stop(); open = false }
     BoxWithConstraints(modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalFloatingRoom provides if (any) MY_PIECES_ROOM else 0.dp) { content() }
+        // Lot REP-T17-REMIX, T17-104: the button has a strip of its own under the page: nothing it scrolls to is ever
+        // covered. The strip stays while the sheet is open, so the page under it does not move.
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) { CompositionLocalProvider(LocalFloatingRoom provides 0.dp) { content() } }
+            if (any) {
+                Box(Modifier.fillMaxWidth().heightIn(min = MY_PIECES_ROOM), contentAlignment = Alignment.CenterEnd) {
+                    if (!open) MyPiecesButton(Modifier.padding(horizontal = 12.dp)) { open = true }
+                }
+            }
+        }
         if (open) {
             Box(
                 Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))
@@ -93,8 +104,6 @@ fun MyPiecesHost(
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
-        } else if (any) {
-            MyPiecesButton(Modifier.align(Alignment.BottomEnd).padding(12.dp)) { open = true }
         }
     }
 }

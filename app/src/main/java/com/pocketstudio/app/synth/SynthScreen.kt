@@ -212,7 +212,11 @@ fun SynthScreen(
     // Tour 6, seat A b (P1): a touch on « Notes » asks the grid to frame every note played (not only bar 1), once: the
     // request is the touch's, not the grid's (fresh review: it came back framed again from another tab, the zoom lost).
     var notesAsked by remember { mutableStateOf(false) }
-    val pickMode: (Boolean) -> Unit = { notes -> showNotes = notes; if (notes) notesAsked = true }
+    // T17-33: the same touch, on a phone held upright, brings the grid itself on the screen (it began under the middle),
+    // its own tools at the page's top: scrolled past them, « Zoom − + » was out of the finger's reach.
+    var gridAsked by remember { mutableStateOf(false) }
+    val rollTools = remember { BringIntoViewRequester() }
+    val pickMode: (Boolean) -> Unit = { notes -> showNotes = notes; gridAsked = notes; if (notes) notesAsked = true }
     // Tour 10, F131: Back closes the Notes view first (the keys come back), the screen is left on the next one.
     androidx.activity.compose.BackHandler(enabled = backOn && notes != null && showNotes) { pickMode(false) }
     // Each request once (coming back to the tab later keeps the view chosen since).
@@ -239,6 +243,8 @@ fun SynthScreen(
     val keyOff: (Int) -> Unit = if (chordKeys) actions.chordOff else actions.noteOff
     // The keyboard that follows: shown while sounds are being chosen and the real keyboard is out of reach.
     var keyboardInView by remember(showNotes) { mutableStateOf(true) }
+    // T17-58: out by the top (the page went down past it), not still under the screen's bottom.
+    var keyboardAbove by remember(showNotes) { mutableStateOf(false) }
     var soundsInView by remember(showNotes) { mutableStateOf(false) }
     var floatFolded by rememberSaveable { mutableStateOf(false) }
     val minSoundsPx = with(LocalDensity.current) { 64.dp.toPx() }
@@ -250,20 +256,29 @@ fun SynthScreen(
         val top = c.positionInWindow().y
         return minOf(top + c.size.height, box[1]) - maxOf(top, box[0])
     }
-    val trackKeyboard = Modifier.onGloballyPositioned { keyboardInView = seen(it) >= it.size.height * 0.5f }
+    val trackKeyboard = Modifier.onGloballyPositioned {
+        keyboardInView = seen(it) >= it.size.height * 0.5f
+        keyboardAbove = it.positionInWindow().y < box[0]
+    }
     val trackSounds = Modifier.onGloballyPositioned { soundsInView = it.size.height > 0 && seen(it) >= minOf(minSoundsPx, it.size.height * 0.5f) }
     // A tablet by the device (its smaller side at least 600 dp), whatever the rounding of the width given.
     val tablet = isTablet()
     // « Gamme et accords » can send the user down to the track's sound (it is not set note by note).
     val soundRequester = remember { BringIntoViewRequester() }
+    // T17-73: « Régler le son de la piste ↓ » goes to the settings, past the list of sounds; to the sound's top without them
+    // (an instrument, the Mode simple).
+    val settingsRequester = remember { BringIntoViewRequester() }
+    val settingsShown = !(simple && tracks != null) && hasSettings(instrument)
     val scope = rememberCoroutineScope()
     // Tour 9, T27: with a tutorial's step naming knobs (« Coupure »), down to those knobs, not to the sound card's top
     // (« Coupure » stayed under the tutorial's panel); else to the track's sound.
     val spots = com.pocketstudio.app.learn.LocalSpots.current
     val toSound: () -> Unit = {
         scope.launch {
-            soundRequester.bringIntoView()
             val asked = com.pocketstudio.app.tuto.TutoHints.knobs
+            // A page high: the card's top comes to the page's top, not its first line to the bottom.
+            if (settingsShown && asked.isEmpty()) settingsRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0]))
+            else soundRequester.bringIntoView()
             if (spots != null && asked.isNotEmpty()) com.pocketstudio.app.learn.revealTargets(spots, asked.sorted().map { "synth_knob_$it" })
         }
     }
@@ -334,9 +349,21 @@ fun SynthScreen(
                         rollRequester.bringIntoView(androidx.compose.ui.geometry.Rect(0f, -toolsRoom, 1f, rollTall.toFloat()))
                     }
                 }
+                // Not under the tutorial (it places its own marks), nor where the whole page has the room.
+                val toGrid = !landscape && !tabletUpright && !dotted && !com.pocketstudio.app.tuto.TutoHints.active
+                LaunchedEffect(gridAsked) {
+                    if (!gridAsked) return@LaunchedEffect
+                    if (toGrid) {
+                        kotlinx.coroutines.delay(120)
+                        // A page high from the first row of tools: that row comes to the page's top.
+                        rollTools.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, box[1] - box[0]))
+                    }
+                    gridAsked = false
+                }
                 NeonCard {
                     PianoRoll(
                         notes.clip, notes.ghosts, notes.playStep, notes.actions,
+                        modifier = Modifier.bringIntoViewRequester(rollTools),
                         gridHeight = rollHeight,
                         frameAllAsked = notesAsked, framed = { notesAsked = false },
                         harmony = notes.harmony,
@@ -384,7 +411,7 @@ fun SynthScreen(
                 }
                 // The same sound sections, in the same order, as in Clavier mode.
                 SoundArea(trackSounds.bringIntoViewRequester(soundRequester)) {
-                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }) { advanced = it }
+                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, settingsModifier = Modifier.bringIntoViewRequester(settingsRequester)) { advanced = it }
                 }
                 Spacer(Modifier.height(floatRoom))
             }
@@ -451,7 +478,7 @@ fun SynthScreen(
             val page = rememberScrollState()
             // SYNTH-6 (SONS-32): down in the sound's settings, Back takes the page up to the keys first (it left the
             // project at once); with the keys in sight, Back goes on as before.
-            androidx.activity.compose.BackHandler(enabled = backOn && page.value > 0 && !keyboardInView) {
+            androidx.activity.compose.BackHandler(enabled = backOn && page.value > 0 && !keyboardInView && keyboardAbove) {
                 scope.launch { page.animateScrollTo(0) }
             }
             Column(
@@ -540,6 +567,23 @@ private fun SoundArea(track: Modifier, content: @Composable () -> Unit) {
 }
 
 /**
+ * T17-58: [content]'s own Back (a sounds' folder closed) only while a part of it is on the screen: under the fold, a
+ * Back closed a folder nobody saw and seemed dead.
+ */
+@Composable
+private fun BackWhenSeen(content: @Composable () -> Unit) {
+    var seen by remember { mutableStateOf(false) }
+    val owner = androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner(enabled = seen)
+    val least = with(LocalDensity.current) { 64.dp.toPx() }
+    androidx.compose.runtime.CompositionLocalProvider(androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner provides owner) {
+        Box(Modifier.onGloballyPositioned { c -> seen = c.size.height > 0 && c.boundsInWindow().height >= minOf(least, c.size.height * 0.5f) }) { content() }
+    }
+}
+
+/** The synth's own « Réglages du son » card is shown: no instrument in its place, nor the other engine (its settings are its own). */
+private fun hasSettings(instrument: InstrumentUi?): Boolean = instrument?.current == null && instrument?.synthEngine != 1
+
+/**
  * The track's sound, the same sections in the same order in Clavier and Notes, upright and lying
  * down: the instrument, its ready-made sounds, then the settings (the synth's own).
  */
@@ -553,16 +597,17 @@ private fun SoundSections(
     effects: com.pocketstudio.app.mixer.EffectsUi?,
     /** The Mode simple: the track's sound and « Changer le son » alone (null: every section). */
     simpleSound: TracksUi? = null,
+    settingsModifier: Modifier = Modifier,
     setAdvanced: (Boolean) -> Unit,
 ) {
     if (simpleSound != null) {
         SimpleSoundCard(simpleSound)
         return
     }
-    instrument?.let { InstrumentPanel(it) }
+    instrument?.let { BackWhenSeen { InstrumentPanel(it) } }
     if (instrument?.current == null) {
-        PresetsCard(patch, actions, browser)
-        if (instrument?.synthEngine != 1) SoundCard(patch, actions, advanced, setAdvanced)
+        BackWhenSeen { PresetsCard(patch, actions, browser) }
+        if (hasSettings(instrument)) SoundCard(patch, actions, advanced, setAdvanced, settingsModifier)
     }
     // The track's effects, right after its sound, in every mode.
     effects?.let { com.pocketstudio.app.mixer.EffectsCard(it) }
@@ -597,16 +642,21 @@ private fun KeyboardCard(
     onHarmony: ((Harmony) -> Unit)? = null,
 ) {
     NeonCard(modifier = modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel(if (chordPads) tr("Pads d'accords") else tr("Clavier"), help = keyboardHelp(harmony, chordPads), foldKey = "Clavier")
-            Box(Modifier.weight(1f))
-            OctaveControl(octave, actions)
+        // MISC-12: at 200 % the title and « Octave 4 » do not hold on one line: the octave goes under it, whole.
+        // Taille 130 % on a phone: eleven dp short of one line. The second line would cost the keys 28 dp above the
+        // thumb's bar: the selector is drawn tight there first.
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val tight = maxWidth < TIGHT_OCTAVE
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+                SectionLabel(if (chordPads) tr("Pads d'accords") else tr("Clavier"), help = keyboardHelp(harmony, chordPads), foldKey = "Clavier")
+                OctaveControl(octave, actions, tight)
+            }
         }
         if (simple && !keysAbove) Box(keysModifier) {
             if (chordPads) ChordPads(harmony, 12 * (octave + 1), actions.noteOn, actions.noteOff, height = height)
             else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, height)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (!chordPads) ChordChip(chordKeys, onChordKeys)
             ChordPadsChip(chordPads, onChordPads)
         }
@@ -774,12 +824,12 @@ object NotesView {
 }
 
 @Composable
-internal fun SoundCard(patch: SynthPatch, actions: SynthActions, advanced: Boolean, setAdvanced: (Boolean) -> Unit) {
+internal fun SoundCard(patch: SynthPatch, actions: SynthActions, advanced: Boolean, setAdvanced: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     // A knob the tutorial names among the advanced ones (« Glissé entre les notes »): they unfold.
     val asked = com.pocketstudio.app.tuto.TutoHints.knobs
     androidx.compose.runtime.LaunchedEffect(asked) { if (ADVANCED.any { it.first in asked }) setAdvanced(true) }
     // The tutorial's « Je le fais » on a sound's settings (« Coupure »…) rings this card.
-    NeonCard(modifier = Modifier.spot(com.pocketstudio.app.ui.SYNTH_SETTINGS_SPOT)) {
+    NeonCard(modifier = modifier.spot(com.pocketstudio.app.ui.SYNTH_SETTINGS_SPOT)) {
         SectionLabel(tr("Réglages du son"), foldKey = "Réglages du son")
         Text(tr("Forme d'onde"), style = MaterialTheme.typography.bodyMedium)
         ChoiceRow(WAVES, patch.get(SynthPatch.OSC1_WAVE), waves = true) { v ->
@@ -872,14 +922,19 @@ private fun ModeSwitch(
     }
 }
 
+/** Under this width, the keyboard's card draws its octave selector tight (a phone at Taille 130 %: 261 dp). */
+private val TIGHT_OCTAVE = 290.dp
+
 @Composable
-internal fun OctaveControl(octave: Int, actions: SynthActions) {
+internal fun OctaveControl(octave: Int, actions: SynthActions, tight: Boolean = false) {
     // − Octave 4 + in one dark capsule, like a hardware selector. The number follows Réglages ›
     // Notation: the keyboard starting on middle C is "Octave 3" in Do Ré Mi, "Octave 4" in C D E.
     val english = SettingsStore.state.collectAsState().value.englishNotes
     Row(
         Modifier.clip(RoundedCornerShape(50)).background(Color.Black.copy(alpha = 0.25f)),
         verticalAlignment = Alignment.CenterVertically,
+        // Tight: the word goes over the empty edge of − and + (15 dp around each sign), which stay 48 dp to the finger.
+        horizontalArrangement = Arrangement.spacedBy(if (tight) (-8).dp else 0.dp),
     ) {
         IconButton(onClick = { actions.shiftOctave(-1) }, modifier = Modifier.size(48.dp)) {
             Icon(Icons.Filled.Remove, contentDescription = tr("Octave plus bas"), modifier = Modifier.size(18.dp))
@@ -1065,7 +1120,7 @@ private fun Key(
             .background(face)
             .border(1.dp, if (isBlack) Color.Black.copy(alpha = 0.6f) else Color.Black.copy(alpha = 0.22f), shape)
             // SEA-19: the octave said is counted as the selector counts it (« Octave 3 » plays « Do 3 »).
-            .playable(com.pocketstudio.app.settings.observedSettings().englishNotes.let { en -> com.pocketstudio.app.acid.noteName(note, en) + " " + com.pocketstudio.model.NoteNames.octave(note, en) }, enabled = !locked, start = { onNoteOn(note, 0.8f) }, stop = { onNoteOff(note) })
+            .playable(com.pocketstudio.app.settings.observedSettings().englishNotes.let { en -> keyedNote(note, en, harmony) + " " + com.pocketstudio.model.NoteNames.octave(note, en) }, enabled = !locked, start = { onNoteOn(note, 0.8f) }, stop = { onNoteOff(note) })
             .pointerInput(note, locked) {
                 if (locked) return@pointerInput
                 detectTapGestures(onPress = { at ->

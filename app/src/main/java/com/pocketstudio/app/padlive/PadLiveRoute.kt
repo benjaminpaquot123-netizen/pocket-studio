@@ -80,6 +80,8 @@ fun PadLiveRoute(
     val stems by vm.padLive.perf.stems.collectAsStateWithLifecycle()
     // Lot L22, RET-177: the first loop with a tempo says so here too, « Annuler » at hand.
     val tempoSet by vm.tempoSet.collectAsStateWithLifecycle()
+    // T17-99: a tempo that reads the same as before is not news.
+    LaunchedEffect(tempoSet) { if (tempoSet?.shows() == false) vm.dismissTempoSet() }
     LaunchedEffect(live.project.live, live.project.padLive.shownPage) { vm.padLive.challenge.refresh() }
     val export by vm.export.collectAsStateWithLifecycle()
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -119,6 +121,7 @@ fun PadLiveRoute(
         challengeStars = p.padLive.stars,
         takeDone = live.take is com.pocketstudio.app.live.TakeUi.Done,
         perfSeconds = perfSeconds(p),
+        reserved = reservedPages(p),
     )
     Box(
         Modifier.fillMaxSize()
@@ -180,7 +183,7 @@ fun PadLiveRoute(
             clockOf = live.clockOf,
             record = { RecordButton(live.take) { vm.padLive.record(actions.record) } },
             readLevels = if (com.pocketstudio.engine.NativeEngine.isNative) com.pocketstudio.engine.NativeEngine::clipLevels else null,
-            banner = tempoSet?.let { set -> { com.pocketstudio.app.ui.TempoBanner(set, undo = vm::undoTempoSet, dismiss = vm::dismissTempoSet) } },
+            banner = tempoSet?.takeIf { it.shows() }?.let { set -> { com.pocketstudio.app.ui.TempoBanner(set, undo = vm::undoTempoSet, dismiss = vm::dismissTempoSet) } },
         )
     }
     if (perfOpen) {
@@ -235,3 +238,6 @@ private const val EFFECTS_CHANNEL = 3
 
 /** A « Live » project's page A holding the ready-to-play set, no pack chosen yet: its pack is « Fête ». */
 private val LiveStarterPack: String get() = com.pocketstudio.model.PadLive.DEFAULT_PACK.id
+
+/** T17-99: the number on the screen changed (a take at 100.04 on a project at 100 changes nothing to read). */
+private fun RhythmViewModel.TempoSet.shows(): Boolean = Math.round(bpm) != Math.round(previous)

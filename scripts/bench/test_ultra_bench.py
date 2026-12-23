@@ -629,6 +629,25 @@ def niveaux_levels(d):
             if case == "ne-tient-pas":
                 check("manque" in got["pourquoi"], f"{mission}: the missing goal is said: {got['pourquoi']}")
             check(got.get("niveau") in ("2", "3", "4"), f"{mission}/{case}: the seat's level copied into mesures.json: {got.get('niveau')}")
+    # Tour 18 (seat Ff): « Je pars de zéro » with a style is still an empty project (its style gives a tempo, the Guide has
+    # no start): it is the one judged, not the small song beside it; it is no song of the assistant's either.
+    seat = os.path.join(d, "projet-vide", "avec-style")
+    shutil.copytree(os.path.join(fixtures, "projet-vide", "tient"), seat)
+    mine = os.path.join(seat, "etat", "projects", "p1", "project.json")
+    styled = json.load(open(mine, encoding="utf-8"))
+    styled.update(name="Vide au style", style="lofi", guide={"start": ""})
+    write(mine, json.dumps(styled))
+    other = json.load(open(os.path.join(fixtures, "projet-vide", "ne-tient-pas", "etat", "projects", "p1", "project.json"), encoding="utf-8"))
+    write(os.path.join(seat, "etat", "projects", "projet-1", "project.json"), json.dumps(other))
+    out = run(os.path.join(HERE, "seat-metrics.py"), seat, "--mission", "projet-vide")
+    check("mission=reussie" in out and "Vide au style" in out, "an empty project with a style is judged:\n" + out)
+    out = run(os.path.join(HERE, "seat-metrics.py"), seat, "--mission", "mon-morceau")
+    check("aucun morceau de l'assistant" in out, "a style alone is not the assistant's song:\n" + out)
+    for start in ("song", "first"):
+        styled["guide"] = {"start": start}
+        write(mine, json.dumps(styled))
+        out = run(os.path.join(HERE, "seat-metrics.py"), seat, "--mission", "projet-vide")
+        check("Vide au style" not in out, f"the assistant's song ({start}) is not an empty project:\n" + out)
     # Fabrique: a level per seat, « libre » none, « reprendre » kept out of round 8.
     tour = os.path.join(d, "tour-9")
     os.makedirs(tour)
@@ -3473,8 +3492,9 @@ exit 0
 
 
 def replays_keep_their_selftest(d):
-    """PLAN-RESTE 7.7: rejeu-defauts.sh leaves its first batch's self-test (summary, stamp, judge and JUnit results, all
-    a sealed summary needs) in $PS_REJEUX_SELFTEST, so the portal reads it instead of running the Bench* tests again."""
+    """PLAN-RESTE 7.7: rejeu-defauts.sh plays one self-test for the whole run, on the lot that holds every replay asked,
+    before its first batch, and copies it (summary, stamp, judge and JUnit results, all a sealed summary needs) to
+    $PS_REJEUX_SELFTEST, so the portal reads it instead of running the Bench* tests again."""
     root = os.path.join(d, "rejeux-selftest")
     with open(os.path.join(HERE, "rejeu-defauts.sh"), encoding="utf-8") as f:
         write(os.path.join(root, "scripts", "bench", "rejeu-defauts.sh"), f.read())
@@ -4489,6 +4509,13 @@ def missions_of_round_1(d):
     write(os.path.join(c, "etat", "projects", "p-3", "project.json"), json.dumps(project))
     out = run(os.path.join(HERE, "seat-metrics.py"), c, "--mission", "synthe")
     check("mission=partielle" in out, "two different sounds: partial:\n" + out)
+    # Tour 18: notes written in a part that is not the one shown count too.
+    project["tracks"][0].update(synth=sound, notes={"notes": []})
+    project.update(synthNotes={"notes": []}, scenes=[{"synthNotes": {"notes": [{"start": 0}]}, "trackNotes": {"1": {"notes": [{"start": 0}]}}}, {}])
+    project["tracks"][0]["id"] = 1
+    write(os.path.join(c, "etat", "projects", "p-3", "project.json"), json.dumps(project))
+    out = run(os.path.join(HERE, "seat-metrics.py"), c, "--mission", "synthe")
+    check("mission=reussie" in out and "Synthé, Basse" in out, "notes in a part not shown:\n" + out)
     # SeatState's facts (round 2 on): an untouched sound does not count.
     write(os.path.join(c, "etat", "resume.json"), json.dumps({"projects": [{"name": "P", "synth_tracks": [
         {"name": "Synthé", "sound": "x", "notes": 3, "edited": False}, {"name": "Basse", "sound": "x", "notes": 2, "edited": False}]}], "shared": []}))

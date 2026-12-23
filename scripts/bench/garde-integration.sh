@@ -112,7 +112,15 @@ aea60996842b66e6d23ed27131fd1a3bd2d77192
 c8bdd3130734edd9f592e4fb7918637b76caab28
 9a86beda35620cc7d70a632f9476844e1fe03417
 c7d692cf1c738d26bc7f6498f23c59aee278b322
-d51ab149297401acc82a93144f03f845c7e58286"
+d51ab149297401acc82a93144f03f845c7e58286
+fb616de948f390a777d839f1f7bb5fd95bbb770d
+55d27edebe31287c77ddb6c5467832238f1bb3aa
+ea7954f9f40eff2bb1cd324032a8c2df8c7f006e
+32129209483417e5a59f460c7254abd4f485ab6e
+dbb5ddd255a9f258264a1a15dfe0e7fe6495d70e
+1185b10d3110e5d8897d3f6629b416eadab943cc
+eaf60bd6b1489e19b9337cb1eda1108558d637a4
+36e173905242a53772808043750ed68828fc2426"
 # Lot « file-rapide » (2026-12-15): a hand merge that brings only texts (every file it changes on the integration is
 # a .md) is not a way around the portal: no code, no test, no reference image enters by it. It passes, named. Runs
 # 1132, 1144 and 1151 were red on such merges, and each one cost a pardon line above and a full CI. Anything else
@@ -120,7 +128,7 @@ d51ab149297401acc82a93144f03f845c7e58286"
 # A text is a .md at the root or under docs/ (the same rule as scripts/ci/etendue.py): a .md that ships inside the app
 # or sits beside a script is read by the app or by a test, it is code here. A .md of docs/ that a test reads still
 # passes this guard; the CI's scope does not let it by (etendue.py: a full run).
-not_a_text() { grep -Eqv '^([^/]+|docs/.+)\.md$'; } # stdin: file names; true when one of them is not a text
+not_a_text() { grep -Ev '^([^/]+|docs/.+)\.md$' > /dev/null; } # stdin: file names; true when one of them is not a text
 texts_only() { # <merge>
   local files
   files="$(git diff --name-only "$1^1" "$1" 2> /dev/null)" || return 1
@@ -136,8 +144,8 @@ texts_only() { # <merge>
 # tied to the code that enters, and scripts/bench/paquet-verifie.sh can be asked about that very commit.
 package_entry() { # <merge> <subject>
   local files second word named=1
-  printf '%s\n' "$2" | grep -Eqi '(package|paquet) ' || return 1
-  printf '%s\n' "$2" | grep -Eq 'CI [0-9]+ green' || return 1
+  grep -Eqi '(package|paquet) ' <<< "$2" || return 1
+  grep -Eq 'CI [0-9]+ green' <<< "$2" || return 1
   second="$(git rev-parse -q --verify "$1^2^{commit}" 2> /dev/null)" || return 1
   # Word by word: a branch name that ends in a date (eq/paquet-20261215) must not eat the space before the sha.
   for word in $(printf '%s\n' "$2" | tr -c '0-9a-zA-Z' '\n' | grep -Ex '[0-9a-f]{7,40}'); do
@@ -153,7 +161,7 @@ if [ -n "$bad" ]; then
   while IFS= read -r line; do
     h="${line%% *}"
     full="$(git rev-parse -q --verify "$h^{commit}" 2> /dev/null || true)"
-    if [ -n "$full" ] && printf '%s\n' $pardons | grep -qx "$full"; then
+    if [ -n "$full" ] && printf '%s\n' $pardons | grep -x "$full" > /dev/null; then
       echo "garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : $line"
     elif [ -n "$full" ] && texts_only "$full"; then
       echo "garde-integration : fusion à la main de textes seuls : $line"

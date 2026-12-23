@@ -139,7 +139,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 4 notes en pointillé de la mesure 1, entre les kicks.",
-          "textPro": "À toi : crée la piste Basse (son « Basse pincée ») : 4 notes courtes sur Sol entre les kicks, « Copier », puis la mesure 4 qui passe par Fa, « Copier ».",
+          "textPro": "À toi : crée la piste Basse (son « Basse pluck ») : 4 notes courtes sur Sol entre les kicks, « Copier », puis la mesure 4 qui passe par Fa, « Copier ».",
           "why": "Une basse courte laisse du silence entre ses notes : en minimal, le silence fait partie du groove.",
           "check": "notes:bass",
           "length": 16,

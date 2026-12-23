@@ -27,25 +27,29 @@ data class ExportBilan(
 ) {
     /** « −8,1 LUFS intégrés · crête −1,0 dBTP »; T12-79: a file without a measured peak says so, never a bare « — ». */
     fun levelLine(): String {
+        // PARTAGE-SILENCE: a peak measured at the floor is a file without sound, not a missing measure.
+        if (truePeakDb != null && truePeakDb <= SILENT_DB) return tr("Fichier silencieux : aucun son mesuré")
         val level = lufs?.let { LoudnessTargets.format(it) } ?: "—"
-        val peak = truePeakDb?.takeIf { it > -100.0 }?.let { LoudnessTargets.format(it) }
-            ?: return tr("%s LUFS intégrés · crête non mesurée dans ce fichier", level)
-        return tr("%1\$s LUFS intégrés · crête %2\$s dBTP", level, peak)
+        val peak = truePeakDb?.let { LoudnessTargets.format(it) }
+            ?: return wholeFigures(tr("%s LUFS intégrés · crête non mesurée dans ce fichier", level))
+        return wholeFigures(tr("%1\$s LUFS intégrés · crête %2\$s dBTP", level, peak))
     }
 
     /** « M4A, 48 kHz · 2 min 38 s ». */
-    fun fileLine(): String = seconds?.let { tr("%1\$s · %2\$s", format, ExportSummary.durationLabel(it)) } ?: format
+    fun fileLine(): String = seconds?.let { tr("%1\$s · %2\$s", wholeName(format), ExportSummary.durationLabel(it)) } ?: wholeName(format)
 
     /** « Cible : Club · −8 LUFS », « Cible : aucune ». */
     fun targetLine(): String =
         if (targetLufs == null || choice == TargetChoice.OFF) tr("Cible : aucune (Volume visé désactivé)")
-        else tr("Cible : %s", LoudnessTargets.label(choice, targetLufs.toFloat()))
+        else wholeFigures(tr("Cible : %s", LoudnessTargets.label(choice, targetLufs.toFloat())))
 
     /** The loudness that is compared with the target: the whole song's, or the Drop's. */
     private val reached: Double? get() = if (wholeSong) lufs else loudLufs ?: lufs
 
     /** Why the loudness is not the target's (null when it is, within [TOLERANCE_LU], or without a target). */
-    fun whyLine(): String? {
+    fun whyLine(): String? = why()?.let(::wholeFigures)
+
+    private fun why(): String? {
         val target = targetLufs?.takeIf { choice != TargetChoice.OFF } ?: return null
         val song = lufs ?: return null
         // Under the target because louder would crush the song (decision 1A).
@@ -106,6 +110,9 @@ data class ExportBilan(
     companion object {
         /** Within this (LU) the target is reached (the export's own tolerance, host tests). */
         const val TOLERANCE_LU = 0.5
+
+        /** A true peak at or under this is silence (the meters' floor). */
+        private const val SILENT_DB = -100.0
     }
 }
 

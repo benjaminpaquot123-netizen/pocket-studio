@@ -8,7 +8,7 @@
   "Apple Music (−16)": "Apple Music(−16)",
   "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "들려야 할 것의 슬라이더는 올리고, 방해되는 것은 내리세요. '출력' 아래의 단어가 최종 음량을 판단해요: '좋음'이나 '크고 깨끗함'이면 공유할 준비 완료, '소리가 찌그러짐'이면 출력을 내리세요. '모두 보통으로 되돌리기'는 처음 음량으로 되돌려요.",
   "Tout remettre à normal": "모두 보통으로 되돌리기",
-  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », le bouton s'appelle %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "앱이 곡을 4개 트랙(드럼, 베이스, 보컬, 나머지)으로 나눠요. 곡 아래 “%1$s” (라이브러리의 “%2$s” 아래에서는 버튼 이름이 %3$s)에서 조각을 골라 패드, Live 또는 트랙에 놓으세요. 또는 Live의 Remix 칸에서 구간을 연주하세요.",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », c'est %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "앱이 곡을 4개 트랙(드럼, 베이스, 보컬, 나머지)으로 나눠요. 곡 아래 “%1$s” (라이브러리의 “%2$s” 아래에서는 버튼 이름이 %3$s)에서 조각을 골라 패드, Live 또는 트랙에 놓으세요. 또는 Live의 Remix 칸에서 구간을 연주하세요.",
   "Volume et crête : en cours de mesure, attends un instant": "볼륨과 피크: 측정 중이에요. 잠깐만 기다리세요",
   "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · 피크 측정 중: 잠깐만 기다리세요",
   "Ouvrir l'écran du réglage": "설정 화면 열기",

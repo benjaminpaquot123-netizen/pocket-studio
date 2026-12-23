@@ -12,6 +12,7 @@ import org.junit.Test
  * recipes that need a separated song (« remix_cut_thumb » ×8, DIALOG-54's « remix_project ») were non-conclusive or
  * red on a phone without one, instead of a grey light saying why; and they acted while the launch page was still up.
  */
+@com.pocketstudio.app.GardeTransverse
 class RemixRecipesV36Test {
     private val remix = RecetteRobot.RECETTES.filter { (id, r) -> id.startsWith("CMA-") || id.startsWith("DIALOG-") }
         .filterValues { "sons_Remix" in it }

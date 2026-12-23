@@ -158,9 +158,9 @@
       "steps": [
         {
           "id": "map_intro",
-          "text": "Écoute l'Intro : la 303 presque seule, le filtre fermé, puis le charley.",
+          "text": "Écoute l'Intro : la 303 et les charleys, sans kick.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:acid,hat"
         },
         {
           "id": "map_groove",

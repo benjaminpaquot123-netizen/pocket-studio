@@ -28,6 +28,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h780dp")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@com.pocketstudio.app.GardeTransverse
 class T11RTutoCrossSaidTest {
     @get:Rule
     val compose = createComposeRule()

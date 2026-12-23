@@ -148,6 +148,15 @@ fun AcidScreen(
         actions.generate()
         scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
     }
+    // T17-04: the touched step's « Accent », « Slide » and « Note » opened under the screen's edge: the page comes to them.
+    // Never while the tutorial waits for steps on the grid (it would move under the finger).
+    val marksBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val gridActions = actions.copy(selectStep = { step ->
+        actions.selectStep(step)
+        if (!(com.pocketstudio.app.tuto.TutoHints.active && !com.pocketstudio.app.tuto.TutoHints.acid.isNullOrEmpty())) {
+            scope.launch { kotlinx.coroutines.delay(150); marksBring.bringIntoView() }
+        }
+    })
     // On a tablet the line (generator and steps) on the left; the chosen step and the sound on the right.
     com.pocketstudio.ui.AdaptivePanes(modifier.testTag("acid"), first = {
         AcidTitle(simple)
@@ -174,9 +183,9 @@ fun AcidScreen(
             }
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
         }
-        StepGrid(acid, playing, currentStep, selected, actions, english, setEnglish, simple, Modifier.bringIntoViewRequester(gridBring))
+        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, Modifier.bringIntoViewRequester(gridBring))
     }, second = {
-        StepEditor(acid, selected, actions, english, simple)
+        StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring))
         record?.invoke()
         SoundCard(acid, actions, browser, recording, automated, focusKnob, onFocused, simple)
         effects?.let { com.pocketstudio.app.mixer.EffectsCard(it) }
@@ -218,7 +227,7 @@ private fun StepGrid(
         }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val chipText = if (english) "C D E" else tr("Do Ré Mi")
-            val titleRoom = maxWidth - TITLE_EXTRAS
+            val titleRoom = maxWidth - titleExtras()
             when {
                 titleFits(title, titleRoom - (textWidth(chipText, MaterialTheme.typography.labelLarge) + CHIP_EXTRAS)) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -369,7 +378,7 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
 }
 
 @Composable
-private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false) {
+private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, english: Boolean, simple: Boolean = false, marksModifier: Modifier = Modifier) {
     val s = acid.steps[index]
     val chipColors = pillColors()
     NeonCard(accent = Neon.Magenta) {
@@ -395,7 +404,7 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
             english = english,
             onPick = { pc -> actions.editStep { it.copy(note = Math.floorMod(pc - acid.root, 12), gate = true) } },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(marksModifier.testTag("acid_step_marks"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = s.gate, onClick = { actions.editStep { it.copy(gate = !it.gate) } }, label = { Text(tr("Note")) }, colors = chipColors)
             FilterChip(selected = s.accent, onClick = { actions.editStep { it.copy(accent = !it.accent, gate = true) } }, label = { Text(if (simple) tr("Plus fort") else tr("Accent")) }, colors = chipColors)
             FilterChip(selected = s.slide, onClick = { actions.editStep { it.copy(slide = !it.slide, gate = true) } }, label = { Text(if (simple) tr("Glisse") else tr("Slide")) }, colors = chipColors)
@@ -636,8 +645,16 @@ private fun NoteKeys(selected: Int, english: Boolean, onPick: (Int) -> Unit) {
     }
 }
 
-/** The section title's bar and its gap (12 dp), its chevron and « ? » (43 dp): the room a [SectionLabel] takes beside its words. */
-private val TITLE_EXTRAS = 56.dp
+/**
+ * The room a [SectionLabel] takes beside its words: its bar (3 dp), two gaps (8 dp each), its chevron (12 dp), its
+ * « ? » (28 dp), a hair of air, and what the « ? »'s ring grows by with the phone's font (HelpDot: 15 sp across, never
+ * under 18 dp). Counted short, a title a few dp too long was thought to fit and wrapped (Korean at 200 %).
+ */
+@Composable
+private fun titleExtras(): androidx.compose.ui.unit.Dp {
+    val ring = with(androidx.compose.ui.platform.LocalDensity.current) { 12.sp.toDp() } * 1.25f
+    return 60.dp + (ring - 18.dp).coerceAtLeast(0.dp)
+}
 
 /** A filter chip's padding beside its label's words (32 dp) and a hair of air. */
 private val CHIP_EXTRAS = 34.dp

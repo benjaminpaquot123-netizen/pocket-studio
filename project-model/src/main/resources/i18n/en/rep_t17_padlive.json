@@ -1,1 +1,7 @@
-{}
+{
+  "Pad %s vidé": "Pad %s cleared",
+  "Pads du pack %1$s · retiré aussi : %2$s": "Pads from the %1$s pack · also removed: %2$s",
+  "Une prise faite avec « Enregistrer ce que je joue » est sur son pad ou dans sa brique.": "A take made with “Record what I play” is on its pad or in its block.",
+  "Vider ?": "Clear?",
+  "● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique": "● REC: your set, in Song · Below: your loop, on a pad or in a block"
+}

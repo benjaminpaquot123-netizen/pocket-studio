@@ -289,7 +289,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : la batterie et l'orgue, sans la basse.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:kick,snare,open_hat,hat,perc,pad"
         },
         {
           "id": "map_montee",

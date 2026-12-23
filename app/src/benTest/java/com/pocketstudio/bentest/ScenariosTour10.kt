@@ -141,6 +141,8 @@ class ScenariosTour10(
                     // A preview (a Pad Live pad, a library sound, the Slice peak) sounds without the transport.
                     "crete" -> if (attendre(3_000) { sonde.lire().peak > 0.001f }) vu += "la pré-écoute sonne"
                         else throw Rouge("pré-écoute muette 3 s après le geste (crête ${sonde.lire().peak})")
+                    "ecoute" -> vu += ecouter(arg.substringBefore('@').toLong(), arg.substringAfter('@', ""), x0)
+                    "silence" -> vu += attendreSilence()
                     "arret" -> if (attendre(5_000) { !sonde.lire().playing }) vu += "la lecture s'arrête" else throw Rouge("la lecture tourne encore 5 s après l'arrêt")
                     "tampon0" -> tampon0 = sonde.lire().buffer
                     "tampon" -> {
@@ -384,6 +386,52 @@ class ScenariosTour10(
         return "pire bloc ${(pire * 100).toInt()} %"
     }
 
+    /**
+     * L-B1, L-R7: listens for [ms], four reads a second, and says red what a single reading misses: the song stops by
+     * itself, goes silent, jumps, drops and stays low, drops out. [mode]: « bout » for a preview (the transport never
+     * runs), « seule » for one stem alone, which may breathe but not die.
+     */
+    private fun ecouter(ms: Long, mode: String, xruns0: Int): String {
+        val lus = ArrayList<Ecoute.Lu>()
+        fun seconde() = lus.size / Ecoute.READS_PER_SECOND
+        repeat((ms / LECTURE_MS).toInt()) {
+            j.idle(LECTURE_MS)
+            val l = sonde.lire()
+            if (l.nonFinite) throw Rouge("le son contient des valeurs fausses (NaN) à ${seconde()} s d'écoute")
+            if (l.xruns > xruns0) throw Rouge("${l.xruns - xruns0} décrochage(s), entendu à ${seconde()} s d'écoute")
+            if (mode != BOUT && !l.playing) throw Rouge("la lecture s'arrête toute seule à ${seconde()} s d'écoute")
+            lus += Ecoute.Lu(System.currentTimeMillis(), l.xruns, l.cpu, l.peak, playing = true, lufs = l.lufs, drive = l.drive, lane = l.lane)
+        }
+        if (mode == SEULE) {
+            val muet = lus.takeLastWhile { Ecoute.db(it.peak) < Ecoute.SILENCE_DB }.size / Ecoute.READS_PER_SECOND
+            if (muet >= SEULE_MUETTE_S) throw Rouge("la piste seule s'éteint : plus rien pendant les $muet dernières secondes")
+        } else {
+            Ecoute.alertes(lus).firstOrNull()?.let { throw Rouge("le son ne tient pas : ${it.text()}") }
+        }
+        if (mode.isEmpty()) baisse(lus)?.let { throw Rouge(it) }
+        return "${ms / 1000} s d'écoute sans trou"
+    }
+
+    /** The last [BAISSE_S] seconds all far under the loudest one before them; null: the level holds. */
+    private fun baisse(lus: List<Ecoute.Lu>): String? {
+        val s = Ecoute.secondes(lus)
+        if (s.size <= BAISSE_S) return null
+        val avant = s.dropLast(BAISSE_S).maxOf { it.peakDb }
+        val apres = s.takeLast(BAISSE_S).maxOf { it.peakDb }
+        return if (avant - apres >= Ecoute.SAUT_DB) "le son baisse de ${(avant - apres).toInt()} dB et reste bas" else null
+    }
+
+    /** L-B2: what played is over: [CALME] quiet reads in a row (a loop's own short hole is not a stop). */
+    private fun attendreSilence(): String {
+        var calme = 0
+        repeat(CALME + SURSIS) {
+            j.idle(LECTURE_MS)
+            calme = if (Ecoute.db(sonde.lire().peak) < Ecoute.SILENCE_DB) calme + 1 else 0
+            if (calme >= CALME) return "le son s'arrête"
+        }
+        throw Rouge("le son tourne encore ${(CALME + SURSIS) * LECTURE_MS / 1000} s après l'arrêt (crête ${sonde.lire().peak})")
+    }
+
     /** « tag@ms »: a reading that waits [ms] (a screen slow to open the first time), else the usual wait. */
     private fun attente(arg: String): Pair<String, Long> {
         val m = ATTENTE.matchEntire(arg) ?: return arg to attenteMs
@@ -420,10 +468,34 @@ class ScenariosTour10(
         const val TABLETTE_DP = 600
 
         /** The gesture Benjamin does once (v21, D6): Android lets no app set the font size, the robot cannot do it. */
-        const val GESTE_POLICE = "Réglages du téléphone › Affichage › Taille de la police au maximum, puis relance ce test"
+        const val REGLAGE_POLICE = "Réglages du téléphone › Affichage › Taille de la police au maximum"
+        const val GESTE_POLICE = "$REGLAGE_POLICE, puis relance ce test"
 
         /** The grey light of a test meant for the big font, played with [echelle]: what to do to play it. */
         fun grandePolice(echelle: Float?): String = "à faire avec la grande police (police à ${echelle ?: "?"}) : $GESTE_POLICE"
+
+        /** V25-07: whether a scenario is only played with the big font (its recipe asks for it, whichever family wrote it). */
+        fun demandeGrandePolice(s: Scenarios.Scenario): Boolean =
+            s.geste.orEmpty().substringAfter('|').split(';').any { it.trim() == "grand" }
+
+        /** V25-07: the checklist's controls Benjamin judges himself with the big font (the robot never plays them). */
+        private val AVEC_TES_YEUX: List<Recette.Controle>
+            get() = RecetteReprise.CONTROLES.filter { it.id !in RecetteRobot.RECETTES && "grande police" in it.geste }
+
+        /**
+         * V25-07: what the robot says before it starts when the phone's font ([echelle]) is too small: every test of [ids]
+         * (null: all of them, and the checklist's own) that would end grey for it, and the setting. Null: nothing to say.
+         */
+        fun annoncePolice(echelle: Float?, ids: Set<String>? = null): String? {
+            if (echelle != null && echelle >= GRANDE_POLICE) return null
+            val tests = Scenarios.TOUTES.filter { (ids == null || it.id in ids) && demandeGrandePolice(it) }.distinctBy { it.id }
+            if (tests.isEmpty()) return null
+            val yeux = if (ids == null) AVEC_TES_YEUX else emptyList()
+            return "Ces tests demandent la grande police ; avec ta police actuelle, ils resteront gris :\n" +
+                tests.joinToString("\n") { "• " + Scenarios.phrase(Scenarios.clair(it.label)) } +
+                (if (yeux.isEmpty()) "" else "\nEt dans la recette, à juger toi-même :\n" + yeux.joinToString("\n") { "• " + it.geste }) +
+                "\nPour les jouer : $REGLAGE_POLICE, puis reviens ici."
+        }
         private val PARTIE = Regex("part_(?:open|play)_(\\d+)")
         private val ATTENTE = Regex("(.+)@(\\d+)")
         private val GROUPE = Regex("song_section_open_(\\d+)")
@@ -435,13 +507,25 @@ class ScenariosTour10(
         /** The last pad's peak may be lower than its loudest neighbour's, not under this share of it. */
         private const val PAD_RAPPORT = 0.25f
 
+        /** One read of a listening ([ecouter], [attendreSilence]). */
+        private const val LECTURE_MS = 1_000L / Ecoute.READS_PER_SECOND
+        private const val BOUT = "bout"
+        private const val SEULE = "seule"
+        /** A stem alone that says nothing this long up to the end is dead, not breathing (seconds). */
+        private const val SEULE_MUETTE_S = 6
+        /** How long the end stays low to be a drop, not a quiet bar (seconds). */
+        private const val BAISSE_S = 4
+        /** Quiet reads that make a stop, and the reads left before them for what still rings. */
+        private const val CALME = 2 * Ecoute.READS_PER_SECOND
+        private const val SURSIS = 5 * Ecoute.READS_PER_SECOND
+
         /** The recipe's steps (a test checks every recipe uses only these). */
         val OPS = setOf(
             "grand", "tablette", "fr", "studio", "choix", "simple", "tap", "tapsi", "long", "unde", "pause", "paysage", "debout", "retour",
             "jouer", "arreter", "jouerarreter", "charge", "propre", "sonne", "crete", "arret", "tampon0", "tampon", "scen", "cretes",
             "vu", "pasvu", "vuexp", "pasvuexp", "seules", "memo", "change", "egal", "sansmots",
             "lit", "paslit", "texte", "saisir", "pos", "fixe", "coche", "pascoche", "projet", "memoprojet", "parties", "changeprojet", "egalprojet", "grissi", "grissans",
-            "consigne", "compte", "tapexpsans",
+            "consigne", "compte", "tapexpsans", "ecoute", "silence",
         )
 
         private fun ctrl(code: String, suffixe: String, label: String, oracle: String, estimeS: Int, recette: String) = Scenario(

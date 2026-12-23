@@ -4,6 +4,7 @@ import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.Cuts
 import com.pocketstudio.model.SongCuts
+import com.pocketstudio.model.StemCuts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -106,5 +107,46 @@ class C18t09CutModelTest {
     fun theFirstPieceIsOnTheBeatsWhenTheFirstBeatComesLate() {
         val p = placed(0.3)
         assertEquals("starts at ${p.start}, the first beat at 14400", 0L, Math.floorMod(p.start - 14_400L, 24_000L))
+    }
+
+    /** C18-remix-07: « ↶ défait ce que je vois »: a cut made in « Phrases » is not undone unseen behind « Un bout ». */
+    @Test
+    fun undoingACutFromOnePieceShowsThePiecesAgain() {
+        val m = ticked()
+        val before = m.pieces.size
+        m.cursor = 30 * oneBeat
+        assertTrue(m.cutHere())
+        m.mode = AutoCut.Selection
+        m.undo()
+        assertEquals("the cut is undone", before, m.pieces.size)
+        assertFalse("the pieces it changed are not shown", m.single)
+    }
+
+    /** C18-remix-07: the same when the passage of the stem cut is the one followed on another stem: the cut's stem is shown. */
+    @Test
+    fun undoingACutFromAFollowedPassageShowsTheStemItWasMadeOn() {
+        val m = ticked()
+        val on = m.stem
+        val before = m.pieces.size
+        m.cursor = 30 * oneBeat
+        assertTrue(m.cutHere())
+        m.mode = AutoCut.Selection
+        m.ensureSpan()
+        m.switchStem(if (on == 0) 1 else 0)
+        m.undo()
+        assertEquals("the stem of the cut is shown", on, m.stem)
+        assertFalse("its pieces are shown", m.single)
+        assertEquals("the cut is undone", before, m.pieces.size)
+    }
+
+    /** C18-remix-08: a loop shortened by a new auto cut beside it no longer says loop, unless whole beats are left. */
+    @Test
+    fun aLoopShortenedByANewAutoCutNoLongerSaysLoop() {
+        val cuts = SongCuts("song", listOf(StemCuts(3, listOf(CutPiece(0, 8 * oneBeat, loop = true)), auto = "Phrases")))
+        val m = CutModel("song", 48_000L * 60, 120.0, 0.0, cuts, mode = AutoCut.Phrases)
+        val from = 5 * oneBeat + 7_000
+        assertTrue(m.applyAuto(AutoCut.Attacks, from, 10 * oneBeat, listOf(from until 10 * oneBeat)))
+        assertEquals(from, m.pieces[0].end)
+        assertFalse("${m.pieces[0]}", m.pieces[0].loop)
     }
 }

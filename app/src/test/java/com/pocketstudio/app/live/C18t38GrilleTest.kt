@@ -150,6 +150,7 @@ class C18t38GrilleTest {
         val song = com.pocketstudio.app.nav.acidTechnoSong()
         var p by mutableStateOf(song)
         val wrong = mutableListOf<String>()
+        val hidden = mutableSetOf<String>()
         compose.setContent {
             key(visit) { PocketStudioTheme { LiveScreen(LiveScreenUi(p, LiveState.on(0), clock = 3, playing = true, reducedMotion = true), LiveActions(), initialTab = LivePanelTab.Effets) } }
         }
@@ -160,7 +161,8 @@ class C18t38GrilleTest {
                 visit++
                 compose.waitForIdle()
                 val shown = there("live_quantum")
-                if (l == com.pocketstudio.model.i18n.Lang.FR && !shown) wrong += "fr: hidden"
+                if (!shown) hidden += l.code
+                if (there("live_cases_more")) wrong += "${l.code}: « Cases » squeezes the panel"
                 for ((bars, fine) in listOf(1 to 0, 2 to 0, 4 to 0, 1 to LiveSlots.QUANTUM_BEAT, 1 to LiveSlots.QUANTUM_HALF_BAR)) {
                     p = song.copy(liveQuantum = bars, liveQuantumFine = fine)
                     compose.waitForIdle()
@@ -173,6 +175,7 @@ class C18t38GrilleTest {
             }
         } finally { com.pocketstudio.model.i18n.I18n.lang = com.pocketstudio.model.i18n.Lang.FR }
         assertEquals(emptyList<String>(), wrong)
+        assertEquals("only where « La prise » takes two lines", setOf("de", "es", "nl", "id"), hidden)
     }
 
     private fun rowFWholeInEveryLanguage(p: Project = one.copy(scenes = List(6) { Scene() }).sanitized()) {

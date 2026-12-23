@@ -92,6 +92,7 @@ LiveScreenTest#fullScreenFoldsThePanelAndATabOpensItAgain exigeait que le pannea
   liste) : « Basse arrêtée : relance-la depuis la colonne Acide. », à retirer des 14 langues. Les 7 autres sont
   d'autres lots : 5 dans `home.json`, 1 dans `record.json`, 1 dans `ultra1_export.json`.
 - Garde transverse : rouge pour ces clés orphelines et pour Tour8KeyboardBigFontTest#phone360At200, rouge hérité.
+- Sur `5acc5cb7` : garde 48 classes, 754 tests ; passage large Live et CaptureMatrix, 1714 tests, 0 rouge.
 - Vu et corrigé en route : le badge grandissait la barre et le bas du panneau passait dans son fondu (ScreenScanTest :
   liveFx, liveRec, liveRecDone) ; la rangée F disparaissait dans 7 langues, où la ligne du haut en prend deux, et
   dans d'autres encore avec un morceau.

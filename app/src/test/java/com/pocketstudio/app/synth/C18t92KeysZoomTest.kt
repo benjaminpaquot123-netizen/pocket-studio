@@ -37,7 +37,10 @@ class C18t92KeysZoomTest {
     private val h = AppHarness(compose)
 
     @After
-    fun end() = h.finish()
+    fun end() {
+        org.robolectric.RuntimeEnvironment.setFontScale(1f)
+        h.finish()
+    }
 
     private fun bounds(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).getUnclippedBoundsInRoot()
 
@@ -80,6 +83,14 @@ class C18t92KeysZoomTest {
     @Test
     @Config(qualifiers = "w360dp-h740dp-xhdpi")
     fun theWholeKeyIsAboveTheTabsAt130OnAShortScreen() = wholeAndPlayable(1.3f)
+
+    /** What must not change: the phone's own big letters put the keys first, the app's size at 85 % too. */
+    @Test
+    fun thePhonesBigLettersStillPutTheKeysFirstAt85() {
+        org.robolectric.RuntimeEnvironment.setFontScale(1.3f)
+        wholeAndPlayable(0.85f)
+        assertTrue("the keys come first", there("synth_keys_first"))
+    }
 
     /** What must not change: at 100 % the keyboard's card keeps its order (its keys inside it, not first). */
     @Test

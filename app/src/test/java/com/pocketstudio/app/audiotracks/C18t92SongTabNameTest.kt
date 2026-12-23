@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.pocketstudio.app.audit.CutWords
 import com.pocketstudio.app.nav.AppHarness
+import com.pocketstudio.app.oneMore
 import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.i18n.Lang
@@ -78,6 +79,39 @@ class C18t92SongTabNameTest {
         voicePage(Lang.FR)
     }
 
+    /** The latency tip under the tracks: the Mode simple has no « Plus » tab, the way there is ⋮ › Réglages › Latence. */
+    private fun latencyTip(lang: Lang) {
+        voicePage(lang)
+        val page = texts("audio_tracks")
+        val way = "${tr("Réglages")} › ${tr("Latence")}"
+        assertTrue("the page says « $way »: $page", page.any { way in it })
+        assertFalse("no « Plus › »: $page", page.any { "${tr("Plus")} ›" in it })
+        compose.onNode(hasText(way, substring = true), useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        val cut = CutWords.under(compose, "audio_tracks").filter { way in it.text }
+        assertTrue("read whole: $cut", cut.isEmpty())
+    }
+
+    @Test fun theLatencyTipNamesTheWayOfTheModeSimple() = latencyTip(Lang.FR)
+
+    @Test fun theLatencyTipInEnglishToo() = latencyTip(Lang.EN)
+
+    @Test
+    fun theLatencyTipIsWholeAt200() {
+        RuntimeEnvironment.setFontScale(2f)
+        latencyTip(Lang.FR)
+    }
+
+    /** The way the tip names, walked: Réglages holds a « Latence » button in the Mode simple. */
+    @Test
+    fun theWayOfTheTipExists() {
+        h.start(simple = true) { }
+        compose.onNodeWithTag(compose.oneMore()).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("tool_Reglages").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(tr("Latence") in texts("settings_page_Latence"))
+    }
+
     /** What must not change: the full app has a « Structure » tab, its words stay. */
     @Test
     fun theFullAppKeepsStructure() {
@@ -86,5 +120,6 @@ class C18t92SongTabNameTest {
         compose.setContent { PocketStudioTheme { AudioTracksScreen(AudioTracksUi(listOf(AudioTrack(0, "Voix"))), AudioTracksActions()) } }
         compose.waitForIdle()
         assertTrue("${texts("audio_target")}", texts("audio_target").any { "Structure" in it })
+        assertTrue("${texts("audio_tracks")}", texts("audio_tracks").any { "Plus › Latence" in it })
     }
 }

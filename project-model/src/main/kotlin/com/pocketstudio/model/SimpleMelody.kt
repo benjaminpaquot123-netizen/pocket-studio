@@ -24,7 +24,8 @@ object SimpleMelody {
             ?: return null
         val id = next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id
         val t = next.track(id)
-        val steps = t.notes.steps
+        // C18-rythme-139: no longer than the part shown (the first track added has 16 steps, more than a 3/4 bar).
+        val steps = p.currentSceneContent().emptyClip(t.notes.steps).steps
         val ch = InstrumentTrack.mixerChannel(id)
         return next.withTrack(t.copy(name = NAME, notes = NoteClip(steps = steps), followChords = false))
             .copy(

@@ -5,8 +5,8 @@ package com.pocketstudio.model
  *
  * Consecutive edits with the same [coalesceKey] made within [coalesceWindowMs] merge into one
  * step, so dragging a slider is undone in one go instead of a hundred. Several keys taking turns (two
- * knobs turned together, a knob and the curve it draws) are one gesture too: two steps at most, however
- * long it lasts (lot C18T-61, C18-rythme-158 and C18-rythme-445).
+ * knobs turned together, a knob and the curve it draws) are one gesture too: two steps, however long it
+ * lasts, as soon as its first knob moves again (lot C18T-61, C18-rythme-158 and C18-rythme-445).
  */
 class History<T>(initial: T, private val coalesceWindowMs: Long = 600) {
     var current: T = initial
@@ -16,19 +16,19 @@ class History<T>(initial: T, private val coalesceWindowMs: Long = 600) {
     private val undoStack = ArrayDeque<Pair<T, Any?>>()
     private val redoStack = ArrayDeque<Pair<T, Any?>>()
 
-    /** The gesture going on: each of its keys, and when it was last pushed. */
-    private val gesture = HashMap<String, Long>()
+    /** The gesture going on: each of its keys, when it was last pushed and the depth of the step it went into. */
+    private val gesture = HashMap<String, Pair<Long, Int>>()
 
     /** The step on top is one without a key, made in the middle of the gesture (its curve's birth, a button touched). */
     private var asideOnTop = false
 
-    /** Just above such a step, the first step of this new key (null: none). See [push]. */
-    private var keyAboveAside: String? = null
+    /** The gesture never folds the steps up to this depth: its first one, or a button touched since. */
+    private var floor = 0
 
     private fun endGesture() {
         gesture.clear()
         asideOnTop = false
-        keyAboveAside = null
+        floor = 0
     }
 
     /** The tag of the step the last [undo] or [redo] went through (null: none, or untagged). */
@@ -52,15 +52,19 @@ class History<T>(initial: T, private val coalesceWindowMs: Long = 600) {
      */
     fun push(next: T, coalesceKey: String? = null, nowMs: Long = System.currentTimeMillis(), tag: Any? = null): Boolean {
         if (next == current) return false
-        val known = coalesceKey != null && canUndo && gesture[coalesceKey]?.let { nowMs - it <= coalesceWindowMs } == true
-        if (known && keyAboveAside != null && keyAboveAside != coalesceKey) {
-            // A knob's first move makes its curve: knob, curve (no key), first point (a new key), then the knob again.
-            // The curve and all that follows are one step.
-            undoStack.removeLast()
-            keyAboveAside = null
+        fun live(at: Long) = nowMs - at <= coalesceWindowMs
+        val mine = coalesceKey?.let { gesture[it] }?.takeIf { canUndo && live(it.first) }
+        // A button touched while a knob is held keeps a step of its own: the knob goes on in the next one.
+        val merge = mine != null && !asideOnTop
+        if (merge) {
+            // The knob goes on after steps of other keys (a second knob, its curve and that curve's birth): all of them
+            // are one gesture with it, one step above the gesture's first.
+            val depth = maxOf(floor + 1, mine!!.second)
+            if (undoStack.size > depth) {
+                while (undoStack.size > depth) undoStack.removeLast()
+                gesture.entries.forEach { it.setValue(it.value.first to minOf(it.value.second, depth)) }
+            }
         }
-        // A button touched while one knob is held keeps a step of its own: the knob goes on in the next one.
-        val merge = known && !asideOnTop
         if (merge && undoStack.last().first == next) {
             // The burst came back to where it started (a gesture taken back): no step left to undo.
             undoStack.removeLast()
@@ -69,18 +73,25 @@ class History<T>(initial: T, private val coalesceWindowMs: Long = 600) {
             endGesture()
             return true
         }
+        val going = gesture.values.any { live(it.first) }
+        if (coalesceKey == null) {
+            val during = tag == null && !asideOnTop && going
+            if (!during) endGesture()
+            asideOnTop = during
+        } else {
+            if (!going) endGesture()
+            // The knob's next step after a button: that button's step, below, stays.
+            if (asideOnTop && mine != null) floor = undoStack.size
+            asideOnTop = false
+        }
         if (!merge) undoStack.addLast(current to tag)
         current = next
         redoStack.clear()
-        if (coalesceKey == null) {
-            val during = tag == null && !asideOnTop && gesture.values.any { nowMs - it <= coalesceWindowMs }
-            if (!during) endGesture()
-            asideOnTop = during
-            keyAboveAside = null
-        } else {
-            if (!merge) keyAboveAside = coalesceKey.takeIf { asideOnTop && !known }
-            asideOnTop = false
-            gesture[coalesceKey] = nowMs
+        if (coalesceKey != null) {
+            // The gesture's first step stays; so does a tagged one, and what is below it.
+            if (gesture.isEmpty()) floor = undoStack.size
+            else if (!merge && tag != null) floor = undoStack.size - 1
+            gesture[coalesceKey] = nowMs to undoStack.size
         }
         return true
     }

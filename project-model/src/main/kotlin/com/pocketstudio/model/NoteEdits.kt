@@ -145,16 +145,17 @@ object NoteEdits {
     /**
      * Phase 37: [selection] as a [NoteClipboard] shared by every track and part: each note's place
      * from the start of the first bar it touches ([barTicks] long), so a paste on a bar keeps where
-     * the notes fall in it. Its bars are the ones its notes start in: a last note ringing on past the
-     * bar line does not make one more (lot C18T-61, C18-rythme-156).
+     * the notes fall in it. Its bars are the ones its notes start in or hold to their end: a last note
+     * ringing on a little past the bar line does not make one more (lot C18T-61, C18-rythme-156).
      */
     fun toClipboard(selection: Set<Note>, barTicks: Int, from: String = ""): NoteClipboard? {
         if (selection.isEmpty() || barTicks <= 0) return null
         val firstBar = selection.minOf { it.start } / barTicks
         val origin = firstBar * barTicks
-        val last = selection.maxOf { it.start }
+        val started = (selection.maxOf { it.start } - origin) / barTicks + 1
+        val held = (selection.maxOf { it.end } - origin) / barTicks
         val notes = selection.map { it.copy(start = it.start - origin, played = null) }.sortedWith(compareBy({ it.start }, { it.pitch }))
-        return NoteClipboard(notes, (last - origin) / barTicks + 1, firstBar, from)
+        return NoteClipboard(notes, maxOf(started, held), firstBar, from)
     }
 
     /** The notes starting in bar [bar] ([barTicks] long) of [clip]. */

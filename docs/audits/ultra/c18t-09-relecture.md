@@ -1,35 +1,44 @@
 # Relecture C18T-09
-relu : 377e76c25e56dd86d68673b37cd1a7166b9d8952
+relu : 359a0d6223274685fd5e474470edb98f8eb4859e
 
-Relecture du code seulement : aucun test ni Gradle lancé, aucun résultat de test constaté.
+Lecture seule : aucun test ni compilation lancés. Les constats viennent de la lecture du code et des tests. Les numéros de ligne sont ceux de la tête relue.
 
 ## Les 13 phrases
-1. C18-remix-02 : tenue. Au-delà de 64 bouts, rien ne change et l'écran le dit.
-2. C18-remix-01 : tenue. L'écran dit jusqu'où « Mesures » a coupé et pourquoi (voir défaut 4).
-3. C18-remix-109 : tenue. Temps entiers, jamais sur le voisin, sinon refus dit.
-4. C18-remix-150 : tenue. Une mesure au moins, départ sur un temps.
-5. C18-remix-06 : tenue. Pas de miette, refus dit.
-6. C18-remix-07 : tenue pour les bouts et la piste (voir défaut 2 pour le mot du menu).
-7. C18-remix-03 : tenue.
-8. C18-remix-04 : tenue.
-9. C18-remix-107 : tenue.
-10. C18-remix-08 : tenue. La marque « boucle » tombe si la durée n'est plus en temps entiers.
-11. C18-remix-05 : tenue.
-12. C18-remix-64 : tenue.
-13. V1-158 : NON tenue. Toucher la courbe coche encore le bout ; écrit comme non pris dans la décision, à trancher par le chef.
+
+1. C18-remix-02 : tenue. `Cuts.roomFor` compte avant de poser ; au-delà de 64, rien ne change et l'écran le dit.
+2. C18-remix-01 : tenue. La coupe s'arrête toujours à 64, mais l'écran dit où et pourquoi, au premier passage comme à la demande.
+3. C18-remix-109 : tenue. La boucle prend 1, 2, 4, 8, 16 ou 32 temps qui tiennent entre les voisins ; sinon rien ne bouge et l'écran le dit.
+4. C18-remix-150 : tenue, sauf chanson très courte (dit dans le rapport).
+5. C18-remix-06 : tenue. Le bord va sur l'aimant, sinon sur le temps, sinon sous la tête, toujours dans le bout ; sinon refus dit.
+6. C18-remix-07 : tenue dans les cas courants (autre piste, « Un bout » contre bouts). Un chemin rare reste invisible (défaut 2).
+7. C18-remix-03 : tenue. À 64 bouts, le refus est dit.
+8. C18-remix-04 : tenue. La coupe reste dans le bout sous la tête, ou l'écran dit pourquoi non.
+9. C18-remix-107 : tenue. « Enlever » lit exactement les coches montrées. Mais une coche peut apparaître seule pendant un glissement (défaut 1).
+10. C18-remix-08 : tenue. Début, Fin et ligne glissée passent tous par `Cuts.trueLoops`.
+11. C18-remix-05 : tenue. Dans un vide, l'écran le dit.
+12. C18-remix-64 : tenue. Après ↶, les coches revenues sont celles qu'« Enlever » prend.
+13. V1-158 : non tenue, non prise, et le rapport le dit. `CutF50Test#aTouchOnAPhraseChoosesItAndLightsThePads` exige bien le contraire et n'est pas dans la liste du lot. Au chef de trancher.
+
+## Avis sur le rapport
+
+- États : justes (12 « tenté », 1 « non pris »). Tous les tests nommés existent.
+- Fichiers : tous dans la liste permise. Les deux dossiers `i18n/` s'expliquent par le commit des zones. `RemixLeftThumbSeatTest` est bien inchangé au total.
+- Bases : `origin/eq/paquet-47`, telle que connue de cette machine, est toujours à ad557a3e.
+- Restes : ceux que j'ai pu recouper dans le code sont vrais. Il manque les défauts 1 et 2 ci-dessous.
+- Deux inexactitudes : une preuve de C18-remix-08 ne prouve rien (défaut 3), et « chacun des messages » n'en liste que cinq sur six (défaut 4).
+- Non constaté : les résultats annoncés (56 classes, 424 classes, garde transverse, captures regardées) et les rouges avant correction. L'historique montre seulement des commits « rouge » puis « vert » dans le bon ordre.
+- Traductions : les 14 langues ont les six textes, avec les bons emplacements de nombres. Je n'y ai pas vu de contresens.
 
 ## Défauts
-Chemins : `remix/` = `app/src/main/java/com/pocketstudio/app/remix/`.
-1. gêne, `remix/CutWave.kt:268-271` (`choosePieceAt`) avec `CutModel.kt:393` (`remove`) : V1-158 non tenue. Scénario : toucher les bouts 3, 7 puis 5 pour écouter, puis « Enlever » : les trois partent (avant ce lot, seul le 5). Ils sont montrés cochés et ↶ les rend. La décision le dit.
-2. gêne, `remix/CutModel.kt:661` (`undo`) et `CutScreen.kt` (`pick`) : `pick` change le menu avant que `pushUndo` ne le note. Scénario : « Phrases », puis « Attaques » accepté, puis ↶ : les bouts redeviennent ceux de Phrases, le menu dit encore « Attaques ». Existait avant le lot, mais le refus, lui, remet le menu juste.
-3. détail, `remix/CutScreen.kt` (`autoCut`, `found.isEmpty()` et `found == null`) : rien n'est changé, mais le menu garde le nouveau mode. Même incohérence avec le refus. Existait avant.
-4. détail, `SongCuts.kt` (`replaceIn`) : « Mesures » sur toute une longue chanson s'arrête à 64 bouts et enlève aussi les anciens bouts placés après l'arrêt ; le message ne dit que « Coupé jusqu'à … ». ↶ les rend. Existait avant.
-5. détail, `remix/CutScreen.kt` (`autoCut`, `model.mode = model.auto`) : le menu reste actif pendant la recherche. Scénario : choisir « Attaques », puis « Un bout » avant la fin ; si la coupe est refusée, l'écran quitte « Un bout » tout seul. Même garde à ajouter : ne remettre le menu que s'il vaut encore le mode demandé.
-6. détail, `C18t09CutToolsTest.kt:300` : le test du refus part de « Phrases » ; il ne couvre ni le départ de « Un bout » ni le cas 5.
 
-## Points regardés, sans défaut
-- Retour du menu après un refus, depuis les bouts : juste (`model.auto` = ce qui a fait les bouts présents). Depuis « Un bout », le menu montre les bouts, pas « Un bout » : cohérent avec le message qui demande d'en enlever.
-- `takeBack` : efface le message, et n'arrête le son que si la piste change.
-- Architecture : pas de nouveau chemin d'annulation. Fichiers : tous dans la liste. Traductions : 14 langues relues, justes, jokers présents.
+1. **gêne** : `CutModel.kt:636` et `:322`, `moveTo` et `keepChoice` : glisser une ligne peut cocher le bout voisin pour de bon, et « Enlever » le prend désormais.
+   Scénario : bout A de 0 à 8 temps, coché ; bout B de 8 à 9 temps, non coché. Je glisse la ligne commune jusqu'au temps 5 : B devient fait surtout de l'ancien A, il se coche. Je ramène la ligne au temps 8 sans lever le doigt : B reste coché. « Enlever » retire A et B. Avant ce lot, B ne partait pas. La coche se voit et ↶ rend les bouts. La coche qui déborde existait déjà ; c'est son effet sur « Enlever » qui est neuf. Piste : calculer les coches du glissement depuis celles du départ. Absent du rapport.
+2. **détail** : `CutModel.kt:661`, `undo` : un chemin rare où ↶ défait sans que rien ne bouge à l'écran.
+   Scénario : dans « Un bout », je déplace « Début » de la batterie ; je passe en « Mesures », je vais sur la voix, je reviens à « Un bout », puis je retourne sur la batterie : elle montre le passage de la voix, qui suit. ↶ remet l'ancien bout de la batterie, caché dessous ; l'écran garde le passage de la voix. Déduit du code, pas joué. Absent du rapport.
+3. **détail** : `C18t09CutModelTest.kt:160`, `aLoopShortenedByANewAutoCutNoLongerSaysLoop` : ce test ne prouve pas la correction. `Cuts.replaceIn` retirait déjà la marque « boucle » d'un bout raccourci avant le lot (`copy(end = from, loop = false)` à la base) : il devait donc être vert d'emblée. Son commentaire (« unless whole beats are left ») est faux aussi : la marque part toujours. C18-remix-08 garde une vraie preuve : `aLoopWhoseEndIsMovedOffTheBeatNoLongerSaysLoop`.
+4. **détail** : `docs/audits/ultra/c18t-09-rapport.md:62` : « chacun des messages » est suivi de cinq messages ; il en existe six. Celui de la boucle sans place n'a ni capture annoncée ni test.
+5. **détail** : `C18t09CutToolsTest.kt:101,182,194,203,212,222` : plusieurs tests acceptent n'importe quel message (`|| said()`), donc un mauvais texte passerait. Déjà dit dans le rapport.
+
+Les restes déjà écrits dans le rapport (menu qui change tout seul après un refus tardif, menu décalé après ↶, « Coupé jusqu'à … » à tort sur 64 bouts faits à la main) sont au plus des gênes ou des détails ; aucun ne perd de bout sans ↶.
 
 Verdict : 0 bloquant, 0 grave

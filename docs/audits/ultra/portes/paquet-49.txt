@@ -150,3 +150,12 @@ filtre: rep t17-feuilles *TutoReadabilityBudgetTest
 filtre: rep t17-feuilles *TutoLot4Test
 filtre: rep t17-feuilles *Coquille2SeatTest
 filtre: rep t17-feuilles *SceneInfoTest
+zone: rep t17-sons 812299c74e8ee6f37bb8ecf625bc711308c9ba3c
+filtre: rep t17-sons *RepT17Sons*
+filtre: rep t17-sons *RepAssistant*
+filtre: rep t17-sons *L35WizardFoldsTest
+filtre: rep t17-sons *TrackSoundNameTest
+filtre: rep t17-sons *MyPiecesFolderFirstTest
+filtre: rep t17-sons *CountWordsTest
+filtre: rep t17-sons *SoundSearchWordsTest
+filtre: rep t17-sons *RepApprootPresetStarsTest

@@ -420,6 +420,44 @@ lot deux "$now" src/deux.txt
 move un src/j.txt; move deux src/j.txt
 git checkout -q eq/tour-9-un; git mv src/j.txt src/i18n.txt; git commit -q -m "back in un"; git checkout -q fx-int
 check "copie: a renaming alone, undone by one: refused" 1 "« src/j.txt »" tour-9
+# A copy undone in any way: the merge would bring it back without a word.
+at() { # <zone> <sed script> …: one commit per script, on the only file src/i18n.txt or src/j.txt of the lot
+  local z="$1" x f; shift; git checkout -q "eq/tour-9-$z"
+  for x in "$@"; do f=src/i18n.txt; [ -f "$f" ] || f=src/j.txt; sed -i "$x" "$f"; git add "$f"; git commit -q -m "$x in $z"; done
+  git checkout -q fx-int
+}
+twins() { # two lots that each add « C » to lines 10 and 20, in one commit
+  wipe
+  lot zones "$now" src/zones.txt; git checkout -q eq/tour-9-zones; sed -i '10s/$/ C/;20s/$/ C/' src/i18n.txt; git add src/i18n.txt; git commit -q -m "C"; git checkout -q fx-int
+  copy un zones
+  copy deux zones
+  git branch -q -D eq/tour-9-zones
+}
+twins; at un '12s/$/ un/' '10s/ C//;20s/ C//'
+check "copie: undone after a change next to it: refused" 1 "« src/i18n.txt »" tour-9
+twins; at un '10s/ C//' '20s/ C//'
+check "copie: undone in two commits: refused" 1 "« src/i18n.txt »" tour-9
+twins; at un '10s/ C//;30s/$/ un/'
+check "copie: undone in part, among other changes: refused" 1 "« src/i18n.txt »" tour-9
+check "copie: the same, asked for the other lot" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
+twins; move un src/j.txt; at un '10s/ C//;20s/ C//'
+check "copie: undone after a renaming: refused" 1 "touchent « src/" tour-9
+twins
+git branch -q cote fx-int; git checkout -q cote; echo side > src/side.txt; git add src/side.txt; git commit -q -m side
+git checkout -q eq/tour-9-un; git merge -q --no-ff --no-commit cote > /dev/null 2>&1; sed -i '10s/ C//' src/i18n.txt; git add src/i18n.txt; git commit -q -m merge
+git checkout -q fx-int; git branch -q -D cote
+check "copie: undone inside a merge: refused" 1 "« src/i18n.txt »" tour-9
+twins; at un '30s/$/ un/' '5s/$/ un/'
+check "copie: the copy kept, other lines changed by one: accepted" 0 "aucun fichier commun" tour-9
+fake="$(mktemp -d)"
+printf '#!/bin/sh\ncase " $* " in *" merge-tree "*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
+PATH="$fake:$PATH" check "copie: git merge-tree fails: not accepted" 2 "impossible de comparer" tour-9
+rm -rf "$fake"
+# A relay that holds only the copy, on a lot that changes the file its own way.
+twins; at un '30s/$/ un/'
+git branch -q eq/tour-9-bas fx-int; at bas '2s/$/ bas/'
+git branch -q -D eq/tour-9-trois 2> /dev/null; git branch -q eq/tour-9-trois eq/tour-9-bas; copy trois deux; git branch -q -D eq/tour-9-deux
+check "copie: a relay with the copy, its first lot changes the file too: refused" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-trois
 # A submodule moved by both lots: git holds no text for it.
 module() { # <zone> <commit>
   git checkout -q "eq/tour-9-$1"; git update-index --add --cacheinfo "160000,$2,src/module"; git commit -q -m "module in $1"; git checkout -q fx-int

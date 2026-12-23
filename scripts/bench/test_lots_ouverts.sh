@@ -204,6 +204,98 @@ on un src/f.txt
 take trois un
 on deux src/d.txt
 check "review 5: the last lot merged the first one: the middle lot is told to merge the first one" 1 "si eq/tour-9-deux est parti de eq/tour-9-un, fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9 --branche eq/tour-9-deux
+# BANC-LOTS-01: two lots that carry the same change, copied into two commits, are no conflict; two lots that change the
+# same file each its own way are still refused.
+copy() { # <zone> <zone it copies> …: this lot carries its own copy (another commit) of the head commit of the other one
+  local zone="$1" o; shift
+  git rev-parse -q --verify "eq/tour-9-$zone" > /dev/null || git branch -q "eq/tour-9-$zone" fx-int
+  git checkout -q "eq/tour-9-$zone"
+  for o in "$@"; do git cherry-pick "eq/tour-9-$o" > /dev/null 2>&1; git commit -q --amend -m "copy of $o in $zone"; done
+  git checkout -q fx-int
+}
+write() { # <zone> <file> <text>: one more commit, the file now holds this text
+  git checkout -q "eq/tour-9-$1"; printf "$3" > "$2"; git add "$2"; git commit -q -m "write $2 in $1"; git checkout -q fx-int
+}
+seq 1 40 > src/i18n.txt; printf 'un\0deux' > src/image.bin; printf 'if a:\n  b\nc\n' > src/marge.txt
+git add src/i18n.txt src/image.bin src/marge.txt; git commit -q -m "more base files"
+edit() { # <zone> <line number>: one more commit, this line of src/i18n.txt changed by this lot
+  git checkout -q "eq/tour-9-$1"; sed -i "$2s/\$/ $1/" src/i18n.txt; git add src/i18n.txt; git commit -q -m "line $2 in $1"; git checkout -q fx-int
+}
+wipe
+lot zones "$now" src/i18n.txt src/zones.txt
+copy un zones
+copy deux zones
+git branch -q -D eq/tour-9-zones
+if [ "$(git rev-parse eq/tour-9-un)" != "$(git rev-parse eq/tour-9-deux)" ]; then echo "vert  copie: the two copies are two commits"
+else reds=$((reds + 1)); echo "ROUGE copie: the two copies are one commit"; fi
+check "copie: the same change copied in two lots: accepted" 0 "aucun fichier commun entre les 2 lot(s)" tour-9
+check "copie: the same, asked for one of them" 0 "aucun fichier commun" tour-9 --branche eq/tour-9-un
+check "copie: the file stays held for a new lot" 1 "« src/i18n.txt »" tour-9 --libres src/i18n.txt
+edit un 3
+check "copie: one of the two changes the file besides: accepted" 0 "aucun fichier commun" tour-9
+check "copie: the same, asked for the other one" 0 "aucun fichier commun" tour-9 --branche eq/tour-9-deux
+edit deux 20
+check "copie: each changes the file besides: refused" 1 "« src/i18n.txt » : eq/tour-9-deux et eq/tour-9-un" tour-9
+check "copie: the same, asked for one of them" 1 "« src/i18n.txt » : eq/tour-9-deux et eq/tour-9-un" tour-9 --branche eq/tour-9-un
+wipe
+lot zones "$now" src/a-copie.txt
+copy un zones
+copy deux zones
+git branch -q -D eq/tour-9-zones
+on un src/z.txt
+on deux src/z.txt
+check "copie: a real conflict behind a copied file is still found" 1 "« src/z.txt »" tour-9
+# The same change of one file, in commits that differ elsewhere.
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+for z in un deux; do
+  git checkout -q "eq/tour-9-$z"; sed -i '5s/$/ zones/' src/i18n.txt; echo "$z" >> "src/$z.txt"
+  git add src/i18n.txt "src/$z.txt"; git commit -q -m "zones, and $z"; git checkout -q fx-int
+done
+check "copie: the same change of this file in two different commits: accepted" 0 "aucun fichier commun" tour-9
+# Nearly the same is not the same: margins, a binary file, a file's mode.
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+write un src/marge.txt 'if a:\n  b\n  c\n'
+write deux src/marge.txt 'if a:\n  b\n    c\n'
+check "copie: two changes that differ by their margin only: refused" 1 "« src/marge.txt »" tour-9
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+write un src/image.bin 'un\0trois'
+write deux src/image.bin 'un\0quatre'
+check "copie: two changes of one binary file: refused" 1 "« src/image.bin »" tour-9
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+write un src/image.bin 'un\0trois'
+write deux src/image.bin 'un\0trois'
+check "copie: the same change of one binary file: accepted" 0 "aucun fichier commun" tour-9
+# A lot whose only change of its own on the file is in a merge has changed it too.
+wipe
+lot zones "$now" src/i18n.txt
+copy un zones
+copy deux zones
+git branch -q -D eq/tour-9-zones
+edit deux 20
+git branch -q cote fx-int; git checkout -q cote; echo cote > src/cote.txt; git add src/cote.txt; git commit -q -m cote
+git checkout -q eq/tour-9-un; git merge -q --no-commit cote > /dev/null 2>&1; sed -i '9s/$/ in the merge/' src/i18n.txt
+git add src/i18n.txt; git commit -q -m "merge cote, and a change"; git checkout -q fx-int
+check "copie: a change made inside a merge counts: refused" 1 "« src/i18n.txt »" tour-9
+git branch -q -D cote
+# A copy held through the lot below: the stacked lot carries it as well.
+wipe
+lot zones "$now" src/i18n.txt
+copy un zones
+copy deux zones
+git branch -q -D eq/tour-9-zones
+stack trois deux src/trois.txt
+edit trois 20
+check "copie: a relay on a copy changes the file, the other lot only holds the copy: accepted" 0 "aucun fichier commun entre les 3 lot(s)" tour-9
+edit un 3
+check "copie: then the other lot changes it too: refused" 1 "« src/i18n.txt » : eq/tour-9-trois et eq/tour-9-un" tour-9
 # LOTS-TUYAU: « … | head -1 » leaves at the first line; with more common files than a pipe holds, comm dies of SIGPIPE
 # and, under pipefail, « the first common file » says it failed while it gives it.
 wipe

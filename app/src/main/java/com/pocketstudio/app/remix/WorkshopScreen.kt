@@ -66,6 +66,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.PieceUse
 import com.pocketstudio.model.ShelfEdit
@@ -462,7 +463,11 @@ private fun WorkshopTile(
                     if (heard) Icons.Filled.Stop else Icons.Filled.PlayArrow, contentDescription = null,
                     tint = if (heard) Neon.Acid else Neon.TextSecondary, modifier = Modifier.size(16.dp),
                 )
-                Text(p.name.ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // T17-103: on two lines, « Voix · Phrase 12 » keeps its number (the one line cut it off).
+                Text(
+                    p.name.ifBlank { tr("Bout") }, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.bodyMedium.fontSize),
+                )
             }
             val seconds = String.format(I18n.lang.locale, "%.1f", p.frames / BOARD_RATE.toDouble())
             Text(

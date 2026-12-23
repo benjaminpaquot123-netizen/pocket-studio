@@ -76,40 +76,108 @@ class CutModel(
      */
     private fun save(shelve: Boolean = true) {
         if (shelve) touched = true
-        if (touched) shelf?.sync(toSave(cuts), title, frames)?.let { stamped ->
+        if (touched) stamp()
+        onChange(toSave(cuts))
+    }
+
+    /** The cuts on the shelf, each piece given back with its identity, name and colour. */
+    private fun stamp() {
+        shelf?.sync(toSave(cuts), title, frames)?.let { stamped ->
             cuts = cuts.copy(stems = cuts.stems.map { sc ->
                 val st = stamped.of(sc.stem)
                 if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span)
             })
         }
-        onChange(toSave(cuts))
     }
 
-    /** Remix code 1215, R1: « Un bout » sent and not arrived yet: what was sent, and its piece in the workshop. */
-    private var waiting: Pair<StemSelection, String>? = null
+    /**
+     * Remix code 1215, R1: « Un bout » sent and not arrived yet: what was sent, and its piece in the workshop. Lot
+     * REP-T17-REMIX, COUPE-ENVOI: no piece yet ([id] null) for a passage that only followed on the track sent, which
+     * had [own] then.
+     */
+    private class Waiting(val sel: StemSelection, val id: String?, val own: CutPiece? = null)
+
+    private var waiting: Waiting? = null
+
+    /** COUPE-DOUBLE: the pieces a passage put in their place set aside ([settle]): [undo] takes them back. */
+    private val setAside = HashSet<String>()
 
     /**
      * The cut screen sent [those] somewhere (a pad, the Live, a track, « Garder »): what was sent is in the workshop
-     * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is.
+     * now. « Un bout » waits for [arrived]: a send refused (no pad free, too long) keeps it the piece it is. A passage
+     * that only followed on this track is put nowhere until then: refused, nothing has moved (COUPE-ENVOI).
      */
     fun sent(those: List<StemSelection>) {
+        if (single && following() != null) {
+            waiting = those.singleOrNull()?.let { Waiting(it, null, cuts.of(stem)?.span) }
+            shelf?.expect(waiting?.sel, title, frames)
+            return
+        }
         save()
-        waiting = those.singleOrNull()?.takeIf { single }?.let { sel -> span?.id?.takeIf { it.isNotEmpty() }?.let { sel to it } }
+        waiting = those.singleOrNull()?.takeIf { single }?.let { sel -> span?.id?.takeIf { it.isNotEmpty() }?.let { Waiting(sel, it) } }
     }
 
     /**
      * [sel] arrived where it was sent ([StemBoardState.arrived]): « Un bout » sent stays in the workshop as it is, and
      * the two bars now make another piece as soon as they move. Nothing to undo: the piece sent is kept whatever the
-     * cut screen does next.
+     * cut screen does next (« Annuler » of the send itself gives it back: [CutShelfStore.unuse]).
      */
     fun arrived(sel: StemSelection) {
-        val (want, id) = waiting ?: return
-        if (sel != want) return
+        val sent = waiting ?: return
+        if (sel != sent.sel) return
         waiting = null
+        if (sent.id == null) return landed(sel, sent.own)
         val shelf = shelf ?: return
-        shelf.free(setId, id)
+        shelf.letGo(setId, sent.id)
         val now = span ?: return
-        if (now.id == id) cuts = cuts.with(stemCuts().copy(span = now.unknown()))
+        if (now.id == sent.id) cuts = cuts.with(stemCuts().copy(span = now.unknown()))
+    }
+
+    /**
+     * COUPE-ENVOI: the passage [sel], which only followed on its track, landed: it is a piece of that track, let go, in
+     * place of [own], which stays in the workshop. The bars the user moved there meanwhile stay where they are.
+     */
+    private fun landed(sel: StemSelection, own: CutPiece?) {
+        val s = sel.stem
+        val before = cuts
+        val there = before.of(s) ?: StemCuts(s, Cuts.whole(frames))
+        val now = there.span
+        val same = now != null && now.start == sel.startFrame && now.end == sel.endFrame
+        val moved = !same && now != own
+        shelf?.expected = null
+        touched = true
+        if (!same) {
+            now?.id?.takeIf { it.isNotEmpty() }?.let {
+                shelf?.free(setId, it)
+                if (!moved) setAside += it
+            }
+            cuts = before.with(there.copy(span = CutPiece(sel.startFrame, sel.endFrame)))
+        }
+        if (!moved && follow?.stem == s) follow = null
+        stamp()
+        val piece = cuts.of(s)?.span
+        piece?.id?.takeIf { it.isNotEmpty() }?.let { shelf?.letGo(setId, it) }
+        if (moved) {
+            cuts = before
+            now?.id?.takeIf { it.isNotEmpty() }?.let { shelf?.takeBack(setId, it) }
+            stamp()
+        } else if (piece != null) {
+            cuts = cuts.with((cuts.of(s) ?: there).copy(span = piece.unknown()))
+        }
+        // The project has just made the step the banner's « Annuler » takes back: a piece it already had there changing
+        // would be another step on top. The workshop has it; the project follows with the next gesture.
+        if (shelf == null || own == null) onChange(toSave(cuts))
+    }
+
+    /**
+     * COUPE-DOUBLE: a send undone gave « Un bout » its piece back on the shelf: the bars take its identity, name and
+     * colour again before they move.
+     */
+    private fun knownAgain() {
+        if (following() != null) return
+        val here = cuts.of(stem)?.span?.takeIf { it.id.isEmpty() } ?: return
+        val back = shelf?.cutsOf(setId)?.of(stem)?.span ?: return
+        if (back.id.isNotEmpty() && back.start == here.start && back.end == here.end) cuts = cuts.with(stemCuts().copy(span = back))
     }
 
     /** The stem shown (0 drums, 1 bass, 2 other, 3 voice): the voice first, it is what is cut most. */
@@ -151,7 +219,7 @@ class CutModel(
     /** The auto cuts the pieces were last made with (the last asked for this stem, else the stem's own). */
     val auto: AutoCut get() = cuts.of(stem)?.auto?.let { a -> AutoCut.entries.firstOrNull { it.name == a && it != AutoCut.Selection } } ?: defaultAuto(stem)
 
-    private val history = ArrayDeque<SongCuts>()
+    private val history = ArrayDeque<Pair<SongCuts, Follow?>>()
     var undoCount by mutableIntStateOf(0)
         private set
     val canUndo: Boolean get() = undoCount > 0
@@ -166,7 +234,7 @@ class CutModel(
     val cutYet: Boolean get() = cuts.of(stem)?.let { it.auto.isNotEmpty() || it.pieces != Cuts.whole(frames) } == true
 
     /** « Un bout » of the stem shown, null until placed. */
-    val span: CutPiece? get() = cuts.of(stem)?.span
+    val span: CutPiece? get() = following()?.piece ?: cuts.of(stem)?.span
 
     val chosen: List<Int> get() = cuts.of(stem)?.chosen.orEmpty()
 
@@ -186,6 +254,49 @@ class CutModel(
     /** Whether [frame] sits on a beat (or bar) of the song: « sur le temps ». */
     fun onBeat(frame: Long): Boolean = hasGrid && Cuts.magnet(frame, CutMagnet.Beat, beat, firstBeat) == frame
 
+    /** T15-R12: [piece], chosen on the stem [from], shown on [stem] too: only shown, [cuts] knows nothing of it. */
+    private data class Follow(val stem: Int, val from: Int, val piece: CutPiece)
+
+    private var follow by mutableStateOf<Follow?>(null)
+
+    private fun following(): Follow? = follow?.takeIf { it.stem == stem }
+
+    /**
+     * T15-R12: shows stem [to]. In « Un bout » the passage chosen stays the one on screen: same start, same end on the
+     * new stem. Looking writes nothing: a piece [to] already had stays as it is under it, until a gesture ([settle]).
+     */
+    fun switchStem(to: Int) {
+        val from = following()?.from ?: stem
+        val piece = span.takeIf { single }
+        stem = to
+        val own = cuts.of(to)?.span
+        follow = piece?.takeIf { own == null || own.start != it.start || own.end != it.end }?.let { Follow(to, from, CutPiece(it.start, it.end)) }
+    }
+
+    /**
+     * « Un bout » of the stem shown becomes [now]. In place of a passage that only followed there, the piece the stem had
+     * stays in the workshop as it is, name and colour.
+     */
+    private fun settle(now: CutPiece) {
+        if (following() != null) {
+            cuts.of(stem)?.span?.id?.takeIf { it.isNotEmpty() }?.let {
+                shelf?.free(setId, it)
+                setAside += it
+            }
+            follow = null
+        }
+        cuts = cuts.with(stemCuts().copy(span = now))
+    }
+
+    /** One undoable move of « Un bout » to [now]; false when it is there already. */
+    private fun place(now: CutPiece): Boolean {
+        if (now == span) return false
+        pushUndo()
+        settle(now)
+        save()
+        return true
+    }
+
     private fun stemCuts(): StemCuts = cuts.of(stem) ?: StemCuts(stem, Cuts.whole(frames))
 
     /** One undoable change of the stem shown; false (nothing kept) when it changed nothing. */
@@ -200,7 +311,7 @@ class CutModel(
     }
 
     private fun pushUndo() {
-        history.addLast(cuts)
+        history.addLast(cuts to following())
         while (history.size > MAX_UNDO) history.removeFirst()
         undoCount = history.size
     }
@@ -258,7 +369,7 @@ class CutModel(
         val s = stemCuts()
         val pieces = if (found.isEmpty()) s.pieces else Cuts.replaceIn(s.pieces, from, to, found)
         val auto = if (found.isEmpty()) s.auto else mode.name
-        val span = s.span ?: Cuts.firstSpan(found, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let(::onGrid)
+        val span = s.span ?: if (following() != null) null else Cuts.firstSpan(found, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let(::onGrid)
         cuts = cuts.with(s.copy(pieces = pieces, chosen = keepChoice(s, pieces), auto = auto, span = span))
         save(shelve = false)
     }
@@ -283,12 +394,13 @@ class CutModel(
      * of a second without a grid) after « Début », never the whole piece.
      */
     fun setSpanEdge(end: Boolean, at: Long): Boolean {
+        knownAgain()
         val now = span ?: return false
         val f = stuck(at)
-        if (!end) return edit { s -> s.copy(span = Cuts.spanStartHere(now, f, frames)) }
+        if (!end) return place(Cuts.spanStartHere(now, f, frames))
         val shortest = max(Cuts.MIN_FRAMES, if (hasGrid) beat.toLong() else BOARD_RATE / 4L)
         val to = if (f >= now.start + Cuts.MIN_FRAMES) f else now.start + shortest
-        return edit { s -> s.copy(span = Cuts.spanEnd(now, to, frames)) }
+        return place(Cuts.spanEnd(now, to, frames))
     }
 
     /**
@@ -306,11 +418,12 @@ class CutModel(
      * later (earlier when negative), on the beats; a quarter of a second each without a tempo.
      */
     fun nudgeSpan(end: Boolean, beats: Int): Boolean {
+        knownAgain()
         val now = span ?: return false
         val edge = if (end) now.end else now.start
         val to = if (hasGrid) Cuts.magnet(Math.round(edge + beats * beat), CutMagnet.Beat, beat, firstBeat)
         else edge + beats.toLong() * BOARD_RATE / 4
-        return edit { s -> s.copy(span = if (end) Cuts.spanEnd(now, to, frames) else Cuts.spanStart(now, to)) }
+        return place(if (end) Cuts.spanEnd(now, to, frames) else Cuts.spanStart(now, to))
     }
 
     /** Auto cuts [mode] found between [from] and [to] ([found]) in place of the pieces there. */
@@ -384,6 +497,7 @@ class CutModel(
      */
     fun beginMove(frame: Long, slop: Long): Boolean {
         if (single) {
+            knownAgain()
             val edge = spanEdgeNear(frame, slop) ?: return false
             movingEdge = edge
             spanFrom = span
@@ -435,7 +549,7 @@ class CutModel(
                 pushUndo()
                 moved = true
             }
-            cuts = cuts.with(stemCuts().copy(span = now))
+            settle(now)
             return
         }
         val line = moving ?: return
@@ -469,9 +583,21 @@ class CutModel(
     }
 
     fun undo() {
-        val before = history.removeLastOrNull() ?: return
+        val (before, followed) = history.removeLastOrNull() ?: return
         undoCount = history.size
         cuts = before
+        // The passage that follows goes back with the piece it comes from.
+        follow = followed?.takeIf { it.stem == stem }
+            ?: following()?.let { f ->
+                val was = followed?.takeIf { it.stem == f.from }?.piece ?: before.of(f.from)?.span ?: f.piece
+                val own = before.of(stem)?.span
+                if (own != null && own.start == was.start && own.end == was.end) null else f.copy(piece = CutPiece(was.start, was.end))
+            }
+        // COUPE-DOUBLE: a piece a passage had set aside is its track's again: moving it moves it, not a copy.
+        before.stems.mapNotNull { it.span?.id }.filter { it in setAside }.forEach {
+            shelf?.takeBack(setId, it)
+            setAside -= it
+        }
         save()
     }
 

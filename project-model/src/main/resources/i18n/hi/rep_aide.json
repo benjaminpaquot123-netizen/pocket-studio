@@ -1,1 +1,17 @@
-{}
+{
+  "%s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent tous les morceaux.": "पूरे लूप पर %s LUFS: वह लाउडनेस जिस पर Spotify और YouTube हर गाने को लाते हैं।",
+  "%s LUFS sur toute la boucle : le volume où Apple Music ramène les morceaux.": "पूरे लूप पर %s LUFS: वह लाउडनेस जिस पर Apple Music गानों को लाता है।",
+  "%s LUFS sur toute la boucle, la valeur que tu choisis.": "पूरे लूप पर %s LUFS, जो मान तुम चुनो।",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "टारगेट लाउडनेस, LUFS में: 0 के जितना पास, उतना तेज़। हर प्रोजेक्ट का एक ही टारगेट, मिक्स में और शेयर करते समय वही। Auto (%1$s LUFS, तुम्हारे स्टाइल की लाउडनेस) और Club (%2$s LUFS) सबसे ज़ोरदार हिस्से पर मापे जाते हैं; %3$s पूरे गाने पर। अगर आवाज़ दबने वाली हो, तो ऐप पहले ही रुक जाता है और तुम्हें बताता है।",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur toute la boucle. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "टारगेट लाउडनेस, LUFS में: 0 के जितना पास, उतना तेज़। हर प्रोजेक्ट का एक ही टारगेट, मिक्स में और शेयर करते समय वही। Auto (%1$s LUFS, तुम्हारे स्टाइल की लाउडनेस) और Club (%2$s LUFS) सबसे ज़ोरदार हिस्से पर मापे जाते हैं; %3$s पूरे लूप पर। अगर आवाज़ दबने वाली हो, तो ऐप पहले ही रुक जाता है और तुम्हें बताता है।",
+  "Streaming (−14 LUFS)": "स्ट्रीमिंग (−14 LUFS)",
+  "Apple Music (−16)": "Apple Music (−16)",
+  "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "जो सुनाई देना चाहिए उसका स्लाइडर ऊपर करो, जो खटकता है उसे नीचे। “आउटपुट” के नीचे एक शब्द अंतिम आवाज़ परखता है: “अच्छा” या “तेज़ और साफ़” मतलब शेयर करने को तैयार; “आवाज़ फट रही है” मतलब आउटपुट कम करो। “सब सामान्य करो” शुरुआत की आवाज़ें लौटा देता है।",
+  "Tout remettre à normal": "सब सामान्य करो",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », c'est %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "ऐप एक गाने को 4 ट्रैक में अलग करता है (ड्रम, बेस, आवाज़, बाकी)। गाने के नीचे, “%1$s” (लाइब्रेरी में, “%2$s” के नीचे, बटन का नाम है %3$s): टुकड़े चुनो और उन्हें अपने पैड, अपने Live या किसी ट्रैक पर रखो। या Live के Remix खानों में हिस्से बजाओ।",
+  "Volume et crête : en cours de mesure, attends un instant": "आवाज़ और पीक: माप चल रही है, एक पल रुको",
+  "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · पीक मापा जा रहा है: एक पल रुको",
+  "Ouvrir l'écran du réglage": "सेटिंग की स्क्रीन खोलो",
+  "Ouvrir l'écran : %s": "स्क्रीन खोलो: %s",
+  "Règle où le filtre coupe : plus bas, le son devient sourd ; plus haut, il redevient brillant. La bouger pendant que ça joue fait monter la tension.": "तय करता है कि फ़िल्टर कहाँ काटे: नीचे करो तो साउंड दबा हुआ, ऊपर करो तो फिर ब्राइट। बजते समय इसे घुमाने से तनाव बढ़ता है।"
+}

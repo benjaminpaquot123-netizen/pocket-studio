@@ -1,1 +1,8 @@
-{}
+{
+  "La suite est sur %s": "Verder op %s",
+  "La suite est dans la mesure %d": "Verder in maat %d",
+  "La démo garde la main.": "De demo heeft nu de controle.",
+  "Le tuto demande : %1$s · %2$s.": "De tutorial vraagt: %1$s · %2$s.",
+  "Longueurs posées, en mesures : %s.": "Lengtes ingesteld, in maten: %s.",
+  "actuelle": "huidig"
+}

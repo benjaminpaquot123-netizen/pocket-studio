@@ -96,16 +96,20 @@ internal fun PlayKeys(
         KeyLayout.TwoOctaves -> keysSpan(first, wideOctaves).let { span ->
             Keyboard(
                 firstNote = first, octaves = span.octaves, onNoteOn = onNoteOn, onNoteOff = onNoteOff, height = height,
-                harmony = harmony, tag = tag, keyTag = keyTag, topC = span.topC, label = { n -> if (n % 12 == 0) noteName(n, english) else null },
+                harmony = harmony, tag = tag, keyTag = keyTag, topC = span.topC, label = { n -> if (n % 12 == 0) keyedNote(n, english, harmony) else null },
             )
         }
         KeyLayout.OneOctave -> Keyboard(
             firstNote = first, octaves = 1, onNoteOn = onNoteOn, onNoteOff = onNoteOff, height = height,
-            harmony = harmony, tag = tag, keyTag = keyTag, topC = true, label = { n -> noteName(n, english) },
+            harmony = harmony, tag = tag, keyTag = keyTag, topC = true, label = { n -> keyedNote(n, english, harmony) },
         )
         KeyLayout.Scale -> ScaleKeys(first, harmony, english, onNoteOn, onNoteOff, height, tag, keyTag)
     }
 }
+
+/** CMA-34: a key's name as the roll says it: spelt as the song's key writes it (« Mi♭ » in Do mineur), else the usual one. */
+internal fun keyedNote(note: Int, english: Boolean, harmony: Harmony): String =
+    if (harmony.scale == com.pocketstudio.model.Scale.Off) noteName(note, english) else harmony.noteName(note, english)
 
 /**
  * Only the notes of the song's key, from its root to the root an octave up, as wide bars that

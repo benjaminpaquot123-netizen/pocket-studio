@@ -1,5 +1,10 @@
 # REP-BANC-FUSION : relecture
 
+relu : f558a5873d423abffcd51394a30f5e0933dbe366
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : seul le rapport a changé depuis 858000dd ; les cinq preuves sont reprises à l'identique, la ligne « chemin: » dit ne pas prouver le lot. Un mineur : l'ancienne puce « RECALÉ », gardée sous « Avant : », semble encore ouverte si on la lit seule. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
+
 relu : 858000dd5fc494ac763d3cf7dc2b73d010fcd3fd
 
 Deuxième relecture, neuve ; la première avait lu 8d7c430c.

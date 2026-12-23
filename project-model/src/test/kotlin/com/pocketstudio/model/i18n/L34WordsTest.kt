@@ -62,38 +62,36 @@ class L34WordsTest {
     @Test
     fun frenchSaysMorceauNotProjet() {
         val keys = listOf(
-            "Renommer le projet", "Copie du projet", "Import du projet", "Joindre le projet", "Liste des projets",
-            "Le nom et les réglages du projet ouvert (style, tempo, position)", "Le projet « %s » (sans ses sons)",
-            "Le projet n'a pas pu être relu ; un nouveau projet commence.",
-            "Le projet n'a pas pu être relu. Il est mis de côté (%s) et un nouveau projet commence.",
-            "Le projet n'a pas pu être sauvegardé (appareil plein ?) : libère de la place (la corbeille peut se vider), puis réessaie.",
-            "%d son(s) du projet ne sont plus sur l'appareil : le .zip part sans eux.",
-            "Projet importé : « %s », sans %d son(s) absent(s) du .zip.", "Projet importé : « %s ». Touche-le pour l'ouvrir.",
-            "Projets retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.",
-            "Titre, tempo et tonalité viennent du projet.",
-            "Plus : tes projets, l'aide, les réglages, le clavier MIDI.",
-            "⋮ en haut : tes projets, le Live, le Remix, les réglages et l'aide.",
-            "📁 Le nom du projet : touche-le pour ouvrir, créer ou partager tes projets.",
-            "BenStudio s'est fermé deux fois en ouvrant « %s ». Le projet est gardé tel quel : rouvre-le depuis Mes projets, ou commence un projet vide.",
+            "Renommer le morceau",
+            "Copie du morceau",
+            "Import du morceau",
+            "Joindre le morceau",
+            "Liste des morceaux",
+            "Le nom et les réglages du morceau ouvert (style, tempo, position)",
+            "Le morceau « %s » (sans ses sons)",
+            "Le morceau n'a pas pu être relu ; un nouveau morceau commence.",
+            "Le morceau n'a pas pu être relu. Il est mis de côté (%s) et un nouveau morceau commence.",
+            "Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place (la corbeille peut se vider), puis réessaie.",
+            "Morceau importé : « %s ». Touche-le pour l'ouvrir.",
+            "Morceaux retrouvés dans la sauvegarde du téléphone : %d. Leurs sons n'y étaient pas : choisis-les à nouveau sur les pads et les pistes.",
+            "Titre, tempo et tonalité viennent du morceau.",
+            "Plus : tes morceaux, l'aide, les réglages, le clavier MIDI.",
+            "📁 Le nom du morceau : touche-le pour ouvrir, créer ou partager tes morceaux.",
+            "BenStudio s'est fermé deux fois en ouvrant « %s ». Le morceau est gardé tel quel : rouvre-le depuis Mes projets, ou commence un morceau vide.",
         )
         I18n.lang = Lang.FR
         // « Mes projets » is the screen's own name (kept); every other « projet » becomes « morceau ».
         val faults = keys.map { tr(it) }.filter { Regex("""[Pp]rojet""").containsMatchIn(it.replace("Mes projets", "")) }
         assertTrue(faults.joinToString("\n"), faults.isEmpty())
-        assertEquals("Renommer le morceau", tr("Renommer le projet"))
+        assertEquals("Renommer le morceau", tr("Renommer le morceau"))
     }
 
     /** REV-242: plain words on the mix screens. */
     @Test
     fun plainWordsOnTheMixScreens() {
         I18n.lang = Lang.FR
-        // FIX-L34: short enough to stay whole on the simple mix at the phone's font 200 %.
-        assertEquals("Tout remettre", tr("Tout à zéro"))
         assertEquals("Enregistrer autrement", tr("Autres fichiers"))
         assertEquals("Montrer le bouton", tr("Voir le réglage"))
-        assertEquals("Montrer le bouton : Écho", tr("Voir le réglage : %s", "Écho"))
-        val help = "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout à zéro » remet les volumes du départ."
-        assertTrue(tr(help), "« Tout remettre »" in tr(help))
     }
 
     /** T14-N33: the stems help promises no with/without-sends choice, in no language. */

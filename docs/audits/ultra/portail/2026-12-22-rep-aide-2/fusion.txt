@@ -1,0 +1,22 @@
+fusion: 02555f5ec817e884351f3f39a10af8032eb433f0
+branche: eq/rep-aide
+tete: 58be334a0565bcf066e526abf340c64d94213367
+relecture: docs/audits/ultra/rep-aide-relecture.md
+relu: d46b666d69d6f9e65e76600e2fa552a06087dcec
+filtres: *RepAide* *RepMix* *RepPartage* *HelpLabels*Test *Tour5AppProof4Test *BugReportFlowTest *GlossaryTest
+paquet: aide t17-padlive
+selftest commun: docs/audits/ultra/portail/2026-12-22-rep-aide-2
+rejeux :
+  t4-26-prise-clavier : oracle tenu
+  t6-da15-ecoute-passee : oracle tenu
+  t6-ec17-un-bout-courbe : oracle tenu
+  t6-ga14-phrases-batterie : oracle tenu
+  t6-ha19-cases-panneau : oracle tenu
+  t7-g1-guide-son : oracle tenu
+  t9-75-kit : oracle tenu
+  t9-d02-cases-grille : oracle tenu
+  t9-d06-pointilles-200 : oracle tenu
+  t9-d13-volume-cible-id : oracle tenu
+  t9-d13-volume-cible-nl : oracle tenu
+  t9-d14-lire-la-suite : oracle tenu
+  t9-s17-glisse-pointille : oracle tenu

@@ -628,12 +628,12 @@ fun GuideCard(
         }
         val otherOpens = opens.filter { it !== named }
         if (otherOpens.isNotEmpty() || card.sheet != null) {
-            Text(tr("Voir le réglage").upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.TextSecondary, modifier = Modifier.padding(top = 4.dp))
+            Text(tr("Ouvrir l'écran du réglage").upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.TextSecondary, modifier = Modifier.padding(top = 4.dp))
             // G3: the track's whole sheet (its sound and layers, when, effects, history), one touch away.
             card.sheet?.let { key ->
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
-                        .clickable(role = Role.Button, onClickLabel = tr("Voir le réglage")) { actions.sheet(key) }
+                        .clickable(role = Role.Button, onClickLabel = tr("Ouvrir l'écran du réglage")) { actions.sheet(key) }
                         .heightIn(min = 48.dp).padding(horizontal = 4.dp)
                         .testTag("guide_sheet"),
                     verticalAlignment = Alignment.CenterVertically,
@@ -672,15 +672,15 @@ private fun CardActions(card: GuideCardUi, picked: Boolean, actions: GuidePanelA
     }
 }
 
-/** « ↗ » and an option that opens a screen (« Voir le réglage »); [primary]: the one the card's step names, a full button. */
+/** « ↗ » and an option that opens a screen (« Ouvrir l'écran du réglage »: REV-L1193, it says where it leads); [primary]: the one the card's step names, a full button. */
 @Composable
 private fun OpenRow(card: String, o: GuideOptionUi, primary: Boolean, actions: GuidePanelActions) {
     val shape = RoundedCornerShape(if (primary) 12.dp else 10.dp)
     Row(
         Modifier.fillMaxWidth().clip(shape).then(if (primary) Modifier.background(Neon.Cyan) else Modifier)
-            .clickable(role = Role.Button, onClickLabel = tr("Voir le réglage")) { actions.open(card, o.id) }
+            .clickable(role = Role.Button, onClickLabel = tr("Ouvrir l'écran du réglage")) { actions.open(card, o.id) }
             .heightIn(min = if (primary) 52.dp else 48.dp).padding(horizontal = if (primary) 12.dp else 4.dp)
-            .semantics(mergeDescendants = true) { contentDescription = tr("Voir le réglage : %s", o.label) }
+            .semantics(mergeDescendants = true) { contentDescription = tr("Ouvrir l'écran : %s", o.label) }
             .testTag("guide_open_${o.id}"),
         verticalAlignment = Alignment.CenterVertically,
     ) {

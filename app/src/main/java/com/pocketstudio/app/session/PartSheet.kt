@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -358,7 +359,9 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
             IconButton(onClick = { onIntent(PartIntent.Length(1)) }, enabled = ui.bars < SongPart.MAX_BARS, modifier = Modifier.testTag("part_longer")) {
                 Icon(Icons.Filled.Add, contentDescription = tr("Une mesure de plus"))
             }
-            TextButton(onClick = { onIntent(PartIntent.Double) }, enabled = ui.bars < SongPart.MAX_BARS, modifier = Modifier.testTag("part_double")) { Text("×2") }
+            // The accent, and Material's faded grey while off, are too pale on this paper: the sheet's own inks (4.5:1 in every theme).
+            val inks = ButtonDefaults.textButtonColors(contentColor = Neon.TextPrimary, disabledContentColor = Neon.TextSecondary)
+            TextButton(onClick = { onIntent(PartIntent.Double) }, enabled = ui.bars < SongPart.MAX_BARS, colors = inks, modifier = Modifier.testTag("part_double")) { Text("×2") }
             var typed by rememberSaveable(ui.index, ui.bars) { mutableStateOf(ui.bars.toString()) }
             val n = typed.toIntOrNull()?.takeIf { it in 1..SongPart.MAX_BARS }
             // Round 2, n° 26: « 4 » selected at the touch, « 8 » typed gives 8 (not 48).
@@ -369,7 +372,7 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                 keyboardActions = KeyboardActions(onDone = { n?.let { onIntent(PartIntent.Bars(it)) } }),
                 modifier = Modifier.width(110.dp).testTag("part_bars_field"),
             )
-            TextButton(onClick = { n?.let { onIntent(PartIntent.Bars(it)) } }, enabled = n != null && n != ui.bars, modifier = Modifier.testTag("part_bars_ok")) { Text(tr("OK")) }
+            TextButton(onClick = { n?.let { onIntent(PartIntent.Bars(it)) } }, enabled = n != null && n != ui.bars, colors = inks, modifier = Modifier.testTag("part_bars_ok")) { Text(tr("OK")) }
         }
         if (more != null) {
             var removing by remember(ui.index) { mutableStateOf(false) }

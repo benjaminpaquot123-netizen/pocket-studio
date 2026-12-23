@@ -1,1 +1,8 @@
-{}
+{
+  "La suite est sur %s": "Weiter geht's auf %s",
+  "La suite est dans la mesure %d": "Weiter geht's in Takt %d",
+  "La démo garde la main.": "Die Demo hat gerade das Steuer.",
+  "Le tuto demande : %1$s · %2$s.": "Das Tutorial verlangt: %1$s · %2$s.",
+  "Longueurs posées, en mesures : %s.": "Längen gesetzt, in Takten: %s.",
+  "actuelle": "aktuell"
+}

@@ -105,6 +105,10 @@ fun LatencyScreen(
                 ) {
                     Text(if (shown == null) tr("Mesurer la latence") else tr("Mesurer à nouveau"))
                 }
+                // T17-53: greyed for want of the sound engine, the button says so and what to do.
+                if (!engineAvailable) {
+                    Text(tr("Le moteur audio n'a pas démarré : ferme l'appli puis rouvre-la."), color = Neon.RedText, style = MaterialTheme.typography.bodySmall)
+                }
             }
 
             NeonCard {

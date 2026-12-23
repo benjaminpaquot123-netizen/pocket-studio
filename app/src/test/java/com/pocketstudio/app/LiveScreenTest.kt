@@ -146,10 +146,10 @@ class LiveScreenTest {
         take = TakeUi.Armed(16, 11)
         compose.onNodeWithTag("live_record").assertTextContains("Prêt")
         compose.onNodeWithTag("live_take_replace").performClick()
-        // Recording: the clock and the song's bar, ■ Fin in the line and on the button.
+        // Recording: the clock and the song's bar, ■ Arrêter in the line, Arrêter on the button (T17-146: it read « Fin », the last part's name).
         take = TakeUi.Recording(16, 42, 21)
         compose.onNodeWithTag("live_take_clock").assertTextContains("REC 0:42 · mesure 21")
-        compose.onNodeWithTag("live_record").assertTextContains("Fin")
+        compose.onNodeWithTag("live_record").assertTextContains("Arrêter")
         compose.onNodeWithTag("live_take_end").performClick()
         // Done: what was written, Annuler and Écouter.
         take = TakeUi.Done(parts = 3, settings = 2, firstPart = 0)

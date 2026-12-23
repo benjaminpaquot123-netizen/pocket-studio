@@ -1,1 +1,17 @@
-{}
+{
+  "%s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent tous les morceaux.": "%s LUFS su tutto il loop: il volume a cui Spotify e YouTube riportano tutti i brani.",
+  "%s LUFS sur toute la boucle : le volume où Apple Music ramène les morceaux.": "%s LUFS su tutto il loop: il volume a cui Apple Music riporta i brani.",
+  "%s LUFS sur toute la boucle, la valeur que tu choisis.": "%s LUFS su tutto il loop, il valore che scegli.",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "Il volume obiettivo, in LUFS: più vicino a 0, più forte. Un solo obiettivo per progetto, lo stesso in Mix e quando condividi. Auto (%1$s LUFS, il volume del tuo stile) e Club (%2$s LUFS) si misurano sul passaggio più forte; %3$s su tutto il brano. Se il suono dovesse schiacciarsi, l'app si ferma prima e te lo dice.",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur toute la boucle. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "Il volume obiettivo, in LUFS: più vicino a 0, più forte. Un solo obiettivo per progetto, lo stesso in Mix e quando condividi. Auto (%1$s LUFS, il volume del tuo stile) e Club (%2$s LUFS) si misurano sul passaggio più forte; %3$s su tutto il loop. Se il suono dovesse schiacciarsi, l'app si ferma prima e te lo dice.",
+  "Streaming (−14 LUFS)": "Streaming (−14 LUFS)",
+  "Apple Music (−16)": "Apple Music (−16)",
+  "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "Alza il cursore di ciò che deve sentirsi, abbassa ciò che disturba. Sotto “Uscita”, una parola giudica il volume finale: “Bene” o “Forte e pulito” vuol dire pronto da condividere; “Satura”, abbassa l'uscita. “Riporta tutto alla normalità” rimette i volumi di partenza.",
+  "Tout remettre à normal": "Riporta tutto alla normalità",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », c'est %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "L'app separa una canzone in 4 tracce (batteria, basso, voce, il resto). Sotto la canzone, “%1$s” (nella libreria, sotto “%2$s”, è %3$s): scegli dei pezzi e mettili sui tuoi pad, nel tuo Live o su una traccia. Oppure suona dei passaggi nelle caselle Remix del Live.",
+  "Volume et crête : en cours de mesure, attends un instant": "Volume e picco: misura in corso, aspetta un attimo",
+  "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · misura del picco in corso: aspetta un attimo",
+  "Ouvrir l'écran du réglage": "Apri la schermata del parametro",
+  "Ouvrir l'écran : %s": "Apri la schermata: %s",
+  "Règle où le filtre coupe : plus bas, le son devient sourd ; plus haut, il redevient brillant. La bouger pendant que ça joue fait monter la tension.": "Regola dove taglia il filtro: più in basso il suono diventa cupo, più in alto torna brillante. Muoverlo mentre suona crea tensione."
+}

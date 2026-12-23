@@ -1,1 +1,17 @@
-{}
+{
+  "%s LUFS sur toute la boucle : le volume où Spotify et YouTube ramènent tous les morceaux.": "루프 전체 %s LUFS: Spotify와 YouTube가 모든 곡을 맞추는 음량이에요.",
+  "%s LUFS sur toute la boucle : le volume où Apple Music ramène les morceaux.": "루프 전체 %s LUFS: Apple Music이 곡을 맞추는 음량이에요.",
+  "%s LUFS sur toute la boucle, la valeur que tu choisis.": "루프 전체 %s LUFS, 내가 고른 값이에요.",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "목표 음량(LUFS): 0에 가까울수록 커요. 프로젝트마다 목표는 하나, 믹스에서도 공유할 때도 같아요. Auto(%1$s LUFS, 내 스타일의 음량)와 Club(%2$s LUFS)은 가장 큰 부분에서, %3$s은(는) 곡 전체에서 재요. 소리가 뭉개질 것 같으면 앱이 먼저 멈추고 알려줘요.",
+  "Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1$s LUFS, ton style) et Club (%2$s LUFS) se mesurent sur le passage le plus fort ; %3$s sur toute la boucle. Si le son devait s'écraser, l'appli s'arrête avant et le dit.": "목표 음량(LUFS): 0에 가까울수록 커요. 프로젝트마다 목표는 하나, 믹스에서도 공유할 때도 같아요. Auto(%1$s LUFS, 내 스타일의 음량)와 Club(%2$s LUFS)은 가장 큰 부분에서, %3$s은(는) 루프 전체에서 재요. 소리가 뭉개질 것 같으면 앱이 먼저 멈추고 알려줘요.",
+  "Streaming (−14 LUFS)": "스트리밍(−14 LUFS)",
+  "Apple Music (−16)": "Apple Music(−16)",
+  "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "들려야 할 것의 슬라이더는 올리고, 방해되는 것은 내리세요. '출력' 아래의 단어가 최종 음량을 판단해요: '좋음'이나 '크고 깨끗함'이면 공유할 준비 완료, '소리가 찌그러짐'이면 출력을 내리세요. '모두 보통으로 되돌리기'는 처음 음량으로 되돌려요.",
+  "Tout remettre à normal": "모두 보통으로 되돌리기",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », c'est %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "앱이 곡을 4개 트랙(드럼, 베이스, 보컬, 나머지)으로 나눠요. 곡 아래 “%1$s” (라이브러리의 “%2$s” 아래에서는 버튼 이름이 %3$s)에서 조각을 골라 패드, Live 또는 트랙에 놓으세요. 또는 Live의 Remix 칸에서 구간을 연주하세요.",
+  "Volume et crête : en cours de mesure, attends un instant": "볼륨과 피크: 측정 중이에요. 잠깐만 기다리세요",
+  "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · 피크 측정 중: 잠깐만 기다리세요",
+  "Ouvrir l'écran du réglage": "설정 화면 열기",
+  "Ouvrir l'écran : %s": "화면 열기: %s",
+  "Règle où le filtre coupe : plus bas, le son devient sourd ; plus haut, il redevient brillant. La bouger pendant que ça joue fait monter la tension.": "필터가 어디서 자를지 정해요. 낮추면 소리가 먹먹해지고 높이면 다시 밝아져요. 재생 중에 움직이면 긴장감이 커져요."
+}

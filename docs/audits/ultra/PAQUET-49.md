@@ -1,0 +1,111 @@
+# Paquet 49 (second train) : ASSEMBLAGE À BLANC
+
+Base : `eq/paquet-47` `e703b6b1bc237bf3d69bcd5e29a6a1c12534e66b`. Essai : branche `eq/train-2-essai` (17 fusions, puis la purge des
+textes). L'essai ne sert pas de paquet : la porte rejoue tout par ses outils, aucune fusion à la main sur `eq/paquet-49`.
+Ni la porte ni la CI ne sont lancées : elles attendent le mot du chef.
+
+## Lots, dans l'ordre joué (aucune tête n'a bougé)
+
+| N° | Lot | Sha du lot | Fusion d'essai | Pré-vol sur la tête qui l'accueille |
+|---|---|---|---|---|
+| 1 | banc-restes | `e383b74355a1fadd98faa9c2da4363ea8b32e067` | `29b0febab` | RECALÉ : A, B |
+| 2 | banc-restes-2 | `deccc6987f9b5bdaac58a0b08c12edfc091f83b8` | conflit | RECALÉ : C1 |
+| 3 | banc-traces | `013d8422b7f7340961ba20a1f8c3fe642fe9be5f` | `fcc6e3d49` | PRÊT |
+| 4 | banc-partage | `e5328ce20f724937f601c6ba33772596fa4e3161` | `cab9d7eff` | PRÊT |
+| 5 | approot | `0a4987a0edce68991deb7a36af784525ef7ed0a6` | `5ecef68d3` | PRÊT |
+| 6 | t17-retour | `464d6c71ebbbb26143fc76dd1eb01073ad72a064` | `7d11d45c7` | PRÊT |
+| 7 | t17-mix | `77f0ec6ffcb4890c4fe6792f7435c1e2ab67edd2` | conflit | RECALÉ : C2 (et D, qui tombe avec l'ordre proposé) |
+| 8 | t17-annuler | `2c86eff50a6707a20ec5adbc825b77422d30c67d` | `62fc21692` | RECALÉ : A |
+| 9 | t17-sons | `597e5bb454e0af0daf24a1ad11a79b9b4df6e639` | `df0920331` | RECALÉ : A |
+| 10 | restes-b | `15a741168504aabdb7ae6621e8e6985675eff019` | rien à fusionner | contenu dans mix et annuler |
+| 11 | v1-graves | `2a62c4572adf1150922a98fe21a728318cff6fd9` | `960ee01e9` | RECALÉ : A |
+| 12 | t17-liste | `986356e9684cb3f406580999e6268bb4259bcef1` | `0c8798540` | PRÊT |
+| 13 | t17-feuilles | `8d6682110b8978c3b139428315d0ed4a11a2fcd0` | `954c0524e` | RECALÉ : A |
+| 14 | c18t 10 | `5ae50180c6db9f32cc567efe7cf608e14e4be8f8` | `896604ae6` | RECALÉ : E, F |
+| 15 | barre-prise | `15657631a52e2cc71fc401285238c8e80701714c` | `bd0a62f5d` | RECALÉ : A |
+| 16 | tuto-4 | `127228d80d5b6383d8d1b359ebec4e4d1d80d7ba` | `62103f670` | PRÊT |
+| 17 | tuto-5 | `efed0f14e4787623f0774772b3b50f3535d38234` | `259c0ffc2` | PRÊT |
+
+## Refus attendus, et ce qui les lève
+
+- **A, « changé après la relecture »** (six lots) : la relecture est à remettre à jour (nouveau « relu : ») sur la branche du lot.
+  annuler, sons, v1-graves, feuilles, barre-prise : seuls le rapport ou la décision du lot ont bougé (textes).
+  banc-restes : une fusion de l'intégration a apporté du code de l'appli après `6a07ee1e0c`.
+- **B, lignes « chemin: » de banc-restes** : le lecteur de rapports de la base refuse un test du banc ; la version que ce lot
+  apporte l'accepte (les lots 2 à 4 passent après lui). Le lot est donc refusé par l'outil qu'il répare : au chef de choisir.
+- **C1, conflit** : `scripts/bench/test_garde_transverse.sh`, même réparation des deux côtés (train `c2e2063e9`, lot `9b4aadfdf`).
+  Résolu dans l'essai par la version du lot ; le script y dit « 0 rouge(s) ».
+- **C2, conflit** : `PadLiveScreen.kt`, `PadLiveBottomRow`. Résolu dans l'essai par le fichier de `ddcdae6119` (base-c18t).
+  C1 et C2 demandent que le lot fusionne la tête et résolve sur sa branche, puis une relecture ; sinon une fusion à la main, donc un pardon.
+- **D, mix porte la décision et les fichiers de restes-b** : disparaît si restes-b entre AVANT mix (essayé : mix dit alors PRÊT).
+  Le conflit C2 passe à restes-b, qui a aussi le refus « deux lots ouverts » avec `eq/rep-t17-padlive-2` (`PadLiveScreen.kt`).
+- **E, « deux lots ouverts »** : `I18n.kt`, entre `eq/c18t-01` et `eq/c18t-10`.
+- **F, fichier hors liste** : `PadLiveScreen.kt` manque à la ligne « fichiers: » du rapport de c18t 10.
+
+## Ordre et commandes proposés pour la porte
+
+À lancer une par une, sur le mot du chef, atelier propre sur `eq/paquet-49`, `ANDROID_HOME=/opt/android-sdk`. Trois zones au plus par appel ;
+la première qui refuse arrête la suite. Seul changement d'ordre : restes-b passe avant mix.
+
+```
+export ANDROID_HOME=/opt/android-sdk PS_JUGE_BOOST=1
+scripts/bench/porte-paquet.sh --large eq/paquet-49 rep banc-restes
+scripts/bench/porte-paquet.sh --large eq/paquet-49 rep banc-restes-2 banc-traces banc-partage
+scripts/bench/porte-paquet.sh --large eq/paquet-49 rep approot t17-retour restes-b
+scripts/bench/porte-paquet.sh --large eq/paquet-49 rep t17-mix t17-annuler t17-sons
+scripts/bench/porte-paquet.sh --large eq/paquet-49 rep v1-graves t17-liste t17-feuilles
+scripts/bench/porte-paquet.sh --large eq/paquet-49 c18t 10
+scripts/bench/porte-paquet.sh --large eq/paquet-49 rep barre-prise tuto-4 tuto-5
+python3 scripts/i18n/purge-orphans.py        # puis commit par chemin
+scripts/bench/entree-paquet.sh --morceaux eq/paquet-49
+```
+
+Non vérifié : le pré-vol de chaque lot a été joué seul sur la tête d'essai qui le précède, jamais trois zones dans un même appel.
+banc-restes est seul dans son appel pour que les suivants soient lus par les outils qu'il apporte.
+
+## Résultats sur la tête d'essai (2026-12-23, début 12:38 UTC)
+
+| Vérification | Résultat | Durée |
+|---|---|---|
+| compilation (`259c0ffc2`) | verte | 8 min 40 |
+| `:project-model:test` entier et 204 filtres de l'appli, dont les six CaptureMatrix* (`f271659cb`) | 707 classes, 3901 tests, 16 rouges, 298 sautés | 25 min |
+| `tuto-sweep.sh` (`f271659cb`) | 0 chapitre bloqué, 0 grave, 32 finitions (autant qu'au paquet 47) | 5 min |
+
+Les tests de l'appli ont tourné sur trois files (réglage de la machine, hors dépôt), le balayage sur deux.
+
+Rouges connus (15) : les 14 cas Pad Live de CaptureMatrixPhone360 (12), Phone411 (1) et Tablet8 (1), ligne « ● REC : ta perf… » ;
+`RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText`.
+
+Rouge neuf (1) : `RepRestesATextsTest#aPackIsOptionalInJapaneseNotToBeDownloadedSomeDay` (project-model), « no translation: Plus de sons %s :
+un pack de %d sons (%s), à télécharger seulement si tu veux. » Lot en cause : t17-sons, qui a changé cette phrase dans `WizardScreen.kt`
+(« … un pack de %2$s (%3$s)… ») ; la purge enlève l'ancienne clé, que ce test lit encore. Sans la purge, c'est
+`I18nCatalogTest.noTranslationIsLeftUnused` qui la refuserait. À réparer par un lot : le test lit la nouvelle phrase. Non réparé ici.
+
+Sautés : 274 sont les captures de PadLiveScreenshotTest et PadLiveSmallPhoneScreenshotTest (condition de départ non remplie) : ces
+captures ne sont donc PAS prouvées ici. Les 24 autres sont surtout des sièges, qui demandent `-Phuman.dir`.
+
+`Tour8KeyboardBigFontTest`, rouge dans le rapport de base-c18t (`phone360At200`), est vert ici.
+
+## Textes
+
+- Purge : 98 traductions, 7 clés en 14 langues (cinq de home.json, une de record.json, une de ultra1_export.json), commit d'essai `f271659cb`.
+- Seconde lecture d'une clé enlevée : `RepT17MixBarHeightTest` (ligne 51, « Enregistrer les boutons ») : vert, mais mesure désormais
+  le français à la place de l'allemand et de l'anglais.
+- Mots morts de `FrenchWords.kt` : déjà partis dans l'assemblage (3 entrées restent), `RepRestesCWordsTest` vert. Rien à enlever.
+- `registre-echecs.tsv` : fusionné par union (réglage local de git), aucune ligne perdue ; ses 13 lignes répétées étaient déjà dans la base.
+
+## Contrôles rapides sur la tête d'essai
+
+Tous les contrôles de `controles-rapides.sh` sont verts, joués côte à côte, sauf `garde-integration.sh`, non joué : l'essai est fait de
+fusions à la main, qu'il refuse par nature. Restent pour la porte : self-test complet, rejeux, garde transverse, traces.
+
+## À savoir avant la porte
+
+- `eq/paquet-47` a avancé d'un commit de texte pendant l'essai (`9f87cd69c`, PAQUET-47.md seul) ; il se fusionne sans conflit avec l'essai.
+  `eq/paquet-49` part toujours de `e703b6b1`.
+- `eq/rep-t17-padlive-2` (les 14 cas Pad Live) et `eq/c18t-92` (RepT17MixKeepTest) ne sont pas dans l'essai.
+- Durée de l'assemblage à blanc : 12:38 à 13:40 UTC, environ 1 h.
+
+## Ce qui n'est pas vert
+
+Les 16 rouges ci-dessus ; les refus A, B, C1, C2, E, F du pré-vol ; les 274 captures Pad Live non jouées.

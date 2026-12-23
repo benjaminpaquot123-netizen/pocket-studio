@@ -15,3 +15,15 @@ com.pocketstudio.app.restes.RestesAAppRootSongWordTest
 *.PadLiveTouchCountTest
 *.PadLive1PartyTakeTest
 *.HelpCoverageTest
+com.pocketstudio.app.acid.Tour11SAcidHeaderTest
+*.Tour9L5bTutoWordsTest
+*.Tour10MotsTest
+*.Lot6PadKeptBandTest
+*.GlossaryTest
+*.ProjectsSafetyTest
+*.CaptureMatrixPhone360Test
+*.CaptureMatrixPhone411Test
+*.CaptureMatrixPhoneLandTest
+*.CaptureMatrixTablet8Test
+*.CaptureMatrixBigFontTest
+*.CaptureMatrixTablet11LandTest

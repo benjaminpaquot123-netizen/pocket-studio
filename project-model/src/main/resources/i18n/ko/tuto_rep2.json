@@ -1,1 +1,8 @@
-{}
+{
+  "La suite est sur %s": "다음은 %s",
+  "La suite est dans la mesure %d": "다음은 %d마디",
+  "La démo garde la main.": "지금은 데모가 조작 중이에요.",
+  "Le tuto demande : %1$s · %2$s.": "튜토리얼이 원하는 키: %1$s · %2$s.",
+  "Longueurs posées, en mesures : %s.": "길이를 맞췄어요(마디 수): %s.",
+  "actuelle": "현재"
+}

@@ -1,1 +1,6 @@
-{}
+{
+  "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "Keluar menghentikan rekaman: rekaman ini menggantikan lagumu. Yang lama tidak hilang, tersimpan di “%s”.",
+  "Quitter et garder les deux": "Keluar, simpan keduanya",
+  "Des boucles tournent": "Loop sedang berputar",
+  "Enregistré sans le bouton M (muet). Break : ■.": "Direkam tanpa tombol M (senyap). Break: ■."
+}

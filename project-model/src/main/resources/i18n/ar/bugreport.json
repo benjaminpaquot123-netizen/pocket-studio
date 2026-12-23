@@ -11,7 +11,6 @@
   "Ajouter une capture": "إضافة لقطة شاشة",
   "%1$d / %2$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸.": "%1$d / %2$d صور مضافة. «التقاط الشاشة»: اذهب إلى الشاشة المطلوبة ثم اضغط 📸.",
   "%1$d / %2$d images : c'est le maximum.": "%1$d / %2$d صور: هذا هو الحد الأقصى.",
-  "Joindre le projet": "إرفاق المشروع",
   "« %s » : le fichier du morceau, sans ses sons": "«%s»: ملف الأغنية، بدون أصواتها",
   "Ce qui sera envoyé": "ما الذي سيُرسل",
   "Rien ne part tout seul : « Partager » ouvre le menu d'Android et tu choisis à qui l'envoyer.": "لا شيء يخرج وحده: «مشاركة» يفتح قائمة Android وأنت تختار المستلم.",
@@ -29,7 +28,6 @@
   "Les %1$d derniers écrans et gestes, et %2$d erreurs": "آخر %1$d شاشات وحركات، و%2$d أخطاء",
   "Le rapport du plantage de la dernière fois": "تقرير الانهيار في المرة السابقة",
   "Captures d'écran : %d": "لقطات الشاشة: %d",
-  "Le projet « %s » (sans ses sons)": "المشروع «%s» (بدون أصواته)",
   "La capture n'a pas marché.": "لم ينجح التقاط الشاشة.",
   "Une image n'a pas pu être ajoutée.": "تعذّرت إضافة صورة.",
   "Rapport de bug": "بلاغ خلل",
@@ -38,6 +36,5 @@
   "Le rapport n'a pas pu être préparé.": "تعذّر تجهيز البلاغ.",
   "Voir le rapport tel qu'il partira": "عرض البلاغ كما سيُرسل",
   "Masquer le rapport": "إخفاء البلاغ",
-  "Le nom et les réglages du projet ouvert (style, tempo, position)": "اسم المشروع المفتوح وإعداداته (النمط، السرعة، الموضع)",
   "%d images au plus : les autres ne sont pas ajoutées.": "%d صور كحد أقصى: لن تُضاف البقية."
 }

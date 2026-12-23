@@ -19,7 +19,7 @@ object ScreenHelp {
     // --- Pad Live ---
     /**
      * AIDE-SYNTH-1, DIALOG-137: names the buttons on screen (the pack button shows the style's name, « Annuler » only
-     * shows under the pads after a swap). Text it replaces (translated in ultra3z5.json): « Pad Live a 4 pages de 16 pads, A à D : touche une lettre pour changer de page. « Pack » remplit la page affichée avec les sons d'un style ; « Annuler » la remet comme avant. L'étoile « Défi » lance un défi. »
+     * shows under the pads after a swap).
      */
     val PADLIVE_PAGES: Help get() = Help(
         tr("Pages et packs"),
@@ -113,6 +113,28 @@ object ScreenHelp {
             ),
         )
     }
+
+    /**
+     * DIALOG-139: « Volume visé » where one exports, whose chips are fewer than Mix's: names only [offered], the
+     * targets with a chip there. SEA-59: a [loop] exported alone is measured on the loop, not on the song.
+     */
+    fun exportTarget(styleLufs: Float, offered: List<com.pocketstudio.model.TargetChoice>, loop: Boolean): Help = com.pocketstudio.model.LoudnessTargets.let { t ->
+        val whole = offered.mapNotNull {
+            when (it) {
+                com.pocketstudio.model.TargetChoice.STREAMING -> tr("Streaming (−14 LUFS)")
+                com.pocketstudio.model.TargetChoice.APPLE -> tr("Apple Music (−16)")
+                com.pocketstudio.model.TargetChoice.FREE -> tr("Libre")
+                else -> null
+            }
+        }.reduce { a, b -> tr("%s et %s", a, b) }
+        val auto = t.formatTarget(styleLufs)
+        val club = t.formatTarget(t.clubLufs(styleLufs))
+        Help(
+            tr("Volume visé"),
+            if (loop) tr("Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1\$s LUFS, ton style) et Club (%2\$s LUFS) se mesurent sur le passage le plus fort ; %3\$s sur toute la boucle. Si le son devait s'écraser, l'appli s'arrête avant et le dit.", auto, club, whole)
+            else tr("Le volume visé, en LUFS : plus près de 0, plus fort. Une cible par projet, la même dans Mix et au partage. Auto (%1\$s LUFS, ton style) et Club (%2\$s LUFS) se mesurent sur le passage le plus fort ; %3\$s sur tout le morceau. Si le son devait s'écraser, l'appli s'arrête avant et le dit.", auto, club, whole),
+        )
+    }
     val MASTER_CEILING: Help get() = Help(
         tr("Plafond de crête"),
         tr("Le point le plus haut que le son a le droit de toucher. −1 dBTP garde une marge : le fichier ne grésille pas une fois compressé (M4A, streaming)."),
@@ -151,7 +173,7 @@ object ScreenHelp {
     )
     val SIMPLE_MIX: Help get() = Help(
         tr("Le Mix simple"),
-        tr("Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout à zéro » remet les volumes du départ."),
+        tr("Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ."),
     )
     val MIX_LOOP: Help get() = Help(
         tr("Partie en boucle"),

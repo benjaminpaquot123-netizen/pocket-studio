@@ -259,6 +259,16 @@ object Rapport {
             appendLine("## Notes")
             notes.forEach { appendLine("- ${it.step} : ${it.text}") }
         }
+        // L-B4b: a crash's report brings what the app was doing before it stopped.
+        val journal = runCatching { journalDAvant(lines) }.getOrDefault("").trim()
+        if (journal.isNotEmpty()) {
+            appendLine()
+            appendLine("## $JOURNAL_TITRE")
+            appendLine()
+            appendLine("```")
+            appendLine(journal)
+            appendLine("```")
+        }
         val anciens = passagesDAvant(avant, lines, etapes)
         if (anciens.isNotEmpty()) {
             appendLine()
@@ -267,6 +277,10 @@ object Rapport {
             anciens.forEach { appendLine("- $it") }
         }
     }
+
+    /** L-B4b: the journal kept when the app stopped in a test of the run given; set by [BenTestActivity], which has the phone's files. */
+    @Volatile var journalDAvant: (List<Carnet.Ligne>) -> String = { "" }
+    const val JOURNAL_TITRE = "Journal de l'appli avant son arrêt (applog-previous.txt)"
 
     /** Robot R1: the section of what earlier runs left red, crashed or not conclusive (never in the verdict of now). */
     const val AVANT_TITRE = "Passages d'avant, pas rejoués"

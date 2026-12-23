@@ -47,7 +47,7 @@ fun Project.clipPreview(sceneIndex: Int, key: String): ClipPreview {
         key.startsWith("inst:") -> {
             val id = key.removePrefix("inst:").toIntOrNull() ?: return ClipPreview.EMPTY
             if (instrumentTracks.none { it.id == id }) return ClipPreview.EMPTY
-            notesPreview(if (id == 0) s.synthNotes else s.trackNotes[id] ?: NoteClip())
+            notesPreview((if (id == 0) s.synthNotes else s.trackNotes[id] ?: NoteClip()).inSteps())
         }
         else -> ClipPreview.EMPTY
     }
@@ -83,6 +83,13 @@ internal fun acidPreview(a: AcidPattern): ClipPreview {
     return ClipPreview(steps, marks, ClipPreview.ACID)
 }
 
+/** The clip's notes in steps, as [notesPreview] reads them (the piano roll keeps them in ticks). */
+private fun NoteClip.inSteps(): NoteClip {
+    val tick = NoteClip.TICKS_PER_STEP
+    return copy(notes = notes.map { it.copy(start = it.start / tick, length = ((it.length + tick - 1) / tick).coerceAtLeast(1)) })
+}
+
+/** [c]'s notes to draw; their starts and lengths are in steps here. */
 internal fun notesPreview(c: NoteClip): ClipPreview {
     val steps = c.steps.coerceAtLeast(1)
     val notes = c.notes.filter { it.start < steps }.take(ClipPreview.MAX_MARKS)

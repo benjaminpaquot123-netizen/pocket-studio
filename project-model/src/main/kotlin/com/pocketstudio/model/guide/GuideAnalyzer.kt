@@ -1,11 +1,14 @@
 package com.pocketstudio.model.guide
 
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.Buses
 import com.pocketstudio.model.ChordTrack
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
+import com.pocketstudio.model.InstrumentTrack
+import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.LoudnessTarget
 import com.pocketstudio.model.LoudnessTargets
 import com.pocketstudio.model.MelodyMetrics
@@ -15,7 +18,9 @@ import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.syncScenes
@@ -79,6 +84,7 @@ data class GuideReport(
     /**
      * How far the song is: the cards settled (decided, ticked or passed over) out of [applicable], the same count as
      * « Étape n/N » and [toDecide]; in the Mode simple, over the whole parcours (DIALOG-25: the same % in both modes).
+     * The one on the screen may be higher for a while: [GuideProgress].
      */
     val percent: Int get() = wholePercent ?: percentOf(applicable, applicable - toDecide)
 
@@ -88,6 +94,50 @@ data class GuideReport(
     fun status(id: String): GuideCardStatus? = (alerts + cards).firstOrNull { it.card.id == id }
 
     fun fact(id: String): GuideFact? = facts.firstOrNull { it.id == id }
+}
+
+/**
+ * T17-61: the percentage the Guide shows while one song is worked on. What is added brings cards of its own to decide, so
+ * the plan's figure ([GuideReport.percent]) went back (44 % then 43 %) for having worked: the one shown holds where it was
+ * until the plan catches up. It comes down only when a choice is undone or something is taken away (nothing added), and
+ * starts again from the plan's figure on another song or another parcours. Kept in memory only, one per song open.
+ * Beside it, « à décider » and « Étape n/N » stay the plan's own counts: they say the cards the addition brought.
+ */
+class GuideProgress {
+    private var song: Pair<String, String>? = null
+    private var held = 0
+    private var choices = 0
+    private var material: List<Int> = emptyList()
+
+    /** The figure to show for [p] followed with the parcours [style], whose plan says [plan] %. */
+    fun shown(p: Project, style: String, plan: Int): Int {
+        val key = p.name to style
+        val decided = p.guide.cards.values.count { it.status.settled } + p.guide.refusals.size
+        val now = materialOf(p)
+        val steps = now.zip(material) { a, b -> a - b }
+        val back = decided < choices || (steps.any { it < 0 } && steps.none { it > 0 })
+        held = if (song != key || back) plan else maxOf(held, plan)
+        song = key
+        choices = decided
+        material = now
+        return held
+    }
+
+    /** What the song is made of, counted: tracks, notes, hits, steps of the 303, parts, effects, curves. */
+    private fun materialOf(p: Project): List<Int> {
+        val scenes = p.allScenes
+        return listOf(
+            p.instrumentTracks.size,
+            p.audioTracks.count { it.clip != null },
+            scenes.size,
+            scenes.sumOf { s -> s.synthNotes.notes.size + s.trackNotes.values.sumOf { it.notes.size } },
+            scenes.sumOf { s -> s.drums.lanes.sumOf { it.hits.size } },
+            scenes.sumOf { s -> s.acid.steps.count { it.gate } },
+            p.song.size,
+            (p.mixer.channels.flatMap { it.inserts } + p.mixer.master).count { it.effect != EffectType.NONE && !it.bypass },
+            p.automation.size,
+        )
+    }
 }
 
 /**
@@ -337,12 +387,17 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         // Audit final: placed means at least half of them apart from the centre (one track moved is not a stereo picture).
         predicates["pans"] = placed.isNotEmpty() && placed.count { abs(panOf(it)) > 0.01f } * 2 >= placed.size
         if (placed.isNotEmpty() && placed.all { abs(panOf(it)) <= 0.01f }) {
-            fact("mix.no_pans", GuideSeverity.WARN, tr("%d pistes, toutes au centre : rien n'est placé dans la stéréo.", placed.size), placed.map { it.key }, listOf(placed.size.toFloat()))
+            // T17-129: the Mix shows more strips than the tracks counted here (melodic ones that play): they are named.
+            fact("mix.no_pans", GuideSeverity.WARN, tr("%d pistes, toutes au centre : rien n'est placé dans la stéréo.", placed.size) + " " + tr("Pistes à placer : %s.", names(placed)), placed.map { it.key }, listOf(placed.size.toFloat()))
         }
         val faders = (melodic + song.tracks.filter { it.key == GuideTrack.DRUMS }).mapNotNull { p.mixer.channels.getOrNull(it.channel)?.volume }
         // Audit final: a balance means at least half of the faders moved (one fader moved is not a balance).
         predicates["faders"] = faders.isNotEmpty() && faders.count { abs(it - 0.8f) > 0.005f } * 2 >= faders.size
-        if (faders.isNotEmpty() && faders.all { abs(it - 0.8f) <= 0.005f }) fact("mix.faders_flat", GuideSeverity.WARN, tr("Tous les faders sont à 0 dB : la balance n'est pas encore faite."))
+        // T17-128: « Tous les faders » are the Mix's own strips, the ones that play nothing too, not only the tracks heard.
+        val strips = listOf(0, 1, LiveSlots.REMIX_CHANNEL) + p.audioTracks.map { AudioTrack.mixerChannel(it.id) } +
+            p.instrumentTracks.filter { !(p.firstTrackDeleted && it.id == 0) }.map { InstrumentTrack.mixerChannel(it.id) }
+        val allFlat = strips.all { ch -> p.mixer.channels.getOrNull(ch)?.let { abs(it.volume - 0.8f) <= 0.005f } != false }
+        if (faders.isNotEmpty() && faders.all { abs(it - 0.8f) <= 0.005f } && allFlat) fact("mix.faders_flat", GuideSeverity.WARN, tr("Tous les faders sont à 0 dB : la balance n'est pas encore faite."))
         val busy = song.tracks.filter { t -> moving(t.channel).size > 2 }
         if (busy.isNotEmpty()) fact("curves.too_many", GuideSeverity.WARN, tr("Plus de deux courbes sur : %s. Le mix bouge peut-être trop.", names(busy)), busy.map { it.key })
 

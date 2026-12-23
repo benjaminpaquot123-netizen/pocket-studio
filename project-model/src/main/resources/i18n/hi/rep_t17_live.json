@@ -1,1 +1,6 @@
-{}
+{
+  "Quitter arrête la prise : elle remplace ta chanson. L'ancienne n'est pas perdue, elle est gardée dans « %s ».": "बाहर निकलने से टेक रुकता है और तुम्हारे गाने की जगह ले लेता है। पुराना खोता नहीं, “%s” में रहता है।",
+  "Quitter et garder les deux": "निकलो, दोनों रखो",
+  "Des boucles tournent": "लूप बज रहे हैं",
+  "Enregistré sans le bouton M (muet). Break : ■.": "M (चुप) बटन रिकॉर्ड नहीं होता। ब्रेक: ■।"
+}

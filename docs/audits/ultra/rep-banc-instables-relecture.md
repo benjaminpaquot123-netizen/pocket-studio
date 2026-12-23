@@ -1,5 +1,10 @@
 # REP-BANC-INSTABLES : relecture neuve (critique à l'aveugle), deuxième passage
 
+relu : fb3e69588c257508885d472cb1a130800d2ba62d
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : seul le rapport a changé depuis 3819ceea (liste des chemins et des tests) ; un détail : I1 y est dit « pas reproduit », la fiche voulait « bloqué : pas reproduit ». 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
+
 code relu : 3819ceea0a5ae066deb6117dac4b87c01787b425
 
 La première relecture (code relu 67a27fbc : 0 bloquant, 1 grave G1, mineurs M1 à M4) a été suivie du commit 3819ceea.

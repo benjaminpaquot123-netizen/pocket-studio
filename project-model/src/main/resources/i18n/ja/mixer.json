@@ -177,8 +177,6 @@
   "Télécharger le modèle (%s)": "モデルをダウンロード（%s）",
   "Un effet peut ne jouer que dans certaines parties : touche ses lettres.": "エフェクトは一部のパートだけで鳴らせます：その文字をタップしてね。",
   "Un export est déjà en cours : attends qu'il finisse.": "書き出し中です。終わるまで待ってね。",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s.": "トラックごとに1ファイル（ドラム、アシッド、シンセ、リミックス）、ほかで再利用できます。空やミュートのトラックはスキップ。範囲：%s。",
-  "Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau.": "トラックごとに1ファイル（ドラム、アシッド、シンセ、リミックス）、ほかで再利用できます。空やミュートのトラックはスキップ。範囲：曲全体。",
   "Un téléchargement de modèle est en cours : réessaie quand il sera fini.": "モデルをダウンロード中です。終わったらもう一度試してね。",
   "Une génération de son est en cours : relance quand elle sera finie.": "音を生成中です。終わったらもう一度試してね。",
   "Une séparation est en cours : attends qu'elle finisse.": "分離中です。終わるまで待ってね。",

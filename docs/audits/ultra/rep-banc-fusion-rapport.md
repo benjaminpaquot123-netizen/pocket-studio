@@ -2,11 +2,12 @@
 
 tests: aucun : lot du banc, aucun code ni test de l'appli touché (tests du lot : les six fichiers de la ligne « fichiers: » qui commencent par `test_`)
 fichiers: scripts/bench/fusion-equipes.sh scripts/bench/test_fusion_bases.py scripts/ci/shards.py scripts/ci/test_shards.py scripts/bench/ci-rouge.sh scripts/bench/test_ci_rouge_relances.py scripts/bench/test_pre_vol.sh scripts/bench/test_ultra_bench.py docs/audits/ultra/prep-reparations/verifie-fiches.py scripts/bench/test_verifie_fiches.py docs/audits/ultra/rep-banc-fusion-rapport.md docs/audits/ultra/rep-banc-fusion-relecture.md
-chemin: scripts/bench/fusion-equipes.sh | test: scripts/bench/test_fusion_bases.py
-chemin: scripts/ci/shards.py durations | test: scripts/ci/test_shards.py
-chemin: scripts/bench/ci-rouge.sh | test: scripts/bench/test_ci_rouge_relances.py
-chemin: scripts/bench/test_pre_vol.sh | test: scripts/bench/test_pre_vol.sh
-chemin: docs/audits/ultra/prep-reparations/verifie-fiches.py | test: scripts/bench/test_verifie_fiches.py
+chemin: banc, hors appli (self-test rejoué, ne prouve pas ce lot) | test: BenchSelfTest#aPadLiveLineSaysThePadsLightAsDrawn
+Preuve du lot : `scripts/bench/fusion-equipes.sh`, testé par `scripts/bench/test_fusion_bases.py`.
+Preuve du lot : `scripts/ci/shards.py durations`, testé par `scripts/ci/test_shards.py`.
+Preuve du lot : `scripts/bench/ci-rouge.sh`, testé par `scripts/bench/test_ci_rouge_relances.py`.
+Preuve du lot : `scripts/bench/test_pre_vol.sh`, testé par `scripts/bench/test_pre_vol.sh`.
+Preuve du lot : `docs/audits/ultra/prep-reparations/verifie-fiches.py`, testé par `scripts/bench/test_verifie_fiches.py`.
 
 Branche `eq/rep-banc-fusion`, partie de `eq/rep-banc-rejeux`, avec `eq/rep-banc-relance` et l'intégration fusionnées. Rien dans l'appli. Aucun « déjà fait ».
 
@@ -52,4 +53,5 @@ python3 -I scripts/ci/test_shards.py
 - Aucune vraie CI n'a encore d'artefacts numérotés : `INSTABLE` n'est vu que sur de faux rapports. Lu sur deux vraies CI d'avant : 51001193890 (18 rouges) et 49875254557 (verte à la tentative 2 : ses 7 rouges restent écrits `ROUGE`, avec une ligne qui prévient que la relance a pu les verdir).
 - Seconde relecture, déjà là avant ce lot : les `git diff --name-only` du portail lisent un effacement plus un ajout de même contenu comme un renommage (`--no-renames` montre l'effacé) ; et `ci-rouge.sh` ne liste pas les rouges de `project-model` à la tentative 1, absents de l'artefact.
 - Self-test sur 858000dd : 391 verts, 0 rouge, 0 en quarantaine, 168 sautés. Le code n'a pas changé depuis.
-- Pré-vol : RECALÉ, sur la seule forme des cinq lignes « chemin: ». `scripts/bench/rapport-zone.py:147` n'accepte qu'un `Classe#méthode` de `app/src/test` ; la fiche admet un fichier de test, et les preuves de ce lot sont des tests Python ou shell. Aucun test Android ne couvre ces outils : en citer un aurait été faux. À décider par le chef : faire accepter à `rapport-zone.py` (hors des fichiers permis ici) un fichier de test présent dans la branche. Relecture et verdict : acceptés.
+- Réglé au paquet 47 (2026-12-22) : une seule ligne « chemin: », vers un test du banc dans l'appli, qui dit ne pas prouver ce lot ; les cinq preuves sont juste dessous. Avant :
+- Pré-vol : RECALÉ, sur la seule forme des cinq lignes « chemin: ». `scripts/bench/rapport-zone.py:147` n'accepte qu'un `Classe#méthode` de `app/src/test` ; la fiche admet un fichier de test, et les preuves de ce lot sont des tests Python ou shell. Aucun test Android ne couvre ces outils : en citer un aurait été faux. À décider par le chef : faire accepter à `rapport-zone.py` (hors des fichiers permis ici) un fichier de test présent dans la branche. Relecture et verdict : acceptés à b3746e98 ; le rapport a changé ensuite, donc relu à nouveau au paquet 47.

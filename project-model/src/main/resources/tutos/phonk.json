@@ -142,7 +142,7 @@
         {
           "id": "bass_do",
           "text": "À toi : touche les 5 notes en pointillé de la mesure 1.",
-          "textPro": "À toi : crée la piste Basse (« Basse 808 »). Mesure 1 : Fa1 sur les 3 kicks, puis Do2 qui dure sous Fa2 : le glissé vers l'octave. « Copier » : elle suit l'accord (Sol♭ au 3e accord, le ♭II).",
+          "textPro": "À toi : crée la piste Basse (« 808 »). Mesure 1 : Fa1 sur les 3 kicks, puis Do2 qui dure sous Fa2 : le glissé vers l'octave. « Copier » : elle suit l'accord (Sol♭ au 3e accord, le ♭II).",
           "check": "notes:bass",
           "length": 16,
           "spot": "notes.track",
@@ -268,7 +268,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : la voix robot seule.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:lead"
         },
         {
           "id": "map_refrain",

@@ -311,7 +311,9 @@ fun MixerScreen(
             LimiterLine { meters().getOrElse(LIMITER_METER) { 1f } }
             // With a target the limiter works on purpose: lowering the master would only raise its gain.
             if (target == com.pocketstudio.model.TargetChoice.OFF) LimiterHint({ meters().getOrElse(LIMITER_METER) { 1f } }, masterDb, actions.setMasterDb)
-            MasterLoudnessPanel(loudness, target, freeLufs, styleLufs, actions.chooseTarget, styleName)
+            MasterLoudnessPanel(loudness, target, freeLufs, styleLufs, actions.chooseTarget, styleName) {
+                (automation.playStep?.invoke() ?: -1) >= 0 || (automation.playSongStep?.invoke() ?: -1) >= 0
+            }
             MasterProPanel(actions.pro) { meters().getOrElse(LIMITER_METER) { 1f } }
             var open by rememberSaveable { mutableStateOf(false) }
             // Tour 14, N34: a tutorial step asking for a master effect unfolds them (the user may fold them again).
@@ -761,6 +763,39 @@ internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden>
     )
 }
 
+/** Lot REP-MIX, T12-44: what « Piste par piste » gives, the user's own tracks by name ([made]; null: not known). */
+private fun stemsHelp(format: ExportFormat, song: Boolean, bars: String, made: List<String>?): String {
+    val kind = when (format) {
+        ExportFormat.Wav -> "WAV"
+        ExportFormat.Flac -> "FLAC"
+        ExportFormat.M4a -> "M4A"
+    }
+    return when {
+        made == null -> tr("Tu recevras un fichier %s par piste qui joue.", kind)
+        made.isEmpty() -> tr("Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.")
+        song -> tr("Tu recevras un fichier %1\$s par piste, sur tout le morceau : %2\$s.", kind, made.joinToString(", "))
+        else -> tr("Tu recevras un fichier %1\$s par piste, sur %2\$s : %3\$s.", kind, bars, made.joinToString(", "))
+    }
+}
+
+/**
+ * Lot REP-MIX, T12-43: the file's bits before and after « Piste par piste » was last turned on or off, null when they
+ * stayed the same or when another choice changed them since.
+ */
+@Composable
+private fun rememberBitsChange(export: ExportUi): Pair<Int, Int>? {
+    val stems = export.what == ExportWhat.Stems
+    val bits = export.pro.bitsFor(export.format, export.limited, export.bits16)
+    var last by androidx.compose.runtime.remember { mutableStateOf(stems to bits) }
+    var change by androidx.compose.runtime.remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    androidx.compose.runtime.LaunchedEffect(stems, bits) {
+        val (wasStems, wasBits) = last
+        if (stems != wasStems || bits != wasBits) change = (wasBits to bits).takeIf { stems != wasStems && bits != wasBits }
+        last = stems to bits
+    }
+    return change
+}
+
 @Composable
 internal fun ExportCard(
     export: ExportUi, actions: MixerActions, hasSong: Boolean = true, modifier: Modifier = Modifier,
@@ -827,9 +862,7 @@ internal fun ExportCard(
             when (export.what) {
                 ExportWhat.Loop -> tr("La partie en cours, jouée sur %s.", bars)
                 ExportWhat.Song -> if (hasSong) tr("Toutes les parties de Structure, dans l'ordre.") else tr("Le morceau est vide : ajoute des parties dans Structure.")
-                ExportWhat.Stems ->
-                    if (hasSong) tr("Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur tout le morceau.")
-                    else tr("Un fichier par piste (batterie, acide, synthé, remix) pour les reprendre ailleurs. Les pistes vides ou coupées sont sautées. Sur %s.", bars)
+                ExportWhat.Stems -> stemsHelp(export.format, hasSong, bars, (stemSkips as? com.pocketstudio.app.rhythm.StemPlan)?.made)
             },
             style = MaterialTheme.typography.bodySmall, color = if (export.what == ExportWhat.Song && !hasSong) Neon.Amber else Neon.TextSecondary,
         )
@@ -874,7 +907,7 @@ internal fun ExportCard(
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         // Audit ultra round 3 (n° 10, seats A d 4, F b 26): the target chosen here too, not five swipes away in the master's card.
-        if (export.what != ExportWhat.Stems) target?.let { TargetPicker(it, { c -> actions.chooseTarget(c, null) }, "export_target", enabled = !export.running) }
+        if (export.what != ExportWhat.Stems) target?.let { TargetPicker(it, { c -> actions.chooseTarget(c, null) }, "export_target", enabled = !export.running, loop = export.what == ExportWhat.Loop) }
         if (export.what != ExportWhat.Stems) {
             Text(tr("Fondu de fin"), style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -892,6 +925,7 @@ internal fun ExportCard(
         // Chantier 2 (G4, recette tel-06): the shared fold, closed it says what it holds (a changed value in orange).
         com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced },
             Modifier.bringIntoViewRequester(title.requester).onGloballyPositioned { title.coords = it }.testTag("export_advanced"))
+        val bitsChange = rememberBitsChange(export)
         if (advanced) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(
@@ -925,6 +959,10 @@ internal fun ExportCard(
                     )
                 }
             }
+            bitsChange?.let { (from, to) ->
+                Text(tr("Avec ce choix, l'export passe de %1\$s à %2\$s.", com.pocketstudio.app.export.bitsLabel(from), com.pocketstudio.app.export.bitsLabel(to)),
+                    style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary, modifier = Modifier.testTag("export_bits_changed"))
+            }
             val pro = when {
                 // M4A and FLAC cannot hold peaks over 0 dBFS: the limiter stays rather than clip them.
                 (export.limiterOff || export.what != ExportWhat.Stems) && export.format != ExportFormat.Wav ->
@@ -934,7 +972,8 @@ internal fun ExportCard(
                 export.noLimiter -> tr("Le mix garde sa marge, sans limiteur. En WAV, fichier 32 bits flottants : rien n'est écrêté.")
                 else -> null
             }
-            pro?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
+            // Packet 43: a running export locks these choices: their explanation folds, « Annuler » comes up whole.
+            pro?.takeIf { !export.running }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary) }
             // Lot E: the file's final form (rate, bits, dither, range, start and end, stems, tags, report).
             com.pocketstudio.app.export.ExportOptionsPanel(export, hasSong, actions.pro)
         }

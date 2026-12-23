@@ -1,5 +1,10 @@
 # REP-BANC-ETIQUETTE : relecture neuve
 
+relu : 6b18dc06438c28166140f649f5dadbb48c218133
+
+Relecture neuve de l'écart, paquet 47 (2026-12-22, un autre relecteur) : seule une fusion de l'intégration (textes) est venue depuis 4fce2d96 ; deux phrases inexactes du rapport, lignes 10 et 35, déjà là. 0 bloquant, 0 grave. La relecture d'avant suit, inchangée.
+
+
 relu : 4fce2d966
 
 | N° | Gravité | Constat | État |

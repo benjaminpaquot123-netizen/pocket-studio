@@ -17,6 +17,8 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.liveRowsShown
 import com.pocketstudio.ui.PocketStudioTheme
+import androidx.compose.runtime.mutableStateOf
+import com.pocketstudio.model.LiveSlots
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -130,6 +132,43 @@ class C18t38GrilleTest {
     @Test fun everyRowLetterIsWholeInEveryLanguageOnAUsualPhone() = rowFWholeInEveryLanguage()
 
     @Test fun everyRowLetterIsWholeWithASongInEveryLanguage() = rowFWholeInEveryLanguage(com.pocketstudio.app.nav.acidTechnoSong())
+
+    /** A small phone: « Lancer à » and « Cases » wait while the panel is open, folding it gives them back. */
+    @Test @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    fun theTopLineComesBackWhenThePanelFolds() {
+        show()
+        assertTrue("hidden under the open panel", !there("live_quantum") && !there("live_cases_more"))
+        compose.onNodeWithTag(if (there("live_panel_fold")) "live_panel_fold" else "live_panel_handle").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("live_quantum").assertIsDisplayed()
+        compose.onNodeWithTag("live_cases_more").assertIsDisplayed()
+    }
+
+    /** Touching « Lancer à » changes its words, never its place: the line does not go away under the finger, row F stays whole. */
+    @Test fun launchAtStaysWhateverItsValue() {
+        val song = com.pocketstudio.app.nav.acidTechnoSong()
+        var p by mutableStateOf(song)
+        val wrong = mutableListOf<String>()
+        compose.setContent {
+            key(visit) { PocketStudioTheme { LiveScreen(LiveScreenUi(p, LiveState.on(0), clock = 3, playing = true, reducedMotion = true), LiveActions(), initialTab = LivePanelTab.Effets) } }
+        }
+        try {
+            for (l in com.pocketstudio.model.i18n.Lang.entries) {
+                com.pocketstudio.model.i18n.I18n.lang = l
+                p = song
+                visit++
+                compose.waitForIdle()
+                for ((bars, fine) in listOf(1 to 0, 2 to 0, 4 to 0, 1 to LiveSlots.QUANTUM_BEAT, 1 to LiveSlots.QUANTUM_HALF_BAR)) {
+                    p = song.copy(liveQuantum = bars, liveQuantumFine = fine)
+                    compose.waitForIdle()
+                    if (!there("live_quantum")) wrong += "${l.code} $bars/$fine: gone"
+                    val f = compose.onNodeWithTag("live_row_5").getBoundsInRoot()
+                    if (f.bottom - f.top < 29.5.dp) wrong += "${l.code} $bars/$fine: row F is ${f.bottom - f.top} high"
+                }
+            }
+        } finally { com.pocketstudio.model.i18n.I18n.lang = com.pocketstudio.model.i18n.Lang.FR }
+        assertEquals(emptyList<String>(), wrong)
+    }
 
     private fun rowFWholeInEveryLanguage(p: Project = one.copy(scenes = List(6) { Scene() }).sanitized()) {
         val wrong = mutableListOf<String>()

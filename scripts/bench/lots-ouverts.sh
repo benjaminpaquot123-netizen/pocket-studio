@@ -208,10 +208,16 @@ if [ "${#held[@]}" -gt 0 ]; then
     FILENAME ~ /\/ids$/ { split($0, w, " "); id[w[2]] = w[1]; next }
     FILENAME ~ /\/names$/ { if ($1 in id) change[$2 FS $3] = change[$2 FS $3] " " id[$1]; next }
     { key = $1 FS $2; print $1, $2, (key in change) ? change[key] : "commit " $1 }' "$tmp/ids" "$tmp/names" "$tmp/touched" > "$tmp/changes"
-  git -c core.quotePath=false log --merges --cc -p --format='commit %H' --no-ext-diff --no-textconv --no-color "${want[@]}" --not "$base" | awk -v OFS='\t' '
+  # What a merge changes by itself: all that differs from git's own merge (one side kept whole in a conflict too, which
+  # --cc does not show); --cc for the merges of more than two heads, which --remerge-diff leaves out.
+  for how in --remerge-diff --cc; do
+    git -c core.quotePath=false log --merges "$how" --name-only --format='commit %H' --no-ext-diff --no-textconv "${want[@]}" --not "$base" || echo "failed"
+  done | awk -v OFS='\t' '
     FILENAME != "-" { wanted[$0] = 1; next }
     /^commit / { sha = $2; next }
-    /^diff --cc / && (substr($0, 11) in wanted) { print sha, substr($0, 11), "commit " sha }' "$tmp/files" - >> "$tmp/changes"
+    $0 == "failed" { bad = 1; exit }
+    $0 in wanted { print sha, $0, "commit " sha }
+    END { exit bad }' "$tmp/files" - >> "$tmp/changes" || { echo "lots-ouverts : git ne sait pas relire les fusions des lots" >&2; exit 2; }
 fi
 # Two lists per lot, « <file> TAB <change> »: $tmp/own.<n>, its own commits; $tmp/all.<n>, all it holds and the base does not.
 declare -A listed=()

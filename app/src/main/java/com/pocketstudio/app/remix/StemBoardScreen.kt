@@ -732,9 +732,6 @@ private fun BoardActionsBar(
                     )
                 }
             }
-            // V1-147: where in the song, asked first.
-            var placing by remember { mutableStateOf<StemSelection?>(null) }
-            placing?.let { chosen -> SongPlaceDialog(actions, listOf(chosen), onPick = { placing = null; actions.send(chosen, it) }, onDismiss = { placing = null }) }
             FlowRow(Modifier.onGloballyPositioned(onPlaces), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 val padding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                 // Audit remix 1215, W5: the cut screen's three words, in its order; then the two extra ways.
@@ -742,7 +739,7 @@ private fun BoardActionsBar(
                 OutlinedButton(onClick = { actions.send(sel, StemDestination.Pad()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_pad")) {
                     Text(tr("Sur un pad"))
                 }
-                OutlinedButton(onClick = { if (CutVisits.asksPlace(actions)) placing = sel else actions.send(sel, StemDestination.Track()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_track")) {
+                OutlinedButton(onClick = { actions.send(sel, StemDestination.Track()) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_track")) {
                     Text(tr("Dans le morceau"))
                 }
                 OutlinedButton(onClick = { actions.send(sel, StemDestination.Live) }, contentPadding = padding, modifier = item(Modifier).testTag("board_to_live")) {

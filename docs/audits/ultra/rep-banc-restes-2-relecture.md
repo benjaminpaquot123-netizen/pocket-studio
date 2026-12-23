@@ -1,6 +1,6 @@
 # REP-BANC-RESTES-2 : relecture
 
-relu : f62c7cea734fb42699906225a540bf935c13ecd6
+relu : d02d59bf6c6690fb0dac1ed1f93c5f2b5632a9b0
 
 Relecture neuve, dans un clone à part, sur de petits dépôts jouets. Rien modifié dans l'atelier de l'équipe.
 
@@ -125,5 +125,23 @@ Fermé : 8, et avec lui le reste de 1. Un correctif relu puis perdu dans un fich
 que l'intégration ait avancé ou non. Deux cas de `test_pre_vol.sh` le gardent (conflit pris côté intégration, retrait après
 fusion propre). Les cas légitimes joués passent encore : fusion propre, json, corrections.tsv, png, suppression, mode, ancêtres croisés.
 Restants, écrits « laissés » dans le rapport : 3, 4, 6 (mineurs). Aucun constat neuf.
+
+## Quatrième lecture : la fusion de `eq/paquet-49` (f62c7cea..d02d59bf)
+
+Depuis f62c7cea : la relecture elle-même, la fusion e746b6053e et trois lignes de rapport. Aucun code neuf du lot.
+- Conflit `test_garde_transverse.sh` : la version gardée est celle du paquet, à la même réparation près (lecture des deux
+  fonctions du pré-vol) et avec trois tuyaux lus jusqu'au bout. Aucun contrôle ni aucune classe perdus.
+- Côté scripts, la fusion n'apporte au lot que `garde-classes.txt` et `shards.py` (identiques au paquet) et les huit pardons du
+  paquet 47 dans `garde-integration.sh` (tous là ; seuls les tuyaux du lot diffèrent du paquet).
+- Lignes « chemin: » : les huit tests existent. « fichiers: » couvre tous les fichiers propres au lot. Les autres fichiers qui
+  diffèrent du paquet viennent de `eq/rep-banc-restes`, absent du paquet : il doit entrer avant, comme `PAQUET-49.md` le prévoit.
+- Joués verts sur cette tête : `test_garde_transverse.sh` (15), `test_garde_integration.sh` (21), `test_selftest_couvre.sh` (30),
+  `test_controles_rapides.sh` (7), `test_gradle_file.sh` (4), `test_lots_ouverts.sh` (57), `test_pret.sh`,
+  `test_fusion_touche_lot.sh`, `test_verifie_fiches.py`, `test_porte_paquet.py` (21), `test_fusion_bases.py` (12),
+  `test_ci_rouge_relances.py` (19), `test_stable.py` (5), `shards.py policy`.
+- `test_entree_paquet.py` : 25 cas sur 26 verts ; le dernier, qui rejoue tout `test_porte_large.py`, coupé par ma limite de
+  560 s sans verdict. Non joués : `test_pre_vol.sh`, le self-test entier, Gradle, le pré-vol réel sur le paquet.
+
+Aucun constat neuf. Restent les mineurs 3, 4 et 6.
 
 Verdict : 0 bloquant, 0 grave

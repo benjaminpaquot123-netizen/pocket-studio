@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -48,8 +48,10 @@ fun PlayPanel(
      */
     compact: Boolean = false,
 ) {
+    // C18T-04 (C18-langues-22): one line each, never « Modu / l. »; the column grows with the letters, lined up on both rows.
+    val names = if (compact) 52.dp else 52.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
     val bend: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
-        Text(tr("Bend"), style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(52.dp))
+        Text(tr("Bend"), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, modifier = Modifier.widthIn(min = names))
         ProSlider(
             value = play.bend, onValueChange = actions.setBend, valueRange = -1f..1f,
             onValueChangeFinished = { actions.setBend(0f) },  // a pitch wheel springs back
@@ -59,7 +61,7 @@ fun PlayPanel(
         )
     }
     val mod: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
-        Text(tr("Modul."), style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(52.dp))
+        Text(tr("Modul."), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, modifier = Modifier.widthIn(min = names))
         ProSlider(value = play.mod, onValueChange = actions.setMod, modifier = Modifier.weight(1f).testTag("mod"), label = tr("Modul."),
             valueText = com.pocketstudio.model.i18n.percent((play.mod * 100).roundToInt()))
     }

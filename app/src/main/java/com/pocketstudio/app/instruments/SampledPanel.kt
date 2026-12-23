@@ -5,6 +5,9 @@ import com.pocketstudio.model.i18n.tr
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -19,12 +22,15 @@ import androidx.compose.material3.MaterialTheme
 import com.pocketstudio.ui.ProSlider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.model.RootNote
@@ -36,6 +42,9 @@ import com.pocketstudio.ui.pillColors
 import com.pocketstudio.ui.WithHelp
 import java.util.Locale
 import kotlin.math.roundToInt
+
+/** The room beside the names of « Bibliothèque » and « Un fichier ». */
+private val SOURCE_PADDING = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
 
 /** The glide time of each track's sound (« track|file »), to give it back when « Glisse (808) » comes on again. */
 @Composable
@@ -59,15 +68,31 @@ internal fun SampledPanel(ui: InstrumentUi, glides: MutableMap<String, Float> = 
             modifier = Modifier.weight(1f, fill = false),
         )
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = ui.chooseSample, modifier = Modifier.pressScale().weight(1f).testTag("sampled_choose")) {
+    val library = tr("  Bibliothèque")
+    val file = tr("  Un fichier")
+    val choose = @Composable { modifier: Modifier ->
+        Button(onClick = ui.chooseSample, contentPadding = SOURCE_PADDING, modifier = modifier.pressScale().testTag("sampled_choose")) {
             Icon(Icons.Filled.LibraryMusic, contentDescription = null)
-            Text(tr("  Bibliothèque"), maxLines = 1)
+            Text(library)
         }
-        OutlinedButton(onClick = ui.importSample, modifier = Modifier.weight(1f).testTag("sampled_import")) {
+    }
+    val import = @Composable { modifier: Modifier ->
+        OutlinedButton(onClick = ui.importSample, contentPadding = SOURCE_PADDING, modifier = modifier.testTag("sampled_import")) {
             Icon(Icons.Filled.FolderOpen, contentDescription = null)
-            Text(tr("  Un fichier"), maxLines = 1)
+            Text(file)
         }
+    }
+    // C18-langues-02: « Bibliothè » and « Un fichi » were cut: one under the other when a name does not fit in half the width.
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val measurer = rememberTextMeasurer()
+        val style = MaterialTheme.typography.labelLarge
+        val density = LocalDensity.current
+        val fits = remember(maxWidth, library, file, style, density) {
+            val room = with(density) { ((maxWidth - 8.dp) / 2 - 24.dp - 24.dp).toPx() }
+            listOf(library, file).all { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width <= room }
+        }
+        if (fits) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { choose(Modifier.weight(1f)); import(Modifier.weight(1f)) }
+        else Column { choose(Modifier.fillMaxWidth()); import(Modifier.fillMaxWidth()) }
     }
     ui.sampledMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber) }
     if (s.file == null) return

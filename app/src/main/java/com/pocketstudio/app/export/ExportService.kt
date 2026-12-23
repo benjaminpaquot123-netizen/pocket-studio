@@ -83,12 +83,13 @@ object ExportRun {
 
 /**
  * C9: what an export made, said where the user is: the file's name and the folder it is in (Musique › BenStudio when
- * its copy went there, otherwise the app's « Mes fichiers »).
+ * its copy went there). C18-fichiers-38: a file whose copy failed is not in « Mes fichiers » (that list shows the copies):
+ * the text says to keep it through the share menu.
  */
 internal fun exportDoneText(names: List<String>, inMusic: Boolean): String {
     val files = names.joinToString(", ")
     val say: (String) -> String =
-        if (inMusic) { it -> tr("Sauvegardé dans Musique › BenStudio : %s", it) } else { it -> tr("Le fichier est dans Mes fichiers : %s.", it) }
+        if (inMusic) { it -> tr("Sauvegardé dans Musique › BenStudio : %s", it) } else { it -> tr("La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.", it) }
     return nameOnItsOwnLine(say, files)
 }
 

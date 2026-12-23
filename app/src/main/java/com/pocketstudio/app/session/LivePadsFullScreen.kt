@@ -243,7 +243,7 @@ private fun PadChooser(pad: Int, ui: LivePadsUi, actions: LivePadsActions, close
     com.pocketstudio.ui.ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("live_pad_chooser"), scrolls = true) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             WholeWordsText(
-                tr("Pad %d : qu'est-ce que tu mets dessus ?", pad + 1),
+                tr("Pad %d du Live : qu'est-ce que tu mets dessus ?", pad + 1),
                 style = MaterialTheme.typography.titleLarge, color = Neon.TextPrimary, fontWeight = FontWeight.Bold,
             )
             if (clip != null) {
@@ -670,7 +670,7 @@ private fun StagePad(
                     state == 1 -> tr("en attente")
                     else -> tr("prêt")
                 }
-                contentDescription = "${clip?.name?.let(DefaultNames::shownSample) ?: tr("Pad %d", i + 1)} · $what"
+                contentDescription = "${clip?.name?.let(DefaultNames::shownSample) ?: tr("Pad %d du Live", i + 1)} · $what"
                 role = Role.Button
                 onClick { tap(); true }
                 onLongClick(tr("Changer le son")) { long(); true }

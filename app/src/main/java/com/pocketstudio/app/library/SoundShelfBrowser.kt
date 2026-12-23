@@ -267,6 +267,8 @@ class ShelfBrowserUi(
     val mineContentOf: (@Composable (List<SoundOption>) -> Unit)? = null,
     /** Audit ultra round 1, n° 11: under the search's sounds, what else answers the words (packs to download). */
     val searchMore: (@Composable (String) -> Unit)? = null,
+    /** T17-117: whether packs are still to come under the search: a search with no hit speaks of them only then. */
+    val morePacks: Boolean = false,
     /** Audit ultra round 1, n° 12: words put in the search from outside (a pack's « Voir ses sons »), each new one once. */
     val searchAsked: String? = null,
     /** Remix audit 1215, X2: the workshop's pieces, a folder before « Récents » (null: not offered here). */
@@ -302,6 +304,12 @@ class SoundMarksUi(val recents: List<String> = emptyList(), val favorites: List<
 
 val LocalSoundMarks = androidx.compose.runtime.staticCompositionLocalOf { SoundMarksUi() }
 
+/** T17-109, T17-110: a pack's name as the interface's language writes it (« Sélection Techno »: « Techno picks »). */
+internal fun packShown(pack: String): String = tr(pack)
+
+/** A pack sound's own name, a kit pad's or a ready-made sound's, as the interface's language writes it. */
+internal fun soundShown(name: String): String = tr(name)
+
 /** The sounds of [shelves] whose name or pack holds [query] (as written or as shown). */
 internal fun shelfSearch(shelves: List<SoundShelf>, query: String): List<SoundOption> {
     val q = query.trim().lowercase()
@@ -336,6 +344,23 @@ class ShelfBrowserActions(
     /** A ✕ on the sounds it may remove (null: none), e.g. a kept synth sound. */
     val remove: ((SoundOption) -> Unit)? = null,
 )
+
+/**
+ * T17-117: what the search field shows while it is empty. Its examples are words [search] finds among [shelves]: the
+ * usual three, those of them that are found (a kick's sounds have no siren), or the first sound's own name.
+ */
+private fun searchExample(shelves: List<SoundShelf>, search: (String) -> List<SoundOption>): String {
+    val usual = tr("Chercher un son (caisse, conga, sirène…)")
+    val words = usual.substringAfter('(').substringAfter('（').substringBefore(')').substringBefore('）')
+        .split(',', '،', '、').map { it.trim().trimEnd('…').trim() }.filter { it.isNotEmpty() }
+    val found = words.filter { search(it).isNotEmpty() }
+    if (found.size == words.size) return usual
+    val said = found.ifEmpty {
+        listOfNotNull(shelves.asSequence().flatMap { it.all }.map { soundShown(it.name.substringBefore(" · ")) }
+            .firstOrNull { name -> name.none { it in "(),（）、،" } && search(name).isNotEmpty() })
+    }
+    return if (said.isEmpty()) tr("Chercher un son") else tr("Chercher un son (%s…)", said.joinToString(com.pocketstudio.model.i18n.listComma()))
+}
 
 /** How many tiles a folder shows before « Voir plus ». */
 private const val PAGE = 30
@@ -389,11 +414,12 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
     BackHandler(enabled = at.isNotEmpty() && moved) { go(parent) }
     Column(modifier.fillMaxWidth().testTag("${ui.tag}_browser"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (at.isEmpty() && ui.search != null) {
+            val example = remember(ui.shelves, com.pocketstudio.model.i18n.I18n.lang, com.pocketstudio.model.i18n.I18n.everyday) { searchExample(ui.shelves, ui.search) }
             OutlinedTextField(
                 value = query, onValueChange = { query = it.take(60) }, singleLine = true,
                 leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, contentDescription = tr("Effacer")) } },
-                placeholder = { Text(tr("Chercher un son (caisse, conga, sirène…)")) },
+                placeholder = { Text(example) },
                 modifier = Modifier.fillMaxWidth().testTag("${ui.tag}_search"),
             )
         }
@@ -402,7 +428,7 @@ fun ShelfBrowser(ui: ShelfBrowserUi, actions: ShelfBrowserActions, modifier: Mod
                 when {
                     here.isEmpty() && searching && ui.search != null -> {
                         val hits = remember(query, ui.search) { ui.search.invoke(query.trim()).take(60) }
-                        if (hits.isEmpty()) Text(tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous."),
+                        if (hits.isEmpty()) Text(if (ui.morePacks) tr("Aucun son trouvé : essaie un autre mot, ou télécharge d'autres packs ci-dessous.") else tr("Aucun son trouvé : essaie un autre mot."),
                             style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
                         Sounds(hits, ui, actions, favoriteKeys, "${ui.tag}_result")
                         ui.searchMore?.invoke(query.trim())

@@ -97,7 +97,7 @@ own() { git -c core.quotePath=false log --no-merges --format='commit %H' --name-
 files_of() { grep -v '^commit ' <<< "$1" | grep . | grep -v -e '^docs/audits/' -e '^docs/decisions/' | sort -u; }
 commits_of() { grep '^commit ' <<< "$1" | sort; }
 common_all() { comm -12 <(printf '%s\n' "$1" | grep . | sort -u) <(printf '%s\n' "$2" | grep . | sort -u); }
-common() { common_all "$1" "$2" | head -1; }
+common() { common_all "$1" "$2" | sed -n 1p; } # (not « head »: comm would die of SIGPIPE on a long list)
 for name in "${open[@]}"; do
   below=()
   for o in "${open[@]}"; do

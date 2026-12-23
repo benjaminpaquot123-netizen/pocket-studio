@@ -12,11 +12,16 @@ data class AcidStep(
     val slide: Boolean = false,
     val gate: Boolean = false,
 ) {
-    fun sanitized() = copy(note = note.coerceIn(0, 12), octave = octave.coerceIn(-1, 2))
+    fun sanitized() = copy(note = note.coerceIn(0, 12), octave = octave.coerceIn(OCTAVES))
 
     /** Same bit layout as the engine's AcidStep::pack(). */
-    fun pack(): Int = (note and 0xF) or ((octave.coerceIn(-1, 2) + 1) shl 4) or
+    fun pack(): Int = (note and 0xF) or ((octave.coerceIn(OCTAVES) + 1) shl 4) or
         (if (accent) 1 shl 6 else 0) or (if (slide) 1 shl 7 else 0) or (if (gate) 1 shl 8 else 0)
+
+    companion object {
+        /** The octaves a step goes to, below and above its root. */
+        val OCTAVES = -1..2
+    }
 }
 
 /** Sound settings, each 0..1 (the engine maps them to musical ranges). */
@@ -74,7 +79,7 @@ data class AcidPattern(
         val fixed = (steps + List((MAX_STEPS - steps.size).coerceAtLeast(0)) { AcidStep() }).take(MAX_STEPS)
         return copy(
             length = length.coerceIn(1, MAX_STEPS),
-            root = root.coerceIn(24, 60),
+            root = root.coerceIn(ROOTS),
             steps = fixed.map { it.sanitized() },
             sound = sound.sanitized(),
             locked = locked.filter { it in 0 until MAX_STEPS }.toSet(),
@@ -83,8 +88,8 @@ data class AcidPattern(
     }
 
     private fun isClean(): Boolean =
-        steps.size == MAX_STEPS && length in 1..MAX_STEPS && root in 24..60 && density.isFinite() && density in 0f..1f &&
-            steps.all { it.note in 0..12 && it.octave in -1..2 } && locked.all { it in 0 until MAX_STEPS } && sound.sanitized() == sound
+        steps.size == MAX_STEPS && length in 1..MAX_STEPS && root in ROOTS && density.isFinite() && density in 0f..1f &&
+            steps.all { it.note in 0..12 && it.octave in AcidStep.OCTAVES } && locked.all { it in 0 until MAX_STEPS } && sound.sanitized() == sound
 
     /** Copies the 16 steps of bar [from] onto bar [to] (both 0-based), locks included. */
     fun copyPage(from: Int, to: Int): AcidPattern {
@@ -98,6 +103,9 @@ data class AcidPattern(
     fun withStep(index: Int, step: AcidStep) = copy(steps = steps.toMutableList().also { it[index] = step.sanitized() })
 
     companion object {
+        /** The base notes a line can have (MIDI). */
+        val ROOTS = 24..60
+
         const val MAX_STEPS = 128  // 8 bars
         const val STEPS_PER_PAGE = 16
         val LENGTHS_IN_BARS = listOf(1, 2, 3, 4, 8)
@@ -147,12 +155,19 @@ class AcidGenerator(private val random: Random = Random.Default) {
         }
     }
 
-    fun generate(pattern: AcidPattern, noteSet: List<Int> = NOTE_SETS.random(random), feel: Feel = Feel.CLASSIC): AcidPattern {
+    /**
+     * [barSteps]: the song's bar, which a phrase of two bars counts by. [keepLength]: the line stays as long as
+     * [pattern] (C18T-75, C18-rythme-179: « Générer » changes the notes, never the length).
+     */
+    fun generate(
+        pattern: AcidPattern, noteSet: List<Int> = NOTE_SETS.random(random), feel: Feel = Feel.CLASSIC,
+        barSteps: Int = AcidPattern.STEPS_PER_PAGE, keepLength: Boolean = false,
+    ): AcidPattern {
         val steps = pattern.steps.toMutableList()
-        // A two-bar phrase needs two bars: a one-bar line grows to two.
-        val length = if (feel.phraseBars >= 2) maxOf(pattern.length, 2 * AcidPattern.STEPS_PER_PAGE).coerceAtMost(AcidPattern.MAX_STEPS) else pattern.length
+        // A two-bar phrase needs two bars: a one-bar line grows to two, unless its length is kept.
+        val length = if (feel.phraseBars >= 2 && !keepLength) maxOf(pattern.length, 2 * barSteps).coerceAtMost(AcidPattern.MAX_STEPS) else pattern.length
         // The bars written fresh: every bar, or only the first one of a phrase.
-        val fresh = if (feel.phraseBars >= 2) AcidPattern.STEPS_PER_PAGE else length
+        val fresh = if (feel.phraseBars >= 2) minOf(barSteps, length) else length
         for (i in 0 until fresh) {
             if (i in pattern.locked) continue
             steps[i] = randomStep(i, pattern.density.toDouble(), noteSet, feel)
@@ -160,7 +175,7 @@ class AcidGenerator(private val random: Random = Random.Default) {
         // Always start on the one so the loop has an anchor.
         if (0 !in pattern.locked && !steps[0].gate) steps[0] = AcidStep(gate = true, accent = true)
         if (feel.phraseBars >= 2) {
-            val bar = AcidPattern.STEPS_PER_PAGE
+            val bar = barSteps
             for (i in bar until length) {
                 if (i in pattern.locked) continue
                 val inBar = i % bar

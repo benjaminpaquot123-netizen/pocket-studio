@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import com.pocketstudio.ui.ProSlider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.filled.FolderOpen
@@ -36,16 +37,24 @@ import com.pocketstudio.ui.WithHelp
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** The track plays a sound across the keys: which sound, its note, glide, loop and envelope. */
+/** The glide time of each track's sound (« track|file »), to give it back when « Glisse (808) » comes on again. */
 @Composable
-internal fun SampledPanel(ui: InstrumentUi) {
+internal fun rememberGlides(): MutableMap<String, Float> = rememberSaveable { HashMap<String, Float>() }
+
+/**
+ * The track plays a sound across the keys: which sound, its note, glide, loop and envelope. [glides]: the times set
+ * (C18T-75, C18-rythme-229: switched off to compare, the glide came back at its first value).
+ */
+@Composable
+internal fun SampledPanel(ui: InstrumentUi, glides: MutableMap<String, Float> = rememberGlides(), trackKey: String = "") {
     val s = ui.sampled
+    val glideKey = "$trackKey|${s.file}"
     val chipColors = pillColors()
     WithHelp(Glossary.SAMPLED) {
         Text(
             if (s.file == null) tr("N'importe quel son, même une seconde de ta voix : chaque touche le rejoue plus grave ou plus aigu.") + " " +
                 tr("Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Rythme.")
-            else tr("« %s » sur tout le clavier.", s.name),
+            else tr("« %s » sur tout le clavier.", s.shownName),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f, fill = false),
         )
@@ -77,7 +86,11 @@ internal fun SampledPanel(ui: InstrumentUi) {
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         FilterChip(
             selected = s.glide > 0f,
-            onClick = { ui.editSampled(null) { it.copy(glide = if (it.glide > 0f) 0f else SampledPatch.SLIDE) } },
+            onClick = {
+                if (s.glide > 0f) glides[glideKey] = s.glide
+                val back = glides[glideKey] ?: SampledPatch.SLIDE
+                ui.editSampled(null) { it.copy(glide = if (it.glide > 0f) 0f else back) }
+            },
             label = { Text(tr("Glisse (808)")) }, colors = chipColors, modifier = Modifier.testTag("sampled_glide"),
         )
         HelpDot(Glossary.GLIDE)

@@ -90,6 +90,8 @@ class C18tN2BricksFullTest {
     fun withoutRoomAndInAHurryNoBricksAreAskedFor() {
         val gate = kotlinx.coroutines.CompletableDeferred<List<SongSection>>()
         sheet(full) { gate.await() }
+        compose.onNodeWithTag("import_parts", useUnmergedTree = true).assertTextEquals("Les ${Scene.MAX} parties sont déjà prises : vide-en une pour recommencer.")
+        compose.onNodeWithTag("import_bricks").assertIsOff().assertIsNotEnabled()
         compose.onNodeWithTag("import_go").performClick()
         gate.complete(parts)
         compose.waitForIdle()

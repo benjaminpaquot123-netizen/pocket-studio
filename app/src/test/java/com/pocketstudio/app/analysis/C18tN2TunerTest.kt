@@ -36,6 +36,20 @@ class C18tN2TunerTest {
         }
     }
 
+    /** An amplifier's hum under the string (50 Hz mains and its octave), a tenth as loud: the note stays the string's. */
+    @Test
+    fun aMainsHumUnderANoteDoesNotLowerIt() {
+        listOf(Triple(196.0, 100.0, 55), Triple(98.0, 50.0, 43), Triple(110.0, 50.0, 45)).forEach { (hz, hum, midi) ->
+            listOf(listOf(1.0), listOf(1.0, 0.5, 0.3)).forEach { v ->
+                val heard = PitchDetector.detect(FloatArray(4096) { i ->
+                    val t = 2 * PI * i / 48_000
+                    (0.2 * (v.withIndex().sumOf { (k, a) -> a * sin((k + 1) * hz * t + 0.4 * k) } + 0.1 * sin(hum * t + 1))).toFloat()
+                }, 48_000)?.midi
+                assertEquals("$hz Hz, $v, a hum at $hum Hz", midi, heard)
+            }
+        }
+    }
+
     private fun tone(hz: Double, partials: List<Double>, noise: Double = 0.0): Int? {
         val chance = java.util.Random(7)
         return PitchDetector.detect(FloatArray(4096) { i ->

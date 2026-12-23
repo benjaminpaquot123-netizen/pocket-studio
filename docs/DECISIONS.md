@@ -2194,3 +2194,4 @@
 - 2026-12-23 · lot « t17-feuilles » (rep) : 8 décision(s) dans `docs/decisions/rep-t17-feuilles.md`
 - 2026-12-23 · lot « t17-sons » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-sons.md`
 - 2026-12-23 · lot « tuto-4 » (rep) : 4 décision(s) dans `docs/decisions/rep-tuto-4.md`
+- 2026-12-23 · lot « tuto-5 » (rep) : 5 décision(s) dans `docs/decisions/rep-tuto-5.md`

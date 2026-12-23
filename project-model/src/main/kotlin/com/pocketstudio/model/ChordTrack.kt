@@ -107,20 +107,31 @@ object ChordTrack {
         return if (on && !was && (id == ACID || !Freeze.isFrozen(p, id))) joined(p, q, id) else q
     }
 
-    /** [after] ([before] with track [id] now following) with the track's notes on the chords written, in each scene where they are off them. */
+    /**
+     * [after] ([before] with track [id] now following) with the track's notes on the chords written, in
+     * each scene where they are off them. The Sub and the second bass that double a bass ([LinkedNotes])
+     * go with it, as on any edit of its notes; one of them asked alone goes where its bass would.
+     */
     private fun joined(before: Project, after: Project, id: Int): Project {
         val synced = after.syncScenes()
         val scenes = synced.allScenes
-        if (onChords(before, synced, id)) return after
+        val lead = synced.instrumentTracks.map { it.id }.firstOrNull { b -> LinkedNotes.followers(synced, b).any { it.id == id } } ?: id
+        if (onChords(before, synced, lead)) return after
+        val ids = setOf(lead) + LinkedNotes.followers(synced, lead).map { it.id }
         val list = scenes.mapIndexed { i, s ->
             if (s.chords.isEmpty()) return@mapIndexed s
             val written = chordsOf(synced, i)
-            val own = ownChords(before, synced, i, id, written) ?: return@mapIndexed s
-            moved(synced, s, setOf(id), own, written)
+            val own = ownChords(before, synced, i, lead, written) ?: return@mapIndexed s
+            moved(synced, s, ids, own, written)
         }
         if (list == scenes) return after
-        return synced.showing(relinked(synced, list, setOf(id)), synced.scene)
+        val all = relinked(synced, list, ids)
+        val out = if (lead == id) all else scenes.mapIndexed { i, s -> clipOf(all[i], id)?.let { withClip(s, id, it) } ?: s }
+        return synced.showing(out, synced.scene)
     }
+
+    private fun withClip(s: Scene, id: Int, clip: NoteClip): Scene =
+        if (id == 0) s.copy(synthNotes = clip) else s.copy(trackNotes = s.trackNotes + (id to clip))
 
     /**
      * Whether the assistant's track [id] is on the song's chords, taken over the whole song: a bar where
@@ -177,7 +188,11 @@ object ChordTrack {
         if (bass) {
             val said = fitBars(p, clip, own, root = true)
             val asked = fitBars(p, clip, written, root = true)
-            return own.indices.map { if (asked[it] < said[it] * 0.6) own[it] else written[it] }.takeIf { it != written }
+            // By hand, a bar whose every note is in its chord may be an inversion (Do over Mi): it is on it.
+            val inside = fitBars(p, clip, written, root = false)
+            val played = own.indices.map { bar -> var sum = 0.0; sounding(clip, bar * barTicks(p), (bar + 1) * barTicks(p)) { _, t -> sum += t }; sum }
+            return own.indices.map { if (asked[it] < said[it] * 0.6 && (p.style != null || inside[it] < played[it])) own[it] else written[it] }
+                .takeIf { it != written }
         }
         // A melody read alone gives the chords that suit it best, not the ones it was written on: it must be further off.
         val said = id in p.padTrackIds() || others.any { it in p.bassTrackIds() || it in p.padTrackIds() }
@@ -391,7 +406,7 @@ object ChordTrack {
                     if (now == null || own == null || now == clipOf(before.allScenes[i], bass)) return@mapIndexed s
                     val notes = if (f.sub) now.copy(notes = StarterWizard.subNotes(now.notes), hidden = StarterWizard.subNotes(now.hidden)) else now
                     val clip = notes.copy(performance = own.performance).sanitized()
-                    if (f.id == 0) s.copy(synthNotes = clip) else s.copy(trackNotes = s.trackNotes + (f.id to clip))
+                    withClip(s, f.id, clip)
                 }
             }
         }
@@ -430,7 +445,7 @@ object ChordTrack {
             if (scene in out || !plays(p, part, key, scene, following = false)) continue
             val from = (starts[part.scene] ?: 0) + hostBar(part, key)
             val bars = bars(p, scene)
-            out[scene] = if (bars >= n) degrees else List(bars) { degrees[Math.floorMod(from + it, n)] }
+            out[scene] = List(bars) { degrees[Math.floorMod(from + it, n)] }
         }
         return out
     }

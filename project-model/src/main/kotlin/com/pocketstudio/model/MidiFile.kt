@@ -442,8 +442,8 @@ object MidiFile {
     /** How early a hit still counts as played on the bar line: under a quarter of a step. */
     private const val HAIR_TICKS = NoteClip.TICKS_PER_STEP / 4 - 1
 
-    /** Two hits of one pad this close are a roll's: its last hit falls this near the bar line at every swing. */
-    private const val ROLL_GAP_TICKS = NoteClip.TICKS_PER_STEP / 4
+    /** Two hits of one pad this close are a roll's: half a step, the gap of the slowest one (two hits in a step). */
+    private const val ROLL_GAP_TICKS = NoteClip.TICKS_PER_STEP / 2
 
     /** The pad playing a GM drum note: its own one, else the closest family (kick, snare, hats…). */
     fun padFor(note: Int): Int? {

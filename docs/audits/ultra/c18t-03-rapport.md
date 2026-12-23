@@ -82,8 +82,8 @@ Aucun : les 14 tests étaient rouges.
 - `selftest.sh` (sur `c0b3b619`) : 391 verts, 0 rouge, 168 sautés.
 - `:project-model:test` entier : 1710 tests, 1 rouge, hérité.
 - `garde-transverse.sh` (sur `3da48ea3`) : 754 tests d'interface, 1 rouge hérité ; partie langues rouge pour deux raisons, l'une de ce lot (une clé polonaise en trop, retirée dans `c0b3b619`, langues rejouées avec `project-model`), l'autre héritée.
-- Appli, classes voisines (ligne « tests: ») : 997 tests, 0 rouge, 553 sautés (550 captures, qui ne se jouent qu'avec `verifyRoborazziDebug`, et 3 sièges) ; les 23 tests du lot côté appli ont tous tourné.
-- Ces captures, jouées à part (`verifyRoborazziDebug`) : 562 tests, 8 rouges, les mêmes 8 sur la base `6418ac55`. La garde entière n'a pas été rejouée après la retouche du texte polonais.
+- Appli, classes voisines (ligne « tests: ») : 997 tests, 0 rouge, 553 sautés (550 tests hérités de `ScreenshotTest`, hors de la liste de leur classe, sautés aussi avec `verifyRoborazziDebug`, et 3 sièges) ; les 23 tests du lot côté appli ont tous tourné.
+- Captures de ces classes (`verifyRoborazziDebug`) : 12 comparées, 4 vertes, 8 rouges, 550 sautées ; mêmes comptes et mêmes 8 rouges sur la base `6418ac55`. La garde entière n'a pas été rejouée après la retouche du texte polonais.
 
 ## Ce qui n'est pas vert (hérité, non réparé)
 - `I18nCatalogTest#noTranslationIsLeftUnused` : 7 clés orphelines, aucune de ce lot : cinq dans `home.json`, « Enregistrer les boutons » (`record.json`), « Enregistrer ce que je joue sur la 303 » (`ultra1_export.json`).

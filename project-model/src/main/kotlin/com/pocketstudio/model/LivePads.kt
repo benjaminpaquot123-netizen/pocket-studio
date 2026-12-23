@@ -171,10 +171,10 @@ fun padGrid(count: Int, w: Float, h: Float, gap: Float): PadGrid {
     }.maxWith(compareBy<PadGrid> { it.padW * it.padH }.thenBy { -it.cols })
 }
 
-/** Every sample file the project uses (drum pads of every scene, live pads, audio clips, sampled instruments). */
+/** Every sample file the project uses (drum pads of every scene, live pads and the ones the last performance kept, audio clips, sampled instruments). */
 val Project.sampleFiles: Set<String> get() =
     (allScenes.flatMap { s -> s.drums.lanes.flatMap { it.sample?.files.orEmpty() } } +
-        drums.lanes.flatMap { it.sample?.files.orEmpty() } + live.all.mapNotNull { it?.file } + remix.cells.map { it.file } +
+        drums.lanes.flatMap { it.sample?.files.orEmpty() } + live.all.mapNotNull { it?.file } + padLive.take?.clips?.values.orEmpty().map { it.file } + remix.cells.map { it.file } +
         audioTracks.mapNotNull { it.clip?.file } + allTrackSounds.mapNotNull { it.sampled.file }).toSet()
 
 /**
@@ -196,6 +196,8 @@ fun Project.withoutSounds(files: Set<String>): Project {
         drums = drums.cleaned(),
         scenes = scenes.map { it.copy(drums = it.drums.cleaned()) },
         live = live.copy(clips = live.clips.map { c -> c?.takeIf { it.file !in files } }, more = live.more.map { c -> c?.takeIf { it.file !in files } }),
+        // The pad stays among those the performance played: « Pistes séparées » says its name.
+        padLive = padLive.copy(take = padLive.take?.let { r -> r.copy(clips = r.clips.filterValues { it.file !in files }) }),
         remix = remix.copy(cells = remix.cells.filter { it.file !in files }),
         audioTracks = audioTracks.map { t ->
             t.mapTakes { c -> c.takeIf { it.file !in files } }

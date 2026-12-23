@@ -3687,6 +3687,65 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Quand je choisis « Streaming », le morceau démarre au volume de « Streaming », jamais à celui d'« Auto ».
 - Tests rouges : `Cherche18RythmeVolumeViseTest#aSongAimedAtStreamingDoesNotStartWithTheGainOfAuto` (témoin vert : `#control_aSongLeftOnAutoStartsWithTheGainFoundForIt`) ; mesure : `engine/host-tests/cherche18_rythme_volume_main.cpp`
 
+### C18-rythme-465 (grave) « Piste par piste » : l’instrument changé pendant l’export sort en son de secours dans son fichier, et l’appli dit que tout va bien
+- Écran : Export « Piste par piste » ; Instruments
+- Gestes : Une piste joue un instrument échantillonné (piano). Lancer l’export « Piste par piste » ; pendant les premiers fichiers, choisir un autre instrument sur cette piste.
+- Vu : Le fichier de cette piste est joué par le petit synthé de secours, ni l’ancien ni le nouvel instrument ; l’export finit normalement, sans rien signaler.
+- Cause : `RhythmViewModel.kt:3358-3361` (`releaseUnusedMulti`) ferme la banque sans regarder si un export tourne, alors que son jumeau des sons GM (`:7643-7645`) s’arrête dans ce cas ; le fichier suivant se décrit de nouveau (`:12508`), `pushMultiSound` (`:3254`) ne trouve plus la banque et vide l’instrument (`:3264`). Même famille que 220 (`padSamples.prune`) : à réparer avec lui.
+- Acceptation : Quand je change un instrument pendant l’export, chaque fichier garde le son que la piste avait au départ.
+- Test rouge : `Cherche18RythmePendantLeRenduTest#theTracksFileHasItsInstrumentWhenAnotherIsChosenMeanwhile` ; témoin vert : `control_theTracksFileHasItsInstrument`
+
+### C18-rythme-466 (gêne) Une piste ajoutée pendant le gel d’une piste supprimée naît gelée, avec le son de l’ancienne
+- Écran : Instruments, menu de la piste (« Geler », « Supprimer »), « Ajouter une piste »
+- Gestes : Geler la piste 2 ; pendant « Gel de la piste… », la supprimer, puis ajouter une piste.
+- Vu : La piste neuve et vide porte ❄ et joue le son de la piste supprimée.
+- Cause : `RhythmViewModel.kt:11725` (`freezeTrack`) retrouve sa piste par son numéro, que `Tracks.kt:131-132` redonne à la piste neuve ; `Freeze.frozen` (`Freeze.kt:63-78`) vérifie seulement que le numéro existe ; `removeTrack` (`:1264`) n’arrête pas le gel en cours, et `TrackBar.kt:248-266` ne grise que « Geler ». `docs/REVIEW.md:841` (M1) n’a traité que le gel déjà fini.
+- Acceptation : Quand je supprime une piste pendant son gel, la piste que j’ajoute ensuite est vide et n’est pas gelée.
+- Test rouge : `Cherche18RythmePendantLeRenduTest#aNewTrackIsNotFrozenInPlaceOfTheDeletedOne` ; témoin vert : `control_theTrackIsFrozen`
+
+### C18-rythme-467 (gêne) « Tous les pads servent déjà : vide un pad dans Batterie » : faux quand les pads 1 à 8 sont libres, et le conseil ne débloque rien
+- Écran : Rythme, découpe d’une voix sur les pads ; Remix, « Couper » d’une piste
+- Gestes : Les pads 9 à 16 servent, les pads 1 à 8 sont vides ; couper une voix. Vider un pad 1 à 8 comme demandé, recommencer.
+- Vu : Le même refus revient. « Effacer » d’un pad 9 à 16 ne suffit pas non plus : il enlève les coups, pas le son.
+- Cause : `RemixVoice.kt:16-20` (`padIsFree`, `SPARE_FROM = 8`) ne regarde que les pads 9 à 16, sans coup ni son. Protéger les pads 1 à 8 est choisi (`docs/DECISIONS.md:1214`) ; la phrase, elle, ne le dit pas : `RhythmViewModel.kt:7074-7082` (`splitVoice`) et `StemBoardRouter.kt:661-664` (`chop`). « Effacer » : `:11090-11096`.
+- Acceptation : Quand je fais ce que le message demande, la voix se coupe.
+- Tests rouges : 
+  - `Cherche18RythmePadsPrisTest#padsOneToEightEmptyAreNotSaidAllTaken`
+  - `Cherche18RythmePadsPrisTest#aPadEmptiedAsSaidLiftsTheRefusal`
+  - témoin vert : `control_aSparePadWithNeitherStepNorSoundLiftsTheRefusal`
+
+### C18-rythme-468 (détail) « La prise s’est arrêtée toute seule… Elle est gardée. » alors qu’aucune prise n’est gardée (micro muet)
+- Écran : Enregistrement au micro, durée maximale atteinte
+- Gestes : Enregistrer avec un micro qui n’entend rien jusqu’à la durée maximale.
+- Vu : L’appli dit que la prise est gardée, puis que le micro n’a rien entendu ; aucune prise n’est là.
+- Cause : `RhythmViewModel.kt:2647-2651` parle avant de savoir ; la prise est jugée après (`:2745-2756`).
+- Acceptation : Quand une prise s’arrête toute seule, l’appli ne dit « gardée » que si la prise est là.
+- Test rouge : `Cherche18RythmePriseGardeeTest#aFullTakeWithNothingOnItIsNotSaidKept` ; témoin vert : `control_aFullTakeIsKeptAndSaidSo`
+
+### C18-rythme-469 (gêne) Une piste coupée ou rallumée dans la partie qu’on entend : la retouche suivante fait le contraire de la frise
+- Écran : Morceau (frise, pistes de la partie) ; Rythme
+- Gestes : Le morceau joue sa première partie, « rester sur ma partie » allumé (Pro). a) Couper la batterie dans cette partie, puis ajouter un coup. b) Batterie coupée d’avance dans cette partie : la rallumer pendant la lecture, puis ajouter un coup.
+- Vu : a) Le coup s’entend alors que la batterie est montrée coupée. b) Le coup est à l’écran et ne s’entend pas. Sans « rester sur ma partie », b) arrive aussi, au moins jusqu’au prochain passage de la partie.
+- Cause : `RhythmViewModel.kt:3862-3872` (`togglePartTrack`) envoie la partie mais ne refait pas `_liveGrid`, rebâti seulement au changement de partie (`:4502`) ou à ▶ (`:10667`) ; `waitsFor` (`:4627-4631`), que `pushHit` consulte (`:11377`), décide donc sur l’ancien état. Notes et ligne acide passent par la même garde (lu, non joué).
+- Acceptation : Quand je coupe ou rallume une piste dans la partie qui joue, ce que j’y ajoute ensuite s’entend si la piste est allumée, et pas si elle est coupée.
+- Tests rouges : 
+  - `Cherche18RythmeCouperPuisEditerTest#drumsMutedInThePartHeardStaySilentWhenAHitIsAdded`
+  - `Cherche18RythmeCouperPuisEditerTest#drumsTurnedOnInThePartHeardPlayTheHitAdded`
+  - `Cherche18RythmeCouperPuisEditerTest#drumsTurnedOnInThePartHeardPlayTheHitAddedAtOnceWhenTheScreensFollow`
+  - témoins verts : les trois `control_` du même fichier
+
+### C18-rythme-470 (gêne) Une voix « une fois par partie » garde l’ancienne longueur de la partie qu’on allonge : elle revient au milieu
+- Écran : Rythme ou Instruments, longueur en mesures ; piste audio
+- Gestes : Arrêté, une partie d’une mesure avec une voix réglée sur « une fois par partie » ; passer la batterie, les notes ou la ligne acide à 4 mesures ; ▶ la partie seule.
+- Vu : La voix revient à chaque mesure au lieu de toutes les 4 ; ■ puis ▶ n’y change rien, retoucher la voix le répare.
+- Cause : La longueur du retour vient de `engineLoopSteps` dans `pushAudio` (`RhythmViewModel.kt:2013`), que `setDrumBars` (`:10922`), `setNoteClipSteps` (`:8278`) et `setAcidBars` (`:10376-10380`) n’appellent pas. Mêmes fonctions que 368 (voix « Tout le morceau », en lecture), autre geste : à réparer ensemble.
+- Acceptation : Quand j’allonge ma partie, la voix qui joue une fois revient avec la partie, pas avant.
+- Tests rouges : 
+  - `Cherche18RythmeVoixUneFoisTest#aVoicePlayedOnceComesBackWithItsPartWhenTheDrumsGrow`
+  - `Cherche18RythmeVoixUneFoisTest#aVoicePlayedOnceComesBackWithItsPartWhenTheNotesGrow`
+  - `Cherche18RythmeVoixUneFoisTest#aVoicePlayedOnceComesBackWithItsPartWhenTheAcidLineGrows`
+  - témoin vert : `control_setAfterThePartGrewItComesBackWithIt`
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3735,6 +3794,8 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Mixeur, « Ce qui joue » : une courbe tracée sur 2 mesures, la batterie ramenée à 1, est décrite « Monte de 0 % à 100 % » alors qu'on n'entend que la première moitié ; en « Une courbe par partie », des points au-delà de la boucle font décrire comme active une courbe qui ne joue pas dans cette partie. `PM/WhatActs.kt:115-128` (`shapeIn`) ne regarde pas la longueur de la boucle. Voisin de MIX-JOUE. Joué, rouge : `Cherche18RythmeModelCeQuiJoueTest#aRiseCutByAShorterLoopEndsWhereItIsHeard` et `#aPartWhosePointsAreAllPastTheLoopIsNotMoving` (témoin vert : `#control_theWholeRiseIsHeardOverTwoBars`).
 - Guide, chapitre du mixage (prouvé rouge, au niveau du modèle) : le Guide oublie les mesures du morceau dès qu'on allume « ⟳ Boucler », ou qu'on regarde une partie dont la batterie ou la boucle d'un pad n'a pas la même longueur, sans que rien n'ait changé au son ; il recommence à mesurer. Cause : `project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideAnalyzer.kt:619-629` (`GuideSignatures.sound`) garde `drums.steps`, la longueur de chaque pad et `loopPart`, contre son propre commentaire (« not the scene shown »). Attendu : « Quand je regarde une autre partie ou que je la boucle, le Guide garde ses mesures tant que je n'ai rien changé au son. » Test : `project-model/src/test/kotlin/com/pocketstudio/model/Cherche18RythmeModelGuideMesureTest.kt`.
 - Guide, chapitre du mixage (prouvé rouge, au niveau du modèle) : dans un morceau d'une seule partie, le Guide garde ses anciennes mesures et ses conseils après une batterie, une mélodie, une piste ajoutée ou une ligne 303 réécrite ; il ne remesure pas alors que les notes ont changé. Cause : `project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideAnalyzer.kt:619-629` (`GuideSignatures.sound`, la même fonction que le point précédent : une seule réparation) enlève les notes de la partie montrée en comptant sur `scenes`, vide quand il n'y a qu'une partie (`Scenes.kt:172-179`). Tests rouges : `Cherche18RythmeModelGuideUnePartieTest` (quatre ; témoin vert avec deux parties).
+- « Ma bibliothèque » (prouvé rouge, `Cherche18RythmeNomDansLaBibliothequeTest`, deux tests et un témoin vert) : à partir du deuxième morceau de son gardé d'une même chanson, la tuile répète le nom de la chanson (« Voix · Chanson 2 » au lieu de « Voix 2 ») ; un titre de plus d'une trentaine de lettres n'est jamais retiré. Cause : `MySounds.kt`, `shortName` n'enlève que « · chanson » en fin de nom, alors que `freeName` met le numéro après, et que `sanitized` coupe le nom à 40 lettres et l'origine à 80. Vu à `library/LibraryScreen.kt:338` et `library/MySoundsOnKeys.kt:46`.
+- « Changer le son » d'un pad (lu, non joué) : « ✓ Sur le pad maintenant » se met sur le premier son du même nom (`library/LibraryScreen.kt:174-181`), frère de 183.
 
 ## Pas regardé
 
@@ -3745,4 +3806,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 28 graves, 288 gênes, 143 détails, 23 soupçons
+Total : 29 graves, 292 gênes, 144 détails, 23 soupçons

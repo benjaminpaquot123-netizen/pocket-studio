@@ -97,9 +97,13 @@ void Distortion::process(float* l, float* r, int n) {
     // Levelled: a half-scale input comes out about half scale whatever the drive. The fuzz is
     // biased: its wave spends longer on one side (even harmonics, the "fuzz" grit); silence still
     // gives silence.
-    const bool gliding = startDrive != drive_;
-    float drive = drive_, level = 0.5f / std::tanh(0.5f * drive), bias = type == 1 ? 0.15f * drive : 0.0f;
-    float rest = type == 1 ? shape(type, bias) : 0.0f;
+    // C18T-12: when « Type » is turned, the bias glides over 50 ms: put in at once, its wave leant to one
+    // side at 1.5 times the level until the DC blocker had caught up.
+    const float lean = type == 1 ? 0.15f : 0.0f, leanStep = 0.15f / (0.05f * rate_);
+    if (sh_.lean < 0.0f) sh_.lean = lean;
+    const bool gliding = startDrive != drive_ || sh_.lean != lean;
+    float drive = drive_, level = 0.5f / std::tanh(0.5f * drive), bias = lean * drive;
+    float rest = lean > 0.0f ? shape(type, bias) : 0.0f;
     constexpr int kChunk = DriveShaperPair::kMaxBlock;
     float inL[kChunk], inR[kChunk], gain[kChunk], offset[kChunk], levels[kChunk], rests[kChunk];
     float wl[kChunk], wr[kChunk], dryL[kChunk], dryR[kChunk];
@@ -112,8 +116,9 @@ void Distortion::process(float* l, float* r, int n) {
             if (gliding) {
                 drive = startDrive + (drive_ - startDrive) * static_cast<float>(i + 1) / static_cast<float>(n);
                 level = 0.5f / std::tanh(0.5f * drive);
-                bias = type == 1 ? 0.15f * drive : 0.0f;
-                rest = type == 1 ? shape(type, bias) : 0.0f;
+                sh_.lean = std::clamp(lean, sh_.lean - leanStep, sh_.lean + leanStep);
+                bias = sh_.lean * drive;
+                rest = sh_.lean > 0.0f ? shape(type, bias) : 0.0f;
             }
             inL[j] = finiteOr0(bl[j]);
             inR[j] = finiteOr0(br[j]);
@@ -463,8 +468,11 @@ void TapeStop::process(float* l, float* r, int n) {
     const bool stop = p_[0] >= 0.5f;
     // Linear slow-down: the reading falls behind by half the stop time at most (< kMaxSeconds).
     const double slow = 1.0 / (expMap(p_[1], 0.1f, 2.0f) * rate_);
-    const float fadeFrames = 0.3f * p_[2] * rate_;
-    const float backStep = fadeFrames < 1.0f ? 1.0f : 1.0f / fadeFrames;
+    // The live sound's return: at least 5 ms, no click even with the shortest setting.
+    const float backStep = 1.0f / std::max(1.0f, std::max(0.005f, 0.3f * p_[2]) * rate_);
+    // C18T-12: let go before the halt, the braked sound dies away under the live one's return (its
+    // level is the root of its speed: a 2 ms time constant here, 4 ms on the level).
+    const double die = std::exp(-1.0 / (0.002 * rate_));
     for (int i = 0; i < n; ++i) {
         bufL_[write_] = finiteOr0(l[i]);
         bufR_[write_] = finiteOr0(r[i]);
@@ -474,21 +482,30 @@ void TapeStop::process(float* l, float* r, int n) {
             readPos_ = static_cast<double>(write_);
         } else if (!stop && stopping_) {
             stopping_ = false;  // back to the live sound, faded in
-            speed_ = 1.0;
+            speed_ *= static_cast<double>(back_) * back_;  // from the level heard (a return still under way)
             back_ = 0.0f;
         }
-        if (stopping_) {
+        const bool returning = !stopping_ && back_ < 1.0f;
+        if (back_ < 1.0f) back_ = std::min(1.0f, back_ + backStep);
+        if (stopping_ || speed_ < 1.0) {
             const auto i0 = static_cast<size_t>(readPos_) % size;
             const auto i1 = (i0 + 1) % size;
             const float t = static_cast<float>(readPos_ - std::floor(readPos_));
-            const float level = static_cast<float>(std::sqrt(speed_));
-            l[i] = (bufL_[i0] + t * (bufL_[i1] - bufL_[i0])) * level;
-            r[i] = (bufR_[i0] + t * (bufR_[i1] - bufR_[i0])) * level;
-            speed_ = std::max(0.0, speed_ - slow);
+            const float level = static_cast<float>(std::sqrt(speed_)) * (stopping_ ? back_ : 1.0f);
+            const float tl = (bufL_[i0] + t * (bufL_[i1] - bufL_[i0])) * level;
+            const float tr = (bufR_[i0] + t * (bufR_[i1] - bufR_[i0])) * level;
+            if (stopping_) {
+                l[i] = tl;
+                r[i] = tr;
+                speed_ = std::max(0.0, speed_ - slow);
+            } else {
+                l[i] = l[i] * (returning ? back_ : 1.0f) + tl;
+                r[i] = r[i] * (returning ? back_ : 1.0f) + tr;
+                speed_ = speed_ > 1e-8 ? speed_ * die : 1.0;  // -80 dB: gone
+            }
             readPos_ += speed_;
             if (readPos_ >= static_cast<double>(size)) readPos_ -= static_cast<double>(size);
-        } else if (back_ < 1.0f) {
-            back_ = std::min(1.0f, back_ + backStep);
+        } else if (returning) {
             l[i] *= back_;
             r[i] *= back_;
         }

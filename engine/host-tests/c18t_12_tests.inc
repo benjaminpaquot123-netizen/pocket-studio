@@ -280,7 +280,7 @@ void testBrakeLetGoEarlyDoesNotClick() {
 /** « Grave en mono sous … Hz » and a return's « coupe-aigu », touched while playing: no click. */
 void testMixerSwitchesDoNotClick() {
     using C = ps::CommandType;
-    // The biggest step around the switch over the biggest just before it, worst of 12 instants.
+    // The biggest step around the switch over the sound's own on either side of it, worst of 12 instants.
     const auto worst = [&](const char* name, auto prepare, auto turn) {
         float own = 0.0f, jump = 0.0f;
         for (int k = 0; k < 12; ++k) {
@@ -290,7 +290,9 @@ void testMixerSwitchesDoNotClick() {
             const auto before = renderOut(engine, kRate / 5 + k * 64);
             turn(engine);
             const auto after = renderOut(engine, kRate / 20);
-            own = std::max(own, biggestStep(before, 0, before.size() / 2));
+            const auto settled = renderOut(engine, kRate / 5);
+            // The sound's own step on either side: the low note is louder once it is wide again.
+            own = std::max({own, biggestStep(before, 0, before.size() / 2), biggestStep(settled, kRate / 10, settled.size() / 2)});
             const float seam = std::fabs(after[0] - before[before.size() - 2]);
             jump = std::max({jump, seam, biggestStep(after, 0, after.size() / 2)});
         }

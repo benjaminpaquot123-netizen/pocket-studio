@@ -12,6 +12,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
@@ -85,9 +87,9 @@ class C18t64FicheDuPadTest {
     private val refusal = tr("Hauteur : seulement pour un son importé, enregistré ou généré (pas pour les sons synthétisés).")
 
     /** The pad [lane] of a « Trap (808) » kit, one hit, « Hauteur » then the hit touched. */
-    private fun pitchOf(lane: Int) {
+    private fun pitchOf(lane: Int, actions: RhythmActions = RhythmActions()) {
         val kit = StudioDrums.with808Kit(Project(), "trap")!!
-        screen(kit.copy(drums = kit.drums.copy(lanes = kit.drums.lanes.mapIndexed { i, l -> l.copy(hits = if (i == lane) mapOf(0 to Hit(0.8f, pitch = 3)) else emptyMap()) })), lane)
+        screen(kit.copy(drums = kit.drums.copy(lanes = kit.drums.lanes.mapIndexed { i, l -> l.copy(hits = if (i == lane) mapOf(0 to Hit(0.8f, pitch = 3)) else emptyMap()) })), lane, actions)
         compose.onNodeWithTag("pitch_tool").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("step_0").performScrollTo().performClick()
@@ -97,9 +99,14 @@ class C18t64FicheDuPadTest {
     @Test
     @Config(qualifiers = "w360dp-h780dp")
     fun theNoteOfAn808HitCanBeSet() {
-        pitchOf(StudioDrums.LANE_808)
+        val set = mutableListOf<Pair<Int, Int>>()
+        pitchOf(StudioDrums.LANE_808, RhythmActions(setHitPitch = { step, pitch -> set += step to pitch }))
         compose.onAllNodesWithText(refusal).assertCountEquals(0)
         compose.onAllNodesWithText(tr("Hauteur du coup %d", 1)).assertCountEquals(1)
+        // The slider of the hit, the only one at 3: moved, it asks for that note on that hit.
+        compose.onNode(SemanticsMatcher("the hit's pitch") { it.config.getOrNull(SemanticsProperties.ProgressBarRangeInfo)?.let { b -> b.range == -12f..12f && b.current == 3f } == true })
+            .performSemanticsAction(SemanticsActions.SetProgress) { it(7f) }
+        assertEquals(listOf(0 to 7), set)
     }
 
     /** A built-in snare has no pitch: the screen says so. */

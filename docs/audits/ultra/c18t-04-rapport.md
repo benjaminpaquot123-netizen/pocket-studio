@@ -7,7 +7,7 @@ Clavier du synthé et touches. Branche `eq/c18t-04`, partie de `eq/paquet-47` ad
 | C18-live-26 | grave | tenté | 07e85f665 → fb1d51d29 | `C18t04LiveKeysTest#theScaleKeysFollowTheTrackChosen`, `#thePianoKeysFollowTheTrackChosen` |
 | C18-notes-01 | gêne | tenté | 07e85f665 → fb1d51d29 | `C18t04SynthScreenTest#thePianoKeysPlayChordsOnceTurnedOn`, `#theScaleKeysPlayChordsOnceTurnedOn` |
 | V1-081 | gêne | tenté | 07e85f665 → fb1d51d29 | `C18t04SynthScreenTest#theFloatingKeyboardFoldedByHandStaysFolded` |
-| V1-061 | gêne | tenté | 07e85f665 → fb1d51d29 | `C18t04SynthScreenTest#theKeysStayInSightWithTheScaleOpen`, `#…OnASmallPhone`, `#lyingDownTheScaleDoesNotSqueezeTheKeys` |
+| V1-061 | gêne | tenté | 07e85f665 → fb1d51d29 | `C18t04SynthScreenTest#theKeysStayInSightWithTheScaleOpen`, `#…OnASmallPhone`, `#lyingDownTheScaleDoesNotSqueezeTheKeys`, `C18t04SynthScreenTest#theKeysStayInSightWithTheScaleOpenInBigLetters` (vert d'emblée) |
 | C18-live-109 | détail | tenté | 07e85f665 → fb1d51d29 | `C18t04LiveKeysTest#theKeysNumbersAreReadable` |
 | V1-151 | détail | tenté | 07e85f665 → fb1d51d29 ; feb6ca60e → 6de6b154d | `C18t04LiveKeysTest#thePianoOfASmallPhoneHasWideKeys`, `#…InBigLetters`, `#theNamesShowUnderTheBlackKeys`, `#…InBigLetters` |
 | V1-176 | détail | tenté, sauf téléphone couché (voir « À savoir ») | 07e85f665 → fb1d51d29 ; 36631ae5f → 91ebb4072 | `C18t04SynthScreenTest#theGridLeadsToTheHarmonyInOneTouch`, `#…OnASmallPhone`, `#…OnATabletLyingDown` |
@@ -30,7 +30,7 @@ Déjà faits : aucun. Témoins, verts dès le début : `theKeysNamesAreReadable`
 - `*C18t04*` : 23 tests, 0 rouge.
 - Anciens tests des fichiers touchés, avec `*C18t04*` : 442 tests, 0 rouge.
 - `garde-transverse.sh` entière : VERT, 48 classes, 754 tests, 0 rouge.
-- Self-test du banc, joué sur 6de6b154d et pas rejoué après 91ebb4072 (une condition d'affichage) : vert, 391 verts, 0 rouge, 168 sautés ; juge du chantier : 934 écarts en tout, dont 3 de ce lot (titres des commits f145a5167, feb6ca60e et 6de6b154d, dont le « rouge » et le « vert » ne disent pas le même sujet mot pour mot ; historique non réécrit).
+- Self-test du banc, rejoué sur 91ebb4072 (après la seconde relecture, qui le dit encore non rejoué) : vert, 391 verts, 0 rouge, 168 sautés ; juge du chantier : 934 écarts en tout, dont 3 de ce lot (titres des commits f145a5167, feb6ca60e et 6de6b154d, dont le « rouge » et le « vert » ne disent pas le même sujet mot pour mot ; historique non réécrit).
 - `:project-model:test` : pas joué, aucun texte écrit (`c18t_04.json` vides) ; aucune clé orpheline ajoutée.
 - Captures regardées en entier, pas commitées : grille, carte « Gamme et accords » debout et couché, rangée des pistes en Simple et en Pro, touches et piano du Live en 360 dp.
 
@@ -38,6 +38,7 @@ Déjà faits : aucun. Témoins, verts dès le début : `theKeysNamesAreReadable`
 
 - Non pris, hors de la liste de fichiers : `app/src/main/java/com/pocketstudio/app/synth/ChordPads.kt` l. 91, `pointerInput(pad)` garde ses anciennes fonctions comme C18-live-26. Fragilité du code, aucun symptôme trouvé : ces fonctions lisent la piste au moment du toucher.
 - V1-176 : pas de bouton sur un téléphone couché, où la page est trop courte (choix écrit dans les décisions).
+- V1-176 : la limite est la hauteur de la page (440 dp), pas le modèle d'appareil : une petite tablette couchée pourrait ne pas avoir le bouton ; hauteur réelle non mesurée, à regarder.
 - V1-081 : le test fait défiler la page au lieu de lancer une vraie lecture ; à constater avec une vraie lecture.
 - V1-171 : le sens de la flèche dans une langue de droite à gauche est lu dans le code, sans test.
 - Les captures de référence (`app/screenshots/`) des écrans touchés vont différer : aucune n'est commitée ici.

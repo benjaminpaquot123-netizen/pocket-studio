@@ -777,9 +777,7 @@ fun AppRoot() {
             // Not saved (a full phone): stay here rather than reopen this project without its latest edits.
             val failed = rhythmVm.session.lastSaveError.value
             if (failed != null) {
-                val text = if (failed.isStorageFull()) tr("Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place avant d'en ouvrir un autre.")
-                    else tr("Le morceau n'a pas pu être sauvegardé (%s) : il reste ouvert, réessaie dans un instant.", failed.forUser())
-                Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+                Toast.makeText(context, notSavedText(failed), Toast.LENGTH_LONG).show()
                 switching = false
                 tabAsked = false
                 return@launch
@@ -2047,7 +2045,7 @@ fun AppRoot() {
             },
             newSong = { launch.choose(comeBack = true); projectsNewOnly = true; showProjects = true },
             projects = { launch.choose(comeBack = true); projectsNewOnly = false; showProjects = true },
-            padLive = { openPadLiveHome() },
+            padLive = { padLiveChallenge = false; openPadLiveHome() },
             challenges = { padLiveChallenge = true; openPadLiveHome() },
             remix = {
                 // Owner (2026-10-29): the song is separated first, outside any project; then it goes into a
@@ -4724,16 +4722,30 @@ private suspend fun ProjectsViewModel.listReadAfterPadLive(vm: RhythmViewModel) 
     if (vm.project.value.padLive.home) state.first { !it.loading }
 }
 
+/** Why another song is not opened: the open one could not be saved. */
+private fun notSavedText(failed: Throwable): String =
+    if (failed.isStorageFull()) tr("Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place avant d'en ouvrir un autre.")
+    else tr("Le morceau n'a pas pu être sauvegardé (%s) : il reste ouvert, réessaie dans un instant.", failed.forUser())
+
 /**
  * Pad Live's own song, found or made, given to [open] once it is there. C18-parcours-01: it could not be made: said, then
  * [refused], and nothing opens. C18-parcours-15: the list is read first (else a second « Live » was made). [asked]: its
- * card is still on screen (a second touch, or another choice made while waiting, opens nothing).
+ * card is still on screen (a second touch, or another choice made while waiting, opens nothing). The song left is saved
+ * first: it could not be, that is said and Pad Live does not open over it. Of several « Live » (copies made before
+ * C18-parcours-07), the one still named so.
  */
 private suspend fun ProjectsViewModel.padLiveSong(vm: RhythmViewModel, asked: () -> Boolean, refused: () -> Unit, open: (String) -> Unit) {
     if (padLiveMaking) return
     state.first { !it.loading }
     if (!asked() || padLiveMaking) return
-    val home = state.value.projects.firstOrNull { it.padLive && !it.unreadable }
+    val lives = state.value.projects.filter { it.padLive && !it.unreadable }
+    val home = lives.firstOrNull { it.name == com.pocketstudio.model.PadLive.newProject().name } ?: lives.firstOrNull()
+    if (home?.id != vm.projectId) {
+        vm.keepTake()
+        vm.flushNow()
+        vm.session.lastSaveError.value?.let { sayOnScreen(notSavedText(it)); refused(); return }
+        if (!asked() || padLiveMaking) return
+    }
     if (home != null) { sayLeftForPadLive(vm, home.id); open(home.id); return }
     padLiveMaking = true
     create(com.pocketstudio.model.PadLive.newProject(), failed = { padLiveMaking = false; sayOnScreen(it); refused() }) { id ->

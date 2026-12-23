@@ -5,8 +5,14 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import com.pocketstudio.model.ShelfHealth
+import com.pocketstudio.model.SongCuts
 import com.pocketstudio.ui.PocketStudioTheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -54,5 +60,24 @@ class C18t14GardeTest {
         compose.setContent { PocketStudioTheme { WorkshopScreen(board, emptyList(), onClose = {}) } }
         compose.onNodeWithTag("workshop_unsaved").assertDoesNotExist()
         assertEquals(3, CutShelfStore(dir).pieces("a").size)
+    }
+
+    /** « Tout de suite »: on the cut screen too, whose messages are the board's; told again to a board made later. */
+    @Test
+    fun theCutScreenSaysItWithItsNextGesture() {
+        val dir = tmp.newFolder("shelf")
+        refusing(dir)
+        val store = CutShelfStore(dir)
+        WorkshopTestKit.seed(store, "a", "Chanson A", 3)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        repeat(2) { n ->
+            val board = StemBoardRouter(scope, WorkshopTestKit.RouterHost(WorkshopTestKit.project("a"), store), WorkshopTestKit.Edits(), WorkshopTestKit.Player())
+            board.saveCuts(SongCuts("a"))
+            val said = board.state.value.message.orEmpty()
+            assertTrue("board $n says: $said", said.contains("ne sont pas gardés"))
+            board.saveCuts(SongCuts("a"))
+            assertEquals("said once", said, board.state.value.message)
+        }
+        scope.cancel()
     }
 }

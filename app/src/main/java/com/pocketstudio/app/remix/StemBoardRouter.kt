@@ -582,7 +582,26 @@ class StemBoardRouter(
     override fun savedCuts(setId: String, frames: Long): com.pocketstudio.model.SongCuts =
         host.project().songCuts.sanitized(setId, frames)
 
-    override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) = host.saveCuts(cuts)
+    override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) {
+        val store = host.cutShelf()
+        if (store != null && !hearsUnsaved) {
+            hearsUnsaved = true
+            // The shelf outlives this router: it never holds it back.
+            val me = java.lang.ref.WeakReference(this)
+            store.onUnsaved = { why -> me.get()?.sayUnsaved(why) }
+            // The gesture that found out came just before: said now.
+            store.unsaved.value?.let { sayUnsaved(it.why) }
+        }
+        host.saveCuts(cuts)
+    }
+
+    private var hearsUnsaved = false
+
+    /** C18-remix-25: the pieces just cut are not kept: said on the cut screen at once, after what it was saying. */
+    private fun sayUnsaved(why: com.pocketstudio.model.SaveRefusal) {
+        val said = unsavedSaid(why)
+        _state.update { s -> if (s.message?.contains(said) == true) s else s.copy(message = listOfNotNull(s.message, said).joinToString("\n")) }
+    }
 
     override fun cutShelf(): CutShelfStore? = host.cutShelf()
 

@@ -5,6 +5,7 @@ import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.CutShelfFile
+import com.pocketstudio.model.SaveRefusal
 import com.pocketstudio.model.ShelfEdit
 import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.model.ShelfPiece
@@ -289,7 +290,35 @@ class CutShelfStore internal constructor(
         if (next === state.value) return
         state.value = next
         // The latest state at the time of writing: a burst of changes ends on the last one.
-        io.execute { file.save(state.value) }
+        io.execute(::write)
+    }
+
+    /** C18-remix-25: the pieces in memory are not on the phone, and [why]; [again]: « Réessayer » was no better. */
+    data class Unsaved(val why: SaveRefusal, val again: Boolean = false)
+
+    private val unsavedFlow = MutableStateFlow<Unsaved?>(null)
+
+    /** Not null while the last change could not be written. Apart from [health]: the clean-up of old songs goes on. */
+    val unsaved: StateFlow<Unsaved?> get() = unsavedFlow
+
+    /** Told once, on the writing thread, when the pieces stop being kept (the cut screen says it at once). */
+    @Volatile
+    var onUnsaved: ((SaveRefusal) -> Unit)? = null
+
+    /** « Réessayer »: the pieces in memory written again. */
+    fun saveAgain() = io.execute { write(asked = true) }
+
+    private fun write() = write(asked = false)
+
+    private fun write(asked: Boolean) {
+        val before = unsavedFlow.value
+        if (file.save(state.value)) {
+            unsavedFlow.value = null
+            return
+        }
+        val why = file.refusal ?: SaveRefusal.Refused
+        unsavedFlow.value = Unsaved(why, again = asked || before?.again == true)
+        if (before == null) onUnsaved?.invoke(why)
     }
 
     companion object {

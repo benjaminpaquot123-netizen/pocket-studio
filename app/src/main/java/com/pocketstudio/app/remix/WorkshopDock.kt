@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -60,7 +61,7 @@ internal val DropHover = SemanticsPropertyKey<Boolean>("DropHover")
 internal var SemanticsPropertyReceiver.dropHover by DropHover
 
 /** The dock's open panel: the 16 live pads, or the song's parts. */
-private enum class DockPanel { Pads, Parts }
+internal enum class DockPanel { Pads, Parts }
 
 /**
  * Remix audit 1215, lot 4 (W6, W7, W8, W11): where the piece chosen in the workshop goes. Three targets: a pad (the 16
@@ -81,9 +82,12 @@ internal fun WorkshopDock(
     onGo: (Landing.Kind) -> Unit,
     modifier: Modifier = Modifier,
     drag: WorkshopDrag? = null,
+    /** C18-remix-162: the open panel and the taken pad asked about, held by the screen: the dock changes place when the phone turns. */
+    panelState: MutableState<DockPanel?> = rememberSaveable { mutableStateOf(null) },
+    askingState: MutableState<Int?> = rememberSaveable { mutableStateOf(null) },
 ) {
-    var panel by rememberSaveable { mutableStateOf<DockPanel?>(null) }
-    var asking by rememberSaveable { mutableStateOf<Int?>(null) }
+    var panel by panelState
+    var asking by askingState
     val shown = panel.takeIf { chosen != null }
     fun send(dest: StemDestination) {
         chosen?.let { actions.send(it, dest) }
@@ -224,10 +228,18 @@ private fun DockPads(pads: List<String?>, drag: WorkshopDrag?, onPad: (Int) -> U
                 repeat(4 - four.size) { Spacer(Modifier.weight(1f)) }
             }
         }
-        val first = rememberDropTarget(drag, "pad:first", onFirst)
+        // C18-remix-48: with the 16 pads taken there is no free one: the button rests, and the line says what to do.
+        val free = pads.any { it == null }
+        if (!free) {
+            Text(
+                tr("Aucun pad n'est libre : touche celui que tu veux remplacer."), style = MaterialTheme.typography.bodyMedium,
+                color = Neon.Amber, modifier = Modifier.testTag("workshop_pads_full"),
+            )
+        }
+        val first = rememberDropTarget(drag, "pad:first") { if (free) onFirst() }
         OutlinedButton(
-            onClick = onFirst, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_pad_first").then(first),
-            border = if (drag.lit("pad:first")) litStroke else ButtonDefaults.outlinedButtonBorder(true),
+            onClick = onFirst, enabled = free, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("workshop_pad_first").then(first),
+            border = if (free && drag.lit("pad:first")) litStroke else ButtonDefaults.outlinedButtonBorder(free),
         ) {
             Text(tr("Le premier pad libre"))
         }
@@ -256,7 +268,8 @@ private fun DockParts(parts: List<Pair<String, Int>>, drag: WorkshopDrag?, onPar
                     onClick = { onPart(step) }, modifier = Modifier.heightIn(min = 48.dp).testTag("workshop_part_$i").then(drop),
                     border = if (drag.lit("part:$i")) litStroke else ButtonDefaults.outlinedButtonBorder(true),
                 ) {
-                    Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    // C18-remix-194: with its place in the song, as the video's parts: a part that comes back has the same name.
+                    Text("${i + 1}. $name", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }

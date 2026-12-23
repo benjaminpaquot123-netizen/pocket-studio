@@ -2,6 +2,7 @@
 
 package com.pocketstudio.app.mixer
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pocketstudio.app.learn.spot
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -84,6 +85,34 @@ const val MASTER_CHANNEL = 4
 
 /** Drums, acid, the first instrument track, the remix: a project with no added track (names shown through tr()). */
 val BASIC_STRIPS = listOf(StripInfo(0, "Batterie"), StripInfo(1, com.pocketstudio.model.DefaultNames.ACID), StripInfo(2, "Synthé"), StripInfo(3, "Remix"))
+
+/**
+ * Lot REP-T17-MIX, T17-78: the open project's pads by the name each shows (a sound of my own keeps its name), as « Ce qui
+ * joue » and the Mode simple say them. The screen's own view model is only read, never made: without one (the console
+ * drawn alone), the kit's names.
+ */
+@Composable
+private fun openPadNames(): (Int) -> String {
+    val owner = androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner.current
+    val open: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.model.Project?> = androidx.compose.runtime.remember(owner) { owner?.let(::openViewModel)?.project ?: kotlinx.coroutines.flow.MutableStateFlow(null) }
+    val p = open.collectAsStateWithLifecycle().value
+    val names = List(com.pocketstudio.model.DrumPattern.PAD_COUNT) { lane ->
+        com.pocketstudio.model.DefaultNames.shownPad(lane, p?.drums?.lanes?.getOrNull(lane)?.sample?.name, p?.padVoices?.get(lane)?.kind)
+    }
+    return androidx.compose.runtime.remember(names) { { lane -> names.getOrElse(lane) { "" } } }
+}
+
+/** The project's view model already made for [owner], or null (its factory makes none). */
+private fun openViewModel(owner: androidx.lifecycle.ViewModelStoreOwner): com.pocketstudio.app.rhythm.RhythmViewModel? {
+    val none = object : androidx.lifecycle.ViewModelProvider.Factory {
+        override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T = throw NoSuchElementException(modelClass.name)
+    }
+    return try {
+        androidx.lifecycle.ViewModelProvider(owner, none)[com.pocketstudio.app.rhythm.RhythmViewModel::class.java]
+    } catch (_: NoSuchElementException) {
+        null
+    }
+}
 
 /** Index of the limiter gain in the meters (after one peak per mixer channel). */
 const val LIMITER_METER = com.pocketstudio.engine.NativeEngine.METER_LIMITER
@@ -290,6 +319,8 @@ fun MixerScreen(
             openCurves = { ch -> preferChannel(ch); scope.launch { automationCard.bringIntoView() } },
             faderHeight = faderHeight, hint = hint,
             modifier = Modifier.bringIntoViewRequester(consoleTop).onSizeChanged { shorter.consoleHeight = it.height },
+            padNames = openPadNames(),
+            focus = focus,
         )
         songTracks?.invoke()
         AutomationEntry(automation.lanes.movingCount(), show = { scope.launch { automationCard.bringIntoView() } }, overview = { overview(null) })
@@ -748,14 +779,14 @@ internal class WholeTitle {
 }
 
 /**
- * What « Avancé » of the export card holds, said on it closed (chantier 2, G4): « Piste par piste · FLAC · sans limiteur ·
- * 48 kHz · 24 bits » (the MIDI file is in sight above it, F36), a choice made (not the default one) marked to be drawn in orange.
+ * What « Avancé » of the export card holds, said on it closed (chantier 2, G4): « Piste par piste · WAV · sans limiteur ·
+ * 48 kHz · 24 bits », the format being the one chosen (lot REP-T17-MIX, T12-41: it said « FLAC » with WAV chosen) (the MIDI file is in sight above it, F36), a choice made (not the default one) marked to be drawn in orange.
  */
 internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden> {
     val stems = export.what == ExportWhat.Stems
     return listOfNotNull(
         com.pocketstudio.ui.Hidden(tr("Piste par piste"), stems),
-        com.pocketstudio.ui.Hidden("FLAC", export.format == ExportFormat.Flac),
+        com.pocketstudio.ui.Hidden(formatName(export.format), export.format != ExportFormat.Wav),
         if (stems) com.pocketstudio.ui.Hidden(tr("avec la sortie générale"), true).takeIf { export.stemsWithMaster }
         // Tour 11, G5: said only when the export really goes without it (M4A and FLAC keep it).
         else com.pocketstudio.ui.Hidden(tr("sans limiteur"), true).takeIf { !export.limited },
@@ -763,16 +794,27 @@ internal fun advancedSummary(export: ExportUi): List<com.pocketstudio.ui.Hidden>
     )
 }
 
-/** Lot REP-MIX, T12-44: what « Piste par piste » gives, the user's own tracks by name ([made]; null: not known). */
-private fun stemsHelp(format: ExportFormat, song: Boolean, bars: String, made: List<String>?): String {
-    val kind = when (format) {
-        ExportFormat.Wav -> "WAV"
-        ExportFormat.Flac -> "FLAC"
-        ExportFormat.M4a -> "M4A"
-    }
+private fun formatName(format: ExportFormat): String = when (format) {
+    ExportFormat.Wav -> "WAV"
+    ExportFormat.Flac -> "FLAC"
+    ExportFormat.M4a -> "M4A"
+}
+
+/**
+ * Lot REP-MIX, T12-44: what « Piste par piste » gives, the user's own tracks by name ([made]; null: not known). Lot
+ * REP-T17-MIX: a part or bars chosen in « Avancé » ([pro]) are said, never « sur tout le morceau ».
+ */
+private fun stemsHelp(format: ExportFormat, song: Boolean, bars: String, made: List<String>?, pro: com.pocketstudio.app.export.ExportOptions): String {
+    val kind = formatName(format)
+    val part = pro.part
+    val from = pro.fromBar
+    val to = pro.toBar
     return when {
         made == null -> tr("Tu recevras un fichier %s par piste qui joue.", kind)
         made.isEmpty() -> tr("Aucun fichier à recevoir : toutes les pistes sont vides ou coupées.")
+        song && part != null -> tr("Tu recevras un fichier %1\$s par piste, sur la partie %2\$d : %3\$s.", kind, part + 1, made.joinToString(", "))
+        song && from != null && to != null ->
+            tr("Tu recevras un fichier %1\$s par piste, de la mesure %2\$d à la mesure %3\$d : %4\$s.", kind, from, to, made.joinToString(", "))
         song -> tr("Tu recevras un fichier %1\$s par piste, sur tout le morceau : %2\$s.", kind, made.joinToString(", "))
         else -> tr("Tu recevras un fichier %1\$s par piste, sur %2\$s : %3\$s.", kind, bars, made.joinToString(", "))
     }
@@ -780,7 +822,7 @@ private fun stemsHelp(format: ExportFormat, song: Boolean, bars: String, made: L
 
 /**
  * Lot REP-MIX, T12-43: the file's bits before and after « Piste par piste » was last turned on or off, null when they
- * stayed the same or when another choice changed them since.
+ * stayed the same or when another choice was made since (lot REP-T17-MIX: any choice, not only one that changes them).
  */
 @Composable
 private fun rememberBitsChange(export: ExportUi): Pair<Int, Int>? {
@@ -792,6 +834,17 @@ private fun rememberBitsChange(export: ExportUi): Pair<Int, Int>? {
         val (wasStems, wasBits) = last
         if (stems != wasStems || bits != wasBits) change = (wasBits to bits).takeIf { stems != wasStems && bits != wasBits }
         last = stems to bits
+    }
+    // Every choice of the card but « Piste par piste » itself (which also moves the format's or the fade's defaults with it).
+    val choices = listOf(export.format, export.noLimiter, export.stemsWithMaster, export.bars, export.fade, export.cdRate, export.bits16, export.pro)
+    val latest = androidx.compose.runtime.rememberUpdatedState(choices)
+    val asked = androidx.compose.runtime.rememberUpdatedState(stems)
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        var before = asked.value to latest.value
+        androidx.compose.runtime.snapshotFlow { asked.value to latest.value }.collect { now ->
+            if (now.first == before.first && now.second != before.second) change = null
+            before = now
+        }
     }
     return change
 }
@@ -862,7 +915,7 @@ internal fun ExportCard(
             when (export.what) {
                 ExportWhat.Loop -> tr("La partie en cours, jouée sur %s.", bars)
                 ExportWhat.Song -> if (hasSong) tr("Toutes les parties de Structure, dans l'ordre.") else tr("Le morceau est vide : ajoute des parties dans Structure.")
-                ExportWhat.Stems -> stemsHelp(export.format, hasSong, bars, (stemSkips as? com.pocketstudio.app.rhythm.StemPlan)?.made)
+                ExportWhat.Stems -> stemsHelp(export.format, hasSong, bars, (stemSkips as? com.pocketstudio.app.rhythm.StemPlan)?.made, export.pro)
             },
             style = MaterialTheme.typography.bodySmall, color = if (export.what == ExportWhat.Song && !hasSong) Neon.Amber else Neon.TextSecondary,
         )

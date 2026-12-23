@@ -2,7 +2,10 @@
 
 package com.pocketstudio.app.mixer
 
+import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.partView
+import com.pocketstudio.model.remixCellOf
+import com.pocketstudio.model.remixSpans
 import com.pocketstudio.model.i18n.inSentence
 import com.pocketstudio.ui.ScaledAlertDialog
 
@@ -114,7 +117,8 @@ fun laneModeText(lane: AutomationLane): String {
         else -> tr("Sur tout le morceau.")
     }
     val extra = listOfNotNull(
-        tr("Écrite depuis la page Live.").takeIf { lane.songPerBeat || lane.target.kind == AutoTarget.LIVE },
+        // Lot REP-T17-MIX, T17-135: a curve of a point per beat heard only in the whole song is the assistant's, not Live's.
+        tr("Écrite depuis la page Live.").takeIf { lane.target.kind == AutoTarget.LIVE || (lane.songPerBeat && !lane.songOnly) },
         tr("Entendue seulement quand tout le morceau joue.").takeIf { lane.songOnly },
     )
     return (listOf(mode) + extra).joinToString(" ")
@@ -122,7 +126,7 @@ fun laneModeText(lane: AutomationLane): String {
 
 /**
  * F38-B, DIALOG-140: who plays where, each part of the song in order with the tracks heard in it: lit there, and with
- * notes or a sound in that part (lot REP-MIX, T12-74: an empty track was said to play).
+ * notes or a sound in that part (lot REP-MIX, T12-74: an empty track was said to play); the remix by its song's name.
  */
 fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> {
     val all = p.allScenes
@@ -131,29 +135,42 @@ fun whoPlaysWhere(p: Project): List<Pair<String, List<String>>> {
         com.pocketstudio.model.SongPart.DRUMS to tr("Batterie"),
         (com.pocketstudio.model.SongPart.ACID to com.pocketstudio.model.DefaultNames.shown(com.pocketstudio.model.DefaultNames.ACID)).takeIf { acid },
     ) + p.instrumentTracks.map { com.pocketstudio.model.SongPart.inst(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) } +
-        p.audioTracks.map { com.pocketstudio.model.SongPart.audio(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) }
+        p.audioTracks.map { com.pocketstudio.model.SongPart.audio(it.id) to com.pocketstudio.model.DefaultNames.shown(it.name) } +
+        listOfNotNull((com.pocketstudio.model.SongPart.REMIX to listOf(tr("Remix"), p.remix.name).filter { it.isNotBlank() }.joinToString(" · ")).takeIf { p.remix.setId != null })
+    val remix = p.remixSpans()
     val spans = p.audioTracks.associate { it.id to p.audioSpans(it.id) }
     return p.song.mapIndexed { i, part ->
-        val filled = filledKeys(p, part, spans.filterValues { it.getOrNull(i).orEmpty().isNotEmpty() }.keys)
+        val filled = filledKeys(p, part, spans.filterValues { it.getOrNull(i).orEmpty().isNotEmpty() }.keys) +
+            listOfNotNull(com.pocketstudio.model.SongPart.REMIX.takeIf { remixPlays(p, part, remix.getOrNull(i).orEmpty()) })
         val label = all.getOrNull(part.scene)?.label?.takeIf { it.isNotBlank() }?.let { " · " + com.pocketstudio.model.Scene.shownLabel(it) }.orEmpty()
         "${i + 1}. " + com.pocketstudio.model.Scene.NAMES.getOrElse(part.scene) { "?" } + label to tracks.filter { part.plays(it.first) && it.first in filled }.map { it.second }
     }
 }
 
+/** The remix is heard in [part]: its brick's passage, else its song where it falls ([spans]). */
+private fun remixPlays(p: Project, part: com.pocketstudio.model.SongPart, spans: List<ClosedFloatingPointRange<Float>>): Boolean {
+    if (p.remix.setId == null) return false
+    return if (p.remixCellOf(part.sceneFor(com.pocketstudio.model.SongPart.REMIX)) >= 0) true else spans.isNotEmpty()
+}
+
 /**
  * The keys of the tracks with something to play in [part]: a hit, a note, a sound. [sounding]: the audio
  * tracks whose clip is heard in that part. A frozen track plays through its audio track, a sound as long
- * as the song, silences included: it counts where its notes are.
+ * as the song, silences included: it counts where its notes are. Lot REP-T17-MIX: only what the loop reaches within the
+ * part counts, from the bar the track starts at (a note put after the loop's end is never heard).
  */
 private fun filledKeys(p: Project, part: com.pocketstudio.model.SongPart, sounding: Set<Int>): Set<String> {
     val v = p.partView(part)
     val keys = HashSet<String>()
-    if (v.drums.lanes.any { lane -> lane.hits.keys.any { it < v.drums.steps } }) keys += com.pocketstudio.model.SongPart.DRUMS
-    if (v.acid.steps.take(v.acid.length.coerceAtLeast(0)).any { it.gate }) keys += com.pocketstudio.model.SongPart.ACID
+    val length = p.partSteps(part)
+    fun reached(step: Int, loop: Int, key: String) =
+        step < loop && Math.floorMod(step - part.fromBars(key) * p.stepsPerBar, loop) < length
+    if (v.drums.lanes.any { lane -> lane.hits.keys.any { reached(it, v.drums.steps, com.pocketstudio.model.SongPart.DRUMS) } }) keys += com.pocketstudio.model.SongPart.DRUMS
+    if (v.acid.steps.withIndex().any { (i, s) -> s.gate && reached(i, v.acid.length, com.pocketstudio.model.SongPart.ACID) }) keys += com.pocketstudio.model.SongPart.ACID
     val frozen = com.pocketstudio.model.Freeze.frozenIds(p)
     val withNotes = p.instrumentTracks.map { it.id }.filter { id ->
         val notes = if (id == 0) v.synthNotes else v.tracks.firstOrNull { it.id == id }?.notes
-        notes?.notes?.isNotEmpty() == true
+        notes != null && notes.notes.any { reached(it.start / com.pocketstudio.model.NoteClip.TICKS_PER_STEP, notes.steps, com.pocketstudio.model.SongPart.inst(id)) }
     }
     withNotes.forEach { if (it !in frozen) keys += com.pocketstudio.model.SongPart.inst(it) }
     p.audioTracks.forEach { t ->

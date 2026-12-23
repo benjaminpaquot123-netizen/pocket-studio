@@ -1,1 +1,4 @@
-{}
+{
+  "Tu recevras un fichier %1$s par piste, sur la partie %2$d : %3$s.": "You will get one %1$s file per track, over part %2$d: %3$s.",
+  "Tu recevras un fichier %1$s par piste, de la mesure %2$d à la mesure %3$d : %4$s.": "You will get one %1$s file per track, from bar %2$d to bar %3$d: %4$s."
+}

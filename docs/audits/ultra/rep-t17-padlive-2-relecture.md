@@ -1,6 +1,8 @@
 # REP-T17-PADLIVE-2 : relecture neuve
 
-relu : 75bba796a78944eb9ada5bb7c270232e8b426829
+relu : be5bc2d47b5bfc158276d93767a38ee75116dbf1
+
+Deux relectures ici. Celle du 2026-12-23, lot fini, est la dernière section. Tout ce qui la précède est du relecteur d'avant, à la tête `75bba796a7`, laissé tel quel : ses mesures sont les siennes, je ne les ai pas refaites.
 
 Base de comparaison : `a4433e741`. Aucun Gradle lancé, aucun code ni rapport modifié. `PLS` = `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt`.
 
@@ -69,5 +71,43 @@ Téléphone debout, 15 langues, 360 et 411 de large, écran par écran contre la
 - Noms de pads couchés, sur tablette, à d'autres largeurs, avec une note affichée, « Plus » ouvert ou un défi : non mesurés. 100 % : mesuré à la seule densité 1,5 ; la grande place y vaut 24 dp, comme dans la base.
 - Noms de pads choisis par l'utilisateur : la sonde ne joue que ceux de départ.
 - Ni téléphone ni vrai TalkBack.
+
+## 2026-12-23 : relecture neuve du lot fini (tête `be5bc2d47b`)
+
+Lu : ce qui a bougé depuis `385175ad02` (`dda2a8809d` le test, `75bba796a7` le code, `be5bc2d47b` les deux textes), puis le rapport en entier. Rien n'a été joué. `TEST` = `app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveWordsTest.kt`.
+
+### Code : aucun défaut trouvé
+
+- `nameFits` (PLS:953-972) prend la même hauteur que l'écran, arrondie de la même façon, puis retire chaque marge arrondie à part, comme `heightIn` et les deux `padding` du nom. Même style, graisse, hauteur de ligne, plancher et règle « entier » que `FitText`.
+- La place gardée pour le mot du coin (PLS:936-945) revient à 24 dp quand le nom ne tiendrait pas dans la grande.
+
+### Test : garde ce que le défaut coûtait
+
+- `aLargeTextLeavesTheNamesWholeOnADenserScreen` cherche un nom de pad fini par « … » ou coupé dans un mot, soit le défaut lui-même.
+- Échouerait-il sans la correction ? Oui par le calcul à 130 %, densité 2,625 : l'ancienne place était d'un pixel trop grande. À 150 % (indonésien), les valeurs tombent sur un demi-pixel : je ne peux pas le dire en lisant. Je ne l'ai pas joué rouge.
+
+### Fusions à blanc
+
+- `eq/paquet-49` (`ae09ab10db`) et `eq/c18t-10` (`af30e0ef0d`) : aucun conflit. Dans `PadLiveScreen.kt`, toutes les lignes ajoutées et retirées par chaque côté sont là. Les zones sont séparées : les nôtres à PLS:936-972, les leurs vers 494-540 et 678-730.
+
+### Rapport
+
+- « fichiers: » couvre le lot. Les lignes « chemin: » passent `rapport-zone.py` et nomment de vrais `@Test`.
+
+### Constats
+
+1. Mineur, rapport inexact : `aLargeTextLeavesTheNamesWhole` est dit couvrir 15 langues ; il en joue 14 (TEST:322-348). Le hindi manque, et manque aussi aux 14 écrans denses (TEST:377-401).
+2. Mineur, à jouer sur l'arbre fusionné : les deux autres branches changent la rangée du bas (« Plus » sous son icône quand elle est étroite). Elle pourrait prendre quelques dp aux pads à très gros texte. Les mesures et les listes d'écrans du lot ont été prises sans ce changement.
+3. Mineur : l'arrondi en largeur (PLS:965) n'est gardé par aucun test ; il ne compte pas à la densité 2,625.
+4. Mineur : le rouge du test du mot du coin (TEST:414-427) n'est pas prouvé par l'historique : il est entré dans le commit de la correction, `385175ad02`, pas dans le commit rouge.
+5. Mineur, non dit dans le rapport : pour laisser sa place au mot du coin, un nom peut être écrit plus petit qu'avec 24 dp, jusqu'au plancher de 8 sp (PLS:939).
+6. Mineur, déjà dans le rapport : le commentaire de PLS:592 promet plus que le code de PLS:599.
+7. Détail : pas de ligne « chemin: » pour le test des écrans denses ni pour celui du mot du coin.
+
+### Non vérifié
+
+- Les résultats de fin annoncés par le rapport (996 tests, garde transverse verte sur `75bba796a7`) : je n'en ai pas trouvé les fichiers. Les seuls résultats vus de cette classe (17 tests verts, 14 h 28 UTC) datent d'avant la correction.
+- Les comptes de la sonde (3899 et 5159 écrans) : fichiers bruts non trouvés.
+- Aucune capture regardée, ni téléphone ni TalkBack.
 
 Verdict : 0 bloquant, 0 grave

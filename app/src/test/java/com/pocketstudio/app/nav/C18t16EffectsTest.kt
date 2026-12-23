@@ -2,6 +2,7 @@ package com.pocketstudio.app.nav
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.pocketstudio.app.mixer.MasterProController
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Mixer
 import org.junit.After
@@ -51,5 +52,17 @@ class C18t16EffectsTest {
         compose.waitForIdle()
         val order = master.map { it.effect }.filter { it != EffectType.NONE }
         assertEquals(listOf(EffectType.PARAM_EQ, EffectType.COMPRESSOR, EffectType.WIDENER, EffectType.SATURATION), order)
+    }
+
+    /** Two width effects before the rest: one touch is enough to put the four stages in the order they show. */
+    @Test
+    fun aStageThereTwiceStillGivesTheChainInOneTouch() {
+        h.start(simple = false)
+        listOf(EffectType.WIDENER, EffectType.WIDENER, EffectType.PARAM_EQ, EffectType.COMPRESSOR)
+            .forEachIndexed { slot, type -> h.vm.setInsertType(Mixer.MASTER, slot, type) }
+        h.vm.masterPro.putChain({ h.vm.setInsertBypass(Mixer.MASTER, it, false) }, { from, to -> h.vm.moveInsert(Mixer.MASTER, from, to) })
+        compose.waitForIdle()
+        assertEquals(MasterProController.CHAIN, MasterProController.shownChain(master))
+        assertTrue(MasterProController.CHAIN.all { MasterProController.inPlace(master, it) })
     }
 }

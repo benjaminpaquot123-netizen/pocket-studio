@@ -2,6 +2,11 @@ package com.pocketstudio.app.mixer
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -21,6 +26,9 @@ import com.pocketstudio.app.settings.SettingsStore
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
+import com.pocketstudio.model.EffectType
+import com.pocketstudio.model.Insert
+import com.pocketstudio.model.Mixer
 import com.pocketstudio.model.Project
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
@@ -113,4 +121,43 @@ class C18t16MixerTest {
     /** The Mode complet keeps the name of its own tab. */
     @Test
     fun theFullModeStillSaysStructure() = assertTrue(exportTexts(simple = false, hasSong = true).any { "Structure" in it })
+
+    /** The Mix is open; « Ce qui joue » then sends to the master. */
+    private fun sentToTheMaster(remix: Boolean, master: List<Insert> = List(Mixer.INSERTS) { Insert() }) {
+        var focus by mutableStateOf<Where?>(null)
+        compose.setContent {
+            PocketStudioTheme {
+                Box(Modifier.fillMaxSize()) {
+                    MixerScreen(
+                        Project().mixer.channels, { FloatArray(NativeEngine.METERS) }, MixerActions(), master = master, masterDb = -3f,
+                        songTracks = if (remix) ({ Box(Modifier.fillMaxWidth().height(1200.dp)) }) else null, focus = focus,
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+        focus = Where.Master
+        compose.waitForIdle()
+    }
+
+    /** « Ce qui joue » › « Volume général » lands on the volume, now in its own card. */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp")
+    fun whatPlaysLandsOnTheGeneralVolume() {
+        sentToTheMaster(remix = false)
+        compose.onNodeWithTag("master_gain").assertIsDisplayed()
+    }
+
+    @Test
+    fun whatPlaysLandsOnTheGeneralVolumeOfARemix() {
+        sentToTheMaster(remix = true)
+        compose.onNodeWithTag("master_gain").assertIsDisplayed()
+    }
+
+    /** A remix whose master has an effect: the card that holds it, far under the volume, is the one shown. */
+    @Test
+    fun whatPlaysStillLandsOnARemixsMasterEffects() {
+        sentToTheMaster(remix = true, master = Mixer.sanitizeInserts(listOf(Insert.of(EffectType.CHORUS))))
+        compose.onNodeWithTag("master_effects").assertIsDisplayed()
+    }
 }

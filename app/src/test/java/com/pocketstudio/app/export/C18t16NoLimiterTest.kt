@@ -64,4 +64,19 @@ class C18t16NoLimiterTest {
         show(noLimiter = false)
         assertTrue(texts(hasTestTag("export_verdict")).single().startsWith("Prêt, mais moins fort que la cible"))
     }
+
+    /** The verdict is the file's own: « Sans limiteur » touched after the export says nothing of the file already made. */
+    @Test
+    fun theChipTouchedAfterwardsDoesNotExcuseAFileMadeWithTheLimiter() {
+        compose.setContent { PocketStudioTheme { ExportCard(export(noLimiter = false, peak = -3.0).copy(noLimiter = true), MixerActions(), hasSong = true) } }
+        compose.waitForIdle()
+        assertTrue(texts(hasTestTag("export_verdict")).single().startsWith("Prêt, mais moins fort que la cible"))
+    }
+
+    @Test
+    fun theChipPutBackAfterwardsDoesNotBlameAFileMadeWithoutTheLimiter() {
+        compose.setContent { PocketStudioTheme { ExportCard(export(noLimiter = true, peak = -3.0).copy(noLimiter = false), MixerActions(), hasSong = true) } }
+        compose.waitForIdle()
+        assertTrue("sans limiteur" in texts(hasTestTag("export_verdict")).single())
+    }
 }

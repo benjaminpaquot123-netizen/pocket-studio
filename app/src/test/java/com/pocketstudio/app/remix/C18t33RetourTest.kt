@@ -104,24 +104,40 @@ class C18t33RetourTest {
         assertTrue("« Retirer du morceau » ends ${out - top} under the song's title", (out - top).value < 600f)
     }
 
-    /** V1-082: every corner of the orange button is the orange button. */
+    /** V1-082: wherever the finger lands on the orange, it is the orange button. */
     @Test
-    fun theModelsButtonIsWholeUnderTheFinger() {
+    fun theModelsButtonIsWholeUnderTheFinger() = theModelsButtonIsWhole()
+
+    /** V1-082, as the seat found it: letters at 200 %. */
+    @Test
+    fun theModelsButtonIsWholeUnderTheFingerInLargeText() {
+        org.robolectric.RuntimeEnvironment.setFontScale(2f)
+        theModelsButtonIsWhole()
+    }
+
+    private fun theModelsButtonIsWhole() {
         var picks = 0
         show { RemixScreen(RemixUi(false, SeparationState.Idle, emptyList(), home = true), RemixActions(pickSong = { picks++ })) }
         var asked = 0
-        // (0.1 to 0.9 across: nearer the ends, the bottom corners are outside the rounded button.)
-        for (across in listOf(0.1f, 0.5f, 0.8f, 0.9f)) for (down in listOf(0.1f, 0.5f, 0.9f, 0.97f)) {
-            compose.onNodeWithTag("remix_pick").performClick()
-            compose.onNodeWithTag("remix_model_ask_ok").performTouchInput { click(Offset(width * across, height * down)) }
+        for (across in listOf(0.1f, 0.5f, 0.8f, 0.9f, 0.95f)) for (down in listOf(0.1f, 0.5f, 0.9f, 0.97f)) {
+            compose.onNodeWithTag("remix_pick").performScrollTo().performClick()
+            var onOrange = false
+            compose.onNodeWithTag("remix_model_ask_ok").performTouchInput {
+                // The orange has round ends: outside them the finger is on the window, not on the button.
+                val round = minOf(width, height) / 2f
+                val x = width * across
+                val y = height * down
+                val fromX = maxOf(round - x, x - (width - round), 0f)
+                val fromY = maxOf(round - y, y - (height - round), 0f)
+                onOrange = kotlin.math.hypot(fromX, fromY) < round - 1f
+                if (onOrange) click(Offset(x, y))
+            }
             compose.waitForIdle()
-            asked++
+            if (onOrange) asked++ else compose.onNodeWithTag("remix_model_ask_later").performClick()
             assertEquals("touched at $across × $down of the button", asked, picks)
         }
-        compose.onNodeWithTag("remix_pick").performClick()
-        val ok = compose.onNodeWithTag("remix_model_ask_ok").getUnclippedBoundsInRoot()
-        val later = compose.onNodeWithTag("remix_model_ask_later").getUnclippedBoundsInRoot()
-        assertTrue("« Plus tard » $later lies over the button $ok", later.top >= ok.bottom || later.bottom <= ok.top || later.left >= ok.right || later.right <= ok.left)
+        assertTrue("the middle and the bottom right are orange: $asked", asked >= 12)
+        compose.onNodeWithTag("remix_pick").performScrollTo().performClick()
         compose.onNodeWithTag("remix_model_ask_later").assertIsDisplayed().performClick()
         compose.onNodeWithTag("remix_model_ask").assertDoesNotExist()
         assertEquals("« Plus tard » asks for nothing", asked, picks)

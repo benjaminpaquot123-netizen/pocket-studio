@@ -235,6 +235,7 @@ import com.pocketstudio.model.TapTempo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import com.pocketstudio.app.audio.finishOrRelease
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -4360,6 +4361,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * without a Drop or Refrain plays from its start.
      */
     fun listenFromDrop() {
+        if (heldByVoiceTake()) return  // before the music is stopped under the voice
         if (_transport.value.playing) toggleTransport()
         val start = com.pocketstudio.model.FirstListen.startPart(project.value)
         playStartsForTest?.add("listen $start")
@@ -4368,6 +4370,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** « Depuis le début », next to « Écouter »: the whole song from its first bar (playing: from there again). */
     fun listenFromStart() {
+        if (heldByVoiceTake()) return
         if (_transport.value.playing) toggleTransport()
         toggleSong()
     }
@@ -5917,7 +5920,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
+                // Out of memory included: a long take holds a lot.
+                if (e !is Exception && e !is OutOfMemoryError) throw e
                 AppLog.add("Live : micro de la case indisponible (${e.message})")
                 if (cellMic === mic) cellMic = null
                 if (_cellRecording.value === rec) _cellRecording.value = null
@@ -11153,7 +11158,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 if (_audioRecording.value != null) stopAudioRecording()
                 else if (_transport.value.playing) togglePlay()
                 stopLive()  // headphones out: no live pad keeps looping full blast on the speaker
-                if (!visible) stopEngineAway()
+                if (visible) return@collect
+                // C18-live-79: a Pad Live take ends on the engine's next bar line: the engine runs until then.
+                if (padLive.played.ui.value != com.pocketstudio.app.padlive.PlayedTakeUi.Ending) stopEngineAway()
+                else viewModelScope.launch {
+                    kotlinx.coroutines.withTimeoutOrNull(TAKE_END_MS) { padLive.played.ui.first { it != com.pocketstudio.app.padlive.PlayedTakeUi.Ending } }
+                    // Back on the app, or played again from the notification meanwhile: the engine is needed.
+                    if (!visible && !_transport.value.playing) stopEngineAway()
+                }
             }
         }
     }
@@ -13235,6 +13247,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         /** Longest microphone take (34 MB of memory). */
         /** A take lasts 5 minutes at most (a whole song: 57 MB of mono float in memory). */
         const val MAX_AUDIO_SECONDS = 300
+        /** App away: how long the engine still runs for a Pad Live take to reach its bar line (6 s at 40 BPM). */
+        const val TAKE_END_MS = 10_000L
         /** Audit ultra round 1 (n° 31): how long « Rien n'a été joué pendant la prise » stays. */
         const val TAKE_EMPTY_MS = 6000L
         const val MAX_EXPORT_BARS = 64

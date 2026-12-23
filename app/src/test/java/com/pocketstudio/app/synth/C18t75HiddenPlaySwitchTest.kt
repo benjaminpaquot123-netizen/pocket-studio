@@ -11,6 +11,8 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import com.pocketstudio.app.instruments.InstrumentUi
 import com.pocketstudio.app.rhythm.ArpUi
 import com.pocketstudio.app.rhythm.LibraryState
@@ -18,6 +20,7 @@ import com.pocketstudio.app.rhythm.PlayUi
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Project
 import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -81,4 +84,36 @@ class C18t75HiddenPlaySwitchTest {
     @Test
     @Config(qualifiers = "w400dp-h3000dp")
     fun sustainOnCanBeTurnedOffInSimple() = assertTrue("« Sustain » is on, nothing turns it off", sustain(simple = true))
+
+    /** Big letters: the keys stand above the card, the lit button is in it all the same. */
+    @Test
+    @Config(qualifiers = "w400dp-h3000dp", fontScale = 2f)
+    fun theArpeggiatorOnCanBeTurnedOffInSimpleWithBigLetters() = assertTrue("« Arpège » is on, nothing turns it off", arp(simple = true))
+
+    /** Nothing left on: the Mode simple keeps no expert tool. */
+    @Test
+    @Config(qualifiers = "w400dp-h3000dp")
+    fun control_nothingOnShowsNothingInSimple() {
+        assertFalse(canTurnOff(true, PlayUi(), "arp", "arpège"))
+        assertTrue(compose.onAllNodes(hasTestTag("sustain")).fetchSemanticsNodes().isEmpty())
+    }
+
+    /** One touch, and it is off. */
+    @Test
+    @Config(qualifiers = "w400dp-h890dp")
+    fun oneTouchTurnsBothOff() {
+        var arp: ArpUi? = null
+        var sustain: Boolean? = null
+        compose.setContent {
+            PocketStudioTheme {
+                SynthScreen(
+                    Project().synth, 4, SynthActions(), play = PlayUi(sustain = true, arp = ArpUi(on = true)), simple = true,
+                    playActions = PlayActions(setArp = { arp = it }, setSustain = { sustain = it }),
+                )
+            }
+        }
+        compose.onNodeWithTag("arp").performClick()
+        compose.onNodeWithTag("sustain").performClick()
+        assertTrue(arp?.on == false && sustain == false)
+    }
 }

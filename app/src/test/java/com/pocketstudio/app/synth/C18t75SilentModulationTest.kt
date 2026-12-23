@@ -13,9 +13,13 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.instruments.InstrumentUi
 import com.pocketstudio.app.rhythm.LibraryState
 import com.pocketstudio.app.rhythm.PlayUi
+import com.pocketstudio.model.InstrumentChoice
 import com.pocketstudio.model.InstrumentTrack
+import com.pocketstudio.model.LayerSound
+import com.pocketstudio.model.MultiPatch
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SampledPatch
+import com.pocketstudio.model.TrackLayer
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -37,13 +41,14 @@ class C18t75SilentModulationTest {
     val compose = createComposeRule()
 
     /** « bend » and « mod »: those a finger can move. */
-    private fun live(engine: Int, sampled: SampledPatch = SampledPatch()): List<String> {
+    private fun live(engine: Int, sampled: SampledPatch = SampledPatch(), bank: InstrumentChoice? = null, track: InstrumentTrack? = null): List<String> {
         compose.setContent {
             PocketStudioTheme {
                 Box(Modifier.fillMaxWidth().height(2_800.dp)) {
                     SynthScreen(
                         Project().synth, 4, SynthActions(), play = PlayUi(),
-                        instrument = InstrumentUi(LibraryState.Missing, null, synthEngine = engine, sampled = sampled),
+                        instrument = InstrumentUi(LibraryState.Missing, bank, synthEngine = engine, sampled = sampled),
+                        tracks = track?.let { TracksUi(listOf(it), it.id) },
                     )
                 }
             }
@@ -70,4 +75,29 @@ class C18t75SilentModulationTest {
 
     @Test
     fun aTrackPlayedByThe808OffersNoSilentModulation() = assertEquals(listOf("bend"), live(4))
+
+    @Test
+    fun aTrackPlayedByABankOffersNoSilentModulation() =
+        assertEquals(listOf("bend"), live(InstrumentTrack.ENGINE_SYNTH, bank = InstrumentChoice(0, 0, "Piano", "generaluser")))
+
+    @Test
+    fun aTrackPlayedByARealInstrumentOffersNoSilentModulation() = assertEquals(
+        listOf("bend"),
+        live(InstrumentTrack.ENGINE_MULTI, track = InstrumentTrack(1, "A", engine = InstrumentTrack.ENGINE_MULTI, multi = MultiPatch("piano", "Piano"))),
+    )
+
+    @Test
+    @Config(qualifiers = "w900dp-h400dp-land")
+    fun lyingDownThe808OffersNoSilentModulation() = assertEquals(listOf("bend"), live(4))
+
+    private fun layered(mute: Boolean) = InstrumentTrack(
+        1, "A", engine = InstrumentTrack.ENGINE_808, layers = listOf(TrackLayer(LayerSound(), mute = mute)),
+    )
+
+    /** A synth laid over the 808 hears the modulation: it stays offered. */
+    @Test
+    fun control_aSynthLayerKeepsTheModulation() = assertEquals(listOf("bend", "mod"), live(4, track = layered(mute = false)))
+
+    @Test
+    fun aMutedSynthLayerDoesNot() = assertEquals(listOf("bend"), live(4, track = layered(mute = true)))
 }

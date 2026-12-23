@@ -50,4 +50,29 @@ class C18t75GlideTest {
         tap("sampled_loop")
         assertEquals(0.3f, patch.glide, 0.001f)
     }
+
+    /** The time is its own track's and its own sound's: never given to another. */
+    @Test
+    fun theTimeNeverGoesToAnotherTrackNorSound() {
+        var track by mutableStateOf(1)
+        compose.setContent {
+            PocketStudioTheme {
+                Column { InstrumentPanel(InstrumentUi(LibraryState.Missing, null, synthEngine = 2, sampled = patch, editSampled = { _, t -> patch = t(patch) }), track) }
+            }
+        }
+        tap("sampled_glide")
+        track = 2
+        compose.waitForIdle()
+        tap("sampled_glide")
+        assertEquals("another track", SampledPatch.SLIDE, patch.glide, 0.001f)
+        patch = SampledPatch(file = "y.wav", name = "autre")
+        track = 1
+        compose.waitForIdle()
+        tap("sampled_glide")
+        assertEquals("another sound", SampledPatch.SLIDE, patch.glide, 0.001f)
+        patch = SampledPatch(file = "x.wav", name = "808")
+        compose.waitForIdle()
+        tap("sampled_glide")
+        assertEquals("back on the first one", 0.3f, patch.glide, 0.001f)
+    }
 }

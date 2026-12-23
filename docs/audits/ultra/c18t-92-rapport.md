@@ -40,6 +40,7 @@ Branche `eq/c18t-92`, posée sur les têtes finies de `eq/c18t-04` (ddea3749), `
 - `scripts/bench/garde-transverse.sh` : 48 classes, 754 tests, 0 rouge ; seule la ligne « langues » est rouge, par l'hérité ci-dessous. `Tour8KeyboardBigFontTest#phone360At200`, rouge dans les rapports des bases, est vert ici (cause non cherchée).
 - `:project-model:test` en entier : 1713 tests, 1 rouge hérité, `I18nCatalogTest#noTranslationIsLeftUnused` (les 7 clés d'autres lots : 5 dans `home.json`, 1 dans `record.json`, 1 dans `ultra1_export.json`).
 - `scripts/bench/selftest.sh` : vert, 391 verts, 0 rouge, 168 sautés.
+- Intégration `87063a71` fusionnée ensuite. Un conflit dans `padlive/PadLiveScreen.kt` (hors liste) : chaque côté ajoutait une déclaration au même endroit (`SOUNDS_LAND_MS`, `padWithRoom`), les deux sont gardées, rien d'autre n'est touché. Rejoué sur la tête fusionnée : les tests ci-dessus et ceux de Pad Live, 1160 tests, 0 rouge, 138 sautés.
 
 ## Tests
 tests: *C18t92*, *RepT17MixKeepTest, *Tour8KeyboardBigFontTest

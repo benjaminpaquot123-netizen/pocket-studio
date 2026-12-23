@@ -181,4 +181,52 @@ class C18t03TravauxCroisesTest {
         assertTrue("the piece never reached the engine: $events", "stems:9" in events)
         assertFalse("$events", "stems:0" in events)
     }
+
+    // --- The page left while a piece is heard ------------------------------------------------------
+
+    /** A player that never comes to its end by itself, and tells the engine to stop as the app's does. */
+    private class HeldPlayer : GuideListenPlayer {
+        @Volatile var playing = false
+        override fun play(pcm: Pcm, ended: () -> Unit): Boolean {
+            playing = true
+            return true
+        }
+        override fun stop() {
+            playing = false
+        }
+        override fun heard(): Long = 0L
+    }
+
+    private val piece = StemSelection("chanson", 3, 48_000, 48_000 * 3)
+
+    /** A piece heard in a loop from the Remix page: the page, its board and its player. */
+    private fun hearing(): Triple<RemixViewModel, StemBoardActions, HeldPlayer> {
+        val vm = open()
+        vm.useSong(song("chanson"))
+        waitUntil("the stems never loaded") { vm.stemOverview.value != null }
+        val remix = RemixViewModel(app)
+        val player = HeldPlayer()
+        val board = StemBoardRouter(scope, vm.stemBoardHost, StemEditor, player).beforePlay(remix::stop)
+        board.play(piece, loop = true)
+        waitUntil("the piece was never played") { player.playing }
+        return Triple(remix, board, player)
+    }
+
+    /** Leaving the Remix page is [RemixViewModel.stop] (AppRoot): a piece has no stop button on the other screens. */
+    @Test
+    fun leavingThePageStopsThePieceHeard() {
+        val (remix, board, player) = hearing()
+        remix.stop()
+        assertFalse("the piece still sounds once the page is left", player.playing)
+        assertTrue("the board still shows it playing", board.state.value.playing == null)
+    }
+
+    @Test
+    fun touchingThePieceHeardAgainStopsIt() {
+        val (_, board, player) = hearing()
+        board.play(piece, loop = true)
+        idle(500)
+        assertFalse("the second touch started it again", player.playing)
+        assertTrue(board.state.value.playing == null)
+    }
 }

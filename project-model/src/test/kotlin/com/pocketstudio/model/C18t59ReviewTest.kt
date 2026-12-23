@@ -132,6 +132,41 @@ class C18t59ReviewTest {
         assertEquals("of $asked", emptyList<String>(), behind)
     }
 
+    private fun built(id: String): Project {
+        val style = StarterWizard.style(id)!!
+        return StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
+            StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() }).sanitized()
+    }
+
+    /** The Sub asked alone while its bass stays left out: it plays what it would have played, not the old bass. */
+    @Test
+    fun theSubAskedAloneJoinsTheChordsWithoutItsBass() {
+        val song = built("grime")
+        val bass = song.instrumentTracks.first { it.name == "Basse" }.id
+        val sub = song.instrumentTracks.first { it.name == StarterWizard.SUB_TRACK }.id
+        val left = ChordTrack.withProgression(ChordTrack.withFollow(ChordTrack.withFollow(song, bass, false), sub, false), Progression.Epic)
+        val q = ChordTrack.withFollow(left, sub, true)
+        assertNotEquals("the Sub joins", left.notesOf(sub), q.notesOf(sub))
+        assertEquals("the bass stays", left.notesOf(bass), q.notesOf(bass))
+    }
+
+    /** A second bass put an octave up by hand, off then on again: it stays an octave up. */
+    @Test
+    fun aSecondBassAnOctaveUpStaysThere() {
+        var seen = 0
+        val moved = StarterWizard.STYLES.mapNotNull { style ->
+            val song = ChordTrack.withProgression(built(style.id), Progression.Epic)
+            val second = song.instrumentTracks.firstOrNull { it.name == StarterWizard.BASS_SWITCH_TRACK }?.id ?: return@mapNotNull null
+            seen++
+            fun up(c: NoteClip) = c.copy(notes = c.notes.map { it.copy(pitch = it.pitch + 12) })
+            val p = song.showing(song.allScenes.map { s -> s.trackNotes[second]?.let { s.copy(trackNotes = s.trackNotes + (second to up(it))) } ?: s }, song.scene).sanitized()
+            val q = ChordTrack.withFollow(ChordTrack.withFollow(p, second, false), second, true)
+            style.id.takeIf { p.notesOf(second) != q.notesOf(second) }
+        }
+        assertTrue("some song has a second bass", seen > 0)
+        assertEquals("of $seen", emptyList<String>(), moved)
+    }
+
     /** A Sub with a note changed by hand is its own line: asked to follow, it is not written again from its bass. */
     @Test
     fun aSubChangedByHandIsNotWrittenAgainFromItsBass() {

@@ -159,6 +159,35 @@ class C18t40ReportTest {
         }
     }
 
+    /** Whatever the name: no ending, an unknown one, a colon, a folder with a bracket; straight from the error or already through [LogTail.redact]. */
+    @Test
+    fun noFileNameOfAnyShapeIsPublic() {
+        val names = listOf(
+            "Nuit (demo) Zoulou", "Nuit, Zoulou", "Nuit : Zoulou.wav", "Nuit: Zoulou", "Projets (perso)/Zoulou/x", "Nuit (demo) Zoulou.kt",
+            "Nuit (demo) Zoulou.inconnue", "Nuit.wav (demo) Zoulou", "Nuit [a] ; Zoulou « b » Zoulou", "Nuit (a.wav) Zoulou.flac", "Zoulou",
+        )
+        val causes = listOf(": open failed: ENOENT (No such file or directory)", " : ENOENT", " (No such file or directory)", ") HTTP 404", ": java.io.EOFException", ", 12.5 s")
+        for (name in names) for (cause in causes) {
+            val raw = "Import raté : /storage/emulated/0/Music/$name$cause"
+            for (line in listOf(raw, LogTail.redact(raw))) assertEquals("$line", "Import raté : <chemin>$cause", LogTail.forPublicIssue(line))
+        }
+        // A cause it does not know: what follows the last « : » stays, never the name.
+        for (name in names) for (line in listOf("Lu /sdcard/$name : fichier vide", LogTail.redact("Lu /sdcard/$name : fichier vide"))) {
+            assertEquals(line, "Lu <chemin> : fichier vide", LogTail.forPublicIssue(line))
+        }
+        for (name in names) assertFalse("$name", "Zoulou" in LogTail.forPublicIssue(LogTail.redact("Lu /sdcard/$name")))
+        // The next line is another subject.
+        assertEquals("Lu <chemin>\nKit : 8 sons", LogTail.forPublicIssue("Lu /sdcard/Nuit (demo) Zoulou\nKit : 8 sons"))
+    }
+
+    /** A document's address written with plain spaces. */
+    @Test
+    fun aDocumentAddressWithSpacesIsNeverPublic() {
+        val sent = LogTail.forPublicIssue("Import raté : content://media/doc/Nuit (demo) Zoulou.wav : ENOENT")
+        assertEquals("Import raté : <document> : ENOENT", sent)
+        assertEquals("Import raté : <document> : ENOENT", LogTail.forPublicIssue(LogTail.redact("Import raté : content://media/doc/Nuit (demo) Zoulou.wav : ENOENT")))
+    }
+
     /** « Prendre une capture » in the middle of a crash report: still about the crash (witness). */
     @Test
     fun witnessACrashReportKeepsItsCrashThroughACapture() {

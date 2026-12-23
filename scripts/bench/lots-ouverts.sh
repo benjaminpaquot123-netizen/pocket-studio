@@ -18,7 +18,8 @@
 # each also has other files of its own that the other does not hold as they are, is not (its text may live on there
 # twice), unless one same commit deletes it and makes another file.
 # What the base has got from a lot meanwhile, even under other commits (a cherry-pick), is no change of that lot any more:
-# merged into the base, the lot leaves the file as it is there; a trial merge checks that it undoes nothing in the other.
+# merged into the base, the lot leaves the file as it is there; trial merges check that it undoes nothing in the other,
+# and, when the two share a commit, that the file ends the same whichever enters first.
 # Not recognised, so refused, as before: the same change cut into other commits (one here, two there), a copy next to a
 # line that a lot or its base had already changed, a copy in a text that repeats itself when the bases differ, a copy
 # undone then made again, one with a mode changed on one side only, one made after the file
@@ -448,6 +449,19 @@ held() ( # <files> <lot>
   git -c core.quotePath=false ls-tree -r --name-only "$base" > "$tmp/there" || exit 1
   common_all "$(comm -23 <(printf '%s\n' "$1" | sort -u) <(sort -u "$tmp/brought"))" "$(cat "$tmp/there")"
 )
+# Those of <files>, held by the base from <a>, that <b> would leave otherwise in the base when <a> has entered first: the
+# commits they share then count for git, and an undoing among them too (the lines of <b> are kept where they clash).
+swayed() ( # <files> <a> <b>
+  export GIT_OBJECT_DIRECTORY="$tmp/objects" GIT_ALTERNATE_OBJECT_DIRECTORIES="$objects${GIT_ALTERNATE_OBJECT_DIRECTORIES:+:$GIT_ALTERNATE_OBJECT_DIRECTORIES}"
+  [ -n "$1" ] || exit 0
+  trial "$tmp/trial" "$base" "${head[$2]}" || exit 1
+  first="$(git -c user.name=trial -c user.email=trial@localhost commit-tree -p "$base" -p "${head[$2]}" -m trial "$(head -1 "$tmp/trial")")" || exit 1
+  trial "$tmp/trial" "$base" "${head[$3]}" -X theirs || exit 1
+  tree="$(head -1 "$tmp/trial")"
+  trial "$tmp/trial" "$first" "${head[$3]}" -X theirs || exit 1
+  git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "$tree" "$(head -1 "$tmp/trial")" > "$tmp/brought" || exit 1
+  common_all "$1" "$(cat "$tmp/brought")"
+)
 # Those of <files> gone from both heads whose text may live on elsewhere, in each lot its own way: the merge would keep
 # both without a word. In doubt they are: a file deleted is only a copy when both delete it by one same whole commit that
 # also makes a file (a renaming), or when one of the two has no other file of its own.
@@ -512,6 +526,10 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       back+=$'\n'"$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_b"$'\n'"$held_b" "$by_b"$'\n'"$held_b"))" "$b" "$a" "$by_b")" || lost
       back+=$'\n'"$(revives "$held_a" "$a" "$b" "$by_a" held)" || lost
       back+=$'\n'"$(revives "$held_b" "$b" "$a" "$by_b" held)" || lost
+      if [ -n "$advice" ]; then
+        back+=$'\n'"$(swayed "$held_a" "$a" "$b")" || lost
+        back+=$'\n'"$(swayed "$held_b" "$b" "$a")" || lost
+      fi
       shared="$(common_all "$shared" "$(common_all "$by_a" "$by_b")"; grep . <<< "$back"$'\n'"$twice" | sort -u)"
     fi
     f="$(head -1 <<< "$shared")"

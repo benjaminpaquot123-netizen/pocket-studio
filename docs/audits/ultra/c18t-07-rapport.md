@@ -56,12 +56,14 @@ corrige: C18-fichiers-39 | gravité: mineur
 - L'attente de Pad Live à la bienvenue ne se voit pas ; une autre carte touchée aussitôt peut gagner.
 - Appli tuée pendant l'assistant de « Mes missions » : le retour vers l'accueil survit et peut servir plus tard.
 - Morceau créé à la bienvenue mais ouverture refusée juste après : les cartes restent muettes, « Plus tard » marche.
+- « Défis » touché, puis « Continuer » pendant l'attente : la prochaine entrée dans Pad Live par « Continuer » ou « Mes projets » peut s'ouvrir sur les défis.
+- Vrai « Live » renommé, avec d'anciennes copies marquées : la carte peut ouvrir une copie.
 - `discardNew` (assistant quitté pendant l'écriture même) n'a pas de test à lui.
 
 ## Vérifications
 - `*C18t07*` et les anciens tests de `tests:` : verts après le dernier changement de code.
 - Environ 70 anciennes classes des fichiers touchés, jouées avant les deux dernières petites retouches d'`AppRoot.kt` : 379 tests, 2 rouges, tous deux réparés et rejoués verts (l'un venait du test neuf, l'autre du point bloqué ci-dessus). Les autres n'ont pas été rejouées depuis.
 - `:project-model:test` en entier : un seul rouge, hérité, `I18nCatalogTest#noTranslationIsLeftUnused` (7 clés orphelines ; celles vues sont dans `home.json`, aucune dans `c18t_07.json`).
-- `garde-transverse.sh`, avant ces mêmes retouches : 48 classes, 754 tests ; rouges hérités seulement : `I18nCatalogTest` et `Tour8KeyboardBigFontTest#phone360At200` (réparé par C18T-10).
+- `garde-transverse.sh`, rejouée sur le code final : 48 classes, 754 tests ; rouges hérités seulement : `I18nCatalogTest#noTranslationIsLeftUnused` et `Tour8KeyboardBigFontTest#phone360At200` (réparé par C18T-10).
 - Fenêtre « Ce fichier n'est plus là » regardée en entier au-dessus de Mix : même forme que ses voisines. Aucune capture commitée.
-- Self-test : résultat dans le message « fini » (il se joue sur ce commit).
+- Self-test sur 88185d45 (même code) : vert, 391 verts, 0 rouge, 168 sautés.

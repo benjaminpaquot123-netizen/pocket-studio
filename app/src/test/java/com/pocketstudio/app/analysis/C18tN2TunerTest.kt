@@ -30,7 +30,7 @@ class C18tN2TunerTest {
     @Test
     fun controlNoNoteFallsAnOctave() {
         val voices = listOf(listOf(1.0), listOf(1.0, 0.5, 0.3), listOf(1.0, 0.7, 0.6, 0.5, 0.4, 0.3), listOf(0.6, 1.0, 0.5, 0.4))
-        for (midi in 33..88) for (off in listOf(0.0, 0.3)) voices.forEach { v ->
+        for (midi in 28..89) for (off in listOf(-0.4, -0.2, 0.0, 0.1, 0.3)) voices.forEach { v ->
             val hz = 440.0 * Math.pow(2.0, (midi + off - 69) / 12)
             assertEquals("$hz Hz, $v", midi, tone(hz, v, noise = 0.03))
         }

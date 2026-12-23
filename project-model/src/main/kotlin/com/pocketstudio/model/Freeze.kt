@@ -84,7 +84,11 @@ object Freeze {
     /** Track [id] is frozen but the song (or the track) changed since: « regèle-la ». */
     fun isStale(p: Project, id: Int): Boolean {
         val audio = audioOf(p, id) ?: return false
-        return audio.frozenSignature != signature(p, id) || (audio.frozenContext != null && audio.frozenContext != context(p, id))
+        // « Seule » changes nothing in the frozen sound (the render leaves it out), and went to its strip ([frozen]).
+        val ch = InstrumentTrack.mixerChannel(id)
+        val same = audio.frozenSignature == signature(p, id) ||
+            audio.frozenSignature == signature(p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(solo = !c.solo) else c })), id)
+        return !same || (audio.frozenContext != null && audio.frozenContext != context(p, id))
     }
 
     /**
@@ -97,7 +101,7 @@ object Freeze {
         val grown = p.addAudioTrack(name.takeWhole(InstrumentTrack.MAX_NAME)) ?: return null
         val audio = grown.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }
         val track = p.track(id)
-        return grown.withSwitchesOf(InstrumentTrack.mixerChannel(id), AudioTrack.mixerChannel(audio.id)).withAudioTrack(
+        return grown.withSwitchesMoved(InstrumentTrack.mixerChannel(id), AudioTrack.mixerChannel(audio.id)).withAudioTrack(
             audio.copy(
                 color = track.color,
                 clip = AudioClip(file, name.takeWhole(40), seconds, start = 0, song = true, bpm = p.tempoBpm),
@@ -111,13 +115,19 @@ object Freeze {
     /** « Dégeler »: the audio track of track [id]'s frozen sound goes; its notes play again, muted or alone as that sound was. */
     fun unfrozen(p: Project, id: Int): Project {
         val audio = audioOf(p, id) ?: return p
-        return p.withSwitchesOf(AudioTrack.mixerChannel(audio.id), InstrumentTrack.mixerChannel(id)).removeAudioTrack(audio.id)
+        return p.withSwitchesMoved(AudioTrack.mixerChannel(audio.id), InstrumentTrack.mixerChannel(id)).removeAudioTrack(audio.id)
     }
 
-    /** Strip [to] muted and heard alone as strip [from] is. */
-    private fun Project.withSwitchesOf(from: Int, to: Int): Project {
+    /** Strip [to] muted and heard alone as strip [from] is; « Seule » leaves [from]: one switch to turn off, never a second one hidden. */
+    private fun Project.withSwitchesMoved(from: Int, to: Int): Project {
         val strip = mixer.channels.getOrNull(from) ?: return this
-        return copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == to) c.copy(mute = strip.mute, solo = strip.solo) else c }))
+        return copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c ->
+            when (i) {
+                to -> c.copy(mute = strip.mute, solo = strip.solo)
+                from -> c.copy(solo = false)
+                else -> c
+            }
+        }))
     }
 }
 

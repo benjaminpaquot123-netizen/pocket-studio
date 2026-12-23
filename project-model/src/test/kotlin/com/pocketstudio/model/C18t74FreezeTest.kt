@@ -102,4 +102,16 @@ class C18t74FreezeTest {
         assertFalse(Freeze.isStale(old, 0))
         assertFalse(Freeze.isStale(old.withHit(0, 6), 0))
     }
+
+    /** « Seule » goes to the frozen sound: turned off there, the other tracks are heard again. */
+    @Test
+    fun aTrackAloneIsTurnedOffWithOneSwitchOnceFrozen() {
+        val ch = InstrumentTrack.mixerChannel(0)
+        val p = Project(drums = DrumPattern().toggle(0, 0)).syncScenes().copy(song = listOf(SongPart(0))).sanitized()
+        val alone = p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(solo = true) else c }))
+        val f = Freeze.frozen(alone, 0, "gel.wav", 2.0, "Gel")!!
+        assertEquals("strips heard alone", listOf(AudioTrack.mixerChannel(f.audioTracks.single { it.frozenFrom == 0 }.id)), f.mixer.channels.indices.filter { f.mixer.channels[it].solo })
+        assertFalse(Freeze.isStale(f, 0))
+        assertEquals(listOf(ch), Freeze.unfrozen(f, 0).mixer.channels.let { c -> c.indices.filter { c[it].solo } })
+    }
 }

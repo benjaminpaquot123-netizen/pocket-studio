@@ -41,12 +41,15 @@ class C18t13LivePadsTest {
         override fun exportDestroy(target: Long) = Unit
     }
 
-    private class Recorder(private val frames: Int) : ResampleSource {
+    /** [atOnce] false: as the engine does, the take ends on the next bar line only ([barLine]). */
+    private class Recorder(private val frames: Int, private val atOnce: Boolean = true) : ResampleSource {
+        @Volatile var asked = false
+        fun barLine() { if (asked) state = 2 }
         @Volatile var state = 0
         var refuse = false
         override fun start(seconds: Int): Long { state = 0; return if (refuse) 0L else 7L }
         override fun status(handle: Long): LongArray = longArrayOf(state.toLong(), if (state >= 1) frames.toLong() else 0L)
-        override fun stop(handle: Long) { state = 2 }
+        override fun stop(handle: Long) { asked = true; if (atOnce) state = 2 }
         override fun finish(handle: Long): FloatArray = FloatArray(frames * 2) { i -> 0.25f * kotlin.math.sin(i * 0.003f) }
     }
 
@@ -95,6 +98,51 @@ class C18t13LivePadsTest {
         settle()
         assertEquals("the music stopped", false, vm.transport.value.playing)
         assertTrue("still said recording: ${vm.padLive.played.ui.value}", vm.padLive.played.ui.value is PlayedTakeUi.Done)
+        service.onDestroy()
+    }
+
+    /** Headphones out, app away: the engine is only stopped once the take reached its bar line, else it stays « en train de finir ». */
+    @Test
+    fun appAwayTheEngineStopsOnceTheTakeIsOver() {
+        val recorder = Recorder(Math.round(2 * 4 * 60.0 / 124.0 * 48_000).toInt(), atOnce = false)
+        val vm = live()
+        val takeAtStop = mutableListOf<PlayedTakeUi>()
+        vm.engineStopForTest = { takeAtStop += vm.padLive.played.ui.value }
+        vm.padLive.played.sourceForTest = recorder
+        vm.togglePlay()
+        vm.padLive.played.press()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        vm.visible = false
+        val service = org.robolectric.Robolectric.buildService(com.pocketstudio.app.playback.PlaybackService::class.java).create().get()
+        service.player.onStop()
+        waitFor("the take asked to end") { recorder.asked }
+        repeat(10) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)) }
+        assertEquals("the engine stopped under the take", emptyList<PlayedTakeUi>(), takeAtStop)
+        recorder.barLine()
+        waitFor("the engine stopped") { takeAtStop.isNotEmpty() }
+        assertTrue("the take at the engine's stop: $takeAtStop", takeAtStop.single() is PlayedTakeUi.Done)
+        service.onDestroy()
+    }
+
+    /** No bar line comes: the engine is stopped all the same. */
+    @Test
+    fun appAwayTheEngineNeverWaitsForever() {
+        val recorder = Recorder(96_000, atOnce = false)
+        val vm = live()
+        var stops = 0
+        vm.engineStopForTest = { stops++ }
+        vm.padLive.played.sourceForTest = recorder
+        vm.togglePlay()
+        vm.padLive.played.press()
+        recorder.state = 1
+        waitFor("recording") { vm.padLive.played.ui.value is PlayedTakeUi.Recording }
+        vm.visible = false
+        val service = org.robolectric.Robolectric.buildService(com.pocketstudio.app.playback.PlaybackService::class.java).create().get()
+        service.player.onStop()
+        waitFor("the engine stopped") { stops == 1 }
+        recorder.barLine()
+        waitFor("the take over") { vm.padLive.played.ui.value !is PlayedTakeUi.Ending }
         service.onDestroy()
     }
 }

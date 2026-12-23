@@ -11153,10 +11153,20 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 if (_audioRecording.value != null) stopAudioRecording()
                 else if (_transport.value.playing) togglePlay()
                 stopLive()  // headphones out: no live pad keeps looping full blast on the speaker
-                // The phone's engine only (a test's stand-in has no audio stream to stop).
-                if (!visible && NativeEngine.isNative) NativeEngine.stop()
+                if (!visible) stopEngineAway()
             }
         }
+    }
+
+    /** A test's stand-in for the engine's audio stream being stopped. */
+    @androidx.annotation.VisibleForTesting
+    var engineStopForTest: (() -> Unit)? = null
+
+    /** The app is away and nothing plays any more: the engine stops. */
+    private fun stopEngineAway() {
+        // The phone's engine only (a test's stand-in has no audio stream to stop).
+        engineStopForTest?.let { return it() }
+        if (NativeEngine.isNative) NativeEngine.stop()
     }
 
     fun toggleMetronome() {

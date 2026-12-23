@@ -303,7 +303,11 @@ object I18n {
      * Keys whose French is a word another key already is, shown in French as their value (audit ultra round 1,
      * n° 40: « Annuler » is both « Cancel » and « Undo »; the undo arrow said « Cancel » in English).
      */
-    val FRENCH_SHOWN: Map<String, String> = mapOf("Annuler (défaire)" to "Annuler") + L34_FRENCH_WORDS
+    val FRENCH_SHOWN: Map<String, String> = mapOf(
+        "Annuler (défaire)" to "Annuler",
+        // V1-265: the kit's cymbal, saved « Crash », has the pad's own name, the one the courses say (other languages: DefaultNames).
+        "Crash" to "Cymbale",
+    ) + L34_FRENCH_WORDS
 
     fun t(fr: String): String {
         val text = if (everyday) EVERYDAY_SHOWN[fr] ?: fr else fr

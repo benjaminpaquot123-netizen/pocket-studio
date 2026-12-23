@@ -54,6 +54,7 @@ class C18t34OuvertureTest {
         projects.delete()
         val opened = runBlocking { ProjectOpening.prepare(app) }
         assertEquals("said: ${opened.notice}", listOf("Nuit"), projectCatalog(app).list().map { it.name })
+        assertTrue("not said: « ${opened.notice} »", "Morceaux retrouvés" in opened.notice.orEmpty())
     }
 
     /** The same, as a full phone does it: the folder of the project is made, its file is not. */
@@ -64,6 +65,18 @@ class C18t34OuvertureTest {
         File(projects, "p-nuit").mkdirs()
         val opened = runBlocking { ProjectOpening.prepare(app) }
         assertTrue("said: ${opened.notice}, listed: ${projectCatalog(app).list().map { it.name }}", "Nuit" in projectCatalog(app).list().map { it.name })
+        assertTrue("not said: « ${opened.notice} »", "Morceaux retrouvés" in opened.notice.orEmpty())
+    }
+
+    /** The same, the app killed while it wrote: half a file under its temporary name is not a project the phone has. */
+    @Test
+    fun aProjectOfTheBackupCutInTheMiddleComesBackAtTheNextOpening() {
+        ProjectStore(projects, backup = backupMirrors(app)).save("p-nuit", Project(name = "Nuit"))
+        projects.deleteRecursively()
+        File(projects, "p-nuit").apply { mkdirs() }.resolve(ProjectStore.TMP).writeText("{\"name\":")
+        val opened = runBlocking { ProjectOpening.prepare(app) }
+        assertEquals("said: ${opened.notice}", listOf("Nuit"), projectCatalog(app).list().map { it.name })
+        assertTrue("not said: « ${opened.notice} »", "Morceaux retrouvés" in opened.notice.orEmpty())
     }
 
     /** The control: with room at the first opening, the same copy does come back. */

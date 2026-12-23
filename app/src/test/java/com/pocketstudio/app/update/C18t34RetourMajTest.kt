@@ -26,7 +26,7 @@ import java.io.File
 
 /**
  * Lot C18T-34, C18-fichiers-09: the app left during the update's download, notifications refused. Android asks for the
- * confirmation while nobody looks; back in the app, any way of saying it is enough (a sentence, Android's screen, a toast).
+ * confirmation while nobody looks; back in the app, it is said (a sentence or a toast) and Android's screen opens again.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp", sdk = [34])
@@ -74,12 +74,13 @@ class C18t34RetourMajTest {
         var asked = false
         fun said(): Boolean {
             generateSequence { shadowOf(app).nextStartedActivity }.forEach { if (it.action == CONFIRM) asked = true }
-            return asked || ShadowToast.getTextOfLatestToast() != null ||
+            return ShadowToast.getTextOfLatestToast().orEmpty().contains("mise à jour", ignoreCase = true) ||
                 compose.onAllNodes(hasText("mise à jour", substring = true, ignoreCase = true)).fetchSemanticsNodes(false).isNotEmpty()
         }
         val ok = runCatching { compose.waitUntil(8_000) { said() } }.isSuccess
         assertTrue("the test's own hypothesis: the screen can be read", compose.onAllNodes(hasText("", substring = true)).fetchSemanticsNodes(false).isNotEmpty())
         assertTrue("back in the app: no word of the update that waits", ok)
+        assertTrue("back in the app: the confirmation is not opened again", asked)
     }
 
     /** The control: the app in front, Android's screen does open. */

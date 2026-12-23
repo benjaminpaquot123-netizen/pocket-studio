@@ -1,12 +1,17 @@
 package com.pocketstudio.app.update
 
 import android.app.Application
+import android.content.ContextWrapper
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.ui.MainViewModel
 import com.pocketstudio.app.ui.UpdateState
 import com.sun.net.httpserver.HttpServer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -70,4 +75,31 @@ class C18t34AnnulerMajTest {
         repeat(100) { shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(5) }
         assertEquals("the window is back, « Annuler » touched", UpdateState.None, vm.update.value)
     }
+
+    /** What Android's installer holds after an update whose hand-over to it runs [atHandOver] as it starts. */
+    private fun sessionsLeft(atHandOver: (Job) -> Unit): Int {
+        val small = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        small.createContext("/") { ex -> ex.sendResponseHeaders(200, 100_000); ex.responseBody.write(ByteArray(100_000)); ex.close() }
+        small.start()
+        try {
+            runBlocking {
+                launch(Dispatchers.IO) {
+                    val me = coroutineContext[Job]!!
+                    val phone = object : ContextWrapper(app) {
+                        // Asked for by the hand-over alone: the download is over, its file not copied yet.
+                        override fun getPackageManager() = super.getPackageManager().also { atHandOver(me) }
+                    }
+                    UpdateInstaller.downloadAndInstall(phone, UpdateInfo(999_999, "9.9", "http://127.0.0.1:${small.address.port}/app.apk", "")) {}
+                }.join()
+            }
+        } finally { small.stop(0) }
+        return app.packageManager.packageInstaller.mySessions.size
+    }
+
+    /** « Annuler » while the file is handed to Android: nothing is asked of Android, so no window of its own opens after. */
+    @Test
+    fun cancellingWhileTheFileIsHandedToAndroidInstallsNothing() = assertEquals(0, sessionsLeft { it.cancel() })
+
+    @Test
+    fun controlWithoutCancellingAndroidGetsTheUpdate() = assertEquals(1, sessionsLeft {})
 }

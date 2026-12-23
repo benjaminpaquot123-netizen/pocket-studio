@@ -9,6 +9,7 @@ import com.pocketstudio.model.i18n.Lang
 import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -59,5 +60,30 @@ class C18t34MiseAJourTest {
         val said = ShadowToast.getTextOfLatestToast()
         assertNotNull(said)
         assertFalse(said, "INSTALL_" in said || "override" in said)
+    }
+
+    /** Every failure Android knows (one it does not name yet too): no code, no « null », and what to do. */
+    @Test
+    fun everyFailureSaysWhatToDo() {
+        val whatToDo = mapOf(
+            PackageInstaller.STATUS_FAILURE to "réessaie",
+            PackageInstaller.STATUS_FAILURE_BLOCKED to "autorise BenStudio",
+            PackageInstaller.STATUS_FAILURE_INVALID to "réessaie",
+            PackageInstaller.STATUS_FAILURE_CONFLICT to "garde ta version",
+            PackageInstaller.STATUS_FAILURE_STORAGE to "libère de la place",
+            PackageInstaller.STATUS_FAILURE_INCOMPATIBLE to "garde ta version",
+            8 to "réessaie",  // STATUS_FAILURE_TIMEOUT (Android 14)
+            99 to "réessaie",
+        )
+        for ((status, advice) in whatToDo) for (words in listOf(null, "INSTALL_FAILED_X: Failed")) {
+            ShadowToast.reset()
+            InstallResultReceiver().onReceive(
+                app,
+                Intent().putExtra(PackageInstaller.EXTRA_STATUS, status).putExtra(PackageInstaller.EXTRA_STATUS_MESSAGE, words),
+            )
+            val said = ShadowToast.getTextOfLatestToast().orEmpty()
+            assertTrue("$status: « $said »", advice in said)
+            assertFalse("$status: « $said »", "null" in said || "INSTALL_" in said || "Failed" in said)
+        }
     }
 }

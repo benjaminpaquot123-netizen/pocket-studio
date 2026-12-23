@@ -26,6 +26,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Duration
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.math.sin
 
 /** C18T-51: the last choice made on a song cell stays. */
@@ -64,7 +66,13 @@ class C18t51WholeSongTest {
         override fun exportDestroy(target: Long) = Unit
         override fun stemsLoad(paths: Array<String>): Long = next++
         override fun stemsFrames(handle: Long): Long = frames
-        @Synchronized override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray {
+        /** Set: the next reading of the song waits here until the test lets it go. */
+        @Volatile var held: CountDownLatch? = null
+        override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray {
+            held?.await(60, TimeUnit.SECONDS)
+            return passage(stem, start, count)
+        }
+        @Synchronized private fun passage(stem: Int, start: Long, count: Long): FloatArray {
             extracted += Triple(stem, start, count)
             val n = maxOf(0L, minOf(count, frames - start)).toInt()
             return FloatArray(n * 2) { i -> if (stem == 3) (0.5 * sin(2 * Math.PI * 220 * (start + i / 2) / 48_000.0)).toFloat() else 0.1f }
@@ -149,11 +157,22 @@ class C18t51WholeSongTest {
     fun theWholeSongAskedDuringACutStays() {
         val vm = remixed()
         cut(vm, 3)
+        val held = CountDownLatch(1)
+        sink.held = held
+        val before = sink.extracted.size
         vm.liveRemix.choose(1, 1, 1, 2)
         assertNotNull("still cutting", vm.liveRemix.busy.value)
         vm.liveRemix.clear(1)
         assertNull(vm.project.value.remix.cell(1))
-        waitUntil("the cut over") { vm.liveRemix.busy.value == null }
+        // The passage given up is read to its end all the same: it must not come back after the choice.
+        held.countDown()
+        waitUntil("the abandoned passage read") { sink.extracted.size > before }
+        val until = System.currentTimeMillis() + 2_000
+        while (System.currentTimeMillis() < until) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+            Thread.sleep(5)
+        }
+        assertNull("nothing is being cut", vm.liveRemix.busy.value)
         assertNull("the cell plays the whole song", vm.project.value.remix.cell(1))
     }
 }

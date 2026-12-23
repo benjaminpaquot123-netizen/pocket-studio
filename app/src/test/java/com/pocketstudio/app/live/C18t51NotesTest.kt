@@ -9,7 +9,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
@@ -59,15 +61,18 @@ class C18t51NotesTest {
         compose.waitForIdle()
     }
 
-    /** « Clavier » chosen, a look at the effects, back to Notes: still « Clavier ». */
+    /** « Clavier » and an octave chosen, a look at the effects, back to Notes: both are still there. */
     @Test
     fun theKeyboardChosenStaysAfterAnotherTab() {
         val vm = freshVm()
         show(vm, LivePanelTab.Notes)
         choose("live_notes_piano")
         compose.onNodeWithTag("live_notes_piano").assertIsSelected()
+        compose.onNodeWithContentDescription("Octave plus aiguë").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Do5").assertExists()
         choose("live_tab_Effets")
         choose("live_tab_Notes")
         compose.onNodeWithTag("live_notes_piano").assertIsSelected()
+        compose.onNodeWithText("Do5").assertExists()
     }
 }

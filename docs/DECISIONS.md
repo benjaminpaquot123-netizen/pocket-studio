@@ -2186,3 +2186,4 @@
 - 2026-12-23 · Deuxième train (paquet 49) : porte confiée à une discussion neuve ; restes-b entre avant t17-mix ; c18t-01 rejoint le train juste avant c18t-10 (I18n.kt partagé) ; banc-restes est la seule fusion à la main prévue (refusé par l'outil qu'il répare), à pardonner à l'entrée ; CI complète sur mot du chef. Retour arrière : wagon décroché.
 - 2026-12-23 · REP-T17-PADLIVE-2 rouvert : sa correction, entrée par 87063a71a avant sa relecture neuve, coupe des noms de pads debout à 130, 150 et 200 % (81 écrans sur 3899, 15 langues). Le même lot corrige ; le deuxième train n'attend pas. Retour arrière : reprendre 24 dp partout (PadLiveScreen.kt:937).
 - 2026-12-23 · lot « banc-partage » (rep) : 5 décision(s) dans `docs/decisions/rep-banc-partage.md`
+- 2026-12-23 · lot « approot » (rep) : 13 décision(s) dans `docs/decisions/rep-approot.md`

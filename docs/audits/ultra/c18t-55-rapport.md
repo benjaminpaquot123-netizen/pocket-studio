@@ -29,7 +29,7 @@ chemin: Pistes audio, une prise enregistrée à un tempo à virgule | test: C18t
 chemin: Pistes audio, les couleurs avec TalkBack | test: C18t55AudioTracksTest#everyColourHasAName
 chemin: Pistes audio, la liste après une deuxième prise | test: C18t55AudioTracksTest#theListSaysWhichTakeIsNewAndItsTime
 chemin: Pistes audio, le nombre de mesures écrit au clavier | test: C18t55AudioTracksTest#aBarIsTypedOnTheKeyboard
-chemin: Sampler, les deux boutons dans les 14 langues | test: C18t55SamplerButtonsTest#theSamplerButtonsSayWhereTheSoundComesFrom
+chemin: Sampler, les deux boutons dans les 14 langues | test: C18t55SamplerButtonsTest#theSamplerButtonsSayWhereTheSoundComesFrom_everyLanguage
 chemin: Partage, format WAV | test: C18t55ShareTest#wavShowsNoLimiterBesideIt
 chemin: Partage, écoute « B · sans le master » | test: C18t55ShareTest#listeningWithoutTheMasterIsSaid
 chemin: Partage, la durée sur un téléphone en arabe | test: C18t55ShareTest#theShareLengthKeepsTheAppsDigitsOnAnArabicPhone

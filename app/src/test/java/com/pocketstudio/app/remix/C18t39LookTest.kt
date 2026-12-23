@@ -147,4 +147,50 @@ class C18t39LookTest {
         assertEquals(listOf(0L to 480_000L, 480_000L to frames), back)
         assertEquals("the undo is kept", back, shelf().cutsOf("songA")!!.of(voice.stem)!!.pieces.map { it.start to it.end })
     }
+
+    /** « Un bout » of the voice, its « Fin » moved: the voice is the user's work. Gives the end it had. */
+    private fun endMoved(m: CutModel): Long {
+        m.mode = AutoCut.Phrases
+        m.firstCuts(AutoCut.Phrases, 0L, frames, listOf(0L until 480_000L, 480_000L until frames))
+        m.mode = AutoCut.Selection
+        m.ensureSpan()
+        val was = m.span!!.end
+        assertTrue(m.setSpanEdge(end = true, at = 960_000L))
+        assertTrue("the end moved", m.span!!.end != was)
+        return was
+    }
+
+    /** V1-031: ↶ after another tab goes back on the part it was made on, « Un bout » followed to another one meanwhile. */
+    @Test
+    fun undoGoesBackOnItsOwnPartWhileThePassageFollowsOnAnother() {
+        val vm = open()
+        val a = song("songA", "Chanson A")
+        vm.useSong(a)
+        val m = cutScreen(vm, a)
+        val voice = m.stem
+        val was = endMoved(m)
+        idle()
+        val again = cutScreen(vm, a).apply { mode = AutoCut.Selection; stem = voice }
+        again.switchStem(0)
+        assertTrue("↶ is dark", again.canUndo)
+        again.undo()
+        assertEquals("the screen", was, again.cuts.of(voice)!!.span!!.end)
+        assertEquals("the workshop", was, shelf().cutsOf("songA")!!.of(voice)!!.span!!.end)
+        idle()
+        assertEquals("the screen opened again", was, cutScreen(vm, a).cuts.of(voice)!!.span!!.end)
+    }
+
+    /** C18-remix-179: ↶ of the voice while the drums are looked at puts none of the drums' pieces in the workshop. */
+    @Test
+    fun undoingAnotherPartPutsNothingOfTheOneLookedAtInTheWorkshop() {
+        val vm = open()
+        val a = song("songA", "Chanson A")
+        vm.useSong(a)
+        val m = cutScreen(vm, a)
+        endMoved(m)
+        m.switchStem(0)
+        m.firstCuts(AutoCut.Bars, 0L, frames, (0L until 8L).map { it * 96_000L until (it + 1) * 96_000L })
+        m.undo()
+        assertEquals("« Batterie » was only looked at", emptySet<Pair<Long, Long>>(), onShelf(0))
+    }
 }

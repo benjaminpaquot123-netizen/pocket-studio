@@ -2,10 +2,14 @@ package com.pocketstudio.app.remix
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutPiece
 import com.pocketstudio.ui.PocketStudioTheme
@@ -76,7 +80,7 @@ class C18t39PieceHeardTest {
     }
 
     /** What « Attaques » looked at, right after the screen opened on « Un bout »; [said]: it spoke of a part. */
-    private fun attacksAsked(): Pair<LongRange, Boolean> {
+    private fun attacksAsked(zoom: Boolean = false): Pair<LongRange, Boolean> {
         var asked: LongRange? = null
         val cuts = CutTestKit.cuts(7)
         val board = object : StemBoardActions by CutTestKit.Board(cuts) {
@@ -89,6 +93,12 @@ class C18t39PieceHeardTest {
         compose.setContent { PocketStudioTheme { CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model) } }
         compose.waitForIdle()
         assertTrue("the screen opens on « Un bout »", model.single)
+        if (zoom) {
+            compose.onNodeWithTag("cut_wave").performTouchInput {
+                pinch(center - Offset(40f, 0f), center - Offset(width * 0.4f, 0f), center + Offset(40f, 0f), center + Offset(width * 0.4f, 0f))
+            }
+            compose.waitForIdle()
+        }
         compose.onNodeWithTag("cut_auto").performClick()
         compose.onNodeWithTag("cut_auto_${AutoCut.Attacks.ordinal}").performClick()
         compose.waitForIdle()
@@ -102,5 +112,12 @@ class C18t39PieceHeardTest {
             "nothing zoomed by hand, « Attaques » cut ${asked.first / 48_000}..${asked.last / 48_000} s of ${BoardTestKit.FRAMES / 48_000} and said nothing",
             said || asked == 0L..BoardTestKit.FRAMES,
         )
+    }
+
+    @Test
+    fun attacksAfterMyOwnZoomCutThePartShownAndSaySo() {
+        val (asked, _) = attacksAsked(zoom = true)
+        assertTrue("zoomed by hand, « Attaques » cut the whole song", asked.last - asked.first < BoardTestKit.FRAMES)
+        compose.onNodeWithTag("cut_message").assertTextEquals("Seule la partie montrée est coupée : dézoome pour couper toute la chanson.")
     }
 }

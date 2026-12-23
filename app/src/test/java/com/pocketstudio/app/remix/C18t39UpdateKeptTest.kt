@@ -71,6 +71,8 @@ class C18t39UpdateKeptTest {
     /** The app's side, each sound put on a pad in a file of its own, as the app does. */
     private class Host(val real: WorkshopTestKit.RouterHost) : StemBoardHost by real {
         private var made = 0
+        var busy = false
+        override fun busy() = busy
         override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double) = putOnLivePad(pcm, name, pad, bpm, 0)
         override suspend fun putOnLivePad(pcm: Pcm, name: String, pad: Int, bpm: Double, color: Int) {
             real.putOnLivePad(pcm, name, pad, bpm, color)
@@ -145,5 +147,23 @@ class C18t39UpdateKeptTest {
         v.open()
         v.update()
         assertTrue("the update offered was refused: ${v.board.state.value.message}", v.onPad() != "first.wav")
+    }
+
+    /** C18-remix-24: asked again after « Annuler » and refused: the first arrival, seen again on coming back, is not this one's. */
+    @Test
+    fun anUpdateRefusedAfterAnUndoneOneIsStillOfferedOnComingBack() {
+        val v = Visit()
+        val m = v.open()
+        compose.runOnIdle { assertTrue(m.setSpanEdge(end = true, at = 5 * BAR)) }
+        compose.waitForIdle()
+        val before = v.host.real.p
+        v.update()
+        v.host.real.p = before
+        v.open()
+        v.host.busy = true
+        v.update()
+        assertEquals("another sound was being made: refused", "first.wav", v.onPad())
+        v.open()
+        assertEquals("the pad still plays the old sound", 1, v.offered())
     }
 }

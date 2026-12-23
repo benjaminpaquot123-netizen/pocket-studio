@@ -129,10 +129,12 @@ class C18t38GrilleTest {
 
     @Test fun everyRowLetterIsWholeInEveryLanguageOnAUsualPhone() = rowFWholeInEveryLanguage()
 
-    private fun rowFWholeInEveryLanguage() {
+    @Test fun everyRowLetterIsWholeWithASongInEveryLanguage() = rowFWholeInEveryLanguage(com.pocketstudio.app.nav.acidTechnoSong())
+
+    private fun rowFWholeInEveryLanguage(p: Project = one.copy(scenes = List(6) { Scene() }).sanitized()) {
         val wrong = mutableListOf<String>()
         try {
-            show(p = one.copy(scenes = List(6) { Scene() }).sanitized())
+            show(p = p)
             for (l in com.pocketstudio.model.i18n.Lang.entries) {
                 com.pocketstudio.model.i18n.I18n.lang = l
                 visit++

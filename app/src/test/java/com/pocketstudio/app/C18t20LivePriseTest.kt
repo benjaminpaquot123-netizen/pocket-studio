@@ -1,6 +1,7 @@
 package com.pocketstudio.app
 
 import android.app.Application
+import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.live.TakeUi
 import com.pocketstudio.app.rhythm.RhythmViewModel
@@ -15,6 +16,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import java.io.File
 
 /** C18T-20, copied from the search tests: red proofs on the Live take (effects waiting for a line, pads changed meanwhile, limits said). */
@@ -53,6 +55,37 @@ class C18t20LivePriseTest {
         vm.togglePerformance()
         assertEquals(1, vm.padSpansForTest?.size)
         assertEquals(32.0, vm.padSpansForTest!!.first().from, 1e-9)
+    }
+
+    /** What pad 0's loops played, by sound (the one it holds now keeps its number, the one before takes another): from and to. */
+    private fun played(vm: RhythmViewModel) = vm.padSpansForTest.orEmpty().map { Triple(if (it.pad == 0) "y.wav" else "x.wav", it.from, it.until) }
+
+    /** A loop of 16 beats given a sound of 4: the engine starts it at once, then on its own passes; so does the take. */
+    @Test
+    fun aShorterSoundPutOnALoopPlayingIsInTheTakeAtOnce() {
+        val vm = recording(LiveClip("x.wav", "Longue", beats = 16))
+        vm.takeClockForTest = 20
+        vm.toggleLive(0)
+        vm.takeClockForTest = 60
+        vm.session.edit { p -> p.copy(live = p.live.withAt(0, LiveClip("y.wav", "Courte", beats = 4))) }
+        shadowOf(Looper.getMainLooper()).idle()
+        vm.takeClockForTest = 90
+        vm.togglePerformance()
+        assertEquals(listOf(Triple("x.wav", 32.0, 60.0), Triple("y.wav", 60.0, 64.0), Triple("y.wav", 64.0, 96.0)), played(vm))
+    }
+
+    /** A loop of 4 beats given a sound of 16: the engine waits for 16 beats from the pass it is in; so does the take. */
+    @Test
+    fun aLongerSoundPutOnALoopPlayingComesWhenItIsHeard() {
+        val vm = recording(LiveClip("x.wav", "Courte", beats = 4))
+        vm.takeClockForTest = 20
+        vm.toggleLive(0)
+        vm.takeClockForTest = 60
+        vm.session.edit { p -> p.copy(live = p.live.withAt(0, LiveClip("y.wav", "Longue", beats = 16))) }
+        shadowOf(Looper.getMainLooper()).idle()
+        vm.takeClockForTest = 120
+        vm.togglePerformance()
+        assertEquals(listOf(Triple("x.wav", 32.0, 60.0), Triple("y.wav", 112.0, 128.0)), played(vm))
     }
 
     /** Two « Coup » pads of a same « Un seul à la fois » group: the one ringing is cut, never played again. */

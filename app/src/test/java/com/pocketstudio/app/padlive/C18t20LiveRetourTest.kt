@@ -187,6 +187,35 @@ class C18t20LiveRetourTest {
         repeat(4) { if (vm.project.value.liveTake == second) vm.undo() }
         assertEquals("the take before comes back, not the song before both", first, vm.project.value.liveTake)
         assertEquals(firstSong, vm.project.value.song)
+        assertTrue("with its pads", tracks().any { it.clip != null && it.clip!!.seconds > 60.0 })
+    }
+
+    /** ↶ of the second take while the first one's pads are still being written: they come, and ↷ still gives the second. */
+    @Test
+    fun thePadsOfATakeWrittenLateLeaveRedoAlone() {
+        val t = takeJustEnded(end = 816)
+        val vm = t.vm
+        val sink = NativeEngine.sink as Silent
+        val first = vm.project.value.liveTake
+        vm.setTakeAppend(false)
+        if (!vm.transport.value.playing) vm.togglePlay()
+        sink.clock = 820
+        vm.togglePerformance()
+        sink.clock = 832
+        sink.mark = 832
+        vm.tickPerformance()
+        sink.clock = 880
+        vm.togglePerformance()
+        val second = vm.project.value.liveTake
+        vm.undo()
+        assertEquals(first, vm.project.value.liveTake)
+        assertFalse("still being written", hasPads(vm.project.value))
+        settle { hasPads(vm.project.value) }
+        assertTrue("the first take has its pads", vm.project.value.audioTracks.any { it.name == "Pads live" && it.clip != null })
+        assertTrue("↷ is still there", vm.session.canRedo.value)
+        vm.redo()
+        assertEquals("↷ gives the second take back", second, vm.project.value.liveTake)
+        assertTrue("without the first one's pads in it", vm.project.value.audioTracks.none { it.name == "Pads live" && it.clip != null })
     }
 
     /** ↶ of a change made after a take « à la suite » leaves the writing of the take before alone. */

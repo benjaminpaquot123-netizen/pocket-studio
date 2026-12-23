@@ -344,10 +344,11 @@ fun GuidePanel(
         val fixed = others.sumOf { it.height }
         val bar = others.firstOrNull()?.height ?: 0
         val room = if (constraints.hasBoundedHeight) constraints.maxHeight - fixed else Int.MAX_VALUE
-        // C18T-08: a phone's ways out add their line to the panel, the card keeps its room; on a screen too low for that
-        // the card gives it (« ↓ La suite » brings its rest up): the page above was left a 30 dp slit.
-        val short = height != null && height < SHORT_PANEL
-        val ways = if (!short) 0 else outside.indexOfFirst { it.layoutId == WAYS_OUT_ID }.let { if (it < 0) 0 else others[it].height }
+        // C18T-08: the ways out's line comes from the panel's growth and from the card, in a share that follows the screen:
+        // a low one takes it all from the card (the page above was left a 30 dp slit), a tall one nothing; on a 780 dp phone
+        // the mix's faders stay whole above the panel (Coquille7GuideOnMixTest).
+        val line = outside.indexOfFirst { it.layoutId == WAYS_OUT_ID }.let { if (it < 0) 0 else others[it].height }
+        val ways = if (height == null) 0 else (line * ((TALL_PANEL - height) / (TALL_PANEL - SHORT_PANEL)).coerceIn(0f, 1f)).toInt()
         // In large text the ways out alone would take nearly all of it: the card keeps [CARD_MIN], the panel grows by what is missing.
         val wanted = if (height != null) (height.roundToPx() - bar - ways).coerceAtLeast(CARD_MIN.roundToPx()) else room
         val scroll = measurables.first { it.layoutId == SCROLL_ID }
@@ -374,6 +375,9 @@ private const val WAYS_OUT_ID = "guide_ways_out"
 
 /** A panel lower than this stands on a low screen (AppRoot's guidePanelHeightDp: 200 dp on 600 dp, 264 dp on a 780 dp phone). */
 private val SHORT_PANEL = 240.dp
+
+/** A panel this high stands on a tall screen: its ways out take nothing from the card. */
+private val TALL_PANEL = 330.dp
 
 /** The least height a card is read and scrolled in: two lines of a text 200 % and its margins. */
 private val CARD_MIN = 100.dp
@@ -556,25 +560,28 @@ fun GuideCard(
     val canAlone = card.sheet != null && (card.stage == 1 || card.id.startsWith("sound."))
     com.pocketstudio.app.rhythm.HoldAlone(alone, actions.holdAlone)
     NeonCard(modifier.testTag("guide_card_${card.id}"), accent = if (card.alert) Neon.Amber else Neon.Cyan) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                (if (card.alert) tr("À corriger") else if (card.stage == GuideStages.START) card.stageTitle
-                // Audit final: a stage of the plan is a « chapitre » (« Étape n/N » counts the cards).
-                else tr("Chapitre %1\$d · %2\$s", card.stage, card.stageTitle)).upperShown(),
-                style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = if (card.alert) Neon.Amber else Neon.Cyan,
-                modifier = Modifier.weight(1f),
-            )
-            if (card.status != GuideStatus.TODO) {
+        // C18T-08: the stage, the title and the why are one block, close together: the room goes to the card's choices.
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    guideMark(card.status) + " " + statusWord(card.status), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary,
-                    modifier = Modifier.testTag("guide_card_status"),
+                    (if (card.alert) tr("À corriger") else if (card.stage == GuideStages.START) card.stageTitle
+                    // Audit final: a stage of the plan is a « chapitre » (« Étape n/N » counts the cards).
+                    else tr("Chapitre %1\$d · %2\$s", card.stage, card.stageTitle)).upperShown(),
+                    style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = if (card.alert) Neon.Amber else Neon.Cyan,
+                    modifier = Modifier.weight(1f),
                 )
+                if (card.status != GuideStatus.TODO) {
+                    Text(
+                        guideMark(card.status) + " " + statusWord(card.status), style = MaterialTheme.typography.labelMedium, color = Neon.TextSecondary,
+                        modifier = Modifier.testTag("guide_card_status"),
+                    )
+                }
             }
+            // Audit ultra round 1, n° 25 (seats B b, C c: « tout en petit texte »): the card's title a size larger (its
+            // choices stay in the panel's height without a scroll: GuideJourneyTest's budget).
+            Text(card.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
+            if (card.why.isNotBlank()) Text(card.why, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
         }
-        // Audit ultra round 1, n° 25 (seats B b, C c: « tout en petit texte »): the card's title a size larger (its
-        // choices stay in the panel's height without a scroll: GuideJourneyTest's budget).
-        Text(card.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Neon.TextPrimary)
-        if (card.why.isNotBlank()) Text(card.why, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
         // G4: what the Guide hears in the song about this card (its measures, its analysis).
         if (measuring && card.stage == 6) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("guide_measuring")) {

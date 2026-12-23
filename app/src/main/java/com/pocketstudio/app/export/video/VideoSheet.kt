@@ -217,6 +217,10 @@ fun VideoSheetContent(ui: VideoSheetUi, actions: VideoSheetActions, modifier: Mo
     }
 }
 
+/** The song's parts as the chips say them: « 2. Couplet ». */
+internal fun videoPartLabels(p: com.pocketstudio.model.Project): List<String> =
+    p.song.mapIndexed { i, sp -> "${i + 1}. " + com.pocketstudio.model.video.VideoPlanner.partLabel(p, sp.scene) }
+
 /**
  * The sheet for the open project: the plan read once when it opens (its picture drawn off the
  * main thread), « Créer la vidéo », then Android's share sheet as soon as the video is made.
@@ -248,7 +252,7 @@ fun VideoExportRoute(rhythmVm: RhythmViewModel, close: () -> Unit) {
     }
     val project by rhythmVm.project.collectAsStateWithLifecycle()
     val part = plan.part.takeIf { it in project.song.indices }?.let { com.pocketstudio.model.video.VideoPlanner.partLabel(project, project.song[it].scene) }
-    val parts = remember(project) { project.song.mapIndexed { i, sp -> "${i + 1}. " + com.pocketstudio.model.video.VideoPlanner.partLabel(project, sp.scene) } }
+    val parts = remember(project) { videoPartLabels(project) }
     val voice = remember(project) { com.pocketstudio.model.video.VideoPlanner.voicePart(project) }
     VideoSheet(
         VideoSheetUi(part = part, seconds = plan.seconds, run = run, preview = preview, parts = parts, chosen = plan.part, voicePart = voice, length = choice.seconds),

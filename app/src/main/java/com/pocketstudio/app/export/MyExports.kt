@@ -72,7 +72,10 @@ import java.time.format.FormatStyle
  * T5-ZIP (recette tel-03): the sounds are in Musique › BenStudio, and so were the only files listed; a project's .zip
  * (Documents › BenStudio: Android's Music collection takes sound only) and a video (Films › BenStudio) are listed too.
  */
-data class MyExport(val name: String, val uri: Uri, val bytes: Long, val addedSeconds: Long, val mime: String?, val kind: Kind = Kind.Sound) {
+data class MyExport(val name: String, val uri: Uri, val bytes: Long, val addedSeconds: Long, val mime: String?, val kind: Kind = Kind.Sound,
+    /** V1-193: the part of the song a video is about (« 6. Refrain ») and how long it lasts; null: not known. */
+    val part: String? = null, val seconds: Double? = null,
+) {
     enum class Kind { Sound, Video, Project }
 }
 
@@ -84,6 +87,9 @@ object MyExports {
             // Documents › BenStudio also holds the exports' text reports: only the projects are files to send again.
             query(context, WavExporter.DOCUMENTS_COLLECTION, WavExporter.DOCUMENTS_FOLDER, MyExport.Kind.Project).filter { it.name.endsWith(".zip", ignoreCase = true) }
         ).sortedByDescending { it.addedSeconds }
+
+    /** V1-193: keeps what the video [name] is about: Android's index knows its length at best, never its part. */
+    fun noteVideo(context: Context, name: String, part: String, seconds: Double) = Unit
 
     private fun query(context: Context, collection: Uri, folder: String, kind: MyExport.Kind): List<MyExport> = runCatching {
         val columns = arrayOf(

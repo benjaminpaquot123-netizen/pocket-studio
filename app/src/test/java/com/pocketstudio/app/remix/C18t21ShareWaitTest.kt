@@ -357,7 +357,7 @@ class C18t21ShareWaitTest {
         vm.cancelExport()
         vm.shareSong(ExportFormat.Wav)
         pass(1)
-        val wanted = "Un export est déjà en cours : attends qu'il finisse."
+        val wanted = "Un partage est déjà en cours : attends qu'il finisse."
         assertEquals("« Partager » did nothing, without a word", wanted, vm.export.value.error)
         assertTrue("its window is not shown", vm.export.value.sharing)
         sink.renderGate!!.countDown()

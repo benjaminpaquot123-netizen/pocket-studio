@@ -171,7 +171,7 @@ class C18t21ExportNoticeTest {
         vm.padLive.perf.shareStems(app)
         vm.padLive.perf.cancel()
         vm.padLive.perf.shareSound(ExportFormat.Wav)
-        assertEquals("Un export est déjà en cours : attends qu'il finisse.", vm.export.value.error)
+        assertEquals("Un partage est déjà en cours : attends qu'il finisse.", vm.export.value.error)
         waitFor("the pads' files ended") { vm.padLive.perf.stems.value == PerfStemsUi.Idle }
     }
 }

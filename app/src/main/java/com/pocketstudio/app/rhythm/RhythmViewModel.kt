@@ -12562,7 +12562,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** « Annuler » touched on an export that has not ended yet: a new one asked meanwhile says so (C18-fichiers-34). */
     private fun stillEnding(share: Boolean): Boolean {
         if (!exportCancelled || !(exportJobLive || shareWaiting)) return false
-        _export.value = _export.value.copy(running = false, stage = null, sharing = share, error = tr("Un export est déjà en cours : attends qu'il finisse."), files = emptyList())
+        _export.value = _export.value.copy(running = false, stage = null, sharing = share, error = tr("Un partage est déjà en cours : attends qu'il finisse."), files = emptyList())
         return true
     }
 
@@ -13018,7 +13018,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         // C18-fichiers-34: the pads' files are being written, with the one notification there is.
         if (padLive.perf.busy) {
-            _export.value = _export.value.copy(sharing = share, error = tr("Un export est déjà en cours : attends qu'il finisse."), files = emptyList())
+            _export.value = _export.value.copy(sharing = share, error = tr("Un partage est déjà en cours : attends qu'il finisse."), files = emptyList())
             return
         }
         exportCancelled = false

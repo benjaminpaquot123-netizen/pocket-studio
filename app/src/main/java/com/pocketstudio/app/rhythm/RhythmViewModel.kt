@@ -6654,7 +6654,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (_transport.value.playing) toggleTransport()
         if (_take.value is com.pocketstudio.app.live.TakeUi.Done) _take.value = com.pocketstudio.app.live.TakeUi.Ready
         dropTakeCard()
+        val before = project.value
         session.edit { it.restoreVersion(index, System.currentTimeMillis()) }
+        forgetGoneTracks(before)
         _playFrom.value = 0
         playFromChosen = -1
         syncEngine()
@@ -10314,6 +10316,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Safety net: releases every synth voice (leaving the synth tab or the app). */
     fun synthAllOff() {
         keysDown.clear()
+        // C18T-80: silent from here, so ended in the take too; no key stays counted as down.
+        heldKeys.clear()
+        sustained.clear()
+        heldNotes.keys.toList().forEach(::writeNoteOff)
         if (NativeEngine.isAvailable) NativeEngine.synthAllOff()
     }
 
@@ -10518,6 +10524,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         takeHits = ArrayList()
         takeReplaced = HashMap()
         takeReplacedHits = HashMap()
+    }
+
+    /** The tracks of [before] that are no longer there (↶, ↷, a version put back). */
+    private fun forgetGoneTracks(before: Project) {
+        val left = project.value.instrumentTracks.map { it.id }
+        before.instrumentTracks.forEach { if (it.id !in left) forgetPlayedOn(it.id) }
     }
 
     /**
@@ -10766,6 +10778,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * The wall's clock while nothing plays, in sixteenths. C18T-80: a tempo change only counts from
      * where it comes (what was played before stays where it was); [wallTempo] is the tempo since [wallAt].
      */
+    @Synchronized  // the cell's microphone reads it from its own thread
     private fun wallClock(): Double {
         val now = android.os.SystemClock.uptimeMillis()
         val tempo = project.value.tempoBpm
@@ -10864,6 +10877,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         played.clear(keys, pads)
         nowToKeep(keys = _canKeepKeys.value && !keys, pads = _canKeepPads.value && !pads)
+        if (capture.hits.isNotEmpty() && hits.isEmpty() && added.values.all { it.isEmpty() }) {
+            // C18T-80: every hit was there already: said, no card to answer.
+            keepNoteTake()
+            _notice.value = tr("Ta prise n'a ajouté aucun coup : la grille avait déjà ceux que tu as joués.")
+            return
+        }
         // The track shown is the one whose loop the user sees; else the longest that grew.
         _keptLoop.value = grown[track] ?: grown.values.maxByOrNull { it.second }
         takeNotes = added
@@ -11933,6 +11952,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         val move = tag as? SceneMove
         move?.let { followSceneMove(it::back) }
+        forgetGoneTracks(before)
         keepListenChoice()
         keepLiveSettings(before)
         followPlaybackAfterHistory(if (move != null) heard?.let(move::back) else heard, before.song)
@@ -11958,6 +11978,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val before = project.value
         val move = stepForward() as? SceneMove
         move?.let { followSceneMove(it::forward) }
+        forgetGoneTracks(before)
         keepListenChoice()
         keepLiveSettings(before)
         followPlaybackAfterHistory(if (move != null) heard?.let(move::forward) else heard, before.song)

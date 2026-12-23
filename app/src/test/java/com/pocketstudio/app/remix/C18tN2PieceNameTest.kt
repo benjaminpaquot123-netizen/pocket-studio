@@ -28,7 +28,7 @@ class C18tN2PieceNameTest {
 
     private lateinit var board: WorkshopTestKit.ShelfBoard
 
-    private fun typeAName(): String {
+    private fun typeAName(typed: String = "Couplet"): String {
         board = WorkshopTestKit.ShelfBoard(tmp.newFolder("shelf"))
         WorkshopTestKit.seed(board.store, "a", "Chanson A", 2)
         val set = WorkshopTestKit.song(tmp.newFolder("stems"), "a", "Chanson A")
@@ -36,7 +36,7 @@ class C18tN2PieceNameTest {
         compose.onNodeWithTag("my_pieces").performClick()
         val piece = board.store.pieces("a").first().id
         compose.onNodeWithTag("workshop_more_$piece").performScrollTo().performClick()
-        compose.onNodeWithTag("piece_sheet_name").performTextReplacement("Couplet")
+        compose.onNodeWithTag("piece_sheet_name").performTextReplacement(typed)
         return piece
     }
 
@@ -50,6 +50,17 @@ class C18tN2PieceNameTest {
         compose.onNodeWithTag("workshop_removed_undo").performClick()
         compose.waitForIdle()
         assertEquals("Couplet", nameOf(piece))
+    }
+
+    /** The field wiped out, then the piece deleted: it comes back with the name it had. */
+    @Test
+    fun aNameWipedOutThenDeletedComesBackAsItWas() {
+        val piece = typeAName("")
+        val had = nameOf(piece)
+        compose.onNodeWithTag("piece_sheet_delete").performScrollTo().performClick()
+        compose.onNodeWithTag("workshop_removed_undo").performClick()
+        compose.waitForIdle()
+        assertEquals(had, nameOf(piece))
     }
 
     @Test

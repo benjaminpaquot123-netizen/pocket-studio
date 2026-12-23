@@ -234,7 +234,7 @@ fun shareSeconds(p: Project, loopBars: Int): Int {
  * single short part, the remix's song cut at the end, saturation. [strips]: the mixer's strips (their names); [loopBars]: the
  * length of the scene shared when there is no song.
  */
-fun shareChecks(p: Project, strips: List<StripInfo>, levels: ShareLevels, loopBars: Int): List<ShareCheck> = buildList {
+fun shareChecks(p: Project, strips: List<StripInfo>, levels: ShareLevels, loopBars: Int, listen: Int = com.pocketstudio.engine.NativeEngine.LISTEN_MASTER): List<ShareCheck> = buildList {
     val channels = p.mixer.channels
     fun name(s: StripInfo) = DefaultNames.shown(s.name)
     val soloed = strips.filter { channels.getOrNull(it.ch)?.solo == true }
@@ -407,6 +407,10 @@ class ShareSheetActions(
     val lengthenForRemix: () -> Unit = {},
     /** Chantier 10: « Couper la chanson à la fin »: the remix's song stops with the song, faded. */
     val cutRemix: () -> Unit = {},
+    /** V1-143: « Réécouter avec le master »: the listening put back on the master. */
+    val listenMaster: () -> Unit = {},
+    /** V1-240: WAV without the limiter, which is Mix's own export: goes there with it chosen. */
+    val noLimiter: () -> Unit = {},
 )
 
 /** « Prêt à partager ? » as a bottom sheet above the tab it was opened from. */

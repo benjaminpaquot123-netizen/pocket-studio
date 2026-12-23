@@ -47,7 +47,7 @@ class PadSamples(private val dir: File) {
 
     /**
      * Blocking (background): reads the files the project uses; others are leftovers, put aside
-     * (removed [RETIRED_MS] later), but those in [keep]. A .tmp is a sound being written: spared,
+     * (removed [RETIRED_MS] later, unless [keep] names them), but those in [keep]. A .tmp is a sound being written: spared,
      * unless it is over an hour old (the app killed while writing it), when it is only lost room.
      * A sound the project names again that was put aside comes back first.
      */
@@ -74,7 +74,7 @@ class PadSamples(private val dir: File) {
                     if (f.renameTo(to)) to.setLastModified(now)
                 }
             }
-            retired.listFiles()?.filter { it.isFile && it.lastModified() < now - RETIRED_MS }?.forEach { it.delete() }
+            retired.listFiles()?.filter { it.isFile && it.name !in keep && it.lastModified() < now - RETIRED_MS }?.forEach { it.delete() }
         }
         return files.mapNotNull { file ->
             runCatching { prepare(file, FloatWav.read(File(dir, file))) }
@@ -165,8 +165,16 @@ class PadSamples(private val dir: File) {
             }
         }
         // The engine holds its own references: copies no pad uses any more can go.
-        val inUse = lastFitted.values.map { it.first }.toSet()
+        val inUse = lastFitted.values.map { it.first }.toSet() + held
         stretched.keys.filter { it !in inUse }.forEach { stretched.remove(it)?.close() }
+    }
+
+    /** The fitted copies an export plays, kept until it ends whatever the tempo becomes (C18-remix-146). */
+    private var held = emptySet<String>()
+
+    /** An export at [bpm] begins with [samples] on the pads; none: it is over. */
+    fun hold(samples: List<PadSample?>, bpm: Double) {
+        held = samples.mapNotNull { s -> s?.takeIf { it.fitBeats > 0 }?.let { stretchKey(it, bpm) } }.toSet()
     }
 
     /**

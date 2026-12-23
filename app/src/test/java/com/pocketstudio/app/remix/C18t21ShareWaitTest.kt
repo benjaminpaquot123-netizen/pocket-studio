@@ -219,6 +219,8 @@ class C18t21ShareWaitTest {
         sink.renderGate = CountDownLatch(1)
         vm.exportWav()
         waitUntil("the export never began") { sink.rendering.count == 0L }
+        // Its first file held: the screen's state (a derived flow) has the time to say « running » before it is read below.
+        pass(1)
         if (newTempo != null) {
             vm.setTempo(newTempo)
             pass(1)

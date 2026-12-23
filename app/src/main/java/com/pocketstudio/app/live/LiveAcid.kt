@@ -83,7 +83,7 @@ fun LiveAcid(ui: LiveScreenUi, actions: LiveActions, modifier: Modifier) {
         val sliders = sliderH * 2 + 8.dp * 2 + 40.dp + if (stopped) 48.dp else 0.dp
         val padHeight = (maxHeight - sliders - 8.dp).coerceIn(140.dp, 220.dp)
     val scroll = rememberScrollState()
-    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll).testTag("live_acid"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll, 6.dp).verticalScroll(scroll).testTag("live_acid"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!ui.hasAcid) {
             // No 303 line yet: nothing to play here, say where it is written.
             Text(

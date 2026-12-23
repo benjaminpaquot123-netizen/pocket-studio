@@ -54,7 +54,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import com.pocketstudio.ui.fadingEdges
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.PackManifest
@@ -158,11 +161,15 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             val trouble by MySoundLibrary.trouble.collectAsState()
             val context = androidx.compose.ui.platform.LocalContext.current
             LaunchedEffect(trouble) { if (trouble == MySoundLibrary.Trouble.LIST_DAMAGED) MySoundLibrary.damageTold(context) }
-            DisposableEffect(Unit) { onDispose { MySoundLibrary.troubleRead() } }
+            // Not when Android only rebuilds the screen (the system's text size changed under the notice).
+            DisposableEffect(Unit) { onDispose { if (!context.isRebuilding()) MySoundLibrary.troubleRead() } }
             val notice = listOfNotNull(ui.packs.message, trouble?.let(::troubleNotice)).joinToString("\n").ifEmpty { null }
+            // The list ends above the notice, however many lines it takes.
+            var noticeHeight by remember { mutableIntStateOf(0) }
+            val underList = if (notice != null) maxOf(72.dp, with(LocalDensity.current) { noticeHeight.toDp() }) else 12.dp
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
             Column(
-                Modifier.fillMaxSize().testTag("library_list").verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = if (notice != null) 72.dp else 12.dp),
+                Modifier.fillMaxSize().testTag("library_list").verticalScroll(scroll).padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = underList),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }
@@ -260,7 +267,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
             notice?.let {
                 Text(
                     it, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp)
+                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { noticeHeight = it.height }.padding(12.dp)
                         .background(Neon.Background.copy(alpha = 0.96f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
                         .border(1.dp, Neon.Amber.copy(alpha = 0.6f), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
                         .padding(horizontal = 12.dp, vertical = 10.dp).testTag("library_message"),
@@ -350,7 +357,7 @@ internal fun mySoundDetails(s: com.pocketstudio.model.MySound): String = listOfN
 /**
  * The user's own sounds, as the app's are shown (the same tiles, in their family's colour), with
  * an « À moi » badge: touch to hear, « Poser » to use, ✎ to rename, file elsewhere or delete.
- * [kind] null: the sounds of several families (a search), each in its own colour.
+ * [kind] null: the sounds of several families (« Ma bibliothèque » whole, a search), each in its own colour.
  */
 @Composable
 private fun MySoundsCard(sounds: List<com.pocketstudio.model.MySound>, kind: String?, ui: LibraryUi, actions: LibraryActions) {
@@ -413,13 +420,18 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
         val families = rememberScrollState()
         var ownAt by remember(s.id) { mutableStateOf<Int?>(null) }
         val before = with(LocalDensity.current) { 40.dp.roundToPx() }
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         LaunchedEffect(ownAt) { ownAt?.let { families.scrollTo((it - before).coerceAtLeast(0)) } }
         Row(Modifier.fadingEdges(families).horizontalScroll(families), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             com.pocketstudio.model.MySounds.KINDS.forEach { k ->
                 val label = SoundPacks.KIND_LABELS.getValue(k)
                 val look = SoundLooks.of(k)
                 FamilyChip(tr(label), look.icon, look.color, selected = kind == k, onClick = { kind = k },
-                    modifier = (if (k == s.kind) Modifier.onGloballyPositioned { if (ownAt == null) ownAt = it.positionInParent().x.toInt() } else Modifier)
+                    modifier = (if (k == s.kind) Modifier.onGloballyPositioned {
+                        // How far from the row's start: its right end in Arabic, where a scroll of 0 is.
+                        val left = it.positionInParent().x.toInt()
+                        if (ownAt == null) ownAt = if (rtl) (it.parentLayoutCoordinates?.size?.width ?: 0) - left - it.size.width else left
+                    } else Modifier)
                         .testTag("library_mine_kind_$k"))
             }
         }
@@ -455,6 +467,13 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
             dismissButton = { TextButton(onClick = { deleting = false }) { Text(tr("Annuler")) } },
         )
     }
+}
+
+/** Whether this screen's activity goes away only to come back (a configuration change). */
+private tailrec fun android.content.Context.isRebuilding(): Boolean = when (this) {
+    is android.app.Activity -> isChangingConfigurations
+    is android.content.ContextWrapper -> baseContext.isRebuilding()
+    else -> false
 }
 
 /** The id of the "other sounds of the kit" category. */

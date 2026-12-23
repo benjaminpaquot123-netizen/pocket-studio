@@ -412,6 +412,7 @@ void TrackMacros::prepare(float rate) {
     inPower_ = outPower_ = 0.0f;
     makeup_ = 1.0f;
     dirtOn_ = false;
+    filterMixNow_ = 0.0f;  // nothing heard: update() takes the colour's side at once
     update();
     filterMixNow_ = filterMix_;
 }
@@ -426,12 +427,19 @@ void TrackMacros::update() {
     // Colour: below the middle a low-pass closes down to 150 Hz, above it a high-pass opens up to
     // 2.5 kHz; the first 5 % around the middle fade the filter in, so the rest point is clean.
     const float c = v_[Color] - 0.5f;
-    highPass_ = c > 0.0f;
-    filterMix_ = std::min(1.0f, std::fabs(c) * 20.0f);
-    const float amount = std::fabs(c) * 2.0f;
-    const float f = highPass_ ? expMap(amount, 20.0f, 2500.0f) : expMap(1.0f - amount, 150.0f, 18000.0f);
-    left_.SetFreq(std::min(f, rate_ * 0.45f));
-    right_.SetFreq(std::min(f, rate_ * 0.45f));
+    // C18T-12: across the middle, the side being heard fades out where it was (its cutoff kept),
+    // then process() calls this again for the other side to fade in.
+    const bool wantHigh = c > 0.0f;
+    if (wantHigh == highPass_ || filterMixNow_ <= 0.0f) {
+        highPass_ = wantHigh;
+        filterMix_ = std::min(1.0f, std::fabs(c) * 20.0f);
+        const float amount = std::fabs(c) * 2.0f;
+        const float f = highPass_ ? expMap(amount, 20.0f, 2500.0f) : expMap(1.0f - amount, 150.0f, 18000.0f);
+        left_.SetFreq(std::min(f, rate_ * 0.45f));
+        right_.SetFreq(std::min(f, rate_ * 0.45f));
+    } else {
+        filterMix_ = 0.0f;
+    }
     left_.SetRes(0.25f);
     right_.SetRes(0.25f);
     // Dirt: more drive and a little darker; process() keeps the loudness of the clean sound.
@@ -453,6 +461,7 @@ void TrackMacros::process(float* l, float* r, int n) {
         const float step = 1.0f / (0.01f * rate_);  // 10 ms to fade the filter in or out
         for (int i = 0; i < n; ++i) {
             filterMixNow_ += std::clamp(filterMix_ - filterMixNow_, -step, step);
+            if (filterMixNow_ <= 0.0f && highPass_ != (v_[Color] > 0.5f)) update();  // faded out: the other side
             left_.Process(l[i]);
             right_.Process(r[i]);
             const float a = highPass_ ? left_.High() : left_.Low();
@@ -1354,6 +1363,8 @@ void InsertSlot::restartLfo() {
         // (REVIEW S7) The stereo-input chorus (the assistant's songs since the leads chantier) from its
         // start too; the mono-input one runs on as always (every project saved before exports the same).
         case Chorus: chorus_.restartLfo(); break;
+        // C18T-12: slower than a beat, it only went to its nearest beat: a second ▶ could start on the other side.
+        case AutoPanFx: autoPan_.reset(); break;
         default: break;
     }
 }

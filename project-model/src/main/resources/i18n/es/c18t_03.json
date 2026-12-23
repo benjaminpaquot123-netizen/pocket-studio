@@ -1,1 +1,8 @@
-{}
+{
+  "L'écoute s'arrête à une minute : ce passage est plus long.": "La escucha se detiene al minuto: este fragmento es más largo.",
+  "Le pad live %1$d tient maintenant « %2$s » : il n'est pas remplacé.": "El pad %1$d del Live tiene ahora “%2$s”: no se reemplaza.",
+  "Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.": "Los pads %s del Live tienen ahora otros sonidos: no se reemplazan.",
+  "Toutes les briques sont prises : chacune a déjà un passage, ou joue ta chanson dans le morceau.": "Todos los bloques están ocupados: cada uno ya tiene un fragmento o toca tu canción en el tema.",
+  "Plus de brique libre pour le dernier bout.": "No queda bloque libre para el último trozo.",
+  "Plus de brique libre pour les %d derniers bouts.": "No quedan bloques libres para los últimos %d trozos."
+}

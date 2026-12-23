@@ -1,1 +1,8 @@
-{}
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "No hay ningún trozo bajo la línea naranja: toca la curva sobre un trozo.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "Esta pista ya tiene %d trozos, el máximo: quita un trozo para seguir cortando.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Demasiados trozos: una pista guarda %d como máximo. No ha cambiado nada. Quita trozos o acércate a un pasaje más corto.",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "La línea naranja está demasiado cerca del borde del trozo: aléjala un poco.",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "No hay sitio para un bucle de un tiempo entre los trozos vecinos.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Cortado solo hasta %1$s: una pista guarda %2$d trozos como máximo."
+}

@@ -145,10 +145,21 @@ class DriveShaperPair {
 public:
     static constexpr int kDelay = Oversampler4xPair::kDelay;
     static constexpr int kMaxBlock = 64;
+    // The caller's, kept with the state they belong to (Distortion): the curve heard, the one it fades
+    // into (-1: none) and the frames of that fade already played.
+    int type = -1, next = -1, faded = 0;
+
+    // The caller's offset changes by [by] at once: the last points follow it.
+    void shift(double by) {
+        prevU_[0] += by;
+        prevU_[1] += by;
+    }
 
     void reset() {
+        type = next = -1;
+        faded = 0;
         os_.reset();
-        prevU_[0] = prevU_[1] = prevF_[0] = prevF_[1] = 0.0;
+        prevU_[0] = prevU_[1] = 0.0;
         prevX_[0] = prevX_[1] = 0.0f;
         dryA_.fill(0.0f);
         dryB_.fill(0.0f);
@@ -171,7 +182,11 @@ public:
             os_.up(Float2(xa[i], xb[i]), up + i * kF);
         }
         // The curve, lane by lane: DriveShaper::process's arithmetic, both chains interleaved.
-        double pUa = prevU_[0], pFa = prevF_[0], pUb = prevU_[1], pFb = prevF_[1];
+        // C18T-12: the last point's integral on this call's curve. The caller's curve may have changed
+        // since the last call (another distortion, a softer knee): the difference of two curves'
+        // integrals over a small step was a burst of hundreds of times the level. The same curve
+        // gives back the value of the last call.
+        double pUa = prevU_[0], pFa = shape.F(pUa), pUb = prevU_[1], pFb = shape.F(pUb);
         float pXa = prevX_[0], pXb = prevX_[1];
         for (int i = 0; i < n; ++i) {
             const float g = gain[i], o = offset ? offset[i] : 0.0f;
@@ -193,9 +208,7 @@ public:
             }
         }
         prevU_[0] = pUa;
-        prevF_[0] = pFa;
         prevU_[1] = pUb;
-        prevF_[1] = pFb;
         prevX_[0] = pXa;
         prevX_[1] = pXb;
         for (int i = 0; i < n; ++i) {
@@ -207,7 +220,7 @@ public:
 
 private:
     Oversampler4xPair os_;
-    double prevU_[2] = {0.0, 0.0}, prevF_[2] = {0.0, 0.0};
+    double prevU_[2] = {0.0, 0.0};
     float prevX_[2] = {0.0f, 0.0f};
     std::array<float, kDelay + 1> dryA_{}, dryB_{};
     int pos_ = 0;

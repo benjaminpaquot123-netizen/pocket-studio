@@ -84,7 +84,10 @@ class RetouchAsksTest {
             // Still « Un bout » on the same piece: an update is no new piece.
             assertEquals(id, model.span?.id)
         }
-        // Up to date: the button leaves until the bars move again.
+        // C18-remix-24 (C18T-39) replaces « the click alone takes the button away »: « Si la mise à jour est refusée, le
+        // bouton reste et je peux le retoucher. » It leaves once the sound has landed, until the bars move again.
+        compose.onNodeWithTag("cut_span_update").assertExists()
+        compose.runOnIdle { board.state.value = board.state.value.copy(arrived = Arrival(board.sent.single().first)) }
         compose.onNodeWithTag("cut_span_update").assertDoesNotExist()
         compose.onNodeWithTag("cut_span_uses").assertExists()
     }

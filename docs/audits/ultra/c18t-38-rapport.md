@@ -38,6 +38,8 @@ chemin: Live avec un morceau, panneau ouvert | test: C18t38GrilleTest#everyRowLe
 chemin: Live, panneau ouvert, 14 langues | test: C18t38GrilleTest#everyRowLetterIsWholeInEveryLanguage
 chemin: Live, panneau ouvert, 14 langues, 360 × 780 | test: C18t38GrilleTest#everyRowLetterIsWholeInEveryLanguageOnAUsualPhone
 chemin: Live avec un morceau, panneau ouvert, 14 langues | test: C18t38GrilleTest#everyRowLetterIsWholeWithASongInEveryLanguage
+chemin: Live avec un morceau, panneau ouvert, « Lancer à » | test: C18t38GrilleTest#launchAtStaysWhateverItsValue
+chemin: Live, panneau ouvert puis replié, 360 × 640 | test: C18t38GrilleTest#theTopLineComesBackWhenThePanelFolds
 
 - C18-live-113 : Le texte de la basse arrêtée nomme la colonne comme la grille.
 corrige: C18-live-113 | gravité: mineur
@@ -97,7 +99,7 @@ LiveScreenTest#fullScreenFoldsThePanelAndATabOpensItAgain exigeait que le pannea
 ## Limites et points voisins, hors du lot
 
 - 360 × 640, couché ou très gros caractères : les huit rangées ne tiennent pas, la grille défile (avec ou sans bulle).
-- « Lancer à » et « Cases » se cachent, panneau ouvert, quand la hauteur manque (voir `docs/decisions/c18t-38.md`).
+- « Cases », puis « Lancer à », se cachent, panneau ouvert, quand la hauteur manque (voir `docs/decisions/c18t-38.md`).
 - Le fondu de la 303 passe de 24 à 6 dp : ses mots restent lisibles, le signe « ça défile » est plus discret.
 - Le panneau montre sa poignée et son titre à partir de 380 dp de haut : ce seuil, ancien, tombe sur d'autres tailles
   d'écran.

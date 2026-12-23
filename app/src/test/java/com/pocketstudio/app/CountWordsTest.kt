@@ -62,7 +62,8 @@ class CountWordsTest {
         "Les %d derniers écrans et gestes, et aucune erreur" to "the journal's length",
         "Les %d derniers écrans et gestes, et 1 erreur" to "the journal's length",
         "Les %1\$d derniers écrans et gestes, et %2\$d erreurs" to "the journal's length; 2 errors or more",
-        "Polyrythme : ce pad repart tous les %d pas, les autres tous les %d." to "a pad's own loop differs from the pattern's 16",
+        // C18T-64, C18-rythme-463 took « Polyrythme : ce pad repart tous les %d pas… » out of this list: a pad's own loop can be
+        // one step. « Un pad réglé sur une boucle d'un seul pas affiche une phrase au singulier (« à chaque pas »), jamais « 1 pas » au pluriel. »
         "%d / %d vérifications faites" to "a score",
         "Une valeur par temps (¼ de mesure) sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre." to "a song of 2 bars or more",
         "Une valeur par mesure sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre." to "a song of 2 bars or more",

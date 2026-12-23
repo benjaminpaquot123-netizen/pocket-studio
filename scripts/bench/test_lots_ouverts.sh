@@ -204,5 +204,21 @@ on un src/f.txt
 take trois un
 on deux src/d.txt
 check "review 5: the last lot merged the first one: the middle lot is told to merge the first one" 1 "si eq/tour-9-deux est parti de eq/tour-9-un, fusionne la tête de eq/tour-9-un dans eq/tour-9-deux" tour-9 --branche eq/tour-9-deux
+# LOTS-TUYAU: « … | head -1 » leaves at the first line; with more common files than a pipe holds, comm dies of SIGPIPE
+# and, under pipefail, « the first common file » says it failed while it gives it.
+wipe
+long="$(seq -f "src/un-dossier-au-nom-assez-long/fichier-numero-%06.0f.txt" 1 20000)"
+got="$(set -o pipefail; eval "$(grep -E '^common(_all)?\(\)' scripts/bench/lots-ouverts.sh)"; common "$long" "$long")"; rc=$?
+if [ "$rc" -eq 0 ] && [ "$got" = "src/un-dossier-au-nom-assez-long/fichier-numero-000001.txt" ]; then echo "vert  tuyau: the first of a long list of common files"
+else reds=$((reds + 1)); echo "ROUGE tuyau: the first of a long list of common files: exit $rc, « $got »"; fi
+for zone in long1 long2; do
+  git checkout -q -b "eq/tour-9-$zone" fx-int
+  mkdir -p src/un-dossier-au-nom-assez-long
+  while read -r f; do echo "$zone" > "$f"; done <<< "$long"
+  git add src/un-dossier-au-nom-assez-long; git commit -q -m "work of $zone"
+  git checkout -q fx-int
+done
+check "tuyau: two lots with a long list of common files: refused, the first one named" 1 "fichier-numero-000001.txt » : eq/tour-9-long1 et eq/tour-9-long2" tour-9
+check_not "tuyau: no pipe complains" "roken pipe" tour-9
 echo "lots-ouverts : $reds rouge(s)"
 [ "$reds" -eq 0 ]

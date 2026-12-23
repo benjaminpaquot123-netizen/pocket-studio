@@ -39,6 +39,7 @@ class Toy(unittest.TestCase):
         self.write("scripts/bench/portail-paquet.txt", "paquet: 12\n")
         self.write("docs/audits/ultra/rejeux/r1/oracle.txt", "oracle\n")
         self.write("commun.txt", FIVE)
+        self.write("voisin.txt", "voisin\n")
         self.write("app/src/test/java/p/MienTest.kt", "package p\nclass MienTest {\n    @Test\n    fun itHolds() {}\n}\n")
         self.commit("the bench")
 
@@ -215,6 +216,201 @@ class Bases(Toy):
                 with self.subTest(bases=2, named=named, file=rel):
                     self.stacked(named, act)
                     self.refused(*self.portal(), rel)
+
+
+class AfterReview(Toy):
+    """FUSION-RESTES: what happens to a file between its review and the portal. Only what the integration's merge gives
+    goes in unread (the pre-flight's rule, pre-vol.sh « came_by_merge »). Each case is played on one common ancestor and
+    on two."""
+
+    def everywhere(self, act, file, *others):
+        self.alone(act)
+        with self.subTest(bases=1):
+            self.refused(*self.portal(), file, *others)
+        self.stacked("integration", act)
+        with self.subTest(bases=2):
+            self.refused(*self.portal(), file, *others)
+
+    def accepted(self, act=None, **env):
+        self.alone(act)
+        with self.subTest(bases=1):
+            code, out = self.portal(**env)
+            self.assertEqual(code, 0, out)
+        self.stacked("integration", act)
+        with self.subTest(bases=2):
+            code, out = self.portal(**env)
+            self.assertEqual(code, 0, out)
+
+    def text(self, rel):
+        with open(self.path(rel), encoding="utf-8") as f:
+            return f.read()
+
+    def shell(self, *commands):
+        """The team's own git commands after its review, committed."""
+        def act():
+            for c in commands:
+                self.git(*c)
+            self.commit("after the review")
+        return act
+
+    def test_a_reviewed_fix_undone_is_refused(self):
+        """In a file both sides changed: back to the integration's own text, as a conflict taken whole on its side."""
+        self.everywhere(lambda: self.team("commun.txt", self.text("commun.txt").replace("ligne 5 ce lot", "ligne 5"))(),
+                        "commun.txt", "app/")
+
+    def test_a_reviewed_file_dropped_is_refused(self):
+        self.everywhere(self.shell(["rm", "-q", "app/mien.kt"]), "app/mien.kt", "commun.txt")
+
+    def test_a_mode_changed_after_the_review_is_refused(self):
+        """The text is the merge's, only the mode was set by hand."""
+        self.everywhere(self.shell(["update-index", "--chmod=+x", "commun.txt"], ["checkout-index", "-f", "commun.txt"]), "commun.txt", "app/")
+
+    def test_a_mode_the_integration_changed_passes(self):
+        moves = self.integration_moves
+
+        def with_mode():
+            os.chmod(self.path("commun.txt"), 0o755)
+            os.chmod(self.path("voisin.txt"), 0o755)
+            moves()
+        self.integration_moves = with_mode
+        self.accepted()
+
+    def test_a_file_put_back_after_the_merge_is_refused(self):
+        """What the integration brought, put back as the review saw it: the same text on both sides of the review."""
+        moves = self.integration_moves
+
+        def with_neighbour():
+            self.write("voisin.txt", "voisin réparé\n")
+            moves()
+        self.integration_moves = with_neighbour
+        self.accepted()
+        self.everywhere(self.team("voisin.txt", "voisin\n"), "voisin.txt", "commun.txt", "app/")
+        self.everywhere(self.shell(["rm", "-q", "app/tiers.kt"]), "app/tiers.kt", "commun.txt", "voisin.txt")
+
+    def test_a_shared_file_put_back_after_the_merge_is_refused(self):
+        """A file both sides changed, back to its reviewed text: the integration's own fix would be lost, unsaid."""
+        self.everywhere(lambda: self.team("commun.txt", self.text("commun.txt").replace("ligne 9 intégration", "ligne 9"))(),
+                        "commun.txt", "app/")
+
+    def test_a_dropped_file_never_hides_behind_a_look_alike(self):
+        """The reviewed file dropped, its twin brought by the integration: git shows a file renamed, by its new name."""
+        moves = self.integration_moves
+
+        def with_twin():
+            self.write("app/jumeau.kt", "ce lot\n")
+            moves()
+        self.integration_moves = with_twin
+        self.everywhere(self.shell(["rm", "-q", "app/mien.kt"]), "app/mien.kt", "app/jumeau.kt")
+
+    def test_a_name_with_an_accent_or_a_space_is_read(self):
+        for rel in ("app/été.kt", "app/deux mots.kt"):
+            with self.subTest(file=rel):
+                self.everywhere(self.team(rel, "en douce\n"), rel, "commun.txt")
+
+    def renamed(self, old, new, text):
+        """Before the review: a file of the integration taken under another name."""
+        start = self.start
+
+        def with_file():
+            start()
+            self.write(old, text)
+            self.commit("a file already there")
+        self.start = with_file
+
+        def act():
+            os.makedirs(os.path.dirname(self.path(new)), exist_ok=True)
+            self.git("mv", old, new)
+            self.write(REVIEW, f"# Relecture\nrelu : {self.commit('renames')}\n\nVerdict : 0 bloquant, 0 grave\n")
+            self.commit("the review again")
+        self.alone(act)
+        return self.portal()
+
+    def test_another_lot_s_decisions_renamed_as_its_own_are_refused(self):
+        self.refused(*self.renamed("docs/decisions/tour-8-vieux.md", "docs/decisions/tour-9-z.md", "- une décision\n" * 9),
+                     "docs/decisions/tour-8-vieux.md")
+
+    def test_a_red_evidence_renamed_is_asked_for_by_both_names(self):
+        one, two = "1" * 40, "2" * 40
+        folder = "docs/audits/ultra/rouges-constates/"
+        code, out = self.renamed(f"{folder}{one}/rouge.xml", f"{folder}{two}/rouge.xml", "<rouge/>\n" * 9)
+        self.assertEqual(code, 3, out)
+        for sha in (one, two):
+            self.assertIn(f"red evidence rouges-constates/{sha} brought without", out)
+
+    def test_a_long_review_is_read_to_its_end(self):
+        """« … | head -1 » leaves at the first line: with more than a pipe holds behind it, the writer dies of SIGPIPE and,
+        under pipefail and set -e, the portal with it, saying nothing."""
+        def act():
+            read = self.git("rev-parse", "HEAD")
+            self.write(REVIEW, "# Relecture\n" + f"relu : {read}\n" * 20000 + "\nVerdict : 0 bloquant, 0 grave\n")
+            self.commit("a long review")
+        self.accepted(act)
+
+    def test_no_pipe_of_the_portal_ends_in_head(self):
+        """The same leak where no toy goes: the traces step, the judge's previous trace."""
+        for name in ("fusion-equipes.sh", "fusion-touche-lot.sh"):
+            with open(os.path.join(HERE, name), encoding="utf-8") as f:
+                found = [f"{name}:{n}" for n, line in enumerate(f, 1) if re.search(r"\|\s*head\b", line.partition(" # ")[0])]
+            self.assertEqual(found, [])
+
+    def test_what_the_merge_gives_passes(self):
+        """A json both sides extend, the register as a set of lines, a deletion, a screenshot in boost mode."""
+        register = "docs/audits/ultra/corrections.tsv"
+        start, lot, moves = self.start, self.lot, self.integration_moves
+
+        def with_files():
+            start()
+            self.write("app/a.json", '{\n  "a": "1"\n}\n')
+            self.write(register, "a\n")
+            self.write("app/vieux.kt", "vieux\n")
+            self.write("app/ecran.png", "png\n")
+            self.write("docs/audits/ultra/EN-COURS.md", "- boost: actif 2026-12-01 (fin de tour)\n")
+            self.commit("more files")
+
+        def lot_too():
+            self.write("app/a.json", '{\n  "a": "1",\n  "lot": "2"\n}\n')
+            self.write("app/ecran.png", "png du lot\n")
+            lot()
+
+        def moves_too():
+            self.write("app/a.json", '{\n  "a": "1",\n  "integration": "3"\n}\n')
+            self.write(register, "a\nintégration\n")
+            self.write("app/ecran.png", "png de l'intégration\n")
+            os.remove(self.path("app/vieux.kt"))
+            moves()
+
+        def merge_by_hand():
+            self.write("app/a.json", '{\n  "a": "1",\n  "integration": "3",\n  "lot": "2"\n}\n')
+            self.write("app/ecran.png", "png refait\n")
+        self.start, self.lot, self.integration_moves = with_files, lot_too, moves_too
+        real = self.git
+
+        def git(*args):
+            if args[0] != "merge":
+                return real(*args)
+            try:
+                return real(*args)
+            except AssertionError:
+                merge_by_hand()
+                return self.commit("merged by hand")
+        self.git = git
+        self.accepted(PS_JUGE_BOOST="1", PS_BOOST_NOW="1796122800")
+        self.alone()
+        code, out = self.portal()
+        self.refused(code, out, "app/ecran.png", "a.json", register, "vieux")
+
+    def test_today_s_version_of_the_integration_passes(self):
+        """The integration moved again since the merge: the team took that one file from it, as it stands there."""
+        self.alone()
+        self.write("voisin.txt", "voisin 1\n")
+        self.write("app/tiers.kt", "un tiers, encore\n")
+        self.commit("the integration goes on again")
+        self.git("checkout", "-q", LOT)
+        self.git("checkout", "int", "--", "voisin.txt", "app/tiers.kt")
+        self.commit("takes two files as they are today")
+        self.git("checkout", "-q", "int")
+        code, out = self.portal()
+        self.assertEqual(code, 0, out)
 
 
 class BenchPath(Toy):

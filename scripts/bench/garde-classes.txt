@@ -21,3 +21,8 @@ com.pocketstudio.app.acid.Tour11SAcidHeaderTest
 *.Lot6PadKeptBandTest
 *.GlossaryTest
 *.ProjectsSafetyTest
+*.CaptureMatrixPhone360Test
+*.CaptureMatrixPhone411Test
+*.CaptureMatrixPhoneLandTest
+*.CaptureMatrixTablet8Test
+*.CaptureMatrixTablet11LandTest

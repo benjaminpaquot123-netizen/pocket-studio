@@ -1,1 +1,8 @@
-{}
+{
+  "%s sur l'appareil": "%s na urządzeniu",
+  "Aucun son trouvé : essaie un autre mot.": "Nie znaleziono dźwięku: spróbuj innego słowa.",
+  "Chercher un son": "Szukaj dźwięku",
+  "Chercher un son (%s…)": "Szukaj dźwięku (%s…)",
+  "Pack %1$s : %2$s sur l'appareil.": "Paczka %1$s: na urządzeniu %2$s.",
+  "Plus de sons %1$s : un pack de %2$s (%3$s), à télécharger seulement si tu veux.": "Więcej dźwięków %1$s: paczka: %2$s (%3$s), do pobrania tylko, jeśli chcesz."
+}

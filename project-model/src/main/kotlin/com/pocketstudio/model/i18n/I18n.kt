@@ -222,6 +222,13 @@ object I18n {
         "coquille6",
         // Lot « atelier rangement » (2026-12-15): the workshop's shelf, a piece cut by phrases is called a phrase.
         "atelier",
+        // Repairs of round 18 (C18T-01): one file per C18T lot, declared at once so that no lot touches this list.
+        "c18t_01", "c18t_02", "c18t_03", "c18t_04", "c18t_05", "c18t_06", "c18t_07", "c18t_08", "c18t_09", "c18t_10",
+        "c18t_11", "c18t_12", "c18t_13", "c18t_14", "c18t_15", "c18t_16", "c18t_17", "c18t_18", "c18t_19", "c18t_20",
+        "c18t_21", "c18t_22", "c18t_23", "c18t_24", "c18t_25", "c18t_26", "c18t_27", "c18t_28", "c18t_29", "c18t_30",
+        "c18t_31", "c18t_32", "c18t_33", "c18t_34", "c18t_35", "c18t_36", "c18t_37", "c18t_38", "c18t_39", "c18t_40",
+        "c18t_41", "c18t_42", "c18t_43", "c18t_44", "c18t_45", "c18t_46", "c18t_47", "c18t_48", "c18t_49", "c18t_50",
+        "c18t_51", "c18t_52", "c18t_53", "c18t_54", "c18t_55", "c18t_56", "c18t_57",
     )
 
     @Volatile
@@ -296,7 +303,11 @@ object I18n {
      * Keys whose French is a word another key already is, shown in French as their value (audit ultra round 1,
      * n° 40: « Annuler » is both « Cancel » and « Undo »; the undo arrow said « Cancel » in English).
      */
-    val FRENCH_SHOWN: Map<String, String> = mapOf("Annuler (défaire)" to "Annuler") + L34_FRENCH_WORDS
+    val FRENCH_SHOWN: Map<String, String> = mapOf(
+        "Annuler (défaire)" to "Annuler",
+        // V1-265: the kit's cymbal, saved « Crash », has the pad's own name, the one the courses say (other languages: DefaultNames).
+        "Crash" to "Cymbale",
+    ) + L34_FRENCH_WORDS
 
     fun t(fr: String): String {
         val text = if (everyday) EVERYDAY_SHOWN[fr] ?: fr else fr

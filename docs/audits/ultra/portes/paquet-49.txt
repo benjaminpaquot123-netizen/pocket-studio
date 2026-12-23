@@ -199,3 +199,8 @@ filtre: rep t17-padlive-2 *RepT17PadliveStillPadsTest
 filtre: rep t17-padlive-2 *RepT17PadliveWordsTest
 filtre: rep t17-padlive-2 *RepT17PadliveScreenTest
 filtre: rep t17-padlive-2 *StillPadsEverywhereTest
+zone: rep padlive-couche dca15d689b2c00f7410e406baeedb3333a3f4b7d
+filtre: rep padlive-couche *RepPadliveCoucheTest
+filtre: rep padlive-couche *RepT17PadliveWordsTest
+filtre: rep padlive-couche *CaptureMatrix*
+filtre: rep padlive-couche com.pocketstudio.app.padlive.*

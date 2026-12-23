@@ -15,7 +15,7 @@ Le soupçon était fondé pour deux cas : liste absente, et liste lue en partie.
 | 4 bis. Deux entrées sur le même fichier (le son de l'autre n'est plus nommé) | tenté | twoEntriesOnTheSameFile, deletingOneOfTwoEntriesOnTheSameFileKeepsTheOther : rouges puis verts |
 | 4 ter. Un second accident après un premier | tenté | whatARefusedEntrySaidIsNotLostAfterAFirstAccident : rouge puis vert ; témoin controlOneAccidentIsRememberedOnce |
 | 4 quater. Un trou dans la liste, qui se lit encore : deux entrées fondues en une | tenté | twoEntriesMeltedByZeros, twoEntriesMeltedByMissingBytes, twoEntriesMeltedWithoutASeam, zerosAnywhereInTheList (400 trous au hasard, 4 sons) : rouges puis verts |
-| 4 quinquies. Supprimer un son dont le fichier est aussi nommé par une entrée refusée | tenté | deletingAnEntryKeepsTheFileOfARefusedOne : rouge puis vert |
+| 4 quinquies. Supprimer un son dont le fichier est aussi nommé par une entrée refusée | tenté en partie : seulement si la suppression est le premier changement après l'accident | deletingAnEntryKeepsTheFileOfARefusedOne : rouge puis vert |
 | 5. Témoin : un vieux reste, liste saine | déjà bon | controlAnOldLeftoverBesideAWholeListIsRemoved, controlAnOldLeftoverBesideAListEmptiedByTheUserIsRemoved, controlTheFirstSoundsLeaveTheCleanUpAtWork, controlAnOlderListIsWhole |
 
 ## Ce qui change
@@ -39,7 +39,9 @@ Aucun n'est modifié et aucun ne change de sens.
 - Liste absente ou lue en partie : les sons restent sur le téléphone, mais ceux que la liste ne nomme plus ne s'affichent pas, et rien ne le dit à l'utilisateur. Le dire, ou les remettre dans la liste, demande `MySoundLibrary.kt` et un texte : hors liste.
 - Si l'appli est coupée pendant la toute première garde d'un son, avant la première liste, le reste ressemble à un son perdu. Il n'est pas effacé, et le nettoyage s'arrête pour cette bibliothèque. Choix voulu : un peu de place perdue plutôt qu'un son.
 - Même arrêt du nettoyage, pour toujours, si deux tout premiers sons sont gardés en même temps, ou si une entrée saine a perdu son fichier.
-- Une liste bien formée mais plus courte (une entrée retirée exactement, ou une vieille copie) ressemble à une liste saine : le son qu'elle ne nomme pas est nettoyé après une heure, comme tout vieux reste. Rien dans le fichier ne permet de le voir.
+- Reste ouvert (relecture, constat 1, moyen, ancien) : dans une liste abîmée où « Voix » nomme le fichier de « Boucle », supprimer « Voix » efface encore le fichier de « Boucle » si un son a été ajouté entre-temps, ou si les deux entrées ont fondu sans couture. Remède d'une ligne : n'effacer que si `gone.file == "${gone.id}.wav"`, avec un test rouge par scénario. Pas pris : trois réparations déjà faites sur ce lot, et ce n'est pas le nettoyage.
+- Une liste bien formée mais plus courte (des octets manquants dont les bords se recollent juste, ou une vieille copie) ressemble à une liste saine : le son qu'elle ne nomme pas est nettoyé après une heure, comme tout vieux reste. Rien dans le fichier ne permet de le voir aujourd'hui (0,4 % des trous d'octets manquants essayés par le relecteur, aucun avec des zéros ou des octets changés) ; un nombre de sons écrit dans la liste le permettrait.
+- Un futur champ de `MySound` devra entrer dans `NOT_A_PIECE`, sinon les listes existantes paraîtront abîmées.
 - Supprimer un son d'une liste abîmée peut laisser son fichier sur le téléphone.
 - Rien n'a été vu sur un téléphone.
 

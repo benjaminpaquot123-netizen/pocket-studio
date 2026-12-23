@@ -539,14 +539,15 @@ fun LiveScreen(
                         val big = fontScale > 1f
                         var topLine by remember(maxWidth, fontScale) { mutableStateOf(44.dp) }
                         val sixRows = GRID_PAD_V * 2 + HEADER_COMPACT + 44.dp + (ROW_MIN_DENSE + 4.dp) * 6 + 4.dp * 2
-                        // At the usual size too, the panel gives the few dp a song's « La prise » line takes from row F.
-                        val exact = maxHeight - sixRows - topLine - 4.dp
+                        // At the usual size too (a song's « La prise » line, a top line of two lines in a long language): the
+                        // panel gives way down to PANEL_MIN_SONG; short of that the top line waits for it to fold.
+                        val showTop = maxHeight - sixRows - topLine - 4.dp >= if (big) PANEL_MIN_BIG else PANEL_MIN_SONG
+                        val exact = maxHeight - sixRows - if (showTop) topLine + 4.dp else 0.dp
                         val panelMin = if (big) PANEL_MIN_BIG else if (exact >= PANEL_MIN_SONG && exact < PANEL_MIN) exact else PANEL_MIN
-                        val showTop = !big || exact >= panelMin
                         // The six rows and the edge of row G (it says that the grid scrolls), whatever the height of the top line
                         // (two lines in a long language). The bar's mode chip (V1-189) costs the panel nothing: an effect's
                         // pad keeps its end names clear of the panel's bottom fade.
-                        val gridDense = sixRows + if (!big) topLine + 12.dp else if (showTop) topLine + 4.dp else 0.dp
+                        val gridDense = sixRows + (if (showTop) topLine + 4.dp else 0.dp) + if (big) 0.dp else 8.dp
                         val gridShort = HEADER_COMPACT + 96.dp + (MIN_CELL_H + 6.dp) + 24.dp
                         val panelHeight = when {
                             wide -> minOf(430.dp, maxHeight - gridDense).coerceAtLeast(panelMin)

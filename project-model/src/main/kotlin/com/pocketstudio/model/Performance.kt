@@ -145,6 +145,22 @@ class PerformanceTake(
     }
 
     internal fun launchesUpTo(end: Int): List<TakeLaunch> = launches.filter { it.step < end }.sortedBy { it.step }
+
+    /**
+     * The transport steps the row began on, up to [end]: the last one before the take (or at its
+     * start), then each line where every slot was launched on one scene (the engine's whole row; a
+     * track launched on its own is none).
+     */
+    internal fun rowStartsUpTo(end: Int): List<Int> {
+        // The slots with no track are launched with the row alone.
+        val still = initial.slots.filterIndexed { k, _ -> columns and (1 shl k) == 0 }.ifEmpty { initial.slots }
+        val first = still.minOfOrNull { it.start } ?: start
+        return listOf(first) + launchesUpTo(end).groupBy { it.step }.filterValues { at ->
+            val scenes = at.associate { it.slot to it.scene }
+            scenes.size == LiveSlots.COUNT && scenes.values.distinct().singleOrNull()?.let { it >= 0 } == true
+        }.keys.sorted()
+    }
+
     internal fun gesturesUpTo(end: Int): List<TakeGesture> = gestures.filter { it.at < end }
 }
 
@@ -382,7 +398,14 @@ fun Project.writeTake(take: PerformanceTake, end: Int, append: Boolean): TakeWri
     val lastBeat = (base + stop - take.start) / 4 - 1
     val written = copy(song = newSong)
     var lanes = automation
-    if (!append) lanes = lanes.map { it.songCutAt(lastBeat + 1, beatsPerBar) }
+    // After the song: a song that ended on a fade-out does not leave the take in its silence.
+    lanes = lanes.map { l ->
+        if (!append) l.songCutAt(lastBeat + 1, beatsPerBar)
+        else if (l.target.isMasterVolume) l.backAfterFade(if (l.songPerBeat) firstBeat else (base + bar - 1) / bar)
+        else l
+    }
+    // A loop on the whole part runs from the last start of the row: before the take, then at each row launched.
+    val rows = take.rowStartsUpTo(stop).map { base + it - take.start }
     var settings = 0
     var skipped = 0
     var late = 0
@@ -434,7 +457,7 @@ fun Project.writeTake(take: PerformanceTake, end: Int, append: Boolean): TakeWri
             }
             old != null && old.hasPoints -> {
                 // A loop or per-scene lane: what it played, beat by beat (its steps stay for a switch back).
-                val baked = written.bakedBeats(old, first, beatsPerBar)
+                val baked = written.bakedBeats(old, first, beatsPerBar) { step -> if (step < base) null else rows.lastOrNull { it <= step } }
                 var l = old.copy(mode = AutomationLane.SONG, songPerBeat = true, hold = target.isOnOff, songValues = emptyList(), songJumps = emptyList())
                 // Before the lane wrote anything: the mixer's own setting.
                 if (first > 0 && baked.first() == null) l = l.withSongPoint(0, rest)
@@ -474,6 +497,32 @@ internal fun AutomationLane.songCutAt(beats: Int, beatsPerBar: Int): AutomationL
     return copy(songValues = songValues.take(points) + end, songJumps = songJumps.filter { it <= points })
 }
 
+/**
+ * The song's volume curve ([AutoTarget.masterVolume]) with something added from point [end] on, the
+ * song's length until now. When the song ended on a fade-out (its level falls to [FADED] or less,
+ * and to less than half of what it was), the level it had before falling comes back at once on
+ * [end], and nothing drawn after it stays; the fade itself is untouched. Else unchanged: a song
+ * that ends lower on purpose goes on at that level.
+ */
+private fun AutomationLane.backAfterFade(end: Int): AutomationLane {
+    if (mode != AutomationLane.SONG || !hasPoints || end !in 1 until maxSongPoints) return this
+    val curve = songCurve(maxOf(end + 1, songValues.size))
+    // The bottom of the fall the song ends in (points left past its end may go on down).
+    var bottom = end - 1
+    while (bottom + 1 < curve.size && curve[bottom + 1] < curve[bottom]) bottom++
+    var top = bottom
+    while (top > 0 && curve[top - 1] == curve[top]) top--
+    while (top > 0 && curve[top - 1] > curve[top]) top--
+    val level = curve[top]
+    if (top >= end || curve[bottom] > FADED || curve[bottom] >= level / 2) return this
+    if (curve[end] >= level / 2 && bottom < end) return this  // it already comes back by itself
+    return copy(songValues = songValues.take(end), songJumps = songJumps.filter { it < end })
+        .withSongPoint(end - 1, curve[end - 1]).withSongPoint(end, level).withSongJump(end, true)
+}
+
+/** A song volume at or under this, after a fall, is a fade-out (« Fondu de sortie » ends on [PartIntents.FADE_FLOOR]). */
+private const val FADED = 0.2f
+
 /** Each point keeps its value up to the beat before the next one (a loop's steps do not slide). */
 private fun AutomationLane.flatBetweenPoints(): AutomationLane {
     var lane = this
@@ -490,9 +539,11 @@ private fun AutomationLane.flatBetweenPoints(): AutomationLane {
  * Loop or per-scene lane [lane] as this project's song plays it, for its first [beats] beats: the
  * value it has set on each beat's first step (null: nothing set yet). It runs with the drums'
  * loop of each part (their scene, from where they carry on); per-scene steps are those of the
- * scene the lane's track plays in the part.
+ * scene the lane's track plays in the part. A lane on the whole part ([AutomationLane.loopSteps])
+ * runs with its own length instead, from the part's start or from [loopFrom] (song step -> the song
+ * step its loop last began on): in a take, a track launched on its own does not start it again.
  */
-internal fun Project.bakedBeats(lane: AutomationLane, beats: Int, beatsPerBar: Int): List<Float?> {
+internal fun Project.bakedBeats(lane: AutomationLane, beats: Int, beatsPerBar: Int, loopFrom: (Int) -> Int? = { null }): List<Float?> {
     val out = ArrayList<Float?>(beats.coerceAtLeast(0))
     if (beats <= 0) return out
     val bar = beatsPerBar * 4
@@ -507,7 +558,9 @@ internal fun Project.bakedBeats(lane: AutomationLane, beats: Int, beatsPerBar: I
         val values = lane.valuesFor(key?.let { part.sceneFor(it) } ?: part.scene)
         val from = part.fromBars(SongPart.DRUMS) * bar
         while (step < partStart + length && out.size < beats) {
-            values.getOrNull(Math.floorMod(step - partStart + from, drumSteps))?.let { value = it }
+            val at = if (lane.loopSteps > 0) Math.floorMod(step - (loopFrom(step) ?: partStart), lane.loopSteps)
+                else Math.floorMod(step - partStart + from, drumSteps)
+            values.getOrNull(at)?.let { value = it }
             if (step % 4 == 0) out += value
             step++
         }

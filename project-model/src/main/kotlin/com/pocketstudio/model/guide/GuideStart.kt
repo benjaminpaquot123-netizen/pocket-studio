@@ -2,11 +2,14 @@ package com.pocketstudio.model.guide
 
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.instrumentTracks
+import com.pocketstudio.model.track
 
 /**
  * G5 (docs/PLAN-GUIDE.md §5, « Fusion des anciennes surfaces »): how a song starts in the Guide.
@@ -27,6 +30,9 @@ object GuideStart {
     const val NOTES = "notes"
     const val ARRANGE = "arrange"
 
+    /** The first track's own sound: [signature] of [SOUND] reads the added tracks alone, and songs begun before hold that one. */
+    private const val FIRST_SOUND = "sound.first"
+
     /**
      * [p] starting in the Guide as [mode] ([SONG] or [FIRST]), with its song guide [pages] when the
      * assistant wrote one: what its sounds, notes and parts are now, so that « Change un son » is done
@@ -35,24 +41,33 @@ object GuideStart {
     fun begin(p: Project, mode: String, pages: List<GuidePageText> = p.guide.songGuide): Project {
         val g = p.guide
         if (g.start == FIRST && mode == FIRST) return if (pages == g.songGuide) p else p.copy(guide = g.copy(songGuide = pages).sanitized())
-        val marks = mapOf(SOUND to signature(p, SOUND), NOTES to signature(p, NOTES), ARRANGE to signature(p, ARRANGE))
+        val marks = mapOf(SOUND to signature(p, SOUND), NOTES to signature(p, NOTES), ARRANGE to signature(p, ARRANGE), FIRST_SOUND to signature(p, FIRST_SOUND))
         return p.copy(guide = g.copy(start = mode, startMarks = marks, songGuide = pages).sanitized())
     }
 
     /** What [p] looks like for [what] ([SOUND], [NOTES], [ARRANGE]): the Missions' own signatures. */
     fun signature(p: Project, what: String): Int = when (what) {
         SOUND -> listOf(
-            p.tracks.map { listOf(it.synth, it.plaits, it.engine, it.instrument, it.multi, it.sampled, it.layers) },
+            p.tracks.map(::soundOf),
             p.acid.sound, p.kitVersion, p.drums.lanes.map { it.sample },
         ).hashCode()
+        FIRST_SOUND -> soundOf(p.track(0)).hashCode()
         // Every part's notes (not the part shown on top of them: following the song changes it, G5 review).
         NOTES -> p.allScenes.sumOf { s -> s.synthNotes.notes.size + s.trackNotes.values.sumOf { it.notes.size } }
         ARRANGE -> listOf(p.song, p.automation.size).hashCode()
         else -> 0
     }
 
-    /** [what] changed since the song started ([GuideState.startMarks]); false when it was never marked. */
-    fun changed(p: Project, what: String): Boolean = p.guide.startMarks[what]?.let { it != signature(p, what) } ?: false
+    private fun soundOf(t: InstrumentTrack) = listOf(t.synth, t.plaits, t.engine, t.instrument, t.multi, t.sampled, t.layers)
+
+    /**
+     * [what] changed since the song started ([GuideState.startMarks]); false when it was never marked.
+     * The first track's sound counts as a sound, but not its deletion (a blank track left hidden).
+     */
+    fun changed(p: Project, what: String): Boolean =
+        moved(p, what) || (what == SOUND && !p.firstTrackDeleted && moved(p, FIRST_SOUND))
+
+    private fun moved(p: Project, mark: String): Boolean = p.guide.startMarks[mark]?.let { it != signature(p, mark) } ?: false
 
     /**
      * The cards a user mid-mission had reached (the app's old « missions » settings: [step] the

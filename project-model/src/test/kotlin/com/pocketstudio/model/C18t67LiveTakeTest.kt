@@ -93,12 +93,12 @@ class C18t67LiveTakeTest {
     @Test
     fun keptWhileStoppedHoldsTheLastNote() {
         val m = PlayedMemory().apply { newEpoch(false) }
-        for (at in 0..32) m.play(5.0 + at * 4)
+        for (at in 0..32) m.play(5.0 + at * 4, 40 + at)
         val c = m.capture(140.0, 8, 16)
         assertEquals(8, c.bars)
-        // 5 to 133: exactly eight bars apart, the first note leaves.
-        assertEquals(133.0, c.notes.maxOf { it.start } + 5.0 + 16.0, 1e-9)
-        assertEquals(32 - 3, c.notes.size)
+        // The first and the last are exactly eight bars apart: the first leaves, the next one starts the first bar.
+        assertEquals((41..72).toList(), c.notes.map { it.pitch })
+        assertEquals(0.0 to 124.0, c.notes.first().start to c.notes.last().start)
     }
 
     @Test

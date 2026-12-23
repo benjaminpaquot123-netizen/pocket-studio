@@ -1,1 +1,5 @@
-{}
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶ memutar musik proyek dan baris pertama halaman yang berisi loop.",
+  "▶ : lance la musique du projet et, si aucun pad ne joue, la première ligne qui a une boucle. ■ arrête tout.": "▶: memulai musik proyek dan, jika tidak ada pad yang berbunyi, baris pertama yang berisi loop. ■ menghentikan semuanya.",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "Paket %s tidak termuat. Pilih lagi untuk mencoba ulang."
+}

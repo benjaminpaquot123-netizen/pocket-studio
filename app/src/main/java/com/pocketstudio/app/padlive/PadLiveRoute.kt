@@ -66,6 +66,7 @@ fun PadLiveRoute(
         if (welcome) welcomed()
     }
     val busy by vm.padLive.busy.collectAsStateWithLifecycle()
+    val packSaid by vm.padLive.said.collectAsStateWithLifecycle()
     // Audit ultra round 1, n° 5: a page B to D shown empty for the first time gets its pack (page A: the set above).
     val shownPage = live.project.padLive.shownPage
     LaunchedEffect(shownPage) { vm.padLive.fillShownPage(fete) }
@@ -117,7 +118,7 @@ fun PadLiveRoute(
         riserBars = p.liveFx.riserBars,
         played = played,
         emptyPad = if (played is PlayedTakeUi.Done) vm.padLive.played.emptyPad()?.let { padName(it) } else null,
-        message = message ?: (sampleTask as? com.pocketstudio.app.rhythm.SampleTask.Failed)?.message,
+        message = message ?: packSaid ?: (sampleTask as? com.pocketstudio.app.rhythm.SampleTask.Failed)?.message,
         challenge = challenge,
         challengeLit = (challenge as? ChallengeUi.Listening)?.let { u -> u.c.hits.getOrNull(u.at)?.pad },
         challengeStars = p.padLive.stars,
@@ -146,6 +147,7 @@ fun PadLiveRoute(
                     setGroup = vm.padLive::setGroup,
                     setBeats = vm::setLiveBeats,
                     setName = vm.padLive::rename,
+                    nameDone = vm.padLive::nameDone,
                     setGain = vm::setLiveGain,
                     clear = vm::clearLive,
                     stopAll = vm::cutEverything,
@@ -168,7 +170,13 @@ fun PadLiveRoute(
                     placeOnPad = { vm.padLive.played.placeOnPad() },
                     placeInBrick = { vm.padLive.played.placeInBrick() },
                     dropTake = vm.padLive.played::cancel,
-                    messageShown = { if (message != null) vm.padLive.played.messageShown() else vm.dismissSampleError() },
+                    messageShown = {
+                        when {
+                            message != null -> vm.padLive.played.messageShown()
+                            packSaid != null -> vm.padLive.saidShown()
+                            else -> vm.dismissSampleError()
+                        }
+                    },
                     challenge = { if (vm.padLive.challenge.open) vm.padLive.challenge.close() else vm.padLive.challenge.open() },
                     challengeActions = ChallengeActions(
                         listen = vm.padLive.challenge::listen,

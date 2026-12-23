@@ -1,1 +1,5 @@
-{}
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶ reproduce la música del proyecto y la primera fila de la página con un bucle.",
+  "▶ : lance la musique du projet et, si aucun pad ne joue, la première ligne qui a une boucle. ■ arrête tout.": "▶: inicia la música del proyecto y, si no suena ningún pad, la primera fila con un bucle. ■ lo detiene todo.",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "El pack %s no se ha cargado. Elígelo otra vez para reintentarlo."
+}

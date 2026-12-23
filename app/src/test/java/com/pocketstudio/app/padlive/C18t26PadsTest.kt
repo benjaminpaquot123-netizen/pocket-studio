@@ -122,7 +122,7 @@ class C18t26PadsTest {
         vm.padLive.loadPack("fete") { emptyMap() }
         settle()
         assertEquals("ended", null, vm.padLive.busy.value)
-        assertNotNull("something said on the screen", vm.padLive.played.message.value)
+        assertNotNull("something said on the screen", vm.padLive.said.value)
     }
 
     /** The name wiped letter by letter: the pad keeps the name it had. */

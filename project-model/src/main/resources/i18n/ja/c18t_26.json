@@ -1,1 +1,5 @@
-{}
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶はプロジェクトの音楽と、ページ内でループがある最初の行を再生します。",
+  "▶ : lance la musique du projet et, si aucun pad ne joue, la première ligne qui a une boucle. ■ arrête tout.": "▶：プロジェクトの音楽を再生し、鳴っているパッドがなければ、ループがある最初の行も始めます。■ですべて停止します。",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "%s パックを読み込めませんでした。もう一度選んでやり直してください。"
+}

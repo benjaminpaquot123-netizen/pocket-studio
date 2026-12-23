@@ -1,1 +1,5 @@
-{}
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶는 프로젝트 음악과 페이지에서 루프가 있는 첫 줄을 재생해요.",
+  "▶ : lance la musique du projet et, si aucun pad ne joue, la première ligne qui a une boucle. ■ arrête tout.": "▶: 프로젝트 음악을 시작하고, 재생 중인 패드가 없으면 루프가 있는 첫 줄도 시작해요. ■는 모두 멈춰요.",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "%s 팩을 불러오지 못했어요. 다시 골라서 시도해 보세요."
+}

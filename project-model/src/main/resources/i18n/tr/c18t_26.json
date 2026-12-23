@@ -1,1 +1,5 @@
-{}
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶ projenin müziğini ve sayfanın döngü içeren ilk satırını çalar.",
+  "▶ : lance la musique du projet et, si aucun pad ne joue, la première ligne qui a une boucle. ■ arrête tout.": "▶: projenin müziğini ve hiçbir pad çalmıyorsa döngü içeren ilk satırı başlatır. ■ her şeyi durdurur.",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "%s paketi yüklenemedi. Yeniden denemek için onu tekrar seç."
+}

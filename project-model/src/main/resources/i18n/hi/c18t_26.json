@@ -1,1 +1,5 @@
-{}
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶ प्रोजेक्ट का संगीत और पेज की लूप वाली पहली पंक्ति बजाता है।",
+  "▶ : lance la musique du projet et, si aucun pad ne joue, la première ligne qui a une boucle. ■ arrête tout.": "▶: प्रोजेक्ट का संगीत और, अगर कोई पैड नहीं बज रहा, तो लूप वाली पहली पंक्ति शुरू करता है। ■ सब कुछ रोक देता है।",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "%s पैक लोड नहीं हुआ। फिर कोशिश करने के लिए उसे दोबारा चुनो।"
+}

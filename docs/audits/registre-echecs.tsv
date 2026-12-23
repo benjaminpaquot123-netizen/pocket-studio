@@ -75,3 +75,6 @@ date	chantier	lot	issue	defauts	source
 2026-12-22	rep-tuto-3	tuto-3	ok		portail
 2026-12-23	rep-aide	aide	ok		portail
 2026-12-23	rep-t17-padlive	t17-padlive	ok		portail
+2026-12-23	rep-t17-retour	t17-retour	echec		portail
+2026-12-23	rep-t17-annuler	t17-annuler	echec		portail
+2026-12-23	rep-tuto-5	tuto-5	echec		portail

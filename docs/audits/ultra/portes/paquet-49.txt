@@ -187,3 +187,15 @@ filtre: rep tuto-5 *TutoReadabilityBudgetTest
 filtre: rep tuto-5 *TutoLot4Test
 filtre: rep tuto-5 *Coquille2SeatTest
 filtre: rep tuto-5 *ScreenScanTest
+zone: rep t17-padlive-2 fff0f95a5f65b76bdd03e6df92f047d4b4d273a2
+filtre: rep t17-padlive-2 *CaptureMatrixPhone360Test
+filtre: rep t17-padlive-2 *CaptureMatrixPhone411Test
+filtre: rep t17-padlive-2 *CaptureMatrixPhoneLandTest
+filtre: rep t17-padlive-2 *CaptureMatrixTablet8Test
+filtre: rep t17-padlive-2 *CaptureMatrixTablet11LandTest
+filtre: rep t17-padlive-2 *CaptureMatrixBigFontTest
+filtre: rep t17-padlive-2 *Lot6PadKeptBandTest
+filtre: rep t17-padlive-2 *RepT17PadliveStillPadsTest
+filtre: rep t17-padlive-2 *RepT17PadliveWordsTest
+filtre: rep t17-padlive-2 *RepT17PadliveScreenTest
+filtre: rep t17-padlive-2 *StillPadsEverywhereTest

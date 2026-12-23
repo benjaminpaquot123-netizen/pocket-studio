@@ -57,9 +57,9 @@ fun Remix.moveStemPiece(stem: Int, t: Double, by: Double, seconds: Double = this
     if (i < 0 || !by.isFinite()) return this
     val c = pieces[i]
     // Moved on top: the piece moved is the one heard where it lands.
-    // C18-rythme-200: never by a part of the move (a piece off its bar line), so not at all without the room for it.
-    if (by < 0 && c.at + by < -1e-6) return this
-    return withPieces(stem, pieces.toMutableList().apply { removeAt(i); add(c.copy(at = (c.at + by).coerceAtLeast(0.0))) })
+    // C18-rythme-200: never by a part of the move (a piece off its bar line): it stays where it is without the room for it.
+    val at = if (by < 0 && c.at + by < -1e-6) c.at else (c.at + by).coerceAtLeast(0.0)
+    return withPieces(stem, pieces.toMutableList().apply { removeAt(i); add(c.copy(at = at)) })
 }
 
 /** The fades of the piece of stem [stem] at timeline second [t] (null: kept). */

@@ -99,9 +99,15 @@ class C18t70ChordsBackTest {
     @Test
     fun aLoopWrittenOutKeepsTheLengthOfItsPart() {
         val p = bass(1, 36).copy(drums = DrumPattern(steps = 64).toggle(0, 0)).sanitized()
-        val back = ChordTrack.withChords(ChordTrack.withChords(p, 0, listOf(0, 4, 5, 3)), 0, listOf(0))
+        val moved = ChordTrack.withChords(p, 0, listOf(0, 4, 5, 3))
+        val back = ChordTrack.withChords(moved, 0, listOf(0))
         assertEquals(64, back.sceneSteps(0))
-        assertEquals(64, back.copy(drums = DrumPattern()).sanitized().let { ChordTrack.withChords(it, 0, listOf(4)) }.sceneSteps(0))
+        // The drums emptied in between: the written-out bass alone makes the part four bars long, and still does after.
+        val alone = moved.copy(drums = DrumPattern()).sanitized()
+        assertEquals(64, alone.sceneSteps(0))
+        val aloneBack = ChordTrack.withChords(alone, 0, listOf(0))
+        assertEquals(64, aloneBack.sceneSteps(0))
+        assertEquals("Do at each bar, alone too", List(4) { 36 }, pitches(aloneBack))
         assertEquals("Do at each bar", setOf(36), pitches(back).toSet())
     }
 

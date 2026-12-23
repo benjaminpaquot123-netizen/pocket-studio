@@ -28,7 +28,8 @@ object SimpleMelody {
         val ch = InstrumentTrack.mixerChannel(id)
         return next.withTrack(t.copy(name = NAME, notes = NoteClip(steps = steps), followChords = false))
             .copy(
-                scenes = next.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (id to NoteClip(steps = s.trackNotes[id]?.steps ?: steps))) },
+                // C18-rythme-139: a part shorter than the one shown stays as short.
+                scenes = next.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (id to NoteClip(steps = s.trackNotes[id]?.steps ?: s.emptyClip(steps).steps))) },
                 // Lot C18T-61 (C18-rythme-286): the song's melody muted to play one's own: this one is heard at once.
                 mixer = next.mixer.copy(channels = next.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(mute = false) else c }),
             )

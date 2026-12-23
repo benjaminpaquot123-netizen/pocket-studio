@@ -3453,7 +3453,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Vu : Le pad garde le nom « Mon clap », mais son son n'est pas chargé et rien n'est dit.
 - Cause : `PadSamples.loadAll` (`app/src/main/java/com/pocketstudio/app/rhythm/PadSamples.kt:78-82`) n'écrit l'échec que dans le journal, et `loadPadSamples` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8335-8359`) ne compare pas les sons demandés aux sons chargés.
 - Acceptation : À l'ouverture, un message nomme le son qui n'a pas pu être lu.
-- Test rouge : ['`Cherche18RythmeSonIllisibleTest#openingAProjectWithAMissingSoundSaysSo`']
+- Test rouge : `Cherche18RythmeSonIllisibleTest#openingAProjectWithAMissingSoundSaysSo`
 
 ### C18-rythme-436 (détail) Un kit de pack dont un son est illisible dit « Fait » et retire mon son du pad
 - Écran : Rythme, « Kit ▾ », un pack téléchargé.
@@ -3461,7 +3461,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Vu : « Fait : kit … sur les 16 pads », mais la caisse claire n'a ni le son du pack ni le mien.
 - Cause : `loadPackKit` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8013-8048`) saute le son illisible (`?: continue`) sans le compter, puis `putKit` vide les pads sans son. `importPack` dit, lui, combien de fichiers ont été ignorés.
 - Acceptation : Quand un son du pack n'a pas pu être lu, le message le dit.
-- Test rouge : ['`Cherche18RythmeSonIllisibleTest#aPackKitWithAnUnreadableSoundDoesNotTakeMineAwaySilently`']
+- Test rouge : `Cherche18RythmeSonIllisibleTest#aPackKitWithAnUnreadableSoundDoesNotTakeMineAwaySilently`
 
 ### C18-rythme-437 (détail) Un fichier qui n'est pas un .zip est annoncé comme un pack sans son
 - Écran : Rythme, import d'un pack .zip.
@@ -3469,7 +3469,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Vu : « Aucun son dans ce .zip (MP3, WAV, FLAC, M4A, OGG). » au lieu de « Ce fichier n'est pas un .zip lisible. », message qui existe déjà.
 - Cause : `ZipPack.extractAudio` (`app/src/main/java/com/pocketstudio/app/rhythm/ZipPack.kt:41-46`) avale l'erreur et relit en continu ; sur un fichier quelconque, cette lecture s'arrête aussitôt sans erreur. La relecture en continu est voulue pour une archive à la fin abîmée : la garder.
 - Acceptation : Un fichier qui n'est pas une archive est annoncé comme tel ; une vraie archive sans son garde « Aucun son ».
-- Test rouge : ['`Cherche18RythmeSonIllisibleTest#aFileThatIsNoZipIsSaidSo`']
+- Test rouge : `Cherche18RythmeSonIllisibleTest#aFileThatIsNoZipIsSaidSo`
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 

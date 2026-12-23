@@ -142,6 +142,10 @@ class C18t02PassageFermeTest {
         val (whole, track) = leftWhile { vm, id -> vm.recordPunch(id, 1, 1) }
         assertTrue("the voice with the bar sung again", track.clip!!.file != whole.file)
         assertEquals("the voice before it", whole.file, track.previous?.file)
+        // The app went inside the bar: the old voice from there on, never a silent hole.
+        val pcm = com.pocketstudio.app.audio.FloatWav.read(java.io.File(java.io.File(store.folder(CurrentProject.get(app)!!), "samples"), track.clip!!.file))
+        val quiet = pcm.data.toList().chunked(4_800 * pcm.channels).drop(1).dropLast(2).count { w -> w.all { kotlin.math.abs(it) < 0.01f } }
+        assertEquals("tenths of a second of silence in the voice", 0, quiet)
     }
 
     /** Control: a plain new take cut short by the same closing is on its track, the one before in the takes. */

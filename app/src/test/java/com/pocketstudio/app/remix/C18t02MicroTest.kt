@@ -162,6 +162,20 @@ class C18t02MicroTest {
         assertEquals("the new take on the track (said: ${vm.notice.value})", first.take + 1, vm.audio(id).clip!!.take)
     }
 
+    /** C18-morceau-18, « Mes pistes » of the Mode simple: the track goes once the take is on it, and Annuler brings both back. */
+    @Test
+    fun aTrackRemovedWhileItRecordsComesBackWithItsTake() {
+        val (vm, id) = sung()
+        vm.recordAudio(id)
+        until("the take never recorded") { (vm.audioRecording.value?.seconds ?: 0f) > 5f }
+        vm.removeAudioTrack(id)
+        until("the track never went") { vm.project.value.audioTracks.none { it.id == id } }
+        pass(500)
+        vm.undo()
+        pass(500)
+        assertEquals("the voice and the take running", 2, vm.audio(id).files())
+    }
+
     private fun punched(vm: RhythmViewModel, id: Int, first: AudioClip, during: () -> Unit = {}) {
         assertNotNull("the passage records (said: ${vm.notice.value})", vm.audioRecording.value)
         during()

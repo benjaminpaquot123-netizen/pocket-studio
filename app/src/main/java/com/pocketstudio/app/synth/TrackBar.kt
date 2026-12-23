@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -65,6 +66,7 @@ import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.TrackColors
 import com.pocketstudio.ui.trackColor
+import kotlinx.coroutines.launch
 
 /**
  * Tour 9 (F116, seats t9-27, t9-58, t9-69): the sound's name a track shows. A library sound with a knob or two turned
@@ -186,11 +188,14 @@ fun TrackBar(
     val chipMax = 44.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
     androidx.compose.runtime.CompositionLocalProvider(LocalRowReveal provides reveal) {
     // Lot 6, R19 (seats D b, F b, B b): the fade alone read as a chip cut at the edge. While the row goes on off screen,
-    // an arrow says so on that side; it takes no touch. Tour 8, captures8: laid over the row, it covered the last chip's
+    // an arrow says so on that side; touched, it shows the next chips (C18T-04, V1-171). Tour 8, captures8: laid over the row, it covered the last chip's
     // text (« + Pist→ » at 130 %, « + トラ→ »): it now has its own place beside the row, which scrolls between the two.
     // The arrows say « more » on their side: the row has no fade any more (it ate the last chip, « Remix » down to « Re »).
+    val turning = androidx.compose.runtime.rememberCoroutineScope()
+    // Most of a page at a time: the chip cut at the edge comes back whole.
+    val turn: (Int) -> Unit = { way -> turning.launch { scroll.animateScrollBy(way * scroll.viewportSize * 0.8f) } }
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-    if (scroll.canScrollBackward) RowMoreSign(forward = false, Modifier.testTag("track_bar_less"), "track_bar_less_icon")
+    if (scroll.canScrollBackward) RowMoreSign(forward = false, { turn(-1) }, Modifier.testTag("track_bar_less"), "track_bar_less_icon")
     Row(
         Modifier.weight(1f, fill = false).horizontalScroll(scroll).testTag("track_bar"),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -292,7 +297,7 @@ fun TrackBar(
             }
         }
     }
-    if (scroll.canScrollForward) RowMoreSign(forward = true, Modifier.testTag("track_bar_more"), "track_bar_more_icon")
+    if (scroll.canScrollForward) RowMoreSign(forward = true, { turn(1) }, Modifier.testTag("track_bar_more"), "track_bar_more_icon")
     }
     }
     if (choosing) {
@@ -336,23 +341,26 @@ fun TrackBar(
 }
 
 /**
- * Lot 6, R19: the sign that the row goes on past this edge (an arrow, mirrored in a right-to-left language); no touch.
+ * Lot 6, R19: the sign that the row goes on past this edge (an arrow, mirrored in a right-to-left language).
+ * C18T-04 (V1-171): touched, it moves the row on: as high as the chips, down to the screen's edge.
  * Arrows, not chevrons: the bench describes ← and → (its IconShapes had no left chevron: self-test red).
  */
 @Composable
-private fun RowMoreSign(forward: Boolean, modifier: Modifier, iconTag: String) {
+private fun RowMoreSign(forward: Boolean, onClick: () -> Unit, modifier: Modifier, iconTag: String) {
     // Beside the row, it takes width from it, and the chip at the edge goes out of sight (the 303 in the Mode simple,
     // « Remix » in Pro, at 360 dp). So it holds only half its stroke's width in the row and draws the other half over
     // the margin the row always has around it (8 dp at least, every screen with a TrackBar): 6 dp taken, not 22.
     // Tour 8, captures8: the arrow starts at the row's edge, never back over it (centred, 18 dp wide, it bit into the
     // « + Spoor » chip's text at 130 %); 16 dp, its stroke stays within the 6 dp held and the 8 dp margin.
-    val slot = 12.dp
+    val slot = 14.dp
     val held = 6.dp
     Box(
         modifier.layout { measurable, constraints ->
             val drawn = measurable.measure(constraints.copy(minWidth = 0, maxWidth = slot.roundToPx()))
             layout(held.roundToPx(), drawn.height) { drawn.placeRelative(if (forward) 0 else held.roundToPx() - drawn.width, 0) }
-        }.width(slot).height(22.dp),
+        }.width(slot).height(44.dp)
+            .clickable(onClickLabel = null, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .semantics { contentDescription = tr("Voir les autres pistes") },
         contentAlignment = Alignment.Center,
     ) {
         Icon(

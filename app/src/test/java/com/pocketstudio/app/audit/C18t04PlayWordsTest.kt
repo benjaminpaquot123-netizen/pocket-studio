@@ -50,7 +50,7 @@ class C18t04PlayWordsTest {
 
     @Test
     fun modulationIsWholeInBigLetters_otherLanguages() =
-        listOf("en", "de", "nl", "it", "es", "pt", "pl").forEach { whole("ScreenshotTest.playPanel", it, 1.3f, "Modul.", "Bend") }
+        listOf("en", "de", "nl", "it", "es", "pt-BR", "pl").forEach { whole("ScreenshotTest.playPanel", it, 1.3f, "Modul.", "Bend") }
 
     /** Fails when a finding of kind CUT on [screen] is one of [french] (keys; `%…` and `#` stand for a value, « = » opens a name shown as it is). */
     private fun whole(screen: String, code: String, font: Float, vararg french: String) {

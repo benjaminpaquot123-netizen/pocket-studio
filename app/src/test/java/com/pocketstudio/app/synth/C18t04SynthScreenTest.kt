@@ -200,11 +200,11 @@ class C18t04SynthScreenTest {
         assertTrue("the button is in sight with the grid: $button in ${page()}", button.height >= 30 * 2f && button.top >= page().top - 1f && button.bottom <= page().bottom)
         assertTrue("the grid is in sight", shown("piano_roll").height > 0f)
         if (half) assertTrue("half a screen of grid", shown("piano_roll").height >= compose.onRoot().fetchSemanticsNode().boundsInRoot.height / 2)
-        assertFalse("not in sight yet", inSight("Tonique"))
+        assertFalse("not in sight yet", inSight("Progression"))
         compose.onNodeWithTag("synth_to_harmony").performClick()
         idle()
         shot("c18t04_harmonie_${compose.onRoot().fetchSemanticsNode().size.width}.png")
-        assertTrue("« Gamme et accords » in sight", inSight("Tonique"))
+        assertTrue("« Gamme et accords » in sight", inSight("Progression"))
     }
 
     private fun inSight(text: String): Boolean =

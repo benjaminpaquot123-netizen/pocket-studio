@@ -1,1 +1,21 @@
-{}
+{
+  "Bleu ciel": "Biru langit",
+  "Orange": "Oranye",
+  "Vert": "Hijau",
+  "Violet": "Ungu",
+  "Jaune": "Kuning",
+  "Turquoise": "Toska",
+  "Rose": "Merah muda",
+  "Lavande": "Lavender",
+  "la plus récente": "yang terbaru",
+  "De %1$d à %2$d": "Dari %1$d sampai %2$d",
+  "Écrire la mesure": "Tulis birama",
+  "Sans limiteur : dans Mix": "Tanpa limiter: di Mix",
+  "Réécouter avec le master": "Dengar dengan master",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "Kamu mendengar tanpa master: filenya tetap akan melewati master.",
+  "Pad %d de Batterie": "Pad %d Drum",
+  "Pad %d du Live": "Pad live %d",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "Pad live %d: mau ditaruh apa?",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "Direkam di %1$s BPM, lagunya di %2$s BPM: tidak lagi pas di ketukan.",
+  "Recaler sur le tempo (%s BPM)": "Sesuaikan ke tempo (%s BPM)"
+}

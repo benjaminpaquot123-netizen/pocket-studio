@@ -7,17 +7,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
@@ -148,16 +150,41 @@ class C18t55AudioTracksTest {
     @Test
     fun aBarOutsideTheTakeIsRefused() {
         show({ songUi(AudioTrack(0, "Voix", clip = clip("a.wav", 1, song = true))) })
-        compose.onNodeWithTag("audio_punch_from_0").performScrollTo().performClick()
-        compose.onNodeWithTag("audio_bar_field").performTextReplacement("40")
-        compose.onNodeWithTag("audio_bar_ok").assertIsNotEnabled()
-        compose.onNodeWithText("De 1 à 4", useUnmergedTree = true).assertExists()
+        written("audio_punch_from_0", "40") {
+            assertTrue("« OK » is off", SemanticsProperties.Disabled in node("audio_bar_ok").config)
+            assertTrue("the bars it has are said", compose.onAllNodes(hasText("De 1 à 4"), useUnmergedTree = true).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty())
+        }
     }
 
     private fun type(tag: String, value: String) {
-        compose.onNodeWithTag(tag).performScrollTo().performClick()
-        compose.onNodeWithTag("audio_bar_field").performTextReplacement(value)
-        compose.onNodeWithTag("audio_bar_ok").performClick()
+        written(tag, value) {
+            assertFalse("« OK » is on", SemanticsProperties.Disabled in node("audio_bar_ok").config)
+            compose.runOnUiThread { node("audio_bar_ok").config[SemanticsActions.OnClick].action!!() }
+            frames()
+        }
         compose.waitForIdle()
+        compose.onNodeWithTag("audio_bar_field").assertDoesNotExist()
+    }
+
+    /**
+     * Touches [tag], writes [value] in the window that opens, then [check]. A field in a Compose dialog never lets
+     * Robolectric rest (Zone3DialogDiagTest, Tour3RenameIdleTest): frames go by instead of that rest.
+     */
+    private fun written(tag: String, value: String, check: () -> Unit) {
+        compose.onNodeWithTag(tag).performScrollTo().assertHasClickAction()
+        compose.runWithoutImplicitWait {
+            compose.runOnUiThread { node(tag).config[SemanticsActions.OnClick].action!!() }
+            frames()
+            compose.runOnUiThread { node("audio_bar_field").config[SemanticsActions.SetText].action!!(androidx.compose.ui.text.AnnotatedString(value)) }
+            frames()
+            check()
+        }
+    }
+
+    private fun node(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes(atLeastOneRootRequired = false).firstOrNull() ?: error("$tag absent")
+
+    private fun frames() = repeat(20) {
+        compose.mainClock.advanceTimeByFrame()
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
     }
 }

@@ -1,1 +1,21 @@
-{}
+{
+  "Bleu ciel": "Hemelsblauw",
+  "Orange": "Oranje",
+  "Vert": "Groen",
+  "Violet": "Paars",
+  "Jaune": "Geel",
+  "Turquoise": "Turquoise",
+  "Rose": "Roze",
+  "Lavande": "Lavendel",
+  "la plus récente": "de nieuwste",
+  "De %1$d à %2$d": "Van %1$d tot en met %2$d",
+  "Écrire la mesure": "Maat intypen",
+  "Sans limiteur : dans Mix": "Zonder limiter: in Mix",
+  "Réécouter avec le master": "Weer met de master luisteren",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "Je luistert zonder de master: het bestand gaat wel door de master.",
+  "Pad %d de Batterie": "Drums-pad %d",
+  "Pad %d du Live": "Live-pad %d",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "Live-pad %d: wat zet je erop?",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "Opgenomen op %1$s BPM, het nummer staat op %2$s BPM: ze valt niet meer precies op de tel.",
+  "Recaler sur le tempo (%s BPM)": "Op het tempo zetten (%s BPM)"
+}

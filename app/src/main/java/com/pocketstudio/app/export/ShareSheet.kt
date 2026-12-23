@@ -216,6 +216,11 @@ sealed class ShareCheck {
     data object Saturation : ShareCheck() {
         override val warning get() = true
     }
+
+    /** V1-143: « B · sans le master » still on in Mix: what is heard is not the file. Fix: the master heard again. */
+    data object WithoutMaster : ShareCheck() {
+        override val warning get() = true
+    }
 }
 
 /** A song made of one part shorter than this (in seconds) is pointed out. */
@@ -258,6 +263,7 @@ fun shareChecks(p: Project, strips: List<StripInfo>, levels: ShareLevels, loopBa
     }
     if (remixHeard) p.remixOverrunSeconds().takeIf { it > 0 }?.let { add(ShareCheck.RemixOverrun(it, canCut = p.withRemixCutAtSongEnd() != p)) }
     if (levels.saturates) add(ShareCheck.Saturation)
+    if (listen == com.pocketstudio.engine.NativeEngine.LISTEN_WITHOUT) add(ShareCheck.WithoutMaster)
 }
 
 /**
@@ -291,7 +297,7 @@ fun shareFormat(picked: ExportFormat?, mixChosen: Boolean, mixFormat: ExportForm
     picked ?: if (mixChosen) mixFormat else saved
 
 /** "2:38" from seconds. */
-fun shareClock(seconds: Int): String = "%d:%02d".format(seconds / 60, seconds % 60)
+fun shareClock(seconds: Int): String = String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%d:%02d", seconds / 60, seconds % 60)
 
 /**
  * Chantier 1 of the hands-on audit (G1, recette tel-06: « perdu pour régler la longueur »): the loop's length, shown and
@@ -565,7 +571,7 @@ fun ShareSheetContent(
                 }
             }
             if (!canRename) sentence?.invoke(Modifier)
-            if (cramped) FormatChips(ui, actions)
+            if (cramped) FormatChips(ui, actions, simple)
             // How long it lasts, and one last listen (the saturation is checked while it plays).
             // Tour 8, R (seat 3a #64): one line whole or not at all; the edge cut it under the clock (hi, 130 %) and
             // « ▶ सुनो » showed as an empty outline.
@@ -711,7 +717,7 @@ fun ShareSheetContent(
     Column(Modifier.fillMaxWidth().onSizeChanged { if (it.height != footerPx) footerPx = it.height }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Testers (lot « tuto 4 »): M4A or WAV stays in sight with « Partager » (a short page, the tutorial's
         // panel under it, cut the chips in half at the scroll's edge).
-        if (!cramped) FormatChips(ui, actions, Modifier.padding(horizontal = 20.dp))
+        if (!cramped) FormatChips(ui, actions, simple, Modifier.padding(horizontal = 20.dp))
         ui.rightsProject?.let { com.pocketstudio.app.remix.RightsLine(it, Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) }
         // Lot F30, DIALOG-66: an export running (this sheet's, or a video's, a stems' made elsewhere) is said in words over
         // « Partager », its progress with it, and « Partager » waits for it: a greyed button alone said nothing.
@@ -812,7 +818,7 @@ private fun MoreBelowHint(scroll: androidx.compose.foundation.ScrollState) {
 
 /** M4A or WAV: the chips say what they are (« M4A · pour partager »), on one line on a phone, no « Format » before them. */
 @Composable
-private fun FormatChips(ui: ShareSheetUi, actions: ShareSheetActions, modifier: Modifier = Modifier) {
+private fun FormatChips(ui: ShareSheetUi, actions: ShareSheetActions, simple: Boolean, modifier: Modifier = Modifier) {
     FlowRow(
         modifier, itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -824,6 +830,10 @@ private fun FormatChips(ui: ShareSheetUi, actions: ShareSheetActions, modifier: 
                 selected = ui.format == format, onClick = { actions.setFormat(format) }, label = { Text(label) },
                 colors = pillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("share_format_${format.name}"),
             )
+        }
+        // V1-240: « Sans limiteur » was only found folded in Mix. Not a chip: it opens Mix's export with it chosen.
+        if (ui.format == ExportFormat.Wav && !simple) {
+            OutlinedButton(onClick = actions.noLimiter, enabled = !ui.running, modifier = Modifier.heightIn(min = 48.dp).testTag("share_no_limiter")) { Text(tr("Sans limiteur : dans Mix")) }
         }
     }
 }
@@ -1004,6 +1014,10 @@ private fun CheckRow(check: ShareCheck, ui: ShareSheetUi, actions: ShareSheetAct
                 actions.toMixer?.let { FixButton(tr("Voir dans Mix"), "share_fix_mixer", it, outlined = true) }
             }
         }
+        ShareCheck.WithoutMaster -> {
+            CheckLine(icon, color, tr("Tu écoutes sans le master : le fichier, lui, passera par le master."), "share_check_without_master")
+            Fixes { FixButton(tr("Réécouter avec le master"), "share_fix_without_master", actions.listenMaster) }
+        }
     }
 }
 
@@ -1131,7 +1145,8 @@ fun ShareSheetRoute(
     val levels = shareLevels(project, loudness, hard)
     // Lot CAPTURES-SUITE, R2: in a course (the tuto drill), the target said is the course style's, the one exported.
     val courseStyle = rhythmVm.courseStyleForTest
-    val checks = remember(project, levels, loopBars) { shareChecks(project, com.pocketstudio.app.ui.mixerStrips(project), levels, loopBars) }
+    val listening by rhythmVm.masterPro.live.collectAsStateWithLifecycle()
+    val checks = remember(project, levels, loopBars, listening.listen) { shareChecks(project, com.pocketstudio.app.ui.mixerStrips(project), levels, loopBars, listening.listen) }
     val ui = (
         ShareSheetUi(
             name = name, seconds = shareSeconds(project, loopBars), parts = project.song.map { it.scene }.distinct().size, rows = project.song.size,
@@ -1175,6 +1190,19 @@ fun ShareSheetRoute(
             unsoloStems = { stems -> stems.forEach { if (project.remix.stems.getOrNull(it)?.solo == true) rhythmVm.toggleStemSolo(it) } },
             toStructure = { if (!page) close(); toStructure() },
             otherExports = { if (!page) close(); otherExports() },
+            listenMaster = { rhythmVm.masterPro.setListen(com.pocketstudio.engine.NativeEngine.LISTEN_MASTER) },
+            // V1-240: the song shared from here always has its limiter; Mix's export is the one that can do without it.
+            noLimiter = {
+                picked = ExportFormat.Wav
+                prefs.choose(ExportFormat.Wav)
+                rhythmVm.setExportFormat(ExportFormat.Wav)
+                if (export.what == com.pocketstudio.app.rhythm.ExportWhat.Stems) {
+                    rhythmVm.setExportWhat(if (project.song.isEmpty()) com.pocketstudio.app.rhythm.ExportWhat.Loop else com.pocketstudio.app.rhythm.ExportWhat.Song)
+                }
+                rhythmVm.setExportNoLimiter(true)
+                if (!page) close()
+                otherExports()
+            },
             video = {
                 val clean = name.trim()
                 // T12-81: this rename is part of the sharing too, no undo step of its own.

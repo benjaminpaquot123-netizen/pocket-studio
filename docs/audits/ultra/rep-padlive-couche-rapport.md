@@ -40,14 +40,18 @@ Sonde provisoire, retirée : densités 1,5, 2,625 et 3 ; debout 360 et 411 de la
 
 ## À savoir
 - « Acid-303-Loop » reste coupé, comme dans la base, là où le pad est trop bas : 411 de large à 130 % de 600 à 648 dp utiles (et à 706 aux densités 2,625 et 3), à 150 % jusqu'à 664 et de 706 à 720, à 200 % jusqu'à environ 811, et presque toujours couché. Pour ces écrans : non pris, il faudrait agrandir les pads.
-- Prix de PADC-02 : sur un pad de moins de 40 dp, à 130 % et plus, le mot du coin n'est plus dessiné. Ce n'était déjà plus qu'un « … » posé sur le nom ; TalkBack dit toujours le mode. Écrans joués concernés : surtout debout à 200 %. Ailleurs, certains mots perdent 1 à 4 dp de hauteur.
-- Couché à 115 %, quelques écrans passent aussi de deux à trois lignes : la fin y était coupée.
+- Prix de PADC-02 : sur un pad de moins de 40 dp, à 130 % et plus, le mot du coin n'est plus dessiné. Ce n'était déjà plus qu'un « … » posé sur le nom ; TalkBack dit toujours le mode. Écrans joués concernés : surtout debout à 200 %. Ailleurs, des mots du coin rapetissent : de 16 dp de hauteur au plus, de plus de 4 dp pour environ un sur deux ou trois de ceux qui rapetissent (1035 sur 2759, 973 sur 2055, 931 sur 2003 selon la densité). Exemple : arabe, 411 × 852 à 200 %, de 36 à 20 dp. Ils restent entiers, jamais plus bas que le plus petit mot entier de la base (10,7 dp).
+- Couché à 100 % (allemand) et à 115 % (allemand, français, néerlandais, et à la densité 2,625 italien et polonais), la ligne était déjà entière : elle passe à trois lignes parce que le texte s'y écrit plus grand (32, 48 et 32 écrans selon la densité). La colonne est alors plus longue d'environ 25 dp à faire défiler.
+- À 100 et 115 %, nom et mot du coin se croisent encore de 3 dp au plus sur quelques dizaines de pads, comme dans la base : la fiche demandait de ne pas y toucher debout.
+- La garde PADC-04 vaut pour les tailles d'écran jouées (deux debout, cinq couchées), les noms et la ligne des deux prises ; pas pour les sous-titres des effets ni le bouton d'enregistrement.
+- Coût du calcul de `hyphenStyle` non mesuré : seulement à partir de 130 %, pour les noms à trait d'union, gardé en mémoire tant que le pad ne change pas de taille.
 - Reste comme dans la base : à 200 %, sur des pads très bas, le nom passe sur la zone de toucher du réglage du pad.
 - Vu sur les captures, déjà là et hors de ce lot : en allemand le mot du coin « Schlag » finit par « … » ; à 200 % en anglais, 360 de large, le bouton d'enregistrement montre « Re / c… » ; couché à 130 % en allemand, ce bouton n'a plus de texte lisible ; les sous-titres « beim A… » et « on the wa… » des effets sont coupés ; couché à 200 % en allemand 752 × 336, « Drücken und halten » se réduit à « Dr » et le bouton d'enregistrement ne se voit pas. Comparés à la base : tous les textes autres que les noms, les mots du coin et la ligne des deux prises sont identiques, à la place près, sur les 12000 écrans joués.
 
 ## Rouge puis vert
 - Sur le code de la base : 6 tests, 5 échecs, chacun pour son défaut. Le sixième (`lyingDownAScrollShowsTheLineOfBothTakes`) était vert d'emblée : il accompagne PADC-01, il ne le prouve pas.
 - Avec la correction : 6 tests, 0 échec.
+- Après une première relecture, `noNameTouchesTheWordOfItsPad` refuse aussi un mot du coin absent d'un pad de 40 dp ou plus, un mot de moins de 10,5 dp de haut, et un mot coupé debout dans les langues où il était entier. Prouvé par deux sabotages retirés : mots effacés sous 90 dp de pad, mots mesurés dans le tiers de leur place ; les deux font échouer le test. Aucun code de l'appli changé depuis `cfd494f5`.
 
 ## Écrans regardés en entier
 Allemand 752 × 336 à 130 et 200 %, français 640 × 336 à 200 %, arabe 752 × 336 à 130 %, 360 × 672 à 130 % et 411 × 853 à 150 %, allemand 411 × 853 à 130 %, anglais 360 × 624 à 200 %. Aucune image de référence n'est commitée.
@@ -55,3 +59,4 @@ Allemand 752 × 336 à 130 et 200 %, français 640 × 336 à 200 %, arabe 752 ×
 ## Tests
 Sur `cfd494f5` : 1003 tests, 0 échec, 274 sautés (tous dans `PadLiveScreenshotTest` et `PadLiveSmallPhoneScreenshotTest`, comme au lot précédent) : les six classes `CaptureMatrix*`, tout `com.pocketstudio.app.padlive`, `Lot6PadKeptBandTest`, `StillPadsEverywhereTest`, `TalkBackNamesTest`, `A11yTargetsFixTest`.
 `garde-transverse.sh` : 48 classes, 754 tests, vert.
+Après le renforcement du test : `RepPadliveCoucheTest` rejoué, 6 tests, 0 échec.

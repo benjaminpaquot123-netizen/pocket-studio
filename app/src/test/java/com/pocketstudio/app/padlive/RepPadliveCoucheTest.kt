@@ -137,11 +137,15 @@ class RepPadliveCoucheTest {
             for (pad in 0 until PadLive.PAGE_SIZE) {
                 val name = texts["padlive_name_$pad"] ?: continue
                 val word = texts["padlive_word_$pad"]
-                // Only a pad too low for two texts, at 200 %, may leave its word (it had room for a « … » alone).
+                // Only a pad under 40 dp, too low for two texts, may leave its word (it had room for a « … » alone).
                 if (word == null) {
-                    if (p.text < 2f) problems += "$p pad $pad: no word"
+                    val high = compose.onNodeWithTag("padlive_pad_$pad", useUnmergedTree = true).fetchSemanticsNode().size.height / 1.5f
+                    if (high >= 40f) problems += "$p pad $pad: no word on $high dp"
                     continue
                 }
+                if (p.width < p.height && p.lang in WHOLE_WORDS[p.text].orEmpty() && cut(word)) problems += "$p pad $pad: « ${words(word)} » is cut"
+                // Without room a word does not end in « … », it gets tiny: never under the smallest this screen had before (10.7 dp).
+                if (word.size.height / 1.5f < 10.5f) problems += "$p pad $pad: « ${words(word)} » is ${word.size.height / 1.5f} dp high"
                 val over = word.positionInRoot.y + word.size.height - name.positionInRoot.y
                 if (over > 0.5f) problems += "$p pad $pad: « ${words(name)} » $over px over « ${words(word)} »"
             }
@@ -222,5 +226,11 @@ class RepPadliveCoucheTest {
 
     private companion object {
         val BIG = listOf(1.3f, 1.5f, 2f)
+
+        /** Standing up, the languages whose pad words were whole on every phone of the test: getting smaller must not cut them. */
+        val WHOLE_WORDS = mapOf(
+            1.3f to listOf(Lang.AR, Lang.EN, Lang.HI, Lang.KO, Lang.NL, Lang.ZH_CN),
+            1.5f to listOf(Lang.HI, Lang.KO, Lang.ZH_CN),
+        )
     }
 }

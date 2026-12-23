@@ -135,4 +135,13 @@ class C18t58MidiImportTest {
         assertEquals(32, p.drums.steps)
         assertEquals(setOf(16), p.drums.lanes[2].hits.keys)
     }
+
+    /** Hats played by hand on every step: the last one, a hair before the bar line, is not taken for a roll. */
+    @Test
+    fun aHandPlayedHitAfterOneOnTheLastStepIsKept() {
+        val hats = listOf(0, 360, 381).map { MidiNote(9, 42, it, 6, 100) }
+        val p = MidiFile.importInto(Project(), MidiFile.Content(hats, null))
+        assertEquals(32, p.drums.steps)
+        assertEquals(listOf(0, 15, 16), p.drums.lanes.flatMap { it.hits.keys }.sorted())
+    }
 }

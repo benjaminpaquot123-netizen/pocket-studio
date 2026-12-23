@@ -32,4 +32,27 @@ class C18t02MoteurTest {
         val (from, until) = heard(out)
         assertEquals("the whole second sung is kept", 1.0, until - from, 0.05)
     }
+
+    @Test
+    fun theVoiceAfterTheRedoneBarStaysAtItsPlace() {
+        // The voice starts on step 8 at 120 BPM (1 s); steps 0 to 12 (1.5 s) are sung again, softer.
+        val clip = com.pocketstudio.model.AudioClip("a.wav", "a", 1.0, start = 8, bpm = 120.0)
+        val out = AudioEdits.passage(flat(44_100, 44_100, 0.8f), com.pocketstudio.model.PunchIn(clip, 0, 12), flat(96_000, 48_000, 0.3f), 0, 120.0)
+        assertEquals(1.0, out.leadSeconds, 1e-6)
+        assertEquals("nothing longer than the bar and the voice", 2.0, out.pcm.seconds, 0.01)
+        assertEquals("sung again", 0.3f, out.pcm.data[48_000], 0.01f)
+        assertEquals("the voice kept", 0.8f, out.pcm.data[84_000], 0.01f)
+    }
+
+    @Test
+    fun aSoundAtAnotherRateKeepsItsLengthItsPitchAndItsLevel() {
+        fun sine(rate: Int) = Pcm(FloatArray(rate * 2) { i -> (0.5 * kotlin.math.sin(2 * Math.PI * 440 * (i / 2) / rate)).toFloat() }, 2, rate)
+        for ((from, to) in listOf(44_100 to 48_000, 48_000 to 44_100, 96_000 to 48_000)) {
+            val out = AudioEdits.resample(sine(from), to)
+            assertEquals(to, out.frames)
+            val want = sine(to)
+            val off = (2000 until out.data.size - 2000).maxOf { abs(out.data[it] - want.data[it]) }
+            org.junit.Assert.assertTrue("$from to $to: $off", off < 0.005f)
+        }
+    }
 }

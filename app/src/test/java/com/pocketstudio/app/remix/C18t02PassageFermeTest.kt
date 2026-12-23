@@ -136,6 +136,14 @@ class C18t02PassageFermeTest {
         assertEquals("seconds of voice on the track", whole.seconds, track.clip!!.seconds, 0.3)
     }
 
+    /** What was sung in that bar is in the voice, and the voice as it was is one touch away. */
+    @Test
+    fun whatWasJustSungIsInTheVoiceWhenTheProjectOpensAgain() {
+        val (whole, track) = leftWhile { vm, id -> vm.recordPunch(id, 1, 1) }
+        assertTrue("the voice with the bar sung again", track.clip!!.file != whole.file)
+        assertEquals("the voice before it", whole.file, track.previous?.file)
+    }
+
     /** Control: a plain new take cut short by the same closing is on its track, the one before in the takes. */
     @Test
     fun controlAPlainTakeLeftTheSameWayIsOnItsTrack() {

@@ -265,8 +265,11 @@ object PendingTakes {
 /** [takes] put on their tracks, in order; one a newer take came before is kept in the track's takes, never lost. */
 fun Project.withTakes(takes: List<PendingTake>): Project = takes.fold(this) { p, t -> p.withWaitingTake(t) }
 
-/** [take], read again as the project opens, on its track or in its takes. */
-fun Project.withWaitingTake(take: PendingTake): Project = withTake(take).withKeptTake(take)
+/**
+ * [take], read again as the project opens, on its track or in its takes. A few bars sung again
+ * ([PendingTake.punch]) never take the whole voice's place: on their own, they go to its takes.
+ */
+fun Project.withWaitingTake(take: PendingTake): Project = (if (take.punch == null) withTake(take) else this).withKeptTake(take)
 
 /**
  * The first take of audio track [track] (its clip, [file], replaced none): its volume set to

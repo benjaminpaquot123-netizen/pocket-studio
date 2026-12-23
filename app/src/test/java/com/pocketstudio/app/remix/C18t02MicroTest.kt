@@ -19,6 +19,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -197,5 +198,41 @@ class C18t02MicroTest {
         vm.recordPunch(id, 1, 1)
         punched(vm, id, first) { pass(300); vm.setAudioGain(id, 0.5f); assertEquals(0.5f, vm.audio(id).clip!!.gain) }
         assertEquals("the volume I set", 0.5f, vm.audio(id).clip!!.gain)
+    }
+
+    /** How loud [clip]'s sound is after the bar sung again (its first bar, 2 s of about 5), the fades left out. */
+    private fun loudness(clip: AudioClip): Float {
+        val pcm = com.pocketstudio.app.audio.FloatWav.read(File(File(store.folder(CurrentProject.get(app)), "samples"), clip.file))
+        return (pcm.data.size * 6 / 10 until pcm.data.size * 9 / 10).maxOf { i -> kotlin.math.abs(pcm.data[i]) }
+    }
+
+    private fun AudioTrack.allTakes() = listOfNotNull(clip) + otherTakes
+
+    /** C18-remix-110, its second road: the voice's own sound changes while the bars are being sung. */
+    @Test
+    fun aPassageGoesIntoTheVoiceNormalisedMeanwhile() {
+        val (vm, id) = sung()
+        val first = vm.audio(id).clip!!
+        vm.recordPunch(id, 1, 1)
+        vm.normalizeAudio(id)
+        punched(vm, id, first) { until("never normalised") { vm.audio(id).clip!!.file != first.file } }
+        until("the passage never came (${vm.notice.value})") { vm.audio(id).files() == 2 && !vm.takeSaving.value }
+        assertTrue("the voice stays normalised: ${loudness(vm.audio(id).clip!!)}", loudness(vm.audio(id).clip!!) > 0.8f)
+    }
+
+    /** The same, asked as the bars stop: whichever ends first, the passage plays and the normalised voice is there. */
+    @Test
+    fun aPassageIsKeptWhenNormaliserIsTouchedAsItStops() {
+        val (vm, id) = sung()
+        val first = vm.audio(id).clip!!
+        vm.recordPunch(id, 1, 1)
+        punched(vm, id, first) {
+            until("the bars were never sung") { (vm.audioRecording.value?.seconds ?: 0f) > 1.5f }
+            vm.normalizeAudio(id)
+            vm.stopAudioRecording()
+        }
+        until("the passage never came (${vm.notice.value})") { vm.audio(id).files() == 2 && !vm.takeSaving.value }
+        until("the normalised voice never came") { vm.audio(id).allTakes().any { loudness(it) > 0.8f } }
+        assertEquals("the voice with its bars, and the voice before", 2, vm.audio(id).files())
     }
 }

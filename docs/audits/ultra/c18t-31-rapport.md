@@ -72,15 +72,17 @@ chemin: Pad Live, noms des pads bas en gros texte | test: C18t31PadLiveCoucheTes
 
 - Rouge puis vert : 1fdd76a15, 9b5d5d8ab et 5e6f659d9 puis 06ce08a08. Une première relecture (sur 5c29f10a8) a trouvé un grave de ma main : les pads d'une perf, écrits juste après elle, effaçaient la question d'« Annuler ». Rejoué rouge, puis réparé dans 9db51831a, avec un pack d'un seul pad pris pour un geste à la main (F15PackUndoTest, rouge par ma faute, vert depuis).
 - Verts d'emblée (déjà faits) : C18-langues-04 debout (les tests cités de C18t31LanguesCoupesTest) ; couché, la preuve dans toutes les langues a trouvé 20 textes coupés à 780 × 336, réparés.
-- Sur 9db51831a : `*C18t31*`, les six `*CaptureMatrix*` et les anciens tests de Pad Live, 1083 tests, 278 sautés (captures de référence, comme avant), un seul rouge, nommé ci-dessous.
-- Sur 9db51831a : garde-transverse, 48 classes, 757 tests de l'appli, 0 rouge ; la partie langues est rouge pour le seul rouge hérité ci-dessous.
-- Écrans regardés en entier, non commités : français 360 × 780 à 100 %, 360 × 640 à 130 %, 411 × 610 à 200 %, néerlandais 360 × 780 en prise, arabe 411 × 852 à 150 % ; couché, allemand et français 780 × 336 à 100 %, français 640 × 336 à 130 %.
+- Une deuxième relecture (sur 2fb7de090) a mis en doute les téléphones couchés plus étroits. Mesuré : à 640 dp de large, jusqu'à 80 textes du bouton rouge coupés à taille normale. Rouge 7e30453f1, puis vert 93934be02 : 640 × 312, 640 × 336, 720 × 336 et 780 × 336, 14 langues, entiers. Le « ? » du bouton y laisse sa place ; ses mots passent dans le « ? » de la barre (#theRedButtonKeepsItsHelpInTheBar).
+- Sur 93934be02 : tout le paquet `padlive`, les `*CaptureMatrix*` et les classes d'ailleurs qui nomment Pad Live, 1383 tests, 3 rouges, tous nommés ci-dessous (un ancien test qui exige le défaut, deux hérités).
+- Sur 93934be02 : garde-transverse rejouée, 48 classes, 757 tests de l'appli, 0 rouge ; la partie langues est rouge pour le seul rouge hérité ci-dessous.
+- Écrans regardés en entier, non commités : français 360 × 780 à 100 %, 360 × 640 à 130 %, 411 × 610 à 200 %, néerlandais 360 × 780 en prise, arabe 411 × 852 à 150 % ; couché, allemand et français 780 × 336 à 100 %, français 640 × 336 à 130 % ; après 93934be02, couché à 100 %, français, allemand et arabe 640 × 336, portugais 720 × 336.
 
 Ancien test qui exige le défaut, **rouge avec ce lot** : `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` veut que la ligne des deux prises soit ABSENTE à 360 × 780 en texte à 130 %, soit le défaut du reste 1. Fichier hors liste, non modifié. Le remplacent : C18t31PadLiveCoucheTest#theLineOfBothTakesStaysStandingUp et #theLineDoesNotFlashWhilePlusFolds. Au chef de le faire retirer ou réécrire à l'entrée du lot, sinon la CI du paquet sera rouge.
 
 ## Rouges hérités, vus ou annoncés
 
 - `I18nCatalogTest.noTranslationIsLeftUnused` : 9 clés orphelines d'autres lots (home ×5, model « Ride (cymbale) », record « Enregistrer les boutons », padlive « Prêt : ça part à la mesure », ultra1_export « Enregistrer ce que je joue sur la 303 »).
+- `Oracles1215Test` (R5_p_g2_vide et R5_p_g10_vide, « timeline_screen » n'apparaît pas) : rejoué avec le code d'avant ce lot (9e356186d), mêmes 2 rouges ; déjà dits par c18t-13.
 - Aucun autre rouge hérité dans les classes jouées.
 
 ## Non prouvé, restes
@@ -91,4 +93,7 @@ Ancien test qui exige le défaut, **rouge avec ce lot** : `RepT17PadliveStillPad
 - Les mots du coin les plus longs (« vasthouden · 4 », « przytrzymaj · 4 ») descendent jusqu'à 5,5 sp : entiers, mais petits.
 - Coût non mesuré : la recherche de taille des noms (`hyphenStyle`, à partir de 130 %) se refait pendant le repli de « Plus ».
 - `PadLiveRoute.kt` est hors liste : le morceau arrive à l'écran par `reservedPages` ; un paramètre à lui serait plus franc.
+- Un second pack touché pendant que le premier se charge : le premier est posé sans offre « Annuler » (l'annulation reste sous « Plus »).
+- Les 12 s de l'offre « Annuler » d'un pack passent aussi pendant « Gros pads ».
+- Avec TalkBack, Filtre ou Roulement laissé allumé garde son panneau, qui dit encore « Lâche : tout revient ».
 - Aucune clé de traduction ajoutée ni laissée orpheline par ce lot (`c18t_31.json` n'existe pas).

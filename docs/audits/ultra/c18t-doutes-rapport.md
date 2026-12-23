@@ -16,3 +16,7 @@ Code testé : `ddcdae6119ab8c917058e1a718a624fdfd34ed0f` (`eq/base-c18t`). Rappo
 
 - Rouges : S01, S02 (kit sans grosse caisse), S04, S06, S09, S10, S11, S14, S16, S19 (seulement si la 128e partie est posée pendant la prise), S20 (toujours la première piste, même sans changer de piste), S25, S26, S28.
 - Vert : S12 (le bouton n'est pas dessiné tant que le son n'est pas prêt).
+
+## Miettes (soupçons d'écran : `C18tDoutesEcransTest`, témoins tous verts)
+
+- Rouges : S08 (la case 12 d'une boucle de 8 pas demande le pas 12), S15 (« Mesure 1 » lue, mesure 2 vidée), S22 (son trop court : seul le journal le sait), S23 (aucun mot sur la courbe), S29 (boucle du pad : case 2 allumée, case 0 entendue ; ligne des Notes sur la mesure 1, mesure 4 entendue).

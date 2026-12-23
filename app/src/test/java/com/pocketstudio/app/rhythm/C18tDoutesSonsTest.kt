@@ -617,4 +617,25 @@ class C18tDoutesSonsTest {
     fun controlS26_oneFileAloneIsTaken() {
         assertTrue(trackSounds(two = false).project.value.track(0).sampled.name!!.contains("premier"))
     }
+
+    // --- S22: « Calé au tempo » of a sound too short to be stretched ------------------------------------
+    // The recording engine here never stretches (NativeSample.stretched gives null): what the real one answers for a
+    // sound under about 60 ms at 124 BPM (measured apart with the app's own Signalsmith library).
+
+    @Test
+    fun s22_aSoundTooShortToFitSaysSo() {
+        val vm = withPad(loaded = true)
+        vm.editPadSample(null) { it.copy(fitBeats = 1) }
+        idle(2000)
+        assertEquals("the screen reads « Calé au tempo : 1 temps »", 1, vm.project.value.drums.lanes[0].sample!!.fitBeats)
+        assertTrue("the fit could not be done and nothing says so", vm.said() != null || vm.done.value != null)
+    }
+
+    @Test
+    fun controlS22_aFitThatFailsIsKnownToTheApp() {
+        val vm = withPad(loaded = true)
+        vm.editPadSample(null) { it.copy(fitBeats = 1) }
+        idle(2000)
+        assertTrue("the journal has it", "Calage au tempo impossible" in com.pocketstudio.app.report.AppLog.dump(200))
+    }
 }

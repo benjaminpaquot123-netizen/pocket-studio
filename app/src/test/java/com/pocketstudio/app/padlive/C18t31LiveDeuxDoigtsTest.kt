@@ -3,11 +3,13 @@ package com.pocketstudio.app.padlive
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.ui.PocketStudioTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -42,5 +44,23 @@ class C18t31LiveDeuxDoigtsTest {
     @Test
     fun theEchoAnswersTalkBack() = answers("padlive_fx_echo") { tell -> PadLiveActions(echo = tell) }
 
-
+    /** TalkBack's second double tap turns the effect off; and so does its button going away. */
+    @Test
+    fun theSecondDoubleTapAndTheBigPadsTurnTheEchoOff() {
+        val told = ArrayList<Boolean>()
+        compose.setContent { PocketStudioTheme { PadLiveScreen(ui, PadLiveActions(echo = { told += it }), clockOf = { -1 }, still = true) } }
+        fun tap() {
+            compose.onNodeWithTag("padlive_fx_echo").performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitForIdle()
+        }
+        tap()
+        tap()
+        assertEquals(listOf(true, false), told)
+        tap()
+        compose.onNodeWithTag("padlive_more").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_party_open").performClick()
+        compose.waitForIdle()
+        assertEquals("left on, then its button gone", listOf(true, false, true, false), told)
+    }
 }

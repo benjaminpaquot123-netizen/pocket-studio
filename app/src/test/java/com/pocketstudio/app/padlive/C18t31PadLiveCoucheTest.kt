@@ -188,6 +188,18 @@ class C18t31PadLiveCoucheTest {
         none("a name sliced", problems)
     }
 
+    /** The same for a long name of one word, as an imported sound has. */
+    @Test
+    @Config(qualifiers = "w920dp-h1040dp-420dpi")
+    fun noLongWordIsSlicedOnALowPad() {
+        val problems = ArrayList<String>()
+        val long = PadLive.placed(LivePads(), 0, List(8) { LiveClip("x.wav", listOf("kick_acid303loop", "Percussionloop", "Caisse claire")[it % 3], 4) })
+        onEach(phones(listOf("411x610", "411x706", "640x336"), listOf(1.3f, 1.5f, 2f), listOf(Lang.FR)), long) { p, texts ->
+            for ((tag, n) in texts.filterKeys { it.startsWith("padlive_name_") }) if (sliced(n)) problems += "$p $tag « ${words(n)} »"
+        }
+        none("a name sliced", problems)
+    }
+
     /** « Plus » folding: the line comes back once and stays, the pads only grow. */
     @Test
     @Config(qualifiers = "w360dp-h780dp-xxhdpi")

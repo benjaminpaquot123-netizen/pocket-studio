@@ -617,7 +617,7 @@ fun GuideCard(
         if (card.effects.isNotEmpty()) EffectsList(card.id, card.effects, listen, actions)
         if (reference != null && card.options.any { it.listen == "reference" }) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text(tr("Morceau : %s", reference), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                Text(tr("Morceau : %s", reference), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.weight(1f))
                 SmallAction(tr("Changer"), "guide_reference_change") { actions.pickReference() }
             }
         }
@@ -722,8 +722,8 @@ private fun WordLine(word: com.pocketstudio.model.learn.SoundWord, learn: com.po
             Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = tr("En savoir plus")) { learn.open(word.term) }
                 .padding(end = 10.dp, top = 6.dp, bottom = 6.dp),
         ) {
-            Text(tr("Le mot : %s", word.term), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(word.text, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(tr("Le mot : %s", word.term), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Neon.Cyan)
+            Text(word.text, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
     }
 }
@@ -855,7 +855,6 @@ private fun EffectsList(card: String, effects: List<GuideFxUi>, listen: GuideLis
                         Text(list.first().trackName.upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.Cyan)
                         Text(
                             list.joinToString(", ") { it.name }, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     }
                     Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = Neon.TextSecondary, modifier = Modifier.size(18.dp))
@@ -885,12 +884,12 @@ private fun EffectsList(card: String, effects: List<GuideFxUi>, listen: GuideLis
                     Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
                         Text(
                             fx.name + if (fx.off) " · " + tr("retiré") else "", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,
-                            color = if (fx.off) Neon.TextSecondary else Neon.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            color = if (fx.off) Neon.TextSecondary else Neon.TextPrimary,
                         )
                         when {
                             mine?.failed == true -> Text(tr("Écoute impossible ici."), style = MaterialTheme.typography.bodySmall, color = Neon.Amber)
                             mine != null && !mine.preparing -> Takes(mine)
-                            fx.why.isNotBlank() -> Text(fx.why, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            fx.why.isNotBlank() -> Text(fx.why, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                         }
                     }
                     SmallAction(if (fx.off) tr("Le remettre") else tr("Retirer"), "guide_fx_toggle_${fx.option}") { actions.apply(card, fx.option) }
@@ -955,7 +954,7 @@ private fun GuidePlan(stages: List<GuideStageUi>, current: String?, select: (Str
                     )
                     Text(
                         item.title + if (item.auto) " · " + tr("déjà en place") else "", style = MaterialTheme.typography.bodyMedium,
-                        color = if (here) Neon.Cyan else if (item.status.settled) Neon.TextSecondary else Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                        color = if (here) Neon.Cyan else if (item.status.settled) Neon.TextSecondary else Neon.TextPrimary,
                     )
                 }
             }

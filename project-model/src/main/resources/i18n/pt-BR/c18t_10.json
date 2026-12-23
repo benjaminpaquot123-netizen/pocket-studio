@@ -1,1 +1,6 @@
-{}
+{
+  "Supprimer le modèle ?": "Excluir o modelo?",
+  "Pour créer d'autres sons, il faudra le retélécharger (%s).": "Para criar outros sons, será preciso baixá-lo de novo (%s).",
+  "Jeter ce son ?": "Descartar este som?",
+  "S'il n'est posé ni sur un pad ni sur une piste, il sera perdu.": "Se ele não estiver em um pad nem em uma faixa, será perdido."
+}

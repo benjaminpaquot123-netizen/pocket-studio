@@ -40,6 +40,7 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
     var done by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<List<String>?>(null) }
     // Tour 7 lot 5 D2: the files under the menu, and whether the app came back on screen since (then, no app picked: « Pas envoyé »).
     var names by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<List<String>>(emptyList()) }
+    var paths by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<List<String>>(emptyList()) }
     // C18-fichiers-38: whether the files' copy went to the phone's Musique folder: only then are they in « Mes fichiers ».
     var copied by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(true) }
     var returned by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
@@ -66,6 +67,7 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
                 val now = rhythmVm.export.value
                 done = listOf(shareReadyText(files, now.savedInMusic)) + shareReportLines(now, simple)
                 names = files.map { it.name }
+                paths = files.map { it.path }
                 copied = now.savedInMusic
                 returned = false
             }
@@ -82,7 +84,9 @@ fun ShareSongProgress(rhythmVm: RhythmViewModel, wav: Boolean = false, simple: B
     if (export.sharing) ShareProgressDialog(export, cancel = rhythmVm::cancelExport, dismiss = rhythmVm::dismissShare, wav = wav)
     else done?.let { lines ->
         val (title, said) = shareBack(lines, names, returned, picked, copied)
-        ShareBilanDialog(said, dismiss = { done = null }, seeFiles = if (copied) ({ done = null; files = true }) else null, title = title)
+        ShareBilanDialog(said, dismiss = { done = null }, seeFiles = if (copied) ({ done = null; files = true }) else null, title = title,
+            // Not copied: the share menu is the only way to keep the file, so the window opens it again.
+            shareAgain = if (copied) null else ({ if (again(paths.map { java.io.File(it) })) returned = false }))
     }
     if (files) MyExportsDialog { files = false }
 }
@@ -124,7 +128,7 @@ internal fun rememberFileShare(title: String, redoLabel: String, redo: (List<jav
 /**
  * « C'est prêt » after « Partager »: the file, then its report in numbers (audit ultra round 1, n° 15). It opens once
  * Android's share menu is up and waits under it: it is what one finds when coming back. [seeFiles]: « Voir mes fichiers »
- * beside OK (null: not offered), the way to the file just made.
+ * beside OK (null: not offered), the way to the file just made. [shareAgain]: « Partager » in its place, for a file whose copy failed.
  */
 @Composable
 internal fun ShareBilanDialog(lines: List<String>, dismiss: () -> Unit, seeFiles: (() -> Unit)? = null, title: String = tr("C'est prêt"), shareAgain: (() -> Unit)? = null) {
@@ -140,7 +144,8 @@ internal fun ShareBilanDialog(lines: List<String>, dismiss: () -> Unit, seeFiles
             }
         },
         confirmButton = { TextButton(onClick = dismiss, modifier = Modifier.testTag("share_bilan_ok")) { Text(tr("OK")) } },
-        dismissButton = seeFiles?.let { see -> { TextButton(onClick = see, modifier = Modifier.testTag("share_bilan_files")) { Text(tr("Voir mes fichiers")) } } },
+        dismissButton = seeFiles?.let { see -> { TextButton(onClick = see, modifier = Modifier.testTag("share_bilan_files")) { Text(tr("Voir mes fichiers")) } } }
+            ?: shareAgain?.let { share -> { TextButton(onClick = share, modifier = Modifier.testTag("share_bilan_again")) { Text(tr("Partager")) } } },
     )
 }
 

@@ -75,12 +75,13 @@ object ShareSong {
         return clean.isEmpty() || NUMBERED.matches(clean) || clean in TEMPLATE_NAMES || clean.replace(COUNT, "") in TEMPLATE_NAMES
     }
 
-    /** What the « Nomme ton morceau » field starts with: the style's name is a fine start, a number is not. */
+    /**
+     * What the « Nomme ton morceau » field starts with: the style's name is a fine start, « Mon projet 3 » is not.
+     * « House 2 » keeps its number: under « House », « Mes fichiers » would take two songs for two versions of one.
+     */
     fun suggestedName(name: String): String {
         val clean = name.trim()
         if (clean.isEmpty() || NUMBERED.matches(clean)) return tr("Mon morceau")
-        val own = clean.replace(COUNT, "").takeIf { clean !in TEMPLATE_NAMES && it in TEMPLATE_NAMES } ?: clean
-        return own.take(ProjectCatalog.MAX_NAME)
-
+        return clean.take(ProjectCatalog.MAX_NAME)
     }
 }

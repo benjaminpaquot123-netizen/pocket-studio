@@ -38,16 +38,18 @@ chemin: Gamme, Mettre les notes dans la gamme | test: C18t18RollTest#theNotesPut
 chemin: Piano roll, Supprimer | test: C18t18RollTest#deleteIsInSightAsSoonAsANoteIsChosen
 chemin: Piano roll, Supprimer (petit téléphone) | test: C18t18RollTest#deleteIsInSightOnASmallPhone
 
-corrige: C18-notes-02 | gravité: gêne
-corrige: C18-notes-03 | gravité: gêne
-corrige: C18-notes-04 | gravité: gêne
-corrige: C18-notes-05 | gravité: gêne
-corrige: V1-013 | gravité: gêne
-corrige: V1-014 | gravité: gêne
-corrige: C18-langues-26 | gravité: gêne
-corrige: C18-notes-06 | gravité: détail
-corrige: C18-notes-07 | gravité: détail
-corrige: V1-145 | gravité: détail
-corrige: V1-207 | gravité: détail
-corrige: V1-208 | gravité: détail
-corrige: V1-247 | gravité: détail
+Dans les lignes suivantes, « gêne » du tri = moyen et « détail » = mineur (mots admis par le portail).
+
+corrige: C18-notes-02 | gravité: moyen
+corrige: C18-notes-03 | gravité: moyen
+corrige: C18-notes-04 | gravité: moyen
+corrige: C18-notes-05 | gravité: moyen
+corrige: V1-013 | gravité: moyen
+corrige: V1-014 | gravité: moyen
+corrige: C18-langues-26 | gravité: moyen
+corrige: C18-notes-06 | gravité: mineur
+corrige: C18-notes-07 | gravité: mineur
+corrige: V1-145 | gravité: mineur
+corrige: V1-207 | gravité: mineur
+corrige: V1-208 | gravité: mineur
+corrige: V1-247 | gravité: mineur

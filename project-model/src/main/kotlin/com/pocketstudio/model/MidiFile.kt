@@ -97,7 +97,7 @@ object MidiFile {
         } + drums.filter { it.is808 }.groupBy { it.lane }.toSortedMap().entries.mapIndexed { i, (lane, line) ->
             // Channels 11 to 16 (index 10..15), which no track takes; past six 808 pads, the last is shared.
             val channel = minOf(DRUM_CHANNEL + 1 + i, 15)
-            noteTrack(project.padVoices.getValue(lane).name, channel, BASS_PROGRAM, line808(project, lane, line))
+            noteTrack(project.padVoices.getValue(lane).name, channel, BASS_PROGRAM, line808(project, lane, line, at))
         } + noteTrack(tr("Batterie"), DRUM_CHANNEL, null, drums.filterNot { it.is808 }.map { h ->
             MidiNote(DRUM_CHANNEL, PAD_NOTES[h.lane], h.start, h.length, h.velocity)
         })
@@ -216,14 +216,14 @@ object MidiFile {
      * The 808 line of the pad [lane] as notes: its tune (the engine's own when not set) and each
      * hit's semitones, one note at a time, held as long as the voice rings.
      */
-    private fun line808(project: Project, lane: Int, hits: List<PadHit>): List<MidiNote> {
+    private fun line808(project: Project, lane: Int, hits: List<PadHit>, end: Int): List<MidiNote> {
         val voice = project.padVoices.getValue(lane)
         val tune = voice.param(PadVoice.TUNE) ?: DEFAULT_808_TUNE
         val rings = ((voice.param(PadVoice.DECAY) ?: DEFAULT_808_DECAY) * PPQ * project.tempoBpm / 60).roundToInt().coerceAtLeast(1)
         // Two hits moved onto one tick: the later one is heard, as in the engine.
         val line = hits.sortedBy { it.start }.associateBy { it.start }.values.toList()
         return line.mapIndexed { i, h ->
-            val length = minOf(rings, (line.getOrNull(i + 1)?.start ?: Int.MAX_VALUE) - h.start)
+            val length = minOf(rings, (line.getOrNull(i + 1)?.start ?: end) - h.start).coerceAtLeast(1)
             MidiNote(0, (tune + h.pitch).coerceIn(12f, 72f).roundToInt(), h.start, length, h.velocity)
         }
     }
@@ -442,7 +442,7 @@ object MidiFile {
     /** How early a hit still counts as played on the bar line: under a quarter of a step. */
     private const val HAIR_TICKS = NoteClip.TICKS_PER_STEP / 4 - 1
 
-    /** Two hits of one pad this close are a roll's: half a step, the gap of the slowest one (two hits in a step). */
+    /** Two hits of one pad this close are a roll's: half a step, the gap of two even hits in one step. */
     private const val ROLL_GAP_TICKS = NoteClip.TICKS_PER_STEP / 2
 
     /** The pad playing a GM drum note: its own one, else the closest family (kick, snare, hats…). */

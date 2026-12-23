@@ -3650,7 +3650,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (before === now || _loopPart.value || !_followSong.value || !songPlaying()) return
         if (_recording.value || _audioRecording.value != null || _take.value.running) return
         // C18-rythme-389: a stroke on a « Par partie » curve is such an edit; a knob's gesture being recorded is not.
-        if (!editedShownScene(before, now, curves = now !== gestureProject)) return
+        if (!editedShownScene(before, now, curves = !gestureOn)) return
         _loopArmedBySelf.value = true
         setLoopPart(true)
     }
@@ -4226,10 +4226,22 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun sendSongPlaces() {
         lengthsSent = lengthsOf(project.value)
         if (!NativeEngine.isAvailable) return
+        placesJob?.cancel()
         // A part taken out of the song plays to its end: the voices moved onto its time would sound over it.
-        if (removedPlaying != null) placesWait = true else pushPlaces()
+        placesWait = removedPlaying != null
         if (songPlaying()) stageSongPart()
+        if (placesWait || removedPlaying != null) return
+        if (!songMarked) { pushPlaces(); return }
+        // The voice heard would jump if its place moved before the engine's: both together, once the mark has landed.
+        val swaps = NativeEngine.sceneSwaps()
+        val until = NativeEngine.transportStep() + SONG_MARK_AHEAD
+        placesJob = viewModelScope.launch {
+            while (songMarked && _transport.value.playing && NativeEngine.sceneSwaps() == swaps && NativeEngine.transportStep() < until) kotlinx.coroutines.delay(5)
+            pushPlaces()
+        }
     }
+
+    private var placesJob: kotlinx.coroutines.Job? = null
 
     /** The lengths (scenes, song parts) the engine's places were last sent for. */
     private var lengthsSent: List<List<Int>>? = null
@@ -4265,7 +4277,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val ui = _sessionUi.value
         val p = project.value
         val part = p.song.getOrNull(ui.songIndex) ?: return
-        if (ui.removed != null || !_transport.value.playing || !NativeEngine.isAvailable || _take.value.running) return
+        if (ui.removed != null || !_transport.value.playing || !NativeEngine.isAvailable || _take.value.running || _audioRecording.value != null) return
         fun read() = listOf(NativeEngine.sceneSwaps(), NativeEngine.transportStep(), NativeEngine.absoluteStep(), NativeEngine.songStep())
         // The audio thread writes them one by one: the same twice, or left to the next change.
         val now = read()
@@ -4581,6 +4593,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         restageJob?.cancel()
         restageJob = viewModelScope.launch {
             kotlinx.coroutines.delay(150)  // one resend after a burst of edits
+            // Swapped, not seen yet by the 40 ms watch: sent now, it would play twice.
+            if (somethingWaits() && NativeEngine.sceneSwaps() != swapsSeen) {
+                swapsSeen = NativeEngine.sceneSwaps()
+                onSceneSwapped()
+                return@launch
+            }
             val ui = _sessionUi.value
             if (somethingWaits() && waitingAsItShouldBe(ui) != waitingSent) restageWaiting(ui)
         }
@@ -6988,13 +7006,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** C18-rythme-389: the project as the last recorded gesture left it: a gesture is a take, it never loops the part. */
-    private var gestureProject: Project? = null
+    /** C18-rythme-389: a gesture is being written (its edits are seen inside it): it is a take, it never loops the part. */
+    private var gestureOn = false
 
     private fun recordAutomation(target: AutoTarget, value: Float) {
         if (!_automationRecord.value || !_transport.value.playing || !NativeEngine.isAvailable || !target.isValid) return
-        recordGesture(target, value, NativeEngine.currentStep(), NativeEngine.songStep())
-        gestureProject = project.value
+        gestureOn = true
+        try { recordGesture(target, value, NativeEngine.currentStep(), NativeEngine.songStep()) } finally { gestureOn = false }
     }
 
     /**

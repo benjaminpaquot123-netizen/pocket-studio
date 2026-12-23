@@ -10,6 +10,9 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadLiveSet
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,12 +33,16 @@ class C18t15ExampleTest {
     }
 
     /** « Défi », « Écouter »: what the player gets for « coup » pads whose files are at [rate]. */
-    private fun example(rate: Int): Pcm? {
+    private fun example(rate: Int, data: FloatArray = FloatArray(rate / 4) { 0.5f }, channels: Int = 1): Pcm? {
         val vm = RhythmViewModel(app)
         vm.livePadsSoundingForTest = emptySet()
         vm.padLive.toggleForTest = {}
+        // A project that opens puts aside, in the background, the sounds nothing uses: over before this one is written.
+        val opened = CoroutineScope(Dispatchers.Main).launch { vm.awaitSoundsLoadedForTest() }
+        waitFor { opened.isCompleted }
+        assertTrue("control: the project is open", opened.isCompleted)
         vm.padSamples.fileOf("h.wav").parentFile?.mkdirs()
-        FloatWav.write(vm.padSamples.fileOf("h.wav"), Pcm(FloatArray(rate / 4) { 0.5f }, 1, rate))
+        FloatWav.write(vm.padSamples.fileOf("h.wav"), Pcm(data, channels, rate))
         vm.session.edit { p ->
             p.copy(tempoBpm = 100.0, padLive = PadLiveSet(home = true), live = PadLive.newProject().live.withAt(8, LiveClip("h.wav", "Klaxon", 1, oneShot = true)))
         }
@@ -68,5 +75,13 @@ class C18t15ExampleTest {
         fun heard(rate: Int): Int = example(rate)!!.let { p -> (0 until p.frames).indexOfFirst { p.data[it * 2] < 0.1f } }
         val usual = heard(48_000)
         for (rate in listOf(22_050, 44_100, 96_000)) assertTrue("$rate Hz: ${heard(rate)} for $usual", kotlin.math.abs(heard(rate) - usual) <= 2)
+    }
+
+    /** A stereo sound keeps its two sides. */
+    @Test
+    fun aConvertedStereoSoundKeepsItsSides() {
+        val p = example(44_100, FloatArray(44_100 / 2) { if (it % 2 == 0) 0.5f else 0f }, 2)!!
+        assertTrue("left heard", (0 until p.frames).any { p.data[it * 2] > 0.1f })
+        assertTrue("right silent", (0 until p.frames).all { kotlin.math.abs(p.data[it * 2 + 1]) < 0.001f })
     }
 }

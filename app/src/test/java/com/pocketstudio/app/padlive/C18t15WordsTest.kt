@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ApplicationProvider
@@ -65,8 +66,8 @@ class C18t15WordsTest {
     @Test
     fun aPageWithoutHitsSaysWhatToDoAt130() = assertEquals(emptySet<String>(), cut(1.3f, challenge = ChallengeUi.NoShots) { it.startsWith("Il faut des pads") })
 
-    /** What [LayoutScan] reads as too pale (WCAG AA) in the challenge once played, wrong hits included. */
-    private fun paleInTheResult(): List<String> {
+    /** What [LayoutScan] reads as too pale (WCAG AA) in the challenge once played, among the texts with one of [words]. */
+    private fun paleInTheResult(vararg words: String): List<String> {
         val c = PadChallenge.Challenge(1, "Boum boum", 100.0, List(4) { PadChallenge.Hit(it + 4, it.toDouble()) })
         val ui = PadLiveUi(
             PadLive.placed(LivePads(), 0, LiveStarter.PADS.map { p -> LiveClip("x.wav", p.name, if (p.oneShot) 1 else p.beats, p.oneShot, p.gain) }),
@@ -74,19 +75,16 @@ class C18t15WordsTest {
             challenge = ChallengeUi.Done(c, PadChallenge.score(c, c.hits.dropLast(1).map { PadChallenge.Tap(it.pad, (it.beat * c.beatMs).toLong()) })),
         )
         compose.setContent { PocketStudioTheme { PadLiveScreen(ui, PadLiveActions(), clockOf = { 0 }, record = { RecordButton(TakeUi.Ready) {} }, still = true) } }
-        return pale()
-    }
-
-    private fun pale(): List<String> {
         compose.waitForIdle()
+        for (w in words) check(compose.onAllNodes(hasText(w, substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) { "« $w » is on the screen" }
         val density = ApplicationProvider.getApplicationContext<Context>().resources.displayMetrics.density
-        return LayoutScan.scan(compose, density, setOf(LayoutScan.Kind.CONTRAST)).map { it.toString() }
+        return LayoutScan.scan(compose, density, setOf(LayoutScan.Kind.CONTRAST)).map { it.toString() }.filter { found -> words.any { it in found } }
     }
 
     @Test
-    fun theHitToSeeAgainIsReadable() = assertEquals(emptyList<String>(), paleInTheResult().filter { "revoir" in it })
+    fun theHitToSeeAgainIsReadable() = assertEquals(emptyList<String>(), paleInTheResult("revoir"))
 
     /** Witness: the line above it, on the same card. */
     @Test
-    fun theResultIsReadable() = assertEquals(emptyList<String>(), paleInTheResult().filter { "Bravo" in it || "trop" in it })
+    fun theResultIsReadable() = assertEquals(emptyList<String>(), paleInTheResult("Bravo"))
 }

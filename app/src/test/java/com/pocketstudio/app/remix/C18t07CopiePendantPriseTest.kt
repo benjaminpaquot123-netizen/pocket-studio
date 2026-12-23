@@ -178,7 +178,7 @@ class C18t07CopiePendantPriseTest {
     @Test
     fun control_theZipMadeAfterTheTakeHasTheVoice() = zipped(finished = true)
 
-    /** The copy leaves the take going: it lands on the open song when it stops. */
+    /** The copy stops the take and keeps it: the open song has the voice too. */
     @Test
     fun control_theOpenSongKeepsTheVoice() {
         sungThen(false, "Dupliquer")

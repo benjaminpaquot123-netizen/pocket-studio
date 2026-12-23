@@ -142,4 +142,58 @@ class C18t07StockagePleinTest {
         assertTrue("Pad Live is open on « ${h.vm.project.value.name} », while it said: ${ShadowToast.getTextOfLatestToast()}",
             !j.exists("padlive") || h.vm.projectId != mine)
     }
+
+    /** A « Live » already there, as Pad Live makes it; the list of songs read again. Gives its id. */
+    private fun aLive(name: String? = null, modified: Long? = null): String {
+        val live = com.pocketstudio.model.PadLive.newProject()
+        val id = projectCatalog(h.app).create(if (name == null) live else live.copy(name = name))
+        if (modified != null) projectFolder(id).listFiles()!!.filter { it.isFile }.forEach { it.setLastModified(modified) }
+        return id
+    }
+
+    private fun projectFolder(id: String) = java.io.File(h.app.filesDir, "projects/$id")
+
+    private fun listRead() {
+        val songs = ViewModelProvider(compose.activity)[ProjectsViewModel::class.java]
+        songs.refresh()
+        val end = System.currentTimeMillis() + 15_000
+        while (songs.state.value.projects.none { it.padLive }) { check(System.currentTimeMillis() < end) { "the list never showed Live" }; j.idle(50) }
+    }
+
+    /** « Live » is there already, but my song cannot be saved: Pad Live must not open on my song, and it is said. */
+    @Test
+    fun padLiveNeverOpensOnMySongThatCannotBeSaved() {
+        h.start(launchChoice = true); modeKnown()
+        val mine = h.vm.projectId
+        j.await("launch_padlive", 30_000)
+        aLive(); listRead()
+        kotlinx.coroutines.runBlocking { h.vm.flushNow() }
+        // The song's folder cannot be written any more.
+        projectFolder(mine).deleteRecursively(); projectFolder(mine).writeText("full")
+        h.vm.setTempo(h.vm.project.value.tempoBpm + 7)
+        j.tap("launch_padlive")
+        val end = System.currentTimeMillis() + 15_000
+        while (ShadowToast.getTextOfLatestToast()?.contains("n'a pas pu être sauvegardé") != true) {
+            check(System.currentTimeMillis() < end) { "nothing said: ${ShadowToast.getTextOfLatestToast()}" }; j.idle(50)
+        }
+        j.idle(1500)
+        assertTrue("Pad Live is open on « ${h.vm.project.value.name} »", !j.exists("padlive"))
+        assertTrue("the home screen is still there", j.exists("launch"))
+    }
+
+    /** A copy of « Live » made before copies became ordinary songs, touched last: Pad Live still opens its own « Live ». */
+    @Test
+    fun padLiveOpensItsLiveRatherThanAnOldCopyOfIt() {
+        h.start(launchChoice = true); modeKnown()
+        j.await("launch_padlive", 30_000)
+        val now = System.currentTimeMillis()
+        val live = aLive(modified = now - 3_600_000)
+        val copy = aLive(name = "Live (copie)", modified = now - 60_000)
+        listRead()
+        j.tap("launch_padlive")
+        val end = System.currentTimeMillis() + 15_000
+        val open = { com.pocketstudio.app.projects.CurrentProject.get(h.app) }
+        while (open() != live && open() != copy) { check(System.currentTimeMillis() < end) { "nothing opened" }; j.idle(50) }
+        assertTrue("Pad Live opened the old copy", open() == live)
+    }
 }

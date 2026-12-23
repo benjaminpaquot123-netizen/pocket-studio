@@ -143,7 +143,7 @@ class C18t31PadLiveCoucheTest {
     @Test
     fun theRecordButtonAndItsEndAreWholeInEveryLanguage() {
         val problems = ArrayList<String>()
-        val places = listOf("360x640", "360x688", "360x780", "780x336", "720x336", "640x336", "640x312").flatMap { size -> Lang.entries.map { size to it } }
+        val places = listOf("360x640", "360x688", "360x780", "820x336", "802x336", "780x336", "761x336", "740x336", "720x336", "640x336", "640x312").flatMap { size -> Lang.entries.map { size to it } }
         var now by mutableStateOf<Pair<Pair<String, Lang>, PlayedTakeUi>>(places.first() to PlayedTakeUi.Ready)
         compose.setContent {
             val (place, played) = now
@@ -156,11 +156,15 @@ class C18t31PadLiveCoucheTest {
                 }
             }
         }
-        for (place in places) for (played in listOf(PlayedTakeUi.Ready, PlayedTakeUi.Armed, PlayedTakeUi.Recording(12), PlayedTakeUi.Ending)) {
+        for (open in listOf(false, true)) for (place in places) for (played in listOf(PlayedTakeUi.Ready, PlayedTakeUi.Armed, PlayedTakeUi.Recording(12), PlayedTakeUi.Ending)) {
             now = place to played
             compose.waitForIdle()
+            if (open && compose.onAllNodesWithTag("padlive_more_dots", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) {
+                compose.onNodeWithTag("padlive_more").performClick()
+                compose.waitForIdle()
+            }
             val said = compose.onNodeWithTag("padlive_played_words", useUnmergedTree = true).fetchSemanticsNode()
-            if (cut(said)) problems += "$place « ${words(said)} »"
+            if (cut(said)) problems += "$place « ${words(said)} »${if (open) " with « Plus » open" else ""}"
         }
         none("the red button cut", problems)
     }
@@ -174,10 +178,10 @@ class C18t31PadLiveCoucheTest {
         }
         val own = "help_" + com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED.term
         val about = androidx.compose.ui.test.SemanticsMatcher("helps with the red button") { com.pocketstudio.ui.HelpAbout in it.config && "padlive_played" in it.config[com.pocketstudio.ui.HelpAbout] }
-        for (w in listOf(640, 720, 780)) {
+        for (w in listOf(640, 761, 820)) {
             width = w
             compose.waitForIdle()
-            compose.onAllNodesWithTag(own).assertCountEquals(if (w < 780) 0 else 1)
+            compose.onAllNodesWithTag(own).assertCountEquals(if (w < 820) 0 else 1)
             compose.onAllNodes(about).assertCountEquals(1)
         }
         width = 640

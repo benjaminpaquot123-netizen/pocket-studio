@@ -11,3 +11,8 @@ Code testé : `ddcdae6119ab8c917058e1a718a624fdfd34ed0f` (`eq/base-c18t`). Rappo
 - V1-030 : `sound_chooser_close` [407,78,516,138] puis `done_undo` [398,84,516,144] : même place.
 - V1-194 : `part_bars_*` : « 16 mes » sans sa fin à 130 % sur 392 dp (tuto acid techno, chapitre 7).
 - V1-216 : « Streaming » touché, couché : formats et « Partager » sortent de l'écran.
+
+## Miettes (soupçons sonores : `C18tDoutesSonsTest`, `C18tDoutesModelTest`, témoins tous verts)
+
+- Rouges : S01, S02 (kit sans grosse caisse), S04, S06, S09, S10, S11, S14, S16, S19 (seulement si la 128e partie est posée pendant la prise), S20 (toujours la première piste, même sans changer de piste), S25, S26, S28.
+- Vert : S12 (le bouton n'est pas dessiné tant que le son n'est pas prêt).

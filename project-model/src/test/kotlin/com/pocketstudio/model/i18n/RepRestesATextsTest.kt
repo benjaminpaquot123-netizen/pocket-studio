@@ -17,7 +17,7 @@ class RepRestesATextsTest {
     fun aPackIsOptionalInJapaneseNotToBeDownloadedSomeDay() {
         val keys = listOf(
             "Plus de sons %s : %s (%s), à télécharger seulement si tu veux.",
-            "Plus de sons %s : un pack de %d sons (%s), à télécharger seulement si tu veux.",
+            "Plus de sons %1\$s : un pack de %2\$s (%3\$s), à télécharger seulement si tu veux.",
             "À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place.",
             "Une collection de sons pour un style (techno, UK garage, trap…), une machine célèbre (TR-808, Juno, DX7…) ou des sons actuels. À télécharger seulement si tu veux, et à supprimer quand tu veux.",
         )

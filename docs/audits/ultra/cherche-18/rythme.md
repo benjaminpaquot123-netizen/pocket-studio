@@ -3439,6 +3439,38 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : À 200 favoris, ☆ sur un son de plus n'efface aucun ancien favori sans le dire.
 - Test rouge : `Cherche18RythmeFavorisPleinsTest#aStarOnAFullListErasesNoOldFavourite` ; témoin `#control_oneMoreStarErasesNoneOfTheOthers`.
 
+### C18-rythme-434 (gêne) « Annuler » ou « Rétablir » peut montrer la première piste déjà supprimée
+- Écran : Clavier et Mes pistes.
+- Gestes : Trois pistes. Au choix : supprimer la première, « + Piste », puis Annuler ; ou supprimer la première, Annuler, la toucher, puis Rétablir ; ou supprimer la première, dupliquer une autre, puis Annuler.
+- Vu : L'écran reste sur une piste qui n'est plus dans la liste : vide, aucune pastille allumée, alors que d'autres pistes existent.
+- Cause : `pushTracks` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1322-1325`) retombe toujours sur la piste 0 quand la piste montrée n'existe plus, sans regarder `firstTrackDeleted` (`project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt:185`). Même symptôme que C18-rythme-72, mais 72 ne vise que `removeTrack` : le réparer seul laisse ces trois chemins ouverts.
+- Acceptation : Après Annuler ou Rétablir, la piste montrée est toujours une piste de la liste.
+- Tests rouges : ['`Cherche18RythmePisteFantomeTest#undoingAnAddedTrackNeverShowsTheDeletedFirstTrack`', '`Cherche18RythmePisteFantomeTest#redoingTheDeletionNeverShowsTheDeletedFirstTrack`', '`Cherche18RythmePisteFantomeTest#undoingADuplicateNeverShowsTheDeletedFirstTrack`']
+
+### C18-rythme-435 (détail) Un projet dont un son a disparu ou est abîmé s'ouvre sans un mot
+- Écran : Rythme, à l'ouverture d'un projet.
+- Gestes : Ouvrir un projet dont le fichier d'un son de pad n'est plus lisible sur le téléphone (fichier perdu ou abîmé ; un .zip importé, lui, retire la référence et le dit).
+- Vu : Le pad garde le nom « Mon clap », mais son son n'est pas chargé et rien n'est dit.
+- Cause : `PadSamples.loadAll` (`app/src/main/java/com/pocketstudio/app/rhythm/PadSamples.kt:78-82`) n'écrit l'échec que dans le journal, et `loadPadSamples` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8335-8359`) ne compare pas les sons demandés aux sons chargés.
+- Acceptation : À l'ouverture, un message nomme le son qui n'a pas pu être lu.
+- Test rouge : ['`Cherche18RythmeSonIllisibleTest#openingAProjectWithAMissingSoundSaysSo`']
+
+### C18-rythme-436 (détail) Un kit de pack dont un son est illisible dit « Fait » et retire mon son du pad
+- Écran : Rythme, « Kit ▾ », un pack téléchargé.
+- Gestes : Mettre son propre son sur la caisse claire, puis choisir comme kit un pack dont le fichier de caisse claire est abîmé.
+- Vu : « Fait : kit … sur les 16 pads », mais la caisse claire n'a ni le son du pack ni le mien.
+- Cause : `loadPackKit` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:8013-8048`) saute le son illisible (`?: continue`) sans le compter, puis `putKit` vide les pads sans son. `importPack` dit, lui, combien de fichiers ont été ignorés.
+- Acceptation : Quand un son du pack n'a pas pu être lu, le message le dit.
+- Test rouge : ['`Cherche18RythmeSonIllisibleTest#aPackKitWithAnUnreadableSoundDoesNotTakeMineAwaySilently`']
+
+### C18-rythme-437 (détail) Un fichier qui n'est pas un .zip est annoncé comme un pack sans son
+- Écran : Rythme, import d'un pack .zip.
+- Gestes : Importer un pack et choisir un fichier qui n'est pas une archive (téléchargement raté, par exemple).
+- Vu : « Aucun son dans ce .zip (MP3, WAV, FLAC, M4A, OGG). » au lieu de « Ce fichier n'est pas un .zip lisible. », message qui existe déjà.
+- Cause : `ZipPack.extractAudio` (`app/src/main/java/com/pocketstudio/app/rhythm/ZipPack.kt:41-46`) avale l'erreur et relit en continu ; sur un fichier quelconque, cette lecture s'arrête aussitôt sans erreur. La relecture en continu est voulue pour une archive à la fin abîmée : la garder.
+- Acceptation : Un fichier qui n'est pas une archive est annoncé comme tel ; une vraie archive sans son garde « Aucun son ».
+- Test rouge : ['`Cherche18RythmeSonIllisibleTest#aFileThatIsNoZipIsSaidSo`']
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3494,4 +3526,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 266 gênes, 135 détails, 22 soupçons
+Total : 27 graves, 267 gênes, 138 détails, 22 soupçons

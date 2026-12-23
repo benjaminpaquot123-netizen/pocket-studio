@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.settings.KeyLayout
 import com.pocketstudio.app.settings.SettingsStore
+import com.pocketstudio.app.tuto.TutoHints
 import com.pocketstudio.model.Harmony
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Note
@@ -65,12 +66,17 @@ class C18t48NotesTest {
     val named = TestName()
 
     @After
-    fun tidy() = SettingsStore.forgetForTests()
+    fun tidy() {
+        SettingsStore.forgetForTests()
+        TutoHints.active = false
+        TutoHints.step = null
+    }
 
     private val t = NoteClip.TICKS_PER_STEP
     private val low = Note(0, t, 60)
     private var clips by mutableStateOf(mapOf(0 to NoteClip(16, listOf(low, Note(4 * t, 2 * t, 72)))))
     private var track by mutableIntStateOf(0)
+    private var hints by mutableStateOf<List<Note>>(emptyList())
     private var harmony by mutableStateOf(Harmony())
     private var undoKeys = mutableListOf<String?>()
     private val clip get() = clips.getValue(track)
@@ -101,7 +107,7 @@ class C18t48NotesTest {
                 Column(Modifier.fillMaxSize().padding(top = 56.dp, bottom = 120.dp)) {
                     SynthScreen(
                         Project().synth, 4, SynthActions(),
-                        notes = NotesUi(clip, emptyList(), -1, actions, harmony),
+                        notes = NotesUi(clip, emptyList(), -1, actions, harmony, hints = hints),
                         startWithNotes = withNotes,
                         tracks = if (tracks.isEmpty()) null else TracksUi(tracks, track, select = { track = it }),
                     )
@@ -216,6 +222,44 @@ class C18t48NotesTest {
         assertTrue("louder again: ${clip.notes.last().velocity}", clip.notes.last().velocity > 0.8f)
         assertEquals("one undo for the whole setting", 1, undoKeys.distinct().size)
         assertTrue("an undo of its own", undoKeys.first() != null)
+    }
+
+    /** From the lot's review: a first note held stays chosen; the menu of the next one sets that one alone. */
+    @Test
+    fun theStrengthOfASecondNoteHeldLeavesTheFirstOne() {
+        val first = Note(0, 2 * t, 74)
+        clips = mapOf(0 to NoteClip(16, listOf(first, Note(6 * t, 2 * t, 72))))
+        screen()
+        holdFinger(first)
+        compose.onNodeWithTag("roll_note_menu").assertIsDisplayed()
+        androidx.test.espresso.Espresso.pressBack()
+        idle()
+        assertEquals("witness: the menu is closed", 0, count("roll_note_menu"))
+        val second = clip.notes.last()
+        holdFinger(second)
+        compose.onNodeWithTag("roll_note_force").performTouchInput { down(Offset(width * 0.25f, height / 2f)); up() }
+        idle()
+        assertTrue("witness: the note held is softer", clip.notes.last().velocity < second.velocity - 0.1f)
+        assertEquals("the first one keeps its strength", first, clip.notes.first())
+    }
+
+    /** From the lot's review: the tool kept over « Clavier » must not swallow the notes a tutorial's step asks for. */
+    @Test
+    fun aStepWithDottedNotesBeginsWithThePencil() {
+        screen()
+        click("mode_select")
+        click("mode_keyboard")
+        val asked = Note(8 * t, 2 * t, 74)
+        TutoHints.active = true
+        TutoHints.step = "c18t48"
+        hints = listOf(asked)
+        idle()
+        click("mode_notes")
+        touch(asked)
+        assertTrue("the dotted note is written: ${clip.notes}", clip.notes.any { it.start == asked.start && it.pitch == asked.pitch })
+        // Chosen again during the step, the tool is the user's.
+        click("mode_select")
+        compose.onNodeWithTag("mode_select").assertIsSelected()
     }
 
     /** C18-notes-08: « en changeant de piste, rien n'est choisi. » (from CHERCHE-18, the other track given by its key). */

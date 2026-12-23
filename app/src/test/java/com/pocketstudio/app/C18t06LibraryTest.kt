@@ -204,7 +204,7 @@ class C18t06LibraryTest {
         assertTrue(texts.toString(), texts.any { it == "Aucun son de ce type pour l'instant." })
     }
 
-    /** Control: a drum pad's families keep « Fête » whole (owner's choice, an air horn on a pad). */
+    /** Control: a drum pad's families keep « Fête » whole (the team's reading: an air horn on a pad). */
     @Test
     fun controlTheDrumFamiliesKeepTheWholeParty() {
         library("kick")

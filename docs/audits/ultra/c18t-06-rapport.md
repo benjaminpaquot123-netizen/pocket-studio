@@ -35,7 +35,7 @@ Témoins : `controlAWholeListKeepsTheSounds`, `controlARenameThatWasWrittenSaysN
 
 - Choix d'un son pour un pad Live (`AppRoot.kt:6005-6025`, fichier interdit) : « Fête » y est encore entière, et « Ma bibliothèque » n'y montre que la famille ouverte. V1-038, V1-039 et V1-212 n'y sont donc pas tenus. Remède : passer `kind` à `shelvesOf`, trier au lieu de filtrer.
 - Les 14 orphelins de `ultra1z1.json` : à retirer dans un lot qui a ce fichier.
-- Les familles de batterie gardent « Fête » entière dans la bibliothèque : c'est une lecture de l'équipe. Le journal (`docs/DECISIONS.md`, l. 938 et 944) y range « Fête » sans dire pour quelles familles, et la l. 943 l'exclut des lignes de batterie, pour le pas à pas seulement. `ShelfBrowserTest` l'exige pour les kicks.
+- Les familles de batterie gardent « Fête » entière dans la bibliothèque : c'est une lecture de l'équipe. Le journal (`docs/DECISIONS.md`, l. 938 et 944) y range « Fête » sans dire pour quelles familles, et la l. 943 l'exclut des lignes de batterie, pour le pas à pas seulement. Gardé par `C18t06LibraryTest#controlTheDrumFamiliesKeepTheWholeParty`.
 - `I18nCatalogTest` n'accepte `tr(variable)` que pour des noms connus : le mot sous un 808 passe par une variable nommée `title`, déjà acceptée pour ce fichier. La garde est verte, mais ce nom a été choisi pour elle.
 - En néerlandais, « Enregistrer » est traduit « Opnemen » (enregistrer du son) : hors liste.
 
@@ -44,7 +44,7 @@ Témoins : `controlAWholeListKeepsTheSounds`, `controlARenameThatWasWrittenSaysN
 - Sur fc29450c : 579 tests de l'appli (ce lot et les classes voisines), 0 rouge, 308 sautés, donc 271 joués. Parmi les sautés : 274 captures de `MySoundsScreenshotTest` et `BrowserScreenshotTest`, les écrans de ce lot.
 - Sur fc29450c : `:project-model:test` en entier, 1707 tests, 1 rouge (les orphelins), 1 sauté.
 - Sur fc29450c : `scripts/bench/garde-transverse.sh`, 48 classes, 754 tests : rouges la partie « langues » (les orphelins) et `phone360At200`.
-- Sur fc29450c : `scripts/bench/selftest.sh` : 391 verts, 0 rouge, 168 sautés. Après lui, des textes seulement.
+- Sur fc29450c : `scripts/bench/selftest.sh` : 391 verts, 0 rouge, 168 sautés. Après lui, des textes et un commentaire de test seulement ; `C18t06*` rejoué ensuite, vert.
 - Captures regardées en entier, non commitées, prises avant fc29450c : 808, liste illisible, fiche d'un son, kick, famille vide, voix à 360 dp ; fiche d'un son à 480 dp et en néerlandais.
 
 ## Pas vérifié

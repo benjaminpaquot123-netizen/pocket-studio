@@ -497,6 +497,7 @@ internal fun ChallengePanel(
                 is ChallengeUi.YourTurn -> {
                     ChallengeButton(Icons.AutoMirrored.Filled.VolumeUp, tr("Réécouter"), "padlive_challenge_listen", Modifier.weight(1f), onClick = actions.listen)
                     // LP-24: yellow (and answering) only once a pad is hit; before, the try is still to play.
+        // C18-live-107: without a « coup » pad, these words are all there is to act on (no button under them): never cut.
                     ChallengeButton(androidx.compose.material.icons.Icons.Filled.Check, tr("J'ai fini"), "padlive_challenge_finish", Modifier.weight(1f), main = ui.taps > 0, enabled = ui.taps > 0, onClick = actions.finish)
                 }
                 is ChallengeUi.Done -> {
@@ -514,7 +515,7 @@ internal fun ChallengePanel(
             val missed = missedWords(ui.c, ui.result)
             if (missed != null) {
                 Text(
-                    missed, style = MaterialTheme.typography.labelLarge, color = Neon.Red, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    missed, style = MaterialTheme.typography.labelLarge, color = Neon.RedText, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth().testTag("padlive_challenge_missed"),
                 )
             }

@@ -8,6 +8,8 @@ Rouge : « rouge: a song's parts and the import sheet (C18T-11) » (21 tests rou
 - Bloqué en partie, C18-remix-187 : la feuille est réparée, mais le test cité (`Cherche18RemixMesuresTest#inThreeBeatsABarEightBarsMakeASongOfEightBars`) reste rouge (11 mesures au lieu de 8) : il appelle `useSong` sans passer par la feuille, et `useSong` est dans `RhythmViewModel.kt`, interdit. Le même geste, fait par la feuille, est gardé par nos tests. Le jour où `useSong` compte en mesures du morceau, retirer la conversion de la feuille.
 - Vu, non pris : C18-remix-186 (8 mesures qui en font 9 à certains tempos, 45 tempos sur 96) et C18-remix-188 (303 vide sur Do) restent rouges, hors lot.
 - Vu, non pris : un beat dans la brique B seulement, briques décochées ou aucune partie trouvée : le morceau se pose sur la brique A, vide (`withRemixPlaced`, `Remix.kt`, hors liste).
+- Trouvé par la relecture, réparé : beat dans la brique A et chanson de plus de 256 mesures, sa fin était coupée ; les briques restent alors cochées d'avance.
+- Vu, non pris (relecture) : une prise au micro n'est pas copiée avec le beat dans les briques faites, et une brique qui n'a qu'une prise passe pour libre (`Scene.isEmpty`, `copySceneTo`, hors liste). Une chanson de plus de 256 mesures, quand il ne reste pas assez de briques libres, est coupée sans que la feuille le dise ; le message d'après le dit.
 - Pas de texte neuf, donc aucune clé orpheline et pas de `c18t_11.json` rempli.
 
 tests: *C18t11BeatTest *C18t11SheetTest *C18t11SongEndTest *F53ImportNotesTest *SongImportScreenshotTest *RepPlancheImportTest *RemixKeepsTheSongTest *Lot6VmSongOverrunTest
@@ -24,6 +26,7 @@ chemin: Remix > Mettre dans mon projet, morceau en 3/4 : début des briques | te
 chemin: Remix > Mettre dans mon projet, morceau en 3/4 : chanson entière | test: C18t11SongEndTest#inThreeBeatsABarTheSongIsWhole
 chemin: Remix > Mettre dans mon projet : fin de la chanson | test: C18t11SongEndTest#theEndOfASongWhosePartsBecameBricksIsNotCut
 chemin: Remix > Mettre dans mon projet > phrases du bas (coupe) | test: C18t11SongEndTest#theSheetDoesNotAnnounceACutTheBricksAvoid
+chemin: Remix > Mettre dans mon projet, beat en A et chanson très longue | test: C18t11SheetTest#aSongTooLongForOnePartIsWholeOnMyBeatToo
 chemin: Remix > Mettre dans mon projet > Annuler | test: C18t11SheetTest#cancelWhileThePartsAreSoughtAddsNothing
 chemin: Remix > Mettre dans mon projet > Seulement un passage, 3/4 | test: C18t11SheetTest#inThreeBeatsABarEightBarsOfTheSheetMakeASongOfEightBarsItFills
 chemin: Remix > Mettre dans mon projet > Seulement un passage, longueur | test: C18t11SheetTest#aPassageNeverAsksForMoreBarsThanTheSongHasLeft

@@ -173,11 +173,17 @@ data class SongImport(
          * The safe choices for [p] (step 4e's rule): a project with neither music nor a tempo set
          * by a loop takes the song's tempo and key; one with its own keeps them. Bricks when the
          * song's structure is still free and brique A empty: a beat there plays under the whole
-         * song as it is (lot C18T-11), without a copy of it in every brick.
+         * song as it is (lot C18T-11), without a copy of it in every brick. Unless the song
+         * ([songBeats] beats long, 0: not known) is longer than the one part brique A would play in:
+         * the bricks then keep its end, and the beat plays in each.
          */
-        fun defaults(p: Project): SongImport {
+        fun defaults(p: Project, songBeats: Double = 0.0): SongImport {
             val empty = !p.hasMusicOfItsOwn()
-            return SongImport(takeTempo = empty && p.tempoLead == null, setKey = empty, bricks = p.song.isEmpty() && p.allScenes.firstOrNull()?.isEmpty != false)
+            val onePart = songBeats * 4 <= SongPart.MAX_BARS.toLong() * p.stepsPerBar + 1  // a step over is no cut (remixOverrunSteps)
+            return SongImport(
+                takeTempo = empty && p.tempoLead == null, setKey = empty,
+                bricks = p.song.isEmpty() && (p.allScenes.firstOrNull()?.isEmpty != false || !onePart),
+            )
         }
     }
 }

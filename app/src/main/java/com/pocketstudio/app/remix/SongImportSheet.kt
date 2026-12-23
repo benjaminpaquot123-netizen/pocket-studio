@@ -57,7 +57,7 @@ fun SongImportSheet(
     put: (SongImport, List<SongSection>) -> Unit, cancel: () -> Unit,
 ) {
     val info = set.info
-    var choice by remember(set.id) { mutableStateOf(SongImport.defaults(project)) }
+    var choice by remember(set.id) { mutableStateOf(SongImport.defaults(project, songBeats(set))) }
     var parts by remember(set.id) { mutableStateOf<List<SongSection>?>(null) }
     LaunchedEffect(set.id) { parts = partsOrNone(sections) }
     val passage = PassageBars.of(set, project.beatsPerBar)
@@ -220,7 +220,7 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     val tempo = if (choice.takeTempo) info.bpm else project.tempoBpm
     if (tempo <= 0) return notes
     // What is heard, in sixteenths: the whole song from its first beat, or the passage asked for.
-    val songBeats = (set.seconds - info.firstBeat).coerceAtLeast(0.0) * info.bpm / 60.0
+    val songBeats = songBeats(set)
     val beats = if (choice.place == SongPlace.Passage) minOf(choice.bars * 4.0, songBeats - choice.fromBar * 4.0) else songBeats
     val steps = kotlin.math.ceil(beats * 4 - 1e-6).toLong()
     if (steps <= 0) return notes
@@ -235,6 +235,9 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     if (over > 1) notes += tr("La fin de %1\$s sera coupée : elle dure %2\$s de plus que ton morceau.", set.name, clockOf(over * 15.0 / tempo))
     return notes
 }
+
+/** How long the song is from its first beat, in beats; 0 when its tempo is not known. */
+private fun songBeats(set: StemSet) = (set.seconds - set.info.firstBeat).coerceAtLeast(0.0) * set.info.bpm.coerceAtLeast(0.0) / 60.0
 
 /** DIALOG-51: the tempo is asked only when the song's differs from the project's, as both are written (« 113 BPM » twice is no choice). */
 private fun tempoToChoose(info: SongInfo, project: Project) = info.bpm > 0 && bpmText(info.bpm) != bpmText(project.tempoBpm)

@@ -69,6 +69,10 @@ class C18t14DeuxDoigtsTest {
     @Test
     fun thePieceCarriedIsTheOnePutEvenWhenAnotherFingerTouchesAnotherPiece() = carryFirstToLive { tileOf(1) }
 
+    /** From the fresh review: the other finger on a target sent the carried piece too. */
+    @Test
+    fun aPieceCarriedIsPutOnceWhenAnotherFingerTouchesATarget() = carryFirstToLive { "workshop_to_live" }
+
     @Test
     fun thePieceCarriedIsTheOnePutWhenAnotherFingerTouchesNothing() = carryFirstToLive { "workshop_count" }
 

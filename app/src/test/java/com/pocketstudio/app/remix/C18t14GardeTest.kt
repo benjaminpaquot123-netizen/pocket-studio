@@ -7,6 +7,7 @@ import androidx.compose.ui.test.performClick
 import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.model.SongCuts
 import com.pocketstudio.ui.PocketStudioTheme
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -79,5 +80,40 @@ class C18t14GardeTest {
             assertEquals("said once", said, board.state.value.message)
         }
         scope.cancel()
+    }
+
+    /** From the fresh review: a send hid the warning while it worked, then covered it; the next cuts said nothing. */
+    @Test
+    fun aSendNeverCoversThatThePiecesAreNotKept() {
+        for (several in listOf(false, true)) {
+            val dir = tmp.newFolder("shelf$several")
+            refusing(dir)
+            val store = CutShelfStore(dir)
+            val song = CompletableDeferred<Unit>()
+            val real = WorkshopTestKit.RouterHost(WorkshopTestKit.project("a"), store)
+            val host = object : StemBoardHost by real {
+                override suspend fun <T> withSong(setId: String, block: (StemSource) -> T): T? {
+                    song.await()
+                    return real.withSong(setId, block)
+                }
+            }
+            val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+            val board = StemBoardRouter(scope, host, WorkshopTestKit.Edits(), WorkshopTestKit.Player())
+            board.saveCuts(SongCuts("a"))
+            val sels = listOf(StemSelection("a", 0, 0, 48_000), StemSelection("a", 0, 48_000, 96_000))
+            if (several) board.sendPieces(sels, StemDestination.Live) else board.send(sels[0], StemDestination.Live)
+            assertTrue("the send works", board.state.value.busy != null)
+            WorkshopTestKit.seed(store, "a", "Chanson A", 1)
+            song.complete(Unit)
+            assertEquals(null, board.state.value.busy)
+            val said = board.state.value.message.orEmpty()
+            assertEquals("said once, after the send: $said", 2, said.split("ne sont pas gardés").size)
+            assertTrue("the send is still said: $said", said.lines().size > 1)
+            // Closed, then another cut: its pieces are lost too, and it is said again.
+            board.dismissMessage()
+            WorkshopTestKit.seed(store, "b", "Chanson B", 1)
+            assertTrue("said again", board.state.value.message.orEmpty().contains("ne sont pas gardés"))
+            scope.cancel()
+        }
     }
 }

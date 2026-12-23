@@ -476,13 +476,13 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         /** In the folder name of a project the app could not read and set aside (`<id>-illisible-<time>`). */
         const val UNREADABLE = "-illisible-"
 
-        /** The name of « the version before the session » of a project named [name] (see [DefaultNames]). */
         /** Where the sounds no longer used wait before they are removed (the app's `PadSamples`). */
         const val RETIRED = "samples-retired"
 
         /** Whether [name] is one [beforeSessionName] gave. */
         fun isBeforeSession(name: String): Boolean = name.endsWith(DefaultNames.BEFORE_SESSION.removePrefix("%s"))
 
+        /** The name of « the version before the session » of a project named [name] (see [DefaultNames]). */
         fun beforeSessionName(name: String): String = DefaultNames.BEFORE_SESSION.format(name.take(MAX_NAME - 20))
         private val SET_ID = Regex("\"setId\"\\s*:\\s*\"([^\"]+)\"")
     }

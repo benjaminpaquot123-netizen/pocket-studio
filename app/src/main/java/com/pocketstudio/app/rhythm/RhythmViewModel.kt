@@ -6932,7 +6932,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             held += own
             song = own
             val wanted = project.remix.stretchFor(project.tempoBpm)
-            if (wanted == 1.0 || wanted !in 0.5..2.0 || (id to wanted) in stretchFailed) return
+            // A fitting that failed for the ears is tried again here: never a file out of time, without a word.
+            if (wanted == 1.0 || wanted !in 0.5..2.0) return
             val ready = stretched?.takeIf { stretchedFor == (id to wanted) }
             val copy = ready ?: finishOrRelease(Dispatchers.Default, NativeStems::close) { runCatching { own.stretched(wanted) }.getOrNull() }
                 ?: throw UserMessage(tr("Le morceau n'a pas pu être calé au tempo (mémoire insuffisante) : ferme d'autres applis et réessaie."))
@@ -12549,6 +12550,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             _export.value = _export.value.copy(sharing = true, error = tr("Le moteur audio n'a pas démarré : ferme l'appli puis rouvre-la."))
             return
         }
+        // Nothing is left to stop here: an « Annuler » touched as the last export ended does not hold this one.
+        exportCancelled = false
         // A take just stopped may still be being written: the song waits for it.
         shareWaiting = true
         viewModelScope.launch {

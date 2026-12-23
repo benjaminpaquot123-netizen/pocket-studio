@@ -2321,7 +2321,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // A library one-shot loses its silent tail; a loop or a phrase keeps its length.
         val lane = _transport.value.selectedPad
         val own = nameOfItsOwn(name, lane)
-        sampleJob(tr("Pose du son sur le pad %d…", lane + 1)) { padSamples.add(if (oneShot) pcm.withoutTail() else pcm, own) }
+        // T17-44: said once it is there, with the sound it took the place of.
+        val replaced = padName(project.value, lane)
+        val said = { saidDone(tr("« %1\$s » est sur le pad %2\$d, à la place de « %3\$s ».", com.pocketstudio.model.DefaultNames.shownOnPad(own), lane + 1, replaced)) }
+        sampleJob(tr("Pose du son sur le pad %d…", lane + 1), lane = lane, done = said) { padSamples.add(if (oneShot) pcm.withoutTail() else pcm, own) }
         return true
     }
 
@@ -3863,7 +3866,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The timeline: track [key] plays or stays silent in song part [index]. */
     fun togglePartTrack(index: Int, key: String) {
+        val before = project.value
         session.edit { it.togglePartTrack(index, key).sanitized() }
+        // T17-38: a touch on the song's drawing turns a track off without a sound to tell it: said, with « Annuler ».
+        project.value.song.getOrNull(index)?.takeIf { project.value.song != before.song }?.let { part ->
+            val name = if (key == SongPart.REMIX) project.value.remix.name.ifBlank { tr("Remix") } else liveColumnName(project.value, key)
+            val where = project.value.sceneTitle(part.scene)
+            saidDone(if (part.plays(key)) tr("« %1\$s » rejoue dans « %2\$s ».", name, where) else tr("« %1\$s » ne joue plus dans « %2\$s ».", name, where))
+        }
         // Playing the song: the part on now changes at once, the next one is sent again.
         val ui = _sessionUi.value
         val song = project.value.song
@@ -4743,7 +4753,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * « ■ Tout coupe le son mais mesures et temps continuent »): [onLaunched] stops it once no block plays nor waits.
      */
     fun stopLiveAll() {
-        if (!_transport.value.playing) return
+        if (!_transport.value.playing) {
+            // T17-51: no launch line to wait for, but a live pad may sound alone: it stops at once.
+            if (_padsAlone.value || padsSoundingNow().isNotEmpty()) stopLive()
+            return
+        }
         leaveSongForLive()
         armSlots(LiveSlots.ALL, -1)
         stopAllArmed = true
@@ -6447,15 +6461,22 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun removeAutomation(index: Int) {
+        val before = project.value.automation
         session.edit { p -> p.copy(automation = p.automation.filterIndexed { i, _ -> i != index }) }
         pushAutomation()
         pushMixer(project.value)  // back to the static settings
+        if (project.value.automation != before) saidDone(tr("Courbe retirée."))  // T17-40
     }
 
     fun clearAutomation(index: Int) {
+        val before = project.value.automation
         session.edit { p -> p.copy(automation = p.automation.mapIndexed { i, l -> if (i == index) AutomationLane(l.target) else l }) }
         pushAutomation()
         pushMixer(project.value)
+        if (project.value.automation == before) return
+        // T17-40: said with « Annuler », over the screen: the lane's sheet (opened from a knob) would hide both.
+        closeAutomateLane()
+        saidDone(tr("Courbe effacée."))
     }
 
     /** Drawing: [value] 0..1 on [step] (null erases). Consecutive strokes merge into one undo step. */
@@ -7863,7 +7884,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     pushPadVoices(project.value)
                     NativeEngine.triggerPad(0, 0.9f)
                 }
-                _done.value = tr("Fait : kit %s sur les 16 pads", if (version >= Project.KIT_V2) tr("Studio") else tr("Classique"))
+                val kit = if (version >= Project.KIT_V2) tr("Studio") else tr("Classique")
+                // T17-96: the pads holding the user's own sounds did not change: « les 16 pads » would be false.
+                _done.value = if (project.value.drums.lanes.any { it.sample != null }) tr("Fait : kit %s. Tes sons sont restés sur leurs pads.", kit)
+                else tr("Fait : kit %s sur les 16 pads", kit)
             }
             "gm" -> {
                 val program = rest.toIntOrNull() ?: return
@@ -8292,7 +8316,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setNoteClipSteps(steps: Int) = editNotes { it.withSteps(steps) }
 
-    fun clearNotes() = editNotes { it.cleared() }
+    fun clearNotes() {
+        val id = track
+        val before = project.value.track(id).notes.notes.size
+        editNotes { it.cleared() }
+        // T17-39: how many went, with « Annuler » (nothing to say over an empty clip or a frozen track).
+        val gone = before - project.value.track(id).notes.notes.size
+        if (gone > 0) saidDone(tr("Notes effacées : %d", gone))
+    }
 
     /** Empties track [id]'s notes in the scene shown (one undo step), whichever track is open. */
     fun clearTrackNotes(id: Int) {
@@ -9011,6 +9042,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (p.mixer.atStartVolumes().channels == p.mixer.channels) return
         session.edit { it.copy(mixer = it.mixer.atStartVolumes()) }
         pushMixer()
+        saidDone(tr("Volumes remis au départ."))  // T17-41
     }
 
     /** A fader touched twice: back to 0 dB, an undo step of its own. */
@@ -10433,9 +10465,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun generateAcid() {
+        val before = project.value.acid
         // In the song's key (and with its style's feel), as the assistant's generator: no wrong note.
         session.edit { it.copy(acid = com.pocketstudio.model.WizardAcid.generateFor(it)) }
         pushAcid(project.value.acid)
+        // T17-42: a line was written there: said replaced, with « Annuler ».
+        if (before.steps.take(before.length).any { it.gate } && project.value.acid != before) saidDone(tr("Nouveau pattern : il remplace l'ancien."))
     }
 
     fun editAcidStep(transform: (AcidStep) -> AcidStep) {
@@ -10785,8 +10820,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val scene = target.sceneIn(project.value)
         // The loop is the scene where the sound plays: shown, as a touch on a part would (not an edit).
         if (scene != project.value.scene) {
+            val left = project.value.sceneTitle(project.value.scene)
             session.showQuietly { it.switchScene(scene) }
             if (NativeEngine.isAvailable) syncEngine()
+            // T17-31: the part shown is no longer the one that was. No edit, so no « Annuler »: a plain word.
+            _notice.value = tr("Ce son ne joue pas dans « %1\$s » : tu l'écoutes dans « %2\$s ».", left, project.value.sceneTitle(scene))
         }
         _alone.value = AloneListen(target, from, resume)
         applyAlone()
@@ -13174,7 +13212,10 @@ internal fun userCutSetting(was: com.pocketstudio.model.SongCuts, now: com.pocke
  * (the most telling difference first; « la dernière action » when none is named).
  */
 internal fun undoneWhat(before: Project, after: Project): String {
-    fun notes(p: Project) = listOf(p.acid, p.synthNotes, p.tracks, p.scenes.map { listOf(it.acid, it.synthNotes, it.trackNotes) })
+    // T17-131: a line's or a track's notes without its sound, or a sound changed was said « les notes ».
+    fun line(a: com.pocketstudio.model.AcidPattern) = a.copy(sound = com.pocketstudio.model.AcidSound())
+    fun notes(p: Project) = listOf(line(p.acid), p.synthNotes, p.tracks.map { it.id to it.notes }, p.scenes.map { listOf(line(it.acid), it.synthNotes, it.trackNotes) })
+    fun sounds(p: Project) = listOf(p.acid.sound, p.scenes.map { it.acid.sound }, p.synth, p.plaits, p.sampled, p.tracks.map { listOf(it.engine, it.synth, it.plaits, it.instrument, it.sampled, it.multi, it.voice808, it.layers) })
     fun drums(p: Project) = listOf(p.drums, p.scenes.map { it.drums })
     return when {
         before.name != after.name -> tr("le nom du morceau")
@@ -13184,8 +13225,9 @@ internal fun undoneWhat(before: Project, after: Project): String {
         drums(before) != drums(after) -> tr("la batterie")
         before.audioTracks != after.audioTracks -> tr("les pistes audio")
         notes(before) != notes(after) -> tr("les notes")
+        // The sound before the mix: a sound chosen may set its strip too.
+        sounds(before) != sounds(after) -> tr("le son")
         before.mixer != after.mixer -> tr("le mixage")
-        before.synth != after.synth || before.plaits != after.plaits || before.sampled != after.sampled -> tr("le son")
         else -> tr("la dernière action")
     }
 }

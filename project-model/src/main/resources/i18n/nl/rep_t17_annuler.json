@@ -1,1 +1,13 @@
-{}
+{
+  "« %1$s » est sur le pad %2$d, à la place de « %3$s ».": "‘%1$s’ staat op pad %2$d, in plaats van ‘%3$s’.",
+  "« %1$s » rejoue dans « %2$s ».": "‘%1$s’ speelt weer in ‘%2$s’.",
+  "« %1$s » ne joue plus dans « %2$s ».": "‘%1$s’ speelt niet meer in ‘%2$s’.",
+  "Courbe retirée.": "Curve verwijderd.",
+  "Courbe effacée.": "Curve gewist.",
+  "Fait : kit %s. Tes sons sont restés sur leurs pads.": "Klaar: kit %s. Je eigen geluiden zijn op hun pads gebleven.",
+  "Notes effacées : %d": "Gewiste noten: %d",
+  "Volumes remis au départ.": "Volumes terug naar het begin.",
+  "Nouveau pattern : il remplace l'ancien.": "Nieuw patroon: het vervangt het oude.",
+  "Ce son ne joue pas dans « %1$s » : tu l'écoutes dans « %2$s ».": "Dit geluid speelt niet in ‘%1$s’: je hoort het in ‘%2$s’.",
+  "Enregistrer les mouvements de réglage": "De knopbewegingen opnemen"
+}

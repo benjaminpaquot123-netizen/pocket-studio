@@ -12,6 +12,8 @@ Rouge : « rouge: a song's parts and the import sheet (C18T-11) » (21 tests rou
 - Vu, non pris (relecture) : une prise au micro n'est pas copiée avec le beat dans les briques faites, et une brique qui n'a qu'une prise passe pour libre (`Scene.isEmpty`, `copySceneTo`, hors liste). Une chanson de plus de 256 mesures, quand il ne reste pas assez de briques libres, est coupée sans que la feuille le dise ; le message d'après le dit.
 - Pas de texte neuf, donc aucune clé orpheline et pas de `c18t_11.json` rempli.
 
+Vérifications, sur 52c9d8b9 : `:project-model:test` entier et tests ciblés de l'appli, 1765 tests, 0 rouge, 3 sautés ; `garde-transverse.sh` vert (48 classes, 754 tests) ; `selftest.sh` vert (391 verts, 0 rouge, 168 sautés). Captures de la feuille d'import regardées entières, non commitées.
+
 tests: *C18t11BeatTest *C18t11SheetTest *C18t11SongEndTest *F53ImportNotesTest *SongImportScreenshotTest *RepPlancheImportTest *RemixKeepsTheSongTest *Lot6VmSongOverrunTest
 fichiers: app/src/main/java/com/pocketstudio/app/remix/SongImportSheet.kt, project-model/src/main/kotlin/com/pocketstudio/model/SongSections.kt, app/src/test/java/com/pocketstudio/app/remix/C18t11BeatTest.kt, app/src/test/java/com/pocketstudio/app/remix/C18t11SheetTest.kt, app/src/test/java/com/pocketstudio/app/remix/C18t11SongEndTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t11SectionsTest.kt, docs/decisions/c18t-11.md, docs/audits/ultra/c18t-11-rapport.md, docs/audits/ultra/c18t-11-relecture.md
 

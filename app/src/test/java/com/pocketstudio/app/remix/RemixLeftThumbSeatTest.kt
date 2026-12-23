@@ -121,9 +121,13 @@ class RemixLeftThumbSeatTest : HumanTester("remix2") {
         assertEquals("a second ✂ on the page", 0, countText("Cortar lo que quiero"))
     }
 
-    /** Control Ba-2 (screens 19-29): in « Frases », a touch on a voice piece of the curve chooses it, with the left thumb. */
+    /**
+     * Control Ba-2 (screens 19-29): in « Frases », the left thumb can choose a voice piece. V1-158 replaces the way it
+     * did: « Je touche la courbe du son : la lecture se place là, et aucun bout ne se coche. » The piece's tile, within the
+     * thumb, chooses it.
+     */
     @Test
-    fun a7_touchingAVoicePieceChoosesIt() {
+    fun a7_theLeftThumbChoosesAVoicePieceByItsTile() {
         assumeTrue(System.getProperty("ps.human.dir").isNullOrBlank())
         openCut(separate())
         tap("cut_auto")
@@ -140,9 +144,12 @@ class RemixLeftThumbSeatTest : HumanTester("remix2") {
         assertTrue("a piece was chosen before any touch", !before)
         for ((x, y) in points) {
             act("touche $x $y")
-            if (sendEnabled()) break
+            assertTrue("a touch on the curve ticked a piece", !sendEnabled())
         }
-        assertTrue("touching a voice piece chose nothing (« En los pads » stays grey)", sendEnabled())
+        val tile = (0 until 64).firstOrNull { node("cut_piece_$it") != null && reachableNow("cut_piece_$it") }
+        assertTrue("no piece's box within the left thumb", tile != null)
+        tap("cut_piece_$tile")
+        assertTrue("the piece's box chose nothing (« En los pads » stays grey)", sendEnabled())
     }
 
     private fun sendEnabled(): Boolean = node("cut_to_pads")?.config?.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled) == false

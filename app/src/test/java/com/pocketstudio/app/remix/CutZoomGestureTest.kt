@@ -66,9 +66,8 @@ class CutZoomGestureTest {
         assertEquals(v.frameAt(x).toDouble(), m.cursor.toDouble(), v.framesPerPx * 2)
         assertEquals(before, m.pieces)
         assertFalse(m.canUndo)
-        // Tour 6, control Ba-2 (A7): a touch on a piece's body also chooses that piece (it never moves a cut).
-        assertEquals(listOf(com.pocketstudio.model.Cuts.pieceAt(m.pieces, m.cursor)), m.chosen)
-        // Only the choice is saved: no cut moved.
+        // V1-158, in place of tour 6's A7 (the touch also ticked the piece): « Je touche la courbe du son : la lecture se place là, et aucun bout ne se coche. »
+        assertEquals(emptyList<Int>(), m.chosen)
         assertTrue(saved.all { it.stems.single().pieces == before })
     }
 
@@ -102,24 +101,25 @@ class CutZoomGestureTest {
     }
 
     /**
-     * Tour 6, control Ba-2 (A7, a left thumb that cannot reach the numbers): placing the play head on a piece chooses it,
-     * and placing it again in a chosen piece keeps it chosen (only its number or its tile untick it).
+     * V1-158: « Je touche la courbe du son : la lecture se place là, et aucun bout ne se coche. » In place of tour 6's A7 (placing the head
+     * chose the piece): only a piece's number or its tile tick it, and a tick made there stays.
      */
     @Test
-    fun placingThePlayHeadChoosesThePieceAndNeverUnticksIt() {
+    fun placingThePlayHeadNeitherTicksNorUnticksAPiece() {
         val (m, v, _) = setUp()
+        compose.runOnIdle { m.toggleChosen(7) }
         listOf(3, 7, 7).forEach { piece ->
             val x = v.x(piece * bar + bar / 2)
             compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(x, centerY)) }
             compose.waitForIdle()
             assertEquals(piece, com.pocketstudio.model.Cuts.pieceAt(m.pieces, m.cursor))
         }
-        assertEquals(listOf(3, 7), m.chosen)
+        assertEquals(listOf(7), m.chosen)
     }
 
     /**
-     * Review of remix2 (grave): pieces chosen by placing the play head must not all go with « Enlever »: touching 3, 7,
-     * then 5, « Enlever » takes piece 5 (under the head) only, as before A7.
+     * C18-remix-107: « « Enlever » retire les bouts que je vois cochés, et aucun autre. » Touching 3, 7, then 5 ticks
+     * nothing (V1-158): « Enlever » takes piece 5, under the head, only.
      */
     @Test
     fun removeAfterTouchesTakesOnlyThePieceUnderTheHead() {
@@ -167,7 +167,7 @@ class CutZoomGestureTest {
 
     /**
      * Review of remix2 (grave, third pass): touch 3 and 7, leave the cut screen and come back (a new model on what was
-     * saved), touch 5: « Enlever » takes piece 5 only. A choice made by placing the head is not saved as a tick.
+     * saved), touch 5: « Enlever » takes piece 5 only. Placing the head ticks nothing (V1-158).
      */
     @Test
     fun removeAfterReopeningTakesOnlyThePieceUnderTheHead() {
@@ -183,7 +183,6 @@ class CutZoomGestureTest {
         val five = reopened.pieces[5]
         val count = reopened.pieces.size
         reopened.cursor = 5 * bar + bar / 2
-        reopened.choosePieceAt(reopened.cursor)
         reopened.remove()
         assertEquals(count - 1, reopened.pieces.size)
         assertFalse(five in reopened.pieces)

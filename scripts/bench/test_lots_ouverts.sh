@@ -338,6 +338,26 @@ lot deux "$now" src/deux.txt
 write un src/blocs.txt "$(printf 'a\\nb\\nc\\nd\\ne\\nf\\ng\\n%.0s' 1 2 3 | sed 's/d/neuf/1')"
 write deux src/blocs.txt "$(printf 'a\\nb\\nc\\nd\\ne\\nf\\ng\\n%.0s' 1 2 3 | sed 's/d/neuf/2')"
 check "copie: the same text changed at two places: refused" 1 "« src/blocs.txt »" tour-9
+# Nor does a line number tell the place: one lot has added such a block above, so line 18 is no longer the same line.
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+git checkout -q eq/tour-9-un; { printf 'a\nb\nc\nd\ne\nf\ng\n'; cat src/blocs.txt; } > src/plus.txt; mv src/plus.txt src/blocs.txt
+git add src/blocs.txt; git commit -q -m "a block above"; git checkout -q fx-int
+for z in un deux; do
+  git checkout -q "eq/tour-9-$z"; sed -i '18s/d/neuf/' src/blocs.txt; git add src/blocs.txt; git commit -q -m "line 18 in $z"; git checkout -q fx-int
+done
+check "copie: the same line number, another place: refused" 1 "« src/blocs.txt »" tour-9
+# A real copy stays one when its lot had already added lines above it.
+wipe
+lot zones "$now" src/zones.txt
+edit zones 30
+lot un "$now" src/un.txt
+git checkout -q eq/tour-9-un; sed -i '1i above' src/i18n.txt; git add src/i18n.txt; git commit -q -m above; git checkout -q fx-int
+copy un zones
+copy deux zones
+git branch -q -D eq/tour-9-zones
+check "copie: the copy sits lower in one of the two lots: accepted" 0 "aucun fichier commun" tour-9
 # The very first list of a lot that cannot be read is no « nothing in common » either.
 wipe
 lot un "$now" src/a.txt
@@ -345,6 +365,10 @@ lot deux "$now" src/a.txt
 fake="$(mktemp -d)"
 printf '#!/bin/sh\ncase "$*" in *--no-merges*--name-only*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
 PATH="$fake:$PATH" check "copie: git log fails: not accepted" 2 "impossible de comparer" tour-9
+for lost in for-each-ref cat-file; do
+  printf '#!/bin/sh\ncase " $* " in *" %s "*) exit 1 ;; esac\nexec "%s" "$@"\n' "$lost" "$(command -v git)" > "$fake/git"
+  PATH="$fake:$PATH" check "copie: git $lost fails: not accepted" 2 "impossible de comparer" tour-9
+done
 rm -rf "$fake"
 # Two merges that settle one conflict the same way leave the same file: nothing to wait for.
 wipe

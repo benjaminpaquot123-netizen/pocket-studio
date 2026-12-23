@@ -1,4 +1,7 @@
-# Paquet 47 (grand train) : ÉTAT EN COURS
+# Paquet 47 (grand train) : ENTRÉ, avec un rouge connu (Pad Live)
+
+Entré dans l'intégration le 2026-12-23 à 13:06:20Z (a4433e741, qui contient la tête e703b6b1b), sur le « 1a » de Benjamin.
+Du début à l'entrée : 22 h 59 pour 28 lots. Durées et comparaison en fin de fichier.
 
 Branche `eq/paquet-47`, porte large (`porte-paquet.sh --large`, `PS_JUGE_BOOST=1`).
 
@@ -92,13 +95,31 @@ La CI 1234 (run 51097496971), lancée trop tôt sur cd0506e7, a été annulée.
 | prevol-garde | vert, 48 classes, 754 tests | 1061 s | 2 |
 | prevol-classes | vert | 935 s | 1 |
 | traces | vert, les deux entrées neuves | 471 s | 1 |
-| prevol-controles | pas joué : attend l'intégration réparée | | |
+| prevol-controles | VERT, sur e703b6b1b (accord de Benjamin « 1a », 2026-12-23, base rouge) | 729 s | paquet |
 
 Raccord d'assemblage : `c2e2063e9`. `test_garde_transverse.sh` avait 7 rouges depuis la fusion de banc-etiquette avec la
 porte large ; aucune CI ne joue ce test. 0 rouge depuis, aucun contrôle assoupli.
 Les trois classes rouges de la CI 1235 sont entrées dans `garde-classes.txt` (`855c97ca9`).
 
-CI complète finale : pas encore lancée, la base (intégration) est rouge.
+## CI complète 1236 : ROUGE, 14 cas, une seule cause
+
+Run 51323752768, sha e703b6b1b, lancée à 11:43:14Z, finie vers 12:12Z (29 min). 19 jobs verts,
+3 rouges : tests 8/9, tests 9/9, et « Build, unit tests, screenshots », rouge à cause des deux autres.
+Aucune relance : le rouge est le même ici et sur GitHub.
+
+| Classe (`screenFits`) | Cas rouges |
+|---|---|
+| CaptureMatrixPhone360Test | 12 : padlive fr, de, it, pl, tr, id, hi, ar, ja, ko, zh-CN, pseudo (taille 1.0) |
+| CaptureMatrixPhone411Test | 1 : padlive en, taille 1.3 |
+| CaptureMatrixTablet8Test | 1 : padlive es, taille 1.0 |
+
+Extrait (phone360 fr) : « OVERLAP « Pad Live » over « ● REC : ta perf, dans Morceau · En dessous : ta boucle… » (22 x 23 dp) ».
+Lot fautif, prouvé : seconde entrée de REP-T17-PADLIVE (`4a557fac0`). Les six classes CaptureMatrix, 470 cas :
+0 rouge sur 01b812725 (juste avant), 14 sur e703b6b1b.
+Cause probable, lue et non prouvée : `PadLiveUpright` mesure la ligne des deux prises sans la poser quand
+elle ne tient pas ; elle reste dans l'arbre des tests, par-dessus le titre.
+Réparation ouverte à part par le chef : `eq/rep-t17-padlive-2`, partie de e703b6b1b.
+Les trois classes manquent à `garde-classes.txt` : reste à faire.
 
 ## Restes
 
@@ -112,3 +133,66 @@ CI complète finale : pas encore lancée, la base (intégration) est rouge.
 - T17-33 (synthe) : tenté en partie. La grille perd jusqu'à 98 dp à petite taille ou à 130 % (calculé, pas mesuré).
 - Rapport de synthe : « environ 98 dp » vaut « jusqu'à 98 dp » (0 à taille normale).
 - Siège de contrôle du tuto : couvert par le mode boost, dû à la vérification de fin.
+
+## Durées du paquet 47 : MESURÉ
+
+Heures UTC, lues dans le journal git, les tampons de la porte et GitHub. Début : ouverture de la discussion.
+
+| Étape | De | À | Durée |
+|---|---|---|---|
+| Assemblage des 28 lots (première à dernière fusion de lot) | 22/12 15:12 | 15:32 | 20 min |
+| Autres fusions à la main et pardons | 15:32 | 16:03 | 31 min |
+| Porte, premier passage (d1ac28afe), somme des morceaux | | | 13 880 s, 3 h 51 |
+| CI d'éclaireur 1235 (rouge, trois tests) | 20:09:31 | 20:40:14 | 30 min 43 s |
+| Réparations des trois rouges et raccord | 20:40 | 22:45 | 2 h 05 |
+| Porte, second passage (b429a16ed), somme des morceaux | | | 7 933 s, 2 h 12 |
+| Le même second passage, à l'horloge, deux machines | 22:45:27 | 23/12 00:05:53 | 1 h 20 |
+| Attente : base rouge, décision de Benjamin | 00:05:53 | 11:23:39 | 11 h 18 |
+| prevol-controles (e703b6b1b) | | | 729 s, 12 min |
+| CI complète 1236 (rouge, 14 cas) | 11:43:14 | 12:11:55 | 28 min 41 s |
+| Attente : décision d'entrer malgré ce rouge | 12:11:55 | 13:06:20 | 54 min |
+| **Total, du début à l'entrée** | 22/12 14:07:41 | 23/12 13:06:20 | **22 h 58 min 39 s** |
+| Total sans les deux attentes | | | 10 h 46 |
+
+Les lignes ne s'additionnent pas : des morceaux tournaient côte à côte, sur trois machines au premier passage.
+La durée de chaque morceau est dans les deux tableaux de porte plus haut.
+Passages repris : les six morceaux du premier passage ont été rejoués après les réparations (le code avait changé) ;
+seules les traces ont été reprises en partie (deux entrées neuves, 471 s au lieu de 6358 s). Prix de la reprise : 2 h 12 de machine.
+Temps de porte total, prevol-controles compris : 22 542 s, soit 6 h 16 de machine.
+La CI 1234, lancée trop tôt puis annulée (9 min), n'a rien apporté.
+
+## Comparaison avec les paquets 42 à 44
+
+### Mesuré (puis divisé par le nombre de lots)
+
+| Paquet | Lots | Ouverture → entrée | Portail ou porte | Par lot |
+|---|---|---|---|---|
+| 42 | 3 | 01:59 → 07:32, 5 h 33 ; CI 1230 rouge ensuite, rentré corrigé à 12:12 | 330 min, un lot après l'autre | 110 min |
+| 43 | 3 | ouvert à 02:28, jamais entré seul : ses trois lots sont dans les 28 du 47 | 110 min, passe commune seule (son premier portail lot par lot, 02:33 → 07:40, en plus) | 37 min |
+| 44 | 3 | 03:02 → 12:12, 9 h 10 | 135 min, passages repris compris | 45 min |
+| 47 | 28 | 22 h 59 | 376 min de machine, reprise et pré-vol compris | **13 min** |
+
+Du début à l'entrée, par lot : 111 min pour le 42 (première entrée), 183 min pour le 44, 49 min pour le 47 (23 min sans les attentes).
+
+Limites : la porte du 47 est comptée en temps de machine et comprend son pré-vol ; les chiffres des 42 à 44 viennent de
+leurs rapports et ne comptent pas le pré-vol (21 à 25 min chacun, `METHODE-RAPIDE.md`). Les lots n'ont pas la même taille.
+Les 42 à 44 avançaient en même temps : leurs durées ne s'additionnent pas.
+
+### Estimé (calcul, jamais joué)
+
+- Portail : 28 lots au rythme du 44 (45 min par lot) auraient pris 21 h. La porte large en a pris 6 h 16 : gain estimé
+  d'environ **14 h 45 de portail**. Au rythme de la passe commune du 43 (37 min), le gain tombe à environ 11 h ; au rythme
+  du 42 (110 min), il monte à environ 45 h.
+- Du début à l'entrée : aucun gain chiffré. Le 47 a duré plus longtemps que chacun des 42 et 44, et on ne sait pas combien de
+  paquets de trois auraient avancé ensemble. Son avantage est le nombre de lots entrés, pas la durée.
+- Ce qui a coûté le plus : les deux attentes de décision, 12 h 12 sur 22 h 59, soit 53 % (mesuré). Ensuite la reprise après la
+  CI 1235, environ 3 h 25 de 20:40 à 00:05 (mesuré) ; sans les trois rouges, elle disparaissait (estimé).
+
+## Ce qui n'est pas vert
+
+- CI 1236 : 14 cas CaptureMatrix, tous Pad Live ; le paquet est entré avec ce rouge connu, sur le « 1a » de Benjamin.
+  Réparation à part : `eq/rep-t17-padlive-2`.
+- À faire par un prochain lot : ajouter CaptureMatrixPhone360Test, CaptureMatrixPhone411Test et CaptureMatrixTablet8Test à
+  `scripts/bench/garde-classes.txt` (pas fait ici, textes seuls).
+- `test_garde_transverse.sh` n'est joué par aucune CI.
+- La branche `eq/paquet-47-eclaireur` (d1ac28afe) existe encore : à supprimer sur accord du chef.

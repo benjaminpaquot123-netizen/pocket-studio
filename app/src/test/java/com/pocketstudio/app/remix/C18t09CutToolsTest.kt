@@ -118,7 +118,9 @@ class C18t09CutToolsTest {
         compose.waitUntil(5_000) { model.cutYet && model.span != null }
         compose.onNodeWithTag("cut_undo").performClick()
         compose.waitForIdle()
-        assertTrue("↶ took the drums' first cuts and « Un bout » away, the drums still shown", model.stem == VOCALS_STEM || model.cutYet && model.span != null)
+        assertEquals("↶ shows the voice it undoes", VOCALS_STEM, model.stem)
+        compose.runOnIdle { model.stem = 0 }
+        assertTrue("↶ took the drums' first cuts and « Un bout » away", model.cutYet && model.span != null)
     }
 
     @Test

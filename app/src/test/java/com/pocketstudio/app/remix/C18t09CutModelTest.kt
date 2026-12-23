@@ -110,6 +110,21 @@ class C18t09CutModelTest {
         assertEquals("starts at ${p.start}, the first beat at 14400", 0L, Math.floorMod(p.start - 14_400L, 24_000L))
     }
 
+    /** The same on a project of before, its drums cut from the very start: the beat before the file's start is not one. */
+    @Test
+    fun theFirstPieceOfAnOldProjectStartsOnABeatToo() {
+        for (late in listOf(14_400L, 9_000L, 0L)) for (magnet in listOf(CutMagnet.Beat, CutMagnet.Bar, CutMagnet.Free)) {
+            val cuts = SongCuts("song", listOf(StemCuts(0, listOf(CutPiece(0, 2 * bar), CutPiece(2 * bar, 4 * bar)))))
+            val model = CutModel("song", 48_000L * 60, 120.0, late / 48_000.0, cuts)
+            model.stem = 0
+            model.magnet = magnet
+            model.ensureSpan()
+            val p = model.span!!
+            assertEquals("$magnet, first beat at $late: starts at ${p.start}", 0L, Math.floorMod(p.start - late, 24_000L))
+            assertTrue("$magnet, first beat at $late: ${p.frames} frames, a bar is $bar", p.frames >= bar)
+        }
+    }
+
     /** C18-remix-07: « ↶ défait ce que je vois »: a cut made in « Phrases » is not undone unseen behind « Un bout ». */
     @Test
     fun undoingACutFromOnePieceShowsThePiecesAgain() {

@@ -1,6 +1,6 @@
 # REP-BANC-LOTS : rapport
 
-Branche `eq/rep-banc-lots`, code `09431ed1b`. Le lot ne touche que le contrôle « un fichier = un seul lot ouvert » et son test ; rien dans l'appli.
+Branche `eq/rep-banc-lots`, code `56b8f94af`. Le lot ne touche que le contrôle « un fichier = un seul lot ouvert » et son test ; rien dans l'appli.
 
 corrige: BANC-LOTS-01 | gravité: moyen
 
@@ -19,12 +19,15 @@ corrige: BANC-LOTS-01 | gravité: moyen
 - Aucun nom de lot, aucun sha, aucune dérogation dans le script.
 
 ## Copie déjà dans la base sous un autre sha (précision du chef, 2026-12-23)
-Rouge → vert : 8a6057862 puis d7a64be2e (test réparé) → 09431ed1b. L'ancienne tête af5a5306c ne le faisait pas.
+Rouge → vert : 8a6057862 puis d7a64be2e (test réparé) → 09431ed1b ; 883ea3bd2 → 56b8f94af (relais qui défait une ligne de son prédécesseur, trouvé par la relecture n° 12). L'ancienne tête af5a5306c ne le faisait pas.
 - Règle : si le lot, fusionné à blanc dans la base, laisse un fichier commun tel que la base le tient, sans conflit dedans, il n'y a plus rien à lui. Une seconde fusion à blanc vérifie qu'il ne défait rien chez l'autre lot. Le seul patch-id n'aurait pas suffi : la copie de 59 s'appuie sur une ligne écrite par une autre copie.
 - Cas réel rejoué (beda72747 + cherry-pick de 563d42d340 et 2050eff07f) : c18t-01, c18t-10 et c18t-59 acceptés (sortie 0) face à tous les lots c18t ; avant, 01 y était refusé face à 59, 60, 61, 62 et 63.
 - Sans ces commits dans la base, 01 reste refusé face à 59 : c'est juste (partie suivante).
 - Non essayé : c18t-10 une fois 01 entré dans la base ; il passe déjà avant.
-- Limite : si l'autre lot a défait la copie que la base a reçue, c'est la fusion de cet autre lot dans la base qui décide, pas cet outil.
+- Si les deux lots partagent un commit, l'outil essaie aussi l'autre ordre d'entrée : si le fichier ne finit pas pareil, refus.
+- Durée sur ce cas réel : 48 s pour 01, 50 s pour 10, 26 s pour 59.
+- Limite, ancienne : un relais qui défait un commit de son prédécesseur, sans que l'un ou l'autre ait rien d'autre dans ce fichier, est accepté avant comme après ; si la base tient déjà ce commit sous un autre sha, le résultat dépend alors de l'ordre d'entrée.
+- Faux refus restant, par prudence : la base a renommé le fichier après avoir reçu la copie.
 
 ## Résultat sur le vrai dépôt (base origin/eq/paquet-49, 2026-12-23, mesuré sur af5a5306c)
 c18t-01 (sortie 1) :
@@ -51,7 +54,7 @@ Ces refus sont de **vrais conflits**. Le faux refus face à c18t-02 a disparu ; 
 Une mesure par case. Sur c18t, l'ancien s'arrêtait au premier faux refus : le neuf va plus loin dans la liste et paie `git blame` et les fusions à blanc, d'où trois fois plus de temps. Rien ne change pour un tour sans fichier commun.
 
 ## Contrôles
-Les résultats joués sur ce code sont dans `rep-banc-lots-relecture.md`, écrit après eux ; `scripts/bench/test_lots_ouverts.sh` : 161 verts, 0 rouge.
+Les résultats joués sur ce code sont dans `rep-banc-lots-relecture.md`, écrit après eux ; `scripts/bench/test_lots_ouverts.sh` : 165 verts, 0 rouge.
 
 ## Ce qui n'est pas vert ou pas pris
 - Ancien, non pris : un fichier dont le nom commence par « commit » suivi d'une espace n'est jamais vu par l'outil.
@@ -63,7 +66,7 @@ Les résultats joués sur ce code sont dans `rep-banc-lots-relecture.md`, écrit
 - Anciens, non pris : si `awk`, `comm`, `sort`, `grep` ou `sed` tombe en panne, l'outil peut dire « aucun fichier commun » (git et python3 en panne : jamais) ; deux lots qui changent la même ligne puis fusionnent chacun l'ancienne tête de l'autre en gardant leur côté : accepté, avec le conseil « à savoir » (les fusions ne comptent pas comme un changement propre).
 - Plus sévère qu'avant, exprès : un fichier renommé compte aussi sous son ancien nom ; un lot qui le renomme et un lot qui le change sont donc refusés, là où l'outil les laissait passer.
 - Il faut un clone assez profond : dans un clone superficiel, l'outil a refusé à tort ce lot face à `eq/rep-t17-prises` ; réglé par `git fetch --deepen=300 origin eq/rep-t17-prises eq/paquet-49`.
-- Le script a pris environ 330 lignes de plus : c'est le prix des cas de renommage et de copie défaite trouvés par les relectures.
+- Le script a pris environ 350 lignes de plus : c'est le prix des cas de renommage et de copie défaite trouvés par les relectures.
 - Aucun test de l'appli n'exerce ce script : la preuve est `scripts/bench/test_lots_ouverts.sh`, joué par le self-test.
 - Les commits 3adf997ad et 8ebd9ed7e portent une ligne « Co-Authored-By » qui nomme un modèle, contre la fiche ; ni amend ni force-push : ils restent.
 - Pendant sa lecture, un relecteur a créé par erreur `/scripts/bench/` (deux copies de ces scripts) à la racine de la machine jetable, hors du dépôt. Sans effet, laissé en place. Un autre a écrit puis déplacé ou effacé quelques-uns de ses propres fichiers à la racine et dans `/root`.

@@ -46,6 +46,7 @@ class C18t80PlaceTest {
     /** The steps of the melody's loop in A and in B, after ● Clavier while part [heard] plays and A is shown. */
     private fun loopsAfterTake(heard: Int): List<Int> {
         val vm = song()
+        vm.togglePlay(); idle()
         vm.setFollowSong(false)
         vm.songPartSwappedForTest(heard, onRow(16 * heard)); idle()
         assertEquals(0, vm.project.value.scene)

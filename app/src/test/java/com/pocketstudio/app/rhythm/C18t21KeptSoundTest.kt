@@ -88,4 +88,42 @@ class C18t21KeptSoundTest {
         val said = vm.notice.value
         assertTrue("said « $first », then « $said »: the sound is lost at the next opening", said != null && said != first)
     }
+
+    private fun whistleOnPadOne(): RhythmViewModel {
+        val dir = com.pocketstudio.app.library.MySoundLibrary.store(app).dir
+        dir.deleteRecursively()
+        runBlocking { com.pocketstudio.app.library.MySoundLibrary.refresh(app) }
+        val store = ProjectStore(projects)
+        store.save("p-nuit", Project(name = "Nuit").addTrack("Lead")!!)
+        CurrentProject.set(app, "p-nuit")
+        NativeEngine.sink = Sink()
+        val vm = RhythmViewModel(app)
+        waitUntil("the project never opened") { vm.project.value.tracks.size > 1 }
+        vm.selectPad(0)
+        val whistle = com.pocketstudio.app.audio.Pcm(FloatArray(48_000 * 4 / 10) { i -> (0.5 * kotlin.math.sin(i * 0.3)).toFloat() }, 1, 48_000)
+        waitUntil("the whistle never reached the pad") { vm.project.value.drums.lanes[0].sample != null || vm.placeOnPad(whistle, "Sifflet").let { false } }
+        assertTrue(vm.keepPadInLibrary(0))
+        waitUntil("never kept") { com.pocketstudio.app.library.MySoundLibrary.sounds.value.isNotEmpty() && vm.notice.value?.contains("bibliothèque") == true }
+        return vm
+    }
+
+    /** V1-196: the sound removed, « est dans ta bibliothèque » is no longer true. */
+    @Test
+    fun theMessageGoesWithTheSoundRemoved() {
+        val vm = whistleOnPadOne()
+        val kept = com.pocketstudio.app.library.MySoundLibrary.sounds.value.single()
+        repeat(10) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)) }
+        assertTrue("the test's own hypothesis: the message stays while the sound is there", vm.notice.value?.contains("bibliothèque") == true)
+        runBlocking { com.pocketstudio.app.library.MySoundLibrary.delete(app, kept.id) }
+        repeat(20) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(5) }
+        assertEquals("the sound is gone, the message stays", null, vm.notice.value)
+    }
+
+    /** V1-166: a whistle kept from the kick's pad is not filed with the kicks; the message says where to choose. */
+    @Test
+    fun aWhistleKeptFromTheKickPadIsNotAKick() {
+        val vm = whistleOnPadOne()
+        assertEquals("fx", com.pocketstudio.app.library.MySoundLibrary.sounds.value.single().kind)
+        assertTrue("« ${vm.notice.value} » does not say the family can be chosen", vm.notice.value.orEmpty().contains("famille"))
+    }
 }

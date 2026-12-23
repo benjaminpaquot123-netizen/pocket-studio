@@ -1,12 +1,12 @@
 # Rapport du lot C18T-27 (correcteur)
 
 Branche `eq/c18t-27`, partie de `eq/c18t-21` (f1a4dcbd2) et `eq/c18t-30` (911c1de3a). État : « tenté », jamais « corrigé » (un testeur neuf doit le constater).
-Rouge : 09564928a. Vert : cf0ff0b07. Aucun « déjà fait », aucun « non pris ».
+Rouge : 09564928a, puis fea5ff119 (relecture). Vert : cf0ff0b07, puis d1cf37e21. Aucun « déjà fait », aucun « non pris ».
 
 | Défaut | État | Preuve (rouge avant, vert après) |
 |---|---|---|
 | V1-059 | tenté | C18t27WordsTest#theReportSaysTheRateChosen |
-| C18-fichiers-38 | tenté | C18t27WordsTest#aFileNotCopiedIsNeverSaidInMyFiles (témoin controlAFileCopiedIsStillSaidInMyFiles) |
+| C18-fichiers-38 | tenté | C18t27WordsTest#aFileNotCopiedIsNeverSaidInMyFiles , theWindowOfAFileNotCopiedOpensTheShareMenuAgain (témoin controlAFileCopiedIsStillSaidInMyFiles) |
 | V1-177, V1-183 | tentés | C18t27SheetTest#theNameSwitchSaysWhatItDoesOnAndOff |
 | V1-193 | tenté | C18t27VideoSheetTest#aVideoSaysItsPartAndItsLength, aVideoMadeBeforeSaysItsLengthAtLeast |
 | V1-218 | tenté | C18t27SheetTest#theEndMessageComesInSight |
@@ -25,6 +25,7 @@ Rouge : 09564928a. Vert : cf0ff0b07. Aucun « déjà fait », aucun « non pris 
 ## Tests changés
 
 - `ExportDoneShowsFileTest#theTextSaysTheNameAndTheFolder` exigeait « Mes fichiers » quand la copie a échoué : c'est le défaut C18-fichiers-38. Il exige maintenant le menu de partage, et jamais « Mes fichiers ».
+- `C18t27WordsTest#theSecondSongOfAStyleIsAskedForARealName` demandait que le champ propose « House » pour « House 2 » : c'était une régression, trouvée en relecture (deux morceaux pris pour deux versions du même). Il demande maintenant « House 2 ».
 - `C18t27SheetTest#aboveTheOpenGuideEverySlideLeadsToTheLastButton` a changé après le commit rouge : il prenait « Enregistrer autrement » pour le dernier bouton, alors que c'est « Mes fichiers ». Il demande maintenant « Partager » et « Mes fichiers » entiers à la fin, et « Enregistrer autrement » vu entier en chemin. Rejoué sur l'ancien `ShareSheet.kt` : toujours rouge.
 - `C18t27SheetTest#controlAtTheUsualSizeTheCountStaysBesideTheClock` demande en plus que la durée soit alignée à gauche avec la phrase du volume.
 
@@ -37,6 +38,7 @@ Rouge : 09564928a. Vert : cf0ff0b07. Aucun « déjà fait », aucun « non pris 
 - `:project-model:test` en entier : 1962 tests, 1 rouge (ci-dessus).
 - Appli, anciens tests des fichiers touchés (ligne « tests: ») : 190 tests, 1 rouge, `ExportDoneShowsFileTest` ci-dessus, vert une fois changé.
 - `*C18t27*`, `ExportDoneShowsFileTest` changé, trois classes du banc et le siège v1_216 (copie temporaire, non commitée) : 53 tests, 0 rouge.
+- Après la correction de relecture, sur d1cf37e21 : `*C18t27*` et les anciens tests du nom et de la fenêtre de fin, 0 rouge. Les autres mesures datent de cf0ff0b07 ; la garde transverse n'a pas été rejouée depuis.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts ; sa partie « langues » est rouge (code 1) à cause des seules clés orphelines.
 - `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.
 - Captures regardées en entier, non commitées : page Partager en français et en allemand, interrupteur éteint, volume visé couché (avant et après), message de fin, partie choisie de la vidéo, lignes de « Mes fichiers ».

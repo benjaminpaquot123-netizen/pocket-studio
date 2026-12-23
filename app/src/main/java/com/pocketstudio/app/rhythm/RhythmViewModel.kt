@@ -2832,11 +2832,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: java.io.IOException) {
                 AppLog.add("Prise : la voix à compléter n'a pas pu être relue (${e.message})")
                 null
+            } catch (e: OutOfMemoryError) {
+                AppLog.add("Prise : pas assez de mémoire pour compléter la voix")
+                null
             }
             val top = session.undoTop
             var forgotten: AudioClip? = null
             if (passage == null) {
                 // The bars cannot go into the voice: kept on their own in « Prises ».
+                forgotten = project.value.passageForgets(r.take.track)
                 session.edit { it.withKeptTake(r.take) }
             } else {
                 val (sample, prepared) = withContext(Dispatchers.IO) {

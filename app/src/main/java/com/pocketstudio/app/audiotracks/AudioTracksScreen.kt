@@ -417,6 +417,8 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
     var colouring by rememberSaveable(t.id) { mutableStateOf(false) }
     var dropping by rememberSaveable(t.id) { mutableStateOf(false) }
     val sung = ui.recording?.takeIf { it.track == t.id }
+    // The question goes with its take: one that ended by itself leaves none for the next.
+    androidx.compose.runtime.LaunchedEffect(sung == null) { if (sung == null) dropping = false }
     val keptInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val kept = keptTake(t, sung != null, ui, keptInSight)
     // Lot C02, CMA-86: the track touched in « Mon morceau » is brought into sight as the page opens.

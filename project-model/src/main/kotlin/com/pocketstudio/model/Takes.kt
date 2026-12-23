@@ -170,11 +170,11 @@ private fun AudioClip.startedEarlier(leadSeconds: Double, bpm: Double, stepsPerB
     fun rest(at: Int) = total - (at - start) * stepMs
     // Slow songs: the offset does not reach half an eighth, a sixteenth then.
     val at = startBy(2).takeIf { kotlin.math.abs(rest(it)) <= AudioClip.MAX_OFFSET_MS } ?: startBy(1)
-    val lead = kotlin.math.ceil(leadSeconds * 1000.0 / stepMs - 1e-6).toInt()
+    val before = start - at
     return copy(
         start = at, offsetMs = rest(at).toFloat(), nudgeMs = manualOffsetMs,
-        // The loop holds what was added, in whole bars.
-        loopSteps = if (song) loopSteps else (loopSteps + lead + stepsPerBar - 1) / stepsPerBar * stepsPerBar,
+        // The loop holds the steps added, in whole bars; an offset taken up adds none.
+        loopSteps = if (song || before <= 0) loopSteps else (loopSteps + before + stepsPerBar - 1) / stepsPerBar * stepsPerBar,
     )
 }
 
@@ -187,7 +187,8 @@ fun Project.withKeptTake(take: PendingTake): Project {
     val playing = track?.clip ?: return withTake(take)
     if (playing.file == take.file || track.otherTakes.any { it.file == take.file }) return this
     val alone = withAudioTrack(track.copy(clip = null)).withTake(take).audioTracks.first { it.id == take.track }.clip ?: return this
-    val kept = listOf(alone) + track.otherTakes
+    // Numbered after every take of the track, the one playing included.
+    val kept = listOf(alone.copy(take = track.nextTake())) + track.otherTakes
     return withAudioTrack(track.copy(previous = kept.first(), older = kept.drop(1)))
 }
 

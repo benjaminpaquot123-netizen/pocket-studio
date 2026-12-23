@@ -367,6 +367,19 @@ internal object BenchPristine {
         if (closingBusy() > 0) println("BenchPristine: ${closingBusy()} closing save(s) still running after $capMs ms (put back all the same)")
     }
 
+    /**
+     * Android's FileProvider keeps, for the whole process, the folders of the first app that shared a file. A phone has one
+     * app per process; the bench opens one per seat in the same JVM, each with its own folders: the next seat's file was
+     * refused, « Partager » made it and nothing opened (tour 18, seats Ae, Gd and Jd). Emptied as a new process has it.
+     */
+    fun forgetShareFolders() {
+        val kept = androidx.core.content.FileProvider::class.java.declaredFields
+            .filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && Map::class.java.isAssignableFrom(it.type) }
+            .map { f -> f.isAccessible = true; f.get(null) as MutableMap<*, *> }
+        if (kept.isEmpty()) println("BenchPristine: FileProvider's kept folders not found (another androidx.core?): a second seat could not share")
+        kept.forEach { m -> synchronized(m) { m.clear() } }
+    }
+
     private fun closingBusy(): Int =
         (staticField(com.pocketstudio.app.rhythm.ClosingSaves::class.java, "busy") as? java.util.concurrent.atomic.AtomicInteger)?.get() ?: 0
 

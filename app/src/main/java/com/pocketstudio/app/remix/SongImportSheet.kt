@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Project
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongImport
@@ -40,6 +41,7 @@ import com.pocketstudio.model.SongPlace
 import com.pocketstudio.model.SongSection
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledAlertDialog
 
@@ -57,8 +59,8 @@ fun SongImportSheet(
     val info = set.info
     var choice by remember(set.id) { mutableStateOf(SongImport.defaults(project)) }
     var parts by remember(set.id) { mutableStateOf<List<SongSection>?>(null) }
-    LaunchedEffect(set.id) { parts = runCatching { sections() }.getOrDefault(emptyList()) }
-    val songBars = if (info.bpm > 0) ((set.seconds - info.firstBeat) / (240.0 / info.bpm)).toInt().coerceAtLeast(1) else 0
+    LaunchedEffect(set.id) { parts = partsOrNone(sections) }
+    val passage = PassageBars.of(set, project.beatsPerBar)
     val songFree = project.song.isEmpty()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var going by remember(set.id) { mutableStateOf(false) }
@@ -92,14 +94,14 @@ fun SongImportSheet(
                 }
                 Heading(tr("Où la mettre"))
                 Choice(tr("Toute la chanson, à partir de la brique A"), choice.place == SongPlace.Whole, "import_whole") { choice = choice.copy(place = SongPlace.Whole) }
-                if (songBars > 1) {
+                if (passage.total > 1) {
                     Choice(tr("Seulement un passage"), choice.place == SongPlace.Passage, "import_passage") { choice = choice.copy(place = SongPlace.Passage) }
                     if (choice.place == SongPlace.Passage) {
                         Stepper(tr("De la mesure %d", choice.fromBar + 1), "import_from") { d ->
-                            choice = choice.copy(fromBar = (choice.fromBar + d * 4).coerceIn(0, (songBars - 1).coerceAtLeast(0)))
+                            choice = choice.copy(fromBar = passage.start(choice.fromBar + d * 4))
                         }
-                        Stepper(tr("%d mesures", choice.bars), "import_bars") { d ->
-                            choice = choice.copy(bars = (choice.bars + d * 4).coerceIn(4, 64))
+                        Stepper(trCount(passage.length(choice), "1 mesure", "%d mesures"), "import_bars") { d ->
+                            choice = choice.copy(bars = passage.stepped(choice, d))
                         }
                     }
                 }
@@ -128,7 +130,7 @@ fun SongImportSheet(
                     Switch(choice.bricks && can, onCheckedChange = null, enabled = can)
                 }
                 // Lot F53: what « Mettre dans mon projet » will do, said before it is done.
-                importNotes(set, project, choice).takeIf { it.isNotEmpty() }?.let { notes ->
+                importNotes(set, project, passage.asked(choice.copy(bricks = choice.bricks && can && parts?.isEmpty() != true))).takeIf { it.isNotEmpty() }?.let { notes ->
                     Text(
                         notes.joinToString("\n"), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary,
                         modifier = Modifier.padding(top = 8.dp).testTag("import_notes"),
@@ -143,11 +145,12 @@ fun SongImportSheet(
                     val found = parts
                     if (going) return@Button
                     going = true
+                    val asked = passage.asked(choice)
                     if (choice.bricks && bricksPossible && found == null) {
-                        // The parts still being read: they are waited for, then it goes in.
-                        scope.launch { val read = runCatching { sections() }.getOrDefault(emptyList()); put(choice.copy(bricks = read.isNotEmpty()), read) }
+                        // The parts still being read: they are waited for, then it goes in (unless « Annuler » closed the sheet).
+                        scope.launch { val read = partsOrNone(sections); put(asked.copy(bricks = read.isNotEmpty()), read) }
                     } else {
-                        put(choice.copy(bricks = choice.bricks && bricksPossible && !found.isNullOrEmpty()), found.orEmpty())
+                        put(asked.copy(bricks = choice.bricks && bricksPossible && !found.isNullOrEmpty()), found.orEmpty())
                     }
                 },
                 modifier = Modifier.testTag("import_go"),
@@ -157,10 +160,56 @@ fun SongImportSheet(
     )
 }
 
+/** The song's parts, none when they cannot be read. The sheet closed meanwhile stops it there: nothing goes in (C18-remix-27). */
+private suspend fun partsOrNone(sections: suspend () -> List<SongSection>): List<SongSection> =
+    try {
+        sections()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Throwable) {
+        emptyList()
+    }
+
+/**
+ * « Seulement un passage » of a song of [total] bars, counted in the project's bars of [beats] beats
+ * (C18-remix-187): it starts on bars 1, 5, 9… (C18-remix-184) and never goes past the song's end
+ * (C18-remix-38). The length wished stays in the choice: it comes back where the song has room for it.
+ */
+private class PassageBars(val total: Int, private val beats: Int) {
+    fun start(bar: Int) = bar.coerceIn(0, ((total - 1) / 4 * 4).coerceAtLeast(0))
+
+    private fun left(choice: SongImport) = (total - choice.fromBar).coerceAtLeast(1)
+
+    fun length(choice: SongImport) = minOf(choice.bars, left(choice))
+
+    /** The length after « + » ([d] 1) or « − » (-1): 4, 8, 12… bars, or all that is left. */
+    fun stepped(choice: SongImport, d: Int): Int {
+        val now = length(choice)
+        return when {
+            d > 0 -> if (now >= left(choice)) choice.bars else (now / 4 + 1) * 4
+            else -> ((now + 3) / 4 - 1) * 4
+        }.coerceIn(4, 64)
+    }
+
+    /** [choice] as the import takes it: no longer than the song, in the song's bars. */
+    fun asked(choice: SongImport) = if (choice.place == SongPlace.Passage) choice.copy(bars = length(choice)).inSongBars(beats) else choice
+
+    companion object {
+        fun of(set: StemSet, beatsPerBar: Int): PassageBars {
+            val beats = beatsPerBar.coerceAtLeast(1)
+            // The song is cut on its own bars of four beats: the fewest project bars that make whole ones.
+            val whole = (1..4).first { it * beats % 4 == 0 }
+            val songBeats = ((set.seconds - set.info.firstBeat) * set.info.bpm / 60.0 + 1e-6).toInt().coerceAtLeast(0)
+            return PassageBars(songBeats / beats / whole * whole, beats)
+        }
+    }
+}
+
 /**
  * Lot F53 (Remix 3): what the import will do that the user may not expect, one sentence each: the
  * tempo chosen confirmed (DIALOG-77), a project made as long as the song (DIALOG-76), the song's
- * end cut where the project's song ends (SONS-72). The song is put at the project's start.
+ * end cut where the project's song ends (SONS-72). The song is put at the project's start. Its
+ * parts made bricks ([SongImport.bricks]) hold it whole, however long (C18-remix-115).
  */
 internal fun importNotes(set: StemSet, project: Project, choice: SongImport): List<String> {
     val info = set.info
@@ -175,7 +224,8 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     val beats = if (choice.place == SongPlace.Passage) minOf(choice.bars * 4.0, songBeats - choice.fromBar * 4.0) else songBeats
     val steps = kotlin.math.ceil(beats * 4 - 1e-6).toLong()
     if (steps <= 0) return notes
-    val longest = com.pocketstudio.model.SongPart.MAX_BARS.toLong() * project.stepsPerBar.coerceAtLeast(1)
+    val asBricks = choice.bricks && choice.place != SongPlace.Passage
+    val longest = if (asBricks) Long.MAX_VALUE else com.pocketstudio.model.SongPart.MAX_BARS.toLong() * project.stepsPerBar.coerceAtLeast(1)
     val projectSteps = if (project.song.isEmpty()) {
         notes += tr("Ton morceau va s'allonger pour durer autant que la chanson (%s).", clockOf(minOf(steps, longest) * 15.0 / tempo))
         longest

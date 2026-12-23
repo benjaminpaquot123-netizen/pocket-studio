@@ -53,4 +53,22 @@ class C18t15ForgottenHitTest {
             assertEquals("level $level", listOf(r.total, 0, 3, 0), listOf(r.right, r.extra, r.stars, r.tendency))
         }
     }
+
+    /** The first hit too, wherever the pads tell it (« Boum boum » is four times the same hit: the last is shown). */
+    @Test
+    fun theFirstHitForgottenIsTheOneShown() {
+        for (level in 2..PadChallenge.LEVELS.size) {
+            val r = without(level, 0)
+            assertEquals("level $level", listOf(0), missed(r))
+            assertEquals("level $level", listOf(r.total - 1, 0, 0), listOf(r.right, r.extra, r.tendency))
+        }
+    }
+
+    /** A first touch a little early moves every place: the hit forgotten is still the one shown. */
+    @Test
+    fun anEarlyFirstTouchDoesNotMoveTheForgottenHit() {
+        val c = PadChallenge.make(5, listOf(8, 9, 10), 120.0)!!
+        val taps = c.hits.dropLast(1).mapIndexed { i, h -> PadChallenge.Tap(h.pad, Math.round(h.beat * c.beatMs) + if (i == 0) 0L else 70L) }
+        assertEquals(listOf(6), missed(PadChallenge.score(c, taps)))
+    }
 }

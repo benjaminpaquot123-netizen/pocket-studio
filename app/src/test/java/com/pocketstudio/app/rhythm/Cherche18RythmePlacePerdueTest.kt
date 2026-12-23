@@ -158,6 +158,24 @@ class Cherche18RythmePlacePerdueTest {
         assertEquals(listOf("0:0", "1:1", "2:2", "2:2", "3:3"), heard(vm, 5) { if (it == 0) vm.duplicateSongPart(0) else if (it == 2) vm.undo() })
     }
 
+    /** The screens not following the song: A, one bar, made two bars long while it plays: both are heard, then B. */
+    @Test
+    fun aPartMadeLongerWhileItPlaysIsHeardWhole() {
+        val vm = playing(listOf(0, 1, 0, 1), 1)
+        vm.setFollowSong(false)
+        vm.showSceneToEdit(0)
+        assertEquals(listOf("0:0", "0:1", "1:2"), heard(vm, 3) { if (it == 0) vm.setDrumBars(2) })
+    }
+
+    /** The same length given by the part's number of times, a gesture that tells the engine at once. */
+    @Test
+    fun control_aPartRepeatedWhileItPlaysIsHeardWhole() {
+        val vm = playing(listOf(0, 1, 0, 1), 1)
+        vm.setFollowSong(false)
+        vm.showSceneToEdit(0)
+        assertEquals(listOf("0:0", "0:1", "1:2"), heard(vm, 3) { if (it == 0) vm.setSongRepeats(0, 2) })
+    }
+
     private companion object {
         const val CMD_SET_TRANSPORT = 5
         const val CMD_ARM_SCENE_SWAP = 40

@@ -2,9 +2,9 @@
 
 Branche `eq/rep-t17-padlive-2`, partie de `e703b6b1` (`eq/paquet-47`). Code : `633f2037` puis `29f13351`. État : « tenté ».
 
-## Phrase d'acceptation (corrigée par le chef : « ni disparue » est retiré)
-Si la ligne des deux prises tient, elle est lisible et ne recouvre rien ; si elle ne tient pas, elle est vraiment absente de l'arbre (ni composée, ni lue par TalkBack à un endroit faux). Les pads gardent leur taille et leur place quand « Perf gardée » s'affiche.
-Tenu en français, dans les 14 langues traduites et en pseudo-langue, à 100 % et 130 %, sur téléphone 360 et 411 et sur tablette 8 pouces.
+## Phrase d'acceptation (décision du chef, option a ; remplace celle de la fiche)
+« À 100 %, la ligne « ● REC : ta perf… » se lit et ne couvre rien ; à 130 %, sur un petit écran où elle ne tient pas, elle est vraiment absente et TalkBack ne la lit pas. » `RepT17PadliveStillPadsTest` reste comme il est.
+Tenu dans la matrice (14 langues, français et pseudo-langue, téléphones 360 × 780 et 411 × 914, tablette 8 pouces). Un écart à 100 % hors matrice : voir « Où la ligne est absente ».
 
 ## Cause
 La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujours la ligne, mais ne la plaçait pas quand elle aurait fait bouger les pads (règle de `f6c621cd`). Une ligne mesurée et non placée reste en haut à gauche pour TalkBack et pour la matrice, par-dessus « Pad Live », « ? », « 124 » et « REC ». À l'écran, elle ne se voyait pas du tout.
@@ -20,7 +20,9 @@ Sur des téléphones courts pour leur taille de texte (hauteurs utiles). Mesuré
 - 360 de large : à 115 %, 760 et 768 dp ; à 130 %, de 760 à 800 dp ; à 150 %, de 760 à 872 dp ;
 - 411 de large : à 130 %, de 784 à 800 dp ; à 150 %, de 800 à 848 dp.
 
-En hindi : 360 à 130 %, 708 dp. Par calcul seulement : 360 à 100 %, vers 656 à 690 dp. `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` l'exige à 360 × 780. Avant ce lot, elle ne se voyait pas non plus sur ces écrans.
+En hindi : 360 à 130 %, 708 dp.
+
+**À 100 % aussi, dans une bande étroite, hors des écrans de la matrice** : 360 de large, mesuré tous les 12 dp de 560 à 896 dp, dans les 15 langues : absente à 668 et 680 dp (fr, nl, es, pt-BR, de, it, tr, id), à 656, 668 et 680 (en, pl), à 668, 680 et 692 (ja), à 656 seulement (hi, ar, ko, zh-CN) ; dite partout ailleurs. 411 de large : dite partout. Un téléphone de 360 × 740 avec barre d'état et trois boutons (24 + 48 dp) tombe à 668 dp. Quand elle est absente, elle n'est pas dans l'arbre du tout. `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` l'exige à 360 × 780. Avant ce lot, elle ne se voyait pas non plus sur ces écrans.
 
 ## À savoir
 - Prix : là où la ligne apparaît maintenant, les pads sont plus bas qu'avant. Mesuré en français, hauteur d'un pad, base puis lot : 360 × 708 à 100 %, 120 puis 103 dp ; 360 × 740 à 100 %, 130 puis 115 ; 411 × 842 à 130 %, 145 puis 125 ; aucun changement à 360 × 780 et 411 × 891 à 100 %. La place gardée sous eux est vide, ou montre le tempo sur un écran d'au moins 760 dp.
@@ -32,6 +34,7 @@ En hindi : 360 à 130 %, 708 dp. Par calcul seulement : 360 à 100 %, vers 656 �
 - `scripts/bench/garde-classes.txt` : les six classes `CaptureMatrix*` y sont. Aucune ne porte l'étiquette de la garde transverse, donc pas de double jeu.
 
 ## Tests
+La fusion de l'intégration (`a4433e741`) n'apporte que des documents : le code testé n'a pas bougé, rien n'est rejoué.
 Sur `29f13351`, tous verts : les six classes `CaptureMatrix*` entières (470 tests), tout `com.pocketstudio.app.padlive`, toutes les classes `*PadLive*`, `StillPadsEverywhereTest`, `TalkBackNamesTest`, `A11yTargetsFixTest`. `garde-transverse.sh` : 48 classes, 754 tests, vert.
 Écrans entiers regardés : téléphone 360, tablette 8 et téléphone 411 à 130 %, en fr, es et ar ; téléphone 360 aussi à 100 % en fr et ar ; tablette aussi à 100 % en es.
 

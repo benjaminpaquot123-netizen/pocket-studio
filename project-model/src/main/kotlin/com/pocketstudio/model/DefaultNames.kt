@@ -145,6 +145,9 @@ object DefaultNames {
         return name
     }
 
+    /** One of [KIT_PADS] as shown: the cymbal, saved « Crash » in a kit's sounds, has the pad's own name, the one the courses say (V1-265). */
+    private fun kitWord(rest: String): String = if (rest == "Crash") tr("Cymbale") else tr(rest)
+
     /**
      * A pad's sound as shown: also "Batterie · <song>" for a part cut from a separated song and
      * "<kit> · Caisse" for a kit's sound. Only these exact French forms, the ones the app saves, are
@@ -158,8 +161,10 @@ object DefaultNames {
             val first = name.substring(0, cut)
             val rest = name.substring(cut + JOIN.length)
             if (first in STEMS && rest.isNotEmpty()) return tr(first) + JOIN + rest
-            if (rest in KIT_PADS) return tr(first) + JOIN + tr(rest)
+            if (rest in KIT_PADS) return tr(first) + JOIN + kitWord(rest)
         }
+        // The cymbal the assistant shapes for its pad.
+        if (name == StarterWizard.RIDE_NAME) return tr(name)
         return name
     }
 
@@ -172,7 +177,7 @@ object DefaultNames {
         val cut = name.indexOf(JOIN)
         if (cut > 0 && !isDefault(name)) {
             val rest = name.substring(cut + JOIN.length)
-            if (rest in KIT_PADS) return tr(rest)
+            if (rest in KIT_PADS) return kitWord(rest)
         }
         return shownSample(name)
     }

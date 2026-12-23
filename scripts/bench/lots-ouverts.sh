@@ -19,7 +19,7 @@
 # twice), unless one same commit deletes it and makes another file.
 # What the base has got from a lot meanwhile, even under other commits (a cherry-pick), is no change of that lot any more:
 # merged into the base, the lot leaves the file as it is there; trial merges check that it undoes nothing in the other,
-# and, when the two share a commit, that the file ends the same whichever enters first.
+# and that the file ends the same whichever enters first.
 # Not recognised, so refused, as before: the same change cut into other commits (one here, two there), a copy next to a
 # line that a lot or its base had already changed, a copy in a text that repeats itself when the bases differ, a copy
 # undone then made again, one with a mode changed on one side only, one made after the file
@@ -526,10 +526,8 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       back+=$'\n'"$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_b"$'\n'"$held_b" "$by_b"$'\n'"$held_b"))" "$b" "$a" "$by_b")" || lost
       back+=$'\n'"$(revives "$held_a" "$a" "$b" "$by_a" held)" || lost
       back+=$'\n'"$(revives "$held_b" "$b" "$a" "$by_b" held)" || lost
-      if [ -n "$advice" ]; then
-        back+=$'\n'"$(swayed "$held_a" "$a" "$b")" || lost
-        back+=$'\n'"$(swayed "$held_b" "$b" "$a")" || lost
-      fi
+      back+=$'\n'"$(swayed "$held_a" "$a" "$b")" || lost
+      back+=$'\n'"$(swayed "$held_b" "$b" "$a")" || lost
       shared="$(common_all "$shared" "$(common_all "$by_a" "$by_b")"; grep . <<< "$back"$'\n'"$twice" | sort -u)"
     fi
     f="$(head -1 <<< "$shared")"

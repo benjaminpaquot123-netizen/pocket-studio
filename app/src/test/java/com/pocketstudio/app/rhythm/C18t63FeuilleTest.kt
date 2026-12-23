@@ -113,4 +113,18 @@ class C18t63FeuilleTest {
         compose.waitForIdle()
         assertEquals("opened again by itself", 0, sheets())
     }
+
+    /** A long press on an empty cell whose hit was not taken: no sheet later, when a touch puts one there. */
+    @Test
+    fun aSheetWhoseHitNeverCameDoesNotOpenLater() {
+        playing(drums())
+        compose.onNodeWithTag("roll_close").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("step_3").performScrollTo().performTouchInput { longClick() }
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(1000)
+        project = project.copy(drums = drums(0 to Hit(1f), 3 to Hit(1f)))
+        compose.waitForIdle()
+        assertEquals("opened by itself", 0, sheets())
+    }
 }

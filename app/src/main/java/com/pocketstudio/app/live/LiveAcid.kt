@@ -23,7 +23,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -45,12 +44,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.pocketstudio.app.settings.SettingsStore
-import com.pocketstudio.app.settings.KeyLayout
-import com.pocketstudio.app.synth.PlayKeys
 import com.pocketstudio.model.i18n.percent
 import com.pocketstudio.model.i18n.tr
-import com.pocketstudio.model.LiveCells
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.ui.FitText
@@ -96,7 +91,7 @@ fun LiveAcid(ui: LiveScreenUi, actions: LiveActions, modifier: Modifier) {
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Neon.SurfaceHigh).padding(12.dp).testTag("live_acid_none"),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            // V1-136: straight to writing one here, in the brick shown: the 303's keys come up, no track needed first.
+            // V1-136: straight to writing one here, in the brick shown: Notes comes up, its keys play the 303 (the 303 needs not be there first).
             val brick = ui.grid?.row?.takeIf { it >= 0 } ?: ui.project.scene
             Button(onClick = { actions.recordCell(SongPart.ACID, brick) }, modifier = Modifier.heightIn(min = 48.dp).testTag("live_acid_write")) {
                 Text(tr("Écrire une ligne 303"))
@@ -248,27 +243,3 @@ private fun BigSlider(label: String, param: Int, value: Float, actions: LiveActi
         }
     }
 }
-
-/** V1-136: the 303's keys while its cell records and the song has no instrument track (Notes then has no key of its own). */
-@Composable
-internal fun LiveAcidKeys(ui: LiveScreenUi, actions: LiveActions, modifier: Modifier = Modifier) {
-    val settings by SettingsStore.state.collectAsState()
-    Column(modifier.testTag("live_notes"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            tr("Tes notes vont dans la case. Retouche-la pour arrêter : la boucle se cale sur la mesure."),
-            Modifier.padding(horizontal = 2.dp), style = MaterialTheme.typography.bodySmall, color = Neon.Red,
-        )
-        // A glissando from the screen's edge plays, it does not go back.
-        Box(Modifier.systemGestureExclusion()) {
-            PlayKeys(
-                KeyLayout.Scale, ACID_OCTAVE, 2, ui.project.harmony, settings.englishNotes,
-                onNoteOn = { pitch, velocity -> actions.noteOn(LiveCells.ACID_TRACK, pitch, velocity) },
-                onNoteOff = { pitch -> actions.noteOff(LiveCells.ACID_TRACK, pitch) },
-                height = 150.dp, tag = "live_notes_keys", keyTag = "live_note",
-            )
-        }
-    }
-}
-
-/** The 303's keys start low, where its bass lines are. */
-private const val ACID_OCTAVE = 2

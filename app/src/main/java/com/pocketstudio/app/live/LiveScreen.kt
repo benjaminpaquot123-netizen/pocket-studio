@@ -1377,12 +1377,14 @@ private fun LiveGrid(
         // Tour 9 L11 (N3): the row over the grid as tall as it really is (two lines at a big text size).
         var topRow by remember { mutableStateOf(top - gap) }
         val cellW = fitW.coerceIn(MIN_CELL_W, MAX_CELL_W)
-        val cellH = ((innerH - (if (topLine) topRow + gap else 0.dp) - header - stopH - gap * (shown + 2)) / shown).coerceAtLeast(if (dense) ROW_MIN_DENSE else ROW_MIN_H)
         // V1-009: the first loop's word has its own line, over no dot; closed once, it is closed for good.
         val context = androidx.compose.ui.platform.LocalContext.current
         var firstLoopClosed by remember { mutableStateOf(FirstLoop.closed(context)) }
         // Not over an open panel: there the height goes to the rows (V1-100).
         val firstLoop = !dense && !firstLoopClosed && single != null && ui.playing && marks.here == null && marks.recording == null
+        // Its height is taken from the rows, so that it pushes none of them out of view.
+        var firstLoopH by remember { mutableStateOf(48.dp) }
+        val cellH = ((innerH - (if (topLine) topRow + gap else 0.dp) - (if (firstLoop) firstLoopH + gap else 0.dp) - header - stopH - gap * (shown + 2)) / shown).coerceAtLeast(if (dense) ROW_MIN_DENSE else ROW_MIN_H)
         val look = CellLook(clock, cellW.value, cellH.value, gap.value)
         Column(Modifier.padding(horizontal = GRID_PAD_H, vertical = GRID_PAD_V).testTag("live_grid"), verticalArrangement = Arrangement.spacedBy(gap)) {
             // Tour 9 L11 (N3, Arabic at 200 %: « Lancer à » and « Cases » cut in a fixed 42 dp row): « Cases » goes under
@@ -1429,7 +1431,7 @@ private fun LiveGrid(
                     if (h.canScrollForward) MoreColumns(h, Modifier.align(Alignment.CenterEnd))
                 }
             }
-            if (firstLoop) FirstLoopWord { FirstLoop.close(context); firstLoopClosed = true }
+            if (firstLoop) FirstLoopWord(Modifier.onSizeChanged { firstLoopH = with(density) { it.height.toDp() } }) { FirstLoop.close(context); firstLoopClosed = true }
             Box(Modifier.weight(1f, fill = false)) {
                 Column(
                     // V1-100: rows made low end in a short fade, that leaves the last letter in view.
@@ -1474,9 +1476,9 @@ private object FirstLoop {
 
 /** V1-009: the first loop's invitation, on a line of its own between the heads and the bricks, with its ✕. */
 @Composable
-private fun FirstLoopWord(close: () -> Unit) {
+private fun FirstLoopWord(modifier: Modifier, close: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).border(1.dp, Color(0xFF2C3035), RoundedCornerShape(12.dp)).padding(start = 14.dp),
+        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).border(1.dp, Color(0xFF2C3035), RoundedCornerShape(12.dp)).padding(start = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Three lines at most: at a big text size the words shrink rather than take the rows' place.
@@ -2096,9 +2098,6 @@ private fun LivePanel(
                         if (pads != null) LivePadsCard(pads, padsActions)
                     }
                 }
-                // V1-136: a 303 cell recording in a song without any instrument track still has its keys.
-                shown == LivePanelTab.Notes && ui.cellRecording?.key == SongPart.ACID && ui.project.instrumentTracks.isEmpty() ->
-                    LiveAcidKeys(ui, actions, Modifier.fillMaxSize())
                 shown == LivePanelTab.Notes -> LiveNotes(ui, actions, Modifier.fillMaxSize())
                 sideBySide -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     LiveFx(ui, columns, actions, Modifier.weight(1f).fillMaxHeight(), fx, tools = tight)

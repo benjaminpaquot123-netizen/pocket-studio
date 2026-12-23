@@ -797,6 +797,7 @@ class TutoController(
         // Lot L01, TUTOA-29 (t9-14): the console moved a little and nothing said what to do; the folded line names the
         // ringed fader and the gesture (the user still makes it).
         val said = go?.strip?.let { ch -> stripName(project.value, ch) }?.takeIf { it != "?" }?.let { com.pocketstudio.model.i18n.tr(LOWER_STRIP, it) }
+        TutoHints.stripNamed = go?.strip?.let { ch -> stripName(project.value, ch).takeIf { it != "?" }?.let { ch to it } }
         otherPart = if (said == null) elsewhere(u.current) else null
         _ui.value = u.copy(bravo = false, open = false, made = said ?: otherPart ?: u.made)
     }

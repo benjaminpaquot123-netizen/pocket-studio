@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -69,6 +70,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -537,8 +539,10 @@ fun LiveScreen(
                         val big = fontScale > 1f
                         var topLine by remember(maxWidth, fontScale) { mutableStateOf(44.dp) }
                         val sixRows = GRID_PAD_V * 2 + HEADER_COMPACT + 44.dp + (ROW_MIN_DENSE + 4.dp) * 6 + 4.dp * 2
-                        val panelMin = if (big) PANEL_MIN_BIG else PANEL_MIN
-                        val showTop = !big || maxHeight - sixRows - topLine - 4.dp >= panelMin
+                        // At the usual size too, the panel gives the few dp a song's « La prise » line takes from row F.
+                        val exact = maxHeight - sixRows - topLine - 4.dp
+                        val panelMin = if (big) PANEL_MIN_BIG else if (exact >= PANEL_MIN_SONG && exact < PANEL_MIN) exact else PANEL_MIN
+                        val showTop = !big || exact >= panelMin
                         val gridDense = if (!big) 48.dp + HEADER_COMPACT + 48.dp + (ROW_MIN_DENSE + 4.dp) * 6 + 40.dp
                         else sixRows + if (showTop) topLine + 4.dp else 0.dp
                         val gridShort = HEADER_COMPACT + 96.dp + (MIN_CELL_H + 6.dp) + 24.dp
@@ -698,6 +702,8 @@ private val PANEL_MIN = 300.dp
 private val PANEL_MAX = 470.dp
 /** V1-100: the same past the phone's 100 % text size, where the six rows come first. */
 private val PANEL_MIN_BIG = 200.dp
+/** V1-100: how far the panel gives way at 100 % so that row F stays whole; short of that, [PANEL_MIN]. */
+private val PANEL_MIN_SONG = 264.dp
 
 /**
  * « Finir la prise ? »: leaving the Live page during a take ends it (or drops it while armed). T17-06: when the take
@@ -753,7 +759,7 @@ private fun LiveTopBar(
     // T17-67: the page's name beside ←. On the bar's line when the tempo keeps all it had (its − and + too);
     // else just over ▶, still beside ← (the tempo and the counter keep the bar's whole height, so the grid loses the
     // least); over all the buttons only where even that takes the tempo's room.
-    // V1-189: the mode's chip goes with the name everywhere (beside it on a line, under it over ▶'s place).
+    // V1-189: the mode's chip goes with the name (beside it on a line, under it over ▶'s place).
     val density = androidx.compose.ui.platform.LocalDensity.current
     val titleStyle = MaterialTheme.typography.titleSmall.let { it.copy(lineHeight = it.fontSize * 1.2f) }
     val title = tr("Briques")
@@ -765,10 +771,26 @@ private fun LiveTopBar(
     val tempoMin = if (tempoW >= TEMPO_WITH_STEPS) TEMPO_WITH_STEPS else 56.dp * density.fontScale.coerceAtLeast(1f)
     val oneLine = tempoLeft >= tempoMin
     // The least a three-figure tempo reads whole in (45 dp, 67 at the phone's font 200 %).
-    val figure = 48.dp + 22.dp * (density.fontScale - 1f).coerceAtLeast(0f)
+    val figure = maxOf(48.dp, 45.dp + 22.dp * (density.fontScale - 1f).coerceAtLeast(0f))
     val stacked = !oneLine && tempoW - maxOf(titleW, chipW) - gap >= if (tempoW >= TEMPO_WITH_STEPS) TEMPO_WITH_STEPS else figure
     val name = @Composable { Text(title, Modifier.semantics { heading() }.testTag("live_title"), style = titleStyle, maxLines = 1, softWrap = false) }
-    val chip = @Composable { com.pocketstudio.app.ui.ModeChip(settings.simpleMode, openMode) }
+    val chip = @Composable { m: Modifier -> com.pocketstudio.app.ui.ModeChip(settings.simpleMode, openMode, m) }
+    // The name over the buttons: the chip then takes room the bar already has (its own 48 dp line pushed the grid's last
+    // row out): on the buttons' line, else under ← where big text makes the bar tall enough, else beside the name.
+    val own = !oneLine && !stacked
+    // The least the chip's word reads whole in: at its smallest size (ModeChip's 9 sp), with its padding.
+    val chipWord = with(density) { rememberTextMeasurer().measure(com.pocketstudio.app.ui.modeName(settings.simpleMode), MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 9.sp), maxLines = 1, softWrap = false).size.width.toDp() }
+    val chipLeast = (chipWord + 22.dp).coerceIn(48.dp, chipW)
+    val lineRoom = tempoW - gap - if (tempoW >= TEMPO_WITH_STEPS) TEMPO_WITH_STEPS else figure
+    val chipInLine = own && lineRoom >= chipLeast
+    // Under ←, the chip may use the bar's edge and the gap before ▶ (4 dp each).
+    val backRoom = 48.dp + CHIP_OVERHANG * 2 + (tempoW - figure).coerceAtLeast(0.dp)
+    val chipUnderBack = own && !chipInLine && density.fontScale >= VERY_BIG_TEXT && backRoom >= chipLeast
+    // The name over ▶ (and the chip) alone: the tempo and the counter keep the bar's whole height, the grid loses the least.
+    val headExtra = (titleW - 48.dp).coerceAtLeast(0.dp)
+    val overPlay = if (chipInLine) titleW <= chipLeast + gap + 48.dp
+        else chipUnderBack && tempoW - headExtra - (chipLeast - 48.dp - CHIP_OVERHANG * 2).coerceAtLeast(0.dp) >= figure
+    val chipMax = minOf(chipW, if (chipInLine) lineRoom else if (overPlay) backRoom - headExtra.coerceAtMost(backRoom - chipLeast) else backRoom)
     val play = @Composable {
         // ■ whenever something plays, the scene or the live pads' loops alone; a touch then stops it (the pads: « Tout couper »).
         val sounding = ui.playing || padsOn
@@ -790,7 +812,13 @@ private fun LiveTopBar(
     }
     val controls = @Composable { m: Modifier ->
         Row(m, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
-            play()
+            if (overPlay) Column {
+                name()
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    if (chipInLine) chip(Modifier.widthIn(max = chipMax))
+                    play()
+                }
+            } else play()
             Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { LiveTempo(p.tempoBpm, actions) }
             Counter(ui, padsOn)
             RecordButton(ui.take, actions.record)
@@ -801,19 +829,27 @@ private fun LiveTopBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(gap),
     ) {
-        IconButton(onClick = leave, modifier = Modifier.size(48.dp).testTag("live_back").spot("live_back", tr("Revenir"))) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
+        val back = @Composable {
+            IconButton(onClick = leave, modifier = Modifier.size(48.dp).testTag("live_back").spot("live_back", tr("Revenir"))) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
+            }
         }
+        if (chipUnderBack) Column(horizontalAlignment = Alignment.CenterHorizontally) { back(); chip(Modifier.overhang(CHIP_OVERHANG).widthIn(max = chipMax)) } else back()
         if (oneLine) {
             name()
-            chip()
+            chip(Modifier)
             controls(Modifier.weight(1f))
         } else if (stacked) {
-            Column { name(); chip() }
+            Column { name(); chip(Modifier) }
             controls(Modifier.weight(1f))
-        } else Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) { name(); chip() }
-            controls(Modifier.fillMaxWidth())
+        } else if (overPlay) controls(Modifier.weight(1f))
+        else Column(Modifier.weight(1f)) {
+            if (chipInLine || chipUnderBack) name()
+            else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) { name(); chip(Modifier) }
+            if (chipInLine) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                chip(Modifier.widthIn(max = chipMax))
+                controls(Modifier.weight(1f))
+            } else controls(Modifier.fillMaxWidth())
         }
     }
 }
@@ -842,6 +878,16 @@ fun liveQuantumLabel(code: Int): String = when (code) {
 private val LIVE_BAR_FULL = 380.dp
 /** From this width [LiveTempo] shows its − and + (its own TEMPO_STEPS_WIDTH). */
 private val TEMPO_WITH_STEPS = 150.dp
+/** From this text size the bar (the name over the buttons) is as tall as ← with the mode's chip under it, and « La prise » is two lines tall. */
+private const val VERY_BIG_TEXT = 1.8f
+private val CHIP_OVERHANG = 4.dp
+
+/** Drawn whole, but counted [by] narrower on each side (never under 48 dp): it hangs over the empty space beside it. */
+private fun Modifier.overhang(by: androidx.compose.ui.unit.Dp) = layout { measurable, constraints ->
+    val it = measurable.measure(constraints)
+    val w = (it.width - 2 * by.roundToPx()).coerceAtLeast(minOf(it.width, 48.dp.roundToPx()))
+    layout(w, it.height) { it.place((w - it.width) / 2, 0) }
+}
 
 /**
  * ●: ready (a red dot), armed (a blinking ring until the take starts on the launch line),
@@ -1101,11 +1147,19 @@ private fun TakeButton(label: String, tag: String, ghost: Boolean, onClick: () -
     ) { TakeText(label, true, style = MaterialTheme.typography.labelLarge, maxLines = 1) }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RowScope.TakeChoices(ui: LiveScreenUi, actions: LiveActions, armed: Boolean, openVersions: () -> Unit, ghost: Boolean, inline: Boolean = false) {
     // Audit stage 5: the short « La prise : » takes only its width and the choices wrap to a
     // second line rather than hide « Ajouter à la suite » behind a fade (cut at 400 dp in French).
+    // V1-100: at a very big text size the label goes over the choices, each then on one line: the line is lower, and an
+    // open panel leaves row F whole.
+    if (!armed && !inline && ui.project.song.isNotEmpty() && LocalDensity.current.fontScale >= VERY_BIG_TEXT) {
+        Column(Modifier.weight(1f)) {
+            TakeText(tr("La prise :"), ghost, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1)
+            TakeChoicesFlow(ui, actions, armed, openVersions, ghost, Modifier)
+        }
+        return
+    }
     TakeText(
         if (armed) tr("Prêt : l'enregistrement part au prochain lancement.") else tr("La prise :"), ghost,
         if (armed) Modifier.weight(1f, fill = false) else Modifier, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
@@ -1124,16 +1178,23 @@ private fun RowScope.TakeChoices(ui: LiveScreenUi, actions: LiveActions, armed: 
             if (versions > 0 && !armed) TakeButton(tr("Versions (%d)", versions), "live_versions", ghost, onClick = openVersions)
         }
     } else if (ui.project.song.isNotEmpty()) {
-        FlowRow(
-            Modifier.weight(1f, fill = false).then(if (ghost) Modifier else Modifier.testTag("live_take_choices")),
-            horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            TakeChoice(tr("Nouvelle version"), !ui.takeAppend, "live_take_replace", ghost) { actions.setTakeAppend(false) }
-            TakeChoice(tr("Ajouter à la suite"), ui.takeAppend, "live_take_append", ghost) { actions.setTakeAppend(true) }
-            // The songs earlier takes put aside: one touch away (the song is never lost).
-            val versions = ui.project.songVersions.size
-            if (versions > 0 && !armed) TakeButton(tr("Versions (%d)", versions), "live_versions", ghost, onClick = openVersions)
-        }
+        TakeChoicesFlow(ui, actions, armed, openVersions, ghost, Modifier.weight(1f, fill = false))
+    }
+}
+
+/** The choices themselves, wrapping. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TakeChoicesFlow(ui: LiveScreenUi, actions: LiveActions, armed: Boolean, openVersions: () -> Unit, ghost: Boolean, modifier: Modifier) {
+    FlowRow(
+        modifier.then(if (ghost) Modifier else Modifier.testTag("live_take_choices")),
+        horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        TakeChoice(tr("Nouvelle version"), !ui.takeAppend, "live_take_replace", ghost) { actions.setTakeAppend(false) }
+        TakeChoice(tr("Ajouter à la suite"), ui.takeAppend, "live_take_append", ghost) { actions.setTakeAppend(true) }
+        // The songs earlier takes put aside: one touch away (the song is never lost).
+        val versions = ui.project.songVersions.size
+        if (versions > 0 && !armed) TakeButton(tr("Versions (%d)", versions), "live_versions", ghost, onClick = openVersions)
     }
 }
 

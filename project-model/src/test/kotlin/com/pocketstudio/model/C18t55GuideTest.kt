@@ -2,8 +2,10 @@ package com.pocketstudio.model
 
 import com.pocketstudio.model.guide.GuideActions
 import com.pocketstudio.model.guide.GuideAnalyzer
+import com.pocketstudio.model.guide.GuideLibrary
 import com.pocketstudio.model.guide.GuideSignatures
 import com.pocketstudio.model.guide.GuideTrack
+import com.pocketstudio.model.guide.guideTracks
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
 import java.util.Locale
@@ -134,6 +136,31 @@ class C18t55GuideTest {
         val back = GuideActions.revert(learned, learned.guide.history.last().id, 2L)
         assertEquals("control: back", p.mixer.channels[ch], back.mixer.channels[ch])
         assertEquals("the echo's knob gone, the compressor's and the other track's kept", listOf(other, knob(21, 1)), back.midiMap)
+    }
+
+    /** Every option of every card on a whole song without effects: an effect put in a slot that was free is never moved by a knob left there. */
+    @Test
+    fun anEffectPutInAFreeSlotTakesNoOldKnob() {
+        val style = StarterWizard.style("uk_garage")!!
+        val demo = StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
+            StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() })
+        val song = GuideActions.withBaseline(demo.copy(mixer = demo.mixer.copy(channels = demo.mixer.channels.map { c -> c.copy(inserts = c.inserts.map { Insert() }) })))
+        val options = GuideLibrary.forProject(song).cards.flatMap { card -> (card.proposals + card.elsewhere).map { card.id to it.id } }
+        val filled = mutableSetOf<String>()
+        val wrong = mutableSetOf<String>()
+        for (strip in song.guideTracks().map { it.channel }.distinct().filter { it != Mixer.MASTER }) {
+            val chain = song.mixer.channels[strip].inserts
+            val p = song.copy(midiMap = chain.indices.filter { chain[it].effect == EffectType.NONE }.map { knob(20 + it, it, strip = strip) })
+            for ((card, option) in options) {
+                val after = GuideActions.apply(p, card, option, 1L)
+                for (slot in p.midiMap.map { it.target.slot }.filter { after.mixer.channels[strip].inserts[it].effect != EffectType.NONE }) {
+                    filled += "$card/$option"
+                    if (after.midiMap.any { it.target.slot == slot }) wrong += "$card/$option"
+                }
+            }
+        }
+        assertTrue("control: several options fill a slot: $filled", filled.size > 1)
+        assertEquals(emptySet<String>(), wrong)
     }
 
     // --- C18-langues-29 ---

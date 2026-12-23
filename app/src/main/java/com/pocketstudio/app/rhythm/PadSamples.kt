@@ -257,7 +257,7 @@ class PadSamples(private val dir: File, private val clock: () -> Long = { System
 
         /** The endings of a sound's (or a video's) file, that leave its name; any other dot is part of it. */
         private val SOUND_ENDINGS = setOf(
-            "wav", "wave", "mp3", "flac", "m4a", "m4b", "aac", "ogg", "oga", "opus", "aif", "aiff", "aifc", "caf", "wma", "amr", "awb",
+            "wav", "wave", "mp3", "mp2", "flac", "m4a", "m4b", "m4r", "ac3", "au", "aac", "ogg", "oga", "opus", "aif", "aiff", "aifc", "caf", "wma", "amr", "awb",
             "mid", "midi", "mp4", "m4v", "3gp", "3gpp", "3g2", "webm", "weba", "mov", "mkv", "mka", "avi", "ts",
         )
 

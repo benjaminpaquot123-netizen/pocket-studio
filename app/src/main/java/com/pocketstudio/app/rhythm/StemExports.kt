@@ -76,9 +76,9 @@ private const val FIRST_TRACK_DEFAULT = "Synthé"
 /** The labels of the files that are no track's (the returns, the Live page's sounds, the remix's stems). */
 private val RESERVED_STEM_LABELS: Set<String> get() = setOf("morceau", "boucle", "reverbe", "echo", LIVE_FX_STEM_LABEL, REMIX_CELLS_LABEL) + REMIX_STEM_LABELS.values
 
-/** A track's name as a file word: as shown, lower case, letters (accented too, with their signs: « हिंदी ») and digits, joined by « - ». */
+/** A track's name as a file word: as shown, lower case, letters (accented too, with their signs: « हिंदी », but not an emoji's invisible one) and digits, joined by « - ». */
 internal fun trackFileWord(name: String): String =
-    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(Regex("[^\\p{L}\\p{M}\\p{N}]+"), "-").trim('-').takeWhole(24).trimEnd('-')
+    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(Regex("([^\\p{L}\\p{M}\\p{N}]|[\\uFE00-\\uFE0F])+"), "-").trim('-').takeWhole(24).trimEnd('-')
 
 /**
  * Audit ultra round 3 (n° 12): a remix stem's render in [stemExports], as a channel of its own:
@@ -194,17 +194,23 @@ private val LIVE_NOISES = setOf(AutoTarget.LIVE_RISER, AutoTarget.LIVE_DOWNLIFTE
  */
 internal fun hasLiveNoises(p: Project, song: Boolean): Boolean {
     val inSong = song && p.song.isNotEmpty()
-    // What each lane's loop runs in: the scene, the drum loop's steps, and how many steps are played.
-    class Stretch(val scene: Int, val drumSteps: Int, val steps: Int)
-    val stretches = if (inSong) p.song.map { Stretch(it.scene, p.partView(it).drums.steps, p.partSteps(it)) }
-    else listOf(Stretch(p.scene, p.drums.steps, AutomationLane.STEPS))
+    // What each lane's loop runs in: the scene, the drum loop's steps, the one it starts on (a part can carry on
+    // with the drums of the one before), and how many steps are played.
+    class Stretch(val scene: Int, val drumSteps: Int, val from: Int, val steps: Int)
+    val stretches = if (inSong) p.song.map { Stretch(it.scene, p.partView(it).drums.steps, it.fromBars(SongPart.DRUMS) * p.stepsPerBar, p.partSteps(it)) }
+    else listOf(Stretch(p.scene, p.drums.steps, 0, AutomationLane.STEPS))
     val held = if (inSong) emptyMap() else p.songCurvesAt(p.scene)
     return p.automation.withIndex().any { (i, lane) ->
         lane.target.kind == AutoTarget.LIVE && lane.target.param in LIVE_NOISES && when {
             lane.mode != AutomationLane.SONG -> stretches.any { part ->
-                val loop = if (lane.loopSteps > 0) lane.loopSteps else part.drumSteps.coerceIn(8, AutomationLane.STEPS)
-                lane.valuesFor(part.scene).take(minOf(loop, part.steps)).any { (it ?: 0f) > 0f }
+                val values = lane.valuesFor(part.scene)
+                // A loop of its own starts with the part; the others run with the drums.
+                val loop = if (lane.loopSteps > 0) lane.loopSteps else part.drumSteps.coerceAtLeast(8)
+                val from = if (lane.loopSteps > 0) 0 else part.from
+                (0 until minOf(loop, part.steps)).any { (values.getOrNull((from + it) % loop) ?: 0f) > 0f }
             }
+            // Without a song, the curve follows the bars from the start.
+            p.song.isEmpty() -> lane.songValues.any { (it ?: 0f) > 0f }
             // The curve the engine gets, up to the song's end (its last bar slides toward the point after it).
             inSong -> lane.pointsPerBar(p.beatsPerBar).let { perBar ->
                 lane.songCurve(maxOf(RhythmViewModel.SONG_LANE_MIN_BARS, p.songBars) * perBar).take(p.songBars * perBar + 1).any { it > 0f }

@@ -137,25 +137,34 @@ void testThrowPressedBeforePlayLastsOneBeat() {
     CHECK(!open[1]);
 }
 
-/** Turning « Type » of the distortion while it plays gives no burst. */
+/** Turning « Type » of the distortion while it plays gives no burst: every turn, soft and loud, low and high drives. */
 void testDistortionTypeTurnedHasNoBurst() {
-    float still = 0.0f, worst = 0.0f;
-    for (int k = 0; k < 24; ++k) {
-        for (const float to : {0.3f, 0.6f, 0.9f}) {
-            ps::Distortion fx;
-            fx.prepare(kRate);
-            fx.setParam(0, 0.45f);
-            fx.setParam(1, 0.6f);
-            fx.setParam(2, 0.0f);
-            fx.setParam(3, 1.0f);
-            const int at = 24000 + k * 20;
-            const auto out = toneThrough(fx, 100.0f, 0.5f, at, 48000, [&] { fx.setParam(2, to); });
-            still = std::max({still, loudestIn(out, 12000, at), loudestIn(out, 40000, 48000)});
-            worst = std::max(worst, loudestIn(out, at, at + 960));
+    float worst = 0.0f;
+    for (const float drive : {0.2f, 0.45f, 0.7f, 1.0f}) {
+        for (const float level : {0.15f, 0.5f}) {
+            for (int turn = 0; turn < 16; ++turn) {
+                const int a = turn / 4, b = turn % 4;
+                if (a == b) continue;
+                float still = 0.0f, loudest = 0.0f;
+                for (int k = 0; k < 8; ++k) {
+                    ps::Distortion fx;
+                    fx.prepare(kRate);
+                    fx.setParam(0, drive);
+                    fx.setParam(1, 0.6f);
+                    fx.setParam(2, 0.125f + 0.25f * static_cast<float>(a));
+                    fx.setParam(3, 1.0f);
+                    const int at = 24000 + k * 60;
+                    const auto out = toneThrough(fx, 100.0f, level, at, 48000, [&] { fx.setParam(2, 0.125f + 0.25f * static_cast<float>(b)); });
+                    still = std::max({still, loudestIn(out, 12000, at), loudestIn(out, 40000, 48000)});
+                    loudest = std::max(loudest, loudestIn(out, at, at + 9600));
+                }
+                if (loudest > 1.3f * still) std::printf("  type %d to %d, drive %.2f, tone at %.2f: held %.3f, turned %.3f\n", a, b, drive, level, still, loudest);
+                worst = std::max(worst, loudest / still);
+            }
         }
     }
-    std::printf("  loudest with a type held %.3f, just after a turn %.3f\n", still, worst);
-    CHECK(worst < still * 1.5f);
+    std::printf("  loudest just after a turn, over the loudest with a type held: %.2f\n", worst);
+    CHECK(worst < 1.5f);
 }
 
 /** Moving « Douceur » of the soft clipper while it plays gives no burst. */
@@ -187,7 +196,7 @@ void testColourMacroAcrossTheMiddleDoesNotClick() {
         const int at = 24000 + k * 30;
         const auto out = toneThrough(fx, 100.0f, 0.5f, at, 48000, [&] { fx.set(ps::TrackMacros::Color, 0.9f); });
         tone = std::max({tone, jumpIn(out, 12000, at), jumpIn(out, 40000, 48000)});
-        worst = std::max(worst, jumpIn(out, at - 2, at + 100));
+        worst = std::max(worst, jumpIn(out, at - 2, at + 2400));
     }
     std::printf("  biggest step on either side %.4f, at the change %.4f\n", tone, worst);
     CHECK(worst < std::max(tone, 0.0066f) * 4.0f);
@@ -245,6 +254,36 @@ void testTapeStopLetGoEarlyDoesNotClick() {
     }
     std::printf("  the tone's own step %.4f, when it is let go %.4f\n", tone, worst);
     CHECK(worst < tone * 4.0f);
+}
+
+/** « Arrêt de bande » asked again just after it was let go (a curve): no click either. */
+void testTapeStopAskedAgainAtOnceDoesNotClick() {
+    float worst = 0.0f, tone = 0.0f;
+    for (const int gap : {64, 256, 512, 960, 2400}) {
+        for (int k = 0; k < 8; ++k) {
+            ps::TapeStop fx;
+            fx.prepare(kRate);
+            fx.setParam(1, 1.0f);
+            fx.setParam(2, 0.5f);
+            const int off = 48000 + k * 27;
+            std::vector<float> l(72000), r;
+            for (size_t i = 0; i < l.size(); ++i) l[i] = 0.5f * std::sin(6.2831853f * 220.0f * static_cast<float>(i) / kRate);
+            r = l;
+            tone = std::max(tone, jumpIn(l, 0, 24000));
+            const int cuts[] = {0, 24000, off, off + gap, 72000};
+            for (int c = 0; c < 4; ++c) {
+                if (c > 0) fx.setParam(0, c == 2 ? 0.0f : 1.0f);
+                for (int pos = cuts[c]; pos < cuts[c + 1];) {
+                    const int n = std::min(64, cuts[c + 1] - pos);
+                    fx.process(l.data() + pos, r.data() + pos, n);
+                    pos += n;
+                }
+            }
+            worst = std::max(worst, jumpIn(l, off - 10, off + gap + 4800));
+        }
+    }
+    std::printf("  the tone's own step %.4f, let go and asked again %.4f\n", tone, worst);
+    CHECK(worst < tone * 3.0f);
 }
 
 /** Live « Frein » with a restart, let go before the halt: no click where it restarts. */
@@ -333,6 +372,7 @@ void testMixerSwitchesDoNotClick() {
     {"c18t12_clipper_softness_turned_has_no_burst", c18t12::testClipperSoftnessTurnedHasNoBurst}, \
     {"c18t12_colour_macro_across_the_middle_does_not_click", c18t12::testColourMacroAcrossTheMiddleDoesNotClick}, \
     {"c18t12_slow_auto_pan_starts_on_the_same_side", c18t12::testSlowAutoPanStartsOnTheSameSide}, \
+    {"c18t12_tape_stop_asked_again_at_once_does_not_click", c18t12::testTapeStopAskedAgainAtOnceDoesNotClick}, \
     {"c18t12_tape_stop_let_go_early_does_not_click", c18t12::testTapeStopLetGoEarlyDoesNotClick}, \
     {"c18t12_brake_let_go_early_does_not_click", c18t12::testBrakeLetGoEarlyDoesNotClick}, \
     {"c18t12_mixer_switches_do_not_click", c18t12::testMixerSwitchesDoNotClick},

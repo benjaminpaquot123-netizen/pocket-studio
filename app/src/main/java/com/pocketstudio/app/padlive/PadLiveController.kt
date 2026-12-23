@@ -286,6 +286,9 @@ class PadLiveController(private val vm: RhythmViewModel) {
     /** The pads whose « coup » (its sound's file) was made « tenir »: one beat, not a length anyone chose. */
     private val heldHits = HashMap<Int, String>()
 
+    /** The sheet's length: [beats] chosen for pad [pad]. */
+    fun setBeats(pad: Int, beats: Int) = vm.setLiveBeats(pad, beats)
+
     fun setMode(pad: Int, mode: PadMode) {
         val clip = vm.project.value.live.at(pad) ?: return
         if (PadLive.modeOf(clip) == mode) return

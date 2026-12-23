@@ -100,7 +100,7 @@ class C18t26TouchesTest {
         val vm = live()
         vm.padLive.setMode(hit, PadMode.HOLD)
         vm.padLive.setMode(hit, PadMode.LOOP)
-        vm.editLive(hit) { it.copy(beats = 1) }
+        vm.padLive.setBeats(hit, 1)
         vm.padLive.setMode(hit, PadMode.HOLD)
         vm.padLive.setMode(hit, PadMode.LOOP)
         shadowOf(Looper.getMainLooper()).idle()
@@ -116,6 +116,42 @@ class C18t26TouchesTest {
         vm.session.undo()
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals("back to held", true, vm.project.value.live.at(hit)?.hold)
+        vm.padLive.setMode(hit, PadMode.LOOP)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(4, vm.project.value.live.at(hit)?.beats)
+    }
+
+    /** One beat chosen, « Coup », « Tenir », « Boucle »: the beat, not a bar. */
+    @Test
+    fun aBeatChosenIsKeptThroughAHit() {
+        val vm = live()
+        listOf(PadMode.HOLD, PadMode.LOOP).forEach { vm.padLive.setMode(hit, it) }
+        vm.padLive.setBeats(hit, 1)
+        listOf(PadMode.SHOT, PadMode.HOLD, PadMode.LOOP).forEach { vm.padLive.setMode(hit, it) }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(1, vm.project.value.live.at(hit)?.beats)
+    }
+
+    /** « Tenir » then a bar then one beat chosen: « Boucle » keeps the beat. */
+    @Test
+    fun aBeatChosenWhileHeldIsKept() {
+        val vm = live()
+        vm.padLive.setMode(hit, PadMode.HOLD)
+        vm.padLive.setBeats(hit, 4)
+        vm.padLive.setBeats(hit, 1)
+        vm.padLive.setMode(hit, PadMode.LOOP)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(1, vm.project.value.live.at(hit)?.beats)
+    }
+
+    /** « Tenir », « Boucle », « Tenir », « Annuler » twice, « Boucle »: a bar, nobody chose the beat. */
+    @Test
+    fun aHitUndoneTwiceBackToHeldStillMakesABar() {
+        val vm = live()
+        listOf(PadMode.HOLD, PadMode.LOOP, PadMode.HOLD).forEach { vm.padLive.setMode(hit, it) }
+        repeat(2) { vm.session.undo() }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("back to held, one beat", true to 1, vm.project.value.live.at(hit)?.let { it.hold to it.beats })
         vm.padLive.setMode(hit, PadMode.LOOP)
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(4, vm.project.value.live.at(hit)?.beats)

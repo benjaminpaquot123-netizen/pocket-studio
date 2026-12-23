@@ -237,10 +237,13 @@ fun Project.partBar(index: Int): Int = songStepOf(index) / stepsPerBar
 /** Bars song part [index] lasts. */
 fun Project.partBars(index: Int): Int = (partSteps(song[index]) / stepsPerBar).coerceAtLeast(1)
 
-/** True when [part]'s drums play a one-bar « Fill » or « Crash » scene (at energy 4 « Fill + »): a piece cut from a part, not its loop. */
+/** What a scene named [label] was named before its energy layer (« Fill + », « Fill 808 »: « Fill »). */
+private fun withoutLayer(label: String): String = label.removeSuffix(Scene.ENERGY_SUFFIX).removeSuffix(PartIntents.BASS_808_SUFFIX)
+
+/** True when [part]'s drums play a one-bar « Fill » or « Crash » scene (« Fill + » at energy 4, « Fill 808 » at 2): a piece cut from a part, not its loop. */
 private fun Project.isDrumBrick(part: SongPart): Boolean {
     val drums = part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it) }?.takeIf { it.drums.steps <= stepsPerBar } ?: return false
-    return drums.label.removeSuffix(Scene.ENERGY_SUFFIX).let { it == PartIntents.FILL_LABEL || it == DrumArrangement.CRASH_LABEL }
+    return withoutLayer(drums.label).let { it == PartIntents.FILL_LABEL || it == DrumArrangement.CRASH_LABEL }
 }
 
 /**
@@ -360,7 +363,8 @@ fun Project.variationOfPart(index: Int): Project {
     if (own != null) p = p.editScene(slot) { it.copy(drums = own.onPadsOf(it.drums)) }
     p = p.editPart(index) {
         val moved = it.copy(scene = slot, play = it.play.filterValues { s -> s != slot } + held)
-        if (own == null) moved else moved.copy(play = moved.play - SongPart.DRUMS, from = moved.from - SongPart.DRUMS)
+        // The fill's bar starts on its first step; a part at energy 4 stays where it was in its loop.
+        if (own == null) moved else moved.copy(play = moved.play - SongPart.DRUMS, from = if (isDrumBrick(part)) moved.from - SongPart.DRUMS else moved.from)
     }
     if (p.partBars(index) != bars) p = p.editPart(index) { it.copy(bars = bars, repeats = 1) }
     if (firstKeepsItsName(index)) p = p.withNamesSwapped(part.scene, slot)
@@ -421,9 +425,9 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
     return p.copy(song = p.song.take(index) + first + last + p.song.drop(index + 1))
 }
 
-/** True when [part] is the one-bar fill [fillAtEnd] writes (its drums play a « Fill » scene, at energy 4 « Fill + »). */
+/** True when [part] is the one-bar fill [fillAtEnd] writes (its drums play a « Fill » scene, « Fill + » at energy 4, « Fill 808 » at 2). */
 fun Project.isFillPart(part: SongPart): Boolean =
-    part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.removeSuffix(Scene.ENERGY_SUFFIX) } == PartIntents.FILL_LABEL
+    part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.let(::withoutLayer) } == PartIntents.FILL_LABEL
 
 /** True when part [index] ends on a fill: it is the fill, or its own fill (the same scene, or a variation of it) comes right after it ([fillAtEnd] cut it). */
 fun Project.endsOnFill(index: Int): Boolean {
@@ -797,7 +801,8 @@ private fun Project.withLayer(base: Int, suffix: String): Pair<Project, Int?> {
     if (base !in allScenes.indices) return this to null
     val label = layerLabel(base, suffix)
     val used = song.mapNotNull { it.play[SongPart.DRUMS] }.toSet()
-    used.sorted().firstOrNull { it != base && sceneLabel(it) == label && layersDrumsOf(it, base, suffix) }?.let { return this to it }
+    // One no part plays any more too (« 3 », then « 2 » again): not a new scene each time.
+    (used.sorted() + (allScenes.indices - used)).firstOrNull { it != base && sceneLabel(it) == label && layersDrumsOf(it, base, suffix) }?.let { return this to it }
     val slot = freeSceneSlot() ?: return this to null
     return copyScene(base, slot, label).editScene(slot) { s -> s.copy(drums = layered(s.drums, suffix)) } to slot
 }

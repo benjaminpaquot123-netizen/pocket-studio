@@ -453,6 +453,35 @@ fake="$(mktemp -d)"
 printf '#!/bin/sh\ncase " $* " in *" merge-tree "*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
 PATH="$fake:$PATH" check "copie: git merge-tree fails: not accepted" 2 "impossible de comparer" tour-9
 rm -rf "$fake"
+twins; at un '10s/ C/ C2/;20s/ C//'
+check "copie: undone in part, with a clash elsewhere in the file: refused" 1 "« src/i18n.txt »" tour-9
+check "copie: the same, asked for the other lot" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
+twins; at un '10s/ C/ C2/'
+check "copie: the copied line changed again by one: accepted" 0 "aucun fichier commun" tour-9
+lot trois "$now" src/image.bin; lot zones "$now" src/image.bin; copy quatre trois; git branch -q -D eq/tour-9-trois eq/tour-9-zones eq/tour-9-un
+copy cinq quatre; write cinq src/image.bin 'un\0cinq'
+check "copie: a copied binary file changed again by one: accepted" 0 "aucun fichier commun" tour-9
+twins; move un src/k.txt
+git checkout -q eq/tour-9-un; git mv src/k.txt src/l.txt; git commit -q -m "again"; git mv src/l.txt src/j.txt; git commit -q -m "and again"; git checkout -q fx-int
+check "copie: renamed three times by one, the copy kept: accepted" 0 "aucun fichier commun" tour-9
+at un '10s/ C//;20s/ C//;30s/$/ un/'
+check "copie: undone after three renamings: refused" 1 "touchent « src/" tour-9
+# The base has moved, one lot has merged it without a touch of its own: that is no change of this lot.
+twins; at un '30s/$/ un/'
+git checkout -q fx-int; sed -i '2s/$/ base/' src/i18n.txt; git add src/i18n.txt; git commit -q -m "the base moves"
+git checkout -q eq/tour-9-deux; git merge -q --no-edit fx-int; git checkout -q fx-int
+check "copie: the base merged by one lot, the other changes the file: accepted" 0 "aucun fichier commun" tour-9
+at deux '35s/$/ deux/'
+check "copie: the same, both change the file: refused" 1 "« src/i18n.txt »" tour-9
+twins; at un '30s/$/ un/;10s/ C/ C2/'
+git checkout -q fx-int; sed -i '38s/$/ base/' src/i18n.txt; git add src/i18n.txt; git commit -q -m "the base moves"
+git checkout -q eq/tour-9-deux; git merge -q --no-edit fx-int; git checkout -q fx-int
+check "copie: the same, the copied line changed again: accepted" 0 "aucun fichier commun" tour-9
+# --libres --depuis: a list that cannot be read is not « free ».
+fake="$(mktemp -d)"
+printf '#!/bin/sh\ncase " $* " in *" --name-only "*" %s "*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(git rev-parse eq/tour-9-un~1)" "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
+PATH="$fake:$PATH" check "copie: --libres --depuis, git log fails: not free" 2 "impossible de comparer" tour-9 --depuis "$(git rev-parse eq/tour-9-un~1)" --libres src/i18n.txt
+rm -rf "$fake"
 # A relay that holds only the copy, on a lot that changes the file its own way.
 twins; at un '30s/$/ un/'
 git branch -q eq/tour-9-bas fx-int; at bas '2s/$/ bas/'

@@ -329,4 +329,42 @@ class C18t68PartsModelTest {
     @Test
     fun aFillKeepsAPadInThreesWhereItIs() =
         assertEquals((48 until 64).filter { it % 3 == 1 }.map { it - 48 }.toSet(), fillHits(pattern(16, 6, hits(1), length = 3), SongPart(0, bars = 4)))
+
+    // --- Seen by the fresh review.
+
+    /** Two parts with the same drums at first, the second one's changed at energy 4: back to 3, it plays its own scene, not the other's. */
+    @Test
+    fun energyGivesThePartsOwnDrumsBackBeforeAnothersSameDrums() {
+        val p = Project(drums = DrumPattern().toggle(kick, 0)).sanitized().renameScene(0, "Couplet").copySceneTo(1).renameScene(1, "Drop")
+            .copy(song = listOf(SongPart(0, 4), SongPart(1, 4))).sanitized()
+        val changed = p.withPartEnergy(1, 4).editScene(1) { it.copy(drums = it.drums.toggle(5, 6)) }.withPartEnergy(1, 3)
+        assertEquals(1, changed.song[1].sceneFor(SongPart.DRUMS))
+    }
+
+    /** A voice kept from another scene does not make the two parts one: a change to that scene does not touch the other. */
+    @Test
+    fun aPartMadeItsOwnWithItsVoiceNoLongerCountsWithTheOther() {
+        val (p, _) = withVoice()
+        assertEquals("control: the same scene twice", 2, p.partPlayedTimes(0))
+        assertEquals(1, p.variationOfPart(2).sanitized().partPlayedTimes(0))
+    }
+
+    /** The part without drums was made its own since its fill: a break after the fill brings no beat. */
+    @Test
+    fun aBreakAfterTheFillOfASilentPartMadeItsOwnBringsNoBeat() {
+        val p = Project(drums = DrumPattern().toggle(kick, 0).toggle(snare, 4)).sanitized().addTrack("Lead")!!.renameScene(0, "Drop")
+            .let { it.withTrack(it.track(1).copy(notes = NoteClip(notes = listOf(Note(0, 24, 76))))) }
+            .copy(song = listOf(SongPart(0, 4, setOf(SongPart.DRUMS)))).sanitized()
+        val v = p.fillAtEnd(0).sanitized().variationOfPart(0).sanitized()
+        assertFalse("the beat is back", v.breakAfter(1).sanitized().song[2].plays(SongPart.DRUMS))
+    }
+
+    /** Four bars of drums the user named « Fill » are no brick: made its own, the part goes on from the same bar. */
+    @Test
+    fun aLongSceneNamedFillIsNoBrick() {
+        val p = Project(drums = DrumPattern(steps = 64).toggle(kick, 0)).sanitized().copySceneTo(1).renameScene(1, PartIntents.FILL_LABEL)
+            .copy(song = listOf(SongPart(0, 2, play = mapOf(SongPart.DRUMS to 1), from = mapOf(SongPart.DRUMS to 2)))).sanitized()
+        val v = p.variationOfPart(0).sanitized()
+        assertEquals(2, v.song[0].fromBars(SongPart.DRUMS))
+    }
 }

@@ -11,6 +11,8 @@ import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.guide.GuideLevels
+import com.pocketstudio.model.guide.GuideActions
+import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.guide.GuideMeasures
 import com.pocketstudio.model.guide.GuideRoles
 import com.pocketstudio.model.guide.GuideSignatures
@@ -146,8 +148,61 @@ class C18t08GuideMeasureTest {
         gate.complete(Unit)
         await("measure over") { !guide.ui.value.measuring }
         idle(1_500)
-        assertTrue("placed, or a word on it: notices=$notices said=$said",
-            fader(vm.project.value) < before || notices.isNotEmpty() || said.isNotEmpty())
+        val placed = fader(vm.project.value) < before
+        assertTrue("placed and said, or the reason said: placed=$placed notices=$notices said=$said",
+            if (placed) said.size == 1 && notices.isEmpty() else notices == listOf(tr("Le morceau vient de changer : touche encore une fois ton choix.")))
+    }
+
+    /** Refused during a take (« après la prise »), the same choice is made once the take is over. */
+    @Test
+    fun unChoixRefusePendantUnePriseSeFaitApres() {
+        val vm = vm()
+        var taking = true
+        val before = fader(vm.project.value)
+        val guide = GuideViewModel(vm.session, scope, measurer = { p -> measuresOf(p, before) }, canMeasure = { !taking })
+        val notices = ArrayList<String>()
+        scope.launch { guide.notices.collect { notices += it } }
+        await("analysis") { !guide.ui.value.loading && guide.ui.value.cards.isNotEmpty() }
+        guide.apply("mix.balance", "balance")
+        idle(200)
+        assertEquals(listOf(tr("Le Guide écoutera le morceau après la prise.")), notices)
+        taking = false
+        guide.apply("mix.balance", "balance")
+        idle(2_000)
+        assertTrue("the choice asked for after the take is made: notices=$notices", fader(vm.project.value) < before)
+    }
+
+    /** A choice made, « Annuler mon choix », the same choice at once (the cards not written again yet): it is made again. */
+    @Test
+    fun unChoixAnnulePuisRefaitAussitotSeFait() {
+        val vm = vm()
+        val guide = GuideViewModel(vm.session, scope, measurer = null)
+        await("analysis") { !guide.ui.value.loading && guide.ui.value.cards.isNotEmpty() }
+        idle(1_500)
+        val song = vm.project.value
+        val (card, option) = guide.ui.value.cards.values.flatMap { c -> c.options.filter { it.edits && it.opens == null }.map { c.id to it.id } }.first { (c, o) ->
+            val out = GuideActions.tryApply(song, c, o, 1L)
+            out.problem == null && out.project.copy(guide = song.guide) != song && GuideActions.tryUndoChoice(out.project, c, 1L).problem == null
+        }
+        fun sound() = GuideSignatures.sound(vm.project.value)
+        fun soon(what: String, ok: () -> Boolean) {
+            repeat(2_000) { if (ok()) return; shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(2) }
+            error("$what: not in time")
+        }
+        val start = guide.edits
+        val shown = guide.analyses
+        guide.apply(card, option)
+        soon("made") { guide.edits == start + 1 }
+        val made = sound()
+        shadowOf(Looper.getMainLooper()).idle()
+        guide.undoChoice(card)
+        soon("undone") { guide.edits == start + 2 }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("the cards shown are still the ones of before", shown, guide.analyses)
+        guide.apply(card, option)
+        idle(1_000)
+        assertEquals("$card/$option made again", start + 3, guide.edits)
+        assertEquals("$card/$option is in the song", made, sound())
     }
 
     /** Witness: a check rendered for a song edited meanwhile is still not played (G2 review). */

@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.guide.GuideStages
 import com.pocketstudio.model.guide.GuideStatus
@@ -51,14 +52,14 @@ class C18t08GuidePanelTest {
         sheet = "inst:0", sheetName = "Basse",
     )
 
-    private fun show(card: GuideCardUi, font: Float = 1f, alone: Boolean = false, plan: List<GuideStageUi> = emptyList()) {
+    private fun show(card: GuideCardUi, font: Float = 1f, alone: Boolean = false, plan: List<GuideStageUi> = emptyList(), height: Dp = 312.dp) {
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, font)) {
                 PocketStudioTheme {
                     GuidePanel(
                         GuideUi(loading = false, percent = 0, done = 0, total = 30, next = card, step = 1, cards = mapOf(card.id to card), plan = plan),
-                        selected = null, listen = null, notice = null, actions = GuidePanelActions(), height = 312.dp,
+                        selected = null, listen = null, notice = null, actions = GuidePanelActions(), height = height,
                         aloneCard = card.id.takeIf { alone }, reducedMotion = true,
                     )
                 }
@@ -97,6 +98,17 @@ class C18t08GuidePanelTest {
     @Test fun lesTroisSortiesDeLaCarteSontVisiblesA130() = threeInView(Lang.FR, 1.3f)
     @Test fun lesTroisSortiesDeLaCarteSontVisiblesEnAllemandA130() = threeInView(Lang.DE, 1.3f)
     @Test fun lesTroisSortiesDeLaCarteSontVisiblesA200() = threeInView(Lang.FR, 2f)
+
+    /** A low screen (600 dp: a panel of 200) in text 200 %: the ways out leave the card a room to be read and scrolled in. */
+    @Test
+    @Config(qualifiers = "w360dp-h600dp-port-hdpi")
+    fun surUnEcranBasLaCarteGardeSaPlaceA200() {
+        show(soundCard(), font = 2f, height = 200.dp)
+        val shown = node("guide_card_sound.bass")!!.boundsInRoot.height / 1.5f
+        println("C18 low: card $shown dp, panel ${node("guide_panel")!!.size.height / 1.5f} dp, ways ${node("guide_ways_out")!!.size.height / 1.5f} dp")
+        assertTrue("the card has $shown dp", shown >= 95f)
+        for (tag in listOf("guide_later", "guide_skip", "guide_refuse")) assertInView("low screen", tag)
+    }
 
     /** « La carte dit « Change de son pour comparer » : elle propose au moins un autre son à toucher. » */
     @Test

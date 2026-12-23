@@ -4,14 +4,19 @@ import android.app.Application
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.model.AudioClip
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
+import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.StemMix
 import com.pocketstudio.model.addTrack
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.copySceneTo
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withTrack
 import com.pocketstudio.model.guide.GuideStart
@@ -89,6 +94,15 @@ class C18t08GuideNavTest {
         assertFalse(go(track(listOf(0, 4, 8).flatMap { s -> listOf(60, 64, 67).map { Note(s, 4, it) } })) is GuideGo.Sound)
     }
 
+    /** The same one-note tune in every scene is a tune still, not chords. */
+    @Test
+    fun laMemeLigneDansDeuxScenesResteLaMelodie() {
+        val one = Project().addTrack("Piste 2")!!.let { it.withTrack(it.track(1).copy(notes = NoteClip(notes = listOf(Note(0, 8, 72))))) }
+        val two = one.copySceneTo(1)
+        assertEquals("two scenes play it", 2, two.allScenes.count { it.trackNotes[1]?.notes?.isNotEmpty() == true })
+        assertEquals(GuideGo.Sound(1), go(two))
+    }
+
     private fun beatStatus(p: Project) = uiOf(p).cards.getValue("start.beat").status
 
     /** « Mon remix a déjà sa batterie : le Guide ne demande plus « Pose un rythme ». » */
@@ -96,6 +110,18 @@ class C18t08GuideNavTest {
     fun leRemixADejaSaBatterie() {
         val remix = Project().copy(remix = Remix(setId = "a_song", name = "A song", songBpm = 120.0, seconds = 180.0))
         assertEquals(GuideStatus.DONE_ELSEWHERE, beatStatus(remix))
+    }
+
+    /** The song's drums dropped in the Live grid, or on an audio track, are its rhythm too; muted, they are not. */
+    @Test
+    fun laBatterieDuLiveOuDUnePisteAudioCompte() {
+        val live = Project().copy(remix = Remix(cells = listOf(RemixCell(scene = 0, file = "a.wav", name = "Batterie", stem = 0))))
+        assertEquals(GuideStatus.DONE_ELSEWHERE, beatStatus(live))
+        val audio = Project().copy(audioTracks = listOf(AudioTrack(0, "Audio 1", clip = AudioClip("a.wav", "Batterie A song", seconds = 8.0))))
+        assertEquals(GuideStatus.DONE_ELSEWHERE, beatStatus(audio))
+        val strip = AudioTrack.mixerChannel(0)
+        val muted = audio.copy(mixer = audio.mixer.copy(channels = audio.mixer.channels.mapIndexed { i, c -> if (i == strip) c.copy(mute = true) else c }))
+        assertEquals("the audio track is muted", GuideStatus.TODO, beatStatus(muted))
     }
 
     /** No drums heard (the remix's are muted, or another part plays alone), or no remix: the rhythm is still to lay. */

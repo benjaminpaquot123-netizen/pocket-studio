@@ -16,7 +16,7 @@ Seconde lecture du lot C18T-07 (suite 7b18b5b1..88185d45, code voisin compris). 
 - C18-fichiers-39 : tenu.
 
 ## Réglés depuis la première lecture
-- Grave : Pad Live s'ouvrait sur mon morceau quand « Live » existait et que mon morceau ne se sauvegardait plus. Réglé sur tous les chemins : accueil, bienvenue et « Défis » passent par `padLiveSong`, qui sauvegarde avant de fermer l'accueil ; sans projet, la sauvegarde est sans effet ; « Continuer », « Mes projets » et la page Live exigent `padLive.home`.
+- Grave, **corrigé** (aabf8755) : Pad Live s'ouvrait sur mon morceau quand « Live » existait et que mon morceau ne se sauvegardait plus. Réglé sur tous les chemins : accueil, bienvenue et « Défis » passent par `padLiveSong`, qui sauvegarde avant de fermer l'accueil ; sans projet, la sauvegarde est sans effet ; « Continuer », « Mes projets » et la page Live exigent `padLive.home`.
 - Moyen : une ancienne copie « Live (copie) » plus récente était prise pour « Live ». Réglé pour ce cas (reste : constat 2).
 - Commentaire faux du test de prise : corrigé.
 - Tests : les deux neufs prouvent leur défaut (à la lecture, l'ancien code les fait échouer). Bienvenue et « Défis » n'ont pas le leur, mais partagent la même fonction.

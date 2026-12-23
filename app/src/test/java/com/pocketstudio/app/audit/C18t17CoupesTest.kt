@@ -1,10 +1,29 @@
 package com.pocketstudio.app.audit
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.live.LiveActions
+import com.pocketstudio.app.live.LiveFxSafety
+import com.pocketstudio.app.live.LiveFxState
+import com.pocketstudio.app.live.LiveScreenUi
 import com.pocketstudio.app.settings.SettingsStore
+import com.pocketstudio.model.LiveState
+import com.pocketstudio.model.Project
 import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.ui.PocketStudioTheme
+import java.lang.reflect.InvocationTargetException
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -20,13 +39,14 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.lang.reflect.InvocationTargetException
 
 /** Lot C18T-17: words of the Live effects that a small phone (360 × 780 dp) must show whole, at 130 % and in German. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h780dp-xxhdpi")
 class C18t17CoupesTest {
+    @get:Rule
+    val compose = createComposeRule()
 
     private val screens by lazy { ScreenRegistry.screens().associateBy { it.id } }
 
@@ -49,6 +69,34 @@ class C18t17CoupesTest {
 
     @Test
     fun theHeldEffectsKeepTheirNames_frenchLargeText() = whole("ScreenshotTest.liveFxLock", "fr", 1.3f, "Rembobiner", "Demi-tempo", "Sans graves", "Sans médiums")
+
+    /** V1-254: the word under each of the three icons is whole, in every language, at the usual text size and at 130 %. */
+    @Test
+    fun theWordsUnderTheIconsAreWholeInEveryLanguage() {
+        val shown = mutableStateOf(Lang.FR to 1f)
+        val cut = mutableListOf<String>()
+        compose.setContent {
+            PocketStudioTheme {
+                key(shown.value) {
+                    CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, shown.value.second)) {
+                        LiveFxSafety(LiveScreenUi(Project(), LiveState.on(0)), LiveActions(), remember { LiveFxState() }, Modifier, iconsOnly = true)
+                    }
+                }
+            }
+        }
+        for (lang in Lang.entries) for (font in listOf(1f, 1.3f)) {
+            I18n.lang = lang
+            shown.value = lang to font
+            compose.waitForIdle()
+            for (tag in listOf("live_reset", "live_lock", "live_fx_settings")) {
+                val laid = mutableListOf<TextLayoutResult>()
+                compose.onNodeWithTag(tag).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(laid)
+                val text = laid.single()
+                if (text.isLineEllipsized(0) || text.hasVisualOverflow) cut += "${lang.code} ×$font « ${text.layoutInput.text} »"
+            }
+        }
+        assertEquals(emptyList<String>(), cut)
+    }
 
     /** Fails when a finding of kind CUT on [screen] is one of [french] (keys; `%…` and `#` stand for a value, « = » opens a name shown as it is). */
     private fun whole(screen: String, code: String, font: Float, vararg french: String, qualifiers: String? = null) {

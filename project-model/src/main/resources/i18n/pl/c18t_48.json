@@ -1,1 +1,6 @@
-{}
+{
+  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Dotknij komórki: dodaje nutę. Dotknij nuty: usuwa ją. Przytrzymaj: jej menu (siła, kopiuj, usuń…). Przeciągnij: przesuwa, koniec: wydłuża. Liczby u góry: cały takt. Dolny pas: przeciągnij, żeby ustawić velocity.",
+  "Appui long : plus fort ou plus doux.": "Przytrzymaj: głośniej lub ciszej.",
+  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "Blokada wyłączona: klawiatura gra też nuty spoza skali.",
+  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "Blokada wyłączona: na innych klawiaturach grają wszystkie nuty."
+}

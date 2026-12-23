@@ -344,7 +344,7 @@ fun nextVelocity(v: Float) = when {
 
 /**
  * Piano roll for the synth. Draw mode: tap an empty cell to add a note, tap a note to delete it,
- * drag it to move, drag its right end to lengthen, long press to cycle its strength. Select
+ * drag it to move, drag its right end to lengthen, long press for its menu (strength first). Select
  * mode: tap notes or draw a box, then move, copy, transpose… the selection. The velocity lane
  * under the grid sets strengths with a finger. Ghost notes show the acid bass line.
  */
@@ -458,11 +458,18 @@ fun PianoRoll(
     var fitAll by rememberSaveable { mutableIntStateOf(0) }
     var grid by rememberSaveable { mutableIntStateOf(TICK) }
     var selection by remember { mutableStateOf(initialSelection) }
+    // Lot C18T-48 (C18-notes-08: « en changeant de piste, rien n'est choisi. »): a note equal to the one chosen on the
+    // track left was chosen on this one too; the tools stay as they are.
+    var selectionOf by remember { mutableStateOf(trackKey) }
+    if (selectionOf != trackKey) { selectionOf = trackKey; selection = emptySet() }
     // The bar a paste goes on (« Coller sur la mes. N »): the one chosen above the grid, or the one after a copy.
     var targetBar by rememberSaveable { mutableIntStateOf(0) }
     // Lot C18T-18 (V1-014): the bar touched above the grid (-1: none since the last copy or paste): « Coller » goes there
     // while it is in sight, even with notes on it, even while playing. Another track: asked again.
     var askedBar by rememberSaveable(trackName) { mutableIntStateOf(-1) }
+    // Lot C18T-48: also when the track changed while « Clavier » was shown (the grid's state is kept over it).
+    var askedOn by rememberSaveable { mutableStateOf(trackName) }
+    if (askedOn != trackName) { askedOn = trackName; askedBar = -1 }
     var localBoard by remember { mutableStateOf<com.pocketstudio.model.NoteClipboard?>(null) }
     val board = clipboard ?: localBoard
     val copyNotes: (com.pocketstudio.model.NoteClipboard) -> Unit = { b ->
@@ -828,7 +835,7 @@ fun PianoRoll(
             VelocityLane(clip, selection, hScroll, stepWidth, apply, keysWidth)
             Text(
                 if (selectMode) tr("Touche des notes ou trace un cadre pour les choisir ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note.")
-                else tr("Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."),
+                else tr("Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."),
                 style = MaterialTheme.typography.bodySmall,
                 color = Neon.TextSecondary,
             )
@@ -1089,7 +1096,7 @@ private fun Grid(
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     // Audit ultra round 2, n° 27 (seat B c): a long press on a note deleted it without a word (a reflex from other
     // apps is a menu there): it chooses the note and opens its menu, « Supprimer » in it said in words.
-    var menu by remember { mutableStateOf<Pair<Note, Offset>?>(null) }
+    var menu by remember(trackName) { mutableStateOf<Pair<Note, Offset>?>(null) }
     val english = com.pocketstudio.app.settings.englishNotes()
     val density = LocalDensity.current
     val rowPx = with(density) { rowHeight.toPx() }
@@ -1751,6 +1758,19 @@ private fun Grid(
                 val chosen = if (n in selection) selection else setOf(n)
                 Box(Modifier.offset { androidx.compose.ui.unit.IntOffset(at.x.roundToInt(), at.y.roundToInt()) }.size(1.dp)) {
                     com.pocketstudio.ui.ScaledDropdownMenu(expanded = true, onDismissRequest = { menu = null }, modifier = Modifier.testTag("roll_note_menu")) {
+                        // Lot C18T-48 (V1-025, V1-016): the note's strength first, as the visit says of a long press; in the
+                        // menu's own window, over the tutorial's card, the lane under the grid may stay out of sight.
+                        com.pocketstudio.ui.ProSlider(
+                            value = n.velocity, valueRange = 0.05f..1f,
+                            onValueChange = { v ->
+                                val r = NoteEdits.setVelocity(clip, chosen, v)
+                                // The notes chosen stay so; the menu stays on the note it was opened on.
+                                apply(NoteEdits.Result(r.clip, if (n in selection) r.selection else selection), "force-${n.start}-${n.pitch}")
+                                menu = n.copy(velocity = v.coerceIn(0.05f, 1f)) to at
+                            },
+                            label = tr("Force"), valueText = com.pocketstudio.model.i18n.percent((n.velocity * 100).roundToInt()),
+                            modifier = Modifier.padding(horizontal = 12.dp).width(220.dp).testTag("roll_note_force"),
+                        )
                         androidx.compose.material3.DropdownMenuItem(
                             text = { Text(if (chosen.size > 1) tr("Copier ces %d notes", chosen.size) else tr("Copier la note")) },
                             onClick = { menu = null; copyNotes(chosen) }, modifier = Modifier.testTag("roll_note_copy"),
@@ -1940,19 +1960,22 @@ fun HarmonyPanel(harmony: Harmony, clip: NoteClip, actions: PianoRollActions, to
         }
     }
     if (harmony.scale != Scale.Off) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                WithHelp(Glossary.SCALE_LOCK) { Text(tr("Verrouiller la gamme"), style = MaterialTheme.typography.bodyMedium) }
+                // Lot C18T-48 (V1-005: « Je choisis une gamme : le clavier ne joue que ses notes, ou le verrou visible à côté
+                // dit qu'il est éteint. »): right under the scales, and off it says so (it said the same on and off).
+                Text(if (harmony.lock) tr("Le clavier, les pads d'accords et le MIDI ne jouent que les notes de la gamme : pas de fausse note.")
+                    else tr("Verrou éteint : le clavier joue aussi les notes hors de la gamme."),
+                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            }
+            Switch(checked = harmony.lock, onCheckedChange = { actions.setHarmony(harmony.copy(lock = it)) }, modifier = Modifier.testTag("scale_lock").named(tr("Verrouiller la gamme")))
+        }
         ChipRow(tr("Tonique")) {
             (0..11).forEach { i ->
                 val name = com.pocketstudio.model.NoteNames.key(i, english)
                 FilterChip(selected = harmony.root == i, onClick = { actions.setHarmony(harmony.copy(root = i)) }, label = { Text(name) }, colors = chipColors)
             }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                WithHelp(Glossary.SCALE_LOCK) { Text(tr("Verrouiller la gamme"), style = MaterialTheme.typography.bodyMedium) }
-                Text(tr("Le clavier, les pads d'accords et le MIDI ne jouent que les notes de la gamme : pas de fausse note."),
-                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
-            }
-            Switch(checked = harmony.lock, onCheckedChange = { actions.setHarmony(harmony.copy(lock = it)) }, modifier = Modifier.testTag("scale_lock").named(tr("Verrouiller la gamme")))
         }
         // A scale guides, it does not rewrite: the notes already placed stay where they are, unless asked.
         Text(tr("Changer de gamme ne déplace pas les notes déjà posées."),

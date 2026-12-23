@@ -1,6 +1,8 @@
-relu : a28b660b077df05ee062bf92f2e2a5df97a97437
+relu : 29da466791fecd5639f2c2239f435bc56bd27223
 
-Relecture du lot C18T-18 entier à ce sha, par le sous-agent de la deuxième relecture, qui n'a pas écrit le code. Lecture seule : rien changé dans le dépôt, aucun gradle, aucun test du projet lancé, aucun écran regardé.
+Le code a été lu à a28b660b. Depuis, seul le rapport du lot a changé : `git diff --stat a28b660b 29da4667` ne montre que `docs/audits/ultra/c18t-18-rapport.md`, aucun fichier de code ni de test.
+
+Relecture du lot C18T-18, par le sous-agent de la deuxième relecture, qui n'a pas écrit le code. Lecture seule : rien changé dans le dépôt, aucun gradle, aucun test du projet lancé, aucun écran regardé.
 
 ## Ce qui a été relu
 
@@ -30,8 +32,16 @@ Relecture du lot C18T-18 entier à ce sha, par le sous-agent de la deuxième rel
 
 Réparées depuis la première relecture, à la lecture : le vieux repère du zoom, la mesure touchée gardée entre pistes de noms différents, le test du demi-ton par les vrais boutons.
 
+## Le rapport du lot (`docs/audits/ultra/c18t-18-rapport.md`), vérifié : rien de faux trouvé
+
+- Commits cités : ils existent, dans l'ordre dit, rouge avant vert. Tests cités : tous existent ; la classe `C18t18RollTest` en compte bien 25. `project-model` n'a pas changé depuis 7297aa2f.
+- Journaux : garde transverse verte (48 classes, 754 tests) et self-test vert (391 verts, 0 rouge, 168 sautés), conformes au rapport.
+- Tests du lot et anciens tests du piano roll : `old.log` finit par une réussite, mais ne donne ni la liste ni le nombre des tests joués. Le script qui le produit demande bien ces classes ; le nombre de 25 vient du code, pas du journal.
+- Résumé des relectures : fidèle. `theChordIsWholeInTheProjectToo` est bien dit garde, pas preuve.
+- Les quatre mineurs restants sont dits honnêtement. Deux précisions manquent, sans rendre le texte faux : pour le (3), sur tablette la rangée des groupes manque jusqu'à la fin du choix ; pour le (4), `targetBar` n'est pas lié à la piste (ancien comportement).
+
 ## Pas vérifié (demande un lancement)
 
-- Les tests du lot, dont le neuf ; les hauteurs réelles des rangées sur téléphone et tablette (dont 600 dp) ; le message à l'écran.
+- Aucun test relancé par cette relecture : seuls les journaux ont été lus ; les hauteurs réelles des rangées sur téléphone et tablette (dont 600 dp) ; le message à l'écran.
 
 Verdict : 0 bloquant, 0 grave

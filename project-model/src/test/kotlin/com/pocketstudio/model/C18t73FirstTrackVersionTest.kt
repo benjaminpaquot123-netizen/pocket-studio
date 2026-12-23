@@ -43,4 +43,16 @@ class C18t73FirstTrackVersionTest {
         assertTrue(back.tracks.none { it.id == id })
         assertTrue(back.allScenes.all { it.trackNotes[id]?.notes.isNullOrEmpty() })
     }
+
+    /** A file saved before the deletion cleaned the versions still holds the track's notes in them. */
+    @Test
+    fun aVersionOfAnOlderFileDoesNotBringTheFirstTrackBackEither() {
+        val p = Project().copy(song = listOf(SongPart(0)), synthNotes = old).sanitized().withVersionKept(SongVersion.BEFORE_TAKE, 1L)
+        val file = p.removeFirstTrack().copy(songVersions = p.songVersions).sanitized()
+        assertTrue("control: deleted", file.firstTrackDeleted)
+        assertEquals("control: the version still has the notes", old.notes, file.songVersions[0].scenes[0].synthNotes.notes)
+        val back = file.restoreVersion(0, 2L)
+        assertEquals(emptyList<Note>(), back.track(0).notes.notes)
+        assertTrue(back.firstTrackDeleted)
+    }
 }

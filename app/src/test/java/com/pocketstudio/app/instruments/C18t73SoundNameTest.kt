@@ -61,4 +61,16 @@ class C18t73SoundNameTest {
         panel("my voice")
         compose.onAllNodesWithText("my voice", substring = true).assertCountEquals(1)
     }
+
+    /** A kit's sound too: the pad drops the kit's name, so do the panel and the track. */
+    @Test
+    fun aKitsSoundIsNamedAsOnThePad() {
+        val name = "Drum & bass · Caisse"
+        val pad = DefaultNames.shownOnPad(name)
+        assertEquals("control: the kit's name is dropped", false, "·" in pad)
+        assertEquals(pad, trackSoundName(track(name)))
+        panel(name)
+        compose.onAllNodesWithText("Drum", substring = true).assertCountEquals(0)
+        compose.onAllNodesWithText(pad, substring = true).assertCountEquals(1)
+    }
 }

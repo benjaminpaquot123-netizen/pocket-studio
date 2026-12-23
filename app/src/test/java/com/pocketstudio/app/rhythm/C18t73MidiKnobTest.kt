@@ -57,4 +57,16 @@ class C18t73MidiKnobTest {
         vm.midiControl(0, 20, 127)
         assertEquals(before, params(0))
     }
+
+    /** « Annuler » gives back the effect and the knob learned on it. */
+    @Test
+    fun undoGivesTheKnobBackWithItsEffect() {
+        vm.setInsertType(0, 0, EffectType.REVERB)
+        assertTrue("forgotten", vm.project.value.midiMap.isEmpty())
+        vm.undo()
+        assertEquals(EffectType.DISTORTION, vm.project.value.insertsOf(0)[0].effect)
+        val before = params(0)
+        vm.midiControl(0, 20, 127)
+        assertNotEquals(before, params(0))
+    }
 }

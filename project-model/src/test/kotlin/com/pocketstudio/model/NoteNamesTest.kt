@@ -35,6 +35,24 @@ class NoteNamesTest {
         assertEquals("Ré#", NoteNames.pitchClass(63 - 12 * 4 - 12, false))
     }
 
+    /** T17-111: « En de, en, hi, id, ja, ko, nl, pl et zh-CN, aucune note ne s'écrit « Ré » avec l'accent français. » */
+    @Test
+    fun onlyFrenchAndPortugueseWriteTheAccentOfRe() {
+        val before = com.pocketstudio.model.i18n.I18n.lang
+        try {
+            com.pocketstudio.model.i18n.Lang.entries.forEach { lang ->
+                com.pocketstudio.model.i18n.I18n.lang = lang
+                val names = (0..11).flatMap { pc ->
+                    listOf(NoteNames.pitchClass(pc, false), NoteNames.key(pc, false), NoteNames.withOctave(60 + pc, english = false), NoteNames.withAccidentals(pc, false, true), NoteNames.withAccidentals(pc, false, false))
+                }
+                val accent = lang == com.pocketstudio.model.i18n.Lang.FR || lang == com.pocketstudio.model.i18n.Lang.PT_BR
+                assertEquals("$lang: $names", accent, names.any { "Ré" in it })
+            }
+        } finally {
+            com.pocketstudio.model.i18n.I18n.lang = before
+        }
+    }
+
     /** Tour 7, lot 6 D3 (seat 2b, pt-BR): Portuguese writes « Lá menor », « Dó », « Fá », with the accent. */
     @Test
     fun portugueseNotesTakeTheirAccents() {

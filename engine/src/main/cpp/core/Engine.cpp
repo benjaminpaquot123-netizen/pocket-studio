@@ -25,6 +25,20 @@ void moveStems(StemPlayer& stems, int offset, int step, int from, int to, double
     stems.start(offset, step, -stepFrames);
 }
 
+// C18T-19: the lane of a waiting hit that is a kick shifted off its step (its pumps wait for it).
+constexpr int kShiftedKick = -1;
+
+// The pumps that follow the kick duck `offset` frames into the next block. Not Mixer::sidechainEvent:
+// that one is a step, which the live effects count.
+void kickPumps(const Mixer& mixer, int offset) {
+    for (int ch = 0; ch < Mixer::kChannels; ++ch) {
+        for (int k = 0; k < Mixer::kInserts; ++k) {
+            // The engine's own mixer, on its thread; the accessor is only read-only for the others.
+            const_cast<InsertSlot&>(mixer.insert(ch, k)).sidechain(offset, true, false);
+        }
+    }
+}
+
 // C18T-19: a track switched off (deleted) is heard this much longer, fading out; then its voices are
 // dropped. Two sources can only be let go, not dropped (Plaits, a General MIDI instrument): they are
 // played out unheard, kRemovedDrainSpeed times faster, so that the track given back starts silent.
@@ -1028,7 +1042,8 @@ void Engine::onStep(int offset, int step) {
     // Sidechain pumps follow the kick lane (pad 1) or every quarter note.
     // (the kick lane on its own loop when it has one, and only a hit that plays this pass).
     const int kickStep = laneStepOf(laneSteps_, 0, drumsLocal, patternSteps_);
-    const bool kick = pattern_[0][kickStep] > 0.0f && chancePlays(chanceSeed_, 0, chanceKey, skip_[0][kickStep]);
+    // A kick shifted off its step ducks when it is heard: playRolls does it (C18T-19).
+    const bool kick = pattern_[0][kickStep] > 0.0f && stepExtra_[0][kickStep].offset == 0 && chancePlays(chanceSeed_, 0, chanceKey, skip_[0][kickStep]);
     mixer_.sidechainEvent(offset, kick, onBeat, step, bar);
     currentStep_.store(patternStep, std::memory_order_relaxed);
     absoluteStep_.store(local, std::memory_order_relaxed);
@@ -1124,7 +1139,8 @@ void Engine::queueStepHits(int lane, int patternStep, int64_t base, int step, bo
             default: velocity = v * std::pow(0.85f, static_cast<float>(k)); break;
         }
         const double at = base + offsetFrames + k * every + ((k & 1) != 0 ? shuffle : 0.0);
-        rolls_[static_cast<size_t>(rollCount_++)] = {lane, std::max(velocity, 0.01f), static_cast<int64_t>(std::llround(at)), pan, pitch, glide};
+        const bool shiftedKick = lane == 0 && k == 0 && x.offset != 0;
+        rolls_[static_cast<size_t>(rollCount_++)] = {shiftedKick ? kShiftedKick : lane, std::max(velocity, 0.01f), static_cast<int64_t>(std::llround(at)), pan, pitch, glide};
     }
 }
 
@@ -1218,7 +1234,12 @@ void Engine::playRolls(int numFrames) {
         PendingHit h = rolls_[static_cast<size_t>(i)];
         if (h.at < numFrames) {
             // A hit due before this block (an early hit the start could not foresee): at once.
-            hitLane(h.lane, h.velocity, static_cast<int>(std::max<int64_t>(0, h.at)), h.pan, h.pitch, h.glide);
+            const int at = static_cast<int>(std::max<int64_t>(0, h.at));
+            if (h.lane == kShiftedKick) {
+                h.lane = 0;
+                kickPumps(mixer_, at);
+            }
+            hitLane(h.lane, h.velocity, at, h.pan, h.pitch, h.glide);
         } else {
             h.at -= numFrames;
             rolls_[static_cast<size_t>(kept++)] = h;

@@ -204,12 +204,11 @@ void Engine::applyCommand(const Command& command) {
                 stopTransport(outTotal_);
             }
             break;
-        case CommandType::SetTempo: {
+        case CommandType::SetTempo:
             sequencer_.setTempo(command.value);
             // A loop refitted to this tempo may arrive in the same block: it is fitted to the new beat.
             clips_.setBeatFrames(sequencer_.samplesPerStep() * Sequencer::kStepsPerBeat);
             break;
-        }
         case CommandType::SetKitVersion:
             if (std::isfinite(command.value)) drums_.setVersion(static_cast<int>(std::lround(command.value)));
             break;

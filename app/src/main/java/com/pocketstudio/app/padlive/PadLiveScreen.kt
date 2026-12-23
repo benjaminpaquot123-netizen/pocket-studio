@@ -430,7 +430,8 @@ fun PadLiveScreen(
                             if (!challenged) PadLiveTop(ui, actions, more, held)
                             AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) }
                             // T17-55: here the line scrolls with the effects (pinned over the red buttons, it hid them).
-                            if (saysTwoTakes(ui, more)) TwoTakesLine()
+                            // PADC-01: a third line here (« … » in German from 130 %, in French at 200 %): the column scrolls, no pad moves.
+                            if (saysTwoTakes(ui, more)) TwoTakesLine(lines = TWO_TAKES_LINES + 1)
                             if (more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
                         }
                         if (!more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
@@ -673,10 +674,10 @@ private const val TWO_TAKES_LINES = 2
 private fun twoTakesStyle() = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp)
 
 @Composable
-private fun TwoTakesLine() {
+private fun TwoTakesLine(lines: Int = TWO_TAKES_LINES) {
     com.pocketstudio.ui.FitText(
         twoTakesWords(), Modifier.fillMaxWidth().testTag("padlive_two_takes"), twoTakesStyle(),
-        color = Neon.TextSecondary, maxLines = TWO_TAKES_LINES, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        color = Neon.TextSecondary, maxLines = lines, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
     )
 }
 
@@ -949,57 +950,109 @@ private fun PadLivePad(
                     .clip(RoundedCornerShape(5.dp)).background(com.pocketstudio.ui.PadWordScrim).padding(2.dp),
             )
         }
-        // Audit stage 1: one line that gets smaller (« przytrzymaj », « uderzenie · 1 » lost their end, word by word).
-        // Relecture tour 1 (intégration): drawn over the pad's width, not the touch corner's alone (« coup · 1 » was « coup… »);
-        // the corner (its touch, read above) stays where it was, under the word's end.
-        com.pocketstudio.ui.FitText(
-            modeWord(PadLive.modeOf(clip)) + if (clip.group > 0) " · ${clip.group}" else "",
-            // On a dark veil: readable (WCAG AA) over the pad's light top too (audit stages 1 and 5: 2.2 to 3.4:1 before).
-            Modifier.align(Alignment.TopEnd).widthIn(max = (maxWidth - corner.first - 6.dp).coerceAtLeast(24.dp))
-                .padding(top = 4.dp, end = 6.dp).clip(RoundedCornerShape(6.dp)).background(com.pocketstudio.ui.PadWordScrim)
-                .padding(horizontal = 4.dp).testTag("padlive_word_$pad"),
-            MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 8.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End,
-        )
         }
-        // A short pad (a small phone with « Plus » open): its name a little smaller, clear of the corner's word.
+        // The corner's word and the name: the word stands in the height the name leaves it.
         BoxWithConstraints(Modifier.matchParentSize()) {
+            val corner = padCornerSeen(maxWidth, maxHeight)
+            val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+            val big = fontScale >= BIG_TEXT
             val style = MaterialTheme.typography.titleSmall
             // The corner's word grows with the phone's text (Arabic, Chinese at 130 %: 3 dp over the name); a low pad has no
             // room for that, nor a name that would lose its end for it (« Bucle de … » twice at 130 %).
-            val grown = 24.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
-            val word = if (maxHeight < PADS_KEPT_ROW || !nameFits(name.orEmpty(), style, maxWidth, maxHeight - grown)) 24.dp else grown
-            // Lot D2: a word is never split over two lines (« Monté/e »): smaller first.
-            com.pocketstudio.ui.FitText(
-                name.orEmpty(),
-                // (Audit stage 1: room for its second line on a short pad; 24 dp keeps it clear of the corner word in tall scripts, Arabic at 360 dp.)
-                Modifier.align(Alignment.BottomStart).heightIn(max = (maxHeight - word).coerceAtLeast(16.dp))
-                    .padding(horizontal = 6.dp).padding(bottom = 4.dp).testTag("padlive_name_$pad"),
-                // Tour 11, mo13: a third line and a little less margin before the name is cut on a small phone (« Boucle Acid… »).
-                style, color = Neon.TextPrimary, fontWeight = FontWeight.Bold, maxLines = 3, min = 8.sp,
-            )
+            val grown = WORD_ROOM * fontScale.coerceIn(1f, 1.5f)
+            val word = if (maxHeight < PADS_KEPT_ROW || !nameFits(name.orEmpty(), style, maxWidth, maxHeight - grown)) WORD_ROOM else grown
+            val nameRoom = (maxHeight - word).coerceAtLeast(NAME_LEAST)
+            val nameStyle = if (big) hyphenStyle(name.orEmpty(), style, maxWidth, nameRoom) else style
+            // PADC-02: in a large text, a pad lower than both had room only for the « … » of its word, over its name (the pad says its mode aloud).
+            val worded = !big || maxHeight >= WORD_ROOM + NAME_LEAST
+            androidx.compose.ui.layout.Layout(
+                content = {
+                    // Audit stage 1: one line that gets smaller (« przytrzymaj », « uderzenie · 1 » lost their end, word by word).
+                    // Relecture tour 1 (intégration): drawn over the pad's width, not the touch corner's alone (« coup · 1 » was « coup… »);
+                    // the corner (its touch, read above) stays where it was, under the word's end.
+                    if (worded) com.pocketstudio.ui.FitText(
+                        modeWord(PadLive.modeOf(clip)) + if (clip.group > 0) " · ${clip.group}" else "",
+                        // On a dark veil: readable (WCAG AA) over the pad's light top too (audit stages 1 and 5: 2.2 to 3.4:1 before).
+                        Modifier.widthIn(max = (maxWidth - corner.first - 6.dp).coerceAtLeast(24.dp))
+                            .padding(top = 4.dp, end = 6.dp).clip(RoundedCornerShape(6.dp)).background(com.pocketstudio.ui.PadWordScrim)
+                            .padding(horizontal = 4.dp).testTag("padlive_word_$pad"),
+                        MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 8.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                    )
+                    // Lot D2: a word is never split over two lines (« Monté/e »): smaller first.
+                    com.pocketstudio.ui.FitText(
+                        name.orEmpty(),
+                        // (Audit stage 1: room for its second line on a short pad; 24 dp keeps it clear of the corner word in tall scripts, Arabic at 360 dp.)
+                        Modifier.heightIn(max = nameRoom)
+                            .padding(horizontal = 6.dp).padding(bottom = 4.dp).testTag("padlive_name_$pad"),
+                        // Tour 11, mo13: a third line and a little less margin before the name is cut on a small phone (« Boucle Acid… »).
+                        nameStyle, color = Neon.TextPrimary, fontWeight = FontWeight.Bold, maxLines = 3, min = 8.sp,
+                    )
+                },
+                modifier = Modifier.matchParentSize(),
+            ) { measurables, constraints ->
+                val free = constraints.copy(minWidth = 0, minHeight = 0)
+                val said = measurables.last().measure(free)
+                // PADC-02: in a large text the word gets smaller rather than touch the name (a tall script crossed it by up to 16 dp).
+                val mode = if (!worded) null
+                else measurables.first().measure(if (big) free.copy(maxHeight = (free.maxHeight - said.height).coerceAtLeast(0)) else free)
+                layout(constraints.maxWidth, constraints.maxHeight) {
+                    mode?.placeRelative(constraints.maxWidth - mode.width, 0)
+                    said.placeRelative(0, constraints.maxHeight - said.height)
+                }
+            }
         }
     }
 }
 
-/** A pad's [name] is whole in [w] × [h], its margins (6 dp at the sides, 4 under it) rounded as the screen does, at the smallest size its text may take (as [com.pocketstudio.ui.FitText] lays it out: 3 lines, 8 sp, that floor held past 130 %). */
+/** From this text size on, a pad's word and name share its height to the pixel (PADC-02, PADC-03); under it, nothing changes. */
+private const val BIG_TEXT = 1.3f
+
+/** The height a pad keeps for its corner's word, and the least its name takes. */
+private val WORD_ROOM = 24.dp
+private val NAME_LEAST = 16.dp
+
+/** A pad's [name] is whole in [w] × [h] at the smallest size its text may take. */
 @Composable
 private fun nameFits(name: String, style: androidx.compose.ui.text.TextStyle, w: Dp, h: Dp): Boolean {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val density = androidx.compose.ui.platform.LocalDensity.current
+    return remember(measurer, density, name, style, w, h) { density.nameWhole(measurer, name, style, density.leastNameSize(), w, h) }
+}
+
+/**
+ * PADC-03: [style] at the largest size that shows a hyphenated [name] whole in [w] × [h] ([style] itself where none does, or
+ * without a hyphen). [com.pocketstudio.ui.FitText] searches by halves, right when every smaller size fits too; a hyphen
+ * breaks that: « Acid-303-Loop » is whole at 10.5 sp (« Acid-303- / Loop »), no more at 9 (« Acid-303-L / oop »), and it was cut.
+ */
+@Composable
+private fun hyphenStyle(name: String, style: androidx.compose.ui.text.TextStyle, w: Dp, h: Dp): androidx.compose.ui.text.TextStyle {
+    if ('-' !in name) return style
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
     return remember(measurer, density, name, style, w, h) {
-        val small = style.copy(
-            fontSize = (8f / (density.fontScale / 1.3f).coerceAtLeast(1f)).sp, fontWeight = FontWeight.Bold,
-            lineHeight = androidx.compose.ui.unit.TextUnit(style.lineHeight.value / style.fontSize.value, androidx.compose.ui.unit.TextUnitType.Em),
-        )
-        val room = with(density) {
-            androidx.compose.ui.unit.Constraints(
-                maxWidth = (w.roundToPx() - 6.dp.roundToPx() * 2).coerceAtLeast(0), maxHeight = (h.roundToPx() - 4.dp.roundToPx()).coerceAtLeast(0),
-            )
-        }
-        com.pocketstudio.ui.WholeWordsAutoSize.fits(
-            measurer.measure(name, small, androidx.compose.ui.text.style.TextOverflow.Ellipsis, maxLines = 3, constraints = room), name,
-        )
+        generateSequence(style.fontSize.value) { it - 0.5f }.takeWhile { it >= density.leastNameSize() }
+            .firstOrNull { density.nameWhole(measurer, name, style, it, w, h) }
+            ?.let { style.copy(fontSize = it.sp, lineHeight = style.lineHeight * (it / style.fontSize.value)) } ?: style
     }
+}
+
+/** The smallest size, in sp, a pad's name may take: 8 sp, that floor held past 130 % (as [com.pocketstudio.ui.FitText]). */
+private fun androidx.compose.ui.unit.Density.leastNameSize(): Float = 8f / (fontScale / 1.3f).coerceAtLeast(1f)
+
+/** A pad's [name] at [size] sp is whole in [w] × [h], its margins (6 dp at the sides, 4 under it) rounded as the screen does, in 3 lines as [com.pocketstudio.ui.FitText] lays it out. */
+private fun androidx.compose.ui.unit.Density.nameWhole(
+    measurer: androidx.compose.ui.text.TextMeasurer, name: String, style: androidx.compose.ui.text.TextStyle, size: Float, w: Dp, h: Dp,
+): Boolean {
+    val sized = style.copy(
+        fontSize = size.sp, fontWeight = FontWeight.Bold,
+        lineHeight = androidx.compose.ui.unit.TextUnit(style.lineHeight.value / style.fontSize.value, androidx.compose.ui.unit.TextUnitType.Em),
+    )
+    val room = androidx.compose.ui.unit.Constraints(
+        maxWidth = (w.roundToPx() - 6.dp.roundToPx() * 2).coerceAtLeast(0), maxHeight = (h.roundToPx() - 4.dp.roundToPx()).coerceAtLeast(0),
+    )
+    return com.pocketstudio.ui.WholeWordsAutoSize.fits(
+        measurer.measure(name, sized, androidx.compose.ui.text.style.TextOverflow.Ellipsis, maxLines = 3, constraints = room), name,
+    )
 }
 
 /**

@@ -162,10 +162,14 @@ class StemBoardRouter(
             return
         }
         stop()
+        listen(sel, loop)
+    }
+
+    private fun listen(sel: StemSelection, loop: Boolean) {
         if (sel.frames <= 0) return
         val music = host.songStepNow() >= 0
         host.pauseMusic()
-        looping = loop
+        round = if (loop) sel else null
         val long = sel.frames > PLAY_MAX_SECONDS * StemSelection.SAMPLE_RATE.toLong()
         _state.update { it.copy(playing = sel, playFrame = sel.startFrame, message = listening(it, music, long)) }
         val job = scope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
@@ -187,7 +191,12 @@ class StemBoardRouter(
             lateinit var again: () -> Unit
             again = {
                 if (listening === me) {
-                    if (!looping) ended() else scope.launch { if (listening === me && !sound(pcm, again)) ended() }
+                    when (round) {
+                        null -> ended()
+                        sel -> scope.launch { if (listening === me && !sound(pcm, again)) ended() }
+                        // The loop has other ends than the piece heard until now.
+                        else -> scope.launch { if (listening === me) round?.let { stop(); listen(it, loop = true) } }
+                    }
                 }
             }
             val started = sound(pcm, again)
@@ -198,7 +207,7 @@ class StemBoardRouter(
             // The play head follows what really went out, about 30 times a second.
             while (true) {
                 val h = player.heard()
-                if (h >= 0) _state.update { if (it.playing == sel) it.copy(playFrame = sel.startFrame + h) else it }
+                if (h >= 0) _state.update { if (it.playing == sel || it.playing == round) it.copy(playFrame = sel.startFrame + h) else it }
                 delay(33)
             }
         }
@@ -207,11 +216,17 @@ class StemBoardRouter(
         job.start()
     }
 
-    /** Whether what is heard starts again at its end. */
-    @Volatile private var looping = false
+    /** « Boucle »: what goes round once what is heard has come to its end, null when it only stops. */
+    @Volatile private var round: StemSelection? = null
 
-    /** C18-remix-131: [sel] is what is heard now: it goes on, and starts again at its end. False when it is not heard. */
-    internal fun loopHeard(sel: StemSelection): Boolean = (_state.value.playing == sel).also { if (it) looping = true }
+    /** C18-remix-131: [heard] is what is heard now: it goes on, then [loop] goes round. False when it is not heard. */
+    internal fun loopHeard(heard: StemSelection, loop: StemSelection): Boolean {
+        if (_state.value.playing != heard || loop.frames <= 0) return false
+        round = loop
+        // Said as the loop at once: its own button stops it.
+        _state.update { it.copy(playing = loop) }
+        return true
+    }
 
     /** [pcm] on the engine's preview player, which is this board's from now on ([PreviewSlot]). */
     private fun sound(pcm: Pcm, ended: () -> Unit): Boolean = player.play(pcm, ended).also { if (it) PreviewSlot.taken++ }

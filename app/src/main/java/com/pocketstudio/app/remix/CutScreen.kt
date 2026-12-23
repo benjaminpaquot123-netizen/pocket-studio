@@ -376,7 +376,8 @@ fun CutScreen(
             return
         }
         if (mode == AutoCut.Bars && !model.hasGrid) return autoCut(mode)
-        val back = model.single && model.cutYet && model.auto == mode
+        // C18-remix-152: no piece at all (the last one was taken back for « Un bout ») is nothing to come back to.
+        val back = model.single && model.cutYet && model.auto == mode && model.pieces.isNotEmpty()
         model.mode = mode
         if (!back) autoCut(mode) else note = stopText(mode, model.pieces.map { it.start until it.end }, ui.frames)
     }
@@ -932,10 +933,13 @@ private fun ToolRow(model: CutModel, actions: StemBoardActions, line: HeardLine,
         Tool(Icons.Filled.Delete, tr("Enlever"), "cut_remove", modifier = Modifier.weight(1f)) { line.take(); actions.stop(); model.remove(); say() }
         Tool(Icons.Filled.Loop, tr("Boucle"), "cut_loop", modifier = Modifier.weight(1f)) {
             line.take()
+            val before = model.pieces.indices.map { model.selection(it) }
             val i = model.loop()
             val p = model.pieces.getOrNull(i)
-            // C18-remix-131: what is heard goes on and turns round; it was stopped.
-            if (p != null && p.loop) model.selection(i)?.let { if (!CutVisits.loopHeard(actions, it)) actions.play(it, loop = true) } else actions.stop()
+            // C18-remix-131: what is heard goes on and turns round, even when the loop moved its ends; it was stopped.
+            if (p != null && p.loop) model.selection(i)?.let {
+                if (!CutVisits.loopHeard(actions, before.getOrNull(i) ?: it, it)) actions.play(it, loop = true)
+            } else actions.stop()
             say()
         }
     }

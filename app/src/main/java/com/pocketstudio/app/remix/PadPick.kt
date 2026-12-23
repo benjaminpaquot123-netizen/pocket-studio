@@ -218,8 +218,8 @@ internal object CutVisits {
 
     private fun router(actions: StemBoardActions): StemBoardRouter? = base(actions) as? StemBoardRouter
 
-    /** C18-remix-131: [sel], heard now, goes on and starts again at its end; false when it is not what is heard. */
-    fun loopHeard(actions: StemBoardActions, sel: StemSelection): Boolean = router(actions)?.loopHeard(sel) == true
+    /** C18-remix-131: [heard] goes on, and [loop] goes round after it; false when [heard] is not what is heard. */
+    fun loopHeard(actions: StemBoardActions, heard: StemSelection, loop: StemSelection): Boolean = router(actions)?.loopHeard(heard, loop) == true
 
     /**
      * Whether one of [sels] is on a pad. The project's own board looks at its pads (C18-remix-21, C18-remix-63: a send

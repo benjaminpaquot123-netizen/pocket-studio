@@ -277,10 +277,9 @@ class CutModel(
 
     /**
      * Whether the stem shown was ever cut (else its auto cuts are made when it is first shown): auto
-     * cuts asked for, or pieces other than the whole stem (« Un bout » placed alone is no cut, nor a piece taken back
-     * from the workshop on a stem with no pieces: C18-remix-152).
+     * cuts asked for, or pieces other than the whole stem (« Un bout » placed alone is no cut).
      */
-    val cutYet: Boolean get() = cuts.of(stem)?.let { it.auto.isNotEmpty() || (it.pieces.isNotEmpty() && it.pieces != Cuts.whole(frames)) } == true
+    val cutYet: Boolean get() = cuts.of(stem)?.let { it.auto.isNotEmpty() || it.pieces != Cuts.whole(frames) } == true
 
     /** « Un bout » of the stem shown, null until placed. */
     val span: CutPiece? get() = following()?.piece ?: cuts.of(stem)?.span

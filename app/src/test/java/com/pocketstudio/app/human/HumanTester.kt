@@ -43,6 +43,7 @@ import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.separation.Demucs
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import org.junit.Assert.assertEquals
 import org.junit.After
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -283,6 +284,12 @@ abstract class HumanTester(
                 .mapNotNull { l -> Regex("^#(\\d+) DOIGT (.*)$").find(l)?.groupValues?.let { it[1].toInt() to it[2] } }
                 .groupBy({ it.first }, { it.second }).mapValues { it.value.first() }
         }
+        // Tour 18 (SONS-GARDES): a seat committed without its sound-N.txt or cmd-N.txt: its journal holds the fingerprint of
+        // each of its screens, sound included, and each of its gestures.
+        fun journalOf(d: File?, line: Regex): Map<Int, String> = d?.let { File(it, "journal.txt") }?.takeIf { it.isFile }?.readLines().orEmpty()
+            .mapNotNull { l -> line.find(l)?.groupValues?.let { it[1].toInt() to it[2] } }.groupBy({ it.first }, { it.second }).mapValues { it.value.first() }
+        val originPrints: Map<Int, String> by lazy { journalOf(origin, Regex("^#(\\d+) ROUTE .*\\| EMPREINTE (\\w+)")) }
+        val sourceGestures: Map<Int, String> by lazy { journalOf(source, Regex("^#(\\d+) > (.*)$")) }
         // Tour 8, banc9 (point f): this turn's difference (null when the screen sticks again) and the last one, for the verdict.
         val diffs = ReplayDiffs()
         val moved = mutableListOf<String>()
@@ -350,19 +357,24 @@ abstract class HumanTester(
                 // changes them), then reads the last screen and sound against its oracle.
                 val oracle = o.replayExpect != null || o.replayAbsent != null
                 val wasText = File(origin, "screen-$n.txt").takeIf { it.isFile }
-                val was = wasText?.let { fingerprint(it, File(origin, "sound-$n.txt")) }
+                val wasSound = File(origin, "sound-$n.txt")
+                // No sound file at the origin: the fingerprint its journal wrote then; without it either, the screens alone.
+                val deaf = wasText != null && !wasSound.isFile
+                val screenAlone = deaf && n !in originPrints
+                val was = if (deaf && !screenAlone) originPrints[n] else wasText?.let { fingerprint(it, wasSound) }
+                val now = if (screenAlone) fingerprint(File(dir, "screen-$n.txt"), wasSound) else print
                 fun seen(d: File) = File(d, "screen-$n.txt").readLines().drop(1) +
-                    File(d, "sound-$n.txt").takeIf { it.isFile }?.readLines().orEmpty().filterNot { it.startsWith("Rien ne change") }
+                    File(d, "sound-$n.txt").takeIf { !deaf && it.isFile }?.readLines().orEmpty().filterNot { it.startsWith("Rien ne change") }
                 diffs.turn(
-                    if (wasText != null && was != print) "écran $n, empreinte $print (origine $was), première ligne différente : " +
+                    if (wasText != null && was != now) "écran $n, empreinte $now (origine $was), première ligne différente : " +
                         (ScreenText.firstDifference(seen(origin!!), seen(dir)) ?: "aucune (le son ?)") else null,
                 )
                 if (o.replayHandBack) {
                     // Tour 7, banc B2: the same words in other places (a dialog the app moved within the thumb's reach) are the
                     // origin's screen; its moved buttons are aimed at by their tags below.
-                    val loose = wasText?.let { fingerprint(it, File(origin, "sound-$n.txt"), places = false) }
-                    SeatOptions.handBackWhy(n, o.replayN, diverged = loose != fingerprint(File(dir, "screen-$n.txt"), File(dir, "sound-$n.txt"), places = false), originHasGesture = true)?.let(::handBack)
-                } else if (!oracle && was != print) {
+                    val loose = wasText?.let { fingerprint(it, wasSound, places = false) }
+                    SeatOptions.handBackWhy(n, o.replayN, diverged = loose != fingerprint(File(dir, "screen-$n.txt"), if (deaf) wasSound else File(dir, "sound-$n.txt"), places = false), originHasGesture = true)?.let(::handBack)
+                } else if (!oracle && was != now) {
                     replayVerdict("divergé au pas ${n - 1}" + if (was == null) " (pas d'écran-texte $n à l'origine)" else ""); return
                 }
                 if (!o.replayHandBack && n > o.replayN) {
@@ -381,10 +393,10 @@ abstract class HumanTester(
             if (same == 3) journal.appendText("#$n RIEN NE CHANGE (3 écrans identiques)\n")
             val cmdFile = File(dir, "cmd-$n.txt")
             if (replaying) {
-                val from = File(source, "cmd-$n.txt")
-                if (o.replayHandBack && !from.isFile) handBack(SeatOptions.handBackWhy(n, o.replayN, false, originHasGesture = false)!!, originDone = true)
-                else if (!from.isFile) { replayVerdict("divergé au pas $n (pas de geste $n à l'origine)"); return }
-                else cmdFile.writeText(from.readText())
+                val from = File(source, "cmd-$n.txt").takeIf { it.isFile }?.readText() ?: sourceGestures[n]
+                if (o.replayHandBack && from == null) handBack(SeatOptions.handBackWhy(n, o.replayN, false, originHasGesture = false)!!, originDone = true)
+                else if (from == null) { replayVerdict("divergé au pas $n (pas de geste $n à l'origine)"); return }
+                else cmdFile.writeText(from)
             }
             val waitEnd = System.currentTimeMillis() + timeoutMs
             while (!cmdFile.isFile) {
@@ -772,6 +784,9 @@ abstract class HumanTester(
             // Notifications allowed, as a person answers the question (the bench cannot show it).
             shadowOf(app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
         }
+        // Tour 18 (« partage muet »): the share folders of the app before (BenchShareMenuPicksTest).
+        BenchPristine.forgetShareFolders()
+        BenchAudioTrack.forgetOutings()
         // The app's ViewModels with this test's application (the default factory keeps the first one).
         ViewModelProvider.AndroidViewModelFactory::class.java.getDeclaredField("_instance").apply { isAccessible = true }.set(null, null)
     }
@@ -1435,6 +1450,17 @@ abstract class HumanTester(
             is com.pocketstudio.app.library.SoundRef.MoodDemo -> "l'assistant fait écouter les accords de l'ambiance « ${ref.mood.label} » sur le rythme du style"
             else -> "un son de la bibliothèque joue (écoute)"
         }
+    }
+
+    /**
+     * Tour 18 (seats Ee, Fe, Hf, Ie, Ce): what Android's player let out since the last screen and no source above names: a
+     * library sound already over, the Guide's « Sans / Avec ». [named]: what plays now is already told.
+     */
+    private fun playerHeard(named: Boolean): String? {
+        val out = BenchAudioTrack.heardSince()
+        if (out.any { it.playing }) return if (named) null else "une écoute joue (lecteur du téléphone)"
+        val last = out.lastOrNull() ?: return null
+        return (if (last.library) "un son de la bibliothèque" else "une écoute") + " a joué depuis l'écran d'avant (fini)"
     }
 
     /** T15-Ia: « Écouter un exemple » of a help or of the glossary: its own player, as its button shows it. */
@@ -2342,8 +2368,7 @@ abstract class HumanTester(
                 if (granted && mic) NativeEngine.sink = NativeEngine.sink ?: engine
                 val results = IntArray(perms.size) { if (granted) android.content.pm.PackageManager.PERMISSION_GRANTED else android.content.pm.PackageManager.PERMISSION_DENIED }
                 seatDir?.let { File(it, "journal.txt").appendText("#$turnNow PERMISSION ${perms.joinToString { p -> p.substringAfterLast('.') }} ${if (granted) "accordée" else "refusée"}\n") }
-                @Suppress("DEPRECATION")
-                a.onRequestPermissionsResult(req.requestCode, perms, results)
+                PermissionDelivery.deliver(a, req.requestCode, perms, results)
             }
             android.app.AlertDialog.Builder(a)
                 .setTitle(title)
@@ -2355,6 +2380,18 @@ abstract class HumanTester(
     }
 
     private var permissionAsked: Any? = null
+
+    /**
+     * The answer given to the app as Android does (`Activity.dispatchRequestPermissionsResult`): its question is closed
+     * first. Left open, the next question of this activity would be turned down at once, with an empty answer the app
+     * reads as a refusal (T17-81).
+     */
+    internal object PermissionDelivery {
+        fun deliver(a: android.app.Activity, requestCode: Int, perms: Array<String>, results: IntArray) {
+            org.robolectric.util.ReflectionHelpers.setField(android.app.Activity::class.java, a, "mHasCurrentPermissionsRequest", false)
+            a.onRequestPermissionsResult(requestCode, perms, results)
+        }
+    }
 
     /** The system's permission question as a phone in the seat's language shows it (P0-A-1: stub, French or English). */
     internal object PermissionQuestion {
@@ -2416,11 +2453,12 @@ abstract class HumanTester(
             stemPads().filter { it.value.second }.forEach { (pad, s) -> add("le pad ${pad + 1} (« ${s.first} ») sonne dans la boucle") }
         }
         previewHeard()?.let(::add)
-        libraryHeard()?.let(::add)
-        exampleHeard()?.let(::add)
+        val library = libraryHeard()?.also(::add)
+        val example = exampleHeard()?.also(::add)
         // Round 1 (lot banc): « Écouter le bout » of the cut screen (and the stem board's « Écouter ») plays through Android's
         // player on the bench (the engine's preview player falls back to it): heard, as on a phone.
-        v?.let { pieceHeard(it) }?.let(::add)
+        val piece = v?.let { pieceHeard(it) }?.also(::add)
+        playerHeard(named = library != null || example != null || piece != null || ears.playing)?.let(::add)
         // The pads and notes the app sent to the bench's engine (« Montre-moi », each of its gestures heard).
         v?.let { engineHitsHeard(it) }?.let(::add)
         // Plan 4.1 (P3): the challenge's pulse, what its example and its tempo light beat (the project's tempo kept between 80
@@ -2811,3 +2849,31 @@ class HumanTesterE : HumanTester("e")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
 class HumanTesterF : HumanTester("f")
+
+/**
+ * T17-81: a permission asked again after « Ne pas autoriser » is a question of its own. The robot's answer left Android's
+ * first question open: the second one was turned down at once, before any dialog, and the app read a refusal.
+ */
+@RunWith(RobolectricTestRunner::class)
+class BenchPermissionAskedAgainTest {
+    @Test
+    fun aSecondQuestionWaitsForItsOwnAnswer() {
+        val a = org.robolectric.Robolectric.buildActivity(androidx.activity.ComponentActivity::class.java).setup().get()
+        val answers = ArrayList<Boolean>()
+        val ask = a.activityResultRegistry.register("bench", androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { answers += it }
+        val mic = android.Manifest.permission.RECORD_AUDIO
+        fun answer(result: Int) = shadowOf(a).lastRequestedPermission!!.let { HumanTester.PermissionDelivery.deliver(a, it.requestCode, it.requestedPermissions, intArrayOf(result)) }
+
+        ask.launch(mic)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("the first question waits", emptyList<Boolean>(), answers)
+        answer(android.content.pm.PackageManager.PERMISSION_DENIED)
+        assertEquals("refused", listOf(false), answers)
+
+        ask.launch(mic)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals("the second question waits for its own answer", listOf(false), answers)
+        answer(android.content.pm.PackageManager.PERMISSION_GRANTED)
+        assertEquals("then allowed", listOf(false, true), answers)
+    }
+}

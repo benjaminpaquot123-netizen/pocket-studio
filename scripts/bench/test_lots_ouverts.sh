@@ -567,7 +567,7 @@ held() { # fx-int gets its own copy of the two changes of deux (C, then D on the
   twins; at deux '10s/ C/ C D/'; at un '30s/$/ un/'
   git branch -q -f avant fx-int
 }
-enter() { git cherry-pick "$@" > /dev/null 2>&1; }
+enter() { git cherry-pick -x "$@" > /dev/null 2>&1; } # (-x: never the very same commit, even within one second)
 leave() { git checkout -q fx-int; git reset -q --hard avant; }
 held
 check "base: a second copy the base does not hold: refused" 1 "« src/i18n.txt »" tour-9

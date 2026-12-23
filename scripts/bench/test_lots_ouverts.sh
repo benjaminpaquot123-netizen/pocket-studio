@@ -431,7 +431,7 @@ lot un "$now" src/un.txt
 lot deux "$now" src/deux.txt
 move un src/j.txt; move deux src/j.txt
 git checkout -q eq/tour-9-un; git mv src/j.txt src/i18n.txt; git commit -q -m "back in un"; git checkout -q fx-int
-check "copie: a renaming alone, undone by one: refused" 1 "« src/j.txt »" tour-9
+check "copie: a renaming alone, undone by one: refused" 1 "touchent « src/" tour-9
 # A copy undone in any way: the merge would bring it back without a word.
 at() { # <zone> <sed script> …: one commit per script, on the only file src/i18n.txt or src/j.txt of the lot
   local z="$1" x f; shift; git checkout -q "eq/tour-9-$z"

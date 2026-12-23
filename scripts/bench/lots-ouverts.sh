@@ -13,10 +13,12 @@
 # changes that file its own way (a renaming is a change), or one of them undoes the copy by its exact opposite, they
 # are. So are they when a trial merge shows that the copy of one changes the file of the other without a word (a copy
 # undone in some other way, which would come back). « No conflict » does not promise a clean merge: the lot that changes
-# the file besides may have changed the copied lines again; git then stops there and says so. The same change cut
-# into other commits (one here, two there), or a copy undone then made again, one the base has meanwhile, or one with a mode changed on one side only, is not recognised: refused, as
-# before. So is a copied line changed again in a file that itself holds « <<<<<<< » or « ======= » lines, or that
-# .gitattributes merges its own way, and a file both have renamed that one of them changes and renames again.
+# the file besides may have changed the copied lines again; git then stops there and says so. Not
+# recognised, so refused, as before: the same change cut into other commits (one here, two there), a copy next to a
+# line one lot had already changed, a copy undone then made again, one the base has meanwhile, one with a mode changed
+# on one side only, one made after the file was renamed, a copied line changed again in a file that itself holds
+# « <<<<<<< » or « ======= » lines or that .gitattributes merges its own way, and a file both have renamed that one of
+# them renames again. What a merge commit does by hand is only looked at in files the other commits of both change.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -105,7 +107,8 @@ done
 # Each lot's own commits and files: what neither the base nor the open lots it is stacked on hold.
 declare -A under=() log=() files=() head=() stacked=()
 for name in "${open[@]}"; do head[$name]="$(git rev-parse "${ref[$name]}^{commit}")"; done
-own() { git -c core.quotePath=false log --no-merges --format='commit %H' --name-only "$@"; }
+# (--no-renames: a file renamed counts under its old name and its new one)
+own() { git -c core.quotePath=false log --no-merges --no-renames --format='commit %H' --name-only "$@"; }
 files_of() { grep -v '^commit ' <<< "$1" | grep . | grep -v -e '^docs/audits/' -e '^docs/decisions/' | sort -u; }
 commits_of() { grep '^commit ' <<< "$1" | sort; }
 common_all() { comm -12 <(printf '%s\n' "$1" | grep . | sort -u) <(printf '%s\n' "$2" | grep . | sort -u); }
@@ -300,8 +303,7 @@ list() { # <lot>: its commits, $tmp/own.<n> (without those of the lots under it)
 }
 work_out() { # <files> <a> <b>: the changes of these files in these two lots join $tmp/changes
   printf '%s\n' "$1" > "$tmp/files" || lost
-  # (--no-renames: a file renamed is a file gone and a file made, each with its opposite)
-  own --no-renames "${ref[$2]}" "${ref[$3]}" --not "$base" | awk -v OFS='\t' '
+  own "${ref[$2]}" "${ref[$3]}" --not "$base" | awk -v OFS='\t' '
     kind == "files" { wanted[$0] = 1; next }
     kind == "done" { done[$0] = 1; next }
     /^commit / { sha = $2; next }

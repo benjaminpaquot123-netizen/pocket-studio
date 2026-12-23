@@ -1,0 +1,10 @@
+# Porte large : fiche écrite par porte-paquet.sh --large, lue par entree-paquet.sh.
+paquet: eq/paquet-49
+depart: 9344fcd23e2c7a9337fecf84cdf60497e40d4f25
+correction: b5f50eae7cb07621cf8e3e3d75eecbc23e7e3af1 lot REP-BANC-RESTES f700588175e84bd8be3de98c173df3b3856fcf1d, relu 0/0, fusionné à la main, accord du chef : seuls refus de la porte, prouvés faux, ses six lignes « chemin: » (scripts du banc), que lit l'outil que ce lot répare (rapport-zone.py : refusées par la version du paquet, acceptées par la sienne) ; fusion sans conflit
+filtre: rep banc-restes *RepRvmExportTest
+filtre: rep banc-restes *FoldsStartAfreshBetweenClassesTest
+filtre: rep banc-restes *FoldsAsJustStartedTest
+filtre: rep banc-restes *L35WizardFoldsTest
+filtre: rep banc-restes *BenchPermissionAskedAgainTest
+filtre: rep banc-restes *BenchPristine*

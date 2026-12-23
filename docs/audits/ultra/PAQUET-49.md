@@ -129,3 +129,10 @@ Chaque tête ci-dessous a une relecture neuve à « 0 bloquant, 0 grave » ; les
 - **t17-sons** : la phrase japonaise livrée finit par ce que `RepRestesATextsTest` interdit (« à télécharger un jour »). C'est un
   défaut du texte de l'appli, pas du test : sans le mot du chef, ce lot se décroche (aucun lot du train n'est posé dessus).
 - **c18t-92** : fini, mais posé sur des lots absents du train : non pris.
+
+## Fusion à la main (la seule)
+
+**banc-restes** `f700588175e84bd8be3de98c173df3b3856fcf1d`, relu 0/0, fusionné par `b5f50eae7cb07621cf8e3e3d75eecbc23e7e3af1` (sans conflit). La porte ne le refuse
+que pour ses six lignes « chemin: », qui nomment des scripts du banc : l'outil qui les lit est celui que ce lot répare
+(`rapport-zone.py` du paquet : 6 refus ; le sien : 0, sur le même rapport). Pardon : chez le chef. Ses six filtres de tests sont dans
+la fiche du paquet.

@@ -80,6 +80,75 @@ class C18t59ReviewTest {
     @Test
     fun theSubStillDoublesItsBassWhenItIsAskedFirst() = bothAskedLater(subFirst = true)
 
+    /** The Basse asked to follow alone: the Sub still left out keeps its notes. */
+    @Test
+    fun theSubLeftOutStaysWhenItsBassIsAsked() {
+        val style = StarterWizard.style("grime")!!
+        val song = StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
+            StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() }).sanitized()
+        val bass = song.instrumentTracks.first { it.name == "Basse" }.id
+        val sub = song.instrumentTracks.first { it.name == StarterWizard.SUB_TRACK }.id
+        val left = ChordTrack.withProgression(ChordTrack.withFollow(ChordTrack.withFollow(song, bass, false), sub, false), Progression.Epic)
+        val q = ChordTrack.withFollow(left, bass, true)
+        assertNotEquals("the bass joins", left.notesOf(bass), q.notesOf(bass))
+        assertEquals(left.notesOf(sub), q.notesOf(sub))
+    }
+
+    /** The assistant's 303, already on the chords, taken off them then put back: it keeps its steps. */
+    @Test
+    fun the303AlreadyOnTheChordsDoesNotMoveWhenAskedAgain() {
+        var seen = 0
+        val moved = StarterWizard.STYLES.flatMap { style ->
+            val song = StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
+                StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() }).sanitized()
+            if (song.allScenes.none { s -> s.acid.steps.any { it.gate } }) return@flatMap emptyList()
+            Progression.entries.filter { pr ->
+                seen++
+                val p = ChordTrack.withProgression(song, pr)
+                val q = ChordTrack.withFollow(ChordTrack.withFollow(p, ChordTrack.ACID, false), ChordTrack.ACID, true)
+                p.allScenes.map { it.acid } != q.allScenes.map { it.acid }
+            }.map { "${style.id} $it" }
+        }
+        assertTrue("some song has a 303", seen > 0)
+        assertEquals(emptyList<String>(), moved)
+    }
+
+    /** The assistant's 303 left out of new chords, then asked to follow: it moves to them. */
+    @Test
+    fun the303AskedLaterJoinsTheChords() {
+        var asked = 0
+        val behind = StarterWizard.STYLES.flatMap { style ->
+            val song = StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
+                StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() }).sanitized()
+            Progression.entries.filter { pr ->
+                val with = ChordTrack.withProgression(song, pr).allScenes.map { it.acid }
+                val left = ChordTrack.withProgression(ChordTrack.withFollow(song, ChordTrack.ACID, false), pr)
+                if (left.allScenes.map { it.acid } == with) return@filter false
+                asked++
+                ChordTrack.withFollow(left, ChordTrack.ACID, true).allScenes.map { it.acid } == left.allScenes.map { it.acid }
+            }.map { "${style.id} $it" }
+        }
+        assertTrue("some 303 was left out", asked > 0)
+        assertEquals("of $asked", emptyList<String>(), behind)
+    }
+
+    /** A Sub with a note changed by hand is its own line: asked to follow, it is not written again from its bass. */
+    @Test
+    fun aSubChangedByHandIsNotWrittenAgainFromItsBass() {
+        val style = StarterWizard.style("grime")!!
+        val song = StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
+            StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() }).sanitized()
+        val bass = song.instrumentTracks.first { it.name == "Basse" }.id
+        val sub = song.instrumentTracks.first { it.name == StarterWizard.SUB_TRACK }.id
+        val scene = song.allScenes.indices.first { s -> song.notesOf(sub)[s].orEmpty().let { n -> n.count { it.start < 384 } > 1 } }
+        val shown = song.switchScene(scene).sanitized()
+        val t = shown.track(sub)
+        val first = t.notes.notes.minBy { it.start }
+        val edited = shown.withTrack(t.copy(notes = t.notes.copy(notes = t.notes.notes.map { if (it == first) it.copy(pitch = it.pitch + 2) else it }), followChords = false)).sanitized()
+        val q = ChordTrack.withFollow(ChordTrack.withProgression(edited, Progression.Epic), sub, true).sanitized()
+        assertTrue(LinkedNotes.followers(q, bass).none { it.id == sub })
+    }
+
     /** A take of four bars that starts on the third bar of its part gets the chords from the third one on. */
     @Test
     fun aLongTakeStartedInsideItsPartPlaysThePartsChords() {

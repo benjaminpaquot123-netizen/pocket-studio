@@ -150,6 +150,11 @@ class C18t67LiveTakeTest {
     fun aTakeAddedAfterAFadePlaysAtTheSongsOwnLevel() =
         appendedIsHeard(song().withMaster { it.withSongPoint(0, 1f).withSongPoint(3, 0.7f).withSongPoint(7, 0.7f).withSongPoint(9, 0f) }, 0.7f)
 
+    /** Faded in two goes, nearly silent for a while in between: the level before the first one. */
+    @Test
+    fun aFadeResumedFromNearSilenceIsStillAFade() =
+        appendedIsHeard(song().withMaster { it.withSongPoint(0, 1f).withSongPoint(4, 1f).withSongPoint(6, 0.2f).withSongPoint(8, 0.2f).withSongPoint(9, 0.1f) })
+
     /** Points left past the song's end by parts taken away do not fade the take either. */
     @Test
     fun pointsLeftPastTheEndDoNotFadeTheTake() =

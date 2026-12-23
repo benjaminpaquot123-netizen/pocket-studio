@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
@@ -76,12 +77,32 @@ class C18t32AssistantTest {
     private fun top(tag: String): Dp = compose.onNodeWithTag(tag, useUnmergedTree = true).getUnclippedBoundsInRoot().top
     private fun count(tag: String) = compose.onAllNodes(androidx.compose.ui.test.hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().size
 
+    /** The search, opened by its button at the top. */
+    private fun search(): androidx.compose.ui.test.SemanticsNodeInteraction {
+        compose.onNodeWithTag("wizard_style_search_open").assertIsDisplayed().performClick()
+        compose.waitForIdle()
+        return compose.onNodeWithTag("wizard_style_search").assertIsDisplayed()
+    }
+
+    /** V1-106, very large text: the search is on the screen, and the first family too, as before there was a search. */
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-xhdpi")
+    fun inVeryLargeTextTheSearchPushesNoFamilyOffTheScreen() {
+        org.robolectric.RuntimeEnvironment.setFontScale(2f)
+        SettingsStore.update(app) { it.copy(simpleMode = true) }
+        show(vm())
+        val page = compose.onNodeWithTag("wizard").getUnclippedBoundsInRoot().bottom
+        val family = compose.onNodeWithTag("wizard_family_Techno").getUnclippedBoundsInRoot().bottom
+        assertTrue("the first family ends at $family on a page of $page", family <= page)
+        search().assert(androidx.compose.ui.test.isFocused())
+    }
+
     /** V1-106. */
     @Test
     fun aStyleIsFoundByItsNameWithoutOpeningAFamily() {
         show(vm())
         assertEquals("control: every family is folded", 0, count("wizard_style_jump_up"))
-        compose.onNodeWithTag("wizard_style_search").performScrollTo().performTextInput("JUMP")
+        search().performTextInput("JUMP")
         compose.onNodeWithTag("wizard_style_jump_up").assertExists()
         assertEquals("the families give way to what was found", 0, count("wizard_family_Techno"))
         compose.onNodeWithTag("wizard_style_jump_up").performScrollTo().performClick()
@@ -93,10 +114,11 @@ class C18t32AssistantTest {
     @Test
     fun aNameThatIsNoStyleIsSaid() {
         show(vm())
-        compose.onNodeWithTag("wizard_style_search").performScrollTo().performTextInput("zzzz")
+        search().performTextInput("zzzz")
         compose.onNode(hasText("Aucun style ne correspond.")).assertExists()
         compose.onNodeWithTag("wizard_style_search_clear").performClick()
         compose.onNodeWithTag("wizard_family_Techno").assertExists()
+        assertEquals("the search is closed", 0, count("wizard_style_search"))
     }
 
     /** V1-033: the card of the style's sounds comes later than the page. */
@@ -174,8 +196,8 @@ class C18t32AssistantTest {
         val text = compose.onNode(hasText("Choisis un style", substring = true) and hasText("Touche une carte", substring = true)).getUnclippedBoundsInRoot().top
         assertTrue("a hole of ${text - title} under the title", text - title <= 40.dp)
         val words = compose.onNode(hasText("Choisis un style", substring = true) and hasText("Touche une carte", substring = true)).getUnclippedBoundsInRoot()
-        val search = compose.onNodeWithTag("wizard_style_search").getUnclippedBoundsInRoot().top
-        assertTrue("words and space take ${search - words.top}", search - words.top <= 190.dp)
+        val families = compose.onNodeWithTag("wizard_family_Techno").getUnclippedBoundsInRoot().top
+        assertTrue("words and space take ${families - words.top}", families - words.top <= 190.dp)
     }
 
     /** V1-139: « Annuler », then nothing to choose comes under the finger; nor when the download ends by itself. */

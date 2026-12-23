@@ -116,13 +116,16 @@ object PadChallenge {
         // Rushing or dragging: the touches' span against the rhythm's. T5-DEFI-TENDANCE: as many touches as hits, the whole
         // try is compared (a rushed fourth touch taken for the third hit made the try look dragged); else its matched ends.
         // C18-live-69: a bounce takes the place of the touch that would have ended the try. Without it, the touches left
-        // are all hits (their matched ends), or they are compared with as many hits from the first.
+        // are all hits (their matched ends), or they are compared with as many hits from the first, if that is the better
+        // likeness: two hits of a roll a little too close look like a bounce too.
         val kept = withoutBounces(c, taps, at)
+        val onlyHits = right < total && kept.all { it in pairs }
+        val bounced = kept.size < total && unlikeness(c, kept.map { at[it] }) < unlikeness(c, at)
         val firstI = pairs.indexOfFirst { it != null }
         val lastI = pairs.indexOfLast { it != null }
         val tendency = when {
-            taps.size == total && total >= 2 && (kept.size == total || right != kept.size) ->
-                pace(c.hits[kept.size - 1].beat - first, kept.last())
+            taps.size == total && total >= 2 && !onlyHits ->
+                if (bounced) pace(c.hits[kept.size - 1].beat - first, at[kept.last()]) else pace(c.hits.last().beat - first, at.last())
             lastI <= 0 -> 0
             else -> pace(c.hits[lastI].beat - c.hits[firstI].beat, at[pairs[lastI]!!] - at[pairs[firstI]!!])
         }
@@ -195,11 +198,11 @@ object PadChallenge {
     private const val BOUNCE_MS = 120.0
 
     /**
-     * [at] without the touches that bounced: within [BOUNCE_MS] of the one before, and under half the closest two hits the
+     * The touches (their places in [at]) that did not bounce: within [BOUNCE_MS] of the one before, and under half the closest two hits the
      * rhythm has there (on that pad for the same pad, anywhere for another). A bounce is an accident: more than one touch in
      * three that close is a player in a hurry, and all of them count.
      */
-    private fun withoutBounces(c: Challenge, taps: List<Tap>, at: List<Double>): List<Double> {
+    private fun withoutBounces(c: Challenge, taps: List<Tap>, at: List<Double>): List<Int> {
         fun closest(hits: List<Hit>) = hits.zipWithNext { a, b -> b.beat - a.beat }.minOrNull() ?: Double.MAX_VALUE
         val anywhere = closest(c.hits)
         val onPad = c.hits.groupBy { it.pad }.mapValues { closest(it.value) }
@@ -209,7 +212,16 @@ object PadChallenge {
             val gap = if (last != null && taps[last].pad == taps[k].pad) onPad[taps[k].pad] ?: anywhere else anywhere
             if (last == null || at[k] - at[last] >= minOf(gap / 2, BOUNCE_MS / c.beatMs)) kept += k
         }
-        return if ((at.size - kept.size) * 3 <= at.size) kept.map { at[it] } else at
+        return if ((at.size - kept.size) * 3 <= at.size) kept else at.indices.toList()
+    }
+
+    /** How far [at] is from the first hits of [c], one touch each, at the player's own tempo (mean gap, in beats). */
+    private fun unlikeness(c: Challenge, at: List<Double>): Double {
+        val hits = at.indices.map { c.hits[it].beat - c.hits.first().beat }
+        val square = hits.sumOf { it * it }
+        if (square <= 0.0) return 0.0
+        val tempo = hits.indices.sumOf { hits[it] * at[it] } / square
+        return hits.indices.sumOf { abs(at[it] - tempo * hits[it]) } / at.size
     }
 
     /** -1 when the touches took clearly less than the [want] beats of the rhythm ([got]), 1 clearly more, else 0. */

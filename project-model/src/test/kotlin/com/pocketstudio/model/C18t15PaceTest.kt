@@ -1,6 +1,7 @@
 package com.pocketstudio.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** C18-live-69: what a challenge says of the player's pace. */
@@ -72,4 +73,42 @@ class C18t15PaceTest {
     @Test
     fun aWholeRollRushedIsStillSaidTooFast() =
         assertEquals(-1, paceAt(5, 120.0, 0 to 0L, 1 to 450L, 0 to 900L, 2 to 1350L, 2 to 1410L, 2 to 1575L, 2 to 1690L))
+
+    /** Whole tries by an unsteady hand (up to 40 ms off, every level): on tempo nothing is said, a fifth off tempo is said. */
+    @Test
+    fun anUnsteadyHandIsJudgedOnItsTempo() {
+        val rnd = kotlin.random.Random(15)
+        for (level in 1..PadChallenge.LEVELS.size) for (tempo in listOf(1.0, 0.8, 1.2)) {
+            val c = PadChallenge.make(level, listOf(0, 1, 2), 120.0)!!
+            val wrong = (1..500).count {
+                val taps = c.hits.mapIndexed { i, h ->
+                    val ms = (h.beat - c.hits.first().beat) * c.beatMs * tempo
+                    // The ends on time: they are what the tempo is read from.
+                    PadChallenge.Tap(h.pad, (ms + if (i == 0 || i == c.hits.lastIndex) 0.0 else rnd.nextDouble(-40.0, 40.0)).toLong())
+                }.sortedBy { it.ms }
+                val want = if (tempo < 1) -1 else if (tempo > 1) 1 else 0
+                PadChallenge.score(c, taps).tendency != want
+            }
+            assertTrue("level $level, tempo $tempo: $wrong of 500 misjudged", wrong <= 2)
+        }
+    }
+
+    /** One bounce anywhere (20 to 55 ms after its touch) in a try on tempo (up to 25 ms off), every level and page: nothing said. */
+    @Test
+    fun aBounceInAnUnsteadyTryIsNotSaidTooFast() {
+        val rnd = kotlin.random.Random(15)
+        for (pads in 1..3) for (level in 1..PadChallenge.LEVELS.size) {
+            val c = PadChallenge.make(level, (0 until pads).toList(), 120.0)!!
+            val wrong = (1..500).count {
+                val taps = c.hits.mapIndexed { i, h ->
+                    PadChallenge.Tap(h.pad, ((h.beat - c.hits.first().beat) * c.beatMs + if (i == 0) 0.0 else rnd.nextDouble(-25.0, 25.0)).toLong())
+                }
+                val twice = taps[rnd.nextInt(taps.size - 1)]
+                // The try ends on its last awaited touch: the bounce took the place of the last hit.
+                val played = (taps + PadChallenge.Tap(twice.pad, twice.ms + rnd.nextLong(20, 56))).sortedBy { it.ms }.take(taps.size)
+                PadChallenge.score(c, played).tendency != 0
+            }
+            assertTrue("$pads pads, level $level: $wrong of 500 misjudged", wrong <= 2)
+        }
+    }
 }

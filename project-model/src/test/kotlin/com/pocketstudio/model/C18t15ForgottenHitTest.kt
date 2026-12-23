@@ -31,7 +31,7 @@ class C18t15ForgottenHitTest {
     @Test
     fun aHitForgottenInTheBossIsTheOneShown() = assertEquals(listOf(6), missed(without(6, 6)))
 
-    /** Any hit but the first (the places are counted from it), of any level, played on time or a little unsteady. */
+    /** Any hit but the first (it has its own test), of any level, played on time or a little unsteady. */
     @Test
     fun anyHitForgottenIsTheOneShown() {
         for (level in 1..PadChallenge.LEVELS.size) for (skipped in 1 until PadChallenge.LEVELS[level - 1].notes.size) for (late in listOf(0L, 20L, -20L)) {

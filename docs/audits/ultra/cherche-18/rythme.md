@@ -3113,24 +3113,24 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-393 (gêne) Un simple réglage d'écoute fait dire « Le morceau a changé depuis cet export » et retire « Partager »
 - Écran : Mix et « Partager », après un export.
-- Gestes : exporter le morceau, puis toucher « ⟳ Boucler » (la partie), « À la fin : recommencer », ou, au Live, « Lancer à » ou le nombre de lignes de cases.
-- Vu : l'appli dit que le morceau a changé depuis l'export et n'offre plus de partager le fichier, alors qu'il est toujours exactement le morceau. Il faut exporter de nouveau pour rien.
-- Cause : `rhythm/RhythmViewModel.kt:457-466` (`madeHash`) garde `loopPart`, `songLoops`, `liveQuantum`, `liveQuantumFine` et `liveRows`, qu'aucun export ne lit, contre sa propre règle (« never what no export plays »). Même faute déjà réparée pour le nom, les étoiles et le volume visé.
+- Gestes : exporter le morceau, puis toucher « ⟳ Boucler » (la partie), « À la fin : recommencer » (Morceau), ou, au Live, « Lancer à » ou « Cases ».
+- Vu : dans Mix, l'appli dit « Le morceau a changé depuis cet export : exporte à nouveau pour envoyer la nouvelle version. » et retire « Partager » sous l'export, alors que le fichier est toujours exactement le morceau ; dans la feuille « Partager », la ligne du fichier fait disparaît. Le fichier reste dans « Mes exports ».
+- Cause : `rhythm/RhythmViewModel.kt:457-466` (`madeHash`) garde `loopPart`, `songLoops`, `liveQuantum`, `liveQuantumFine` et `liveRows`, qu'aucun export ne lit, contre sa propre règle (« never what no export plays »). Lu, non joué : choisir une autre partie pendant que le morceau joue allume ⟳ tout seul (`:3708-3711`), avec le même effet.
 - Acceptation : « Après un export, changer la façon d'écouter ou l'affichage du Live ne périme pas mon fichier : je peux toujours le partager. »
 - Tests rouges : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeExportEcouteTest.kt` : `loopingThePartIsNoChangeOfTheSong`, `startingAgainAtTheEndIsNoChangeOfTheSong`, `theLiveLaunchGridIsNoChangeOfTheSong`, `theRowsOfLiveCellsAreNoChangeOfTheSong` ; témoin vert `control_aHitAddedChangesTheSong`.
 
-### C18-rythme-394 (gêne) Live : jouer dans une case puis attendre avant de la finir perd tout, et l'appli dit « Rien n'a été joué »
+### C18-rythme-394 (grave) Live : jouer dans une case puis attendre avant de la finir perd tout, et l'appli dit « Rien n'a été joué »
 - Écran : Live, une case vide de notes, de 303 ou de batterie, en enregistrement.
 - Gestes : jouer une ou deux mesures, laisser tourner la musique plus longtemps que la case n'en garde (plus de 8 mesures pour la 303, 16 pour les notes et la batterie), puis finir la case.
-- Vu : « Rien n'a été joué : la case reste vide. » C'est faux, et ce qui a été joué est perdu. Avec une attente plus courte, c'est le début qui manque, sans un mot.
-- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/LiveCells.kt:182-190` (`withRecordedCell`) garde les dernières mesures comptées jusqu'au toucher de fin, pas jusqu'à la dernière note ; `stopCellRecording` (`rhythm/RhythmViewModel.kt:5842-5870`) a déjà vidé ses notes et prend ce refus pour « rien joué ». Même idée que C18-remix-74, dans un autre code.
-- Acceptation : « Dans une case du Live, si je m'arrête de jouer et que je finis plus tard, ce que j'ai joué est dans la case. »
+- Vu : « Rien n'a été joué : la case reste vide. » C'est faux, et tout ce qui a été joué est perdu. Avec une attente plus courte, les mesures vides de l'attente comptent quand même et le début manque, sans un mot.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/LiveCells.kt:182-190` (`withRecordedCell`) compte les mesures gardées en arrière depuis le toucher de fin, silence compris ; `stopCellRecording` (`rhythm/RhythmViewModel.kt:5842-5870`) a déjà vidé ses notes et prend ce refus pour « rien joué ». Garder les dernières mesures est voulu quand on joue plus long que la boucle (`docs/DECISIONS.md:951, 988, 989` ; `LiveCellsTest.padsPlayedGoIntoTheDrumCell`, à garder vert) ; compter l'attente vide ne l'est pas. Même phrase à l'écran que C18-live-15 et C18-remix-105, autre cause ; même idée que C18-remix-74, autre code.
+- Acceptation : « Dans une case du Live, si je m'arrête de jouer et que je finis plus tard, ce que j'ai joué est dans la case ; si j'ai joué plus long que ce qu'elle tient, elle garde les dernières mesures jouées. »
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeCaseAttenteTest.kt` : `aCellEndedLongAfterTheLastNoteKeepsItsNotes` ; témoin vert `control_aCellEndedAtOnceKeepsItsNotes`.
 
 ### C18-rythme-395 (gêne) Le départ envoyé par l'autre machine coupe l'enregistrement en cours, et la musique continue
-- Écran : Enregistrement au clavier ou aux pads, l'horloge d'une machine MIDI suivie.
+- Écran : Enregistrement au clavier ou aux pads, « Suivre l'horloge MIDI » allumé (réglage de départ), une machine MIDI branchée.
 - Gestes : ● Enregistrer dans l'appli ; la musique part. Appuyer sur Start sur la boîte à rythmes branchée, puis jouer.
-- Vu : la musique repart du début, comme prévu, mais l'enregistrement s'est arrêté à cet instant, sans un mot : rien de ce qu'on joue ensuite n'est écrit.
+- Vu : la musique repart du début, comme prévu, mais la prise s'est terminée à cet instant : la carte de fin de prise s'affiche (ou « Rien n'a été joué pendant la prise. ») sans dire pourquoi. Ce qui était déjà joué est gardé ; rien de ce qu'on joue ensuite n'est écrit.
 - Cause : `rhythm/RhythmViewModel.kt:10612-10619` (`midiStart`) passe par un vrai arrêt (`toggleTransport`), qui finit la prise ; `startPlaying` relance la musique, pas l'enregistrement. `docs/DECISIONS.md:714` veut seulement que les deux machines se recalent.
 - Acceptation : « Quand l'autre machine envoie Départ pendant que j'enregistre, la musique repart du début et l'enregistrement continue. »
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeCaseAttenteTest.kt` : `aStartFromTheOtherMachineKeepsTheTakeGoing` ; témoin vert `control_aTakeOnItsOwnWritesTheNote`.
@@ -3196,4 +3196,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 24 graves, 244 gênes, 123 détails, 22 soupçons
+Total : 25 graves, 243 gênes, 123 détails, 22 soupçons

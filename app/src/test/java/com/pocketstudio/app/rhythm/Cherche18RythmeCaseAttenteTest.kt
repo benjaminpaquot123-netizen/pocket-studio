@@ -89,6 +89,6 @@ class Cherche18RythmeCaseAttenteTest {
         val vm = recordingKeys()
         vm.midiStart(fromTop = true)
         assertTrue("the music plays again from the top", vm.transport.value.playing)
-        assertTrue("the music plays, the take ended without a word (said: ${vm.notice.value})", vm.recording.value)
+        assertTrue("the music plays, the take ended (said: ${vm.notice.value})", vm.recording.value)
     }
 }

@@ -56,6 +56,19 @@ class C18t70LengthsTest {
         assertEquals("looked at", 12, mine.switchScene(1).sceneSteps(1))
     }
 
+    /** The same as the first track added, in 3/4 and 2/4, with one part or two: the part shown stays one bar too. */
+    @Test
+    fun myMelodyAsTheFirstTrackLeavesABarOfThreeFourAsLong() {
+        for (beats in listOf(3, 2)) for (parts in 1..2) {
+            val bar = beats * 4
+            val a = Scene("A", drums = drums(bar), synthNotes = NoteClip(steps = bar, notes = listOf(Note(0, 24, 60))), acid = AcidPattern(length = bar))
+            val p = Project(beatsPerBar = beats, drums = a.drums, synthNotes = a.synthNotes, acid = a.acid, scenes = if (parts == 1) emptyList() else List(parts) { a }).sanitized()
+            val was = p.allScenes.indices.map { p.sceneSteps(it) }
+            val mine = SimpleMelody.add(p, null, null)!!.sanitized()
+            assertEquals("$beats/4, $parts part(s)", was, mine.allScenes.indices.map { mine.sceneSteps(it) })
+        }
+    }
+
     @Test
     fun aTrackPlayingAShortPartWithoutNotesThereIsAsShort() {
         val p = longThenShort().addTrack("Lead")!!.sanitized()

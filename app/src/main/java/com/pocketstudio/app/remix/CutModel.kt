@@ -14,6 +14,7 @@ import com.pocketstudio.model.Cuts
 import com.pocketstudio.model.SongCuts
 import com.pocketstudio.model.StemCuts
 import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
@@ -67,8 +68,12 @@ class CutModel(
         return known ?: shelf.cutsOf(setId)?.sanitized(setId, frames) ?: if (shelf.gone(setId)) SongCuts(setId, emptyList()) else mine
     }
 
-    /** A gesture of the user's has changed the cuts: until then, the workshop is told nothing (opening keeps nothing). */
-    private var touched = false
+    /**
+     * The stems a gesture of the user's has cut: until then, the workshop is told nothing of them (opening keeps
+     * nothing). C18-remix-179: stem by stem, so that looking at the drums puts none of their pieces there because the
+     * voice was cut.
+     */
+    private val touched = HashSet<Int>()
 
     /**
      * Every change goes to the shelf first, which gives each piece its identity, name and colour; the project then
@@ -77,14 +82,18 @@ class CutModel(
      * the user's first gesture.
      */
     private fun save(shelve: Boolean = true) {
-        if (shelve) touched = true
-        if (touched) stamp()
+        if (shelve) touched += stem
+        if (touched.isNotEmpty()) stamp()
         onChange(toSave(cuts))
     }
 
     /** The cuts on the shelf, each piece given back with its identity, name and colour. */
     private fun stamp() {
-        shelf?.sync(toSave(cuts), title, frames)?.let { stamped ->
+        val shelf = shelf ?: return
+        // A stem the shelf already has goes with them: left out, the shelf would take its pieces for removed ones.
+        val known = shelf.cutsOf(setId)
+        val told = toSave(cuts).let { c -> c.copy(stems = c.stems.filter { it.stem in touched || known?.of(it.stem) != null }) }
+        shelf.sync(told, title, frames).let { stamped ->
             cuts = cuts.copy(stems = cuts.stems.map { sc ->
                 val st = stamped.of(sc.stem)
                 if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span)
@@ -119,6 +128,11 @@ class CutModel(
         waiting = those.singleOrNull()?.takeIf { single }?.let { sel -> span?.id?.takeIf { it.isNotEmpty() }?.let { Waiting(sel, it) } }
     }
 
+    /** C18-remix-24: the pads of « Un bout » are being brought up to date: a send refused before is no longer waited for. */
+    internal fun updating() {
+        waiting = null
+    }
+
     /**
      * [sel] arrived where it was sent ([StemBoardState.arrived]): « Un bout » sent stays in the workshop as it is, and
      * the two bars now make another piece as soon as they move. Nothing to undo: the piece sent is kept whatever the
@@ -147,7 +161,7 @@ class CutModel(
         val same = now != null && now.start == sel.startFrame && now.end == sel.endFrame
         val moved = !same && now != own
         shelf?.expected = null
-        touched = true
+        touched += s
         if (!same) {
             now?.id?.takeIf { it.isNotEmpty() }?.let {
                 shelf?.free(setId, it)
@@ -205,7 +219,23 @@ class CutModel(
     })
 
     /** The orange play head: where « Couper ici », « Début » and « Fin » act; a touch on the curve moves it. */
-    var cursor by mutableLongStateOf(0L)
+    var cursor: Long
+        get() = line
+        set(at) {
+            line = at
+            lineMoves++
+        }
+
+    private var line by mutableLongStateOf(0L)
+
+    /** C18-remix-178: how many times the line was put somewhere by a finger, not by a tool ([headTo]). */
+    internal var lineMoves = 0
+        private set
+
+    /** The line follows a tool, or the screen that opens: no gesture of the user's on it. */
+    internal fun headTo(at: Long) {
+        line = at
+    }
 
     var magnet by mutableStateOf(if (beat > 0.0) CutMagnet.Beat else CutMagnet.Free)
 
@@ -312,6 +342,32 @@ class CutModel(
         return true
     }
 
+    /**
+     * V1-031: what ↶ knows, as the screen leaves it, with the pieces it was made on. Only data: nothing of the screen,
+     * nor of the board, is kept with it.
+     */
+    internal class Past private constructor(private val steps: List<Step>, private val aside: Set<String>, private val on: List<Any?>) {
+        internal constructor(m: CutModel) : this(m.history.toList(), m.setAside.toSet(), m.shape())
+
+        internal fun into(m: CutModel) {
+            if (m.shape() != on) return
+            m.history.clear()
+            m.history.addAll(steps)
+            m.setAside.addAll(aside)
+            m.undoCount = m.history.size
+        }
+    }
+
+    internal fun past() = Past(this)
+
+    /** The screen opens again on the song: ↶ takes back what it did, if the pieces are still those it left. */
+    internal fun recall(past: Past) = past.into(this)
+
+    /** The pieces as they sound (bounds and loops), whatever their identities: another project's are not these. */
+    private fun shape(): List<Any?> = cuts.stems.sortedBy { it.stem }.map { sc ->
+        listOf(sc.stem, sc.pieces.map { Triple(it.start, it.end, it.loop) }, sc.span?.let { it.start to it.end })
+    }
+
     private fun pushUndo() {
         history.addLast(Step(cuts, following(), stem, mode))
         while (history.size > MAX_UNDO) history.removeFirst()
@@ -416,6 +472,8 @@ class CutModel(
      * (else the first two bars from [shownFrom]).
      */
     fun firstCuts(mode: AutoCut, from: Long, to: Long, found: List<LongRange>, shownFrom: Long = 0L) {
+        // C18-remix-10: cut by hand while they were looked for: those pieces stay, only « Un bout » is still placed.
+        if (cutYet) return ensureSpan(shownFrom)
         val s = stemCuts()
         val pieces = if (found.isEmpty()) s.pieces else Cuts.replaceIn(s.pieces, from, to, found)
         val auto = if (found.isEmpty()) s.auto else mode.name
@@ -672,6 +730,8 @@ class CutModel(
         if (single != (step.mode == AutoCut.Selection)) mode = step.mode
         val old = before.of(step.stem)
         cuts = if (old != null) cuts.with(old) else cuts.copy(stems = cuts.stems.filter { it.stem != step.stem })
+        // C18-remix-67: the menu says the cuts that are back, not those just taken back.
+        if (!single && cutYet) mode = auto
         // The passage that follows goes back with the piece it comes from.
         follow = followed?.takeIf { it.stem == stem }
             ?: following()?.let { f ->
@@ -750,10 +810,7 @@ object SongCutFinder {
             AutoCut.Bars -> Cuts.bars(a, z, beat, src.firstBeatFrame)
             AutoCut.Phrases -> {
                 val energy = energyIn(src, stem, a, z)
-                val beatE = if (beat > 0) Math.round(beat / FACTOR) else null
-                edits.phrases(energy, beatE, Cuts.MAX_PIECES, Math.floorDiv(src.firstBeatFrame - a, FACTOR.toLong()))
-                    .map { (a + it.first * FACTOR) until min(z, a + (it.last + 1) * FACTOR) }
-                    .filter { !it.isEmpty() }
+                phrases(edits, energy, FACTOR, a, z, beat, src.firstBeatFrame, Cuts.MAX_PIECES)
             }
             AutoCut.Attacks -> {
                 val e = energyIn(src, stem, a, z).data
@@ -765,6 +822,29 @@ object SongCutFinder {
                 Cuts.attacks(windows, ATTACK_VALUES * FACTOR, a, StemSelection.SAMPLE_RATE).map { it.first until min(z, it.last + 1) }
             }
         }
+    }
+
+    /**
+     * The phrases of [energy] (one value every [factor] frames from [a] to [z]), in the song's frames, on its beats.
+     * C18-remix-108: a beat is rarely a whole number of values: rounded, the grid drifted, by 33 ms at the 400th beat
+     * of a song at 128 bpm, and the phrases of the end started late. Where rounding would shift it, the phrases are
+     * asked for without a grid and put on the exact one here, by the editor's own rule.
+     */
+    fun phrases(edits: StemEdits, energy: Pcm, factor: Int, a: Long, z: Long, beat: Double, firstBeat: Long, max: Int): List<LongRange> {
+        fun song(found: List<LongRange>) = found.map { (a + it.first * factor) until min(z, a + (it.last + 1) * factor) }.filter { !it.isEmpty() }
+        val whole = Math.round(beat / factor)
+        if (beat <= 0) return song(edits.phrases(energy, null, max, 0L))
+        if (whole > 0 && abs(whole * factor.toDouble() - beat) < 1e-3) return song(edits.phrases(energy, whole, max, Math.floorDiv(firstBeat - a, factor.toLong())))
+        val tol = StemEditor.SNAP_TOLERANCE_MS.toLong() * StemSelection.SAMPLE_RATE / 1000
+        val out = ArrayList<LongArray>()
+        for (p in song(edits.phrases(energy, null, Int.MAX_VALUE, 0L))) {
+            val s = max(a, (firstBeat + floor((p.first + tol - firstBeat) / beat) * beat).roundToLong())
+            val e = min(z, (firstBeat + ceil((p.last + 1 - tol - firstBeat) / beat) * beat).roundToLong())
+            if (e <= s) continue
+            val last = out.lastOrNull()
+            if (last != null && s < last[1]) last[1] = max(last[1], e) else out += longArrayOf(s, e)
+        }
+        return out.sortedByDescending { it[1] - it[0] }.take(max).sortedBy { it[0] }.map { it[0] until it[1] }
     }
 
     /**

@@ -409,6 +409,8 @@ class StemBoardRouter(
                     val said = if (own.size == 1) tr("Mis à jour : pad live %d.", own.single() + 1)
                     else tr("Les pads live %s sont à jour.", own.joinToString(", ") { "${it + 1}" })
                     if (kept != null) ask(listOf(sel))
+                    // C18-remix-24: the cut screen offers the update until the pads really play it.
+                    _state.update { it.copy(arrived = Arrival(sel)) }
                     said + cutOnItsPad(pcm, bpm) + if (kept != null) "\n$kept" else ""
                 }
             }
@@ -841,10 +843,8 @@ class StemBoardRouter(
             class Found(val cuts: List<Pcm>, val left: Int)
             val found = host.withSong(setId) { src ->
                 val energy = StemRouting.energy(src, stem, ENERGY_FACTOR)
-                val beat = if (src.songBpm > 0) Math.round(60.0 / src.songBpm * StemSelection.SAMPLE_RATE / ENERGY_FACTOR) else null
-                val all = edits.phrases(energy, beat, max.coerceAtLeast(1), src.firstBeatFrame / ENERGY_FACTOR)
-                    .map { (it.first * ENERGY_FACTOR) until minOf(src.frames, (it.last + 1) * ENERGY_FACTOR) }
-                    .filter { !it.isEmpty() }
+                val beat = com.pocketstudio.model.Cuts.beatFrames(src.songBpm, StemSelection.SAMPLE_RATE)
+                val all = SongCutFinder.phrases(edits, energy, ENERGY_FACTOR, 0L, src.frames, beat, src.firstBeatFrame, max.coerceAtLeast(1))
                 // More phrases than free pads: the longest ones, in song order.
                 val kept = all.sortedByDescending { it.last - it.first }.take(free.size).sortedBy { it.first }
                 Found(kept.map { r -> cutOf(src, StemSelection(setId, stem, r.first, r.last + 1), fitted = true) }, all.size - kept.size)

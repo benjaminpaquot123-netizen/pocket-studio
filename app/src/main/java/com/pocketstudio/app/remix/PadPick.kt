@@ -100,7 +100,16 @@ internal object CutVisits {
         var cutOpen = false
         /** P7: the board's view (its zoom, the stretch chosen) on one song, kept while the board is open. */
         var view: Pair<String, StemBoardView>? = null
+        /** V1-031: what ↶ knew on the song cut last. Only data: a [CutModel] kept here would hold the board itself. */
+        var past: Pair<String, CutModel.Past>? = null
+        /** C18-remix-62: per piece, what its live pads play. */
+        val onPad = androidx.compose.runtime.mutableStateMapOf<String, PadBounds>()
+        /** C18-remix-24: the update asked for, the piece's key, until it arrives. */
+        var update: Pair<StemSelection, String>? = null
     }
+
+    /** What the [pads] playing a piece sound: from [start] to [end], wherever its bars are now. */
+    data class PadBounds(val pads: Set<Int>, val start: Long, val end: Long)
 
     private val seen = java.util.WeakHashMap<StemBoardActions, Seen>()
 
@@ -137,6 +146,35 @@ internal object CutVisits {
 
     fun keep(actions: StemBoardActions, setId: String, mode: com.pocketstudio.model.AutoCut, stem: Int) {
         of(actions)?.places?.put(setId, mode to stem)
+    }
+
+    /** V1-031: ↶ after another tab, on the same song. */
+    fun past(actions: StemBoardActions, setId: String): CutModel.Past? = of(actions)?.past?.takeIf { it.first == setId }?.second
+
+    fun keepPast(actions: StemBoardActions, setId: String, past: CutModel.Past) {
+        of(actions)?.past = setId to past
+    }
+
+    /** C18-remix-62: what the pads of each piece play, kept as long as the board (null: the empty board, nothing kept). */
+    fun padBounds(actions: StemBoardActions): androidx.compose.runtime.snapshots.SnapshotStateMap<String, PadBounds>? = of(actions)?.onPad
+
+    /** « Mettre à jour aussi » asked for the piece [key]: its pads play [sel] only once it arrived ([arrived]). */
+    fun updating(actions: StemBoardActions, sel: StemSelection, key: String) {
+        of(actions)?.update = sel to key
+    }
+
+    /** Another send: what arrives next is no longer the update. */
+    fun sending(actions: StemBoardActions) {
+        of(actions)?.update = null
+    }
+
+    /** [sel] arrived: when it is the update asked for, the pads play it from now on. */
+    fun arrived(actions: StemBoardActions, sel: StemSelection) {
+        val seen = of(actions) ?: return
+        val (asked, key) = seen.update ?: return
+        if (asked != sel) return
+        seen.update = null
+        seen.onPad[key]?.let { seen.onPad[key] = it.copy(start = sel.startFrame, end = sel.endFrame) }
     }
 
     /** The same piece (song, stem, start and end) whatever its fades. */

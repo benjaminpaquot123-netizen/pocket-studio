@@ -1,11 +1,15 @@
 package com.pocketstudio.app.generate
 
+import android.app.Application
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -35,5 +39,22 @@ class C18t10AnnulerTest {
         compose.setContent { PocketStudioTheme { GenerateScreen(checking(), GenerateActions(cancel = { cancelled++ })) } }
         compose.onNodeWithTag("generate_cancel").performScrollTo().performClick()
         assertEquals(1, cancelled)
+    }
+
+    /** Fresh review: the check itself stops, and a check not finished neither blames nor deletes the model. */
+    @Test
+    fun aCancelledCheckStopsAndKeepsTheModel() {
+        val app: Application = ApplicationProvider.getApplicationContext()
+        try {
+            GenerationModel.dir(app).mkdirs()
+            val first = GenerationModel.file(app, GenerationModel.SPECS.first()).apply { writeText("damaged") }
+            val vm = GenerateViewModel(app)
+            val verify = GenerateViewModel::class.java.getDeclaredMethod("verify", Application::class.java).apply { isAccessible = true }
+            vm.cancel()
+            assertNull("the cancelled check gives no verdict", verify.invoke(vm, app))
+            assertTrue("the model is still there", first.exists())
+        } finally {
+            GenerationModel.remove(app)
+        }
     }
 }

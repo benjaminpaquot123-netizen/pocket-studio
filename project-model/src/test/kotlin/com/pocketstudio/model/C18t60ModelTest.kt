@@ -164,6 +164,8 @@ class C18t60ModelTest {
             tips(voices, PadSample("a.wav", name), style).any { "La basse et le kick" in it }
         assertTrue("an 808 of a pack", bass("Longue 808"))
         assertTrue("the bass sound a trap song put there", bass("Deep one", style = "trap"))
+        assertTrue("a sound that says bass, in any song", bass("Sub bass"))
+        assertFalse("a bass drum is a kick", bass("Bass drum"))
         assertFalse("a kick over the 808 voice", bass("Kick sec", mapOf(1 to PadVoice(PadVoice.BASS_808))))
         assertFalse("a kick in a trap song", bass("Kick sec", style = "trap"))
     }

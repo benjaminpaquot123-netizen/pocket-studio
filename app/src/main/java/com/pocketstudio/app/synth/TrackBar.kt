@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.layout.layout
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -66,7 +65,6 @@ import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.TrackColors
 import com.pocketstudio.ui.trackColor
-import androidx.compose.ui.zIndex
 import kotlinx.coroutines.launch
 
 /**
@@ -343,34 +341,31 @@ fun TrackBar(
 
 /**
  * Lot 6, R19: the sign that the row goes on past this edge (an arrow, mirrored in a right-to-left language).
- * C18T-04 (V1-171): touched, it moves the row on. Its touch is 24 dp wide (the least a target may be), as high as the
- * chips: from the margin to a finger's edge over the row, where the chip is cut anyway.
+ * C18T-04 (V1-171): touched, it moves the row on. It is 24 dp wide (the least a target may be: LayoutScan), as high as
+ * the chips, and never over them.
  * Arrows, not chevrons: the bench describes ← and → (its IconShapes had no left chevron: self-test red).
  */
 @Composable
 private fun RowMoreSign(forward: Boolean, onClick: () -> Unit, modifier: Modifier, iconTag: String) {
     // Beside the row, it takes width from it, and the chip at the edge goes out of sight (the 303 in the Mode simple,
-    // « Remix » in Pro, at 360 dp). So it holds only half its stroke's width in the row and draws the other half over
-    // the margin the row always has around it (8 dp at least, every screen with a TrackBar): 6 dp taken, not 22.
-    // Tour 8, captures8: the arrow starts at the row's edge, never back over it (centred, 18 dp wide, it bit into the
-    // « + Spoor » chip's text at 130 %); 16 dp, its stroke stays within the 6 dp held and the 8 dp margin.
-    val slot = 14.dp
-    val held = 6.dp
+    // « Remix » in Pro, at 360 dp). So it holds only 16 dp, its icon's width, in the row, and reaches over the 8 dp
+    // margin the row always has around it (every screen with a TrackBar).
+    // Tour 8, captures8: the arrow starts at the row's edge, never back over it (it bit into the « + Spoor » chip's
+    // text at 130 %).
+    val slot = 24.dp
+    val held = 16.dp
     Box(
-        modifier.zIndex(1f).layout { measurable, constraints ->
+        modifier.layout { measurable, constraints ->
             val drawn = measurable.measure(constraints.copy(minWidth = 0, maxWidth = slot.roundToPx()))
             layout(held.roundToPx(), drawn.height) { drawn.placeRelative(if (forward) 0 else held.roundToPx() - drawn.width, 0) }
-        }.width(slot).height(44.dp),
-        contentAlignment = Alignment.Center,
+        }.width(slot).height(44.dp)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .semantics { contentDescription = tr("Voir les autres pistes") },
+        contentAlignment = if (forward) Alignment.CenterStart else Alignment.CenterEnd,
     ) {
-        Box(
-            Modifier.wrapContentSize(if (forward) Alignment.CenterEnd else Alignment.CenterStart, unbounded = true).width(24.dp).height(44.dp)
-                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-                .semantics { contentDescription = tr("Voir les autres pistes") }.testTag("${iconTag}_touch"),
-        )
         Icon(
             if (forward) Icons.AutoMirrored.Filled.ArrowForward else Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.wrapContentSize(if (forward) Alignment.CenterStart else Alignment.CenterEnd, unbounded = true).size(16.dp).testTag(iconTag),
+            contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.size(16.dp).testTag(iconTag),
         )
     }
 }

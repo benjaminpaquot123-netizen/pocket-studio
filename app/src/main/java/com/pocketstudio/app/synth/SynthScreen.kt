@@ -1081,6 +1081,10 @@ fun Keyboard(
     val whiteCount = 7 * octaves + if (topC) 1 else 0
     BoxWithConstraints(Modifier.fillMaxWidth().height(height).testTag(tag)) {
         val whiteWidth = maxWidth / whiteCount
+        // C18T-04 (V1-151): from the height really given (the Live's panel squeezes the 150 dp asked), and never down to
+        // the names at the bottom of the white keys.
+        val nameRoom = if (label(firstNote) == null) 0.dp else with(androidx.compose.ui.platform.LocalDensity.current) { MaterialTheme.typography.labelMedium.lineHeight.toDp() } + 10.dp
+        val blackHeight = minOf(maxHeight * 0.61f, (maxHeight - nameRoom).coerceAtLeast(maxHeight * 0.4f))
         Row(Modifier.fillMaxSize()) {
             for (w in 0 until whiteCount) {
                 val note = firstNote + 12 * (w / 7) + WHITE_OFFSETS[w % 7]
@@ -1093,7 +1097,7 @@ fun Keyboard(
             Key(
                 note,
                 isBlack = true,
-                Modifier.offset(x = whiteWidth * (w + 1) - whiteWidth * 0.32f).width(whiteWidth * 0.64f).height(height * 0.61f),
+                Modifier.offset(x = whiteWidth * (w + 1) - whiteWidth * 0.32f).width(whiteWidth * 0.64f).height(blackHeight),
                 onNoteOn,
                 onNoteOff,
                 harmony,

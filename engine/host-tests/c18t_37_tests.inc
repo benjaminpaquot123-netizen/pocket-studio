@@ -203,6 +203,39 @@ void testEffectKnobCurvesHaveNoSteps() {
     }
 }
 
+/** The echo and the reverb every track shares: a curve on their knobs moves without steps either. */
+void testSharedEffectCurvesHaveNoSteps() {
+    using C = ps::CommandType;
+    const auto run = [](int bus, int param, float still) {
+        const auto held = std::make_unique<ps::Engine>(kRate);
+        ps::Engine& engine = *held;
+        const std::pair<int, float> soft[] = {{ps::Synth::Osc1Wave, 0.0f}, {ps::Synth::OscMix, 0.0f}, {ps::Synth::Cutoff, 0.35f},
+                                              {ps::Synth::Resonance, 0.0f}, {ps::Synth::FilterEnvAmount, 0.0f},
+                                              {ps::Synth::AmpSustain, 1.0f}, {ps::Synth::NoiseLevel, 0.0f}};
+        for (const auto& [knob, value] : soft) engine.post({C::SynthParam, value, knob});
+        engine.post({C::SetSend, 1.0f, 2, bus});
+        if (still >= 0.0f) {
+            engine.post({C::SetBusParam, still, bus, param});
+        } else {
+            engine.post({C::SetAutomationTarget, 0.0f, 0, ps::Automation::pack(ps::Automation::BusParam, 0, bus, param)});
+            for (int i = 0; i < 16; ++i) engine.post({C::SetAutomationPoint, static_cast<float>(i < 8 ? i : 16 - i) / 8.0f, 0, i});
+        }
+        engine.post({C::SynthNoteOn, 0.9f, 45});
+        renderOut(engine, kRate);
+        engine.post({C::SetTransport, 1.0f});
+        renderOut(engine, 2 * kRate);
+        return hiss(renderOut(engine, 2 * kRate));
+    };
+    const struct { const char* name; int bus, param; } knobs[] = {
+        {"reverb, size", 0, 0}, {"reverb, damping", 0, 1}, {"reverb, width", 0, 2},
+        {"echo, feedback", 1, 1}, {"echo, ping-pong", 1, 2}, {"echo, tone", 1, 3}};
+    for (const auto& k : knobs) {
+        const double moved = run(k.bus, k.param, -1.0f), held = run(k.bus, k.param, 0.5f);
+        std::printf("  shared %-16s moved %6.1f dB, held %6.1f dB\n", k.name, moved, held);
+        CHECK(moved < -60.0);
+    }
+}
+
 /** A very short tap on the 303's keyboard (down and up in the same block) lets go of the note. */
 void testShortTapOnThe303LetsGo() {
     float level[2];
@@ -278,6 +311,7 @@ void testClipVolumeGlides() {
     {"c18t37_high_808_notes_are_in_tune", c18t37::testHigh808NotesAreInTune}, \
     {"c18t37_clip_picked_up_in_its_middle_does_not_click", c18t37::testClipPickedUpInItsMiddleDoesNotClick}, \
     {"c18t37_effect_knob_curves_have_no_steps", c18t37::testEffectKnobCurvesHaveNoSteps}, \
+    {"c18t37_shared_effect_curves_have_no_steps", c18t37::testSharedEffectCurvesHaveNoSteps}, \
     {"c18t37_short_tap_on_the_303_lets_go", c18t37::testShortTapOnThe303LetsGo}, \
     {"c18t37_sampled_settings_turned_do_not_click", c18t37::testSampledSettingsTurnedDoNotClick}, \
     {"c18t37_shifted_clip_stays_silent_after_stop", c18t37::testShiftedClipStaysSilentAfterStop}, \

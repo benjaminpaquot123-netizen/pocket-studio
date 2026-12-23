@@ -94,6 +94,9 @@ import com.pocketstudio.model.withCouplet
 import com.pocketstudio.model.PartIntents
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.withPartEnergy
+import com.pocketstudio.model.partPieces
+import com.pocketstudio.model.sectionScene
+import com.pocketstudio.model.withWholePartEnergy
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.LinkRow
 import com.pocketstudio.ui.Neon
@@ -112,6 +115,8 @@ sealed interface PartIntent {
     data object FadeOut : PartIntent
     data object Ending : PartIntent
     data class Energy(val level: Int) : PartIntent
+    /** V1-058: the level of the piece shown, on every piece of its part (« Drop », « Drop 2 », its crash bar). */
+    data class WholeEnergy(val level: Int) : PartIntent
     /** C5: one bar more (1) or less (-1). */
     data class Length(val by: Int) : PartIntent
     data class Bars(val bars: Int) : PartIntent
@@ -132,6 +137,7 @@ fun PartIntent.applyTo(p: Project, index: Int): Project = when (this) {
     PartIntent.FadeOut -> p.fadeOut(index)
     PartIntent.Ending -> p.withEnding()
     is PartIntent.Energy -> p.withPartEnergy(index, level)
+    is PartIntent.WholeEnergy -> p.withWholePartEnergy(index, level)
     is PartIntent.Length -> p.addPartBars(index, by)
     is PartIntent.Bars -> p.withPartBars(index, bars)
     PartIntent.Double -> p.doublePart(index)
@@ -173,6 +179,7 @@ fun PartIntent.doneText(title: String): String = when (this) {
     PartIntent.FadeOut -> tr("Fait : fondu de sortie sur %s", title)
     PartIntent.Ending -> tr("Fait : une fin de 4 mesures, le morceau s'arrête là")
     is PartIntent.Energy -> tr("Fait : énergie %1\$d sur %2\$s", level, title)
+    is PartIntent.WholeEnergy -> tr("Fait : énergie %1\$d sur %2\$s", level, title)
     is PartIntent.Length, is PartIntent.Bars, PartIntent.Double -> tr("Fait : nouvelle longueur pour %s", title)
     PartIntent.Couplet -> tr("Fait : un Couplet ajouté à la fin du morceau")
 }
@@ -184,6 +191,8 @@ fun PartIntent.doneText(title: String): String = when (this) {
 fun PartIntent.refusal(project: Project? = null, index: Int = 0): String = when (this) {
     PartIntent.FadeIn, PartIntent.FadeOut -> when {
         project == null -> tr("Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.")
+        project.partBar(index) >= AutomationLane.MAX_SONG_BARS - 1 ->
+            tr("Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.", AutomationLane.MAX_SONG_BARS - 1)
         // The volume has its curve: only the same fade changes nothing (a curve holds MAX_SONG_BARS bars).
         project.automation.any { it.target == AutoTarget.masterVolume() } && project.partBar(index) + project.partBars(index) <= AutomationLane.MAX_SONG_BARS ->
             tr("Rien n'a changé : le fondu est déjà là.")
@@ -212,6 +221,8 @@ data class PartSheetUi(
     val canAddCouplet: Boolean = false,
     /** The song already stops on its « Fin » (see [com.pocketstudio.model.withEnding]). */
     val hasEnding: Boolean = false,
+    /** The name of the whole part, when it is in pieces that do not all have this piece's energy (null: nothing to spread). */
+    val wholeEnergyOf: String? = null,
 )
 
 /** The sheet of song part [index] of [p] (null: no such part). */
@@ -222,8 +233,14 @@ fun partSheetUi(p: Project, index: Int): PartSheetUi? {
         played = p.partPlayedTimes(index), first = index == 0, energy = p.partEnergy(index),
         endsOnFill = p.endsOnFill(index), repeats = if (part.bars == null) part.repeats else null, songSize = p.song.size,
         canAddCouplet = p.allScenes.none { it.label == PartIntents.COUPLET_LABEL } && p.withCouplet() != p,
-        hasEnding = p.hasEnding(),
+        hasEnding = p.hasEnding(), wholeEnergyOf = wholeEnergyOf(p, index),
     )
+}
+
+private fun wholeEnergyOf(p: Project, index: Int): String? {
+    val level = p.partEnergy(index)
+    if (p.partPieces(index).all { p.partEnergy(it) == level } || p.withWholePartEnergy(index, level) == p) return null
+    return p.sceneTitle(sectionScene(p.song[index].scene, p.allScenes.map { it.label }))
 }
 
 /** One button of the sheet (the timeline's menu shows those with [inMenu]). */
@@ -274,6 +291,8 @@ fun PartIntent.saidIn(before: Project?, index: Int, ui: PartSheetUi): String? = 
         tr("Les écrans restent sur la partie choisie : tu la modifies pendant que le morceau continue.")
     // C1: at energy 2 a part that would go silent keeps a sound, and the sheet says so.
     this is PartIntent.Energy && before != null && applyTo(before, index) != before && before.energyKeepsASound(index, level) ->
+        doneText(ui.title) + " " + tr("Un son reste pour qu'elle ne soit pas muette.")
+    this is PartIntent.WholeEnergy && before != null && applyTo(before, index) != before && before.partPieces(index).any { before.energyKeepsASound(it, level) } ->
         doneText(ui.title) + " " + tr("Un son reste pour qu'elle ne soit pas muette.")
     // L28 (acidcore gêne 8): energy 4 that makes a « + » variant names it (a part of its own in the list).
     this is PartIntent.Energy && before != null && before.energyVariantMade(applyTo(before, index), index) != null ->
@@ -377,6 +396,10 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                     colors = pillColors(), modifier = Modifier.heightIn(min = 48.dp).testTag("part_energy_$level"),
                 )
             }
+        }
+        // A folded row opens the sheet on its first piece, often one bar: the level goes to the whole part in one touch.
+        ui.wholeEnergyOf?.let { whole ->
+            IntentButton(PartChoice(PartIntent.WholeEnergy(ui.energy), tr("Énergie %1\$d sur tout « %2\$s »", ui.energy, whole), "part_energy_all", Icons.Filled.GraphicEq), onIntent, Modifier.fillMaxWidth())
         }
         // Length (C5): a bar more or less, twice as long, or the bars typed.
         Text(tr("Longueur"), style = MaterialTheme.typography.titleSmall)

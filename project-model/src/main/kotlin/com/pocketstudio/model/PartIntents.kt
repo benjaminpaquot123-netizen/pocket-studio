@@ -247,12 +247,16 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
 fun Project.isFillPart(part: SongPart): Boolean =
     part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.removeSuffix(Scene.ENERGY_SUFFIX) } == PartIntents.FILL_LABEL
 
-/** True when part [index] ends on a fill: it is the fill, or its own fill (the same scene) comes right after it ([fillAtEnd] cut it). */
+/** True when part [index] ends on a fill: it is the fill, or its own fill (the same scene, or a variation of it) comes right after it ([fillAtEnd] cut it). */
 fun Project.endsOnFill(index: Int): Boolean {
     val part = song.getOrNull(index) ?: return false
     if (isFillPart(part)) return true
     val next = song.getOrNull(index + 1) ?: return false
-    return next.scene == part.scene && isFillPart(next) && partBars(index + 1) == 1
+    if (!isFillPart(next) || partBars(index + 1) != 1) return false
+    val labels = allScenes.map { it.label }
+    // A variation made since has the part's name with a number (or no name, as the part): the fill is still its own.
+    fun stem(scene: Int) = labels.getOrElse(scene) { "" }.removeSuffix(Scene.ENERGY_SUFFIX).replace(Regex(""" \d+$"""), "")
+    return sectionScene(next.scene, labels) == sectionScene(part.scene, labels) || stem(next.scene) == stem(part.scene)
 }
 
 /** The remix's key while [part] plays a passage of the song (a loop, like a track's), else none. */
@@ -453,6 +457,12 @@ fun Project.withPartEnergy(index: Int, level: Int): Project = partEnergyOf(index
  * is kept there instead (the voice first, else the bass, else the drums) and the sheet says so.
  */
 fun Project.energyKeepsASound(index: Int, level: Int): Boolean = partEnergyOf(index, level).second
+
+/** The pieces of the part of the song piece [index] belongs to (« Drop », « Drop 2 », its crash bar), itself included. */
+fun Project.partPieces(index: Int): IntRange = songSections().firstOrNull { index in it } ?: IntRange.EMPTY
+
+/** « Énergie » [level] on every piece of the part that piece [index] belongs to ([partPieces]). */
+fun Project.withWholePartEnergy(index: Int, level: Int): Project = partPieces(index).fold(this) { p, i -> p.withPartEnergy(i, level) }
 
 /** Something sounds in [part]: a drum hit, a 303 note or a track's note (audio tracks aside). */
 fun Project.partHeard(part: SongPart): Boolean {

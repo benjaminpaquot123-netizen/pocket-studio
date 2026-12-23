@@ -419,4 +419,14 @@ class C18t18RollTest {
         idle()
         assertEquals(start.toSet(), now().notes.toSet())
     }
+
+    /** Fresh review: a copy shortened by a note of its pitch, another one lost: the missing room is still said. */
+    @Test
+    fun aCopyLostBesideAShortenedOneIsSaid() {
+        val chosen = setOf(Note(4 * t, 4 * t, 72), Note(8 * t, 4 * t, 74))
+        show(chosen.toList() + Note(14 * t, 2 * t, 72), selection = chosen)
+        clickFar("sel_duplicate")
+        assertEquals("one copy laid down, one lost", 4, clip.notes.size)
+        assertTrue("nothing says why", said("Plus de place") > 0)
+    }
 }

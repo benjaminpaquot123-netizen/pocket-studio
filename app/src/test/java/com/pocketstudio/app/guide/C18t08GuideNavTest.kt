@@ -120,6 +120,8 @@ class C18t08GuideNavTest {
         assertEquals(GuideStatus.DONE_ELSEWHERE, beatStatus(live))
         val audio = Project().copy(audioTracks = listOf(AudioTrack(0, "Audio 1", clip = AudioClip("a.wav", "Batterie A song", seconds = 8.0))))
         assertEquals(GuideStatus.DONE_ELSEWHERE, beatStatus(audio))
+        val named = Project().copy(audioTracks = listOf(AudioTrack(0, "Batterie", clip = AudioClip("a.wav", "a", seconds = 8.0))))
+        assertEquals("a track named just « Batterie »", GuideStatus.DONE_ELSEWHERE, beatStatus(named))
         fun Project.muted(strip: Int) = copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == strip) c.copy(mute = true) else c }))
         assertEquals("the audio track is muted", GuideStatus.TODO, beatStatus(audio.muted(AudioTrack.mixerChannel(0))))
         assertEquals("the remix's strip is muted", GuideStatus.TODO, beatStatus(live.muted(LiveSlots.REMIX_CHANNEL)))

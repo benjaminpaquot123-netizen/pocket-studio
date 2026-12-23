@@ -110,6 +110,35 @@ class C18t08GuidePanelTest {
         for (tag in listOf("guide_later", "guide_skip", "guide_refuse")) assertInView("low screen", tag)
     }
 
+    /** A 780 dp phone with its thumb bar gives the panel 264 dp: the ways out are whole, and the panel grows by a part of their line only. */
+    @Test
+    fun aLaHauteurDuTelephoneLesSortiesEtLaCarteTiennent() {
+        show(soundCard(), height = 264.dp)
+        for (tag in listOf("guide_later", "guide_skip", "guide_refuse")) assertInView("264 dp", tag)
+        val card = node("guide_card_sound.bass")!!.boundsInRoot.height / 1.5f
+        assertTrue("the card has $card dp", card >= 150f)
+        val sign = (node("guide_more_below")?.size?.height ?: 0) / 1.5f
+        val panel = node("guide_panel")!!.size.height / 1.5f - sign
+        assertTrue("the panel takes $panel dp of the page for 264 asked", panel <= 264f + 20f)
+    }
+
+    /** « Le Guide lit ton morceau… »: no card yet, the panel is as low as asked (96 dp: the bar and a line). */
+    @Test
+    fun pendantLaLectureLePanneauResteBas() {
+        compose.setContent {
+            PocketStudioTheme {
+                GuidePanel(
+                    GuideUi(loading = true, percent = 0, done = 0, total = 0, next = null, step = 0, cards = emptyMap(), plan = emptyList()),
+                    selected = null, listen = null, notice = null, actions = GuidePanelActions(), height = 96.dp, reducedMotion = true,
+                )
+            }
+        }
+        compose.waitForIdle()
+        assertNotNull("the panel reads the song", node("guide_loading"))
+        val panel = node("guide_panel")!!.size.height / 1.5f
+        assertTrue("an empty panel takes $panel dp for 96 asked", panel <= 97f)
+    }
+
     /** « La carte dit « Change de son pour comparer » : elle propose au moins un autre son à toucher. » */
     @Test
     fun ecouterSeulProposeUnAutreSonJusteDessous() {

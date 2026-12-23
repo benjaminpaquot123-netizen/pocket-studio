@@ -165,6 +165,7 @@ class StemBoardRouter(
         if (sel.frames <= 0) return
         val music = host.songStepNow() >= 0
         host.pauseMusic()
+        looping = loop
         val long = sel.frames > PLAY_MAX_SECONDS * StemSelection.SAMPLE_RATE.toLong()
         _state.update { it.copy(playing = sel, playFrame = sel.startFrame, message = listening(it, music, long)) }
         val job = scope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
@@ -186,7 +187,7 @@ class StemBoardRouter(
             lateinit var again: () -> Unit
             again = {
                 if (listening === me) {
-                    if (!loop) ended() else scope.launch { if (listening === me && !sound(pcm, again)) ended() }
+                    if (!looping) ended() else scope.launch { if (listening === me && !sound(pcm, again)) ended() }
                 }
             }
             val started = sound(pcm, again)
@@ -205,6 +206,12 @@ class StemBoardRouter(
         PreviewSlot.piece = quiet
         job.start()
     }
+
+    /** Whether what is heard starts again at its end. */
+    @Volatile private var looping = false
+
+    /** C18-remix-131: [sel] is what is heard now: it goes on, and starts again at its end. False when it is not heard. */
+    internal fun loopHeard(sel: StemSelection): Boolean = (_state.value.playing == sel).also { if (it) looping = true }
 
     /** [pcm] on the engine's preview player, which is this board's from now on ([PreviewSlot]). */
     private fun sound(pcm: Pcm, ended: () -> Unit): Boolean = player.play(pcm, ended).also { if (it) PreviewSlot.taken++ }
@@ -290,6 +297,7 @@ class StemBoardRouter(
                 launchWork(tr("%s vers le pad…", label)) {
                     val pcm = cut(sel, fitted = true) ?: return@launchWork null
                     host.putOnPads(listOf(PadCut(lane, pcm, name)))
+                    putOnDrums(sel, lane)
                     arrived(sel)
                     tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet).", DefaultNames.shownSample(name), replaced, lane + 1)
                 }
@@ -428,6 +436,32 @@ class StemBoardRouter(
 
     /** Lot REMIX-3 (SONS-08): the pieces put on a live pad, with their pad and the file of the sound it was given. */
     private val onLivePads = HashMap<StemSelection, Pair<Int, String>>()
+
+    /** As [onLivePads], for the drums' pads. */
+    private val onDrumPads = HashMap<StemSelection, Pair<Int, String>>()
+
+    private fun putOnDrums(sel: StemSelection, lane: Int) {
+        val file = host.project().drums.lanes.getOrNull(lane)?.sample?.file ?: return
+        onDrumPads.values.removeAll { it.first == lane }
+        onDrumPads[sel] = lane to file
+    }
+
+    /** C18-remix-21, C18-remix-63: a pad still holds the sound made of [sel], whatever its fades. */
+    internal fun isOnPad(sel: StemSelection): Boolean {
+        val p = host.project()
+        fun same(o: StemSelection) = o.setId == sel.setId && o.stem == sel.stem && o.startFrame == sel.startFrame && o.endFrame == sel.endFrame
+        return onLivePads.any { (o, at) -> same(o) && at.second.isNotEmpty() && p.live.at(at.first)?.file == at.second } ||
+            onDrumPads.any { (o, at) -> same(o) && p.drums.lanes.getOrNull(at.first)?.sample?.file == at.second }
+    }
+
+    /** V1-147: the step [sel] is heard at when the project plays its own song; null when it plays another one, or none. */
+    internal fun placeOf(sel: StemSelection): Int? {
+        val p = host.project()
+        return if (p.remix.setId != sel.setId || p.tempoBpm <= 0) null else StemRouting.stepOf(p, sel)
+    }
+
+    /** V1-147: the step the song plays now, null when it does not. */
+    internal fun songStep(): Int? = host.songStepNow().takeIf { it >= 0 }
 
     /** The live pad [sel] already sits on (C18-remix-20: still holding that very sound) and its name, or null. */
     private fun alreadyOnLivePad(sel: StemSelection, p: Project): Pair<Int, String>? {
@@ -697,7 +731,7 @@ class StemBoardRouter(
                 if (p.addAudioTrack() == null) return say(tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad."))
                 val tracks = p.audioTracks.map { it.name }
                 val name = pieceName(pieces.first(), tracks, InstrumentTrack.MAX_NAME) ?: StemRouting.nextName(tracks, french).take(InstrumentTrack.MAX_NAME)
-                val step = StemRouting.stepOf(p, pieces.first())
+                val step = (dest.atStep ?: StemRouting.stepOf(p, pieces.first())).coerceAtLeast(0)
                 launchWork(tr("%s vers une piste audio…", label)) {
                     var bpm = 0.0
                     val joined = host.withSong(pieces.first().setId) { src ->
@@ -708,7 +742,7 @@ class StemBoardRouter(
                     val track = host.putOnNewAudioTrack(joined, name, step, bpm, colorOf(pieces.first()))
                         ?: return@launchWork tr("Les huit pistes audio sont prises : vide-en une ou pose le son sur un pad.")
                     _state.update { it.copy(placed = track) }
-                    StemRouting.piecesSaid(p, pieces.size, DefaultNames.shown(name), step)
+                    StemRouting.piecesSaid(p, pieces.size, DefaultNames.shown(name), step, own = step == StemRouting.stepOf(p, pieces.first()))
                 }
             }
             is StemDestination.Mine -> {
@@ -785,9 +819,11 @@ class StemBoardRouter(
         val placed = pieces.take(lanes.size)
         val names = placed.foldIndexed(emptyList<String>()) { k, done, sel -> done + (pieceName(sel, onPads + done) ?: "$french ${first + k}") }
         launchWork(tr("%s vers les pads…", label)) {
-            val cuts = placed.mapIndexedNotNull { k, sel -> cut(sel, fitted = true)?.let { PadCut(lanes[k], it, names[k]) } }
-            if (cuts.isEmpty()) return@launchWork null
+            val made = placed.mapIndexedNotNull { k, sel -> cut(sel, fitted = true)?.let { sel to PadCut(lanes[k], it, names[k]) } }
+            if (made.isEmpty()) return@launchWork null
+            val cuts = made.map { it.second }
             host.putOnPads(cuts)
+            made.forEach { (sel, cut) -> putOnDrums(sel, cut.lane) }
             val left = pieces.size - placed.size
             trCount(cuts.size, "1 bout sur le pad %2\$s.", "%1\$d bouts sur les pads %2\$s.", cuts.size, StemRouting.padsText(cuts.map { it.lane })) +
                 onDrums() + if (left > 0) " " + trCount(left, "Plus de pad libre pour le dernier bout.", "Plus de pad libre pour les %d derniers bouts.", left) else ""
@@ -961,8 +997,9 @@ object StemRouting {
         else tr("« %1\$s » est sur une nouvelle piste audio, à la mesure %2\$d, dans « %3\$s ».", name, bar, label)
     }
 
-    /** As [trackSaid], for [count] pieces joined at their place on one new track: where the first one is. */
-    fun piecesSaid(p: Project, count: Int, name: String, step: Int): String {
+    /** As [trackSaid], for [count] pieces joined on one new track: where the first one is; [own]: at their place in the song. */
+    fun piecesSaid(p: Project, count: Int, name: String, step: Int, own: Boolean = true): String {
+        if (!own) return tr("%1\$d bouts sur la nouvelle piste audio « %2\$s », à partir de la mesure %3\$d.", count, name, step / p.stepsPerBar.coerceAtLeast(1) + 1)
         val part = com.pocketstudio.model.RemixVoice.partAt(p, step)
         if (part < 0) return tr("%1\$d bouts sur la nouvelle piste audio « %2\$s », à leur place dans la chanson.", count, name)
         val bar = step / p.stepsPerBar.coerceAtLeast(1) + 1

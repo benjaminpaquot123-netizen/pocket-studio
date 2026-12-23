@@ -122,5 +122,6 @@ class C18t46SendTakenBackTest {
         compose.onNodeWithTag("cut_to_pads").performClick()
         compose.waitForIdle()
         compose.onAllNodesWithTag("cut_pads_again").assertCountEquals(0)
+        waitUntil("the piece on a pad again") { sounds() > before && board.state.value.busy == null }
     }
 }

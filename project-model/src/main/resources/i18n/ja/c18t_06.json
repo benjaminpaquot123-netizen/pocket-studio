@@ -1,1 +1,8 @@
-{}
+{
+  "Leurs pistes (voix, batterie, basse, le reste) se découpent en bouts pour tes pads : coupe, puis touche « Sur un pad ».": "そのトラック(ボーカル、ドラム、ベース、その他)をパッド用に切り出せます。切ってから「パッドへ」をタップしてね。",
+  "Aucun son de ce type pour l'instant.": "この種類の音はまだありません。",
+  "Tout télécharger (1 pack, %s)": "全部ダウンロード（1 パック、%s）",
+  "1 pack, %s en tout. Si la connexion coupe, ça reprend où ça s'était arrêté.": "1 パック、合計 %s。接続が切れても、止まったところから再開します。",
+  "Ce changement n'a pas pu être gardé : la place manque peut-être sur le téléphone.": "この変更を保存できませんでした。スマホの空き容量が足りないのかもしれません。",
+  "La liste de tes sons gardés est illisible : tes sons restent sur le téléphone, mais ils ne s'affichent plus ici.": "保存した音のリストを読み込めません。音はスマホに残っていますが、ここには表示されません。"
+}

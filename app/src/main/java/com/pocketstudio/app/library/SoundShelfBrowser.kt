@@ -103,16 +103,37 @@ fun keyOf(ref: SoundRef): String? = when (ref) {
     else -> null
 }?.takeIf(SoundMarks::isKey)
 
-/** The party sounds as options (shipped in the app), and the downloaded packs' that belong to « Fête ». */
-internal fun partyItems(installed: List<PackManifest>): List<SoundShelves.Item<SoundOption>> =
-    PartySounds.ALL.map { SoundShelves.Item(SoundOption(SoundRef.Party(it.id), it.name), PartySounds.FAMILY, it.group) } +
+/** The families of a drum pad: a party sound may take the place of any of them (an air horn on the kick's pad). */
+private val DRUM_KINDS = setOf("kick", "snare", "clap", "hat", "open_hat", "perc", "tom", "ride")
+
+/**
+ * The party sounds as options (shipped in the app), and the downloaded packs' that belong to « Fête ».
+ * [kind] (the family open in the library): a drum's keeps them all, any other only its own (« Voix »: the
+ * voices, V1-039 and V1-212); null: all.
+ */
+internal fun partyItems(installed: List<PackManifest>, kind: String? = null): List<SoundShelves.Item<SoundOption>> {
+    fun fits(k: String) = kind == null || kind in DRUM_KINDS || k == kind
+    return PartySounds.ALL.filter { fits(it.kind) }.map { SoundShelves.Item(SoundOption(SoundRef.Party(it.id), it.name), PartySounds.FAMILY, it.group) } +
         installed.flatMap { m ->
-            m.sounds.mapNotNull { s ->
+            m.sounds.filter { fits(it.kind) }.mapNotNull { s ->
                 PartySounds.fromPack(m.id, s)?.let { group ->
                     SoundShelves.Item(SoundOption(SoundRef.Pack(m.id, s), "${s.name} · ${m.name}"), PartySounds.FAMILY, group, m.id)
                 }
             }
         }
+}
+
+/**
+ * V1-187: « 808 1 » to « 808 40 » say nothing of how they sound: the word under such a name, its measured
+ * character (« Grave et rond »), or its family's name when nobody measured it. Null: the name says enough.
+ */
+internal fun wordOf(ref: SoundRef): String? {
+    val sound = (ref as? SoundRef.Pack)?.sound ?: return null
+    if (!NUMBERED_808.matches(sound.name)) return null
+    return SoundCharacter.of(ref.packId, sound.file) ?: com.pocketstudio.model.SoundPacks.KIND_LABELS["808"]
+}
+
+private val NUMBERED_808 = Regex("808 \\d+")
 
 /**
  * A pack sound's second level: the machine inside « Machines », the library's own groups (Conga,
@@ -135,9 +156,9 @@ fun liveStartFolder(shelves: List<SoundShelf>): String? =
  * The folders of a sound chooser, built from the categories its caller already lists (in their
  * order: the line's kit voice, the style's machine and own pack, the kit, the other packs): the
  * kit's voices in « Sons intégrés », the style's packs in « Pour ce style » (also filed in their
- * family), each pack's sounds in its family, and « Fête » when [party].
+ * family), each pack's sounds in its family, and « Fête » when [party] ([kind]: see [partyItems]).
  */
-fun shelvesOf(categories: List<SoundCategory>, installed: List<PackManifest>, styleId: String?, party: Boolean = false): List<SoundShelf> {
+fun shelvesOf(categories: List<SoundCategory>, installed: List<PackManifest>, styleId: String?, party: Boolean = false, kind: String? = null): List<SoundShelf> {
     val style = styleId?.let(StarterWizard::style)
     val stylePacks = (style?.kit?.values.orEmpty() + style?.packs.orEmpty() + listOfNotNull(styleId)).toSet()
     val items = ArrayList<SoundShelves.Item<SoundOption>>()
@@ -171,8 +192,9 @@ fun shelvesOf(categories: List<SoundCategory>, installed: List<PackManifest>, st
         }
     }
     if (party) {
-        pin(PartySounds.FAMILY)
-        items += partyItems(installed)
+        val festive = partyItems(installed, kind)
+        if (festive.isNotEmpty()) pin(PartySounds.FAMILY)
+        items += festive
     }
     return SoundShelves.build(items, pinned)
 }
@@ -542,6 +564,7 @@ private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: Shel
         val chosen = ui.chosen == option.ref
         val starred = ui.starred?.invoke(option) ?: keyOf(option.ref)?.let { it in favorites }
         val source = option.name.substringAfter(" · ", "").takeIf { it.isNotBlank() }?.let { pack -> tr(pack) }
+            .let { pack -> listOfNotNull(wordOf(option.ref)?.let { tr(it) }, pack).joinToString(" · ").ifEmpty { null } }
         SoundTile(
             title = tr(option.name.substringBefore(" · ")), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
             accent = look.color, selected = playing || chosen,

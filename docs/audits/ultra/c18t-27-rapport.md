@@ -69,20 +69,20 @@ chemin: vidéo, rangée des parties | test: C18t27VideoSheetTest#theChosenPartIs
 chemin: Mes fichiers, ligne d'une vidéo | test: C18t27VideoSheetTest#aVideoSaysItsPartAndItsLength
 chemin: Réglages, aide « autre appareil » | test: C18t27WordsTest#theHelpNamesTheZipButtonWordForWord
 
-corrige: V1-059 | gravité: gêne
-corrige: C18-fichiers-38 | gravité: gêne
-corrige: V1-065 | gravité: gêne
-corrige: V1-091 | gravité: gêne
-corrige: V1-123 | gravité: détail
-corrige: V1-177 | gravité: détail
-corrige: V1-183 | gravité: détail
-corrige: V1-193 | gravité: détail
-corrige: V1-201 | gravité: détail
-corrige: V1-216 | gravité: détail
-corrige: V1-217 | gravité: détail
-corrige: V1-218 | gravité: détail
-corrige: V1-219 | gravité: détail
-corrige: V1-222 | gravité: détail
-corrige: V1-223 | gravité: détail
-corrige: C18-langues-30 | gravité: détail
-corrige: C18-parcours-09 | gravité: détail
+corrige: V1-059 | gravité: moyen
+corrige: C18-fichiers-38 | gravité: moyen
+corrige: V1-065 | gravité: moyen
+corrige: V1-091 | gravité: moyen
+corrige: V1-123 | gravité: mineur
+corrige: V1-177 | gravité: mineur
+corrige: V1-183 | gravité: mineur
+corrige: V1-193 | gravité: mineur
+corrige: V1-201 | gravité: mineur
+corrige: V1-216 | gravité: mineur
+corrige: V1-217 | gravité: mineur
+corrige: V1-218 | gravité: mineur
+corrige: V1-219 | gravité: mineur
+corrige: V1-222 | gravité: mineur
+corrige: V1-223 | gravité: mineur
+corrige: C18-langues-30 | gravité: mineur
+corrige: C18-parcours-09 | gravité: mineur

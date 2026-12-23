@@ -140,8 +140,8 @@ En attente, dans cet ordre, chacun relu à « 0 bloquant, 0 grave » :
 | Zone | Tête | Ce qui la retient |
 |---|---|---|
 | rep banc-lots | à venir | lot ouvert par le chef : `lots-ouverts.sh` prend le même patch recopié pour deux lots ouverts |
-| c18t 01 | `e012ad25f9ee4520dabdeef550d3966fd72cf87a` | seul refus : « deux lots ouverts », `I18n.kt`, avec c18t-02 |
-| c18t 10 | `af30e0ef0d922516cc7f9026fafcfcc879be9548` | le même ; ses deux autres refus viennent de l'absence de 01 |
+| c18t 01 | `2050821089eefbda5ec88c6fe69f12e06345631c` | seul refus : « deux lots ouverts », `I18n.kt` ; attend banc-lots |
+| c18t 10 | `8069dbc63a9c8093321fb84133c7b88dd1db6b04` | le même ; ses deux autres refus viennent de l'absence de 01 |
 | rep t17-mix, seconde passe | `dc4f0d61d1946731c2a5d8ab391259248fe17c2f` | après c18t-10, jamais avant : sans lui, `phone360At200` est rouge |
 | rep barre-prise | `e6c317c163d3e968d7abb659282b225a110008ec` | après c18t-10 |
 
@@ -155,6 +155,18 @@ première fois, son rapport ayant bougé après sa relecture ; relu à neuf avec
 **banc-lots, essai de sa tête du moment** (`e0d25d338e`, pas encore finie) : c18t-01 et c18t-10 restent refusés sur `I18n.kt`. La cause est
 un second commit recopié, « zones: c18t text zones 58 to 91 », porté par c18t-58 à 62. Ces cinq lots mis de côté dans un clone jetable, 01 passe,
 puis 10 avec 01 dans la base. Dit au chef.
+
+**Ce qui le lève, avec l'accord du chef** : ce second commit est recopié sur eq/c18t-01 (`5ed3d7c0f0`) et eq/c18t-10 fusionne cette tête
+(`5870994821`) ; relectures neuves : 0 bloquant, 0 grave chacune. Posé dans le paquet lui-même, il laissait 01 refusé (l'outil retire les
+commits de la base par leur sha, pas par leur patch) et le mettait en conflit. Essayé avec l'outil à `76cdc8480c`, aucun lot mis de côté :
+01, puis 10, t17-mix et barre-prise sont acceptés, sans conflit. `:project-model:test` entier sur cet arbre purgé : 1718 tests, 0 rouge, 1 sauté.
+
+**padlive-couche** `2a037c10bb2ef098a8e933ed3b6c94efd941f4d2`, wagon ajouté par le chef, est entré par la porte au premier essai (tête du paquet
+`0e39a2294e0c82c9bc7d889181de1b9fb6718a83`).
+
+Pour les trains suivants (relecture de c18t-01) : les lots restés à 57 zones (02, 11, 20, 25, 92, 93 essayés) entreront en conflit sur `I18n.kt`
+(garder la liste jusqu'à 91) et sur `c18t_01.json` (garder la version de c18t-01), ainsi que c18t-59 à 62 sur `c18t_01.json` ; `c18t_60.json` et
+`c18t_62.json` : garder la version remplie de leur lot.
 
 ### Joué à blanc (arbre jetable, jamais poussé : paquet, puis c18t-01, c18t-10, t17-mix, barre-prise et la purge)
 

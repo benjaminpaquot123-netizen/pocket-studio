@@ -2192,3 +2192,4 @@
 - 2026-12-23 · lot « t17-mix » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-mix.md`
 - 2026-12-23 · lot « t17-annuler » (rep) : 10 décision(s) dans `docs/decisions/rep-t17-annuler.md`
 - 2026-12-23 · lot « t17-feuilles » (rep) : 8 décision(s) dans `docs/decisions/rep-t17-feuilles.md`
+- 2026-12-23 · lot « t17-sons » (rep) : 9 décision(s) dans `docs/decisions/rep-t17-sons.md`

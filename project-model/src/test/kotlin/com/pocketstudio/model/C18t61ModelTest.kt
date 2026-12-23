@@ -77,6 +77,15 @@ class C18t61ModelTest {
         assertEquals(2, NoteEdits.toClipboard(ringing + Note(16 * t, t, 60), 16 * t)!!.bars)
     }
 
+    /** Fresh review, A: a chord held over whole bars takes all of them, only the bit left over is not a bar. */
+    @Test
+    fun aChordHeldOverSeveralBarsCountsThemAll() {
+        val bar = 16 * NoteClip.TICKS_PER_STEP
+        assertEquals(4, NoteEdits.toClipboard(setOf(Note(0, 4 * bar, 60)), bar)!!.bars)
+        assertEquals(4, NoteEdits.toClipboard(setOf(Note(0, 2 * bar, 60), Note(2 * bar, 2 * bar, 62)), bar)!!.bars)
+        assertEquals(2, NoteEdits.toClipboard(setOf(Note(0, 2 * bar + bar / 4, 60)), bar)!!.bars)
+    }
+
     @Test
     fun aCopyMadeOneWithANoteThereIsNotLost() {
         val first = Note(0, 4 * t, 60)
@@ -129,6 +138,38 @@ class C18t61ModelTest {
     }
 
     /** One knob then the other: two gestures, two steps. */
+    /** Fresh review, C: both knobs make their curve, the second one well after the first; two steps still. */
+    @Test
+    fun twoKnobsThatMakeTheirCurvesAreOneGesture() {
+        val h = History("0")
+        val turns = listOf("a", null, "auto-0", "b", null, "auto-1", "a", "auto-0", "b", "auto-1", "a", "auto-0")
+        turns.forEachIndexed { i, key -> h.push("v$i", key, 1000L + i * 20) }
+        assertEquals(listOf("v0", "0"), undone(h))
+
+        val late = History("0")
+        val lateTurns = listOf("a", null, "auto-0", "a", "auto-0", "b", null, "auto-1", "a", "auto-0", "b", "auto-1")
+        lateTurns.forEachIndexed { i, key -> late.push("v$i", key, 1000L + i * 20) }
+        assertEquals(listOf("v0", "0"), undone(late))
+    }
+
+    /** The same with curves already there: no step without a key, and two steps at most. */
+    @Test
+    fun twoKnobsWithTheirCurvesThereAreOneGesture() {
+        val h = History("0")
+        val turns = listOf("a", "auto-0", "b", "auto-1", "a", "auto-0", "b", "auto-1")
+        turns.forEachIndexed { i, key -> h.push("v$i", key, 1000L + i * 20) }
+        assertEquals(listOf("v0", "0"), undone(h))
+    }
+
+    /** A button touched in the middle of two knobs' gesture is never folded with what came before it or after it. */
+    @Test
+    fun control_aTouchDuringTwoKnobsKeepsItsOwnStep() {
+        val h = History("0")
+        listOf("a", "b", "a", "b", null, "a", "b", "a").forEachIndexed { i, key -> h.push("v$i", key, 1000L + i * 20) }
+        val steps = undone(h)
+        assertTrue(steps.toString(), "v4" in steps && "v3" in steps)
+    }
+
     @Test
     fun control_oneKnobThenTheOtherAreTwoSteps() {
         val h = History("")

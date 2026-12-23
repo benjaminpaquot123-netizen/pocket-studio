@@ -258,7 +258,9 @@ private fun Project.isFillMadeItsOwn(index: Int): Boolean {
     if ((allScenes.getOrNull(part.scene)?.drums?.steps ?: return false) > stepsPerBar) return false
     val follows = part.from.any { (key, bars) -> key != SongPart.DRUMS && key != SongPart.REMIX && bars > 0 && bars == before.fromBars(key) + partBars(index - 1) }
     val labels = allScenes.map { it.label }
-    return follows && part.scene != before.scene && sectionScene(part.scene, labels) == sectionScene(before.scene, labels)
+    // Scenes without a name are no section's: where its other tracks carry on tells enough.
+    val sameSection = sectionScene(part.scene, labels) == sectionScene(before.scene, labels) || (sceneLabel(part.scene).isBlank() && sceneLabel(before.scene).isBlank())
+    return follows && part.scene != before.scene && sameSection
 }
 
 /**
@@ -358,7 +360,11 @@ fun Project.variationOfPart(index: Int): Project {
     val bars = partBars(index)
     // A fill's or a crash's bar gets its drums in its scene: played from the shared « Fill », a hit put here changed the
     // others. So does a part at energy 4 (C18T-69): played from the shared « Drop + », a hit put here was not heard.
-    val own = part.play[SongPart.DRUMS]?.takeIf { isDrumBrick(part) || layerSuffix(it) == Scene.ENERGY_SUFFIX }?.let { allScenes.getOrNull(it)?.drums }
+    // At « 2 » on the 808 alone, the drums that layer was made from: « 3 » brings them back.
+    val now = part.play[SongPart.DRUMS]
+    val alone = now?.takeIf { layerSuffix(it) == PartIntents.BASS_808_SUFFIX }
+    val from = alone?.let { energyBase(it, part.scene) }?.takeIf { it != part.scene } ?: now?.takeIf { isDrumBrick(part) || layerSuffix(it) == Scene.ENERGY_SUFFIX }
+    val own = from?.let { allScenes.getOrNull(it)?.drums }
     var p = copyScene(part.scene, slot, variationLabel(sceneLabel(part.scene))).switchScene(slot)
     if (own != null) p = p.editScene(slot) { it.copy(drums = own.onPadsOf(it.drums)) }
     p = p.editPart(index) {
@@ -369,7 +375,8 @@ fun Project.variationOfPart(index: Int): Project {
     if (p.partBars(index) != bars) p = p.editPart(index) { it.copy(bars = bars, repeats = 1) }
     if (firstKeepsItsName(index)) p = p.withNamesSwapped(part.scene, slot)
     // At « 2 » on the 808 alone: a layer of its own too, or « 3 » would give it back the drums of the part it left.
-    if (own == null && layerSuffix(part.play[SongPart.DRUMS]) == PartIntents.BASS_808_SUFFIX) p.with808Alone(slot)?.let { (q, at) ->
+    if (alone != null) {
+        val (q, at) = p.with808Alone(slot) ?: (p to alone)
         p = q.editPart(index) { it.copy(play = if (at == slot) it.play - SongPart.DRUMS else it.play + (SongPart.DRUMS to at)) }
     }
     return p.syncScenes()

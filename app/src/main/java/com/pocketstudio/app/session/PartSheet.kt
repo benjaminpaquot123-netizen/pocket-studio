@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -72,6 +74,12 @@ import com.pocketstudio.model.fillAtEnd
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.isFillPart
+import com.pocketstudio.model.endsOnFill
+import com.pocketstudio.model.hasEnding
+import com.pocketstudio.model.partBar
+import com.pocketstudio.model.partBars
+import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.partEnergy
 import com.pocketstudio.model.partPlayedTimes
 import com.pocketstudio.model.partSteps
@@ -137,8 +145,15 @@ fun PartIntent.applyTo(p: Project, index: Int): Project = when (this) {
  */
 private fun Project.buildUpWithRoom(index: Int, bars: Int): Project {
     if (index <= 0 || index !in song.indices || song.size >= SongPart.MAX_PARTS) return buildUpBefore(index, bars)
-    val roomed = insertSongPart(index, song[index - 1].scene).withPartBars(index, bars)
-    if (roomed.song.size == song.size) return buildUpBefore(index, bars)
+    val added = insertSongPart(index, song[index - 1].scene).withPartBars(index, bars)
+    if (added.song.size == song.size) return buildUpBefore(index, bars)
+    // The bars play as the part before does: its silent tracks and its own choices (its drums, not its fill's roll).
+    val lead = song[index - 1]
+    val play = if (isFillPart(lead)) lead.play - SongPart.DRUMS else lead.play
+    val roomed = added.copy(song = added.song.mapIndexed { i, part ->
+        if (i != index) part
+        else part.copy(muted = lead.muted, play = play, repeats = if (play.isEmpty()) part.repeats else 1, bars = if (play.isEmpty()) part.bars else added.partBars(index))
+    })
     val done = roomed.buildUpBefore(index + 1, bars)
     return if (done == roomed) this else done
 }
@@ -162,10 +177,19 @@ fun PartIntent.doneText(title: String): String = when (this) {
     PartIntent.Couplet -> tr("Fait : un Couplet ajouté à la fin du morceau")
 }
 
-/** Why [intent] changed nothing (no room for a scene, a part or a curve). */
-fun PartIntent.refusal(): String = when (this) {
-    is PartIntent.BuildUp, PartIntent.FadeIn, PartIntent.FadeOut ->
-        tr("Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix.")
+/**
+ * Why [intent] changed nothing (no room for a scene, a part or a curve, or a fade already there) on part [index] of
+ * [project]; without a project, a fade says both reasons it can have.
+ */
+fun PartIntent.refusal(project: Project? = null, index: Int = 0): String = when (this) {
+    PartIntent.FadeIn, PartIntent.FadeOut -> when {
+        project == null -> tr("Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.")
+        // The volume has its curve: only the same fade changes nothing (a curve holds MAX_SONG_BARS bars).
+        project.automation.any { it.target == AutoTarget.masterVolume() } && project.partBar(index) + project.partBars(index) <= AutomationLane.MAX_SONG_BARS ->
+            tr("Rien n'a changé : le fondu est déjà là.")
+        else -> tr("Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix.")
+    }
+    is PartIntent.BuildUp -> tr("Rien n'a changé : les 16 courbes sont prises. Retires-en une dans Mix.")
     else -> tr("Rien n'a changé : il n'y a plus de place pour une partie (24 au plus, 128 dans le morceau). Vide-en une pour continuer.")
 }
 
@@ -186,6 +210,8 @@ data class PartSheetUi(
     val songSize: Int = 1,
     /** C6: the song has no Couplet yet and room for one (see [com.pocketstudio.model.withCouplet]). */
     val canAddCouplet: Boolean = false,
+    /** The song already stops on its « Fin » (see [com.pocketstudio.model.withEnding]). */
+    val hasEnding: Boolean = false,
 )
 
 /** The sheet of song part [index] of [p] (null: no such part). */
@@ -194,8 +220,9 @@ fun partSheetUi(p: Project, index: Int): PartSheetUi? {
     return PartSheetUi(
         index = index, title = p.sceneTitle(part.scene), bars = (p.partSteps(part) / p.stepsPerBar).coerceAtLeast(1),
         played = p.partPlayedTimes(index), first = index == 0, energy = p.partEnergy(index),
-        endsOnFill = p.isFillPart(part), repeats = if (part.bars == null) part.repeats else null, songSize = p.song.size,
+        endsOnFill = p.endsOnFill(index), repeats = if (part.bars == null) part.repeats else null, songSize = p.song.size,
         canAddCouplet = p.allScenes.none { it.label == PartIntents.COUPLET_LABEL } && p.withCouplet() != p,
+        hasEnding = p.hasEnding(),
     )
 }
 
@@ -219,7 +246,7 @@ fun partChoices(ui: PartSheetUi): List<PartChoice> = buildList {
     add(PartChoice(PartIntent.BuildUp(8), tr("Montée avant · 8 mes."), "part_buildup_8", Icons.AutoMirrored.Filled.TrendingUp, enabled = !ui.first, inMenu = false))
     add(PartChoice(PartIntent.FadeIn, tr("Fondu d'entrée"), "part_fade_in", Icons.AutoMirrored.Filled.VolumeUp))
     add(PartChoice(PartIntent.FadeOut, tr("Fondu de sortie"), "part_fade_out", Icons.AutoMirrored.Filled.VolumeDown))
-    add(PartChoice(PartIntent.Ending, tr("Ajouter une fin"), "part_ending", Icons.Filled.Flag, enabled = ui.songSize < SongPart.MAX_PARTS))
+    add(PartChoice(PartIntent.Ending, tr("Ajouter une fin"), "part_ending", Icons.Filled.Flag, enabled = ui.songSize < SongPart.MAX_PARTS && !ui.hasEnding))
     // C6: a Couplet in one touch, at the end of the song (made from its main part), when it has none.
     if (ui.canAddCouplet) add(PartChoice(PartIntent.Couplet, tr("Ajouter un Couplet"), "part_couplet", Icons.Filled.Add, inMenu = false))
 }
@@ -249,19 +276,20 @@ fun PartIntent.saidIn(before: Project?, index: Int, ui: PartSheetUi): String? = 
     this is PartIntent.Energy && before != null && applyTo(before, index) != before && before.energyKeepsASound(index, level) ->
         doneText(ui.title) + " " + tr("Un son reste pour qu'elle ne soit pas muette.")
     // L28 (acidcore gêne 8): energy 4 that makes a « + » variant names it (a part of its own in the list).
-    this is PartIntent.Energy && before != null && before.energyVariantMade(applyTo(before, index)) != null ->
-        doneText(ui.title) + ". " + before.energyVariantMade(applyTo(before, index))!!
+    this is PartIntent.Energy && before != null && before.energyVariantMade(applyTo(before, index), index) != null ->
+        doneText(ui.title) + ". " + before.energyVariantMade(applyTo(before, index), index)!!
     before == null || applyTo(before, index) != before -> doneText(ui.title)
     this is PartIntent.Energy || this is PartIntent.Length || this is PartIntent.Bars || this == PartIntent.Double -> null
-    else -> refusal()
+    else -> refusal(before, index)
 }
 
 /** « Partie « B · Drop 1 + » créée (copie de « A · Drop 1 »). » when [after] holds an energy variant [this] had not. */
-private fun Project.energyVariantMade(after: Project): String? {
+private fun Project.energyVariantMade(after: Project, index: Int): String? {
     val made = after.allScenes.indices.firstOrNull { i ->
         after.allScenes[i].label.endsWith(Scene.ENERGY_SUFFIX) && allScenes.getOrNull(i)?.label != after.allScenes[i].label
     } ?: return null
-    val base = after.song.firstOrNull { it.play[SongPart.DRUMS] == made }?.scene ?: return null
+    // What it copies: the drums the part played (its scene's, or its fill's).
+    val base = song.getOrNull(index)?.sceneFor(SongPart.DRUMS) ?: return null
     return tr("Partie « %1\$s » créée (copie de « %2\$s »).", after.sceneTitle(made), after.sceneTitle(base))
 }
 
@@ -370,9 +398,10 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                 label = { Text(tr("mesures")) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 keyboardActions = KeyboardActions(onDone = { n?.let { onIntent(PartIntent.Bars(it)) } }),
-                modifier = Modifier.width(110.dp).testTag("part_bars_field"),
+                // The field gives way, never « OK »: the button stays on one line at any width.
+                modifier = Modifier.weight(1f, fill = false).widthIn(max = 110.dp).testTag("part_bars_field"),
             )
-            TextButton(onClick = { n?.let { onIntent(PartIntent.Bars(it)) } }, enabled = n != null && n != ui.bars, colors = inks, modifier = Modifier.testTag("part_bars_ok")) { Text(tr("OK")) }
+            TextButton(onClick = { n?.let { onIntent(PartIntent.Bars(it)) } }, enabled = n != null && n != ui.bars, colors = inks, modifier = Modifier.testTag("part_bars_ok")) { Text(tr("OK"), maxLines = 1, softWrap = false) }
         }
         if (more != null) {
             var removing by remember(ui.index) { mutableStateOf(false) }
@@ -389,8 +418,11 @@ fun PartSheetContent(ui: PartSheetUi, onIntent: (PartIntent) -> Unit, close: () 
                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("part_greyed_why_${ui.index}"))
             }
             // CS-7: removing asks first (one more touch, said where the finger is).
+            // The question opens below the buttons: laid out (one frame), the sheet scrolls to show it whole.
+            val confirmInView = remember { BringIntoViewRequester() }
+            LaunchedEffect(removing) { if (removing) { androidx.compose.runtime.withFrameNanos {}; confirmInView.bringIntoView() } }
             if (removing) {
-                OutlinedButton(onClick = { removing = false; more.remove() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("part_remove_confirm_${ui.index}")) {
+                OutlinedButton(onClick = { removing = false; more.remove() }, modifier = Modifier.bringIntoViewRequester(confirmInView).fillMaxWidth().heightIn(min = 48.dp).testTag("part_remove_confirm_${ui.index}")) {
                     Icon(Icons.Filled.Delete, contentDescription = null, modifier = Modifier.size(18.dp), tint = Neon.Red)
                     Spacer(Modifier.width(8.dp))
                     Text(tr("Retirer la partie du morceau"))

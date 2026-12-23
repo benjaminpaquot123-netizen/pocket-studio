@@ -1,6 +1,6 @@
 # C18T-04 : rapport
 
-Clavier du synthé et touches. Branche `eq/c18t-04`, partie de `eq/paquet-47` ad557a3e0 ; code final 6de6b154d ; intégration 27794fe57 déjà contenue. États : « tenté », à constater par un testeur neuf.
+Clavier du synthé et touches. Branche `eq/c18t-04`, partie de `eq/paquet-47` ad557a3e0 ; code final 91ebb4072 ; intégration 27794fe57 déjà contenue. États : « tenté », à constater par un testeur neuf.
 
 | Défaut | Gravité de la fiche | État | Rouge → vert | Test qui le garde |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Clavier du synthé et touches. Branche `eq/c18t-04`, partie de `eq/paquet-47` ad
 | V1-061 | gêne | tenté | 07e85f665 → fb1d51d29 | `C18t04SynthScreenTest#theKeysStayInSightWithTheScaleOpen`, `#…OnASmallPhone`, `#lyingDownTheScaleDoesNotSqueezeTheKeys` |
 | C18-live-109 | détail | tenté | 07e85f665 → fb1d51d29 | `C18t04LiveKeysTest#theKeysNumbersAreReadable` |
 | V1-151 | détail | tenté | 07e85f665 → fb1d51d29 ; feb6ca60e → 6de6b154d | `C18t04LiveKeysTest#thePianoOfASmallPhoneHasWideKeys`, `#…InBigLetters`, `#theNamesShowUnderTheBlackKeys`, `#…InBigLetters` |
-| V1-176 | détail | tenté | 07e85f665 → fb1d51d29 | `C18t04SynthScreenTest#theGridLeadsToTheHarmonyInOneTouch`, `#…OnASmallPhone` |
+| V1-176 | détail | tenté, sauf téléphone couché (voir « À savoir ») | 07e85f665 → fb1d51d29 ; 36631ae5f → 91ebb4072 | `C18t04SynthScreenTest#theGridLeadsToTheHarmonyInOneTouch`, `#…OnASmallPhone`, `#…OnATabletLyingDown` |
 | C18-langues-22 | détail | tenté | 07e85f665 → fb1d51d29 | `C18t04PlayWordsTest#modulationIsWholeInBigLetters`, `#modulationIsWholeInBigLetters_otherLanguages` |
 | V1-171 | détail | tenté | 07e85f665 → fb1d51d29 ; f145a5167 puis 6de6b154d | `C18t04TrackArrowTest#theArrowShowsTheNextTracks`, `Lot6UiTrackBarMoreTest` |
 
@@ -22,18 +22,24 @@ Déjà faits : aucun. Témoins, verts dès le début : `theKeysNamesAreReadable`
 - V1-151 : le premier vert laissait les touches noires cacher « Do » dans le panneau du Live. Vu sur la capture, pas par les tests ; tests rouges ajoutés (feb6ca60e), puis corrigé.
 - Ancien test changé : `Lot6UiTrackBarMoreTest` disait « the sign takes no touch » ; il attend maintenant une flèche qui se touche, la phrase remplaçante est citée dedans.
 
-## Contrôles de fin, sur 6de6b154d
+- V1-176 : première relecture neuve (sur a1abb5386, 0 bloquant, 0 grave, 1 moyen) : le bouton manquait sur une tablette couchée ; test rouge 36631ae5f, puis corrigé. Cas « grandes lettres » de V1-061 ajouté au passage, vert d'emblée.
+- fb1d51d29 retouche deux tests du commit rouge, sans affaiblir la vérification : « pt » devient « pt-BR » (`C18t04PlayWordsTest`), « Tonique » devient « Progression » (`C18t04SynthScreenTest`, V1-176 : « Tonique » n'existe pas quand la gamme est libre).
 
-- `*C18t04*` : 21 tests, 0 rouge.
-- Anciens tests des fichiers touchés, avec `*C18t04*` : 440 tests, 0 rouge.
+## Contrôles de fin, sur 91ebb4072
+
+- `*C18t04*` : 23 tests, 0 rouge.
+- Anciens tests des fichiers touchés, avec `*C18t04*` : 442 tests, 0 rouge.
 - `garde-transverse.sh` entière : VERT, 48 classes, 754 tests, 0 rouge.
-- Self-test du banc : vert, 391 verts, 0 rouge, 168 sautés ; juge du chantier : 934 écarts en tout, dont 3 de ce lot (titres des commits f145a5167, feb6ca60e et 6de6b154d, dont le « rouge » et le « vert » ne disent pas le même sujet mot pour mot ; historique non réécrit).
+- Self-test du banc, joué sur 6de6b154d et pas rejoué après 91ebb4072 (une condition d'affichage) : vert, 391 verts, 0 rouge, 168 sautés ; juge du chantier : 934 écarts en tout, dont 3 de ce lot (titres des commits f145a5167, feb6ca60e et 6de6b154d, dont le « rouge » et le « vert » ne disent pas le même sujet mot pour mot ; historique non réécrit).
 - `:project-model:test` : pas joué, aucun texte écrit (`c18t_04.json` vides) ; aucune clé orpheline ajoutée.
 - Captures regardées en entier, pas commitées : grille, carte « Gamme et accords » debout et couché, rangée des pistes en Simple et en Pro, touches et piano du Live en 360 dp.
 
 ## À savoir
 
-- Non pris, hors de la liste de fichiers : `app/src/main/java/com/pocketstudio/app/synth/ChordPads.kt` l. 91, `pointerInput(pad)` garde ses anciennes fonctions comme C18-live-26 ; lu dans le code, pas rejoué.
+- Non pris, hors de la liste de fichiers : `app/src/main/java/com/pocketstudio/app/synth/ChordPads.kt` l. 91, `pointerInput(pad)` garde ses anciennes fonctions comme C18-live-26. Fragilité du code, aucun symptôme trouvé : ces fonctions lisent la piste au moment du toucher.
+- V1-176 : pas de bouton sur un téléphone couché, où la page est trop courte (choix écrit dans les décisions).
+- V1-081 : le test fait défiler la page au lieu de lancer une vraie lecture ; à constater avec une vraie lecture.
+- V1-171 : le sens de la flèche dans une langue de droite à gauche est lu dans le code, sans test.
 - Les captures de référence (`app/screenshots/`) des écrans touchés vont différer : aucune n'est commitée ici.
 - Prix assumé de V1-151 : une seule octave au Live sous 540 dp de large, « − / + » change d'octave.
 - `I18n.kt` et les fichiers de zones viennent du seul commit de zones de C18T-01 (c95dcff18), pris par cherry-pick.
@@ -60,6 +66,7 @@ chemin: Live, piano sur un petit téléphone | test: C18t04LiveKeysTest#thePiano
 chemin: Live, noms sous les touches noires | test: C18t04LiveKeysTest#theNamesShowUnderTheBlackKeys
 chemin: Live, noms sous les touches noires en grandes lettres | test: C18t04LiveKeysTest#theNamesShowUnderTheBlackKeysInBigLetters
 chemin: Synthé, de la grille à « Gamme et accords » | test: C18t04SynthScreenTest#theGridLeadsToTheHarmonyInOneTouch
+chemin: Synthé, de la grille à « Gamme et accords », tablette couchée | test: C18t04SynthScreenTest#theGridLeadsToTheHarmonyInOneTouchOnATabletLyingDown
 chemin: Synthé, « Modul. » en grandes lettres | test: C18t04PlayWordsTest#modulationIsWholeInBigLetters
 chemin: Rangée des pistes, flèche du bout | test: C18t04TrackArrowTest#theArrowShowsTheNextTracks
 

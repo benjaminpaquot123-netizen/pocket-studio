@@ -3640,26 +3640,26 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `Cherche18RythmeSuiteArmeeTest#aMelodyRecordedInTheFirstPartIsHeardInTheNext`, `#aMelodyRecordedWhileStayingOnThePartIsHeardInTheNext` (le renvoi de la suite se voit au témoin `Cherche18RythmeParcoursTest#control_aNextPartChangedReachesTheEngine`)
 
 ### C18-rythme-459 (gêne) une piste gelée n'est pas dite périmée quand le kick qui la fait pomper change
-- Écran : Menu d'une piste gelée ; Rythme, grille du kick ; Mixage, pompe
-- Gestes : Projet neuf en Mode Pro (les instruments baissent sous le pad 1 dès l'origine) : une basse et un kick, un morceau, menu de la piste › « Geler la piste ». Déplacer, ajouter ou retirer des kicks (ou changer la force de la pompe). ▶, puis ouvrir le menu de la piste gelée.
+- Écran : Mode Pro, menu d'une piste gelée ; Rythme, grille du kick
+- Gestes : Projet neuf en Mode Pro (les instruments baissent sous le pad 1 dès l'origine) : une basse et un kick, un morceau, menu de la piste › « Geler la piste ». Déplacer, ajouter ou retirer des kicks (ou laisser le Guide régler la baisse de la musique sous le kick). ▶, puis ouvrir le menu de la piste gelée.
 - Vu : La basse gelée garde ses creux aux anciens kicks et reste pleine sous les nouveaux (lu, non rendu). Le menu dit « Dégeler » sans prévenir que le morceau a changé depuis le gel.
-- Cause : `Freeze.signature` (PM/Freeze.kt:42-55) ne regarde ni les coups du pad qui commande la pompe, ni la pompe elle-même (`mixer.sidechainKey`, `mixer.musicBus`), alors que le gel rend la piste avec elle. Même fonction que 323 (longueur des parties) : à réparer ensemble, sans périmer une piste gelée qui ne pompe pas.
+- Cause : `Freeze.signature` (PM/Freeze.kt:42-55) ne regarde ni les coups du pad qui commande la baisse, ni la baisse elle-même (`mixer.musicBus`, `heardSidechainKey`, PM/Project.kt:815), alors que le gel rend la piste avec elle (RVM:11682, puis `pushSidechain`, RVM:9136-9145). Une « Pompe » posée sur la piste et réglée sur « Grosse caisse » suit aussi les coups du pad 1 (`Engine.cpp:981-984`) : même oubli (lu, non joué). Même fonction que 323 (longueur des parties) : à réparer ensemble, sans périmer une piste gelée qui ne baisse pas.
 - Acceptation : Si je déplace le kick qui fait baisser ma piste gelée, elle me dit que le morceau a changé depuis le gel.
 - Tests rouges : `Cherche18RythmeGelRafaleTest#aFrozenTrackIsSaidStaleWhenTheKickItDucksUnderMoved`, `#aFrozenTrackIsSaidStaleWhenTheDuckingChanged` (témoin vert : `#control_aFrozenTrackThatDoesNotDuckStaysUpToDate`)
 
 ### C18-rythme-460 (gêne) « Tout le temps en ×2 » sur un coup accordé ajoute des coups à la note de base
-- Écran : Rythme, appui long sur un coup, « Tout le temps en ×2 (rafale de 1/32) »
-- Gestes : Kit « Trap (808) », ou un pad accordé coup par coup avec « Hauteur ». Garder le doigt sur un coup marqué « +5 », toucher « Tout le temps en ×2 (rafale de 1/32) ».
-- Vu : Le coup tenu garde +5, les trois ajoutés sont à la hauteur de base : l'808 joue +5 puis tombe à sa note de base. Le placement gauche-droite du coup se perd de même.
+- Écran : Mode Pro, Rythme, appui long sur un coup, « Tout le temps en ×2 (rafale de 1/32) »
+- Gestes : Un pad qui a son propre son (importé, enregistré ou généré) : outil « Hauteur », mettre le premier coup d'un temps à +5. Garder le doigt dessus, toucher « Tout le temps en ×2 (rafale de 1/32) ».
+- Vu : Le coup tenu garde +5, les trois ajoutés sont à la hauteur de base : le son joue +5 puis tombe à sa note de base. Le placement gauche-droite du coup se perd de même.
 - Cause : `DrumPattern.burst` (PM/Project.kt:374-383) : les coups ajoutés naissent de `Hit(velocity)`, ils ne prennent que la force du coup tenu ; `withRoll` et `withSpread` partent de `hit.copy(…)` et gardent tout.
 - Acceptation : Une rafale garde la note et la place du coup que je tiens.
 - Tests rouges : `Cherche18RythmeGelRafaleTest#aBurstKeepsTheNoteOfTheHitHeld`, `#aBurstKeepsThePlaceOfTheHitHeld` (témoin vert : `#control_aRollOnOneHitKeepsItsNote`)
 
 ### C18-rythme-461 (gêne) un son choisi dans le sélecteur du téléphone va sur le pad 1 si Android a fermé l'appli entre-temps
-- Écran : Rythme, « Importer un son » ; Clavier, « Importer des notes » et le son de la piste
-- Gestes : Mode Pro, pad 6 touché, « Importer un son » : le sélecteur de fichiers s'ouvre. Android ferme Pocket Studio derrière (mémoire basse). Choisir un fichier.
-- Vu : Le fichier devient le son du pad 1 (le kick), le pad 6 ne change pas, rien ne le dit. Un fichier de notes ou un son de piste irait de même sur la première piste (lu, non joué).
-- Cause : `A/ui/AppRoot.kt:1504-1515` et `:1546-1551` : les retours du sélecteur ne portent pas leur cible ; elle est lue au retour (`selectedPad`, RVM:8752 ; `track`, RVM:8221), et repart au premier (RVM:524, :1121). Les sélecteurs voisins gardent la leur (`liveImportPad`, `audioImportTrack`, `rememberSaveable`). Même racine que 232 (la feuille du pad), autre chemin.
+- Écran : Mode Pro, Rythme, carte « Son du pad », « Importer » (et « Dossier », « .zip ») ; Clavier, « Importer des notes » › « Un son », et « Un fichier » (son de la piste)
+- Gestes : Mode Pro, pad 6 touché, « Importer » : le sélecteur de fichiers s'ouvre. Android ferme Pocket Studio derrière (mémoire basse). Choisir un fichier.
+- Vu : Le fichier devient le son du pad 1 (le kick), le pad 6 ne change pas, rien ne le dit. Un dossier ou un .zip se poserait à partir du pad 1 ; un enregistrement changé en notes ou un son de piste irait sur la première piste (lu, non joué).
+- Cause : `A/ui/AppRoot.kt:1504-1515` et `:1546-1551` : les retours du sélecteur ne portent pas leur cible ; elle est lue au retour (`selectedPad`, RVM:8752 ; `track`, RVM:8221), et repart au premier (RVM:524, :1121). Les sélecteurs voisins gardent la leur (`liveImportPad`, `audioImportTrack`, `rememberSaveable`). Même racine que 232 (la feuille du pad), autre chemin ; 65 et S20 lisent aussi la cible au retour (piste changée pendant l'attente) : à réparer ensemble.
 - Acceptation : Un fichier choisi pour le pad 6 va sur le pad 6, même si Android a fermé l'appli pendant que je choisissais.
 - Test rouge : `Cherche18RythmeFichierChoisiTest#aFileChosenForAPadGoesToItAfterAndroidClosedTheApp` (témoin vert : `#control_aFileChosenForAPadGoesToIt`)
 

@@ -114,4 +114,25 @@ class C18t58MidiImportTest {
             assertEquals("$beats/4, notes ${p.synthNotes.steps}", 0, p.synthNotes.steps % (beats * 4))
         }
     }
+
+    /** One bar that ends on a roll, or on a swung hit: written then read back, it is still one bar. */
+    @Test
+    fun aBarEndingOnARollOrASwungHitStaysOneBar() {
+        for (swing in listOf(0.0, 0.25, 0.5, Project.MAX_SWING)) for (roll in 1..4) {
+            val drums = Project().drums.let { d ->
+                d.copy(lanes = d.lanes.toMutableList().also { it[0] = it[0].copy(hits = mapOf(0 to Hit())); it[4] = it[4].copy(hits = mapOf(15 to Hit(repeats = roll))) })
+            }
+            val p = MidiFile.importInto(Project(), MidiFile.read(MidiFile.export(Project(swing = swing, drums = drums).sanitized(), song = false)))
+            assertEquals("swing $swing, roll $roll: steps", 16, p.drums.steps)
+            assertEquals("swing $swing, roll $roll: hits", setOf(15), p.drums.lanes[4].hits.keys)
+        }
+    }
+
+    /** A hit a hair before the bar line is the next bar's first beat, not a hit a whole step early. */
+    @Test
+    fun aHitAHairBeforeTheBarLineIsOnIt() {
+        val p = MidiFile.importInto(Project(), MidiFile.Content(listOf(note(9, 36, 0.0), MidiNote(9, 38, 383, 24, 100)), null))
+        assertEquals(32, p.drums.steps)
+        assertEquals(setOf(16), p.drums.lanes[2].hits.keys)
+    }
 }

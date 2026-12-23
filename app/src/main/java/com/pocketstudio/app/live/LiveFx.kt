@@ -44,6 +44,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
@@ -368,7 +369,8 @@ private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, act
 private fun HoldsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, room: Dp) {
     // A little lower on a usual phone, so that the three rows fit without scrolling; never under a finger's 48 dp.
     val gap = if (room < HOLD_HEIGHT * 3 + 16.dp) 6.dp else 8.dp
-    val height = ((room - gap * 2) / 3).coerceIn(48.dp, HOLD_HEIGHT)
+    // In whole pixels, rounded down: three rows rounded up would scroll for a pixel or two.
+    val height = with(LocalDensity.current) { ((room.roundToPx() - gap.roundToPx() * 2) / 3).toDp() }.coerceIn(48.dp, HOLD_HEIGHT)
     val rows = listOf(
         listOf(
             Triple(tr("Freinage"), AutoTarget.LIVE_TAPE_STOP, "live_hold_brake"),

@@ -220,7 +220,8 @@ object MidiFile {
         val voice = project.padVoices.getValue(lane)
         val tune = voice.param(PadVoice.TUNE) ?: DEFAULT_808_TUNE
         val rings = ((voice.param(PadVoice.DECAY) ?: DEFAULT_808_DECAY) * PPQ * project.tempoBpm / 60).roundToInt().coerceAtLeast(1)
-        val line = hits.sortedBy { it.start }.distinctBy { it.start }
+        // Two hits moved onto one tick: the later one is heard, as in the engine.
+        val line = hits.sortedBy { it.start }.associateBy { it.start }.values.toList()
         return line.mapIndexed { i, h ->
             val length = minOf(rings, (line.getOrNull(i + 1)?.start ?: Int.MAX_VALUE) - h.start)
             MidiNote(0, (tune + h.pitch).coerceIn(12f, 72f).roundToInt(), h.start, length, h.velocity)
@@ -411,8 +412,15 @@ object MidiFile {
             val maxSteps = DrumPattern.MAX_STEPS / perBar * perBar
             val first = originOf(drumHits, maxSteps)
             fun stepOf(n: MidiNote) = ((n.start - first).toDouble() / step).roundToInt()
-            // The bars that hold the last hit where it lands: one a hair before a bar line is on it.
-            val steps = ((drumHits.maxOf(::stepOf) / perBar + 1) * perBar).coerceIn(DrumPattern.MIN_STEPS, maxSteps)
+            // A hit a hair before a bar line is on it, and the loop holds that bar too. The end of a roll
+            // or a swung hit, further from the line, belongs to the bar it is in and adds none.
+            fun barHolding(n: MidiNote): Int {
+                val at = n.start - first
+                val line = stepOf(n) * step
+                val onTheLine = line - at <= HAIR_TICKS && drumHits.none { it.pitch == n.pitch && it.start < n.start && it.start - first >= line - step }
+                return (if (onTheLine) stepOf(n) else at / step) / perBar
+            }
+            val steps = ((drumHits.maxOf(::barHolding) + 1) * perBar).coerceIn(DrumPattern.MIN_STEPS, maxSteps)
             // Each pad over the whole pattern: a loop of its own, kept, would cut the file's hits.
             val lanes = p.drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }.toMutableList()
             drumHits.forEach { n ->
@@ -421,7 +429,7 @@ object MidiFile {
                 val hits = lanes[lane].hits
                 val hit = Hit(n.velocity / 127f)
                 if (s in 0 until steps) lanes[lane] = lanes[lane].copy(hits = hits + (s to hit))
-                // The longest loop is full: a hit only rounded past its end stays on its last step.
+                // A hit only rounded past the loop's end stays on its last step.
                 else if (n.start - first < steps * step && steps - 1 !in hits) lanes[lane] = lanes[lane].copy(hits = hits + (steps - 1 to hit))
             }
             p = p.copy(drums = p.drums.copy(steps = steps, lanes = lanes))
@@ -429,6 +437,9 @@ object MidiFile {
         content.tempoBpm?.let { p = p.copy(tempoBpm = it) }
         return p.sanitized()
     }
+
+    /** How early a hit still counts as played on the bar line: under a quarter of a step. */
+    private const val HAIR_TICKS = NoteClip.TICKS_PER_STEP / 4 - 1
 
     /** The pad playing a GM drum note: its own one, else the closest family (kick, snare, hats…). */
     fun padFor(note: Int): Int? {

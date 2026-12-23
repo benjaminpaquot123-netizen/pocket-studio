@@ -12,7 +12,7 @@ if grep -q engine_tests_counted "$BUILD/CTestTestfile.cmake" 2>/dev/null; then
 fi
 
 # Real-time rule: no call to libc rand()/random() (they lock on Android) may reach the engine.
-if nm "$BUILD/libps_core.a" 2>/dev/null | grep -qwE "U (rand|random)"; then
+if nm "$BUILD/libps_core.a" 2>/dev/null | grep -wE "U (rand|random)" > /dev/null; then
     echo "FAIL: libc rand()/random() referenced by the engine core" >&2
     exit 1
 fi

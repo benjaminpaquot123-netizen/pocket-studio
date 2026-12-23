@@ -30,7 +30,7 @@ check() { # <name> <expected exit> <pattern that must be in the output> [<patter
   local out rc
   : > "$calls"
   out="$(bash scripts/bench/pret.sh fx-int ${LOT_ARGS:-} 2>&1)"; rc=$?
-  if [ "$rc" -ne "$2" ] || ! printf '%s\n' "$out" | grep -qE -- "$3" || { [ -n "${4:-}" ] && printf '%s\n' "$out" | grep -qE -- "$4"; }; then
+  if [ "$rc" -ne "$2" ] || ! grep -qE -- "$3" <<< "$out" || { [ -n "${4:-}" ] && grep -qE -- "$4" <<< "$out"; }; then
     reds=$((reds + 1)); echo "ROUGE $1 (exit $rc, attendu $2)"; printf '%s\n' "$out" | sed 's/^/    /'
   else
     echo "ok    $1"

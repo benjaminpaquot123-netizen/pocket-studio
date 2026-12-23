@@ -124,6 +124,26 @@ class C18t38GrilleTest {
 
     @Test fun everyRowLetterIsWholeWithASongUnderAnOpenPanelAt200() = rowFWholeWithASong(2f)
 
+    /** The line above the grid can take two lines in a long language: the panel gives way, not row F. */
+    @Test @Config(qualifiers = "w360dp-h890dp-xxhdpi") fun everyRowLetterIsWholeInEveryLanguage() = rowFWholeInEveryLanguage()
+
+    @Test fun everyRowLetterIsWholeInEveryLanguageOnAUsualPhone() = rowFWholeInEveryLanguage()
+
+    private fun rowFWholeInEveryLanguage() {
+        val wrong = mutableListOf<String>()
+        try {
+            show(p = one.copy(scenes = List(6) { Scene() }).sanitized())
+            for (l in com.pocketstudio.model.i18n.Lang.entries) {
+                com.pocketstudio.model.i18n.I18n.lang = l
+                visit++
+                compose.waitForIdle()
+                val f = compose.onNodeWithTag("live_row_5").getBoundsInRoot()
+                if (f.bottom - f.top < 29.5.dp) wrong += "${l.code}: row F is ${f.bottom - f.top} high"
+            }
+        } finally { com.pocketstudio.model.i18n.I18n.lang = com.pocketstudio.model.i18n.Lang.FR }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     private fun rowFWholeWithASong(font: Float) {
         RuntimeEnvironment.setFontScale(font)
         show(p = com.pocketstudio.app.nav.acidTechnoSong())

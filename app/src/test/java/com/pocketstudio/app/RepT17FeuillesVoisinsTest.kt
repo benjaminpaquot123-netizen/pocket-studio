@@ -15,6 +15,10 @@ import com.pocketstudio.app.tuto.TutoTestHooks
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.DrumArrangement
 import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.clearCurrentScene
+import com.pocketstudio.model.copySceneTo
+import com.pocketstudio.model.firstEmptyScene
+import com.pocketstudio.model.switchScene
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -148,6 +152,23 @@ class RepT17FeuillesVoisinsTest {
     fun aTakeStoppedFromTheTunersPageIsSaidToo() = aTakeStoppedElsewhereIsSaid(
         { compose.onAllNodesWithText("Accordeur")[0].performClick(); settle() }, { tap("top_record") },
     )
+
+    /** T17-132: « Dupliquer » into a place before the part: the copy says it is one, its origin never. */
+    @Test
+    fun aPartDuplicatedBeforeItselfStaysTheOrigin() {
+        h.start(simple = false)
+        compose.runOnIdle { h.vm.session.edit { it.copy(song = emptyList()).copySceneTo(2).clearCurrentScene().switchScene(2) } }
+        settle()
+        setup(h.vm.project.value.firstEmptyScene() == 0, "la première place n'est pas libre")
+        tap("tab_Structure")
+        fun info() = if (shell.has("scene_info")) textsUnder("scene_info").joinToString(" ") else ""
+        tap("scene_duplicate")
+        setup(h.vm.project.value.scene == 0, "la copie n'est pas à l'écran")
+        assertTrue("T17-132 : la copie ne dit pas d'où elle vient : ${info()}", "Partie A : copie de la partie C" in info())
+        compose.runOnIdle { h.vm.selectScene(2) }
+        settle()
+        assertTrue("T17-132 : la partie d'origine se dit copie : ${info()}", "copie de" !in info())
+    }
 
     /** T17-124: the explanation goes with the name, and only with it. */
     @Test

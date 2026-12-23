@@ -1685,6 +1685,7 @@ fun AppRoot() {
     var showTimeline by rememberSaveable { mutableStateOf(false) }
     // T17: the screen shown, as the trail keeps it when a button or a link leaves it.
     val here: () -> Place = { Place(tab, toolPage.takeIf { tab == AppTab.Outils }, audioPage, showTimeline, SettingsStore.state.value.simpleMode) }
+    SayTakesKept(rhythmVm) { tab == AppTab.Audio && audioPage == 0 }
     if (overviewScene >= -1) {
         val p by rhythmVm.project.collectAsStateWithLifecycle()
         val all = p.allScenes
@@ -2973,7 +2974,7 @@ fun AppRoot() {
                             // on every tab, the tab's own source first, the microphone always there.
                             !micMode && !topRecording -> recordChoice = true
                             !micMode -> rhythmVm.recordTake(takeSourceOf(tab))
-                            topTake != null -> stopTakeAndSay(rhythmVm, openScope, context, simple, onItsTab = tab == AppTab.Audio)
+                            topTake != null -> rhythmVm.stopAudioRecording()
                             !topSaving -> startMicTake()
                         }
                     },
@@ -3421,12 +3422,13 @@ fun AppRoot() {
                                 )
                             }
                             val sessionActions = remember(rhythmVm, openLive) {
+                                val keepCopy = { copy: Int, from: Int -> copyTarget = copy; copySource = from }
                                 SessionActions(
                                     openVersions = { songVersionsOpen = true },
                                     openChords = { songChordsOpen = true },
                                     partIntent = rhythmVm::partIntent,
                                     select = rhythmVm::selectScene,
-                                    duplicate = rhythmVm::duplicateScene,
+                                    duplicate = { copyPart(rhythmVm, keepCopy, rhythmVm::duplicateScene) },
                                     newScene = rhythmVm::newScene,
                                     clear = rhythmVm::clearScene,
                                     canRemoveScene = rhythmVm::canRemoveScene,
@@ -3436,12 +3438,7 @@ fun AppRoot() {
                                     addPart = rhythmVm::addSongPart,
                                     insertPart = rhythmVm::insertSongPart,
                                     newPart = { copy, at ->
-                                        val before = rhythmVm.project.value
-                                        val target = before.firstEmptyScene()
-                                        rhythmVm.newSongPart(copy, at)
-                                        if (copy && target != null && rhythmVm.project.value.scene == target) {
-                                            copyTarget = target; copySource = before.scene
-                                        }
+                                        if (copy) copyPart(rhythmVm, keepCopy) { rhythmVm.newSongPart(true, at) } else rhythmVm.newSongPart(false, at)
                                     },
                                     duplicatePart = rhythmVm::duplicateSongPart,
                                     movePart = rhythmVm::moveSongPart,
@@ -6134,23 +6131,40 @@ private fun undoAndSay(vm: RhythmViewModel, context: Context, journal: String? =
 }
 
 /**
- * The top bar's ● that ends a microphone take (T17-91): away from the take's own tab, a message says it is kept and on
- * which track, once it is really there. A take that gives nothing says so itself ([RhythmViewModel.stopAudioRecording]).
+ * A microphone take that ends away from its own page (T17-91), whatever ended it (●, ■, the end of the song): a message
+ * says it is kept and on which track, once it is really there. A take that gives nothing says so itself
+ * ([RhythmViewModel.stopAudioRecording]).
  */
-private fun stopTakeAndSay(vm: RhythmViewModel, scope: kotlinx.coroutines.CoroutineScope, context: Context, simple: Boolean, onItsTab: Boolean) {
-    val id = vm.audioRecording.value?.track
-    fun track() = vm.project.value.audioTracks.firstOrNull { it.id == id }
-    val before = track()?.clip
-    vm.stopAudioRecording()
-    if (onItsTab) return
-    scope.launch {
-        vm.takeSaving.first { !it }
-        val kept = track()?.takeIf { it.clip != null && it.clip != before } ?: return@launch
-        val name = com.pocketstudio.model.DefaultNames.shown(kept.name)
-        // The Mode simple has no Sons space: the track's name alone, as « Mon morceau » lists it.
-        val said = if (simple) tr("Ta prise est gardée sur la piste « %s ».", name) else tr("Ta prise est gardée sur la piste « %s » (Sons › Voix).", name)
-        Toast.makeText(context.applicationContext, said, Toast.LENGTH_LONG).show()
+@Composable
+private fun SayTakesKept(vm: RhythmViewModel, onItsPage: () -> Boolean) {
+    val context = LocalContext.current
+    val shown by androidx.compose.runtime.rememberUpdatedState(onItsPage)
+    LaunchedEffect(vm) {
+        fun track(id: Int) = vm.project.value.audioTracks.firstOrNull { it.id == id }
+        while (true) {
+            val id = vm.audioRecording.first { it != null }?.track ?: continue
+            val before = track(id)?.clip
+            vm.audioRecording.first { it?.track != id }
+            val away = !shown()
+            // « Saving » goes up right after the take's end: a frame later it is up, then down once the take is on its track (or lost).
+            androidx.compose.runtime.withFrameNanos { }
+            vm.takeSaving.first { !it }
+            val kept = track(id)?.takeIf { away && it.clip != null && it.clip != before } ?: continue
+            val name = com.pocketstudio.model.DefaultNames.shown(kept.name)
+            // The Mode simple has no Sons space: the track's name alone, as « Mon morceau » lists it.
+            val said = if (SettingsStore.state.value.simpleMode) tr("Ta prise est gardée sur la piste « %s ».", name)
+                else tr("Ta prise est gardée sur la piste « %s » (Sons › Voix).", name)
+            Toast.makeText(context.applicationContext, said, Toast.LENGTH_LONG).show()
+        }
     }
+}
+
+/** A copy of the part shown: [keep] gets the copy and its origin (T17-132), even when it is shown at the next bar only. */
+private fun copyPart(vm: RhythmViewModel, keep: (Int, Int) -> Unit, copy: () -> Unit) {
+    val before = vm.project.value
+    val target = before.firstEmptyScene()
+    copy()
+    if (target != null && vm.project.value.firstEmptyScene() != target) keep(target, before.scene)
 }
 
 /** A reveal of the tuto's step: compared by identity, so the same list asked twice is two asks. */

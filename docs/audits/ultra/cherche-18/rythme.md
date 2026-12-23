@@ -3255,21 +3255,21 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : quand je rends une brique de fill indépendante, ce que je change à sa batterie ne s'entend que dans elle, et ce que je change à l'autre partie ne s'entend plus dans elle.
 - Test rouge : `Cherche18RythmeModelFillCopiesTest#aFillBrickMadeItsOwnChangesAlone`, `#theFirstPartNoLongerWritesInTheBrickMadeItsOwn` (témoin vert : `#control_aPlainPartMadeItsOwnChangesAlone`)
 
-### C18-rythme-411 (grave) Revenir aux premiers accords du morceau laisse des mesures une octave trop bas, et ça s'ajoute à chaque tour
+### C18-rythme-411 (grave) Revenir aux premiers accords du morceau laisse des mesures une octave trop bas (ou trop haut, selon l'ordre), et ça s'ajoute à chaque tour
 - Écran : « Accords du morceau »
 - Gestes : Une piste suit les accords (celles de l'assistant le font d'office). Appliquer « Pop », puis « Jazz », puis « Sad », puis « Pop » de nouveau, un « Appliquer » à chaque fois. Ou, sur une mesure : I, V, ii, I.
-- Vu : La feuille montre les mêmes accords qu'au début, mais pas les mêmes notes : la quatrième mesure de la basse est une octave plus bas (41 devient 29), pareil pour les autres pistes qui suivent sur un morceau de l'assistant. Quatre tours I, V, ii, I : le Do passe de 60 à 12. Rien ne prévient ; seul ↶ ramène les notes. Un simple aller et retour (« Pop », « Sad », « Pop ») est juste.
+- Vu : La feuille montre les mêmes accords qu'au début, mais pas les mêmes notes : la quatrième mesure de la basse est une octave plus bas (41 devient 29), pareil pour les autres pistes qui suivent sur un morceau de l'assistant. Dans l'autre ordre (« Pop », « Sad », « Jazz », « Pop »), elle monte à 53. Quatre tours I, V, ii, I : le Do passe de 60 à 12. Rien ne prévient ; seul ↶ ramène les notes. Un simple aller et retour (« Pop », « Sad », « Pop ») est juste.
 - Cause : `project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt:138-141` : `stepsBetween` prend à chaque fois le plus court chemin depuis les derniers accords écrits ; la somme des plus courts chemins d'un tour peut faire sept degrés, donc une octave, et rien ne garde la hauteur de départ.
 - Acceptation : Quand je remets les accords du début, mes pistes rejouent exactement leurs notes du début, à la même hauteur.
-- Tests rouges : `Cherche18RythmeModelAccordsOctaveTest#theFirstChordsAgainGiveTheFirstNotesAgain`, `#goingRoundTheChordsDoesNotSinkTheBass`, `#theAssistantsSongComesBackToo` (témoin vert : `#control_thereAndBackIsRight`)
+- Tests rouges : `Cherche18RythmeModelAccordsOctaveTest#theFirstChordsAgainGiveTheFirstNotesAgain`, `#theOtherWayRoundDoesNotClimb`, `#goingRoundTheChordsDoesNotSinkTheBass`, `#theAssistantsSongComesBackToo` (témoin vert : `#control_thereAndBackIsRight`)
 
 ### C18-rythme-412 (gêne) De nouveaux accords décrochent le Sub de sa basse : il descend trop bas, puis ne la suit plus
 - Écran : « Accords du morceau », puis les notes de la basse
 - Gestes : Faire un morceau « grime » (ou « drum & bass ») avec l'assistant, sons par défaut. « Accords du morceau » : appliquer « Epic » (ou « Sad »). Puis changer les notes de la basse.
-- Vu : Le Sub passe sous le Do1 que l'assistant s'interdit : note 19 en grime, 22 en drum & bass, là où il aurait dû rester à 31 et 34. Ailleurs, il joue à la même hauteur que la basse. Ensuite il n'est plus relié à elle : une basse retouchée ou vidée laisse le Sub jouer l'ancienne ligne, alors que personne n'a touché au Sub.
+- Vu : Le Sub passe sous le Do1 que l'assistant s'interdit : note 19 en grime, 22 en drum & bass, là où il aurait dû rester à 31 et 34. En grime, sur d'autres notes, il joue à la même hauteur que la basse. Ensuite il n'est plus relié à elle : la basse vidée, le Sub joue seul, alors que personne n'a touché au Sub.
 - Cause : `project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt:160-167` déplace chaque piste seule. Le Sub n'est pas toujours « la basse moins douze » : `StarterWizard.subPitch` le remonte d'une octave près du bas. `LinkedNotes.followers` exige l'égalité dans toutes les parties : une seule fausse, et le lien se rompt pour tout le morceau.
-- Acceptation : Quand je change les accords, le Sub reste sous sa basse, jamais trop grave, et il la suit encore quand je la retouche.
-- Tests rouges : `Cherche18RythmeModelAccordsOctaveTest#theSubStaysUnderTheBassInGrime`, `#theSubStaysUnderTheBassInDrumAndBass` (témoin vert : `#control_theSubStaysUnderTheBassInDubstep`)
+- Acceptation : Quand je change les accords, le Sub reste une octave sous sa basse (à sa hauteur quand elle est déjà tout en bas), jamais sous Do1, et il la suit encore quand je la retouche.
+- Tests rouges : `Cherche18RythmeModelAccordsOctaveTest#theSubStaysUnderTheBassInGrime`, `#theSubStaysUnderTheBassInDrumAndBass`, `#theSubNeverPlaysTheBasssOwnPitchHigherUp`, `#theSubFallsSilentWithItsBassAfterNewChords` (témoins verts : `#control_theSubStaysUnderTheBassInDubstep`, `#control_beforeNewChordsTheSubFallsSilentWithItsBass`)
 
 ### C18-rythme-413 (gêne) Reprendre une version du morceau ramène les notes de la première piste supprimée, et les donne à la piste qui a pris sa place
 - Écran : « Versions du morceau »
@@ -3285,7 +3285,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Vu : La carte reste à faire. Le même geste sur une piste ajoutée la coche. En jersey club, changer le son de la mélodie ne la coche donc jamais.
 - Cause : `project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideStart.kt:40-49` : la marque des sons lit `p.tracks`, où la première piste n'est pas, alors que celle des notes la compte.
 - Acceptation : Quel que soit l'instrument dont je change le son, la carte « Change un son » se coche.
-- Tests rouges : `Cherche18RythmeModelPremierePisteTest#changingTheFirstTracksSoundTicksTheCard` (témoin vert : `#control_changingAnAddedTracksSoundTicksIt`)
+- Tests rouges : `Cherche18RythmeModelPremierePisteTest#changingTheFirstTracksSoundTicksTheCard`, `#changingTheMelodyOfAJerseyClubSongTicksTheCard` (témoin vert : `#control_changingAnAddedTracksSoundTicksIt`)
 
 ### C18-rythme-415 (gêne) « Enregistrer ma mélodie » garde l'ancien son quand la mélodie du morceau est la première piste
 - Écran : Mode simple, « Enregistrer ma mélodie »
@@ -3305,7 +3305,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-417 (détail) Le vumètre d'un son de batterie s'arrête dans le Mix après l'essai d'une ambiance pendant la lecture
 - Écran : Mode simple, Mix, « Batterie » ouverte sur ses sons
-- Gestes : Le morceau joue. Ouvrir les effets d'un son de batterie sans effet, tenir une ambiance, lâcher, fermer.
+- Gestes : Mode simple, Mix, « Batterie » ouverte sur ses sons, le morceau joue. Ouvrir le Guide, la carte du kick (ou de la caisse claire, des charleys), « La fiche de la piste », « Régler les effets ». Sur ce son sans effet, tenir une ambiance, lâcher, fermer. (Chemin lu dans le code ; le test joue les mêmes commandes du modèle de vue.)
 - Vu : Le son s'entend toujours mais son vumètre reste à zéro, jusqu'au prochain changement du mix. Morceau arrêté, tout revient seul.
 - Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9326-9329`, `pushHeard` : le pad quitte sa voie sans regarder s'il est montré avec un vumètre (`metered`, `:9031`), ce que font les autres endroits. Même endroit que C18-rythme-246, autre cas : la correction de l'un doit couvrir l'autre.
 - Acceptation : Après avoir essayé une ambiance sur un son de batterie, son vumètre bouge encore dans le Mix.

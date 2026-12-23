@@ -529,6 +529,7 @@ check "copie: the same submodule moved two ways: refused" 1 "« src/module »" t
 wipe
 lot un "$now" src/i18n.txt
 lot deux "$now" src/i18n.txt
+edit un 3; edit deux 3 # (blame is asked only above a commit of the lots)
 fake="$(mktemp -d)"
 printf '#!/bin/sh\ncase "$*" in *--no-merges*--name-only*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
 PATH="$fake:$PATH" check "copie: git log fails: not accepted" 2 "impossible de comparer" tour-9

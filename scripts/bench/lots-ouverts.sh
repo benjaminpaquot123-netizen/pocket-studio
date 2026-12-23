@@ -14,7 +14,7 @@
 # are. So are they when a trial merge shows that the copy of one changes the file of the other without a word (a copy
 # undone in some other way, which would come back). « No conflict » does not promise a clean merge: the lot that changes
 # the file besides may have changed the copied lines again; git then stops there and says so. The same change cut
-# into other commits (one here, two there), or a copy undone then made again, is not recognised: refused, as before.
+# into other commits (one here, two there), or a copy undone then made again, or with a mode changed on one side only, is not recognised: refused, as before.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -247,6 +247,12 @@ def written(sha, name, hunks):  # one letter per old line: l, a lot has written 
     ranges = [b"-L" + (start[1:] if b"," in start else start[1:] + b",1").replace(b",", b",+") for start, lines in hunks if lines]
     if not ranges:
         return b""
+    # (nothing left between the base and this parent: blame would read the working folder instead)
+    held = subprocess.run([b"git", b"merge-base", b"--is-ancestor", sha + b"^", sys.argv[3].encode()]).returncode
+    if held not in (0, 1):
+        sys.exit("git merge-base")
+    if held == 0:
+        return b"b" * sum(len(lines) for _, lines in hunks)
     # « ^ » in front of a commit: blame stopped there, at what the base holds.
     lines = subprocess.run([b"git", b"-c", b"blame.blankBoundary=false", b"-c", b"blame.ignoreRevsFile=", b"blame", b"-s", *ranges,
                             sys.argv[3].encode() + b".." + sha + b"^", b"--", name],
@@ -353,13 +359,13 @@ revives() ( # <files> <a> <b>
   trial "$tmp/trial" "$alone" "${head[$2]}" || exit 1
   git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "$alone" "$(head -1 "$tmp/trial")" > "$tmp/revived" || exit 1
   printf '%s\n' "$1" > "$tmp/files" || exit 1
-  python3 -I - "$tmp" "$alone" "$tmp/all.${listed[$2]}" "$tmp/all.${listed[$3]}" <<'PY'
+  python3 -I - "$tmp" "$alone" "${head[$2]}" "$tmp/all.${listed[$2]}" "$tmp/all.${listed[$3]}" <<'PY'
 import subprocess, sys
-tmp, alone = sys.argv[1:3]
+tmp, alone, other = sys.argv[1:4]
 def rows(path):
     return open(path, "rb").read().split(b"\n")[:-1]
 asked = {name for name in rows(tmp + "/files") if name}
-mine = set(rows(sys.argv[3])) | set(rows(sys.argv[4]))
+mine = set(rows(sys.argv[4])) | set(rows(sys.argv[5]))
 renamed = [row for row in (line.split(b"\t") for line in rows(tmp + "/changes")) if row[0] in mine and row[2].startswith(b"rename ")]
 known = 0
 while known != len(asked):  # (renamed again and again: up to the last name)
@@ -371,8 +377,11 @@ for line in clashes:
     if b"\t" in line:
         info, name = line.split(b"\t", 1)
         stages.setdefault(name, set()).add(info.split(b" ")[2])
-def blob(where, name):
-    return subprocess.run([b"git", b"cat-file", b"blob", where + b":" + name], stdout=subprocess.PIPE, check=True).stdout
+def files(where):  # its files among those the merge changes in <b>: name -> mode, blob
+    out = subprocess.run([b"git", b"ls-tree", b"-r", b"-z", b"--full-tree", where], stdout=subprocess.PIPE, check=True).stdout
+    return {name: (info[:6], info.split(b" ")[2]) for info, name in (row.split(b"\t", 1) for row in out.split(b"\0")[:-1]) if name in changed}
+def blob(sha):
+    return subprocess.run([b"git", b"cat-file", b"blob", sha], stdout=subprocess.PIPE, check=True).stdout
 def without_clashes(text):  # the merged file, <b> kept wherever git found a conflict
     kept, side = [], b""
     for line in text.split(b"\n"):
@@ -382,11 +391,18 @@ def without_clashes(text):  # the merged file, <b> kept wherever git found a con
         elif side == b"a" and mark.startswith(b">>>>>>> "): side = b""
         elif side != b"a": kept.append(line)
     return b"\n".join(kept)
-def same(one, two):  # (git ends the last line of a conflict)
-    return one == two or one.rstrip(b"\r\n") == two.rstrip(b"\r\n")
-for name in sorted(asked & set(rows(tmp + "/revived"))):
+def silent(name):  # besides its conflicts, the merge changes this file of <b> (git ends the last line of a conflict)
+    if name not in before or name not in after or after[name][0] != before[name][0]:
+        return True
+    merged, mine = without_clashes(blob(after[name][1])), blob(before[name][1])
+    return merged not in (mine, mine + b"\n", mine + b"\r\n")
+changed = set(rows(tmp + "/revived"))
+before, theirs, after = (files(where) if changed else {} for where in (alone.encode(), other.encode(), tree))
+# A file <a> does not have, changed by it all the same: git saw a renaming, in one commit or not.
+asked |= {name for name in changed if name in before and name in after and name not in theirs}
+for name in sorted(asked & changed):
     # A conflict on the whole file (gone from one side): nothing in it comes without a word.
-    if name in stages and (not {b"2", b"3"} <= stages[name] or same(without_clashes(blob(tree, name)), blob(alone.encode(), name))):
+    if name in stages and (not {b"2", b"3"} <= stages[name] or not silent(name)):
         continue
     sys.stdout.buffer.write(name + b"\n")
 PY

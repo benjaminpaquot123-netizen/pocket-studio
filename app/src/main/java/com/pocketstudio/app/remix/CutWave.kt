@@ -59,6 +59,7 @@ import com.pocketstudio.model.CutPiece
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -117,11 +118,22 @@ internal fun CutOverview(model: CutModel, view: StemBoardView, levels: BoardPeak
                         val wanted = frame - view.width * view.framesPerPx / 2
                         view.scrollBy(-((wanted - view.start) / view.framesPerPx).toFloat())
                     }
-                    center(down.position.x)
+                    // C18-remix-169: a finger going up or down moves the page, not the song: it is told from its first steps.
+                    var sliding = false
                     while (true) {
                         val e = awaitPointerEvent()
                         val c = e.changes.firstOrNull { it.id == down.id } ?: break
-                        if (!c.pressed) break
+                        if (!c.pressed) {
+                            if (!sliding && !c.isConsumed) center(down.position.x)
+                            break
+                        }
+                        if (c.isConsumed) break
+                        if (!sliding) {
+                            val went = c.position - down.position
+                            if (went.getDistance() <= viewConfiguration.touchSlop) continue
+                            if (abs(went.y) > abs(went.x)) break
+                            sliding = true
+                        }
                         if (c.positionChanged()) center(c.position.x)
                         c.consume()
                     }
@@ -229,14 +241,25 @@ internal fun CutZoom(
                                     continue
                                 }
                                 if (e.changes.count { it.pressed } > 1) {
-                                    // A second finger: the pinch wins, even over a cut being moved.
-                                    model.endMove()
+                                    // A second finger: the pinch wins, and a cut the first one had begun to move goes
+                                    // back where it was (C18-remix-170: zooming never changes the cuts).
+                                    model.cancelMove()
                                     zoomAndScroll(view)
                                     return@awaitEachGesture
                                 }
                                 val c = e.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
                                 if (!c.pressed) break
-                                if (!moved && (c.position - down.position).getDistance() > slop) moved = true
+                                if (!moved) {
+                                    val went = c.position - down.position
+                                    if (went.getDistance() > slop) {
+                                        // C18-remix-169: a finger going up or down is the page's, on a line too.
+                                        if (abs(went.y) > abs(went.x)) {
+                                            model.cancelMove()
+                                            return@awaitEachGesture
+                                        }
+                                        moved = true
+                                    }
+                                }
                                 if (moved) {
                                     if (grabbing) {
                                         lastX = c.position.x
@@ -258,9 +281,10 @@ internal fun CutZoom(
                             val at = view.frameAt(down.position.x)
                             // A touch on a piece's number (the band on top of the curve) ticks it or unticks it and leaves
                             // the play head (round 3, zone 1, n° 9). A touch on the curve's body places the play head and,
-                            // since tour 6 (control Ba-2, A7), also chooses the piece under it; « Enlever » ignores such
-                            // choices (CutModel.remove).
-                            val onNumber = !grabbing && down.position.y < PIECE_NUMBER_ZONE.toPx()
+                            // since tour 6 (control Ba-2, A7), also chooses the piece under it; « Enlever » takes it like
+                            // any other piece shown ticked (C18-remix-107, CutModel.remove). Near a line too, the number wins
+                            // over the line it is beside (C18-remix-156); « Un bout » has no numbers.
+                            val onNumber = (!grabbing || !model.single) && down.position.y < PIECE_NUMBER_ZONE.toPx()
                             // Tour 6, control Ba-2 (A7, a left thumb that cannot reach the numbers on top): a touch on a
                             // piece's body places the play head AND chooses that piece (never unticks it).
                             if (!onNumber || !model.touchPiece(at)) {

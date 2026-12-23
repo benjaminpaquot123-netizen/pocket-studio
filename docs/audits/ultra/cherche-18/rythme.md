@@ -3639,6 +3639,30 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Une mélodie enregistrée pendant A s'entend dès B quand le morceau l'y met.
 - Test rouge : `Cherche18RythmeSuiteArmeeTest#aMelodyRecordedInTheFirstPartIsHeardInTheNext`, `#aMelodyRecordedWhileStayingOnThePartIsHeardInTheNext` (le renvoi de la suite se voit au témoin `Cherche18RythmeParcoursTest#control_aNextPartChangedReachesTheEngine`)
 
+### C18-rythme-459 (gêne) une piste gelée n'est pas dite périmée quand le kick qui la fait pomper change
+- Écran : Menu d'une piste gelée ; Rythme, grille du kick ; Mixage, pompe
+- Gestes : Projet neuf en Mode Pro (les instruments baissent sous le pad 1 dès l'origine) : une basse et un kick, un morceau, menu de la piste › « Geler la piste ». Déplacer, ajouter ou retirer des kicks (ou changer la force de la pompe). ▶, puis ouvrir le menu de la piste gelée.
+- Vu : La basse gelée garde ses creux aux anciens kicks et reste pleine sous les nouveaux (lu, non rendu). Le menu dit « Dégeler » sans prévenir que le morceau a changé depuis le gel.
+- Cause : `Freeze.signature` (PM/Freeze.kt:42-55) ne regarde ni les coups du pad qui commande la pompe, ni la pompe elle-même (`mixer.sidechainKey`, `mixer.musicBus`), alors que le gel rend la piste avec elle. Même fonction que 323 (longueur des parties) : à réparer ensemble, sans périmer une piste gelée qui ne pompe pas.
+- Acceptation : Si je déplace le kick qui fait baisser ma piste gelée, elle me dit que le morceau a changé depuis le gel.
+- Tests rouges : `Cherche18RythmeGelRafaleTest#aFrozenTrackIsSaidStaleWhenTheKickItDucksUnderMoved`, `#aFrozenTrackIsSaidStaleWhenTheDuckingChanged` (témoin vert : `#control_aFrozenTrackThatDoesNotDuckStaysUpToDate`)
+
+### C18-rythme-460 (gêne) « Tout le temps en ×2 » sur un coup accordé ajoute des coups à la note de base
+- Écran : Rythme, appui long sur un coup, « Tout le temps en ×2 (rafale de 1/32) »
+- Gestes : Kit « Trap (808) », ou un pad accordé coup par coup avec « Hauteur ». Garder le doigt sur un coup marqué « +5 », toucher « Tout le temps en ×2 (rafale de 1/32) ».
+- Vu : Le coup tenu garde +5, les trois ajoutés sont à la hauteur de base : l'808 joue +5 puis tombe à sa note de base. Le placement gauche-droite du coup se perd de même.
+- Cause : `DrumPattern.burst` (PM/Project.kt:374-383) : les coups ajoutés naissent de `Hit(velocity)`, ils ne prennent que la force du coup tenu ; `withRoll` et `withSpread` partent de `hit.copy(…)` et gardent tout.
+- Acceptation : Une rafale garde la note et la place du coup que je tiens.
+- Tests rouges : `Cherche18RythmeGelRafaleTest#aBurstKeepsTheNoteOfTheHitHeld`, `#aBurstKeepsThePlaceOfTheHitHeld` (témoin vert : `#control_aRollOnOneHitKeepsItsNote`)
+
+### C18-rythme-461 (gêne) un son choisi dans le sélecteur du téléphone va sur le pad 1 si Android a fermé l'appli entre-temps
+- Écran : Rythme, « Importer un son » ; Clavier, « Importer des notes » et le son de la piste
+- Gestes : Mode Pro, pad 6 touché, « Importer un son » : le sélecteur de fichiers s'ouvre. Android ferme Pocket Studio derrière (mémoire basse). Choisir un fichier.
+- Vu : Le fichier devient le son du pad 1 (le kick), le pad 6 ne change pas, rien ne le dit. Un fichier de notes ou un son de piste irait de même sur la première piste (lu, non joué).
+- Cause : `A/ui/AppRoot.kt:1504-1515` et `:1546-1551` : les retours du sélecteur ne portent pas leur cible ; elle est lue au retour (`selectedPad`, RVM:8752 ; `track`, RVM:8221), et repart au premier (RVM:524, :1121). Les sélecteurs voisins gardent la leur (`liveImportPad`, `audioImportTrack`, `rememberSaveable`). Même racine que 232 (la feuille du pad), autre chemin.
+- Acceptation : Un fichier choisi pour le pad 6 va sur le pad 6, même si Android a fermé l'appli pendant que je choisissais.
+- Test rouge : `Cherche18RythmeFichierChoisiTest#aFileChosenForAPadGoesToItAfterAndroidClosedTheApp` (témoin vert : `#control_aFileChosenForAPadGoesToIt`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3697,4 +3721,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 28 graves, 283 gênes, 142 détails, 23 soupçons
+Total : 28 graves, 286 gênes, 142 détails, 23 soupçons

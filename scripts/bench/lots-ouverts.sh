@@ -9,8 +9,8 @@
 # predecessor pushes a correction after the relay started, its head is no longer an ancestor: the tool says which head
 # to merge (git cannot tell which of the two came first, so the sentence gives both cases).
 # Copies (BANC-LOTS-01): two lots that each carry their own copy of the same change of a file (two commits, one patch-id
-# for this file), or whose heads hold the very same file, are no conflict; as soon as each also changes that file its own
-# way, or one of them undoes the copy, they are.
+# for this file, at the same lines), or whose heads hold the very same file, are no conflict; as soon as each also changes that file its own
+# way, or one of them undoes the copy by its exact opposite, they are.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -96,6 +96,7 @@ done
 # Each lot's own commits and files: what neither the base nor the open lots it is stacked on hold.
 declare -A under=() log=() files=() head=() stacked=()
 for name in "${open[@]}"; do head[$name]="$(git rev-parse "${ref[$name]}^{commit}")"; done
+lost() { echo "lots-ouverts : impossible de comparer les changements des lots (git, disque plein…) : rien n'est accepté" >&2; exit 2; }
 own() { git -c core.quotePath=false log --no-merges --format='commit %H' --name-only "$@"; }
 files_of() { grep -v '^commit ' <<< "$1" | grep . | grep -v -e '^docs/audits/' -e '^docs/decisions/' | sort -u; }
 commits_of() { grep '^commit ' <<< "$1" | sort; }
@@ -110,7 +111,7 @@ for name in "${open[@]}"; do
     [ "${head[$o]}" = "${head[$name]}" ] || below+=("${ref[$o]}")
   done
   stacked[$name]="${below[*]}"
-  log[$name]="$(own "${ref[$name]}" --not "$base" "${below[@]}")"
+  log[$name]="$(own "${ref[$name]}" --not "$base" "${below[@]}")" || lost
   files[$name]="$(files_of "${log[$name]}")"
 done
 
@@ -177,11 +178,11 @@ settled() { # <a> <b> <file>
   return 1
 }
 # The changes of the files two lots side by side both change, one line each « <commit> TAB <file> TAB <change> TAB <its
-# opposite> », in $tmp/changes: each worked out once, when a pair first needs it, and only for the commits that touch
-# such a file. <change> is the patch-id of this one file (--verbatim: --stable, with the margins too). When in doubt a
+# opposite> TAB <the lines it starts at> », in $tmp/changes: each worked out once, when a pair first needs it, and only for the commits that touch
+# such a file. <change> is the patch-id of this one file (--verbatim: --stable, with the margins too); it does
+# not say where, so two changes are the same one only when they start at the same lines too. When in doubt a
 # change is like no other one: without a patch-id (an odd file name) and inside a merge commit, it is named by its
 # commit. A list that cannot be worked out is never read as « nothing in common »: the tool stops.
-lost() { echo "lots-ouverts : impossible de comparer les changements des lots (git, disque plein…) : rien n'est accepté" >&2; exit 2; }
 tmp="$(mktemp -d)" || lost
 trap 'rm -rf "$tmp"' EXIT
 : > "$tmp/changes" && : > "$tmp/touched" && : > "$tmp/merges" || lost
@@ -193,9 +194,10 @@ patch_ids() { # <forward|back> <options of git log>: $tmp/names.<…> and $tmp/i
     | git --literal-pathspecs -c core.quotePath=false log --no-walk=unsorted --stdin --format='commit %H' -p --full-index --no-renames --no-ext-diff --no-textconv --no-color "$@" -- "${paths[@]}" \
     | awk -v names="$tmp/names.$way" '
         /^commit / { sha = $2; next }
-        /^diff --git / { rest = substr($0, 12); n = (length(rest) - 1) / 2; printf "%040d\t%s\t%s\n", ++id, sha, substr(rest, 3, n - 2) > names; printf "commit %040d\n", id }
+        /^diff --git / { rest = substr($0, 12); n = (length(rest) - 1) / 2; printf "%s%040d\t%s\t%s\t", (id ? "\n" : ""), ++id, sha, substr(rest, 3, n - 2) > names; printf "commit %040d\n", id }
+        /^@@ / { printf " %s", $2 > names }
         { print }
-        END { if (id && close(names)) exit 1 }' \
+        END { if (id) { printf "\n" > names; if (close(names)) exit 1 } }' \
     | git patch-id --verbatim > "$tmp/ids.$way"
 }
 declare -A listed=()
@@ -214,7 +216,7 @@ list() { # <lot>: its commits, $tmp/own.<n> (without those of the lots under it)
   for how in --remerge-diff --cc; do
     git -c core.quotePath=false log --no-walk=unsorted --stdin "$how" --name-only --format='commit %H' --no-ext-diff --no-textconv < "$tmp/new" | awk -v OFS='\t' '
       /^commit / { sha = $2; next }
-      $0 != "" { print sha, $0, "commit " sha, "" }' >> "$tmp/changes" || lost
+      $0 != "" { print sha, $0, "commit " sha, "", "" }' >> "$tmp/changes" || lost
   done
 }
 work_out() { # <files> <a> <b>: the changes of these files in these two lots join $tmp/changes
@@ -230,27 +232,28 @@ work_out() { # <files> <a> <b>: the changes of these files in these two lots joi
   patch_ids back -R --src-prefix=b/ --dst-prefix=a/ || lost
   awk -F'\t' -v OFS='\t' '
     kind == "ids" { split($0, w, " "); id[way, w[2]] = w[1]; next }
-    kind == "names" { if ((way, $1) in id) change[way, $2, $3] = change[way, $2, $3] " " id[way, $1]; next }
-    { print $1, $2, ((1, $1, $2) in change) ? change[1, $1, $2] : "commit " $1, change[2, $1, $2] }' \
+    kind == "names" { if ((way, $1) in id) { change[way, $2, $3] = change[way, $2, $3] " " id[way, $1]; if (way == 1) at[$2, $3] = at[$2, $3] " " $4 }; next }
+    { print $1, $2, ((1, $1, $2) in change) ? change[1, $1, $2] : "commit " $1, change[2, $1, $2], at[$1, $2] }' \
     way=1 kind=ids "$tmp/ids.forward" kind=names "$tmp/names.forward" way=2 kind=ids "$tmp/ids.back" kind=names "$tmp/names.back" \
     kind=new "$tmp/new" >> "$tmp/changes" || lost
 }
 # Those of <files> that <a> changes in a way <b> does not hold, or whose change is unknown. A change whose opposite <b>
-# holds too is not sure to be in it.
+# holds too is not sure to be in it (only an exact opposite is seen: undone among other changes, it counts as what it is,
+# a change of <b> alone).
 apart() { # <files> <a> <b> own|all (the commits of <a> that count)
   printf '%s\n' "$1" | awk -F'\t' '
     kind == "theirs" { theirs[$1] = 1; next }
     kind == "mine" { mine[$1] = 1; next }
     kind == "changes" {
-      if ($1 in theirs) { has[$2, $3] = 1; if ($4 != "") undone[$2, $4] = 1 }
-      if ($1 in mine) { file[++n] = $2; change[n] = $3 }
+      if ($1 in theirs) { has[$2, $3, $5] = 1; if ($4 != "") undone[$2, $4] = 1 }
+      if ($1 in mine) { file[++n] = $2; change[n] = $3; at[n] = $5 }
       next
     }
     $0 != "" { asked[++m] = $0 }
     END {
       for (i = 1; i <= n; i++) {
         known[file[i]] = 1
-        if (!((file[i], change[i]) in has) || ((file[i], change[i]) in undone)) differs[file[i]] = 1
+        if (!((file[i], change[i], at[i]) in has) || ((file[i], change[i]) in undone)) differs[file[i]] = 1
       }
       for (i = 1; i <= m; i++) if (!(asked[i] in known) || (asked[i] in differs)) print asked[i]
     }' kind=theirs "$tmp/all.${listed[$3]}" kind=mine "$tmp/$4.${listed[$2]}" kind=changes "$tmp/changes" kind=ask -

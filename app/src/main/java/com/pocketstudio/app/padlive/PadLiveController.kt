@@ -209,17 +209,18 @@ class PadLiveController(private val vm: RhythmViewModel) {
         if (plan.starting.isEmpty() && left.isNotEmpty()) return plan.stopping.forEach { toggle(it) }
         // One order for the whole row, or its pads could start a bar apart: the engine launches every
         // loaded pad of it, so those a group leaves out go in silent and are switched off right after.
-        if (NativeEngine.isAvailable) left.forEach { muteForRow(it, pads.at(it)!!, it in sounding) }
+        if (NativeEngine.isAvailable) left.forEach { muteForRow(it, pads.at(it)!!) }
         vm.launchLiveRow(first, PadLive.ROW_SIZE, plan.starting, plan.stopping)
         if (NativeEngine.isAvailable) left.forEach { outOfRow(it, pads.at(it)!!) }
     }
 
     /**
      * Pad [pad], left out of the row about to leave: a loop (a waiting one goes off at a touch) nobody hears, should
-     * the engine start it before [outOfRow]. [fading]: just cut, its volume stays for the end of its sound.
+     * the engine start it before [outOfRow]: it fades in over the longest time. Its volume stays: the end of its last
+     * sound may still ring.
      */
-    private fun muteForRow(pad: Int, clip: LiveClip, fading: Boolean) {
-        NativeEngine.setClipParams(pad, clip.beats, false, if (fading) clip.gain else 0f)
+    private fun muteForRow(pad: Int, clip: LiveClip) {
+        NativeEngine.setClipParams(pad, clip.beats, false, clip.gain)
         NativeEngine.setClipSound(pad, clip.pitch.toFloat(), clip.reverse, LiveClip.MAX_ATTACK, 0f)
     }
 
@@ -296,9 +297,9 @@ class PadLiveController(private val vm: RhythmViewModel) {
         when {
             mode == PadMode.SHOT -> if (!heldHit) lengths[pad] = clip.file to clip.beats
             mode == PadMode.HOLD && clip.oneShot && known == null -> heldHits[pad] = clip.file
+            // A loop held: its beats are the ones it had, one beat chosen included.
+            mode == PadMode.HOLD && !clip.oneShot -> heldHits.remove(pad)
         }
-        // Out of « tenir »: the beats it has from now on are chosen.
-        if (clip.hold) heldHits.remove(pad)
         vm.editLive(pad) {
             val made = PadLive.withMode(it, mode, bar)
             when {

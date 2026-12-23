@@ -42,6 +42,20 @@ class C18t70LengthsTest {
         assertEquals(16, p.switchScene(1).sceneSteps(1))
     }
 
+    /** Two parts of one bar in 3/4, a track of one bar on the first, then « Ma mélodie » with its sound: the second part has no notes of that track. */
+    @Test
+    fun myMelodyLikeATrackAddedInThreeFourLeavesTheOtherPartAsLong() {
+        val a = Scene("A", drums = drums(12), synthNotes = NoteClip(steps = 12, notes = listOf(Note(0, 24, 60))), acid = AcidPattern(length = 12))
+        val b = Scene("B", drums = drums(12), synthNotes = NoteClip(steps = 12), acid = AcidPattern(length = 12))
+        val start = Project(beatsPerBar = 3, drums = a.drums, synthNotes = a.synthNotes, acid = a.acid, scenes = listOf(a, b), song = listOf(SongPart(0), SongPart(1))).sanitized()
+        // Tracks.kt gives the first track added 16 steps, in 3/4 too (outside this lot): written here at one bar.
+        val p = start.addTrack("Lead")!!.let { it.withTrack(it.tracks.last().copy(notes = NoteClip(steps = 12))) }.sanitized()
+        assertEquals("control: the track is there", listOf(12, 12), listOf(p.sceneSteps(0), p.sceneSteps(1)))
+        val mine = SimpleMelody.add(p, p.tracks.last().id, null)!!.sanitized()
+        assertEquals("« Ma mélodie »", listOf(12, 12), listOf(mine.sceneSteps(0), mine.sceneSteps(1)))
+        assertEquals("looked at", 12, mine.switchScene(1).sceneSteps(1))
+    }
+
     @Test
     fun aTrackPlayingAShortPartWithoutNotesThereIsAsShort() {
         val p = longThenShort().addTrack("Lead")!!.sanitized()

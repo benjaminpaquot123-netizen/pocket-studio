@@ -109,3 +109,23 @@ fusions à la main, qu'il refuse par nature. Restent pour la porte : self-test c
 ## Ce qui n'est pas vert
 
 Les 16 rouges ci-dessus ; les refus A, B, C1, C2, E, F du pré-vol ; les 274 captures Pad Live non jouées.
+
+## Avant la porte : les refus levés (2026-12-23, 14 h UTC)
+
+Base : l'intégration `f63bece5d3` est fusionnée dans `eq/paquet-49` (`fd5ce24c0f`), avec la réparation Pad Live.
+Chaque tête ci-dessous a une relecture neuve à « 0 bloquant, 0 grave » ; les autres lots n'ont pas bougé.
+
+| Lot | Nouvelle tête | Ce qui a changé |
+|---|---|---|
+| approot | `c9b2b615cef224559c2ed7eae070fbf40782f718` | relecture à jour (une fusion de textes l'avait périmée) |
+| t17-mix | `b421c73fa70fc426391c97221ebf99ec0b7505e7` | `RepT17MixBarHeightTest` mesure l'allemand et l'anglais, plus le français |
+| t17-annuler | `ac83f1c0657954d1a8a0a936c65aa2f28ecaa2dc` | relecture à jour |
+| v1-graves | `39f517a2433ea3d380b6bc52ecaa01772533e0e9` | relecture à jour |
+| t17-feuilles | `3f1d6ff1c2d529b5252dd33967e92e25575e9f48` | relecture à jour |
+| c18t-10 | `af6267af343e264cba1ef4d95f54d386208ccb3b` | c18t-01 fusionné dessous, `PadLiveScreen.kt` déclaré |
+| barre-prise | `e6c317c163d3e968d7abb659282b225a110008ec` | relecture à jour |
+
+- **restes-b** : fusionne la tête du paquet et `eq/rep-t17-padlive-2` jusqu'à `385175ad02` (noms des pads entiers en gros texte).
+- **t17-sons** : la phrase japonaise livrée finit par ce que `RepRestesATextsTest` interdit (« à télécharger un jour »). C'est un
+  défaut du texte de l'appli, pas du test : sans le mot du chef, ce lot se décroche (aucun lot du train n'est posé dessus).
+- **c18t-92** : fini, mais posé sur des lots absents du train : non pris.

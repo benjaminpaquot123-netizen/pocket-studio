@@ -4,5 +4,6 @@
   "Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.": "Pady live %s zawierają teraz inne dźwięki: nie zostaną zastąpione.",
   "Toutes les briques sont prises : chacune a déjà un passage, ou joue ta chanson dans le morceau.": "Wszystkie bloki są zajęte: każdy ma już fragment albo gra twoją piosenkę w utworze.",
   "Plus de brique libre pour le dernier bout.": "Brak wolnego bloku na ostatni kawałek.",
+  "Plus de brique libre pour les %d derniers bouts.|few": "Brak wolnych bloków na ostatnie %d kawałki.",
   "Plus de brique libre pour les %d derniers bouts.": "Brak wolnych bloków na ostatnich %d kawałków."
 }

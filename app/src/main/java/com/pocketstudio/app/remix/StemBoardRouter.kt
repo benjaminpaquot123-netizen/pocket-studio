@@ -202,6 +202,7 @@ class StemBoardRouter(
             }
         }
         listening = job
+        PreviewSlot.piece = quiet
         job.start()
     }
 
@@ -223,15 +224,22 @@ class StemBoardRouter(
         return (listOfNotNull(put) + said.filter { put == null || it !in put }).joinToString("\n")
     }
 
-    private fun ended() {
+    /** This board's [stop], as [PreviewSlot.piece] keeps it while a piece is heard. */
+    private val quiet: () -> Unit = { stop() }
+
+    private fun notHeard() {
         listening?.cancel()
         listening = null
+        if (PreviewSlot.piece === quiet) PreviewSlot.piece = null
+    }
+
+    private fun ended() {
+        notHeard()
         _state.update { it.copy(playing = null, playFrame = -1) }
     }
 
     override fun stop() {
-        listening?.cancel()
-        listening = null
+        notHeard()
         player.stop()
         _state.update { it.copy(playing = null, playFrame = -1) }
     }
@@ -1019,13 +1027,18 @@ fun StemBoardActions.beforePlay(hook: () -> Unit): StemBoardActions = PlayFirst(
  */
 internal class PlayFirst(val base: StemBoardActions, private val hook: () -> Unit) : StemBoardActions by base {
     override fun play(sel: StemSelection) {
-        hook()
+        first(sel)
         base.play(sel)
     }
 
     /** C18-remix-65: the workshop's list listens through this one. */
     override fun play(sel: StemSelection, loop: Boolean) {
-        hook()
+        first(sel)
         base.play(sel, loop)
+    }
+
+    /** The piece heard, touched again, is stopped by [base]: were it stopped here, [base] would start it again. */
+    private fun first(sel: StemSelection) {
+        if (base.state.value.playing != sel) hook()
     }
 }

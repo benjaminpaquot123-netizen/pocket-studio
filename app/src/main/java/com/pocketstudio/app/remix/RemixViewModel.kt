@@ -177,7 +177,9 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
         val old = previewStems
         previewStems = null
         _preview.value = null
-        // C18-remix-140: nothing of this screen in the engine: what plays there (a piece's ▶) is not its to stop.
+        // The page left, or its song started: a piece heard stops with its loop (its stop button leaves with the page).
+        PreviewSlot.piece?.invoke()
+        // C18-remix-140: nothing of this screen in the engine, so nothing to take out of it later: a piece may be there by then.
         if (old == null) return
         if (NativeEngine.isAvailable && slot == PreviewSlot.taken) NativeEngine.playPreview(false)
         // The engine fades the preview out over 5 ms: the stems leave once it is over, never in the same instant
@@ -239,10 +241,12 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
 
 /**
  * C18-remix-140: the engine has one preview player, for a song's stems (this screen) and for a piece ([StemBoardRouter]).
- * [taken] counts who put a sound in it, so the one leaving never takes the next one's sound out. Main thread only.
+ * [taken] counts who put a sound in it, so the one leaving never takes the next one's sound out; [piece] stops the
+ * piece being listened to, null when there is none. Main thread only.
  */
 internal object PreviewSlot {
     var taken = 0
+    var piece: (() -> Unit)? = null
 }
 
 /** Listening to a song's stems together; [on] says which ones sound. [position] -1 = stopped. */

@@ -3193,16 +3193,16 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-403 (grave) Vider ou changer la copie d'une basse vide ou change aussi le Sub et la « Basse 2 » de l'original
 - Écran : Sons (ou Clavier en Mode simple), menu de la puce de piste ; Notes.
-- Gestes : un morceau de l'assistant avec « Basse », « Sub » et « Basse 2 » (Jump up) et une piste de libre ; « Dupliquer » « Basse » (la copie s'appelle « Basse 3 »), puis vider la copie ou y écrire une autre ligne. Avec un style sans « Basse 2 », même chose dès que la copie est renommée.
-- Vu : « Basse » garde sa ligne, mais son « Sub » et sa « Basse 2 » se vident, ou prennent les notes de la copie, sans un mot. Le grave du morceau est parti alors qu'on n'a touché que la copie.
+- Gestes : un morceau de l'assistant avec « Basse », « Sub » et « Basse 2 » (Jump up) et une piste de libre ; « Dupliquer » « Basse » (la copie s'appelle « Basse 3 »), puis « Vider dans la partie … » sur la copie, ou y écrire une autre ligne. Avec un style sans « Basse 2 », même chose dès que la copie est renommée.
+- Vu : « Basse » garde sa ligne, mais son « Sub » et sa « Basse 2 » se vident, ou prennent les notes de la copie, sans un mot. Le grave de cette partie est parti alors qu'on n'a touché que la copie, et le Sub ne suit plus l'original.
 - Cause : `LinkedNotes.followers` (`project-model/src/main/kotlin/com/pocketstudio/model/LinkedNotes.kt:15-31`) laisse mener toute piste dont les notes sont celles que les doublures jouent ; une copie fraîche (`project-model/src/main/kotlin/com/pocketstudio/model/Tracks.kt:213-226`) les a. Chaque retouche passe par là (`rhythm/RhythmViewModel.kt:8235-8242`, `:8248`, `:8283`). `docs/DECISIONS.md:708` : ces pistes « suivent les notes de la Basse ». Même fonction que 285, sens inverse : il faut savoir qui suit, et aussi qui mène.
-- Acceptation : quand je vide ou change la copie d'une basse, le Sub et la « Basse 2 » de l'original ne bougent pas ; ils suivent toujours l'original.
+- Acceptation : quand je vide ou change la copie d'une basse, le Sub et la « Basse 2 » de l'original ne bougent pas ; ils suivent toujours l'original, tant qu'ils le doublent.
 - Test rouge : `project-model/src/test/kotlin/com/pocketstudio/model/Cherche18RythmeModelCopieBasseTest.kt` : `aCopyOfTheBassEmptiedLeavesTheSubAlone` (le vrai morceau Jump up, une autre piste ôtée s'il n'y a pas de place) ; témoin vert `control_theBassEmptiedEmptiesItsSub`.
 
-### C18-rythme-404 (gêne) « + Copie » pendant que le morceau joue, écrans restés sur ma partie : il faut deux ↶, et le premier semble ne rien faire
-- Écran : Structure, « Suivre » éteint pendant la lecture du morceau.
-- Gestes : « Suivre » éteint, ▶ le morceau, « + Copie », puis ↶. Ou : en jouant, « + Nouvelle partie vide » (elle éteint « Suivre » toute seule), « + Copie », ↶.
-- Vu : le premier ↶ remet seulement l'ancienne partie à l'écran ; la copie reste dans le morceau. Il en faut un deuxième. À l'arrêt, ou « Suivre » allumé, un seul suffit.
+### C18-rythme-404 (gêne) « + Nouvelle partie (copie de A) » pendant que le morceau joue, écrans restés sur ma partie : il faut deux ↶, et le premier semble ne rien faire
+- Écran : Structure, le morceau joue ; Mode Pro pour le premier chemin, Simple ou Pro pour le second.
+- Gestes : « Réglages du morceau », « Pendant la lecture : » « rester sur ma partie », ▶ le morceau, « + Nouvelle partie (copie de A) », puis ↶. Ou : en jouant, « + Nouvelle partie vide » (les écrans restent alors dessus tout seuls), y poser un coup, « + Nouvelle partie (copie de …) », ↶.
+- Vu : le premier ↶ remet seulement l'ancienne partie à l'écran ; la copie reste dans le morceau. Il en faut un deuxième. À l'arrêt, ou avec « suivre le morceau », un seul suffit.
 - Cause : `rhythm/RhythmViewModel.kt:3909-3929` (`newSongPart`) : pour une copie en jouant, une première étape (`made`) revient sur l'ancienne partie, puis `selectScene` (`:3700-3703`) en ajoute une seconde pour montrer la copie. La KDoc promet « One undo step » ; `duplicateScene` (`:3833-3837`) traite déjà ce cas en une étape.
 - Acceptation : quand j'ajoute une copie pendant que le morceau joue, un seul ↶ l'enlève, que les écrans suivent le morceau ou non.
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeCopieSansSuivreTest.kt` : `aCopyWithTheScreensOnTheirPartIsUndoneAtOnce`, `aCopyAfterAnEmptyPartIsUndoneAtOnce` ; témoins verts `control_aCopyMadeStoppedIsUndoneAtOnce`, `control_aCopyWithTheScreensFollowingIsUndoneAtOnce`.

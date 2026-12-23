@@ -1,1 +1,11 @@
-{}
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "Tidak ada ruang lagi: trek ini sudah berisi semua not yang bisa dimuat.",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "Tidak ada ruang lagi: loop sudah mencapai panjang maksimum.",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "Loop memanjang supaya semuanya muat: %s.",
+  "Boucle plus courte": "Loop lebih pendek",
+  "Boucle plus longue": "Loop lebih panjang",
+  "Déplacer les notes plus tôt": "Geser not lebih awal",
+  "Déplacer les notes plus tard": "Geser not lebih akhir",
+  "Pour coller ailleurs : touche un numéro de mesure.": "Untuk menempel di tempat lain: sentuh nomor birama.",
+  "Notes mises dans la gamme.": "Not dipindahkan ke tangga nada."
+}

@@ -1,1 +1,6 @@
-{}
+{
+  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "칸 탭: 노트 추가. 노트 탭: 삭제. 길게 누르기: 메뉴(벨로시티, 복사, 삭제…). 드래그: 이동, 끝부분: 길이 늘리기. 위쪽 숫자: 마디 전체. 아래 레인: 드래그해서 벨로시티 조절.",
+  "Appui long : plus fort ou plus doux.": "길게 누르기: 더 세게 또는 더 여리게.",
+  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "잠금 꺼짐: 건반이 스케일 밖의 음도 연주해요.",
+  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "잠금 꺼짐: 다른 건반에서는 모든 음이 연주돼요."
+}

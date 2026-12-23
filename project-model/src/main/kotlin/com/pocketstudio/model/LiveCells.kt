@@ -1,6 +1,7 @@
 package com.pocketstudio.model
 
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.ln
 import kotlin.math.roundToInt
 
@@ -164,9 +165,11 @@ private fun Project.editBrick(index: Int, transform: (Scene) -> Scene): Project 
 /**
  * The notes and pad hits played while cell ([key], [scene]) recorded, written into it as its whole
  * content: they start on the bar line [origin] (sixteenths of the transport, the bar of the first
- * thing played) and the recording ended at [end]. Its loop is [LiveCells.bars] whole bars (only
- * the last ones its track can loop over when longer); what was played past its last bar line comes
- * round to its start, as it is heard when the loop goes round. Notes of other tracks are left out.
+ * thing played) and the recording ended at [end]. Its loop is [LiveCells.bars] whole bars; longer
+ * than its track can loop over, it holds the last bars played (counted from the last thing played
+ * on that track, not from [end]: the cell may be ended long after it); what was played past its
+ * last bar line comes round to its start, as it is heard when the loop goes round. Notes of other
+ * tracks are left out.
  * Null: nothing of that track was played, or the cell cannot be recorded into.
  */
 fun Project.withRecordedCell(
@@ -181,10 +184,17 @@ fun Project.withRecordedCell(
     val bar = stepsPerBar.coerceAtLeast(1)
     val all = LiveCells.bars(origin, end, bar)
     val kept = LiveCells.keptBars(key, all, bar)
-    // Longer than the loop can hold: the last bars played.
-    val from = origin + (all - kept) * bar - PlayedMemory.EARLY_STEPS
+    // Longer than the loop can hold: the last bars played, up to the bar of the last thing played.
+    val last = when (LiveCells.kindOf(key)) {
+        LiveCells.Kind.NOTES -> key.removePrefix("inst:").toIntOrNull().let { id -> notes.filter { it.track == id } }.maxOfOrNull { it.start }
+        LiveCells.Kind.ACID -> notes.filter { it.track == LiveCells.ACID_TRACK }.maxOfOrNull { it.start }
+        LiveCells.Kind.DRUMS -> hits.filter { it.lane in 0 until DrumPattern.PAD_COUNT }.maxOfOrNull { it.at }
+        else -> null
+    } ?: return null
+    val playedBars = floor((last - origin) / bar).toInt() + 1
+    val start = origin + (playedBars - kept).coerceIn(0, all - kept) * bar
+    val from = start - PlayedMemory.EARLY_STEPS
     val steps = kept * bar
-    val start = origin + (all - kept) * bar
     return when (LiveCells.kindOf(key)) {
         LiveCells.Kind.NOTES -> {
             val id = key.removePrefix("inst:").toIntOrNull() ?: return null

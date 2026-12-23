@@ -1,1 +1,11 @@
-{}
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "Yer kalmadı: bu kanal alabileceği tüm notalara zaten sahip.",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "Yer kalmadı: döngü zaten en uzun hâlinde.",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "Her şey sığsın diye döngü uzadı: %s.",
+  "Boucle plus courte": "Daha kısa döngü",
+  "Boucle plus longue": "Daha uzun döngü",
+  "Déplacer les notes plus tôt": "Notaları öne al",
+  "Déplacer les notes plus tard": "Notaları sonraya al",
+  "Pour coller ailleurs : touche un numéro de mesure.": "Başka yere yapıştırmak için: bir ölçü numarasına dokun.",
+  "Notes mises dans la gamme.": "Notalar gama taşındı."
+}

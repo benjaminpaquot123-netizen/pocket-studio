@@ -488,7 +488,8 @@ private fun SoundCard(
                 )
             }
         }
-        browser?.let { SoundBrowser(it) }
+        // C18T-75 (C18-rythme-381): a knob turned is no ready-made sound any more: the list keeps its folder, the knobs their place.
+        browser?.let { SoundBrowser(com.pocketstudio.app.synth.steadyFamily(it)) }
         // The knobs' moves recorded into automation lanes (the Mixer's Automation card shows them): the full mode's.
         if (!simple) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(

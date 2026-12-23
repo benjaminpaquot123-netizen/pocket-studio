@@ -94,7 +94,7 @@ object WizardAcid {
         val set = AcidGenerator.NOTE_SETS.random(random).map { o -> harmony.snap(harmony.root + o) - harmony.root }
         // « 1 mesure » chosen: the line stays one bar (a two-bar phrase would make it two).
         val asked = if (pattern.length <= AcidPattern.STEPS_PER_PAGE) feel.copy(phraseBars = 1) else feel
-        return AcidGenerator(random).generate(pattern.copy(locked = emptySet()), set, asked).sanitized()
+        return AcidGenerator(random).generate(pattern.copy(locked = emptySet()), set, asked, keepLength = true).sanitized()
     }
 
     /**
@@ -109,13 +109,15 @@ object WizardAcid {
         val original = project.acid
         val pattern = if (project.harmony.scale == Scale.Off) original else onKeyRoot(original, project.harmony.root)
         val feel = AcidGenerator.Feel.forStyle(StarterWizard.STYLES.firstOrNull { it.name == project.name }?.id.orEmpty())
-        val asked = if (pattern.length <= AcidPattern.STEPS_PER_PAGE) feel.copy(phraseBars = 1) else feel
+        // The song's own bar (3/4, 5/4 ..), not sixteen steps: a line of one bar stays one bar, any other keeps its length.
+        val bar = project.stepsPerBar
+        val asked = if (pattern.length <= bar) feel.copy(phraseBars = 1) else feel
         val harmony = project.harmony
-        if (harmony.scale == Scale.Off) return AcidGenerator(random).generate(original, feel = asked)
+        if (harmony.scale == Scale.Off) return AcidGenerator(random).generate(original, feel = asked, barSteps = bar, keepLength = true)
         val set = AcidGenerator.NOTE_SETS.random(random).map { o ->
             (harmony.snap(pattern.root + o) - pattern.root).let { if (it < 0) it + 12 else it }
         }
-        val line = AcidGenerator(random).generate(pattern, set, asked)
+        val line = AcidGenerator(random).generate(pattern, set, asked, barSteps = bar, keepLength = true)
         // A rest the generator turns into a note (the phrase's last turn) lands on the line's root: onto the scale too.
         return line.copy(
             steps = line.steps.mapIndexed { i, st ->

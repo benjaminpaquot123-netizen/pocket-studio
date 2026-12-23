@@ -41,11 +41,30 @@ python3 -I scripts/bench/test_entree_paquet.py
 bash scripts/bench/test_selftest_couvre.sh
 # The cross-cutting guard's own test (lot « rep-banc-restes »): what it plays, and what the pre-flight asks of it.
 bash scripts/bench/test_garde_transverse.sh
+# Lot « rep-banc-restes-2 »: a head not pushed yet in this very list, and the Gradle launcher's watch on silent tests.
+bash scripts/bench/test_controles_rapides.sh
+bash scripts/bench/test_gradle_file.sh
 # Lot L03 (docs/lots/L03.md) and lot « file-rapide »: the rules the workflow itself must keep (one check per defect).
 python3 -I scripts/ci/garde-workflow.py
 # G2 (tour 11): every first-parent merge of the integration this head holds is the portal's, or changes texts only.
 # After the tests above: it fetches the integration and deepens a shallow checkout.
-scripts/bench/garde-integration.sh --fetch
+# FETCH-TETE: in a shallow checkout, a head that origin does not hold yet cannot be deepened from there. Said, then the
+# guard fetches from the last pushed commit under it, and reads this head with what came. A pushed head, a full history
+# and an origin that does not answer keep the plain check.
+unpushed() {
+  local tips
+  [ -z "${CI:-}" ] && [ "$(git rev-parse --is-shallow-repository)" = true ] || return 1
+  [ -z "$(git for-each-ref --contains HEAD refs/remotes)" ] || return 1
+  tips="$(git ls-remote -q origin 2> /dev/null)" && ! grep -q "^$(git rev-parse HEAD)" <<< "$tips"
+}
+under="$(if unpushed; then git rev-list --boundary HEAD --not --remotes | sed -n 's/^-//p' | sed -n 1p; fi)"
+if [ -n "$under" ]; then
+  echo "controles-rapides : tête non poussée ($(git rev-parse --short HEAD)) : la garde de l'intégration part du dernier commit poussé ($(git rev-parse --short "$under")) ; la CI la rejouera sur la tête poussée"
+  scripts/bench/garde-integration.sh --fetch "$under"
+  scripts/bench/garde-integration.sh || { rc=$?; [ "$rc" = 2 ] || exit "$rc"; echo "controles-rapides : tête non poussée : garde de l'intégration non jouée sur elle"; }
+else
+  scripts/bench/garde-integration.sh --fetch
+fi
 # Réglage 2, « garde du marbre » (docs/REGLES-CHEF.md): a line of CLAUDE.md or docs/REGLES-CHEF.md removed or changed
 # needs, in the same push, a line added to docs/DECISIONS.md that quotes the old text. After the integration's fetch
 # above (its merge base is the push of a package branch).

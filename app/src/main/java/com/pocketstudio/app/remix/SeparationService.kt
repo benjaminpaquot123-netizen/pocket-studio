@@ -383,9 +383,10 @@ class SeparationService : Service() {
     }
 
     // Touching the separation's notification opens the Remix page (MainActivity reads the extra); the sound
-    // generator's download only brings the app back. A request code each: Android keeps one intent per code.
+    // generator's download only brings the app back. The separation has its own request code: Android keeps one intent per code, and code 0
+    // is also the playback's and the export's, which must not take its extra.
     private fun openApp(job: String) = PendingIntent.getActivity(
-        this, if (job == JOB_GENERATION) 6 else 0,
+        this, if (job == JOB_GENERATION) 0 else 6,
         Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
             .apply { if (job != JOB_GENERATION) putExtra(EXTRA_OPEN, OPEN_REMIX) },
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,

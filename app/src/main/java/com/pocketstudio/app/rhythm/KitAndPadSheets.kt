@@ -87,6 +87,9 @@ fun kitName(p: Project): String {
     // is still the pack's, not « Perso ».
     val named = samples.filterNot { it in com.pocketstudio.model.PadVoice.NAMES }.ifEmpty { samples }
     val kits = named.map { it.substringBefore(" · ", "") }.toSet()
+    // C18T-65, C18-rythme-425: a kit cut from a song names its pads after their kind (« Kick · Ma chanson »): that kind is
+    // not the kit's name, nor are two kinds the packs of a style.
+    if (SONG_KINDS.containsAll(kits) && named.none { it.substringAfter(" · ") in DefaultNames.KIT_PADS }) return tr("Perso")
     val own = p.style?.let(com.pocketstudio.model.StarterWizard::style)
     // Tour 14, N12: a style whose own kit mixes packs (boom bap: its kick and snare, another pack's hats) is still the
     // style's kit, not « Perso », as long as every pad comes from a pack and no more packs than the style uses.
@@ -96,9 +99,6 @@ fun kitName(p: Project): String {
     // Tour 14, N14: a style borrowing another style's pack (afrobeats' kick is boom bap's) names the kit after its own
     // style, not the lender's.
     if (own != null && kit != own.name && com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return tr(own.name)
-    // C18T-65, C18-rythme-425: a kit cut from a song names its pads after their kind (« Kick · Ma chanson »): with one
-    // kind only, that kind is not the kit's name.
-    if (kit in SONG_KINDS && named.none { it.substringAfter(" · ") in DefaultNames.KIT_PADS }) return tr("Perso")
     val shown = DefaultNames.shownSample(named.first()).substringBefore(" · ").ifBlank { kit }
     return if (shown == kit) wholeWords(kit) else shown
 }
@@ -121,7 +121,7 @@ private fun wholeWords(kit: String): String {
  */
 fun chosenKitId(p: Project): String? {
     val studio = com.pocketstudio.model.StudioDrums
-    if (p.kitVersion < Project.KIT_V2 || p.drums.lanes.any { it.sample != null }) return null
+    if (p.kitVersion < Project.KIT_V2 || p.drums.lanes.any { l -> l.sample?.let { !com.pocketstudio.model.RemixVoice.isCut(it.name) } == true }) return null
     fun untuned(voices: Map<Int, com.pocketstudio.model.PadVoice>) = voices.mapValues { (_, v) -> v.kind to v.params - com.pocketstudio.model.PadVoice.TUNE }
     val voices = untuned(p.padVoices)
     return studio.KITS_808.firstOrNull { id -> studio.with808Kit(p, id)?.let { untuned(it.padVoices) } == voices }?.let { "kit808:$it" }
@@ -173,6 +173,8 @@ private fun SheetClose(close: () -> Unit, tag: String) {
 /** The kits to choose from; the one on the pads is marked: [chosenId] ([chosenKitId]), else the one named [current]. */
 @Composable
 fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
+    // A pack's name longer than the pads keep ends with « … » on the chip ([kitName]): its tile is marked all the same.
+    val marked = chosenId ?: (kits.firstOrNull { it.name == current } ?: kits.singleOrNull { wholeWords(it.name.take(KIT_NAME_KEPT)) == current })?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()
         if (narrow) {
@@ -199,7 +201,7 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
             Text(title, style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = if (narrow) 1 else 2) {
                 list.forEach { kit ->
-                    val chosen = if (chosenId != null) kit.id == chosenId else kit.name == current
+                    val chosen = kit.id == marked
                     OutlinedButton(
                         onClick = { choose(kit.id) },
                         border = BorderStroke(if (chosen) 2.dp else 1.dp, if (chosen) Neon.Cyan else Neon.Outline),

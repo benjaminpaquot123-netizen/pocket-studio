@@ -405,7 +405,7 @@ object Cuts {
     fun wholeBeats(frames: Long, beat: Double): Boolean {
         if (beat <= 0.0) return false
         val n = Math.round(frames / beat)
-        return n >= 1 && abs(frames - n * beat) <= 2.0
+        return n >= 1 && abs(frames - n * beat) <= ROUNDING
     }
 
     /** C18-remix-08: [pieces], the ones no longer a whole number of beats no longer loops (without a tempo: as they are). */
@@ -414,7 +414,7 @@ object Cuts {
 
     /**
      * [loop] on piece [index] of [pieces], never over its neighbours. C18-remix-109: between two neighbours it takes
-     * the nearest length in whole beats that has room, from the nearest beat, else from the piece's own start;
+     * the nearest length in whole beats that has room, from the nearest beat, or from the piece's own start when that fits better;
      * [pieces] unchanged when not even one beat has room.
      */
     fun loopPiece(pieces: List<CutPiece>, index: Int, beat: Double, firstBeat: Long, frames: Long): List<CutPiece> {
@@ -423,12 +423,14 @@ object Cuts {
         val ceiling = pieces.getOrNull(index + 1)?.start ?: frames
         if (!p.loop && beat > 0.0) {
             val beats = (p.frames / beat).coerceAtLeast(0.25)
-            val made = listOf(magnet(p.start, CutMagnet.Beat, beat, firstBeat), p.start).filter { it >= floor }.firstNotNullOfOrNull { start ->
+            val starts = listOf(magnet(p.start, CutMagnet.Beat, beat, firstBeat), p.start).filter { it >= floor }
+            val fits = starts.flatMap { start ->
+                // The two ends are rounded: a frame or two over the neighbour is the same length, brought back to its edge.
                 LOOP_BEATS.map { it to (start + it * beat).roundToLong() }
-                    .filter { (_, end) -> end <= ceiling && end - start >= MIN_FRAMES }
-                    .minByOrNull { (n, _) -> abs(ln(n / beats)) }
-                    ?.let { (_, end) -> p.copy(start = start, end = end, loop = true) }
-            } ?: return pieces
+                    .filter { (_, end) -> end <= ceiling + ROUNDING }
+                    .map { (n, end) -> n to p.copy(start = start, end = min(end, ceiling), loop = true) }
+            }.filter { (_, made) -> made.frames >= MIN_FRAMES }
+            val made = fits.minByOrNull { (n, _) -> abs(ln(n / beats)) }?.second ?: return pieces
             return pieces.toMutableList().apply { set(index, made) }
         }
         val l = loop(p, beat, firstBeat, frames)
@@ -436,6 +438,9 @@ object Cuts {
         val made = if (fitted.frames >= MIN_FRAMES) fitted else p.copy(loop = l.loop)
         return pieces.toMutableList().apply { set(index, made) }
     }
+
+    /** Frames a length in beats may be off by, its two ends rounded. */
+    private const val ROUNDING = 2L
 
     private val LOOP_BEATS = listOf(1, 2, 4, 8, 16, 32)
 }

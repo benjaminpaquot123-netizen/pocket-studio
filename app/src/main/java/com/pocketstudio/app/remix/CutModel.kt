@@ -339,12 +339,17 @@ class CutModel(
         return false
     }
 
-    /** Nothing shorter than this is left by a tool: a quarter of a beat on the magnet, else the shortest piece. */
-    private val crumb: Long get() = if (magnet == CutMagnet.Free || !hasGrid) Cuts.MIN_FRAMES else max(Cuts.MIN_FRAMES, (beat / 4).toLong())
+    /**
+     * Nothing shorter than this is left of [p] by a tool: a quarter of a beat on the magnet (a quarter of the piece when it
+     * is shorter than a beat), else the shortest piece.
+     */
+    private fun crumb(p: CutPiece): Long =
+        if (magnet == CutMagnet.Free || !hasGrid) Cuts.MIN_FRAMES else max(Cuts.MIN_FRAMES, min((beat / 4).toLong(), p.frames / 4))
 
     /**
      * C18-remix-04, 06: where a tool acts for the head at [at], between [lo] and [hi] of the piece under it: where the
      * magnet takes it, else on the nearest beat, else at the head itself; null when all are too near the piece's edge.
+     * « Début » and « Fin » leave out the edge the piece already has: the tool would do nothing.
      */
     private fun inside(at: Long, lo: Long, hi: Long): Long? =
         listOf(stuck(at), if (magnet == CutMagnet.Free) at else Cuts.magnet(at, CutMagnet.Beat, beat, firstBeat), at).firstOrNull { it in lo..hi }
@@ -357,7 +362,7 @@ class CutModel(
         refused = null
         val p = pieces.getOrNull(Cuts.pieceAt(pieces, at)) ?: return refuse(CutRefusal.Gap)
         if (pieces.size >= Cuts.MAX_PIECES) return refuse(CutRefusal.Full)
-        val f = inside(at, p.start + crumb, p.end - crumb) ?: return refuse(CutRefusal.Edge)
+        val f = inside(at, p.start + crumb(p), p.end - crumb(p)) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.split(s.pieces, f)) }
     }
 
@@ -367,7 +372,7 @@ class CutModel(
         if (single) return setSpanEdge(end = false, at = cursor)
         val i = current.takeIf { it >= 0 } ?: return refuse(CutRefusal.Gap)
         val p = pieces[i]
-        val f = inside(cursor, p.start, p.end - crumb) ?: return refuse(CutRefusal.Edge)
+        val f = inside(cursor, p.start + 1, p.end - crumb(p)) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.setStart(s.pieces, i, f)) } || refuse(CutRefusal.Edge)
     }
 
@@ -377,7 +382,7 @@ class CutModel(
         if (single) return setSpanEdge(end = true, at = cursor)
         val i = current.takeIf { it >= 0 } ?: return refuse(CutRefusal.Gap)
         val p = pieces[i]
-        val f = inside(cursor, p.start + crumb, p.end) ?: return refuse(CutRefusal.Edge)
+        val f = inside(cursor, p.start + crumb(p), p.end - 1) ?: return refuse(CutRefusal.Edge)
         return edit { s -> withPieces(s, Cuts.setEnd(s.pieces, i, f, frames)) } || refuse(CutRefusal.Edge)
     }
 

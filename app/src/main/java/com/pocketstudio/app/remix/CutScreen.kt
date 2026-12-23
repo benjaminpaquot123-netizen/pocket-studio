@@ -302,9 +302,18 @@ fun CutScreen(
         model.previewAfter(end)?.let { actions.play(it) }
     }
 
+    /** ↶: what was said goes; back on another stem, its sound stops as with the stem's own button. */
+    fun undo() {
+        note = null
+        val shown = model.stem
+        model.undo()
+        if (model.stem != shown) actions.stop()
+    }
+
     /** The « Coupes » menu: « Un bout », or the pieces of [mode] (made again, unless they are what « Un bout » left). */
     fun pick(mode: AutoCut) {
         if (mode == AutoCut.Selection) {
+            note = null
             model.mode = mode
             model.ensureSpan(view.start.toLong())
             return
@@ -369,7 +378,7 @@ fun CutScreen(
             Column(Modifier.fillMaxSize()) {
                 CutHeader(ui, model, actions, work) { actions.stop(); onClose() }
                 if (pinChips && !wide) androidx.compose.foundation.layout.Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) {
-                    StemChips(model, top = 0.dp) { actions.stop() }
+                    StemChips(model, top = 0.dp) { note = null; actions.stop() }
                 }
                 @Composable
                 fun curve(m: Modifier, tail: @Composable () -> Unit = {}) = androidx.compose.foundation.layout.Box(m) {
@@ -411,7 +420,7 @@ fun CutScreen(
                     // Tour 7, lot 2 D2 (2c #20): in « Phrases » at a normal font they went down to the fixed menus (below).
                     // F20-B, CMA-06 (tour 6, seat E c #24, pt-BR at 200 %): in « Un bout » they are pinned above the column
                     // instead (below), so a message after a send, followed down to the send bar, never takes them away.
-                    if (!wide && bigText && !pinChips) StemChips(model) { actions.stop() }
+                    if (!wide && bigText && !pinChips) StemChips(model) { note = null; actions.stop() }
                     if (!foldOverview) CutOverview(model, view, levels, Modifier.fillMaxWidth().height(OVERVIEW_HEIGHT))
                     else if (!bigText) Spacer(Modifier.height(OVERVIEW_HEIGHT))
                     if (hintOnTop) SpanHint()
@@ -435,7 +444,7 @@ fun CutScreen(
                         // Tour 6, seat B a (A4): in « Phrases » the menus stay under the curve, out of the scroll (below).
                         // Tour 7, lot 2 D1 (pt-BR at 200 %): Início / Fim / Ouvir right under the curve, the menus after, so
                         // the curve and its three buttons are in view together.
-                        if (model.single && !bigText) AutoRow(model, finding, onUndo = { note = null; model.undo() }, onAuto = { pick(it) })
+                        if (model.single && !bigText) AutoRow(model, finding, onUndo = ::undo, onAuto = { pick(it) })
                         if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
                             // Lot CODE-REMIX (v36), D1: the chip « ↓ N autres » knows where the tools are, to never sit on « Boucle ».
                             androidx.compose.foundation.layout.Box(if (hint != null) Modifier.onGloballyPositioned { hint.tools = it; hint.recount() } else Modifier) {
@@ -446,8 +455,8 @@ fun CutScreen(
                         // Tour 6, seat B a #A2 (a left thumb): in « Un bout » that fits without scrolling, « Voz / Batería /
                         // Bajo / Resto » go to the bottom of the controls (under the tools), in the lower third a one-handed
                         // left thumb reaches — the big curve above keeps them off the top, out of reach.
-                        if (model.single && bigText) AutoRow(model, finding, onUndo = { note = null; model.undo() }, onAuto = { pick(it) })
-                        if (model.single && !bigText) StemChips(model, top = 0.dp) { actions.stop() }
+                        if (model.single && bigText) AutoRow(model, finding, onUndo = ::undo, onAuto = { pick(it) })
+                        if (model.single && !bigText) StemChips(model, top = 0.dp) { note = null; actions.stop() }
                         if (foldOverview) OverviewFold { CutOverview(model, view, levels, it) }
                     }
                     tail()
@@ -464,8 +473,8 @@ fun CutScreen(
                         curve(Modifier.weight(1f).padding(bottom = 12.dp))
                         Column(Modifier.width(360.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = 8.dp)) {
                             Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                StemChips(model) { actions.stop() }
-                                AutoRow(model, finding, onUndo = { note = null; model.undo() }, onAuto = { pick(it) })
+                                StemChips(model) { note = null; actions.stop() }
+                                AutoRow(model, finding, onUndo = ::undo, onAuto = { pick(it) })
                                 if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
                                     ToolRow(model, actions, work) { note = it }
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
@@ -485,8 +494,8 @@ fun CutScreen(
                     // Tour 7, lot 2 D2 (2c #20, es, left thumb): « Voz / Batería / Bajo / Resto » under the menus, in the lower
                     // part a one-handed left thumb reaches (on top of the curve they were out of it), as in « Un bout ».
                     Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp)) {
-                        AutoRow(model, finding, onUndo = { note = null; model.undo() }, onAuto = { pick(it) })
-                        if (!bigText) StemChips(model, top = 4.dp) { actions.stop() }
+                        AutoRow(model, finding, onUndo = ::undo, onAuto = { pick(it) })
+                        if (!bigText) StemChips(model, top = 4.dp) { note = null; actions.stop() }
                     }
                     SendBar(model, actions, work, note, onSee = onSee, shelved = shelved, onWorkshop = onWorkshop, dismissShelved = { shelved = null }) { note = null }
                 }

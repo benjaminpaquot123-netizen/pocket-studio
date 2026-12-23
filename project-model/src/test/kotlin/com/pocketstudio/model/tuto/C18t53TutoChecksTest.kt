@@ -40,7 +40,7 @@ class C18t53TutoChecksTest {
         val empty = (0 until line.length).last { !line.steps[it].gate }
         val wrong = right.copy(acid = line.withStep(empty, AcidStep(gate = true)))
         assertFalse("a note too many: not the line asked", TutoChecks.done(acidStep, wrong, acid))
-        assertEquals("said as one note to look at", 1, TutoChecks.acidToFix(wrong, acid)?.notes)
+        assertEquals("said, the step by its place", listOf(empty), TutoChecks.acidToFix(wrong, acid)?.extra)
         // « Montre-moi » takes it away: never a step it cannot finish.
         val shown = generateSequence(wrong) { q -> TutoChecks.show(acidStep, q, acid)?.takeIf { !TutoChecks.done(acidStep, q, acid) } }.take(10).last()
         assertTrue("« Montre-moi » finishes the line", TutoChecks.done(acidStep, shown, acid))

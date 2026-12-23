@@ -1376,6 +1376,10 @@ class TutoController(
                 f.notes.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("notes : %d", it) },
                 f.accents.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("accents : %d", it) },
                 f.slides.takeIf { it > 0 }?.let { com.pocketstudio.model.i18n.tr("slides : %d", it) },
+                // Lot C18T-53, V1-256: a step to leave silent, by the number its card shows (« Case 32 »).
+                f.extra.takeIf { it.isNotEmpty() }?.let { e ->
+                    com.pocketstudio.model.i18n.trCount(e.size, "case à vider : %s", "cases à vider : %s", e.joinToString(" ") { (it + 1).toString() })
+                },
             )
             return com.pocketstudio.model.i18n.tr("Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.", listedIn(items))
         }

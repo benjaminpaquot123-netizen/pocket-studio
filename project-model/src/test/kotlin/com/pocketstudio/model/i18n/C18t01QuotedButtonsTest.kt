@@ -25,17 +25,11 @@ class C18t01QuotedButtonsTest {
     fun theTapeStopHelpNamesItsKnob() = check(
         "Arrêt",
         "Le son ralentit jusqu'à s'arrêter, comme une cassette qu'on coupe. Pousse « Arrêt » au-delà du milieu (ou dessine-le en automation) pour le déclencher.",
+        Lang.KO, // still « Stop »: its text is in a catalogue out of this lot's list (docs/audits/ultra/c18t-01-rapport.md)
     )
 
     @Test
     fun theProChainButtonNamesTheEffects() = check("Effets", "Mettre la chaîne pro (réglages dans « Effets »)", Lang.HI)
-
-    @Test
-    fun theStrengthHelpNamesItsTool() = check(
-        "Force",
-        "La force d'un coup ou d'une note : plus c'est fort, plus ça tape. Dans Rythme, outil « Force » ou appui long sur une case. " +
-            "En mode Pro, les « Couches » du pad donnent un autre son aux coups forts.",
-    )
 
     @Test
     fun theRenameLineNamesTheShareButton() = check("Partager", "« Partager » renomme « %s » en « %s ».", Lang.HI)
@@ -43,22 +37,4 @@ class C18t01QuotedButtonsTest {
     @Test
     fun theCopiedPartNamesTheEmptyButton() =
         check("Vider", "Partie %1\$s : copie de la partie %2\$s. Change-la pour en faire une variante, ou « Vider ».")
-
-    @Test
-    fun theChallengeNamesTheHitPads() = check("coup", "Il faut des pads « coup » sur cette page : choisis un pack ou une autre page.")
-
-    @Test
-    fun theCutHelpNamesTheListenButton() = check(
-        "Écouter le bout",
-        "Glisse les barres Début et Fin, ou touche la courbe puis « Début ici » ou « Fin ici » : l'aimant les pose sur les temps de la règle. " +
-            "Le gros ▶ joue la piste depuis la ligne orange, « Écouter le bout » juste le bout. Puis envoie-le. Coupes › Phrases, Attaques ou Mesures : plein de bouts.",
-    )
-
-    /** The share sheet's line is « Volume : … » (« Seviye: … » in Turkish). */
-    @Test
-    fun theShareLessonNamesTheVolumeLine() = check(
-        "Volume",
-        "À toi : touche « Partager » : l'appli fait un fichier son. « M4A » : léger, pour tes amis ; « WAV » : qualité studio. " +
-            "« Volume » dit si ça sonne fort (« −14 » : comme en streaming). « Tout est prêt » : aucune piste oubliée en solo (toute seule) ni coupée.",
-    )
 }

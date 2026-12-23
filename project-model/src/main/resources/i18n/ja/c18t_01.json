@@ -1,1 +1,18 @@
-{}
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · すべて完了",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · 要修正：%4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · ステップ %4$d/%5$d：%6$s",
+  "%s : rien à changer. Les notes laissent des silences, vont bien avec les accords et ne sont pas toutes pareilles.": "%s：変えるところはありません。音のあいだに休みがあり、コードに合っていて、同じ音ばかりではありません。",
+  "Les notes vont bien avec les accords.": "音はコードによく合っています。",
+  "Il y a de la place entre les notes.": "音のあいだに余裕があります。",
+  "L'idée est là.": "アイデアはできています。",
+  "À faire : sur le premier temps de chaque mesure, mets une note de l'accord.": "やること：各小節の最初の拍に、コードの音を置こう。",
+  "À faire : enlève une ou deux notes à la fin, pour laisser un silence.": "やること：最後の音を1つか2つ消して、休みを作ろう。",
+  "À faire : change la hauteur d'une ou deux notes.": "やること：1つか2つの音の高さを変えよう。",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "やること：強い音と弱い音を作ろう。",
+  "À faire : allonge une note et raccourcis-en une autre.": "やること：1つの音を長く、別の音を短くしよう。",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "やること：小節ごとに音を少し変えよう。くり返しが多すぎます。",
+  "À faire : remplis 8 mesures.": "やること：8小節で書こう。",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "やること：コードと一緒に聴き直して、気になる音を変えよう。",
+  "%1$s : %2$s %3$s": "%1$s：%2$s%3$s"
+}

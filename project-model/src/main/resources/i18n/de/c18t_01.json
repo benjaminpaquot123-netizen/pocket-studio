@@ -1,1 +1,18 @@
-{}
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · alles erledigt",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · zu korrigieren: %4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · Schritt %4$d/%5$d: %6$s",
+  "%s : rien à changer. Les notes laissent des silences, vont bien avec les accords et ne sont pas toutes pareilles.": "%s: nichts zu ändern. Die Noten lassen Pausen, passen gut zu den Akkorden und sind nicht alle gleich.",
+  "Les notes vont bien avec les accords.": "Die Noten passen gut zu den Akkorden.",
+  "Il y a de la place entre les notes.": "Zwischen den Noten ist Platz.",
+  "L'idée est là.": "Die Idee ist da.",
+  "À faire : sur le premier temps de chaque mesure, mets une note de l'accord.": "Zu tun: Setz auf den ersten Schlag jedes Takts eine Note des Akkords.",
+  "À faire : enlève une ou deux notes à la fin, pour laisser un silence.": "Zu tun: Nimm am Ende ein oder zwei Noten weg, damit eine Pause entsteht.",
+  "À faire : change la hauteur d'une ou deux notes.": "Zu tun: Ändere die Tonhöhe von ein oder zwei Noten.",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "Zu tun: Mach manche Noten lauter und andere leiser.",
+  "À faire : allonge une note et raccourcis-en une autre.": "Zu tun: Mach eine Note länger und eine andere kürzer.",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "Zu tun: Ändere ein paar Noten von Takt zu Takt, sie wiederholen sich zu oft.",
+  "À faire : remplis 8 mesures.": "Zu tun: Schreib sie über 8 Takte.",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "Zu tun: Hör noch einmal mit den Akkorden und ändere die Noten, die dich stören.",
+  "%1$s : %2$s %3$s": "%1$s: %2$s %3$s"
+}

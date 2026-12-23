@@ -1,1 +1,18 @@
-{}
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · تم كل شيء",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · للإصلاح: %4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · الخطوة %4$d/%5$d: %6$s",
+  "%s : rien à changer. Les notes laissent des silences, vont bien avec les accords et ne sont pas toutes pareilles.": "%s: لا شيء يحتاج إلى تغيير. النوتات تترك فراغات صامتة وتنسجم مع الكوردات وليست كلها متشابهة.",
+  "Les notes vont bien avec les accords.": "النوتات تنسجم مع الكوردات.",
+  "Il y a de la place entre les notes.": "هناك مساحة بين النوتات.",
+  "L'idée est là.": "الفكرة موجودة.",
+  "À faire : sur le premier temps de chaque mesure, mets une note de l'accord.": "المطلوب: ضع نوتة من الكورد على النبضة الأولى من كل مازورة.",
+  "À faire : enlève une ou deux notes à la fin, pour laisser un silence.": "المطلوب: احذف نوتة أو نوتتين في النهاية لتترك صمتًا.",
+  "À faire : change la hauteur d'une ou deux notes.": "المطلوب: غيّر طبقة نوتة أو نوتتين.",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "المطلوب: اجعل بعض النوتات أقوى وبعضها أهدأ.",
+  "À faire : allonge une note et raccourcis-en une autre.": "المطلوب: أطِل نوتة وقصّر أخرى.",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "المطلوب: غيّر بعض النوتات من مازورة إلى أخرى، فهي تتكرر كثيرًا.",
+  "À faire : remplis 8 mesures.": "المطلوب: اكتبها على 8 مازورات.",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "المطلوب: استمع مجددًا مع الكوردات وغيّر النوتات التي تزعجك.",
+  "%1$s : %2$s %3$s": "%1$s: %2$s %3$s"
+}

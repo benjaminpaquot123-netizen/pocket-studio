@@ -1,1 +1,18 @@
-{}
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · semua beres",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · perlu diperbaiki: %4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · langkah %4$d/%5$d: %6$s",
+  "%s : rien à changer. Les notes laissent des silences, vont bien avec les accords et ne sont pas toutes pareilles.": "%s: tidak ada yang perlu diubah. Not-notnya memberi jeda, cocok dengan akor, dan tidak semuanya sama.",
+  "Les notes vont bien avec les accords.": "Not-notnya cocok dengan akor.",
+  "Il y a de la place entre les notes.": "Ada ruang di antara not-not.",
+  "L'idée est là.": "Idenya sudah ada.",
+  "À faire : sur le premier temps de chaque mesure, mets une note de l'accord.": "Yang perlu dilakukan: di ketukan pertama tiap birama, taruh satu not dari akor.",
+  "À faire : enlève une ou deux notes à la fin, pour laisser un silence.": "Yang perlu dilakukan: hapus satu atau dua not di akhir, supaya ada jeda.",
+  "À faire : change la hauteur d'une ou deux notes.": "Yang perlu dilakukan: ubah tinggi nada satu atau dua not.",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "Yang perlu dilakukan: buat beberapa not lebih keras dan yang lain lebih pelan.",
+  "À faire : allonge une note et raccourcis-en une autre.": "Yang perlu dilakukan: panjangkan satu not dan pendekkan not lain.",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "Yang perlu dilakukan: ubah beberapa not dari birama ke birama, terlalu banyak berulang.",
+  "À faire : remplis 8 mesures.": "Yang perlu dilakukan: tulis sepanjang 8 birama.",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "Yang perlu dilakukan: dengarkan lagi bersama akor dan ubah not yang mengganggumu.",
+  "%1$s : %2$s %3$s": "%1$s: %2$s %3$s"
+}

@@ -1,1 +1,18 @@
-{}
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · todo hecho",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · por corregir: %4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · paso %4$d/%5$d: %6$s",
+  "%s : rien à changer. Les notes laissent des silences, vont bien avec les accords et ne sont pas toutes pareilles.": "%s: nada que cambiar. Las notas dejan silencios, van bien con los acordes y no son todas iguales.",
+  "Les notes vont bien avec les accords.": "Las notas van bien con los acordes.",
+  "Il y a de la place entre les notes.": "Hay espacio entre las notas.",
+  "L'idée est là.": "La idea está ahí.",
+  "À faire : sur le premier temps de chaque mesure, mets une note de l'accord.": "Por hacer: en el primer tiempo de cada compás, pon una nota del acorde.",
+  "À faire : enlève une ou deux notes à la fin, pour laisser un silence.": "Por hacer: quita una o dos notas al final para dejar un silencio.",
+  "À faire : change la hauteur d'une ou deux notes.": "Por hacer: cambia la altura de una o dos notas.",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "Por hacer: pon algunas notas más fuertes y otras más suaves.",
+  "À faire : allonge une note et raccourcis-en une autre.": "Por hacer: alarga una nota y acorta otra.",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "Por hacer: cambia algunas notas de un compás a otro, se repiten demasiado.",
+  "À faire : remplis 8 mesures.": "Por hacer: rellena 8 compases.",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "Por hacer: vuelve a escuchar con los acordes y cambia las notas que te molesten.",
+  "%1$s : %2$s %3$s": "%1$s: %2$s %3$s"
+}

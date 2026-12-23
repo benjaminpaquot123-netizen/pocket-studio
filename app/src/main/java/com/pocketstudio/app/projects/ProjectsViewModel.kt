@@ -8,6 +8,7 @@ import android.os.Looper
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.report.AppLog
+import com.pocketstudio.app.report.isStorageFull
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.asNewProject
 import com.pocketstudio.model.ProjectCatalog
@@ -219,8 +220,11 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         ProjectModes.dropMissing(app) { catalog.knownIds() + CurrentProject.get(app) }
     }
 
-    /** Creates [project] (a blank or a demo) named after the next free number unless it has a name; returns its id. */
-    fun create(project: Project, replacing: String? = null, then: (String) -> Unit) = modeOfNew().let { simple -> io(tr("Nouveau morceau")) {
+    /**
+     * Creates [project] (a blank or a demo) named after the next free number unless it has a name; returns its id.
+     * [failed] (main thread) gets the reason when it could not (a full phone): said on the screen by default.
+     */
+    fun create(project: Project, replacing: String? = null, failed: (String) -> Unit = ::sayOnScreen, then: (String) -> Unit) = modeOfNew().let { simple -> io(tr("Nouveau morceau"), failed) {
         // [replacing]: a project about to go to the trash; its name is free again (no « Mon projet 1 » / « 2 » seesaw).
         // P-g12: the name typed in « Nom du morceau » first (never twice the same name in the list).
         val typed = NewProjectName.take()
@@ -235,6 +239,12 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         withContext(Dispatchers.Main) { then(id) }
     } }
 
+    /** Pad Live's own « Live » is being made (its card touched twice makes one). */
+    internal var padLiveMaking = false
+
+    /** C18-parcours-03: over any screen, since the line of « Mes projets » is seen by nobody who creates from elsewhere. */
+    fun sayOnScreen(message: String) = android.widget.Toast.makeText(getApplication(), message, android.widget.Toast.LENGTH_LONG).show()
+
     /**
      * The mode the new project is made in (Simple or Pro, just chosen by the user): read when the
      * creation is asked, before the screens that asked for it close (and show the open project's).
@@ -242,7 +252,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     private fun modeOfNew(): Boolean = com.pocketstudio.app.settings.SettingsStore.state.value.simpleMode
 
     /** A new project with its own sounds ([sounds]: file name in its samples folder → audio). */
-    fun create(project: Project, sounds: Map<String, com.pocketstudio.app.audio.Pcm>, failed: (String) -> Unit = {}, then: (String) -> Unit) = modeOfNew().let { simple -> io(tr("Nouveau morceau"), failed) {
+    fun create(project: Project, sounds: Map<String, com.pocketstudio.app.audio.Pcm>, failed: (String) -> Unit = ::sayOnScreen, then: (String) -> Unit) = modeOfNew().let { simple -> io(tr("Nouveau morceau"), failed) {
         // Never the same name as a song already there (a second « Rétro techno » is « Rétro techno 2 »):
         // the new song is plainly another project, the first one still in the list.
         val typed = NewProjectName.take()
@@ -269,6 +279,14 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
         // Saved in French, shown translated (DefaultNames).
         val copy = catalog.duplicate(info.id, catalog.copyName(info.name))
         ProjectModes.copy(getApplication(), info.id, copy)
+        refreshNow()
+    }
+
+    /** C18-fichiers-20: the song [id], just made for an assistant left meanwhile, leaves without a trace. */
+    fun discardNew(id: String) = io(tr("Suppression"), counts = false) {
+        catalog.deleteForever(catalog.delete(id))
+        forgetGoneJournals()
+        AppLog.add("Morceau de l'assistant quitté : pas gardé")
         refreshNow()
     }
 
@@ -486,7 +504,7 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (e: Exception) {
                 AppLog.add("$what impossible : ${e.message}")
-                val message = tr("%s impossible (%s).", what, e.message ?: tr("erreur"))
+                val message = tr("%s impossible (%s).", what, if (e.isStorageFull()) tr("l'appareil est plein") else e.message ?: tr("erreur"))
                 _state.update { it.copy(message = message, messageOk = false, messageAbout = null, loading = starterPending.get()) }
                 withContext(Dispatchers.Main) { failed(message) }
             } finally {

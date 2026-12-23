@@ -1044,7 +1044,17 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         _wizard.update { it.copy(creating = false, error = message) }
     }
 
+    /** C18-fichiers-20: the song [create] prepares, dropped when the assistant is left meanwhile. */
+    private var createJob: kotlinx.coroutines.Job? = null
+    private var wizardRun = 0
+
+    /** True as long as the assistant that asked for its song is still waiting for it (false once left, even if opened again). */
+    fun wizardStillWaits(): () -> Boolean = wizardRun.let { run -> { run == wizardRun && _wizard.value.creating } }
+
     fun closeWizard() {
+        createJob?.cancel()
+        createJob = null
+        wizardRun++
         stopPreview()
         _wizard.value = WizardUi()
     }
@@ -1229,7 +1239,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         if (w.style == null || w.creating) return
         stopPreview()
         _wizard.update { it.copy(creating = true, error = null) }
-        viewModelScope.launch {
+        createJob = viewModelScope.launch {
             try {
                 // Lot « tuto 5 » (Lucas, Sarah): a pack sound that cannot be read no longer blocks the
                 // song: that line takes the built-in sound, and the new project says so.

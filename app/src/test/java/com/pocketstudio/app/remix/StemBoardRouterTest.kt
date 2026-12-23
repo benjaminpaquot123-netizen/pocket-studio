@@ -282,12 +282,14 @@ class StemBoardRouterTest {
         assertEquals(1, host.instruments.size)
         assertEquals("Huit pistes d'instruments au maximum : supprime-en une pour en ajouter une autre.", r.state.value.message)
 
-        // Lot D2: a passage of the project's song goes in the Live grid's remix column, brick after brick.
+        // Lot D2: a passage of the project's song goes in the Live grid's remix column, brick after brick. C18-remix-201,
+        // « Quand j'envoie un bout « Dans le Live », mon morceau continue de jouer ma chanson comme avant. »: bricks A and B
+        // play the song in the morceau, so the first one free is C (it was A, then B).
         r.send(sel(stem = 1), StemDestination.Live)
-        assertEquals(listOf(24_000, "Basse", 0, 120.0, 1, 2.0), host.cells.single())
-        assertEquals("« Basse » est dans la case Remix de la brique A.", r.state.value.message)
+        assertEquals(listOf(24_000, "Basse", 2, 120.0, 1, 2.0), host.cells.single())
+        assertEquals("« Basse » est dans la case Remix de la brique C.", r.state.value.message)
         r.send(sel(), StemDestination.Live)
-        assertEquals(1, host.cells.last()[2])
+        assertEquals(3, host.cells.last()[2])
         host.p = host.p.copy(remix = host.p.remix.copy(cells = (0 until com.pocketstudio.model.Scene.MAX).map { com.pocketstudio.model.RemixCell(it, "c$it.wav", "x") }))
         r.send(sel(), StemDestination.Live)
         assertEquals(2, host.cells.size)

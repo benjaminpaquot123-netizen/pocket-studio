@@ -1,1 +1,7 @@
-{}
+{
+  "Ce fichier n'est plus là": "Este archivo ya no está",
+  "« %s » a été effacé de l'appareil : il n'y a plus rien à envoyer.": "“%s” se borró del dispositivo: ya no hay nada que enviar.",
+  "Refaire l'export": "Exportar de nuevo",
+  "Refaire la vidéo": "Rehacer el vídeo",
+  "Le menu de partage n'a pas pu s'ouvrir : réessaie.": "No se pudo abrir el menú de compartir: inténtalo de nuevo."
+}

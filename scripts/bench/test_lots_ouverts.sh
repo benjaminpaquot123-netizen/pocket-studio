@@ -408,6 +408,30 @@ check "renamed then changed under the new name by one, changed by the other: ref
 check "the same, asked for one of the two lots" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
 renames; move un src/j.txt; write un src/j.txt "un's own text"
 check "copie: renamed then changed by one, the other only holds the copy: accepted" 0 "aucun fichier commun" tour-9
+renames; move un src/j.txt; move deux src/j.txt
+git checkout -q eq/tour-9-un; sed -i '3s/$/ un/' src/j.txt; git add src/j.txt; git commit -q -m "line 3 in un"; git checkout -q fx-int
+check "copie: the same renaming in both, then changed by one: accepted" 0 "aucun fichier commun" tour-9
+write un src/own-un.txt un; write deux src/own-deux.txt deux
+check "copie: the same, each with other work of its own: accepted" 0 "aucun fichier commun" tour-9
+write deux src/j.txt "deux's own text"
+check "copie: the same, then changed by the other too: refused" 1 "« src/j.txt »" tour-9
+# A file gone from both, its text put elsewhere by each: a merge would keep both, without a word.
+cut_up() { # <zone> <lines per piece>: one commit, src/i18n.txt cut into pieces named after the lot
+  git checkout -q "eq/tour-9-$1"; into="src/piece-$1-"; split -l "$2" src/i18n.txt "$into"; git rm -q src/i18n.txt
+  git add "$into"*; git commit -q -m "split by $1"; git checkout -q fx-int
+}
+renames; cut_up un 20; cut_up deux 10
+check "copie: one file split by each its own way: refused" 1 "« src/i18n.txt »" tour-9
+check "copie: the same, asked for one of the two lots" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-un
+apart_twice() { # <zone> <new name>: src/i18n.txt renamed in two commits (a copy, then the old one deleted)
+  git checkout -q "eq/tour-9-$1"; cp src/i18n.txt "$2"; git add "$2"; git commit -q -m "copied in $1"
+  git rm -q src/i18n.txt; git commit -q -m "removed in $1"; git checkout -q fx-int
+}
+renames; apart_twice un src/j.txt; apart_twice deux src/k.txt
+check "copie: renamed in two commits, each its own way: refused" 1 "« src/i18n.txt »" tour-9
+renames; cut_up un 20
+git checkout -q eq/tour-9-deux; git rm -q src/i18n.txt; git commit -q -m "removed in deux"; git checkout -q fx-int
+check "copie: split by one, only deleted by the other: accepted" 0 "aucun fichier commun" tour-9
 # The same when the renaming is made inside a merge.
 move_in_merge() { # <zone> <new name>: the lot merges a branch of its own and renames src/i18n.txt in the merge commit
   git branch -q cote fx-int; git checkout -q cote; echo "$1" > "src/side-$1.txt"; git add "src/side-$1.txt"; git commit -q -m "side of $1"

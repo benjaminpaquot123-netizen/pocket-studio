@@ -883,13 +883,15 @@ private fun StepGrid(
         val currentStep = liveNow().currentStep
         if (playingNow && follow && currentStep >= 0 && tutoFreeNow) currentStep / perNow else -1
     }
-    // The bar under a finger resting on the cells, -1 without one: the page never turns under it (C18T-36).
+    // The bar under a finger resting on the cells, -1 without one: the music never turns the page under it (C18T-36). A bar chosen
+    // by hand meanwhile (« Suivre » goes off) still shows.
     var heldBar by remember { mutableIntStateOf(-1) }
-    val bar = (if (heldBar >= 0) heldBar else if (followedBar >= 0) followedBar else chosenBar).coerceIn(0, bars - 1)
+    val bar = (if (follow && heldBar >= 0) heldBar else if (followedBar >= 0) followedBar else chosenBar).coerceIn(0, bars - 1)
     val barNow by rememberUpdatedState(bar)
     // A touch on the cells keeps the bar it was made on in sight (« Suivre » off), whatever the tool (C18T-63).
     fun holdBar() {
-        if (followedBar >= 0) {
+        // … or held under the finger after the music stopped.
+        if (followedBar >= 0 || barNow != chosenBar) {
             chosenBar = barNow
             follow = false
         }

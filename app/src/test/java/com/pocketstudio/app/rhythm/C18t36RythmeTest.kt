@@ -47,12 +47,15 @@ class C18t36RythmeTest {
     private var now by mutableStateOf(4)
     private val touched = mutableListOf<Int>()
 
+    private var playing by mutableStateOf(false)
+
     private fun screen(p: Project, playing: Boolean = false) {
         project = p
+        this.playing = playing
         compose.setContent {
             PocketStudioTheme {
-                RhythmScreen(project = project, transport = TransportUi(playing = playing, selectedPad = 0),
-                    live = { LiveUi(currentStep = if (playing) now else -1) }, canUndo = false, canRedo = false,
+                RhythmScreen(project = project, transport = TransportUi(playing = this.playing, selectedPad = 0),
+                    live = { LiveUi(currentStep = if (this.playing) now else -1) }, canUndo = false, canRedo = false,
                     actions = RhythmActions(
                         toggleStep = { touched += it },
                         cycleVelocity = { step -> touched += step; put(step) },
@@ -178,6 +181,24 @@ class C18t36RythmeTest {
         compose.onNodeWithTag("step_cells").performTouchInput { up() }
         compose.mainClock.advanceTimeBy(300)
         assertEquals(listOf(3), touched)
+    }
+
+    /** The music stopped under the finger: the bar touched stays, though it is not the one chosen before. */
+    @Test
+    fun aTouchWhileTheMusicStopsPutsTheHitWhereItWas() {
+        now = 20
+        screen(Project(drums = drums(32)), playing = true)
+        compose.onNodeWithTag("step_19").performScrollTo()
+        val at = compose.onNodeWithTag("step_19").fetchSemanticsNode().positionInRoot - compose.onNodeWithTag("step_cells").fetchSemanticsNode().positionInRoot
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("step_cells").performTouchInput { down(at + androidx.compose.ui.geometry.Offset(8f, 8f)) }
+        compose.mainClock.advanceTimeBy(50)
+        playing = false
+        compose.mainClock.advanceTimeBy(100)
+        compose.onNodeWithTag("step_cells").performTouchInput { up() }
+        compose.mainClock.advanceTimeBy(300)
+        assertEquals(listOf(19), touched)
+        assertEquals("on the bar touched", 1, count("step_19"))
     }
 
     /** The page follows the music again once the finger lifts without having touched a cell for good (a scroll). */

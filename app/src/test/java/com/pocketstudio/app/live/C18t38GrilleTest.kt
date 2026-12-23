@@ -83,6 +83,8 @@ class C18t38GrilleTest {
 
     @Test @Config(qualifiers = "w400dp-h890dp-xxhdpi") fun theFirstLoopBubblePushesNoRowOut() = rowsAllSeenUnderTheBubble()
 
+    @Test fun theFirstLoopBubblePushesNoRowOutOnAUsualPhone() = rowsAllSeenUnderTheBubble()
+
     /** The panel open: every bit of height is the rows' (V1-100), the bubble waits for it to fold. */
     @Test
     fun theFirstLoopBubbleLeavesTheRowsAloneUnderAnOpenPanel() {

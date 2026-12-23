@@ -1,11 +1,22 @@
 package com.pocketstudio.app.remix
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.DpRect
+import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.SongCuts
 import com.pocketstudio.ui.PocketStudioTheme
@@ -94,6 +105,36 @@ class C18t39MessagesTest {
 
     @Test
     fun aMessageCoversNoToolAroundOnePieceInTheLargestText() = messageCoversNoTool(700, AutoCut.Selection, 2f)
+
+    /** Too long for its place, it is read by sliding it: the finger lifted does not take it away; a plain touch does. */
+    @Test
+    fun aLongMessageSlidIsStillThere() {
+        val cuts = CutTestKit.cuts(6)
+        val board = CutTestKit.Board(cuts)
+        val model = CutModel("song", BoardTestKit.FRAMES, 120.0, 0.0, cuts, mode = AutoCut.Phrases).also { it.stem = VOCALS_STEM }
+        val actions = object : StemBoardActions by board {
+            override fun dismissMessage() { board.state.value = board.state.value.copy(message = null) }
+        }
+        val peaks = StemPeakSource { _ -> StemPeaks.of(BoardTestKit.FRAMES, 1) { _, count -> FloatArray(count) { 0.3f } } }
+        val ui = StemBoardUi("song", "Ma chanson", BoardTestKit.FRAMES, 120.0, 0.0, peaks, peaksContext = kotlin.coroutines.EmptyCoroutineContext)
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                PocketStudioTheme { Box(Modifier.size(411.dp, 860.dp)) { CutScreen(ui, actions, onClose = {}, model = model) } }
+            }
+        }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { board.state.value = StemBoardState(message = "$long $long") }
+        compose.mainClock.advanceTimeBy(800)
+        compose.onNodeWithTag("cut_message").performTouchInput { swipeUp() }
+        compose.mainClock.advanceTimeBy(400)
+        val slid = compose.onNodeWithTag("cut_message").fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+        assertTrue("the message did not slide", slid > 0f)
+        assertEquals("$long $long", board.state.value.message)
+        compose.onNodeWithTag("cut_message").performTouchInput { click() }
+        compose.mainClock.advanceTimeBy(400)
+        assertEquals(null, board.state.value.message)
+    }
 
     @Test
     fun undoStillTakesBackTheLastCutAfterAnotherTab() {

@@ -124,7 +124,8 @@ fun Project.keepingVersion(w: TakeWritten, at: Long): TakeWritten {
  * there is no such version.
  */
 fun Project.restoreVersion(index: Int, at: Long): Project {
-    val v = songVersions.getOrNull(index) ?: return this
+    // A file saved before the deletion cleaned the versions: the deleted first track stays gone all the same.
+    val v = songVersions.getOrNull(index)?.let { if (firstTrackDeleted) it.withoutTrack(0) else it } ?: return this
     val now = currentVersion(SongVersion.RESTORE, at)
     val others = songVersions.filterIndexed { i, _ -> i != index }
     val scenes = v.scenes.ifEmpty { allScenes }

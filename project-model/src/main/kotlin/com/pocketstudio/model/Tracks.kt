@@ -330,8 +330,8 @@ data class SampledPatch(
     val loop: Boolean = false,
     val gain: Float = 1f,
 ) {
-    /** The sound's name as shown: the pads' words ([DefaultNames.shownSample]), else a library sound's and its pack's. */
-    val shownName: String get() = DefaultNames.shownSample(name).takeIf { it != name } ?: StarterWizard.shownLabel(name)
+    /** The sound's name as shown: as the pad says it ([DefaultNames.shownOnPad]), else a library sound's and its pack's. */
+    val shownName: String get() = DefaultNames.shownOnPad(name).takeIf { it != name } ?: StarterWizard.shownLabel(name)
 
     fun sanitized(): SampledPatch = copy(
         file = file?.takeIf { PadSample(it, "").isSafe },

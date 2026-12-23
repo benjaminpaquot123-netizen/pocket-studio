@@ -37,18 +37,19 @@ class C18t07AssistantTest {
         vm.chooseStyle("techno")
         vm.setMood(StarterWizard.Mood.Dark)
         vm.stopPreview()
-        // A line on one of my own sounds: read from the phone, so the song is not ready at once.
+        // A line on one of my own sounds: read from the phone, so the song is not ready at once (20 s of it: a tiny
+        // file could be read before the assistant even waited for it).
         val store = MySoundLibrary.store(app)
         val f = store.newFile()
-        com.pocketstudio.app.audio.FloatWav.write(f, com.pocketstudio.app.audio.Pcm(FloatArray(9600) { 0.2f }, 2, 48000))
-        store.add(MySound(f.nameWithoutExtension, "Mon clap", "clap", f.name, seconds = 0.1, createdAt = 1L))
+        com.pocketstudio.app.audio.FloatWav.write(f, com.pocketstudio.app.audio.Pcm(FloatArray(1_920_000) { 0.2f }, 2, 48000))
+        store.add(MySound(f.nameWithoutExtension, "Mon clap", "clap", f.name, seconds = 20.0, createdAt = 1L))
         @Suppress("UNCHECKED_CAST")
         val wizard = SoundLibraryViewModel::class.java.getDeclaredField("_wizard").apply { isAccessible = true }.get(vm) as MutableStateFlow<WizardUi>
         val line = wizard.value.rows.entries.first { it.value.enabled }
         wizard.value = wizard.value.copy(rows = wizard.value.rows + (line.key to line.value.copy(sound = SoundOption(SoundRef.Mine(f.nameWithoutExtension), "Mon clap"), chosen = true)))
         var made = 0
         vm.create { _, _, _ -> made++ }
-        assertTrue("still preparing", vm.wizard.value.creating && made == 0)
+        assertTrue("still preparing: creating ${vm.wizard.value.creating}, made $made, error ${vm.wizard.value.error}", vm.wizard.value.creating && made == 0)
         vm.closeWizard()
         val until = System.currentTimeMillis() + 5_000
         while (made == 0 && System.currentTimeMillis() < until) { shadowOf(Looper.getMainLooper()).idle(); Thread.sleep(5) }

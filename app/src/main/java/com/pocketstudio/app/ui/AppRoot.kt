@@ -2182,7 +2182,11 @@ fun AppRoot() {
         } else if (shown != null) {
             LaunchedEffect(way) { startWith(shown, false) }
         } else {
-            com.pocketstudio.app.ui.ModeStepDialog(choose = startIn, back = { modeAsk = null; if (!remixHome) backHome() }, tuto = way == START_TUTO)
+            com.pocketstudio.app.ui.ModeStepDialog(choose = startIn, back = {
+                modeAsk = null
+                // « Mes missions »: this question's « ← » shows the studio (LaunchFlowTest#myFirstSongAsksTheModeFirst).
+                if (way == START_MISSIONS) launch.settled() else if (!remixHome) backHome()
+            }, tuto = way == START_TUTO)
         }
     }
     // Owner (2026-10-29): each project keeps its mode. On its own screens (no start under way) the

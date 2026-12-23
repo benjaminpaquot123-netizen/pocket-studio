@@ -256,6 +256,17 @@ class C18t07CreationsTest {
         assertTrue("the assistant's cross does not give the home screen back: ${tags().split(" ").take(8)}", shown("launch"))
     }
 
+    /** V1-034's own control: the assistant opened from « Mes projets » (itself opened from the home screen) gives « Mes projets » back. */
+    @Test
+    fun controlTheCrossOfTheAssistantOverMyProjectsGivesThemBack() {
+        launch(); tap("welcome_empty"); if (shown("mode_card_pro")) tap("mode_card_pro")
+        await("in") { !shown("welcome") }
+        home(); tap("launch_projects"); tap("project_wizard"); await("the assistant") { shown("wizard") }
+        tap("wizard_close"); if (shown("wizard_close_confirm")) tap("wizard_close_confirm")
+        await("the assistant closed") { !shown("wizard") }
+        assertTrue("« Mes projets » is not back: ${tags().split(" ").take(8)}", shown("project_wizard") && !shown("launch"))
+    }
+
     /** fichiers-39. Mix's « Partager » on a file that is gone: said on the screen, the export offered again, no menu. */
     @Test
     fun mixShareOfAFileGoneSaysItAndOffersTheExportAgain() {

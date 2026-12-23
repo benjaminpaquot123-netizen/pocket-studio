@@ -29,7 +29,7 @@ import java.time.Duration
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
-/** C18T-AILLEURS R12, L6, 02g and Y18: what the app does behind the screens. Red on the base. */
+/** C18T-AILLEURS R12, L6, L10, 02g and Y18: what the app does behind the screens. Red on the base. */
 @RunWith(RobolectricTestRunner::class)
 class C18tAilleursViewModelTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
@@ -180,4 +180,31 @@ class C18tAilleursViewModelTest {
 
     @Test
     fun aRenamedSongKeepsItsStyleForANewMelody() = assertEquals(writtenMelody("Acid house"), writtenMelody("Pour Lou"))
+
+    // --- L10 ---
+
+    /** A message of the workshop said after ↶ (an empty choice, refused: the project does not change, ↷ stays). */
+    private fun saidThen(step: (RhythmViewModel) -> Unit): String? {
+        val vm = open(Project())
+        vm.toggleHit(0, 0)
+        pass(1_000)
+        vm.undo()
+        vm.stemBoard.send(com.pocketstudio.app.remix.StemSelection("song", 3, 0, 0), com.pocketstudio.app.remix.StemDestination.LivePads(listOf(1)))
+        assertNotNull("something is said", vm.stemBoard.state.value.message)
+        step(vm)
+        return vm.stemBoard.state.value.message
+    }
+
+    @Test
+    fun redoClosesTheWorkshopsMessageLikeUndo() = assertEquals(null, saidThen { vm ->
+        vm.redo()
+        assertTrue("the hit is back", vm.project.value.drums != Project().drums)
+    })
+
+    @Test
+    fun controlUndoClosesTheWorkshopsMessage() = assertEquals(null, saidThen { vm ->
+        vm.toggleHit(1, 0)
+        pass(1_000)
+        vm.undo()
+    })
 }

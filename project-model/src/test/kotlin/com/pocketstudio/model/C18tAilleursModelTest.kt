@@ -140,4 +140,15 @@ class C18tAilleursModelTest {
     @Test fun aLongVoiceTurnedIntoNotesKeepsThemAll() = assertEquals(40, turned(40))
 
     @Test fun controlAShortVoiceTurnedIntoNotesKeepsThemAll() = assertEquals(8, turned(8))
+
+    // --- 03b: green on the base, set aside ---
+
+    private fun remixLoop(beats: Int) = Project(beatsPerBar = beats, remix = Remix("song", "Song", songBpm = 120.0, cells = listOf(RemixCell(0, "c.wav", "Voix", 1, 120.0))))
+        .let { it.remix.cell(0)!!.loopSteps(it.stepsPerBar) }
+
+    @Test
+    fun aPassageOfOneBarLoopsOverThreeBeatsInAWaltz() = assertEquals(12, remixLoop(3))
+
+    @Test
+    fun controlAPassageOfOneBarLoopsOverFourBeats() = assertEquals(16, remixLoop(4))
 }

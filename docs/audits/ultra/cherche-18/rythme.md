@@ -3375,17 +3375,17 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Un kit que j'ai tiré d'une chanson porte le même nom dans tous les cas, jamais celui d'une sorte de coup.
 - Test rouge : `Cherche18RythmeNomKitCoupsTest#aKitMadeOfKicksOnlyIsNotNamedKick` (témoin vert : `control_aKitMadeOfTwoKindsIsNotNamedAfterOne`)
 
-### C18-rythme-426 (gêne) « Arpège » ou « Sustain » laissé allumé en Pro joue encore en Mode simple, où rien ne permet de l'éteindre
-- Écran : Son, carte « Clavier », Mode simple.
+### C18-rythme-426 (gêne) « Arpège » ou « Sustain » laissé allumé en Pro joue encore en Mode simple, sans bouton pour l'éteindre
+- Écran : Onglet « Clavier » du Mode simple, carte « Clavier ».
 - Gestes : En Pro, allumer « Arpège » (ou « Sustain ») ; passer en Mode simple ; jouer au clavier.
-- Vu : Le clavier arpège toujours, et la carte ne montre ni l'arpège ni un bouton pour l'arrêter. Il faut repasser en Pro (ou rouvrir l'appli).
+- Vu : Le clavier arpège toujours, et la carte ne montre ni l'arpège ni un bouton pour l'arrêter ; changer de piste n'y fait rien, l'arpège suit. Il faut repasser en Pro (ou rouvrir l'appli). « Sustain » n'a pas de bouton non plus, mais choisir une autre piste l'éteint (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2953`). (Les tests jouent le bouton absent ; le son qui continue est lu.)
 - Cause : `app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt`, `KeyboardCard` (vers `:620`) sort avant `PlayPanel` en Mode simple, et `:418` aussi couché ; les deux boutons n'existent que dans `synth/PlayPanel.kt:66-69`. Changer de mode n'écrit que le réglage. Ailleurs l'appli fait l'inverse : « ⟳ Partie » reste montré en Mode simple quand il est allumé (`UnderTopBar.kt:73`).
 - Acceptation : Ce que j'entends au clavier en Mode simple peut toujours s'éteindre en Mode simple, ou s'arrête en y passant.
 - Tests rouges : `Cherche18RythmeArpegeCacheTest#theArpeggiatorOnCanBeTurnedOffInSimple`, `Cherche18RythmeArpegeCacheTest#theArpeggiatorOnCanBeTurnedOffInSimpleLyingDown`, `Cherche18RythmeArpegeCacheTest#sustainOnCanBeTurnedOffInSimple` (3 témoins verts en Pro)
 
 ### C18-rythme-427 (gêne) Boucle de batterie de plus de 8 mesures : pendant la seconde moitié, les courbes du morceau se figent et un geste enregistré se perd
-- Écran : Mix, « Réglages qui bougent » sur tout le morceau ; Rythme.
-- Gestes : Importer un fichier de notes dont la batterie dure plus de 8 mesures (la boucle peut en faire 16). Dessiner une courbe de volume sur tout le morceau, écouter ; puis enregistrer un geste à la mesure 10.
+- Écran : Mix, carte « Courbes », courbe en mode « Morceau » ; import dans Sons, « Importer des notes ».
+- Gestes : Dans « Importer des notes », « Un fichier MIDI (.mid) » dont la batterie dure 16 mesures ; mettre cette partie dans le morceau (16 mesures au moins). Dans Mix, « Courbes », faire bouger un volume en mode « Morceau », dessiner une coupure à la mesure 11, écouter le morceau ; puis « Enregistrer » et bouger ce volume à la mesure 10.
 - Vu : De la mesure 9 à la mesure 16, le réglage reste où il était à la mesure 8 : une coupure dessinée mesure 11 ne s'entend pas (niveau mesuré mesure 13 : 0,0954 au lieu de 0,0000). Le geste enregistré à la mesure 10 n'est pas écrit.
 - Cause : `engine/src/main/cpp/core/Engine.cpp`, `applyAutomation` (vers `:1440`) : `if (!patternOk && lane.loopSteps == 0) continue;` passe avant la branche des courbes du morceau, qui n'a pas besoin du pas de la boucle ; l'appli envoie toujours 0 pour elles (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6352`). Le geste : `RhythmViewModel.kt:6479`, `step !in 0 until AutomationLane.STEPS` (128) refuse avant de regarder si la courbe suit le morceau.
 - Acceptation : Une courbe dessinée sur le morceau s'entend à chaque mesure, et un geste enregistré s'y écrit, quelle que soit la longueur de la boucle de batterie.
@@ -3400,9 +3400,9 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Tests rouges : `Cherche18RythmeModelLongMorceauTest#aPartStartingPastBar256Fades`, `Cherche18RythmeModelLongMorceauTest#aFadeAcrossBar256GoesToTheEndOfItsPart`, `Cherche18RythmeModelLongMorceauTest#theEndingOfALongSongFades`, `Cherche18RythmeLongMorceauTest#aFadePastBar256DoesNotSayTheSixteenCurvesAreTaken` (2 témoins verts)
 
 ### C18-rythme-429 (détail) Version du morceau ramenée quand 16 réglages bougent déjà : ses courbes sont perdues sans un mot
-- Écran : « Versions du morceau ».
-- Gestes : Garder une version qui a un fondu de sortie ; retirer le fondu, puis faire bouger 16 autres réglages en boucle ; ramener la version.
-- Vu : « Fait : version remise. » Le fondu n'est pas revenu, et rien ne le dit.
+- Écran : « Versions du morceau » (Structure, ou page Live).
+- Gestes : Un morceau avec un « Fondu de sortie » ; faire une prise Live en « Nouvelle version » (l'ancien morceau est alors gardé dans les versions). Retirer la courbe du fondu dans Mix, « Courbes », puis dessiner 16 autres courbes en « Boucle ». Ouvrir « Versions du morceau » et toucher « Ramener » sur « Avant la prise de… ».
+- Vu : « Fait : version remise. L'autre est gardée dans les versions. » Le fondu n'est pas revenu, et rien ne le dit.
 - Cause : `project-model/src/main/kotlin/com/pocketstudio/model/SongVersions.kt:126-151` (`withSongCurvesOf`) met les courbes ramenées à la fin de la liste, et `AutomationLane.sanitize` (`project-model/src/main/kotlin/com/pocketstudio/model/Automation.kt:329`) coupe à 16. `restoreSongVersion` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:6291`) dit « Fait » sans comparer.
 - Acceptation : Une version ramenée retrouve ses fondus ; s'il manque de la place, l'appli dit lesquels ne sont pas revenus.
 - Tests rouges : `Cherche18RythmeModelLongMorceauTest#aVersionTakenBackHasItsFadeWithTheSixteenCurvesTaken`, `Cherche18RythmeLongMorceauTest#aVersionTakenBackWithoutItsFadeSaysSo` (2 témoins verts avec 15 courbes)

@@ -64,7 +64,7 @@ fun RecordChoiceDialog(
                     Choice(Icons.Filled.GridView, tr("Les pads (la batterie)"), "record_choice_pads") { dismiss(); pads() }
                 }
                 val acidChoice: @Composable () -> Unit = {
-                    if (acid != null) Choice(Icons.Filled.Tune, tr("Enregistrer ce que je joue sur la 303"), "record_choice_acid") { dismiss(); acid() }
+                    if (acid != null) Choice(Icons.Filled.Tune, tr("Enregistrer les mouvements de réglage"), "record_choice_acid") { dismiss(); acid() }
                 }
                 recordChoiceOrder(first, acid != null).forEach {
                     when (it) {
@@ -136,7 +136,7 @@ fun recordLabelFor(source: TakeSource?, mic: Boolean, recording: Boolean): Strin
     recording -> tr("Arrêter l'enregistrement")
     mic -> tr("Enregistrer le micro sur la piste audio")
     source == TakeSource.KEYS -> tr("Enregistrer ce que je joue au clavier")
-    source == TakeSource.ACID -> tr("Enregistrer ce que je joue sur la 303")
+    source == TakeSource.ACID -> tr("Enregistrer les mouvements de réglage")
     source == TakeSource.PADS -> tr("Enregistrer ce que je joue aux pads")
     else -> tr("Enregistrer : micro, clavier ou pads")
 }

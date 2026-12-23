@@ -14,8 +14,11 @@ import com.pocketstudio.model.SongImport
 import com.pocketstudio.model.SongSection
 import com.pocketstudio.model.onlyPassage
 import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.remixOverrunSteps
 import com.pocketstudio.model.remixSteps
+import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.withRemixPlaced
+import com.pocketstudio.model.withSongSections
 import com.pocketstudio.ui.PocketStudioTheme
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
@@ -90,6 +93,34 @@ class C18t11SheetTest {
         assertEquals(1, puts.size)
         assertTrue(puts[0].first.bricks)
         assertEquals("Intro", puts[0].second.single().label)
+    }
+
+    /** The song as it goes in when nothing is touched, on a project whose brique A holds a beat. */
+    private fun onMyBeat(seconds: Double): Pair<SongImport, Project> {
+        val mine = Project(tempoBpm = 180.0).let { it.copy(drums = it.drums.toggle(0, 0)) }.sanitized()
+        val set = StemSet(File("chanson"), "Chanson", seconds, 0L, SongInfo(bpm = 180.0, firstBeat = 0.0))
+        val bars = (seconds * 180 / 240).toInt()
+        val parts = listOf(SongSection("Intro", 0, bars / 2, 0), SongSection("Refrain", bars / 2, bars - bars / 2, 1))
+        compose.setContent { PocketStudioTheme { SongImportSheet(set, mine, sections = { parts }, put = { c, _ -> asked = c }, cancel = {}) } }
+        val choice = go()
+        val placed = mine.copy(remix = Remix("s", "S", songBpm = 180.0, seconds = seconds)).withRemixPlaced()
+        return choice to if (choice.bricks) placed.withSongSections(parts)!! else placed
+    }
+
+    /** Found by the review: 300 bars, more than the one part brique A would play in. The song is whole all the same, on my beat. */
+    @Test
+    fun aSongTooLongForOnePartIsWholeOnMyBeatToo() {
+        val (_, p) = onMyBeat(400.0)
+        assertEquals("sixteenths of the song cut", 0L, p.remixOverrunSteps())
+        assertTrue("the beat is in every part", p.song.all { p.sceneView(it.scene).drums.lanes[0].hits.size == 1 })
+    }
+
+    @Test
+    fun control_aSongOnePartHoldsLeavesMyBeatInBriqueA() {
+        val (choice, p) = onMyBeat(200.0)
+        assertEquals(false, choice.bricks)
+        assertEquals(listOf(0), p.song.map { it.scene })
+        assertEquals(0L, p.remixOverrunSteps())
     }
 
     @Test

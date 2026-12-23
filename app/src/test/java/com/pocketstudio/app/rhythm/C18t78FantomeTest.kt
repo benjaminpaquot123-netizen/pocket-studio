@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.FloatWav
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.app.record.TakeSource
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
@@ -140,6 +141,13 @@ class C18t78FantomeTest {
 
     @Test
     fun aVoiceFollowsItsPartWhenTheDrumsBeforeItGrow() = voiceFollows { setDrumBars(2) }
+
+    /** The keys recorded make room in the part heard (four bars): it grows without a length being chosen. */
+    @Test
+    fun aVoiceFollowsItsPartWhenATakeMakesRoomBeforeIt() = voiceFollows {
+        recordTake(TakeSource.KEYS)
+        pass(300)
+    }
 
     /** A, B, A with notes; the instrument [frozen] is in audio track 0, the song plays, then [act]: the last sound put in that audio track (null: nothing sent). */
     private fun afterDeleting(frozen: Int, act: RhythmViewModel.() -> Unit): Long? {

@@ -43,6 +43,7 @@
 //   SONGSTRETCH <id> <of> <ratio>  a copy of song <of> lasting <ratio> times as long, for another
 //                   tempo (ratio = the song's BPM / the project's), as the app makes it
 //   STEMS <id>      that song (or copy) handed to the engine; 0: none
+//   REMIXCELL <cell> <id>  the sound of a remix cell, as in ps_render.cpp
 //   WAIT ms <n>     the app's own pause (a coroutine's delay): the stream plays meanwhile
 //   WAIT swaps <n>  the app reacts to the engine's n-th scene swap (its 40 ms watch): the stream
 //                   plays until the engine has made it
@@ -707,6 +708,14 @@ int main(int argc, char** argv) {
             ps::Sample* s = ps::Sample::create(data.data(), static_cast<int64_t>(data.size()) / channels, channels, rate, 48000);
             if (!s) fail(line, "sample rejected");
             samples[id] = s;
+        } else if (op == "REMIXCELL") {
+            // Lot D2: cell | refit (0x100) | loop steps << 12, as NativeEngine.setRemixCellSound packs it.
+            int index = 0;
+            long id = 0;
+            if (!(ls >> index >> id)) fail(line, "bad REMIXCELL");
+            ps::Command c{ps::CommandType::InstallRemixCell, 0.0f, index & (0xFF | ps::kRefit), static_cast<int32_t>(static_cast<uint32_t>(index) >> 12)};
+            c.sample = sampleOf(id, line);
+            player->post(c);
         } else if (op == "PAD" || op == "TRACKSAMPLE" || op == "AUDIOCLIP") {
             int index = 0;
             long id = 0;

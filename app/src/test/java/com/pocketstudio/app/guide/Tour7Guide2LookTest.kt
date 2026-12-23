@@ -24,6 +24,7 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = HumanTester.PHONE)
+@com.pocketstudio.app.GardeTransverse
 class Tour7Guide2LookTest : HumanTester("t7-guide2-look") {
     @Before
     fun notOnTheBench() = assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())

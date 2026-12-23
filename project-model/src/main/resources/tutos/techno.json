@@ -400,6 +400,20 @@
           "listen": "part:Montée"
         },
         {
+          "id": "map_drop2",
+          "text": "Écoute le Drop 2 : le Drop revient après la pause, avec toute son énergie.",
+          "why": "Après le calme du Break, le même Drop paraît plus fort.",
+          "check": "listen",
+          "listen": "part:Drop 2"
+        },
+        {
+          "id": "map_fin",
+          "text": "Écoute la Fin : il ne reste que le rythme.",
+          "why": "La Fin laisse au DJ de quoi passer au morceau suivant.",
+          "check": "listen",
+          "listen": "parts:kick,open_hat,hat,perc"
+        },
+        {
           "id": "map_phrases",
           "text": "Regarde la carte : chaque case est une partie, avec sa durée en mesures. La courbe montre l'énergie.",
           "why": "Les DJ comptent en phrases de 8 mesures : le Break et sa Montée font 12 + 4 = 16, le Drop 2 tombe pile au début d'une phrase."

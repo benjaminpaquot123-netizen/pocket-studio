@@ -25,6 +25,7 @@ import java.time.Duration
 
 /** Lot 6, T2 (its `loadTutoKit` part, seat D b #31): after the tutorial's kit, the rumble's pad keeps the name the step says (« Rumble »). */
 @RunWith(RobolectricTestRunner::class)
+@com.pocketstudio.app.GardeTransverse
 class Lot6VmTutoKitNameTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
 

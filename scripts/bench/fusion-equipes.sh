@@ -23,7 +23,7 @@ traces_root="docs/audits/ultra/portail"
 # rule added while batch N is open is written « from_paquet N+1 … » ON ITS refusal line, and only applies from the next
 # batch (scripts/bench/test_socle.py checks it). Only the main discussion moves the number, when it opens a batch.
 # (No batch file: batch 1. « || true »: a failing substitution would end this script silently under set -e.)
-paquet="$(sed -n 's/^paquet: *\([0-9][0-9]*\).*/\1/p' scripts/bench/portail-paquet.txt 2>/dev/null | head -1 || true)"
+paquet="$(sed -n 's/^paquet: *\([0-9][0-9]*\).*/\1/p' scripts/bench/portail-paquet.txt 2>/dev/null | sed -n 1p || true)"
 from_paquet() { [ "${paquet:-1}" -ge "$1" ]; }
 # The replay tests of a commit: the folders of docs/audits/ultra/rejeux/ (« _… » are kept failures, not tests).
 replays() { git ls-tree --name-only "$1:docs/audits/ultra/rejeux" 2>/dev/null | grep -v '^_' | sort || true; }
@@ -42,6 +42,30 @@ case "$etape" in ""|controle|fusion|traces) ;; *) echo "PS_PAQUET_ETAPE: control
 # The refusals' rows stay uncommitted until the next traces' commit: the registry is not « uncommitted changes ».
 registry="docs/audits/registre-echecs.tsv"
 note() { [ ! -f scripts/bench/alerte-repetition.py ] || python3 -I scripts/bench/alerte-repetition.py note "$tour-$zone" "$zone" "$1" "" portail > /dev/null 2>&1 || true; }
+# The commit a team's branch is compared with: what it and the integration both hold already. A lot built on another lot
+# that entered since has several common ancestors (FUSION-BASES; pre-vol.sh's common_base, PREVOL-257, same method):
+# « git merge-base » names only one of them, and what the others hold reads as this lot's own. They are put together in
+# memory, as git's own merge does for its base. A text they disagree on keeps its conflict marks there: it differs
+# from the branch, so it is still checked (a binary, or a file one of them deleted, is one version whole: the merge
+# itself stops on it). A git that cannot do it in memory: the single ancestor (stricter, never looser).
+common_base() { # <commit> <commit>
+  local bases one next tree rc
+  bases="$(git merge-base --all "$1" "$2")" || return 1
+  one="$(sed -n 1p <<< "$bases")"
+  for next in $(sed 1d <<< "$bases"); do
+    rc=0
+    tree="$(git merge-tree --write-tree --name-only "$one" "$next" 2> /dev/null)" || rc=$?
+    [ "$rc" -le 1 ] && [ -n "$tree" ] || { git merge-base "$1" "$2"; return; }
+    one="$(GIT_AUTHOR_NAME=portail GIT_AUTHOR_EMAIL=portail@localhost GIT_COMMITTER_NAME=portail GIT_COMMITTER_EMAIL=portail@localhost \
+      git commit-tree "$(sed -n 1p <<< "$tree")" -p "$one" -p "$next" -m "portal: common base")" || return 1
+  done
+  printf '%s\n' "$one"
+}
+# The files that are not the same in two commits (sorted, as comm reads them; [<path>…]: among those only). A file
+# renamed is its old name and its new one: git shows the new one alone, and what was dropped or taken over goes unseen.
+# A name with an accent as it is written: quoted, no file has it, and every « is it the same? » says yes.
+differ() { local a="$1" b="$2"; shift 2; git -c core.quotePath=false diff --no-renames --name-only "$a" "$b" -- "$@" | sort; }
+mode_of() { git ls-tree --full-tree "$1" -- "$2" | cut -d ' ' -f 1; } # <commit> <file> (nothing: not there)
 zone=""
 trap 'rc=$?; [ "$rc" -eq 0 ] || [ -z "$zone" ] || note echec; exit "$rc"' EXIT
 [ -z "$(git status --porcelain --untracked-files=no | grep -v '^ T' | grep -vxF " M $registry")" ] || { echo "The integration workshop has uncommitted changes: commit or set them aside first." >&2; exit 2; }
@@ -73,7 +97,7 @@ for zone in "${zones[@]}"; do
   if [ "$etape" = traces ]; then
   # (Batch, traces step: what the « fusion » step checked and merged, read back.)
   text="$(git show "eq/$tour-$zone:$review")"
-  read_sha="$(printf '%s\n' "$text" | sed -n 's/^.*[Rr]elu *: *\([0-9a-f]\{7,40\}\).*$/\1/p' | head -1)"
+  read_sha="$(printf '%s\n' "$text" | sed -n 's/^.*[Rr]elu *: *\([0-9a-f]\{7,40\}\).*$/\1/p' | sed -n 1p)"
   merged="$(awk -v z="$zone" '$1 == z { m = $2 } END { print m }' "$PS_PAQUET_LOT/fusions")"
   [ -n "$merged" ] || { echo "$zone: no merge of this zone in the batch ($PS_PAQUET_LOT/fusions)." >&2; exit 3; }
   # (Never a trace for a merge the batch did not make and test: the merge is this zone's own « Merge team » of its
@@ -87,7 +111,7 @@ for zone in "${zones[@]}"; do
     || { echo "$zone: $merged is not this batch's tested merge of eq/$tour-$zone (no trace written)." >&2; exit 3; }
   before="$(git rev-parse HEAD)"
   avant="$(git rev-parse "$merged^1")"
-  base="$(git merge-base "$avant" "eq/$tour-$zone")"
+  base="$(common_base "$avant" "eq/$tour-$zone")"
   zone_filters=()
   while IFS= read -r f; do [ -z "$f" ] || zone_filters+=("$f"); done < "$PS_PAQUET_LOT/filtres-$zone"
   lot="$PS_PAQUET_LOT"
@@ -98,25 +122,42 @@ for zone in "${zones[@]}"; do
   [ -n "$text" ] || { echo "$zone: no fresh review ($review) committed in eq/$tour-$zone: not merged." >&2; exit 3; }
   # PLAN-RESTE 4.0: the review names the commit it read (« relu : <sha> ») and nothing but the review itself changed
   # after it; its verdict says 0 blocking and 0 grave.
-  read_sha="$(printf '%s\n' "$text" | sed -n 's/^.*[Rr]elu *: *\([0-9a-f]\{7,40\}\).*$/\1/p' | head -1)"
+  read_sha="$(printf '%s\n' "$text" | sed -n 's/^.*[Rr]elu *: *\([0-9a-f]\{7,40\}\).*$/\1/p' | sed -n 1p)"
   [ -n "$read_sha" ] && git cat-file -e "$read_sha^{commit}" 2>/dev/null \
     || { echo "$zone: the review does not name the commit it read (« relu : <sha> »): not merged." >&2; exit 3; }
   # (A file changed after the review only because the team merged fx-int in, i.e. now equal to fx-int's, is not the team's.)
   after=""
-  for f in $(git diff --name-only "$read_sha" "eq/$tour-$zone" | grep -vxF "$review" || true); do
-    git diff --quiet HEAD "eq/$tour-$zone" -- "$f" && continue
-    # A file the team changed before the review and fx-int changed since is the plain 3-way merge of both: not the team's.
-    # fx-int as the team last merged it (the team may be behind today's fx-int).
-    fx="$(git merge-base "eq/$tour-$zone" HEAD)"
-    git diff --quiet "$fx" "eq/$tour-$zone" -- "$f" && continue
-    mb="$(git merge-base "$read_sha" "$fx")"
+  # fx-int as the team last merged it (the team may be behind today's fx-int), and what the reviewed commit held of it.
+  fx="$(common_base "eq/$tour-$zone" HEAD)"
+  mb="$(common_base "$read_sha" "$fx")"
+  to_read="$(differ "$read_sha" "eq/$tour-$zone")"
+  # What fx-int brought since and that is not in the branch as fx-int has it: a file dropped or put back during or after
+  # the merge is as the review saw it, so it is not in the list above. One the team had changed too is in this list even
+  # when nothing is wrong: the 3-way merge below tells.
+  brought="$(differ "$mb" "$fx")"
+  lost="$(comm -12 <(printf '%s\n' "$brought") <(printf '%s\n' "$(differ "$fx" "eq/$tour-$zone")"))"
+  to_read="$(printf '%s\n' "$to_read" "$lost" | sort -u)"
+  # The integration's own version (fx-int's as last merged, or today's) of a file the team had not changed when it was
+  # read: a merge brought it. When the team had changed it, the integration's text alone means that the reviewed change
+  # was taken back since: only the plain 3-way merge of both sides goes on (below; pre-vol.sh « came_by_merge », same rule).
+  for side in "$fx" HEAD; do
+    side_base="$(common_base "$read_sha" "$side")"
+    by_hand="$({ differ "$side" "eq/$tour-$zone"; differ "$side_base" "$read_sha"; } | sort -u)"
+    to_read="$(comm -12 <(printf '%s\n' "$to_read") <(printf '%s\n' "$by_hand"))"
+  done
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
     if git cat-file -e "eq/$tour-$zone:$f" 2>/dev/null && git cat-file -e "$read_sha:$f" 2>/dev/null && git cat-file -e "$fx:$f" 2>/dev/null; then
       tdir="$(mktemp -d)"
       git show "$read_sha:$f" > "$tdir/o"; git show "$fx:$f" > "$tdir/t"
       git show "$mb:$f" > "$tdir/b" 2>/dev/null || : > "$tdir/b"
       git show "eq/$tour-$zone:$f" > "$tdir/l"
+      # The mode a merge gives: the side that changed it. Any other one was set by hand after the review.
+      mode="$(mode_of "$read_sha" "$f")"
+      [ "$mode" != "$(mode_of "$mb" "$f")" ] || mode="$(mode_of "$fx" "$f")"
       same=0
-      if [ "$f" = docs/audits/ultra/corrections.tsv ]; then
+      if [ "$(mode_of "eq/$tour-$zone" "$f")" != "$mode" ]; then :
+      elif [ "$f" = docs/audits/ultra/corrections.tsv ]; then
         # The register is a set of lines: the team's copy must hold all of fx-int's lines and nothing beyond fx-int's and the reviewed ones.
         sort -u "$tdir/t" > "$tdir/ts"; sort -u "$tdir/o" "$tdir/t" > "$tdir/us"; sort -u "$tdir/l" > "$tdir/ls"
         [ -z "$(comm -23 "$tdir/ts" "$tdir/ls")" ] && [ -z "$(comm -23 "$tdir/ls" "$tdir/us")" ] && same=1
@@ -128,11 +169,11 @@ for zone in "${zones[@]}"; do
     # Boost mode: screenshots are re-checked by the tests after the merge.
     if [ "${PS_JUGE_BOOST:-0}" = 1 ]; then case "$f" in *.png) continue ;; esac; fi
     after="$after $f"
-  done
+  done <<< "$(grep -vxF "$review" <<< "$to_read" || true)"
   [ -z "$after" ] || { echo "$zone: changed after the review ($read_sha): $after: not merged." >&2; exit 3; }
   # Audit « banc crédible » 2, P1: the verdict is the review's LAST line, no table row « bloquant »/« grave » is left
   # without « corrigé », and each replay the branch takes out of rejeux/ is named with its reason (relecture-verdict.py).
-  base="$(git merge-base HEAD "eq/$tour-$zone")"
+  base="$(common_base HEAD "eq/$tour-$zone")"
   removed="$(comm -23 <(replays "$base") <(replays "eq/$tour-$zone"))"
   # Review of the « portail » lot (M5): a replay kept but whose files the branch changes (its oracle, its gestures)
   # needs « rejeu changé : <id> : <raison> » too.
@@ -140,25 +181,25 @@ for zone in "${zones[@]}"; do
     git diff --quiet "$base" "eq/$tour-$zone" -- "docs/audits/ultra/rejeux/$id" || echo "changé:$id"; done)"
   # Second review of the « portail » lot (G2): red evidence (rouges-constates/<sha>/) the branch brings or changes is
   # named in its review (« rouge constaté : <sha> : rejoué sur <parent> : … »; third review, M9: the parent passed).
-  evidence="$(git diff --name-only "$base" "eq/$tour-$zone" -- docs/audits/ultra/rouges-constates \
+  evidence="$(differ "$base" "eq/$tour-$zone" docs/audits/ultra/rouges-constates \
     | sed -n 's#^docs/audits/ultra/rouges-constates/\([^/]*\)/.*#\1#p' | sort -u | while read -r sha; do
       echo "constat:$sha:$(git rev-parse -q --verify "$sha^1" 2>/dev/null || true)"; done)"
   # shellcheck disable=SC2086
   why="$(printf '%s\n' "$text" | python3 -I scripts/bench/relecture-verdict.py $removed $changed $evidence)" \
     || { echo "$zone: review refused: $why: not merged." >&2; exit 3; }
   # Only this script writes the portal's traces (D1): a branch never brings or changes one.
-  touched="$(git diff --name-only "$base" "eq/$tour-$zone" -- "$traces_root")"
+  touched="$(differ "$base" "eq/$tour-$zone" "$traces_root")"
   [ -z "$touched" ] || { echo "$zone: the branch touches the portal's traces: $touched: not merged." >&2; exit 3; }
   # Socle du banc, point 2: a lot writes its decisions in docs/decisions/<tour-N>-<zone>.md only (never in
   # docs/DECISIONS.md, which the portal alone extends, nor in another lot's file).
-  decisions="$(git diff --name-only "$base" "eq/$tour-$zone" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ' || true)"
+  decisions="$(differ "$base" "eq/$tour-$zone" docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ' || true)"
   if from_paquet 2 && [ -n "$decisions" ]; then echo "$zone: decisions written outside docs/decisions/$tour-$zone.md (docs/DECISIONS.md or another lot's file): $decisions: not merged." >&2; exit 3; fi
   # Socle du banc (review, moyen 3): only the main discussion moves the batch, when it opens one.
-  moved_batch="$(git diff --name-only "$base" "eq/$tour-$zone" -- scripts/bench/portail-paquet.txt)"
+  moved_batch="$(differ "$base" "eq/$tour-$zone" scripts/bench/portail-paquet.txt)"
   if from_paquet 2 && [ -n "$moved_batch" ]; then echo "$zone: the branch moves the batch (scripts/bench/portail-paquet.txt): not merged." >&2; exit 3; fi
   # PLAN-RESTE 7.1 (from batch 2): the zone's report, read in the branch (docs/audits/ultra/<tour-N>-<zone>-rapport.md):
   # its « tests: » line gives the team's targeted tests, added to the filters given here; its list of paths names a
-  # test of app/src/test for each place; each replay the branch adds to rejeux/ has its last verdict there, « oracle
+  # test of app/src/test (or, for the bench, a scripts/…/test_x.py or .sh) for each place; each replay the branch adds to rejeux/ has its last verdict there, « oracle
   # tenu » (scripts/bench/rapport-zone.py).
   report="docs/audits/ultra/$tour-$zone-rapport.md"
   added="$(comm -13 <(replays "$base") <(replays "eq/$tour-$zone") | sed 's/^/ajout:/')"
@@ -191,8 +232,9 @@ for zone in "${zones[@]}"; do
   # (scripts/bench/reparations.py --lot).
   states_out=""
   # Boost mode (Benjamin, 2026-11-19): tour 9's sorter wrote no register lines, so a lot's own « tenté » / « pas pris »
-  # lines go in; a line that says a reserved state (« corrigé », « rejoué », « constaté ») is still refused.
-  boost_states_ok() { [ "${PS_JUGE_BOOST:-}" = 1 ] && ! printf '%s' "$states_out" | grep -q 'says « \(corrigé\|rejoué\|constaté\) »' && echo "$zone: the lot writes its own register lines, accepted in boost mode"; }
+  # lines go in; a line that says a reserved state (« corrigé », « rejoué », « constaté ») is still refused. (grep reads to
+  # the end: « -q » left at the first match, printf died of it and, with pipefail, the reserved state went in.)
+  boost_states_ok() { [ "${PS_JUGE_BOOST:-}" = 1 ] && ! printf '%s' "$states_out" | grep 'says « \(corrigé\|rejoué\|constaté\) »' >/dev/null && echo "$zone: the lot writes its own register lines, accepted in boost mode"; }
   if from_paquet 8 && ! states_out="$(python3 -I scripts/bench/reparations.py --lot "eq/$tour-$zone" "base:$base" "tete:$(git rev-parse HEAD)")" && ! boost_states_ok; then echo "$zone: the lot gives itself a state of the repairs register: $(printf '%s' "$states_out" | tr '\n' ';'): not merged." >&2; exit 11; fi
   zone_filters=("${filters[@]}")
   while IFS= read -r f; do [ -z "$f" ] || zone_filters+=("$f"); done < <(printf '%s\n' "$report_out" | sed -n 's/^filtre: //p')
@@ -293,7 +335,7 @@ for zone in "${zones[@]}"; do
   fi
   prev_commit="$(git log -1 --format=%H --grep='^Portal traces of the merge ' "$before" -- "$traces_root" || true)"
   prev_file=""; prev_text=""
-  [ -z "$prev_commit" ] || prev_file="$(git diff-tree --no-commit-id --name-only -r "$prev_commit" -- "$traces_root" | grep '/selftest-chantier\.txt$' | head -1 || true)"
+  [ -z "$prev_commit" ] || prev_file="$(git diff-tree --no-commit-id --name-only -r "$prev_commit" -- "$traces_root" | grep '/selftest-chantier\.txt$' | sed -n 1p || true)"
   [ -z "$prev_file" ] || prev_text="$(git show "$prev_commit:$prev_file" 2>/dev/null || true)"
   judge_prev="$(printf '%s\n' "$prev_text" | count_of)"
   judge_why=""
@@ -308,7 +350,7 @@ for zone in "${zones[@]}"; do
     if [ "$judge_now" -gt "$judge_prev" ]; then
       # (Each line as the judge printed it, beside its form with short shas: the second is compared, the first said.)
       new_gaps="$(grep -v '^chantier : ' "$trace/selftest-chantier.txt" | short_shas | paste -d '\t' <(grep -v '^chantier : ' "$trace/selftest-chantier.txt") - \
-        | awk -F '\t' 'NR == FNR { seen[$0] = 1; next } !($2 in seen) { print $1 }' <(printf '%s\n' "$prev_text" | short_shas) - | head -12 | tr '\n' ';' || true)"
+        | awk -F '\t' 'NR == FNR { seen[$0] = 1; next } !($2 in seen) { print $1 }' <(printf '%s\n' "$prev_text" | short_shas) - | sed -n 1,12p | tr '\n' ';' || true)"
       judge_why="the judge goes up ($judge_prev → $judge_now écarts since $(dirname "$prev_file")); new gap(s): $new_gaps"
     fi
   fi

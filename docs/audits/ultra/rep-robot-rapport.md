@@ -14,7 +14,7 @@ Branche `eq/rep-robot`, partie de `eq/rep-textes-0`, intégration fusionnée ava
 Déjà faits : aucun. Points non pris : aucun. Clés i18n orphelines : aucune (aucune clé ajoutée).
 
 ## Tests
-tests: RepRobot*, *AvantDepartTest, *RobotV21Test, *Tour10BenTestTest, *ScenariosRemixTest, *ScenariosRemixDureeTest, *BancSonneV36Test, *V18BenTestTest, *ClassementFauteTest, *RapportZipTest, *RemixParcoursVraieAppliTest
+tests: *RepRobot*, *AvantDepartTest, *RobotV21Test, *Tour10BenTestTest, *ScenariosRemixTest, *ScenariosRemixDureeTest, *BancSonneV36Test, *V18BenTestTest, *ClassementFauteTest, *RapportZipTest, *RemixParcoursVraieAppliTest
 fichiers: app/src/benTest/java/com/pocketstudio/bentest/BenTestActivity.kt, app/src/benTest/java/com/pocketstudio/bentest/Rapport.kt, app/src/benTest/java/com/pocketstudio/bentest/Reprise.kt, app/src/benTest/java/com/pocketstudio/bentest/ScenariosRemix.kt, app/src/benTest/java/com/pocketstudio/bentest/ScenariosRemixMp3.kt, app/src/benTest/java/com/pocketstudio/bentest/ScenariosTour10.kt, app/src/test/java/com/pocketstudio/bentest/RemixParcoursVraieAppliTest.kt, app/src/test/java/com/pocketstudio/bentest/RepRobotBoucleTest.kt, app/src/test/java/com/pocketstudio/bentest/RepRobotPoliceTest.kt, app/src/test/java/com/pocketstudio/bentest/RepRobotRapportTest.kt, app/src/test/java/com/pocketstudio/bentest/RepRobotSonTest.kt
 chemin: BenStudio Test, accueil en police normale | test: RepRobotPoliceTest#theHomeNamesEveryTestThatNeedsTheBigFont
 chemin: BenStudio Test, liste à retester | test: RepRobotPoliceTest#theRetestListNamesTheTickedOnesOnly

@@ -1,9 +1,12 @@
 package com.pocketstudio.app.padlive
 
 import android.app.Application
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -16,6 +19,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.ExportFormat
 import com.pocketstudio.app.projects.CurrentProject
@@ -116,6 +120,7 @@ class RepT17PadliveWordsTest {
             compose.waitForIdle()
             val n = node("padlive_two_takes")!!
             val b = n.boundsInRoot
+            if (!n.layoutInfo.isPlaced) problems += "${l.code}: not shown"
             if (texts(n).any { cut(it) }) problems += "${l.code}: ${words(n)}"
             if (b.bottom > screen.bottom || b.height < n.size.height - 1) problems += "${l.code}: off the screen"
             if (b.bottom > node("padlive_played")!!.boundsInRoot.top + 1) problems += "${l.code}: over the button"
@@ -310,4 +315,90 @@ class RepT17PadliveWordsTest {
     @Test
     @Config(qualifiers = "w780dp-h360dp-land-xxhdpi")
     fun packNamesAreWholeLyingDown() = packNamesAreWhole()
+
+    /** A phone standing up ([width] × [height] dp left to the app) at a large text, and the pads whose name had its room there. */
+    private data class Big(val lang: Lang, val text: Float, val width: Int, val height: Int, val whole: List<Int>)
+
+    private val bigTexts = listOf(
+        Big(Lang.FR, 1.3f, 360, 660, listOf(0, 2, 3, 7, 11)),
+        Big(Lang.EN, 1.3f, 360, 660, listOf(2, 7, 11)),
+        Big(Lang.NL, 1.3f, 360, 708, listOf(2, 7, 11)),
+        Big(Lang.ES, 1.3f, 360, 708, listOf(0, 2, 3, 7, 11)),
+        Big(Lang.PT_BR, 1.3f, 360, 660, listOf(0, 2, 3, 7, 11)),
+        Big(Lang.DE, 1.3f, 360, 708, listOf(2, 7, 11)),
+        Big(Lang.IT, 1.3f, 360, 660, listOf(0, 2, 3, 7, 11)),
+        Big(Lang.PL, 1.3f, 360, 648, listOf(2, 7, 11)),
+        Big(Lang.TR, 1.3f, 360, 660, listOf(0, 2, 3, 7)),
+        Big(Lang.ID, 1.3f, 360, 660, listOf(2, 7, 11)),
+        Big(Lang.AR, 1.3f, 360, 684, listOf(2, 7, 11)),
+        Big(Lang.JA, 1.3f, 360, 720, listOf(0, 2, 3, 7, 11, 12)),
+        Big(Lang.KO, 1.3f, 360, 720, listOf(2, 7)),
+        Big(Lang.ZH_CN, 1.3f, 360, 720, listOf(2, 7)),
+        Big(Lang.FR, 1.5f, 360, 696, listOf(0, 2, 3, 7, 11)),
+        Big(Lang.NL, 1.5f, 360, 744, listOf(2, 7, 11)),
+        Big(Lang.PT_BR, 1.5f, 360, 684, listOf(0, 2, 3, 7, 11)),
+        Big(Lang.PL, 1.5f, 360, 684, listOf(2, 7, 11)),
+        Big(Lang.AR, 1.5f, 360, 768, listOf(2, 7, 11)),
+        Big(Lang.FR, 2.0f, 360, 792, listOf(0, 2, 3, 7, 11)),
+        Big(Lang.NL, 2.0f, 360, 840, listOf(2, 7, 11)),
+        Big(Lang.ES, 2.0f, 411, 816, listOf(2, 7)),
+        Big(Lang.PT_BR, 2.0f, 360, 816, listOf(0, 2, 3, 7, 11)),
+        Big(Lang.PL, 2.0f, 360, 840, listOf(2, 7, 11)),
+        Big(Lang.AR, 2.0f, 411, 864, listOf(7)),
+    )
+
+    /** Pad Live on each of [phones], one after the other: [look] at it. */
+    private fun onEach(phones: List<Big>, look: (Big) -> Unit) {
+        var now by mutableStateOf(phones.first())
+        compose.setContent {
+            I18n.lang = now.lang
+            androidx.compose.runtime.key(now) {
+                val density = androidx.compose.ui.platform.LocalDensity.current.density
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density, now.text),
+                ) {
+                    PocketStudioTheme {
+                        Box(Modifier.requiredSize(now.width.dp, now.height.dp)) { PadLiveScreen(ui(), PadLiveActions(), clockOf = { -1 }, still = true) }
+                    }
+                }
+            }
+        }
+        for (b in phones) {
+            now = b
+            compose.waitForIdle()
+            look(b)
+        }
+    }
+
+    /**
+     * Lot REP-T17-PADLIVE-2: the room kept for the corner's word never cuts a name that is whole without it (« Bucle de … »
+     * twice, the kick and the bass alike). The capture matrix lets Pad Live's « … » pass: only this test sees them.
+     */
+    @Test
+    @Config(qualifiers = "w480dp-h1040dp-port-hdpi")
+    fun aLargeTextLeavesTheNamesWhole() {
+        val problems = ArrayList<String>()
+        onEach(bigTexts) { b ->
+            for (pad in b.whole) {
+                val name = node("padlive_name_$pad")!!
+                if (cut(name)) problems += "${b.lang.code} ${b.text} ${b.width}x${b.height}: ${words(name)}"
+            }
+        }
+        assertTrue("names cut: $problems", problems.isEmpty())
+    }
+
+    /** Lot REP-T17-PADLIVE-2: pads a little lower for the line of both takes, their names stay under the corner's word (Arabic at 150 %). */
+    @Test
+    @Config(qualifiers = "w480dp-h1040dp-port-hdpi")
+    fun aLargeTextKeepsTheNamesUnderTheCornersWord() {
+        val problems = ArrayList<String>()
+        onEach(listOf(Big(Lang.AR, 1.5f, 411, 888, listOf(2, 7)), Big(Lang.AR, 1.5f, 411, 900, listOf(2, 7)))) { b ->
+            for (pad in b.whole) {
+                val name = node("padlive_name_$pad")!!.boundsInRoot
+                val word = node("padlive_word_$pad")!!.boundsInRoot
+                if (name.top < word.bottom - 1.5f) problems += "${b.height} pad $pad: $name over $word"
+            }
+        }
+        assertTrue("names over the corner's word: $problems", problems.isEmpty())
+    }
 }

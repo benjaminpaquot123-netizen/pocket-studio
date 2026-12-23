@@ -93,6 +93,16 @@ class RepAideWordsTest {
         }
     }
 
+    /** T17-127, CI 1235. Acceptance: that bubble is at most 320 characters long, as GlossaryTest asks, in every language. */
+    @Test
+    fun theRemixHelpFitsItsBubbleInEveryLanguage() {
+        val tooLong = Lang.entries.mapNotNull { lang ->
+            I18n.lang = lang
+            Glossary.REMIX.text.takeIf { it.length > 320 }?.let { "$lang ${it.length}: $it" }
+        }
+        assertTrue(tooLong.joinToString("\n"), tooLong.isEmpty())
+    }
+
     /** L-C11. Acceptance: the mode changed, the « Brique » help already on screen follows it. */
     @Test
     fun theBrickHelpOnScreenFollowsTheMode() {

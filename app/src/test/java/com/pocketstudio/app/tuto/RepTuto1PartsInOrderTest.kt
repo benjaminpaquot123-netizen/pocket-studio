@@ -101,7 +101,7 @@ internal class RepTuto1Course(scope: CoroutineScope, style: String, level: TutoL
 @RunWith(RobolectricTestRunner::class)
 class RepTuto1PartsInOrderTest {
     private val scope = MainScope()
-    private val parts = listOf("map_intro", "map_intro2", "map_drop", "map_break", "map_montee", "map_phrases")
+    private val parts = listOf("map_intro", "map_intro2", "map_drop", "map_break", "map_montee", "map_drop2", "map_fin", "map_phrases")
 
     @After
     fun end() = scope.cancel()
@@ -159,7 +159,7 @@ class RepTuto1PartsInOrderTest {
         t.goTo("map_montee"); t.hear()
         t.goTo("map_intro")
         val seen = ArrayList<String>()
-        repeat(5) { seen += t.at; assertEquals(t.at, t.at in listOf("map_intro2", "map_montee"), t.ui.already); t.next() }
+        repeat(7) { seen += t.at; assertEquals(t.at, t.at in listOf("map_intro2", "map_montee"), t.ui.already); t.next() }
         assertEquals(parts.dropLast(1), seen)
         assertTrue(t.ui.progress.done.containsAll(parts.dropLast(1)))
     }

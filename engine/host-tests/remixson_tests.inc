@@ -239,6 +239,30 @@ void cutStemStaysCutAcrossATempoChange() {
     engine.collectGarbage();
 }
 
+// ECOUTE-COPIE: "play" on step 64 of a project at 90 while the copy of a song at 120 is still being
+// made. The app sends the place in the song as it is (8 s, `remixStemStart`); the copy that lands
+// 2 s later plays from the same musical place (10.67 s into it at "play").
+void copyLandsAtThePlaceStartedFrom() {
+    ps::Engine engine(kRate);
+    ps::StemBundle* first = song(30, 110.0f);
+    ps::StemBundle* slower = song(40, 110.0f, first);
+    install(engine, first);
+    engine.post({ps::CommandType::SetTempo, 90.0f});
+    engine.post({ps::CommandType::SetStemStart, 0.0f, 384000});
+    engine.post({ps::CommandType::SetTransport, 1.0f, 0});
+    quietest(engine, kRate / 10);
+    CHECK(std::llabs(engine.stemPosition() - (384000 + int64_t(kRate) / 10)) <= 192);
+    CHECK(quietest(engine, kRate * 19 / 10) > 0.05f);
+    install(engine, slower);
+    CHECK(quietest(engine, kRate) > 0.05f);
+    const long long at = static_cast<long long>(engine.stemPosition());
+    std::printf("  copy landed 2 s after play: position %lld, music at %lld\n", at, 512000LL + 3LL * kRate);
+    CHECK(std::llabs(at - (512000LL + 3LL * kRate)) <= 192);
+    engine.post({ps::CommandType::SetTransport, 0.0f, 0});
+    quietest(engine, 960);
+    engine.collectGarbage();
+}
+
 }  // namespace remixson
 
 #define PS_REMIXSON_TESTS \
@@ -248,4 +272,5 @@ void cutStemStaysCutAcrossATempoChange() {
     {"remixson_finished_song_stays_over_across_tempo", remixson::finishedSongStaysOverAcrossATempoChange}, \
     {"remixson_stopped_song_stays_stopped_across_tempo", remixson::stoppedSongStaysStoppedAcrossATempoChange}, \
     {"remixson_unheard_songs_longer_copy_is_heard", remixson::unheardSongsLongerCopyIsHeard}, \
-    {"remixson_cut_stem_stays_cut_across_tempo", remixson::cutStemStaysCutAcrossATempoChange},
+    {"remixson_cut_stem_stays_cut_across_tempo", remixson::cutStemStaysCutAcrossATempoChange}, \
+    {"remixson_copy_lands_at_the_place_started_from", remixson::copyLandsAtThePlaceStartedFrom},

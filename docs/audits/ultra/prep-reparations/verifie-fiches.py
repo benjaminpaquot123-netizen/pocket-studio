@@ -2,7 +2,8 @@
 """Checks the REP repair cards: python3 docs/audits/ultra/prep-reparations/verifie-fiches.py [cards dir]
 
 Proves that no file sits in two lots of the same wave, that each hot file has one lot per wave
-(one lot at all for the six shared ones), that paths exist, that a card holds in 40 lines, that a
+(one lot at all for the six shared ones, unless the plan's paragraph « Un seul propriétaire pour chaque
+fichier… » names every lot that shares it, with its wave), that paths exist, that a card holds in 40 lines, that a
 defect is in one lot only, that a lot outside the tuto holds no tuto text, that the test classes
 and the pre-flight call named by the card are right, and that the plan (lot, length, price) and the
 cards agree. Prints, for a rolling
@@ -26,7 +27,9 @@ def card(path):
     text = open(path, encoding="utf-8").read()
     name = os.path.basename(path)[:-3]
     wave = re.search(r"Vague (\d)", text)
-    zone = text.split("## Fichiers permis\n", 1)[1].split("## Interdits", 1)[0]
+    # Up to the forbidden ones, whether they have their own heading or follow in the same paragraph (« Interdits : »).
+    _, _, rest = text.partition("## Fichiers permis\n")
+    zone = re.split(r"^## |\bInterdits? ?:", rest, maxsplit=1, flags=re.M)[0]
     old, new = (zone.split("\nNeufs :", 1) + [""])[:2]
     pats = [q for t in re.findall(r"`([^`]+/[^`]+)`", old) for q in braces(t)]
     fresh = [q for t in re.findall(r"`([^`]+/[^`]+)`", new) for q in braces(t)]
@@ -34,7 +37,7 @@ def card(path):
     ids = re.findall(r"^\d+\. \*\*([^*]+)\*\*", text, re.M)
     end = "\n".join(l for l in text.split("\n") if l.startswith(("Fin :", "Puis :", "`scripts/bench/")))
     size = re.search(r"Durée prévue (\d+) min, prix prévu (\d+) \$", text)
-    return dict(name=name, end=end, size=size.groups() if size else None, wave=int(wave[1]) if wave else 0, old=pats, new=fresh, ids=ids,
+    return dict(name=name, titled=rest != "", end=end, size=size.groups() if size else None, wave=int(wave[1]) if wave else 0, old=pats, new=fresh, ids=ids,
                 lines=text.count("\n") + (not text.endswith("\n")))
 
 
@@ -43,6 +46,32 @@ def files(pats):
     for p in pats:
         out |= {os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, p), recursive=True) if os.path.isfile(f)} or {p}
     return out
+
+
+def missing(path, tracked):
+    """What git says of a card's file it no longer has: deleted, renamed (its last name), or never seen; None: it is
+    there. The disk alone does not tell: a copy git has forgotten may still lie there. `tracked`: git's files."""
+    def git(*args):
+        return subprocess.run(["git", "-C", ROOT, "-c", "core.quotePath=false", *args], capture_output=True, text=True).stdout.strip()
+
+    on_disk = os.path.exists(os.path.join(ROOT, path))
+    if os.path.basename(path) in TO_COME or on_disk and (path in tracked or os.path.isdir(os.path.join(ROOT, path))):
+        return None
+    name, last = path, ""
+    while True:
+        gone = git("log", "-1", "--full-history", "--no-renames", "--diff-filter=D", "--format=%h", "HEAD", "--", name)
+        if not gone or name in tracked:
+            break
+        last = gone
+        moves = [l.split("\t") for l in git("show", "-M", "--diff-filter=R", "--name-status", "--format=", gone).split("\n")]
+        to = next((m[2] for m in moves if len(m) == 3 and m[1] == name), None)
+        if not to:
+            return f"fichier supprimé par {gone} {path}" if name == path else \
+                f"fichier renommé en {name}, puis supprimé par {gone} {path}"
+        name = to
+    if name != path:
+        return f"fichier renommé en {name} ({last}) {path}"
+    return None if on_disk else f"fichier introuvable {path}"
 
 
 def shared(a, b):
@@ -54,19 +83,36 @@ def shared(a, b):
     return both
 
 
+def admitted():
+    """{file name: {lot: its wave, or None when not written}}: the sharing the plan writes, in its paragraph on the
+    files everybody touches (« `AppRoot.kt` = T17-REPRISE (1), APPROOT (3) ; … »; « REP- » may be left out)."""
+    doc = open(PLAN, encoding="utf-8").read()
+    para = re.search(r"^Un seul propriétaire pour chaque fichier.*$", doc, re.M)
+    out = {}
+    for names, lots in re.findall(r"((?:`[^`]+`(?:, | et )?)+) = ([^;`]+)", para[0] if para else ""):
+        for lot, wave in re.findall(r"\b([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*)\b(?: \((\d)\))?", lots):
+            for f in re.findall(r"`([^`]+)`", names):
+                known = out.setdefault(os.path.basename(f), {})
+                lot = "REP-" + lot.removeprefix("REP-")
+                known[lot] = int(wave) if wave else known.get(lot)
+    return out
+
+
 def check(folder, plan=True):
     bad = []
-    tree = subprocess.run(["git", "-C", ROOT, "ls-files", "*.kt"], capture_output=True, text=True, check=True).stdout
-    known = {os.path.basename(f)[:-3] for f in tree.split()} | {f[:-3] for f in TO_COME}
+    tree = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"], capture_output=True, text=True, check=True).stdout
+    tracked = set(tree.split("\0")) - {""}
+    known = {os.path.basename(f)[:-3] for f in tracked if f.endswith(".kt")} | {f[:-3] for f in TO_COME}
     cards = [card(p) for p in sorted(glob.glob(os.path.join(folder, "REP-*.md")))]
     for c in cards:
         c["files"] = files(c["old"])
         if c["lines"] > 40:
             bad.append(f"{c['name']} : {c['lines']} lignes")
-        if not c["old"]:
+        if not c["titled"]:
+            bad.append(f"{c['name']} : pas de titre « ## Fichiers permis »")
+        elif not c["old"]:
             bad.append(f"{c['name']} : aucun fichier lu")
-        bad += [f"{c['name']} : fichier introuvable {f}" for f in c["files"]
-                if not os.path.exists(os.path.join(ROOT, f)) and os.path.basename(f) not in TO_COME]
+        bad += [f"{c['name']} : {said}" for f in sorted(c["files"]) if (said := missing(f, tracked))]
         if "TUTO-" not in c["name"]:
             bad += [f"{c['name']} : texte du tuto {f}" for f in sorted(c["files"])
                     if re.search(r"/i18n/[^/]+/tuto[^/]*\.json$|/resources/tutos/", f)]
@@ -85,10 +131,16 @@ def check(folder, plan=True):
             elif both:
                 x, y = sorted((a, b), key=lambda c: c["wave"])
                 order.setdefault(y["name"], {})[x["name"]] = sorted(os.path.basename(f) for f in both)
+    written = admitted()
     for h in HOT:
-        own = [c["name"] for c in cards if any(f.endswith("/" + h) for f in c["files"])]
-        if len(own) > 1:
-            bad.append(f"{h} : {len(own)} lots ({', '.join(own)})")
+        own = [c for c in cards if any(f.endswith("/" + h) for f in c["files"])]
+        lots = written.get(os.path.basename(h), {})
+        stray = [c["name"] for c in own if c["name"] not in lots]
+        if len(own) > 1 and stray:
+            bad.append(f"{h} : {len(own)} lots ({', '.join(c['name'] for c in own)}), non écrit dans le plan : {', '.join(stray)}")
+        elif len(own) > 1:
+            bad += [f"{h} : {c['name']} écrit en vague {lots[c['name']]}, sa fiche dit {c['wave']}" for c in own
+                    if lots[c["name"]] not in (None, c["wave"])]
     for w in {c["wave"] for c in cards}:
         t = [c["name"] for c in cards if c["wave"] == w and "TUTO-" in c["name"]]
         if len(t) > 1:

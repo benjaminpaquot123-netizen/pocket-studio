@@ -30,6 +30,7 @@ import java.io.File
  * Lot C « BenStudio Test final » (promise 2026-12-08, docs/PROMESSES.md): one menu at the entry, the reprise totale's
  * checklist by parts of 50 kept across stops, one « Générer le rapport » at the bottom, v23 and its changelog.
  */
+@com.pocketstudio.app.GardeTransverse
 class RecetteRepriseTest {
     @get:Rule
     val tmp = TemporaryFolder()

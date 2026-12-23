@@ -8,7 +8,7 @@
   "Apple Music (−16)": "Apple Music（−16）",
   "Monte le curseur de ce qui doit s'entendre, baisse ce qui gêne. Sous « Sortie », un mot juge le volume final : « Bien » ou « Fort et propre », c'est prêt à partager ; « Ça sature », baisse la sortie. « Tout remettre à normal » remet les volumes du départ.": "把需要听清的推子推高，把碍事的拉低。“输出”下方的一个词评判最终音量：“不错”或“响亮又干净”表示可以分享了；“爆音了”就把输出调低。“全部恢复正常”恢复最初的音量。",
   "Tout remettre à normal": "全部恢复正常",
-  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », le bouton s'appelle %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "应用把一首歌分成 4 条音轨(鼓、贝斯、人声、其余)。在歌曲下方点「%1$s」（在音色库的「%2$s」下面，按钮叫 %3$s）:挑选片段,放到你的打击垫、Live 或一条音轨上。也可以在 Live 的 Remix 格子里播放段落。",
+  "L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « %1$s » (dans la bibliothèque, sous « %2$s », c'est %3$s) : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live.": "应用把一首歌分成 4 条音轨(鼓、贝斯、人声、其余)。在歌曲下方点「%1$s」（在音色库的「%2$s」下面，按钮叫 %3$s）:挑选片段,放到你的打击垫、Live 或一条音轨上。也可以在 Live 的 Remix 格子里播放段落。",
   "Volume et crête : en cours de mesure, attends un instant": "音量和峰值：正在测量，请稍等",
   "%s LUFS · crête en cours de mesure : attends un instant": "%s LUFS · 正在测量峰值：请稍等",
   "Ouvrir l'écran du réglage": "打开该设置的界面",

@@ -178,10 +178,10 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         if (say) vm.liveRemixSays(tr("%1\$s dans la case Remix de la brique %2\$s.", com.pocketstudio.model.DefaultNames.shownSample(name), Scene.NAMES.getOrElse(scene) { "?" }))
     }
 
-    /** Brick [scene]'s cell plays the whole song again (one undo step). */
+    /** Brick [scene]'s cell plays the whole song again (one undo step); the brick stays, even made by its passage. */
     fun clear(scene: Int) {
         val cell = vm.project.value.remix.cell(scene) ?: return
-        vm.session.edit { q -> withoutBrickFor(q, scene, cell.name).copy(remix = q.remix.withCell(scene, null)) }
+        vm.session.edit { q -> withSongFor(q, scene, cell.name, nameOf(RemixCell.WHOLE, q)).copy(remix = q.remix.withCell(scene, null)) }
         push(vm.project.value)
         vm.liveRemixPushed()
     }
@@ -201,11 +201,11 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         fun withBrickFor(p: Project, scene: Int, name: String): Project {
             if (scene !in 0 until Scene.MAX) return p
             val all = p.allScenes
-            val grown = all + List((scene + 1 - all.size).coerceAtLeast(0)) { Scene() }
+            val grown = grownTo(p, scene)
             val brick = grown[scene]
-            val label = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)
-            // The brick being edited is never tidied away: it keeps its own (blank) name.
-            val toName = scene != p.scene && brick.isEmpty && brick.label.isBlank()
+            val label = labelOf(name)
+            // The brick being edited too (V1-003): it is tidied away as soon as another one is opened. Brick A never is.
+            val toName = (scene > 0 || scene != p.scene) && brick.isEmpty && brick.label.isBlank()
             if (grown.size == all.size && !toName) return p
             val named = if (toName) grown.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s } else grown
             return p.copy(scenes = named)
@@ -221,13 +221,28 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
             return "${StemRouting.stemLabel(cell.stem)}${number?.let { " $it" } ?: ""} · ${cell.bars}"
         }
 
-        /** [withBrickFor] undone when brick [scene]'s cell goes: its name, when it is still the passage's and the brick is empty. */
-        fun withoutBrickFor(p: Project, scene: Int, name: String): Project {
-            val brick = p.allScenes.getOrNull(scene) ?: return p
-            val label = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)
-            if (!brick.isEmpty || brick.label != label) return p
-            return p.copy(scenes = p.allScenes.mapIndexed { i, s -> if (i == scene) s.copy(label = "") else s })
+        /**
+         * REP-V1-GRAVES (V1-003): brick [scene], whose cell's passage [name] goes, takes the [song]'s name when it is
+         * empty and had only the passage's (or none, the brick being edited). With no name it would be tidied away and
+         * its cell, given the whole song, would read « vide » and not launch. A row whose brick was already tidied away
+         * (a project saved so) gets it back. Brick A is always there: it just loses the passage's name.
+         */
+        fun withSongFor(p: Project, scene: Int, name: String, song: String): Project {
+            if (scene !in 0 until Scene.MAX) return p
+            val all = grownTo(p, scene)
+            val brick = all[scene]
+            if (!brick.isEmpty || (brick.label.isNotBlank() && brick.label != labelOf(name))) return p
+            val label = if (scene > 0) labelOf(song) else ""
+            if (brick.label == label) return p
+            return p.copy(scenes = all.mapIndexed { i, s -> if (i == scene) s.copy(label = label) else s })
         }
+
+        /** [p]'s bricks, with empty ones added until brick [scene] exists. */
+        private fun grownTo(p: Project, scene: Int): List<Scene> =
+            p.allScenes.let { all -> all + List((scene + 1 - all.size).coerceAtLeast(0)) { Scene() } }
+
+        /** [name] as a brick's name: one line, not too long. */
+        private fun labelOf(name: String) = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)
 
         /** Fades at the passage's ends, so its loop goes round without a click (ms). */
         const val FADE_IN_MS = 3

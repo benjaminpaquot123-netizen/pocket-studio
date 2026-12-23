@@ -1207,13 +1207,23 @@ private fun StepGrid(
                             }
                         }
                         if (isBeat) {
+                            val beatStyle = MaterialTheme.typography.labelSmall
+                            // Packet 47: on a cell drawn dotted (its colour, its amber ring) the grey was 3.6:1.
+                            val onDots = velocity == null && tutoLeft.isNotEmpty() && step in tutoLeft
                             Text(
                                 "${(step % per) / 4 + 1}",
-                                style = MaterialTheme.typography.labelSmall,
+                                // Beside the cell's number (tutorial), the beat's keeps to its half of the cell.
+                                style = if (tutoActive) cellSized(beatStyle) else beatStyle,
                                 // Over a hit's colour, dark ink (grey there was 1.0 to 1.5:1).
-                                color = if (velocity != null) Color(0xFF1E2023) else Neon.TextSecondary,
-                                modifier = Modifier.padding(bottom = 2.dp),
+                                color = if (velocity != null) Color(0xFF1E2023) else if (onDots) Neon.TextPrimary else Neon.TextSecondary,
+                                modifier = Modifier.padding(bottom = 2.dp).then(
+                                    if (onDots) Modifier.background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(4.dp)).padding(horizontal = 2.dp) else Modifier,
+                                ),
                             )
+                        }
+                        // Lot REP-TUTO-3, T17-143: a tutorial's words name cells (« cases 12 et 16 »): each shows its number, but where the hit has a mark of its own (pan, pitch, chance, roll, triplet, over all its cells). TalkBack has it already.
+                        if (tutoActive && ownerHit == null && hit?.pan.let { it == null || it == 0f } && (hit?.pitch ?: 0) == 0 && (hit?.chance ?: 100) >= 100 && (hit?.repeats ?: 1) <= 1) {
+                            CellNumber(step % per, startMark = rtl && !roomForTheMark, onHit = velocity != null, dotted = tutoLeft.isNotEmpty() && step in tutoLeft, Modifier.align(androidx.compose.ui.AbsoluteAlignment.TopLeft).testTag("cell_no_$step"))
                         }
                         if (erasing) com.pocketstudio.app.tuto.TutoEraseCell()
                         if (rollStep == step && hit != null) {
@@ -1798,6 +1808,34 @@ internal fun panLabel(pan: Float): String = when {
     pan < -0.05f -> tr("G %d", (-pan * 100).roundToInt())
     pan > 0.05f -> tr("D %d", (pan * 100).roundToInt())
     else -> tr("Centre")
+}
+
+/** [style] held to a grid's cell: two numbers, one over the other, stay apart in the largest type. */
+@Composable
+private fun cellSized(style: androidx.compose.ui.text.TextStyle): androidx.compose.ui.text.TextStyle {
+    val cap = with(androidx.compose.ui.platform.LocalDensity.current) { 13.dp.toSp() }
+    return if (style.fontSize.value > cap.value) style.copy(fontSize = cap, lineHeight = cap) else style
+}
+
+/**
+ * Lot REP-TUTO-3: the number of a grid's cell in its top left corner while a tutorial runs, never larger than the cell
+ * can hold. TUTOA-20: with [startMark] (Arabic in large type, no room for « 1 → » over the grid) the first says it.
+ */
+@Composable
+private fun CellNumber(index: Int, startMark: Boolean, onHit: Boolean, dotted: Boolean, modifier: Modifier) {
+    val start = startMark && index == 0
+    Text(
+        if (start) "1 →" else "${index + 1}",
+        style = cellSized(MaterialTheme.typography.labelSmall).copy(textDirection = androidx.compose.ui.text.style.TextDirection.Ltr),
+        fontWeight = if (start) FontWeight.Bold else null,
+        // Packet 47: strokes this thin lose half their contrast on the screen, the secondary grey fell under 4.5:1.
+        color = Neon.TextPrimary,
+        maxLines = 1, softWrap = false,
+        modifier = modifier.padding(start = 4.dp, top = 5.dp)
+            // Its own dark backing over a hit, as the pan and pitch mark, and over a dotted cell (its colour, its amber ring).
+            .then(if (onHit || dotted) Modifier.background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(4.dp)) else Modifier)
+            .padding(horizontal = 2.dp),
+    )
 }
 
 /**

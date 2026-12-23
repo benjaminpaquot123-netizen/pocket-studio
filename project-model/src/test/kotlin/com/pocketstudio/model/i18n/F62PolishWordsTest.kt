@@ -30,11 +30,11 @@ class F62PolishWordsTest {
         assertTrue("help « $body » names « ${pl["Cases"]} »", body.contains("„${pl["Cases"]} − +”"))
     }
 
-    /** LP-19: the Live recording hint in whole words, no lone « M ». */
+    /** LP-19: the Live recording hint in whole words: the button « M » is named with what it does, never alone. */
     @Test
     fun recordingHintHasNoAbbreviation() {
-        val v = pl.getValue("Pads enregistrés, pas M : pour un break, utilise ■.")
-        assertFalse("« $v » keeps a lone M", Regex("""(?<!\p{L})M(?!\p{L})""").containsMatchIn(v))
+        val v = pl.getValue("Enregistré sans le bouton M (muet). Break : ■.")
+        assertFalse("« $v » keeps a lone M", Regex("""(?<!\p{L})M(?!\p{L})(?! \(\p{L}{3,}\))""").containsMatchIn(v))
         assertTrue("« $v » says what is not recorded", v.contains("wycisz"))
     }
 

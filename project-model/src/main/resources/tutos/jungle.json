@@ -323,7 +323,7 @@
           "text": "Écoute l'Intro : la batterie et la basse, presque seules.",
           "why": "Dans la jungle, les premières mesures, c'est la batterie et la basse : le DJ cale son mix dessus.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:kick,snare,hat,open_hat,bass"
         },
         {
           "id": "map_drop",

@@ -1094,7 +1094,8 @@ private fun SectionRow(section: IntRange, scene: Int, ui: SessionScreenUi, actio
             Modifier.weight(1f).heightIn(min = 56.dp).clip(shape)
                 .clickable(role = Role.Button, onClickLabel = if (open) tr("Cacher les bouts") else tr("Voir les bouts"), onClick = toggle)
                 .padding(start = 8.dp, end = 6.dp)
-                .testTag("song_section_open_${section.first}"),
+                // T12-20-SUITE: the Guide's « touche une partie » lights this line when the parts are folded.
+                .spot("song_section_open_${section.first}").testTag("song_section_open_${section.first}"),
             verticalArrangement = Arrangement.Center,
         ) {
             // SEA-07 (MORCEAU-7): as a part's row, the name on one line (« F · Ritornello » broke in two at 200 %).

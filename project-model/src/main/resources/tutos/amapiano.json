@@ -252,7 +252,7 @@
           "id": "map_intro",
           "text": "Écoute l'Intro : le shaker, les « toc » et le piano, sans kick.",
           "check": "listen",
-          "listen": "part:Intro"
+          "listen": "parts:hat,perc,pad"
         },
         {
           "id": "map_groove",
@@ -332,7 +332,7 @@
         },
         {
           "id": "make_fin",
-          "text": "À toi : crée la Fin : le kick et les percussions, sans log drum.",
+          "text": "À toi : crée la Fin : le kick, le shaker, le clap et les percussions, sans log drum.",
           "check": "part:Fin:less+nobass",
           "spot": "song.parts",
           "keep": "kick,hat,clap,perc",

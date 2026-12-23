@@ -9,6 +9,7 @@ import org.junit.Test
  * A tutorial panel left open, a notice or the cut screen left from an earlier step, a song measured before its stems were
  * in memory, a pad that waits for the transport: each scenario must start clean and listen only when it can hear.
  */
+@com.pocketstudio.app.GardeTransverse
 class RemixBancV374Test {
     private fun ops(s: Scenarios.Scenario) = s.geste.orEmpty().removePrefix(ScenariosRemix.PREFIXE).split(';').filter { it.isNotBlank() }
 

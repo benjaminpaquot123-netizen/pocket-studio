@@ -289,9 +289,14 @@ git branch -q -D cote
 wipe
 lot un "$now" src/un.txt
 lot deux "$now" src/deux.txt
-for side in ici la; do
-  git checkout -q -b "$side" fx-int; sed -i "10s/\$/ $side/;30s/\$/ $side/" src/i18n.txt; git add src/i18n.txt; git commit -q -m "$side"
-done
+sides() { # two branches that change the same two lines of src/i18n.txt
+  local side
+  for side in ici la; do
+    git checkout -q -b "$side" fx-int; sed -i "10s/\$/ $side/;30s/\$/ $side/" src/i18n.txt; git add src/i18n.txt; git commit -q -m "$side"
+  done
+  git checkout -q fx-int
+}
+sides
 settle() { # <zone> <side kept> <other side>: this lot holds a copy of both sides, merged, and keeps the first one
   git checkout -q "eq/tour-9-$1"; git cherry-pick "$2" > /dev/null 2>&1; git commit -q --amend -m "$2 in $1"
   git branch -q -D autre 2> /dev/null; git checkout -q -b autre fx-int; git cherry-pick "$3" > /dev/null 2>&1; git commit -q --amend -m "$3 for $1"
@@ -301,6 +306,38 @@ settle() { # <zone> <side kept> <other side>: this lot holds a copy of both side
 settle un ici la
 settle deux la ici
 check "copie: two merges that settle one conflict each its own way: refused" 1 "« src/i18n.txt »" tour-9
+git branch -q -D ici la autre
+# A copy the other lot has undone is no longer held by it.
+wipe
+lot zones "$now" src/un.txt
+edit zones 5
+copy un zones
+copy deux zones
+git branch -q -D eq/tour-9-zones
+git checkout -q eq/tour-9-deux; git revert --no-edit HEAD > /dev/null 2>&1; git checkout -q fx-int
+edit deux 5
+check "copie: one lot undoes the copy and changes the same line its own way: refused" 1 "« src/i18n.txt »" tour-9
+# When the tool cannot work the changes out (a full disk, a git that stops), it never accepts.
+wipe
+lot un "$now" src/a.txt
+lot deux "$now" src/a.txt
+fake="$(mktemp -d)"
+for lost in names touched changes; do
+  printf '#!/bin/sh\nd="$(%s "$@")"; mkdir "$d/%s"; echo "$d"\n' "$(command -v mktemp)" "$lost" > "$fake/mktemp"; chmod +x "$fake/mktemp"
+  PATH="$fake:$PATH" check "copie: the list « $lost » cannot be written: not accepted" 2 "impossible de comparer" tour-9
+done
+rm "$fake/mktemp"
+printf '#!/bin/sh\n[ "$1" != patch-id ] || { cat > /dev/null; exit 1; }\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
+PATH="$fake:$PATH" check "copie: git patch-id fails: not accepted" 2 "impossible de comparer" tour-9
+rm -rf "$fake"
+# Two merges that settle one conflict the same way leave the same file: nothing to wait for.
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+sides
+settle un ici la
+settle deux ici la
+check "copie: two merges that settle one conflict the same way: accepted" 0 "aucun fichier commun" tour-9
 git branch -q -D ici la autre
 # A copy held through the lot below: the stacked lot carries it as well.
 wipe

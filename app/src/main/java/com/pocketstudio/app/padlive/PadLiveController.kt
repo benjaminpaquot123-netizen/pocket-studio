@@ -242,10 +242,15 @@ class PadLiveController(private val vm: RhythmViewModel) {
         vm.session.editQuietly { it.copy(padLive = it.padLive.copy(page = p)) }
     }
 
-    /** The name being typed for pad [pad]'s sound [file]: the one it [had] before, the [last] one typed. */
-    private class Typing(val pad: Int, val file: String, val had: String, val last: String)
+    /** The name field of pad [pad]'s sound [file] is open: the name it [had] then. */
+    private class Typing(val pad: Int, val file: String, val had: String)
 
     private var typing: Typing? = null
+
+    /** The name field of pad [pad] opens: left empty, the pad takes back the name it has now. */
+    fun nameOpen(pad: Int) {
+        typing = vm.project.value.live.at(pad)?.let { Typing(pad, it.file, it.name) }
+    }
 
     /** The name field is closed: what is typed next starts from the name the pad has then. */
     fun nameDone() {
@@ -253,14 +258,13 @@ class PadLiveController(private val vm: RhythmViewModel) {
     }
 
     /**
-     * LP-34: pad [pad] named [name]; none: it takes back the one it had before the typing (C18-live-60: wiped letter
+     * LP-34: pad [pad] named [name]; none: it takes back the one it had when its field opened ([nameOpen]; C18-live-60: wiped letter
      * by letter, it kept the first letter). What is typed makes one undo step.
      */
     fun rename(pad: Int, name: String) {
         val clip = vm.project.value.live.at(pad) ?: return
-        val had = typing?.takeIf { it.pad == pad && it.file == clip.file && it.last == clip.name }?.had ?: clip.name
+        val had = typing?.takeIf { it.pad == pad && it.file == clip.file }?.had ?: clip.name
         val kept = name.trim().take(PAD_NAME_MAX).ifEmpty { had }
-        typing = Typing(pad, clip.file, had, kept)
         if (clip.name == kept) return
         vm.editLive(pad, "padlive-name-$pad") { it.copy(name = kept) }
     }

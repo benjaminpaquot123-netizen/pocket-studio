@@ -129,7 +129,63 @@ class C18t26PadsTest {
     @Test
     fun aNameWipedLetterByLetterStays() {
         val vm = live(pads = arrayOf(0 to LiveClip("a.wav", "Kick", 1, oneShot = true)))
+        vm.padLive.nameOpen(0)
         listOf("Kic", "Ki", "K", "").forEach { vm.padLive.rename(0, it) }
         assertEquals("Kick", vm.project.value.live.at(0)?.name)
+    }
+
+    /** A name typed and its field closed: wiped later, the pad keeps that one, not the older one. */
+    @Test
+    fun aNameTypedBeforeIsTheOneKept() {
+        val vm = live(pads = arrayOf(0 to LiveClip("a.wav", "Kick", 1, oneShot = true)))
+        vm.padLive.nameOpen(0)
+        vm.padLive.rename(0, "Boum")
+        vm.padLive.nameDone()
+        vm.padLive.nameOpen(0)
+        listOf("Bou", "").forEach { vm.padLive.rename(0, it) }
+        assertEquals("Boum", vm.project.value.live.at(0)?.name)
+    }
+
+    /** « Coup » → « Tenir » → « Boucle »: a bar, as straight to « Boucle »; a loop through all three modes keeps its length. */
+    @Test
+    fun aHitGoesThroughHeldToABar() {
+        val vm = live(beats = 3, pads = arrayOf(0 to LiveClip("a.wav", "Coup", 1, oneShot = true), 1 to LiveClip("b.wav", "Boucle", 6)))
+        for (mode in listOf(com.pocketstudio.model.PadMode.HOLD, com.pocketstudio.model.PadMode.SHOT, com.pocketstudio.model.PadMode.HOLD, com.pocketstudio.model.PadMode.LOOP)) {
+            vm.padLive.setMode(0, mode)
+            vm.padLive.setMode(1, mode)
+        }
+        assertEquals("the hit", 3, vm.project.value.live.at(0)?.beats)
+        assertEquals("the loop", 6, vm.project.value.live.at(1)?.beats)
+    }
+
+    /** Pad Live closed while the controller's pad is held: let go, the pad stops all the same. */
+    @Test
+    fun aMidiPadHeldWhilePadLiveClosesStops() {
+        val vm = live(pads = arrayOf(0 to LiveClip("a.wav", "Un", 4, hold = true)))
+        val sent = ArrayList<Int>()
+        vm.padLive.toggleForTest = { sent += it }
+        vm.padLive.shown = true
+        assertTrue(vm.padLive.midi(com.pocketstudio.app.midi.MidiCommand.Pad(0, 1f)))
+        vm.livePadsSoundingForTest = setOf(0)
+        vm.padLive.shown = false
+        assertTrue("let go here", vm.padLive.midi(com.pocketstudio.app.midi.MidiCommand.PadUp(0)))
+        assertEquals("on, then off", listOf(0, 0), sent)
+        assertTrue("another one is not Pad Live's", !vm.padLive.midi(com.pocketstudio.app.midi.MidiCommand.PadUp(1)))
+    }
+
+    /** A page's own pack that fails is told once and not tried for ever; read, the word goes. */
+    @Test
+    fun aPageWhosePackFailsIsNotAskedForEver() {
+        val vm = live()
+        var made = 0
+        vm.padLive.makerForTest = PackMaker { _, _, _ -> made++; error("no space left") }
+        vm.padLive.setPage(1)
+        vm.padLive.fillShownPage { emptyMap() }
+        vm.padLive.fillShownPage { emptyMap() }
+        settle()
+        assertTrue("made $made times", made in 1..2)
+        assertNotNull(vm.padLive.said.value)
+        vm.padLive.saidShown()
+        assertEquals(null, vm.padLive.said.value)
     }
 }

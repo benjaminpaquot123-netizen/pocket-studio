@@ -161,7 +161,8 @@ class PadLiveActions(
     val setBeats: (pad: Int, Int) -> Unit = { _, _ -> },
     /** LP-34: the pad's own name (a take renamed). */
     val setName: (pad: Int, String) -> Unit = { _, _ -> },
-    /** The name field is closed. */
+    /** The name field of a pad opens, then closes. */
+    val nameOpen: (pad: Int) -> Unit = {},
     val nameDone: () -> Unit = {},
     val setGain: (pad: Int, Float) -> Unit = { _, _ -> },
     val clear: (pad: Int) -> Unit = {},
@@ -832,7 +833,7 @@ private fun PadLiveBarHelp(played: Boolean) {
         com.pocketstudio.ui.Help(
             tr("Pad Live"),
             // Lot F44, LP-48: what ▶ starts, first.
-            tr("▶ : lance la musique du projet et, si aucun pad ne joue, la première ligne qui a une boucle. ■ arrête tout.") + "\n\n" +
+            tr("▶ : lance la musique du projet et, s'il n'y a pas de pads allumés, la première ligne qui a une boucle. ■ arrête tout.") + "\n\n" +
                 tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text +
                 if (played) "\n\n" + mine.term + " : " + mine.text else "",
         ),

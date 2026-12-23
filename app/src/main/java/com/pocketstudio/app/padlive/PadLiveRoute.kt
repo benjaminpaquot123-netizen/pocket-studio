@@ -147,6 +147,7 @@ fun PadLiveRoute(
                     setGroup = vm.padLive::setGroup,
                     setBeats = vm::setLiveBeats,
                     setName = vm.padLive::rename,
+                    nameOpen = vm.padLive::nameOpen,
                     nameDone = vm.padLive::nameDone,
                     setGain = vm::setLiveGain,
                     clear = vm::clearLive,

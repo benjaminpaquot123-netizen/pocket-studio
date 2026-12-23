@@ -64,6 +64,20 @@ class C18t46ChipTest {
 
     @Test fun theChipCoversNothingOnANarrowPhone() = coversNothing(640, 1f, 360)
 
+    /** V1-044: where the curve itself is under the fold, the chip stays in the column: off the menus, and off the parts. */
+    private fun coversNoMenu(scale: Float) {
+        show(8, 640, scale, 360)
+        if (!there("scroll_hint")) return
+        val chip = box("scroll_hint")
+        for (tag in listOf("cut_auto", "cut_magnet", "cut_undo") + (0..3).map { "cut_stem_$it" }) {
+            if (there(tag)) assertTrue("360 × 640 dp × $scale: the chip $chip covers $tag ${seen(tag)}", seen(tag).isEmpty || !chip.overlaps(seen(tag)))
+        }
+    }
+
+    @Test fun theChipCoversNoMenuInVeryLargeText() = coversNoMenu(1.5f)
+
+    @Test fun theChipCoversNoMenuInTheLargestText() = coversNoMenu(2f)
+
     /** V1-232: « La puce « ↓ » annonce exactement le nombre de bouts encore cachés sous l'écran. » */
     private fun counts(pieces: Int, height: Int, scale: Float) {
         show(pieces, height, scale)

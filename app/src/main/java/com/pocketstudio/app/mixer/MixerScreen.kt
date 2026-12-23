@@ -253,12 +253,17 @@ fun MixerScreen(
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { PlayedCurves.ui = null } }
     val automationCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val masterCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val gainCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val busesCard = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val exportTitle = androidx.compose.runtime.remember { WholeTitle() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     androidx.compose.runtime.LaunchedEffect(focus) {
         when (focus) {
-            Where.Master -> masterCard.bringIntoView()
+            // V1-122: the volume is in the card above. A remix's stems part the two: its master's effects, if any, come first.
+            Where.Master -> {
+                masterCard.bringIntoView()
+                if (songTracks == null || master.none { it.effect != com.pocketstudio.model.EffectType.NONE }) gainCard.bringIntoView()
+            }
             Where.Buses -> busesCard.bringIntoView()
             // Tour 9, T35: brought in by its foot, the card left « Avancé » cut in half under the tempo bar.
             Where.Export -> { exportCard.bringIntoView(); exportTitle.reveal() }
@@ -325,7 +330,7 @@ fun MixerScreen(
         )
         // V1-122: the master's volume in sight as the Mix opens; a remix's stems are long, it comes before them.
         val gain: @Composable () -> Unit = {
-            if (oneColumn) NeonCard(accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) { MasterGain(masterDb, actions.setMasterDb) }
+            if (oneColumn) NeonCard(Modifier.bringIntoViewRequester(gainCard), accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) { MasterGain(masterDb, actions.setMasterDb) }
         }
         if (songTracks != null) gain()
         songTracks?.invoke()
@@ -348,9 +353,10 @@ fun MixerScreen(
             MasterLoudnessPanel(loudness, target, freeLufs, styleLufs, actions.chooseTarget, styleName) {
                 (automation.playStep?.invoke() ?: -1) >= 0 || (automation.playSongStep?.invoke() ?: -1) >= 0
             }
+            val swaps = androidx.compose.runtime.remember { SlotSwaps() }
             val pro = actions.pro.copy(
                 wake = { slot -> actions.setInsertBypass(MASTER_CHANNEL, slot, false) },
-                move = { from, to -> actions.moveInsert(MASTER_CHANNEL, from, to) },
+                move = { from, to -> actions.moveInsert(MASTER_CHANNEL, from, to); swaps.follow(from, to) },
             )
             MasterProPanel(pro) { meters().getOrElse(LIMITER_METER) { 1f } }
             var open by rememberSaveable { mutableStateOf(false) }
@@ -358,7 +364,7 @@ fun MixerScreen(
             val tutoAsks = com.pocketstudio.app.tuto.TutoHints.masterEffects
             androidx.compose.runtime.LaunchedEffect(tutoAsks) { if (tutoAsks) open = true }
             EffectsToggle(effectsSummary(master), open, Modifier.testTag("master_effects")) { open = !open }
-            if (open) InsertChain(MASTER_CHANNEL, master, actions)
+            if (open) InsertChain(MASTER_CHANNEL, master, actions, swaps = swaps)
             FilterChip(selected = analyserOpen, onClick = { setAnalyser(!analyserOpen) }, label = { Text(tr("Analyseur de spectre")) },
                 modifier = Modifier.testTag("analyser"))
             if (analyserOpen) com.pocketstudio.app.analysis.SpectrumView(spectrum)

@@ -183,13 +183,18 @@ class CpuBusyWatch {
 @Composable
 private fun groupColour(group: EffectGroup): Color = Neon.Cyan
 
+/** Two effects of a chain swapped from outside it (« Mettre la chaîne pro »): the open chain follows, its knobs stay the same effect's. */
+class SlotSwaps {
+    internal var follow: (from: Int, to: Int) -> Unit = { _, _ -> }
+}
+
 /**
  * The effects of a strip in the order the sound goes through them. Each one: tap to shape it,
  * switch it off and on (kept with its settings), move it up or down, remove it. Below,
  * « + Ajouter un effet » opens every effect by family; the list stays open to add several in a row.
  */
 @Composable
-fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: Boolean = false) {
+fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: Boolean = false, swaps: SlotSwaps? = null) {
     // Chantier 8: « Voir le réglage » on an effect's knob opens that effect.
     val spot = LocalControlSpot.current?.takeIf { it.kind == com.pocketstudio.model.AutoTarget.INSERT_PARAM && it.ch == ch }?.slot ?: -1
     var open by rememberSaveable(ch) { mutableIntStateOf(spot) }
@@ -198,10 +203,15 @@ fun InsertChain(ch: Int, inserts: List<Insert>, actions: MixerActions, alsoSet: 
     var added by remember(ch) { mutableIntStateOf(-1) }
     val used = inserts.indices.filter { inserts[it].effect != EffectType.NONE }
     // C18-morceau-23: the open effect stays the open one when it, or the one beside it, moves (its slot changes, not the effect).
+    val follow = { from: Int, to: Int -> open = when (open) { from -> to; to -> from; else -> open } }
     val moving = actions.copy(moveInsert = { c, from, to ->
         actions.moveInsert(c, from, to)
-        open = when (open) { from -> to; to -> from; else -> open }
+        follow(from, to)
     })
+    if (swaps != null) androidx.compose.runtime.DisposableEffect(swaps, ch) {
+        swaps.follow = follow
+        onDispose { swaps.follow = { _, _ -> } }
+    }
     val busy by actions.cpuBusy.collectAsState()
     val labels by actions.scenes.collectAsState()
     // C8: only the parts the song plays are offered (a part taken out of the song is not).

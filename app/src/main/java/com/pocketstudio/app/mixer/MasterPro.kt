@@ -144,30 +144,29 @@ class MasterProController(
         wake: ((slot: Int) -> Unit)? = null,
         move: ((from: Int, to: Int) -> Unit)? = null,
     ) {
-        val master = project.value.mixer.master
-        // Where each stage already there stands, the one that plays first.
-        val at = CHAIN.mapNotNull { stage -> stageSlot(master, stage)?.let { stage to it } }.toMap().toMutableMap()
-        at.values.filter { master[it].bypass }.forEach { s -> if (wake != null) wake(s) else setInsertType(Mixer.MASTER, s, master[s].effect) }
-        val free = master.indices.filter { master[it].effect == EffectType.NONE }
-        val missing = CHAIN.filter { it !in at }.take(free.size)
-        val turns = (at.values + free.take(missing.size)).sorted()
-        val types = master.map { it.effect }.toMutableList()
-        val chain = CHAIN.filter { it in at || it in missing }.zip(turns)
-        for ((stage, to) in chain) {
-            val from = at[stage] ?: continue
-            if (from == to) continue
-            val here = types[from]
-            val there = types[to]
-            if (move != null) move(from, to) else {
-                setInsertType(Mixer.MASTER, from, there)
-                setInsertType(Mixer.MASTER, to, here)
-            }
-            types[from] = there
-            types[to] = here
-            at.entries.firstOrNull { it.value == to }?.setValue(from)
-            at[stage] = to
+        val now = project.value.mixer.master.toMutableList()
+        CHAIN.mapNotNull { stageSlot(now, it) }.filter { now[it].bypass }.forEach { s ->
+            if (wake != null) wake(s) else setInsertType(Mixer.MASTER, s, now[s].effect)
+            now[s] = now[s].copy(bypass = false)
         }
-        for ((stage, slot) in chain) if (stage in missing) setInsertType(Mixer.MASTER, slot, stage)
+        val free = now.indices.filter { now[it].effect == EffectType.NONE }
+        CHAIN.filter { stageSlot(now, it) == null }.zip(free).forEach { (stage, slot) ->
+            setInsertType(Mixer.MASTER, slot, stage)
+            now[slot] = Insert.of(stage)
+        }
+        // The first stage out of its turn is put there, until none is (one there twice counts where it plays first).
+        repeat(CHAIN.size) {
+            val at = CHAIN.mapNotNull { stageSlot(now, it) }
+            val turns = at.sorted()
+            val i = at.indices.firstOrNull { at[it] != turns[it] } ?: return@repeat
+            val from = at[i]
+            val to = turns[i]
+            if (move != null) move(from, to) else {
+                setInsertType(Mixer.MASTER, from, now[to].effect)
+                setInsertType(Mixer.MASTER, to, now[from].effect)
+            }
+            now[from] = now[to].also { now[to] = now[from] }
+        }
         if (project.value.mixer.monoBassHz <= 0f) setMonoBass(DEFAULT_MONO_BASS)
     }
 
@@ -322,6 +321,10 @@ class MasterProController(
         /** [stage] is on the master and works. */
         fun inPlace(master: List<Insert>, stage: EffectType): Boolean = stageSlot(master, stage)?.let { !master[it].bypass } == true
 
+        /** A stage is not on the master, and every slot is taken: the button cannot put it in. */
+        fun noRoom(master: List<Insert>): Boolean =
+            master.none { it.effect == EffectType.NONE } && CHAIN.any { stageSlot(master, it) == null }
+
         /** [CHAIN] as it is listed: the stages in place in the order they play, an absent one at its own turn. */
         fun shownChain(master: List<Insert>): List<EffectType> {
             val playing = CHAIN.filter { inPlace(master, it) }.sortedBy { stageSlot(master, it) }.iterator()
@@ -427,6 +430,9 @@ internal fun MasterProPanel(pro: MasterPro?, master: List<Insert>, monoBassHz: F
         if (shown == MasterProController.CHAIN && shown.all { MasterProController.inPlace(master, it) }) {
             Text(tr("La chaîne pro est en place."), style = small, color = Neon.Acid,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("pro_chain_state"))
+        } else if (MasterProController.noRoom(master)) {
+            Text(tr("Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière."), style = small, color = Neon.Amber,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("pro_chain_full"))
         }
         // 3. A/B and the reference at the same loudness.
         com.pocketstudio.ui.WithHelp(

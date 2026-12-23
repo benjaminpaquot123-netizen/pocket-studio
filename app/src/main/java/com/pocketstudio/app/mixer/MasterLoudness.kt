@@ -347,6 +347,13 @@ internal fun durationText(seconds: Double): String {
 }
 
 /**
+ * The file was written without the limiter. Its bits say it, not the chip, which may be touched after the export:
+ * a WAV is in 32-bit float for that reason alone, unless its bits were picked by hand (then the chip is all there is).
+ */
+private fun madeWithoutLimiter(export: ExportUi): Boolean =
+    export.writtenFormat == com.pocketstudio.app.rhythm.ExportFormat.Wav && (if (export.pro.bits == null) export.writtenBits == 32 else export.noLimiter)
+
+/**
  * The end of an export (the mix; not separate tracks), in plain words (phase 38): « Prêt à
  * partager » or what to fix, its length, how loud it is, its peak (checked again after the M4A's
  * compression), the format; the pro readings under it.
@@ -356,7 +363,7 @@ internal fun ExportReportLine(export: ExportUi) {
     if (export.loudness == null) return
     val summary = export.summary ?: return
     // V1-146: « Sans limiteur (pour le mastering) » makes a WAV under the target on purpose: no gap, no amber line.
-    val limited = !export.noLimiter || export.writtenFormat != com.pocketstudio.app.rhythm.ExportFormat.Wav
+    val limited = !madeWithoutLimiter(export)
     val kept = !limited && summary.keepsPeaks
     // Audit ultra round 2 (n° 9, seat A d): never a green « Prêt » above a gap from the target, and the level
     // said against the target it aimed at (a club export read « comme la musique en streaming »).

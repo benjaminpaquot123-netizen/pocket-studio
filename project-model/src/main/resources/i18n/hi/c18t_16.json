@@ -5,5 +5,6 @@
   "Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.": "पूरे गाने पर हर बीट की एक वैल्यू; ये एक पॉइंट से दूसरे तक ग्लाइड करती है।",
   "La chaîne pro est en place.": "प्रो चेन लगी है।",
   "Prêt pour le mastering : moins fort, c'est normal sans limiteur": "mastering के लिए तैयार: आवाज़ धीमी है, बिना लिमिटर ये नॉर्मल है",
-  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "mastering के लिए तैयार: कुछ पीक लिमिट से ऊपर हैं, बिना लिमिटर ये नॉर्मल है"
+  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "mastering के लिए तैयार: कुछ पीक लिमिट से ऊपर हैं, बिना लिमिटर ये नॉर्मल है",
+  "Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière.": "सारी जगहें भरी हैं: पूरी चेन लगाने के लिए “इफ़ेक्ट्स” में एक इफ़ेक्ट हटाओ।"
 }

@@ -1371,7 +1371,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : 303, « Longueur »
 - Gestes : morceau en 3/4, écran 303, « Longueur », « 1 mesure ».
 - Vu : la ligne passe de 12 à 16 pas et se décale de la batterie. En 5/4, « 1 mesure » coupe la ligne à 16 pas sur 20.
-- Cause : `setAcidBars` (RVM:10376) compte des mesures de 16 pas ; la batterie, elle, prend `stepsPerBar` (RVM:10922). Même 16 dans AcidScreen.kt:247 pour le choix allumé.
+- Cause : `setAcidBars` (RVM:10376) compte des mesures de 16 pas ; la batterie, elle, prend `stepsPerBar` (RVM:10922). Même 16 dans AcidScreen.kt:247 pour le choix allumé, et pour les pages « Mesure » et « Copier → » (AcidScreen.kt:199-276, `AcidPattern.copyPage`, lu, sans test).
 - Acceptation : « 1 mesure » de la 303 est une mesure du morceau, en 3/4 et 5/4 aussi, et le choix allumé est le bon.
 - Tests rouges : `Cherche18RythmeValseTest#theLinesOneBarIsABarOfThreeFour`, `#theLinesOneBarIsABarOfFiveFour` ; témoin `#control_theLinesOneBarInFourFour`.
 
@@ -3546,10 +3546,26 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 ### C18-rythme-447 (gêne) Couper en deux la partie qui joue, derrière la tête de lecture, fait revenir le morceau en arrière
 - Écran : Morceau, menu d'une partie ; fiche d'une partie, « Fill à la fin ».
 - Gestes : Morceau : A quatre fois, puis B. ▶ sur tout le morceau ; pendant la mesure 3, appui long sur la mesure 2, « Couper la partie à la mesure 2 ». Ou, pendant la mesure 4, « Fill à la fin » sur A.
-- Vu : À la barre suivante, le morceau rejoue les mesures 2 et 3 (entendu : 1, 2, 3, 2, 3, 4) ; avec le fill : 1, 2, 3, 4, 4, 5. Les sons et les courbes posés sur le morceau reviennent en arrière avec lui.
-- Cause : `splitSongPart` (`rhythm/RhythmViewModel.kt:4125-4143`) garde toujours la première moitié comme partie en cours (`followSongEdit`), même quand la lecture est déjà dans la seconde ; `stageSongPart` (`:4436-4467`) arme alors la suite sur une longueur déjà passée, et le moteur (`Engine.cpp:922-930`) y saute à la barre suivante. Même chose par `partIntent` et `followPlaybackAfterHistory` (`:11307`). Le commentaire de la fonction et `docs/DECISIONS.md:368` promettent que le morceau sonne pareil. La seconde moitié en cours, le moteur compte encore depuis le début de la première : armer à la longueur d'origine.
-- Acceptation : Quand je coupe en deux la partie qui joue, ou que je lui ajoute un fill, le morceau continue à sa place, où que soit la coupure.
-- Tests rouges : `Cherche18RythmeCouperEnLectureTest#cuttingThePartBehindThePlayheadDoesNotSendTheSongBack`, `#aFillAskedDuringThePartsLastBarDoesNotSendTheSongBack` (témoins : `#control_cuttingThePartAheadOfThePlayheadKeepsTheSongsPlace`, `#control_aFillAskedEarlierKeepsTheSongsPlace`, `#control_untouchedTheSongGoesOn`)
+- Vu : À la barre suivante, le morceau rejoue les mesures 2 et 3 (entendu : 1, 2, 3, 2, 3, 4) ; avec le fill : 1, 2, 3, 4, 4, 5. Et dans l'autre sens : coupée à la mesure 1, puis ↶ pendant la seconde moitié, la partie joue une mesure de trop (1, 2, 3, 4, 5, 5). Les sons et les courbes posés sur le morceau se décalent avec lui.
+- Cause : `splitSongPart` (`rhythm/RhythmViewModel.kt:4125-4143`) garde toujours la première moitié comme partie en cours (`followSongEdit`), même quand la lecture est déjà dans la seconde ; `stageSongPart` (`:4436-4467`) arme alors la suite sur une longueur déjà passée, et le moteur (`Engine.cpp:922-930`) y saute à la barre suivante. Même chose par `partIntent` et `followPlaybackAfterHistory` (`:11307`). Rien ne retient ce que la partie en cours a déjà joué depuis le dernier départ du moteur : réarmer une fois à l'ancienne longueur ne suffit pas, car chaque retouche suivante recalcule. Le commentaire de la fonction et `docs/DECISIONS.md:368` promettent que le morceau sonne pareil.
+- Acceptation : Quand je coupe en deux la partie qui joue, que j'annule la coupe ou que j'ajoute un fill, le morceau continue à sa place, où que soit la coupure.
+- Tests rouges : `Cherche18RythmeCouperEnLectureTest#cuttingThePartBehindThePlayheadDoesNotSendTheSongBack`, `#aFillAskedDuringThePartsLastBarDoesNotSendTheSongBack`, `#undoingTheCutDuringTheSecondHalfKeepsTheSongsPlace` (témoins : `#control_cuttingThePartAheadOfThePlayheadKeepsTheSongsPlace`, `#control_aFillAskedEarlierKeepsTheSongsPlace`, `#control_untouchedTheSongGoesOn`)
+
+### C18-rythme-448 (gêne) « Variation » de la partie qui joue : le morceau saute des parties, ou cesse d'enchaîner
+- Écran : Morceau, fiche d'une partie.
+- Gestes : Morceau A, B, A, B (deux fois chacune), ▶ ; pendant la première partie, sa fiche, « Celle-ci seulement ». Ou morceau A, B : « Variation ».
+- Vu : L'appli dit « Fait », mais dans A, B, A, B elle se croit à la troisième partie : la deuxième et la troisième sont sautées, le morceau finit trop tôt. Dans A, B : le morceau n'enchaîne plus, A tourne en boucle et B ne vient jamais.
+- Cause : `variationOfPart` (`PM/PartIntents.kt:199`) donne à la partie une scène neuve ; `partIntent` (RVM ~3990) appelle `followPlaybackAfterHistory` (RVM:11307-11321), qui cherche la partie en cours par l'ancien numéro de scène (`followSongIndex`) : il tombe sur une autre partie, ou sur rien (`endSongFollow`). Le commentaire de `partIntent` promet que la partie en cours est suivie. La partie n'a pas changé de place : garder son numéro.
+- Acceptation : Je fais une variation de la partie que j'entends : le morceau continue avec la partie d'après, comme si je n'avais rien touché.
+- Tests rouges : `Cherche18RythmePlacePerdueTest#aVariationOfThePartPlayingKeepsTheSongsPlace`, `#aVariationOfAPartPlayedOnceLetsTheSongGoOn` (témoin : `#control_aVariationOfThePartToComeKeepsTheSongsPlace`)
+
+### C18-rythme-449 (gêne) ↶ d'une partie ajoutée plus haut : le morceau se croit ailleurs quand ses parties se répètent
+- Écran : Morceau, « Dupliquer », ↶.
+- Gestes : Morceau A, B, A, B, ▶ ; pendant la première partie, « Dupliquer » ; quand B joue, ↶.
+- Vu : La partie allumée devient le dernier B : le morceau s'arrête après elle, A et B ne viennent jamais. Avec quatre parties différentes, tout va bien.
+- Cause : `followPlaybackAfterHistory` (RVM:11316) cherche la partie en cours avec `followSongIndex` (`PM/Scenes.kt:594-598`), qui part de l'ancien numéro et avance : B, remonté d'un rang, est dépassé et le B suivant est pris. L'outil exact existe (`songIndexAcross`, `PM/Scenes.kt:660`), mais ne sert qu'à la partie « ensuite » (RVM:11327).
+- Acceptation : J'annule un ajout fait plus haut dans le morceau : la partie que j'entends reste la même et la suite est la bonne.
+- Test rouge : `Cherche18RythmePlacePerdueTest#undoingAPartAddedEarlierKeepsThePartPlaying` (témoin : `#control_undoingAPartAddedEarlierInASongOfDifferentParts`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -3608,4 +3624,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 275 gênes, 140 détails, 22 soupçons
+Total : 27 graves, 277 gênes, 140 détails, 22 soupçons

@@ -104,7 +104,9 @@ class Cherche18RythmeCouperEnLectureTest {
      * Part A four bars, then part B: the song's bars heard, one by one, over six bars of ▶, when
      * [gesture] is made in the middle of the bar [during] (from 0).
      */
-    private fun heard(during: Int, gesture: (RhythmViewModel) -> Unit): List<Int> {
+    private fun heard(during: Int, gesture: (RhythmViewModel) -> Unit): List<Int> = heard({ it == during }, gesture)
+
+    private fun heard(during: (Int) -> Boolean, gesture: (RhythmViewModel) -> Unit): List<Int> {
         File(app.filesDir, "projects").deleteRecursively()
         NativeEngine.sink = engine
         val vm = RhythmViewModel(app)
@@ -122,7 +124,7 @@ class Cherche18RythmeCouperEnLectureTest {
         return List(6) { bar ->
             idle(1_000)
             val at = engine.songStep() / 16
-            if (bar == during) gesture(vm)
+            if (during(bar)) gesture(vm)
             idle(1_000)
             at
         }
@@ -136,6 +138,13 @@ class Cherche18RythmeCouperEnLectureTest {
     @Test
     fun aFillAskedDuringThePartsLastBarDoesNotSendTheSongBack() {
         assertEquals(listOf(0, 1, 2, 3, 4, 5), heard(during = 3) { it.partIntent(0, PartIntent.Fill) })
+    }
+
+    /** Cut at its first bar, then ↶ while the second half plays: the whole part again, one bar in. */
+    @Test
+    fun undoingTheCutDuringTheSecondHalfKeepsTheSongsPlace() {
+        var bar = 0
+        assertEquals(listOf(0, 1, 2, 3, 4, 5), heard({ true }) { if (bar == 0) it.splitSongPart(0, 1) else if (bar == 1) it.undo(); bar++ })
     }
 
     @Test

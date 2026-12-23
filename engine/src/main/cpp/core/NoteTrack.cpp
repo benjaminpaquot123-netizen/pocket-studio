@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 namespace ps {
 
@@ -25,6 +26,24 @@ void NoteTrack::push(int64_t at, int pitch, float velocity) {
 }
 
 void NoteTrack::onStep(int offset, int step, double samplesPerStep, double swing) {
+    if (step == std::numeric_limits<int>::min()) {
+        // C18T-19, no step but a tempo change on this frame: `samplesPerStep` is the new length of a
+        // step over the old one. What waits is counted in frames: it moves with the grid.
+        if (!(samplesPerStep > 0.0) || !std::isfinite(samplesPerStep)) return;
+        for (int i = 0; i < pendingCount_; ++i) {
+            Pending& p = pending_[static_cast<size_t>(i)];
+            p.at = std::llround(static_cast<double>(p.at) * samplesPerStep);
+            if (p.velocity != 0.0f) continue;
+            // Never on its own start, which goes after the note-offs of its frame: it would hang.
+            for (int k = i - 1; k >= 0; --k) {
+                const Pending& on = pending_[static_cast<size_t>(k)];
+                if (on.pitch != p.pitch || on.velocity == 0.0f) continue;
+                p.at = std::max(p.at, on.at + 1);
+                break;
+            }
+        }
+        return;
+    }
     if (step < 0 || count_ == 0) return;
     const int first = (step % steps_) * kTicksPerStep;
     const double perTick = samplesPerStep / kTicksPerStep;

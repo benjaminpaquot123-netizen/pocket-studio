@@ -978,6 +978,8 @@ internal fun ExportCard(
                 }
             }
         }
+        // « Avancé » below: open by itself when a choice it holds is in use.
+        var advanced by rememberSaveable { mutableStateOf(export.what == ExportWhat.Stems || export.format == ExportFormat.Flac) }
         WithHelp(Glossary.FORMATS) { Text(tr("Format"), style = MaterialTheme.typography.bodyMedium) }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(ExportFormat.M4a to tr("M4A · pour partager"), ExportFormat.Wav to tr("WAV · qualité max")).forEach { (format, label) ->
@@ -995,6 +997,17 @@ internal fun ExportCard(
             },
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
+        // V1-240: with WAV chosen, its « Sans limiteur » is right there, not folded in « Avancé » (which has it once open).
+        if (export.format == ExportFormat.Wav && export.what != ExportWhat.Stems && !advanced) {
+            FilterChip(
+                selected = export.noLimiter, onClick = { actions.setExportNoLimiter(!export.noLimiter) }, enabled = !export.running,
+                label = { Text(tr("Sans limiteur (pour le mastering)")) }, colors = chipColors, modifier = Modifier.testTag("export_wav_no_limiter"),
+            )
+            if (export.noLimiter && !export.running) Text(
+                tr("Le mix garde sa marge, sans limiteur. En WAV, fichier 32 bits flottants : rien n'est écrêté."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+            )
+        }
         // Audit ultra round 3 (n° 10, seats A d 4, F b 26): the target chosen here too, not five swipes away in the master's card.
         if (export.what != ExportWhat.Stems) target?.let { TargetPicker(it, { c -> actions.chooseTarget(c, null) }, "export_target", enabled = !export.running, loop = export.what == ExportWhat.Loop) }
         if (export.what != ExportWhat.Stems) {
@@ -1010,7 +1023,6 @@ internal fun ExportCard(
             }
         }
         // Advanced: separate tracks, FLAC, the file's final form. Open by itself when one is in use.
-        var advanced by rememberSaveable { mutableStateOf(export.what == ExportWhat.Stems || export.format == ExportFormat.Flac) }
         // Chantier 2 (G4, recette tel-06): the shared fold, closed it says what it holds (a changed value in orange).
         com.pocketstudio.ui.Disclosure(tr("Avancé"), advancedSummary(export), advanced, { advanced = !advanced },
             Modifier.bringIntoViewRequester(title.requester).onGloballyPositioned { title.coords = it }.testTag("export_advanced"))

@@ -1,1 +1,22 @@
-{}
+{
+  "Bleu ciel": "Gök mavisi",
+  "Orange": "Turuncu",
+  "Vert": "Yeşil",
+  "Violet": "Mor",
+  "Jaune": "Sarı",
+  "Turquoise": "Turkuaz",
+  "Rose": "Pembe",
+  "Lavande": "Lavanta",
+  "la plus récente": "en yenisi",
+  "De %1$d à %2$d": "%1$d ile %2$d arası",
+  "Écrire la mesure": "Ölçüyü yaz",
+  "Sans limiteur": "Limiter'sız",
+  "Sans limiteur : dans Mix": "Limiter'sız: Mix'te",
+  "Réécouter avec le master": "Master ile dinle",
+  "Tu écoutes sans le master : le fichier, lui, passera par le master.": "Master olmadan dinliyorsun: dosya ise master'dan geçecek.",
+  "Pad %d de Batterie": "Davul pad %d",
+  "Pad %d du Live": "Canlı pad %d",
+  "Pad %d du Live : qu'est-ce que tu mets dessus ?": "Canlı pad %d: üstüne ne koyuyorsun?",
+  "Enregistrée à %1$s BPM, le morceau est à %2$s BPM : elle ne tombe plus pile sur le temps.": "%1$s BPM'de kaydedildi, şarkı %2$s BPM: artık tam vuruşa denk gelmiyor.",
+  "Recaler sur le tempo (%s BPM)": "Tempoya oturt (%s BPM)"
+}

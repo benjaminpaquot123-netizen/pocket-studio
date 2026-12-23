@@ -155,12 +155,19 @@ class AcidGenerator(private val random: Random = Random.Default) {
         }
     }
 
-    fun generate(pattern: AcidPattern, noteSet: List<Int> = NOTE_SETS.random(random), feel: Feel = Feel.CLASSIC): AcidPattern {
+    /**
+     * [barSteps]: the song's bar, which a phrase of two bars counts by. [keepLength]: the line stays as long as
+     * [pattern] (C18T-75, C18-rythme-179: « Générer » changes the notes, never the length).
+     */
+    fun generate(
+        pattern: AcidPattern, noteSet: List<Int> = NOTE_SETS.random(random), feel: Feel = Feel.CLASSIC,
+        barSteps: Int = AcidPattern.STEPS_PER_PAGE, keepLength: Boolean = false,
+    ): AcidPattern {
         val steps = pattern.steps.toMutableList()
-        // A two-bar phrase needs two bars: a one-bar line grows to two.
-        val length = if (feel.phraseBars >= 2) maxOf(pattern.length, 2 * AcidPattern.STEPS_PER_PAGE).coerceAtMost(AcidPattern.MAX_STEPS) else pattern.length
+        // A two-bar phrase needs two bars: a one-bar line grows to two, unless its length is kept.
+        val length = if (feel.phraseBars >= 2 && !keepLength) maxOf(pattern.length, 2 * barSteps).coerceAtMost(AcidPattern.MAX_STEPS) else pattern.length
         // The bars written fresh: every bar, or only the first one of a phrase.
-        val fresh = if (feel.phraseBars >= 2) AcidPattern.STEPS_PER_PAGE else length
+        val fresh = if (feel.phraseBars >= 2) minOf(barSteps, length) else length
         for (i in 0 until fresh) {
             if (i in pattern.locked) continue
             steps[i] = randomStep(i, pattern.density.toDouble(), noteSet, feel)
@@ -168,7 +175,7 @@ class AcidGenerator(private val random: Random = Random.Default) {
         // Always start on the one so the loop has an anchor.
         if (0 !in pattern.locked && !steps[0].gate) steps[0] = AcidStep(gate = true, accent = true)
         if (feel.phraseBars >= 2) {
-            val bar = AcidPattern.STEPS_PER_PAGE
+            val bar = barSteps
             for (i in bar until length) {
                 if (i in pattern.locked) continue
                 val inBar = i % bar

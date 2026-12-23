@@ -158,12 +158,12 @@ private val LocalListening = staticCompositionLocalOf { Listening(null, null) }
 
 /** V1-181: [name] without the quotes it may come with (« Guitare « Nuit » » said twice): the button puts its own. */
 internal fun bareName(name: String): String {
-    val quotes = "«»‹›“”„‟‘’‚\"「」『』"
-    var bare = name.trim { it.isWhitespace() || it == '\u00A0' || it == '\u202F' }
-    while (bare.length > 2 && bare.first() in quotes && bare.last() in quotes) {
-        bare = bare.substring(1, bare.length - 1).trim { it.isWhitespace() || it == '\u00A0' || it == '\u202F' }
-    }
-    return bare
+    // A lone straight quote is an inch mark (« Kick 12" »); curly single ones are apostrophes, unless they hold the whole name.
+    val straight = name.count { it == '"' } >= 2
+    val bare = name.filterNot { it in "«»“”„‟「」『』" || (straight && it == '"') }
+        .replace(Regex("[\\s\\u00A0\\u202F]+"), " ").trim()
+    val held = bare.length > 2 && bare.first() in "‹‘‚" && bare.last() in "›’"
+    return (if (held) bare.substring(1, bare.length - 1).trim() else bare).ifEmpty { name }
 }
 
 /** ▶ to hear [ref], ■ while it plays, a small wheel while it is prepared; with [label], a button. */
@@ -370,7 +370,7 @@ internal fun stylesFor(query: String): List<StarterWizard.Style> {
     if (q.isEmpty()) return emptyList()
     fun has(s: String) = q in com.pocketstudio.model.PackSearch.fold(s)
     fun starts(s: String) = com.pocketstudio.model.PackSearch.fold(s).startsWith(q)
-    return StarterWizard.STYLES.filter { s -> has(tr(s.name)) || has(s.name) || has(tr(s.family)) || s.references.any(::has) }
+    return StarterWizard.STYLES.filter { s -> has(tr(s.name)) || has(s.name) || s.family.let { has(tr(it)) } || s.references.any(::has) }
         .sortedBy { s -> if (starts(tr(s.name)) || starts(s.name)) 0 else if (has(tr(s.name)) || has(s.name)) 1 else 2 }
 }
 

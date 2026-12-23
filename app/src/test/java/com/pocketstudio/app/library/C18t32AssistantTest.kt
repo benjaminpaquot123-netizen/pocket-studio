@@ -242,13 +242,16 @@ class C18t32AssistantTest {
             val shown = ui.copy(rows = ui.rows + (line.role to row.copy(enabled = true, sound = row.sound!!.copy(name = name))))
             PocketStudioTheme { WizardScreen(shown, packs, null, WizardActions()) }
         }
-        listOf("« Go! »", "\u201CGo!\u201D", "\u300CGo!\u300D", "«\u00A0Go!\u00A0»").forEach { quoted ->
+        listOf(
+            "« Go! »" to "Go!", "\u201CGo!\u201D" to "Go!", "\u300CGo!\u300D" to "Go!", "«\u00A0Go!\u00A0»" to "Go!",
+            "Guitare « Nuit »" to "Guitare Nuit", "\"A\" et \"B\"" to "A et B", "Kick 12\"" to "Kick 12\"", "L\u2019été" to "L\u2019été",
+        ).forEach { (quoted, bare) ->
             name = quoted
             compose.waitForIdle()
             val said = compose.onNodeWithTag("wizard_line_listen", useUnmergedTree = true).fetchSemanticsNode().let { n ->
                 (listOf(n) + n.children).firstNotNullOf { it.config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull() }
             }
-            assertTrue(said, said.contains("« Go! »"))
+            assertTrue(said, said.contains("« $bare »"))
             assertEquals("the quotes of: $said", 2, said.count { it in "«»\u201C\u201D\u300C\u300D" })
         }
     }

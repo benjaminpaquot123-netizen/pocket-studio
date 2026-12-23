@@ -437,7 +437,10 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         if (entries.isEmpty()) return
         queueStop.set(false)
         waiting.clear()
-        _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f), message = null) }
+        saidBefore = null
+        if (ui.downloading.isEmpty()) failedTogether.clear()
+        trouble = null
+        _packs.update { it.copy(queue = QueueUi(0, entries.size, entries.first().name, 0f), message = said()) }
         viewModelScope.launch {
             val app = getApplication<Application>()
             val queue = com.pocketstudio.model.PackQueue({ e, progress, cancelled -> PackStore.install(app, e, progress, cancelled) })
@@ -450,34 +453,30 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             // Only what got in: a pack that failed stays offered by « Tout compléter ».
             markSeen(installed.map { it.id })
             val names = entries.associate { it.id to it.name }
-            _packs.update {
-                it.copy(
-                    installed = installed, queue = null,
-                    message = when {
-                        result.failed.isNotEmpty() -> {
-                            val failed = result.failed.keys.joinToString(", ") { id -> names[id] ?: id }
-                            tr(
-                                "%1\$s ; %2\$s (%3\$s) : touche « Tout compléter » pour réessayer.", packsInstalled(result.installed.size),
-                                trCount(result.failed.size, "1 n'a pas pu venir", "%d n'ont pas pu venir"), failed,
-                            )
-                                .also { m -> AppLog.add(m) }
-                        }
-                        result.cancelled -> tr("Téléchargement arrêté : %s, le reste viendra avec « Tout compléter ».", packsInstalled(result.installed.size))
-                        else -> tr("%s : toute la bibliothèque est à jour.", packsInstalled(result.installed.size))
-                    },
-                )
+            // A pack asked for meanwhile that the queue did not hold: its turn, as it was told.
+            val next = waiting.keys.filter { id -> id !in names && installed.none { it.id == id } }
+            waiting.clear()
+            // A pack fetched on its own beside the queue failed, or is still coming: nothing says that all of them are there.
+            val aside = failedTogether.isNotEmpty() || _packs.value.downloading.isNotEmpty()
+            saidBefore = when {
+                result.failed.isNotEmpty() -> {
+                    val failed = result.failed.keys.joinToString(", ") { id -> names[id] ?: id }
+                    tr(
+                        "%1\$s ; %2\$s (%3\$s) : touche « Tout compléter » pour réessayer.", packsInstalled(result.installed.size),
+                        trCount(result.failed.size, "1 n'a pas pu venir", "%d n'ont pas pu venir"), failed,
+                    )
+                        .also { m -> AppLog.add(m) }
+                }
+                result.cancelled -> tr("Téléchargement arrêté : %s, le reste viendra avec « Tout compléter ».", packsInstalled(result.installed.size))
+                aside -> packsInstalled(result.installed.size)
+                else -> tr("%s : toute la bibliothèque est à jour.", packsInstalled(result.installed.size))
             }
+            _packs.update { it.copy(installed = installed, queue = null, message = said()) }
             if (result.installed.isNotEmpty()) {
                 AppLog.add("Packs installés : ${result.installed.joinToString()}")
                 refreshWizardDefaults()
             }
-            // A pack asked for meanwhile that the queue did not hold: its turn, as it was told.
-            val next = waiting.keys.filter { id -> id !in names && installed.none { it.id == id } }
-            waiting.clear()
-            if (!result.cancelled && next.isNotEmpty()) {
-                val summary = _packs.value.message
-                next.forEach { startPack(it, summary) }
-            }
+            if (!result.cancelled) next.forEach { startPack(it, afterQueue = true) }
         }
     }
 
@@ -486,28 +485,29 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
 
     fun cancelAll() = queueStop.set(true)
 
-    fun downloadPack(id: String) = startPack(id, null)
+    fun downloadPack(id: String) = startPack(id, afterQueue = false)
 
-    /** [before]: what the screen says and must go on saying (« Tout télécharger » has just ended with it). */
-    private fun startPack(id: String, before: String?) {
+    /** [afterQueue]: « Tout télécharger » has just ended; what it said, and what failed beside it, stays said. */
+    private fun startPack(id: String, afterQueue: Boolean) {
         val entry = (_packs.value.index as? IndexState.Ready)?.index?.packs?.firstOrNull { it.id == id } ?: return
         if (id in _packs.value.downloading) return
         if (_packs.value.queue != null) {
             // C18-fichiers-18: the touch is answered, the pack waits for its turn.
             waiting[id] = packShown(entry.name)
-            val names = waiting.values.joinToString(com.pocketstudio.model.i18n.listComma())
-            _packs.update { it.copy(message = tr("Tout se télécharge en ce moment. Dans la file d'attente : %s.", names)) }
+            _packs.update { it.copy(message = said()) }
             return
         }
         val stop = AtomicBoolean(false).also { cancelled[id] = it }
         markSeen(listOf(id))
         if (_packs.value.downloading.isEmpty()) {
             arrivedTogether.clear()
-            failedTogether.clear()
-            saidBefore = before
+            if (!afterQueue) {
+                failedTogether.clear()
+                saidBefore = null
+            }
         }
         failedTogether.remove(id)
-        _packs.update { it.copy(downloading = it.downloading + (id to 0f), message = failedWords(), readyNote = null) }
+        _packs.update { it.copy(downloading = it.downloading + (id to 0f), message = said(), readyNote = null) }
         viewModelScope.launch {
             val app = getApplication<Application>()
             val error = withContext(Dispatchers.IO + NonCancellable) {
@@ -521,13 +521,12 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             else if (error !is VerifiedDownload.CancelledException) {
                 failedTogether[id] = tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m -> AppLog.add(m) }
             }
-            val failed = failedWords()
             val ready = readyWords(arrivedTogether)
             _packs.update {
                 it.copy(
                     installed = installed,
                     downloading = it.downloading - id,
-                    message = failed,
+                    message = said(),
                     readyNote = if (error == null) ready else it.readyNote,
                 )
             }
@@ -549,9 +548,16 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
      * C18-fichiers-17: the next pack to arrive wiped it out.
      */
     private val failedTogether = LinkedHashMap<String, String>()
+
+    /** How « Tout télécharger » ended, until another download starts afresh (main thread). */
     private var saidBefore: String? = null
 
-    private fun failedWords(): String? = (listOfNotNull(saidBefore) + failedTogether.values).joinToString("\n").ifEmpty { null }
+    /** All there is to say, each thing on its line, none wiping out another: the ▶ that failed, then the packs (main thread). */
+    private fun said(): String? {
+        val turn = waiting.values.takeIf { it.isNotEmpty() }
+            ?.let { tr("Tout se télécharge en ce moment. Dans la file d'attente : %s.", it.joinToString(com.pocketstudio.model.i18n.listComma())) }
+        return (listOfNotNull(trouble, turn, saidBefore) + failedTogether.values).joinToString("\n").ifEmpty { null }
+    }
 
     private fun readyWords(names: List<String>): String =
         if (names.size <= 1) tr("C'est prêt : le pack « %s » est sur ton téléphone.", names.firstOrNull()?.let(::packShown).orEmpty())
@@ -580,7 +586,12 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         }
     }
 
-    fun dismissMessage() = _packs.update { it.copy(message = null, readyNote = null) }
+    fun dismissMessage() {
+        trouble = null
+        saidBefore = null
+        failedTogether.clear()
+        _packs.update { it.copy(message = null, readyNote = null) }
+    }
 
     // --- « Ma bibliothèque » ---------------------------------------------------------------------
 
@@ -678,13 +689,13 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
 
     private fun sayTrouble(text: String) {
         trouble = text
-        _packs.update { it.copy(message = text) }
+        _packs.update { it.copy(message = said()) }
     }
 
     private fun forgetTrouble() {
-        val said = trouble ?: return
+        if (trouble == null) return
         trouble = null
-        _packs.update { if (it.message == said) it.copy(message = null) else it }
+        _packs.update { it.copy(message = said()) }
     }
 
     /** C18-moteur-35: headphones unplugged (or gone): the excerpt stops rather than going on on the loudspeaker. */

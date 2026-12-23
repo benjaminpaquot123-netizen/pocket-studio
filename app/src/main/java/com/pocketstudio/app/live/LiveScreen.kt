@@ -543,10 +543,10 @@ fun LiveScreen(
                         val exact = maxHeight - sixRows - topLine - 4.dp
                         val panelMin = if (big) PANEL_MIN_BIG else if (exact >= PANEL_MIN_SONG && exact < PANEL_MIN) exact else PANEL_MIN
                         val showTop = !big || exact >= panelMin
-                        // The bar's 9 dp more (V1-189, the mode's chip) come from row G, of which only the edge shows, not from
-                        // the panel: an effect's pad keeps its end names clear of the panel's bottom fade.
-                        val gridDense = if (!big) minOf(48.dp + HEADER_COMPACT + 48.dp + (ROW_MIN_DENSE + 4.dp) * 6 + 31.dp, sixRows + topLine + 4.dp + 8.dp)
-                        else sixRows + if (showTop) topLine + 4.dp else 0.dp
+                        // The six rows and the edge of row G (it says that the grid scrolls), whatever the height of the top line
+                        // (two lines in a long language). The bar's mode chip (V1-189) costs the panel nothing: an effect's
+                        // pad keeps its end names clear of the panel's bottom fade.
+                        val gridDense = sixRows + if (!big) topLine + 12.dp else if (showTop) topLine + 4.dp else 0.dp
                         val gridShort = HEADER_COMPACT + 96.dp + (MIN_CELL_H + 6.dp) + 24.dp
                         val panelHeight = when {
                             wide -> minOf(430.dp, maxHeight - gridDense).coerceAtLeast(panelMin)

@@ -1,0 +1,11 @@
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "没有空间了：这条音轨的音符已经满了。",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "没有空间了：循环已经是最大长度。",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "为了放下所有音符，循环变长了：%s。",
+  "Boucle plus courte": "缩短循环",
+  "Boucle plus longue": "加长循环",
+  "Déplacer les notes plus tôt": "把音符往前移",
+  "Déplacer les notes plus tard": "把音符往后移",
+  "Pour coller ailleurs : touche un numéro de mesure.": "要粘贴到别处：点一个小节号。",
+  "Notes mises dans la gamme.": "音符已移到音阶内。"
+}

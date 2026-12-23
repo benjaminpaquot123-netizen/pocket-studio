@@ -2507,9 +2507,9 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : Morceau (Mode Pro), « Réglages du morceau », sans partie dans la structure
 - Gestes : « À la fin : s'arrêter » → « ▶ le morceau » → pendant qu'il joue, choisir « recommencer ».
 - Vu : Le réglage affiche « recommencer », mais la musique s'arrête quand même au bout du passage.
-- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3645-3648` (`setSongLoops`) ne revoit la fin que si un morceau structuré joue ; la fin armée par `endAloneAfterOnePass` (`:10589`) reste.
-- Acceptation : Si je choisis « recommencer » pendant la lecture, la musique recommence.
-- Test rouge : `Cherche18RythmeDrapeauxTest#startOverChosenDuringTheSinglePassIsHeard`
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:3645-3648` (`setSongLoops`) ne revoit la fin que si un morceau structuré joue ; la fin armée une seule fois par `endAloneAfterOnePass` (`:10589`) reste. Même cause : la partie allongée pendant ce passage (« Longueur » de la batterie, `setDrumBars` `:10922`, 1 puis 2 mesures) s'arrête à l'ancienne longueur, sa seconde moitié n'est jamais jouée.
+- Acceptation : Si je choisis « recommencer » pendant la lecture, la musique recommence ; si j'allonge la partie, elle est jouée en entier avant l'arrêt.
+- Test rouge : `Cherche18RythmeDrapeauxTest#startOverChosenDuringTheSinglePassIsHeard`, `Cherche18RythmeUnPassageTest#onePassOfAPartMadeLongerPlaysItWhole` (témoin : `#control_onePassOfAPartLeftAsItIs`)
 
 ### C18-rythme-320 (gêne) une prise Live où je touche un réglage réécrit faux sa courbe « Sur toute la partie », avant même mon geste
 - Écran : Live, ● ; carte « Courbes », « Boucle » ou « Par partie », « Sur toute la partie »

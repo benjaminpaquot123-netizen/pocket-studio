@@ -93,6 +93,7 @@ class C18t78CourbeParPartieTest {
             return if (t.isNaN()) -1.0 else if (t < 0) t else t - sceneStart
         }
         @Synchronized override fun transportPosition(): Double { follow(); return transport().let { if (it.isNaN() || it < 0) -1.0 else it } }
+        override fun currentStep(): Int = playPosition().let { if (it < 0) -1 else it.toInt() % 16 }
         override fun transportStep(): Int = transportPosition().let { if (it < 0) -1 else it.toInt() }
         @Synchronized override fun sceneSwaps(): Int { follow(); return swaps }
         @Synchronized override fun drainLaunchEvents(out: IntArray): Int {
@@ -163,6 +164,20 @@ class C18t78CourbeParPartieTest {
         val lane = vm.project.value.automation[0]
         val at = listOf(0, 1).map { s -> lane.valuesFor(s).withIndex().filter { it.value != null }.map { it.index } }
         assertEquals("the points of the stroke, in A then in B (shown: ${vm.project.value.scene})", listOf(listOf(4, 5), emptyList<Int>()), at)
+    }
+
+    /** A knob's gesture recorded is a take: the song goes on, the gesture with it. */
+    @Test
+    fun aGestureRecordedLeavesTheSongGoingOn() {
+        NativeEngine.sink = PhoneEngine()
+        val vm = songWithACurvePerPart()
+        vm.toggleAutomationRecord()
+        vm.setChannelVolume(0, 0.4f)
+        idle(100)
+        assertTrue("the gesture is written in A", vm.project.value.automation[0].valuesFor(0).any { it != null })
+        assertTrue("« ⟳ Partie » stays off", !vm.loopPart.value && !vm.loopArmedBySelf.value)
+        repeat(50) { idle(50) }
+        assertEquals("the song went on to B", 1, vm.project.value.scene)
     }
 
     /** Control: a hit set keeps the part under the finger. */

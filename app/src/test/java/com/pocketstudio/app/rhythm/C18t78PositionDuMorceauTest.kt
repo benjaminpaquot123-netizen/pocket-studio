@@ -42,6 +42,8 @@ class C18t78PositionDuMorceauTest {
     private class Sink : CommandSink {
         val posts = ArrayList<Post>()
         val stems = ArrayList<Long>()
+        /** Each start sent for the voice, with the place in the song the part heard had in the engine then. */
+        val startsSent = ArrayList<Pair<Int, Int>>()
         private var next = 100L
         private var since = -1L
         private var sceneStart = 0
@@ -66,6 +68,7 @@ class C18t78PositionDuMorceauTest {
             val p = Post(type, value, a, b)
             posts += p
             step()
+            if (type == AUDIO_CLIP_PARAM && a == 0 && b == 0) startsSent += value.toInt() to songStep() - absoluteStep()
             when (type) {
                 TRANSPORT -> { since = if (value > 0f) SystemClock.uptimeMillis() else -1L; sceneStart = 0; songStart = 0; armed = null; mark = null }
                 ARM_SWAP -> armed = p.takeIf { a >= 0 }
@@ -94,7 +97,7 @@ class C18t78PositionDuMorceauTest {
         override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray = FloatArray(buckets) { 0.5f }
         override fun stemsRelease(handle: Long): Boolean = true
         override fun stemPosition(): Long = -1L
-        @Synchronized fun clear() { posts.clear(); stems.clear() }
+        @Synchronized fun clear() { posts.clear(); stems.clear(); startsSent.clear() }
         @Synchronized fun of(type: Int, a: Int) = posts.filter { it.type == type && it.a == a }
     }
 
@@ -178,6 +181,18 @@ class C18t78PositionDuMorceauTest {
         v.setSongRepeats(0, 1)
         pass(300)
         assertEquals("and back", v.project.value.songStepOf(1) + sink.absoluteStep(), sink.songStep())
+    }
+
+    /** The voice and the engine's place move together: one without the other, the voice jumps to another place of its own. */
+    @Test
+    fun theVoiceHeardMovesWithTheEnginesPlace() {
+        val v = inB()
+        v.setSongRepeats(0, 2)
+        pass(400)
+        v.setSongRepeats(0, 1)
+        pass(400)
+        assertTrue("the voice was sent again: ${sink.startsSent}", sink.startsSent.map { it.first }.containsAll(listOf(32, 16)))
+        assertTrue("(start of the voice, place of B in the engine): ${sink.startsSent}", sink.startsSent.all { it.first == it.second })
     }
 
     @Test

@@ -489,6 +489,13 @@ check "copie: renamed in two commits, the copy kept: accepted" 0 "aucun fichier 
 at un '10s/ C//;20s/ C//'
 check "copie: renamed in two commits, then undone: refused" 1 "« src/j.txt »" tour-9
 check "copie: the same, asked for the other lot" 1 "« src/j.txt »" tour-9 --branche eq/tour-9-deux
+# Renamed by both, then renamed again by one: git stops on the names, not on what it puts back in the file.
+again() { git checkout -q eq/tour-9-un; git mv src/j.txt src/k.txt; git commit -q -m "again"; git checkout -q fx-int; }
+twins; move un src/j.txt; move deux src/j.txt; at un '30s/$/ un/'; again
+check "copie: renamed again by one, the copy kept: accepted" 0 "aucun fichier commun" tour-9
+git checkout -q eq/tour-9-un; sed -i '10s/ C//;20s/ C//' src/k.txt; git add src/k.txt; git commit -q -m "undone"; git checkout -q fx-int
+check "copie: renamed again by one, then undone: refused" 1 "« src/k.txt »" tour-9
+check "copie: the same, asked for the other lot" 1 "« src/k.txt »" tour-9 --branche eq/tour-9-deux
 # The answer does not depend on the branch in the working folder.
 twins; git checkout -q eq/tour-9-un
 check "copie: asked from the branch of a lot: accepted" 0 "aucun fichier commun" tour-9 --base fx-int
@@ -507,6 +514,12 @@ check "copie: the mode undone, with a clash in the file: refused" 1 "« src/i18n
 git branch -q -f eq/tour-9-un garde; git branch -q -D garde
 at un '41,42d'
 check "copie: the last empty lines undone, with a clash in the file: refused" 1 "« src/i18n.txt »" tour-9
+git branch -q -D eq/tour-9-un eq/tour-9-deux; lot zones "$now" src/zones.txt; git checkout -q eq/tour-9-zones
+printf 'end' >> src/i18n.txt; git add src/i18n.txt; git commit -q -m "no end of line"; printf '\n' >> src/i18n.txt; sed -i '10s/$/ C/' src/i18n.txt; git add src/i18n.txt; git commit -q -m "C, end of line"; git checkout -q fx-int
+git branch -q eq/tour-9-un eq/tour-9-zones~1; git branch -q eq/tour-9-deux eq/tour-9-zones~1; copy un zones; copy deux zones; git branch -q -D eq/tour-9-zones
+at un '10s/ C/ C2/'
+git checkout -q eq/tour-9-un; truncate -s -1 src/i18n.txt; git add src/i18n.txt; git commit -q -m "end of line undone"; git checkout -q fx-int
+check "copie: the last end of line undone, with a clash in the file: refused" 1 "« src/i18n.txt »" tour-9
 # A relay that holds only the copy, on a lot that changes the file its own way.
 twins; at un '30s/$/ un/'
 git branch -q eq/tour-9-bas fx-int; at bas '2s/$/ bas/'

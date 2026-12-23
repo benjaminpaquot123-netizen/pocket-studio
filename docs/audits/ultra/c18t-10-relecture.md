@@ -1,5 +1,5 @@
 # Relecture du lot C18T-10
-relu : 39b62d2c63b6d5f6869f3a279f2c82a46b0d69e7
+relu : 894ec05ef28d1eb418adc071349a58f6331c998d
 
 Deuxième passe : `git diff 2af73052 HEAD` ne contient qu'un test et le rapport, aucun code d'appli. Lecture seule, aucun Gradle lancé par moi.
 
@@ -27,5 +27,23 @@ Deuxième passe : `git diff 2af73052 HEAD` ne contient qu'un test et le rapport,
 ## Non vérifié
 - Aucune trace sur le disque : les mesures avec le `RecordBar.kt` du lot (147 colle avec le code), le passage vert du nouveau test, le rejeu du rouge hérité avec `cea5f6f1`.
 - La cause donnée au rouge hérité (l'en-tête), les touches pendant une prise à 200 %, vrai téléphone et vraie basse, CI, fusion avec C18T-01.
+
+## Troisième passe : fusion de C18T-01 (relecteur neuf)
+
+Lu : la fusion `72190fdff`, `029d2511c` et `894ec05ef`. Lecture seule, aucun Gradle.
+
+Vérifié par script :
+- Dans les 14 langues, `c18t_01.json` est identique à `78d5a8414` (17 clés) et `c18t_10.json` à `5ae50180c` (4 clés) : mêmes clés partout, aucune vide, mêmes jetons `%s`/`%d`.
+- Aucune clé commune aux deux, ni à un autre catalogue : aucune traduction en double. Les deux zones sont dans `AREAS` (`I18n.kt:226`).
+- Fusion refaite à blanc : seuls ces 28 catalogues étaient en conflit, et la résolution n'enlève que les marqueurs. Aucun code d'appli commun aux deux lots, sauf `I18n.kt`, où la fusion est automatique et juste.
+- Les 16 « chemin: » pointent un `@Test` existant, sans `@Ignore`. « fichiers: » couvre tous les fichiers propres au lot.
+
+Constats neufs :
+1. **Mineur** : `c18t-10-rapport.md:33` ajoute `PadLiveScreen.kt` à « fichiers: » sans dire pourquoi. Aucun commit du lot n'y touche : le changement vient de BASE-C18T (`91cd0f88b`, déjà relu dans `base-c18t-relecture.md`).
+2. **Mineur** : `c18t-10-rapport.md:29` dit encore la fusion avec C18T-01 « non essayé » et sans conflit attendu ; elle est faite, avec 28 conflits de catalogues.
+3. **Mineur** : `c18t-10-rapport.md`, « Ce qui n'est pas vert », point 2, compte 7 clés orphelines. La fusion apporte en plus « Ride (cymbale) » (`model.json`), déclarée par C18T-01 : 8 attendues, déduit et non joué.
+4. **Mineur** : les fichiers propres à C18T-01 (`DefaultNames.kt`, `StarterWizard.kt`, `GuideAnalyzer.kt`, `CountWordsTest.kt` et ses tests) ne sont que dans son rapport. C18T-01 doit entrer avant ce lot, sinon le pré-vol les dira hors liste.
+
+Non vérifié : aucun test rejoué sur la tête fusionnée, et le rapport n'en cite aucun ; la qualité des traductions. La réserve « fusion avec C18T-01 » de la passe précédente est levée à la lecture seulement.
 
 Verdict : 0 bloquant, 0 grave

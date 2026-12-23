@@ -1,0 +1,9 @@
+paquet: eq/paquet-49
+morceau: filtres
+tete: 6b85ccfa910c6c3abbaf16d266542fd5ee61ce0b
+code: e917830f91e7600aab373f342e58af63992d6168
+verdict: vert
+fichier: joue.txt a200b6294dd925d564ab0fd32a5541b8fabd6c3253bcc2ed0a6bc5148a52733a
+fichier: journal.txt 7108f7c028a85408f957cb802bd128743062add8378935df83fc14bd760bdc5a
+date: 2026-12-23T19:44:20Z
+sceau: 0d525b075eb6403ba23644a519a8ec290d8138be334a5d6104fa2e43fa7c6d03

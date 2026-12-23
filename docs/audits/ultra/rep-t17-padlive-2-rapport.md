@@ -14,6 +14,13 @@ Tenu dans la matrice, et par une sonde provisoire, retirée : 15 langues, texte 
 - Pourquoi rien ne le voit : la matrice tolère les « … » de Pad Live (`CaptureMatrixTest.kt:179`) et `RepT17PadliveWordsTest` ne joue le couché qu'à 100 %.
 - Piste, non essayée : couché, la colonne défile, donc permettre une troisième ligne à `TwoTakesLine` devrait suffire. Test rouge possible : 752 × 336, allemand, 130 %, la ligne ne finit pas par « … ».
 
+## Régression de ce lot, ouverte : des noms de pads coupés
+- Trouvée par la relecture neuve, confirmée par mesure. Déjà dans l'intégration avec `29f13351` ; la matrice la tolère (`CaptureMatrixTest.kt:179`).
+- Ce qu'on voit : téléphone debout, texte agrandi, des noms entiers avant ce lot finissent par « … » (360 × 780, 130 %, en espagnol : deux pads disent « Bucle de … »).
+- Mesuré sur 3899 écrans (15 langues, 100 à 200 %, 360 et 411 de large, 600 à 900 dp utiles tous les 12 dp), lot et base `a4433e741` : 81 écrans perdent des noms, aucun n'en gagne. Tous à 130, 150 ou 200 %, sur des pads d'environ 64 à 65 dp, de même hauteur dans les deux versions.
+- Cause : `PadLiveScreen.kt:937`, la place gardée pour le mot du coin passe d'un coup de 24 à 31 dp à partir de 64 dp de pad.
+- Piste, non essayée : garder la place agrandie seulement si le nom y tient entier, sinon 24 dp comme avant.
+
 ## Cause
 La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujours la ligne, mais ne la plaçait pas quand elle aurait fait bouger les pads (règle de `f6c621cd`). Une ligne mesurée et non placée reste en haut à gauche pour TalkBack et pour la matrice, par-dessus « Pad Live », « ? », « 124 » et « REC ». À l'écran, elle ne se voyait pas du tout.
 

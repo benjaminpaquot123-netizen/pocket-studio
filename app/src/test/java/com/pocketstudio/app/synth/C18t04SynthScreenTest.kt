@@ -152,6 +152,10 @@ class C18t04SynthScreenTest {
     @Config(qualifiers = "w360dp-h780dp-port-xhdpi")
     fun theKeysStayInSightWithTheScaleOpenOnASmallPhone() = theKeysStayWithTheScaleOpen()
 
+    @Test
+    @Config(fontScale = 1.3f)
+    fun theKeysStayInSightWithTheScaleOpenInBigLetters() = theKeysStayWithTheScaleOpen(font = true)
+
     /** Lying down (a tablet), big letters: the key's choice does not squeeze the keys. */
     @Test
     @Config(qualifiers = "w960dp-h640dp-land-xhdpi", fontScale = 1.3f)
@@ -216,4 +220,9 @@ class C18t04SynthScreenTest {
     @Test
     @Config(qualifiers = "w360dp-h780dp-port-xhdpi")
     fun theGridLeadsToTheHarmonyInOneTouchOnASmallPhone() = theGridLeadsToTheHarmony(half = false)
+
+    /** A tablet lying down has the height for the foot; a phone lying down does not. */
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun theGridLeadsToTheHarmonyInOneTouchOnATabletLyingDown() = theGridLeadsToTheHarmony(half = false)
 }

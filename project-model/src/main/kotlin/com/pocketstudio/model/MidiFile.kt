@@ -25,7 +25,8 @@ object MidiFile {
     /**
      * The project as MIDI: the whole song (scenes chained) when it has one and [song] is set, else
      * the current scene once. Tracks: the first instrument track (channel 1), Acid 303 (2), the
-     * added instrument tracks (3 to 9), Batterie (10).
+     * added instrument tracks (3 to 9), one for each pad playing the 808 (11 to 16: its line has
+     * notes, the drums' channel only has drums), Batterie (10).
      */
     fun export(project: Project, song: Boolean = project.song.isNotEmpty()): ByteArray {
         val scenes = project.allScenes
@@ -37,7 +38,7 @@ object MidiFile {
         val parts: List<SongPart> = if (useSong) project.song else listOf(SongPart(project.scene.coerceIn(0, scenes.lastIndex)))
         val synth = ArrayList<MidiNote>()
         val acid = ArrayList<MidiNote>()
-        val drums = ArrayList<MidiNote>()
+        val drums = ArrayList<PadHit>()
         val added = project.tracks.associate { it.id to ArrayList<MidiNote>() }
         var at = 0
         parts.forEach { part ->
@@ -55,21 +56,20 @@ object MidiFile {
             }
             if (plays(SongPart.inst(0))) synth.addFrom(SongPart.inst(0)) { steps, off -> loopNotes(sceneOf(SongPart.inst(0)).synthNotes, steps * NoteClip.TICKS_PER_STEP, off) }
             if (plays(SongPart.ACID)) acid.addFrom(SongPart.ACID) { steps, off -> acidNotes(sceneOf(SongPart.ACID).acid, project.acid.root, steps, off) }
-            if (plays(SongPart.DRUMS)) drums.addFrom(SongPart.DRUMS) { steps, off -> drumNotes(sceneOf(SongPart.DRUMS).drums, steps, off, project.swing, project.drumSeed) }
+            // The drums by the step they are on: a hit moved early on a part's first step stays in the file.
+            if (plays(SongPart.DRUMS)) drums += drumNotes(project, sceneOf(SongPart.DRUMS).drums, skip(SongPart.DRUMS), partSteps, at)
             project.tracks.forEach { t ->
                 val key = SongPart.inst(t.id)
                 if (plays(key)) sceneOf(key).trackNotes[t.id]?.let { clip -> added.getValue(t.id).addFrom(key) { steps, off -> loopNotes(clip, steps * NoteClip.TICKS_PER_STEP, off) } }
             }
             at += partTicks
         }
-        // The swing, as heard: every other sixteenth starts late by its share of a sixteenth.
-        val late = (project.swing * NoteClip.TICKS_PER_STEP).roundToInt()
-        fun swung(notes: List<MidiNote>) = if (late == 0) notes else notes.map { n ->
-            if ((n.start / NoteClip.TICKS_PER_STEP) % 2 == 1) n.copy(start = n.start + late) else n
-        }
+        // The swing, as heard: every other sixteenth starts late by its share of a sixteenth (the
+        // drums already have it, drumNotes).
+        val late = swingTicks(project)
         // Notes between the sixteenths (triplets, 1/32), as the engine plays them (NoteTrack): an
         // odd sixteenth starts late and is that much shorter, time inside it squeezed, so a note
-        // never passes the next sixteenth (audit 06). On the grid, the same as swung().
+        // never passes the next sixteenth (audit 06). On the grid, the same as the drums.
         fun warp(t: Int): Int {
             val step = Math.floorDiv(t, NoteClip.TICKS_PER_STEP)
             val into = Math.floorMod(t, NoteClip.TICKS_PER_STEP)
@@ -86,15 +86,21 @@ object MidiFile {
             meta(0, 0x51, byteArrayOf((tempo shr 16).toByte(), (tempo shr 8).toByte(), tempo.toByte()))
             meta(0, 0x58, byteArrayOf(project.beatsPerBar.toByte(), 2, 24, 8))  // n/4
         }
-        val program = project.instrument?.takeIf { it.bank < 128 }?.program ?: 81  // GM "Lead 2 (sawtooth)"
+        val program = project.instrument?.takeIf { it.bank < 128 }?.program ?: programOf(project.synthEngine)
         val tracks = listOf(
             conductor,
             noteTrack(project.synthTrackName, 0, program, warped(synth)),
             noteTrack(tr("Acid 303"), 1, 38, warped(acid)),  // GM "Synth Bass 1"
         ) + project.tracks.map { t ->
             // Channels 3..9 (index 2..8): never the drums' channel 10.
-            noteTrack(t.name, 1 + t.id, t.instrument?.takeIf { it.bank < 128 }?.program ?: 81, warped(added.getValue(t.id)))
-        } + noteTrack(tr("Batterie"), DRUM_CHANNEL, null, swung(drums))
+            noteTrack(t.name, 1 + t.id, t.instrument?.takeIf { it.bank < 128 }?.program ?: programOf(t.engine), warped(added.getValue(t.id)))
+        } + drums.filter { it.is808 }.groupBy { it.lane }.toSortedMap().entries.mapIndexed { i, (lane, line) ->
+            // Channels 11 to 16 (index 10..15), which no track takes; past six 808 pads, the last is shared.
+            val channel = minOf(DRUM_CHANNEL + 1 + i, 15)
+            noteTrack(project.padVoices.getValue(lane).name, channel, BASS_PROGRAM, line808(project, lane, line))
+        } + noteTrack(tr("Batterie"), DRUM_CHANNEL, null, drums.filterNot { it.is808 }.map { h ->
+            MidiNote(DRUM_CHANNEL, PAD_NOTES[h.lane], h.start, h.length, h.velocity)
+        })
         val out = ByteArrayOutputStream()
         out.write("MThd".toByteArray())
         out.int32(6)
@@ -145,38 +151,85 @@ object MidiFile {
         return out
     }
 
+    /** The swing's delay of an odd sixteenth, in ticks. */
+    private fun swingTicks(project: Project) = (project.swing * NoteClip.TICKS_PER_STEP).roundToInt()
+
+    /** The General MIDI program of an engine without an instrument of the bank. */
+    private fun programOf(engine: Int) = if (engine == InstrumentTrack.ENGINE_808) BASS_PROGRAM else 81  // GM "Lead 2 (sawtooth)"
+
+    private const val BASS_PROGRAM = 38  // GM "Synth Bass 1"
+
+    /** A hit of the pad [lane] as heard: [start] and [length] in ticks, [pitch] its own semitones ([Hit.pitch]), [is808] a note of the tuned 808 rather than a drum. */
+    private class PadHit(val lane: Int, val is808: Boolean, val pitch: Int, val start: Int, val length: Int, val velocity: Int)
+
     /**
-     * The drum hits, rolls as their hits: the step split evenly, each hit 0.85 times softer than the
-     * one before, a swung (odd) step shorter by the swing so its roll stays inside it (as the engine
-     * plays them); a triplet's hits evenly over its steps ([Hit.span]). The swing's delay itself is
-     * added later, with every other note's.
+     * The hits of [steps] steps of [drums] from its step [from] on, which is at tick [at] of the
+     * file, as the engine plays them (Engine::queueStepHits): an odd step late by the swing; a
+     * roll's hits evenly over what is left of its step, a triplet's over its steps ([Hit.span],
+     * their true length with the swing); the roll's strength along its ramp ([Hit.ramp]); the whole
+     * moved by its micro-timing ([Hit.offset]), never before the start of the file.
      */
-    private fun drumNotes(drums: DrumPattern, sceneSteps: Int, offset: Int, swing: Double, seed: Int = 0): List<MidiNote> {
-        val out = ArrayList<MidiNote>()
+    private fun drumNotes(project: Project, drums: DrumPattern, from: Int, steps: Int, at: Int): List<PadHit> {
+        val out = ArrayList<PadHit>()
         if (drums.steps <= 0) return out  // a damaged file
         val step = NoteClip.TICKS_PER_STEP
-        for (s in 0 until sceneSteps) {
+        val late = swingTicks(project)
+        for (s in from until from + steps) {
+            val onGrid = at + (s - from) * step + if (s % 2 == 1) late else 0
             drums.lanes.take(PAD_NOTES.size).forEachIndexed { lane, l ->
                 // Phase 37: each pad on its own loop, and a hit with a chance drawn as the engine
                 // draws it, at its place in the song (the file is the song heard).
-                val at = drums.laneStep(lane, s)
+                val local = drums.laneStep(lane, s)
+                // A pad with a sound of its own plays that sound, whatever its voice (Engine::startHit).
+                val is808 = l.sample == null && project.padVoices[lane]?.kind == PadVoice.BASS_808
                 // A triplet over the end of its pad's loop: only its hits before the end, as the engine plays it (Hit.within).
-                l.hits[at]?.takeIf { DrumChance.plays(seed, lane, offset / step + s, it.chance) }?.within(at, l.loopSteps(drums.steps))?.let { hit ->
+                l.hits[local]?.takeIf { DrumChance.plays(project.drumSeed, lane, at / step + s - from, it.chance) }?.within(local, l.loopSteps(drums.steps))?.let { hit ->
                     val n = hit.repeats.coerceIn(1, DrumPattern.MAX_REPEATS)
                     val span = hit.span.coerceIn(1, Hit.MAX_SPAN)
-                    val length = if (span > 1) step.toDouble() * span else step * (if (s % 2 == 1) 1.0 - swing else 1.0)
+                    // Over one step, an odd one is shorter by the swing; over several, up to where the step after them starts.
+                    val swing = project.swing
+                    val length = step * if (span == 1) (if (s % 2 == 1) 1.0 - swing else 1.0)
+                        else span + (if ((s + span) % 2 == 1) swing else 0.0) - (if (s % 2 == 1) swing else 0.0)
                     val every = length / n
+                    val moved = (hit.offset * PPQ * project.tempoBpm / 60_000).roundToInt()
                     for (k in 0 until n) {
-                        val at = (k * every).toInt()
+                        val into = (k * every).toInt()
                         val next = if (k + 1 < n) ((k + 1) * every).toInt() else (step * span)
-                        val v = hit.velocity * 0.85.pow(k).toFloat()
-                        out += MidiNote(DRUM_CHANNEL, PAD_NOTES[lane], offset + s * step + at, minOf(step / 2, next - at).coerceAtLeast(1), velocity(v))
+                        val along = if (n > 1) k / (n - 1f) else 1f
+                        val v = hit.velocity * when {
+                            hit.ramp > 0 -> 1f - ROLL_RAMP * (1f - along)
+                            hit.ramp < 0 -> 1f - ROLL_RAMP * along
+                            else -> 0.85.pow(k).toFloat()
+                        }
+                        out += PadHit(lane, is808, hit.pitch, (onGrid + moved + into).coerceAtLeast(0), minOf(step / 2, next - into).coerceAtLeast(1), velocity(v))
                     }
                 }
             }
         }
         return out
     }
+
+    /** How far a rising or falling roll goes: from or to half its strength (the app's RAMP_AMOUNT). */
+    private const val ROLL_RAMP = 0.5f
+
+    /**
+     * The 808 line of the pad [lane] as notes: its tune (the engine's own when not set) and each
+     * hit's semitones, one note at a time, held as long as the voice rings.
+     */
+    private fun line808(project: Project, lane: Int, hits: List<PadHit>): List<MidiNote> {
+        val voice = project.padVoices.getValue(lane)
+        val tune = voice.param(PadVoice.TUNE) ?: DEFAULT_808_TUNE
+        val rings = ((voice.param(PadVoice.DECAY) ?: DEFAULT_808_DECAY) * PPQ * project.tempoBpm / 60).roundToInt().coerceAtLeast(1)
+        val line = hits.sortedBy { it.start }.distinctBy { it.start }
+        return line.mapIndexed { i, h ->
+            val length = minOf(rings, (line.getOrNull(i + 1)?.start ?: Int.MAX_VALUE) - h.start)
+            MidiNote(0, (tune + h.pitch).coerceIn(12f, 72f).roundToInt(), h.start, length, h.velocity)
+        }
+    }
+
+    // The engine's 808 when a pad has not set its own (DrumKit::defaultsOf).
+    private const val DEFAULT_808_TUNE = 36f
+    private const val DEFAULT_808_DECAY = 0.8f
 
     private fun velocity(v: Float) = (v * 127).roundToInt().coerceIn(1, 127)
 

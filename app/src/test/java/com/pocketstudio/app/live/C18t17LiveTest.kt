@@ -1,15 +1,20 @@
 package com.pocketstudio.app.live
 
 import android.app.Application
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -18,6 +23,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.app.ui.liveActionsOf
@@ -139,6 +145,9 @@ class C18t17LiveTest {
         return (0..2).map { i -> compose.onNodeWithTag("live_kill_$i").fetchSemanticsNode().size.let { (it.height / compose.density.density).toInt() } }
     }
 
+    /** Scrolled to if need be, the last row is really on screen. */
+    private fun cutsCanBeReached() = (0..2).forEach { i -> compose.onNodeWithTag("live_kill_$i").performScrollTo().assertIsDisplayed() }
+
     /** On a usual phone the page fits: a finger that slides a little while it holds keeps its effect. */
     @Test
     @Config(qualifiers = "w360dp-h780dp-xxhdpi")
@@ -155,6 +164,34 @@ class C18t17LiveTest {
         compose.onNodeWithTag("live_hold_chop").performTouchInput { up() }
         compose.waitForIdle()
         assertEquals("let go", false, vm.liveFx.value.on(AutoTarget.LIVE_CHOP))
+    }
+
+    /** Whatever the panel's height, to the pixel: the page scrolls only once its buttons are at their smallest (48 dp). */
+    @Test
+    @Config(qualifiers = "w411dp-h890dp-420dpi")
+    fun theHeldPageNeverScrollsForARoundedPixel() {
+        val vm = freshVm()
+        val px = mutableStateOf(0)
+        val state = LiveFxState().also { it.page = LivePage.HOLDS }
+        val density = app.resources.displayMetrics.density
+        val ui = LiveScreenUi(vm.project.value, LiveState.on(0))
+        compose.setContent {
+            PocketStudioTheme { LiveFx(ui, emptyList(), LiveActions(), Modifier.height((px.value / density).dp), state) }
+        }
+        val scrolling = mutableListOf<Int>()
+        var fitted = 0
+        for (h in (260 * density).toInt()..(310 * density).toInt() step 1) {
+            px.value = h
+            compose.waitForIdle()
+            val range = compose.onNode(
+                SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasAnyDescendant(hasTestTag("live_holds")),
+            ).fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
+            val button = compose.onNodeWithTag("live_hold_brake").fetchSemanticsNode().size.height
+            if (range.maxValue() == 0f) fitted++
+            if (range.maxValue() > 0f && button > (48 * density).toInt() + 1) scrolling += h
+        }
+        assertTrue("witness: some heights fit", fitted > 0)
+        assertEquals("panel heights (px) that scroll with room left in the buttons", emptyList<Int>(), scrolling)
     }
 
     /** Witness: on a tall phone, the three buttons are whole. */
@@ -178,6 +215,7 @@ class C18t17LiveTest {
     fun theCutsAreWholeOnASmallPhone() {
         val h = killHeights()
         assertTrue("heights in dp of « Sans graves / médiums / aigus »: $h", h.all { it >= 44 })
+        cutsCanBeReached()
     }
 
     @Test
@@ -185,6 +223,7 @@ class C18t17LiveTest {
     fun theCutsAreWholeLyingDown() {
         val h = killHeights()
         assertTrue("heights in dp of « Sans graves / médiums / aigus »: $h", h.all { it >= 44 })
+        cutsCanBeReached()
     }
 
     private fun filter(label: String) = action("xy_pad", label)

@@ -1,5 +1,5 @@
 # Relecture du lot C18T-10
-relu : f95c7eaffbb890c45f8a7ff4b56945e63c2b738e
+relu : 587099482150c02db3dc60210a7ddc60df00247a
 
 Deuxième passe : `git diff 2af73052 HEAD` ne contient qu'un test et le rapport, aucun code d'appli. Lecture seule, aucun Gradle lancé par moi.
 
@@ -68,5 +68,25 @@ Constats :
 Constats de la troisième passe : 1 et 2 fermés ; 3 fermé par le rejeu (huit clés, voir 4 ci-dessus) ; 4 reste ouvert (voir 2). Ceux des passes d'avant ne bougent pas, le code du lot n'ayant pas changé.
 
 Non vérifié : aucun test joué par moi, ni self-test ni garde transverse sur la tête fusionnée (le rapport n'en cite pas sur cette tête) ; la tête du lot sans REP-T17-MIX n'a pas de rejeu à elle ; la purge promise des huit clés ; la CI ; un vrai téléphone.
+
+(Verdict de cette passe : 0 bloquant, 0 grave.)
+
+## Cinquième passe, 2026-12-23 : zones de textes 58 à 91 (relecteur neuf)
+
+Lu : `f95c7eaff..587099482`, soit la quatrième relecture (`af30e0ef0`) et la fusion `587099482`, qui apporte `5ed3d7c0f` de C18T-01. Lecture seule, ni Gradle ni self-test.
+
+Vérifié par script :
+- **La fusion n'ajoute rien d'autre.** `git show --remerge-diff` est vide, et ce qu'elle change par rapport à son premier parent est exactement le contenu de `5ed3d7c0f` : 476 catalogues neufs et `I18n.kt`. `I18n.kt` est identique à celui du second parent.
+- **Zones** : `c18t_01` à `c18t_91` sont déclarées une fois chacune (227 zones en tout dans `AREAS`, aucun doublon). Les 14 langues ont chacune leurs 91 fichiers, ni manquant ni en trop. Les 476 neufs (34 zones, 14 langues) valent tous `{}`.
+- **Catalogues remplis** : `c18t_01.json` (17 clés) et `c18t_10.json` (4 clés) sont inchangés depuis `f95c7eaff` dans les 14 langues, mêmes clés partout, aucune valeur vide.
+- **Code** : depuis `f95c7eaff`, `I18n.kt` est le seul fichier Kotlin changé. Rien n'a bougé dans `app/`, `PadLiveScreen.kt` et tests compris.
+- **« fichiers: »** : reste juste. `I18n.kt` et le dossier `project-model/src/main/resources/i18n/` y sont, et couvrent tout ce que la fusion apporte.
+
+Constat neuf :
+1. **Mineur** : `c18t-10-rapport.md:29` dit que le commit repris de `563d42d340` est le seul à toucher `I18n.kt`. Ce n'est plus vrai : `5ed3d7c0f` y touche aussi, venu lui aussi de C18T-01. Le rapport ne parle pas de cette troisième fusion.
+
+Les constats des passes d'avant ne bougent pas, le code du lot n'ayant pas changé ; C18T-01 doit toujours entrer avant ce lot.
+
+Non vérifié : aucun test rejoué sur cette tête (`I18nCatalogTest` compris), ni self-test, ni garde transverse, ni CI.
 
 Verdict : 0 bloquant, 0 grave

@@ -137,7 +137,6 @@ class C18t61ModelTest {
         assertEquals("", undone(h).last())
     }
 
-    /** One knob then the other: two gestures, two steps. */
     /** Fresh review, C: both knobs make their curve, the second one well after the first; two steps still. */
     @Test
     fun twoKnobsThatMakeTheirCurvesAreOneGesture() {
@@ -170,6 +169,7 @@ class C18t61ModelTest {
         assertTrue(steps.toString(), "v4" in steps && "v3" in steps)
     }
 
+    /** One knob then the other: two gestures, two steps. */
     @Test
     fun control_oneKnobThenTheOtherAreTwoSteps() {
         val h = History("")

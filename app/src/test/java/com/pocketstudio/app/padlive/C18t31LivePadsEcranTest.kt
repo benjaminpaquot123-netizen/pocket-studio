@@ -76,5 +76,9 @@ class C18t31LivePadsEcranTest {
         compose.onNodeWithTag("padlive_fx_roll").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         assertTrue("filter $filter, roll $roll", filter.any { it != null } && roll.any { it != null })
+        compose.onNodeWithTag("padlive_fx_filter").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("padlive_fx_roll").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertTrue("off again: filter $filter, roll $roll", filter.last() == null && roll.last() == null)
     }
 }

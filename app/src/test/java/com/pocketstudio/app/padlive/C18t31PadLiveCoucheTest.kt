@@ -14,9 +14,12 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
@@ -160,6 +163,27 @@ class C18t31PadLiveCoucheTest {
             if (cut(said)) problems += "$place « ${words(said)} »"
         }
         none("the red button cut", problems)
+    }
+
+    /** The red button's « ? » gives its room on a small phone lying down: its words are still said, by the bar's « ? ». */
+    @Test
+    fun theRedButtonKeepsItsHelpInTheBar() {
+        var width by mutableStateOf(640)
+        compose.setContent {
+            key(width) { PocketStudioTheme { Box(Modifier.requiredSize(width.dp, 336.dp)) { PadLiveScreen(ui(), PadLiveActions(), clockOf = { -1 }, still = true) } } }
+        }
+        val own = "help_" + com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED.term
+        val about = androidx.compose.ui.test.SemanticsMatcher("helps with the red button") { com.pocketstudio.ui.HelpAbout in it.config && "padlive_played" in it.config[com.pocketstudio.ui.HelpAbout] }
+        for (w in listOf(640, 720, 780)) {
+            width = w
+            compose.waitForIdle()
+            compose.onAllNodesWithTag(own).assertCountEquals(if (w < 780) 0 else 1)
+            compose.onAllNodes(about).assertCountEquals(1)
+        }
+        width = 640
+        compose.waitForIdle()
+        compose.onNode(about).performClick()
+        compose.onNodeWithText(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED.text, substring = true).assertExists()
     }
 
     /** PADLIVE-COUCHE, left over: standing up, the line of both takes went away without a word. */

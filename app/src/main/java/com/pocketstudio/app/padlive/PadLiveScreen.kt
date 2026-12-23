@@ -420,8 +420,9 @@ fun PadLiveScreen(
                 roomy = roomy,
             )
         } else {
+            val helpInBar = side < SIDE_WITH_HELP
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PadLiveBar(ui, actions, record, onPlay)
+                PadLiveBar(ui, actions, record, onPlay, playedHelp = helpInBar)
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     // Lot F43, LP-05: lying down too, the notes are laid over the room kept under the pads (in a column
                     // under them, a take's line shrank and moved every pad).
@@ -442,9 +443,9 @@ fun PadLiveScreen(
                             // T17-55: here the line scrolls with the effects (pinned over the red buttons, it hid them).
                             // PADC-01: a third line here (« … » in German from 130 %, in French at 200 %): the column scrolls, no pad moves.
                             if (saysTwoTakes(ui, more)) TwoTakesLine(lines = TWO_TAKES_LINES + 1)
-                            if (more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
+                            if (more) PadLiveBottomRow(ui, actions, more, helpInBar, toggleMore = { more = !more })
                         }
-                        if (!more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
+                        if (!more) PadLiveBottomRow(ui, actions, more, helpInBar, toggleMore = { more = !more })
                     }
                 }
             }
@@ -466,6 +467,9 @@ internal fun padLiveLying(width: androidx.compose.ui.unit.Dp, height: androidx.c
 
 /** Lying down, the controls' column: about a third of the screen. */
 private fun padLiveSidePanel(width: androidx.compose.ui.unit.Dp): androidx.compose.ui.unit.Dp = (width * 0.36f).coerceIn(250.dp, 480.dp)
+
+/** Under it (phones 640 and 720 dp wide lying down), the red button takes the room of its « ? », whose words go in the bar's « ? ». */
+private val SIDE_WITH_HELP = 265.dp
 
 /** The 16 pads of the page shown, each row's ▶ at its end, a held effect's panel over the last rows. */
 @Composable
@@ -724,7 +728,7 @@ private val NARROW_ROW = 320.dp
 
 /** « Tout couper », what I play, « ? » and « Plus » / « Moins »: always in sight, by the thumb. */
 @Composable
-private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, toggleMore: () -> Unit) {
+private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boolean, helpInBar: Boolean = false, toggleMore: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         // LP-PETITS: a small phone or a big font (German at 130 % on 360 dp): « Plus » goes under its dots, as « Tout couper »
         // under its square, and leaves its width to « Enregistrer ce que je joue », which is read whole.
@@ -734,7 +738,7 @@ private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boole
             StopAllButton(actions.stopAll)
             PlayedButton(ui.played, actions.played, Modifier.weight(1f), tight, narrow = this@BoxWithConstraints.maxWidth < NARROW_ROW)
             // « Plus » open, « Moins » takes the room (« Aufnehmen, was ich spiele » must not be cut): the « ? » waits.
-            if (!more) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED, Modifier.align(Alignment.CenterVertically), about = listOf("padlive_played"))
+            if (!more && !helpInBar) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED, Modifier.align(Alignment.CenterVertically), about = listOf("padlive_played"))
             val button = Modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(if (more) Neon.SurfaceHigh else Neon.Surface)
                 .clickable(role = Role.Button, onClick = toggleMore).padding(horizontal = if (tight) 6.dp else 16.dp).testTag("padlive_more")
             // Audit lot 6, U18: open, it folds (« Moins », « Tutup », « 閉じる »), no more the ⋯ of a menu still to open.
@@ -766,7 +770,7 @@ private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boole
  * tempo go on a second line under it.
  */
 @Composable
-private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit) {
+private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean = false) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         val font = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
         // 330 dp: a 360 dp phone (336 dp inside its margins) keeps one line at its font's normal size.
@@ -776,7 +780,7 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     PadLiveBack(actions)
                     PadLiveTitle(Modifier.weight(1f))
-                    PadLiveBarHelp()
+                    PadLiveBarHelp(playedHelp)
                     Box(Modifier.testTag("padlive_rec")) { record() }
                 }
                 Row(
@@ -792,7 +796,7 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 PadLiveBack(actions)
                 PadLiveTitle(Modifier.weight(1f))
-                PadLiveBarHelp()
+                PadLiveBarHelp(playedHelp)
                 PadLivePlay(ui, onPlay)
                 Spacer(Modifier.width(6.dp))
                 PadLiveTempo(ui, actions)
@@ -818,17 +822,19 @@ private fun PadLiveTitle(modifier: Modifier) {
 
 /** Lot L22, LOT-AIDE-2: the bar's « ? » (the tempo, REC), with the texts of their own help. */
 @Composable
-private fun PadLiveBarHelp() {
+private fun PadLiveBarHelp(played: Boolean) {
     val tempo = com.pocketstudio.app.help.ScreenHelp.TEMPO_SET
     val take = com.pocketstudio.app.help.Glossary.LIVE_TAKE
+    val mine = com.pocketstudio.app.help.ScreenHelp.PADLIVE_PLAYED
     com.pocketstudio.ui.HelpDot(
         com.pocketstudio.ui.Help(
             tr("Pad Live"),
             // Lot F44, LP-48: what ▶ starts, first.
             tr("▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.") + "\n\n" +
-                tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text,
+                tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text +
+                if (played) "\n\n" + mine.term + " : " + mine.text else "",
         ),
-        about = listOf("padlive_play", "padlive_tempo", "padlive_tempo_less", "padlive_tempo_more", "padlive_tempo_reach_less", "padlive_tempo_reach_more", "padlive_rec", "live_record"),
+        about = listOf("padlive_play", "padlive_tempo", "padlive_tempo_less", "padlive_tempo_more", "padlive_tempo_reach_less", "padlive_tempo_reach_more", "padlive_rec", "live_record") + if (played) listOf("padlive_played") else emptyList(),
     )
 }
 

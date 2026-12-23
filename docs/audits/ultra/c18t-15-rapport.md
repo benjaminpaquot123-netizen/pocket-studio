@@ -3,17 +3,17 @@
 Branche `eq/c18t-15`, partie de `eq/base-c18t` `ddcdae61`, avec le commit des zones de texte de C18T-01 (`b95e072e`).
 État : « tenté », jamais « corrigé » (un testeur neuf doit le constater).
 Rouge avant : 24 tests, 15 rouges, 9 témoins verts. Tests ajoutés ensuite aux endroits voisins, rouges avant leur correction. Vert sur le code relu `2c1bca83`.
-Première relecture (`f9ba0289`) : 0 bloquant, 0 grave, deux défauts tenus en partie (68, 69), repris. Deuxième (`b7ba8c50`) : 1 grave, un roulement complet un peu irrégulier pouvait s'entendre dire « trop lent » ; corrigé dans `aaef017e`, test rouge d'abord. Dernière, par un relecteur neuf : `2c1bca83`, voir `c18t-15-relecture.md`.
+Première relecture (`f9ba0289`) : 0 bloquant, 0 grave, deux défauts tenus en partie (68, 69), repris. Deuxième (`b7ba8c50`) : 1 grave, un roulement complet un peu irrégulier pouvait s'entendre dire « trop lent » ; corrigé dans `aaef017e`, test rouge d'abord. Troisième (`2c1bca83`) : 0 bloquant, 0 grave. Ensuite, un seul ajout, un test d'écran (`C18t15ResultTest`, 4 tests, dont 3 rouges avec l'ancien `PadChallenge.kt`) ; le code de l'appli n'a pas bougé. Dernière relecture : `c18t-15-relecture.md`.
 
 | Défaut | État | Preuve |
 |---|---|---|
 | C18-moteur-36 | tenté | C18t15ExampleTest#theChallengesExampleIsHeardWithSoundsAt44100, #aConvertedSoundKeepsItsLength, #aConvertedStereoSoundKeepsItsSides |
-| C18-live-68 | tenté | C18t15ForgottenHitTest#aHitForgottenInTheRollIsTheOneShown, #aHitForgottenInTheBossIsTheOneShown, #aRollPlayedOnTimeIsNotSaidTooSlow, #anyHitForgottenIsTheOneShown, #theFirstHitForgottenIsTheOneShown, #anEarlyFirstTouchDoesNotMoveTheForgottenHit |
+| C18-live-68 | tenté | C18t15ForgottenHitTest#aHitForgottenInTheRollIsTheOneShown, #aHitForgottenInTheBossIsTheOneShown, #aRollPlayedOnTimeIsNotSaidTooSlow, #anyHitForgottenIsTheOneShown, #theFirstHitForgottenIsTheOneShown, #anEarlyFirstTouchDoesNotMoveTheForgottenHit ; à l'écran : C18t15ResultTest#theHitForgottenIsTheOneNamed, #aRollPlayedOnTimeIsNotSaidTooSlow |
 | C18-live-103 | tenté | C18t15PartyTest#theBigPadsPlayIsWholeOnASmallPhone |
 | C18-live-65 | tenté | C18t15ColourTest#aPieceKeepsItsColourOnPadLive, #markedPadsOfOneColourAreToldApart, #aMarkedPieceAloneInItsColourKeepsIt |
 | C18-live-107 | tenté | C18t15WordsTest#aPageWithoutHitsSaysWhatToDoAt130 |
 | C18-live-108 | tenté | C18t15WordsTest#theHitToSeeAgainIsReadable |
-| C18-live-69 | tenté | C18t15PaceTest#aBouncedTouchIsNotSaidTooFast, #aBounceAnywhereIsNotSaidTooFast, #aBounceHidesNoOtherPace, #aBounceBesideARollIsNotSaidTooFast, #aBounceInAnUnsteadyTryIsNotSaidTooFast, #aWholeRollALittleUnsteadyIsNotSaidTooSlow, #aWholeRollRushedIsStillSaidTooFast, #anUnsteadyHandIsJudgedOnItsTempo, #moreTouchesThanHitsAreScored |
+| C18-live-69 | tenté | C18t15PaceTest#aBouncedTouchIsNotSaidTooFast, #aBounceAnywhereIsNotSaidTooFast, #aBounceHidesNoOtherPace, #aBounceBesideARollIsNotSaidTooFast, #aBounceInAnUnsteadyTryIsNotSaidTooFast, #aWholeRollALittleUnsteadyIsNotSaidTooSlow, #aWholeRollRushedIsStillSaidTooFast, #anUnsteadyHandIsJudgedOnItsTempo, #moreTouchesThanHitsAreScored ; à l'écran : C18t15ResultTest#aBouncedTouchIsNotSaidTooFast |
 
 Déjà faits : aucun. Aucun texte neuf, donc pas de catalogue `c18t_15.json` et aucune clé orpheline de ce lot.
 
@@ -34,7 +34,7 @@ Déjà faits : aucun. Aucun texte neuf, donc pas de catalogue `c18t_15.json` et 
 
 ## Ce qui n'est pas vert
 
-Sur `2c1bca83`, avant fusion dans un paquet :
+Mesuré sur `2c1bca83`, avant l'ajout de `C18t15ResultTest` (vert, joué seul ; rien d'autre n'a changé que ce test et des textes) :
 
 - `:project-model:test` entier : 1724 tests, 1 rouge hérité, `I18nCatalogTest#noTranslationIsLeftUnused` (7 clés orphelines de `en/home.json`, d'autres lots), 1 sauté (`VoiceNotesFileCheck`, aucune voix fournie).
 - Appli (classes du lot, `padlive`, défis, mode fête) : 537 tests, 0 rouge, 274 sautés. Les sautés sont les écrans hérités de `ScreenshotTest` que les deux classes de captures de Pad Live ne gardent pas.
@@ -46,21 +46,21 @@ Captures regardées en entier (non commitées) : défi réussi à 360 dp, consig
 
 tests: --tests '*C18t15*' --tests 'com.pocketstudio.app.padlive.*' --tests '*Challenge*' --tests '*PartyMode*'
 
-fichiers: app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt, app/src/main/java/com/pocketstudio/app/padlive/PartyMode.kt, project-model/src/main/kotlin/com/pocketstudio/model/PadChallenge.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15ColourTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15ExampleTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15PartyTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15WordsTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t15ForgottenHitTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t15PaceTest.kt, docs/decisions/c18t-15.md, docs/audits/ultra/c18t-15-rapport.md, docs/audits/ultra/c18t-15-relecture.md
+fichiers: app/src/main/java/com/pocketstudio/app/padlive/Challenge.kt, app/src/main/java/com/pocketstudio/app/padlive/PartyMode.kt, project-model/src/main/kotlin/com/pocketstudio/model/PadChallenge.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15ColourTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15ExampleTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15PartyTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15ResultTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t15WordsTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t15ForgottenHitTest.kt, project-model/src/test/kotlin/com/pocketstudio/model/C18t15PaceTest.kt, docs/decisions/c18t-15.md, docs/audits/ultra/c18t-15-rapport.md, docs/audits/ultra/c18t-15-relecture.md
 
 chemin: Pad Live, défi, « Écoute » (l'exemple joué) | test: C18t15ExampleTest#theChallengesExampleIsHeardWithSoundsAt44100
-chemin: Pad Live, défi, résultat, coup à revoir | test: C18t15ForgottenHitTest#aHitForgottenInTheRollIsTheOneShown
-chemin: Pad Live, défi, résultat, « trop lent » | test: C18t15ForgottenHitTest#aRollPlayedOnTimeIsNotSaidTooSlow
-chemin: Pad Live, défi, résultat, « trop vite » | test: C18t15PaceTest#aBouncedTouchIsNotSaidTooFast
+chemin: Pad Live, défi, résultat, coup à revoir | test: C18t15ResultTest#theHitForgottenIsTheOneNamed
+chemin: Pad Live, défi, résultat, « trop lent » | test: C18t15ResultTest#aRollPlayedOnTimeIsNotSaidTooSlow
+chemin: Pad Live, défi, résultat, « trop vite » | test: C18t15ResultTest#aBouncedTouchIsNotSaidTooFast
 chemin: « Gros pads », rangée du haut, ▶/■ | test: C18t15PartyTest#theBigPadsPlayIsWholeOnASmallPhone
 chemin: Pad Live, couleur des pads | test: C18t15ColourTest#aPieceKeepsItsColourOnPadLive
 chemin: Pad Live, défi, page sans pad « coup » | test: C18t15WordsTest#aPageWithoutHitsSaysWhatToDoAt130
 chemin: Pad Live, défi, résultat, « À revoir » | test: C18t15WordsTest#theHitToSeeAgainIsReadable
 
-corrige: C18-moteur-36 | gravité: grave
-corrige: C18-live-68 | gravité: gêne
-corrige: C18-live-103 | gravité: gêne
-corrige: C18-live-65 | gravité: détail
-corrige: C18-live-107 | gravité: détail
-corrige: C18-live-108 | gravité: détail
-corrige: C18-live-69 | gravité: détail
+corrige: C18-moteur-36 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; preuve par test rouge puis vert, C18t15ExampleTest
+corrige: C18-live-68 | gravité: moyen
+corrige: C18-live-103 | gravité: moyen
+corrige: C18-live-65 | gravité: mineur
+corrige: C18-live-107 | gravité: mineur
+corrige: C18-live-108 | gravité: mineur
+corrige: C18-live-69 | gravité: mineur

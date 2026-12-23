@@ -192,6 +192,8 @@ class C18t48NotesTest {
         screen()
         holdFinger(clip.notes.last())
         compose.onNodeWithTag("roll_note_force").assertIsDisplayed()
+        // Its name written over it: a slider alone does not say what it sets.
+        compose.onNode(androidx.compose.ui.test.hasText("Force") and androidx.compose.ui.test.hasAnyAncestor(hasTestTag("roll_note_menu"))).assertIsDisplayed()
         shot("menu", last = true)
     }
 
@@ -248,9 +250,12 @@ class C18t48NotesTest {
     /** The whole screen, kept only when C18T_48_SHOTS names a folder (to look at, never a reference). */
     private fun shot(name: String, last: Boolean = false) {
         val dir = System.getenv("C18T_48_SHOTS") ?: return
-        val roots = compose.onAllNodes(isRoot())
-        roots[if (last) roots.fetchSemanticsNodes().size - 1 else 0].captureToImage().asAndroidBitmap().let { b ->
-            java.io.File(dir, "${named.methodName}-$name.png").outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        val to = "$dir/${named.methodName}-$name.png"
+        // A menu is a window of its own: the whole screen then.
+        if (last) com.github.takahirom.roborazzi.captureScreenRoboImage(to, com.github.takahirom.roborazzi.RoborazziOptions(
+            taskType = com.github.takahirom.roborazzi.RoborazziTaskType.Record, captureType = com.github.takahirom.roborazzi.RoborazziOptions.CaptureType.Screenshot(),
+        )) else compose.onAllNodes(isRoot())[0].captureToImage().asAndroidBitmap().let { b ->
+            java.io.File(to).outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
 

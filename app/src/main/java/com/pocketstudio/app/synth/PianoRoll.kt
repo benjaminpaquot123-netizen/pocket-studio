@@ -1760,6 +1760,11 @@ private fun Grid(
                     com.pocketstudio.ui.ScaledDropdownMenu(expanded = true, onDismissRequest = { menu = null }, modifier = Modifier.testTag("roll_note_menu")) {
                         // Lot C18T-48 (V1-025, V1-016): the note's strength first, as the visit says of a long press; in the
                         // menu's own window, over the tutorial's card, the lane under the grid may stay out of sight.
+                        val force = com.pocketstudio.model.i18n.percent((n.velocity * 100).roundToInt())
+                        Row(Modifier.width(244.dp).padding(horizontal = 12.dp)) {
+                            Text(tr("Force"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary)
+                            Text(force, style = com.pocketstudio.ui.MonoStyle, color = Neon.Cyan)
+                        }
                         com.pocketstudio.ui.ProSlider(
                             value = n.velocity, valueRange = 0.05f..1f,
                             onValueChange = { v ->
@@ -1768,7 +1773,7 @@ private fun Grid(
                                 apply(NoteEdits.Result(r.clip, if (n in selection) r.selection else selection), "force-${n.start}-${n.pitch}")
                                 menu = n.copy(velocity = v.coerceIn(0.05f, 1f)) to at
                             },
-                            label = tr("Force"), valueText = com.pocketstudio.model.i18n.percent((n.velocity * 100).roundToInt()),
+                            label = tr("Force"), valueText = force,
                             modifier = Modifier.padding(horizontal = 12.dp).width(220.dp).testTag("roll_note_force"),
                         )
                         androidx.compose.material3.DropdownMenuItem(

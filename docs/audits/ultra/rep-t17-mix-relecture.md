@@ -65,7 +65,7 @@ Rapport comparé aux résultats XML (écrits après la modification du code, 17 
 
 | N° | Gravité | Constat | État |
 |---|---|---|---|
-| 21 | **Grave** | `Tour8KeyboardBigFontTest#phone360At200` est rouge sur la tête lue : à 360 dp et lettres 200 %, un tiers de la hauteur des touches (110 px visibles sur 165) est caché. La ligne neuve n'y est pour rien (interface à 100 %, lettres à 200 % : condition vraie avant comme après). Cause probable à la lecture, dans ce lot : `RecordBar.kt:170` et `:188` gardent toujours la ligne « Garder ce que je viens de jouer » quand le carré ne tient pas ; avant le lot, sur les touches, elle ne venait que s'il y avait quelque chose à garder ou à dire. Or le rapport (`:50`) ajoute cette classe à « tests: », que la porte joue, et dit que sa réparation (C18T-10) entre après ; la classe est aussi dans `scripts/bench/garde-classes.txt:6`, jouée au pré-vol. | ouvert : faire entrer `eq/c18t-10` avec ce lot (il le contient déjà), puis rejouer la classe |
+| 21 | **Grave** | `Tour8KeyboardBigFontTest#phone360At200` est rouge sur la tête lue : à 360 dp et lettres 200 %, un tiers de la hauteur des touches (110 px visibles sur 165) est caché. La ligne neuve n'y est pour rien (interface à 100 %, lettres à 200 % : condition vraie avant comme après). Cause probable à la lecture, dans ce lot : `RecordBar.kt:170` et `:188` gardent toujours la ligne « Garder ce que je viens de jouer » quand le carré ne tient pas ; avant le lot, sur les touches, elle ne venait que s'il y avait quelque chose à garder ou à dire. Or le rapport (`:50`) ajoute cette classe à « tests: », que la porte joue, et dit que sa réparation (C18T-10) entre après ; la classe est aussi dans `scripts/bench/garde-classes.txt:6`, jouée au pré-vol. | corrigé en `1caf67997f` (C18T-10 : à 150 % et plus, la ligne « Garder » de `RecordBar.kt` passe à 48 dp), entré ici par la fusion `6b1e9afea5` ; `phone360At200` vert après elle |
 | 22 | Mineur | `rep-t17-mix-rapport.md:47` dit ce rouge antérieur à la ligne neuve, sans dire qu'il vient probablement de la barre de ce lot, ni qu'un des 63 tests a été sauté (dans la même classe). | ouvert |
 | 23 | Mineur | Le rapport ne dit pas qu'à 115 et 130 % « Clavier / Notes », le titre et les puces passent sous les touches. À 115 %, aucun test de ce lot. | ouvert |
 | 24 | Mineur | Aucune ligne « chemin: » ne nomme `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText`, le test du défaut réparé. | ouvert |
@@ -129,5 +129,9 @@ Non vérifié :
 - l'interface à 115 %, les lettres à 150 % exactement, et l'interface à 130 % avec de grandes lettres : lus, pas mesurés ;
 - les captures de référence `*simple_keys.png` à 130 %, faites avant l'ordre nouveau : sans doute à refaire ;
 - le contenu de C18T-10, de C18T-01 et du paquet 49.
+
+2026-12-23, contrôle du n° 21 par un autre relecteur neuf (tête `dc4f0d61d1`) : seule la dernière case de sa ligne change, de « ouvert » à « corrigé ».
+- Vérifié : `3f60507002` est dans l'historique ; `RecordBar.kt:191` porte la réparation ; le résultat XML de `Tour8KeyboardBigFontTest` (joué à 14:57:47 UTC, après la fusion de 14:55:44 et la compilation de 14:57:30) donne 5 tests, 0 rouge, 1 sauté (`drive`, un siège du banc), et `phone360At200` exige des touches entières ; depuis la fusion, seuls le rapport et cette relecture ont bougé. Aucune autre ligne grave ou bloquante n'est ouverte.
+- Non vérifié : rien n'a été rejoué ni compilé, aucune capture regardée ; `eq/c18t-10` a encore avancé depuis (`8069dbc63a`), sans être fusionné ici ni relu.
 
 Verdict : 0 bloquant, 0 grave

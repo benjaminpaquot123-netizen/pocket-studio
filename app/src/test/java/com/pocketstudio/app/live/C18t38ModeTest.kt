@@ -45,7 +45,7 @@ class C18t38ModeTest {
         PocketStudioTheme { LiveScreen(LiveScreenUi(Project(drums = DrumPattern().toggle(0, 0)).sanitized(), LiveState.on(0), clock = 468, playing = true), LiveActions()) }
     }
 
-    private fun badgeInTheBar(font: Float = 1f) {
+    private fun badgeInTheBar(font: Float = 1f, whole: String = "live_top_bar") {
         RuntimeEnvironment.setFontScale(font)
         show()
         val bar = compose.onNodeWithTag("live_top_bar").getBoundsInRoot()
@@ -55,12 +55,17 @@ class C18t38ModeTest {
             val o = compose.onNodeWithTag(tag).assertIsDisplayed().getBoundsInRoot()
             assertTrue("$tag $o under the badge $badge", o.right <= badge.left + 0.5.dp || o.left >= badge.right - 0.5.dp || o.bottom <= badge.top + 0.5.dp || o.top >= badge.bottom - 0.5.dp)
         }
-        assertEquals(emptyList<String>(), CutWords.under(compose, "live_top_bar").map { it.toString() })
+        assertEquals(emptyList<String>(), CutWords.under(compose, whole).map { it.toString() })
     }
 
     @Test fun theLiveShowsTheModeBadge() = badgeInTheBar()
 
     @Test fun theLiveShowsTheModeBadgeAt200() = badgeInTheBar(2f)
+
+    @Test fun theLiveShowsTheModeBadgeAt130() = badgeInTheBar(1.3f)
+
+    /** « Simple », the longer word (« Tempo », cut there before too, is LiveDock.kt's). */
+    @Test fun theLiveShowsTheSimpleBadgeAt200() { SettingsStore.update(app) { it.copy(simpleMode = true) }; badgeInTheBar(2f, whole = "top_mode") }
 
     @Test @Config(qualifiers = "w316dp-h640dp-xxhdpi") fun theLiveShowsTheModeBadgeOnASmallPhone() = badgeInTheBar()
 

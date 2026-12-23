@@ -103,6 +103,19 @@ class C18t38GrilleTest {
 
     @Test fun everyRowLetterIsWholeUnderAnOpenPanel() = lettersWhole(1f)
 
+    /** A finished song adds the « La prise » line above the grid: row F still whole. */
+    @Test fun everyRowLetterIsWholeWithASongUnderAnOpenPanel() = rowFWholeWithASong(1f)
+
+    @Test fun everyRowLetterIsWholeWithASongUnderAnOpenPanelAt200() = rowFWholeWithASong(2f)
+
+    private fun rowFWholeWithASong(font: Float) {
+        RuntimeEnvironment.setFontScale(font)
+        show(p = com.pocketstudio.app.nav.acidTechnoSong())
+        assertTrue("the take's line is there", there("live_take_choices"))
+        val f = compose.onNodeWithTag("live_row_5").getBoundsInRoot()
+        assertTrue("row F is ${f.bottom - f.top} high", f.bottom - f.top >= 29.5.dp)
+    }
+
     @Test fun everyRowLetterIsWholeUnderAnOpenPanelAt130() = lettersWhole(1.3f)
 
     @Test fun everyRowLetterIsWholeUnderAnOpenPanelAt200() = lettersWhole(2f)

@@ -1,5 +1,5 @@
 # Relecture neuve : lot REP-T17-MIX
-relu : d40c5b41175024f3007a07ffadd7e55cf1aa60a0
+relu : 2f632240010667ae60d59c2eb3780ed4119bbd6d
 
 Relecteur : sous-agent neuf, n'a pas écrit le code. Lecture seule : aucun test lancé par lui, aucune capture regardée, rien essayé sur un téléphone. Sept passes ; le code final est `ba2eb1cff`, les deux dernières ne portent que sur le rapport et les décisions.
 
@@ -37,8 +37,46 @@ Lu : `d40c5b411` (`RepT17MixBarHeightTest.kt` et une ligne du rapport ; aucun co
 
 | N° | Gravité | Constat | État |
 |---|---|---|---|
-| 20 | Mineur | La ligne ajoutée au rapport (« Entrée au paquet 49 ») ne donne aucun résultat pour le test changé, et le nouveau mot, plus long, n'a pas de mesure connue dans la barre. | ouvert : jouer `RepT17MixBarHeightTest` sur la tête fusionnée avec `eq/rep-t17-annuler` |
+| 20 | Mineur | La ligne ajoutée au rapport (« Entrée au paquet 49 ») ne donne aucun résultat pour le test changé, et le nouveau mot, plus long, n'a pas de mesure connue dans la barre. | fait : 5 tests sur 5 verts sur la tête du paquet 49 et `19cd164954` (résultat XML lu le 2026-12-23) |
 
 Non vérifié : le test n'a pas été joué, ni ici ni sur la tête fusionnée.
 
-Verdict : 0 bloquant, 0 grave
+Verdict de cette passe : aucun bloquant, aucun grave.
+
+## 2026-12-23, neuvième passe : T17-24 à 130 % sur la tête du paquet 49 (relecteur neuf)
+
+Lu : `2f63224001`, soit la fusion du paquet 49 (`2d7a7ad01c`, non relue ici), `19cd164954` (une condition, `SynthScreen.kt:475-477`) et le rapport. Lecture seule : ni Gradle, ni self-test.
+
+**La phrase T17-24 est tenue dans le test à 130 %.** `RepT17MixKeepTest` : 5 tests sur 5 verts. À 130 % sur 360 × 780, la touche va de 329,6 à 479,6 dp avant et après la première note ; à 100 %, de 408 à 558 dp avant et après.
+
+Effet de la ligne sur les autres réglages (à la lecture), page Clavier du mode Simple, téléphone debout :
+
+| Réglage | Effet |
+|---|---|
+| Interface 85 ou 100 %, lettres normales | inchangé |
+| Lettres du téléphone à 115 % ou plus | inchangé, même à 85 % d'interface (`coerceAtLeast(1f)`) |
+| Interface 115 ou 130 % | nouveau : les touches passent au-dessus de « Clavier / Notes », du titre et des puces |
+| Lettres et interface un peu grandes (110 % et 115 %) | nouveau aussi : leur produit passe 115 % |
+| Mode complet, téléphone couché, tablette debout | hors de la condition |
+
+Aucun autre usage cassé vu à la lecture : l'ordre nouveau est celui qui existait déjà pour les grandes lettres.
+
+Rapport comparé aux résultats XML (écrits après la modification du code, 17 classes) : « 63 tests, 1 rouge » est exact. « La seule condition de C18T-92, rien d'autre » est exact. « fichiers: » couvre `SynthScreen.kt`. Les fusions à blanc avec `eq/c18t-10` et `eq/c18t-92` passent sans conflit.
+
+| N° | Gravité | Constat | État |
+|---|---|---|---|
+| 21 | **Grave** | `Tour8KeyboardBigFontTest#phone360At200` est rouge sur la tête lue : à 360 dp et lettres 200 %, un tiers de la hauteur des touches (110 px visibles sur 165) est caché. La ligne neuve n'y est pour rien (interface à 100 %, lettres à 200 % : condition vraie avant comme après). Cause probable à la lecture, dans ce lot : `RecordBar.kt:170` et `:188` gardent toujours la ligne « Garder ce que je viens de jouer » quand le carré ne tient pas ; avant le lot, sur les touches, elle ne venait que s'il y avait quelque chose à garder ou à dire. Or le rapport (`:50`) ajoute cette classe à « tests: », que la porte joue, et dit que sa réparation (C18T-10) entre après ; la classe est aussi dans `scripts/bench/garde-classes.txt:6`, jouée au pré-vol. | ouvert : faire entrer `eq/c18t-10` avec ce lot (il le contient déjà), puis rejouer la classe |
+| 22 | Mineur | `rep-t17-mix-rapport.md:47` dit ce rouge antérieur à la ligne neuve, sans dire qu'il vient probablement de la barre de ce lot, ni qu'un des 63 tests a été sauté (dans la même classe). | ouvert |
+| 23 | Mineur | Le rapport ne dit pas qu'à 115 et 130 % « Clavier / Notes », le titre et les puces passent sous les touches. À 115 %, aucun test de ce lot. | ouvert |
+| 24 | Mineur | Aucune ligne « chemin: » ne nomme `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText`, le test du défaut réparé. | ouvert |
+| 25 | Mineur | `FloatingKeyboard.kt:135` compare encore les seules lettres du téléphone au même seuil, et le commentaire de `BIG_LETTERS` (`SynthScreen.kt:704`) ne parle pas de la taille de l'interface. | ouvert, ancien |
+| 26 | Mineur | Des tests voisins à 130 % n'ont pas été rejoués sur cette tête : `Tour6GuideCoversTest`, `SimpleModeAuditTest`, `ThumbBarBigTextTest`, `TabletUprightTest`, ni le reste de « tests: » (dont `RepMix*` et `BenchTour1Test`). Rien à la lecture n'annonce un rouge. | ouvert |
+
+Non vérifié :
+- rien n'a été joué par moi ; je n'ai regardé aucune capture, ni essayé sur un téléphone ;
+- la cause du n° 21 est lue dans le code, pas prouvée par un test sans `RecordBar.kt` du lot ; aucun résultat d'avant `19cd164954` n'est sur le disque ;
+- que C18T-10 rend ce test vert vient de son rapport, pas d'un essai sur cette tête ;
+- l'interface à 115 %, et l'interface à 130 % avec les lettres à 130 ou 200 %, n'ont pas de mesure ici ;
+- le contenu du paquet 49, déjà relu lot par lot.
+
+Verdict : 0 bloquant, 1 grave

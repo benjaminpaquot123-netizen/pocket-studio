@@ -1,6 +1,6 @@
 # Lot C18T-70 : retrouver ses notes, longueur des parties (rapport)
 
-Branche `eq/c18t-70`, partie de `eq/c18t-25` c976e997, avec `eq/c18t-18` 5cf21c4d, `eq/c18t-58` da768d0f, `eq/c18t-59` 7992f782 et `eq/c18t-61` 561b0c22 fusionnées. Rouge b43e30d3, vert 5a1b4205, tests côté appli 222058cd ; puis, après une relecture : rouge b520c203, vert ead6db30 ; rouge c0084f89, vert c2a7c436. Tout est « tenté » : pas encore constaté par un testeur neuf.
+Branche `eq/c18t-70`, partie de `eq/c18t-25` c976e997, avec `eq/c18t-18` 5cf21c4d, `eq/c18t-58` da768d0f, `eq/c18t-59` c7a3dfb2 et `eq/c18t-61` fddb93bf fusionnées (ces deux-là apportent `eq/c18t-01` et `eq/c18t-10`). Rouge b43e30d3, vert 5a1b4205, tests côté appli 222058cd ; puis, après une relecture : rouge b520c203, vert ead6db30 ; rouge c0084f89, vert c2a7c436. Tout est « tenté » : pas encore constaté par un testeur neuf.
 
 - Tentés : les 6 défauts de la fiche et AIL-10. Déjà faits : aucun. Clés orphelines du lot : aucune, aucun texte ajouté.
 - Rouge prouvé sur le code d'origine : 18 tests sur 30 côté modèle, les 12 autres sont des témoins ou des gardes. Un 31e test (« Ma mélodie » en 3/4), rouge en b520c203, vert en ead6db30, et un 32e (la même en première piste, en 3/4 et 2/4), rouge en c0084f89, vert en c2a7c436. Côté appli, les 3 tests ont été écrits après la réparation ; rejoués avec les sources du modèle de b43e30d3, les 3 sont rouges.
@@ -13,8 +13,8 @@ Branche `eq/c18t-70`, partie de `eq/c18t-25` c976e997, avec `eq/c18t-18` 5cf21c4
   - (2) `app/ui/AppRoot.kt:4774` (rattrapé par `copyOf`) et `TutoChecks.kt:1247` (hors liste) comparent deux scènes avec leur mémoire d'accords : deux scènes aux mêmes notes peuvent y passer pour différentes ;
   - (3) après une coupe où une piste est en cours de boucle, le plan (`SessionScreen.kt:1484`) et le tuto (`TutoChecks.kt:2206`) comptent la deuxième moitié comme la suite de la première.
 - Choix écrits dans `docs/decisions/c18t-70.md`. À savoir : au deuxième changement d'accords, l'octave peut différer d'avant ce lot, car le chemin le plus court part maintenant des notes du début.
-- Fin de lot, sur c2a7c436 : `:project-model:test` entier, 1864 tests, 1 rouge hérité ; tests du lot et anciens tests ciblés côté appli, 176 tests, 0 rouge. Pas rejoués après les dernières corrections, qui ne touchent que `SimpleMelody.add` : la garde transverse, jouée sur ead6db30, rouge (48 classes, 754 tests) par les deux rouges hérités ci-dessous ; et, joués sur 222058cd : self-test vert (391 verts, 0 rouge, 168 sautés) ; `ScreenshotTest` et `WriteScreenshotTest` verts, sans comparer les captures aux images de référence.
-- Rouges hérités, annoncés dans les consignes, non réparés : `I18nCatalogTest#noTranslationIsLeftUnused` (clés d'autres lots, dont home.json) et `Tour8KeyboardBigFontTest#phone360At200`.
+- Fin de lot, sur 1c4a6d44 (toutes les bases fusionnées) : `:project-model:test` entier, 1864 tests, 1 rouge hérité ; tests du lot et anciens tests ciblés côté appli, 176 tests, 0 rouge ; garde transverse : 48 classes d'appli, 757 tests, 0 rouge, mais sa partie langues est rouge par le même rouge hérité ; self-test vert (401 verts, 0 rouge, 168 sautés). Joués sur 222058cd et pas rejoués depuis : `ScreenshotTest` et `WriteScreenshotTest` verts, sans comparer les captures aux images de référence.
+- Rouge hérité, annoncé dans les consignes, non réparé : `I18nCatalogTest#noTranslationIsLeftUnused` (8 clés orphelines de home.json, d'autres lots). `Tour8KeyboardBigFontTest#phone360At200`, rouge avant la dernière fusion des bases, ne l'est plus.
 - Rien n'a été écouté : les preuves portent sur les notes écrites et sur les places de reprise, pas sur le son.
 
 tests: *C18t70SongKeepsTest

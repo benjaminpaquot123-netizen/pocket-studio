@@ -80,6 +80,10 @@ class PlayedTake(private val vm: RhythmViewModel) {
     /** A word for the player (too short, no room, placed), shown once. */
     val message: StateFlow<String?> = _message.asStateFlow()
 
+    private val _unwritten = MutableStateFlow(false)
+    /** The take waiting came back from a write that failed: its sheet, over the messages, says it as long as it waits. */
+    val unwritten: StateFlow<Boolean> = _unwritten.asStateFlow()
+
     fun messageShown() {
         _message.value = null
     }
@@ -273,6 +277,7 @@ class PlayedTake(private val vm: RhythmViewModel) {
         take = Pcm(data.copyOf(frames * 2), 2, ResampleSource.RATE)
         takeBpm = bpm
         takeBeats = count.beatsPerBar
+        _unwritten.value = false
         _ui.value = PlayedTakeUi.Done(bars)
         AppLog.add("Pad Live : prise de $bars mesures à ${"%.1f".format(bpm)} BPM")
     }
@@ -332,8 +337,9 @@ class PlayedTake(private val vm: RhythmViewModel) {
                 take = pcm
                 takeBpm = bpm
                 takeBeats = beats
+                _unwritten.value = true
                 _ui.value = PlayedTakeUi.Done(bars)
-                _message.value = tr("Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.")
+                _message.value = unwrittenWords()
             } else {
                 _message.value = tr("Le fichier n'a pas pu être créé.")
             }
@@ -430,3 +436,6 @@ class PlayedTake(private val vm: RhythmViewModel) {
         private const val LIMIT_NOTICE_SECONDS = 8.0
     }
 }
+
+/** C18-live-75: the phone could not write the take. */
+internal fun unwrittenWords(): String = tr("Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.")

@@ -70,19 +70,19 @@ class CutModel(
 
     /**
      * Every change goes to the shelf first, which gives each piece its identity, name and colour; the project then
-     * keeps the cuts with them. A change the
+     * keeps the cuts with them. The ticks stay ours: the shelf only knows the ones made on purpose. A change the
      * screen makes by itself ([shelve] false: the first auto cuts, « Un bout » placed) reaches the shelf only with
      * the user's first gesture.
      */
     private fun save(shelve: Boolean = true) {
         if (shelve) touched = true
         if (touched) stamp()
-        onChange(cuts)
+        onChange(toSave(cuts))
     }
 
     /** The cuts on the shelf, each piece given back with its identity, name and colour. */
     private fun stamp() {
-        shelf?.sync(cuts, title, frames)?.let { stamped ->
+        shelf?.sync(toSave(cuts), title, frames)?.let { stamped ->
             cuts = cuts.copy(stems = cuts.stems.map { sc ->
                 val st = stamped.of(sc.stem)
                 if (st == null || st.pieces.size != sc.pieces.size) sc else sc.copy(pieces = st.pieces, span = st.span)
@@ -166,7 +166,7 @@ class CutModel(
         }
         // The project has just made the step the banner's « Annuler » takes back: a piece it already had there changing
         // would be another step on top. The workshop has it; the project follows with the next gesture.
-        if (shelf == null || own == null) onChange(cuts)
+        if (shelf == null || own == null) onChange(toSave(cuts))
     }
 
     /**
@@ -183,6 +183,27 @@ class CutModel(
     /** The stem shown (0 drums, 1 bass, 2 other, 3 voice): the voice first, it is what is cut most. */
     var stem by mutableIntStateOf(VOCALS_STEM)
 
+    /**
+     * Review of remix2 (grave): the pieces ticked ON PURPOSE (their number, their tile, « Tout choisir »), by stem and by
+     * their bounds — not their index, which shifts with every cut — so no edit loses them. Only those are
+     * saved ([toSave]); « Enlever » takes every tick shown (C18-remix-107).
+     */
+    private val ticked = mutableSetOf<Triple<Int, Long, Long>>().apply {
+        // The choices of a saved project count as ticked on purpose.
+        cuts.stems.forEach { sc -> sc.chosen.forEach { i -> sc.pieces.getOrNull(i)?.let { add(Triple(sc.stem, it.start, it.end)) } } }
+    }
+
+    /**
+     * Review of remix2 (grave, third pass): what the project keeps. A choice made by placing the play head (A7) is a
+     * moment's choice: it lights the send buttons now but is not saved, so reopening the cut screen never turns it into
+     * a tick « Enlever » would take.
+     */
+    private fun toSave(c: SongCuts): SongCuts = c.copy(stems = c.stems.map { sc ->
+        sc.copy(chosen = sc.chosen.filter { i -> sc.pieces.getOrNull(i)?.let { Triple(sc.stem, it.start, it.end) in ticked } == true })
+    })
+
+    private fun tickedOnPurpose(i: Int): Boolean = pieces.getOrNull(i)?.let { Triple(stem, it.start, it.end) in ticked } == true
+
     /** The orange play head: where « Couper ici », « Début » and « Fin » act; a touch on the curve moves it. */
     var cursor by mutableLongStateOf(0L)
 
@@ -198,7 +219,7 @@ class CutModel(
     val auto: AutoCut get() = cuts.of(stem)?.auto?.let { a -> AutoCut.entries.firstOrNull { it.name == a && it != AutoCut.Selection } } ?: defaultAuto(stem)
 
     /** C18-remix-07: a step remembers the stem it was made on: undoing it only touches that one, in view. */
-    private class Step(val cuts: SongCuts, val follow: Follow?, val stem: Int)
+    private class Step(val cuts: SongCuts, val follow: Follow?, val stem: Int, val mode: AutoCut)
 
     private val history = ArrayDeque<Step>()
     var undoCount by mutableIntStateOf(0)
@@ -292,7 +313,7 @@ class CutModel(
     }
 
     private fun pushUndo() {
-        history.addLast(Step(cuts, following(), stem))
+        history.addLast(Step(cuts, following(), stem, mode))
         while (history.size > MAX_UNDO) history.removeFirst()
         undoCount = history.size
     }
@@ -347,7 +368,7 @@ class CutModel(
         val i = current.takeIf { it >= 0 } ?: return refuse(CutRefusal.Gap)
         val p = pieces[i]
         val f = inside(cursor, p.start, p.end - crumb) ?: return refuse(CutRefusal.Edge)
-        return edit { s -> withPieces(s, Cuts.setStart(s.pieces, i, f)) }
+        return edit { s -> withPieces(s, Cuts.setStart(s.pieces, i, f)) } || refuse(CutRefusal.Edge)
     }
 
     /** « Fin »: the piece under the play head ends there (« Un bout »: its « Fin » goes to the play head). */
@@ -357,12 +378,12 @@ class CutModel(
         val i = current.takeIf { it >= 0 } ?: return refuse(CutRefusal.Gap)
         val p = pieces[i]
         val f = inside(cursor, p.start + crumb, p.end) ?: return refuse(CutRefusal.Edge)
-        return edit { s -> withPieces(s, Cuts.setEnd(s.pieces, i, f, frames)) }
+        return edit { s -> withPieces(s, Cuts.setEnd(s.pieces, i, f, frames)) } || refuse(CutRefusal.Edge)
     }
 
     /**
-     * « Enlever »: the ticked pieces go, all of them and no other (C18-remix-107, 64: every tick shown was made on
-     * purpose, a touch on the curve ticks nothing); none ticked: the one under the play head.
+     * « Enlever »: the pieces shown ticked go, all of them and no other (C18-remix-107, 64), however they were ticked and
+     * even after their ends moved or an « Annuler »; none ticked: the one under the play head.
      */
     fun remove(): Boolean {
         refused = null
@@ -474,6 +495,9 @@ class CutModel(
 
     fun toggleChosen(i: Int) {
         if (i !in pieces.indices) return
+        val p = pieces[i]
+        val key = Triple(stem, p.start, p.end)
+        if (i in chosen) ticked.remove(key) else ticked.add(key)
         setChosen(chosen.toMutableSet().apply { if (!add(i)) remove(i) }.sorted())
     }
 
@@ -494,9 +518,23 @@ class CutModel(
         return true
     }
 
+    /**
+     * Tour 6, control Ba-2 (A7): a touch on a piece's body in « Phrases », « Attaques », « Mesures » chooses it — it is
+     * added, never taken out, so placing the play head again in a chosen piece keeps it chosen (its number or its tile
+     * untick it). False in « Un bout » or off the pieces.
+     */
+    fun choosePieceAt(at: Long): Boolean {
+        if (single) return false
+        val i = Cuts.pieceAt(pieces, at).takeIf { it in pieces.indices } ?: return false
+        if (i !in chosen) setChosen((chosen + i).sorted())
+        return true
+    }
+
     /** « Tout choisir », or none when all are. */
     fun chooseAll() {
         val all = pieces.indices.toList()
+        ticked.removeAll { it.first == stem }
+        if (chosen.size != all.size) pieces.forEach { ticked.add(Triple(stem, it.start, it.end)) }
         cuts = cuts.with(stemCuts().copy(chosen = if (chosen.size == all.size) emptyList() else all))
         save()
     }
@@ -616,10 +654,12 @@ class CutModel(
         refused = null
         val before = step.cuts
         val followed = step.follow
-        if (step.stem != stem && !(single && following()?.from == step.stem)) {
+        if (step.stem != stem && !(single && step.mode == AutoCut.Selection && following()?.from == step.stem)) {
             follow = null
             stem = step.stem
         }
+        // The same between « Un bout » and the pieces: what goes back is in view.
+        if (single != (step.mode == AutoCut.Selection)) mode = step.mode
         val old = before.of(step.stem)
         cuts = if (old != null) cuts.with(old) else cuts.copy(stems = cuts.stems.filter { it.stem != step.stem })
         // The passage that follows goes back with the piece it comes from.

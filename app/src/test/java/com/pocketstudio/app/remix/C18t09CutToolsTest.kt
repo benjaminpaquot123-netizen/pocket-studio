@@ -218,19 +218,4 @@ class C18t09CutToolsTest {
         compose.waitForIdle()
         assertTrue("the song's last pieces went: it ends at bar ${model.pieces.last().end / bar}, not 60", model.pieces.last().end == 60 * bar || said())
     }
-
-    /** V1-158: « Je touche la courbe du son : la lecture se place là, et aucun bout ne se coche. » */
-    @Test
-    fun aTouchOnTheCurvePlacesTheHeadAndTicksNothing() {
-        val half = BoardTestKit.FRAMES / 2
-        val cuts = SongCuts("song", listOf(StemCuts(VOCALS_STEM, listOf(CutPiece(0, half), CutPiece(half, 2 * half)), auto = "Phrases")))
-        val model = CutTestKit.model(cuts)
-        show(CutTestKit.Board(cuts), model)
-        val before = model.cursor
-        compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(width * 0.25f, height * 0.6f)) }
-        compose.waitForIdle()
-        assertTrue("the head did not move", model.cursor != before)
-        assertTrue("the touch is not on a piece", model.current >= 0)
-        assertEquals("a touch on the curve ticked a piece", emptyList<Int>(), model.chosen)
-    }
 }

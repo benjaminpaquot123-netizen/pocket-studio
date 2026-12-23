@@ -274,7 +274,7 @@ fun CutScreen(
             when {
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
-                else -> note = stopText(mode, found, ui.frames)
+                !model.single -> note = stopText(mode, found, ui.frames)
             }
             model.firstCuts(mode, 0L, ui.frames, found.orEmpty(), view.start.toLong())
         }

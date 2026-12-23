@@ -541,9 +541,11 @@ fun LiveScreen(
                         val sixRows = GRID_PAD_V * 2 + HEADER_COMPACT + 44.dp + (ROW_MIN_DENSE + 4.dp) * 6 + 4.dp * 2
                         // At the usual size too (a song's « La prise » line, a top line of two lines in a long language): the
                         // panel gives way down to PANEL_MIN_SONG; short of that the top line waits for it to fold.
-                        // Weighed at its two lines, whatever it shows: a touch on « Lancer à » (longer words) never hides it.
-                        val showTop = if (big) maxHeight - sixRows - topLine - 4.dp >= PANEL_MIN_BIG
-                        else maxHeight - sixRows - maxOf(topLine, TOP_LINE_TWO) - 4.dp >= PANEL_MIN_SONG
+                        // Weighed at fixed heights, never at the words shown: a touch on « Lancer à » (longer words) moves nothing
+                        // away. Where two lines would squeeze the panel, « Cases » alone waits for it to fold.
+                        val spare = maxHeight - sixRows - 4.dp
+                        val showTop = if (big) spare - topLine >= PANEL_MIN_BIG else spare - TOP_LINE_ONE >= PANEL_MIN_SONG
+                        val showCases = big || spare - TOP_LINE_TWO >= PANEL_MIN_SONG
                         val exact = maxHeight - sixRows - if (showTop) topLine + 4.dp else 0.dp
                         val panelMin = if (big) PANEL_MIN_BIG else if (exact >= PANEL_MIN_SONG && exact < PANEL_MIN) exact else PANEL_MIN
                         // The six rows and the edge of row G (it says that the grid scrolls), whatever the height of the top line
@@ -556,7 +558,7 @@ fun LiveScreen(
                             else -> (maxHeight - gridDense).coerceIn(panelMin, PANEL_MAX)
                         }.coerceAtMost((maxHeight - gridShort).coerceAtLeast(panelMin))
                         Column(Modifier.fillMaxSize()) {
-                            LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f), dense = true, topLine = showTop, onTopLine = { topLine = it })
+                            LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f), dense = true, topLine = showTop, cases = showCases, onTopLine = { topLine = it })
                             LivePanel(
                                 ui, columns, actions, fx, pads, padsActions, sideBySide = wide, fold = { panelOpen = false },
                                 tab = tab, choose = choose, immersive = immersive, toggleFull = toggleFull, sideways = false,
@@ -708,8 +710,9 @@ private val PANEL_MAX = 470.dp
 /** V1-100: the same past the phone's 100 % text size, where the six rows come first. */
 private val PANEL_MIN_BIG = 200.dp
 /** V1-100: how far the panel gives way at 100 % so that row F stays whole; short of that, [PANEL_MIN]. */
-private val PANEL_MIN_SONG = 224.dp
-/** « Lancer à » over « Cases » at 100 %, when both do not fit on one line. */
+private val PANEL_MIN_SONG = 264.dp
+/** The grid's top line at 100 %: « Lancer à » alone or beside « Cases », and over it when both do not fit on one line. */
+private val TOP_LINE_ONE = 48.dp
 private val TOP_LINE_TWO = 96.dp
 
 /**
@@ -1334,6 +1337,8 @@ private fun LiveGrid(
     take: (@Composable () -> Unit)? = null,
     /** V1-100: false: « Lancer à » and « Cases » give their line to the rows (a small phone at a big text size, panel open). */
     topLine: Boolean = true,
+    /** V1-100: false: « Cases » alone waits, « Lancer à » keeps its one line. */
+    cases: Boolean = true,
     /** V1-100: how tall that line really is. */
     onTopLine: (Dp) -> Unit = {},
 ) = BoxWithConstraints(modifier.background(GridLook.Ground)) {
@@ -1419,7 +1424,7 @@ private fun LiveGrid(
                 verticalArrangement = Arrangement.spacedBy(gap, Alignment.CenterVertically),
             ) {
                 launchAt(Modifier.align(Alignment.CenterVertically))
-                CasesStepper(shown, actions.setRows, Modifier.align(Alignment.CenterVertically))
+                if (cases) CasesStepper(shown, actions.setRows, Modifier.align(Alignment.CenterVertically))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                 // Lot « Aide à jour »: the empty corner over the bricks' letters holds the grid's « ? ».

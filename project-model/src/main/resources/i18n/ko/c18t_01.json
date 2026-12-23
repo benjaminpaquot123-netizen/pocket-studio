@@ -1,1 +1,19 @@
-{}
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · 모두 완료",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · 고칠 것: %4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · %4$d/%5$d단계: %6$s",
+  "%s : rien à changer. Les notes laissent des silences et vont bien avec les accords.": "%s: 바꿀 것이 없어요. 음 사이에 쉼이 있고, 코드와 잘 어울려요.",
+  "Les notes vont bien avec les accords.": "음이 코드와 잘 어울려요.",
+  "Il y a de la place entre les notes.": "음 사이에 여유가 있어요.",
+  "L'idée est là.": "아이디어는 좋아요.",
+  "À faire : mets plus de notes de l'accord, surtout sur le premier temps de chaque mesure.": "할 일: 코드의 음을 더 놓으세요. 특히 각 마디의 첫 박에요.",
+  "À faire : enlève une ou deux notes, pour laisser un silence.": "할 일: 음을 한두 개 지워 쉼을 만드세요.",
+  "À faire : change la hauteur d'une ou deux notes.": "할 일: 음 한두 개의 높이를 바꾸세요.",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "할 일: 어떤 음은 더 세게, 어떤 음은 더 여리게 하세요.",
+  "À faire : allonge une note et raccourcis-en une autre.": "할 일: 음 하나는 늘리고 다른 하나는 줄이세요.",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "할 일: 마디마다 음을 조금씩 바꾸세요. 너무 많이 반복돼요.",
+  "À faire : fais une ligne de 8 mesures.": "할 일: 8마디짜리 라인으로 만드세요.",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "할 일: 코드와 함께 다시 듣고 거슬리는 음을 바꾸세요.",
+  "À faire : réécoute tout et change ce qui te plaît le moins.": "할 일: 전체를 다시 듣고 가장 마음에 들지 않는 부분을 바꾸세요.",
+  "%1$s : %2$s %3$s": "%1$s: %2$s %3$s"
+}

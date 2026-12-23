@@ -1,1 +1,8 @@
-{}
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "주황색 선 아래에 조각이 없어요: 곡선에서 조각을 터치해요.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "이 트랙에는 이미 최대 개수인 조각 %d개가 있어요: 더 자르려면 조각을 하나 빼요.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "조각이 너무 많아요: 트랙 하나에는 최대 %d개까지예요. 바뀐 것은 없어요. 조각을 빼거나 더 짧은 구간을 확대해요.",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "주황색 선이 조각 가장자리에 너무 가까워요: 조금 떨어뜨려요.",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "옆 조각들 사이에 한 박자 루프가 들어갈 자리가 없어요.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "%1$s까지만 잘랐어요: 트랙 하나에는 조각이 최대 %2$d개까지예요."
+}

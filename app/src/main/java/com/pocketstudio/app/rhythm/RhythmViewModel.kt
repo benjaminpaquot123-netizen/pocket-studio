@@ -6245,9 +6245,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val at = takePosition()
             livePadTapped(pad, cut = true)
             if (now == null || now.oneShot || old.oneShot) continue
-            val pass = old.beats.coerceAtLeast(1) * 4.0
-            val line = if (h.from >= at) h.from else h.from + kotlin.math.ceil((at - h.from) / pass) * pass
-            keepPadTap(com.pocketstudio.model.LivePadTake.Tap(pad, at, h.velocity, clip = now, line = line))
+            keepPadTap(com.pocketstudio.model.LivePadTake.refilled(pad, h, old, now, at))
         }
     }
 
@@ -6292,10 +6290,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * The live pads the take played, as one sound on a new audio track « Pads live », a song clip
-     * where the take begins in the song ([songStart]): folded into the take's undo step when
-     * nothing was done since. No free audio track: said, the take keeps the rest.
+     * where the take begins in the song ([songStart]), in every undo and redo step the take is in:
+     * they come and go with it. No free audio track: said, the take keeps the rest.
      */
-    private fun bouncePerformancePads(spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>, start: Int, end: Int, songStart: Int, before: Project) {
+    private fun bouncePerformancePads(spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>, start: Int, end: Int, songStart: Int) {
         if (spans.isEmpty()) return
         val p = project.value
         if (p.audioTracks.size >= AudioTrack.MAX) {
@@ -6303,14 +6301,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         val bpm = p.tempoBpm
-        val writing = PadsWriting(p.liveTake) { w -> writePads(w, spans, clips, start, end, songStart, bpm, before) }
+        val writing = PadsWriting(p.liveTake) { w -> writePads(w, spans, clips, start, end, songStart, bpm) }
         padsWritings += writing
         writing.job = writing.write(writing)
     }
 
     private fun writePads(
         writing: PadsWriting, spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>,
-        start: Int, end: Int, songStart: Int, bpm: Double, before: Project,
+        start: Int, end: Int, songStart: Int, bpm: Double,
     ): kotlinx.coroutines.Job? =
         audioJob(tr("Écriture des pads live…"), always = true) {
             val sounds = withContext(Dispatchers.IO) { padSoundsOf(spans.map { it.pad }, clips) { padSamples.read(it) } }
@@ -6324,18 +6322,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             padSamples.register(prepared)
             // Pad Live B3: with how each pad played, for « Pistes séparées » (one file per pad).
             val record = com.pocketstudio.app.padlive.PerfExport.record(-1, spans, clips, start, end, bpm)
-            val live = project.value.liveTake
-            val add: (Project) -> Project = { q ->
-                q.withPadsTrack(sample.file, pcm.seconds, songStart, record, heard = writing.replacedIn(live) != true, latest = live == writing.takeId) ?: q
+            // In every step the take is in (↶ and ↷ alike) and in what a take under way goes back to; never a step of its own.
+            fun added(q: Project): Project? = writing.replacedIn(q.liveTake)?.let { replaced ->
+                q.withPadsTrack(sample.file, pcm.seconds, songStart, record, heard = !replaced, latest = q.liveTake == writing.takeId)
             }
             padsWritings -= writing
-            if (session.undoDepth == performanceDoneDepth && performanceDoneDepth >= 0 && performanceDoneId == writing.takeId) {
-                // Nothing done since the take: the pads join its undo step.
-                session.editQuietly(add)
-                session.commitQuietEdits(before, performanceDoneDepth - 1)
-                performanceDoneDepth = session.undoDepth
-            } else {
-                session.edit(transform = add)
+            val room = added(project.value) != null
+            session.editEverywhere { added(it) ?: it }
+            performanceBefore = performanceBefore?.let { added(it) ?: it }
+            if (!room) {
+                _notice.value = tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")
+                return@audioJob
             }
             pushAudio()
             pushMixer()
@@ -6420,7 +6417,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val (padSpans, padClips) = padsPlayed(project.value, t.start, end)
         performancePadTaps = ArrayList()
         padSpansForTest = padSpans
-        bouncePerformancePads(padSpans, padClips, t.start, end, if (performanceAppend) before.song.sumOf { before.partSteps(it) } else 0, undoTo)
+        bouncePerformancePads(padSpans, padClips, t.start, end, if (performanceAppend) before.song.sumOf { before.partSteps(it) } else 0)
         // Never silently: the song full (128 parts) or no lane left for a setting moved.
         val lost = listOfNotNull(
             tr("Le morceau est plein (%d parties) : la fin de la prise n'a pas été écrite.", SongPart.MAX_PARTS).takeIf { written.cut },

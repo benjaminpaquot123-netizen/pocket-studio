@@ -10,6 +10,7 @@ import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.Project
 import org.junit.After
@@ -238,5 +239,16 @@ class C18t20LiveRetourTest {
         vm.undo()
         settle { hasPads(vm.project.value) }
         assertTrue("the first take's pads are in the song", vm.project.value.audioTracks.any { it.name == "Pads live" && it.clip != null })
+    }
+
+    /** The last audio track taken while the pads were being written: said, never « tes pads sont sur la piste ». */
+    @Test
+    fun noAudioTrackLeftWhenThePadsAreWrittenIsSaid() {
+        val vm = takeJustEnded(end = 816).vm
+        vm.session.edit { p -> generateSequence(p) { it.addAudioTrack("Voix") }.last() }
+        assertFalse("still being written", hasPads(vm.project.value))
+        settle { vm.notice.value?.contains("pads live") == true }
+        assertEquals("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.", vm.notice.value)
+        assertFalse(hasPads(vm.project.value))
     }
 }

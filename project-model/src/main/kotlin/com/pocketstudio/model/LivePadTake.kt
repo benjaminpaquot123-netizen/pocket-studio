@@ -1,6 +1,7 @@
 package com.pocketstudio.model
 
 import kotlin.math.ceil
+import kotlin.math.floor
 
 /**
  * The live pads played during a Live take (« les pads sont enregistrés »): when each pad sounded,
@@ -13,7 +14,7 @@ object LivePadTake {
      * A tap on [pad] (-1: « Tout couper ») at transport step [at], [velocity] its strength (a controller's pad; 1 on the screen).
      * [bar] (Pad Live B2): its row was launched: it starts on the next bar line (one already waiting moves there, one
      * playing goes on). [clip]: what the pad held then (null: what it holds when the take ends). [cut]: not a finger, the
-     * pad is silenced (another of its group was struck, it was emptied). [line]: it starts there, whatever its grid says.
+     * pad is silenced (another of its group was struck, it was emptied). [line]: it starts there, whatever its grid says; [origin]: see [Held].
      */
     data class Tap(
         val pad: Int,
@@ -23,6 +24,7 @@ object LivePadTake {
         val clip: LiveClip? = null,
         val cut: Boolean = false,
         val line: Double? = null,
+        val origin: Double? = null,
     )
 
     /**
@@ -40,8 +42,31 @@ object LivePadTake {
         val clip: LiveClip? = null,
     )
 
-    /** A pad struck before a take: the step it starts (or started) on, its strength and its sound. */
-    data class Held(val from: Double, val velocity: Float = 1f, val clip: LiveClip? = null)
+    /**
+     * A pad struck before a take: the step it starts (or started) on, its strength and its sound. [origin]: a loop
+     * refilled while it played, the step its passes count from (null: [from]); its sound is heard from [from].
+     */
+    data class Held(val from: Double, val velocity: Float = 1f, val clip: LiveClip? = null, val origin: Double? = null)
+
+    /** The transport steps one pass of loop [clip] lasts. */
+    private fun passOf(clip: LiveClip) = clip.beats.coerceAtLeast(1) * 4.0
+
+    /**
+     * Loop [h] given sound [now] at step [at], as the engine plays it (ClipLauncher::render): still waiting, it starts on
+     * its line; else the pass it is in takes the new sound's length: already over, the new sound starts at once and again
+     * on the next pass; not over, it comes with the next pass.
+     */
+    fun refilled(pad: Int, h: Held, old: LiveClip, now: LiveClip, at: Double): Tap {
+        val tap = Tap(pad, at, h.velocity, clip = now)
+        if (h.origin == null && h.from >= at) return tap.copy(line = h.from)
+        val first = h.origin ?: h.from
+        val length = passOf(now)
+        var origin = first + floor((at - first) / passOf(old)) * passOf(old)
+        if (at < origin + length) return tap.copy(line = if (at == origin) at else origin + length, origin = origin)
+        origin += length
+        if (at >= origin + length) origin = floor(at / length) * length
+        return tap.copy(line = at, origin = origin)
+    }
 
     private fun strength(velocity: Float) = velocity.takeIf { it.isFinite() && it > 0f }?.coerceAtMost(1f) ?: 1f
 
@@ -65,11 +90,11 @@ object LivePadTake {
         if (tap.cut) return held - tap.pad
         if (on != null && on.clip?.oneShot != true) return when {
             !tap.bar -> held - tap.pad
-            on.from > tap.at -> held + (tap.pad to on.copy(from = barLine(tap.at, beatsPerBar)))
+            on.origin == null && on.from > tap.at -> held + (tap.pad to on.copy(from = barLine(tap.at, beatsPerBar)))
             else -> held
         }
         val clip = tap.clip ?: return held
-        return held + (tap.pad to Held(lineOf(tap, clip, beatsPerBar), strength(tap.velocity), clip))
+        return held + (tap.pad to Held(lineOf(tap, clip, beatsPerBar), strength(tap.velocity), clip, tap.origin))
     }
 
     /**
@@ -92,7 +117,11 @@ object LivePadTake {
         val out = ArrayList<Span>()
         fun stop(pad: Int, at: Double) {
             val h = on.remove(pad) ?: return
-            if (at > h.from && at > start) out += Span(pad, h.from, minOf(at, end.toDouble()), velocity = h.velocity, clip = h.clip)
+            // Refilled in the middle of a pass: that pass's end, then the passes from their own line.
+            val next = if (h.origin != null && h.clip != null) h.origin + passOf(h.clip) else h.from
+            if (next > h.from && h.from > h.origin!! && minOf(at, next) > maxOf(h.from, start.toDouble())) out += Span(pad, h.from, minOf(at, next, end.toDouble()), velocity = h.velocity, clip = h.clip)
+            val from = if (h.origin != null && h.from > h.origin) maxOf(h.from, next) else h.from
+            if (at > from && at > start && from < end) out += Span(pad, from, minOf(at, end.toDouble()), velocity = h.velocity, clip = h.clip)
         }
         fun begin(pad: Int, clip: LiveClip, h: Held) {
             if (h.from >= end) return
@@ -123,10 +152,10 @@ object LivePadTake {
             if (h != null) {
                 // A row launched: a pad still waiting waits for the bar line instead, one playing goes on.
                 if (!tap.bar) stop(tap.pad, tap.at)
-                else if (h.from > tap.at) on[tap.pad] = h.copy(from = barLine(tap.at, beatsPerBar))
+                else if (h.origin == null && h.from > tap.at) on[tap.pad] = h.copy(from = barLine(tap.at, beatsPerBar))
                 continue
             }
-            begin(tap.pad, clip, Held(lineOf(tap, clip, beatsPerBar), strength(tap.velocity), tap.clip))
+            begin(tap.pad, clip, Held(lineOf(tap, clip, beatsPerBar), strength(tap.velocity), tap.clip, tap.origin))
         }
         on.keys.toList().forEach { stop(it, end.toDouble()) }
         return out.sortedWith(compareBy({ it.from }, { it.pad }))

@@ -125,6 +125,8 @@ class BugReportActions(
     /** « Prendre une capture »: the sheet hides, the 📸 chip waits. */
     val takePicture: () -> Unit = {},
     val remove: (Long) -> Unit = {},
+    /** The previous session's crash taken out of the report. */
+    val removeCrash: () -> Unit = {},
     /** « Voir le rapport » / « Masquer le rapport ». */
     val togglePreview: () -> Unit = {},
     val share: () -> Unit = {},
@@ -163,8 +165,11 @@ fun BugReportContent(ui: BugReportUi, actions: BugReportActions, modifier: Modif
                 Icon(Icons.Filled.Warning, contentDescription = null, tint = Neon.Amber)
                 Text(
                     tr("L'appli s'est fermée d'un coup la dernière fois : ce qui s'est passé avant est joint."),
-                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(start = 10.dp),
+                    style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(start = 10.dp),
                 )
+                IconButton(onClick = actions.removeCrash, modifier = Modifier.testTag("bug_crash_remove")) {
+                    Icon(Icons.Filled.Close, contentDescription = tr("Retirer"), tint = Neon.TextSecondary)
+                }
             }
         }
         OutlinedTextField(
@@ -433,7 +438,7 @@ fun BugReportHost(vm: BugReportViewModel, projectName: String?) {
                 runCatching { if (slots >= 2) pickMany.launch(request) else if (slots == 1) pickOne.launch(request) }
                     .onFailure { Journal.error("sélecteur de photos", it) }
             },
-            takePicture = vm::startCapture, remove = vm::remove, togglePreview = vm::togglePreview, share = vm::share, copy = vm::copyText, close = vm::close,
+            takePicture = vm::startCapture, remove = vm::remove, removeCrash = vm::removeCrash, togglePreview = vm::togglePreview, share = vm::share, copy = vm::copyText, close = vm::close,
         ),
     )
 }

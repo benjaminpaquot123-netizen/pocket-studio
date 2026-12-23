@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.pocketstudio.app.learn.spot
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.width
@@ -185,7 +186,10 @@ private fun IdleBar(ui: RecordBarUi, actions: RecordBarActions, modifier: Modifi
         else if (!ownLine) SecondSquare(ui, actions, keepWords.trim(), Modifier.width(square).heightIn(min = 48.dp))
         ui.help?.let { com.pocketstudio.ui.HelpDot(it, about = listOf("record_start", "record_count_in", "keep_played")) }
     }
-    if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
+    // Lot C18T-10: from 150 % up, the whole sentence on this line took 91 dp and hid the bottom of the keys (360 dp at
+    // 200 %): the icon and its word, side by side, 48 dp high.
+    if (ownLine && fontScale >= LARGE_TEXT) SecondSquare(ui, actions, keepWords.trim(), Modifier.fillMaxWidth().heightIn(min = 48.dp), inLine = true)
+    else if (ownLine) SecondPlace(ui, actions, keepWords, Modifier.fillMaxWidth().heightIn(min = height))
     }
     }
     }
@@ -206,19 +210,21 @@ private fun SecondPlace(ui: RecordBarUi, actions: RecordBarActions, words: Strin
     }
 }
 
-/** The second place in the row: an icon over its word, the whole sentence said to TalkBack. */
+/** The second place in the row, an icon over its word, or [inLine] on its own line, an icon beside it; TalkBack says the whole sentence. */
 @Composable
-private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier) {
+private fun SecondSquare(ui: RecordBarUi, actions: RecordBarActions, words: String, modifier: Modifier, inLine: Boolean = false) {
     if (ui.empty) {
         val said = tr("Rien n'a été joué pendant la prise.")
-        SquareWords(Icons.Filled.Info, tr("Vide"), "empty_word", Neon.Amber, modifier.semantics { contentDescription = said }.testTag("take_empty"))
+        SquareWords(Icons.Filled.Info, tr("Vide"), "empty_word", Neon.Amber, modifier.semantics { contentDescription = said }.testTag("take_empty"), inLine)
     } else {
         val on = ui.enabled && ui.canKeepPlayed
         val ink = MaterialTheme.colorScheme.onSurface
         SquareWords(
             Icons.Filled.History, tr("Garder"), "keep_word", if (on) ink else ink.copy(alpha = 0.38f),
-            modifier.clip(RoundedCornerShape(12.dp)).clickable(enabled = on, role = Role.Button, onClick = actions.keepPlayed)
+            modifier.then(if (inLine) Modifier.border(1.dp, ink.copy(alpha = if (on) 0.5f else 0.12f), CircleShape).clip(CircleShape) else Modifier.clip(RoundedCornerShape(12.dp)))
+                .clickable(enabled = on, role = Role.Button, onClick = actions.keepPlayed)
                 .semantics { contentDescription = words }.testTag("keep_played"),
+            inLine,
         )
     }
 }
@@ -231,8 +237,13 @@ private fun squareWord(fontScale: Float) = MaterialTheme.typography.labelSmall.l
 }
 
 @Composable
-private fun SquareWords(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, ink: Color, modifier: Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+private fun SquareWords(icon: androidx.compose.ui.graphics.vector.ImageVector, word: String, tag: String, ink: Color, modifier: Modifier, inLine: Boolean) {
+    if (inLine) {
+        Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, contentDescription = null, Modifier.size(24.dp), tint = ink)
+            Text(word, style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics { testTag = tag })
+        }
+    } else Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, contentDescription = null, Modifier.size(24.dp), tint = ink)
         Text(word, style = squareWord(androidx.compose.ui.platform.LocalDensity.current.fontScale), color = ink, maxLines = 1, softWrap = false, modifier = Modifier.clearAndSetSemantics { testTag = tag })
     }
@@ -300,69 +311,172 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
     // T17-24: one height from the count-in to the last note, the tallest it has been.
     var tallest by remember(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp) { mutableStateOf(0.dp) }
     val density = androidx.compose.ui.platform.LocalDensity.current
-    Row(
-        modifier.fillMaxWidth().onSizeChanged { tallest = maxOf(tallest, with(density) { it.height.toDp() }) }.heightIn(min = maxOf(height, tallest)).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
-            .padding(horizontal = 12.dp, vertical = 4.dp).testTag("record_running"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        if (counting) {
-            // Big, where the eyes are: the beats left before the take.
-            Text(
-                "${take.beatsLeft}", style = MaterialTheme.typography.displaySmall.copy(fontSize = 40.sp), color = Neon.Red,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.widthIn(min = 40.dp).testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite },
-            )
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                // The place of the take's three lines, blank (34 dp: its « Annuler » less this big figure): the bar does not grow as the take starts.
-                Column(Modifier.padding(end = 34.dp).graphicsLayer { alpha = 0f }.clearAndSetSemantics {}) {
-                    Text(tr("Enregistrement"), style = MaterialTheme.typography.titleMedium)
-                    Text(ui.counter() ?: " ", style = MonoStyle, maxLines = 2)
-                    Text(take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2)
-                }
-                Column {
-                    Text(tr("Prêt ?"), style = MaterialTheme.typography.titleMedium)
-                    Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 3)
-                }
-            }
-        } else {
-            RecDot()
-            Column(Modifier.weight(1f)) {
-                Text(tr("Enregistrement"), style = MaterialTheme.typography.titleMedium, color = Neon.RedText)
-                Counter(ui.counter)
-                // Round 3, n° 37 (seat B b, TalkBack): each note kept is said and seen as it is played.
-                if (take.notes > 0 || take.hits > 0) {
-                    Text(
-                        take.summary(), style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary, maxLines = 2,
-                        modifier = Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite },
-                    )
-                } else {
-                    // Its place, blank until the first note: the keys under the bar do not go down under the finger.
-                    Text(
-                        take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2,
-                        modifier = Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {},
-                    )
-                }
-            }
-        }
-        if (!counting) {
-            // SONS-56: the last note or hit played comes off, the take going on. Always there while it
-            // records (greyed until something is played): nothing moves under the finger.
-            IconButton(
-                onClick = actions.undoLast, enabled = ui.canUndoLast,
-                modifier = Modifier.size(48.dp).testTag("record_undo_last"),
-            ) {
-                Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler la dernière note jouée"))
-            }
-        }
-        Button(
-            onClick = actions.record,
-            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
-            contentPadding = ButtonDefaults.TextButtonContentPadding,
-            modifier = Modifier.heightIn(min = 48.dp).testTag("record_stop"),
+    val counterAtStart = remember { androidx.compose.runtime.snapshots.Snapshot.withoutReadObservation { ui.counter() } } ?: ""
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
+        val frame = Modifier.fillMaxWidth().onSizeChanged { tallest = maxOf(tallest, with(density) { it.height.toDp() }) }.heightIn(min = maxOf(height, tallest))
+            .clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
+            .padding(horizontal = 12.dp, vertical = 4.dp).testTag("record_running")
+        if (!wordsStayBeside(take, counterAtStart, maxWidth - 24.dp)) StackedTake(ui, take, actions, frame)
+        else Row(
+            frame,
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Icon(Icons.Filled.Stop, contentDescription = null, Modifier.size(18.dp))
-            Text(" " + tr("Arrêter"), maxLines = 1)
+            if (counting) {
+                // Big, where the eyes are: the beats left before the take.
+                Text(
+                    "${take.beatsLeft}", style = MaterialTheme.typography.displaySmall.copy(fontSize = 40.sp), color = Neon.Red,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.widthIn(min = 40.dp).testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    // The place of the take's three lines, blank (34 dp: its « Annuler » less this big figure): the bar does not grow as the take starts.
+                    Column(Modifier.padding(end = 34.dp).graphicsLayer { alpha = 0f }.clearAndSetSemantics {}) {
+                        Text(tr("Enregistrement"), style = MaterialTheme.typography.titleMedium)
+                        Text(ui.counter() ?: " ", style = MonoStyle, maxLines = 2)
+                        Text(take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2)
+                    }
+                    Column {
+                        Text(tr("Prêt ?"), style = MaterialTheme.typography.titleMedium)
+                        Text(tr("La prise commence après le décompte."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                    }
+                }
+            } else {
+                RecDot()
+                Column(Modifier.weight(1f)) {
+                    Text(tr("Enregistrement"), style = MaterialTheme.typography.titleMedium, color = Neon.RedText)
+                    Counter(ui.counter)
+                    // Round 3, n° 37 (seat B b, TalkBack): each note kept is said and seen as it is played.
+                    if (take.notes > 0 || take.hits > 0) {
+                        Text(
+                            take.summary(), style = MaterialTheme.typography.bodySmall, color = Neon.TextPrimary, maxLines = 2,
+                            modifier = Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite },
+                        )
+                    } else {
+                        // Its place, blank until the first note: the keys under the bar do not go down under the finger.
+                        Text(
+                            take.copy(notes = 1).summary(), style = MaterialTheme.typography.bodySmall, maxLines = 2,
+                            modifier = Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {},
+                        )
+                    }
+                }
+            }
+            if (!counting) {
+                UndoLast(ui, actions)
+            }
+            StopTake(actions)
+        }
+    }
+}
+
+/** SONS-56: the last note or hit played comes off, the take going on. Always there while it records (greyed until something is played): nothing moves under the finger. */
+@Composable
+private fun UndoLast(ui: RecordBarUi, actions: RecordBarActions) {
+    IconButton(
+        onClick = actions.undoLast, enabled = ui.canUndoLast,
+        modifier = Modifier.size(48.dp).testTag("record_undo_last"),
+    ) {
+        Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler la dernière note jouée"))
+    }
+}
+
+@Composable
+private fun StopTake(actions: RecordBarActions) {
+    Button(
+        onClick = actions.record,
+        colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
+        contentPadding = ButtonDefaults.TextButtonContentPadding,
+        modifier = Modifier.heightIn(min = 48.dp).testTag("record_stop"),
+    ) {
+        Icon(Icons.Filled.Stop, contentDescription = null, Modifier.size(18.dp))
+        Text(" " + tr("Arrêter"), maxLines = 1)
+    }
+}
+
+/**
+ * Lot REP-BARRE-PRISE: whether the take's words stay beside its buttons in [width]: always under 150 %, and past it while
+ * they read there (« Enregistrement » on one line, the count-in's sentence on three, the counter and what the take kept
+ * on two, no word cut). The counter as the bar came: it changes with the parts, and the bar must not change its shape
+ * during a take.
+ */
+@Composable
+private fun wordsStayBeside(take: NoteTakeUi, counterAtStart: String, width: Dp): Boolean {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    if (density.fontScale < LARGE_TEXT) return true
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+    val type = MaterialTheme.typography
+    val title = tr("Enregistrement")
+    val sentence = tr("La prise commence après le décompte.")
+    val kept = take.copy(notes = 88, hits = 88).summary()
+    val stop = " " + tr("Arrêter")
+    return remember(width, density, type, title, sentence, kept, stop, counterAtStart) {
+        with(density) {
+            // « Arrêter » (its icon, 12 dp on each side), then the dot and « Annuler » or the count-in's figure, 10 dp between them.
+            val beside = width - measurer.measure(stop, type.labelLarge).size.width.toDp() - 18.dp - BUTTON_TEXT_ROOM - 10.dp
+            val figure = maxOf(40.dp, measurer.measure("4", type.displaySmall.copy(fontSize = 40.sp, fontWeight = FontWeight.Bold)).size.width.toDp())
+            fun reads(text: String, style: androidx.compose.ui.text.TextStyle, room: Dp, lines: Int): Boolean {
+                val r = measurer.measure(text, style, constraints = androidx.compose.ui.unit.Constraints(maxWidth = room.roundToPx().coerceAtLeast(1)))
+                return r.lineCount <= lines && !com.pocketstudio.ui.splitsAWord(r, text)
+            }
+            val inTake = beside - 16.dp - 48.dp - 20.dp
+            reads(title, type.titleMedium, inTake, 1) && reads(counterAtStart, MonoStyle, inTake, 2) && reads(kept, type.bodySmall, inTake, 2) &&
+                reads(sentence, type.bodySmall, beside - figure - 10.dp, 3)
+        }
+    }
+}
+
+/** The counter's own line height said: [WholeWordsText] would take the taller one of the text around it. */
+private val STACKED_COUNTER = MonoStyle.copy(lineHeight = 17.sp, letterSpacing = 0.sp)
+
+/**
+ * Lot REP-BARRE-PRISE: the take's bar where its words do not read beside its buttons (360 dp at 200 %: the count-in stood
+ * 267 dp tall and pushed the bottom of the keys under the tabs): three lines, each as tall in the count-in as in the take,
+ * so neither the keys under the bar nor « Arrêter » move.
+ */
+@Composable
+private fun StackedTake(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, modifier: Modifier) {
+    val counting = take.phase == TakePhase.COUNT_IN
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    val type = MaterialTheme.typography
+    val unseen = Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics {}
+    // The figure is big already: it grows up to 130 %, then leaves its room to the words.
+    val figure = type.displaySmall.let {
+        val less = minOf(1f, 1.3f / fontScale)
+        it.copy(fontSize = 40.sp * less, lineHeight = it.lineHeight * less, fontWeight = FontWeight.Bold)
+    }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.CenterStart) {
+            // Its place kept, blank, during the take.
+            Row(if (counting) Modifier else unseen, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "${if (counting) take.beatsLeft else 4}", style = figure, color = Neon.Red,
+                    modifier = Modifier.widthIn(min = 40.dp).then(if (counting) Modifier.testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite } else Modifier),
+                )
+                Text(tr("La prise commence après le décompte."), style = type.bodySmall, color = Neon.TextSecondary, modifier = Modifier.weight(1f))
+            }
+            if (counting) WholeWordsText(tr("Enregistrement"), unseen.padding(end = 84.dp), style = type.titleMedium, maxLines = 1)
+            else Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                RecDot()
+                WholeWordsText(tr("Enregistrement"), Modifier.weight(1f), style = type.titleMedium, color = Neon.RedText, maxLines = 1)
+                UndoLast(ui, actions)
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                Text(" ", style = STACKED_COUNTER, minLines = 2, modifier = unseen)
+                WholeWordsText(tr("Prêt ?"), if (counting) Modifier else unseen, style = type.titleMedium, maxLines = 1)
+                ui.counter()?.let { WholeWordsText(it, if (counting) unseen else Modifier.testTag("record_counter"), style = STACKED_COUNTER, color = Neon.TextPrimary) }
+            }
+            StopTake(actions)
+        }
+        Box(contentAlignment = Alignment.CenterStart) {
+            // Its line kept at its full size (the words shrink, and their line with them): « Arrêter » does not move at a note.
+            Text(take.copy(notes = 88, hits = 88).summary(), style = type.bodySmall, maxLines = 1, softWrap = false, modifier = unseen)
+            // Round 3, n° 37 (seat B b, TalkBack): each note kept is said and seen as it is played.
+            if (!counting && (take.notes > 0 || take.hits > 0)) WholeWordsText(
+                take.summary(), Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite },
+                style = type.bodySmall, color = Neon.TextPrimary, maxLines = 1,
+            )
         }
     }
 }

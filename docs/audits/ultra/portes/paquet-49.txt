@@ -173,3 +173,17 @@ filtre: rep tuto-4 com.pocketstudio.app.CountWordsTest
 filtre: rep tuto-4 *TutoReadabilityBudgetTest
 filtre: rep tuto-4 *TutoLot4Test
 filtre: rep tuto-4 *Coquille2SeatTest
+zone: rep tuto-5 756eda5af7d911371552b29bf835aae34c9bd5c4
+filtre: rep tuto-5 *RepTuto5*
+filtre: rep tuto-5 *.TutoTest
+filtre: rep tuto-5 *T11N6OneCopyButtonTest
+filtre: rep tuto-5 *RhythmHeadTutoTest
+filtre: rep tuto-5 *L29TutoPanelWholeTest
+filtre: rep tuto-5 *Tour9L15GridLineTest
+filtre: rep tuto-5 *Tour9L14TutoPanelTest
+filtre: rep tuto-5 *Tour6TutoPanelFitHeaderTest
+filtre: rep tuto-5 com.pocketstudio.app.CountWordsTest
+filtre: rep tuto-5 *TutoReadabilityBudgetTest
+filtre: rep tuto-5 *TutoLot4Test
+filtre: rep tuto-5 *Coquille2SeatTest
+filtre: rep tuto-5 *ScreenScanTest

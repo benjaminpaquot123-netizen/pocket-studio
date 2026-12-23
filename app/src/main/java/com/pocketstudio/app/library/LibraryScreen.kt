@@ -426,9 +426,9 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
         Text(mySoundDetails(s), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         // C18-langues-18: a word that does not fit goes down whole, never cut in two.
         @OptIn(ExperimentalLayoutApi::class)
-        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        FlowRow(Modifier.fillMaxWidth()) {
             TextButton(onClick = { deleting = true }, modifier = Modifier.testTag("library_mine_delete")) { Text(tr("Supprimer"), color = Neon.RedText, maxLines = 1, softWrap = false) }
-            FlowRow(horizontalArrangement = Arrangement.End) {
+            FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
                 TextButton(onClick = onDone, modifier = Modifier.testTag("library_mine_cancel")) { Text(tr("Annuler"), maxLines = 1, softWrap = false) }
                 FilledTonalButton(
                     onClick = {

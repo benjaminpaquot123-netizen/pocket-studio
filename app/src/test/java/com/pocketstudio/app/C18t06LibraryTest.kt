@@ -1,6 +1,7 @@
 package com.pocketstudio.app
 
 import android.app.Application
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -191,6 +192,22 @@ class C18t06LibraryTest {
         compose.onNodeWithTag("library_shelf_mine").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("library_mine_0").assertTextContains("Refrain de juin", substring = true)
+    }
+
+    /** The family's only kept sound filed elsewhere: its folders again, « Ma bibliothèque » still among them. */
+    @Test
+    fun theFamilysLastKeptSoundFiledElsewhereGivesTheFoldersBack() {
+        val sound = kept("Voix")
+        runBlocking { MySoundLibrary.refresh(app) }
+        compose.setContent {
+            val mine by MySoundLibrary.sounds.collectAsState()
+            PocketStudioTheme { LibraryScreen(LibraryUi(PacksUi(IndexState.Ready(PackIndex(emptyList()))), target = "le pad 1", startKind = "vocal", mine = mine), LibraryActions()) }
+        }
+        compose.onNodeWithTag("library_mine_0").assertExists()
+        runBlocking { MySoundLibrary.setKind(app, sound.id, "loop") }
+        compose.waitForIdle()
+        assertFalse(exists("library_mine_0"))
+        compose.onNodeWithTag("library_shelf_mine").assertExists()
     }
 
     // ---- V1-167: the family of the sound being edited is in view

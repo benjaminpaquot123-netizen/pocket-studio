@@ -125,7 +125,8 @@ internal fun partyItems(installed: List<PackManifest>, kind: String? = null): Li
 
 /**
  * V1-187: « 808 1 » to « 808 40 » say nothing of how they sound: the word under such a name, its measured
- * character (« Grave et rond »), or its family's name when nobody measured it. Null: the name says enough.
+ * character (« Grave et rond »), or its family's name when nobody measured it: both are folder titles the
+ * catalogues already hold. Null: the name says enough.
  */
 internal fun wordOf(ref: SoundRef): String? {
     val sound = (ref as? SoundRef.Pack)?.sound ?: return null
@@ -564,7 +565,7 @@ private fun Sounds(options: List<SoundOption>, ui: ShelfBrowserUi, actions: Shel
         val chosen = ui.chosen == option.ref
         val starred = ui.starred?.invoke(option) ?: keyOf(option.ref)?.let { it in favorites }
         val source = option.name.substringAfter(" · ", "").takeIf { it.isNotBlank() }?.let { pack -> tr(pack) }
-            .let { pack -> listOfNotNull(wordOf(option.ref)?.let { tr(it) }, pack).joinToString(" · ").ifEmpty { null } }
+            .let { pack -> listOfNotNull(wordOf(option.ref)?.let { title -> tr(title) }, pack).joinToString(" · ").ifEmpty { null } }
         SoundTile(
             title = tr(option.name.substringBefore(" · ")), icon = if (playing) Icons.Filled.GraphicEq else look.icon,
             accent = look.color, selected = playing || chosen,

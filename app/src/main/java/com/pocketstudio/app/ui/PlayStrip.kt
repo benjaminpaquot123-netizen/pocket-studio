@@ -86,7 +86,14 @@ data class PlayPosition(
     val name: String, val bar: Int, val bars: Int, val loop: Boolean = false,
     /** Tour 6 lot 7 (U1): the part queued to come next (« Jouer depuis… » while the song plays), null: none. */
     val next: String? = null,
-)
+) {
+    /**
+     * REP-TUTO-4, T17-30 and TUTOB-35: stopped, [name] is where the song starts and not the part shown (« départ » is
+     * said beside the bar). Out of the constructor: the same place in the song stays the same position.
+     */
+    var start: Boolean = false
+        internal set
+}
 
 /** How a part is named in the strip: its section name (« Refrain »), else its scene's letter. */
 fun partName(p: Project, scene: Int): String =
@@ -119,7 +126,7 @@ fun playPosition(p: Project, playing: Boolean, songIndex: Int, bar: Int, playFro
         else -> {
             // Stopped: where ▶ starts (review G1, tour 9: naming the edited part needs ▶ to start there too, the view model's).
             val from = playFrom.takeIf { it in song.indices } ?: 0
-            PlayPosition(partName(p, song[from].scene), p.songStepOf(from) / spb + 1, songBars)
+            PlayPosition(partName(p, song[from].scene), p.songStepOf(from) / spb + 1, songBars).also { it.start = song[from].scene != p.scene }
         }
     }
 }
@@ -405,6 +412,17 @@ private fun PositionLabel(ui: PlayStripUi, actions: PlayStripActions, modifier: 
                             Text(
                                 tr("en boucle"), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1, softWrap = false,
                                 modifier = Modifier.padding(end = 4.dp).testTag("top_position_loop_word"),
+                            )
+                            Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
+                        }
+                    } else if (pos.start) {
+                        // REP-TUTO-4, T17-30: the name above is the song's start, not the part shown. Half the room each, so
+                        // both stay whole at a big text size.
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                tr("départ"), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1, softWrap = false,
+                                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(BAR_LEAST_SP.sp, MaterialTheme.typography.labelSmall.fontSize),
+                                modifier = Modifier.weight(1f, fill = false).padding(end = 4.dp).testTag("top_position_start_word"),
                             )
                             Box(Modifier.weight(1f, fill = false)) { BarsFitting(pos.bar, pos.bars, color) }
                         }

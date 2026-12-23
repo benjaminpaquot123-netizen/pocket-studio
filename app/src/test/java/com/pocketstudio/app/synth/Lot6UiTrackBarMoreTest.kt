@@ -62,7 +62,7 @@ class Lot6UiTrackBarMoreTest {
         assertNotNull("the row goes on past the right edge: a sign there", more)
         assertEquals("right after the row's right edge, not over it", row.right, more!!.boundsInRoot.left, 2f)
         // C18T-04, V1-171: « Je touche la flèche au bout des onglets de pistes : la rangée avance » (it took no touch before).
-        assertTrue("the sign moves the row on", more.config.contains(SemanticsActions.OnClick))
+        assertTrue("the sign moves the row on", node("track_bar_more_icon_touch")!!.config.contains(SemanticsActions.OnClick))
         assertNull("at the start, nothing before", node("track_bar_less"))
         // Half way: both sides go on.
         scrollBy(200f)

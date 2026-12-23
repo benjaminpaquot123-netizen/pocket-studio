@@ -66,6 +66,7 @@ import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.TrackColors
 import com.pocketstudio.ui.trackColor
+import androidx.compose.ui.zIndex
 import kotlinx.coroutines.launch
 
 /**
@@ -342,7 +343,8 @@ fun TrackBar(
 
 /**
  * Lot 6, R19: the sign that the row goes on past this edge (an arrow, mirrored in a right-to-left language).
- * C18T-04 (V1-171): touched, it moves the row on: as high as the chips, down to the screen's edge.
+ * C18T-04 (V1-171): touched, it moves the row on. Its touch is 24 dp wide (the least a target may be), as high as the
+ * chips: from the margin to a finger's edge over the row, where the chip is cut anyway.
  * Arrows, not chevrons: the bench describes ← and → (its IconShapes had no left chevron: self-test red).
  */
 @Composable
@@ -355,14 +357,17 @@ private fun RowMoreSign(forward: Boolean, onClick: () -> Unit, modifier: Modifie
     val slot = 14.dp
     val held = 6.dp
     Box(
-        modifier.layout { measurable, constraints ->
+        modifier.zIndex(1f).layout { measurable, constraints ->
             val drawn = measurable.measure(constraints.copy(minWidth = 0, maxWidth = slot.roundToPx()))
             layout(held.roundToPx(), drawn.height) { drawn.placeRelative(if (forward) 0 else held.roundToPx() - drawn.width, 0) }
-        }.width(slot).height(44.dp)
-            .clickable(onClickLabel = null, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .semantics { contentDescription = tr("Voir les autres pistes") },
+        }.width(slot).height(44.dp),
         contentAlignment = Alignment.Center,
     ) {
+        Box(
+            Modifier.wrapContentSize(if (forward) Alignment.CenterEnd else Alignment.CenterStart, unbounded = true).width(24.dp).height(44.dp)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+                .semantics { contentDescription = tr("Voir les autres pistes") }.testTag("${iconTag}_touch"),
+        )
         Icon(
             if (forward) Icons.AutoMirrored.Filled.ArrowForward else Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = null, tint = Neon.TextPrimary, modifier = Modifier.wrapContentSize(if (forward) Alignment.CenterStart else Alignment.CenterEnd, unbounded = true).size(16.dp).testTag(iconTag),

@@ -107,6 +107,8 @@ class SimpleMixUi(
     val listening: AloneListen?,
     /** The most urgent tip (null: nothing to say). */
     val tip: MixTip?,
+    /** The drum sounds cut on their own (their strip's mute, set in the Mode complet), by pad. */
+    val padMutes: Set<Int> = emptySet(),
 )
 
 class SimpleMixActions(

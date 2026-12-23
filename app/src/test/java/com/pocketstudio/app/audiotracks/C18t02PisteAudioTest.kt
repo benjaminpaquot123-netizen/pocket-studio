@@ -67,6 +67,14 @@ class C18t02PisteAudioTest {
         compose.onNodeWithText("Supprimer la piste (Annuler possible)").performClick()
         compose.waitForIdle()
         assertEquals("the take running was thrown away without a question", 0, removed)
+        compose.onNodeWithText("Continuer la prise").performClick()
+        compose.waitForIdle()
+        assertEquals("« Continuer la prise » keeps the track", 0, removed)
+        compose.onNodeWithContentDescription("Options de Voix").performScrollTo().performClick()
+        compose.onNodeWithText("Supprimer la piste (Annuler possible)").performClick()
+        compose.onNodeWithText("Jeter la prise").performClick()
+        compose.waitForIdle()
+        assertEquals("« Jeter la prise » removes it", 1, removed)
     }
 
     /**

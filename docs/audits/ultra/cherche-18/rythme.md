@@ -3311,6 +3311,38 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Après avoir essayé une ambiance sur un son de batterie, son vumètre bouge encore dans le Mix.
 - Tests rouges : `Cherche18RythmeVumetreTest#theMeterStillMovesOnceTheAmbienceIsLetGo` (témoin vert : `#control_withoutAMeterThePadGoesBack`)
 
+### C18-rythme-418 (gêne) Changer les accords puis revenir écrase les sauts d'octave de la 303
+- Écran : Morceau, « Accords du morceau », et la page 303.
+- Gestes : Une ligne 303 avec des pas descendus par « Octave plus bas ». « Accords du morceau » : passer de I à V, « Appliquer » ; revenir à I, « Appliquer ».
+- Vu : La ligne ne revient pas : ses pas graves restent collés sur l'octave du dessus (une ligne qui saute 36, 24, 36, 24 devient 36, 36, 36, 36). Le saut qui faisait la ligne a disparu, sans un mot. Après un aller-retour I, ii, I, c'est la note la plus haute qui revient une octave trop bas.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt:281-282` (`reharmonizedAcid`) : une note sortie des trois octaves de la 303 est repliée d'une octave, et la note repliée est écrite à la place de la vraie. Le repli lui-même est voulu (`docs/DECISIONS.md:517`) ; la perte au retour n'y est pas dite. Autre cause que C18-rythme-411 (le sens du déplacement, `stepsBetween`), même geste. Les lignes 303 des styles n'y touchent pas : il faut des pas descendus à la main.
+- Acceptation : Je change les accords, puis je remets les premiers : ma ligne 303 est exactement celle d'avant.
+- Test rouge : `Cherche18RythmeModelAccordsRetourTest.the303sLowStepsComeBackLow` (témoin vert : `control_aFlat303LineComesBack`).
+
+### C18-rythme-419 (gêne) Changer les accords puis revenir laisse les notes de passage un demi-ton à côté
+- Écran : Morceau, « Accords du morceau », et le piano roll.
+- Gestes : Une mélodie avec une note hors de la gamme (la note bleue d'un blues, une note de passage). « Accords du morceau » : un autre degré, « Appliquer » ; revenir au premier, « Appliquer ».
+- Vu : La note de passage est revenue un demi-ton à côté : en Do blues, le fa dièse est devenu un fa ; en Do majeur, le do dièse est devenu un ré. Les autres notes sont à leur place.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt:301` (`Harmony.shiftDiatonic`) : à l'aller, une note hors gamme bouge des demi-tons de l'accord et tombe sur une note de la gamme ; au retour elle bouge donc par degrés, comme si elle y avait toujours été. L'aller est voulu (`ChordTrackTest.kt:28`), le retour n'y est pas joué. L'écart ne grandit pas aux allers-retours suivants, et les mélodies de l'assistant (toutes dans la gamme) n'ont rien. Autre cause que C18-rythme-411.
+- Acceptation : Je change les accords, puis je remets les premiers : toutes mes notes, même celles hors de la gamme, sont exactement celles d'avant.
+- Tests rouges : `Cherche18RythmeModelAccordsRetourTest.theBlueNoteComesBack`, `aPassingNoteComesBack` (témoin vert : `control_aNoteOfTheKeyComesBack`).
+
+### C18-rythme-420 (détail) « Filtre (balayage) » supprimé laisse son filtre fermé sur la piste
+- Écran : Mix, « Automatiser », et les automations du Morceau.
+- Gestes : Ajouter « Filtre (balayage) » à une piste qui n'a pas d'effet, puis supprimer cette automation par sa corbeille.
+- Vu : La courbe est partie, mais la piste reste étouffée : le filtre passe-bas que le balayage avait posé est toujours là, à moitié fermé, sur tout le morceau. Il faut aller le trouver et l'enlever dans les effets de la piste.
+- Cause : `RhythmViewModel.kt:6430` (`addFilterAutomation`) pose l'effet Filtre avec la courbe ; `RhythmViewModel.kt:6447` (`removeAutomation`) n'enlève que la courbe. Appels : `mixer/AutomateSheet.kt:59-60`, `ui/AppRoot.kt:3856-3857`. L'effet reste visible et s'enlève à la main, d'où « détail ». Voisin de C18-rythme-37 (annuler l'ajout en deux fois).
+- Acceptation : Je supprime le balayage que je viens d'ajouter : la piste sonne comme avant lui. Un filtre que j'avais mis moi-même reste.
+- Test rouge : `Cherche18RythmeCourbeFiltreTest.theSweepRemovedTakesItsFilterAway` (témoin vert : `control_aFilterOfMyOwnStays`).
+
+### C18-rythme-421 (détail) Changer le kit de batterie ne refait pas la mesure du volume de l'écoute
+- Écran : Batterie, choix du kit, pendant ou avant l'écoute.
+- Gestes : Ouvrir un morceau de l'assistant, l'écouter, puis choisir un autre kit (« Trap (808) » ou « Studio ») et continuer d'écouter.
+- Vu : L'écoute garde le volume mesuré sur l'ancien kit jusqu'à un autre changement ou un export, alors que l'export mesure le nouveau. Changer le son d'un synthé, lui, refait la mesure une seconde et demie après. L'écart à l'oreille n'a pas été mesuré (aucun rendu), d'où « détail ».
+- Cause : `RhythmViewModel.kt:12244-12248` (`liveSoundKeyOf`) : la liste de « ce que sont les sons des pistes » n'a ni `kitVersion`, ni `padVoices`, ni le son des pads (`drums.lanes[].sample`). `docs/REVIEW.md:993` et `:1052` promettent la mesure refaite après « un changement de son ou de mix ».
+- Acceptation : Je choisis un autre kit : le volume de l'écoute est mesuré à nouveau, comme quand je change le son d'un synthé.
+- Tests rouges : `Cherche18RythmeNiveauKitTest.anotherKitIsEstimatedAgain`, `theClassicKitIsEstimatedAgain` (témoin vert : `control_anotherSynthSoundIsEstimatedAgain`).
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3355,6 +3387,7 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Remix (prouvé rouge) : chanson à 85 dans un morceau à 174, « Caler au tempo » allumé : la ligne sous la chanson dit qu’elle « se cale sur le tempo », alors que l’appli l’a refusée (plus du double). Cause : `remix/RemixScreen.kt:1262` (`tempoLine`) ne regarde pas l’écart permis ; même promesse dans `SongImportSheet.kt:76`, `:170` et le message après l’import (`AppRoot.kt`, vers 1629). Acceptation : quand la chanson est trop loin du tempo pour être calée, l’appli ne dit nulle part qu’elle se cale ; elle dit qu’elle garde sa vitesse. Test : `Cherche18RythmeEchecTest#aSongTooFarFromTheTempoIsNotSaidToFollowIt`.
 - Mixeur, « Ce qui joue » : une courbe tracée sur 2 mesures, la batterie ramenée à 1, est décrite « Monte de 0 % à 100 % » alors qu'on n'entend que la première moitié ; en « Une courbe par partie », des points au-delà de la boucle font décrire comme active une courbe qui ne joue pas dans cette partie. `PM/WhatActs.kt:115-128` (`shapeIn`) ne regarde pas la longueur de la boucle. Voisin de MIX-JOUE. Joué, rouge : `Cherche18RythmeModelCeQuiJoueTest#aRiseCutByAShorterLoopEndsWhereItIsHeard` et `#aPartWhosePointsAreAllPastTheLoopIsNotMoving` (témoin vert : `#control_theWholeRiseIsHeardOverTwoBars`).
 - Guide, chapitre du mixage (prouvé rouge, au niveau du modèle) : le Guide oublie les mesures du morceau dès qu'on allume « ⟳ Boucler », ou qu'on regarde une partie dont la batterie ou la boucle d'un pad n'a pas la même longueur, sans que rien n'ait changé au son ; il recommence à mesurer. Cause : `project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideAnalyzer.kt:619-629` (`GuideSignatures.sound`) garde `drums.steps`, la longueur de chaque pad et `loopPart`, contre son propre commentaire (« not the scene shown »). Attendu : « Quand je regarde une autre partie ou que je la boucle, le Guide garde ses mesures tant que je n'ai rien changé au son. » Test : `project-model/src/test/kotlin/com/pocketstudio/model/Cherche18RythmeModelGuideMesureTest.kt`.
+- Guide, chapitre du mixage (prouvé rouge, au niveau du modèle) : dans un morceau d'une seule partie, le Guide garde ses anciennes mesures et ses conseils après une batterie, une mélodie, une piste ajoutée ou une ligne 303 réécrite ; il dit « à jour » alors que les notes ont changé. Cause : `project-model/src/main/kotlin/com/pocketstudio/model/guide/GuideAnalyzer.kt:619-631` (`GuideSignatures.sound`) enlève les notes de la partie montrée en comptant sur `scenes`, vide quand il n'y a qu'une partie (`Scenes.kt:172-179`). Tests rouges : `Cherche18RythmeModelGuideUnePartieTest` (quatre ; témoin vert avec deux parties).
 
 ## Pas regardé
 
@@ -3365,4 +3398,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 257 gênes, 128 détails, 22 soupçons
+Total : 27 graves, 259 gênes, 130 détails, 22 soupçons

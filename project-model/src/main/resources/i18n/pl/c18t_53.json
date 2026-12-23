@@ -4,5 +4,6 @@
   "%1$d piste sur %2$d": "Ścieżki: %1$d z %2$d",
   "%1$d pistes sur %2$d": "Ścieżki: %1$d z %2$d",
   "« %1$s » est en trop au début du morceau : touche son ⋮, puis « %2$s ».": "Na początku utworu jest o jedną część za dużo: „%1$s”. Dotknij jej ⋮, potem „%2$s”.",
-  "À toi : règle-le maintenant.": "Twoja kolej: ustaw to teraz."
+  "À toi : règle-le maintenant.": "Twoja kolej: ustaw to teraz.",
+  "« %s » en trop au début": "„%s” – zbędna na początku"
 }

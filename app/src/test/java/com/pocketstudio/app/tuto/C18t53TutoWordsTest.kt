@@ -234,7 +234,7 @@ class C18t53TutoWordsTest {
         back("folded, unfolded") { it.toggleOpen(); idle(); it.toggleOpen() }
         back("« Je le fais »") { it.doIt() }
         back("« Montre-moi »") { c -> c.showMe(); await("the demonstration") { c.ui.value!!.demo != null }; await("its end") { c.ui.value!!.demo == null } }
-        back("the project changed") { c -> flow.value = flow.value.copy(name = "x"); await("the look, or its time") { !c.ui.value!!.tooSoon || run { idle(3000); true } } }
+        back("the project changed") { c -> flow.value = flow.value.copy(name = "x"); await("the look after the change") { !c.ui.value!!.tooSoon } }
         assertEquals("the warning stays over the instruction", emptyList<String>(), faults)
     }
 
@@ -259,14 +259,16 @@ class C18t53TutoWordsTest {
         val s = orderStep("techno", TutoLevel.Pro)
         val right = TutoChecks.show(s, upTo("techno", TutoLevel.Pro, s.id), target)!!
         val groove = right.allScenes.indexOfFirst { it.label == "Groove" }
+        assertTrue("the course made its « Fin »", right.scenes.any { it?.label == "Fin" })
         val flow = MutableStateFlow(right.copy(song = listOf(right.song[0].copy(scene = groove)) + right.song))
         val c = course("techno", TutoLevel.Pro, s.id, flow)
         await("the look") { s.id in c.ui.value!!.progress.done }
         idle(300)
         assertEquals("Groove", c.ui.value!!.tooMany)
-        assertTrue("no « Fin » part", c.ui.value!!.noEnding)
-        flow.value = right.copy(scenes = right.scenes.mapIndexed { i, x -> if (i == groove) x.copy(label = "Fin") else x })
-        await("a « Fin » made") { !c.ui.value!!.noEnding }
+        assertFalse("a « Fin » is there", c.ui.value!!.noEnding)
+        // Taken off the start, and the « Fin » no longer named so.
+        flow.value = right.copy(scenes = right.scenes.map { if (it?.label == "Fin") it.copy(label = "Pont") else it })
+        await("no « Fin » left") { c.ui.value!!.noEnding }
         idle(300)
         assertNull(c.ui.value!!.tooMany)
     }

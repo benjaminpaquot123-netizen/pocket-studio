@@ -117,6 +117,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.Scene
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
@@ -1524,7 +1526,36 @@ private fun plainNotes(ui: TutoUi): String =
 private const val READY_STEP = "ready"
 
 /** The step's words as shown ([shownText]), translated, each pad by its name on the screen ([names]). */
-internal fun tutoWords(ui: TutoUi, kitPending: Boolean, names: (String) -> String): String = tutoWords(shownText(ui, ui.current.id, kitPending), names)
+internal fun tutoWords(ui: TutoUi, kitPending: Boolean, names: (String) -> String): String {
+    val fr = shownText(ui, ui.current.id, kitPending)
+    val words = tutoWords(fr, names)
+    return if (ui.noEnding && ENDS_ON_FIN.containsMatchIn(fr)) endingOnIntro(words) else words
+}
+
+/** A song step's words ask for a part « Fin » at the end (the French source; « Intro (elle sert de Fin) » asks for none). */
+private val ENDS_ON_FIN = Regex("""(?:et|,) Fin\b""")
+
+/** Languages written without spaces between a name and what follows it. */
+private val GLUED = setOf(Lang.JA, Lang.KO, Lang.ZH_CN)
+
+/**
+ * C18T-53, V1-259: [words] ask for the part « Fin » last, no button makes one in this song: it ends on its Intro played
+ * again, so that button's name is said. Done on the words as translated (the course's French is their key): the last place the
+ * part is named, a whole word (« am Ende » said before it is no part).
+ */
+private fun endingOnIntro(words: String): String {
+    val intro = Scene.shownLabel("Intro")
+    val lang = I18n.lang
+    val at = listOfNotNull(Scene.shownLabel("Fin"), "结尾".takeIf { lang == Lang.ZH_CN }).firstNotNullOfOrNull { fin ->
+        Regex(Regex.escape(fin) + if (lang == Lang.KO) "(?!나)" else if (lang in GLUED) "" else """(?![\p{L}\p{M}])""").findAll(words).lastOrNull()?.range
+    } ?: return words
+    var before = words.substring(0, at.first)
+    var after = words.substring(at.last + 1)
+    // The word before and the particle after follow the name's first and last sound.
+    if (lang == Lang.ES && before.endsWith(" y ")) before = before.dropLast(2) + "e "
+    if (lang == Lang.KO) after = if (after.startsWith("을")) "를" + after.drop(1) else if (after.startsWith("으로")) after.drop(1) else after
+    return before + intro + after
+}
 
 /**
  * Tour 9, F061: the current step's words as shown. The ready step does not speak of the style's kit as on the
@@ -1720,22 +1751,24 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
         }
         // n° 34: a chapter's end folded: « Bravo » first, unfolded by a touch (its music, then the next chapter), never skipped.
         // Tour 9, F002 (seat t9-11): it said no « Chapitre suivant »; now beside « Bravo », one touch.
-        done && ui.chapterDoneNext() != null -> Row(line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).testTag("tuto_bravo"),
+        // C18T-53, V1-263: a part too many at the song's start is named here too, in the place of « Bravo ».
+        done && (ui.chapterDoneNext() != null || ui.tooMany != null) -> Row(line.background(Neon.Acid.copy(alpha = 0.14f)).border(1.dp, Neon.Acid, shape).testTag("tuto_bravo"),
             verticalAlignment = Alignment.CenterVertically) {
             Row(
                 Modifier.weight(1f).fillMaxHeight().clickable(onClickLabel = tr("Déplier"), onClick = actions.toggle).padding(start = 10.dp, end = 4.dp)
                     .testTag("tuto_chapter_end_folded"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = Neon.Acid, modifier = Modifier.size(20.dp))
-                Text(tr("Bravo, chapitre fini !"), color = Neon.Acid, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                Icon(if (ui.chapterDoneNext() != null) Icons.Filled.EmojiEvents else Icons.Filled.CheckCircle, contentDescription = null, tint = Neon.Acid, modifier = Modifier.size(20.dp))
+                Text(ui.tooMany?.let(::tooManyWords) ?: tr("Bravo, chapitre fini !"), color = Neon.Acid, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
                     maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 6.dp))
             }
             Row(
-                Modifier.fillMaxHeight().clickable(onClick = actions.next).padding(horizontal = 10.dp).testTag("tuto_chapter_next_folded"),
+                Modifier.fillMaxHeight().clickable(onClick = actions.next).padding(horizontal = 10.dp)
+                    .testTag(if (ui.chapterDoneNext() != null) "tuto_chapter_next_folded" else "tuto_next_folded"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(tr("Chapitre suivant"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = TextAlign.End,
+                Text(if (ui.chapterDoneNext() != null) tr("Chapitre suivant") else tr("Étape suivante"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, textAlign = TextAlign.End,
                     modifier = Modifier.widthIn(max = 120.dp))
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.padding(start = 4.dp).size(18.dp))
             }
@@ -1764,8 +1797,9 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
         ) {
             // Lot L01, TUTOA-29: what « Je le fais » left to do (« Glisse vers le bas le curseur entouré : … ») before the step's words.
             // C18T-53, V1-267: the strips done, counted (« 1 piste sur 2 »), come first: two lines hold little more.
-            val count = ui.note?.takeIf { ui.current.check.startsWith("send:") }?.let { "$it · " }.orEmpty()
-            Text(TutoController.shownMade(ui) ?: copyWords ?: (count + tutoWords(ui, kitPending, names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            // V1-263: so does the part too many at the song's start; V1-199: the tempo « Montre-moi » left to set.
+            val count = (ui.tooMany?.let(::tooManyWords) ?: ui.note?.takeIf { ui.current.check.startsWith("send:") })?.let { "$it · " }.orEmpty()
+            Text(TutoController.shownMade(ui) ?: tr(TEMPO_LEFT).takeIf { ui.tempoLeft } ?: copyWords ?: (count + tutoWords(ui, kitPending, names)), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f))
             // CMA-70: the demonstration seen, the step still to do: « Je le fais » rather than « Lire » (the line still unfolds).
             if (ui.shown == ui.current.id && ui.current.spot.isNotEmpty()) DoChip(actions.doIt)
@@ -1776,6 +1810,9 @@ private fun FoldedLine(ui: TutoUi, done: Boolean, actions: TutoActions, names: (
         }
     }
 }
+
+/** C18T-53, V1-263: the part too many at the song's start, in a few words ([TutoUi.tooMany]). */
+private fun tooManyWords(label: String): String = tr("« %s » en trop au début", Scene.shownLabel(label))
 
 /** CMA-70: « Je le fais » on the folded line after « Montre-moi », one touch. */
 @Composable

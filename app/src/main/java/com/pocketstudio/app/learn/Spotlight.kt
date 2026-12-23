@@ -278,9 +278,16 @@ internal class SpotNode(
                     // Intro » under the panel. With a very big font the room over them gives way, by what is missing only.
                     val least = minOf(leastShownPx, height)
                     if (least > 0f && currentValueOf(androidx.compose.ui.platform.LocalDensity).fontScale >= BIG_FONT) {
+                        // Never further: where the page's own bottom is, is not known here (asked down to the window's, it went
+                        // 300 px too far and took « Ajouter : » away, T9F034): a room grown by what is still missing each time.
                         androidx.compose.runtime.withFrameNanos { }
-                        if (r != null && r.windowHeight > 0f && r.coverTop < r.windowHeight && windowTop + least > r.coverTop) {
-                            bringIntoView { Rect(0f, 0f, width, least + r.windowHeight - r.coverTop) }
+                        var asked = (r?.find(id)?.bottom ?: windowTop) - windowTop
+                        for (go in 1..LEAST_TRIES) {
+                            val missing = if (r != null && r.windowHeight > 0f && r.coverTop < r.windowHeight) windowTop + least - r.coverTop else 0f
+                            if (missing <= 0f) break
+                            asked += missing
+                            bringIntoView { Rect(0f, 0f, width, asked) }
+                            androidx.compose.runtime.withFrameNanos { }
                         }
                     }
                 } else bringIntoView()
@@ -293,6 +300,9 @@ internal class SpotNode(
         registry = null
     }
 }
+
+/** How many times at most a reveal scrolls a bit more for [SpotNode.leastShown] to clear the tuto's panel. */
+private const val LEAST_TRIES = 24
 
 /** How many steps a « ? » label may slide each way along a side of its control. */
 private const val SLIDES = 6

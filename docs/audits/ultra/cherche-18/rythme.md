@@ -3219,7 +3219,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Écran : Rythme, « Importer » sur un pad ; Live, un son sur un pad ; un instrument, « Sample ».
 - Gestes : choisir un fichier de deux minutes et dix secondes.
 - Vu : le son arrive, la fin manque, rien ne le dit. Le même geste sur une piste audio dit « Ce fichier dure plus de 5 minutes : seul le début est gardé. »
-- Cause : `A/audio/AudioDecoder.kt:26-38` : `decode` coupe toujours à `MAX_SECONDS` (120) et ne rend pas qu'il a coupé ; `importSample` (RVM:8437-8450), `importLive` (RVM:1096-1108) et `importTrackSound` (RVM:3185-3198) n'ont donc rien à dire, alors que `importAudio` (RVM:2293-2315) compare la durée. La coupe est un choix (`docs/DECISIONS.md:102`), pas le silence : `docs/REVIEW.md:374` promet « un message le dit ».
+- Cause : `A/audio/AudioDecoder.kt:26-38` : `decode` coupe toujours à `MAX_SECONDS` (120) et ne rend pas qu'il a coupé ; `importSample` (RVM:8437-8450), `importLive` (RVM:1096-1108) et `importTrackSound` (RVM:3185-3198) n'ont donc rien à dire, alors que `importAudio` (RVM:2293-2315) compare la durée. La coupe est un choix (`docs/DECISIONS.md:102`), pas le silence, dont elle ne parle pas ; `docs/REVIEW.md:374` (« un message le dit ») semble viser les pistes audio. Même coupe muette dans l'import de plusieurs fichiers sur les pads (RVM:8557) et dans l'audio en notes (RVM:8157-8163), non joués.
 - Acceptation : quand mon fichier est trop long pour l'endroit choisi, l'appli me dit que seul le début est gardé, sur un pad, au Live et au clavier comme sur une piste audio.
 - Tests rouges : `Cherche18RythmeTropLongTest#aLongFileOnAPadIsSaidCut`, `#aLongFileOnALivePadIsSaidCut`, `#aLongFileOnTheKeyboardIsSaidCut` (témoins verts : `#control_aShortFileOnAPadSaysNothing`, `#control_aLongFileOnAnAudioTrackIsSaidCut`)
 
@@ -3241,19 +3241,19 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-409 (gêne) un coup enlevé puis remis dans une partie s'ajoute au milieu de son « Fill »
 - Écran : Rythme, une partie qui a « Fill à la fin » dans le morceau.
-- Gestes : caisse claire au pas 12, « Fill à la fin » (le fill l'enlève pour ses toms) ; au Rythme, toucher ce coup pour l'enlever, le toucher encore pour le remettre.
+- Gestes : caisse claire au pas 13 (le 4e temps) de la dernière mesure de la boucle, « Fill à la fin » (le fill l'enlève pour ses toms) ; au Rythme, toucher ce coup pour l'enlever, le toucher encore pour le remettre.
 - Vu : la partie est exactement comme avant, mais le fill a maintenant une caisse claire au milieu de ses toms, dans le morceau et dans l'export.
-- Cause : `PM/Scenes.kt` (`withEditsInBarCopies`, vers 240-246) : un pas change dans la copie quand elle est d'accord avec ce que la partie avait juste avant. Coup enlevé : « rien » des deux côtés ; coup remis : pris pour un coup neuf, écrit dans le fill. L'écart voulu par le fill n'est retenu nulle part, contre le commentaire de la fonction (« its crash and its fill stay theirs ») et `docs/DECISIONS.md:813`.
+- Cause : `PM/Scenes.kt` (`withEditsInBarCopies`, vers 240-246) : un pas change dans la copie quand elle est d'accord avec ce que la partie avait juste avant. Coup enlevé : « rien » des deux côtés ; coup remis : pris pour un coup neuf, écrit dans le fill. L'écart voulu par le fill n'est retenu nulle part, contre le but écrit dans le commentaire de la fonction (« its crash and its fill stay theirs ») et dans `docs/DECISIONS.md:813` (« le crash et le fill restent ») ; la règle case par case, elle, y est un choix écrit : la réparation la précise, avec une ligne datée.
 - Acceptation : quand j'enlève un coup puis le remets, le fill de la partie reste comme il était ; un coup vraiment neuf arrive toujours dans les mesures que le fill n'a pas changées.
 - Test rouge : `Cherche18RythmeModelFillCopiesTest#aHitRemovedThenPutBackLeavesTheFillAsItWas` (témoin vert : `#control_aHitTheFillSharesFollowsThePart`)
 
 ### C18-rythme-410 (gêne) une brique de fill passée en « Celle-ci seulement » change encore l'autre brique
 - Écran : Structure, feuille d'une partie ; puis Rythme.
-- Gestes : « Fill à la fin », dupliquer la brique du fill, sur la copie « Celle-ci seulement », puis au Rythme poser un charley au pas 1.
-- Vu : l'appli a dit « à modifier seule », mais l'autre brique de fill reçoit aussi le charley, dans le morceau et dans l'export.
+- Gestes : « Fill à la fin », dupliquer la brique du fill, sur la copie « Celle-ci seulement », puis au Rythme poser un charley au pas 1 de la mesure que joue le fill (la dernière de la boucle). Ou le poser dans la partie d'origine.
+- Vu : l'appli a dit « à modifier seule », mais l'autre brique de fill reçoit aussi le charley, dans le morceau et dans l'export. Dans l'autre sens, ce qu'on pose dans la partie d'origine arrive encore dans la brique rendue seule.
 - Cause : `PM/PartIntents.kt:195-200` (`variationOfPart`) donne une partie neuve à la brique mais garde `play[DRUMS]` vers la même partie « Fill » que l'autre ; `PM/Scenes.kt` (`withEditsInBarCopies`, vers 226-231) écrit dans cette partie sans regarder si une brique d'une autre partie la joue aussi.
-- Acceptation : quand je rends une brique de fill indépendante, ce que je change à la batterie ne s'entend que dans elle.
-- Test rouge : `Cherche18RythmeModelFillCopiesTest#aFillBrickMadeItsOwnChangesAlone` (témoin vert : `#control_aPlainPartMadeItsOwnChangesAlone`)
+- Acceptation : quand je rends une brique de fill indépendante, ce que je change à sa batterie ne s'entend que dans elle, et ce que je change à l'autre partie ne s'entend plus dans elle.
+- Test rouge : `Cherche18RythmeModelFillCopiesTest#aFillBrickMadeItsOwnChangesAlone`, `#theFirstPartNoLongerWritesInTheBrickMadeItsOwn` (témoin vert : `#control_aPlainPartMadeItsOwnChangesAlone`)
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 

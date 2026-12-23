@@ -49,6 +49,17 @@ class Cherche18RythmeModelFillCopiesTest {
         assertEquals("the other brick has not moved", v.heard(mine - 1), e.heard(mine - 1))
     }
 
+    /** The other way round: the first part edited must not reach the brick made its own. */
+    @Test
+    fun theFirstPartNoLongerWritesInTheBrickMadeItsOwn() {
+        val v = withFill().let { it.duplicateSongPart(it.song.lastIndex).sanitized() }.let { it.variationOfPart(it.song.lastIndex).sanitized() }
+        val mine = v.song.lastIndex
+        val first = v.switchScene(v.song[0].scene).sanitized()
+        val e = first.tap(5, 0)
+        assertNotNull("the hat is in the first part", e.heard(0).lanes[5].hits[0])
+        assertEquals("mine has not moved", v.heard(mine), e.heard(mine))
+    }
+
     /** Control: the same without a fill: only the variation changes. */
     @Test
     fun control_aPlainPartMadeItsOwnChangesAlone() {

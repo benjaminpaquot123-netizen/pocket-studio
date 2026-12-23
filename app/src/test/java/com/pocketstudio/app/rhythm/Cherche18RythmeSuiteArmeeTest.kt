@@ -31,7 +31,7 @@ import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Duration
 
-/** CHERCHE-18, zone « rythme »: the song plays, and « Joue dans » or a take changes what the next part, already sent to the engine, plays. Red on the frozen code. */
+/** CHERCHE-18, zone « rythme »: the song plays, and « Joue dans », « Où elle joue » or a take changes what the next part, already sent to the engine, plays. Red on the frozen code. */
 @RunWith(RobolectricTestRunner::class)
 class Cherche18RythmeSuiteArmeeTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
@@ -155,25 +155,31 @@ class Cherche18RythmeSuiteArmeeTest {
     fun control_anEffectOfTheFirstPartIsOffOverTheNextPartsOwnDrums() =
         assertEquals(0f, after(withDistortion(drums = 1)) { it.setInsertScenes(0, 0, setOf(0)) }.staged(INSERT_ON, 0))
 
-    @Test
-    fun aMelodyRecordedInTheFirstPartIsHeardInTheNext() {
+    private fun aMelodyRecordedInTheFirstPart(follow: Boolean) {
         val base = twoParts()
         val p = SimpleMelody.add(base, null, null)!!
         val id = SimpleMelody.trackOf(p)!!
         val long = p.copy(tracks = p.tracks.map { if (it.id == id) it.copy(notes = NoteClip(steps = 64)) else it },
             scenes = p.scenes.map { it.copy(trackNotes = it.trackNotes + (id to NoteClip(steps = 64))) })
-        val told = after(long, follow = false) { vm ->
+        val told = after(long, follow = follow) { vm ->
             vm.recordMelodyTake()
             assertTrue("the take runs", vm.recording.value)
             vm.recordPositionForTest = 1.0; vm.playedClockForTest = 1.0
             vm.synthNoteOn(64, 0.8f)
             vm.recordPositionForTest = 2.0; vm.playedClockForTest = 2.0
             vm.synthNoteOff(64)
+            idle(50)
             vm.recordMelodyTake()
             assertEquals("the song's second part now plays the melody", 0, vm.project.value.song[1].sceneFor(SongPart.inst(id)))
         }
         assertTrue("the next part is sent again, with the melody", told.any { it[0] == ARM })
     }
+
+    @Test
+    fun aMelodyRecordedInTheFirstPartIsHeardInTheNext() = aMelodyRecordedInTheFirstPart(follow = true)
+
+    @Test
+    fun aMelodyRecordedWhileStayingOnThePartIsHeardInTheNext() = aMelodyRecordedInTheFirstPart(follow = false)
 
     private companion object {
         const val STAGING = 39

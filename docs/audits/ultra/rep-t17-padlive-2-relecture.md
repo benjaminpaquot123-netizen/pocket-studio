@@ -1,51 +1,73 @@
 # REP-T17-PADLIVE-2 : relecture neuve
 
-relu : 81d382fdff361b3cdc592e42f9ccb8c7400823a6
+relu : 75bba796a78944eb9ada5bb7c270232e8b426829
 
 Base de comparaison : `a4433e741`. Aucun Gradle lancé, aucun code ni rapport modifié. `PLS` = `app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt`.
 
-## Acceptation utilisée
+## Acceptations utilisées
 
-« Téléphone debout : à toute taille de texte, là où la ligne est dite, elle se lit et ne couvre rien ; sinon elle est vraiment absente et TalkBack ne la lit pas. »
+1. « Aucun nom de pad entier avant ton lot (base `29f13351^`) n'est coupé après ; 360 × 780, 130 %, espagnol : kick et basse se distinguent ; le mot du coin ne recouvre toujours pas le nom ; la ligne « ● REC » garde ce que ton lot a gagné debout ; 100 et 115 % inchangés. »
+2. « Téléphone debout : à toute taille de texte, là où la ligne est dite, elle se lit et ne couvre rien ; sinon elle est vraiment absente et TalkBack ne la lit pas. »
 
-Elle remplace toutes les précédentes. Le défaut couché part dans un lot à part. Une régression par rapport à la base compte toujours, où qu'elle soit.
+Le défaut couché (ligne finissant par « … ») est hors lot.
 
-La relecture précédente comptait un défaut de rang grave : couché, la ligne finit par « … » en allemand à gros texte. Il ne compte plus ici : il est hors de l'acceptation, il existait déjà dans la base, et le rapport le décrit fidèlement (contrôle plus bas).
+**La base mesurée suffit-elle ?** Oui : `a4433e741` est l'appli d'avant tout le lot, alors que `29f13351^` est déjà le premier commit du lot. Reste un angle mort non mesuré : un nom coupé dans `a4433e741`, entier dans le seul `29f13351^`, puis recoupé.
+
+## Ce que deviennent les défauts des relectures précédentes
+
+- Noms de pads coupés à 130 % (360 × 780, espagnol, allemand, néerlandais) : **corrigé** en `385175ad02`, toujours vrai à cette tête.
+- Arrondi de `nameFits`, signalé comme gêne non démontrée : il était réel. À la densité 2,625, 14 écrans perdaient 41 noms (13 à 130 %, 1 à 150 %). **Corrigé** en `75bba796a7` : plus aucun.
+- Ligne finissant par « … », téléphone couché, à gros texte : hors lot, déjà dans la base.
+
+## Le nouveau calcul (PLS:939 et 953-972)
+
+- La hauteur est arrondie par la même expression que celle de l'écran (`maxHeight - mot du coin`), puis chaque marge est arrondie à part et retirée : 6 dp de chaque côté, 4 dp en bas. C'est ce que font `heightIn` puis les deux `padding` du nom.
+- L'égalité tient donc au pixel près à toute densité, par construction, et pas seulement aux trois mesurées.
+
+## Résultat, recompté par mon propre script dans les fichiers bruts
+
+Téléphone debout, 15 langues, 360 et 411 de large, écran par écran contre la base.
+
+| Densité | Écrans | Tailles de texte | Noms coupés : base / tête | Noms nouvellement coupés | Croisements nom et mot du coin : base / tête | Croisements nouveaux |
+|---|---|---|---|---|---|---|
+| 1,5 | 3899 | 100 à 200 % | 3889 / 3889 | 0 | 3677 / 2906 | 0 |
+| 2,625 | 5159 | 115 à 200 % | 6155 / 6155 | 0 | 6065 / 4746 | 0 |
+| 3 | 5159 | 115 à 200 % | 6550 / 6550 | 0 | 6735 / 5312 | 0 |
+
+- Densité 1,5 : résultats identiques, ligne pour ligne, à ceux de la tête précédente.
+- Densité 2,625 : la correction ne change ni la hauteur des pads ni la présence de la ligne. Elle rend 41 noms entiers et fait recroiser un seul nom, qui croisait déjà dans la base.
+- Espagnol, 130 %, 360 de large, de 696 à 794 dp utiles, donc autour de 360 × 780 : rien de coupé, rien ne se croise aux densités 2,625 et 3 ; de même à 1,5 pour 708 et 780. Kick et basse se distinguent.
+- 100 % : aucun nom coupé, aucun croisement. 115 % : aucun nom coupé de plus, moins de croisements. Les pads y sont plus bas là où la ligne est apparue : prix déjà annoncé.
+- La ligne est dite plus souvent, ou autant, que dans la base à chaque taille et chaque densité.
+
+## Le nouveau test
+
+`RepT17PadliveWordsTest#aLargeTextLeavesTheNamesWholeOnADenserScreen` joue, à la densité 2,625, les 14 écrans mesurés en défaut, avec les pads fautifs. Journaux de l'équipe : rouge avant, vert après. Il garde bien l'arrondi en hauteur. Il ne garde pas l'arrondi en largeur, qui ne joue qu'à d'autres densités (constat 1).
 
 ## Constats
 
-1. (grave) **Des noms de pads entiers dans la base sont maintenant coupés, à 130 %, sur un téléphone de 360 × 780.** PLS:937 et suivantes.
-   - Vu sur les captures de l'équipe (`/tmp/claude-0/s/599423763663/scratchpad/cap3/phone360/`, `es_padlive.png`, `de_padlive.png`, `nl_padlive.png`, 708 dp utiles) :
-     - espagnol, cinq noms : « Bucle de … » **deux fois** (kick et basse ne se distinguent plus), « Bucle Aci… », « Grito “Go… », « Hi-hat ab… » ;
-     - allemand, trois noms : « Acid-30… », « Ruf „Go … », « Offene Hi… » ;
-     - néerlandais, trois noms : « Acid 303… », « Kreet ‘Go… », « Open hi-… ».
-   - Cause : dès qu'un pad fait 64 dp, la place gardée pour le mot du coin passe d'un coup de 24 à 31,2 dp. Ces pads font 64,7 dp. Il reste 29,5 dp au nom, et deux lignes à la plus petite taille en demandent 29,7 : il n'en garde qu'une.
-   - Dans la base : même hauteur de pad (la ligne y est déjà dite, même condition), 24 dp gardés, donc 36,7 dp pour le nom : deux lignes tiennent. Témoin dans les mêmes captures : en français, les pads sont plus bas (63 dp, sous le seuil, donc 24 dp gardés) et « Boucle de / kick » s'écrit entier sur deux lignes.
-   - Même cause ailleurs, par calcul seulement : à 130 %, 360 de large, vers 796 à 836 dp utiles, un nom de trois lignes (« Okrzyk „Go go go!” » en polonais, « Teriakan “Go go go!” » en indonésien) tient dans la base et plus dans le lot, dont les pads y font 74 à 80 dp.
-   - Pourquoi c'est resté vert : la matrice classe tout texte coupé de Pad Live en Mineur toléré (`app/src/test/java/com/pocketstudio/app/audit/CaptureMatrixTest.kt`, lignes 179-180). Le rapport n'en parle pas, alors qu'il dit avoir regardé cet écran en espagnol.
-   - Test rouge proposé : 360 × 780, 130 %, es, de et nl : aucun `padlive_name_*` ne finit par « … » ; vert sur la base, rouge sur le lot.
-   - Piste, non essayée : ne garder la place en plus que si le nom tient encore entier ; sinon rester à 24 dp.
-2. Gêne : aucun test permanent ne tient l'acceptation à 115, 150 et 200 %. La preuve est une sonde retirée.
-3. Gêne : le commentaire de PLS:592 promet que la ligne n'est pas dite quand les pads sont trop bas pour leurs noms ; le code ne le vérifie que dans un des deux cas (`kept`, pas `free`). Déjà ainsi dans la base.
-4. Prix annoncé dans le rapport : là où la ligne apparaît, les pads baissent (80 à 69 dp, 87 à 77, 97 à 83).
-5. Détail : le contenu des pads est redonné à chaque mesure (PLS:604). Aucun ralentissement démontré.
-
-De l'ancienne relecture : la phrase « toujours à taille entière » a été corrigée dans le rapport, réglé. Une note qui prend 14 dp aux pads sur écran court existait déjà dans la base.
+1. Détail : aucun test ni sonde aux densités 2,25 et 2,75, où l'ancien calcul se trompait en largeur. Le nouveau y est juste par lecture.
+2. Gêne : `nameFits` est parfois trop prudent, car `FitText` peut encore réduire un peu le texte sous sa taille plancher. À la densité 1,5, 20 noms (150 et 200 %) recroisent le mot du coin alors que l'état d'avant les correctifs l'évitait. Ils croisaient déjà dans la base.
+3. Gêne : « le mot du coin ne recouvre toujours pas le nom » est vrai comme « pas plus qu'avant le lot », pas partout. À 130 %, il reste 146, 294 et 355 croisements aux densités 1,5, 2,625 et 3, tous déjà dans la base.
+4. Gêne : aucun test permanent ne tient l'acceptation 2 à 115, 150 et 200 %.
+5. Gêne : le commentaire de PLS:592 promet que la ligne n'est pas dite quand les pads sont trop bas pour leurs noms ; le code ne le vérifie que dans le cas `kept` (PLS:599), pas `free`. Déjà ainsi dans la base.
+6. Détail : un seul écran mesuré par densité perd la ligne par rapport à la base (allemand, 150 %, 360 de large, 864 ou 860 dp utiles). Elle y est absente, donc conforme à l'acceptation 2.
+7. Détail : une mesure de texte de plus par pad, retenue ensuite, inutile à 100 %. Aucun ralentissement démontré. Le contenu des pads est toujours redonné à chaque mesure (PLS:604).
 
 ## Vérifié
 
-- Ligne debout, code (PLS:572-615) : non dite, elle n'est jamais composée, donc absente pour TalkBack ; dite, elle a sa propre place au-dessus de la rangée du bas. Aucune violation de l'acceptation trouvée.
-- Sonde debout recomptée dans le fichier brut : 2400 écrans, 1579 dites, 821 absentes, 0 fantôme, 0 coupure, 0 recouvrement. Conforme au rapport.
-- Couché : les mesures du lot et de la base sont identiques, 1200 écrans, 28 coupures. Allemand à 130, 150 et 200 % à 640, 692, 720 et 752 ; français à 200 % à 640 et 692. Conforme au rapport.
+- Le diff complet depuis la tête précédente : `PadLiveScreen.kt` et le test, rien d'autre.
+- `nameFits` face à `FitText` et `WholeWordsAutoSize` : même taille plancher, même graisse, même hauteur de ligne, trois lignes, même règle « entier », même place. Seul écart : constat 2.
+- Couché et tablette, par lecture : quand la grande place ne suffit pas au nom, il reçoit 24 dp comme dans la base. Pads vides : ils n'arrivent pas à ce code.
+- Ligne debout (PLS:572-615) : non dite, elle n'est jamais composée. Sa sonde n'a pas été rejouée depuis les correctifs ; ni son code ni la hauteur des pads n'ont changé, donc elle reste valable par raisonnement.
 - `garde-classes.txt` : six classes ajoutées, sans double jeu.
-- Aucun changement de code entre `29f133514d` et la tête relue.
-- Captures regardées, téléphone 360 à 130 % : écran entier en fr, pl et nl, pads seuls en es et de, quelques pads en id.
 
 ## Non vérifié
 
-- Aucun test rejoué. « 48 classes, 754 tests, vert » vient du journal de l'équipe.
-- La base n'a pas été rendue à 130 % : son nom entier se déduit du code et du témoin français.
-- Ni téléphone ni vrai TalkBack. Sonde debout muette sur : note affichée, « Plus » ouvert, défi, autres largeurs, hauteurs entre deux pas de 20 dp.
-- Noms de pads en arabe, hindi, japonais, coréen et chinois : non contrôlés.
+- La série de fin sur cette tête (tests ciblés, matrice, `garde-transverse.sh`) n'était pas finie. Le « VERT » lu dans `garde2.out` (48 classes, 754 tests) date de 14 h 28 UTC, avant ce correctif (14 h 36) : il vaut pour la tête précédente, pas pour celle-ci.
+- Aucun test rejoué par moi, aucune capture de cette tête regardée.
+- Noms de pads couchés, sur tablette, à d'autres largeurs, avec une note affichée, « Plus » ouvert ou un défi : non mesurés. 100 % : mesuré à la seule densité 1,5 ; la grande place y vaut 24 dp, comme dans la base.
+- Noms de pads choisis par l'utilisateur : la sonde ne joue que ceux de départ.
+- Ni téléphone ni vrai TalkBack.
 
-Verdict : 0 bloquant, 1 grave
+Verdict : 0 bloquant, 0 grave

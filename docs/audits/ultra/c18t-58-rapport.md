@@ -1,7 +1,7 @@
 # Rapport du lot C18T-58 (correcteur) : import et export MIDI
 
 Branche `eq/c18t-58`, partie de `eq/base-c18t` (ddcdae61) avec `eq/c18t-01` (78d5a841). État : « tenté », jamais « corrigé » (un testeur neuf doit le constater).
-Zones de texte c18t_58 à c18t_91 déclarées d'abord : 2050eff0. Rouges : 33f54729, a8e9ae39, ce9b996f. Verts : 7234da21, d0532ccb, 4c6f84a8. Aucun « déjà fait », aucun « bloqué », aucun texte neuf.
+Zones de texte c18t_58 à c18t_91 déclarées d'abord : 2050eff0. Rouges : 33f54729, a8e9ae39, ce9b996f, 0eead244. Verts : 7234da21, d0532ccb, 4c6f84a8, 104a8abc (les deux derniers corrigent des constats de la relecture). Aucun « déjà fait », aucun « bloqué », aucun texte neuf.
 
 | Défaut | État | Preuve (rouge avant, vert après) |
 |---|---|---|
@@ -12,10 +12,12 @@ Zones de texte c18t_58 à c18t_91 déclarées d'abord : 2050eff0. Rouges : 33f54
 | C18-rythme-340 | tenté | C18t58MidiExportTest#aRisingRollRisesInTheFile, aFallingRollEndsAtHalfInTheFile |
 | C18-rythme-341 | tenté | C18t58MidiExportTest#aTripletStaysEvenWithTheSwing, aTripletFromAnOddStepStaysEvenWithTheSwing |
 | C18-rythme-362 | tenté | C18t58MidiExportTest#the808LineOfAPadKeepsItsNotesInTheMidiFile, the808OfAPadPlaysItsTuneOnAFreeChannel |
-| C18-rythme-20 | tenté | C18t58MidiImportTest#aLastHitSlightlyEarlyIsNotLostOnImport, aHitAHairBeforeTheBarLineIsOnIt, aLastHitOfTheLongestLoopIsKept, aBarEndingOnARollOrASwungHitStaysOneBar |
+| C18-rythme-20 | tenté | C18t58MidiImportTest#aLastHitSlightlyEarlyIsNotLostOnImport, aHitAHairBeforeTheBarLineIsOnIt, aLastHitOfTheLongestLoopIsKept, aBarEndingOnARollOrASwungHitStaysOneBar, aHandPlayedHitAfterOneOnTheLastStepIsKept |
 | C18-rythme-21 | tenté | C18t58MidiImportTest#aNoteStillHeldAtTheEndOfTheTrackIsRead |
 | C18-rythme-342 | tenté | C18t58MidiExportTest#aHitMovedLateIsWrittenLate, aHitMovedEarlyOnAFirstStepIsNotLost |
 | C18-rythme-361 | tenté | C18t58MidiExportTest#the808IsAnnouncedAsABass, anAdded808TrackIsAnnouncedAsABass |
+
+Gardes ajoutées, vertes dès leur écriture : `aHitAHairBeforeTheBarLineIsOnIt` (écrite après la première correction) et `aPadWithItsOwnSoundStaysADrum`.
 
 Les choix et leurs limites sont dans `docs/decisions/c18t-58.md`. Ce qu'on verra de nouveau : un pad 808 sort du fichier MIDI en piste de notes « 808 », donc réimporté il devient une piste, plus des coups sur le pad.
 
@@ -24,10 +26,15 @@ Les choix et leurs limites sont dans `docs/decisions/c18t-58.md`. Ce qu'on verra
 - `I18nCatalogTest.noTranslationIsLeftUnused` : 8 clés orphelines, héritées (5 de `home.json`, « Ride (cymbale) », « Enregistrer les boutons », « Enregistrer ce que je joue sur la 303 »). Aucune de ce lot.
 - `Tour8KeyboardBigFontTest#phone360At200` : hérité, réparé par le lot C18T-10.
 
-## Mesuré, sur 4c6f84a8
+## Restes, écrits sans les réparer
+
+- Un roulement sur le dernier pas d'une mesure qui n'est pas la dernière donne encore, au réimport, un coup de trop sur le premier temps suivant : c'était déjà le cas avant ce lot.
+- Les notes du canal 10 qu'aucun pad ne joue comptent encore dans la longueur de la boucle : c'était déjà le cas.
+
+## Mesuré, sur 104a8abc
 
 - Avant correction, tests du modèle du lot : 27 tests, 20 rouges ; les 7 verts sont les témoins et `aPadWithItsOwnSoundStaysADrum`.
-- `:project-model:test` en entier : 1747 tests, 1 rouge (ci-dessus).
+- `:project-model:test` en entier : 1748 tests, 1 rouge (ci-dessus).
 - Appli, ligne « tests: » : 19 tests, 0 rouge.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 754 tests, 1 rouge (`Tour8KeyboardBigFontTest`), et la partie « langues » rouge à cause des clés orphelines ; code 1.
 - `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.

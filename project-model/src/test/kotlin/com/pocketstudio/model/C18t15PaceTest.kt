@@ -56,4 +56,20 @@ class C18t15PaceTest {
     /** A finger that comes back a third of a second later did not bounce: the try is rushed. */
     @Test
     fun aQuickHitIsNoBounce() = assertEquals(-1, paceAt(1, 80.0, 0 to 0L, 0 to 370L, 0 to 900L, 0 to 1500L))
+
+    /** A whole roll, a little unsteady: every touch is a hit, none is a bounce, and nothing is said of the pace. */
+    @Test
+    fun aWholeRollALittleUnsteadyIsNotSaidTooSlow() {
+        for (second in listOf(1560L, 1690L)) {
+            val c = PadChallenge.make(5, listOf(0, 1, 2), 120.0)!!
+            val taps = listOf(0L, 500L, 1000L, 1500L, second, 1750L, 1875L).mapIndexed { i, ms -> PadChallenge.Tap(c.hits[i].pad, ms) }
+            val r = PadChallenge.score(c, taps)
+            assertEquals("$second ms", listOf(7, 0, 0), listOf(r.right, r.extra, r.tendency))
+        }
+    }
+
+    /** The same, all of it too fast: said. */
+    @Test
+    fun aWholeRollRushedIsStillSaidTooFast() =
+        assertEquals(-1, paceAt(5, 120.0, 0 to 0L, 1 to 450L, 0 to 900L, 2 to 1350L, 2 to 1410L, 2 to 1575L, 2 to 1690L))
 }

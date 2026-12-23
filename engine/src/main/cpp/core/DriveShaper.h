@@ -145,11 +145,19 @@ class DriveShaperPair {
 public:
     static constexpr int kDelay = Oversampler4xPair::kDelay;
     static constexpr int kMaxBlock = 64;
-    // The caller's, kept with the curve it leans (Distortion's bias, per unit of drive); -1: none yet.
-    float lean = -1.0f;
+    // The caller's, kept with the state they belong to (Distortion): the curve heard, the one it fades
+    // into (-1: none) and the frames of that fade already played.
+    int type = -1, next = -1, faded = 0;
+
+    // The caller's offset changes by [by] at once: the last points follow it.
+    void shift(double by) {
+        prevU_[0] += by;
+        prevU_[1] += by;
+    }
 
     void reset() {
-        lean = -1.0f;
+        type = next = -1;
+        faded = 0;
         os_.reset();
         prevU_[0] = prevU_[1] = 0.0;
         prevX_[0] = prevX_[1] = 0.0f;

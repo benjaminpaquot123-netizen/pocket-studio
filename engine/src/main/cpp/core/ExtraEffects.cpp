@@ -93,22 +93,50 @@ void Distortion::process(float* l, float* r, int n) {
         int type;
         double f(double x) const { return Distortion::shape(type, static_cast<float>(x)); }
         double F(double x) const { return Distortion::antiderivative(type, x); }
-    } const curve{type};
+    };
+    // Two types at once, each on its own bias: from [a] ([share] 0) to [b] (1).
+    struct Blend {
+        int a, b;
+        double biasA, biasB, share;
+        double f(double x) const {
+            return (1.0 - share) * Distortion::shape(a, static_cast<float>(x + biasA)) + share * Distortion::shape(b, static_cast<float>(x + biasB));
+        }
+        double F(double x) const {
+            return (1.0 - share) * Distortion::antiderivative(a, x + biasA) + share * Distortion::antiderivative(b, x + biasB);
+        }
+    };
     // Levelled: a half-scale input comes out about half scale whatever the drive. The fuzz is
     // biased: its wave spends longer on one side (even harmonics, the "fuzz" grit); silence still
     // gives silence.
-    // C18T-12: when « Type » is turned, the bias glides over 50 ms: put in at once, its wave leant to one
-    // side at 1.5 times the level until the DC blocker had caught up.
-    const float lean = type == 1 ? 0.15f : 0.0f, leanStep = 0.15f / (0.05f * rate_);
-    if (sh_.lean < 0.0f) sh_.lean = lean;
-    const bool gliding = startDrive != drive_ || sh_.lean != lean;
-    float drive = drive_, level = 0.5f / std::tanh(0.5f * drive), bias = lean * drive;
-    float rest = lean > 0.0f ? shape(type, bias) : 0.0f;
+    const auto biasOf = [](int t, float d) { return t == 1 ? 0.15f * d : 0.0f; };
+    const auto restOf = [&](int t, float d) { return t == 1 ? shape(t, biasOf(t, d)) : 0.0f; };
+    // C18T-12: when « Type » is turned, the old curve fades into the new one over 100 ms: changed at
+    // once, the wave leant to one side at 1.5 times the level until the DC blocker had caught up.
+    // Turned again meanwhile: the fade under way ends first.
+    if (sh_.type < 0) sh_.type = type;
+    constexpr int kFadeStep = 16;
+    const int fadeFrames = static_cast<int>(0.1f * rate_);
+    const bool gliding = startDrive != drive_;
+    float drive = drive_, level = 0.5f / std::tanh(0.5f * drive);
     constexpr int kChunk = DriveShaperPair::kMaxBlock;
     float inL[kChunk], inR[kChunk], gain[kChunk], offset[kChunk], levels[kChunk], rests[kChunk];
     float wl[kChunk], wr[kChunk], dryL[kChunk], dryR[kChunk];
-    for (int from = 0; from < n; from += kChunk) {
-        const int m = std::min(kChunk, n - from);
+    for (int from = 0, m = 0; from < n; from += m) {
+        m = std::min(kChunk, n - from);
+        if (sh_.next < 0 && type != sh_.type) {
+            sh_.next = type;
+            sh_.faded = 0;
+            sh_.shift(-static_cast<double>(biasOf(sh_.type, drive)));  // the blend adds the biases itself
+        }
+        const bool fading = sh_.next >= 0;
+        // The fade moves every kFadeStep frames counted from its start: the same whatever the blocks.
+        if (fading) m = std::min({m, kFadeStep - sh_.faded % kFadeStep, fadeFrames - sh_.faded});
+        const float share = fading ? static_cast<float>(sh_.faded / kFadeStep * kFadeStep) / static_cast<float>(fadeFrames) : 0.0f;
+        const auto restNow = [&] {
+            const float held = restOf(sh_.type, drive);
+            return fading ? held + share * (restOf(sh_.next, drive) - held) : held;
+        };
+        float bias = fading ? 0.0f : biasOf(sh_.type, drive), rest = restNow();
         float* bl = l + from;
         float* br = r + from;
         for (int j = 0; j < m; ++j) {
@@ -116,9 +144,8 @@ void Distortion::process(float* l, float* r, int n) {
             if (gliding) {
                 drive = startDrive + (drive_ - startDrive) * static_cast<float>(i + 1) / static_cast<float>(n);
                 level = 0.5f / std::tanh(0.5f * drive);
-                sh_.lean = std::clamp(lean, sh_.lean - leanStep, sh_.lean + leanStep);
-                bias = sh_.lean * drive;
-                rest = sh_.lean > 0.0f ? shape(type, bias) : 0.0f;
+                bias = fading ? 0.0f : biasOf(sh_.type, drive);
+                rest = restNow();
             }
             inL[j] = finiteOr0(bl[j]);
             inR[j] = finiteOr0(br[j]);
@@ -128,7 +155,19 @@ void Distortion::process(float* l, float* r, int n) {
             rests[j] = rest;
         }
         // Both channels' curves in one go (audit stage 4: the same output, in less time).
-        sh_.process(inL, inR, wl, wr, dryL, dryR, m, gain, offset, curve);
+        if (fading) {
+            const int a = sh_.type, b = sh_.next;
+            sh_.faded += m;
+            const Blend blend{a, b, biasOf(a, drive), biasOf(b, drive), share};
+            sh_.process(inL, inR, wl, wr, dryL, dryR, m, gain, offset, blend);
+            if (sh_.faded >= fadeFrames) {
+                sh_.type = b;
+                sh_.next = -1;
+                sh_.shift(static_cast<double>(biasOf(b, drive)));
+            }
+        } else {
+            sh_.process(inL, inR, wl, wr, dryL, dryR, m, gain, offset, Curve{sh_.type});
+        }
         for (int j = 0; j < m; ++j) {
             const float yl = (wl[j] - rests[j]) * levels[j];
             const float yr = (wr[j] - rests[j]) * levels[j];
@@ -476,7 +515,8 @@ void TapeStop::process(float* l, float* r, int n) {
     for (int i = 0; i < n; ++i) {
         bufL_[write_] = finiteOr0(l[i]);
         bufR_[write_] = finiteOr0(r[i]);
-        if (stop && !stopping_) {
+        // Asked again while the last stop dies away (30 ms at most): the new one waits for its end, no click.
+        if (stop && !stopping_ && speed_ >= 1.0) {
             stopping_ = true;
             speed_ = 1.0;
             readPos_ = static_cast<double>(write_);
@@ -501,7 +541,7 @@ void TapeStop::process(float* l, float* r, int n) {
             } else {
                 l[i] = l[i] * (returning ? back_ : 1.0f) + tl;
                 r[i] = r[i] * (returning ? back_ : 1.0f) + tr;
-                speed_ = speed_ > 1e-8 ? speed_ * die : 1.0;  // -80 dB: gone
+                speed_ = speed_ > 1e-6 ? speed_ * die : 1.0;  // -60 dB: gone
             }
             readPos_ += speed_;
             if (readPos_ >= static_cast<double>(size)) readPos_ -= static_cast<double>(size);

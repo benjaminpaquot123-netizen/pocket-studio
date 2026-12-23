@@ -156,7 +156,7 @@ void testDistortionTypeTurnedHasNoBurst() {
                     const int at = 24000 + k * 60;
                     const auto out = toneThrough(fx, 100.0f, level, at, 48000, [&] { fx.setParam(2, 0.125f + 0.25f * static_cast<float>(b)); });
                     still = std::max({still, loudestIn(out, 12000, at), loudestIn(out, 40000, 48000)});
-                    loudest = std::max(loudest, loudestIn(out, at, at + 9600));
+                    loudest = std::max(loudest, loudestIn(out, at, at + 14400));
                 }
                 if (loudest > 1.3f * still) std::printf("  type %d to %d, drive %.2f, tone at %.2f: held %.3f, turned %.3f\n", a, b, drive, level, still, loudest);
                 worst = std::max(worst, loudest / still);
@@ -164,7 +164,7 @@ void testDistortionTypeTurnedHasNoBurst() {
         }
     }
     std::printf("  loudest just after a turn, over the loudest with a type held: %.2f\n", worst);
-    CHECK(worst < 1.5f);
+    CHECK(worst < 1.3f);
 }
 
 /** Moving « Douceur » of the soft clipper while it plays gives no burst. */
@@ -286,17 +286,19 @@ void testTapeStopAskedAgainAtOnceDoesNotClick() {
     CHECK(worst < tone * 3.0f);
 }
 
-/** Live « Frein » with a restart, let go before the halt: no click where it restarts. */
+/** Live « Frein » let go before the halt, with a restart or without: no click where the music comes back. */
 void testBrakeLetGoEarlyDoesNotClick() {
     using P = ps::PerformanceFx;
     constexpr int step = 6000;
     float worst = 0.0f, tone = 0.0f;
-    for (int k = 0; k < 8; ++k) {
+    for (int turn = 0; turn < 16; ++turn) {
+        const int k = turn % 8;
+        const bool restart = turn < 8;
         ps::PerformanceFx fx;
         fx.prepare(kRate);
         fx.setStepFrames(step);
         fx.setParam(P::BrakeLength, 5.5f / 6.0f);   // 8 beats
-        fx.setParam(P::BrakeRestart, 3.5f / 4.0f);  // restart over a beat
+        fx.setParam(P::BrakeRestart, restart ? 3.5f / 4.0f : 0.0f);  // over a beat, or none
         fx.setParam(P::Grid, 0.9f);
         fx.setClock(true);
         std::vector<float> l(step * 16), r;
@@ -310,9 +312,9 @@ void testBrakeLetGoEarlyDoesNotClick() {
             if (pos % step == 0) fx.onStep(0, pos / step, 16);
             fx.process(l.data() + pos, r.data() + pos, 250);
         }
-        worst = std::max(worst, jumpIn(l, step * 8 - 50, step * 8 + 50));
+        worst = std::max(worst, restart ? jumpIn(l, step * 8 - 50, step * 8 + 50) : jumpIn(l, step * 7 - 50, step * 7 + 4800));
     }
-    std::printf("  the tone's own step %.4f, at the restart line %.4f\n", tone, worst);
+    std::printf("  the tone's own step %.4f, where it comes back %.4f\n", tone, worst);
     CHECK(worst < tone * 4.0f);
 }
 
@@ -357,6 +359,10 @@ void testMixerSwitchesDoNotClick() {
     };
     const float cut = worst("reverb high cut, first notch", wet, [&](ps::Engine& e) { e.post({C::SetBusParam, 0.95f, 0, ps::Mixer::kBusHighCut}); });
     const float low = worst("reverb low cut, first notch", wet, [&](ps::Engine& e) { e.post({C::SetBusParam, 0.05f, 0, ps::Mixer::kBusLowCut}); });
+    const float open = worst(
+        "reverb high cut, open again", [&](ps::Engine& e) { wet(e); e.post({C::SetBusParam, 0.95f, 0, ps::Mixer::kBusHighCut}); },
+        [&](ps::Engine& e) { e.post({C::SetBusParam, 1.0f, 0, ps::Mixer::kBusHighCut}); });
+    CHECK(open < 3.0f);
     CHECK(on < 3.0f);
     CHECK(off < 3.0f);
     CHECK(cut < 3.0f);

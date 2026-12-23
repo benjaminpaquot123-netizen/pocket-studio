@@ -7,18 +7,18 @@ package com.pocketstudio.model
  */
 object NoteNames {
     /**
-     * The solfège as the interface's language writes it: « Ré » in French and Portuguese, « Re » in Italian,
-     * Spanish and Turkish (audit ultra round 3, n° 38: « Ré♭ » in the Italian chords).
+     * The solfège as the interface's language writes it: « Ré » in French and Portuguese, « Re » in every other
+     * language of Latin letters (audit ultra round 3, n° 38: « Ré♭ » in the Italian chords; T17-111: in German too).
      */
     private fun solfege(names: List<String>): List<String> = when (com.pocketstudio.model.i18n.I18n.lang) {
-        in PLAIN_RE -> names.map { it.replace("Ré", "Re") }
+        com.pocketstudio.model.i18n.Lang.FR -> names
         // Arabic names notes دو ري مي (round 3, n° 38: « A الصغير » for « لا الصغير »).
         // Tour 7, lot 6 D3 (seat 2b): Portuguese writes Dó, Fá and Lá with the accent (« Lá menor »).
         com.pocketstudio.model.i18n.Lang.PT_BR -> names.map { n -> PORTUGUESE.entries.firstOrNull { n.startsWith(it.key) }?.let { it.value + n.drop(2) } ?: n }
         com.pocketstudio.model.i18n.Lang.AR -> names.map { n -> ARABIC.entries.fold(n) { acc, (fr, ar) -> acc.replace(fr, ar) } }
         // LP-74: Korean writes them 도 레 미 (« La 단조 » for « 라 단조 »).
         com.pocketstudio.model.i18n.Lang.KO -> names.map { n -> KOREAN.entries.fold(n) { acc, (fr, ko) -> acc.replace(fr, ko) } }
-        else -> names
+        else -> names.map { it.replace("Ré", "Re") }
     }
 
     /**
@@ -35,8 +35,6 @@ object NoteNames {
     private val KOREAN = linkedMapOf("Sol" to "솔", "Do" to "도", "Ré" to "레", "Mi" to "미", "Fa" to "파", "La" to "라", "Si" to "시")
 
     private val PORTUGUESE = mapOf("Do" to "Dó", "Fa" to "Fá", "La" to "Lá")
-
-    private val PLAIN_RE = setOf(com.pocketstudio.model.i18n.Lang.IT, com.pocketstudio.model.i18n.Lang.ES, com.pocketstudio.model.i18n.Lang.TR)
 
     private val FR = listOf("Do", "Do#", "Ré", "Ré#", "Mi", "Fa", "Fa#", "Sol", "Sol#", "La", "La#", "Si")
     private val EN = listOf("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")

@@ -9,7 +9,9 @@ import com.pocketstudio.app.library.ShelfBrowserUi
 import com.pocketstudio.app.library.SoundOption
 import com.pocketstudio.app.library.SoundRef
 import com.pocketstudio.app.library.SoundShelf
+import com.pocketstudio.app.library.keyOf
 import com.pocketstudio.app.library.shelfSearch
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.remember
 
 import com.pocketstudio.ui.fadingHorizontalScroll
@@ -55,6 +57,34 @@ import com.pocketstudio.ui.FamilyChip
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.SoundTile
 import com.pocketstudio.ui.TileGrid
+
+/**
+ * T12-35: the ☆ of the ready-made synth sounds, by [presetMark], in the same notebook as the other sounds'; null: no ☆
+ * (a browser shown alone). Beside the browser, not in [SoundBrowserUi]: the screens rebuild it field by field.
+ */
+internal val LocalPresetStars = androidx.compose.runtime.compositionLocalOf<com.pocketstudio.app.library.SoundMarksUi?> { null }
+
+/** Gives the browsers of [content] their ☆ ([LocalPresetStars]), from the app's one notebook. */
+@Composable
+internal fun PresetStars(content: @Composable () -> Unit) {
+    val vm: com.pocketstudio.app.library.SoundLibraryViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val favorites by vm.favorites.collectAsStateWithLifecycle()
+    val stars = remember(vm, favorites) { com.pocketstudio.app.library.SoundMarksUi(favorites = favorites, toggle = vm::toggleFavorite) }
+    androidx.compose.runtime.CompositionLocalProvider(LocalPresetStars provides stars, content = content)
+}
+
+/**
+ * What a ready-made sound is starred by: its synth and its name (a hash, so any name makes a well-formed key), never its
+ * place in the list, which moves when sounds are added.
+ */
+internal fun presetMark(s: NamedSound<*>): SoundRef {
+    val engine = when (s.sound) {
+        is PlaitsPatch -> "plaits"
+        is com.pocketstudio.model.SynthPatch -> "synth"
+        else -> "acid"
+    }
+    return SoundRef.Mine("preset_${engine}_" + java.util.UUID.nameUUIDFromBytes(s.name.toByteArray()))
+}
 
 /** What a sound browser shows: built-in sounds by family, the user's favourites, and the current sound. */
 class SoundBrowserUi(
@@ -122,13 +152,23 @@ fun familyOfTrack(track: com.pocketstudio.model.InstrumentTrack): String {
 @Composable
 fun SoundBrowser(ui: SoundBrowserUi) {
     val shelves = remember(ui.categories, ui.sounds, com.pocketstudio.model.i18n.I18n.everyday) { presetShelves(ui) }
-    val mine = remember(ui.favorites) { ui.favorites.mapIndexed { i, s -> presetOption(SoundRef.Preset(i, saved = true), s, ui) } }
+    val stars = LocalPresetStars.current
+    val starred = remember(ui.sounds, stars) {
+        val keys = stars?.favorites.orEmpty().withIndex().associate { it.value to it.index }
+        // Last starred first, as the other sounds' « Favoris ».
+        ui.sounds.indices.mapNotNull { i -> keys[keyOf(presetMark(ui.sounds[i]))]?.let { it to i } }.sortedBy { it.first }.map { it.second }
+    }
+    val kept = remember(ui.favorites) { ui.favorites.mapIndexed { i, s -> presetOption(SoundRef.Preset(i, saved = true), s, ui) } }
+    // T12-35: one « Favoris »: the sounds kept, then the ready-made ones starred.
+    val mine = remember(kept, starred, com.pocketstudio.model.i18n.I18n.everyday) { kept + starred.map { i -> presetOption(SoundRef.Preset(i), ui.sounds[i], ui) } }
     val current = ui.sounds.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it) }
         ?: ui.favorites.indexOfFirst { it.name == ui.current }.takeIf { it >= 0 }?.let { SoundRef.Preset(it, saved = true) }
     // Opened on the family of the sound playing now, whenever it changes (another track shown, a
     // sound chosen elsewhere): never the folder left open for the previous track.
+    // T12-35: a starred sound touched in « Favoris » stays there, to try the next one (a kept one does too).
+    var fromFavorites by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
     val start = when (current) {
-        is SoundRef.Preset -> if (current.saved) SAVED else ui.sounds[current.index].category
+        is SoundRef.Preset -> if (current.saved || (ui.current == fromFavorites && current.index in starred)) SAVED else ui.sounds[current.index].category
         // A sound of its own (not one of these): the track's family (n° 35), else the first one, its sounds one touch away.
         else -> ui.family?.takeIf { it in ui.categories } ?: ui.categories.firstOrNull()
     }
@@ -140,13 +180,20 @@ fun SoundBrowser(ui: SoundBrowserUi) {
             ShelfBrowserUi(
                 shelves = shelves, kind = ui.categories.firstOrNull().orEmpty(), chosen = current, tag = ui.tag, pickOnTap = true,
                 mine = mine.takeIf { it.isNotEmpty() }, mineTitle = tr("Favoris"),
-                search = { q -> shelfSearch(shelves + listOf(SoundShelves.Shelf(SAVED, SAVED, emptyList(), mine)), q) },
+                search = { q -> shelfSearch(shelves + listOf(SoundShelves.Shelf(SAVED, SAVED, emptyList(), kept)), q) },
                 start = start, stateKey = "${ui.tag}:$start",
                 kindOf = { o -> (o.ref as? SoundRef.Preset)?.let { r -> (if (r.saved) ui.favorites else ui.sounds).getOrNull(r.index)?.category } },
                 tileTag = { o -> (o.ref as? SoundRef.Preset)?.let { r -> if (r.saved) "${ui.tag}_fav_${r.index}" else "${ui.tag}_${r.index}" }.orEmpty() },
+                starred = stars?.let { { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { it.index in starred } } },
             ),
             ShelfBrowserActions(
-                choose = { o -> (o.ref as? SoundRef.Preset)?.let { r -> if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index) } },
+                toggleFavorite = { o -> (o.ref as? SoundRef.Preset)?.takeIf { !it.saved }?.let { r -> stars?.toggle?.invoke(presetMark(ui.sounds[r.index])) } },
+                choose = { o ->
+                    (o.ref as? SoundRef.Preset)?.let { r ->
+                        fromFavorites = if (!r.saved && mine.any { it === o }) ui.sounds[r.index].name else null
+                        if (r.saved) ui.pickFavorite(r.index) else ui.pick(r.index)
+                    }
+                },
                 remove = { o -> (o.ref as? SoundRef.Preset)?.takeIf { it.saved }?.let { ui.deleteFavorite(it.index) } },
             ),
         )

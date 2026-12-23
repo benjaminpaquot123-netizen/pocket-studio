@@ -241,7 +241,7 @@ internal fun soundCategoriesOf(role: Role, style: StarterWizard.Style?, installe
     val packs = installed.mapNotNull { m ->
         val sounds = m.ofKind(role.packKind).sortedBy { aside(m.id, it) }
         if (sounds.isEmpty()) null
-        else SoundCategory(PACK_PREFIX + m.id, "$label · ${m.name}", sounds.map { SoundOption(SoundRef.Pack(m.id, it), "${it.name} · ${m.name}") })
+        else SoundCategory(PACK_PREFIX + m.id, "$label · ${packShown(m.name)}", sounds.map { SoundOption(SoundRef.Pack(m.id, it), "${it.name} · ${m.name}") })
     }
     // Lot KICK-3 (K3-3): the kick Benjamin chose for the style comes first: its studio kick (the kit), or that pack file.
     val tuto = if (role == Role.Kick && style != null) KickChoices.TUTO[style.id] else null
@@ -271,7 +271,7 @@ fun libraryCategories(kind: String, installed: List<PackManifest>): List<SoundCa
     return installed.mapNotNull { m ->
         val sounds = m.ofKind(kind)
         if (sounds.isEmpty()) null
-        else SoundCategory(PACK_PREFIX + m.id, "$label · ${m.name}", sounds.map { SoundOption(SoundRef.Pack(m.id, it), "${it.name} · ${m.name}") })
+        else SoundCategory(PACK_PREFIX + m.id, "$label · ${packShown(m.name)}", sounds.map { SoundOption(SoundRef.Pack(m.id, it), "${it.name} · ${m.name}") })
     }
 }
 
@@ -425,7 +425,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
                     message = when (error) {
                         null -> null
                         is VerifiedDownload.CancelledException -> null
-                        else -> tr("Le pack « %s » n'a pas pu être téléchargé : %s.", entry.name, error.forUser()).also { m -> AppLog.add(m) }
+                        else -> tr("Le pack « %s » n'a pas pu être téléchargé : %s.", packShown(entry.name), error.forUser()).also { m -> AppLog.add(m) }
                     },
                     readyNote = if (error == null) ready else it.readyNote,
                 )
@@ -444,8 +444,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     private val arrivedTogether = ArrayList<String>()
 
     private fun readyWords(names: List<String>): String =
-        if (names.size <= 1) tr("C'est prêt : le pack « %s » est sur ton téléphone.", names.firstOrNull().orEmpty())
-        else tr("C'est prêt : ces packs sont sur ton téléphone : %s.", names.joinToString(", "))
+        if (names.size <= 1) tr("C'est prêt : le pack « %s » est sur ton téléphone.", names.firstOrNull()?.let(::packShown).orEmpty())
+        else tr("C'est prêt : ces packs sont sur ton téléphone : %s.", names.joinToString(com.pocketstudio.model.i18n.listComma()) { packShown(it) })
 
     fun cancelDownload(id: String) {
         cancelled[id]?.set(true)
@@ -1333,8 +1333,8 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
     /** « Un son du pack « Drum & bass » n'a pas pu être lu (Kick 4)… », or null when nothing was replaced. */
     private fun fallbackNotice(replaced: List<String>): String? {
         if (replaced.isEmpty()) return null
-        val packs = replaced.map { it.substringAfter(" · ", "").ifEmpty { tr("téléchargé") } }.distinct().joinToString(", ")
-        val names = replaced.map { it.substringBefore(" · ") }.distinct().joinToString(", ")
+        val packs = replaced.map { it.substringAfter(" · ", "").ifEmpty { tr("téléchargé") } }.distinct().joinToString(com.pocketstudio.model.i18n.listComma()) { packShown(it) }
+        val names = replaced.map { it.substringBefore(" · ") }.distinct().joinToString(com.pocketstudio.model.i18n.listComma()) { soundShown(it) }
         return if (replaced.size == 1) tr("Un son du pack « %1\$s » n'a pas pu être lu (%2\$s) : ton morceau prend le son intégré à la place.", packs, names)
         else tr("Des sons du pack « %1\$s » n'ont pas pu être lus (%2\$s) : ton morceau prend les sons intégrés à la place.", packs, names)
     }
@@ -1438,7 +1438,7 @@ class SoundLibraryViewModel(app: Application) : AndroidViewModel(app) {
         for ((role, spec, lane) in StarterWizard.layerLanes(style)) {
             if (role !in sounds) continue
             val pcm = read(com.pocketstudio.model.PackRefs.layer(spec, role, installed)) ?: continue
-            layers[lane] = keep(pcm, "${role.title} +")
+            layers[lane] = keep(pcm, "${soundShown(role.title).take(38)} +")
         }
         val loop = style.loop?.let { spec ->
             val found = com.pocketstudio.model.PackRefs.resolve("${spec.pack}:${spec.sound}", installed) ?: return@let null

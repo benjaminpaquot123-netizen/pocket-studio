@@ -266,24 +266,51 @@ class GuideViewModel(
             // G5: « Écouter » (« Ton morceau est prêt »): the song plays, and the card is decided.
             com.pocketstudio.model.guide.GuideAction.PLAY -> _opens.tryEmit(GuideOpen(PLAY, option.action.name))
         }
+        // C18T-08 (C18-tuto-07): touched twice, a choice is made once: the second touch is let go while the first is
+        // worked out, then until the card shown is no longer the one it was made on ([doneOn]).
+        val key = "$cardId/$optionId"
+        if (doneOn?.let { it.first == key && it.second === report } == true) return
+        if (!pending.add(key)) return
         if (option.action.needsMeasure && measurer != null) {
             if (!canMeasure()) {
                 _notices.tryEmit(tr("Le Guide écoutera le morceau après la prise."))
                 return
             }
+            var written = false
             scope.launch(measures) {
                 if (!measured()) {
                     pauseMusic()
                     // A measure already running is waited for (not given up silently).
                     if (!measureNow()) return@launch
                 }
+                written = true
                 // The faders moved: the song's loudness, its sections and mono are measured again, as any measure.
-                edit(cardId, "apply:$optionId", after = { measure() }, done = doneWords(option)) { GuideActions.tryApply(it, cardId, optionId, clock()) }
-            }
+                write(cardId, optionId, doneWords(option)) { measure() }.invokeOnCompletion { pending.remove(key) }
+            }.invokeOnCompletion { if (!written) pending.remove(key) }
             return
         }
-        edit(cardId, "apply:$optionId", done = doneWords(option)) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+        write(cardId, optionId, doneWords(option)).invokeOnCompletion { pending.remove(key) }
     }
+
+    /** The choices (« card/option ») being worked out: a second touch on one is let go. */
+    private val pending: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    /** The last choice made, with the report whose card it was made on: until the next one, the screen still offers it. */
+    private var doneOn: Pair<String, GuideReport?>? = null
+
+    /** Option [optionId] of [cardId] written in the song; the song changed under it: said, never dropped (C18-tuto-06). */
+    private fun write(cardId: String, optionId: String, done: String, after: (suspend () -> Unit)? = null): Job =
+        editing(
+            cardId, "apply:$optionId",
+            after = {
+                doneOn = "$cardId/$optionId" to report
+                after?.invoke()
+            },
+            done = done, overtaken = { _notices.tryEmit(changedWords()) },
+        ) { GuideActions.tryApply(it, cardId, optionId, clock()) }
+
+    /** Why a choice asked for was not made: the song changed while the Guide listened to it or wrote it. */
+    private fun changedWords(): String = tr("Le morceau vient de changer : touche encore une fois ton choix.")
 
     /** What choice [option] is answered with. T17-63: the one named « C'est fait » is not repeated (« C'est fait : C'est fait. »). */
     private fun doneWords(option: com.pocketstudio.model.guide.GuideProposal): String {
@@ -317,7 +344,8 @@ class GuideViewModel(
 
     /**
      * One measure now, or the one running waited for; false when it could not be taken (said in
-     * [notices] when [say]: asked for by a button).
+     * [notices] when [say]: asked for by a button). The song changed while it was listened to: a
+     * measure asked for by a button is taken once more, then why it was given up is said (C18T-08, C18-tuto-06).
      */
     private suspend fun measureNow(say: Boolean = true, auto: Boolean = false): Boolean {
         val m = measurer ?: return false
@@ -326,20 +354,25 @@ class GuideViewModel(
         try {
             // Taken meanwhile (the one this waited for): nothing more to do.
             if (measured()) return true
-            val p = session.project.value
-            val measures = m(p)
-            if (measures == null) {
-                if (say || (auto && !autoFailSaid)) _notices.tryEmit(tr("Le Guide n'a pas pu écouter le morceau ici."))
-                if (auto) autoFailSaid = true
-                return false
+            repeat(if (say) 2 else 1) {
+                val p = session.project.value
+                val measures = m(p)
+                if (measures == null) {
+                    if (say || (auto && !autoFailSaid)) _notices.tryEmit(tr("Le Guide n'a pas pu écouter le morceau ici."))
+                    if (auto) autoFailSaid = true
+                    return false
+                }
+                val now = session.project.value
+                val same = now === p || withContext(worker) { com.pocketstudio.model.guide.GuideSignatures.sound(now) } == measures.signature
+                if (same) {
+                    session.editQuietly { cur -> cur.copy(guide = cur.guide.copy(measures = measures)) }
+                    measureCount++
+                    autoFailSaid = false
+                    return true
+                }
             }
-            val now = session.project.value
-            val same = now === p || withContext(worker) { com.pocketstudio.model.guide.GuideSignatures.sound(now) } == measures.signature
-            if (!same) return false
-            session.editQuietly { cur -> cur.copy(guide = cur.guide.copy(measures = measures)) }
-            measureCount++
-            autoFailSaid = false
-            return true
+            if (say) _notices.tryEmit(changedWords())
+            return false
         } finally {
             measuring.value = false
             measureLock.unlock()
@@ -428,7 +461,15 @@ class GuideViewModel(
      * session's thread as one undo step: again on the project as it is when it changed meanwhile. A
      * problem it gives is said ([notices]); [onEdited] gets the project from before the step.
      */
-    private fun edit(cardId: String, what: String, after: (suspend () -> Unit)? = null, done: String? = null, transform: (Project) -> GuideOutcome) {
+    private fun edit(cardId: String, what: String, done: String? = null, transform: (Project) -> GuideOutcome) {
+        editing(cardId, what, done = done, transform = transform)
+    }
+
+    /** [edit], followed: [after] once the step is written, [overtaken] when another change passed before it (nothing written). */
+    private fun editing(
+        cardId: String, what: String, after: (suspend () -> Unit)? = null, done: String? = null, overtaken: () -> Unit = {},
+        transform: (Project) -> GuideOutcome,
+    ): Job =
         scope.launch {
             val before = session.project.value
             val worked = withContext(worker) { transform(before) }
@@ -439,7 +480,10 @@ class GuideViewModel(
             var applied = false
             session.edit(tag = GuideEdit(cardId, what)) { cur -> if (cur === now) out.project.also { applied = true } else cur }
             // L24, REV-228: overtaken by another change (the edit's own beforeChange included), nothing went in: nothing said.
-            if (!applied || session.project.value === now) return@launch
+            if (!applied || session.project.value === now) {
+                overtaken()
+                return@launch
+            }
             // T17-62: the step passed over for want of anything to change: its problem is said, nothing was done.
             if (out.problem != null) return@launch
             onEdited(now)
@@ -447,7 +491,6 @@ class GuideViewModel(
             edits++
             after?.invoke()
         }
-    }
 
     /** How many actions changed the project (tests). */
     @Volatile var edits = 0
@@ -480,13 +523,15 @@ class GuideViewModel(
         val byRole = p.guideTracks().groupBy { it.role }.mapValues { it.value.first() }
         // G5: « Ton morceau est prêt »: « Depuis le début » only when « Écouter » starts later; its guide when the assistant wrote one.
         val later = com.pocketstudio.model.FirstListen.startsLater(p)
-        fun shown(card: GuideCard, o: GuideOptionUi): Boolean = card.id != READY ||
-            (o.id != "start" || later) && (o.id != "guide" || p.guide.songGuide.isNotEmpty())
+        // C18T-08 (V1-068): « Le son de la mélodie » only where a melody plays.
+        val tune = GuideNav.hasTune(p)
+        fun shown(card: GuideCard, o: GuideOptionUi): Boolean = (o.opens != "sounds.main" || tune) && (card.id != READY ||
+            (o.id != "start" || later) && (o.id != "guide" || p.guide.songGuide.isNotEmpty()))
         fun cardUi(s: GuideCardStatus): GuideCardUi {
             val track = byRole[s.card.target]?.takeIf { it.channel != com.pocketstudio.model.Mixer.MASTER }
             return GuideCardUi(
                 s.card.id, s.card.stage, s.card.target, s.card.kind, said(s.card.titleFor(r.simple)), said(s.card.whyFor(r.simple)),
-                s.card.proposals.map { option(s.card, it) }.filter { !it.refused && shown(s.card, it) }, s.card.elsewhere.map { option(s.card, it) }, s.card.lexicon,
+                s.card.proposals.map { option(s.card, it) }.filter { !it.refused && shown(s.card, it) }, s.card.elsewhere.map { option(s.card, it) }.filter { shown(s.card, it) }, s.card.lexicon,
                 s.status, s.alert, s.card.id in undoable, track?.key, track?.name?.let(com.pocketstudio.model.DefaultNames::shown).orEmpty(),
                 heard = if (s.card.id == READY) listOf(readyLine(p)) else FACTS[s.card.id].orEmpty().mapNotNull { id -> r.fact(id)?.text },
                 effects = if (s.card.stage == 3 && s.card.id !in NO_EFFECTS) effects.filter { fx -> s.card.target == com.pocketstudio.model.guide.GuideRoles.SONG || fx.role in rolesOf(s.card.target) }.map { it.ui } else emptyList(),

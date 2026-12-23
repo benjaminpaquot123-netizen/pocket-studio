@@ -6,6 +6,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
 import com.pocketstudio.app.human.BenchEngine
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.Tour6Shell
@@ -114,6 +116,38 @@ class RepT17FeuillesVoisinsTest {
         settle()
         assertTrue("T17-91 : message en trop : ${ShadowToast.getTextOfLatestToast()}", ShadowToast.getTextOfLatestToast()?.contains("gardée sur la piste") != true)
     }
+
+    /** T17-91: a take running, the user is on [leave]; [stop] ends it: the message says it is kept, and where. */
+    private fun aTakeStoppedElsewhereIsSaid(leave: () -> Unit, stop: () -> Unit) {
+        NativeEngine.sink = BenchEngine()
+        h.start(simple = false)
+        tap("tab_Sons")
+        tap("sons_Audio")
+        compose.runOnIdle { h.vm.addAudioTrack() }
+        val track = h.vm.project.value.audioTracks.last()
+        compose.runOnIdle { h.vm.recordAudio(track.id) }
+        setup(shell.reached(20_000) { (h.vm.audioRecording.value?.seconds ?: 0f) > 1.5f }, "la prise n'enregistre pas")
+        leave()
+        setup(h.vm.audioRecording.value != null, "la prise s'est arrêtée toute seule")
+        stop()
+        setup(shell.reached(20_000) { h.vm.project.value.audioTracks.any { it.id == track.id && it.clip != null } }, "la prise n'est pas sur sa piste")
+        val said = shell.reached(4_000) { ShadowToast.getTextOfLatestToast()?.contains("gardée sur la piste") == true }
+        assertTrue("T17-91 : la prise arrêtée ne dit pas où elle est ; dernier message : ${ShadowToast.getTextOfLatestToast()}", said)
+    }
+
+    /** T17-91: ■ of the thumb's bar stops the song and the take with it. */
+    @Test
+    fun aTakeStoppedByTheThumbsStopIsSaidToo() = aTakeStoppedElsewhereIsSaid({ tap("tab_Mix") }, { tap("thumb_play") })
+
+    /** T17-91: ■ of the top bar. */
+    @Test
+    fun aTakeStoppedByTheTopStopIsSaidToo() = aTakeStoppedElsewhereIsSaid({ tap("tab_Mix") }, { tap("top_play") })
+
+    /** T17-91: the space's other pages do not show the track. */
+    @Test
+    fun aTakeStoppedFromTheTunersPageIsSaidToo() = aTakeStoppedElsewhereIsSaid(
+        { compose.onAllNodesWithText("Accordeur")[0].performClick(); settle() }, { tap("top_record") },
+    )
 
     /** T17-124: the explanation goes with the name, and only with it. */
     @Test

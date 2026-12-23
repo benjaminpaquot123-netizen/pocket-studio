@@ -348,6 +348,25 @@ for z in un deux; do
   git checkout -q "eq/tour-9-$z"; sed -i '18s/d/neuf/' src/blocs.txt; git add src/blocs.txt; git commit -q -m "line 18 in $z"; git checkout -q fx-int
 done
 check "copie: the same line number, another place: refused" 1 "« src/blocs.txt »" tour-9
+# A block the lot itself has added is not the block of the base, even when each is the only one of its kind in its file.
+git checkout -q fx-int; { printf 'a\nb\nc\nd\ne\nf\ng\n'; seq 1 20; } > src/bloc.txt; git add src/bloc.txt; git commit -q -m "one block"
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+git checkout -q eq/tour-9-un; sed -i '2s/$/ un/;6s/$/ un/' src/bloc.txt; printf 'a\nb\nc\nd\ne\nf\ng\n' >> src/bloc.txt
+git add src/bloc.txt; git commit -q -m "the block moves"; sed -i 's/^d$/neuf/' src/bloc.txt; sed -i '4s/.*/d/' src/bloc.txt
+git add src/bloc.txt; git commit -q -m "its line d"
+git checkout -q eq/tour-9-deux; sed -i '4s/d/neuf/' src/bloc.txt; git add src/bloc.txt; git commit -q -m "line d of the base"; git checkout -q fx-int
+check "copie: the same text, in a block the lot has added: refused" 1 "« src/bloc.txt »" tour-9
+# git patch-id reads a line up to its NUL only (a file git takes for text: no NUL in its first 8000 bytes).
+git checkout -q fx-int; { seq 1 3000; printf 'fin\0x\n'; } > src/nul.txt; git add src/nul.txt; git commit -q -m "a late NUL"
+wipe
+lot un "$now" src/un.txt
+lot deux "$now" src/deux.txt
+for z in un deux; do
+  git checkout -q "eq/tour-9-$z"; { seq 1 3000; printf 'neu\0%s\n' "$z"; } > src/nul.txt; git add src/nul.txt; git commit -q -m "NUL in $z"; git checkout -q fx-int
+done
+check "copie: two lines that differ after a NUL: refused" 1 "« src/nul.txt »" tour-9
 # A real copy stays one when its lot had already added lines above it.
 wipe
 lot zones "$now" src/zones.txt
@@ -365,7 +384,7 @@ lot deux "$now" src/a.txt
 fake="$(mktemp -d)"
 printf '#!/bin/sh\ncase "$*" in *--no-merges*--name-only*) exit 1 ;; esac\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
 PATH="$fake:$PATH" check "copie: git log fails: not accepted" 2 "impossible de comparer" tour-9
-for lost in for-each-ref cat-file; do
+for lost in for-each-ref cat-file blame; do
   printf '#!/bin/sh\ncase " $* " in *" %s "*) exit 1 ;; esac\nexec "%s" "$@"\n' "$lost" "$(command -v git)" > "$fake/git"
   PATH="$fake:$PATH" check "copie: git $lost fails: not accepted" 2 "impossible de comparer" tour-9
 done

@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -83,8 +84,20 @@ class InstrumentUi(
 
 /** Where the synth track's sound comes from: our synth, or one of 128 General MIDI instruments. */
 @Composable
-fun InstrumentPanel(ui: InstrumentUi) {
-    var showLibrary by rememberSaveable { mutableIntStateOf(if (ui.current != null) 1 else 0) }
+fun InstrumentPanel(
+    ui: InstrumentUi,
+    /** The track shown: another one starts on its own source, its own family (C18T-75, C18-rythme-54 and 218). */
+    trackKey: Any? = null,
+    /** The glide times set, by track and sound ([SampledPanel]). */
+    glides: MutableMap<String, Float> = rememberGlides(),
+) = key(trackKey) { TrackInstrument(ui, trackKey, glides) }
+
+@Composable
+private fun TrackInstrument(ui: InstrumentUi, trackKey: Any?, glides: MutableMap<String, Float>) {
+    // What is looked at: 0 the source playing, 1 the banks, 2 the real instruments. Back to the source whenever it changes.
+    var showLibrary by rememberSaveable(ui.synthEngine, ui.current == null) { mutableIntStateOf(if (ui.current != null) 1 else 0) }
+    val real = showLibrary == 2 || (showLibrary == 0 && ui.current == null && ui.synthEngine >= 3)
+    val banks = showLibrary == 1 || (showLibrary == 0 && ui.current != null)
     NeonCard(modifier = Modifier.testTag("instrument_panel")) {
         SectionLabel(tr("Instrument"), help = Glossary.SOURCE, foldKey = "Instrument")
         Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -102,18 +115,18 @@ fun InstrumentPanel(ui: InstrumentUi) {
             )
             if (ui.real != null) FamilyChip(
                 tr("Instruments réels"), Icons.Filled.Piano, Neon.Cyan,
-                selected = ui.current == null && (showLibrary == 2 || (showLibrary == 0 && ui.synthEngine >= 3)),
+                selected = real,
                 onClick = { showLibrary = 2 }, modifier = Modifier.testTag("source_real"),
             )
             FamilyChip(
-                tr("Instruments"), Icons.Filled.LibraryMusic, Neon.Cyan, selected = ui.current != null || showLibrary == 1,
+                tr("Instruments"), Icons.Filled.LibraryMusic, Neon.Cyan, selected = banks,
                 onClick = { showLibrary = 1; ui.open() }, modifier = Modifier.testTag("source_instruments"),
             )
         }
-        if (ui.real != null && ui.current == null && (showLibrary == 2 || (showLibrary == 0 && ui.synthEngine >= 3))) RealInstruments(ui.real)
+        if (ui.real != null && real) RealInstruments(ui.real)
         if (showLibrary == 0 && ui.current == null && ui.synthEngine == 1) PlaitsPanel(ui)
-        if (showLibrary == 0 && ui.current == null && ui.synthEngine == 2) SampledPanel(ui)
-        if (showLibrary == 1 || ui.current != null) {
+        if (showLibrary == 0 && ui.current == null && ui.synthEngine == 2) SampledPanel(ui, glides, "$trackKey")
+        if (banks) {
             LaunchedEffect(Unit) { ui.open() }
             val bank = InstrumentLibrary.bank(ui.bankId)
             Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -162,7 +175,8 @@ private fun Browser(
     select: (InstrumentChoice?) -> Unit,
     loadKit: (Preset) -> Unit,
 ) {
-    var family by rememberSaveable {
+    // The family of the instrument playing, whenever it changes.
+    var family by rememberSaveable(current?.bank, current?.program) {
         mutableIntStateOf(if (current?.bank == 128) KITS else current?.program?.div(8) ?: 0)
     }
     Row(Modifier.fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

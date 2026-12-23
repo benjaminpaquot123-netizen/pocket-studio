@@ -3335,6 +3335,46 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Je supprime le balayage que je viens d'ajouter : la piste sonne comme avant lui. Un filtre que j'avais mis moi-même reste.
 - Test rouge : `Cherche18RythmeCourbeFiltreTest.theSweepRemovedTakesItsFilterAway` (témoin vert : `control_aFilterOfMyOwnStays`).
 
+### C18-rythme-421 (gêne) Un coup joué à l'intérieur d'un triolet pendant une prise : compté par la carte, jamais écrit
+- Écran : Rythme, « ● Rec » des pads (Pro).
+- Gestes : Un pad porte un « Triolet » (3 coups sur 2 cases : cases 5 et 6). Enregistrer les pads, jouer ce pad une seule fois sur la case 6, arrêter.
+- Vu : La carte dit « Ta prise : 1 coup », mais la grille n'a rien de neuf et la boucle suivante ne joue pas ce coup. Si c'est le seul de la prise, l'appli devrait dire que rien n'a été écrit.
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:9700-9716` (`recordPad`) pose le coup sans regarder `covering(step)` ; le nettoyage (`project-model/src/main/kotlin/com/pocketstudio/model/Project.kt:516-527`, `uncovered`) l'enlève aussitôt, alors que la prise l'a déjà compté (`hitTaken`, vers 10137). Une case couverte n'a pas de coup à elle : c'est un choix écrit (DECISIONS) ; la perte sans un mot et le faux compte ne le sont pas.
+- Acceptation : Le nombre de coups annoncé par la carte de prise est le nombre de coups que je retrouve dans la grille.
+- Test rouge : `Cherche18RythmePriseTrioletTest#theHitInsideATripletIsNotOnlySaid` (témoin vert : `control_aHitElsewhereIsSaidAndWritten`)
+
+### C18-rythme-422 (détail) « Renommer » proposé sur un son tout prêt, et c'est un son gardé du même nom qui est renommé
+- Écran : Jouer (ou Studio), la carte des sons d'un instrument.
+- Gestes : Prendre le son tout prêt « Nappe », changer un réglage (la « Résonance »), garder le son sous le nom « Nappe ». Reprendre ensuite la « Nappe » toute prête.
+- Vu : « Renommer « Nappe » » est proposé alors que le son en cours est celui de l'appli ; le toucher renomme l'autre, le son gardé.
+- Cause : `app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt:5262, 5278` ne passe que le nom ; `app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt:126, 173` (`keptIndex`) cherche le son gardé par ce seul nom, et `keptNameFrom` (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:1542`) ne refuse un doublon qu'entre sons gardés. Voisin : C18-rythme-154 (mêmes réglages, autre nom), à réparer ensemble.
+- Acceptation : « Renommer » n'apparaît que lorsque le son que je joue est un de mes sons gardés, et c'est celui-là qu'il renomme.
+- Test rouge : `Cherche18RythmeSonMemeNomTest#renameIsNotForTheKeptSoundOfTheSameName` (témoin vert : `control_noRenameForAReadyMadeSound`)
+
+### C18-rythme-423 (gêne) Batterie raccourcie : un pad qui a sa propre boucle joue un coup qu'on ne voit plus et qu'on ne peut plus enlever
+- Écran : Rythme (Pro), « Ce pad boucle sur », puis la longueur de la batterie ou la mesure du morceau.
+- Gestes : Batterie sur 2 mesures, un coup au pas 21 d'un pad, « Ce pad boucle sur » ramené à 24 pas. Revenir à 1 mesure. Autre chemin : une mesure à 4/4, un pad qui boucle sur 14 pas avec un coup au pas 14, puis passer le morceau à 3/4.
+- Vu : La grille n'a plus que 16 (ou 12) cases, mais le coup sonne toujours : aucune case ne le montre, rien ne l'enlève. La ligne du pad dit « 24 pas » pour une batterie de 16, avec un « + » grisé.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/Project.kt:306` (`withSteps`) et `project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:539` (`withBeatsPerBar`) raccourcissent le motif sans toucher à `DrumLane.length` ; `loopSteps` (`Project.kt:492`) n'a pas de plafond, `setHit` (`:387`) ignore toute case hors du motif. Pourtant la longueur choisie à l'écran ne dépasse jamais celle du motif (`app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt:1348`), et le commentaire de `withSteps` promet des coups gardés « unheard ». Voisin : C18-rythme-245 (le voyant du même pad) ; si la réparation ramène la boucle du pad à celle du motif, son second test est à remplacer.
+- Acceptation : Un coup que j'entends a toujours sa case dans la grille, et je peux l'enlever ; un coup sans case ne sonne pas.
+- Tests rouges : `Cherche18RythmeModelBouclePadTest#aHitHeardAfterTheLoopIsShortenedCanBeTakenAway`, `#aHitHeardAfterTheSignatureChangeCanBeTakenAway` (module `project-model` ; deux témoins verts)
+
+### C18-rythme-424 (détail) À 5/4, 6/4 ou 7/4, le message du fichier trop long annonce « 64 mesures », la piste boucle bien avant
+- Écran : Studio, une piste audio (hors « Tout le morceau »), importer un fichier.
+- Gestes : Morceau à 5/4, importer un fichier plus long que la boucle la plus longue (à 120 à la minute : plus de 2 min 8 s).
+- Vu : « À ce tempo, une piste audio boucle au bout de 64 mesures ». Elle boucle au bout de 51 mesures (42 à 6/4, 36 à 7/4).
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:2288-2289` (`maxLoopSteps`) plafonne à 1 024 pas ; la phrase (`:2309`) a « 64 mesures » écrit en dur. Voisin : C18-rythme-23 (même plafond, retour hors du début d'une mesure), à réparer ensemble.
+- Acceptation : Le nombre de mesures annoncé est celui au bout duquel la piste recommence vraiment, dans la mesure de mon morceau.
+- Test rouge : `Cherche18RythmeMesuresAudioTest#theBarsSaidInFiveFourAreTheRealOnes` (témoin vert à 4/4)
+
+### C18-rythme-425 (détail) « Faire un kit avec la batterie » d'un passage où il n'y a que des kicks : le kit s'appelle « Kick »
+- Écran : Rythme, le bouton « Kit : … », après Remix › « Faire un kit avec la batterie ».
+- Gestes : Morceau séparé, « Faire un kit avec la batterie » sur un passage où seuls des kicks (ou seules des caisses, ou seuls des charleys) sont trouvés, puis Rythme.
+- Vu : « Kit : Kick » (« Caisse », « Charley »). Avec deux sortes de coups, le bouton dit « Perso ».
+- Cause : `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt:7175` nomme les pads « Kick · Ma chanson » ; `kitName` (`app/src/main/java/com/pocketstudio/app/rhythm/KitAndPadSheets.kt:88`) prend ce qui est avant le point pour le nom d'un kit.
+- Acceptation : Un kit que j'ai tiré d'une chanson porte le même nom dans tous les cas, jamais celui d'une sorte de coup.
+- Test rouge : `Cherche18RythmeNomKitCoupsTest#aKitMadeOfKicksOnlyIsNotNamedKick` (témoin vert : `control_aKitMadeOfTwoKindsIsPerso`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3390,4 +3430,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 260 gênes, 128 détails, 22 soupçons
+Total : 27 graves, 262 gênes, 131 détails, 22 soupçons

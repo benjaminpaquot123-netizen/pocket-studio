@@ -214,3 +214,9 @@ filtre: c18t 01 *Tour9L15KitSoundNamesTest
 filtre: c18t 01 *Tour9RenameFromChipTest
 filtre: c18t 01 *L26KitKeepsOwnSoundsTest
 filtre: c18t 01 *Tour10MotsTest
+zone: c18t 10 c96356289c2bdeb2e9eaa755bbe127b21e57255e
+filtre: c18t 10 *C18t10*
+filtre: c18t 10 *Tour8KeyboardBigFontTest
+filtre: c18t 10 *RepT17MixBarHeightTest
+filtre: c18t 10 *RepT17MixSimpleTest
+filtre: c18t 10 *T11RRecordBarTest

@@ -3471,6 +3471,70 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Acceptation : Un fichier qui n'est pas une archive est annoncé comme tel ; une vraie archive sans son garde « Aucun son ».
 - Test rouge : `Cherche18RythmeSonIllisibleTest#aFileThatIsNoZipIsSaidSo`
 
+### C18-rythme-438 (gêne) « Geler la piste » baisse la piste du volume général une fois de trop
+- Écran : Mode Pro, menu de la piste, « Geler la piste ».
+- Gestes : Dans un nouveau projet (volume général de départ : −6 dB) avec un morceau, geler un instrument et réécouter.
+- Vu : Le son gelé est fabriqué déjà baissé du volume général, puis passe encore par ce volume à l'écoute et à l'export : l'instrument sonne deux fois moins fort (−6 dB) que vivant, d'office dans tout nouveau projet.
+- Cause : `rhythm/RhythmViewModel.kt:11704-11712` (`freezeTrack`) ne retire que la courbe du volume général ; `pushMixer` (`:9106`) envoie quand même `mixer.masterGain` au moteur du rendu, et `masterFx = false` ne saute que les effets de l'ensemble (`Mixer.cpp:967`, `:988`, `:1018`). Départ à −6 dB : `project-model/…/Project.kt:862`.
+- Acceptation : Geler une piste ne change pas son niveau, quel que soit le volume général.
+- Test rouge : `Cherche18RythmeRenduFideleTest#theFrozenSoundIsNotTurnedDownByTheGeneralVolume` (témoins : `#control_atZeroDbTheFrozenSoundIsWhole`, `#control_theWholeMixsVolumeCurveIsLeftOut`)
+
+### C18-rythme-439 (gêne) « Geler la piste » enferme dans le son gelé le filtre dessiné sur tout le morceau
+- Écran : Mode Pro, menu de la piste, « Geler la piste ».
+- Gestes : Un morceau où une courbe de filtre de l'ensemble a été dessinée (geste du Live enregistré) ; geler un instrument, réécouter ce passage.
+- Vu : La courbe est rendue dans le son gelé, puis rejouée sur l'ensemble : cet instrument passe deux fois dans le filtre. Effacer la courbe ensuite ne la retire pas de la piste gelée.
+- Cause : `rhythm/RhythmViewModel.kt:11704-11712` (`freezeTrack`) n'écarte que la courbe du volume général ; les autres courbes de l'ensemble partent avec le rendu.
+- Acceptation : Une piste gelée ne contient que son propre son : les courbes de l'ensemble ne s'entendent qu'une fois.
+- Test rouge : `Cherche18RythmeRenduFideleTest#theFrozenSoundDoesNotHoldTheWholeMixsFilterCurve` (témoin : `#control_theWholeMixsVolumeCurveIsLeftOut`)
+
+### C18-rythme-440 (gêne) « Capturer tout le morceau » capture depuis l'endroit du morceau, pas la partie affichée
+- Écran : Rythme, « Son du pad », « Capturer tout le morceau : N mesures ».
+- Gestes : Un projet qui a un morceau, le mode Morceau utilisé, puis capturer 1 mesure.
+- Vu : Le rendu ne quitte jamais le morceau, alors que l'export de la boucle le fait : le moteur garde les places et les courbes du morceau pendant la capture.
+- Cause : `rhythm/RhythmViewModel.kt:8456-8475` (`resampleSong`) se contente de `syncEngine()` et `setMetronome(false)` ; l'export de la boucle appelle en plus `applySongCurves`, `leaveSong` et `captureAt` (`describeInto`).
+- Acceptation : Ce que je capture sur un pad est ce que l'export de la même boucle donne.
+- Test rouge : `Cherche18RythmeRenduFideleTest#capturingAPartOfASongLeavesTheSongsPlace` (témoin : `#control_theLoopsExportLeavesTheSong`)
+
+### C18-rythme-441 (détail) « Capturer tout le morceau » n'attend pas l'instrument encore en lecture
+- Écran : Rythme, « Son du pad », « Capturer tout le morceau ».
+- Gestes : Ouvrir un projet avec un vrai instrument et capturer tout de suite.
+- Vu : La capture se fait avant l'arrivée de l'instrument ; les exports, eux, attendent.
+- Cause : `rhythm/RhythmViewModel.kt:8456-8475` (`resampleSong`) n'appelle pas `awaitSoundsLoaded()`, comme le font les exports (`:12385`).
+- Acceptation : Une capture attend, comme un export, que tous les sons soient là.
+- Test rouge : `Cherche18RythmeRenduFideleTest#capturingWaitsForTheInstrumentBeingRead` (témoin : `#control_capturingRendersOnceTheInstrumentIsIn`)
+
+### C18-rythme-442 (gêne) L'écoute avant / après du Guide joue la partie avec les effets d'une autre
+- Écran : Guide, écoute avant / après.
+- Gestes : Un effet réglé « Joue dans : Drop » ; afficher une autre partie, puis demander l'écoute au Guide, qui rend le Drop.
+- Vu : Le Drop est rendu sans son effet. Le même rendu, le Drop affiché, l'a bien.
+- Cause : `rhythm/RhythmViewModel.kt:9184-9187` (`pushInsertScenes`) lit la partie affichée (`project.value`), pas celle du projet rendu ; chemin `renderGuideAB` (`:1815`), `renderGuidePeak` (`:1891`), `renderOffline` (`:1981`).
+- Acceptation : L'écoute du Guide joue chaque partie avec ses propres effets, quelle que soit la partie affichée.
+- Test rouge : `Cherche18RythmeRenduFideleTest#theGuidePlaysTheDropWithItsOwnEffectWhateverSceneIsShown` (témoin : `#control_theGuidePlaysTheDropsEffectWhenTheDropIsShown`)
+
+### C18-rythme-443 (gêne) Deux doigts sur deux rangées de la grille : tout s'écrit sur la seconde
+- Écran : Rythme, grille de tous les pads.
+- Gestes : Un doigt glisse sur la rangée du kick ; un second doigt commence une autre rangée avant que le premier se lève.
+- Vu : La suite du premier glissé s'écrit sur la rangée du second doigt : [0, 1] au lieu de [0, 1, 2, 3] en haut, et 2, 3 en trop en bas.
+- Cause : `rhythm/RhythmScreen.kt:1938-1975` choisit le pad une fois au début du geste, puis envoie `paintStep(step, on)` sans la rangée ; `rhythm/RhythmViewModel.kt:11447` (`paintStep`) relit le pad choisi, et un seul `paintBefore` sert à tous les doigts.
+- Acceptation : Chaque doigt écrit sur la rangée où il a commencé.
+- Test rouge : `Cherche18RythmeDeuxDoigtsTest#twoFingersOnTwoRowsEachPaintTheirOwn` (témoin : `#control_oneFingerAfterTheOtherPaintBothRows`)
+
+### C18-rythme-444 (gêne) Tenir un curseur du pad et frapper un autre pad règle l'autre pad
+- Écran : Tablette ou grand écran couché, « Son du pad » à côté des pads.
+- Gestes : Tenir « Volume » du pad 1, frapper le pad 2 de l'autre main pour comparer, continuer de baisser.
+- Vu : Le pad 2, seulement frappé, tombe de 0,8 à 0,2 ; le pad 1 ne bouge plus.
+- Cause : `rhythm/RhythmScreen.kt:1566`, `:1584`, `:1586` : le curseur tenu écrit sur le pad de la dernière composition ; de même `editPadSample` (`rhythm/RhythmViewModel.kt:8643`), qui relit le pad choisi.
+- Acceptation : Un curseur tenu règle jusqu'au bout le pad sur lequel je l'ai pris.
+- Test rouge : `Cherche18RythmeDeuxDoigtsTest#aSliderHeldKeepsToItsPadWhenAnotherIsPlayed` (témoin : `#control_aSliderAloneTurnsItsPadDown`)
+
+### C18-rythme-445 (gêne) Deux boutons tournés ensemble laissent des dizaines d'étapes à annuler
+- Écran : Acide, Synthé, Mixage.
+- Gestes : Tourner la coupure et la résonance ensemble, deux doigts, ou bouger deux volumes à la fois ; puis ↶.
+- Vu : Dix pas de chaque doigt laissent vingt étapes : ↶ ne recule que d'une miette, et l'historique se vide de ce qui précédait.
+- Cause : `project-model/…/History.kt:40` ne fond une étape que dans la précédente de même clé ; deux clés qui alternent (`rhythm/RhythmViewModel.kt:10408`, `:9760`, `:9041`) ne fondent jamais. Même endroit que le 158, qui parle d'un seul doigt avec une courbe.
+- Acceptation : Un geste à deux doigts s'annule en deux ↶ au plus.
+- Tests rouges : `Cherche18RythmeDeuxDoigtsTest#twoKnobsOfTheAcidTurnedTogetherAreUndoneInTwoTouchesAtMost`, `#twoFadersMovedTogetherAreUndoneInTwoTouchesAtMost` (témoin : `#control_oneKnobIsUndoneInOneTouch`)
+
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
 RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
@@ -3500,6 +3564,8 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 
 ## Vu ailleurs (hors de ma zone, pour le chef)
 
+- Clavier MIDI (prouvé rouge ; c'est la suspicion 9 de la zone « notes ») : gamme verrouillée, la même touche hors gamme jouée sur deux canaux puis lâchée laisse une note qui sonne sans fin. Cause : `midi/MidiViewModel.kt:440-560`, `playedAs[note]` est effacé au premier lâcher ; le second lâche la touche brute (61), jamais la note jouée (60). Test : `Cherche18RythmeDeuxCanauxTest#aKeyOnTwoChannelsIsLetGoUnderTheScaleLock` (témoin : `#control_aKeyOnTwoChannelsIsLetGo`).
+
 - « Découper la chanson » (lu, pas prouvé) : dans un projet en 3/4 ou 5/4, la coupe « Mesures », l'aimant et les longueurs affichées comptent toujours quatre temps. Cause : `remix/CutModel.kt:520`, `remix/CutScreen.kt:652` et `:841`, `SongCuts.kt:139`, qui ne reçoivent jamais le nombre de temps du projet.
 
 - Export, vidéo (prouvé rouge) : la feuille « Vidéo » se ferme d'un glissement vers le bas pendant que la vidéo se fabrique, alors que le commentaire du code dit qu'elle doit rester. Cause : `app/src/main/java/com/pocketstudio/app/export/video/VideoSheet.kt:109-114` (`rememberModalBottomSheetState` sans `confirmValueChange`). Acceptation : « Pendant que la vidéo se fabrique, la feuille reste ; elle ne se ferme que par son bouton. » Test rouge : `Cherche18RythmeEcransTest#theVideoSheetStaysWhileTheVideoIsMade`.
@@ -3526,4 +3592,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 27 graves, 267 gênes, 138 détails, 22 soupçons
+Total : 27 graves, 274 gênes, 139 détails, 22 soupçons

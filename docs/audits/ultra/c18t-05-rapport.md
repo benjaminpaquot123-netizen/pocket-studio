@@ -868,7 +868,7 @@ Test du modèle, à part : `C18t05TakeRecordTest` (sons gardés avec la prise, p
 ## Non pris
 
 Les 14 défauts sont tentés. Restent, hors des fichiers permis :
-- C18-live-78, dans une brique seulement : une brique ne boucle que sur 1, 2, 4, 8, 16… mesures (`RhythmViewModel.kt` `placeInCell`, `LiveCells.kt` `loopBars`). Une prise de 15 mesures y tourne sur 16, avec une mesure de silence. Sur un pad, la boucle est sans trou.
+- C18-live-78, dans une brique seulement (défaut ancien, gêne, à ouvrir à part) : une brique ne boucle que sur 1, 2, 4, 8, 16… mesures (`RhythmViewModel.kt` `placeInCell`, `LiveCells.kt` `loopBars`). 3 mesures y tournent sur 4 et 15 sur 16, avec un silence ; 5 y tournent sur 4 et 9 à 11 sur 8 : la fin ne s'entend pas. Vu dans le code, pas à l'écoute. Sur un pad, la boucle est sans trou.
 - Détail : si une autre prise est armée dans l'instant où l'écriture échoue, la première est perdue ; l'appli dit « Le fichier n'a pas pu être créé. »
 
 ## Clés orphelines
@@ -879,3 +879,7 @@ Les 14 défauts sont tentés. Restent, hors des fichiers permis :
 
 - `I18nCatalogTest.noTranslationIsLeftUnused` : rouge hérité, plus la clé ci-dessus.
 - `Tour8KeyboardBigFontTest#phone360At200` : rouge hérité (lot C18T-10).
+- `garde-transverse.sh`, au code final : ces deux rouges seulement. `:project-model:test` en entier : 1708 tests, le premier rouge ci-dessus seulement.
+- Première relecture (ae39d423a) : 1 grave et 2 gênes, corrigés ensuite, chacun par un test rouge puis vert ; relecture finale par un autre relecteur.
+- Détails connus, laissés : l'annonce peut dire une mesure de moins entre 59,1 et 59,9 BPM ; elle n'est dite qu'une fois, même si le tempo change après ; `aFullPhoneIsSaidInWords` ne prouve que la phrase générale, pas « L'appareil est plein ».
+- Capture regardée en entier : feuille « Ta prise » avec le mot du téléphone plein.

@@ -7,21 +7,21 @@ fichiers: app/src/main/java/com/pocketstudio/app/audio/AudioEdits.kt app/src/mai
 
 ## Défauts
 
-corrige: C18-moteur-31 | gravité: grave
-corrige: C18-moteur-32 | gravité: grave
-corrige: C18-remix-110 | gravité: grave
-corrige: C18-remix-133 | gravité: grave
-corrige: C18-remix-182 | gravité: grave
-corrige: C18-morceau-18 | gravité: grave
-corrige: C18-remix-129 | gravité: gêne
-corrige: C18-remix-196 | gravité: gêne
-corrige: C18-remix-134 | gravité: gêne
-corrige: C18-remix-157 | gravité: gêne
-corrige: C18-remix-111 | gravité: gêne
-corrige: C18-remix-112 | gravité: gêne
-corrige: C18-morceau-21 | gravité: gêne
-corrige: V1-032 | gravité: gêne
-corrige: C18-remix-128 | gravité: détail
+corrige: C18-moteur-31 | gravité: grave | rejeu impossible : trouvé par un test de recherche, aucun siège à rejouer ; preuve rouge puis vert par C18t02MoteurTest#redoneBarsOfA44100SoundFallInTheirBars
+corrige: C18-moteur-32 | gravité: grave | rejeu impossible : trouvé par un test de recherche, aucun siège à rejouer ; preuve rouge puis vert par C18t02MoteurTest#redoneBarOfATakeThatStartsInsideItKeepsItsWholeStart
+corrige: C18-remix-110 | gravité: grave | rejeu impossible : trouvé par un test de recherche, aucun siège à rejouer ; preuve rouge puis vert par C18t02MicroTest#aTakeIsKeptWhenNormaliserIsTouchedWhileItRecords
+corrige: C18-remix-133 | gravité: grave | rejeu impossible : trouvé par un test de recherche, aucun siège à rejouer ; preuve rouge puis vert par C18t02VoixEnAvanceTest#theIntroSungAfterTheRefrainIsKeptWhole
+corrige: C18-remix-182 | gravité: grave | rejeu impossible : trouvé par un test de recherche, aucun siège à rejouer ; preuve rouge puis vert par C18t02AutrePartieTest#anotherPartIsKeptFromItsFirstBeat
+corrige: C18-morceau-18 | gravité: grave | rejeu impossible : trouvé par un test de recherche, aucun siège à rejouer ; preuve rouge puis vert par C18t02PisteAudioTest#removingTheTrackWhileItRecordsAsksFirst
+corrige: C18-remix-129 | gravité: moyen
+corrige: C18-remix-196 | gravité: moyen
+corrige: C18-remix-134 | gravité: moyen
+corrige: C18-remix-157 | gravité: moyen
+corrige: C18-remix-111 | gravité: moyen
+corrige: C18-remix-112 | gravité: moyen
+corrige: C18-morceau-21 | gravité: moyen
+corrige: V1-032 | gravité: moyen
+corrige: C18-remix-128 | gravité: mineur
 
 - C18-moteur-31 : la reprise compte au rythme du fichier.
 - C18-moteur-32 : la voix commence plus tôt, la suite reste où on l'entendait.
@@ -74,3 +74,10 @@ chemin: Pistes audio, la question après une prise finie d'elle-même | test: C1
 - Boucle (`once=false`) commencée au milieu d'une mesure et refaite sur sa première mesure : elle s'allonge d'une mesure entière, ses tours suivants s'espacent. Rare (son importé, coupé au début) ; laissé, noté par la relecture.
 - L'avis d'ouverture dit « elle est sur sa piste audio » même quand la prise attend dans « Prises » (pas de texte neuf dans ce lot).
 - Rouges hérités, non réparés : I18nCatalogTest#noTranslationIsLeftUnused (7 clés d'autres lots, aucune d'ici) ; Tour8KeyboardBigFontTest#phone360At200 (C18T-10), seul rouge des 754 tests de la garde transverse.
+
+## Dernières vérifications, sur le code final (20918567, inchangé jusqu'à 308496c3 et après)
+
+- `scripts/bench/selftest.sh` : 391 verts, 0 rouge, 168 sautés.
+- `scripts/bench/garde-transverse.sh` en entier : 754 tests, seuls les deux rouges hérités (Tour8KeyboardBigFontTest#phone360At200 et les clés orphelines d'autres lots).
+- Troisième relecture neuve : 0 bloquant, 0 grave ; une gêne et six détails, laissés tels quels et décrits dans `c18t-02-relecture.md`.
+- Dans les lignes « corrige: », « gêne » de la fiche s'écrit « moyen » et « détail » s'écrit « mineur » : ce sont les mots du portail.

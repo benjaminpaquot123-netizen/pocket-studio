@@ -2,6 +2,7 @@
 
 État : « tenté », jamais « corrigé » (un testeur neuf doit le constater). Branche `eq/c18t-14`, partie de `eq/c18t-03` `a24df732`.
 Rouge : `a930ccac`. Vert : `342f1bb7`.
+Un grave trouvé par une première relecture (l'avertissement « pas gardés » couvert par la fin d'un envoi) et un détail (bout porté envoyé deux fois) : rouge `dbe4755e`, vert `5847c906`.
 
 | Défaut | Gravité | État | Preuve |
 |---|---|---|---|
@@ -41,6 +42,8 @@ chemin: Remix, atelier, titre touché pendant un tri | test: C18t14TriTest#theOp
 chemin: Remix, atelier, fiche d'un bout, nom vide puis OK | test: C18t14NomDuBoutTest#theFieldSaysTheNameThePieceKept
 chemin: Remix, écran de coupe, geste après un refus d'écriture | test: C18t14GardeTest#theCutScreenSaysItWithItsNextGesture
 chemin: Remix, atelier, titre d'une chanson repliée pendant un tri | test: C18t14TriTest#theFoldedSongTouchedUnderAFilterAnswers
+chemin: Remix, écran de coupe, envoi pendant que l'écriture échoue | test: C18t14GardeTest#aSendNeverCoversThatThePiecesAreNotKept
+chemin: Remix, atelier, deuxième doigt sur une destination pendant un port | test: C18t14DeuxDoigtsTest#aPieceCarriedIsPutOnceWhenAnotherFingerTouchesATarget
 
 corrige: C18-remix-25 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; le test cité refait le geste
 corrige: C18-remix-161 | gravité: moyen
@@ -61,12 +64,13 @@ corrige: C18-remix-153 | gravité: mineur
 Rouge vu pendant l'écriture du test : trois bouts demandés, cinq dans l'atelier (« Phrase 1, Bout 1, Phrase 2, Phrase 3, Phrase 4 », attendu 3). Lu dans `CutModel.kt` : ce que l'écran de coupe place tout seul se range avec le premier geste. L'étagère ne sait pas distinguer un bout placé par l'écran d'un bout demandé ; la réparation est dans `CutModel.kt`, hors de la liste. Le test livré garde seulement ce qui tient : les bouts de la chanson, dans l'ordre. Les autres chansons restent, repliées (W3).
 
 ## Contrôles
-- Avant : 30 tests `C18t14`, 16 rouges. Après : verts, avec les anciens tests des fichiers touchés (228 tests, 0 échec).
-- `:project-model:test` entier : 1711 tests, 1 rouge hérité, `I18nCatalogTest.noTranslationIsLeftUnused` (7 clés de `home.json`, `record.json`, `ultra1_export.json`, aucune de ce lot).
+- Avant : 30 tests `C18t14`, 16 rouges. Après : verts, avec les anciens tests des fichiers touchés (456 tests avec ceux de l'écran de coupe, 0 échec).
+- Rejoués sur `5847c906` : `:project-model:test` entier et `garde-transverse.sh`. `:project-model:test` : 1711 tests, 1 rouge hérité, `I18nCatalogTest.noTranslationIsLeftUnused` (7 clés de `home.json`, `record.json`, `ultra1_export.json`, aucune de ce lot).
 - `garde-transverse.sh` : 48 classes, 754 tests ; ce même rouge et `Tour8KeyboardBigFontTest#phone360At200` (hérité, réparé par C18T-10).
-- Self-test du banc : `selftest.sh` sur `dda2cc6f` : vert, 391 verts, 0 rouge, 168 sautés.
+- Self-test du banc : `selftest.sh` sur `5847c906` : vert, 391 verts, 0 rouge, 168 sautés.
 - Clés orphelines créées par ce lot : aucune signalée par `I18nCatalogTest`.
 
 ## Ce qui n'est pas vert
 - V1-035 (part bloquée) et les deux rouges hérités ci-dessus.
+- Laissé : pistes d'une chanson retirée de l'atelier, le ménage peut les effacer plus tard si aucun projet ne s'en sert ; le titre se décale un peu quand sa flèche disparaît pendant un tri ; un doigt qui attend plus de 600 ms au bord du panneau le fait défiler, le pad visé change alors (il reste allumé en vert).
 - Rien vu sur un téléphone ; traductions non relues par un natif.

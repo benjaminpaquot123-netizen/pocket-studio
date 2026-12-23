@@ -63,7 +63,9 @@ fun SongImportSheet(
     val songBars = if (info.bpm > 0) ((set.seconds - info.firstBeat) / (240.0 / info.bpm)).toInt().coerceAtLeast(1) else 0
     val songFree = project.song.isEmpty()
     // The parts that find no free brick (all of them: none is made), told before « Mettre dans mon projet ».
-    val missing = remember(project, parts) { partsWithoutBrick(project, parts.orEmpty()) }
+    // While they are still read, one part stands for them: no brick free at all is known at once.
+    val asked = parts ?: listOf(SongSection("", 0, 8))
+    val missing = remember(project, parts) { partsWithoutBrick(project, asked) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var going by remember(set.id) { mutableStateOf(false) }
     ScaledAlertDialog(
@@ -121,7 +123,7 @@ fun SongImportSheet(
                         Text(
                             when {
                                 !songFree -> tr("Ton morceau a déjà ses parties")
-                                missing > 0 && choice.place != SongPlace.Passage -> noBrickWords(found.orEmpty(), missing)
+                                missing > 0 && choice.place != SongPlace.Passage -> noBrickWords(asked, missing)
                                 found == null -> tr("Je cherche les parties…")
                                 found.isEmpty() -> tr("Pas de parties trouvées")
                                 else -> found.joinToString(" · ") { Scene.shownLabel(it.label) }

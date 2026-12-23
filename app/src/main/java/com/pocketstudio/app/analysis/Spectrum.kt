@@ -108,11 +108,11 @@ object PitchDetector {
         }
         if (best < 0) return null
         // C18T-N2, point 60f: a loud second partial makes a first dip at half the period, but not a full one; the real
-        // period's is far deeper. A plain note's two dips are as deep: it never falls an octave.
+        // period's is far deeper. A plain note's first dip is deep already, a little hum or noise included: it stays.
         while (true) {
             val twice = deepest(cmnd, 2 * best) ?: break
             val here = bottom(cmnd, best)
-            if (here < 0.01 || bottom(cmnd, twice) > here / 4) break
+            if (here < 0.05 || bottom(cmnd, twice) > here / 4) break
             best = twice
         }
         // Parabolic refinement.

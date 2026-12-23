@@ -11,7 +11,9 @@
 # Copies (BANC-LOTS-01): two lots that each carry their own copy of the same change of a file (two commits, one patch-id
 # for this file, at the same place), or whose heads hold the very same file, are no conflict; as soon as each also
 # changes that file its own way (a renaming is a change), or one of them undoes the copy by its exact opposite, they
-# are. A copy undone among other changes, or inside a merge, counts as a change of this lot alone: no conflict.
+# are. So are they when a trial merge shows that the copy of one changes the file of the other without a word (a copy
+# undone in some other way, which would come back). « No conflict » does not promise a clean merge: the lot that changes
+# the file besides may have changed the copied lines again; git then stops and says so, nothing is lost.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -307,8 +309,7 @@ work_out() { # <files> <a> <b>: the changes of these files in these two lots joi
     kind=new "$tmp/new" >> "$tmp/changes" || lost
 }
 # Those of <files> that <a> changes in a way <b> does not hold, or whose change is unknown. A change whose opposite <b>
-# holds too is not sure to be in it (only an exact opposite is seen: undone among other changes, it counts as what it is,
-# a change of <b> alone).
+# holds too is not sure to be in it (only an exact opposite is seen here; revives() sees the others).
 apart() { # <files> <a> <b> own|all (the commits of <a> that count)
   printf '%s\n' "$1" | awk -F'\t' '
     kind == "theirs" { theirs[$1] = 1; next }
@@ -327,6 +328,36 @@ apart() { # <files> <a> <b> own|all (the commits of <a> that count)
       for (i = 1; i <= m; i++) if (!(asked[i] in known) || (asked[i] in differs)) print asked[i]
     }' kind=theirs "$tmp/all.${listed[$3]}" kind=mine "$tmp/$4.${listed[$2]}" kind=changes "$tmp/changes" kind=ask -
 }
+# The trial merges (git writes their files in $tmp, not in the repository).
+objects="$(git rev-parse --path-format=absolute --git-path objects)" && mkdir "$tmp/objects" || lost
+trial() { # <file> <commit> <commit>: merged without a checkout: <file> gets the tree, then the files in conflict
+  local rc=0
+  git -c core.quotePath=false merge-tree --write-tree --name-only --no-messages "$2" "$3" > "$1" || rc=$?
+  [ "$rc" -le 1 ] && [ -s "$1" ]
+}
+# Those of <files> (or the new name of one that was renamed) that lot <a>, which has nothing of its own in them, changes
+# in lot <b> when the two are merged, git finding no conflict there. What <a> got from the base is not counted: <b> is
+# compared as it will be with it. Without a common start with the base, all of them.
+revives() ( # <files> <a> <b>
+  export GIT_OBJECT_DIRECTORY="$tmp/objects" GIT_ALTERNATE_OBJECT_DIRECTORIES="$objects${GIT_ALTERNATE_OBJECT_DIRECTORIES:+:$GIT_ALTERNATE_OBJECT_DIRECTORIES}"
+  [ -n "$1" ] || exit 0
+  start="$(git merge-base "$base" "${head[$2]}")" || { printf '%s\n' "$1"; exit 0; }
+  alone="${head[$3]}"
+  if ! git merge-base --is-ancestor "$start" "$alone"; then
+    trial "$tmp/trial" "$alone" "$start" || exit 1
+    alone="$(head -1 "$tmp/trial")"
+  fi
+  trial "$tmp/trial" "${head[$3]}" "${head[$2]}" || exit 1
+  git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "$alone" "$(head -1 "$tmp/trial")" > "$tmp/revived" || exit 1
+  printf '%s\n' "$1" > "$tmp/files" || exit 1
+  awk -F'\t' '
+    kind == "asked" { if ($0 != "") asked[$0] = 1; next }
+    kind == "mine" { mine[$1] = 1; next }
+    kind == "changes" { if (($1 in mine) && ($2 in asked) && $3 ~ /^rename /) asked[substr($3, 8)] = 1; next }
+    kind == "trial" { if (FNR > 1) clash[$0] = 1; next }
+    ($0 in asked) && !($0 in clash)' kind=asked "$tmp/files" kind=mine "$tmp/all.${listed[$2]}" "$tmp/all.${listed[$3]}" \
+    kind=changes "$tmp/changes" kind=trial "$tmp/trial" kind=revived "$tmp/revived"
+)
 notes=()
 for ((i = 0; i < ${#open[@]}; i++)); do
   for ((j = i + 1; j < ${#open[@]}; j++)); do
@@ -347,12 +378,15 @@ for ((i = 0; i < ${#open[@]}; i++)); do
     if [ -n "$shared" ]; then
       list "$a"; list "$b"; work_out "$shared" "$a" "$b"
       kind=own; [ -z "$advice" ] || kind=all
-      shared="$(apart "$shared" "$a" "$b" "$kind")" || lost
-      shared="$(apart "$shared" "$b" "$a" "$kind")" || lost
+      by_a="$(apart "$shared" "$a" "$b" "$kind")" && by_b="$(apart "$shared" "$b" "$a" "$kind")" || lost
       # The same file in both heads, byte for byte: nothing to wait for (gone from both by a renaming is not that).
       unlike="$(git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "${head[$a]}" "${head[$b]}")" || lost
       renamed="$(cat "$tmp/renames.${listed[$a]}" "$tmp/renames.${listed[$b]}")" || lost
       shared="$(common_all "$shared" "$unlike"$'\n'"$renamed")" || lost
+      # Changed by both; or by one, or none, and the merge would change it all the same.
+      back="$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_a" "$by_a"))" "$a" "$b")" || lost
+      back+=$'\n'"$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_b" "$by_b"))" "$b" "$a")" || lost
+      shared="$(common_all "$shared" "$(common_all "$by_a" "$by_b")"; grep . <<< "$back" | sort -u)"
     fi
     f="$(head -1 <<< "$shared")"
     if [ -n "$f" ]; then

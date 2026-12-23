@@ -13,7 +13,8 @@
 # changes that file its own way (a renaming is a change), or one of them undoes the copy by its exact opposite, they
 # are. So are they when a trial merge shows that the copy of one changes the file of the other without a word (a copy
 # undone in some other way, which would come back). « No conflict » does not promise a clean merge: the lot that changes
-# the file besides may have changed the copied lines again; git then stops and says so, nothing is lost.
+# the file besides may have changed the copied lines again; git then stops there and says so. The same change cut
+# into other commits (one here, two there), or a copy undone then made again, is not recognised: refused, as before.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -125,7 +126,7 @@ if [ "$libres" = 1 ]; then
   for name in "${open[@]}"; do
     [ -n "$(common "$wanted" "${files[$name]}")" ] || continue
     rest="${log[$name]}"
-    [ "${#starts[@]}" -eq 0 ] || rest="$(own "${ref[$name]}" --not "$base" "${starts[@]}")"
+    [ "${#starts[@]}" -eq 0 ] || rest="$(own "${ref[$name]}" --not "$base" "${starts[@]}")" || lost
     f="$(common "$(common_all "$wanted" "${files[$name]}")" "$(files_of "$rest")")"
     [ -n "$f" ] || continue
     if [ "${#starts[@]}" -gt 0 ] && [ -n "$(comm -23 <(commits_of "${log[$name]}") <(commits_of "$rest"))" ]; then
@@ -278,9 +279,10 @@ list() { # <lot>: its commits, $tmp/own.<n> (without those of the lots under it)
   cat "$tmp/new" >> "$tmp/merges" || lost
   # What a merge changes by itself: all that differs from git's own merge (one side kept whole in a conflict too, which
   # --cc does not show); --cc for the merges of more than two heads, which --remerge-diff leaves out.
-  for how in --remerge-diff --cc; do
+  for how in --remerge-diff "--min-parents=3 --cc"; do
     [ -s "$tmp/new" ] || break
-    git -c core.quotePath=false log --no-walk=unsorted --stdin "$how" -M --name-status --format='commit %H' --no-ext-diff --no-textconv < "$tmp/new" | awk -F'\t' -v OFS='\t' '
+    # shellcheck disable=SC2086
+    git -c core.quotePath=false log --no-walk=unsorted --stdin $how -M --name-status --format='commit %H' --no-ext-diff --no-textconv < "$tmp/new" | awk -F'\t' -v OFS='\t' '
       /^commit / { sha = substr($0, 8); next }
       NF > 1 { print sha, $NF, "commit " sha, "", "" }
       NF == 3 && /^R/ { print sha, $2, "rename " $3, "", "" }' >> "$tmp/changes" || lost
@@ -332,12 +334,13 @@ apart() { # <files> <a> <b> own|all (the commits of <a> that count)
 objects="$(git rev-parse --path-format=absolute --git-path objects)" && mkdir "$tmp/objects" || lost
 trial() { # <file> <commit> <commit>: merged without a checkout: <file> gets the tree, then the files in conflict
   local rc=0
-  git -c core.quotePath=false merge-tree --write-tree --name-only --no-messages "$2" "$3" > "$1" || rc=$?
+  git -c core.quotePath=false -c merge.conflictStyle=merge merge-tree --write-tree --no-messages "$2" "$3" > "$1" || rc=$?
   [ "$rc" -le 1 ] && [ -s "$1" ]
 }
-# Those of <files> (or the new name of one that was renamed) that lot <a>, which has nothing of its own in them, changes
-# in lot <b> when the two are merged, git finding no conflict there. What <a> got from the base is not counted: <b> is
-# compared as it will be with it. Without a common start with the base, all of them.
+# Those of <files> (or a new name of one that was renamed) that lot <a>, which has nothing of its own in them, changes
+# in lot <b> without a word when the two are merged. Where git finds a conflict it stops and says so: only the rest of
+# the file counts there. What <a> got from the base is not counted: <b> is compared as it will be with it. Without a
+# common start with the base, all of them.
 revives() ( # <files> <a> <b>
   export GIT_OBJECT_DIRECTORY="$tmp/objects" GIT_ALTERNATE_OBJECT_DIRECTORIES="$objects${GIT_ALTERNATE_OBJECT_DIRECTORIES:+:$GIT_ALTERNATE_OBJECT_DIRECTORIES}"
   [ -n "$1" ] || exit 0
@@ -345,18 +348,48 @@ revives() ( # <files> <a> <b>
   alone="${head[$3]}"
   if ! git merge-base --is-ancestor "$start" "$alone"; then
     trial "$tmp/trial" "$alone" "$start" || exit 1
-    alone="$(head -1 "$tmp/trial")"
+    alone="$(git -c user.name=trial -c user.email=trial@localhost commit-tree -p "$alone" -p "$start" -m trial "$(head -1 "$tmp/trial")")" || exit 1
   fi
-  trial "$tmp/trial" "${head[$3]}" "${head[$2]}" || exit 1
+  trial "$tmp/trial" "$alone" "${head[$2]}" || exit 1
   git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "$alone" "$(head -1 "$tmp/trial")" > "$tmp/revived" || exit 1
   printf '%s\n' "$1" > "$tmp/files" || exit 1
-  awk -F'\t' '
-    kind == "asked" { if ($0 != "") asked[$0] = 1; next }
-    kind == "mine" { mine[$1] = 1; next }
-    kind == "changes" { if (($1 in mine) && ($2 in asked) && $3 ~ /^rename /) asked[substr($3, 8)] = 1; next }
-    kind == "trial" { if (FNR > 1) clash[$0] = 1; next }
-    ($0 in asked) && !($0 in clash)' kind=asked "$tmp/files" kind=mine "$tmp/all.${listed[$2]}" "$tmp/all.${listed[$3]}" \
-    kind=changes "$tmp/changes" kind=trial "$tmp/trial" kind=revived "$tmp/revived"
+  python3 -I - "$tmp" "$alone" "$tmp/all.${listed[$2]}" "$tmp/all.${listed[$3]}" <<'PY'
+import subprocess, sys
+tmp, alone = sys.argv[1:3]
+def rows(path):
+    return open(path, "rb").read().split(b"\n")[:-1]
+asked = {name for name in rows(tmp + "/files") if name}
+mine = set(rows(sys.argv[3])) | set(rows(sys.argv[4]))
+renamed = [row for row in (line.split(b"\t") for line in rows(tmp + "/changes")) if row[0] in mine and row[2].startswith(b"rename ")]
+known = 0
+while known != len(asked):  # (renamed again and again: up to the last name)
+    known = len(asked)
+    asked |= {row[2][7:] for row in renamed if row[1] in asked}
+tree, *clashes = rows(tmp + "/trial")
+stages = {}  # the files in conflict: which of the three versions there are (1 the start, 2 <b>, 3 <a>)
+for line in clashes:
+    if b"\t" in line:
+        info, name = line.split(b"\t", 1)
+        stages.setdefault(name, set()).add(info.split(b" ")[2])
+def blob(where, name):
+    return subprocess.run([b"git", b"cat-file", b"blob", where + b":" + name], stdout=subprocess.PIPE, check=True).stdout
+def without_clashes(text):  # the merged file, <b> kept wherever git found a conflict
+    kept, side = [], b""
+    for line in text.split(b"\n"):
+        mark = line.rstrip(b"\r")
+        if not side and mark.startswith(b"<<<<<<< "): side = b"b"
+        elif side == b"b" and mark == b"=======": side = b"a"
+        elif side == b"a" and mark.startswith(b">>>>>>> "): side = b""
+        elif side != b"a": kept.append(line)
+    return b"\n".join(kept)
+def same(one, two):  # (git ends the last line of a conflict)
+    return one == two or one.rstrip(b"\r\n") == two.rstrip(b"\r\n")
+for name in sorted(asked & set(rows(tmp + "/revived"))):
+    # A conflict on the whole file (gone from one side): nothing in it comes without a word.
+    if name in stages and (not {b"2", b"3"} <= stages[name] or same(without_clashes(blob(tree, name)), blob(alone.encode(), name))):
+        continue
+    sys.stdout.buffer.write(name + b"\n")
+PY
 )
 notes=()
 for ((i = 0; i < ${#open[@]}; i++)); do

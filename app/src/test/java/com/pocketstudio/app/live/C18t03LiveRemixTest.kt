@@ -145,7 +145,9 @@ class C18t03LiveRemixTest {
         repeat(40) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(5) }
         vm.launchPad(SongPart.REMIX, 1)
         repeat(10) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50)); Thread.sleep(5) }
-        assertEquals(1.0, speed(), 0.01)
+        val heard = speed()
+        vm.stop()  // the stand-in engine never answers the launch: nothing left waiting for it
+        assertEquals(1.0, heard, 0.01)
     }
 
     /** Witness: the bar left alone. */

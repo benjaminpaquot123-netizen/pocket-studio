@@ -38,6 +38,27 @@ class C18t03EnvoisTest {
         assertEquals("« Mon solo » was covered without asking", "mine.wav", host.p.live.at(4)?.file)
     }
 
+    /** Its own sound is brought up to date without a question; the other pad stays, said. */
+    @Test
+    fun anUpdateReplacesItsOwnPadsOnly() {
+        val store = CutShelfStore(tmp.newFolder("shelf"))
+        WorkshopTestKit.seed(store, "a", "Chanson A", 1)
+        val piece = store.pieces("a").first()
+        val sel = StemSelection("a", piece.stem, piece.start, piece.end)
+        val host = WorkshopTestKit.RouterHost(WorkshopTestKit.project("zz"), store)
+        val r = router(host)
+        r.send(sel, StemDestination.LivePad(4))
+        r.send(sel, StemDestination.LivePad(6))
+        host.p = host.p.copy(live = host.p.live.withAt(6, LiveClip("mine.wav", "Mon solo")))
+        host.livePuts.clear()
+        r.send(sel, StemDestination.LivePads(listOf(4, 6)))
+        assertEquals(listOf(4), host.livePuts.map { it.first })
+        assertEquals("mine.wav", host.p.live.at(6)?.file)
+        val said = r.state.value.message!!
+        assertTrue(said, "pad live 5" in said && "Le pad live 7 tient maintenant « Mon solo »" in said)
+        assertEquals(1, r.state.value.pick?.sels?.size)
+    }
+
     @Test
     fun morePiecesThanEmptyPadsAsksForAllTheOnesLeft() {
         // 14 live pads used: two empty, five pieces ticked.

@@ -108,7 +108,9 @@ class PianoRollRound2Test {
      */
     @Test
     fun theHelpSaysATouchRemovesWithThePencilAndChoosesInSelect() {
-        val draw = "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."
+        // Lot C18T-48 (V1-025: « Je garde le doigt sur une note comme le dit la visite : le réglage de sa force
+        // apparaît. »): the long press's menu starts with the strength, the help says so.
+        val draw = "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force."
         val clip = NoteClip(steps = 16, notes = listOf(Note(0, 4 * t, 72)))
         compose.setContent {
             PocketStudioTheme { androidx.compose.material3.Surface(color = com.pocketstudio.ui.Neon.Background) { PianoRoll(clip, emptyList(), -1, PianoRollActions()) } }

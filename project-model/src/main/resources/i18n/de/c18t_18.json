@@ -1,1 +1,11 @@
-{}
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "Kein Platz mehr: Diese Spur hat schon alle Noten, die sie aufnehmen kann.",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "Kein Platz mehr: Der Loop hat schon seine maximale Länge.",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "Der Loop ist länger geworden, damit alles hineinpasst: %s.",
+  "Boucle plus courte": "Kürzerer Loop",
+  "Boucle plus longue": "Längerer Loop",
+  "Déplacer les notes plus tôt": "Noten nach vorne schieben",
+  "Déplacer les notes plus tard": "Noten nach hinten schieben",
+  "Pour coller ailleurs : touche un numéro de mesure.": "Um woanders einzufügen: Tippe auf eine Taktnummer.",
+  "Notes mises dans la gamme.": "Noten in die Tonleiter gebracht."
+}

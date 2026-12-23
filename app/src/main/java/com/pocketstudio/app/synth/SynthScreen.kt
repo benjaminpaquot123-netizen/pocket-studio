@@ -47,6 +47,8 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -216,6 +218,9 @@ fun SynthScreen(
     // its own tools at the page's top: scrolled past them, « Zoom − + » was out of the finger's reach.
     var gridAsked by remember { mutableStateOf(false) }
     val rollTools = remember { BringIntoViewRequester() }
+    // Lot C18T-48 (V1-089: « Je choisis un outil de la grille : il reste choisi, et toucher une note ne l'efface pas. »):
+    // the grid's tools are kept while « Clavier » is shown (they came back to « Dessiner », a touch took the note off).
+    val rollState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     val pickMode: (Boolean) -> Unit = { notes -> showNotes = notes; gridAsked = notes; if (notes) notesAsked = true }
     // Tour 10, F131: Back closes the Notes view first (the keys come back), the screen is left on the next one.
     androidx.activity.compose.BackHandler(enabled = backOn && notes != null && showNotes) { pickMode(false) }
@@ -367,6 +372,7 @@ fun SynthScreen(
                     gridAsked = false
                 }
                 NeonCard {
+                    rollState.SaveableStateProvider("roll") {
                     PianoRoll(
                         notes.clip, notes.ghosts, notes.playStep, notes.actions,
                         modifier = Modifier.bringIntoViewRequester(rollTools),
@@ -390,7 +396,9 @@ fun SynthScreen(
                         gridModifier = Modifier.bringIntoViewRequester(rollRequester).onSizeChanged { rollTall = it.height },
                         trackName = notes.trackName,
                         copyMotif = notes.copyMotif,
+                        trackKey = tracks?.selected,
                     )
+                    }
                 }
                 if (tabletUpright) {
                     // A pianist plays what she sees placed (and records it with ●) without leaving the notes.
@@ -482,7 +490,9 @@ fun SynthScreen(
             // the take's card, the keyboard's title) taller than the room above the Guide's bar, and the keys stood under
             // it. With big letters on a phone the take's card comes first, the keys right under it (as high as the room
             // left allows, never under 110 dp), and the keyboard's title, its chips and the mode switch after them.
-            val bigLetters = simple && !tabletUpright && LocalDensity.current.fontScale >= BIG_LETTERS
+            // C18T-92 (T17-24): the app's own size (Réglages › Taille de l'interface) counts as the phone's letters do: it
+            // takes the same room, and leaves the density's fontScale at 1. Under 100 % it takes nothing off the phone's letters.
+            val bigLetters = simple && !tabletUpright && LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f) >= BIG_LETTERS
             var recordTall by remember { mutableStateOf(0) }
             var barTall by remember { mutableStateOf(0) }
             val page = rememberScrollState()
@@ -766,7 +776,15 @@ private fun KeyChooser(harmony: Harmony, english: Boolean, onHarmony: (Harmony) 
             FilterChip(selected = harmony.scale == sc, onClick = { onHarmony(harmony.copy(scale = sc)) },
                 label = { Text(scaleName(sc)) }, colors = colors, modifier = Modifier.testTag("key_scale_${sc.name}"))
         }
+        // Lot C18T-48 (V1-005): these keys play the scale alone, the other keyboards only once it is locked.
+        if (harmony.scale != Scale.Off) FilterChip(selected = harmony.lock, onClick = { onHarmony(harmony.copy(lock = !harmony.lock)) },
+            label = { Text(tr("Verrouiller la gamme")) }, colors = colors, modifier = Modifier.testTag("key_lock"),
+            leadingIcon = { androidx.compose.material3.Icon(if (harmony.lock) Icons.Filled.Lock else Icons.Filled.LockOpen, contentDescription = null) })
     }
+    if (harmony.scale != Scale.Off && !harmony.lock) Text(
+        tr("Verrou éteint : sur les autres claviers, toutes les notes jouent."),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+    )
 }
 
 /** 2 octaves / 1 octave / Gamme: the keyboard's layouts; the full piano says how many octaves it shows. */

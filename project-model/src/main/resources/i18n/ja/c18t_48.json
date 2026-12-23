@@ -1,1 +1,6 @@
-{}
+{
+  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "マスをタップ：ノートを追加。ノートをタップ：削除。長押し：メニュー（ベロシティ、コピー、削除…）。ドラッグ：移動、端をドラッグ：長さ。上の数字：1小節まるごと。下のレーン：ドラッグでベロシティ。",
+  "Appui long : plus fort ou plus doux.": "長押し：強く、または弱く。",
+  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "ロックはオフ：鍵盤はスケール外の音も鳴らします。",
+  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "ロックはオフ：ほかの鍵盤ではすべての音が鳴ります。"
+}

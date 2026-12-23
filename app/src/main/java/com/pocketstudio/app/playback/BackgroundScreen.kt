@@ -13,8 +13,8 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,15 +25,21 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -41,6 +47,7 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.SectionLabel
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.upperShown
 
 data class BackgroundState(val notifications: Boolean, val batteryFree: Boolean, val honor: Boolean)
 
@@ -139,15 +146,40 @@ fun BackgroundScreen(
 @Composable
 private fun Step(number: Int, title: String, text: String, done: Boolean, action: String, onClick: () -> Unit) {
     NeonCard(accent = if (done) Neon.Acid else Neon.Cyan) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            SectionLabel("$number. $title", Modifier.weight(1f), color = if (done) Neon.Acid else Neon.Cyan)
-            Text(if (done) tr("✓ fait") else tr("à faire"), color
- = if (done) Neon.Acid else Neon.TextSecondary)
+        // The title has the whole width (a long German word would be split beside the state).
+        Column {
+            StepTitle("$number. $title", if (done) Neon.Acid else Neon.Cyan)
+            Text(if (done) tr("✓ fait") else tr("à faire"), color = if (done) Neon.Acid else Neon.TextSecondary)
         }
         Text(text, style = MaterialTheme.typography.bodyMedium)
         if (!done) Button(onClick = onClick, modifier = Modifier.pressScale().fillMaxWidth()) { Text(action) }
     }
 }
+
+/** The step's title, a little smaller when its longest word is wider than the card: a word is never split. */
+@Composable
+private fun StepTitle(title: String, color: Color) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    // As SectionLabel writes it: capitals, semi-bold, spaced wider.
+    val style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 1.1.sp)
+    val room = with(density) { (maxWidth - TITLE_MARKS).toPx() }
+    val fit = remember(title, style, density, room) {
+        // Chinese and Japanese go to the next line anywhere: nothing to shrink there.
+        val words = title.upperShown().split(' ').filter { word -> word.none { it.code >= 0x2E80 } }
+        // Measured at each size: the width does not follow the size exactly (widths are rounded letter by letter).
+        generateSequence(1f) { it - 0.04f }.takeWhile { it > 0.6f }.firstOrNull { scale ->
+            val at = Density(density.density, density.fontScale * scale)
+            words.all { measurer.measure(it, style, softWrap = false, density = at).size.width <= room }
+        } ?: 0.6f
+    }
+    CompositionLocalProvider(LocalDensity provides Density(density.density, density.fontScale * fit)) {
+        SectionLabel(title, Modifier.fillMaxWidth(), color = color)
+    }
+}
+
+/** What SectionLabel draws beside its words: the bar, the chevron and their two gaps, and 5 dp to spare (a word that just fits is still split). */
+private val TITLE_MARKS = 36.dp
 
 @SuppressLint("BatteryLife")  // Personal studio app: the exemption is the point of this page.
 private fun requestBatteryExemption(context: Context) {

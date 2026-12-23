@@ -78,7 +78,7 @@ class PlaybackService : Service() {
         .setOnAudioFocusChangeListener { change ->
             // A notification may lower us a moment (duck): keep playing. A call or another player: stop.
             if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
-                _stopRequests.tryEmit("son pris par un appel ou une autre appli")
+                _stopRequests.tryEmit(SOUND_TAKEN)
             }
         }
         .build()
@@ -111,7 +111,10 @@ class PlaybackService : Service() {
         val first = status.value
         if (!foreground(first)) return
         ContextCompat.registerReceiver(this, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
-        getSystemService(AudioManager::class.java)?.requestAudioFocus(focus)
+        // Refused (a call is on): stop at once, as when a call comes in; nobody would tell us later.
+        if (getSystemService(AudioManager::class.java)?.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_FAILED) {
+            _stopRequests.tryEmit(SOUND_TAKEN)
+        }
         // The project, the tempo or a recording change: the notification follows, at most
         // four times a second (a tempo knob turned fast would flood it, and Android drops updates;
         // a StateFlow hands a slow collector only the latest status).
@@ -255,6 +258,7 @@ class PlaybackService : Service() {
             .build()
 
     companion object {
+        private const val SOUND_TAKEN = "son pris par un appel ou une autre appli"
         internal const val CHANNEL_ID = "playback"
         private const val NOTIFICATION_ID = 7
         private const val ACTION_STOP = "com.pocketstudio.app.STOP"

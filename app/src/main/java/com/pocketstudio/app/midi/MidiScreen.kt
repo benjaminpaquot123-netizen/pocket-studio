@@ -105,7 +105,7 @@ fun MidiScreen(
                 ui.sources.forEach { s ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(if (s.kind == "Bluetooth") Icons.Filled.Bluetooth else Icons.Filled.Piano, contentDescription = null, tint = Neon.TextSecondary)
-                        Text("  ${s.name}", Modifier.weight(1f), maxLines = 1)
+                        Text(s.name, Modifier.weight(1f).padding(start = 8.dp))
                         if (s.id == ui.connected) TextButton(onClick = actions.disconnect) { Text(tr("Déconnecter")) }
                         else TextButton(onClick = { actions.connect(s.id) }, modifier = Modifier.testTag("midi_connect_${s.id}")) { Text(tr("Connecter")) }
                     }

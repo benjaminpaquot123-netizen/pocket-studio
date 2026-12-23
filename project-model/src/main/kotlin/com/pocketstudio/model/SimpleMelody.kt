@@ -25,8 +25,13 @@ object SimpleMelody {
         val id = next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id
         val t = next.track(id)
         val steps = t.notes.steps
+        val ch = InstrumentTrack.mixerChannel(id)
         return next.withTrack(t.copy(name = NAME, notes = NoteClip(steps = steps), followChords = false))
-            .copy(scenes = next.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (id to NoteClip(steps = s.trackNotes[id]?.steps ?: steps))) })
+            .copy(
+                scenes = next.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (id to NoteClip(steps = s.trackNotes[id]?.steps ?: steps))) },
+                // Lot C18T-61 (C18-rythme-286): the song's melody muted to play one's own: this one is heard at once.
+                mixer = next.mixer.copy(channels = next.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(mute = false) else c }),
+            )
     }
 
     /**
@@ -46,7 +51,9 @@ object SimpleMelody {
     /**
      * After a take on track [id] in scene [scene]: each song part where the track has no notes to
      * play takes them from [scene] (« ma mélodie » heard through the song, not only where its part
-     * comes back). Parts where the track has notes of its own, or mutes it, stay as they are.
+     * comes back). Parts where the track has notes of its own, or mutes it, stay as they are. The part
+     * recorded in plays its own take, even when an earlier take's [spread] made it play another's
+     * (lot C18T-61, C18-rythme-82).
      */
     fun spread(p: Project, id: Int, scene: Int): Project {
         if (p.tracks.none { it.id == id } || scene !in p.allScenes.indices) return p
@@ -56,8 +63,9 @@ object SimpleMelody {
         val song = p.song.map { part ->
             val plays = part.sceneFor(key)
             when {
-                plays == scene || !silent(plays) -> part
+                plays == scene -> part
                 part.scene == scene -> part.copy(play = part.play - key)
+                !silent(plays) -> part
                 else -> part.copy(play = part.play + (key to scene))
             }
         }

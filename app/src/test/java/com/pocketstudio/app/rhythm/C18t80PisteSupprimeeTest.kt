@@ -43,6 +43,21 @@ class C18t80PisteSupprimeeTest {
     }
 
     @Test
+    fun keepingWhatWasPlayedPutsNothingOfATrackUndoneInTheNewOne() {
+        val vm = trackVm()
+        vm.addTrack()
+        val id = vm.project.value.instrumentTracks.last().id
+        vm.playOn(id)
+        vm.undo()
+        assertTrue("the track is gone", vm.project.value.instrumentTracks.none { it.id == id })
+        vm.addTrack()
+        assertEquals("the number comes back", id, vm.project.value.instrumentTracks.last().id)
+        vm.at(8.0)
+        vm.keepPlayed()
+        assertTrue("notes: ${vm.project.value.track(id).notes.notes}", vm.project.value.track(id).notes.notes.isEmpty())
+    }
+
+    @Test
     fun control_keepingWhatWasPlayedOnTheTrackThatStays() {
         val vm = trackVm()
         vm.addTrack()

@@ -41,6 +41,30 @@ class C18t80PriseTrioletTest {
     @Test
     fun theHitInsideATripletIsNotOnlySaid() = saidIsWritten(5.0)
 
+    private val said = "Ta prise n'a ajouté aucun coup : la grille avait déjà ceux que tu as joués."
+
+    @Test
+    fun aTakeThatAddsNoHitSaysSo() {
+        val vm = vm()
+        vm.recordTake(TakeSource.PADS)
+        vm.at(5.0); vm.hitPad(1)
+        vm.recordTake(TakeSource.PADS)
+        assertEquals(said, vm.notice.value)
+    }
+
+    @Test
+    fun keepingHitsAlreadyThereSaysSoWithoutACard() {
+        val vm = vm()
+        vm.at(0.0); vm.hitPad(1)
+        vm.at(8.0); vm.keepPlayed()
+        assertEquals("the first time it is new", 1, vm.noteTake.value?.hits)
+        vm.keepNoteTake()
+        vm.at(100.0); vm.hitPad(1)
+        vm.at(108.0); vm.keepPlayed()
+        assertEquals("no card", null, vm.noteTake.value)
+        assertEquals(said, vm.notice.value)
+    }
+
     @Test
     fun control_aHitElsewhereIsSaidAndWritten() = saidIsWritten(8.0)
 }

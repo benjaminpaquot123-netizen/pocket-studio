@@ -83,6 +83,20 @@ class C18t80ClavierTest {
     fun control_theSameKeysWithoutTheScaleLock() =
         assertEquals(listOf(Triple(60, 0, 3 * t), Triple(61, 2 * t, 3 * t)), legato(lock = false))
 
+    /** The keys page left with a key down (all is silent): the next presses of that note have their own length. */
+    @Test
+    fun aNoteCutByLeavingTheKeysHoldsNoLaterOne() {
+        val vm = vm()
+        vm.recordTake(TakeSource.KEYS)
+        vm.at(0.0); vm.synthNoteOn(60, 0.8f)
+        vm.at(2.0); vm.synthAllOff()
+        vm.at(4.0); vm.synthNoteOn(60, 0.8f)
+        vm.at(5.0); vm.synthNoteOff(60)
+        vm.at(8.0)
+        vm.recordTake(TakeSource.KEYS)
+        assertEquals(listOf(Triple(60, 0, 2 * t), Triple(60, 4 * t, t)), vm.project.value.synthNotes.spans())
+    }
+
     /** Free playing, a MIDI key held one step, the track changed under it or not, « Garder » eleven steps later. */
     private fun keptLength(changed: Boolean): Int {
         val vm = vm { it.addTrack("Deux", 0)!! }

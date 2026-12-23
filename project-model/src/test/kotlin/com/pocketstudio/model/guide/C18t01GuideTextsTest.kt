@@ -54,4 +54,36 @@ class C18t01GuideTextsTest {
         assertEquals("", coded.joinToString("\n"))
         assertTrue(bad.first(), bad.all { "À faire : " in it })
     }
+
+    /** Every code a line can fail, alone and with each other one: what is fine is never what the advice asks to redo. */
+    @Test
+    fun theAdviceNeverContradictsItself() {
+        val codes = (1..18).filter { it != 16 && it != 17 }.map { "M$it" }
+        for (a in codes) for (b in codes) {
+            val fails = listOf(a, b).distinct()
+            val text = GuideFacts.lineAdvice("Basse", fails)
+            val chordsWrong = "M9" in fails || "M10" in fails
+            assertEquals("$fails: $text", !chordsWrong, "vont bien avec les accords" in text)
+            assertEquals("$fails: $text", chordsWrong, "accord" in text.substringAfter("À faire : "))
+            if ("M4" in fails) assertFalse("$fails: $text", "de la place" in text)
+            assertEquals("$fails: $text", 1, Regex("À faire : ").findAll(text).count())
+        }
+    }
+
+    /** Each rule with an advice of its own gets it, and a missing silence is not always at the end. */
+    @Test
+    fun eachFaultHasItsOwnAdvice() {
+        val words = mapOf("M9" to "premier temps", "M10" to "réécoute avec les accords", "M4" to "enlève une ou deux notes", "M3" to "se répètent trop",
+            "M11" to "hauteur", "M12" to "plus fort", "M14" to "allonge", "M1" to "8 mesures")
+        for ((code, word) in words) assertTrue(code, word in GuideFacts.lineAdvice("Basse", listOf(code)))
+        assertFalse("à la fin" in GuideFacts.lineAdvice("Basse", listOf("M4")))
+    }
+
+    /** A riff may stay on one pitch and pass: the praise says only what every kind of line is held to. */
+    @Test
+    fun thePraiseIsTrueOfARiffOnOneNote() {
+        val text = GuideFacts.lineAdvice("Lead", emptyList())
+        assertTrue(text, "rien à changer" in text)
+        assertFalse(text, "pareilles" in text)
+    }
 }

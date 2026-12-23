@@ -31,6 +31,33 @@ class C18t59ReviewTest {
         assertNotEquals(p.notesOf(id), ChordTrack.withFollow(p, id, true).notesOf(id))
     }
 
+    /** Do held alone under La m: a note of its chord, but no inversion said, the bass takes the root. */
+    @Test
+    fun aBassHeldOnOneNoteJoinsTheChord() {
+        val (p, id) = basses(36, 36)
+        val asked = ChordTrack.withFollow(ChordTrack.withChordsOf(p, mapOf(0 to listOf(5)), emptySet()), id, true)
+        assertEquals(listOf(9, 9), asked.notesOf(id)[0]!!.map { it.pitch % 12 })
+    }
+
+    /** The Sub alone left out of new chords, then asked to follow: it doubles its bass again. */
+    @Test
+    fun theSubLeftOutAloneDoublesItsBassAgain() {
+        var seen = 0
+        val lost = StarterWizard.STYLES.flatMap { style ->
+            val song = StarterWizard.build(style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
+                StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() }).sanitized()
+            val bass = song.instrumentTracks.firstOrNull { it.name == "Basse" }?.id ?: return@flatMap emptyList()
+            val sub = LinkedNotes.followers(song, bass).firstOrNull { it.sub }?.id ?: return@flatMap emptyList()
+            seen++
+            Progression.entries.filter { pr ->
+                val left = ChordTrack.withProgression(ChordTrack.withFollow(song, sub, false), pr)
+                LinkedNotes.followers(ChordTrack.withFollow(left, sub, true).sanitized(), bass).none { it.id == sub }
+            }.map { "${style.id} $it" }
+        }
+        assertTrue("some song has a Sub", seen > 0)
+        assertEquals(emptyList<String>(), lost)
+    }
+
     /** The grime song's Basse and Sub left out of new chords, then asked to follow in the order [subFirst]. */
     private fun bothAskedLater(subFirst: Boolean) {
         val style = StarterWizard.style("grime")!!

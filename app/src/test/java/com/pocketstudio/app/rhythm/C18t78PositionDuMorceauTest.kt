@@ -42,8 +42,13 @@ class C18t78PositionDuMorceauTest {
     private class Sink : CommandSink {
         val posts = ArrayList<Post>()
         val stems = ArrayList<Long>()
-        /** Each start sent for the voice, with the place in the song the part heard had in the engine then. */
-        val startsSent = ArrayList<Pair<Int, Int>>()
+        /** The voice put in its place by the engine: its start, and the place in the song of the part heard then. */
+        val placed = ArrayList<Pair<Int, Int>>()
+        private var voiceStart = 0
+        private var resyncAt = -1
+        var mic = false
+        override fun micStart(onStart: Boolean, seconds: Int, prerollFrames: Int): Long = if (mic) 7L else 0L
+        override fun micStatus(handle: Long): FloatArray = floatArrayOf(if (mic) 1f else 2f, 0f, 0f)
         private var next = 100L
         private var since = -1L
         private var sceneStart = 0
@@ -56,7 +61,10 @@ class C18t78PositionDuMorceauTest {
         private fun step(): Int {
             if (since < 0) return -1
             val t = ((SystemClock.uptimeMillis() - since) / 125).toInt()
-            mark?.let { if (t >= it.a) { songStart = it.a - it.value.toInt(); mark = null } }
+            // AudioTracks.cpp: a start sent takes effect on the step after it, a song jump on its own step.
+            val marked = mark?.takeIf { t >= it.a }
+            if (resyncAt >= 0 && t >= resyncAt && (marked == null || resyncAt < marked.a)) { placed += voiceStart to sceneStart - songStart; resyncAt = -1 }
+            marked?.let { songStart = it.a - it.value.toInt(); mark = null; resyncAt = -1; placed += voiceStart to sceneStart - songStart }
             armed?.let {
                 val at = sceneStart + (maxOf(it.a, 1) + 15) / 16 * 16
                 if (t >= at) { sceneStart = at; songStart = at - it.value.toInt(); armed = null; swaps++ }
@@ -67,8 +75,11 @@ class C18t78PositionDuMorceauTest {
             if (target != 0L) return
             val p = Post(type, value, a, b)
             posts += p
-            step()
-            if (type == AUDIO_CLIP_PARAM && a == 0 && b == 0) startsSent += value.toInt() to songStep() - absoluteStep()
+            val now = step()
+            if (type == AUDIO_CLIP_PARAM && a == 0 && b == 0 && value.toInt() != voiceStart) {
+                voiceStart = value.toInt()
+                resyncAt = if (now < 0) -1 else now + 1
+            }
             when (type) {
                 TRANSPORT -> { since = if (value > 0f) SystemClock.uptimeMillis() else -1L; sceneStart = 0; songStart = 0; armed = null; mark = null }
                 ARM_SWAP -> armed = p.takeIf { a >= 0 }
@@ -97,7 +108,7 @@ class C18t78PositionDuMorceauTest {
         override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray = FloatArray(buckets) { 0.5f }
         override fun stemsRelease(handle: Long): Boolean = true
         override fun stemPosition(): Long = -1L
-        @Synchronized fun clear() { posts.clear(); stems.clear(); startsSent.clear() }
+        @Synchronized fun clear() { posts.clear(); stems.clear(); placed.clear() }
         @Synchronized fun of(type: Int, a: Int) = posts.filter { it.type == type && it.a == a }
     }
 
@@ -191,8 +202,32 @@ class C18t78PositionDuMorceauTest {
         pass(400)
         v.setSongRepeats(0, 1)
         pass(400)
-        assertTrue("the voice was sent again: ${sink.startsSent}", sink.startsSent.map { it.first }.containsAll(listOf(32, 16)))
-        assertTrue("(start of the voice, place of B in the engine): ${sink.startsSent}", sink.startsSent.all { it.first == it.second })
+        assertTrue("the voice was placed again: ${sink.placed}", sink.placed.map { it.first }.containsAll(listOf(32, 16)))
+        assertTrue("(start of the voice, place of B in the engine): ${sink.placed}", sink.placed.all { it.first == it.second })
+    }
+
+    /** Singing over the song, the engine's place is left alone until the next part: so are the voices heard with it. */
+    @Test
+    fun aVoiceHeardWhileSingingWaitsForTheNextPart() {
+        val base = ab().copy(song = listOf(SongPart(0), SongPart(0), SongPart(0))).addAudioTrack("Voix")!!.addAudioTrack("Prise")!!
+        val v = open(base.withAudioTrack(base.audioTracks[0].copy(clip = AudioClip("a.wav", "Voix", 1.0, start = 16, loopSteps = 16, song = true, bpm = 120.0))), "a.wav")
+        sink.mic = true
+        v.setRecordTarget(RecordTarget(song = true))
+        v.recordAudio(base.audioTracks[1].id)
+        waitUntil("the take never began") { v.transport.value.playing }
+        waitUntil("the second part never came") { v.sessionUi.value.songIndex == 1 }
+        pass(400)
+        assertTrue("the take goes on", v.audioRecording.value != null)
+        sink.clear()
+        v.setDrumBars(2)
+        pass(600)
+        assertEquals("the part heard is longer", 32, v.project.value.partSteps(v.project.value.song[1]))
+        assertTrue("the voice stays where it is heard: ${sink.placed}", sink.placed.isEmpty())
+        waitUntil("the third part never came") { v.sessionUi.value.songIndex == 2 }
+        pass(200)
+        assertEquals("then it takes its new place", 32f, engineStart())
+        v.stopAudioRecording()
+        pass(200)
     }
 
     @Test

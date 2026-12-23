@@ -294,3 +294,90 @@ Les chercheurs ont noté des points hors de leur zone, lus et non joués. Ils ne
 - Textes lus dans `eq/paquet-47` seulement : C18-langues-24, V1-137, V1-220, V1-067, V1-068. C18-moteur-32 : perte sûre, place exacte non prouvée.
 - Les listes de fichiers viennent de la lecture : un lot à qui il en manque un répond « bloqué ».
 - Fichiers de langue vides (`{}`) posés d’avance par le lot 01 : acceptation par les tests de langues non essayée.
+
+## Passe 2 (rythme) : miettes, tri en cours
+
+80 doublons jugés texte contre texte (rapport `rythme.md` cbe0a812a contre les fiches C18T-01 à 57).
+
+| Écarté | Gravité | Gardé | Lot | Sujet |
+|---|---|---|---|---|
+| rythme-14 | gêne | C18-live-24 | C18T-22 | Live : la boucle propre d'un pad se perd ou reste quand on copie, efface ou enregistre une case de batterie |
+| rythme-24 | gêne | C18-remix-47 | C18T-22 | « Garder ce que je viens de jouer » en 3/4 casse la boucle |
+| rythme-28 | gêne | C18-remix-92 | C18T-23 | Une note tenue pendant qu'on change de piste disparaît de la prise |
+| rythme-29 | grave | C18-remix-87 | C18T-35 | Reprendre ce qu'on a gardé efface aussi une ancienne note |
+| rythme-30 | gêne | C18-remix-46 | C18T-23 | Une note tenue plus longtemps que la boucle devient minuscule |
+| rythme-31 | gêne | C18-remix-55 | C18T-23 | « Refaire » après avoir déplacé une partie efface un coup d'une autre partie |
+| rythme-32 | détail | C18-remix-45 | C18T-23 | « Comme je l'ai joué » ne rend pas toutes les notes |
+| rythme-34 | grave | C18-live-15 | C18T-13 | ■ pendant l'enregistrement d'une case du Live jette ce qu'on a joué |
+| rythme-36 | détail | C18-morceau-12 | C18T-47 | « Vider » une courbe lui fait perdre « le long du morceau » |
+| rythme-37 | détail | C18-morceau-15 | C18T-47 | « Filtre (balayage) » s'annule en deux fois |
+| rythme-40 | détail | C18-live-96 | C18T-13 | ● sur une case audio pendant qu'un son se prépare : rien n'est dit |
+| rythme-41 | grave | C18-remix-111 | C18T-2 | « Refaire mes. » musique en marche enregistre sur la mauvaise partie |
+| rythme-43 | gêne | C18-remix-158 | C18T-52 | Un fichier posé sur l'audio d'une piste figée rend l'instrument muet |
+| rythme-45 | gêne | C18-remix-129 | C18T-2 | Une retouche longue d'un clip écrase ce qu'on a changé pendant ce temps |
+| rythme-58 | gêne | C18-live-92 | C18T-13 | Le son pris au micro dans une case du Live n'est pas celui qui se lance |
+| rythme-64 | gêne | C18-notes-16 | C18T-35 | Un réglage appris sur la molette ou la pédale ne bouge jamais |
+| rythme-75 | détail | C18-live-10 | C18T-47 | « Tempo calé sur… · Annuler » reste affiché après ↶ |
+| rythme-77 | grave | C18-live-05 | C18T-20 | Prise Live annulée pendant « Écriture des pads live… » : sa piste « Pads live » revient seule et « Rétablir » est perdu |
+| rythme-78 | grave | C18-live-09 | C18T-20 | Une nouvelle prise Live joue encore les pads de la prise d'avant |
+| rythme-80 | gêne | C18-live-06 | C18T-20 | « Annuler » de « Morceau écrit » défait une modification faite après |
+| rythme-81 | grave | C18-live-123 | C18T-23 | Une note tenue au changement de partie est écrite dans la partie suivante |
+| rythme-88 | gêne | C18-remix-41 | C18T-23 | Une prise de pads qui rejoue des coups existants dit « Rien n'a été joué » |
+| rythme-89 | détail | C18-remix-42 | C18T-23 | La carte d'une prise compte deux fois une note rejouée au même endroit |
+| rythme-90 | gêne | C18-notes-13 | C18T-40 | Clavier MIDI débranché pédale enfoncée : toutes les notes suivantes de la prise restent tenues |
+| rythme-92 | gêne | C18-remix-128 | C18T-2 | « Refaire mes. » jette la plus vieille des huit prises sans le dire |
+| rythme-95 | gêne | C18-remix-142 | C18T-13 | Case audio du Live enregistrée au micro : la prise est jetée sans un mot si un autre son se prépare |
+| rythme-96 | gêne | C18-remix-118 | C18T-25 | Mesure changée (4/4 → 3/4) : une autre prise choisie dans « Prises » n'est plus calée |
+| rythme-101 | détail | C18-remix-155 | C18T-21 | « Faire un kit avec la batterie » annonce « tes pas le jouent déjà » devant une grille vide |
+| rythme-108 | gêne | C18-live-20 | C18T-22 | Dupliquer une partie oublie son passage de la chanson |
+| rythme-112 | gêne | C18-remix-77 | C18T-52 | « Rejouer la basse en notes » tombe à côté des temps quand la chanson commence par un blanc |
+| rythme-113 | gêne | C18-notes-14 | C18T-54 | « Vider » une piste gelée efface ses notes sans un mot, alors qu'on l'entend toujours |
+| rythme-114 | gêne | C18-remix-53 | C18T-23 | « Refaire » une prise efface aussi les courbes dessinées depuis |
+| rythme-116 | gêne | C18-morceau-13 | C18T-22 | ▶ depuis une partie de la chanson part avec un réglage faux quand une courbe dure toute la partie |
+| rythme-118 | détail | C18-live-101 | C18T-22 | Une partie vidée qui avait des accords écrits ne compte jamais comme vide |
+| rythme-127 | détail | C18-live-102 | C18T-22 | « + Partie neuve » peut prendre une partie qu’une piste joue ailleurs dans le morceau |
+| rythme-130 | gêne | C18-fichiers-36 | C18T-21 | Mémoire pleine : « Son gardé dans tes favoris », et il n’y est plus au lancement suivant |
+| rythme-138 | gêne | C18-live-99 | C18T-57 | « Ou le son d'un pad de batterie » pose le fichier entier sur le pad du Live |
+| rythme-142 | gêne | C18-remix-116 | C18T-22 | Une version remise après un changement de mesure revient avec ses boucles dans l’ancienne mesure |
+| rythme-144 | grave | C18-fichiers-01 | C18T-21 | « Copie d’avant la dernière séance » revient sans le son qu’on voulait retrouver |
+| rythme-146 | gêne | C18-remix-118 | C18T-25 | Une autre prise choisie après un changement du morceau joue à l’ancienne place |
+| rythme-147 | gêne | C18-live-19 | C18T-22 | « Dupliquer » ou « Nouvelle partie » se pose sur une partie qui porte un passage Remix |
+| rythme-148 | gêne | C18-remix-95 | C18T-22 | Une version ramenée après un échange de parties met la voix sur la mauvaise |
+| rythme-159 | gêne | C18-remix-98 | C18T-23 | Le Sub ne suit plus la basse quand on range ou refait la prise |
+| rythme-160 | gêne | C18-notes-15 | C18T-35 | On enregistre sur une piste gelée sans un mot |
+| rythme-161 | gêne | C18-remix-84 | C18T-23 | « Refaire » efface la prise d'une piste et enregistre sur une autre |
+| rythme-163 | grave | C18-remix-138 | C18T-25 | Une mélodie ou une voix ajoutée après coup repart du début à chaque fill et à chaque crash |
+| rythme-177 | gêne | C18-live-95 | C18T-20 | Une prise de 3 ou 5 mesures mise dans une brique du Live boucle sur 4 |
+| rythme-183 | détail | V1-243 | C18T-36 | Fiche d'un pad : plusieurs sons cochés « sur le pad » en même temps |
+| rythme-187 | grave | C18-morceau-01 | C18T-25 | Dans un morceau fait par l'assistant, « Fondu de sortie », « Fondu d'entrée » et « Ajouter une fin » baissent le son au mauvais endroit |
+| rythme-188 | gêne | C18-remix-203 | C18T-28 | « Allonger le morceau » après une « Fin » ou un « Fondu de sortie » ajoute des mesures presque muettes |
+| rythme-189 | gêne | C18-morceau-11 | C18T-47 | « Par partie » efface les courbes déjà dessinées partie par partie |
+| rythme-194 | grave | C18-morceau-03 | C18T-25 | « Fondu de sortie » sur une partie d'une mesure éteint tout le morceau avant elle |
+| rythme-198 | gêne | C18-remix-117 | C18T-22 | Une version du morceau ramenée fait bouger le nouvel effet avec la courbe de l'ancien |
+| rythme-199 | gêne | C18-remix-103 | C18T-35 | « Enregistrer » un réglage de trop ne garde rien et ne dit rien |
+| rythme-201 | gêne | C18-remix-138 | C18T-25 | « Fill à la fin » fait recommencer le passage de la chanson à sa première mesure |
+| rythme-209 | gêne | C18-remix-114 | C18T-11 | Une chanson mise en briques dans un projet en 3/4 : la fin manque et les parties tombent à côté |
+| rythme-212 | gêne | C18-remix-127 | C18T-52 | « Rejouer la basse en notes » écrit dans une autre partie si la partie affichée change pendant le calcul |
+| rythme-214 | gêne | C18-remix-54 | C18T-28 | « Calage de la chanson au tempo… » tourne sans fin quand le tempo sort de la plage pendant le calcul |
+| rythme-219 | gêne | C18-remix-196 | C18T-2 | « Refaire » un passage, appli fermée : la voix n'est plus que le passage refait |
+| rythme-233 | gêne | C18-remix-66 | C18T-23 | « Refaire » laisse une note de l'ancienne prise si je l'ai retouchée |
+| rythme-261 | gêne | C18-remix-44 | C18T-23 | « Sustain » du clavier tient la note à l'oreille, mais la prise ● l'écrit courte |
+| rythme-265 | gêne | C18-live-73 | C18T-21 | Le tempo change, les boucles des pages B, C et D de Pad Live restent à l'ancien |
+| rythme-267 | détail | C18-remix-91 | C18T-23 | ● Pads : un coup joué un poil avant la partie suivante s'écrit au début de la partie d'avant |
+| rythme-270 | gêne | C18-remix-106 | C18T-35 | La pédale du clavier MIDI est oubliée par une case du Live et par « Garder » |
+| rythme-273 | gêne | C18-morceau-05 | C18T-25 | « Fill à la fin » touché deux fois écrit deux fills à la suite |
+| rythme-274 | gêne | C18-remix-157 | C18T-2 | « Fichier son » sur une piste qui a une prise fait disparaître cette prise de « Prises » |
+| rythme-275 | détail | C18-morceau-06 | C18T-25 | « Variation » d'une partie au nom long donne deux scènes du même nom |
+| rythme-276 | gêne | C18-remix-94 | C18T-52 | « → Live » d'une piste du morceau, page Remix : le son ne suit pas le tempo du projet |
+| rythme-278 | gêne | C18-morceau-08 | C18T-25 | « Fondu de sortie » ou « Fondu d'entrée » touché deux fois : « les 16 courbes sont prises », alors qu'il y en a une |
+| rythme-279 | gêne | C18-morceau-10 | C18T-54 | Pendant un enregistrement, la fiche d'une partie dit « Fait » et rien n'est fait |
+| rythme-281 | gêne | C18-morceau-07 | C18T-25 | « Montée avant » après une partie sans batterie : la montée ramène la batterie coupée |
+| rythme-306 | gêne | C18-remix-143 | C18T-28 | la chanson choisie pendant qu’une autre se charge ne se charge pas toute seule si la première échoue |
+| rythme-307 | gêne | C18-remix-192 | C18T-28 | « Caler au tempo » raté une fois : l’éteindre et le rallumer ne réessaie pas et ne dit rien |
+| rythme-308 | gêne | C18-remix-180 | C18T-28 | ▶ pendant qu’une chanson se charge, puis la chanson enlevée : le chargement reste affiché et rien ne part |
+| rythme-318 | détail | C18-remix-180 | C18T-28 | ▶ pendant le chargement, puis ● et ■ : la musique repart toute seule |
+| rythme-328 | gêne | C18-remix-158 | C18T-52 | Une boucle posée dans le Live sur une piste gelée puis vidée fait taire l’instrument, et « Dégeler » l’efface |
+| rythme-330 | détail | C18-notes-06 | C18T-18 | « Dupliquer » du menu d’une note ne fait rien, sans un mot, quand la place manque |
+| rythme-331 | grave | C18-live-21 | C18T-41 | Une partie déplacée pendant qu’elle joue : la prise Live écrit une autre partie que celle entendue |
+| rythme-332 | gêne | C18-remix-117 | C18T-22 | « Ramener » une version pose la courbe d’une piste supprimée sur la nouvelle piste |
+| rythme-335 | gêne | C18-remix-85 | C18T-52 | La carte de la dernière découpe reste après le départ du son, et taille le son suivant |

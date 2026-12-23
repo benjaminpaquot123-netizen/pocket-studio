@@ -1,0 +1,162 @@
+package com.pocketstudio.app.rhythm
+
+import android.app.Application
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.settings.SettingsStore
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.PadSample
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.i18n.I18n
+import com.pocketstudio.model.i18n.Lang
+import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.ui.PocketStudioTheme
+import java.io.File
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Lot C18T-65, the kit: its name on « Kit : … ▾ » (C18-rythme-100, 253, 425), the one marked in its sheet (254) and the
+ * sheet's advice in each mode (288). Each `control…` shows the same check telling right from wrong.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h780dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class C18t65KitTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    @After
+    fun end() {
+        NativeEngine.sink = null
+        I18n.lang = Lang.FR
+        SettingsStore.forgetForTests()
+    }
+
+    private fun vm(): RhythmViewModel {
+        File(app.filesDir, "projects").deleteRecursively()
+        return RhythmViewModel(app)
+    }
+
+    // --- C18-rythme-100: « Trap (808) », then « Classique »
+
+    @Test
+    fun theClassicKitAfterTheTrapOneIsNamedClassic() {
+        val vm = vm()
+        vm.chooseKit("kit808:trap")
+        vm.chooseKit("builtin:1")
+        assertEquals("the kit", 1, vm.project.value.kitVersion)
+        assertEquals("Classique", kitName(vm.project.value))
+    }
+
+    @Test
+    fun control_theClassicKitIsNamedClassic() {
+        val vm = vm()
+        vm.chooseKit("builtin:1")
+        assertEquals("Classique", kitName(vm.project.value))
+    }
+
+    // --- C18-rythme-254: the tile of the kit chosen
+
+    /** The tiles of « Kit ▾ » said chosen once kit [id] is put on the pads through the screen. */
+    private fun ticked(id: String): List<String> {
+        val vm = vm()
+        vm.chooseKit(id)
+        val kits = vm.kitChoices(emptyList(), LibraryState.Missing)
+        compose.setContent {
+            PocketStudioTheme { RhythmScreen(vm.project.value, TransportUi(), { LiveUi() }, canUndo = false, canRedo = false, actions = RhythmActions(), kits = kits) }
+        }
+        compose.onNodeWithTag("kit_chip").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("kit_choice_$id").assertExists()
+        return compose.onAllNodes(SemanticsMatcher("a kit's tile, chosen") {
+            it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("kit_choice_") == true && it.config.getOrNull(SemanticsProperties.Selected) == true
+        }).fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }
+    }
+
+    @Test
+    fun theTrapKitChosenIsMarkedInTheSheet() = assertEquals(listOf("kit_choice_kit808:trap"), ticked("kit808:trap"))
+
+    @Test
+    fun theDrillKitChosenIsMarkedInTheSheet() = assertEquals(listOf("kit_choice_kit808:drill"), ticked("kit808:drill"))
+
+    @Test
+    fun theClassicKitChosenIsMarkedInTheSheet() = assertEquals(listOf("kit_choice_builtin:1"), ticked("builtin:1"))
+
+    // --- C18-rythme-253 (the part of the kit's chip): a long name
+
+    /** The project once the pack [kit] is on its pads (« Kit ▾ » names each pad so). */
+    private fun on(kit: String) = Project().let { p ->
+        p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> if (i == 0) l.copy(sample = PadSample("x.wav", DefaultNames.kitPad(kit, 0))) else l }))
+    }
+
+    @Test
+    fun aLongKitNameIsNotCutInTheMiddleOfAWord() = assertEquals("Un kit au nom…", kitName(on("Un kit au nom vraiment long")))
+
+    @Test
+    fun aLongKitNameOfOneWordSaysItGoesOn() = assertEquals("Superpercussionnis…", kitName(on("Superpercussionnistes")))
+
+    @Test
+    fun control_aShortKitNameIsWhole() = assertEquals("Boom bap", kitName(on("Boom bap")))
+
+    // --- C18-rythme-425: a kit made from a song
+
+    private fun made(vararg hits: Pair<Int, String>): Project {
+        val p = Project()
+        val lanes = p.drums.lanes.toMutableList()
+        hits.forEach { (lane, kind) -> lanes[lane] = lanes[lane].copy(sample = PadSample(file = "c$lane.wav", name = DefaultNames.stemPad(kind, "Ma chanson"))) }
+        return p.copy(drums = p.drums.copy(lanes = lanes))
+    }
+
+    @Test
+    fun aKitMadeOfOneKindOnlyIsNotNamedAfterIt() {
+        val two = kitName(made(0 to "Kick", 2 to "Caisse"))
+        listOf("Kick", "Caisse", "Charley").forEach { assertEquals("only « $it »", two, kitName(made(0 to it, 1 to it))) }
+    }
+
+    @Test
+    fun control_aKitMadeOfTwoKindsIsNotNamedAfterOne() =
+        assertFalse(kitName(made(0 to "Kick", 2 to "Caisse")) in listOf("Kick", "Caisse", "Charley").map { tr(it) })
+
+    // --- C18-rythme-288: the advice under the kits
+
+    private fun advice(simple: Boolean): Pair<Int, Int> {
+        SettingsStore.update(app) { it.copy(simpleMode = simple) }
+        compose.setContent { PocketStudioTheme { KitSheetContent("Studio", listOf(KitChoice("builtin:3", "Studio", KitChoice.BUILT_IN)), {}, {}) } }
+        fun shown(text: String) = compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().size
+        return shown("Plus de kits") to shown("Sons ›")
+    }
+
+    @Test
+    fun theKitsOfTheModeSimpleDoNotSendToATabItHasNot() = assertEquals(1 to 0, advice(simple = true))
+
+    @Test
+    fun control_theKitsOfTheModeProSendToSons() = assertEquals(1 to 1, advice(simple = false))
+
+    // --- V1-150 (the part of the pad's sheet): a kit's pad in Korean
+
+    @Test
+    fun aKitsPadIsNamedOnceInTheInterfacesLanguage() {
+        I18n.lang = Lang.KO
+        val name = padSheetUi(on("Boom bap"), 0, emptyList()).name
+        assertEquals("the kick's Korean name alone", DefaultNames.shownOnPad(DefaultNames.kitPad("Boom bap", 0)), name)
+        assertFalse(name, "·" in name || name.any { it in 'a'..'z' })
+    }
+}

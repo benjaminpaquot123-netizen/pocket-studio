@@ -529,7 +529,7 @@ private fun SoloChip(names: List<String>, clearAll: () -> Unit, iconOnly: Boolea
 fun soloedTracks(p: Project): List<String> {
     val strips = mixerStrips(p)
     return RhythmViewModel.usedStrips(p).filter { p.mixer.channels.getOrNull(it)?.solo == true }.sorted().map { ch ->
-        if (Mixer.isPad(ch)) tr("Pad %d", ch - Mixer.FIRST_PAD + 1)
+        if (Mixer.isPad(ch)) tr("Pad %d de Batterie", ch - Mixer.FIRST_PAD + 1)
         else strips.firstOrNull { it.ch == ch }?.name?.let { com.pocketstudio.model.DefaultNames.shown(it) } ?: "?"
     }
 }

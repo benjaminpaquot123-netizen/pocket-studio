@@ -120,7 +120,7 @@ object PadChallenge {
         // likeness: two hits of a roll a little too close look like a bounce too.
         val kept = withoutBounces(c, taps, at)
         val onlyHits = right < total && kept.all { it in pairs }
-        val bounced = kept.size < total && unlikeness(c, kept.map { at[it] }) < unlikeness(c, at)
+        val bounced = taps.size == total && kept.size < total && unlikeness(c, kept.map { at[it] }) < unlikeness(c, at)
         val firstI = pairs.indexOfFirst { it != null }
         val lastI = pairs.indexOfLast { it != null }
         val tendency = when {

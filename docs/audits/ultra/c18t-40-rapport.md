@@ -1,6 +1,7 @@
 # C18T-40 : rapport (clavier débranché, appel, son 5.1, rapports de bug, deux titres)
 
-Branche `eq/c18t-40`, posée sur les têtes finies de `eq/c18t-92` (25cac421) et `eq/c18t-13` (7f23caf3), fusionnées ici : dans `AudioEdits.kt`, les réparations des trois lots sont gardées. Code `b96f668b`.
+Branche `eq/c18t-40`, posée sur les têtes finies de `eq/c18t-92` (25cac421) et `eq/c18t-13` (7f23caf3), fusionnées ici : dans `AudioEdits.kt`, les réparations des trois lots sont gardées. Intégration f63bece5 fusionnée aussi (`790fead7`). Code `b96f668b`.
+La ligne « Après » de la fiche (C18T-33) a été remplacée par le message d'ouverture du chef : 33, 43 et 77 partent de cette tête.
 État : treize points tentés, aucun bloqué. Un demi-point « déjà fait » (C18-fichiers-10, noms avec crochet ou virgule).
 
 ## Phrases d'acceptation et état
@@ -34,6 +35,8 @@ Les choix, limites et retours arrière sont dans `docs/decisions/c18t-40.md`.
 - Rapport public, noms encore visibles en partie : « Nuit: Zoulou » sans cause derrière ; un nom qui contient un mot de cause ou une durée ; une extension suivie de « : » au milieu du nom ; une adresse `content://` avec de vrais espaces, sans extension ou avec « : » ; guillemets allemands ou anglais imbriqués.
 - Rapport public, causes parfois perdues après un chemin : une cause inconnue sans « : », ou suivie d'une cause connue ou d'une durée ; la fin d'une ligne sur une bibliothèque du système. Les lignes de la bibliothèque de l'appli (`/data/app/`) restent entières.
 - Appel : le moteur part juste avant le service qui demande le son, un très court bout de musique peut passer. Non essayé sur un téléphone.
+- Pads appris : si l'apprentissage finit avant qu'on lâche, un relâcher part quand même, comme avant le lot. Aucun test ne couvre ce cas.
+- Pendant « Prendre une capture » d'un rapport de plantage, rouvrir la fiche par « Signaler un bug » au lieu de la pastille retire le plantage (suite de la décision C18-fichiers-11).
 - Son 5.1 : ordre des canaux d'Android ; celui d'un Ogg ou d'un Opus n'a pas été vérifié.
 - Aucun ancien test n'exigeait un comportement remplacé : ceux des fichiers touchés sont restés verts.
 - Écrans regardés en entier : lecture en arrière-plan (allemand à 100, 115 et 130 %, français à 130 %), MIDI (français à 130 %), fiche de rapport après un plantage (français à 100 %). Aucune capture commitée.

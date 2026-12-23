@@ -129,6 +129,55 @@ class C18t74AudioTest {
         assertTrue(first.audioPlays(0, first.song[0]) && first.audioPlays(0, first.song[1]))
     }
 
+    /** The variation carried on the voice from its second bar: the take sung on it starts at its own first bar. */
+    @Test
+    fun aTakeOnAVariationThatCarriedOnIsHeardFromItsStart() {
+        val base = varied(takeOn = 0)
+        val p = base.copy(song = listOf(base.song[0], base.song[1].copy(from = mapOf(voice to 1))))
+        val sung = p.sungOn(1)
+        assertEquals(0, sung.song[1].fromBars(voice))
+        assertTrue("heard at its first beat", sung.audioSpans(0)[1].first().start < 0.001f)
+        assertEquals("the voice before carries on as it did", 1, sung.restorePreviousTake(0).song[1].fromBars(voice))
+        assertEquals(0, sung.restorePreviousTake(0).restorePreviousTake(0).song[1].fromBars(voice))
+    }
+
+    /** The scenes moved since: « Prise précédente » still finds the variation, and what it played. */
+    @Test
+    fun goingBackStillWorksOnceTheScenesHaveMoved() {
+        for (moved in listOf(varied(takeOn = 0).sungOn(1).moveScene(0, 1), varied(takeOn = 0).sungOn(1).moveScene(1, 4))) {
+            val back = moved.restorePreviousTake(0)
+            assertTrue(back.audioPlays(0, back.song[0]) && back.audioPlays(0, back.song[1]))
+            val again = back.restorePreviousTake(0)
+            assertTrue(again.audioPlays(0, again.song[1]) && !again.audioPlays(0, again.song[0]))
+        }
+    }
+
+    /** Several parts of the variation: each one gets back what it played, a silenced one its silence. */
+    @Test
+    fun goingBackGivesEachPartWhatItPlayed() {
+        val base = varied(takeOn = 0).let { it.copy(scenes = it.allScenes + it.allScenes[0].copy(label = "Autre")) }
+        val p = base.copy(song = listOf(SongPart(0), SongPart(1, play = mapOf(voice to 2)), SongPart(1, play = mapOf(voice to 0), from = mapOf(voice to 1)), SongPart(1, play = mapOf(voice to 0))))
+        val back = p.sungOn(1).restorePreviousTake(0)
+        assertEquals(p.song.map { p.audioPlays(0, it) }, back.song.map { back.audioPlays(0, it) })
+        assertEquals(p.song.map { it.fromBars(voice) }, back.song.map { it.fromBars(voice) })
+        val again = back.restorePreviousTake(0)
+        assertEquals(listOf(false, true, true, true), again.song.map { again.audioPlays(0, it) })
+    }
+
+    /** Bars sung over a stretched loop, the track's sound changed meanwhile: they are kept in « Prises », whatever comes first. */
+    @Test
+    fun aPassageSungOverAStretchedLoopIsNeverLost() {
+        val loop = AudioClip("loop.wav", "Boucle", seconds = 8.0, loopSteps = 64, bpm = 120.0, fit = true)
+        val take = PendingTake(0, "w.wav", "Prise 2", seconds = 2.0, bpm = 150.0, replaces = "loop.wav", punch = PunchIn(loop, 0, 16))
+        for (now in listOf(loop, loop.copy(file = "normal.wav"), AudioClip("other.wav", "Autre", seconds = 2.0))) {
+            val p = Project(tempoBpm = 150.0, audioTracks = listOf(AudioTrack(0, "Voix", clip = now)))
+            assertEquals(null, p.passageBase(take))
+            val q = p.withTake(take).audioTracks[0]
+            assertEquals("the sound of the track stays", now, q.clip)
+            assertTrue("the bars are in the takes: ${now.file}", q.otherTakes.any { it.file == "w.wav" })
+        }
+    }
+
     /** Read again from its file, a take still knows what the variation played before it. */
     @Test
     fun goingBackStillWorksOnceTheProjectIsReopened() {

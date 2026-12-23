@@ -53,13 +53,14 @@ class SimpleModeAuditTest {
         compose.onNodeWithTag("simple_audio_title").assertTextContains("Ma voix")
         compose.onNodeWithTag("audio_tracks").assertExists()
         assertFalse(exists("remix_start"))
-        assertEquals("a first audio track to sing on", 1, h.vm.project.value.audioTracks.size)
+        // T17-66: looking at the page makes no track; the first take does.
+        assertEquals("no track made by looking at the page", 0, h.vm.project.value.audioTracks.size)
         // The top ● is the microphone's there.
         compose.onNodeWithTag("top_record").assertExists()
+        // T17-14: « ← » gives back the page it was opened from, and says so.
+        compose.onNodeWithTag("remix_back", useUnmergedTree = false).assertTextContains("Plus", substring = true)
         tap("remix_back")
-        compose.onNodeWithTag("tab_simple_Morceau").assertIsSelected()
         // And the Remix still opens alone.
-        tap(compose.oneMore())
         tap("plus_remix")
         compose.onNodeWithTag("remix_start").assertExists()
         compose.onNodeWithTag("simple_audio_title").assertTextContains("Remix")

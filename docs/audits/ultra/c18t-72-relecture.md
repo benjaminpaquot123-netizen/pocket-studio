@@ -17,7 +17,7 @@ Pas vérifié :
 
 « Tenu » veut dire : tenu à la lecture du code. Un testeur neuf doit encore le constater.
 
-- C18-rythme-94 (grave) : tenu. `PadSamples.kt:97-101` et `:128-131`. Un son neuf qui attend d'être posé n'est plus fermé par le ménage. Les kits du tuto, des packs et du Live passent par ce chemin.
+- C18-rythme-94 : tenu. `PadSamples.kt:97-101` et `:128-131`. Un son neuf qui attend d'être posé n'est plus fermé par le ménage. Les kits du tuto, des packs et du Live passent par ce chemin.
 - C18-rythme-210 (gêne) : tenu. `StemExports.kt:69`. Une prise a un fichier selon la même règle que le moteur (`audioPlays`). Aucune piste audible perdue trouvée.
 - C18-rythme-228 (gêne) : tenu. `StemExports.kt:144-145`. La piste d'instrument gelée n'est plus dans la liste des pistes sans fichier.
 - C18-rythme-462 (gêne) : tenu. `PadSamples.kt:164-188`. Une démo décrite à son propre moteur ne touche plus aux copies calées du projet ouvert.

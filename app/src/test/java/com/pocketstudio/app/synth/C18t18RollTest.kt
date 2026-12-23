@@ -379,13 +379,18 @@ class C18t18RollTest {
         show(listOf(Note(0, 2 * t, 72), Note(32 * t, 2 * t, 72)), steps = 64)
         click("roll_bar_0")
         clickFar("sel_copy")
-        clickFar("roll_bar_2")
+        // Every bar in sight: the bar « Coller » chooses alone is the first free one, not the only one shown.
+        clickFar("roll_fit")
+        click("roll_bar_2")
         val asked = pasteWords()
         assertTrue("bar 3 asked: $asked", asked.contains("3"))
         track = "Accords"
         idle()
         // Bar 3 has notes: left to itself, « Coller » does not choose it.
         assertTrue("still bar 3 on the other track: ${pasteWords()}", !pasteWords().contains("3"))
+        // And a bar touched there counts.
+        click("roll_bar_3")
+        assertTrue("bar 4 asked: ${pasteWords()}", pasteWords().contains("4"))
     }
 
     private fun pasteWords() = compose.onNodeWithTag("sel_paste").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString { it.text }

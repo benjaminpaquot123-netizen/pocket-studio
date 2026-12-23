@@ -459,8 +459,8 @@ fun PianoRoll(
     // The bar a paste goes on (« Coller sur la mes. N »): the one chosen above the grid, or the one after a copy.
     var targetBar by rememberSaveable { mutableIntStateOf(0) }
     // Lot C18T-18 (V1-014): the bar touched above the grid (-1: none since the last copy or paste): « Coller » goes there
-    // while it is in sight, even with notes on it, even while playing.
-    var askedBar by rememberSaveable { mutableIntStateOf(-1) }
+    // while it is in sight, even with notes on it, even while playing. Another track: asked again.
+    var askedBar by rememberSaveable(trackName) { mutableIntStateOf(-1) }
     var localBoard by remember { mutableStateOf<com.pocketstudio.model.NoteClipboard?>(null) }
     val board = clipboard ?: localBoard
     val copyNotes: (com.pocketstudio.model.NoteClipboard) -> Unit = { b ->
@@ -546,9 +546,10 @@ fun PianoRoll(
         val zoomTime: (Float) -> Unit = { by ->
             val half = hScroll.viewportSize / 2f
             zoomAnchor.value = zoomAnchor.value ?: floatArrayOf((hScroll.value + half) / stepPxNow, half, rollV.value / rowPxNow, 0f)
-            val before = stepDp
             zoomBy(by, 1f)
-            if (stepDp == before) zoomAnchor.value = null
+            // The width drawn did not change (the whole loop was already in sight): nothing will put the place back, it is
+            // forgotten, or a later zoom would bring the grid back to it.
+            if (maxOf(stepDp, viewWidth / clip.steps).coerceAtMost(MAX_STEP) == stepWidth.value) zoomAnchor.value = null
         }
         // Lot C18T-18 (V1-207): ▲ and ▼ touched: the grid scrolls just enough to keep the chosen notes in sight.
         var raised by remember { mutableIntStateOf(0) }
@@ -644,7 +645,7 @@ fun PianoRoll(
                 }
             }
             // Read through a derived state: a scroll recomposes the roll only when the bar it names changes.
-            val pasteBar by remember(stepPxNow, barSteps, clip, board) {
+            val pasteBar by remember(stepPxNow, barSteps, clip, board, trackName) {
                 androidx.compose.runtime.derivedStateOf {
                     val lastBar = NoteClip.MAX_STEPS / barSteps - 1
                     val left = hScroll.value.toFloat()

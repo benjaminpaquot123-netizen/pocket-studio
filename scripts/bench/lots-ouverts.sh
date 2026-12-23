@@ -9,7 +9,8 @@
 # predecessor pushes a correction after the relay started, its head is no longer an ancestor: the tool says which head
 # to merge (git cannot tell which of the two came first, so the sentence gives both cases).
 # Copies (BANC-LOTS-01): two lots that each carry their own copy of the same change of a file (two commits, one patch-id
-# for this file) are no conflict; as soon as each also changes that file its own way, they are.
+# for this file), or whose heads hold the very same file, are no conflict; as soon as each also changes that file its own
+# way, or one of them undoes the copy, they are.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -175,64 +176,85 @@ settled() { # <a> <b> <file>
   done
   return 1
 }
-# The changes of the files in question, one line each « <commit> TAB <file> TAB <change> », in $tmp/changes: worked out
-# once, in one pass, and only for the commits that touch a file two lots side by side both change. <change> is the
-# patch-id of this one file (--verbatim: --stable, with the margins too). When in doubt a change is like no other one:
-# without a patch-id (an odd file name) and inside a merge commit, it is named by its commit.
-declare -A held=() want=()
-for pair in "${!share[@]}"; do
-  read -r a b kind <<< "$pair"
-  [ "$kind" = file ] && [ -z "${under["$a $b"]:-}${under["$b $a"]:-}" ] || continue
-  [ -z "$only" ] || [ "$a" = "$only_name" ] || [ "$b" = "$only_name" ] || continue
-  held[$a]=1; held[$b]=1
-done
-if [ "${#held[@]}" -gt 0 ]; then
-  tmp="$(mktemp -d)" || exit 2
-  trap 'rm -rf "$tmp"' EXIT
-  for name in "${!held[@]}"; do printf '%s\n' "${files[$name]}"; done | grep . | LC_ALL=C sort | uniq -d > "$tmp/files"
-  for name in "${!held[@]}"; do want[$name]="${ref[$name]}"; done
-  own "${want[@]}" --not "$base" | awk -v OFS='\t' '
-    FILENAME != "-" { wanted[$0] = 1; next }
-    /^commit / { sha = $2; next }
-    $0 in wanted { print sha, $0 }' "$tmp/files" - > "$tmp/touched"
-  # One fake commit number per file of each commit: git patch-id then gives one patch-id per file.
-  cut -f1 "$tmp/touched" | sort -u \
-    | git -c core.quotePath=false log --no-walk=unsorted --stdin --format='commit %H' -p --full-index --no-renames --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ \
-    | awk -v names="$tmp/names" '
+# The changes of the files two lots side by side both change, one line each « <commit> TAB <file> TAB <change> TAB <its
+# opposite> », in $tmp/changes: each worked out once, when a pair first needs it, and only for the commits that touch
+# such a file. <change> is the patch-id of this one file (--verbatim: --stable, with the margins too). When in doubt a
+# change is like no other one: without a patch-id (an odd file name) and inside a merge commit, it is named by its
+# commit. A list that cannot be worked out is never read as « nothing in common »: the tool stops.
+lost() { echo "lots-ouverts : impossible de comparer les changements des lots (git, disque plein…) : rien n'est accepté" >&2; exit 2; }
+tmp="$(mktemp -d)" || lost
+trap 'rm -rf "$tmp"' EXIT
+: > "$tmp/changes" && : > "$tmp/touched" && : > "$tmp/merges" || lost
+patch_ids() { # <forward|back> <options of git log>: $tmp/names.<…> and $tmp/ids.<…>, one patch-id per file of each commit of $tmp/new
+  local way="$1" paths=(); shift # (one fake commit number per file: git patch-id counts by commit)
+  [ "$(wc -l < "$tmp/files")" -gt 500 ] || mapfile -t paths < "$tmp/files"
+  : > "$tmp/names.$way" || return 1
+  cut -f1 "$tmp/new" | sort -u \
+    | git --literal-pathspecs -c core.quotePath=false log --no-walk=unsorted --stdin --format='commit %H' -p --full-index --no-renames --no-ext-diff --no-textconv --no-color "$@" -- "${paths[@]}" \
+    | awk -v names="$tmp/names.$way" '
         /^commit / { sha = $2; next }
         /^diff --git / { rest = substr($0, 12); n = (length(rest) - 1) / 2; printf "%040d\t%s\t%s\n", ++id, sha, substr(rest, 3, n - 2) > names; printf "commit %040d\n", id }
-        { print }' \
-    | git patch-id --verbatim > "$tmp/ids"
-  touch "$tmp/names"
-  awk -F'\t' -v OFS='\t' '
-    FILENAME ~ /\/ids$/ { split($0, w, " "); id[w[2]] = w[1]; next }
-    FILENAME ~ /\/names$/ { if ($1 in id) change[$2 FS $3] = change[$2 FS $3] " " id[$1]; next }
-    { key = $1 FS $2; print $1, $2, (key in change) ? change[key] : "commit " $1 }' "$tmp/ids" "$tmp/names" "$tmp/touched" > "$tmp/changes"
+        { print }
+        END { if (id && close(names)) exit 1 }' \
+    | git patch-id --verbatim > "$tmp/ids.$way"
+}
+declare -A listed=()
+list() { # <lot>: its commits, $tmp/own.<n> (without those of the lots under it) and $tmp/all.<n>, and what its merges change
+  [ -z "${listed[$1]:-}" ] || return 0
+  listed[$1]=$((${#listed[@]} + 1))
+  local how
+  # shellcheck disable=SC2086
+  git rev-list "${ref[$1]}" --not "$base" ${stacked[$1]} > "$tmp/own.${listed[$1]}" || lost
+  git rev-list "${ref[$1]}" --not "$base" > "$tmp/all.${listed[$1]}" || lost
+  git rev-list --merges "${ref[$1]}" --not "$base" | awk 'FILENAME != "-" { done[$0] = 1; next } !($0 in done)' "$tmp/merges" - > "$tmp/new" || lost
+  [ -s "$tmp/new" ] || return 0
+  cat "$tmp/new" >> "$tmp/merges" || lost
   # What a merge changes by itself: all that differs from git's own merge (one side kept whole in a conflict too, which
   # --cc does not show); --cc for the merges of more than two heads, which --remerge-diff leaves out.
   for how in --remerge-diff --cc; do
-    git -c core.quotePath=false log --merges "$how" --name-only --format='commit %H' --no-ext-diff --no-textconv "${want[@]}" --not "$base" || echo "failed"
-  done | awk -v OFS='\t' '
-    FILENAME != "-" { wanted[$0] = 1; next }
-    /^commit / { sha = $2; next }
-    $0 == "failed" { bad = 1; exit }
-    $0 in wanted { print sha, $0, "commit " sha }
-    END { exit bad }' "$tmp/files" - >> "$tmp/changes" || { echo "lots-ouverts : git ne sait pas relire les fusions des lots" >&2; exit 2; }
-fi
-# Two lists per lot, « <file> TAB <change> »: $tmp/own.<n>, its own commits; $tmp/all.<n>, all it holds and the base does not.
-declare -A listed=()
-list() { # <lot>
-  [ -z "${listed[$1]:-}" ] || return 0
-  listed[$1]=$((${#listed[@]} + 1))
-  local kind
-  for kind in own all; do
-    # shellcheck disable=SC2046,SC2086
-    git rev-list "${ref[$1]}" --not "$base" $([ "$kind" = all ] || echo "${stacked[$1]}") \
-      | awk -F'\t' -v OFS='\t' 'FILENAME == "-" { mine[$0] = 1; next } $1 in mine { print $2, $3 }' - "$tmp/changes" \
-      | LC_ALL=C sort -u > "$tmp/$kind.${listed[$1]}"
+    git -c core.quotePath=false log --no-walk=unsorted --stdin "$how" --name-only --format='commit %H' --no-ext-diff --no-textconv < "$tmp/new" | awk -v OFS='\t' '
+      /^commit / { sha = $2; next }
+      $0 != "" { print sha, $0, "commit " sha, "" }' >> "$tmp/changes" || lost
   done
 }
-apart() { LC_ALL=C comm -23 "$tmp/$3.${listed[$1]}" "$tmp/all.${listed[$2]}" | cut -f1; } # <a> <b> own|all: the files <a> changes in a way <b> does not hold
+work_out() { # <files> <a> <b>: the changes of these files in these two lots join $tmp/changes
+  printf '%s\n' "$1" > "$tmp/files" || lost
+  own "${ref[$2]}" "${ref[$3]}" --not "$base" | awk -v OFS='\t' '
+    kind == "files" { wanted[$0] = 1; next }
+    kind == "done" { done[$0] = 1; next }
+    /^commit / { sha = $2; next }
+    ($0 in wanted) && !((sha OFS $0) in done) { print sha, $0 }' kind=files "$tmp/files" kind=done "$tmp/touched" kind=log - > "$tmp/new" || lost
+  [ -s "$tmp/new" ] || return 0
+  cat "$tmp/new" >> "$tmp/touched" || lost
+  patch_ids forward --src-prefix=a/ --dst-prefix=b/ || lost
+  patch_ids back -R --src-prefix=b/ --dst-prefix=a/ || lost
+  awk -F'\t' -v OFS='\t' '
+    kind == "ids" { split($0, w, " "); id[way, w[2]] = w[1]; next }
+    kind == "names" { if ((way, $1) in id) change[way, $2, $3] = change[way, $2, $3] " " id[way, $1]; next }
+    { print $1, $2, ((1, $1, $2) in change) ? change[1, $1, $2] : "commit " $1, change[2, $1, $2] }' \
+    way=1 kind=ids "$tmp/ids.forward" kind=names "$tmp/names.forward" way=2 kind=ids "$tmp/ids.back" kind=names "$tmp/names.back" \
+    kind=new "$tmp/new" >> "$tmp/changes" || lost
+}
+# Those of <files> that <a> changes in a way <b> does not hold, or whose change is unknown. A change whose opposite <b>
+# holds too is not sure to be in it.
+apart() { # <files> <a> <b> own|all (the commits of <a> that count)
+  printf '%s\n' "$1" | awk -F'\t' '
+    kind == "theirs" { theirs[$1] = 1; next }
+    kind == "mine" { mine[$1] = 1; next }
+    kind == "changes" {
+      if ($1 in theirs) { has[$2, $3] = 1; if ($4 != "") undone[$2, $4] = 1 }
+      if ($1 in mine) { file[++n] = $2; change[n] = $3 }
+      next
+    }
+    $0 != "" { asked[++m] = $0 }
+    END {
+      for (i = 1; i <= n; i++) {
+        known[file[i]] = 1
+        if (!((file[i], change[i]) in has) || ((file[i], change[i]) in undone)) differs[file[i]] = 1
+      }
+      for (i = 1; i <= m; i++) if (!(asked[i] in known) || (asked[i] in differs)) print asked[i]
+    }' kind=theirs "$tmp/all.${listed[$3]}" kind=mine "$tmp/$4.${listed[$2]}" kind=changes "$tmp/changes" kind=ask -
+}
 notes=()
 for ((i = 0; i < ${#open[@]}; i++)); do
   for ((j = i + 1; j < ${#open[@]}; j++)); do
@@ -251,10 +273,13 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       shared="$(common_all "$shared" "$(files_of "$(own "${ref[$b]}" --not "$base" "${ref[$a]}")")")"
     fi
     if [ -n "$shared" ]; then
-      list "$a"; list "$b"
+      list "$a"; list "$b"; work_out "$shared" "$a" "$b"
       kind=own; [ -z "$advice" ] || kind=all
-      shared="$(common_all "$shared" "$(apart "$a" "$b" "$kind")")"
-      [ -z "$shared" ] || shared="$(common_all "$shared" "$(apart "$b" "$a" "$kind")")"
+      shared="$(apart "$shared" "$a" "$b" "$kind")" || lost
+      shared="$(apart "$shared" "$b" "$a" "$kind")" || lost
+      # The same file in both heads, byte for byte: nothing to wait for.
+      unlike="$(git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "${head[$a]}" "${head[$b]}")" || lost
+      shared="$(common_all "$shared" "$unlike")"
     fi
     f="$(head -1 <<< "$shared")"
     if [ -n "$f" ]; then

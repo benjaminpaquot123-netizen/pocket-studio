@@ -322,7 +322,7 @@ wipe
 lot un "$now" src/a.txt
 lot deux "$now" src/a.txt
 fake="$(mktemp -d)"
-for lost in names touched changes; do
+for lost in names.forward names.back new touched changes merges; do
   printf '#!/bin/sh\nd="$(%s "$@")"; mkdir "$d/%s"; echo "$d"\n' "$(command -v mktemp)" "$lost" > "$fake/mktemp"; chmod +x "$fake/mktemp"
   PATH="$fake:$PATH" check "copie: the list « $lost » cannot be written: not accepted" 2 "impossible de comparer" tour-9
 done

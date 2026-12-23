@@ -20,6 +20,8 @@ La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujour
 **À 130 % de taille de texte, la ligne n'est pas dite sur certains téléphones de 360** (le « grave » de la relecture). Mesuré : en français pour 760 à 800 dp de haut utiles, en hindi pour 708 dp.
 `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` exige que la ligne soit absente à 360 × 780 en 130 %. La fiche demande « ni disparue » et interdit de changer un test : les deux ne peuvent pas être vrais ensemble. Soit la phrase vaut à 100 %, soit ce test change. Avant ce lot, la ligne ne se voyait pas non plus sur ces écrans.
 
+Tant que ce n'est pas tranché, `pre-vol.sh rep t17-padlive-2` est refusé pour ce seul grave de la relecture.
+
 ## À savoir
 - Prix : là où la ligne apparaît maintenant, les pads sont un peu plus bas qu'avant, et une bande vide reste sous eux pour les notes.
 - Déjà rouges avant ce lot, hors matrice, vus par une sonde provisoire (toutes les langues, 100 et 130 %, retirée) : arabe 360 à 130 %, le mot du coin touche deux noms de pads de 3 dp ; allemand 411 à 130 %, « Acid-303-Loop » coupé entre deux lignes.
@@ -34,7 +36,7 @@ Sur `29f13351`, tous verts : les cinq classes `CaptureMatrix*` entières (464 te
 
 tests: *CaptureMatrixPhone360Test, *CaptureMatrixPhone411Test, *CaptureMatrixPhoneLandTest, *CaptureMatrixTablet8Test, *CaptureMatrixTablet11LandTest, *Lot6PadKeptBandTest, *RepT17PadliveStillPadsTest, *RepT17PadliveWordsTest, *RepT17PadliveScreenTest, *StillPadsEverywhereTest
 fichiers: app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt, scripts/bench/garde-classes.txt, docs/audits/ultra/rep-t17-padlive-2-rapport.md, docs/audits/ultra/rep-t17-padlive-2-relecture.md
-chemin: Pad Live, téléphone 360, toutes les langues | test: CaptureMatrixPhone360Test#screenFits
-chemin: Pad Live, téléphone 411 à 130 % | test: CaptureMatrixPhone411Test#screenFits
-chemin: Pad Live, tablette 8 pouces | test: CaptureMatrixTablet8Test#screenFits
+chemin: Pad Live, téléphone 360, toutes les langues | test: CaptureMatrixTest#screenFits
+chemin: Pad Live, téléphone 411 à 130 % | test: CaptureMatrixTest#screenFits
+chemin: Pad Live, tablette 8 pouces | test: CaptureMatrixTest#screenFits
 chemin: Pad Live, « Perf gardée » s'affiche | test: Lot6PadKeptBandTest#padsKeepSizeAndPlaceWhenTheKeptBandShows

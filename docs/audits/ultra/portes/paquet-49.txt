@@ -205,3 +205,12 @@ filtre: rep padlive-couche *RepT17PadliveWordsTest
 filtre: rep padlive-couche *CaptureMatrix*
 filtre: rep padlive-couche com.pocketstudio.app.padlive.*
 zone: rep banc-lots 5a1bfe287ff3b4578b75e1c35deceb2efd8b9013
+zone: c18t 01 701c9514a0fd53cc5c7b8a2fc75471d48b7a4833
+filtre: c18t 01 *C18t01*
+filtre: c18t 01 *CountWordsTest
+filtre: c18t 01 *WizardRide*
+filtre: c18t 01 *Tour9CymbalPathsTest
+filtre: c18t 01 *Tour9L15KitSoundNamesTest
+filtre: c18t 01 *Tour9RenameFromChipTest
+filtre: c18t 01 *L26KitKeepsOwnSoundsTest
+filtre: c18t 01 *Tour10MotsTest

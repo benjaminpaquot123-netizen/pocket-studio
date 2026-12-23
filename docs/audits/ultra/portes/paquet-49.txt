@@ -230,3 +230,4 @@ filtre: rep barre-prise *RepT17MixBarHeightTest
 filtre: rep barre-prise *T11RRecordBarTest
 correction: eb672507e83c0f15dbd7fe062ea9bf464ebfc5e9 test seul : GuideViewModelTest lisait « mélodie », mot retiré exprès par C18T-01 ; il lit les deux formes du verdict (accord du chef)
 correction: 4662f976fca7e86d9360f2f08cfa743b096e41e7 purge des traductions orphelines laissées par les lots du paquet (purge-orphans.py, prévue par la fiche)
+correction: ff5301d702a2379820b8e112a5e8e90478f74ae6 banc seul : la moitié « Ligne du temps » d'un morceau vide répond au toucher depuis T17-49 (approot), le robot la jugeait rouge ; il lit le morceau sans partie (CI 1238, Oracles1215Test R5) ; la classe entre dans garde-classes.txt

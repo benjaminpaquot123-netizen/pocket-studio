@@ -414,10 +414,13 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-23 · paquet 10 : CI 1237 verte ; juge 1418 (avant 1419) ; captures 649 périmées
-  - tête : 87063a71 · paquet suivant : fermé tant que ce n'est pas vert
-  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-22-rep-aide-2/selftest-chantier.txt)
-  - captures 649 périmées (travail « Build, unit tests, screenshots »)
+- 2026-12-23 · paquet 10 : CI 1238 rouge (Unit tests (shard 5/9), Build, unit tests, screenshots) ; juge 1068 (avant 1069) ; captures 672 périmées
+  - tête : 204de419 · paquet suivant : fermé tant que ce n'est pas vert
+  - CI 1238 : Unit tests (shard 5/9) : rouge
+  - CI 1238 : Build, unit tests, screenshots : rouge
+  - CI 1238 : Publish APK : sauté
+  - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-23-c18t-10/selftest-chantier.txt)
+  - captures 672 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->
 - 2026-12-15 23:50 · paquet 21 : FILE LENTE (sante-file.py) : CI complète verte 33 à 41 min, au-dessus de 30 ; 6 paquets sur 10 verts du premier coup ; lot banc à ouvrir avant tout autre lot (remèdes : `docs/audits/ultra/tour-9-file-rapide-rapport.md`). Queue health rouge tant que l'historique garde les CI de plus de 30 min ; `scripts/ci/test-durations.tsv` pas rafraîchi ; TutoJourneyTest non coupé ; `--ensemble` éteint (à trancher). Captures périmées : 294 sur le paquet, 295 sur l'intégration (CI 1168) : rien de neuf. Relance dans le job (réglage 2) éteinte par FR-6.
 - 17 h 3z : L27 SESSION FINI 55285fcc (6,57 $, archivée) ; tenté CAPTURES-3/4, MODELE-3/4, SESSION-SYNTH-3 partiel ; bloqués MODELE-1/2 et Couplet PartIntents (→ L30), SORTIE-6, AUDIT-1-4, RET-206c, SYNTH-3 AppRoot:3009 (→ L17). Ajouté au paquet lv (8ed3c4e83 = ccr + L21 + L05 + L27, CI en attente d'une place). Ouvert L30 MODELE session_014RxrDNwzephCfK2N8GLnaA (eq/l30-modele, depuis eq/l27-session).

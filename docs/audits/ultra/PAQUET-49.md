@@ -240,3 +240,12 @@ obligerait à le rejouer).
 que pour ses six lignes « chemin: », qui nomment des scripts du banc : l'outil qui les lit est celui que ce lot répare
 (`rapport-zone.py` du paquet : 6 refus ; le sien : 0, sur le même rapport). Pardon : chez le chef. Ses six filtres de tests sont dans
 la fiche du paquet.
+
+## CI 1238 (run 51434509945) sur 204de419c : rouge, réparé dans le banc
+
+- Rouges : `Oracles1215Test#theRobotJudgesTheRealAppRight` [R5_p_g2_vide] et [R5_p_g10_vide] (lot 5/9) ; « Build, unit tests, screenshots » rouge à cause d'eux seuls.
+- Lot : approot (T17-49). Pas hérité : la classe est verte sur l'intégration f63bece5d (20 tests, 0 rouge). Les « hérités » du rapport v1-graves venaient de 0b6cea0e, qui contenait déjà approot.
+- Cause : « Ligne du temps » d'un morceau vide n'est plus désactivée, elle répond « Ajoute d'abord une partie au morceau ». Le robot ne la voyait plus grisée et jugeait rouge.
+- Réparation : ff5301d702, banc seul, rien dans l'appli : un morceau sans partie = « non concluant ». 9 classes du robot et d'approot : 90 tests, 0 rouge. Oracles1215Test entre dans garde-classes.txt.
+- Le code a bougé : les sept morceaux de la porte sont à rejouer, puis la CI complète.
+- 672 captures de référence périmées (649 sur l'intégration) : simple avertissement.

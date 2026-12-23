@@ -1,1 +1,7 @@
-{}
+{
+  "La prise s'arrête bientôt (mesures au plus : %d).": "La toma se detiene pronto (compases como máximo: %d).",
+  "Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.": "Tu toma está guardada, pero aún no escrita: libera espacio en el dispositivo y vuelve a intentarlo.",
+  "Touche un pad, ça part à la mesure": "Toca un pad: va al compás",
+  "Pads sans leur son : %s. Les autres pistes sont prêtes.": "Pads sin su sonido: %s. Las otras pistas están listas.",
+  "L'appareil est plein : libère de la place, puis réessaie.": "El dispositivo está lleno: libera espacio y vuelve a intentarlo."
+}

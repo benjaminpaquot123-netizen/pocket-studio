@@ -1,1 +1,7 @@
-{}
+{
+  "La prise s'arrête bientôt (mesures au plus : %d).": "Rekaman segera berhenti (birama paling banyak: %d).",
+  "Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.": "Rekamanmu aman, tapi belum tertulis: kosongkan ruang di perangkat, lalu coba lagi.",
+  "Touche un pad, ça part à la mesure": "Ketuk pad: mulai di birama",
+  "Pads sans leur son : %s. Les autres pistes sont prêtes.": "Pad tanpa suaranya: %s. Trek lainnya sudah siap.",
+  "L'appareil est plein : libère de la place, puis réessaie.": "Perangkat penuh: kosongkan ruang, lalu coba lagi."
+}

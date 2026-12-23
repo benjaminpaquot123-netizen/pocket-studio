@@ -167,6 +167,25 @@ class C18t59ReviewTest {
         assertEquals("of $seen", emptyList<String>(), moved)
     }
 
+    /** A second bass left out of two changes of chords in a row, then asked to follow: it doubles its bass, octave included. */
+    @Test
+    fun aSecondBassLeftOutOfSeveralChangesDoublesItsBassAgain() {
+        var seen = 0
+        val lost = StarterWizard.STYLES.flatMap { style ->
+            val song = built(style.id)
+            val bass = song.instrumentTracks.firstOrNull { it.name == "Basse" }?.id ?: return@flatMap emptyList()
+            val second = LinkedNotes.followers(song, bass).firstOrNull { !it.sub }?.id ?: return@flatMap emptyList()
+            Progression.entries.flatMap { a -> Progression.entries.flatMap { b -> Progression.entries.map { c -> listOf(a, b, c) } } }.filter { changes ->
+                seen++
+                val left = changes.fold(ChordTrack.withFollow(song, second, false)) { p, pr -> ChordTrack.withProgression(p, pr) }
+                val q = ChordTrack.withFollow(left, second, true)
+                q.notesOf(second) != changes.fold(song) { p, pr -> ChordTrack.withProgression(p, pr) }.notesOf(second)
+            }.map { "${style.id} $it" }
+        }
+        assertTrue("some song has a second bass", seen > 0)
+        assertEquals("of $seen", emptyList<String>(), lost)
+    }
+
     /** A Sub with a note changed by hand is its own line: asked to follow, it is not written again from its bass. */
     @Test
     fun aSubChangedByHandIsNotWrittenAgainFromItsBass() {

@@ -3080,7 +3080,7 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeFeuillePartieTest.kt` : `theSheetNeverSetsTheHitOfAnotherPart`, `theSheetDoesNotOpenAgainByItself` ; témoin vert `control_theSheetSetsItsHit`. Le test rejoue le changement de partie sur l'écran (pas le moteur).
 
 ### C18-rythme-389 (gêne) Une courbe « Par partie » dessinée pendant que le morceau joue finit dans la partie suivante
-- Écran : Mix, « Courbes » (ou « Automatiser »), une courbe réglée sur « Par partie » ; le morceau joue et les écrans le suivent (« Suivre » allumé, « ⟳ Partie » éteint).
+- Écran : Mix complet, « Courbes » (ou « Automatiser »), une courbe réglée sur « Par partie » ; le morceau joue et les écrans le suivent (« Pendant la lecture : suivre le morceau », « ⟳ Boucler » éteint).
 - Gestes : deux parties A et B. Pendant A, commencer à dessiner la courbe au doigt ; le trait continue quand le morceau passe à B.
 - Vu : la partie ne tourne pas en boucle, comme elle le fait dès qu'on pose un coup ou une note : au passage à B, le début du trait reste dans A et la suite s'écrit dans la courbe de B, par-dessus son dessin.
 - Cause : `rhythm/RhythmViewModel.kt:6462` écrit chaque point dans la partie affichée à l'instant ; la garde `loopOnEdit` (`:3501-3510`) ne s'allume pas, car `patternShown` (`project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt:720-721`) compare coups, notes et 303, pas les courbes propres à la partie. Même fonction que 325 (la boucle d'un pad), à réparer avec lui ; attention à l'enregistrement des courbes en jouant, qui passe par la même écriture et ne doit pas mettre la partie en boucle.
@@ -3097,19 +3097,51 @@ Preuve du moteur (377) : `engine/host-tests/cherche18_rythme_main.cpp`, hors de 
 
 ### C18-rythme-391 (détail) Retoucher l'ambiance déjà allumée remet l'effet dans toutes les parties
 - Écran : « Effets » d'une piste, « Ambiances toutes prêtes » et « Joue dans ».
-- Gestes : poser « Grande cathédrale », la limiter à la partie B avec « Joue dans », puis toucher de nouveau « Grande cathédrale », toujours allumée.
+- Gestes : morceau qui joue A puis B : poser « Grande cathédrale », la limiter à la partie B avec « Joue dans », puis toucher de nouveau « Grande cathédrale », toujours allumée.
 - Vu : rien ne change dans les ambiances, mais l'effet joue de nouveau dans toutes les parties, sans un mot. « Annuler » le ramène.
-- Cause : `mixer/QuickFx.kt:111-113, 163` : l'ambiance est reconnue sans regarder « Joue dans » (`matchingFx`, `project-model/src/main/kotlin/com/pocketstudio/model/FxPresets.kt:225-230`), donc rien n'est demandé, et `withFx` repose des effets neufs, sans choix de parties. Même condition que 390.
+- Cause : `mixer/QuickFx.kt:111-113, 163` : l'ambiance est reconnue sans regarder « Joue dans » (`matchingFx`, `project-model/src/main/kotlin/com/pocketstudio/model/FxPresets.kt:225-230` : voulu et testé, ne pas y toucher), donc rien n'est demandé, et `withFx` repose des effets neufs, sans choix de parties. Même endroit que 390.
 - Acceptation : « Toucher l'ambiance déjà choisie ne change rien : l'effet reste dans les parties que j'ai cochées. »
 - Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAmbianceTest.kt` : `theAmbienceAlreadyLitTouchedAgainKeepsItsParts`.
 
-### C18-rythme-392 (détail) « Au hasard » remet le volume du synthé, alors que la 303 et Plaits gardent le leur
-- Écran : Sons, Synthé, liste des sons, « Au hasard ».
-- Gestes : baisser le bouton « Volume » du son, puis toucher « Au hasard ».
-- Vu : le volume revient à celui d'un son de la liste (0,2 devient 0,6 dans le test) : le nouveau son arrive bien plus fort. Le même bouton garde le volume réglé pour la 303 et Plaits.
-- Cause : `rhythm/RhythmViewModel.kt:10334` (`randomSynth`) pose le son tiré tel quel ; `:10348` (Plaits) et `:10358` (303, « same tuning and volume ») reprennent le volume en place. Ne pas toucher au gain de calage du son (`GAIN`).
-- Acceptation : « Quand je touche « Au hasard », le son change mais garde le volume que j'ai réglé, comme sur la 303 et Plaits. »
-- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAmbianceTest.kt` : `aRandomSynthSoundKeepsTheVolumeSet` ; témoin vert `control_aRandomPlaitsSoundKeepsTheVolumeSet`.
+### C18-rythme-392 (détail) Changer de son au synthé (« Au hasard » ou un son de la liste) remet son volume, alors que la 303 et Plaits gardent le leur
+- Écran : Sons, Synthé, liste des sons, « Au hasard » ; aussi « Changer un son ».
+- Gestes : baisser le bouton « Volume » du son, puis toucher « Au hasard », ou un son de la liste.
+- Vu : le volume revient à 0,6, celui de tous les sons de la liste (0,2 devient 0,6 dans les tests) : le nouveau son arrive bien plus fort. Les mêmes gestes gardent le volume réglé pour la 303 et Plaits.
+- Cause : `rhythm/RhythmViewModel.kt:10334` (`randomSynth`) pose le son tiré tel quel ; `:10348` (Plaits) et `:10358` (303, « same tuning and volume ») reprennent le volume en place. Même oubli pour un son touché dans la liste : `ui/AppRoot.kt` (`trackSoundBrowser`, `:5258`) passe le son entier à `applySynthPreset`, alors que Plaits y reprend le volume en place. Ne pas toucher au gain de calage du son (`GAIN`).
+- Acceptation : « Quand je touche « Au hasard » ou un son de la liste, le son change mais garde le volume que j'ai réglé, comme sur la 303 et Plaits. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeAmbianceTest.kt` : `aRandomSynthSoundKeepsTheVolumeSet`, `aSynthSoundOfTheListKeepsTheVolumeSet` ; témoins verts `control_aRandomPlaitsSoundKeepsTheVolumeSet`, `control_aPlaitsSoundOfTheListKeepsTheVolumeSet`.
+
+### C18-rythme-393 (gêne) Un simple réglage d'écoute fait dire « Le morceau a changé depuis cet export » et retire « Partager »
+- Écran : Mix et « Partager », après un export.
+- Gestes : exporter le morceau, puis toucher « ⟳ Boucler » (la partie), « À la fin : recommencer », ou, au Live, « Lancer à » ou le nombre de lignes de cases.
+- Vu : l'appli dit que le morceau a changé depuis l'export et n'offre plus de partager le fichier, alors qu'il est toujours exactement le morceau. Il faut exporter de nouveau pour rien.
+- Cause : `rhythm/RhythmViewModel.kt:457-466` (`madeHash`) garde `loopPart`, `songLoops`, `liveQuantum`, `liveQuantumFine` et `liveRows`, qu'aucun export ne lit, contre sa propre règle (« never what no export plays »). Même faute déjà réparée pour le nom, les étoiles et le volume visé.
+- Acceptation : « Après un export, changer la façon d'écouter ou l'affichage du Live ne périme pas mon fichier : je peux toujours le partager. »
+- Tests rouges : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeExportEcouteTest.kt` : `loopingThePartIsNoChangeOfTheSong`, `startingAgainAtTheEndIsNoChangeOfTheSong`, `theLiveLaunchGridIsNoChangeOfTheSong`, `theRowsOfLiveCellsAreNoChangeOfTheSong` ; témoin vert `control_aHitAddedChangesTheSong`.
+
+### C18-rythme-394 (gêne) Live : jouer dans une case puis attendre avant de la finir perd tout, et l'appli dit « Rien n'a été joué »
+- Écran : Live, une case vide de notes, de 303 ou de batterie, en enregistrement.
+- Gestes : jouer une ou deux mesures, laisser tourner la musique plus longtemps que la case n'en garde (plus de 8 mesures pour la 303, 16 pour les notes et la batterie), puis finir la case.
+- Vu : « Rien n'a été joué : la case reste vide. » C'est faux, et ce qui a été joué est perdu. Avec une attente plus courte, c'est le début qui manque, sans un mot.
+- Cause : `project-model/src/main/kotlin/com/pocketstudio/model/LiveCells.kt:182-190` (`withRecordedCell`) garde les dernières mesures comptées jusqu'au toucher de fin, pas jusqu'à la dernière note ; `stopCellRecording` (`rhythm/RhythmViewModel.kt:5842-5870`) a déjà vidé ses notes et prend ce refus pour « rien joué ». Même idée que C18-remix-74, dans un autre code.
+- Acceptation : « Dans une case du Live, si je m'arrête de jouer et que je finis plus tard, ce que j'ai joué est dans la case. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeCaseAttenteTest.kt` : `aCellEndedLongAfterTheLastNoteKeepsItsNotes` ; témoin vert `control_aCellEndedAtOnceKeepsItsNotes`.
+
+### C18-rythme-395 (gêne) Le départ envoyé par l'autre machine coupe l'enregistrement en cours, et la musique continue
+- Écran : Enregistrement au clavier ou aux pads, l'horloge d'une machine MIDI suivie.
+- Gestes : ● Enregistrer dans l'appli ; la musique part. Appuyer sur Start sur la boîte à rythmes branchée, puis jouer.
+- Vu : la musique repart du début, comme prévu, mais l'enregistrement s'est arrêté à cet instant, sans un mot : rien de ce qu'on joue ensuite n'est écrit.
+- Cause : `rhythm/RhythmViewModel.kt:10612-10619` (`midiStart`) passe par un vrai arrêt (`toggleTransport`), qui finit la prise ; `startPlaying` relance la musique, pas l'enregistrement. `docs/DECISIONS.md:714` veut seulement que les deux machines se recalent.
+- Acceptation : « Quand l'autre machine envoie Départ pendant que j'enregistre, la musique repart du début et l'enregistrement continue. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeCaseAttenteTest.kt` : `aStartFromTheOtherMachineKeepsTheTakeGoing` ; témoin vert `control_aTakeOnItsOwnWritesTheNote`.
+
+### C18-rythme-396 (détail) Changer de kit ne refait pas le réglage du volume en direct
+- Écran : Rythme, morceau fait par l'assistant, déjà écouté une fois.
+- Gestes : choisir un autre kit, puis ▶.
+- Vu : le morceau garde en direct le gain trouvé pour l'ancienne batterie : son volume n'est plus celui visé ni celui de l'export. Changer le son d'une piste, lui, refait bien la mesure. L'écart entendu n'a pas été mesuré.
+- Cause : `rhythm/RhythmViewModel.kt:12244-12248` (`liveSoundKeyOf`) oublie la batterie (`kitVersion`, `padVoices`, son de chaque pad) ; `docs/DECISIONS.md:677, 681` veut une nouvelle estimation à chaque changement de son.
+- Acceptation : « Quand je change les sons de la batterie, le morceau en direct se remet au volume visé, comme quand je change le son d'une piste. »
+- Test rouge : `app/src/test/java/com/pocketstudio/app/rhythm/Cherche18RythmeVolumeKitTest.kt` : `anotherKitIsMeasuredAgain` ; témoin vert `control_anotherSoundOfATrackIsMeasuredAgain`.
 
 ## Soupçons (lus dans le code, jamais joués : non comptés comme défauts)
 
@@ -3164,4 +3196,4 @@ RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
 - Les chapitres du tuto qui passent par le Rythme et les Instruments.
 - Les très petits et très grands écrans, et les polices agrandies (déjà dans d'autres lots).
 
-Total : 24 graves, 241 gênes, 122 détails, 22 soupçons
+Total : 24 graves, 244 gênes, 123 détails, 22 soupçons

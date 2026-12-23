@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.mixer.QuickFxActions
 import com.pocketstudio.app.mixer.QuickFxPanel
@@ -18,6 +19,7 @@ import com.pocketstudio.model.Channel
 import com.pocketstudio.model.Macros
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.model.SoundLibrary
 import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.track
 import com.pocketstudio.ui.PocketStudioTheme
@@ -109,5 +111,34 @@ class Cherche18RythmeAmbianceTest {
         vm.applyPlaits(vm.project.value.track(vm.selectedTrack.value).plaits.copy(level = 0.2f))
         vm.randomPlaits()
         assertEquals(0.2f, vm.project.value.track(vm.selectedTrack.value).plaits.level, 0.001f)
+    }
+
+    /** « Changer un son »: the first tile shown is touched; the level the track has then. */
+    private fun levelAfterATile(vm: RhythmViewModel, tag: String, count: Int): Float {
+        val id = vm.selectedTrack.value
+        compose.setContent { PocketStudioTheme { com.pocketstudio.app.ui.SoundChooserSheet(vm, id, close = {}) } }
+        compose.waitForIdle()
+        val before = vm.project.value.track(id).let { it.synth to it.plaits }
+        val tile = (0 until count).first { compose.onAllNodesWithTag("${tag}_$it").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("${tag}_$tile").performScrollTo().performClick()
+        compose.waitForIdle(); shadowOf(Looper.getMainLooper()).idle()
+        val t = vm.project.value.track(id)
+        assertTrue("the tile changed nothing", (t.synth to t.plaits) != before)
+        return if (tag == "plaits_sounds") t.plaits.level else t.synth.get(SynthPatch.LEVEL)
+    }
+
+    @Test
+    fun aSynthSoundOfTheListKeepsTheVolumeSet() {
+        val vm = open()
+        vm.applySynthPreset(vm.project.value.track(vm.selectedTrack.value).synth.with(SynthPatch.LEVEL, 0.2f))
+        assertEquals("the volume set by hand", 0.2f, levelAfterATile(vm, "synth_sounds", SoundLibrary.SYNTH.size), 0.001f)
+    }
+
+    @Test
+    fun control_aPlaitsSoundOfTheListKeepsTheVolumeSet() {
+        val vm = open()
+        vm.selectSynthEngine(1)
+        vm.applyPlaits(vm.project.value.track(vm.selectedTrack.value).plaits.copy(level = 0.2f))
+        assertEquals(0.2f, levelAfterATile(vm, "plaits_sounds", SoundLibrary.PLAITS.size), 0.001f)
     }
 }

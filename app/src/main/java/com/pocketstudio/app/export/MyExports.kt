@@ -63,6 +63,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import kotlin.math.roundToInt
 
 /**
  * Audit ultra round 3 (n° 11, seat A d 45): « Mes fichiers » (« Mes exports » until the owner's answer 1A), the files the
@@ -89,12 +90,22 @@ object MyExports {
         ).sortedByDescending { it.addedSeconds }
 
     /** V1-193: keeps what the video [name] is about: Android's index knows its length at best, never its part. */
-    fun noteVideo(context: Context, name: String, part: String, seconds: Double) = Unit
+    fun noteVideo(context: Context, name: String, part: String, seconds: Double) =
+        notes(context).edit().putString(name, "$seconds|$part").apply()
 
-    private fun query(context: Context, collection: Uri, folder: String, kind: MyExport.Kind): List<MyExport> = runCatching {
+    private fun notes(context: Context) = context.getSharedPreferences("my_videos", Context.MODE_PRIVATE)
+
+    private fun query(context: Context, collection: Uri, folder: String, kind: MyExport.Kind): List<MyExport> =
+        if (kind != MyExport.Kind.Video) read(context, collection, folder, kind).getOrDefault(emptyList())
+        // V1-193: a video's length comes from Android's index (an index without that column: the list alone).
+        else read(context, collection, folder, kind, MediaStore.Video.VideoColumns.DURATION)
+            .recoverCatching { read(context, collection, folder, kind).getOrThrow() }.getOrDefault(emptyList())
+
+    private fun read(context: Context, collection: Uri, folder: String, kind: MyExport.Kind, vararg more: String): Result<List<MyExport>> = runCatching {
+        val notes = notes(context)
         val columns = arrayOf(
             MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.SIZE,
-            MediaStore.MediaColumns.DATE_ADDED, MediaStore.MediaColumns.MIME_TYPE,
+            MediaStore.MediaColumns.DATE_ADDED, MediaStore.MediaColumns.MIME_TYPE, *more,
         )
         context.contentResolver.query(
             collection, columns, "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?", arrayOf("$folder%"),
@@ -104,11 +115,15 @@ object MyExports {
                 while (c.moveToNext()) {
                     val id = c.getLong(0)
                     val uri = android.content.ContentUris.withAppendedId(collection, id)
-                    add(MyExport(c.getString(1) ?: "", uri, bytesOf(context, uri, c.getLong(2)), c.getLong(3), c.getString(4), kind))
+                    val name = c.getString(1) ?: ""
+                    val note = if (kind == MyExport.Kind.Video) notes.getString(name, null)?.split("|", limit = 2) else null
+                    val indexed = if (more.isEmpty() || c.isNull(5)) null else (c.getLong(5) / 1000.0).takeIf { it > 0 }
+                    add(MyExport(name, uri, bytesOf(context, uri, c.getLong(2)), c.getLong(3), c.getString(4), kind,
+                        part = note?.getOrNull(1)?.takeIf { it.isNotEmpty() }, seconds = note?.firstOrNull()?.toDoubleOrNull() ?: indexed))
                 }
             }
         }.orEmpty()
-    }.getOrDefault(emptyList())
+    }
 
     /**
      * Tour 12, P-g14: the file's own size. Android's index can hold no SIZE yet for a file the app just wrote
@@ -317,7 +332,7 @@ internal fun MyExportsList(
                         FileName(e.name, style = style)
                         val kind = when (e.kind) { MyExport.Kind.Sound -> null; MyExport.Kind.Video -> tr("vidéo"); MyExport.Kind.Project -> tr("morceau") }
                         val version = when (marks[e.uri]) { VersionMark.Latest -> tr("dernière version"); VersionMark.Older -> tr("version d'avant"); null -> null }
-                        Text(listOfNotNull(kind, version, MyExports.detail(e)).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
+                        Text(listOfNotNull(kind, e.part?.let(::wholeName), e.seconds?.let { shareClock(it.roundToInt()) }, version, MyExports.detail(e)).joinToString(" · "), style = MaterialTheme.typography.bodySmall,
                             color = Neon.TextSecondary, modifier = Modifier.testTag("my_export_detail"))
                     }
                 },
@@ -343,9 +358,10 @@ internal enum class VersionMark { Latest, Older }
  * Lot F30, SEA-57 (« aucune marque de version »): the files of one song in one format (the same name once its export time
  * « -20261108-103000 » and Android's « (1) » are set aside, the same extension) are its versions: the newest is
  * « dernière version », the others « version d'avant » (made before a change). A file alone has no mark.
+ * V1-193: videos of two parts, or of two lengths, are not versions of one another.
  */
 internal fun versionMarks(list: List<MyExport>): Map<Uri, VersionMark> =
-    list.groupBy { versionKey(it.name) }.values.filter { it.size > 1 }.flatMap { same ->
+    list.groupBy { Triple(versionKey(it.name), it.part, it.seconds?.roundToInt()) }.values.filter { it.size > 1 }.flatMap { same ->
         val newest = same.maxBy { it.addedSeconds }
         same.map { it.uri to if (it === newest) VersionMark.Latest else VersionMark.Older }
     }.toMap()

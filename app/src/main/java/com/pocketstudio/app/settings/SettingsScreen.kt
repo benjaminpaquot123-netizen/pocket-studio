@@ -225,7 +225,7 @@ class HelpActions(
 
 /** How to go on with a song on another device; it names the button of « Partager » as the button reads. */
 internal fun otherDeviceHelp(): String =
-    tr("Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».")
+    tr("Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».")
 
 /** Outils › Aide, the first page of Outils: the guide, the song's steps, and every word explained. */
 @Composable

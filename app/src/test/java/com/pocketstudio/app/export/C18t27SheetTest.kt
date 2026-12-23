@@ -148,6 +148,7 @@ class C18t27SheetTest {
         val clock = node("share_duration").boundsInRoot
         val listen = node("share_listen").boundsInRoot
         assertTrue("« Écouter » beside the clock", listen.left > clock.right)
+        assertEquals("the clock starts the line, as the name above it does", node("share_loudness").boundsInRoot.left, clock.left, 1f)
     }
 
     // ---- V1-065 « Guide ouvert, la page Partager défile jusqu'à son dernier bouton, où que je glisse. »
@@ -196,10 +197,12 @@ class C18t27SheetTest {
         val room = 400.dp
         mutedPage(Lang.DE, room)
         for (x in listOf(20f, 270f, 520f)) for (from in listOf(590f, 500f, 400f)) {
-            repeat(14) { slide(x, from, from - 360f) }
-            val last = if (there("share_other")) "share_other" else "share_go"
+            // « Enregistrer autrement » passes whole on the way, « Partager » and « Mes fichiers », the last ones, are whole at the end.
+            var otherSeen = whole("share_other")
+            repeat(14) { slide(x, from, from - 360f); otherSeen = otherSeen || whole("share_other") }
             assertTrue("from $x, $from: « Partager » whole", whole("share_go"))
-            assertTrue("from $x, $from: $last whole", whole(last))
+            assertTrue("from $x, $from: « Mes fichiers » whole", whole("share_my_exports"))
+            assertTrue("from $x, $from: « Enregistrer autrement » whole on the way", otherSeen)
             repeat(14) { slide(x, 40f, 580f) }
         }
     }

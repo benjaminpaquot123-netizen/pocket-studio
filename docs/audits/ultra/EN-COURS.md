@@ -414,11 +414,8 @@
 
 ## Ce qui n'est pas vert
 <!-- paquet-verifie:debut -->
-- 2026-12-23 · paquet 10 : CI 1238 rouge (Unit tests (shard 5/9), Build, unit tests, screenshots) ; juge 1068 (avant 1069) ; captures 672 périmées
-  - tête : 204de419 · paquet suivant : fermé tant que ce n'est pas vert
-  - CI 1238 : Unit tests (shard 5/9) : rouge
-  - CI 1238 : Build, unit tests, screenshots : rouge
-  - CI 1238 : Publish APK : sauté
+- 2026-12-23 · paquet 10 : CI 1239 verte ; juge 1068 (avant 1069) ; captures 672 périmées
+  - tête : 36633d40 · paquet suivant : fermé tant que ce n'est pas vert
   - juge : pas de ligne dans scripts/bench/portail-paquets.tsv : comparé à la trace du portail d'avant (docs/audits/ultra/portail/2026-12-23-c18t-10/selftest-chantier.txt)
   - captures 672 périmées (travail « Build, unit tests, screenshots »)
 <!-- paquet-verifie:fin -->

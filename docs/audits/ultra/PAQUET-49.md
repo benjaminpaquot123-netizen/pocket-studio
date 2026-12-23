@@ -262,3 +262,11 @@ relu : ff5301d702 et 90d552d91f, par un relecteur neuf, en lecture seule (aucun 
 - Précisions : la preuve des deux rouges de la CI 1238 est dans son essai 1 (l'essai 2 a été annulé, le run s'affiche donc « cancelled ») ; le changement de l'appli est b2d04805c0 (3eb4feeabf est son commit rouge), contenu dans 0b6cea0e et absent de l'intégration f63bece5d3.
 
 Verdict : 0 bloquant, 0 grave
+
+### CI 1239 : verte (2026-12-23, 23:22Z)
+
+- Run 51457667317 sur 36633d40c7cb81d70a53b678d2ccfc3da28355e4, essai 1 : 23 travaux, 0 rouge, aucune relance. Les deux rouges de la CI 1238 sont partis.
+- Les sept morceaux de la porte sont verts sur le même code (60f5be5dcb17) ; `prevol-controles` rejoué sur cette tête exacte (1119 s).
+- Juge : 1068 écarts, 1069 avant. Aucun lot décroché : les 18 lots prévus et c18t-01 sont dans le paquet.
+- Pas vert, sans bloquer : 672 captures de référence périmées (avertissement ; 649 sur l'intégration).
+- Ce commit et le verdict d'`EN-COURS.md` sont des textes seuls, posés après la CI.

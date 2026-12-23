@@ -1,1 +1,11 @@
-{}
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "Brak miejsca: ta ścieżka ma już wszystkie nuty, jakie może pomieścić.",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "Brak miejsca: pętla ma już maksymalną długość.",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "Pętla wydłużyła się, żeby wszystko się zmieściło: %s.",
+  "Boucle plus courte": "Krótsza pętla",
+  "Boucle plus longue": "Dłuższa pętla",
+  "Déplacer les notes plus tôt": "Przesuń nuty wcześniej",
+  "Déplacer les notes plus tard": "Przesuń nuty później",
+  "Pour coller ailleurs : touche un numéro de mesure.": "Aby wkleić gdzie indziej: dotknij numeru taktu.",
+  "Notes mises dans la gamme.": "Nuty przeniesione do skali."
+}

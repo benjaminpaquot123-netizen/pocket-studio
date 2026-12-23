@@ -56,16 +56,21 @@ chemin: « Refaire un passage », volume réglé pendant | test: C18t02MicroTest
 chemin: Pistes audio, piste vidée | test: C18t02PisteAudioTest#theOtherTakesStayInReachOfAnEmptiedTrack
 chemin: Pistes audio, « Arrêter et garder » | test: C18t02PisteAudioTest#theTakeKeptIsInSight
 chemin: « Refaire un passage », piste à huit prises | test: C18t02HuitPrisesTest#aPassageSungAgainOnAFullTrackSaysWhichTakeGoes
+chemin: Projet rouvert, passage quitté au milieu d'une mesure | test: C18t02MoteurTest#theOldVoiceGoesOnWhereAPassageLeftEarlyStops
+chemin: Mode simple, « Mes pistes », piste supprimée pendant l'enregistrement | test: C18t02MicroTest#aTrackRemovedWhileItRecordsComesBackWithItsTake
 chemin: Pistes audio, la question après une prise finie d'elle-même | test: C18t02PisteAudioTest#theQuestionDoesNotComeBackOnTheNextTake
 
 ## Preuves
 
 - Rouge ce8c2c9e (34 tests, 21 rouges, témoins verts, aucun défaut vert d'emblée), vert f742612e, complété en a476a671.
 - Relecture : trois gênes de plus (boucle trop longue, numéro de prise en double, question qui revient) : rouge 7d520fcf, vert 620a4522 (C18t02TakesTest est dans project-model).
+- Deuxième relecture, deux graves : un passage quitté en route laissait un trou muet ; supprimer une piste qui enregistre depuis le Mode simple perdait la prise : rouge 059b2b19, vert 20918567.
 - Ancien test changé : TakesTest (project-model), qui voulait l'inverse de C18-remix-182 ; la phrase y est citée.
 
 ## Non prouvé, laissé
 
 - C18-remix-110, « Normaliser » pendant qu'un passage est refait (note 88) : ses tests sont verts, mais leur rouge n'a pas été vu sur l'ancien code (ils sont venus après la correction).
-- Hors fiche : `AppRoot.kt:1990`, Mode simple, « Mes pistes » appelle `removeAudioTrack` sans la question de C18-morceau-18. Pas vérifié à l'écran si cette feuille demande elle-même. À trancher par le chef.
+- Mode simple, « Mes pistes » (`AppRoot.kt`, hors fiche) supprime la piste sans poser la question de C18-morceau-18 : la prise est maintenant gardée avant, Annuler ramène les deux. La question elle-même reste à poser là si le chef la veut.
+- Boucle (`once=false`) commencée au milieu d'une mesure et refaite sur sa première mesure : elle s'allonge d'une mesure entière, ses tours suivants s'espacent. Rare (son importé, coupé au début) ; laissé, noté par la relecture.
+- L'avis d'ouverture dit « elle est sur sa piste audio » même quand la prise attend dans « Prises » (pas de texte neuf dans ce lot).
 - Rouges hérités, non réparés : I18nCatalogTest#noTranslationIsLeftUnused (7 clés d'autres lots, aucune d'ici) ; Tour8KeyboardBigFontTest#phone360At200 (C18T-10), seul rouge des 754 tests de la garde transverse.

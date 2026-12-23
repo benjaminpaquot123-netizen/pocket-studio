@@ -12,6 +12,67 @@ namespace ps {
 
 namespace {
 constexpr double kTwoPi = 6.28318530717958647692;
+// songStart_ after a start on a scene of its own, outside the song: no step of the song is known there.
+constexpr int kNoSongStart = std::numeric_limits<int>::min() / 2;
+
+// The song position moves on transport step `step`, `offset` frames into the block: the song began on
+// step `from`, it now begins on step `to`. The Remix's song goes there with it, as the audio tracks laid
+// along the song do. Coming from outside the song (from == kNoSongStart), the app placed its start frame
+// for the part heard (Remix.kt, remixFromStepAlone): the part entered is taken to be that one.
+void moveStems(StemPlayer& stems, int offset, int step, int from, int to, double stepFrames) {
+    if (from == to) return;
+    stems.start(-1, from == kNoSongStart ? std::numeric_limits<double>::quiet_NaN() : static_cast<double>(to) - from, 0.0);
+    stems.start(offset, step, -stepFrames);
+}
+
+// C18T-19: the lane of a waiting hit that is a kick shifted off its step (its pumps wait for it).
+constexpr int kShiftedKick = -1;
+
+// The pumps that follow the kick duck `offset` frames into the next block. Not Mixer::sidechainEvent:
+// that one is a step, which the live effects count.
+void kickPumps(const Mixer& mixer, int offset) {
+    for (int ch = 0; ch < Mixer::kChannels; ++ch) {
+        for (int k = 0; k < Mixer::kInserts; ++k) {
+            // The engine's own mixer, on its thread; the accessor is only read-only for the others.
+            const_cast<InsertSlot&>(mixer.insert(ch, k)).sidechain(offset, true, false);
+        }
+    }
+}
+
+// C18T-19: a track switched off (deleted) is heard this much longer, fading out; then its voices are
+// dropped. Two sources can only be let go, not dropped (Plaits, a General MIDI instrument): they are
+// played out unheard, kRemovedDrainSpeed times faster, so that the track given back starts silent.
+// While a track is off, its first layerTail_ holds what is left of that for the track and its layers:
+// minus the frames, the fade first.
+constexpr float kRemovedFadeMs = 10.0f;
+constexpr int kRemovedDrainSeconds = 20;
+constexpr int kRemovedDrainSpeed = 4;
+// layerTail_ of a track just silenced and not rendered since: switched off and on again in the same block (a
+// song load may do it many times), it has nothing to fade and nothing to drop. That work is not free.
+constexpr int kStillSilent = -1;
+
+int removedFade(int sampleRate) { return std::max(1, static_cast<int>(kRemovedFadeMs * 0.001f * static_cast<float>(sampleRate))); }
+
+// Every voice stops at once, the settings and the sounds loaded stay. Audio thread: no allocation.
+void silenceSound(InstrumentTrack& t, int sampleRate) {
+    t.allNotesOff();
+    t.synth.noteOff(-1, -1);  // drops the voices (see Synth::noteOff)
+    t.sampled.prepare(sampleRate);
+    t.multi.prepare(sampleRate);
+    t.bass808.prepare(sampleRate);
+}
+
+// The rest of a sound that can only be let go, played into `scratch`. False: nothing is left of it.
+bool drainSound(InstrumentTrack& t, float* scratch, int numFrames) {
+    float peak = 0.0f;
+    for (int pass = 0; pass < kRemovedDrainSpeed; ++pass) {
+        std::fill(scratch, scratch + numFrames, 0.0f);
+        t.plaits.render(scratch, numFrames);
+        t.instrument.render(scratch, numFrames);
+        for (int i = 0; i < numFrames; ++i) peak = std::max(peak, std::fabs(scratch[i]));
+    }
+    return t.plaits.activeVoices() > 0 || peak > 1e-6f;
+}
 
 }  // namespace
 
@@ -108,7 +169,7 @@ void Engine::applyCommand(const Command& command) {
                 // b < 0: a scene played on its own, outside the song (song automation and song
                 // clips wait for the song).
                 inSong_ = command.b >= 0;
-                songStart_ = -std::max(0, command.b);
+                songStart_ = inSong_ ? -command.b : kNoSongStart;
                 songRestart_ = false;
                 // Every slot counts from the first step (a song part carrying on: from where it was,
                 // SetSlotOffset); launches armed while stopped fire on it.
@@ -254,7 +315,8 @@ void Engine::applyCommand(const Command& command) {
             if (param == LayerGain) mixer_.setLayerGain(ch, command.value);
             else if (param == LayerThrough) mixer_.setLayerThrough(ch, command.value > 0.5f);
             else t.setLayer(layer, param, command.value);
-            if (param == InstrumentTrack::LayerOn && command.value > 0.5f) {
+            // (A track that is off keeps its fade there: renderLayers sets it when the track is back.)
+            if (param == InstrumentTrack::LayerOn && command.value > 0.5f && t.on) {
                 layerTail_[static_cast<size_t>(track * kLayers + layer)] = static_cast<int>(kLayerTailSeconds * static_cast<float>(sampleRate_));
             }
             break;
@@ -323,12 +385,25 @@ void Engine::applyCommand(const Command& command) {
         case CommandType::SetTrackOn:
             if (command.a > 0 && command.a < kTracks) {
                 auto& t = tracks_[static_cast<size_t>(command.a)];
+                const bool was = t.on;
                 t.on = command.value > 0.5f;
+                int* tails = &layerTail_[static_cast<size_t>(command.a * kLayers)];
                 if (!t.on) {
                     t.notes.stop(t);
                     t.notes.setCount(0);
                     t.staged.count = 0;
                     t.allNotesOff();
+                    // C18T-19: what sounds fades out instead of stopping dead (renderLayers).
+                    if (was && tails[0] != kStillSilent) tails[0] = -(removedFade(sampleRate_) + kRemovedDrainSeconds * sampleRate_);
+                } else if (!was && tails[0] != kStillSilent) {
+                    // C18T-19: given back (undo): nothing of what it played before comes along.
+                    silenceSound(t, sampleRate_);
+                    for (int j = 0; j < kLayers; ++j) {
+                        // A layer at 0 was dropped with the track's fade, or had ended before it.
+                        if (tails[j] != 0) silenceSound((*layers_)[static_cast<size_t>(command.a * kLayers + j)], sampleRate_);
+                        tails[j] = 0;
+                    }
+                    tails[0] = kStillSilent;
                 }
             }
             break;
@@ -913,6 +988,7 @@ void Engine::onStep(int offset, int step) {
     if (markQuantum_ > 0 && step % markQuantum_ == 0) {
         const int start = step - markSongStep_;
         if (start != songStart_ || !inSong_) audio_.songJump();
+        moveStems(stems_, offset, step, songStart_, start, sequencer_.samplesPerStep());
         songStart_ = start;
         inSong_ = true;
         markQuantum_ = 0;
@@ -972,7 +1048,8 @@ void Engine::onStep(int offset, int step) {
     // Sidechain pumps follow the kick lane (pad 1) or every quarter note.
     // (the kick lane on its own loop when it has one, and only a hit that plays this pass).
     const int kickStep = laneStepOf(laneSteps_, 0, drumsLocal, patternSteps_);
-    const bool kick = pattern_[0][kickStep] > 0.0f && chancePlays(chanceSeed_, 0, chanceKey, skip_[0][kickStep]);
+    // A kick shifted off its step ducks when it is heard: playRolls does it (C18T-19).
+    const bool kick = pattern_[0][kickStep] > 0.0f && stepExtra_[0][kickStep].offset == 0 && chancePlays(chanceSeed_, 0, chanceKey, skip_[0][kickStep]);
     mixer_.sidechainEvent(offset, kick, onBeat, step, bar);
     currentStep_.store(patternStep, std::memory_order_relaxed);
     absoluteStep_.store(local, std::memory_order_relaxed);
@@ -1068,7 +1145,8 @@ void Engine::queueStepHits(int lane, int patternStep, int64_t base, int step, bo
             default: velocity = v * std::pow(0.85f, static_cast<float>(k)); break;
         }
         const double at = base + offsetFrames + k * every + ((k & 1) != 0 ? shuffle : 0.0);
-        rolls_[static_cast<size_t>(rollCount_++)] = {lane, std::max(velocity, 0.01f), static_cast<int64_t>(std::llround(at)), pan, pitch, glide};
+        const bool shiftedKick = lane == 0 && k == 0 && x.offset != 0;
+        rolls_[static_cast<size_t>(rollCount_++)] = {shiftedKick ? kShiftedKick : lane, std::max(velocity, 0.01f), static_cast<int64_t>(std::llround(at)), pan, pitch, glide};
     }
 }
 
@@ -1162,7 +1240,12 @@ void Engine::playRolls(int numFrames) {
         PendingHit h = rolls_[static_cast<size_t>(i)];
         if (h.at < numFrames) {
             // A hit due before this block (an early hit the start could not foresee): at once.
-            hitLane(h.lane, h.velocity, static_cast<int>(std::max<int64_t>(0, h.at)), h.pan, h.pitch, h.glide);
+            const int at = static_cast<int>(std::max<int64_t>(0, h.at));
+            if (h.lane == kShiftedKick) {
+                h.lane = 0;
+                kickPumps(mixer_, at);
+            }
+            hitLane(h.lane, h.velocity, at, h.pan, h.pitch, h.glide);
         } else {
             h.at -= numFrames;
             rolls_[static_cast<size_t>(kept++)] = h;
@@ -1222,6 +1305,7 @@ void Engine::swapScene(int step, int offset) {
         // clips pick up there.
         const int start = step - songRestartAt_;
         if (start != songStart_ || !inSong_) audio_.songJump();
+        moveStems(stems_, offset, step, songStart_, start, sequencer_.samplesPerStep());
         songStart_ = start;
         inSong_ = true;
     } else if (leaveSong_) {
@@ -1501,14 +1585,51 @@ void Engine::renderLayers(const float** channels, const float** rights, int numF
     const int fade = std::max(1, static_cast<int>(kLayerFadeMs * 0.001f * static_cast<float>(sampleRate_)));
     for (int k = 0; k < kTracks; ++k) {
         auto& t = tracks_[static_cast<size_t>(k)];
+        if (!t.on) {
+            // Just switched off: the track and its layers fade out, then their voices are dropped.
+            int& tail = layerTail_[static_cast<size_t>(k * kLayers)];
+            if (tail >= kStillSilent) {
+                std::fill_n(&tail, kLayers, 0);
+                continue;
+            }
+            const int fadeLeft = -tail - kRemovedDrainSeconds * sampleRate_;
+            const float fadeFrames = static_cast<float>(removedFade(sampleRate_));
+            bool rest = false;
+            for (int j = -1; j < kLayers; ++j) {
+                const auto i = static_cast<size_t>(k * kLayers + std::max(0, j));
+                if (j > 0 && layerTail_[i] <= 0) continue;  // not heard when the track went: nothing to fade
+                auto& sound = j < 0 ? t : (*layers_)[i];
+                float* left = j < 0 ? trackBuf_[static_cast<size_t>(k)].data() : (*layerL_)[i].data();
+                float* right = j < 0 ? trackBufR_[static_cast<size_t>(k)].data() : (*layerR_)[i].data();
+                if (fadeLeft <= 0) {
+                    rest = drainSound(sound, left, numFrames) || rest;
+                    continue;
+                }
+                std::fill(left, left + numFrames, 0.0f);
+                const bool stereo = sound.render(left, right, numFrames);
+                for (int f = 0; f < numFrames; ++f) {
+                    const float g = std::max(0.0f, static_cast<float>(fadeLeft - f) / fadeFrames);
+                    left[f] *= g;
+                    if (stereo) right[f] *= g;
+                }
+                const int ch = j < 0 ? trackChannel(k) : Mixer::layerChannel(k, j);
+                channels[ch] = left;
+                rights[ch] = stereo ? right : nullptr;
+                if (fadeLeft <= numFrames) {
+                    silenceSound(sound, sampleRate_);
+                    // Plaits' own release would hold a rest for seconds: at its shortest (the app sends
+                    // every setting again with a track given back).
+                    sound.plaits.setParam(PlaitsSynth::Release, 0.0f);
+                }
+            }
+            tail = fadeLeft > 0 || rest ? std::min(0, tail + (fadeLeft > 0 ? numFrames : kRemovedDrainSpeed * numFrames)) : 0;
+            continue;
+        }
         for (int j = 0; j < kLayers; ++j) {
             const auto i = static_cast<size_t>(k * kLayers + j);
             int& tail = layerTail_[i];
-            if (!t.on) {
-                tail = 0;
-                continue;
-            }
             const bool on = t.layers[static_cast<size_t>(j)].on;
+            tail = std::max(tail, 0);  // kStillSilent: from here on it may sound
             if (on) tail = std::max(tail, static_cast<int>(kLayerTailSeconds * static_cast<float>(sampleRate_)));
             if (tail <= 0) continue;
             auto& l = (*layers_)[i];

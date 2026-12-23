@@ -1029,7 +1029,7 @@ void Engine::onStep(int offset, int step) {
     for (int k = 0; k < kTracks; ++k) {
         auto& t = tracks_[static_cast<size_t>(k)];
         if (t.on) t.notes.onStep(offset, localOf(kSlotInst + k, step), sequencer_.samplesPerStep(), sequencer_.swing());
-        t.arpSync(offset, step, sequencer_.samplesPerStep());
+        t.arpSync(offset, step, sequencer_.samplesPerStep(), sequencer_.swing());
         // The synth's slow cycle (CycleBars) counts the song's bars (the transport's outside the song).
         if (t.on) t.synth.syncCycle(songStep >= 0 ? songStep : step, offset, bar);
         for (int j = 0; t.on && j < kLayers; ++j) {
@@ -1685,7 +1685,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         // The tempo-locked filter sweep follows the beat (a plain store when the tempo is unchanged).
         t.synth.setBeatFrames(sequencer_.samplesPerStep() * 4.0);
         t.notes.advance(numFrames, t);
-        t.arpAdvance(numFrames, sequencer_.samplesPerStep());
+        t.arpAdvance(numFrames, sequencer_.samplesPerStep(), sequencer_.running());
     }
     metronome_.render(direct, numFrames);
     const float* channels[Mixer::kChannels] = {drums, acid, nullptr, stemsL};

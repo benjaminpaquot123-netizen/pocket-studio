@@ -86,15 +86,20 @@ object NoteEdits {
         }
     }
 
-    /** Small random nudges of timing (±[ticks]) and strength (±[velocity]): a human feel. */
-    fun humanize(clip: NoteClip, selection: Set<Note>, random: Random = Random.Default, ticks: Int = 3, velocity: Float = 0.08f): Result =
-        replace(clip, selection) { n ->
+    /**
+     * Small random nudges of timing (±[ticks]) and strength (±[velocity]): a human feel. Notes that start
+     * together move together: a chord stays one for the arpeggio and the strum (lot C18T-61, C18-rythme-208).
+     */
+    fun humanize(clip: NoteClip, selection: Set<Note>, random: Random = Random.Default, ticks: Int = 3, velocity: Float = 0.08f): Result {
+        val nudges = HashMap<Int, Int>()
+        return replace(clip, selection) { n ->
             n.copy(
-                start = (n.start + random.nextInt(-ticks, ticks + 1)).coerceIn(0, clip.ticks - 1),
+                start = (n.start + nudges.getOrPut(n.start) { random.nextInt(-ticks, ticks + 1) }).coerceIn(0, clip.ticks - 1),
                 played = null,
                 velocity = (n.velocity + (random.nextFloat() * 2 - 1) * velocity).coerceIn(0.05f, 1f),
             )
         }
+    }
 
     /** A copy of the selection right after it (aligned on the bar when it spans whole bars). */
     fun duplicate(clip: NoteClip, selection: Set<Note>): Result {
@@ -102,12 +107,24 @@ object NoteEdits {
         val first = selection.minOf { it.start }
         val end = selection.maxOf { it.end }
         val span = roundUp(end - first, NoteClip.TICKS_PER_STEP)
+        return laid(clip, selection.map { it.copy(start = it.start + span, played = null) })
+    }
+
+    /**
+     * [added] put in [clip] and chosen. [Result.dropped] counts those that found no place: past the loop's end, or a
+     * clip full of notes. One that falls on a note already there (same start, same pitch) becomes one with it and
+     * needs no place: it is not lost (lot C18T-61, C18-rythme-157).
+     */
+    private fun laid(clip: NoteClip, added: List<Note>): Result {
+        val there = clip.notes.mapTo(HashSet()) { it.start to it.pitch }
         // Never more than the clip can take: past it the clean-up would drop other notes, not these.
-        val copies = selection.map { it.copy(start = it.start + span, played = null) }.filter { it.start < clip.ticks }
-            .sortedWith(compareBy({ it.start }, { it.pitch })).take(clip.room)
-        val next = clip.copy(notes = clip.notes + copies).sanitized()
-        val kept = copies.filter { it in next.notes }.toSet()
-        return Result(next, kept, selection.size - kept.size)
+        var room = clip.room
+        val fit = added.filter { it.start < clip.ticks }.sortedWith(compareBy({ it.start }, { it.pitch }))
+            .filter { (it.start to it.pitch) in there || room-- > 0 }
+        if (fit.isEmpty()) return Result(clip, emptySet(), added.size)
+        val next = clip.copy(notes = clip.notes + fit).sanitized()
+        val spots = fit.mapTo(HashSet()) { it.start to it.pitch }
+        return Result(next, next.notes.filter { (it.start to it.pitch) in spots }.toSet(), added.size - fit.size)
     }
 
     /** The selection as a clipboard: notes relative to the first start. */
@@ -120,30 +137,24 @@ object NoteEdits {
      * Pastes [clipboard] at [at] ticks; the pasted notes become the selection. What starts past the
      * loop's end is not pasted: [Result.dropped] counts it (the screen asks for a longer loop).
      */
-    fun paste(clip: NoteClip, clipboard: List<Note>, at: Int): Result {
-        // Never more than the clip can take: past it the clean-up would drop other notes, not these.
-        val pasted = clipboard.map { it.copy(start = at.coerceAtLeast(0) + it.start) }.filter { it.start < clip.ticks }
-            .sortedWith(compareBy({ it.start }, { it.pitch })).take(clip.room)
-        if (pasted.isEmpty()) return Result(clip, emptySet(), clipboard.size)
-        val next = clip.copy(notes = clip.notes + pasted).sanitized()
-        val kept = pasted.filter { it in next.notes }.toSet()
-        return Result(next, kept, clipboard.size - kept.size)
-    }
+    fun paste(clip: NoteClip, clipboard: List<Note>, at: Int): Result =
+        laid(clip, clipboard.map { it.copy(start = at.coerceAtLeast(0) + it.start) })
 
     fun delete(clip: NoteClip, selection: Set<Note>): Result = Result(clip.copy(notes = clip.notes - selection), emptySet())
 
     /**
      * Phase 37: [selection] as a [NoteClipboard] shared by every track and part: each note's place
      * from the start of the first bar it touches ([barTicks] long), so a paste on a bar keeps where
-     * the notes fall in it.
+     * the notes fall in it. Its bars are the ones its notes start in: a last note ringing on past the
+     * bar line does not make one more (lot C18T-61, C18-rythme-156).
      */
     fun toClipboard(selection: Set<Note>, barTicks: Int, from: String = ""): NoteClipboard? {
         if (selection.isEmpty() || barTicks <= 0) return null
         val firstBar = selection.minOf { it.start } / barTicks
         val origin = firstBar * barTicks
-        val end = selection.maxOf { it.end }
+        val last = selection.maxOf { it.start }
         val notes = selection.map { it.copy(start = it.start - origin, played = null) }.sortedWith(compareBy({ it.start }, { it.pitch }))
-        return NoteClipboard(notes, ((end - origin + barTicks - 1) / barTicks).coerceAtLeast(1), firstBar, from)
+        return NoteClipboard(notes, (last - origin) / barTicks + 1, firstBar, from)
     }
 
     /** The notes starting in bar [bar] ([barTicks] long) of [clip]. */

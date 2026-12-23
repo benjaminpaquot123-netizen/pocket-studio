@@ -267,12 +267,14 @@ class GuideViewModel(
             com.pocketstudio.model.guide.GuideAction.PLAY -> _opens.tryEmit(GuideOpen(PLAY, option.action.name))
         }
         // C18T-08 (C18-tuto-07): touched twice, a choice is made once: the second touch is let go while the first is
-        // worked out, then until the card shown is no longer the one it was made on ([doneOn]).
+        // worked out, then until the card shown is no longer the one it was made on, or the choice is undone ([doneOn]).
         val key = "$cardId/$optionId"
-        if (doneOn?.let { it.first == key && it.second === report } == true) return
+        if (doneOn?.let { it.key == key && it.on === report && it.mark == markOf(cardId) } == true) return
         if (!pending.add(key)) return
         if (option.action.needsMeasure && measurer != null) {
             if (!canMeasure()) {
+                // Not made: the same choice is taken once the take is over.
+                pending.remove(key)
                 _notices.tryEmit(tr("Le Guide écoutera le morceau après la prise."))
                 return
             }
@@ -295,15 +297,21 @@ class GuideViewModel(
     /** The choices (« card/option ») being worked out: a second touch on one is let go. */
     private val pending: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
 
-    /** The last choice made, with the report whose card it was made on: until the next one, the screen still offers it. */
-    private var doneOn: Pair<String, GuideReport?>? = null
+    /** A choice made ([key]) on a card of the report [on], and what the song said of that card right after ([markOf]). */
+    private class Done(val key: String, val on: GuideReport?, val mark: Any)
+
+    /** The last choice made: until the next report, the screen still offers it. */
+    private var doneOn: Done? = null
+
+    /** What the song says of [cardId]: its status and its changes in place. « Annuler », the card's or the app's, moves it. */
+    private fun markOf(cardId: String): Any = session.project.value.guide.let { g -> g.statusOf(cardId) to g.history.filter { it.card == cardId && !it.reverted }.map { it.id } }
 
     /** Option [optionId] of [cardId] written in the song; the song changed under it: said, never dropped (C18-tuto-06). */
     private fun write(cardId: String, optionId: String, done: String, after: (suspend () -> Unit)? = null): Job =
         editing(
             cardId, "apply:$optionId",
             after = {
-                doneOn = "$cardId/$optionId" to report
+                doneOn = Done("$cardId/$optionId", report, markOf(cardId))
                 after?.invoke()
             },
             done = done, overtaken = { _notices.tryEmit(changedWords()) },

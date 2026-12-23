@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.AudioTrack
+import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.PadSample
@@ -119,9 +120,9 @@ class C18t08GuideNavTest {
         assertEquals(GuideStatus.DONE_ELSEWHERE, beatStatus(live))
         val audio = Project().copy(audioTracks = listOf(AudioTrack(0, "Audio 1", clip = AudioClip("a.wav", "Batterie A song", seconds = 8.0))))
         assertEquals(GuideStatus.DONE_ELSEWHERE, beatStatus(audio))
-        val strip = AudioTrack.mixerChannel(0)
-        val muted = audio.copy(mixer = audio.mixer.copy(channels = audio.mixer.channels.mapIndexed { i, c -> if (i == strip) c.copy(mute = true) else c }))
-        assertEquals("the audio track is muted", GuideStatus.TODO, beatStatus(muted))
+        fun Project.muted(strip: Int) = copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == strip) c.copy(mute = true) else c }))
+        assertEquals("the audio track is muted", GuideStatus.TODO, beatStatus(audio.muted(AudioTrack.mixerChannel(0))))
+        assertEquals("the remix's strip is muted", GuideStatus.TODO, beatStatus(live.muted(LiveSlots.REMIX_CHANNEL)))
     }
 
     /** No drums heard (the remix's are muted, or another part plays alone), or no remix: the rhythm is still to lay. */

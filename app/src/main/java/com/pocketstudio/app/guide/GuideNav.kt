@@ -175,19 +175,23 @@ object GuideNav {
         com.pocketstudio.model.StarterWizard.SUB_DROP_TRACK, com.pocketstudio.model.StarterWizard.TEXTURE_TRACK,
     )
 
-    /** The instrument tracks that play, but the effects' ([FX_NAMES]): id, French name, notes of every scene. */
-    private fun playing(project: Project): List<Triple<Int, String, List<Note>>> {
+    /** A track that plays: its French name, its notes in each scene. */
+    private class Playing(val id: Int, val name: String, val scenes: List<List<Note>>) {
+        val notes: List<Note> = scenes.flatten()
+
+        /** Mostly several notes at once: chords, not a tune (scene by scene: the same tune in two scenes is not played at once). */
+        val chords: Boolean get() = notes.size > 2 * scenes.sumOf { s -> s.map { it.start }.distinct().size } - 1
+    }
+
+    /** The instrument tracks that play, but the effects' ([FX_NAMES]). */
+    private fun playing(project: Project): List<Playing> {
         val scenes = project.allScenes
         return project.instrumentTracks.map { t ->
-            val notes = scenes.flatMap { s -> (if (t.id == 0) s.synthNotes else s.trackNotes[t.id])?.notes.orEmpty() }
-            Triple(t.id, DefaultNames.french(t.name) ?: t.name, notes)
-        }.filter { it.third.isNotEmpty() && it.second !in FX_NAMES }
+            Playing(t.id, DefaultNames.french(t.name) ?: t.name, scenes.map { s -> (if (t.id == 0) s.synthNotes else s.trackNotes[t.id])?.notes.orEmpty() })
+        }.filter { it.notes.isNotEmpty() && it.name !in FX_NAMES }
     }
 
     private fun median(notes: List<Note>) = notes.map { it.pitch }.sorted()[notes.size / 2]
-
-    /** Mostly several notes at once: chords, not a tune. */
-    private fun chords(notes: List<Note>): Boolean = notes.size > 2 * notes.map { it.start }.distinct().size - 1
 
     /**
      * The track « Le son de la mélodie » opens (« Ton morceau est prêt », « Change un son »): the
@@ -197,9 +201,9 @@ object GuideNav {
      */
     fun mainTrackOf(project: Project): Int? {
         val tracks = playing(project)
-        tracks.firstOrNull { it.second in TUNE_NAMES }?.let { return it.first }
-        return tracks.filter { (_, name, notes) -> !TrackRoles.isPadName(name) && !TrackRoles.isBassName(name) && median(notes) >= BASS_BELOW && !chords(notes) }
-            .maxByOrNull { median(it.third) }?.first
+        tracks.firstOrNull { it.name in TUNE_NAMES }?.let { return it.id }
+        return tracks.filter { !TrackRoles.isPadName(it.name) && !TrackRoles.isBassName(it.name) && median(it.notes) >= BASS_BELOW && !it.chords }
+            .maxByOrNull { median(it.notes) }?.id
     }
 
     /** A melody plays: a track's ([mainTrackOf]), or the 303's line (the acid styles' tune). */
@@ -209,7 +213,7 @@ object GuideNav {
     private fun recordTrackOf(p: Project): Int {
         mainTrackOf(p)?.let { return it }
         val tracks = playing(p)
-        return (tracks.filter { median(it.third) >= BASS_BELOW }.maxByOrNull { median(it.third) } ?: tracks.maxByOrNull { it.third.size })?.first
+        return (tracks.filter { median(it.notes) >= BASS_BELOW }.maxByOrNull { median(it.notes) } ?: tracks.maxByOrNull { it.notes.size })?.id
             ?: p.instrumentTracks.firstOrNull()?.id ?: 0
     }
 

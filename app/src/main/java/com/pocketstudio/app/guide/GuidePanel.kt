@@ -348,7 +348,8 @@ fun GuidePanel(
         // the card gives it (« ↓ La suite » brings its rest up): the page above was left a 30 dp slit.
         val short = height != null && height < SHORT_PANEL
         val ways = if (!short) 0 else outside.indexOfFirst { it.layoutId == WAYS_OUT_ID }.let { if (it < 0) 0 else others[it].height }
-        val wanted = if (height != null) height.roundToPx() - bar - ways else room
+        // In large text the ways out alone would take nearly all of it: the card keeps [CARD_MIN], the panel grows by what is missing.
+        val wanted = if (height != null) (height.roundToPx() - bar - ways).coerceAtLeast(CARD_MIN.roundToPx()) else room
         val scroll = measurables.first { it.layoutId == SCROLL_ID }
         // Unbounded and no height asked (never so today): the scroll part takes its own height rather than an infinite one.
         val scrollHeight = if (wanted == Int.MAX_VALUE) scroll.maxIntrinsicHeight(constraints.maxWidth)
@@ -373,6 +374,9 @@ private const val WAYS_OUT_ID = "guide_ways_out"
 
 /** A panel lower than this stands on a low screen (AppRoot's guidePanelHeightDp: 200 dp on 600 dp, 264 dp on a 780 dp phone). */
 private val SHORT_PANEL = 240.dp
+
+/** The least height a card is read and scrolled in: two lines of a text 200 % and its margins. */
+private val CARD_MIN = 100.dp
 
 /** The screen's width (dp) from which the card's small actions stand on their own line under the scroll (SEA-62). */
 private const val ACTIONS_APART_FROM_WIDTH = 440

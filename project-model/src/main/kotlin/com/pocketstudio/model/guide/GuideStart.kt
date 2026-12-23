@@ -1,6 +1,8 @@
 package com.pocketstudio.model.guide
 
+import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.allScenes
@@ -108,14 +110,15 @@ object GuideStart {
 
     /**
      * C18T-08 (V1-067: « Pose un rythme » asked of a finished remix): the remixed song's own drums are heard (its
-     * drum stem on, or a passage of it in the Live grid), or an audio track holds a separated song's drums.
+     * drum stem on, or a passage of it in the Live grid), or an audio track holds a separated song's drums; not when their strip of the mixer is muted.
      */
     private fun songDrums(p: Project): Boolean {
+        fun muted(strip: Int) = p.mixer.channels.getOrNull(strip)?.mute == true
         val stem = p.remix.stems.getOrNull(DRUMS_STEM)
-        val heard = stem != null && !stem.mute && stem.volume > 0f && (stem.solo || p.remix.stems.none { it.solo })
+        val heard = !muted(LiveSlots.REMIX_CHANNEL) && stem != null && !stem.mute && stem.volume > 0f && (stem.solo || p.remix.stems.none { it.solo })
         if (heard && p.remix.setId != null && stem?.clips?.isEmpty() != true) return true
         if (heard && p.remix.cells.any { it.stem == DRUMS_STEM || it.stem == RemixCell.WHOLE }) return true
-        return p.audioTracks.any { t -> t.clip?.let { c -> listOf(t.name, c.name).any { (DefaultNames.french(it) ?: it).startsWith("Batterie ") } } == true }
+        return p.audioTracks.any { t -> !muted(AudioTrack.mixerChannel(t.id)) && t.clip?.let { c -> listOf(t.name, c.name).any { (DefaultNames.french(it) ?: it).startsWith("Batterie ") } } == true }
     }
 
     private fun noted(p: Project): List<Pair<String, List<Int>>> {

@@ -126,9 +126,28 @@ Chaque tête ci-dessous a une relecture neuve à « 0 bloquant, 0 grave » ; les
 | barre-prise | `e6c317c163d3e968d7abb659282b225a110008ec` | relecture à jour |
 
 - **restes-b** : fusionne la tête du paquet et `eq/rep-t17-padlive-2` jusqu'à `385175ad02` (noms des pads entiers en gros texte).
-- **t17-sons** : la phrase japonaise livrée finit par ce que `RepRestesATextsTest` interdit (« à télécharger un jour »). C'est un
-  défaut du texte de l'appli, pas du test : sans le mot du chef, ce lot se décroche (aucun lot du train n'est posé dessus).
-- **c18t-92** : fini, mais posé sur des lots absents du train : non pris.
+- **t17-sons** : la phrase japonaise livrée finissait par ce que `RepRestesATextsTest` interdit (« à télécharger un jour »). Corrigé sur
+  la branche du lot avec l'accord du chef, test rouge puis vert. c18t-10, tuto-4 et tuto-5 sont posés dessus : il ne pouvait pas se décrocher.
+- **c18t-92** : attend le train suivant. Seule sa réparation de T17-24 (`SynthScreen.kt`) est reprise, sur `eq/rep-t17-mix`.
+
+## Où en est la porte (2026-12-23, 15 h UTC)
+
+Entrés, tête `beda727472` : banc-restes, banc-restes-2, banc-traces, banc-partage, approot, t17-retour, restes-b (`29c5d86971`),
+t17-mix (première passe, `b421c73fa7`), t17-annuler, v1-graves, t17-liste, t17-feuilles, t17-sons (`7f70cee3bd`), tuto-4, tuto-5.
+
+En attente, dans cet ordre, chacun relu à « 0 bloquant, 0 grave » :
+
+| Zone | Tête | Ce qui la retient |
+|---|---|---|
+| rep banc-lots | à venir | lot ouvert par le chef : `lots-ouverts.sh` prend le même patch recopié pour deux lots ouverts |
+| c18t 01 | `e012ad25f9ee4520dabdeef550d3966fd72cf87a` | seul refus : « deux lots ouverts », `I18n.kt`, avec c18t-02 |
+| c18t 10 | `af30e0ef0d922516cc7f9026fafcfcc879be9548` | le même ; ses deux autres refus viennent de l'absence de 01 |
+| rep t17-mix, seconde passe | `dc4f0d61d1946731c2a5d8ab391259248fe17c2f` | après c18t-10, jamais avant : sans lui, `phone360At200` est rouge |
+| rep barre-prise | `e6c317c163d3e968d7abb659282b225a110008ec` | après c18t-10 |
+
+Joué sur t17-mix posé sur c18t-10, c18t-01 et cette tête : 122 tests de l'appli, 0 rouge, 1 sauté ; 30 de `:project-model`, 1 rouge
+(`noTranslationIsLeftUnused`, huit clés orphelines que la purge enlève). Tant que cette seconde passe n'est pas entrée,
+`myFirstNoteMovesNoKeyInBigText` reste rouge sur la tête du paquet.
 
 ## Fusion à la main (la seule)
 

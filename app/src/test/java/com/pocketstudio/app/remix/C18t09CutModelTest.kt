@@ -2,6 +2,7 @@ package com.pocketstudio.app.remix
 
 import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.CutPiece
+import com.pocketstudio.model.CutMagnet
 import com.pocketstudio.model.Cuts
 import com.pocketstudio.model.SongCuts
 import com.pocketstudio.model.StemCuts
@@ -148,5 +149,58 @@ class C18t09CutModelTest {
         assertTrue(m.applyAuto(AutoCut.Attacks, from, 10 * oneBeat, listOf(from until 10 * oneBeat)))
         assertEquals(from, m.pieces[0].end)
         assertFalse("${m.pieces[0]}", m.pieces[0].loop)
+    }
+
+    @Test
+    fun aBarLoopedAmongOtherBarsKeepsItsFourBeatsAtAnyTempo() {
+        // At 140 BPM a bar's rounded start plus four beats goes one frame past the next bar: still a loop of four beats.
+        for (bpm in listOf(120.0, 123.0, 126.0, 127.0, 132.0, 140.0, 170.0)) {
+            val one = 48_000.0 * 60 / bpm
+            val bars = (0 until 16).map { CutPiece(Math.round(it * 4 * one), Math.round((it + 1) * 4 * one)) }
+            for (i in bars.indices) {
+                val now = Cuts.loopPiece(bars, i, one, 0, bars.last().end)
+                assertTrue("$bpm BPM, bar ${i + 1}: marked as a loop", now[i].loop)
+                assertEquals("$bpm BPM, bar ${i + 1}: four beats", bars[i].frames.toDouble(), now[i].frames.toDouble(), 2.0)
+                assertTrue("$bpm BPM, bar ${i + 1}: over its neighbour", now[i].end <= (bars.getOrNull(i + 1)?.start ?: Long.MAX_VALUE))
+            }
+        }
+    }
+
+    @Test
+    fun aLoopBetweenTwoNeighboursTakesTheLongestPlaceThatFitsIt() {
+        // From 1.6 to 5.6 beats, tight between two pieces: four beats fit from its own start, only two from beat 2.
+        val from = beat * 16 / 10
+        val to = beat * 56 / 10
+        val now = Cuts.loopPiece(listOf(CutPiece(0, from), CutPiece(from, to), CutPiece(to, 8 * beat)), 1, beat.toDouble(), 0, 8 * beat)
+        assertEquals(CutPiece(from, to, loop = true), now[1])
+    }
+
+    private fun oneBar() = CutModel("song", 48_000L * 60, 120.0, 0.0,
+        SongCuts("song", listOf(StemCuts(VOCALS_STEM, listOf(CutPiece(bar, 2 * bar)), auto = "Phrases"))), mode = AutoCut.Phrases)
+        .apply { stem = VOCALS_STEM; magnet = CutMagnet.Bar }
+
+    @Test
+    fun endOnTheBarMagnetInsideABarGoesToABeat() {
+        val m = oneBar().apply { cursor = bar + 28 * oneBeat / 10 }
+        assertTrue("« Fin » 1.2 beats before the end was refused", m.setEnd())
+        assertEquals(CutPiece(bar, bar + 3 * beat), m.pieces[0])
+    }
+
+    @Test
+    fun startOnTheBarMagnetInsideABarGoesToABeat() {
+        val m = oneBar().apply { cursor = bar + 12 * oneBeat / 10 }
+        assertTrue("« Début » 1.2 beats after the start was refused", m.setStart())
+        assertEquals(CutPiece(bar + beat, 2 * bar), m.pieces[0])
+    }
+
+    @Test
+    fun aHitShorterThanHalfABeatCanStillBeCut() {
+        val hit = beat * 4 / 10
+        val m = CutModel("song", 48_000L * 60, 120.0, 0.0,
+            SongCuts("song", listOf(StemCuts(VOCALS_STEM, listOf(CutPiece(0, hit)), auto = "Phrases"))), mode = AutoCut.Phrases)
+        m.stem = VOCALS_STEM
+        m.cursor = hit / 2
+        assertTrue("no place in the hit could be cut", m.cutHere())
+        assertEquals(2, m.pieces.size)
     }
 }

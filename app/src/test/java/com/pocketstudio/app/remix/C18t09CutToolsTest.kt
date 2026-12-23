@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -27,7 +28,7 @@ import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * Lot C18T-09, « Découper la chanson »: what the tools do on screen, and what they say when they cannot. The red tests come
- * from the zone remix of CHERCHE-18 (Cherche18RemixOutilsTest, Cherche18RemixPlafondTest); V1-158 is written here.
+ * from the zone remix of CHERCHE-18 (Cherche18RemixOutilsTest, Cherche18RemixPlafondTest).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -217,5 +218,96 @@ class C18t09CutToolsTest {
         compose.runOnIdle { model.applyAuto(AutoCut.Attacks, 0L, 8 * bar, fine) }
         compose.waitForIdle()
         assertTrue("the song's last pieces went: it ends at bar ${model.pieces.last().end / bar}, not 60", model.pieces.last().end == 60 * bar || said())
+    }
+
+    private fun says(text: String) = compose.onAllNodesWithText(text, substring = true, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    /** The voice full (64 pieces), the drums already cut in four. */
+    private fun fullVoice(): CutModel {
+        val cuts = SongCuts("song", listOf(
+            StemCuts(VOCALS_STEM, (0 until 64).map { CutPiece(it * beat, (it + 1) * beat) }, auto = "Phrases"),
+            StemCuts(0, (0 until 4).map { CutPiece(it * bar, (it + 1) * bar) }, auto = "Attacks"),
+        ))
+        val model = CutTestKit.model(cuts)
+        show(CutTestKit.Board(cuts), model)
+        compose.runOnIdle { model.cursor = 2 * bar + beat / 2 }
+        compose.onNodeWithTag("cut_here").performClick()
+        compose.waitForIdle()
+        assertTrue("« Couper ici » on a full track says so", says("a déjà 64 bouts"))
+        return model
+    }
+
+    @Test
+    fun whatAToolSaidOfTheVoiceLeavesWithTheVoice() {
+        fullVoice()
+        compose.onNodeWithTag("cut_stem_0").performClick()
+        compose.waitForIdle()
+        assertTrue("« 64 bouts » is still said over the drums, which have four", !says("a déjà 64 bouts"))
+    }
+
+    @Test
+    fun whatAToolSaidOfThePiecesLeavesWithThem() {
+        fullVoice()
+        compose.onNodeWithTag("cut_auto").performClick()
+        compose.onNodeWithTag("cut_auto_${AutoCut.Selection.ordinal}").performClick()
+        compose.waitForIdle()
+        assertTrue("« 64 bouts » is still said in « Un bout »", !says("a déjà 64 bouts"))
+    }
+
+    @Test
+    fun undoThatGoesBackToTheVoiceStopsTheDrumsSound() {
+        val cuts = SongCuts("song", listOf(
+            StemCuts(VOCALS_STEM, (0 until 4).map { CutPiece(it * bar, (it + 1) * bar) }, auto = "Phrases"),
+            StemCuts(0, listOf(CutPiece(0, 4 * bar)), auto = "Attacks"),
+        ))
+        val board = CutTestKit.Board(cuts)
+        val model = CutTestKit.model(cuts)
+        show(board, model)
+        compose.runOnIdle { model.cursor = 2 * beat }
+        compose.onNodeWithTag("cut_here").performClick()
+        compose.onNodeWithTag("cut_stem_0").performClick()
+        compose.waitForIdle()
+        val before = board.stops
+        compose.onNodeWithTag("cut_undo").performClick()
+        compose.waitForIdle()
+        assertEquals(VOCALS_STEM, model.stem)
+        assertTrue("the drums go on playing over the voice", board.stops > before)
+    }
+
+    @Test
+    fun startAndEndTooNearTheOtherEdgeSayWhy() {
+        for ((tool, at) in listOf("cut_start" to 4 * beat - 3_000, "cut_end" to 3_000L)) {
+            val cuts = phrase(CutPiece(0, 4 * beat))
+            val m = CutTestKit.model(cuts).apply { cursor = at }
+            if (tool == "cut_start") assertTrue(!m.setStart()) else assertTrue(!m.setEnd())
+            assertEquals(CutRefusal.Edge, m.refused)
+        }
+        val cuts = phrase(CutPiece(0, 4 * beat))
+        val model = CutTestKit.model(cuts)
+        show(CutTestKit.Board(cuts), model)
+        for ((tool, at) in listOf("cut_start" to 4 * beat - 3_000, "cut_end" to 3_000L)) {
+            compose.runOnIdle { model.cursor = at }
+            compose.onNodeWithTag(tool).performClick()
+            compose.waitForIdle()
+            assertTrue("$tool changed nothing without a word", says("trop près du bord"))
+            assertEquals(CutPiece(0, 4 * beat), model.pieces[0])
+        }
+    }
+
+    @Test
+    fun tooManyPiecesFoundAreRefusedInWords() {
+        val cuts = CutTestKit.cuts(4)
+        val board = object : StemBoardActions by CutTestKit.Board(cuts) {
+            override suspend fun autoCuts(setId: String, stem: Int, mode: AutoCut, from: Long, to: Long) = (0 until 70).map { it * 12_000L until (it + 1) * 12_000L }
+        }
+        val model = CutTestKit.model(cuts)
+        compose.setContent { PocketStudioTheme { CutScreen(BoardTestKit.ui(), board, onClose = {}, model = model) } }
+        compose.waitForIdle()
+        val before = model.pieces
+        compose.onNodeWithTag("cut_auto").performClick()
+        compose.onNodeWithTag("cut_auto_${AutoCut.Attacks.ordinal}").performClick()
+        compose.waitForIdle()
+        assertEquals(before, model.pieces)
+        assertTrue("70 pieces were refused without a word", says("Trop de bouts"))
     }
 }

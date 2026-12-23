@@ -511,8 +511,8 @@ private fun AutomationLane.backAfterFade(end: Int): AutomationLane {
     var bottom = end - 1
     while (bottom + 1 < curve.size && curve[bottom + 1] < curve[bottom]) bottom++
     var top = bottom
-    while (top > 0 && curve[top - 1] == curve[top]) top--
-    while (top > 0 && curve[top - 1] > curve[top]) top--
+    // Up the fall; a level held on the way is the song's own, unless it is already nearly silent.
+    while (top > 0 && (curve[top - 1] > curve[top] || (curve[top - 1] == curve[top] && curve[top] <= FADED))) top--
     val level = curve[top]
     if (top >= end || curve[bottom] > FADED || curve[bottom] >= level / 2) return this
     if (curve[end] >= level / 2 && bottom < end) return this  // it already comes back by itself

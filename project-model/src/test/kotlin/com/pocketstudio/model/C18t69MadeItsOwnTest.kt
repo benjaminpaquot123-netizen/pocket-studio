@@ -109,4 +109,25 @@ class C18t69MadeItsOwnTest {
         assertEquals("the others keep their scene", p.song[2].scene, v.song[2].scene)
         assertEquals("two « Intro » more", listOf("Intro", "Drop", "Intro 2"), named(p.variationOfPart(2)))
     }
+
+    /** The part left behind (« Intro 2 » now) at energy 4 finds its own drums again at « 3 », not those of the new « Intro ». */
+    @Test
+    fun theEnergyOfThePartLeftBehindFindsItsOwnDrums() {
+        val p = Project(drums = DrumPattern().toggle(kick, 0).toggle(snare, 4)).sanitized().renameScene(0, "Intro")
+            .copy(song = listOf(SongPart(0, 4), SongPart(0, 4))).sanitized().withPartEnergy(1, 4).sanitized()
+        val v = p.variationOfPart(0).sanitized()
+        val e = v.copy(drums = v.drums.toggle(kick, 7)).sanitized().withPartEnergy(1, 3).sanitized()
+        assertEquals(listOf("Intro", "Intro 2"), named(e))
+        assertEquals(3, e.partEnergy(1))
+        assertEquals(setOf(0), e.drumsOf(1).lanes[kick].hits.keys)
+    }
+
+    /** « Drop 2 » set to play the drums of « Drop »: energy 4 then 3 gives them back. */
+    @Test
+    fun control_aPartOnTheDrumsOfAnotherGetsThemBack() {
+        val p = Project(drums = DrumPattern().toggle(kick, 0)).sanitized().renameScene(0, "Drop").copySceneTo(1).renameScene(1, "Drop 2")
+            .let { it.editScene(1) { s -> s.copy(drums = s.drums.toggle(kick, 9)) } }
+            .copy(song = listOf(SongPart(0, 4), SongPart(1, 4, play = mapOf(SongPart.DRUMS to 0)))).sanitized()
+        assertEquals(setOf(0), p.withPartEnergy(1, 4).sanitized().withPartEnergy(1, 3).sanitized().drumsOf(1).lanes[kick].hits.keys)
+    }
 }

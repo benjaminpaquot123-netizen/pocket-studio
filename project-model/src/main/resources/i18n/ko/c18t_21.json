@@ -1,1 +1,9 @@
-{}
+{
+  "J'attends que tous les sons soient chargés…": "모든 사운드가 로드되기를 기다리는 중…",
+  "La chanson de ton morceau a changé pendant la préparation : recommence.": "준비하는 동안 곡에 담긴 노래가 바뀌었어요: 다시 시도하세요.",
+  "Kit « %1$s » sur les pads %2$s : touche-les pour les entendre, ou pose des pas.": "“%1$s” 킷이 패드 %2$s에 있어요: 눌러서 들어 보거나 스텝을 놓으세요.",
+  "Ta basse 808 reste sur le pad %d.": "808 베이스는 패드 %d에 그대로 있어요.",
+  "Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.": "즐겨찾기를 휴대폰에 저장하지 못했어요(공간이 부족할 수 있어요): 앱을 닫으면 사라져요.",
+  "Pour le ranger ailleurs : ouvre-le dans la bibliothèque et choisis sa famille.": "다른 곳에 두려면: 라이브러리에서 열고 종류를 고르세요.",
+  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "이 이전 버전에서 휴대폰에 없는 사운드: %d개. 그 사운드 없이 재생돼요."
+}

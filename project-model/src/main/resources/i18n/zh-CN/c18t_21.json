@@ -1,1 +1,9 @@
-{}
+{
+  "J'attends que tous les sons soient chargés…": "正在等待所有声音加载完成…",
+  "La chanson de ton morceau a changé pendant la préparation : recommence.": "准备过程中，作品里的歌曲发生了变化：请重试。",
+  "Kit « %1$s » sur les pads %2$s : touche-les pour les entendre, ou pose des pas.": "“%1$s”鼓组在打击垫 %2$s：点一下就能听到，或放上步进。",
+  "Ta basse 808 reste sur le pad %d.": "你的 808 贝斯仍在打击垫 %d 上。",
+  "Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.": "收藏无法写入手机（可能空间不足）：关闭应用后会丢失。",
+  "Pour le ranger ailleurs : ouvre-le dans la bibliothèque et choisis sa famille.": "想放到别处：在音色库里打开它，选择它的类别。",
+  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "此旧版本在手机上找不到的声音：%d。将不带它们播放。"
+}

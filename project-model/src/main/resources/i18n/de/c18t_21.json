@@ -1,1 +1,9 @@
-{}
+{
+  "J'attends que tous les sons soient chargés…": "Ich warte, bis alle Sounds geladen sind…",
+  "La chanson de ton morceau a changé pendant la préparation : recommence.": "Das Lied in deinem Stück hat sich während der Vorbereitung geändert: Versuch es noch einmal.",
+  "Kit « %1$s » sur les pads %2$s : touche-les pour les entendre, ou pose des pas.": "Kit „%1$s“ auf den Pads %2$s: Tippe sie an, um sie zu hören, oder setze Steps.",
+  "Ta basse 808 reste sur le pad %d.": "Dein 808-Bass bleibt auf Pad %d.",
+  "Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.": "Deine Favoriten konnten nicht auf dem Telefon gespeichert werden (vielleicht fehlt Platz): Sie gehen beim Schließen der App verloren.",
+  "Pour le ranger ailleurs : ouvre-le dans la bibliothèque et choisis sa famille.": "Um ihn woanders einzuordnen: Öffne ihn in der Bibliothek und wähle seine Familie.",
+  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "Sounds, die in dieser früheren Version auf dem Telefon fehlen: %d. Sie spielt ohne sie."
+}

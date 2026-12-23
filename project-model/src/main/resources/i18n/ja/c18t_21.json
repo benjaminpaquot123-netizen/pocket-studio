@@ -1,1 +1,9 @@
-{}
+{
+  "J'attends que tous les sons soient chargés…": "すべての音の読み込みを待っています…",
+  "La chanson de ton morceau a changé pendant la préparation : recommence.": "準備中に曲の中の歌が変わりました。もう一度やり直してください。",
+  "Kit « %1$s » sur les pads %2$s : touche-les pour les entendre, ou pose des pas.": "「%1$s」キットをパッド %2$s に入れました。タッチして聴くか、ステップを置いてください。",
+  "Ta basse 808 reste sur le pad %d.": "808 ベースはパッド %d に残ります。",
+  "Tes favoris n'ont pas pu être écrits sur le téléphone (la place manque peut-être) : ils seront perdus à la fermeture de l'appli.": "お気に入りをスマホに保存できませんでした（空き容量が足りないかもしれません）。アプリを閉じると失われます。",
+  "Pour le ranger ailleurs : ouvre-le dans la bibliothèque et choisis sa famille.": "別の場所に入れるには、ライブラリで開いてファミリーを選んでください。",
+  "Sons introuvables sur le téléphone dans cette version d'avant : %d. Elle joue sans eux.": "この前のバージョンでスマホに見つからない音：%d。それらなしで再生します。"
+}

@@ -15,6 +15,7 @@ Règles dans le marbre (Benjamin, 2026-12-12 : « il faut que toute les règles 
 - Avant-après audio (2026-11-24) : un MP3 par style (40 s avant, 1 s de pause, 40 s après), jamais un seul long fichier ; rendu par `scripts/live-bench.sh` puis `ps_live`.
 - Tout morceau ou MP3 produit par une équipe (Benjamin, 2026-12-02 : « je veux écouter via la conversation principale chaque morceau produit ») : l'équipe le publie en page Artifact privée (MP3 en fichier joint), donne l'url dans son « fini » ; le chef le récupère (Artifact read, path) et l'envoie à Benjamin dans la discussion principale. Jamais dans git, jamais SendUserFile depuis une équipe.
 - Confiance totale (Benjamin, 2026-11-24) : « C'est oui pour tout. Tu as tous les droits pour tout. C'est recommandé pour tout. J'accepte les licences. » Dans les limites des interdits de ce fichier.
+- Toujours prendre la recommandée (Benjamin, 2026-12-23 : « Depuis toujours, tu dois reprendre la recommandée », puis « Écris-la dans une règle qui partira pas ») : dès qu'une option est recommandée, la prendre tout de suite, la noter dans `docs/DECISIONS.md` et avancer, sans la lui demander. Ne lui demander que ce qu'il est seul à pouvoir faire (tester sur son téléphone, un compte, un secret, une licence) ou ce qu'une règle lui réserve expressément (le « go » d'une compilation). Cette ligne ne se retire pas sans son accord.
 - Vocabulaire de Benjamin (2026-12-02) : quand il dit « basse », il veut dire le kick (jamais la basse au sens d'instrument) ; le comprendre ainsi dans ses retours.
 - Procuration de Benjamin (2026-12-15) : quand `python3 scripts/ci/shards.py selftest` réclame un siège (HumanTester concret) absent de KNOWN_SKIPS, le lot qui l'a créé l'y ajoute lui-même, daté, dans le même commit que le test (règle du fichier), sans demander ; seulement les sièges qui se sautent hors d'un tour de sièges, jamais un autre test.
 - Toujours parler français avec Benjamin (conversation, messages, rappels).
@@ -97,6 +98,7 @@ Quand la conversation est compactée, le résumé garde, mot pour mot pour les i
 - la branche, le dernier sha poussé, les lots ouverts avec leur état et leur nombre de refus ;
 - les numéros des CI en cours et les tâches planifiées actives (id) ;
 - les dernières consignes de Benjamin, citées ;
+- la règle « toujours prendre la recommandée » (section Rôles), rappelée en une ligne ;
 - ce qui n'est pas vert.
 
 Les interdits (dépôt public, chansons de Benjamin, secrets, `git add` par chemin, branches permises) sont dans ce fichier, rechargé après chaque compactage : les relire plutôt que les résumer. Pendant un tour, relire `docs/audits/ultra/EN-COURS.md` avant d'agir.

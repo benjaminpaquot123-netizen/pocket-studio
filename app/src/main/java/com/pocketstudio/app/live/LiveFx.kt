@@ -30,6 +30,10 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.key
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -112,9 +116,12 @@ fun LiveFx(
             PlayRow(state)
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 when {
-                    column != null -> Scrolled { TrackFx(ui, column, actions, state, clock) }
-                    state.page == LivePage.HOLDS -> HoldsPage(ui, actions, state, clock)
-                    state.page == LivePage.ROLLS -> RollsPage(ui, actions, state)
+                    // C18T-17: each track has its own pads and buttons. Another track chosen mid-gesture: the
+                    // old ones go (they let go, or keep for their own track) and the new track is not touched.
+                    column != null -> Scrolled { key(column.channel) { TrackFx(ui, column, actions, state, clock) } }
+                    // C18T-17: on a small phone these two pages scroll as well, rather than crush their last buttons.
+                    state.page == LivePage.HOLDS -> ScrolledIfNeeded { room -> HoldsPage(ui, actions, state, clock, room) }
+                    state.page == LivePage.ROLLS -> ScrolledIfNeeded { RollsPage(ui, actions, state) }
                     // Tour 10, mo24: these two pages scroll like the others, so that on a short panel
                     // (big text, all the tools open) each slider keeps its full height instead of being squeezed or cut.
                     state.page == LivePage.DUB -> Scrolled { DubPage(ui, actions, state, clock) }
@@ -140,6 +147,19 @@ private val SHORT_PANEL = 300.dp
 private fun Scrolled(content: @Composable () -> Unit) {
     val scroll = rememberScrollState()
     Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
+}
+
+/**
+ * A page of buttons to hold: it scrolls only when it is taller than its room. Where everything
+ * fits, a finger that slides a little on a held button must not be taken for a scroll. The page
+ * is told the height it has.
+ */
+@Composable
+private fun ScrolledIfNeeded(content: @Composable (room: Dp) -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val room = maxHeight
+    val scroll = rememberScrollState()
+    val taller by remember { derivedStateOf { scroll.maxValue > 0 } }
+    Column(Modifier.fillMaxSize().fadingVerticalEdges(scroll).verticalScroll(scroll, enabled = taller)) { content(room) }
 }
 
 /** A section's title (« L'EFFET », « COMMENT IL JOUE »): a small accent bar, the words in capitals. */
@@ -293,6 +313,15 @@ private fun DjFilterXy(ui: LiveScreenUi, actions: LiveActions, state: LiveFxStat
             actions.performance(Perf.FILTER, x)
         },
         doubleTap = if (kept) unlock else null,
+        rest = Offset(AutoTarget.liveRest(AutoTarget.LIVE_FILTER), AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE)),
+        // « Remettre » without a finger: always back to rest, the lock on or not; it never locks.
+        reset = {
+            state.djAt = null
+            if (kept) unlock() else {
+                actions.performance(Perf.FILTER, AutoTarget.liveRest(AutoTarget.LIVE_FILTER))
+                actions.performance(Perf.RESONANCE, AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE))
+            }
+        },
     )
 }
 
@@ -323,11 +352,11 @@ private fun ReturnsXy(ui: LiveScreenUi, actions: LiveActions) {
 
 /** A held effect of the whole mix: the ViewModel's hold, its lock when the lock is on, its wait for the grid. */
 @Composable
-private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, modifier: Modifier) {
+private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, modifier: Modifier, height: Dp = HOLD_HEIGHT) {
     val wait = remember { StartWait(clock) }
     LatchButton(
         label, modifier, tag, locking = state.locked, latched = param in ui.fx.locks, active = ui.fx.on(param),
-        wait = wait, waitSteps = ui.project.liveFx.gridSteps,
+        height = height, wait = wait, waitSteps = ui.project.liveFx.gridSteps,
         hold = { on -> actions.hold(param, on) },
         latch = { actions.setLock(param, true) },
         unlatch = { actions.setLock(param, false) },
@@ -336,7 +365,10 @@ private fun FxHold(label: String, param: Int, tag: String, ui: LiveScreenUi, act
 
 /** « Tenus »: nine held effects of the whole mix, three by three; the kills on the last row. */
 @Composable
-private fun HoldsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int) {
+private fun HoldsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState, clock: () -> Int, room: Dp) {
+    // A little lower on a usual phone, so that the three rows fit without scrolling; never under a finger's 48 dp.
+    val gap = if (room < HOLD_HEIGHT * 3 + 16.dp) 6.dp else 8.dp
+    val height = ((room - gap * 2) / 3).coerceIn(48.dp, HOLD_HEIGHT)
     val rows = listOf(
         listOf(
             Triple(tr("Freinage"), AutoTarget.LIVE_TAPE_STOP, "live_hold_brake"),
@@ -354,14 +386,16 @@ private fun HoldsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
             Triple(tr("Sans aigus"), AutoTarget.LIVE_KILL_HIGH, "live_kill_2"),
         ),
     )
-    Column(Modifier.fillMaxWidth().testTag("live_holds"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().testTag("live_holds"), verticalArrangement = Arrangement.spacedBy(gap)) {
         rows.forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { (label, param, tag) -> FxHold(label, param, tag, ui, actions, state, clock, Modifier.weight(1f)) }
+                row.forEach { (label, param, tag) -> FxHold(label, param, tag, ui, actions, state, clock, Modifier.weight(1f), height) }
             }
         }
     }
 }
+
+private val HOLD_HEIGHT = 56.dp
 
 // --- Répéter (roll pads) -----------------------------------------------------------------------
 
@@ -378,9 +412,11 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
     val locking by rememberUpdatedState(state.locked)
     val act by rememberUpdatedState(actions)
     val gap = 8.dp
+    // In Arabic the pads are laid out from the right: the finger's place is read the same way.
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(
-            Modifier.fillMaxWidth().testTag("live_rolls").pointerInput(Unit) {
+            Modifier.fillMaxWidth().testTag("live_rolls").pointerInput(rtl) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     val gapPx = gap.toPx()
@@ -388,7 +424,7 @@ private fun RollsPage(ui: LiveScreenUi, actions: LiveActions, state: LiveFxState
                         if (o.x < 0 || o.y < 0 || o.x > size.width || o.y > size.height) return null
                         val col = ((o.x + gapPx / 2) / ((size.width + gapPx) / 3f)).toInt().coerceIn(0, 2)
                         val row = ((o.y + gapPx / 2) / ((size.height + gapPx) / 2f)).toInt().coerceIn(0, 1)
-                        return rolls[row * 3 + col]
+                        return rolls[row * 3 + if (rtl) 2 - col else col]
                     }
                     if (isLatched) {
                         // Kept rolling: this touch lets it go.
@@ -686,6 +722,11 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
                     actions.setSend(c.channel, 0, x)
                     actions.setSend(c.channel, 1, y)
                 },
+                // A new track's sends: dry.
+                reset = {
+                    actions.setSend(c.channel, 0, 0f)
+                    actions.setSend(c.channel, 1, 0f)
+                },
             )
         }
         XyMode.WOBBLE -> {
@@ -703,6 +744,11 @@ private fun TrackFx(ui: LiveScreenUi, c: LiveColumn, actions: LiveActions, state
                 move = { x, y ->
                     actions.setInsertParam(c.channel, wobble, 0, x)
                     actions.setInsertParam(c.channel, wobble, 1, y)
+                },
+                // The Wobble as it is when it is added.
+                reset = {
+                    actions.setInsertParam(c.channel, wobble, 0, EffectType.WOBBLE.defaults[0])
+                    actions.setInsertParam(c.channel, wobble, 1, EffectType.WOBBLE.defaults[1])
                 },
             )
         }

@@ -139,6 +139,24 @@ class C18t17LiveTest {
         return (0..2).map { i -> compose.onNodeWithTag("live_kill_$i").fetchSemanticsNode().size.let { (it.height / compose.density.density).toInt() } }
     }
 
+    /** On a usual phone the page fits: a finger that slides a little while it holds keeps its effect. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xxhdpi")
+    fun aFingerThatSlidesALittleKeepsItsEffectOnAUsualPhone() {
+        val vm = freshVm()
+        show(vm)
+        choose("live_page_HOLDS")
+        compose.onNodeWithTag("live_hold_chop").performTouchInput {
+            down(center)
+            repeat(5) { moveBy(androidx.compose.ui.geometry.Offset(0f, -4f * density)) }
+        }
+        compose.waitForIdle()
+        assertTrue("still held", vm.liveFx.value.on(AutoTarget.LIVE_CHOP))
+        compose.onNodeWithTag("live_hold_chop").performTouchInput { up() }
+        compose.waitForIdle()
+        assertEquals("let go", false, vm.liveFx.value.on(AutoTarget.LIVE_CHOP))
+    }
+
     /** Witness: on a tall phone, the three buttons are whole. */
     @Test
     @Config(qualifiers = "w400dp-h1100dp-xxhdpi")
@@ -253,7 +271,7 @@ class C18t17LiveTest {
     @Config(qualifiers = "w360dp-h780dp-xxhdpi")
     fun theArrowThePadlockAndTheWheelHaveTheirWord() {
         show(freshVm())
-        assertEquals(listOf("Remettre", "Verrou", "Réglages"), toolWords())
+        assertEquals(listOf("Remettre", "Verrou", "Régler"), toolWords())
     }
 
     /** The same row on a wide panel (full-screen pads): the wheel has its word there too. */
@@ -261,7 +279,7 @@ class C18t17LiveTest {
     @Config(qualifiers = "w400dp-h890dp-xxhdpi")
     fun theWheelHasItsWordOnAWidePanelToo() {
         compose.setContent { PocketStudioTheme { LiveFxSafety(LiveScreenUi(freshVm().project.value, LiveState.on(0)), LiveActions(), LiveFxState()) } }
-        assertEquals(listOf("Tout remettre", "Verrouiller", "Réglages"), toolWords())
+        assertEquals(listOf("Tout remettre", "Verrouiller", "Régler"), toolWords())
     }
 
     /** The words drawn whole in the three tools (« ✂ » after a word that is cut, null: no word). */

@@ -91,17 +91,24 @@ class C18t53TutoPanelTest {
         assertTrue("many steps left: $left", left > 40)
         val all = texts().map(::said)
         assertEquals("« Presque fini » said with $left steps left", emptyList<String>(), all.filter { "Presque fini" in it })
-        assertTrue("$all", "Il te reste $left étapes" in said("tuto_chapter_count"))
+        assertTrue("$all", "Il te reste $left étapes" in all.first { "Facile" in it })
         assertTrue("$all", "Il te reste $left étapes" in said("tuto_left_count"))
     }
 
-    /** V1-257 « Je pose les 4 notes : la consigne passe à « Copier ». » (the roll's own button in sight, or not) */
+    /** V1-257 « Je pose les 4 notes : la consigne passe à « Copier ». » (the grid's or the roll's own button in sight, or not) */
     @Test
     fun theMotifWrittenTheWordsAskForCopy() {
-        for (level in TutoLevel.entries) for (inSight in listOf(false, true)) {
-            TutoHints.copyInSight = if (inSight) 1 else 0
-            show(ui("techno", level) { it.check == "notes:bass" }.copy(need = TutoNeed.Copy("bass")))
-            assertEquals("$level, its button in sight: $inSight", "À toi : touche « Copier sur les mesures suivantes ».", said("tuto_text"))
+        val u = ui("techno", TutoLevel.Facile) { it.check == "notes:bass" }.copy(need = TutoNeed.Copy("bass"))
+        for (level in TutoLevel.entries) for (open in listOf(true, false)) for ((name, grid, roll) in listOf(
+            Triple("Copier sur les mesures suivantes", false, false), Triple("Copier sur les mesures suivantes", true, false), Triple("Copier", false, true),
+        )) {
+            TutoHints.copyInSight = if (grid || roll) 1 else 0
+            TutoHints.rollInSight = roll
+            show(u.copy(progress = u.progress.copy(level = level), open = open))
+            val all = texts().map(::said)
+            // Folded, the panel's own button stands in the line's place when no screen's button is in sight.
+            if (open || grid || roll) assertTrue("$level open=$open grid=$grid roll=$roll: $all", "À toi : touche « $name »." in all)
+            else assertTrue("$all", all.any { "Copier sur les mesures suivantes" in it })
         }
     }
 

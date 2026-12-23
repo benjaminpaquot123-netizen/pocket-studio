@@ -176,11 +176,11 @@ class C18t53TutoWordsTest {
         await("the demonstration") { c.ui.value!!.demo != null }
         await("its end") { c.ui.value!!.demo == null }
         idle()
-        assertEquals("À toi : règle-le maintenant.", c.ui.value!!.made)
+        assertTrue("the tempo is handed over", c.ui.value!!.tempoLeft)
         flow.value = TutoChecks.show(step, flow.value, target)!!
         await("the step ticks") { step.id in c.ui.value!!.progress.done }
         idle(300)
-        assertNull("set: said no more", c.ui.value!!.made)
+        assertFalse("set: said no more", c.ui.value!!.tempoLeft)
     }
 
     /** V1-259: « Le tuto demande une partie : un bouton porte exactement ce nom. » */

@@ -148,6 +148,8 @@ data class TutoUi(
     val atEnd: Boolean = false,
     /** What the step's main button just made, in words (« Créer la partie Intro »: what it took out). */
     val made: String? = null,
+    /** C18T-53, V1-199: the tempo « Montre-moi » has shown and left to set (its step's id), said until it is set; null: none. */
+    val handed: String? = null,
     /** T14-TUTO-4, T14 N3: the loop cells (from 0) [made]'s [TutoController.SOFT_CELLS_LEFT] names, and the cells of a bar. */
     val softCells: List<Int> = emptyList(),
     val softPerBar: Int = 16,
@@ -190,6 +192,12 @@ data class TutoUi(
         val steps = chapters.firstOrNull { s in it.steps }?.steps ?: return false
         return steps.drop(steps.indexOf(s) + 1).any { it.check == "shared" && it.id in progress.done }
     }
+
+    /** C18T-53, V1-255: what is said is « Suivant » touched too soon: its warning comes before the cells to touch. */
+    val tooSoon: Boolean get() = made?.endsWith(com.pocketstudio.model.i18n.tr(TutoController.NEXT_AGAIN)) == true
+
+    /** C18T-53, V1-199: the tempo « Montre-moi » showed is still to set: said ([TEMPO_LEFT]) unless something newer is. */
+    val tempoLeft: Boolean get() = handed == current.id && current.id !in progress.done && made == null && demo == null && !bravo
 
     /** Tour 6 (N23): every step of the chapter shown is settled ([settled]). */
     val chapterOver: Boolean get() = chapters[chapter].steps.all(::settled)
@@ -689,7 +697,7 @@ class TutoController(
         // Lot L01, SONS-05: a 303 line written, not the one asked: what to fix, never « Sans 303 ».
         ((if (s.check == "notes:acid") target?.let { t -> TutoChecks.acidToFix(project.value, t) }?.let(::acidFixText) else null)
             ?: if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) + " " +
-            com.pocketstudio.model.i18n.tr("Touche encore « Suivant » pour la passer quand même.")
+            com.pocketstudio.model.i18n.tr(NEXT_AGAIN)
 
     /**
      * « Partie « Intro » créée (copie du Groove) : sans Kick, Basse. » from the part just made in [after] by [step].
@@ -956,7 +964,7 @@ class TutoController(
                 // CMA-70: handed over (the whole demonstration seen): its folded line keeps « Je le fais ».
                 // C18T-53, V1-199: a tempo is no cell to touch: what is handed over is said (« règle-le »), until it is set.
                 if (restored && _ui.value?.current?.id == step.id)
-                    _ui.value = _ui.value?.let { ui -> ui.copy(shown = step.id, made = ui.made ?: tempoLine().takeIf { step.check == "tempo" && step.id !in ui.progress.done }) }
+                    _ui.value = _ui.value?.let { ui -> ui.copy(shown = step.id, handed = step.id.takeIf { step.check == "tempo" }) }
                 if (demoJob === coroutineContext[Job]) demoJob = null
                 look()
             }
@@ -1093,9 +1101,6 @@ class TutoController(
 
     /** What the step after one left undone says ([move]). */
     private fun passedLine() = com.pocketstudio.model.i18n.tr("Étape passée sans la faire : elle reste à faire, la fin du tuto te la rappellera.")
-
-    /** What « Montre-moi » says once it has shown a tempo and put the project's back. */
-    private fun tempoLine() = com.pocketstudio.model.i18n.tr("À toi : règle-le maintenant.")
 
     private fun skippedLine() = com.pocketstudio.model.i18n.tr("Exemple passé sans l'écouter.")
 
@@ -1237,8 +1242,8 @@ class TutoController(
         save(u.progress.copy(done = done, current = next.id), bravo = bravo && !moveOn && u.current.id in ids, atEnd = (moveOn && after == null) || finishes)
         // L29-TUTO-1, TUTOA-34: the step shown, now done, is not said skipped (the line was the step before's).
         // REP-TUTO-1, T12-11: nor is what was left to hear asked for any more.
-        // C18T-53, V1-130, V1-199: nor the step before's (« Étape passée sans la faire »), nor the tempo still to set.
-        if (!moveOn && u.current.id in ids && u.made != null && (u.made == leftToHear || u.made in listOf(skippedLine(), passedLine(), tempoLine()))) _ui.value = _ui.value?.copy(made = null)
+        // C18T-53, V1-130: nor the step before's (« Étape passée sans la faire »).
+        if (!moveOn && u.current.id in ids && u.made != null && (u.made == leftToHear || u.made in listOf(skippedLine(), passedLine()))) _ui.value = _ui.value?.copy(made = null)
     }
 
     /**
@@ -1433,6 +1438,9 @@ class TutoController(
                 else -> com.pocketstudio.model.i18n.tr("Pas dans l'ordre : après « %1\$s » vient « %2\$s ». Le menu ⋮ d'une partie la retire, ou en insère une autre après.", shown(wanted[k - 1]), shown(wanted[k]))
             }
         }
+
+        /** The end of what « Suivant » says on a step left undone ([skipText], [TutoUi.tooSoon]). */
+        internal const val NEXT_AGAIN = "Touche encore « Suivant » pour la passer quand même."
 
         /** What is left once a drum step's cells are all hit but its soft ones too loud (lot 5, T14 everywhere). */
         internal const val SOFT_LEFT = "Il reste à adoucir des coups : appui long sur le coup, puis « Doux »."

@@ -141,12 +141,12 @@ class PadLiveController(private val vm: RhythmViewModel) {
     }
 
     /**
-     * V26-17: Pad Live's ▶. Nothing playing (no pad, no transport), the scene alone may be silent
+     * V26-17: Pad Live's ▶. Nothing playing (no loop, no transport; a hit ringing out does not count), the scene alone may be silent
      * (the home « Live » project has none): ▶ also launches the first row of the page shown that
      * holds a loop, on the bar line of the playback it starts. Pads already playing (or ■): as before.
      */
     fun play() {
-        val starts = !vm.transport.value.playing && vm.padsSoundingNow().isEmpty()
+        val starts = !vm.transport.value.playing && !loopsSound()
         vm.togglePlay()
         if (!starts) return
         val page = vm.project.value.padLive.shownPage
@@ -201,23 +201,33 @@ class PadLiveController(private val vm: RhythmViewModel) {
         val sounding = playing + waiting
         val plan = PadLive.rowLaunch(pads, first, playing, waiting)
         if (plan.starting.isEmpty() && plan.stopping.isEmpty()) return
-        plan.starting.flatMap { PadLive.choked(pads, it, sounding) }.filter { it !in plan.starting }.distinct().forEach { cut(it) }
+        val left = PadLive.filledRow(pads, first) - PadLive.rowPads(pads, first).toSet()
+        if (plan.starting.isNotEmpty()) {
+            (plan.starting.flatMap { PadLive.choked(pads, it, sounding) } + left.filter { it in sounding }).filter { it !in plan.starting }.distinct().forEach { cut(it) }
+        }
         rowForTest?.let { it(first, plan.starting, plan.stopping); return }
-        // The engine launches every loaded pad it is given: the whole row, unless a group leaves some of it silent.
-        if (PadLive.rowPads(pads, first).size == PadLive.filledRow(pads, first).size) {
-            vm.launchLiveRow(first, PadLive.ROW_SIZE, plan.starting, plan.stopping)
-            return
-        }
-        plan.stopping.forEach { toggle(it) }
-        // A loop already waiting for its line stays there (launched alone again, the engine would stop it).
-        runs(plan.starting.filter { pads.at(it)?.oneShot == true || it !in waiting }).forEach { run ->
-            vm.launchLiveRow(run.first(), run.size, run, emptyList())
-        }
+        if (plan.starting.isEmpty() && left.isNotEmpty()) return plan.stopping.forEach { toggle(it) }
+        // One order for the whole row, or its pads could start a bar apart: the engine launches every
+        // loaded pad of it, so those a group leaves out go in silent and are switched off right after.
+        if (NativeEngine.isAvailable) left.forEach { muteForRow(it, pads.at(it)!!, it in sounding) }
+        vm.launchLiveRow(first, PadLive.ROW_SIZE, plan.starting, plan.stopping)
+        if (NativeEngine.isAvailable) left.forEach { outOfRow(it, pads.at(it)!!) }
     }
 
-    /** [pads] (in order) as runs of neighbours. */
-    private fun runs(pads: List<Int>): List<List<Int>> = pads.fold(emptyList()) { out, pad ->
-        if (out.lastOrNull()?.last() == pad - 1) out.dropLast(1) + listOf(out.last() + pad) else out + listOf(listOf(pad))
+    /**
+     * Pad [pad], left out of the row about to leave: a loop (a waiting one goes off at a touch) nobody hears, should
+     * the engine start it before [outOfRow]. [fading]: just cut, its volume stays for the end of its sound.
+     */
+    private fun muteForRow(pad: Int, clip: LiveClip, fading: Boolean) {
+        NativeEngine.setClipParams(pad, clip.beats, false, if (fading) clip.gain else 0f)
+        NativeEngine.setClipSound(pad, clip.pitch.toFloat(), clip.reverse, LiveClip.MAX_ATTACK, 0f)
+    }
+
+    /** The row launched: pad [pad] goes off, its settings are its own again. */
+    private fun outOfRow(pad: Int, clip: LiveClip) {
+        NativeEngine.toggleClip(pad)
+        NativeEngine.setClipParams(pad, clip.beats, clip.oneShot, clip.gain)
+        NativeEngine.setClipSound(pad, clip.pitch.toFloat(), clip.reverse, clip.attack, clip.release)
     }
 
     /**
@@ -287,6 +297,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
             mode == PadMode.SHOT -> if (!heldHit) lengths[pad] = clip.file to clip.beats
             mode == PadMode.HOLD && clip.oneShot && known == null -> heldHits[pad] = clip.file
         }
+        // Out of « tenir »: the beats it has from now on are chosen.
+        if (clip.hold) heldHits.remove(pad)
         vm.editLive(pad) {
             val made = PadLive.withMode(it, mode, bar)
             when {
@@ -313,7 +325,9 @@ class PadLiveController(private val vm: RhythmViewModel) {
         if (before != null && (quiet || !packQuiet)) return
         val page = vm.project.value.padLive.shownPage
         packQuiet = quiet
-        _said.value = null
+        filling = page.takeIf { quiet }
+        // A page filled on its own does not take away the words of the pack that failed before it.
+        if (!quiet) _said.value = null
         val job = vm.viewModelScope.launch {
             before?.cancelAndJoin()
             _busy.value = tr("Préparation du pack %s…", packName(pack))
@@ -374,6 +388,9 @@ class PadLiveController(private val vm: RhythmViewModel) {
         }
     }
 
+    /** The page the pack being made fills on its own (null: a pack the user chose). */
+    private var filling: Int? = null
+
     /** The page shown asked for its pack while another one was made ([fillShownPage]): asked again after it. */
     private var toFill: (suspend (Double) -> Map<Int, Pair<Pcm, Int>>)? = null
 
@@ -400,7 +417,8 @@ class PadLiveController(private val vm: RhythmViewModel) {
         val page = p.padLive.shownPage
         if (!p.padLive.home || page == 0 || PadLive.filled(p.live, page) > 0 || p.padLive.packOf(page).isNotEmpty()) return
         if (packJob?.isActive == true) {
-            toFill = fete
+            // Back on the page being filled: its pack is on its way.
+            toFill = fete.takeIf { filling != page }
             return
         }
         PadLive.FIRST_PACKS.getOrNull(page)?.let { loadPack(it, quiet = true, fete = fete) }

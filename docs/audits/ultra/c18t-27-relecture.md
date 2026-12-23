@@ -1,8 +1,8 @@
-relu : b4fd8674a7122825832883c84a122593973e6607
+relu : 21f4e249f91573485542a6c3b013c15c51ae8021
 
 # Relecture neuve : lot C18T-27 (Export et partage)
 
-Faite par un relecteur neuf, en lecture seule, en trois passages : le lot à 41f7ebde, la correction `41f7ebde..841687dc`, puis les textes `841687dc..b4fd8674`. « Réglé » veut dire : tenu à la lecture du code et des tests, pas constaté sur un téléphone.
+Faite par un relecteur neuf, en lecture seule, en quatre passages : le lot à 41f7ebde, la correction `41f7ebde..841687dc`, les textes `841687dc..b4fd8674`, puis les gravités du rapport dans les mots du portail (21f4e249). « Réglé » veut dire : tenu à la lecture du code et des tests, pas constaté sur un téléphone.
 
 ## Trouvé au premier passage, réglé en d1cf37e21
 1. Le champ proposait « House » pour « House 2 » : « Mes fichiers » prenait deux morceaux pour deux versions du même. C'était le seul constat grave ; le champ garde « House 2 ».
@@ -12,7 +12,7 @@ Faite par un relecteur neuf, en lecture seule, en trois passages : le lot à 41f
 
 ## Reste, accepté ou à prendre plus tard
 - Moyen, accepté dans `docs/decisions/c18t-27.md` : pour un projet nommé « Techno 2024 », l'interrupteur « Renommer aussi le morceau » s'allume dès qu'un autre nom est tapé. L'écran l'annonce, un toucher l'éteint.
-- Mineur, accepté au même endroit : la partie d'une vidéo est notée par la feuille, dans la langue du moment ; les notes ne sont pas purgées.
+- Mineur, accepté au même endroit : la partie d'une vidéo est notée par la feuille, dans la langue du moment ; les notes ne sont pas purgées ; une vidéo d'avant le lot n'est plus regroupée avec une nouvelle de la même partie.
 - Mineur : aucun test ne couvre le branchement du bouton « Partager » dans `ShareSongProgress` ; seule la fenêtre est testée. Le branchement est juste à la lecture.
 - Mineur, ancien : `ShareSongUi.kt:59`, « Refaire l'export » perd le nom tapé pour le fichier ; le nouveau bouton y mène aussi si le fichier a été effacé.
 
@@ -21,6 +21,6 @@ Second partage, fichier effacé, rotation, message de fin, verrou de la vidéo, 
 
 ## Self-test et garde transverse (joués par l'équipe, journaux lus par le relecteur)
 - `scripts/bench/selftest.sh` sur 841687dc : 401 verts, 0 rouge, 168 sautés. Depuis, seuls des textes ont changé.
-- `scripts/bench/garde-transverse.sh`, mêmes sources : 48 classes, 757 tests, verts ; sa partie « langues » est rouge (code 1) à cause du seul `I18nCatalogTest.noTranslationIsLeftUnused` : 18 clés, dont 17 héritées et 1 née de ce lot, dans un fichier hors de sa liste.
+- `scripts/bench/garde-transverse.sh`, mêmes sources : 48 classes, 757 tests, verts ; sa partie « langues » est rouge (code 1) à cause du seul `I18nCatalogTest.noTranslationIsLeftUnused` : 18 clés, dont 17 héritées et 1 née de ce lot, dans un fichier hors de sa liste (`tour10mots.json`). À régler avant l'entrée.
 
 Verdict : 0 bloquant, 0 grave

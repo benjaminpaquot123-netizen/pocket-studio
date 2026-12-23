@@ -81,3 +81,13 @@ Rejoué : les sept tests V1-023 et V1-041 de `C18tDoutesSieges2Test`. Trois roug
 Non vérifié de plus : les autres tests n'ont pas été rejoués, leur code n'a pas changé.
 
 Verdict : 0 bloquant, 1 grave
+
+## Troisième passage
+
+relu : 01aebf3a5
+
+V1-041 seulement, rejoué : les deux tests sont rouges, le témoin est vert. **Le grave est réglé.** La nouvelle phrase s'accorde avec C18-rythme-371 et `docs/DECISIONS.md:1255`. Le test de ▶ accepte le morceau déjà reparti au retour, et l'ancien reste celui à verdir : une seule réparation peut les rendre verts tous les deux (à la lecture ; aucune réparation n'est jouée ici). La ligne du rapport et son § 4 disent la même chose que les tests.
+
+Rien ne reste faux à ma connaissance. Les listes « Non vérifié » des deux premiers passages tiennent toujours.
+
+Verdict : 0 bloquant, 0 grave

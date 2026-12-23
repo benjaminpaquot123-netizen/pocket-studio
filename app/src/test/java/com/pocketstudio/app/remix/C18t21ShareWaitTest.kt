@@ -337,8 +337,9 @@ class C18t21ShareWaitTest {
         val vm = open()
         vm.cancelExport()
         vm.shareSong(ExportFormat.Wav)
+        waitUntil("nothing was said, nothing was made") { vm.export.value.error != null || files().isNotEmpty() }
+        assertNull("the next share was refused", vm.export.value.error)
         ended(vm)
-        assertNull(vm.export.value.error)
         assertEquals(1, files().size)
     }
 

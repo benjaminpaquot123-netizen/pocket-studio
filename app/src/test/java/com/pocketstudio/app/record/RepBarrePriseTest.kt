@@ -120,8 +120,8 @@ class RepBarrePriseTest {
     }
 
     /**
-     * The bar alone, in every language, as wide as on that phone: at 200 %, and with the app's own size at 130 % (253 dp of
-     * its own): no word cut in two, no line lost, « ■ Arrêter » never moves, and the bar leaves the keys their room.
+     * The bar alone, in every language, as wide as on that phone (336 dp) and on a wide one (387), at 200 %, and at 150 %,
+     * from which its words go over its buttons: no word cut in two, no line lost, « ■ Arrêter » never moves, and the bar leaves the keys their room.
      */
     @Test
     fun inEveryLanguageTheTakesBarLeavesTheKeysTheirRoom() {
@@ -135,6 +135,7 @@ class RepBarrePriseTest {
                 LocalLayoutDirection provides com.pocketstudio.ui.layoutDirectionOf(lang.rtl),
             ) {
                 PocketStudioTheme {
+                    // One size and one language at a time: each starts anew, as the phone's settings start the app anew.
                     key(width, font, lang) {
                         Column(Modifier.width(width.dp).testTag("bar_box")) {
                             RecordBar(RecordBarUi(take, tr("Enregistrer ma mélodie"), counter = { tr("%1\$s · mes. %2\$d/%3\$d", "Couplet", 12, 16) }), RecordBarActions())
@@ -144,7 +145,7 @@ class RepBarrePriseTest {
             }
         }
         val wrong = ArrayList<String>()
-        for (l in Lang.entries) for ((w, f) in listOf(336 to 2f, 253 to 1f)) {
+        for (l in Lang.entries) for ((w, f) in listOf(336 to 2f, 387 to 2f, 336 to 1.5f)) {
             take = null
             I18n.lang = l
             lang = l

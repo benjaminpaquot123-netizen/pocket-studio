@@ -1,2 +1,0 @@
-route=tuto_spot_ring
-nouvelle=1

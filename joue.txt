@@ -1,0 +1,4 @@
+joue: bash scripts/bench/fusion-equipes.sh rep banc-restes-2 banc-traces banc-partage approot t17-retour restes-b t17-mix t17-annuler v1-graves t17-liste t17-feuilles t17-sons tuto-4 tuto-5 t17-padlive-2 padlive-couche banc-lots barre-prise
+joue: bash scripts/bench/fusion-equipes.sh c18t 01 10
+duree: 1634 s
+boost: actif (PS_JUGE_BOOST)

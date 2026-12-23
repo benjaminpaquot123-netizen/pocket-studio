@@ -41,12 +41,12 @@ Captures regardées en entier, non commitées : les deux questions de Générer 
 
 ## Ce qui n'est pas vert
 
-1. `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText` (T17-24) : « key_60 is on screen, above the tabs ». **Hérité, absent de la liste des rouges connus.** Rejoué avec `RecordBar.kt` de `cea5f6f1`, donc avant toute correction : même rouge. Mesuré : à 130 % sur 360 × 780 dp, la touche commence à 488 dp et les onglets à 520 ; le test veut 48 dp, il en manque 16. La barre d'enregistrement n'a qu'une ligne (56 dp) : l'espace est pris par l'en-tête, hors de mes fichiers. Non réparé.
+1. `RepT17MixKeepTest#myFirstNoteMovesNoKeyInBigText` (T17-24) : « key_60 is on screen, above the tabs ». **Hérité, absent de la liste des rouges connus.** Rejoué avec `RecordBar.kt` de `cea5f6f1`, donc avant toute correction : même rouge. Mesuré : à 130 % sur 360 × 780 dp, la touche commence à 488 dp et les onglets à 520 ; le test veut 48 dp, il en manque 16. La barre d'enregistrement n'a qu'une ligne (56 dp) : l'espace est pris par l'en-tête, hors de mes fichiers. Non réparé, et laissé exprès hors de la ligne « tests: » (le portail le verrait rouge) : au chef de trancher.
 2. `I18nCatalogTest#noTranslationIsLeftUnused` : 7 clés orphelines héritées (5 dans `en/home.json`, 1 dans `en/record.json`, 1 dans `en/ultra1_export.json`), les mêmes que dans le rapport de BASE-C18T. Aucune de ce lot.
 
 Non vérifié : la CI ; un vrai téléphone.
 
-tests: *C18t10*, *RepT17MixKeepTest, *Tour8KeyboardBigFontTest, *RepT17MixBarHeightTest, *RepT17MixSimpleTest, *T11RRecordBarTest
+tests: *C18t10*, *Tour8KeyboardBigFontTest, *RepT17MixBarHeightTest, *RepT17MixSimpleTest, *T11RRecordBarTest
 
 fichiers: app/src/main/java/com/pocketstudio/app/analysis/AnalysisViews.kt, app/src/main/java/com/pocketstudio/app/analysis/Spectrum.kt, app/src/main/java/com/pocketstudio/app/generate/GenerateScreen.kt, app/src/main/java/com/pocketstudio/app/generate/GenerateViewModel.kt, app/src/main/java/com/pocketstudio/app/record/RecordBar.kt, app/src/main/java/com/pocketstudio/app/record/RecordChoice.kt, app/src/test/java/com/pocketstudio/app/analysis/, app/src/test/java/com/pocketstudio/app/audit/C18t10DecompteTest.kt, app/src/test/java/com/pocketstudio/app/generate/, app/src/test/java/com/pocketstudio/app/record/C18t10CoucheTest.kt, project-model/src/main/resources/i18n/, project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt
 

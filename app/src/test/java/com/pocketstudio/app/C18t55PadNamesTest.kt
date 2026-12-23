@@ -47,7 +47,7 @@ class C18t55PadNamesTest {
     @Test
     fun aWorkshopPieceSaysWhichPad() {
         compose.setContent { Text(PieceUse(PieceUse.PAD, pad = 4).label()) }
-        compose.onNodeWithText("Pad 5 de Batterie").assertIsDisplayed()
+        compose.onNodeWithText("Pad 5 du Live").assertIsDisplayed()
     }
 
     @Test

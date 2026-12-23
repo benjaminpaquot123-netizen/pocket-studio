@@ -33,6 +33,13 @@ class Cherche18RythmeModelAccordsOctaveTest {
         assertEquals("Do again, four rounds later", listOf(60), pitches(p))
     }
 
+    /** The other way round, the bar climbs by an octave. */
+    @Test
+    fun theOtherWayRoundDoesNotClimb() {
+        val first = bass(4, 36).with(Progression.Pop)
+        assertEquals(pitches(first), pitches(first.with(Progression.Sad, Progression.Jazz, Progression.Pop)))
+    }
+
     @Test
     fun control_thereAndBackIsRight() {
         val first = bass(4, 36).with(Progression.Pop)
@@ -62,13 +69,40 @@ class Cherche18RythmeModelAccordsOctaveTest {
         val sub = p.instrumentTracks.first { it.name == StarterWizard.SUB_TRACK }.id
         assertTrue("linked at first", LinkedNotes.followers(p, bass).any { it.id == sub })
         val q = p.with(to).sanitized()
-        for (s in q.allScenes.indices) {
-            val b = q.notes(s, bass)
-            println("SUB $id $to scene $s bass=${b.map { it.pitch }.distinct()} sub=${q.notes(s, sub).map { it.pitch }.distinct()}")
-        }
         assertTrue("still linked to its bass", LinkedNotes.followers(q, bass).any { it.id == sub })
         val low = q.allScenes.indices.flatMap { q.notes(it, sub) }.minOf { it.pitch }
         assertTrue("never under Do1, found $low", low >= 24)
+    }
+
+    /** The bass emptied in every part after new chords: the Sub, untouched by hand, does not play on alone. */
+    private fun subFallsSilentWithItsBass(to: Progression?) {
+        val p = song("grime").let { if (to == null) it else it.with(to) }.sanitized()
+        val bass = p.instrumentTracks.first { it.name == "Basse" }.id
+        val sub = p.instrumentTracks.first { it.name == StarterWizard.SUB_TRACK }.id
+        val scene = p.allScenes.indices.first { p.notes(it, bass).isNotEmpty() }
+        val shown = p.switchScene(scene).sanitized()
+        val t = shown.track(bass)
+        val q = LinkedNotes.sync(shown, shown.withTrack(t.copy(notes = t.notes.copy(notes = emptyList()))), bass)
+        assertEquals("the Sub plays alone", emptyList<Note>(), q.track(sub).notes.notes)
+    }
+
+    @Test
+    fun theSubFallsSilentWithItsBassAfterNewChords() = subFallsSilentWithItsBass(Progression.Epic)
+
+    @Test
+    fun control_beforeNewChordsTheSubFallsSilentWithItsBass() = subFallsSilentWithItsBass(null)
+
+    /** Everywhere the assistant put the Sub under the bass, it is still under it, never on the same pitch above Do2. */
+    @Test
+    fun theSubNeverPlaysTheBasssOwnPitchHigherUp() {
+        val q = song("grime").with(Progression.Epic).sanitized()
+        val bass = q.instrumentTracks.first { it.name == "Basse" }.id
+        val sub = q.instrumentTracks.first { it.name == StarterWizard.SUB_TRACK }.id
+        for (s in q.allScenes.indices) {
+            val under = q.notes(s, sub).associate { it.start to it.pitch }
+            val same = q.notes(s, bass).filter { it.pitch >= 36 && under[it.start] == it.pitch }.map { it.pitch }.distinct()
+            assertEquals("scene $s: same pitch as the bass", emptyList<Int>(), same)
+        }
     }
 
     @Test

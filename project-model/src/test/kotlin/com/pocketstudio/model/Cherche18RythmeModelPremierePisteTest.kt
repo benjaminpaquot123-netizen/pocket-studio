@@ -72,12 +72,11 @@ class Cherche18RythmeModelPremierePisteTest {
         assertEquals(GuideStatus.DONE_ELSEWHERE, soundCard(p.withTrack(t.copy(synth = t.synth.moved()))))
     }
 
-    /** Which styles have their melody itself on the first track (printed, for the report). */
+    /** The assistant puts the melody itself on the first track in jersey club: its sound must tick the card. */
     @Test
-    fun whereTheMelodyIs() {
-        for (s in StudioDrums.BASS_808 + "house") {
-            val p = begun(s)
-            println("MELODY " + s + " first=" + p.synthTrackName + " others=" + p.tracks.map { it.name })
-        }
+    fun changingTheMelodyOfAJerseyClubSongTicksTheCard() {
+        val p = begun("jersey_club")
+        assertEquals("Lead", p.track(0).name)
+        assertEquals(GuideStatus.DONE_ELSEWHERE, soundCard(p.withTrack(p.track(0).copy(synth = p.track(0).synth.moved()))))
     }
 }

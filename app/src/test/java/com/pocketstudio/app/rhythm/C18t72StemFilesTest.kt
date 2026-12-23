@@ -153,4 +153,33 @@ class C18t72StemFilesTest {
         assertEquals(listOf("batterie"), stemExports(late, song = false).map { it.first })
         assertTrue("the lane's own length reaches it", hasLiveNoises(late.copy(automation = late.automation.map { it.copy(loopSteps = 32) }), false))
     }
+
+    /** Without a song, a « Morceau » curve follows the bars from the start: its riser is heard, and has its file. */
+    @Test
+    fun aSongCurveRiserIsHeardWithoutASong() {
+        val lane = AutomationLane(AutoTarget.live(AutoTarget.LIVE_RISER), mode = AutomationLane.SONG).withSongPoint(0, 0f).withSongPoint(1, 0.8f)
+        val p = Project(scenes = listOf(Scene("A")), drums = DrumPattern().toggle(0, 0), automation = listOf(lane)).sanitized()
+        assertTrue("no song", p.song.isEmpty())
+        assertEquals(listOf("batterie", LIVE_FX_STEM_LABEL), stemExports(p, song = false).map { it.first })
+        assertTrue(hasLiveNoises(p, true))
+    }
+
+    /** A part that carries on with the drum loop's second bar plays the riser drawn there, not the one of the first. */
+    @Test
+    fun aPartThatCarriesOnHearsTheRiserOfItsOwnBars() {
+        fun riserAt(step: Int) = Project(scenes = listOf(Scene("A")), drums = DrumPattern(steps = 32).toggle(0, 0),
+            song = listOf(SongPart(0, bars = 1, from = mapOf(SongPart.DRUMS to 1))),
+            automation = listOf(AutomationLane(AutoTarget.live(AutoTarget.LIVE_RISER)).withPoint(step, 0.8f))).sanitized()
+        assertEquals(32, riserAt(20).drums.steps)
+        assertEquals(1, riserAt(20).song[0].fromBars(SongPart.DRUMS))
+        assertTrue("its second bar is heard", hasLiveNoises(riserAt(20), true))
+        assertFalse("its first bar is not", hasLiveNoises(riserAt(4), true))
+    }
+
+    /** An emoji's invisible sign is no name: the track's number then. */
+    @Test
+    fun anEmojiLeavesNoInvisibleSignInTheFilesName() {
+        assertEquals("", trackFileWord("\u2764\uFE0F"))
+        assertEquals("lead", trackFileWord("\uD83C\uDF9B\uFE0F lead"))
+    }
 }

@@ -1,11 +1,14 @@
 package com.pocketstudio.app.library
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import com.pocketstudio.model.MultiInstrument
 import com.pocketstudio.model.MultiInstruments
 import com.pocketstudio.model.MySound
@@ -89,4 +92,34 @@ class C18tAilleursLibraryTest {
         askToDelete(false)
         assertEquals(1, promised())
     }
+
+    /** Two of my sounds with one name: the mark is on the one placed on the pad ([LibraryUi.current] is what the app gives). */
+    private fun marked(used: Int, names: List<String>): List<Int> {
+        val mine = names.mapIndexed { i, n -> MySound("s$i", n, "kick", "s$i.wav") }
+        var current by androidx.compose.runtime.mutableStateOf<String?>(null)
+        var got: SoundRef? = null
+        compose.setContent {
+            PocketStudioTheme {
+                LibraryScreen(LibraryUi(packs = PacksUi(), target = "le pad 1", mine = mine, current = current), LibraryActions(use = { current = it.name; got = it.ref }))
+            }
+        }
+        compose.waitForIdle()
+        // Back to the folders, where the search is.
+        compose.onNodeWithTag("library_back").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("library_search").performTextInput("Zazou")
+        compose.waitForIdle()
+        compose.onNodeWithTag("library_result_use_$used").performScrollTo().performClick()
+        compose.waitForIdle()
+        assertEquals("the sound placed", SoundRef.Mine("s$used"), got)
+        val note = com.pocketstudio.model.i18n.tr("✓ Sur le pad maintenant")
+        val tops = names.indices.map { compose.onNodeWithTag("library_result_use_$it").fetchSemanticsNode().boundsInRoot }
+        val at = compose.onAllNodesWithText(note, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot.center.y }
+        println("AILY16 $names use $used: rows $tops notes $at")
+        return at.map { y -> tops.indices.minBy { kotlin.math.abs(tops[it].center.y - y) } }
+    }
+
+    @Test fun ofTwoSoundsWithOneNameTheOnePlacedIsMarked() = assertEquals(listOf(1), marked(1, listOf("Zazou", "Zazou")))
+
+    @Test fun controlTheSoundPlacedIsMarked() = assertEquals(listOf(1), marked(1, listOf("Zazou un", "Zazou deux")))
 }

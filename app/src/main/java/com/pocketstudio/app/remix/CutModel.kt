@@ -14,8 +14,10 @@ import com.pocketstudio.model.Cuts
 import com.pocketstudio.model.SongCuts
 import com.pocketstudio.model.StemCuts
 import kotlin.math.abs
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToLong
 import kotlin.math.sqrt
 
 /*
@@ -443,7 +445,12 @@ class CutModel(
         val onBeats = stem != VOCALS_STEM && hasGrid
         val long = if (onBeats) found.filter { it.last + 1 - it.first >= (4 * beat).toLong() - 1 } else found
         val m = if (onBeats && magnet == CutMagnet.Free) CutMagnet.Beat else magnet
-        return Cuts.firstSpan(long, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let { Cuts.spanOnGrid(it, m, beat, firstBeat, frames) }
+        val placed = Cuts.firstSpan(long, shownFrom, frames, beat, firstBeat, BOARD_RATE)?.let { Cuts.spanOnGrid(it, m, beat, firstBeat, frames) }
+        if (!onBeats || placed == null || placed.start > 0L) return placed
+        // The grid's line before the file's start was brought back to 0, which is no beat: the song's first one is.
+        val start = (firstBeat - floor(firstBeat / beat) * beat).roundToLong()
+        val end = max(placed.end, (start + 4 * beat).roundToLong())
+        return if (end <= frames) placed.copy(start = start, end = end) else placed
     }
 
     /**

@@ -429,7 +429,7 @@ object Cuts {
                 LOOP_BEATS.map { it to (start + it * beat).roundToLong() }
                     .filter { (_, end) -> end <= ceiling + ROUNDING }
                     .map { (n, end) -> n to p.copy(start = start, end = min(end, ceiling), loop = true) }
-            }.filter { (_, made) -> made.frames >= MIN_FRAMES }
+            }.filter { (_, made) -> made.frames >= MIN_FRAMES && wholeBeats(made.frames, beat) }
             val made = fits.minByOrNull { (n, _) -> abs(ln(n / beats)) }?.second ?: return pieces
             return pieces.toMutableList().apply { set(index, made) }
         }

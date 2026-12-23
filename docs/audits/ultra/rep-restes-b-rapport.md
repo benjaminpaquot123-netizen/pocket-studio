@@ -33,7 +33,7 @@ Branche `eq/rep-restes-b`, code `9d62f67f` (intégration `2ddcf969`, paquet 45 c
 
 ## Entrée au paquet 49
 
-- `eq/rep-t17-padlive-2` (de779bb31) puis la tête du paquet (fd5ce24c0) sont fusionnées ici (692d30765, 204f4b299). Conflit de `PadLiveScreen.kt` : la rangée du bas est celle de ddcdae611 (`PadLiveBottomRow`), avec la réparation PADLIVE-2 gardée (`padWithRoom`, `SOUNDS_LAND_MS`, place réservée à la ligne « deux prises »).
+- `eq/rep-t17-padlive-2` (de779bb31, puis 385175ad0 : noms des pads entiers en gros texte) et la tête du paquet (fd5ce24c0) sont fusionnées ici. Conflit de `PadLiveScreen.kt` : la rangée du bas est celle de ddcdae611 (`PadLiveBottomRow`), avec la réparation PADLIVE-2 gardée (`padWithRoom`, `SOUNDS_LAND_MS`, place réservée à la ligne « deux prises »).
 
 ## Tests
 Verts sur `9d62f67f`, la dernière tête de code : les tests de fin de la fiche et leurs voisins (105 tests), les tests de textes, `garde-transverse.sh` (14 classes, 551 tests), le self-test (391 verts, 0 rouge ; les 168 sautés sont les sièges et sauts connus du banc).

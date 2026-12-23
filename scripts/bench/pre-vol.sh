@@ -69,6 +69,51 @@ common_base() { # <head> <branch>
   printf '%s\n' "$one"
 }
 
+# The files to look at after a review: what differs between the commit read and the branch, and what the integration
+# brought since (from the commit read to $base, the integration as the team last merged it) that the team had not
+# touched and that is not in the branch: a file dropped or put back during that merge is in neither side of the first list.
+after_review() { # <commit read> <base> <branch>
+  local mb
+  names() { git -c core.quotePath=false diff --no-renames --name-only "$@" | sort; }
+  names "$1" "$3"
+  mb="$(common_base "$1" "$2")" || return 0
+  comm -12 <(comm -23 <(names "$mb" "$2") <(names "$mb" "$1")) <(names "$2" "$3")
+}
+
+# Is this file, in the branch, what merging the integration into the reviewed commit gives? Then the team did not write
+# it after its review, however far the integration has gone since. The portal's own rule (fusion-equipes.sh, « changed
+# after the review »), read against the same base.
+came_by_merge() ( # <file> <commit read> <base> <branch>
+  # (mode and content; nothing when the file is not there)
+  entry() { git ls-tree --full-tree "$1" -- "$2" | cut -f1; }
+  read="$(entry "$2" "$1")"; now="$(entry "$4" "$1")"
+  # The integration's own version, today's or the one last merged, of a file the team had not changed when it was read:
+  # brought by a merge. When the team had changed it, only a clean merge of both sides is (below): the integration's
+  # text alone means that the reviewed change was undone since.
+  for side in "$head" "$3"; do
+    [ "$(entry "$side" "$1")" = "$now" ] || continue
+    mb="$(common_base "$2" "$side")" || continue
+    [ "$read" != "$(entry "$mb" "$1")" ] || exit 0
+  done
+  for rev in "$2" "$3" "$4"; do git cat-file -e "$rev:$1" 2>/dev/null || exit 1; done
+  mb="$(common_base "$2" "$3")" || exit 1
+  # The mode a merge gives: the side that changed it. Any other one was set by hand after the review.
+  was="$(entry "$mb" "$1")"; side="$(entry "$3" "$1")"; mode="${read%% *}"
+  [ "$mode" != "${was%% *}" ] || mode="${side%% *}"
+  [ "${now%% *}" = "$mode" ] || exit 1
+  d="$(mktemp -d)" || exit 1
+  trap 'rm -rf "${d:?}"' EXIT
+  git show "$2:$1" > "$d/o"; git show "$3:$1" > "$d/t"; git show "$4:$1" > "$d/l"
+  git show "$mb:$1" > "$d/b" 2>/dev/null || : > "$d/b"
+  if [ "$1" = docs/audits/ultra/corrections.tsv ]; then
+    # (A set of lines: all of the integration's, and nothing beyond them and the reviewed ones.)
+    sort -u "$d/t" > "$d/ts"; sort -u "$d/o" "$d/t" > "$d/us"; sort -u "$d/l" > "$d/ls"
+    [ -z "$(comm -23 "$d/ts" "$d/ls")" ] && [ -z "$(comm -23 "$d/ls" "$d/us")" ] && exit 0
+  elif [ "${1##*.}" = json ] && python3 -I scripts/bench/json-merge-ok.py "$d/o" "$d/b" "$d/t" "$d/l" 2>/dev/null; then exit 0
+  elif git merge-file -p "$d/o" "$d/b" "$d/t" > "$d/m" 2>/dev/null && cmp -s "$d/m" "$d/l"; then exit 0; fi
+  [ "${PS_JUGE_BOOST:-0}" = 1 ] && [ "${1##*.}" = png ] # (the tests look at the screenshots again after the merge)
+)
+
 # --- Before a pull request to main -----------------------------------------------------------------------------------
 if [ "${1:-}" = "--main" ]; then
   ref="${2:-origin/main}"
@@ -293,9 +338,9 @@ for zone in "$@"; do
       bad "la relecture ne nomme pas le commit qu'elle a lu (ligne « relu : <sha> »${read_sha:+ ; « $read_sha » est inconnu ici})" "ajouter « relu : <sha du commit relu> » dans $review"
     else
       after=""
-      for f in $(git diff --name-only "$read_sha" "$branch" | grep -vxF "$review" || true); do
-        git diff --quiet "$head" "$branch" -- "$f" || after="$after $f"
-      done
+      while IFS= read -r f; do
+        [ -n "$f" ] && ! came_by_merge "$f" "$read_sha" "$base" "$branch" && after="$after $f"
+      done < <(after_review "$read_sha" "$base" "$branch" | grep -vxF "$review" || true)
       if [ -z "$after" ]; then
         ok "relecture commitée, « relu : $(git rev-parse --short "$read_sha") », rien n'a changé depuis"
       else
@@ -307,7 +352,7 @@ for zone in "$@"; do
     removed="$(comm -23 <(replays "$base") <(replays "$branch"))"
     changed="$(comm -12 <(replays "$base") <(replays "$branch") | while read -r id; do
       git diff --quiet "$base" "$branch" -- "docs/audits/ultra/rejeux/$id" || echo "changé:$id"; done)"
-    evidence="$(git diff --name-only "$base" "$branch" -- docs/audits/ultra/rouges-constates \
+    evidence="$(git diff --name-only --no-renames "$base" "$branch" -- docs/audits/ultra/rouges-constates \
       | sed -n 's#^docs/audits/ultra/rouges-constates/\([^/]*\)/.*#\1#p' | sort -u | while read -r sha; do
         echo "constat:$sha:$(git rev-parse -q --verify "$sha^1" 2>/dev/null || true)"; done)"
     # shellcheck disable=SC2086
@@ -321,9 +366,9 @@ for zone in "$@"; do
   fi
 
   # 3. What a team branch never brings.
-  touched="$(git diff --name-only "$base" "$branch" -- "$traces_root" | tr '\n' ' ')"
+  touched="$(git diff --name-only --no-renames "$base" "$branch" -- "$traces_root" | tr '\n' ' ')"
   [ -z "$touched" ] || bad "la branche touche aux traces du portail : $touched" "retirer ces fichiers de la branche : seul le portail les écrit"
-  decisions="$(git diff --name-only "$base" "$branch" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ')"
+  decisions="$(git diff --name-only --no-renames "$base" "$branch" -- docs/DECISIONS.md docs/decisions | grep -vxF "docs/decisions/$tour-$zone.md" | tr '\n' ' ')"
   [ -z "$decisions" ] || rule_from 2 "décisions écrites ailleurs que dans docs/decisions/$tour-$zone.md (docs/DECISIONS.md ou le fichier d'un autre lot) : $decisions" \
     "déplacer ces lignes dans docs/decisions/$tour-$zone.md (une ligne par choix) ; le portail le liste lui-même dans docs/DECISIONS.md après la fusion"
   git diff --quiet "$base" "$branch" -- scripts/bench/portail-paquet.txt || rule_from 2 "la branche change le paquet en cours (scripts/bench/portail-paquet.txt)" \
@@ -338,7 +383,7 @@ for zone in "$@"; do
     else
       while IFS= read -r line; do
         [ -z "$line" ] || rule_from 2 "rapport de zone refusé : $line" \
-          "dans $report, commité dans la branche : une ligne « tests: <filtres Gradle> » (ou « tests: aucun : <raison> ») et la liste des chemins, une ligne « chemin: <écran> | test: Classe#méthode » par endroit, chaque test un @Test de app/src/test ; pour chaque rejeu ajouté à rejeux/, sa dernière ligne « <id> : oracle tenu » (rejeu-defauts.sh, joué avec la correction)"
+          "dans $report, commité dans la branche : une ligne « tests: <filtres Gradle> » (ou « tests: aucun : <raison> ») et la liste des chemins, une ligne « chemin: <écran> | test: Classe#méthode » par endroit, chaque test un @Test de app/src/test (ou, pour un endroit du banc, « test: scripts/…/test_x.py » ou .sh, un test présent dans la branche) ; pour chaque rejeu ajouté à rejeux/, sa dernière ligne « <id> : oracle tenu » (rejeu-defauts.sh, joué avec la correction)"
       done <<< "$why"
     fi
     # AUDIT-ULTRA §13.9 (from batch 4): a blocking or grave fix adds its replay (rapport-zone.py --corrections).
@@ -386,7 +431,7 @@ for zone in "$@"; do
   # G4: every file of the diff (docs/ excepted) is on the report's « fichiers: » line(s): paths, folders « dir/ » or
   # patterns « src/*.kt », separated by commas or spaces.
   listed="$(printf '%s\n' "$report_text" | sed -n 's/^[-* ]*[Ff]ichiers *: *//p' | tr ',`' '  ' | tr -s ' ' '\n' | grep .)"
-  changed_files="$(git diff --name-only "$base" "$branch" | grep -v '^docs/')"
+  changed_files="$(git diff --name-only --no-renames "$base" "$branch" | grep -v '^docs/')"
   if [ -n "$changed_files" ] && [ -z "$listed" ]; then
     rule_lot "pas de ligne « fichiers: » dans $report : la liste des fichiers du lot n'est pas écrite" \
       "ajouter « fichiers: <chemin>, <dossier/>, … » (les fichiers de la fiche) dans $report, commité dans la branche"
@@ -403,16 +448,19 @@ for zone in "$@"; do
     [ -z "$outside" ] || rule_lot "fichier(s) hors de la liste « fichiers: » du rapport :$outside" \
       "retirer ces changements de la branche, ou écrire « bloqué » au chef : il réécrit la fiche (hors liste, on ne touche à rien)"
   fi
-  # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »).
-  if [ -n "$(git diff --name-only "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -qiE '^[-* ]*mesure avant *:'; then
+  # G11: a lot that touches engine/ writes what it measured before (« mesure avant: »). (grep reads to the end, as above.)
+  if [ -n "$(git diff --name-only --no-renames "$base" "$branch" -- engine/)" ] && ! printf '%s\n' "$report_text" | grep -iE '^[-* ]*mesure avant *:' >/dev/null; then
     rule_lot "le lot touche engine/ sans ligne « mesure avant: » dans $report" \
       "mesurer AVANT de changer le moteur (scripts/live-bench.sh, export, test du moteur) et écrire « mesure avant: <ce qui a été mesuré, chiffre> » dans $report"
   fi
   # G6 (at once): no audio outside the white list, no file over 5 MB, no secret in an added line. Our own check:
   # gitleaks (MIT), git-secrets and trufflehog are not installed here nor in the CI and know nothing of audio files.
   # White list (frozen 2026-12-01): audio the integration already tracks, and docs/sons/kicks-libres/ (eq/kicks-libres-moteur).
+  # (A file only moved, not one byte changed, brings nothing the integration does not hold already; a copy is refused.)
+  moved="$(git -c core.quotePath=false diff --name-only -M100% --diff-filter=R "$base" "$branch")"
   while IFS= read -r f; do
     [ -n "$f" ] || continue
+    ! grep -qxF -- "$f" <<< "$moved" || continue
     size="$(git cat-file -s "$branch:$f" 2>/dev/null || echo 0)"
     [ "$size" -le 5242880 ] || bad "fichier de plus de 5 Mo : $f ($((size / 1048576)) Mo)" "le retirer de la branche et de son historique : le dépôt est public, rien de lourd n'y entre"
     case "${f,,}" in
@@ -421,7 +469,7 @@ for zone in "$@"; do
           bad "fichier audio hors liste blanche : $f" "le retirer de la branche et de son historique : dépôt public, jamais une chanson de Benjamin, un son de pack ou un nom de vendeur"
         fi ;;
     esac
-  done < <(git diff --name-only --diff-filter=AM "$base" "$branch")
+  done < <(git -c core.quotePath=false diff --name-only --no-renames --diff-filter=AM "$base" "$branch")
   secret_re='gh''p_[A-Za-z0-9]{36}|-----BEGIN [A-Z ]*PRIVATE ''KEY-----|SIGNING_''PASSWORD *[=:] *["'"'"']?[^$"'"'"'[:space:]{]{6,}'
   secret="$(git diff "$base" "$branch" | grep '^+' | grep -v '^+++' | grep -cE "$secret_re")"
   [ "$secret" -eq 0 ] || bad "motif de secret dans $secret ligne(s) ajoutée(s) (jeton GitHub, clé privée ou SIGNING_PASSWORD écrit en clair)" \

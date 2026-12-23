@@ -529,6 +529,7 @@ a18a000640 « vert: C18T-01, one word per button, one track, the cymbal's name, 
 19cd164954 « vert: my first note moves no key with the app's own size at 130 % (T17 » : vert sans rouge du même test avant lui
 4a3ecd4a22 « vert: the take's bar at 200 % leaves the keys whole » : vert sans rouge du même test avant lui
 eb672507e8 « vert: the Guide's test reads the melody's verdict in its new words (C1 » : vert sans rouge du même test avant lui
+ff5301d702 « vert: the robot reads an empty song's timeline as grey again (Oracles1 » : vert sans rouge du même test avant lui
 4288b942a8 « rouge: mo4-esp, technical words on the Plus page » : rouge sans vert du même test après lui
 a83f65fdaf « rouge: selftest does not run test_release_demandee nor place test_pre_ » : rouge sans vert du même test après lui
 a6888aab63 « rouge: N13 map energy curve runs against its blocks right to left » : rouge sans vert du même test après lui
@@ -891,27 +892,6 @@ fe73bbc7fb « rouge: REP-T17-FEUILLES T17-118 T17-132 T17-88 T17-91 T17-95 T17-1
 b62427f240 « rouge: C18T-01, one word per button, one track, the cymbal's name, pla » : rouge sans vert du même test après lui
 cea5f6f129 « rouge: sound model and sound thrown without a question, bass tuner, ch » : rouge sans vert du même test après lui
 f84e0afc2f « rouge: the take's bar at 200 % pushes the keys under the tabs » : rouge sans vert du même test après lui
-ac0dca8657 « Merge team barre-prise of rep (audit ultra) » : fusion sans trace du portail
-cf4aad0089 « Merge team t17-mix of rep (audit ultra) » : fusion sans trace du portail
-c96356289c « Merge team 10 of c18t (audit ultra) » : fusion sans trace du portail
-701c9514a0 « Merge team 01 of c18t (audit ultra) » : fusion sans trace du portail
-5a1bfe287f « Merge team banc-lots of rep (audit ultra) » : fusion sans trace du portail
-dca15d689b « Merge team padlive-couche of rep (audit ultra) » : fusion sans trace du portail
-fff0f95a5f « Merge team t17-padlive-2 of rep (audit ultra) » : fusion sans trace du portail
-756eda5af7 « Merge team tuto-5 of rep (audit ultra) » : fusion sans trace du portail
-feacf47d63 « Merge team tuto-4 of rep (audit ultra) » : fusion sans trace du portail
-812299c74e « Merge team t17-sons of rep (audit ultra) » : fusion sans trace du portail
-772b80496a « Merge team t17-feuilles of rep (audit ultra) » : fusion sans trace du portail
-d8432485b0 « Merge team t17-liste of rep (audit ultra) » : fusion sans trace du portail
-226a1aaf83 « Merge team v1-graves of rep (audit ultra) » : fusion sans trace du portail
-e2ee03f0a3 « Merge team t17-annuler of rep (audit ultra) » : fusion sans trace du portail
-7f82be9522 « Merge team t17-mix of rep (audit ultra) » : fusion sans trace du portail
-04d30e8d00 « Merge team restes-b of rep (audit ultra) » : fusion sans trace du portail
-7296ef5f4c « Merge team t17-retour of rep (audit ultra) » : fusion sans trace du portail
-c879fb20aa « Merge team approot of rep (audit ultra) » : fusion sans trace du portail
-e03e3bcfb1 « Merge team banc-partage of rep (audit ultra) » : fusion sans trace du portail
-83b78ea7aa « Merge team banc-traces of rep (audit ultra) » : fusion sans trace du portail
-69caeb7f5d « Merge team banc-restes-2 of rep (audit ultra) » : fusion sans trace du portail
 5f27c2c54b « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
 8681637250 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
 0a4d97fb2d « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
@@ -1088,4 +1068,4 @@ d656ce34a4 « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusi
 9fee269afd « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
 e57e378037 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
 270 écarts écrits comme voulus dans scripts/bench/juge-ecarts-voulus.tsv (134 bouchés à la main, 136 gardés avec leur raison)
-chantier : 1089 écarts
+chantier : 1069 écarts

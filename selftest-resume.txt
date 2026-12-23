@@ -616,5 +616,5 @@ vert : Tour3RenameEffectsIdleTest#aFlowEmittedOnAnIoThreadIsWrittenOnTheMainThre
 vert : Tour3RenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
 vert : Tour3SlowOpeningRenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
 vert : Tour3StudioRenameIdleTest#aProjectRenamedInSimpleModeKeepsItsNewName
-machine : 34 Go disque, 15 Go mémoire, 0 démon(s), 0 orphelin
-code testé : e917830f91e7600aab373f342e58af63992d6168
+machine : 33 Go disque, 15 Go mémoire, 0 démon(s), 0 orphelin
+code testé : 60f5be5dcb17a57c0a772e5ab354ba96b86b80dc

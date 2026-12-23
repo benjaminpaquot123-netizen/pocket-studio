@@ -1,2 +1,2 @@
 joue: bash scripts/bench/rejeu-defauts.sh t4-26-prise-clavier t6-da15-ecoute-passee t6-ec17-un-bout-courbe t6-ga14-phrases-batterie t6-ha19-cases-panneau t7-g1-guide-son t9-75-kit t9-d02-cases-grille t9-d06-pointilles-200 t9-d13-volume-cible-id t9-d13-volume-cible-nl t9-d14-lire-la-suite t9-s17-glisse-pointille
-duree: 2556 s
+duree: 2511 s

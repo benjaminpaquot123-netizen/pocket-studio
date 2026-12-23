@@ -1,1 +1,7 @@
-{}
+{
+  "Ce fichier n'est plus là": "这个文件已经不在了",
+  "« %s » a été effacé de l'appareil : il n'y a plus rien à envoyer.": "“%s”已从设备中删除：没有可发送的内容了。",
+  "Refaire l'export": "重新导出",
+  "Refaire la vidéo": "重新制作视频",
+  "Le menu de partage n'a pas pu s'ouvrir : réessaie.": "无法打开分享菜单：请重试。"
+}

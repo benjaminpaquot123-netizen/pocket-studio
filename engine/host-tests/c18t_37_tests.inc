@@ -203,6 +203,46 @@ void testEffectKnobCurvesHaveNoSteps() {
     }
 }
 
+/** The equaliser's low cut and the compressor's mix under a curve, back to 0 slowly or at once: no click. */
+void testLowCutAndCompressorMixCurvesDoNotClick() {
+    using C = ps::CommandType;
+    using I = ps::InsertSlot;
+    // The biggest bend of the wave (its second difference), over the peak: a click stands out there.
+    const auto bend = [](int type, int param, int shape) {
+        const auto held = std::make_unique<ps::Engine>(kRate);
+        ps::Engine& engine = *held;
+        const int slot = 2 * ps::Mixer::kInserts;
+        const std::pair<int, float> soft[] = {{ps::Synth::Osc1Wave, 0.0f}, {ps::Synth::OscMix, 0.0f}, {ps::Synth::Cutoff, 0.35f},
+                                              {ps::Synth::Resonance, 0.0f}, {ps::Synth::FilterEnvAmount, 0.0f},
+                                              {ps::Synth::AmpSustain, 1.0f}, {ps::Synth::NoiseLevel, 0.0f}};
+        for (const auto& [knob, value] : soft) engine.post({C::SynthParam, value, knob});
+        engine.post({C::SetInsertType, 0.0f, slot, type});
+        if (type == I::Comp) {
+            engine.post({C::SetInsertParam, 0.2f, slot, 0});
+            engine.post({C::SetInsertParam, 0.8f, slot, 1});
+        }
+        engine.post({C::SetAutomationTarget, 0.0f, 0, ps::Automation::pack(ps::Automation::InsertParam, 2, 0, param)});
+        for (int i = 0; i < 16; ++i) {
+            const float triangle = static_cast<float>(i < 8 ? i : 16 - i) / 8.0f;
+            engine.post({C::SetAutomationPoint, shape == 0 ? triangle : static_cast<float>(i) / 15.0f, 0, i});
+        }
+        engine.post({C::SynthNoteOn, 0.9f, 45});
+        renderOut(engine, kRate);
+        engine.post({C::SetTransport, 1.0f});
+        renderOut(engine, 2 * kRate);
+        const auto out = renderOut(engine, 4 * kRate);
+        float worst = 0.0f;
+        for (size_t i = 4; i < out.size(); i += 2) worst = std::max(worst, std::fabs(out[i] - 2.0f * out[i - 2] + out[i - 4]));
+        return worst / peakOf(out);
+    };
+    for (const auto& [name, type, param] : {std::tuple<const char*, int, int>{"low cut", I::ParamEqFx, 3}, {"compressor, mix", I::Comp, 8}}) {
+        const float slow = bend(type, param, 0), sudden = bend(type, param, 1);
+        std::printf("  %-16s bend: up and down %.4f, back to 0 at once %.4f\n", name, slow, sudden);
+        CHECK(slow < 0.01f);
+        CHECK(sudden < 0.03f);
+    }
+}
+
 /** The echo and the reverb every track shares: a curve on their knobs moves without steps either. */
 void testSharedEffectCurvesHaveNoSteps() {
     using C = ps::CommandType;
@@ -311,6 +351,7 @@ void testClipVolumeGlides() {
     {"c18t37_high_808_notes_are_in_tune", c18t37::testHigh808NotesAreInTune}, \
     {"c18t37_clip_picked_up_in_its_middle_does_not_click", c18t37::testClipPickedUpInItsMiddleDoesNotClick}, \
     {"c18t37_effect_knob_curves_have_no_steps", c18t37::testEffectKnobCurvesHaveNoSteps}, \
+    {"c18t37_low_cut_and_compressor_mix_curves_do_not_click", c18t37::testLowCutAndCompressorMixCurvesDoNotClick}, \
     {"c18t37_shared_effect_curves_have_no_steps", c18t37::testSharedEffectCurvesHaveNoSteps}, \
     {"c18t37_short_tap_on_the_303_lets_go", c18t37::testShortTapOnThe303LetsGo}, \
     {"c18t37_sampled_settings_turned_do_not_click", c18t37::testSampledSettingsTurnedDoNotClick}, \

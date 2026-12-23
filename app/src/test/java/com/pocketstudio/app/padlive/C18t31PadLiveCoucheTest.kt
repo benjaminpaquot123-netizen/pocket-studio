@@ -58,8 +58,8 @@ class C18t31PadLiveCoucheTest {
     private val starter: LivePads = PadLive.placed(
         LivePads(), 0, LiveStarter.PADS.map { p -> LiveClip("x.wav", p.name, if (p.oneShot) 1 else p.beats, p.oneShot, p.gain) },
     )
-    private val ui = PadLiveUi(
-        starter, List(LivePads.ALL) { 0 }, page = 0, pack = "fete", playing = false, tempoBpm = 100.0, beatsPerBar = 4, canUndo = false,
+    private fun ui(pads: LivePads = starter, played: PlayedTakeUi = PlayedTakeUi.Ready) = PadLiveUi(
+        pads, List(LivePads.ALL) { 0 }, page = 0, pack = "fete", playing = false, tempoBpm = 100.0, beatsPerBar = 4, canUndo = false, played = played,
     )
 
     @After
@@ -78,7 +78,7 @@ class C18t31PadLiveCoucheTest {
             key(now) {
                 CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, now.text)) {
                     PocketStudioTheme {
-                        Box(Modifier.requiredSize(now.width.dp, now.height.dp)) { PadLiveScreen(ui.copy(pads = pads), PadLiveActions(), clockOf = { -1 }, still = true) }
+                        Box(Modifier.requiredSize(now.width.dp, now.height.dp)) { PadLiveScreen(ui(pads = pads), PadLiveActions(), clockOf = { -1 }, still = true) }
                     }
                 }
             }
@@ -146,7 +146,7 @@ class C18t31PadLiveCoucheTest {
             key(place) {
                 PocketStudioTheme {
                     Box(Modifier.requiredSize(place.first.substringBefore('x').toInt().dp, place.first.substringAfter('x').toInt().dp)) {
-                        PadLiveScreen(ui.copy(played = played), PadLiveActions(), clockOf = { -1 }, still = true)
+                        PadLiveScreen(ui(played = played), PadLiveActions(), clockOf = { -1 }, still = true)
                     }
                 }
             }
@@ -180,7 +180,7 @@ class C18t31PadLiveCoucheTest {
         val problems = ArrayList<String>()
         onEach(phones(listOf("411x610", "411x648", "411x706", "411x720", "640x336", "752x336"), listOf(1.3f, 1.5f, 2f), listOf(Lang.FR, Lang.DE, Lang.AR, Lang.JA))) { p, texts ->
             val names = texts.filterKeys { it.startsWith("padlive_name_") }
-            assertEquals("$p: a name on each pad", PadLive.filled(ui.pads, 0), names.size)
+            assertEquals("$p: a name on each pad", PadLive.filled(starter, 0), names.size)
             for ((tag, n) in names) if (sliced(n)) problems += "$p $tag « ${words(n)} »"
         }
         none("a name sliced", problems)

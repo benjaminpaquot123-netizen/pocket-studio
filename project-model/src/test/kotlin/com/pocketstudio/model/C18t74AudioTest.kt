@@ -1,0 +1,161 @@
+package com.pocketstudio.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** C18T-74: the audio tracks: a loop that follows the tempo, a take over a loop, a part that carries on, a take sung on a variation. */
+class C18t74AudioTest {
+    /** A loop stretched to the song's tempo: never said off the beat, its length counted as it plays. */
+    @Test
+    fun aLoopThatFollowsTheTempoIsNotSaidOffTheBeat() {
+        val clip = AudioClip("b.wav", "b", seconds = 4.248, loopSteps = 32, bpm = 113.0, fit = true)
+        assertFalse("said off the beat", clip.tempoDiffers(150.0))
+    }
+
+    /** In 5/4, a long sound comes back on a bar line. */
+    @Test
+    fun aLongSoundInFiveFourLoopsOnTheBar() {
+        val clip = AudioClip("b.wav", "b", seconds = 200.0, loopSteps = AudioClip.barsFor(200.0, 120.0, 5) * 20, bpm = 120.0).sanitized()
+        assertEquals("steps past the last bar line", 0, clip.loopSteps % 20)
+    }
+
+    /** The loop counts for the bars it plays: two bars, whatever the song's tempo. */
+    @Test
+    fun aLoopThatFollowsTheTempoCountsItsBars() {
+        val clip = AudioClip("b.wav", "b", seconds = 4.0, loopSteps = 0, once = true, bpm = 120.0, fit = true)
+        for (tempo in listOf(90.0, 120.0, 150.0)) assertEquals("at $tempo", 32, clip.steps(tempo))
+        assertEquals("one that keeps its speed", 40, clip.copy(fit = false).steps(150.0))
+        assertTrue(clip.copy(fit = false).tempoDiffers(150.0))
+    }
+
+    /** Past what a loop can be stretched by, it keeps its speed: still said off the beat. */
+    @Test
+    fun control_aLoopTooFarFromTheTempoIsStillSaidOffTheBeat() {
+        val clip = AudioClip("b.wav", "b", seconds = 4.0, loopSteps = 32, bpm = 60.0, fit = true)
+        assertTrue(clip.tempoDiffers(150.0))
+    }
+
+    /** In 4/4 nothing changes, and a loop never passes the longest one. */
+    @Test
+    fun control_aLongSoundInFourFour() = assertEquals(AudioClip.MAX_LOOP / 16, AudioClip.barsFor(100_000.0, 120.0, 4))
+
+    private fun retaken(fit: Boolean): AudioClip {
+        val loop = AudioClip("boucle.wav", "Boucle", seconds = 4.8, loopSteps = 32, bpm = 100.0, fit = fit, scene = 0)
+        val p = Project(audioTracks = listOf(AudioTrack(0, "Voix", clip = loop)))
+        val q = p.withTake(PendingTake(0, "prise.wav", "Prise", seconds = 4.0, bpm = 120.0, replaces = "boucle.wav", scene = 0))
+        return q.audioTracks.first { it.id == 0 }.clip!!.also { assertEquals("prise.wav", it.file) }
+    }
+
+    @Test
+    fun aVoiceRecordedOverALoopKeepsItsSpeed() {
+        assertFalse("a take is not stretched when the tempo changes", retaken(fit = true).follows)
+    }
+
+    @Test
+    fun control_aVoiceRecordedOverAnotherSoundKeepsItsSpeed() {
+        assertFalse(retaken(fit = false).follows)
+    }
+
+    private val voice = SongPart.audio(0)
+
+    /** One bar of drums at 120, its part eight times. */
+    private fun song(repeats: Int = 8) = Project(tempoBpm = 120.0, song = listOf(SongPart(0, repeats = repeats))).sanitized()
+
+    /** A take of the scene, « une fois par partie », on audio track 0. */
+    private fun Project.withVoice(seconds: Double): Project {
+        val p = if (audioTracks.isEmpty()) addAudioTrack()!! else this
+        return p.copy(audioTracks = p.audioTracks.map { it.copy(clip = AudioClip("v.wav", "Prise", seconds = seconds, scene = 0, once = true)) })
+    }
+
+    @Test
+    fun theVoiceIsNotDrawnAgainWhereItCarriesOn() {
+        val p = song().withVoice(2.0).fillAtEnd(0)
+        val spans = p.audioSpans(0)
+        assertEquals("control: drawn in its part", 1, spans[0].size)
+        assertEquals("the take ended long before the fill", 7, p.song[1].fromBars(voice))
+        assertEquals("drawn over the fill", emptyList<ClosedFloatingPointRange<Float>>(), spans[1])
+    }
+
+    /** A take that lasts into the part that carries on: what is left of it is shown there, from its start. */
+    @Test
+    fun aVoiceStillSingingIsDrawnToItsEnd() {
+        val p = song().withVoice(15.0).fillAtEnd(0)
+        assertEquals(7, p.song[1].fromBars(voice))
+        val span = p.audioSpans(0)[1].single()
+        assertEquals(0f, span.start, 0.001f)
+        assertEquals("half a bar is left", 0.5f, span.endInclusive, 0.01f)
+    }
+
+    /** A loop carries on where it was: heard all along the part. */
+    @Test
+    fun control_aLoopThatCarriesOnIsDrawnAllAlong() {
+        val base = song().withVoice(2.0)
+        val p = base.copy(audioTracks = base.audioTracks.map { t -> t.copy(clip = t.clip!!.copy(once = false, loopSteps = 16)) }).fillAtEnd(0)
+        val spans = p.audioSpans(0)[1]
+        assertEquals(0f, spans.first().start, 0.001f)
+        assertEquals(1f, spans.last().endInclusive, 0.001f)
+    }
+
+    /** Two scenes, the part plays the variation while the audio track is set on the first one. */
+    private fun varied(takeOn: Int): Project {
+        val p = Project().syncScenes()
+        val two = p.copy(scenes = listOf(p.allScenes[0], p.allScenes[0].copy(label = "Variation")), song = listOf(SongPart(0), SongPart(1, play = mapOf(voice to 0))))
+        return two.addAudioTrack()!!.let { q -> q.copy(audioTracks = q.audioTracks.map { it.copy(clip = AudioClip("v.wav", "Prise", seconds = 2.0, loopSteps = 16, scene = takeOn)) }) }.sanitized()
+    }
+
+    @Test
+    fun aTakeMadeOnAVariationIsHeardInItsPart() {
+        val p = varied(takeOn = 1)
+        assertTrue("heard where it was sung", p.audioPlays(0, p.song[1]))
+        assertFalse("not in the other part", p.audioPlays(0, p.song[0]))
+    }
+
+    @Test
+    fun control_aTakeOfTheSceneItsPartPlaysIsHeard() {
+        val p = varied(takeOn = 0)
+        assertTrue(p.audioPlays(0, p.song[0]) && p.audioPlays(0, p.song[1]))
+    }
+
+    /** V1-231: the bars sung again are a take of their own, with its own name. */
+    @Test
+    fun aPassageSungAgainHasItsOwnName() {
+        val sung = AudioClip("a.wav", "Prise 1", seconds = 4.0, loopSteps = 32, bpm = 120.0, take = 1)
+        val p = Project(audioTracks = listOf(AudioTrack(0, "Voix", clip = sung)))
+        val take = PendingTake(0, "b.wav", "Prise 2", seconds = 4.0, bpm = 120.0)
+        val q = p.withPassage(take, sung, "c.wav", 4.0, 0.0)
+        assertEquals("Prise 2", q.audioTracks[0].clip!!.name)
+        assertEquals(2, q.audioTracks[0].clip!!.take)
+        assertEquals("Prise 1", q.audioTracks[0].previous!!.name)
+    }
+
+    private fun String.hasHalfLetter() = indices.any { i ->
+        (this[i].isHighSurrogate() && getOrNull(i + 1)?.isLowSurrogate() != true) || (this[i].isLowSurrogate() && getOrNull(i - 1)?.isHighSurrogate() != true)
+    }
+
+    /** C18-rythme-13: every name kept by the project is cut on a whole letter. */
+    @Test
+    fun noNameIsCutInTheMiddleOfAnEmoji() {
+        fun long(max: Int) = "a".repeat(max - 1) + "\uD83D\uDD25 fin"
+        val names = buildMap {
+            for (m in listOf(24, 40, 60)) {
+                put("audio track $m", AudioTrack(0, long(m)).sanitized().name)
+                put("clip $m", AudioClip("a.wav", long(m), seconds = 1.0).sanitized().name)
+                put("track $m", InstrumentTrack(1, long(m)).sanitized().name)
+                put("sampled $m", SampledPatch(file = "a.wav", name = long(m)).sanitized().name)
+                put("pad $m", PadSample("a.wav", long(m)).sanitized().name)
+                put("layer $m", PadLayer.cleaned(listOf(PadLayer("a.wav", long(m), from = 64))).single().name)
+                put("synth $m", Project(synthTrackName = long(m)).sanitized().synthTrackName)
+                val f = Freeze.frozen(Project(song = listOf(SongPart(0))), 0, "g.wav", 2.0, long(m))!!.audioTracks.single()
+                put("frozen $m", f.name)
+                put("frozen clip $m", f.clip!!.name)
+            }
+        }
+        assertEquals(emptyMap<String, String>(), names.filterValues { it.hasHalfLetter() })
+    }
+
+    /** A pad's name holds sixty letters, a kit's name among them. */
+    @Test
+    fun aPadsNameHoldsSixtyLetters() = assertEquals(60, PadSample("a.wav", "a".repeat(80)).sanitized().name.length)
+}

@@ -528,7 +528,7 @@ check "copie: the same, asked for the other lot" 1 "« src/j.txt »" tour-9 --br
 # Renamed by both, then renamed again by one: git stops on the names, not on what it puts back in the file.
 again() { git checkout -q eq/tour-9-un; git mv src/j.txt src/k.txt; git commit -q -m "again"; git checkout -q fx-int; }
 twins; move un src/j.txt; move deux src/j.txt; at un '30s/$/ un/'; again
-check "copie: changed and renamed again by one, git finds a conflict of names: refused, in doubt" 1 "« src/j.txt »" tour-9
+check "copie: changed and renamed again by one, the copy kept: accepted" 0 "aucun fichier commun" tour-9
 git checkout -q eq/tour-9-un; sed -i '10s/ C//;20s/ C//' src/k.txt; git add src/k.txt; git commit -q -m "undone"; git checkout -q fx-int
 check "copie: renamed again by one, then undone: refused" 1 "touchent « src/" tour-9
 check "copie: the same, asked for the other lot" 1 "touchent « src/" tour-9 --branche eq/tour-9-deux

@@ -13,12 +13,15 @@
 # changes that file its own way (a renaming is a change), or one of them undoes the copy by its exact opposite, they
 # are. So are they when a trial merge shows that the copy of one changes the file of the other without a word (a copy
 # undone in some other way, which would come back). « No conflict » does not promise a clean merge: the lot that changes
-# the file besides may have changed the copied lines again; git then stops there and says so. Not
-# recognised, so refused, as before: the same change cut into other commits (one here, two there), a copy next to a
-# line one lot had already changed, a copy undone then made again, one the base has meanwhile, one with a mode changed
-# on one side only, one made after the file was renamed, a copied line changed again in a file that itself holds
-# « <<<<<<< » or « ======= » lines or that .gitattributes merges its own way, and a file both have renamed that one of
-# them renames again. What a merge commit does by hand is only looked at in files the other commits of both change.
+# the file besides may have changed the copied lines again; git then stops there and says so. Each file is judged by
+# itself: the same lines taken out of a file by both, then put in other files, are a copy; a file deleted by both, when
+# each also has other files of its own, is not (its text may live on there twice), unless one same commit renames it.
+# Not recognised, so refused, as before: the same change cut into other commits (one here, two there), a copy next to a
+# line that a lot or its base had already changed, a copy in a text that repeats itself when the bases differ, a copy
+# undone then made again, one the base has meanwhile, one with a mode changed on one side only, one made after the file
+# was renamed, a copied line changed again in a file that itself holds « <<<<<<< » or « ======= » lines or that
+# .gitattributes merges its own way. What a merge commit does by hand is only looked at in files the other commits of
+# both change. Only git and python3 are watched for a breakdown, not awk, sort, comm, grep or sed.
 #   scripts/bench/lots-ouverts.sh <tour-N>                       every pair of open lots
 #   scripts/bench/lots-ouverts.sh <tour-N> --branche <branch>    only the pairs with this branch (the pre-flight)
 #   scripts/bench/lots-ouverts.sh <tour-N> --libres <file> …     before opening a lot: are these files free?
@@ -351,7 +354,8 @@ trial() { # <file> <commit> <commit>: merged without a checkout: <file> gets the
 # in lot <b> without a word when the two are merged. Where git finds a conflict it stops and says so: only the rest of
 # the file counts there. What <a> got from the base is not counted: <b> is compared as it will be with it. Without a
 # common start with the base, all of them.
-revives() ( # <files> <a> <b>
+# <own>: files <a> does have changes of its own in, which a renaming may lead to: <b> is asked about those.
+revives() ( # <files> <a> <b> <own>
   export GIT_OBJECT_DIRECTORY="$tmp/objects" GIT_ALTERNATE_OBJECT_DIRECTORIES="$objects${GIT_ALTERNATE_OBJECT_DIRECTORIES:+:$GIT_ALTERNATE_OBJECT_DIRECTORIES}"
   [ -n "$1" ] || exit 0
   start="$(git merge-base "$base" "${head[$2]}")" || { printf '%s\n' "$1"; exit 0; }
@@ -362,7 +366,7 @@ revives() ( # <files> <a> <b>
   fi
   trial "$tmp/trial" "$alone" "${head[$2]}" || exit 1
   git -c core.quotePath=false diff --raw --no-abbrev --no-renames --no-ext-diff "$alone" "$(head -1 "$tmp/trial")" > "$tmp/revived" || exit 1
-  printf '%s\n' "$1" > "$tmp/files" || exit 1
+  printf '%s\n' "$1" > "$tmp/files" && printf '%s\n' "$4" > "$tmp/besides" || exit 1
   python3 -I - "$tmp" "$alone" "${head[$2]}" "$tmp/all.${listed[$2]}" "$tmp/all.${listed[$3]}" <<'PY'
 import subprocess, sys
 tmp, alone, other = sys.argv[1:4]
@@ -415,7 +419,7 @@ if moved:  # (those <b> has and <a> has not)
                                  b"--diff-filter=D", alone.encode(), other.encode()], stdout=subprocess.PIPE, check=True).stdout.split(b"\n"))
 # A file <a> does not have, changed by it all the same: git saw a renaming, in one commit or not.
 asked |= moved
-for name in sorted(asked & changed):
+for name in sorted((asked & changed) - set(rows(tmp + "/besides"))):
     if name in stages:
         if name in before and name in after:
             if not silent(name):
@@ -425,6 +429,32 @@ for name in sorted(asked & changed):
     sys.stdout.buffer.write(name + b"\n")
 PY
 )
+# Those of <files> gone from both heads whose text may live on elsewhere, in each lot its own way: the merge would keep
+# both without a word. In doubt they are: a file deleted is only a copy when both delete it by one same whole commit that
+# also makes a file (a renaming), or when one of the two has no other file of its own.
+moved_apart() { # <files> <a> <b> <files the heads do not share>
+  local gone f x y
+  [ -n "$1" ] || return 0
+  gone="$(printf '%s\n' "$1" | awk -v a="${head[$2]}" -v b="${head[$3]}" '{ print a ":" $0; print b ":" $0 }' | git cat-file --batch-check \
+    | awk '/ missing$/ { sub(/ missing$/, ""); sub(/^[^:]*:/, ""); if (++n[$0] == 2) print }')" || return 1
+  [ -n "$gone" ] || return 0
+  x="$(common_all "$4" "${files[$2]}")"; y="$(common_all "$4" "${files[$3]}")"
+  [ -n "$(comm -23 <(printf '%s\n' "$x") <(printf '%s\n' "$y"))" ] && [ -n "$(comm -13 <(printf '%s\n' "$x") <(printf '%s\n' "$y"))" ] || return 0
+  while read -r f; do
+    x="$(removals "$f" "$2")" && y="$(removals "$f" "$3")" || return 1
+    [ -n "$x" ] && [ "$x" = "$y" ] || printf '%s\n' "$f"
+  done <<< "$gone"
+}
+removals() { # <file> <lot>: the patch-ids of the whole commits by which this lot deletes this file and makes another
+  local commits c names
+  commits="$(git -c core.quotePath=false log --no-merges --no-renames --diff-filter=D --format=%H "${ref[$2]}" --not "$base" -- ":(top,literal)$1")" || return 1
+  for c in $commits; do
+    names="$(git diff-tree --root -r --no-commit-id --no-renames --diff-filter=A --name-only "$c")" || return 1
+    [ -n "$names" ] || { echo "commit $c"; continue; }
+    [ -s "$tmp/whole.$c" ] || git diff-tree --root -r -p --binary --full-index --no-renames --no-ext-diff --no-textconv "$c" | git patch-id --verbatim > "$tmp/whole.$c" || return 1
+    cut -d' ' -f1 "$tmp/whole.$c" || return 1
+  done
+}
 notes=()
 for ((i = 0; i < ${#open[@]}; i++)); do
   for ((j = i + 1; j < ${#open[@]}; j++)); do
@@ -449,11 +479,12 @@ for ((i = 0; i < ${#open[@]}; i++)); do
       # The same file in both heads, byte for byte: nothing to wait for (gone from both by a renaming is not that).
       unlike="$(git -c core.quotePath=false diff --name-only --no-renames --no-ext-diff "${head[$a]}" "${head[$b]}")" || lost
       renamed="$(cat "$tmp/renames.${listed[$a]}" "$tmp/renames.${listed[$b]}")" || lost
+      twice="$(moved_apart "$shared" "$a" "$b" "$unlike")" || lost
       shared="$(common_all "$shared" "$unlike"$'\n'"$renamed")" || lost
       # Changed by both; or by one, or none, and the merge would change it all the same.
-      back="$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_a" "$by_a"))" "$a" "$b")" || lost
-      back+=$'\n'"$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_b" "$by_b"))" "$b" "$a")" || lost
-      shared="$(common_all "$shared" "$(common_all "$by_a" "$by_b")"; grep . <<< "$back" | sort -u)"
+      back="$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_a" "$by_a"))" "$a" "$b" "$by_a")" || lost
+      back+=$'\n'"$(revives "$(comm -23 <(common_all "$shared" "$shared") <(common_all "$by_b" "$by_b"))" "$b" "$a" "$by_b")" || lost
+      shared="$(common_all "$shared" "$(common_all "$by_a" "$by_b")"; grep . <<< "$back"$'\n'"$twice" | sort -u)"
     fi
     f="$(head -1 <<< "$shared")"
     if [ -n "$f" ]; then

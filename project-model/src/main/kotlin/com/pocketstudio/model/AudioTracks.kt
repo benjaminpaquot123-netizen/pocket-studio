@@ -146,6 +146,12 @@ data class AudioClip(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val take: Int = 0,
     /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
+    /**
+     * C18T-68: sung on a variation whose part still played this track from another scene, it was brought
+     * home ([broughtHome]); what the part played before, given back with that scene's take ([chooseTake]).
+     * Left out of the file when null.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val instead: PlayedInstead? = null,
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = fit && !song && bpm > 0.0
@@ -320,13 +326,11 @@ fun Project.audioEndBars(): Int = audioTracks.maxOfOrNull { t ->
  * Audio track [id] sounds in song [part]; null: scene [scene] played on its own (live or a loop
  * export), where a song clip stays silent (it belongs to the song: it plays in song playback and
  * its export). A scene clip sounds only with its own scene ([AudioClip.scene]): the one the part
- * plays for this track, or the part's own (a take made on a variation is heard there, C18T-68).
+ * plays for this track.
  */
 fun Project.audioPlays(id: Int, part: SongPart?, scene: Int = this.scene): Boolean {
     val clip = audioTracks.firstOrNull { it.id == id }?.clip
-    if (part != null) {
-        return part.plays(SongPart.audio(id)) && (clip == null || clip.belongsTo(part.sceneFor(SongPart.audio(id))) || clip.belongsTo(part.scene))
-    }
+    if (part != null) return part.plays(SongPart.audio(id)) && clip?.belongsTo(part.sceneFor(SongPart.audio(id))) != false
     return clip?.song != true && clip?.belongsTo(scene) != false
 }
 
@@ -347,7 +351,40 @@ fun Project.chooseTake(id: Int, index: Int): Project {
     val chosen = others.getOrNull(index) ?: return this
     val kept = listOfNotNull(t.clip) + others.filterIndexed { i, _ -> i != index }
     // Another take on a frozen track's audio: no longer the frozen sound (the notes play again).
-    return withAudioTrack(t.copy(clip = chosen, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0, frozenContext = null))
+    return playedFor(id, t.clip, chosen).withAudioTrack(t.copy(clip = chosen, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0, frozenContext = null))
+}
+
+/** The parts of scene [scene] played audio track [id] from scene [plays] ([AudioClip.instead]). */
+@Serializable
+data class PlayedInstead(val scene: Int, val plays: Int)
+
+/**
+ * A take just sung on scene [scene] is heard in its parts (C18T-68): when each of them plays audio
+ * track [id] from another scene (a variation made from a part with a voice), they all play it from
+ * their own again. One that already does: the others were set otherwise on purpose, and stay so.
+ */
+internal fun Project.broughtHome(id: Int, scene: Int): Pair<Project, PlayedInstead?> {
+    val key = SongPart.audio(id)
+    val parts = song.filter { it.scene == scene }
+    if (parts.isEmpty() || parts.any { it.sceneFor(key) == scene }) return this to null
+    val home = song.map { if (it.scene == scene) it.copy(play = it.play - key) else it }
+    return copy(song = home) to PlayedInstead(scene, parts.first().sceneFor(key))
+}
+
+/** Going from take [from] to take [to] of audio track [id]: the parts one of them was brought home in ([AudioClip.instead]) follow. */
+private fun Project.playedFor(id: Int, from: AudioClip?, to: AudioClip): Project {
+    val key = SongPart.audio(id)
+    // An index that no longer says the takes' own scenes (scenes moved since) is left alone.
+    val back = from?.instead?.takeIf { it.scene == from.scene && it.plays == to.scene }
+    val home = to.instead?.takeIf { it.scene == to.scene }
+    if (back == null && home == null) return this
+    return copy(song = song.map { part ->
+        when {
+            back != null && part.scene == back.scene && key !in part.play -> part.copy(play = part.play + (key to back.plays))
+            home != null && part.scene == home.scene && part.play[key] == home.plays -> part.copy(play = part.play - key)
+            else -> part
+        }
+    })
 }
 
 /**

@@ -92,6 +92,8 @@ fun Project.withTake(take: PendingTake): Project {
     if (previous != null && take.punch != null && previous.stretchedAt(take.bpm)) return p.withKeptTake(take)
     val sameAnchor = previous != null && previous.song == take.song
     val bars = AudioClip.barsFor(take.seconds, take.bpm, beatsPerBar)
+    val home = if (take.song) null else take.scene
+    val (heard, instead) = if (home == null) p to null else p.broughtHome(take.track, home)
     val clip = (previous ?: AudioClip(take.file, take.name)).copy(
         file = take.file,
         name = take.name,
@@ -101,7 +103,8 @@ fun Project.withTake(take: PendingTake): Project {
         loopSteps = bars * stepsPerBar,
         once = if (sameAnchor) previous!!.once else !take.song,
         bpm = take.bpm,
-        scene = if (take.song) null else take.scene,
+        scene = home,
+        instead = instead ?: previous?.instead?.takeIf { it.scene == home },
         // « Décaler la prise » corrects the latency: the new take needs it too. What a cut of the
         // old take left in its offset belonged to that recording only.
         offsetMs = previous?.manualOffsetMs ?: 0f,
@@ -114,7 +117,7 @@ fun Project.withTake(take: PendingTake): Project {
     // The take it replaces stays one touch away (« Prise précédente »), the older ones in the take picker.
     val kept = if (previous != null) listOf(previous) + track.otherTakes else track.otherTakes
     // A take on a frozen track's audio is a take: no longer the frozen sound (the notes play again).
-    return p.withAudioTrack(track.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0, frozenContext = null))
+    return heard.withAudioTrack(track.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0, frozenContext = null))
 }
 
 /**

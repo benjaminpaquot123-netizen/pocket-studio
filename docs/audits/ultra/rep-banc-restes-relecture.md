@@ -1,8 +1,9 @@
 # Relecture neuve du lot REP-BANC-RESTES
 
-relu : 6a07ee1e0c88c27ae19933843c6ff6c7c3a82a51
+relu : e383b74355a1fadd98faa9c2da4363ea8b32e067
 
-Deuxième passage. Le premier portait sur `c554089d2de5b5d924ade7979e08bd3fe89a772a` et a conclu à un bloquant et aucun
+Troisième passage, le 2026-12-23, après la fusion de l'intégration : section à la fin. Le deuxième portait sur
+`6a07ee1e0c88c27ae19933843c6ff6c7c3a82a51`. Le premier portait sur `c554089d2de5b5d924ade7979e08bd3fe89a772a` et a conclu à un bloquant et aucun
 grave (huit mineurs). Depuis, seul `docs/audits/ultra/rep-banc-restes-rapport.md` a changé (vérifié par `git diff`) :
 les constats sur le code valent donc toujours.
 
@@ -62,5 +63,27 @@ Aucun.
    `|| true`). Ces lignes datent d'avant le lot.
 
 Déclarés dans le rapport, toujours vrais, rien à refaire pour l'entrée : les mineurs 3, 6, 7 et 8 du premier passage.
+
+## Fusion de l'intégration (2026-12-23)
+
+Ce qui a bougé depuis `6a07ee1e0` : la relecture (`59a40a25a`) et la fusion `e383b7435`, rien d'autre.
+- Fusion mécanique : son arbre est celui de `git merge-tree --write-tree` sur ses deux parents (`36d78deed`), sans
+  conflit ni retouche à la main.
+- Aucun fichier de la ligne « fichiers: » du rapport n'a changé avec elle ; aucun fichier de l'intégration n'a disparu.
+
+Lignes « chemin: », jouées sur le rapport de la branche avec les deux versions de `rapport-zone.py` :
+- `eq/paquet-49` (identique à celle de l'intégration fusionnée) : sortie 1, six refus, exactement les six lignes
+  « test: scripts/… » (« is not « chemin: <écran> | test: Classe#méthode » ») ; les six lignes `Classe#méthode` passent ;
+- celle du lot : sortie 0, les six filtres, aucun refus.
+Le refus vient donc de l'ancien outil, pas du rapport. Tant que l'intégration garde l'ancien, un contrôle lancé depuis
+elle refusera ce rapport.
+
+Rejoué sur `e383b7435`, vert : `test_fusion_bases.py` 12, `test_ci_rouge_relances.py` 19, `test_stable.py` 5,
+`test_verifie_fiches.py` 6, `scripts/ci/test_shards.py` 7, `test_selftest_couvre.sh` 15, `test_garde_transverse.sh` 15.
+`test_pre_vol.sh` : pas allé au bout, coupé deux fois par la limite de 9 minutes (machine chargée). Au premier essai,
+117 verts, 0 rouge ; seul le tout dernier contrôle (« shards.py » vert sur l'arbre fusionné) et le bilan n'ont pas été joués.
+
+Non rejoué après la fusion : tout test Gradle (dont les six filtres de « tests: »), `selftest.sh`,
+`controles-rapides.sh` en entier et `garde-transverse.sh`. Aucun constat nouveau ; les trois mineurs ci-dessus restent.
 
 Verdict : 0 bloquant, 0 grave

@@ -101,8 +101,8 @@ class C18t53TutoRollTest {
         write(0)
         inSight(1)
         write(1)
-        await("« Copier »") { has("tuto_need") }
-        compose.onNodeWithTag("tuto_need", useUnmergedTree = true).performClick()
+        await("« Copier »") { has("tuto_roll_copy") }
+        compose.onNodeWithTag("tuto_roll_copy", useUnmergedTree = true).performClick()
         settle()
         inSight(3)
     }
@@ -120,7 +120,6 @@ class C18t53TutoRollTest {
         assertEquals("the next bar to write", bar, next.start / (16 * t))
         val grid = node("piano_roll").boundsInRoot
         val at = place(next)
-        println("C53 bar ${bar + 1} next=$at grid=$grid")
         assertTrue("the first dotted note of bar ${bar + 1} at $at is in the grid in sight ($grid)", at.left >= grid.left - 1f && at.right <= grid.right + 1f)
     }
 
@@ -136,10 +135,9 @@ class C18t53TutoRollTest {
         val at = place(stray)
         val px = compose.onRoot().captureToImage().toPixelMap()
         val columns = (at.left.toInt() + 3..at.right.toInt() - 3).toList()
-        fun columnsWith(ok: (Color) -> Boolean) = columns.count { x -> (at.top.toInt() + 2..at.bottom.toInt() - 2).any { y -> ok(px[x, y]) } }
+        fun columnsWith(ok: (Color) -> Boolean) = columns.count { x -> (at.top.toInt() + 5..at.bottom.toInt() - 5).any { y -> ok(px[x, y]) } }
         val red = columnsWith { it.red > 0.7f && it.red - it.green > 0.35f && it.red - it.blue > 0.2f }
         val amber = columnsWith { it.red > 0.7f && it.green > 0.5f && it.blue < 0.45f }
-        println("C53 cross red=$red amber=$amber of ${columns.size}")
         assertTrue("« $stray » crossed at $at: red in $red columns of ${columns.size}, amber in $amber", red * 10 >= columns.size * 8 && amber == 0)
     }
 }

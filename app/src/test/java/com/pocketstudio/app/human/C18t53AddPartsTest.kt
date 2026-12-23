@@ -39,12 +39,14 @@ class C18t53AddPartsTest : HumanTester("C18t53AddParts") {
         val panel = node("tuto_panel").boundsInWindow
         val seen = add.boundsInWindow
         val overPanel = minOf(seen.bottom, panel.top) - seen.top
-        println("C53 add at $font: $seen of ${add.size}, panel $panel")
         assertEquals("« + B · Intro » at $font %: $seen of ${add.size}, the panel at $panel", add.size.height, overPanel.toInt())
     }
 
     @Test
     fun theSecondPartIsWholeOverThePanelAt100() = secondPartIsWhole(100)
+
+    @Test
+    fun theSecondPartIsWholeOverThePanelAt130() = secondPartIsWhole(130)
 
     @Test
     fun theSecondPartIsWholeOverThePanelAt200() = secondPartIsWhole(200)

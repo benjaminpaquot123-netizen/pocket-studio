@@ -167,19 +167,20 @@ val LocalSpots = staticCompositionLocalOf<SpotRegistry?> { null }
  * This control is [id] for the missions, and [label] (a few words, already translated) in the
  * « ? » labels of the screen. Does nothing outside the app's registry (tests, previews).
  */
-fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList(), roomAbove: androidx.compose.ui.unit.Dp = 0.dp): Modifier =
-    this then SpotElement(id, label, revealFrom, roomAbove)
+fun Modifier.spot(id: String, label: String? = null, revealFrom: List<String> = emptyList(), roomAbove: androidx.compose.ui.unit.Dp = 0.dp, leastAbove: androidx.compose.ui.unit.Dp = roomAbove): Modifier =
+    this then SpotElement(id, label, revealFrom, roomAbove, leastAbove)
 
 /** [spot] as a modifier node: it reads the registry where it is attached and leaves it when detached. */
-private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>, val roomAbove: androidx.compose.ui.unit.Dp) :
+private data class SpotElement(val id: String, val label: String?, val revealFrom: List<String>, val roomAbove: androidx.compose.ui.unit.Dp, val leastAbove: androidx.compose.ui.unit.Dp) :
     androidx.compose.ui.node.ModifierNodeElement<SpotNode>() {
-    override fun create() = SpotNode(id, label, revealFrom, roomAbove)
+    override fun create() = SpotNode(id, label, revealFrom, roomAbove, leastAbove)
     override fun update(node: SpotNode) {
         if (node.id != id) node.leave()
         node.id = id
         node.label = label
         node.revealFrom = revealFrom
         node.roomAbove = roomAbove
+        node.leastAbove = leastAbove
     }
 }
 
@@ -191,6 +192,8 @@ internal class SpotNode(
     var id: String, var label: String?, var revealFrom: List<String> = emptyList(),
     /** Room a reveal keeps free over it (the song's add buttons: the part an add puts right above them). */
     var roomAbove: androidx.compose.ui.unit.Dp = 0.dp,
+    /** What stays of [roomAbove] when a very big font leaves no room for it and for the control over the tuto's panel. */
+    var leastAbove: androidx.compose.ui.unit.Dp = roomAbove,
 ) : Modifier.Node(),
     androidx.compose.ui.node.GlobalPositionAwareModifierNode,
     androidx.compose.ui.node.CompositionLocalConsumerModifierNode {
@@ -209,6 +212,9 @@ internal class SpotNode(
 
     /** [roomAbove] in pixels. */
     internal val roomAbovePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { roomAbove.toPx() } else 0f
+
+    /** [leastAbove] in pixels. */
+    internal val leastAbovePx: Float get() = if (isAttached) with(currentValueOf(androidx.compose.ui.platform.LocalDensity)) { leastAbove.toPx() } else 0f
 
     override fun onGloballyPositioned(coordinates: androidx.compose.ui.layout.LayoutCoordinates) {
         width = coordinates.size.width.toFloat()
@@ -268,6 +274,17 @@ internal class SpotNode(
                     // stayed under the finger. The room asked over it ([roomAbove]) comes first then. A no-op without it.
                     val room = roomAbovePx
                     if (room > 0f) bringIntoView { Rect(0f, -room - fade, width, minOf(height, 1f)) }
+                    // C18T-53, V1-114 (seat of ch. 9, 200 %): the whole help sentence kept over the add buttons left « + B ·
+                    // Intro » under the panel. With a very big font the buttons come up over the panel first, then only the
+                    // least room over them. A no-op when they are whole over it.
+                    if (room > leastAbovePx && currentValueOf(androidx.compose.ui.platform.LocalDensity).fontScale >= BIG_FONT) {
+                        androidx.compose.runtime.withFrameNanos { }
+                        val cover = if (r != null && r.windowHeight > 0f && r.coverTop < r.windowHeight) r.windowHeight - r.coverTop else 0f
+                        if (r != null && windowTop + height > r.coverTop) {
+                            bringIntoView { Rect(0f, 0f, width, height + cover) }
+                            bringIntoView { Rect(0f, -leastAbovePx - fade, width, 1f) }
+                        }
+                    }
                 } else bringIntoView()
             }
         }

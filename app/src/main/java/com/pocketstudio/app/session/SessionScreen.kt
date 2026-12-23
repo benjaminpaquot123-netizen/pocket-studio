@@ -652,7 +652,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                         if (!compensated && push.y < 0f && rest > 0f) { slack += rest; owed = rest }
                     } else addRowY = y
                 }
-                .spot("song_add", roomAbove = addRoom(helpTop, addRowY, ui.song.isEmpty())).testTag("song_add"),
+                .spot("song_add", roomAbove = addRoom(helpTop, addRowY, ui.song.isEmpty()), leastAbove = ADDED_ROW).testTag("song_add"),
         ) {
             ui.scenes.forEachIndexed { i, s ->
                 if (s != null) AddPartButton(i, ui, enabled = ui.song.size < SongPart.MAX_PARTS, add = { touched(); actions.addPart(i) }, rename = rename, whatPlays = { actions.whatPlays(i) })
@@ -739,13 +739,16 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
     }
 }
 
+/** What an added part's row needs over the add buttons. */
+private val ADDED_ROW = 72.dp
+
 /**
  * Tour 10, F106: the room kept over the add buttons when the tuto shows them. With no part yet, from the help sentence's
  * top (it sits right above them); otherwise the 72 dp the added part's row needs.
  */
 @Composable
 private fun addRoom(helpTop: Float?, addTop: Float, empty: Boolean): androidx.compose.ui.unit.Dp {
-    val min = 72.dp
+    val min = ADDED_ROW
     if (!empty || helpTop == null || addTop <= helpTop) return min
     return maxOf(min, with(androidx.compose.ui.platform.LocalDensity.current) { (addTop - helpTop).toDp() } + 4.dp)
 }

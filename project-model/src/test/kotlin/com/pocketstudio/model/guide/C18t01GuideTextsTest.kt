@@ -73,8 +73,8 @@ class C18t01GuideTextsTest {
     /** Each rule with an advice of its own gets it, and a missing silence is not always at the end. */
     @Test
     fun eachFaultHasItsOwnAdvice() {
-        val words = mapOf("M9" to "premier temps", "M10" to "réécoute avec les accords", "M4" to "enlève une ou deux notes", "M3" to "se répètent trop",
-            "M11" to "hauteur", "M12" to "plus fort", "M14" to "allonge", "M1" to "8 mesures")
+        val words = mapOf("M9" to "plus de notes de l'accord, surtout sur le premier temps", "M10" to "réécoute avec les accords", "M4" to "enlève une ou deux notes", "M3" to "se répètent trop",
+            "M11" to "hauteur", "M12" to "plus fort", "M14" to "allonge", "M1" to "une ligne de 8 mesures")
         for ((code, word) in words) assertTrue(code, word in GuideFacts.lineAdvice("Basse", listOf(code)))
         assertFalse("à la fin" in GuideFacts.lineAdvice("Basse", listOf("M4")))
     }

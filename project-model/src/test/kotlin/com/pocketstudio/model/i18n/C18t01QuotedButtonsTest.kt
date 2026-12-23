@@ -28,6 +28,7 @@ class C18t01QuotedButtonsTest {
         Lang.KO, // still « Stop »: its text is in a catalogue out of this lot's list (docs/audits/ultra/c18t-01-rapport.md)
     )
 
+    // Hindi, here and below: still another word than the button's, its text is in a catalogue out of this lot's list too.
     @Test
     fun theProChainButtonNamesTheEffects() = check("Effets", "Mettre la chaîne pro (réglages dans « Effets »)", Lang.HI)
 

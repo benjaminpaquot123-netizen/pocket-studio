@@ -144,6 +144,80 @@ class C18t93MySoundsCleanUpTest {
         assertEquals("the list and one memory of it", 2, dir.listFiles()!!.count { !it.name.endsWith(".wav") })
     }
 
+    // ---- a hole in the list that still reads: two entries become one
+
+    /** From [from] in the first entry to [to] in the second one, the bytes are zeros, or gone. */
+    private fun hole(from: String, to: String, zeros: Boolean) {
+        val text = index.readText()
+        val start = text.indexOf(from)
+        val end = text.indexOf(to, text.indexOf("{\"id\"", start))
+        assertTrue(start in 1 until end)
+        index.writeText(text.replaceRange(start, end, if (zeros) "\u0000".repeat(end - start) else ""))
+    }
+
+    @Test fun twoEntriesMeltedByZeros() = soundsOutlive { hole("Voix", "\",\"kind\"", zeros = true) }
+
+    @Test fun twoEntriesMeltedByMissingBytes() = soundsOutlive { hole("\"createdAt\"", "\"name\"", zeros = false) }
+
+    /** The seam falls so well that no key is there twice: the first sound's id, the second one's file. */
+    @Test fun twoEntriesMeltedWithoutASeam() = soundsOutlive { hole("\"kind\"", "\"kind\"", zeros = false) }
+
+    /** Zeros anywhere, of any length: no sound goes. */
+    @Test
+    fun zerosAnywhereInTheList() {
+        val sounds = List(4) { keep("Son $it") }
+        val good = index.readBytes()
+        val random = java.util.Random(93)
+        repeat(400) { round ->
+            dir.listFiles()!!.filter { it !in sounds }.forEach { it.delete() }
+            val from = random.nextInt(good.size)
+            val to = (from + 1 + random.nextInt(good.size / 2)).coerceAtMost(good.size)
+            index.writeBytes(good.copyOf().also { it.fill(0, from, to) })
+            hoursLater()
+            assertEquals("round $round, zeros from $from to $to", 4, sounds.count { it.exists() })
+        }
+    }
+
+    /** The first entry names the second one's file, and the second one is refused: its sound outlives the first. */
+    @Test
+    fun deletingAnEntryKeepsTheFileOfARefusedOne() {
+        val voice = keep("Voix")
+        val loop = keep("Boucle")
+        edit("\"file\":\"${voice.name}\"", "\"file\":\"${loop.name}\"")
+        edit("\"id\":\"${loop.nameWithoutExtension}\"", "\"id\":\"../x\"")
+        assertTrue(MySoundStore(dir).delete(voice.nameWithoutExtension))
+        repeat(2) { hoursLater() }
+        assertTrue(loop.exists())
+        assertTrue(voice.exists())
+    }
+
+    /** A list that cannot be written again (no room): one memory of it, not one more at each try. */
+    @Test
+    fun failedWritesLeaveOneMemory() {
+        val voice = keep("Voix")
+        val loop = keep("Boucle")
+        edit("\"id\":\"${voice.nameWithoutExtension}\"", "\"id\":\"../x\"")
+        val said = index.readText()
+        assertTrue(File(dir, "${MySoundStore.INDEX}.tmp").mkdir())
+        repeat(3) {
+            assertTrue(runCatching { MySoundStore(dir).rename(loop.nameWithoutExtension, "Autre $it") }.isFailure)
+            Thread.sleep(3)
+        }
+        assertEquals(said, index.readText())
+        assertEquals(1, dir.listFiles()!!.count { it.name.startsWith("index-incomplet-") })
+    }
+
+    /** A list written before the songs' pieces (no setId, start, end) is whole: the clean-up works beside it. */
+    @Test
+    fun controlAnOlderListIsWhole() {
+        val voice = keep("Voix")
+        edit(",\"setId\":\"\",\"start\":-1,\"end\":-1", "")
+        val left = File(dir, "reste.wav").apply { writeBytes(ByteArray(8)) }
+        hoursLater()
+        assertFalse(left.exists())
+        assertTrue(voice.exists())
+    }
+
     // ---- 5: controls, the ordinary clean-up
 
     @Test

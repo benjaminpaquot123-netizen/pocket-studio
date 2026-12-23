@@ -130,7 +130,9 @@ class C18t08GuidePanelTest {
             val layouts = mutableListOf<TextLayoutResult>()
             number.config[SemanticsActions.GetTextLayoutResult].action!!.invoke(layouts)
             assertEquals("« $count » on one line", 1, layouts.first().lineCount)
-            assertTrue("« $count » whole", !layouts.first().hasVisualOverflow)
+            // The laid out width, not hasVisualOverflow: without wrapping, the semantics' layout measures itself against the screen's width.
+            val laid = layouts.first()
+            assertTrue("« $count » whole (${laid.size}, needs ${laid.multiParagraph.maxIntrinsicWidth})", laid.size.width >= laid.multiParagraph.maxIntrinsicWidth && laid.size.height >= laid.multiParagraph.height)
             val title = texts.first { it !== number }
             val gap = title.positionInRoot.x - (number.positionInRoot.x + layouts.first().multiParagraph.maxIntrinsicWidth)
             assertTrue("« $count » apart from its name ($gap px)", gap >= 4 * 1.5f)

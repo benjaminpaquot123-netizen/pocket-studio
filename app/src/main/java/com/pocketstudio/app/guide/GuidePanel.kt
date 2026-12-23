@@ -68,6 +68,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.app.learn.LocalLearn
 import com.pocketstudio.app.learn.spot
@@ -327,15 +328,27 @@ fun GuidePanel(
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                     .padding(horizontal = 12.dp).padding(bottom = 2.dp).testTag("guide_card_actions"),
             )
+        } else if (shown != null && !ui.loading) {
+            WaysOut(
+                shown, actions,
+                Modifier.widthIn(max = 720.dp).fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                    .padding(horizontal = 12.dp).layoutId(WAYS_OUT_ID).testTag("guide_ways_out"),
+            )
         }
         },
     ) { measurables, constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        val others = measurables.filter { it.layoutId != SCROLL_ID }.map { it.measure(loose) }
+        val outside = measurables.filter { it.layoutId != SCROLL_ID }
+        val others = outside.map { it.measure(loose) }
         val fixed = others.sumOf { it.height }
         val bar = others.firstOrNull()?.height ?: 0
         val room = if (constraints.hasBoundedHeight) constraints.maxHeight - fixed else Int.MAX_VALUE
-        val wanted = if (height != null) height.roundToPx() - bar else room
+        // C18T-08: a phone's ways out add their line to the panel, the card keeps its room; on a screen too low for that
+        // the card gives it (« ↓ La suite » brings its rest up): the page above was left a 30 dp slit.
+        val short = height != null && height < SHORT_PANEL
+        val ways = if (!short) 0 else outside.indexOfFirst { it.layoutId == WAYS_OUT_ID }.let { if (it < 0) 0 else others[it].height }
+        val wanted = if (height != null) height.roundToPx() - bar - ways else room
         val scroll = measurables.first { it.layoutId == SCROLL_ID }
         // Unbounded and no height asked (never so today): the scroll part takes its own height rather than an infinite one.
         val scrollHeight = if (wanted == Int.MAX_VALUE) scroll.maxIntrinsicHeight(constraints.maxWidth)
@@ -354,6 +367,12 @@ fun GuidePanel(
 
 /** The layout id of the panel's scrolled part (the rest keeps its own height). */
 private const val SCROLL_ID = "guide_scroll"
+
+/** The layout id of a phone's line [WaysOut]. */
+private const val WAYS_OUT_ID = "guide_ways_out"
+
+/** A panel lower than this stands on a low screen (AppRoot's guidePanelHeightDp: 200 dp on 600 dp, 264 dp on a 780 dp phone). */
+private val SHORT_PANEL = 240.dp
 
 /** The screen's width (dp) from which the card's small actions stand on their own line under the scroll (SEA-62). */
 private const val ACTIONS_APART_FROM_WIDTH = 440
@@ -524,7 +543,7 @@ fun GuideCard(
     measuring: Boolean = false, reference: String? = null,
     /** Its sound is heard alone in a loop now (« Écouter seul »). */
     alone: Boolean = false,
-    /** False: the panel shows the card's small actions on a line of its own, under its scroll ([CardActions]). */
+    /** False: the panel shows all the card's small actions on a line of its own, under its scroll ([CardActions]); true: its ways out only ([WaysOut]). */
     footer: Boolean = true,
 ) {
     val learn = LocalLearn.current
@@ -603,12 +622,15 @@ fun GuideCard(
         }
         if (named != null) OpenRow(card.id, named, primary = true, actions)
         }
+        // C18T-08 (V1-064): « change le son pour comparer » comes with the way to another sound, right under it.
+        val anotherSound = opens.firstOrNull { it.opens in SOUND_SPOTS && !it.refused }?.takeIf { canAlone && alone }
         if (canAlone) {
             if (alone) {
                 Text(
-                    tr("Joue en boucle, tout seul : change le son pour comparer."), style = MaterialTheme.typography.bodySmall, color = Neon.Acid,
+                    if (anotherSound != null) tr("Joue en boucle, tout seul : change le son pour comparer.") else tr("Joue en boucle, tout seul."), style = MaterialTheme.typography.bodySmall, color = Neon.Acid,
                     modifier = Modifier.testTag("guide_alone_hint"),
                 )
+                if (anotherSound != null) OpenRow(card.id, anotherSound, primary = false, actions)
             }
         }
         // Tour 6, G3: « Plus tard » is never the card's big button (the first choice is, when it is a real one).
@@ -626,7 +648,7 @@ fun GuideCard(
             Text(tr("Ailleurs ?").upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.TextSecondary, modifier = Modifier.padding(top = 4.dp))
             elsewhere.forEach { o -> OptionRow(card.id, o, primary = false, listen, actions) }
         }
-        val otherOpens = opens.filter { it !== named }
+        val otherOpens = opens.filter { it !== named && it !== anotherSound }
         if (otherOpens.isNotEmpty() || card.sheet != null) {
             Text(tr("Ouvrir l'écran du réglage").upperShown(), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Neon.TextSecondary, modifier = Modifier.padding(top = 4.dp))
             // G3: the track's whole sheet (its sound and layers, when, effects, history), one touch away.
@@ -647,28 +669,75 @@ fun GuideCard(
         val word = SoundGlossary.ALL.firstOrNull { it.key == card.lexicon }
         // G5: the card's word, heard and said in a line before the decision (« pré-entraînement »); the glossary one touch further.
         if (word != null) WordLine(word, learn, actions.stopListen)
-        if (footer) CardActions(card, picked, actions, Modifier.padding(top = 4.dp))
+        if (footer) CardActions(card, picked, actions, Modifier.padding(top = 4.dp), waysOut = false)
     }
 }
+
+/** The screens where a card's sound is swapped for another. */
+private val SOUND_SPOTS = setOf("sounds.track", "rhythm.kit", "acid")
 
 /**
  * The card's small actions: « Plus tard », « Sauter », « En savoir plus », « Annuler mon choix », « Ne plus proposer ».
  * L31-GUIDE-1, SEA-62 (tablet, 130 %, on Envoyer: the four under the panel's fold, behind the bottom bar):
  * a wide upright panel (a tablet) shows them on a line of their own under the card's scroll, always in sight.
+ * [waysOut] false: without the three that leave the card, which a phone has under its scroll ([WaysOut]).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CardActions(card: GuideCardUi, picked: Boolean, actions: GuidePanelActions, modifier: Modifier = Modifier) {
+private fun CardActions(card: GuideCardUi, picked: Boolean, actions: GuidePanelActions, modifier: Modifier = Modifier, waysOut: Boolean = true) {
     val learn = LocalLearn.current
     val word = SoundGlossary.ALL.firstOrNull { it.key == card.lexicon }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp), modifier = modifier) {
         // A card picked in the plan: the way back to the one in progress.
         if (picked) SmallAction("← " + tr("Revenir à l'étape en cours"), "guide_back_to_next") { actions.select(null) }
-        if (!card.status.settled && card.status != GuideStatus.LATER) SmallAction(tr("Plus tard"), "guide_later") { actions.later(card.id) }
-        if (!card.status.settled) SmallAction(tr("Sauter"), "guide_skip") { actions.skip(card.id) }
+        if (waysOut && !card.status.settled && card.status != GuideStatus.LATER) SmallAction(tr("Plus tard"), "guide_later") { actions.later(card.id) }
+        if (waysOut && !card.status.settled) SmallAction(tr("Sauter"), "guide_skip") { actions.skip(card.id) }
         if (word != null) SmallAction(tr("En savoir plus"), "guide_learn") { learn.open(word.term) }
         if (card.undoable) SmallAction(tr("Annuler mon choix"), "guide_undo") { actions.undo(card.id) }
-        if (card.status != GuideStatus.SKIPPED) SmallAction(tr("Ne plus proposer"), "guide_refuse") { actions.refuse(card.id) }
+        if (waysOut && card.status != GuideStatus.SKIPPED) SmallAction(tr("Ne plus proposer"), "guide_refuse") { actions.refuse(card.id) }
+    }
+}
+
+/**
+ * C18T-08 (V1-148): a phone's card kept « Plus tard », « Sauter » and « Ne plus proposer » far under the panel's fold.
+ * They stand on one line under its scroll, always in sight: each its own width when they fit, else the room shared
+ * between them in proportion, the words on two lines rather than cut.
+ */
+@Composable
+private fun WaysOut(card: GuideCardUi, actions: GuidePanelActions, modifier: Modifier = Modifier) {
+    androidx.compose.ui.layout.Layout(
+        content = {
+            if (!card.status.settled && card.status != GuideStatus.LATER) SmallAction(tr("Plus tard"), "guide_later", tight = true) { actions.later(card.id) }
+            if (!card.status.settled) SmallAction(tr("Sauter"), "guide_skip", tight = true) { actions.skip(card.id) }
+            if (card.status != GuideStatus.SKIPPED) SmallAction(tr("Ne plus proposer"), "guide_refuse", tight = true) { actions.refuse(card.id) }
+        },
+        modifier = modifier,
+    ) { measurables, constraints ->
+        val gap = 6.dp.roundToPx()
+        val room = constraints.maxWidth - gap * (measurables.size - 1).coerceAtLeast(0)
+        val natural = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        // A word is never broken: each keeps at least its longest word's width, what is left goes to those that miss it.
+        val least = measurables.map { it.minIntrinsicWidth(Constraints.Infinity) }
+        val missing = natural.zip(least) { n, l -> n - l }
+        val spare = (room - least.sum()).coerceAtLeast(0)
+        val widths = if (natural.sum() <= room) natural else least.mapIndexed { i, l -> l + (spare.toLong() * missing[i] / missing.sum().coerceAtLeast(1)).toInt().coerceAtMost(missing[i]) }
+        val placed = measurables.mapIndexed { i, m -> m.measure(Constraints(maxWidth = widths[i].coerceAtMost(constraints.maxWidth))) }
+        // Very large words (200 %): on more lines when even the longest words do not fit side by side.
+        val at = ArrayList<Pair<Int, Int>>()
+        var x = 0
+        var y = 0
+        var line = 0
+        placed.forEach { p ->
+            if (x > 0 && x + p.width > constraints.maxWidth) {
+                x = 0
+                y += line
+                line = 0
+            }
+            at += x to y
+            x += p.width + gap
+            line = maxOf(line, p.height)
+        }
+        layout(constraints.maxWidth, y + line) { placed.forEachIndexed { i, p -> p.placeRelative(at[i].first, at[i].second) } }
     }
 }
 
@@ -900,14 +969,14 @@ private fun EffectsList(card: String, effects: List<GuideFxUi>, listen: GuideLis
 }
 
 @Composable
-private fun SmallAction(text: String, tag: String, onClick: () -> Unit) {
+private fun SmallAction(text: String, tag: String, tight: Boolean = false, onClick: () -> Unit) {
     Box(
         Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(20.dp)).clickable(role = Role.Button, onClick = onClick).testTag(tag),
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text, style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary,
-            modifier = Modifier.border(1.dp, Neon.Outline, RoundedCornerShape(20.dp)).padding(horizontal = 12.dp, vertical = 7.dp),
+            text, style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary, textAlign = if (tight) androidx.compose.ui.text.style.TextAlign.Center else null,
+            modifier = Modifier.border(1.dp, Neon.Outline, RoundedCornerShape(20.dp)).padding(horizontal = if (tight) 10.dp else 12.dp, vertical = 7.dp),
         )
     }
 }
@@ -932,7 +1001,9 @@ private fun GuidePlan(stages: List<GuideStageUi>, current: String?, select: (Str
             ) {
                 Text(
                     if (s.settled) "✓" else "${s.done}/${s.items.size}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
-                    color = if (s.settled) Neon.Acid else if (s.stage == currentStage) Neon.Cyan else Neon.TextSecondary, modifier = Modifier.width(44.dp),
+                    color = if (s.settled) Neon.Acid else if (s.stage == currentStage) Neon.Cyan else Neon.TextSecondary,
+                    // C18T-08 (V1-180): in large text the count takes the width it needs, on one line, apart from the name.
+                    maxLines = 1, softWrap = false, modifier = Modifier.widthIn(min = 44.dp).padding(end = 8.dp),
                 )
                 Text(
                     s.title, style = MaterialTheme.typography.bodyLarge, color = if (s.stage == currentStage) Neon.Cyan else Neon.TextPrimary,

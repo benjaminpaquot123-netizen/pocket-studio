@@ -95,6 +95,28 @@ class C18t34ProjectsTest {
         assertTrue("the list has ${list.height} of $whole", list.height >= whole / 2)
     }
 
+    /** Two damaged songs brought back from their copies, sounds lost: said until read on the page, once, the sounds in one sentence. */
+    @Test
+    fun theSongsBroughtBackAreSaidUntilReadOnThePage() {
+        val store = com.pocketstudio.model.ProjectStore(java.io.File(app.filesDir, "projects"), backup = backupMirrors(app))
+        for (id in listOf("p-nuit", "p-soir")) {
+            store.save(id, Project(name = id.drop(2), audioTracks = listOf(com.pocketstudio.model.AudioTrack(id = 0, name = "Voix", clip = com.pocketstudio.model.AudioClip(file = "perdu.wav", name = "Voix", seconds = 1.0)))))
+            for (f in listOf(com.pocketstudio.model.ProjectStore.MAIN, com.pocketstudio.model.ProjectStore.BACKUP)) java.io.File(store.folder(id), f).writeText("{")
+        }
+        fun ready(vm: ProjectsViewModel) = vm.also { assertTrue(within { !vm.state.value.loading && !vm.state.value.busy }) }
+        val first = ready(ProjectsViewModel(app)).state.value.message.orEmpty()
+        assertTrue("not said: « $first »", "« nuit »" in first && "« soir »" in first)
+        val sounds = com.pocketstudio.app.rhythm.ProjectOpening.restoredNotice(2)
+        assertTrue("sounds not said once: « $first »", first.endsWith(sounds))
+        // Another song opened from the home before the page was seen: another view model.
+        assertEquals(first, ready(ProjectsViewModel(app)).state.value.message)
+        val seen = live()
+        compose.onNodeWithTag("projects_message").assertIsDisplayed()
+        assertEquals(first, seen.state.value.message)
+        // Read: never said again.
+        assertEquals(null, ready(ProjectsViewModel(app)).state.value.message)
+    }
+
     private val eight = (1..8).map { card("p$it", "Morceau $it") }
 
     @Test

@@ -24,6 +24,7 @@ import com.pocketstudio.app.rhythm.KitChoice
 import com.pocketstudio.app.rhythm.KitSheetContent
 import com.pocketstudio.app.rhythm.chosenKitId
 import com.pocketstudio.app.rhythm.kitName
+import com.pocketstudio.app.rhythm.padSheetUi
 import com.pocketstudio.app.update.UpdateChecker
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.MySound
@@ -227,5 +228,15 @@ class C18tN9NamesTest {
     fun control_noTileIsMarkedForAnotherSound() {
         I18n.lang = Lang.EN
         assertEquals(0, marks("My own thing"))
+    }
+
+    /** The sheet of a pad: its quick sounds, the tile of the one on the pad marked. */
+    @Test
+    fun theKitSoundOnAPadIsMarkedInThePadsSheet() {
+        I18n.lang = Lang.EN
+        val sounds = listOf("Rim · Kit", "Tom grave · Kit", "Tom médium · Kit")
+        assertEquals(1, padSheetUi(on(DefaultNames.ofLibrary("Tom grave")), 0, sounds).current)
+        assertEquals(1, padSheetUi(on("Tom grave"), 0, sounds).current)
+        assertEquals(-1, padSheetUi(on("My own thing"), 0, sounds).current)
     }
 }

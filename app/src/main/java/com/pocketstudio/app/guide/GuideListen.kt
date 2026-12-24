@@ -245,8 +245,10 @@ class GuideListen(
                 Rendered(Pcm(data, 2, OfflineExport.SAMPLE_RATE), starts, takesOf(option)).also { cached = Triple(key, p, it) }
             }
             if (_state.value?.let { it.card == card && it.option == option } != true) return@launch
-            // Rendered for a song that is no longer open: not played (G2 review).
-            if (project() !== p) {
+            // Rendered for a song that is no longer open, or as it no longer is: not played (G2 review). What the Guide
+            // alone wrote meanwhile (its measures) is not heard: the take is still the song's (C18T-08, C18-tuto-04).
+            val now = project()
+            if (now !== p && now.copy(guide = p.guide) != p) {
                 _state.value = null
                 return@launch
             }

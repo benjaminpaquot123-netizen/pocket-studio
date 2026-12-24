@@ -39,6 +39,9 @@
 # « correction: <sha> <raison> », a line written by hand in docs/audits/ultra/portes/<packet>.txt.
 # Exit: 0 green; 1 red (pre-flight, CI after its one rerun, judge, screenshots; with --nuit, a red night); 2 refused or
 # usage; 3 the CI did not appear or is still running after PS_CI_ATTENTE_MAX minutes; 4 GitHub could not be read.
+# « traces » stopped before its end (SIGTERM, Ctrl-C, terminal closed) puts the workshop back by itself; killed, or on a
+# machine that stopped, the next --morceau or --large does it first, from the mark left in the git folder
+# (porte-traces.json), after a copy of what it takes away (porte-traces-<date>/, in the git folder too).
 # Green: the last lines give the merge to type (« Merge package <branch> <sha> (CI <n> green) into integration »): the
 # integration's guard (scripts/bench/garde-integration.sh) accepts that entry without a pardon line.
 # Never merges, never pushes, never writes a rule. The verdict block paquet-verifie.sh writes in EN-COURS.md stays
@@ -50,7 +53,9 @@ set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 root="${PS_PAQUET_RACINE:-$(cd "$here/../.." && pwd)}"
 exec python3 -I - "$here" "$root" "$@" <<'PY'
+import contextlib
 import datetime
+import fcntl
 import glob
 import hashlib
 import json
@@ -215,7 +220,7 @@ SELFTEST_READS = ("docs/audits/ultra/verdicts.tsv", "docs/audits/ultra/carte-ecr
                   "docs/audits/ultra/tour-6-portail3-rapport.md")
 # The gate's own knobs that change where a step waits, never what it plays (PS_TOY_: the tests' stand-ins). Every other
 # PS_ variable is taken out of a piece's environment.
-KEPT = ("PS_GRADLE_LOCK", "PS_MEM_MIN_GB", "PS_STALL_MIN", "PS_SELFTEST_LOAD", "PS_INTEGRATION", "PS_PAQUET_DATE", "PS_TOY_")
+KEPT = ("PS_GRADLE_LOCK", "PS_MEM_MIN_GB", "PS_STALL_MIN", "PS_SILENT_MAX_MIN", "PS_SELFTEST_LOAD", "PS_INTEGRATION", "PS_PAQUET_DATE", "PS_TOY_")
 
 
 def slug(branch):
@@ -605,42 +610,237 @@ def forget_old_results():
 REGISTRY = "docs/audits/registre-echecs.tsv"
 
 
+# What the portal's « traces » step writes, beside its trace folders (docs/audits/ultra/portail/): these files alone are
+# ever put back by the gate; anything else that changed in the workshop is somebody's work.
+WRITTEN = re.compile(r"docs/DECISIONS\.md|docs/audits/ultra/(corrections|base)\.tsv|docs/audits/ultra/portail/.+|docs/audits/ultra/sieges/"
+                     r"[^/]+/(clusters\.md|clusters-complet\.md|promesses\.tsv|incidents-banc\.tsv|tableau-de-bord\.md)")
+MARK, LOCK = "porte-traces.json", "porte-traces.lock"  # (in the workshop's git folder)
+LOCK_S = 120  # (a gate killed leaves its portal behind, which ends by itself: the time left to it)
+
+
+class Halt:
+    """SIGTERM, SIGINT (Ctrl-C) and SIGHUP (terminal closed) during the traces: the piece ends by SystemExit, so that
+    its work is undone. Inside « with halt: » the stop waits for the end of the block."""
+    depth, asked = 0, None
+
+    def listen(self):
+        for name in ("SIGTERM", "SIGINT", "SIGHUP"):
+            if name != "SIGHUP" or signal.getsignal(signal.SIGHUP) is not signal.SIG_IGN:  # (nohup keeps its meaning)
+                signal.signal(getattr(signal, name), self.stop)
+
+    def stop(self, number, _):
+        self.asked = self.asked or 128 + number
+        if not self.depth:
+            sys.exit(self.asked)
+
+    def __enter__(self):
+        self.depth += 1
+
+    def __exit__(self, kind, *_):
+        self.depth -= 1
+        if self.asked and not self.depth and kind is None:
+            sys.exit(self.asked)
+
+
+halt = Halt()
+
+
+def in_git(name):
+    return os.path.join(read_git("l'atelier", "rev-parse", "--absolute-git-dir"), name)
+
+
+@contextlib.contextmanager
+def traces_lock():
+    """One « traces » at a time in this workshop. The portal holds the lock too: a gate killed leaves it running."""
+    with open(in_git(LOCK), "a") as f:
+        end, told = time.time() + LOCK_S, False
+        while True:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.time() >= end:
+                    raise Stop(2, "REFUSÉ : des traces tournent encore dans cet atelier : attendre leur fin, puis relancer.")
+                if not told:
+                    say("des traces tournent encore dans cet atelier : attente de leur fin")
+                told = True
+                time.sleep(0.5)
+        yield f
+
+
+def read_mark():
+    try:
+        with open(in_git(MARK), encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError) as e:
+        raise Stop(2, f"REFUSÉ : la marque des traces ({in_git(MARK)}) ne se lit pas ({e}).")
+
+
+def write_mark(mark):
+    """What the next launch needs to undo these traces if this one never gets to do it. On the disk before the act."""
+    path = in_git(MARK)
+    with open(path + ".neuf", "w", encoding="utf-8") as f:
+        json.dump(mark, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(path + ".neuf", path)
+
+
+def drop_mark():
+    with contextlib.suppress(FileNotFoundError):
+        os.remove(in_git(MARK))
+
+
+def registry_rows(raw):
+    """Its rows, each with its end of line; a byte that is not UTF-8 is kept as it is."""
+    return re.findall(r"[^\n]*\n|[^\n]+$", raw.decode("utf-8", "surrogateescape"))
+
+
+def registry_at(rev):
+    return subprocess.run([*GIT, "show", f"{rev}:{REGISTRY}"], capture_output=True).stdout
+
+
 def rows_since(rev):
     """The registry's rows added since this commit, committed or not; None when it changed otherwise than at its end."""
     try:
-        with open(os.path.join(ROOT, REGISTRY), encoding="utf-8") as f:
-            now = f.read().splitlines(keepends=True)
+        with open(os.path.join(ROOT, REGISTRY), "rb") as f:
+            now = registry_rows(f.read())
     except OSError:
         now = []
-    old = subprocess.run([*GIT, "show", f"{rev}:{REGISTRY}"], capture_output=True, text=True).stdout.splitlines(keepends=True)
+    old = registry_rows(registry_at(rev))
     return now[len(old):] if now[:len(old)] == old else None
 
 
-def back_to(head, held):
-    """The workshop back on this commit: local traces dropped, those half written too (it was clean when the piece
-    began). The registry keeps the rows from before the piece (held) and the portal's refusals; its « ok » rows go
-    away with the traces they tell of. False when git refuses: nothing is lost then."""
-    subprocess.run([*GIT, "merge", "--abort"], capture_output=True)
-    rows, full = rows_since(head), os.path.join(ROOT, REGISTRY)
-    if rows is None or rows[:len(held)] != held:
+def written_here():
+    """The files of the portal's « traces » step that differ from the last commit, those not added yet too."""
+    r = subprocess.run([*GIT, "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all"], capture_output=True, text=True, errors="surrogateescape")
+    if r.returncode != 0:
+        raise Stop(2, "REFUSÉ : git status a échoué dans l'atelier.")
+    return [row[3:] for row in r.stdout.split("\0") if WRITTEN.fullmatch(row[3:])]
+
+
+def as_committed(path):
+    """This file as in HEAD: gone when HEAD has none. False when git refuses."""
+    if git("cat-file", "-e", f"HEAD:{path}") is not None:
+        return git("checkout", "-q", "HEAD", "--", path) is not None
+    if git("rm", "-q", "--cached", "--ignore-unmatch", "--", path) is None:
         return False
-    if rows:
-        with open(full, encoding="utf-8") as f:
-            was = f.read()
-        if git("checkout", "-q", "HEAD", "--", REGISTRY) is None:
+    with contextlib.suppress(FileNotFoundError):
+        os.remove(os.path.join(ROOT, path))
+    return True
+
+
+def keep_rows(mark):
+    """Writes down the registry's rows to give back, once: cut from here on, the next launch still knows them. The rows
+    from before the piece and the portal's refusals; its « ok » rows go away with the traces they tell of."""
+    if mark.get("gardees") is None:
+        held, rows = mark["lignes"], rows_since(mark["tete"])
+        if rows is None or rows[:len(held)] != held:
             return False
-    done = git("reset", "-q", "--keep", head) is not None and git("clean", "-fdq", "--", "docs/audits/ultra/portail") is not None
-    kept = held + [r for r in rows[len(held):] if r.split("\t")[3:4] != ["ok"]]
-    if rows and not done:
-        with open(full, "w", encoding="utf-8") as f:
-            f.write(was)
-    elif kept:
-        with open(full, "a", encoding="utf-8") as f:
-            f.write("".join(kept))
+        mark["gardees"] = held + [row for row in rows[len(held):] if row.split("\t")[3:4] != ["ok"]]
+        write_mark(mark)
+    return True
+
+
+def back_to(mark):
+    """The workshop back on the commit where the traces began: local traces dropped, those half written too (it was
+    clean then), the registry with the rows of keep_rows. False when git refuses: nothing is lost then."""
+    head, full = mark["tete"], os.path.join(ROOT, REGISTRY)
+    if not keep_rows(mark):
+        return False
+    was = None
+    if os.path.exists(full):
+        with open(full, "rb") as f:
+            was = f.read()
+    done = (all([as_committed(path) for path in (*written_here(), REGISTRY)])
+            and git("reset", "-q", "--keep", head) is not None and git("clean", "-fdq", "--", "docs/audits/ultra/portail") is not None)
+    text = registry_at(head) + "".join(mark["gardees"]).encode("utf-8", "surrogateescape") if done else was
+    if text:
+        with open(full, "wb") as f:
+            f.write(text)
+    if not done:
+        mark["gardees"] = None  # (the rows are back in the registry: read again at the next try)
+        write_mark(mark)
     return done
 
 
-def play_traces(branch, card, head, code, log):
+def branches_back(mark):
+    """The zones' local branches where they stood: only what this piece itself wrote is taken back."""
+    for name, (was, wrote) in mark["branches"].items():
+        now = git("rev-parse", "-q", "--verify", f"refs/heads/{name}")
+        if now == was:
+            continue
+        back = ("update-ref", f"refs/heads/{name}", was, now) if was else ("update-ref", "-d", f"refs/heads/{name}", now or "")
+        if now not in wrote or git(*back) is None:
+            say(f"la branche locale {name} a bougé pendant les traces : laissée où elle est")
+    mark["branches"] = {}
+    write_mark(mark)
+
+
+def pushed(mark):
+    """Are these traces on origin already (a stop just after their push)? They are not undone then."""
+    if not mark.get("envoi"):
+        return False
+    there = fetch_packet(mark["paquet"])
+    return subprocess.run([*GIT, "merge-base", "--is-ancestor", mark["envoi"], there], capture_output=True).returncode == 0
+
+
+def undo_traces():
+    """After a refusal or a stop asked for: no local traces left behind."""
+    mark = read_mark()
+    if mark is None:
+        return
+    branches_back(mark)
+    try:
+        if pushed(mark):
+            drop_mark()
+            return say("traces déjà poussées sur le paquet : gardées ; rejouer le morceau pousse leur tampon")
+    except Stop as e:
+        return say(f"origin ne dit pas si les traces sont arrivées ({e.text}) : le prochain lancement de la porte le dira et finira le retour")
+    if back_to(mark):
+        drop_mark()
+    else:
+        say(f"l'atelier n'a pas pu revenir à {mark['tete'][:9]} : le prochain lancement de la porte réessaiera")
+
+
+def repair_workshop():
+    """First thing of every launch: traces cut without a chance to undo themselves (killed, machine stopped) are undone
+    here. What would be lost is copied aside first. A workshop that somebody moved on since is left as it is."""
+    if read_mark() is None:
+        return
+    with traces_lock():
+        mark = read_mark()  # (read again: the piece that held the lock may have ended well)
+        if mark is None:
+            return
+        head, here = mark["tete"], git("rev-parse", "HEAD")
+        branches_back(mark)
+        if pushed(mark):
+            drop_mark()
+            return say("traces coupées juste après leur envoi : elles sont sur le paquet, gardées")
+        since = git("log", "--first-parent", "--format=%s", f"{head}..HEAD")
+        ours = (since is not None and (git("symbolic-ref", "-q", "HEAD") or "") == mark["ou"]
+                and subprocess.run([*GIT, "merge-base", "--is-ancestor", head, here or ""], capture_output=True).returncode == 0
+                and all(s.startswith("Portal traces of the merge of ") for s in since.splitlines()))
+        if not ours:
+            drop_mark()
+            return say("traces coupées, mais l'atelier a été repris à la main depuis : laissé tel quel")
+        aside, files = in_git(f"porte-traces-{datetime.datetime.now():%Y%m%d-%H%M%S-%f}"), []
+        for path in (*written_here(), REGISTRY):
+            if os.path.isfile(os.path.join(ROOT, path)) and (path != REGISTRY or git("status", "--porcelain", "--", path)):
+                os.makedirs(os.path.dirname(os.path.join(aside, path)), exist_ok=True)
+                shutil.copy2(os.path.join(ROOT, path), os.path.join(aside, path))
+                files.append(path)
+        if not back_to(mark):
+            raise Stop(2, f"REFUSÉ : des traces coupées n'ont pas pu être défaites (retour à {head[:9]} refusé par git, ou {REGISTRY} "
+                          f"changé ailleurs qu'à sa fin) : à régler à la main.")
+        drop_mark()
+        say(f"traces coupées avant leur fin, défaites : atelier revenu à {head[:9]}" + (f" (traces d'avant : {here[:9]})" if here != head else "")
+            + (f" ; copie de {len(files)} fichier(s) dans {aside}" if files else ""))
+
+
+def play_traces(branch, card, head, code, log, mark, lock):
     """The portal's own « traces » step on the packet's merges, from the stamps of the replays; pushes the packet.
     The boost mode (PS_JUGE_BOOST) reaches this piece alone: the portal itself wants its live line in EN-COURS.md."""
     fetch_stamps(branch)
@@ -665,32 +865,47 @@ def play_traces(branch, card, head, code, log):
         rank[(t, z)] = rank.get((t, z), 0) + 1
         if not traced("HEAD", t, z, m):
             passes.setdefault((rank[(t, z)], t), []).append((z, m))
-    put, none = {}, "0" * 40  # (what this piece itself wrote on a branch: only that is ever taken back)
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # (so that the branches come back then too)
+    mark["branches"] = {name: [to, []] for name, to in was.items()}
+    write_mark(mark)
     try:
         for (_, tour), zones in sorted(passes.items(), key=lambda p: p[0][0]):
             for z, m in zones:
                 name, to = f"eq/{tour}-{z}", git("rev-parse", f"{m}^2")
-                now = put.get(name, was[name])
+                now = (mark["branches"][name][1] or [was[name]])[-1]
                 if now == to:
                     continue
-                if git("update-ref", f"refs/heads/{name}", to, now or none) is None:
-                    raise Stop(2, f"REFUSÉ : la branche locale {name} a bougé pendant les traces : rejouer {TRACES}.")
-                put[name] = to
-            if not trace_pass(branch, card, before, tour, zones, log):
+                with halt:
+                    mark["branches"][name][1].append(to)
+                    write_mark(mark)
+                    if git("update-ref", f"refs/heads/{name}", to, now or "0" * 40) is None:
+                        raise Stop(2, f"REFUSÉ : la branche locale {name} a bougé pendant les traces : rejouer {TRACES}.")
+            if not trace_pass(branch, card, before, tour, zones, log, mark, lock):
                 return False
     finally:
-        for name, to in put.items():
-            back = ("update-ref", f"refs/heads/{name}", was[name], to) if was[name] else ("update-ref", "-d", f"refs/heads/{name}", to)
-            if git(*back) is None:
-                say(f"la branche locale {name} a bougé pendant les traces : laissée où elle est")
-        for name in was:
-            if name not in put and (git("rev-parse", "-q", "--verify", f"refs/heads/{name}") or None) != was[name]:
-                say(f"la branche locale {name} a bougé pendant les traces : laissée où elle est")
+        with halt:
+            branches_back(mark)
     return True
 
 
-def trace_pass(branch, card, before, tour, zones, log):
+def portal(cmd, env, log, mark, lock):
+    """The portal's exit code. A stop ends it whole, with what it started: nothing writes in the workshop afterwards."""
+    p = None
+    try:
+        with halt:
+            p = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True, pass_fds=(lock.fileno(),))
+        return p.wait()
+    except BaseException:
+        with halt:
+            keep_rows(mark)  # (before the portal takes its own end for a refusal, and writes it)
+            for how, wait in ((signal.SIGTERM, 5), (signal.SIGKILL, None)) if p else ():
+                with contextlib.suppress(ProcessLookupError, PermissionError):
+                    os.killpg(p.pid, how)
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    p.wait(wait)
+        raise
+
+
+def trace_pass(branch, card, before, tour, zones, log, mark, lock):
     """One call of the portal's « traces » step: one merge of each of these zones of one round. True when green."""
     now = [(tour, z, m) for z, m in zones]
     with tempfile.TemporaryDirectory() as lot:
@@ -707,21 +922,34 @@ def trace_pass(branch, card, before, tour, zones, log):
             unpack(got, lot)
         for z, _ in zones:
             put(f"filtres-{z}", "".join(f + "\n" for t, zone, f in card["filtres"] if (t, zone) == (tour, z)))
-        r = subprocess.run([*PORTAL, tour, *(z for z, _ in zones), "--"], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
-                           env=piece_env(PS_PAQUET_ETAPE="traces", PS_PAQUET_LOT=lot, **boost()))
-    return r.returncode == 0
+        return portal([*PORTAL, tour, *(z for z, _ in zones), "--"], piece_env(PS_PAQUET_ETAPE="traces", PS_PAQUET_LOT=lot, **boost()), log, mark, lock) == 0
 
 
-def send_traces(branch, code):
+def send_traces(branch, code, mark, lock):
     if tampon_line("code").strip() != code:
         raise Stop(2, "REFUSÉ : les traces ont changé du code : rien n'est poussé.")
-    r = subprocess.run(["git", "-C", ROOT, "push", "-q", "origin", f"HEAD:refs/heads/{branch}"], capture_output=True, text=True)
-    if r.returncode != 0:
+    # (A stop waits for the push's own answer: half way, nobody knows whether the traces arrived.)
+    with halt:
+        mark["envoi"] = git("rev-parse", "HEAD")
+        write_mark(mark)
+        r = subprocess.run(["git", "-C", ROOT, "push", "-q", "origin", f"HEAD:refs/heads/{branch}"], capture_output=True, text=True,
+                           start_new_session=True, pass_fds=(lock.fileno(),))
+        if r.returncode == 0:
+            return drop_mark()
         raise Stop(2, f"REFUSÉ : la tête du paquet a bougé pendant les traces, rien n'est poussé ({(r.stderr.strip().splitlines() or ['git push'])[-1]}).")
 
 
 def play(piece, branch):
     """Plays one piece of the packet's gate here and pushes its stamp. 0 green, 1 red."""
+    repair_workshop()
+    if piece != TRACES:
+        return play_piece(piece, branch, None)
+    with traces_lock() as lock:
+        halt.listen()
+        return play_piece(piece, branch, lock)
+
+
+def play_piece(piece, branch, lock):
     head = fetch_packet(branch)
     if git("rev-parse", "HEAD") != head:
         raise Stop(2, f"REFUSÉ : l'atelier n'est pas sur la tête poussée du paquet ({head[:9]}).")
@@ -748,13 +976,15 @@ def play(piece, branch):
         fault = None
         with open(out, "w", encoding="utf-8") as log:
             if piece == TRACES:
+                mark = {"paquet": branch, "tete": head, "ou": git("symbolic-ref", "-q", "HEAD") or "", "lignes": held, "branches": {}}
                 try:
-                    green = play_traces(branch, card, head, code, log)
+                    write_mark(mark)
+                    green = play_traces(branch, card, head, code, log, mark, lock)
                     if green:
-                        send_traces(branch, code)
-                except (Stop, SystemExit):  # (refused, or a stop asked for: no local traces left behind)
-                    if not back_to(head, held):
-                        say(f"l'atelier n'a pas pu revenir à {head[:9]} : à remettre à la main")
+                        send_traces(branch, code, mark, lock)
+                except BaseException:  # (refused, a stop asked for, a fault of this script: no local traces left behind)
+                    with halt:
+                        undo_traces()
                     raise
             else:
                 green = all(subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
@@ -775,7 +1005,11 @@ def play(piece, branch):
             with open(os.path.join(folder, "journal.txt"), "w", encoding="utf-8") as f:
                 f.write("".join(line + "\n" for line in said.splitlines()[-80:]))
         if piece == TRACES:
-            if not green and not back_to(head, held):
+            with halt:
+                undone = green or back_to(mark)
+                if undone:
+                    drop_mark()
+            if not undone:
                 raise Stop(2, f"REFUSÉ : traces rouges, et le retour à {head[:9]} perdrait des changements : à régler à la main.\n" + last_lines(said, "rouge : "))
             before = tampon_line("empreinte")
         elif green:  # (the tests read documents too, and the stamp's own mark leaves docs/ out)
@@ -846,6 +1080,7 @@ def night(launch_it=True):
 
 def entry(branch, together, wide=False):
     if wide:
+        repair_workshop()
         fetch_packet(branch)
         r = subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", f"+refs/heads/{INTEGRATION}:refs/remotes/origin/{INTEGRATION}"],
                            capture_output=True, text=True)

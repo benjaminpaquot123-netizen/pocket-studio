@@ -57,12 +57,13 @@ Sur `e4dcda36` :
 - `scripts/bench/selftest.sh` : vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés).
 Sur `f1feb658`, avant la correction de l'icône : les six classes `CaptureMatrix*`, 0 rouge.
 Sur `973e9a44`, avant les trois commits suivants : 21 classes anciennes des écrans touchés, 0 rouge.
-- `:project-model:test` en entier : pas joué, aucun catalogue ni modèle touché ici.
+- `:project-model:test` en entier : joué seulement après la fusion, voir plus bas.
 - Aucun ancien test n'a dû être changé.
 
 Après la fusion de `eq/c18t-n2` (9b5d195f29) demandée par le chef, tête `f9f3fa51` : sans conflit ; elle ajoute cinq fichiers d'appli et du modèle des lots 11 et 15, aucun de ce lot.
-- `*C18t77*`, `*C18tN2*`, `*C18t43*`, `*C18t57a*`, `*C18t11*`, `*C18t15*` et huit anciennes classes ou familles voisines : 0 rouge.
-- `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, VERT, même rouge hérité.
+- `*C18t77*`, `*C18tN2*`, `*C18t43*`, `*C18t57a*`, `*C18t11*`, `*C18t15*` et huit voisines (`PadLivePickTest`, `SonsLotOneTest`, `MyPiecesFolder*`, `L31GuideSpotTest`, `RemixHomeOnNewVisitTest`, `RepSyntheScreenTest`, `LiveFxVmTest`, `BenchEngineTest`) : 0 rouge.
+- `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests de l'appli verts ; le script sort en échec (code 1) à cause du seul rouge hérité.
+- `:project-model:test` en entier : 2 116 tests, un seul rouge, l'hérité.
 - Self-test : pas rejoué après cette fusion.
 
 ## Rouge hérité

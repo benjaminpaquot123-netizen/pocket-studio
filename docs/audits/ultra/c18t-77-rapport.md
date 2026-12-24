@@ -29,16 +29,23 @@ Branche `eq/c18t-77`, posée sur `eq/c18t-57a` (e19c8a55), avec l'intégration 9
 - `f1feb658` retire `GUIDE_SETTLE_MS`, que plus rien ne lisait.
 
 ## Lignes voulues hors de ma liste
-Les phrases de 322, 339, 383 et 455 sont servies depuis mes fichiers : elles ne demandent aucune ligne dans `RhythmViewModel.kt`, `AcidScreen.kt`, `SoundLibraryViewModel.kt` ni `PadPick.kt`. Il reste une ligne pour la même famille que 455 :
+Les phrases de 322, 339, 383 et 455 sont servies depuis mes fichiers : elles ne demandent aucune ligne dans `RhythmViewModel.kt`, `AcidScreen.kt`, `SoundLibraryViewModel.kt` ni `PadPick.kt`. Il reste deux endroits du même fichier pour la même famille que 455 :
 - `RhythmScreen.kt`, l. 816 à 821, `padPlayStep` : la case allumée d'un pad qui a sa propre boucle. Elle se lit aujourd'hui
   `if (!ownLoopNow) l.currentStep else if (playingNow && l.absoluteStep >= 0) l.absoluteStep % padLoopNow else -1`
   Ligne voulue : `if (!ownLoopNow) l.currentStep else if (playingNow && l.absoluteStep >= 0) drumsHeardStep(l) % padLoopNow else -1`, où `drumsHeardStep: (LiveUi) -> Int` est un paramètre neuf de `RhythmScreen`, à donner depuis `AppRoot.kt` avec `heardStep(rhythmVm, l, <place de la batterie dans la grille>)`.
-  Vu dans le code seulement : ni reproduit, ni testé.
+- `RhythmScreen.kt`, l. 1059, la page « tous les pads » (`AllPadsGrid`, qui s'en sert l. 2149). Aujourd'hui `absoluteStep = if (playingNow) l.absoluteStep else -1` ; ligne voulue : `absoluteStep = if (playingNow && l.absoluteStep >= 0) drumsHeardStep(l) else -1`.
+  Vus dans le code seulement : ni reproduits, ni testés.
 
 ## Limites
 - Un tuto qui demande les réglages du synthé sur une piste 808 : pas vérifié (le tuto est hors de ma liste).
 - 455 : le test joue « Fill à la fin », qui coupe la partie ; le départ de la piste est posé à la main dans le test, comme le moteur le rend. Le vrai moteur n'a pas joué ce cas.
 - 272 : essayé avec les commandes du contrôleur, pas avec un vrai appareil MIDI.
+- 272 : transport arrêté, ■ du contrôleur ou l'arrêt de l'horloge externe coupe maintenant aussi les pads du Live qui bouclent seuls, comme le ■ de l'appli ; dans ce cas « Arrêt » ne s'affiche pas.
+- 339 : les tests couvrent le sample et la 808. Le cas « vrai instrument chargé », ou en cours de chargement, n'a pas de test dans ce lot. Pendant ce chargement, la carte reste sur la page, mais « Régler le son » a déjà quitté le menu de la piste.
+- 168 : l'écoute en cours est posée à la main dans le test ; l'arrêt est prouvé, pas le démarrage réel de l'extrait.
+- 322 : le test monte la page Remix avec le vrai modèle, pas l'appli entière. Reste 11 : le refus est provoqué à la main.
+- 383 : deux refus identiques coup sur coup pourraient n'être dits qu'une fois (vu à la relecture, pas reproduit).
+- Les restes 10 à 15, avec `PlaybackService.kt` et `LivePadsFullScreen.kt`, viennent du message d'ouverture du chef, pas du fichier de la fiche.
 - Rien n'a été essayé sur un téléphone.
 - Écrans regardés en entier, aucun commité : le refus par-dessus la feuille du pad ouverte par le Guide, le son illisible par-dessus le Clavier, le choix du Pad Live (avant la correction de l'icône), la page Clavier d'une piste 808 et d'une piste à sample. La feuille « Réglages du pad » du Rythme avec le refus par-dessus n'a pas été regardée.
 - Aucun texte neuf : aucune clé orpheline ajoutée.

@@ -1,9 +1,11 @@
 package com.pocketstudio.app.rhythm
 
 import androidx.lifecycle.viewModelScope
+import com.pocketstudio.app.audio.AudioEdits
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.AudioTrack
+import com.pocketstudio.model.Freeze
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.addAudioTrack
@@ -15,7 +17,9 @@ import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.subAsLayer
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withAudioTrack
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // Audio tracks: list, settings and push. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
@@ -84,11 +88,14 @@ internal fun RhythmViewModel.removeAudioTrackBody(id: Int) {
         return
     }
     val name = project.value.audioTracks.firstOrNull { it.id == id }?.name
+    val heard = sceneHeard()
+    val before = project.value
     session.edit { it.removeAudioTrack(id) }
     trackLives.removed(TrackLives.audio(id))
     pushAudio()
     pushMixer()
     pushAutomation()
+    followThawed(heard, before)
     name?.let { saidDone(tr("Piste « %s » supprimée.", com.pocketstudio.model.DefaultNames.shown(it))) }
 }
 
@@ -102,8 +109,45 @@ internal fun RhythmViewModel.setAudioTrackColorBody(id: Int, color: Int) = editA
 
 internal fun RhythmViewModel.editAudio(id: Int, key: String? = null, transform: (AudioTrack) -> AudioTrack) {
     val t = project.value.audioTracks.firstOrNull { it.id == id } ?: return
+    val heard = sceneHeard()
+    val before = project.value
     session.edit(key) { it.withAudioTrack(transform(t)) }
     pushAudio()
+    followThawed(heard, before)
+}
+
+/** An instrument whose frozen sound just went (since [before]) plays its notes again at once, in the part on now and in the next one (C18-rythme-123). */
+internal fun RhythmViewModel.followThawed(heard: Int?, before: Project) {
+    if (Freeze.mutedKeys(before) == Freeze.mutedKeys(project.value)) return
+    pushMixer()
+    followPlaybackAfterHistory(heard, before)
+}
+
+/**
+ * « Normaliser »: the loudest point of track [id]'s clip at -1 dBFS in its file, lower when its volume would bring
+ * it past +3 dBFS (C18-remix-374); the volume is not touched. How much louder the voice became is
+ * noted, so that a passage sung again into it comes at its level (C18-remix-378).
+ */
+internal fun RhythmViewModel.normalizeTakeBody(id: Int) {
+    val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return
+    val clip = track.clip ?: return
+    fun clips() = project.value.audioTracks.firstOrNull { it.id == id }?.let { listOfNotNull(it.clip) + it.otherTakes }.orEmpty()
+    audioJob(tr("Normalisation") + "…") {
+        val source = withContext(Dispatchers.Default) { padSamples.read(clip.file) }
+        // The volume as it is now: it may have moved while the sound was read.
+        val gain = (clips().firstOrNull { it.file == clip.file } ?: clip).gain
+        val known = takeLevels[clip.file]
+        val (pcm, level) = withContext(Dispatchers.Default) {
+            val peak = AudioEdits.peak(source)
+            val from = known ?: if (AudioEdits.looksNormalized(peak, gain)) null else 1f
+            val ceiling = AudioEdits.normalizedPeak(gain)
+            AudioEdits.normalize(source, ceiling) to from?.takeIf { peak > 1e-6f }?.let { it * ceiling / peak }
+        }
+        val before = clips().map { it.file }.toSet()
+        putEdited(track, clip, pcm) { it }
+        val made = clips().firstOrNull { it.file !in before && it.seconds == pcm.seconds }
+        if (made != null && level != null) takeLevels[made.file] = level
+    }
 }
 
 internal fun RhythmViewModel.setAudioLoopBarsBody(id: Int, bars: Int) = editClip(id) { it.copy(loopSteps = bars * project.value.stepsPerBar, once = false) }

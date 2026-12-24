@@ -28,11 +28,15 @@ class C18t85GelTest {
         /** How many notes the first track is left with in the part playing now (null: nothing sent). */
         @Volatile var notes: Int? = null
         private var staging = false
+
+        /** The scene goes on outside the song: the engine lets every song clip go, a frozen sound included. */
+        var songLeft = false
         val playing get() = strips.playing
         fun heard(track: Int) = strips.heardTrack(InstrumentTrack.mixerChannel(track))
         override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
             if (target == 0L && type == AUDIO_ON) audioOn[a] = value > 0.5f
             if (target == 0L && type == STAGING) staging = value > 0.5f || a != 0
+            if (target == 0L && type == ARM_SCENE_SWAP && b == LEAVES_SONG) songLeft = true
             if (target == 0L && type == SYNTH_NOTE_COUNT && !staging && a shr 16 == 0) notes = a
             strips.post(target, type, value, a, b)
         }
@@ -78,16 +82,22 @@ class C18t85GelTest {
         return if (ice) Freeze.frozen(p.addTrack("Lead")!!, 0, "a.wav", 6.0, "Synthé")!! else p.addTrack("Lead")!!
     }
 
-    /** How many notes the first instrument is left with in the part heard now, once [act] is done. */
-    private fun notesLeftBy(ice: Boolean, act: (RhythmViewModel) -> Unit): Int {
+    /**
+     * How many notes the first instrument is left with in the part heard now, once [act] is done. [follow]: the
+     * screens follow the song, so a new list of tracks loops the part shown (« ⟳ Partie »): the song is left there.
+     */
+    private fun notesLeftBy(ice: Boolean, follow: Boolean = false, act: (RhythmViewModel) -> Unit): Int {
         val vm = open(frozen(ice))
         vm.playSongPart(0)
+        vm.setFollowSong(follow)
         pass(1_000)
         assertTrue("the song plays", sink.playing)
         sink.notes = null
+        sink.songLeft = false
         act(vm)
         val left = sink.notes ?: if (ice) 0 else 2
         if (ice) assertEquals("still frozen", setOf(0), Freeze.frozenIds(vm.project.value))
+        assertEquals("the song goes on, or its part loops", follow, sink.songLeft)
         end(vm)
         return left
     }
@@ -95,6 +105,11 @@ class C18t85GelTest {
     /** Control: not frozen, its two notes go on. */
     @Test
     fun control_anInstrumentGoesOnWhenATrackIsAdded() = assertEquals(2, notesLeftBy(ice = false) { it.addTrack() })
+
+    /** Control: the part loops outside the song, its frozen sound is let go: the instrument itself is heard, once. */
+    @Test
+    fun control_theInstrumentTakesOverFromItsFrozenSoundWhenThePartLoops() =
+        assertEquals("nothing is heard", 2, notesLeftBy(ice = true, follow = true) { it.addTrack() })
 
     @Test
     fun aFrozenInstrumentStaysSilentWhenATrackIsAdded() = assertEquals("the synth plays over its frozen sound", 0, notesLeftBy(ice = true) { it.addTrack() })
@@ -109,5 +124,7 @@ class C18t85GelTest {
         const val AUDIO_ON = 56
         const val SYNTH_NOTE_COUNT = 27
         const val STAGING = 39
+        const val ARM_SCENE_SWAP = 40
+        const val LEAVES_SONG = 3
     }
 }

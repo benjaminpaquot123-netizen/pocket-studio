@@ -366,6 +366,7 @@ class TutoController(
     fun start(style: String, level: TutoLevel) {
         val p = TutoProgress(style, level)
         userFolded = false
+        memory = TutoMemory()
         store.save(projectId, p)
         show(p)
     }
@@ -1226,7 +1227,8 @@ class TutoController(
     private fun show(p: TutoProgress) {
         val course = TutoCourse.of(p.style) ?: return
         target = TutoTarget.of(p.style) ?: return
-        memory = TutoMemory()
+        // The course open at another level goes on: the hits on the shared pads are still the same lines'.
+        if (_ui.value?.progress?.style != p.style) memory = TutoMemory()
         if (!p.active) return
         TutoPadEar.heard = padEar
         save(p, chapters = course.chaptersFor(p.level))
@@ -1374,8 +1376,9 @@ class TutoController(
         if (now.progress != u.progress || target !== t || project.value.let { it !== p && it != p }) return false
         // C18T-53, V1-255: the song changed since « Suivant » too soon: the user is on the step again, its instruction back.
         // C18T-N11: worked on since, it is warned of again before it is left.
-        if (now.tooSoon && warnedAt.let { it !== p && it != p }) {
-            _ui.value = now.copy(made = null)
+        // The warning may be off already (the panel folded, « Je le fais »): the change counts all the same.
+        if (skipSaid == now.current.id && warnedAt.let { it !== p && it != p }) {
+            if (now.tooSoon) _ui.value = now.copy(made = null)
             skipSaid = null
         }
         // Tour 9, F043 (t9-43): the track the step asks for, made from « + Piste » (not its button): shown, its notes

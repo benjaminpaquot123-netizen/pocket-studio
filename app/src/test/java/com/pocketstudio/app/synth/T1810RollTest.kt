@@ -203,6 +203,32 @@ class T1810RollTest {
     /** V2-131, the seat's melody: six notes around Do3 over four bars, tall rows. */
     private val melody = listOf(60, 62, 64, 65, 64, 62).mapIndexed { i, p -> Note(i * 8 * t, 2 * t, p) }
 
+    /** The seat's way back: « Tout voir » made the rows tall, then another page of the app and back to this one. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-hdpi")
+    fun myNotesAreInSightWhenIComeBackToTheGrid() {
+        clips = mapOf(0 to NoteClip(64, melody))
+        screen()
+        away = true
+        idle()
+        assertEquals("witness: another page is shown", 0, count("piano_roll"))
+        away = false
+        idle()
+        shot("v2-131")
+        assertRowsInSight(melody.map { it.pitch }.distinct())
+    }
+
+    /** V2-131, back from « Clavier ». */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-port-hdpi")
+    fun myNotesAreInSightWhenIComeBackFromTheKeyboard() {
+        clips = mapOf(0 to NoteClip(64, melody))
+        screen()
+        click("mode_keyboard")
+        click("mode_notes")
+        assertRowsInSight(melody.map { it.pitch }.distinct())
+    }
+
     private val chords = listOf(listOf(60, 64, 67), listOf(57, 60, 64)).flatMapIndexed { i, c -> c.map { Note(i * 8 * t, 8 * t, it) } }
 
     private fun toutVoir(notes: List<Note>, steps: Int = 16) {

@@ -18,3 +18,10 @@ filtre: c18t 04 *LanguagesScanTest
 filtre: c18t 04 *AccessibilityScanTest
 filtre: c18t 04 *L17ShellScanTest
 filtre: c18t 04 *Barre5UndoKeepsPlaceTest
+zone: c18t 18 8e9c448991b82507e3867e2fdae2a898fe5c62dc
+filtre: c18t 18 *C18t18RollTest
+filtre: c18t 18 *F47PasteTest
+filtre: c18t 18 *Tour9RollFinishTest
+zone: c18t 16 7b608d3dedc1597fdb51a398f00cd5d761362ad0
+filtre: c18t 16 *C18t16*
+filtre: c18t 16 *AbSameLevelTest

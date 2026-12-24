@@ -63,7 +63,8 @@ Aucun : chaque défaut avait son test rouge.
 
 ## Signalé
 - Première relecture (tête `6350742d0`) : 0 bloquant, 0 grave, un moyen dû au lot : « Couper la chanson à la fin » coupait encore une chanson trop loin du tempo comme si elle était calée (133 s au lieu de 60). Réparé dans `RemixOverrun.kt`, puis relu à neuf.
-- Deuxième relecture (tête `a4d0616e4`) : 0 bloquant, 1 grave dû au lot (141). En ôtant l'attente de l'écran, plusieurs calages pouvaient tourner ensemble (jusqu'à quatre dans le test), avec environ 300 Mo de plus chacun. Réparé dans `NativeStems.kt` : un seul calage à la fois dans toute l'appli, sans que la fermeture attende. Un calage commencé pour un tempo qui n'est plus voulu va toujours au bout, comme avant.
+- Deuxième relecture (tête `a4d0616e4`) : 0 bloquant, 1 grave dû au lot (141). En ôtant l'attente de l'écran, plusieurs calages pouvaient tourner ensemble (jusqu'à quatre dans le test), avec environ 300 Mo de plus chacun. Réparé dans `NativeStems.kt` : un seul calage à la fois dans toute l'appli, sans que la fermeture attende. Un calage demandé pour un tempo qui n'est plus voulu, commencé ou en attente, se fait toujours jusqu'au bout, comme avant.
+- Troisième relecture (tête `18858f6c5`) : 0 bloquant, 0 grave. Mineur dû au lot : si je change de chanson pendant un calage, la nouvelle se charge pendant que l'ancien calage finit ; les deux sont un moment en mémoire.
 - Fusion de `eq/c18t-33` : un conflit non annoncé dans `engine/host-tests/engine_tests.cpp` ; gardé le côté de ma branche (les lignes de N1).
 - Mon premier commit de cette fusion portait un nom de modèle dans sa ligne de fin : refait avant tout push. Rien n'en est sorti, aucun historique poussé n'a changé.
 
@@ -75,6 +76,11 @@ Aucun : chaque défaut avait son test rouge.
 - Rien écouté sur un téléphone.
 
 ## Contrôles
-- `engine_tests` et `engine_tests_counted` (ce que joue `scripts/host-tests.sh`, lancés côte à côte) : verts, 502 tests, 0 rouge.
-- `:project-model:test` en entier : 1959 tests, un seul rouge, `I18nCatalogTest#noTranslationIsLeftUnused`, hérité (fiche).
-- `*C18t28a*` et les anciens tests des fichiers touchés : 518 tests, 0 rouge.
+- Moteur : `engine_tests` et `engine_tests_counted` (ce que joue `scripts/host-tests.sh`, lancés côte à côte) : verts, 502 tests, 0 rouge ; aucun fichier du moteur C++ n'a changé depuis.
+- `:project-model:test` en entier, avec toutes les réparations : 1962 tests, un seul rouge, `I18nCatalogTest#noTranslationIsLeftUnused`, hérité (fiche).
+- Avec toutes les réparations : les classes `C18t28a*` de l'appli (13 tests) et celles qui se servent d'une chanson séparée : 88 tests, 0 rouge.
+- Avant la réparation « un seul calage à la fois » : `*Remix*`, `*Stem*`, `*C18t33*`, `*C18t37*` (parcours complets compris) : 846 tests, 0 rouge ; les anciens tests des fichiers touchés : 518 tests, 0 rouge. Non rejoués en entier depuis.
+- `scripts/bench/garde-transverse.sh`, elle aussi avant cette réparation : 757 tests de l'appli, 0 rouge ; sa part « langues » a le même rouge hérité.
+- `scripts/live-bench.sh` : 37 lignes « ok », aucune alerte.
+- `scripts/bench/selftest.sh` : vert : 401 verts, 0 rouge, 168 sautés
+- Intégration refusionnée (paquet 51 : scripts et textes seuls, aucun code de l'appli).

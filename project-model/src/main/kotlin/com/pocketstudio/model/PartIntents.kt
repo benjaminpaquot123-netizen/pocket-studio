@@ -451,7 +451,8 @@ fun Project.endsOnFill(index: Int): Boolean {
 /**
  * True when scene [scene] looks like a variation of scene [source] ([variationOfPart]): the same section, a number at least
  * as high (a variation always takes a higher one: « Drop 2 » is never what « Drop 1 » came from), and something of it left.
- * The song's first part made its own keeps its name and leaves the number to the older scene ([firstKeepsItsName]).
+ * The song's first part made its own keeps its name and leaves the number to the older scene ([firstKeepsItsName]),
+ * told by the order of the scenes: the part may have moved since.
  */
 fun Project.variedFrom(scene: Int, source: Int): Boolean {
     val synced = syncScenes()
@@ -461,7 +462,7 @@ fun Project.variedFrom(scene: Int, source: Int): Boolean {
     fun plain(s: Scene) = s.label.removeSuffix(Scene.ENERGY_SUFFIX)
     fun number(s: Scene) = SCENE_NUMBER.find(plain(s))?.groupValues?.get(1)?.toIntOrNull() ?: 1
     val sameSection = sectionScene(scene, labels) == sectionScene(source, labels) || SCENE_NUMBER.replace(plain(a), "") == SCENE_NUMBER.replace(plain(b), "")
-    val keptItsName = scene > source && song.firstOrNull()?.scene == scene && SCENE_NUMBER.find(plain(a)) == null
+    val keptItsName = scene > source && SCENE_NUMBER.find(plain(a)) == null
     return sameSection && (number(a) >= number(b) || keptItsName) && a.sharesWith(b)
 }
 

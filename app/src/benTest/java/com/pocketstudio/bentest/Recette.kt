@@ -5,15 +5,16 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * BenStudio Test's version. The report's « Version » line and the logbooks read the build's versionName ([NOM]);
+ * BenStudio Test's version. The report's « Version » line and the logbooks read the app's versionName ([NOM]);
  * the home's title says Benjamin's number ([NUMERO], lot MENU-TEST-1215: « BenStudio Test v35 »), which also names
- * the one-time wipe of the old results ([Robot.nettoyerUneFois]). Only [NUMERO] is typed by hand, here alone.
+ * the one-time wipe of the old results ([Robot.nettoyerUneFois]). The number is typed by hand
+ * in [AppInfo] alone (C18T-44, V1-268: « Le numéro de version est le même partout »), the app's settings read it too.
  */
 object BenTestVersion {
     val NOM: String get() = AppInfo.versionName
-    const val NUMERO = 37
+    const val NUMERO = AppInfo.NUMBER
     /** A fix on top of [NUMERO] (v37.1: REMIX-IMPORT; v37.2: REMIX-PRET; v37.3: REMIX-OUVRE; v37.6: REMIX-FABLE; v37.7: REMIX-SON); the number itself, which cleans once per version, stays. */
-    const val CORRECTIF = 7
+    const val CORRECTIF = AppInfo.FIX
     const val TITRE: String = "BenStudio Test v$NUMERO.$CORRECTIF"
 }
 

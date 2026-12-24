@@ -1,0 +1,213 @@
+Écran 86 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Saved » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône « A bar 1/20 » ▾ @ 218,114
+bouton (flèches en boucle) [état « off »] @ 462,114
+bouton « ? » @ 543,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Ma chanson préférée Song » @ 449,183
+image → @ 577,184
+texte « Part: A » @ 55,243
+bouton « Vocals 6 » [coupé] @ 84,287
+bouton « Vocals 7 » [coupé] @ 224,287
+bouton « Drums 1 » [coupé] @ 364,287
+bouton « Vocals 1 » [coupé] @ 504,287
+bouton « Kit: Custom » ▾ @ 116,352
+texte « Tap a pad to hear it; its cells hold the hits. Long press: change the sound. » @ 398,352
+bouton ● «  Record my pads » @ 128,442
+icône (chronomètre) «  1 » @ 293,442
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 459,442
+titre « STEPS: ALL PADS » @ 177,555
+bouton « ? » @ 291,555
+bouton « All pads » [sélectionné] @ 479,556
+texte « Kick » @ 96,621
+bouton [sélectionné, état « hit, strength 100 % »] @ 163,620
+bouton [état « empty »] @ 187,620
+bouton [état « empty »] @ 211,620
+bouton [état « empty »] @ 235,620
+bouton [état « empty »] @ 260,620
+bouton [état « empty »] @ 285,620
+bouton [état « empty »] @ 310,620
+bouton [état « empty »] @ 335,620
+bouton [état « empty »] @ 360,620
+bouton [état « empty »] @ 385,620
+bouton [état « empty »] @ 410,620
+bouton [état « empty »] @ 435,620
+bouton [état « empty »] @ 460,620
+bouton [état « empty »] @ 485,620
+bouton [état « empty »] @ 510,620
+bouton [état « empty »] @ 535,620
+texte « Kick 2 » @ 96,657
+bouton [état « empty »] @ 163,656
+bouton [état « empty »] @ 187,656
+bouton [état « empty »] @ 211,656
+bouton [état « empty »] @ 235,656
+bouton [état « empty »] @ 260,656
+bouton [état « empty »] @ 285,656
+bouton [état « empty »] @ 310,656
+bouton [état « empty »] @ 335,656
+bouton [état « empty »] @ 360,656
+bouton [état « empty »] @ 385,656
+bouton [état « empty »] @ 410,656
+bouton [état « empty »] @ 435,656
+bouton [état « empty »] @ 460,656
+bouton [état « empty »] @ 485,656
+bouton [état « empty »] @ 510,656
+bouton [état « empty »] @ 535,656
+texte « Snare » @ 96,693
+bouton [état « empty »] @ 163,692
+bouton [état « empty »] @ 187,692
+bouton [état « empty »] @ 211,692
+bouton [état « empty »] @ 235,692
+bouton [état « empty »] @ 260,692
+bouton [état « empty »] @ 285,692
+bouton [état « empty »] @ 310,692
+bouton [état « empty »] @ 335,692
+bouton [état « empty »] @ 360,692
+bouton [état « empty »] @ 385,692
+bouton [état « empty »] @ 410,692
+bouton [état « empty »] @ 435,692
+bouton [état « empty »] @ 460,692
+bouton [état « empty »] @ 485,692
+bouton [état « empty »] @ 510,692
+bouton [état « empty »] @ 535,692
+texte « Snare 2 » @ 96,729
+bouton [état « empty »] @ 163,728
+bouton [état « empty »] @ 187,728
+bouton [état « empty »] @ 211,728
+bouton [état « empty »] @ 235,728
+bouton [état « empty »] @ 260,728
+bouton [état « empty »] @ 285,728
+bouton [état « empty »] @ 310,728
+bouton [état « empty »] @ 335,728
+bouton [état « empty »] @ 360,728
+bouton [état « empty »] @ 385,728
+bouton [état « empty »] @ 410,728
+bouton [état « empty »] @ 435,728
+bouton [état « empty »] @ 460,728
+bouton [état « empty »] @ 485,728
+bouton [état « empty »] @ 510,728
+bouton [état « empty »] @ 535,728
+texte « Clap » @ 96,765
+bouton [état « empty »] @ 163,764
+bouton [état « empty »] @ 187,764
+bouton [état « empty »] @ 211,764
+bouton [état « empty »] @ 235,764
+bouton [état « empty »] @ 260,764
+bouton [état « empty »] @ 285,764
+bouton [état « empty »] @ 310,764
+bouton [état « empty »] @ 335,764
+bouton [état « empty »] @ 360,764
+bouton [état « empty »] @ 385,764
+bouton [état « empty »] @ 410,764
+bouton [état « empty »] @ 435,764
+bouton [état « empty »] @ 460,764
+bouton [état « empty »] @ 485,764
+bouton [état « empty »] @ 510,764
+bouton [état « empty »] @ 535,764
+texte « Hi-hat » @ 96,801
+bouton [sélectionné, état « hit, strength 100 % »] @ 163,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 187,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 211,800
+bouton [état « empty »] @ 235,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 260,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 285,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 310,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 335,800
+bouton [état « empty »] @ 360,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 385,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 410,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 435,800
+bouton [état « empty »] @ 460,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 485,800
+bouton [sélectionné, état « hit, strength 100 % »] @ 510,800
+bouton [allumé, sélectionné, état « hit, strength 100 % »] @ 535,800
+texte « Open hi-hat » @ 96,837
+bouton [sélectionné, état « hit, strength 100 % »] @ 163,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 187,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 211,836
+bouton [état « empty »] @ 235,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 260,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 285,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 310,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 335,836
+bouton [état « empty »] @ 360,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 385,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 410,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 435,836
+bouton [état « empty »] @ 460,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 485,836
+bouton [sélectionné, état « hit, strength 100 % »] @ 510,836
+bouton [allumé, sélectionné, état « hit, strength 100 % »] @ 535,836
+texte « Low tom » @ 96,873
+bouton [état « empty »] @ 163,872
+bouton [état « empty »] @ 187,872
+bouton [état « empty »] @ 211,872
+bouton [état « empty »] @ 235,872
+bouton [état « empty »] @ 260,872
+bouton [état « empty »] @ 285,872
+bouton [état « empty »] @ 310,872
+bouton [état « empty »] @ 335,872
+bouton [état « empty »] @ 360,872
+bouton [état « empty »] @ 385,872
+bouton [état « empty »] @ 410,872
+bouton [état « empty »] @ 435,872
+bouton [état « empty »] @ 460,872
+bouton [état « empty »] @ 485,872
+bouton [état « empty »] @ 510,872
+bouton [état « empty »] @ 535,872
+texte « Mid tom » @ 96,909
+bouton [sélectionné, état « hit, strength 100 % »] @ 163,908
+bouton [état « empty »] @ 187,908
+bouton [état « empty »] @ 211,908
+bouton [état « empty »] @ 235,908
+bouton [état « empty »] @ 260,908
+bouton [état « empty »] @ 285,908
+bouton [état « empty »] @ 310,908
+bouton [état « empty »] @ 335,908
+bouton [état « empty »] @ 360,908
+bouton [état « empty »] @ 385,908
+bouton [état « empty »] @ 410,908
+bouton [état « empty »] @ 435,908
+bouton [état « empty »] @ 460,908
+bouton [état « empty »] @ 485,908
+bouton [état « empty »] @ 510,908
+bouton [état « empty »] @ 535,908
+texte « High tom » [coupé] @ 96,943
+bouton [coupé, état « empty »] @ 163,941
+bouton [coupé, état « empty »] @ 187,941
+bouton [coupé, état « empty »] @ 211,941
+bouton [coupé, état « empty »] @ 235,941
+bouton [coupé, état « empty »] @ 260,941
+bouton [coupé, état « empty »] @ 285,941
+bouton [coupé, état « empty »] @ 310,941
+bouton [coupé, état « empty »] @ 335,941
+bouton [coupé, état « empty »] @ 360,941
+bouton [coupé, état « empty »] @ 385,941
+bouton [coupé, état « empty »] @ 410,941
+bouton [coupé, état « empty »] @ 435,941
+bouton [coupé, état « empty »] @ 460,941
+bouton [coupé, état « empty »] @ 485,941
+bouton [coupé, état « empty »] @ 510,941
+bouton [coupé, état « empty »] @ 535,941
+bouton (boussole) « Guide  · Add a bass 17 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ▶ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

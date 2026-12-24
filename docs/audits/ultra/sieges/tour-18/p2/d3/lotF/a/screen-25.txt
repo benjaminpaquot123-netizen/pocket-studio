@@ -1,0 +1,50 @@
+Écran 25 (588x1278)
+icône ← @ 54,36
+texte « The workshop » @ 180,23
+texte « 28 pieces · 1 song » @ 178,54
+bouton « All » [sélectionné] @ 56,120
+bouton « Vocals » @ 163,120
+bouton « Drums » @ 290,120
+bouton « Bass » @ 408,120
+bouton « Rest » @ 514,120
+champ (loupe) « Search a piece by name » contenu «  » @ 294,210
+icône ⌃ «  Ma chanson préférée » @ 258,324
+icône (poubelle) @ 510,324
+texte « 28 pieces » @ 130,385
+texte « · » @ 188,385
+texte « 56 MB » @ 229,385
+bouton ▶ « Drums · Piece 1 2.0 s · Drums Pad 9 » @ 165,489
+icône ⋮ @ 252,489
+bouton ▶ « Drums · Piece 21 2.0 s · Drums Pad 9 » @ 423,489
+icône ⋮ @ 510,489
+bouton ▶ « Drums · Piece 2 2.0 s · Drums » @ 165,619
+icône ⋮ @ 252,620
+bouton ▶ « Drums · Piece 3 2.0 s · Drums » @ 423,619
+icône ⋮ @ 510,620
+bouton ▶ « Drums · Piece 4 2.0 s · Drums » [coupé] @ 165,708
+icône ⋮ [coupé] @ 252,719
+bouton ▶ « Drums · Piece 5 2.0 s · Drums » [coupé] @ 423,708
+icône ⋮ [coupé] @ 510,719
+texte « “Drums · Piece 21” is on live pad 9. » @ 294,807
+texte « Cancel » @ 90,822
+texte « Go to the pads » @ 242,822
+texte « Where should “Drums · Piece 1” go? » @ 195,897
+bouton (quatre carrés) « Onto a pad » @ 107,966
+bouton (lignes et note) « Into the song » @ 294,966
+bouton (neuf points) « Into the Live » @ 481,966
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 132,1062
+icône ↷ « Redo » [désactivé] @ 203,1062
+bouton ▶ « the song » @ 281,1062
+texte « 120 Tempo » @ 371,1062
+icône (trois points reliés) « Share » @ 454,1062
+icône (boussole) « Guide 5 % » [état « folded »] @ 536,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

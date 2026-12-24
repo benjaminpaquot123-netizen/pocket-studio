@@ -1,0 +1,37 @@
+Écran 75 (540x1170)
+icône (dossier ouvert) ✓ @ 148,42
+bouton « Pro » @ 330,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 92 BPM » @ 61,144
+texte « Intro mes. 1/64 » @ 226,144
+bouton (flèches en boucle) [état « désactivé »] @ 414,144
+bouton « ? » @ 495,144
+bouton @ 270,511
+texte « Mes bouts » @ 203,352
+icône ✕ @ 54,379
+texte « 10 bouts · 1 chanson » @ 276,410
+icône ⌃ «  Ma chanson préférée  · 10 bouts » @ 234,508
+icône (poubelle) @ 462,508
+bouton ▶ « Voix · Bout 1 0,9 s · Voix » [coupé] @ 153,588
+bouton ▶ « Voix · Bout 2 2,0 s · Voix » [coupé] @ 387,588
+texte « Touche un bout pour l'écouter, puis choisis où le mettre. » @ 270,704
+bouton « Sur un pad » (quatre carrés) [désactivé, coupé] @ 99,809
+bouton « Dans le morceau » (lignes et note) [désactivé, coupé] @ 270,809
+bouton « Dans le Live » (neuf points) [désactivé, coupé] @ 441,809
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 31 % » ⌃ [état « replié »] @ 270,855
+bouton ▶ « le morceau » @ 338,941
+texte « 92 Tempo » @ 428,940
+icône ↶ « Annuler » @ 209,941
+icône ↷ « Rétablir » [désactivé] @ 267,941
+icône (trois points reliés) « Partager » @ 505,941
+icône (dossier ouvert) « Morceaux » @ 90,940
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 49,1050
+onglet (touches de piano) « Sons » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Plus » @ 491,1050
+texte « ●  REC » @ 266,1140
+texte « ✎  Noter » @ 389,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 111,1140

@@ -1,0 +1,68 @@
+Écran 105 (588x1278)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 120 السرعة » @ 539,126
+icône « لازمة المازورة 17/64 » ▾ @ 415,126
+bouton « ? » @ 45,126
+icône « الجزء: A · لازمة » ▾ @ 470,204
+bouton « توم متوسط » [coupé] @ 504,265
+bouton « توم عالٍ » [coupé] @ 363,265
+bouton « ريم » [coupé] @ 223,265
+bouton « كاوبل » [coupé] @ 83,265
+bouton « صنج » @ 504,338
+bouton « شيكر » @ 363,338
+bouton « كونغا » @ 223,338
+bouton « زاب » @ 83,338
+texte « البادات تُصدر الصوت، والخانات تحفظ الضربات. ضغطة مطوّلة: تغيير الصوت. » @ 165,444
+bouton « الطقم: كلاسيكي » ▾ @ 447,445
+bouton ● «  سجّل البادات » @ 460,572
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » [désactivé] @ 128,572
+icône (chronomètre) «  1 » @ 294,572
+titre « الخطوات: طبل كبير · لازمة » @ 208,701
+bouton « ? » @ 352,701
+bouton « كل البادات » @ 466,701
+texte « → » @ 75,769
+texte « 1 » @ 48,769
+bouton [état « فارغ »] @ 517,838
+bouton [état « فارغ »] @ 453,838
+bouton [état « فارغ »] @ 389,838
+bouton « 2 » [état « ضربة، القوة 100 % »] @ 325,838
+bouton [état « فارغ »] @ 261,838
+bouton [état « فارغ »] @ 197,838
+bouton [état « فارغ »] @ 133,837
+bouton « 1 » [état « ضربة، القوة 100 % »] @ 70,837
+bouton [état « فارغ »] @ 517,917
+bouton [état « فارغ »] @ 453,917
+bouton [état « فارغ »] @ 389,917
+bouton « 4 » [état « ضربة، القوة 100 % »] @ 325,917
+bouton [état « فارغ »] @ 261,917
+bouton [état « فارغ »] @ 197,917
+bouton [état « فارغ »] @ 133,916
+bouton « 3 » [état « ضربة، القوة 100 % »] @ 70,916
+texte « ⇢ » [coupé] @ 494,987
+texte « ⇠ » [coupé] @ 419,987
+texte « الإزاحة » [coupé] @ 348,991
+texte « 1/4 » [coupé] @ 269,987
+texte « 1/2 » [coupé] @ 194,987
+texte « الكل » [coupé] @ 119,987
+texte « ملء » [coupé] @ 61,991
+bouton ▶ « الأغنية » @ 363,1044
+texte « 120 السرعة » @ 271,1044
+icône ↶ « تراجع » @ 537,1044
+image ↷ @ 450,1026
+icône ⋮ « المزيد » @ 178,1044
+icône (boussole) « المرشد 36 % » [état « مطويّ »] @ 71,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » [sélectionné] @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+image (boussole) @ 525,97
+texte « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » @ 273,97
+bouton « فهمت » @ 104,194
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

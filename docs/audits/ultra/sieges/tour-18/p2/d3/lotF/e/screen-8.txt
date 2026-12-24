@@ -1,0 +1,5 @@
+Écran 8 (588x1278)
+texte « Tek parça » @ 102,648
+texte « Cümleler » @ 102,720
+texte « Transient'ler » @ 102,792
+texte « Ölçüler » @ 102,864

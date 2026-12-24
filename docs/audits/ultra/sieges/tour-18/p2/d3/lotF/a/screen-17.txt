@@ -1,0 +1,57 @@
+Écran 17 (588x1278)
+icône ← @ 54,36
+texte « The workshop » @ 180,23
+texte « 28 pieces · 1 song » @ 178,54
+bouton « All » [sélectionné] @ 56,120
+bouton « Vocals » @ 163,120
+bouton « Drums » @ 290,120
+bouton « Bass » @ 408,120
+bouton « Rest » @ 514,120
+champ (loupe) « Search a piece by name » contenu «  » @ 294,210
+icône ⌃ «  Ma chanson préférée » @ 258,324
+icône (poubelle) @ 510,324
+texte « 28 pieces » @ 130,385
+texte « · » @ 188,385
+texte « 56 MB » @ 229,385
+bouton ▶ « Drums · Piece 1 2.0 s · Drums » [coupé] @ 165,436
+icône ⋮ [coupé] @ 252,448
+bouton ▶ « Drums · Piece 21 2.0 s · Drums » [coupé] @ 423,436
+icône ⋮ [coupé] @ 510,448
+texte « Where should “Drums · Piece 1” go? » @ 195,477
+bouton (quatre carrés) « Onto a pad » @ 107,546
+bouton (lignes et note) « Into the song » @ 294,546
+bouton (neuf points) « Into the Live » @ 481,546
+texte « Which pad? » @ 78,615
+bouton « 1 Vocals 1 » @ 84,675
+bouton « 2 Vocals · Phrase 2 » @ 224,675
+bouton « 3 Vocals · Phrase 3 » @ 364,675
+bouton « 4 Vocals · Phrase 4 » @ 504,675
+bouton « 5 Vocals · Phrase 5 » @ 84,756
+bouton « 6 Vocals · Phrase 6 » @ 224,756
+bouton « 7 » @ 364,756
+bouton « 8 » @ 504,756
+bouton « 9 » @ 84,837
+bouton « 10 » @ 224,837
+bouton « 11 » @ 364,837
+bouton « 12 » @ 504,837
+bouton « 13 » @ 84,918
+bouton « 14 » @ 224,918
+bouton « 15 » @ 364,918
+bouton « 16 » @ 504,918
+bouton « The first free pad » [coupé] @ 294,994
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 132,1062
+icône ↷ « Redo » [désactivé] @ 203,1062
+bouton ▶ « the song » @ 281,1062
+texte « 120 Tempo » @ 371,1062
+icône (trois points reliés) « Share » @ 454,1062
+icône (boussole) « Guide 5 % » [état « folded »] @ 536,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

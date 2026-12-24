@@ -1,0 +1,31 @@
+Écran 63 (588x1278)
+dessin @ 294,36
+bouton « Ninguno » [coupé, sélectionné] @ 92,78
+bouton « Grupo 1 » [coupé] @ 236,78
+bouton « Grupo 2 » [coupé] @ 377,78
+bouton « Grupo 3 » @ 89,144
+bouton « Grupo 4 » @ 233,144
+texte « Duración del bucle » @ 120,213
+bouton « 1 tiempo » @ 91,282
+bouton « 2 tiempos » @ 246,282
+bouton « 1 comp. » @ 398,282
+bouton « 2 comp. » @ 90,366
+bouton « 4 comp. » [sélectionné] @ 234,366
+bouton « 8 comp. » @ 379,366
+texte « Volumen » @ 70,435
+curseur [état « 100 % », à 50 %, poignée @ 294,504] @ 294,504
+bouton « − » @ 326,594
+bouton « + » @ 520,594
+texte « Tono » @ 147,594
+texte « normal » @ 423,594
+bouton « Al revés » @ 89,684
+texte « Ataque: 0,13 s » @ 96,760
+bouton « ? » @ 190,759
+curseur [état « 0,13 s », à 12 %, poignée @ 96,835] @ 294,835
+texte « Final: seco » @ 80,904
+curseur [état « seco », à 0 %, poignée @ 30,973] @ 294,973
+bouton « Cambiar el sonido » @ 156,1063
+bouton « Vaciar » @ 432,1063
+champ « Nombre 3/24 » contenu « Voz » @ 272,1182
+icône ✕ @ 485,1173
+bouton « ? » @ 542,1182

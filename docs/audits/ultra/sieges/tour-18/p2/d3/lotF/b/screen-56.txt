@@ -1,0 +1,66 @@
+Écran 56 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ■ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône (flèches en boucle) « مقطع تكرار المازورة 1/8 » ▾ @ 401,126
+bouton (flèches en boucle) [allumé, état « يعمل »] @ 126,126
+bouton « ? » @ 45,126
+bouton « باد Nappe 1 · مختارات Drill » [coupé] @ 469,217
+bouton « اللحن ستاب معدني » ⋮ @ 265,217
+icône ♪ « الصوت » @ 91,217
+image ← @ 577,218
+image → @ 10,218
+icône (flèches en boucle) « الجزء: B · مقطع » ▾ @ 453,302
+texte « يتكرر أثناء تعديله. ⟳ تكرار في الأعلى لاستعادة الأغنية. » @ 322,354
+bouton ● «  سجّل لحني » @ 474,457
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » [désactivé] @ 171,457
+icône (chronomètre) «  1 » @ 322,457
+bouton « ? » @ 40,457
+dessin « سي 4 » [désactivé, état « خارج سلّم الأغنية »] @ 544,641
+bouton @ 530,597
+bouton @ 505,641
+dessin « لا♭ 4 » [désactivé, état « خارج سلّم الأغنية »] @ 491,597
+bouton @ 466,641
+dessin « صول♭ 4 » [désactivé, état « خارج سلّم الأغنية »] @ 451,597
+bouton @ 427,641
+bouton @ 388,641
+dessin « مي♭ 4 » [désactivé, état « خارج سلّم الأغنية »] @ 372,597
+bouton @ 349,641
+dessin « ري♭ 4 » [désactivé, état « خارج سلّم الأغنية »] @ 333,597
+bouton « دو » @ 310,641
+dessin « سي 3 » [désactivé, état « خارج سلّم الأغنية »] @ 271,641
+bouton @ 254,597
+bouton @ 232,641
+dessin « لا♭ 3 » [désactivé, état « خارج سلّم الأغنية »] @ 215,597
+bouton @ 193,641
+dessin « صول♭ 3 » [désactivé, état « خارج سلّم الأغنية »] @ 175,597
+bouton @ 154,641
+bouton @ 115,641
+dessin « مي♭ 3 » [désactivé, état « خارج سلّم الأغنية »] @ 96,597
+bouton @ 76,641
+dessin « ري♭ 3 » [désactivé, état « خارج سلّم الأغنية »] @ 57,597
+bouton « دو » @ 37,641
+titre « لوحة المفاتيح » @ 438,829
+bouton « ? » @ 353,829
+icône − @ 267,829
+texte « الأوكتاف 3 » @ 172,829
+icône + @ 78,829
+bouton « الكوردات » [coupé] @ 474,909
+bouton « بادات الكوردات » [coupé] @ 287,909
+bouton (boussole) « المرشد  · الطبل الكبير («البوم») 38 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ▶ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+icône ↷ « إعادة » @ 408,1044
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

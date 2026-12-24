@@ -1,0 +1,55 @@
+Écran 4 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône « Partie : A » ▾ @ 96,198
+bouton « Kick » @ 84,294
+bouton « Kick 2 » @ 224,294
+bouton « Caisse » @ 364,294
+bouton « Caisse 2 » @ 504,294
+bouton « Clap » @ 84,384
+bouton « Charley » @ 224,384
+bouton « Charley ouvert » @ 364,384
+bouton « Tom grave » @ 504,384
+bouton « Tom médium » @ 84,474
+bouton « Tom aigu » @ 224,474
+bouton « Rim » @ 364,474
+bouton « Cowbell » @ 504,474
+bouton « Cymbale » @ 84,564
+bouton « Shaker » @ 224,564
+bouton « Conga » @ 364,564
+bouton « Zap » @ 504,564
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 435,686
+bouton « Kit : Classique » ▾ @ 153,686
+bouton ● «  Enregistrer mes pads » @ 192,825
+icône (chronomètre) «  1 » @ 422,825
+icône (horloge et flèche) [désactivé] @ 524,825
+titre « PAS : KICK » @ 157,949
+bouton « ? » @ 250,949
+bouton « Tous les pads » @ 428,950
+bouton « 1 » [coupé, état « vide »] @ 70,1012
+bouton [coupé, état « vide »] @ 133,1012
+bouton [coupé, état « vide »] @ 197,1012
+bouton [coupé, état « vide »] @ 261,1012
+bouton « 2 » [coupé, état « vide »] @ 325,1012
+bouton [coupé, état « vide »] @ 389,1012
+bouton [coupé, état « vide »] @ 453,1012
+bouton [coupé, état « vide »] @ 517,1012
+icône ↶ « Annuler » [désactivé] @ 47,1062
+image ↷ @ 129,1050
+bouton ▶ « le morceau » @ 228,1062
+texte « 120 Tempo » @ 334,1062
+icône ⋮ « Plus » @ 423,1062
+icône (boussole) « Guide 5 % » [état « replié »] @ 523,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

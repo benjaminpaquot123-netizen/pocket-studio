@@ -1,0 +1,20 @@
+Écran 60 (588x1278)
+texte « Hangi pad'e? » @ 150,385
+texte « Dokunulan padin sesi değişir (geri oku eskisini getirir). » @ 283,446
+bouton « 1 Kick » @ 97,508
+bouton « 2 Kick 2 » @ 229,508
+bouton « 3 Trampet » @ 360,508
+bouton « 4 Trampet 2 » @ 491,508
+bouton « 5 Clap » @ 97,595
+bouton « 6 Hi-hat » @ 229,595
+bouton « 7 Açık hi-hat » @ 360,595
+bouton « 8 Pes tom » @ 491,595
+bouton « 9 Orta tom » @ 97,682
+bouton « 10 Tiz tom » @ 229,682
+bouton « 11 Rim » @ 360,682
+bouton « 12 Cowbell » @ 491,682
+bouton « 13 Zil » @ 97,769
+bouton « 14 Shaker » @ 229,769
+bouton « 15 Conga » @ 360,769
+bouton « 16 Zap » @ 491,769
+texte « İptal » @ 508,880

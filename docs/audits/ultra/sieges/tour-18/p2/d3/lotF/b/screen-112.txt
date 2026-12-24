@@ -1,0 +1,69 @@
+Écran 112 (588x1278)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 413,42
+bouton « بسيط » @ 201,42
+bouton ● @ 119,42
+bouton ■ « هذا الجزء » @ 46,42
+bouton « 120 السرعة » @ 539,126
+icône (flèches en boucle) « لازمة تكرار المازورة 1/4 » ▾ @ 401,126
+bouton « ? » @ 45,126
+bouton « سينث » [coupé] @ 524,217
+bouton « لحني اللحن » ⋮ @ 405,217
+icône ♪ « الصوت » @ 262,217
+bouton + «  المسار » @ 98,217
+image ← @ 577,218
+icône « الجزء: A · لازمة » ▾ @ 470,302
+texte « 2 » @ 522,427
+texte « جاهز؟ » @ 443,405
+bouton ■ «  إيقاف » @ 103,427
+texte « يبدأ التسجيل بعد العدّ. » @ 376,453
+bouton @ 544,625
+bouton @ 530,581
+bouton @ 505,625
+bouton @ 491,581
+bouton @ 466,625
+bouton @ 451,581
+bouton @ 427,625
+bouton @ 388,625
+bouton @ 372,581
+bouton @ 349,625
+bouton @ 333,581
+bouton « دو » @ 310,625
+bouton @ 271,625
+bouton @ 254,581
+bouton @ 232,625
+bouton @ 215,581
+bouton @ 193,625
+bouton @ 175,581
+bouton @ 154,625
+bouton @ 115,625
+bouton @ 96,581
+bouton @ 76,625
+bouton @ 57,581
+bouton « دو » @ 37,625
+titre « لوحة المفاتيح » @ 438,813
+bouton « ? » @ 353,813
+icône − @ 267,813
+texte « الأوكتاف 3 » @ 172,813
+icône + @ 78,813
+bouton « الكوردات » @ 474,897
+bouton « بادات الكوردات » @ 287,897
+bouton « أوكتافان » [sélectionné] @ 477,979
+bouton « أوكتاف واحد » @ 305,979
+bouton « السلّم » @ 150,979
+bouton ■ « الأغنية » @ 300,1044
+texte « 120 السرعة » @ 186,1044
+icône ↶ « تراجع » [désactivé] @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « لديك 4 مازورات لعزف لحنك، ثم يبدأ من جديد. » @ 358,196
+texte « فهمت » @ 53,236
+texte « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » @ 335,258
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

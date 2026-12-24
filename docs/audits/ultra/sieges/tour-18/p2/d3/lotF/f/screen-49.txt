@@ -1,0 +1,4 @@
+Écran 49 (540x1170)
+texte « Coupes et aimant » @ 260,151
+texte « Coupes : « Un bout » (au départ) donne deux barres, Début et Fin, à glisser ; ce qui est entre elles part tel quel. Phrases, Attaques ou Mesures coupent la piste en plein de bouts. Aimant : les barres et les coupes se posent sur le temps ou la mesure ; « Libre » les laisse où tu touches. » @ 270,575
+texte « Compris » @ 405,1015

@@ -1,0 +1,6 @@
+Écran 90 (588x1278)
+texte « Garder ce son » @ 166,520
+champ « Nom du son » contenu « Mon son 1 » @ 294,623
+icône ✕ @ 516,632
+texte « Annuler » @ 336,748
+texte « Garder » @ 486,748

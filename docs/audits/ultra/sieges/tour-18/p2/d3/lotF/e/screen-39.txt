@@ -1,0 +1,37 @@
+Écran 39 (588x1278)
+icône − @ 135,48
+texte « 120 BPM » @ 205,48
+icône + @ 276,48
+bouton ▶ @ 366,48
+texte « REC » @ 453,48
+icône (carré dans un rond) « Hepsini durdur » @ 532,48
+icône ← @ 45,48
+texte « Dokun: çal · uzun bas: değiştir » @ 172,135
+icône − @ 448,135
+icône + @ 537,135
+texte « Pad'ler » @ 375,135
+texte « 8 » @ 492,135
+icône ♪ @ 151,297
+texte « Davul · Vuruş 10 » @ 151,310
+texte « 1 vuruş » @ 151,362
+icône ♪ @ 436,297
+texte « Davul · Vuruş 11 » @ 436,310
+texte « 1 vuruş » @ 436,362
+icône ♪ @ 151,532
+texte « Davul · Vuruş 12 » @ 151,545
+texte « 1 vuruş » @ 151,597
+dessin « Pad 4 · boş » @ 436,532
+texte « + » @ 437,533
+dessin « Pad 5 · boş » @ 151,767
+texte « + » @ 152,768
+dessin « Pad 6 · boş » @ 436,767
+texte « + » @ 437,768
+dessin « Pad 7 · boş » @ 151,1002
+texte « + » @ 152,1002
+dessin « Pad 8 · boş » @ 436,1002
+texte « + » @ 437,1002
+bouton (curseurs) « Canlı efektler » ⌃ @ 294,1167
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

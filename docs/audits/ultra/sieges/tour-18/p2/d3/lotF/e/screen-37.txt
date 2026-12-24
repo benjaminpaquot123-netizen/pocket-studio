@@ -1,0 +1,89 @@
+Écran 37 (588x1278)
+icône ← @ 42,49
+titre « Bloklar » @ 122,13
+icône − @ 210,49
+texte « 120 BPM » @ 282,49
+icône + @ 354,49
+texte « ■ Durduruldu » @ 447,49
+texte « REC » @ 540,49
+bouton ▶ @ 123,62
+texte « A ölçü 1/20 » [désactivé] @ 81,128
+bouton « ? » @ 543,128
+bouton « Yeni sürüm » @ 152,200
+bouton « Arkasına ekle » @ 316,200
+texte « Kayıt: » @ 41,200
+bouton « Başlatma noktası 1 ölçü » @ 150,284
+bouton « ? » @ 310,284
+icône − @ 139,359
+icône + @ 227,359
+texte « Kutular » @ 65,359
+texte « 8 » @ 183,359
+texte « Davul » @ 130,427
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 130,482
+texte « Acid 303 » @ 229,427
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 229,482
+texte « Synth » @ 328,427
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 328,482
+texte « Davul · Vuruş 10 » @ 427,427
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 427,482
+texte « Ma chanson préférée » @ 526,427
+bouton (haut-parleur et ondes) [allumé, état « açık »] @ 526,482
+bouton « ? » @ 45,461
+bouton « A » @ 45,557
+dessin @ 130,557
+dessin « Acid 303 · A · boş » @ 229,557
+dessin @ 328,557
+dessin « Davul · Vuruş 10 · A · hazır » @ 427,557
+dessin @ 526,557
+bouton « B » @ 45,623
+dessin @ 130,623
+dessin « Acid 303 · B · boş » @ 229,623
+dessin @ 328,623
+dessin « Davul · Vuruş 10 · B · boş » @ 427,623
+dessin @ 526,623
+bouton « C » @ 45,689
+dessin @ 130,689
+dessin « Acid 303 · C · boş » @ 229,689
+dessin @ 328,689
+dessin « Davul · Vuruş 10 · C · boş » @ 427,689
+dessin @ 526,689
+bouton « D » @ 45,755
+dessin @ 130,755
+dessin « Acid 303 · D · boş » @ 229,755
+dessin @ 328,755
+dessin « Davul · Vuruş 10 · D · boş » @ 427,755
+dessin @ 526,755
+bouton « E » @ 45,821
+dessin @ 130,821
+dessin « Acid 303 · E · boş » @ 229,821
+dessin @ 328,821
+dessin « Davul · Vuruş 10 · E · boş » @ 427,821
+dessin @ 526,821
+bouton « F » [coupé] @ 45,880
+dessin [coupé] @ 130,880
+dessin « Acid 303 · F · boş » [coupé] @ 229,880
+dessin [coupé] @ 328,880
+dessin « Davul · Vuruş 10 · F · boş » [coupé] @ 427,880
+dessin [coupé] @ 526,880
+bouton « ■ Tümü » @ 45,945
+bouton « ■ » @ 130,945
+bouton « ■ » @ 229,945
+bouton « ■ » @ 328,945
+bouton « ■ » @ 427,945
+bouton « ■ » @ 526,945
+icône (quatre carrés) « Bloklar » [sélectionné] @ 61,1044
+icône (neuf points) « Pad'ler » @ 142,1044
+icône (étincelles) « Efektler » @ 223,1044
+icône ♪ « Notalar » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

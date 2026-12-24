@@ -1,0 +1,5 @@
+Écran 31 (588x1278)
+texte « Zaten bir pad’de » @ 177,543
+texte « Bu parçaların bazıları zaten bir pad’de: yeniden göndermek başka pad’lerde kopyalarını yapar. » @ 294,621
+texte « İptal » @ 298,723
+texte « Yeniden gönder » @ 453,723

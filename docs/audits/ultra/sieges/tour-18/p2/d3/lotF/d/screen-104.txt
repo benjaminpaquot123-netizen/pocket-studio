@@ -1,0 +1,50 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ « Afro house » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 122 Tempo » @ 60,123
+icône (flèches en boucle) « Drop 2 en boucle mesure 6/8 » ▾ @ 267,123
+bouton (flèches en boucle) [allumé, état « activé »] @ 462,123
+bouton « ? » @ 543,123
+bouton « Doublure Nappe chaude » [coupé] @ 32,204
+bouton « Souffle montant Synthé » @ 183,204
+bouton « Ma mélodie Vibra du soir » ⋮ @ 445,204
+image ← @ 10,205
+image → @ 577,205
+icône (flèches en boucle) « Partie : H · Drop 2 » ▾ @ 169,283
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 294,367
+texte « Pas d'accord dans ces notes : rien à changer ici. Le son, lui, est le même pour toute la piste et se règle plus bas. » [coupé] @ 294,452
+texte « Régler le son de la piste » @ 222,525
+texte « Le son de la piste (le même pour toutes ses notes) » @ 297,642
+titre « LE SON » [coupé] @ 113,721
+image (touches de piano) @ 22,786
+dessin @ 294,747
+icône − @ 261,786
+icône + @ 456,786
+texte « Octave 4 » @ 358,786
+texte «   Clavier » @ 107,786
+icône ⌄ @ 528,786
+bouton « Mi 1 » @ 55,912
+bouton « Fa♯ 2 » @ 124,912
+bouton « Sol 3 » @ 193,912
+bouton « La 4 » @ 261,912
+bouton « Si 5 » @ 329,912
+bouton « Do 6 » @ 397,912
+bouton « Ré 7 » @ 465,912
+bouton « Mi 8 » @ 533,912
+icône ↶ « Annuler » @ 46,1062
+image ↷ @ 127,1050
+bouton ▶ « le morceau » @ 220,1062
+texte « 122 Tempo » @ 321,1062
+icône ⋮ « Plus » @ 409,1062
+icône (boussole) « Guide 34 % » [état « replié »] @ 516,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

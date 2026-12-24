@@ -1,0 +1,6 @@
+Écran 4 (588x1278)
+texte « What to do with “Ma chanson préférée”? » @ 294,333
+icône ⊕ « In a new song An empty song; the imported song waits for you in the Remix so you can take passages from it. » @ 294,486
+icône (dossier ouvert) « In an existing song Choose which one: the song lands in its Remix. » @ 294,646
+icône (étincelles) « Recommended Make a track from this song A new song at its tempo and in its key (120 BPM, A minor), with its stems ready. » @ 294,805
+texte « Cancel » @ 498,957

@@ -1,0 +1,36 @@
+Écran 54 (588x1278)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ■ « هذا الجزء » @ 46,42
+bouton « 84 السرعة » @ 539,126
+icône (flèches en boucle) « مقطع تكرار المازورة 8/8 » ▾ @ 401,126
+bouton (flèches en boucle) [allumé, état « يعمل »] @ 126,126
+bouton « ? » @ 45,126
+bouton « + I · صنج » @ 455,204
+bouton « + J · صنج » @ 260,204
+bouton « + K · حشوة » @ 441,301
+bouton « + L · حشوة » @ 224,301
+bouton « + M · حشوة » @ 438,401
+bouton « + N · لازمة + » @ 209,401
+bouton « + O · حشوة » @ 440,501
+bouton « + P · لازمة + » @ 214,501
+bouton « + جزء جديد (نسخة من B · مقطع) » @ 327,592
+bouton « + جزء جديد فارغ » @ 415,674
+texte « − / + : التكرار. رمادي: مدة ثابتة (مقترحة أو المباشر) أو مرة واحدة. » @ 294,763
+bouton (barres de son) «   ما يُعزف في الأغنية » @ 294,851
+bouton (boussole) « المرشد  · الطبل الكبير («البوم») 38 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ▶ « الأغنية » @ 300,1044
+texte « 84 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+icône ↷ « إعادة » @ 408,1044
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » [sélectionné] @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

@@ -1,0 +1,48 @@
+Écran 95 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée Saved » @ 186,42
+texte « Pro » @ 399,42
+icône ● @ 471,42
+bouton ▶ « this part » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A looping bar 1/1 » ▾ @ 246,114
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 440,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « ? » @ 148,195
+icône (étincelles) «  Pad effects » @ 465,196
+texte « Volumes » @ 81,196
+texte « Slide a fader for the volume; tap a track's name for its effects and curves. » @ 294,250
+texte « Drums » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 57,418
+bouton (casque) [état « off »] @ 111,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0.0 » @ 84,740
+texte « Synth » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 177,418
+bouton (casque) [état « off »] @ 231,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0.0 » @ 204,740
+texte « Ma chanson préférée » @ 324,335
+bouton (haut-parleur barré) [état « off »] @ 297,418
+bouton (casque) [état « off »] @ 351,418
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0.0 » @ 324,740
+bouton › « Show its sounds » @ 84,813
+titre « THE 4 TRACKS OF MA CHANSON PRÉFÉRÉE » @ 290,921
+texte « The whole song goes through the “Ma chanson préférée” mixer strip, with its effects. Here each track has its volume, its headphones (hear it alone) and its speaker (mute it). » [coupé] @ 294,952
+bouton (boussole) « Guide  · Add a bass 20 % » ⌃ [état « folded »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 147,1062
+icône ↷ « Redo » [désactivé] @ 240,1062
+bouton ▶ « the song » @ 333,1062
+texte « 120 Tempo » @ 432,1062
+icône (trois points reliés) « Share » @ 531,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

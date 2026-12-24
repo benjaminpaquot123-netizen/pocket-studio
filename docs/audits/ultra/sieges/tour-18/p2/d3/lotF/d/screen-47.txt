@@ -1,0 +1,7 @@
+Écran 47 (588x1278)
+texte « Changer le son » @ 365,289
+texte « Renommer » @ 365,361
+texte « Couleur » @ 365,433
+texte « Dupliquer » [désactivé] @ 365,505
+texte « Vider dans la partie H · Drop 2 » [désactivé] @ 365,582
+texte « Supprimer (Annuler possible) » @ 365,664

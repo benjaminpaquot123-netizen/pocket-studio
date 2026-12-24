@@ -1,0 +1,5 @@
+Écran 18 (540x1170)
+texte « Que faire de « Ma chanson préférée » ? » @ 270,144
+icône ⊕ « Dans un nouveau morceau Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages. » @ 270,487
+icône (dossier ouvert) « Dans un morceau existant Choisis lequel : la chanson arrive dans son Remix. » @ 270,864
+texte « Annuler » @ 410,1094

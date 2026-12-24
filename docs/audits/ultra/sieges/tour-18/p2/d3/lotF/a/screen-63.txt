@@ -1,0 +1,21 @@
+Écran 63 (588x1278)
+texte « Change the sound » @ 170,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « For pad 9 (Vocals 2) » @ 117,69
+titre « YOUR SPLIT SONGS » @ 167,144
+texte « Their tracks (vocals, drums, bass, the rest) cut into pieces for your pads; “Keep” files them here. » @ 294,201
+bouton ✂ «  Cut “Ma chanson préférée” » @ 294,276
+onglet ◎ « Kicks » @ 82,381
+onglet ○ « Snares » @ 226,381
+onglet (main) « Claps » @ 370,381
+onglet (points en rond) « Closed hi-hats » [coupé] @ 507,381
+titre « SOUNDS » @ 109,468
+champ (loupe) « Search a sound (snare, conga, siren…) » contenu «  » @ 294,558
+bouton ✂ « My pieces 28 pieces » › @ 294,673
+bouton (neuf points) « Built-in sounds 8 sounds » › @ 294,772
+bouton (neuf points) « Other kit sounds 8 sounds » › @ 294,871
+bouton (cotillons) « Party 22 sounds » › @ 294,970
+bouton ♪ « Other 9 sounds » › @ 294,1069
+texte « Tap ☆ on a sound to find it again in “Favourites”. » @ 262,1138
+texte « Tap a sound to hear it, “Use” to put it on pad 9 (Vocals 2). » @ 294,1191

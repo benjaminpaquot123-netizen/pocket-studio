@@ -1,0 +1,391 @@
+#0 SIEGE lang=tr device=phone font=100 mode=pro theme=Night fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=0.7 simule_s=2.4 jvm_s=434.1 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 294 829 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE a44790b6fa | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 294 373
+#1 DOIGT remix_pick « Bir şarkı seç »
+#2 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE f5ce2d0e64 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 360 819
+#2 DOIGT remix_model_ask_ok « Şarkıyı seç, sonra modeli indir »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 0836ce8661 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 30
+#4 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 2ba059d863 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Boş bir şarkı; içe aktarılan şarkı bölümlerini alman için Remix’te seni bekliyor. » 3.50:1 (needs 4.5:1, 13 sp)
+#4 LAYOUT CONTRAST « Önerilen » 2.66:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « Onun temposunda ve tonunda (120 BPM, La minör) yeni bir şarkı, kanalları hazır. » 4.29:1 (needs 4.5:1, 13 sp)
+#4 > touche 294 791
+#4 DOIGT remix_dest_build « Önerilen »
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE 7cb5785e2c | project=p-77ac2e27 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#5 LAYOUT CUT « Şarkı: Ma chanson préférée » ellipsized (« … »)
+#5 > touche 294 903
+#5 DOIGT remix_cut_thumb «  Şarkıyı kes »
+#6 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 2293946f8c | project=p-77ac2e27 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 210 777
+#6 DOIGT cut_stem_0 « Davul »
+#7 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c4bfd344e3 | project=p-77ac2e27 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 131 564
+#7 DOIGT cut_auto « Kesim: Tek parça »
+#8 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE 136108633d | project=p-77ac2e27 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 102 792
+#8 DOIGT cut_auto_2 « Transient'ler »
+#9 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 73d738f05f | project=p-77ac2e27 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 386 783
+#9 DOIGT cut_shelved_see « Göster »
+#10 ROUTE workshop/tab_Sons | MODE pro | EMPREINTE 436ad1286a | project=p-77ac2e27 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 423 475
+#10 DOIGT workshop_tile_8ba5e621123f « Davul · Vuruş 2 »
+#11 ROUTE workshop/tab_Sons | MODE pro | EMPREINTE 3f44251989 | project=p-77ac2e27 no tuto
+#11 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#11 > touche 54 36
+#11 DOIGT workshop_back
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE a11d2cc537 | project=p-77ac2e27 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 294 903
+#12 DOIGT remix_cut_thumb «  Şarkıyı kes »
+#13 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 7a066bda12 | project=p-77ac2e27 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « Davul 1 » 1.68:1 (needs 3.0:1, 14 sp)
+#13 LAYOUT CONTRAST « Davul 2 » 2.18:1 (needs 3.0:1, 14 sp)
+#13 > glisse 250 620 250 300
+#13 DOIGT cut_piece_play_1 « Davul 2 »
+#14 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE f88de5aef5 | project=p-77ac2e27 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CUT « 0:00.5 » lines dropped (more lines than room)
+#14 LAYOUT CUT « 0:00.3 » lines dropped (more lines than room)
+#14 > touche 270 619
+#14 DOIGT cut_piece_play_7 « Davul 8 »
+#15 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 471222ec3a | project=p-77ac2e27 no tuto
+#15 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#15 > touche 523 462
+#15 DOIGT cut_loop « Döngü »
+#16 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 32474c979f | project=p-77ac2e27 no tuto
+#16 SON Son : un bout de la chanson joue : la batterie seule, 2,0 s.
+#16 > touche 170 290
+#16 DOIGT rien
+#17 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 685013a727 | project=p-77ac2e27 no tuto
+#17 SON Son : un bout de la chanson joue : la batterie seule, 2,0 s.
+#17 > touche 523 462
+#17 DOIGT cut_loop « Döngü »
+#18 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 685013a727 | project=p-77ac2e27 no tuto
+#18 SON Son : un bout de la chanson joue : la batterie seule, 2,0 s.
+#18 > attends 8
+#19 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 685013a727 | project=p-77ac2e27 no tuto
+#19 SON Son : un bout de la chanson joue : la batterie seule, 2,0 s.
+#19 > touche 346 611
+#19 DOIGT cut_piece_7 « Parça 8 »
+#20 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 92d6029a8a | project=p-77ac2e27 no tuto
+#20 SON Son : un bout de la chanson joue : la batterie seule, 2,0 s.
+#20 > touche 523 462
+#20 DOIGT cut_loop « Döngü »
+#21 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 25b4e4fa3e | project=p-77ac2e27 no tuto
+#21 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#21 > touche 491 558
+#21 DOIGT cut_all « Hepsini seç »
+#22 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 1f0e8ff689 | project=p-77ac2e27 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « 0:00.3 » 1.22:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 0:00.5 » 3.71:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 0:00.5 » 3.02:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 0:00.3 » 4.39:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 0:00.3 » 4.21:1 (needs 4.5:1, 14 sp)
+#22 > touche 491 300
+#22 DOIGT cut_all « Hepsini seç »
+#23 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE f61891f641 | project=p-77ac2e27 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 471 300
+#23 DOIGT cut_all « Hiçbirini seçme »
+#24 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c0a0b4c65d | project=p-77ac2e27 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 300 270 300 620
+#24 DOIGT rien
+#25 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 24dc418d9f | project=p-77ac2e27 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 449 588
+#25 DOIGT scroll_hint « ↓ 33 tane daha »
+#26 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c0a0b4c65d | project=p-77ac2e27 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 158 463
+#26 DOIGT cut_piece_9 « Parça 10 »
+#27 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE f4102e4015 | project=p-77ac2e27 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « 0:00.5 » 1.75:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « 0:00.3 » 2.57:1 (needs 4.5:1, 14 sp)
+#27 > touche 346 463
+#27 DOIGT cut_piece_10 « Parça 11 »
+#28 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 27938e3d9e | project=p-77ac2e27 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 534 463
+#28 DOIGT cut_piece_11 « Parça 12 »
+#29 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE dbf818c93c | project=p-77ac2e27 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 118 948
+#29 DOIGT cut_to_pads « Bir pad'e »
+#30 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE eef50c88e9 | project=p-77ac2e27 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 118 948
+#30 DOIGT cut_to_pads « Bir pad'e »
+#31 ROUTE dialogue:cut_pads_again | MODE pro | EMPREINTE d37724bb73 | project=p-77ac2e27 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 453 723
+#31 DOIGT cut_pads_again_yes « Yeniden gönder »
+#32 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 5823a6b42f | project=p-77ac2e27 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 118 948
+#32 DOIGT cut_to_pads « Bir pad'e »
+#33 ROUTE dialogue:cut_pads_again | MODE pro | EMPREINTE d37724bb73 | project=p-77ac2e27 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 453 723
+#33 DOIGT cut_pads_again_yes « Yeniden gönder »
+#34 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 5823a6b42f | project=p-77ac2e27 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 294 948
+#34 DOIGT cut_to_track « Şarkıya »
+#35 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 31227390ac | project=p-77ac2e27 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « 0:00.5 » 1.53:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 0:00.3 » 1.72:1 (needs 4.5:1, 14 sp)
+#35 LAYOUT CONTRAST « 0:00.3 » 1.64:1 (needs 4.5:1, 14 sp)
+#35 > touche 386 747
+#35 DOIGT cut_message_see « Göster »
+#36 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE a4c1ace05f | project=p-77ac2e27 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CUT « Davul · Vuruş 10 » ellipsized (« … »)
+#36 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#36 LAYOUT TARGET « Davul sesi Davul sesini kapat açık » 40 x 22 dp (touch 48 x 48)
+#36 LAYOUT TARGET « Davul kanalını tek başına dinle kapalı » 40 x 22 dp (touch 48 x 48)
+#36 LAYOUT TARGET « Synth sesi Synth sesini kapat açık » 40 x 22 dp (touch 48 x 48)
+#36 LAYOUT TARGET « Synth kanalını tek başına dinle kapalı » 40 x 22 dp (touch 48 x 48)
+#36 LAYOUT TARGET « Davul · Vuruş 10 sesi Davul · Vuruş 10 sesini kapat açık » 40 x 22 dp (touch 48 x 48)
+#36 LAYOUT TARGET « Davul · Vuruş 10 kanalını tek başına dinle kapalı » 40 x 22 dp (touch 48 x 48)
+#36 LAYOUT TARGET « Ma chanson préférée sesi Ma chanson préférée sesini kapat açık » 40 x 18 dp (touch 48 x 48)
+#36 LAYOUT TARGET « Ma chanson préférée kanalını tek başına dinle kapalı » 40 x 18 dp (touch 48 x 48)
+#36 > touche 414 1158
+#36 DOIGT tab_Live « Live »
+#37 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 918d4e1dd8 | project=p-77ac2e27 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « Yeni sürüm » 3.75:1 (needs 4.5:1, 13 sp)
+#37 LAYOUT CONTRAST « Acid 303 » 3.36:1 (needs 4.5:1, 13 sp)
+#37 > touche 142 1044
+#37 DOIGT live_tab_Pads « Pad'ler »
+#38 ROUTE live_pads_grid | MODE pro | EMPREINTE 4395f05030 | project=p-77ac2e27 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « REC » over « Hepsini durdur » (26 x 16 dp)
+#38 LAYOUT OVERLAP « 8 » over « Davul · Vuruş 10 » (11 x 3 dp)
+#38 LAYOUT OVERLAP « 8 » over « 1 vuruş » (7 x 17 dp)
+#38 LAYOUT OVERLAP « REC » over the touchable « Hepsini durdur Hepsini durdur » (26 x 16 dp)
+#38 LAYOUT OVERLAP « 8 » over the touchable « Davul · Vuruş 10 · hazır » (11 x 19 dp)
+#38 LAYOUT OVERLAP « Davul · Vuruş 10 » over the touchable « Pad 4 · boş » (55 x 9 dp)
+#38 LAYOUT OVERLAP « Hepsini durdur » over the touchable « Performansı kaydet » (48 x 27 dp)
+#38 LAYOUT OVERLAP « Dokun: çal · uzun bas: değiştir » over the touchable « Bir bölümden çal » (86 x 39 dp)
+#38 LAYOUT OVERLAP « Davul · Vuruş 11 » over the touchable « “Başlatma noktası ve Kutular” nedir? » (3 x 23 dp)
+#38 LAYOUT OVERLAP « Davul · Vuruş 12 » over the touchable « Davul sesi Davul sesini kapat açık » (54 x 6 dp)
+#38 LAYOUT OVERLAP « Davul · Vuruş 12 » over the touchable « Acid 303 sesi Acid 303 sesini kapat açık » (48 x 6 dp)
+#38 LAYOUT OVERLAP « Davul · Vuruş 12 » over the touchable « Davul · A · boş » (62 x 38 dp)
+#38 LAYOUT OVERLAP « Davul · Vuruş 12 » over the touchable « Acid 303 · A · boş » (52 x 38 dp)
+#38 LAYOUT OVERLAP « 1 vuruş » over the touchable « Davul · B · boş » (40 x 12 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · Vuruş 10 sesi Davul · Vuruş 10 s » (24 x 10 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · Vuruş 10 · A · hazır » (24 x 26 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · D · boş » (24 x 33 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · E · boş » (24 x 7 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · Vuruş 10 · D · boş » (24 x 33 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · Vuruş 10 · E · boş » (24 x 7 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · G · boş » (24 x 9 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · H · boş » (24 x 23 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Kanalı durdur » (24 x 4 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · Vuruş 10 · G · boş » (24 x 9 dp)
+#38 LAYOUT OVERLAP « + » over the touchable « Davul · Vuruş 10 · H · boş » (24 x 23 dp)
+#38 LAYOUT CONTRAST « Davul · Vuruş 10 » 1.92:1 (needs 4.5:1, 8 sp)
+#38 > tape 151 310 4 500
+#38 DOIGT live_full_pad_0 « Davul · Vuruş 10 · hazır »
+#39 ROUTE live_pads_grid | MODE pro | EMPREINTE 4395f05030 | project=p-77ac2e27 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 436 310
+#39 DOIGT live_full_pad_1 « Davul · Vuruş 11 · hazır »
+#40 ROUTE live_pads_grid | MODE pro | EMPREINTE 4080560b75 | project=p-77ac2e27 no tuto
+#40 SON Son : le pad live 2 joue en boucle.
+#40 LAYOUT CONTRAST « 1 vuruş » 3.45:1 (needs 4.5:1, 13 sp)
+#40 > touche 532 48
+#40 DOIGT live_pads_full_stop « Hepsini durdur »
+#41 ROUTE live_pads_grid | MODE pro | EMPREINTE 4395f05030 | project=p-77ac2e27 no tuto
+#41 SON Son : rien ne joue.
+#41 > retour
+#41 RETOUR
+#42 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 918d4e1dd8 | project=p-77ac2e27 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 174 1158
+#42 DOIGT tab_Sons « Sesler »
+#43 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE f902d318ff | project=p-77ac2e27 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 503 855
+#43 DOIGT cut_unchoose « Kaldır »
+#44 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 42f4c242f2 | project=p-77ac2e27 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 346 589
+#44 DOIGT cut_piece_13 « Parça 14 »
+#45 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d4ccd959ac | project=p-77ac2e27 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 470 948
+#45 DOIGT cut_to_live « Live'a »
+#46 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 07e8f8aefa | project=p-77ac2e27 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 235 312
+#46 DOIGT help_Parçaları şuraya koy… « “Parçaları şuraya koy…” nedir? »
+#46 AIDE help_Par
+#47 ROUTE dialogue:« Parçaları şuraya koy… » | MODE pro | EMPREINTE 5659737610 | project=p-77ac2e27 no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « Anladım » 1.28:1 (needs 4.5:1, 14 sp)
+#47 > touche 491 738
+#47 DOIGT #13963 « Anladım »
+#48 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d4ccd959ac | project=p-77ac2e27 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 273 36
+#48 DOIGT help_Kesme araçları « “Kesme araçları” nedir? »
+#48 AIDE help_Kesme
+#49 ROUTE dialogue:« Kesme araçları » | MODE pro | EMPREINTE 5d41910577 | project=p-77ac2e27 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 491 798
+#49 DOIGT #13977 « Anladım »
+#50 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE d4ccd959ac | project=p-77ac2e27 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 78 750
+#50 DOIGT cut_stem_3 « Vokal »
+#51 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 13c38ac740 | project=p-77ac2e27 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT CUT « 0:03.0 » lines dropped (more lines than room)
+#51 LAYOUT CUT « 0:02.0 » lines dropped (more lines than room)
+#51 LAYOUT CUT « 0:04.0 » lines dropped (more lines than room)
+#51 LAYOUT CONTRAST « 0:03.0 » 3.57:1 (needs 4.5:1, 14 sp)
+#51 LAYOUT CONTRAST « 0:03.0 » 3.71:1 (needs 4.5:1, 14 sp)
+#51 > touche 117 684
+#51 DOIGT cut_auto « Kesim: Transient'ler »
+#52 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE b2943fd865 | project=p-77ac2e27 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 102 768
+#52 DOIGT cut_auto_0 « Tek parça »
+#53 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 59ccba222c | project=p-77ac2e27 no tuto
+#53 SON Son : rien ne joue.
+#53 > glisse 394 381 290 381
+#53 DOIGT rien
+#54 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE ba5b446974 | project=p-77ac2e27 no tuto
+#54 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#54 > touche 118 903
+#54 DOIGT cut_to_pads « Bir pad'e »
+#55 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 69dd60f348 | project=p-77ac2e27 no tuto
+#55 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#55 > touche 42 51
+#55 DOIGT cut_close
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 853d80a0c7 | project=p-77ac2e27 no tuto
+#56 SON Son : rien ne joue.
+#56 > glisse 240 680 240 330
+#56 DOIGT rien (texte « Kalan »)
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE 805103eb06 | project=p-77ac2e27 no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 240 720 240 320
+#57 DOIGT rien
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE 678bf44e7f | project=p-77ac2e27 no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 240 700 240 400
+#58 DOIGT rien
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 8d700b88bd | project=p-77ac2e27 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 378 597
+#59 DOIGT stem_pad_0 « → Pad »
+#60 ROUTE dialogue:pad_pick | MODE pro | EMPREINTE d1a8fea095 | project=p-77ac2e27 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « Trampet 2 » 4.14:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « Clap » 1.64:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « Pes tom » 1.64:1 (needs 4.5:1, 12 sp)
+#60 LAYOUT CONTRAST « 13 » 2.24:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « 14 » 2.24:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « 15 » 2.21:1 (needs 4.5:1, 14 sp)
+#60 LAYOUT CONTRAST « 16 » 1.97:1 (needs 4.5:1, 14 sp)
+#60 > touche 491 769
+#60 DOIGT pad_pick_15 « Pad 16: Zap »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE c8f97a7e47 | project=p-77ac2e27 no tuto
+#61 SON Son : le pad « Davul 1 » sonne.
+#61 > touche 71 183
+#61 DOIGT sons_Rythme « Davul »
+#62 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 10bd4869c4 | project=p-77ac2e27 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 70 942
+#62 DOIGT step_0 « Davul 1, Adım 1 »
+#63 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE c4ca10bc5c | project=p-77ac2e27 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 389 183
+#63 DOIGT sons_Remix « Ma chanson préférée »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 780a2da9c5 | project=p-77ac2e27 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 378 351
+#64 DOIGT stem_pad_3 « → Pad »
+#65 ROUTE dialogue:pad_pick | MODE pro | EMPREINTE 3fae0c87fe | project=p-77ac2e27 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « Rim » 1.39:1 (needs 4.5:1, 12 sp)
+#65 LAYOUT CONTRAST « 13 » 2.25:1 (needs 4.5:1, 14 sp)
+#65 LAYOUT CONTRAST « 14 » 2.25:1 (needs 4.5:1, 14 sp)
+#65 LAYOUT CONTRAST « 15 » 2.22:1 (needs 4.5:1, 14 sp)
+#65 LAYOUT CONTRAST « 16 » 1.98:1 (needs 4.5:1, 14 sp)
+#65 > touche 491 769
+#65 DOIGT pad_pick_15 « Pad 16: Davul 1 »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 6bfe464325 | project=p-77ac2e27 no tuto
+#66 SON Son : le pad « Vokal 1 » sonne.
+#66 > touche 147 1062
+#66 DOIGT thumb_undo « Geri al »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE f256825172 | project=p-77ac2e27 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 493 597
+#67 DOIGT stem_live_0 « → Live »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE c26e616560 | project=p-77ac2e27 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 54 1158
+#68 DOIGT tab_Structure « Yapı »
+#69 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 8e46c098ee | project=p-77ac2e27 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 470 900
+#69 DOIGT my_pieces « Parçalarım »
+#70 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 60a2a68b1e | project=p-77ac2e27 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « Parçalarım » over the touchable « Davul kanalını tek başına dinle kapalı » (39 x 16 dp)
+#70 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Davul · Vuruş 10 Davul · Vuruş 10 sesini » (60 x 20 dp)
+#70 LAYOUT OVERLAP « Davul · Vuruş 1 » over the touchable « Ma chanson préférée daralt » (48 x 25 dp)
+#70 LAYOUT OVERLAP « Davul · Vuruş 1 » over the touchable « Ma chanson préférée kanalını tek başına  » (40 x 13 dp)
+#70 LAYOUT OVERLAP « 2,0 sn · Davul » over the touchable « Ma chanson préférée sesi Ma chanson préf » (15 x 5 dp)
+#70 LAYOUT OVERLAP « 2,0 sn · Davul » over the touchable « Ma chanson préférée kanalını tek başına  » (40 x 5 dp)
+#70 LAYOUT OVERLAP « Davul · Vuruş 2 » over the touchable « Vokal sesi Vokal sesini kapat açık » (9 x 23 dp)
+#70 LAYOUT OVERLAP « Davul · Vuruş 2 » over the touchable « Vokal kanalını tek başına dinle kapalı » (35 x 23 dp)
+#70 LAYOUT OVERLAP « 1,1 sn · Davul » over the touchable « Davul sesi Davul sesini kapat açık » (25 x 7 dp)
+#70 LAYOUT OVERLAP « 1,1 sn · Davul » over the touchable « Davul kanalını tek başına dinle kapalı » (39 x 7 dp)
+#70 LAYOUT OVERLAP « Dinlemek için bir parçaya dokun, sonra nereye koyacağını seç. » over the touchable « Davul sesi Davul sesini kapat açık » (40 x 17 dp)
+#70 LAYOUT OVERLAP « Dinlemek için bir parçaya dokun, sonra nereye koyacağını seç. » over the touchable « Davul kanalını tek başına dinle kapalı » (39 x 17 dp)
+#70 LAYOUT LABEL « my_pieces_scrim » touchable without text nor description
+#70 > touche 165 614
+#70 DOIGT workshop_tile_0e5d3e338743 « Davul · Vuruş 1 »
+#71 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 9321b18a03 | project=p-77ac2e27 no tuto
+#71 SON Son : un bout de la chanson joue : la batterie seule, 2,0 s.
+#71 LAYOUT OVERLAP « 1,1 sn · Davul » over the touchable « Davul sesi Davul sesini kapat açık » (25 x 11 dp)
+#71 LAYOUT OVERLAP « 1,1 sn · Davul » over the touchable « Davul kanalını tek başına dinle kapalı » (39 x 11 dp)
+#71 LAYOUT CONTRAST « 2,0 sn · Davul » 3.97:1 (needs 4.5:1, 13 sp)
+#71 LAYOUT CONTRAST « 2,0 sn · Davul » 3.74:1 (needs 4.5:1, 13 sp)
+#71 > retour
+#71 RETOUR
+#72 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 42b040ff3f | project=p-77ac2e27 no tuto
+#72 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#72 > touche 333 1062
+#72 DOIGT thumb_play « Şarkıyı çal »
+#73 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 97c67fec39 | project=p-77ac2e27 no tuto
+#73 SON Son : le morceau joue (partie « A ») ; avec la chanson « Ma chanson préférée » entière — la voix ne chante pas à cet instant ; le pad 16 (« Batterie 1 ») sonne dans la boucle.
+#73 > fin
+#73 BENCH-VERDICT ok where=seat.fin
+#73 FIN : fin

@@ -1,0 +1,2 @@
+Son : le pad « Drums 1 » sonne.
+Le pad 15 reçoit « Batterie 1 » et le joue une fois : on entend cette partie de la chanson, seule.

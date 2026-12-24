@@ -1,0 +1,3 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « Geri alındı: davul ».
+Le pad 16 reçoit « Batterie 1 » et le joue une fois : on entend cette partie de la chanson, seule.

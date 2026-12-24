@@ -1,0 +1,57 @@
+Écran 46 (588x1278)
+texte « Şarkıyı kes » @ 165,37
+bouton « ? » @ 273,36
+bouton ▶ @ 528,51
+icône ← @ 42,51
+texte « Ma chanson préférée · 0:40 » @ 215,73
+bouton ✂ « Buradan kes » @ 88,216
+bouton |‹ « Başlangıç » @ 214,216
+bouton ›| « Bitiş » @ 317,216
+bouton (poubelle) « Kaldır » @ 420,216
+bouton (flèches en rond) « Döngü » @ 523,216
+texte « Hepsini seç » @ 491,312
+titre « PARÇALARIN · 39 » @ 116,312
+bouton « ? » @ 235,312
+bouton ▶ « Davul 7 0:00.5 » [coupé] @ 106,386
+icône ☐ [coupé] @ 158,365
+bouton ▶ « Davul 8 0:00.3 » [coupé] @ 294,386
+icône ☐ [coupé] @ 346,365
+bouton ▶ « Davul 9 0:00.3 » [coupé] @ 482,386
+icône ☐ [coupé] @ 534,365
+bouton ▶ « Davul 10 0:00.5 » @ 106,483
+icône ☐ @ 158,463
+bouton ▶ « Davul 11 0:00.3 » @ 294,483
+icône ☐ @ 346,463
+bouton ▶ « Davul 12 0:00.3 » @ 482,483
+icône ☐ @ 534,463
+bouton ✂ « Transient'ler » ▾ @ 117,588
+bouton (aimant) « Vuruşta » ▾ @ 326,588
+bouton « ? » @ 456,588
+icône ↶ [désactivé] @ 534,588
+bouton « Vokal » @ 78,666
+bouton « Davul » [sélectionné] @ 210,666
+bouton « Bas » @ 333,666
+bouton « Kalan » @ 456,666
+texte « Tamam » @ 495,771
+texte « “Davul”, A bloğunun Remix hücresinde. » @ 237,771
+texte « Kaldır » @ 503,855
+texte « 1 parça seçildi · toplam 0:00 » @ 245,855
+bouton (quatre carrés) « Bir pad'e » @ 118,948
+bouton (bandes empilées) « Şarkıya » @ 294,948
+bouton (bandes) « Live'a » @ 470,948
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 130,1062
+icône ↷ « Yinele » [désactivé] @ 197,1062
+bouton ▶ « şarkı » @ 273,1062
+texte « 120 Tempo » @ 363,1062
+icône (trois points reliés) « Paylaş » @ 444,1062
+icône (boussole) « Rehber 5 % » [état « daraltıldı »] @ 530,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

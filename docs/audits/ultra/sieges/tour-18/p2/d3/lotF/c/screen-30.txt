@@ -1,0 +1,23 @@
+Écran 30 (588x1278)
+texte « Cambiar el sonido » @ 141,314
+texte « Cerrar » @ 501,327
+texte « el pad 12 del Live » @ 116,345
+onglet (éclair) « Stabs y hoovers » @ 153,402
+onglet ◎ « Kicks » @ 344,402
+onglet ○ « Cajas » [sélectionné] @ 481,402
+icône ← @ 72,477
+texte « Sonidos integrados » @ 330,477
+bouton ○ « Caja » @ 294,573
+icône ▶ @ 311,573
+icône ☆ @ 383,573
+bouton « Usar » @ 479,573
+bouton (barres de son) « Caja 2 Sonando… » [sélectionné] @ 294,681
+icône (barres de son) @ 311,681
+icône ☆ @ 383,681
+bouton « Usar » @ 479,681
+bouton ○ « Rim » @ 294,789
+icône ▶ @ 311,789
+icône ☆ @ 383,789
+bouton « Usar » @ 479,789
+texte « Toca un sonido para escucharlo, “Usar” para ponerlo en el pad 12 del Live. » @ 294,876
+bouton « Biblioteca de sonidos » @ 294,951

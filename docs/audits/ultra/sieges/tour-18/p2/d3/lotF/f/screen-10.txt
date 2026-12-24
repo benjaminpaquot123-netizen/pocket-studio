@@ -1,0 +1,11 @@
+Écran 10 (540x1170)
+texte « Fais-moi un morceau » @ 243,79
+icône ✕ @ 498,105
+texte « Étape 1 : choisis un style » @ 242,172
+texte « Ce morceau sera en mode Pro. » @ 149,276
+bouton « Changer » @ 398,276
+bouton « Phonk Hip-hop · 130 BPM Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. Pour l'idée : Kordhell – Murder in My Mind (2022) » [coupé] @ 270,418
+bouton « Boom bap Hip-hop · 92 BPM Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. Pour l'idée : • Nekfeu – On verra (2015) • IAM – Petit frère (1997) • Mobb Deep – Shook Ones, Pt. II (1995) • Nas – N.Y. State of Mind (1994) • Gang Starr – Mass Appeal (1994) • Pete Rock & CL Smooth – They Reminisce Over You (T.R.O.Y.) (1992) » [coupé] @ 270,832
+icône ▶ @ 57,540
+bouton ▶ «  Créer et écouter » @ 298,971
+bouton « Choisir ce style et continuer » [coupé] @ 298,1110

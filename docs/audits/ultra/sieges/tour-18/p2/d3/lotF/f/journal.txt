@@ -1,0 +1,466 @@
+#0 SIEGE lang=fr device=phone360 font=200 mode=pro theme=Night fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=238.9 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 270 821 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 89be56cdd6 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#1 > touche 106 40
+#1 DOIGT remix_home_back «  Retour »
+#2 ROUTE launch | MODE pro | EMPREINTE 5993422ae1 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CUT « Mode retours » ellipsized (« … »)
+#2 > touche 270 63
+#2 DOIGT launch_new « Nouveau morceau »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE 4f234f6032 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 373 1104
+#3 DOIGT scroll_hint « ↓ 6 autres »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 80803f5ecf | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 270 417
+#4 DOIGT starter_wizard « Fais-moi un morceau »
+#5 ROUTE dialogue:mode_step | MODE pro | EMPREINTE cc6d6f9f1a | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 270 1006
+#5 DOIGT mode_card_pro « Pro »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE 5751aed50d | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 270 1145
+#6 DOIGT wizard_family_Hip-hop « Hip-hop »
+#7 ROUTE dialogue:wizard | MODE pro | EMPREINTE e872743508 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 270 1000 270 150
+#7 DOIGT wizard_family_Bass music « Bass music »
+#8 ROUTE dialogue:wizard | MODE pro | EMPREINTE b4543b0eef | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « Trap » ellipsized (« … »)
+#8 LAYOUT CUT « Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. » ellipsized (« … »)
+#8 LAYOUT CUT « Pour l'idée : Travis Scott – FE!N (2023) » ellipsized (« … »)
+#8 LAYOUT CUT « Drill » ellipsized (« … »)
+#8 LAYOUT CUT « La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. » ellipsized (« … »)
+#8 LAYOUT CUT « Pour l'idée : Central Cee – Doja (2022) » ellipsized (« … »)
+#8 LAYOUT CUT « Phonk » ellipsized (« … »)
+#8 LAYOUT CUT « Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. » ellipsized (« … »)
+#8 LAYOUT CUT « Pour l'idée : Kordhell – Murder in My Mind (2022) » ellipsized (« … »)
+#8 LAYOUT CONTRAST « 7 styles » 3.19:1 (needs 4.5:1, 13 sp)
+#8 > glisse 270 1100 270 400
+#8 DOIGT wizard_style_phonk « Phonk »
+#9 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8037d608d3 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CUT « Boom bap » ellipsized (« … »)
+#9 LAYOUT CUT « Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. » ellipsized (« … »)
+#9 LAYOUT CUT « Pour l'idée : Nekfeu – On verra (2015) » ellipsized (« … »)
+#9 LAYOUT CUT « Grime » ellipsized (« … »)
+#9 LAYOUT CUT « Le rap électronique de Londres, rapide et brut : une batterie sèche pleine de trous, une basse carrée qui grogne et de petits accords glacés. » ellipsized (« … »)
+#9 LAYOUT CUT « Pour l'idée : Stormzy – Shut Up (2015) » ellipsized (« … »)
+#9 LAYOUT CUT « Jersey club » ellipsized (« … »)
+#9 LAYOUT CUT « La musique de danse du New Jersey, star de TikTok : cinq coups de kick qui rebondissent, des petits bouts de voix répétés et plein d'énergie. » ellipsized (« … »)
+#9 > touche 300 620
+#9 DOIGT wizard_style_boom_bap « Boom bap »
+#10 ROUTE dialogue:wizard | MODE pro | EMPREINTE 1db1f1bb8a | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 298 971
+#10 DOIGT wizard_style_play_boom_bap «  Créer et écouter »
+#11 ROUTE tab_Structure | MODE pro | EMPREINTE 4fa16b4423 | project=p-0975c53d no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 LAYOUT CUT « Batterie » ellipsized (« … »)
+#11 LAYOUT TARGET « Son de Batterie Couper le son de Batterie activé » 40 x 17 dp (touch 48 x 48)
+#11 LAYOUT TARGET « Écouter la piste Batterie seule désactivé » 40 x 17 dp (touch 48 x 48)
+#11 LAYOUT TARGET « Son de Basse Couper le son de Basse activé » 40 x 17 dp (touch 48 x 48)
+#11 LAYOUT TARGET « Écouter la piste Basse seule désactivé » 40 x 17 dp (touch 48 x 48)
+#11 > touche 491 1050
+#11 DOIGT tab_Plus « Plus »
+#12 ROUTE plus/tab_Plus | MODE pro | EMPREINTE db31ca95ba | project=p-0975c53d no tuto
+#12 SON Son : le morceau joue (partie « A »).
+#12 LAYOUT CUT «  · Le kick : son, motif, où il joue » ellipsized (« … »)
+#12 > touche 270 340
+#12 DOIGT plus_home « Accueil »
+#13 ROUTE launch | MODE pro | EMPREINTE 56af4187d8 | project=p-0975c53d no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 391 1056
+#13 DOIGT scroll_hint « ↓ 8 autres »
+#14 ROUTE launch | MODE pro | EMPREINTE a4597208f9 | project=p-0975c53d no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 270 940
+#14 DOIGT launch_remix « Remix »
+#15 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 89be56cdd6 | project=p-0975c53d no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 270 922
+#15 DOIGT remix_pick « Choisir une chanson »
+#16 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE d72e0775dc | project=p-0975c53d no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CUT « Tu n'es pas en Wi-Fi : ces 174 Mo seront pris sur ton forfait mobile. » lines cut (taller than its box)
+#16 LAYOUT OVERLAP « Choisir la chanson, puis télécharger le modèle » over « Plus tard » (79 x 37 dp)
+#16 > touche 270 940
+#16 DOIGT remix_model_ask_ok « Choisir la chanson, puis télécharger le  »
+#17 ROUTE dialogue:remix_home | MODE pro | EMPREINTE d0b18616c2 | project=p-0975c53d no tuto
+#17 SON Son : rien ne joue.
+#17 > attends 40
+#18 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 9a87268030 | project=p-0975c53d no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 270 864
+#18 DOIGT remix_dest_existing « Dans un morceau existant »
+#19 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 91dc0de5a7 | project=p-0975c53d no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 270 497
+#19 DOIGT remix_dest_project_p-0975c53d « Boom bap »
+#20 ROUTE dialogue:song_import | MODE pro | EMPREINTE 04ab3263dc | project=p-0975c53d no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Mettre dans mon projet » over « Annuler » (39 x 9 dp)
+#20 > glisse 270 780 270 350
+#20 DOIGT rien (texte « Ma chanson préférée est en La mineur. »)
+#21 ROUTE dialogue:song_import | MODE pro | EMPREINTE 1b6f95fe60 | project=p-0975c53d no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 270 556
+#21 DOIGT import_key « Mes synthés et basses jouent en La mineu »
+#22 ROUTE dialogue:song_import | MODE pro | EMPREINTE 98a636a0e2 | project=p-0975c53d no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 270 851
+#22 DOIGT import_passage « Seulement un passage »
+#23 ROUTE dialogue:song_import | MODE pro | EMPREINTE dfc598bcb9 | project=p-0975c53d no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 270 780 270 300
+#23 DOIGT import_whole « Toute la chanson, à partir de la brique  »
+#24 ROUTE dialogue:song_import | MODE pro | EMPREINTE b3e2d49b22 | project=p-0975c53d no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CUT « De la mesure 1 » lines dropped (more lines than room)
+#24 LAYOUT CUT « 8 mesures » lines dropped (more lines than room)
+#24 > touche 454 528
+#24 DOIGT import_from_more « + »
+#25 ROUTE dialogue:song_import | MODE pro | EMPREINTE 5b95c5468a | project=p-0975c53d no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CUT « De la mesure 5 » lines dropped (more lines than room)
+#25 > touche 270 968
+#25 DOIGT import_go « Mettre dans mon projet »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 2ab440f6a5 | project=p-0975c53d no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#26 LAYOUT CUT « Chanson : Ma chanson préférée » ellipsized (« … »)
+#26 LAYOUT CUT « 0:08 / 0:40 · départ » lines dropped (more lines than room)
+#26 > glisse 100 630 100 420
+#26 DOIGT rien (texte « 0:08 / 0:40 · départ »)
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE 8ada22a3e5 | project=p-0975c53d no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 270 630 270 510
+#27 DOIGT rien (texte « Tonalité : ton morceau en La mineur, la  »)
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 2dd0f4d8ca | project=p-0975c53d no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 405 642
+#28 DOIGT rien
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE 2dd0f4d8ca | project=p-0975c53d no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 270 640 270 530
+#29 DOIGT rien
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE be641cbfe8 | project=p-0975c53d no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 405 576
+#30 DOIGT stem_mute_0 « Son de Batterie »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE 0678cda928 | project=p-0975c53d no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 270 640 270 300
+#31 DOIGT rien (texte « Basse »)
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE 9032814eca | project=p-0975c53d no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 270 640 270 300
+#32 DOIGT rien
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE e7ceee0935 | project=p-0975c53d no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT CUT « La chanson (120 BPM) se cale sur le tempo de ton morceau (92 BPM), sans changer de hauteur. » a word split over two lines
+#33 > glisse 270 640 270 250
+#33 DOIGT rien
+#34 ROUTE tab_Sons | MODE pro | EMPREINTE b72c27df24 | project=p-0975c53d no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 348 543
+#34 DOIGT rien (texte « Caler au tempo »)
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE b72c27df24 | project=p-0975c53d no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 270 640 270 250
+#35 DOIGT rien
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 2fe14c6378 | project=p-0975c53d no tuto
+#36 SON Son : rien ne joue.
+#36 > glisse 270 640 270 400
+#36 DOIGT rien (texte « La chanson entre à la mesure 1, au début »)
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 835f01ea6f | project=p-0975c53d no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 270 640 270 420
+#37 DOIGT rien (texte « Glisse la chanson sur ton morceau, ou pl »)
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE d50dd5b6ea | project=p-0975c53d no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 307 601
+#38 DOIGT remix_place_1 « Refrain »
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 9bbff272bc | project=p-0975c53d no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 270 550 270 330
+#39 DOIGT rien (texte « Glisse la chanson sur ton morceau, ou pl »)
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 67840651c8 | project=p-0975c53d no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 270 640 270 440
+#40 DOIGT rien (texte « Partir de la mesure 5 de la chanson »)
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE f5b0e199e3 | project=p-0975c53d no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « 2 mes. » 1.60:1 (needs 4.5:1, 14 sp)
+#41 LAYOUT CONTRAST « 4 mes. » 1.60:1 (needs 4.5:1, 14 sp)
+#41 > touche 399 734
+#41 DOIGT remix_cut_thumb «  Découper la chanson »
+#42 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c194ba5b04 | project=p-0975c53d no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT CONTRAST « Écouter le bout » 2.85:1 (needs 3.0:1, 14 sp)
+#42 > touche 400 790
+#42 DOIGT cut_span_play « Écouter le bout »
+#43 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 72d7a32f83 | project=p-0975c53d no tuto
+#43 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#43 LAYOUT CONTRAST « Arrêter » 2.53:1 (needs 3.0:1, 14 sp)
+#43 > glisse 480 480 480 200
+#43 DOIGT rien
+#44 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 95c4418ad5 | project=p-0975c53d no tuto
+#44 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#44 > touche 229 778
+#44 DOIGT cut_auto « Coupes : Un bout »
+#45 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE d659917559 | project=p-0975c53d no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 122 550
+#45 DOIGT cut_auto_1 « Phrases »
+#46 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE bb41c31170 | project=p-0975c53d no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CUT « Sur un pad » lines cut (taller than its box) + drawn past its parent's edge (down, 9 dp shown of 15)
+#46 LAYOUT CUT « Dans le morceau » lines cut (taller than its box) + drawn past its parent's edge (down, 9 dp shown of 15)
+#46 LAYOUT CUT « Dans le Live » lines cut (taller than its box) + drawn past its parent's edge (down, 9 dp shown of 15)
+#46 > glisse 270 620 270 380
+#46 DOIGT rien (texte « Coche des bouts pour les mettre sur un p »)
+#47 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE bb41c31170 | project=p-0975c53d no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 270 350 270 660
+#47 DOIGT rien
+#48 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE bb41c31170 | project=p-0975c53d no tuto
+#48 SON Son : rien ne joue.
+#48 RIEN NE CHANGE (3 écrans identiques)
+#48 > touche 410 432
+#48 DOIGT help_Coupes et aimant « Qu'est-ce que « Coupes et aimant » ? »
+#48 AIDE help_Coupes
+#49 ROUTE dialogue:« Coupes et aimant » | MODE pro | EMPREINTE a56a9ee56b | project=p-0975c53d no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 405 1015
+#49 DOIGT #9073 « Compris »
+#50 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE bb41c31170 | project=p-0975c53d no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 194 392
+#50 DOIGT cut_auto « Coupes : Phrases »
+#51 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE e9bee9d600 | project=p-0975c53d no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 122 692
+#51 DOIGT cut_auto_3 « Mesures »
+#52 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 03370db858 | project=p-0975c53d no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT CUT « Coche des bouts pour les mettre sur un pad ou une piste. » lines cut (taller than its box)
+#52 > touche 352 626
+#52 DOIGT cut_shelved_see « Voir »
+#53 ROUTE workshop/tab_Sons | MODE pro | EMPREINTE e9f7e3e617 | project=p-0975c53d no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CUT « Dans le morceau » a word split over two lines
+#53 > touche 54 138
+#53 DOIGT workshop_back
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 0718f3fa1e | project=p-0975c53d no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 399 734
+#54 DOIGT remix_cut_thumb «  Découper la chanson »
+#55 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE cb2c6e1ac9 | project=p-0975c53d no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 194 392
+#55 DOIGT cut_auto « Coupes : Mesures »
+#56 ROUTE dialogue:cut_auto_0 | MODE pro | EMPREINTE e9bee9d600 | project=p-0975c53d no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 122 476
+#56 DOIGT cut_auto_0 « Un bout »
+#57 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c194ba5b04 | project=p-0975c53d no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 490 480 490 50
+#57 DOIGT rien
+#58 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE e9dd224a9a | project=p-0975c53d no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 490 580 490 150
+#58 DOIGT rien
+#59 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE b2d271f213 | project=p-0975c53d no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 270 707
+#59 DOIGT cut_to_track « Dans le morceau »
+#60 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 3f25a53147 | project=p-0975c53d no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 352 711
+#60 DOIGT cut_message_see « Voir »
+#61 ROUTE tab_Structure | MODE pro | EMPREINTE 58d496db9c | project=p-0975c53d no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT TARGET « Son de Piano Couper le son de Piano activé » 40 x 17 dp (touch 48 x 48)
+#61 LAYOUT TARGET « Écouter la piste Piano seule désactivé » 40 x 17 dp (touch 48 x 48)
+#61 > glisse 85 690 85 380
+#61 DOIGT timeline_mute_inst:1 « Son de Piano »
+#62 ROUTE tab_Structure | MODE pro | EMPREINTE 915b90ddf9 | project=p-0975c53d no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT TARGET « Son de Lead Couper le son de Lead activé » 40 x 17 dp (touch 48 x 48)
+#62 LAYOUT TARGET « Écouter la piste Lead seule désactivé » 40 x 17 dp (touch 48 x 48)
+#62 > glisse 85 710 85 250
+#62 DOIGT timeline_lane_3 « Envoi réverbe »
+#63 ROUTE tab_Structure | MODE pro | EMPREINTE d1ff78814c | project=p-0975c53d no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT CUT « Doublure » ellipsized (« … »)
+#63 LAYOUT CUT « Voix · Bout 10 » ellipsized (« … »)
+#63 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#63 LAYOUT CUT « chanson · 4 pistes » ellipsized (« … ») + drawn past its parent's edge (down, 19 dp shown of 32)
+#63 LAYOUT TARGET « Son de Doublure Couper le son de Doublure activé » 40 x 17 dp (touch 48 x 48)
+#63 LAYOUT TARGET « Écouter la piste Doublure seule désactivé » 40 x 17 dp (touch 48 x 48)
+#63 LAYOUT TARGET « Son de Voix · Bout 10 Couper le son de Voix · Bout 10 activé » 40 x 17 dp (touch 48 x 48)
+#63 LAYOUT TARGET « Écouter la piste Voix · Bout 10 seule désactivé » 40 x 17 dp (touch 48 x 48)
+#63 > touche 160 1050
+#63 DOIGT tab_Sons « Sons »
+#64 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 0509496e97 | project=p-0975c53d no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 110 750
+#64 DOIGT cut_to_pads « Sur un pad »
+#65 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE fd54041559 | project=p-0975c53d no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 42 132
+#65 DOIGT cut_close
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 801c4a1f35 | project=p-0975c53d no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « Tonalité : ton morceau en La mineur, la chanson en La mineur » 2.11:1 (needs 4.5:1, 13 sp)
+#66 > glisse 270 640 270 100
+#66 DOIGT rien (texte « Tonalité : ton morceau en La mineur, la  »)
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 950e6f2e44 | project=p-0975c53d no tuto
+#67 SON Son : rien ne joue.
+#67 > glisse 270 640 270 200
+#67 DOIGT rien (texte « Coupé dans la chanson : Batterie. Touche »)
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE b7498be3a4 | project=p-0975c53d no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 270 640 270 400
+#68 DOIGT rien
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE 465cdf4e24 | project=p-0975c53d no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 270 600 270 470
+#69 DOIGT rien
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 5b3f0c165b | project=p-0975c53d no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 349 539
+#70 DOIGT remix_follow_tempo « Caler au tempo »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE 1155640c85 | project=p-0975c53d no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CUT « Ton morceau est à 92 BPM, la chanson à 120 BPM : les pistes gardent leur vitesse et se décalent. » a word split over two lines
+#71 > touche 349 539
+#71 DOIGT remix_follow_tempo « Caler au tempo »
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 5b3f0c165b | project=p-0975c53d no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 270 640 270 250
+#72 DOIGT rien
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 51d2fea15a | project=p-0975c53d no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 49 1050
+#73 DOIGT tab_Structure « Structure »
+#74 ROUTE tab_Structure | MODE pro | EMPREINTE d1ff78814c | project=p-0975c53d no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 378 765
+#74 DOIGT my_pieces « Mes bouts »
+#75 ROUTE my_pieces_scrim/tab_Structure | MODE pro | EMPREINTE 98689ddc09 | project=p-0975c53d no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT CUT «  Ma chanson préférée » ellipsized (« … »)
+#75 LAYOUT OVERLAP « Mes bouts » over the touchable « Modifier la courbe dans Mix » (52 x 14 dp)
+#75 LAYOUT OVERLAP « 10 bouts · 1 chanson » over the touchable « Modifier la courbe dans Mix » (52 x 13 dp)
+#75 LAYOUT OVERLAP « 10 bouts · 1 chanson » over the touchable « Doublure Changer le son de Doublure » (48 x 22 dp)
+#75 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Son de Doublure Couper le son de Doublur » (5 x 5 dp)
+#75 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Écouter la piste Doublure seule désactiv » (40 x 5 dp)
+#75 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Voix · Bout 10 Changer le son de Voix ·  » (60 x 33 dp)
+#75 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Replier Ma chanson préférée » (54 x 21 dp)
+#75 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Replier Ma chanson préférée » (95 x 23 dp)
+#75 LAYOUT LABEL « my_pieces_scrim » touchable without text nor description
+#75 > touche 54 379
+#75 DOIGT workshop_back
+#76 ROUTE tab_Structure | MODE pro | EMPREINTE d1ff78814c | project=p-0975c53d no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 338 925
+#76 DOIGT thumb_play « Jouer le morceau »
+#77 ROUTE tab_Structure | MODE pro | EMPREINTE 49a38648d7 | project=p-0975c53d no tuto
+#77 SON Son : le morceau joue (partie « A ») ; avec la basse, les autres sons et la voix de « Ma chanson préférée », depuis sa mesure 5, qui entre à la mesure 5 du morceau — la voix ne chante pas à cet instant.
+#77 > attends 14
+#78 ROUTE tab_Structure | MODE pro | EMPREINTE b30f2ffeb7 | project=p-0975c53d no tuto
+#78 SON Son : le morceau joue (partie « C ») ; avec la basse, les autres sons et la voix de « Ma chanson préférée », depuis sa mesure 5, qui entre à la mesure 5 du morceau — la voix chante en ce moment.
+#78 > touche 338 925
+#78 DOIGT thumb_play « Arrêter »
+#79 ROUTE tab_Structure | MODE pro | EMPREINTE d342b3d221 | project=p-0975c53d no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 197 530
+#79 DOIGT rien
+#80 ROUTE tab_Structure | MODE pro | EMPREINTE 41f0d144e7 | project=p-0975c53d no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT CUT « « Voix · Bout 10 » ne joue plus dans « A · Intro ». » ellipsized (« … »)
+#80 LAYOUT OVERLAP « Pro » over « Annuler » (7 x 25 dp)
+#80 LAYOUT OVERLAP « cette partie » over « Annuler » (33 x 13 dp)
+#80 LAYOUT OVERLAP « 92 » over « « Voix · Bout 10 » ne joue plus dans « A · Intro ». » (3 x 14 dp)
+#80 LAYOUT OVERLAP « Refrain » over « « Voix · Bout 10 » ne joue plus dans « A · Intro ». » (93 x 14 dp)
+#80 LAYOUT OVERLAP « Pro » over the touchable « Fermer » (36 x 40 dp)
+#80 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#80 LAYOUT OVERLAP « 92 » over the touchable « Fermer » (36 x 18 dp)
+#80 LAYOUT OVERLAP « Refrain » over the touchable « Fermer » (93 x 18 dp)
+#80 LAYOUT OVERLAP « « Voix · Bout 10 » ne joue plus dans « A · Intro ». » over the touchable « Mode Pro. Toucher pour changer de mode.  » (8 x 49 dp)
+#80 LAYOUT OVERLAP « « Voix · Bout 10 » ne joue plus dans « A · Intro ». » over the touchable « Tempo : 92 BPM Changer le tempo » (20 x 16 dp)
+#80 LAYOUT OVERLAP « « Voix · Bout 10 » ne joue plus dans « A · Intro ». » over the touchable « Jouer depuis une partie » (118 x 16 dp)
+#80 LAYOUT OVERLAP « Annuler » over the touchable « Mode Pro. Toucher pour changer de mode.  » (17 x 31 dp)
+#80 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 29 dp)
+#80 LAYOUT CONTRAST « Pro » 2.71:1 (needs 3.0:1, 14 sp)
+#80 LAYOUT LABEL « done_bar » touchable without text nor description
+#80 > touche 422 62
+#80 DOIGT top_record
+#81 ROUTE tab_Structure | MODE pro | EMPREINTE 13426ba47e | project=p-0975c53d no tuto
+#81 SON Son : rien ne joue.
+#81 > appui-long 197 530
+#81 DOIGT rien
+#82 ROUTE dialogue:tl_open | MODE pro | EMPREINTE 95367bb34f | project=p-0975c53d no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 270 204
+#82 DOIGT tl_open « Ouvrir dans Pistes audio »
+#83 ROUTE tab_Sons | MODE pro | EMPREINTE 79ba8716fd | project=p-0975c53d no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT CONTRAST «  Nouvelle prise » 1.28:1 (needs 4.5:1, 14 sp)
+#83 > glisse 270 790 270 300
+#83 DOIGT rien
+#84 ROUTE tab_Sons | MODE pro | EMPREINTE 5cecaa84ca | project=p-0975c53d no tuto
+#84 SON Son : rien ne joue.
+#84 > glisse 270 790 270 500
+#84 DOIGT rien
+#85 ROUTE tab_Sons | MODE pro | EMPREINTE 5cecaa84ca | project=p-0975c53d no tuto
+#85 SON Son : rien ne joue.
+#85 > glisse 270 720 270 320
+#85 DOIGT rien
+#86 ROUTE tab_Sons | MODE pro | EMPREINTE 5cecaa84ca | project=p-0975c53d no tuto
+#86 SON Son : rien ne joue.
+#86 RIEN NE CHANGE (3 écrans identiques)
+#86 > touche 369 561
+#86 DOIGT audio_page_1 « Remix »
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE f613fb773b | project=p-0975c53d no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 100 453
+#87 DOIGT audio_page_0 « Pistes audio »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE e6a8a2cdaf | project=p-0975c53d no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « La partie A · Intro » 2.73:1 (needs 4.5:1, 14 sp)
+#88 > glisse 480 700 480 790
+#88 DOIGT rien
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE e6a8a2cdaf | project=p-0975c53d no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 480 780 480 150
+#89 DOIGT rien
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE b80768bc17 | project=p-0975c53d no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 480 780 480 150
+#90 DOIGT rien (texte « Mets des écouteurs (filaires de préféren »)
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE d244b908da | project=p-0975c53d no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 480 790 480 660
+#91 DOIGT rien
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 19de251867 | project=p-0975c53d no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 480 790 480 620
+#92 DOIGT rien
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE 19de251867 | project=p-0975c53d no tuto
+#93 SON Son : rien ne joue.
+#93 > fin
+#93 BENCH-VERDICT ok where=seat.fin
+#93 FIN : fin

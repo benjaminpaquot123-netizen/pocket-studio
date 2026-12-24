@@ -1,0 +1,38 @@
+Écran 54 (588x1278)
+texte « Şarkıyı kes » @ 165,37
+bouton « ? » @ 273,36
+bouton ▶ @ 528,51
+icône ← @ 42,51
+texte « Ma chanson préférée · 0:40 » @ 215,73
+texte « Başlangıç ve Bitiş'i yerleştir, sonra bu parçayı bir pad'e veya şarkıya koy. » @ 294,204
+dessin [état « 0:04.00 »] @ 82,381
+dessin [état « 0:06.00 »] @ 302,381
+bouton ✂ « Tek parça » ▾ @ 131,564
+bouton (aimant) « Vuruşta » ▾ @ 365,564
+icône ↶ @ 534,564
+bouton (barre, onglet à gauche) « Başlangıç burada » @ 84,670
+bouton (barre, onglet à droite) « Bitiş burada » @ 227,660
+bouton ■ « Durdur 1 ölçü · 0:02.0 » @ 436,660
+bouton « Vokal » [sélectionné] @ 78,777
+bouton « Davul » @ 210,777
+bouton « Bas » @ 333,777
+bouton « Kalan » @ 456,777
+bouton (quatre carrés) « Bir pad'e » @ 118,903
+bouton (bandes empilées) « Şarkıya » @ 294,903
+bouton (bandes) « Live'a » @ 470,903
+icône (dossier ouvert) « Parçalar » @ 48,1062
+icône ↶ « Geri al » @ 130,1062
+icône ↷ « Yinele » [désactivé] @ 197,1062
+bouton ▶ « şarkı » @ 273,1062
+texte « 120 Tempo » @ 363,1062
+icône (trois points reliés) « Paylaş » @ 444,1062
+icône (boussole) « Rehber 5 % » [état « daraltıldı »] @ 530,1062
+onglet (ligne brisée et points) « Yapı » @ 54,1158
+onglet (touches de piano) « Sesler » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Diğer » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

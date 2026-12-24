@@ -1,0 +1,31 @@
+Écran 26 (588x1278)
+champ (crayon) « Piece name » contenu « Drums · Piece 2 » @ 255,507
+texte « OK » @ 520,507
+texte « 2.0 s · Drums » @ 84,587
+bouton ✓ [sélectionné] @ 60,655
+bouton @ 144,655
+bouton @ 228,655
+bouton @ 312,655
+bouton @ 396,655
+bouton @ 480,655
+bouton ▶ «  Listen » @ 294,751
+bouton ✂ «  Retouch in the song › » @ 294,847
+bouton (deux feuilles) «  Duplicate » @ 156,937
+bouton (poubelle) «  Delete » @ 432,937
+texte « Close » [coupé] @ 516,1008
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 132,1062
+icône ↷ « Redo » [désactivé] @ 203,1062
+bouton ▶ « the song » @ 281,1062
+texte « 120 Tempo » @ 371,1062
+icône (trois points reliés) « Share » @ 454,1062
+icône (boussole) « Guide 5 % » [état « folded »] @ 536,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

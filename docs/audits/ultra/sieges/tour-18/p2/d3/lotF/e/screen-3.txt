@@ -1,0 +1,8 @@
+Écran 3 (588x1278)
+icône ← «  Geri » @ 62,36
+texte « Remix » @ 154,36
+titre « BİR ŞARKIYI AYRIŞTIR » @ 200,135
+bouton « ? » @ 337,135
+texte « Cihazından bir şarkı seç: uygulama onu davul, bas, vokal ve geri kalan olarak ayırır. Birkaç dakika sürer; ekranı kapatabilirsin. » @ 294,214
+texte « “Ma chanson préférée” için model indiriliyor… %1 » @ 294,307
+bouton « İptal » @ 294,421

@@ -1,0 +1,67 @@
+Écran 115 (588x1278)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 120 السرعة » @ 539,126
+icône « لازمة المازورة 17/160 » ▾ @ 410,126
+bouton « ? » @ 45,126
+bouton « سينث » [coupé] @ 524,217
+bouton « لحني اللحن » ⋮ @ 405,217
+icône ♪ « الصوت » @ 262,217
+bouton + «  المسار » @ 98,217
+image ← @ 577,218
+icône « الجزء: A · لازمة » ▾ @ 470,302
+bouton ● «  سجّل لحني » @ 474,413
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » [désactivé] @ 171,413
+icône (chronomètre) «  1 » @ 322,413
+bouton « ? » @ 40,413
+bouton @ 544,597
+bouton @ 530,553
+bouton @ 505,597
+bouton @ 491,553
+bouton @ 466,597
+bouton @ 451,553
+bouton @ 427,597
+bouton @ 388,597
+bouton @ 372,553
+bouton @ 349,597
+bouton @ 333,553
+bouton « دو » @ 310,597
+bouton @ 271,597
+bouton @ 254,553
+bouton @ 232,597
+bouton @ 215,553
+bouton @ 193,597
+bouton @ 175,553
+bouton @ 154,597
+bouton @ 115,597
+bouton @ 96,553
+bouton @ 76,597
+bouton @ 57,553
+bouton « دو » @ 37,597
+icône − @ 267,785
+icône + @ 78,785
+texte « الأوكتاف 3 » @ 172,785
+titre « لوحة المفاتيح » @ 438,785
+bouton « ? » @ 353,785
+bouton « الكوردات » @ 474,869
+bouton « بادات الكوردات » @ 287,869
+bouton « أوكتافان » [coupé, sélectionné] @ 477,929
+bouton « أوكتاف واحد » [coupé] @ 305,929
+bouton « السلّم » [coupé] @ 150,929
+bouton (boussole) « المرشد  · أضف باص 45 % » ⌃ [état « مطويّ »] @ 294,966
+bouton ▶ « الأغنية » @ 300,1044
+texte « 120 السرعة » @ 186,1044
+icône ↶ « تراجع » @ 516,1044
+image ↷ @ 408,1026
+icône ⋮ « المزيد » @ 72,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » [sélectionné] @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

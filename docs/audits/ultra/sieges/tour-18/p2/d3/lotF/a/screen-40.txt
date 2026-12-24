@@ -1,0 +1,76 @@
+Écran 40 (588x1278)
+icône ← @ 42,49
+titre « Blocks » @ 121,13
+icône − @ 210,49
+texte « 120 BPM » @ 282,49
+icône + @ 354,49
+texte « 1.3 bar » @ 447,49
+texte « REC » @ 540,49
+bouton ■ @ 123,62
+icône (flèches en boucle) « A looping bar 1/1 » [désactivé] @ 96,128
+bouton « ? » @ 543,128
+bouton « New version » @ 188,200
+bouton « Add after it » @ 347,200
+texte « The take: » @ 57,200
+icône − @ 452,287
+icône + @ 540,287
+texte « Cells » @ 389,287
+texte « 8 » @ 496,287
+bouton « Launch on 1 bar » @ 111,287
+bouton « ? » @ 231,287
+texte « Drums » @ 153,351
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 153,387
+texte « Acid 303 » @ 274,351
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 274,387
+texte « Synth » @ 395,351
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 395,387
+texte « Ma chanson préférée » @ 516,351
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 516,387
+bouton « ? » @ 51,371
+bouton « A » @ 51,441
+dessin @ 153,441
+dessin « Acid 303 · A · empty » @ 274,441
+dessin @ 395,441
+bouton « Vocals · 2 » [allumé] @ 516,441
+bouton « B » @ 51,492
+dessin @ 153,492
+dessin « Acid 303 · B · empty » @ 274,492
+dessin @ 395,492
+dessin @ 516,492
+bouton « C » @ 51,543
+dessin @ 153,543
+dessin « Acid 303 · C · empty » @ 274,543
+dessin @ 395,543
+dessin @ 516,543
+texte « Your first loop is playing. Tap a dot to add a sound there. » @ 333,493
+bouton « ■ All » @ 51,606
+bouton « ■ » @ 153,606
+bouton « ■ » @ 274,606
+bouton « ■ » @ 395,606
+bouton « ■ » @ 516,606
+texte « Blocks » @ 55,693
+bouton « Pads » [sélectionné] @ 127,693
+texte « Effects » @ 203,693
+texte « Notes » @ 283,693
+texte « Acid 303 » @ 368,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+texte « Restarts every: » @ 107,772
+bouton « 1 beat » @ 93,831
+bouton « 2 beats » @ 218,831
+bouton « 1 bar » @ 337,831
+bouton « 2 bars » [sélectionné] @ 451,831
+bouton « 4 bars » [coupé] @ 533,831
+texte « Volume » @ 73,889
+curseur [état « 100% », à 50 %, poignée @ 294,948] @ 294,948
+bouton (poubelle) «  Clear » @ 163,1029
+bouton « Done » @ 424,1029
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

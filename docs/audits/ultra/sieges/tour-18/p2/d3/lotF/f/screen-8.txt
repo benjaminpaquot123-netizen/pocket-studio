@@ -1,0 +1,13 @@
+Écran 8 (540x1170)
+texte « Fais-moi un morceau » @ 243,79
+icône ✕ @ 498,105
+texte « Étape 1 : choisis un style » @ 242,172
+texte « Ce morceau sera en mode Pro. » @ 149,276
+bouton « Changer » @ 398,276
+bouton (micro) « Hip-hop 7 styles » ⌃ [coupé, état « ouvert »] @ 270,368
+bouton « Trap Hip-hop · 140 BPM Le rap d'aujourd'hui, né à Atlanta : une 808 qui fait trembler, des hi-hats qui roulent très vite, un clap lourd et une mélodie qui tourne. Pour l'idée : Travis Scott – FE!N (2023) » @ 270,519
+icône ▶ @ 57,439
+bouton « Drill Hip-hop · 142 BPM La trap version sombre, de Londres à Paris : une 808 qui glisse, une caisse claire décalée et des hi-hats qui sautillent. Pour l'idée : Central Cee – Doja (2022) » @ 270,782
+icône ▶ @ 57,702
+bouton « Phonk Hip-hop · 130 BPM Le son des vidéos de drift : une mélodie de cowbell qui tourne en boucle, une 808 saturée qui gronde et une batterie qui cogne fort. Pour l'idée : Kordhell – Murder in My Mind (2022) » @ 270,1045
+icône ▶ @ 57,965

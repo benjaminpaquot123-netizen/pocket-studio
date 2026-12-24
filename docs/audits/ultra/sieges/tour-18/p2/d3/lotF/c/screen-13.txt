@@ -1,0 +1,4 @@
+Écran 13 (588x1278)
+texte « Ataque y final » @ 155,528
+texte « Ataque: el sonido entra suave en vez de golpear de golpe. Final: cuando el pad se para, el sonido se apaga poco a poco en vez de cortarse en seco. » @ 294,621
+texte « Entendido » @ 481,738

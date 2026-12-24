@@ -1,0 +1,53 @@
+Écran 10 (588x1278)
+texte « Cut up the song » @ 204,37
+bouton « ? » @ 352,36
+bouton ▶ @ 528,51
+icône ← @ 42,51
+texte « Ma chanson préférée · 0:40 » @ 215,73
+titre « BARS 2 TO 5 » @ 99,189
+texte « Pinch to zoom » @ 496,189
+dessin « Piece 1 » @ 238,252
+dessin « Piece 2 » [coupé] @ 549,252
+bouton ✂ « Cut here » @ 88,462
+bouton |‹ « Start » @ 214,462
+bouton ›| « End » @ 317,462
+bouton (poubelle) « Remove » @ 420,462
+bouton (flèches en rond) « Loop » @ 523,462
+bouton « ? » @ 229,558
+texte « Choose all » @ 497,558
+titre « YOUR PIECES · 6 » @ 113,558
+bouton ▶ « Vocals 1 0:03.0 » [coupé] @ 106,634
+icône ☐ [coupé] @ 158,634
+bouton ▶ « Vocals 2 0:02.0 » [coupé] @ 294,634
+icône ☐ [coupé] @ 346,634
+bouton ▶ « Vocals 3 0:04.0 » [coupé] @ 482,634
+icône ☐ [coupé] @ 534,634
+bouton « ↓ 6 more » @ 480,618
+bouton ✂ « Phrases » ▾ @ 117,714
+bouton (aimant) « On the beat » ▾ @ 326,714
+bouton « ? » @ 456,714
+icône ↶ [désactivé] @ 534,714
+bouton « Vocals » [sélectionné] @ 84,792
+bouton « Drums » @ 227,792
+bouton « Bass » @ 360,792
+bouton « Rest » @ 483,792
+texte « Tick pieces to put them on a pad or a track. » @ 294,876
+bouton (quatre carrés) « Onto a pad » [désactivé] @ 118,948
+bouton (bandes empilées) « Into the song » [désactivé] @ 294,948
+bouton (bandes) « Into the Live » [désactivé] @ 470,948
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Undo » @ 132,1062
+icône ↷ « Redo » [désactivé] @ 203,1062
+bouton ▶ « the song » @ 281,1062
+texte « 120 Tempo » @ 371,1062
+icône (trois points reliés) « Share » @ 454,1062
+icône (boussole) « Guide 5 % » [état « folded »] @ 536,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sounds » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « More » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Note » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback mode » @ 162,1248

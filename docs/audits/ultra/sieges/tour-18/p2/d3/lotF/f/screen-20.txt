@@ -1,0 +1,9 @@
+Écran 20 (540x1170)
+texte « Mettre Ma chanson préférée dans mon projet » @ 270,144
+texte « Tempo » @ 101,316
+choix « Mon projet prend le tempo de Ma chanson préférée (120 BPM) » @ 270,434
+choix « Ma chanson préférée se cale sur mon tempo (92 BPM) » [sélectionné] @ 270,608
+texte « La tonalité » @ 135,738
+texte « Ma chanson préférée est en La mineur. » [coupé] @ 270,818
+bouton « Mettre dans mon projet » @ 270,968
+texte « Annuler » @ 410,1038

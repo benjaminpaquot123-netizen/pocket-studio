@@ -1,0 +1,49 @@
+Écran 63 (588x1278)
+icône (dossier ouvert) ✓ « مشروعي 1 » @ 413,42
+bouton « بسيط » @ 201,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+bouton « 120 السرعة » @ 539,126
+bouton « ? » @ 45,126
+icône « الجزء: A » ▾ @ 508,204
+bouton « طبل كبير » @ 504,300
+bouton « طبل كبير 2 » @ 363,300
+bouton « سنير » @ 223,300
+bouton « سنير 2 » @ 83,300
+bouton « تصفيق » @ 504,390
+bouton « هاي هات » @ 363,390
+bouton « هاي هات مفتوح » @ 223,390
+bouton « توم منخفض » @ 83,390
+bouton « توم متوسط » @ 504,480
+bouton « توم عالٍ » @ 363,480
+bouton « ريم » @ 223,480
+bouton « كاوبل » @ 83,480
+bouton « صنج » @ 504,570
+bouton « شيكر » @ 363,570
+bouton « كونغا » @ 223,570
+bouton « زاب » @ 83,570
+texte « البادات تُصدر الصوت، والخانات تحفظ الضربات. ضغطة مطوّلة: تغيير الصوت. » @ 165,676
+bouton « الطقم: كلاسيكي » ▾ @ 447,677
+bouton ● «  سجّل البادات » @ 460,804
+bouton (horloge et flèche) «  احفظ ما عزفته للتو » [désactivé] @ 128,804
+icône (chronomètre) «  1 » @ 294,804
+bouton « كل البادات » @ 466,933
+titre « الخطوات: طبل كبير » @ 175,932
+bouton « ? » @ 286,932
+texte « → » [coupé] @ 75,991
+texte « 1 » [coupé] @ 48,991
+bouton ▶ « الأغنية » @ 338,1044
+texte « 120 السرعة » @ 237,1044
+icône ↶ « تراجع » [désactivé] @ 529,1044
+image ↷ @ 433,1026
+icône ⋮ « المزيد » @ 136,1044
+icône (boussole) « المرشد » [état « مطويّ »] @ 49,1044
+onglet (lignes et note) « أغنيتي » @ 534,1152
+onglet (quatre carrés) « الإيقاع » [sélectionné] @ 414,1152
+onglet (touches de piano) « لوحة المفاتيح » @ 294,1152
+onglet (curseurs) « المكس » @ 174,1152
+onglet (trois points reliés) « مشاركة » @ 54,1152
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

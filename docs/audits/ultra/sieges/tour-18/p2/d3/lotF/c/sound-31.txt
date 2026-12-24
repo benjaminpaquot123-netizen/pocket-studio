@@ -1,0 +1,1 @@
+Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini) ; le pad live 8 joue en boucle.

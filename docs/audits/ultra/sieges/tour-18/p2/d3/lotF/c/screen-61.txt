@@ -1,0 +1,30 @@
+Écran 61 (588x1278)
+dessin @ 294,36
+texte « Pad A6: Voz » @ 120,93
+texte « Cuando toco el pad » @ 123,154
+bouton « ? » @ 244,153
+bouton « Golpe: suena una vez » @ 159,229
+bouton « Bucle: un toque lo lanza, otro lo para » @ 235,313
+bouton « Mantener: suena mientras pulso » [sélectionné] @ 213,397
+texte « Uno a la vez » @ 86,473
+bouton « ? » @ 169,472
+texte « Los pads de un mismo grupo se cortan entre sí (charles abierto y cerrado). » @ 294,542
+bouton « Ninguno » [sélectionné] @ 92,626
+bouton « Grupo 1 » @ 236,626
+bouton « Grupo 2 » @ 377,626
+bouton « Grupo 3 » @ 89,710
+bouton « Grupo 4 » @ 233,710
+texte « Duración del bucle » @ 120,779
+bouton « 1 tiempo » @ 91,848
+bouton « 2 tiempos » @ 246,848
+bouton « 1 comp. » @ 398,848
+bouton « 2 comp. » @ 90,932
+bouton « 4 comp. » [sélectionné] @ 234,932
+bouton « 8 comp. » @ 379,932
+texte « Volumen » @ 70,1001
+curseur [état « 100 % », à 50 %, poignée @ 294,1070] @ 294,1070
+bouton « − » @ 326,1160
+bouton « + » @ 520,1160
+texte « Tono » @ 147,1160
+texte « normal » @ 423,1160
+bouton « Al revés » @ 89,1250

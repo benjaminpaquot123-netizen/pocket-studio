@@ -1,0 +1,4 @@
+Écran 49 (588x1278)
+texte « Kesme araçları » @ 165,468
+texte « Turuncu çalma imlecini yerleştir ya da dinle, sonra: Buradan kes o noktada keser, Başlangıç ve Bitiş parçayı kısaltır, Kaldır onu çıkarır, Döngü onu döndürür. Yakınlaştırmak için görünümü iki parmakla sıkıştır. Seçmek için dalga biçiminin üstünde bir parçanın numarasına dokun, sonra bir pad'e veya şarkıya koy. » @ 294,621
+texte « Anladım » @ 491,798

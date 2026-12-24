@@ -1,0 +1,7 @@
+Écran 75 (588x1278)
+texte « Changer le son » @ 305,289
+texte « Renommer » @ 305,361
+texte « Couleur » @ 305,433
+texte « Dupliquer » [désactivé] @ 305,505
+texte « Vider dans la partie H · Drop 2 » [désactivé] @ 305,582
+texte « Supprimer (Annuler possible) » @ 305,664

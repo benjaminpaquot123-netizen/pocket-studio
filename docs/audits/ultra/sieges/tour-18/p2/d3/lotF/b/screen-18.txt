@@ -1,0 +1,29 @@
+Écran 18 (588x1278)
+dessin @ 294,36
+texte « الجزء 5 · B · مقطع » @ 431,104
+texte « إغلاق » @ 71,128
+texte « 8 مازورات » @ 507,160
+texte « تم: الطاقة 1 على B · مقطع » @ 428,223
+texte « تعود في عدة مواضع من المقطوعة (2). تعديل: » @ 327,287
+bouton (étincelles) « هذا فقط » @ 432,369
+bouton (crayon) « الكل (2) » @ 156,369
+bouton (barres de son) « حشوة في النهاية » @ 432,468
+bouton ❚❚ « فاصل بعده · 4 مازورات » @ 156,483
+bouton ❚❚ « فاصل بعده · 8 مازورات » @ 432,612
+bouton (courbe qui monte) « تصاعد قبله · 4 مازورات » @ 156,612
+bouton (courbe qui monte) « تصاعد قبله · 8 مازورات » @ 432,741
+bouton (haut-parleur et ondes) « ظهور تدريجي » @ 156,726
+bouton (haut-parleur et une onde) « اختفاء تدريجي » @ 432,855
+bouton (drapeau) « إضافة نهاية » @ 156,855
+texte « الطاقة: 1 » @ 516,936
+bouton « 1 · بادات » [sélectionné] @ 492,1012
+bouton « 2 · + باص » @ 328,1012
+bouton « 3 · + طبول » @ 149,1012
+bouton « 4 · كل شيء » @ 474,1093
+texte « الطول » @ 531,1168
+champ « مازورات » contenu « 8 » [coupé] @ 223,1243
+icône ✕ [coupé] @ 177,1259
+icône − [coupé] @ 528,1255
+icône + [coupé] @ 447,1255
+texte « ×2 » [coupé] @ 358,1254
+texte « حسنًا » [désactivé, coupé] @ 86,1252

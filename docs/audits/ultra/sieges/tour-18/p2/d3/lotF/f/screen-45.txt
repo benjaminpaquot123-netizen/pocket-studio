@@ -1,0 +1,5 @@
+Écran 45 (540x1170)
+texte « Un bout » @ 122,478
+texte « Phrases » @ 122,550
+texte « Attaques » @ 122,622
+texte « Mesures » @ 122,694

@@ -1,0 +1,744 @@
+#0 SIEGE lang=ar device=phone font=130 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.8 simule_s=2.4 jvm_s=22.0 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 1950422291 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 473
+#1 DOIGT welcome_guided « اصنع لي مقطوعة »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 5e06b12d4b | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 714
+#2 DOIGT mode_card_simple « بسيط »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0b510a4638 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « حذف » 4.24:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « حذف » 4.44:1 (needs 4.5:1, 14 sp)
+#3 LAYOUT CONTRAST « حذف » 4.34:1 (needs 4.5:1, 14 sp)
+#3 > touche 294 455
+#3 DOIGT wizard_family_calm « هادئ (Chill، Lo-fi) »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 1f4390ce3e | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « الـHip-hop اللطيف في فيديوهات «Lofi Girl»، مثالي للمذاكرة: كوردات جاز على بيانو كهربائي، طبول ناعمة وطقطقة أسطوانة قديمة. » ellipsized (« … »)
+#4 LAYOUT CUT « للمرجع: Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#4 LAYOUT CUT « صوت الثمانينيات العائد إلى الموضة (Stranger Things، Blinding Lights): سنير ضخم بصدى، باص ينبض بلا توقف ونوتات سينث تدور في حلقة. » ellipsized (« … »)
+#4 > touche 270 620
+#4 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE e7241d65d3 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 265 740
+#5 DOIGT wizard_style_play_lofi «  أنشئ واستمع »
+#6 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f8e18150ba | project=p-a8837b91 no tuto
+#6 SON Son : le morceau joue (partie « A »).
+#6 > touche 418 126
+#6 DOIGT top_position « مقدمة »
+#7 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE 17097616f2 | project=p-a8837b91 no tuto
+#7 SON Son : le morceau joue (partie « A »).
+#7 > retour
+#7 RETOUR
+#8 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 92cafefaa5 | project=p-a8837b91 no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 LAYOUT CONTRAST « البداية » 4.24:1 (needs 4.5:1, 12 sp)
+#8 > touche 294 826
+#8 DOIGT guide_open_melody « افتح الشاشة: صوت اللحن »
+#9 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 6aedf1fac2 | project=p-a8837b91 no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 LAYOUT OVERLAP « صوت: اللحن » over the touchable « إغلاق اللوحة » (114 x 43 dp)
+#9 LAYOUT OVERLAP « إغلاق » over the touchable « إغلاق اللوحة » (39 x 33 dp)
+#9 LAYOUT OVERLAP « اضغط على صوت: يستبدل صوت هذا المسار في الأغنية كلها. » over the touchable « إغلاق اللوحة » (331 x 53 dp)
+#9 LAYOUT OVERLAP « ألحان » over the touchable « إغلاق اللوحة » (42 x 35 dp)
+#9 LAYOUT OVERLAP « لحن مفلتر » over the touchable « إغلاق اللوحة » (67 x 33 dp)
+#9 LAYOUT OVERLAP « مذبذبان وفلتر » over the touchable « إغلاق اللوحة » (79 x 27 dp)
+#9 LAYOUT OVERLAP « لحن تشيبتيون » over the touchable « إغلاق اللوحة » (97 x 33 dp)
+#9 LAYOUT OVERLAP « ألعاب فيديو 8-bit » over the touchable « إغلاق اللوحة » (110 x 27 dp)
+#9 LAYOUT OVERLAP « صوت روبوت » over the touchable « إغلاق اللوحة » (91 x 33 dp)
+#9 LAYOUT OVERLAP « حروف علّة مغنّاة » over the touchable « إغلاق اللوحة » (95 x 27 dp)
+#9 LAYOUT OVERLAP « ستاب معدني » over the touchable « إغلاق اللوحة » (90 x 33 dp)
+#9 LAYOUT OVERLAP « أصوات رقمية من الثمانينيات » over the touchable « إغلاق اللوحة » (80 x 27 dp)
+#9 LAYOUT OVERLAP « عشوائي » over the touchable « إغلاق اللوحة » (56 x 33 dp)
+#9 LAYOUT OVERLAP « احفظ هذا الصوت » over the touchable « إغلاق اللوحة » (126 x 33 dp)
+#9 LAYOUT OVERLAP « «احفظ هذا الصوت» يضعه في مفضّلاتك، لكل مشاريعك. » over the touchable « إغلاق اللوحة » (310 x 29 dp)
+#9 LAYOUT OVERLAP « آلات حقيقية » over the touchable « إغلاق اللوحة » (73 x 27 dp)
+#9 LAYOUT OVERLAP « مسجَّل نوتة نوتة. نزّله مرة واحدة (يُنصح بالـWi-Fi)؛ حتى ذلك الحين يعزف المسار صوت سينث. » over the touchable « إغلاق اللوحة » (351 x 53 dp)
+#9 LAYOUT OVERLAP « بيانو كبير » over the touchable « إغلاق اللوحة » (64 x 33 dp)
+#9 LAYOUT OVERLAP « للتنزيل: 11 MB » over the touchable « إغلاق اللوحة » (89 x 27 dp)
+#9 LAYOUT OVERLAP « بيانو حفلات » over the touchable « إغلاق اللوحة » (84 x 9 dp)
+#9 LAYOUT CONTRAST « بيانو حفلات » 1.83:1 (needs 4.5:1, 14 sp)
+#9 > touche 330 770
+#9 DOIGT plaits_sounds_14 « ستاب معدني »
+#10 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a746289595 | project=p-a8837b91 no tuto
+#10 SON Son : le morceau joue (partie « A »).
+#10 LAYOUT OVERLAP « Lo-fi hip-hop » over « صوت جديد: ستاب معدني » (126 x 21 dp)
+#10 LAYOUT OVERLAP « هذا الجزء » over « تراجع » (27 x 9 dp)
+#10 LAYOUT OVERLAP « Lo-fi hip-hop » over the touchable « إغلاق » (128 x 25 dp)
+#10 LAYOUT OVERLAP « بسيط » over the touchable « إغلاق » (41 x 33 dp)
+#10 LAYOUT OVERLAP « هذا الجزء » over the touchable « إغلاق » (43 x 21 dp)
+#10 LAYOUT OVERLAP « صوت جديد: ستاب معدني » over the touchable « الوضع بسيط. المس لتغيير الوضع. تغيير الو » (5 x 33 dp)
+#10 LAYOUT OVERLAP « تراجع » over the touchable « تشغيل هذا الجزء تشغيل هذا الجزء » (27 x 33 dp)
+#10 LAYOUT CONTRAST « هذا الجزء » 3.26:1 (needs 4.5:1, 11 sp)
+#10 LAYOUT CONTRAST « افتح شاشة الإعداد » 1.27:1 (needs 4.5:1, 12 sp)
+#10 LAYOUT CONTRAST « تراجع » 3.63:1 (needs 4.5:1, 14 sp)
+#10 LAYOUT LABEL « done_bar » touchable without text nor description
+#10 > touche 294 468
+#10 DOIGT guide_bar « المرشد »
+#11 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE d38b1c8b7a | project=p-a8837b91 no tuto
+#11 SON Son : le morceau joue (partie « A »).
+#11 > glisse 460 880 460 250
+#11 DOIGT simple_track_inst:3 « لحن مضاد »
+#12 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aab4e00e0a | project=p-a8837b91 no tuto
+#12 SON Son : le morceau joue (partie « C »).
+#12 > glisse 460 880 460 250
+#12 DOIGT rien (texte « المخطط: مقدمة → لازمة → مقطع → لازمة → م »)
+#13 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 42eb023bc9 | project=p-a8837b91 no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 LAYOUT CUT « سي♭  فا  ري m  صول m  سي♭  فا  ري m  صول m » ellipsized (« … »)
+#13 LAYOUT CONTRAST « اضغط على جزء لضبط طوله؛ ▶ يعزفه بعد الجزء الحالي مباشرة. » 1.76:1 (needs 4.5:1, 13 sp)
+#13 > glisse 460 880 460 250
+#13 DOIGT rien
+#14 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cdfcf55133 | project=p-a8837b91 no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > touche 78 617
+#14 DOIGT part_menu_4
+#14 DIALOGUE 0.7 s
+#15 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE a2c9d07cf3 | project=p-a8837b91 no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 LAYOUT OVERLAP « الجزء 5 · B · مقطع » over the touchable « إغلاق اللوحة » (56 x 43 dp)
+#15 LAYOUT OVERLAP « 8 مازورات » over the touchable « إغلاق اللوحة » (76 x 32 dp)
+#15 LAYOUT OVERLAP « تعود في عدة مواضع من المقطوعة (2). تعديل: » over the touchable « إغلاق اللوحة » (271 x 33 dp)
+#15 LAYOUT OVERLAP « هذا فقط » over the touchable « إغلاق اللوحة » (61 x 33 dp)
+#15 LAYOUT OVERLAP « الكل (2) » over the touchable « إغلاق اللوحة » (59 x 33 dp)
+#15 LAYOUT OVERLAP « حشوة في النهاية » over the touchable « إغلاق اللوحة » (118 x 33 dp)
+#15 LAYOUT OVERLAP « فاصل بعده · 4 مازورات » over the touchable « إغلاق اللوحة » (104 x 60 dp)
+#15 LAYOUT OVERLAP « فاصل بعده · 8 مازورات » over the touchable « إغلاق اللوحة » (103 x 60 dp)
+#15 LAYOUT OVERLAP « تصاعد قبله · 4 مازورات » over the touchable « إغلاق اللوحة » (106 x 60 dp)
+#15 LAYOUT OVERLAP « تصاعد قبله · 8 مازورات » over the touchable « إغلاق اللوحة » (105 x 60 dp)
+#15 LAYOUT OVERLAP « ظهور تدريجي » over the touchable « إغلاق اللوحة » (95 x 33 dp)
+#15 LAYOUT OVERLAP « اختفاء تدريجي » over the touchable « إغلاق اللوحة » (105 x 33 dp)
+#15 LAYOUT OVERLAP « إضافة نهاية » over the touchable « إغلاق اللوحة » (81 x 33 dp)
+#15 LAYOUT OVERLAP « الطاقة: 3 » over the touchable « إغلاق اللوحة » (67 x 33 dp)
+#15 LAYOUT OVERLAP « 1 · بادات » over the touchable « إغلاق اللوحة » (64 x 33 dp)
+#15 LAYOUT OVERLAP « 2 · + باص » over the touchable « إغلاق اللوحة » (78 x 33 dp)
+#15 LAYOUT OVERLAP « 3 · + طبول » over the touchable « إغلاق اللوحة » (85 x 33 dp)
+#15 LAYOUT OVERLAP « 4 · كل شيء » over the touchable « إغلاق اللوحة » (88 x 33 dp)
+#15 LAYOUT OVERLAP « الطول » over the touchable « إغلاق اللوحة » (43 x 33 dp)
+#15 LAYOUT OVERLAP « ×2 » over the touchable « إغلاق اللوحة » (25 x 27 dp)
+#15 LAYOUT OVERLAP « مازورات » over the touchable « إغلاق اللوحة » (19 x 29 dp)
+#15 LAYOUT OVERLAP « حسنًا » over the touchable « إغلاق اللوحة » (25 x 33 dp)
+#15 LAYOUT OVERLAP « جزء » over the touchable « إغلاق اللوحة » (28 x 6 dp)
+#15 > touche 156 305
+#15 DOIGT part_edit_all « الكل (2) »
+#15 DIALOGUE 0.3 s
+#16 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 28b2549e60 | project=p-a8837b91 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 LAYOUT CUT « تكرار » lines cut (taller than its box) + drawn past its parent's edge (down, 19 dp shown of 27)
+#16 > touche 78 617
+#16 DOIGT part_menu_4
+#16 DIALOGUE 0.5 s
+#17 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 6ed55318e9 | project=p-a8837b91 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > touche 492 948
+#17 DOIGT part_energy_1 « 1 · بادات »
+#17 DIALOGUE 0.3 s
+#18 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 413b024607 | project=p-a8837b91 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 LAYOUT OVERLAP « تم: الطاقة 1 على B · مقطع » over the touchable « الوضع بسيط. المس لتغيير الوضع. تغيير الو » (11 x 33 dp)
+#18 LAYOUT OVERLAP « الطاقة: 1 » over the touchable « إغلاق اللوحة » (63 x 33 dp)
+#18 LAYOUT OVERLAP « ×2 » over the touchable « إغلاق اللوحة » (25 x 23 dp)
+#18 LAYOUT OVERLAP « حسنًا » over the touchable « إغلاق اللوحة » (25 x 26 dp)
+#18 > glisse 294 1130 294 500
+#18 DOIGT rien
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 05a723e6ee | project=p-a8837b91 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 LAYOUT OVERLAP « جزء » over the touchable « إغلاق اللوحة » (28 x 33 dp)
+#19 LAYOUT OVERLAP « إعادة تسمية » over the touchable « إغلاق اللوحة » (87 x 33 dp)
+#19 LAYOUT OVERLAP « تحريك للأعلى » over the touchable « إغلاق اللوحة » (95 x 33 dp)
+#19 LAYOUT OVERLAP « تحريك للأسفل » over the touchable « إغلاق اللوحة » (101 x 33 dp)
+#19 LAYOUT OVERLAP « نسخ » over the touchable « إغلاق اللوحة » (33 x 33 dp)
+#19 LAYOUT OVERLAP « إدراج بعده » over the touchable « إغلاق اللوحة » (75 x 33 dp)
+#19 LAYOUT OVERLAP « حذف » over the touchable « إغلاق اللوحة » (38 x 33 dp)
+#19 LAYOUT OVERLAP « ما يُعزف » over the touchable « إغلاق اللوحة » (57 x 33 dp)
+#19 > touche 358 769
+#19 DOIGT part_double « ×2 »
+#19 DIALOGUE 0.4 s
+#20 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 2f09349286 | project=p-a8837b91 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 123 1012
+#20 DOIGT part_insert_4 « إدراج بعده »
+#20 DIALOGUE 0.3 s
+#21 ROUTE dialogue:pick_scene_0 | MODE simple | EMPREINTE 648dbc8d22 | project=p-a8837b91 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 LAYOUT CONTRAST « B · مقطع » 1.58:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « C · لازمة » 3.10:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « D · جسر » 3.10:1 (needs 4.5:1, 14 sp)
+#21 > touche 426 374
+#21 DOIGT pick_scene_2 « C · لازمة »
+#21 DIALOGUE 0.3 s
+#22 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a890988559 | project=p-a8837b91 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > appui-long 396 735
+#22 DOIGT part_open_5 « C · لازمة »
+#22 DIALOGUE 0.3 s
+#23 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 76377343be | project=p-a8837b91 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 LAYOUT OVERLAP « الجزء 6 · C · لازمة » over the touchable « إغلاق اللوحة » (53 x 43 dp)
+#23 LAYOUT OVERLAP « تعود في عدة مواضع من المقطوعة (7). تعديل: » over the touchable « إغلاق اللوحة » (269 x 33 dp)
+#23 LAYOUT OVERLAP « الكل (7) » over the touchable « إغلاق اللوحة » (58 x 33 dp)
+#23 > touche 474 1029
+#23 DOIGT part_energy_4 « 4 · كل شيء »
+#23 DIALOGUE 0.3 s
+#24 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 77cd272dd9 | project=p-a8837b91 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 LAYOUT OVERLAP « تم: الطاقة 4 على C · لازمة » over the touchable « الوضع بسيط. المس لتغيير الوضع. تغيير الو » (14 x 33 dp)
+#24 LAYOUT OVERLAP « تم: الطاقة 4 على C · لازمة » over the touchable « إغلاق اللوحة » (9 x 33 dp)
+#24 LAYOUT OVERLAP « الطاقة: 4 » over the touchable « إغلاق اللوحة » (68 x 33 dp)
+#24 > touche 432 468
+#24 DOIGT part_fill « حشوة في النهاية »
+#24 DIALOGUE 0.3 s
+#25 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cb167d1e38 | project=p-a8837b91 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 LAYOUT OVERLAP « Lo-fi hip-hop » over « تم: حشوة في نهاية C · لازمة » (126 x 21 dp)
+#25 LAYOUT OVERLAP « بسيط » over « تم: حشوة في نهاية C · لازمة » (18 x 33 dp)
+#25 LAYOUT OVERLAP « تم: حشوة في نهاية C · لازمة » over the touchable « الوضع بسيط. المس لتغيير الوضع. تغيير الو » (28 x 33 dp)
+#25 LAYOUT OVERLAP « تراجع » over the touchable « إيقاف إيقاف » (27 x 33 dp)
+#25 LAYOUT CONTRAST « هذا الجزء » 2.99:1 (needs 4.5:1, 11 sp)
+#25 > touche 78 604
+#25 DOIGT part_menu_4
+#25 DIALOGUE 0.4 s
+#26 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 93892ce424 | project=p-a8837b91 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 LAYOUT OVERLAP « 16 مازورة  ·  × 2 » over the touchable « إغلاق اللوحة » (133 x 32 dp)
+#26 > touche 156 305
+#26 DOIGT part_edit_all « الكل (2) »
+#26 DIALOGUE 0.2 s
+#27 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b2f1bcd5f8 | project=p-a8837b91 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 150 759
+#27 DOIGT song_section_arrow_5
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7f7a11c209 | project=p-a8837b91 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > appui-long 294 735
+#28 DOIGT song_section_open_5 « C · لازمة »
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5dbc91b6cb | project=p-a8837b91 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > appui-long 330 759
+#29 DOIGT song_section_open_5 « C · لازمة »
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a1094c2166 | project=p-a8837b91 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 78 735
+#30 DOIGT song_section_arrow_5
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6086472d10 | project=p-a8837b91 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 78 759
+#31 DOIGT part_menu_5
+#31 DIALOGUE 0.3 s
+#32 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 80df551b5e | project=p-a8837b91 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT OVERLAP « 7 مازورات » over the touchable « إغلاق اللوحة » (76 x 32 dp)
+#32 LAYOUT OVERLAP « تعود في عدة مواضع من المقطوعة (8). تعديل: » over the touchable « إغلاق اللوحة » (271 x 33 dp)
+#32 LAYOUT OVERLAP « الكل (8) » over the touchable « إغلاق اللوحة » (60 x 33 dp)
+#32 > glisse 294 1130 294 500
+#32 DOIGT rien
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE ac965c3078 | project=p-a8837b91 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 253 939
+#33 DOIGT part_up_5 « تحريك للأعلى »
+#33 DIALOGUE 0.3 s
+#34 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE ac965c3078 | project=p-a8837b91 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > retour
+#34 RETOUR
+#34 DIALOGUE 0.2 s
+#35 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 674737a87c | project=p-a8837b91 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 LAYOUT CUT « مازورة واحدة » lines dropped (more lines than room)
+#35 > touche 516 1044
+#35 DOIGT thumb_undo « تراجع »
+#36 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3442bc0177 | project=p-a8837b91 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 78 449
+#36 DOIGT part_menu_1
+#36 DIALOGUE 0.3 s
+#37 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE b3806a5d5d | project=p-a8837b91 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 LAYOUT OVERLAP « الجزء 2 · C · لازمة » over the touchable « إغلاق اللوحة » (52 x 43 dp)
+#37 LAYOUT OVERLAP « مازورة واحدة » over the touchable « إغلاق اللوحة » (97 x 32 dp)
+#37 > touche 474 1029
+#37 DOIGT part_energy_4 « 4 · كل شيء »
+#37 DIALOGUE 0.3 s
+#38 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE b38598ff22 | project=p-a8837b91 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 71 128
+#38 DOIGT part_sheet_close « إغلاق »
+#38 DIALOGUE 0.2 s
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b2f1bcd5f8 | project=p-a8837b91 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 150 449
+#39 DOIGT song_section_arrow_1
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d2cce1ad1f | project=p-a8837b91 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 LAYOUT CUT « 6 مازورات » lines dropped (more lines than room)
+#40 > touche 78 904
+#40 DOIGT part_menu_2
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE cee534af6d | project=p-a8837b91 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 LAYOUT OVERLAP « الجزء 3 · C · لازمة » over the touchable « إغلاق اللوحة » (53 x 43 dp)
+#41 LAYOUT OVERLAP « 6 مازورات » over the touchable « إغلاق اللوحة » (76 x 32 dp)
+#41 > retour
+#41 RETOUR
+#41 DIALOGUE 0.2 s
+#42 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5d9ebbe39b | project=p-a8837b91 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 78 425
+#42 DOIGT song_section_arrow_1
+#43 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 607cf4729e | project=p-a8837b91 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 78 759
+#43 DOIGT part_menu_5
+#43 DIALOGUE 0.3 s
+#44 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 80df551b5e | project=p-a8837b91 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > glisse 294 1130 294 500
+#44 DOIGT rien
+#44 DIALOGUE 0.2 s
+#45 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE ac965c3078 | project=p-a8837b91 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 454 1012
+#45 DOIGT part_down_5 « تحريك للأسفل »
+#45 DIALOGUE 0.3 s
+#46 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE ac965c3078 | project=p-a8837b91 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > retour
+#46 RETOUR
+#46 DIALOGUE 0.2 s
+#47 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6ec55a7a52 | project=p-a8837b91 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 150 759
+#47 DOIGT song_section_arrow_5
+#48 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ce56ab9710 | project=p-a8837b91 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 516 1044
+#48 DOIGT thumb_undo « تراجع »
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 22af0507c4 | project=p-a8837b91 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 78 735
+#49 DOIGT song_section_arrow_5
+#50 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE fafc46b91b | project=p-a8837b91 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > glisse 330 880 330 250
+#50 DOIGT song_section_open_7 « B · مقطع »
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bf8c33b2e1 | project=p-a8837b91 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > glisse 330 880 330 250
+#51 DOIGT part_open_18 « H · النهاية »
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6d7866ad07 | project=p-a8837b91 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > glisse 500 880 500 250
+#52 DOIGT add_part_8 « + I · صنج »
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7d83fd2da8 | project=p-a8837b91 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT CONTRAST « + H · النهاية » 2.18:1 (needs 4.5:1, 14 sp)
+#53 > glisse 500 880 500 250
+#53 DOIGT song_what_plays «   ما يُعزف في الأغنية »
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0e4f234f6f | project=p-a8837b91 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 294 966
+#54 DOIGT guide_bar « المرشد »
+#55 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3b44f6805a | project=p-a8837b91 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT CONTRAST « الفصل 1 · الأصوات والأنماط » 4.24:1 (needs 4.5:1, 12 sp)
+#55 LAYOUT CONTRAST « احفظ هذا الصوت » 1.23:1 (needs 3.0:1, 16 sp)
+#55 > touche 294 1152
+#55 DOIGT tab_simple_Clavier « لوحة المفاتيح »
+#56 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1f56f296e6 | project=p-a8837b91 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT TARGET « دو 3 دو تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « ري 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « مي 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « فا 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « صول 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « لا 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « دو 4 دو تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « ري 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « مي 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « فا 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « صول 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « لا 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#56 LAYOUT TARGET « سي♭ 3 تشغيل » 17 x 91 dp (touch 48 x 91)
+#56 LAYOUT TARGET « سي♭ 4 تشغيل » 17 x 91 dp (touch 48 x 91)
+#56 > touche 474 457
+#56 DOIGT record_start «  سجّل لحني »
+#57 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 15542799e5 | project=p-a8837b91 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > tape 388 695 4 600
+#57 DOIGT key_76 « مي 4 »
+#58 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0415be9ab4 | project=p-a8837b91 no tuto
+#58 SON Son : la musique du projet joue en boucle ; 4 notes du synthé.
+#58 > touche 103 478
+#58 DOIGT record_stop «  إيقاف »
+#59 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ccb0c317b6 | project=p-a8837b91 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT CONTRAST « ضبط على الإيقاع » 3.63:1 (needs 4.5:1, 14 sp)
+#59 > touche 479 533
+#59 DOIGT take_keep « حفظ »
+#60 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fab74793f3 | project=p-a8837b91 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 413 42
+#60 DOIGT top_projects « Lo-fi hip-hop »
+#61 ROUTE dialogue:projects | MODE simple | EMPREINTE e996f1e26a | project=p-a8837b91 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 294 244
+#61 DOIGT project_new «   أغنية جديدة: نمط، عرض تجريبي أو فارغ »
+#62 ROUTE dialogue:new_project | MODE simple | EMPREINTE e0de524248 | project=p-a8837b91 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 330 1110
+#62 DOIGT start_empty « سأبدأ من الصفر »
+#63 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a1c840275f | project=p-2d742c8d no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 534 1152
+#63 DOIGT tab_simple_Morceau « أغنيتي »
+#64 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c5b444c5ab | project=p-2d742c8d no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 486 833
+#64 DOIGT add_part_0 « + A »
+#65 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 731a462c52 | project=p-2d742c8d no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 78 683
+#65 DOIGT part_menu_0
+#65 DIALOGUE 0.3 s
+#66 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 9fbb7d0090 | project=p-2d742c8d no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « الجزء 1 · A » over the touchable « إغلاق اللوحة » (105 x 43 dp)
+#66 LAYOUT OVERLAP « تنويع » over the touchable « إغلاق اللوحة » (36 x 33 dp)
+#66 LAYOUT OVERLAP « كل جزء » over the touchable « إغلاق اللوحة » (52 x 33 dp)
+#66 > touche 177 1143
+#66 DOIGT name_clear
+#66 DIALOGUE 0.3 s
+#67 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE bd18fe2536 | project=p-2d742c8d no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 223 1135
+#67 DOIGT part_bars_field « مازورات »
+#67 DIALOGUE 0.2 s
+#68 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE bd18fe2536 | project=p-2d742c8d no tuto
+#68 SON Son : rien ne joue.
+#68 > ecris 16
+#68 DIALOGUE 0.2 s
+#69 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 8706628808 | project=p-2d742c8d no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 86 1135
+#69 DOIGT part_bars_ok « حسنًا »
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE a2688c58e7 | project=p-2d742c8d no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « 16 مازورة  ·  × 16 » over the touchable « إغلاق اللوحة » (145 x 32 dp)
+#70 LAYOUT OVERLAP « تم: طول جديد لـA » over the touchable « إغلاق اللوحة » (124 x 33 dp)
+#70 > glisse 294 1130 294 500
+#70 DOIGT rien
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 104d61e057 | project=p-2d742c8d no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 464 939
+#71 DOIGT part_rename_0 « إعادة تسمية »
+#71 DIALOGUE 0.3 s
+#72 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE e6db88edcf | project=p-2d742c8d no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « لازمة » 3.10:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « ما بعد اللازمة » 3.10:1 (needs 4.5:1, 14 sp)
+#72 LAYOUT CONTRAST « جسر » 3.10:1 (needs 4.5:1, 14 sp)
+#72 > touche 501 539
+#72 DOIGT section_Refrain « لازمة »
+#72 DIALOGUE 0.2 s
+#73 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 01a4e2821f | project=p-2d742c8d no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 81 960
+#73 DOIGT scene_name_ok « حسنًا »
+#73 DIALOGUE 0.3 s
+#74 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 26c10f41ff | project=p-2d742c8d no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT CUT « × 16 » lines dropped (more lines than room)
+#74 > touche 209 798
+#74 DOIGT add_part_new_empty « + جزء جديد فارغ »
+#75 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 29e95e860f | project=p-2d742c8d no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 78 641
+#75 DOIGT part_menu_1
+#75 DIALOGUE 0.3 s
+#76 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 152b595542 | project=p-2d742c8d no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « الجزء 2 · B · مقطع » over the touchable « إغلاق اللوحة » (56 x 43 dp)
+#76 > touche 492 884
+#76 DOIGT part_energy_1 « 1 · بادات »
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 33c326fc55 | project=p-2d742c8d no tuto
+#77 SON Son : rien ne joue.
+#77 > tape 358 1199 4 600
+#77 DOIGT part_double « ×2 »
+#77 DIALOGUE 0.3 s
+#78 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 29008a73f2 | project=p-2d742c8d no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « تم: طول جديد لـB · مقطع » over the touchable « إغلاق اللوحة » (176 x 33 dp)
+#78 > glisse 294 1130 294 500
+#78 DOIGT rien
+#78 DIALOGUE 0.2 s
+#79 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE e97b80854d | project=p-2d742c8d no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 253 939
+#79 DOIGT part_up_1 « تحريك للأعلى »
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE bc10c57394 | project=p-2d742c8d no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 279 1012
+#80 DOIGT part_duplicate_0 « نسخ »
+#80 DIALOGUE 0.3 s
+#81 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cabbef7896 | project=p-2d742c8d no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 516 1044
+#81 DOIGT thumb_undo « تراجع »
+#82 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 49263b7858 | project=p-2d742c8d no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT CONTRAST « + جزء جديد فارغ » 2.07:1 (needs 4.5:1, 14 sp)
+#82 > touche 78 660
+#82 DOIGT part_menu_1
+#82 DIALOGUE 0.3 s
+#83 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 704fc81fcf | project=p-2d742c8d no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « الجزء 2 · A · لازمة » over the touchable « إغلاق اللوحة » (53 x 43 dp)
+#83 > touche 474 965
+#83 DOIGT part_energy_4 « 4 · كل شيء »
+#83 DIALOGUE 0.2 s
+#84 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE c2dba682ff | project=p-2d742c8d no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « تم: الطاقة 4 على A · لازمة » over the touchable « الوضع بسيط. المس لتغيير الوضع. تغيير الو » (13 x 33 dp)
+#84 LAYOUT OVERLAP « تم: الطاقة 4 على A · لازمة » over the touchable « إغلاق اللوحة » (8 x 33 dp)
+#84 > touche 474 1029
+#84 DOIGT part_energy_4 « 4 · كل شيء »
+#84 DIALOGUE 0.2 s
+#85 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE c2dba682ff | project=p-2d742c8d no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 71 128
+#85 DOIGT part_sheet_close « إغلاق »
+#85 DIALOGUE 0.2 s
+#86 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c9e9de978b | project=p-2d742c8d no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 77 875
+#86 DOIGT notice_close « فهمت »
+#87 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e46cebc86b | project=p-2d742c8d no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 240 846
+#87 DOIGT add_part_1 « + B · مقطع »
+#88 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 244d4c7a60 | project=p-2d742c8d no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « + جزء جديد فارغ » 2.10:1 (needs 4.5:1, 14 sp)
+#88 > touche 78 680
+#88 DOIGT part_menu_2
+#88 DIALOGUE 0.3 s
+#89 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE eb04934470 | project=p-2d742c8d no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT OVERLAP « الجزء 3 · B · مقطع » over the touchable « إغلاق اللوحة » (57 x 43 dp)
+#89 > touche 492 948
+#89 DOIGT part_energy_1 « 1 · بادات »
+#89 DIALOGUE 0.2 s
+#90 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 9bbcd7bdb7 | project=p-2d742c8d no tuto
+#90 SON Son : rien ne joue.
+#90 > tape 358 1250 4 600
+#90 DOIGT part_double « ×2 »
+#90 DIALOGUE 0.4 s
+#91 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 1593cae426 | project=p-2d742c8d no tuto
+#91 SON Son : rien ne joue.
+#91 > retour
+#91 RETOUR
+#91 DIALOGUE 0.2 s
+#92 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 83e5f58f13 | project=p-2d742c8d no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 447 885
+#92 DOIGT add_part_0 « + A · لازمة »
+#93 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 866ce784ba | project=p-2d742c8d no tuto
+#93 SON Son : rien ne joue.
+#93 > tape 150 719 15 500
+#93 DOIGT dans:part_3
+#94 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 242eeef157 | project=p-2d742c8d no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 294 966
+#94 DOIGT guide_bar « المرشد »
+#95 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4b521cfe76 | project=p-2d742c8d no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 146 972
+#95 DOIGT guide_card_below « ↓ الخيارات »
+#96 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 29396c1070 | project=p-2d742c8d no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#96 LAYOUT CONTRAST « اختر طقم طبول » 3.97:1 (needs 4.5:1, 14 sp)
+#96 > touche 72 1044
+#96 DOIGT thumb_more « خيارات أكثر »
+#97 ROUTE plus | MODE simple | EMPREINTE 2ce2385ebc | project=p-2d742c8d no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 434 687
+#97 DOIGT tool_Aide « المساعدة »
+#98 ROUTE help_page | MODE simple | EMPREINTE 978d131191 | project=p-2d742c8d no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 294 705
+#98 DOIGT help_steps « فتح مرشد أغنيتي »
+#98 AIDE help_steps
+#99 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4b521cfe76 | project=p-2d742c8d no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 294 867
+#99 DOIGT guide_open_grid « افتح الشاشة: اذهب إلى الشبكة »
+#100 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 5f8330829c | project=p-2d742c8d no tuto
+#100 SON Son : rien ne joue.
+#100 LAYOUT OVERLAP « مشروعي 1 » over « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » (73 x 13 dp)
+#100 LAYOUT OVERLAP « بسيط » over « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » (41 x 13 dp)
+#100 LAYOUT OVERLAP « لازمة » over « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » (35 x 33 dp)
+#100 LAYOUT OVERLAP « المازورة 17/64 » over « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » (20 x 7 dp)
+#100 LAYOUT OVERLAP « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » over the touchable « الوضع بسيط. المس لتغيير الوضع. تغيير الو » (62 x 20 dp)
+#100 LAYOUT OVERLAP « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » over the touchable « التشغيل من جزء » (105 x 41 dp)
+#100 LAYOUT CONTRAST « الجزء: B · مقطع » 1.45:1 (needs 3.0:1, 14 sp)
+#100 LAYOUT CONTRAST « توم متوسط » 3.38:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « توم عالٍ » 3.37:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « ريم » 3.37:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « كاوبل » 3.37:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « صنج » 3.59:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « شيكر » 3.53:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « كونغا » 3.60:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « زاب » 3.74:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « البادات تُصدر الصوت، والخانات تحفظ الضربات. ضغطة مطوّلة: تغيير الصوت. » 3.52:1 (needs 4.5:1, 13 sp)
+#100 LAYOUT CONTRAST «  سجّل البادات » 2.78:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST «  1 » 2.94:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST « الخطوات: طبل كبير · مقطع » 2.65:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « ? » 2.54:1 (needs 4.5:1, 12 sp)
+#100 LAYOUT CONTRAST « كل البادات » 2.83:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST « 1 » 2.50:1 (needs 3.0:1, 14 sp)
+#100 LAYOUT CONTRAST « → » 2.50:1 (needs 3.0:1, 14 sp)
+#100 LAYOUT CONTRAST « ملء » 4.28:1 (needs 4.5:1, 13 sp)
+#100 LAYOUT CONTRAST « الكل » 2.57:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST « 1/2 » 2.57:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST « 1/4 » 2.57:1 (needs 4.5:1, 14 sp)
+#100 LAYOUT CONTRAST « الإزاحة » 4.33:1 (needs 4.5:1, 13 sp)
+#100 LAYOUT CONTRAST « تراجع » 3.57:1 (needs 4.5:1, 11 sp)
+#100 LAYOUT CONTRAST « السرعة » 3.51:1 (needs 4.5:1, 11 sp)
+#100 LAYOUT CONTRAST « المزيد » 3.62:1 (needs 4.5:1, 11 sp)
+#100 LAYOUT CONTRAST « المرشد 22 % » 3.00:1 (needs 4.5:1, 11 sp)
+#100 LAYOUT CONTRAST « أغنيتي » 3.72:1 (needs 4.5:1, 13 sp)
+#100 LAYOUT CONTRAST « الإيقاع » 3.07:1 (needs 4.5:1, 13 sp)
+#100 LAYOUT CONTRAST « لوحة المفاتيح » 3.72:1 (needs 4.5:1, 13 sp)
+#100 LAYOUT CONTRAST « المكس » 3.72:1 (needs 4.5:1, 13 sp)
+#100 LAYOUT CONTRAST « مشاركة » 3.72:1 (needs 4.5:1, 13 sp)
+#100 > touche 269 987
+#100 DOIGT fill_4 « 1/4 »
+#101 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE de769f0316 | project=p-2d742c8d no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT CONTRAST « 1/4 » 2.36:1 (needs 4.5:1, 14 sp)
+#101 > touche 468 204
+#101 DOIGT part_header_pick « الجزء: B · مقطع »
+#102 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE e2e2a5b57a | project=p-2d742c8d no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 369 340
+#102 DOIGT part_pick_0 « A »
+#103 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE fe287221d5 | project=p-2d742c8d no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP « المازورة 17/64 » over « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » (69 x 7 dp)
+#103 LAYOUT OVERLAP « الإعداد هنا. المرشد ينتظرك في شريطه، في الأسفل. » over the touchable « التشغيل من جزء » (99 x 41 dp)
+#103 LAYOUT CONTRAST « الجزء: A · لازمة » 1.47:1 (needs 3.0:1, 14 sp)
+#103 LAYOUT CONTRAST « الخطوات: طبل كبير · لازمة » 2.65:1 (needs 4.5:1, 12 sp)
+#103 > touche 215 990
+#103 DOIGT fill_2 « 1/2 »
+#104 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a30419e969 | project=p-2d742c8d no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT CONTRAST « 1/2 » 2.62:1 (needs 4.5:1, 14 sp)
+#104 LAYOUT CONTRAST « المرشد 36 % » 3.00:1 (needs 4.5:1, 11 sp)
+#104 > touche 269 987
+#104 DOIGT fill_4 « 1/4 »
+#105 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cdff36edaf | project=p-2d742c8d no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 534 1152
+#105 DOIGT tab_simple_Morceau « أغنيتي »
+#106 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 300743e199 | project=p-2d742c8d no tuto
+#106 SON Son : rien ne joue.
+#106 > appui-long 396 442
+#106 DOIGT part_open_1 « A · لازمة »
+#106 DIALOGUE 0.3 s
+#107 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE c8476db084 | project=p-2d742c8d no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 474 1029
+#107 DOIGT part_energy_4 « 4 · كل شيء »
+#107 DIALOGUE 0.2 s
+#108 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 3b4635e23b | project=p-2d742c8d no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 71 128
+#108 DOIGT part_sheet_close « إغلاق »
+#108 DIALOGUE 0.2 s
+#109 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 28d1bf5c9c | project=p-2d742c8d no tuto
+#109 SON Son : rien ne joue.
+#109 LAYOUT CUT « 16 مازورة  ·  × 16  ·  مزيج من مسارات أجزاء أخرى » ellipsized (« … »)
+#109 > touche 54 1152
+#109 DOIGT tab_simple_Envoyer « مشاركة »
+#110 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 200d2ca097 | project=p-2d742c8d no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 119 42
+#110 DOIGT top_record
+#111 ROUTE dialogue:record_choice | MODE simple | EMPREINTE 4ff88009ea | project=p-2d742c8d no tuto
+#111 SON Son : rien ne joue.
+#111 LAYOUT CONTRAST «   لحن على لوحة المفاتيح » 1.72:1 (needs 4.5:1, 14 sp)
+#111 > touche 294 587
+#111 DOIGT record_choice_keys «   لحن على لوحة المفاتيح »
+#112 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2f0b8ab073 | project=p-2d742c8d no tuto
+#112 SON Son : la musique du projet joue en boucle.
+#112 LAYOUT OVERLAP « سينث » over « لديك 4 مازورات لعزف لحنك، ثم يبدأ من جديد. » (40 x 27 dp)
+#112 LAYOUT OVERLAP « سينث » over « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » (40 x 5 dp)
+#112 LAYOUT OVERLAP « لحني » over « لديك 4 مازورات لعزف لحنك، ثم يبدأ من جديد. » (35 x 29 dp)
+#112 LAYOUT OVERLAP « لحني » over « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » (35 x 3 dp)
+#112 LAYOUT OVERLAP « اللحن » over « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » (32 x 25 dp)
+#112 LAYOUT OVERLAP « الصوت » over « لديك 4 مازورات لعزف لحنك، ثم يبدأ من جديد. » (50 x 17 dp)
+#112 LAYOUT OVERLAP « الصوت » over « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » (50 x 16 dp)
+#112 LAYOUT OVERLAP «  المسار » over « فهمت » (22 x 20 dp)
+#112 LAYOUT OVERLAP « الجزء: A · لازمة » over « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » (113 x 13 dp)
+#112 LAYOUT OVERLAP « لديك 4 مازورات لعزف لحنك، ثم يبدأ من جديد. » over the touchable « تغيير صوت لحني » (91 x 25 dp)
+#112 LAYOUT OVERLAP « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » over the touchable « تغيير صوت لحني » (91 x 23 dp)
+#112 LAYOUT OVERLAP « لحنك أصبح الآن 4 مازورات. وأجزاء الأغنية التي تعزفه تطول أيضًا. » over the touchable « تغيير الجزء » (133 x 17 dp)
+#112 LAYOUT OVERLAP « فهمت » floats over the touchable « المسار » (59 x 36 dp)
+#112 LAYOUT TARGET « سي 3 تشغيل » 23 x 150 dp (touch 48 x 150)
+#112 LAYOUT TARGET « سي 4 تشغيل » 23 x 150 dp (touch 48 x 150)
+#112 LAYOUT TARGET « دو# 3 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « ري# 3 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « فا# 3 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « صول# 3 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « لا# 3 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « دو# 4 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « ري# 4 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « فا# 4 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « صول# 4 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 LAYOUT TARGET « لا# 4 تشغيل » 17 x 91 dp (touch 48 x 91)
+#112 > tape 310 625 4 500
+#112 DOIGT key_72 « دو 4 »
+#113 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f6951a0aa0 | project=p-2d742c8d no tuto
+#113 SON Son : la musique du projet joue en boucle ; 4 notes du synthé.
+#113 > touche 103 434
+#113 DOIGT record_stop «  إيقاف »
+#114 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6798f7a4cc | project=p-2d742c8d no tuto
+#114 SON Son : rien ne joue.
+#114 > touche 479 489
+#114 DOIGT take_keep « حفظ »
+#115 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2eb8a5b968 | project=p-2d742c8d no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 534 1152
+#115 DOIGT tab_simple_Morceau « أغنيتي »
+#116 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b18b27c0f9 | project=p-2d742c8d no tuto
+#116 SON Son : rien ne joue.
+#116 LAYOUT CUT « 64 مازورة  ·  × 16  ·  مزيج من مسارات أجزاء أخرى » ellipsized (« … »)
+#116 > tape 282 718 12 500
+#116 DOIGT dans:part_1
+#117 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 331a2dc74b | project=p-2d742c8d no tuto
+#117 SON Son : rien ne joue.
+#117 LAYOUT CUT « 16 مازورة  ·  × 4  ·  مزيج من مسارات أجزاء أخرى » ellipsized (« … »)
+#117 > glisse 400 850 400 450
+#117 DOIGT part_open_2 « B · مقطع »
+#118 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 30c40ccff6 | project=p-2d742c8d no tuto
+#118 SON Son : rien ne joue.
+#118 > tape 282 660 12 500
+#118 DOIGT dans:part_3
+#119 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f9991e875f | project=p-2d742c8d no tuto
+#119 SON Son : rien ne joue.
+#119 > fin
+#119 BENCH-VERDICT ok where=seat.fin
+#119 FIN : fin

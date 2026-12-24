@@ -1,0 +1,10 @@
+Écran 23 (540x1170)
+texte « Mettre Ma chanson préférée dans mon projet » @ 270,144
+texte « La tonalité » @ 135,320
+texte « Ma chanson préférée est en La mineur. » @ 270,410
+case « Mes synthés et basses jouent en La mineur » [coché] @ 270,556
+texte « Où la mettre » @ 151,686
+choix « Toute la chanson, à partir de la brique A » @ 270,776
+choix « Seulement un passage » [coupé, sélectionné] @ 270,851
+bouton « Mettre dans mon projet » @ 270,968
+texte « Annuler » @ 410,1038

@@ -1,0 +1,6 @@
+Écran 4 (588x1278)
+texte « “Ma chanson préférée” ile ne yapılsın? » @ 294,346
+icône ⊕ « Yeni bir şarkıya Boş bir şarkı; içe aktarılan şarkı bölümlerini alman için Remix’te seni bekliyor. » @ 294,485
+icône (dossier ouvert) « Var olan bir şarkıya Hangisi olduğunu seç: şarkı onun Remix’ine gelir. » @ 294,632
+icône (étincelles) « Önerilen Bu şarkıdan bir parça yap Onun temposunda ve tonunda (120 BPM, La minör) yeni bir şarkı, kanalları hazır. » @ 294,791
+texte « İptal » @ 508,943

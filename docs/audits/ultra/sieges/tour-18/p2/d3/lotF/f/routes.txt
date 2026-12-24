@@ -1,0 +1,17 @@
+dialogue:remix_home
+launch
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+tab_Structure
+plus/tab_Plus
+dialogue:remix_model_ask
+dialogue:remix_dest
+dialogue:song_import
+tab_Sons
+cut_screen/tab_Sons
+dialogue:cut_auto_0
+dialogue:« Coupes et aimant »
+workshop/tab_Sons
+my_pieces_scrim/tab_Structure
+dialogue:tl_open

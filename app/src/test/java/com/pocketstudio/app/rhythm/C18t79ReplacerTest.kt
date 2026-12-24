@@ -108,6 +108,30 @@ class C18t79ReplacerTest {
         assertEquals(2, vm.project.value.scene)
     }
 
+    @Test
+    fun undoingARemovedEmptyPartKeepsThePartChosenNext() {
+        val vm = open(song(4, listOf(0, 2, 3), empty = 1, repeats = 8))
+        vm.removeEmptyScene(1)
+        vm.playSongPart(0); idle(200)
+        vm.playSongPart(2); idle(50)
+        assertEquals("the third part chosen next", 2, vm.sessionUi.value.queued)
+        vm.undo(); idle(50)
+        assertEquals("still next", 2, vm.sessionUi.value.queued)
+    }
+
+    /** The part playing is removed, then something else done and undone: it still finishes, and the song goes on after it. */
+    @Test
+    fun undoingSomethingElseLetsTheRemovedPartFinish() {
+        val vm = open(song(3, listOf(0, 1, 0, 2), repeats = 8))
+        vm.playSongPart(0); idle(200)
+        vm.removeSongPart(0); idle(50)
+        val was = vm.sessionUi.value
+        assertEquals("the part removed finishes", 0, was.removed?.scene)
+        vm.toggleHit(0, 9); idle(50)
+        vm.undo(); idle(50)
+        assertEquals(was, vm.sessionUi.value)
+    }
+
     // --- C18-rythme-63, 73, 74 ---
 
     @Test
@@ -179,6 +203,44 @@ class C18t79ReplacerTest {
         vm.restoreSongVersion(0)
         assertEquals(2, vm.project.value.song.size)
         assertNull("« Boucle » stays lit on a part that is gone", vm.songLoop.value)
+    }
+
+    /** ▶, the take and « Boucle » on parts taken away: ↶ gives them back, unless they were chosen anew since. */
+    @Test
+    fun undoingARemovalGivesBackWhatWasOnThePart() {
+        val vm = open(song(4, listOf(0, 1, 2, 3)))
+        vm.playSongPart(2); idle(100)
+        vm.togglePlay(); idle(100)
+        vm.setRecordTarget(RecordTarget(true, 2))
+        vm.setSongLoop(1..2)
+        vm.removeSongPart(2)
+        assertEquals(1..1, vm.songLoop.value)
+        vm.undo()
+        assertEquals(1..2, vm.songLoop.value)
+        assertEquals(2, vm.playFrom.value)
+        assertEquals(2, vm.recordTarget.value.fromPart)
+        vm.redo()
+        assertEquals(1..1, vm.songLoop.value)
+        vm.setSongLoop(0..0)
+        vm.undo()
+        assertEquals("chosen since", 0..0, vm.songLoop.value)
+    }
+
+    /** Several parts changed at once, as many as before: the loop stays on its own. */
+    @Test
+    fun theLoopDoesNotGrowWhenSeveralPartsChange() {
+        val change = SongChange(listOf(0, 1, 2, 3).map { SongPart(it) }, listOf(4, 1, 5, 3).map { SongPart(it) })
+        assertEquals(1..1, change.loop(1..1))
+        assertEquals(2..3, change.loop(2..3))
+    }
+
+    @Test
+    fun aVersionPutBackSendsTheTakeToAPartItHas() {
+        val two = song(2, listOf(0, 1))
+        val vm = open(two.withVersionKept(SongVersion.BEFORE_TAKE, 1L).copy(song = List(4) { SongPart(it % 2) }))
+        vm.setRecordTarget(RecordTarget(true, 1))
+        vm.restoreSongVersion(0)
+        assertEquals("from the start, as ▶", 0, vm.recordTarget.value.fromPart)
     }
 
     // --- C18-rythme-91 ---

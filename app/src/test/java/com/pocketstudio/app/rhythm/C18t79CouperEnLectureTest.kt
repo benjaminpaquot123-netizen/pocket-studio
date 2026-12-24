@@ -8,6 +8,8 @@ import com.pocketstudio.app.session.PartIntent
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.allScenes
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -145,6 +147,32 @@ class C18t79CouperEnLectureTest {
     fun undoingTheCutDuringTheSecondHalfKeepsTheSongsPlace() {
         var bar = 0
         assertEquals(listOf(0, 1, 2, 3, 4, 5), heard({ true }) { if (bar == 0) it.splitSongPart(0, 1) else if (bar == 1) it.undo(); bar++ })
+    }
+
+    /** Cut at its first bar, its second half removed while it plays, then ↶: the song is where it was. */
+    @Test
+    fun removingTheHalfThatPlaysThenUndoingKeepsTheSongsPlace() {
+        assertEquals(listOf(0, 1, 2, 3, 4, 5), heard(during = 2) { it.splitSongPart(0, 1); it.removeSongPart(1); it.undo() })
+    }
+
+    /** Cut behind the playhead, then a hit heard just before the next part: written in the last sixteenth of A's two bars. */
+    @Test
+    fun aHitJustBeforeTheNextPartIsWrittenWhereItWasHeard() {
+        var bar = 0
+        heard({ true }) { vm: RhythmViewModel ->
+            when (bar++) {
+                0 -> vm.session.edit { p -> p.copy(drums = p.drums.copy(steps = 32), song = listOf(SongPart(0, bars = 4), p.song[1])) }  // a loop of two bars
+                2 -> vm.splitSongPart(0, 1)
+                4 -> {
+                    vm.recordTake(com.pocketstudio.app.record.TakeSource.PADS)
+                    vm.recordPositionForTest = -1.0
+                    vm.hitPad(1)
+                    vm.recordTake(com.pocketstudio.app.record.TakeSource.PADS)
+                    assertEquals(setOf(31), vm.project.value.allScenes[0].drums.lanes[1].hits.keys)
+                }
+            }
+        }
+        assertEquals(6, bar)
     }
 
     @Test

@@ -29,11 +29,11 @@ Branche `eq/c18t-57a`, partie de `eq/c18t-43` (d24bfdbd). Fusionnées ici : `eq/
 - Trouvé par la relecture de la fusion, déjà présent dans e19c8a555 : `527aeba97` rouge (1 sur 4), `753530092` vert (`theProjectsSongAskedOverAnotherSongsCutOpens`).
 
 ## Fusion du lot 33 (demandée par le chef : `RemixScreen.kt` partagé)
-- `8d143f5ab` : `eq/c18t-33`, tête 169683afecab. 19 fichiers en conflit, et non aucun. 14 sont tranchés comme dans `eq/c18t-82`, déjà relu ; 5 gardent mon côté (`MidiViewModel.kt`, `PadLiveScreen.kt`, `test_pre_vol.sh`, `controles-rapides.sh`, `EN-COURS.md`).
+- `8d143f5ab` : `eq/c18t-33`, tête 169683afecab. 19 fichiers en conflit, et non aucun. 14 sont tranchés comme dans `eq/c18t-82` au moment de la fusion (cette branche a avancé depuis pour deux d'entre eux) ; 5 gardent mon côté (`MidiViewModel.kt`, `PadLiveScreen.kt`, `test_pre_vol.sh`, `controles-rapides.sh`, `EN-COURS.md`).
 - Bases avancées depuis, fusionnées aussi : `0a7ffbe75` (`eq/c18t-43`, 4856edaf0), `536c5fb81` (`eq/c18t-n2`, 9b5d195f2), `eb4b6f120` (`eq/c18t-65`, 0c42e6ccb), `ec4096938` (`eq/c18t-81`, dafa43e7d), `18033740c` (`eq/c18t-32`, 1214e70f7). Les trois dernières n'apportent que des textes.
 - Tout fichier hors de ma liste vient de ces fusions seules ; aucun n'a reçu de code neuf de ce lot.
 - Le lot 33 rend la découpe à « Retour » de l'atelier (`cutAgain`, `cutTicks`). « Découper » demandé d'ailleurs ne les oubliait pas : l'atelier ouvert plus tard rouvrait la vieille découpe. Corrigé.
-- La découpe d'une chanson de la bibliothèque ouverte, puis « Découper » la chanson du projet : la page s'affichait, la découpe ne s'ouvrait jamais. Corrigé.
+- La découpe d'une chanson de la bibliothèque ouverte, puis « Découper » la chanson du projet : la page s'affichait, la découpe ne s'ouvrait jamais. Corrigé. Même chemin, non testé : un « Annuler » ou « Rétablir » qui change les découpes du projet pendant que celle d'une autre chanson est ouverte ferme celle-ci et ouvre celle du projet. Le test imite le branchement de `AppRoot` ; le vrai, et le passage d'une chanson de la bibliothèque à une autre, sont lus, pas joués.
 
 ## Pour le lot 57B (RhythmViewModel.kt)
 Une ligne, en tête de `leaveLiveEndingTake()` (ligne 6906), pour que toute sortie du Live arrête aussi la prise de Pad Live, d'où qu'elle vienne :
@@ -87,7 +87,7 @@ Dans `docs/decisions/c18t-57a.md`.
   - `MuteSoloEverywhereTest#everyScreenWithMuteOrSoloUsesTheSharedButtons` (cite `RhythmScreen.kt`) et `WhereUsedBadgeTest#eachTileSaysWhereItsPieceServesTheLatestFirst` (« Pad 5 du Live », texte du lot 55) : nommés par la fiche.
 - Rouges intermittents, dont l'origine n'est pas prouvée :
   - `C18t07CreationsTest` : `backFromLearnGivesTheHomeScreenBack` rouge par délai dans ce passage, puis la classe verte 4 fois sur 4, rejouée sans cache. `aSongForMyProjectIsStillAskedAfterAKill`, rouge deux fois sur les têtes précédentes, est verte ici. Jamais vus rouges sur e19c8a555, mais avec trop peu d'essais pour conclure.
-  - `C18t13RemixSonSurPisteTest#aTakeSungAfterTheTempoChangedInTheCountInIsNotSaidOutOfTempo` : rouge dans un passage arrêté en route et 1 fois sur 7 machine chargée ; vert ici. Le test et tout `rhythm/` sont identiques à e19c8a555 ; il dépend du temps réel (« still the count-in »).
+  - `C18t13RemixSonSurPisteTest#aTakeSungAfterTheTempoChangedInTheCountInIsNotSaidOutOfTempo` : rouge dans un passage arrêté en route et 1 fois sur 7 machine chargée ; vert ici. Le test et tout `rhythm/` du code de l'appli sont identiques à e19c8a555 ; il dépend du temps réel (« still the count-in »).
 - Moteur : aucun fichier changé depuis e19c8a555, `host-tests.sh` non relancé.
 
 ## Tests
@@ -97,7 +97,7 @@ chemin: Remix, « Découper » demandé depuis la bibliothèque, atelier resté 
 chemin: Remix, « Découper » demandé depuis la bibliothèque après « Voir » d'une découpe, atelier rouvert puis « Retour » | test: C18t57aCutAskedTest#theWorkshopOpenedLaterDoesNotGiveTheOldCutBack
 chemin: Remix, découpe d'une chanson de la bibliothèque ouverte, « Découper » la chanson du projet | test: C18t57aCutAskedTest#theProjectsSongAskedOverAnotherSongsCutOpens
 chemin: Pads du Live en plein écran, feuille d'un pad qui enregistre, fermée | test: C18t57aLivePadsMicTest#theMicrophoneNeverStaysOnUnseen
-chemin: Pads du Live en plein écran, feuille d'un autre pad pendant l'enregistrement | test: C18t57aLivePadsMicTest#anotherPadsSheetDoesNotShowThisPadsRecording
+chemin: Pads du Live en plein écran, feuille d'un autre pad pendant l'enregistrement | test: C18t57aLivePadsMicTest#anotherPadsSheetDoesNotShowATakeStillEnding
 chemin: Remix, découpe de la chanson du projet, « Accueil » puis retour | test: C18t57aCutAfterHomeTest#theProjectsCutIsNotStillOpenAfterHome
 chemin: Remix, découpe d'une autre chanson, « Accueil » puis retour | test: C18t57aCutAfterHomeTest#anotherSongsCutIsNotStillOpenAfterHome
 chemin: Pad Live, prise en cours, bouton ← | test: C18t57aLeavePadLiveTest#leavingPadLiveEndsTheTakeOfWhatIsPlayed

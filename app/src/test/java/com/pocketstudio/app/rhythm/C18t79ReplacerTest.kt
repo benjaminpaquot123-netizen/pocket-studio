@@ -82,10 +82,10 @@ class C18t79ReplacerTest {
     @Test
     fun undoingARemovedEmptyPartKeepsThePartPlaying() {
         val vm = open(song(3, emptyList(), empty = 1))
-        vm.selectScene(1)
+        vm.selectScene(2)
         vm.removeEmptyScene(1)
         assertEquals(2, vm.project.value.allScenes.size)
-        vm.selectScene(1)
+        assertEquals("C is the second now", 1, vm.project.value.scene)
         val c = vm.project.value.drums
         vm.togglePlay(); idle(200)
         vm.undo(); idle(200)

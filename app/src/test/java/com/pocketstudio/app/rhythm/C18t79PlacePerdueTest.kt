@@ -73,7 +73,7 @@ class C18t79PlacePerdueTest {
         @Synchronized override fun songStep(): Int { follow(); return step().let { if (it < 0) -1 else it - songStart } }
         @Synchronized override fun playPosition(): Double { follow(); return step().let { if (it < 0) -1.0 else (it - sceneStart).toDouble() } }
         @Synchronized override fun transportStep(): Int { follow(); return step() }
-        override fun absoluteStep(): Int = transportStep()
+        @Synchronized override fun absoluteStep(): Int { follow(); return step().let { if (it < 0) it else it - sceneStart } }
         override fun transportPosition(): Double = transportStep().toDouble()
         @Synchronized override fun sceneSwaps(): Int { follow(); return swaps }
         override fun scheduleFrom(target: Long, frame: Long) = Unit

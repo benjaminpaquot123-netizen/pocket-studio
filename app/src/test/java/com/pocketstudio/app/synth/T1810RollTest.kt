@@ -229,6 +229,20 @@ class T1810RollTest {
         assertRowsInSight(melody.map { it.pitch }.distinct())
     }
 
+    /** V2-131, found by the fresh review: many rows in sight, most notes in the usual ones, the lowest just under them. */
+    @Test
+    @Config(qualifiers = "w392dp-h1000dp-port-xhdpi")
+    fun myLowNoteIsInSightOnATallPhone() {
+        val low = listOf(55, 62, 64, 67)
+        clips = mapOf(0 to NoteClip(16, low.mapIndexed { i, p -> Note(i * 4 * t, 2 * t, p) }))
+        screen()
+        away = true
+        idle()
+        away = false
+        idle()
+        assertRowsInSight(low)
+    }
+
     private val chords = listOf(listOf(60, 64, 67), listOf(57, 60, 64)).flatMapIndexed { i, c -> c.map { Note(i * 8 * t, 8 * t, it) } }
 
     private fun toutVoir(notes: List<Note>, steps: Int = 16) {

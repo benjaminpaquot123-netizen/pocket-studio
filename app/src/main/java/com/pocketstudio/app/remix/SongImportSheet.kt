@@ -33,12 +33,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.Project
+import com.pocketstudio.model.Remix
 import kotlinx.coroutines.launch
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongImport
 import com.pocketstudio.model.SongPlace
 import com.pocketstudio.model.SongSection
 import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.withRemixPlaced
+import com.pocketstudio.model.onlyPassage
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.ScaledAlertDialog
@@ -181,7 +184,12 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     val steps = kotlin.math.ceil(beats * 4 * (if (far) tempo / info.bpm else 1.0) - 1e-6).toLong()
     if (steps <= 0) return notes
     val longest = com.pocketstudio.model.SongPart.MAX_BARS.toLong() * project.stepsPerBar.coerceAtLeast(1)
-    val projectSteps = if (project.song.isEmpty()) {
+    val projectSteps = if (far && project.song.isEmpty()) {
+        // The song part « Mettre dans mon projet » makes (counted as if the song were fitted: too short, or too long, for it).
+        val made = project.madeFor(set, choice)
+        if (steps - made <= 1 && made - steps < project.stepsPerBar) notes += tr("Ton morceau va s'allonger pour durer autant que la chanson (%s).", clockOf(made * 15.0 / tempo))
+        made
+    } else if (project.song.isEmpty()) {
         notes += tr("Ton morceau va s'allonger pour durer autant que la chanson (%s).", clockOf(minOf(steps, longest) * 15.0 / tempo))
         longest
     } else project.song.sumOf { project.partSteps(it).toLong() }
@@ -189,6 +197,13 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     val over = steps - projectSteps
     if (over > 1) notes += tr("La fin de %1\$s sera coupée : elle dure %2\$s de plus que ton morceau.", set.name, clockOf(over * 15.0 / tempo))
     return notes
+}
+
+/** The sixteenths of the song part made for [set] in a project that keeps its tempo and has no part yet (RhythmViewModel.useSong). */
+private fun Project.madeFor(set: StemSet, choice: SongImport): Long {
+    val whole = Remix(set.id, set.name, set.info.bpm, set.info.firstBeat, seconds = set.seconds, followTempo = true)
+    val put = copy(remix = if (choice.place == SongPlace.Passage) whole.onlyPassage(choice.fromBar, choice.bars) else whole).withRemixPlaced()
+    return put.song.sumOf { put.partSteps(it).toLong() }
 }
 
 /** remix-125: the song is fitted from half to twice its speed (RhythmViewModel.stretchStems); past that it plays at its own. */

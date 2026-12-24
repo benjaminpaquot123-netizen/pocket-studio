@@ -34,7 +34,7 @@ object Demos {
             0 to listOf(0, 7, 10), 2 to listOf(4, 12), 5 to listOf(0, 2, 4, 6, 8, 10, 12, 14), 6 to listOf(15), 10 to listOf(11),
         ) { lane, step -> if (lane == 5 && step % 4 != 0) 0.6f else if (lane == 10) 0.5f else 1f }
         val harmony = Harmony(7, Scale.Minor)  // G minor
-        val notes = NoteClip().withProgression(Progression.Sad, harmony, octaveRoot = 55)
+        val notes = NoteClip().withProgression(Progression.Sad, harmony, octaveRoot = 48)
         val acid = AcidGenerator(Random(111)).generate(AcidPattern(root = 31, density = 0.55f), AcidGenerator.NOTE_SETS[2])
         val soft = SoundLibrary.ACID.first { it.name == "Basse ronde" }.sound
         return Project(

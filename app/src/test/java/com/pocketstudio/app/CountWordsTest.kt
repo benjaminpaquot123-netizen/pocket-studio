@@ -62,7 +62,8 @@ class CountWordsTest {
         "Les %d derniers écrans et gestes, et aucune erreur" to "the journal's length",
         "Les %d derniers écrans et gestes, et 1 erreur" to "the journal's length",
         "Les %1\$d derniers écrans et gestes, et %2\$d erreurs" to "the journal's length; 2 errors or more",
-        "Polyrythme : ce pad repart tous les %d pas, les autres tous les %d." to "a pad's own loop differs from the pattern's 16",
+        // C18T-64, C18-rythme-463 took « Polyrythme : ce pad repart tous les %d pas… » out of this list: a pad's own loop can be
+        // one step. « Un pad réglé sur une boucle d'un seul pas affiche une phrase au singulier (« à chaque pas »), jamais « 1 pas » au pluriel. »
         "%d / %d vérifications faites" to "a score",
         "Une valeur par temps (¼ de mesure) sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre." to "a song of 2 bars or more",
         "Une valeur par mesure sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre." to "a song of 2 bars or more",
@@ -70,9 +71,6 @@ class CountWordsTest {
         "%d secondes autour de « %s »" to "the video's lengths (15 s or more)",
         "%d secondes de ta partie en boucle" to "the video's lengths (15 s or more)",
         "Passer à %d mesures" to "the tutorial asks for 2 bars or more",
-        "%1\$s · %2\$s · %3\$d pistes · tout est fait" to "the Guide's song has its drums, bass and melody",
-        "%1\$s · %2\$s · %3\$d pistes · à corriger : %4\$s" to "the Guide's song has its drums, bass and melody",
-        "%1\$s · %2\$s · %3\$d pistes · étape %4\$d/%5\$d : %6\$s" to "the Guide's song has its drums, bass and melody",
         "%d pistes, toutes au centre : rien n'est placé dans la stéréo." to "said for 2 tracks or more",
         "La basse rejoue la même boucle de %1\$d mesures %2\$d fois de suite dans %3\$s." to "said for 4 times or more",
         "Des courbes durent %1\$d mesures pour un morceau de %2\$d : elles sont sans doute décalées." to "longer than a song of 1 bar or more",
@@ -80,7 +78,6 @@ class CountWordsTest {
         "La basse de %1\$s sur l'Acid 303 : %2\$d notes." to "a bass line found has 2 notes or more",
         "La voix de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux." to "a melody found has 2 notes or more",
         "La basse de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux." to "a bass line found has 2 notes or more",
-        "%1\$s : %2\$d règle(s) de mélodie sur 20 à revoir (%3\$s)." to "written with (s)",
         "Couches (%1\$d/%2\$d sons)" to "the layers' limit after the slash",
         "%1\$d / %2\$d images ajoutées. « Prendre une capture » : va sur l'écran à montrer, puis touche 📸." to "the images' limit after the slash",
         "%1\$d / %2\$d images : c'est le maximum." to "the images' limit after the slash",

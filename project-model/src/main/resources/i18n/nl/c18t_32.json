@@ -1,1 +1,7 @@
-{}
+{
+  "Tout se télécharge en ce moment. Dans la file d'attente : %s.": "Alles wordt nu gedownload. In de wachtrij: %s.",
+  "Chercher un style": "Zoek een stijl",
+  "Aucun style ne correspond.": "Geen stijl gevonden.",
+  "Toutes les parties, sans les longues reprises.": "Alle delen, zonder de lange herhalingen.",
+  "Pas téléchargé : %s.": "Niet gedownload: %s."
+}

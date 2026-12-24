@@ -48,7 +48,11 @@ class RepT17MixBarHeightTest {
 
     @Test
     fun theBarIsAsTallOnceThereIsSomethingToKeep() {
-        val pages = listOf("Enregistrer ma mélodie" to false, "Enregistrer ma mélodie" to true, "Enregistrer les boutons" to false, "Enregistrer mes pads" to true)
+        // The 303's button was renamed (REP-T17-ANNULER) and the old words leave the catalogues: the ones translated now, or
+        // German and English would be measured in French.
+        val turns = listOf("Enregistrer les mouvements de réglage", "Enregistrer les boutons").first { it in I18n.table(Lang.DE) }
+        val pages = listOf("Enregistrer ma mélodie" to false, "Enregistrer ma mélodie" to true, turns to false, "Enregistrer mes pads" to true)
+        for (lang in listOf(Lang.DE, Lang.EN)) assertEquals("not translated in $lang", emptyList<String>(), pages.map { it.first }.filter { it !in I18n.table(lang) })
         val cases = listOf(Lang.FR, Lang.DE, Lang.EN).flatMap { lang ->
             pages.flatMap { (label, compact) ->
                 listOf(320, 336, 387, 411).flatMap { w -> listOf(1f, 1.3f, 2f).flatMap { s -> listOf(true, false).map { Case(label, compact, w, s, it, lang) } } }

@@ -89,33 +89,17 @@ object PadChallenge {
     private val KICK = Regex("kick|grosse caisse", RegexOption.IGNORE_CASE)
 
     /**
-     * [taps] played back against [c]. Each hit, in order, takes the first touch left on its pad
-     * close enough to its place, the places counted from the first touch; then the whole rhythm is
-     * lined up on its touches (a first touch a little late is forgiven) and the gaps are measured.
+     * [taps] played back against [c]. Each hit is paired with a touch of its pad close enough to its
+     * place ([paired]), the places counted from the first touch (from the second hit when the first was forgotten); then the whole rhythm is lined up on
+     * its touches (a first touch a little late is forgiven) and the gaps are measured.
      */
     fun score(c: Challenge, taps: List<Tap>): Result {
         val total = c.hits.size
         if (taps.isEmpty() || total == 0) return Result(0, total, taps.size, 0, List(total) { false }, 0)
         val t0 = taps.first().ms
         val at = taps.map { (it.ms - t0) / c.beatMs }
-        val first = c.hits.first().beat
-        val used = BooleanArray(taps.size)
-        val pairs = arrayOfNulls<Int>(total)
-        var from = 0
-        for ((i, h) in c.hits.withIndex()) {
-            val want = h.beat - first
-            var pick = -1
-            for (k in from until taps.size) {
-                if (used[k] || taps[k].pad != h.pad) continue
-                if (abs(at[k] - want) <= TOLERANCE_BEATS) { pick = k; break }
-                if (at[k] > want + TOLERANCE_BEATS) break
-            }
-            if (pick >= 0) {
-                used[pick] = true
-                pairs[i] = pick
-                from = pick + 1
-            }
-        }
+        val (from, pairs) = paired(c, taps, at)
+        val first = c.hits[from].beat
         val matched = pairs.map { it != null }
         val right = matched.count { it }
         val extra = taps.size - right
@@ -131,29 +115,121 @@ object PadChallenge {
         }
         // Rushing or dragging: the touches' span against the rhythm's. T5-DEFI-TENDANCE: as many touches as hits, the whole
         // try is compared (a rushed fourth touch taken for the third hit made the try look dragged); else its matched ends.
-        val firstK = pairs.firstOrNull { it != null }
+        // C18-live-69: a bounce takes the place of the touch that would have ended the try. Without it, the touches left
+        // are all hits (their matched ends), or they are compared with as many hits from the first, if that is the better
+        // likeness: two hits of a roll a little too close look like a bounce too.
+        val kept = withoutBounces(c, taps, at)
+        val onlyHits = right < total && kept.all { it in pairs }
+        val bounced = taps.size == total && kept.size < total && unlikeness(c, kept.map { at[it] }) < unlikeness(c, at)
+        val firstI = pairs.indexOfFirst { it != null }
         val lastI = pairs.indexOfLast { it != null }
-        val tendency = if (taps.size == total && total >= 2) {
-            val want = c.hits.last().beat - first
-            val got = at.last()
-            when {
-                want <= 0 -> 0
-                got < want - TOLERANCE_BEATS / 2 -> -1
-                got > want + TOLERANCE_BEATS / 2 -> 1
-                else -> 0
-            }
-        } else if (firstK == null || lastI <= 0) 0 else {
-            val firstI = pairs.indexOfFirst { it != null }
-            val want = c.hits[lastI].beat - c.hits[firstI].beat
-            val got = at[pairs[lastI]!!] - at[firstK]
-            when {
-                want <= 0 -> 0
-                got < want - TOLERANCE_BEATS / 2 -> -1
-                got > want + TOLERANCE_BEATS / 2 -> 1
-                else -> 0
-            }
+        val tendency = when {
+            taps.size == total && total >= 2 && !onlyHits ->
+                if (bounced) pace(c.hits[kept.size - 1].beat - first, at[kept.last()]) else pace(c.hits.last().beat - first, at.last())
+            lastI <= 0 -> 0
+            else -> pace(c.hits[lastI].beat - c.hits[firstI].beat, at[pairs[lastI]!!] - at[pairs[firstI]!!])
         }
         return Result(right, total, extra, stars, matched, tendency)
+    }
+
+    /**
+     * The touch each hit of [c] is paired with (null: none), the touches [at] these beats, both in order; and the hit the
+     * first touch stands for. C18-live-68: the whole rhythm is weighed at once, the most hits first, then the least distance
+     * in all. Taken one hit after the other, a hit forgotten in a roll took its neighbour's touch (a sixteenth away, still
+     * close enough), and the roll's last hit was the one said forgotten. The distance is the least around any shift of the
+     * whole try (each gap is tried as the shift): a first touch a little early does not move the forgotten hit.
+     * With touches missing, the first hit may be the forgotten one: the second leads if that explains more of them.
+     */
+    private fun paired(c: Challenge, taps: List<Tap>, at: List<Double>): Pair<Int, List<Int?>> {
+        var best = Pairing(-1, 0.0, emptyList())
+        var from = 0
+        val leads = if (taps.size < c.hits.size && taps.first().pad == c.hits[1].pad) 0..1 else 0..0
+        for (lead in leads) {
+            val gaps = c.hits.map { h -> taps.indices.map { k -> if (taps[k].pad == h.pad) at[k] - (h.beat - c.hits[lead].beat) else Double.MAX_VALUE } }
+            val shifts = listOf(0.0) + gaps.flatten().filter { abs(it) <= TOLERANCE_BEATS }.distinct().sortedBy { abs(it) }
+            for (shift in shifts) {
+                val p = pairedAround(gaps, shift)
+                if (p.count > best.count || (p.count == best.count && lead == from && p.far < best.far - 1e-9)) {
+                    best = p
+                    from = lead
+                }
+            }
+        }
+        return from to best.touches
+    }
+
+    /** [count] hits paired, [far] beats from the shift in all, [touches] per hit. */
+    private class Pairing(val count: Int, val far: Double, val touches: List<Int?>)
+
+    /** The best pairing for [gaps] (per hit, per touch, in beats), their distance counted from [shift]. */
+    private fun pairedAround(gaps: List<List<Double>>, shift: Double): Pairing {
+        val n = gaps.size
+        val m = gaps.first().size
+        // [count], [far]: the best that hits i.. and touches k.. can do together.
+        val count = Array(n + 1) { IntArray(m + 1) }
+        val far = Array(n + 1) { DoubleArray(m + 1) }
+        fun fits(i: Int, k: Int) = abs(gaps[i][k]) <= TOLERANCE_BEATS
+        fun gap(i: Int, k: Int) = abs(gaps[i][k] - shift)
+        fun better(n1: Int, d1: Double, n2: Int, d2: Double) = n1 > n2 || (n1 == n2 && d1 < d2)
+        for (i in n - 1 downTo 0) for (k in m - 1 downTo 0) {
+            val skipHit = !better(count[i][k + 1], far[i][k + 1], count[i + 1][k], far[i + 1][k])
+            count[i][k] = if (skipHit) count[i + 1][k] else count[i][k + 1]
+            far[i][k] = if (skipHit) far[i + 1][k] else far[i][k + 1]
+            if (fits(i, k)) {
+                val with = count[i + 1][k + 1] + 1
+                val d = far[i + 1][k + 1] + gap(i, k)
+                if (!better(count[i][k], far[i][k], with, d)) { count[i][k] = with; far[i][k] = d }
+            }
+        }
+        val out = arrayOfNulls<Int>(n)
+        var i = 0
+        var k = 0
+        while (i < n && k < m) {
+            when {
+                fits(i, k) && count[i][k] == count[i + 1][k + 1] + 1 && far[i][k] == far[i + 1][k + 1] + gap(i, k) -> out[i++] = k++
+                count[i][k] == count[i + 1][k] && far[i][k] == far[i + 1][k] -> i++
+                else -> k++
+            }
+        }
+        return Pairing(count[0][0], far[0][0], out.toList())
+    }
+
+    /** A pad touched again within this many milliseconds bounced, unless the rhythm itself asks for hits that close. */
+    private const val BOUNCE_MS = 120.0
+
+    /**
+     * The touches (their places in [at]) that did not bounce: within [BOUNCE_MS] of the one before, and under half the closest two hits the
+     * rhythm has there (on that pad for the same pad, anywhere for another). A bounce is an accident: more than one touch in
+     * three that close is a player in a hurry, and all of them count.
+     */
+    private fun withoutBounces(c: Challenge, taps: List<Tap>, at: List<Double>): List<Int> {
+        fun closest(hits: List<Hit>) = hits.zipWithNext { a, b -> b.beat - a.beat }.minOrNull() ?: Double.MAX_VALUE
+        val anywhere = closest(c.hits)
+        val onPad = c.hits.groupBy { it.pad }.mapValues { closest(it.value) }
+        val kept = ArrayList<Int>()
+        for (k in at.indices) {
+            val last = kept.lastOrNull()
+            val gap = if (last != null && taps[last].pad == taps[k].pad) onPad[taps[k].pad] ?: anywhere else anywhere
+            if (last == null || at[k] - at[last] >= minOf(gap / 2, BOUNCE_MS / c.beatMs)) kept += k
+        }
+        return if ((at.size - kept.size) * 3 <= at.size) kept else at.indices.toList()
+    }
+
+    /** How far [at] is from the first hits of [c], one touch each, at the player's own tempo (mean gap, in beats). */
+    private fun unlikeness(c: Challenge, at: List<Double>): Double {
+        val hits = at.indices.map { c.hits[it].beat - c.hits.first().beat }
+        val square = hits.sumOf { it * it }
+        if (square <= 0.0) return 0.0
+        val tempo = hits.indices.sumOf { hits[it] * at[it] } / square
+        return hits.indices.sumOf { abs(at[it] - tempo * hits[it]) } / at.size
+    }
+
+    /** -1 when the touches took clearly less than the [want] beats of the rhythm ([got]), 1 clearly more, else 0. */
+    private fun pace(want: Double, got: Double): Int = when {
+        want <= 0 -> 0
+        got < want - TOLERANCE_BEATS / 2 -> -1
+        got > want + TOLERANCE_BEATS / 2 -> 1
+        else -> 0
     }
 
     /** Touches still awaited before [c] is scored on its own (each of its hits once). */

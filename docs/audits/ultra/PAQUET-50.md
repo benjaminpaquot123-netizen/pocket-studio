@@ -527,3 +527,29 @@ Atelier de « traces » : un clone neuf à l'historique complet (toutes les bran
 - Même empreinte de code partout : `d37d1029ae`.
 - Le boost n'a parlé qu'une fois : « 02 : the judge goes up (915 → 1192) — said, not refused ». Aucune ligne « deferred » ni « accepted in boost mode ». Les 57 lots suivants passent sans lui, le compte finit à 1192.
 - Reste `prevol-controles`, joué sur la tête qui porte ces lignes ; son verdict va au chef par message, pas ici (un commit de plus l'obligerait à se rejouer).
+
+### CI complète n° 1243 : ROUGE, et sa correction (accord du chef, 24 décembre, 18:22 UTC)
+- Tête d9a67056cc, deux passages (la relance unique est consommée). Un seul rouge : `T4PadNamesClearOfFxTest`, 5 cas, « no FX badge » ; « Build, unit tests, screenshots » rouge par ricochet, « Publish APK » sauté. Captures périmées : 859, avertissement seulement.
+- Cause : mise en scène périmée, pas un défaut de l'appli. Depuis C18T-36 (V1-144, ffcf73692f) la pastille « FX » ne parle plus du volume ; le test ne baissait que le volume (`.copy(volume = 0.6f)`).
+- Correction : 4abff99994, un envoi d'effet à la place, assertions inchangées ; la classe entre dans `garde-classes.txt`, elle n'y était pas (d'où un pré-vol vert et une CI rouge).
+
+### Relecture neuve de la correction
+relu : 3de25fe7f52c3c3efc55a436af827b7fcec20e43 (plage d9a67056cc..3de25fe7f5). Aucun test joué par le relecteur.
+- La mise en scène n'affaiblit pas le test : un pad visible sans pastille le fait toujours échouer. Aucun autre test ni texte ne suppose « volume seul = FX ».
+- Mineur : étiqueter la classe `GardeTransverse` plus tard et retirer sa ligne de la liste dans le même commit.
+- Mineur, hérité de C18T-36, à contrôler : un style house ou techno dont le tuto annonce « FX » pose-t-il bien un vrai effet sur un pad au départ ?
+Verdict : 0 bloquant, 0 grave
+
+### Morceaux rejoués sur 3de25fe7f5 (code 33968f790f99)
+| Morceau | Machine | Verdict | Durée |
+|---|---|---|---|
+| rejeux-1 (self-test compris) | 1 | vert | 3286 s |
+| prevol-classes (avec T4PadNamesClearOfFxTest) | 3 | vert | 1060 s |
+| prevol-garde | 3 | vert | 1031 s |
+| prevol-modele | 3 | vert | 335 s |
+| filtres, 1er passage | 2 | rouge | 1843 s |
+| filtres, 2e passage, en entier | 2 | vert | 1686 s |
+| traces, sans boost, les 58 déjà posées gardées | 1 | vert | 5 s |
+
+- Rouge du 1er passage : un seul test sur 4118, `C18t07CreationsTest#controlTheCrossOfTheAssistantOverMyProjectsGivesThemBack`, « home: not in time » (ligne 264). Cause probable, pas prouvée : un « git fetch --unshallow » lancé pendant les tests. Ensuite vert seul, en classe entière, puis dans le morceau entier au calme. Ligne ajoutée à `INSTABLES.md`.
+- Reste `prevol-controles`, joué sur la tête qui porte ces lignes ; son verdict va au chef par message.

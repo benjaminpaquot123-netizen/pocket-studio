@@ -320,7 +320,7 @@ private fun SeparatedSongs(songs: List<Pair<String, String>>, cut: (String) -> U
         songs.forEach { (id, name) ->
             androidx.compose.material3.OutlinedButton(onClick = { cut(id) }, modifier = Modifier.fillMaxWidth().testTag("library_cut_$id")) {
                 Icon(Icons.Filled.ContentCut, contentDescription = null)
-                Text(" " + tr("Découper « %s »", name), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                Text(" " + tr("Découper « %s »", bareName(name)), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             }
         }
     }
@@ -458,7 +458,7 @@ internal fun MySoundEditor(s: com.pocketstudio.model.MySound, actions: LibraryAc
         ScaledAlertDialog(
             onDismissRequest = { deleting = false },
             title = { Text(tr("Supprimer ce son ?")) },
-            text = { Text(tr("« %s » quitte ta bibliothèque. Les projets qui l'utilisent gardent leur copie.", com.pocketstudio.model.DefaultNames.shownSample(s.name))) },
+            text = { Text(tr("« %s » quitte ta bibliothèque. Les projets qui l'utilisent gardent leur copie.", bareName(com.pocketstudio.model.DefaultNames.shownSample(s.name)))) },
             confirmButton = {
                 TextButton(onClick = { deleting = false; onDone(); actions.deleteMine(s.id) }, modifier = Modifier.testTag("library_mine_delete_confirm")) {
                     Text(tr("Supprimer"), color = Neon.RedText)

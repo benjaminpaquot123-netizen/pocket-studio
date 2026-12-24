@@ -73,7 +73,9 @@ fun SongImportSheet(
                     Choice(tr("Mon projet prend le tempo de %1\$s (%2\$s)", set.name, "%.0f BPM".format(info.bpm)), choice.takeTempo, "import_tempo_song") {
                         choice = choice.copy(takeTempo = true)
                     }
-                    Choice(tr("%1\$s se cale sur mon tempo (%2\$s)", set.name, "%.0f BPM".format(project.tempoBpm)), !choice.takeTempo, "import_tempo_mine") {
+                    val mine = "%.0f BPM".format(project.tempoBpm)
+                    // remix-125: a song too far from it is not fitted; the choice does not say it is.
+                    Choice(if (tooFarToFit(info, project)) tr("Mon projet garde son tempo (%s)", mine) else tr("%1\$s se cale sur mon tempo (%2\$s)", set.name, mine), !choice.takeTempo, "import_tempo_mine") {
                         choice = choice.copy(takeTempo = false)
                     }
                 }
@@ -166,14 +168,17 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     val info = set.info
     if (info.bpm <= 0) return emptyList()
     val notes = ArrayList<String>()
+    val far = !choice.takeTempo && tooFarToFit(info, project)
     if (tempoToChoose(info, project)) notes += if (choice.takeTempo) tr("Ton projet passera à %s.", bpmText(info.bpm))
+    else if (far) tr("Le tempo de ton morceau est trop loin de celui de la chanson pour la caler (de la moitié au double).")
     else tr("%1\$s suivra ton tempo (%2\$s), sans changer de hauteur.", set.name, bpmText(project.tempoBpm))
     val tempo = if (choice.takeTempo) info.bpm else project.tempoBpm
     if (tempo <= 0) return notes
     // What is heard, in sixteenths: the whole song from its first beat, or the passage asked for.
     val songBeats = (set.seconds - info.firstBeat).coerceAtLeast(0.0) * info.bpm / 60.0
     val beats = if (choice.place == SongPlace.Passage) minOf(choice.bars * 4.0, songBeats - choice.fromBar * 4.0) else songBeats
-    val steps = kotlin.math.ceil(beats * 4 - 1e-6).toLong()
+    // Not fitted, the song keeps its own speed: it takes more of the project's steps, or fewer.
+    val steps = kotlin.math.ceil(beats * 4 * (if (far) tempo / info.bpm else 1.0) - 1e-6).toLong()
     if (steps <= 0) return notes
     val longest = com.pocketstudio.model.SongPart.MAX_BARS.toLong() * project.stepsPerBar.coerceAtLeast(1)
     val projectSteps = if (project.song.isEmpty()) {
@@ -185,6 +190,9 @@ internal fun importNotes(set: StemSet, project: Project, choice: SongImport): Li
     if (over > 1) notes += tr("La fin de %1\$s sera coupée : elle dure %2\$s de plus que ton morceau.", set.name, clockOf(over * 15.0 / tempo))
     return notes
 }
+
+/** remix-125: the song is fitted from half to twice its speed (RhythmViewModel.stretchStems); past that it plays at its own. */
+private fun tooFarToFit(info: SongInfo, project: Project) = info.bpm > 0 && project.tempoBpm > 0 && info.bpm / project.tempoBpm !in 0.5..2.0
 
 /** DIALOG-51: the tempo is asked only when the song's differs from the project's, as both are written (« 113 BPM » twice is no choice). */
 private fun tempoToChoose(info: SongInfo, project: Project) = info.bpm > 0 && bpmText(info.bpm) != bpmText(project.tempoBpm)

@@ -224,6 +224,22 @@ class C18tN8MasterProTest {
         assertEquals(null, controller.live.value.error)
     }
 
+    /** While another reference is being read, the one before it is already out of the engine. */
+    @Test
+    fun theOneBeforeIsNotHeardWhileTheNextIsRead() {
+        NativeEngine.sink = sink
+        val first = import(song("low.wav", 100.0))
+        until("the first one installed") { sink.references.lastOrNull()?.isNaN() == false }
+        val withFirst = project.value
+        import(song("high.wav", 2_000.0))
+        until("the second one installed") { sink.references.last().let { !it.isNaN() && it == project.value.mixer.pro!!.referenceLufs } }
+        sink.references.clear()
+        project.value = withFirst
+        controller.attach()
+        until("$first again") { sink.references.lastOrNull()?.isNaN() == false }
+        assertTrue("the engine still held the second one while the first was read", sink.references.first().isNaN())
+    }
+
     /** The file named is gone: the project's older one never plays under its name. */
     @Test
     fun aReferenceGoneNeverPlaysAnotherFile() {

@@ -1,6 +1,6 @@
 # Relecture du lot C18T-58 (relecteur neuf)
 
-relu : c49a32ba826bdcf0eed281ca2398aea862ebd7e0
+relu : da768d0f2139e48f0d9e8217c6835feb7624fd46
 
 Lu : la fiche (7bb06313), la relecture précédente (sur 1ba5f61b), le diff `1ba5f61b..HEAD`, dans `MidiFile.kt` tout l'export, la fin de la lecture et `importInto`, les mêmes fonctions avant le lot (2050eff0), les trois classes de tests `C18t58*`, la décision, et le rapport dans sa version du dossier, pas encore commitée (sauf sa liste « fichiers: »).
 Je n'ai rien joué : ni gradle, ni self-test, ni garde. Tout ce qui suit est déduit du code, calculé à la main.
@@ -70,5 +70,7 @@ MidiFile.kt = `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt`
 - Constats 21, 22 et 23 : écrits dans les « Restes » du rapport (22 aussi dans la décision), non réparés. Constat 24 : rangé dans les « Gardes ajoutées ».
 - Constat 25 : garde transverse rejouée en entier sur le code relu : 48 classes, 754 tests, mêmes rouges hérités, code 1.
 - `scripts/bench/selftest.sh`, complet, sur e2dcfdcc : 391 verts, 0 rouge, 0 en quarantaine, 168 sautés, code 0.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de c49a32ba82 à da768d0f21. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-58-rapport.md`, `c18t-58.md`).
 
 Verdict : 0 bloquant, 0 grave

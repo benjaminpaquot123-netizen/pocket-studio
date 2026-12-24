@@ -144,6 +144,7 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
         stop()
         heard[set.id] = on
         if (!NativeEngine.isAvailable) return
+        NativeEngine.playPreview(false)  // whatever else is being listened to
         _preview.value = StemPreview(set.id, on, loading = true)
         previewJob = viewModelScope.launch {
             // A bundle loaded while the user moved on is closed, not leaked.
@@ -163,6 +164,7 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
             }
             previewStems = loaded
             NativeEngine.setPreviewStems(loaded)
+            slot = ++PreviewSlot.taken
             p.on.forEachIndexed { i, v -> NativeEngine.setPreviewParam(i, MUTE, if (v) 0f else 1f) }
             NativeEngine.playPreview(true)
             _preview.value = p.copy(loading = false, playing = true, frames = loaded.frames)
@@ -175,10 +177,14 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
         val old = previewStems
         previewStems = null
         _preview.value = null
-        if (NativeEngine.isAvailable) NativeEngine.playPreview(false)
+        // The page left, or its song started: a piece heard stops with its loop (its stop button leaves with the page).
+        PreviewSlot.piece?.invoke()
+        // C18-remix-140: nothing of this screen in the engine, so nothing to take out of it later: a piece may be there by then.
+        if (old == null) return
+        if (NativeEngine.isAvailable && slot == PreviewSlot.taken) NativeEngine.playPreview(false)
         // The engine fades the preview out over 5 ms: the stems leave once it is over, never in the same instant
         // (that cut the fade short, a click). A song started meanwhile stays in (letGo checks).
-        if (old != null) leaving += old
+        leaving += old
         main.removeCallbacks(letGo)
         main.postDelayed(letGo, FADE_OUT_MS)
     }
@@ -187,9 +193,12 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
     private val leaving = ArrayList<NativeStems>()
     private val letGo = Runnable { letGo() }
 
+    /** [PreviewSlot.taken] when this screen put its stems in the engine: another number since, and it holds a piece. */
+    private var slot = -1
+
     private fun letGo() {
         main.removeCallbacks(letGo)
-        if (previewStems == null && NativeEngine.isAvailable) NativeEngine.setPreviewStems(null)
+        if (leaving.isNotEmpty() && slot == PreviewSlot.taken && previewStems == null && NativeEngine.isAvailable) NativeEngine.setPreviewStems(null)
         leaving.forEach { it.close() }  // the engine keeps its own reference until it lets go
         leaving.clear()
     }
@@ -228,6 +237,16 @@ class RemixViewModel(app: Application) : AndroidViewModel(app) {
         stop()
         letGo()
     }
+}
+
+/**
+ * C18-remix-140: the engine has one preview player, for a song's stems (this screen) and for a piece ([StemBoardRouter]).
+ * [taken] counts who put a sound in it, so the one leaving never takes the next one's sound out; [piece] stops the
+ * piece being listened to, null when there is none. Main thread only.
+ */
+internal object PreviewSlot {
+    var taken = 0
+    var piece: (() -> Unit)? = null
 }
 
 /** Listening to a song's stems together; [on] says which ones sound. [position] -1 = stopped. */

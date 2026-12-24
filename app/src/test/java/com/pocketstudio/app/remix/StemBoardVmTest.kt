@@ -259,15 +259,19 @@ class StemBoardVmTest {
         assertTrue(vm.project.value.audioTracks.none { it.name == "Voix 1" })
     }
 
-    /** Lot D2: a stretch of the project's song « Dans le Live » goes in the remix column's first free brick. */
+    /**
+     * Lot D2: a stretch of the project's song « Dans le Live » goes in the remix column's first free brick. C18-remix-201,
+     * « Quand j'envoie un bout « Dans le Live », mon morceau continue de jouer ma chanson comme avant. »: bricks A
+     * and B play the song in the morceau, so it is brick C (it was A).
+     */
     @Test
     fun aStretchInTheLivesRemixColumn() {
         val vm = open()
         val set = withSong(vm)
         val depth = vm.session.undoDepth
         vm.stemBoard.send(StemSelection(set.id, 1, 0, 96_000), StemDestination.Live)
-        assertEquals("« Basse » est dans la case Remix de la brique A.", said(vm))
-        val cell = vm.project.value.remix.cell(0)!!
+        assertEquals("« Basse » est dans la case Remix de la brique C.", said(vm))
+        val cell = vm.project.value.remix.cell(2)!!
         assertEquals("Basse", cell.name)
         assertEquals(1, cell.bars)  // 2 s at 120 BPM
         assertEquals(120.0, cell.bpm, 0.0)

@@ -44,9 +44,9 @@ void ClipLauncher::fadeAway(Slot& s, int frames) {
 }
 
 void ClipLauncher::stopSlot(Slot& s) {
-    if (s.state == Playing && !s.oneShot) fadeAway(s, s.release);
-    // A hit stopped by « Tout couper » or its row: it fades out too (a hit tapped again plays again).
-    else if (s.state == Playing) fadeAway(s, s.release);
+    // Whatever its state says: a hit tapped again while it rang may wait for its line (or have none)
+    // and still sound. No voice: nothing to fade.
+    fadeAway(s, s.release);
     s.state = Off;
 }
 

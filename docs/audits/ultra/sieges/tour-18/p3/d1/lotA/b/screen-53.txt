@@ -1,0 +1,47 @@
+Écran 53 (588x1278)
+icône (dossier ouvert) ✓ « Trap » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 140 Tempo » @ 60,123
+icône (flèches en boucle) « Couplet en boucle mesure 4/8 » ▾ @ 287,123
+bouton « ? » @ 543,123
+bouton « ↺ Tout remettre à normal » @ 214,200
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 297,321
+bouton « Batterie ▸ » [état « fermé »] @ 84,450
+curseur [état « Normal », à 80 %, poignée @ 84,548] @ 84,631
+texte « Normal » @ 84,792
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 55,836
+bouton ▶ [coupé] @ 109,836
+texte « Acid 303 » @ 216,450
+curseur [état « Normal », à 80 %, poignée @ 216,548] @ 216,631
+texte « Normal » @ 216,792
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 190,836
+bouton ▶ [coupé] @ 241,836
+texte « Stabs » @ 339,450
+curseur [état « −10 », à 44 %, poignée @ 339,644] @ 339,631
+texte « −10 » @ 339,792
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 313,836
+bouton ▶ [coupé] @ 364,836
+texte « Lead » @ 462,450
+curseur [état « Normal », à 80 %, poignée @ 462,548] @ 462,631
+texte « Normal » @ 462,792
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 436,836
+bouton ▶ [coupé] @ 487,836
+bouton › @ 546,709
+bouton « ↓ La suite » @ 470,898
+bouton (boussole) « Guide  · Le kick (le « boum ») 37 % » ⌃ [état « replié »] @ 294,988
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ■ « le morceau » @ 291,1061
+texte « 140 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

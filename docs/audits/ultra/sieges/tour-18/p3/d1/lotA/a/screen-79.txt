@@ -1,0 +1,8 @@
+Écran 79 (1035x1243)
+texte « Mes fichiers » @ 292,327
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 517,491
+texte « Roue-libre-morceau- 20261224-051933.m4a » @ 348,669
+texte « Partager » @ 801,721
+icône ▶ @ 665,721
+texte « 24 déc. 2026 05:19 · 4,5 Mo » @ 381,777
+texte « Fermer » @ 815,911

@@ -1,0 +1,29 @@
+Écran 67 (1035x1243)
+dessin @ 518,36
+bouton ❚❚ « Break après · 8 mes. » [coupé] @ 287,84
+bouton (courbe qui monte) « Montée avant · 4 mes. » [coupé] @ 749,84
+bouton (courbe qui monte) « Montée avant · 8 mes. » @ 287,180
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 749,154
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 287,305
+bouton (drapeau) « Ajouter une fin » @ 749,305
+bouton + « Ajouter un Couplet » @ 287,404
+texte « Énergie : 3 » @ 162,489
+bouton « 1 · nappes » @ 181,568
+bouton « 2 · + basse » @ 437,568
+bouton « 3 · + batterie » [sélectionné] @ 719,568
+bouton « 4 · à fond » @ 176,649
+texte « Longueur » @ 152,728
+champ « mesures » contenu « 16 » @ 403,852
+icône ✕ @ 450,864
+icône − @ 98,852
+icône + @ 179,852
+texte « ×2 » @ 268,852
+texte « OK » [désactivé] @ 542,852
+texte « Partie » @ 117,976
+icône (crayon) « Renommer » @ 200,1059
+icône ↑ « Monter » @ 448,1059
+icône ↓ « Descendre » @ 696,1059
+icône (deux feuilles) « Dupliquer » @ 189,1139
+icône + « Insérer après » @ 482,1139
+icône (poubelle) « Retirer » @ 746,1139
+bouton (curseurs) « Ce qui joue » › [coupé] @ 518,1218

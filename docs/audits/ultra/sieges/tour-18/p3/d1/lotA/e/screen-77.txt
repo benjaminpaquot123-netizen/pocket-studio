@@ -1,0 +1,4 @@
+Écran 77 (1035x1243)
+texte « Loudness yang dirasakan (LUFS) » @ 416,525
+texte « Loudness seperti yang dirasakan telinga, diukur seperti cara Spotify atau YouTube. Sekitar −14: level streaming; makin dekat ke 0: makin keras. » @ 517,603
+texte « Oke, paham » @ 821,705

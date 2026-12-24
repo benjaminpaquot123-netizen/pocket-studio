@@ -1,0 +1,19 @@
+Écran 61 (588x1278)
+texte « साउंड बदलो » @ 113,38
+icône ▶ @ 474,56
+icône ✕ @ 546,56
+texte « पैड 14 (Shaker) के लिए » @ 146,82
+onglet ◎ « Kicks » @ 91,147
+onglet ○ « Snares » @ 255,147
+onglet (main) « Claps » @ 420,147
+onglet (points en rond) « Closed hi-hats » [coupé, sélectionné] @ 536,147
+titre « साउंड्स » @ 101,237
+champ (loupe) « साउंड ढूँढो (snare, conga, सायरन…) » contenu «  » @ 294,337
+bouton (neuf points) « इनबिल्ट साउंड 2 साउंड » › @ 294,472
+bouton (neuf points) « किट के बाकी साउंड 14 साउंड » › @ 294,590
+bouton (cotillons) « पार्टी 22 साउंड » › @ 294,708
+texte « किसी साउंड पर ☆ दबाओ, वो “फ़ेवरेट” में मिल जाएगा। » @ 293,791
+texte « सुनने के लिए किसी साउंड पर टैप करो, उसे पैड 14 (Shaker) पर लगाने के लिए “लगाओ”। » @ 294,857
+titre « साउंड पैक » @ 136,981
+bouton « ? » @ 207,981
+texte « लिस्ट लोड हो रही है… » @ 160,1039

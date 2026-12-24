@@ -1,0 +1,8 @@
+Écran 111 (588x1278)
+dessin @ 294,639
+dessin @ 294,756
+bouton « M4A · pour partager » [coupé, sélectionné] @ 247,818
+bouton « WAV · qualité max » @ 226,889
+bouton (trois points reliés) «   Partager » @ 294,986
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 263,1163
+bouton « ? » @ 527,1163

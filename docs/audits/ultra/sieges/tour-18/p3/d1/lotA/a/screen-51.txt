@@ -1,0 +1,50 @@
+Écran 51 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 197,42
+bouton « Pro » @ 428,42
+bouton « B » ▾ @ 512,42
+icône ↶ @ 590,42
+icône ↷ [désactivé] @ 662,42
+icône ● @ 734,42
+bouton ▶ « cette partie » @ 813,42
+bouton ▶ « le morceau » @ 911,42
+icône (trois points reliés) @ 990,42
+icône (flèches en boucle) « B en boucle mes. 1/1 » ▾ @ 431,144
+bouton « 174  BPM » @ 114,144
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 838,144
+bouton « ? » @ 990,144
+onglet « Batterie 16 pads » [coupé] @ 84,262
+onglet « Voix Micro » @ 239,262
+onglet « Remix Séparer » @ 435,262
+bouton « Basse neuro » ⋮ @ 709,262
+icône ♪ « Son » @ 946,262
+image ← @ 10,263
+image → @ 1024,263
+texte « Partie : B » @ 134,354
+image (flèches en boucle) @ 30,354
+texte « En boucle (⟳ Boucler). ▶ joue cette partie seule. » @ 455,408
+texte « 100 % » @ 120,483
+texte « Effacer » @ 352,483
+bouton « ? » @ 231,483
+texte « mes. » @ 84,556
+bouton « 1 » @ 559,556
+texte « La » @ 84,610
+texte « Sol♯ » @ 84,652
+texte « Sol » @ 84,694
+texte « Fa♯ » @ 84,736
+texte « Fa » @ 84,778
+texte « Mi » @ 84,820
+texte « Ré♯ » @ 84,862
+texte « Ré » @ 84,904
+texte « Do♯ » @ 84,946
+texte « Do2 » [coupé] @ 84,979
+dessin « Grille des notes : 4 notes » [coupé] @ 559,790
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

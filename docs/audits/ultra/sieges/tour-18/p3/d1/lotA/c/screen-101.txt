@@ -1,0 +1,14 @@
+Écran 101 (588x1278)
+dessin @ 294,50
+texte « Prêt à partager ? » @ 235,119
+icône ✕ @ 522,154
+bouton « ↓ La suite » @ 145,190
+champ « Nom » contenu « UK Garage » @ 294,307
+icône ✕ @ 522,319
+texte « 28 passages · 10 parties différentes » @ 224,617
+bouton ▶ «  Écouter » @ 428,721
+texte « 3:31 » @ 88,809
+texte « Volume : −8,0, le volume habituel de ton style » @ 158,945
+interrupteur « Renommer aussi le morceau » [non coché] @ 294,1123
+texte « Volume visé » @ 142,1233
+bouton « Streaming » @ 384,1233

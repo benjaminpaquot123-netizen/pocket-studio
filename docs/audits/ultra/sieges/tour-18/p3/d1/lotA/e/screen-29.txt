@@ -1,0 +1,62 @@
+Écran 29 (1035x1243)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 336,42
+texte « Pro » @ 700,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « bagian ini » @ 989,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 990,114
+bouton « ? » @ 136,195
+icône (étincelles) «  Efek pad » @ 417,196
+texte « Volume » @ 75,196
+texte « Geser fader untuk volume; sentuh nama trek untuk efek dan kurvanya. » @ 263,250
+texte « Drum » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 57,418
+bouton (casque) [état « mati »] @ 111,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0,0 » @ 84,740
+texte « Acid 303 » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 177,418
+bouton (casque) [état « mati »] @ 231,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0,0 » @ 204,740
+texte « Synth » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 297,418
+bouton (casque) [état « mati »] @ 351,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0,0 » @ 324,740
+bouton › « Lihat suaranya » @ 84,813
+image (courbe) @ 0,0
+texte « Kurva dan efek » [coupé] @ 181,911
+titre « OUTPUT MASTER » @ 684,208
+bouton « ? » @ 797,208
+texte « Volume: — » @ 771,254
+texte « Volume master » @ 738,327
+texte « 0,0 dB » @ 959,327
+curseur [état « 0,0 dB », à 80 %, poignée @ 900,393] @ 771,393
+texte « Tidak ada clipping: semua aman. » @ 771,454
+texte « Detail » @ 596,516
+texte « Target loudness » @ 630,586
+bouton « ? » @ 731,585
+bouton « Otomatis (gaya) · −9 LUFS » @ 708,655
+bouton « Klub · −8 LUFS » @ 650,736
+bouton « Streaming · −14 LUFS » @ 684,817
+bouton « Apple Music · −16 LUFS » @ 695,896
+bouton « Bebas » @ 905,896
+bouton (boussole) « Panduan  · Buat bagian kedua 30 % » ⌃ [état « diciutkan »] @ 517,955
+icône (dossier ouvert) « Lagu » @ 48,1027
+icône ↶ « Urungkan » @ 221,1027
+icône ↷ « Ulangi » [désactivé] @ 390,1027
+bouton ▶ « lagu » @ 557,1027
+texte « 120 Tempo » @ 730,1027
+icône (trois points reliés) « Bagikan » @ 904,1027
+onglet (ligne brisée et points) « Struktur » @ 99,1123
+onglet (touches de piano) « Suara » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Lainnya » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Catat » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode masukan » @ 385,1213

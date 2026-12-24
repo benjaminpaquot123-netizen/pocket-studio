@@ -1,0 +1,192 @@
+Écran 73 (588x1278)
+icône (dossier ouvert) ✓ « मेरा प्रोजेक्ट 1 » @ 147,42
+texte « प्रो » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « यह पार्ट » @ 543,42
+bouton « 120 BPM » @ 46,126
+bouton « ? » @ 543,126
+onglet « ड्रम्स 16 पैड्स » [sélectionné] @ 80,210
+onglet « वोकल्स माइक » @ 223,210
+onglet « रीमिक्स अलग करो » @ 372,210
+bouton « सिंथ » @ 500,210
+bouton + «  ट्रैक » [coupé] @ 560,211
+image → @ 577,211
+texte « पार्ट: A » @ 57,279
+bouton « किट: कस्टम » ▾ @ 121,340
+texte « पैड बजते हैं, खाने हिट्स रखते हैं। लॉन्ग प्रेस: साउंड बदलो। FX: पैड के अपने इफ़ेक्ट हैं। » [coupé] @ 403,350
+bouton ● «  मेरे पैड्स रिकॉर्ड करो » @ 128,459
+bouton (horloge et flèche) «  जो अभी बजाया, वो रखो » @ 459,459
+icône (chronomètre) «  1 » @ 293,459
+titre « स्टेप: सारे पैड » @ 150,583
+bouton « ? » @ 235,583
+bouton « सारे पैड » [sélectionné] @ 479,584
+texte « Kick » @ 96,649
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 163,648
+bouton [état « खाली »] @ 187,648
+bouton [état « खाली »] @ 211,648
+bouton [état « खाली »] @ 235,648
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 260,648
+bouton [état « खाली »] @ 285,648
+bouton [état « खाली »] @ 310,648
+bouton [état « खाली »] @ 335,648
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 360,648
+bouton [état « खाली »] @ 385,648
+bouton [état « खाली »] @ 410,648
+bouton [état « खाली »] @ 435,648
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 460,648
+bouton [état « खाली »] @ 485,648
+bouton [état « खाली »] @ 510,648
+bouton [état « खाली »] @ 535,648
+texte « Kick 2 » @ 96,685
+bouton [état « खाली »] @ 163,684
+bouton [état « खाली »] @ 187,684
+bouton [état « खाली »] @ 211,684
+bouton [état « खाली »] @ 235,684
+bouton [état « खाली »] @ 260,684
+bouton [état « खाली »] @ 285,684
+bouton [état « खाली »] @ 310,684
+bouton [état « खाली »] @ 335,684
+bouton [état « खाली »] @ 360,684
+bouton [état « खाली »] @ 385,684
+bouton [état « खाली »] @ 410,684
+bouton [état « खाली »] @ 435,684
+bouton [état « खाली »] @ 460,684
+bouton [état « खाली »] @ 485,684
+bouton [état « खाली »] @ 510,684
+bouton [état « खाली »] @ 535,684
+texte « Snare » @ 96,721
+bouton [état « खाली »] @ 163,720
+bouton [état « खाली »] @ 187,720
+bouton [état « खाली »] @ 211,720
+bouton [état « खाली »] @ 235,720
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 260,720
+bouton [état « खाली »] @ 285,720
+bouton [état « खाली »] @ 310,720
+bouton [état « खाली »] @ 335,720
+bouton [état « खाली »] @ 360,720
+bouton [état « खाली »] @ 385,720
+bouton [état « खाली »] @ 410,720
+bouton [état « खाली »] @ 435,720
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 460,720
+bouton [état « खाली »] @ 485,720
+bouton [état « खाली »] @ 510,720
+bouton [état « खाली »] @ 535,720
+texte « Snare 2 » @ 96,757
+bouton [état « खाली »] @ 163,756
+bouton [état « खाली »] @ 187,756
+bouton [état « खाली »] @ 211,756
+bouton [état « खाली »] @ 235,756
+bouton [état « खाली »] @ 260,756
+bouton [état « खाली »] @ 285,756
+bouton [état « खाली »] @ 310,756
+bouton [état « खाली »] @ 335,756
+bouton [état « खाली »] @ 360,756
+bouton [état « खाली »] @ 385,756
+bouton [état « खाली »] @ 410,756
+bouton [état « खाली »] @ 435,756
+bouton [état « खाली »] @ 460,756
+bouton [état « खाली »] @ 485,756
+bouton [état « खाली »] @ 510,756
+bouton [état « खाली »] @ 535,756
+texte « Clap » @ 96,793
+bouton [état « खाली »] @ 163,792
+bouton [état « खाली »] @ 187,792
+bouton [état « खाली »] @ 211,792
+bouton [état « खाली »] @ 235,792
+bouton [état « खाली »] @ 260,792
+bouton [état « खाली »] @ 285,792
+bouton [état « खाली »] @ 310,792
+bouton [état « खाली »] @ 335,792
+bouton [état « खाली »] @ 360,792
+bouton [état « खाली »] @ 385,792
+bouton [état « खाली »] @ 410,792
+bouton [état « खाली »] @ 435,792
+bouton [état « खाली »] @ 460,792
+bouton [état « खाली »] @ 485,792
+bouton [état « खाली »] @ 510,792
+bouton [état « खाली »] @ 535,792
+texte « Hi-hat » @ 96,829
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 163,828
+bouton [état « खाली »] @ 187,828
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 211,828
+bouton [état « खाली »] @ 235,828
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 260,828
+bouton [état « खाली »] @ 285,828
+bouton [sélectionné, état « हिट, ज़ोर 100 % »] @ 310,828
+bouton [état « खाली »] @ 335,828
+bouton [état « खाली »] @ 360,828
+bouton [état « खाली »] @ 385,828
+bouton [état « खाली »] @ 410,828
+bouton [état « खाली »] @ 435,828
+bouton [état « खाली »] @ 460,828
+bouton [état « खाली »] @ 485,828
+bouton [état « खाली »] @ 510,828
+bouton [état « खाली »] @ 535,828
+texte « Open hi-hat » @ 96,865
+bouton [état « खाली »] @ 163,864
+bouton [état « खाली »] @ 187,864
+bouton [état « खाली »] @ 211,864
+bouton [état « खाली »] @ 235,864
+bouton [état « खाली »] @ 260,864
+bouton [état « खाली »] @ 285,864
+bouton [état « खाली »] @ 310,864
+bouton [état « खाली »] @ 335,864
+bouton [état « खाली »] @ 360,864
+bouton [état « खाली »] @ 385,864
+bouton [état « खाली »] @ 410,864
+bouton [état « खाली »] @ 435,864
+bouton [état « खाली »] @ 460,864
+bouton [état « खाली »] @ 485,864
+bouton [état « खाली »] @ 510,864
+bouton [état « खाली »] @ 535,864
+texte « Low tom » @ 96,901
+bouton [état « खाली »] @ 163,900
+bouton [état « खाली »] @ 187,900
+bouton [état « खाली »] @ 211,900
+bouton [état « खाली »] @ 235,900
+bouton [état « खाली »] @ 260,900
+bouton [état « खाली »] @ 285,900
+bouton [état « खाली »] @ 310,900
+bouton [état « खाली »] @ 335,900
+bouton [état « खाली »] @ 360,900
+bouton [état « खाली »] @ 385,900
+bouton [état « खाली »] @ 410,900
+bouton [état « खाली »] @ 435,900
+bouton [état « खाली »] @ 460,900
+bouton [état « खाली »] @ 485,900
+bouton [état « खाली »] @ 510,900
+bouton [état « खाली »] @ 535,900
+texte « Mid tom » [coupé] @ 96,934
+bouton [coupé, état « खाली »] @ 163,934
+bouton [coupé, état « खाली »] @ 187,934
+bouton [coupé, état « खाली »] @ 211,934
+bouton [coupé, état « खाली »] @ 235,934
+bouton [coupé, état « खाली »] @ 260,934
+bouton [coupé, état « खाली »] @ 285,934
+bouton [coupé, état « खाली »] @ 310,934
+bouton [coupé, état « खाली »] @ 335,934
+bouton [coupé, état « खाली »] @ 360,934
+bouton [coupé, état « खाली »] @ 385,934
+bouton [coupé, état « खाली »] @ 410,934
+bouton [coupé, état « खाली »] @ 435,934
+bouton [coupé, état « खाली »] @ 460,934
+bouton [coupé, état « खाली »] @ 485,934
+bouton [coupé, état « खाली »] @ 510,934
+bouton [coupé, état « खाली »] @ 535,934
+bouton (boussole) « गाइड  · एक बेस जोड़ो 19 % » ⌃ [état « समेटा हुआ »] @ 294,984
+icône (dossier ouvert) « गाने » @ 48,1059
+icône ↶ « पूर्ववत करो » @ 149,1059
+icône ↷ « फिर से करो » [désactivé] @ 250,1059
+bouton ▶ « गाना » @ 346,1059
+texte « 120 टेम्पो » @ 441,1059
+icône (trois points reliés) « शेयर करो » @ 535,1059
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » [sélectionné] @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 358,1248
+texte « ✎  नोट करो » @ 455,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 161,1248

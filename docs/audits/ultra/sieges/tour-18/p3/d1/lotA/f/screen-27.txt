@@ -1,0 +1,56 @@
+Écran 27 (588x1278)
+icône (dossier ouvert) ✓ « मेरा प्रोजेक्ट 1 » @ 147,42
+texte « प्रो » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « यह पार्ट » @ 543,42
+bouton « 120 BPM » @ 46,126
+bouton « ? » @ 543,126
+onglet « ड्रम्स 16 पैड्स » [sélectionné] @ 80,210
+onglet « वोकल्स माइक » @ 223,210
+onglet « रीमिक्स अलग करो » @ 372,210
+bouton « सिंथ » @ 500,210
+bouton + «  ट्रैक » [coupé] @ 560,211
+image → @ 577,211
+texte « पार्ट: A » @ 57,279
+bouton « हिट्स » [sélectionné] @ 96,338
+bouton « रोल्स » @ 209,338
+bouton « पैन » @ 309,338
+bouton « पिच » @ 403,338
+bouton « वेलोसिटी » [coupé] @ 501,338
+texte « सब » @ 116,422
+texte « 1/2 » @ 191,422
+texte « 1/4 » @ 266,422
+texte « ⇠ » [désactivé] @ 405,422
+texte « ⇢ » [désactivé] @ 480,422
+texte « भरो » @ 59,422
+texte « शिफ़्ट » @ 340,422
+texte « मिटाओ » [désactivé] @ 95,494
+texte « हिट जोड़ने के लिए खाने पर टैप करो, कई पेंट करने के लिए उँगली स्लाइड करो। हिट पर लॉन्ग प्रेस: ज़ोर और रोल्स (×2 से ×8)। » @ 294,596
+texte « लंबाई » @ 69,698
+bouton « 1 बार » [sélectionné] @ 159,698
+bouton « 2 » @ 257,698
+bouton « 3 » @ 338,698
+bouton « 4 » @ 419,698
+texte « ये पैड इस पर लूप करता है » @ 173,766
+texte « − » @ 85,826
+texte « 16 स्टेप » @ 173,826
+texte « + » [désactivé] @ 261,826
+titre « पैड का साउंड » [coupé] @ 151,935
+bouton « ? » [coupé] @ 238,935
+bouton (boussole) « गाइड  · एक बेस जोड़ो 16 % » ⌃ [état « समेटा हुआ »] @ 294,984
+icône (dossier ouvert) « गाने » @ 48,1059
+icône ↶ « पूर्ववत करो » @ 149,1059
+icône ↷ « फिर से करो » [désactivé] @ 250,1059
+bouton ▶ « गाना » @ 346,1059
+texte « 120 टेम्पो » @ 441,1059
+icône (trois points reliés) « शेयर करो » @ 535,1059
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » [sélectionné] @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 358,1248
+texte « ✎  नोट करो » @ 455,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 161,1248

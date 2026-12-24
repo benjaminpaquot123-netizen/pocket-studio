@@ -1,0 +1,16 @@
+Écran 74 (588x1278)
+dessin @ 294,50
+texte « 28 passages · 10 parties différentes » [coupé] @ 224,189
+bouton ▶ «  Écouter » @ 428,173
+texte « 3:31 » @ 88,261
+texte « Volume : −8,0, le volume habituel de ton style » @ 158,397
+interrupteur « Renommer aussi le morceau » [non coché] @ 294,575
+texte « Volume visé » @ 142,685
+bouton « Streaming » @ 384,685
+bouton « Club » @ 98,766
+bouton « Auto (style) » [sélectionné] @ 313,766
+bouton « Désactivée » @ 160,847
+bouton « ? » @ 330,847
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 294,985
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 294,1155
+bouton (notes sur une pile) › « Enregistrer autrement Piste par piste, MIDI, FLAC… (passe en mode Pro) » [coupé] @ 263,1259

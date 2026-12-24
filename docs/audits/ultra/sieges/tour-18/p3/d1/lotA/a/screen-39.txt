@@ -1,0 +1,48 @@
+Écran 39 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 » @ 196,42
+bouton « Pro » @ 425,42
+bouton « A » ▾ @ 510,42
+icône ↶ @ 590,42
+icône ↷ [désactivé] @ 662,42
+icône ● @ 734,42
+bouton ■ « cette partie » @ 813,42
+bouton ■ « le morceau » @ 911,42
+icône (trois points reliés) @ 990,42
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 418,144
+bouton « 174  BPM » @ 114,144
+bouton « ? » @ 990,144
+onglet « Batterie 16 pads » [coupé] @ 84,262
+onglet « Voix Micro » @ 239,262
+onglet « Remix Séparer » @ 435,262
+bouton « Basse neuro » ⋮ @ 709,262
+icône ♪ « Son » @ 946,262
+image ← @ 10,263
+image → @ 1024,263
+texte « Partie : A » @ 106,354
+texte « 100 % » @ 120,431
+texte « Effacer » @ 352,431
+bouton « ? » @ 231,431
+texte « mes. » @ 84,504
+bouton « 1 » @ 559,504
+texte « La » @ 84,558
+texte « Sol♯ » @ 84,600
+texte « Sol » @ 84,642
+texte « Fa♯ » @ 84,684
+texte « Fa » @ 84,726
+texte « Mi » @ 84,768
+texte « Ré♯ » @ 84,810
+texte « Ré » @ 84,852
+texte « Do♯ » @ 84,894
+texte « Do2 » @ 84,936
+texte « Si » [coupé] @ 84,974
+dessin « Grille des notes : 3 notes » [coupé] @ 559,764
+bouton (boussole) « Guide  · La durée et la grille de 8 mesures 6 % » ⌃ [état « replié »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

@@ -1,0 +1,43 @@
+Écran 12 (1035x1243)
+dessin @ 518,36
+texte « Synth » @ 478,108
+texte « Tutup » @ 925,108
+bouton « Senyap » @ 125,189
+bouton « Solo » @ 248,189
+texte « Volume » @ 477,258
+texte « +0,0 dB » @ 933,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 788,327] @ 518,327
+texte « Pan » @ 83,400
+bouton « ? » @ 125,399
+texte « Tengah » @ 936,399
+curseur [état « Tengah », à 50 %, poignée @ 518,472] @ 518,472
+bouton (barres de son) «  Yang sedang main » @ 287,559
+bouton (courbe) «  Kurva » @ 749,559
+texte « Efek » @ 84,625
+texte « Efek terpasang: 0 dari 8 » @ 184,670
+texte « Belum ada: tambah efek, atau sentuh nuansa siap pakai. » @ 318,704
+bouton + «   Tambah efek » @ 518,760
+texte « Nuansa siap pakai » @ 157,833
+bouton « ? » @ 273,832
+bouton « Untuk: Synth » [sélectionné] @ 153,902
+bouton ★ « Favorit » @ 324,902
+bouton « Ambience » @ 481,902
+bouton « Warna » @ 624,902
+bouton « Kotor » @ 743,902
+bouton « Gerak » @ 860,902
+bouton « Ritme » [coupé] @ 949,902
+bouton « Acid » @ 173,986
+bouton « Techno » @ 293,986
+bouton « DnB » @ 411,986
+bouton « Dubstep » @ 533,986
+bouton « House » @ 668,986
+bouton « Lo-fi » @ 784,986
+texte « Gaya: » @ 89,986
+bouton « Lead yang menjerit » @ 184,1070
+bouton « Lebar dan hidup » @ 422,1070
+bouton « Dub dalam » @ 618,1070
+bouton « Mimpi » @ 763,1070
+bouton « Distorsi » @ 893,1070
+bouton « Jauh » @ 112,1142
+bouton « Tanpa efek » [sélectionné] @ 252,1142
+texte « Suara apa adanya: tanpa efek, makro diam. » @ 518,1216

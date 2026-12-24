@@ -1,0 +1,16 @@
+Écran 2 (1035x1243)
+texte « Nouveau morceau » @ 553,48
+icône ← @ 54,48
+texte « Un style en une touche » @ 424,153
+image ♪ @ 81,210
+texte « Touche un style : un morceau complet, prêt à écouter. » @ 567,243
+bouton « Techno » @ 136,347
+bouton « House » @ 328,347
+bouton « Trap » @ 493,347
+bouton « Pop » @ 634,347
+bouton « Lo-fi hip-hop » @ 192,431
+bouton « Dubstep » @ 458,431
+bouton (éclair) « Fais-moi un morceau Choisis un style : l'appli fait le morceau, le Guide t'aide à le finir. » → @ 517,616
+texte « Nom du morceau : celui du style, ou « Mon projet 1 »  ✎ » @ 517,817
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » → @ 517,1017
+bouton « ↓ 3 autres » @ 868,1177

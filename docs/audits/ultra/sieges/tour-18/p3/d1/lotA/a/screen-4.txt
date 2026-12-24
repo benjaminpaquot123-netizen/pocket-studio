@@ -1,0 +1,18 @@
+Écran 4 (1035x1243)
+texte « Sans style » @ 237,48
+texte « Techno » @ 237,120
+texte « Techno de Detroit » @ 237,192
+texte « Acid techno » @ 237,264
+texte « Hard techno » @ 237,336
+texte « Techno industrielle » @ 237,408
+texte « Rétro techno » @ 237,480
+texte « Acidcore » @ 237,552
+texte « Trance » @ 237,624
+texte « House » @ 237,696
+texte « Deep house » @ 237,768
+texte « Tech house » @ 237,840
+texte « Acid house » @ 237,912
+texte « UK Garage » @ 237,984
+texte « Drum & bass » @ 237,1056
+texte « Jump up DnB » @ 237,1128
+texte « Dubstep » @ 237,1197

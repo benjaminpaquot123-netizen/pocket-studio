@@ -1,0 +1,22 @@
+padlive
+dialogue:effects_box_3
+dialogue:padlive_settings
+padlive_party
+dialogue:« Enregistrer ce que je joue »
+dialogue:perf_share
+dialogue:padlive_take_sheet
+live_grid/tab_Live
+live_grid
+live_pads_full
+live_screen
+live_screen/tab_Live
+plus/tab_Plus
+settings/tab_Plus
+help_page/tab_Plus
+tab_Structure
+session/tab_Structure
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Live-bo »
+dialogue:share_bilan
+dialogue:my_exports

@@ -1,0 +1,67 @@
+Écran 45 (588x1278)
+icône (dossier ouvert) ✓ « मेरा प्रोजेक्ट 1 » @ 147,42
+texte « प्रो » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « यह पार्ट » @ 543,42
+bouton « 120 BPM » @ 46,126
+bouton « ? » @ 543,126
+onglet « ड्रम्स 16 पैड्स » [sélectionné] @ 80,210
+onglet « वोकल्स माइक » @ 223,210
+onglet « रीमिक्स अलग करो » @ 372,210
+bouton « सिंथ » @ 500,210
+bouton + «  ट्रैक » [coupé] @ 560,211
+image → @ 577,211
+texte « पार्ट: A » @ 57,279
+bouton « किट: Drum & bass » ▾ @ 173,354
+texte « पैड बजते हैं, खाने हिट्स रखते हैं। लॉन्ग प्रेस: साउंड बदलो। FX: पैड के अपने इफ़ेक्ट हैं। » [coupé] @ 455,367
+bouton ● «  मेरे पैड्स रिकॉर्ड करो » @ 128,493
+bouton (horloge et flèche) «  जो अभी बजाया, वो रखो » @ 459,493
+icône (chronomètre) «  1 » @ 293,493
+titre « स्टेप: SHAKER » @ 167,617
+bouton « ? » @ 269,617
+bouton « सारे पैड » @ 479,618
+texte « 1 » [état « हिट, ज़ोर 100 % »] @ 70,701
+dessin « Shaker, स्टेप 2 » [état « खाली »] @ 133,701
+dessin « Shaker, स्टेप 3 » [état « हिट, ज़ोर 30 % »] @ 197,702
+dessin « Shaker, स्टेप 4 » [état « खाली »] @ 261,702
+texte « 2 » [état « हिट, ज़ोर 100 % »] @ 325,702
+dessin « Shaker, स्टेप 6 » [état « खाली »] @ 389,702
+dessin « Shaker, स्टेप 7 » [état « हिट, ज़ोर 100 % »] @ 453,702
+dessin « Shaker, स्टेप 8 » [état « खाली »] @ 517,702
+texte « 3 » [état « हिट, ज़ोर 100 % »] @ 70,780
+dessin « Shaker, स्टेप 10 » [état « खाली »] @ 133,780
+dessin « Shaker, स्टेप 11 » [état « हिट, ज़ोर 100 % »] @ 197,781
+dessin « Shaker, स्टेप 12 » [état « खाली »] @ 261,781
+texte « 4 » [état « हिट, ज़ोर 100 % »] @ 325,781
+dessin « Shaker, स्टेप 14 » [état « खाली »] @ 389,781
+dessin « Shaker, स्टेप 15 » [état « हिट, ज़ोर 100 % »] @ 453,781
+dessin « Shaker, स्टेप 16 » [état « खाली »] @ 517,781
+bouton « हिट्स » @ 96,866
+bouton « रोल्स » @ 209,866
+bouton « पैन » @ 309,866
+bouton « पिच » @ 403,866
+bouton « वेलोसिटी » [coupé, sélectionné] @ 501,866
+texte « भरो » [coupé] @ 59,940
+texte « सब » [coupé] @ 116,934
+texte « 1/2 » [coupé] @ 191,934
+texte « 1/4 » [coupé] @ 266,934
+texte « शिफ़्ट » [coupé] @ 340,940
+texte « ⇠ » [coupé] @ 405,934
+texte « ⇢ » [coupé] @ 480,934
+bouton (boussole) « गाइड  · एक बेस जोड़ो 16 % » ⌃ [état « समेटा हुआ »] @ 294,984
+icône (dossier ouvert) « गाने » @ 48,1059
+icône ↶ « पूर्ववत करो » @ 149,1059
+icône ↷ « फिर से करो » [désactivé] @ 250,1059
+bouton ▶ « गाना » @ 346,1059
+texte « 120 टेम्पो » @ 441,1059
+icône (trois points reliés) « शेयर करो » @ 535,1059
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 54,1158
+onglet (touches de piano) « साउंड्स » [sélectionné] @ 174,1158
+onglet (curseurs) « मिक्स » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « और » @ 534,1158
+texte « ●  REC » @ 358,1248
+texte « ✎  नोट करो » @ 455,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 161,1248

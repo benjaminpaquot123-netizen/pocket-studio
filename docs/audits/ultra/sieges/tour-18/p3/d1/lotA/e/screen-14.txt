@@ -1,0 +1,35 @@
+Écran 14 (1035x1243)
+dessin @ 518,36
+texte « Synth » @ 478,108
+texte « Tutup » @ 925,108
+texte « Suara apa adanya: tanpa efek, makro diam. » @ 518,186
+texte « Tahan jarimu di satu nuansa untuk mendengarnya; lepas, suaramu kembali. » @ 405,238
+bouton « ? » @ 285,285
+texte « Pad XY, atas-bawah: » @ 158,285
+bouton « Ruang » [sélectionné] @ 119,355
+bouton « Kotor » @ 238,355
+bouton « Gerak » @ 355,355
+texte « ↑ Jauh » @ 518,415
+texte « ← Gelap » @ 266,700
+texte « ↓ Kering » @ 517,700
+texte « Cerah → » @ 769,700
+texte « Geser jarimu untuk mengacak suara secara live. Ketuk dua kali: kembali ke suara awal. » @ 456,737
+curseur [état « Netral », à 50 %, poignée @ 176,802] @ 176,802
+texte « Warna » @ 176,859
+texte « Netral » @ 176,887
+curseur [état « 0 », à 0 %, poignée @ 386,802] @ 404,802
+texte « Kotor » @ 404,859
+texte « 0 » @ 404,887
+curseur [état « 0 », à 0 %, poignée @ 614,802] @ 632,802
+texte « Gerak » @ 632,859
+texte « 0 » @ 632,887
+curseur [état « 0 », à 0 %, poignée @ 842,802] @ 860,802
+texte « Ruang » @ 860,859
+texte « 0 » @ 860,887
+texte « Reverb dan echo bersama » @ 195,928
+texte « Send reverb » @ 500,973
+texte « 0% » @ 956,973
+curseur [état « 0% », à 0 %, poignée @ 68,1039] @ 518,1039
+texte « Send echo » @ 500,1105
+texte « 0% » @ 956,1105
+curseur [état « 0% », à 0 %, poignée @ 68,1171] @ 518,1171

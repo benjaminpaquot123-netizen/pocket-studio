@@ -1,0 +1,7 @@
+Écran 90 (588x1278)
+texte « Partager la vidéo · UK-Garage-video-20261224-051927.mp4 » @ 294,460
+bouton « WhatsApp » @ 294,565
+bouton « Messages » @ 294,637
+bouton « Gmail » @ 294,709
+bouton « Drive » @ 294,781
+bouton « Files » @ 294,853

@@ -1,0 +1,42 @@
+Écran 49 (588x1278)
+icône (dossier ouvert) ✓ « Live Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 124  BPM » @ 73,114
+bouton « ? » @ 543,114
+bouton ← « Plus  · Réglages » @ 294,180
+texte « Taille de l'interface » @ 136,247
+bouton « 85 % » @ 93,310
+bouton « 100 % » [sélectionné] @ 209,310
+bouton « 115 % » @ 328,310
+bouton « 130 % » @ 447,310
+texte « Noms des notes » @ 122,373
+bouton « Do Ré Mi » [sélectionné] @ 111,436
+bouton « C D E » @ 241,436
+titre « TOUCHER » @ 115,556
+texte « Vibrations » @ 99,604
+bouton [allumé] @ 507,631
+texte « Une petite vibration sur les pads et les appuis longs. » @ 255,649
+texte « Battre la mesure en Live » @ 179,706
+bouton @ 507,733
+texte « Une petite vibration à chaque temps pendant que la page Live joue. » @ 255,751
+texte « Écran toujours allumé pendant la lecture » @ 255,826
+bouton [allumé] @ 507,853
+texte « L'écran ne s'éteint pas tant que la musique joue. » @ 255,889
+bouton (boussole) « Guide  · Pose un rythme 5 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 124 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » [sélectionné] @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

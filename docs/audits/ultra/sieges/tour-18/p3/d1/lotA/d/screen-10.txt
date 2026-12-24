@@ -1,0 +1,27 @@
+Écran 10 (588x1278)
+dessin @ 294,36
+texte « Pad A16 : « Go! » » @ 157,93
+texte « Quand je touche le pad » @ 142,154
+bouton « ? » @ 281,153
+bouton « Coup : il joue une fois » [sélectionné] @ 159,229
+bouton « Boucle : un toucher lance, un autre arrête » @ 259,313
+bouton « Tenir : il joue tant que j'appuie » @ 203,397
+texte « Un seul à la fois » @ 105,473
+bouton « ? » @ 208,472
+texte « Les pads d'un même groupe se coupent entre eux (charley ouvert et fermé). » @ 294,542
+bouton « Aucun » [sélectionné] @ 82,626
+bouton « Groupe 1 » @ 221,626
+bouton « Groupe 2 » @ 374,626
+bouton « Groupe 3 » @ 95,710
+bouton « Groupe 4 » @ 251,710
+texte « Volume » @ 63,779
+curseur [état « 100 % », à 50 %, poignée @ 294,848] @ 294,848
+bouton « − » @ 271,938
+bouton « + » @ 520,938
+texte « Hauteur » @ 120,938
+texte « +1 demi-ton » @ 396,938
+bouton « À l'envers » @ 100,1028
+texte « Attaque : nette » @ 99,1104
+bouton « ? » @ 195,1103
+curseur [état « nette », à 0 %, poignée @ 30,1179] @ 294,1179
+texte « Fin : nette » @ 75,1248

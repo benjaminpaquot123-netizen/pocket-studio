@@ -1,0 +1,7 @@
+Écran 54 (1035x1243)
+texte « Bagikan file · Beat-pertamaku-03-synth-20261224-052205.wav · 8 » @ 517,442
+bouton « WhatsApp » @ 517,509
+bouton « Messages » @ 517,581
+bouton « Gmail » @ 517,653
+bouton « Drive » @ 517,725
+bouton « Files » @ 517,797

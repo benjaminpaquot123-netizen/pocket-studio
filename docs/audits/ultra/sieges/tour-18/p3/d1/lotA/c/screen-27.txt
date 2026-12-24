@@ -1,0 +1,47 @@
+Écran 27 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 132 Tempo » @ 83,144
+texte « Refrain 2 mesure 34/108 » @ 315,144
+bouton « ? » @ 543,144
+icône ▶ [coupé] @ 78,214
+texte « A · Intro 8 mes.  ·  Voir les bouts (2) » [coupé] @ 258,229
+icône ⌄ [coupé] @ 438,208
+icône ⋮ [coupé] @ 510,208
+texte « B · Couplet 8 mes. » @ 330,317
+icône ▶ @ 78,317
+icône − [désactivé] @ 306,403
+texte « × 1 » @ 372,390
+icône + @ 438,403
+icône ⋮ @ 510,403
+texte « E · Pré-refrain 8 mes.  ·  Voir les bouts (2) » @ 258,523
+icône ▶ @ 78,523
+icône ⌄ @ 438,523
+icône ⋮ @ 510,523
+texte « C · Refrain 16 mes.  ·  Voir les bouts (5)  ·  joue » @ 258,704
+icône ▶ @ 78,704
+icône ⌄ @ 438,704
+icône ⋮ @ 510,704
+icône ▶ @ 78,863
+texte « H · Post-refrain 4 mes. » @ 330,863
+texte « × 1 » [coupé] @ 372,920
+icône − [désactivé, coupé] @ 306,923
+icône + [coupé] @ 438,923
+icône ⋮ [coupé] @ 510,923
+bouton (boussole) « Guide  · Change un son 24 % » ⌃ [état « replié »] @ 294,963
+icône ■ « le morceau » @ 304,1049
+texte « 132 Tempo » @ 435,1048
+icône ↶ « Annuler » [désactivé] @ 64,1049
+image ↷ @ 173,1031
+icône ⋮ « Plus » @ 534,1049
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

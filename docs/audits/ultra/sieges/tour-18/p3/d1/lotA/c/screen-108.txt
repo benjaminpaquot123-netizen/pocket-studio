@@ -1,0 +1,10 @@
+Écran 108 (588x1278)
+texte « C'est prêt » @ 162,260
+texte « UK-Garage-morceau-streaming-20261224-052909.m4a, une copie est aussi dans Musique › BenStudio. » @ 294,432
+texte « Durée : 3 min 31 s » @ 195,576
+texte « Niveau : à la cible (Streaming) » @ 294,660
+texte « Volume · −14,0 » @ 167,744
+texte « Pas de saturation. » @ 197,802
+texte « Fichier M4A : léger, lu par tous les appareils. » @ 294,886
+texte « Voir mes fichiers » @ 266,1014
+texte « OK » @ 504,1014

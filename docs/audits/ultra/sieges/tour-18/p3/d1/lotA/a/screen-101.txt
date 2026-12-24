@@ -1,0 +1,34 @@
+Écran 101 (1035x1243)
+icône (dossier ouvert) ✓ « Roue libre » @ 324,42
+bouton « Pro » @ 681,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+icône « B mes. 2/18 » ▾ @ 345,144
+bouton « 174  BPM » @ 114,144
+bouton (flèches en boucle) [état « désactivé »] @ 909,144
+bouton « ? » @ 990,144
+bouton ← « Plus  · Aide » @ 517,240
+bouton « Revoir la visite rapide » @ 517,312
+bouton « Ouvrir le Guide de mon morceau » @ 517,400
+bouton (notes sur une pile) «   Les mots de la musique, à écouter » @ 517,492
+texte « Le « ? » au bout du bandeau sous la barre du haut étiquette l'écran : un toucher pour voir, un autre pour cacher. » @ 517,622
+texte « Partout dans l'appli, le petit « ? » à côté d'un mot l'explique aussi. » @ 517,764
+texte « Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ». » [coupé] @ 517,858
+bouton (boussole) « Guide  · Pour où : téléphone, streaming ou club ? 13 % » ⌃ [état « replié »] @ 517,924
+icône ▶ « le morceau » @ 601,1012
+texte « 174 Tempo » @ 779,1011
+icône ↶ « Annuler » @ 268,1011
+icône ↷ « Rétablir » [désactivé] @ 421,1011
+icône (trois points reliés) « Partager » @ 936,1011
+icône (dossier ouvert) « Morceaux » @ 90,1011
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » [sélectionné] @ 936,1123
+texte « ●  REC » @ 761,1213
+texte « ✎  Noter » @ 884,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 359,1213

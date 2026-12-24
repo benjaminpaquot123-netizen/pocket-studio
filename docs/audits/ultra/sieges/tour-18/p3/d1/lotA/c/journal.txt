@@ -1,0 +1,675 @@
+#0 SIEGE lang=fr device=phone font=200 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=left amenee=-
+#0 PREMIER ECRAN reel_s=13.2 simule_s=2.4 jvm_s=26.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 3a734d6204 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 802
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 0b9d317f08 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 691
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE c7246891b9 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1143
+#3 DOIGT wizard_family_House « House »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 883427201b | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 294 1100 294 300
+#4 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=4 target="rien (texte « Ce morceau sera en mode Simple. »)" found=non covered_by=- bounds=- why=hors-de-portee at=294,300 more="main d'une main, la gauche, écran 588x1278"
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3bd9aefc96 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 200 1150 200 600
+#5 DOIGT wizard_family_House « House »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 8a05cf9427 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « La house classique, née à Chicago : un piano joyeux, un kick sur chaque temps et un « tchi » entre les coups. » ellipsized (« … »)
+#6 LAYOUT CUT « Pour l'idée : MK & Dom Dolla – Rhyme Dust (2023) » ellipsized (« … »)
+#6 LAYOUT CUT « Deep house » ellipsized (« … »)
+#6 LAYOUT CUT « La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. » ellipsized (« … »)
+#6 LAYOUT CUT « Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#6 LAYOUT CUT « Tech house » ellipsized (« … »)
+#6 LAYOUT CUT « La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. » ellipsized (« … »)
+#6 > glisse 200 1200 200 500
+#6 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=6 target="wizard_family_Techno « Techno »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,500 more="main d'une main, la gauche, écran 588x1278"
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE f39377d327 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 200 1210 200 620
+#7 DOIGT wizard_style_tech_house « Tech house »
+#8 ROUTE dialogue:wizard | MODE simple | EMPREINTE 07e0f967ac | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « Pour l'idée : John Summit & Hayla – Where You Are (2023) » ellipsized (« … »)
+#8 LAYOUT CUT « Acid house » ellipsized (« … »)
+#8 LAYOUT CUT « L'acid d'aujourd'hui, née à Chicago en 1987 : la petite machine magique, la TB-303, fait « couiner » une ligne de basse qui tourne et s'ouvre, sur un kick de 909 qui frappe. » ellipsized (« … »)
+#8 LAYOUT CUT « Pour l'idée : Charlotte de Witte – Doppler (2020) » ellipsized (« … »)
+#8 LAYOUT CUT « UK Garage » ellipsized (« … »)
+#8 LAYOUT CUT « Le « 2-step » anglais de la fin des années 90 : une grosse caisse qui saute des temps, des charleys qui balancent, un orgue jazzy et des bouts de voix. Son nom vient d'un club de New York. » ellipsized (« … »)
+#8 > touche 294 1206
+#8 DOIGT wizard_style_uk_garage « UK Garage »
+#9 ROUTE dialogue:wizard | MODE simple | EMPREINTE e4fd546a77 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > glisse 200 1210 200 620
+#9 DOIGT wizard_style_uk_garage « UK Garage »
+#10 ROUTE dialogue:wizard | MODE simple | EMPREINTE df09bde04f | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 322 1161
+#10 DOIGT wizard_style_play_uk_garage «  Créer et écouter »
+#11 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e42fec37b0 | project=p-1a6626e6 no tuto
+#11 SON Son : le morceau joue (partie « E »).
+#11 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#11 > touche 294 831
+#11 DOIGT guide_bar « Guide »
+#12 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 47d139d65e | project=p-1a6626e6 no tuto
+#12 SON Son : le morceau joue (partie « E »).
+#12 LAYOUT CUT «  · Change un son » ellipsized (« … »)
+#12 > glisse 100 920 100 420
+#12 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=12 target="rien (texte « Touche le nom d'une piste pour changer s »)" found=non covered_by=- bounds=- why=hors-de-portee at=100,420 more="main d'une main, la gauche, écran 588x1278"
+#13 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 737098082f | project=p-1a6626e6 no tuto
+#13 SON Son : le morceau joue (partie « E »).
+#13 > glisse 200 915 200 610
+#13 DOIGT rien
+#14 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE e474dc92d2 | project=p-1a6626e6 no tuto
+#14 SON Son : le morceau joue (partie « E »).
+#14 > glisse 200 920 200 570
+#14 DOIGT simple_track_inst:2 « Lead »
+#15 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 2702d2553b | project=p-1a6626e6 no tuto
+#15 SON Son : le morceau joue (partie « E »).
+#15 > glisse 200 920 200 570
+#15 DOIGT simple_alone_inst:3 « Écouter « Sub » seul, en boucle »
+#16 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 70a1a2876f | project=p-1a6626e6 no tuto
+#16 SON Son : le morceau joue (partie « F »).
+#16 > glisse 200 920 200 565
+#16 DOIGT simple_track_inst:5 « Souffle montant »
+#17 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 69b4ecdf8a | project=p-1a6626e6 no tuto
+#17 SON Son : le morceau joue (partie « F »).
+#17 LAYOUT CONTRAST « Écouter seule » 2.72:1 (needs 3.0:1, 14 sp)
+#17 > glisse 200 920 200 565
+#17 DOIGT simple_alone_inst:6 « Écouter « Voix » seul, en boucle »
+#18 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 180a83a197 | project=p-1a6626e6 no tuto
+#18 SON Son : le morceau joue (partie « F »).
+#18 > glisse 200 920 200 565
+#18 DOIGT rien (texte « Touche une partie pour régler sa longueu »)
+#19 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 41a9a96e77 | project=p-1a6626e6 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT CUT « Plan : Intro → Couplet → Pré-refrain → Refrain → Post-refrain → Couplet → Pré-refrain → Refrain 3 → Pont → Refrain → Fin » ellipsized (« … »)
+#19 > glisse 200 920 200 565
+#19 DOIGT rien (texte « 0:43 / 3:16 »)
+#20 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 00d61bb15a | project=p-1a6626e6 no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 LAYOUT CUT « Si m  Mi  La  La  La  La  La  La » ellipsized (« … »)
+#20 LAYOUT CUT « B · Couplet, C · Refrain, G · Refrain 2, I · Refrain 3, D · Pont » ellipsized (« … »)
+#20 > glisse 200 920 200 565
+#20 DOIGT song_chords « Accords du morceau »
+#21 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 21e5cbf85c | project=p-1a6626e6 no tuto
+#21 SON Son : le morceau joue (partie « C »).
+#21 LAYOUT CUT « Si m  Mi  La  Fa♯ m  Si m  Mi  La  Fa♯ m » ellipsized (« … »)
+#21 > glisse 200 920 200 565
+#21 DOIGT song_chords « Accords du morceau »
+#22 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1c9ce6c6de | project=p-1a6626e6 no tuto
+#22 SON Son : le morceau joue (partie « C »).
+#22 > glisse 200 920 200 565
+#22 DOIGT song_section_open_0 « A · Intro »
+#23 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 176159f9dd | project=p-1a6626e6 no tuto
+#23 SON Son : le morceau joue (partie « C »).
+#23 > touche 510 751
+#23 DOIGT part_menu_2
+#23 DIALOGUE 0.7 s
+#24 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 748cd5bf9c | project=p-1a6626e6 no tuto
+#24 SON Son : le morceau joue (partie « C »).
+#24 LAYOUT OVERLAP « Partie 3 · B · Couplet » over the touchable « Fermer le panneau » (194 x 89 dp)
+#24 LAYOUT OVERLAP « 8 mes. » over the touchable « Fermer le panneau » (83 x 31 dp)
+#24 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (90 x 37 dp)
+#24 LAYOUT OVERLAP « Revient à plusieurs endroits du morceau (2). Modifier : » over the touchable « Fermer le panneau » (340 x 75 dp)
+#24 LAYOUT OVERLAP « Celle-ci seulement » over the touchable « Fermer le panneau » (127 x 72 dp)
+#24 LAYOUT OVERLAP « Toutes les 2 » over the touchable « Fermer le panneau » (87 x 75 dp)
+#24 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer le panneau » (127 x 37 dp)
+#24 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer le panneau » (120 x 60 dp)
+#24 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer le panneau » (120 x 60 dp)
+#24 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer le panneau » (126 x 55 dp)
+#24 LAYOUT OVERLAP « Montée avant · 8 mes. » over the touchable « Fermer le panneau » (126 x 55 dp)
+#24 LAYOUT OVERLAP « Fondu d'entrée » over the touchable « Fermer le panneau » (106 x 75 dp)
+#24 LAYOUT OVERLAP « Fondu de sortie » over the touchable « Fermer le panneau » (118 x 75 dp)
+#24 LAYOUT OVERLAP « Ajouter une fin » over the touchable « Fermer le panneau » (93 x 75 dp)
+#24 LAYOUT OVERLAP « Énergie : 3 » over the touchable « Fermer le panneau » (133 x 37 dp)
+#24 LAYOUT OVERLAP « 1 · nappes » over the touchable « Fermer le panneau » (126 x 37 dp)
+#24 LAYOUT OVERLAP « 2 · + basse » over the touchable « Fermer le panneau » (138 x 37 dp)
+#24 LAYOUT OVERLAP « 3 · + batterie » over the touchable « Fermer le panneau » (161 x 8 dp)
+#24 LAYOUT OVERLAP « 4 · à fond » over the touchable « Fermer le panneau » (119 x 8 dp)
+#24 > glisse 200 1130 200 600
+#24 DOIGT rien (texte « Énergie : 3 »)
+#24 DIALOGUE 0.3 s
+#25 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 723559d9e4 | project=p-1a6626e6 no tuto
+#25 SON Son : le morceau joue (partie « C »).
+#25 LAYOUT CUT « mesures » a word split over two lines
+#25 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer le panneau » (127 x 17 dp)
+#25 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer le panneau » (120 x 39 dp)
+#25 LAYOUT OVERLAP « 3 · + batterie » over the touchable « Fermer le panneau » (161 x 37 dp)
+#25 LAYOUT OVERLAP « 4 · à fond » over the touchable « Fermer le panneau » (119 x 37 dp)
+#25 LAYOUT OVERLAP « Longueur » over the touchable « Fermer le panneau » (120 x 37 dp)
+#25 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (34 x 37 dp)
+#25 LAYOUT OVERLAP « mesures » over the touchable « Fermer le panneau » (74 x 69 dp)
+#25 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (38 x 37 dp)
+#25 LAYOUT OVERLAP « Partie » over the touchable « Fermer le panneau » (73 x 37 dp)
+#25 LAYOUT OVERLAP « Renommer » over the touchable « Fermer le panneau » (137 x 37 dp)
+#25 LAYOUT OVERLAP « Monter » over the touchable « Fermer le panneau » (91 x 37 dp)
+#25 LAYOUT OVERLAP « Descendre » over the touchable « Fermer le panneau » (137 x 27 dp)
+#25 LAYOUT OVERLAP « Dupliquer » over the touchable « Fermer le panneau » (123 x 27 dp)
+#25 > retour
+#25 RETOUR
+#25 DIALOGUE 0.4 s
+#26 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 05893aad2c | project=p-1a6626e6 no tuto
+#26 SON Son : le morceau joue (partie « G »).
+#26 > glisse 200 920 200 560
+#26 DOIGT song_section_open_3 « E · Pré-refrain »
+#27 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c8ac3bfe7d | project=p-1a6626e6 no tuto
+#27 SON Son : le morceau joue (partie « G »).
+#27 > glisse 200 920 200 560
+#27 DOIGT rien
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 0b07333d02 | project=p-1a6626e6 no tuto
+#28 SON Son : le morceau joue (partie « G »).
+#28 > glisse 200 920 200 560
+#28 DOIGT song_section_open_12 « E · Pré-refrain »
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aef1975747 | project=p-1a6626e6 no tuto
+#29 SON Son : le morceau joue (partie « G »).
+#29 > glisse 200 920 200 560
+#29 DOIGT song_section_open_19 « D · Pont »
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 25cc184d6b | project=p-1a6626e6 no tuto
+#30 SON Son : le morceau joue (partie « G »).
+#30 > glisse 200 920 200 560
+#30 DOIGT part_open_26 « J · Fin »
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bc58bcabec | project=p-1a6626e6 no tuto
+#31 SON Son : le morceau joue (partie « G »).
+#31 > touche 195 915
+#31 DOIGT rien
+#32 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 70c5236e4d | project=p-1a6626e6 no tuto
+#32 SON Son : le morceau joue (partie « G »).
+#32 > glisse 100 700 100 610
+#32 DOIGT rien
+#33 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 63649c717d | project=p-1a6626e6 no tuto
+#33 SON Son : le morceau joue (partie « H »).
+#33 > touche 195 881
+#33 DOIGT add_part_2 « + C · Refrain »
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3c6e5cffe7 | project=p-1a6626e6 no tuto
+#34 SON Son : le morceau joue (partie « H »).
+#34 > glisse 200 640 200 920
+#34 DOIGT add_part_2 « + C · Refrain »
+#35 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d56455034c | project=p-1a6626e6 no tuto
+#35 SON Son : le morceau joue (partie « H »).
+#35 > touche 534 1158
+#35 DOIGT tab_simple_Envoyer « Partager »
+#36 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 33761054e8 | project=p-1a6626e6 no tuto
+#36 SON Son : le morceau joue (partie « H »).
+#36 > attends 1
+#37 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 63ecd41d3f | project=p-1a6626e6 no tuto
+#37 SON Son : le morceau joue (partie « B »).
+#37 > touche 145 322
+#37 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=37 target="share_more_below « La suite »" found=oui covered_by=- bounds=- why=hors-de-portee at=145,322 more="main d'une main, la gauche, écran 588x1278"
+#38 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE ad92410038 | project=p-1a6626e6 no tuto
+#38 SON Son : le morceau joue (partie « B »).
+#38 > glisse 200 910 200 560
+#38 DOIGT rien
+#39 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 9df1fb5151 | project=p-1a6626e6 no tuto
+#39 SON Son : le morceau joue (partie « B »).
+#39 > touche 304 1049
+#39 DOIGT thumb_play « Arrêter »
+#40 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE da41c88071 | project=p-1a6626e6 no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 294 900 294 640
+#40 DOIGT rien
+#41 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE da41c88071 | project=p-1a6626e6 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 414 1158
+#41 DOIGT tab_simple_Mix « Mix »
+#42 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 3d10f044e9 | project=p-1a6626e6 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 534 1158
+#42 DOIGT tab_simple_Envoyer « Partager »
+#43 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE da41c88071 | project=p-1a6626e6 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 534 1049
+#43 DOIGT thumb_more « Plus de choix »
+#44 ROUTE plus | MODE simple | EMPREINTE ca27a42e51 | project=p-1a6626e6 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 200 625
+#44 DOIGT plus_files « Mes fichiers »
+#45 ROUTE dialogue:my_exports | MODE simple | EMPREINTE 024815ed49 | project=p-1a6626e6 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 466 929
+#45 DOIGT my_exports_close « Fermer »
+#46 ROUTE plus | MODE simple | EMPREINTE ca27a42e51 | project=p-1a6626e6 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 534 1158
+#46 DOIGT tab_simple_Envoyer « Partager »
+#47 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE da41c88071 | project=p-1a6626e6 no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 60 900 60 520
+#47 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=47 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=60,520 more="main d'une main, la gauche, écran 588x1278"
+#48 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE ab022e26a4 | project=p-1a6626e6 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 294 963
+#48 DOIGT guide_bar « Guide »
+#49 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE ae63670427 | project=p-1a6626e6 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CUT « → » wider than its box (by 7.3 dp) + drawn past its parent's edge (across, 26 dp shown of 33)
+#49 > touche 441 969
+#49 DOIGT guide_card_below « ↓ La carte »
+#50 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE ae8ae9dc4d | project=p-1a6626e6 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « À toi : touche « Le son de la mélodie ». » 2.71:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#50 LAYOUT CONTRAST « Une autre batterie » 3.95:1 (needs 4.5:1, 14 sp)
+#50 > touche 441 969
+#50 DOIGT guide_card_below « ↓ La carte »
+#51 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE d2b21d9cd3 | project=p-1a6626e6 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT CONTRAST « ↗ » 1.41:1 (needs 4.5:1, 14 sp)
+#51 LAYOUT CONTRAST « Une autre batterie » 1.73:1 (needs 4.5:1, 14 sp)
+#51 > touche 441 969
+#51 DOIGT guide_card_below « ↓ La carte »
+#52 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 607c85896d | project=p-1a6626e6 no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « La mélodie principale, celle qu'on retient et qu'on chante. Elle passe devant tout le reste. » 4.31:1 (needs 4.5:1, 13 sp)
+#52 > touche 441 969
+#52 DOIGT guide_card_below « ↓ La carte »
+#53 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 97a25ba4f4 | project=p-1a6626e6 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CUT « 2/4 » a word split over two lines
+#53 LAYOUT CUT « 0/8 » a word split over two lines
+#53 LAYOUT CONTRAST « 0/8 » 1.69:1 (needs 3.0:1, 14 sp)
+#53 > touche 146 969
+#53 DOIGT guide_more_below « ↓ La suite »
+#54 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 0651fe8b8d | project=p-1a6626e6 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CUT « 28 passages · 10 parties différentes » a word split over two lines
+#54 > touche 146 969
+#54 DOIGT guide_more_below « ↓ La suite »
+#55 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE bdad5a3e20 | project=p-1a6626e6 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 146 969
+#55 DOIGT guide_more_below « ↓ La suite »
+#56 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 4a1d68e894 | project=p-1a6626e6 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 146 969
+#56 DOIGT guide_more_below « ↓ La suite »
+#57 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 6b05e5847d | project=p-1a6626e6 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 90 490
+#57 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=57 target="guide_bar « Guide »" found=oui covered_by=- bounds=- why=hors-de-portee at=90,490 more="main d'une main, la gauche, écran 588x1278"
+#58 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 3789e43249 | project=p-1a6626e6 no tuto
+#58 SON Son : rien ne joue.
+#58 > retour
+#58 RETOUR
+#59 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE af591cabb4 | project=p-1a6626e6 no tuto
+#59 SON Son : rien ne joue.
+#59 > glisse 200 910 200 565
+#59 DOIGT rien
+#60 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE af591cabb4 | project=p-1a6626e6 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 294 963
+#60 DOIGT guide_bar « Guide »
+#61 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 7a2f2da565 | project=p-1a6626e6 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 146 969
+#61 DOIGT guide_more_below « ↓ La suite »
+#62 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 01eb0c1cab | project=p-1a6626e6 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 146 969
+#62 DOIGT guide_more_below « ↓ La suite »
+#63 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE b2a35a7771 | project=p-1a6626e6 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT CONTRAST « Volume : −8,0, le volume habituel de ton style » 2.90:1 (needs 4.5:1, 13 sp)
+#63 LAYOUT CONTRAST « Volume visé » 3.73:1 (needs 4.5:1, 14 sp)
+#63 LAYOUT CONTRAST « Streaming » 2.01:1 (needs 4.5:1, 14 sp)
+#63 > touche 146 969
+#63 DOIGT guide_more_below « ↓ La suite »
+#64 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 4676517546 | project=p-1a6626e6 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « Désactivée » 2.11:1 (needs 4.5:1, 14 sp)
+#64 > touche 146 969
+#64 DOIGT guide_more_below « ↓ La suite »
+#65 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 2a53360cd4 | project=p-1a6626e6 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « Auto (style) » 1.30:1 (needs 4.5:1, 14 sp)
+#65 > touche 146 969
+#65 DOIGT guide_more_below « ↓ La suite »
+#66 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 5183594d93 | project=p-1a6626e6 no tuto
+#66 SON Son : rien ne joue.
+#66 > retour
+#66 RETOUR
+#67 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 568523ed2a | project=p-1a6626e6 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 100 470
+#67 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=67 target="share_video « Vidéo pour les réseaux · 30 s »" found=oui covered_by=- bounds=- why=hors-de-portee at=100,470 more="main d'une main, la gauche, écran 588x1278"
+#68 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE a9062d0fea | project=p-1a6626e6 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 534 1049
+#68 DOIGT thumb_more « Plus de choix »
+#69 ROUTE plus | MODE simple | EMPREINTE ca27a42e51 | project=p-1a6626e6 no tuto
+#69 SON Son : rien ne joue.
+#69 > retour
+#69 RETOUR
+#70 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE da41c88071 | project=p-1a6626e6 no tuto
+#70 SON Son : rien ne joue.
+#70 > retour
+#70 RETOUR
+#71 ROUTE launch | MODE simple | EMPREINTE b3adfbcaf5 | project=p-1a6626e6 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 200 1070
+#71 DOIGT launch_projects « Mes projets »
+#72 ROUTE dialogue:projects | MODE simple | EMPREINTE e8cc2907ee | project=p-1a6626e6 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 268 1216
+#72 DOIGT project_share_song « Partager mon morceau »
+#72 DIALOGUE 0.4 s
+#73 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE ccde3c2f78 | project=p-1a6626e6 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT OVERLAP « Prêt à partager ? » over the touchable « Fermer le panneau » (273 x 45 dp)
+#73 LAYOUT OVERLAP « ↓ La suite » over the touchable « Fermer le panneau » (108 x 34 dp)
+#73 LAYOUT OVERLAP « Nom » over the touchable « Fermer le panneau » (55 x 35 dp)
+#73 LAYOUT OVERLAP « 3:31 » over the touchable « Fermer le panneau » (77 x 43 dp)
+#73 LAYOUT OVERLAP « 28 passages · 10 parties différentes » over the touchable « Fermer le panneau » (79 x 299 dp)
+#73 LAYOUT OVERLAP « Volume : −8,0, le volume habituel de ton style » over the touchable « Fermer le panneau » (170 x 139 dp)
+#73 LAYOUT OVERLAP «  Écouter » over the touchable « Fermer le panneau » (106 x 37 dp)
+#73 LAYOUT OVERLAP « Renommer aussi le morceau » over the touchable « Fermer le panneau » (233 x 75 dp)
+#73 LAYOUT OVERLAP « Volume visé » over the touchable « Fermer le panneau » (149 x 37 dp)
+#73 LAYOUT OVERLAP « Streaming » over the touchable « Fermer le panneau » (129 x 37 dp)
+#73 > glisse 200 1180 200 620
+#73 DOIGT rien
+#73 DIALOGUE 0.2 s
+#74 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE f14b47fe24 | project=p-1a6626e6 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « 28 passages · 10 parties différentes » over the touchable « Fermer le panneau » (79 x 138 dp)
+#74 LAYOUT OVERLAP « Club » over the touchable « Fermer le panneau » (59 x 37 dp)
+#74 LAYOUT OVERLAP « Auto (style) » over the touchable « Fermer le panneau » (150 x 37 dp)
+#74 LAYOUT OVERLAP « Désactivée » over the touchable « Fermer le panneau » (141 x 37 dp)
+#74 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (13 x 29 dp)
+#74 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Fermer le panneau » (312 x 112 dp)
+#74 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer le panneau » (197 x 75 dp)
+#74 LAYOUT OVERLAP « Enregistrer autrement » over the touchable « Fermer le panneau » (138 x 19 dp)
+#74 LAYOUT CONTRAST « Enregistrer autrement » 1.79:1 (needs 4.5:1, 14 sp)
+#74 > touche 294 1155
+#74 DOIGT share_video «   Vidéo pour les réseaux · 30 s »
+#74 DIALOGUE 0.4 s
+#75 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 62415aefe2 | project=p-1a6626e6 no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT OVERLAP « Vidéo pour les réseaux » over the touchable « Fermer le panneau » (238 x 89 dp)
+#75 LAYOUT OVERLAP « 30 secondes autour de « Refrain » » over the touchable « Fermer le panneau » (163 x 112 dp)
+#75 LAYOUT OVERLAP « En vertical (9:16) pour les stories, TikTok ou Reels : la forme d'onde, le nom des parties, ton titre. » over the touchable « Fermer le panneau » (206 x 224 dp)
+#75 LAYOUT OVERLAP « Une copie va dans Films › BenStudio. » over the touchable « Fermer le panneau » (221 x 69 dp)
+#75 LAYOUT OVERLAP « Quelle partie ? » over the touchable « Fermer le panneau » (177 x 37 dp)
+#75 LAYOUT OVERLAP « 1. Intro » over the touchable « Fermer le panneau » (85 x 37 dp)
+#75 LAYOUT OVERLAP « 2. Intro » over the touchable « Fermer le panneau » (90 x 37 dp)
+#75 LAYOUT OVERLAP « 3. Couplet » over the touchable « Fermer le panneau » (83 x 37 dp)
+#75 LAYOUT OVERLAP « 15 s » over the touchable « Fermer le panneau » (48 x 37 dp)
+#75 LAYOUT OVERLAP « 30 s » over the touchable « Fermer le panneau » (55 x 37 dp)
+#75 LAYOUT OVERLAP « 60 s » over the touchable « Fermer le panneau » (55 x 37 dp)
+#75 LAYOUT OVERLAP «   Créer la vidéo » over the touchable « Fermer le panneau » (201 x 42 dp)
+#75 LAYOUT OVERLAP « Moins d'une minute, en général. » over the touchable « Fermer le panneau » (277 x 34 dp)
+#75 > touche 90 1068
+#75 DOIGT dans:video_lengths « 15 s »
+#75 DIALOGUE 0.2 s
+#76 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE cdea681f0e | project=p-1a6626e6 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « 15 secondes autour de « Refrain » » over the touchable « Fermer le panneau » (155 x 112 dp)
+#76 > glisse 480 978 60 978
+#76 DOIGT dans:video_parts « 3. Couplet »
+#76 DIALOGUE 0.2 s
+#77 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 4947bf7534 | project=p-1a6626e6 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « 3. Couplet » over the touchable « Fermer le panneau » (129 x 37 dp)
+#77 LAYOUT OVERLAP « 4. Pré-refrain » over the touchable « Fermer le panneau » (169 x 37 dp)
+#77 > glisse 540 978 30 978
+#77 DOIGT dans:video_parts « 4. Pré-refrain »
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE f7b5dca992 | project=p-1a6626e6 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « 4. Pré-refrain » over the touchable « Fermer le panneau » (4 x 37 dp)
+#78 LAYOUT OVERLAP « 5. Pré-refrain 2 » over the touchable « Fermer le panneau » (191 x 37 dp)
+#78 LAYOUT OVERLAP « 6. Refrain » over the touchable « Fermer le panneau » (79 x 37 dp)
+#78 > touche 294 1165
+#78 DOIGT video_create «   Créer la vidéo »
+#78 DIALOGUE 0.3 s
+#79 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 8d0737ee52 | project=p-1a6626e6 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT OVERLAP « Je fabrique le son de ta vidéo : 6 %. » over the touchable « Fermer le panneau » (290 x 75 dp)
+#79 LAYOUT OVERLAP « Annuler » over the touchable « Fermer le panneau » (100 x 37 dp)
+#79 > touche 294 1220
+#79 DOIGT video_cancel « Annuler »
+#79 DIALOGUE 0.2 s
+#80 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE cdea681f0e | project=p-1a6626e6 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 226 1068
+#80 DOIGT dans:video_lengths « 30 s »
+#80 DIALOGUE 0.2 s
+#81 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 62415aefe2 | project=p-1a6626e6 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 294 1165
+#81 DOIGT video_create «   Créer la vidéo »
+#81 DIALOGUE 0.2 s
+#82 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 857b57db2b | project=p-1a6626e6 no tuto
+#82 SON Son : rien ne joue.
+#82 > attends 60
+#82 DIALOGUE 0.2 s
+#83 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 857b57db2b | project=p-1a6626e6 no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « Je fabrique le son de ta vidéo : 36 %. » over the touchable « Fermer le panneau » (290 x 75 dp)
+#83 > retour
+#83 RETOUR
+#83 DIALOGUE 0.2 s
+#84 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 857b57db2b | project=p-1a6626e6 no tuto
+#84 SON Son : rien ne joue.
+#84 > attends 120
+#84 DIALOGUE 0.2 s
+#85 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 857b57db2b | project=p-1a6626e6 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « Je fabrique le son de ta vidéo : 37 %. » over the touchable « Fermer le panneau » (290 x 75 dp)
+#85 > attends 300
+#85 DIALOGUE 0.2 s
+#86 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 857b57db2b | project=p-1a6626e6 no tuto
+#86 SON Son : rien ne joue.
+#86 > attends 5
+#86 DIALOGUE 5.2 s
+#87 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 36da5cf991 | project=p-1a6626e6 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT OVERLAP « Je monte les images de ta vidéo : 61 %. » over the touchable « Fermer le panneau » (323 x 75 dp)
+#87 > attends 5
+#87 PARTAGE UK-Garage-video-20261224-051927.mp4
+#87 DIALOGUE 3.3 s
+#88 ROUTE dialogue:« Partager la vidéo · UK-Garage- » | MODE simple | EMPREINTE e5bf2b266a | project=p-1a6626e6 no tuto
+#88 SON Son : rien ne joue.
+#88 > retour
+#88 RETOUR
+#88 DIALOGUE 0.2 s
+#89 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 47e09cc6a6 | project=p-1a6626e6 no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT OVERLAP « Ta vidéo est prête. » over the touchable « Fermer le panneau » (229 x 37 dp)
+#89 LAYOUT OVERLAP «   Partager la vidéo » over the touchable « Fermer le panneau » (243 x 42 dp)
+#89 LAYOUT OVERLAP « En refaire une » over the touchable « Fermer le panneau » (176 x 37 dp)
+#89 > touche 294 1118
+#89 DOIGT video_share «   Partager la vidéo »
+#89 PARTAGE UK-Garage-video-20261224-051927.mp4
+#89 DIALOGUE 1.5 s
+#90 ROUTE dialogue:« Partager la vidéo · UK-Garage- » | MODE simple | EMPREINTE e5bf2b266a | project=p-1a6626e6 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 294 565
+#90 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=90 target="vue « WhatsApp »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,565 more="main d'une main, la gauche, écran 588x1278"
+#91 ROUTE dialogue:« Partager la vidéo · UK-Garage- » | MODE simple | EMPREINTE abd3d2b44e | project=p-1a6626e6 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 200 637
+#91 DOIGT vue « Messages »
+#91 DIALOGUE 0.2 s
+#92 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 327606e54b | project=p-1a6626e6 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 294 1220
+#92 DOIGT video_again « En refaire une »
+#92 DIALOGUE 0.2 s
+#93 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 62415aefe2 | project=p-1a6626e6 no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 470 978
+#93 DOIGT dans:video_parts « 3. Couplet »
+#93 DIALOGUE 0.2 s
+#94 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE 249367f1ba | project=p-1a6626e6 no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT OVERLAP « 30 secondes autour de « Couplet » » over the touchable « Fermer le panneau » (163 x 112 dp)
+#94 > touche 294 1165
+#94 DOIGT video_create «   Créer la vidéo »
+#94 DIALOGUE 0.3 s
+#95 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE c1dffe6a71 | project=p-1a6626e6 no tuto
+#95 SON Son : rien ne joue.
+#95 > glisse 200 620 200 1240
+#95 DOIGT rien
+#95 DIALOGUE 0.3 s
+#96 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE c1dffe6a71 | project=p-1a6626e6 no tuto
+#96 SON Son : rien ne joue.
+#96 > attends 5
+#96 DIALOGUE 5.2 s
+#97 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE a0176b1a19 | project=p-1a6626e6 no tuto
+#97 SON Son : rien ne joue.
+#97 > attends 5
+#97 PARTAGE UK-Garage-video-20261224-052344.mp4
+#97 DIALOGUE 1.8 s
+#98 ROUTE dialogue:« Partager la vidéo · UK-Garage- » | MODE simple | EMPREINTE 7de1a1cdcc | project=p-1a6626e6 no tuto
+#98 SON Son : rien ne joue.
+#98 > retour
+#98 RETOUR
+#98 DIALOGUE 0.2 s
+#99 ROUTE dialogue:video_sheet | MODE simple | EMPREINTE e30e29c922 | project=p-1a6626e6 no tuto
+#99 SON Son : rien ne joue.
+#99 > retour
+#99 RETOUR
+#99 DIALOGUE 0.2 s
+#100 ROUTE dialogue:projects | MODE simple | EMPREINTE 456a759cba | project=p-1a6626e6 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 268 1216
+#100 DOIGT project_share_song « Partager mon morceau »
+#100 DIALOGUE 0.3 s
+#101 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE ccde3c2f78 | project=p-1a6626e6 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 384 1233
+#101 DOIGT share_target_STREAMING « Streaming »
+#101 DIALOGUE 0.2 s
+#102 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE bce656d90d | project=p-1a6626e6 no tuto
+#102 SON Son : rien ne joue.
+#102 LAYOUT OVERLAP « Volume : −14,0, comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube) » over the touchable « Fermer le panneau » (165 x 277 dp)
+#102 LAYOUT OVERLAP « Renommer aussi le morceau » over the touchable « Fermer le panneau » (233 x 11 dp)
+#102 > glisse 200 1240 200 580
+#102 DOIGT rien (texte « Volume : −14,0, comme la musique en stre »)
+#102 DIALOGUE 1.5 s
+#103 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE ba29d5ca14 | project=p-1a6626e6 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP « 28 passages · 10 parties différentes » over the touchable « Fermer le panneau » (79 x 71 dp)
+#103 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer le panneau » (197 x 57 dp)
+#103 > glisse 200 1240 200 580
+#103 DOIGT share_video «   Vidéo pour les réseaux · 30 s »
+#103 DIALOGUE 0.2 s
+#104 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE bea20226c4 | project=p-1a6626e6 no tuto
+#104 SON Son : rien ne joue.
+#104 LAYOUT CUT « Piste par piste, MIDI, FLAC… (passe en mode Pro) » lines dropped (more lines than room)
+#104 LAYOUT OVERLAP « Renommer aussi le morceau » over the touchable « Fermer le panneau » (233 x 3 dp)
+#104 LAYOUT OVERLAP « Enregistrer autrement » over the touchable « Fermer le panneau » (138 x 75 dp)
+#104 LAYOUT OVERLAP « Piste par piste, MIDI, FLAC… (passe en mode Pro) » over the touchable « Fermer le panneau » (191 x 104 dp)
+#104 LAYOUT OVERLAP « Partager le morceau (.zip) » over the touchable « Fermer le panneau » (182 x 75 dp)
+#104 LAYOUT OVERLAP « Pour un autre appareil ou une copie de sécurité » over the touchable « Fermer le panneau » (206 x 104 dp)
+#104 > glisse 200 1240 200 580
+#104 DOIGT share_project « Partager le morceau (.zip) »
+#104 DIALOGUE 0.2 s
+#105 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE eca5dd0e94 | project=p-1a6626e6 no tuto
+#105 SON Son : rien ne joue.
+#105 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer le panneau » (197 x 5 dp)
+#105 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer le panneau » (256 x 37 dp)
+#105 LAYOUT OVERLAP « WAV · qualité max » over the touchable « Fermer le panneau » (229 x 37 dp)
+#105 LAYOUT OVERLAP «   Partager » over the touchable « Fermer le panneau » (131 x 42 dp)
+#105 LAYOUT OVERLAP « Mes fichiers » over the touchable « Fermer le panneau » (154 x 37 dp)
+#105 LAYOUT OVERLAP « Retrouver et partager : M4A, WAV, vidéo, .zip » over the touchable « Fermer le panneau » (191 x 104 dp)
+#105 > touche 294 986
+#105 DOIGT share_go «   Partager »
+#105 DIALOGUE 0.4 s
+#106 ROUTE dialogue:share_progress | MODE simple | EMPREINTE c1291e6ca6 | project=p-1a6626e6 no tuto
+#106 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#106 > attends 60
+#106 PARTAGE UK-Garage-morceau-streaming-20261224-052909.m4a
+#106 DIALOGUE 11.2 s
+#107 ROUTE dialogue:« Partager mon morceau · UK-Gara » | MODE simple | EMPREINTE 2cef97c455 | project=p-1a6626e6 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 200 637
+#107 DOIGT vue « Messages »
+#107 DIALOGUE 0.2 s
+#108 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 395309af7e | project=p-1a6626e6 no tuto
+#108 SON Son : rien ne joue.
+#108 LAYOUT CUT « UK-Garage-morceau-streaming-20261224-052909.m4a, une copie est aussi dans Musique › BenStudio. » a word split over two lines
+#108 > touche 504 1014
+#108 DOIGT share_bilan_ok « OK »
+#108 DIALOGUE 0.2 s
+#109 ROUTE dialogue:projects | MODE simple | EMPREINTE fdee5e930a | project=p-1a6626e6 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 268 1216
+#109 DOIGT project_share_song « Partager mon morceau »
+#109 DIALOGUE 0.4 s
+#110 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE 3beb60123e | project=p-1a6626e6 no tuto
+#110 SON Son : rien ne joue.
+#110 LAYOUT CUT « Sauvegardé dans Musique › BenStudio :
+⁨UK-Garage-morceau-streaming-20261224-052909.m4a⁩ » a word split over two lines
+#110 LAYOUT OVERLAP « Sauvegardé dans Musique › BenStudio :
+⁨UK-Garage-morceau-streaming-20261224-052909.m4a⁩ » over the touchable « Fermer le panneau » (352 x 149 dp)
+#110 > touche 145 833
+#110 DOIGT share_more_below « La suite »
+#110 DIALOGUE 0.2 s
+#111 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE 8c5b6467d4 | project=p-1a6626e6 no tuto
+#111 SON Son : rien ne joue.
+#111 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer le panneau » (256 x 29 dp)
+#111 > glisse 200 800 200 1270
+#111 DOIGT share_format_M4a « M4A · pour partager »
+#111 DIALOGUE 0.2 s
+#112 ROUTE dialogue:share_sheet | MODE simple | EMPREINTE f84454ff18 | project=p-1a6626e6 no tuto
+#112 SON Son : rien ne joue.
+#112 LAYOUT OVERLAP « Piste par piste, MIDI, FLAC… (passe en mode Pro) » over the touchable « Fermer le panneau » (191 x 77 dp)
+#112 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (13 x 3 dp)
+#112 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer le panneau » (256 x 27 dp)
+#112 LAYOUT CONTRAST « ? » 1.23:1 (needs 4.5:1, 12 sp)
+#112 > touche 263 791
+#112 DOIGT share_other « Enregistrer autrement »
+#112 DIALOGUE 0.6 s
+#113 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5fd53cd807 | project=p-1a6626e6 no tuto
+#113 SON Son : rien ne joue.
+#113 > glisse 200 880 200 570
+#113 DOIGT rien
+#114 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5bad11260d | project=p-1a6626e6 no tuto
+#114 SON Son : rien ne joue.
+#114 > glisse 200 880 200 570
+#114 DOIGT rien (texte « Environ dix fois plus léger, lu par tous »)
+#115 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 4c924529be | project=p-1a6626e6 no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 208 805
+#115 DOIGT export_target_CLUB « Club · −8 LUFS »
+#116 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 59d9f3d1f7 | project=p-1a6626e6 no tuto
+#116 SON Son : rien ne joue.
+#116 > glisse 200 900 200 560
+#116 DOIGT rien
+#117 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE aac7a3a457 | project=p-1a6626e6 no tuto
+#117 SON Son : rien ne joue.
+#117 > glisse 200 900 200 560
+#117 DOIGT rien (texte « Fort, comme en club (−8 LUFS), mesuré su »)
+#118 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a6b08a3ebb | project=p-1a6626e6 no tuto
+#118 SON Son : rien ne joue.
+#118 > glisse 200 910 200 560
+#118 DOIGT rien
+#119 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7973f09371 | project=p-1a6626e6 no tuto
+#119 SON Son : rien ne joue.
+#119 > touche 294 890
+#119 DOIGT export « Créer le fichier du morceau »
+#120 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 7191903a77 | project=p-1a6626e6 no tuto
+#120 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#120 > attends 120
+#121 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0a2fe9de3a | project=p-1a6626e6 no tuto
+#121 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#121 > fin
+#121 BENCH-VERDICT ok where=seat.fin
+#121 FIN : fin

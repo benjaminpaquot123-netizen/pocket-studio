@@ -1,0 +1,45 @@
+Écran 30 (588x1278)
+icône (dossier ouvert) ✓ @ 161,42
+bouton « Simple » @ 367,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 132 Tempo » @ 83,144
+texte « Refrain 2 mesure 37/108 » @ 315,144
+bouton « ? » @ 543,144
+icône ▶ [coupé] @ 78,227
+texte « E · Pré-refrain 8 mes.  ·  Voir les bouts (2) » [coupé] @ 258,242
+icône ⌄ [coupé] @ 438,221
+icône ⋮ [coupé] @ 510,221
+texte « C · Refrain 16 mes.  ·  Voir les bouts (5) » @ 258,390
+icône ▶ @ 78,390
+icône ⌄ @ 438,390
+icône ⋮ @ 510,390
+texte « D · Pont 8 mes.  ·  Voir les bouts (2) » @ 258,572
+icône ▶ @ 78,573
+icône ⌄ @ 438,573
+icône ⋮ @ 510,573
+texte « C · Refrain 16 mes.  ·  Voir les bouts (5) » @ 258,755
+icône ▶ @ 78,755
+icône ⌄ @ 438,755
+icône ⋮ @ 510,755
+icône ▶ [coupé] @ 78,899
+texte « J · Fin 8 mes. » [coupé] @ 192,895
+icône − [désactivé, coupé] @ 306,905
+texte « × 1 » [coupé] @ 372,909
+icône + [coupé] @ 438,905
+icône ⋮ [coupé] @ 510,905
+bouton (boussole) « Guide  · Change un son 24 % » ⌃ [état « replié »] @ 294,963
+icône ■ « le morceau » @ 304,1049
+texte « 132 Tempo » @ 435,1048
+icône ↶ « Annuler » [désactivé] @ 64,1049
+image ↷ @ 173,1031
+icône ⋮ « Plus » @ 534,1049
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

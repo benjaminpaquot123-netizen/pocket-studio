@@ -63,21 +63,28 @@ object WavExporter {
      * Copies [file] into the shared Music folder (no permission needed). Blocking: call off the main thread.
      * Audit ultra round 2 (n° 10): the media store checks the MIME type against its own table (« audio/wav »
      * is « audio/x-wav » there): the platform's type for the file's extension is tried first, then [mime].
+     * [copies]: where the copy made is noted, for [removeCopies].
      */
-    fun copyToMusic(context: Context, file: File, mime: String = "audio/wav"): Boolean =
-        mimesFor(file, mime).any { copyInto(context, file, it, MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, MUSIC_FOLDER) }
+    fun copyToMusic(context: Context, file: File, mime: String = "audio/wav", copies: MutableList<android.net.Uri>? = null): Boolean =
+        mimesFor(file, mime).any { copyInto(context, file, it, MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, MUSIC_FOLDER, copies) }
 
     /** Android's collection for [DOCUMENTS_FOLDER] (read back by « Mes fichiers »). */
     val DOCUMENTS_COLLECTION: android.net.Uri get() = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
 
     /** A text file (an export's report) or a project's .zip into Documents › BenStudio. Blocking. */
-    fun copyToDocuments(context: Context, file: File, mime: String = "text/plain"): Boolean =
-        mimesFor(file, mime).any { copyInto(context, file, it, DOCUMENTS_COLLECTION, DOCUMENTS_FOLDER) }
+    fun copyToDocuments(context: Context, file: File, mime: String = "text/plain", copies: MutableList<android.net.Uri>? = null): Boolean =
+        mimesFor(file, mime).any { copyInto(context, file, it, DOCUMENTS_COLLECTION, DOCUMENTS_FOLDER, copies) }
 
     private fun mimesFor(file: File, mime: String): List<String> =
         listOfNotNull(android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(file.extension.lowercase()), mime).distinct()
 
-    private fun copyInto(context: Context, file: File, mime: String, collection: android.net.Uri, folder: String): Boolean = runCatching {
+    /** The [copies] of an export cancelled or failed leave the shared folders. Blocking: call off the main thread. */
+    fun removeCopies(context: Context, copies: MutableList<android.net.Uri>) {
+        copies.forEach { uri -> runCatching { context.contentResolver.delete(uri, null, null) } }
+        copies.clear()
+    }
+
+    private fun copyInto(context: Context, file: File, mime: String, collection: android.net.Uri, folder: String, copies: MutableList<android.net.Uri>?): Boolean = runCatching {
         val resolver = context.contentResolver
         val values = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, file.name)
@@ -91,6 +98,7 @@ object WavExporter {
             values.clear()
             values.put(MediaStore.MediaColumns.IS_PENDING, 0)
             resolver.update(uri, values, null, null)
+            copies?.add(uri)
             true
         } catch (e: Exception) {
             resolver.delete(uri, null, null)

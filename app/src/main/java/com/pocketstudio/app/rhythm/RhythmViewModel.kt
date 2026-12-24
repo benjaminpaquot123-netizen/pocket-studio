@@ -597,6 +597,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private var liveDrivePlayedKey: Int? = null
     /** An export's own drive came in: an estimate does not take its place. */
     private var liveDriveFromExport = false
+    /** The aim ([loudnessAim]) [liveDriveDb] was found for: given to the engine only while the song still aims there (C18-rythme-464). */
+    private var liveDriveAim: Pair<Float?, Boolean>? = null
+    /** The aim of the drive the engine holds ([giveKnownDrive]); null: none given since it was forgotten. */
+    private var liveDriveGivenAim: Pair<Float?, Boolean>? = null
+    /** Which track each number names, for what is prepared in the background (C18-rythme-226, 466). */
+    private val trackLives = TrackLives()
+    /** Takes on their track, but not yet in a project saved on disk (a full phone): their waiting note goes at the next save (C18-rythme-223). */
+    private val unsavedTakes = LinkedHashSet<String>()
+    /** What the last Live take lost, as said on screen: what is known later adds to it (C18-rythme-284). */
+    private var takeLossNotice: String? = null
     /** The estimated drive (dB), for tests and the bug report's journal. */
     @Volatile internal var liveDriveDb: Float? = null
         private set
@@ -1238,6 +1248,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         session.edit(key) { p -> if (p.instrumentTracks.none { it.id == id }) p else p.withTrack(transform(p.track(id)).sanitized()) }
     }
 
+    /**
+     * Track [id] is frozen (its song plays a recording of it): [words] say why nothing changes.
+     * A change let through would go unheard until « Dégeler » (C18-rythme-46, 49, 298).
+     */
+    private fun refusedFrozen(id: Int, words: String = tr("Piste gelée : « Dégeler » pour changer son son.")): Boolean {
+        if (!com.pocketstudio.model.Freeze.isFrozen(project.value, id)) return false
+        _notice.value = words
+        return true
+    }
+
     /** Track [id] is in the project (a sheet may still be open on one just deleted). */
     private fun hasTrack(id: Int): Boolean = project.value.instrumentTracks.any { it.id == id }
 
@@ -1304,7 +1324,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (track == id) selectTrack(0)
         forgetPlayedOn(id)
         session.edit { it.removeTrack(id) }
+        trackLives.removed(TrackLives.instrument(id))
         pushTracks()
+        pushAudio()  // C18-rythme-367: its frozen sound goes too
         pushMixer()
         pushAutomation()
         releaseUnusedFonts()
@@ -1321,9 +1343,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val name = project.value.track(0).name
         forgetPlayedOn(0)
         session.edit { it.removeFirstTrack() }
+        trackLives.removed(TrackLives.instrument(0))
         // Another track to show the synth screen with, when there is one.
         project.value.tracks.firstOrNull()?.let { if (track == 0) selectTrack(it.id) }
         pushTracks()
+        pushAudio()  // C18-rythme-367: its frozen sound goes too
         pushMixer()
         pushAutomation()
         releaseUnusedFonts()
@@ -1758,6 +1782,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Kept synth sound [i] on the track shown: its sound and its effects, one undo step. */
     fun applySynthFavorite(i: Int, confirmed: Boolean = false) {
         val k = _favorites.value.synth.getOrNull(i) ?: return
+        if (refusedFrozen(track)) return
         // COQUILLE-6, DIALOG-83: the track's hand-tuned sound, not kept, is not lost without a word.
         if (!confirmed && tunedUnkept(track, plaits = false)) { _keptAsk.value = KeptAsk("synth", i, k.name); return }
         if (keptFxRefused(track, k.fx)) return
@@ -1770,6 +1795,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Kept Plaits sound [i] on the track shown: its sound and its effects, one undo step. */
     fun applyPlaitsFavorite(i: Int, confirmed: Boolean = false) {
         val k = _favorites.value.plaits.getOrNull(i) ?: return
+        if (refusedFrozen(track)) return
         if (!confirmed && tunedUnkept(track, plaits = true)) { _keptAsk.value = KeptAsk("plaits", i, k.name); return }
         if (keptFxRefused(track, k.fx)) return
         val key = "kept:" + System.nanoTime()
@@ -1781,6 +1807,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A new layer of [sound] on track [id] for [role] ([com.pocketstudio.model.LayerRole]): one undo step. False when it has three. */
     fun addLayer(id: Int, sound: com.pocketstudio.model.LayerSound, role: String = "", label: String = ""): Boolean {
+        if (refusedFrozen(id)) return false
         val ok = editLayers(id, null) { it.addLayer(id, sound, role, label) }
         if (!ok && hasTrack(id)) _notice.value = tr("Quatre sons par piste au maximum : retire une couche pour en ajouter une autre.")
         return ok
@@ -1789,6 +1816,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Layer [index] of track [id] removed: one undo step (« Annuler » brings it back). */
     fun removeLayer(id: Int, index: Int) {
         if (index !in project.value.layersOf(id).indices) return
+        if (refusedFrozen(id)) return
         listening.remove(id)
         editLayers(id, null) { it.removeLayer(id, index) }
     }
@@ -1805,6 +1833,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Layer [index] of track [id] changed by [transform] (its sound, its effects…): one undo step per [key]. */
     fun editLayer(id: Int, index: Int, key: String? = null, transform: (com.pocketstudio.model.TrackLayer) -> com.pocketstudio.model.TrackLayer) {
         if (index !in project.value.layersOf(id).indices) return
+        if (refusedFrozen(id)) return
         editLayers(id, key?.let { "layer-$id-$index-$it" }) { it.editLayer(id, index, transform) }
     }
 
@@ -2112,6 +2141,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         val name = project.value.audioTracks.firstOrNull { it.id == id }?.name
         session.edit { it.removeAudioTrack(id) }
+        trackLives.removed(TrackLives.audio(id))
         pushAudio()
         pushMixer()
         pushAutomation()
@@ -2171,6 +2201,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (track.clip != null) return
         if (session.undoDepth == made.depth && project.value == made.after) stepBack()
         else session.edit { it.removeAudioTrack(made.id) }
+        trackLives.removed(TrackLives.audio(made.id))
         if (lastRecordTrack == made.id) lastRecordTrack = -1
         pushAudio()
         pushMixer()
@@ -2247,7 +2278,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // Its sound is on disk only: read again, then sent to the engine; the other one leaves memory.
         reloadMissingSamples()
         pushAudio()
-        padSamples.prune(project.value.sampleFiles)
+        pruneSounds()
     }
 
     /** « Prises »: take [index] of track [id]'s other takes left out (Annuler brings it back). */
@@ -2286,8 +2317,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun clearAudioClip(id: Int) = editAudio(id) { it.copy(clip = null) }
 
     /** A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts. A take playing there goes to « Prises » (C18-remix-157). */
-    private suspend fun putClip(id: Int, pcm: Pcm, name: String) {
+    private suspend fun putClip(id: Int, pcm: Pcm, name: String, life: Long) {
         val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
+        // C18-rythme-226: its track deleted meanwhile, or its number given to another: said, nothing lands.
+        if (!stillThere(TrackLives.audio(id), life)) {
+            prepared.native.close()
+            throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
+        }
         padSamples.register(prepared)
         val bars = AudioClip.barsFor(pcm.seconds, project.value.tempoBpm, project.value.beatsPerBar)
         val clip = AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar).copy(seconds = pcm.seconds)
@@ -2299,7 +2335,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         sayForgotten(forgotten)
         // Long clips weigh tens of MB each: older takes and edits leave memory (Annuler reloads them).
-        padSamples.prune(project.value.sampleFiles)
+        pruneSounds()
+    }
+
+    /** The sounds the project no longer uses leave memory, never those an export under way still plays (C18-rythme-220). */
+    private fun pruneSounds() = padSamples.prune(project.value.sampleFiles + exportHold?.project?.sampleFiles.orEmpty())
+
+    /** An export or a video is over: what only it still played leaves memory. */
+    private fun afterRender() {
+        exportHold = null
+        pruneSounds()
+        releaseUnusedMulti()
     }
 
     /** After Annuler / Rétablir: sounds freed by [PadSamples.prune] come back from their files. */
@@ -2343,6 +2389,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         minOf(com.pocketstudio.model.AudioClip.MAX_LOOP, com.pocketstudio.model.AudioClip.MAX_LOOP / 16 * project.value.stepsPerBar)
 
     fun importAudio(id: Int, uri: Uri) {
+        val life = trackLives.of(TrackLives.audio(id))
         audioJob(tr("Lecture du fichier…")) {
             val app = getApplication<Application>()
             val name = PadSamples.nameFrom(displayName(app, uri))
@@ -2352,6 +2399,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Exception) {
                 throw UserMessage(tr("Ce fichier n'a pas pu être lu (%s).", e.message ?: tr("format inconnu")))
             }
+            if (!stillThere(TrackLives.audio(id), life)) throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
             AppLog.add("Piste audio ${id + 1} : « $name », ${"%.1f".format(pcm.seconds)} s")
             val loopSeconds = maxLoopSteps() * 15.0 / project.value.tempoBpm
             val clip = project.value.audioTracks.firstOrNull { it.id == id }?.clip
@@ -2362,7 +2410,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 clip?.song != true && pcm.seconds > loopSeconds ->
                     _notice.value = tr("À ce tempo, une piste audio boucle au bout de 64 mesures : choisis « Tout le morceau » pour que « %s » joue en entier.", name)
             }
-            putClip(id, pcm, name)
+            putClip(id, pcm, name, life)
         }
     }
 
@@ -2517,7 +2565,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             next.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }.id
         }
         AppLog.add("Son généré « $name » sur la piste audio ${id + 1}")
-        audioJob(tr("Pose du son…")) { putClip(id, pcm, name) }
+        val life = trackLives.of(TrackLives.audio(id))
+        audioJob(tr("Pose du son…")) { putClip(id, pcm, name, life) }
     }
 
     /**
@@ -2607,6 +2656,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun recordAudio(id: Int) = recordAudio(id, null)
 
+    /** The take asked for last, until it ends or is cancelled (null: none). */
+    private var takeToken: Any? = null
+
     private fun recordAudio(id: Int, punch: PunchIn?) {
         if (_audioRecording.value != null) return
         // Audit ultra round 1 (n° 29): never a silent « Enregistrer »: why, and what to do.
@@ -2633,6 +2685,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val start = if (punch != null) anchor.from else p.takeStart(previous, anchor, p.scene)
         takePlan = TakePlan(id, anchor, start, p.tempoBpm, p.stepsPerBar, previous?.file, scene = if (anchor.song) null else p.scene, punch = punch, songPart = songPart, songSize = p.song.size)
         _audioRecording.value = AudioRecordingUi(id, waiting = true, song = songPart >= 0)
+        // C18-rythme-42: this take's own mark: another one may have started on the same track meanwhile.
+        val mine = Any()
+        takeToken = mine
         viewModelScope.launch {
             // Opening the microphone can take up to a second: never on the main thread.
             // No longer than a track can loop at this tempo (64 bars): the rest would never play.
@@ -2654,12 +2709,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 AppLog.add("Micro : ouverture impossible (${e.javaClass.simpleName}: ${e.message})")
                 0L
             }
-            if (_audioRecording.value?.track != id) {  // cancelled meanwhile
+            if (takeToken !== mine) {  // cancelled meanwhile (another take may already wait on this track)
                 TakeVault.app.discard(handle)
                 return@launch
             }
             if (handle == 0L) {
                 _audioRecording.value = null
+                takeToken = null
                 takePlan = null
                 // Lot A, SONS-77: the take never started: the empty track made for it goes.
                 dropTrackMadeForTake()
@@ -2715,10 +2771,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                         break
                     }
                     if (st[0] > 1.5f) {  // full (or the transport stopped): the take ends by itself
-                        if (st[1] >= (seconds - 1) * OfflineExport.SAMPLE_RATE.toFloat()) {
-                            _notice.value = tr("La prise s'est arrêtée toute seule : elle a atteint sa durée maximale (%d s). Elle est gardée.", seconds)
-                        }
-                        stopAudioRecording()
+                        endTake(full = seconds.takeIf { st[1] >= (seconds - 1) * OfflineExport.SAMPLE_RATE.toFloat() })
                         break
                     }
                     kotlinx.coroutines.delay(50)
@@ -2792,7 +2845,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Ends the take: the song stops and the recording becomes the track's clip (Annuler possible). */
-    fun stopAudioRecording() {
+    fun stopAudioRecording() = endTake(full = null)
+
+    /** [full]: the take ended by itself at its longest (seconds): said kept only once it is on its track (C18-rythme-468). */
+    private fun endTake(full: Int?) {
         val ui = _audioRecording.value ?: return
         // Kept: the track made for the take is the user's now, never dropped by a later cancel (C01 review);
         // only a take that gives nothing takes it away (lot A, SONS-77).
@@ -2802,6 +2858,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         recordHandle = 0L
         recordPoll?.cancel()
         _audioRecording.value = null
+        takeToken = null
         recordingSong = false
         val request = if (handle != 0L) takeRequest(handle, ui.waiting) else null
         val punch = takePlan?.punch
@@ -2820,7 +2877,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val r = written.await()
             if (r !is TakeVault.Outcome.Saved) dropTrackMadeForTake(made)
             when (r) {
-                is TakeVault.Outcome.Saved -> if (punch != null) placePunch(r, punch) else placeTake(r, request.latencyFrames)
+                is TakeVault.Outcome.Saved -> {
+                    if (punch != null) placePunch(r, punch) else placeTake(r, request.latencyFrames)
+                    if (full != null) _notice.value = tr("La prise s'est arrêtée toute seule : elle a atteint sa durée maximale (%d s). Elle est gardée.", full)
+                }
                 TakeVault.Outcome.Nothing -> Unit  // stopped during the count-in: nothing was recorded
                 TakeVault.Outcome.TooShort -> throw UserMessage(tr("La prise est trop courte ou le micro n'a rien donné."))
                 TakeVault.Outcome.Silent -> throw UserMessage(tr("Le micro n'a rien entendu : rapproche-toi et réessaie."))
@@ -2850,16 +2910,42 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         sayForgotten(forgotten)
         AppLog.add("Prise audio : ${"%.1f".format(r.take.seconds)} s, latence compensée ${latencyFrames * 1000 / OfflineExport.SAMPLE_RATE} ms")
         // The waiting note goes only once the project with the take is really on disk.
-        if (withContext(NonCancellable) { session.flush() }) {
-            withContext(Dispatchers.IO) { PendingTakes.remove(store.folder(projectId), r.take.file) }
-        } else {
-            AppLog.add("Prise : projet pas encore sauvé, la prise reste en attente")
-        }
+        saveTake(r.take.file)
         val prepared = withContext(Dispatchers.Default) { padSamples.prepared(r.take.file, r.pcm) }
         padSamples.register(prepared)
         pushAudio()
         // Long clips weigh tens of MB each: older takes and edits leave memory (Annuler reloads them).
-        padSamples.prune(project.value.sampleFiles)
+        pruneSounds()
+    }
+
+    /** The project with the take [file] on its track goes to disk, then its waiting note goes; a phone too full tries again. */
+    private suspend fun saveTake(file: String) {
+        unsavedTakes += file
+        if (saveAndSettleTakes()) return
+        AppLog.add("Prise : projet pas encore sauvé, la prise reste en attente")
+        if (takeSaves?.isActive == true) return
+        takeSaves = viewModelScope.launch {
+            while (unsavedTakes.isNotEmpty()) {
+                kotlinx.coroutines.delay(TAKE_SAVE_RETRY_MS)
+                saveAndSettleTakes()
+            }
+        }
+    }
+
+    private var takeSaves: kotlinx.coroutines.Job? = null
+
+    /**
+     * Everything to disk (false: not yet). The takes placed before it are then in the project saved,
+     * or undone in it: their waiting notes go, or the next opening would put them back (C18-rythme-223).
+     */
+    private suspend fun saveAndSettleTakes(): Boolean = withContext(NonCancellable) {
+        val placed = unsavedTakes.toList()
+        val saved = session.flush()
+        if (saved && placed.isNotEmpty()) {
+            withContext(Dispatchers.IO) { placed.forEach { PendingTakes.remove(store.folder(projectId), it) } }
+            unsavedTakes -= placed.toSet()
+        }
+        saved
     }
 
     /** The ninth take pushed [forgotten] out of the takes kept. */
@@ -2922,12 +3008,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             base = null
         }
         AppLog.add("Prise audio : mesures ${punch.from / project.value.stepsPerBar + 1} à ${punch.until / project.value.stepsPerBar} refaites")
-        if (withContext(NonCancellable) { session.flush() }) {
-            withContext(Dispatchers.IO) { PendingTakes.remove(folder, r.take.file) }
-        }
+        saveTake(r.take.file)
         reloadMissingSamples()
         pushAudio()
-        padSamples.prune(project.value.sampleFiles)
+        pruneSounds()
     }
 
     private var takeJob: kotlinx.coroutines.Job? = null
@@ -2948,6 +3032,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         recordHandle = 0L
         recordPoll?.cancel()
         _audioRecording.value = null
+        takeToken = null
         recordingSong = false
         val punched = takePlan?.punch != null
         takePlan = null
@@ -2996,7 +3081,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         pushAudio()
-        padSamples.prune(project.value.sampleFiles)
+        pruneSounds()
     }
 
     /**
@@ -3155,9 +3240,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * [pcm] becomes the selected track's instrument, played across the keys from the note it was
      * recorded at (detected). An 808 glides between held notes from the start. One undo step.
      */
-    fun useAsTrackSound(pcm: Pcm, name: String, kind: String? = null): Boolean {
+    fun useAsTrackSound(pcm: Pcm, name: String, kind: String? = null): Boolean =
+        soundOnKeys(pcm, name, kind, track, trackLives.of(TrackLives.instrument(track)))
+
+    /** The same for track [id], when it was [life] (the sound may have taken a while to read: C18-rythme-226). */
+    private fun soundOnKeys(pcm: Pcm, name: String, kind: String?, id: Int, life: Long): Boolean {
         if (_trackSoundBusy.value == BUSY_TRACK_SOUND) return false
-        val id = track
+        if (refusedFrozen(id)) return false
         _trackSoundBusy.value = BUSY_TRACK_SOUND
         viewModelScope.launch {
             try {
@@ -3168,9 +3257,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
                 padSamples.register(prepared)
-                // The track went away meanwhile (deleted, undone): never land on another one.
-                if (id != 0 && project.value.tracks.none { it.id == id }) {
+                // The track went away meanwhile (deleted, undone), its number perhaps on another: never land on that one.
+                // (The first track, deleted before the sound was asked for, is only hidden: a sound brings it back.)
+                if (trackLives.of(TrackLives.instrument(id)) != life || (id != 0 && project.value.tracks.none { it.id == id })) {
                     _trackSoundBusy.value = tr("La piste a été supprimée entre-temps : rien n'a changé.")
+                    return@launch
+                }
+                if (refusedFrozen(id)) {  // frozen while the sound was being prepared
+                    _trackSoundBusy.value = null
                     return@launch
                 }
                 // A 808 glides, unless the track plays chords (one gliding voice would drop them).
@@ -3191,7 +3285,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 pushSampled(id = id)
                 pushPlaits(id = id)
                 releaseUnusedFonts()
-                padSamples.prune(project.value.sampleFiles)
+                pruneSounds()
                 _trackSoundBusy.value = if (root == null) tr("Note d'origine introuvable : règle-la à l'oreille avec − et +.") else null
                 if (NativeEngine.isAvailable && !_transport.value.playing) previewNote(root?.let { Math.round(it) }?.coerceIn(24, 96) ?: 60)
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -3212,6 +3306,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val s = project.value.drums.lanes[_transport.value.selectedPad].sample ?: return false
         // Another sound is still being prepared for the keyboard: this touch waits for it.
         if (_trackSoundBusy.value == BUSY_TRACK_SOUND) return false
+        val id = track
+        val life = trackLives.of(TrackLives.instrument(id))
         viewModelScope.launch {
             val pcm = readOrNull { padSamples.read(s.file) }
             if (pcm == null || pcm.frames == 0) {
@@ -3226,7 +3322,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 val frames = data.size / ch
                 data = FloatArray(data.size) { i -> data[(frames - 1 - i / ch) * ch + i % ch] }
             }
-            useAsTrackSound(Pcm(data, ch, pcm.sampleRate), s.name)
+            soundOnKeys(Pcm(data, ch, pcm.sampleRate), s.name, null, id, life)
         }
         return true
     }
@@ -3326,6 +3422,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A sound file of the phone on the keyboard of the selected track. */
     fun importTrackSound(uri: Uri) {
+        val id = track
+        if (refusedFrozen(id)) return
+        val life = trackLives.of(TrackLives.instrument(id))
         viewModelScope.launch {
             val app = getApplication<Application>()
             val name = PadSamples.nameFrom(displayName(app, uri))
@@ -3335,12 +3434,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             AppLog.add("Son au clavier importé « $name » : ${"%.1f".format(pcm.seconds)} s")
-            useAsTrackSound(pcm.withoutTail(), name)
+            soundOnKeys(pcm.withoutTail(), name, null, id, life)
         }
     }
 
     /** A change to the selected track's sampled sound (slider drags merge into one undo step per [key]). */
     fun editSampled(key: String?, transform: (SampledPatch) -> SampledPatch) {
+        if (refusedFrozen(track)) return
         editTrack(key?.let { "sampled-$it-$track" }) { it.copy(sampled = transform(it.sampled)) }
         pushSampled()
     }
@@ -3362,6 +3462,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** 0 = subtractive synth, 1 = Plaits, 2 = the sampled sound, 4 = the 808; leaves any General MIDI instrument. */
     fun selectSynthEngine(engine: Int) {
+        if (refusedFrozen(track)) return
         editTrack { it.copy(engine = engine, instrument = null) }
         pushInstrument()
         pushSampled()
@@ -3499,7 +3600,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Lets go of the instruments no track plays any more (the engine keeps its own references while they ring). */
     private fun releaseUnusedMulti() {
-        val used = project.value.multiPacks
+        // C18-rythme-465: an export under way still plays the instruments it was asked with.
+        val used = project.value.multiPacks + exportHold?.project?.multiPacks.orEmpty()
         multiBanks.keys.filter { it !in used }.forEach { multiBanks.remove(it)?.close() }
     }
 
@@ -3508,7 +3610,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * instrument's fallback, heard while it loads and on a phone without it). One undo step.
      */
     fun useMultiInstrument(pack: String, name: String, fallback: String, id: Int = track) {
-        if (!hasTrack(id)) return
+        if (!hasTrack(id) || refusedFrozen(id)) return
         editTrack(id = id) {
             it.copy(
                 name = followingName(it.name, name),
@@ -3530,7 +3632,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Track [id] plays the 808 (glide on). One undo step. */
     fun use808(id: Int = track) {
-        if (!hasTrack(id)) return
+        if (!hasTrack(id) || refusedFrozen(id)) return
         editTrack(id = id) {
             it.copy(
                 engine = InstrumentTrack.ENGINE_808, instrument = null,
@@ -3545,6 +3647,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setPlaitsModel(model: Int) {
+        if (refusedFrozen(track)) return
         editTrack { it.copy(plaits = it.plaits.copy(model = model)) }
         if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits, "plaits-model")
         pushPlaits()
@@ -3557,6 +3660,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setPlaitsParam(param: Int, value: Float) {
+        if (refusedFrozen(track)) return
         editTrack("plaits-$param-$track") { it.copy(plaits = it.plaits.with(param, value)) }
         if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits, "plaits-$param")
         if (NativeEngine.isAvailable) NativeEngine.setPlaitsParam(param, value.coerceIn(0f, 1f), track)
@@ -3647,7 +3751,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         lastEdited = now
         if (before === now || _loopPart.value || !_followSong.value || !songPlaying()) return
         if (_recording.value || _audioRecording.value != null || _take.value.running) return
-        if (!editedShownScene(before, now)) return
+        // C18-rythme-389: a stroke on a « Par partie » curve is such an edit; a knob's gesture being recorded is not.
+        if (!editedShownScene(before, now, curves = !gestureOn)) return
         _loopArmedBySelf.value = true
         setLoopPart(true)
     }
@@ -4004,6 +4109,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun setBeatsPerBar(beats: Int) {
         session.edit { it.withBeatsPerBar(beats) }
         syncEngine()
+        // C18-rythme-140: what waits for its turn was sent, and its swap armed, in the old metre.
+        if (NativeEngine.isAvailable && _transport.value.playing) restageWaiting(_sessionUi.value)
     }
 
     /** The timeline's long press: track [key] plays scene [scene] in song part [index] (one undo step). */
@@ -4032,7 +4139,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val ui = _sessionUi.value
         val song = project.value.song
         if (!NativeEngine.isAvailable || !_transport.value.playing || ui.songIndex < 0 || song.isEmpty()) return
-        if (ui.songIndex == index && removedPlaying == null) pushPart(project.value, song[index].scene, song[index])
+        if (ui.songIndex == index && removedPlaying == null) {
+            // C18-rythme-469: the grid too, so that what is added next goes to a track on, not to one off.
+            _liveGrid.value = gridOfPart(song[index], song[index].scene, liveTransportStep(), slotStatesNow())
+            pushPart(project.value, song[index].scene, song[index])
+        }
         stageSongPart()
     }
 
@@ -4203,7 +4314,85 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val playing = if (ui.removed == null) map(ui.songIndex, true) else ui.songIndex
         val queued = if (ui.queued < 0) -1 else map(ui.queued, ui.removed == null)
         _sessionUi.value = ui.copy(songIndex = playing.coerceIn(0, (project.value.song.size - 1).coerceAtLeast(0)), queued = queued)
-        stageSongPart()
+        sendSongPlaces()
+    }
+
+    /** The removed part still plays: the places of what follows it are sent when it ends ([sendSongPlaces]). */
+    private var placesWait = false
+
+    /**
+     * C18-rythme-250, 368, 452, 470: the length or the order of the parts changed. Everything placed from them goes to
+     * the engine again: the voices (their place in the song, or their pass of the part), the song's curves, and while
+     * the song plays the end of the part on now, what follows it and the song position ([alignSongPosition]).
+     */
+    private fun sendSongPlaces() {
+        lengthsSent = lengthsOf(project.value)
+        if (!NativeEngine.isAvailable) return
+        placesJob?.cancel()
+        // A part taken out of the song plays to its end: the voices moved onto its time would sound over it.
+        // While singing, the engine's place is left alone until the next part ([alignSongPosition]): they wait with it.
+        placesWait = removedPlaying != null || songPlaying() && _audioRecording.value != null
+        if (songPlaying()) stageSongPart()
+        if (placesWait || removedPlaying != null) return
+        if (!songMarked) { pushPlaces(); return }
+        // The voice heard would jump if its place moved before the engine's: sent during the step before the mark, both
+        // take effect on the mark's own step (AudioTracks.cpp picks a start up on the next step).
+        val swaps = NativeEngine.sceneSwaps()
+        placesJob = viewModelScope.launch {
+            while (songMarked && _transport.value.playing && NativeEngine.sceneSwaps() == swaps && NativeEngine.transportStep() < songMarkStep - 1) kotlinx.coroutines.delay(5)
+            pushPlaces()
+        }
+    }
+
+    private var placesJob: kotlinx.coroutines.Job? = null
+
+    /** The lengths (scenes, song parts) the engine's places were last sent for. */
+    private var lengthsSent: List<List<Int>>? = null
+
+    private fun lengthsOf(p: Project) = listOf(p.allScenes.indices.map(p::sceneSteps), p.song.map(p::partSteps))
+
+    /** C18-rythme-368: whatever made a part longer or shorter while it plays (a take that makes room, « Annuler »...). */
+    private fun followLengths() {
+        if (lengthsOf(project.value) == lengthsSent) return
+        // Posted: this runs inside the edit, before its gesture has said which part plays now ([followSongEdit]).
+        viewModelScope.launch(Dispatchers.Main) {
+            val lengths = lengthsOf(project.value)
+            if (lengths == lengthsSent) return@launch
+            if (lengthsSent != null && _transport.value.playing) sendSongPlaces() else lengthsSent = lengths
+        }
+    }
+
+    private fun pushPlaces() {
+        placesWait = false
+        val p = project.value
+        pushAudio(p)
+        p.automation.forEachIndexed { i, lane -> if (lane.mode == AutomationLane.SONG) pushSongCurve(p, i, lane) }
+    }
+
+    /** A song position on its way to the engine, not to be left there for another scene or the next ▶ ([dropAloneEnd]). */
+    private var songMarked = false
+    private var songMarkStep = 0
+
+    /**
+     * The engine counts the song position from where the part on now began: a part before it made longer, moved or
+     * removed leaves that count behind until the next part. It is put right two steps ahead.
+     */
+    private fun alignSongPosition() {
+        val ui = _sessionUi.value
+        val p = project.value
+        val part = p.song.getOrNull(ui.songIndex) ?: return
+        if (ui.removed != null || !_transport.value.playing || !NativeEngine.isAvailable || _take.value.running || _audioRecording.value != null) return
+        fun read() = listOf(NativeEngine.sceneSwaps(), NativeEngine.transportStep(), NativeEngine.absoluteStep(), NativeEngine.songStep())
+        // The audio thread writes them one by one: the same twice, or left to the next change.
+        val now = read()
+        if (now != read() || now[0] != swapsSeen || now.drop(1).any { it < 0 }) return
+        val (_, step, local, songStep) = now
+        if (local + SONG_MARK_AHEAD >= p.partSteps(part)) return  // the next part puts it right
+        val place = p.songStepOf(ui.songIndex) + local
+        if (place == songStep) return
+        songMarked = true
+        songMarkStep = step + SONG_MARK_AHEAD
+        NativeEngine.markSong(songMarkStep, place + SONG_MARK_AHEAD)
     }
 
     /**
@@ -4283,7 +4472,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val removed = ui.removed ?: before[index].takeIf { removedNow }
         val playing = songIndexAfterRemoval(ui.songIndex, index, song.size)
         _sessionUi.value = ui.copy(songIndex = playing, removed = removed, queued = queued)
-        stageSongPart()
+        sendSongPlaces()
     }
 
     /** What follows the part (song curves, song clips) moves with its new end, in the same undo step. */
@@ -4291,7 +4480,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (heldByVoiceTake()) return
         session.edit("song-$index") { p -> p.withSongRepeats(index, repeats) }
         // The part playing now: its end moves (a swap armed for a bar already gone waits for the next bar).
-        if (songPlaying() && index == _sessionUi.value.songIndex && removedPlaying == null) stageSongPart()
+        // C18-rythme-250: any part: what follows it moves.
+        if (songPlaying()) sendSongPlaces()
     }
 
     /**
@@ -4469,6 +4659,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val part = song[index]
         // Playing is not an edit: no undo step for the screens going to the part's scene.
         if (_followSong.value) session.showQuietly { it.switchScene(part.scene) }
+        forgetOtherDrive()
         syncEngine()
         pushPart(project.value, part.scene, part)  // the part's scene without its muted tracks
         applyAutomationState(project.value, project.value.automationBefore(index))
@@ -4478,7 +4669,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // found is given once more with the target syncEngine just sent (a target left by another
         // project would have moved it).
         estimateLiveDrive()
-        if (!liveDriveFromExport && liveDriveKey != null && liveDrivePlayedKey != liveDriveKey) {
+        // Only a gain found for what the song aims at now (C18-rythme-464), an export's own too once forgotten.
+        val toGive = liveDriveGiven == null || (!liveDriveFromExport && liveDriveKey != null && liveDrivePlayedKey != liveDriveKey)
+        if (toGive && liveDriveAim == loudnessAim(project.value)) {
             liveDriveDb?.let { giveKnownDrive(project.value, it, liveDriveLevel) }
             liveDrivePlayedKey = liveDriveKey
         }
@@ -4498,17 +4691,56 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     private var restageJob: kotlinx.coroutines.Job? = null
 
+    /**
+     * C18-rythme-140, 141, 262, 456, 458, 472: any edit may change what waits (a scene's drums played by the next part,
+     * a track removed or copied everywhere, a melody spread, where a voice plays), whatever scene is shown: it is sent
+     * again when it is no longer what the engine was given ([waitingSent]).
+     */
     private fun restageIfEditingUpcoming() {
-        val ui = _sessionUi.value
-        if (ui.pending != project.value.scene || !_transport.value.playing || !NativeEngine.isAvailable) return
+        if (!somethingWaits()) return
         restageJob?.cancel()
         restageJob = viewModelScope.launch {
             kotlinx.coroutines.delay(150)  // one resend after a burst of edits
-            val ui2 = _sessionUi.value
-            if (ui2.pending != project.value.scene || !_transport.value.playing) return@launch
-            restageWaiting(ui2)
+            // Swapped, not seen yet by the 40 ms watch: sent now, it would play twice.
+            if (somethingWaits() && NativeEngine.sceneSwaps() != swapsSeen) {
+                swapsSeen = NativeEngine.sceneSwaps()
+                onSceneSwapped()
+                return@launch
+            }
+            val ui = _sessionUi.value
+            if (somethingWaits() && waitingAsItShouldBe(ui) != waitingSent) restageWaiting(ui)
         }
     }
+
+    private fun somethingWaits(): Boolean =
+        (_sessionUi.value.pending != null || _sessionUi.value.ending) && _transport.value.playing && NativeEngine.isAvailable
+
+    /** What the engine was given for its next swap: when, from which song step, in which metre, and what plays ([partContent]). */
+    private var waitingSent: Waiting? = null
+
+    private data class Waiting(val steps: Int, val songStep: Int, val bar: Int, val content: List<Any?>?)
+
+    /** What [stageSongPart] or [stageScene] would send for [ui] now. */
+    private fun waitingAsItShouldBe(ui: SessionUi): Waiting? {
+        val p = project.value
+        if (ui.songIndex < 0) {
+            val scene = ui.pending ?: return null
+            val part = p.song.getOrNull(ui.queued) ?: return Waiting(0, 0, p.stepsPerBar, partContent(p, scene, null))
+            return Waiting(0, p.songStepOf(ui.queued), p.stepsPerBar, partContent(p, part.scene, part))
+        }
+        val steps = p.partSteps(ui.removed ?: p.song.getOrNull(ui.songIndex) ?: return null)
+        val next = nextSongIndex(ui)
+        val part = p.song.getOrNull(next) ?: return Waiting(steps, 0, p.stepsPerBar, null)
+        return Waiting(steps, p.songStepOf(next), p.stepsPerBar, partContent(p, part.scene, part))
+    }
+
+    /** The song part that follows the one on now (-1: the song ends). Recording a take over the whole song: no loop, it ends with the song. */
+    private fun nextSongIndex(ui: SessionUi): Int =
+        songNextIndexLooped(ui.songIndex, ui.queued, project.value.song.size, project.value.songLoops && !recordingSong, if (recordingSong) null else loopNow())
+
+    /** The song part waiting for its swap (null: a scene on its own). */
+    private fun waitingPart(ui: SessionUi): SongPart? =
+        project.value.song.getOrNull(if (ui.songIndex >= 0) nextSongIndex(ui) else ui.queued)?.takeIf { it.scene == ui.pending }
 
     /** Sends what waits for its swap ([ui]) again, as the project is now. */
     private fun restageWaiting(ui: SessionUi) {
@@ -4552,6 +4784,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         NativeEngine.setStaging(false)
         // A scene alone (not a song part) plays outside the song.
         NativeEngine.armSceneSwap(afterSteps, restartsSong, songStep, leavesSong = part == null && !restartsSong)
+        val p = project.value
+        waitingSent = Waiting(afterSteps, songStep, p.stepsPerBar, partContent(p, index, part))
         watchSwaps()
     }
 
@@ -4579,13 +4813,57 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** The patterns of scene [index] as [part] plays them (to the playing or the waiting slot). */
+    /** Scene [index] as [part] plays it. Phase 37: a frozen track's notes are silent in the song (its sound plays from its audio track). */
+    private fun viewOf(p: Project, index: Int, part: SongPart?): Project {
+        val frozen = if (part != null) com.pocketstudio.model.Freeze.mutedKeys(p) else emptySet()
+        return if (part != null) p.partView(if (frozen.isEmpty()) part else part.copy(muted = part.muted + frozen)) else p.sceneView(index)
+    }
+
+    /** Everything [pushPart] sends that waits with the part, to be compared: the two change together. */
+    private fun partContent(p: Project, index: Int, part: SongPart?): List<Any?> {
+        val view = viewOf(p, index, part)
+        val sceneSteps = if (part != null) null else p.sceneSteps(index)
+        return listOf(
+            view.drums,
+            view.acid.length, view.acid.root, view.acid.steps,
+            view.instrumentTracks.map { it.id to it.notes },
+            (0 until AudioTrack.MAX).map { audioPlays(p, it, part, index) },
+            p.audioTracks.map { t -> t.id to t.clip?.engineLoopSteps(sceneSteps, p.tempoBpm) },
+            (0 until LiveSlots.COUNT).map { part?.fromBars(LiveSlots.key(it)) ?: 0 },
+            part?.plays(SongPart.REMIX) ?: true,
+            p.remixCellOf(part?.sceneFor(SongPart.REMIX) ?: index),
+            p.automation.map { lane -> if (lane.mode == AutomationLane.PER_SCENE) lane.target to lane.valuesFor(laneSceneIn(lane.target, index, part)) else null },
+            (usedStrips(p) + MASTER).map { ch ->
+                val on = ArrayList<Pair<Int, Boolean>>()
+                insertOnCommands(p.insertsOf(ch), stripSceneIn(ch, index, part)) { slot, plays -> on += slot to plays }
+                ch to on
+            },
+        )
+    }
+
+    /** The scene strip [ch]'s track plays in [part] of scene [index] (the master and the buses: the part's). */
+    private fun stripSceneIn(ch: Int?, index: Int, part: SongPart?): Int =
+        ch?.takeIf { it != MASTER }?.let(::liveSlotOfChannel)?.let { part?.sceneFor(LiveSlots.key(it)) } ?: index
+
+    /** The scene whose « Par partie » curve on [t] plays in [part] of scene [index]. */
+    private fun laneSceneIn(t: AutoTarget, index: Int, part: SongPart?): Int = when (t.kind) {
+        AutoTarget.ACID -> part?.sceneFor(SongPart.ACID) ?: index
+        AutoTarget.BUS_PARAM, AutoTarget.LIVE -> index
+        else -> stripSceneIn(t.ch, index, part)
+    }
+
+    /** Per-scene automation clips: the scene's own steps (all of them, empty ones included). */
+    private fun pushPartCurves(p: Project, index: Int, part: SongPart?) = p.automation.forEachIndexed { i, lane ->
+        if (lane.mode == AutomationLane.PER_SCENE) {
+            lane.valuesFor(laneSceneIn(lane.target, index, part)).forEachIndexed { step, v -> NativeEngine.setAutomationPoint(i, step, v) }
+        }
+    }
+
+    /** The patterns of scene [index] as [part] plays them (to the playing or the waiting slot); see [partContent]. */
     private fun pushPart(p: Project, index: Int, part: SongPart?) {
         pushingPart = true
         try {
-            // Phase 37: a frozen track's notes are silent in the song (its sound plays from its audio track).
-            val frozen = if (part != null) com.pocketstudio.model.Freeze.mutedKeys(p) else emptySet()
-            val view = if (part != null) p.partView(if (frozen.isEmpty()) part else part.copy(muted = part.muted + frozen)) else p.sceneView(index)
+            val view = viewOf(p, index, part)
             pushDrumPattern(view.drums)
             // The 303 knobs that lanes move in this scene stay where the automation has them;
             // the others (a lane without points here) go back to the project's setting.
@@ -4602,21 +4880,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             NativeEngine.setRemixOn(part?.plays(SongPart.REMIX) ?: true)
             // Lot D2: the passage of the brick the remix plays in this part (-1: the whole song).
             NativeEngine.setRemixCell(p.remixCellOf(part?.sceneFor(SongPart.REMIX) ?: index))
-            // The scene a strip's track plays in this part (the master and the buses: the part's).
-            fun sceneOf(ch: Int?): Int = ch?.let(::liveSlotOfChannel)?.let { part?.sceneFor(LiveSlots.key(it)) } ?: index
-            // Per-scene automation clips: the scene's own steps (all of them, empty ones included).
-            p.automation.forEachIndexed { i, lane ->
-                if (lane.mode != AutomationLane.PER_SCENE) return@forEachIndexed
-                val scene = when (lane.target.kind) {
-                    AutoTarget.ACID -> part?.sceneFor(SongPart.ACID) ?: index
-                    AutoTarget.BUS_PARAM, AutoTarget.LIVE -> index
-                    else -> sceneOf(lane.target.ch)
-                }
-                lane.valuesFor(scene).forEachIndexed { step, v -> NativeEngine.setAutomationPoint(i, step, v) }
-            }
+            pushPartCurves(p, index, part)
             // « Joue dans »: each effect heard plays in this scene or lets the sound through.
             (usedStrips(p) + MASTER).forEach { ch ->
-                insertOnCommands(p.insertsOf(ch), if (ch == MASTER) index else sceneOf(ch)) { slot, on -> NativeEngine.setInsertOn(ch, slot, on) }
+                insertOnCommands(p.insertsOf(ch), stripSceneIn(ch, index, part)) { slot, on -> NativeEngine.setInsertOn(ch, slot, on) }
             }
         } finally {
             pushingPart = false
@@ -4643,14 +4910,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (song.isEmpty() || ui.songIndex < 0) return
         val playing = ui.removed ?: song.getOrNull(ui.songIndex) ?: return
         val steps = p.partSteps(playing)
-        // Recording a take over the whole song: it ends with the song, never starts it over.
-        // Recording a take over the whole song: no loop either (the take follows the song).
-        val next = songNextIndexLooped(ui.songIndex, ui.queued, song.size, p.songLoops && !recordingSong, if (recordingSong) null else loopNow())
+        val next = nextSongIndex(ui)
         if (next < 0) {
             // The song ends: the engine stops on the last part's last bar line.
             _sessionUi.value = ui.copy(pending = null, ending = true)
-            NativeEngine.armSongEnd(steps)
+            dropAloneEnd(); NativeEngine.armSongEnd(steps)
+            waitingSent = Waiting(steps, 0, p.stepsPerBar, null)
             watchSwaps()
+            alignSongPosition()
             return
         }
         val upcoming = song[next]
@@ -4658,6 +4925,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // The song position follows the arrangement: a part chosen out of order (or the song
         // starting over) moves it to that part's place; the next part in order keeps it running.
         stageScene(upcoming.scene, steps, upcoming, restartsSong = true, songStep = p.songStepOf(next))
+        alignSongPosition()
     }
 
     /** Follows the engine's scene swaps (also with the screen off, while the transport runs). */
@@ -4665,7 +4933,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         if (swapWatch?.isActive == true) return
         swapsSeen = NativeEngine.sceneSwaps()
         swapWatch = viewModelScope.launch {
-            while (_transport.value.playing && (_sessionUi.value.pending != null || _sessionUi.value.songIndex >= 0)) {
+            while (NativeEngine.isAvailable && _transport.value.playing && (_sessionUi.value.pending != null || _sessionUi.value.songIndex >= 0)) {
                 val swaps = NativeEngine.sceneSwaps()
                 if (swaps != swapsSeen) {
                     swapsSeen = swaps
@@ -4697,13 +4965,15 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         stagedFrom.fill(null)
         // The engine already plays it: only the screens follow (no undo step).
         if (screensFollow(ui)) session.showQuietly { it.switchScene(now) }
-        // Edits held for this scene ("rester sur ma scène") that the waiting copy missed: it plays now.
-        if (restageJob?.isActive == true && now == project.value.scene) {
+        // Edits the waiting copy missed ("rester sur ma scène", a track removed everywhere): it plays now.
+        if (restageJob?.isActive == true) {
             restageJob?.cancel()
-            pushPart(project.value, now, song.getOrNull(index)?.takeIf { it.scene == now })
+            val part = song.getOrNull(index)?.takeIf { it.scene == now }
+            if (partContent(project.value, now, part) != waitingSent?.content) pushPart(project.value, now, part)
         }
         if (index >= 0) {
             _sessionUi.value = SessionUi(songIndex = index)
+            if (placesWait) pushPlaces()
             stageSongPart()
         } else {
             _sessionUi.value = SessionUi()
@@ -6202,7 +6472,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             pushMixer()
             pushAudio()
             restageCell(audioLandedIn(p, key, scene), scene)
-            padSamples.prune(project.value.sampleFiles)
+            pruneSounds()
         }
         return true
     }
@@ -6349,19 +6619,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * The live pads the take played, as one sound on a new audio track « Pads live », a song clip
      * where the take begins in the song ([songStart]), in every undo and redo step the take is in:
-     * they come and go with it. No free audio track: said, the take keeps the rest.
+     * they come and go with it. No free audio track: returned to be said, the take keeps the rest.
      */
-    private fun bouncePerformancePads(spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>, start: Int, end: Int, songStart: Int) {
-        if (spans.isEmpty()) return
+    private fun bouncePerformancePads(spans: List<com.pocketstudio.model.LivePadTake.Span>, clips: List<LiveClip?>, start: Int, end: Int, songStart: Int): String? {
+        if (spans.isEmpty()) return null
         val p = project.value
         if (p.audioTracks.size >= AudioTrack.MAX) {
-            _notice.value = tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")
-            return
+            return tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")
         }
         val bpm = p.tempoBpm
         val writing = PadsWriting(p.liveTake) { w -> writePads(w, spans, clips, start, end, songStart, bpm) }
         padsWritings += writing
         writing.job = writing.write(writing)
+        return null
     }
 
     private fun writePads(
@@ -6388,14 +6658,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val room = added(project.value) != null
             session.editEverywhere { added(it) ?: it }
             performanceBefore = performanceBefore?.let { added(it) ?: it }
+            // C18-rythme-284: what the take lost, still on screen, is added to, never covered.
+            val lost = takeLossNotice?.takeIf { it == _notice.value }
             if (!room) {
-                _notice.value = tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")
+                takeLossNotice = listOfNotNull(lost, tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés.")).joinToString(" ")
+                _notice.value = takeLossNotice
                 return@audioJob
             }
             pushAudio()
             pushMixer()
             AppLog.add("Live : pads gardés (${spans.size} passages, ${"%.1f".format(pcm.seconds)} s)")
-            _notice.value = tr("Les pads live de ta prise sont sur la piste audio « %s ».", name)
+            if (lost == null) _notice.value = tr("Les pads live de ta prise sont sur la piste audio « %s ».", name)
         }
 
     /** Armed, not started: nothing is written. */
@@ -6478,15 +6751,17 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val (padSpans, padClips) = padsPlayed(project.value, t.start, end)
         performancePadTaps = ArrayList()
         padSpansForTest = padSpans
-        bouncePerformancePads(padSpans, padClips, t.start, end, if (performanceAppend) before.song.sumOf { before.partSteps(it) } else 0)
+        val padsLost = bouncePerformancePads(padSpans, padClips, t.start, end, if (performanceAppend) before.song.sumOf { before.partSteps(it) } else 0)
         // Never silently: the song full (128 parts) or no lane left for a setting moved.
         val lost = listOfNotNull(
             tr("Le morceau est plein (%d parties) : la fin de la prise n'a pas été écrite.", SongPart.MAX_PARTS).takeIf { written.cut },
             (if (written.skipped == 1) tr("Plus de place pour d'autres réglages (16 au plus) : 1 n'a pas été écrit.")
             else tr("Plus de place pour d'autres réglages (16 au plus) : %d n'ont pas été écrits.", written.skipped)).takeIf { written.skipped > 0 },
             tr("Les effets joués après la mesure %d n'ont pas été écrits (les lancements, si).", effectsEndBar(project.value)).takeIf { written.late > 0 },
+            padsLost,
         )
-        if (lost.isNotEmpty()) _notice.value = lost.joinToString(" ")
+        takeLossNotice = lost.takeIf { it.isNotEmpty() }?.joinToString(" ")
+        takeLossNotice?.let { _notice.value = it }
         if (NativeEngine.isAvailable) {
             // The song is written: from here the grid plays on its own again (its curves wait for the song).
             if (_transport.value.playing) { dropAloneEnd(); NativeEngine.leaveSong() }
@@ -6705,6 +6980,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val scene = sceneOfSlot(p, laneSlot(lane.target)) ?: continue
             lane.valuesFor(scene).forEachIndexed { step, v -> if (v != null) NativeEngine.setAutomationPoint(i, step, v) }
         }
+        // C18-rythme-471: aiming the lanes again emptied what they held for the part waiting: given back.
+        val ui = _sessionUi.value
+        val waiting = ui.pending
+        if (waiting != null && _transport.value.playing && !NativeEngine.isCapturing) {
+            NativeEngine.setStaging(true)
+            pushPartCurves(p, waiting, waitingPart(ui))
+            NativeEngine.setStaging(false)
+        }
         sendAgainIfDropped(dropped)
     }
 
@@ -6836,9 +7119,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** C18-rythme-389: a gesture is being written (its edits are seen inside it): it is a take, it never loops the part. */
+    private var gestureOn = false
+
     private fun recordAutomation(target: AutoTarget, value: Float) {
         if (!_automationRecord.value || !_transport.value.playing || !NativeEngine.isAvailable || !target.isValid) return
-        recordGesture(target, value, NativeEngine.currentStep(), NativeEngine.songStep())
+        gestureOn = true
+        try { recordGesture(target, value, NativeEngine.currentStep(), NativeEngine.songStep()) } finally { gestureOn = false }
     }
 
     /**
@@ -8205,6 +8492,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** null: back to the subtractive synth. */
     fun selectInstrument(choice: InstrumentChoice?) {
+        if (refusedFrozen(track)) return
         editTrack { it.copy(instrument = choice) }
         pushInstrument()
         releaseUnusedFonts()
@@ -8647,17 +8935,21 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** An audio file (a hummed tune, a melody played on a guitar…) to piano-roll notes. */
-    fun transcribeFile(uri: Uri) = transcribeJob(tr("Lecture du fichier…")) {
-        try {
-            AudioDecoder.decode(getApplication(), uri)
-        } catch (e: AudioDecoder.TooLongException) {
-            throw UserMessage(tr("Ce fichier est trop long : choisis un passage plus court."))
+    fun transcribeFile(uri: Uri) {
+        // C18-rythme-49: said before the listening, never after it.
+        if (refusedFrozen(track, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return
+        transcribeJob(tr("Lecture du fichier…")) {
+            try {
+                AudioDecoder.decode(getApplication(), uri)
+            } catch (e: AudioDecoder.TooLongException) {
+                throw UserMessage(tr("Ce fichier est trop long : choisis un passage plus court."))
+            }
         }
     }
 
     /** Sing, whistle or play near the phone; [stopNoteRecording] ends it (30 s at most). */
     fun recordNotes() {
-        if (transcribing?.isActive == true) return
+        if (transcribing?.isActive == true || refusedFrozen(track, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return
         val rec = MicRecorder().also { noteRecorder = it }
         _transcription.value = SampleTask.Recording(0f, 0f)
         transcribeJob(null) {
@@ -8764,7 +9056,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** « Comme joué » in the piano roll: every note put in time back where it was played (one undo step). */
     fun notesAsPlayed() = editNotes { it.asPlayed { true } }
 
-    fun setNoteClipSteps(steps: Int) = editNotes { it.withSteps(steps) }
+    fun setNoteClipSteps(steps: Int) {
+        editNotes { it.withSteps(steps) }
+        sendSongPlaces()
+    }
 
     fun clearNotes() {
         val id = track
@@ -9696,7 +9991,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val waiting = _sessionUi.value.pending
         if (waiting != null && _transport.value.playing && !NativeEngine.isCapturing && inserts.any { it.heardType != 0 }) {
             NativeEngine.setStaging(true)
-            insertOnCommands(inserts, waiting) { slot, on -> NativeEngine.setInsertOn(ch, slot, on) }
+            // C18-rythme-457: the scene this strip's track plays in the part waiting (its drums may be another scene's).
+            insertOnCommands(inserts, stripSceneIn(ch, waiting, waitingPart(_sessionUi.value))) { slot, on -> NativeEngine.setInsertOn(ch, slot, on) }
             NativeEngine.setStaging(false)
         }
     }
@@ -10325,6 +10621,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setSynthParam(index: Int, value: Float) {
         val id = track
+        if (refusedFrozen(id)) return
         editTrack("synth-$index-$id", id) { it.copy(synth = it.synth.with(index, value)) }
         if (hasTrack(id)) tunedSynth.tuned(id, project.value.track(id).synth, "synth-$index")
         if (NativeEngine.isAvailable) NativeEngine.setSynthParam(index, project.value.track(id).synth.get(index), id)
@@ -10337,6 +10634,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     /** [name]: the sound's (a library preset's in French, or a kept sound's), which a track named by the app takes. */
     fun applySynthPreset(patch: SynthPatch, key: String? = null, name: String? = null, say: Boolean = name != null, hear: Boolean = false) {
+        if (refusedFrozen(track)) return
         val other = currentTrack.engine != InstrumentTrack.ENGINE_SYNTH || currentTrack.instrument != null
         editTrack(key) { it.copy(synth = patch, engine = InstrumentTrack.ENGINE_SYNTH, instrument = null, name = name?.let { n -> followingName(it.name, n) } ?: it.name) }
         pushSynth(currentTrack.synth)
@@ -10526,10 +10824,19 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         takeReplacedHits = HashMap()
     }
 
+    /** The tracks of [p] on screen, as [trackLives] names them (the first one, hidden, is not there). */
+    private fun trackKeys(p: Project): Set<String> =
+        p.instrumentTracks.filterNot { it.id == 0 && p.firstTrackDeleted }.map { TrackLives.instrument(it.id) }.toSet() +
+            p.audioTracks.map { TrackLives.audio(it.id) }
+
+    /** The track [key] named when it was [life] is still there (deleted since, or its number on another track: false). */
+    private fun stillThere(key: String, life: Long): Boolean = trackLives.of(key) == life && key in trackKeys(project.value)
+
     /** The tracks of [before] that are no longer there (↶, ↷, a version put back). */
     private fun forgetGoneTracks(before: Project) {
         val left = project.value.instrumentTracks.map { it.id }
         before.instrumentTracks.forEach { if (it.id !in left) forgetPlayedOn(it.id) }
+        trackLives.moved(trackKeys(before), trackKeys(project.value))
     }
 
     /**
@@ -11001,6 +11308,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun randomSynth() = applySynthPreset(SoundLibrary.randomSynth(), hear = true)
 
     fun applyPlaits(patch: PlaitsPatch, name: String? = null) {
+        if (refusedFrozen(track)) return
         editTrack { it.copy(plaits = patch.sanitized(), name = name?.let { n -> followingName(it.name, n) } ?: it.name) }
         pushPlaits()
         if (NativeEngine.isAvailable && !_transport.value.playing) {
@@ -11044,6 +11352,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         session.edit { p -> p.copy(acid = p.acid.copy(length = bars * AcidPattern.STEPS_PER_PAGE).sanitized()) }
         if (_selectedAcidStep.value >= project.value.acid.length) _selectedAcidStep.value = 0
         pushAcid(project.value.acid)
+        sendSongPlaces()
     }
 
     /** Copies bar [from] onto bar [to] (0-based), the usual way to build a longer line. */
@@ -11253,7 +11562,12 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private var aloneEndWatch: kotlinx.coroutines.Job? = null
 
     /** The one pass's end is dropped by any other engine swap (a part picked, a Live row, a stop): its count is no end. */
-    private fun dropAloneEnd() { aloneEndWatch?.cancel(); aloneEndWatch = null }
+    private fun dropAloneEnd() {
+        aloneEndWatch?.cancel()
+        aloneEndWatch = null
+        // A song position still on its way ([alignSongPosition]) goes with what it was for.
+        if (songMarked) { songMarked = false; NativeEngine.markSong(0, 0) }
+    }
 
     /** Arms the end of the scene playing alone after [steps] steps: the engine stops on that bar line, the app follows. */
     private fun endAloneAfterOnePass(steps: Int) {
@@ -11518,7 +11832,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     val keepsRunningInBackground: Boolean get() = _transport.value.playing || _padsAlone.value
 
     init {
-        viewModelScope.launch { project.collect { wallClock(); restageIfEditingUpcoming(); loopOnEdit(it) } }
+        viewModelScope.launch { project.collect { wallClock(); restageIfEditingUpcoming(); followLengths(); loopOnEdit(it) } }
         // A project with more long effects than the engine holds (made elsewhere, or by hand): said at once.
         if (_notice.value == null) warnLongFxOverLimit()
         loadPadSamples()
@@ -11620,6 +11934,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun setDrumBars(bars: Int) {
         session.edit { it.copy(drums = it.drums.withSteps(bars * it.stepsPerBar)) }
         if (NativeEngine.isAvailable) pushDrumPattern(project.value.drums)
+        sendSongPlaces()
     }
 
     fun toggleStep(step: Int) {
@@ -12033,6 +12348,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             else songIndexAcross(songBefore, song, ui.queued).takeIf { it >= 0 && song[it] == songBefore[ui.queued] }
                 ?: ui.queued.takeIf { songBefore.size == song.size && song.getOrNull(it) == songBefore[it] } ?: -1
             _sessionUi.value = SessionUi(songIndex = index, queued = queued)
+            // C18-rythme-469: a track the step turned on or off is so on the grid as well.
+            if (NativeEngine.isAvailable) _liveGrid.value = gridOfPart(song[index], song[index].scene, liveTransportStep(), slotStatesNow())
             syncEngine()  // the part on now, with its muted tracks
             if (NativeEngine.isAvailable) stageSongPart()
         } else {
@@ -12045,11 +12362,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** Writes pending changes now (the app is going to the background), and the Live take recording so far. */
     fun flush() {
         keepTakeJournal()
-        viewModelScope.launch { withContext(NonCancellable) { session.flush() } }
+        viewModelScope.launch { saveAndSettleTakes() }
     }
 
     /** Writes pending changes and waits for the write (before another project is opened). */
-    suspend fun flushNow() = withContext(NonCancellable) { session.flush() }
+    suspend fun flushNow() = saveAndSettleTakes()
 
     /** Renames the open project (one undo step). */
     fun renameProject(name: String) {
@@ -12414,6 +12731,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val name = "❄ " + com.pocketstudio.model.DefaultNames.shown(p.track(id).name)
         // The whole mix's volume (fades, the silence before a Drop) is the master's: it stays on the mix.
         val rendered = p.copy(automation = p.automation.filterNot { it.target.isMasterVolume })
+        val life = trackLives.of(TrackLives.instrument(id))
         _freezing.value = id
         audioJob(tr("Gel de la piste…"), always = true) {
             try {
@@ -12432,6 +12750,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 // Like an audio track's file: mono past two minutes (half the memory).
                 val pcm = Pcm(data, if (mono) 1 else 2, OfflineExport.SAMPLE_RATE)
                 val (sample, prepared) = withContext(Dispatchers.IO) { padSamples.add(pcm, name) }
+                // C18-rythme-466: another track may bear its number now: the frozen sound never goes on it.
+                if (!stillThere(TrackLives.instrument(id), life)) {
+                    prepared.native.close()
+                    throw UserMessage(tr("La piste a été supprimée entre-temps : rien n'a changé."))
+                }
                 padSamples.register(prepared)
                 val heard = sceneHeard()
                 val songBefore = project.value.song
@@ -12576,7 +12899,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** The master's « Cible » (saved with the project): the engine brings the mix to its loudness. */
     fun setLoudnessTarget(target: com.pocketstudio.model.LoudnessTarget) {
         session.edit("mix-loudness-target") { p -> p.copy(mixer = com.pocketstudio.model.LoudnessTargets.withTarget(p.mixer, target)) }
-        if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
+        sendLoudnessTarget()
     }
 
     /**
@@ -12587,7 +12910,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         session.edit(if (choice == com.pocketstudio.model.TargetChoice.FREE) "pro-target" else "mix-loudness-target") { p ->
             p.copy(mixer = com.pocketstudio.model.LoudnessTargets.choose(p.mixer, choice, freeLufs))
         }
-        if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
+        sendLoudnessTarget()
     }
 
     /**
@@ -12609,9 +12932,32 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun setCourseStyle(style: String?) {
         if (courseStyle == style) return
         courseStyle = style
-        if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
+        sendLoudnessTarget()
         // T12-05: the Guide's target follows at once (only a Guide already made: it reads the style when it starts).
         if (guideMade.isInitialized()) guide.courseStyleChanged()
+    }
+
+    /** The project's target to the live engine, after any gain found for another one is forgotten. */
+    private fun sendLoudnessTarget() {
+        if (!NativeEngine.isAvailable) return
+        forgetOtherDrive()
+        NativeEngine.setLoudnessTarget(loudnessLufs(project.value))
+    }
+
+    /** What [p] aims at: the loudness, and over the whole song or its loud part. */
+    private fun loudnessAim(p: Project): Pair<Float?, Boolean> = targetLufsOf(p) to com.pocketstudio.model.LoudnessTargets.wholeSong(p.mixer)
+
+    /**
+     * C18-rythme-464: the gain the engine was given was found for another aim: forgotten, so that ▶
+     * starts from what the song needs now. Never while the song plays (its volume would jump): at the next ▶.
+     */
+    private fun forgetOtherDrive() {
+        val given = liveDriveGivenAim ?: return
+        if (_transport.value.playing || given == loudnessAim(project.value)) return
+        NativeEngine.resetLoudnessEstimate()
+        liveDriveGivenAim = null
+        liveDriveGiven = null
+        liveDrivePlayedKey = null
     }
 
     private fun loudnessLufs(p: Project): Float? {
@@ -12637,7 +12983,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         com.pocketstudio.app.mixer.MasterProController(
             viewModelScope, getApplication(), project,
             edit = { label, f -> session.edit(label) { p -> p.copy(mixer = p.mixer.copy(pro = f(p.mixer.pro ?: com.pocketstudio.model.MasterPro()).takeUnless { it.isDefault })) } },
-            sync = { if (NativeEngine.isAvailable) NativeEngine.setLoudnessTarget(loudnessLufs(project.value)) },
+            sync = ::sendLoudnessTarget,
             setInsertType = ::setInsertType,
             setMonoBass = { hz -> session.edit("mix-mono-bass") { p -> p.copy(mixer = p.mixer.copy(monoBassHz = hz)) }; if (NativeEngine.isAvailable) NativeEngine.setMonoBass(hz) },
             projectId = { projectId },
@@ -13050,12 +13396,14 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             liveDriveDb = drive
             liveDriveLevel = knownLevelOf(p, found)
             liveDriveKey = key
+            liveDriveAim = loudnessAim(p)
             // Taken at once while the song plays; before ▶ the engine keeps it until the target comes on.
             // Son 8 review: a new estimate (the sound changed) that would push the drive up while the
             // song plays or a take records waits for the next ▶; one that brings it down is taken.
             val busy = _transport.value.playing || _recording.value
             val given = liveDriveGiven
             if (busy && given != null && drive > given) return@launch
+            if (liveDriveAim != loudnessAim(project.value)) return@launch  // aimed elsewhere meanwhile
             giveKnownDrive(p, drive, liveDriveLevel)
             if (_transport.value.playing) liveDrivePlayedKey = key
             AppLog.add("Gain du direct : ${"%+.1f".format(drive)} dB (estimé sur « ${com.pocketstudio.model.video.VideoPlanner.partLabel(p, part.scene)} »)")
@@ -13078,6 +13426,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      */
     private fun giveKnownDrive(p: Project, drive: Float, level: Float) {
         liveDriveGiven = drive
+        liveDriveGivenAim = loudnessAim(p)
         if (p.mixVersion >= Project.MIX_V4) NativeEngine.setKnownLevel(level)
         NativeEngine.setKnownDrive(drive)
     }
@@ -13134,8 +13483,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             return withContext(Dispatchers.IO) { job.render(file, frames, 0L) }
         } finally {
             hold.end()
-            exportHold = null
             padSamples.hold(emptyList(), p.tempoBpm)
+            afterRender()
         }
     }
 
@@ -13207,6 +13556,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             // How it ended, for the notification when the app is not on screen (null: cancelled).
             var ending: String? = null
             val done = ArrayList<File>()
+            // Its copies in Musique and Documents: they go with it when it is cancelled or fails (C18-rythme-221).
+            val copies = ArrayList<Uri>()
             var musicOk = true
             // Audit ultra round 2 (n° 10): the text report goes to Documents (Musique takes sound only): its copy never
             // makes the song's own « Sauvegardé dans Musique » line disappear.
@@ -13336,7 +13687,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                         // S5: the live target settles on the drive the whole song needed.
                         report?.takeIf { p.mixVersion >= Project.MIX_V2 && it.loudLufs != null && settings.what == ExportWhat.Song }
                             ?.let {
-                                giveKnownDrive(p, it.driveDb.toFloat(), knownLevelOf(p, it))
+                                liveDriveAim = loudnessAim(p)
+                                if (liveDriveAim == loudnessAim(project.value)) giveKnownDrive(p, it.driveDb.toFloat(), knownLevelOf(p, it))
                                 // S6 (G5): the export's own drive, better than any estimate.
                                 liveDriveFromExport = true
                                 liveDriveDb = it.driveDb.toFloat()
@@ -13448,8 +13800,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     if (exportCancelled) throw kotlinx.coroutines.CancellationException("annulé")
                     // Lot E: the file's title, artist, BPM, key (and the report beside it, from « Avancé »).
                     tagAndReport(p, out, if (solo == null) report else null, if (solo == null) decodedPeak else null, settings, writtenRate, writtenBits, ceilingDb, share)
-                        ?.let { done += it; reportOk = withContext(Dispatchers.IO) { WavExporter.copyToDocuments(app, it, "text/plain") } }
-                    musicOk = withContext(Dispatchers.IO) { WavExporter.copyToMusic(app, out, settings.format.mime) } && musicOk
+                        ?.let { done += it; reportOk = withContext(Dispatchers.IO) { WavExporter.copyToDocuments(app, it, "text/plain", copies) } }
+                    musicOk = withContext(Dispatchers.IO) { WavExporter.copyToMusic(app, out, settings.format.mime, copies) } && musicOk
                 }
                 // Lot E: the separate tracks at one length from frame 0, then packed (FLAC, M4A) one by one.
                 if (held.isNotEmpty()) {
@@ -13460,7 +13812,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                         val out = if (settings.format == ExportFormat.Wav) h.wav else packStem(app, h, settings, renders.size, ceilingDb, m4aCeiling)
                         done += out
                         tagAndReport(p, out, null, null, settings, writtenRate, writtenBits, ceilingDb, share)
-                        musicOk = withContext(Dispatchers.IO) { WavExporter.copyToMusic(app, out, settings.format.mime) } && musicOk
+                        musicOk = withContext(Dispatchers.IO) { WavExporter.copyToMusic(app, out, settings.format.mime, copies) } && musicOk
                     }
                 }
                 _export.value = _export.value.copy(running = false, files = done, savedInMusic = musicOk, reportInDocuments = reportOk, stage = null, loudness = loudness,
@@ -13469,6 +13821,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     targetLufs = targetLufsOf(p)?.toDouble(),
                     targetChoice = com.pocketstudio.model.LoudnessTargets.choiceOf(p.mixer),
                     targetWholeSong = com.pocketstudio.model.LoudnessTargets.wholeSong(p.mixer) || p.mixVersion < Project.MIX_V2)
+                copies.clear()  // finished: they are the user's now
                 ending = tr("Fichier prêt : %s", done.joinToString(", ") { it.name })
                 AppLog.add("Export ${settings.what} ${settings.format} : ${done.size} fichier(s), ${frames / OfflineExport.SAMPLE_RATE} s" +
                     if (share) " (partage)" else "")
@@ -13482,12 +13835,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: kotlinx.coroutines.CancellationException) {
                 done.forEach { it.delete() }
                 held.forEach { it.wav.delete() }
+                // C18-rythme-221: nor in Musique or Documents, where the first files were already copied.
+                withContext(NonCancellable + Dispatchers.IO) { WavExporter.removeCopies(app, copies) }
                 _export.value = _export.value.copy(running = false, files = emptyList(), stage = null,
                     // What a share asked meanwhile was answered stays on screen.
                     sharing = _export.value.sharing && _export.value.error != null).withResultOf(before)
             } catch (e: Exception) {
                 done.forEach { it.delete() }
                 held.forEach { it.wav.delete() }
+                // C18-rythme-221: nor in Musique or Documents, where the first files were already copied.
+                withContext(NonCancellable + Dispatchers.IO) { WavExporter.removeCopies(app, copies) }
                 AppLog.add("Export : échec (${e.message})")
                 // « Partager mon morceau » keeps its window open to show what went wrong.
                 _export.value = _export.value.copy(running = false, files = emptyList(), stage = null,
@@ -13501,9 +13858,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             } finally {
                 // Whatever ended it (even an error that is not an Exception), the window never stays on a run that is over.
                 if (_export.value.running) _export.value = _export.value.copy(running = false, stage = null, sharing = _export.value.sharing && _export.value.error != null)
+                // C18-rythme-221: even after an error that is not an Exception (memory full), no copy of an unfinished export stays.
+                if (copies.isNotEmpty()) withContext(NonCancellable + Dispatchers.IO) { WavExporter.removeCopies(app, copies) }
                 exportHold?.end()
-                exportHold = null
                 padSamples.hold(emptyList(), p.tempoBpm)
+                afterRender()
                 exportCancelled = false
                 exportJob = null
                 com.pocketstudio.app.export.ExportRun.end(ending)
@@ -13546,7 +13905,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val file = withContext(Dispatchers.IO) {
-                    val wav = WavExporter.newFile(app, com.pocketstudio.model.DefaultNames.shown(p.name) + if (p.song.isNotEmpty()) "-" + fileWord("morceau") else "")
+                    val wav = WavExporter.newFile(app, WavExporter.nameWith(com.pocketstudio.model.DefaultNames.shown(p.name), if (p.song.isNotEmpty()) fileWord("morceau") else null))
                     val mid = File(wav.parentFile, wav.nameWithoutExtension + ".mid")
                     mid.writeBytes(com.pocketstudio.model.MidiFile.export(p))
                     mid
@@ -13583,10 +13942,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     com.pocketstudio.model.MidiFile.read(bytes)
                 }
                 if (content.notes.isEmpty()) throw UserMessage(tr("Aucune note dans ce fichier MIDI."))
+                val drumsOnly = content.notes.all { it.channel == com.pocketstudio.model.MidiFile.DRUM_CHANNEL }
+                // C18-rythme-46: a frozen track keeps its notes for « Dégeler »; a file of drums alone goes to the pads.
+                if (!drumsOnly && refusedFrozen(onto, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return@launch
                 session.edit { p ->
                     val read = com.pocketstudio.model.MidiFile.importInto(p, content)
                     // The melody goes on the track shown (AIL-01): the first one keeps its notes.
-                    if (onto == 0 || content.notes.all { it.channel == com.pocketstudio.model.MidiFile.DRUM_CHANNEL }) read
+                    if (onto == 0 || drumsOnly) read
                     else {
                         val shown = read.track(onto)
                         val notes = shown.notes.copy(steps = read.synthNotes.steps, notes = read.synthNotes.notes, hidden = emptyList())
@@ -13652,7 +14014,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         }
         // The last edits (after the flush of ON_STOP, or never flushed) reach the disk all the same;
         // a save being written is waited for too (the next screen, or a trash, waits for these).
-        if (!session.settled) ClosingSaves.launch { session.flush() }
+        val placed = unsavedTakes.toList()
+        if (!session.settled || placed.isNotEmpty()) ClosingSaves.launch {
+            if (session.flush()) placed.forEach { PendingTakes.remove(store.folder(projectId), it) }
+        }
         // A take in progress is kept: written into the project away from this screen, it is on
         // its track the next time the project opens.
         recordHandle.takeIf { it != 0L }?.let { handle ->
@@ -13712,6 +14077,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             val acid = AcidGenerator().generate(AcidPattern(), AcidGenerator.NOTE_SETS[5])
             return Project(name = name, drums = drums, acid = acid)
         }
+        /** A take whose project could not be saved (a full phone): how long before trying again. */
+        const val TAKE_SAVE_RETRY_MS = 15_000L
         const val MAX_MIDI_BYTES = 4 * 1024 * 1024
         /** The REC line warns when this many song parts are left, or bars before the effects' end. */
         const val TAKE_PARTS_WARNING = 8
@@ -13729,6 +14096,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         /** Stems export: one render per mixer channel. */
         /** A song automation lane spans at least this many bars (the song can be shorter or empty). */
         const val SONG_LANE_MIN_BARS = 8
+        /** Steps ahead of the one heard for a song position put right ([alignSongPosition]): the command is always there in time. */
+        const val SONG_MARK_AHEAD = 2
         /** Longest microphone take (34 MB of memory). */
         /** A take lasts 5 minutes at most (a whole song: 57 MB of mono float in memory). */
         const val MAX_AUDIO_SECONDS = 300
@@ -13985,5 +14354,35 @@ private class CellMicrophone(private val keepSeconds: Int) {
         const val RATE = 48_000
         /** Louder than this is a sound (as the bar line of a cell's take looks for). */
         const val ONSET = 0.02f
+    }
+}
+
+/**
+ * Which track each number names: a track deleted leaves its number to the next one added, and what
+ * was being prepared for the first must never land on the second (C18-rythme-226, 466). Main thread only.
+ */
+internal class TrackLives {
+    private var count = 0L
+    private val now = HashMap<String, Long>()
+    private val deleted = HashMap<String, Long>()
+
+    /** The track [key] names now: compared with what it was when the work was asked for. */
+    fun of(key: String): Long = now[key] ?: 0L
+
+    /** The track [key] was deleted by an edit: Annuler can bring the same one back. */
+    fun removed(key: String) {
+        deleted[key] = of(key)
+        now[key] = ++count
+    }
+
+    /** An undo, a redo or a version put back: the tracks on screen went from [before] to [after]. */
+    fun moved(before: Set<String>, after: Set<String>) {
+        (before - after).forEach { deleted.remove(it); now[it] = ++count }
+        (after - before).forEach { key -> deleted.remove(key)?.let { now[key] = it } }
+    }
+
+    companion object {
+        fun instrument(id: Int) = "i$id"
+        fun audio(id: Int) = "a$id"
     }
 }

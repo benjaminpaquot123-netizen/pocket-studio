@@ -1,5 +1,25 @@
 package com.pocketstudio.model
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.Serializable
+
+/**
+ * What one line of a scene played before its chords were changed ([Scene.chordStarts]): the [chords] it was on, and its
+ * [notes] (a track), its [acid] steps (the 303, up to the last one written) or its [hits] (the 808's pad); the 303 and
+ * the pad loop over [length] steps.
+ */
+@OptIn(ExperimentalSerializationApi::class)
+@Serializable
+data class ChordStart(
+    val chords: List<Int> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val notes: NoteClip? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val length: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val acid: List<AcidStep> = emptyList(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val locked: Set<Int> = emptySet(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val hits: Map<Int, Hit> = emptyMap(),
+)
+
 /**
  * Phase 37, « Accords du morceau »: the song's chords, one per bar of each scene ([Scene.chords]),
  * as degrees of the project's key (Logic's chord track). Changing them moves the notes of the
@@ -88,6 +108,15 @@ object ChordTrack {
 
     /** The 303's id among the [followers] (instrument tracks are 0..7). */
     const val ACID = -1
+
+    /** The 808's pad in [Scene.chordStarts]. */
+    const val PAD_808 = -2
+
+    /** [starts] without those of tracks gone (the others: [trackIds]) or that say no chord; itself when all are good. */
+    internal fun startsOf(starts: Map<Int, ChordStart>, trackIds: Set<Int>): Map<Int, ChordStart> {
+        fun good(id: Int, s: ChordStart) = (id in trackIds || id in PAD_808..0) && s.chords.isNotEmpty() && clean(s.chords) === s.chords
+        return if (starts.all { (id, s) -> good(id, s) }) starts else starts.filter { (id, s) -> good(id, s) }
+    }
 
     /** Whether the 303's steps follow the chords: the project's choice, else the assistant's songs do. */
     fun acidFollows(p: Project): Boolean = p.acidFollowChords ?: (p.style != null)
@@ -219,7 +248,7 @@ object ChordTrack {
         val written = HashSet<Int>()
         val played = HashSet<Int>()
         p.allScenes.forEachIndexed { i, s ->
-            val clip = heardClip(s, ACID)?.takeIf { s.chords.isNotEmpty() && it.notes.isNotEmpty() && it.ticks > 0 } ?: return@forEachIndexed
+            val clip = heardClip(p, s, ACID)?.takeIf { s.chords.isNotEmpty() && it.notes.isNotEmpty() && it.ticks > 0 } ?: return@forEachIndexed
             val chords = chordsOf(p, i)
             val own = read(p, bars(p, i), listOf(Heard(clip, 1.0, isBass = true)))
             written += chords
@@ -231,8 +260,11 @@ object ChordTrack {
     }
 
     /** The notes of track [id] in scene [s], the 303's steps read as notes. */
-    private fun heardClip(s: Scene, id: Int): NoteClip? =
-        if (id == ACID) NoteClip.loopSteps(s.acid.length).let { NoteClip(steps = it, notes = NoteClip.ghostsOf(s.acid, it)) } else clipOf(s, id)
+    private fun heardClip(p: Project, s: Scene, id: Int): NoteClip? =
+        if (id == ACID) NoteClip.loopSteps(s.acid.length).let { NoteClip(steps = it, notes = NoteClip.ghostsOf(rooted(p, s.acid), it)) } else clipOf(s, id)
+
+    /** [acid] of any scene on the root it is heard on: the project's (AIL-10; a scene not shown keeps an old one). */
+    private fun rooted(p: Project, acid: AcidPattern): AcidPattern = if (acid.root == p.acid.root) acid else acid.copy(root = p.acid.root)
 
     private fun barTicks(p: Project): Int = p.stepsPerBar * NoteClip.TICKS_PER_STEP
 
@@ -244,7 +276,7 @@ object ChordTrack {
      */
     private fun ownChords(before: Project, p: Project, scene: Int, id: Int, written: List<Int>): List<Int>? {
         val s = p.allScenes[scene]
-        val clip = heardClip(s, id)
+        val clip = heardClip(p, s, id)
         if (clip == null || clip.notes.isEmpty() || clip.ticks <= 0) return null
         val bass = id == ACID || id in p.bassTrackIds()
         // A note held over several bars (a wash, a drone) has no chord of its own.
@@ -438,14 +470,12 @@ object ChordTrack {
             val bars = bars(synced, scene)
             val old = chordsOf(synced, scene)
             val new = List(bars) { Math.floorMod(wanted[it % wanted.size], 7) }
-            val s = moved(synced, list[scene], followers, old, new)
-            list[scene] = s.copy(
-                chords = clean(compact(new)),
-                drums = if (follows808(synced)) reharmonized808(synced, s.drums, s.stepsFor(synced.stepsPerBar), old, new) else s.drums,
-            )
+            val before = list[scene]
+            val s = movedFromStart(synced, before, followers, old, new)
+            list[scene] = (if (follows808(synced)) moved808FromStart(synced, s, s.stepsFor(synced.stepsPerBar), old, new) else s).copy(chords = clean(compact(new)))
             if (follows808(synced)) barCopies(synced, scene).filter { (copy, _) -> copy !in chords && copies.add(copy) }.forEach { (copy, bar) ->
                 val at = listOf(Math.floorMod(bar, bars))
-                list[copy] = list[copy].let { c -> c.copy(drums = reharmonized808(synced, c.drums, synced.stepsPerBar, at.map { old[it] }, at.map { new[it] })) }
+                list[copy] = moved808FromStart(synced, list[copy], synced.stepsPerBar, at.map { old[it] }, at.map { new[it] })
             }
         }
         return synced.showing(relinked(synced, list, followers), synced.scene)
@@ -457,8 +487,91 @@ object ChordTrack {
         return s.copy(
             synthNotes = if (0 in ids) reharmonized(p, s.synthNotes, sceneSteps, old, new) else s.synthNotes,
             trackNotes = s.trackNotes.mapValues { (id, clip) -> if (id in ids) reharmonized(p, clip, sceneSteps, old, new) else clip },
-            acid = if (ACID in ids) reharmonizedAcid(p, s.acid, sceneSteps, old, new) else s.acid,
+            acid = if (ACID in ids) movedAcid(p, s.acid, sceneSteps, old, new) else s.acid,
         )
+    }
+
+    /** [reharmonizedAcid] from the root the 303 is heard on; the scene keeps the one it has. */
+    private fun movedAcid(p: Project, acid: AcidPattern, sceneSteps: Int, old: List<Int>, new: List<Int>): AcidPattern =
+        reharmonizedAcid(p, rooted(p, acid), sceneSteps, old, new).copy(root = acid.root)
+
+    /**
+     * [moved], but each line from the notes and the chords it started from ([Scene.chordStarts]) as long as they still
+     * give what it plays: after any number of changes the first chords bring the first notes back, octaves, 303 jumps
+     * and notes out of the scale included (C18-rythme-411, 418, 419). A line written over since starts from what it is
+     * now, by the nearest way as a first change does. The scene keeps its length.
+     */
+    private fun movedFromStart(p: Project, s: Scene, ids: Set<Int>, old: List<Int>, new: List<Int>): Scene {
+        if (old == new) return moved(p, s, ids, old, new)
+        val steps = s.stepsFor(p.stepsPerBar)
+        val starts = s.chordStarts.toMutableMap()
+        var out = s
+        for (id in ids.filter { it != ACID }) {
+            val now = clipOf(s, id) ?: continue
+            val clip = fromStart(id, now, starts, old, new,
+                read = { st -> st.notes?.sanitized()?.copy(performance = now.performance) },
+                same = { a -> a == now || (a.steps < now.steps && writtenOut(a, now.steps)?.sanitized() == now) },
+                move = { c, a, b -> reharmonized(p, c, steps, a, b) },
+                write = { c, chords -> ChordStart(chords, notes = c.copy(performance = NoteClip().performance)) })
+            out = withClip(out, id, clip)
+        }
+        if (ACID in ids) out = out.copy(acid = fromStart(ACID, s.acid, starts, old, new,
+            read = { st -> s.acid.copy(length = st.length, steps = st.acid, locked = st.locked).sanitized() },
+            same = { a -> a == s.acid || (a.length < s.acid.length && writtenOut(a, s.acid.length) == s.acid) },
+            move = { c, a, b -> movedAcid(p, c, steps, a, b) },
+            write = { c, chords -> ChordStart(chords, length = c.length, acid = c.steps.dropLastWhile { it == AcidStep() }, locked = c.locked) }))
+        // A short loop is back where it had been written out over the scene, and nothing else is as long: it stays written out.
+        if (out.stepsFor(p.stepsPerBar) < steps) for (id in ids) {
+            if (id == ACID) {
+                if (out.acid.length < s.acid.length) out = out.copy(acid = writtenOut(out.acid, s.acid.length))
+            } else {
+                val (clip, now) = (clipOf(out, id) ?: continue) to (clipOf(s, id) ?: continue)
+                if (clip.steps < now.steps) writtenOut(clip, now.steps)?.let { out = withClip(out, id, it.sanitized()) }
+            }
+        }
+        return out.copy(chordStarts = starts)
+    }
+
+    /** The 808's hits of scene [s] ([reharmonized808]) from where they started, as [movedFromStart]. */
+    private fun moved808FromStart(p: Project, s: Scene, sceneSteps: Int, old: List<Int>, new: List<Int>): Scene {
+        val index = StudioDrums.LANE_808
+        val lane = s.drums.lanes.getOrNull(index) ?: return s
+        if (old == new) return s
+        val loop = lane.loopSteps(s.drums.steps)
+        // Its hits written out over the loop it has now, as it is heard; the ones past it as they are.
+        fun heard(d: DrumPattern): DrumPattern {
+            val l = d.lanes[index]
+            val own = l.loopSteps(d.steps)
+            if (own >= loop) return d
+            return d.withLane808(l.copy(hits = (0 until loop).mapNotNull { st -> l.hits[st % own]?.let { st to it } }.toMap() + l.hits.filterKeys { it >= loop })).withLaneLength(index, loop)
+        }
+        val starts = s.chordStarts.toMutableMap()
+        val drums = fromStart(PAD_808, s.drums, starts, old, new,
+            read = { st -> st.hits.takeIf { st.length > 0 }?.let { s.drums.withLane808(lane.copy(hits = it)).withLaneLength(index, st.length).sanitized() } },
+            same = { d -> heard(d).lanes[index].let { it.hits == lane.hits && it.loopSteps(d.steps) == loop } },
+            move = { d, a, b -> reharmonized808(p, d, sceneSteps, a, b) },
+            write = { d, chords -> d.lanes[index].let { ChordStart(chords, length = it.loopSteps(d.steps), hits = it.hits) } })
+        return s.copy(drums = heard(drums), chordStarts = starts)
+    }
+
+    /**
+     * What line [id] plays on chords [new] ([now] on [old]): moved from its start in [starts] when that one, moved to
+     * [old], is still the [same] as [now], else from [now]. [starts] keeps where it started, and nothing once it is back.
+     */
+    private inline fun <T : Any> fromStart(
+        id: Int, now: T, starts: MutableMap<Int, ChordStart>, old: List<Int>, new: List<Int>,
+        read: (ChordStart) -> T?, same: (T) -> Boolean, move: (T, List<Int>, List<Int>) -> T, write: (T, List<Int>) -> ChordStart,
+    ): T {
+        val kept = starts[id]?.let { st ->
+            val first = read(st) ?: return@let null
+            val chords = List(maxOf(old.size, st.chords.size)) { st.chords[it % st.chords.size] }
+            (first to chords).takeIf { same(move(first, chords, old)) }
+        }
+        val (first, chords) = kept ?: (now to old)
+        val out = move(first, chords, new)
+        if (new.indices.all { chords[it % chords.size] == new[it] } || (kept == null && out == now)) starts -= id
+        else if (kept == null) starts[id] = write(now, clean(compact(old)))
+        return out
     }
 
     /** The crashes and fills played for one bar of scene [scene]: their scene, and the bar of [scene] each stands for. */
@@ -549,17 +662,7 @@ object ChordTrack {
         }
         val passes = ((sceneTicks + clip.ticks - 1) / clip.ticks).coerceAtLeast(1)
         val uniform = passes == 1 || clip.notes.all { n -> (1 until passes).all { r -> stepsAt(r * clip.ticks + n.start) == stepsAt(n.start) } }
-        // Written out only when every copy fits (the notes past MAX_NOTES would be lost).
-        val canWriteOut = NoteClip.loopSteps(sceneSteps) == sceneSteps && clip.ticks * passes <= NoteClip.MAX_STEPS * NoteClip.TICKS_PER_STEP &&
-            clip.notes.size * passes + clip.hidden.count { it.start >= sceneTicks } <= NoteClip.MAX_NOTES
-        val base = if (uniform || !canWriteOut) clip else clip.copy(
-            steps = sceneSteps,
-            notes = (0 until passes).flatMap { r -> clip.notes.map { it.movedTo(it.start + r * clip.ticks, clip.ticks, sceneTicks) } }
-                .filter { it.start < sceneTicks },
-            // The notes hidden past the old end inside the new one would come back over the written-out
-            // copies (and in the old key): only those past the new end stay hidden.
-            hidden = clip.hidden.filter { it.start >= sceneTicks },
-        )
+        val base = if (uniform) clip else writtenOut(clip, sceneSteps) ?: clip
         val h = p.harmony
         fun move(n: Note): Note {
             val bar = (n.start / barTicks).coerceAtLeast(0)
@@ -569,6 +672,34 @@ object ChordTrack {
         }
         // Hidden notes move too, so they come back in the new chords when the loop grows again.
         return base.copy(notes = base.notes.map(::move), hidden = base.hidden.map(::move)).sanitized()
+    }
+
+    /** Loop [clip] written out over [sceneSteps], or null when every copy does not fit (the notes past MAX_NOTES would be lost). */
+    private fun writtenOut(clip: NoteClip, sceneSteps: Int): NoteClip? {
+        if (clip.ticks <= 0) return null
+        val sceneTicks = sceneSteps * NoteClip.TICKS_PER_STEP
+        val passes = ((sceneTicks + clip.ticks - 1) / clip.ticks).coerceAtLeast(1)
+        val fits = NoteClip.loopSteps(sceneSteps) == sceneSteps && clip.ticks * passes <= NoteClip.MAX_STEPS * NoteClip.TICKS_PER_STEP &&
+            clip.notes.size * passes + clip.hidden.count { it.start >= sceneTicks } <= NoteClip.MAX_NOTES
+        if (!fits) return null
+        return clip.copy(
+            steps = sceneSteps,
+            notes = (0 until passes).flatMap { r -> clip.notes.map { it.movedTo(it.start + r * clip.ticks, clip.ticks, sceneTicks) } }
+                .filter { it.start < sceneTicks },
+            // The notes hidden past the old end inside the new one would come back over the written-out
+            // copies (and in the old key): only those past the new end stay hidden.
+            hidden = clip.hidden.filter { it.start >= sceneTicks },
+        )
+    }
+
+    /** The 303's line [acid] written out over [sceneSteps] (at most its 8 bars). */
+    internal fun writtenOut(acid: AcidPattern, sceneSteps: Int): AcidPattern {
+        val length = acid.length.coerceIn(1, AcidPattern.MAX_STEPS)
+        return acid.copy(
+            length = sceneSteps,
+            steps = List(AcidPattern.MAX_STEPS) { i -> if (i < sceneSteps) acid.steps[i % length] else AcidStep() },
+            locked = (0 until sceneSteps).filter { (it % length) in acid.locked }.toSet(),
+        )
     }
 
     /**
@@ -631,11 +762,7 @@ fun ChordTrack.reharmonizedAcid(p: Project, acid: AcidPattern, sceneSteps: Int, 
     val passes = ((sceneSteps + length - 1) / length).coerceAtLeast(1)
     val uniform = passes == 1 || (0 until length).all { i -> (1 until passes).all { r -> movesAt(r * length + i) == movesAt(i) } }
     val canWriteOut = sceneSteps in 1..AcidPattern.MAX_STEPS
-    val base = if (uniform || !canWriteOut) acid else acid.copy(
-        length = sceneSteps,
-        steps = List(AcidPattern.MAX_STEPS) { i -> if (i < sceneSteps) acid.steps[i % length] else AcidStep() },
-        locked = (0 until sceneSteps).filter { (it % length) in acid.locked }.toSet(),
-    )
+    val base = if (uniform || !canWriteOut) acid else writtenOut(acid, sceneSteps)
     val h = p.harmony
     val steps = base.steps.mapIndexed { i, st ->
         // The steps hidden past the end move too, so they come back in the new chords when the line grows again.

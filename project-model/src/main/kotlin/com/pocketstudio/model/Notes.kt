@@ -297,7 +297,7 @@ data class NoteClip(
                 if (!s.gate) return@mapNotNull null
                 Note(
                     start = step * TICKS_PER_STEP,
-                    length = if (s.slide) TICKS_PER_STEP else TICKS_PER_STEP / 2,
+                    length = if (acid.holdsIntoNext(step % acid.length)) TICKS_PER_STEP else TICKS_PER_STEP / 2,
                     pitch = acid.root + s.note + 12 * s.octave,
                 )
             }
@@ -315,3 +315,10 @@ fun Note.inTime(grid: Int, strength: Float, loopTicks: Int): Note {
     val start = Math.floorMod((from + (target - from) * strength).roundToInt(), loopTicks.coerceAtLeast(1))
     return copy(start = start, played = from.takeIf { it != start })
 }
+
+/**
+ * Whether step [i] of the 303 is held until the next one, as it is heard (AcidTrack.cpp): « Glisse » with a note on
+ * the step that follows (the first one again after the last); into an empty step it stops at half its step, as any note.
+ */
+internal fun AcidPattern.holdsIntoNext(i: Int): Boolean =
+    steps.getOrNull(i)?.slide == true && steps.getOrNull((i + 1) % length.coerceAtLeast(1))?.gate == true

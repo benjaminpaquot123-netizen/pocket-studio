@@ -1146,8 +1146,9 @@ private fun Grid(
     var placedTrack by remember { mutableStateOf(trackName) }
     if (placedTrack != trackName) { placedTrack = trackName; placed = false }
     val tutoHint = Neon.Amber
+    val crossRed = Neon.Red
     // « Tuto de A à Z » (testers, lot « tuto 3 »): the dotted notes still to touch. Lot « tuto 5 »: the roll goes to the
-    // next one only when asked (a touch on « Encore 3 notes… » or « Je le fais »), lit a moment; never after a note.
+    // next one only when asked (a touch on « Encore 3 notes… » or « Je le fais »), lit a moment; never after a note, but the last one of a bar (V1-266, below).
     val left = remember(hints, clip.notes) {
         dottedLeft(hints, clip.notes).filter { it.pitch in low..high }.sortedWith(compareBy({ it.start }, { -it.pitch }))
     }
@@ -1212,6 +1213,20 @@ private fun Grid(
         placed = true
     }
     var view by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+    // C18T-53, V1-266: the last dotted note of a bar just written, the next one in another bar out of sight: that bar
+    // comes (along the time only, the rows stay). After any other note the grid does not move under the finger.
+    var leftBefore by remember(step, placedTrack) { mutableStateOf(left) }
+    LaunchedEffect(left) {
+        val before = leftBefore
+        leftBefore = left
+        val next = left.firstOrNull() ?: return@LaunchedEffect
+        if (!com.pocketstudio.app.tuto.TutoHints.active || barSteps <= 0 || view.width <= 0 || left.size >= before.size || !before.containsAll(left)) return@LaunchedEffect
+        fun barOf(n: Note) = (n.start / TICK) / barSteps
+        if (barOf(before.first()) == barOf(next)) return@LaunchedEffect
+        val from = next.start / TICK * stepPx
+        val inSight = from >= hScroll.value && from + minOf(next.length / TICK * stepPx, view.width.toFloat()) <= hScroll.value + view.width
+        if (!inSight) hScroll.animateScrollTo((barOf(next) * barSteps * stepPx).roundToInt().coerceIn(0, hScroll.maxValue))
+    }
     var lit by remember { mutableStateOf<Note?>(null) }
     val focus = com.pocketstudio.app.tuto.TutoHints.focus
     // Tour 8, T0a: the rows folding (null: no fold under way), with the note the touch went to (lit once framed).
@@ -1727,10 +1742,11 @@ private fun Grid(
                 // Tour 11, B1: a note written beside the tutorial's dotted ones keeps its step undone: crossed out, as the
                 // drum grid crosses out its hits to take away (the line over the grid counts them).
                 val strayKeys = if (hints.isEmpty()) emptySet() else com.pocketstudio.app.tuto.TutoHints.strays?.second.orEmpty().map { it.pitch to it.start }.toSet()
+                // C18T-53, V1-258: in the red the words name (« croix rouge »), as on the drum grid, not the dotted notes' amber.
                 if (strayKeys.isNotEmpty()) clip.notes.filter { (it.pitch to it.start) in strayKeys && it.pitch in low..high }.forEach { n ->
                     val (o, sz) = noteRect(n)
-                    drawLine(tutoHint, o, Offset(o.x + sz.width, o.y + sz.height), 2.dp.toPx())
-                    drawLine(tutoHint, Offset(o.x, o.y + sz.height), Offset(o.x + sz.width, o.y), 2.dp.toPx())
+                    drawLine(crossRed, o, Offset(o.x + sz.width, o.y + sz.height), 2.dp.toPx())
+                    drawLine(crossRed, Offset(o.x, o.y + sz.height), Offset(o.x + sz.width, o.y), 2.dp.toPx())
                 }
                 box?.let { (a, c) ->
                     val tl = Offset(minOf(a.x, c.x), minOf(a.y, c.y))

@@ -1,0 +1,33 @@
+relu : ac8338773f2771a5822b37200475d2edfb37c792
+
+# Relecture neuve du lot C18T-78
+
+Relecteur neuf, en lecture seule : ni test ni Gradle lancé. « Échouerait sans la réparation » est jugé en comparant le code d'avant et d'après. Lu : le code du lot (`a03199e3c6~1..adbf076f12`), le moteur, puis les trois tests ajoutés, le rapport, les décisions et la fusion de l'intégration, sur `7edd26084`. Depuis cette lecture, seuls le rapport et les décisions ont changé, pour y porter les précisions demandées ci-dessous ; aucun code ni test. RVM = `app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt`.
+
+Deux relectures avaient précédé : sur `a4edfaea0` (1 grave : un geste enregistré allumait « ⟳ Partie ») et sur `96fa40c8a` (0 bloquant, 0 grave, deux gênes sur la place des voix). Le grave et les deux gênes sont réparés, chacun avec son test rouge puis vert.
+
+## Par défaut
+Les quinze défauts sont traités dans le code.
+- 389, 452, 456, 457, 469, 471, 472 : tests sur l'effet attendu, honnêtes.
+- 250, 141, 470 : complétés par les trois tests ajoutés (partie déplacée, instrument supprimé, partie allongée en jouant) ; tous échoueraient sans la réparation.
+- 140, 262, 458 : les tests vérifient que la partie suivante est renvoyée, pas ce qu'on entend.
+- 367 : la première piste (`removeFirstTrack`) n'a pas de test ; le code la traite.
+- 368 : preuve faible dans `C18t78FantomeTest` (la boucle coupée après l'allongement peut renvoyer les places) ; `C18t78PartieAllongeeTest` et `C18t78PositionDuMorceauTest` couvrent mieux.
+- Le test de courbe de 250 vérifie qu'une commande part, pas sa valeur.
+- Le moteur est simulé ; l'accord avec `Engine.cpp` et `AudioTracks.cpp` repose sur la lecture.
+
+## Constats
+1. Gêne, d'avant le lot (RVM:4390-4402, `splitSongPart`) : « Couper ici » avant la tête de lecture : la seconde moitié recommence à son début.
+2. Gêne, d'avant le lot (RVM:11432 et 11446, `endAloneAfterOnePass`) : une scène jouée une seule fois sans morceau, allongée en route, s'arrête à l'ancienne longueur.
+3. Mineur, neuf (RVM:4007-4012) : hors morceau, mesure changée dans les 40 ms après une bascule : la scène peut repartir à la barre suivante.
+4. Mineur, neuf (RVM:4292, `Engine.cpp:988`) : une remise en place qui manque son pas tombe au double de ce pas, avec l'ancienne place. Très improbable ; tout nouvel envoi l'annule.
+5. Mineur, d'avant le lot, étendu aux courbes par 389 (RVM:3645-3656 et 4462) : un point posé dans les 40 ms après un changement de partie peut laisser l'écran sur l'ancienne.
+6. Mineur, d'avant le lot (RVM:4263 et 4676) : file de commandes pleine : places ou suite incomplètes jusqu'au prochain envoi.
+7. Mineur, neuf (`C18t78VoixUneFoisTest.kt:123`) : le libellé « one bar » accompagne une attente de 64 pas ; message d'échec trompeur, vérification juste.
+
+Contrôlés sans défaut : boucle de renvoi, appel pendant une modification, ■, prise Live, prise micro, partie retirée, export, moteur absent, coût par retouche.
+
+## Rapport et décisions
+Conformes au code ; les constats 1 à 6 y sont. Précisions demandées et portées ensuite : la remise en place manquée, la file pleine, « Annuler » sur une courbe, les commits de tests, l'exception de ↶ et de la mesure. Non contrôlés : les totaux des grands passages et le caractère hérité des rouges. La fusion de l'intégration ne change ni l'appli, ni le modèle, ni le moteur.
+
+Verdict : 0 bloquant, 0 grave

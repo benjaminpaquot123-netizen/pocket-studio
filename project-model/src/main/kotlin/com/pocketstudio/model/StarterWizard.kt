@@ -57,7 +57,7 @@ object StarterWizard {
             listOf(8, 7, 9),
         ),
         Ride(
-            "ride", 12, "Ride (cymbale)",
+            "ride", 12, "Cymbale",
             "Une cymbale qui tinte en rythme, plus brillante que le charley : elle fait briller le Drop.",
             listOf(12), packKind = "ride",
         ),
@@ -545,8 +545,8 @@ object StarterWizard {
     fun kitShaped(role: Role, sample: PadSample): PadSample = if (!shapesKit(role)) sample
     else sample.copy(name = RIDE_NAME, pitch = 7f, decay = 0.3f, sustain = 0f, release = 0.12f, gain = 0.55f)
 
-    /** The shaped ride's name on its pad (saved in French). */
-    const val RIDE_NAME = "Ride"
+    /** The shaped ride's name on its pad (saved in French): the pad's own name in the grid and in the courses (V1-265). */
+    const val RIDE_NAME = "Cymbale"
 
     /** Kit voices that make a melodic sound, and their names (the 808 cowbell of phonk and Memphis rap). */
     val KIT_MELODIC = mapOf(11 to "Cowbell 808")

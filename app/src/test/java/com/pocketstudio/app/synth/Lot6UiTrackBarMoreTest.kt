@@ -13,7 +13,6 @@ import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -27,7 +26,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Lot 6, R19 (its TrackBar part: « + 트랙 » D b q9, « 303 basu » F b q1, « Geschlossene Hi-Hats » B b-suite q9): the
  * row of tracks went on past the screen's edge with a chip cut there, its soft fade read as a plain cut. While the row
- * goes on off screen, its edge carries a sign (an arrow) on that side; it takes no touch, and at the row's end it is gone.
+ * goes on off screen, its edge carries a sign (an arrow) on that side; touched, it moves the row on (C18T-04, V1-171), and at the row's end it is gone.
  * Tour 8, captures8: the sign lay over the row and covered the last chip's text; it now sits beside the row, outside
  * what scrolls ([Tour8CapturesTest]), and the chip cut at the row's edge still answers.
  */
@@ -62,7 +61,8 @@ class Lot6UiTrackBarMoreTest {
         val more = node("track_bar_more")
         assertNotNull("the row goes on past the right edge: a sign there", more)
         assertEquals("right after the row's right edge, not over it", row.right, more!!.boundsInRoot.left, 2f)
-        assertFalse("the sign takes no touch", more.config.contains(SemanticsActions.OnClick))
+        // C18T-04, V1-171: « Je touche la flèche au bout des onglets de pistes : la rangée avance » (it took no touch before).
+        assertTrue("the sign moves the row on", more.config.contains(SemanticsActions.OnClick))
         assertNull("at the start, nothing before", node("track_bar_less"))
         // Half way: both sides go on.
         scrollBy(200f)

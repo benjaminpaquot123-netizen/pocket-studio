@@ -31,8 +31,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.ui.MonoStyle
@@ -68,8 +72,15 @@ fun SpectrumView(bands: FloatArray?, modifier: Modifier = Modifier) {
                 if (h > 0f) drawRoundRect(if (db > -6f) hot else bar, Offset(x, size.height - h), Size(w, h), CornerRadius(2f))
             }
         }
-        Text(tr("Graves  ·  Médiums  ·  Aigus"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary,
-            modifier = Modifier.testTag("spectrum_legend"))
+        // Lot C18T-10, C18-remix-167: the bars go from left to right in every language, their legend too. In Arabic the words
+        // stay whole, a left-to-right mark on each side of the dots keeps their order.
+        val legend = tr("Graves  ·  Médiums  ·  Aigus")
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        com.pocketstudio.ui.LeftToRight {
+            Text(if (rtl) legend.replace("·", "\u200E·\u200E") else legend,
+                style = MaterialTheme.typography.labelSmall.copy(textDirection = TextDirection.Ltr, textAlign = TextAlign.Left), color = Neon.TextSecondary,
+                modifier = Modifier.fillMaxWidth().testTag("spectrum_legend"))
+        }
     }
 }
 
@@ -131,7 +142,8 @@ fun TunerView(reading: TunerReading?, micOk: Boolean?, englishNotes: Boolean) {
                 reading?.let {
                     val c = it.cents.roundToInt()
                     "${"%.1f".format(com.pocketstudio.model.i18n.I18n.lang.locale, it.hz)} Hz · " + when {
-                        abs(c) < 5 -> tr("juste")
+                        // The same test as the green (C18-remix-43): 4.7 cents showed green and « trop haut de 5 cents ».
+                        inTune -> tr("juste")
                         c < 0 -> com.pocketstudio.model.i18n.trCount(-c, "trop bas de 1 cent", "trop bas de %d cents")
                         else -> com.pocketstudio.model.i18n.trCount(c, "trop haut de 1 cent", "trop haut de %d cents")
                     }

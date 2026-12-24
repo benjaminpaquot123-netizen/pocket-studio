@@ -3,9 +3,11 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
+import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.insertAt
 import com.pocketstudio.model.track
 
 // Automation curves: edit. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -115,13 +117,29 @@ internal fun RhythmViewModel.addAutomationBody(target: AutoTarget) {
 }
 
 internal fun RhythmViewModel.removeAutomationBody(index: Int) {
-    val before = project.value.automation
+    val was = project.value
+    val depth = session.undoDepth
+    val before = was.automation
     val target = before.getOrNull(index)?.target
     session.edit { p -> p.copy(automation = p.automation.filterIndexed { i, _ -> i != index }) }
+    if (target != null && broughtBySweep(target)) {
+        // One step with the curve: « Annuler » brings both back.
+        setInsertType(target.ch, target.slot, EffectType.NONE)
+        session.commitQuietEdits(was, depth)
+    }
     pushAutomation()
     pushMixer(project.value)  // back to the static settings
     target?.let(this::giveKnobBack)
     if (project.value.automation != before) saidDone(tr("Courbe retirée."))  // T17-40
+}
+
+/** The filter [target] moved is the one « Filtre (balayage) » put, untouched since, and no other curve moves it: it goes with its curve (C18-rythme-420). */
+private fun RhythmViewModel.broughtBySweep(target: AutoTarget): Boolean {
+    if (target.kind != AutoTarget.INSERT_PARAM) return false
+    val put = curveMemory.sweptFilters[target.ch to target.slot] ?: return false
+    val p = project.value
+    return p.mixer.insertAt(target.ch, target.slot) == put &&
+        p.automation.none { it.target.kind == AutoTarget.INSERT_PARAM && it.target.ch == target.ch && it.target.slot == target.slot }
 }
 
 /** « Vider »: the drawing shown goes (the loop's, the part's or the song's), the lane's settings and its other drawings stay (C18-morceau-12). */

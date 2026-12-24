@@ -241,11 +241,13 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
 
         /**
          * What the grid shows for [cell] (LP-01): « Voix · 4 », and « Voix 2 · 4 » for the second
-         * piece of the same stem, so two bricks never read the same.
+         * piece of the same stem, so two bricks never read the same. A piece given its own name shows it (AIL-44).
          */
         fun gridLabel(cell: RemixCell): String {
-            if (cell.stem == RemixCell.WHOLE) return "${com.pocketstudio.model.DefaultNames.shownSample(cell.name)} · ${cell.bars}"
-            val number = Regex("^${Regex.escape(StemRouting.stemFrench(cell.stem))} (\\d{1,4})$").matchEntire(cell.name)?.groupValues?.get(1)
+            val stem = StemRouting.stemFrench(cell.stem)
+            val number = Regex("^${Regex.escape(stem)} (\\d{1,4})$").matchEntire(cell.name)?.groupValues?.get(1)
+            val named = cell.name.isNotBlank() && cell.name != stem && number == null
+            if (cell.stem == RemixCell.WHOLE || named) return "${com.pocketstudio.model.DefaultNames.shownSample(cell.name)} · ${cell.bars}"
             return "${StemRouting.stemLabel(cell.stem)}${number?.let { " $it" } ?: ""} · ${cell.bars}"
         }
 

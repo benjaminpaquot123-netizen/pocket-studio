@@ -660,6 +660,7 @@ void Mixer::process(const float* const* channels, const float* const* rights, co
         framesSinceBeat_ = beatAt >= 0 ? offset + n - beatAt : framesSinceBeat_ + n;
         flushTargets();
         processChunk(channels, rights, direct, out + static_cast<size_t>(offset) * outChannels, n, outChannels, offset);
+        sinceStep_ += n;
         if (anyThrow_) {
             for (auto& strip : throws_) {
                 for (auto& t : strip) {
@@ -1223,7 +1224,7 @@ void Mixer::setClockRunning(bool on) {
         for (int b = 0; b < kBuses; ++b) {
             auto& t = throws_[static_cast<size_t>(ch)][static_cast<size_t>(b)];
             if (t.pending) startThrow(ch, b);
-            else if (t.on && t.endStep >= 0) t.on = false;
+            else if (t.on && (t.endStep >= 0 || t.carried)) t.on = false;
         }
     }
     if (dropPending_) liveReset();
@@ -1249,6 +1250,7 @@ void Mixer::throwEdge(int ch, int bus, bool on) {
 void Mixer::startThrow(int ch, int bus) {
     auto& t = throws_[static_cast<size_t>(ch)][static_cast<size_t>(bus)];
     t.pending = false;
+    t.carried = false;
     t.on = true;
     // One beat: to the step a beat after this one (or a beat of frames with no transport).
     t.endStep = clock_ && lastStep_ >= 0 ? lastStep_ + 4 : -1;
@@ -1256,6 +1258,18 @@ void Mixer::startThrow(int ch, int bus) {
     anyThrow_ = true;
     updateTargets();
     updateMasterSends();
+}
+
+// The throws counting steps go on for what is left of their beat, counted in frames.
+void Mixer::throwsToFrames() {
+    for (auto& strip : throws_) {
+        for (auto& t : strip) {
+            if (!t.on || t.endStep < 0) continue;
+            t.framesLeft = std::max(1.0, (t.endStep - lastStep_) * stepFrames_ - sinceStep_);
+            t.endStep = -1;
+            t.carried = true;
+        }
+    }
 }
 
 void Mixer::updateMasterSends() {
@@ -1267,7 +1281,11 @@ void Mixer::updateMasterSends() {
 
 void Mixer::liveLine(int step, int stepsPerBar) {
     if (step < 0) return;
+    // C18T-N1: ▶ given again (or ■ then ▶ at once) starts the steps over with the clock never seen
+    // stopped: the last play's steps say nothing of these ones.
+    if (step <= lastStep_ && anyThrow_) throwsToFrames();
     lastStep_ = step;
+    sinceStep_ = 0.0;
     const int grid = perf_.gridSteps();
     const bool onGrid = grid <= 0 || step % grid == 0;
     if (dropPending_ && stepsPerBar > 0 && step % stepsPerBar == 0) liveReset();
@@ -1294,6 +1312,7 @@ void Mixer::liveLine(int step, int stepsPerBar) {
                 t.pending = false;
                 t.on = true;
                 t.endStep = step + 4;
+                t.carried = false;
                 t.framesLeft = 4.0 * stepFrames_;
                 changed = true;
             }

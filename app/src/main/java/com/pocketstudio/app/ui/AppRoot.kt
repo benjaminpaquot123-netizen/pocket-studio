@@ -281,6 +281,16 @@ private fun BarsUnderCard(asks: ShellAsks, onBars: (Int) -> Unit, bars: @Composa
     }
 }
 
+/** The control lit and the rest darker: a look, not a light to work in, it goes by itself; the bubble stays. */
+@Composable
+private fun GuideVeil(spots: com.pocketstudio.app.learn.SpotRegistry, targets: List<String>) {
+    var lit by remember(targets) { mutableStateOf(true) }
+    LaunchedEffect(targets) { kotlinx.coroutines.delay(GUIDE_LIT_MS); lit = false }
+    if (lit) Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
+        com.pocketstudio.app.learn.SpotlightOverlay(spots, targets) { _, _ -> }
+    }
+}
+
 /** The Guide's « Le réglage est ici », just above the bars, in a room of its own: the page under it stays whole. */
 @Composable
 private fun GuideBubblePlace(asks: ShellAsks, bottomBarPx: Int, spots: com.pocketstudio.app.learn.SpotRegistry, targets: List<String>, page: Any, reveal: () -> Unit, close: () -> Unit) {
@@ -2508,8 +2518,6 @@ fun AppRoot() {
     var guideLedToKeys by remember { mutableStateOf(false) }
     // Audit final: a pad's sheet the Guide asks for (the Rythme tab opens it, then forgets the request).
     var guidePad by remember { mutableStateOf<Int?>(null) }
-    // The tab the Guide's « Autre idée de son » just went to (« Écouter seul » goes on there).
-    var aloneTabByGuide by remember { mutableStateOf<AppTab?>(null) }
     val guideScope = rememberCoroutineScope()
     val guideListen = remember(rhythmVm) {
         com.pocketstudio.app.guide.GuideListen(
@@ -3013,9 +3021,8 @@ fun AppRoot() {
     // The sheets where a sound is changed keep « Écouter seul » going (« Autre idée de son » opens them).
     com.pocketstudio.app.rhythm.HoldAlone(kitSheetOpen || acidSheetOpen || soundChooserTrack != null || layersTrack != null, rhythmVm::holdAlone)
     // Another screen (a tab, Mes projets, the Live page, the timeline, the library): « Écouter seul » stops.
-    // The Guide's own « Autre idée de son » goes to the Rythme tab on purpose: that change keeps it.
     LaunchedEffect(tab, showProjects, showLive, showTimeline, showLivePads, showLibrary) {
-        if (aloneTabByGuide == tab) aloneTabByGuide = null else rhythmVm.stopAlone()
+        rhythmVm.stopAlone()
     }
     val studioBackground = Neon.Background
     // The beat the lights of what plays breathe on (the Play button): polled on each frame of the
@@ -4808,13 +4815,11 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     } else if (tutoSpot != null && !showProjects) {
         com.pocketstudio.app.learn.SpotRingOverlay(spots, tutoSpot.orEmpty())
     } else if (guideSpot != null && !showProjects) {
-        // « Voir le réglage »: the control lit, a word of what it is for, gone at a touch.
+        // « Voir le réglage »: the control lit for a while, and a word of what it is for until « Compris ».
         // L31-GUIDE-1, TUTOA-46 (TalkBack): the dimming is decoration, out of the reading; it was a page over the screen,
         // and only the bubble was read, never the lit button nor « Annuler ». The bubble is drawn beside it, above the bars it
         // names (it sat on the Guide's folded bar), in a room the page leaves it (C18T-43: it lay on « Nouvelle prise »).
-        Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
-            com.pocketstudio.app.learn.SpotlightOverlay(spots, guideSpot.orEmpty()) { _, _ -> }
-        }
+        GuideVeil(spots, guideSpot.orEmpty())
         GuideBubblePlace(
             asks, bottomBarPx, spots, guideSpot.orEmpty(), page = tab to toolPage,
             // The voice's page has no lit control: its first track's card comes in sight, with its buttons.
@@ -6034,6 +6039,9 @@ private fun SimpleMixTab(vm: RhythmViewModel) {
 
 /** The Guide's own change of page is over by then: any later one is the user's. */
 private const val GUIDE_SETTLE_MS = 600L
+
+/** How long « Voir le réglage » keeps a control lit. */
+private const val GUIDE_LIT_MS = 8000L
 /** At most this long a plain background stands in for the project while another one opens. */
 private const val SWITCH_COVER_MS = 5000L
 

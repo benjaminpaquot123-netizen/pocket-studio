@@ -489,6 +489,9 @@ object CutShelfJson {
     fun decode(text: String): CutShelf = json.decodeFromString(CutShelf.serializer(), text).sanitized()
 }
 
+/** Why the shelf could not be written: no room left on the phone, or the storage refused. */
+enum class SaveRefusal { Full, Refused }
+
 /**
  * The shelf on disk, in [dir]: `index.json`, and `index.bak`, the copy of before the last save. A save writes a
  * temporary file first and swaps it in whole, so a phone that dies in the middle never leaves half a shelf. A
@@ -497,6 +500,10 @@ object CutShelfJson {
  */
 class CutShelfFile(private val dir: File) {
     var health: ShelfHealth = ShelfHealth.Sound
+        private set
+
+    /** C18-remix-25: why the last [save] wrote nothing, null when it wrote. Never part of [health]: what is on disk is sound. */
+    var refusal: SaveRefusal? = null
         private set
 
     /** False when a broken index could not be set aside: nothing is written over it. */
@@ -528,7 +535,14 @@ class CutShelfFile(private val dir: File) {
 
     @Synchronized
     fun save(shelf: CutShelf): Boolean {
-        if (!writable) return false
+        if (!writable) {
+            // The broken index may move now (« Réessayer »): what it holds is still never written over.
+            if (index.isFile && !setAside()) {
+                refusal = SaveRefusal.Refused
+                return false
+            }
+            writable = true
+        }
         val tmp = File(dir, "$INDEX.tmp")
         val bakTmp = File(dir, "$BACKUP.tmp")
         return try {
@@ -543,13 +557,20 @@ class CutShelfFile(private val dir: File) {
             }
             swap(tmp, index)
             soundIndex = true
+            refusal = null
             true
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             tmp.delete()
             bakTmp.delete()
+            refusal = if (full(e)) SaveRefusal.Full else SaveRefusal.Refused
             false
         }
     }
+
+    /** Whether the phone had no room left: the system says so, or there is next to nothing free where the shelf goes. */
+    private fun full(e: Exception): Boolean =
+        generateSequence<Throwable>(e) { it.cause }.take(5).any { t -> t.message.orEmpty().let { "ENOSPC" in it || "No space left" in it } } ||
+            (dir.isDirectory && dir.usableSpace in 1 until FULL_UNDER)
 
     private fun read(file: File): CutShelf? = runCatching { CutShelfJson.decode(file.readText(Charsets.UTF_8)) }.getOrNull()
 
@@ -573,5 +594,6 @@ class CutShelfFile(private val dir: File) {
         const val BACKUP = "index.bak"
         const val ASIDE = "index-illisible-"
         const val KEEP_ASIDE = 3
+        const val FULL_UNDER = 256L * 1024
     }
 }

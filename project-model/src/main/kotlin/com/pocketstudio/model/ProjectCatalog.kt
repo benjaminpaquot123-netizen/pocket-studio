@@ -74,7 +74,8 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
 
     /**
      * « La version d'avant la dernière séance » of [id] ([ProjectStore.keepOpening]) as a new
-     * project named [name] (its sounds copied): nothing is replaced. Returns the new id.
+     * project named [name] (its sounds copied, those put aside since included): nothing is replaced.
+     * Returns the new id.
      */
     @Throws(IOException::class)
     fun restoreOpening(id: String, name: String): String {
@@ -83,6 +84,12 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         try {
             val samples = File(store.folder(id), SAMPLES)
             if (samples.isDirectory) samples.copyRecursively(File(store.folder(copy), SAMPLES), overwrite = true)
+            // C18-fichiers-01: a sound only that version uses may have been put aside since.
+            before.everySoundFile().filter { PadSample(it, "").isSafe }.forEach { sound ->
+                val to = File(File(store.folder(copy), SAMPLES), sound)
+                val aside = File(File(store.folder(id), RETIRED), sound)
+                if (!to.exists() && aside.isFile) aside.copyTo(to)
+            }
             store.save(copy, before.copy(name = name.take(MAX_NAME)).sanitized().anOrdinarySong())
         } catch (e: Exception) {
             store.folder(copy).deleteRecursively()
@@ -469,11 +476,20 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         /** In the folder name of a project the app could not read and set aside (`<id>-illisible-<time>`). */
         const val UNREADABLE = "-illisible-"
 
+        /** Where the sounds no longer used wait before they are removed (the app's `PadSamples`). */
+        const val RETIRED = "samples-retired"
+
+        /** Whether [name] is one [beforeSessionName] gave. */
+        fun isBeforeSession(name: String): Boolean = name.endsWith(DefaultNames.BEFORE_SESSION.removePrefix("%s"))
+
         /** The name of « the version before the session » of a project named [name] (see [DefaultNames]). */
         fun beforeSessionName(name: String): String = DefaultNames.BEFORE_SESSION.format(name.take(MAX_NAME - 20))
         private val SET_ID = Regex("\"setId\"\\s*:\\s*\"([^\"]+)\"")
     }
 }
+
+/** Every sound file this project names: played, in an earlier take, in a version kept aside. */
+fun Project.everySoundFile(): Set<String> = sampleFiles + previousTakeFiles + versionSampleFiles
 
 /** A project in the trash: [entry] is what [ProjectCatalog.restore] takes. */
 data class TrashedProject(val entry: String, val name: String, val deletedAt: Long)

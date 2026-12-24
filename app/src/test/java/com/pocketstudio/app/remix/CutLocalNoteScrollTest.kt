@@ -11,7 +11,9 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -62,7 +64,7 @@ class CutLocalNoteScrollTest {
         }
     }
 
-    private val column get() = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange), useUnmergedTree = true)
+    private val column get() = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasTestTag("cut_message").not(), useUnmergedTree = true)
     private fun scrolled(): Float = column.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
     private fun settle() {
         compose.mainClock.advanceTimeBy(2_000)
@@ -91,9 +93,11 @@ class CutLocalNoteScrollTest {
         assertEquals("a message from before moved the column on arrival", 0f, scrolled())
         shown.searched.complete(Unit)
         settle()
-        // The screen's first cuts found nothing: its note is said, and the column came down to it (a message of now).
+        // V1-099: « Un message s'affiche en bas : la rangée des coupes et ↶ restent exactement à la même place. » The note
+        // is read where the user is (before C18T-39 the column ran down to it).
         assertTrue("the note « Aucune coupe trouvée » is not said (said: ${said()})", "Aucune coupe" in said())
-        assertTrue("the note did not bring the column down to it", scrolled() > 0f)
+        compose.onNodeWithTag("cut_message", useUnmergedTree = true).assertIsDisplayed()
+        assertEquals("the note moved the column", 0f, scrolled())
         // The user goes back up and touches the curve: the note goes, the old message is under it again.
         column.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
         settle()

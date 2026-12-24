@@ -1,4 +1,4 @@
-relu : 1ab6dba75d363adbbd73835a5b3cc732956f87a7
+relu : 6fc712255e290b5601f1cc64bd8219735c1334fc
 
 # Relecture neuve : lot C18T-77
 
@@ -34,5 +34,12 @@ Après cette première lecture : seuls le rapport et les décisions ont changé 
 - Pas vérifié : le fond des lots 11 et 15, le rendu à l'écran.
 
 Après cette seconde lecture : seul le rapport a changé, aucun code.
+
+## Retour du 2026-12-24 (6f3fe263 à b0a8da54), troisième relecteur, neuf
+- Cause exacte ; changer les trois tests est légitime (demandé mot pour mot par 416), aucun défaut de l'appli masqué ; tests pas affaiblis ; comptes de touchers justes ; aucun fichier de l'appli touché.
+- Mineurs : le retrait antérieur `53ad2823aa` était tu, le titre et la ligne « fichiers: » incomplets, le dossier « Mélodies » de la première piste fixé en dur par aucun test. Tous dits depuis dans le rapport.
+- Pas vérifié : les tests n'ont pas été rejoués par le relecteur.
+
+Après cette troisième lecture : seuls le rapport et les décisions ont changé, aucun code ni test.
 
 Verdict : 0 bloquant, 0 grave

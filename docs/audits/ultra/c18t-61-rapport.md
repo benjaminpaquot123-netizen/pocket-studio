@@ -27,6 +27,9 @@ Branche `eq/c18t-61`, base `eq/base-c18t` ddcdae61 avec `eq/c18t-18` 5cf21c4d. R
 
 tests: *C18t61RollTest *C18t61UndoTest *C18t61SecondPartTest *C18t18RollTest *F47PasteTest *SimpleMelodyTest
 fichiers: project-model/src/main/kotlin/com/pocketstudio/model/History.kt project-model/src/main/kotlin/com/pocketstudio/model/NoteEdits.kt project-model/src/main/kotlin/com/pocketstudio/model/SimpleMelody.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t61ModelTest.kt app/src/test/java/com/pocketstudio/app/rhythm/C18t61RollTest.kt app/src/test/java/com/pocketstudio/app/rhythm/C18t61UndoTest.kt app/src/test/java/com/pocketstudio/app/nav/C18t61SecondPartTest.kt docs/decisions/c18t-61.md docs/audits/ultra/c18t-61-rapport.md docs/audits/ultra/c18t-61-relecture.md
+fichiers: project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt project-model/src/main/resources/i18n/*/c18t_01.json project-model/src/main/resources/i18n/*/c18t_10.json project-model/src/main/resources/i18n/*/c18t_18.json
+
+Ligne ajoutée le 2026-12-24 par PRÉPA-50 à la demande du chef : ces fichiers sont dans la branche par ses fusions (textes d'autres lots), aucun commit du lot ne les écrit.
 
 ## Chemins
 

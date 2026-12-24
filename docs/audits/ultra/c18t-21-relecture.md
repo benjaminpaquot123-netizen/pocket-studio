@@ -1,4 +1,4 @@
-relu : ac73e0786b3f0533e9941ec7df3ef1aadb4bec10
+relu : 4ce34d793681510e83285a115352cc4668d8b037
 
 # Relecture neuve du lot C18T-21
 
@@ -53,5 +53,7 @@ Les autres restes mineurs du rapport restent ouverts ; je n'en juge aucun plus g
 - La qualité des traductions : seules la présence des clés et leur égalité entre les 14 langues ont été contrôlées.
 - La qualité du calage dans la prise avec la vraie bibliothèque native : sur ordinateur, le test peut passer par un calage de remplacement.
 - Rien n'a été écouté ni essayé sur un téléphone.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de ac73e0786b à 4ce34d7936. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-21-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

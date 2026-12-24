@@ -41,6 +41,7 @@ Une première relecture neuve de 332d97e8 (0 bloquant, 0 grave) a trouvé deux t
 
 - Tests ciblés verts, dont les sept « à garder verts » de la fiche C18T-76.
 - Garde transverse : 48 classes d'appli, 757 tests, vert. Sa partie « langues » est rouge par le seul `I18nCatalogTest#noTranslationIsLeftUnused` (17 phrases inutilisées), hérité et annoncé par la fiche ; ce lot ne change ni catalogue ni `project-model`. `KoreanRegisterTest` est vert.
+- Les marques des sons (`SoundMarksTest`, `:project-model:test`) : 3 tests verts.
 - Self-test du banc sur acfb085b (le code final) : 401 verts, 0 rouge, 168 sautés, sans quarantaine.
 - Captures regardées en entier, pas commitées : panneau sans réseau, panneau après un échec, recherche après un essai.
 - Rouge venu de la base : `C18tN4ImportTempoTest`, 4 tests sur 10 (`aPartMadeTooLongIsNotSaidAsLongAsTheSong`, `aPartMadeTooShortIsNotSaidAsLongAsTheSong`, `aLongSongInBricksIsCountedAsTheBricksMade`, `theBricksOfALongSongTooFarAreCountedWhole`). Rejoués sur le départ 5b1bf5b1 avec le même fichier de test : les quatre mêmes rouges. Le quatrième test arrive avec N10 (78b22360), dont la tête seule est verte (9 sur 9) ; la base mesure maintenant une chanson trop loin du tempo à sa vraie vitesse (`heardStretchFor`, d91feb60) et ces tests attendent l'ancienne durée ou l'ancien compte. À trancher par le lot du remix ; rien de touché ici.
@@ -48,7 +49,7 @@ Une première relecture neuve de 332d97e8 (0 bloquant, 0 grave) a trouvé deux t
 - Après la retouche e7ee7f38 : garde transverse rejouée entière (même résultat), 107 tests ciblés et 125 tests des écrans qui montrent ces sons, tous verts.
 - Les six matrices de captures (`CaptureMatrix*`) : vertes sur 332d97e8, pas rejouées après la retouche (elle ne change que l'ouverture de la recherche). Les tests de `projects`, de `ScreenshotTest#realInstruments`, de `FinalAuditDataTest` et des favoris : verts.
 
-tests: *C18t76bInstrumentsTest *C18t76bSearchStaysTest *C18t76bLibraryNamesTest *C18t76bRepairedTakesTest *C18t76bLearnTargetsTest *C18tAilleursMutedPadTest *C18tN10InstrumentsTest *C18tN8KnobPagesTest *SoundBrowserCurrentTest *SoundMarksTest
+tests: *C18t76bInstrumentsTest *C18t76bSearchStaysTest *C18t76bLibraryNamesTest *C18t76bRepairedTakesTest *C18t76bLearnTargetsTest *C18tAilleursMutedPadTest *C18tN10InstrumentsTest *C18tN8KnobPagesTest *SoundBrowserCurrentTest
 fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt app/src/main/java/com/pocketstudio/app/projects/ProjectsViewModel.kt
 
 chemin: Instruments réels, sans réseau | test: C18t76bInstrumentsTest#withoutNetworkItSaysSoAndReadsAgain

@@ -247,7 +247,7 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
 fun Project.isFillPart(part: SongPart): Boolean =
     part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.removeSuffix(Scene.ENERGY_SUFFIX) } == PartIntents.FILL_LABEL
 
-/** True when part [index] ends on a fill: it is the fill, or its own fill (the same scene, or a variation of it) comes right after it ([fillAtEnd] cut it). */
+/** True when part [index] ends on a fill: it is the fill, or its own fill comes right after it: the same scene (or a variation of it), carried on from inside it, as [fillAtEnd] cut it. */
 fun Project.endsOnFill(index: Int): Boolean {
     val part = song.getOrNull(index) ?: return false
     if (isFillPart(part)) return true
@@ -256,6 +256,8 @@ fun Project.endsOnFill(index: Int): Boolean {
     val labels = allScenes.map { it.label }
     // A variation made since has the part's name with a number (or no name, as the part): the fill is still its own.
     fun stem(scene: Int) = labels.getOrElse(scene) { "" }.removeSuffix(Scene.ENERGY_SUFFIX).replace(Regex(""" \d+$"""), "")
+    // C18T-N3: the next part's fill, when that whole part is one, starts where that part does: it carries nothing on.
+    if (next.fromBars(SongPart.ACID) <= part.fromBars(SongPart.ACID)) return false
     return sectionScene(next.scene, labels) == sectionScene(part.scene, labels) || stem(next.scene) == stem(part.scene)
 }
 

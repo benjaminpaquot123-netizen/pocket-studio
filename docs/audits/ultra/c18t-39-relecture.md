@@ -1,7 +1,23 @@
-# Relecture neuve du lot C18T-39
-relu : 8e0cf4a70bcba093d79550e99782d1083b27fc64
+# Relecture neuve : lot C18T-39
 
-Relu : `git diff 20e2766e 8e0cf4a7`, hors fusion a9f86f5e. Lecture seule : aucun test ni Gradle lancé.
+relu : 90190dde3ed7c26cd41a0e76f18a101d79809554
+
+## Relecture à la porte du paquet 50
+
+- Fusion d'absorption 90190dde3 (139c323a3 et 47eb06370) : refaite avec `git merge-tree`, arbre identique (05f16c78c), donc propre. Aucun marqueur, 91 zones c18t une fois chacune, la phrase neuve est dans les 14 catalogues.
+- Code propre au lot (CutModel, CutScreen, PadPick, StemBoardRouter), relu contre la tête du paquet : pas de fonction disparue, pas de double ajout, pas de travail du paquet défait. Pistes seulement regardées, recherche annulée, ↶ et mise à jour des pads se tiennent. Ces quatre fichiers ne touchent pas au thread audio.
+- **À régler avant la CI du paquet, prévu par le lot** : `CutLocalNoteScrollTest#theOldMessageBackUnderTheNoteDoesNotPullTheColumnDown` exige encore le défilement que ce lot supprime. Il est inchangé dans cette tête, donc attendu rouge (lu, pas joué). Sa mise à jour existe seulement dans C18T-46 (71ba23107) : la prendre avec ce lot, ou faire entrer 46 dans le même paquet.
+- **Ce lot n'est pas posé que sur 14** : il apporte aussi C18T-19 (551bce716), absent du paquet, soit quatre fichiers du moteur (Engine, NoteTrack, StemPlayer, Synth). Je n'ai pas relu ce code en détail ; une recherche de mots n'y montre ni allocation, ni verrou, ni journal ajoutés. Sa propre relecture disait 0 bloquant, 0 grave. Il doit passer la porte à son nom, avant ou avec 39.
+- `CountWordsTest` : EN-COURS dit ses deux rouges hérités de 39. À la lecture, les phrases sans pluriel sont déjà dans la tête du paquet ; ce lot n'en ajoute aucune.
+- Depuis 8e0cf4a70, seuls des textes ont changé (rapport, relecture, une décision). La décision ajoutée (« Enlever » prend d'abord le bout coché) est exacte : c'est ce que fait `CutModel.remove()`.
+- Rapport : les tests cités existent, les shas aussi ; « fichiers: » correspond au diff, hors fichiers de 14 et 19. Détail : le tableau dit « gêne / détail », les lignes « corrige: » disent « moyen / mineur ». Le rapport nomme sa base 19, mais « fichiers: » ne la rappelle pas.
+- Gênes connues, écrites au rapport : mise à jour encore proposée si l'on quitte l'écran avant l'arrivée puis qu'on envoie autre chose ; un message peut couvrir un outil si la courbe est hors de vue.
+- Ni secret, ni audio, ni lien symbolique. Aucun test joué, aucune compilation.
+
+## Relecture d'avant l'absorption
+relu alors sur 8e0cf4a70bcba093d79550e99782d1083b27fc64
+
+Relu alors sur `git diff 20e2766e 8e0cf4a7`, hors fusion a9f86f5e. Lecture seule : aucun test ni Gradle lancé.
 Chemins : `app/src/main/java/com/pocketstudio/app/remix/`.
 
 ## Trouvailles
@@ -37,5 +53,7 @@ Chemins : `app/src/main/java/com/pocketstudio/app/remix/`.
 - `docs/audits/ultra/c18t-39-rapport.md` n'existe pas dans ce commit.
 
 Note du correcteur, ajoutée après la relecture : la contradiction de la trouvaille 1 est écrite dans `docs/decisions/c18t-39.md` (`74d049fa`) ; les trouvailles 2 et 3 sont dans le rapport ; aucun code changé depuis.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

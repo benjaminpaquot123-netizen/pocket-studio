@@ -1,6 +1,21 @@
-# Relecture du lot C18T-58 (relecteur neuf)
+# Relecture neuve : lot C18T-58
 
-relu : c49a32ba826bdcf0eed281ca2398aea862ebd7e0
+relu : 9861d740519321a38afdb5fe0749c234d92280c1
+
+## Relecture à la porte du paquet 50
+
+Tête lue : 9861d74051, contre 47eb06370f. Lecture seule : aucun test joué, aucun fichier MIDI ouvert.
+
+- Fusion : refaite avec `git merge-tree`. 14 conflits, tous des catalogues ; hors conflits, la tête est exactement la fusion propre des deux parents. `MidiFile.kt` est mot pour mot celui du lot, P n'y avait pas touché.
+- Textes : 253 catalogues comparés clé par clé (base, lot, P) : aucune phrase perdue ni changée, aucun doublon. 3184 JSON valides. `I18n.kt` identique à P, 91 zones une fois chacune. Aucun marqueur de conflit.
+- Code : tout ce qui est appelé existe dans P. Roulements, triolets, swing et décalages suivent `Engine::queueStepHits` (montée et descente à moitié, comme `kHitRampAmount`). Le moteur n'est pas touché, donc rien dans le thread audio. Aucun texte neuf.
+- Depuis « relu » (da768d0f21) : seul le fichier de relecture a changé, hors fusion. Exact.
+- Détail : « fichiers: » cite encore `I18n.kt` et les catalogues des zones ; P les a déjà, le diff ne les montre plus.
+- Gêne, déjà écrite dans la décision : réimportée, la 808 d'un pad devient une piste de notes ; sans place pour une piste, elle n'est pas importée et rien ne le dit.
+- Dépôt public : ni secret, ni audio, ni nom à cacher, ni lien symbolique.
+
+## Relecture d'avant l'absorption
+relu alors sur da768d0f2139e48f0d9e8217c6835feb7624fd46
 
 Lu : la fiche (7bb06313), la relecture précédente (sur 1ba5f61b), le diff `1ba5f61b..HEAD`, dans `MidiFile.kt` tout l'export, la fin de la lecture et `importInto`, les mêmes fonctions avant le lot (2050eff0), les trois classes de tests `C18t58*`, la décision, et le rapport dans sa version du dossier, pas encore commitée (sauf sa liste « fichiers: »).
 Je n'ai rien joué : ni gradle, ni self-test, ni garde. Tout ce qui suit est déduit du code, calculé à la main.
@@ -68,7 +83,11 @@ MidiFile.kt = `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt`
 
 - Aucun code changé après le commit relu, seulement le rapport et la décision (e2dcfdcc).
 - Constats 21, 22 et 23 : écrits dans les « Restes » du rapport (22 aussi dans la décision), non réparés. Constat 24 : rangé dans les « Gardes ajoutées ».
-- Constat 25 : garde transverse rejouée en entier sur le code relu : 48 classes, 754 tests, mêmes rouges hérités, code 1.
+- Constat 25 : garde transverse rejouée en entier sur le code relu alors sur 48 classes, 754 tests, mêmes rouges hérités, code 1.
 - `scripts/bench/selftest.sh`, complet, sur e2dcfdcc : 391 verts, 0 rouge, 0 en quarantaine, 168 sautés, code 0.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de c49a32ba82 à da768d0f21. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-58-rapport.md`, `c18t-58.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

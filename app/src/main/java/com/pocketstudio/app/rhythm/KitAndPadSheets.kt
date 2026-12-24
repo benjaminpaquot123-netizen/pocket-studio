@@ -99,6 +99,7 @@ fun kitName(p: Project): String {
     // Tour 14, N14: a style borrowing another style's pack (afrobeats' kick is boom bap's) names the kit after its own
     // style, not the lender's.
     if (own != null && kit != own.name && com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return tr(own.name)
+    // C18T-N9: as the pads keep it (DefaultNames.kitPad); only an older song's name, cut net, is ended here.
     val shown = DefaultNames.shownSample(named.first()).substringBefore(" · ").ifBlank { kit }
     return if (shown == kit) wholeWords(kit) else shown
 }
@@ -106,12 +107,13 @@ fun kitName(p: Project): String {
 /** The kinds of hits a kit made from a song is cut into: the head of its pads' names. */
 private val SONG_KINDS = setOf("Kick", "Caisse", "Charley")
 
-/** A kit's name on its pads keeps this many letters (DefaultNames.kitPad). */
+/** A kit's name on its pads kept this many letters, cut net, in the projects saved before DefaultNames.kitPad ended it with « … ». */
 private const val KIT_NAME_KEPT = 18
 
-/** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … ». */
+/** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … » (one that ends so already is left as it is). C18T-N9: a name of the app's own of that length is whole (« Sélection Boom bap »). */
 private fun wholeWords(kit: String): String {
-    if (kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
+    if (kit.endsWith('…') || kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
+    if (kit in com.pocketstudio.model.i18n.I18n.table(com.pocketstudio.model.i18n.Lang.EN)) return kit
     return kit.substringBeforeLast(' ', kit).trimEnd() + "…"
 }
 
@@ -174,7 +176,11 @@ private fun SheetClose(close: () -> Unit, tag: String) {
 @Composable
 fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
     // A pack's name longer than the pads keep ends with « … » on the chip ([kitName]): its tile is marked all the same.
-    val marked = chosenId ?: (kits.firstOrNull { it.name == current } ?: kits.singleOrNull { wholeWords(it.name.take(KIT_NAME_KEPT)) == current })?.id
+    val marked = chosenId ?: (
+        kits.firstOrNull { it.name == current }
+            // Its name as the pads keep it, or as a project saved before keeps it; two packs that read the same: neither is marked.
+            ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current }
+        )?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()
         if (narrow) {
@@ -253,7 +259,9 @@ data class PadSheetUi(
     /** The sound of [sounds] on the pad now, -1 for none of them. */
     val current: Int
         get() = if (!hasSample) -1 else sounds.indexOfFirst { it == sampleName }.takeIf { it >= 0 }
-            ?: sounds.indexOfFirst { it == name || it.substringBefore(" · ") == name }
+            ?: sounds.indexOfFirst { it == name || it.substringBefore(" · ") == name }.takeIf { it >= 0 }
+            // C18T-N9, V1-150: a sound of the app's put from the library says its name in the interface's language.
+            ?: sounds.indexOfFirst { com.pocketstudio.app.library.soundShown(it.substringBefore(" · ")) == sampleName }
 }
 
 fun padSheetUi(p: Project, lane: Int, sounds: List<String>, alone: Boolean = false, pro: Boolean = false): PadSheetUi {

@@ -3,6 +3,7 @@ package com.pocketstudio.app.live
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,6 +37,9 @@ import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.fadingHorizontalScroll
 import com.pocketstudio.ui.pillColors
+
+/** The width that gives fourteen white keys about 40 dp each (a tablet, a phone lying down). */
+private val TWO_OCTAVES_FROM = 540.dp
 
 /**
  * The Live page's « Notes »: play an instrument track live, on the notes of the key (no wrong
@@ -94,9 +98,11 @@ internal fun LiveNotes(ui: LiveScreenUi, actions: LiveActions, modifier: Modifie
             modifier = Modifier.padding(horizontal = 2.dp),
         )
         // A glissando from the screen's edge plays, it does not go back.
-        Box(Modifier.systemGestureExclusion()) {
+        BoxWithConstraints(Modifier.systemGestureExclusion()) {
+            // C18T-04 (V1-151): two octaves only where a finger finds each white key; else one, its closing Do with it.
+            val piano = if (maxWidth >= TWO_OCTAVES_FROM) KeyLayout.TwoOctaves else KeyLayout.OneOctave
             PlayKeys(
-                if (inKey) KeyLayout.Scale else KeyLayout.TwoOctaves, octave, 2, ui.project.harmony, settings.englishNotes,
+                if (inKey) KeyLayout.Scale else piano, octave, 2, ui.project.harmony, settings.englishNotes,
                 onNoteOn = { pitch, velocity -> actions.noteOn(id, pitch, velocity) }, onNoteOff = { pitch -> actions.noteOff(id, pitch) },
                 height = 150.dp, tag = "live_notes_keys", keyTag = "live_note",
             )

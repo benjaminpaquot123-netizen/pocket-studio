@@ -81,7 +81,7 @@ corrige: C18-rythme-91 | gravité: moyen
 corrige: C18-rythme-402 | gravité: mineur
 
 ## Anciens tests changés
-Aucun.
+Aucun. Des tests de ce lot ont été ajustés dans des commits verts : `6d9d93174` corrige le faux moteur (`absoluteStep` compté depuis la scène) dans C18t79CouperEnLectureTest et C18t79PlacePerdueTest, et la scène choisie dans `undoingARemovedEmptyPartKeepsThePartPlaying` (1 devient 2) ; `1982785d4` change l'attendu de la prise dans `theTopOfTheSongStaysTheStart` (0 devient 1). Les « 35 rouges » valent pour la première version de ces tests ; les versions ajustées n'ont pas été rejouées sur le code de départ.
 
 ## Déjà faits
 Aucun.
@@ -110,8 +110,8 @@ Les deux relectures neuves ont trouvé en plus, réparé avec un test rouge d'ab
 
 ## Restes mineurs
 - Un ↶ qui remonterait plus haut que l'ouverture de la feuille Accords pendant un essai pourrait laisser des accords refusés dans ↷ : pas atteignable à l'écran, la feuille couvre le bouton.
-- « Jouer depuis… » une partie, arrêt, « + partie », puis une autre retouche (ou la partie neuve touchée de nouveau), puis ↶ ↶ : le ▶ général part du haut, alors que « ▶ le morceau » part bien de la partie choisie. Rare, et déjà ainsi avant ce lot.
-- Tests : `C18t79ResteTest#playStartsTheSongOnceTheLoopedPartIsGone` vérifie que le morceau joue, pas par quelle partie il commence ; `partOffset` remis à zéro au passage en Live n'a pas de test à lui ; le commit intermédiaire `6d9d93174` n'a pas été testé seul (la tête l'est).
+- « Jouer depuis… » une partie, arrêt, « + partie », puis une autre partie dupliquée, puis ↶ ↶ ; ou « + partie » d'abord, puis « Jouer depuis… » une partie, arrêt, la partie neuve touchée, puis ↶ ↶ : le ▶ général part du haut, alors que « ▶ le morceau » part bien de la partie choisie. Rare, et déjà ainsi avant ce lot.
+- Tests : `C18t79ResteTest#playStartsTheSongOnceTheLoopedPartIsGone` vérifie que le morceau joue, pas par quelle partie il commence ; `C18t79ReplacerTest#undoingAPartAddedPutsTheStartBack` ne couvre qu'un ajout à la fin, ni au milieu, ni la ligne ci-dessus ; `partOffset` remis à zéro au passage en Live n'a pas de test à lui ; le commit intermédiaire `6d9d93174` n'a pas été testé seul (la tête l'est).
 - Une partie déjà coupée une fois, avec une mélodie dont la boucle ne tombe pas juste avec elle, recoupée derrière la tête de lecture là où cette mélodie revient à son début : la mélodie se décale jusqu'à la partie suivante. Très rare ; avant ce lot, la même coupe renvoyait le morceau en arrière.
 - Une ligne changée à la main pendant un essai d'accords garde les notes de l'essai quand on refuse (voir décisions).
 
@@ -120,7 +120,7 @@ Aucune ; aucun texte neuf.
 
 ## Tests joués
 - `*C18t79*` avec SongArrangementTest, L26ChosenPart, PartPlayWholeRow et TimelineTest sur `30c3b5ade` : 103 tests, tous verts.
-- 423 classes de `:app` qui touchent `RhythmViewModel`, avec les C18t79, sur `30c3b5ade` : 2 115 tests, 6 rouges, tous détaillés plus bas.
+- 423 classes de `:app` qui touchent `RhythmViewModel`, avec les C18t79, sur `30c3b5ade` : 2 115 tests, 141 sautés, 6 rouges, tous détaillés plus bas.
 - `:project-model:test` en entier sur `30c3b5ade` : 2 218 tests, 1 rouge hérité, 1 sauté.
 - Garde transverse sur `30c3b5ade` : 48 classes, 757 tests, aucun rouge ; sortie en erreur pour le seul rouge hérité des langues.
 - Self-test du banc : vert sur `30c3b5ade`, 401 verts, 0 rouge, 168 sautés.

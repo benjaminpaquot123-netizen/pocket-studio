@@ -162,14 +162,41 @@ void AudioTracks::songJump() {
     }
 }
 
+// Whether `s` is as good as silent at frame `at`: for about a millisecond, under -60 dB or, the room's
+// noise, 30 dB under an attack that the declick would soften; or for less, up to an attack that leaps
+// out of it (a slow wave crossing zero is no silence). A start there makes no click that is heard.
+// Bounded: the audio thread calls it.
+bool AudioTracks::quietFrom(const Sample& s, int64_t at) const {
+    const auto peak = [&](int frames) {
+        const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, frames));
+        float p = 0.0f;
+        for (int64_t i = at * s.channels(); i < end * s.channels(); ++i) p = std::max(p, std::fabs(s.data()[i]));
+        return p;
+    };
+    const float loudest = peak(declick_);
+    const float quiet = std::max(0.001f, 0.03f * loudest);
+    const int ch = s.channels();
+    const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, declick_ / 5));
+    for (int64_t f = at; f < end; ++f) {
+        for (int c = 0; c < ch; ++c) {
+            const float x = s.data()[f * ch + c];
+            if (std::fabs(x) < quiet) continue;
+            return f > at && std::fabs(x - s.data()[(f - 1) * ch + c]) > 0.05f * loudest;
+        }
+    }
+    return true;
+}
+
 // The clip `pos` frames past its step (before the offset) starts sounding `offset` frames into the block.
 void AudioTracks::startVoice(Track& t, int offset, int64_t pos, double zero) {
     // The previous pass, if still sounding, fades out under the new one.
     fadeAway(t);
     const int64_t at = pos - t.offset;  // a later clip (offset > 0) is that much behind
-    // Picked up in its middle (the song started from there), it rises over the declick: its first
-    // sample is anywhere on the wave. From its own start it keeps its attack whole.
-    const int rise = pos > 0 && at > 0 ? declick_ : 0;
+    // Picked up in its middle (the song started from there, or the clip moved earlier: C18T-N1), it
+    // rises over the declick: its first sample is anywhere on the wave. From its own start, or from
+    // the silence before its first sound (a take moved to make up for the latency), it keeps its
+    // attack whole.
+    const int rise = at > 0 && !quietFrom(*t.sample, at) ? declick_ : 0;
     t.voice = at >= 0 ? Voice{t.sample, at, offset, 0, rise, zero} : Voice{t.sample, 0, offset - at, 0, 0, zero};
 }
 

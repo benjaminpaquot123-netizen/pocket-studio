@@ -422,7 +422,12 @@ fun PianoRoll(
         androidx.compose.runtime.derivedStateOf { stepOf().let { if (it >= 0) (it % clip.steps) / barSteps else -1 } }
     }
     val barTicks = barSteps * NoteClip.TICKS_PER_STEP
-    var newSteps by rememberSaveable { mutableIntStateOf(2) }
+    // Lot T18-10 (V2-121: « Je passe à une autre piste et ma première note a la durée courte de départ. »): one length a
+    // track, short until chosen on it (half a bar chosen on one track was written on the next, and the touch after took the
+    // long note away); kept while another track or the keyboard is shown.
+    var lengths by rememberSaveable { mutableStateOf(mapOf<String, Int>()) }
+    val lengthOf = "$trackKey/$trackName"
+    val newSteps = lengths[lengthOf] ?: SHORT_LENGTH
     var chordMode by rememberSaveable { mutableStateOf(false) }
     // Lot SESSION-SYNTH, P-g5: a bass track writes single notes, low. Its roll begins with « Accords » off (it stayed on
     // from the chords' track shown before); once per track shown, so the user's own « Accords » on it stays.
@@ -704,7 +709,7 @@ fun PianoRoll(
             val noteLengths: @Composable () -> Unit = {
                 Text(tr("  Note"), style = MaterialTheme.typography.bodySmall)
                 NEW_LENGTHS.forEach { (steps, label) ->
-                    FilterChip(selected = newSteps == steps, onClick = { newSteps = steps }, label = { Text(label) }, colors = chipColors)
+                    FilterChip(selected = newSteps == steps, onClick = { lengths = lengths + (lengthOf to steps) }, label = { Text(label) }, colors = chipColors)
                 }
             }
             val grids: @Composable () -> Unit = {

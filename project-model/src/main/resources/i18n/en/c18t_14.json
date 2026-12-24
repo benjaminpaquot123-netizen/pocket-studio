@@ -1,1 +1,9 @@
-{}
+{
+  "Aucun pad n'est libre : touche celui que tu veux remplacer.": "No pad is free: tap the one you want to replace.",
+  "« %1$s » existe, mais le tri « %2$s » le cache.": "“%1$s” exists, but the “%2$s” filter hides it.",
+  "Supprimer les bouts de « %s » ?": "Delete the pieces of “%s”?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent sur le téléphone. Rien ne sera retiré de tes morceaux.": "Its pieces leave the workshop; its separated tracks stay on the phone. Nothing will be removed from your projects.",
+  "Tes derniers bouts ne sont pas gardés : le téléphone est plein. Fais de la place.": "Your latest pieces are not saved: the phone is full. Free up some space.",
+  "Tes derniers bouts ne sont pas gardés : le téléphone a refusé de les écrire.": "Your latest pieces are not saved: the phone refused to write them.",
+  "Toujours pas.": "Still not working."
+}

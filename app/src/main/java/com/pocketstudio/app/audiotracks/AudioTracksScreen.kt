@@ -240,8 +240,11 @@ fun AudioTracksScreen(ui: AudioTracksUi, actions: AudioTracksActions, modifier: 
             }
         }
         if (!ui.latencyMeasured && ui.tracks.isNotEmpty()) {
+            // V1-246: no « Plus » tab in the Mode simple; its way is ⋮ › Réglages › Latence, said with the words that page shows.
+            val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
             Text(
-                tr("Astuce : mesure la latence une fois (Plus › Latence) pour que tes prises tombent pile sur le temps."),
+                if (simple) "${tr("Réglages")} › ${tr("Latence")}\n${tr("Mesurer le retard du micro pour des prises calées")}"
+                else tr("Astuce : mesure la latence une fois (Plus › Latence) pour que tes prises tombent pile sur le temps."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }
@@ -295,6 +298,8 @@ private fun audioTrackHelp() = com.pocketstudio.ui.Help(
 private fun TargetCard(ui: AudioTracksUi, actions: AudioTracksActions) {
     val chip = pillColors()
     val song = ui.target.song && ui.songParts.isNotEmpty()
+    // V1-246: the Mode simple calls the song's tab « Mon morceau ».
+    val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
     NeonCard(modifier = Modifier.testTag("audio_target")) {
         Text(tr("Enregistrer sur"), style = MaterialTheme.typography.bodyMedium)
         // CMA-83: the second choice goes under the first when both do not fit; it was off the screen at 200 %.
@@ -309,7 +314,10 @@ private fun TargetCard(ui: AudioTracksUi, actions: AudioTracksActions) {
             )
         }
         if (ui.songParts.isEmpty()) {
-            Text(tr("Pour enregistrer sur tout le morceau, crée d'abord un morceau (Structure)."), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+            Text(
+                if (simple) tr("Le morceau est vide : ajoute des parties dans « Mon morceau ».") else tr("Pour enregistrer sur tout le morceau, crée d'abord un morceau (Structure)."),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+            )
         } else if (song) {
             Text(tr("À partir de la partie"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fadingHorizontalScroll()) {

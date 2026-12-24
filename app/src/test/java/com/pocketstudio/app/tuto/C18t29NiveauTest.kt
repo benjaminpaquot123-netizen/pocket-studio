@@ -166,4 +166,39 @@ class C18t29NiveauTest {
         assertEquals("the wood's words name the pad 10, the shaker is on its own", 10, c.place()!!.pad)
         c.close()
     }
+
+    private fun afro(done: Set<String>, current: String, pads: Map<Int, Map<Int, com.pocketstudio.model.Hit>>): TutoController {
+        val b = TutoTarget.of("afro_house")!!.blank()
+        store.saved["p1"] = TutoProgress("afro_house", TutoLevel.Facile, done = done, current = current, active = true)
+        flow = MutableStateFlow(b.copy(drums = b.drums.copy(steps = 32, lanes = b.drums.lanes.mapIndexed { i, l -> pads[i]?.let { l.copy(hits = it) } ?: l })))
+        return controller(flow).also { it.resume(); settle() }
+    }
+
+    private var flow = MutableStateFlow(Project(name = ""))
+
+    private fun hits(role: String, steps: Int = 32) = com.pocketstudio.model.StarterWizard.hits(TutoTarget.of("afro_house")!!.line(role)!!, steps)
+
+    private val before: List<String> get() = TutoCourse.of("afro_house")!!.chaptersFor(TutoLevel.Facile).flatMap { it.steps }.map { it.id }.takeWhile { it != "perc_do" }
+
+    /** V1-117: the congas passed over, the wood laid on the pad its words name and ticked: back to the congas, the wood stays. */
+    @Test
+    fun revenirAuxCongasGardeLeBoisCoche() {
+        val c = afro(before.toSet() + "wood_do", "perc_do", mapOf(5 to hits("hat"), 10 to hits(woodRole())))
+        assertEquals("perc_do", c.ui.value!!.current.id)
+        assertTrue("the dots are on the wood", c.place()!!.pad != 10)
+        assertEquals(null, c.toErase(flow.value)?.get(10))
+        c.close()
+    }
+
+    /** The congas of one bar made two, a hit on the wood's pad: they are still the congas, and the wood is not ticked. */
+    @Test
+    fun lesCongasEnCoursNeCochentPasLeBois() {
+        val one = hits("perc", 16)
+        val c = afro(before.toSet(), "perc_do", mapOf(13 to hits("hat"), 10 to one + one.mapKeys { it.key + 16 }))
+        assertEquals(10, c.place()!!.pad)
+        assertTrue("the wood ticked with none laid", "wood_do" !in c.ui.value!!.progress.done)
+        c.close()
+    }
+
+    private fun woodRole() = TutoChecks.argOf(TutoCourse.of("afro_house")!!.chapters.flatMap { it.steps }.first { it.id == "wood_do" }.check)
 }

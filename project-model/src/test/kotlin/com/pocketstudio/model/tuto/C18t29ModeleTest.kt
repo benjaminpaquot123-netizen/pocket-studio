@@ -341,4 +341,27 @@ class C18t29ModeleTest {
         assertEquals(pad, TutoChecks.padOf(wood, q, target))
         assertEquals(setOf(1), TutoChecks.toErase(wood, q, target)?.get(pad))
     }
+
+    // Retro techno: the zap on the pad its words name, the loop then made four bars by the tutorial's button: it stays there.
+    @Test
+    fun leZapAllongeResteSurLePadNomme() {
+        val target = TutoTarget.of("retro_techno")!!
+        val zap = target.style.lines.first { it.voice == 15 }
+        val s = TutoCourse.of("retro_techno")!!.chapters.flatMap { it.steps }.first { it.check.startsWith("lane:") && TutoChecks.argOf(it.check) == zap.role.id }
+        val p = on(target.blank(), 15, 64, listOf(14, 30, 46, 62).associateWith { Hit() })
+        assertEquals(15, TutoChecks.padOf(s, p, target))
+        assertEquals(setOf(30, 62), TutoChecks.toErase(s, p, target)?.get(15))
+    }
+
+    // The user's own few hits on a spare pad are no beginning of the line: an empty pad is taken, they are not crossed out.
+    @Test
+    fun quelquesCoupsASoiNeSontPasLaLigne() {
+        val target = TutoTarget.of("afro_house")!!
+        val wood = step("afro_house", "wood_do")
+        val p = on(on(target.blank(), 10, 32, hitsFor(step("afro_house", "perc_do"), target, 32)), 13, 32, hitsFor(step("afro_house", "hat_do"), target, 32))
+        val spare = TutoChecks.padOf(wood, p, target)!!
+        val q = on(p, spare, 32, listOf(0, 3, 5).associateWith { Hit() })
+        assertTrue(TutoChecks.padOf(wood, q, target) != spare)
+        assertEquals(null, TutoChecks.toErase(wood, q, target)?.get(spare))
+    }
 }

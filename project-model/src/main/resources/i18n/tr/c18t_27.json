@@ -1,5 +1,0 @@
-{
- "La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.": "Cihaza kopyalanamadı. Dosyayı paylaşım menüsünden sakla: %s.",
- "Seul le fichier s'appelle « %1$s » : le morceau garde son nom « %2$s ».": "Yalnızca dosyanın adı “%1$s” olur: şarkının adı “%2$s” olarak kalır.",
- "Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "Şarkına başka bir cihazda devam etmek için: “Paylaş” › “Şarkıyı paylaş (.zip)” (tüm sesleriyle bir .zip), sonra diğer cihazda Projelerim › “Şarkı içe aktar (.zip)”."
-}

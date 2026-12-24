@@ -1,8 +1,0 @@
-{
-  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "स्टोरेज फ़ुल: मॉडल के लिए %d MB खाली करो, फिर दोबारा कोशिश करो।",
-  "le serveur ne répond pas comme prévu": "सर्वर ठीक से जवाब नहीं दे रहा",
-  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "डाउनलोड फ़ेल: %s। अपना इंटरनेट कनेक्शन देखो, फिर दोबारा कोशिश करो।",
-  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "तुम्हारे गाने ख़राब हैं और अब नहीं खुलते: यह गाना उनमें नहीं जा सकता।",
-  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "यह गाना ख़राब है और अब नहीं खुलता: तुम्हारा गाना इसमें नहीं जा सकता।",
-  "« %s » est prête : touche pour l'ouvrir.": "“%s” तैयार है: खोलने के लिए टैप करो।"
-}

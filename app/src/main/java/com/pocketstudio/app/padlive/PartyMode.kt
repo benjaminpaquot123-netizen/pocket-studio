@@ -234,18 +234,19 @@ fun PartyScreen(
                 HeldEffect(tr("Bégaie"), HeldFx.divisionWords(ui.chop), "party_stutter", Modifier.weight(1f), side = side, hold = actions.stutter)
             }
             val gap = Arrangement.spacedBy(8.dp)
-            // Five buttons across a small phone (or with a big text) cut the effects' words: they get their own row there.
+            // Five buttons across a phone standing up (or with a big text) cut the effects' words (« beim Ausklang »,
+            // « on the way out »): they get their own row there.
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val wide = maxWidth
-                if (wide / LocalDensity.current.fontScale.coerceAtLeast(1f) < PARTY_ONE_ROW) {
+                if (wide < PARTY_STANDING || wide / LocalDensity.current.fontScale.coerceAtLeast(1f) < PARTY_ONE_ROW) {
                     Column(about, verticalArrangement = gap) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = gap) { effects(10.dp) }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = gap) { effects(if (wide < 330.dp) 6.dp else 10.dp) }
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) { red() }
                     }
                 } else {
                     Row(about, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
                         red()
-                        effects(if (wide < 400.dp) 6.dp else 10.dp)
+                        effects(10.dp)
                     }
             }
             }
@@ -259,6 +260,9 @@ private val PAGE = 44.dp
 
 /** « Gros pads »: the least width (for the text's size) of its five buttons in one row. */
 private val PARTY_ONE_ROW = 340.dp
+
+/** Narrower than this, a phone standing up: never one row. */
+private val PARTY_STANDING = 480.dp
 
 @Composable
 private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String, bg: Color, tint: Color, onClick: () -> Unit) {

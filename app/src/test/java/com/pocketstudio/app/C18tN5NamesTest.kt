@@ -16,7 +16,7 @@ import java.io.File
 
 /**
  * C18T-N5. AIL-36: « Un basson n'est pas traité comme une basse, nulle part dans l'appli. » (the sound browser).
- * V1-268: « Le numéro de version est le même partout. » Each red test has its witness `control…`.
+ * V1-268: « Le numéro de version est le même partout. » The `control…` ones were green before the fix.
  */
 @RunWith(RobolectricTestRunner::class)
 class C18tN5NamesTest {
@@ -26,7 +26,7 @@ class C18tN5NamesTest {
     fun aBassoonsSoundsDoNotOpenOnTheBasses() {
         assertNull(familyOfTrack("Basson"))
         assertNull(familyOfTrack("Bassoon 2"))
-        listOf("Basson", "Bassoon 2", "Contrebasson").forEach { assertEquals(it, "Leads", familyOfTrack(track(it, 36))) }
+        listOf("Basson", "Bassoon 2", "Contrebasson", "Fagott", "Fagotto").forEach { assertEquals(it, "Leads", familyOfTrack(track(it, 36))) }
     }
 
     @Test

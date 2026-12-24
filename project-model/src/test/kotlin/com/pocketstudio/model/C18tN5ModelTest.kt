@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** C18T-N5, AIL-36: « Un basson n'est pas traité comme une basse, nulle part dans l'appli. » Each red test has its witness `control…`. */
+/** C18T-N5, AIL-36: « Un basson n'est pas traité comme une basse, nulle part dans l'appli. » The controls were green before the fix. */
 class C18tN5ModelTest {
     private fun low(name: String) = Project(
         tracks = listOf(InstrumentTrack(1, name)),
@@ -17,6 +17,13 @@ class C18tN5ModelTest {
     @Test fun aBassoonThatPlaysLowIsNotABass() = listOf("Basson", "Bassoon 2", "Contrebasson").forEach {
         assertEquals(it, emptyList<Int>(), low(it).bassTrackIds())
         assertFalse(it, SongPart.inst(1) in low(it).bassKeys())
+    }
+
+    /** The word a user types in each language of the app (the catalogues' « Basson, clarinette et flûte »). */
+    @Test fun aBassoonInAnyLanguageIsNotABass() = listOf(
+        "Fagott", "Kontrafagott", "Fagot 2", "Fagotto", "Fagote", "ファゴット", "바순", "巴松", "बैसून", "باصون",
+    ).forEach {
+        assertEquals(it, emptyList<Int>(), low(it).bassTrackIds())
     }
 
     @Test fun controlALowLineWithoutATellingNameIsABass() = listOf("Piste 2", "Basse", "Basse et basson").forEach {

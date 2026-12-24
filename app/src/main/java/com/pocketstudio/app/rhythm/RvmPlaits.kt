@@ -2,6 +2,7 @@ package com.pocketstudio.app.rhythm
 
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.PlaitsPatch
 import com.pocketstudio.model.Project
@@ -40,6 +41,7 @@ internal fun RhythmViewModel.setPlaitsModelBody(model: Int) {
     editTrack { it.copy(plaits = if (model == it.plaits.model) it.plaits else it.plaits.copy(model = model, gain = PlaitsPatch().gain)) }  // the gain levelled the sound left (C18-rythme-354)
     if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits, "plaits-model")
     pushPlaits()
+    sayNotRecorded()
     if (NativeEngine.isAvailable && !_transport.value.playing) {
         viewModelScope.launch {
             kotlinx.coroutines.delay(30)
@@ -53,6 +55,7 @@ internal fun RhythmViewModel.setPlaitsParamBody(param: Int, value: Float) {
     editTrack("plaits-$param-$track") { it.copy(plaits = it.plaits.with(param, value)) }
     if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits, "plaits-$param")
     if (NativeEngine.isAvailable) NativeEngine.setPlaitsParam(param, value.coerceIn(0f, 1f), track)
+    if (param in AutoTarget.PLAITS_PARAMS) recordAutomation(AutoTarget.plaits(track, param), value.coerceIn(0f, 1f)) else sayNotRecorded()
 }
 
 internal fun RhythmViewModel.applyPlaitsBody(patch: PlaitsPatch, name: String?) {

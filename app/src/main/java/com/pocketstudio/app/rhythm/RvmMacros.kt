@@ -28,4 +28,5 @@ internal fun RhythmViewModel.setMacros(ch: Int, values: Map<Int, Float>, key: St
     }
     if (NativeEngine.isAvailable) values.keys.forEach { m -> NativeEngine.setMacro(ch, m, project.value.mixer.channels[ch].macros[m]) }
     routePad(ch)
+    values.forEach { (m, v) -> recordAutomation(AutoTarget.macro(ch, m), v.coerceIn(0f, 1f)) }
 }

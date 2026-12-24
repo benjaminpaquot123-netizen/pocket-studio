@@ -1,6 +1,7 @@
 package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.model.track
 
@@ -12,6 +13,7 @@ internal fun RhythmViewModel.setSynthParamBody(index: Int, value: Float) {
     editTrack("synth-$index-$id", id) { it.copy(synth = it.synth.with(index, value)) }
     if (hasTrack(id)) tunedSynth.tuned(id, project.value.track(id).synth, "synth-$index")
     if (NativeEngine.isAvailable) NativeEngine.setSynthParam(index, project.value.track(id).synth.get(index), id)
+    if (index in AutoTarget.SYNTH_PARAMS) recordAutomation(AutoTarget.synth(id, index), value.coerceIn(0f, 1f)) else sayNotRecorded()
 }
 
 internal fun RhythmViewModel.pushSynth(patch: SynthPatch, id: Int = track) {

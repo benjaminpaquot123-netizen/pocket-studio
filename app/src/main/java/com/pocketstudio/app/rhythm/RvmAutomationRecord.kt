@@ -22,6 +22,16 @@ internal fun RhythmViewModel.recordAutomation(target: AutoTarget, value: Float) 
     try { recordGesture(target, value, drumLoopStep(target), NativeEngine.songStep()) } finally { gestureOn = false }
 }
 
+/** A setting that takes no curve (Plaits' model) moved while « Enregistrer » is on: said, not left unwritten in silence. */
+internal fun RhythmViewModel.sayNotRecorded() {
+    if (_automationRecord.value && _transport.value.playing) sayOnce(tr("Ce réglage ne s'enregistre pas sur une courbe."))
+}
+
+/** Said at a gesture's first move, not again at each of them. */
+private fun RhythmViewModel.sayOnce(words: String) {
+    if (_notice.value != words) _notice.value = words
+}
+
 /** Where every live slot started, on the transport's steps. */
 private fun slotStarts(): List<Int> {
     val states = IntArray(NativeEngine.SLOTS * 3).also { NativeEngine.slotStates(it) }
@@ -66,7 +76,10 @@ internal fun RhythmViewModel.recordGestureBody(target: AutoTarget, value: Float,
     if (!target.isValid) return
     var index = project.value.automation.indexOfFirst { it.target == target }
     if (index < 0) {
-        if (project.value.automation.size >= AutomationLane.MAX_LANES) return
+        if (project.value.automation.size >= AutomationLane.MAX_LANES) {
+            sayOnce(tr("%d réglages bougent déjà : retires-en un dans Mix pour en automatiser un autre.", AutomationLane.MAX_LANES))
+            return
+        }
         addAutomation(target)
         index = project.value.automation.indexOfFirst { it.target == target }
     }
@@ -83,8 +96,7 @@ internal fun RhythmViewModel.recordGestureBody(target: AutoTarget, value: Float,
                 setAutomationSongPoint(index, songStep / project.value.stepsPerBar, value)
             }
         } else {
-            val refused = tr("Écoute tout le morceau pour enregistrer sur la ligne du morceau.")
-            if (_notice.value != refused) _notice.value = refused
+            sayOnce(tr("Écoute tout le morceau pour enregistrer sur la ligne du morceau."))
         }
     } else {
         // A curve over the whole part: on its step from its track's start (audit 06).

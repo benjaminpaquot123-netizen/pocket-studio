@@ -1,3 +1,80 @@
-02: judge: 57 « fusion sans trace » of this batch's next zones, traced next: not counted
-02: judge: 1192 écarts (previous portal trace: 915, docs/audits/ultra/portail/2026-12-24-rep-banc-lots)
-02: the judge goes up (915 → 1192 écarts since docs/audits/ultra/portail/2026-12-24-rep-banc-lots); new gap(s): c34ec1a25f « vert: techno Pro ghost clap says the long press on its cell and « Forc » : vert sans rouge du même test avant lui;9ee9a9ea27 « vert: projects list no longer held in Coquille2 » : vert sans rouge du même test avant lui;bfd2ce482e « vert: projects list no longer held in Coquille2 » : vert sans rouge du même test avant lui;d5ee9a4c8b « vert: mo4-esp, technical words on the Plus page (catalog cleanup pendi » : vert sans rouge du même test avant lui;873f0a1962 « vert: acid header keeps title and notation chip on one line at 100 % ( » : vert sans rouge du même test avant lui;492974d4be « vert: selftest runs test_release_demandee and places test_pre_vol (SEL » : vert sans rouge du même test avant lui;fea211846d « vert: mo25 marquee cut, top bar captures re-recorded » : vert sans rouge du même test avant lui;41ffa5be95 « vert: Pad Live names keep clear of the corner word (mo11+mo13 follow-u » : vert sans rouge du même test avant lui;3cb159b7b8 « vert: share sheet test reads the song's rename line » : vert sans rouge du même test avant lui;bb1e21ceba « vert: share hint wraps under a large title, captures » : vert sans rouge du même test avant lui;29061964da « vert: N13 map energy curve runs with its blocks right to left » : vert sans rouge du même test avant lui;f00e3f66e7 « vert: SWIPE a swipe on the folded panel stays on it » : vert sans rouge du même test avant lui;: undone (kept in /tmp/tmpbdfuc34r).
+61: judge: 26 « fusion sans trace » of this batch's next zones, traced next: not counted
+61: judge: 1192 écarts (previous portal trace: 1219, docs/audits/ultra/portail/2026-12-24-c18t-31)
+61: merged (2f0f87b66d), traces in docs/audits/ultra/portail/2026-12-24-c18t-61
+21: judge: 25 « fusion sans trace » of this batch's next zones, traced next: not counted
+21: judge: 1192 écarts (previous portal trace: 1218, docs/audits/ultra/portail/2026-12-24-c18t-61)
+21: merged (60c16ecff9), traces in docs/audits/ultra/portail/2026-12-24-c18t-21
+67: judge: 24 « fusion sans trace » of this batch's next zones, traced next: not counted
+67: judge: 1192 écarts (previous portal trace: 1217, docs/audits/ultra/portail/2026-12-24-c18t-21)
+67: merged (5d9e94e94d), traces in docs/audits/ultra/portail/2026-12-24-c18t-67
+46: judge: 23 « fusion sans trace » of this batch's next zones, traced next: not counted
+46: judge: 1192 écarts (previous portal trace: 1216, docs/audits/ultra/portail/2026-12-24-c18t-67)
+46: merged (3a77d8cbd3), traces in docs/audits/ultra/portail/2026-12-24-c18t-46
+32: judge: 22 « fusion sans trace » of this batch's next zones, traced next: not counted
+32: judge: 1192 écarts (previous portal trace: 1215, docs/audits/ultra/portail/2026-12-24-c18t-46)
+32: merged (86ad6fe006), traces in docs/audits/ultra/portail/2026-12-24-c18t-32
+65: judge: 21 « fusion sans trace » of this batch's next zones, traced next: not counted
+65: judge: 1192 écarts (previous portal trace: 1214, docs/audits/ultra/portail/2026-12-24-c18t-32)
+65: merged (4912b0193d), traces in docs/audits/ultra/portail/2026-12-24-c18t-65
+72: judge: 20 « fusion sans trace » of this batch's next zones, traced next: not counted
+72: judge: 1192 écarts (previous portal trace: 1213, docs/audits/ultra/portail/2026-12-24-c18t-65)
+72: merged (c6cabac643), traces in docs/audits/ultra/portail/2026-12-24-c18t-72
+70: judge: 19 « fusion sans trace » of this batch's next zones, traced next: not counted
+70: judge: 1192 écarts (previous portal trace: 1212, docs/audits/ultra/portail/2026-12-24-c18t-72)
+70: merged (15811c458f), traces in docs/audits/ultra/portail/2026-12-24-c18t-70
+60: judge: 18 « fusion sans trace » of this batch's next zones, traced next: not counted
+60: judge: 1192 écarts (previous portal trace: 1211, docs/audits/ultra/portail/2026-12-24-c18t-70)
+60: merged (87a29b80fc), traces in docs/audits/ultra/portail/2026-12-24-c18t-60
+62: judge: 17 « fusion sans trace » of this batch's next zones, traced next: not counted
+62: judge: 1192 écarts (previous portal trace: 1210, docs/audits/ultra/portail/2026-12-24-c18t-60)
+62: merged (47d9944b28), traces in docs/audits/ultra/portail/2026-12-24-c18t-62
+48: judge: 16 « fusion sans trace » of this batch's next zones, traced next: not counted
+48: judge: 1192 écarts (previous portal trace: 1209, docs/audits/ultra/portail/2026-12-24-c18t-62)
+48: merged (cd6249dc6f), traces in docs/audits/ultra/portail/2026-12-24-c18t-48
+75: judge: 15 « fusion sans trace » of this batch's next zones, traced next: not counted
+75: judge: 1192 écarts (previous portal trace: 1208, docs/audits/ultra/portail/2026-12-24-c18t-48)
+75: merged (a7eb775da3), traces in docs/audits/ultra/portail/2026-12-24-c18t-75
+51: judge: 14 « fusion sans trace » of this batch's next zones, traced next: not counted
+51: judge: 1192 écarts (previous portal trace: 1207, docs/audits/ultra/portail/2026-12-24-c18t-75)
+51: merged (6c4580ca4f), traces in docs/audits/ultra/portail/2026-12-24-c18t-51
+55: judge: 13 « fusion sans trace » of this batch's next zones, traced next: not counted
+55: judge: 1192 écarts (previous portal trace: 1206, docs/audits/ultra/portail/2026-12-24-c18t-51)
+55: merged (47ab3b95c7), traces in docs/audits/ultra/portail/2026-12-24-c18t-55
+34: judge: 12 « fusion sans trace » of this batch's next zones, traced next: not counted
+34: judge: 1192 écarts (previous portal trace: 1205, docs/audits/ultra/portail/2026-12-24-c18t-55)
+34: merged (cf0b6b8176), traces in docs/audits/ultra/portail/2026-12-24-c18t-34
+66: judge: 11 « fusion sans trace » of this batch's next zones, traced next: not counted
+66: judge: 1192 écarts (previous portal trace: 1204, docs/audits/ultra/portail/2026-12-24-c18t-34)
+66: merged (9de72d69ed), traces in docs/audits/ultra/portail/2026-12-24-c18t-66
+37: judge: 10 « fusion sans trace » of this batch's next zones, traced next: not counted
+37: judge: 1192 écarts (previous portal trace: 1203, docs/audits/ultra/portail/2026-12-24-c18t-66)
+37: merged (bc00f7645d), traces in docs/audits/ultra/portail/2026-12-24-c18t-37
+27: judge: 9 « fusion sans trace » of this batch's next zones, traced next: not counted
+27: judge: 1192 écarts (previous portal trace: 1202, docs/audits/ultra/portail/2026-12-24-c18t-37)
+27: merged (3952549707), traces in docs/audits/ultra/portail/2026-12-24-c18t-27
+80: judge: 8 « fusion sans trace » of this batch's next zones, traced next: not counted
+80: judge: 1192 écarts (previous portal trace: 1201, docs/audits/ultra/portail/2026-12-24-c18t-27)
+80: merged (1ddc8c69c8), traces in docs/audits/ultra/portail/2026-12-24-c18t-80
+n1: judge: 7 « fusion sans trace » of this batch's next zones, traced next: not counted
+n1: judge: 1192 écarts (previous portal trace: 1200, docs/audits/ultra/portail/2026-12-24-c18t-80)
+n1: merged (94290a5f22), traces in docs/audits/ultra/portail/2026-12-24-c18t-n1
+26: judge: 6 « fusion sans trace » of this batch's next zones, traced next: not counted
+26: judge: 1192 écarts (previous portal trace: 1199, docs/audits/ultra/portail/2026-12-24-c18t-n1)
+26: merged (a6bc730311), traces in docs/audits/ultra/portail/2026-12-24-c18t-26
+68: judge: 5 « fusion sans trace » of this batch's next zones, traced next: not counted
+68: judge: 1192 écarts (previous portal trace: 1198, docs/audits/ultra/portail/2026-12-24-c18t-26)
+68: merged (8b57ff5f5e), traces in docs/audits/ultra/portail/2026-12-24-c18t-68
+69: judge: 4 « fusion sans trace » of this batch's next zones, traced next: not counted
+69: judge: 1192 écarts (previous portal trace: 1197, docs/audits/ultra/portail/2026-12-24-c18t-68)
+69: merged (39f5ea77cf), traces in docs/audits/ultra/portail/2026-12-24-c18t-69
+33: judge: 3 « fusion sans trace » of this batch's next zones, traced next: not counted
+33: judge: 1192 écarts (previous portal trace: 1196, docs/audits/ultra/portail/2026-12-24-c18t-69)
+33: merged (f8b9d8e73b), traces in docs/audits/ultra/portail/2026-12-24-c18t-33
+11: judge: 2 « fusion sans trace » of this batch's next zones, traced next: not counted
+11: judge: 1192 écarts (previous portal trace: 1195, docs/audits/ultra/portail/2026-12-24-c18t-33)
+11: merged (a3be57b547), traces in docs/audits/ultra/portail/2026-12-24-c18t-11
+n2: judge: 1 « fusion sans trace » of this batch's next zones, traced next: not counted
+n2: judge: 1192 écarts (previous portal trace: 1194, docs/audits/ultra/portail/2026-12-24-c18t-11)
+n2: merged (e342cb824a), traces in docs/audits/ultra/portail/2026-12-24-c18t-n2
+44: judge: 1192 écarts (previous portal trace: 1193, docs/audits/ultra/portail/2026-12-24-c18t-n2)
+44: merged (8cf217212d), traces in docs/audits/ultra/portail/2026-12-24-c18t-44

@@ -169,7 +169,7 @@ internal fun RhythmViewModel.takeLost() {
 
 /**
  * C18-remix-66: which notes of [clip] (indexes) are the take's in [where], those edited since too: a note neither the
- * take's as it was nor there before the take is a take's note that is missing when it is still like it: at least three
+ * take's as it was nor another one there at the take's end is a take's note that is missing when it is still like it: at least three
  * of its place, length, pitch and strength are the same, or its length and one more (dragged up and aside).
  */
 private fun RhythmViewModel.takeNotesIn(where: Pair<Int, Int>, clip: NoteClip): Set<Int> {
@@ -177,8 +177,10 @@ private fun RhythmViewModel.takeNotesIn(where: Pair<Int, Int>, clip: NoteClip): 
     val found = HashSet<Int>()
     clip.notes.forEachIndexed { i, n -> if (missing.remove(n)) found += i }
     if (missing.isEmpty()) return found
-    val before = startClip(where)?.let { it.notes + it.hidden }.orEmpty().toMutableList()
-    val fresh = clip.notes.indices.filter { it !in found && !before.remove(clip.notes[it]) }.toMutableSet()
+    // The take's end, not its start: arming it may make the loop longer, its notes repeated.
+    val others = (clipIn(takeEndProject, where) ?: return found).let { it.notes + it.hidden }.toMutableList()
+    takeNotes[where].orEmpty().forEach { others.remove(it) }
+    val fresh = clip.notes.indices.filter { it !in found && !others.remove(clip.notes[it]) }.toMutableSet()
     fun alike(a: Note, b: Note): Int {
         val same = listOf(a.playedStart == b.playedStart, a.pitch == b.pitch, a.velocity == b.velocity).count { it }
         return if (a.length == b.length) (same + 1).takeIf { same >= 1 } ?: 0 else same.takeIf { it == 3 } ?: 0
@@ -190,10 +192,9 @@ private fun RhythmViewModel.takeNotesIn(where: Pair<Int, Int>, clip: NoteClip): 
     return found
 }
 
-/** The notes of [where] (scene, track) before the take; null when they were not there yet. */
-private fun RhythmViewModel.startClip(where: Pair<Int, Int>): NoteClip? {
-    val p = takeStartProject ?: return null
-    if (where.first !in p.allScenes.indices || p.instrumentTracks.none { it.id == where.second }) return null
+/** The notes of [where] (scene, track) in [p]; null when they are not there. */
+private fun clipIn(p: Project?, where: Pair<Int, Int>): NoteClip? {
+    if (p == null || where.first !in p.allScenes.indices || p.instrumentTracks.none { it.id == where.second }) return null
     return p.sceneView(where.first).track(where.second).notes
 }
 
@@ -233,6 +234,8 @@ internal fun RhythmViewModel.editTakeNotes(key: String?, transform: (Note, Int) 
     }
     if (project.value !== p) {
         takeNotes = HashMap(updated)
+        // The notes' state the next edit is looked for from; the curves drawn since stay the user's.
+        takeEndProject = project.value.copy(automation = (takeEndProject ?: p).automation)
         pushTakeNotes(withFollowers(p, updated.keys))
     }
     return updated.values.any { it.isNotEmpty() }
@@ -328,7 +331,7 @@ internal fun RhythmViewModel.removeTake() {
  * it is that which made it longer; not when the user changed its length since, nor wrote past its old end.
  */
 private fun RhythmViewModel.loopAsBefore(where: Pair<Int, Int>, clip: NoteClip, stepsPerBar: Int): NoteClip {
-    val start = startClip(where) ?: return clip
+    val start = clipIn(takeStartProject, where) ?: return clip
     val grown = _keptLoop.value ?: return clip
     if (clip.steps <= start.steps || barsOf(clip.steps, stepsPerBar) != grown.second) return clip
     val there = (start.notes + start.hidden).map { it.start to it.pitch }.toSet()
@@ -369,7 +372,10 @@ internal fun RhythmViewModel.pushTakeNotes(keys: Collection<Pair<Int, Int>>) {
     // C18-remix-98: « Garder ce que je viens de jouer » pushes its notes before its card is there: the tracks doubling
     // theirs follow then, in the same undo step.
     val kept = takeStartProject?.takeIf { _noteTake.value == null }
-    if (kept != null) session.editQuietly { linkedToo(kept, it) }
+    if (kept != null) {
+        session.editQuietly { linkedToo(kept, it) }
+        takeEndProject = project.value
+    }
     val p = project.value
     (if (kept != null) withFollowers(kept, keys.toSet()) else keys).forEach { (scene, id) ->
         if (p.instrumentTracks.none { it.id == id } || scene !in p.allScenes.indices) return@forEach

@@ -1,5 +1,6 @@
 package com.pocketstudio.app.rhythm
 
+import com.pocketstudio.model.Note
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.record.TakePhase
@@ -56,5 +57,28 @@ class C18t23PriseRetoucheeTest {
         val said = vm.noteTake.value?.strength
         val after = vm.project.value.synthNotes.notes.map { it.start }
         assertTrue("the card says « en rythme » ($said), the notes did not move: $after", said == null || after.all { it % NoteClip.TICKS_PER_STEP == 0 })
+    }
+
+    /** Notes there before the take, one of them moved since too: « Refaire » leaves them. */
+    @Test
+    fun recordAgainLeavesTheOtherNotes() {
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app).also { it.playingForTest = true }
+        val old = listOf(Note(48, 17, 55, 0.8f), Note(72, 17, 57, 0.8f))
+        vm.replaceNoteClip(NoteClip(notes = old), null)
+        vm.recordTake(TakeSource.KEYS)
+        vm.recordPositionForTest = 1.3
+        vm.synthNoteOn(60, 0.8f)
+        vm.recordPositionForTest = 2.0
+        vm.synthNoteOff(60)
+        vm.recordTake(TakeSource.KEYS)
+        val clip = vm.project.value.synthNotes
+        // The loop got longer when the take began: the old notes are repeated in it.
+        val take = clip.notes.single { it.pitch == 60 }
+        val others = (clip.notes - take).map { if (it.pitch == 57) it else it.copy(pitch = it.pitch + 12) }
+        assertEquals("the old notes and their repeats", 8, others.size)
+        vm.replaceNoteClip(clip.copy(notes = others + take.copy(pitch = 72)), null)
+        vm.redoTake()
+        assertEquals(others, vm.project.value.synthNotes.notes)
     }
 }

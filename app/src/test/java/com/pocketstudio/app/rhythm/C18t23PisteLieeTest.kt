@@ -105,4 +105,20 @@ class C18t23PisteLieeTest {
         assertTrue("the bass got the note", vm.project.value.track(bass).notes != before.track(bass).notes)
         assertSubFollows("« Garder ce que je viens de jouer »", vm, bass, sub)
     }
+
+    /** One ↶ takes back the notes kept and those of the Sub together. */
+    @Test
+    fun oneUndoTakesBackWhatIsKeptAndTheSubsNotes() {
+        val vm = vm()
+        withSub(vm)
+        val before = vm.project.value
+        vm.togglePlay()
+        vm.play(43, 5.3, 6.4)
+        vm.keepPlayed(TakeSource.KEYS)
+        val kept = vm.project.value
+        vm.undo()
+        assertEquals(before.instrumentTracks, vm.project.value.instrumentTracks)
+        vm.redo()
+        assertEquals(kept.instrumentTracks, vm.project.value.instrumentTracks)
+    }
 }

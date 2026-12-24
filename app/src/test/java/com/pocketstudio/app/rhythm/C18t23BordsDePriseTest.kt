@@ -99,4 +99,15 @@ class C18t23BordsDePriseTest {
         vm.held { }
         assertEquals(listOf(60), vm.notes(vm.selectedTrack.value).map { it.pitch })
     }
+
+    /** Control: more than half a sixteenth before the end, the hit stays in the part that ends. */
+    @Test
+    fun aHitEarlierStaysInThePartThatEnds() {
+        val vm = song()
+        val x = vm.emptyLane()
+        vm.recordPositionForTest = 15.4
+        vm.hitPad(x)
+        assertEquals(setOf(15), vm.hits(0, x))
+        assertEquals(emptySet<Int>(), vm.hits(1, x))
+    }
 }

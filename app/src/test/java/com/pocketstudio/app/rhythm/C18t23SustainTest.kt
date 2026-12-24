@@ -36,4 +36,19 @@ class C18t23SustainTest {
         vm.recordTake(TakeSource.KEYS)
         assertEquals(listOf(Note(t, 5 * t, 60, 0.8f)), vm.project.value.synthNotes.notes)
     }
+
+    /** « Sustain » on since before the take: the note let go is written held to the end of the take. */
+    @Test
+    fun sustainOnBeforeTheTakeHoldsItsNotes() {
+        val vm = vm()
+        vm.setSustain(true)
+        vm.recordTake(TakeSource.KEYS)
+        vm.recordPositionForTest = 1.0
+        vm.synthNoteOn(60, 0.8f)
+        vm.recordPositionForTest = 2.0
+        vm.synthNoteOff(60)
+        vm.recordPositionForTest = 6.0
+        vm.recordTake(TakeSource.KEYS)
+        assertEquals(listOf(Note(t, 5 * t, 60, 0.8f)), vm.project.value.synthNotes.notes)
+    }
 }

@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.live.TakeUi
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveSlots
+import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneView
 import com.pocketstudio.model.track
@@ -64,7 +65,7 @@ class C18t23LiveNoteTest {
         }
         v.takeClockForTest = 66
         v.liveNoteOff(id, 60)
-        fun notes(scene: Int) = v.project.value.sceneView(scene).track(id).notes.notes.map { it.start / 6 to it.pitch }
+        fun notes(scene: Int) = v.project.value.sceneView(scene).track(id).notes.notes.map { it.start / NoteClip.TICKS_PER_STEP to it.pitch }
         return notes(0) to notes(1)
     }
 
@@ -80,5 +81,24 @@ class C18t23LiveNoteTest {
     fun aKeyHeldOverALaunchStaysInItsBrick() {
         val (a, b) = held(launch = true)
         assertEquals("notes in A $a, in B $b", 1 to 0, a.size to b.size)
+    }
+
+    /** Two launches while the key is down, the second past its end: the brick of the press still. */
+    @Test
+    fun aKeyPressedAfterALaunchGoesInTheBrickLaunched() {
+        val v = song()
+        val id = v.project.value.instrumentTracks.first().id
+        v.record()
+        v.takeClockForTest = 64
+        v.liveLaunchedForTest(LiveSlots.INST + id, 1, 64)
+        v.takeClockForTest = 66
+        v.liveNoteOn(id, 60, 0.9f)
+        v.takeClockForTest = 80
+        v.liveLaunchedForTest(LiveSlots.INST + id, 0, 80)
+        v.takeClockForTest = 82
+        v.liveNoteOff(id, 60)
+        fun notes(scene: Int) = v.project.value.sceneView(scene).track(id).notes.notes.map { it.start / NoteClip.TICKS_PER_STEP }
+        assertEquals("in A", emptyList<Int>(), notes(0))
+        assertEquals("in B, two sixteenths after its launch", listOf(2), notes(1))
     }
 }

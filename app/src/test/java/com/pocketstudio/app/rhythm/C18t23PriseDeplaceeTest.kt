@@ -45,4 +45,24 @@ class C18t23PriseDeplaceeTest {
             listOf(0, 1).map { vm.project.value.allScenes.getOrNull(it)?.drums?.lanes?.get(0)?.hits?.keys.orEmpty() },
         )
     }
+
+    /** Brick A dropped in place of B: the take is looked for where A went, « Refaire » leaves nothing of it. */
+    @Test
+    fun redoingATakeWhoseBrickReplacedAnotherTouchesOnlyIt() {
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app).also { it.playingForTest = true }
+        vm.clearScene()
+        vm.toggleHit(3, 2)
+        vm.recordTake(TakeSource.PADS)
+        vm.recordPositionForTest = 4.0
+        vm.midiNote(9, 36, 0.8f, true)
+        vm.recordTake(TakeSource.PADS)
+        vm.moveScene(0, 1, replace = true)
+        fun hits() = vm.project.value.allScenes.map { s -> s.drums.lanes.sumOf { it.hits.size } }
+        val before = hits()
+        vm.redoTake()
+        val after = hits()
+        assertEquals("one hit less in all: $before then $after", before.sum() - 1, after.sum())
+        assertEquals("the hit there before the take", true, vm.project.value.allScenes.any { 2 in it.drums.lanes[3].hits && it.drums.lanes[0].hits.isEmpty() })
+    }
 }

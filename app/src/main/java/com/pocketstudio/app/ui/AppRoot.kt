@@ -283,13 +283,28 @@ private fun BarsUnderCard(asks: ShellAsks, onBars: (Int) -> Unit, bars: @Composa
 
 /** The Guide's « Le réglage est ici », just above the bars, in a room of its own: the page under it stays whole. */
 @Composable
-private fun GuideBubblePlace(asks: ShellAsks, bottomBarPx: Int, spots: com.pocketstudio.app.learn.SpotRegistry, targets: List<String>, close: () -> Unit) {
+private fun GuideBubblePlace(asks: ShellAsks, bottomBarPx: Int, spots: com.pocketstudio.app.learn.SpotRegistry, targets: List<String>, page: Any, reveal: () -> Unit, close: () -> Unit) {
     Box(Modifier.fillMaxSize().padding(bottom = with(LocalDensity.current) { bottomBarPx.toDp() })) {
         Box(Modifier.align(Alignment.BottomCenter).onSizeChanged { asks.bubblePx = it.height }) { com.pocketstudio.app.guide.GuideSpotCard(close = close) }
     }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { asks.bubblePx = 0 } }
     // The page just got shorter: the control pointed at is brought back above the bubble.
-    LaunchedEffect(asks.bubblePx > 0) { if (asks.bubblePx > 0) com.pocketstudio.app.learn.revealAndCheck(spots, targets) }
+    LaunchedEffect(asks.bubblePx > 0) {
+        if (asks.bubblePx > 0) {
+            androidx.compose.runtime.withFrameNanos { }
+            reveal()
+            com.pocketstudio.app.learn.revealAndCheck(spots, targets)
+        }
+    }
+    // Never gone by the clock: its room given back moved the keys under the finger. It goes with the page it is about
+    // (once the Guide has settled on it), at « Compris » or at Retour.
+    val here by androidx.compose.runtime.rememberUpdatedState(page)
+    LaunchedEffect(targets) {
+        kotlinx.coroutines.delay(GUIDE_SETTLE_MS)
+        val from = here
+        androidx.compose.runtime.snapshotFlow { here }.first { it != from }
+        close()
+    }
 }
 
 /** V1-165: in the Pro, ● opens the microphone in one touch on the voice's page: the page says so before. */
@@ -309,6 +324,8 @@ private fun askRemoveAudioTrack(asks: ShellAsks, vm: RhythmViewModel, id: Int) {
 private fun DeleteTakeDialog(asks: ShellAsks, vm: RhythmViewModel) {
     val id = asks.takeTrack ?: return
     val close = { asks.takeTrack = null }
+    // The question goes with its take: one that ended by itself leaves nothing to stop or keep.
+    LaunchedEffect(id) { vm.audioRecording.first { it?.track != id }; close() }
     ScaledAlertDialog(
         onDismissRequest = close,
         modifier = Modifier.testTag("delete_take"),
@@ -375,10 +392,10 @@ private fun GuidePadSheet(lane: Int, simple: Boolean, rhythmVm: RhythmViewModel,
     )
 }
 
-/** « Apprendre mes pads » ends with its page: left on, every key was learnt and none played. */
+/** « Apprendre mes pads » ends with its page: left on, every key was learnt and none played. The pads learnt before stay. */
 @Composable
-private fun EndPadLearning(onPage: Boolean, midiVm: com.pocketstudio.app.midi.MidiViewModel, finish: () -> Unit) {
-    LaunchedEffect(onPage) { if (!onPage && midiVm.state.value.learningPads != null) finish() }
+private fun EndPadLearning(onPage: Boolean, midiVm: com.pocketstudio.app.midi.MidiViewModel) {
+    LaunchedEffect(onPage) { if (!onPage && midiVm.state.value.learningPads != null) midiVm.learnPads(false) }
 }
 
 /** The Live's and Pad Live's top row (Retour, ▶, ■): the notice's card starts under it. */
@@ -2950,8 +2967,6 @@ fun AppRoot() {
             }
         }
     }
-    // A lit control goes dark by itself after a while, or as soon as the space changes.
-    LaunchedEffect(guideSpot) { if (guideSpot != null) { kotlinx.coroutines.delay(GUIDE_SPOT_MS); guideSpot = null } }
     // Audit final: Retour closes what is over the screen (the « ? » labels, the lit control, the Guide's panel), it no
     // longer leaves the app (the Live page and the timeline keep their own, registered before: these come first).
     // A sheet or a dialog over the screen takes Retour first (its own window on the phone): never the Guide behind it.
@@ -4800,9 +4815,13 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
             com.pocketstudio.app.learn.SpotlightOverlay(spots, guideSpot.orEmpty()) { _, _ -> }
         }
-        GuideBubblePlace(asks, bottomBarPx, spots, guideSpot.orEmpty()) { guideSpot = null }
+        GuideBubblePlace(
+            asks, bottomBarPx, spots, guideSpot.orEmpty(), page = tab to toolPage,
+            // The voice's page has no lit control: its first track's card comes in sight, with its buttons.
+            reveal = { if (tab == AppTab.Audio) audioShown = rhythmVm.project.value.audioTracks.firstOrNull()?.id },
+        ) { guideSpot = null }
     }
-    EndPadLearning(tab == AppTab.Outils && toolPage == ToolPage.Midi && !showPadLive && !showLive && !showProjects, midiVm, finishPads)
+    EndPadLearning(tab == AppTab.Outils && toolPage == ToolPage.Midi && !showPadLive && !showLive && !showProjects, midiVm)
     ShellAsksHost(
         asks, rhythmVm, libraryVm, simple, onAcid = tab == AppTab.Acide, quiet = notice != null || studioCovered || showProjects,
         toVoice = { rhythmVm.leaveLiveEndingTake(); showPadLive = false; openVoice() }, toLibrary = { showLibrary = true },
@@ -6013,8 +6032,8 @@ private fun SimpleMixTab(vm: RhythmViewModel) {
     com.pocketstudio.app.mixer.SimpleMixScreen(ui, { meters.value }, { loudness.value }, actions, words = { outWords.value })
 }
 
-/** How long « Voir le réglage » keeps a control lit (it also goes at a touch on « Compris »). */
-private const val GUIDE_SPOT_MS = 8000L
+/** The Guide's own change of page is over by then: any later one is the user's. */
+private const val GUIDE_SETTLE_MS = 600L
 /** At most this long a plain background stands in for the project while another one opens. */
 private const val SWITCH_COVER_MS = 5000L
 

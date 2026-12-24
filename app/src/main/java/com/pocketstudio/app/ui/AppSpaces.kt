@@ -813,7 +813,7 @@ fun SimpleTracksCard(tracks: List<SimpleTrack>, actions: SimpleTracksActions, li
                 com.pocketstudio.ui.LinkRow(
                     t.name, onClick = { actions.changeSound(t.key) },
                     modifier = m.spot("simple_track_${t.key}", if (i == 0) tr("Changer le son") else null).testTag("simple_track_${t.key}"),
-                    subtitle = if (t.mute) tr("coupée") else if (drum != null) tr("%s écouté seul", drum.name) else if (mic) tr("Ouvrir la piste") else tr("Changer le son"), subtitleColor = if (t.mute) Neon.Amber else Neon.TextSecondary,
+                    subtitle = if (t.mute) tr("coupée") else if (drum != null) tr("Écouté seul : %s", drum.name) else if (mic) tr("Ouvrir la piste") else tr("Changer le son"), subtitleColor = if (t.mute) Neon.Amber else Neon.TextSecondary,
                     clickLabel = if (mic) tr("Ouvrir %s", t.name) else tr("Changer le son de %s", t.name),
                     leading = { Box(Modifier.size(12.dp).background(t.color, CircleShape)) },
                 )

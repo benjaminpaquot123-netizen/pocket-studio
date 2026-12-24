@@ -1,1 +1,8 @@
-{}
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "Speicher voll: Gib %d MB für das Modell frei und starte dann neu.",
+  "le serveur ne répond pas comme prévu": "der Server antwortet nicht wie erwartet",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "Download fehlgeschlagen: %s. Prüfe deine Internetverbindung und starte dann neu.",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "Deine Songs sind beschädigt und lassen sich nicht mehr öffnen: Das Lied kann nicht hinein.",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "Dieser Song ist beschädigt und lässt sich nicht mehr öffnen: Das Lied kann nicht hinein.",
+  "« %s » est prête : touche pour l'ouvrir.": "„%s“ ist bereit: Tippe, um es zu öffnen."
+}

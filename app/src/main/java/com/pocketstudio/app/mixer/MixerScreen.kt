@@ -278,8 +278,10 @@ fun MixerScreen(
     // Lot F35, SEA-53: the page's scroll is kept while another tab shows; back on the Mix (sent nowhere in particular),
     // it opens at its top, on the volume strips, not where the user left it (the master's « Détails », the export).
     val consoleTop = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    // V1-122: on a page too short for both, the volume stands over the console: the top is whichever comes first.
+    val pageTop = androidx.compose.runtime.remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     // Not while the tutorial runs: its own reveal brings in the control a step names, and two requests at once cancel it.
-    androidx.compose.runtime.LaunchedEffect(Unit) { if (focus == null && !com.pocketstudio.app.tuto.TutoHints.active) consoleTop.bringIntoView() }
+    androidx.compose.runtime.LaunchedEffect(Unit) { if (focus == null && !com.pocketstudio.app.tuto.TutoHints.active) pageTop.bringIntoView() }
     val lanesOn = androidx.compose.runtime.remember(automation.lanes) {
         // Relecture T13 (as P-g11's card): a lane left empty moves nothing; one setting counts once.
         automation.lanes.filter { it.hasPoints }.distinctBy { it.target }.groupingBy { it.target.ch.takeIf { _ -> it.target.kind != com.pocketstudio.model.AutoTarget.BUS_PARAM && it.target.kind != com.pocketstudio.model.AutoTarget.LIVE } ?: -1 }.eachCount()
@@ -295,8 +297,9 @@ fun MixerScreen(
     FitFaders(
         fit = !lying && songTracks == null && maxHeight != Dp.Infinity, paneWidth = paneWidth, paneHeight = maxHeight - 24.dp,
         fallback = consoleFaderHeight(maxHeight, lying),
-        probe = fitProbe(strips, channels, lanesOn, automation.lanes.movingCount()), under = if (oneColumn) GAIN_PROBE else NOTHING,
-    ) { faderHeight, hint ->
+        probe = fitProbe(strips, channels, lanesOn, automation.lanes.movingCount()), entry = entryProbe(automation.lanes.movingCount()),
+        under = if (oneColumn) GAIN_PROBE else NOTHING,
+    ) { faderHeight, hint, gainFirst ->
     // COQUILLE-7, SEA-39: the Guide's panel (or the tutorial's card) opened under the Mix leaves the page shorter: the
     // console's faders (their band at the console's foot: the fader, its dB and effects under it) come back into view.
     val shorter = androidx.compose.runtime.remember { ShorterPage() }
@@ -319,24 +322,25 @@ fun MixerScreen(
     // Tour 8 (mixer8): turned lying down, the page goes from one column to two; each pane's content moves there with
     // its state (a strip's open sheet, the console's scroll, the master's open « Effets ») instead of starting again.
     val firstNow = androidx.compose.runtime.rememberUpdatedState<@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit> {
+        // V1-122: the master's volume in sight as the Mix opens: right under the console, before the curves and a remix's
+        // long stems; over the console on a page too short for the two.
+        val gain: @Composable (Modifier) -> Unit = { m ->
+            if (oneColumn) NeonCard(m.bringIntoViewRequester(gainCard), accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) { MasterGain(masterDb, actions.setMasterDb) }
+        }
+        if (gainFirst) gain(Modifier.bringIntoViewRequester(pageTop))
         // Phase 36: the console first, every fader in sight; automation and « Ce qui joue » right under it.
         Console(
             strips, channels, meters, actions, lanesOn,
             openMoves = { ch -> overview(ch) },
             openCurves = { ch -> preferChannel(ch); scope.launch { automationCard.bringIntoView() } },
             faderHeight = faderHeight, hint = hint,
-            modifier = Modifier.bringIntoViewRequester(consoleTop).onSizeChanged { shorter.consoleHeight = it.height },
+            modifier = (if (gainFirst) Modifier else Modifier.bringIntoViewRequester(pageTop)).bringIntoViewRequester(consoleTop).onSizeChanged { shorter.consoleHeight = it.height },
             padNames = openPadNames(),
             focus = focus,
         )
-        // V1-122: the master's volume in sight as the Mix opens; a remix's stems are long, it comes before them.
-        val gain: @Composable () -> Unit = {
-            if (oneColumn) NeonCard(Modifier.bringIntoViewRequester(gainCard), accent = if (focus == Where.Master) Neon.Amber else Neon.Cyan) { MasterGain(masterDb, actions.setMasterDb) }
-        }
-        if (songTracks != null) gain()
+        if (!gainFirst) gain(Modifier)
         songTracks?.invoke()
         AutomationEntry(automation.lanes.movingCount(), show = { scope.launch { automationCard.bringIntoView() } }, overview = { overview(null) })
-        if (songTracks == null) gain()
     }
     val secondNow = androidx.compose.runtime.rememberUpdatedState<@Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit> {
         // V1-122: the output first (right under its volume, or with it on top of the second column), the curves after it.
@@ -410,6 +414,16 @@ private fun fitProbe(strips: List<StripInfo>, channels: List<Channel>, lanesOn: 
     }
 }
 
+/** V1-122: the automation entry alone as it stands in [fitProbe], measured unseen: what gives way first on a short page. */
+@Composable
+private fun entryProbe(lanes: Int): @Composable () -> Unit = androidx.compose.runtime.remember(lanes) {
+    {
+        androidx.compose.runtime.CompositionLocalProvider(LocalFitProbe provides true) {
+            Box(Modifier.padding(top = 10.dp).clearAndSetSemantics {}) { AutomationEntry(lanes, show = {}, overview = {}) }
+        }
+    }
+}
+
 /** SEA-39: the page's last height and the console's, read when the page gets shorter (no state: nothing to draw). */
 private class ShorterPage {
     var consoleHeight = 0
@@ -431,7 +445,7 @@ private val FADER_BADGE = 28.dp
 private val NO_METERS: () -> FloatArray = { FloatArray(0) }
 private val PROBE_ACTIONS = MixerActions()
 
-/** V1-122: the master's volume as it stands under the automation entry, measured unseen. */
+/** V1-122: the master's volume as it stands under the console, measured unseen. */
 private val GAIN_PROBE: @Composable () -> Unit = {
     androidx.compose.runtime.CompositionLocalProvider(LocalFitProbe provides true) {
         Box(Modifier.padding(top = 10.dp).clearAndSetSemantics {}) { NeonCard { MasterGain(0f) {} } }
@@ -443,15 +457,17 @@ private val NOTHING: @Composable () -> Unit = {}
  * Tour 7 (D3): the faders' height that lets the console and the automation entry ([probe], measured unseen at
  * [paneWidth]) fit in [paneHeight]: the full travel with its hint when it fits, else lower without the hint
  * (never under 80 dp); when even that cannot fit, or without [fit], [fallback] (the page scrolls as before).
- * V1-122: [under] (the master's volume) stands under them; it fits too when the lowest faders let it, else only [probe] does.
+ * V1-122: [under] (the master's volume) stands under the console; it fits before the automation [entry] does, and on a
+ * page too short for the console and it, it comes first ([content]'s « gainFirst »).
  * Only the pane's size decides, never what is drawn, so the height cannot swing back and forth.
  */
 @Composable
 private fun FitFaders(
     fit: Boolean, paneWidth: Dp, paneHeight: Dp, fallback: Dp,
     probe: @Composable (faderHeight: Dp, hint: Boolean) -> Unit,
+    entry: @Composable () -> Unit,
     under: @Composable () -> Unit,
-    content: @Composable (faderHeight: Dp, hint: Boolean) -> Unit,
+    content: @Composable (faderHeight: Dp, hint: Boolean, gainFirst: Boolean) -> Unit,
 ) {
     // Review of tour 7 (M3): a slot is composed again whenever its lambda is a new one, and every slot whenever the
     // SubcomposeLayout itself is. So the probes' lambdas are kept, the shown one is new only when its faders are, and the
@@ -463,34 +479,39 @@ private fun FitFaders(
     val shownContent = androidx.compose.runtime.rememberUpdatedState(content)
     // Every argument below stays the same instance, so a new pane size skips FitLayout (a SubcomposeLayout composed
     // again forces all its slots to compose again) and only measures it again.
-    FitLayout(low, full, under, shownSlot, pane, shownContent)
+    FitLayout(low, full, entry, under, shownSlot, pane, shownContent)
 }
 
 /** [FitFaders]' layout: the two probes measured unseen, then the console shown with the faders they allow. */
 @Composable
 private fun FitLayout(
-    low: @Composable () -> Unit, full: @Composable () -> Unit, under: @Composable () -> Unit, shownSlot: ShownSlot,
-    pane: androidx.compose.runtime.State<FitPane>, shownContent: androidx.compose.runtime.State<@Composable (Dp, Boolean) -> Unit>,
+    low: @Composable () -> Unit, full: @Composable () -> Unit, entry: @Composable () -> Unit, under: @Composable () -> Unit, shownSlot: ShownSlot,
+    pane: androidx.compose.runtime.State<FitPane>, shownContent: androidx.compose.runtime.State<@Composable (Dp, Boolean, Boolean) -> Unit>,
 ) {
     // Review of tour 7 (M1): one SubcomposeLayout whether it fits or not, the console always in the slot « shown », so a
     // strip's open sheet and the scroll stay when the phone turns or a remix's stems come under the console.
     androidx.compose.ui.layout.SubcomposeLayout { constraints ->
         val p = pane.value
-        val (f, hint) = if (!p.fit) p.fallback to (p.fallback >= CONSOLE_FADER_H) else {
+        val (f, hint, gainFirst) = if (!p.fit) Triple(p.fallback, p.fallback >= CONSOLE_FADER_H, false) else {
             val w = p.width.roundToPx().coerceAtLeast(1)
             val probeAt = androidx.compose.ui.unit.Constraints(minWidth = w, maxWidth = w)
             fun high(slot: String, c: @Composable () -> Unit): Int = subcompose(slot, c).maxOfOrNull { it.measure(probeAt).height } ?: 0
             val whole = p.height.roundToPx()
             val lowH = high("low", low)
             val underH = high("under", under)
-            val room = if (lowH + underH <= whole) whole - underH else whole
+            // What the lowest faders need: all of it; without the entry (it waits under); without the volume (it goes first).
+            val bare = lowH - high("entry", entry)
+            val gainFirst = underH > 0 && bare + underH > whole
+            val need = if (lowH + underH <= whole) lowH + underH else if (gainFirst) lowH else bare + underH
             when {
-                high("full", full) <= room -> CONSOLE_FADER_H to true
-                lowH <= room -> (FIT_FADER_MIN + (room - lowH).toDp()).coerceAtMost(CONSOLE_FADER_H) to false
-                else -> p.fallback to (p.fallback >= CONSOLE_FADER_H)
+                high("full", full) + underH <= whole -> Triple(CONSOLE_FADER_H, true, false)
+                need <= whole -> Triple((FIT_FADER_MIN + (whole - need).toDp()).coerceAtMost(CONSOLE_FADER_H), false, gainFirst)
+                // V1-122: under the volume, the lowest faders without the hint, so as many as can be are in sight with it.
+                gainFirst -> Triple(FIT_FADER_MIN, false, true)
+                else -> Triple(p.fallback, p.fallback >= CONSOLE_FADER_H, false)
             }
         }
-        val shown = subcompose("shown", shownSlot.of(shownContent.value, f, hint)).map { it.measure(constraints) }
+        val shown = subcompose("shown", shownSlot.of(shownContent.value, f, hint, gainFirst)).map { it.measure(constraints) }
         val width = if (p.fit) constraints.maxWidth else (shown.maxOfOrNull { it.width } ?: 0).coerceIn(constraints.minWidth, constraints.maxWidth)
         val height = if (p.fit) constraints.maxHeight else (shown.maxOfOrNull { it.height } ?: 0).coerceIn(constraints.minHeight, constraints.maxHeight)
         layout(width, height) { shown.forEach { it.place(0, 0) } }
@@ -550,17 +571,19 @@ private data class FitPane(val fit: Boolean, val width: Dp, val height: Dp, val 
 
 /** The shown console's slot content for [FitFaders]: the same lambda while the content and its faders stay the same. */
 private class ShownSlot {
-    private var content: (@Composable (Dp, Boolean) -> Unit)? = null
+    private var content: (@Composable (Dp, Boolean, Boolean) -> Unit)? = null
     private var f = Dp.Unspecified
     private var hint = false
+    private var gainFirst = false
     private var slot: @Composable () -> Unit = {}
 
-    fun of(content: @Composable (Dp, Boolean) -> Unit, f: Dp, hint: Boolean): @Composable () -> Unit {
-        if (content !== this.content || f != this.f || hint != this.hint) {
+    fun of(content: @Composable (Dp, Boolean, Boolean) -> Unit, f: Dp, hint: Boolean, gainFirst: Boolean): @Composable () -> Unit {
+        if (content !== this.content || f != this.f || hint != this.hint || gainFirst != this.gainFirst) {
             this.content = content
             this.f = f
             this.hint = hint
-            slot = { content(f, hint) }
+            this.gainFirst = gainFirst
+            slot = { content(f, hint, gainFirst) }
         }
         return slot
     }

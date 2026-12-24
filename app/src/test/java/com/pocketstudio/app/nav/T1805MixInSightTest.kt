@@ -103,5 +103,7 @@ class T1805MixInSightTest {
         shell.idle(800)
         println("V2-133 reopened: page ${shell.bounds("simple_mix")} head ${shell.bounds("mix_head")} fader ${shell.bounds("mix_fader_1")}")
         shot("v2_133_guide_after")
+        assertTrue("the tracks' names are not whole once the page got shorter", whole("mix_head"))
+        assertTrue("their faders are gone", shell.bounds("mix_fader_1")!!.height >= 48 * 2)
     }
 }

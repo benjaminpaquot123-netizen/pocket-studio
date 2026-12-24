@@ -1,0 +1,2 @@
+route=dialogue:« Kesme araçları »
+nouvelle=1

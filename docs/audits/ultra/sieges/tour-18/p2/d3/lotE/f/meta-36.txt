@@ -1,0 +1,2 @@
+route=dialogue:« إعادة تسمية »
+nouvelle=1

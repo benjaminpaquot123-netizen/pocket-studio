@@ -1,0 +1,2 @@
+route=dialogue:« القطع والمغناطيس »
+nouvelle=1

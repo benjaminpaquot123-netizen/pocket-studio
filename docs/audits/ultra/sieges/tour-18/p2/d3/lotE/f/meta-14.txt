@@ -1,0 +1,2 @@
+route=dialogue:cut_magnet_0
+nouvelle=0

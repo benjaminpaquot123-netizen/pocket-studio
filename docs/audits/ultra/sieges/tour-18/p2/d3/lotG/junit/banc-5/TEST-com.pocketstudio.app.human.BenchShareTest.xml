@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.pocketstudio.app.human.BenchShareTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-24T06:30:16.059Z" hostname="vm" time="42.832">
+  <properties/>
+  <testcase name="twoStemsLeaveAsTwoFiles" classname="com.pocketstudio.app.human.BenchShareTest" time="13.907"/>
+  <testcase name="theBackGestureStopsItToo" classname="com.pocketstudio.app.human.BenchShareTest" time="1.915"/>
+  <testcase name="theTutoSongGoesOutAsAWavFromTheSheet" classname="com.pocketstudio.app.human.BenchShareTest" time="4.562"/>
+  <testcase name="fourStemsLeaveAsFourFiles" classname="com.pocketstudio.app.human.BenchShareTest" time="6.689"/>
+  <testcase name="aDoubleTouchInFacileMakesOneSongAndOneMenu" classname="com.pocketstudio.app.human.BenchShareTest" time="4.857"/>
+  <testcase name="theShareMenuSpeaksTheSeatsLanguage" classname="com.pocketstudio.app.human.BenchShareTest" time="4.23"/>
+  <testcase name="annulerStopsAndClosesAtOnce" classname="com.pocketstudio.app.human.BenchShareTest" time="6.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau
+banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau
+banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau
+banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau
+banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau
+banc : export factice (son d'essai, pas le morceau) : -Pbench.render=<ps_render> pour rendre le morceau
+]]></system-err>
+</testsuite>

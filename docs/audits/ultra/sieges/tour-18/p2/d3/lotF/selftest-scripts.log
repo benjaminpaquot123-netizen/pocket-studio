@@ -1,0 +1,494 @@
+tampon : ce tampon est celui d'un autre lot (lot: /tmp/tmpiicwaefi) : relance scripts/bench/selftest.sh /tmp/tmpiicwaefi/autre-lot
+tampon : les start.txt des sièges de /tmp/tmpiicwaefi ont changé depuis le selftest (le tampon couvre exactement les start.txt présents quand il a tourné ; présents maintenant : z ) : laisse seulement les start.txt des sièges à jouer (mets les autres de côté hors du dépôt), PUIS relance scripts/bench/selftest.sh /tmp/tmpiicwaefi
+tampon : le code a changé depuis le selftest (commit ou fichiers hors docs/) : relance scripts/bench/selftest.sh /tmp/tmpiicwaefi
+ultra bench scripts: OK
+cas des scripts : verts
+......................................................................./home/user/pocket-studio/scripts/bench/test_portail3.py:1050: ResourceWarning: unclosed file <_io.BufferedReader name='/home/user/pocket-studio/scripts/bench/juge-paires-nommees.tsv'>
+  raw = open(os.path.join(root, "scripts", "bench", "juge-paires-nommees.tsv"), "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....................
+----------------------------------------------------------------------
+Ran 92 tests in 9.956s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.369s
+
+OK
+..................................................................
+----------------------------------------------------------------------
+Ran 66 tests in 14.582s
+
+OK
+....................................................................................
+----------------------------------------------------------------------
+Ran 84 tests in 45.987s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.289s
+
+OK
+../home/user/pocket-studio/scripts/bench/verifie-chantier.py:504: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpkvy4e3mc/vert/docs/audits/ultra/portail/2026-12-24-tour-9-a/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/verifie-chantier.py:504: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpkvy4e3mc/vert/docs/audits/ultra/portail/2026-12-24-tour-9-b/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/verifie-chantier.py:504: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpkvy4e3mc/vert/docs/audits/ultra/portail/2026-12-24-tour-9-c/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/scripts/bench/verifie-chantier.py:504: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmptm1w8n9y/rouge/docs/audits/ultra/portail/2026-12-24-tour-9-a/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../home/user/pocket-studio/scripts/bench/verifie-chantier.py:504: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp4g6bb9g9/juge/docs/audits/ultra/portail/2026-12-24-tour-9-a/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/verifie-chantier.py:504: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp4g6bb9g9/juge/docs/audits/ultra/portail/2026-12-24-tour-9-b/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/verifie-chantier.py:504: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp4g6bb9g9/juge/docs/audits/ultra/portail/2026-12-24-tour-9-c/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/verifie-chantier.py:504: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp4g6bb9g9/juge/docs/audits/ultra/portail/2026-12-24-tour-9-p/fusion.txt' mode='r' encoding='utf-8'>
+  traced |= set(re.findall(r"^fusion: ([0-9a-f]{40})\s*$", open(fusion, encoding="utf-8", errors="replace").read(), re.M))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................
+----------------------------------------------------------------------
+Ran 21 tests in 27.536s
+
+OK
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 79.846s
+
+OK
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 6.572s
+
+OK
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpj8vuqyt1/lots/REP-MIX.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpj8vuqyt1/lots/REP-NEUVE.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpj8vuqyt1/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpeeb_f7o0/lots/REP-MIX.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpeeb_f7o0/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0ew5voge/lots/REP-MIX.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp0ew5voge/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpp5d9ek9i/lots/REP-APPROOT.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpp5d9ek9i/lots/REP-T17-RETOUR.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpp5d9ek9i/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpum4ofofr/lots/REP-MIX.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpum4ofofr/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcl79yvl9/lots/REP-APPROOT.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcl79yvl9/lots/REP-MIX.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcl79yvl9/lots/REP-T17-REPRISE.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcl79yvl9/lots/REP-T17-RETOUR.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpcl79yvl9/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpolhjo5yz/lots/REP-APPROOT.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpolhjo5yz/lots/REP-T17-REPRISE.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpolhjo5yz/lots/REP-T17-RETOUR.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpolhjo5yz/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpqrwzof5y/lots/REP-APPROOT.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpqrwzof5y/lots/REP-T17-RETOUR.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpqrwzof5y/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmprldbvfeg/lots/REP-APPROOT.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmprldbvfeg/lots/REP-BANC-X.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmprldbvfeg/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9sd7tcam/lots/REP-BARRES.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9sd7tcam/lots/REP-T17-RETOUR.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9sd7tcam/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9sd7tcam/lots/REP-BARRES.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9sd7tcam/lots/REP-T17-RETOUR.md' mode='r' encoding='utf-8'>
+  text = open(path, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/docs/audits/ultra/prep-reparations/verifie-fiches.py:89: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp9sd7tcam/plan.md' mode='r' encoding='utf-8'>
+  doc = open(PLAN, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 10 tests in 1.139s
+
+OK
+/home/user/pocket-studio/scripts/bench/test_live_bench_report.py:36: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6j9ltder/log/pop.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.csv"), "w").write("\n".join([HEADER] + rows([-14.0] * 10, -14.0)) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/test_live_bench_report.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6j9ltder/log/pop.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.txt"), "w").write("")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/test_live_bench_report.py:40: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6j9ltder/log/pop.lead.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.lead.csv"), "w").write("\n".join([HEADER] + rows([-90.0] * 2 + [-26.0] * 8, -26.0)) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/test_live_bench_report.py:18: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/pocket-studio/scripts/live-bench.sh' mode='r' encoding='utf-8'>
+  text = open(os.path.join(ROOT, "scripts", "live-bench.sh"), encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/test_live_bench_report.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6j9ltder/report.md' mode='r' encoding='utf-8'>
+  return open(out, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/user/pocket-studio/scripts/bench/test_live_bench_report.py:36: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp37b_2bht/log/pop.csv' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.csv"), "w").write("\n".join([HEADER] + rows([-14.0] * 10, -14.0)) + "\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/test_live_bench_report.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp37b_2bht/log/pop.txt' mode='w' encoding='utf-8'>
+  open(os.path.join(log, "pop.txt"), "w").write("")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/pocket-studio/scripts/bench/test_live_bench_report.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp37b_2bht/report.md' mode='r' encoding='utf-8'>
+  return open(out, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 2 tests in 0.074s
+
+OK
+test_seat_exports: OK (Spotify and club files measured, unreadable files refused)
+test_audit_emulator: OK (install over the previous APK, notifications asked by the app, battery, bmgr, crash fails)
+vert  portal merges and traces after the freeze pass
+vert  a package's own merges are not checked
+vert  a hand merge of texts only passes, named
+vert  a hand merge of texts only is counted
+vert  the entry of a package with its green CI passes, named
+vert  the entry of a package is counted
+vert  a hand merge of a text and a code file is refused
+vert  a package entry whose code is not the package's head is refused
+vert  a package entry that names another commit than the head it merges is refused
+vert  a package entry that names no commit is refused
+vert  a package entry that names the head it merges passes
+vert  a package entry whose branch name ends in a date still names its head
+vert  a hand merge of a .md shipped inside the app is refused
+vert  a package entry over a .md of the app written meanwhile is refused
+vert  a hand merge on the integration is refused
+vert  a package head holding the hand merge is refused
+vert  a head from before the hand merge passes
+vert  a head from before the freeze passes
+vert  on a shallow CI checkout, --fetch finds the hand merge
+vert  with --fetch, an integration branch gone from origin is a warning
+vert  an integration branch missing on origin is refused
+garde-integration : 0 rouge(s)
+vert  two open lots on one file: refused
+vert  a branch named abandoned is not an open lot
+vert  the file of an abandoned lot is free
+vert  without the list, b is open again
+vert  a branch with no commit for 30 days is not an open lot
+vert  with 60 days asked, it is open
+vert  the branch asked by --branche always counts
+vert  1: a lot stacked on another may change the same file
+vert  1: the same, asked for the relay
+vert  1: the same, asked for the predecessor
+vert  1: a chain of three lots
+vert  2: two lots side by side on one third lot: refused
+vert  2: these two are not told to merge each other
+vert  1: a relay with no commit yet
+vert  1: the files of two lots on one head stay held
+vert  2: a third lot against two lots on one head: refused
+vert  3: without --depuis, the predecessor's file is taken
+vert  3: free when only the predecessor holds it
+vert  3: free too for the predecessor's own predecessor
+vert  3: the option may follow the files
+vert  3: a commit is a starting point too
+vert  3: taken as soon as another lot holds it
+vert  3: a lot outside the chain holds its file
+vert  3: free with both starting points
+vert  3: an unknown starting point is an error
+vert  3: --depuis goes with --libres
+vert  4: the relay is told to merge the head
+vert  4: every pair: the message names the head too
+vert  4: the head merged, the pair passes
+vert  4: a correction elsewhere: passes, with the advice
+vert  4: --libres from the old head: the same advice
+vert  4: the predecessor's first files stay held after its correction
+vert  4: and are not free
+vert  review: a chain, its first lot corrected elsewhere: passes, with the advice
+vert  review: a chain, its first lot corrected on the same file: the head to merge
+vert  review: siblings of a third lot that moved: refused
+vert  review: they are told not to merge each other
+vert  review: --libres names a file with the lot that changed it
+vert  review: an empty starting point is a usage error
+vert  review: --branche on an unknown branch is an error, not a green
+vert  review: a file with an accent is held
+vert  review 2: the middle lot settled the file: the last lot is told to merge it
+vert  review 2: the same, every pair
+vert  review 4: the first lot moves elsewhere: still the middle lot to merge
+vert  review 4: the middle lot merged: the last lot passes
+vert  review 4: the same, every pair
+vert  review 2: two lots side by side under a chain: refused
+vert  review 2: the middle lot merged the other one: the last lot is told to merge it
+vert  review 2: the last lot changes the file itself: refused
+vert  review 2: a starting point with no name is a usage error
+vert  review 3: two lots side by side, a third one merged both: refused
+vert  review 3: the same, asked for one of them
+vert  review 4: the same, then one of the two moves elsewhere: still refused
+vert  review 4: the same, asked for one of them
+vert  review 3: the same, both started from one third lot
+vert  review 4: the same, both started from one third lot
+vert  review 5: the last lot merged the first one: the middle lot is told to merge the first one
+vert  copie: the two copies are two commits
+vert  copie: the same change copied in two lots: accepted
+vert  copie: the same, asked for one of them
+vert  copie: the file stays held for a new lot
+vert  copie: one of the two changes the file besides: accepted
+vert  copie: the same, asked for the other one
+vert  copie: each changes the file besides: refused
+vert  copie: the same, asked for one of them
+vert  copie: a real conflict behind a copied file is still found
+vert  copie: the same change of this file in two different commits: accepted
+vert  copie: two changes that differ by their margin only: refused
+vert  copie: two changes of one binary file: refused
+vert  copie: the same change of one binary file: accepted
+vert  copie: a change made inside a merge counts: refused
+vert  copie: two merges that settle one conflict each its own way: refused
+vert  copie: one lot undoes the copy and changes the same line its own way: refused
+vert  copie: the list « names.forward » cannot be written: not accepted
+vert  copie: the list « names.back » cannot be written: not accepted
+vert  copie: the list « new » cannot be written: not accepted
+vert  copie: the list « touched » cannot be written: not accepted
+vert  copie: the list « changes » cannot be written: not accepted
+vert  copie: the list « merges » cannot be written: not accepted
+vert  copie: git patch-id fails: not accepted
+vert  copie: the same text changed at two places: refused
+vert  copie: the same line number, another place: refused
+vert  copie: the same text, in a block the lot has added: refused
+vert  copie: two lines that differ after a NUL: refused
+vert  copie: the copy sits lower in one of the two lots: accepted
+vert  copie: one lot renames the file, the other only holds the copy: accepted
+vert  copie: one lot renames the file, the other one changes it: refused
+vert  copie: each renames the file its own way: refused
+vert  copie: the same renaming in both: accepted
+vert  a file renamed by a lot: its old name is not free
+vert  renamed then changed under the new name by one, changed by the other: refused
+vert  the same, asked for one of the two lots
+vert  copie: renamed then changed by one, the other only holds the copy: accepted
+vert  copie: the same renaming in both, then changed by one: accepted
+vert  copie: the same, each with other work of its own: accepted
+vert  copie: the same, then changed by the other too: refused
+vert  copie: one file split by each its own way: refused
+vert  copie: the same, asked for one of the two lots
+vert  copie: renamed in two commits, each its own way: refused
+vert  copie: split by one, only deleted by the other: accepted
+vert  copie: one lot renames the file in a merge, the other only holds the copy: accepted
+vert  copie: one lot renames the file in a merge, the other one changes it: refused
+vert  copie: each renames the file its own way, one in a merge: refused
+vert  copie: each renames the file its own way, both in a merge: refused
+vert  copie: the same renaming in both, undone by one: refused
+vert  copie: a renaming alone, undone by one: refused
+vert  copie: undone after a change next to it: refused
+vert  copie: undone in two commits: refused
+vert  copie: undone in part, among other changes: refused
+vert  copie: the same, asked for the other lot
+vert  copie: undone after a renaming: refused
+vert  copie: undone inside a merge: refused
+vert  copie: the copy kept, other lines changed by one: accepted
+vert  copie: git merge-tree fails: not accepted
+vert  copie: undone in part, with a clash elsewhere in the file: refused
+vert  copie: the same, asked for the other lot
+vert  copie: the copied line changed again by one: accepted
+vert  copie: a copied binary file changed again by one: accepted
+vert  copie: renamed three times by one, the copy kept: accepted
+vert  copie: undone after three renamings: refused
+Auto-merging src/i18n.txt
+vert  copie: the base merged by one lot, the other changes the file: accepted
+vert  copie: the same, both change the file: refused
+Auto-merging src/i18n.txt
+vert  copie: the same, the copied line changed again: accepted
+vert  copie: --libres --depuis, git log fails: not free
+vert  copie: renamed in two commits, the copy kept: accepted
+vert  copie: renamed in two commits, then undone: refused
+vert  copie: the same, asked for the other lot
+vert  copie: changed and renamed again by one, the copy kept: accepted
+vert  copie: renamed again by one, then undone: refused
+vert  copie: the same, asked for the other lot
+vert  copie: asked from the branch of a lot: accepted
+vert  copie: asked from a branch without the file: accepted
+vert  copie: with a mode and empty last lines, one line changed again: accepted
+vert  copie: the mode undone, with a clash in the file: refused
+vert  copie: the last empty lines undone, with a clash in the file: refused
+vert  copie: the last end of line undone, with a clash in the file: refused
+vert  copie: a relay with the copy, its first lot changes the file too: refused
+vert  base: a second copy the base does not hold: refused
+vert  base: only the first copy is in the base: refused
+vert  base: both copies are in the base under other commits: accepted
+vert  base: the same, asked for one lot
+vert  base: the same, asked for the other lot
+vert  base: the same, the base has moved on in this file: accepted
+vert  base: the trial merge fails: not accepted
+vert  base: the lot also changes the file its own way: refused
+vert  base: the base has undone the copies since: refused
+vert  base: the other lot takes out what the base got: refused
+vert  base: the same, asked for the other lot
+vert  base: the other lot starts from there and keeps them: accepted
+vert  base: a relay takes out a line of its first lot, held by the base: refused
+vert  base: the same, asked for the relay
+vert  base: the same, a third open lot holds the commit they share: refused
+vert  base: a relay that keeps the line: accepted
+vert  base: the same, the first lot has merged the base, which then undid the line: refused
+vert  copie: the same submodule moved the same way: accepted
+vert  copie: the same submodule moved two ways: refused
+vert  copie: git log fails: not accepted
+vert  copie: git for-each-ref fails: not accepted
+vert  copie: git cat-file fails: not accepted
+vert  copie: git blame fails: not accepted
+vert  copie: two merges that settle one conflict the same way: accepted
+vert  copie: a relay on a copy changes the file, the other lot only holds the copy: accepted
+vert  copie: then the other lot changes it too: refused
+vert  tuyau: the first of a long list of common files
+vert  tuyau: two lots with a long list of common files: refused, the first one named
+vert  tuyau: no pipe complains
+lots-ouverts : 0 rouge(s)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.635s
+
+OK
+...../home/user/pocket-studio/scripts/bench/verifie-chantier.py:320: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/pocket-studio/docs/audits/ultra/retours-benjamin.md' mode='r' encoding='utf-8'>
+  for line in open(path, encoding="utf-8", errors="replace").read().splitlines():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+vert  un seul self-test pour les 13 rejeux
+vert  le tampon nomme les 13 dossiers
+vert  les 13 rejeux joués, une fois chacun
+vert  six à la fois au plus
+vert  les 13 verdicts, les mêmes qu'avant
+vert  un rejeu non tenu rend la commande rouge
+vert  la trace gardée nomme le dossier du rejeu, pas la copie effacée
+vert  le self-test gardé pour le paquet : selftest.ok
+vert  le self-test gardé pour le paquet : selftest-resume.txt
+vert  le self-test gardé pour le paquet : selftest-chantier.txt
+vert  le self-test gardé pour le paquet : junit/banc/TEST-x.xml
+vert  des rejeux nommés : eux seuls
+vert  des rejeux nommés, tous tenus : vert
+vert  self-test rouge : la commande est rouge
+vert  self-test rouge : aucun rejeu joué
+vert  self-test rouge : aucun verdict
+vert  self-test rouge : c'est dit
+vert  self-test rouge : la raison est montrée
+vert  tampon copié d'ailleurs : six rejeux joués, pas un de plus
+vert  tampon copié d'ailleurs : les rejeux sans verdict
+vert  tampon copié d'ailleurs : la commande est rouge
+vert  tampon copié d'ailleurs : la raison est dite
+vert  tampon d'un autre commit : six rejeux joués, pas un de plus
+vert  tampon d'un autre commit : les rejeux sans verdict
+vert  tampon d'un autre commit : la commande est rouge
+vert  tampon d'un autre commit : la raison est dite
+vert  code changé sans commit : six rejeux joués, pas un de plus
+vert  code changé sans commit : les rejeux sans verdict
+vert  code changé sans commit : la commande est rouge
+vert  code changé sans commit : la raison est dite
+vert  tampon effacé : six rejeux joués, pas un de plus
+vert  tampon effacé : les rejeux sans verdict
+vert  tampon effacé : la commande est rouge
+vert  tampon effacé : la raison est dite
+vert  tampon qui ne nomme pas le dossier joué : six rejeux joués, pas un de plus
+vert  tampon qui ne nomme pas le dossier joué : les rejeux sans verdict
+vert  tampon qui ne nomme pas le dossier joué : la commande est rouge
+vert  tampon qui ne nomme pas le dossier joué : la raison est dite
+vert  tampon sans aucun dossier nommé : six rejeux joués, pas un de plus
+vert  tampon sans aucun dossier nommé : les rejeux sans verdict
+vert  tampon sans aucun dossier nommé : la commande est rouge
+vert  tampon sans aucun dossier nommé : la raison est dite
+vert  gestes changés depuis le self-test : six rejeux joués, pas un de plus
+vert  gestes changés depuis le self-test : les rejeux sans verdict
+vert  gestes changés depuis le self-test : la commande est rouge
+vert  gestes changés depuis le self-test : la raison est dite
+vert  geste ajouté depuis le self-test : six rejeux joués, pas un de plus
+vert  geste ajouté depuis le self-test : les rejeux sans verdict
+vert  geste ajouté depuis le self-test : la commande est rouge
+vert  geste ajouté depuis le self-test : la raison est dite
+vert  options changées depuis le self-test : six rejeux joués, pas un de plus
+vert  options changées depuis le self-test : les rejeux sans verdict
+vert  options changées depuis le self-test : la commande est rouge
+vert  options changées depuis le self-test : la raison est dite
+vert  le rejeu du dépôt changé entre deux séries : six rejeux joués, pas un de plus
+vert  le rejeu du dépôt changé entre deux séries : les rejeux sans verdict
+vert  le rejeu du dépôt changé entre deux séries : la commande est rouge
+vert  le rejeu du dépôt changé entre deux séries : la raison est dite
+vert  gestes changés pendant la seule série : aucun rejeu tenu
+vert  gestes changés pendant la seule série : la commande est rouge
+vert  gestes changés pendant la seule série : la raison est dite
+vert  gestes changés pendant le self-test : aucun rejeu tenu
+vert  gestes changés pendant le self-test : la commande est rouge
+vert  gestes changés pendant le self-test : la raison est dite
+vert  gestes changés pendant le self-test : aucun rejeu joué
+vert  le rejeu du dépôt corrigé pendant le self-test : aucun rejeu tenu
+vert  le rejeu du dépôt corrigé pendant le self-test : la commande est rouge
+vert  le rejeu du dépôt corrigé pendant le self-test : la raison est dite
+vert  un nom avec « / » : joué
+vert  « ./ » et deux barres finales : joués
+vert  deux noms proches : chacun son verdict
+vert  un nom qui sort du dossier des rejeux : refusé
+vert  un nom qui sort du dossier des rejeux : aucun self-test
+vert  tampon effacé pendant la dernière série : aucun rejeu tenu
+vert  tampon effacé pendant la dernière série : la commande est rouge
+vert  tampon effacé pendant la dernière série : la raison est dite
+rejeu-defauts : 0 rouge(s)
+vert  local release without a dated request: refused
+vert  local release with a request a month old: refused
+vert  local release with an open dated request: passes
+vert  CI release without any request: passes
+vert  GitHub Actions release without any request: passes
+test_release_demandee : 0 ROUGE

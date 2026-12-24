@@ -1,0 +1,6 @@
+lang=ar device=phone font=130 mode=pro main=une
+lang=ar device=tablet8 font=200 mode=pro
+lang=fr device=phone font=100 mode=pro theme=daltonien
+lang=fr device=tablet11Land font=100 mode=pro theme=night
+lang=id device=phone411 font=100 mode=pro
+lang=zh-CN device=phone411 font=200 mode=pro

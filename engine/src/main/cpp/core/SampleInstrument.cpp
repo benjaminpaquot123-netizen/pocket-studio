@@ -5,6 +5,16 @@
 
 namespace ps {
 
+namespace {
+constexpr float kGainSeconds = 0.005f;  // a volume turned from nothing to full
+// The event that carries a volume on its way: always in front, before every note.
+constexpr int kGainMove = -1;
+template <typename Event>
+bool gainMoves(const Event& first, int count) {
+    return count > 0 && first.offset == kGainMove;
+}
+}  // namespace
+
 SampleInstrument::~SampleInstrument() {
     if (sample_ && sample_->release()) delete sample_;
     sample_ = nullptr;
@@ -14,6 +24,7 @@ SampleInstrument::~SampleInstrument() {
 void SampleInstrument::prepare(int sampleRate) {
     sampleRate_ = sampleRate;
     voices_.fill(Voice{});
+    if (gainMoves(events_[0], eventCount_)) params_.gain = events_[0].velocity;
     eventCount_ = 0;
     heldCount_ = 0;
 }
@@ -60,7 +71,26 @@ void SampleInstrument::setParam(int param, float v) {
             break;
         }
         case Loop: p.loop = v > 0.5f; break;
-        case Gain: p.gain = std::clamp(v, 0.0f, 2.0f); break;
+        case Gain: {
+            const float gain = std::clamp(v, 0.0f, 2.0f);
+            // Turned while a note sounds: render() glides to it (a jump clicked). The move waits at
+            // the front of the events, one at most, its volume in `velocity`.
+            const bool moving = gainMoves(events_[0], eventCount_);
+            const auto room = static_cast<int>(events_.size());
+            if (activeVoices() > 0 && (moving || (gain != p.gain && eventCount_ < room))) {
+                if (!moving) {
+                    for (int i = eventCount_++; i > 0; --i) events_[static_cast<size_t>(i)] = events_[static_cast<size_t>(i - 1)];
+                }
+                events_[0] = Event{kGainMove, kGainMove, gain, false};
+                break;
+            }
+            if (moving) {
+                --eventCount_;
+                for (int i = 0; i < eventCount_; ++i) events_[static_cast<size_t>(i)] = events_[static_cast<size_t>(i + 1)];
+            }
+            p.gain = gain;
+            break;
+        }
         default: break;
     }
 }
@@ -85,7 +115,7 @@ void SampleInstrument::noteOff(int note, int offset) {
 }
 
 void SampleInstrument::allNotesOff() {
-    eventCount_ = 0;
+    eventCount_ = gainMoves(events_[0], eventCount_) ? 1 : 0;  // the volume on its way gets there
     heldCount_ = 0;
     for (auto& v : voices_) {
         if (v.gate) release(v);
@@ -324,17 +354,24 @@ float SampleInstrument::renderVoice(Voice& v, double lo, double hi, float* right
 }
 
 void SampleInstrument::render(float* mono, float* right, int numFrames) {
+    const bool moving = gainMoves(events_[0], eventCount_);
+    const float gain = moving ? events_[0].velocity : params_.gain;
+    if (!sample_ || activeVoices() == 0) params_.gain = gain;  // nothing to glide under
     if (!sample_) {
         eventCount_ = 0;
         return;
     }
+    const float gainStep = 1.0f / std::max(1.0f, kGainSeconds * static_cast<float>(sampleRate_));
     const double frames = static_cast<double>(sample_->frames());
     const double lo = std::floor(std::min(params_.start, params_.end) * frames);
     const double hi = std::max(lo + 1.0, std::floor(std::max(params_.start, params_.end) * frames));
-    int nextEvent = 0;
+    int nextEvent = moving ? 1 : 0;
     for (int i = 0; i < numFrames; ++i) {
         while (nextEvent < eventCount_ && events_[static_cast<size_t>(nextEvent)].offset <= i) {
             apply(events_[static_cast<size_t>(nextEvent++)]);
+        }
+        if (params_.gain != gain) {
+            params_.gain = params_.gain < gain ? std::min(gain, params_.gain + gainStep) : std::max(gain, params_.gain - gainStep);
         }
         float out = 0.0f;
         if (right != nullptr) {
@@ -354,7 +391,7 @@ void SampleInstrument::render(float* mono, float* right, int numFrames) {
         mono[i] += out;
     }
     // Keep events that belong to a later block.
-    int kept = 0;
+    int kept = params_.gain != gain ? 1 : 0;  // the volume still on its way stays in front
     for (int e = nextEvent; e < eventCount_; ++e) {
         Event ev = events_[static_cast<size_t>(e)];
         ev.offset -= numFrames;

@@ -63,7 +63,9 @@ object PadBounce {
             if (s.oneShot) {
                 val at = Math.round((s.from - start) * perStep)
                 val next = hits.getValue(s.pad).let { it.getOrNull(it.binarySearch(s.from) + 1) }
-                val until = next?.let { Math.round((it - start) * perStep) - at } ?: Long.MAX_VALUE
+                // Cut by its group (C18-live-47) or by its own next hit, whichever comes first.
+                val stop = minOf(next ?: Double.POSITIVE_INFINITY, s.until)
+                val until = if (stop.isFinite()) (Math.round((stop - start) * perStep) - at).coerceAtLeast(0) else Long.MAX_VALUE
                 if (until < src.frames) put(src, clip.gain * s.velocity, at, until.toInt() + fade, fadeFrom = until.toInt(), fadeLen = fade)
                 else put(src, clip.gain * s.velocity, at, src.frames)
                 continue
@@ -73,7 +75,8 @@ object PadBounce {
             // B3: the pad's « Fin » (release), as the engine plays it when the pad stops: the last
             // pass goes on past the stop, fading out from there (ClipLauncher::stopSlot).
             val release = Math.round(clip.release.coerceIn(0f, MAX_RELEASE) * rate).toInt()
-            var a = s.from
+            // C18-live-125: on since before the take, it is taken in the middle of its sound; the passes over by then are skipped.
+            var a = if (s.from < start) s.from + Math.floor((start - s.from) / pass) * pass else s.from
             while (a < s.until) {
                 val b = minOf(a + pass, s.until)
                 val n = Math.round((b - a) * perStep).toInt()

@@ -68,6 +68,8 @@ internal fun LiveNotes(ui: LiveScreenUi, actions: LiveActions, modifier: Modifie
         val recId = rec?.key?.takeIf { it.startsWith("inst:") }?.removePrefix("inst:")?.toIntOrNull()
         androidx.compose.runtime.LaunchedEffect(recId) { if (recId != null) chosen = recId }
         val id = tracks.firstOrNull { it.id == chosen }?.id ?: tracks.first().id
+        // C18-live-28: said only of the cell these keys write into (its own track's, or the 303's; never an audio cell or another track's).
+        val intoCell = rec != null && (rec.key == com.pocketstudio.model.SongPart.ACID || recId == id)
         // Step 4f: a MIDI keyboard plays the track shown here (its notes go where these keys' go).
         androidx.compose.runtime.LaunchedEffect(id) { actions.selectTrack(id) }
         var octave by rememberSaveable { mutableIntStateOf(4) }
@@ -91,10 +93,10 @@ internal fun LiveNotes(ui: LiveScreenUi, actions: LiveActions, modifier: Modifie
             IconButton(onClick = { octave = (octave + 1).coerceAtMost(7) }, enabled = octave < 7) { Icon(Icons.Filled.Add, contentDescription = tr("Octave plus aiguë")) }
         }
         Text(
-            if (rec != null) tr("Tes notes vont dans la case. Retouche-la pour arrêter : la boucle se cale sur la mesure.")
+            if (intoCell) tr("Tes notes vont dans la case. Retouche-la pour arrêter : la boucle se cale sur la mesure.")
             else if (ui.take is TakeUi.Recording) tr("Tes notes s'ajoutent à la boucle de la partie que joue la piste, comme un looper, chacune sur sa double croche.")
             else tr("Joue en direct. Avec ●, tes notes vont dans la prise."),
-            style = MaterialTheme.typography.bodySmall, color = if (rec != null || ui.take is TakeUi.Recording) Neon.Red else Neon.TextSecondary,
+            style = MaterialTheme.typography.bodySmall, color = if (intoCell || ui.take is TakeUi.Recording) Neon.Red else Neon.TextSecondary,
             modifier = Modifier.padding(horizontal = 2.dp),
         )
         // A glissando from the screen's edge plays, it does not go back.

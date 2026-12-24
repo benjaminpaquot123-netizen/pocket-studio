@@ -1,7 +1,11 @@
 package com.pocketstudio.app.audio
 
 import com.pocketstudio.model.AudioClip
+import com.pocketstudio.model.AudioTrack
+import com.pocketstudio.model.PendingTake
+import com.pocketstudio.model.Project
 import com.pocketstudio.model.PunchIn
+import com.pocketstudio.model.withPassage
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import kotlin.math.ceil
@@ -56,6 +60,60 @@ class C18t74PassageTest {
         }
         assertEquals("40 ms early", tempos.map { 32 }, tempos.map { steps(it, framesOf(32, it), -40f) })
         assertEquals("30 ms short", tempos.map { 32 }, tempos.map { steps(it, framesOf(32, it) - 1440, 0f) })
+    }
+
+    /** The steps the scene of two bars loops [clip] on, once its steps [from] to [until] are sung again and put on its track. */
+    private fun loopAfter(clip: AudioClip, voice: Pcm, from: Int, until: Int, bpm: Double): Int {
+        val punch = PunchIn(clip, from, until)
+        val out = AudioEdits.passage(voice, punch, flat(framesOf(32, bpm) + rate / 2, 0.2f), 0, bpm)!!
+        val p = Project(name = "p", tempoBpm = bpm, audioTracks = listOf(AudioTrack(0, "Voix", clip = clip)))
+        val take = PendingTake(0, "b.wav", "Prise 2", 4.5, bpm, replaces = clip.file, punch = punch)
+        return p.withPassage(take, clip, "c.wav", out.pcm.seconds, out.leadSeconds).audioTracks[0].clip!!.engineLoopSteps(32, bpm)
+    }
+
+    /** Heard 40 ms late, its first bar sung again: the silence put before the voice made it a step longer. */
+    @Test
+    fun aLoopHeardLateIsStillHeardAtEachPass() {
+        fun late(bpm: Double, until: Int) = loopAfter(loop(bpm).withOffset(40f), flat(framesOf(32, bpm), 0.1f), 0, until, bpm)
+        assertEquals("both bars", tempos.map { 32 }, tempos.map { late(it, 32) })
+        assertEquals("the first bar", tempos.map { 32 }, tempos.map { late(it, 16) })
+    }
+
+    /** The bars before its first word sung again: rounded, the whole was a hair past the bar line at some tempos. */
+    @Test
+    fun aVoiceThatBeginsInsideTheBarsIsStillHeardAtEachPass() {
+        val all = (60..200).map { it.toDouble() }
+        assertEquals(emptyList<Double>(), all.filter { bpm ->
+            val n = framesOf(26, bpm)
+            loopAfter(loop(bpm).copy(start = 6, seconds = n / rate.toDouble()), flat(n, 0.1f), 0, 32, bpm) != 32
+        })
+    }
+
+    @Test
+    fun aVoiceAt44100IsStillHeardAtEachPass() {
+        val all = listOf(100.0, 105.0, 129.0, 135.0, 136.0)
+        assertEquals(emptyList<Double>(), all.filter { bpm ->
+            val n = (32 * 15.0 / bpm * 44_100 + 1e-6).toInt()
+            loopAfter(loop(bpm).copy(seconds = n / 44_100.0), Pcm(FloatArray(n) { 0.1f }, 1, 44_100), 16, 32, bpm) != 32
+        })
+    }
+
+    /** A take stopped half a bar early, the usual one (« une fois par partie »), completed up to the bar line. */
+    @Test
+    fun aTakeCompletedToTheBarLineIsStillHeardAtEachPass() {
+        assertEquals(tempos.map { 32 }, tempos.map { bpm ->
+            val n = framesOf(24, bpm)
+            loopAfter(loop(bpm).copy(seconds = n / rate.toDouble(), fit = false), flat(n, 0.1f), 16, 32, bpm)
+        })
+    }
+
+    /** A late voice that ends well before its bar line loses nothing of its end. */
+    @Test
+    fun control_theEndOfALateVoiceIsKept() {
+        val clip = loop(120.0).copy(seconds = 17 * 6000 / 48_000.0).withOffset(40f)
+        val out = AudioEdits.passage(flat(17 * 6000, 0.1f), PunchIn(clip, 0, 16), flat(216_000, 0.2f), 0, 120.0)!!
+        assertEquals(17 * 6000 + 1920, out.pcm.frames)
+        assertEquals("its last word", 0.1f, out.pcm.data.last(), 0f)
     }
 
     /** In the song nothing waits for a loop: a voice heard early still gets its last word whole. */

@@ -162,8 +162,12 @@ void theSongsEndLetsAFrozenTrackRingLive() {
     render(e, 2048, 256);
     CHECK(e.audioClipPlaying(0));
     e.post({ps::CommandType::SetTransport, 0.0f, 0});
-    render(e, 4096, 256);
+    // Then what it sends with it: a song clip is off, outside the song (RvmAudioTracks pushAudio).
+    e.post({ps::CommandType::SetAudioOn, 0.0f, 0});
+    render(e, 2048, 256);
+    const auto out = render(e, 2048, 256);
     CHECK(e.audioClipPlaying(0));
+    CHECK(std::fabs(out[out.size() - 2]) > 0.05f);
     e.post({ps::CommandType::SetTransport, 0.0f, 0});  // asked again: silence
     render(e, 2048, 256);
     CHECK(!e.audioClipPlaying(0));

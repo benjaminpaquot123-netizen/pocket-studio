@@ -641,23 +641,40 @@ object TutoChecks {
             ?: freePads(d, role, target, line).map { setOf(it) }.firstOrNull { laneMatches(d, it, line, perBar, rolls = rolls, soft = soft) }
 
     /**
-     * Whether pad [pad] of [d] holds, whole, the line of another role that goes there (its own pad, or the one its words
-     * name): the shaker on the wood's pad. Never while its hits are cells of [role]'s own [line], half written there.
+     * Whether pad [pad] of [d] holds the line of another role that goes there (its own pad, or the one its words name):
+     * the shaker on the wood's pad, whole or with a hit or two off ([nearly]). Not when that line is whole on another of
+     * its pads: these hits are then [role]'s own [line], being written.
      */
     internal fun heldByAnother(d: DrumPattern, pad: Int, role: String, target: TutoTarget, line: StarterWizard.Line): Boolean {
         val mine = StarterWizard.hits(line, d.steps).keys
-        val there = d.lanes.getOrNull(pad)?.hits.orEmpty().keys.filter { it < d.steps }
-        if (there.isEmpty() || mine.containsAll(there)) return false
+        val there = cellsOn(d, pad)
+        if (there.isEmpty() || there == mine) return false
         return target.style.lines.any { o ->
-            o.role.id != role && (o.role.lane == pad || o.voice == pad) && StarterWizard.hits(o, d.steps).keys.let { it.isNotEmpty() && it == there.toSet() }
+            if (o.role.id == role || (o.role.lane != pad && o.voice != pad)) return@any false
+            val theirs = StarterWizard.hits(o, d.steps).keys
+            theirs.isNotEmpty() && (there == theirs || nearly(there, theirs, mine)) &&
+                (lanesOf(o.role.id, target) + listOfNotNull(o.role.lane, o.voice)).none { it != pad && cellsOn(d, it) == theirs }
         }
     }
 
-    /** The other pads [role]'s [line] may go on, once its own and the one its words name each hold another line. Else none. */
+    /** The cells of pad [pad] inside [d]'s loop. */
+    private fun cellsOn(d: DrumPattern, pad: Int): Set<Int> = d.lanes.getOrNull(pad)?.hits.orEmpty().keys.filterTo(HashSet()) { it < d.steps }
+
+    /** [there] is [theirs] with a few hits off (one in four at most), and neither a part of [mine] nor closer to it. */
+    private fun nearly(there: Set<Int>, theirs: Set<Int>, mine: Set<Int>): Boolean {
+        fun apart(a: Set<Int>, b: Set<Int>) = (a - b).size + (b - a).size
+        val off = apart(there, theirs)
+        return there.size > 1 && off <= maxOf(1, theirs.size / 4) && off < apart(there, mine) && !mine.containsAll(there)
+    }
+
+    /**
+     * The other pads [role]'s [line] may go on, once its own and the one its words name each hold another line. Else none.
+     * Never a pad of another line of the style, laid or not (the second kick too: a hit there would undo the kick's step).
+     */
     private fun freePads(d: DrumPattern, role: String, target: TutoTarget, line: StarterWizard.Line): List<Int> {
         if (homes(role, target, line).any { !heldByAnother(d, it, role, target, line) }) return emptyList()
-        val lines = target.style.lines.flatMap { listOfNotNull(it.role.lane, it.voice) }.toSet()
-        return (0 until DrumPattern.PAD_COUNT).filter { it !in target.assistantSong.padVoices.keys && !heldByAnother(d, it, role, target, line) }.sortedBy { it in lines }
+        val others = target.style.lines.filter { it.role.id != role }.flatMap { lanesOf(it.role.id, target) + listOfNotNull(it.role.lane, it.voice) }.toSet()
+        return (0 until DrumPattern.PAD_COUNT).filter { it !in target.assistantSong.padVoices.keys && it !in others }
     }
 
     /** The two pads of [role]'s [line]: its own, then the one its words name, when a line may go there ([padSets]). */
@@ -672,8 +689,7 @@ object TutoChecks {
         homes(role, target, line).firstOrNull { !heldByAnother(d, it, role, target, line) }
             ?: freePads(d, role, target, line).let { free ->
                 val cells = StarterWizard.hits(line, d.steps).keys
-                fun on(l: Int) = d.lanes.getOrNull(l)?.hits.orEmpty().keys.filter { it < d.steps }
-                free.firstOrNull { l -> on(l).let { it.isNotEmpty() && cells.containsAll(it) } } ?: free.firstOrNull { on(it).isEmpty() }
+                free.firstOrNull { l -> cellsOn(d, l).let { it.isNotEmpty() && cells.containsAll(it) } } ?: free.firstOrNull { cellsOn(d, it).isEmpty() }
             } ?: laneOf(role)
 
     /** The pads that play [role] in [d]: those holding its line, else its own and the one its words name, but another line's. */
@@ -954,7 +970,11 @@ object TutoChecks {
         if (!c.startsWith("lane:") || !softChecked(step, target) || !TutoPlay.inItsPart(step, p) || heldElsewhere(step, p, target)) return emptyMap()
         val line = target.line(argOf(c), partOf(step)) ?: return emptyMap()
         val soft = softCellsOf(StarterWizard.hits(line, d.steps))
-        return padSets(argOf(c), target, line).flatten().associateWith { l -> hitsOf(l).filter { (s, h) -> s in soft && h.velocity > SOFT_LINE }.keys }
+        // The pads where the line is, or where it goes: never the hits of another line laid there.
+        val role = argOf(c)
+        val pads = padsHolding(d, role, target, line, p.stepsPerBar)
+            ?: (padSets(role, target, line).flatten().filterNot { heldByAnother(d, it, role, target, line) } + padFor(d, role, target, line)).toSet()
+        return pads.associateWith { l -> hitsOf(l).filter { (s, h) -> s in soft && h.velocity > SOFT_LINE }.keys }
             .filterValues { it.isNotEmpty() }
     }
 

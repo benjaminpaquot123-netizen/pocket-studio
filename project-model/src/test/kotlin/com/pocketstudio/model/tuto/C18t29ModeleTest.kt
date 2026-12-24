@@ -201,6 +201,32 @@ class C18t29ModeleTest {
         }
     }
 
+    // Every style, each line laid by hand on the pad its words name when it has one: no step undone by the next, none ticked before its turn.
+    @Test
+    fun aucuneLigneNEnDefaitUneAutreSurLesPadsNommes() {
+        val wrong = ArrayList<String>()
+        for (style in TutoCourse.STYLES) for (level in TutoLevel.entries) {
+            val target = TutoTarget.of(style)!!
+            val lanes = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.filter { it.check.startsWith("lane:") && TutoChecks.partOf(it) == null }
+            var p = target.blank().let { it.copy(drums = it.drums.copy(steps = 32)) }
+            val laid = ArrayList<TutoStep>()
+            for (s in lanes) {
+                val line = target.line(TutoChecks.argOf(s.check))!!
+                val known = laid.any { TutoChecks.argOf(it.check) == TutoChecks.argOf(s.check) }
+                if (!known && TutoChecks.done(s, p, target)) wrong += "$style/$level ${s.id}: ticked before its turn"
+                val steps = maxOf(p.drums.steps, line.pattern.length)
+                val named = TutoChecks.padSets(TutoChecks.argOf(s.check), target, line).getOrNull(1)?.first()
+                p = if (!known && named != null && p.drums.lanes[named].hits.isEmpty()) on(p, named, steps, hitsFor(s, target, steps)) else TutoChecks.show(s, p, target) ?: p
+                laid += s
+                for (e in laid) {
+                    if (!TutoChecks.done(e, p, target)) wrong += "$style/$level ${e.id} undone by ${s.id}"
+                    if (!TutoChecks.toErase(e, p, target).isNullOrEmpty()) wrong += "$style/$level ${e.id} crossed out after ${s.id}"
+                }
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
     // The pad of a line half written stays its own: the dots never jump to another one.
     @Test
     fun control_uneLigneEnCoursGardeSonPad() {

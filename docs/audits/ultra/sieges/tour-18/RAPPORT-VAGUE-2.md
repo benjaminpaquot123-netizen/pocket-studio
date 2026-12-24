@@ -1,6 +1,6 @@
 # Tour 18, vague 2 (paquets 2 et 3) : rapport du lecteur-trieur
 
-1. **Bloquants neufs : 0. Graves neufs : 3** (paquet 2 : **3**, paquet 3 : **0**). C'est le nombre que lit la règle d'arrêt. Leurs rejeux : section 3.
+1. **Bloquants neufs : 0. Graves neufs : 3** (paquet 2 : **3**, paquet 3 : **0**). C'est le nombre que lit la règle d'arrêt. Les trois sont confirmés au rejeu (section 3).
 2. Autres neufs : 154 gênes et 281 détails ; 26 défauts neufs sont vus dans les deux paquets.
 3. Connus retrouvés : 138 défauts, à part, jamais comptés neufs.
 4. Missions réussies / en partie / non : curieux 3/6/0, débutant motivé 11/13/1, moyen 16/17/1, confirmé 9/19/3, pro 7/13/1. Total : **46 / 68 / 6** sur 120. Créations finies : 87, en partie : 33.
@@ -42,7 +42,7 @@ La règle ne dit pas quoi faire quand un paquet est au seuil et l'autre dessous.
 
 - **Ce que voit l'utilisateur** : un bout de sa chanson est déjà sur un pad. L'appli dit « l'envoyer encore en fait une copie sur un autre pad ». Il touche « Envoyer encore » : elle répond que le bout est déjà sur un pad, « pas de copie ». C'est la fonction REM-078, la seule notée « ne marche pas » de la vague.
 - **Preuve** : p2/d3 Fe #31 et #33, écrans 31, 32, 34 et 38 (pads 4 à 8 vides) ; p2/d3 Ef #18, écrans 19 à 22 ; p2/d3 Fa, écran 13. Trois sièges, même discussion.
-- **Rejeu** : en cours (section 3).
+- **Rejeu** : confirmé (section 3).
 - **Cause, lue dans le code** : la question promet la copie (`A/remix/PadPick.kt:158-173`), puis l'envoi la refuse si le bout est déjà posé (`A/remix/StemBoardRouter.kt:257-263` ; voir aussi `A/remix/CutScreen.kt:1003-1006`).
 - **Contournement** : passer par la bibliothèque du Live (Ef #48-54). Rien ne l'indique.
 - **Phrase d'acceptation** : « Je touche « Envoyer encore » : une copie arrive sur un autre pad libre, et le message dit lequel. »
@@ -52,7 +52,7 @@ La règle ne dit pas quoi faire quand un paquet est au seuil et l'autre dessous.
 
 - **Ce que voit l'utilisateur** : il change des accords, les écoute, fait retour. Le morceau revient sans message, avec les anciens accords. Son travail est perdu.
 - **Preuve** : p2/d4 Ha #25 (pose « La »), #27 (change « Texture »), #28 (retour) ; en rouvrant, « Appliquer » est éteint et les anciens accords sont là (écrans 29 à 31).
-- **Rejeu** : en cours (section 3).
+- **Rejeu** : confirmé (section 3).
 - **Cause, lue dans le code** : fermer la feuille appelle `cancelChords()` sans rien demander (`A/session/SongChords.kt:119-132`).
 - **Phrase d'acceptation** : « J'essaie d'autres accords et je fais retour : l'appli me demande si je les garde, ou ils sont encore là quand je rouvre. »
 - **Fichiers probables** : `A/session/SongChords.kt`.
@@ -61,14 +61,27 @@ La règle ne dit pas quoi faire quand un paquet est au seuil et l'autre dessous.
 
 - **Ce que voit l'utilisateur** : il range une prise sur un pad. « Annuler » pose d'abord une question, c'est bien. Il sort de Pad Live, revient, touche « annuler » : cette fois la boucle disparaît tout de suite.
 - **Preuve** : p2/d4 Hb #28 (range sur le pad B8), #33 (la question s'affiche), #36-37 (sort et revient), #39 (« annuler ») ; écran 39 : B8 plein ; écran 41 : B8 vide.
-- **Rejeu** : en cours (section 3).
+- **Rejeu** : confirmé (section 3).
 - **Cause, lue dans le code** : la note « ceci est une prise » vit dans l'écran et se perd quand on le quitte (`A/padlive/PadLiveScreen.kt:331`) ; sans elle, « annuler » agit sans demander (`:343-346`).
 - **Phrase d'acceptation** : « Je range une boucle, je sors de Pad Live, je reviens et je touche « annuler » : l'appli me demande avant d'effacer la boucle. »
 - **Fichiers probables** : `A/padlive/PadLiveScreen.kt`.
 
 ## 3. Rejeux faits par le trieur
 
-En cours.
+Les trois graves ont été rejoués sur le code joué par les testeurs, dans une copie de chaque siège, après un auto-test vert de ce dossier (369 verts, 0 rouge, sans dérogation). Les gestes sont ceux du siège. Les écrans en texte ont été comparés par script à ceux du siège (sans les positions ni les identifiants) ; le trieur a lu lui-même ceux qui prouvent les trois graves. La seule fonction notée « ne marche pas » de la vague (REM-078) en fait partie.
+
+| Siège, gestes | Défaut | Résultat du rejeu |
+|---|---|---|
+| p2/d3 Fe, #1 à #40 | V2-001 | **Confirmé.** 40 écrans sur 41 identiques. La question promet une copie (écran 31), « Envoyer encore » est touché au #31 et au #33, et les pads 4 à 8 restent vides (écran 38). |
+| p2/d4 Ha, #1 à #35 | V2-002 | **Confirmé.** « Sol » et « La » choisis (#23, #25), retour (#28) : aucune question. La feuille rouverte montre les accords d'avant et « Appliquer » éteint (écran 30). |
+| p2/d4 Hb, #1 à #45 | V2-003 | **Confirmé.** 45 écrans sur 46 identiques. Après sortie et retour, « annuler » (#39) n'ouvre aucune question ; le pad B8 est plein à l'écran 39, absent à l'écran 41. |
+| p2/d3 Eb, #1 à #62 | connus C18-rythme-187 (grave), C18-morceau-08 | 60 écrans sur 63 identiques, dont ceux des preuves : les défauts se reproduisent. |
+| p2/d3 Fc, #1 à #62 | connus C18-live-133, T17-57 | 62 écrans sur 63 identiques, dont ceux des preuves : les défauts se reproduisent. |
+| p3/d5 Ic, export | REM-118, plage à exporter | **Rejeu nul.** Il a pris un autre chemin dès l'écran 5. La note d'Ic reste « à ne pas croire » (section 7). |
+
+- **Ha, deux passages.** Le premier a dévié à l'écran 3 : les packs déjà téléchargés du siège manquaient dans la copie, et la page des styles était plus courte. Au second, un seul geste a changé (#3, la famille « Autres » touchée là où elle était). Les autres gestes sont ceux du siège et touchent les mêmes boutons du #22 au #35. Le morceau tiré n'a pas les mêmes instruments (Orgue au lieu de Stabs) : 22 écrans sur 33 diffèrent donc, mais pas la perte des accords.
+- **Auto-test, deux passages.** Le premier a eu un rouge : `BenchSeparationWaitTest`, une attente finie en 20,2 s pour 20 s permises (cause probable, pas prouvée : machine chargée). Ce test est vert joué seul, puis vert dans l'auto-test complet rejoué du début. C'est un seuil de temps très juste, pas un banc cassé, mais il peut refuser un dossier à tort.
+- **Numéros de gestes.** Pour V2-050, V2-138, V2-140 et V2-152, le numéro cité vient du rapport du siège ; le journal compte un à trois gestes d'écart.
 
 ## 4. Gênes neuves
 
@@ -1243,10 +1256,11 @@ Le synthé a la moins bonne note de mission : 0 réussie sur 17. Une partie vien
 - **Siège rejoué.** p3/d4 Gd (effets tenus) : le rejeu de 72 gestes remplace le premier.
 - **Sélecteur de fichiers vide.** p2/d1 Be, p2/d2 Ca, p2/d4 Gb, p2/d5 Ic, p3/d1 Be, p3/d2 Da, p3/d3 Ec, p3/d5 Id. Connu.
 - **Micro refusé dans l'accordeur.** p2/d2 Ca. Connu.
-- **Appui long suivi d'un glissé.** Le banc ne sait pas l'enchaîner (`HumanTester.kt:1815`) : RYT-042, RYT-094, ACC-098 et MOR-069 restent sans note.
+- **Appui long suivi d'un glissé.** Le banc ne sait pas l'enchaîner (`HumanTester.kt:1815`) : MOR-019 et MOR-069 restent sans note.
 - **Plafond d'images.** Environ 39 sièges le citent ; les écrans en texte ont pris le relais.
 - **Gestes groupés.** 93 rapports sur 122 déclarent des appels groupés, le plus souvent un à cinq gestes relus après coup. Effet réel sur le jeu : p3/d2 Cf #85, p3/d2 Dd #105 (refait), p3/d2 De #11, p3/d3 Ef, p3/d3 Ea #14, p3/d5 Ia #67 à #71 (rien ne s'est appliqué). Verdict sur les notes : §11.
 - **`incidents-lot.tsv` vide presque partout.** Rempli seulement en p2/d1/lotA (136 lignes), p3/d3/lotE (12) et p3/d4/lotH (1). Ce n'est pas une preuve d'absence d'incident : `scripts/bench/sortie-de-siege.py:30` ne relève que les fichiers étrangers, les commandes autres que le geste et les gestes joués dans une même commande. Des gestes envoyés en plusieurs appels d'un même message lui échappent ; les incidents déclarés sont dans la ligne « incidents-banc » de chaque `rapport.md`.
+- **Auto-test du trieur.** Un rouge de temps au premier passage, 0,2 s de trop, vert ensuite : détail au §3.
 
 ## 13. Coût
 
@@ -1265,4 +1279,5 @@ Le synthé a la moins bonne note de mission : 0 réussie sur 17. Une partie vien
 - À mesurer sur un vrai export, le banc ne peut pas le dire : la crête du M4A (−0,4 dBTP pour −1 demandé) et la durée de « Silence de fin ».
 - Le juge du banc se trompe encore : synthé et Acid 303, fichiers non partagés, pads « Voix » dans une autre langue que le français.
 - Le coût est une estimation.
-- Les rejeux des 3 graves ne sont pas encore joués.
+- Rejeu nul pour REM-118 (export d'une plage) : rien n'est prouvé dans un sens ni dans l'autre.
+- Le seuil de 20 s de `BenchSeparationWaitTest` est très juste : un rouge à 20,2 s, vert ensuite. Cause probable, pas prouvée : la charge de la machine.

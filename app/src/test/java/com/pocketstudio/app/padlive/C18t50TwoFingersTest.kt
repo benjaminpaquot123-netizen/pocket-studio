@@ -27,15 +27,15 @@ class C18t50TwoFingersTest {
     val compose = createComposeRule()
 
     private fun pads(oneShot: Boolean): LivePads = PadLive.placed(LivePads(), 0, listOf(LiveClip("k.wav", "Kick", 1, oneShot = oneShot)))
-    private fun ui(oneShot: Boolean) = PadLiveUi(
-        pads(oneShot), List(LivePads.ALL) { 0 }, page = 0, pack = "fete", playing = false, tempoBpm = 124.0, beatsPerBar = 4,
+    private fun ui(oneShot: Boolean, playing: Boolean = false) = PadLiveUi(
+        pads(oneShot), List(LivePads.ALL) { 0 }, page = 0, pack = "fete", playing = playing, tempoBpm = 124.0, beatsPerBar = 4,
         canUndo = true, takeDone = false, perfSeconds = 42, played = PlayedTakeUi.Ready, message = null,
     )
 
     /** How many hits are heard from three touches of one pad: one finger, or two that overlap a little as a drummer's do. */
-    private fun hits(overlap: Boolean, party: Boolean = false, oneShot: Boolean = true): Int {
+    private fun hits(overlap: Boolean, party: Boolean = false, oneShot: Boolean = true, playing: Boolean = false): Int {
         var n = 0
-        compose.setContent { PocketStudioTheme { PadLiveScreen(ui(oneShot), PadLiveActions(touch = { _, down -> if (down) n++ }), clockOf = { -1 }, still = true, partyAtStart = party) } }
+        compose.setContent { PocketStudioTheme { PadLiveScreen(ui(oneShot, playing), PadLiveActions(touch = { _, down -> if (down) n++ }), clockOf = { -1 }, still = true, partyAtStart = party) } }
         val box = compose.onNodeWithTag(if (party) "padlive_party_pad_0" else "padlive_pad_0", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
         val a = box.center + Offset(-12f, 12f)
         val b = box.center + Offset(12f, 12f)
@@ -72,4 +72,14 @@ class C18t50TwoFingersTest {
     /** A loop is not a drum: a second finger on it must not stop what the first one just started. */
     @Test
     fun aLoopStillAnswersOneFingerAtATime() = assertEquals(1, hits(overlap = true, oneShot = false))
+
+    /**
+     * Fresh review: while the music plays, a hit waits for its beat and a second touch takes it back (the engine's
+     * ClipLauncher.toggle): a finger rolling over the first one must not silence it.
+     */
+    @Test
+    fun whileTheMusicPlaysASecondFingerTakesNoHitBack() = assertEquals(1, hits(overlap = true, playing = true))
+
+    @Test
+    fun whileTheMusicPlaysASecondFingerTakesNoHitBackInBigPads() = assertEquals(1, hits(overlap = true, party = true, playing = true))
 }

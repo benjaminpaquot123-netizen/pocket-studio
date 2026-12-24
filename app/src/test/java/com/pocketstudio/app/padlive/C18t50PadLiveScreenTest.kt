@@ -157,6 +157,44 @@ class C18t50PadLiveScreenTest {
         }
     }
 
+    /** Fresh review: gone from over the effects after its 12 s, the kept take's line does not come back with « Gros pads ». */
+    @Test
+    fun theTakesLineDoesNotComeBackAfterTheBigPads() {
+        take = true
+        show()
+        compose.onNodeWithTag("padlive_perf").assertExists()
+        compose.mainClock.advanceTimeBy(13_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_perf").assertDoesNotExist()
+        compose.onNodeWithTag("padlive_more").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_party_open").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_party_leave").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_perf").assertDoesNotExist()
+    }
+
+    /** Witness: a new take kept in « Gros pads » is said on the way back. */
+    @Test
+    fun aNewTakeOfTheBigPadsIsSaidOnTheWayBack() {
+        take = true
+        show()
+        compose.mainClock.advanceTimeBy(13_000)
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_more").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_party_open").performClick()
+        compose.waitForIdle()
+        take = false
+        compose.waitForIdle()
+        take = true
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_party_leave").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("padlive_perf").assertExists()
+    }
+
     // ---- V1-062
 
     private fun bigPadsRecord() {

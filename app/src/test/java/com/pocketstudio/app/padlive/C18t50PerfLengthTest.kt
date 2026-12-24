@@ -145,8 +145,8 @@ class C18t50PerfLengthTest {
 
     private fun seconds(vm: RhythmViewModel) = vm.project.value.let { p -> p.song.sumOf { p.partSteps(it) } * 15.0 / p.tempoBpm }
 
-    private fun ui(vm: RhythmViewModel, done: Boolean) =
-        PadLiveUi(pads = vm.project.value.live, states = List(com.pocketstudio.model.LivePads.ALL) { 0 }, page = 0, pack = "", playing = false, tempoBpm = 120.0, beatsPerBar = 4, canUndo = true, takeDone = done, perfSeconds = perfSeconds(vm.project.value))
+    private fun ui(vm: RhythmViewModel, done: Boolean, told: Boolean = false) =
+        PadLiveUi(pads = vm.project.value.live, states = List(com.pocketstudio.model.LivePads.ALL) { 0 }, page = 0, pack = "", playing = false, tempoBpm = 120.0, beatsPerBar = 4, canUndo = true, takeDone = done, perfSeconds = perfSeconds(vm.project.value), reserved = if (told) reservedPages(vm.project.value) else emptySet())
 
     /** Witness: one perf, the line says its length. */
     @Test
@@ -177,5 +177,24 @@ class C18t50PerfLengthTest {
         vm.undo()
         assertEquals("one undo takes the second perf only", first, seconds(vm), 0.01)
         assertEquals("Annuler efface ta perf (0:%02d) du morceau.".format((both - first).toInt()), undo.what)
+    }
+
+    /** Fresh review: Pad Live left and opened again, the line still says the second performance's own length. */
+    @Test
+    fun theSecondPerfKeepsItsOwnLengthOncePadLiveIsOpenedAgain() {
+        val vm = liveWithSounds()
+        val undo = TakeUndo()
+        undo.follow(ui(vm, false, told = true))
+        take(vm)
+        undo.follow(ui(vm, true, told = true))
+        val first = seconds(vm)
+        undo.follow(ui(vm, false, told = true))
+        second(vm)
+        undo.follow(ui(vm, true, told = true))
+        val own = "Annuler efface ta perf (0:%02d) du morceau.".format((seconds(vm) - first).toInt())
+        assertEquals(own, undo.what)
+        val again = TakeUndo()
+        again.follow(ui(vm, true, told = true))
+        assertEquals(own, again.what)
     }
 }

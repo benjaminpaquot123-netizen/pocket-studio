@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.Remix
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -37,9 +38,9 @@ class T1805MixInSightTest {
         file.outputStream().use { shell.screen().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    private fun start(simple: Boolean, scale: Float, guide: Boolean, curves: Boolean = false) {
+    private fun start(simple: Boolean, scale: Float, guide: Boolean, curves: Boolean = false, remix: Boolean = false) {
         h.start(simple = simple, scale = scale) {
-            session.edit { acidTechnoSong() }
+            session.edit { acidTechnoSong().let { if (remix) it.copy(remix = Remix(setId = "s", name = "Ma chanson", seconds = 60.0)) else it } }
             if (curves) addAutomation(AutoTarget(AutoTarget.VOLUME, 0))
         }
         h.awaitGuide()
@@ -55,8 +56,8 @@ class T1805MixInSightTest {
         return n.boundsInRoot.height >= laid.height - 1f && laid.height > 0f
     }
 
-    private fun theVolumeIsInSight(name: String, scale: Float = 1f, guide: Boolean = false, curves: Boolean = true) {
-        start(simple = false, scale = scale, guide = guide, curves = curves)
+    private fun theVolumeIsInSight(name: String, scale: Float = 1f, guide: Boolean = false, curves: Boolean = true, remix: Boolean = false) {
+        start(simple = false, scale = scale, guide = guide, curves = curves, remix = remix)
         shell.tap("tab_Mix")
         shell.idle(600)
         println("V1-122 $name: page ${shell.bounds("mixer")} volume ${shell.bounds("master_gain")} entry ${shell.bounds("automation_entry")}")
@@ -69,6 +70,12 @@ class T1805MixInSightTest {
     @Test fun theVolumeShowsWithoutAnyCurve() = theVolumeIsInSight("640_no_curve", curves = false)
     @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsUnderTheGuide() = theVolumeIsInSight("780_guide", guide = true)
     @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsInBigText() = theVolumeIsInSight("780_130", scale = 1.3f)
+
+    /** A remix: its song's tracks stay under, the volume shows all the same. */
+    @Test fun theVolumeShowsOnARemix() = theVolumeIsInSight("remix_640", remix = true)
+    @Test fun theVolumeShowsOnARemixInBigText() = theVolumeIsInSight("remix_640_130", scale = 1.3f, remix = true)
+    @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsOnARemixUnderTheGuide() = theVolumeIsInSight("remix_780_guide", guide = true, remix = true)
+    @Test @Config(qualifiers = "w360dp-h780dp-xhdpi") fun theVolumeShowsOnARemixOnATallerPhone() = theVolumeIsInSight("remix_780", remix = true)
 
     private fun theNamesShowLyingDown(name: String, scale: Float = 1f, guide: Boolean = false) {
         start(simple = true, scale = scale, guide = guide)

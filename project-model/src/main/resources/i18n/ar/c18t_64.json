@@ -1,1 +1,5 @@
-{}
+{
+  "Polyrythme : ce pad repart à chaque pas, les autres tous les %d.": "Polyrhythm: هذا الباد يبدأ من جديد مع كل خطوة، والبقية كل %d.",
+  "Polyrythme : ce pad repart tous les %s, les autres tous les %d.": "Polyrhythm: طول دورة هذا الباد %s، وطول البقية %d.",
+  "C'est le dernier pad : il n'y en a plus après lui pour les autres tranches. Mets ce son sur un autre pad pour le découper.": "هذا آخر باد: لا يوجد باد بعده للشرائح الأخرى. ضع هذا الصوت على باد آخر لتقطيعه."
+}

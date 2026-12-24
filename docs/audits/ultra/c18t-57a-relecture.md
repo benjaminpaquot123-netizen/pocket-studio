@@ -1,6 +1,6 @@
 # C18T-57A : relecture neuve
 
-relu : 0a46ef99e
+relu : 17570df78
 
 ## Méthode
 
@@ -30,7 +30,7 @@ V1-053, C18-morceau-28 et 29, C18-remix-132, C18-live-119 (côté AppRoot), AIL-
 
 Les chiffres des tests, les captures, un vrai appel sur un téléphone.
 
-## Textes, relus sur la tête finale
+## Textes : deux détails trouvés sur 0a46ef99e, corrigés par 17570df78
 
 - **Détail** : dans les décisions, « efface la panne d'écoute et le mot « prêt », rien d'autre » est incomplet : `dismissMessage()` marque aussi la bibliothèque comme affichée. Le rapport le dit.
 - **Détail** : la ligne « corrige: V1-150 » du rapport ne vaut que pour les deux textes de `AppRoot.kt` ; `KitAndPadSheets.kt`, `Console.kt` et `DefaultNames.kt` restent à faire, V1-150 reste ouvert pour eux.

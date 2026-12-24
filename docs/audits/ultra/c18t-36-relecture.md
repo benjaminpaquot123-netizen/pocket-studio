@@ -1,6 +1,6 @@
 # C18T-36 : le rythme, les pads et leurs réglages, relecture neuve
 
-relu : 8adbcd62df5dc698222213270156a7a4c5ea22e5
+relu : 032c63cfbdb5d587a3148bf0ffe7e6344a2048ab
 
 Relecture par lecture du code seulement. `RhythmScreen.kt` est abrégé en RS, `KitAndPadSheets.kt` en KPS, `RhythmViewModel.kt` en RVM.
 
@@ -43,5 +43,19 @@ Seconde relecture : seuls le mot turc, le rapport et les décisions ont changé 
 - Que « Son d'origine » fasse bien revenir la voix nommée.
 - Rien sur un vrai téléphone : des cases d'environ 15 dp sur 28 dp dans « Tous les pads » restent à juger au doigt.
 - Les traductions n'ont pas été relues par une personne dont c'est la langue.
+
+## Relecture neuve de la fusion 54c709c749 (eq/c18t-63, avec les lots 01, 10 et les textes), 2026-12-24
+
+Relecteur neuf, lecture par git seulement, depuis 8adbcd62df (base de fusion cf4fe165c0). Aucun test, aucune compilation, aucune capture.
+
+1. **Mineur, apporté par la fusion : la coche du pad cymbale peut désigner un autre son.** V1-265 renomme la cymbale façonnée par l'assistant de « Ride » en « Cymbale » (`StarterWizard.kt:549`, affichée par `DefaultNames.kt:167`). La liste « Son » du pad 13 propose déjà la voix du kit sous le nom « Cymbale » (`SoundLibraryViewModel.kt:235`, `DrumKitInfo.kt:13`), et la coche se pose par le nom (`KitAndPadSheets.kt:219-222`). Scénario : morceau de l'assistant avec sa cymbale façonnée, feuille du pad 13 : la tuile « Cymbale » cochée est la voix brute du kit, plus longue ; la toucher remplace le son par un autre du même nom. Même cause pour un son de kit « … · Crash » montré « Cymbale » (`DefaultNames.kt:149`). C'est un cas de plus du constat 5 de la relecture précédente ; toujours une seule coche. Lu dans le code, pas vu à l'écran.
+2. **Mineur, déjà là, annoncé par le lot.** « %s (synthétisé) » (`rhythm.json:19`, 14 langues) n'est plus écrit dans le code ; il compte dans `I18nCatalogTest.noTranslationIsLeftUnused`, dit déjà rouge par la relecture précédente, pas rejoué.
+3. **Les autres constats de la relecture de 8adbcd62df restent valables** (son constat 7 était déjà réglé). VOISIN-63 n'est toujours pas tenu quand le morceau change de partie.
+
+Vérifié : `git show --remerge-diff` vide, aucun fichier changé des deux côtés ; les fichiers du lot identiques entre 8adbcd62df et la tête, sauf la relecture ; ceux venus de 63 identiques à sa branche ; signatures (`padName`, `PadSheetUi`) ; repères du tuto toujours là ; 3184 catalogues JSON valides, sans doublon ni valeur vide, 119166 entrées (119152 de 63 et les 14 « Temps %d » du lot) ; zones `c18t_36`, `c18t_01`, `c18t_10`, `c18t_63` déclarées une fois dans `I18n.kt` ; les 58 `tr("…")` ajoutés ont leur clé anglaise.
+
+Non vérifié : `SeatState`, `RepT17PadliveWordsTest`, `RepTuto5ChooserTest` pas lus ; `mots_simples.json` absent de 8 langues sur 14, avant comme après la fusion, raison pas cherchée ; qualité des traductions de 63, 01 et 10.
+
+`relu` passe de 8adbcd62df à 032c63cfbd : code relu à 54c709c749 ; ensuite, seuls le rapport et les dossiers des sièges ont changé.
 
 Verdict : 0 bloquant, 0 grave

@@ -483,10 +483,17 @@ private fun StripSheet(
                 Text(consolePanLabel(c.pan), style = MonoStyle, color = Neon.Cyan)
             }
             // Safe at the edge (a back swipe closes the sheet, it never pans), centre caught, two touches = centre.
-            com.pocketstudio.ui.PanSlider(
-                c.pan, { v -> actions.setPan(index, v) }, step = 0.01f, modifier = Modifier.testTag("sheet_pan_$index"),
-                label = tr("Place"), stateLabel = ::consolePanLabel,
-            )
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                com.pocketstudio.ui.PanSlider(
+                    c.pan, { v -> actions.setPan(index, v) }, step = 0.01f, modifier = Modifier.weight(1f).testTag("sheet_pan_$index"),
+                    label = tr("Place"), stateLabel = ::consolePanLabel,
+                )
+                // V1-215: the way back to the middle in sight, not only two touches nobody guesses.
+                TextButton(
+                    onClick = { actions.setPan(index, 0f) }, enabled = c.pan != 0f,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("sheet_pan_center_$index"),
+                ) { Text(tr("Centre")) }
+            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = openMoves, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("strip_moves_$index")) {
                     Icon(Icons.Filled.GraphicEq, contentDescription = null, modifier = Modifier.size(18.dp))

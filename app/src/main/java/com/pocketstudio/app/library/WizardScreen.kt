@@ -231,7 +231,7 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
     // Steps to read: centred at a comfortable width on a tablet.
     com.pocketstudio.ui.ReadingWidth {
         Column(Modifier.fillMaxSize().background(Neon.Background).testTag("wizard")) {
-            // From the third step on, closing loses real choices: asked first.
+            // Once a style is chosen, closing loses real choices: asked first (V2-026).
             var confirmClose by rememberSaveable { mutableStateOf(false) }
             val total = wizardStepCount(ui)
             // V1-106: the styles are searched from a button above the families; in larger text, from a magnifier beside the ✕,
@@ -492,9 +492,10 @@ private fun StyleStep(
         val style = chosen?.let { StarterWizard.style(it) }
         val family = style?.let { s -> chosenIn?.takeIf { f -> stylesIn(f).any { it.id == s.id } } ?: s.family }
         StyleFamiliesIn("wizard", card, open = setOfNotNull(family), calm = com.pocketstudio.app.settings.observedSettings().simpleMode) { gone ->
-            // V2-122: the excerpt of a style folded away stops, its ■ is out of sight. Asked again, it stops.
-            listOfNotNull(listening.playing, listening.preparing).distinct()
-                .filter { ref -> ref is SoundRef.StyleDemo && gone.any { it.id == ref.styleId } }.forEach(actions.preview)
+            // V2-122: the excerpt of a style folded away stops, its ■ is out of sight. Asked again, it stops, and what
+            // was playing or being prepared beside it too: one call only, a second would start the other one.
+            listOfNotNull(listening.playing, listening.preparing)
+                .firstOrNull { ref -> ref is SoundRef.StyleDemo && gone.any { it.id == ref.styleId } }?.let(actions.preview)
         }
     } else {
         val found = remember(query, com.pocketstudio.model.i18n.I18n.lang) { stylesFor(query) }
@@ -1122,7 +1123,6 @@ private fun SceneLetter(index: Int) {
 private fun keyName(root: Int) =
     com.pocketstudio.model.NoteNames.key(root, com.pocketstudio.app.settings.SettingsStore.state.value.englishNotes)
 
-/** The feeling of the song: it picks the scale and the chords, so nothing can sound wrong. */
 /** V2-038: without a melody, an acid style loses its 303 line too, and its step: said where the choice is made and on the summary. */
 @Composable
 private fun NoAcidLine(style: StarterWizard.Style) {
@@ -1131,6 +1131,7 @@ private fun NoAcidLine(style: StarterWizard.Style) {
     }
 }
 
+/** The feeling of the song: it picks the scale and the chords, so nothing can sound wrong. */
 @Composable
 private fun MoodStep(style: StarterWizard.Style, mood: StarterWizard.Mood?, packs: PacksUi, actions: WizardActions) {
     Text(

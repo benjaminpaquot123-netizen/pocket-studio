@@ -26,7 +26,7 @@ Conflits : 5 fichiers pour 74, 11 pour N2 (un seul était annoncé). Pour 14 des
 
 Constats :
 
-1. grave, réparé : ce test neuf attendait 10:18 au lieu de 10:19 (secondes arrondies vers le haut). Attente et commentaire corrigés après la relecture, comme elle le demandait ; test rouge avant, vert après. L'appli n'a pas changé depuis la relecture.
+1. grave, **corrigé** : ce test neuf attendait 10:18 au lieu de 10:19 (secondes arrondies vers le haut). Attente et commentaire corrigés après la relecture, comme elle le demandait ; test rouge avant, vert après. L'appli n'a pas changé depuis la relecture.
 2. mineur (N2, avant la fusion) : `padMutes` n'est pas passé par `AppRoot.kt` : AIL-51 n'est pas visible dans l'appli avant le branchement par le chef (`c18t-n2-rapport.md`).
 3. mineur (N2, avant la fusion) : pendant « Je cherche les parties… », la longueur annoncée compte déjà les briques ; fausse si la recherche n'en donne pas.
 4. mineur (avant la fusion) : `asked` masqué dans le bouton d'import ; trois imports inutiles dans `SimpleMix.kt`.

@@ -3872,6 +3872,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The project as last seen by [loopOnEdit]. */
     private var lastEdited: Project = project.value
+    /** Chords are being tried or taken back: the notes move, nobody touched them ([asChordTry]). */
+    private var chordsMoving = false
 
     /**
      * Editing must not move under the finger: the song plays, the screens follow it, and the
@@ -3881,7 +3883,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun loopOnEdit(now: Project) {
         val before = lastEdited
         lastEdited = now
-        if (before === now || _loopPart.value || !_followSong.value || !songPlaying()) return
+        if (before === now || chordsMoving || _loopPart.value || !_followSong.value || !songPlaying()) return
         if (_recording.value || _audioRecording.value != null || _take.value.running) return
         // C18-rythme-389: a stroke on a « Par partie » curve is such an edit; a knob's gesture being recorded is not.
         if (!editedShownScene(before, now, curves = !gestureOn)) return
@@ -12798,20 +12800,124 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** The project before the chords tried, and the undo depth then (« Appliquer » makes one step of it). */
     private var chordBefore: Project? = null
     private var chordDepth = 0
-    /** The project as the last try left it: while it is still exactly that, a save writes [chordBefore]. */
+    /** The project as the last try left it, and the one it was made from: [withoutTriedChords] tells the tried notes by them. */
     private var chordCandidate: Project? = null
+    private var chordFrom: Project? = null
+    /** The redo steps left were there before the first try: they hold no tried chord. */
+    private var chordRedoOld = false
+    /** The last answer of [withoutTriedChords] ([chordBase] is read at every drawing of the sheet). */
+    private var chordsTakenBack: Pair<Project, Project>? = null
 
     /**
-     * The chords tried are heard, never saved on their own (the app killed in the background, the
-     * screen closed): the disk keeps the song as it was before the tries until « Appliquer ». An
-     * edit made meanwhile (a take, a knob) is saved as it is, the chords tried with it.
+     * The chords tried are heard, never saved (the app killed in the background, the screen closed):
+     * until « Appliquer » the disk keeps the chords of before the tries. Whatever else changed
+     * meanwhile (the scene shown as the song moves on, a sound placed on a pad, a knob) is saved.
      */
     private fun holdChordTrial(on: Boolean) {
-        session.saveAs = if (!on) null else { p -> chordBefore?.takeIf { p === chordCandidate } ?: p }
+        session.saveAs = if (!on) null else { p -> withoutTriedChords(p) }
     }
 
-    /** The project the chords are tried on (the one before, or the current when nothing is tried). */
-    val chordBase: Project get() = chordBefore ?: project.value
+    /** The project the chords are tried on: the current one, without the chords being tried. */
+    val chordBase: Project get() = if (chordBefore == null) project.value else withoutTriedChords(project.value)
+
+    /**
+     * [p] with the notes the last try wrote taken back, and all the rest left as it is: what is
+     * still exactly as the try wrote it gets what stood there before; a line, a clip or the 303
+     * changed by hand since then is kept.
+     */
+    private fun withoutTriedChords(p: Project): Project {
+        val from = chordFrom ?: return p
+        val tried = chordCandidate ?: return p
+        if (p === tried) return from
+        chordsTakenBack?.let { (of, result) -> if (of === p) return result }
+        return takeChordsBack(p, tried, from).also { chordsTakenBack = p to it }
+    }
+
+    private fun takeChordsBack(p: Project, tried: Project, from: Project): Project {
+        fun clip(now: NoteClip, tried: NoteClip?, from: NoteClip?): NoteClip =
+            if (tried == null || now.copy(performance = tried.performance) != tried) now
+            else (from ?: NoteClip()).copy(performance = now.performance)
+        val triedScenes = tried.allScenes
+        val fromScenes = from.allScenes
+        val scenes = p.allScenes.mapIndexed { i, now ->
+            val t = triedScenes.getOrNull(i) ?: return@mapIndexed now
+            val f = fromScenes.getOrNull(i) ?: return@mapIndexed now
+            val sameAcid = now.acid.steps == t.acid.steps && now.acid.length == t.acid.length && now.acid.locked == t.acid.locked
+            now.copy(
+                chords = if (now.chords == t.chords) f.chords else now.chords,
+                chordStarts = if (now.chordStarts == t.chordStarts) f.chordStarts else now.chordStarts,
+                drums = now.drums.copy(
+                    steps = if (now.drums.steps == t.drums.steps) f.drums.steps else now.drums.steps,
+                    lanes = now.drums.lanes.mapIndexed lane@{ k, lane ->
+                        val tl = t.drums.lanes.getOrNull(k) ?: return@lane lane
+                        val fl = f.drums.lanes.getOrNull(k) ?: return@lane lane
+                        if (lane.hits == tl.hits && lane.length == tl.length) lane.copy(hits = fl.hits, length = fl.length) else lane
+                    },
+                ),
+                acid = if (sameAcid) now.acid.copy(steps = f.acid.steps, length = f.acid.length, locked = f.acid.locked) else now.acid,
+                synthNotes = clip(now.synthNotes, t.synthNotes, f.synthNotes),
+                trackNotes = now.trackNotes.mapValues { (id, c) -> clip(c, t.trackNotes[id], f.trackNotes[id]) },
+            )
+        }
+        val shown = scenes.getOrNull(p.scene) ?: return p
+        return p.copy(
+            scenes = if (p.scenes.isEmpty() || from.scenes.isEmpty() && scenes.size == 1 && shown.label.isEmpty()) emptyList() else scenes,
+            acidFollowChords = if (p.acidFollowChords == tried.acidFollowChords) from.acidFollowChords else p.acidFollowChords,
+            synthFollowChords = if (p.synthFollowChords == tried.synthFollowChords) from.synthFollowChords else p.synthFollowChords,
+            drums = p.drums.copy(
+                steps = shown.drums.steps,
+                lanes = p.drums.lanes.mapIndexed { k, lane ->
+                    shown.drums.lanes.getOrNull(k)?.let { lane.copy(hits = it.hits, length = it.length) } ?: lane
+                },
+            ),
+            acid = p.acid.copy(steps = shown.acid.steps, length = shown.acid.length, locked = shown.acid.locked),
+            synthNotes = shown.synthNotes,
+            tracks = p.tracks.map { track ->
+                val was = from.tracks.firstOrNull { it.id == track.id }
+                val with = tried.tracks.firstOrNull { it.id == track.id }
+                track.copy(
+                    notes = shown.trackNotes[track.id] ?: track.notes,
+                    followChords = if (was != null && with != null && track.followChords == with.followChords) was.followChords else track.followChords,
+                )
+            },
+        )
+    }
+
+    /**
+     * [next] becomes the project, without a step of undo. The steps made during the tries hold the
+     * chords of the last one: they lose them, so ↶ and ↷ never bring back chords that were only
+     * tried (the older steps are left alone). A try is not a touch on the notes: the part playing
+     * does not start looping for it ([loopOnEdit]).
+     */
+    private fun writeChords(next: Project) {
+        loopOnEdit(project.value)  // what was really touched before keeps its effect
+        val depth = session.undoDepth
+        var n = 0
+        chordsMoving = true
+        try {
+            session.editEverywhere { q ->
+                val step = n++  // the current project, then the undo steps (oldest first), then the redo ones
+                when {
+                    step == 0 -> next
+                    step in 1..chordDepth || step > depth && chordRedoOld -> q
+                    else -> withoutTriedChords(q)
+                }
+            }
+        } finally {
+            chordsMoving = false
+        }
+        lastEdited = project.value
+    }
+
+    /** The trial is over (applied or refused): nothing is held back from the disk any more. */
+    private fun endChordTrial() {
+        chordBefore = null
+        chordCandidate = null
+        chordFrom = null
+        chordsTakenBack = null
+        holdChordTrial(false)
+        _chordTry.value = null
+    }
 
     /** The tracks the chords move: those that follow, but the frozen ones (their notes wait). */
     private fun chordFollowers(p: Project): Set<Int> =
@@ -12819,26 +12925,30 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Tries [next] (heard at once, the music started if it was stopped): a quiet edit from the
-     * project as it was before the first try, so tries never pile up and « Annuler » gives it back.
-     * A setting changed between two tries (a knob by MIDI) goes back with the next try: the sheet
-     * is a moment of listening, its tries start from the song as it was (« Appliquer » keeps them).
+     * project without the chords of the try before ([chordBase]), so tries never pile up. What
+     * changed between two tries (a sound arrived on a pad, a knob by MIDI) stays.
      */
     private fun tryChords(next: ChordTry) {
         if (_recording.value || _audioRecording.value != null || _takeSaving.value || performanceTaking) {
             _notice.value = tr("Arrête d'abord l'enregistrement pour changer les accords.")
             return
         }
-        val before = chordBefore ?: project.value.also {
-            chordBefore = it
+        if (chordBefore == null) {
+            chordBefore = project.value
             chordDepth = session.undoDepth
+            chordRedoOld = true
         }
+        chordRedoOld = chordRedoOld && session.canRedo.value
+        val before = withoutTriedChords(project.value)
         val heard = sceneHeard()
         val songBefore = project.value.song
         val base = next.follows.entries.fold(before) { q, (id, on) -> com.pocketstudio.model.ChordTrack.withFollow(q, id, on) }
         val candidate = com.pocketstudio.model.ChordTrack.withChordsOf(base, next.chords, chordFollowers(base))
         _chordTry.value = next
-        session.editQuietly { candidate }
+        writeChords(candidate)
+        chordFrom = before
         chordCandidate = project.value
+        chordsTakenBack = null
         holdChordTrial(true)
         followPlaybackAfterHistory(heard, songBefore)
         if (NativeEngine.isAvailable && !_transport.value.playing) togglePlay()
@@ -12876,10 +12986,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     fun applyChords() {
         val before = chordBefore ?: return
         val tried = _chordTry.value
-        chordBefore = null
-        chordCandidate = null
-        holdChordTrial(false)
-        _chordTry.value = null
+        endChordTrial()
         if (project.value == before) return
         session.commitQuietEdits(before, chordDepth)
         val p = project.value
@@ -12896,16 +13003,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         AppLog.add("Accords du morceau : ${tried?.progression ?: tried?.chords}")
     }
 
-    /** « Annuler » in the chords' sheet: the song as it was before the tries. */
+    /**
+     * « Annuler » in the chords' sheet: the chords go back to those of before the tries; what was
+     * done meanwhile stays.
+     */
     fun cancelChords() {
-        val before = chordBefore ?: return
+        if (chordBefore == null) return
         val heard = sceneHeard()
         val songBefore = project.value.song
-        chordBefore = null
-        chordCandidate = null
-        holdChordTrial(false)
-        _chordTry.value = null
-        session.editQuietly { before }
+        writeChords(withoutTriedChords(project.value))
+        endChordTrial()
         followPlaybackAfterHistory(heard, songBefore)
     }
 

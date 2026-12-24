@@ -287,3 +287,9 @@ filtre: c18t 65 RvmAllPadsGridTest
 filtre: c18t 65 Kit808Test
 filtre: c18t 65 T14KitNameFollowsStyleTest
 filtre: c18t 65 C18t36RythmeTest
+zone: c18t 72 c6cabac64333a9dd4645286ac9033d1a98a451fd
+filtre: c18t 72 C18t72DemoFittedTest
+filtre: c18t 72 C18t72KitSoundTest
+filtre: c18t 72 C18t72StemFilesTest
+zone: c18t 70 15811c458fb24fe2da1e7e5710a9968359d591fd
+filtre: c18t 70 *C18t70SongKeepsTest

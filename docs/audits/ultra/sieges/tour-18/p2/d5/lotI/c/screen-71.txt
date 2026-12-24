@@ -1,0 +1,42 @@
+Écran 71 (616x1371)
+icône (dossier ouvert) ✓ « House Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 122  Tempo » @ 83,114
+icône « Drop mesure 38/96 » ▾ @ 262,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Remix » @ 252,180
+texte « Vers le pad : » @ 99,244
+bouton « 1 mes. » [sélectionné] @ 222,244
+bouton « 2 mes. » @ 347,244
+bouton « 4 mes. » @ 474,244
+texte « → Pad » @ 406,328
+texte « → Live » @ 521,328
+texte « Voix » @ 206,328
+curseur [état « 80 % », à 80 %, poignée @ 464,490] @ 308,490
+texte « → Pad » @ 406,574
+texte « → Live » @ 521,574
+texte « Batterie » @ 206,574
+curseur [état « 80 % », à 80 %, poignée @ 464,736] @ 308,736
+texte « → Pad » @ 406,820
+texte « → Live » @ 521,820
+texte « Basse » @ 206,820
+bouton + «  Choisir une chanson » @ 308,909
+bouton ✂ «  Découper la chanson » @ 308,996
+bouton (boussole) « Guide  · Le kick (le « boum ») 26 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 122 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

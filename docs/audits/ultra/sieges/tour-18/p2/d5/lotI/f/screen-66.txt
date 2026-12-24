@@ -1,0 +1,71 @@
+Écran 66 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 151,42
+bouton « Pro » @ 331,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Remix Separar » @ 93,204
+bouton « Bajo rodante » ⋮ @ 302,204
+icône ♪ « Sonido » @ 517,205
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+titre « TECLADO » [coupé] @ 150,310
+bouton « ? » [coupé] @ 236,310
+icône − [coupé] @ 344,317
+texte « Octava 3 » [coupé] @ 441,307
+icône + [coupé] @ 538,317
+bouton « Acordes » @ 123,382
+bouton « Pads de acordes » @ 351,382
+bouton « 2 octavas » [sélectionné] @ 132,466
+bouton « 1 octava » @ 311,466
+bouton « Escala » @ 469,466
+bouton « Do » @ 61,626
+bouton @ 80,582
+bouton @ 99,626
+bouton @ 118,582
+bouton @ 137,626
+bouton @ 175,626
+bouton @ 194,582
+bouton @ 213,626
+bouton @ 232,582
+bouton @ 251,626
+bouton @ 270,582
+bouton @ 289,626
+bouton « Do » @ 327,626
+bouton @ 346,582
+bouton @ 365,626
+bouton @ 384,582
+bouton @ 403,626
+bouton @ 441,626
+bouton @ 460,582
+bouton @ 479,626
+bouton @ 498,582
+bouton @ 517,626
+bouton @ 536,582
+bouton @ 555,626
+texte « Bend » @ 81,787
+curseur [état « 0,0 semitono », à 50 %, poignée @ 351,787] @ 351,787
+texte « Modul. » @ 81,864
+curseur [état « 0 % », à 0 %, poignée @ 135,864] @ 351,864
+bouton « Sustain » @ 117,941
+bouton « Arpegio » @ 281,941
+texte « El sonido de la pista (el mismo para todas sus notas) » [coupé] @ 311,1034
+bouton (boussole) « Guía  · Pon un ritmo 14 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 64,1155
+icône ↶ « Deshacer » @ 176,1155
+icône ↷ « Rehacer » [désactivé] @ 266,1155
+bouton ▶ « la canción » @ 361,1155
+texte « 120 Tempo » @ 463,1155
+icône (trois points reliés) « Compartir » @ 560,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

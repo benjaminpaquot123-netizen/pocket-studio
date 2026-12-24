@@ -1,0 +1,10 @@
+Écran 79 (616x1371)
+texte « C'est prêt » @ 121,507
+texte « House-morceau-20261224-051439.m4a, une copie est aussi dans Musique › BenStudio. » @ 308,585
+texte « Durée : 3 min 9 s » @ 113,634
+texte « Niveau : moins fort que la cible · Auto (style) » @ 237,667
+texte « Volume · −10,2 » @ 103,700
+texte « Pas de saturation. » @ 118,733
+texte « Fichier M4A : léger, lu par tous les appareils. » @ 238,766
+texte « Voir mes fichiers » @ 375,852
+texte « OK » @ 536,852

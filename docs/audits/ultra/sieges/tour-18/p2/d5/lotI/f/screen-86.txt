@@ -1,0 +1,6 @@
+Écran 86 (616x1371)
+texte « Guardar este sonido » @ 224,566
+champ « Nombre del sonido » contenu « Mi sonido 1 » @ 308,669
+icône ✕ @ 544,678
+texte « Cancelar » @ 341,794
+texte « Guardar » @ 506,794

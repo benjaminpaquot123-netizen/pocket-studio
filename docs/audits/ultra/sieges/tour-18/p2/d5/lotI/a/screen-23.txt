@@ -1,0 +1,14 @@
+Écran 23 (588x1278)
+icône (maison) «  ホーム » @ 88,54
+texte « マイプロジェクト » @ 364,54
+bouton (étincelles) «   曲を作って » @ 294,147
+bouton + «   新しい曲：スタイル、デモ、空 » @ 294,243
+bouton (boîte, flèche vers le haut) « 曲を読み込む（.zip） » › @ 294,339
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › @ 272,438
+bouton « ? » @ 548,438
+texte « アプリの最初のリズムは、使われなかったのでゴミ箱にあります（30日間）。 » @ 294,522
+bouton « リミックス オープン 1 分前 · 120 BPM · 1小節 のループ » @ 294,648
+icône ⋮ @ 534,648
+icône (trois points reliés) « 曲をシェア » @ 133,680
+texte « ▸ ゴミ箱（1） 30 日間保管 » @ 168,784
+icône (poubelle et traits) « ゴミ箱を空にする » @ 444,785

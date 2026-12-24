@@ -1,0 +1,39 @@
+Écran 36 (588x1278)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 165,42
+bouton « シンプル » @ 375,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 120  テンポ » @ 79,114
+icône « サビ 小節 3/20 » ▾ @ 231,114
+bouton « ? » @ 543,114
+texte « パートをタップして長さを設定。▶で今のパートのすぐ後に再生。 » [coupé] @ 294,165
+texte « 0:05 / 0:40 » @ 214,218
+texte « 小節 3.4 / 20 » @ 466,218
+bouton « 曲のコード B · サビ C タップで曲全体のコードを変更。 » @ 294,364
+icône ▶ @ 78,508
+texte « B · サビ 20 小節  ·  再生中 » @ 174,508
+icône − @ 270,508
+icône + @ 438,508
+icône ⋮ @ 510,508
+texte « 20 小節 » @ 354,508
+texte « 追加： » @ 73,586
+bouton « + A » @ 96,650
+bouton « + B · サビ » @ 242,650
+bouton « + 新しい空のパート » @ 173,732
+texte « − / + ：リピート回数。灰色：長さ固定（おすすめ・Live）か1回のみ。 » @ 294,807
+bouton (barres de son) «   B · サビ で鳴っているもの » @ 294,883
+bouton (boussole) « ガイド  · ベースを足そう 14 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône ↶ « 元に戻す » @ 72,1062
+image ↷ @ 180,1050
+bouton ■ « 曲 » @ 288,1062
+texte « 120 テンポ » @ 402,1062
+icône ⋮ « その他 » @ 516,1062
+onglet (lignes et note) « マイソング » [sélectionné] @ 54,1158
+onglet (quatre carrés) « リズム » @ 174,1158
+onglet (touches de piano) « 鍵盤 » @ 294,1158
+onglet (curseurs) « ミックス » @ 414,1158
+onglet (trois points reliés) « シェア » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

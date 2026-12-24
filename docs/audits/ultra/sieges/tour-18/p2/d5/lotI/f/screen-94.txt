@@ -1,0 +1,55 @@
+Écran 94 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Bajo rodante Mi sonido 1 » ⋮ @ 140,204
+icône ♪ « Sonido » @ 355,205
+bouton + «  Pista » [coupé] @ 518,205
+image → @ 605,205
+icône « Parte: A » ▾ @ 89,283
+bouton « Libre » [sélectionné] @ 227,360
+bouton « Mayor » @ 362,360
+bouton « Menor » @ 506,360
+texte « Escala » @ 81,360
+bouton « I–V–vi–IV » [sélectionné] @ 312,444
+bouton « vi–IV–I–V » @ 490,444
+texte « Progresión » @ 107,445
+bouton « ? » @ 194,444
+texte « Acordes » @ 243,528
+texte « Línea de bajo » @ 437,528
+texte « Arpegio » [coupé] @ 564,528
+texte « Crear » @ 75,528
+texte « Sustituye las notas de la pista elegida (Deshacer las recupera). Una pista por rol: bajo, acordes, arpegio. » @ 308,630
+texte « Forma de tocar los acordes » @ 224,725
+texte « Actúa sobre los acordes (varias notas a la vez). » @ 308,794
+bouton « No » [sélectionné] @ 235,878
+bouton « ↑ » [désactivé] @ 325,878
+bouton « ↓ » [désactivé] @ 408,878
+bouton « ↑↓ » [désactivé] @ 504,878
+bouton « Azar » [désactivé, coupé] @ 568,878
+texte « Arpegio » @ 89,879
+bouton « ? » @ 159,878
+bouton « No » [sélectionné] @ 212,962
+bouton « Ligero » [désactivé] @ 333,962
+bouton « Medio » [désactivé] @ 477,962
+bouton « Lento » [désactivé, coupé] @ 563,962
+texte « Strum » @ 78,962
+texte « No hay acordes en estas notas: aquí no hay nada que cambiar. El sonido es el mismo para toda la pista y se ajusta más abajo. » @ 308,1064
+icône ↶ « Deshacer » @ 57,1155
+image ↷ @ 152,1143
+bouton ▶ « la canción » @ 249,1155
+texte « 120 Tempo » @ 352,1155
+icône ⋮ « Más » @ 446,1155
+icône (boussole) « Guía 14 % » [état « plegado »] @ 549,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

@@ -1,0 +1,46 @@
+Écran 68 (616x1371)
+icône (dossier ouvert) ✓ « House Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 122  Tempo » @ 83,114
+icône « Drop mesure 35/96 » ▾ @ 262,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Remix » @ 252,180
+titre « Chanson : Ma chanson préférée » @ 175,282
+bouton ■ «  Arrêter » @ 397,294
+texte « Effets » @ 530,294
+texte « 0:00 / 0:40 · départ » @ 142,309
+texte « Tonalité : ton morceau en La mineur, la chanson en La mineur » @ 308,369
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 481,445
+bouton (casque) [état « désactivé »] @ 547,445
+texte « Voix » @ 255,446
+bouton (haut-parleur barré) [état « désactivé »] @ 481,526
+bouton (casque) [état « désactivé »] @ 547,526
+texte « Batterie » @ 255,527
+bouton (haut-parleur barré) [état « désactivé »] @ 481,607
+bouton (casque) [état « désactivé »] @ 547,607
+texte « Basse » @ 255,608
+bouton (haut-parleur barré) [état « désactivé »] @ 481,688
+bouton (casque) [état « désactivé »] @ 547,688
+texte « Reste » @ 255,689
+texte « Coupé dans la chanson : Batterie, Basse, Reste. Touche le haut-parleur pour l'entendre. » @ 308,765
+bouton (barres de son) «  Ouvrir le tableau des pistes » [coupé] @ 308,835
+bouton + «  Choisir une chanson » @ 308,909
+bouton ✂ «  Découper la chanson » @ 308,996
+bouton (boussole) « Guide  · Le kick (le « boum ») 26 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 122 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

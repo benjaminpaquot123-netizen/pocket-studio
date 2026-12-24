@@ -1,0 +1,36 @@
+Écran 98 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Bajo rodante Mi sonido 1 » ⋮ @ 140,204
+icône ♪ « Sonido » @ 355,205
+bouton + «  Pista » [coupé] @ 518,205
+image → @ 605,205
+icône « Parte: A » ▾ @ 89,283
+dessin « Si♭2 » [coupé] @ 69,321
+dessin « Cuadrícula de notas: 10 notas » [coupé] @ 335,321
+texte « Fuerza » @ 69,348
+texte « Toca una casilla: añade una nota. Toca una nota: la quita. Mantén pulsado: su menú (copiar, borrar…). Desliza: mueve; el extremo: alarga. Números arriba: un compás entero. Carril de abajo: desliza para ajustar la fuerza. » @ 308,533
+titre « IMPORTAR NOTAS » @ 182,722
+texte « Canta, silba o toca una melodía (o elige una grabación, o un archivo MIDI): sus notas sustituyen a las del piano roll. Deshacer las recupera. » @ 308,824
+bouton (micro) «   Con el micro » @ 172,961
+bouton (feuille et flèche) «   Un sonido » @ 444,944
+bouton (feuille et flèche) «   Un archivo MIDI (.mid) » @ 308,1062
+icône ↶ « Deshacer » @ 57,1155
+image ↷ @ 152,1143
+bouton ▶ « la canción » @ 249,1155
+texte « 120 Tempo » @ 352,1155
+icône ⋮ « Más » @ 446,1155
+icône (boussole) « Guía 14 % » [état « plegado »] @ 549,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

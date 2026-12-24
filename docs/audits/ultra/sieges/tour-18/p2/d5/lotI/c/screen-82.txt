@@ -1,0 +1,15 @@
+Écran 82 (616x1371)
+icône (maison) «  Accueil » @ 95,54
+texte « Mes projets » @ 385,54
+bouton (étincelles) «   Fais-moi un morceau » @ 308,147
+bouton + «   Nouveau morceau : style, démo ou vide » @ 308,243
+bouton (boîte, flèche vers le haut) « Importer un morceau (.zip) » › @ 308,339
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 286,438
+bouton « ? » @ 576,438
+bouton « House OUVERT à l'instant · 122 BPM · 96 mes. · 3:09 · remix » @ 308,577
+icône ⋮ @ 562,578
+icône (trois points reliés) « Partager mon morceau » @ 196,609
+bouton « Remix il y a 2 min · 120 BPM · Boucle de 2 mes. » @ 308,723
+icône ⋮ @ 562,723
+texte « ▸ Corbeille (1) gardés 30 jours » @ 180,826
+icône (poubelle et traits) « Vider la corbeille » @ 470,827

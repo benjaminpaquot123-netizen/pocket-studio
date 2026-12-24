@@ -1,0 +1,48 @@
+Écran 71 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 151,42
+bouton « Pro » @ 331,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 571,123
+onglet « Remix Separar » @ 93,204
+bouton « Bajo rodante » ⋮ @ 302,204
+icône ♪ « Sonido » @ 517,205
+image ← @ 10,205
+image → @ 605,205
+texte « Parte: A » @ 74,273
+titre « INSTRUMENTO » [coupé] @ 184,312
+bouton « ? » [coupé] @ 303,312
+onglet (curseurs) « Sinte » [sélectionné] @ 112,365
+onglet (rond relié à des points) « Plaits » @ 263,365
+onglet (barres de son) « Sample » @ 429,365
+onglet (touches de piano) « Instrumentos reales » [coupé] @ 549,365
+titre « SONIDOS LISTOS PARA TOCAR » @ 265,476
+icône ← @ 78,542
+texte « Bajos » @ 344,542
+bouton (vagues) (dents de scie) « Bajo redondo Sierra · sostenido » @ 308,638
+icône ☆ @ 526,638
+bouton (vagues) (zigzag) « Bajo sub Triángulo · sostenido » @ 308,746
+icône ☆ @ 526,746
+bouton (vagues) (dents de scie) « Bajo reese Sierra · sostenido » @ 308,854
+icône ☆ @ 526,854
+bouton (vagues) (dents de scie) « Reese moderno Sierra · 5 voces · sostenido » [coupé] @ 308,927
+icône ☆ [coupé] @ 526,936
+bouton (touches de piano) « Teclado » @ 502,993
+bouton (boussole) « Guía  · Pon un ritmo 14 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 64,1155
+icône ↶ « Deshacer » @ 176,1155
+icône ↷ « Rehacer » [désactivé] @ 266,1155
+bouton ▶ « la canción » @ 361,1155
+texte « 120 Tempo » @ 463,1155
+icône (trois points reliés) « Compartir » @ 560,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

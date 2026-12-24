@@ -1,0 +1,21 @@
+launch
+dialogue:new_project
+dialogue:start_empty_style_none
+dialogue:mode_step
+rhythm/tab_Sons
+dialogue:scene_menu
+session/tab_Structure
+dialogue:part_sheet
+timeline_screen/tab_Structure
+dialogue:track_add_sheet
+acid/tab_Sons
+dialogue:play_from_menu
+help_labels
+dialogue:« Morceau »
+live_grid/tab_Live
+timeline_screen
+dialogue:timeline_help_text
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« Partager mon morceau · Mon-mor »
+dialogue:share_bilan

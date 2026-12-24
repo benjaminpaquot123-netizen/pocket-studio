@@ -1,0 +1,5 @@
+Écran 9 (588x1278)
+texte « Partie à modifier » @ 230,111
+icône ✓ « A » @ 272,168
+icône + « Nouvelle partie vide » @ 272,242
+icône (crayon) « Renommer » @ 272,314

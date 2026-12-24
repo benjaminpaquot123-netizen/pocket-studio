@@ -1,0 +1,67 @@
+Écran 6 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Sinte » ⋮ @ 88,204
+icône ♪ « Sonido » @ 251,205
+bouton + «  Pista » @ 425,205
+icône « Parte: A » ▾ @ 89,283
+bouton ● «  Grabar mi melodía » @ 171,390
+icône (chronomètre) «  1 » @ 379,390
+icône (horloge et flèche) [désactivé] @ 488,390
+bouton « ? » @ 575,390
+bouton « Do » @ 38,570
+bouton @ 59,526
+bouton @ 79,570
+bouton @ 101,526
+bouton @ 120,570
+bouton @ 161,570
+bouton @ 183,526
+bouton @ 202,570
+bouton @ 225,526
+bouton @ 243,570
+bouton @ 266,526
+bouton @ 284,570
+bouton « Do » @ 325,570
+bouton @ 349,526
+bouton @ 366,570
+bouton @ 391,526
+bouton @ 407,570
+bouton @ 448,570
+bouton @ 473,526
+bouton @ 489,570
+bouton @ 515,526
+bouton @ 530,570
+bouton @ 556,526
+bouton @ 571,570
+titre « TECLADO » @ 150,758
+bouton « ? » @ 236,758
+icône − @ 344,758
+icône + @ 538,758
+texte « Octava 3 » @ 441,758
+bouton « Acordes » @ 123,842
+bouton « Pads de acordes » @ 351,842
+bouton « 2 octavas » [sélectionné] @ 132,926
+bouton « 1 octava » @ 311,926
+bouton « Escala » @ 469,926
+icône (poubelle et traits) «  Vaciar » [désactivé, coupé] @ 519,1025
+bouton « Teclado » [coupé, sélectionné] @ 96,1029
+bouton « Notas » [coupé] @ 247,1029
+bouton (boussole) « Guía  · Pon un ritmo 5 % » ⌃ [état « plegado »] @ 308,1081
+icône ↶ « Deshacer » [désactivé] @ 77,1154
+image ↷ @ 195,1141
+bouton ▶ « la canción » @ 318,1154
+texte « 120 Tempo » @ 442,1154
+icône ⋮ « Más » @ 550,1154
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

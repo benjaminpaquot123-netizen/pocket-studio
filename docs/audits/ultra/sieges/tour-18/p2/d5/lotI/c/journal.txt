@@ -1,0 +1,403 @@
+#0 SIEGE lang=fr device=phone411 font=100 mode=simple theme=- fresh=non gestes.max=160 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=8.9 simule_s=2.4 jvm_s=17.9 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 6bc1d6c415 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 513 1257
+#1 DOIGT scroll_hint « ↓ 4 autres »
+#2 ROUTE welcome | MODE simple | EMPREINTE 91df7dda0a | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « Un morceau déjà prêt, pour découvrir ce qu'on peut faire. » 2.07:1 (needs 4.5:1, 14 sp)
+#2 > touche 308 366
+#2 DOIGT welcome_remix « Extraire la voix d'une chanson »
+#3 ROUTE mode_step | MODE simple | EMPREINTE 0de54b2d02 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 308 705
+#3 DOIGT mode_card_simple « Simple »
+#4 ROUTE remix_page | MODE simple | EMPREINTE 6e6b4a73b2 | project=p-fce61891 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 308 517
+#4 DOIGT remix_pick « Choisir une chanson »
+#5 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE c8bf2bd396 | project=p-fce61891 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 308 820
+#5 DOIGT remix_model_ask_ok « Choisir la chanson, puis télécharger le  »
+#6 ROUTE remix_page | MODE simple | EMPREINTE ce254907de | project=p-fce61891 no tuto
+#6 SON Son : rien ne joue.
+#6 > attends 60
+#7 ROUTE ? | MODE simple | EMPREINTE 2fe8d270f1 | project=p-fce61891 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 138 769
+#7 DOIGT listen_3a02635f77d71cd9a979f25b «  Écouter »
+#8 ROUTE ? | MODE simple | EMPREINTE 5336365e58 | project=p-fce61891 no tuto
+#8 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse, les autres sons et la voix (0:01 / 0:40) — la voix ne chante pas à cet instant.
+#8 > touche 105 848
+#8 DOIGT stem_3a02635f77d71cd9a979f25b_drums « Batterie »
+#9 ROUTE ? | MODE simple | EMPREINTE 29e8ccf6c8 | project=p-fce61891 no tuto
+#9 SON Son : le Remix fait écouter « Ma chanson préférée » : la basse, les autres sons et la voix (0:03 / 0:40) — la voix ne chante pas à cet instant.
+#9 > touche 134 769
+#9 DOIGT listen_3a02635f77d71cd9a979f25b «  Arrêter »
+#10 ROUTE ? | MODE simple | EMPREINTE d757782d67 | project=p-fce61891 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST «  Écouter » 4.07:1 (needs 4.5:1, 14 sp)
+#10 > touche 308 909
+#10 DOIGT remix_pick_thumb «  Choisir une chanson »
+#11 ROUTE remix_page | MODE simple | EMPREINTE 784e7cc393 | project=p-fce61891 no tuto
+#11 SON Son : rien ne joue.
+#11 > attends 40
+#12 ROUTE ? | MODE simple | EMPREINTE 2fe8d270f1 | project=p-fce61891 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 308 996
+#12 DOIGT cut_song_3a02635f77d71cd9a979f25b «  Découper ce que je veux »
+#13 ROUTE cut_screen | MODE simple | EMPREINTE 32b8c2c8e3 | project=p-fce61891 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 457 876
+#13 DOIGT cut_span_play « Écouter le bout »
+#14 ROUTE cut_screen | MODE simple | EMPREINTE 70f7c2438a | project=p-fce61891 no tuto
+#14 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#14 > glisse 410 610 506 610
+#14 DOIGT rien
+#15 ROUTE cut_screen | MODE simple | EMPREINTE 08bd3ab7b3 | project=p-fce61891 no tuto
+#15 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#15 > glisse 580 1010 580 500
+#15 DOIGT rien
+#16 ROUTE cut_screen | MODE simple | EMPREINTE a50a13280f | project=p-fce61891 no tuto
+#16 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#16 > touche 123 969
+#16 DOIGT cut_to_pads « Sur un pad »
+#17 ROUTE cut_screen | MODE simple | EMPREINTE b0a6b107af | project=p-fce61891 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 308 969
+#17 DOIGT cut_to_track « Dans le morceau »
+#18 ROUTE cut_screen | MODE simple | EMPREINTE 6d41c49a81 | project=p-fce61891 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 208 675
+#18 DOIGT cut_stem_0 « Batterie »
+#19 ROUTE cut_screen | MODE simple | EMPREINTE 36f234764f | project=p-fce61891 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 308 1027
+#19 DOIGT cut_to_track « Dans le morceau »
+#20 ROUTE cut_screen | MODE simple | EMPREINTE c56ae260e8 | project=p-fce61891 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 449 876
+#20 DOIGT cut_message_see « Voir »
+#21 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 325af90ae1 | project=p-fce61891 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 302 1155
+#21 DOIGT thumb_play « Jouer le morceau »
+#22 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE dd70efaf05 | project=p-fce61891 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 302 1155
+#22 DOIGT thumb_play « Arrêter »
+#23 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 325af90ae1 | project=p-fce61891 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 308 198
+#23 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#24 ROUTE cut_screen | MODE simple | EMPREINTE 763fd63637 | project=p-fce61891 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 42 267
+#24 DOIGT cut_close
+#25 ROUTE ? | MODE simple | EMPREINTE 08a260cd7b | project=p-fce61891 no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 580 800 580 400
+#25 DOIGT rien
+#26 ROUTE ? | MODE simple | EMPREINTE cb7d838dad | project=p-fce61891 no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « 7 minutes au maximum. Les 3 dernières chansons séparées sont gardées, et celles qu'un de tes morceaux utilise. » 2.32:1 (needs 4.5:1, 13 sp)
+#26 > touche 308 603
+#26 DOIGT use_3a02635f77d71cd9a979f25b « Jouer avec mon morceau »
+#27 ROUTE dialogue:song_import | MODE simple | EMPREINTE 5137345ff8 | project=p-fce61891 no tuto
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « Mes synthés et basses jouent en La mineur » 1.89:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « Parties » 1.77:1 (needs 3.0:1, 14 sp)
+#27 LAYOUT CONTRAST « Annuler » 1.71:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « Mettre dans mon projet » 1.71:1 (needs 4.5:1, 14 sp)
+#27 > touche 308 772
+#27 DOIGT import_voice « Juste la voix sur mon beat »
+#28 ROUTE dialogue:song_import | MODE simple | EMPREINTE f9629b915d | project=p-fce61891 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 199 1084
+#28 DOIGT import_cancel « Annuler »
+#29 ROUTE ? | MODE simple | EMPREINTE cb7d838dad | project=p-fce61891 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 308 519
+#29 DOIGT workshop_door_3a02635f77d71cd9a979f25b « L'atelier · 28 bouts › »
+#30 ROUTE workshop | MODE simple | EMPREINTE 4d5d7e017c | project=p-fce61891 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Morceau » 3.99:1 (needs 4.5:1, 13 sp)
+#30 > touche 169 192
+#30 DOIGT workshop_filter_voice « Voix »
+#31 ROUTE workshop | MODE simple | EMPREINTE 7292cd0498 | project=p-fce61891 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Morceau · Pad 1 » 4.05:1 (needs 4.5:1, 13 sp)
+#31 > touche 172 661
+#31 DOIGT workshop_tile_95c7439fc8d3 « Voix · Phrase 2 »
+#32 ROUTE workshop | MODE simple | EMPREINTE 4bf797bee0 | project=p-fce61891 no tuto
+#32 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#32 LAYOUT CONTRAST « 2,0 s · Voix » 3.70:1 (needs 4.5:1, 13 sp)
+#32 > touche 308 1059
+#32 DOIGT workshop_to_track « Dans le morceau »
+#33 ROUTE workshop | MODE simple | EMPREINTE 687f3a8480 | project=p-fce61891 no tuto
+#33 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#33 > touche 308 1056
+#33 DOIGT workshop_part_start « Au début du morceau »
+#34 ROUTE workshop | MODE simple | EMPREINTE 28598687b3 | project=p-fce61891 no tuto
+#34 SON Son : rien ne joue.
+#34 LAYOUT CONTRAST « Morceau » 4.12:1 (needs 4.5:1, 13 sp)
+#34 > touche 95 915
+#34 DOIGT workshop_banner_undo « Annuler »
+#35 ROUTE workshop | MODE simple | EMPREINTE cc042ee643 | project=p-fce61891 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 112 1059
+#35 DOIGT workshop_to_pads « Sur un pad »
+#36 ROUTE workshop | MODE simple | EMPREINTE 01ca47220d | project=p-fce61891 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 235 822
+#36 DOIGT workshop_pad_1 « 2 »
+#37 ROUTE workshop | MODE simple | EMPREINTE c4507e98cc | project=p-fce61891 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « Pad 2 » 4.12:1 (needs 4.5:1, 13 sp)
+#37 > touche 252 915
+#37 DOIGT workshop_banner_go « Aller aux pads »
+#38 ROUTE live_grid | MODE simple | EMPREINTE d8035e868b | project=p-fce61891 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#38 > touche 150 1137
+#38 DOIGT live_tab_Pads « Pads »
+#39 ROUTE live_pads_grid | MODE simple | EMPREINTE 59f68d10ce | project=p-fce61891 no tuto
+#39 SON Son : rien ne joue.
+#39 LAYOUT OVERLAP « REC » over « Tout couper » (25 x 16 dp)
+#39 LAYOUT OVERLAP « 8 » over « Voix · Phrase 2 » (11 x 9 dp)
+#39 LAYOUT OVERLAP « Voix · Bout 1 » over « 1 mes. » (39 x 13 dp)
+#39 LAYOUT OVERLAP « REC » over the touchable « Tout couper Tout couper » (26 x 16 dp)
+#39 LAYOUT OVERLAP « 8 » over the touchable « Voix · Phrase 2 · prêt » (11 x 19 dp)
+#39 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Voix · Phrase 2 · prêt » (62 x 13 dp)
+#39 LAYOUT OVERLAP « Tout couper » over the touchable « Enregistrer la performance » (39 x 27 dp)
+#39 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Qu'est-ce que « Lancer à et Cases » ? » (14 x 13 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Batterie · A · vide » (24 x 5 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Batterie · B · vide » (24 x 35 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Voix · Bout 1 · A · prêt » (24 x 5 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Voix · Bout 1 · B · vide » (24 x 35 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Batterie · E · vide » (24 x 44 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Voix · Bout 1 · E · vide » (24 x 44 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Batterie · H · vide » (24 x 39 dp)
+#39 LAYOUT OVERLAP « + » over the touchable « Voix · Bout 1 · H · vide » (24 x 39 dp)
+#39 LAYOUT CONTRAST « Tempo » 1.80:1 (needs 4.5:1, 12 sp)
+#39 LAYOUT CONTRAST « 2 mes. » 4.40:1 (needs 4.5:1, 13 sp)
+#39 LAYOUT CONTRAST « 1 mes. » 4.40:1 (needs 4.5:1, 13 sp)
+#39 > touche 158 250
+#39 DOIGT live_full_pad_0 « Voix · Bout 1 · prêt »
+#40 ROUTE live_pads_grid | MODE simple | EMPREINTE 57eef37300 | project=p-fce61891 no tuto
+#40 SON Son : le pad live 1 joue en boucle.
+#40 LAYOUT CONTRAST « 2 mes. » 3.14:1 (needs 4.5:1, 13 sp)
+#40 > touche 375 48
+#40 DOIGT live_pads_full_play « Arrêter »
+#41 ROUTE live_pads_grid | MODE simple | EMPREINTE 59f68d10ce | project=p-fce61891 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 45 48
+#41 DOIGT live_pads_full_close
+#42 ROUTE live_grid | MODE simple | EMPREINTE d8035e868b | project=p-fce61891 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 42 49
+#42 DOIGT live_back
+#43 ROUTE workshop | MODE simple | EMPREINTE e4fb55f116 | project=p-fce61891 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 252 915
+#43 DOIGT workshop_banner_go « Aller aux pads »
+#44 ROUTE live_grid | MODE simple | EMPREINTE d8035e868b | project=p-fce61891 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 56 1251
+#44 DOIGT tab_simple_Morceau « Mon morceau »
+#45 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 325af90ae1 | project=p-fce61891 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 60 42
+#45 DOIGT top_projects « Remix »
+#46 ROUTE dialogue:projects | MODE simple | EMPREINTE 916af1ece6 | project=p-fce61891 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 308 243
+#46 DOIGT project_new «   Nouveau morceau : style, démo ou vide »
+#47 ROUTE dialogue:new_project | MODE simple | EMPREINTE a889559514 | project=p-fce61891 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 308 1185
+#47 DOIGT start_others « Autres façons de commencer »
+#48 ROUTE dialogue:new_project | MODE simple | EMPREINTE def1b428fa | project=p-fce61891 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 497 1305
+#48 DOIGT scroll_hint « ↓ La suite »
+#49 ROUTE dialogue:new_project | MODE simple | EMPREINTE 4d736947ae | project=p-fce61891 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 497 1305
+#49 DOIGT scroll_hint « ↓ La suite »
+#50 ROUTE dialogue:new_project | MODE simple | EMPREINTE a893102c9e | project=p-fce61891 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 308 1158
+#50 DOIGT starter_remix « Extraire la voix d'une chanson »
+#51 ROUTE ? | MODE simple | EMPREINTE 08a260cd7b | project=p-fce61891 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 56 1251
+#51 DOIGT tab_simple_Morceau « Mon morceau »
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 325af90ae1 | project=p-fce61891 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 308 198
+#52 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#53 ROUTE ? | MODE simple | EMPREINTE 08a260cd7b | project=p-fce61891 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 364 279
+#53 DOIGT help_Remix « Qu'est-ce que « Remix » ? »
+#53 AIDE help_Remix
+#54 ROUTE dialogue:« Remix » | MODE simple | EMPREINTE 9c93fa19e5 | project=p-fce61891 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 517 844
+#54 DOIGT #4184 « Compris »
+#55 ROUTE ? | MODE simple | EMPREINTE 08a260cd7b | project=p-fce61891 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 542 1155
+#55 DOIGT thumb_more « Plus de choix »
+#56 ROUTE plus | MODE simple | EMPREINTE 061042f9af | project=p-fce61891 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 308 502
+#56 DOIGT plus_mine « Ma bibliothèque »
+#56 DIALOGUE 0.5 s
+#57 ROUTE dialogue:library | MODE simple | EMPREINTE 084077a33d | project=p-fce61891 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « TES CHANSONS SÉPARÉES » 3.52:1 (needs 4.5:1, 12 sp)
+#57 > touche 574 48
+#57 DOIGT library_close
+#57 DIALOGUE 0.3 s
+#58 ROUTE plus | MODE simple | EMPREINTE 061042f9af | project=p-fce61891 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 112 658
+#58 DOIGT tool_Aide « Aide »
+#59 ROUTE help_page | MODE simple | EMPREINTE c83a4a51a5 | project=p-fce61891 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 60 42
+#59 DOIGT top_projects « Remix »
+#60 ROUTE dialogue:projects | MODE simple | EMPREINTE 6721bbd8ad | project=p-fce61891 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 308 243
+#60 DOIGT project_new «   Nouveau morceau : style, démo ou vide »
+#61 ROUTE dialogue:new_project | MODE simple | EMPREINTE a889559514 | project=p-fce61891 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 236 270
+#61 DOIGT one_touch_house « House »
+#62 ROUTE dialogue:new_project | MODE simple | EMPREINTE 39d4dafa23 | project=p-fce61891 no tuto
+#62 SON Son : rien ne joue.
+#62 > attends 10
+#63 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fa1ad7d3ce | project=p-cb3340ca no tuto
+#63 SON Son : le morceau joue (partie « G »).
+#63 LAYOUT CONTRAST « CHAPITRE 1 · LES SONS ET LES MOTIFS » 4.30:1 (needs 4.5:1, 12 sp)
+#63 > touche 308 198
+#63 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#64 ROUTE ? | MODE simple | EMPREINTE 6c8ea94b06 | project=p-cb3340ca no tuto
+#64 SON Son : le morceau joue (partie « G »).
+#64 > touche 308 769
+#64 DOIGT use_3a02635f77d71cd9a979f25b « Jouer avec mon morceau »
+#65 ROUTE dialogue:song_import | MODE simple | EMPREINTE 73df40d147 | project=p-cb3340ca no tuto
+#65 SON Son : le morceau joue (partie « G »).
+#65 LAYOUT CONTRAST « Mon projet prend le tempo de Ma chanson préférée (120 BPM) » 1.66:1 (needs 4.5:1, 14 sp)
+#65 LAYOUT CONTRAST « Ma chanson préférée est en La mineur. » 2.43:1 (needs 4.5:1, 14 sp)
+#65 > touche 308 874
+#65 DOIGT import_voice « Juste la voix sur mon beat »
+#66 ROUTE dialogue:song_import | MODE simple | EMPREINTE 424b94003c | project=p-cb3340ca no tuto
+#66 SON Son : le morceau joue (partie « C »).
+#66 > touche 308 592
+#66 DOIGT import_key « Mes synthés et basses jouent en La mineu »
+#67 ROUTE dialogue:song_import | MODE simple | EMPREINTE 4abf65ed3b | project=p-cb3340ca no tuto
+#67 SON Son : le morceau joue (partie « C »).
+#67 > touche 425 1186
+#67 DOIGT import_go « Mettre dans mon projet »
+#68 ROUTE ? | MODE simple | EMPREINTE 15179b617e | project=p-cb3340ca no tuto
+#68 SON Son : le morceau joue (partie « C ») ; avec la voix seule de « Ma chanson préférée ».
+#68 LAYOUT CUT « Chanson : Ma chanson préférée » ellipsized (« … »)
+#68 LAYOUT CONTRAST « Chanson : Ma chanson préférée » 3.36:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Effets » 4.24:1 (needs 4.5:1, 14 sp)
+#68 > glisse 100 780 100 380
+#68 DOIGT rien (texte « Coupé dans la chanson : Batterie, Basse, »)
+#69 ROUTE ? | MODE simple | EMPREINTE 2ab5ca15c6 | project=p-cb3340ca no tuto
+#69 SON Son : le morceau joue (partie « C ») ; avec la voix seule de « Ma chanson préférée ».
+#69 > glisse 100 640 100 280
+#69 DOIGT rien (texte « La chanson entre à la mesure 1, au début »)
+#70 ROUTE ? | MODE simple | EMPREINTE 6ee4f0d029 | project=p-cb3340ca no tuto
+#70 SON Son : le morceau joue (partie « C ») ; avec la voix seule de « Ma chanson préférée ».
+#70 LAYOUT CONTRAST « → Live » 3.46:1 (needs 4.5:1, 14 sp)
+#70 > glisse 60 800 60 250
+#70 DOIGT rien
+#71 ROUTE ? | MODE simple | EMPREINTE f499c85506 | project=p-cb3340ca no tuto
+#71 SON Son : le morceau joue (partie « C ») ; avec la voix seule de « Ma chanson préférée ».
+#71 > glisse 60 860 60 250
+#71 DOIGT rien
+#72 ROUTE ? | MODE simple | EMPREINTE e9ef863658 | project=p-cb3340ca no tuto
+#72 SON Son : le morceau joue (partie « C ») ; avec la voix seule de « Ma chanson préférée ».
+#72 > glisse 60 860 60 250
+#72 DOIGT remix_split_voice «  Mettre la voix sur les pads »
+#73 ROUTE ? | MODE simple | EMPREINTE e0e1215724 | project=p-cb3340ca no tuto
+#73 SON Son : le morceau joue (partie « C ») ; avec la voix seule de « Ma chanson préférée ».
+#73 > glisse 60 860 60 250
+#73 DOIGT fold_Séparer une chanson « SÉPARER UNE CHANSON »
+#74 ROUTE ? | MODE simple | EMPREINTE eb7e988698 | project=p-cb3340ca no tuto
+#74 SON Son : le morceau joue (partie « H ») ; avec la voix seule de « Ma chanson préférée ».
+#74 > touche 302 1155
+#74 DOIGT thumb_play « Arrêter »
+#75 ROUTE ? | MODE simple | EMPREINTE f92a102ddf | project=p-cb3340ca no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 559 1251
+#75 DOIGT tab_simple_Envoyer « Partager »
+#76 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE bec7823182 | project=p-cb3340ca no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 308 885
+#76 DOIGT share_go «   Partager »
+#77 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 5ccffe4094 | project=p-cb3340ca no tuto
+#77 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#77 > attends 30
+#77 PARTAGE House-morceau-20261224-051439.m4a
+#78 ROUTE dialogue:« Partager mon morceau · House-m » | MODE simple | EMPREINTE ff8a916742 | project=p-cb3340ca no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 308 589
+#78 DOIGT vue « WhatsApp »
+#79 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE d8e93de171 | project=p-cb3340ca no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT CONTRAST « Pas de saturation. » 2.24:1 (needs 4.5:1, 13 sp)
+#79 > touche 375 852
+#79 DOIGT share_bilan_files « Voir mes fichiers »
+#80 ROUTE dialogue:my_exports | MODE simple | EMPREINTE 528e772fcd | project=p-cb3340ca no tuto
+#80 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#80 > touche 525 835
+#80 DOIGT my_exports_close « Fermer »
+#81 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 8e0da01553 | project=p-cb3340ca no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 60 42
+#81 DOIGT top_projects « House »
+#82 ROUTE dialogue:projects | MODE simple | EMPREINTE 35101b765b | project=p-cb3340ca no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 308 243
+#82 DOIGT project_new «   Nouveau morceau : style, démo ou vide »
+#83 ROUTE dialogue:new_project | MODE simple | EMPREINTE a889559514 | project=p-cb3340ca no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 308 1185
+#83 DOIGT start_others « Autres façons de commencer »
+#84 ROUTE dialogue:new_project | MODE simple | EMPREINTE def1b428fa | project=p-cb3340ca no tuto
+#84 SON Son : rien ne joue.
+#84 > glisse 60 1150 60 150
+#84 DOIGT start_others « Autres façons de commencer »
+#85 ROUTE dialogue:new_project | MODE simple | EMPREINTE bb9c0e3b1e | project=p-cb3340ca no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT CONTRAST « Style du morceau vide : Sans style ▾ » 1.74:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « 122 BPM · 3 min 10 » 2.91:1 (needs 4.5:1, 13 sp)
+#85 LAYOUT CONTRAST «  Créer le morceau » 3.63:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « 120 BPM · 3 min 10 » 2.91:1 (needs 4.5:1, 13 sp)
+#85 LAYOUT CONTRAST « 126 BPM · 3 min » 2.91:1 (needs 4.5:1, 13 sp)
+#85 > touche 308 608
+#85 DOIGT quick_family_House « House »
+#86 ROUTE dialogue:new_project | MODE simple | EMPREINTE d7c8f3ce45 | project=p-cb3340ca no tuto
+#86 SON Son : rien ne joue.
+#86 > glisse 60 1150 60 150
+#86 DOIGT starter_demo_0 « Acid house »
+#87 ROUTE dialogue:new_project | MODE simple | EMPREINTE a893102c9e | project=p-cb3340ca no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 308 1158
+#87 DOIGT starter_remix « Extraire la voix d'une chanson »
+#88 ROUTE ? | MODE simple | EMPREINTE f3a49f8b99 | project=p-cb3340ca no tuto
+#88 SON Son : rien ne joue.
+#88 > fin
+#88 BENCH-VERDICT ok where=seat.fin
+#88 FIN : fin

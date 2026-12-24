@@ -1,0 +1,57 @@
+Écran 45 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Bajo rodante » ⋮ @ 140,204
+icône ♪ « Sonido » @ 355,205
+bouton + «  Pista » [coupé] @ 518,205
+image → @ 605,205
+icône « Parte: A » ▾ @ 89,283
+bouton « Teclado » @ 96,344
+bouton « Notas » [sélectionné] @ 247,344
+icône (poubelle et traits) «  Vaciar » [coupé] @ 519,348
+texte « Ajustar el sonido de la pista ↓ » @ 239,431
+bouton ● «  Grabar mi melodía » @ 171,535
+icône (chronomètre) «  1 » @ 379,535
+icône (horloge et flèche) [désactivé] @ 488,535
+bouton « ? » @ 575,535
+bouton « ✏ Dibujar » [sélectionné] @ 133,663
+bouton « ⬚ Seleccionar » @ 352,663
+bouton « Ver todo » [coupé] @ 527,663
+texte « − » @ 162,744
+icône « 4 comp. » ▾ @ 282,744
+texte « + » @ 401,744
+texte « Bucle » @ 76,744
+texte «   Nota » @ 490,744
+bouton « 1/16 » [coupé] @ 555,744
+bouton « Acordes » @ 123,825
+bouton « Bajo fantasma » @ 329,825
+texte « A tiempo 50 % » [coupé] @ 513,825
+texte « comp. » @ 69,886
+bouton « 3 » @ 334,894
+dessin « Mi4 » @ 69,942
+dessin « Re#4 » @ 69,972
+dessin « Re4 » @ 69,1002
+dessin « Do#4 » @ 69,1032
+texte « Do4 » @ 69,1062
+dessin « Si3 » @ 69,1092
+dessin « La#3 » [coupé] @ 69,1113
+dessin « Cuadrícula de notas: 9 notas » [coupé] @ 335,1023
+icône ↶ « Deshacer » @ 57,1155
+image ↷ @ 152,1143
+bouton ▶ « la canción » @ 249,1155
+texte « 120 Tempo » @ 352,1155
+icône ⋮ « Más » @ 446,1155
+icône (boussole) « Guía 14 % » [état « plegado »] @ 549,1155
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

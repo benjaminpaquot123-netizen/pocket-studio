@@ -1,0 +1,66 @@
+Écran 16 (616x1371)
+icône (dossier ouvert) ✓ « Mi proyecto 1 » @ 174,42
+bouton « Simple » @ 394,42
+icône ● @ 484,42
+bouton ▶ « esta parte » @ 563,42
+bouton « 120  Tempo » @ 98,123
+bouton « ? » @ 571,123
+bouton « Bajo rodante » ⋮ @ 140,204
+icône ♪ « Sonido » @ 355,205
+bouton + «  Pista » [coupé] @ 518,205
+image → @ 605,205
+icône « Parte: A » ▾ @ 89,283
+bouton « Do » [coupé] @ 38,402
+bouton [coupé] @ 59,358
+bouton [coupé] @ 79,402
+bouton [coupé] @ 101,358
+bouton [coupé] @ 120,402
+bouton [coupé] @ 161,402
+bouton [coupé] @ 183,358
+bouton [coupé] @ 202,402
+bouton [coupé] @ 225,358
+bouton [coupé] @ 243,402
+bouton [coupé] @ 266,358
+bouton [coupé] @ 284,402
+bouton « Do » [coupé] @ 325,402
+bouton [coupé] @ 349,358
+bouton [coupé] @ 366,402
+bouton [coupé] @ 391,358
+bouton [coupé] @ 407,402
+bouton [coupé] @ 448,402
+bouton [coupé] @ 473,358
+bouton [coupé] @ 489,402
+bouton [coupé] @ 515,358
+bouton [coupé] @ 530,402
+bouton [coupé] @ 556,358
+bouton [coupé] @ 571,402
+titre « TECLADO » @ 150,561
+bouton « ? » @ 236,561
+icône − @ 344,561
+icône + @ 538,561
+texte « Octava 3 » @ 441,561
+bouton « Acordes » @ 123,645
+bouton « Pads de acordes » @ 351,645
+bouton « 2 octavas » [sélectionné] @ 132,729
+bouton « 1 octava » @ 311,729
+bouton « Escala » @ 469,729
+icône (poubelle et traits) «  Vaciar » [désactivé] @ 519,840
+bouton « Teclado » [sélectionné] @ 96,840
+bouton « Notas » @ 247,840
+texte « El sonido de la pista (el mismo para todas sus notas) » @ 311,933
+titre « EL SONIDO » @ 136,1026
+bouton (boussole) « Guía  · Pon un ritmo 5 % » ⌃ [état « plegado »] @ 308,1081
+icône ↶ « Deshacer » @ 77,1154
+image ↷ @ 195,1141
+bouton ▶ « la canción » @ 318,1154
+texte « 120 Tempo » @ 442,1154
+icône ⋮ « Más » @ 550,1154
+onglet (lignes et note) « Mi canción » @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 384,1341
+texte « ✎  Anotar » @ 482,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 174,1341

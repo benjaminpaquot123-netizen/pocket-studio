@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « あなたの曲はテンポ（120 BPM）を保ちます：追加した曲がそれに合わせ、音の高さは変わりません。 ».

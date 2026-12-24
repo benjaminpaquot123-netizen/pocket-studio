@@ -1,0 +1,10 @@
+welcome
+padlive
+padlive_party
+dialogue:padlive_take_sheet
+dialogue:padlive_settings
+dialogue:padlive_pick
+dialogue:« Enregistrer ce que je joue »
+dialogue:« Plus »
+live_grid
+live_pads_full

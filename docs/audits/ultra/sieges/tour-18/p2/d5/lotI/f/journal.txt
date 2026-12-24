@@ -1,0 +1,594 @@
+#0 SIEGE lang=es device=phone411 font=130 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=left amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=366.9 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 17c96273e3 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 1171
+#1 DOIGT welcome_empty « Empezar de cero »
+#2 ROUTE mode_step | MODE simple | EMPREINTE fc2cbdaa2d | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 788
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4c4fa8250d | project=p-d36fd2b7 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 307 1251
+#3 DOIGT tab_simple_Clavier « Teclado »
+#4 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 77f8e531b5 | project=p-d36fd2b7 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT TARGET « Do# 3 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Re# 3 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Fa# 3 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Sol# 3 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « La# 3 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Do# 4 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Re# 4 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Fa# 4 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « Sol# 4 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 LAYOUT TARGET « La# 4 Reproducir » 18 x 91 dp (touch 48 x 91)
+#4 > touche 251 205
+#4 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=4 target="track_sound_0 « Cambiar el sonido de Sinte »" found=oui covered_by=- bounds=- why=hors-de-portee at=251,205 more="main d'une main, la gauche, écran 616x1371"
+#5 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b65013df9d | project=p-d36fd2b7 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 300 880 300 1030
+#5 DOIGT rien
+#6 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 77f8e531b5 | project=p-d36fd2b7 no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 200 980 200 600
+#6 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=6 target="key_67 « Sol 3 »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,600 more="main d'une main, la gauche, écran 616x1371"
+#7 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b65013df9d | project=p-d36fd2b7 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 200 985 200 785
+#7 DOIGT rien
+#8 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d1524c3e77 | project=p-d36fd2b7 no tuto
+#8 SON Son : rien ne joue.
+#8 > glisse 200 1035 200 785
+#8 DOIGT fold_Le son (mode simple) « EL SONIDO »
+#9 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 23093dca44 | project=p-d36fd2b7 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 308 952
+#9 DOIGT simple_change_sound « Cambiar el sonido »
+#10 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 244d9b3a59 | project=p-d36fd2b7 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « Sonido de: Sinte » over the touchable « Cerrar panel » (192 x 32 dp)
+#10 LAYOUT OVERLAP « Cerrar » over the touchable « Cerrar panel » (59 x 27 dp)
+#10 LAYOUT OVERLAP « Toca un sonido: sustituye al de esta pista en toda la canción. » over the touchable « Cerrar panel » (354 x 48 dp)
+#10 LAYOUT OVERLAP « Bajos » over the touchable « Cerrar panel » (53 x 31 dp)
+#10 LAYOUT OVERLAP « Bajo redondo » over the touchable « Cerrar panel » (118 x 23 dp)
+#10 LAYOUT OVERLAP « Brillante · sostenido » over the touchable « Cerrar panel » (152 x 21 dp)
+#10 LAYOUT OVERLAP « Bajo sub » over the touchable « Cerrar panel » (76 x 23 dp)
+#10 LAYOUT OVERLAP « Suave · sostenido » over the touchable « Cerrar panel » (136 x 21 dp)
+#10 LAYOUT OVERLAP « Bajo reese » over the touchable « Cerrar panel » (94 x 23 dp)
+#10 LAYOUT OVERLAP « Reese moderno » over the touchable « Cerrar panel » (141 x 23 dp)
+#10 LAYOUT OVERLAP « Brillante · grueso » over the touchable « Cerrar panel » (130 x 21 dp)
+#10 LAYOUT OVERLAP « Bajo wobble » over the touchable « Cerrar panel » (109 x 23 dp)
+#10 LAYOUT OVERLAP « Bajo que habla » over the touchable « Cerrar panel » (131 x 23 dp)
+#10 LAYOUT OVERLAP « Bajo growl » over the touchable « Cerrar panel » (94 x 23 dp)
+#10 LAYOUT OVERLAP « Reese DnB » over the touchable « Cerrar panel » (97 x 23 dp)
+#10 LAYOUT OVERLAP « Bajo riddim » over the touchable « Cerrar panel » (99 x 23 dp)
+#10 LAYOUT OVERLAP « Hueco · sostenido » over the touchable « Cerrar panel » (139 x 21 dp)
+#10 LAYOUT OVERLAP « Bajo neuro » over the touchable « Cerrar panel » (96 x 23 dp)
+#10 LAYOUT OVERLAP « Brillante · grueso » over the touchable « Cerrar panel » (130 x 13 dp)
+#10 > retour
+#10 RETOUR
+#11 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 23093dca44 | project=p-d36fd2b7 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 308 952
+#11 DOIGT simple_change_sound « Cambiar el sonido »
+#12 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 244d9b3a59 | project=p-d36fd2b7 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 60 282
+#12 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=12 target="synth_sounds_back" found=oui covered_by=- bounds=- why=hors-de-portee at=60,282 more="main d'une main, la gauche, écran 616x1371"
+#13 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE deb20321a1 | project=p-d36fd2b7 no tuto
+#13 SON Son : rien ne joue.
+#13 > glisse 200 1290 200 800
+#13 DOIGT rien
+#14 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 090f45e163 | project=p-d36fd2b7 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Sub puro » over the touchable « Cerrar panel » (80 x 23 dp)
+#14 LAYOUT OVERLAP « Bajo rodante » over the touchable « Cerrar panel » (113 x 23 dp)
+#14 LAYOUT OVERLAP « Bajo pluck » over the touchable « Cerrar panel » (92 x 23 dp)
+#14 LAYOUT OVERLAP « Brillante · corto » over the touchable « Cerrar panel » (116 x 21 dp)
+#14 LAYOUT OVERLAP « 808 de sinte » over the touchable « Cerrar panel » (112 x 23 dp)
+#14 > touche 250 1088
+#14 DOIGT synth_sounds_11 « Bajo rodante »
+#15 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 380327ed76 | project=p-d36fd2b7 no tuto
+#15 SON Son : 1 note du synthé.
+#15 LAYOUT OVERLAP « Mi proyecto 1 » over « Sonido nuevo: Bajo rodante » (127 x 25 dp)
+#15 LAYOUT OVERLAP « esta parte » over « Deshacer » (33 x 7 dp)
+#15 LAYOUT OVERLAP « Mi proyecto 1 » over the touchable « Cerrar » (129 x 25 dp)
+#15 LAYOUT OVERLAP « Simple » over the touchable « Cerrar » (52 x 26 dp)
+#15 LAYOUT OVERLAP « esta parte » over the touchable « Cerrar » (50 x 14 dp)
+#15 LAYOUT OVERLAP « Deshacer » over the touchable « Modo Simple. Toca para cambiar de modo.  » (4 x 27 dp)
+#15 LAYOUT OVERLAP « Deshacer » over the touchable « Reproducir esta parte Reproducir esta pa » (35 x 27 dp)
+#15 LAYOUT CONTRAST « esta parte » 4.15:1 (needs 4.5:1, 9 sp)
+#15 LAYOUT CONTRAST « Deshacer » 3.63:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT LABEL « done_bar » touchable without text nor description
+#15 > glisse 200 780 200 990
+#15 DOIGT rien
+#16 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 694de57e7c | project=p-d36fd2b7 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 247 840
+#16 DOIGT mode_notes « Notas »
+#17 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a9ccd4c60e | project=p-d36fd2b7 no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT TARGET « Mi4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Re#4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Re4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Do#4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Do4 Do4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Si3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « La#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « La3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Sol#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Sol3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Fa#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Fa3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Mi3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Re#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Re3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 LAYOUT TARGET « Do#3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#17 > touche 112 844
+#17 DOIGT rien
+#18 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e350bc9a73 | project=p-d36fd2b7 no tuto
+#18 SON Son : 1 note du synthé.
+#18 > glisse 231 904 380 904
+#18 DOIGT rien
+#19 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3fedc51d3f | project=p-d36fd2b7 no tuto
+#19 SON Son : 1 note du synthé.
+#19 > glisse 29 780 29 1080
+#19 DOIGT rien
+#20 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5259a5f2a5 | project=p-d36fd2b7 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 278 724
+#20 DOIGT dans:synth « 1 comp. »
+#21 ROUTE dialogue:loop_bars_1 | MODE simple | EMPREINTE faa5ea130f | project=p-d36fd2b7 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 313 952
+#21 DOIGT loop_bars_4 « 4 compases »
+#22 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 51c7f9456a | project=p-d36fd2b7 no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 29 1080 29 790
+#22 DOIGT rien
+#23 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2fab238cc5 | project=p-d36fd2b7 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 470 854
+#23 DOIGT rien
+#24 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0b68043b10 | project=p-d36fd2b7 no tuto
+#24 SON Son : 1 note du synthé.
+#24 > glisse 150 854 205 854
+#24 DOIGT rien
+#25 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ed90a7585a | project=p-d36fd2b7 no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 29 780 29 1080
+#25 DOIGT rien
+#26 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 135a078cf8 | project=p-d36fd2b7 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 470 884 130 884
+#26 DOIGT roll_bar_0 « 1 »
+#27 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a6fd8a0165 | project=p-d36fd2b7 no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 400 884 235 884
+#27 DOIGT roll_bar_1 « 2 »
+#28 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 568d8af0ce | project=p-d36fd2b7 no tuto
+#28 SON Son : rien ne joue.
+#28 > glisse 29 1080 29 790
+#28 DOIGT rien
+#29 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5acaac1b8f | project=p-d36fd2b7 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 110 1014 310 1014
+#29 DOIGT rien
+#30 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c26625f37c | project=p-d36fd2b7 no tuto
+#30 SON Son : 1 note du synthé.
+#30 > touche 347 984
+#30 DOIGT rien
+#31 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a5988fcb45 | project=p-d36fd2b7 no tuto
+#31 SON Son : 1 note du synthé.
+#31 > touche 467 924
+#31 DOIGT rien
+#32 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 26f8966ce5 | project=p-d36fd2b7 no tuto
+#32 SON Son : 1 note du synthé.
+#32 > glisse 386 984 445 984
+#32 DOIGT rien
+#33 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3196658a0d | project=p-d36fd2b7 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 475 924 475 864
+#33 DOIGT rien
+#34 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3196658a0d | project=p-d36fd2b7 no tuto
+#34 SON Son : rien ne joue.
+#34 > appui-long 360 984
+#34 DOIGT rien
+#35 ROUTE dialogue:roll_note_menu | MODE simple | EMPREINTE 547798c490 | project=p-d36fd2b7 no tuto
+#35 SON Son : rien ne joue.
+#35 LAYOUT CONTRAST « Borrar la nota » 3.42:1 (needs 4.5:1, 14 sp)
+#35 > touche 473 939
+#35 DOIGT roll_note_duplicate « Duplicar »
+#36 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 324d834645 | project=p-d36fd2b7 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 510 1059
+#36 DOIGT rien
+#37 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7faa46c35e | project=p-d36fd2b7 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 510 1059
+#37 DOIGT rien
+#38 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b45257839b | project=p-d36fd2b7 no tuto
+#38 SON Son : 1 note du synthé.
+#38 > touche 57 1155
+#38 DOIGT thumb_undo « Deshacer »
+#39 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4482cb139f | project=p-d36fd2b7 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 510 984
+#39 DOIGT rien
+#40 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3196658a0d | project=p-d36fd2b7 no tuto
+#40 SON Son : rien ne joue.
+#40 > glisse 29 780 29 1080
+#40 DOIGT rien
+#41 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 74f3037f1e | project=p-d36fd2b7 no tuto
+#41 SON Son : rien ne joue.
+#41 > glisse 565 894 77 894
+#41 DOIGT roll_bar_1 « 2 »
+#42 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6e23e97b43 | project=p-d36fd2b7 no tuto
+#42 SON Son : rien ne joue.
+#42 > glisse 112 1062 320 1062
+#42 DOIGT rien
+#43 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8290b558d6 | project=p-d36fd2b7 no tuto
+#43 SON Son : 1 note du synthé.
+#43 > touche 352 1002
+#43 DOIGT rien
+#44 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 42887114de | project=p-d36fd2b7 no tuto
+#44 SON Son : 1 note du synthé.
+#44 > touche 470 1092
+#44 DOIGT rien
+#45 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 920c31db28 | project=p-d36fd2b7 no tuto
+#45 SON Son : 1 note du synthé.
+#45 > glisse 565 894 77 894
+#45 DOIGT roll_bar_2 « 3 »
+#46 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 104d78f9e3 | project=p-d36fd2b7 no tuto
+#46 SON Son : rien ne joue.
+#46 > glisse 112 1062 440 1062
+#46 DOIGT rien
+#47 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 09de4cce86 | project=p-d36fd2b7 no tuto
+#47 SON Son : 1 note du synthé.
+#47 > glisse 29 1090 29 740
+#47 DOIGT rien
+#48 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 93a16270fb | project=p-d36fd2b7 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT TARGET « Do3 Do3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#48 > glisse 29 1100 29 700
+#48 DOIGT rien
+#49 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 92a1e6d0d4 | project=p-d36fd2b7 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT TARGET « Si2 Reproducir » 36 x 20 dp (touch 48 x 48)
+#49 LAYOUT TARGET « La#2 Reproducir » 36 x 20 dp (touch 48 x 48)
+#49 > glisse 105 805 105 845
+#49 DOIGT rien
+#50 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 92a1e6d0d4 | project=p-d36fd2b7 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 249 1150
+#50 DOIGT thumb_play « Reproducir la canción »
+#51 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ffc2234b33 | project=p-d36fd2b7 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > glisse 200 1090 200 740
+#51 DOIGT rien
+#52 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5551b27627 | project=p-d36fd2b7 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > glisse 200 1010 200 740
+#52 DOIGT rien
+#53 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 19126bb791 | project=p-d36fd2b7 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > glisse 200 1090 200 740
+#53 DOIGT synth_song_chords « Acordes de la canción (todas las partes) »
+#54 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8fb5b768e7 | project=p-d36fd2b7 no tuto
+#54 SON Son : rien ne joue.
+#54 > glisse 200 1100 200 740
+#54 DOIGT rien
+#55 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d843c23536 | project=p-d36fd2b7 no tuto
+#55 SON Son : rien ne joue.
+#55 > glisse 200 1090 200 740
+#55 DOIGT rien (texte « Actúa sobre los acordes (varias notas a  »)
+#56 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3797b5b768 | project=p-d36fd2b7 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 247 1088
+#56 DOIGT go_to_sound « Ajustar el sonido de la pista »
+#57 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c40b277cbc | project=p-d36fd2b7 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT TARGET « Asa: desliza hacia abajo para cerrar Guardar el teclado » 379 x 4 dp (touch 379 x 48)
+#57 LAYOUT TARGET « Si 4 Reproducir » 21 x 120 dp (touch 48 x 120)
+#57 LAYOUT TARGET « Do# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « Re# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « Fa# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « Sol# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « La# 3 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « Do# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « Re# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « Fa# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « Sol# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 LAYOUT TARGET « La# 4 Reproducir » 17 x 73 dp (touch 48 x 73)
+#57 > glisse 200 815 200 725
+#57 DOIGT rien
+#58 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e2ac80fac9 | project=p-d36fd2b7 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 105 960
+#58 DOIGT float_key_63 « Re# 3 »
+#59 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE cd082a2dd4 | project=p-d36fd2b7 no tuto
+#59 SON Son : 1 note du synthé.
+#59 > touche 446 1155
+#59 DOIGT thumb_more « Más opciones »
+#60 ROUTE plus | MODE simple | EMPREINTE 1edc145aab | project=p-d36fd2b7 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 160 874
+#60 DOIGT plus_mode « Cambiar al modo Pro »
+#61 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 713fe228ae | project=p-d36fd2b7 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 250 917
+#61 DOIGT mode_card_pro « Pro »
+#62 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 6f2da55b20 | project=p-d36fd2b7 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 181 1251
+#62 DOIGT tab_Sons « Sonidos »
+#63 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 73b684061e | project=p-d36fd2b7 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT TARGET « Do 3 Do Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Re 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Mi 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Fa 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Sol 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « La 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Si 3 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Do 4 Do Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Re 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Mi 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Fa 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Sol 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « La 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Si 4 Reproducir » 23 x 150 dp (touch 48 x 150)
+#63 LAYOUT TARGET « Do# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « Re# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « Fa# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « Sol# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « La# 3 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « Do# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « Re# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « Fa# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « Sol# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 LAYOUT TARGET « La# 4 Reproducir » 16 x 91 dp (touch 48 x 91)
+#63 > touche 469 754
+#63 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=63 target="key_layout_Scale « Escala »" found=oui covered_by=- bounds=- why=hors-de-portee at=469,754 more="main d'une main, la gauche, écran 616x1371"
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d5214b1a39 | project=p-d36fd2b7 no tuto
+#64 SON Son : rien ne joue.
+#64 > glisse 26 800 26 1000
+#64 DOIGT rien
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 73b684061e | project=p-d36fd2b7 no tuto
+#65 SON Son : rien ne joue.
+#65 > glisse 26 1020 26 720
+#65 DOIGT rien
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b20941e6ed | project=p-d36fd2b7 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CUT « Modul. » a word split over two lines
+#66 > glisse 26 1030 26 700
+#66 DOIGT rien (texte « El sonido de la pista (el mismo para tod »)
+#67 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 638d6916a7 | project=p-d36fd2b7 no tuto
+#67 SON Son : rien ne joue.
+#67 > glisse 26 1030 26 700
+#67 DOIGT rien
+#68 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 07c8c0830d | project=p-d36fd2b7 no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 26 1050 26 660
+#68 DOIGT guide_bar « Guía »
+#69 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 07c8c0830d | project=p-d36fd2b7 no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 26 1000 26 660
+#69 DOIGT rien
+#70 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 07c8c0830d | project=p-d36fd2b7 no tuto
+#70 SON Son : rien ne joue.
+#70 RIEN NE CHANGE (3 écrans identiques)
+#70 > glisse 200 930 200 700
+#70 DOIGT synth_sounds_1 « Bajo sub »
+#71 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 67674ddaa5 | project=p-d36fd2b7 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 200 1000 200 630
+#71 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=71 target="synth_sounds_0 « Bajo redondo »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,630 more="main d'une main, la gauche, écran 616x1371"
+#72 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1eff011a6e | project=p-d36fd2b7 no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 200 930 200 670
+#72 DOIGT synth_sounds_3 « Reese moderno »
+#73 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 647a7a2b0d | project=p-d36fd2b7 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « Sierra · sostenido » 1.24:1 (needs 4.5:1, 12 sp)
+#73 > glisse 200 930 200 650
+#73 DOIGT synth_sounds_5 « Bajo que habla »
+#74 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6c459be842 | project=p-d36fd2b7 no tuto
+#74 SON Son : rien ne joue.
+#74 > glisse 200 940 200 640
+#74 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=74 target="synth_sounds_5 « Bajo que habla »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,640 more="main d'une main, la gauche, écran 616x1371"
+#75 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a2f1b47a81 | project=p-d36fd2b7 no tuto
+#75 SON Son : rien ne joue.
+#75 > glisse 200 940 200 655
+#75 DOIGT rien
+#76 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 6c459be842 | project=p-d36fd2b7 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 200 925 200 655
+#76 DOIGT synth_sounds_7 « Reese DnB »
+#77 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e89504d308 | project=p-d36fd2b7 no tuto
+#77 SON Son : rien ne joue.
+#77 > glisse 200 925 200 655
+#77 DOIGT synth_sounds_10 « Sub puro »
+#78 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 75d1b5e94a | project=p-d36fd2b7 no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 200 925 200 655
+#78 DOIGT synth_sounds_12 « Bajo pluck »
+#79 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dea1814998 | project=p-d36fd2b7 no tuto
+#79 SON Son : rien ne joue.
+#79 > glisse 200 925 200 655
+#79 DOIGT synth_sounds_15 « Sub cálido »
+#80 ROUTE synth/tab_Sons | MODE pro | EMPREINTE b322a48587 | project=p-d36fd2b7 no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 200 925 200 655
+#80 DOIGT rien (texte « “Guardar este sonido” lo guarda en tus f »)
+#81 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 31afa7cb0d | project=p-d36fd2b7 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 313 902
+#81 DOIGT dans:synth « Cuadrado »
+#82 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f3c10a899f | project=p-d36fd2b7 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 361 1145
+#82 DOIGT thumb_play « Reproducir la canción »
+#83 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 96c5a3916f | project=p-d36fd2b7 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > glisse 200 670 200 930
+#83 DOIGT rien (texte « “Guardar este sonido” lo guarda en tus f »)
+#84 ROUTE synth/tab_Sons | MODE pro | EMPREINTE edb9d2e375 | project=p-d36fd2b7 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 400 813
+#84 DOIGT synth_sounds_save « Guardar este sonido »
+#84 DIALOGUE 0.3 s
+#85 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE b8b82e24b6 | project=p-d36fd2b7 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 LAYOUT CONTRAST « Cancelar » 1.60:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « Guardar » 1.57:1 (needs 4.5:1, 14 sp)
+#85 > touche 300 678
+#85 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=85 target="synth_sounds_name_field « Nombre del sonido »" found=oui covered_by=- bounds=- why=hors-de-portee at=300,678 more="main d'une main, la gauche, écran 616x1371"
+#86 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 1f238759cb | project=p-d36fd2b7 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 > ecris Bajo reparto
+#86 DIALOGUE 0.2 s
+#87 ROUTE dialogue:synth_sounds_name_dialog | MODE pro | EMPREINTE 5a71118c43 | project=p-d36fd2b7 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 480 800
+#87 DOIGT synth_sounds_name_ok « Guardar »
+#87 DIALOGUE 0.3 s
+#88 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2309ee296c | project=p-d36fd2b7 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT LABEL « knob_2 » long press without text nor description
+#88 LAYOUT LABEL « knob_5 » long press without text nor description
+#88 LAYOUT LABEL « knob_24 » long press without text nor description
+#88 LAYOUT LABEL « knob_25 » long press without text nor description
+#88 LAYOUT LABEL « knob_23 » long press without text nor description
+#88 > touche 545 1251
+#88 DOIGT tab_Plus « Más »
+#89 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 6f2da55b20 | project=p-d36fd2b7 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 200 1000 200 660
+#89 DOIGT plus_glossary « Las palabras de la música, para escuchar »
+#90 ROUTE plus/tab_Plus | MODE pro | EMPREINTE f24ccb30a2 | project=p-d36fd2b7 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 250 983
+#90 DOIGT plus_mode « Cambiar al modo Simple »
+#91 ROUTE dialogue:mode_switch | MODE pro | EMPREINTE 02e1ef0aeb | project=p-d36fd2b7 no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « Cerrar » 3.10:1 (needs 4.5:1, 14 sp)
+#91 > touche 200 700
+#91 DOIGT mode_card_simple « Simple »
+#92 ROUTE plus | MODE simple | EMPREINTE 245001ea86 | project=p-d36fd2b7 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 307 1251
+#92 DOIGT tab_simple_Clavier « Teclado »
+#93 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 06e69cdd04 | project=p-d36fd2b7 no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 29 670 29 1230
+#93 DOIGT rien
+#94 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6691c5275b | project=p-d36fd2b7 no tuto
+#94 SON Son : rien ne joue.
+#94 > glisse 29 670 29 1230
+#94 DOIGT rien
+#95 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 83939778a0 | project=p-d36fd2b7 no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 362 908
+#95 DOIGT scale_Major « Mayor »
+#96 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1f1a900137 | project=p-d36fd2b7 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 525 1106
+#96 DOIGT scale_lock « Bloquear la escala »
+#97 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 57ae27e604 | project=p-d36fd2b7 no tuto
+#97 SON Son : rien ne joue.
+#97 > glisse 29 670 29 1230
+#97 DOIGT rien
+#98 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 378768d59d | project=p-d36fd2b7 no tuto
+#98 SON Son : rien ne joue.
+#98 > glisse 29 670 29 1230
+#98 DOIGT rien
+#99 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2828233bf4 | project=p-d36fd2b7 no tuto
+#99 SON Son : rien ne joue.
+#99 LAYOUT TARGET « Mi♭4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#99 LAYOUT TARGET « Re♭4 Reproducir » 36 x 20 dp (touch 48 x 48)
+#99 LAYOUT TARGET « Si♭3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#99 LAYOUT TARGET « La♭3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#99 LAYOUT TARGET « Sol♭3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#99 LAYOUT TARGET « Mi♭3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#99 LAYOUT TARGET « Re♭3 Reproducir » 36 x 20 dp (touch 48 x 48)
+#99 LAYOUT TARGET « Si♭2 Reproducir » 36 x 20 dp (touch 48 x 48)
+#99 > glisse 29 670 29 1230
+#99 DOIGT rien
+#100 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6af8fa47f7 | project=p-d36fd2b7 no tuto
+#100 SON Son : rien ne joue.
+#100 > glisse 29 670 29 1230
+#100 DOIGT rien
+#101 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3ce74b868f | project=p-d36fd2b7 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 90 385
+#101 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=101 target="mode_keyboard « Teclado »" found=oui covered_by=- bounds=- why=hors-de-portee at=90,385 more="main d'une main, la gauche, écran 616x1371"
+#102 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1ddae78c61 | project=p-d36fd2b7 no tuto
+#102 SON Son : rien ne joue.
+#102 > tape 307 1251 2 300
+#102 DOIGT tab_simple_Clavier « Teclado »
+#103 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3ce74b868f | project=p-d36fd2b7 no tuto
+#103 SON Son : rien ne joue.
+#103 > glisse 29 1230 29 660
+#103 DOIGT tab_simple_Morceau « Mi canción »
+#104 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 3ce74b868f | project=p-d36fd2b7 no tuto
+#104 SON Son : rien ne joue.
+#104 > glisse 29 1100 29 660
+#104 DOIGT rien
+#105 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 80df2827e8 | project=p-d36fd2b7 no tuto
+#105 SON Son : rien ne joue.
+#105 LAYOUT CONTRAST « Fuerza » 4.04:1 (needs 4.5:1, 12 sp)
+#105 > appui-long 200 664
+#105 DOIGT rien
+#106 ROUTE dialogue:roll_note_menu | MODE simple | EMPREINTE 81b2e35393 | project=p-d36fd2b7 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 313 861
+#106 DOIGT roll_note_duplicate « Duplicar »
+#107 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6eff40d839 | project=p-d36fd2b7 no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 470 740
+#107 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=107 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=470,740 more="main d'une main, la gauche, écran 616x1371"
+#108 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0f74c7f831 | project=p-d36fd2b7 no tuto
+#108 SON Son : rien ne joue.
+#108 > glisse 29 700 29 930
+#108 DOIGT rien
+#109 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2f619c5371 | project=p-d36fd2b7 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 480 956
+#109 DOIGT rien
+#110 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 9b4bb48aa7 | project=p-d36fd2b7 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 480 881
+#110 DOIGT rien
+#111 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e3ebc7aea4 | project=p-d36fd2b7 no tuto
+#111 SON Son : rien ne joue.
+#111 > glisse 29 1108 29 655
+#111 DOIGT rien
+#112 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE dbfc2b2b4f | project=p-d36fd2b7 no tuto
+#112 SON Son : rien ne joue.
+#112 > glisse 29 1108 29 655
+#112 DOIGT rien
+#113 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5920eb0e14 | project=p-d36fd2b7 no tuto
+#113 SON Son : rien ne joue.
+#113 > glisse 29 1108 29 655
+#113 DOIGT rien
+#114 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 903c3c34f8 | project=p-d36fd2b7 no tuto
+#114 SON Son : rien ne joue.
+#114 > glisse 29 1108 29 655
+#114 DOIGT rien
+#115 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2ebb1f00ab | project=p-d36fd2b7 no tuto
+#115 SON Son : rien ne joue.
+#115 BENCH-VERDICT ok where=seat.budget
+#115 FIN : abandon : budget (120 gestes, 114 faits, 13 images)

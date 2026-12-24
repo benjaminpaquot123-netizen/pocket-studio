@@ -1,0 +1,4 @@
+Écran 71 (588x1278)
+texte « Morceau » @ 113,513
+texte « Les parties mises bout à bout, chacune répétée autant de fois que tu veux. Dans la ligne du temps, chaque carré allume ou coupe une piste dans une partie. » @ 294,621
+texte « Compris » @ 489,753

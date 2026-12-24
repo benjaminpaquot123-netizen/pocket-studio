@@ -1,0 +1,483 @@
+#0 SIEGE lang=fr device=phone font=100 mode=pro theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=310.5 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 08e5bd9dc0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « Pro » 4.39:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 499
+#1 DOIGT launch_new « Nouveau morceau »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE e2fe7216e0 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 231 1086
+#2 DOIGT start_empty_style « Style du morceau vide : Sans style ▾ »
+#3 ROUTE dialogue:start_empty_style_none | MODE pro | EMPREINTE d6629618a9 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 153 912
+#3 DOIGT start_empty_style_acid_house « Acid house »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 208b6dbe69 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 963
+#4 DOIGT start_empty « Je pars de zéro »
+#5 ROUTE dialogue:mode_step | MODE pro | EMPREINTE f1cf09e982 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 294 933
+#5 DOIGT mode_card_pro « Pro »
+#6 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3a82d33c05 | project=p-d5ea6d83 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 70 942
+#6 DOIGT step_0 « Kick, Pas 1 »
+#7 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 63d1eecf2c | project=p-d5ea6d83 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 325 942
+#7 DOIGT step_4 « Kick, Pas 5 »
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 480c5309d7 | project=p-d5ea6d83 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 381 42
+#8 DOIGT top_scene « Partie en cours : A. Toucher pour change »
+#9 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE d6ab68eb24 | project=p-d5ea6d83 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 272 242
+#9 DOIGT scene_new « Nouvelle partie vide »
+#10 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4552c9cadb | project=p-d5ea6d83 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 197 942
+#10 DOIGT step_2 « Kick, Pas 3 »
+#11 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 7102dad014 | project=p-d5ea6d83 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 54 1158
+#11 DOIGT tab_Structure « Structure »
+#12 ROUTE session/tab_Structure | MODE pro | EMPREINTE b25f0fba02 | project=p-d5ea6d83 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « Ligne du temps » 2.69:1 (needs 3.0:1, 14 sp)
+#12 > touche 230 565
+#12 DOIGT add_part_new_copy « + Nouvelle partie (copie de B) »
+#13 ROUTE session/tab_Structure | MODE pro | EMPREINTE 947de99b1c | project=p-d5ea6d83 no tuto
+#13 SON Son : rien ne joue.
+#13 > glisse 520 450 520 750
+#13 DOIGT rien
+#14 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7e01ab47a5 | project=p-d5ea6d83 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 510 646
+#14 DOIGT part_menu_1
+#14 DIALOGUE 0.5 s
+#15 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE ba81b0e127 | project=p-d5ea6d83 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « Partie 2 · C » over the touchable « Fermer le panneau » (114 x 28 dp)
+#15 LAYOUT OVERLAP « 1 mes. » over the touchable « Fermer le panneau » (46 x 17 dp)
+#15 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#15 LAYOUT OVERLAP « Variation » over the touchable « Fermer le panneau » (61 x 20 dp)
+#15 LAYOUT OVERLAP « Toutes les parties » over the touchable « Fermer le panneau » (122 x 20 dp)
+#15 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer le panneau » (69 x 20 dp)
+#15 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer le panneau » (102 x 40 dp)
+#15 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer le panneau » (101 x 40 dp)
+#15 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer le panneau » (113 x 40 dp)
+#15 LAYOUT OVERLAP « Montée avant · 8 mes. » over the touchable « Fermer le panneau » (112 x 40 dp)
+#15 LAYOUT OVERLAP « Fondu d'entrée » over the touchable « Fermer le panneau » (102 x 20 dp)
+#15 LAYOUT OVERLAP « Fondu de sortie » over the touchable « Fermer le panneau » (106 x 20 dp)
+#15 LAYOUT OVERLAP « Ajouter une fin » over the touchable « Fermer le panneau » (101 x 20 dp)
+#15 LAYOUT OVERLAP « Ajouter un Couplet » over the touchable « Fermer le panneau » (128 x 20 dp)
+#15 LAYOUT OVERLAP « Énergie : 3 » over the touchable « Fermer le panneau » (71 x 20 dp)
+#15 LAYOUT OVERLAP « 1 · nappes » over the touchable « Fermer le panneau » (68 x 20 dp)
+#15 LAYOUT OVERLAP « 2 · + basse » over the touchable « Fermer le panneau » (74 x 20 dp)
+#15 LAYOUT OVERLAP « 3 · + batterie » over the touchable « Fermer le panneau » (85 x 20 dp)
+#15 LAYOUT OVERLAP « 4 · à fond » over the touchable « Fermer le panneau » (64 x 20 dp)
+#15 LAYOUT OVERLAP « Longueur » over the touchable « Fermer le panneau » (65 x 20 dp)
+#15 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (18 x 20 dp)
+#15 LAYOUT OVERLAP « mesures » over the touchable « Fermer le panneau » (52 x 18 dp)
+#15 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (21 x 20 dp)
+#15 LAYOUT OVERLAP « Partie » over the touchable « Fermer le panneau » (39 x 20 dp)
+#15 LAYOUT OVERLAP « Renommer » over the touchable « Fermer le panneau » (74 x 20 dp)
+#15 LAYOUT OVERLAP « Monter » over the touchable « Fermer le panneau » (48 x 20 dp)
+#15 LAYOUT OVERLAP « Descendre » over the touchable « Fermer le panneau » (73 x 20 dp)
+#15 LAYOUT OVERLAP « Dupliquer » over the touchable « Fermer le panneau » (67 x 11 dp)
+#15 LAYOUT OVERLAP « Insérer après » over the touchable « Fermer le panneau » (89 x 11 dp)
+#15 LAYOUT OVERLAP « Retirer » over the touchable « Fermer le panneau » (45 x 11 dp)
+#15 > touche 109 1259
+#15 DOIGT part_duplicate_1 « Dupliquer »
+#15 DIALOGUE 0.2 s
+#16 ROUTE session/tab_Structure | MODE pro | EMPREINTE 767e7340ea | project=p-d5ea6d83 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 116 186
+#16 DOIGT structure_timeline « Ligne du temps »
+#17 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE e05037cae6 | project=p-d5ea6d83 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 210 430
+#17 DOIGT rien
+#18 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 7f6b4fcb77 | project=p-d5ea6d83 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « Mon projet 1 » over « « Batterie » ne joue plus dans « B ». » (94 x 19 dp)
+#18 LAYOUT OVERLAP « Sauvegardé » over « « Batterie » ne joue plus dans « B ». » (73 x 18 dp)
+#18 LAYOUT OVERLAP « Pro » over « « Batterie » ne joue plus dans « B ». » (7 x 20 dp)
+#18 LAYOUT OVERLAP « Mon projet 1 » over the touchable « Fermer » (96 x 19 dp)
+#18 LAYOUT OVERLAP « Sauvegardé » over the touchable « Fermer » (73 x 18 dp)
+#18 LAYOUT OVERLAP « Pro » over the touchable « Fermer » (24 x 20 dp)
+#18 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#18 LAYOUT OVERLAP « « Batterie » ne joue plus dans « B ». » over the touchable « Mode Pro. Toucher pour changer de mode.  » (19 x 40 dp)
+#18 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 20 dp)
+#18 LAYOUT LABEL « done_bar » touchable without text nor description
+#18 > touche 505 42
+#18 DOIGT top_play « Jouer cette partie »
+#19 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 03be52795a | project=p-d5ea6d83 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 191 243
+#19 DOIGT rien
+#19 DIALOGUE 0.3 s
+#20 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e454023d74 | project=p-d5ea6d83 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Partie 1 · B » over the touchable « Fermer le panneau » (108 x 28 dp)
+#20 > touche 509 108
+#20 DOIGT part_sheet_close « Fermer »
+#20 DIALOGUE 0.2 s
+#21 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 03be52795a | project=p-d5ea6d83 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 247 183
+#21 DOIGT structure_parts « Parties »
+#22 ROUTE session/tab_Structure | MODE pro | EMPREINTE a3c01f021d | project=p-d5ea6d83 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 330 731
+#22 DOIGT part_open_0 « B · Partie 2 »
+#22 DIALOGUE 0.3 s
+#23 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE e454023d74 | project=p-d5ea6d83 no tuto
+#23 SON Son : rien ne joue.
+#23 > retour
+#23 RETOUR
+#23 DIALOGUE 0.2 s
+#24 ROUTE session/tab_Structure | MODE pro | EMPREINTE a3c01f021d | project=p-d5ea6d83 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 560 900 560 300
+#24 DOIGT rien
+#25 ROUTE session/tab_Structure | MODE pro | EMPREINTE 19671983ca | project=p-d5ea6d83 no tuto
+#25 SON Son : rien ne joue.
+#25 > glisse 560 900 560 250
+#25 DOIGT rien
+#26 ROUTE session/tab_Structure | MODE pro | EMPREINTE 59992e58db | project=p-d5ea6d83 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 560 900 560 250
+#26 DOIGT rien
+#27 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4788c0c3bb | project=p-d5ea6d83 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 100 592
+#27 DOIGT scene_0 « A »
+#28 ROUTE session/tab_Structure | MODE pro | EMPREINTE fa5fbddd46 | project=p-d5ea6d83 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 358 873
+#28 DOIGT scene_duplicate « Dupliquer la brique A »
+#29 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3b242a1664 | project=p-d5ea6d83 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Nommer » 2.50:1 (needs 4.5:1, 13 sp)
+#29 > touche 229 930
+#29 DOIGT scene_new « Nouvelle brique vide »
+#30 ROUTE session/tab_Structure | MODE pro | EMPREINTE f13f655bb3 | project=p-d5ea6d83 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 487 873
+#30 DOIGT scene_remove « Supprimer E »
+#31 ROUTE session/tab_Structure | MODE pro | EMPREINTE 6b073e9695 | project=p-d5ea6d83 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 358 673
+#31 DOIGT scene_2 « C »
+#32 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7fbf7631e5 | project=p-d5ea6d83 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 174 1158
+#32 DOIGT tab_Sons « Sons »
+#33 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE dd94ad938b | project=p-d5ea6d83 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 453 942
+#33 DOIGT step_6 « Kick, Pas 7 »
+#34 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 575dfa54e8 | project=p-d5ea6d83 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 555 183
+#34 DOIGT track_add «  Piste »
+#35 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 905489caf3 | project=p-d5ea6d83 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 294 295
+#35 DOIGT track_add_acid « Acid 303 »
+#36 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 688c242e49 | project=p-d5ea6d83 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 294 405
+#36 DOIGT acid_generate « Génère-moi un pattern »
+#37 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 3e53f32565 | project=p-d5ea6d83 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT CONTRAST « ↑ » 1.98:1 (needs 4.5:1, 11 sp)
+#37 > touche 381 42
+#37 DOIGT top_scene « Partie en cours : C. Toucher pour change »
+#38 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE f9d9c6de7f | project=p-d5ea6d83 no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 272 168
+#38 DOIGT scene_pick_0 « A »
+#39 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 9e7a3c8517 | project=p-d5ea6d83 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 560 350 560 800
+#39 DOIGT rien
+#40 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 00b78ff094 | project=p-d5ea6d83 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 294 405
+#40 DOIGT acid_generate « Génère-moi un pattern »
+#41 ROUTE acid/tab_Sons | MODE pro | EMPREINTE ce65643979 | project=p-d5ea6d83 no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « ↑↑ » 1.98:1 (needs 4.5:1, 11 sp)
+#41 > touche 381 42
+#41 DOIGT top_scene « Partie en cours : A. Toucher pour change »
+#42 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 17891b81e9 | project=p-d5ea6d83 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 272 384
+#42 DOIGT scene_pick_3 « D »
+#43 ROUTE acid/tab_Sons | MODE pro | EMPREINTE beead6866d | project=p-d5ea6d83 no tuto
+#43 SON Son : rien ne joue.
+#43 > glisse 560 350 560 800
+#43 DOIGT rien
+#44 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f82a97ebc4 | project=p-d5ea6d83 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 294 405
+#44 DOIGT acid_generate « Génère-moi un pattern »
+#45 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 6640599b81 | project=p-d5ea6d83 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 381 42
+#45 DOIGT top_scene « Partie en cours : D. Toucher pour change »
+#46 ROUTE dialogue:scene_menu | MODE pro | EMPREINTE 806c46ed65 | project=p-d5ea6d83 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 272 240
+#46 DOIGT scene_pick_1 « B »
+#47 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 4ccfdac5d7 | project=p-d5ea6d83 no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 560 350 560 800
+#47 DOIGT rien
+#48 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 3d064fda67 | project=p-d5ea6d83 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 294 405
+#48 DOIGT acid_generate « Génère-moi un pattern »
+#49 ROUTE acid/tab_Sons | MODE pro | EMPREINTE e95be58f6e | project=p-d5ea6d83 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 54 1158
+#49 DOIGT tab_Structure « Structure »
+#50 ROUTE session/tab_Structure | MODE pro | EMPREINTE e67f048320 | project=p-d5ea6d83 no tuto
+#50 SON Son : rien ne joue.
+#50 > glisse 560 250 560 930
+#50 DOIGT rien
+#51 ROUTE session/tab_Structure | MODE pro | EMPREINTE bce24606bb | project=p-d5ea6d83 no tuto
+#51 SON Son : rien ne joue.
+#51 > glisse 560 250 560 930
+#51 DOIGT rien
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE ea09a56a18 | project=p-d5ea6d83 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 96 675
+#52 DOIGT add_part_0 « + A »
+#53 ROUTE session/tab_Structure | MODE pro | EMPREINTE 66a669dc5a | project=p-d5ea6d83 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 510 375
+#53 DOIGT part_menu_1
+#53 DIALOGUE 0.3 s
+#54 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 356250290b | project=p-d5ea6d83 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « Revient à plusieurs endroits du morceau (2). Modifier : » over the touchable « Fermer le panneau » (359 x 20 dp)
+#54 LAYOUT OVERLAP « Celle-ci seulement » over the touchable « Fermer le panneau » (71 x 40 dp)
+#54 LAYOUT OVERLAP « Toutes les 2 » over the touchable « Fermer le panneau » (83 x 20 dp)
+#54 > glisse 300 1180 300 700
+#54 DOIGT rien
+#54 DIALOGUE 0.2 s
+#55 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 00f7afeb86 | project=p-d5ea6d83 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT OVERLAP « Dupliquer » over the touchable « Fermer le panneau » (67 x 20 dp)
+#55 LAYOUT OVERLAP « Insérer après » over the touchable « Fermer le panneau » (89 x 20 dp)
+#55 LAYOUT OVERLAP « Retirer » over the touchable « Fermer le panneau » (45 x 20 dp)
+#55 LAYOUT OVERLAP « Ce qui joue » over the touchable « Fermer le panneau » (75 x 20 dp)
+#55 > touche 480 1086
+#55 DOIGT part_remove_1 « Retirer »
+#55 DIALOGUE 0.2 s
+#56 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 50d644701d | project=p-d5ea6d83 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « Retirer la partie du morceau » over the touchable « Fermer le panneau » (188 x 20 dp)
+#56 LAYOUT OVERLAP « Ce qui joue » over the touchable « Fermer le panneau » (75 x 18 dp)
+#56 > touche 294 1173
+#56 DOIGT part_remove_confirm_1 « Retirer la partie du morceau »
+#56 DIALOGUE 0.2 s
+#57 ROUTE session/tab_Structure | MODE pro | EMPREINTE 277653edca | project=p-d5ea6d83 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CUT «  · Pour où : téléphone, streaming ou club ? » ellipsized (« … »)
+#57 > touche 190 909
+#57 DOIGT add_part_new_empty « + Nouvelle partie vide »
+#58 ROUTE session/tab_Structure | MODE pro | EMPREINTE 704039ec53 | project=p-d5ea6d83 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 147 1062
+#58 DOIGT thumb_undo « Annuler la dernière action »
+#59 ROUTE session/tab_Structure | MODE pro | EMPREINTE 53b0b9eae6 | project=p-d5ea6d83 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 237 1062
+#59 DOIGT thumb_redo « Rétablir »
+#60 ROUTE session/tab_Structure | MODE pro | EMPREINTE 704039ec53 | project=p-d5ea6d83 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 147 1062
+#60 DOIGT thumb_undo « Annuler la dernière action »
+#61 ROUTE session/tab_Structure | MODE pro | EMPREINTE 53b0b9eae6 | project=p-d5ea6d83 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 218 114
+#61 DOIGT top_position « B »
+#62 ROUTE dialogue:play_from_menu | MODE pro | EMPREINTE f2727a1166 | project=p-d5ea6d83 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 328 378
+#62 DOIGT play_from_1 « 2 · C »
+#63 ROUTE session/tab_Structure | MODE pro | EMPREINTE c4d8bf74a0 | project=p-d5ea6d83 no tuto
+#63 SON Son : le morceau joue (partie « C »).
+#63 > glisse 560 330 560 900
+#63 DOIGT rien
+#64 ROUTE session/tab_Structure | MODE pro | EMPREINTE ed004aa631 | project=p-d5ea6d83 no tuto
+#64 SON Son : le morceau joue (partie « A »).
+#64 > glisse 560 330 560 700
+#64 DOIGT rien
+#65 ROUTE session/tab_Structure | MODE pro | EMPREINTE 43f7cc15a8 | project=p-d5ea6d83 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 116 186
+#65 DOIGT structure_timeline « Ligne du temps »
+#66 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3f9405dc5c | project=p-d5ea6d83 no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 543 114
+#66 DOIGT help_labels_button « Étiqueter l'écran »
+#66 AIDE help_labels_button
+#67 ROUTE help_labels | MODE pro | EMPREINTE 9c4aa0ef03 | project=p-d5ea6d83 no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT OVERLAP « Tempo » over « Jouer en direct » (35 x 6 dp)
+#67 LAYOUT OVERLAP « Enregistrer » over the touchable « Suivre » (40 x 13 dp)
+#67 LAYOUT OVERLAP « Enregistrer » over the touchable « Boucle » (19 x 13 dp)
+#67 LAYOUT OVERLAP « Mes projets » over the touchable « Mode Pro. Toucher pour changer de mode.  » (37 x 30 dp)
+#67 LAYOUT OVERLAP « Tempo » over the touchable « Jouer depuis une partie » (35 x 4 dp)
+#67 LAYOUT OVERLAP « Changer le son » over the touchable « Son de Batterie Couper le son de Batteri » (40 x 8 dp)
+#67 LAYOUT OVERLAP « Changer le son » over the touchable « Écouter la piste Batterie seule désactiv » (30 x 8 dp)
+#67 LAYOUT OVERLAP « Le Guide : où en est ton morceau » over the touchable « Son de Synthé Couper le son de Synthé ac » (40 x 18 dp)
+#67 LAYOUT OVERLAP « Ordre des parties » over the touchable « Mes projets » (57 x 13 dp)
+#67 LAYOUT OVERLAP « Ordre des parties » over the touchable « Annuler la dernière action » (38 x 13 dp)
+#67 LAYOUT OVERLAP « Tes pistes » over the touchable « Rétablir » (32 x 30 dp)
+#67 LAYOUT OVERLAP « Volumes » over the touchable « Jouer le morceau Jouer le morceau » (47 x 13 dp)
+#67 LAYOUT OVERLAP « Jouer en direct » over the touchable « Tempo : 130 BPM Changer le tempo » (49 x 30 dp)
+#67 LAYOUT OVERLAP « Projets, aide » over the touchable « Partager mon morceau » (41 x 30 dp)
+#67 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « Ouvrir le Guide replié » (139 x 9 dp)
+#67 LAYOUT OVERLAP « 🐞 Signaler un bug » over the touchable « Ouvrir le Guide replié » (108 x 9 dp)
+#67 > touche 169 968
+#67 DOIGT help_labels_hide « Masquer les étiquettes »
+#67 AIDE help_labels_hide
+#68 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3f9405dc5c | project=p-d5ea6d83 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 381 285
+#68 DOIGT rien
+#69 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 588aa770f1 | project=p-d5ea6d83 no tuto
+#69 SON Son : le morceau joue (partie « A »).
+#69 > touche 247 183
+#69 DOIGT structure_parts « Parties »
+#70 ROUTE session/tab_Structure | MODE pro | EMPREINTE 43f7cc15a8 | project=p-d5ea6d83 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 245 279
+#70 DOIGT help_Morceau « Qu'est-ce que « Morceau » ? »
+#70 AIDE help_Morceau
+#71 ROUTE dialogue:« Morceau » | MODE pro | EMPREINTE df16e3e8b3 | project=p-d5ea6d83 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 489 753
+#71 DOIGT #10828 « Compris »
+#72 ROUTE session/tab_Structure | MODE pro | EMPREINTE 43f7cc15a8 | project=p-d5ea6d83 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 414 1158
+#72 DOIGT tab_Live « Live »
+#73 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE dc6244baba | project=p-d5ea6d83 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « Nouvelle version » 3.75:1 (needs 4.5:1, 13 sp)
+#73 LAYOUT CONTRAST « G » 1.25:1 (needs 3.0:1, 16 sp)
+#73 > touche 42 49
+#73 DOIGT live_back
+#74 ROUTE session/tab_Structure | MODE pro | EMPREINTE 43f7cc15a8 | project=p-d5ea6d83 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 78 899
+#74 DOIGT part_play_1
+#75 ROUTE session/tab_Structure | MODE pro | EMPREINTE be1c12cb5d | project=p-d5ea6d83 no tuto
+#75 SON Son : le morceau joue (partie « C »).
+#75 LAYOUT CONTRAST « × 1 » 2.18:1 (needs 4.5:1, 14 sp)
+#75 > touche 116 186
+#75 DOIGT structure_timeline « Ligne du temps »
+#76 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 588aa770f1 | project=p-d5ea6d83 no tuto
+#76 SON Son : le morceau joue (partie « A »).
+#76 > touche 552 183
+#76 DOIGT timeline_expand
+#77 ROUTE timeline_screen | MODE pro | EMPREINTE 21691544c8 | project=p-d5ea6d83 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 403 123
+#77 DOIGT timeline_help
+#78 ROUTE dialogue:timeline_help_text | MODE pro | EMPREINTE f53ece92f5 | project=p-d5ea6d83 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « • Appui long sur un drapeau de partie : sa feuille (Fill, Break, Montée…). » 2.10:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « • Appui long sur une case : l'ouvrir, changer de partie, répéter, couper, dupliquer. » 2.19:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « • Appui long puis glisser : sur un drapeau, déplacer la partie ; sur les mesures, boucler. » 4.40:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « • Deux doigts : zoomer. Un doigt qui fait défiler arrête « Suivre », Lecture le remet. » 3.30:1 (needs 4.5:1, 14 sp)
+#78 > touche 489 970
+#78 DOIGT #11768 « Compris »
+#79 ROUTE timeline_screen | MODE pro | EMPREINTE 21691544c8 | project=p-d5ea6d83 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 335 285
+#79 DOIGT rien
+#80 ROUTE timeline_screen | MODE pro | EMPREINTE 38ec4f66fa | project=p-d5ea6d83 no tuto
+#80 SON Son : le morceau joue (partie « A »).
+#80 > touche 215 285
+#80 DOIGT rien
+#81 ROUTE timeline_screen | MODE pro | EMPREINTE 2dafca2eea | project=p-d5ea6d83 no tuto
+#81 SON Son : le morceau joue (partie « B »).
+#81 > touche 42 42
+#81 DOIGT timeline_back
+#82 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE d2c688f986 | project=p-d5ea6d83 no tuto
+#82 SON Son : le morceau joue (partie « C »).
+#82 > touche 534 1062
+#82 DOIGT thumb_share « Partager mon morceau »
+#82 DIALOGUE 0.3 s
+#83 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE b9cf137c12 | project=p-d5ea6d83 no tuto
+#83 SON Son : le morceau joue (partie « A »).
+#83 LAYOUT OVERLAP « Prêt à partager ? » over the touchable « Fermer le panneau » (174 x 28 dp)
+#83 LAYOUT OVERLAP « ↓ La suite » over the touchable « Fermer le panneau » (52 x 17 dp)
+#83 LAYOUT OVERLAP « Nom » over the touchable « Fermer le panneau » (28 x 18 dp)
+#83 LAYOUT OVERLAP « 0:06 » over the touchable « Fermer le panneau » (48 x 27 dp)
+#83 LAYOUT OVERLAP « 3 parties » over the touchable « Fermer le panneau » (58 x 20 dp)
+#83 LAYOUT OVERLAP « Entendu jusqu'ici : le fichier peut avoir un autre volume. » over the touchable « Fermer le panneau » (198 x 36 dp)
+#83 LAYOUT OVERLAP « détails » over the touchable « Fermer le panneau » (35 x 9 dp)
+#83 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#83 LAYOUT OVERLAP «  Arrêter » over the touchable « Fermer le panneau » (50 x 20 dp)
+#83 LAYOUT OVERLAP « Le morceau garde son nom « Mon projet 1 ». » over the touchable « Fermer le panneau » (267 x 18 dp)
+#83 LAYOUT OVERLAP « Volume visé » over the touchable « Fermer le panneau » (79 x 20 dp)
+#83 LAYOUT OVERLAP « Streaming » over the touchable « Fermer le panneau » (70 x 20 dp)
+#83 LAYOUT OVERLAP « Club » over the touchable « Fermer le panneau » (32 x 20 dp)
+#83 LAYOUT OVERLAP « Auto (style) » over the touchable « Fermer le panneau » (80 x 20 dp)
+#83 LAYOUT OVERLAP « Désactivée » over the touchable « Fermer le panneau » (75 x 20 dp)
+#83 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Fermer le panneau » (304 x 40 dp)
+#83 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer le panneau » (166 x 20 dp)
+#83 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer le panneau » (137 x 20 dp)
+#83 LAYOUT OVERLAP « WAV · qualité max » over the touchable « Fermer le panneau » (123 x 20 dp)
+#83 LAYOUT OVERLAP «   Partager » over the touchable « Fermer le panneau » (76 x 24 dp)
+#83 LAYOUT OVERLAP « Mes fichiers » over the touchable « Fermer le panneau » (83 x 20 dp)
+#83 LAYOUT OVERLAP « Retrouver et partager : M4A, WAV, vidéo, .zip » over the touchable « Fermer le panneau » (205 x 36 dp)
+#83 > retour
+#83 RETOUR
+#83 DIALOGUE 0.2 s
+#84 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3f9405dc5c | project=p-d5ea6d83 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 534 1062
+#84 DOIGT thumb_share « Partager mon morceau »
+#84 DIALOGUE 0.3 s
+#85 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 240ab01cdf | project=p-d5ea6d83 no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « Volume : −13,5, comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube) » over the touchable « Fermer le panneau » (210 x 54 dp)
+#85 LAYOUT OVERLAP «  Écouter » over the touchable « Fermer le panneau » (56 x 20 dp)
+#85 > touche 294 1116
+#85 DOIGT share_go «   Partager »
+#85 DIALOGUE 0.3 s
+#86 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 969dc3006d | project=p-d5ea6d83 no tuto
+#86 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#86 > attends 5
+#86 PARTAGE Mon-morceau-20261224-051928.m4a
+#86 DIALOGUE 1.5 s
+#87 ROUTE dialogue:« Partager mon morceau · Mon-mor » | MODE pro | EMPREINTE 918e3104ee | project=p-d5ea6d83 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 294 831
+#87 DOIGT vue « Files »
+#87 DIALOGUE 0.3 s
+#88 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE a940410eb0 | project=p-d5ea6d83 no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « Voir mes fichiers » 2.82:1 (needs 4.5:1, 14 sp)
+#88 > touche 508 772
+#88 DOIGT share_bilan_ok « OK »
+#88 DIALOGUE 0.2 s
+#89 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 3f9405dc5c | project=p-d5ea6d83 no tuto
+#89 SON Son : rien ne joue.
+#89 > fin
+#89 BENCH-VERDICT ok where=seat.fin
+#89 FIN : fin

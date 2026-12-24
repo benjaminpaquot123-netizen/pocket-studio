@@ -1,0 +1,2 @@
+Son : le morceau joue (partie « C ») ; avec la voix seule de « Ma chanson préférée ».
+Un petit message s'affiche quelques secondes en bas de l'écran : « Ton morceau garde son tempo (122 BPM) : la chanson s'y cale, sans changer de hauteur. ».

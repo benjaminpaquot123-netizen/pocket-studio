@@ -1,0 +1,8 @@
+Écran 80 (616x1371)
+texte « Mes fichiers » @ 143,523
+texte « Les sons sont dans Musique › BenStudio, les vidéos dans Films › BenStudio, les .zip dans Documents › BenStudio, sur cet appareil. Les plus récents d'abord. » @ 308,611
+texte « House-morceau-20261224- 051439.m4a » @ 176,700
+icône ▶ @ 419,713
+texte « Partager » @ 517,713
+texte « 24 déc. 2026 05:15 · 34,6 Mo » @ 169,743
+texte « Fermer » @ 525,835

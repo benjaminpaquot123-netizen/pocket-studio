@@ -1,0 +1,49 @@
+Écran 70 (616x1371)
+icône (dossier ouvert) ✓ « House Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 122  Tempo » @ 83,114
+icône « Drop mesure 37/96 » ▾ @ 262,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Remix » @ 252,180
+texte « La chanson (120 BPM) se cale sur le tempo de ton morceau (122 BPM), sans changer de hauteur. » [coupé] @ 228,228
+texte « Caler au tempo » @ 500,236
+texte « La chanson entre à la mesure 1, au début de « Intro 2 ». » @ 308,290
+texte « Glisse la chanson sur ton morceau, ou place-la au début de : » @ 308,455
+bouton « Début » [sélectionné] @ 97,530
+bouton « Intro » @ 209,530
+bouton « Groove » @ 328,530
+bouton « Montée » @ 462,530
+bouton « Montée 2 » [coupé] @ 554,530
+icône − [désactivé] @ 466,614
+icône + @ 538,614
+texte « Une mesure plus tôt ou plus tard » @ 236,614
+texte « Partir de la mesure 1 de la chanson » @ 236,698
+icône − [désactivé] @ 466,698
+icône + @ 538,698
+texte « Vers le pad : » @ 99,782
+bouton « 1 mes. » [sélectionné] @ 222,782
+bouton « 2 mes. » @ 347,782
+bouton « 4 mes. » @ 474,782
+texte « → Pad » [coupé] @ 406,848
+texte « → Live » [coupé] @ 521,848
+texte « Voix » [coupé] @ 206,856
+bouton + «  Choisir une chanson » @ 308,909
+bouton ✂ «  Découper la chanson » @ 308,996
+bouton (boussole) « Guide  · Le kick (le « boum ») 26 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 122 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

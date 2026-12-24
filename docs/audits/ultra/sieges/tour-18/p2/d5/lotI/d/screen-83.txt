@@ -1,0 +1,28 @@
+Écran 83 (588x1278)
+dessin @ 294,59
+icône ✕ @ 522,131
+texte « Prêt à partager ? » @ 161,131
+bouton « ↓ La suite » @ 415,131
+champ « Nom » contenu « Mon morceau » @ 294,234
+icône ✕ @ 522,241
+texte « 0:06 » @ 66,321
+texte « 3 parties » @ 161,326
+texte « Volume : −13,2, comme la musique en streaming (−14 LUFS, le niveau de Spotify et YouTube) » @ 200,381
+bouton ■ «  Arrêter » @ 470,410
+texte « Entendu jusqu'ici : le fichier peut avoir un autre volume. » @ 200,449
+texte « détails » @ 284,498
+bouton « ? » @ 348,497
+interrupteur « Le morceau garde son nom « Mon projet 1 ». » [non coché] @ 294,573
+bouton « Streaming » @ 235,663
+bouton « Club » @ 369,663
+texte « Volume visé » @ 89,663
+bouton « Auto (style) » @ 114,744
+bouton « Désactivée » [sélectionné] @ 289,744
+bouton « ? » @ 400,744
+texte (rond coché) « Tout est prêt : aucun solo oublié, aucune piste coupée. » @ 294,828
+bouton (clap de cinéma) «   Vidéo pour les réseaux · 30 s » @ 294,912
+bouton « M4A · pour partager » [sélectionné] @ 157,1020
+bouton « WAV · qualité max » @ 414,1020
+bouton (trois points reliés) «   Partager » @ 294,1116
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 272,1227
+bouton « ? » @ 536,1227

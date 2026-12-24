@@ -1,0 +1,19 @@
+Écran 87 (616x1371)
+icône ← @ 54,48
+texte « Nouveau morceau » @ 344,48
+image ♪ @ 0,0
+bouton (éclair) « Techno 10 styles » ⌄ [coupé, état « fermé »] @ 308,112
+bouton (disque) « House 9 styles » ⌄ [état « fermé »] @ 308,183
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « fermé »] @ 308,279
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « fermé »] @ 308,375
+bouton ♪ « Autres 4 styles » ⌄ [état « fermé »] @ 308,471
+bouton (barres de son) « Rythme de départ Un rythme et une ligne d'acide prêts à tourner. » → @ 308,588
+titre « ÉCOUTER UNE DÉMO » @ 142,693
+bouton « Acid house 126 BPM, deux briques et un morceau : batterie 4/4 et ligne acide qui monte. » → @ 308,774
+bouton ▶ @ 69,774
+bouton « Funk en Sol mineur 111 BPM, groove funky, accords au synthé et Acid 303 douce. » → @ 308,900
+bouton ▶ @ 69,900
+bouton « Chill 88 BPM, rythme posé et piano électrique sur une progression mélancolique. » → @ 308,1026
+bouton ▶ @ 69,1026
+bouton (disque) « Extraire la voix d'une chanson L'appli sépare une chanson en batterie, basse, voix et le reste : rejoue-la à ta façon. » → @ 308,1158
+bouton (dossier ouvert) « Importer un morceau (.zip) Un morceau envoyé depuis un autre téléphone. » → @ 308,1296

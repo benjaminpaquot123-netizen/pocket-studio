@@ -1,0 +1,40 @@
+Écran 74 (616x1371)
+icône (dossier ouvert) ✓ « House Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 122  Tempo » @ 83,114
+icône « Drop 2 mesure 41/96 » ▾ @ 262,114
+bouton « ? » @ 571,114
+icône ← «  Mon morceau » @ 111,180
+texte « Remix » @ 252,180
+titre « SÉPARER UNE CHANSON » @ 214,302
+bouton « ? » @ 364,302
+texte « 7 minutes au maximum. Les 3 dernières chansons séparées sont gardées, et celles qu'un de tes morceaux utilise. » @ 308,376
+titre « Ma chanson préférée » @ 174,506
+icône (poubelle) @ 538,519
+texte « 0:40 · 120 BPM · La mineur » @ 163,537
+texte « L'atelier · 28 bouts › » @ 308,603
+bouton ▶ «  Écouter » @ 138,687
+texte « Allume ou coupe chaque piste, même en pleine lecture. » @ 410,687
+bouton « Batterie » [état « À l'arrêt »] @ 105,777
+bouton « Basse » [état « À l'arrêt »] @ 241,777
+bouton « Reste » [état « À l'arrêt »] @ 376,777
+bouton « Voix » [état « À l'arrêt »] @ 511,777
+bouton + «  Choisir une chanson » @ 308,909
+bouton ✂ «  Découper la chanson » @ 308,996
+bouton (boussole) « Guide  · Le kick (le « boum ») 26 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 122 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

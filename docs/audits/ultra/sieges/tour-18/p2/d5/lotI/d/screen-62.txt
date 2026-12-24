@@ -1,0 +1,6 @@
+Écran 62 (588x1278)
+texte « Jouer depuis… » @ 244,177
+icône ▶ « Tout le morceau, du début » @ 328,234
+texte « 1 · B » @ 328,306
+texte « 2 · C » @ 328,378
+texte « 3 · A » @ 328,450

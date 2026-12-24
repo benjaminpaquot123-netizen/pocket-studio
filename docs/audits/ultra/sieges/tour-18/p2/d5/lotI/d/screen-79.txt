@@ -1,0 +1,34 @@
+Écran 79 (588x1278)
+icône ← @ 42,42
+bouton ▶ @ 114,42
+texte « 0:00 / 0:05 » @ 223,29
+texte « 3 mesures » @ 213,56
+icône ↶ @ 402,42
+icône ↷ @ 474,42
+icône (quatre coins) @ 546,42
+bouton » « Suivre » [sélectionné] @ 72,123
+bouton (flèches en boucle) « Boucle » @ 214,123
+icône ⇕ @ 325,123
+icône (? dans un rond) @ 403,123
+bouton « 130  BPM » @ 73,192
+texte « B départ mes. 1/3 » [désactivé] @ 236,192
+texte « Parties » @ 53,245
+texte « Mesures » @ 60,285
+dessin @ 381,262
+texte « Batterie » @ 66,374
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,431
+bouton (casque) [état « désactivé »] @ 125,431
+texte « Acid 303 » @ 72,572
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,629
+bouton (casque) [état « désactivé »] @ 125,629
+texte « Synthé » @ 62,770
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 56,827
+bouton (casque) [état « désactivé »] @ 125,827
+dessin « Ligne du temps : 3 parties, 3 pistes » @ 381,600
+icône (loupe +) @ 534,1017
+icône (loupe −) @ 534,1089
+icône (flèches vers les coins) [sélectionné] @ 534,1161
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

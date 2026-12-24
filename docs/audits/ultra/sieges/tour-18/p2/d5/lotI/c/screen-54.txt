@@ -1,0 +1,4 @@
+Écran 54 (616x1371)
+texte « Remix » @ 90,514
+texte « L'appli sépare une chanson en 4 pistes (batterie, basse, voix, le reste). Sous la chanson, « Découper ce que je veux » (dans la bibliothèque, sous « Tes chansons séparées », c'est Découper « … ») : choisis des bouts et mets-les sur tes pads, ton Live ou une piste. Ou joue des passages dans les cases Remix du Live. » @ 308,667
+texte « Compris » @ 517,844

@@ -1,0 +1,6 @@
+Écran 91 (616x1371)
+texte « Modo de esta canción » @ 252,262
+texte « Tu canción no cambia: solo cambian las pantallas y las palabras. Guarda el modo elegido. » @ 308,376
+bouton « Simple Para empezar: 5 pestañas, botones grandes y palabras de todos los días. » @ 308,608
+bouton « Pro Ahora mismo Para ir más lejos: todas las herramientas, estructura, sonidos, mezcla y directo. » @ 308,917
+texte « Cerrar » @ 505,1111

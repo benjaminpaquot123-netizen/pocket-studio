@@ -1,0 +1,6 @@
+Écran 21 (616x1371)
+texte « 1 compás » @ 313,808
+texte « 2 compases » @ 313,880
+texte « 4 compases » @ 313,952
+texte « 8 compases » @ 313,1024
+texte « 16 compases » @ 313,1096

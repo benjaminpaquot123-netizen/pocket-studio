@@ -118,7 +118,7 @@ class T1805MixTest {
     /** V2-127: a song's 32 bars over two windows of 16: a finger just left of bar 6's handle still takes bar 6's point. */
     @Test
     fun v2_127_aDoubleTouchBesideASongPointTakesItAway() {
-        card(songLane(5 to 0.5f, 12 to 0.5f))
+        card(songLane(5 to 0.5f, 12 to 0.5f), songBars = 16)
         doubleTouch(songTag(), { w -> w * 4.8f / 16f }, 0.5f)
         assertEquals(listOf(12), songPoints())
     }
@@ -126,7 +126,7 @@ class T1805MixTest {
     /** On the right of the handle: the same point. */
     @Test
     fun v2_127_aDoubleTouchRightOfASongPointTakesItAway() {
-        card(songLane(5 to 0.5f, 12 to 0.5f))
+        card(songLane(5 to 0.5f, 12 to 0.5f), songBars = 16)
         doubleTouch(songTag(), { w -> w * 5.2f / 16f }, 0.5f)
         assertEquals(listOf(12), songPoints())
     }
@@ -134,7 +134,7 @@ class T1805MixTest {
     /** Two neighbours: the one under the finger goes, not the one of the cell. */
     @Test
     fun v2_127_ofTwoNeighboursTheOneUnderTheFingerGoes() {
-        card(songLane(4 to 0.9f, 5 to 0.2f))
+        card(songLane(4 to 0.9f, 5 to 0.2f), songBars = 16)
         doubleTouch(songTag(), { w -> w * 4.9f / 16f }, 0.8f)
         assertEquals(listOf(4), songPoints())
     }
@@ -158,7 +158,7 @@ class T1805MixTest {
     /** Far from every point: nothing goes. */
     @Test
     fun v2_127_aDoubleTouchFarFromEveryPointTakesNothing() {
-        card(songLane(2 to 0.5f, 14 to 0.5f))
+        card(songLane(2 to 0.5f, 14 to 0.5f), songBars = 16)
         doubleTouch(songTag(), { w -> w * 8f / 16f }, 0.5f)
         assertEquals(listOf(2, 14), songPoints())
     }
@@ -168,6 +168,13 @@ class T1805MixTest {
     fun v2_115_theRecordingCardSaysTheVolumeWantsTheWholeSong() {
         card(AutomationLane(target), recording = true)
         said("volume", "tout le morceau")
+    }
+
+    /** Without a song a volume records on the loop as any setting: nothing to warn of. */
+    @Test
+    fun v2_115_withoutASongNothingIsAskedOfTheVolume() {
+        card(AutomationLane(target), recording = true, songBars = 0)
+        assertTrue(texts().none { "tout le morceau" in it })
     }
 
     private fun window() = texts().single { it.startsWith("mes. ") }

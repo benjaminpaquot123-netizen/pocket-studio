@@ -399,6 +399,9 @@ private val ZOOMS = listOf(1, 2, 4, 8)
 /** The curve's height, and the width of its value scale. */
 private val CURVE_HEIGHT = 136.dp
 
+/** How far from a point a double touch still means it (half of a 48 dp target). */
+private val POINT_REACH = 24.dp
+
 /** F127: how far under the curve a finger still draws (and the page does not scroll). */
 private val CURVE_EDGE = 14.dp
 private val AXIS_WIDTH = 56.dp
@@ -437,7 +440,9 @@ fun AutomationCard(
             )
         }
         Text(
-            if (ui.recording) tr("Lance la lecture et bouge un réglage : il s'enregistre pas à pas sur la boucle.")
+            // V2-115: with a song, a volume's curve is the song's and is refused in a loop (DECISIONS): said before it is moved.
+            if (ui.recording) tr("Lance la lecture et bouge un réglage : il s'enregistre pas à pas sur la boucle.") +
+                (if (ui.songBars > 0) " " + tr("Un volume, lui, s'enregistre en écoutant tout le morceau.") else "")
             else tr("Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches)."),
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
@@ -634,10 +639,14 @@ internal fun LaneBlock(
         var start by rememberSaveable(i, song) { mutableIntStateOf(0) }
         val visible = (count + zoom - 1) / zoom
         val first = start.coerceIn(0, (count - visible).coerceAtLeast(0))
+        // V2-128: moved by hand while playing, the window stays there until the music stops (or the whole curve shows).
+        var heldByHand by rememberSaveable(i, song) { mutableStateOf(false) }
         // Zoomed in while playing: the window follows the playhead.
         LaunchedEffect(zoom, count, visible) {
-            if (zoom > 1) snapshotFlow { playhead() }.collect { pos ->
-                if (pos >= 0 && (pos < start || pos >= start + visible)) start = (pos.toInt() / visible * visible).coerceIn(0, (count - visible).coerceAtLeast(0))
+            if (zoom == 1) heldByHand = false
+            else snapshotFlow { playhead() }.collect { pos ->
+                if (pos < 0) heldByHand = false
+                else if (!heldByHand && (pos < start || pos >= start + visible)) start = (pos.toInt() / visible * visible).coerceIn(0, (count - visible).coerceAtLeast(0))
             }
         }
         LaneTools(
@@ -647,7 +656,10 @@ internal fun LaneBlock(
                 zoom = z
             },
             canMove = zoom > 1, first = first, visible = visible, count = count, song = song, perBar = perBar,
-            move = { dir -> start = (first + dir * maxOf(1, visible / 2)).coerceIn(0, (count - visible).coerceAtLeast(0)) },
+            move = { dir ->
+                if (playhead() >= 0) heldByHand = true
+                start = (first + dir * maxOf(1, visible / 2)).coerceIn(0, (count - visible).coerceAtLeast(0))
+            },
             smooth = {
                 actions.edit(i, null) { l, p -> if (l.mode == AutomationLane.SONG) l.withSongSmoothed() else l.withStepsSmoothed(p.scene) }
             },
@@ -927,6 +939,21 @@ private fun CurveEditor(
     val leadPx = if (lead != null) with(androidx.compose.ui.platform.LocalDensity.current) { AXIS_WIDTH.toPx() } else 0f
     fun unitAt(x: Float, w: Float) = (from + ((x - leadPx).coerceAtLeast(0f) / (w - leadPx).coerceAtLeast(1f) * shown).toInt()).coerceIn(0, total - 1)
     fun valueAt(y: Float, h: Float) = (1f - y / h).coerceIn(0f, 1f)
+    val set by rememberUpdatedState(values)
+    val onSong by rememberUpdatedState(song)
+    // V2-127: the point a double touch takes away: a song's by its handle, drawn on the left edge of its bar; else the
+    // nearest in width, its own cell first. None within a fingertip: null.
+    fun pointAt(o: Offset, w: Float, h: Float, reach: Float): Int? {
+        val cell = (w - leadPx).coerceAtLeast(1f) / shown
+        val x = o.x - leadPx
+        val near = (from until minOf(from + shown, total)).filter { set.getOrNull(it) != null }
+        fun left(u: Int) = (u - from) * cell
+        if (onSong) near.map { it to kotlin.math.hypot(x - left(it), o.y - (1f - set[it]!!) * h) }.minByOrNull { it.second }?.let { if (it.second <= reach) return it.first }
+        val own = unitAt(o.x, w)
+        if (own in near) return own
+        fun away(u: Int) = if (onSong) kotlin.math.abs(x - left(u)) else maxOf(left(u) - x, x - left(u) - cell, 0f)
+        return near.minByOrNull { away(it) }?.takeIf { away(it) <= reach }
+    }
     fun finish(a: Pair<Int, Float>, b: Pair<Int, Float>) {
         if (zoning) zone(minOf(a.first, b.first), maxOf(a.first, b.first), b.second) else ramp(a.first, a.second, b.first, b.second)
     }
@@ -946,7 +973,7 @@ private fun CurveEditor(
                 } else {
                     detectTapGestures(
                         onTap = { o -> point(unitAt(o.x, size.width.toFloat()), valueAt(o.y, CURVE_HEIGHT.toPx())) },
-                        onDoubleTap = { o -> point(unitAt(o.x, size.width.toFloat()), null) },
+                        onDoubleTap = { o -> pointAt(o, size.width.toFloat(), CURVE_HEIGHT.toPx(), POINT_REACH.toPx())?.let { point(it, null) } },
                     )
                 }
             }

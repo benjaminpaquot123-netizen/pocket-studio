@@ -326,10 +326,11 @@ private fun PadsHeader(ui: LivePadsUi, actions: LivePadsActions) {
         Modifier.fillMaxWidth().padding(start = 16.dp, end = 10.dp, top = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
+        // C18T-36 (C18-langues-08): whole down to « changer », at 130 % too.
+        WholeWordsText(
             ui.busy ?: tr("Touche : jouer · appui long : changer"),
             Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
-            color = if (ui.busy != null) Neon.Amber else Neon.TextSecondary, maxLines = 2,
+            color = if (ui.busy != null) Neon.Amber else Neon.TextSecondary, maxLines = 3,
         )
         val shape = RoundedCornerShape(14.dp)
         Row(
@@ -387,9 +388,10 @@ private fun StageBar(
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
     val wide = maxWidth >= 600.dp
     Row(
-        Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 6.dp),
+        Modifier.fillMaxWidth().height(64.dp).padding(horizontal = if (wide) 6.dp else 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        // C18T-36 (C18-langues-07): on a phone the room goes to « Tout couper », not to the gaps (REC's time is wide).
+        horizontalArrangement = Arrangement.spacedBy(if (wide) 6.dp else 2.dp),
     ) {
         IconButton(onClick = close, modifier = Modifier.testTag("live_pads_full_close")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Quitter le plein écran"))
@@ -700,10 +702,11 @@ private fun PadFace(clip: LiveClip?, state: Int, color: Color, big: Boolean) {
             modifier = Modifier.size(if (big) 30.dp else 22.dp),
         )
         WholeWordsText(
-            name, Modifier.padding(top = 4.dp), color = ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+            // The line under it takes its room first (C18T-36, C18-langues-09).
+            name, Modifier.weight(1f, fill = false).padding(top = 4.dp), color = ink, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleMedium.copy(fontSize = if (big) 22.sp else 16.sp, lineHeight = if (big) 25.sp else 18.sp), maxLines = 2,
         )
-        Text(
+        com.pocketstudio.ui.FitText(
             when {
                 state == 1 -> tr("en attente")
                 clip.oneShot -> tr("une fois")

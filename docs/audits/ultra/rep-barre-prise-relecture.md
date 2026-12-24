@@ -1,6 +1,6 @@
 # Relecture neuve du lot REP-BARRE-PRISE
 
-relu : d9327978de4f5fba7930543789f1e4444d14d3d2
+relu : 15657631a52e2cc71fc401285238c8e80701714c
 
 Base de comparaison : `5ae50180`. Lecture du code et des captures laissées par l'équipe ; aucun test lancé par le relecteur.
 « RecordBar.kt » = `app/src/main/java/com/pocketstudio/app/record/RecordBar.kt`. « Le test » = `app/src/test/java/com/pocketstudio/app/record/RepBarrePriseTest.kt`.
@@ -42,5 +42,19 @@ Aucun bloquant, aucun grave.
 - Le téléphone couché et la tablette à 150 % et plus : lus dans le code, sans capture ni test de ce lot.
 - Police du téléphone à 200 % et zoom de l'appli à 130 % en même temps : non essayé par le test.
 - TalkBack et un vrai téléphone.
+
+## Mise à jour du 2026-12-23 : ce qui a bougé depuis `d9327978`
+
+Autre relecteur neuf, par lecture ; aucun test lancé. Deux commits (`789fa451`, `15657631`), qui ne changent que le rapport et cette relecture : aucun fichier de code ni de test n'a bougé. Les constats ci-dessus restent valables ; le rapport dit maintenant lui-même les constats 1 à 4.
+
+Vérifié dans le rapport, contre le code et les tests de la branche :
+
+- Les ajouts à « À savoir » sont exacts : `RepBarrePriseTest` prend sa première position au décompte et n'affiche le compteur que dans la barre seule, avec un texte fixe ; le compteur n'est lu qu'à l'arrivée de la barre (`RecordBar.kt`), donc un nom de partie très long peut encore la faire grandir. Les 17 dp sont bien donnés comme un calcul du relecteur, non joué.
+- Garde transverse : 48 classes étiquetées dans la branche, comme annoncé ; le rouge `I18nCatalogTest#noTranslationIsLeftUnused` et ses 7 clés orphelines sont déjà dans le rapport de C18T-10, et ce lot ne touche aucun texte.
+- Self-test joué sur `789fa451` : même code d'appli que la tête, c'est vrai.
+- Les 2 lignes « chemin: » existent, avec @Test et sans @Ignore ; chaque filtre de « tests: » trouve au moins une classe. `rapport-zone.py` accepte le rapport, avec et sans `--corrections`.
+- « fichiers: » : les quatre fichiers du lot depuis `5ae50180`, ni plus ni moins.
+
+Aucun constat neuf. Le défaut 1 reste bloqué et son test rouge, le rapport le dit. Pas vérifié : les résultats de tests annoncés, repris de l'équipe.
 
 Verdict : 0 bloquant, 0 grave

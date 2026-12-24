@@ -173,6 +173,7 @@ internal fun RhythmViewModel.onLaunched(slot: Int, scene: Int, step: Int) {
     // « ■ Tout » (4A): its last block stopped on the line, the transport stops there too.
     if (stopAllArmed && !g.hasPending) {
         stopAllArmed = false
+        if (_take.value.running) return  // V1-112: the music is cut, the take goes on (« ■ Fin » ends it)
         AppLog.add("■ Tout : tout est arrêté, la lecture aussi")
         toggleTransport(songStep = aloneSongStep())
     }

@@ -59,9 +59,22 @@ class RemixStemEditsJourneyTest {
         }
         override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
         override fun exportDestroy(target: Long) = Unit
+        // The song's files are read (an unreadable one is refused by the export, C18T-21).
+        override fun stemsLoad(paths: Array<String>): Long = 7L
+        override fun stemsFrames(handle: Long): Long = 48_000L * 64
+        override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray = FloatArray(buckets) { 0.2f }
+        override fun stemsRelease(handle: Long): Boolean = true
     }
 
     private val sink = Sink()
+
+    /** The separated song [id] on the phone, as the separation leaves it. */
+    private fun songOnThePhone(id: String, seconds: Double) {
+        val dir = StemStore.dirFor(app, id)
+        dir.mkdirs()
+        listOf("drums", "bass", "other", "vocals").forEach { File(dir, "$it.wav").writeBytes(ByteArray(44)) }
+        StemStore.commit(dir, id, seconds, SongInfo(bpm = 120.0, firstBeat = 0.0, root = 9, minor = true))
+    }
 
     @After
     fun tearDown() {
@@ -89,6 +102,7 @@ class RemixStemEditsJourneyTest {
     @Test
     fun cutMovedFadedSavedReopenedAndExportedTheSame() {
         val id = "remix-edits-${System.nanoTime()}"
+        songOnThePhone("boys", 64.0)
         // « Boys » put in an empty project: 64 s at 120 BPM, one part of 32 bars on brique A.
         store.save(id, Project(name = id, tempoBpm = 120.0, remix = Remix("boys", "Boys", songBpm = 120.0, seconds = 64.0)))
         val vm = open(id)

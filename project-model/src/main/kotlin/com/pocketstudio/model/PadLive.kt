@@ -66,12 +66,21 @@ data class PadLiveSet(
  * Lot B3: one pad of a Live take as it sounded ([LivePadTake.Span]), kept with the project for
  * « Pistes séparées ». [until] < 0: a hit, its whole sound once.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
-data class PadSpanRecord(val pad: Int, val from: Double, val until: Double, val velocity: Float = 1f) {
-    fun span(): LivePadTake.Span = LivePadTake.Span(pad, from, if (until < 0) Double.POSITIVE_INFINITY else until, oneShot = until < 0, velocity = velocity)
+data class PadSpanRecord(
+    val pad: Int,
+    val from: Double,
+    val until: Double,
+    val velocity: Float = 1f,
+    /** A one-shot cut at [until] (its group's next hit); one that rang to its end has no [until] (-1). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val shot: Boolean = false,
+) {
+    fun span(): LivePadTake.Span =
+        LivePadTake.Span(pad, from, if (until < 0) Double.POSITIVE_INFINITY else until, oneShot = until < 0 || shot, velocity = velocity)
 
     companion object {
-        fun of(s: LivePadTake.Span) = PadSpanRecord(s.pad, s.from, if (s.oneShot || !s.until.isFinite()) -1.0 else s.until, s.velocity)
+        fun of(s: LivePadTake.Span) = PadSpanRecord(s.pad, s.from, if (s.until.isFinite()) s.until else -1.0, s.velocity, shot = s.oneShot && s.until.isFinite())
     }
 }
 
@@ -93,7 +102,7 @@ data class PadTakeRecord(
     val pads: List<Int> get() = spans.map { it.pad }.distinct().sorted()
 
     /** The clips as a list by pad index (what [com.pocketstudio.model.LivePadTake] and the bounce read). */
-    fun clipList(): List<LiveClip?> = List(LivePads.ALL) { clips[it] }
+    fun clipList(): List<LiveClip?> = List(maxOf(LivePads.ALL, (clips.keys.maxOrNull() ?: 0) + 1)) { clips[it] }
 
     companion object {
         /** At most this many spans are kept (a long set: the rest plays on the track, not in the separate files). */
@@ -124,13 +133,26 @@ object PadLive {
     data class RowLaunch(val starting: List<Int>, val stopping: List<Int>)
 
     /**
-     * The row of pads from [first] ([ROW_SIZE] pads) launched, [playing] and [waiting] the pads
+     * The pads the row from [first] ([ROW_SIZE] pads) launches: those with a sound, and of each « un seul à la fois »
+     * group the first one alone (C18-live-61: two of a group started together, though only one may play).
+     */
+    fun rowPads(pads: LivePads, first: Int): List<Int> {
+        val taken = HashSet<Int>()
+        return filledRow(pads, first).filter { pad -> pads.at(pad)!!.group.let { it == 0 || taken.add(it) } }
+    }
+
+    /** The pads of the row from [first] that hold a sound. */
+    fun filledRow(pads: LivePads, first: Int): List<Int> =
+        (first until (first + ROW_SIZE).coerceAtMost(LivePads.ALL)).filter { pads.at(it) != null }
+
+    /**
+     * The row of pads from [first] ([rowPads]) launched, [playing] and [waiting] the pads
      * playing or waiting for their line, as the engine does it (ClipLauncher::launchRow): its loops
      * all on (playing or waiting), they stop; else every pad of it with a sound that is not a loop
      * playing starts on the next bar line (hits too; one waiting moves there).
      */
     fun rowLaunch(pads: LivePads, first: Int, playing: Set<Int>, waiting: Set<Int>): RowLaunch {
-        val row = (first until (first + ROW_SIZE).coerceAtMost(LivePads.ALL)).filter { pads.at(it) != null }
+        val row = rowPads(pads, first)
         val loops = row.filter { pads.at(it)?.oneShot == false }
         if (loops.isNotEmpty() && loops.all { it in playing || it in waiting }) return RowLaunch(emptyList(), loops)
         return RowLaunch(row.filter { pads.at(it)?.oneShot == true || it !in playing }, emptyList())
@@ -160,14 +182,14 @@ object PadLive {
         else -> PadMode.LOOP
     }
 
-    /** [clip] played as [mode] (a « tenir » pad is a loop the finger keeps on). */
-    fun withMode(clip: LiveClip, mode: PadMode): LiveClip = when (mode) {
+    /** [clip] played as [mode] (a « tenir » pad is a loop the finger keeps on); a « coup » made a loop lasts [bar] beats (C18-live-63). */
+    fun withMode(clip: LiveClip, mode: PadMode, bar: Int = LOOP_BEATS): LiveClip = when (mode) {
         PadMode.SHOT -> clip.copy(oneShot = true, hold = false, beats = 1)
-        PadMode.LOOP -> clip.copy(oneShot = false, hold = false, beats = if (clip.oneShot) LOOP_BEATS else clip.beats)
+        PadMode.LOOP -> clip.copy(oneShot = false, hold = false, beats = if (clip.oneShot) bar else clip.beats)
         PadMode.HOLD -> clip.copy(oneShot = false, hold = true, beats = if (clip.oneShot) 1 else clip.beats)
     }.sanitized()
 
-    /** The beats a one-shot turned into a loop repeats over (a bar). */
+    /** The beats a one-shot turned into a loop repeats over, when the song's bar is not told. */
     const val LOOP_BEATS = 4
 
     fun withGroup(clip: LiveClip, group: Int): LiveClip = clip.copy(group = group).sanitized()
@@ -266,13 +288,13 @@ object PadLive {
      * line of its beat, its melody's mood and the first sound of each part the assistant plays by
      * default (bass, chords, lead), as the assistant would. Null: no style.
      * Audit ultra round 1, n° 5: built with no sound for any line and no mood, the song was empty and a
-     * pack put only its four hits on the page.
+     * pack put only its four hits on the page. C18-live-117: in bars of [beatsPerBar] beats, as the song it is for.
      */
-    fun packSong(pack: Pack, bpm: Double): Project? {
+    fun packSong(pack: Pack, bpm: Double, beatsPerBar: Int = LOOP_BEATS): Project? {
         val recipe = pack.style?.let(StarterWizard::style) ?: return null
         val style = recipe.copy(bpm = bpm)
         val parts = StarterWizard.Part.entries.filter { it.byDefault }.mapNotNull { part -> StarterWizard.soundsFor(part, style).firstOrNull()?.let { part to it } }.toMap()
-        return StarterWizard.build(style, style.lines.associate { it.role to null }, style.melody.mood, parts)
+        return StarterWizard.build(style, style.lines.associate { it.role to null }, style.melody.mood, parts).withBeatsPerBar(beatsPerBar)
     }
 
     /** Audit ultra round 1, n° 5: the pack each page of the home's « Live » project gets the first time it shows (A: the ready-to-play set). */
@@ -283,6 +305,9 @@ object PadLive {
 
     fun pack(id: String): Pack? = PACKS.firstOrNull { it.id == id }
 
+    /** V1-181: hit [hit]'s name as its pad keeps it, without the quotes of its shelf (a sentence about the pad brings its own). */
+    fun soundName(hit: Hit): String = hit.name.removeSurrounding("«", "»").trim { it.isWhitespace() || it == '\u00A0' || it == '\u202F' }
+
     /** The clip of hit [hit] on its pad, its sound in [file]. */
-    fun hitClip(hit: Hit, file: String): LiveClip = withMode(LiveClip(file, hit.name, 1, oneShot = true, gain = hit.gain), hit.mode)
+    fun hitClip(hit: Hit, file: String): LiveClip = withMode(LiveClip(file, soundName(hit), 1, oneShot = true, gain = hit.gain), hit.mode)
 }

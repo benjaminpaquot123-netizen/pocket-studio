@@ -1,1 +1,9 @@
-{}
+{
+  "Aucun pad n'est libre : touche celui que tu veux remplacer.": "لا يوجد باد فارغ: المس الباد الذي تريد استبداله.",
+  "« %1$s » existe, mais le tri « %2$s » le cache.": "«%1$s» موجودة، لكن التصفية «%2$s» تخفيها.",
+  "Supprimer les bouts de « %s » ?": "حذف قطع «%s»؟",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent sur le téléphone. Rien ne sera retiré de tes morceaux.": "تخرج قطعها من الورشة؛ وتبقى مساراتها المفصولة على الهاتف. لن يُزال شيء من مشاريعك.",
+  "Tes derniers bouts ne sont pas gardés : le téléphone est plein. Fais de la place.": "قطعك الأخيرة غير محفوظة: الهاتف ممتلئ. أفرغ بعض المساحة.",
+  "Tes derniers bouts ne sont pas gardés : le téléphone a refusé de les écrire.": "قطعك الأخيرة غير محفوظة: تعذّرت كتابتها على الهاتف.",
+  "Toujours pas.": "ليس بعد."
+}

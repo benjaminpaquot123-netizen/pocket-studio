@@ -10,9 +10,12 @@ import com.pocketstudio.app.report.IssueReport
 import com.pocketstudio.app.update.UpdateChecker
 import com.pocketstudio.app.update.UpdateInfo
 import com.pocketstudio.app.update.UpdateInstaller
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 sealed interface UpdateState {
@@ -76,11 +79,15 @@ class MainViewModel(private val app: Application) : AndroidViewModel(app) {
         download = viewModelScope.launch {
             _update.value = UpdateState.Downloading(info, 0f)
             runCatching {
-                UpdateInstaller.downloadAndInstall(app, info) { p -> _update.value = UpdateState.Downloading(info, p) }
+                UpdateInstaller.downloadAndInstall(app, info) { p ->
+                    // C18-fichiers-32: a last piece read after « Annuler » never brings the window back.
+                    if (isActive) _update.update { if (it is UpdateState.Downloading) UpdateState.Downloading(info, p) else it }
+                }
             }.onSuccess {
                 _update.value = UpdateState.None
             }.onFailure { e ->
                 if (e is kotlinx.coroutines.CancellationException) throw e
+                ensureActive()  // cut by « Annuler », whatever the connection says of it
                 _update.value = UpdateState.Failed(info)
             }
         }

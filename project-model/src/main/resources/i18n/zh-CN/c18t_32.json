@@ -1,1 +1,7 @@
-{}
+{
+  "Tout se télécharge en ce moment. Dans la file d'attente : %s.": "正在下载全部内容。排队中：%s。",
+  "Chercher un style": "搜索风格",
+  "Aucun style ne correspond.": "没有匹配的风格。",
+  "Toutes les parties, sans les longues reprises.": "所有段落，没有长重复。",
+  "Pas téléchargé : %s.": "未下载：%s。"
+}

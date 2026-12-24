@@ -1,1 +1,8 @@
-{}
+{
+  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "Memoria piena: libera %d MB per il modello, poi riprova.",
+  "le serveur ne répond pas comme prévu": "il server non risponde come previsto",
+  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "Download non riuscito: %s. Controlla la connessione a internet, poi riprova.",
+  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "I tuoi brani sono danneggiati e non si aprono più: la canzone non può andarci.",
+  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "Questo brano è danneggiato e non si apre più: la canzone non può andarci.",
+  "« %s » est prête : touche pour l'ouvrir.": "“%s” è pronta: tocca per aprirla."
+}

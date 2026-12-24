@@ -70,7 +70,7 @@ class T1801PadSizeTest {
                         Box(Modifier.requiredSize(now.width.dp, now.height.dp)) {
                             PadLiveScreen(
                                 PadLiveUi(pads, List(LivePads.ALL) { 0 }, page = 0, pack = "fete", playing = false, tempoBpm = 100.0, beatsPerBar = 4),
-                                PadLiveActions(), clockOf = { -1 }, still = true,
+                                PadLiveActions(), clockOf = { -1 }, record = { com.pocketstudio.app.live.RecordButton(com.pocketstudio.app.live.TakeUi.Ready) {} }, still = true,
                             )
                         }
                     }

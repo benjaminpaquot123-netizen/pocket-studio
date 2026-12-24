@@ -878,9 +878,10 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
         val density = LocalDensity.current
         val fits = maxWidth / BAR_ONE_LINE
         // V2-084: upright, in a bigger text (up to 130 %), the bar stays on one line, its words as big as that allows: a
-        // second line took 50 dp from the pads. Larger still, two lines ([PadLiveBar]'s stack), the words at their size.
+        // second line took 50 dp from the pads. « ? » and « BPM », the small words, keep their full size ([small]), and « ? »
+        // goes under the title, which keeps its width beside ● REC. Larger still, two lines, the words at their size.
         if (oneLine && fits >= 1f && density.fontScale > fits && density.fontScale <= BIG_TEXT + 0.01f) {
-            CompositionLocalProvider(LocalDensity provides Density(density.density, fits)) { PadLiveBarRows(ui, actions, record, onPlay, playedHelp, stacked = false) }
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fits)) { PadLiveBarRows(ui, actions, record, onPlay, playedHelp, stacked = false, small = density) }
         } else {
             PadLiveBarRows(ui, actions, record, onPlay, playedHelp, stacked = fits < density.fontScale.coerceAtLeast(1f))
         }
@@ -891,7 +892,7 @@ private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composab
 private val BAR_ONE_LINE = 330.dp
 
 @Composable
-private fun PadLiveBarRows(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean, stacked: Boolean) {
+private fun PadLiveBarRows(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean, stacked: Boolean, small: Density? = null) {
     if (stacked) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -912,11 +913,16 @@ private fun PadLiveBarRows(ui: PadLiveUi, actions: PadLiveActions, record: @Comp
     } else {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             PadLiveBack(actions)
-            PadLiveTitle(Modifier.weight(1f))
-            PadLiveBarHelp(playedHelp)
+            if (small == null) {
+                PadLiveTitle(Modifier.weight(1f))
+                PadLiveBarHelp(playedHelp)
+            } else Column(Modifier.weight(1f)) {
+                PadLiveTitle(Modifier.fillMaxWidth(), lines = 1)
+                CompositionLocalProvider(LocalDensity provides small) { PadLiveBarHelp(playedHelp) }
+            }
             PadLivePlay(ui, onPlay)
             Spacer(Modifier.width(6.dp))
-            PadLiveTempo(ui, actions)
+            PadLiveTempo(ui, actions, small ?: LocalDensity.current)
             Spacer(Modifier.width(4.dp))
             Box(Modifier.testTag("padlive_rec")) { record() }
         }
@@ -932,8 +938,8 @@ private fun PadLiveBack(actions: PadLiveActions) {
 
 /** Lot D2: smaller before it is cut (« Pad… » on a 360 dp phone), in every language; lot L22: on two lines, words whole, before it shrinks. */
 @Composable
-private fun PadLiveTitle(modifier: Modifier) {
-    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2)
+private fun PadLiveTitle(modifier: Modifier, lines: Int = 2) {
+    com.pocketstudio.ui.FitText(tr("Pad Live"), modifier.testTag("padlive_title"), MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = lines)
 }
 
 /** Lot L22, LOT-AIDE-2: the bar's « ? » (the tempo, REC), with the texts of their own help. */
@@ -968,7 +974,7 @@ private fun PadLivePlay(ui: PadLiveUi, onPlay: () -> Unit) {
 }
 
 @Composable
-private fun PadLiveTempo(ui: PadLiveUi, actions: PadLiveActions) {
+private fun PadLiveTempo(ui: PadLiveUi, actions: PadLiveActions, small: Density = LocalDensity.current) {
     Row(Modifier.clip(RoundedCornerShape(14.dp)).background(Neon.Surface), verticalAlignment = Alignment.CenterVertically) {
         com.pocketstudio.app.ui.RepeatingIconButton({ actions.nudgeTempo(-1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_less")) {
             Icon(Icons.Filled.Remove, contentDescription = tr("Moins vite"))
@@ -978,7 +984,7 @@ private fun PadLiveTempo(ui: PadLiveUi, actions: PadLiveActions) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text("${Math.round(ui.tempoBpm)}", style = MonoStyle.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold), color = Neon.Amber)
-            Text(tr("BPM"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary)
+            CompositionLocalProvider(LocalDensity provides small) { Text(tr("BPM"), style = MaterialTheme.typography.labelSmall, color = Neon.TextSecondary) }
         }
         com.pocketstudio.app.ui.RepeatingIconButton({ actions.nudgeTempo(1) }, modifier = Modifier.size(44.dp).testTag("padlive_tempo_more")) {
             Icon(Icons.Filled.Add, contentDescription = tr("Plus vite"))

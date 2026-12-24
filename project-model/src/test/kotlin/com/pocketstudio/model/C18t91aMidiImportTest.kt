@@ -205,4 +205,19 @@ class C18t91aMidiImportTest {
     @Test fun aRollCutByTheStartOfTheFileIsOneHit() {
         for (roll in 2..DrumPattern.MAX_REPEATS) assertEquals("roll of $roll", listOf(0), back(one(0, Hit(1f, repeats = roll, offset = -15f))).kick())
     }
+
+    /** A triplet or a swung hit played late at the end of the bar adds no bar. */
+    @Test fun aLateHitAtTheEndOfTheBarAddsNoBar() {
+        assertEquals(16, back(one(14, Hit(1f, repeats = 3, span = 2, offset = 20f))).drums.steps)
+        assertEquals(16, back(one(12, Hit(1f, repeats = 6, span = 4, offset = 20f))).drums.steps)
+        assertEquals(16, back(one(15, Hit(1f, offset = 35f)).copy(swing = 0.42)).drums.steps)
+    }
+
+    /** A roll on the last step, played late, came in whole: nothing is said left out. */
+    @Test fun aLateRollOnTheLastStepIsNotLeftOut() {
+        for (roll in 2..DrumPattern.MAX_REPEATS) for (swing in listOf(0.0, 0.5)) {
+            val file = MidiFile.read(MidiFile.export(one(15, Hit(1f, repeats = roll, offset = 25f)).copy(swing = swing), song = false))
+            assertEquals("roll of $roll, swing $swing", MidiFile.LeftOut(), MidiFile.importCounted(Project(), file).leftOut)
+        }
+    }
 }

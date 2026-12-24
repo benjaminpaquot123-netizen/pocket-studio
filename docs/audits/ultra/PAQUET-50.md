@@ -89,3 +89,112 @@ Calculé avec `git merge-base --is-ancestor` : les indépendants d'abord, les em
 
 **Textes** : dans les catalogues `c18t_NN.json`, toujours un vide contre un rempli (le rempli gardé), jamais deux remplis. `I18n.kt` : liste des zones,
 la plus longue gardée, 91 zones, chacune une fois. Contrôle sur la tête : 3184 JSON valides, aucune clé en double dans un fichier, aucune clé d'un lot perdue.
+
+## 3. Commandes de la porte
+
+Par trois au plus, dans l'ordre du § 1, chaque ligne après la mise à jour et la relecture des lots marqués « conflit » au § 6 :
+
+```
+scripts/bench/porte-paquet.sh --large eq/paquet-50 rep banc-lots
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 11 02 03
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 04 05 06
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 07 08 09
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 15 16 17
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 18 25 38
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 58 60 62
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 63 12 14
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 30 36 59
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 61 68 73
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 93 13 19
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 64 69 65
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 92 20 31
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 39 40 70
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 46 48 67
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 21 75 72
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 32 66 51
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 80 34 55
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t n2 27 37
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 26 n1 33
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 53 78 74
+scripts/bench/porte-paquet.sh --large eq/paquet-50 c18t 50
+scripts/bench/entree-paquet.sh --morceaux eq/paquet-50
+```
+
+Pas jouées ici. `eq/paquet-50` est un nom proposé ; la branche n'existe pas.
+
+## 4. Vérifications de la tête assemblée
+
+Code testé : `82b7b0099` (les commits suivants ne touchent que ce fichier).
+
+| Contrôle | Résultat | Durée |
+|---|---|---|
+| Compilation (modèle, appli, leurs tests) | verte | 8 min 42 |
+| Tests du moteur, `engine_tests` et `engine_tests_counted` | verts, 0 échec ; aucun `rand`/`random` dans `libps_core.a` | 8 min, côte à côte |
+| `lots-ouverts.sh c18t` sur la tête | aucun fichier commun entre les 11 lots encore ouverts | 8 s |
+| Pré-vol des 61 lots, chacun sur la tête qui l'accueille | § 6 | environ 15 min à trois de front |
+
+## 5. Rouges
+
+### 5.1 `CountWordsTest`, deux tests : rouges seuls sur 03, 09, 25, 53 et 65
+
+Logique du test rejouée hors Gradle sur la base (0 défaut), chaque lot et l'assemblage : chaque défaut est déjà là chez le premier lot
+nommé, puis hérité par les lots empilés dessus ; l'assemblage n'en ajoute aucun.
+
+| Test | Texte | Où | Lot fautif | Réparation proposée |
+|---|---|---|---|---|
+| `aCountedWordGoesThroughThePluralRule` | « Cette piste a déjà %d bouts, le maximum… » ; « Trop de bouts : une piste en garde %d au plus… » ; « Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus. » | `CutScreen.kt` 909, 910, 919 | 09 | limites jamais égales à 1 : les inscrire dans `never1` avec la raison |
+| idem | « Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau. » | `PartSheet.kt` 198, 208 | 25 | idem (longueur d'une courbe) |
+| idem | « Le pad live %1$d tient maintenant « %2$s »… » | `StemBoardRouter.kt` 416 | 03 | un numéro de pad, pas un compte : `never1` avec cette raison |
+| `everyCountHasItsFormsInEveryLanguage` | « Plus de brique libre pour les %d derniers bouts. » | `plurals.json` pl (few, many) et ar (two, few, many) | 03 | écrire les 5 formes |
+| idem | « Transposée de %s demi-tons. » | idem | 65 | idem |
+| idem | « %1$d pistes sur %2$d » et « cases à vider : %s » | idem | 53 | idem (10 formes) |
+
+### 5.2 `C18t25PartSheetTest#aFadeTooFarInTheSongIsNotSaidToLackACurve` : 69
+
+`a refusal is said:` vide (ligne 43). Le lot 69 (rythme-428) fait réussir le fondu après la mesure 256 ; l'ancien test exige son refus.
+Écrit dans le rapport de 69 (ligne 17), qui n'a pas touché au fichier du lot 25. Réparation : remplacer l'ancien test par
+`C18t69PartSheetTest#aFadePastBar256DoesNotSayTheSixteenCurvesAreTaken`, en citant la phrase de 428. 69 contient 25 : rouge seul sur 69.
+
+### 5.3 `I18nCatalogTest#noTranslationIsLeftUnused` : clés orphelines, à purger en dernier
+
+16 phrases × 14 langues = 224 clés (`scripts/i18n/purge-orphans.py --check`, sortie 1). Une seule purge, en queue de train, après le dernier lot :
+faite plus tôt, un lot suivant en refait. Contrôle rejoué sur la tête seule des 12 lots nommés : chaque clé y est déjà orpheline (rouge seul). Les têtes seules en montrent d'autres, déjà réglées par l'assemblage (la base des lots les portait).
+
+| Lot après lequel la clé devient orpheline (ordre du § 1) | Fichier et phrase |
+|---|---|
+| 05 | `padlive.json` : Prêt : ça part à la mesure |
+| 06 | `ultra1z1.json` : Leurs pistes (voix, batterie, basse, le reste) se découpent en bouts pour tes pads ; « Garder » les range ici. |
+| 30 | `mixer.json` : erreur de lecture ou de réseau |
+| 30 | `mixer.json` : erreur de réseau |
+| 69 | `c18t_25.json` : Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises. |
+| 48 | `ultra2z5.json` : Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (copier, supprimer…). Gli |
+| 32 | `restes.json` : Toutes les parties, sans les longues reprises : un titre d'environ 3 minutes. |
+| 34 | `home.json` : Mise à jour impossible : %s |
+| 55 | `audio.json` : Enregistrée à %1$d BPM, le morceau est à %2$d BPM : elle ne tombe plus pile sur le temps. |
+| 55 | `record.json` : Recaler sur le tempo (%d BPM) |
+| 55 | `rhythm.json` : Pad %d : qu'est-ce que tu mets dessus ? |
+| 27 | `tour10mots.json` : Reprendre ton morceau sur un autre appareil : « Partager » › « Sauvegarder le morceau en .zip » (un .zip avec  |
+| 26 | `padlive.json` : ▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout. |
+| 26 | `padlive.json` : ▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer. |
+| 53 | `tuto.json` : Presque fini ! |
+| 50 | `restes.json` : Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le d |
+
+## 6. Pré-vol des lots : relectures et rapports à refaire
+
+Chaque lot joué par `scripts/bench/pre-vol.sh c18t NN` sur la tête qui l'accueille. « Deux lots ouverts » n'a pas été contrôlé lot par lot
+(seulement sur la tête finale, § 4). Prêts tels quels : **13, 26, 40, 64, 65, 66, 69, 72, 73, 80**.
+
+| Motif de refus | Lots | À faire |
+|---|---|---|
+| Conflit de textes seulement (un catalogue vide contre un rempli, `I18n.kt`) | 11, 02, 03, 04, 05, 06, 07, 08, 09, 15, 16, 17, 18, 25, 38, 68 | le lot absorbe la tête (le rempli gardé, 91 zones), puis relecture neuve |
+| Conflit de code | 39, 74 (`PadLiveScreen.kt`), n2 (`SongImportSheet.kt`) | idem, résolution du § 2, relecture neuve du fichier |
+| Relecture dépassée par des fusions des lots 01 et 10 seulement (textes) | 59, 60, 61, 62, 63 | relecture neuve de la fusion |
+| Changé après « relu : », mais seulement ses propres textes (rapport, décisions) | 11, 02, 05, 07, 08, 12, 14, 19, 20, 30, 33, 37, 39, 46, 58, 67, 75, 93, n1, n2 | une ligne « relu : » sur la tête ; aucun code à relire |
+| Pas de ligne « fichiers: » | 05 | l'écrire |
+| Ligne « fichiers: » incomplète, code : `PadLiveScreen.kt` | 38, 30, 92, 20, 39, 74 | compléter |
+| Ligne « fichiers: » incomplète, classes de test | 02 (11 fichiers), n2 (5) | compléter |
+| Ligne « fichiers: » incomplète, textes seulement | 11, 08, 15, 17, 18, 59, 61, 68, 31, 70, 48, 67, 21, 32, 51, 34, 55, 27, 33, 78, 50 (et 02, 38, 92, 20, 39, 74) | compléter, ou empiler le lot sur sa base fusionnée |
+| `engine/` touché sans ligne « mesure avant: » | 03, 62 | mesurer, l'écrire |
+| Zone du tuto sans ligne « controle: » | 36 (`RhythmScreen.kt`), 48 (`PianoRoll.kt`), 53 (`PianoRoll.kt` et le tuto) | siège de contrôle du tuto sur la branche |
+
+Aucun rapport n'a été refusé pour une ligne « chemin: ».

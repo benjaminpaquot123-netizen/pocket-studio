@@ -1,9 +1,0 @@
-{
-  "%s LUFS intégrés · crête non mesurée dans ce fichier": "%s LUFS integrados · pico não medido neste arquivo",
-  "%s LUFS · crête : touche « Écouter » pour la mesurer": "%s LUFS · pico: toque em “Ouvir” para medir",
-  "%s LUFS · crête pas encore mesurée": "%s LUFS · pico ainda não medido",
-  "Mesuré pendant l'écoute : %s LUFS · crête pas encore mesurée": "Medido durante a escuta: %s LUFS · pico ainda não medido",
-  "Partager de nouveau un fichier : « Partager » sur sa ligne. Le supprimer : ouvre l'appli Fichiers de ton appareil, va dans son dossier, appuie longtemps sur le fichier, puis « Supprimer ».": "Compartilhar um arquivo de novo: “Compartilhar” na linha dele. Excluir: abra o app Arquivos do seu aparelho, vá até a pasta dele, segure o arquivo e toque em “Excluir”.",
-  "Volume et crête : touche ▶ pour les mesurer": "Volume e pico: toque em ▶ para medir",
-  "Volume pas encore mesuré · crête %s dBTP": "Volume ainda não medido · pico %s dBTP"
-}

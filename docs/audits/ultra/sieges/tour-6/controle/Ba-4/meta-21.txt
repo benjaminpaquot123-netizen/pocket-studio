@@ -1,2 +1,0 @@
-route=dialogue:remix_home
-nouvelle=1

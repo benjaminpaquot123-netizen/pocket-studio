@@ -1,4 +1,4 @@
-relu : def8f9bf0340ce08b1da043c4069a63acf2ffcfe
+relu : 551bce716c2fd9ca7d87b767a9127c4c018ea12a
 
 # Relecture neuve : C18T-19
 
@@ -68,5 +68,7 @@ Aucune régression bloquante ou grave.
 - Chanson qui suit le tempo puis saut ; début de bout changé en lecture ; cellules du Remix ; roulements de batterie pendant un changement de tempo ; pompe à 96 kHz.
 - Construction Android (`bit_cast` demande C++20 et un NDK récent : les deux sont réglés, à la lecture).
 - `live-bench.sh`, la garde transverse, le self-test du banc et l'écoute sur téléphone.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de def8f9bf03 à 551bce716c. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-19-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

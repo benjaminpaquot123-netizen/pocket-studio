@@ -1,5 +1,21 @@
-# Relecture neuve de C18T-02
-relu : 308496c3eb33b6d7745ef871817b3f12fce77a1c
+# Relecture neuve : lot C18T-02
+
+relu : 8234115ce1b6c9cf9b43ae63260368d90736b157
+
+## Relecture à la porte du paquet 50
+
+Lecture seule, tête 8234115ce1 contre 78bd264476. Aucun test joué.
+
+- Fusion : refaite à blanc ; seuls des marqueurs de conflit et un bloc de zones en double ont été retirés, rien d'ajouté à la main. Aucune phrase perdue, clés neuves présentes dans les 14 langues.
+- Code : relu en entier. Les appels suivent les fonctions déplacées, les prises en attente sont écrites d'un bloc et leurs sons échappent au ménage, rien au thread audio.
+- Depuis la relecture précédente : seuls le rapport et la relecture ont changé. La liste « fichiers » est exacte pour le code ; les trois documents n'y sont pas (détail).
+- Dépôt public : ni secret, ni audio, ni nom de chanson, de pack ou de vendeur, ni lien symbolique.
+- Gêne, déjà notée par la relecture du lot : « Refaire la mes. 1 », puis début de la voix changé pendant la prise : le son peut tomber trop tard. Très rare, la voix d'avant reste dans « Prises ».
+- Détail : appli fermée entre l'écriture du son recousu et la sauvegarde : il est refait à l'ouverture, le premier fichier reste en trop.
+- Détail : une voix inversée pendant qu'on chante reçoit les mesures refaites à l'endroit.
+
+## Relecture d'avant l'absorption
+relu alors sur 308496c3eb33b6d7745ef871817b3f12fce77a1c
 
 Lecture seule du code et des tests : je n'ai lancé aucun test. Les scénarios ci-dessous sont déduits du code, aucun n'est rejoué.
 
@@ -33,5 +49,7 @@ détail | project-model/src/main/kotlin/com/pocketstudio/model/Takes.kt:267 | `w
 - Numéros après toutes les prises gardées ; une prise entière, un passage ou un son = une étape d'Annuler.
 - Décalage au tempo le plus lent (40 BPM) : le reste tient sous 300 ms, sauf butée au pas 0.
 - Textes : ceux ajoutés à l'écran passent par `tr`. « Laissé » : honnête sur ce que j'ai pu recouper ; je n'ai pas revérifié les rouges hérités.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

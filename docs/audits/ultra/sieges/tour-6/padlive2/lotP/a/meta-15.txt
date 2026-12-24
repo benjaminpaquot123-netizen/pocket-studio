@@ -1,2 +1,0 @@
-route=dialogue:« Les pads live de ta prise sont »
-nouvelle=1

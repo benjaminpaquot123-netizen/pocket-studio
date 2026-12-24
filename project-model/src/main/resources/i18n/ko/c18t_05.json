@@ -1,7 +1,0 @@
-{
-  "La prise s'arrête bientôt (mesures au plus : %d).": "곧 녹음이 멈춰요(최대 마디 수: %d).",
-  "Ta prise est gardée, mais pas encore écrite : libère de la place sur l'appareil, puis réessaie.": "테이크는 그대로 있지만 아직 저장되지 않았어요. 기기 공간을 비우고 다시 시도하세요.",
-  "Touche un pad, ça part à la mesure": "패드를 누르면 마디에서 시작",
-  "Pads sans leur son : %s. Les autres pistes sont prêtes.": "소리를 찾을 수 없는 패드: %s. 다른 트랙은 준비됐어요.",
-  "L'appareil est plein : libère de la place, puis réessaie.": "기기가 가득 찼어요. 공간을 비우고 다시 시도하세요."
-}

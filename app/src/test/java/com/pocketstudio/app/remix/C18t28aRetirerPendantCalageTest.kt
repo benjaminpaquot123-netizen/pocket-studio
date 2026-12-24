@@ -27,6 +27,7 @@ import java.io.File
 import java.time.Duration
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Lot C18T-28A, C18-remix-141: the song taken off, or let go, while it is being fitted to the tempo (seconds of work
@@ -44,6 +45,9 @@ class C18t28aRetirerPendantCalageTest {
         /** What the fitting to the tempo waits for (seconds of work on a phone), and whether it has begun. */
         var stretchGate: CountDownLatch? = null
         val stretching = CountDownLatch(1)
+        /** Fittings running now, and the most there ever were at once (each holds a whole song in memory). */
+        private val running = AtomicInteger()
+        val mostAtOnce = AtomicInteger()
 
         override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
         override fun scheduleFrom(target: Long, frame: Long) = Unit
@@ -63,8 +67,11 @@ class C18t28aRetirerPendantCalageTest {
         override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray = FloatArray(count.toInt() * 2) { 0.2f }
         override fun stemsPeaks(handle: Long, stem: Int, buckets: Int): FloatArray = FloatArray(buckets) { 0.2f }
         override fun stemsStretched(handle: Long, ratio: Double): Long {
+            val now = running.incrementAndGet()
+            mostAtOnce.updateAndGet { maxOf(it, now) }
             stretching.countDown()
             stretchGate?.await(30, TimeUnit.SECONDS)
+            running.decrementAndGet()
             return 8L
         }
         @Synchronized override fun stemsRelease(handle: Long): Boolean {
@@ -170,5 +177,42 @@ class C18t28aRetirerPendantCalageTest {
         assertThrows(IllegalStateException::class.java) { song.stretched(1.1) }
         copy!!.close()
         assertEquals(listOf(7L, 8L), sink.releasedNow())
+    }
+
+    // --- One fitting at a time: each takes hundreds of MB, the tempo may move several times meanwhile --
+
+    @Test
+    fun theTempoMovedDuringAFittingNeverRunsTwoFittingsAtOnce() {
+        sink.stretchGate = CountDownLatch(1)
+        NativeEngine.sink = sink
+        val song = NativeStems.load("d", "b", "o", "v")!!
+        val other = NativeStems.load("d", "b", "o", "v")!!
+        val made = java.util.concurrent.ConcurrentLinkedQueue<NativeStems>()
+        val first = Thread { song.stretched(1.2)?.let(made::add) }.apply { start() }
+        assertTrue("the fitting never began", sink.stretching.await(10, TimeUnit.SECONDS))
+        // The tempo moved again, then another song was put in, while the first fitting still runs.
+        val next = listOf(song to 1.3, song to 1.4, other to 1.1).map { (s, r) -> Thread { s.stretched(r)?.let(made::add) }.apply { start() } }
+        Thread.sleep(500)
+        sink.stretchGate!!.countDown()
+        (next + first).forEach { it.join(10_000) }
+        assertEquals("fittings running at once", 1, sink.mostAtOnce.get())
+        assertEquals("a fitting was lost", 4, made.size)
+    }
+
+    @Test
+    fun aFittingWaitingForASongLetGoIsNotRun() {
+        sink.stretchGate = CountDownLatch(1)
+        NativeEngine.sink = sink
+        val song = NativeStems.load("d", "b", "o", "v")!!
+        val first = Thread { song.stretched(1.2) }.apply { start() }
+        assertTrue("the fitting never began", sink.stretching.await(10, TimeUnit.SECONDS))
+        var refused = false
+        val second = Thread { refused = runCatching { song.stretched(1.3) }.isFailure }.apply { start() }
+        Thread.sleep(300)
+        song.close()
+        sink.stretchGate!!.countDown()
+        listOf(first, second).forEach { it.join(10_000) }
+        assertTrue("a song already let go was fitted again", refused)
+        assertEquals(listOf(7L), sink.releasedNow())
     }
 }

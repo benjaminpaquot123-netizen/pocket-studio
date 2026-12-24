@@ -1,1 +1,11 @@
-{}
+{
+  "« %s » était abîmé : il est revenu, repris de sa dernière sauvegarde.": "“%s” era danneggiato: è tornato, ripreso dal suo ultimo backup.",
+  "Huit prises gardées : la plus ancienne (« %s ») est oubliée.": "Otto take conservate: la più vecchia (“%s”) viene dimenticata.",
+  "Mise à jour annulée.": "Aggiornamento annullato.",
+  "Pas assez de place pour la mise à jour : libère de la place sur ton téléphone, puis réessaie.": "Spazio insufficiente per l'aggiornamento: libera spazio sul telefono e riprova.",
+  "Ton téléphone a bloqué la mise à jour : autorise BenStudio à installer des applis dans ses réglages, puis réessaie.": "Il telefono ha bloccato l'aggiornamento: permetti a BenStudio di installare app nelle impostazioni e riprova.",
+  "Cette mise à jour ne va pas avec ton téléphone ou avec ta version de BenStudio : garde ta version, elle marche toujours.": "Questo aggiornamento non va bene per il tuo telefono o per la tua versione di BenStudio: tieni la tua versione, funziona ancora.",
+  "La mise à jour ne s'est pas installée : vérifie ta connexion, puis réessaie.": "L'aggiornamento non è stato installato: controlla la connessione e riprova.",
+  "« %s » est revenu dans tes morceaux.": "“%s” è tornato tra i tuoi brani.",
+  "Remettre le morceau": "Rimetti il brano"
+}

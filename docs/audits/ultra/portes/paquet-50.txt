@@ -25,3 +25,9 @@ filtre: c18t 18 *Tour9RollFinishTest
 zone: c18t 16 7b608d3dedc1597fdb51a398f00cd5d761362ad0
 filtre: c18t 16 *C18t16*
 filtre: c18t 16 *AbSameLevelTest
+zone: c18t 05 1f52b4b6f0fcf1ec3c88d120f308140af495768f
+filtre: c18t 05 C18t05TakeTest
+filtre: c18t 05 C18t05PerfTest
+filtre: c18t 05 C18t05ArmedWordsTest
+filtre: c18t 05 C18t05CoupsTest
+filtre: c18t 05 C18t05FullPhoneSheetTest

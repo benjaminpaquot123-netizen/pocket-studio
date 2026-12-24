@@ -318,7 +318,6 @@ private const val MIN_STEP = 1.2f
 /** A row (a semitone) at its tallest and at its smallest (« Tout voir »: a whole bass and lead fit; still seen, still touched). */
 private const val MAX_ROW = 40f
 private const val MIN_ROW = 5f
-/** Tour 9, D06: fewer rows than this in sight above the tutorial's panel, the page brings the grid up. */
 /** A note's length until one is chosen, in steps: 1/8. */
 private const val SHORT_LENGTH = 2
 
@@ -337,6 +336,7 @@ internal fun rowToFrame(pitches: List<Int>, from: Float, to: Float, tall: Float)
     val scroll = ((high - top - 1) * row - from).coerceIn(0f, (rows * row - tall).coerceAtLeast(0f))
     return row.takeIf { (high - top) * row - scroll >= from - 0.5f && (high - bottom + 1) * row - scroll <= to + 0.5f }
 }
+/** Tour 9, D06: fewer rows than this in sight above the tutorial's panel, the page brings the grid up. */
 private const val FEW_ROWS = 4
 /** Below this row height the keys are not named (their text would not fit): the C's lines stay. */
 private const val NAMED_ROW = 12f
@@ -547,24 +547,28 @@ fun PianoRoll(
         // Only news, nothing to do: it leaves the notes under it after the time to read it.
         if (words.news) { kotlinx.coroutines.delay(8_000); said = null }
     }
-    val duplicate: (Set<Note>) -> Unit = { chosen ->
-        // What is said is about the notes as they are laid down (a copy may shorten a note of its pitch, or be shortened).
     // The notes last chosen by a bar's number (V2-072: that bar is copied as a whole one).
     var barNotes by remember(trackKey, trackName) { mutableStateOf(emptySet<Note>()) }
+    val duplicate: (Set<Note>) -> Unit = { chosen ->
+        // What is said is about the notes as they are laid down (a copy may shorten a note of its pitch, or be shortened).
         val wholeBar = chosen.isNotEmpty() && chosen == barNotes
         val copied = NoteEdits.duplicate(clip, chosen, barTicks, wholeBar).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
         sayPlace(copied)
         if (copied.selection.isNotEmpty()) apply(copied, null)
-    }
-    val chipColors = pillColors()
         // The copy of a whole bar is one too: « Dupliquer » again goes on to the bar after.
         if (wholeBar && copied.selection.isNotEmpty()) barNotes = copied.selection
+    }
+    val chipColors = pillColors()
     val hScroll = rememberScrollState()
     // n° 34: the grid's vertical scroll, read by the tutorial's line too (« plus haut ↑ »).
     val rollV = rememberScrollState()
     // Tour 6 lot 1 (T4, N4): the rows really in sight, from the roll's top (pixels): what is not scrolled away by
     // the page and not under the tutorial's panel (a 360 dp phone at 130 % kept about 130 px of rows above it).
     val rollSight = remember { mutableStateOf<ClosedFloatingPointRange<Float>?>(null) }
+    // The line, the bar numbers and the grid together, for the page to bring them up.
+    val rollBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    var rollBoxTall by remember { mutableIntStateOf(0) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     // The place a zoom keeps where it is (a pinch: under the fingers; « − » and « + »: the middle), put back by the grid.
     val zoomAnchor = remember { mutableStateOf<FloatArray?>(null) }
     // A tablet: taller rows for the fingers, every note named, tools that wrap instead of being cut.
@@ -577,10 +581,6 @@ fun PianoRoll(
         // a short loop filling a tablet's width.
         // Lot « tuto-flèches » (seat H a): down to [FIT_STEP] so that the bar really fits a 360 dp phone (18 dp a sixteenth
         // left its last one cut at the edge: the bar's last dotted note half out of the frame, a wrong note put beside it).
-    // The line, the bar numbers and the grid together, for the page to bring them up.
-    val rollBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    var rollBoxTall by remember { mutableIntStateOf(0) }
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
         val defaultStep = (viewWidth / barSteps).coerceIn(FIT_STEP, ZOOMS[1].value)
         val stepWidth = maxOf(if (stepDp > 0f) stepDp else defaultStep, viewWidth / clip.steps).coerceAtMost(MAX_STEP).dp
         // A whole number of pixels a row: the keys (one box a row) and the grid's rows (drawn) stay in line at any zoom.
@@ -631,6 +631,8 @@ fun PianoRoll(
                 FilterChip(selected = selectMode, onClick = { selectMode = true }, label = { Text(tr("⬚ Sélectionner")) }, colors = chipColors,
                     modifier = Modifier.testTag("mode_select"))
                 // « Tout voir » (owner, lot « tuto 5 »): every bar, from the lowest note to the highest, in one touch.
+                val density = LocalDensity.current
+                var openedFit by remember { mutableIntStateOf(-1) }
                 val frameAll: () -> Unit = {
                     val pitches = (clip.notes + hints).map { it.pitch }
                     stepDp = (viewWidth / clip.steps).coerceAtMost(MAX_STEP)
@@ -650,22 +652,8 @@ fun PianoRoll(
                 LaunchedEffect(frameAllAsked) {
                     if (!frameAllAsked) return@LaunchedEffect
                     if (clip.notes.any { it.start + it.length > barTicks }) { frameAll(); openedFit = fitAll }
-                val density = LocalDensity.current
-                var openedFit by remember { mutableIntStateOf(-1) }
                     framed()
                 }
-                FilterChip(
-                    selected = false,
-                    onClick = { frameAll(); openedFit = fitAll },
-                    label = { Text(tr("Tout voir"), maxLines = 1, softWrap = false) }, colors = chipColors,
-                    modifier = Modifier.testTag("roll_fit"),
-                )
-                // The word with its buttons (a tablet's row wraps them together).
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr("  Zoom"), style = MaterialTheme.typography.bodySmall)
-                    TextButton(onClick = { zoomTime(1 / 1.5f) }, enabled = stepWidth.value > minOf(MIN_STEP, viewWidth / clip.steps) + 0.01f, modifier = Modifier.testTag("zoom_out").named(tr("Dézoomer"))) { Text("−") }
-                    // The level between − and +, so the gap between them means something.
-                    if (tablet) Text(com.pocketstudio.model.i18n.percent((stepWidth.value / ZOOMS[1].value * 100).roundToInt()), style = MaterialTheme.typography.labelLarge,
                 // Lot T18-10 (V2-131, V2-143): framed before the page came to rest (the notes just opened, the grid brought
                 // up): once more when it has, only if notes are left out and nothing was zoomed since.
                 LaunchedEffect(openedFit) {
@@ -683,6 +671,18 @@ fun PianoRoll(
                     val needed = if (pitches.isEmpty()) 0f else (pitches.max() - pitches.min() + 2) * with(density) { put.dp.toPx() }
                     if (needed > now.endInclusive - now.start + 1f) frameAll()
                 }
+                FilterChip(
+                    selected = false,
+                    onClick = { frameAll(); openedFit = fitAll },
+                    label = { Text(tr("Tout voir"), maxLines = 1, softWrap = false) }, colors = chipColors,
+                    modifier = Modifier.testTag("roll_fit"),
+                )
+                // The word with its buttons (a tablet's row wraps them together).
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(tr("  Zoom"), style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = { zoomTime(1 / 1.5f) }, enabled = stepWidth.value > minOf(MIN_STEP, viewWidth / clip.steps) + 0.01f, modifier = Modifier.testTag("zoom_out").named(tr("Dézoomer"))) { Text("−") }
+                    // The level between − and +, so the gap between them means something.
+                    if (tablet) Text(com.pocketstudio.model.i18n.percent((stepWidth.value / ZOOMS[1].value * 100).roundToInt()), style = MaterialTheme.typography.labelLarge,
                         color = Neon.TextSecondary, modifier = Modifier.testTag("zoom_level"))
                     TextButton(onClick = { zoomTime(1.5f) }, enabled = stepWidth.value < MAX_STEP - 0.01f, modifier = Modifier.testTag("zoom_in").named(tr("Zoomer"))) { Text("+") }
                 }
@@ -885,9 +885,9 @@ fun PianoRoll(
                     targetBar = bar
                     askedBar = bar
                     selection = NoteEdits.inBar(clip, bar, barTicks)
+                    barNotes = selection
                 }
                 Box {
-                    barNotes = selection
                     Grid(
                         clip, if (showGhosts) ghosts else emptyList(), stepOf, newSteps * TICK, actions, gridHeight, harmony, chordMode,
                         hScroll, stepWidth, grid, selectMode, selection, select = { selection = it }, apply = apply,

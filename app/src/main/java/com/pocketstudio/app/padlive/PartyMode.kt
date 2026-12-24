@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,7 +45,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -55,6 +58,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.session.PadClock
@@ -62,6 +66,7 @@ import com.pocketstudio.app.session.livePadColor
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.PadMode
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.hit
@@ -107,8 +112,8 @@ class PadLevels {
 }
 
 /**
- * « Fête » (lot B3): the pads of the page shown on the whole screen, big, nothing else but the way
- * out, ▶/■ and the pages; the room's light follows the music (the loudest pad), each pad's light
+ * « Fête » (lot B3): the pads of the page shown on the whole screen, big, with the way out, ▶/■, the
+ * pages and, by the thumb, « Tout couper », ● REC (V1-062) and three effects; the room's light follows the music (the loudest pad), each pad's light
  * its own sound. Nothing moves while nothing plays. The pads are played as on Pad Live (their
  * modes, their groups); a pad with no sound is left dark (sounds are chosen on Pad Live).
  */
@@ -121,6 +126,7 @@ fun PartyScreen(
     readLevels: ((FloatArray) -> Unit)?,
     leave: () -> Unit,
     still: Boolean = false,
+    record: @Composable () -> Unit = {},
 ) {
     val clock = remember { PadClock() }
     val statesNow by rememberUpdatedState(ui.states)
@@ -168,26 +174,33 @@ fun PartyScreen(
             .testTag("padlive_party"),
     ) {
         Column(Modifier.fillMaxSize().padding(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RoundButton(Icons.Filled.Close, tr("Quitter les gros pads"), "padlive_party_leave", Neon.SurfaceHigh, Neon.TextPrimary, leave)
-                Spacer(Modifier.weight(1f))
-                PadLive.PAGE_NAMES.forEachIndexed { i, letter ->
-                    val chosen = i == page
-                    Box(
-                        Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(if (chosen) Neon.SurfaceHigh else Color.Transparent)
-                            .clickable(role = Role.Tab) { actions.setPage(i) }
-                            .semantics { selected = chosen; contentDescription = tr("Page %s", letter) }
-                            .testTag("padlive_party_page_$letter"),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(letter, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (chosen) Neon.TextPrimary else Neon.TextSecondary)
+            // C18-live-103: on a narrow phone the gaps give way first, then the pages, never ✕ nor ▶/■ (the last of the row,
+            // it was squeezed to a sliver).
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val pages = PadLive.PAGE_NAMES.size
+                val gap = ((maxWidth - ROUND * 2 - PAGE * pages) / (pages + 3)).coerceIn(0.dp, 8.dp)
+                val pageWidth = ((maxWidth - ROUND * 2) / pages).coerceAtMost(PAGE)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    RoundButton(Icons.Filled.Close, tr("Quitter les gros pads"), "padlive_party_leave", Neon.SurfaceHigh, Neon.TextPrimary, leave)
+                    Spacer(Modifier.weight(1f))
+                    PadLive.PAGE_NAMES.forEachIndexed { i, letter ->
+                        val chosen = i == page
+                        Box(
+                            Modifier.size(width = pageWidth, height = PAGE).clip(RoundedCornerShape(12.dp)).background(if (chosen) Neon.SurfaceHigh else Color.Transparent)
+                                .clickable(role = Role.Tab) { actions.setPage(i) }
+                                .semantics { selected = chosen; contentDescription = tr("Page %s", letter) }
+                                .testTag("padlive_party_page_$letter"),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(letter, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (chosen) Neon.TextPrimary else Neon.TextSecondary)
+                        }
                     }
+                    Spacer(Modifier.weight(1f))
+                    RoundButton(
+                        if (ui.soundsNow) Icons.Filled.Stop else Icons.Filled.PlayArrow, if (ui.soundsNow) tr("Arrêter") else tr("Jouer"), "padlive_party_play",
+                        if (ui.soundsNow) Neon.Acid else Neon.SurfaceHigh, if (ui.soundsNow) Color.Black else Neon.TextPrimary, actions.playOrStop(ui),
+                    )
                 }
-                Spacer(Modifier.weight(1f))
-                RoundButton(
-                    if (ui.soundsNow) Icons.Filled.Stop else Icons.Filled.PlayArrow, if (ui.soundsNow) tr("Arrêter") else tr("Jouer"), "padlive_party_play",
-                    if (ui.soundsNow) Neon.Acid else Neon.SurfaceHigh, if (ui.soundsNow) Color.Black else Neon.TextPrimary, actions.playOrStop(ui),
-                )
             }
             BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
                 val gap = 10.dp
@@ -207,27 +220,76 @@ fun PartyScreen(
             // LP-42 (F45-B): with the big pads too, cut everything and hold an effect (the same buttons
             // as Pad Live's, so the same hands find them); the pads keep the rest of the screen.
             // Each button writes its word and what it does (« Écho · en sortie »): no « ? » needed (Help.kt, lot coquille4).
-            Row(
-                Modifier.fillMaxWidth()
-                    .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("padlive_party_stop_all", "padlive_fx_party_echo", "padlive_fx_party_brake", "padlive_fx_party_stutter")) }
-                    .testTag("padlive_party_tools"),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val about = Modifier.fillMaxWidth()
+                .semantics { set(com.pocketstudio.ui.HelpAbout, listOf("padlive_party_stop_all", "padlive_fx_party_echo", "padlive_fx_party_brake", "padlive_fx_party_stutter", "padlive_party_rec", "live_record")) }
+                .testTag("padlive_party_tools")
+            // V1-062: a performance starts and ends here too, its red light in sight.
+            val red: @Composable () -> Unit = {
                 StopAllButton(actions.stopAll, tag = "padlive_party_stop_all")
-                HeldEffect(tr("Écho"), tr("en sortie"), "party_echo", Modifier.weight(1f), hold = actions.echo)
-                HeldEffect(tr("Chute"), tr("freinage"), "party_brake", Modifier.weight(1f), hold = actions.brake)
-                HeldEffect(tr("Bégaie"), HeldFx.divisionWords(ui.chop), "party_stutter", Modifier.weight(1f), hold = actions.stutter)
+                Box(Modifier.testTag("padlive_party_rec")) { record() }
+            }
+            val effects: @Composable RowScope.(Dp) -> Unit = { side ->
+                HeldEffect(tr("Écho"), tr("en sortie"), "party_echo", Modifier.weight(1f), side = side, hold = actions.echo)
+                HeldEffect(tr("Chute"), tr("freinage"), "party_brake", Modifier.weight(1f), side = side, hold = actions.brake)
+                HeldEffect(tr("Bégaie"), HeldFx.divisionWords(ui.chop), "party_stutter", Modifier.weight(1f), side = side, hold = actions.stutter)
+            }
+            val gap = Arrangement.spacedBy(8.dp)
+            // Five buttons across a phone standing up (or with a big text) cut the effects' words (« beim Ausklang »,
+            // « on the way out »): they get their own row there.
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val wide = maxWidth
+                if (wide < PARTY_STANDING || wide / LocalDensity.current.fontScale.coerceAtLeast(1f) < PARTY_ONE_ROW) {
+                    Column(about, verticalArrangement = gap) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = gap) { effects(if (wide < 330.dp) 6.dp else 10.dp) }
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) { red() }
+                    }
+                } else {
+                    Row(about, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
+                        red()
+                        effects(10.dp)
+                    }
+            }
             }
         }
     }
 }
 
+/** « Gros pads »: how wide ✕ and ▶/■ are, and a page's letter. */
+private val ROUND = 52.dp
+private val PAGE = 44.dp
+
+/** « Gros pads »: the least width (for the text's size) of its five buttons in one row. */
+private val PARTY_ONE_ROW = 340.dp
+
+/** Narrower than this, a phone standing up: never one row. */
+private val PARTY_STANDING = 480.dp
+
 @Composable
 private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String, bg: Color, tint: Color, onClick: () -> Unit) {
     Box(
-        Modifier.size(52.dp).clip(CircleShape).background(bg).clickable(role = Role.Button, onClick = onClick)
+        Modifier.size(ROUND).clip(CircleShape).background(bg).clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label }.testTag(tag),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, contentDescription = null, tint = tint) }
+}
+
+/**
+ * C18-live-126: the finger that pressed a pad is followed until it leaves. On a [shot] pad (« Coup », no music playing), every other finger that comes
+ * down while one still holds is a hit of its own ([again]): two fingers rolling lost every hit that overlapped the one
+ * before. A loop and « tenir » answer one finger at a time, as before. A finger where [plays] is false does nothing.
+ */
+internal suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.fingersUp(
+    shot: Boolean, plays: (androidx.compose.ui.geometry.Offset) -> Boolean = { true }, again: () -> Unit,
+) {
+    if (!shot) {
+        waitForUpOrCancellation()
+        return
+    }
+    while (true) {
+        val changes = awaitPointerEvent().changes
+        changes.forEach { if (it.changedToDown() && plays(it.position)) again() }
+        if (changes.none { it.pressed } || changes.any { it.isConsumed }) return
+    }
 }
 
 /** One big pad of « Fête »: its colour, its name in big, its light following its sound. */
@@ -241,6 +303,8 @@ private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels
     val shape = RoundedCornerShape(20.dp)
     val touchNow by rememberUpdatedState(touch)
     val has = clip != null
+    // While the music plays a hit waits for its beat and a second touch takes it back (ClipLauncher.toggle): one finger then.
+    val shotNow by rememberUpdatedState(!ui.playing && clip != null && PadLive.modeOf(clip) == PadMode.SHOT)
     val loops = clip != null && !clip.oneShot
     val beats = clip?.beats ?: 4
     Box(
@@ -262,7 +326,7 @@ private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels
                         haptics.hit()
                         touchNow(localPad, true)
                         try {
-                            waitForUpOrCancellation()
+                            fingersUp(shotNow) { haptics.hit(); touchNow(localPad, true) }
                         } finally {
                             // A pad emptied or a party closed under the finger still lets go (fix 2, n° 2).
                             touchNow(localPad, false)
@@ -279,11 +343,12 @@ private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels
         contentAlignment = Alignment.Center,
     ) {
         if (clip != null) {
-            // Audit stage 1: whole words, smaller before « … » (« Boucle de ki… », « Monté/e » on a small phone).
+            // Audit stage 1: whole words, smaller before « … » (« Boucle de ki… », « Monté/e » on a small phone;
+            // V1-124: « Charlesto/n » on the smallest).
             com.pocketstudio.ui.FitText(
-                DefaultNames.shownSample(clip.name), Modifier.fillMaxWidth().padding(8.dp),
+                DefaultNames.shownSample(clip.name), Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
                 style = androidx.compose.ui.text.TextStyle(fontSize = 18.sp, lineHeight = 22.sp), color = Neon.TextPrimary, fontWeight = FontWeight.Bold,
-                maxLines = 3, min = 11.sp, textAlign = TextAlign.Center,
+                maxLines = 3, min = 9.sp, textAlign = TextAlign.Center,
             )
         }
     }

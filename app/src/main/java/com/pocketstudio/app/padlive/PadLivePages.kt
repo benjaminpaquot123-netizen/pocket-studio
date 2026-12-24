@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.Undo
 import com.pocketstudio.model.LivePads
 import androidx.compose.material.icons.filled.Star
@@ -408,7 +409,7 @@ internal const val PACK_UNDO_MS = 12_000L
 
 /** Lot F15, LP-46: « Pads du pack Techno · ↶ Annuler », under the pads; T17-45: « Pad A2 vidé · ↶ Annuler ». */
 @Composable
-internal fun PackUndoLine(offer: UndoOffer, undo: () -> Unit) {
+internal fun PackUndoLine(offer: UndoOffer, close: (() -> Unit)? = null, undo: () -> Unit) {
     val name = if (offer.pad != null) "clear" else "pack"
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.SurfaceHigh).padding(start = 12.dp)
@@ -431,6 +432,9 @@ internal fun PackUndoLine(offer: UndoOffer, undo: () -> Unit) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null, tint = Neon.Amber, modifier = Modifier.size(18.dp))
             Text(" " + tr("Annuler"), maxLines = 1, fontWeight = FontWeight.Bold, color = Neon.Amber)
         }
+        if (close != null) androidx.compose.material3.IconButton(onClick = close, modifier = Modifier.size(44.dp).testTag("padlive_${name}_close")) {
+            Icon(Icons.Filled.Close, contentDescription = tr("Fermer"), tint = Neon.TextSecondary, modifier = Modifier.size(18.dp))
+        }
     }
 }
 
@@ -452,12 +456,23 @@ internal class TakeUndo {
     private var tempo = 0.0
     private var since: Project? = null
     private var wasTakeDone = false
+
+    /** C18-live-120: a song as seen here: its seconds, its parts when told. */
+    private class Seen(val seconds: Int, val parts: List<Any>?)
+
+    /** The song while no performance is just kept, and the other one it followed. */
+    private var seen: Seen? = null
+    private var seenBefore: Seen? = null
     private var wasDone = false
 
     fun follow(ui: PadLiveUi) {
         val done = ui.played is PlayedTakeUi.Done
         when {
-            ui.takeDone && !wasTakeDone -> note(tr("Annuler efface ta perf (%s) du morceau.", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), ui)
+            ui.takeDone && !wasTakeDone -> {
+                val own = lastPerfSeconds(ui)
+                note(tr("Annuler efface ta perf (%s) du morceau.", "%d:%02d".format(own / 60, own % 60)), ui)
+                lastTold = since?.let { it to own }
+            }
             // The brick comes in the same frame as the end of the sheet (placeInBrick): checked first.
             (wasDone || placing) && ui.message == tr("Ta prise est dans une brique du Live (Plus › Briques).") -> {
                 stopPlacing()
@@ -479,8 +494,25 @@ internal class TakeUndo {
             what != null && (ui.pads != pads || ui.tempoBpm != tempo || !ui.canUndo) -> clear()
             what != null -> ui.song?.undoKey().let { now -> if (sameStep(since, now)) since = now else clear() }
         }
+        if (!ui.takeDone) {
+            val now = Seen(ui.perfSeconds, ui.song?.song)
+            if (seen?.seconds != now.seconds || seen?.parts != now.parts) seenBefore = seen
+            seen = now
+        }
         wasTakeDone = ui.takeDone
         wasDone = done
+    }
+
+    /** C18-live-120: what « Annuler » erases: the performance's own part when it went after the song, all of it when it replaced it. */
+    private fun lastPerfSeconds(ui: PadLiveUi): Int {
+        val now = ui.song?.song
+        // The song may be seen written a moment before its performance is said kept: the one before that, then.
+        val before = (if (now != null && seen?.parts == now) seenBefore else seen)
+            // Pad Live opened again on a performance already kept: the length told then.
+            ?: return lastTold?.takeIf { sameStep(it.first, ui.song?.undoKey()) }?.second ?: ui.perfSeconds
+        val parts = before.parts
+        val after = parts == null || now == null || now.size > parts.size && now.subList(0, parts.size) == parts
+        return (ui.perfSeconds - before.seconds).takeIf { after && it > 0 } ?: ui.perfSeconds
     }
 
     private fun note(said: String, ui: PadLiveUi) {
@@ -493,6 +525,11 @@ internal class TakeUndo {
     fun stopPlacing() {
         placing = false
         placingFrom = null
+    }
+
+    private companion object {
+        /** The last performance told, and its own seconds: kept when Pad Live closes, its screen's memory does not live on. */
+        var lastTold: Pair<Project, Int>? = null
     }
 
     fun clear() {

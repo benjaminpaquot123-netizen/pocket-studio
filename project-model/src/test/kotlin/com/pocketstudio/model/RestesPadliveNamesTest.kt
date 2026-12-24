@@ -51,7 +51,8 @@ class RestesPadliveNamesTest {
     private companion object {
         const val PADS = "Pads live"
         const val CLOSE = "Fermer le panneau"
-        const val HINT = "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le doigt " +
-            "pour régler le son ou la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache)."
+        const val HINT = "Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre : glisse à gauche (grave) ou à droite (aigu). " +
+            "Roulement : monte le doigt sur le panneau, puis glisse pour la vitesse. Avec « Plus » : Montée (un souffle), Chute (ça freine), " +
+            "Bégaie (son haché). Pour le garder allumé : « Plus », puis « Effets »."
     }
 }

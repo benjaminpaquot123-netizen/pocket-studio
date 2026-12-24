@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -155,6 +156,9 @@ private fun ScaleKey(
     modifier: Modifier,
 ) {
     var down by remember { mutableStateOf(false) }
+    // C18T-04 (C18-live-26, C18-notes-01): the gesture outlives a change of track or of « Accords »: read at each touch.
+    val playOn by rememberUpdatedState(onNoteOn)
+    val playOff by rememberUpdatedState(onNoteOff)
     val shape = RoundedCornerShape(10.dp)
     // The root (the note the song turns around) in the accent colour, the others ivory.
     val base = if (isRoot) lerp(Neon.Cyan, Color.White, 0.55f) else Color(0xFFF2F2EE)
@@ -169,12 +173,14 @@ private fun ScaleKey(
             .pointerInput(note) {
                 detectTapGestures(onPress = { at ->
                     down = true
-                    onNoteOn(note, (0.35f + 0.65f * at.y / size.height).coerceIn(0.2f, 1f))
+                    // Let go on what played it, whatever changed meanwhile: no stuck note.
+                    val release = playOff
+                    playOn(note, (0.35f + 0.65f * at.y / size.height).coerceIn(0.2f, 1f))
                     try {
                         tryAwaitRelease()
                     } finally {
                         down = false
-                        onNoteOff(note)
+                        release(note)
                     }
                 })
             },
@@ -183,7 +189,7 @@ private fun ScaleKey(
         val ink = if (down) Neon.OnAccent else Color(0xFF3C4047)
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(bottom = 8.dp)) {
             Text(name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = ink, maxLines = 1, softWrap = false)
-            Text("$degree", style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.6f))
+            Text("$degree", style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = 0.85f))
         }
     }
 }

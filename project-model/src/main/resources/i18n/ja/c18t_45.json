@@ -4,5 +4,9 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre.": "パートのフラグをタップ：そのシートが開きます。",
   "%s seulement": "%s だけ",
   "Elle ne dure qu'une mesure : rallonge-la d'abord.": "1小節しかありません。先に長くしてね。",
-  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "1回だけ再生されます。1回増やしてから分割してね。"
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "1回だけ再生されます。1回増やしてから分割してね。",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "名前が変わるのはこの部分だけで、パート「%s」全体は変わりません。",
+  "+ gris : une partie dure 1 mesure au plus. Pour plus, ajoute-la encore une fois.": "+ボタンがグレー: パートの長さは最大1小節です。もっと欲しいときは、もう一度追加してください。",
+  "+ gris : une partie dure %d mesures au plus. Pour plus, ajoute-la encore une fois.": "+ボタンがグレー: パートの長さは最大%d小節です。もっと欲しいときは、もう一度追加してください。",
+  "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "曲を再生中：このパートを編集すると、手元でループします。"
 }

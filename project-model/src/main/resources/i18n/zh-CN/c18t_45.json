@@ -4,5 +4,9 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre.": "点段落的旗标：打开它的面板。",
   "%s seulement": "仅 %s",
   "Elle ne dure qu'une mesure : rallonge-la d'abord.": "它只有一个小节：先把它加长。",
-  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "它只播放一次。先加一次，再切开。"
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "它只播放一次。先加一次，再切开。",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "只有这一段改名，整个段落“%s”不变。",
+  "+ gris : une partie dure 1 mesure au plus. Pour plus, ajoute-la encore une fois.": "+ 变灰：一个段落最长 1 小节。想要更多，就再添加一次。",
+  "+ gris : une partie dure %d mesures au plus. Pour plus, ajoute-la encore une fois.": "+ 变灰：一个段落最长 %d 小节。想要更多，就再添加一次。",
+  "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "歌曲正在播放：修改这个段落，它就会留在你手边循环。"
 }

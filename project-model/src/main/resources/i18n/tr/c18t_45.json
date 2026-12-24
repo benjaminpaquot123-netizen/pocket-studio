@@ -4,5 +4,9 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre.": "Bir bölüm bayrağına dokun: sayfası açılır.",
   "%s seulement": "Yalnızca %s",
   "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Yalnızca bir ölçü sürüyor: önce uzat.",
-  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Yalnızca bir kez çalıyor. Bir kez ekle, sonra böl."
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Yalnızca bir kez çalıyor. Bir kez ekle, sonra böl.",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "Yalnızca bu parçanın adı değişir, “%s” bölümünün tamamının değil.",
+  "+ gris : une partie dure 1 mesure au plus. Pour plus, ajoute-la encore une fois.": "Gri +: bir bölüm en fazla 1 ölçü sürer. Daha fazlası için onu bir kez daha ekle.",
+  "+ gris : une partie dure %d mesures au plus. Pour plus, ajoute-la encore une fois.": "Gri +: bir bölüm en fazla %d ölçü sürer. Daha fazlası için onu bir kez daha ekle.",
+  "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "Şarkı çalıyor: bu bölümü değiştir, döngüde parmaklarının altında kalır."
 }

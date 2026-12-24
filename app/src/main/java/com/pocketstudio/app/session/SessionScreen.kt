@@ -161,7 +161,7 @@ class SessionScreenUi(
     /** The part sheet of part [i]: from the project when given, else from the song and the scenes. */
     fun sheet(i: Int): PartSheetUi? = sheetOf(i) ?: song.getOrNull(i)?.let { part ->
         PartSheetUi(
-            index = i, number = partNumber(i, part.scene, label(part.scene)), title = title(part.scene), bars = barsOf(part), played = song.count { it.scene == part.scene }, first = i == 0,
+            index = i, number = partNumber(i, song, ::label), title = title(part.scene), bars = barsOf(part), played = song.count { it.scene == part.scene }, first = i == 0,
             repeats = if (part.bars == null) part.repeats else null, songSize = song.size,
         )
     }
@@ -559,6 +559,9 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         var renameScene by rememberSaveable { mutableStateOf(-1) }
         // V1-004: « Renommer » from the row of a part in several pieces names them all.
         var renameWhole by rememberSaveable { mutableStateOf(false) }
+        // V1-054: the sheet was opened from a part's own row, not from one of its unfolded pieces: moved next to a part of
+        // the same name, it is that card's sheet, and renames it whole.
+        var openCard by rememberSaveable { mutableStateOf(false) }
         // F38, DIALOG-38: what a « Dupliquer » made, said here (the sheet is gone), until the song changes again.
         var copySaid by remember { mutableStateOf<Pair<Int, String>?>(null) }
         val copied: (Int) -> Unit = { i -> copySaid = (ui.song.size + 1) to copySaidText(ui.title(ui.song[i].scene)) }
@@ -581,10 +584,10 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             // A row's state (its open sheet) follows its index, as it did before the grouping: a part moved by an add
             // (« Montée avant ») never shows the sheet opened on another part.
             if (!grouped) section.forEach { i -> key(i) {
-                PartRow(i, ui.song[i], ui, actions, countWidth, openSheet = { openPart = i; openWhole = false }, modifier = if (i == ui.song.lastIndex) lastModifier else Modifier)
+                PartRow(i, ui.song[i], ui, actions, countWidth, openSheet = { openPart = i; openWhole = false; openCard = true }, modifier = if (i == ui.song.lastIndex) lastModifier else Modifier)
             } } else {
                 val open = sectionKey in opened || sectionKey == growth.key
-                key("section", section.first) { SectionRow(section, base, ui, actions, open, openSheet = { openPart = section.first; openWhole = true },
+                key("section", section.first) { SectionRow(section, base, ui, actions, open, openSheet = { openPart = section.first; openWhole = true; openCard = true },
                     toggle = {
                         if (open && sectionKey == growth.key) { growth.key = null; refold++ }
                         opened = if (open) opened - sectionKey else opened + sectionKey
@@ -592,7 +595,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                     modifier = if (!open && section.last == ui.song.lastIndex) lastModifier else Modifier) }
                 if (open) section.forEach { i -> key(i) {
                     // F41-B (SEA-85): the pieces of a part say which one they are (« Bout 2 · A · Intro »), in order.
-                    PartRow(i, ui.song[i], ui, actions, countWidth, openSheet = { openPart = i; openWhole = false }, piece = i - section.first + 1,
+                    PartRow(i, ui.song[i], ui, actions, countWidth, openSheet = { openPart = i; openWhole = false; openCard = false }, piece = i - section.first + 1,
                         modifier = Modifier.padding(start = 16.dp).then(if (i == ui.song.lastIndex) lastModifier else Modifier))
                 } }
             }
@@ -600,11 +603,12 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         copySaid?.takeIf { it.first == ui.song.size }?.let { (_, text) ->
             Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.padding(vertical = 4.dp).testTag("part_copy_said"))
         }
-        if (openPart in ui.song.indices) PartSheetHost(openPart, ui.song[openPart], openWhole, ui, actions, insertAfter = { inserting = it },
-            close = { openPart = -1 }, rename = { renameScene = it; renameWhole = openWhole }, moved = { openPart = it }, copied = copied)
+        if (openPart in ui.song.indices) PartSheetHost(openPart, ui.song[openPart], openWhole, openCard, ui, actions, insertAfter = { inserting = it },
+            close = { openPart = -1 }, rename = { renameScene = it; renameWhole = openCard && inPieces(ui.song, labels, openPart) }, moved = { openPart = it }, copied = copied)
         // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
         if (renameScene >= 0) RenameSceneDialog(renameScene, ui.label(renameScene),
             played = if (renameWhole) songSections(ui.song, labels).count { sectionScene(ui.song[it.first].scene, labels) == renameScene } else ui.playedCount(renameScene),
+            pieceOf = if (renameWhole) null else pieceOfPart(ui.song, labels, renameScene)?.let(ui::title),
             onDone = { label ->
                 if (renameWhole) wholePartNames(labels, renameScene, label).forEach { (i, name) -> actions.rename(i, name) } else actions.rename(renameScene, label)
                 renameScene = -1
@@ -693,6 +697,14 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
                 ),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_max"),
             )
+            // V1-161: so does a greyed « + » on a part set in bars, at its longest.
+            if (ui.song.any { (it.bars ?: 0) >= SongPart.MAX_BARS }) Text(
+                trCount(
+                    SongPart.MAX_BARS, "+ gris : une partie dure 1 mesure au plus. Pour plus, ajoute-la encore une fois.",
+                    "+ gris : une partie dure %d mesures au plus. Pour plus, ajoute-la encore une fois.",
+                ),
+                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_bars_max"),
+            )
         }
         // ▶ in the top bar plays the song (a part touched above plays from it): no second button here.
         // Everything acting on the sound (effects, sends, curves), each with a way to where it is set.
@@ -745,7 +757,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
     }
     inserting?.let { after ->
         ScenePickerDialog(
-            title = tr("Insérer après la partie %d", after + 1),
+            title = partNumber(after, ui.song, ui::label)?.let { tr("Insérer après la partie %d", it) } ?: tr("Insérer après"),
             ui = ui,
             onPick = { scene -> actions.insertPart(after + 1, scene); inserting = null },
             onNew = { copy -> actions.newPart(copy, after + 1); inserting = null },
@@ -895,6 +907,14 @@ internal fun SongPart.lengthStep(bars: Int, by: Int): PartIntent? =
 internal fun stepInSong(step: Int, total: Int): Int = if (step < 0) -1 else if (total > 0) step % total else step
 
 private val PIECE_TAIL = Regex("""( \d+)?( \+)?$""")
+private val ENDS_WITH_NUMBER = Regex(""" \d+$""")
+
+/** Whether [song]'s part [index] is one of several side by side that are one part for the listener (see [songSections]). */
+private fun inPieces(song: List<SongPart>, labels: List<String>, index: Int): Boolean = songSections(song, labels).any { index in it && it.count() > 1 }
+
+/** V1-004: the scene naming the whole part that [scene] is only a piece of in [song] (null: a part by itself). */
+internal fun pieceOfPart(song: List<SongPart>, labels: List<String>, scene: Int): Int? =
+    songSections(song, labels).firstOrNull { s -> s.any { song[it].scene == scene } && s.any { song[it].scene != scene } }?.let { sectionScene(scene, labels) }
 
 /**
  * V1-004: [name] given to a whole part, its base [base] and its pieces (« Intro », « Intro 2 », « Intro + »): the names that
@@ -910,8 +930,10 @@ internal fun wholePartNames(labels: List<String>, base: Int, name: String): List
     fun named(tail: String) = root.take(Scene.MAX_LABEL - tail.length).trimEnd() + tail
     return pieces.map { i ->
         val tail = PIECE_TAIL.find(labels[i])?.value.orEmpty()
-        val wanted = if (i == base) clean else named(tail)
-        val free = wanted.takeIf { it !in taken } ?: generateSequence(2) { it + 1 }.map { named(" $it") }.first { it !in taken }
+        // « Drop 2 + » would belong to « Drop »: after a name ending with a number, the piece holds one of its own (« Drop 2 2 + »).
+        val plus = if (tail.endsWith(Scene.ENERGY_SUFFIX)) Scene.ENERGY_SUFFIX else ""
+        val wanted = if (i == base) clean else named(tail).takeUnless { tail == Scene.ENERGY_SUFFIX && ENDS_WITH_NUMBER.containsMatchIn(root) }
+        val free = wanted?.takeIf { it !in taken } ?: generateSequence(2) { it + 1 }.map { named(" $it$plus") }.first { it !in taken }
         taken += free
         i to free
     }.filter { (i, n) -> n != labels[i] }
@@ -1106,7 +1128,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
 
 /** The sheet of part [i] (intentions, move, copy, remove); [close] when it is done or the part is gone. */
 @Composable
-private fun PartSheetHost(i: Int, part: SongPart, whole: Boolean, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: (Int) -> Unit, moved: (Int) -> Unit, copied: (Int) -> Unit = {}) {
+private fun PartSheetHost(i: Int, part: SongPart, whole: Boolean, card: Boolean, ui: SessionScreenUi, actions: SessionActions, insertAfter: (Int) -> Unit, close: () -> Unit, rename: (Int) -> Unit, moved: (Int) -> Unit, copied: (Int) -> Unit = {}) {
     val sheet = ui.sheet(i)
     if (sheet == null) {
         LaunchedEffect(Unit) { close() }
@@ -1116,7 +1138,7 @@ private fun PartSheetHost(i: Int, part: SongPart, whole: Boolean, ui: SessionScr
     val labels = ui.scenes.map { it?.label.orEmpty() }
     // V1-004: opened from the row of a part in several pieces, the sheet bears that row's name (« A · Intro », even when
     // the song starts with « Intro 2 ») and renames that part.
-    val named = if (whole && songSections(ui.song, labels).any { it.first == i && it.count() > 1 }) sectionScene(part.scene, labels) else part.scene
+    val named = if (card && inPieces(ui.song, labels, i)) sectionScene(part.scene, labels) else part.scene
     PartSheet(
         // L28 (SYNTH-4): « Toutes les N » opens the part's editor: the sheet goes, not left over it.
         if (named == part.scene) sheet else sheet.copy(title = ui.title(named)), onIntent = { val next = it.sheetIndexAfter(ui.project(), i); actions.partIntent(i, it); if (it == PartIntent.EditAll) { close(); actions.openEditor(i) } else if (next != i) moved(next) }, close = close,
@@ -1548,13 +1570,13 @@ private fun Modifier.fitWhole(): Modifier = this.then(
 
 /** Names scene [index]: a song section in one touch, or any name typed. */
 @Composable
-internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> Unit, onDismiss: () -> Unit, played: Int = 1) {
+internal fun RenameSceneDialog(index: Int, current: String, onDone: (String) -> Unit, onDismiss: () -> Unit, played: Int = 1, pieceOf: String? = null) {
     // Tour 5, lot « langues » (D c #38): the field says the section in the app's language; the part keeps its section.
     var name by remember(index) { mutableStateOf(shownSection(current)) }
     ScaledAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(tr("Nommer la partie %s", Scene.NAMES.getOrElse(index) { "?" })) },
-        text = { RenameSceneFields(name, played) { name = it } },
+        text = { RenameSceneFields(name, played, pieceOf) { name = it } },
         confirmButton = { TextButton(onClick = { onDone(sectionKeyOf(name)) }, modifier = Modifier.testTag("scene_name_ok")) { Text(tr("Valider"), color = Neon.TextPrimary) } },
         dismissButton = {
             Row {
@@ -1611,7 +1633,7 @@ internal fun sectionKeyOf(shown: String): String {
  * dialog holding a text field never goes idle, so its test draws these alone).
  */
 @Composable
-internal fun RenameSceneFields(name: String, played: Int = 1, setName: (String) -> Unit) {
+internal fun RenameSceneFields(name: String, played: Int = 1, pieceOf: String? = null, setName: (String) -> Unit) {
     // V1-046: on a phone lying down the dialog is lower than its words: it scrolls, the field (last) keeps its height.
     Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // F39, DIALOG-62: a part played at several places of the song keeps one name: said before it changes everywhere.
@@ -1622,6 +1644,13 @@ internal fun RenameSceneFields(name: String, played: Int = 1, setName: (String) 
             ),
             style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("scene_name_everywhere"),
         )
+        // V1-004: named from an unfolded piece, a flag or a block, only that piece changes: said before it is done.
+        pieceOf?.let {
+            Text(
+                tr("Seul ce bout change de nom, pas toute la partie « %s ».", it),
+                style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("scene_name_piece"),
+            )
+        }
         Text(tr("Quel moment du morceau est-ce ?"), style = MaterialTheme.typography.bodyMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Scene.SECTIONS.forEach { s ->

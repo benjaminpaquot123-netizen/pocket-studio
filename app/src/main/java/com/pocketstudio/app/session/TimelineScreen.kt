@@ -141,6 +141,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.pocketstudio.model.ClipPreview
 import com.pocketstudio.model.DefaultNames
+import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.AutomationLane
+import com.pocketstudio.model.PartIntents
 import com.pocketstudio.model.PartSpan
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
@@ -156,11 +159,14 @@ import com.pocketstudio.model.clipPreviewInSteps
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.partAtStep
+import com.pocketstudio.model.partBar
+import com.pocketstudio.model.partBars
 import com.pocketstudio.model.partSpans
 import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.songLoopOf
+import com.pocketstudio.model.songSections
 import com.pocketstudio.model.splitBar
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
@@ -590,6 +596,7 @@ fun TimelineScreen(
     expand: (() -> Unit)? = null,
 ) {
     val p = ui.project
+    val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
     var immersive by rememberSaveable { mutableStateOf(false) }
     com.pocketstudio.app.live.HideSystemBars(immersive)
     var showLanes by rememberSaveable { mutableStateOf(true) }
@@ -700,7 +707,11 @@ fun TimelineScreen(
             }
             if (p.song.isEmpty()) {
                 Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(tr("Le morceau est vide : ajoute des parties (Structure › Parties) pour les voir ici, piste par piste."), color = Neon.TextSecondary)
+                    Text(
+                        // V1-246: Simple mode has no « Structure » tab: the one it names is « Mon morceau ».
+                        if (simple) tr("Le morceau est vide : ajoute des parties dans « Mon morceau ».")
+                        else tr("Le morceau est vide : ajoute des parties (Structure › Parties) pour les voir ici, piste par piste."),
+                        color = Neon.TextSecondary)
                     OutlinedButton(onClick = actions.back, colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = Neon.TextPrimary), modifier = Modifier.testTag("timeline_empty_back")) { Text(if (embedded) tr("Voir les parties") else tr("Revenir au morceau")) }
                 }
                 return@Column
@@ -1290,7 +1301,7 @@ private fun TimelineRuler(
                     if (ended) {
                         val to = partAt(dragX)
                         if (dragFrom >= 0 && abs(dragX - dragStartX) < slop) sheetFor = dragFrom
-                        else if (dragFrom >= 0 && to >= 0 && to != dragFrom) latestActions.movePart(dragFrom, to)
+                        else if (dragFrom >= 0 && to >= 0 && to != dragFrom) latestActions.movePart(dragFrom, dropPlace(latestUi.project, dragFrom, to))
                         if (loopFrom >= 0 && to >= 0) latestActions.setLoop(songLoopOf(loopFrom, to, latestUi.project.song.size))
                     }
                     dragFrom = -1
@@ -1383,8 +1394,9 @@ private fun TimelineRuler(
         }
         // Where a part being moved goes.
         if (dragFrom >= 0) {
-            val to = partAt(dragX)
-            if (to >= 0 && to != dragFrom) {
+            val over = partAt(dragX)
+            if (over >= 0 && over != dragFrom) {
+                val to = dropPlace(p, dragFrom, over)
                 val x = (if (to > dragFrom) spans[to].end else spans[to].start) * stepPx - x0
                 drawRect(colors.next, Offset(x - 1.5.dp.toPx(), 0f), Size(3.dp.toPx(), h))
             }
@@ -1426,7 +1438,7 @@ private fun TimelineRuler(
     }
     insertingAfter?.let { i ->
         TimelineScenePicker(
-            title = tr("Insérer après la partie %d", p.song.getOrNull(i)?.let { partNumber(i, it.scene, p.sceneLabel(it.scene)) } ?: (i + 1)), p = p, current = -1,
+            title = insertTitle(p, i), p = p, current = -1,
             onPick = { scene -> actions.insertPart(i + 1, scene); insertingAfter = null },
             onDismiss = { insertingAfter = null },
         )
@@ -1435,13 +1447,113 @@ private fun TimelineRuler(
         RenameSceneDialog(
             scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
             onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null },
-            onDismiss = { renaming = null },
+            onDismiss = { renaming = null }, pieceOf = pieceOfPart(p, scene),
         )
     }
 }
 
-/** A fade of a stem's piece, in song steps; [rises]: at its start, else at its end. */
-private class StemFade(val from: Float, val to: Float, val rises: Boolean)
+/** « Insérer après la partie 3 », the number its sheet and its row say (V1-209), or « Insérer après » when it says none. */
+private fun insertTitle(p: Project, index: Int): String =
+    partNumber(index, p.song, p::sceneLabel)?.let { tr("Insérer après la partie %d", it) } ?: tr("Insérer après")
+
+private fun pieceOfPart(p: Project, scene: Int): String? = pieceOfPart(p.song, p.allScenes.map { it.label }, scene)?.let(p::sceneTitle)
+
+/**
+ * V1-054: where the flag of part [from], let go over part [over], goes: before the whole part [over] is a piece of
+ * (dragged left) or after it (dragged right), never between two of its pieces. Inside its own part: right there.
+ */
+internal fun dropPlace(p: Project, from: Int, over: Int): Int {
+    val section = p.songSections().firstOrNull { over in it } ?: return over
+    return if (from in section) over else if (over < from) section.first else section.last
+}
+
+/**
+ * A fade heard on a block, in song steps; [rises]: at its start, else at its end (silent then up to [silentTo]).
+ * It shows on the blocks lying within [within] only (a take's own stretch, the part it was set on).
+ */
+private class StemFade(
+    val from: Float, val to: Float, val rises: Boolean,
+    val within: ClosedFloatingPointRange<Float> = Float.NEGATIVE_INFINITY..Float.POSITIVE_INFINITY, val silentTo: Float = to,
+)
+
+/**
+ * V1-173: the fades of a block drawn from [left] to [right] and lying around the song step [middle], cut out of its body
+ * ([top] to [bottom]): the sound rises from its start, falls to its end. [origin]: the song step at x = 0.
+ */
+private fun DrawScope.drawFades(
+    fades: List<StemFade>, origin: Float, middle: Float, stepPx: Float, left: Float, right: Float, top: Float, bottom: Float, colors: TimelinePalette,
+) = fades.forEach { f ->
+    val x0 = (f.from - origin) * stepPx
+    val x1 = (f.to - origin) * stepPx
+    val end = maxOf(x1, (f.silentTo - origin) * stepPx)
+    if (middle in f.within && end > left && x0 < right) clipRect(left = left, top = top, right = right, bottom = bottom) {
+        val low = Offset(if (f.rises) x0 else x1, bottom)
+        val high = Offset(if (f.rises) x1 else x0, top)
+        drawPath(
+            Path().apply {
+                moveTo(low.x, low.y)
+                if (end > x1) lineTo(end, bottom)
+                lineTo(if (end > x1) end else low.x, top)
+                lineTo(high.x, high.y)
+                close()
+            },
+            colors.rowA.copy(alpha = 0.75f),
+        )
+        drawLine(colors.text, low, high, 1.5.dp.toPx())
+    }
+}
+
+/**
+ * V1-173: the fades set in the parts' sheets (« Fondu d'entrée », « Fondu de sortie »), read back from the song curve they
+ * write on the whole mix (see [com.pocketstudio.model.fadeIn]): every track of the part is heard through them.
+ */
+private fun partFades(p: Project): List<StemFade> {
+    val lane = p.automation.firstOrNull { it.target == AutoTarget.masterVolume() && it.mode == AutomationLane.SONG } ?: return emptyList()
+    val perBar = lane.pointsPerBar(p.beatsPerBar)
+    val step = p.stepsPerBar.toFloat() / perBar
+    return p.song.indices.mapNotNull { i ->
+        val start = p.partBar(i)
+        val end = start + p.partBars(i)
+        val first = start * perBar
+        // The point the fade ends on: the part's last bar, or the last beat of a part of one bar.
+        val last = if (end - start > 1) (end - 1) * perBar else maxOf(first, end * perBar - 1)
+        val a = lane.songValues.getOrNull(first) ?: return@mapNotNull null
+        val b = lane.songValues.getOrNull(last) ?: return@mapNotNull null
+        val rises = a <= 0.01f && b >= 0.99f
+        if (last == first || !rises && !(a >= 0.99f && b <= PartIntents.FADE_FLOOR + 0.01f)) return@mapNotNull null
+        val stop = end * p.stepsPerBar.toFloat()
+        StemFade(first * step, last * step, rises, within = start * p.stepsPerBar.toFloat()..stop, silentTo = if (rises) last * step else stop)
+    }
+}
+
+/** Under this (seconds) a take's fade only keeps it from clicking: nothing to show. */
+private const val SHOWN_FADE = 0.05f
+
+/** V1-173: the fades of the audio track [key]'s take, at each place it is heard (the stretches of [com.pocketstudio.model.audioSpans]). */
+private fun clipFades(p: Project, key: String): List<StemFade> {
+    val track = p.audioTracks.firstOrNull { SongPart.audio(it.id) == key } ?: return emptyList()
+    val clip = track.clip?.takeIf { it.fadeIn > SHOWN_FADE || it.fadeOut > SHOWN_FADE } ?: return emptyList()
+    fun steps(seconds: Float) = (seconds * p.tempoBpm / 15.0).toFloat()
+    val late = steps(clip.offsetMs / 1000f)
+    val length = clip.steps(p.tempoBpm) + late.roundToInt()
+    fun fades(at: Int, end: Int, whole: Boolean, within: ClosedFloatingPointRange<Float>) = listOfNotNull(
+        StemFade(at + late, at + late + steps(clip.fadeIn), true, within).takeIf { clip.fadeIn > SHOWN_FADE },
+        // A take cut by its own loop never comes to its fade out.
+        StemFade(end - steps(clip.fadeOut), end.toFloat(), false, within).takeIf { clip.fadeOut > SHOWN_FADE && whole },
+    )
+    if (clip.song) return fades(clip.start, clip.start + length, true, Float.NEGATIVE_INFINITY..Float.POSITIVE_INFINITY)
+    return p.partSpans.flatMap { sp ->
+        val part = p.song[sp.index]
+        // Where the take's own bar 1 falls: before the part, when it carries on from the one before.
+        val origin = sp.start - part.fromBars(key) * p.stepsPerBar
+        if (clip.once) return@flatMap fades(origin + clip.start, origin + clip.start + length, true, sp.start.toFloat()..sp.end.toFloat())
+        val loop = clip.loopSteps.coerceAtLeast(1)
+        val first = origin + clip.start + ((sp.start - origin - clip.start) / loop).coerceAtLeast(0) * loop
+        (first until sp.end step loop).take(256).flatMap { at ->
+            fades(at, at + minOf(length, loop), length <= loop, maxOf(at, sp.start).toFloat()..minOf(at + loop, sp.end).toFloat())
+        }
+    }
+}
 
 /** V1-173: the fades of the track [key]'s pieces, when it is one of the song's stems. */
 private fun stemFades(p: Project, key: String): List<StemFade> {
@@ -1472,7 +1584,7 @@ private fun TimelineGrid(
     val clipLabels = remember(measurer) { LabelCache { measurer.measure(it, clipStyle, maxLines = 1) } }
     // What each track plays in each scene, worked out once per version of the project.
     val previews = remember(p) { HashMap<Pair<Int, String>, ClipPreview>() }
-    val fades = remember(p, ui.rows) { ui.rows.associate { it.key to stemFades(p, it.key) } }
+    val fades = remember(p, ui.rows) { partFades(p).let { parts -> ui.rows.associate { it.key to stemFades(p, it.key) + clipFades(p, it.key) + parts } } }
     // The song curves as the engine plays them, a value per point.
     val curves = remember(p.automation, p.songBars, p.beatsPerBar, ui.lanes) {
         ui.lanes.associate { l ->
@@ -1622,16 +1734,7 @@ private fun TimelineGrid(
                                 drawRect(ink.copy(alpha = 0.35f), Offset(maxOf(a, 0f), bodyTop + bodyH * 0.42f), Size((minOf(b, w) - maxOf(a, 0f)).coerceAtLeast(0f), bodyH * 0.16f))
                             }
                             // V1-173: a fade cut out of the block's body: the sound rises from its start, falls to its end.
-                            fades[row.key]?.forEach { f ->
-                                val x0 = cl + (f.from - sp.start) * stepPx
-                                val x1 = cl + (f.to - sp.start) * stepPx
-                                if (x1 > a && x0 < b) clipRect(left = a, top = bodyTop, right = b, bottom = top + h) {
-                                    val low = Offset(if (f.rises) x0 else x1, top + h)
-                                    val high = Offset(if (f.rises) x1 else x0, bodyTop)
-                                    drawPath(Path().apply { moveTo(low.x, low.y); lineTo(low.x, bodyTop); lineTo(high.x, high.y); close() }, colors.rowA.copy(alpha = 0.75f))
-                                    drawLine(colors.text, low, high, 1.5.dp.toPx())
-                                }
-                            }
+                            drawFades(fades[row.key].orEmpty(), sp.start - cl / stepPx, sp.start + (r.start + r.endInclusive) / 2f * sp.steps, stepPx, a, b, bodyTop, top + h, colors)
                             drawRoundRect(lerp(color, Color.White, 0.2f).copy(alpha = 0.55f), Offset(a, top), Size(bw, h), radius, style = Stroke(1.dp.toPx()))
                         }
                         return@forEachIndexed
@@ -1667,6 +1770,7 @@ private fun TimelineGrid(
                             k += passSteps
                         }
                     }
+                    drawFades(fades[row.key].orEmpty(), sp.start - cl / stepPx, (sp.start + sp.end) / 2f, stepPx, cl, cl + cw, top + strip, top + h, colors)
                     drawRoundRect(lerp(color, Color.White, 0.2f).copy(alpha = 0.45f), Offset(cl, top), Size(cw, h), radius, style = Stroke(1.dp.toPx()))
                 }
             }
@@ -1874,12 +1978,12 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     val songBar = (p.partSpans.getOrNull(m.part)?.start ?: 0) / p.stepsPerBar
     val cutAt = p.splitBar(m.part, m.bar.coerceAtLeast(1))
     // V1-209: the number its sheet and its row say.
-    val number = partNumber(m.part, part.scene, p.sceneLabel(part.scene))
+    val number = partNumber(m.part, p.song, p::sceneLabel)
     Box(Modifier.offset { IntOffset(m.x.roundToInt(), m.y.roundToInt()) }.size(1.dp)) {
         ScaledDropdownMenu(expanded = picking == null && !inserting && !sheet && renaming == null, onDismissRequest = close) {
             val trackName = ui.rows.firstOrNull { it.key == key }?.name?.let(DefaultNames::shown)
             Text(
-                tr("Partie %d", number) + " · " + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
+                (number?.let { tr("Partie %d", it) + " · " } ?: "") + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
                 style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
@@ -2002,12 +2106,12 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
         RenameSceneDialog(
             scene, p.scenes.getOrNull(scene)?.label.orEmpty(),
             onDone = { label -> actions.renameScene?.invoke(scene, label); renaming = null; close() },
-            onDismiss = { renaming = null; close() },
+            onDismiss = { renaming = null; close() }, pieceOf = pieceOfPart(p, scene),
         )
     }
     if (inserting) {
         TimelineScenePicker(
-            title = tr("Insérer après la partie %d", number), p = p, current = -1,
+            title = insertTitle(p, m.part), p = p, current = -1,
             onPick = { scene -> actions.insertPart(m.part + 1, scene); close() },
             onDismiss = close,
         )

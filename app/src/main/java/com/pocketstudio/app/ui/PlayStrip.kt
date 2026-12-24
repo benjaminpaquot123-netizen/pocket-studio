@@ -115,7 +115,9 @@ fun playPosition(p: Project, playing: Boolean, songIndex: Int, bar: Int, playFro
         playing && songIndex >= 0 && songIndex < song.size -> {
             val start = p.songStepOf(songIndex) / spb
             PlayPosition(
-                partName(p, song[songIndex].scene), (if (bar >= 0) bar else start).coerceIn(0, songBars - 1) + 1, songBars,
+                partName(p, song[songIndex].scene),
+                // V1-228: past the song's end (it loops), back at its start, as Structure and the timeline count it.
+                com.pocketstudio.app.session.stepInSong(if (bar >= 0) bar else start, songBars) + 1, songBars,
                 // Tour 6 lot 7 (U1): the part queued (« Jouer depuis… » while the song plays), said until it comes.
                 next = queued.takeIf { it in song.indices && it != songIndex }?.let { partName(p, song[it].scene) },
             )

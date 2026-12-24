@@ -4,5 +4,9 @@
   "Toucher un drapeau de partie : sa feuille s'ouvre.": "Tocar la bandera de una parte: se abre su ficha.",
   "%s seulement": "Solo %s",
   "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Solo dura un compás: alárgala primero.",
-  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Suena una sola vez. Añade una vez y luego divídela."
+  "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Suena una sola vez. Añade una vez y luego divídela.",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "Solo cambia el nombre de este trozo, no el de toda la parte «%s».",
+  "+ gris : une partie dure 1 mesure au plus. Pour plus, ajoute-la encore une fois.": "+ en gris: una parte dura 1 compás como máximo. Para más, añádela otra vez.",
+  "+ gris : une partie dure %d mesures au plus. Pour plus, ajoute-la encore une fois.": "+ en gris: una parte dura %d compases como máximo. Para más, añádela otra vez.",
+  "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "La canción suena: modifica esta parte y se queda bajo tus dedos, en bucle."
 }

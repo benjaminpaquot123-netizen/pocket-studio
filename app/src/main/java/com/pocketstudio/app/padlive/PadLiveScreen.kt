@@ -1128,7 +1128,8 @@ private fun PadLivePad(
             val grown = WORD_ROOM * fontScale.coerceIn(1f, 1.5f)
             val word = if (maxHeight < PADS_KEPT_ROW || !nameFits(name.orEmpty(), style, maxWidth, maxHeight - grown)) WORD_ROOM else grown
             val nameRoom = (maxHeight - word).coerceAtLeast(NAME_LEAST)
-            val nameStyle = if (big) hyphenStyle(name.orEmpty(), style, maxWidth, nameRoom) else style
+            // V2-126: at any text size with a hyphen (« Acid-303-Loop » on the pads « Plus » makes lower).
+            val nameStyle = if (big || '-' in name.orEmpty()) hyphenStyle(name.orEmpty(), style, maxWidth, nameRoom) else style
             // C18-langues-03, C18-live-106: « boucle » was « bou… » on a small phone, its margins taking a third of its room.
             // There it starts right after the settings icon, its letters closer, and only the longest get under 8 sp (« vasthouden · 4 »).
             val narrow = maxWidth < NARROW_PAD

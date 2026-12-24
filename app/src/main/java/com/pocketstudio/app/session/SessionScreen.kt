@@ -675,7 +675,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // above the parts it pushed the first one off a phone's screen (SpacesTest).
         if (ui.song.isNotEmpty()) {
             Text(
-                tr("− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois."),
+                tr("− raccourcit, + allonge. − gris : la partie joue déjà une seule fois ou une mesure."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_repeats_help"),
             )
             // F39, SEA-11: a greyed « Une fois de plus » (the part already plays its most) says why.
@@ -1068,7 +1068,7 @@ private fun PartRow(i: Int, part: SongPart, ui: SessionScreenUi, actions: Sessio
         }
         if (!stacked) PartButtons(i, part, ui.barsOf(part), countWidth, actions, open = openSheet)
     }
-        if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { PartButtons(i, part, ui.barsOf(part), countWidth, actions, open = openSheet) }
+        if (stacked) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) { PartButtons(i, part, ui.barsOf(part), countWidth, actions, open = openSheet) }
     }
     }
     }

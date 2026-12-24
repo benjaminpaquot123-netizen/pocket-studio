@@ -164,6 +164,16 @@ class C18t45StructureTest {
         assertTrue("$at", at.all { kotlin.math.abs(it - at[0]) < 1f })
     }
 
+    @Test
+    fun theCountIsLevelWithItsButtons() {
+        show(listOf(SongPart(0), SongPart(1)), "Intro", "Une montée qui n'en finit plus")
+        listOf(0, 1).forEach { i ->
+            val count = compose.onNodeWithTag("part_repeats_$i", useUnmergedTree = true).getUnclippedBoundsInRoot()
+            val menu = compose.onNodeWithTag("part_menu_$i", useUnmergedTree = true).getUnclippedBoundsInRoot()
+            assertTrue("$i: $count $menu", kotlin.math.abs(((count.top + count.bottom) / 2 - (menu.top + menu.bottom) / 2).value) <= 1.5f)
+        }
+    }
+
     // ---- V1-194: « Dans Structure, « 16 mes. » se lit en entier. »
 
     private fun barsWhole(scale: Float) {

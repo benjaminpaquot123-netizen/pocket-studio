@@ -26,7 +26,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = HumanTester.PHONE)
 class Tour8RepeatsHelpTest : HumanTester("t8-repeats-help") {
     // V1-161 (C18T-45): « L'aide des répétitions dit en mots simples pourquoi les boutons − et + sont gris. »
-    private val help = "− et + : la partie joue plus ou moins de fois, ou de mesures. Un bouton gris ne peut pas aller plus loin : par exemple, la partie joue déjà une seule fois."
+    private val help = "− raccourcit, + allonge. − gris : la partie joue déjà une seule fois ou une mesure."
 
     @Before
     fun notOnTheBench() = assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())

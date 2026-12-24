@@ -216,6 +216,25 @@ class PlayedTake(private val vm: RhythmViewModel) {
         if (_ui.value == PlayedTakeUi.Armed || _ui.value is PlayedTakeUi.Recording) press()
     }
 
+    /**
+     * C18-live-53: « Écouter » of a challenge cuts the music, so no bar line comes any more to end the take on, and the
+     * example would go in it. Ended at once, its whole bars kept; the job ends when nothing records any more (null: no take).
+     */
+    fun endNow(): Job? = when (_ui.value) {
+        PlayedTakeUi.Ready, is PlayedTakeUi.Done -> null
+        PlayedTakeUi.Armed -> { cancel(); null }
+        is PlayedTakeUi.Recording, PlayedTakeUi.Ending -> {
+            val h = handle.get()
+            // Taken out already: it is being kept, by the job under way.
+            if (h == 0L) job else {
+                job?.cancel()
+                hintDone()
+                _ui.value = PlayedTakeUi.Ending
+                vm.viewModelScope.launch { collect(h) }.also { job = it }
+            }
+        }
+    }
+
     private fun newCount() = vm.project.value.let { BarCount(it.tempoBpm.coerceAtLeast(1.0), it.beatsPerBar.coerceAtLeast(1)) }
 
     /** LP-45: the bars begun so far (a bar just full is one bar, not two), as the take will say them. */

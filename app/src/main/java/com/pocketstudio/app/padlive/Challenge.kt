@@ -234,9 +234,12 @@ class ChallengeController(private val vm: RhythmViewModel) {
         val c = current()?.let(::atProjectTempo) ?: return
         stopExample()
         taps.clear()
+        // C18-live-53: « Enregistrer ce que je joue » takes what comes out: its take is over before the example is heard.
+        val take = vm.padLive.played.endNow()
         if (vm.transport.value.playing) vm.togglePlay()
         if (vm.padsSoundingNow().isNotEmpty()) vm.stopLive()
         job = vm.viewModelScope.launch {
+            take?.join()
             val pcm = try {
                 exampleForTest?.invoke(c) ?: withContext(Dispatchers.Default) { example(c) }
             } catch (e: CancellationException) {

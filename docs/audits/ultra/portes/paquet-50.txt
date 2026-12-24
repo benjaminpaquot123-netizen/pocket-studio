@@ -458,3 +458,4 @@ correction: 4940ddc3e7271a2c7cbc6c4c9b2b785a6a6f5d04 ROUGES-50 (0334c33e09) : te
 correction: dc30b97ee2cb864b24b97baa5c3647b62e0ee7d2 ROUGES-50 (a92b24993e) : le haut-parleur barré d'un pad coupé vient du MuteSolo partagé (lot 66)
 correction: f4662768220d08cf1ffce17ba22b4eab3e59582f ROUGES-50 (132af54a50) : le numéro d'un pad du Live n'est plus lu comme un compte (lot 03)
 correction: 9c169a904b91e607afc18a4dc85cdcb218b10ec1 purge des traductions orphelines laissées par les lots du paquet (purge-orphans.py, prévue par la fiche)
+correction: 4abff999942f1bf75d3550ba0b0b378d3fbf7b61 CI 1243 rouge : test seul, mise en scène périmée par C18T-36 (V1-144, « its volume and its place are no effect ») ; ancien texte « .copy(volume = 0.6f) », remplacé par un envoi d'effet, assertions inchangées ; la classe entre dans garde-classes.txt

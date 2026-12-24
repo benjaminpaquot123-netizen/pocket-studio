@@ -10,18 +10,25 @@ import com.pocketstudio.model.i18n.tr
 // Import and record a pad sound. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
 /** Decodes an audio file from the phone and puts it on the selected pad. */
-internal fun RhythmViewModel.importSampleBody(uri: Uri) = sampleJob(tr("Lecture du fichier…")) {
-    val app = getApplication<Application>()
-    val name = PadSamples.nameFrom(displayName(app, uri))
-    val pcm = try {
-        AudioDecoder.decode(app, uri)
-    } catch (e: AudioDecoder.TooLongException) {
-        throw UserMessage(tr("Ce fichier est trop long : choisis un son plus court."))
-    } catch (e: Exception) {
-        throw UserMessage(tr("Ce fichier n'a pas pu être lu (%s).", e.message ?: tr("format inconnu")))
+internal fun RhythmViewModel.importSampleBody(uri: Uri) {
+    // S11: a kit on its way would land over the sound.
+    if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) {
+        _notice.value = tr("Patiente un instant, un son est en cours de préparation.")
+        return
     }
-    AppLog.add("Import « $name » : ${pcm.channels} canal(aux), ${pcm.sampleRate} Hz, ${"%.1f".format(pcm.seconds)} s")
-    padSamples.add(pcm, name)
+    sampleJob(tr("Lecture du fichier…")) {
+        val app = getApplication<Application>()
+        val name = PadSamples.nameFrom(displayName(app, uri))
+        val pcm = try {
+            AudioDecoder.decode(app, uri)
+        } catch (e: AudioDecoder.TooLongException) {
+            throw UserMessage(tr("Ce fichier est trop long : choisis un son plus court."))
+        } catch (e: Exception) {
+            throw UserMessage(tr("Ce fichier n'a pas pu être lu (%s).", e.message ?: tr("format inconnu")))
+        }
+        AppLog.add("Import « $name » : ${pcm.channels} canal(aux), ${pcm.sampleRate} Hz, ${"%.1f".format(pcm.seconds)} s")
+        padSamples.add(pcm, name)
+    }
 }
 
 internal fun RhythmViewModel.stopRecordingBody() {

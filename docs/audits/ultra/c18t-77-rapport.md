@@ -106,3 +106,4 @@ corrige: C18-rythme-431 | gravité: mineur
 
 ## Retour du 2026-12-24 : deux rouges de `GestureBudgetTest`
 Constat, rejoué sur `6f3fe263` (39 tests, 2 rouges) : `changingATracksSoundFromItsNameIsTwoGestures` et `changingASoundFromTheReadyCardIsTwoTouches`, tous deux « nothing tagged synth_sounds_0 to touch ».
+Troisième rouge de la même famille, trouvé en rejouant toutes les classes qui ouvrent une feuille de sons : `Zone3Round2Test#aTracksNewSoundAndItsDeletionAreSaid`, « nothing to touch: « Basses » ».

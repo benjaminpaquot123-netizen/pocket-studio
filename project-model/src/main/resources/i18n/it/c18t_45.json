@@ -5,8 +5,7 @@
   "%s seulement": "Solo %s",
   "Elle ne dure qu'une mesure : rallonge-la d'abord.": "Dura solo una battuta: prima allungala.",
   "Elle joue une seule fois. Ajoute une fois, puis coupe.": "Suona una sola volta. Aggiungi una volta, poi dividila.",
-  "Seul ce bout change de nom, pas toute la partie « %s ».": "Cambia nome solo questo pezzo, non tutta la parte «%s».",
-  "+ gris : une partie dure 1 mesure au plus. Pour plus, ajoute-la encore une fois.": "+ grigio: una parte dura al massimo 1 battuta. Per averne di più, aggiungila un'altra volta.",
-  "+ gris : une partie dure %d mesures au plus. Pour plus, ajoute-la encore une fois.": "+ grigio: una parte dura al massimo %d battute. Per averne di più, aggiungila un'altra volta.",
+  "Seul ce bout change de nom, pas toute la partie « %s ».": "Cambia nome solo questo pezzo, non tutta la parte “%s”.",
+  "+ gris : la partie a déjà son maximum de mesures. Pour plus, ajoute-la encore une fois.": "+ grigio: la parte ha già il massimo di battute. Per averne di più, aggiungila un'altra volta.",
   "Le morceau joue : modifie cette partie et elle reste sous tes doigts, en boucle.": "Il brano suona: modifica questa parte e resta sotto le tue dita, in loop."
 }

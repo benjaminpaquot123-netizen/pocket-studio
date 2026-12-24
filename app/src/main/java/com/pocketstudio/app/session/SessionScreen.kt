@@ -699,10 +699,7 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             )
             // V1-161: so does a greyed « + » on a part set in bars, at its longest.
             if (ui.song.any { (it.bars ?: 0) >= SongPart.MAX_BARS }) Text(
-                trCount(
-                    SongPart.MAX_BARS, "+ gris : une partie dure 1 mesure au plus. Pour plus, ajoute-la encore une fois.",
-                    "+ gris : une partie dure %d mesures au plus. Pour plus, ajoute-la encore une fois.",
-                ),
+                tr("+ gris : la partie a déjà son maximum de mesures. Pour plus, ajoute-la encore une fois."),
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("song_bars_max"),
             )
         }

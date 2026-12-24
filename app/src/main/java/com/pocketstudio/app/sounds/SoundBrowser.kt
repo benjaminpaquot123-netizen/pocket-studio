@@ -180,13 +180,17 @@ fun SoundBrowser(ui: SoundBrowserUi) {
     var searchedAt by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<String?>(null) }
     // How many times a sound changed elsewhere closed such a search: its family then opens, the folder searched from or not.
     var left by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf(0) }
-    androidx.compose.runtime.LaunchedEffect(ui.current, tried) {
-        if (ui.current == tried) triedOver = "" else if (tried != null && ui.current != triedOver) {
+    // Whose search it is ([SoundBrowserUi.owner]): another track shown closes it, the same sound playing there or not.
+    var triedFor by androidx.compose.runtime.saveable.rememberSaveable(ui.tag) { mutableStateOf<Int?>(null) }
+    val another = triedFor != null && ui.owner != null && ui.owner != triedFor
+    // A slider moved: the sound is none of these now, and the page stays under the finger (SYNTH-6).
+    val searching = tried != null && !another && (current == null || ui.current == tried || ui.current == triedOver)
+    androidx.compose.runtime.LaunchedEffect(ui.current, tried, searching) {
+        if (tried != null && !searching) {
             tried = null
             left++
-        }
+        } else if (ui.current == tried) triedOver = ""
     }
-    val searching = tried != null && (ui.current == tried || ui.current == triedOver)
     val start = if (searching) searchedAt else when (current) {
         is SoundRef.Preset -> if (current.saved || (ui.current == fromFavorites && current.index in starred)) SAVED else ui.sounds[current.index].category
         // A sound of its own (not one of these): the track's family (n° 35), else the first one, its sounds one touch away.
@@ -219,6 +223,7 @@ fun SoundBrowser(ui: SoundBrowserUi) {
                         searchedAt = start
                         tried = (if (r.saved) ui.favorites else ui.sounds)[r.index].name
                         triedOver = ui.current
+                        triedFor = ui.owner
                     }
                     choose(o)
                 },

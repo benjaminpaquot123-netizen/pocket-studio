@@ -132,6 +132,24 @@ class C18tN11PadsPartagesTest {
         assertEquals("the congas are left alone", doubled.keys, flow.value.drums.lanes[10].hits.keys)
     }
 
+    /** « Je passe en Pro en chemin : les congas laissées en plan restent des congas. » */
+    @Test
+    fun changerDeNiveauGardeLesCongasALeurPlace() {
+        val flow = MutableStateFlow(house.blank())
+        val c = course("afro_house", TutoLevel.Facile, "perc_do", flow)
+        flow.value = flow.value.on(10, bar)
+        settle()
+        c.to("hat_do")
+        c.setLevel(TutoLevel.Pro)
+        settle()
+        flow.value = flow.value.on(10, doubled)
+        settle()
+        val wood = c.ui.value!!.chapters.flatMap { it.steps }.first { it.check == "lane:perc2" }.id
+        c.to(wood)
+        assertFalse("the wood was never written", c.ticked(wood))
+        assertTrue("the wood is dotted on another pad", c.hint(32)!!.first != 10)
+    }
+
     /** « Le bois effacé, les congas écrites à sa place puis doublées : les pointillés restent sur leur pad. » */
     @Test
     fun leBoisEffaceLaisseSonPadAuxCongas() {

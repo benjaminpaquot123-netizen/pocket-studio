@@ -105,6 +105,21 @@ class C18tN11MotsTest {
         assertFalse("the second touch in a row goes on", c.ui.value!!.current.id == step)
     }
 
+    /** The same with the warning folded away before the change (« Je le fais », the panel folded): it is said again too. */
+    @Test
+    fun unPasRetoucheApresAvoirPlieLePanneauEstAnnonceEncore() {
+        val flow = MutableStateFlow(TutoTarget.of("techno")!!.blank())
+        val c = warned(flow)
+        val step = c.ui.value!!.current.id
+        c.toggleOpen(); idle()
+        assertFalse("witness: the warning is off", c.ui.value!!.tooSoon)
+        flow.value = flow.value.copy(name = "x")
+        repeat(30) { idle(50); Thread.sleep(5) }
+        c.next(); idle()
+        assertEquals("still on the step", step, c.ui.value!!.current.id)
+        assertTrue("warned again: ${c.ui.value!!.made}", c.ui.value!!.tooSoon)
+    }
+
     /** « Je change la langue pendant l'avertissement : il se lit dans la nouvelle langue. » */
     @Test
     fun lAvertissementSuitLaLangue() {

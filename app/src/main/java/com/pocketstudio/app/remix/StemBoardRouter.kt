@@ -162,9 +162,14 @@ class StemBoardRouter(
             return
         }
         stop()
+        listen(sel, loop)
+    }
+
+    private fun listen(sel: StemSelection, loop: Boolean) {
         if (sel.frames <= 0) return
         val music = host.songStepNow() >= 0
         host.pauseMusic()
+        round = if (loop) sel else null
         val long = sel.frames > PLAY_MAX_SECONDS * StemSelection.SAMPLE_RATE.toLong()
         _state.update { it.copy(playing = sel, playFrame = sel.startFrame, message = listening(it, music, long)) }
         val job = scope.launch(start = kotlinx.coroutines.CoroutineStart.LAZY) {
@@ -186,7 +191,12 @@ class StemBoardRouter(
             lateinit var again: () -> Unit
             again = {
                 if (listening === me) {
-                    if (!loop) ended() else scope.launch { if (listening === me && !sound(pcm, again)) ended() }
+                    when (round) {
+                        null -> ended()
+                        sel -> scope.launch { if (listening === me && !sound(pcm, again)) ended() }
+                        // The loop has other ends than the piece heard until now.
+                        else -> scope.launch { if (listening === me) round?.let { stop(); listen(it, loop = true) } }
+                    }
                 }
             }
             val started = sound(pcm, again)
@@ -197,13 +207,25 @@ class StemBoardRouter(
             // The play head follows what really went out, about 30 times a second.
             while (true) {
                 val h = player.heard()
-                if (h >= 0) _state.update { if (it.playing == sel) it.copy(playFrame = sel.startFrame + h) else it }
+                if (h >= 0) _state.update { if (it.playing == sel || it.playing == round) it.copy(playFrame = sel.startFrame + h) else it }
                 delay(33)
             }
         }
         listening = job
         PreviewSlot.piece = quiet
         job.start()
+    }
+
+    /** « Boucle »: what goes round once what is heard has come to its end, null when it only stops. */
+    @Volatile private var round: StemSelection? = null
+
+    /** C18-remix-131: [heard] is what is heard now: it goes on, then [loop] goes round. False when it is not heard. */
+    internal fun loopHeard(heard: StemSelection, loop: StemSelection): Boolean {
+        if (_state.value.playing != heard || loop.frames <= 0) return false
+        round = loop
+        // Said as the loop at once: its own button stops it.
+        _state.update { it.copy(playing = loop) }
+        return true
     }
 
     /** [pcm] on the engine's preview player, which is this board's from now on ([PreviewSlot]). */
@@ -290,6 +312,7 @@ class StemBoardRouter(
                 launchWork(tr("%s vers le pad…", label)) {
                     val pcm = cut(sel, fitted = true) ?: return@launchWork null
                     host.putOnPads(listOf(PadCut(lane, pcm, name)))
+                    putOnDrums(sel, lane)
                     arrived(sel)
                     tr("« %1\$s » remplace « %2\$s » sur le pad %3\$d (la flèche retour le remet).", DefaultNames.shownSample(name), replaced, lane + 1)
                 }
@@ -428,6 +451,23 @@ class StemBoardRouter(
 
     /** Lot REMIX-3 (SONS-08): the pieces put on a live pad, with their pad and the file of the sound it was given. */
     private val onLivePads = HashMap<StemSelection, Pair<Int, String>>()
+
+    /** As [onLivePads], for the drums' pads. */
+    private val onDrumPads = HashMap<StemSelection, Pair<Int, String>>()
+
+    private fun putOnDrums(sel: StemSelection, lane: Int) {
+        val file = host.project().drums.lanes.getOrNull(lane)?.sample?.file ?: return
+        onDrumPads.values.removeAll { it.first == lane }
+        onDrumPads[sel] = lane to file
+    }
+
+    /** C18-remix-21, C18-remix-63: a pad still holds the sound made of [sel], whatever its fades. */
+    internal fun isOnPad(sel: StemSelection): Boolean {
+        val p = host.project()
+        fun same(o: StemSelection) = o.setId == sel.setId && o.stem == sel.stem && o.startFrame == sel.startFrame && o.endFrame == sel.endFrame
+        return onLivePads.any { (o, at) -> same(o) && at.second.isNotEmpty() && p.live.at(at.first)?.file == at.second } ||
+            onDrumPads.any { (o, at) -> same(o) && p.drums.lanes.getOrNull(at.first)?.sample?.file == at.second }
+    }
 
     /** The live pad [sel] already sits on (C18-remix-20: still holding that very sound) and its name, or null. */
     private fun alreadyOnLivePad(sel: StemSelection, p: Project): Pair<Int, String>? {
@@ -785,9 +825,11 @@ class StemBoardRouter(
         val placed = pieces.take(lanes.size)
         val names = placed.foldIndexed(emptyList<String>()) { k, done, sel -> done + (pieceName(sel, onPads + done) ?: "$french ${first + k}") }
         launchWork(tr("%s vers les pads…", label)) {
-            val cuts = placed.mapIndexedNotNull { k, sel -> cut(sel, fitted = true)?.let { PadCut(lanes[k], it, names[k]) } }
-            if (cuts.isEmpty()) return@launchWork null
+            val made = placed.mapIndexedNotNull { k, sel -> cut(sel, fitted = true)?.let { sel to PadCut(lanes[k], it, names[k]) } }
+            if (made.isEmpty()) return@launchWork null
+            val cuts = made.map { it.second }
             host.putOnPads(cuts)
+            made.forEach { (sel, cut) -> putOnDrums(sel, cut.lane) }
             val left = pieces.size - placed.size
             trCount(cuts.size, "1 bout sur le pad %2\$s.", "%1\$d bouts sur les pads %2\$s.", cuts.size, StemRouting.padsText(cuts.map { it.lane })) +
                 onDrums() + if (left > 0) " " + trCount(left, "Plus de pad libre pour le dernier bout.", "Plus de pad libre pour les %d derniers bouts.", left) else ""

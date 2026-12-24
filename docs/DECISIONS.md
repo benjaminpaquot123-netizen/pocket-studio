@@ -2276,3 +2276,4 @@
 - 2026-12-24 · lot « 26 » (c18t) : 15 décision(s) dans `docs/decisions/c18t-26.md`
 - 2026-12-24 · lot « 68 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-68.md`
 - 2026-12-24 · lot « 69 » (c18t) : 14 décision(s) dans `docs/decisions/c18t-69.md`
+- 2026-12-24 · lot « 33 » (c18t) : 12 décision(s) dans `docs/decisions/c18t-33.md`

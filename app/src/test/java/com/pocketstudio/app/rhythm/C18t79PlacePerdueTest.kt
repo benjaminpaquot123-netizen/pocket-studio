@@ -127,6 +127,15 @@ class C18t79PlacePerdueTest {
         now
     }
 
+    /** The part added is the same as the one before it, and plays: undone, the song goes on after the first, not at its end. */
+    @Test
+    fun undoingACopyWhileItPlaysGoesOnAfterTheFirst() {
+        val vm = playing(listOf(0, 1, 2, 1), 2)
+        vm.duplicateSongPart(1)
+        val parts = heard(vm, 10) { if (it == 4) vm.undo() }.map { it.substringBefore(':') }
+        assertEquals("0 0 1 1 2 1 2 2 3 3", parts.joinToString(" "))
+    }
+
     @Test
     fun aVariationOfThePartPlayingKeepsTheSongsPlace() {
         val vm = playing(listOf(0, 1, 0, 1), 2)

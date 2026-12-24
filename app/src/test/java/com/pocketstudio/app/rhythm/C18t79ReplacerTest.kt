@@ -246,6 +246,67 @@ class C18t79ReplacerTest {
         assertEquals("from the start, as ▶", 0, vm.recordTarget.value.fromPart)
     }
 
+    /** Nothing chosen: ▶ and the take start at the top, whatever part comes first now. */
+    @Test
+    fun theTopOfTheSongStaysTheStart() {
+        val vm = open(song(3, listOf(0, 1, 2)))
+        vm.setRecordTarget(RecordTarget(true, 0)); idle()
+        vm.moveSongPart(2, 0); idle()
+        assertEquals("▶", 0, vm.playFrom.value)
+        assertEquals("the take", 0, vm.recordTarget.value.fromPart)
+        vm.moveSongPart(0, 2); idle()
+        assertEquals("▶, the first part gone last", 0, vm.playFrom.value)
+        assertEquals("the take, the first part gone last", 0, vm.recordTarget.value.fromPart)
+        vm.playSongPart(0); idle(100)
+        vm.togglePlay(); idle(100)
+        vm.moveSongPart(2, 0); idle()
+        assertEquals("the first part, chosen, is followed", 1, vm.playFrom.value)
+    }
+
+    /** « Boucle » put out between two edits: neither ↶ lights it again. */
+    @Test
+    fun anOlderChoiceNeverComesBackOverANewerOne() {
+        val vm = open(song(4, listOf(0, 1, 2, 3)))
+        vm.setSongLoop(1..2)
+        vm.duplicateSongPart(3)
+        vm.setSongLoop(null)
+        vm.duplicateSongPart(3)
+        vm.undo()
+        vm.undo()
+        assertNull(vm.songLoop.value)
+    }
+
+    /** The part playing is removed, then the song is changed elsewhere: each ↶ gives back exactly what it was. */
+    @Test
+    fun undoingAnotherSongEditLetsTheRemovedPartFinish() {
+        val vm = open(song(3, listOf(0, 1, 0, 2), repeats = 8))
+        vm.playSongPart(0); idle(200)
+        vm.removeSongPart(0); idle(50)
+        val was = vm.sessionUi.value
+        vm.duplicateSongPart(2); idle(50)
+        vm.undo(); idle(50)
+        assertEquals("a copy undone", was, vm.sessionUi.value)
+        vm.removeSongPart(1); idle(50)
+        vm.undo(); idle(50)
+        assertEquals("a removal undone", was, vm.sessionUi.value)
+        vm.undo(); idle(50)
+        assertEquals(0, vm.sessionUi.value.songIndex)
+        assertNull(vm.sessionUi.value.removed)
+    }
+
+    @Test
+    fun aVersionPutBackThenUndoneGivesTheLoopBack() {
+        val two = song(2, listOf(0, 1))
+        val vm = open(two.withVersionKept(SongVersion.BEFORE_TAKE, 1L).copy(song = List(4) { SongPart(it % 2) }))
+        vm.setSongLoop(3..3)
+        vm.setRecordTarget(RecordTarget(true, 2)); idle()
+        vm.restoreSongVersion(0); idle()
+        assertNull(vm.songLoop.value)
+        vm.undo(); idle()
+        assertEquals(3..3, vm.songLoop.value)
+        assertEquals(2, vm.recordTarget.value.fromPart)
+    }
+
     // --- C18-rythme-91 ---
 
     @Test

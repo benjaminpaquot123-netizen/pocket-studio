@@ -448,6 +448,7 @@ class TutoController(
      */
     fun setLevel(level: TutoLevel) {
         val u = _ui.value ?: return
+        if (u.progress.level == level) return
         val at = TutoCourse.of(u.progress.style)?.placeAt(u.current.id, u.progress.level, level) ?: u.current.id
         val progress = target?.let { TutoPlay.atLevel(u.progress, level, project.value, it) } ?: u.progress.copy(level = level)
         show(progress.copy(current = at))

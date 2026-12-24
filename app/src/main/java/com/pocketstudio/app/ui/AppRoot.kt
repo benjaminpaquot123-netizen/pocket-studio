@@ -2519,7 +2519,9 @@ fun AppRoot() {
     if (modeSwitchOpen && !startingNew) {
         com.pocketstudio.app.ui.ModeSwitchDialog(
             simple, choose = { v -> com.pocketstudio.app.settings.ProjectModes.choose(context, v); keepModeHere(v); trail.clear() }, close = { modeSwitchOpen = false },
+    val modeChosen = remember(rhythmVm) { mutableStateOf<Boolean?>(null) }
         )
+        modeChosen.value = v
     }
     // G3: a track's sheet; its layers and its sound open over it (the sheet waits underneath).
     trackSheetKey?.let { key ->
@@ -2730,6 +2732,7 @@ fun AppRoot() {
     // The user asked for the kit here (« Télécharger », « Mettre ces sons »): it goes on the pads once on the phone.
     var tutoKitAsked by rememberSaveable(tutoKitStyle) { mutableStateOf(false) }
     LaunchedEffect(tutoKitStyle) {
+    TutoFollowsMode(tuto, modeChosen)
         if (tutoKitStyle != null && com.pocketstudio.app.tuto.TutoTestHooks.kitOffer && com.pocketstudio.app.tuto.TutoTestHooks.packs == null) libraryVm.refreshPacks()
     }
     // What the kit card shows, and what is done by itself (review 2026-10-29: never over a course under way).
@@ -5971,6 +5974,16 @@ private fun TutoGridHints(tuto: com.pocketstudio.app.tuto.TutoController, tutoUi
     val tutoErase = com.pocketstudio.app.tuto.TutoHints.erase
     val tutoPad by remember(rhythmVm) { rhythmVm.transport.map { it.selectedPad }.distinctUntilChanged() }.collectAsStateWithLifecycle(rhythmVm.transport.value.selectedPad)
     // Tour 6, seat D a (chapter 12, screen 177): « → <pad> » says the pad the grid turned to; another pad put on the grid
+/** C18T-56, V1-116: Simple or Pro just chosen ([chosen]): the course shown goes to the level that goes with it. */
+@Composable
+private fun TutoFollowsMode(tuto: com.pocketstudio.app.tuto.TutoController, chosen: androidx.compose.runtime.MutableState<Boolean?>) {
+    val simple = chosen.value ?: return
+    LaunchedEffect(tuto, simple) {
+        tuto.setLevel(if (simple) com.pocketstudio.model.tuto.TutoLevel.Facile else com.pocketstudio.model.tuto.TutoLevel.Pro)
+        chosen.value = null
+    }
+}
+
     // within that moment (the next step's cymbal) is the one named.
     LaunchedEffect(tutoPad) {
         val said = com.pocketstudio.app.tuto.TutoHints.banner ?: return@LaunchedEffect

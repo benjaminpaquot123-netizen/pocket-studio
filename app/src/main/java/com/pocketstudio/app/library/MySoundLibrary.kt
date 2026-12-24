@@ -44,9 +44,11 @@ object MySoundLibrary {
      * next opening. Called from the screen: what was read is known at once, and written on a worker.
      */
     fun troubleRead() {
-        val read = _trouble.value.takeIf { it == shown }
+        val now = _trouble.value
+        val read = now.takeIf { it == shown }
         shown = null
-        _trouble.value = null
+        // The disk says the others again when the library opens; a change not kept is known here only.
+        if (now != Trouble.NOT_WRITTEN || read != null) _trouble.compareAndSet(now, null)
         if (read != Trouble.SOUNDS_UNLISTED) return
         val (dir, files) = unlistedNow ?: return
         readNow.update { it + files.map { f -> File(dir, f) } }

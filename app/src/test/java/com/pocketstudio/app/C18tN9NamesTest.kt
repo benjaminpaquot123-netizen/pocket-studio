@@ -138,9 +138,14 @@ class C18tN9NamesTest {
 
     @Test
     fun aKitNameThatFitsIsWhole() {
-        for (kit in listOf("Sélection Boom bap", "Un kit au nom très long", "Superpercussionnis"))
+        for (kit in listOf("Sélection Boom bap", "Un kit au nom très long", "Superpercussionniste"))
             assertEquals(kit, kitName(on(DefaultNames.kitPad(kit, 0))))
     }
+
+    /** Eighteen letters that the app does not know: they read as an older song's name, cut net (C18T-65), so « … » ends them. */
+    @Test
+    fun aKitNameOfEighteenLettersReadsAsAnOlderSongs() =
+        assertEquals("Superpercussionnis…", kitName(on(DefaultNames.kitPad("Superpercussionnis", 0))))
 
     @Test
     fun aKitNameTooLongEndsOnceAfterAWord() =

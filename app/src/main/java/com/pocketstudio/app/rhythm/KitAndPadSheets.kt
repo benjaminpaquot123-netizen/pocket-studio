@@ -99,19 +99,23 @@ fun kitName(p: Project): String {
     // Tour 14, N14: a style borrowing another style's pack (afrobeats' kick is boom bap's) names the kit after its own
     // style, not the lender's.
     if (own != null && kit != own.name && com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return tr(own.name)
-    // C18T-N9: as the pads keep it, whole or already ended by « … » after a word (DefaultNames.kitPad).
-    return DefaultNames.shownSample(named.first()).substringBefore(" · ").ifBlank { kit }
+    // C18T-N9: as the pads keep it (DefaultNames.kitPad); only an older song's name, cut net, is ended here.
+    val shown = DefaultNames.shownSample(named.first()).substringBefore(" · ").ifBlank { kit }
+    return if (shown == kit) wholeWords(kit) else shown
 }
 
 /** The kinds of hits a kit made from a song is cut into: the head of its pads' names. */
 private val SONG_KINDS = setOf("Kick", "Caisse", "Charley")
 
-/** The letters of a kit's name the pads of an older song kept (cut anywhere). */
-private const val OLD_KIT_NAME = 18
+/** A kit's name on its pads kept this many letters, cut net, in the projects saved before DefaultNames.kitPad ended it with « … ». */
+private const val KIT_NAME_KEPT = 18
 
-/** C18T-N9, C18-rythme-253: the kit [name] as its pads keep it is [current], today or in an older song. */
-private fun keptAs(name: String, current: String): Boolean =
-    DefaultNames.kitPad(name, 0).substringBefore(" · ") == current || name.length > OLD_KIT_NAME && name.take(OLD_KIT_NAME).trimEnd() == current.trimEnd()
+/** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … » (one that ends so already is left as it is). C18T-N9: a name of the app's own of that length is whole (« Sélection Boom bap »). */
+private fun wholeWords(kit: String): String {
+    if (kit.endsWith('…') || kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
+    if (kit in com.pocketstudio.model.i18n.I18n.table(com.pocketstudio.model.i18n.Lang.EN)) return kit
+    return kit.substringBeforeLast(' ', kit).trimEnd() + "…"
+}
 
 /**
  * C18T-65, C18-rythme-254: the « Kit ▾ » choice an 808 on the pads came from (« Trap (808) », « Drill (808) »), whatever key
@@ -171,8 +175,12 @@ private fun SheetClose(close: () -> Unit, tag: String) {
 /** The kits to choose from; the one on the pads is marked: [chosenId] ([chosenKitId]), else the one named [current]. */
 @Composable
 fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
-    // A pack's name longer than the pads keep is cut on the chip ([kitName]): its tile is marked all the same.
-    val marked = chosenId ?: (kits.firstOrNull { it.name == current } ?: kits.singleOrNull { keptAs(it.name, current) })?.id
+    // A pack's name longer than the pads keep ends with « … » on the chip ([kitName]): its tile is marked all the same.
+    val marked = chosenId ?: (
+        kits.firstOrNull { it.name == current }
+            // Its name as the pads keep it, or as a project saved before keeps it; two packs that read the same: neither is marked.
+            ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current }
+        )?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()
         if (narrow) {

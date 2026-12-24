@@ -646,7 +646,7 @@ fun Project.withBeatsPerBar(beats: Int): Project {
     val grown = mutableListOf<MetreBefore.Grown>()
     fun convert(d: DrumPattern, scene: Int): DrumPattern {
         val g = memory.grown.firstOrNull { it.scene == scene && it.beats * 4 != from && it.tried(from).hits == d.playedHits() && it.tried(from).steps == d.steps }
-            ?: d.metreBefore?.takeIf { it.under.isNotEmpty() && it.now <= d.steps && it.steps > it.now && it.beats * 4 != from }?.let { MetreBefore.Grown(scene, from / 4, d.steps, d.playedHits(), it) }
+            ?: d.metreBefore?.takeIf { it.under.isNotEmpty() && it.steps > it.now && it.beats * 4 != from }?.let { MetreBefore.Grown(scene, from / 4, d.steps, d.playedHits(), it) }
             ?: return d.inMetre(from, to)
         if (g.beats * 4 == to) return d.copy(steps = g.steps, lanes = d.withPlayed(g.hits), metreBefore = g.metre)
         // The scene shown is met twice: kept once.
@@ -740,11 +740,14 @@ data class MetreBefore(
             // Too long for the bars of before, and written by hand: left where it is, or its last bars would go.
             if (whole > most && worked) return now.inMetre(beats * 4, to).tried()
             val n = whole.coerceAtMost(most)
+            // Shortened under the loop first tried: its hidden bars are read as when it was whole.
+            val short = steps < metre.now
+            val end = if (short) metre.steps else n
             val lanes = hits.mapIndexed { i, pad ->
                 val put = HashMap<Int, Hit>()
-                for (round in 0..(n - 1) / metre.steps) for ((at, hit) in metre.under[i]) if (at < metre.steps && round * metre.steps + at < n) put[round * metre.steps + at] = hit
+                for (round in 0..(end - 1) / metre.steps) for ((at, hit) in metre.under[i]) if (at < metre.steps && round * metre.steps + at < end) put[round * metre.steps + at] = hit
                 // Past the loop's end, kept unheard: still past it.
-                for ((at, hit) in pad) put[if (at < steps) at / metre.now * metre.steps + at % metre.now else at + n - steps] = hit
+                for ((at, hit) in pad) put[if (short || at < steps) at / metre.now * metre.steps + at % metre.now else at + n - steps] = hit
                 DrumLane(hits = DrumLane.uncovered(put.filterKeys { it in 0 until DrumPattern.MAX_STEPS }))
             }
             return DrumPattern(steps = n, lanes = lanes).inMetre(home, to).tried()
@@ -753,7 +756,7 @@ data class MetreBefore(
         private fun DrumPattern.tried() = Tried(steps, playedHits(), metreBefore)
 
         internal val isClean: Boolean get() = beats in Project.MIN_BEATS..Project.MAX_BEATS && metre.isClean && metre.beats != beats &&
-            metre.under.isNotEmpty() && metre.now <= steps && metre.steps > metre.now && steps % 4 == 0 && steps <= DrumPattern.MAX_STEPS &&
+            metre.under.isNotEmpty() && metre.steps > metre.now && steps % 4 == 0 && steps in DrumPattern.MIN_STEPS..DrumPattern.MAX_STEPS &&
             hits.size == DrumPattern.PAD_COUNT && hits.all { pad -> pad.all { (at, hit) -> at in 0 until DrumPattern.MAX_STEPS && hit == hit.sanitized() } }
     }
 

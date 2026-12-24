@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -104,6 +105,7 @@ class C18t76bInstrumentsTest {
         PackStore.catalogueForTest = null
         panel(SoundLibraryViewModel(app))
         waitFor("offline said") { shown("real_offline") == 1 }
+        assertEquals("not « Bientôt disponible »", 0, compose.onAllNodesWithText("Bientôt disponible", substring = true).fetchSemanticsNodes().size)
         PackStore.catalogueForTest = { index }
         compose.onNodeWithTag("real_retry").performScrollTo().performClick()
         waitFor("online again") { shown("real_offline") == 0 }

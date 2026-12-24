@@ -117,6 +117,8 @@ class SoundBrowserUi(
     val keptAs: String? = null,
     /** « Renommer » a kept sound (its index in [favorites], the new name); null: not offered. */
     val rename: ((Int, String) -> Unit)? = null,
+    /** The track these sounds are for (null: only one, or not known): another one shown closes the search of the one before. */
+    val owner: Int? = null,
 )
 
 /**

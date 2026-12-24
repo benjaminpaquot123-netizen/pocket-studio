@@ -35,6 +35,7 @@ class C18t76bSearchStaysTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private var current by mutableStateOf<String?>(null)
+    private var owner by mutableStateOf<Int?>(1)
 
     private fun idle() = repeat(6) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(80)); compose.waitForIdle() }
 
@@ -48,10 +49,12 @@ class C18t76bSearchStaysTest {
         current = playing
         compose.setContent {
             PocketStudioTheme {
-                SoundBrowser(SoundBrowserUi(
+                // As the synth's screen draws it.
+                SoundBrowser(com.pocketstudio.app.synth.steadyFamily(SoundBrowserUi(
                     SoundCategories.SYNTH, SoundLibrary.SYNTH, kept, current,
                     pick = { current = SoundLibrary.SYNTH[it].name }, pickFavorite = { current = kept[it].name }, tag = "synth_sounds",
-                ))
+                    family = "Leads", owner = owner,
+                )))
             }
         }
         idle()
@@ -106,6 +109,28 @@ class C18t76bSearchStaysTest {
         idle()
         compose.onNodeWithTag(synth(CHORDS)).assertIsSelected()
         assertTrue("still the search", !shown("synth_sounds_search"))
+    }
+
+    /** A slider moved after a result tried: the sound is none of these now, and nothing leaves from under the finger (SYNTH-6). */
+    @Test
+    fun aSliderMovedAfterAResultLeavesTheSearchOpen() {
+        searchThenTouch(BASS)
+        compose.runOnIdle { current = null }
+        idle()
+        assertTrue("the search left while the slider moved", shown("synth_sounds_search") && shown(synth(CHORDS)) && shown(synth(PLUCK)))
+        tap(synth(PLUCK))
+        assertEquals(PLUCK, current)
+        assertTrue("the search left", shown("synth_sounds_search") && shown(synth(CHORDS)))
+    }
+
+    /** Another track shown, playing the very sound just tried, or one of its own: the search was the other track's. */
+    @Test
+    fun anotherTrackPlayingTheSameSoundOpensItsFamily() {
+        searchThenTouch(BASS)
+        compose.runOnIdle { owner = 2 }
+        idle()
+        compose.onNodeWithTag(synth(CHORDS)).assertIsSelected()
+        assertTrue("still the search of the track before", !shown("synth_sounds_search"))
     }
 
     private companion object {

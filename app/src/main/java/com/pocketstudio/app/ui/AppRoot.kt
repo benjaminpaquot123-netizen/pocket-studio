@@ -5800,7 +5800,7 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
             family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
             describe = { (it.sound as? PlaitsPatch)?.let(SoundLooks::describe) },
             saveNamed = { vm.savePlaitsFavorite(it) }, nextName = com.pocketstudio.model.Favorites.nextName(favorites.plaits.map { it.name }),
-            keptAs = vm.keptPlaitsName(), rename = vm::renamePlaitsFavorite,
+            keptAs = vm.keptPlaitsName(), rename = vm::renamePlaitsFavorite, owner = track?.id,
         )
     } else {
         SoundBrowserUi(
@@ -5818,7 +5818,7 @@ private fun trackSoundBrowser(vm: RhythmViewModel, project: com.pocketstudio.mod
             // Lot C10 (SONS-47): « Piste 2 » (its name says no family) opens on its notes' family, never the basses.
             family = track?.let { com.pocketstudio.app.sounds.familyOfTrack(it) },
             saveNamed = { vm.saveSynthFavorite(it) }, nextName = com.pocketstudio.model.Favorites.nextName(favorites.synth.map { it.name }),
-            keptAs = vm.keptSynthName(), rename = vm::renameSynthFavorite,
+            keptAs = vm.keptSynthName(), rename = vm::renameSynthFavorite, owner = track?.id,
         )
     }
 

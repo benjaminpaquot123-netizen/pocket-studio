@@ -903,6 +903,7 @@ private fun PadLivePad(
     val emptyNow by rememberUpdatedState(empty)
     val settingsNow by rememberUpdatedState(settings)
     val has by rememberUpdatedState(clip != null)
+    val shotNow by rememberUpdatedState(clip != null && PadLive.modeOf(clip) == PadMode.SHOT)
     val loops = clip != null && !clip.oneShot
     val beats = clip?.beats ?: 4
     val name = clip?.let { DefaultNames.shownSample(it.name) }
@@ -945,7 +946,7 @@ private fun PadLivePad(
                     haptics.hit()
                     touchNow(localPad, true)
                     try {
-                        waitForUpOrCancellation()
+                        fingersUp(shotNow, plays) { haptics.hit(); touchNow(localPad, true) }
                     } finally {
                         touchNow(localPad, false)
                     }

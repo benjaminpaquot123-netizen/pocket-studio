@@ -44,6 +44,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -62,6 +63,7 @@ import com.pocketstudio.app.session.livePadColor
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LivePads
 import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.PadMode
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.hit
@@ -242,6 +244,25 @@ private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, l
 }
 
 /** One big pad of « Fête »: its colour, its name in big, its light following its sound. */
+/**
+ * C18-live-126: the finger that pressed a pad is followed until it leaves. On a [shot] pad, every other finger that comes
+ * down while one still holds is a hit of its own ([again]): two fingers rolling lost every hit that overlapped the one
+ * before. A loop and « tenir » answer one finger at a time, as before. A finger where [plays] is false does nothing.
+ */
+internal suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.fingersUp(
+    shot: Boolean, plays: (androidx.compose.ui.geometry.Offset) -> Boolean = { true }, again: () -> Unit,
+) {
+    if (!shot) {
+        waitForUpOrCancellation()
+        return
+    }
+    while (true) {
+        val changes = awaitPointerEvent().changes
+        changes.forEach { if (it.changedToDown() && plays(it.position)) again() }
+        if (changes.none { it.pressed } || changes.any { it.isConsumed }) return
+    }
+}
+
 @Composable
 private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels?, modifier: Modifier, touch: (Int, Boolean) -> Unit) {
     val clip = ui.pads.at(pad)
@@ -252,6 +273,7 @@ private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels
     val shape = RoundedCornerShape(20.dp)
     val touchNow by rememberUpdatedState(touch)
     val has = clip != null
+    val shotNow by rememberUpdatedState(clip != null && PadLive.modeOf(clip) == PadMode.SHOT)
     val loops = clip != null && !clip.oneShot
     val beats = clip?.beats ?: 4
     Box(
@@ -273,7 +295,7 @@ private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels
                         haptics.hit()
                         touchNow(localPad, true)
                         try {
-                            waitForUpOrCancellation()
+                            fingersUp(shotNow) { haptics.hit(); touchNow(localPad, true) }
                         } finally {
                             // A pad emptied or a party closed under the finger still lets go (fix 2, n° 2).
                             touchNow(localPad, false)

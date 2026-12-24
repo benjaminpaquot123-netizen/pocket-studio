@@ -1,0 +1,9 @@
+lang=ja
+device=tablet11Land
+font=100
+mode=simple
+theme=night
+gestes.max=120
+mission=defi
+timeout.minutes=30
+niveau=1

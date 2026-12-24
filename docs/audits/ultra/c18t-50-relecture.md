@@ -1,6 +1,22 @@
-# Relecture C18T-50
+# Relecture neuve : lot C18T-50
 
-relu : 594e14535a2ef4078c10ff5bbd85632b5bc9d824
+relu : e28b7b3bb299c30c99ae343b621326b92e2033c8
+
+## Relecture à la porte du paquet 50
+
+- Fusion (e28b7b3bb2, avec a521e8e0d1) : refaite à blanc, un seul conflit, `PadLiveScreen.kt` : l'ordre de deux déclarations (`padWithRoom`, `SOUNDS_LAND_MS`), même contenu des deux côtés. La version gardée est celle du lot, rien du paquet n'y manque. Tous les autres fichiers sont identiques à la fusion automatique.
+- Textes : JSON valides, aucune phrase perdue ni vidée, 91 zones distinctes dans `I18n.kt`, aucun marqueur de conflit. `c18t_50.json` : une phrase, remplie dans les 14 langues, identique à celle de `ScreenHelp.kt`.
+- Code du lot (Pad Live, défis, « Gros pads », prise jouée) : la fusion ne le change pas, et aucune fonction disparue n'est encore appelée.
+- « Écouter » d'un défi pendant une prise : la prise est finie et ses mesures entières gardées avant l'exemple ; le tampon n'est libéré qu'une fois.
+- Callback audio : les commits propres au lot ne touchent pas le moteur ; le changement du moteur visible contre le paquet vient du lot 37.
+- Gêne, déjà dite au rapport : dans « Gros pads », téléphone debout, les deux rangées prennent environ 68 dp aux pads.
+- Détail : la différence avec le paquet contient aussi le code des lots posés dessous (26, 27, 34, 37, 48, 51, 55, 66, 68, 75, 80), non relu ligne à ligne ici.
+- Depuis l'ancienne relecture : textes seulement, d'après les titres des commits (différence non rejouée). Les lignes « fichiers: » correspondent aux fichiers du lot.
+- Aucun secret (recherche par motifs), fichier audio ni lien symbolique. Noms de chansons, de packs ou de vendeurs : rien vu dans le code lu, sans recherche dédiée.
+- Lecture seule : aucun test joué.
+
+## Relecture d'avant l'absorption
+relu alors sur 594e14535a2ef4078c10ff5bbd85632b5bc9d824
 
 ## Méthode
 
@@ -111,5 +127,7 @@ Ce commit ne change que le rapport ; le code est celui de da67aaad.
 - Aucun défaut neuf. Tous les restes des défauts 3 à 11 sont maintenant déclarés au rapport.
 
 Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de b63d92263b à 594e14535a. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-50-rapport.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

@@ -1,6 +1,6 @@
 # C18T-57A : rapport (micro d'un pad, découpe laissée, restes de AppRoot)
 
-Branche `eq/c18t-57a`, partie de `eq/c18t-43` (d24bfdbd). Fusionnées ici : `eq/c18t-n2` (84295aa8), `eq/c18t-65` (dd1fba25), `eq/c18t-81` (5e5765ab), `eq/c18t-32` (fce71874, dont la fin ne touche que des textes) et l'intégration 9b03ff26. Code `32dc8391`.
+Branche `eq/c18t-57a`, partie de `eq/c18t-43` (d24bfdbd). Fusionnées ici : `eq/c18t-n2` (84295aa8), `eq/c18t-65` (dd1fba25), `eq/c18t-81` (5e5765ab), `eq/c18t-32` (fce71874, dont la fin ne touche que des textes) et l'intégration 9b03ff26. Code `32dc8391`, puis, après la fusion du lot 33 et de la suite des bases, `753530092` (section « Fusion du lot 33 »).
 État : treize points tentés, aucun « déjà fait », aucun bloqué. Un point garde une ligne à poser par le lot 57B (C18-live-119).
 
 ## Phrases d'acceptation et état
@@ -24,6 +24,16 @@ Branche `eq/c18t-57a`, partie de `eq/c18t-43` (d24bfdbd). Fusionnées ici : `eq/
 - `0b88e1ed` rouge : 27 tests, 17 rouges, 1 sauté (la méthode `drive` du siège), 9 témoins verts. `b33ce42b` vert : 27 tests, 0 rouge, 1 sauté.
 - Après la première relecture (1 grave, remarques 1 et 2) : `f7626baa` rouge, 3 tests rouges sur 11 dans `C18t57aAppRootTest` ; `098e366f` vert, 11 sur 11. Le test de « Mes exports » a changé dans le commit vert (Robolectric ne retire pas la main à la page sous une fenêtre, le test le fait) ; rejoué ainsi sur l'ancien code, il est rouge.
 - Tests d'origine repris, avec leurs témoins : `Cherche18MorceauLivePadsTest` (2), `Cherche18RemixChansonAPartTest` (1), `Cherche18LiveQuitterTest` (1), `C18tAilleursLoopLengthTest` (2).
+
+- Trouvé en fusionnant le lot 33 : `14ab99f33` rouge, `6845d5087` vert (`theWorkshopOpenedLaterDoesNotGiveTheOldCutBack`).
+- Trouvé par la relecture de la fusion, déjà présent dans e19c8a555 : `527aeba97` rouge (1 sur 4), `753530092` vert (`theProjectsSongAskedOverAnotherSongsCutOpens`).
+
+## Fusion du lot 33 (demandée par le chef : `RemixScreen.kt` partagé)
+- `8d143f5ab` : `eq/c18t-33`, tête 169683afecab. 19 fichiers en conflit, et non aucun. 14 sont tranchés comme dans `eq/c18t-82` au moment de la fusion (cette branche a avancé depuis pour deux d'entre eux) ; 5 gardent mon côté (`MidiViewModel.kt`, `PadLiveScreen.kt`, `test_pre_vol.sh`, `controles-rapides.sh`, `EN-COURS.md`).
+- Bases avancées depuis, fusionnées aussi : `0a7ffbe75` (`eq/c18t-43`, 4856edaf0), `536c5fb81` (`eq/c18t-n2`, 9b5d195f2), `eb4b6f120` (`eq/c18t-65`, 0c42e6ccb), `ec4096938` (`eq/c18t-81`, dafa43e7d), `18033740c` (`eq/c18t-32`, 1214e70f7). Les trois dernières n'apportent que des textes.
+- Tout fichier hors de ma liste vient de ces fusions seules ; aucun n'a reçu de code neuf de ce lot.
+- Le lot 33 rend la découpe à « Retour » de l'atelier (`cutAgain`, `cutTicks`). « Découper » demandé d'ailleurs ne les oubliait pas : l'atelier ouvert plus tard rouvrait la vieille découpe. Corrigé.
+- La découpe d'une chanson de la bibliothèque ouverte, puis « Découper » la chanson du projet : la page s'affichait, la découpe ne s'ouvrait jamais. Corrigé. Même chemin, non testé : un « Annuler » ou « Rétablir » qui change les découpes du projet pendant que celle d'une autre chanson est ouverte ferme celle-ci et ouvre celle du projet. Le test imite le branchement de `AppRoot` ; le vrai, et le passage d'une chanson de la bibliothèque à une autre, sont lus, pas joués.
 
 ## Pour le lot 57B (RhythmViewModel.kt)
 Une ligne, en tête de `leaveLiveEndingTake()` (ligne 6906), pour que toute sortie du Live arrête aussi la prise de Pad Live, d'où qu'elle vienne :
@@ -67,12 +77,27 @@ Dans `docs/decisions/c18t-57a.md`.
 - Garde transverse : ses 48 classes jouées par leur nom dans ce passage, toutes vertes ; le script lui-même n'a pas été relancé.
 - `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés (les entrées de sièges, qui ne tournent que pendant un tour).
 
+## Vérifications sur `753530092`, après les fusions
+- `:project-model:test` en entier et 410 classes de l'appli, en un passage : 5510 tests, 7 rouges, 586 sautés.
+- `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 168 sautés.
+- Rouges venus des bases :
+  - `I18nCatalogTest#noTranslationIsLeftUnused` : 15 clés, dont une neuve de `c18t_25.json` (phrase des 16 courbes) ; aucune de `c18t_57.json`.
+  - `CountWordsTest` (2 méthodes), nommé par la fiche et par le rapport de N2. Cite `CutScreen.kt`, `StemBoardRouter.kt`, `PartSheet.kt` et quatre pluriels polonais et arabes, rien de ce lot. Les deux lignes de `PartSheet.kt` viennent du lot 69.
+  - `C18t25PartSheetTest#aFadeTooFarInTheSongIsNotSaidToLackACurve` : annoncé par le rapport du lot 69, dont la phrase remplace celle de ce test ; au chef de le retirer ou de le changer.
+  - `MuteSoloEverywhereTest#everyScreenWithMuteOrSoloUsesTheSharedButtons` (cite `RhythmScreen.kt`) et `WhereUsedBadgeTest#eachTileSaysWhereItsPieceServesTheLatestFirst` (« Pad 5 du Live », texte du lot 55) : nommés par la fiche.
+- Rouges intermittents, dont l'origine n'est pas prouvée :
+  - `C18t07CreationsTest` : `backFromLearnGivesTheHomeScreenBack` rouge par délai dans ce passage, puis la classe verte 4 fois sur 4, rejouée sans cache. `aSongForMyProjectIsStillAskedAfterAKill`, rouge deux fois sur les têtes précédentes, est verte ici. Jamais vus rouges sur e19c8a555, mais avec trop peu d'essais pour conclure.
+  - `C18t13RemixSonSurPisteTest#aTakeSungAfterTheTempoChangedInTheCountInIsNotSaidOutOfTempo` : rouge dans un passage arrêté en route et 1 fois sur 7 machine chargée ; vert ici. Le test et tout `rhythm/` du code de l'appli sont identiques à e19c8a555 ; il dépend du temps réel (« still the count-in »).
+- Moteur : aucun fichier changé depuis e19c8a555, `host-tests.sh` non relancé.
+
 ## Tests
 tests: *C18t57a*, *LivePadsFullScreenTest, *RemixCutFromCardTest, *CutSurvivesModeSwitchTest, *RetouchOpensCutTest, *C18t43ShellTest, *F01PadLiveBackTest
 fichiers: app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsFullScreen.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, project-model/src/main/resources/i18n/, app/src/test/java/com/pocketstudio/app/human/C18t57aTutoKitQueueTest.kt, app/src/test/java/com/pocketstudio/app/mixer/C18t57aMutedPadTest.kt, app/src/test/java/com/pocketstudio/app/padlive/C18t57aLeavePadLiveTest.kt, app/src/test/java/com/pocketstudio/app/remix/C18t57aCutAfterHomeTest.kt, app/src/test/java/com/pocketstudio/app/remix/C18t57aCutAskedTest.kt, app/src/test/java/com/pocketstudio/app/session/C18t57aLivePadsMicTest.kt, app/src/test/java/com/pocketstudio/app/session/C18t57aLoopLengthTest.kt, app/src/test/java/com/pocketstudio/app/ui/C18t57aAppRootTest.kt, app/src/test/java/com/pocketstudio/app/ui/C18t57aFrozenInstrumentTest.kt
 chemin: Remix, « Découper » demandé depuis la bibliothèque, atelier resté ouvert | test: C18t57aCutAskedTest#theCutAskedOpensOverTheOldWorkshop
+chemin: Remix, « Découper » demandé depuis la bibliothèque après « Voir » d'une découpe, atelier rouvert puis « Retour » | test: C18t57aCutAskedTest#theWorkshopOpenedLaterDoesNotGiveTheOldCutBack
+chemin: Remix, découpe d'une chanson de la bibliothèque ouverte, « Découper » la chanson du projet | test: C18t57aCutAskedTest#theProjectsSongAskedOverAnotherSongsCutOpens
 chemin: Pads du Live en plein écran, feuille d'un pad qui enregistre, fermée | test: C18t57aLivePadsMicTest#theMicrophoneNeverStaysOnUnseen
-chemin: Pads du Live en plein écran, feuille d'un autre pad pendant l'enregistrement | test: C18t57aLivePadsMicTest#anotherPadsSheetDoesNotShowThisPadsRecording
+chemin: Pads du Live en plein écran, feuille d'un autre pad pendant l'enregistrement | test: C18t57aLivePadsMicTest#anotherPadsSheetDoesNotShowATakeStillEnding
 chemin: Remix, découpe de la chanson du projet, « Accueil » puis retour | test: C18t57aCutAfterHomeTest#theProjectsCutIsNotStillOpenAfterHome
 chemin: Remix, découpe d'une autre chanson, « Accueil » puis retour | test: C18t57aCutAfterHomeTest#anotherSongsCutIsNotStillOpenAfterHome
 chemin: Pad Live, prise en cours, bouton ← | test: C18t57aLeavePadLiveTest#leavingPadLiveEndsTheTakeOfWhatIsPlayed

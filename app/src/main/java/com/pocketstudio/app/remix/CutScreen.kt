@@ -1209,10 +1209,16 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
         actions.sendPieces(those, dest)
         model.sent(those)
     }
+    fun copy(those: List<StemSelection>) {
+        CutVisits.sentToPads(actions, those)
+        CutVisits.sending(actions)
+        CutVisits.sendCopies(actions, those)
+        model.sent(those)
+    }
     again?.let { those ->
         PadsAgainDialog(
             several = those.size > 1,
-            onSend = { again = null; CutVisits.sentToPads(actions, those); send(those, StemDestination.Pad()) },
+            onSend = { again = null; copy(those) },
             onDismiss = { again = null },
         )
     }
@@ -1251,7 +1257,8 @@ private fun SendBar(model: CutModel, actions: StemBoardActions, work: State<Stem
             // Audit remix 1215, W5: the same three words, in the same order, here and on the board. No « Garder »:
             // every piece cut is already on the workshop's shelf.
             Send(Icons.Filled.GridView, tr("Sur un pad"), "cut_to_pads", enabled, main = true) {
-                if (CutVisits.onPads(actions, sels)) again = sels
+                // V2-001: no pad for a copy: said at once, not promised by the question.
+                if (CutVisits.onPads(actions, sels)) { if (CutVisits.roomForCopies(actions)) again = sels else copy(sels) }
                 else { CutVisits.sentToPads(actions, sels); send(sels, StemDestination.Pad()) }
             }
             Send(Icons.Filled.ViewDay, tr("Dans le morceau"), "cut_to_track", enabled) {

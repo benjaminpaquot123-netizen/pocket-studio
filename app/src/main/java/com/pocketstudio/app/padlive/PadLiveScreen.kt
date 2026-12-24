@@ -4,6 +4,8 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import kotlin.math.abs
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -259,7 +261,9 @@ fun PadLiveScreen(
         }
     }
     // Lot F15, LP-39: right after a take, « Annuler (défaire) » says what it erases and asks first.
-    val takeUndo = remember { TakeUndo() }
+    // V2-003: kept with the project's own screens, so that « annuler » asks too once Pad Live was left and opened again.
+    val keptTake = LocalViewModelStoreOwner.current?.let { viewModel<KeptTakeUndo>(it) }
+    val takeUndo = remember(keptTake) { keptTake?.again(ui) ?: TakeUndo() }
     LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm, ui.song) { takeUndo.follow(ui) }
     LaunchedEffect(takeUndo.placing) {
         if (takeUndo.placing) {
@@ -581,11 +585,11 @@ private fun PadsGrid(
     }
 }
 
-/** T17-29: the sounds may land on the pads a moment after « Préparation… » goes. */
-private const val SOUNDS_LAND_MS = 300L
-
 /** As [PadsGrid] sizes its pads: the height of a pad that leaves [room] free under the grid. */
 private fun padWithRoom(height: Dp, room: Dp = NOTES_ROOM): Dp = (height - room - 8.dp * 3) / 4
+
+/** T17-29: the sounds may land on the pads a moment after « Préparation… » goes. */
+private const val SOUNDS_LAND_MS = 300L
 
 /** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
 private fun gridLeavesRoom(width: Dp, height: Dp): Boolean = noteCost(width, height) <= 0.dp
@@ -1556,5 +1560,17 @@ internal suspend fun riserLoop(riserMs: Long, onLeft: (Float) -> Unit) {
             left = (1f - (t - start).toFloat() / 1e6f / riserMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
             onLeft(left)
         }
+    }
+}
+
+/** V2-003: what « annuler » would erase after a take, kept while Pad Live is closed. */
+internal class KeptTakeUndo : androidx.lifecycle.ViewModel() {
+    private var kept = TakeUndo()
+
+    /** The take noted before Pad Live was left, as long as [ui] is still the song it was put in; else a new page. */
+    fun again(ui: PadLiveUi): TakeUndo {
+        if (kept.what != null) kept.follow(ui)
+        if (kept.what == null || kept.placing) kept = TakeUndo()
+        return kept
     }
 }

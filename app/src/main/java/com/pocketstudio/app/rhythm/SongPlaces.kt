@@ -56,6 +56,7 @@ internal class SongChange(private val before: List<SongPart>, private val after:
     fun loop(range: IntRange): IntRange? {
         if (range.isEmpty() || range.first !in before.indices || range.last !in before.indices) return null
         if (move != null) return loopThrough(range, moved = move.first) { listOf(songIndexAfterMove(it, move.first, move.second)) }
+        if (before.size == after.size) return range  // changed in place
         val shift = after.size - before.size
         val first = if (range.first < head) range.first else if (range.first >= beforeEnd) range.first + shift else head
         val last = if (range.last < head) range.last else if (range.last >= beforeEnd) range.last + shift else afterEnd - 1
@@ -83,6 +84,9 @@ internal class SongChange(private val before: List<SongPart>, private val after:
         return if (before.size == after.size) index to local else null
     }
 }
+
+/** Where ▶ starts, where a take starts (null: not chosen) and « Boucle », by their places in one version of the song. */
+internal data class ChosenPlaces(val play: Int, val take: Int?, val loop: IntRange?)
 
 /** [SongChange.playing] between two states of the project. */
 internal fun songPlaceAcross(before: Project, after: Project, index: Int, local: Int): Pair<Int, Int>? =

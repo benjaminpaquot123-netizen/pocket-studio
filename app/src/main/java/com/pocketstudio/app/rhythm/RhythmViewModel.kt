@@ -3837,6 +3837,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     /** The song part still playing after it was taken out of the song (see [SessionUi.removed]). */
     private val removedPlaying: SongPart? get() = _sessionUi.value.removed
 
+    /** The song [removedPlaying] was last in, and its place there: Annuler gives both back. */
+    private var removedFrom: Pair<List<SongPart>, Int>? = null
+
     private val _loopPart = MutableStateFlow(project.value.loopPart)
     /**
      * « ⟳ Partie »: ▶ loops the part being edited (the scene shown) rather than playing the song.
@@ -4565,7 +4568,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun followExportPart(before: List<SongPart>, moved: Int? = null, places: (Int) -> List<Int>? = { null }, map: (Int) -> Int?) {
         followChosenPart(before, map)
         fun become(k: Int) = places(k) ?: listOfNotNull(map(k))
-        followSongPlaces(part = { become(it).firstOrNull() }, loop = { loopThrough(it, moved, ::become) })
+        followSongPlaces(before, part = { become(it).firstOrNull() }, loop = { loopThrough(it, moved, ::become) })
         if (_export.value.pro.part == null) return
         val k = exportPartIn(before) ?: return  // already the whole song (an unknown version)
         recordExportPart(project.value.song, map(k)?.takeIf { it in project.value.song.indices })
@@ -4577,7 +4580,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * Whatever names a part of the song by its place goes where that part went: where ▶ starts,
      * where a take starts, the part played on its own, and « Boucle » (gone with its parts).
      */
-    private fun followSongPlaces(part: (Int) -> Int?, loop: (IntRange) -> IntRange?) {
+    private fun followSongPlaces(before: List<SongPart>, part: (Int) -> Int?, loop: (IntRange) -> IntRange?) {
+        placesFor[before] = chosenPlaces()
         val last = (project.value.song.size - 1).coerceAtLeast(0)
         // A part that is gone: the one that took its place.
         fun start(k: Int) = (part(k) ?: k).coerceIn(0, last)
@@ -4585,6 +4589,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _recordChoice.value = _recordChoice.value?.let { it.copy(fromPart = start(it.fromPart)) }
         if (partLoopRow >= 0) partLoopRow = part(partLoopRow) ?: -1
         _songLoop.value = _songLoop.value?.let(loop)
+        placesFor[project.value.song] = chosenPlaces()
     }
 
     /** [followSongPlaces] after Annuler, Rétablir and the edits that only leave a new song: it was [before]. */
@@ -4592,7 +4597,23 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val song = project.value.song
         if (before == song) return
         val change = SongChange(before, song)
-        followSongPlaces(part = change::place, loop = change::loop)
+        val left = placesFor[before]
+        val known = placesFor[song]
+        val now = chosenPlaces()
+        followSongPlaces(before, part = change::place, loop = change::loop)
+        if (left == null || known == null) return
+        // Back to a song seen before: what was on a part taken away returns with it, unless it was chosen anew since.
+        if (now.play == left.play && known.play in song.indices) _playFrom.value = known.play
+        if (now.take == left.take && known.take != null && known.take in song.indices) _recordChoice.value = _recordChoice.value?.copy(fromPart = known.take)
+        if (now.loop == left.loop) _songLoop.value = known.loop
+        placesFor[song] = chosenPlaces()
+    }
+
+    private fun chosenPlaces() = ChosenPlaces(_playFrom.value, _recordChoice.value?.fromPart, _songLoop.value)
+
+    /** The places chosen in each version of the song an edit left or made (see [followSongPlaces]). */
+    private val placesFor = object : LinkedHashMap<List<SongPart>, ChosenPlaces>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<List<SongPart>, ChosenPlaces>?) = size > 256
     }
 
     /** Bumped when [exportPartFor] learns a place [export] may have read too early. */
@@ -4652,6 +4673,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             else -> -1
         }
         val removed = ui.removed ?: before[index].takeIf { removedNow }
+        if (removedNow) removedFrom = before to index
         val playing = songIndexAfterRemoval(ui.songIndex, index, song.size)
         _sessionUi.value = ui.copy(songIndex = playing, removed = removed, queued = queued)
         sendSongPlaces()
@@ -6006,7 +6028,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _sessionUi.value = SessionUi()
         // The part playing as the engine plays it (exact starts): what the grid and a take go on from.
         val part = project.value.song.getOrNull(ui.songIndex)
-        val g = if (part != null && NativeEngine.isAvailable) gridOfPart(part, part.scene, liveTransportStep(), slotStatesNow()) else liveNow()
+        val g = if (part != null && NativeEngine.isAvailable) gridOfPart(underWay(part), part.scene, liveTransportStep(), slotStatesNow()) else liveNow()
+        partOffset = 0
         _liveGrid.value = g.cancelled(LiveSlots.ALL)
         AppLog.add("Live : le morceau ne suit plus ses parties")
     }
@@ -7136,6 +7159,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         _playFrom.value = 0
         playFromChosen = -1
         _songLoop.value = null  // the parts it covered are those of the other version
+        _recordChoice.value = _recordChoice.value?.copy(fromPart = 0)
         syncEngine()
         // Its pads' sounds (on disk, not in memory while it was put aside) come back to the pads.
         reloadMissingSamples()
@@ -10676,7 +10700,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun slotScenesNow(): SlotScenes {
         val p = project.value
         val scenes = IntArray(LiveSlots.COUNT) { s -> sceneOfSlot(p, s) ?: -1 }
-        return SlotScenes(scenes, IntArray(LiveSlots.COUNT) { s -> slotFrom(p, s, scenes[s]) }, partHeard()?.let(p::partSteps) ?: p.sceneSteps(engineScene(p)))
+        return SlotScenes(scenes, IntArray(LiveSlots.COUNT) { s -> slotFrom(p, s, scenes[s]) }, partHeard()?.let(::stepsToEnd) ?: p.sceneSteps(engineScene(p)))
     }
 
     /** The place a gesture is heard at, in sixteenths of the playing scene, or null when nothing is recorded (not armed, stopped). */
@@ -12642,9 +12666,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val ui = _sessionUi.value
         // The part on now, by its place in the song (another part may play the same scene, a variation gives it a new one).
         val at = stepsIntoPart()
-        val place = if (before == null || ui.songIndex < 0 || ui.removed != null) null
-        else songPlaceAcross(before, project.value, ui.songIndex, at)
-        val heard = place?.let { project.value.song[it.first].scene } ?: sceneHeard
+        // A part removed while it plays finishes: the step gives it back its place, or leaves the song as it is.
+        val finishing = ui.removed != null && (songBefore == null || songBefore == project.value.song)
+        val place = when {
+            ui.songIndex < 0 -> null
+            finishing -> ui.songIndex to at
+            ui.removed != null -> removedFrom?.takeIf { it.first == project.value.song }?.let { it.second to at }
+            before == null -> null
+            else -> songPlaceAcross(before, project.value, ui.songIndex, at)
+        }
+        val heard = place?.takeIf { !finishing }?.let { project.value.song[it.first].scene } ?: sceneHeard
         if (heard != sceneHeard) heardScene = heard
         // Staying on a scene during the song: the screens keep the scene the step brought back.
         if (screensFollow(ui) && project.value.scene != heard && heard in project.value.allScenes.indices) session.showQuietly { it.switchScene(heard) }
@@ -12659,15 +12690,16 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             // brought back (REV-82: Annuler gives back exactly the state before); one the step changed
             // or took away: the usual order again.
             val song = project.value.song
-            val queued = if (songBefore == null || ui.removed != null || ui.queued < 0) -1
+            val queued = if (songBefore == null || songBefore == song) ui.queued.takeIf { it in song.indices } ?: -1
+            else if (ui.removed != null || ui.queued < 0) -1
             else SongChange(songBefore, song).place(ui.queued)?.takeIf { song[it] == songBefore[ui.queued] } ?: -1
             if (place != null) {
-                if (partLoopRow >= 0 && partLoopRow == SongChange(before!!.song, song).place(ui.songIndex)) partLoopRow = index
+                if (partLoopRow >= 0 && songBefore != null && ui.removed == null && partLoopRow == SongChange(songBefore, song).place(ui.songIndex)) partLoopRow = index
                 partOffset += place.second - at
-            } else if (index != ui.songIndex) partOffset = 0
-            _sessionUi.value = SessionUi(songIndex = index, queued = queued)
+            } else if (index != ui.songIndex || ui.removed != null) partOffset = 0
+            _sessionUi.value = SessionUi(songIndex = index, removed = ui.removed.takeIf { finishing }, queued = queued)
             // C18-rythme-469: a track the step turned on or off is so on the grid as well.
-            if (NativeEngine.isAvailable) _liveGrid.value = gridOfPart(underWay(song[index]), song[index].scene, liveTransportStep(), slotStatesNow())
+            if (NativeEngine.isAvailable) _liveGrid.value = (ui.removed.takeIf { finishing } ?: song[index]).let { gridOfPart(underWay(it), it.scene, liveTransportStep(), slotStatesNow()) }
             syncEngine()  // the part on now, with its muted tracks
             if (NativeEngine.isAvailable) stageSongPart()
         } else {

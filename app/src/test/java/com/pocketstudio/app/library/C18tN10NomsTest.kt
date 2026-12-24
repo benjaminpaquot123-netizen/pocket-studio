@@ -60,6 +60,8 @@ class C18tN10NomsTest {
         vm.refreshPacks()
         waitFor { vm.packs.value.installed.isNotEmpty() }
         vm.chooseStyle(style)
+        // The built-in kit is not rendered on this bench: only the lines with a sound of the pack.
+        vm.wizard.value.rows.filterValues { it.sound?.ref !is SoundRef.Pack }.keys.forEach { vm.setRowEnabled(it, false) }
         var made: Project? = null
         vm.create { p, _, _ -> made = p }
         waitFor { made != null || vm.wizard.value.error != null }
@@ -79,11 +81,12 @@ class C18tN10NomsTest {
     @Test
     fun theLinesAndTheLoop() {
         put("sel_dnb", "Kick_1.flac" to "kick", "Snare_1.flac" to "snare", "Hat_1.flac" to "hat", "break.flac" to "loop", "Perc_1.flac" to "perc")
-        assertWholeNames(song("dnb"), "b")
+        assertWholeNames(song("dnb"), "S", "b")
     }
 
     @Test
     fun theVoice() {
+        put("sel_drill", "Hat_1.flac" to "hat")
         put("voix_adlib", "brrr.flac" to "vocal")
         assertWholeNames(song("drill"), "b")
     }

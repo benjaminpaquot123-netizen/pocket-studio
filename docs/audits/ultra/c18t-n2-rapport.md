@@ -23,7 +23,7 @@ Branche `eq/c18t-n2`, partie de `eq/c18t-55` 3e5a6f78, avec `eq/c18t-21`. Rouge 
 
 ## Restes, hors de la liste de fichiers
 - AIL-36 : `isBassName` (`project-model/.../TrackRoles.kt:21-26`) cherche encore « bass » partout. Une piste nommée « Basson » reste donc une basse pour les breaks (`PartIntents.kt:259`), le piano roll et le Guide (`GuideTracks.kt:74`). Même motif dans `SoundBrowser.kt:128` et `TutoChecks.kt:760`. Remède : le même que dans `FxPresets.kt`, enlever « basson » avant de chercher.
-- AIL-34 : sur tout le morceau, si une partie joue la batterie d'une autre, la description suit la longueur de la partie, pas celle de la batterie empruntée.
+- AIL-34 : sur tout le morceau, si une partie joue la batterie d'une autre, la description suit la longueur de la partie, pas celle de la batterie empruntée. Une partie plus courte que sa propre boucle (1 mesure pour une boucle de 2) voit encore sa boucle décrite en entier.
 
 ## Choix
 - AIL-42 : interrupteur bloqué plutôt qu'un simple avertissement, parce que l'allumer ne ferait rien. Retour arrière : `partsWithoutBrick` et `noBrickWords` dans `SongImportSheet.kt`.
@@ -34,7 +34,7 @@ Branche `eq/c18t-n2`, partie de `eq/c18t-55` 3e5a6f78, avec `eq/c18t-21`. Rouge 
 - AIL-43 : valider par OK un nom vide donne toujours le nom automatique (comportement ancien, non touché).
 - AIL-45 : prouvé sur des sons fabriqués, jamais sur un vrai instrument au micro.
 
-- AIL-45 : un grave parasite une octave sous la note et cinq fois plus faible, ou plus fort, baisse encore la note d'une octave. C'est exactement le signal que la phrase d'acceptation demande de lire en bas : les deux ne se distinguent pas. À l'inverse, une fondamentale sept fois plus faible que son octave, ou moins, se lit encore une octave trop haut, comme avant.
+- AIL-45 : un grave parasite une octave sous la note et cinq fois plus faible, ou plus fort, baisse encore la note d'une octave. C'est exactement le signal que la phrase d'acceptation demande de lire en bas : les deux ne se distinguent pas. À l'inverse, une fondamentale environ six fois plus faible que son octave, ou moins, se lit encore une octave trop haut, comme avant.
 - AIL-42 : import validé pendant « Je cherche les parties… » alors qu'il reste quelques briques, mais pas assez : le manque n'est pas annoncé, on ne le connaît pas encore.
 - AIL-42 : la phrase reprise dit de vider « une » brique ; il en faut parfois plusieurs. Une brique vide mais nommée compte comme prise.
 
@@ -44,12 +44,13 @@ Branche `eq/c18t-n2`, partie de `eq/c18t-55` 3e5a6f78, avec `eq/c18t-21`. Rouge 
 - Tests du lot, accordeur, analyse et import, rejoués sur 14e9358a : 52 tests, 0 rouge.
 - `scripts/bench/garde-transverse.sh`, sur 14e9358a : 48 classes de l'appli, 757 tests, 0 rouge ; sa part « langues » rougit par le seul `noTranslationIsLeftUnused`, hérité. Son code de sortie est donc 1.
 - `scripts/bench/selftest.sh`, sur 14e9358a : vert, 401 verts, 0 rouge, 168 sautés.
+- Après la fusion de l'intégration (paquet 49), sur c2e64128 : les mêmes tests, plus ceux qui citent les fichiers touchés, et `:project-model:test` entier : 2494 tests, 3 rouges hérités ; garde transverse : 48 classes, 757 tests, 0 rouge, « langues » rouge par le même seul test hérité ; self-test vert, 401 verts, 0 rouge, 168 sautés.
 - Écrans regardés en entier : la feuille d'import sans brique libre et le mélange simple avec un pad coupé (dessiné seul, hors de l'appli). Aucune capture commitée.
 - Moteur C++ non touché : ses tests n'ont pas été rejoués.
 
 ## Ce qui n'est pas vert
-Trois rouges hérités. Rejoués avec les six fichiers d'avant mes corrections (cd6feda5) puis avec : messages identiques mot pour mot.
-- `I18nCatalogTest#noTranslationIsLeftUnused` : 15 clés orphelines.
+Trois rouges hérités. Rejoués avec les six fichiers d'avant mes corrections (cd6feda5) puis avec : messages identiques mot pour mot. Après la fusion, les deux de `CountWordsTest` n'ont pas bougé d'un mot, et le troisième a baissé.
+- `I18nCatalogTest#noTranslationIsLeftUnused` : 15 clés orphelines, 7 depuis le paquet 49 qui en a retiré 8. Aucune ne vient du lot.
 - `CountWordsTest#everyCountHasItsFormsInEveryLanguage` : « Plus de brique libre pour les %d derniers bouts. » sans toutes ses formes en polonais et en arabe. La feuille d'import montre maintenant cette phrase aussi : le défaut hérité s'y voit donc à un endroit de plus.
 - `CountWordsTest#aCountedWordGoesThroughThePluralRule` : `StemBoardRouter.kt` et `CutScreen.kt`.
 

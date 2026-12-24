@@ -208,9 +208,12 @@ class HomeAndPadsTest {
     @Test
     fun backGoesFromTheProjectHomeThenOut() {
         h.start(simple = true)
-        // A page of the project first (« Ma voix »): Retour closes it.
+        // A page opened from Plus first (« Ma voix »): Retour gives Plus back (T17-14), then the tab before it.
         tap(compose.oneMore())
         tap("plus_voice")
+        back()
+        compose.onNodeWithTag("plus_voice").assertExists()
+        assertFalse(exists("launch"))
         back()
         compose.onNodeWithTag("tab_simple_Morceau").assertIsDisplayed()
         assertFalse(exists("launch"))

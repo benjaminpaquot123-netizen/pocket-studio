@@ -1,1 +1,13 @@
-{}
+{
+  "« %1$s » est sur le pad %2$d, à la place de « %3$s ».": "‘%3$s’ 대신 ‘%1$s’ 사운드가 패드 %2$d에 있어요.",
+  "« %1$s » rejoue dans « %2$s ».": "‘%1$s’ 트랙이 ‘%2$s’에서 다시 재생돼요.",
+  "« %1$s » ne joue plus dans « %2$s ».": "‘%1$s’ 트랙이 ‘%2$s’에서 더 이상 재생되지 않아요.",
+  "Courbe retirée.": "커브를 제거했어요.",
+  "Courbe effacée.": "커브를 지웠어요.",
+  "Fait : kit %s. Tes sons sont restés sur leurs pads.": "완료: %s 킷. 내 사운드는 패드에 그대로 있어요.",
+  "Notes effacées : %d": "지운 노트: %d",
+  "Volumes remis au départ.": "볼륨을 처음으로 되돌렸어요.",
+  "Nouveau pattern : il remplace l'ancien.": "새 패턴: 이전 패턴을 대신해요.",
+  "Ce son ne joue pas dans « %1$s » : tu l'écoutes dans « %2$s ».": "이 사운드는 ‘%1$s’에서 재생되지 않아요. ‘%2$s’에서 듣고 있어요.",
+  "Enregistrer les mouvements de réglage": "노브 움직임 녹음"
+}

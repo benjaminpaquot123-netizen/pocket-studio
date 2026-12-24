@@ -293,6 +293,23 @@ fun Project.intoFirstTrack(id: Int): Project {
     return moved.removeInstrumentTrack(id, from).withoutTracesOf(0).withMusicMember(to, ducks)
 }
 
+/**
+ * « Dupliquer » : a copy of track [id] ([duplicateTrack]) that plays in the song where its model plays
+ * (C18-rythme-97): silent in the same parts, with the same scenes there and the same curves (as many as the
+ * project still has room for). « Ma mélodie » takes only the sound, so it calls [duplicateTrack].
+ */
+fun Project.duplicateTrackInSong(id: Int): Project? {
+    val next = duplicateTrack(id) ?: return null
+    val newId = next.tracks.first { t -> tracks.none { it.id == t.id } }.id
+    val from = InstrumentTrack.mixerChannel(id)
+    val curves = next.automation.filter { it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == from }
+        .map { it.copy(target = it.target.copy(ch = InstrumentTrack.mixerChannel(newId))) }
+    return next.copy(
+        song = next.song.map { it.withTrackCopied(id, newId) },
+        automation = next.automation + curves.take((AutomationLane.MAX_LANES - next.automation.size).coerceAtLeast(0)),
+    )
+}
+
 /** A copy of track [id] with its notes and mixer settings, as a new track (null when full). */
 fun Project.duplicateTrack(id: Int): Project? {
     val source = track(id)

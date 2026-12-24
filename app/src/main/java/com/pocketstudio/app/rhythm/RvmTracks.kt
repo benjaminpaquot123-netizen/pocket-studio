@@ -3,7 +3,7 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.model.AcidPattern
 import com.pocketstudio.model.addTrack
-import com.pocketstudio.model.duplicateTrack
+import com.pocketstudio.model.duplicateTrackInSong
 import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.intoFirstTrack
@@ -36,7 +36,7 @@ internal fun RhythmViewModel.addTrackBody() {
 
 internal fun RhythmViewModel.duplicateTrackBody(id: Int) {
     val p = project.value
-    val next = p.duplicateTrack(id) ?: run {
+    val next = p.duplicateTrackInSong(id) ?: run {
         _notice.value = tr("Huit pistes d'instruments au maximum : supprime-en une pour en dupliquer une autre.")
         return
     }
@@ -44,6 +44,7 @@ internal fun RhythmViewModel.duplicateTrackBody(id: Int) {
     session.edit { next }
     pushTracks()
     pushMixer()
+    pushAutomation()  // C18-rythme-97: the copy's curves are heard at once
     selectTrack(next.tracks.first { t -> p.tracks.none { it.id == t.id } }.id)
 }
 

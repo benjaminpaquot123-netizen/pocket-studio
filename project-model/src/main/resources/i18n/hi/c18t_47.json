@@ -1,5 +1,5 @@
 {
   "Le Drop arrive : ce bruit ne part pas. Retouche-le après.": "ड्रॉप आ रहा है: यह Noise शुरू नहीं होगा। उसके बाद फिर से छुओ।",
   "Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Brillant, Espace) restent : ils sont dans Mix.": "Live के इफ़ेक्ट रीसेट हो गए। ट्रैक की सेटिंग (इक्वलाइज़र, ब्राइट, स्पेस) बनी रहती हैं: वे मिक्स में हैं।",
-  "Tu as quitté le Live : ses effets et ses cadenas sont éteints.": "तुम Live से बाहर आ गए: उसके इफ़ेक्ट और लॉक बंद हैं।"
+  "Tu as quitté le Live : effets, cadenas, pistes coupées et réglages de la 303 sont remis comme avant.": "तुम Live से बाहर आ गए: इफ़ेक्ट, लॉक, म्यूट किए ट्रैक और 303 की सेटिंग पहले जैसी हो गईं।"
 }

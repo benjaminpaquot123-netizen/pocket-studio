@@ -38,11 +38,12 @@ private fun RhythmViewModel.tracksSetApart(): Boolean = project.value.mixer.chan
         c.macros.withIndex().any { (i, v) -> v != (Macros.DEFAULTS.getOrNull(i) ?: 0f) }
 }
 
-/** Leaving the page would put out a padlock or an effect left on: said by [RhythmViewModel.leaveLive] (V1-057). */
+/** Leaving the page would put back something left on, cut (M) or moved (the 303): said by [RhythmViewModel.leaveLive] (V1-057). */
 internal fun RhythmViewModel.liveLeftOn(): Boolean {
     settleDropIfPassed()
     val fx = _liveFx.value
-    return fx.locks.isNotEmpty() || fx.trackKills.any { it.value.isNotEmpty() } || _liveChops.value.isNotEmpty() ||
+    val acid = project.value.acid.sound.values()
+    return fx.locks.isNotEmpty() || _liveMuted.value.isNotEmpty() || _liveAcid.value.any { (param, v) -> v != acid[param] } || fx.trackKills.any { it.value.isNotEmpty() } || _liveChops.value.isNotEmpty() ||
         (0..1).any { _liveReturns.value[it] != 0.5f } ||
         AutoTarget.LIVE_GESTURES.any { !AutoTarget.isTrigger(it) && livePerf[it] != AutoTarget.liveRest(it) }
 }

@@ -1,5 +1,5 @@
 {
   "Le Drop arrive : ce bruit ne part pas. Retouche-le après.": "Drop geliyor: bu gürültü başlamaz. Sonra tekrar dokun.",
   "Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Brillant, Espace) restent : ils sont dans Mix.": "Live efektleri sıfırlandı. Kanal ayarları (Ekolayzer, Parlak, Alan) kalır: Mix içindeler.",
-  "Tu as quitté le Live : ses effets et ses cadenas sont éteints.": "Live'dan çıktın: efektleri ve kilitleri kapalı."
+  "Tu as quitté le Live : effets, cadenas, pistes coupées et réglages de la 303 sont remis comme avant.": "Live'dan çıktın: efektler, kilitler, susturulan kanallar ve 303 ayarları eski hâline döndü."
 }

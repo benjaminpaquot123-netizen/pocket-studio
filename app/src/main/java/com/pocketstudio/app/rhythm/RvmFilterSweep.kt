@@ -8,6 +8,8 @@ import com.pocketstudio.model.EffectType
 
 /** « Filtre (balayage) »: a filter on the track's first free slot, its cutoff automated; one undo step for both (C18-morceau-15). */
 internal fun RhythmViewModel.addFilterAutomationBody(ch: Int) {
+    // « Montre-moi » on screen: the project itself back first, or Annuler would bring its picture.
+    endTutoDemoShown()
     val c = project.value.mixer.channels.getOrNull(ch) ?: return
     val slot = c.inserts.indexOfFirst { it.effect == com.pocketstudio.model.EffectType.NONE }
     if (slot < 0 || project.value.automation.size >= AutomationLane.MAX_LANES) return

@@ -103,9 +103,12 @@ internal class PlaceMemory<T> {
     /** What [follow] answered last: another value now was chosen since. */
     private var last: Any? = this
 
-    /** [value], chosen in [before], in [after]: what it was there ([undone], a version known), else [map]. */
-    fun follow(before: List<SongPart>, after: List<SongPart>, undone: Boolean, value: T, map: (T) -> T): T {
-        if (value != last) places.clear()
+    /**
+     * [value], in [before], as it is in [after]: what it was there ([undone], a version known), else [map]. Not
+     * [chosen] by a touch, a new value leaves the older versions known.
+     */
+    fun follow(before: List<SongPart>, after: List<SongPart>, undone: Boolean, value: T, chosen: Boolean = true, map: (T) -> T): T {
+        if (chosen && value != last) places.clear()
         places[before] = value
         val now = if (undone && places.containsKey(after)) places.getValue(after) else map(value)
         places[after] = now

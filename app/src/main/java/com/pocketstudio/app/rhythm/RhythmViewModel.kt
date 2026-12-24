@@ -4587,7 +4587,9 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         // A part that is gone: the one that took its place.
         fun start(k: Int) = (part(k) ?: k).coerceIn(0, (song.size - 1).coerceAtLeast(0))
         val chosen = playFromChosen >= 0
-        _playFrom.value = playPlaces.follow(before, song, undone, _playFrom.value) { if (it == 0 && !chosen) 0 else start(it) }
+        // ▶ only went with the part shown, which the step takes away again: back where it started before.
+        val shown = undone && playFromByEditing && part(_playFrom.value) == null
+        _playFrom.value = playPlaces.follow(before, song, undone, _playFrom.value, chosen = !shown) { if (shown || it == 0 && !chosen) 0 else start(it) }
         val take = _recordChoice.value?.fromPart
         val takeNow = takePlaces.follow(before, song, undone, take) { k -> k?.let(::start) }
         if (take != null && takeNow != null) _recordChoice.value = _recordChoice.value?.copy(fromPart = takeNow)

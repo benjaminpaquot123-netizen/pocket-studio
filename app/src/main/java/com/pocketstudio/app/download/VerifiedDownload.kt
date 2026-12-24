@@ -15,17 +15,44 @@ data class VerifiedFile(val url: String, val fileName: String, val sha256: Strin
 object VerifiedDownload {
     class CancelledException : IOException(tr("annulé"))
 
+    /** The connection or the server's fault: trying again later may do. */
+    open class NetworkException(message: String) : IOException(message)
+
+    /** The server refused; its code is for the log only (forUser() says it in the interface's words). */
+    class ServerException(code: Int) : NetworkException("HTTP $code")
+
+    /** The phone has no room for what is still to come: said before anything is asked of the server. */
+    class NoRoomException(message: String) : IOException(message)
+
+    /** Bytes [target] still has to receive: a cut download only asks for the rest. */
+    private fun remaining(spec: VerifiedFile, target: File): Long {
+        if (target.length() == spec.sizeBytes) return 0L
+        return spec.sizeBytes - came(spec, partOf(target))
+    }
+
+    private fun partOf(target: File) = File(target.parentFile, target.name + ".part")
+
+    private fun came(spec: VerifiedFile, part: File) = if (part.isFile && part.length() in 1 until spec.sizeBytes) part.length() else 0L
+
+    /** Throws [NoRoomException], with the Mo to free, when [free] bytes do not hold what [files] still have to receive. */
+    fun checkRoom(files: List<Pair<VerifiedFile, File>>, free: Long) {
+        val missing = files.sumOf { (spec, target) -> remaining(spec, target) } - free
+        if (missing > 0) throw NoRoomException(tr("Stockage plein : libère %d Mo pour le modèle, puis relance.", (missing + 999_999) / 1_000_000))
+    }
+
     /**
      * Blocking (background). [onProgress] 0..1. Throws on network error, cancel or a wrong file.
      * [resume]: what a cut connection already brought stays in `<target>.part` and the next call
      * asks the server for the rest only (HTTP Range); a cancel or a wrong file still starts over.
+     * [keepWhenStopped]: true when the stop is not the user's (Android's daily limit): what came is kept too.
      */
     fun fetch(
         spec: VerifiedFile, target: File, onProgress: (Float) -> Unit, isCancelled: () -> Boolean = { false }, resume: Boolean = false,
+        keepWhenStopped: () -> Boolean = { false },
     ): File {
         target.parentFile!!.mkdirs()
-        val part = File(target.parentFile, target.name + ".part")
-        var have = if (resume && part.isFile && part.length() in 1 until spec.sizeBytes) part.length() else 0L
+        val part = partOf(target)
+        var have = if (resume) came(spec, part) else 0L
         if (have == 0L) part.delete()
         val connection = (URL(spec.url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
@@ -39,7 +66,7 @@ object VerifiedDownload {
             val code = connection.responseCode
             if (code == 416) keep = false
             if (code == 200) have = 0L // the server sends it all again
-            else if (code != 206 || have == 0L) throw IOException("HTTP $code")
+            else if (code != 206 || have == 0L) throw ServerException(code)
             val digest = MessageDigest.getInstance("SHA-256")
             if (have > 0) part.inputStream().use { input ->
                 val buffer = ByteArray(256 * 1024)
@@ -55,7 +82,7 @@ object VerifiedDownload {
                     val buffer = ByteArray(64 * 1024)
                     while (true) {
                         if (isCancelled()) {
-                            keep = false
+                            keep = resume && keepWhenStopped()
                             throw CancelledException()
                         }
                         val n = input.read(buffer)
@@ -73,7 +100,7 @@ object VerifiedDownload {
                 }
             }
             // The connection ended early without an error: what came is kept for the next try.
-            if (done < spec.sizeBytes) throw IOException(tr("connexion coupée"))
+            if (done < spec.sizeBytes) throw NetworkException(tr("connexion coupée"))
             keep = false
             if (hex(digest.digest()) != spec.sha256) throw IOException(tr("fichier abîmé (empreinte différente)"))
             if (!part.renameTo(target)) throw IOException(tr("écriture impossible"))

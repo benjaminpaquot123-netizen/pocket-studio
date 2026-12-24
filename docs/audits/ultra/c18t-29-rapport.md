@@ -7,17 +7,19 @@ fichiers: app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt app/src/main
 
 ## Défauts
 
-corrige: C18-tuto-01 | gravité: gêne
-corrige: C18-tuto-02 | gravité: gêne
-corrige: C18-tuto-03 | gravité: gêne
-corrige: V1-008 | gravité: gêne
-corrige: V1-115 | gravité: gêne
-corrige: V1-117 | gravité: gêne
-corrige: V1-118 | gravité: gêne
-corrige: V1-119 | gravité: gêne
-corrige: V1-021 | gravité: gêne
-corrige: V1-024 | gravité: gêne
-corrige: C18-tuto-09 | gravité: détail
+Dans les lignes suivantes, « gêne » du tri = moyen et « détail » = mineur (mots admis par le portail).
+
+corrige: C18-tuto-01 | gravité: moyen
+corrige: C18-tuto-02 | gravité: moyen
+corrige: C18-tuto-03 | gravité: moyen
+corrige: V1-008 | gravité: moyen
+corrige: V1-115 | gravité: moyen
+corrige: V1-117 | gravité: moyen
+corrige: V1-118 | gravité: moyen
+corrige: V1-119 | gravité: moyen
+corrige: V1-021 | gravité: moyen
+corrige: V1-024 | gravité: moyen
+corrige: C18-tuto-09 | gravité: mineur
 
 Phrases d'acceptation :
 
@@ -69,7 +71,7 @@ Tous deux partagent un morceau VIDE et attendent l'étape cochée. V1-115 (C18t2
 ## Preuves
 
 - Rouge puis vert : c15bbe7c5 puis dc40eb7a8 ; fc04b5bc4 puis 290f7d5cb et 3bfa1207b ; c8180520b puis 28a8bfdb6 ; 440f9dcf1 et 44ef435a9 puis 71b8e7e96 ; eccb18073 puis 2261e3625 ; 1d850463e puis 602ab5ac7 ; 081dab34a puis e0e512ec5.
-- Six relectures neuves ou de suite : 477cb32f9 (2 graves), 28a8bfdb6 (1 grave), a5657deae (0 grave, 3 moyens), 2261e3625 (1 grave), 602ab5ac7 (1 grave), e0e512ec5 (0 bloquant, 0 grave, 3 mineurs, écrits dans les restes). Tous les graves sont corrigés avec leur test rouge d'abord ; quatre venaient de V1-117, où deux lignes de batterie partagent des cases.
+- Six relectures neuves ou de suite : 477cb32f9 (2 graves), 28a8bfdb6 (1 grave), a5657deae (0 grave, 3 moyens), 2261e3625 (1 grave), 602ab5ac7 (1 grave), e0e512ec5 (0 bloquant, 0 grave, 3 mineurs, écrits dans les restes). Tous les graves sont corrigés avec leur test rouge d'abord ; plusieurs venaient de V1-117, où deux lignes de batterie partagent des cases.
 - V1-024 : une première correction dans `StyleRecipes.kt` cassait d'autres tests ; le fichier est rendu tel quel, le piano n'est posé que dans le tuto.
 - Tout ce qui suit est joué sur e0e512ec5 ; après lui, seuls des documents ont changé (fusions de 27, 34 et 37).
 - `:project-model:test` entier : 2059 tests, 2 rouges (TutoLot4Test et I18nCatalogTest, dits plus haut et plus bas), 1 sauté.

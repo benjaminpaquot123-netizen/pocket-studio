@@ -473,7 +473,7 @@ class TutoController(
     fun goTo(chapter: Int, step: Int? = null) {
         val u = _ui.value ?: return
         val c = u.chapters.getOrNull(chapter) ?: return
-        val s = c.steps.getOrNull(step) ?: return
+        val s = (if (step != null) c.steps.getOrNull(step) else c.steps.firstOrNull { !u.settled(it) } ?: c.steps.firstOrNull()) ?: return
         // C18T-29, V1-118: a step called back from the end (« il reste : le Charley ») opens the part to correct, not the
         // Drop the course ended on. On the way, « Chapitres » leaves the part the user shows.
         if (u.atEnd) target?.let { TutoChecks.partToFix(s, project.value, it) }?.let { part ->

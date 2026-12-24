@@ -17,6 +17,9 @@ Branche `eq/c18t-48`, partie de `eq/c18t-92` avec 18, 13, 59, 61 et l'intégrati
 
 tests: *C18t48AcidTest *C18t48NotesTest *PianoRollRound2Test
 fichiers: app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt app/src/test/java/com/pocketstudio/app/acid/C18t48AcidTest.kt app/src/test/java/com/pocketstudio/app/synth/C18t48NotesTest.kt app/src/test/java/com/pocketstudio/app/synth/PianoRollRound2Test.kt docs/decisions/c18t-48.md project-model/src/main/kotlin/com/pocketstudio/model/Acid.kt project-model/src/main/resources/i18n/ar/c18t_48.json project-model/src/main/resources/i18n/de/c18t_48.json project-model/src/main/resources/i18n/en/c18t_48.json project-model/src/main/resources/i18n/es/c18t_48.json project-model/src/main/resources/i18n/hi/c18t_48.json project-model/src/main/resources/i18n/id/c18t_48.json project-model/src/main/resources/i18n/it/c18t_48.json project-model/src/main/resources/i18n/ja/c18t_48.json project-model/src/main/resources/i18n/ko/c18t_48.json project-model/src/main/resources/i18n/nl/c18t_48.json project-model/src/main/resources/i18n/pl/c18t_48.json project-model/src/main/resources/i18n/pt-BR/c18t_48.json project-model/src/main/resources/i18n/tr/c18t_48.json project-model/src/main/resources/i18n/zh-CN/c18t_48.json docs/audits/ultra/c18t-48-rapport.md docs/audits/ultra/c18t-48-relecture.md
+fichiers: project-model/src/main/resources/i18n/*/c18t_01.json project-model/src/main/resources/i18n/*/c18t_10.json project-model/src/main/resources/i18n/*/c18t_13.json project-model/src/main/resources/i18n/*/c18t_16.json project-model/src/main/resources/i18n/*/c18t_18.json
+
+Ligne ajoutée le 2026-12-24 par PRÉPA-50 à la demande du chef : ces fichiers sont dans la branche par ses fusions (textes d'autres lots), aucun commit du lot ne les écrit.
 
 ## Chemins
 

@@ -19,7 +19,6 @@ import com.pocketstudio.model.i18n.Lang
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -122,7 +121,7 @@ class C18t24ProjetsTest {
         var shared = false
         vm.exportZip(catalog.info(id)!!) { shared = true }
         waitFor("the zip") { shared && !vm.state.value.busy }
-        assertNotNull("nothing says that the song is not in the .zip", vm.state.value.message)
+        assertTrue("nothing says that the song is not in the .zip: ${vm.state.value.message}", "La chanson du remix n'est pas dans le .zip" in vm.state.value.message.orEmpty())
         assertTrue("said as a success", !vm.state.value.messageOk)
     }
 

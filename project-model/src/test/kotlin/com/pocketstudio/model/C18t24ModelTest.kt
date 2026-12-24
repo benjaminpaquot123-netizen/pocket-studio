@@ -78,7 +78,11 @@ class C18t24ModelTest {
         catalog.store.keepOpening(id)
         catalog.store.save(id, Project(name = "Nuit", remix = Remix(setId = "apres")))
         catalog.store.save(id, Project(name = "Nuit", remix = Remix(setId = "apres")))
-        assertEquals(mapOf("avant" to listOf("Nuit"), "apres" to listOf("Nuit")), catalog.stemSetUsers())
+        assertEquals(listOf("Nuit"), catalog.stemSetUsers()["apres"])
+        // The song as it is no longer plays it: sent to it, one would find nothing to take out.
+        assertEquals(listOf("Nuit (Copie d'avant la dernière séance)"), catalog.stemSetUsers()["avant"])
+        catalog.delete(id)
+        assertEquals(listOf("Nuit (Copie d'avant la dernière séance) (corbeille)"), catalog.stemSetUsers()["avant"])
     }
 
     @Test fun controlTheSameSongInBothVersionsNamesItsProjectOnce() {

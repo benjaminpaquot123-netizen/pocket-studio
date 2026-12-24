@@ -84,7 +84,7 @@ class C18t24ParcoursTest {
         catalog.store.keepOpening(id)
         catalog.store.save(id, base)
         assertEquals("the version before plays it", SET, catalog.store.loadOpening(id)!!.remix.setId)
-        assertEquals("the song that plays it is named", listOf("Nuit"), StemStore.usersOf(h.app, SET))
+        assertEquals("the version that plays it is named", listOf("Nuit (Copie d'avant la dernière séance)"), StemStore.usersOf(h.app, SET))
         val deleted = StemStore.delete(h.app, set)
         assertTrue("« ${set.name} » thrown away, though « Copie d'avant la dernière séance » still offers the version that plays it", !deleted && dir.isDirectory)
     }

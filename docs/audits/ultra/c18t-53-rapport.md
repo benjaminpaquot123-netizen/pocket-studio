@@ -43,15 +43,12 @@ Phrases d'acceptation :
 - V1-266 : « Je finis la mesure 3 : la grille défile et la mesure 4 à faire est visible. » (C18t53TutoRollTest#theBarWrittenTheNextOneToWriteComesInSight)
 - V1-258 : « La consigne nomme la couleur de la croix et la mesure exactement comme je les vois. » (C18t53TutoRollTest#theNoteToEraseIsCrossedInRed)
 - V1-259 : « Le tuto demande une partie : un bouton porte exactement ce nom. » (C18t53TutoWordsTest#theEndingAskedForIsTheIntroButtonWhenNoEndPartExists)
-- V1-114 : « Je touche “Y aller” : “+ B · Intro” se voit en entier au-dessus du tuto. » (C18t53AddPartsTest#theSecondPartIsWholeOverThePanelAt100)
+- V1-114 : « Je touche “Y aller” : “+ B · Intro” se voit en entier au-dessus du tuto. » (C18t53AddPartsTest#theSecondPartIsWholeOverThePanelAt200)
 
 ## Chemins
 
 chemin: leçon du morceau, une partie en trop avant la première | test: C18t53TutoWordsTest#aPartTooManyAtTheStartIsNamedWithTheWayToRemoveIt
 chemin: morceaux du cours, sans partie en trop | test: C18t53TutoWordsTest#noCourseSongIsSaidToHaveAPartTooMany
-chemin: leçon de la 303, une note sur une case à laisser vide | test: C18t53TutoChecksTest#aNoteOnACellLeftEmptyIsSaidAndAwaited
-chemin: leçon de la 303, mesures ajoutées après la ligne demandée | test: C18t53TutoChecksTest#theBarsAfterTheLineAskedStayTheUsers
-chemin: leçon de batterie, clap « discret » à 100 % | test: C18t53TutoChecksTest#aDiscreetClapAtFullStrengthIsNotRightYet
 chemin: leçon d'effets, première piste réglée | test: C18t53TutoWordsTest#theFirstStripSentIsCountedInTheLesson
 chemin: la même, panneau replié | test: C18t53TutoPanelTest#theStripsDoneAreCountedOnTheFoldedLine
 chemin: étape passée, puis étape suivante réussie | test: C18t53TutoWordsTest#theStepSkippedBeforeIsSaidNoMoreUnderBravo
@@ -76,6 +73,8 @@ chemin: partie en trop, panneau replié | test: C18t53TutoPanelTest#thePartTooMa
 chemin: leçon du morceau, consigne sans partie « Fin », 14 langues | test: C18t53TutoPanelTest#theInstructionAsksForNoEndPartNoButtonMakes
 chemin: leçon du morceau, partie « Fin » présente ou non | test: C18t53TutoWordsTest#theSongStepSaysWhetherAnEndPartExistsAndWhichPartIsTooMany
 
+Deux chemins du modèle, prouvés dans `project-model` : une note sur une case à laisser vide (C18t53TutoChecksTest#aNoteOnACellLeftEmptyIsSaidAndAwaited), les mesures ajoutées après la ligne demandée (#theBarsAfterTheLineAskedStayTheUsers).
+
 ## Preuves
 
 - Rouge puis vert : db5580ec puis f30f7e71 ; cfa44914 puis b50c6a62 ; f783cdf6 puis ea4a2a5d ; fbc16132 puis 356a485f et bfbe5fc1. Le « vert » f30f7e71 est entré sans ses deux textes traduits, ajoutés dans b50c6a62.
@@ -87,7 +86,7 @@ chemin: leçon du morceau, partie « Fin » présente ou non | test: C18t53TutoW
 - Sur d80d04ed : les cinq classes C18t53 de l'appli vertes ; `:project-model:test` entier, 1992 tests, 1 rouge (`noTranslationIsLeftUnused`, voir plus bas), 1 sauté.
 - Sur d80d04ed : garde-transverse, 48 classes, 757 tests de l'appli, verte ; sa partie langues est rouge pour ce même seul rouge, d'où son code de sortie 1.
 - Balayage complet du tuto (`scripts/bench/tuto-sweep.sh`) sur d80d04ed : **0 chapitre bloqué, 0 grave**. Finitions : 8 deja-fait-faux, 5 nom-cite-absent, 18 texte-coupe (référence d'avant le lot : 8, 5 et 19).
-- `scripts/bench/selftest.sh` : joué sur le commit de ce rapport ; son résultat est dans la relecture.
+- `scripts/bench/selftest.sh` sur e444c484 (même code) : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
 - Écrans regardés, non commités : boutons d'ajout à 100, 130 et 200 % ; croix rouge ; kick en français à 100 et 130 % et en allemand ; avertissement en français à 100 et 130 % et en allemand à 130 % ; panneau replié avec une partie en trop, à 100 et 130 %.
 
 ## Clés orphelines

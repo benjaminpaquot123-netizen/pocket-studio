@@ -3,43 +3,61 @@ package com.pocketstudio.engine
 /**
  * A separated song held by the native engine: four stereo stems (drums, bass, other, vocals) at
  * 48 kHz in 16 bits. The engine keeps its own reference while it plays them, so [close] is safe
- * at any time.
+ * at any time, and never waits: a copy being made ([stretched], seconds of work) goes on, and the
+ * song is freed when the last work on it is over (C18-remix-141).
  */
 class NativeStems private constructor(internal val handle: Long, private val sink: CommandSink? = null) : AutoCloseable {
-    @Volatile private var closed = false
     // [sink]: the test sink that made this bundle (as NativeSample), asked even once it is unset.
+
+    private val lock = Any()
+    /** Both under [lock], held for these two fields only, never during a native call. */
+    private var closed = false
+    private var users = 0
+
+    /** Runs [work] on the bundle, which stays in memory until it is over (it only reads: several may run at once). */
+    private inline fun <T> use(work: () -> T): T {
+        synchronized(lock) {
+            check(!closed)
+            users++
+        }
+        try {
+            return work()
+        } finally {
+            if (synchronized(lock) { --users == 0 && closed }) release()
+        }
+    }
+
+    private fun release() {
+        if (sink?.stemsRelease(handle) == true) return
+        NativeEngine.stemsRelease(handle)
+    }
 
     /** Length in frames at 48 kHz. */
     val frames: Long = sink?.stemsFrames(handle) ?: NativeEngine.stemsFrames(handle)
 
     /** Interleaved stereo float of one stem's region (for a pad). Empty when out of range. */
-    @Synchronized
-    fun extract(stem: Int, start: Long, count: Long): FloatArray {
-        check(!closed)
-        return sink?.stemsExtract(handle, stem, start, count) ?: NativeEngine.stemsExtract(handle, stem, start, count)
+    fun extract(stem: Int, start: Long, count: Long): FloatArray = use {
+        sink?.stemsExtract(handle, stem, start, count) ?: NativeEngine.stemsExtract(handle, stem, start, count)
     }
 
     /** Waveform overview of one stem: the peak (0..1) of each of [buckets] slices. Worker thread. */
-    @Synchronized
-    fun peaks(stem: Int, buckets: Int): FloatArray {
-        check(!closed)
-        return sink?.stemsPeaks(handle, stem, buckets) ?: NativeEngine.stemsPeaks(handle, stem, buckets)
+    fun peaks(stem: Int, buckets: Int): FloatArray = use {
+        sink?.stemsPeaks(handle, stem, buckets) ?: NativeEngine.stemsPeaks(handle, stem, buckets)
     }
 
     /** A copy lasting [ratio] times as long, pitch kept. Blocking (seconds): worker thread. Null if it failed. */
-    @Synchronized
-    fun stretched(ratio: Double): NativeStems? {
-        check(!closed)
+    fun stretched(ratio: Double): NativeStems? = use {
         val h = sink?.stemsStretched(handle, ratio) ?: NativeEngine.stemsStretched(handle, ratio)
-        return if (h == 0L) null else NativeStems(h, sink)
+        if (h == 0L) null else NativeStems(h, sink)
     }
 
-    @Synchronized
     override fun close() {
-        if (closed) return
-        closed = true
-        if (sink?.stemsRelease(handle) == true) return
-        NativeEngine.stemsRelease(handle)
+        val free = synchronized(lock) {
+            if (closed) return
+            closed = true
+            users == 0
+        }
+        if (free) release()
     }
 
     companion object {

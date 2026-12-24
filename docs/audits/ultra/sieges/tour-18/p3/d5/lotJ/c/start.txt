@@ -1,0 +1,10 @@
+lang=zh-CN
+device=phoneLand
+font=130
+mode=pro
+amenee=tuto:techno:10
+theme=night
+gestes.max=250
+mission=tuto-pro
+timeout.minutes=30
+niveau=4

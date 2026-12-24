@@ -1,0 +1,9 @@
+lang=tr
+device=phone
+font=130
+mode=simple
+amenee=tuto:acid_techno:1
+gestes.max=250
+mission=tuto-facile
+timeout.minutes=30
+niveau=1

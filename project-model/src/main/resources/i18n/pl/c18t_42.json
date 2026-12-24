@@ -1,12 +1,12 @@
 {
-  "Trop long pour un instrument : %d secondes au plus. Choisis un bout plus court.": "Za długie na instrument: najwyżej %d sekund. Wybierz krótszy kawałek.",
-  "Trop long pour ta bibliothèque : %d secondes au plus. Choisis un bout plus court.": "Za długie do twojej biblioteki: najwyżej %d sekund. Wybierz krótszy kawałek.",
-  "Trop long pour une case du Live : %d secondes au plus. Choisis un bout plus court.": "Za długie na pole Live: najwyżej %d sekund. Wybierz krótszy kawałek.",
+  "Trop long pour un instrument : %s au plus. Choisis un bout plus court.": "Za długie na instrument: najwyżej %s. Wybierz krótszy kawałek.",
+  "Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.": "Za długie do twojej biblioteki: najwyżej %s. Wybierz krótszy kawałek.",
+  "Trop long pour une case du Live : %s au plus. Choisis un bout plus court.": "Za długie na pole Live: najwyżej %s. Wybierz krótszy kawałek.",
   "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "Pad %1$s zawiera teraz „%2$s”: nie zostanie zastąpiony.",
   "Mis à jour : pad %s.": "Pad %s jest aktualny.",
   "Ancien son gardé : pad %s.": "Zachowano stary dźwięk: pad %s.",
-  "Annulé : les %d bouts sont retirés.": "Cofnięto: zabrane kawałki: %d.",
+  "Annulé, bouts retirés : %d.": "Cofnięto: zabrane kawałki: %d.",
   "1 phrase plus courte est restée de côté.": "1 krótsza fraza została pominięta.",
-  "%d phrases plus courtes sont restées de côté.": "Pominięte krótsze frazy: %d.",
+  "Phrases plus courtes laissées de côté : %d.": "Pominięte krótsze frazy: %d.",
   "Pad %s": "Pad %s"
 }

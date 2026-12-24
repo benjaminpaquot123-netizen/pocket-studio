@@ -1,12 +1,12 @@
 {
-  "Trop long pour un instrument : %d secondes au plus. Choisis un bout plus court.": "楽器には長すぎます：最大%d秒。もっと短いパーツを選んでね。",
-  "Trop long pour ta bibliothèque : %d secondes au plus. Choisis un bout plus court.": "ライブラリには長すぎます：最大%d秒。もっと短いパーツを選んでね。",
-  "Trop long pour une case du Live : %d secondes au plus. Choisis un bout plus court.": "ライブのマスには長すぎます：最大%d秒。もっと短いパーツを選んでね。",
+  "Trop long pour un instrument : %s au plus. Choisis un bout plus court.": "楽器には長すぎます：最大%s。もっと短いパーツを選んでね。",
+  "Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.": "ライブラリには長すぎます：最大%s。もっと短いパーツを選んでね。",
+  "Trop long pour une case du Live : %s au plus. Choisis un bout plus court.": "ライブのマスには長すぎます：最大%s。もっと短いパーツを選んでね。",
   "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "パッド%1$sには今「%2$s」が入っています：置き換えません。",
   "Mis à jour : pad %s.": "パッド%sを更新しました。",
   "Ancien son gardé : pad %s.": "前の音のままです：パッド%s。",
-  "Annulé : les %d bouts sont retirés.": "取り消しました：%d個のパーツを外しました。",
+  "Annulé, bouts retirés : %d.": "取り消しました。外したパーツ：%d個。",
   "1 phrase plus courte est restée de côté.": "短いフレーズが1つ残りました。",
-  "%d phrases plus courtes sont restées de côté.": "短いフレーズが%d個残りました。",
+  "Phrases plus courtes laissées de côté : %d.": "残った短いフレーズ：%d個。",
   "Pad %s": "パッド%s"
 }

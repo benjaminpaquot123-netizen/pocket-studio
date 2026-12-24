@@ -1,12 +1,12 @@
 {
-  "Trop long pour un instrument : %d secondes au plus. Choisis un bout plus court.": "أطول من اللازم لآلة: %d ثانية على الأكثر. اختر قطعة أقصر.",
-  "Trop long pour ta bibliothèque : %d secondes au plus. Choisis un bout plus court.": "أطول من اللازم لمكتبتك: %d ثانية على الأكثر. اختر قطعة أقصر.",
-  "Trop long pour une case du Live : %d secondes au plus. Choisis un bout plus court.": "أطول من اللازم لخانة في اللايف: %d ثانية على الأكثر. اختر قطعة أقصر.",
+  "Trop long pour un instrument : %s au plus. Choisis un bout plus court.": "أطول من اللازم لآلة: %s على الأكثر. اختر قطعة أقصر.",
+  "Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.": "أطول من اللازم لمكتبتك: %s على الأكثر. اختر قطعة أقصر.",
+  "Trop long pour une case du Live : %s au plus. Choisis un bout plus court.": "أطول من اللازم لخانة في اللايف: %s على الأكثر. اختر قطعة أقصر.",
   "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "الباد %1$s فيه الآن «%2$s»: لن يُستبدل.",
   "Mis à jour : pad %s.": "الباد %s محدّث.",
   "Ancien son gardé : pad %s.": "بقي الصوت القديم: الباد %s.",
-  "Annulé : les %d bouts sont retirés.": "أُلغي: أُزيلت القطع، وعددها %d.",
+  "Annulé, bouts retirés : %d.": "أُلغي: أُزيلت القطع، وعددها %d.",
   "1 phrase plus courte est restée de côté.": "بقيت جملة أقصر جانبًا.",
-  "%d phrases plus courtes sont restées de côté.": "عدد الجمل الأقصر التي بقيت جانبًا: %d.",
+  "Phrases plus courtes laissées de côté : %d.": "عدد الجمل الأقصر التي بقيت جانبًا: %d.",
   "Pad %s": "باد %s"
 }

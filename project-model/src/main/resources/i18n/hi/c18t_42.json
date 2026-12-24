@@ -1,12 +1,12 @@
 {
-  "Trop long pour un instrument : %d secondes au plus. Choisis un bout plus court.": "वाद्य के लिए बहुत लंबा: ज़्यादा से ज़्यादा %d सेकंड। छोटा टुकड़ा चुनो।",
-  "Trop long pour ta bibliothèque : %d secondes au plus. Choisis un bout plus court.": "तुम्हारी लाइब्रेरी के लिए बहुत लंबा: ज़्यादा से ज़्यादा %d सेकंड। छोटा टुकड़ा चुनो।",
-  "Trop long pour une case du Live : %d secondes au plus. Choisis un bout plus court.": "लाइव के खाने के लिए बहुत लंबा: ज़्यादा से ज़्यादा %d सेकंड। छोटा टुकड़ा चुनो।",
+  "Trop long pour un instrument : %s au plus. Choisis un bout plus court.": "वाद्य के लिए बहुत लंबा: ज़्यादा से ज़्यादा %s। छोटा टुकड़ा चुनो।",
+  "Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.": "तुम्हारी लाइब्रेरी के लिए बहुत लंबा: ज़्यादा से ज़्यादा %s। छोटा टुकड़ा चुनो।",
+  "Trop long pour une case du Live : %s au plus. Choisis un bout plus court.": "लाइव के खाने के लिए बहुत लंबा: ज़्यादा से ज़्यादा %s। छोटा टुकड़ा चुनो।",
   "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "पैड %1$s में अब “%2$s” है: इसे बदला नहीं गया।",
   "Mis à jour : pad %s.": "पैड %s अपडेट है।",
   "Ancien son gardé : pad %s.": "पुरानी आवाज़ रखी गई: पैड %s।",
-  "Annulé : les %d bouts sont retirés.": "रद्द: %d टुकड़े हटा दिए गए।",
+  "Annulé, bouts retirés : %d.": "रद्द, हटाए गए टुकड़े: %d।",
   "1 phrase plus courte est restée de côté.": "1 छोटा वाक्य छोड़ दिया गया।",
-  "%d phrases plus courtes sont restées de côté.": "%d छोटे वाक्य छोड़ दिए गए।",
+  "Phrases plus courtes laissées de côté : %d.": "छोड़े गए छोटे वाक्य: %d।",
   "Pad %s": "पैड %s"
 }

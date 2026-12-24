@@ -694,7 +694,7 @@ class StemBoardRouter(
             taken++
         }
         puts = emptyList()
-        _state.update { it.copy(message = trCount(taken, "Annulé : le bout est retiré.", "Annulé : les %d bouts sont retirés.", taken), landed = null, placed = null) }
+        _state.update { it.copy(message = if (taken == 1) tr("Annulé : le bout est retiré.") else tr("Annulé, bouts retirés : %d.", taken), landed = null, placed = null) }
     }
 
     /** What the shelf says of [sel]'s piece, each pad with the sound it was given; of twins, only what they all say. */
@@ -905,10 +905,10 @@ class StemBoardRouter(
 
     /** C18-remix-183: a piece past [PAD_MAX_SECONDS] is said too long for the place asked, a pad only where a pad was. */
     private fun tooLong(dest: StemDestination, p: Project, sel: StemSelection): String = when {
-        dest is StemDestination.Instrument -> tr("Trop long pour un instrument : %d secondes au plus. Choisis un bout plus court.", PAD_MAX_SECONDS)
-        dest is StemDestination.Mine -> tr("Trop long pour ta bibliothèque : %d secondes au plus. Choisis un bout plus court.", PAD_MAX_SECONDS)
+        dest is StemDestination.Instrument -> tr("Trop long pour un instrument : %s au plus. Choisis un bout plus court.", tr("%d s", PAD_MAX_SECONDS))
+        dest is StemDestination.Mine -> tr("Trop long pour ta bibliothèque : %s au plus. Choisis un bout plus court.", tr("%d s", PAD_MAX_SECONDS))
         dest is StemDestination.Live && toRemixColumn(p, sel) && liveTarget?.let { p.live.at(it) == null } != true ->
-            tr("Trop long pour une case du Live : %d secondes au plus. Choisis un bout plus court.", PAD_MAX_SECONDS)
+            tr("Trop long pour une case du Live : %s au plus. Choisis un bout plus court.", tr("%d s", PAD_MAX_SECONDS))
         else -> tr("Trop long pour un pad : %d secondes au plus. Choisis un morceau plus court.", PAD_MAX_SECONDS)
     }
 
@@ -1025,7 +1025,7 @@ class StemBoardRouter(
                 onDrums() + when {
                     found.left <= 0 -> ""
                     cuts.size == free.size -> " " + trCount(found.left, "Plus de pad libre pour la dernière.", "Plus de pad libre pour les %d dernières.", found.left)
-                    else -> " " + trCount(found.left, "1 phrase plus courte est restée de côté.", "%d phrases plus courtes sont restées de côté.", found.left)
+                    else -> " " + if (found.left == 1) tr("1 phrase plus courte est restée de côté.") else tr("Phrases plus courtes laissées de côté : %d.", found.left)
                 }
         }
     }

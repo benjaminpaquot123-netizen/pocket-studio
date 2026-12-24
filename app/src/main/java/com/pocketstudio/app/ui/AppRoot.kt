@@ -4813,7 +4813,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         ),
                                         com.pocketstudio.app.midi.LearnUi(
                                             mappings = project.midiMap.map { it.controller to controlLabel(it.target, project, strips) },
-                                            targets = learnTargets(project, strips).map { controlLabel(it, project, strips) to it },
+                                            targets = learnTargets(project, strips, rhythmVm.selectedTrack.collectAsStateWithLifecycle().value).map { controlLabel(it, project, strips) to it },
                                             waiting = learning?.let { controlLabel(it, project, strips) },
                                             learn = { rhythmVm.learn(it as? com.pocketstudio.model.AutoTarget) },
                                             remove = rhythmVm::removeMapping,
@@ -5350,7 +5350,7 @@ internal fun heardPeaks(ov: com.pocketstudio.app.rhythm.StemOverview, stem: Int,
 }
 
 /** Settings a MIDI knob can move: the instrument's sound, live effects, tempo, then the mixer. */
-fun learnTargets(p: Project, strips: List<com.pocketstudio.app.mixer.StripInfo>): List<com.pocketstudio.model.AutoTarget> {
+fun learnTargets(p: Project, strips: List<com.pocketstudio.app.mixer.StripInfo>, track: Int): List<com.pocketstudio.model.AutoTarget> {
     val t = com.pocketstudio.model.MidiMapping
     return com.pocketstudio.app.synth.SYNTH_LABELS.map { (index, _) -> com.pocketstudio.model.AutoTarget(t.SYNTH, param = index) } +
         (1..com.pocketstudio.model.PlaitsPatch.PARAMS.size).map { com.pocketstudio.model.AutoTarget(t.PLAITS, param = it) } +

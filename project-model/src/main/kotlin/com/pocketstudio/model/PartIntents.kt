@@ -130,20 +130,20 @@ fun Project.partPlayedTimes(index: Int): Int {
 }
 
 /** The first slot free for a new scene (empty, unnamed, not shown, no take, not in the song), or null when all are taken. */
-internal fun Project.freeSceneSlot(): Int? {
+internal fun Project.freeSceneSlot(after: Int = -1): Int? {
     val all = allScenes
     val takes = scenesWithTakes()
     // A passage of the song waits in its scene, written or not: that slot is taken.
     val used = song.flatMap { listOf(it.scene) + it.play.values }.toSet() + remix.cells.map { it.scene }
-    return all.indices.firstOrNull { it != scene && all[it].isEmpty && all[it].label.isBlank() && it !in takes && it !in used }
-        ?: all.size.takeIf { it < Scene.MAX }
+    val free = all.indices.filter { it != scene && all[it].isEmpty && all[it].label.isBlank() && it !in takes && it !in used }
+    return free.firstOrNull { it > after } ?: all.size.takeIf { it < Scene.MAX } ?: free.firstOrNull()
 }
 
 /** Scene [from] copied into slot [to] (its per-scene automation and its effects' scenes too) under [label]; the scene shown stays. */
 internal fun Project.copyScene(from: Int, to: Int, label: String): Project {
     val shown = scene
     // Named first: a copy of an empty scene would be tidied away, and the part made from it with it.
-    val slots = syncScenes().let { p -> p.copy(scenes = p.allScenes + List((to + 1 - p.allScenes.size).coerceAtLeast(0)) { Scene() }) }
+    val slots = syncScenes().let { p -> p.copy(scenes = p.allScenes + List((to + 1 - p.allScenes.size).coerceAtLeast(0)) { p.newScene() }) }
     val named = slots.copy(scenes = slots.scenes.mapIndexed { i, s -> if (i == to) s.copy(label = label) else s })
     return named.switchScene(from).copySceneTo(to).renameScene(to, label).switchScene(shown)
 }
@@ -355,7 +355,9 @@ private fun Project.withNamesSwapped(a: Int, b: Int): Project {
  */
 fun Project.variationOfPart(index: Int): Project {
     val part = song.getOrNull(index) ?: return this
-    val slot = freeSceneSlot() ?: return this
+    // The part that keeps its name is told from its original by the order of the scenes ([variedFrom]): its copy comes after.
+    val keepsName = firstKeepsItsName(index)
+    val slot = freeSceneSlot(after = if (keepsName) part.scene else -1) ?: return this
     val held = heldByScene(part)
     val bars = partBars(index)
     // A fill's or a crash's bar gets its drums in its scene: played from the shared « Fill », a hit put here changed the
@@ -373,7 +375,8 @@ fun Project.variationOfPart(index: Int): Project {
         if (own == null) moved else moved.copy(play = moved.play - SongPart.DRUMS, from = if (isDrumBrick(part)) moved.from - SongPart.DRUMS else moved.from)
     }
     if (p.partBars(index) != bars) p = p.editPart(index) { it.copy(bars = bars, repeats = 1) }
-    if (firstKeepsItsName(index)) p = p.withNamesSwapped(part.scene, slot)
+    // Every brick after it taken: the copy takes the number, or it would not be known as the same part (C18T-N12).
+    if (keepsName && slot > part.scene) p = p.withNamesSwapped(part.scene, slot)
     // At « 2 » on the 808 alone: a layer of its own too, or « 3 » would give it back the drums of the part it left.
     if (alone != null) {
         val (q, at) = p.with808Alone(slot) ?: (p to alone)
@@ -414,9 +417,9 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
             lane.copy(hits = hits, sample = null, pan = 0f, length = 0)
         },
     )
-    val fill = Scene(drums = PartIntents.withFill(bar, spb, PartIntents.fillOf(family)), label = PartIntents.FILL_LABEL)
+    val fill = newScene().copy(drums = PartIntents.withFill(bar, spb, PartIntents.fillOf(family)), label = PartIntents.FILL_LABEL)
     val synced = syncScenes()
-    val list = synced.allScenes + List((slot + 1 - synced.allScenes.size).coerceAtLeast(0)) { Scene() }
+    val list = synced.allScenes + List((slot + 1 - synced.allScenes.size).coerceAtLeast(0)) { synced.newScene() }
     var p = synced.copy(scenes = list.mapIndexed { i, s -> if (i == slot) fill else s }).syncScenes()
     val keys = p.partKeys + p.passageKey(part)
     val last = part.copy(

@@ -468,7 +468,11 @@ internal class TakeUndo {
     fun follow(ui: PadLiveUi) {
         val done = ui.played is PlayedTakeUi.Done
         when {
-            ui.takeDone && !wasTakeDone -> note(tr("Annuler efface ta perf (%s) du morceau.", lastPerfSeconds(ui).let { "%d:%02d".format(it / 60, it % 60) }), ui)
+            ui.takeDone && !wasTakeDone -> {
+                val own = lastPerfSeconds(ui)
+                note(tr("Annuler efface ta perf (%s) du morceau.", "%d:%02d".format(own / 60, own % 60)), ui)
+                lastTold = since?.let { it to own }
+            }
             // The brick comes in the same frame as the end of the sheet (placeInBrick): checked first.
             (wasDone || placing) && ui.message == tr("Ta prise est dans une brique du Live (Plus › Briques).") -> {
                 stopPlacing()
@@ -503,7 +507,9 @@ internal class TakeUndo {
     private fun lastPerfSeconds(ui: PadLiveUi): Int {
         val now = ui.song?.song
         // The song may be seen written a moment before its performance is said kept: the one before that, then.
-        val before = (if (now != null && seen?.parts == now) seenBefore else seen) ?: return ui.perfSeconds
+        val before = (if (now != null && seen?.parts == now) seenBefore else seen)
+            // Pad Live opened again on a performance already kept: the length told then.
+            ?: return lastTold?.takeIf { sameStep(it.first, ui.song?.undoKey()) }?.second ?: ui.perfSeconds
         val parts = before.parts
         val after = parts == null || now == null || now.size > parts.size && now.subList(0, parts.size) == parts
         return (ui.perfSeconds - before.seconds).takeIf { after && it > 0 } ?: ui.perfSeconds
@@ -519,6 +525,11 @@ internal class TakeUndo {
     fun stopPlacing() {
         placing = false
         placingFrom = null
+    }
+
+    private companion object {
+        /** The last performance told, and its own seconds: kept when Pad Live closes, its screen's memory does not live on. */
+        var lastTold: Pair<Project, Int>? = null
     }
 
     fun clear() {

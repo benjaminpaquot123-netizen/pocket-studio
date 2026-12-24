@@ -130,6 +130,7 @@ class C18t50PerfLengthTest {
 
     /** A second perf, through Pad Live's own ●: [hit] at step 100, Fin. The first one stays in the song. */
     private fun second(vm: RhythmViewModel) {
+        val first = vm.project.value.padLive.take
         sink.step = 80
         vm.padLive.record { vm.togglePerformance() }
         sink.step = 96
@@ -140,7 +141,7 @@ class C18t50PerfLengthTest {
         sink.step = 110
         vm.padLive.record { vm.togglePerformance() }
         assertTrue("written: ${vm.take.value}", vm.take.value is TakeUi.Done)
-        waitFor("the pads' track") { vm.project.value.padLive.take != null }
+        waitFor("the pads' track") { vm.project.value.padLive.take.let { it != null && it != first } }
     }
 
     private fun seconds(vm: RhythmViewModel) = vm.project.value.let { p -> p.song.sumOf { p.partSteps(it) } * 15.0 / p.tempoBpm }

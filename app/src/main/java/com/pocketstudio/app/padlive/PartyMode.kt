@@ -269,9 +269,8 @@ private fun RoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, l
     ) { Icon(icon, contentDescription = null, tint = tint) }
 }
 
-/** One big pad of « Fête »: its colour, its name in big, its light following its sound. */
 /**
- * C18-live-126: the finger that pressed a pad is followed until it leaves. On a [shot] pad, every other finger that comes
+ * C18-live-126: the finger that pressed a pad is followed until it leaves. On a [shot] pad (« Coup », no music playing), every other finger that comes
  * down while one still holds is a hit of its own ([again]): two fingers rolling lost every hit that overlapped the one
  * before. A loop and « tenir » answer one finger at a time, as before. A finger where [plays] is false does nothing.
  */
@@ -289,6 +288,7 @@ internal suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.fi
     }
 }
 
+/** One big pad of « Fête »: its colour, its name in big, its light following its sound. */
 @Composable
 private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels?, modifier: Modifier, touch: (Int, Boolean) -> Unit) {
     val clip = ui.pads.at(pad)
@@ -299,7 +299,8 @@ private fun PartyPad(pad: Int, ui: PadLiveUi, clock: PadClock, levels: PadLevels
     val shape = RoundedCornerShape(20.dp)
     val touchNow by rememberUpdatedState(touch)
     val has = clip != null
-    val shotNow by rememberUpdatedState(clip != null && PadLive.modeOf(clip) == PadMode.SHOT)
+    // While the music plays a hit waits for its beat and a second touch takes it back (ClipLauncher.toggle): one finger then.
+    val shotNow by rememberUpdatedState(!ui.playing && clip != null && PadLive.modeOf(clip) == PadMode.SHOT)
     val loops = clip != null && !clip.oneShot
     val beats = clip?.beats ?: 4
     Box(

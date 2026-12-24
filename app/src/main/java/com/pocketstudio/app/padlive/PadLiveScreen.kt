@@ -267,6 +267,9 @@ fun PadLiveScreen(
             takeUndo.stopPlacing()
         }
     }
+    // Kept through « Gros pads »: the kept take's line, gone from over the effects, does not come back with them.
+    var perfCovered by remember { mutableStateOf(false) }
+    LaunchedEffect(ui.takeDone) { if (!ui.takeDone) perfCovered = false }
     if (party) {
         androidx.activity.compose.BackHandler { party = false }
         PartyScreen(ui, actions, clockOf, levels, readLevels, leave = { party = false }, still = still, record = record)
@@ -335,12 +338,10 @@ fun PadLiveScreen(
         val offerShown = packOffer != null && ui.busy == null
         // T17-28: when the undo leaves (12 s), no other button takes its place under a finger on its way. A performance
         // kept before stays under « Plus » (the next one says itself); the tempo by the thumb waits for something played.
-        var perfCovered by remember { mutableStateOf(false) }
         // A performance made while the undo shows: « Annuler » would take that one away unasked, so it leaves at once.
         var perfSeen by remember { mutableStateOf(ui.takeDone) }
         LaunchedEffect(offerShown, ui.takeDone) {
-            if (!ui.takeDone) perfCovered = false
-            else if (offerShown) if (perfSeen) perfCovered = true else packUndo.withdraw()
+            if (ui.takeDone && offerShown) if (perfSeen) perfCovered = true else packUndo.withdraw()
             perfSeen = ui.takeDone
         }
         val perfLine = ui.takeDone && !perfCovered
@@ -568,6 +569,7 @@ private fun PadsGrid(
                             settings = { settings(pad) },
                             level = if (readLevels != null && ui.challengeLit != pad) ({ levels.of(pad) }) else null,
                             cue = next == pad && clip != null,
+                            playing = ui.playing,
                         )
                     }
                     RowButton(ui, row, Modifier.size(width = ROW_BUTTON, height = side), actions.launchRow)
@@ -939,6 +941,8 @@ private fun PadLivePad(
     level: (() -> Float)? = null,
     /** F15-B, LP-41: the next pad to tap in a challenge (a lit ring, said). */
     cue: Boolean = false,
+    /** C18-live-126: the music plays: a hit waits for its beat, a second finger adds none. */
+    playing: Boolean = false,
 ) {
     val haptics = LocalHapticFeedback.current
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
@@ -949,7 +953,8 @@ private fun PadLivePad(
     val emptyNow by rememberUpdatedState(empty)
     val settingsNow by rememberUpdatedState(settings)
     val has by rememberUpdatedState(clip != null)
-    val shotNow by rememberUpdatedState(clip != null && PadLive.modeOf(clip) == PadMode.SHOT)
+    // While the music plays a hit waits for its beat and a second touch takes it back (ClipLauncher.toggle): one finger then.
+    val shotNow by rememberUpdatedState(!playing && clip != null && PadLive.modeOf(clip) == PadMode.SHOT)
     val loops = clip != null && !clip.oneShot
     val beats = clip?.beats ?: 4
     val name = clip?.let { DefaultNames.shownSample(it.name) }

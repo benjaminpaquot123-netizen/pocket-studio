@@ -66,7 +66,7 @@ chemin: vrais instruments, ▶ sans extrait puis « Télécharger … » | test:
 chemin: Partager, « Autres fichiers », tuto ouvert en Facile | test: C18t56NiveauTest#autresFichiersLaisseLeTutoEnFacile
 chemin: Pad Live, barre d'espace | test: C18t56SpaceTest#theSpaceBarStartsTheLoopsLikeThePlayButton
 chemin: Pad Live, bouton ▶ des boucles | test: C18t56SpaceTest#controlThePlayButtonStartsTheLoops
-chemin: accueil, reprendre « Ma première chanson » | test: C18t56ReprendreTest#reprendreMonPremierMorceauContinueLeMien
+chemin: accueil, reprendre « Mon premier morceau » | test: C18t56ReprendreTest#reprendreMonPremierMorceauContinueLeMien
 chemin: 303, autre ligne après le chapitre fini | test: C18t56AcidTest#uneAutreLigneNeDefaitPasLeChapitre
 chemin: 303, ligne effacée | test: C18t56AcidTest#control_laLigneEffaceeEstARefaire
 chemin: 303, une note enlevée | test: C18t56AcidTest#control_uneNoteEnleveeEstARefaire

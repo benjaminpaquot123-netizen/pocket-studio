@@ -1,12 +1,13 @@
-relu : 9ee7b38733db2f3f66bcc2d830e82e24895fa7c6
+relu : 69008732a73673fd7811f47a066dda5d348483d9
 
 # Relecture neuve du lot C18T-RVM
 
 ## Ce qui a été lu, et comment
-Trois passes, en lecture seule : aucun Gradle, aucun test lancé par le relecteur.
+Plusieurs passes, en lecture seule : aucun Gradle, aucun test lancé par le relecteur.
 1. `a2810aa33c` (le découpage) : mon propre script, écrit sans regarder celui de l'auteur. L'ancienne classe a 886 fonctions : 472 gardent une façade d'une ligne, 402 privées partent entières, 12 restent. 874 déplacées, plus `makeStemBoardHost` : rien de perdu, corps identiques, à part les `::x` devenus `this::x` et le récepteur de `makeStemBoardHost`.
 2. `0de589df89` (`@JvmName`), `docs/decisions/c18t-rvm.md` et le brouillon du rapport, chiffres comparés aux journaux.
 3. `9ee7b38733` : depuis `0de589df89`, trois fichiers de textes seulement ; aucun code n'a changé depuis les mesures.
+4. `69008732a7` : depuis `9ee7b38733`, seuls le rapport et cette relecture changent ; les six tests des lignes « chemin » existent, passent par du code déplacé et sont verts avant et après ; mes trois remarques sur ces lignes (un test qui ne visait pas du code déplacé, deux intitulés inexacts) sont reprises.
 
 Vérifié aussi : paramètres des 472 façades passés dans l'ordre, aucune ne s'appelle elle-même ; champs, `init` et classes internes dans le même ordre ; pas d'homonyme gênant trouvé ; appels par réflexion ; règles R8 ; gardes qui lisent le code source.
 
@@ -17,7 +18,7 @@ J'avais noté `failedPlacing` « gardée » et la réflexion sans danger. C'éta
 - Les chiffres contrôlés concordent avec les journaux : 14 850 lignes devenues 3 531, 151 fichiers, 2 846 tests de l'appli avant et après, 7 rouges puis 9, les deux de plus étant ceux de `failedPlacing`.
 - Mes cinq remarques sur le brouillon sont prises en compte.
 - 520 noms demandés, 515 avec un résultat : quatre outils sans test, et `ShuffledOrderTest`, vide sans son option. Rien ne manque.
-- Self-test : 401 verts, 0 rouge, 168 sautés, joué sur `d4a53cff73` ; le code est le même à `9ee7b38733`.
+- Self-test : 401 verts, 0 rouge, 168 sautés, joué sur `d4a53cff73` ; le code est le même à `69008732a7`.
 
 ## Restes (mineurs)
 - Des titres de section sont restés dans `RhythmViewModel.kt` au-dessus de façades.

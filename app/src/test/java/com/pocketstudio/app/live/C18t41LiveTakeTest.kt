@@ -3,6 +3,7 @@ package com.pocketstudio.app.live
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.model.LiveFxSettings
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.SongPart
 import org.junit.Assert.assertEquals
@@ -70,5 +71,27 @@ class C18t41LiveTakeTest {
         vm.stopLiveAll()
         landed(vm, -1, 16)
         assertFalse(vm.transport.value.playing)
+    }
+
+    /** A live pad looping and a « Montée » sound on their own: « ■ Tout » during the take cuts them too, on the same line. */
+    @Test
+    fun stopAllDuringATakeCutsThePadsAndTheEffectsToo() {
+        val vm = ready()
+        vm.liveCommandsForTest = mutableListOf()
+        var padsCut = 0
+        vm.liveStoppedForTest = { padsCut++ }
+        vm.launchRow(0)
+        landed(vm, 0, 16)
+        at(vm, 16)
+        assertTrue("recording: ${vm.take.value}", vm.take.value is TakeUi.Recording)
+        vm.liveRiser()
+        vm.stopLiveAll()
+        assertEquals("nothing before the line", 0, padsCut)
+        vm.liveCommandsForTest!!.clear()
+        landed(vm, -1, 32)
+        at(vm, 36)
+        assertEquals("the pads are cut", 1, padsCut)
+        assertTrue("the Montée goes on: ${vm.liveCommandsForTest}", vm.liveCommandsForTest!!.any { it.startsWith("perf ${LiveFxSettings.ENGINE_RESET_ALL} ") })
+        assertTrue("the take goes on: ${vm.take.value}", vm.take.value is TakeUi.Recording)
     }
 }

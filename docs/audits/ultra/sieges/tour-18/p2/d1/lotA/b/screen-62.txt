@@ -1,0 +1,8 @@
+Écran 62 (616x1371)
+texte « Mis archivos » @ 146,523
+texte « Los sonidos están en Música › BenStudio, los vídeos en Películas › BenStudio y los .zip en Documentos › BenStudio, en este dispositivo. Los más recientes primero. » @ 308,611
+texte « Pop-canción-20261224-051448 .m4a » @ 197,700
+icône ▶ @ 404,713
+texte « Compartir » @ 510,713
+texte « 24 dic 2026, 5:15 · 40,9 MB » @ 160,743
+texte « Cerrar » @ 529,835

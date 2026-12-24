@@ -1,0 +1,43 @@
+Écran 38 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo 2 compás 17/100 » ▾ @ 272,114
+bouton « ? » @ 571,114
+bouton › « Riser Cambiar el sonido » [coupé] @ 233,156
+bouton ▶ [coupé] @ 463,153
+icône (curseurs) [coupé] @ 538,150
+titre « LA CANCIÓN » @ 152,255
+bouton « ? » @ 240,255
+texte « Toca una parte para ajustar su duración; ▶ reproduce la canción desde ella. » @ 308,316
+texte « Plan: Intro → Estrofa → Pre-estribillo → Estribillo → Post-estribillo → Estrofa → Pre-estribillo → Estribillo 3 → Puente → Estribillo → Fin » @ 308,400
+texte « 100 compases · 3:27 » @ 308,469
+bouton « Acordes de la canción A · Intro, J · Fin Sol♯ m  Sol♯ m  Sol♯ m  Si B · Estrofa, C · Estribillo, G · Estribillo 2, I · Estribillo 3, D · Puente Do♯ m  La  Mi  Si  Do♯ m  La  Mi  Si E · Pre-estribillo, H · Post-estribillo Do♯ m  La  Mi  Si F · Pre-estribillo 2 Do♯ m  La  Mi  Mi Toca para cambiar los acordes de toda la canción. » @ 308,720
+icône ▶ @ 78,968
+texte « A · Intro 4 comp. » @ 206,968
+icône − [désactivé] @ 334,968
+icône + @ 466,968
+icône ⋮ @ 538,968
+texte « × 1 » @ 400,968
+icône ▶ [coupé] @ 78,1034
+texte « B · Estrofa 8 comp. » [coupé] @ 206,1034
+icône − [désactivé, coupé] @ 334,1040
+icône + [coupé] @ 466,1040
+icône ⋮ [coupé] @ 538,1040
+bouton (boussole) « Guía  · Cambia un sonido 26 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+image ↷ @ 187,1145
+bouton ▶ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

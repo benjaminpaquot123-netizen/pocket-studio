@@ -1,0 +1,62 @@
+Écran 42 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo 2 compás 17/100 » ▾ @ 272,114
+bouton « ? » @ 571,114
+icône − [désactivé, coupé] @ 334,146
+icône + [coupé] @ 466,146
+icône ⋮ [coupé] @ 538,146
+icône ▶ @ 78,208
+texte « B · Estrofa 8 comp. » @ 206,208
+icône − [désactivé] @ 334,208
+icône + @ 466,208
+icône ⋮ @ 538,208
+texte « × 1 » @ 400,208
+icône ▶ @ 78,304
+texte « E · Pre-estribillo 8 comp.  ·  Ver los trozos (2) » @ 272,304
+icône ⌄ @ 466,304
+icône ⋮ @ 538,304
+icône ▶ @ 78,400
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » @ 272,400
+icône ⌄ @ 466,400
+icône ⋮ @ 538,400
+icône ▶ @ 78,496
+texte « D · Puente 8 comp.  ·  Ver los trozos (2) » @ 272,496
+icône ⌄ @ 466,496
+icône ⋮ @ 538,496
+icône ▶ @ 78,592
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » @ 272,592
+icône ⌄ @ 466,592
+icône ⋮ @ 538,592
+icône ▶ @ 78,688
+texte « J · Fin 4 comp. » @ 206,688
+icône − [désactivé] @ 334,688
+icône + @ 466,688
+icône ⋮ @ 538,688
+texte « × 1 » @ 400,688
+texte « Añadir: » @ 77,757
+bouton « + A · Intro » @ 128,820
+bouton « + B · Estrofa » @ 322,820
+bouton « + C · Estribillo » @ 150,901
+bouton « + D · Puente » @ 366,901
+bouton « + E · Pre-estribillo » @ 171,982
+bouton « + F · Pre-estribillo 2 » [coupé] @ 179,1040
+bouton « + G · Estribillo 2 » [coupé] @ 444,1040
+bouton (boussole) « Guía  · Cambia un sonido 26 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+image ↷ @ 187,1145
+bouton ▶ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

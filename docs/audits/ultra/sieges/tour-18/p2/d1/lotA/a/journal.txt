@@ -1,0 +1,495 @@
+#0 SIEGE lang=pt-BR device=phone font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=left amenee=-
+#0 PREMIER ECRAN reel_s=10.5 simule_s=2.4 jvm_s=21.8 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE f7beaf6cc6 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 432
+#1 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=1 target="welcome_guided « Faça uma música pra mim »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,432 more="main d'une main, la gauche, écran 588x1278"
+#2 ROUTE welcome | MODE simple | EMPREINTE b53a9443bf | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 60 495
+#2 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=2 target="welcome_guided « Faça uma música pra mim »" found=oui covered_by=- bounds=- why=hors-de-portee at=60,495 more="main d'une main, la gauche, écran 588x1278"
+#3 ROUTE welcome | MODE simple | EMPREINTE b53a9443bf | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 150 950 150 650
+#3 DOIGT welcome_empty « Começar do zero »
+#4 ROUTE welcome | MODE simple | EMPREINTE e46d983b9a | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 150 650 150 950
+#4 DOIGT welcome_empty « Começar do zero »
+#5 ROUTE welcome | MODE simple | EMPREINTE f7beaf6cc6 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 150 830
+#5 DOIGT welcome_demo « Ouvir uma demo »
+#6 ROUTE mode_step | MODE simple | EMPREINTE 01e0bcb1cc | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 200 690
+#6 DOIGT mode_card_simple « Simples »
+#7 ROUTE dialogue:demo_ready | MODE simple | EMPREINTE 09ec65be9c | project=p-d59744b7 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 440 735
+#7 DOIGT demo_play «  Ouvir »
+#8 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b130bec427 | project=p-d59744b7 no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 > touche 414 1158
+#8 DOIGT tab_simple_Mix « Mix »
+#9 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 14b3256b2b | project=p-d59744b7 no tuto
+#9 SON Son : le morceau joue (partie « A »).
+#9 LAYOUT CONTRAST « Acid 303 » 4.41:1 (needs 4.5:1, 13 sp)
+#9 > glisse 216 632 216 740
+#9 DOIGT mix_fader_1 « Volume de Acid 303 »
+#10 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9e0e978bc9 | project=p-d59744b7 no tuto
+#10 SON Son : le morceau joue (partie « B »).
+#10 > touche 84 538
+#10 DOIGT mix_drums_expand « Bateria ▸ »
+#11 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE fef346158d | project=p-d59744b7 no tuto
+#11 SON Son : le morceau joue (partie « B »).
+#11 > touche 210 849
+#11 DOIGT mix_pad_alone_0 « Ouvir “Kick” sozinho, em loop »
+#12 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 99954a1963 | project=p-d59744b7 no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 > touche 210 849
+#12 DOIGT mix_pad_alone_0 « Ouvir todas as faixas de novo »
+#13 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 2e2870713d | project=p-d59744b7 no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 > touche 71 1062
+#13 DOIGT thumb_undo « Desfazer »
+#14 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 62699f2503 | project=p-d59744b7 no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 > touche 177 1052
+#14 DOIGT thumb_redo « Refazer »
+#15 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 2e2870713d | project=p-d59744b7 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > touche 84 538
+#15 DOIGT mix_drums_expand « Bateria ▾ »
+#16 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ac3b4f35df | project=p-d59744b7 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > touche 71 1062
+#16 DOIGT thumb_undo « Desfazer »
+#17 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 63891a85ae | project=p-d59744b7 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > touche 71 1062
+#17 DOIGT thumb_undo « Desfazer »
+#18 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7c258b3ff4 | project=p-d59744b7 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 177 1062
+#18 DOIGT thumb_redo « Refazer »
+#19 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE c7710ee7d9 | project=p-d59744b7 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 177 1062
+#19 DOIGT thumb_redo « Refazer »
+#20 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ac3b4f35df | project=p-d59744b7 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > glisse 339 632 339 760
+#20 DOIGT mix_fader_2 « Volume de Synth »
+#21 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 1cbd4fcf51 | project=p-d59744b7 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > touche 71 1062
+#21 DOIGT thumb_undo « Desfazer »
+#22 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE bbf212bd71 | project=p-d59744b7 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 71 1062
+#22 DOIGT thumb_undo « Desfazer »
+#23 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 63891a85ae | project=p-d59744b7 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 71 1062
+#23 DOIGT thumb_undo « Desfazer »
+#24 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7c258b3ff4 | project=p-d59744b7 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > glisse 216 632 216 740
+#24 DOIGT mix_fader_1 « Volume de Acid 303 »
+#25 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ac3b4f35df | project=p-d59744b7 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 71 1062
+#25 DOIGT thumb_undo « Desfazer »
+#26 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7c258b3ff4 | project=p-d59744b7 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 177 1062
+#26 DOIGT thumb_redo « Refazer »
+#27 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ac3b4f35df | project=p-d59744b7 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 54 1158
+#27 DOIGT tab_simple_Morceau « Minha música »
+#28 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8c662571ad | project=p-d59744b7 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 120 562
+#28 DOIGT simple_track_inst:0 « Synth »
+#29 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 8148aca660 | project=p-d59744b7 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT OVERLAP « Som de Synth » over the touchable « Fechar painel » (148 x 28 dp)
+#29 LAYOUT OVERLAP « Fechar » over the touchable « Fechar painel » (46 x 20 dp)
+#29 LAYOUT OVERLAP « Toque num som: ele substitui o desta faixa na música inteira. » over the touchable « Fechar painel » (323 x 36 dp)
+#29 LAYOUT OVERLAP « Baixos » over the touchable « Fechar painel » (52 x 24 dp)
+#29 LAYOUT OVERLAP « Baixo redondo » over the touchable « Fechar painel » (97 x 17 dp)
+#29 LAYOUT OVERLAP « Brilhante · sustentado » over the touchable « Fechar painel » (132 x 16 dp)
+#29 LAYOUT OVERLAP « Baixo sub » over the touchable « Fechar painel » (66 x 17 dp)
+#29 LAYOUT OVERLAP « Suave · sustentado » over the touchable « Fechar painel » (115 x 16 dp)
+#29 LAYOUT OVERLAP « Baixo reese » over the touchable « Fechar painel » (78 x 17 dp)
+#29 LAYOUT OVERLAP « Reese moderno » over the touchable « Fechar painel » (105 x 17 dp)
+#29 LAYOUT OVERLAP « Brilhante · encorpado » over the touchable « Fechar painel » (129 x 16 dp)
+#29 LAYOUT OVERLAP « Baixo wobble » over the touchable « Fechar painel » (91 x 17 dp)
+#29 LAYOUT OVERLAP « Baixo que fala » over the touchable « Fechar painel » (95 x 17 dp)
+#29 LAYOUT OVERLAP « Baixo growl » over the touchable « Fechar painel » (79 x 17 dp)
+#29 LAYOUT OVERLAP « Reese DnB » over the touchable « Fechar painel » (72 x 17 dp)
+#29 LAYOUT OVERLAP « Baixo riddim » over the touchable « Fechar painel » (84 x 17 dp)
+#29 LAYOUT OVERLAP « Oco · sustentado » over the touchable « Fechar painel » (102 x 16 dp)
+#29 > touche 150 684
+#29 DOIGT synth_sounds_3 « Reese moderno »
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6866649bed | project=p-d59744b7 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT OVERLAP « Demo · Acid house » over « Som novo: Reese moderno » (144 x 11 dp)
+#30 LAYOUT OVERLAP « Salvo » over « Som novo: Reese moderno » (34 x 9 dp)
+#30 LAYOUT OVERLAP « Simples » over « Som novo: Reese moderno » (9 x 20 dp)
+#30 LAYOUT OVERLAP « Demo · Acid house » over the touchable « Fechar » (146 x 19 dp)
+#30 LAYOUT OVERLAP « Salvo » over the touchable « Fechar » (34 x 18 dp)
+#30 LAYOUT OVERLAP « Simples » over the touchable « Fechar » (52 x 20 dp)
+#30 LAYOUT OVERLAP « esta parte » over the touchable « Fechar » (43 x 13 dp)
+#30 LAYOUT OVERLAP « Som novo: Reese moderno » over the touchable « Modo Simples. Toque para mudar de modo.  » (19 x 20 dp)
+#30 LAYOUT OVERLAP « Desfazer » over the touchable « Tocar esta parte Tocar esta parte » (28 x 20 dp)
+#30 LAYOUT CONTRAST « Desfazer » 3.63:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT LABEL « done_bar » touchable without text nor description
+#30 > touche 510 108
+#30 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=30 target="help_labels_button « Identificar a tela »" found=oui covered_by=- bounds=- why=hors-de-portee at=510,108 more="main d'une main, la gauche, écran 588x1278"
+#31 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 892fc3ae48 | project=p-d59744b7 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > appui-long 150 562
+#31 DOIGT simple_track_inst:0 « Reese moderno »
+#32 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 8fdd0895fd | project=p-d59744b7 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT OVERLAP « Som de Reese moderno » over the touchable « Fechar painel » (251 x 28 dp)
+#32 LAYOUT CONTRAST « Brilhante · encorpado » 4.45:1 (needs 4.5:1, 12 sp)
+#32 > retour
+#32 RETOUR
+#33 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 81b1769fd5 | project=p-d59744b7 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 495 575
+#33 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=33 target="simple_volume_inst:0" found=oui covered_by=- bounds=- why=hors-de-portee at=495,575 more="main d'une main, la gauche, écran 588x1278"
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5b4dcb5c39 | project=p-d59744b7 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 517 1062
+#34 DOIGT thumb_more « Mais opções »
+#35 ROUTE plus | MODE simple | EMPREINTE 0238d0ead1 | project=p-d59744b7 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 414 1158
+#35 DOIGT tab_simple_Mix « Mix »
+#36 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a5ff350678 | project=p-d59744b7 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > glisse 260 860 260 600
+#36 DOIGT rien
+#37 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a5ff350678 | project=p-d59744b7 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 440 900
+#37 DOIGT scroll_hint « ↓ Mais abaixo »
+#38 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 205822e322 | project=p-d59744b7 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 LAYOUT CONTRAST « Acid 303 » 4.38:1 (needs 4.5:1, 13 sp)
+#38 > touche 54 1158
+#38 DOIGT tab_simple_Morceau « Minha música »
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 81b1769fd5 | project=p-d59744b7 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > glisse 200 900 200 450
+#39 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=39 target="simple_track_acid « Acid 303 »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,450 more="main d'une main, la gauche, écran 588x1278"
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5b4dcb5c39 | project=p-d59744b7 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > glisse 150 900 150 620
+#40 DOIGT rien
+#41 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3f79f07194 | project=p-d59744b7 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > glisse 150 900 150 620
+#41 DOIGT rien
+#42 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6b017c2730 | project=p-d59744b7 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 LAYOUT OVERLAP « A MÚSICA » over the touchable « Tempo: 126 batidas por minuto Mudar o an » (68 x 4 dp)
+#42 LAYOUT OVERLAP « ? » over the touchable « Tocar a partir de uma parte » (5 x 3 dp)
+#42 > touche 517 1062
+#42 DOIGT thumb_more « Mais opções »
+#43 ROUTE plus | MODE simple | EMPREINTE 0238d0ead1 | project=p-d59744b7 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 107 621
+#43 DOIGT tool_Aide « Ajuda »
+#44 ROUTE help_page | MODE simple | EMPREINTE a771aa988e | project=p-d59744b7 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > glisse 150 900 150 620
+#44 DOIGT rien (texte « Em todo o app, o pequeno “?” ao lado de  »)
+#45 ROUTE help_page | MODE simple | EMPREINTE 5cc42f2e9d | project=p-d59744b7 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > glisse 150 900 150 620
+#45 DOIGT rien (texte « Uma bolha para gravar a tela com som e e »)
+#46 ROUTE help_page | MODE simple | EMPREINTE 2e2a9f8138 | project=p-d59744b7 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT CONTRAST « Parte » 4.10:1 (needs 4.5:1, 14 sp)
+#46 > glisse 150 900 150 620
+#46 DOIGT rien
+#47 ROUTE help_page | MODE simple | EMPREINTE 773cbbbbe5 | project=p-d59744b7 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 LAYOUT CONTRAST « Bloco » 4.24:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT CONTRAST « Música » 4.37:1 (needs 4.5:1, 14 sp)
+#47 > touche 294 990
+#47 DOIGT guide_bar « Guia »
+#48 ROUTE ? | MODE simple | EMPREINTE ea453d057e | project=p-d59744b7 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT CONTRAST « PARA COMEÇAR » 4.30:1 (needs 4.5:1, 12 sp)
+#48 LAYOUT CONTRAST « ↗ » 2.34:1 (needs 4.5:1, 14 sp)
+#48 LAYOUT CONTRAST « Escrever as notas » 2.61:1 (needs 4.5:1, 14 sp)
+#48 > touche 294 492
+#48 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=48 target="guide_bar « Guia »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,492 more="main d'une main, la gauche, écran 588x1278"
+#49 ROUTE ? | MODE simple | EMPREINTE e48b4a467b | project=p-d59744b7 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 294 1158
+#49 DOIGT tab_simple_Clavier « Teclado »
+#50 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e583e4ac32 | project=p-d59744b7 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT CUT « Reese moderno » ellipsized (« … »)
+#50 LAYOUT TARGET « Dó 3 Dó Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Ré 3 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Mi 3 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Fá 3 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Sol 3 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Lá 3 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Si 3 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Dó 4 Dó Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Ré 4 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Mi 4 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Fá 4 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Sol 4 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Lá 4 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Si 4 Tocar » 21 x 150 dp (touch 48 x 150)
+#50 LAYOUT TARGET « Dó# 3 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Ré# 3 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Fá# 3 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Sol# 3 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Lá# 3 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Dó# 4 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Ré# 4 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Fá# 4 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Sol# 4 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 LAYOUT TARGET « Lá# 4 Tocar » 15 x 91 dp (touch 48 x 91)
+#50 > touche 302 186
+#50 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=50 target="track_0 « Reese moderno »" found=oui covered_by=- bounds=- why=hors-de-portee at=302,186 more="main d'une main, la gauche, écran 588x1278"
+#51 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5ad46a7533 | project=p-d59744b7 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 54 1158
+#51 DOIGT tab_simple_Morceau « Minha música »
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6b017c2730 | project=p-d59744b7 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 176 562
+#52 DOIGT part_open_0 « A · Parte 1 »
+#52 DIALOGUE 0.6 s
+#53 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE fb57708366 | project=p-d59744b7 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT OVERLAP « Parte 1 · A » over the touchable « Fechar painel » (104 x 28 dp)
+#53 LAYOUT OVERLAP « 2 comp.  ·  × 2 » over the touchable « Fechar painel » (99 x 17 dp)
+#53 LAYOUT OVERLAP « Volta em vários pontos da música (2). Modificar: » over the touchable « Fechar painel » (322 x 20 dp)
+#53 LAYOUT OVERLAP « Só esta » over the touchable « Fechar painel » (51 x 20 dp)
+#53 LAYOUT OVERLAP « Todas as 2 » over the touchable « Fechar painel » (74 x 20 dp)
+#53 LAYOUT OVERLAP « Virada no fim » over the touchable « Fechar painel » (91 x 20 dp)
+#53 LAYOUT OVERLAP « Break depois · 4 comp. » over the touchable « Fechar painel » (110 x 40 dp)
+#53 LAYOUT OVERLAP « Break depois · 8 comp. » over the touchable « Fechar painel » (109 x 40 dp)
+#53 LAYOUT OVERLAP « Subida antes · 4 comp. » over the touchable « Fechar painel » (110 x 40 dp)
+#53 LAYOUT OVERLAP « Subida antes · 8 comp. » over the touchable « Fechar painel » (109 x 40 dp)
+#53 LAYOUT OVERLAP « Fade-in » over the touchable « Fechar painel » (52 x 20 dp)
+#53 LAYOUT OVERLAP « Fade-out » over the touchable « Fechar painel » (62 x 20 dp)
+#53 LAYOUT OVERLAP « Adicionar um final » over the touchable « Fechar painel » (125 x 20 dp)
+#53 LAYOUT OVERLAP « Adicionar uma estrofe » over the touchable « Fechar painel » (99 x 40 dp)
+#53 LAYOUT OVERLAP « Energia: 3 » over the touchable « Fechar painel » (68 x 20 dp)
+#53 LAYOUT OVERLAP « 1 · pads » over the touchable « Fechar painel » (52 x 20 dp)
+#53 LAYOUT OVERLAP « 2 · + baixo » over the touchable « Fechar painel » (71 x 20 dp)
+#53 LAYOUT OVERLAP « 3 · + bateria » over the touchable « Fechar painel » (81 x 20 dp)
+#53 LAYOUT OVERLAP « 4 · no máximo » over the touchable « Fechar painel » (97 x 20 dp)
+#53 LAYOUT OVERLAP « Duração » over the touchable « Fechar painel » (57 x 20 dp)
+#53 LAYOUT OVERLAP « ×2 » over the touchable « Fechar painel » (18 x 20 dp)
+#53 LAYOUT OVERLAP « compassos » over the touchable « Fechar painel » (70 x 18 dp)
+#53 LAYOUT OVERLAP « OK » over the touchable « Fechar painel » (21 x 20 dp)
+#53 LAYOUT OVERLAP « Parte » over the touchable « Fechar painel » (35 x 20 dp)
+#53 LAYOUT OVERLAP « Renomear » over the touchable « Fechar painel » (69 x 20 dp)
+#53 LAYOUT OVERLAP « Subir » over the touchable « Fechar painel » (36 x 20 dp)
+#53 LAYOUT OVERLAP « Descer » over the touchable « Fechar painel » (48 x 20 dp)
+#53 > touche 60 264
+#53 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=53 target="part_variation « Só esta »" found=oui covered_by=- bounds=- why=hors-de-portee at=60,264 more="main d'une main, la gauche, écran 588x1278"
+#54 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 043d205921 | project=p-d59744b7 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > glisse 330 1040 330 640
+#54 DOIGT rien
+#54 DIALOGUE 0.3 s
+#55 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 122ca2f94a | project=p-d59744b7 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT OVERLAP « Duplicar » over the touchable « Fechar painel » (58 x 20 dp)
+#55 LAYOUT OVERLAP « Inserir depois » over the touchable « Fechar painel » (94 x 20 dp)
+#55 LAYOUT OVERLAP « Tirar » over the touchable « Fechar painel » (32 x 20 dp)
+#55 LAYOUT OVERLAP « O que toca » over the touchable « Fechar painel » (72 x 20 dp)
+#55 > touche 294 1179
+#55 DOIGT part_what_plays_0 « O que toca »
+#55 DIALOGUE 0.3 s
+#56 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 805463756d | project=p-d59744b7 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « 4. B : Bateria, Acid 303 » 3.10:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « A música inteira » 4.32:1 (needs 4.5:1, 14 sp)
+#56 > touche 483 949
+#56 DOIGT what_plays_close « Fechar »
+#56 DIALOGUE 0.2 s
+#57 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6b017c2730 | project=p-d59744b7 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > touche 238 643
+#57 DOIGT part_open_1 « B · Parte 2 »
+#57 DIALOGUE 0.3 s
+#58 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE df25419126 | project=p-d59744b7 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT OVERLAP « Parte 2 · B » over the touchable « Fechar painel » (107 x 28 dp)
+#58 > touche 238 879
+#58 DOIGT part_energy_2 « 2 · + baixo »
+#58 DIALOGUE 0.3 s
+#59 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 0500baf022 | project=p-d59744b7 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT OVERLAP « Feito: energia 2 em B » over the touchable « Fechar painel » (139 x 20 dp)
+#59 LAYOUT OVERLAP « Energia: 2 » over the touchable « Fechar painel » (68 x 20 dp)
+#59 > retour
+#59 RETOUR
+#59 DIALOGUE 0.2 s
+#60 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6b017c2730 | project=p-d59744b7 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 414 1158
+#60 DOIGT tab_simple_Mix « Mix »
+#61 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 205822e322 | project=p-d59744b7 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > appui-long 175 555
+#61 DOIGT mix_fader_1 « Volume de Acid 303 »
+#62 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 205822e322 | project=p-d59744b7 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > glisse 270 880 270 1140
+#62 DOIGT rien
+#63 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a5ff350678 | project=p-d59744b7 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > appui-long 175 545
+#63 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:appui-long n=63 target="rien (texte « Acid 303 »)" found=non covered_by=- bounds=- why=hors-de-portee at=175,545 more="main d'une main, la gauche, écran 588x1278"
+#64 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE aa4644a965 | project=p-d59744b7 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 174 1158
+#64 DOIGT tab_simple_Rythme « Ritmo »
+#65 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d55eccab35 | project=p-d59744b7 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 517 1062
+#65 DOIGT guide_bar « Guia · Adicione uma melodia »
+#66 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7227a8b008 | project=p-d59744b7 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 > touche 294 621
+#66 DOIGT rien (texte « Adicione uma melodia »)
+#67 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7227a8b008 | project=p-d59744b7 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > glisse 150 900 150 600
+#67 DOIGT rien
+#68 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 42094cffdc | project=p-d59744b7 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 LAYOUT CONTRAST « ↗ » 1.82:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Abrir o teclado » 2.32:1 (needs 3.0:1, 16 sp)
+#68 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#68 LAYOUT CONTRAST « Escrever as notas » 3.95:1 (needs 4.5:1, 14 sp)
+#68 > touche 100 492
+#68 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=68 target="guide_bar « Guia »" found=oui covered_by=- bounds=- why=hors-de-portee at=100,492 more="main d'une main, la gauche, écran 588x1278"
+#69 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e1193781c4 | project=p-d59744b7 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 517 1062
+#69 DOIGT thumb_more « Mais opções »
+#70 ROUTE plus | MODE simple | EMPREINTE 0238d0ead1 | project=p-d59744b7 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 294 621
+#70 DOIGT tool_Reglages « Configurações »
+#71 ROUTE settings | MODE simple | EMPREINTE 29baf27fd8 | project=p-d59744b7 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > glisse 150 900 150 600
+#71 DOIGT rien
+#72 ROUTE settings | MODE simple | EMPREINTE 9bff1e5c20 | project=p-d59744b7 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 429 789
+#72 DOIGT scale_130 « 130% »
+#73 ROUTE ? | MODE simple | EMPREINTE 40543011b1 | project=p-d59744b7 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 LAYOUT CUT «  · Adicione uma melodia » ellipsized (« … »)
+#73 > touche 54 1158
+#73 DOIGT tab_simple_Morceau « Minha música »
+#74 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 90560a48af | project=p-d59744b7 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT OVERLAP « Trocar o som » over the touchable « Tempo: 126 batidas por minuto Mudar o an » (95 x 4 dp)
+#74 > glisse 120 690 120 820
+#74 DOIGT rien
+#75 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE db133773c7 | project=p-d59744b7 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 480 730
+#75 DOIGT simple_volume_inst:0
+#76 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE b3503392e1 | project=p-d59744b7 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT OVERLAP « Reese moderno » over the touchable « Fechar painel » (211 x 37 dp)
+#76 LAYOUT OVERLAP « Fechar » over the touchable « Fechar painel » (61 x 26 dp)
+#76 LAYOUT OVERLAP « Volume » over the touchable « Fechar painel » (73 x 31 dp)
+#76 LAYOUT OVERLAP « Normal » over the touchable « Fechar painel » (64 x 22 dp)
+#76 LAYOUT OVERLAP « Ouvir sozinha » over the touchable « Fechar painel » (123 x 26 dp)
+#76 LAYOUT OVERLAP «   Trocar o som » over the touchable « Fechar painel » (125 x 26 dp)
+#76 LAYOUT OVERLAP «   Renomear » over the touchable « Fechar painel » (100 x 26 dp)
+#76 LAYOUT OVERLAP «   Excluir a faixa (dá para desfazer) » over the touchable « Fechar painel » (212 x 52 dp)
+#76 > touche 250 1176
+#76 DOIGT simple_track_delete «   Excluir a faixa (dá para desfazer) »
+#77 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9ef4cecbc6 | project=p-d59744b7 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 LAYOUT OVERLAP « esta parte » over the touchable « Fechar » (57 x 17 dp)
+#77 LAYOUT OVERLAP « Desfazer » over the touchable « Tocar esta parte Tocar esta parte » (38 x 26 dp)
+#77 LAYOUT CONTRAST « esta parte » 3.42:1 (needs 4.5:1, 11 sp)
+#77 > touche 62 997
+#77 DOIGT thumb_undo « Desfazer »
+#78 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8c97e4d5ff | project=p-d59744b7 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 62 997
+#78 DOIGT thumb_undo « Desfazer »
+#79 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c82d329d30 | project=p-d59744b7 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 62 997
+#79 DOIGT thumb_undo « Desfazer »
+#80 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fdbd452392 | project=p-d59744b7 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 62 997
+#80 DOIGT thumb_undo « Desfazer »
+#81 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 686a12667f | project=p-d59744b7 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 170 997
+#81 DOIGT thumb_redo « Refazer »
+#82 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 02d194b9f7 | project=p-d59744b7 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > touche 170 997
+#82 DOIGT thumb_redo « Refazer »
+#83 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 302f35f530 | project=p-d59744b7 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 170 997
+#83 DOIGT thumb_redo « Refazer »
+#84 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 302f35f530 | project=p-d59744b7 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 170 997
+#84 DOIGT thumb_redo « Refazer »
+#85 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ccc9115ad0 | project=p-d59744b7 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 > touche 279 997
+#85 DOIGT thumb_play « Parar »
+#86 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a2c79e7697 | project=p-d59744b7 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 279 997
+#86 DOIGT thumb_play « Tocar a música »
+#87 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c513978589 | project=p-d59744b7 no tuto
+#87 SON Son : le morceau joue (partie « A »).
+#87 > touche 414 1122
+#87 DOIGT tab_simple_Mix « Mix »
+#88 ROUTE tab_simple_Mix | MODE simple | EMPREINTE c7018b88ee | project=p-d59744b7 no tuto
+#88 SON Son : le morceau joue (partie « A »).
+#88 > glisse 270 800 270 600
+#88 DOIGT rien
+#89 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 675f9ebe80 | project=p-d59744b7 no tuto
+#89 SON Son : le morceau joue (partie « B »).
+#89 > fin
+#89 BENCH-VERDICT ok where=seat.fin
+#89 FIN : fin

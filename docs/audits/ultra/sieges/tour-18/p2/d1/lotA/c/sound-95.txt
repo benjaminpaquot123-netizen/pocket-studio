@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « ■ रुका हुआ · तुम्हारा गाना सेव हो गया। ».

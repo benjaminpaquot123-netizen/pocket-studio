@@ -1,0 +1,25 @@
+Écran 32 (588x1278)
+dessin @ 294,36
+texte « Som de Reese moderno » @ 213,108
+texte « Fechar » @ 510,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 294,186
+icône ← @ 60,264
+texte « Baixos » @ 330,264
+bouton (vagues) (dents de scie) « Baixo redondo Brilhante · sustentado » @ 294,360
+icône ☆ @ 516,360
+bouton (vagues) (zigzag) « Baixo sub Suave · sustentado » @ 294,468
+icône ☆ @ 516,468
+bouton (vagues) (dents de scie) « Baixo reese Brilhante · sustentado » @ 294,576
+icône ☆ @ 516,576
+bouton (vagues) (dents de scie) « Reese moderno Brilhante · encorpado » [sélectionné] @ 294,684
+icône ☆ @ 516,684
+bouton (vagues) (dents de scie) « Baixo wobble Brilhante · sustentado » @ 294,792
+icône ☆ @ 516,792
+bouton (vagues) (dents de scie) « Baixo que fala Brilhante · sustentado » @ 294,900
+icône ☆ @ 516,900
+bouton (vagues) (dents de scie) « Baixo growl Brilhante · encorpado » @ 294,1008
+icône ☆ @ 516,1008
+bouton (vagues) (dents de scie) « Reese DnB Brilhante · encorpado » @ 294,1116
+icône ☆ @ 516,1116
+bouton (vagues) (créneaux) « Baixo riddim Oco · sustentado » @ 294,1224
+icône ☆ @ 516,1224

@@ -1,0 +1,46 @@
+Écran 83 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ■ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône (flèches en boucle) « Drop 2 in loop 7/8 » ▾ @ 244,114
+bouton (flèches en boucle) « Loop » [allumé, état « attivo »] @ 392,114
+bouton « ? » @ 495,114
+bouton › « Batteria Cambia il suono » [coupé] @ 195,155
+bouton ▶ [coupé] @ 387,152
+icône (curseurs) [coupé] @ 462,149
+bouton « Basso Cambia il suono » › @ 195,234
+bouton ▶ @ 387,234
+icône (curseurs) @ 462,234
+bouton « Pad Cambia il suono » › @ 195,344
+bouton ▶ @ 387,344
+icône (curseurs) @ 462,344
+bouton « Riser Cambia il suono » › @ 195,454
+bouton ▶ @ 387,454
+icône (curseurs) @ 462,454
+bouton « Sub drop Cambia il suono » › @ 195,564
+bouton ▶ @ 387,564
+icône (curseurs) @ 462,564
+titre « IL BRANO » @ 136,693
+bouton « ? » @ 208,693
+texte « Tocca una parte per regolarne la durata; ▶ suona il brano da lì. » @ 270,754
+texte « Piano: Intro → Groove → Build-up → Drop ×2 → Break → Build-up → Drop → Break → Build-up → Drop ×2 → Intro → Fine » [coupé] @ 270,819
+bouton (boussole) « Guida  · Cambia un suono 29 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+image ↷ @ 164,944
+bouton ▶ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+bouton ✓ @ 270,42
+texte « Annulla » @ 458,42
+texte « Traccia “Melodia” eliminata. » @ 234,42
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

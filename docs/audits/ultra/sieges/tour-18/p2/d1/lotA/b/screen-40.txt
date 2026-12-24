@@ -1,0 +1,64 @@
+Écran 40 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo 2 compás 17/100 » ▾ @ 272,114
+bouton « ? » @ 571,114
+bouton « Acordes de la canción A · Intro, J · Fin Sol♯ m  Sol♯ m  Sol♯ m  Si B · Estrofa, C · Estribillo, G · Estribillo 2, I · Estribillo 3, D · Puente Do♯ m  La  Mi  Si  Do♯ m  La  Mi  Si E · Pre-estribillo, H · Post-estribillo Do♯ m  La  Mi  Si F · Pre-estribillo 2 Do♯ m  La  Mi  Mi Toca para cambiar los acordes de toda la canción. » [coupé] @ 308,201
+icône ▶ @ 78,312
+texte « A · Intro 4 comp. » @ 206,312
+icône − [désactivé] @ 334,312
+icône + @ 466,312
+icône ⋮ @ 538,312
+texte « × 1 » @ 400,312
+icône ▶ @ 78,408
+texte « B · Estrofa 8 comp. » @ 206,408
+icône − [désactivé] @ 334,408
+icône + @ 466,408
+icône ⋮ @ 538,408
+texte « × 1 » @ 400,408
+icône ▶ @ 78,504
+texte « E · Pre-estribillo 8 comp.  ·  Ver los trozos (2) » @ 272,504
+icône ⌄ @ 466,504
+icône ⋮ @ 538,504
+icône ▶ @ 78,600
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » @ 272,600
+icône ⌄ @ 466,600
+icône ⋮ @ 538,600
+icône ▶ @ 78,696
+texte « H · Post-estribillo 4 comp. » @ 344,696
+icône − [désactivé] @ 334,774
+texte « × 1 » @ 400,750
+icône + @ 466,774
+icône ⋮ @ 538,774
+icône ▶ @ 78,864
+texte « B · Estrofa 8 comp. » @ 206,864
+icône − [désactivé] @ 334,864
+icône + @ 466,864
+icône ⋮ @ 538,864
+texte « × 1 » @ 400,864
+icône ▶ @ 78,960
+texte « E · Pre-estribillo 8 comp.  ·  Ver los trozos (2) » @ 272,960
+icône ⌄ @ 466,960
+icône ⋮ @ 538,960
+icône ▶ [coupé] @ 78,1030
+texte « C · Estribillo 16 comp.  ·  Ver los trozos (5) » [coupé] @ 272,1030
+icône ⌄ [coupé] @ 466,1036
+icône ⋮ [coupé] @ 538,1036
+bouton (boussole) « Guía  · Cambia un sonido 26 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+image ↷ @ 187,1145
+bouton ▶ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

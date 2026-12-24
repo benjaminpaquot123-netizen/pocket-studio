@@ -1,0 +1,30 @@
+Écran 109 (616x1371)
+dessin @ 308,36
+texte « ¿Listo para compartir? » @ 207,93
+icône ✕ @ 550,114
+bouton « ↓ Más abajo » @ 113,138
+texte « Guardado en Música › BenStudio: ⁨Pop-canción-club-20261224-052131.m4a⁩ » @ 308,204
+champ « Nombre » contenu « Pop » @ 308,301
+icône ✕ @ 550,308
+texte « 27 pasajes · 10 partes distintas » @ 244,398
+texte « 3:43 » @ 66,408
+bouton ▶ «  Escuchar » @ 485,447
+texte « Volumen: −8,0, fuerte, como la música de club » @ 201,455
+texte « detalles » @ 280,504
+bouton « ? » @ 350,503
+interrupteur « Renombrar también la canción » [non coché] @ 308,579
+bouton « Streaming » @ 287,669
+bouton « Club » [sélectionné] @ 421,669
+texte « Volumen objetivo » @ 115,669
+bouton « Auto (estilo) » @ 118,750
+bouton « Desactivado » @ 303,750
+bouton « ? » @ 422,750
+texte (rond coché) « Todo listo: ningún solo olvidado, ninguna pista silenciada. » @ 308,834
+bouton (clap de cinéma) «   Vídeo para redes sociales · 30 s » @ 308,918
+bouton (notes sur une pile) « Más archivos Pista por pista, MIDI, FLAC… en Mix » › @ 286,1014
+bouton « ? » @ 564,1014
+bouton « M4A · para compartir » [sélectionné] @ 163,1113
+bouton « WAV · calidad máx. » @ 431,1113
+bouton (trois points reliés) «   Compartir » @ 308,1209
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 286,1320
+bouton « ? » @ 564,1320

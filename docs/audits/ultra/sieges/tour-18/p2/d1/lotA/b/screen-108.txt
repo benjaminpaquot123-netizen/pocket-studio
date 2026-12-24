@@ -1,0 +1,19 @@
+Écran 108 (616x1371)
+texte « Mis archivos » @ 146,382
+texte « Los sonidos están en Música › BenStudio, los vídeos en Películas › BenStudio y los .zip en Documentos › BenStudio, en este dispositivo. Los más recientes primero. » @ 308,470
+texte « Pop-canción-club-20261224- 052131.m4a » @ 186,559
+icône ▶ @ 404,572
+texte « Compartir » @ 510,572
+texte « 24 dic 2026, 5:22 · 40,9 MB » @ 163,602
+texte « Pop-canción-streaming- 20261224-052033.m4a » @ 158,658
+icône ▶ @ 404,671
+texte « Compartir » @ 510,671
+texte « 24 dic 2026, 5:21 · 40,9 MB » @ 161,701
+texte « Pop-video-20261224-051600.mp4 » @ 210,749
+texte « Compartir » @ 510,763
+texte « vídeo · 24 dic 2026, 5:19 · 596,0 MB » @ 199,777
+texte « Pop-canción-20261224-051448 .m4a » @ 197,841
+icône ▶ @ 404,854
+texte « Compartir » @ 510,854
+texte « 24 dic 2026, 5:15 · 40,9 MB » @ 160,884
+texte « Cerrar » @ 529,976

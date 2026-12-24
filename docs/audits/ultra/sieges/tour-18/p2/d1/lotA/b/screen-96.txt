@@ -1,0 +1,45 @@
+Écran 96 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 197,42
+texte « Pro » @ 422,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  BPM » @ 73,114
+icône « Pre-estribillo 2 comp. 17/108 » ▾ @ 248,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 464,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+titre « MÁS ARCHIVOS » @ 146,186
+bouton (touches de piano) « Crear el archivo MIDI de las notas (toda la canción) » › @ 308,258
+texte « Qué » @ 62,327
+bouton « La canción entera » [sélectionné] @ 157,390
+bouton « La parte en bucle » @ 394,390
+texte « Todas las partes de Estructura, en orden. » @ 228,451
+texte « Formato » @ 83,499
+bouton « ? » @ 146,498
+bouton « M4A · para compartir » [sélectionné] @ 175,568
+bouton « WAV · calidad máx. » @ 440,568
+texte « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » @ 308,643
+bouton « ? » @ 234,703
+texte « Volumen objetivo » @ 127,704
+bouton « Streaming · −14 LUFS » @ 176,767
+bouton « Club · −8 LUFS » @ 419,767
+bouton « Auto (Pop) · −9 LUFS » [sélectionné] @ 173,848
+bouton « Desactivado » @ 402,848
+texte « El volumen de las canciones de este estilo (−9 LUFS), medido en el pasaje más fuerte. La salida sube o baja suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » @ 308,944
+texte « Fundido final » @ 106,1025
+bouton (boussole) « Guía  · Cambia un sonido 36 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ▶ « la canción » @ 348,1155
+texte « 116 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

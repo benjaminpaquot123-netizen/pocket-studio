@@ -1,0 +1,25 @@
+Écran 102 (616x1371)
+dessin @ 308,47
+texte « बंद करो » @ 520,141
+texte « पैड इफ़ेक्ट्स » @ 243,141
+bouton « पैड 1 · Kick » @ 131,247
+bouton « पैड 2 · Kick 2 » @ 360,247
+bouton « पैड 3 · Snare » @ 145,341
+bouton « पैड 4 · Snare 2 » @ 397,341
+bouton « पैड 5 · Clap » @ 136,435
+bouton « पैड 6 · Hi-hat » @ 370,435
+bouton « पैड 7 · Open hi-hat » @ 185,529
+bouton « पैड 8 · Low tom » @ 161,623
+bouton « पैड 9 · Mid tom » @ 432,623
+bouton « पैड 10 · High tom » @ 171,717
+bouton « पैड 11 · Rim » [sélectionné] @ 426,717
+bouton « पैड 12 · Cowbell » @ 165,811
+bouton « पैड 13 · Cymbal » @ 442,811
+bouton « पैड 14 · Shaker » @ 158,905
+bouton « पैड 15 · Conga » @ 422,905
+bouton « पैड 16 · Zap » @ 137,999
+texte « इफ़ेक्ट्स · पैड 11 (Rim) » @ 156,1085
+texte « लगे इफ़ेक्ट्स: 0 / 8 » @ 134,1144
+texte « अभी कोई नहीं: एक इफ़ेक्ट जोड़ो, या कोई तैयार वाइब टैप करो। » @ 308,1208
+bouton + «   इफ़ेक्ट जोड़ो » @ 308,1299
+texte « ? » [coupé] @ 189,1368

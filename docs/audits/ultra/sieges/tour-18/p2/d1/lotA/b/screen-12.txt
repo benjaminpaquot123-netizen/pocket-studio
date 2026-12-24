@@ -1,0 +1,14 @@
+Écran 12 (616x1371)
+icône (maison) «  Inicio » @ 85,54
+texte « Mis proyectos » @ 375,54
+bouton (étincelles) «   Hazme un tema » @ 308,147
+bouton + «   Nueva canción: estilo, demo o vacío » @ 308,243
+bouton (boîte, flèche vers le haut) « Importar una canción (.zip) » › @ 308,339
+bouton (dossier) « Mis archivos Encontrar y compartir: M4A, WAV, vídeo, .zip » › @ 286,438
+bouton « ? » @ 576,438
+texte « El primer ritmo de la app, que nunca tocaste, está en la papelera (30 días). » @ 308,522
+bouton « Demo · Acid house ABIERTO ahora mismo · 126 BPM · 7 comp. · 0:13 » @ 308,646
+icône ⋮ @ 562,647
+icône (trois points reliés) « Compartir mi canción » @ 190,678
+texte « ▸ Papelera (1) se guardan 30 días » @ 175,781
+icône (poubelle et traits) « Vaciar la papelera » @ 465,782

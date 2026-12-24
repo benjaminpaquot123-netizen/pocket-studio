@@ -1,0 +1,22 @@
+Écran 27 (616x1371)
+texte « Hazme un tema » @ 149,35
+icône ✕ @ 574,48
+texte « Paso 2 de 13 · Pop » @ 108,69
+bouton « Cambiar » @ 446,120
+texte « Esta canción estará en modo Simple. » @ 192,120
+bouton « Preparando… » [désactivé] @ 308,228
+titre « DURACIÓN DE LA CANCIÓN » @ 205,324
+texte « Corto unos 1 min » @ 172,415
+texte « Completo unos 3 min 30 » [sélectionné] @ 444,415
+texte « La canción entera, con sus partes que vuelven, como un tema de verdad. » @ 308,516
+texte « ¿Qué ambiente para la melodía? Elijo la escala y los acordes que van con ella, y bloqueo el teclado en esa escala: imposible tocar una nota falsa, no hace falta solfeo. » @ 308,645
+titre « LOS SONIDOS REALES DEL ESTILO » @ 242,765
+texte « Para que suene de verdad a Pop: Selección Pop, Pop, Piano de cola (16,6 MB). “Hazme un tema” tomará sus sonidos de ahí. » @ 308,840
+bouton « Descargar los sonidos del estilo » @ 308,933
+texte « Toca un ambiente para oírlo: sus cuatro acordes, tocados sobre el ritmo del estilo. » @ 308,1038
+choix « Oscuro / épico Acordes menores: misteriosos, intensos o un poco tristes. » @ 308,1152
+icône ▶ @ 78,1152
+choix « Alegre / enérgico Acordes luminosos que te llenan de energía. » [coupé, sélectionné] @ 308,1257
+icône ▶ [coupé] @ 78,1272
+bouton « Atrás » @ 158,1317
+bouton « Siguiente » @ 457,1317

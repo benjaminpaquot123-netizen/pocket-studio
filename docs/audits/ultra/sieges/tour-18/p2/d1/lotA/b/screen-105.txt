@@ -1,0 +1,46 @@
+Écran 105 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 197,42
+texte « Pro » @ 422,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  BPM » @ 73,114
+icône « Pre-estribillo 2 comp. 17/108 » ▾ @ 248,114
+bouton (flèches en boucle) « Bucle » [état « desactivado »] @ 464,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+texte « Formato » [coupé] @ 83,145
+texte « ? » [coupé] @ 146,148
+bouton « M4A · para compartir » [désactivé, sélectionné] @ 175,200
+bouton « WAV · calidad máx. » [désactivé] @ 440,200
+texte « Unas diez veces más ligero, lo leen todos los dispositivos: para compartir. » @ 308,275
+texte « Volumen objetivo » @ 127,336
+bouton « ? » @ 234,335
+bouton « Streaming · −14 LUFS » [désactivé] @ 176,399
+bouton « Club · −8 LUFS » [désactivé, sélectionné] @ 419,399
+bouton « Auto (Pop) · −9 LUFS » [désactivé] @ 173,480
+bouton « Desactivado » [désactivé] @ 402,480
+texte « Fuerte, como en un club (−8 LUFS), medido en el pasaje más fuerte. La salida sube suavemente hasta llegar; la exportación se acerca todo lo que puede sin aplastar el sonido. » @ 308,576
+texte « Fundido final » @ 106,657
+bouton « Ninguno » [désactivé] @ 110,720
+bouton « Corto (3 s) » [désactivé, sélectionné] @ 267,720
+bouton « Largo (8 s) » [désactivé] @ 435,720
+bouton « Avanzado Pista por pista · M4A · 48 kHz · 256 kb/s » ⌄ @ 308,805
+texte « Creando el sonido · 15 % » @ 165,870
+dessin « Creando el sonido · 15 % » [à 14 %] @ 308,909
+bouton « Cancelar » @ 308,969
+bouton (boussole) « Guía  · Cambia un sonido 38 % » ⌃ [état « plegado »] @ 308,1083
+icône (dossier ouvert) « Canciones » @ 51,1155
+icône ↶ « Deshacer » @ 156,1155
+icône ↷ « Rehacer » [désactivé] @ 250,1155
+bouton ▶ « la canción » @ 348,1155
+texte « 116 Tempo » @ 452,1155
+icône (trois points reliés) « Compartir » @ 555,1155
+onglet (ligne brisée et points) « Estructura » @ 56,1251
+onglet (touches de piano) « Sonidos » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Más » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

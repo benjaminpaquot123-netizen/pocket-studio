@@ -1,0 +1,50 @@
+Écran 59 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ■ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône (flèches en boucle) « Drop 2 in loop 7/8 » ▾ @ 244,114
+bouton (flèches en boucle) « Loop » [allumé, état « attivo »] @ 392,114
+bouton « ? » @ 495,114
+texte « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » [coupé] @ 273,157
+bouton « Batteria ▸ » [coupé, état « chiuso »] @ 22,234
+bouton ▶ [coupé] @ 19,618
+bouton › « Mostra i suoi suoni » [coupé, état « chiuso »] @ 22,711
+texte « Acid 303 » @ 101,234
+curseur [état « +4 », à 100 %, poignée @ 101,273] @ 101,411
+texte « +4 » @ 101,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 75,626
+bouton ▶ @ 126,618
+texte « Basso » @ 224,234
+curseur [état « Normale », à 80 %, poignée @ 224,328] @ 224,411
+texte « Normale » @ 224,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 198,626
+bouton ▶ @ 249,618
+texte « Pad » @ 347,234
+curseur [état « +4 », à 100 %, poignée @ 347,273] @ 347,411
+texte « +4 » @ 347,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 321,626
+bouton ▶ @ 372,618
+texte « Riser » [coupé] @ 459,234
+curseur [coupé, état « Normale », à 80 %, poignée @ 448,328] @ 448,411
+texte « Normale » [coupé] @ 453,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 444,626
+bouton ▶ [coupé] @ 473,618
+bouton › @ 498,477
+bouton « ↓ Più in basso » @ 416,792
+bouton (boussole) « Guida  · Arrangia le parti 30 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+image ↷ @ 164,944
+bouton ▶ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

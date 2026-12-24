@@ -1,0 +1,39 @@
+Écran 7 (540x1170)
+icône (dossier ouvert) « Jungle » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône « Build-up battuta 57/224 » ▾ @ 267,114
+bouton « ? » @ 495,114
+titre « LE MIE TRACCE » @ 145,204
+texte « Tocca il nome di una traccia per cambiarne il suono; ▶ per ascoltarla da sola. » @ 270,261
+bouton « Batteria Cambia il suono » › @ 195,342
+bouton ▶ @ 387,342
+icône (curseurs) @ 462,342
+bouton « Basso Cambia il suono » › @ 195,452
+bouton ▶ @ 387,452
+icône (curseurs) @ 462,452
+bouton « Pad Cambia il suono » › @ 195,562
+bouton ▶ @ 387,562
+icône (curseurs) @ 462,562
+bouton « Riser Cambia il suono » › @ 195,672
+bouton ▶ @ 387,672
+icône (curseurs) @ 462,672
+bouton (boussole) « Guida » ⌄ [état « aperto »] @ 270,750
+texte « La Guida sta leggendo il tuo brano… » @ 223,810
+texte « ↓ Più in basso » @ 270,888
+icône ↶ « Annulla » [désactivé] @ 64,954
+image ↷ @ 164,944
+bouton ■ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

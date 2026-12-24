@@ -1,0 +1,35 @@
+Écran 31 (540x1170)
+icône − @ 135,48
+texte « 120 Tempo » @ 210,48
+icône + @ 285,48
+bouton ▶ @ 375,48
+texte « REC » @ 462,48
+icône (carré dans un rond) « Tout couper » @ 513,48
+icône ← @ 45,48
+texte « Touche : jouer · appui long : changer » @ 158,135
+icône − @ 400,135
+icône + @ 489,135
+texte « Pads » @ 337,135
+texte « 8 » @ 444,135
+icône (tête qui parle) @ 139,284
+texte « Voix · Phrase 2 » @ 140,290
+texte « 1 mes. » @ 140,318
+dessin « Pad 2 · vide » @ 400,284
+texte « + » @ 401,284
+dessin « Pad 3 · vide » @ 139,492
+texte « + » @ 140,492
+dessin « Pad 4 · vide » @ 400,492
+texte « + » @ 401,492
+dessin « Pad 5 · vide » @ 139,700
+texte « + » @ 140,700
+dessin « Pad 6 · vide » @ 400,700
+texte « + » @ 401,700
+dessin « Pad 7 · vide » @ 139,907
+texte « + » @ 140,908
+dessin « Pad 8 · vide » @ 400,907
+texte « + » @ 401,908
+bouton (curseurs) « Effets live » ⌃ @ 270,1059
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

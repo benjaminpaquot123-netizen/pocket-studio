@@ -1,0 +1,18 @@
+welcome
+mode_step
+dialogue:demo_ready
+session/tab_simple_Morceau
+plus
+dialogue:projects
+launch
+dialogue:wizard
+tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:my_exports
+dialogue:share_progress
+dialogue:« Compartir mi canción · Pop-can »
+dialogue:share_bilan
+dialogue:video_sheet
+dialogue:« Compartir el vídeo · Pop-video »
+mixer/tab_Mix
+dialogue:share_sheet

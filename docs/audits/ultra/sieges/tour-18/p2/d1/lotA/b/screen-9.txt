@@ -1,0 +1,5 @@
+Écran 9 (616x1371)
+texte « Tu demo está lista » @ 192,589
+texte « Escúchala entera y luego mira en Mi canción cómo está construida: puedes cambiarlo todo. » @ 308,667
+texte « Más tarde » @ 288,769
+bouton ▶ «  Escuchar » @ 474,769

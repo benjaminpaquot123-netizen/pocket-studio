@@ -1,0 +1,770 @@
+#0 SIEGE lang=fr device=phone360 font=100 mode=simple theme=- fresh=non gestes.max=140 lit=oui main=left amenee=remix
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=250.0 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 270 900 (welcome_remix)
+#0 AMENEE > touche 270 686 (mode_card_simple)
+#0 AMENEE prête (?)
+#1 ROUTE ? | MODE simple | EMPREINTE e31b0e74b5 | project=p-15af84d3 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 546
+#1 DOIGT remix_pick « Choisir une chanson »
+#2 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 8697325aab | project=p-15af84d3 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 720
+#2 DOIGT remix_model_ask_ok « Choisir la chanson, puis télécharger le  »
+#3 ROUTE remix_page | MODE simple | EMPREINTE 0af5e2d287 | project=p-15af84d3 no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 20
+#4 ROUTE ? | MODE simple | EMPREINTE 2512cc7950 | project=p-15af84d3 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 270 795
+#4 DOIGT cut_song_3a02635f77d71cd9a979f25b «  Découper ce que je veux »
+#5 ROUTE cut_screen | MODE simple | EMPREINTE 3abe5a4324 | project=p-15af84d3 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 119 666
+#5 DOIGT cut_auto « Coupes : Un bout »
+#6 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE 480096203d | project=p-15af84d3 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 102 822
+#6 DOIGT cut_auto_1 « Phrases »
+#7 ROUTE cut_screen | MODE simple | EMPREINTE 7b16fdd429 | project=p-15af84d3 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 426 393
+#7 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=7 target="scroll_hint « ↓ 6 autres »" found=oui covered_by=- bounds=- why=hors-de-portee at=426,393 more="main d'une main, la gauche, écran 540x1170"
+#8 ROUTE cut_screen | MODE simple | EMPREINTE 8d61585d06 | project=p-15af84d3 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 370 400
+#8 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=8 target="scroll_hint « ↓ 6 autres »" found=oui covered_by=- bounds=- why=hors-de-portee at=370,400 more="main d'une main, la gauche, écran 540x1170"
+#9 ROUTE cut_screen | MODE simple | EMPREINTE 8d61585d06 | project=p-15af84d3 no tuto
+#9 SON Son : rien ne joue.
+#9 > glisse 200 700 200 450
+#9 DOIGT rien
+#10 ROUTE cut_screen | MODE simple | EMPREINTE 7b16fdd429 | project=p-15af84d3 no tuto
+#10 SON Son : rien ne joue.
+#10 > glisse 100 400 100 230
+#10 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=10 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=100,400 more="main d'une main, la gauche, écran 540x1170"
+#11 ROUTE cut_screen | MODE simple | EMPREINTE 8d61585d06 | project=p-15af84d3 no tuto
+#11 SON Son : rien ne joue.
+#11 > glisse 60 436 60 330
+#11 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=11 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=60,330 more="main d'une main, la gauche, écran 540x1170"
+#12 ROUTE cut_screen | MODE simple | EMPREINTE 8d61585d06 | project=p-15af84d3 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 60 438
+#12 DOIGT rien
+#13 ROUTE cut_screen | MODE simple | EMPREINTE 7b16fdd429 | project=p-15af84d3 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 200 438
+#13 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=13 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=200,438 more="main d'une main, la gauche, écran 540x1170"
+#14 ROUTE cut_screen | MODE simple | EMPREINTE 8d61585d06 | project=p-15af84d3 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 105 489
+#14 DOIGT cut_auto « Coupes : Phrases »
+#15 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE 772df0b5ff | project=p-15af84d3 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 102 573
+#15 DOIGT cut_auto_0 « Un bout »
+#16 ROUTE cut_screen | MODE simple | EMPREINTE 3abe5a4324 | project=p-15af84d3 no tuto
+#16 SON Son : rien ne joue.
+#16 > glisse 200 850 200 480
+#16 DOIGT cut_stem_0 « Batterie »
+#17 ROUTE cut_screen | MODE simple | EMPREINTE c47e598d83 | project=p-15af84d3 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 110 825
+#17 DOIGT cut_to_pads « Sur un pad »
+#18 ROUTE cut_screen | MODE simple | EMPREINTE 175ce7f47f | project=p-15af84d3 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 46 954
+#18 DOIGT thumb_undo « Annuler la dernière action »
+#19 ROUTE cut_screen | MODE simple | EMPREINTE 496c170a71 | project=p-15af84d3 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 270 832
+#19 DOIGT cut_to_track « Dans le morceau »
+#20 ROUTE cut_screen | MODE simple | EMPREINTE 8300c8bac3 | project=p-15af84d3 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 373 723
+#20 DOIGT cut_message_see « Voir »
+#21 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cfb5445b17 | project=p-15af84d3 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 424 792
+#21 DOIGT my_pieces « Mes bouts »
+#22 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 306aed68c2 | project=p-15af84d3 no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT OVERLAP « Voix · Phrase 1 » over « 3,0 s · Voix » (45 x 5 dp)
+#22 LAYOUT OVERLAP « Voix · Phrase 1 » over « Morceau · Pad 1 » (40 x 7 dp)
+#22 LAYOUT OVERLAP « 7 bouts · 1 chanson » over the touchable « Changer le son de Batterie » (115 x 6 dp)
+#22 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Changer le son de Batterie » (145 x 9 dp)
+#22 LAYOUT OVERLAP «  · 7 bouts » over the touchable « Changer le son de Batterie » (35 x 8 dp)
+#22 LAYOUT OVERLAP «  · 7 bouts » over the touchable « Écouter « Batterie » seul, en boucle Éco » (16 x 4 dp)
+#22 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Changer le son de Synthé » (55 x 27 dp)
+#22 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Ouvrir Voix · Phrase 1 » (65 x 14 dp)
+#22 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Ouvrir Voix · Phrase 1 » (60 x 7 dp)
+#22 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Changer le son de Synthé » (18 x 27 dp)
+#22 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Écouter « Synthé » seul, en boucle Écout » (19 x 23 dp)
+#22 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Ouvrir Voix · Phrase 1 » (34 x 14 dp)
+#22 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (27 x 10 dp)
+#22 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Ouvrir Voix · Phrase 1 » (34 x 7 dp)
+#22 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (22 x 7 dp)
+#22 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Ouvrir Voix · Phrase 1 » (204 x 27 dp)
+#22 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (44 x 23 dp)
+#22 LAYOUT CONTRAST « Morceau · Pad 1 » 4.05:1 (needs 4.5:1, 13 sp)
+#22 LAYOUT LABEL « my_pieces_scrim » touchable without text nor description
+#22 > glisse 130 630 130 455
+#22 DOIGT workshop_tile_216299f1fbf1 « Voix · Phrase 1 »
+#23 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 98f9e01b1c | project=p-15af84d3 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT OVERLAP « Voix · Phrase 1 » over « 2,0 s · Voix » (45 x 10 dp)
+#23 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Changer le son de Batterie » (55 x 17 dp)
+#23 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Changer le son de Batterie » (65 x 18 dp)
+#23 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Changer le son de Batterie » (60 x 4 dp)
+#23 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Changer le son de Synthé » (60 x 15 dp)
+#23 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Changer le son de Batterie » (18 x 17 dp)
+#23 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Écouter « Batterie » seul, en boucle Éco » (19 x 17 dp)
+#23 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Changer le son de Batterie » (34 x 18 dp)
+#23 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Écouter « Batterie » seul, en boucle Éco » (27 x 18 dp)
+#23 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Changer le son de Batterie » (34 x 4 dp)
+#23 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Changer le son de Synthé » (34 x 15 dp)
+#23 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Écouter « Synthé » seul, en boucle Écout » (22 x 11 dp)
+#23 LAYOUT OVERLAP « Voix · Phrase 2 » over the touchable « Changer le son de Synthé » (58 x 21 dp)
+#23 LAYOUT OVERLAP « 2,0 s · Voix » over the touchable « Ouvrir Voix · Phrase 1 » (65 x 18 dp)
+#23 LAYOUT OVERLAP « Voix · Phrase 3 » over the touchable « Changer le son de Synthé » (18 x 21 dp)
+#23 LAYOUT OVERLAP « Voix · Phrase 3 » over the touchable « Écouter « Synthé » seul, en boucle Écout » (36 x 17 dp)
+#23 LAYOUT OVERLAP « 4,0 s · Voix » over the touchable « Ouvrir Voix · Phrase 1 » (34 x 18 dp)
+#23 LAYOUT OVERLAP « 4,0 s · Voix » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (27 x 15 dp)
+#23 LAYOUT CONTRAST « Voix · Phrase 1 » 4.26:1 (needs 4.5:1, 14 sp)
+#23 > touch
+#23 BANC geste mal écrit : touch
+BENCH-FLAG where=gesture:touch n=23 target="touch" found=non covered_by=- bounds=- why=geste-mal-ecrit
+#24 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE ddef07bb98 | project=p-15af84d3 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 140 592
+#24 DOIGT workshop_tile_b2b2985f0e19 « Voix · Phrase 2 »
+#25 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE f058676e88 | project=p-15af84d3 no tuto
+#25 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#25 LAYOUT OVERLAP « Où mettre « Voix · Phrase 2 » ? » over the touchable « Ouvrir Voix · Phrase 1 » (186 x 7 dp)
+#25 LAYOUT CONTRAST « Voix · Phrase 1 » 3.69:1 (needs 4.5:1, 14 sp)
+#25 LAYOUT CONTRAST « 2,0 s · Voix » 3.70:1 (needs 4.5:1, 13 sp)
+#25 > touche 99 768
+#25 DOIGT workshop_to_pads « Sur un pad »
+#26 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 444ab1dc0e | project=p-15af84d3 no tuto
+#26 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#26 LAYOUT OVERLAP « Voix · Phrase 1 » over « 2,0 s · Voix » (45 x 3 dp)
+#26 LAYOUT OVERLAP « Voix · Phrase 1 » over « Où mettre « Voix · Phrase 2 » ? » (98 x 9 dp)
+#26 LAYOUT OVERLAP « 2,0 s · Voix » over the touchable « Ouvrir Voix · Phrase 1 » (65 x 11 dp)
+#26 LAYOUT OVERLAP « 4,0 s · Voix » over the touchable « Ouvrir Voix · Phrase 1 » (34 x 11 dp)
+#26 LAYOUT OVERLAP « 4,0 s · Voix » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (27 x 8 dp)
+#26 LAYOUT OVERLAP « Où mettre « Voix · Phrase 2 » ? » over the touchable « Ouvrir Voix · Phrase 1 » (186 x 20 dp)
+#26 LAYOUT OVERLAP « Sur un pad » floats over the touchable « Voix · Phrase 1 Ouvrir la piste Ouvrir V » (92 x 8 dp)
+#26 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « Voix · Phrase 1 Ouvrir la piste Ouvrir V » (106 x 8 dp)
+#26 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (40 x 4 dp)
+#26 > glisse 200 815 200 640
+#26 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#26 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=26 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,540,846 why=doigt-couvert at=200,815
+#27 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 200af0ca69 | project=p-15af84d3 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 78 840
+#27 DOIGT workshop_pad_0 « 1 »
+#28 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 766fe6293f | project=p-15af84d3 no tuto
+#28 SON Son : rien ne joue.
+#28 LAYOUT OVERLAP « « Voix · Phrase 2 » est sur le pad live 1. » over the touchable « Ouvrir Voix · Phrase 1 » (204 x 20 dp)
+#28 LAYOUT OVERLAP « « Voix · Phrase 2 » est sur le pad live 1. » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (44 x 20 dp)
+#28 LAYOUT OVERLAP « Annuler » floats over the touchable « Voix · Phrase 1 Ouvrir la piste Ouvrir V » (75 x 8 dp)
+#28 LAYOUT OVERLAP « Aller aux pads » floats over the touchable « Voix · Phrase 1 Ouvrir la piste Ouvrir V » (123 x 8 dp)
+#28 LAYOUT CONTRAST « Voix · Phrase 1 » 1.47:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Annuler » 3.73:1 (needs 4.5:1, 14 sp)
+#28 LAYOUT CONTRAST « Aller aux pads » 3.73:1 (needs 4.5:1, 14 sp)
+#28 > touche 252 718
+#28 DOIGT workshop_banner_go « Aller aux pads »
+#29 ROUTE live_grid | MODE simple | EMPREINTE 65ee687c6d | project=p-15af84d3 no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#29 > touche 126 936
+#29 DOIGT live_tab_Pads « Pads »
+#30 ROUTE live_pads_grid | MODE simple | EMPREINTE c365111298 | project=p-15af84d3 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CUT « Tout couper » ellipsized (« … »)
+#30 LAYOUT OVERLAP « REC » over « REC » (6 x 12 dp)
+#30 LAYOUT OVERLAP « REC » over « Tout couper » (6 x 15 dp)
+#30 LAYOUT OVERLAP « REC » over the touchable « Enregistrer la performance » (21 x 16 dp)
+#30 LAYOUT OVERLAP « REC » over the touchable « Tout couper Tout couper » (10 x 16 dp)
+#30 LAYOUT OVERLAP « 8 » over the touchable « Voix · Phrase 2 · prêt » (11 x 19 dp)
+#30 LAYOUT OVERLAP « 120 » over the touchable « Jouer » (38 x 24 dp)
+#30 LAYOUT OVERLAP « Tempo » over the touchable « Jouer » (43 x 16 dp)
+#30 LAYOUT OVERLAP « REC » over the touchable « Enregistrer la performance » (20 x 15 dp)
+#30 LAYOUT OVERLAP « Tout couper » over the touchable « Enregistrer la performance » (16 x 17 dp)
+#30 LAYOUT OVERLAP « Tout couper » over the touchable « Étiqueter l'écran » (16 x 4 dp)
+#30 LAYOUT OVERLAP « + » over the touchable « Son de Batterie Couper le son de Batteri » (19 x 35 dp)
+#30 LAYOUT OVERLAP « + » over the touchable « Son de Synthé Couper le son de Synthé ac » (16 x 35 dp)
+#30 LAYOUT OVERLAP « + » over the touchable « Batterie · C · vide » (19 x 35 dp)
+#30 LAYOUT OVERLAP « + » over the touchable « Synthé · C · vide » (19 x 35 dp)
+#30 LAYOUT OVERLAP « + » over the touchable « Batterie · F · vide » (19 x 20 dp)
+#30 LAYOUT OVERLAP « + » over the touchable « Arrêter la piste » (19 x 9 dp)
+#30 LAYOUT OVERLAP « + » over the touchable « Synthé · F · vide » (19 x 20 dp)
+#30 LAYOUT CONTRAST « 1 mes. » 4.38:1 (needs 4.5:1, 13 sp)
+#30 > touche 140 290
+#30 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=30 target="live_full_pad_0 « Voix · Phrase 2 · prêt »" found=oui covered_by=- bounds=- why=hors-de-portee at=140,290 more="main d'une main, la gauche, écran 540x1170"
+#31 ROUTE live_pads_grid | MODE simple | EMPREINTE 02460a8945 | project=p-15af84d3 no tuto
+#31 SON Son : rien ne joue.
+#31 > retour
+#31 RETOUR
+#32 ROUTE live_grid | MODE simple | EMPREINTE 65ee687c6d | project=p-15af84d3 no tuto
+#32 SON Son : rien ne joue.
+#32 > retour
+#32 RETOUR
+#33 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cfb5445b17 | project=p-15af84d3 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 424 792
+#33 DOIGT my_pieces « Mes bouts »
+#34 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 7d81b1de3c | project=p-15af84d3 no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 130 630 130 455
+#34 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#34 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=34 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,540,846 why=doigt-couvert at=130,630
+#35 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE c6ca561585 | project=p-15af84d3 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 375 585
+#35 DOIGT workshop_tile_9a71f7cc7111 « Voix · Phrase 3 »
+#36 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 94e9634800 | project=p-15af84d3 no tuto
+#36 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#36 LAYOUT CONTRAST « 4,0 s · Voix » 3.69:1 (needs 4.5:1, 13 sp)
+#36 > touche 99 833
+#36 DOIGT workshop_to_pads « Sur un pad »
+#37 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 94e9634800 | project=p-15af84d3 no tuto
+#37 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#37 > glisse 420 792 420 600
+#37 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#37 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=37 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,540,846 why=doigt-couvert at=420,792
+#38 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 7c799b9d0e | project=p-15af84d3 no tuto
+#38 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#38 > retour
+#38 RETOUR
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7a24f94644 | project=p-15af84d3 no tuto
+#39 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#39 > touche 424 792
+#39 DOIGT my_pieces « Mes bouts »
+#40 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE a19d01055f | project=p-15af84d3 no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT OVERLAP « Voix · Phrase 1 » over « 3,0 s · Voix » (45 x 3 dp)
+#40 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Ouvrir Voix · Phrase 1 » (65 x 12 dp)
+#40 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Ouvrir Voix · Phrase 1 » (34 x 12 dp)
+#40 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (27 x 8 dp)
+#40 LAYOUT CONTRAST « Voix · Phrase 1 » 1.25:1 (needs 4.5:1, 14 sp)
+#40 > attends 30
+#41 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 306aed68c2 | project=p-15af84d3 no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « Morceau · Pad 1 » 3.99:1 (needs 4.5:1, 13 sp)
+#41 > touche 375 581
+#41 DOIGT workshop_tile_7767fb0510c1 « Voix · Bout 1 »
+#42 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 879ed5bc72 | project=p-15af84d3 no tuto
+#42 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#42 LAYOUT OVERLAP « Voix · Phrase 1 » over « Morceau · Pad 1 » (40 x 15 dp)
+#42 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Ouvrir Voix · Phrase 1 » (60 x 27 dp)
+#42 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Ouvrir Voix · Phrase 1 » (34 x 27 dp)
+#42 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (22 x 27 dp)
+#42 LAYOUT OVERLAP « Où mettre « Voix · Bout 1 » ? » over the touchable « Ouvrir Voix · Phrase 1 » (169 x 7 dp)
+#42 LAYOUT CONTRAST « Voix · Phrase 1 » 2.84:1 (needs 4.5:1, 14 sp)
+#42 LAYOUT CONTRAST « 3,0 s · Voix » 3.59:1 (needs 4.5:1, 13 sp)
+#42 LAYOUT CONTRAST « Morceau · Pad 1 » 2.84:1 (needs 4.5:1, 13 sp)
+#42 > touche 99 768
+#42 DOIGT workshop_to_pads « Sur un pad »
+#43 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 4242e63886 | project=p-15af84d3 no tuto
+#43 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#43 LAYOUT OVERLAP « Voix · Phrase 1 » over « Où mettre « Voix · Bout 1 » ? » (98 x 9 dp)
+#43 LAYOUT OVERLAP « Où mettre « Voix · Bout 1 » ? » over the touchable « Ouvrir Voix · Phrase 1 » (169 x 20 dp)
+#43 LAYOUT CONTRAST « Sur un pad » 3.88:1 (needs 4.5:1, 13 sp)
+#43 > touche 78 840
+#43 DOIGT workshop_pad_0 « 1 »
+#44 ROUTE dialogue:workshop_pad_busy | MODE simple | EMPREINTE b4c7f0a853 | project=p-15af84d3 no tuto
+#44 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#44 > touche 270 546
+#44 DOIGT workshop_pad_next « Mettre sur le suivant libre »
+#45 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE a0eaf94714 | project=p-15af84d3 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « « Voix · Phrase 1 » est sur le pad live 2. » over the touchable « Ouvrir Voix · Phrase 1 » (204 x 20 dp)
+#45 LAYOUT OVERLAP « « Voix · Phrase 1 » est sur le pad live 2. » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (44 x 20 dp)
+#45 > touche 95 718
+#45 DOIGT workshop_banner_undo « Annuler »
+#46 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE c7c67670dc | project=p-15af84d3 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « Annulé : le bout est retiré. » over the touchable « Ouvrir Voix · Phrase 1 » (164 x 20 dp)
+#46 > touche 270 797
+#46 DOIGT workshop_to_track « Dans le morceau »
+#47 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE c7c67670dc | project=p-15af84d3 no tuto
+#47 SON Son : rien ne joue.
+#47 > attends 15
+#48 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 5473dc76d9 | project=p-15af84d3 no tuto
+#48 SON Son : rien ne joue.
+#48 > glisse 350 811 350 700
+#48 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#48 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=48 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,540,846 why=doigt-couvert at=350,811
+#49 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 64de868d73 | project=p-15af84d3 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 150 840
+#49 DOIGT workshop_part_start « Au début du morceau »
+#50 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 5f8b28e36e | project=p-15af84d3 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT OVERLAP « « Voix · Phrase 1 2 » est sur une nouvelle piste audio, à la mesure 1. » over the touchable « Ouvrir Voix · Phrase 1 » (204 x 28 dp)
+#50 LAYOUT OVERLAP « « Voix · Phrase 1 2 » est sur une nouvelle piste audio, à la mesure 1. » over the touchable « Écouter « Voix · Phrase 1 » seul, en bou » (44 x 24 dp)
+#50 LAYOUT OVERLAP « Annuler » over the touchable « Ouvrir Voix · Phrase 1 2 » (37 x 3 dp)
+#50 LAYOUT OVERLAP « Aller au morceau » over the touchable « Ouvrir Voix · Phrase 1 2 » (96 x 3 dp)
+#50 LAYOUT CONTRAST « Aller au morceau » 3.73:1 (needs 4.5:1, 14 sp)
+#50 > touche 265 748
+#50 DOIGT workshop_banner_go « Aller au morceau »
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1a3c89e8c7 | project=p-15af84d3 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 61 954
+#51 DOIGT thumb_undo « Annuler la dernière action »
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3ada74d826 | project=p-15af84d3 no tuto
+#52 SON Son : rien ne joue.
+#52 > glisse 200 700 200 460
+#52 DOIGT rien
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 50455441ff | project=p-15af84d3 no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » over the touchable « Tempo : 120 battements par minute Change » (77 x 4 dp)
+#53 LAYOUT OVERLAP « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » over the touchable « Étiqueter l'écran » (23 x 4 dp)
+#53 > touche 96 730
+#53 DOIGT add_part_0 « + A »
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1780e443d3 | project=p-15af84d3 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « LE MORCEAU » over the touchable « Tempo : 120 battements par minute Change » (66 x 4 dp)
+#54 LAYOUT OVERLAP « LE MORCEAU » over the touchable « Jouer depuis une partie » (17 x 4 dp)
+#54 LAYOUT OVERLAP « ? » over the touchable « Jouer depuis une partie » (7 x 4 dp)
+#54 > touche 307 730
+#54 DOIGT add_part_new_empty « + Nouvelle partie vide »
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aa4e20c8ed | project=p-15af84d3 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 424 792
+#55 DOIGT my_pieces « Mes bouts »
+#56 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE a5f39116fe | project=p-15af84d3 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « Mes bouts » over the touchable « Jouer à partir de cette partie » (12 x 19 dp)
+#56 LAYOUT OVERLAP « Mes bouts » over the touchable « Plus d'actions » (69 x 19 dp)
+#56 LAYOUT OVERLAP « 7 bouts · 1 chanson » over the touchable « Jouer à partir de cette partie » (12 x 18 dp)
+#56 LAYOUT OVERLAP « 7 bouts · 1 chanson » over the touchable « Plus d'actions » (103 x 18 dp)
+#56 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Jouer à partir de cette partie » (18 x 35 dp)
+#56 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Plus d'actions » (37 x 35 dp)
+#56 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Plus d'actions » (41 x 35 dp)
+#56 > glisse 130 630 130 440
+#56 DOIGT workshop_tile_216299f1fbf1 « Voix · Phrase 1 »
+#57 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 816ba44460 | project=p-15af84d3 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Jouer à partir de cette partie » (18 x 7 dp)
+#57 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Plus d'actions » (37 x 7 dp)
+#57 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Plus d'actions » (41 x 7 dp)
+#57 LAYOUT OVERLAP « Voix · Phrase 2 » over the touchable « Jouer à partir de cette partie » (18 x 39 dp)
+#57 LAYOUT OVERLAP « Voix · Phrase 2 » over the touchable « Plus d'actions » (40 x 39 dp)
+#57 LAYOUT OVERLAP « Voix · Phrase 3 » over the touchable « Plus d'actions » (58 x 39 dp)
+#57 LAYOUT CONTRAST « Pad 1 » 4.12:1 (needs 4.5:1, 13 sp)
+#57 > touche 375 588
+#57 DOIGT workshop_tile_9a71f7cc7111 « Voix · Phrase 3 »
+#58 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 4474f13b29 | project=p-15af84d3 no tuto
+#58 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#58 > touche 270 777
+#58 DOIGT workshop_to_track « Dans le morceau »
+#59 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 97d1942e13 | project=p-15af84d3 no tuto
+#59 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#59 LAYOUT CONTRAST « 4,0 s · Voix » 3.41:1 (needs 4.5:1, 13 sp)
+#59 > touche 191 840
+#59 DOIGT workshop_part_1 « Couplet »
+#60 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 6e042483f2 | project=p-15af84d3 no tuto
+#60 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#60 LAYOUT OVERLAP « Mes bouts » over the touchable « Accords du morceau » (81 x 24 dp)
+#60 LAYOUT OVERLAP « 7 bouts · 1 chanson » over the touchable « Accords du morceau » (115 x 18 dp)
+#60 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Accords du morceau » (55 x 7 dp)
+#60 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Accords du morceau » (65 x 11 dp)
+#60 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Jouer à partir de cette partie » (34 x 35 dp)
+#60 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Plus d'actions » (26 x 35 dp)
+#60 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Accords du morceau » (41 x 7 dp)
+#60 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Plus d'actions » (60 x 35 dp)
+#60 LAYOUT OVERLAP « « Voix · Phrase 3 » est sur une nouvelle piste audio, à la mesure 2, au début de « Couplet ». » over the touchable « Jouer à partir de cette partie » (48 x 36 dp)
+#60 LAYOUT OVERLAP « « Voix · Phrase 3 » est sur une nouvelle piste audio, à la mesure 2, au début de « Couplet ». » over the touchable « Plus d'actions » (251 x 36 dp)
+#60 > attends 30
+#61 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 37737087b6 | project=p-15af84d3 no tuto
+#61 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#61 LAYOUT OVERLAP « Pad 1 » over the touchable « Jouer à partir de cette partie » (32 x 18 dp)
+#61 LAYOUT OVERLAP « Couplet » over the touchable « Plus d'actions » (47 x 18 dp)
+#61 LAYOUT OVERLAP « Où mettre « Voix · Phrase 3 » ? » over the touchable « Jouer à partir de cette partie » (48 x 15 dp)
+#61 LAYOUT OVERLAP « Où mettre « Voix · Phrase 3 » ? » over the touchable « Plus d'actions » (138 x 15 dp)
+#61 LAYOUT CONTRAST « Couplet » 4.12:1 (needs 4.5:1, 13 sp)
+#61 > touche 441 768
+#61 DOIGT workshop_to_live « Dans le Live »
+#62 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 4c10668d04 | project=p-15af84d3 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « « Voix · Phrase 3 » est sur le pad live 2. » over the touchable « Jouer à partir de cette partie » (48 x 20 dp)
+#62 LAYOUT OVERLAP « « Voix · Phrase 3 » est sur le pad live 2. » over the touchable « Plus d'actions » (206 x 20 dp)
+#62 LAYOUT OVERLAP « Annuler » floats over the touchable « Jouer à partir de cette partie Jouer à p » (48 x 16 dp)
+#62 LAYOUT OVERLAP « Annuler » floats over the touchable « B · Couplet 1 mes. Plus d'actions » (27 x 16 dp)
+#62 LAYOUT OVERLAP « Aller au Live » floats over the touchable « B · Couplet 1 mes. Plus d'actions » (109 x 16 dp)
+#62 LAYOUT CONTRAST « Aller au Live » 3.73:1 (needs 4.5:1, 14 sp)
+#62 > touche 241 718
+#62 DOIGT workshop_banner_go « Aller au Live »
+#63 ROUTE live_grid | MODE simple | EMPREINTE 7efb0fa8e5 | project=p-15af84d3 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT CONTRAST « Nouvelle version » 3.34:1 (needs 4.5:1, 13 sp)
+#63 > touche 126 936
+#63 DOIGT live_tab_Pads « Pads »
+#64 ROUTE live_pads_grid | MODE simple | EMPREINTE a5b2cc0a39 | project=p-15af84d3 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT OVERLAP « Voix · Phrase 3 » over the touchable « Pad 4 · vide » (45 x 23 dp)
+#64 LAYOUT OVERLAP « Touche : jouer · appui long : changer » over the touchable « Jouer depuis une partie » (86 x 30 dp)
+#64 LAYOUT OVERLAP « Touche : jouer · appui long : changer » over the touchable « Nouvelle version ✓ » (84 x 10 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Son de Batterie Couper le son de Batteri » (19 x 23 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Batterie · A · vide » (19 x 3 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Son de Voix · Phrase 1 Couper le son de  » (19 x 23 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Voix · Phrase 1 · A · prêt » (19 x 3 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Batterie · C · vide » (19 x 21 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Batterie · D · vide » (19 x 10 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Voix · Phrase 1 · C · vide » (19 x 21 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Voix · Phrase 1 · D · vide » (19 x 10 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Batterie · F · vide » (19 x 14 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Batterie · G · vide » (19 x 4 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Voix · Phrase 1 · F · vide » (19 x 14 dp)
+#64 LAYOUT OVERLAP « + » over the touchable « Voix · Phrase 1 · G · vide » (19 x 4 dp)
+#64 LAYOUT CONTRAST « Voix · Phrase 3 » 1.95:1 (needs 4.5:1, 12 sp)
+#64 LAYOUT CONTRAST « 2 mes. » 4.38:1 (needs 4.5:1, 13 sp)
+#64 > retour
+#64 RETOUR
+#65 ROUTE live_grid | MODE simple | EMPREINTE 7efb0fa8e5 | project=p-15af84d3 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 49 1050
+#65 DOIGT tab_simple_Morceau « Mon morceau »
+#66 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7f2e9c1eb8 | project=p-15af84d3 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » over the touchable « Tempo : 120 battements par minute Change » (77 x 4 dp)
+#66 LAYOUT OVERLAP « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » over the touchable « Jouer depuis une partie » (109 x 4 dp)
+#66 > glisse 150 480 150 860
+#66 DOIGT part_open_0 « A · Partie 1 »
+#67 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 28e9c492c8 | project=p-15af84d3 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 60 198
+#67 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=67 target="simple_track_audio:0 « Voix · Phrase 1 »" found=oui covered_by=- bounds=- why=hors-de-portee at=60,198 more="main d'une main, la gauche, écran 540x1170"
+#68 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1a90524a3a | project=p-15af84d3 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 479 954
+#68 DOIGT thumb_more « Plus de choix »
+#69 ROUTE plus | MODE simple | EMPREINTE fdac3520df | project=p-15af84d3 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 270 702
+#69 DOIGT plus_remix « Remix »
+#70 ROUTE cut_screen | MODE simple | EMPREINTE ca52d2bbc5 | project=p-15af84d3 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 208 543
+#70 DOIGT cut_stem_0 « Batterie »
+#71 ROUTE cut_screen | MODE simple | EMPREINTE 5d3c84e56b | project=p-15af84d3 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 200 480 200 860
+#71 DOIGT cut_end « Fin ici »
+#72 ROUTE cut_screen | MODE simple | EMPREINTE 4d07939193 | project=p-15af84d3 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 119 666
+#72 DOIGT cut_auto « Coupes : Un bout »
+#73 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE 480096203d | project=p-15af84d3 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 102 966
+#73 DOIGT cut_auto_3 « Mesures »
+#74 ROUTE cut_screen | MODE simple | EMPREINTE b4b84847e0 | project=p-15af84d3 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 49 1050
+#74 DOIGT tab_simple_Morceau « Mon morceau »
+#75 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 28e9c492c8 | project=p-15af84d3 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 424 792
+#75 DOIGT my_pieces « Mes bouts »
+#76 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE ce645e8ef9 | project=p-15af84d3 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « Mes bouts » over the touchable « Ouvrir Voix · Phrase 3 » (81 x 21 dp)
+#76 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Replier » (65 x 13 dp)
+#76 LAYOUT OVERLAP « Morceau · Pad 1 » over the touchable « Replier » (60 x 15 dp)
+#76 LAYOUT OVERLAP « Pad 1 » over the touchable « Accords du morceau » (32 x 18 dp)
+#76 LAYOUT OVERLAP « Live · Couplet » over the touchable « Accords du morceau » (83 x 18 dp)
+#76 LAYOUT OVERLAP « Où mettre « Voix · Phrase 3 » ? » over the touchable « Accords du morceau » (186 x 20 dp)
+#76 LAYOUT CONTRAST « Voix · Phrase 3 » 3.67:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « Live · Couplet » 4.12:1 (needs 4.5:1, 13 sp)
+#76 > retour
+#76 RETOUR
+#77 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 28e9c492c8 | project=p-15af84d3 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 479 954
+#77 DOIGT thumb_more « Plus de choix »
+#78 ROUTE plus | MODE simple | EMPREINTE fdac3520df | project=p-15af84d3 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 270 702
+#78 DOIGT plus_remix « Remix »
+#79 ROUTE cut_screen | MODE simple | EMPREINTE c13af2814d | project=p-15af84d3 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 408 489
+#79 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=79 target="help_Coupes et aimant « Qu'est-ce que « Coupes et aimant » ? »" found=oui covered_by=- bounds=- why=hors-de-portee at=408,489 more="main d'une main, la gauche, écran 540x1170"
+#80 ROUTE cut_screen | MODE simple | EMPREINTE ff035cfe46 | project=p-15af84d3 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 105 489
+#80 DOIGT cut_auto « Coupes : Mesures »
+#81 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE 772df0b5ff | project=p-15af84d3 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 102 645
+#81 DOIGT cut_auto_1 « Phrases »
+#82 ROUTE cut_screen | MODE simple | EMPREINTE 9ec70ec972 | project=p-15af84d3 no tuto
+#82 SON Son : rien ne joue.
+#82 > attends 6
+#83 ROUTE cut_screen | MODE simple | EMPREINTE 9ec70ec972 | project=p-15af84d3 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 460 660
+#83 DOIGT cut_shelved_ok « OK »
+#84 ROUTE cut_screen | MODE simple | EMPREINTE c23f7a43d3 | project=p-15af84d3 no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 105 489
+#84 DOIGT cut_auto « Coupes : Phrases »
+#85 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE 772df0b5ff | project=p-15af84d3 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 102 717
+#85 DOIGT cut_auto_2 « Attaques »
+#86 ROUTE cut_screen | MODE simple | EMPREINTE 139f27dd23 | project=p-15af84d3 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 373 660
+#86 DOIGT cut_shelved_see « Voir »
+#87 ROUTE workshop | MODE simple | EMPREINTE 77c623d415 | project=p-15af84d3 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT CUT « 2,0 s · Batterie » ellipsized (« … »)
+#87 > touche 169 192
+#87 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=87 target="workshop_filter_voice « Voix »" found=oui covered_by=- bounds=- why=hors-de-portee at=169,192 more="main d'une main, la gauche, écran 540x1170"
+#88 ROUTE workshop | MODE simple | EMPREINTE dc487f2ed7 | project=p-15af84d3 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 200 282
+#88 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=88 target="workshop_search « Chercher un bout par son nom »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,282 more="main d'une main, la gauche, écran 540x1170"
+#89 ROUTE workshop | MODE simple | EMPREINTE dc487f2ed7 | project=p-15af84d3 no tuto
+#89 SON Son : rien ne joue.
+#89 > glisse 200 480 200 800
+#89 DOIGT rien
+#90 ROUTE workshop | MODE simple | EMPREINTE 77c623d415 | project=p-15af84d3 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 169 192
+#90 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=90 target="workshop_filter_voice « Voix »" found=oui covered_by=- bounds=- why=hors-de-portee at=169,192 more="main d'une main, la gauche, écran 540x1170"
+#91 ROUTE workshop | MODE simple | EMPREINTE dc487f2ed7 | project=p-15af84d3 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 49 1050
+#91 DOIGT tab_simple_Morceau « Mon morceau »
+#92 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 28e9c492c8 | project=p-15af84d3 no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 424 792
+#92 DOIGT my_pieces « Mes bouts »
+#93 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE eebdf0e784 | project=p-15af84d3 no tuto
+#93 SON Son : rien ne joue.
+#93 LAYOUT OVERLAP « ? » over «  Ma chanson préférée » (7 x 4 dp)
+#93 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Replier » (126 x 11 dp)
+#93 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Qu'est-ce que « Morceau » ? » (29 x 11 dp)
+#93 LAYOUT OVERLAP « 2,0 s · Batterie » over the touchable « Accords du morceau » (81 x 5 dp)
+#93 LAYOUT OVERLAP « 0,5 s · Batterie » over the touchable « Accords du morceau » (86 x 5 dp)
+#93 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Accords du morceau » (304 x 40 dp)
+#93 > glisse 200 440 200 640
+#93 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=93 target="workshop_song_3a02635f77d71cd9a979f25b « Ma chanson préférée »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,440 more="main d'une main, la gauche, écran 540x1170"
+#94 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE acdc2ed3d0 | project=p-15af84d3 no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 234 475
+#94 DOIGT workshop_song_3a02635f77d71cd9a979f25b «  Ma chanson préférée »
+#95 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 7b6942bce5 | project=p-15af84d3 no tuto
+#95 SON Son : rien ne joue.
+#95 LAYOUT CONTRAST « ? » 1.28:1 (needs 4.5:1, 12 sp)
+#95 > touche 234 475
+#95 DOIGT workshop_song_3a02635f77d71cd9a979f25b «  Ma chanson préférée »
+#96 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE eebdf0e784 | project=p-15af84d3 no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « ? » 1.25:1 (needs 4.5:1, 12 sp)
+#96 > glisse 200 640 200 440
+#96 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=96 target="workshop_song_3a02635f77d71cd9a979f25b « Ma chanson préférée »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,440 more="main d'une main, la gauche, écran 540x1170"
+#97 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE acdc2ed3d0 | project=p-15af84d3 no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT CONTRAST «  · 72 bouts » 4.40:1 (needs 4.5:1, 13 sp)
+#97 > glisse 200 640 200 440
+#97 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=97 target="workshop_song_3a02635f77d71cd9a979f25b « Ma chanson préférée »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,440 more="main d'une main, la gauche, écran 540x1170"
+#98 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE acdc2ed3d0 | project=p-15af84d3 no tuto
+#98 SON Son : rien ne joue.
+#98 > glisse 200 640 200 440
+#98 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:glisse n=98 target="workshop_song_3a02635f77d71cd9a979f25b « Ma chanson préférée »" found=oui covered_by=- bounds=- why=hors-de-portee at=200,440 more="main d'une main, la gauche, écran 540x1170"
+#99 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE acdc2ed3d0 | project=p-15af84d3 no tuto
+#99 SON Son : rien ne joue.
+#99 RIEN NE CHANGE (3 écrans identiques)
+#99 > glisse 120 645 120 475
+#99 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#99 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=99 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,540,846 why=doigt-couvert at=120,645
+#100 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE dfd7ee19de | project=p-15af84d3 no tuto
+#100 SON Son : rien ne joue.
+#100 > glisse 120 645 120 475
+#100 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#100 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=100 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,540,846 why=doigt-couvert at=120,645
+#101 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE dfd7ee19de | project=p-15af84d3 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 495 114
+#101 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=101 target="help_labels_button « Étiqueter l'écran »" found=oui covered_by=- bounds=- why=hors-de-portee at=495,114 more="main d'une main, la gauche, écran 540x1170"
+#102 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE acdc2ed3d0 | project=p-15af84d3 no tuto
+#102 SON Son : rien ne joue.
+#102 > glisse 150 610 150 500
+#102 DOIGT workshop_tile_181ba95a298f « Batterie · Bout 1 »
+#103 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE d4e064b98d | project=p-15af84d3 no tuto
+#103 SON Son : rien ne joue.
+#103 LAYOUT OVERLAP « Batterie · Bout 1 » over the touchable « Replier » (59 x 20 dp)
+#103 LAYOUT OVERLAP « 0,5 s · Batterie » over the touchable « Accords du morceau » (86 x 12 dp)
+#103 > touche 387 489
+#103 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=103 target="workshop_tile_a9abaa28862d « Batterie · Coup 1 »" found=oui covered_by=- bounds=- why=hors-de-portee at=387,489 more="main d'une main, la gauche, écran 540x1170"
+#104 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 48af6d5ece | project=p-15af84d3 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 99 768
+#104 DOIGT désactivé workshop_to_pads « Sur un pad »
+#105 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE d4e064b98d | project=p-15af84d3 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 75 838
+#105 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#105 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:touche n=105 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,540,846 why=doigt-couvert at=75,838
+#106 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE b19fe91157 | project=p-15af84d3 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 120 598
+#106 DOIGT workshop_tile_185c4801e8f0 « Batterie · Coup 2 »
+#107 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 93abcdb189 | project=p-15af84d3 no tuto
+#107 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#107 LAYOUT OVERLAP « 0,5 s · Batterie » over the touchable « Accords du morceau » (86 x 17 dp)
+#107 LAYOUT OVERLAP « Où mettre « Batterie · Coup 2 » ? » over the touchable « Accords du morceau » (200 x 20 dp)
+#107 > touche 99 768
+#107 DOIGT workshop_to_pads « Sur un pad »
+#108 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 11eb4e1781 | project=p-15af84d3 no tuto
+#108 SON Son : rien ne joue.
+#108 LAYOUT OVERLAP « Sur un pad » over the touchable « Accords du morceau » (59 x 8 dp)
+#108 LAYOUT OVERLAP « Dans le morceau » over the touchable « Accords du morceau » (56 x 11 dp)
+#108 LAYOUT OVERLAP « Dans le Live » over the touchable « Accords du morceau » (68 x 8 dp)
+#108 > touche 78 840
+#108 DOIGT workshop_pad_0 « 1 »
+#109 ROUTE dialogue:workshop_pad_busy | MODE simple | EMPREINTE 401e6ce485 | project=p-15af84d3 no tuto
+#109 SON Son : rien ne joue.
+#109 LAYOUT CONTRAST « Mettre sur le suivant libre » 3.61:1 (needs 4.5:1, 14 sp)
+#109 LAYOUT CONTRAST « Remplacer » 1.51:1 (needs 4.5:1, 14 sp)
+#109 > touche 445 738
+#109 DOIGT dans:workshop_pad_busy « Annuler »
+#110 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 11eb4e1781 | project=p-15af84d3 no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 78 840
+#110 DOIGT workshop_pad_0 « 1 »
+#111 ROUTE dialogue:workshop_pad_busy | MODE simple | EMPREINTE 401e6ce485 | project=p-15af84d3 no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 270 630
+#111 DOIGT workshop_pad_replace « Remplacer »
+#112 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 35a8ef20be | project=p-15af84d3 no tuto
+#112 SON Son : rien ne joue.
+#112 LAYOUT OVERLAP « « Batterie · Coup 2 » est sur le pad live 1. » over the touchable « Accords du morceau » (265 x 20 dp)
+#112 LAYOUT OVERLAP « Annuler » over the touchable « Accords du morceau » (37 x 8 dp)
+#112 LAYOUT OVERLAP « Aller aux pads » over the touchable « Accords du morceau » (78 x 8 dp)
+#112 > touche 95 718
+#112 DOIGT workshop_banner_undo « Annuler »
+#113 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE adbe167bbd | project=p-15af84d3 no tuto
+#113 SON Son : rien ne joue.
+#113 LAYOUT OVERLAP « Annulé : le bout est retiré. » over the touchable « Accords du morceau » (164 x 20 dp)
+#113 > touche 99 768
+#113 DOIGT workshop_to_pads « Sur un pad »
+#114 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 8e5951a954 | project=p-15af84d3 no tuto
+#114 SON Son : rien ne joue.
+#114 > retour
+#114 RETOUR
+#115 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2bbc5cb02a | project=p-15af84d3 no tuto
+#115 SON Son : rien ne joue.
+#115 > touche 479 954
+#115 DOIGT thumb_more « Plus de choix »
+#116 ROUTE plus | MODE simple | EMPREINTE 7b8073dfa3 | project=p-15af84d3 no tuto
+#116 SON Son : rien ne joue.
+#116 > touche 99 297
+#116 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=116 target="plus_home « Accueil »" found=oui covered_by=- bounds=- why=hors-de-portee at=99,297 more="main d'une main, la gauche, écran 540x1170"
+#117 ROUTE plus | MODE simple | EMPREINTE c4ec581050 | project=p-15af84d3 no tuto
+#117 SON Son : rien ne joue.
+#117 > glisse 200 800 200 500
+#117 DOIGT rien
+#118 ROUTE plus | MODE simple | EMPREINTE 077504bfca | project=p-15af84d3 no tuto
+#118 SON Son : rien ne joue.
+#118 > glisse 200 550 200 800
+#118 DOIGT plus_remix « Remix »
+#119 ROUTE plus | MODE simple | EMPREINTE 7b8073dfa3 | project=p-15af84d3 no tuto
+#119 SON Son : rien ne joue.
+#119 > touche 99 432
+#119 DOIGT plus_library « Bibliothèque de sons »
+#119 DIALOGUE 0.4 s
+#120 ROUTE dialogue:library | MODE simple | EMPREINTE 41be147434 | project=p-15af84d3 no tuto
+#120 SON Son : rien ne joue.
+#120 LAYOUT CUT «  Découper « Ma chanson préférée » » ellipsized (« … »)
+#120 LAYOUT CONTRAST « TES CHANSONS SÉPARÉES » 3.52:1 (needs 4.5:1, 12 sp)
+#120 > touche 270 700
+#120 DOIGT library_shelf_pieces « Mes bouts »
+#120 DIALOGUE 0.3 s
+#121 ROUTE dialogue:library | MODE simple | EMPREINTE 3d6ef415da | project=p-15af84d3 no tuto
+#121 SON Son : rien ne joue.
+#121 LAYOUT CONTRAST « Poser » 3.93:1 (needs 4.5:1, 14 sp)
+#121 LAYOUT CONTRAST « Poser » 3.98:1 (needs 4.5:1, 14 sp)
+#121 LAYOUT CONTRAST « Poser » 3.99:1 (needs 4.5:1, 14 sp)
+#121 > touche 270 585
+#121 DOIGT rien
+#121 DIALOGUE 0.2 s
+#122 ROUTE dialogue:library | MODE simple | EMPREINTE 3d6ef415da | project=p-15af84d3 no tuto
+#122 SON Son : rien ne joue.
+#122 > ecris Phrase 3
+#122 DIALOGUE 0.2 s
+#123 ROUTE dialogue:library | MODE simple | EMPREINTE 2d8f426a2b | project=p-15af84d3 no tuto
+#123 SON Son : rien ne joue.
+#123 > touche 78 561
+#123 DOIGT library_back
+#123 DIALOGUE 0.2 s
+#124 ROUTE dialogue:library | MODE simple | EMPREINTE 41be147434 | project=p-15af84d3 no tuto
+#124 SON Son : rien ne joue.
+#124 > touche 270 585
+#124 DOIGT library_search « Chercher un son (caisse, conga, sirène…) »
+#124 DIALOGUE 0.3 s
+#125 ROUTE dialogue:library | MODE simple | EMPREINTE 41be147434 | project=p-15af84d3 no tuto
+#125 SON Son : rien ne joue.
+#125 > ecris Phrase 3
+#125 DIALOGUE 0.2 s
+#126 ROUTE dialogue:library | MODE simple | EMPREINTE 26f497a95d | project=p-15af84d3 no tuto
+#126 SON Son : rien ne joue.
+#126 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#126 > touche 462 567
+#126 REFUS hors de portée du pouce (d'une main, la gauche)
+BENCH-FLAG where=gesture:touche n=126 target="dans:library_search" found=oui covered_by=- bounds=- why=hors-de-portee at=462,567 more="main d'une main, la gauche, écran 540x1170"
+#127 ROUTE dialogue:library | MODE simple | EMPREINTE 5e1ad533dc | project=p-15af84d3 no tuto
+#127 SON Son : rien ne joue.
+#127 > touche 270 585
+#127 DOIGT library_search
+#127 DIALOGUE 0.2 s
+#128 ROUTE dialogue:library | MODE simple | EMPREINTE 26f497a95d | project=p-15af84d3 no tuto
+#128 SON Son : rien ne joue.
+#128 > ecris Coup 2
+#128 DIALOGUE 0.2 s
+#129 ROUTE dialogue:library | MODE simple | EMPREINTE c3723bf1ea | project=p-15af84d3 no tuto
+#129 SON Son : rien ne joue.
+#129 > retour
+#129 RETOUR
+#129 DIALOGUE 0.3 s
+#130 ROUTE plus | MODE simple | EMPREINTE 7b8073dfa3 | project=p-15af84d3 no tuto
+#130 SON Son : rien ne joue.
+#130 > touche 99 567
+#130 DOIGT tool_Aide « Aide »
+#131 ROUTE help_page | MODE simple | EMPREINTE 4ccfa89722 | project=p-15af84d3 no tuto
+#131 SON Son : rien ne joue.
+#131 > fin
+#131 BENCH-VERDICT ok where=seat.fin
+#131 FIN : fin

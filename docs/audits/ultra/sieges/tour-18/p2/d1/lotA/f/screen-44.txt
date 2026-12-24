@@ -1,0 +1,39 @@
+Écran 44 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône « Drop battuta 85/224 » ▾ @ 267,114
+bouton « ? » @ 495,114
+bouton « Pad Cambia il suono » › @ 195,185
+bouton ▶ @ 387,184
+icône (curseurs) @ 462,184
+bouton « Riser Cambia il suono » › @ 195,294
+bouton ▶ @ 387,294
+icône (curseurs) @ 462,294
+bouton « Sub drop Cambia il suono » › @ 195,404
+bouton ▶ @ 387,404
+icône (curseurs) @ 462,404
+titre « IL BRANO » @ 136,533
+bouton « ? » @ 208,533
+texte « Tocca una parte per regolarne la durata; ▶ la suona subito dopo quella attuale. » @ 270,594
+texte « Piano: Intro → Groove → Build-up → Drop ×2 → Break → Build-up → Drop → Break → Build-up → Drop ×2 → Intro → Fine » @ 270,678
+texte « 2:02 / 5:26 » @ 169,751
+texte « batt. 85.3 / 224 » @ 397,751
+bouton « Accordi del brano E · Intro 2, A · Intro, F · Groove 2, B · Groove, K · Fine Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m G · Build-up, H · Build-up 2 Sol m  Sol m  Sol m  Sol m C · Drop, I · Drop 2, D · Break, J · Drop 3 Sol m  Sol m  Mi♭  Fa  Sol m  Sol m  Mi♭  Fa Tocca per cambiare gli accordi di tutto il brano. » [coupé] @ 270,829
+bouton (boussole) « Guida  · Cambia un suono 26 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+image ↷ @ 164,944
+bouton ■ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

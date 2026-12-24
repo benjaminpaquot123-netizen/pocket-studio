@@ -1,0 +1,36 @@
+Écran 39 (616x1371)
+dessin @ 308,36
+texte « इसकी आवाज़ें दिखाओ » @ 258,108
+texte « बंद करो » @ 542,108
+texte « इफ़ेक्ट्स » @ 540,189
+texte « Kick » @ 215,189
+texte « -0.5 dB » @ 447,189
+curseur [état « -0.5 dB », à 77 %, poignée @ 462,261] @ 308,261
+texte « इफ़ेक्ट्स » @ 540,348
+texte « Kick 2 » @ 215,348
+texte « +0.0 dB » @ 447,348
+curseur [état « +0.0 dB », à 80 %, poignée @ 474,420] @ 308,420
+texte « इफ़ेक्ट्स » @ 540,507
+texte « Snare » @ 215,507
+texte « +1.0 dB » @ 447,507
+curseur [état « +1.0 dB », à 84 %, poignée @ 501,579] @ 308,579
+texte « इफ़ेक्ट्स » @ 540,666
+texte « Snare 2 » @ 215,666
+texte « +0.0 dB » @ 447,666
+curseur [état « +0.0 dB », à 80 %, poignée @ 474,738] @ 308,738
+texte « इफ़ेक्ट्स » @ 540,825
+texte « Clap » @ 215,825
+texte « +0.0 dB » @ 447,825
+curseur [état « +0.0 dB », à 80 %, poignée @ 474,897] @ 308,897
+texte « Hi-hat » @ 215,984
+texte « इफ़ेक्ट्स » @ 540,984
+texte « +0.0 dB » @ 447,984
+curseur [état « +0.0 dB », à 80 %, poignée @ 474,1056] @ 308,1056
+texte « इफ़ेक्ट्स » @ 540,1143
+texte « Open hi-hat » @ 215,1143
+texte « +0.0 dB » @ 447,1143
+curseur [état « +0.0 dB », à 80 %, poignée @ 474,1215] @ 308,1215
+texte « इफ़ेक्ट्स » @ 540,1302
+texte « Low tom » @ 215,1302
+texte « +0.0 dB » @ 447,1302
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 474,1362] @ 308,1362

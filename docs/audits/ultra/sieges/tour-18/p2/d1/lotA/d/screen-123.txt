@@ -1,0 +1,27 @@
+Écran 123 (540x1170)
+texte « Bibliothèque de sons » @ 191,35
+icône ▶ @ 426,48
+icône ✕ @ 498,48
+texte « Pour le pad 1 (Kick) » @ 113,69
+titre « TES CHANSONS SÉPARÉES » @ 204,144
+texte « Leurs pistes (voix, batterie, basse, le reste) se découpent en bouts pour tes pads ; « Garder » les range ici. » @ 270,214
+bouton ✂ «  Découper « Ma chanson préférée » » @ 270,303
+onglet ◎ « Kicks » [sélectionné] @ 82,408
+onglet ○ « Caisses claires » @ 268,408
+onglet (main) « Claps » @ 454,408
+titre « SONS » @ 94,495
+icône ← @ 78,561
+texte « Mes bouts » @ 306,561
+texte « Ma chanson préférée » @ 150,630
+icône ▶ « Batterie · Coup 1 0,5 s · Batterie » @ 218,696
+texte « Poser » @ 443,696
+icône ▶ « Batterie · Coup 2 0,5 s · Batterie » @ 218,789
+texte « Poser » @ 443,789
+icône ▶ « Batterie · Coup 3 0,5 s · Batterie » @ 218,882
+texte « Poser » @ 443,882
+icône ▶ « Batterie · Coup 4 0,5 s · Batterie » @ 218,975
+texte « Poser » @ 443,975
+icône ▶ « Batterie · Coup 5 0,5 s · Batterie » @ 218,1068
+texte « Poser » @ 443,1068
+icône ▶ « Batterie · Coup 6 0,5 s · Batterie » [coupé] @ 218,1144
+texte « Poser » [coupé] @ 443,1150

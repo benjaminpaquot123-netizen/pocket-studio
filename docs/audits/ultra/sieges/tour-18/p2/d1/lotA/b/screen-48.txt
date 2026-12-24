@@ -1,0 +1,50 @@
+Écran 48 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo 2 compás 17/108 » ▾ @ 272,114
+bouton « ? » @ 571,114
+icône ▶ @ 78,186
+texte « J · Fin 4 comp. » @ 206,186
+icône − [désactivé] @ 334,186
+icône + @ 466,186
+icône ⋮ @ 538,186
+texte « × 1 » @ 400,186
+texte « Añadir: » @ 77,255
+bouton « + A · Intro » @ 128,318
+bouton « + B · Estrofa » @ 322,318
+bouton « + C · Estribillo » @ 150,399
+bouton « + D · Puente » @ 366,399
+bouton « + E · Pre-estribillo » @ 171,480
+bouton « + F · Pre-estribillo 2 » @ 179,561
+bouton « + G · Estribillo 2 » @ 444,561
+bouton « + H · Post-estribillo » @ 178,642
+bouton « + I · Estribillo 3 » @ 437,642
+bouton « + J · Fin » @ 119,723
+bouton « + K · Crash » @ 298,723
+bouton « + L · Crash » @ 133,804
+bouton « + M · Crash » @ 329,804
+bouton « + N · Fill » @ 120,885
+bouton « + O · Fill » @ 286,885
+bouton « + P · Fill » @ 451,885
+bouton « + Q · Fill » @ 120,966
+bouton « + R · Fill » @ 285,966
+bouton « + S · Fill » @ 449,966
+bouton « + Nueva parte (copia de F · Pre-estribillo 2) » [coupé] @ 298,1029
+bouton (boussole) « Guía  · Cambia un sonido 31 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » @ 76,1155
+image ↷ @ 187,1145
+bouton ▶ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

@@ -1,0 +1,19 @@
+Écran 124 (540x1170)
+texte « Bibliothèque de sons » @ 191,35
+icône ▶ @ 426,48
+icône ✕ @ 498,48
+texte « Pour le pad 1 (Kick) » @ 113,69
+titre « TES CHANSONS SÉPARÉES » @ 204,144
+texte « Leurs pistes (voix, batterie, basse, le reste) se découpent en bouts pour tes pads ; « Garder » les range ici. » @ 270,214
+bouton ✂ «  Découper « Ma chanson préférée » » @ 270,303
+onglet ◎ « Kicks » [sélectionné] @ 82,408
+onglet ○ « Caisses claires » @ 268,408
+onglet (main) « Claps » @ 454,408
+titre « SONS » @ 94,495
+champ (loupe) « Chercher un son (caisse, conga, sirène…) » contenu «  » @ 270,585
+bouton ✂ « Mes bouts 72 bouts » › @ 270,700
+bouton (neuf points) « Sons intégrés 2 sons » › @ 270,799
+bouton (neuf points) « Autres sons du kit 14 sons » › @ 270,898
+bouton (cotillons) « Fête 22 sons » › @ 270,997
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 270,1080
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 1 (Kick). » @ 270,1144

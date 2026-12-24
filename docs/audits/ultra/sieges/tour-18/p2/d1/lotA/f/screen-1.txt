@@ -1,0 +1,14 @@
+Écran 1 (540x1170)
+bouton « 🇮🇹   Italiano » ⌄ @ 416,78
+texte « BenStudio » @ 242,168
+texte « Crea la tua musica sul telefono o sul tablet. » @ 324,228
+texte « Benvenuto! Fai la tua musica sul tuo dispositivo. Da cosa iniziamo? » @ 270,318
+bouton (étincelles) « Fammi un brano L'app compone, tu ascolti e cambi. » @ 270,456
+bouton (chapeau de diplômé) « Imparo Fai tutto il brano da solo, passo dopo passo: io ti spiego e controllo. » @ 270,651
+bouton (casque) « Ascolta una demo Un brano già pronto, per scoprire cosa si può fare. » @ 270,846
+bouton + « Parti da zero Ancora nessuna nota: una batteria e un synth aspettano le tue. » [coupé] @ 270,981
+bouton « ↓ 5 altri » @ 450,1056
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

@@ -1,0 +1,20 @@
+Écran 23 (616x1371)
+texte « Hazme un tema » @ 149,35
+icône ✕ @ 574,48
+texte « Paso 1: elige un estilo » @ 122,69
+bouton « Cambiar » @ 446,120
+texte « Esta canción estará en modo Simple. » @ 192,120
+texte « Elige un estilo: preparo la batería y luego las partes de la canción. Podrás cambiarlo todo. Toca una tarjeta para leer su descripción, ▶ para escucharla. » @ 308,210
+texte « • BPM: la velocidad de la canción, en pulsos por minuto. » @ 274,286
+bouton (lune) « Tranquilo (Chill, Lo-fi) 6 estilos » ⌄ [état « cerrado »] @ 308,360
+bouton (éclair) « Techno 10 estilos » ⌄ [état « cerrado »] @ 308,456
+bouton (disque) « House 9 estilos » ⌄ [état « cerrado »] @ 308,552
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « cerrado »] @ 308,648
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « cerrado »] @ 308,744
+bouton ♪ « Otros 4 estilos » ⌃ [état « abierto »] @ 308,840
+bouton ✓ « Reggaetón 96 BPM El ritmo latino que hace bailar en todas partes: el “bum-chi-bum-chi” del dembow, un bajo redondo y acordes que se contonean. Como referencia: Bad Bunny – Tití Me Preguntó (2022) » @ 308,969
+icône ▶ @ 57,939
+bouton ✓ « Afrobeats 105 BPM El pop de Nigeria y Ghana: un groove flexible y bailable, percusiones que se responden y melodías soleadas. Como referencia: Rema & Selena Gomez – Calm Down (2022) » @ 308,1131
+icône ▶ @ 57,1101
+bouton ✓ « Synthwave 105 BPM El sonido de los 80 vuelto a poner de moda (Stranger Things, Blinding Lights): una caja enorme que resuena, un bajo que pulsa sin parar y notas de sinte en bucle. Como referencia: The Weeknd – Blinding Lights (2019) » @ 308,1293
+icône ▶ @ 57,1263

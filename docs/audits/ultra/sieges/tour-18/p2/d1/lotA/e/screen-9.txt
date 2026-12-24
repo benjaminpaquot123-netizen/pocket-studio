@@ -1,0 +1,22 @@
+Écran 9 (616x1371)
+texte « मेरे लिए एक ट्रैक बनाओ » @ 174,35
+icône ✕ @ 574,49
+texte « स्टेप 1: एक स्टाइल चुनो » @ 104,71
+bouton « बदलो » @ 263,121
+texte « यह गाना प्रो मोड में होगा। » @ 110,121
+texte « एक स्टाइल चुनो: मैं ड्रम्स सेट करूँगा, फिर गाने के पार्ट। बाद में सब बदल सकते हो। जानकारी पढ़ने के लिए कार्ड पर टैप करो, सुनने के लिए ▶। » @ 308,196
+bouton (éclair) « Techno 10 स्टाइल » ⌄ [état « बंद »] @ 308,286
+bouton (disque) « House 9 स्टाइल » ⌄ [état « बंद »] @ 308,382
+bouton (enceinte) « Bass music 7 स्टाइल » ⌃ [état « खुला »] @ 308,478
+bouton « Drum & bass Bass music · 174 BPM बहुत बड़े गुर्राते बेस पर बहुत तेज़ रोल करते ड्रम्स: लंदन के क्लबों का म्यूज़िक, 174 BPM पर। आइडिया के लिए: Chase & Status x Bou – Baddadan (2023) » @ 308,607
+icône ▶ @ 57,577
+bouton « Jump-up DnB Bass music · 174 BPM बड़े डांसफ़्लोर्स का drum & bass: dubstep जैसा मोटा, गुर्राता बेस, 174 BPM के तेज़ ड्रम्स पर। आइडिया के लिए: Chase & Status x Bou – Baddadan (2023) » @ 308,769
+icône ▶ @ 57,739
+bouton « Dubstep Bass music · 140 BPM एक बेस जो भारी बीट पर “वॉब वॉब” करता है, जैसे स्लो मोशन में बजी हो: असली dubstep, 2005 के आस-पास लंदन में पैदा हुआ, Skrillex वाले से ज़्यादा डार्क और धीमा। आइडिया के लिए: Skrillex – Scary Monsters and Nice Sprites (2010) » @ 308,931
+icône ▶ @ 57,901
+bouton « Liquid DnB Bass music · 174 BPM हल्का, गर्म drum & bass: वही तेज़ रिदम, पर जैज़ी इलेक्ट्रिक पियानो कॉर्ड्स और गोल बेस के साथ। आइडिया के लिए: Netsky – Memory Lane (2010) » @ 308,1093
+icône ▶ @ 57,1063
+bouton « Neurofunk Bass music · 174 BPM सबसे डार्क drum & bass, साइंस-फ़िक्शन स्टाइल: मशीन जैसे सूखे ड्रम्स और बिना रुके दहाड़ता, मुड़ता बेस। आइडिया के लिए: Noisia – Stigma (2010) » @ 308,1255
+icône ▶ @ 57,1225
+bouton « Jungle Bass music · 165 BPM 90s के बीच का drum & bass का पूर्वज: पुराने funk रिकॉर्ड्स से काटे बहुत तेज़ ड्रम्स, reggae से आए गहरे बेस पर। आइडिया के लिए: M-Beat feat. General Levy – Incredible (1994) » [coupé] @ 308,1356
+icône ▶ [coupé] @ 57,1364

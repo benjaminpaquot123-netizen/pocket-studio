@@ -1,0 +1,55 @@
+Écran 46 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône « Drop 2 battuta 89/224 » ▾ @ 267,114
+bouton « ? » @ 495,114
+icône ▶ [coupé] @ 78,180
+texte « B · Groove 24 batt.  ·  Mostra i pezzi (5) » [coupé] @ 234,180
+icône ⌄ @ 390,175
+icône ⋮ @ 462,175
+icône ▶ @ 78,271
+texte « G · Build-up 8 batt.  ·  Mostra i pezzi (2) » @ 234,271
+icône ⌄ @ 390,271
+icône ⋮ @ 462,271
+icône ▶ @ 78,367
+texte « C · Drop 32 batt.  ·  Mostra i pezzi (10)  ·  suona » @ 234,367
+icône ⌄ @ 390,367
+icône ⋮ @ 462,367
+icône ▶ @ 78,463
+texte « D · Break 16 batt.  ·  Mostra i pezzi (4) » @ 234,463
+icône ⌄ @ 390,463
+icône ⋮ @ 462,463
+icône ▶ @ 78,559
+texte « G · Build-up 8 batt.  ·  Mostra i pezzi (2) » @ 234,559
+icône ⌄ @ 390,559
+icône ⋮ @ 462,559
+icône ▶ @ 78,655
+texte « C · Drop 32 batt.  ·  Mostra i pezzi (10) » @ 234,655
+icône ⌄ @ 390,655
+icône ⋮ @ 462,655
+icône ▶ @ 78,751
+texte « D · Break 8 batt.  ·  Mostra i pezzi (2) » @ 234,751
+icône ⌄ @ 390,751
+icône ⋮ @ 462,751
+icône ▶ [coupé] @ 78,825
+texte « G · Build-up 8 batt.  ·  Mostra i pezzi (2) » [coupé] @ 234,825
+icône ⌄ [coupé] @ 390,831
+icône ⋮ [coupé] @ 462,831
+bouton (boussole) « Guida  · Cambia un suono 26 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+image ↷ @ 164,944
+bouton ■ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » [sélectionné] @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

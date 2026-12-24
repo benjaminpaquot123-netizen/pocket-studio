@@ -1,0 +1,36 @@
+Écran 47 (588x1278)
+icône (dossier ouvert) ✓ « Demo · Acid house Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 126  Andamento » @ 106,114
+icône (flèches en boucle) « B em loop compasso 1/1 » ▾ @ 352,114
+bouton « ? » @ 543,114
+bouton ← « Mais  · Ajuda » @ 294,180
+texte « Continuar sua música em outro aparelho: “Compartilhar” › “Salvar a música em .zip” (um .zip com todos os seus sons) e depois, no outro aparelho, Meus projetos › “Importar uma música (.zip)”. » [coupé] @ 294,220
+titre « MODO COMENTÁRIOS » @ 178,309
+texte « Uma bolha para gravar a tela com som e escrever notas, para enviar depois. » @ 255,375
+bouton [allumé] @ 507,375
+bouton « Enviar meus comentários » @ 294,459
+titre « GLOSSÁRIO » @ 125,579
+texte « Parte » @ 68,624
+texte « Um momento da música (Intro, Verso, Drop…): toca um bloco durante alguns compassos. A música encadeia as partes, do começo ao fim. » @ 294,679
+texte « Bloco » @ 71,747
+texte « Um loop de bateria, baixo e notas. Em Minha música, cada parte toca um bloco (o refrão pode tocar de novo o bloco da estrofe); mudar um bloco muda todas as partes que o tocam. » @ 294,816
+texte « Música » @ 79,897
+texte « As partes colocadas uma depois da outra, cada uma repetida quantas vezes você quiser. Na linha do tempo, cada quadrado liga ou desliga uma faixa numa parte. » [coupé] @ 294,933
+bouton (boussole) « Guia  · Adicione uma melodia 31 % » ⌃ [état « recolhido »] @ 294,990
+icône ↶ « Desfazer » @ 71,1062
+image ↷ @ 177,1052
+bouton ■ « a música » @ 284,1062
+texte « 126 Andamento » @ 401,1062
+icône ⋮ « Mais » @ 517,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

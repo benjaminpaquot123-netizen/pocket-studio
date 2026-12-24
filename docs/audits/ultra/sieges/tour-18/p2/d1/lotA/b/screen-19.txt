@@ -1,0 +1,26 @@
+Écran 19 (616x1371)
+texte « Hazme un tema » @ 149,35
+icône ✕ @ 574,48
+texte « Paso 1: elige un estilo » @ 122,69
+bouton « Cambiar » @ 446,120
+texte « Esta canción estará en modo Simple. » @ 192,120
+texte « Elige un estilo: preparo la batería y luego las partes de la canción. Podrás cambiarlo todo. Toca una tarjeta para leer su descripción, ▶ para escucharla. » @ 308,210
+texte « • BPM: la velocidad de la canción, en pulsos por minuto. » @ 274,286
+bouton (lune) « Tranquilo (Chill, Lo-fi) 6 estilos » ⌄ [état « cerrado »] @ 308,360
+bouton (éclair) « Techno 10 estilos » ⌄ [état « cerrado »] @ 308,456
+bouton (disque) « House 9 estilos » ⌄ [état « cerrado »] @ 308,552
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « cerrado »] @ 308,648
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « cerrado »] @ 308,744
+bouton ♪ « Otros 4 estilos » ⌄ [état « cerrado »] @ 308,840
+titre « PACKS DESCARGADOS » @ 203,945
+bouton « ? » @ 342,945
+texte « Eliminar » @ 513,1015
+texte « Acid techno · 2 sonidos » @ 247,1015
+texte « Eliminar » @ 513,1099
+texte « Afro house · 3 sonidos » @ 247,1099
+texte « Afrobeats · 2 sonidos » @ 247,1183
+texte « Eliminar » @ 513,1183
+texte « Eliminar » @ 513,1267
+texte « Akai MPC60 · 1 sonido » @ 247,1267
+texte « Eliminar » [coupé] @ 513,1346
+texte « Amapiano · 2 sonidos » @ 247,1351

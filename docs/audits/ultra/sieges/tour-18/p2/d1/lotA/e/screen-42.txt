@@ -1,0 +1,43 @@
+Écran 42 (616x1371)
+icône (dossier ouvert) ✓ « Riddim सेव हो गया » @ 200,42
+texte « प्रो » @ 427,42
+icône ● @ 499,42
+bouton ▶ « यह पार्ट » @ 571,42
+bouton « 140  BPM » @ 73,126
+icône « इंट्रो 2 शुरुआत 1/180 » ▾ @ 232,126
+bouton (flèches en boucle) « लूप » [état « ऑफ़ »] @ 479,126
+bouton « ? » @ 571,126
+bouton ← « और  · सेटिंग्स » @ 308,204
+titre « डिस्प्ले » @ 88,300
+texte « इस गाने का मोड » @ 103,345
+bouton « सिंपल: 5 टैब » @ 119,408
+bouton « प्रो: सारे टूल » [sélectionné] @ 278,408
+texte « काम करने का तरीका बदलने से तुम्हारे गानों में कुछ नहीं बदलता। » @ 259,469
+texte « भाषा » @ 60,510
+bouton « 🇮🇳   हिन्दी » ⌄ @ 118,573
+texte « थीम » @ 57,636
+bouton « स्टूडियो (ग्रे और ऑरेंज) » [sélectionné] @ 160,699
+bouton « रात (और डार्क) » @ 129,783
+bouton « कलर-ब्लाइंड के लिए रंग » @ 164,867
+texte « इंटरफ़ेस का साइज़ » @ 111,930
+bouton « 85% » @ 90,993
+bouton « 100% » [sélectionné] @ 202,993
+bouton « 115% » @ 316,993
+bouton « 130% » @ 429,993
+texte « नोट्स के नाम » [coupé] @ 92,1044
+bouton (boussole) « गाइड  · तुम्हारा गाना तैयार है! 30 % » ⌃ [état « समेटा हुआ »] @ 308,1083
+icône (dossier ouvert) « गाने » @ 48,1155
+icône ↶ « पूर्ववत करो » [désactivé] @ 152,1155
+icône ↷ « फिर से करो » [désactivé] @ 249,1155
+bouton ▶ « गाना » @ 347,1155
+texte « 140 टेम्पो » @ 451,1155
+icône (trois points reliés) « शेयर करो » @ 554,1155
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 56,1251
+onglet (touches de piano) « साउंड्स » @ 181,1251
+onglet (curseurs) « मिक्स » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « और » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  नोट करो » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « प्रतिक्रिया मोड » @ 176,1341

@@ -1,0 +1,18 @@
+padlive
+padlive_party
+dialogue:padlive_take_sheet
+dialogue:perf_share
+dialogue:« और »
+dialogue:effects_box_3
+dialogue:padlive_settings
+live_grid
+live_screen
+launch
+dialogue:« जो बजा रहा हूँ, रिकॉर्ड करो »
+share_sheet/tab_simple_Envoyer
+tab_simple_Envoyer
+plus
+dialogue:my_exports
+dialogue:share_progress
+dialogue:« मेरा गाना शेयर करो · Live-लूप- »
+dialogue:share_bilan

@@ -1,0 +1,48 @@
+Écran 49 (616x1371)
+dessin @ 308,36
+texte « पैड इफ़ेक्ट्स » @ 258,108
+texte « बंद करो » @ 542,108
+bouton « पैड 1 · Kick » [sélectionné] @ 101,189
+bouton « पैड 2 · Kick 2 » @ 275,189
+bouton « पैड 3 · Snare » @ 457,189
+bouton « पैड 4 · Snare 2 » @ 119,261
+bouton « पैड 5 · Clap » @ 303,261
+bouton « पैड 6 · Hi-hat » @ 480,261
+bouton « पैड 7 · Open hi-hat » @ 140,333
+bouton « पैड 8 · Low tom » @ 366,333
+bouton « पैड 9 · Mid tom » @ 121,405
+bouton « पैड 10 · High tom » @ 335,405
+bouton « पैड 11 · Rim » @ 102,477
+bouton « पैड 12 · Cowbell » @ 292,477
+bouton « पैड 13 · Cymbal » @ 124,549
+bouton « पैड 14 · Shaker » @ 330,549
+bouton « पैड 15 · Conga » @ 118,621
+bouton « पैड 16 · Zap » @ 301,621
+texte « इफ़ेक्ट्स · पैड 1 (Kick) » @ 120,687
+texte « लगे इफ़ेक्ट्स: 0 / 8 » @ 104,732
+texte « अभी कोई नहीं: एक इफ़ेक्ट जोड़ो, या कोई तैयार वाइब टैप करो। » @ 239,766
+bouton + «   इफ़ेक्ट जोड़ो » @ 308,822
+texte « तैयार वाइब्स » @ 75,895
+bouton « ? » @ 147,894
+bouton « इसके लिए: Kick » [sélectionné] @ 120,964
+bouton ★ « फ़ेवरेट » @ 286,964
+bouton « माहौल » @ 408,964
+bouton « रंग » @ 505,964
+bouton « गंदगी » [coupé] @ 571,964
+bouton « एसिड » @ 133,1048
+bouton « Techno » @ 254,1048
+bouton « DnB » @ 372,1048
+bouton « Dubstep » @ 494,1048
+bouton « House » [coupé] @ 581,1048
+texte « स्टाइल: » @ 49,1048
+bouton « Punch » @ 81,1132
+bouton « EDM पंप » @ 212,1132
+bouton « क्रंची » @ 329,1132
+bouton « Lo-Fi Tape » @ 461,1132
+bouton « छोटा कमरा » @ 94,1204
+bouton « Rumble » @ 236,1204
+bouton « कोई इफ़ेक्ट नहीं » [sélectionné] @ 397,1204
+texte « साउंड जैसा है वैसा: कोई इफ़ेक्ट नहीं, मैक्रो आराम पर। » @ 308,1279
+texte « सुनने के लिए किसी वाइब पर उँगली रखे रहो; छोड़ो तो तुम्हारा साउंड वापस। » @ 280,1331
+texte « XY पैड, ऊपर-नीचे: » [coupé] @ 94,1368
+bouton « ? » [coupé] @ 194,1364

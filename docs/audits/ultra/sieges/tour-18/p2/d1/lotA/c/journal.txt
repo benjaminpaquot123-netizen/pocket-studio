@@ -1,0 +1,624 @@
+#0 SIEGE lang=hi device=phone font=130 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=right amenee=padlive
+#0 PREMIER ECRAN reel_s=10.9 simule_s=2.4 jvm_s=22.0 travail=non vide=non attente_s=0.0
+#0 AMENEE padlive
+#0 AMENEE > touche 294 1017 (launch_padlive)
+#0 AMENEE prête (padlive)
+#1 ROUTE padlive | MODE simple | EMPREINTE 74ddfe6d61 | project=p-b01e6e6c no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT OVERLAP « 124 » over « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » (34 x 15 dp)
+#1 LAYOUT OVERLAP « टेम्पो » over « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » (21 x 19 dp)
+#1 LAYOUT OVERLAP « और » over « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » (19 x 19 dp)
+#1 LAYOUT OVERLAP « 124 » over the touchable « इको · निकलते समय » (34 x 6 dp)
+#1 LAYOUT OVERLAP « REC » over the touchable « यह पार्ट बजाओ यह पार्ट बजाओ » (30 x 21 dp)
+#1 LAYOUT OVERLAP « A » over the touchable « पार्ट बदलो » (15 x 27 dp)
+#1 LAYOUT OVERLAP « B » over the touchable « पार्ट बदलो » (13 x 27 dp)
+#1 LAYOUT OVERLAP « ड्रॉप » over the touchable « काउंट-इन: 1 बार » (29 x 27 dp)
+#1 LAYOUT OVERLAP « लाइव इफ़ेक्ट्स » over the touchable « समेटो » (78 x 14 dp)
+#1 LAYOUT OVERLAP « ? » over the touchable « समेटो » (9 x 12 dp)
+#1 LAYOUT OVERLAP « फ़िल्टर » over the touchable « किक, स्टेप 1 लगाओ या हटाओ खाली » (38 x 27 dp)
+#1 LAYOUT OVERLAP « नीचा ↔ ऊँचा » over the touchable « किक, स्टेप 1 लगाओ या हटाओ खाली » (38 x 9 dp)
+#1 LAYOUT OVERLAP « नीचा ↔ ऊँचा » over the touchable « किक, स्टेप 2 लगाओ या हटाओ खाली » (38 x 9 dp)
+#1 LAYOUT OVERLAP « नीचा ↔ ऊँचा » over the touchable « किक, स्टेप 9 लगाओ या हटाओ खाली » (38 x 7 dp)
+#1 LAYOUT OVERLAP « नीचा ↔ ऊँचा » over the touchable « किक, स्टेप 10 लगाओ या हटाओ खाली » (38 x 7 dp)
+#1 LAYOUT OVERLAP « इको » over the touchable « किक, स्टेप 3 लगाओ या हटाओ खाली » (3 x 27 dp)
+#1 LAYOUT OVERLAP « इको » over the touchable « किक, स्टेप 4 लगाओ या हटाओ खाली » (23 x 27 dp)
+#1 LAYOUT OVERLAP « निकलते समय » over the touchable « किक, स्टेप 3 लगाओ या हटाओ खाली » (3 x 10 dp)
+#1 LAYOUT OVERLAP « निकलते समय » over the touchable « किक, स्टेप 4 लगाओ या हटाओ खाली » (39 x 10 dp)
+#1 LAYOUT OVERLAP « निकलते समय » over the touchable « किक, स्टेप 5 लगाओ या हटाओ खाली » (33 x 10 dp)
+#1 LAYOUT OVERLAP « निकलते समय » over the touchable « किक, स्टेप 11 लगाओ या हटाओ खाली » (3 x 7 dp)
+#1 LAYOUT OVERLAP « निकलते समय » over the touchable « किक, स्टेप 12 लगाओ या हटाओ खाली » (39 x 7 dp)
+#1 LAYOUT OVERLAP « निकलते समय » over the touchable « किक, स्टेप 13 लगाओ या हटाओ खाली » (33 x 7 dp)
+#1 LAYOUT OVERLAP « रोल » over the touchable « किक, स्टेप 6 लगाओ या हटाओ खाली » (6 x 27 dp)
+#1 LAYOUT OVERLAP « रोल » over the touchable « किक, स्टेप 7 लगाओ या हटाओ खाली » (17 x 27 dp)
+#1 LAYOUT OVERLAP « 1/16 » over the touchable « किक, स्टेप 6 लगाओ या हटाओ खाली » (6 x 10 dp)
+#1 LAYOUT OVERLAP « 1/16 » over the touchable « किक, स्टेप 7 लगाओ या हटाओ खाली » (22 x 10 dp)
+#1 LAYOUT OVERLAP « 1/16 » over the touchable « किक, स्टेप 14 लगाओ या हटाओ खाली » (6 x 7 dp)
+#1 LAYOUT OVERLAP « 1/16 » over the touchable « किक, स्टेप 15 लगाओ या हटाओ खाली » (22 x 7 dp)
+#1 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « आख़िरी काम वापस लो » (43 x 33 dp)
+#1 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « फिर से करो » (62 x 33 dp)
+#1 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « गाना बजाओ गाना बजाओ » (56 x 34 dp)
+#1 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « टेम्पो: 124 थाप प्रति मिनट टेम्पो बदलो » (64 x 33 dp)
+#1 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « और विकल्प » (56 x 33 dp)
+#1 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « गाइड · एक बीट डालो गाइड खोलो समेटा हुआ » (49 x 33 dp)
+#1 LAYOUT CONTRAST « टेम्पो » 2.93:1 (needs 4.5:1, 11 sp)
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 77 329
+#1 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=1 target="padlive_pad_0 « किक लूप, लूप, तैयार, पैड A1 »" found=oui covered_by=- bounds=- why=hors-de-portee at=77,329 more="main d'une main, la droite, écran 588x1278"
+#2 ROUTE padlive | MODE simple | EMPREINTE 9e352525e6 | project=p-b01e6e6c no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 461 340
+#2 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=2 target="padlive_pad_3 « बेस लूप, लूप, तैयार, पैड A4 »" found=oui covered_by=- bounds=- why=hors-de-portee at=461,340 more="main d'une main, la droite, écran 588x1278"
+#3 ROUTE padlive | MODE simple | EMPREINTE 9e352525e6 | project=p-b01e6e6c no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 461 475
+#3 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=3 target="padlive_pad_7 « नारा “Go go go!”, हिट, तैयार, पैड A8 »" found=oui covered_by=- bounds=- why=hors-de-portee at=461,475 more="main d'une main, la droite, écran 588x1278"
+#4 ROUTE padlive | MODE simple | EMPREINTE 9e352525e6 | project=p-b01e6e6c no tuto
+#4 SON Son : rien ne joue.
+#4 RIEN NE CHANGE (3 écrans identiques)
+#4 > touche 528 1167
+#4 DOIGT padlive_more « और »
+#5 ROUTE padlive | MODE simple | EMPREINTE 7ecff4aead | project=p-b01e6e6c no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « शेयर करो » over « कम » (25 x 22 dp)
+#5 LAYOUT OVERLAP « ? » over the touchable « ड्रॉप · ब्रेक » (6 x 19 dp)
+#5 LAYOUT OVERLAP « इको » over the touchable « काउंट-इन: 1 बार » (11 x 27 dp)
+#5 LAYOUT OVERLAP « बिल्ड-अप » over the touchable « समेटो » (67 x 27 dp)
+#5 LAYOUT OVERLAP « ड्रॉप » over the touchable « समेटो » (7 x 27 dp)
+#5 LAYOUT OVERLAP « ड्रॉप » over the touchable « “स्टेप” क्या है? » (7 x 27 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « किक, स्टेप 1 लगाओ या हटाओ खाली » (19 x 15 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « किक, स्टेप 2 लगाओ या हटाओ खाली » (38 x 15 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « किक, स्टेप 3 लगाओ या हटाओ खाली » (6 x 17 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « किक, स्टेप 9 लगाओ या हटाओ खाली » (19 x 3 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « किक, स्टेप 10 लगाओ या हटाओ खाली » (38 x 3 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « किक, स्टेप 11 लगाओ या हटाओ खाली » (6 x 3 dp)
+#5 LAYOUT OVERLAP « ब्लॉक्स » over the touchable « किक, स्टेप 4 लगाओ या हटाओ खाली » (8 x 17 dp)
+#5 LAYOUT OVERLAP « ब्लॉक्स » over the touchable « किक, स्टेप 5 लगाओ या हटाओ खाली » (33 x 17 dp)
+#5 LAYOUT OVERLAP « ब्लॉक्स » over the touchable « किक, स्टेप 12 लगाओ या हटाओ खाली » (8 x 3 dp)
+#5 LAYOUT OVERLAP « ब्लॉक्स » over the touchable « किक, स्टेप 13 लगाओ या हटाओ खाली » (33 x 3 dp)
+#5 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « किक, स्टेप 7 लगाओ या हटाओ खाली » (16 x 17 dp)
+#5 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « किक, स्टेप 8 लगाओ या हटाओ खाली » (35 x 17 dp)
+#5 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « किक, स्टेप 15 लगाओ या हटाओ खाली » (16 x 3 dp)
+#5 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « किक, स्टेप 16 लगाओ या हटाओ खाली » (35 x 3 dp)
+#5 LAYOUT OVERLAP « बड़े पैड्स » over the touchable « फिर से करो » (57 x 24 dp)
+#5 LAYOUT OVERLAP « शेयर करो » over the touchable « टेम्पो: 124 थाप प्रति मिनट टेम्पो बदलो » (14 x 24 dp)
+#5 LAYOUT OVERLAP « शेयर करो » over the touchable « और विकल्प » (44 x 24 dp)
+#5 LAYOUT OVERLAP « ? » over the touchable « गाइड · एक बीट डालो गाइड खोलो समेटा हुआ » (9 x 19 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » floats over the touchable « किक, स्टेप 1 1 लगाओ या हटाओ खाली » (38 x 27 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » floats over the touchable « किक, स्टेप 2 लगाओ या हटाओ खाली » (38 x 27 dp)
+#5 LAYOUT OVERLAP « पूर्ववत करो » floats over the touchable « किक, स्टेप 3 लगाओ या हटाओ खाली » (19 x 29 dp)
+#5 LAYOUT OVERLAP « ब्लॉक्स » floats over the touchable « किक, स्टेप 3 लगाओ या हटाओ खाली » (14 x 29 dp)
+#5 LAYOUT OVERLAP « ब्लॉक्स » floats over the touchable « किक, स्टेप 4 लगाओ या हटाओ खाली » (39 x 29 dp)
+#5 LAYOUT OVERLAP « ब्लॉक्स » floats over the touchable « किक, स्टेप 5 2 लगाओ या हटाओ खाली » (39 x 29 dp)
+#5 LAYOUT OVERLAP « ब्लॉक्स » floats over the touchable « किक, स्टेप 6 लगाओ या हटाओ खाली » (15 x 29 dp)
+#5 LAYOUT OVERLAP « इफ़ेक्ट्स » floats over the touchable « किक, स्टेप 6 लगाओ या हटाओ खाली » (17 x 29 dp)
+#5 LAYOUT OVERLAP « इफ़ेक्ट्स » floats over the touchable « किक, स्टेप 7 लगाओ या हटाओ खाली » (39 x 29 dp)
+#5 LAYOUT OVERLAP « इफ़ेक्ट्स » floats over the touchable « किक, स्टेप 8 लगाओ या हटाओ खाली » (39 x 29 dp)
+#5 LAYOUT CONTRAST « ? » 1.99:1 (needs 4.5:1, 12 sp)
+#5 LAYOUT CONTRAST « 124 » 2.02:1 (needs 3.0:1, 16 sp)
+#5 > touche 140 1077
+#5 DOIGT padlive_party_open « बड़े पैड्स »
+#6 ROUTE padlive_party | MODE simple | EMPREINTE 0d4d9a389e | project=p-b01e6e6c no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « C » over the touchable « सिंपल मोड। मोड बदलने के लिए छुओ। मोड बदल » (5 x 31 dp)
+#6 LAYOUT OVERLAP « D » over the touchable « सिंपल मोड। मोड बदलने के लिए छुओ। मोड बदल » (15 x 31 dp)
+#6 LAYOUT OVERLAP « किक लूप » over the touchable « पार्ट बदलो » (41 x 33 dp)
+#6 LAYOUT OVERLAP « Snare » over the touchable « काउंट-इन: 1 बार » (9 x 16 dp)
+#6 LAYOUT OVERLAP « Hi-hat » over the touchable « काउंट-इन: 1 बार » (11 x 16 dp)
+#6 LAYOUT OVERLAP « बिल्ड-अप » over the touchable « किक, स्टेप 1 लगाओ या हटाओ खाली » (38 x 45 dp)
+#6 LAYOUT OVERLAP « बिल्ड-अप » over the touchable « किक, स्टेप 2 लगाओ या हटाओ खाली » (9 x 45 dp)
+#6 LAYOUT OVERLAP « बिल्ड-अप » over the touchable « किक, स्टेप 9 लगाओ या हटाओ खाली » (38 x 5 dp)
+#6 LAYOUT OVERLAP « बिल्ड-अप » over the touchable « किक, स्टेप 10 लगाओ या हटाओ खाली » (9 x 5 dp)
+#6 LAYOUT OVERLAP « Impact » over the touchable « किक, स्टेप 3 लगाओ या हटाओ खाली » (36 x 25 dp)
+#6 LAYOUT OVERLAP « Impact » over the touchable « किक, स्टेप 4 लगाओ या हटाओ खाली » (27 x 25 dp)
+#6 LAYOUT OVERLAP « ड्रॉप » over the touchable « किक, स्टेप 5 लगाओ या हटाओ खाली » (10 x 29 dp)
+#6 LAYOUT OVERLAP « ड्रॉप » over the touchable « किक, स्टेप 6 लगाओ या हटाओ खाली » (21 x 29 dp)
+#6 LAYOUT OVERLAP « “Go!” » over the touchable « किक, स्टेप 7 लगाओ या हटाओ खाली » (8 x 25 dp)
+#6 LAYOUT OVERLAP « “Go!” » over the touchable « किक, स्टेप 8 लगाओ या हटाओ खाली » (39 x 25 dp)
+#6 > touche 508 974
+#6 DOIGT padlive_party_pad_15 « “Go!”, हिट, तैयार, पैड A16 »
+#7 ROUTE padlive_party | MODE simple | EMPREINTE 9e0e3c65f6 | project=p-b01e6e6c no tuto
+#7 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#7 > touche 508 725
+#7 DOIGT padlive_party_pad_11 « Open hi-hat, हिट, तैयार, पैड A12 »
+#8 ROUTE padlive_party | MODE simple | EMPREINTE 8be08a615b | project=p-b01e6e6c no tuto
+#8 SON Son : le pad live 12 (« Charley ouvert ») a joué une fois.
+#8 > touche 508 540
+#8 DOIGT padlive_party_pad_7 « नारा “Go go go!”, हिट, तैयार, पैड A8 »
+#9 ROUTE padlive_party | MODE simple | EMPREINTE 3264673283 | project=p-b01e6e6c no tuto
+#9 SON Son : le pad live 8 (« Cri « Go go go! » ») a joué une fois.
+#9 > touche 365 725
+#9 DOIGT padlive_party_pad_10 « Hi-hat, हिट, तैयार, पैड A11 »
+#10 ROUTE padlive_party | MODE simple | EMPREINTE bb95e32fd7 | project=p-b01e6e6c no tuto
+#10 SON Son : le pad live 11 (« Charley ») a joué une fois.
+#10 > touche 508 330
+#10 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=10 target="padlive_party_pad_3 « बेस लूप, लूप, तैयार, पैड A4 »" found=oui covered_by=- bounds=- why=hors-de-portee at=508,330 more="main d'une main, la droite, écran 588x1278"
+#11 ROUTE padlive_party | MODE simple | EMPREINTE 2fedbba257 | project=p-b01e6e6c no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 222 974
+#11 DOIGT padlive_party_pad_13 « Impact, हिट, तैयार, पैड A14 »
+#12 ROUTE padlive_party | MODE simple | EMPREINTE 1773c6f05d | project=p-b01e6e6c no tuto
+#12 SON Son : le pad live 14 (« Impact ») a joué une fois.
+#12 > touche 54 54
+#12 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=12 target="padlive_party_leave « बड़े पैड्स से बाहर »" found=oui covered_by=- bounds=- why=hors-de-portee at=54,54 more="main d'une main, la droite, écran 588x1278"
+#13 ROUTE padlive_party | MODE simple | EMPREINTE 2fedbba257 | project=p-b01e6e6c no tuto
+#13 SON Son : rien ne joue.
+#13 > retour
+#13 RETOUR
+#14 ROUTE padlive | MODE simple | EMPREINTE 74ddfe6d61 | project=p-b01e6e6c no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 528 45
+#14 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=14 target="live_record « परफ़ॉर्मेंस रिकॉर्ड करो »" found=oui covered_by=- bounds=- why=hors-de-portee at=528,45 more="main d'une main, la droite, écran 588x1278"
+#15 ROUTE padlive | MODE simple | EMPREINTE 9e352525e6 | project=p-b01e6e6c no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 273 1167
+#15 DOIGT padlive_played « जो बजा रहा हूँ, रिकॉर्ड करो »
+#16 ROUTE padlive | MODE simple | EMPREINTE d5948326bb | project=p-b01e6e6c no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 461 700
+#16 DOIGT padlive_pad_15 « “Go!”, हिट, तैयार, पैड A16 »
+#17 ROUTE padlive | MODE simple | EMPREINTE fa5c705857 | project=p-b01e6e6c no tuto
+#17 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#17 > touche 461 589
+#17 DOIGT padlive_pad_11 « Open hi-hat, हिट, तैयार, पैड A12 »
+#18 ROUTE padlive | MODE simple | EMPREINTE 87f6bd426b | project=p-b01e6e6c no tuto
+#18 SON Son : le pad live 12 (« Charley ouvert ») a joué une fois.
+#18 > touche 528 1167
+#18 DOIGT padlive_more « और »
+#19 ROUTE padlive | MODE simple | EMPREINTE b2b63c93b5 | project=p-b01e6e6c no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 140 1077
+#19 DOIGT padlive_party_open « बड़े पैड्स »
+#20 ROUTE padlive_party | MODE simple | EMPREINTE 0d4d9a389e | project=p-b01e6e6c no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 508 974
+#20 DOIGT padlive_party_pad_15 « “Go!”, हिट, तैयार, पैड A16 »
+#21 ROUTE padlive_party | MODE simple | EMPREINTE 9e0e3c65f6 | project=p-b01e6e6c no tuto
+#21 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#21 > touche 365 725
+#21 DOIGT padlive_party_pad_10 « Hi-hat, हिट, तैयार, पैड A11 »
+#22 ROUTE padlive_party | MODE simple | EMPREINTE bb95e32fd7 | project=p-b01e6e6c no tuto
+#22 SON Son : le pad live 11 (« Charley ») a joué une fois.
+#22 > touche 222 974
+#22 DOIGT padlive_party_pad_13 « Impact, हिट, तैयार, पैड A14 »
+#23 ROUTE padlive_party | MODE simple | EMPREINTE 1773c6f05d | project=p-b01e6e6c no tuto
+#23 SON Son : le pad live 14 (« Impact ») a joué une fois.
+#23 > attends 10
+#24 ROUTE padlive_party | MODE simple | EMPREINTE 0d4d9a389e | project=p-b01e6e6c no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 508 725
+#24 DOIGT padlive_party_pad_11 « Open hi-hat, हिट, तैयार, पैड A12 »
+#25 ROUTE padlive_party | MODE simple | EMPREINTE 8be08a615b | project=p-b01e6e6c no tuto
+#25 SON Son : le pad live 12 (« Charley ouvert ») a joué une fois.
+#25 > touche 365 974
+#25 DOIGT padlive_party_pad_14 « ड्रॉप, हिट, तैयार, पैड A15 »
+#26 ROUTE padlive_party | MODE simple | EMPREINTE a01692a16f | project=p-b01e6e6c no tuto
+#26 SON Son : le pad live 15 (« Chute ») a joué une fois.
+#26 > touche 348 1154
+#26 DOIGT padlive_fx_party_brake « ड्रॉप · ब्रेक »
+#27 ROUTE padlive_party | MODE simple | EMPREINTE 0d4d9a389e | project=p-b01e6e6c no tuto
+#27 SON Son : rien ne joue.
+#27 > attends 12
+#28 ROUTE padlive_party | MODE simple | EMPREINTE 0d4d9a389e | project=p-b01e6e6c no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 508 540
+#28 DOIGT padlive_party_pad_7 « नारा “Go go go!”, हिट, तैयार, पैड A8 »
+#29 ROUTE padlive_party | MODE simple | EMPREINTE 3264673283 | project=p-b01e6e6c no tuto
+#29 SON Son : le pad live 8 (« Cri « Go go go! » ») a joué une fois.
+#29 > retour
+#29 RETOUR
+#30 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE 55993867bc | project=p-b01e6e6c no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « तुम्हारी टेक: 16 बार » over the touchable « पैनल बंद करें » (181 x 35 dp)
+#30 LAYOUT OVERLAP « इसे कहाँ रखें? यह गाने के टेम्पो पर लूप में बजेगी। » over the touchable « पैनल बंद करें » (327 x 27 dp)
+#30 LAYOUT OVERLAP « खाली पैड B1 पर » over the touchable « पैनल बंद करें » (119 x 27 dp)
+#30 LAYOUT OVERLAP « Live के एक ब्लॉक में » over the touchable « पैनल बंद करें » (152 x 27 dp)
+#30 LAYOUT OVERLAP « फेंक दो » over the touchable « पैनल बंद करें » (51 x 27 dp)
+#30 > touche 294 1032
+#30 DOIGT padlive_take_pad « खाली पैड B1 पर »
+#31 ROUTE padlive | MODE simple | EMPREINTE 9297067b97 | project=p-b01e6e6c no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 528 1167
+#31 DOIGT padlive_more « और »
+#32 ROUTE padlive | MODE simple | EMPREINTE 43fac4bb91 | project=p-b01e6e6c no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT CUT « Acid 303 लूप » ellipsized (« … »)
+#32 LAYOUT CUT « नारा “Go go go!” » ellipsized (« … »)
+#32 LAYOUT CUT « Open hi-hat » ellipsized (« … »)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A1 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A2 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A3 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A4 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A5 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A6 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A7 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A8 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A9 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A10 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A11 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A12 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A13 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A14 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A15 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 LAYOUT TARGET « पैड सेटिंग्स, पैड A16 पैड सेटिंग्स » 24 x 23 dp (touch 48 x 48)
+#32 > touche 393 1077
+#32 DOIGT padlive_share « शेयर करो »
+#33 ROUTE dialogue:perf_share | MODE simple | EMPREINTE 29dd1d82d6 | project=p-b01e6e6c no tuto
+#33 SON Son : rien ne joue.
+#33 LAYOUT OVERLAP « मेरा परफ़ॉर्मेंस शेयर करो » over the touchable « पैनल बंद करें » (223 x 35 dp)
+#33 LAYOUT OVERLAP « अभी कोई परफ़ॉर्मेंस नहीं सहेजा: ● REC दबाओ, बजाओ, फिर अंत दबाओ। “जो बजा रहा हूँ, रिकॉर्ड करो” से बनी टेक अपने पैड पर या अपने ब्लॉक में है। » over the touchable « पैनल बंद करें » (348 x 82 dp)
+#33 > retour
+#33 RETOUR
+#34 ROUTE padlive | MODE simple | EMPREINTE 590a3e33ae | project=p-b01e6e6c no tuto
+#34 SON Son : rien ne joue.
+#34 > glisse 420 720 420 1050
+#34 DOIGT rien
+#35 ROUTE padlive | MODE simple | EMPREINTE 590a3e33ae | project=p-b01e6e6c no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 528 45
+#35 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=35 target="live_record « परफ़ॉर्मेंस रिकॉर्ड करो »" found=oui covered_by=- bounds=- why=hors-de-portee at=528,45 more="main d'une main, la droite, écran 588x1278"
+#36 ROUTE padlive | MODE simple | EMPREINTE f4cbc1506a | project=p-b01e6e6c no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 358 1248
+#36 DOIGT retours_rec « स्क्रीन को आवाज़ के साथ रिकॉर्ड करो »
+#37 ROUTE padlive | MODE simple | EMPREINTE e88f551c82 | project=p-b01e6e6c no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 547 1077
+#37 DOIGT help_और « “और” क्या है? »
+#37 AIDE help_
+#38 ROUTE dialogue:« और » | MODE simple | EMPREINTE d76bde1715 | project=p-b01e6e6c no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 477 819
+#38 DOIGT #2640 « समझ गया »
+#39 ROUTE padlive | MODE simple | EMPREINTE e88f551c82 | project=p-b01e6e6c no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 480 996
+#39 DOIGT padlive_effects « इफ़ेक्ट्स »
+#40 ROUTE dialogue:effects_box_3 | MODE simple | EMPREINTE 0685d4d2ac | project=p-b01e6e6c no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « लगे इफ़ेक्ट्स: 0 / 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « तैयार वाइब्स » 3.63:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#40 LAYOUT CONTRAST « बंद करो » 3.63:1 (needs 4.5:1, 14 sp)
+#40 > touche 320 659
+#40 DOIGT fx_preset_dub_deep « Deep dub »
+#41 ROUTE dialogue:effects_box_3 | MODE simple | EMPREINTE 75d776666f | project=p-b01e6e6c no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT CONTRAST « लगे इफ़ेक्ट्स: 2 / 8 » 3.63:1 (needs 4.5:1, 14 sp)
+#41 > touche 476 1206
+#41 DOIGT fx_close « बंद करो »
+#42 ROUTE padlive | MODE simple | EMPREINTE e88f551c82 | project=p-b01e6e6c no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 528 1167
+#42 DOIGT padlive_more « कम »
+#43 ROUTE padlive | MODE simple | EMPREINTE 42444ae431 | project=p-b01e6e6c no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 421 678
+#43 DOIGT padlive_mode_15 « पैड सेटिंग्स, पैड A16 »
+#43 DIALOGUE 0.6 s
+#44 ROUTE dialogue:padlive_settings | MODE simple | EMPREINTE 4371262b84 | project=p-b01e6e6c no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT OVERLAP « पैड A16: “Go!” » over the touchable « पैनल बंद करें » (163 x 35 dp)
+#44 LAYOUT OVERLAP « जब मैं पैड छूता हूँ » over the touchable « पैनल बंद करें » (123 x 27 dp)
+#44 LAYOUT OVERLAP « ? » over the touchable « पैनल बंद करें » (9 x 19 dp)
+#44 LAYOUT OVERLAP « हिट: एक बार बजता है » over the touchable « पैनल बंद करें » (157 x 27 dp)
+#44 LAYOUT OVERLAP « लूप: एक टच से शुरू, दूसरे से बंद » over the touchable « पैनल बंद करें » (232 x 27 dp)
+#44 LAYOUT OVERLAP « होल्ड: जब तक दबाऊँ, बजता है » over the touchable « पैनल बंद करें » (223 x 27 dp)
+#44 LAYOUT OVERLAP « एक बार में एक » over the touchable « पैनल बंद करें » (104 x 27 dp)
+#44 LAYOUT OVERLAP « एक ही ग्रुप के पैड एक-दूसरे को काटते हैं (खुला और बंद हाई-हैट)। » over the touchable « पैनल बंद करें » (344 x 55 dp)
+#44 LAYOUT OVERLAP « कोई नहीं » over the touchable « पैनल बंद करें » (62 x 27 dp)
+#44 LAYOUT OVERLAP « ग्रुप 1 » over the touchable « पैनल बंद करें » (36 x 27 dp)
+#44 LAYOUT OVERLAP « ग्रुप 2 » over the touchable « पैनल बंद करें » (39 x 27 dp)
+#44 LAYOUT OVERLAP « ग्रुप 3 » over the touchable « पैनल बंद करें » (40 x 27 dp)
+#44 LAYOUT OVERLAP « ग्रुप 4 » over the touchable « पैनल बंद करें » (40 x 27 dp)
+#44 LAYOUT OVERLAP « आवाज़ » over the touchable « पैनल बंद करें » (53 x 27 dp)
+#44 LAYOUT OVERLAP « पिच » over the touchable « पैनल बंद करें » (29 x 27 dp)
+#44 LAYOUT OVERLAP « − » over the touchable « पैनल बंद करें » (13 x 27 dp)
+#44 LAYOUT OVERLAP « नॉर्मल » over the touchable « पैनल बंद करें » (46 x 31 dp)
+#44 LAYOUT OVERLAP « + » over the touchable « पैनल बंद करें » (13 x 27 dp)
+#44 LAYOUT OVERLAP « उल्टा » over the touchable « पैनल बंद करें » (35 x 27 dp)
+#44 LAYOUT OVERLAP « अटैक: तीखा » over the touchable « पैनल बंद करें » (91 x 27 dp)
+#44 > touche 518 985
+#44 DOIGT padlive_pitch_up « + »
+#44 DIALOGUE 0.3 s
+#45 ROUTE dialogue:padlive_settings | MODE simple | EMPREINTE 14f6346747 | project=p-b01e6e6c no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « +1 सेमीटोन » over the touchable « पैनल बंद करें » (90 x 31 dp)
+#45 > touche 518 985
+#45 DOIGT padlive_pitch_up « + »
+#45 DIALOGUE 0.2 s
+#46 ROUTE dialogue:padlive_settings | MODE simple | EMPREINTE 3596cabe1b | project=p-b01e6e6c no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « +2 सेमीटोन » over the touchable « पैनल बंद करें » (93 x 31 dp)
+#46 > touche 75 1075
+#46 DOIGT padlive_reverse « उल्टा »
+#46 DIALOGUE 0.3 s
+#47 ROUTE dialogue:padlive_settings | MODE simple | EMPREINTE 721c8d6e9c | project=p-b01e6e6c no tuto
+#47 SON Son : rien ne joue.
+#47 > glisse 420 1150 420 700
+#47 DOIGT rien
+#47 DIALOGUE 0.3 s
+#48 ROUTE dialogue:padlive_settings | MODE simple | EMPREINTE 59e2134d34 | project=p-b01e6e6c no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT OVERLAP « एक बार में एक » over the touchable « पैनल बंद करें » (104 x 6 dp)
+#48 LAYOUT OVERLAP « रिलीज़: तीखा » over the touchable « पैनल बंद करें » (97 x 27 dp)
+#48 LAYOUT OVERLAP « साउंड बदलो » over the touchable « पैनल बंद करें » (89 x 27 dp)
+#48 LAYOUT OVERLAP « खाली करो » over the touchable « पैनल बंद करें » (75 x 27 dp)
+#48 LAYOUT OVERLAP « नाम » over the touchable « पैनल बंद करें » (23 x 24 dp)
+#48 LAYOUT OVERLAP « 5/24 » over the touchable « पैनल बंद करें » (37 x 24 dp)
+#48 > touche 240 803
+#48 DOIGT padlive_attack « Attack »
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:padlive_settings | MODE simple | EMPREINTE 3bcd3566f5 | project=p-b01e6e6c no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « अटैक: 0.39 सेकंड » over the touchable « पैनल बंद करें » (140 x 27 dp)
+#49 > touche 240 952
+#49 DOIGT padlive_release « अंत »
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:padlive_settings | MODE simple | EMPREINTE 78dee79d8a | project=p-b01e6e6c no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT OVERLAP « रिलीज़: 0.78 सेकंड » over the touchable « पैनल बंद करें » (146 x 27 dp)
+#50 > retour
+#50 RETOUR
+#50 DIALOGUE 0.2 s
+#51 ROUTE padlive | MODE simple | EMPREINTE 42444ae431 | project=p-b01e6e6c no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 461 735
+#51 DOIGT padlive_pad_15 « “Go!”, हिट, तैयार, पैड A16 »
+#52 ROUTE padlive | MODE simple | EMPREINTE dd0ddf2f52 | project=p-b01e6e6c no tuto
+#52 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#52 > touche 528 1167
+#52 DOIGT padlive_more « और »
+#53 ROUTE padlive | MODE simple | EMPREINTE 0bf3bffc54 | project=p-b01e6e6c no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 550 621
+#53 DOIGT padlive_row_3 « पंक्ति 4 को बार पर शुरू करो »
+#54 ROUTE padlive | MODE simple | EMPREINTE 2b92613d60 | project=p-b01e6e6c no tuto
+#54 SON Son : les pads live 13, 14, 15, 16 ont joué une fois.
+#54 > touche 66 1167
+#54 DOIGT padlive_stop_all « सब रोको »
+#55 ROUTE padlive | MODE simple | EMPREINTE 0bf3bffc54 | project=p-b01e6e6c no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 294 996
+#55 DOIGT padlive_live « ब्लॉक्स »
+#56 ROUTE live_grid | MODE simple | EMPREINTE cdb97804ea | project=p-b01e6e6c no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « H » 2.19:1 (needs 3.0:1, 16 sp)
+#56 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#56 > touche 459 1044
+#56 DOIGT live_fullscreen
+#57 ROUTE live_grid | MODE simple | EMPREINTE ac9fbdb986 | project=p-b01e6e6c no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 540 42
+#57 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=57 target="live_record « परफ़ॉर्मेंस रिकॉर्ड करो »" found=oui covered_by=- bounds=- why=hors-de-portee at=540,42 more="main d'une main, la droite, écran 588x1278"
+#58 ROUTE live_grid | MODE simple | EMPREINTE 108c8a4f92 | project=p-b01e6e6c no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 531 1044
+#58 DOIGT live_stop_inst:0 « ट्रैक रोको »
+#59 ROUTE live_grid | MODE simple | EMPREINTE ac9fbdb986 | project=p-b01e6e6c no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 531 1164
+#59 DOIGT live_panel_fold
+#60 ROUTE live_screen | MODE simple | EMPREINTE a255f114ef | project=p-b01e6e6c no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#60 > retour
+#60 RETOUR
+#61 ROUTE padlive | MODE simple | EMPREINTE cb6c2ec324 | project=p-b01e6e6c no tuto
+#61 SON Son : rien ne joue.
+#61 > retour
+#61 RETOUR
+#62 ROUTE launch | MODE simple | EMPREINTE 069cc6934a | project=p-b01e6e6c no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 454 1167
+#62 DOIGT scroll_hint « ↓ 5 और »
+#63 ROUTE launch | MODE simple | EMPREINTE db7d6eaaab | project=p-b01e6e6c no tuto
+#63 SON Son : rien ne joue.
+#63 > glisse 420 650 420 1000
+#63 DOIGT launch_voice « अपनी आवाज़ या गिटार रिकॉर्ड करो »
+#64 ROUTE launch | MODE simple | EMPREINTE 832435b121 | project=p-b01e6e6c no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « एक टच में स्टाइल, या “मेरे लिए एक ट्रैक बनाओ”। » 1.28:1 (needs 4.5:1, 14 sp)
+#64 > touche 400 600
+#64 DOIGT launch_padlive « Pad Live »
+#65 ROUTE padlive | MODE simple | EMPREINTE cb6c2ec324 | project=p-b01e6e6c no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 454 1167
+#65 DOIGT help_जो बजा रहा हूँ, रिकॉर्ड करो « “जो बजा रहा हूँ, रिकॉर्ड करो” क्या है? »
+#65 AIDE help_
+#66 ROUTE dialogue:« जो बजा रहा हूँ, रिकॉर्ड करो » | MODE simple | EMPREINTE 54603a6c24 | project=p-b01e6e6c no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 477 778
+#66 DOIGT #4877 « समझ गया »
+#67 ROUTE padlive | MODE simple | EMPREINTE cb6c2ec324 | project=p-b01e6e6c no tuto
+#67 SON Son : rien ne joue.
+#67 > glisse 520 800 200 800
+#67 DOIGT rien
+#68 ROUTE padlive | MODE simple | EMPREINTE cb6c2ec324 | project=p-b01e6e6c no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 273 1167
+#68 DOIGT padlive_played « जो बजा रहा हूँ, रिकॉर्ड करो »
+#69 ROUTE padlive | MODE simple | EMPREINTE c6ba2670a1 | project=p-b01e6e6c no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 461 700
+#69 DOIGT padlive_pad_15 « “Go!”, हिट, तैयार, पैड A16 »
+#70 ROUTE padlive | MODE simple | EMPREINTE a6e875367e | project=p-b01e6e6c no tuto
+#70 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#70 > attends 3
+#71 ROUTE padlive | MODE simple | EMPREINTE 234264cda5 | project=p-b01e6e6c no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 66 1167
+#71 DOIGT padlive_stop_all « सब रोको »
+#72 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE d4c3a6c166 | project=p-b01e6e6c no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « तुम्हारी टेक: 3 बार » over the touchable « पैनल बंद करें » (170 x 35 dp)
+#72 LAYOUT OVERLAP « खाली पैड B2 पर » over the touchable « पैनल बंद करें » (123 x 27 dp)
+#72 > attends 2
+#73 ROUTE dialogue:padlive_take_sheet | MODE simple | EMPREINTE d4c3a6c166 | project=p-b01e6e6c no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 294 1122
+#73 DOIGT padlive_take_brick « Live के एक ब्लॉक में »
+#74 ROUTE padlive | MODE simple | EMPREINTE 3997af7082 | project=p-b01e6e6c no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 528 1167
+#74 DOIGT padlive_more « और »
+#75 ROUTE padlive | MODE simple | EMPREINTE 04d0b1626d | project=p-b01e6e6c no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 294 996
+#75 DOIGT padlive_live « ब्लॉक्स »
+#76 ROUTE live_grid | MODE simple | EMPREINTE e02bc6323e | project=p-b01e6e6c no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 540 440
+#76 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=76 target="live_pad_audio:0_0 « ऑडियो 1 · A · तैयार »" found=oui covered_by=- bounds=- why=hors-de-portee at=540,440 more="main d'une main, la droite, écran 588x1278"
+#77 ROUTE live_grid | MODE simple | EMPREINTE 84f67becc9 | project=p-b01e6e6c no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 534 1158
+#77 DOIGT tab_simple_Envoyer « शेयर करो »
+#78 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 770790836e | project=p-b01e6e6c no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 301 1059
+#78 DOIGT thumb_play « गाना बजाओ »
+#79 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 97a09204e8 | project=p-b01e6e6c no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 520 1059
+#79 DOIGT thumb_more « और विकल्प »
+#80 ROUTE plus | MODE simple | EMPREINTE de5c2154fc | project=p-b01e6e6c no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 534 1158
+#80 DOIGT tab_simple_Envoyer « शेयर करो »
+#81 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 265ca0b8cb | project=p-b01e6e6c no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 294 757
+#81 DOIGT share_my_exports « मेरी फ़ाइलें »
+#82 ROUTE dialogue:my_exports | MODE simple | EMPREINTE 48a3369647 | project=p-b01e6e6c no tuto
+#82 SON Son : rien ne joue.
+#82 > attends 5
+#83 ROUTE dialogue:my_exports | MODE simple | EMPREINTE 48a3369647 | project=p-b01e6e6c no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 491 798
+#83 DOIGT my_exports_close « बंद करो »
+#84 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 265ca0b8cb | project=p-b01e6e6c no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 294 615
+#84 DOIGT share_go «   शेयर करो »
+#85 ROUTE dialogue:share_progress | MODE simple | EMPREINTE b4a5b3b8a8 | project=p-b01e6e6c no tuto
+#85 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#85 > attends 8
+#85 PARTAGE Live-लूप-20261224-051452.m4a
+#86 ROUTE dialogue:« मेरा गाना शेयर करो · Live-लूप- » | MODE simple | EMPREINTE 9b6cb3ad66 | project=p-b01e6e6c no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 294 553
+#86 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=86 target="vue « WhatsApp »" found=oui covered_by=- bounds=- why=hors-de-portee at=294,553 more="main d'une main, la droite, écran 588x1278"
+#87 ROUTE dialogue:« मेरा गाना शेयर करो · Live-लूप- » | MODE simple | EMPREINTE c0d9e6c73f | project=p-b01e6e6c no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 301 1059
+#87 DOIGT rien
+#88 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 122ec6d83c | project=p-b01e6e6c no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « Live-लूप-20261224-051452.m4a, इसकी एक कॉपी Music › BenStudio में भी है। » 3.09:1 (needs 4.5:1, 14 sp)
+#88 > retour
+#88 RETOUR
+#89 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE b05a0b7dce | project=p-b01e6e6c no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 294 715
+#89 DOIGT share_go «   शेयर करो »
+#90 ROUTE dialogue:share_progress | MODE simple | EMPREINTE b4a5b3b8a8 | project=p-b01e6e6c no tuto
+#90 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#90 > attends 8
+#90 PARTAGE Live-लूप-20261224-051506.m4a
+#91 ROUTE dialogue:« मेरा गाना शेयर करो · Live-लूप- » | MODE simple | EMPREINTE df15024260 | project=p-b01e6e6c no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 294 697
+#91 DOIGT vue « Gmail »
+#92 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE eaae98c026 | project=p-b01e6e6c no tuto
+#92 SON Son : rien ne joue.
+#92 LAYOUT CONTRAST « Live-लूप-20261224-051506.m4a, इसकी एक कॉपी Music › BenStudio में भी है। » 3.03:1 (needs 4.5:1, 14 sp)
+#92 > retour
+#92 RETOUR
+#93 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 7db8ad611b | project=p-b01e6e6c no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 301 1059
+#93 DOIGT thumb_play « गाना बजाओ »
+#94 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 547e0b6d21 | project=p-b01e6e6c no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > retour
+#94 RETOUR
+#95 ROUTE launch | MODE simple | EMPREINTE deaa623fc4 | project=p-b01e6e6c no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 294 1098
+#95 DOIGT launch_padlive « Pad Live »
+#96 ROUTE padlive | MODE simple | EMPREINTE 3997af7082 | project=p-b01e6e6c no tuto
+#96 SON Son : rien ne joue.
+#96 LAYOUT OVERLAP « ? » over « तुम्हारी टेक Live के एक ब्लॉक में है (और › ब्लॉक्स)। » (9 x 19 dp)
+#96 LAYOUT OVERLAP « 124 » over « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » (34 x 13 dp)
+#96 LAYOUT OVERLAP « टेम्पो » over « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » (23 x 20 dp)
+#96 LAYOUT OVERLAP « और » over « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » (20 x 20 dp)
+#96 LAYOUT OVERLAP « 124 » over the touchable « रोल · 1/16 » (28 x 7 dp)
+#96 LAYOUT OVERLAP « ? » over the touchable « नीचे और है ↓ नीचे और है स्क्रॉल करो » (9 x 19 dp)
+#96 LAYOUT OVERLAP « चुनौती » over the touchable « नीचे और है ↓ नीचे और है स्क्रॉल करो » (39 x 12 dp)
+#96 LAYOUT OVERLAP « किक लूप » over the touchable « Live » (62 x 17 dp)
+#96 LAYOUT OVERLAP « Clap » over the touchable « Live » (42 x 17 dp)
+#96 LAYOUT OVERLAP « Acid 303 लूप » over the touchable « Live » (62 x 17 dp)
+#96 LAYOUT OVERLAP « बेस लूप » over the touchable « Live » (55 x 17 dp)
+#96 LAYOUT OVERLAP « हिट » over the touchable « Live » (21 x 21 dp)
+#96 LAYOUT OVERLAP « तुम्हारी टेक Live के एक ब्लॉक में है (और › ब्लॉक्स)। » over the touchable « “मेरी फ़ाइलें” क्या है? » (24 x 27 dp)
+#96 LAYOUT OVERLAP « फ़िल्टर » over the touchable « गाइड खोलो समेटा हुआ » (48 x 27 dp)
+#96 LAYOUT OVERLAP « नीचा ↔ ऊँचा » over the touchable « गाइड खोलो समेटा हुआ » (88 x 21 dp)
+#96 LAYOUT OVERLAP « इको » over the touchable « गाइड खोलो समेटा हुआ » (30 x 27 dp)
+#96 LAYOUT OVERLAP « निकलते समय » over the touchable « गाइड खोलो समेटा हुआ » (83 x 21 dp)
+#96 LAYOUT OVERLAP « रोल » over the touchable « गाइड खोलो समेटा हुआ » (27 x 27 dp)
+#96 LAYOUT OVERLAP « 1/16 » over the touchable « गाइड खोलो समेटा हुआ » (32 x 21 dp)
+#96 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « आख़िरी काम वापस लो » (57 x 32 dp)
+#96 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « फिर से करो » (65 x 32 dp)
+#96 LAYOUT OVERLAP « ● REC: तुम्हारा परफ़ॉर्मेंस, “गाना” में · नीचे: तुम्हारा लूप, पैड पर या ब्लॉक में » over the touchable « और विकल्प » (49 x 32 dp)
+#96 > touche 108 216
+#96 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=96 target="padlive_page_B « पेज B »" found=oui covered_by=- bounds=- why=hors-de-portee at=108,216 more="main d'une main, la droite, écran 588x1278"
+#97 ROUTE padlive | MODE simple | EMPREINTE 5c4062fc58 | project=p-b01e6e6c no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 77 719
+#97 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=97 target="padlive_pad_12 « बिल्ड-अप, हिट, तैयार, पैड A13 »" found=oui covered_by=- bounds=- why=hors-de-portee at=77,719 more="main d'une main, la droite, écran 588x1278"
+#98 ROUTE padlive | MODE simple | EMPREINTE 5c4062fc58 | project=p-b01e6e6c no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 550 719
+#98 DOIGT padlive_row_3 « पंक्ति 4 को बार पर शुरू करो »
+#99 ROUTE padlive | MODE simple | EMPREINTE 579bc36c40 | project=p-b01e6e6c no tuto
+#99 SON Son : les pads live 13, 14, 15, 16 ont joué une fois.
+#99 > touche 66 1167
+#99 DOIGT padlive_stop_all « सब रोको »
+#100 ROUTE padlive | MODE simple | EMPREINTE cb6c2ec324 | project=p-b01e6e6c no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 528 1167
+#100 DOIGT padlive_more « और »
+#101 ROUTE padlive | MODE simple | EMPREINTE 50d74895b4 | project=p-b01e6e6c no tuto
+#101 SON Son : rien ne joue.
+#101 LAYOUT OVERLAP « पूर्ववत करो » over « बड़े पैड्स » (3 x 20 dp)
+#101 LAYOUT OVERLAP « 124 » over « शेयर करो » (34 x 5 dp)
+#101 LAYOUT OVERLAP « टेम्पो » over « शेयर करो » (23 x 19 dp)
+#101 LAYOUT OVERLAP « ? » over the touchable « रोल · 1/16 » (9 x 7 dp)
+#101 LAYOUT OVERLAP « ? » over the touchable « हकलाहट · 1/16 » (9 x 5 dp)
+#101 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « गाइड खोलो समेटा हुआ » (71 x 24 dp)
+#101 LAYOUT OVERLAP « ब्लॉक्स » over the touchable « गाइड खोलो समेटा हुआ » (45 x 24 dp)
+#101 LAYOUT OVERLAP « इफ़ेक्ट्स » over the touchable « गाइड खोलो समेटा हुआ » (55 x 24 dp)
+#101 LAYOUT OVERLAP « बड़े पैड्स » over the touchable « आख़िरी काम वापस लो » (7 x 24 dp)
+#101 LAYOUT OVERLAP « बड़े पैड्स » over the touchable « फिर से करो » (41 x 24 dp)
+#101 LAYOUT OVERLAP « शेयर करो » over the touchable « टेम्पो: 124 थाप प्रति मिनट टेम्पो बदलो » (61 x 24 dp)
+#101 LAYOUT OVERLAP « ? » over the touchable « और विकल्प » (9 x 19 dp)
+#101 LAYOUT CONTRAST « ? » 1.98:1 (needs 4.5:1, 12 sp)
+#101 > touche 393 1077
+#101 DOIGT padlive_share « शेयर करो »
+#102 ROUTE dialogue:perf_share | MODE simple | EMPREINTE 29dd1d82d6 | project=p-b01e6e6c no tuto
+#102 SON Son : rien ne joue.
+#102 > fin
+#102 BENCH-VERDICT ok where=seat.fin
+#102 FIN : fin

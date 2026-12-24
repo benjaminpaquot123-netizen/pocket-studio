@@ -1,0 +1,4 @@
+Écran 32 (540x1170)
+texte « Parte in loop » @ 144,474
+texte « La parte attuale gira in loop mentre regoli: senti subito ciò che cambi. “■ Ferma” interrompe il loop. » @ 270,567
+texte « Capito » @ 452,684

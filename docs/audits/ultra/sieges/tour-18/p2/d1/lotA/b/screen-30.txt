@@ -1,0 +1,44 @@
+Écran 30 (616x1371)
+icône (dossier ouvert) ✓ « Pop Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 116  Tempo » @ 83,114
+icône « Pre-estribillo compás 16/100 » ▾ @ 272,114
+bouton « ? » @ 571,114
+titre « MIS PISTAS » @ 125,204
+texte « Toca el nombre de una pista para cambiar su sonido; ▶ para escucharla sola. » @ 308,261
+bouton « Batería Cambiar el sonido » › @ 233,342
+bouton ▶ @ 463,342
+icône (curseurs) @ 538,342
+bouton « Bajo Cambiar el sonido » › @ 233,452
+bouton ▶ @ 463,452
+icône (curseurs) @ 538,452
+bouton « Pad Cambiar el sonido » › @ 233,562
+bouton ▶ @ 463,562
+icône (curseurs) @ 538,562
+bouton « Lead Cambiar el sonido » › @ 233,672
+bouton ▶ @ 463,672
+icône (curseurs) @ 538,672
+bouton « Riser Cambiar el sonido » › @ 233,782
+bouton ▶ @ 463,782
+icône (curseurs) @ 538,782
+titre « LA CANCIÓN » @ 152,911
+bouton « ? » @ 240,911
+texte « Toca una parte para ajustar su duración; ▶ la toca justo después de la actual. » @ 308,972
+texte « Plan: Intro → Estrofa → Pre-estribillo → Estribillo → Post-estribillo → Estrofa → Pre-estribillo → Estribillo 3 → Puente → Estribillo → Fin » [coupé] @ 308,1029
+bouton (boussole) « Guía  · Cambia un sonido 26 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+image ↷ @ 187,1145
+bouton ■ « la canción » @ 302,1155
+texte « 116 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

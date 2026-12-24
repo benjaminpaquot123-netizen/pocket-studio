@@ -1,0 +1,31 @@
+Écran 55 (588x1278)
+dessin @ 294,36
+bouton (barres de son) « Virada no fim » @ 156,111
+bouton ❚❚ « Break depois · 4 comp. » @ 432,111
+bouton ❚❚ « Break depois · 8 comp. » @ 156,208
+bouton (courbe qui monte) « Subida antes · 4 comp. » [désactivé] @ 432,208
+bouton (courbe qui monte) « Subida antes · 8 comp. » [désactivé] @ 156,307
+bouton (haut-parleur et ondes) « Fade-in » @ 432,307
+bouton (haut-parleur et une onde) « Fade-out » @ 156,406
+bouton (drapeau) « Adicionar um final » @ 432,406
+bouton + « Adicionar uma estrofe » @ 156,505
+texte « Energia: 3 » @ 75,577
+bouton « 1 · pads » @ 87,643
+bouton « 2 · + baixo » @ 238,643
+bouton « 3 · + bateria » [sélectionné] @ 410,643
+bouton « 4 · no máximo » @ 121,724
+texte « Duração » @ 67,790
+champ « compassos » contenu « 2 » @ 364,869
+icône ✕ @ 411,876
+icône − @ 60,869
+icône + @ 141,869
+texte « ×2 » @ 229,869
+texte « OK » [désactivé] @ 499,869
+texte « Parte » @ 50,948
+icône (crayon) « Renomear » @ 111,1014
+icône ↑ « Subir » [désactivé] @ 266,1014
+icône ↓ « Descer » @ 406,1014
+icône (deux feuilles) « Duplicar » @ 102,1086
+icône + « Inserir depois » @ 293,1086
+icône (poubelle) « Tirar » @ 464,1086
+bouton (curseurs) « O que toca » › @ 294,1179

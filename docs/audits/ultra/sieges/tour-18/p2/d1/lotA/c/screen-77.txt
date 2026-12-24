@@ -1,0 +1,84 @@
+Écran 77 (588x1278)
+icône ← @ 42,42
+bouton ▶ @ 209,42
+texte « 124 टेम्पो » @ 312,42
+texte « ■ रुका हुआ » @ 434,42
+texte « REC » @ 540,42
+titre « ब्लॉक्स » @ 125,42
+bouton « ? » @ 543,126
+icône − @ 449,213
+icône + @ 540,213
+texte « खाने » @ 387,213
+texte « 8 » @ 494,213
+bouton « यहाँ लॉन्च करो 1 बार » @ 140,213
+bouton « ? » @ 291,213
+texte « ड्रम्स » @ 155,284
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 155,339
+texte « Acid 303 » @ 276,284
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 276,339
+texte « सिंथ » @ 397,284
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 397,339
+texte « ऑडियो 1 » @ 518,284
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 518,339
+bouton « ? » @ 51,318
+bouton « A » @ 51,417
+dessin @ 155,417
+dessin « Acid 303 · A · खाली » @ 276,417
+dessin @ 397,417
+dessin « ऑडियो 1 · A · तैयार » @ 518,417
+bouton « B » @ 51,486
+dessin @ 155,486
+dessin « Acid 303 · B · खाली » @ 276,486
+dessin @ 397,486
+dessin « ऑडियो 1 · B · खाली » @ 518,486
+bouton « C » @ 51,555
+dessin @ 155,555
+dessin « Acid 303 · C · खाली » @ 276,555
+dessin @ 397,555
+dessin « ऑडियो 1 · C · खाली » @ 518,555
+bouton « D » @ 51,624
+dessin @ 155,624
+dessin « Acid 303 · D · खाली » @ 276,624
+dessin @ 397,624
+dessin « ऑडियो 1 · D · खाली » @ 518,624
+bouton « E » @ 51,693
+dessin @ 155,693
+dessin « Acid 303 · E · खाली » @ 276,693
+dessin @ 397,693
+dessin « ऑडियो 1 · E · खाली » @ 518,693
+bouton « F » @ 51,762
+dessin @ 155,762
+dessin « Acid 303 · F · खाली » @ 276,762
+dessin @ 397,762
+dessin « ऑडियो 1 · F · खाली » @ 518,762
+bouton « G » @ 51,831
+dessin @ 155,831
+dessin « Acid 303 · G · खाली » @ 276,831
+dessin @ 397,831
+dessin « ऑडियो 1 · G · खाली » @ 518,831
+bouton « H » [coupé] @ 51,885
+dessin [coupé] @ 155,885
+dessin « Acid 303 · H · खाली » [coupé] @ 276,885
+dessin [coupé] @ 397,885
+dessin « ऑडियो 1 · H · खाली » [coupé] @ 518,885
+bouton « ■ सब » @ 51,945
+bouton « ■ » @ 155,945
+bouton « ■ » @ 276,945
+bouton « ■ » @ 397,945
+bouton « ■ » @ 518,945
+icône (quatre carrés) « ब्लॉक्स » [sélectionné] @ 61,1044
+icône (neuf points) « पैड्स » @ 142,1044
+icône (étincelles) « इफ़ेक्ट्स » @ 223,1044
+icône ♪ « नोट्स » @ 303,1044
+icône (barres de son) « Acid 303 » @ 383,1044
+icône (quatre coins) @ 459,1044
+icône ⌃ @ 531,1044
+onglet (lignes et note) « मेरा गाना » @ 54,1158
+onglet (quatre carrés) « रिदम » @ 174,1158
+onglet (touches de piano) « कीबोर्ड » @ 294,1158
+onglet (curseurs) « मिक्स » @ 414,1158
+onglet (trois points reliés) « शेयर करो » @ 534,1158
+texte « … » @ 358,1248
+texte « ✎  नोट करो » @ 455,1248
+texte « ⋯ » @ 540,1248
+texte « प्रतिक्रिया मोड » @ 161,1248

@@ -1,0 +1,20 @@
+Écran 5 (540x1170)
+texte « Fammi un brano » @ 152,35
+icône ✕ @ 498,48
+texte « Passo 1: scegli uno stile » @ 132,69
+bouton « Cambia » @ 440,120
+texte « Questo brano sarà in modalità Semplice. » @ 191,120
+bouton « Drum & bass Bass music · 174 BPM Una batteria velocissima che rulla, su un basso enorme che rimbomba: la musica dei club londinesi, a 174 BPM. Per farti un'idea: Chase & Status x Bou – Baddadan (2023) » [coupé] @ 270,210
+icône ▶ [coupé] @ 57,172
+bouton « Jump up DnB Bass music · 174 BPM La drum & bass dei grandi dancefloor: un basso grasso che ringhia come nel dubstep, su una batteria veloce a 174 BPM. Per farti un'idea: Chase & Status x Bou – Baddadan (2023) » @ 270,351
+icône ▶ @ 57,321
+bouton « Dubstep Bass music · 140 BPM Un basso che fa “wob wob” su un ritmo pesante che sembra suonato al rallentatore: il dubstep originale, nato a Londra verso il 2005, più cupo e più lento di quello di Skrillex. Per farti un'idea: Skrillex – Scary Monsters and Nice Sprites (2010) » @ 270,513
+icône ▶ @ 57,483
+bouton « Liquid DnB Bass music · 174 BPM La drum & bass morbida e calda: lo stesso ritmo veloce, ma con accordi jazzy al piano elettrico e un basso rotondo. Per farti un'idea: Netsky – Memory Lane (2010) » @ 270,675
+icône ▶ @ 57,645
+bouton « Neurofunk Bass music · 174 BPM La drum & bass più cupa, stile fantascienza: una batteria secca come una macchina e un basso che ruggisce e si contorce senza sosta. Per farti un'idea: Noisia – Stigma (2010) » @ 270,837
+icône ▶ @ 57,807
+bouton « Jungle Bass music · 165 BPM L'antenato della drum & bass, a metà anni '90: una batteria tagliata da vecchi dischi funk, velocissima, su un basso profondo che viene dal reggae. Per farti un'idea: M-Beat feat. General Levy – Incredible (1994) » @ 270,999
+icône ▶ @ 57,969
+bouton « Riddim Bass music · 140 BPM Il dubstep ridotto all'essenziale: un basso che ringhia come un robot ripete la stessa piccola frase, tra i silenzi. La batteria colpisce a metà velocità: la senti due volte più lenta del suo tempo. Per farti un'idea: Marshmello & Svdden Death – Sell Out (2019) » [coupé] @ 270,1128
+icône ▶ @ 57,1131

@@ -1,0 +1,41 @@
+Écran 10 (616x1371)
+icône (dossier ouvert) ✓ « Demo · Acid house Guardado » @ 182,42
+bouton « Simple » @ 406,42
+icône ● @ 494,42
+bouton ▶ « esta parte » @ 568,42
+bouton « 126  Tempo » @ 83,114
+icône « A compás 1/7 » ▾ @ 251,114
+bouton « ? » @ 571,114
+titre « MIS PISTAS » @ 125,204
+texte « Toca el nombre de una pista para cambiar su sonido; ▶ para escucharla sola. » @ 308,261
+bouton « Batería Cambiar el sonido » › @ 233,342
+bouton ▶ @ 463,342
+icône (curseurs) @ 538,342
+bouton « Acid 303 Cambiar el sonido » › @ 233,452
+bouton ▶ @ 463,452
+icône (curseurs) @ 538,452
+bouton « Sinte Cambiar el sonido » › @ 233,562
+bouton ▶ @ 463,562
+icône (curseurs) @ 538,562
+titre « LA CANCIÓN » @ 152,691
+bouton « ? » @ 240,691
+texte « Toca una parte para ajustar su duración; ▶ la toca justo después de la actual. » @ 308,752
+texte « Plan: A → B → A → B » @ 145,806
+texte « 0:00 / 0:13 » @ 223,849
+texte « comp. 1.3 / 7 » @ 489,849
+bouton « Acordes de la canción A, B Do Toca para cambiar los acordes de toda la canción. » [coupé] @ 308,979
+bouton (boussole) « Guía  · Añade una melodía 31 % » ⌃ [état « plegado »] @ 308,1083
+icône ↶ « Deshacer » [désactivé] @ 76,1155
+image ↷ @ 187,1145
+bouton ■ « la canción » @ 302,1155
+texte « 126 Tempo » @ 423,1155
+icône ⋮ « Más » @ 541,1155
+onglet (lignes et note) « Mi canción » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Ritmo » @ 181,1251
+onglet (touches de piano) « Teclado » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Compartir » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

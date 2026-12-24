@@ -1,0 +1,6 @@
+Écran 111 (540x1170)
+texte « Sur quel pad ? » @ 159,420
+texte « Déjà sur le pad 1 : « Voix · Phrase 2 ». » @ 221,483
+bouton « Mettre sur le suivant libre » @ 270,546
+bouton « Remplacer » @ 270,630
+texte « Annuler » @ 445,738

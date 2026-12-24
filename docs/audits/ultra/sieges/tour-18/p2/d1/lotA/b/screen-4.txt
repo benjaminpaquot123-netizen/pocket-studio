@@ -1,0 +1,13 @@
+Écran 4 (616x1371)
+bouton (casque) « Escuchar una demo Una canción ya hecha, para descubrir lo que se puede hacer. » [coupé] @ 308,69
+bouton + « Empezar de cero Aún sin notas: una batería y un sintetizador esperan las tuyas. » @ 308,240
+bouton (tête qui parle) « Extraer la voz de una canción Elige una canción del dispositivo: la app la separa en batería, bajo, voz y el resto. » @ 308,441
+bouton (grille de pads) « Pad Live NUEVO Pads listos para tocar, tus sonidos, efectos live. Suena enseguida. » → @ 308,634
+bouton (micro) « Grabar mi voz o mi guitarra El micro graba sobre tu música, justo a ritmo. Una estrofa entera de una vez, sin construir la canción antes. » @ 308,843
+bouton ★ ★ ★ « Retos Escucha un ritmo, repítelo en los pads: gana estrellas. » → @ 308,1051
+texte « Más tarde: ver el ritmo inicial » @ 308,1182
+texte « En la app, la visita rápida sigue en ⋮ › Ayuda. » @ 308,1255
+texte « ●  REC » @ 388,1341
+texte « ✎  Anotar » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modo comentarios » @ 176,1341

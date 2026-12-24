@@ -1,0 +1,45 @@
+Écran 69 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ■ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône (flèches en boucle) « Drop 2 in loop 4/8 » ▾ @ 244,114
+bouton (flèches en boucle) « Loop » [allumé, état « attivo »] @ 392,114
+bouton « ? » @ 495,114
+bouton « ■ Ferma » [sélectionné] @ 331,192
+texte « Mix » @ 48,193
+texte «  · Jungle » @ 121,193
+bouton « ? » @ 185,192
+bouton « ? » @ 453,192
+bouton « ↺ Riporta tutto alla normalità » @ 191,273
+texte « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » @ 273,378
+curseur [coupé, état « Normale », à 80 %, poignée @ 22,570] @ 22,637
+texte « Riser » @ 102,486
+curseur [coupé, état « Normale », à 80 %, poignée @ 102,570] @ 102,637
+texte « Sub drop » @ 225,486
+curseur [coupé, état « Normale », à 80 %, poignée @ 225,570] @ 225,637
+texte « Melodia » @ 348,486
+curseur [coupé, état « Normale », à 80 %, poignée @ 348,570] @ 348,637
+texte « Uscita » [coupé] @ 463,486
+curseur [coupé, état « +5 », à 95 %, poignée @ 454,536] @ 454,637
+bouton › [coupé] @ 498,718
+bouton « ↓ Più in basso » @ 416,792
+bouton (boussole) « Guida  · Arrangia le parti 30 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+image ↷ @ 164,944
+bouton ▶ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+bouton ✓ @ 270,42
+texte « Annulla » @ 458,42
+texte « Volumi riportati all'inizio. » @ 234,42
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

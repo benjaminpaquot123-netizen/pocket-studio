@@ -1,0 +1,41 @@
+Écran 86 (540x1170)
+icône ← «  Mon morceau » @ 111,36
+texte « Remix » @ 252,36
+texte « Découper la chanson » @ 236,123
+bouton « ? » @ 416,123
+bouton ▶ @ 480,138
+icône ← @ 42,138
+texte « Ma chanson préférée · 0:40 » @ 215,180
+titre « MESURES 1 À 20 » @ 120,291
+texte « Pince pour zoomer » @ 424,291
+bouton « ↓ 64 autres » @ 418,309
+bouton ✂ « Attaques » ▾ @ 105,405
+bouton (aimant) « Au temps » ▾ @ 290,405
+icône ↶ @ 486,405
+bouton « ? » @ 408,405
+bouton « Voix » @ 72,483
+bouton « Batterie » [sélectionné] @ 208,483
+bouton « Basse » @ 353,483
+bouton « Reste » @ 78,555
+texte « 72 bouts rangés dans l'atelier » @ 183,660
+texte « Voir » @ 373,660
+texte « OK » @ 460,660
+texte « Coche des bouts pour les mettre sur un pad ou une piste. » @ 270,738
+bouton (quatre carrés) « Sur un pad » [désactivé] @ 110,825
+bouton (bandes empilées) « Dans le morceau » [désactivé] @ 270,832
+bouton (bandes) « Dans le Live » [désactivé] @ 430,825
+icône ↶ « Annuler » @ 46,954
+image ↷ @ 126,944
+bouton ▶ « le morceau » @ 216,954
+texte « 120 Tempo » @ 314,954
+icône ⋮ « Plus » @ 402,954
+icône (boussole) « Guide 5 % » [état « replié »] @ 488,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

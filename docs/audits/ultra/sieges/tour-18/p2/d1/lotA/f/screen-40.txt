@@ -1,0 +1,47 @@
+Écran 40 (540x1170)
+icône (dossier ouvert) ✓ « Jungle Salvato » @ 136,42
+bouton « Semplice » @ 315,42
+icône ● @ 404,42
+bouton ▶ « questa parte » @ 485,42
+bouton « 165  Tempo » @ 83,114
+icône « Drop 2 battuta 78/224 » ▾ @ 267,114
+bouton « ? » @ 495,114
+texte « Tocca a te: alza ciò che deve sentirsi, abbassa ciò che disturba. Tocca ▶ per ascoltare una traccia da sola. » [coupé] @ 273,157
+bouton « Batteria ▸ » [état « chiuso »] @ 84,234
+curseur [état « Normale », à 80 %, poignée @ 84,328] @ 84,411
+texte « Normale » @ 84,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 55,626
+bouton ▶ @ 109,618
+bouton › « Mostra i suoi suoni » [état « chiuso »] @ 84,711
+texte « Acid 303 » @ 216,234
+curseur [état « Normale », à 80 %, poignée @ 216,328] @ 216,411
+texte « Normale » @ 216,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 190,626
+bouton ▶ @ 241,618
+texte « Basso » @ 339,234
+curseur [état « Normale », à 80 %, poignée @ 339,328] @ 339,411
+texte « Normale » @ 339,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 313,626
+bouton ▶ @ 364,618
+texte « Pad » [coupé] @ 459,234
+curseur [coupé, état « Normale », à 80 %, poignée @ 444,328] @ 444,411
+texte « Normale » [coupé] @ 449,568
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 436,626
+bouton ▶ [coupé] @ 469,618
+bouton › @ 498,477
+texte « Nessun consiglio per ora: fidati delle orecchie. » @ 263,804
+bouton (boussole) « Guida  · Cambia un suono 26 % » ⌃ [état « chiuso »] @ 270,882
+icône ↶ « Annulla » @ 64,954
+image ↷ @ 164,944
+bouton ■ « il brano » @ 264,954
+texte « 165 Tempo » @ 370,954
+icône ⋮ « Altro » @ 476,954
+onglet (lignes et note) « Il mio brano » @ 49,1050
+onglet (quatre carrés) « Ritmo » @ 160,1050
+onglet (touches de piano) « Tastiera » @ 271,1050
+onglet (curseurs) « Mix » [sélectionné] @ 381,1050
+onglet (trois points reliés) « Condividi » @ 491,1050
+texte « … » @ 312,1140
+texte « ✎  Annota » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Modalità feedback » @ 138,1140

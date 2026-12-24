@@ -25,6 +25,9 @@ import com.pocketstudio.model.tuto.TutoProgress
 import com.pocketstudio.model.tuto.TutoStep
 import com.pocketstudio.model.tuto.TutoTarget
 import kotlinx.coroutines.CoroutineDispatcher
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -60,6 +63,17 @@ class PrefsTutoStore(context: Context) : TutoStore {
     override fun save(projectId: String, progress: TutoProgress?) {
         prefs.edit().apply { if (progress == null) remove(projectId) else putString(projectId, progress.encode()) }.apply()
     }
+}
+
+/** C18T-N11: what « Suivant » said of a step left undone ([said], as it was said), and what its 303 line had to [fix]. */
+data class TutoSoon(val said: String, val fix: TutoChecks.AcidFix? = null)
+
+/**
+ * Lot C18T-N11: what the 303's « Écris-moi une ligne » writes while the tutorial asks for a line not there yet (that
+ * line, one « Annuler »); null: the button invents one, as everywhere else.
+ */
+object TutoAcidLine {
+    var write by mutableStateOf<(() -> Unit)?>(null)
 }
 
 /** Tests: the player of the examples in place of the engine's (Robolectric has no engine). */
@@ -176,6 +190,8 @@ data class TutoUi(
     val shown: String? = null,
     /** REP-TUTO-1, T12-12: [already], and it was the user's own work on the step (« Tu as déjà fait cette étape »), not what the song held. */
     val byUser: Boolean = false,
+    /** C18T-N11: the warning [made] says when « Suivant » came too soon ([tooSoon]), whatever the language since. */
+    val soon: TutoSoon? = null,
 ) {
     val current: TutoStep get() = chapters[chapter].steps[step]
     val total: Int get() = chapters.sumOf { it.steps.size }
@@ -188,7 +204,7 @@ data class TutoUi(
     fun settled(s: TutoStep): Boolean = progress.settled(s, chapters.firstOrNull { s in it.steps })
 
     /** C18T-53, V1-255: what is said is « Suivant » touched too soon: its warning comes before the cells to touch. */
-    val tooSoon: Boolean get() = made?.endsWith(com.pocketstudio.model.i18n.tr(TutoController.NEXT_AGAIN)) == true
+    val tooSoon: Boolean get() = made != null && made == soon?.said
 
     /** C18T-53, V1-255: what is said, that warning gone (the user is back on the step: its instruction shows again). */
     internal val saidOnStep: String? get() = made.takeUnless { tooSoon }
@@ -492,7 +508,9 @@ class TutoController(
         if (by > 0 && at < flat.lastIndex && skipSaid != u.current.id && !u.current.manual && !u.current.listening && u.current.id !in u.progress.done) {
             skipSaid = u.current.id
             warnedAt = project.value
-            _ui.value = u.copy(made = skipText(u.current), open = true, bravo = false)
+            val fix = if (u.current.check == "notes:acid") target?.let { t -> TutoChecks.acidToFix(project.value, t) } else null
+            val soon = TutoSoon(skipText(u.current, fix), fix)
+            _ui.value = u.copy(made = soon.said, soon = soon, open = true, bravo = false)
             return
         }
         // « Suivant » on the last step: the end (what is left to do, or « Bravo »), never back to the start.
@@ -710,13 +728,6 @@ class TutoController(
     private fun noEndingFor(s: TutoStep, p: Project): Boolean =
         s.check.startsWith("song:") && p.allScenes.none { it?.label?.trim() in TutoTarget.ENDINGS }
 
-    /** What « Suivant » says on a step left undone: what the song will miss ([TutoStep.skip]), and that a second touch goes on. */
-    private fun skipText(s: TutoStep): String =
-        // Lot L01, SONS-05: a 303 line written, not the one asked: what to fix, never « Sans 303 ».
-        ((if (s.check == "notes:acid") target?.let { t -> TutoChecks.acidToFix(project.value, t) }?.let(::acidFixText) else null)
-            ?: if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) + " " +
-            com.pocketstudio.model.i18n.tr(NEXT_AGAIN)
-
     /**
      * « Partie « Intro » créée (copie du Groove) : sans Kick, Basse. » from the part just made in [after] by [step].
      * Testers (lot « tuto 5 »): the Drop 2's bass, the user's to write, is not said gone (« sans Basse » read as
@@ -907,8 +918,8 @@ class TutoController(
     /**
      * « Montre-moi »: the screen of the step, then its target put in a cell or a note at a time
      * (each heard), « Voilà ce qu'il fallait faire — à toi maintenant ! », then it fades and the
-     * project is as it was: the step stays to do, nothing is kept in « Annuler ». False when the
-     * step has none.
+     * project is as it was: the step stays to do, nothing is kept in « Annuler ». A 303 line stays (C18T-N11).
+     * False when the step has none.
      */
     fun showMe(): Boolean {
         val u = _ui.value ?: return false
@@ -927,6 +938,7 @@ class TutoController(
         demoEnded = null
         demoJob = own.launch {
             var restored = false
+            var kept = false
             try {
                 // F034: a part still to make comes as a button of « Ajouter : »: the finger there, not on the view switch.
                 // Not the part whose notes the demonstration writes (the Drop 2's bass): its first frame opens the notes.
@@ -947,6 +959,15 @@ class TutoController(
                     if (i == 0) goFor(step, frame, spot = false)?.takeIf { it.notes != null }?.let { _goes.tryEmit(it) }
                     demo.sounds[i]?.let(demoSound)
                     delay(each)
+                }
+                // C18T-N11: the 303's line (13 notes with their accents and slides) stays as shown, in one « Annuler », and
+                // ticks the step: taken away, the words « « Montre-moi » y écrit la ligne » were not true.
+                if (step.check == "notes:acid") {
+                    demoShow(null)
+                    restored = true
+                    kept = true
+                    edit { TutoChecks.show(step, this, t, u.progress.level) ?: this }
+                    return@launch
                 }
                 _ui.value = _ui.value?.copy(demo = TutoDemoPhase.HOLDING, gesture = 0, gestureCell = null, gestureDrag = null)
                 delay(holdMs)
@@ -976,7 +997,7 @@ class TutoController(
                 if (_ui.value?.current?.id == step.id && demoJob === coroutineContext[Job]) demoEnded = step.id to now()
                 // CMA-70: handed over (the whole demonstration seen): its folded line keeps « Je le fais ».
                 // C18T-53, V1-199: a tempo is no cell to touch: what is handed over is said (« règle-le »), until it is set.
-                if (restored && _ui.value?.current?.id == step.id)
+                if (restored && !kept && _ui.value?.current?.id == step.id)
                     _ui.value = _ui.value?.let { ui -> ui.copy(shown = step.id, handed = step.id.takeIf { step.check == "tempo" }) }
                 if (demoJob === coroutineContext[Job]) demoJob = null
                 look()
@@ -1049,16 +1070,31 @@ class TutoController(
      */
     fun toErase(p: Project): Map<Int, Set<Int>>? = _ui.value?.let { TutoPlay.toErase(it.current, p, target, it.need) }
 
-    /** The 303 steps the current step shows dotted ([TutoChecks.acidWanted]), by index; null when none. */
     /** Tour 11, B1: the notes written beside the step's dotted ones that keep it undone, by track; null: none. */
     fun strays(p: Project): Pair<Int, List<com.pocketstudio.model.Note>>? {
         val u = _ui.value ?: return null
         return target?.let { com.pocketstudio.model.tuto.TutoChecks.strays(u.current, p, it) }
     }
 
+    /**
+     * The 303 steps the current step shows dotted ([TutoChecks.acidWanted]), by index; null when none. C18T-N11: and
+     * what « Écris-moi une ligne » writes while the line asked is not there ([TutoAcidLine]).
+     */
     fun acidHints(p: Project): Map<Int, com.pocketstudio.model.AcidStep>? {
-        val u = _ui.value ?: return null
-        return target?.let { TutoPlay.acid(u.current, p, it) }
+        val u = _ui.value
+        val t = target
+        TutoAcidLine.write = if (u == null || t == null || u.current.check != "notes:acid" || TutoPlay.done(u.current, p, t, null)) null else ::writeAcid
+        return if (u == null || t == null) null else TutoPlay.acid(u.current, p, t)
+    }
+
+    /** C18T-N11: the 303 line the current step asks for, written at once (one « Annuler »): the step ticks. */
+    private fun writeAcid() {
+        val u = _ui.value ?: return
+        val t = target ?: return
+        if (u.current.check != "notes:acid") return
+        endDemoNow()
+        edit { TutoChecks.show(u.current, this, t, u.progress.level) ?: this }
+        look()
     }
 
     /** The dotted notes of a melodic step on its track ([TutoChecks.ghostNotes]), null when none. */
@@ -1223,6 +1259,7 @@ class TutoController(
             need = need, partEmpty = TutoPlay.emptyPart(project.value, need), firstPart = need != null || (same && kept!!.firstPart),
             demo = if (same) kept!!.demo else null, demoCells = if (same) kept!!.demoCells else null, fade = if (same) kept!!.fade else 0f,
             atEnd = atEnd || (same && kept!!.atEnd), made = if (same) kept!!.made.takeUnless { kept.tooSoon && kept.progress.level != saved.level } else null,
+            soon = if (same) kept!!.soon else null,
             // N20: a step reached done (ticked earlier, by the project or by the user) is said « Déjà fait ».
             already = if (same) kept!!.already else step.id in saved.done,
             note = noteFor(step, project.value), tooMany = tooManyFor(step, project.value), noEnding = noEndingFor(step, project.value),
@@ -1316,7 +1353,11 @@ class TutoController(
         // The answer is about the step, the progress and the project it began on: one of them moved, it counts no more.
         if (now.progress != u.progress || target !== t || project.value.let { it !== p && it != p }) return false
         // C18T-53, V1-255: the song changed since « Suivant » too soon: the user is on the step again, its instruction back.
-        if (now.tooSoon && warnedAt.let { it !== p && it != p }) _ui.value = now.copy(made = null)
+        // C18T-N11: worked on since, it is warned of again before it is left.
+        if (now.tooSoon && warnedAt.let { it !== p && it != p }) {
+            _ui.value = now.copy(made = null)
+            skipSaid = null
+        }
         // Tour 9, F043 (t9-43): the track the step asks for, made from « + Piste » (not its button): shown, its notes
         // on screen, as the step's own button does (the screen stayed on the drums).
         val tracks = rolesOf(p)
@@ -1467,6 +1508,14 @@ class TutoController(
             }
         }
 
+        /**
+         * What « Suivant » says on a step left undone: what the song will miss ([TutoStep.skip]), and that a second touch goes on.
+         * Lot L01, SONS-05: a 303 line written, not the one asked: what to fix ([fix]), never « Sans 303 ».
+         */
+        internal fun skipText(s: TutoStep, fix: TutoChecks.AcidFix?): String =
+            (fix?.let(::acidFixText) ?: if (s.skip.isNotEmpty()) tutoText(s.skip) else com.pocketstudio.model.i18n.tr("Cette étape n'est pas encore faite.")) +
+                " " + com.pocketstudio.model.i18n.tr(NEXT_AGAIN)
+
         /** The end of what « Suivant » says on a step left undone ([skipText], [TutoUi.tooSoon]). */
         internal const val NEXT_AGAIN = "Touche encore « Suivant » pour la passer quand même."
 
@@ -1517,7 +1566,8 @@ class TutoController(
 
         /** [TutoUi.made] as shown, with the cells [SOFT_CELLS_LEFT] names. */
         fun shownMade(ui: TutoUi): String? =
-            if (ui.made == ROLLS_LEFT) rollsText(ui)
+            if (ui.tooSoon) skipText(ui.current, ui.soon?.fix)
+            else if (ui.made == ROLLS_LEFT) rollsText(ui)
             else if (ui.made == SOFT_CELLS_LEFT) com.pocketstudio.model.i18n.tr(if (ui.softCells.size > 1) SOFT_CELLS_ALL else SOFT_CELLS_LEFT, cellsText(ui.softCells, ui.softPerBar)) else shownMade(ui.made)
 
         /** [cells] (loop cells from 0) as the grid numbers them: from 1 in each bar, the bar said when past the first. */

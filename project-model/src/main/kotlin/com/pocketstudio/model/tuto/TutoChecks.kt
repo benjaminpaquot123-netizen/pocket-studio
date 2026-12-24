@@ -36,6 +36,7 @@ import com.pocketstudio.model.firstEmptyScene
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.renameScene
+import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.track
 import com.pocketstudio.model.withFx
@@ -1657,7 +1658,10 @@ object TutoChecks {
     fun extraFirstParts(step: TutoStep, p: Project): List<String> {
         val named = specFor(p, step.song)
         val first = named.indexOfFirst { it != null }
-        return if (first <= 0) emptyList() else runs(p).take(first).map { p.allScenes.getOrNull(it.scene)?.label.orEmpty().trim() }.filter { it.isNotEmpty() }
+        return if (first <= 0) emptyList() else runs(p).take(first).map { r ->
+            // C18T-N11: a part without a name is named as the « Morceau » shows it (its letter): it was said nowhere, the step ticked.
+            p.allScenes.getOrNull(r.scene)?.label.orEmpty().trim().ifEmpty { p.sceneTitle(r.scene) }
+        }
     }
 
     /** The parts [step]'s order asks for, and the user's song's parts it names, in order (the others left out): (wanted, have). */

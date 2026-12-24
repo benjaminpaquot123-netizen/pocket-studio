@@ -115,7 +115,7 @@ class C18tN11AcidTest {
             await("$style $level: the demonstration over") { c.ui.value?.demo == null }
             idle(500)
             assertTrue("$style $level: the notes shown stay", TutoChecks.done(step, flow.value, TutoTarget.of(style)!!))
-            assertTrue("$style $level: the step is ticked", step.id in c.ui.value!!.progress.done)
+            await("$style $level: the step ticked") { step.id in c.ui.value!!.progress.done }
             assertEquals("$style $level: one « Annuler »", 1, edits)
         }
     }

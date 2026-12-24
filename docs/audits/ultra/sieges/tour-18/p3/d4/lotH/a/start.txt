@@ -1,0 +1,8 @@
+lang=ja
+device=phoneLand
+font=100
+mode=pro
+gestes.max=120
+mission=projet-vide
+timeout.minutes=30
+niveau=2

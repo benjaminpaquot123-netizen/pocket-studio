@@ -450,3 +450,11 @@ filtre: c18t 44 *TempoSheet*Test
 filtre: c18t 44 *HomeScreensSay*Test
 filtre: c18t 44 *VersionUniqueTest
 filtre: c18t 44 *MenuTest1215Test
+correction: 3a607da81a6f25fb7c6abefc13813d549b4048f9 ROUGES-50 (421e911da7) : dans les notes du Live, les touches gardent leur hauteur dans un panneau bas (lot 04)
+correction: 66f9060a3b87541c172b4c53c412f6829271ac8f ROUGES-50 (79b62cb58d) : « Kit ▾ » marque un pack au nom long, coupé après un mot entier (lot 65)
+correction: 03d9817f504afefd25ce1aeae0934abfb5fd8112 ROUGES-50 (104930e742) : limites de la coupe et mesures du fondu passent par la règle du pluriel, formes polonaises et arabes ajoutées (lots 09 et 25)
+correction: 3296fd443fb2210b0f1b97ce228742faef3a60ad ROUGES-50 (4063908fe8) : test seul, le fondu après la mesure 256 suit C18T-69
+correction: 4940ddc3e7271a2c7cbc6c4c9b2b785a6a6f5d04 ROUGES-50 (0334c33e09) : test seul, la pastille de l'étagère lit « Pad 5 du Live » (C18T-55)
+correction: dc30b97ee2cb864b24b97baa5c3647b62e0ee7d2 ROUGES-50 (a92b24993e) : le haut-parleur barré d'un pad coupé vient du MuteSolo partagé (lot 66)
+correction: f4662768220d08cf1ffce17ba22b4eab3e59582f ROUGES-50 (132af54a50) : le numéro d'un pad du Live n'est plus lu comme un compte (lot 03)
+correction: 9c169a904b91e607afc18a4dc85cdcb218b10ec1 purge des traductions orphelines laissées par les lots du paquet (purge-orphans.py, prévue par la fiche)

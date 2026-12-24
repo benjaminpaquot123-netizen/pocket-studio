@@ -352,3 +352,5 @@ Aucun rapport n'a été refusé pour une ligne « chemin: ».
 - Erreur à moi : mes essais « paire par paire » acceptaient 11 contre 82, que le vrai contrôle refuse. La ligne « aucun refus » plus haut ne vaut donc rien ; remesuré avec toutes les branches ouvertes présentes.
 - **Wagons décrochés : 50, 74, 78 et 43**, en plus de 53, 22, 45 et 81. 74 : encore un grave (« Refaire » allonge la boucle d'un pas) ; 78 et 43 changent `RhythmViewModel.kt` comme lui. Décision du chef.
 - Répétition de la réunion réduite (68 69 33 11 n2 44, les sept réparations de ROUGES-50, la purge) : aucun conflit, 206 clés orphelines retirées, tout compile, `:project-model:test` vert. Une répétition seulement.
+- Porte 37 : 69 et 33 entrés (354f63e740). Porte 38 : 11 entré (b89c0b7b4a). Porte 39 : n2 et 44 entrés (be04c03f2a). **58 lots entrés, plus aucun à attendre.**
+- Clôture : les sept commits de code de ROUGES-50 repris dans l'ordre, sans conflit, puis la purge (206 clés orphelines, 19 phrases ; `--check` à 0). Chacun a sa ligne « correction: » dans `portes/paquet-50.txt`.

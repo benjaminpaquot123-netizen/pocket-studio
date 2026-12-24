@@ -31,13 +31,18 @@ class C18t35TouchesTest {
 
     private val h = AppHarness(compose)
 
-    @After fun end() = h.finish()
+    @After fun end() {
+        org.robolectric.RuntimeEnvironment.setFontScale(1f)
+        h.finish()
+    }
 
     private val keyTag = SemanticsMatcher("a key") { n -> n.config.getOrNull(SemanticsProperties.TestTag)?.matches(Regex("key_\\d+")) == true }
 
     private fun y(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().let { it.positionInRoot.y / 2f to it.size.height / 2f }
 
-    private fun open(scale: Float): String {
+    /** [scale]: the app's own size (Réglages, 130 % at most); [font]: the phone's letters (200 % at most). */
+    private fun open(scale: Float, font: Float = 1f): String {
+        org.robolectric.RuntimeEnvironment.setFontScale(font)
         h.start(simple = true, scale = scale)
         compose.onNodeWithTag("tab_simple_Clavier").performClick()
         compose.waitForIdle()
@@ -48,22 +53,26 @@ class C18t35TouchesTest {
     }
 
     /** How far the first key goes, in dp, when the take starts, then when a first note is played. */
-    private fun moved(scale: Float): Float {
-        val key = open(scale)
+    private fun moved(scale: Float, font: Float = 1f): Float {
+        val key = open(scale, font)
         val before = y(key)
         val tabs = y("tab_simple_Clavier")
         compose.onNodeWithTag("record_start").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         val taking = h.vm.recording.value
         val during = y(key)
-        println("AIL10a $scale: $key $before -> $during taking $taking tabs $tabs record_stop ${compose.onAllNodesWithTag("record_stop", useUnmergedTree = true).fetchSemanticsNodes().size}")
+        println("AIL10a $scale x $font: $key $before -> $during taking $taking tabs $tabs record_stop ${compose.onAllNodesWithTag("record_stop", useUnmergedTree = true).fetchSemanticsNodes().size}")
         assertTrue("the take runs", taking)
         return maxOf(kotlin.math.abs(during.first - before.first), kotlin.math.abs(during.second - before.second))
     }
 
     @Test fun theKeysStayWhenTheTakeStartsInBigText() = assertEquals("dp the keys moved", 0f, moved(1.3f), 1f)
 
-    @Test fun theKeysStayWhenTheTakeStartsInHugeText() = assertEquals("dp the keys moved", 0f, moved(2f), 1f)
+    @Test fun theKeysStayWhenTheTakeStartsInHugeText() = assertEquals("dp the keys moved", 0f, moved(1f, 2f), 1f)
+
+    @Test fun theKeysStayWhenTheTakeStartsAt115() = assertEquals("dp the keys moved", 0f, moved(1.15f), 1f)
+
+    @Test fun theKeysStayWhenTheTakeStartsInTheLettersOf130() = assertEquals("dp the keys moved", 0f, moved(1f, 1.3f), 1f)
 
     @Test fun controlTheKeysStayWhenTheTakeStarts() = assertEquals("dp the keys moved", 0f, moved(1f), 1f)
 

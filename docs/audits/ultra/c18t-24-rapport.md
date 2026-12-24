@@ -1,0 +1,79 @@
+# Rapport du lot C18T-24 (correcteur)
+
+Branche `eq/c18t-24`, partie de 11f556b49 (tête finie du 76B). L'intégration du moment (9b03ff266) y est déjà contenue. État : « tenté », jamais « corrigé » (un testeur neuf doit le constater).
+Rouge : 40f977fe. Vert : b5da5df7. Choix : `docs/decisions/c18t-24.md`.
+
+| Défaut | État | Preuve (rouge avant, vert après) |
+|---|---|---|
+| C18-fichiers-28 | tenté | C18t24ProjetsTest#anUnreadableProjectStillOffersItsVersionOfBefore, #theMenuOfAnUnreadableProjectOffersItsVersionOfBefore, #theVersionOfBeforeOfAnUnreadableProjectBearsItsName |
+| C18-parcours-04 | tenté | C18t24ParcoursTest#theRemixOfTheVersionBeforeIsNotThrownAway ; C18t24ModelTest#theVersionOfBeforeCountsAmongThoseWhoPlayASong |
+| C18-fichiers-05 | tenté | C18t24ProjetsTest#aZipWithoutItsSeparatedSongSaysSo |
+| C18-fichiers-06 | tenté | C18t24ProjetsTest#aRemixImportedWithoutItsSongSaysSo |
+| C18-parcours-05 | tenté | C18t24ParcoursTest#aZipMadeFromShareSaysTheSoundItLacks |
+| C18-fichiers-25 | tenté | C18t24ProjetsTest#aNameTypedForAnAbandonedSongIsNotGivenToAnotherProject ; C18t24ParcoursTest#aNameTypedForASongNotMadeNeverNamesPadLive |
+| AIL-24 | tenté | C18t24LibraryTest#deletingAnInstrumentSaysWhatItsProjectsBecome |
+| AIL-33 | tenté | C18t24ModelTest#twoCopiesFromBeforeTheSessionHaveTwoNames, #copiesOfALongNameKeepTheirWords ; C18t24ProjetsTest#theSecondCopyOfBeforeTheSessionIsStillSaidAsOne |
+| AIL-35 | tenté | C18t24ModelTest#theSecondPieceIsShownWithoutItsSongToo, #aPieceOfASongWithALongNameIsShownWithoutIt, #theSecondPieceOfASongWithALongNameToo, #aSongWhoseNameEndsWithANumberKeepsThePiecesCount |
+| V1-150 (reste : l'assistant) | tenté | C18t24LibraryTest#aSoundTheAssistantPutsOnAPadIsSaidInTheInterfacesLanguage |
+
+`C18t24ModelTest#aRemixWithoutItsSongIsKnownWhenLeavingAndWhenArriving` a été ajouté avec le vert : il lit une fonction qui n'existait pas avant. C'est une couverture en plus, pas une preuve. Les `control…` étaient verts d'emblée : ce sont les témoins.
+
+## Déjà fait
+
+- Aucun des points pris n'était vert d'emblée.
+
+## Non pris
+
+- Détail, consigne du 24/12 : C18-fichiers-31, C18-remix-149, C18-parcours-08, V1-127, V1-153, C18-fichiers-30, C18-fichiers-02, C18-fichiers-26.
+- Détail, consigne du 24/12 : `ProjectCatalog.kt`, référence d'un projet dupliqué ou venu d'un .zip (laissé par N8).
+- C18-fichiers-02 semble déjà réglé dans le code de départ (`restoreOpening` appelle `ProjectModes.copy`) : lu, pas rejoué.
+- Aucune ligne n'est demandée dans un fichier interdit.
+
+## Tests changés
+
+- Aucun ancien test n'a changé.
+- `aZipMadeFromShareSaysTheSoundItLacks` (neuf) attendait 2,5 s fixes : vert seul, rouge une fois au milieu des anciens tests, car le .zip s'écrit en fond. Il attend maintenant la phrase, 15 s au plus.
+
+## Ce qui n'est pas vert
+
+- `I18nCatalogTest#noTranslationIsLeftUnused` : 17 clés sans emploi. Aucune ne vient de `c18t_24.json`, et ce lot ne retire aucun texte. À cause de lui seul, la garde transverse sort en code 1.
+- `C18t07CreationsTest#myVoiceWithTheListUnreadSinceBeforeHomeNeverGoesOverLive` : instable (annoncé tel). Vert au premier tour groupé, rouge au second (« not in time »), vert rejoué seul, avec le même code de l'appli.
+
+## Mesuré
+
+Sur le code de l'appli de b5da5df7 :
+- `:project-model:test` en entier : 1 rouge, ci-dessus.
+- Appli, `*C18t24*` et les anciens tests des fonctions touchées (ligne « tests: ») : verts, sauf l'instable ci-dessus.
+- `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts ; langues rouges (ci-dessus).
+- Regardés en entier, à 130 % sur 360 dp, en français : le menu d'un projet illisible, la carte d'une copie numérotée, « Supprimer le pack ? » d'un instrument, « C'est prêt » avec deux manques. Rien de coupé.
+- `scripts/bench/selftest.sh` : son résultat est dans la relecture.
+
+## Pas vérifié
+
+- Rien n'a été vu ni entendu sur un téléphone. Android limite un message bref à deux lignes sur les versions récentes : avec un son ET la chanson absents, la fin peut manquer dans ce message ; la fenêtre « C'est prêt » dit tout ensuite.
+- Les traductions neuves (deux phrases, 14 langues) n'ont pas été relues par un natif.
+
+tests: --tests '*.ZipSavedLinesTest' --tests '*.ZipSavedWindowTest' --tests '*.Tour5AppProofTest' --tests '*.ShareScreenshotTest' --tests '*.NewProjectNameTest' --tests '*.ZeroProjectsTest' --tests '*.ProjectsSafetyTest' --tests '*.RepAccueilNewSongTest' --tests '*.RepAccueilNameBackTest' --tests '*.RepBarresProjectsTest' --tests '*.AppRootZipSenderTest' --tests '*.C18tN4NameFieldTest' --tests '*.C18tN9NamesTest' --tests '*.MySoundZipTest' --tests '*.C18t62NotAZipTest' --tests '*.WeekInTheLifeTest' --tests '*.C18t32RetourAssistantTest' --tests '*.C18t07AssistantTest' --tests '*.C18t07CreationsTest' --tests '*.C18t07StockagePleinTest' --tests '*.C18t07CopiePendantPriseTest' --tests '*.Review3539AppTest' --tests '*.PadLayersTest' --tests '*.Dialog125DownloadedStyleSoundsTest' --tests '*.WizardRideTest' --tests '*.QuickCreateTest' --tests '*.C18tN10NomsTest' --tests '*.C18t24ProjetsTest' --tests '*.C18t24LibraryTest' --tests '*.C18t24ParcoursTest'
+
+fichiers: app/src/main/java/com/pocketstudio/app/export/SaveProjectZip.kt, app/src/main/java/com/pocketstudio/app/library/LibraryScreen.kt, app/src/main/java/com/pocketstudio/app/library/SoundLibraryViewModel.kt, app/src/main/java/com/pocketstudio/app/projects/ProjectsScreen.kt, app/src/main/java/com/pocketstudio/app/projects/ProjectsViewModel.kt, app/src/main/java/com/pocketstudio/app/remix/StemStore.kt, app/src/test/java/com/pocketstudio/app/journey/C18t24ParcoursTest.kt, app/src/test/java/com/pocketstudio/app/library/C18t24LibraryTest.kt, app/src/test/java/com/pocketstudio/app/projects/C18t24ProjetsTest.kt, project-model/src/main/kotlin/com/pocketstudio/model/MySounds.kt, project-model/src/main/kotlin/com/pocketstudio/model/ProjectCatalog.kt, project-model/src/main/resources/i18n/ar/c18t_24.json, project-model/src/main/resources/i18n/de/c18t_24.json, project-model/src/main/resources/i18n/en/c18t_24.json, project-model/src/main/resources/i18n/es/c18t_24.json, project-model/src/main/resources/i18n/hi/c18t_24.json, project-model/src/main/resources/i18n/id/c18t_24.json, project-model/src/main/resources/i18n/it/c18t_24.json, project-model/src/main/resources/i18n/ja/c18t_24.json, project-model/src/main/resources/i18n/ko/c18t_24.json, project-model/src/main/resources/i18n/nl/c18t_24.json, project-model/src/main/resources/i18n/pl/c18t_24.json, project-model/src/main/resources/i18n/pt-BR/c18t_24.json, project-model/src/main/resources/i18n/tr/c18t_24.json, project-model/src/main/resources/i18n/zh-CN/c18t_24.json, project-model/src/test/kotlin/com/pocketstudio/model/C18t24ModelTest.kt, docs/audits/ultra/c18t-24-rapport.md, docs/decisions/c18t-24.md
+
+chemin: Mes projets, menu d'un projet illisible | test: C18t24ProjetsTest#theMenuOfAnUnreadableProjectOffersItsVersionOfBefore
+chemin: Mes projets, sauvegarder un remix en .zip sans sa chanson | test: C18t24ProjetsTest#aZipWithoutItsSeparatedSongSaysSo
+chemin: Mes projets, importer un remix sans sa chanson | test: C18t24ProjetsTest#aRemixImportedWithoutItsSongSaysSo
+chemin: Mes projets, deux copies d'avant la séance | test: C18t24ProjetsTest#theSecondCopyOfBeforeTheSessionIsStillSaidAsOne
+chemin: Partager, sauvegarder le morceau en .zip | test: C18t24ParcoursTest#aZipMadeFromShareSaysTheSoundItLacks
+chemin: Remix, supprimer une chanson séparée | test: C18t24ParcoursTest#theRemixOfTheVersionBeforeIsNotThrownAway
+chemin: Nouveau morceau, nom tapé puis abandonné | test: C18t24ParcoursTest#aNameTypedForASongNotMadeNeverNamesPadLive
+chemin: Bibliothèque, supprimer un instrument | test: C18t24LibraryTest#deletingAnInstrumentSaysWhatItsProjectsBecome
+chemin: Assistant, son posé sur un pad | test: C18t24LibraryTest#aSoundTheAssistantPutsOnAPadIsSaidInTheInterfacesLanguage
+
+corrige: C18-fichiers-28 | gravité: moyen
+corrige: C18-parcours-04 | gravité: moyen
+corrige: C18-fichiers-05 | gravité: moyen
+corrige: C18-fichiers-06 | gravité: moyen
+corrige: C18-parcours-05 | gravité: moyen
+corrige: C18-fichiers-25 | gravité: moyen
+corrige: AIL-24 | gravité: moyen
+corrige: AIL-33 | gravité: moyen
+corrige: AIL-35 | gravité: moyen
+corrige: V1-150 | gravité: moyen

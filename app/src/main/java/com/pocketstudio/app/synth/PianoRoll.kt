@@ -1200,14 +1200,16 @@ private fun Grid(
         val fits = (seenPx / rowPx).toInt().coerceAtLeast(1)
         val shown = minOf(fits, USUAL_ROWS)
         val p = clip.notes.map { it.pitch }.sorted()
+        // Moved as little as needed for the whole line to be in sight, when it fits: no low note left under the edge.
+        val whole = { top: Int -> if (p.last() - p.first() < fits) top.coerceIn(p.last(), p.first() + fits - 1) else top }
         when {
             p.isEmpty() || (shown < USUAL_ROWS && p.first() > usual - shown && p.last() <= usual) -> usual
             // Few rows: the whole line when it fits, else around its middle.
             shown < USUAL_ROWS && p.last() - p.first() < shown -> p.last() + if (p.last() - p.first() + 1 < shown) 1 else 0
             shown < USUAL_ROWS -> p[p.size / 2] + shown / 2
-            p.count { it in usual - USUAL_ROWS + 1..usual } * 2 < p.size -> if (p.last() - p.first() <= 12) p.last() + 2 else p[p.size / 2] + 7
+            p.count { it in usual - USUAL_ROWS + 1..usual } * 2 < p.size -> if (p.last() - p.first() <= 12) p.last() + 2 else whole(p[p.size / 2] + 7)
             p.last() + 1 > usual && p.last() + 1 - p.first() < fits -> p.last() + 1
-            else -> usual
+            else -> whole(usual)
         }.coerceIn(low, high)
     }
     val step = com.pocketstudio.app.tuto.TutoHints.step

@@ -7,7 +7,7 @@ Branche `eq/c18t-r50`, partie de `eq/train-3-essai` (`4b11f8c02d`, code `82b7b00
 ## Commits de code à reprendre
 1. `421e911da7de00717f93f60753fb29b1d08671dc` : onglet Notes du Live. Les touches gardent leur hauteur en bas du panneau, les réglages défilent au-dessus.
 2. `79b62cb58df4c31d5693ebb742e45d444d028fef` : « Kit ▾ ». Le pack au nom long est marqué, son nom finit après un mot entier, projets déjà enregistrés compris.
-3. `104930e742a0881e2adcca7f0cee7efd70294e37` : pluriels. Cinq phrases de Découper et de la fiche d'une partie passent par `trCount` ; formes polonaises et arabes ajoutées.
+3. `104930e742a0881e2adcca7f0cee7efd70294e37` : pluriels. Quatre phrases de Découper et de la fiche d'une partie, à cinq endroits, passent par `trCount` ; formes polonaises et arabes ajoutées.
 4. `4063908fe8d60aaddc3adcaa2eed44706a1db98f` : test seul. L'ancien test du fondu suit le lot 69.
 5. `0334c33e09a40a1680c3da6bd8e5109c711016dd` : test seul. L'étiquette de l'étagère suit « Pad 5 du Live » (lot 55).
 6. `a92b24993e11a1c6f88e394acfc93ac94c0d3709` : l'icône des pads coupés vient de `ui/MuteSolo.kt` (`MutedBadge`). En dernier : `MuteSolo.kt` est aussi au lot 45, `RhythmScreen.kt` au lot 29.
@@ -15,7 +15,7 @@ Branche `eq/c18t-r50`, partie de `eq/train-3-essai` (`4b11f8c02d`, code `82b7b00
 Les six sont indépendants : aucun fichier n'est dans deux commits. Aucun texte de docs dedans.
 
 ## Tentés
-- § 5.7, V1-100 : sur 360 × 640 en lettres à 130 %, on atteint toutes les touches de l'onglet Notes et on lit leur nom. `LiveScreen.kt` n'est pas touché : la grille du lot 38 reste. Glisser sur les touches joue toujours et ne fait jamais défiler ; deux tests neufs le gardent.
+- § 5.7, V1-100 : sur 360 × 640 en lettres à 130 %, on atteint toutes les touches de l'onglet Notes et on lit leur nom. `LiveScreen.kt` n'est pas touché : la grille du lot 38 reste. Un doigt qui glisse sur une touche la joue et ne fait jamais défiler ; deux tests neufs le gardent, de haut en bas dans une même touche. Glisser d'une touche à la suivante ne joue pas la suivante : déjà le cas avant (lu par le relecteur, pas rejoué).
 - § 5.4, V1-253 : la tuile du pack est marquée avec le nom complet du lot 66 comme avec le nom coupé à 18 lettres d'un ancien projet. Un nom d'un seul mot trop long finit par « … ». Deux textes attendus suivent le lot 66 (« Un kit au nom vraiment… », « Superpercussionnistes ») ; sept tests neufs.
 - § 5.1 : `everyCountHasItsFormsInEveryLanguage` est vert. Aucune exception ajoutée au test. Quatre clés neuves au singulier dans les 14 langues.
 - § 5.2, C18-rythme-428 : l'ancien test exigeait qu'un fondu après la mesure 256 soit refusé. Phrase du lot 69 (`c18t-69-rapport.md`, l. 9) : « Un fondu va au bout de sa partie, même après la mesure 256 ; au-delà de ce qu'une courbe sait tenir (1024 mesures en 4/4), la fiche donne cette limite (428). » Partie gardée : au-delà de 1024 mesures, rien ne change dans le morceau et le refus ne parle pas des « 16 courbes ».
@@ -37,9 +37,9 @@ Clés orphelines : non purgées (PORTE-50 le fait).
 - Captures entières regardées, en français : Live, onglet Notes (360 × 640 à 130 et 200 %, 360 × 780 à 100 %) ; Rythme avec un pad coupé et feuille des kits (360 × 780 à 100 %), nom neuf et ancien nom coupé. Découper et la fiche d'une partie : pas de capture, seuls des mots y changent.
 
 ## À savoir
-- Onglet Notes en grandes lettres sur petit écran : une seule ligne de réglages est visible à la fois, le reste se fait défiler.
+- Onglet Notes en grandes lettres sur petit écran : une seule ligne de réglages est visible à la fois, le reste se fait défiler. Pendant l'enregistrement d'une case, la phrase rouge « Retouche-la pour arrêter » peut donc être cachée tant qu'on ne défile pas (lu par le relecteur, pas rejoué).
 - La vue « pads de batterie » du même onglet n'a pas été touchée ; elle peut rester serrée dans un panneau très bas.
-- Ancien projet et deux packs dont les 18 premières lettres se lisent pareil (« Un kit au nom vraiment long », « Un kit au nom court ») : aucune tuile n'est marquée. `AppRoot.kt`, interdit, ne passe que le nom affiché.
+- Ancien projet et deux packs dont les 18 premières lettres se lisent pareil (« Un kit au nom vraiment long », « Un kit au nom court ») : aucune tuile n'est marquée. `AppRoot.kt`, interdit, ne passe que le nom affiché. Même effet dans un projet neuf si deux noms, une fois raccourcis, se lisent pareil.
 - Un nom entier de 18 lettres (« Sélection Boom bap ») se lit encore « Sélection Boom… » : rien ne le distingue d'un nom coupé. Déjà le cas avant.
 - Kit au nom long, Rythme : le bouton « Kit » s'élargit et serre l'aide à côté, qui passe sur huit lignes à 360 dp. Vu sur la capture ; vient du nom plus long du lot 66, non corrigé.
 - Les phrases polonaises, arabes et des autres langues n'ont pas été relues par une personne dont c'est la langue. Rien n'a été essayé sur un vrai téléphone.

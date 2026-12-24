@@ -364,7 +364,7 @@ private fun ShellAsksHost(asks: ShellAsks, rhythmVm: RhythmViewModel, libraryVm:
     }
 }
 
-/** Lot 40: a call (or another app) took the sound and the song stopped: said, until « ✕ », once the studio is seen. */
+/** Lot 40: a call (or another app) took the sound and the song stopped: said, until « Compris », once the studio is seen. */
 @Composable
 private fun SoundTakenNote(quiet: Boolean, generated: () -> Boolean, place: @Composable (@Composable () -> Unit) -> Unit) {
     var taken by rememberSaveable { mutableStateOf(false) }
@@ -4903,7 +4903,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         asks, rhythmVm, libraryVm, simple, onAcid = tab == AppTab.Acide, quiet = notice != null || studioCovered || showProjects,
         toVoice = { leavePadLive(rhythmVm); showPadLive = false; openVoice() }, toLibrary = { showLibrary = true },
     ) { card -> NoticePlace(false, bottomBarPx, rhythmVm.take, spots, asks, card) }
-    SoundTakenNote(quiet = notice != null || studioCovered || showProjects, generated = { generateVm.playing.value }) { card -> NoticePlace(showLive || showPadLive, bottomBarPx, rhythmVm.take, spots, asks, card) }
+    SoundTakenNote(quiet = notice != null || studioCovered || showProjects || (asks.acidThere && tab == AppTab.Acide), generated = { generateVm.playing.value }) { card -> NoticePlace(showLive || showPadLive, bottomBarPx, rhythmVm.take, spots, asks, card) }
     // Pad Live (n° 25) over the studio, as an app of its own; « Que veux-tu faire ? » stays above it.
     if (showPadLive && !noProject) {
         Box(Modifier.fillMaxSize().zIndex(3f)) {

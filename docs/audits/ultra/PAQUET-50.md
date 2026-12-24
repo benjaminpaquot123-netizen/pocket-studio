@@ -512,3 +512,18 @@ Comptés par `verifie-chantier.py --resume` : tête `4808319c68` moins intégrat
 | n2 | `cd6feda` | rouge: C18T-N2 small free files (cut rise, bassoon, no room for bricks, erased name, tuner octave, cut pad) | rouge sans vert |
 
 Atelier de « traces » : un clone neuf à l'historique complet (toutes les branches), juge rejoué dessus : sortie identique ligne à ligne (1270 écarts), 94 s au lieu de 360 s. L'ancien atelier traînait 4,5 millions d'objets git en vrac.
+
+### État des morceaux avant les contrôles rapides
+| Morceau | Tête jouée | Verdict | Durée |
+|---|---|---|---|
+| rejeux-1 (self-test compris) | `fffe1c2df7` | vert | 3451 s |
+| filtres | `fffe1c2df7` | vert | 1867 s |
+| prevol-garde | `fffe1c2df7` | vert | 1062 s |
+| prevol-classes | `fffe1c2df7` | vert | 845 s |
+| prevol-modele | `4808319c68` | vert | 396 s |
+| traces, sans boost | `4808319c68` | rouge (915 → 1192) | 393 s |
+| traces, avec le boost daté | `063453f6ad`, pousse `5a5a0cdd07` | vert | 6135 s |
+
+- Même empreinte de code partout : `d37d1029ae`.
+- Le boost n'a parlé qu'une fois : « 02 : the judge goes up (915 → 1192) — said, not refused ». Aucune ligne « deferred » ni « accepted in boost mode ». Les 57 lots suivants passent sans lui, le compte finit à 1192.
+- Reste `prevol-controles`, joué sur la tête qui porte ces lignes ; son verdict va au chef par message, pas ici (un commit de plus l'obligerait à se rejouer).

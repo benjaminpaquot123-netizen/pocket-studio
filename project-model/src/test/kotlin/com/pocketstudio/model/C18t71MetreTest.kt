@@ -281,6 +281,18 @@ class C18t71MetreTest {
         assertEquals(emptySet<Int>(), p.drums { it.withSteps(48) }.metre(4).drums.lanes[0].hits.keys)
     }
 
+    /** A cell copied onto one that went through 3/4 plays in 4/4 as the one it comes from. */
+    @Test
+    fun aCellCopiedFollowsTheMetreAsItsOriginal() {
+        for (before in listOf(drums(0, 8), drums(0, 4, steps = 8), drums(0, 16, steps = 32))) {
+            val p = of(before).let { it.copy(scenes = listOf(it.currentSceneContent(), Scene("B", drums = drums(4)))) }.metre(3)
+                .editScene(1) { it.copy(drums = drums(0, 4, 8, steps = 12)) }
+            val q = p.withCopiedCell(SongPart.DRUMS, 1, SongPart.DRUMS, 0)!!.metre(4).allScenes.map { it.drums }
+            assertEquals(q[1].steps, q[0].steps)
+            assertEquals(q[1].lanes[0].hits, q[0].lanes[0].hits)
+        }
+    }
+
     /** A damaged memory of the bars left out is dropped, the loop itself is read. */
     @Test
     fun aDamagedMemoryIsDropped() {

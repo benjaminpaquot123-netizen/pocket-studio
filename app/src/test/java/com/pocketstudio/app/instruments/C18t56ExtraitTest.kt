@@ -120,6 +120,22 @@ class C18t56ExtraitTest {
         compose.onNodeWithText(lib.packs.value.message!!, substring = true, useUnmergedTree = true).assertIsDisplayed()
     }
 
+    /** The same ▶: under the reason, a button offers to download that instrument, and does. */
+    @Test
+    fun ecouterUnInstrumentATelechargerProposeDeLeTelecharger() {
+        val lib = SoundLibraryViewModel(app)
+        lib.playForTest = { _, _ -> false }
+        chooser(lib)
+        waitFor("the list") { lib.packs.value.index is IndexState.Ready }
+        compose.onNodeWithTag("real_play_${piano.pack}").performScrollTo().performClick()
+        waitFor("the reason") { lib.packs.value.message != null }
+        idle(500)
+        assertTrue("nothing comes without a touch", piano.pack !in lib.packs.value.downloading)
+        compose.onNodeWithTag("real_message_get").performScrollTo().assertIsDisplayed().performClick()
+        waitFor("the download") { piano.pack in lib.packs.value.downloading }
+        compose.onNodeWithTag("real_message_get").assertDoesNotExist()
+    }
+
     private companion object {
         const val SIZE = 1000L
     }

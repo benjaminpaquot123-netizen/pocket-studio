@@ -1,7 +1,10 @@
 package com.pocketstudio.app.tuto
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performSemanticsAction
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.Tour6Shell
 import com.pocketstudio.app.settings.SettingsStore
@@ -68,6 +71,20 @@ class C18t56NiveauTest {
     fun ouvrirUnProjetNeChangePasLeNiveau() {
         open(simple = false, level = TutoLevel.Facile)
         shell.idle(1_000)
+        assertEquals(TutoLevel.Facile, level())
+    }
+
+    /** « Autres fichiers » passes by the full Mix to export: a way round, not a mode chosen: the course stays « Facile ». */
+    @Test
+    fun autresFichiersLaisseLeTutoEnFacile() {
+        open(simple = true, level = TutoLevel.Facile)
+        shell.tap(if (shell.has("tab_simple_Envoyer")) "tab_simple_Envoyer" else "tab_Envoyer")
+        assertTrue("the share page", shell.reached(5_000) { shell.has("share_other") })
+        if (shell.has("tuto_fold")) shell.tap("tuto_fold")
+        // The action itself: the tutorial's panel lies over the bottom of the page.
+        compose.onNodeWithTag("share_other").performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue("the full Mix", shell.reached(3_000) { !SettingsStore.state.value.simpleMode })
+        shell.idle(1_500)
         assertEquals(TutoLevel.Facile, level())
     }
 }

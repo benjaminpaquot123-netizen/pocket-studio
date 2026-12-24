@@ -345,3 +345,10 @@ Aucun rapport n'a été refusé pour une ligne « chemin: ».
 - **74 sort de la file : 1 grave.** « Recaler » ne fait rien sur une boucle étirée alors que l'écran demande d'y toucher (`AudioTracksScreen.kt`, `offTempo`, contre `realignTake`). Le chef confirme ; son auteur répare. 43 et 44 ne contiennent pas 74.
 - Voisins hors du train, remesurés avec les têtes neuves de 43, 44, 78, n2, 50 et 26 : aucun refus, 74, 22 et 81 restés ouverts compris.
 - Remarques à trier après le train : 27, un nom finissant par un nombre allume le renommage et « Refaire l'export » perd le nom tapé ; 80, après ↶ puis ↷ d'une piste ajoutée, « Garder » n'a plus ce qui y avait été joué ; 33, un téléchargement relancé qui échoue à l'identique reste armé ; n1, une prise décalée au départ doux sort plus faible pendant 5 ms.
+
+### Suite du journal (portes 33 à 37, décrochés)
+- Porte 33 : n1 et 26 entrés (66c38d54e2). Porte 34 : 50 refusé, `PadLiveScreen.kt` partagé avec `eq/c18t-n12`, un lot fini né après l'essai. La fusion de 50 dans n12 est en conflit : rien n'est poussé.
+- Porte 35 : 68 et 11 refusés à cause de 11 seul (`SongImportSheet.kt`, 82). 82 (8f0ee03fc1) et n5 (e70fa390d2) ont pris la tête de n2, fusion propre, accord du chef. Porte 36 : 68 entré (a4cc27c336).
+- Erreur à moi : mes essais « paire par paire » acceptaient 11 contre 82, que le vrai contrôle refuse. La ligne « aucun refus » plus haut ne vaut donc rien ; remesuré avec toutes les branches ouvertes présentes.
+- **Wagons décrochés : 50, 74, 78 et 43**, en plus de 53, 22, 45 et 81. 74 : encore un grave (« Refaire » allonge la boucle d'un pas) ; 78 et 43 changent `RhythmViewModel.kt` comme lui. Décision du chef.
+- Répétition de la réunion réduite (68 69 33 11 n2 44, les sept réparations de ROUGES-50, la purge) : aucun conflit, 206 clés orphelines retirées, tout compile, `:project-model:test` vert. Une répétition seulement.

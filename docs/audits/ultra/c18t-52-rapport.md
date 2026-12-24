@@ -41,7 +41,7 @@ Le champ `notIn` et `belongsTo` sont dans `AudioTracks.kt`. Restent, non testée
 
 - C18-remix-96, C18-remix-188, C18-remix-191 : non pris (détail, consigne du 24/12).
 - Hors liste, même silence que C18-remix-147 : `RvmStemSplit.kt:28` (« Découper la voix en phrases ») et `RvmDrumsToKit.kt:26` (« La batterie en kit ») font `val source = stems ?: return`. Ligne voulue : `val source = songStems() ?: return whenSongRead { splitVoiceBody() }` (et `drumsToKitBody()`), après le test de `_sampleTask`.
-- Vu en relecture, mineur, laissé : une brique déplacée ET modifiée pendant l'analyse est dite disparue (rien n'est posé) ; « → Live » qui agrandit la grille demande deux « Annuler » (déjà vrai au départ).
+- Vu en relecture, mineur, laissé : une brique déplacée ET modifiée pendant l'attente n'est plus suivie : dite disparue si une brique connue a pris sa place, sinon les notes vont dans la case neuve laissée à son ancienne place ; une brique sans nom copiée dans une case neuve puis modifiée : les notes vont à la copie ; « → Live » qui agrandit la grille demande deux « Annuler » (déjà vrai au départ).
 - Hors liste : une prise enregistrée par-dessus un son gelé (`Takes.kt:121`) enlève la marque du gel sans rendre « Couper » et « Seule » à l'instrument. Lu, non testé. `Freeze.released` sait le faire.
 
 ## Tests changés

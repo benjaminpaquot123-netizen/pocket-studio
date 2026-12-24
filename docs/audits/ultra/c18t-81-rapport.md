@@ -94,8 +94,11 @@ Aucun.
 - `C18t81FermeTest#aTakeUndoneStaysUndoneAfterAFullPhone` (223) a été corrigé avec la réparation (son attente figeait l'écran) ; rejoué ainsi sur l'ancien code : rouge, son témoin vert.
 
 ## Restes mineurs
-Vus à la relecture, non reproduits, non réparés :
-- Le toast « Nouveau son : … » d'`AppRoot.kt` (hors de mes fichiers) n'a pas été revu sur une piste gelée.
+Vus aux deux relectures, non reproduits, non réparés :
+- Gêne, d'avant ce lot, bord de 465 : un instrument encore en chargement au départ de l'export, puis changé, est jeté à son arrivée ; ce fichier sort alors avec le son de secours, sans avis. Remède proposé : regarder aussi le projet de l'export dans `loadMultiBanks` (RVM:3572).
+- Gêne, neuve : l'ancien instrument compte dans le plafond de mémoire jusqu'à la fin de l'export. Près du plafond, un gros instrument choisi pendant l'export est refusé avec un avis, et n'est pas rechargé tout seul à la fin. Remède proposé : rappeler `loadMultiBanks` à la fin d'`afterRender`.
+- Choisir un instrument non installé pour une piste gelée est refusé, mais l'écran lance quand même son téléchargement (`AppRoot.kt:5500`, hors de mes fichiers).
+- Première piste supprimée, son demandé pour elle, puis une piste ajoutée avant l'arrivée du son : la piste neuve prend le même numéro et reçoit le son (reste de 226, fenêtre très courte).
 - Supprimer une piste, en ajouter une au même numéro, puis annuler deux fois : un son en route vers la première est refusé (« supprimée entre-temps »). Il faut refaire le geste, rien n'est perdu (`TrackLives.moved`).
 - Changer l'instrument d'une piste pendant l'attente des sons de son gel peut fermer l'ancien : le gel pourrait sortir avec le son de remplacement. D'avant ce lot.
 - Une cible de volume libre changée ne repart pas d'un gain neuf : le morceau part décalé, puis se cale. D'avant ce lot.

@@ -19,12 +19,16 @@ object SoundMarks {
     fun touched(list: List<String>, key: String, max: Int = MAX_RECENTS): List<String> =
         if (!isKey(key)) list else (listOf(key) + list.filter { it != key }).take(max)
 
-    /** [key] added (first) or removed. */
+    /** [key] added (first) or removed. A full list ([isFull]) takes no more: it never loses an old one (C18-rythme-433). */
     fun toggled(list: List<String>, key: String): List<String> = when {
         !isKey(key) -> list
         key in list -> list - key
-        else -> (listOf(key) + list).take(MAX_FAVORITES)
+        isFull(list) -> list
+        else -> listOf(key) + list
     }
+
+    /** No room for one more star. */
+    fun isFull(list: List<String>): Boolean = list.size >= MAX_FAVORITES
 
     /** One key per line. */
     fun write(list: List<String>): String = list.filter(::isKey).joinToString("\n")

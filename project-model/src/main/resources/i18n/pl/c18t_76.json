@@ -1,1 +1,6 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Ulubione są pełne (%d): usuń jedną ☆, żeby dodać kolejną.",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "Aby pobrać prawdziwy instrument, potrzebujesz połączenia z internetem.",
+  "Arrêter le téléchargement": "Zatrzymaj pobieranie",
+  "Connexion internet nécessaire": "Potrzebny internet"
+}

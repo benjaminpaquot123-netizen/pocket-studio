@@ -876,9 +876,14 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
         runCatching { marksPrefs().edit().putString("recents", com.pocketstudio.model.SoundMarks.write(_recents.value)).apply() }
     }
 
-    /** [ref] starred, or no longer. */
+    /** [ref] starred, or no longer. A full list keeps its stars and says so over whichever screen the ☆ was touched on (C18-rythme-433). */
     fun toggleFavorite(ref: SoundRef) {
         val key = keyOf(ref) ?: return
+        if (key !in _favorites.value && com.pocketstudio.model.SoundMarks.isFull(_favorites.value)) {
+            val full = tr("Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.", com.pocketstudio.model.SoundMarks.MAX_FAVORITES)
+            android.widget.Toast.makeText(getApplication(), full, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
         _favorites.value = com.pocketstudio.model.SoundMarks.toggled(_favorites.value, key)
         runCatching { marksPrefs().edit().putString("favorites", com.pocketstudio.model.SoundMarks.write(_favorites.value)).apply() }
     }

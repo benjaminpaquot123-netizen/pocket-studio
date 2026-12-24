@@ -1,1 +1,6 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "Favorilerin dolu (%d): yenisini eklemek için bir ☆ kaldır.",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "Gerçek bir enstrüman indirmek için internet bağlantısı gerekir.",
+  "Arrêter le téléchargement": "İndirmeyi durdur",
+  "Connexion internet nécessaire": "İnternet bağlantısı gerekli"
+}

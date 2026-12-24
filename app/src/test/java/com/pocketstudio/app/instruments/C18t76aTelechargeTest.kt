@@ -2,6 +2,12 @@ package com.pocketstudio.app.instruments
 
 import android.app.Application
 import android.os.Looper
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -99,6 +105,31 @@ class C18t76aTelechargeTest {
         compose.waitForIdle()
     }
 
+    /**
+     * The panel fed by the app's own [realInstrumentsUi], plus what lot 76B adds to that call (AppRoot.kt):
+     * `list = packs.index`, `message = packs.message`, `retry = { libraryVm.refreshPacks() }`.
+     */
+    private fun panel(lib: SoundLibraryViewModel) {
+        val vm = RhythmViewModel(app)
+        compose.setContent {
+            PocketStudioTheme {
+                val packs by lib.packs.collectAsState()
+                val ui = realInstrumentsUi(vm, lib, 0) {}
+                val published = (packs.index as? IndexState.Ready)?.index?.packs?.associateBy { it.id }.orEmpty()
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    RealInstruments(
+                        RealInstrumentsUi(
+                            realItems(published, packs.installed, packs.downloading, emptySet(), null, null, list = packs.index),
+                            pick = ui.pick, preview = ui.preview, cancel = ui.cancel, use808 = ui.use808, is808 = ui.is808,
+                            message = packs.message, retry = { lib.refreshPacks() },
+                        ),
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
     /** « Changer le son » on the first track. */
     private fun chooser(lib: SoundLibraryViewModel): RhythmViewModel {
         val vm = RhythmViewModel(app)
@@ -172,7 +203,7 @@ class C18t76aTelechargeTest {
         PackStore.releasesBase = "http://127.0.0.1:${server.address.port}/missing/"
         server.createContext("/missing/") { ex -> ex.sendResponseHeaders(404, -1); ex.close() }
         val lib = SoundLibraryViewModel(app)
-        chooser(lib)
+        panel(lib)
         waitFor("the list") { lib.packs.value.index is IndexState.Ready }
         touch()
         waitFor("the failure") { lib.packs.value.message != null }
@@ -184,7 +215,7 @@ class C18t76aTelechargeTest {
     private fun soon(offline: Boolean): Int {
         PackStore.catalogueForTest = { if (offline) throw java.io.IOException("offline") else PackIndex(emptyList()) }
         val lib = SoundLibraryViewModel(app)
-        chooser(lib)
+        panel(lib)
         waitFor("the list's answer") { if (offline) lib.packs.value.index is IndexState.Failed else lib.packs.value.index is IndexState.Ready }
         return compose.onAllNodesWithText("Bientôt disponible", substring = true, useUnmergedTree = true).fetchSemanticsNodes().size
     }

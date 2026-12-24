@@ -1,1 +1,6 @@
-{}
+{
+  "Tes favoris sont pleins (%d) : enlève une ☆ pour en ajouter une.": "مفضّلاتك ممتلئة (%d): أزِل ☆ لإضافة أخرى.",
+  "Il faut une connexion internet pour télécharger un instrument réel.": "تحتاج إلى اتصال بالإنترنت لتنزيل آلة حقيقية.",
+  "Arrêter le téléchargement": "إيقاف التنزيل",
+  "Connexion internet nécessaire": "يلزم اتصال بالإنترنت"
+}

@@ -17,7 +17,11 @@ package com.pocketstudio.model
  *   is written there), so the ramps that remain sound as they did;
  * - a song clip keeps its step inside the part it starts in; one starting in a removed part
  *   keeps its offset from where that part was; points and clips past the song's end keep their
- *   distance from the end.
+ *   distance from the end;
+ * - a clip that starts up to two beats before a part and plays into it (a voice sung ahead of the
+ *   « 1 ») follows that part;
+ * - every take kept on a track moves as the one heard does, each from its own place;
+ * - the remixed song ([Remix.atStep]) moves like a clip; placed at the very start, it stays there.
  * Nothing changes when the new song is empty.
  */
 fun Project.followArrangement(before: Project, origin: List<Int?>): Project {
@@ -33,23 +37,34 @@ fun Project.followArrangement(before: Project, origin: List<Int?>): Project {
     // A step inside a part, from the old bars to the new (the bar and the step in it).
     fun steps(o: Int): Int = if (oldBar == newBar) o else o / oldBar * newBar + (o % oldBar).coerceAtMost(newBar - 1)
 
-    // --- Song clips ------------------------------------------------------------------------------
-    val tracks = audioTracks.map { t ->
-        val clip = t.clip
-        val was = before.audioTracks.firstOrNull { it.id == t.id }?.clip
-        if (clip == null || !clip.song || was == null || !was.song || was.file != clip.file) return@map t
-        val s = was.start
-        val i = (0 until oldLen.size).firstOrNull { s < oldStart[it + 1] }
-        val moved = if (i == null) {
-            newStart.last() + steps(s - oldStart.last())
-        } else {
-            val j = origin.indexOf(i)
-            val place = if (j >= 0) newStart[j]
-            else origin.indices.firstOrNull { origin[it] != null && origin[it]!! > i }?.let { newStart[it] } ?: newStart.last()
-            place + steps(s - oldStart[i])
-        }
-        t.copy(clip = clip.copy(start = moved.coerceIn(0, AudioClip.MAX_SONG_START)))
+    // Where step [s] of the old song is now: its place inside its part. [early]: what starts there is sung ahead
+    // of the next part's « 1 » (a pick-up) and belongs to that part.
+    fun moved(s: Int, early: (partStart: Int) -> Boolean): Int {
+        var i = (0 until oldLen.size).firstOrNull { s < oldStart[it + 1] } ?: return newStart.last() + steps(s - oldStart.last())
+        val next = i + 1
+        if (next < oldLen.size && oldStart[next] - s <= PICK_UP_STEPS && s > oldStart[i] && early(oldStart[next])) i = next
+        val j = origin.indexOf(i)
+        val place = if (j >= 0) newStart[j]
+        else origin.indices.firstOrNull { origin[it] != null && origin[it]!! > i }?.let { newStart[it] } ?: newStart.last()
+        val inside = s - oldStart[i]
+        return place + if (inside < 0) inside else steps(inside)
     }
+
+    // --- Song clips (the take heard and the takes kept) ---------------------------------------------
+    val oldSixteenth = 15.0 / before.tempoBpm.coerceAtLeast(1.0)
+    fun follow(clip: AudioClip?, was: AudioClip?): AudioClip? {
+        if (clip == null || !clip.song || was == null || !was.song || was.file != clip.file) return clip
+        val start = moved(was.start) { part -> was.start + was.seconds / oldSixteenth > part }
+        return clip.copy(start = start.coerceIn(0, AudioClip.MAX_SONG_START))
+    }
+    val tracks = audioTracks.map { t ->
+        val was = before.audioTracks.firstOrNull { it.id == t.id } ?: return@map t
+        t.copy(clip = follow(t.clip, was.clip), previous = follow(t.previous, was.previous), older = t.older.mapIndexed { i, c -> follow(c, was.older.getOrNull(i)) ?: c })
+    }
+
+    // --- The remixed song's place (0: the very start, whatever the parts) ----------------------------
+    val placed = remix.setId != null && remix.setId == before.remix.setId && remix.atStep == before.remix.atStep && remix.atStep > 0
+    val remixed = if (placed) remix.copy(atStep = moved(remix.atStep) { true }.coerceIn(0, Remix.MAX_AT_STEP)) else remix
 
     // --- Song curves (a value per bar, or per beat) -------------------------------------------------
     val lanes = automation.map { lane ->
@@ -112,8 +127,11 @@ fun Project.followArrangement(before: Project, origin: List<Int?>): Project {
         val jumps = (0 until size).filter { b -> from[b] >= 0 && from[b] in oldJumps && out[b] != null }
         lane.copy(songValues = out.toList().dropLastWhile { it == null }, songJumps = jumps)
     }
-    return copy(audioTracks = tracks, automation = lanes)
+    return copy(audioTracks = tracks, automation = lanes, remix = remixed)
 }
+
+/** How far ahead of its part's « 1 » a take may start (two beats: what a recording keeps of a pick-up). */
+private const val PICK_UP_STEPS = 8
 
 /**
  * After an edit that left the song's parts as they were but changed how long they last (a scene's

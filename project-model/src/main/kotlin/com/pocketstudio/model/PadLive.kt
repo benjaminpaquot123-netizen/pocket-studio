@@ -66,12 +66,21 @@ data class PadLiveSet(
  * Lot B3: one pad of a Live take as it sounded ([LivePadTake.Span]), kept with the project for
  * « Pistes séparées ». [until] < 0: a hit, its whole sound once.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
-data class PadSpanRecord(val pad: Int, val from: Double, val until: Double, val velocity: Float = 1f) {
-    fun span(): LivePadTake.Span = LivePadTake.Span(pad, from, if (until < 0) Double.POSITIVE_INFINITY else until, oneShot = until < 0, velocity = velocity)
+data class PadSpanRecord(
+    val pad: Int,
+    val from: Double,
+    val until: Double,
+    val velocity: Float = 1f,
+    /** A one-shot cut at [until] (its group's next hit); one that rang to its end has no [until] (-1). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val shot: Boolean = false,
+) {
+    fun span(): LivePadTake.Span =
+        LivePadTake.Span(pad, from, if (until < 0) Double.POSITIVE_INFINITY else until, oneShot = until < 0 || shot, velocity = velocity)
 
     companion object {
-        fun of(s: LivePadTake.Span) = PadSpanRecord(s.pad, s.from, if (s.oneShot || !s.until.isFinite()) -1.0 else s.until, s.velocity)
+        fun of(s: LivePadTake.Span) = PadSpanRecord(s.pad, s.from, if (s.until.isFinite()) s.until else -1.0, s.velocity, shot = s.oneShot && s.until.isFinite())
     }
 }
 
@@ -93,7 +102,7 @@ data class PadTakeRecord(
     val pads: List<Int> get() = spans.map { it.pad }.distinct().sorted()
 
     /** The clips as a list by pad index (what [com.pocketstudio.model.LivePadTake] and the bounce read). */
-    fun clipList(): List<LiveClip?> = List(LivePads.ALL) { clips[it] }
+    fun clipList(): List<LiveClip?> = List(maxOf(LivePads.ALL, (clips.keys.maxOrNull() ?: 0) + 1)) { clips[it] }
 
     companion object {
         /** At most this many spans are kept (a long set: the rest plays on the track, not in the separate files). */

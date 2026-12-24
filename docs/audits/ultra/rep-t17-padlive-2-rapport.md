@@ -14,12 +14,18 @@ Tenu dans la matrice, et par une sonde provisoire, retirée : 15 langues, texte 
 - Pourquoi rien ne le voit : la matrice tolère les « … » de Pad Live (`CaptureMatrixTest.kt:179`) et `RepT17PadliveWordsTest` ne joue le couché qu'à 100 %.
 - Piste, non essayée : couché, la colonne défile, donc permettre une troisième ligne à `TwoTakesLine` devrait suffire. Test rouge possible : 752 × 336, allemand, 130 %, la ligne ne finit pas par « … ».
 
-## Régression de ce lot, ouverte : des noms de pads coupés
-- Trouvée par la relecture neuve, confirmée par mesure. Déjà dans l'intégration avec `29f13351` ; la matrice la tolère (`CaptureMatrixTest.kt:179`).
-- Ce qu'on voit : téléphone debout, texte agrandi, des noms entiers avant ce lot finissent par « … » (360 × 780, 130 %, en espagnol : deux pads disent « Bucle de … »).
-- Mesuré sur 3899 écrans (15 langues, 100 à 200 %, 360 et 411 de large, 600 à 900 dp utiles tous les 12 dp), lot et base `a4433e741` : 81 écrans perdent des noms (228 noms, dans les 15 langues), aucun n'en gagne. Tous à 130, 150 ou 200 %, sur des pads de 64 à 68 dp, de même hauteur dans les deux versions.
-- Cause : `PadLiveScreen.kt:937`, la place gardée pour le mot du coin passe d'un coup de 24 à 31 dp à partir de 64 dp de pad.
-- Piste, non essayée : garder la place agrandie seulement si le nom y tient entier, sinon 24 dp comme avant.
+## Régression de ce lot, réparée : des noms de pads coupés
+- Trouvée par la relecture neuve, dans `29f13351` (déjà dans l'intégration) ; la matrice la tolérait (`CaptureMatrixTest.kt:179`).
+- Ce qu'on voyait : téléphone debout, texte à 130, 150 ou 200 %, des noms entiers avant ce lot finissaient par « … » (360 × 780, 130 %, en espagnol : deux pads disaient « Bucle de … »).
+- Cause : la place gardée pour le mot du coin passait d'un coup de 24 à 31 dp à partir de 64 dp de pad.
+- Correction : cette place ne grandit que si le nom y tient entier (`nameFits`), sinon 24 dp comme avant ; elle suit le texte jusqu'à 150 % au lieu de 130.
+- Mesuré sur 3899 écrans (15 langues, 100 à 200 %, 360 et 411 de large, 600 à 900 dp utiles tous les 12 dp), contre la base `a4433e741`, avant tout ce lot :
+  - densité 1,5, noms coupés : base 3889, avant correction 4117 (81 écrans en perdaient), maintenant 3889, aucun écran n'en perd ;
+  - cadres du nom et du mot du coin qui se croisent : base 3677, avant correction 3025 (deux écrans neufs, arabe à 150 %, 411 de large), maintenant 2906, aucun écran n'en gagne.
+  - aux densités de vrais téléphones, 5159 écrans chacune (115 à 200 %, 601 à 900 dp tous les 7 dp) : 2,625, base 6155 noms coupés, maintenant 6155 ; 3, base 6550, maintenant 6550 ; aucun écran n'en perd, aucun croisement neuf. Une première correction perdait encore 14 écrans à 2,625 par un arrondi d'un pixel : signalé par la relecture, réparé.
+- Restent, comme dans la base : les noms déjà coupés à gros texte ; ce lot ne les a pas créés et ne les répare pas.
+- Tests : `RepT17PadliveWordsTest#aLargeTextLeavesTheNamesWhole` (25 écrans, 15 langues), `#aLargeTextLeavesTheNamesWholeOnADenserScreen` (14 écrans) et `#aLargeTextKeepsTheNamesUnderTheCornersWord`, rouges sans la correction, verts avec.
+- La sonde de la ligne des deux prises n'a pas été rejouée : son code n'a pas changé.
 
 ## Cause
 La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujours la ligne, mais ne la plaçait pas quand elle aurait fait bouger les pads (règle de `f6c621cd`). Une ligne mesurée et non placée reste en haut à gauche pour TalkBack et pour la matrice, par-dessus « Pad Live », « ? », « 124 » et « REC ». À l'écran, elle ne se voyait pas du tout.
@@ -28,7 +34,7 @@ La même pour les téléphones et la tablette. `PadLiveUpright` mesurait toujour
 - Rouge, rejoué sur `e703b6b1` sans rien changer : 385 tests, 14 échecs. Téléphone 360 `padlive` à 1.0 en fr, de, it, pl, tr, id, hi, ar, ja, ko, zh-CN et pseudo ; téléphone 411 `padlive_en_1.3` ; tablette 8 `padlive_es_1.0`.
 - Vert : la ligne n'est composée que si elle est dite. Quand elle prendrait la place des notes, cette place est réservée d'avance : les pads sont un peu plus bas, tout le temps, et ne bougent plus quand une note arrive.
 - `29f13351` : la ligne reste dite à 130 % sur un téléphone de 411, et le nom d'un pad garde sa distance avec le mot du coin quand le texte est agrandi (sans cela, les pads plus bas le faisaient toucher en arabe et en chinois).
-- Aucun test, aucune attente, aucune exception de la matrice, aucun texte changé.
+- Aucune attente, aucune exception de la matrice, aucun texte changé. Trois tests ajoutés dans `RepT17PadliveWordsTest`, pour les noms des pads.
 
 ## Où la ligne est absente
 Sur des téléphones courts pour leur taille de texte (hauteurs utiles). Mesuré en français, en ne regardant que de 760 à 920 dp :
@@ -51,13 +57,17 @@ Plus bas que 760 dp, elle manque aussi : sur les 32 écrans de la sonde (360 et 
 - `scripts/bench/garde-classes.txt` : les six classes `CaptureMatrix*` y sont. Aucune ne porte l'étiquette de la garde transverse, donc pas de double jeu.
 
 ## Tests
+Sur la tête du code `75bba796`, tous verts : 996 tests, 0 échec, 274 sautés (tous dans `PadLiveScreenshotTest` et `PadLiveSmallPhoneScreenshotTest`) : les six classes `CaptureMatrix*` entières, tout `com.pocketstudio.app.padlive`, `Lot6PadKeptBandTest`, `StillPadsEverywhereTest`, `TalkBackNamesTest`, `A11yTargetsFixTest`. `garde-transverse.sh` : 48 classes, 754 tests, vert. Aucune capture de cette tête n'a été regardée.
+
+Historique :
 La fusion de l'intégration (`a4433e741`) n'apporte que des documents : le code testé n'a pas bougé, rien n'est rejoué.
 Sur `29f13351`, tous verts : les six classes `CaptureMatrix*` entières (470 tests), tout `com.pocketstudio.app.padlive`, toutes les classes `*PadLive*`, `StillPadsEverywhereTest`, `TalkBackNamesTest`, `A11yTargetsFixTest`. `garde-transverse.sh` : 48 classes, 754 tests, vert.
 Écrans entiers regardés : téléphone 360, tablette 8 et téléphone 411 à 130 %, en fr, es et ar ; téléphone 360 aussi à 100 % en fr et ar ; tablette aussi à 100 % en es.
 
 tests: *CaptureMatrixPhone360Test, *CaptureMatrixPhone411Test, *CaptureMatrixPhoneLandTest, *CaptureMatrixTablet8Test, *CaptureMatrixTablet11LandTest, *CaptureMatrixBigFontTest, *Lot6PadKeptBandTest, *RepT17PadliveStillPadsTest, *RepT17PadliveWordsTest, *RepT17PadliveScreenTest, *StillPadsEverywhereTest
-fichiers: app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt, scripts/bench/garde-classes.txt, docs/audits/ultra/rep-t17-padlive-2-rapport.md, docs/audits/ultra/rep-t17-padlive-2-relecture.md
+fichiers: app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt, app/src/test/java/com/pocketstudio/app/padlive/RepT17PadliveWordsTest.kt, scripts/bench/garde-classes.txt, docs/audits/ultra/rep-t17-padlive-2-rapport.md, docs/audits/ultra/rep-t17-padlive-2-relecture.md
 chemin: Pad Live, téléphone 360, toutes les langues | test: CaptureMatrixTest#screenFits
+chemin: Pad Live, téléphone debout, gros texte, noms des pads | test: RepT17PadliveWordsTest#aLargeTextLeavesTheNamesWhole
 chemin: Pad Live, téléphone 411 à 130 % | test: CaptureMatrixTest#screenFits
 chemin: Pad Live, tablette 8 pouces | test: CaptureMatrixTest#screenFits
 chemin: Pad Live, « Perf gardée » s'affiche | test: Lot6PadKeptBandTest#padsKeepSizeAndPlaceWhenTheKeptBandShows

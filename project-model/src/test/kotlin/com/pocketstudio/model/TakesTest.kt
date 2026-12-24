@@ -50,7 +50,7 @@ class TakesTest {
         var p = Project().addAudioTrack("Voix")!!
         val old = AudioClip("old.wav", "Prise 1", 3.0, start = 32, loopSteps = 16, gain = 0.7f, fadeIn = 0.2f, fadeOut = 0.5f, once = false, offsetMs = -15f)
         p = p.withAudioTrack(p.audioTracks[0].copy(clip = old))
-        val start = takeStart(old, TakeAnchor())
+        val start = p.takeStart(old, TakeAnchor(), 0)
         assertEquals(32, start)
         val q = p.withTake(PendingTake(0, "new.wav", "Prise 2", 9.0, 120.0, start = start, replaces = "old.wav"))
         val clip = q.audioTracks[0].clip!!
@@ -113,10 +113,12 @@ class TakesTest {
         assertFalse(songTake.once)
         assertEquals(64, songTake.start)
         // Recorded on the whole song over a scene clip: it starts where the recording did.
-        assertEquals(48, takeStart(scene.copy(start = 16), TakeAnchor(song = true, from = 48)))
+        // C18-remix-182: « Je refais une prise sur une autre partie, ou depuis une partie plus tôt : elle est gardée dès son
+        // premier temps. » The start kept depends on the passage: the rule reads the project (C18t02TakesTest plays it).
+        assertEquals(48, p.takeStart(scene.copy(start = 16), TakeAnchor(song = true, from = 48), 0))
         // A song retake keeps a later start; one before the recording began cannot be kept.
-        assertEquals(96, takeStart(songTake.copy(start = 96), TakeAnchor(song = true, from = 64)))
-        assertEquals(64, takeStart(songTake.copy(start = 32), TakeAnchor(song = true, from = 64)))
+        assertEquals(96, p.takeStart(songTake.copy(start = 96), TakeAnchor(song = true, from = 64), 0))
+        assertEquals(64, p.takeStart(songTake.copy(start = 32), TakeAnchor(song = true, from = 64), 0))
     }
 
     @Test

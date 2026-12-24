@@ -1,1 +1,8 @@
-{}
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "No piece under the orange line: touch the curve on a piece.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "This track already has %d pieces, the maximum: remove a piece to cut again.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Too many pieces: a track keeps %d at most. Nothing changed. Remove some pieces, or zoom in on a shorter passage.",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "The orange line is too close to the edge of the piece: move it away a little.",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "No room for a one-beat loop between the pieces next to it.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Cut up to %1$s only: a track keeps %2$d pieces at most."
+}

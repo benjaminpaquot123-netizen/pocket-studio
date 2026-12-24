@@ -18,7 +18,7 @@ internal fun stemExports(p: Project, song: Boolean): List<Pair<String, Int>> {
     val tracks = stripSounds(p, song).filter { (stem, sounds) -> sounds && p.mixer.channels.getOrNull(stem.second)?.mute != true }.map { it.first }
         // Audit ultra round 3 (n° 12, seat F b 53): the remix's song is four separated stems: one file each
         // (« remix-voix », « remix-batterie »…), a stem muted in the remix left out like a muted strip.
-        .flatMap { stem -> if (stem.second == com.pocketstudio.model.Remix.STRIP) remixStemExports(p) else listOf(stem) }
+        .flatMap { stem -> if (stem.second == com.pocketstudio.model.Remix.STRIP) remixStemExports(p, song) else listOf(stem) }
     // The Live page's own sounds (riser, downlifter, the build-up's noise) come from no track: each
     // track's file leaves them out, and they get a file of their own, so the files add up to the mix.
     return if (tracks.isNotEmpty() && hasLiveNoises(p, song)) tracks + (LIVE_FX_STEM_LABEL to LIVE_FX_STEM) else tracks
@@ -64,7 +64,7 @@ internal fun stripSounds(p: Project, song: Boolean): List<Pair<Pair<String, Int>
 private const val FIRST_TRACK_DEFAULT = "Synthé"
 
 /** The labels of the files that are no track's (the returns, the Live page's sounds, the remix's stems). */
-private val RESERVED_STEM_LABELS: Set<String> get() = setOf("morceau", "boucle", "reverbe", "echo", LIVE_FX_STEM_LABEL) + REMIX_STEM_LABELS.values
+private val RESERVED_STEM_LABELS: Set<String> get() = setOf("morceau", "boucle", "reverbe", "echo", LIVE_FX_STEM_LABEL, REMIX_CELLS_LABEL) + REMIX_STEM_LABELS.values
 
 /** A track's name as a file word: as shown, lower case, letters (accented too) and digits, joined by « - ». */
 internal fun trackFileWord(name: String): String =
@@ -82,9 +82,45 @@ internal fun remixStemOf(ch: Int?): Int? = ch?.let { REMIX_STEM_BASE - it }?.tak
 /** The file labels of the remix's stems, in the order shown (Voix, Batterie, Basse, Reste). */
 internal val REMIX_STEM_LABELS = mapOf(3 to "remix-voix", 0 to "remix-batterie", 1 to "remix-basse", 2 to "remix-reste")
 
-/** The remix's stems heard (not muted in the remix), one file each, in the order shown. */
-private fun remixStemExports(p: Project): List<Pair<String, Int>> =
-    com.pocketstudio.model.Remix.SHOWN_ORDER.filter { p.remix.stems.getOrNull(it)?.mute != true }.map { REMIX_STEM_LABELS.getValue(it) to REMIX_STEM_BASE - it }
+/**
+ * C18-remix-209: the file of the passages of the Live grid's Remix cells when all four stems are off (a song entered
+ * silent, to be cut): they play all the same, so they get a file of their own.
+ */
+internal const val REMIX_CELLS_STEM = REMIX_STEM_BASE - com.pocketstudio.model.Remix.STEMS
+internal const val REMIX_CELLS_LABEL = "remix-passages"
+
+/** The remix's stems heard (not muted in the remix), in the order shown. */
+private fun openRemixStems(p: Project): List<Int> =
+    com.pocketstudio.model.Remix.SHOWN_ORDER.filter { p.remix.stems.getOrNull(it)?.mute != true }
+
+/** Whether the export plays the passage of a Remix cell (in a part of the song when [song], else in the scene shown). */
+private fun playsRemixCells(p: Project, song: Boolean): Boolean = p.remix.setId != null && (
+    if (song && p.song.isNotEmpty()) p.song.any { it.plays(SongPart.REMIX) && p.remix.cell(it.sceneFor(SongPart.REMIX)) != null }
+    else p.remix.cell(p.scene) != null
+    )
+
+/** The files of the remix's song: one for each stem heard, or the passages' alone when none is. */
+private fun remixStemExports(p: Project, song: Boolean): List<Pair<String, Int>> =
+    openRemixStems(p).map { REMIX_STEM_LABELS.getValue(it) to REMIX_STEM_BASE - it }
+        .ifEmpty { if (playsRemixCells(p, song)) listOf(REMIX_CELLS_LABEL to REMIX_CELLS_STEM) else emptyList() }
+
+/**
+ * C18-remix-209: [p] as the remix file [channel] of [stemExports] plays it, or null when it is no remix file: its stem
+ * alone (none for [REMIX_CELLS_STEM]), and each cell's passage in one file only: its own stem's, or the first file when
+ * that stem has none. In the other files the cell stays chosen without its sound, so the song still stops for it there.
+ */
+internal fun remixAlone(p: Project, channel: Int?): Project? {
+    val stem = remixStemOf(channel)
+    if (stem == null && channel != REMIX_CELLS_STEM) return null
+    val open = openRemixStems(p)
+    return p.copy(remix = p.remix.copy(
+        stems = p.remix.stems.mapIndexed { i, s -> s.copy(mute = i != stem, solo = false) },
+        cells = p.remix.cells.map { c ->
+            val carrier = c.stem.takeIf { it in open } ?: open.firstOrNull()
+            if (carrier == stem) c else c.copy(file = "")
+        },
+    ))
+}
 
 /**
  * Audit ultra round 3 (n° 12, seat F d 54): the tracks a « Piste par piste » export gives no file, and why, in
@@ -126,6 +162,7 @@ internal class StemPlan(private val skipped: List<String>, val made: List<String
 /** The file of channel [ch] in [stemExports] in the user's words: its track, a stem of the remix's song, or the Live page's sounds. */
 private fun stemShownName(ch: Int, names: Map<Int, String>): String? {
     if (ch == LIVE_FX_STEM) return com.pocketstudio.model.i18n.tr("Effets live")
+    if (ch == REMIX_CELLS_STEM) return names[com.pocketstudio.model.Remix.STRIP] ?: "Remix"
     val stem = remixStemOf(ch) ?: return names[ch]
     val label = com.pocketstudio.app.remix.StemRouting.stemLabel(stem)
     return names[com.pocketstudio.model.Remix.STRIP]?.let { "$label ($it)" } ?: label

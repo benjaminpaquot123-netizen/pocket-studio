@@ -106,4 +106,24 @@ class C18t42AnnulerTest {
         router.send(sel, StemDestination.Pad())
         assertEquals(1, router.livePads().count { it != null })
     }
+
+    @Test
+    fun theProjectsOwnUndoDoesNotMakeTheFirstPadForgotten() {
+        router.send(sel, StemDestination.Pad())
+        router.send(sel, StemDestination.LivePad(4))
+        // ↶ of the project, not the banner's « Annuler ».
+        host.takeBack(host.lastStep())
+        assertEquals(1, router.livePads().count { it != null })
+        router.send(sel, StemDestination.Pad())
+        assertEquals("pads taken", 1, router.livePads().count { it != null })
+        assertEquals(" est déjà sur le pad live 1 : pas de copie.", router.state.value.message.orEmpty().substringAfter("»"))
+    }
+
+    @Test
+    fun aPieceOnAPadIsKnownAgainWhenTheAppRestarts() {
+        router.send(sel, StemDestination.Pad())
+        val again = StemBoardRouter(scope, host, WorkshopTestKit.Edits(), WorkshopTestKit.Player())
+        again.send(sel, StemDestination.Pad())
+        assertEquals("pads taken", 1, again.livePads().count { it != null })
+    }
 }

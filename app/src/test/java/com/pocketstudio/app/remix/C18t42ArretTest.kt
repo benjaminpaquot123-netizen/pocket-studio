@@ -1,10 +1,12 @@
 package com.pocketstudio.app.remix
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.PocketStudioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,5 +54,29 @@ class C18t42ArretTest {
         compose.onNodeWithTag("board_track_2").performTouchInput { click() }
         compose.waitForIdle()
         assertTrue("the passage still plays and nothing on the board stops it", actions.state.value.playing == null || stopShown())
+    }
+
+    @Test
+    fun zoomingWithTwoFingersLetsThePassagePlay() {
+        val passage = StemSelection("song", 2, 4 * beat, 12 * beat)
+        val actions = Actions(StemBoardState(playing = passage, playFrame = 6 * beat))
+        val view = StemBoardView(frames).also { it.select(2, 4 * beat, 12 * beat) }
+        val peaks = StemPeakSource { StemPeaks.of(frames, 1) { _, count -> FloatArray(count) { 0.3f } } }
+        val ui = StemBoardUi("song", "Ma chanson", frames, 120.0, 0.0, peaks, peaksContext = EmptyCoroutineContext)
+        compose.setContent { PocketStudioTheme { StemBoard(ui, actions, {}, view = view) } }
+        compose.waitForIdle()
+        compose.onNodeWithTag("board_track_2").performTouchInput {
+            down(0, center)
+            repeat(3) { moveBy(0, Offset(14.dp.toPx(), 0f)) }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag("board_track_2").performTouchInput {
+            down(1, center - Offset(100.dp.toPx(), 0f))
+            repeat(3) { moveBy(1, Offset(-10.dp.toPx(), 0f)) }
+            up(1)
+            up(0)
+        }
+        compose.waitForIdle()
+        assertTrue("the passage chosen still plays", actions.state.value.playing != null && actions.stops == 0)
     }
 }

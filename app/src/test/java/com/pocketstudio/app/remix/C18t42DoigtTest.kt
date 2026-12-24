@@ -153,4 +153,53 @@ class C18t42DoigtTest {
         holdBesideTheEnd(view, 60)
         assertEquals(Triple(3, 20L, 70L), chosen(view))
     }
+
+    /**
+     * Two fingers on two different curves: the first on the second curve, already sliding or not ([slides]), the second
+     * on the last one, then they part.
+     */
+    private fun pinchAcross(view: StemBoardView, slides: Boolean) {
+        val first = compose.onNodeWithTag("board_track_1").fetchSemanticsNode().boundsInRoot
+        val second = compose.onNodeWithTag("board_track_3").fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithTag("board").performTouchInput {
+            val at = compose.onNodeWithTag("board").fetchSemanticsNode().boundsInRoot.topLeft
+            down(0, first.center - at)
+            if (slides) repeat(3) { moveBy(0, Offset(14.dp.toPx(), 0f)) }
+            down(1, second.center - at - Offset(60.dp.toPx(), 0f))
+            repeat(4) {
+                updatePointerBy(0, Offset(10.dp.toPx(), 0f))
+                updatePointerBy(1, Offset(-10.dp.toPx(), 0f))
+                move()
+            }
+            up(1)
+            up(0)
+        }
+        compose.waitForIdle()
+        assertTrue("the board zoomed", view.framesPerPx < view.frames / view.width.toDouble() - 1)
+    }
+
+    @Test
+    fun aPinchAcrossTwoCurvesLeavesTheStretchAsItWas() {
+        val view = show(640)
+        choose(view, 20, 70)
+        pinchAcross(view, slides = false)
+        assertEquals("the stretch chosen (stem, first beat, end beat)", Triple(3, 20L, 70L), chosen(view))
+    }
+
+    @Test
+    fun aPinchAcrossTwoCurvesAfterASlideLeavesTheStretchAsItWas() {
+        val view = show(640)
+        choose(view, 20, 70)
+        pinchAcross(view, slides = true)
+        assertEquals("the stretch chosen (stem, first beat, end beat)", Triple(3, 20L, 70L), chosen(view))
+    }
+
+    @Test
+    fun afterAPinchAcrossTwoCurvesOneFingerChoosesAgain() {
+        val view = show(640)
+        choose(view, 20, 70)
+        pinchAcross(view, slides = true)
+        drag(120f, 0f)
+        assertEquals(1, view.selStem)
+    }
 }

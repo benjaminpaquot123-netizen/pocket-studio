@@ -116,21 +116,6 @@ class C18t87PadsTest {
         assertEquals((1..12).map { "Kick $it.wav" }, files.map { it.second })
     }
 
-    /** The phone is full: the pack's sounds could not be kept; the app says so, not that the files cannot be read. */
-    @Test
-    fun aPackOnAFullPhoneIsNotSaidUnreadable() {
-        val vm = open()
-        val zip = zipOf(listOf("Kick.wav", "Snare.wav"))
-        // The folder of the sounds cannot be written (as on a full phone).
-        val samples = File(ProjectStore(File(app.filesDir, "projects")).folder(id), "samples")
-        samples.deleteRecursively()
-        samples.writeBytes(byteArrayOf(1))
-        vm.importZip(Uri.fromFile(zip))
-        waitUntil("the import never ended") { vm.sampleTask.value is SampleTask.Failed || vm.sampleTask.value is SampleTask.Idle }
-        val said = (vm.sampleTask.value as SampleTask.Failed).message
-        assertFalse("said: $said", said.contains("illisible"))
-    }
-
     /** One long recording among the sounds: the others go on the pads, or the reason said is the true one. */
     @Test
     fun aPackWithOneHugeSoundIsNotSaidOver256Mo() {

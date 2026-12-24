@@ -6,6 +6,10 @@ import android.media.MediaFormat
 import android.net.Uri
 import android.os.Looper
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.onNodeWithText
+import com.pocketstudio.ui.PocketStudioTheme
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.instruments.InstrumentLibrary
 import com.pocketstudio.app.projects.CurrentProject
@@ -120,9 +124,16 @@ class C18t87ConseilTest {
     fun theBankOnThePhoneIsLookedIntoWhenTheKitsOpen() {
         bankOnThePhone()
         val vm = open()
-        vm.refreshPacks()  // what « Kit ▾ » runs as it opens
+        vm.refreshPacks()
+        assertEquals("read with no sheet open: the bank is big", LibraryState.Missing, vm.library.value)
+        compose.setContent {
+            val lib by vm.library.collectAsState()
+            PocketStudioTheme { KitSheet("Studio", vm.kitChoices(emptyList(), lib), vm::chooseKit, close = {}) }
+        }
+        compose.waitForIdle()
         repeat(40) { idle(); Thread.sleep(5) }
         assertFalse("the bank is on the phone, the kits say it is missing", vm.library.value == LibraryState.Missing)
+        compose.onNodeWithText("Plus de kits", substring = true).assertDoesNotExist()
     }
 
     /** The control: the instruments' own page does look into the same file. */
@@ -181,5 +192,28 @@ class C18t87ConseilTest {
         val said = import(vm, 7)
         assertNotNull("($said)", vm.project.value.drums.lanes[15].sample)
         assertEquals("", said)
+    }
+
+    /** The bank that does not open: the sheet says why, not « download it ». */
+    @Test
+    fun aBankThatDoesNotOpenIsSaidInTheSheet() {
+        val vm = open()
+        val why = "La bibliothèque était abîmée : télécharge-la à nouveau."
+        compose.setContent { PocketStudioTheme { KitSheetContent("Studio", vm.kitChoices(emptyList(), LibraryState.Failed(why)), {}, {}) } }
+        compose.onNodeWithText(why).assertExists()
+        compose.onNodeWithText("Plus de kits", substring = true).assertDoesNotExist()
+    }
+
+    /** The phone is full: sounds that read well cannot be kept; the app says that, not that they cannot be read. */
+    @Test
+    fun aPackOnAFullPhoneIsNotSaidUnreadable() {
+        val vm = open()
+        // The folder of the sounds cannot be written (as on a full phone).
+        val samples = File(ProjectStore(File(app.filesDir, "projects")).folder(vm.project.value.name), "samples")
+        samples.deleteRecursively()
+        samples.writeBytes(byteArrayOf(1))
+        val said = import(vm, 2)
+        assertFalse("said: $said", said.contains("illisible"))
+        assertTrue("said: $said", said.contains("manque peut-être de la place"))
     }
 }

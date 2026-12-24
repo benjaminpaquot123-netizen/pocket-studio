@@ -1,0 +1,80 @@
+::warning::EC-42: scripts/packs/libraries.json points at raw commits of eq/ branches, not sons- tags
+garde-workflow : les règles du workflow tiennent
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : b5f50eae7 Merge branch 'eq/rep-banc-restes' into eq/paquet-49
+garde-integration : fusion à la main de textes seuls : fd5ce24c0 Merge branch 'ccr-80af1a1b-mn0wec' into eq/paquet-49
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 36a700f75 Merge remote-tracking branch 'origin/ccr-80af1a1b-mn0wec' into eq/paquet-49
+garde-integration : fusion à la main de textes seuls : 989fa78d7 Merge the integration head 27794fe57 (texts only) into packet 47
+garde-integration : fusion à la main de textes seuls : 34d8692d6 Merge the integration head (texts only) into packet 47
+garde-integration : fusion à la main de textes seuls : 8ca102e47 Merge eq/paquet-43 daa95ae5 into packet 47 by hand (the chief's request; notes only)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 36e173905 Merge eq/paquet-44 53bd7bea into packet 47 by hand (the chief's request; notes only, our portal traces kept)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : eaf60bd6b Merge eq/paquet-43 ee4834c4 into packet 47 by hand (the chief's request; its line of the guard list kept with ours)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 1185b10d3 Merge the packet 46 state 4e97f0f67fbc62771bc8c22069fb84c7fd7fa97c by hand into packet 47 (texts only)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : dbb5ddd25 Merge eq/rep-acid-coreen 836b6fc45ea490f0dde614a6c07ac6b5cb0e4dfd by hand into packet 47 (gate refusal proven wrong, told on the card)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 321292094 Merge eq/rep-banc-etiquette 65705a27f3d4afb083ffcaf8c12b2d96ff70955f by hand into packet 47 (gate refusal proven wrong, told on the card)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : ea7954f9f Merge eq/rep-banc-fusion 8174123fa1629920c74095a3d5cfdffa7b598555 by hand into packet 47 (gate refusal proven wrong, told on the card)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 55d27edeb Merge the packet 43 state 87921097b306d7fe81ac2cbc17a5546072a71a8d by hand into packet 47 (common ground of its repaired lots)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : fb616de94 Merge remote-tracking branch 'origin/eq/rep-banc-porte-large' into eq/paquet-47
+garde-integration : fusion à la main de textes seuls : ab641c27d Merge the package 45 report (text only)
+garde-integration : fusion à la main de textes seuls : e0d38e9ee Merge the integration 060ca0dace (text only) into package 45
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : d51ab1492 Merge the integration 6aed87ca83 (package 44 entered) into package 45
+garde-integration : fusion à la main de textes seuls : e601dccce Merge the integration e6cb39f6d8 into package 45 [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : c7d692cf1 Merge eq/paquet-44 5273c2e905 into package 45
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 9a86beda3 Merge eq/rep-tuto-parties 0df575491 by hand into package 45
+garde-integration : fusion à la main de textes seuls : fbc1d0773 Merge eq/rep-fiches-restes f73c67a03 (docs only): leftover sheets and plan [skip ci]
+garde-integration : fusion à la main de textes seuls : 94cad8e1c Merge integration ccr-80af1a1b-mn0wec (docs only) into packet eq/paquet-41
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 3d504372c Merge lot rep-planche (e958204fa) into packet eq/paquet-41
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 53aad73c4 Merge lot rep-t17-textes-0 (9ab63eed9) into packet eq/paquet-41
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 182b83f46 Merge lot rep-textes-0 (724e39868) into packet eq/paquet-41
+garde-integration : fusion à la main de textes seuls : f9b93d8ae merge: integration docs into paquet 40 [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : aea609968 merge eq/remix-plantage into eq/paquet-40
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 29e53ca57 Merge remote-tracking branch 'origin/ccr-80af1a1b-mn0wec' into eq/paquet-40
+garde-integration : fusion à la main de textes seuls : f8e711591 merge: integration docs into paquet 39 [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 7c840b613 merge: eq/controles-v37-a into paquet-39 (portal refused: no tour-9 review file)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 36e87b8f1 merge: eq/pad-harmonie-v38 into paquet-39 (portal refused: no tour-9 review file)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 11a8c1a40 merge: eq/piano-toucher into paquet-39 (portal refused: no tour-9 review file)
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : c5d87f8e5 Merge integration (paquet 37 entered) into paquet 38
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 729bc5e81 Merge remote-tracking branch 'origin/eq/petits-v37' into eq/boutons-v37
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 070f9628b Merge remote-tracking branch 'origin/ccr-80af1a1b-mn0wec' into eq/boutons-v37
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 981b9ef99 Merge remote-tracking branch 'origin/eq/scen-remix-mp3-v37' into eq/paquet-35
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 09f04b944 Merge remote-tracking branch 'origin/eq/repare-p34' into eq/paquet-35
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : db4678f1f merge: eq/lot-restes-4 into paquet-34
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 8a33643d6 merge: eq/lot-coquille-7 into paquet-34
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 5d871448b merge: eq/tuto-8-v37 into paquet-34
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 5e4d23725 merge: eq/tri-rejeu-v37 into paquet-34
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 987e8189a merge: eq/plan-v37 into paquet-34
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 4342de053 merge: eq/banc-pristine-v36 into paquet-33
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : a045841d2 merge: eq/banc-sonne-v36 into paquet-33
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : caf6c6d2b Merge remote-tracking branch 'origin/eq/tuto-kit-v36' into eq/paquet-32
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : b26ae6b46 Merge remote-tracking branch 'origin/eq/remix-banc-v36' into eq/paquet-32
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 050efc3f3 Merge remote-tracking branch 'origin/eq/padlive-morceau-v36' into eq/paquet-31
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : fa40f6ca8 Merge remote-tracking branch 'origin/eq/tuto-roll-v36' into eq/paquet-31
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 2970cec91 Merge integration into eq/banc-instable-selftest
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 4666112eb Merge eq/bentest-remix into paquet 30
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 26e11b8f6 Merge eq/code-remix into paquet 30
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : f2a6b3c23 Merge eq/humantester-v2 into paquet 30
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 27aa62628 Merge remote-tracking branch 'origin/ccr-80af1a1b-mn0wec' into eq/entree-paquet-28
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 9885037c5 Merge remote-tracking branch 'origin/eq/tour-9-ecrans-lents-approot' into eq/paquet-28
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : e83a2c698 Merge remote-tracking branch 'origin/eq/banc-instable-ancres' into eq/paquet-28
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 47c1ad8cb Merge remote-tracking branch 'origin/eq/tour-9-robot-oracles-2' into eq/paquet-28
+garde-integration : entrée de paquet : c554cea0c Merge package eq/paquet-21 324f88894 (CI 1171 green) into integration [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 37a6ff466 Merge package t9-3d2 6c51a7235 (CI 1154 green) into integration [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 0fdbdf9c3 Merge eq/tri-retours-1214 (docs: triage of 2026-12-14 feedback) [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 08521e93e docs: merge reviewed robot repair plan [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 97495bc39 Merge debug-method audit (CLAUDE.md split, REGLES-CHEF) [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 60f10048b Merge lot tri-couloirs-2 (docs only), ENREG-ARABE-1 opened [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : df080569c docs: merge couloir sweep (216 ticked, 107 open) [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 7b54208ff merge: paquet 6 (MS-3, MS-4, GUIDE-3, GUIDE-4), CI 1113 green
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : f4af580de docs: merge Moteur seul triage [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 0b0951272 Merge paquet v25 (CI 1098 green) [skip ci]
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : 631d1934f Merge paquet 13 / CI 1091 green on 1f4d025e
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : af065c25c Merge remote-tracking branch 'origin/claude/audit-bug-fixes-08m5qk' into ccr-80af1a1b-mn0wec
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : a1d6517d0 Merge package padlive (MENUS-V19, FIX-PADLIVE) into integration
+garde-integration : fusion à la main pardonnée (ERREURS-PASSEES) : c5864d085 Merge package FIN (I18N, FIN, TOM) into integration
+garde-integration : 231 fusion(s) de ccr-80af1a1b-mn0wec depuis le gel (9fee269af), toutes du portail, pardonnées, de textes seuls ou entrées de paquet.
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 2.970s
+
+OK
+garde-marbre : 2eeb2d653..308c62f74 (base commune avec origin/ccr-80af1a1b-mn0wec) : 0 ligne(s) retirée(s) ou changée(s), 0 ligne(s) ajoutée(s) à docs/DECISIONS.md.
+controles-rapides : tout est vert

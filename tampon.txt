@@ -1,0 +1,9 @@
+paquet: eq/paquet-51
+morceau: prevol-controles
+tete: 308c62f7447d11ffa23755ca7d52f796996da0ff
+code: f2522e79a7ad77b88ba7e92fcfae88b9d0c3c8e2
+verdict: vert
+fichier: joue.txt acbbd04e0d49e1a22ebeb054e85b5df2c136e8af7bfc3c7c225c21b9d89c98eb
+fichier: journal.txt 666cf143cf605ab1180422a6555f1e42a3dd22542cc38b9242e780e37ab6980f
+date: 2026-12-24T03:46:10Z
+sceau: 05dd685af8a4ddc76991c9a101db1ff194156231d96de9af39f50eefb9a7dd4c

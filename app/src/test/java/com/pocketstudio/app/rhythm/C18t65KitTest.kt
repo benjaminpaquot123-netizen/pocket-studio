@@ -133,10 +133,42 @@ class C18t65KitTest {
     }
 
     @Test
-    fun aLongKitNameIsNotCutInTheMiddleOfAWord() = assertEquals("Un kit au nom…", kitName(on("Un kit au nom vraiment long")))
+    fun aLongKitNameIsNotCutInTheMiddleOfAWord() = assertEquals("Un kit au nom vraiment…", kitName(on("Un kit au nom vraiment long")))
 
     @Test
-    fun aLongKitNameOfOneWordSaysItGoesOn() = assertEquals("Superpercussionnis…", kitName(on("Superpercussionnistes")))
+    fun aLongKitNameOfOneWordIsWhole() = assertEquals("Superpercussionnistes", kitName(on("Superpercussionnistes")))
+
+    /** Longer than a pad keeps, one word only: its first letters, and « … » says that it goes on. */
+    @Test
+    fun aLongKitNameOfOneWordSaysItGoesOn() = assertEquals("Superpercussionnistiqu…", kitName(on("Superpercussionnistiquement")))
+
+    /** Cut by the pads to eighteen signs, « … » with them: it is not cut a second time. */
+    @Test
+    fun aKitNameThePadsEndedIsNotCutAgain() = assertEquals("Un kit au nom bel…", kitName(on("Un kit au nom bel extraordinaire")))
+
+    // A project saved before the pads' names ended with « … »: its kit's name is cut net at eighteen letters.
+
+    private fun savedBefore(kit: String) = Project().let { p ->
+        p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l -> l.copy(sample = PadSample("x.wav", "${kit.take(18)} · ${DefaultNames.KIT_PADS[i]}")) }))
+    }
+
+    @Test
+    fun aKitNameSavedCutIsNotCutInTheMiddleOfAWord() = assertEquals("Un kit au nom…", kitName(savedBefore("Un kit au nom vraiment long")))
+
+    @Test
+    fun aKitNameOfOneWordSavedCutSaysItGoesOn() = assertEquals("Superpercussionnis…", kitName(savedBefore("Superpercussionnistes")))
+
+    @Test
+    fun theTileOfAKitNameSavedCutIsMarked() = marksIts(savedBefore("Un kit au nom vraiment long"), "Un kit au nom vraiment long")
+
+    @Test
+    fun theTileOfAKitNameThePadsEndedIsMarked() = marksIts(on("Un kit au nom bel extraordinaire"), "Un kit au nom bel extraordinaire")
+
+    @Test
+    fun theTileOfAKitOfOneVeryLongWordIsMarked() = marksIts(on("Superpercussionnistiquement"), "Superpercussionnistiquement")
+
+    private fun marksIts(p: Project, kit: String) =
+        assertEquals(listOf("kit_choice_a"), marked(p, KitChoice("a", kit, KitChoice.PACK), KitChoice("b", "Studio", KitChoice.BUILT_IN), KitChoice("c", "Un autre kit", KitChoice.PACK)))
 
     @Test
     fun control_aShortKitNameIsWhole() = assertEquals("Boom bap", kitName(on("Boom bap")))

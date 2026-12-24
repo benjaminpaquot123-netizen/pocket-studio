@@ -358,9 +358,12 @@ private fun CompactRailItem(e: NavEntry, height: androidx.compose.ui.unit.Dp, pl
         // C18-langues-01: a line as high as its letters: with the theme's 24 sp line, no size stood under the icon and the
         // name went down to 1 sp. Its line follows its size (em).
         val style = MaterialTheme.typography.labelMedium.copy(lineHeight = 1.17.em, letterSpacing = 0.sp)
+        // Its floor is 11 sp as seen at 100 %, whatever the phone's font (past 130 % WholeWordsAutoSize lowers it itself):
+        // « Mon morceau », « Compartilhar » are wider than the rail at 11 sp and a 115 % font.
+        val floor = (11f / androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceIn(1f, 1.3f)).sp
         Text(e.label, color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, style = style,
-            modifier = Modifier.padding(horizontal = 3.dp),
-            autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, style.fontSize))
+            modifier = Modifier.padding(horizontal = 2.dp),
+            autoSize = com.pocketstudio.ui.WholeWordsAutoSize(floor, style.fontSize))
     }
 }
 

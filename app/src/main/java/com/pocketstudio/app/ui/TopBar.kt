@@ -383,6 +383,10 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (redoRoom) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     fun fitChip(w: Dp, chip: Dp?, redoFirst: Boolean) = topBarLayout(if (songOnTop || !ui.songButton) w else w - songRoom - PLAY_GAP, ui.scene != null, modeChip = chip, redoFirst = redoFirst, fontScale = fontScale)
+    // Report 0.22.1: ↶ at the thumb and no room for ↷ here: ↶ is not shown up here either, its 48 dp go to the rest
+    // (on Sons the name had gone to a line of its own). ↷ stays at the thumb with it.
+    fun fitRow(chip: Dp?) = fitChip(rowWidth, chip, ui.redoFirst)
+        .let { if (ui.undo && ui.undoAtThumb && !(it.showRedo && ui.redo)) fitChip(rowWidth + BUTTON, chip, ui.redoFirst).copy(showRedo = false) else it }
     // V1-198, V1-250: the mode's whole word (« Eenvoudig ») where the bar keeps all it shows; else the usual chip, its word smaller.
     val chipMax = ui.mode?.let { mode ->
         val usual = modeChipMax(mode)
@@ -393,7 +397,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
         // What a chip of this width leaves: the same row and buttons and, on the name's own line, the whole name on one line.
         fun kept(max: Dp): Any {
             // (The row's own gaps, 2 dp the budget does not count, stay the name's when the chip grows.)
-            val l = fitChip(rowWidth, max + CHIP_MARGIN + (if (max > usual) 2.dp else 0.dp), ui.redoFirst).copy(sceneMaxWidth = 0.dp)
+            val l = fitRow(max + CHIP_MARGIN + (if (max > usual) 2.dp else 0.dp)).copy(sceneMaxWidth = 0.dp)
             if (l.modeInRow && !songOnTop) return l
             val rest = maxWidth - 18.dp - (if (songOnTop) songRoom else 0.dp) - (max + CHIP_MARGIN)
             // A name on more lines there already: the chip takes nothing more from it (its width is part of the answer).
@@ -402,10 +406,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
         // The widest that costs nothing: a word a little smaller still reads whole.
         generateSequence(whole) { it - 1.dp }.takeWhile { it > usual }.firstOrNull { kept(it) == kept(usual) } ?: usual
     }
-    fun fit(w: Dp, redoFirst: Boolean = ui.redoFirst) = fitChip(w, chipMax?.plus(CHIP_MARGIN), redoFirst)
-    // Report 0.22.1: ↶ at the thumb and no room for ↷ here: ↶ is not shown up here either, its 48 dp go to the rest
-    // (on Sons the name had gone to a line of its own). ↷ stays at the thumb with it.
-    val fitted = fit(rowWidth).let { if (ui.undo && ui.undoAtThumb && !(it.showRedo && ui.redo)) fit(rowWidth + BUTTON).copy(showRedo = false) else it }
+    val fitted = fitRow(chipMax?.plus(CHIP_MARGIN))
     // Tour 9, F107: the name keeps its place in the row (a line of its own took the screens' height, the keys and
     // the labels lying down); « Sauvegardé » is tried smaller before its tick is left alone (SavedWord).
     val barWidth = maxWidth
@@ -416,7 +417,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     // SEA-47 (lot F29): where ↷ comes only after a first ↶ (the Mode simple, or a narrow bar where ↷ has nowhere else),
     // it came in after ↶ and pushed it 48 dp aside: a second tap at the same spot hit « Rétablir ». There ↷ comes in
     // before ↶, so ↶ stays under the thumb. A wide Pro bar, where ↷ is always there, keeps ↶ ↷.
-    val redoBeforeUndo = !ui.undoAtThumb && (ui.mode == true || (ui.redoFirst && !fit(rowWidth, redoFirst = false).showRedo))
+    val redoBeforeUndo = !ui.undoAtThumb && (ui.mode == true || (ui.redoFirst && !fitChip(rowWidth, chipMax?.plus(CHIP_MARGIN), redoFirst = false).showRedo))
     androidx.compose.foundation.layout.Column {
     // Squeezed (a small phone with a big text size): the project's name gets a line of its own
     // above the buttons (never gone), the folder alone stays in the row.

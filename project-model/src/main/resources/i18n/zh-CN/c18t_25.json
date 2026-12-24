@@ -2,5 +2,6 @@
   "Rien n'a changé : le fondu est déjà là.": "没有任何改变：淡入淡出已经有了。",
   "Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.": "没有任何改变：淡入淡出已经有了，或者 16 条曲线都已占用。",
   "Énergie %1$d sur tout « %2$s »": "整个“%2$s”都用能量 %1$d",
-  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "没有任何改变：淡入淡出只能放在歌曲的前 %d 小节。"
+  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "没有任何改变：淡入淡出只能放在歌曲的前 %d 小节。",
+  "Rien n'a changé : un fondu se pose dans la première mesure du morceau.": "没有任何改变：淡入淡出只能放在歌曲的第一小节。"
 }

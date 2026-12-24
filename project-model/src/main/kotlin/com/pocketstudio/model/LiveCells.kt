@@ -250,7 +250,8 @@ fun Project.withCopiedCell(fromKey: String, fromScene: Int, toKey: String, toSce
     if (!LiveCells.canCopy(fromKey, toKey) || !cellHasContent(fromKey, fromScene)) return null
     return when (LiveCells.kindOf(toKey)) {
         LiveCells.Kind.DRUMS -> editBrick(toScene) { s ->
-            s.copy(drums = s.drums.copy(steps = from.drums.steps, lanes = s.drums.lanes.mapIndexed { i, l -> l.copy(hits = from.drums.lanes.getOrNull(i)?.hits ?: emptyMap()) }))
+            val lanes = s.drums.lanes.mapIndexed { i, l -> l.copy(hits = from.drums.lanes.getOrNull(i)?.hits ?: emptyMap()) }
+            s.copy(drums = s.drums.copy(steps = from.drums.steps, lanes = lanes, metreBefore = from.drums.metreBefore))
         }
         LiveCells.Kind.ACID -> editBrick(toScene) { s -> s.copy(acid = from.acid) }
         LiveCells.Kind.NOTES -> {

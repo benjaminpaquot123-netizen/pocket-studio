@@ -334,6 +334,8 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                 // so it is registered last and wins.
                 androidx.compose.runtime.key(ui.step, ui.rows) {
                     androidx.activity.compose.BackHandler(enabled = style != null && ui.step > 0) { actions.back() }
+                    // V1-106: the search open, « Retour » closes it, not the assistant and its choices.
+                    androidx.activity.compose.BackHandler(enabled = searching && ui.current == StarterWizard.Step.Style) { searching = false }
                 }
             }
             }

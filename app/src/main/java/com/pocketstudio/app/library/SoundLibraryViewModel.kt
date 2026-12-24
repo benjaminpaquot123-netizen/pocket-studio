@@ -452,15 +452,15 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             val installed = withContext(Dispatchers.IO) { PackStore.installed(app) }
             // Only what got in: a pack that failed stays offered by « Tout compléter ».
             markSeen(installed.map { it.id })
-            val names = entries.associate { it.id to it.name }
+            val names = entries.associate { it.id to packShown(it.name) }
             // A pack asked for meanwhile that the queue did not hold: its turn, as it was told.
-            val next = waiting.keys.filter { id -> id !in names && installed.none { it.id == id } }
+            val next = waiting.filterKeys { id -> id !in names && installed.none { it.id == id } }
             waiting.clear()
             // A pack is still missing (stopped, failed or coming on its own): nothing says that all of them are there.
             val missing = _packs.value.copy(installed = installed).toDownload.isNotEmpty()
             saidBefore = when {
                 result.failed.isNotEmpty() -> {
-                    val failed = result.failed.keys.joinToString(", ") { id -> names[id] ?: id }
+                    val failed = result.failed.keys.joinToString(com.pocketstudio.model.i18n.listComma()) { id -> names[id] ?: id }
                     tr(
                         "%1\$s ; %2\$s (%3\$s) : touche « Tout compléter » pour réessayer.", packsInstalled(result.installed.size),
                         trCount(result.failed.size, "1 n'a pas pu venir", "%d n'ont pas pu venir"), failed,
@@ -471,12 +471,16 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
                 missing -> packsInstalled(result.installed.size)
                 else -> tr("%s : toute la bibliothèque est à jour.", packsInstalled(result.installed.size))
             }
+            // Stopped: the packs promised their turn after the queue do not come either, and « Tout compléter » may not hold them.
+            if (result.cancelled && next.isNotEmpty()) {
+                saidBefore += "\n" + tr("Pas téléchargé : %s.", next.values.joinToString(com.pocketstudio.model.i18n.listComma()))
+            }
             _packs.update { it.copy(installed = installed, queue = null, message = said()) }
             if (result.installed.isNotEmpty()) {
                 AppLog.add("Packs installés : ${result.installed.joinToString()}")
                 refreshWizardDefaults()
             }
-            if (!result.cancelled) next.forEach { startPack(it, afterQueue = true) }
+            if (!result.cancelled) next.keys.forEach { startPack(it, afterQueue = true) }
         }
     }
 

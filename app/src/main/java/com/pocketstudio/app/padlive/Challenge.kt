@@ -54,11 +54,13 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.guide.GuideListenPlayer
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.session.livePadColor
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.PadChallenge
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
+import com.pocketstudio.ui.TrackColors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -100,15 +102,28 @@ internal val ChallengeUi.shown: PadChallenge.Challenge?
     }
 
 /**
- * The colours of [page]'s pads, keyed by pad: while [c] is open on that page, each pad its rhythm hits has a colour of its
- * own on the page, so a dot names its pad (T5-DEFI-COULEURS); the pads and the dots both take them.
+ * The colours of [page]'s pads, keyed by pad: the sound's own ([livePadColor]: a piece keeps the colour of the workshop, as
+ * on « Gros pads », C18-live-65). While [c] is open on that page, each pad its rhythm hits has a colour no other pad of the
+ * page shows, so a dot names its pad (T5-DEFI-COULEURS); the pads and the dots both take them.
  */
-internal fun padColors(pads: com.pocketstudio.model.LivePads, page: Int, c: PadChallenge.Challenge?): Map<Int, androidx.compose.ui.graphics.Color> {
+internal fun padColors(pads: com.pocketstudio.model.LivePads, page: Int, c: PadChallenge.Challenge?): Map<Int, Color> {
     val first = PadLive.pad(page, 0)
-    val names = (0 until PadLive.PAGE_SIZE).mapNotNull { slot -> pads.at(first + slot)?.let { slot to it.name } }.toMap()
-    val marked = c?.hits.orEmpty().map { it.pad }.filter { PadLive.pageOf(it) == page }.map { it - first }.toSet()
-    return com.pocketstudio.app.session.livePageColors(names, marked).mapKeys { (slot, _) -> first + slot }
+    val clips = (first until first + PadLive.PAGE_SIZE).mapNotNull { pad -> pads.at(pad)?.let { pad to it } }.toMap()
+    val out = clips.mapValuesTo(LinkedHashMap()) { (pad, clip) -> livePadColor(clip, pad - first) }
+    val marked = c?.hits.orEmpty().map { it.pad }.filter { it in clips }.toSet()
+    val used = out.filterKeys { it !in marked }.values.toMutableSet()
+    // The pieces first: of two marked pads that look alike, the piece keeps its colour.
+    for (pad in marked.sortedWith(compareBy({ clips.getValue(it).color <= 0 }, { it }))) {
+        val own = out.getValue(pad)
+        val pick = if (own !in used) own else MARK_COLORS.firstOrNull { it !in used } ?: own
+        out[pad] = pick
+        used += pick
+    }
+    return out
 }
+
+/** Where a marked pad that looks like another finds its colour: the tracks', then other hues. */
+private val MARK_COLORS: List<Color> = TrackColors + (0 until 24).map { Color.hsv(it * 15f + 7f, 0.55f, 0.95f) }
 
 /**
  * The challenges' logic, held by [PadLiveController.challenge]: the rhythm of the level to play
@@ -322,6 +337,25 @@ class ChallengeController(private val vm: RhythmViewModel) {
         return u.c.hits.getOrNull(u.at)?.pad
     }
 
+    /** [src] at [rate], read between its frames as [PadSound.shaped] does: a sound made at another rate was left out. */
+    private fun atRate(src: Pcm, rate: Int): Pcm {
+        if (src.sampleRate == rate || src.sampleRate <= 0 || src.frames == 0) return src
+        val ch = src.channels
+        val step = src.sampleRate.toDouble() / rate
+        val out = FloatArray((src.frames / step).toInt().coerceAtLeast(1) * ch)
+        for (k in 0 until out.size / ch) {
+            val pos = k * step
+            val i = pos.toInt().coerceAtMost(src.frames - 1)
+            val next = (i + 1).coerceAtMost(src.frames - 1)
+            val frac = (pos - i).toFloat()
+            for (c in 0 until ch) {
+                val v = src.data[i * ch + c]
+                out[k * ch + c] = v + frac * (src.data[next * ch + c] - v)
+            }
+        }
+        return Pcm(out, ch, rate)
+    }
+
     /**
      * The example: each hit's pad sound (its pitch, reverse and attack, at its volume) where the
      * rhythm puts it, stereo at the engine's rate. Off the main thread.
@@ -333,8 +367,7 @@ class ChallengeController(private val vm: RhythmViewModel) {
         for (pad in c.hits.map { it.pad }.distinct()) {
             val clip: LiveClip = clips.at(pad) ?: continue
             val src = runCatching { PadSound.shaped(vm.padSamples.read(clip.file), clip) }.getOrNull() ?: continue
-            if (src.sampleRate != rate) continue
-            sounds[pad] = src
+            sounds[pad] = atRate(src, rate)
         }
         if (sounds.isEmpty()) return null
         val frames = PadChallenge.exampleFrames(c, rate)
@@ -464,8 +497,9 @@ internal fun ChallengePanel(
             is ChallengeUi.Done -> resultWords(ui.result)
             ChallengeUi.Off -> ""
         }
+        // C18-live-107: without a « coup » pad, these words are all there is to act on (no button under them): never cut.
         Text(
-            line, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            line, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, maxLines = if (ui is ChallengeUi.NoShots) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }.testTag("padlive_challenge_line"),
         )
         // T17-34: what to do next right under the words that ask for it, never under the fold.
@@ -496,7 +530,7 @@ internal fun ChallengePanel(
             val missed = missedWords(ui.c, ui.result)
             if (missed != null) {
                 Text(
-                    missed, style = MaterialTheme.typography.labelLarge, color = Neon.Red, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    missed, style = MaterialTheme.typography.labelLarge, color = Neon.RedText, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth().testTag("padlive_challenge_missed"),
                 )
             }

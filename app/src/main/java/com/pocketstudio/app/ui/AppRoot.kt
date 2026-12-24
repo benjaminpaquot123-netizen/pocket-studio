@@ -307,7 +307,7 @@ private fun GuideBubblePlace(asks: ShellAsks, bottomBarPx: Int, spots: com.pocke
         }
     }
     // Never gone by the clock: its room given back moved the keys under the finger. It goes with the page it is about
-    // (once the Guide has settled on it), at « Compris » or at Retour.
+    // (once the Guide has settled on it), with the Guide opened again (it waited for that), at « Compris » or at Retour.
     val here by androidx.compose.runtime.rememberUpdatedState(page)
     LaunchedEffect(targets) {
         kotlinx.coroutines.delay(GUIDE_SETTLE_MS)
@@ -3214,7 +3214,8 @@ fun AppRoot() {
             }
             }
         } },
-        // The notice and the Guide's bubble do take their room (C18T-43): they stay until « Compris », and hid what they lay on.
+        // The notice and the Guide's bubble take a room of their own (C18T-43): they stay until « Compris », and hid what they lay on.
+        // Not the short word below, which goes by itself:
         // « Fait : … Annuler »: laid over the top bar after the Scaffold (lot C09). A line of its own in the bottom bar
         // (tour 6, N15, tried) took room from the page and gave it back six seconds later, and the page moved under the
         // finger (replay t4-26); floating over the page's foot it hid the keys and « Mes fichiers » (CMA-29, SEA-04).
@@ -4821,7 +4822,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         // names (it sat on the Guide's folded bar), in a room the page leaves it (C18T-43: it lay on « Nouvelle prise »).
         GuideVeil(spots, guideSpot.orEmpty())
         GuideBubblePlace(
-            asks, bottomBarPx, spots, guideSpot.orEmpty(), page = tab to toolPage,
+            asks, bottomBarPx, spots, guideSpot.orEmpty(), page = here() to guideOpen,
             // The voice's page has no lit control: its first track's card comes in sight, with its buttons.
             reveal = { if (tab == AppTab.Audio) audioShown = rhythmVm.project.value.audioTracks.firstOrNull()?.id },
         ) { guideSpot = null }

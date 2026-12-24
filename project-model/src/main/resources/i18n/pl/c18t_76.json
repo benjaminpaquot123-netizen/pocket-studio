@@ -7,5 +7,5 @@
   "Il manque %d pads dans ta prise : leurs fichiers sont illisibles.": "Brakujące pady w twoim nagraniu: %d. Ich plików nie da się odczytać.",
   "Une ancienne prise manque : son fichier n'est plus sur le téléphone.": "Brakuje starszego nagrania: jego pliku nie ma już w telefonie.",
   "%d anciennes prises manquent : leurs fichiers ne sont plus sur le téléphone.": "Brakujące starsze nagrania: %d. Ich plików nie ma już w telefonie.",
-  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "Czekające nagranie zostało anulowane: dotknij ponownie „Nagraj to, co gram”, aby je wznowić."
+  "La prise qui attendait est annulée : retouche « Enregistrer ce que je joue » pour la relancer.": "Czekające nagranie zostało anulowane: dotknij ponownie „Nagraj to, co gram”, aby uruchomić je od nowa."
 }

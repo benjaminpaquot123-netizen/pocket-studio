@@ -398,17 +398,26 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             // The assistant opened on a style before the packs were known: its lines move to them.
             refreshWizardDefaults()
             val known = _packs.value.index as? IndexState.Ready
-            if (known != null && !known.offline) return@launch
-            // The copy read offline stays in sight while the list is asked for again.
+            // A list already read stays in sight and serves while it is asked for again: the network may have come, or gone.
+            val asked = ++listAsked
             if (known == null) _packs.update { it.copy(index = IndexState.Loading) }
+            var offline = false
             val index = withContext(Dispatchers.IO) {
-                var offline = false
                 runCatching { PackStore.fetchIndex(app) { offline = true } }.fold(
                     { it?.let { i -> IndexState.Ready(i, offline) } ?: IndexState.Unavailable },
-                    { IndexState.Failed(tr("La liste des packs n'a pas pu être chargée (réseau ?).")) },
+                    {
+                        offline = it is java.io.IOException
+                        IndexState.Failed(tr("La liste des packs n'a pas pu être chargée (réseau ?)."))
+                    },
                 )
             }
-            if (known != null && index !is IndexState.Ready) return@launch
+            // Asked again meanwhile: the later answer is the right one.
+            if (asked != listAsked) return@launch
+            // The list read online is kept as it is; only the network's coming and going is noted.
+            if (known != null && (!known.offline || index !is IndexState.Ready)) {
+                if (index is IndexState.Ready || offline) listOffline(offline)
+                return@launch
+            }
             // The first time: what is installed counts as seen; with nothing installed, the whole
             // list does (« Tout télécharger » is there for it): only later packs are « new ».
             if (index is IndexState.Ready && seenPacks() == null) {
@@ -418,6 +427,13 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             _packs.update { it.copy(index = index) }
         }
     }
+
+    /** How many times the list of packs was asked for (main thread). */
+    private var listAsked = 0
+
+    /** The list shown stays; the network answers, or no longer does. */
+    private fun listOffline(offline: Boolean) =
+        _packs.update { ui -> (ui.index as? IndexState.Ready)?.let { ui.copy(index = it.copy(offline = offline)) } ?: ui }
 
     private fun prefs() = getApplication<Application>().getSharedPreferences("packs", android.content.Context.MODE_PRIVATE)
 
@@ -485,6 +501,7 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
             readInWizard.keys -= saidBefore.orEmpty().lines().toSet()
             _packs.update { it.copy(installed = installed, queue = null, message = said()) }
             if (result.installed.isNotEmpty()) {
+                listOffline(false)
                 AppLog.add("Packs installés : ${result.installed.joinToString()}")
                 refreshWizardDefaults()
             }
@@ -536,12 +553,12 @@ class SoundLibraryViewModel(app: Application, private val handle: SavedStateHand
                     readInWizard.keys -= m.lines().toSet()
                 }
             }
+            // A pack that came: the network is back.
+            if (error == null) listOffline(false)
             val ready = readyWords(arrivedTogether)
             _packs.update {
                 it.copy(
                     installed = installed,
-                    // A pack that came: the network is back.
-                    index = (it.index as? IndexState.Ready)?.takeIf { r -> r.offline && error == null }?.copy(offline = false) ?: it.index,
                     downloading = it.downloading - id,
                     message = said(),
                     readyNote = if (error == null) ready else it.readyNote,

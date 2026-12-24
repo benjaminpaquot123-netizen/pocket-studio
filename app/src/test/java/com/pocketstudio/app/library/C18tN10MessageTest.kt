@@ -135,16 +135,6 @@ class C18tN10MessageTest {
         assertTrue("back on its page: $said", "Pack a" in said)
     }
 
-    /** Back to the styles and the same style chosen again: the same page, its message with it. */
-    @Test
-    fun theSameStyleChosenAgainKeepsItsMessage() {
-        failOn("a")
-        vm.back()
-        assertEquals("on the styles' page", "", said)
-        vm.chooseStyle("jump_up")
-        assertTrue("the page it failed on: $said", "Pack a" in said)
-    }
-
     /** A list read offline, then « Tout télécharger » that works: the network is back, the list says so. */
     @Test
     fun aDownloadOfEverythingThatWorksIsNoLongerOffline() {

@@ -1,3 +1,2 @@
 joue: bash scripts/bench/fusion-equipes.sh c18t 02 04 18 16 05 08 03 38 09 17 07 06 25 15 63 12 14 13 19 30 93 58 36 73 39 92 20 59 40 64 31 61 21 67 46 32 65 72 70 60 62 48 75 51 55 34 66 37 27 80 n1 26 68 69 33 11 n2 44
-duree: 6135 s
-boost: actif (PS_JUGE_BOOST)
+duree: 5 s

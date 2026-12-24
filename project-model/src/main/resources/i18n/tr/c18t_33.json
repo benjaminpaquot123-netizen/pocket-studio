@@ -1,1 +1,9 @@
-{}
+{
+  "Tu n'as pas de réseau : connecte-toi avant de télécharger.": "Ağ bağlantın yok: indirmeden önce bağlan.",
+  "« %s » joue dans %s.": "“%s”, %s içinde çalıyor.",
+  "Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».": "Silebilmek için her şarkıyı aç ve “Şarkıdan çıkar”a dokun.",
+  "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "Çöp kutusundaki bir şarkı için: geri yükle ve bunu içinden çıkar ya da çöp kutusunu boşalt.",
+  "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "“%s” az önce bir şarkıda kullanıldı: geri dönersen diye uygulama onu saklıyor. Şu tarihten itibaren silebilirsin: %s.",
+  "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "Şarkıların şu anda okunamıyor: içlerinden biri çalıyor olabilir diye “%s” saklanıyor. Daha sonra tekrar dene.",
+  "Ses bouts de l'atelier partiront avec elle : %d.": "Atölyedeki parçaları da onunla birlikte gidecek: %d."
+}

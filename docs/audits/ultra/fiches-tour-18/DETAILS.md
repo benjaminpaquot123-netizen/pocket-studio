@@ -10,7 +10,7 @@ Sources : `RAPPORT-VAGUE-1.md` (24ba57d03, 147 détails) et `RAPPORT-VAGUE-2.md`
 | N° | Défaut | Phrase d’acceptation | Fichiers probables | Lot |
 |---|---|---|---|---|
 | V1-123 | L'aide cite « Enregistrer la chanson en .zip », mais le bouton s'appelle « Partager la chanson (.zip) ». | L'aide cite le bouton du .zip : le même nom, mot pour mot, est écrit sur le bouton. | ?ScreenHelp.kt ; ?AppRoot.kt:1187 | 27 fait |
-| V1-124 | Le nom du pad est coupé (« Loop di c… ») et son mode réduit à une lettre (le mode seul : C18-langues-03). | Je regarde un pad : son nom et son mode se lisent en mots entiers. | PadLiveScreen.kt:710, PadLiveScreen.kt:864 | 50 fait |
+| V1-124 | Le nom du pad est coupé et son mode réduit à une lettre (le mode seul : C18-langues-03). | Je regarde un pad : son nom et son mode se lisent en mots entiers. | PadLiveScreen.kt:710, PadLiveScreen.kt:864 | 50 fait |
 | V1-125 | L'aide place ⋮ en haut avec Live et Remix, mais il est en bas et son menu ne les contient pas. | Je lis la visite : elle place ⋮ là où il est et cite seulement ce que son menu contient. | GuideDialog.kt:104, FrenchWords.kt:29 | 43 fait |
 | V1-126 | Le chiffre du décompte change sans explication, pris pour un nombre de mesures | Le décompte démarre : le mot « Décompte » accompagne le chiffre. | ?PlayStrip.kt ; ?TopBar.kt | 44 fait |
 | V1-127 | La copie d'une copie s'appelle « Mon premier rythme ( (avant la séance) » : parenthèse ouverte et mot perdu. | Je copie une copie : son nom garde ses mots entiers et ses parenthèses fermées. | ProjectCatalog.kt:464, DefaultNames.kt:85 | 24 à venir |
@@ -80,7 +80,7 @@ Sources : `RAPPORT-VAGUE-1.md` (24ba57d03, 147 détails) et `RAPPORT-VAGUE-2.md`
 | V1-198 | Sur tablette, la pastille du mode est coupée malgré la place. | Sur tablette, la pastille du mode montre son mot en entier. | ModeChoice.kt:384, TopBar.kt:244 | 44 fait |
 | V1-200 | « Un morceau vide » est promis, la chanson entière y est déjà posée | Je choisis « Un morceau vide » : le morceau s'ouvre sans rien de posé, la chanson attend dans le Remix. | RemixFromHome.kt:138 | 30 fait |
 | V1-201 | En allemand à 130 %, « Durchgänge » est coupé, le « e » seul à la ligne. | En allemand à 130 %, « Durchgänge » tient entier sur une ligne. | TimelineScreen.kt:2023 | 27 fait |
-| V1-202 | Le nom de la chanson est coupé partout (« Ma cha… ») | J'ouvre une chanson au nom long : son nom se lit en entier au moins à un endroit de l'écran. | ?StemBoardScreen.kt, ?WorkshopScreen.kt | 42 fait |
+| V1-202 | Le nom de la chanson est coupé partout | J'ouvre une chanson au nom long : son nom se lit en entier au moins à un endroit de l'écran. | ?StemBoardScreen.kt, ?WorkshopScreen.kt | 42 fait |
 | V1-203 | Le nom de l'écran en tête de la note reste en français (« Mixeur ») dans l'appli en arabe. | Appli en arabe : le nom de l'écran en tête de la note s'écrit en arabe. | ?RetoursUi.kt:288, ?Retours.kt | - |
 | V1-204 | Le message dit 7 bouts rangés, le titre juste au-dessus dit 6 | Je range des bouts : le message et le titre annoncent le même nombre. | CutScreen.kt:1023, CutScreen.kt:897 | 39 fait |
 | V1-205 | Le nombre de mesures entre − et + ne se touche pas pour l'écrire | Je touche le nombre de mesures entre − et + : je peux l'écrire au clavier. | ?AudioTracksScreen.kt:743, ?SessionScreen.kt:674 | 55 fait |
@@ -98,7 +98,7 @@ Sources : `RAPPORT-VAGUE-1.md` (24ba57d03, 147 détails) et `RAPPORT-VAGUE-2.md`
 | V1-217 | Après le choix « 15 s autour du refrain », la rangée revient au début et aucune partie allumée n'est visible | Je choisis « 15 s autour du refrain » : la partie choisie reste allumée et visible dans la rangée. | VideoSheet.kt:144, VideoSheet.kt:164 | 27 fait |
 | V1-218 | Après le partage, « Enregistré dans Musique » s'affiche tout en haut de la page, hors de vue. | Je partage : le message de fin s'affiche dans la partie visible de l'écran. | MixerScreen.kt:1034, ?ShareSheet.kt:1191 | 27 fait |
 | V1-219 | Le partage écrit « ta voix » sur un couplet alors qu'aucune voix n'a été enregistrée | J'ouvre le partage sans voix enregistrée : aucune partie ne porte « ta voix ». | VideoSheet.kt:79, VideoSheet.kt:164 | 27 fait |
-| V1-220 | Faute de coréen : la particule 가 suit un nom qui finit par une consonne (« “드림”가 »). | En coréen, le message sur « 드림 » s'écrit avec la particule 이. | KoreanParticles.kt:76 | 01 fait |
+| V1-220 | Faute de coréen : la particule 가 suit un nom qui finit par une consonne. | En coréen, le message sur un tel nom s'écrit avec la particule 이. | KoreanParticles.kt:76 | 01 fait |
 | V1-221 | Une partie ajoutée se glisse avant la fin du morceau, sans message | J'ajoute une partie : un message dit son nom et l'endroit où elle est placée. | ?SessionScreen.kt:777, ?PartSheet.kt:150 | 41 à venir |
 | V1-222 | Dans le choix de la partie à partager, deux refrains portent le même nom, sans repère de temps | Je choisis la partie à partager : chaque refrain affiche son moment, par exemple « 1:04 ». | VideoSheet.kt:164, VideoPlan.kt:145 | 27 fait |
 | V1-223 | « Parties différentes » est haché dans une colonne trop étroite. | « Parties différentes » s'affiche en mots entiers, sans coupure au milieu d'un mot. | TimelineScreen.kt:2023, SongVersionsSheet.kt:70 | 27 fait |

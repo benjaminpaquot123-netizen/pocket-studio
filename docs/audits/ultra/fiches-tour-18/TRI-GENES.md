@@ -1,6 +1,6 @@
 # Tour 18 : le tri des gênes
 
-Consigne de Benjamin (2026-12-24) : « Classe les fautes par importance et corrige les grosse et les moyennes ». Les grosses sont déjà confiées (lots N11 et N12) ; voici les moyennes. Les petites sont dans `DETAILS.md`, sans fiche.
+Consigne de Benjamin (2026-12-24) : « Classe les fautes par importance et corrige les grosse et les moyennes ». Les grosses ne sont pas dans ce tri : V1-001 à V1-003 sont tentées (REP-V1-GRAVES, 2a62c4572), V2-001 à V2-003 sont chez N12, les trois graves Acid house et V1-256 chez N11 ; voici les moyennes. Les petites sont dans `DETAILS.md`, sans fiche.
 Sources : `RAPPORT-VAGUE-1.md` (24ba57d03, 119 gênes) et `RAPPORT-VAGUE-2.md` (a8d797298, 154 gênes). Tri par lecture du code : aucun test d’appli lancé. « Tenté » veut dire : le code du lot fini répond à la phrase ; un testeur neuf doit encore le constater.
 
 ## Les comptes
@@ -81,7 +81,8 @@ Deux seulement proposent un changement : V1-086, contraire à `docs/DECISIONS.md
 - Chaque fiche écrit ses textes dans une zone neuve `t18_NN` : ajouter la ligne d’`I18n.AREAS` à l’entrée du paquet (`I18n.kt` est interdit aux lots).
 - V1-071 est fait par le lot 75 (c8ef785a5) mais figure encore dans C18T-56, défaut 5 : à y retirer.
 - V2-155 et V2-156 sont tentés sur N11, encore au travail au moment du tri : à confirmer à sa fin.
-- « Tenté » avec une réserve : V1-118 (jamais prouvé de bout en bout), V1-017 (testé en 360 x 800 debout seulement), V1-176 (absent, couché, sous 440 dp), V1-039 (léger doute). À donner en priorité aux testeurs.
+- « Tenté » avec une réserve : V1-118 (jamais prouvé de bout en bout), V1-017 (testé en 360 x 800 debout seulement), V1-176 (absent, couché, sous 440 dp), V1-039 (léger doute), V1-100 (la grille défile encore sur un très petit écran ou couché). À donner en priorité aux testeurs.
+- Un texte remplacé laisse une clé de traduction inutile, que `I18nCatalogTest#noTranslationIsLeftUnused` refuse : chaque fiche permet de retirer cette seule clé de son ancienne zone. Deux lots côte à côte peuvent donc toucher le même fichier de textes, sur des lignes différentes.
 - V1-066 contredit peut-être la règle T12-19 (la page défile d’abord) : T18-16 le rejoue avant tout, et s’arrête si la règle est en jeu.
 - Les têtes des lots finis ne se contiennent pas toutes : N12 (8520ff278) n’a ni N8 (b9226922d) ni N11 (5501010f0). Une intégration qui les réunit simplifierait la base des quatre fiches ouvrables tout de suite.
 - Connus revus par la vague 2, sans fiche C18T trouvée : T16-04 et T16-07 (tuto), T17-37 (dit déjà fait par eq/rep-accueil), T17-38 et T17-57 (eq/rep-t17-annuler : tests rouges seulement).
@@ -111,7 +112,7 @@ Deux seulement proposent un changement : V1-086, contraire à `docs/DECISIONS.md
 | V1-018 | Liste des morceaux : la fin des noms longs est coupée | **T18-17** | n12 |  |
 | V1-019 | « + » d'un pad vide : aucun chemin pour enregistrer sa voix | tenté : c18t-43 (tête n12@8520ff278) | n12 | AppRoot.kt:6508 (n12) : bouton padlive_pick_voice « Enregistrer ma voix » ; ligne 1124 le relie à la voix ; absent de la base |
 | V1-020 | Confirmation « Retirer la partie » ouverte sous le bord de l’écran | tenté : c18t-25@ca79ab53c | n12 | PartSheet.kt:475-478 : la confirmation se fait défiler dans la vue à son ouverture ; absent de 308c62f |
-| V1-021 | Le tuto demande d'adoucir 12 coups un par un, trois gestes chacun, et aucun coup fort ne reste | tenté : c18t-29@77ed28e58 | n11 | RhythmScreen.kt:1334 (n11) bouton « Tous doux » → TutoController.kt:1057 softenAll ; TutoChecks.kt:1099-1138 garde des coups forts ; absent de 308c62f ; réserve : reste noté dans le rapport du 29, ligne 107 |
+| V1-021 | Le tuto demande d'adoucir 12 coups un par un, trois gestes chacun, et aucun coup fort ne reste | tenté : c18t-29@77ed28e58 | n11 | RhythmScreen.kt:1334 (n11) bouton « Tous doux » → TutoController.kt:1057 softenAll ; TutoChecks.kt:1099-1138 garde des coups forts ; absent de 308c62f |
 | V1-022 | Un chapitre à 6/7 se rouvre à l'étape 1 déjà faite, pas à celle qui manque | C18T-56 | n11 | TutoController.kt:451 (n11) goTo(chapter, step=0) : rouvre toujours à l'étape 1 |
 | V1-023 | « Je le fais » rouvre le panneau du tuto par-dessus la case à adoucir, qui n'est pas marquée | **T18-14** | n11 |  |
 | V1-024 | Le chapitre « Les stabs de piano » crée une piste au son « Hoover » | tenté : c18t-29@77ed28e58 | n11 | TutoChecks.kt:288 et 389 (n11) : la piste créée prend un son de piano ; test C18t29ModeleTest#laPisteDesStabsDePianoEstUnPiano ; absent de 308c62f |
@@ -190,7 +191,7 @@ Deux seulement proposent un changement : V1-086, contraire à `docs/DECISIONS.md
 | V1-097 | « Garder » range la mélodie sans dire où | C18T-35 | n12 | RhythmViewModel.kt:10814-10816 : aucun message ; C18T-35 défaut 10, sans rapport |
 | V1-098 | La prise s'arrête à sa limite sans prévenir | tenté : c18t-05@88e168b78 | n12 | PlayedTake.kt:178 : « La prise s'arrête bientôt (mesures au plus : %d). » ; absent de 308c62f et de base-c18t |
 | V1-099 | La rangée des coupes et ↶ monte ou descend selon le message du bas : on touche à côté | tenté : c18t-39@cb6bc40a1 | n12 | CutScreen.kt:604-625 : le message est posé par-dessus, sans prendre de place dans la page ; absent de 308c62f |
-| V1-100 | Rangées A à F réduites à un filet, panneau ouvert | tenté : c18t-38 (tête n12@8520ff278) | n12 | LiveScreen.kt:536-556, 711-713, 1339-1343 (n12) : sixRows réserve la hauteur des six rangées et de leur lettre avant le panneau ; absent de la base |
+| V1-100 | Rangées A à F réduites à un filet, panneau ouvert | tenté : c18t-38 (tête n12@8520ff278) | n12 | LiveScreen.kt:536-556, 711-713, 1339-1343 (n12) : sixRows réserve la hauteur des six rangées et de leur lettre avant le panneau ; absent de la base ; réserve : sur 360 x 640, couché ou en très gros caractères, la grille défile encore (rapport du lot 38, « Limites ») |
 | V1-101 | « Depuis ma prise » est tout en bas, il faut défiler | C18T-54 | n12 | AudioTracksScreen.kt:777-779 : bouton toujours en bas ; C18T-54 défaut 3, sans rapport |
 | V1-102 | Restaurer : ni message ni carte en vue | tenté : c18t-34@9389e9d2e | n12 | n12@8520ff278 ProjectsViewModel.kt:455-461 message « … est revenu dans tes morceaux. » + messageAbout ; ProjectsScreen.kt:309-313 amène la carte à l'écran ; absents de 308c62f |
 | V1-103 | « Retirer du morceau » est tout en bas, après cinq longs défilements | tenté : c18t-33@169683afe | n12 | RemixScreen.kt:956-957 : le bouton est remonté sous le tableau des pistes, avant les réglages ; absent de 308c62f |

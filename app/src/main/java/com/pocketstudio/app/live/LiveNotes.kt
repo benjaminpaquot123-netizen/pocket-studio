@@ -21,6 +21,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,13 +43,28 @@ import com.pocketstudio.ui.pillColors
 /** The width that gives fourteen white keys about 40 dp each (a tablet, a phone lying down). */
 private val TWO_OCTAVES_FROM = 540.dp
 
+/** C18-live-31: the keyboard as it was left (its octave, the key's notes or a piano), held by the Live page through its tabs. */
+@androidx.compose.runtime.Stable
+internal class LiveNotesState(octave: Int = 4, inKey: Boolean = true) {
+    var octave by mutableIntStateOf(octave)
+    var inKey by mutableStateOf(inKey)
+
+    companion object {
+        /** Kept through a rotation. */
+        val Saver: Saver<LiveNotesState, Any> = listSaver(save = { listOf(it.octave, it.inKey) }, restore = { LiveNotesState(it[0] as Int, it[1] as Boolean) })
+    }
+}
+
 /**
  * The Live page's « Notes »: play an instrument track live, on the notes of the key (no wrong
  * note) or on a piano. During a take the notes go into it, each on its sixteenth, in the part the
  * track plays.
  */
 @Composable
-internal fun LiveNotes(ui: LiveScreenUi, actions: LiveActions, modifier: Modifier = Modifier) {
+internal fun LiveNotes(
+    ui: LiveScreenUi, actions: LiveActions, modifier: Modifier = Modifier,
+    keyboard: LiveNotesState = rememberSaveable(saver = LiveNotesState.Saver) { LiveNotesState() },
+) {
     val tracks = ui.project.instrumentTracks
     Column(modifier.testTag("live_notes"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (ui.cellRecording?.key == com.pocketstudio.model.SongPart.DRUMS) {
@@ -72,8 +89,8 @@ internal fun LiveNotes(ui: LiveScreenUi, actions: LiveActions, modifier: Modifie
         val intoCell = rec != null && (rec.key == com.pocketstudio.model.SongPart.ACID || recId == id)
         // Step 4f: a MIDI keyboard plays the track shown here (its notes go where these keys' go).
         androidx.compose.runtime.LaunchedEffect(id) { actions.selectTrack(id) }
-        var octave by rememberSaveable { mutableIntStateOf(4) }
-        var inKey by rememberSaveable { mutableStateOf(true) }
+        val octave = keyboard.octave
+        val inKey = keyboard.inKey
         val chip = pillColors()
         Row(Modifier.fillMaxWidth().systemGestureExclusion().fadingHorizontalScroll(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             tracks.forEach { t ->
@@ -85,12 +102,12 @@ internal fun LiveNotes(ui: LiveScreenUi, actions: LiveActions, modifier: Modifie
         }
         val settings by com.pocketstudio.app.settings.SettingsStore.state.collectAsState()
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            FilterChip(selected = inKey, onClick = { inKey = true }, label = { Text(tr("Gamme")) }, colors = chip, modifier = Modifier.testTag("live_notes_scale"))
-            FilterChip(selected = !inKey, onClick = { inKey = false }, label = { Text(tr("Clavier")) }, colors = chip, modifier = Modifier.testTag("live_notes_piano"))
+            FilterChip(selected = inKey, onClick = { keyboard.inKey = true }, label = { Text(tr("Gamme")) }, colors = chip, modifier = Modifier.testTag("live_notes_scale"))
+            FilterChip(selected = !inKey, onClick = { keyboard.inKey = false }, label = { Text(tr("Clavier")) }, colors = chip, modifier = Modifier.testTag("live_notes_piano"))
             Box(Modifier.weight(1f))
-            IconButton(onClick = { octave = (octave - 1).coerceAtLeast(1) }, enabled = octave > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Octave plus grave")) }
+            IconButton(onClick = { keyboard.octave = (octave - 1).coerceAtLeast(1) }, enabled = octave > 1) { Icon(Icons.Filled.Remove, contentDescription = tr("Octave plus grave")) }
             Text(NoteNames.pitchClass(12 * (octave + 1), settings.englishNotes) + octave, style = MonoStyle, color = Neon.Cyan)
-            IconButton(onClick = { octave = (octave + 1).coerceAtMost(7) }, enabled = octave < 7) { Icon(Icons.Filled.Add, contentDescription = tr("Octave plus aiguë")) }
+            IconButton(onClick = { keyboard.octave = (octave + 1).coerceAtMost(7) }, enabled = octave < 7) { Icon(Icons.Filled.Add, contentDescription = tr("Octave plus aiguë")) }
         }
         Text(
             if (intoCell) tr("Tes notes vont dans la case. Retouche-la pour arrêter : la boucle se cale sur la mesure.")

@@ -1,0 +1,15 @@
+Écran 198 (588x1278)
+icône (maison) «  Ana sayfa » @ 126,54
+texte « Projelerim » @ 402,54
+bouton (étincelles) «   Bana bir parça yap » @ 294,147
+bouton + «   Yeni şarkı: stil, demo ya da boş » @ 294,243
+bouton (boîte, flèche vers le haut) « Şarkı içe aktar (.zip) » › @ 294,339
+bouton (dossier) « Dosyalarım Bul ve paylaş: M4A, WAV, video, .zip » › @ 271,461
+bouton « ? » @ 547,461
+bouton « Projem 2 AÇIK az önce · 120 BPM · 2 ölçü döngüsü eğitim sürüyor » @ 294,652
+icône ⋮ @ 534,652
+icône (trois points reliés) « Şarkımı paylaş » @ 178,711
+bouton « Projem 1 2 dk önce · 138 BPM · 128 ölçü · 3:43 eğitim sürüyor » @ 294,848
+icône ⋮ @ 534,848
+texte « ▸ Çöp kutusu (1) 30 gün saklanır » @ 112,984
+icône (poubelle et traits) « Çöp kutusunu boşalt » @ 388,985

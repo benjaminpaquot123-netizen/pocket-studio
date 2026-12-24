@@ -1,0 +1,19 @@
+Écran 110 (1200x540)
+texte « 效果 · 打击垫 5（Techno · 拍手） » @ 459,64
+curseur [coupé, état « 中性 », à 50 %, poignée @ 278,119] @ 278,119
+texte « 色彩 » @ 278,140
+texte « 中性 » @ 278,177
+curseur [coupé, état « 0 », à 0 %, poignée @ 474,119] @ 492,119
+texte « 脏度 » @ 492,140
+texte « 0 » @ 492,174
+curseur [coupé, état « 0 », à 0 %, poignée @ 689,119] @ 707,119
+texte « 动感 » @ 707,140
+texte « 0 » @ 706,174
+curseur [coupé, état « 0 », à 0 %, poignée @ 904,119] @ 922,119
+texte « 空间 » @ 922,140
+texte « 0 » @ 921,174
+texte « 公共混响和回声 » @ 270,229
+texte « 混响 发送 » @ 577,294
+texte « 0% » @ 997,295
+curseur [état « 0% », à 0 %, poignée @ 192,351] @ 600,351
+texte « 关闭 » @ 982,468

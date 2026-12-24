@@ -1,0 +1,47 @@
+Écran 126 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+bouton « ? » @ 855,114
+bouton « Akkoorden Klank wijzigen » › [coupé] @ 276,180
+bouton ▶ « Alleen beluisteren » @ 648,177
+icône (curseurs) @ 822,174
+bouton « Melodie Klank wijzigen » › @ 276,284
+bouton ▶ « Alleen beluisteren » @ 648,284
+icône (curseurs) @ 822,284
+titre « HET NUMMER » @ 157,413
+bouton « ? » @ 251,413
+texte « De tijdlijn zet je delen op volgorde, elk met zijn lengte in maten. Voeg ze op volgorde toe. » @ 445,460
+texte « Toevoegen: » @ 100,501
+bouton « + A · Groove » @ 141,564
+bouton « + B · Intro » @ 336,564
+bouton « + C · Opbouw » @ 537,564
+bouton « + Nieuw deel (kopie van C · Opbouw) » @ 268,645
+bouton « + Nieuw leeg deel » @ 631,645
+bouton (barres de son) «   Wat speelt in het nummer » @ 450,729
+texte « Bouw je delen Hoofdstuk 10/15 · Stap 3/6 · 1/2 · Makkelijk » @ 358,855
+icône (liste) « Hoofdstukken » @ 751,855
+icône ⌄ @ 843,855
+texte « Jouw beurt: tik op ‘Deel Drop maken’. » @ 233,936
+texte « ▸ Waarom? » @ 450,978
+bouton ⊕ «   Deel ‘Drop’ maken » @ 450,1044
+bouton ▶ «  Luister naar het voorbeeld » @ 232,1128
+bouton (œil) «  Laat zien » @ 667,1128
+icône ← «  Vorige » @ 89,1209
+icône « Volgende  » → @ 796,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Ritme » @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

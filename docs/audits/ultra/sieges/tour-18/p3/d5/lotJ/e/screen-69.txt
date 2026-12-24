@@ -1,0 +1,15 @@
+Écran 69 (1200x540)
+texte « Build your parts Chapter 10/15 · Done · Easy » @ 516,78
+icône (liste) « Chapters » @ 1059,78
+icône ⌄ @ 1143,78
+image (coupe) @ 57,195
+texte « Well done, chapter finished! » @ 235,168
+texte « Part “End” made (a copy of “Nap time”): without Bass, Chords, Melody. In it: Studio kick, Clap, Hi-hat, Open hi-hat, Rim. » @ 625,210
+icône ← « Previous » @ 60,432
+bouton ▶ «  Listen to my song » @ 283,432
+bouton ▶ «  Listen to the example » @ 643,432
+bouton « Next chapter  » → @ 927,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

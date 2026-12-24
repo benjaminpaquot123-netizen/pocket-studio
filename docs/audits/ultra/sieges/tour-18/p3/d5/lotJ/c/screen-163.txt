@@ -1,0 +1,30 @@
+Écran 163 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 331,42
+bouton « 专业 » @ 695,42
+icône ↶ @ 772,42
+icône ↷ @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 高潮 小节 33/160 » ▾ @ 252,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 60,198
+onglet (touches de piano) « 音色 » @ 60,258
+onglet (curseurs) « 混音 » @ 60,318
+onglet (neuf points) « Live » @ 60,375
+onglet « 时间线 » @ 208,204
+onglet « 段落 » [sélectionné] @ 322,204
+texte « 结构：前奏 → 高潮 → 间奏 → 渐强段 → 高潮 2 → 结束 » [coupé] @ 394,263
+texte « 160 小节 · 4:51 » @ 394,324
+bouton « 歌曲和弦 B · 前奏, H · 结束 Fm  Fm  Fm  Fm  Fm  Fm  Fm  Fm C · 前奏 2, D · 高潮, E · 间奏, G · 高潮 2 Fm  Fm  Fm  G♭  Fm  Fm  Fm  G♭ F · 渐强段 Fm  Fm  Fm  G♭ 点击更换整首歌的和弦。 » [coupé] @ 394,399
+titre « 积木 » @ 764,298
+bouton « ? » @ 812,298
+texte « 一块积木 = 一个段落的鼓、Acid 和音符。歌曲的段落就是由它们组成的。点一块来编辑，按住拖动可以移动它。 » [coupé] @ 925,370
+bouton (boussole) « 向导  · 风格、速度和调 53 % » ⌃ [état « 已收起 »] @ 600,444
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

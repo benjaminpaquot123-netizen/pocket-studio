@@ -1,0 +1,587 @@
+#0 SIEGE lang=fr device=phone font=100 mode=simple theme=- fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.2 simule_s=2.4 jvm_s=19.0 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 67a75cb167 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 651
+#1 DOIGT welcome_learn « J'apprends »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 7543e410ca | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 738
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 0c8fee39f7 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 332 315
+#3 DOIGT tuto_family_House « House »
+#4 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 8d3beb2fbf | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Touche une famille pour ne voir que ses styles. » 2.30:1 (needs 4.5:1, 13 sp)
+#4 > touche 294 1128
+#4 DOIGT tuto_style_amapiano « Amapiano »
+#5 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE de8397acc5 | project=p-2e28e43a tuto=amapiano/Facile active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : rien ne joue.
+#5 LAYOUT TARGET « ▸ Pourquoi ? » 364 x 20 dp (touch 364 x 48)
+#5 > touche 294 894
+#5 DOIGT tuto_listen «  Écouter l'exemple »
+#6 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5d8b99b899 | project=p-2e28e43a tuto=amapiano/Facile active=true step=ref done=0 chapters=- playing=false
+#6 SON Son : l'exemple du tuto joue (encore 7 s).
+#6 > touche 493 978
+#6 DOIGT tuto_next « Suivant  »
+#7 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b22b9f2e50 | project=p-2e28e43a tuto=amapiano/Facile active=true step=tempo done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 > touche 294 813
+#7 DOIGT tuto_do «   Y aller »
+#8 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 5cd6c1b681 | project=p-2e28e43a tuto=amapiano/Facile active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « Tempo » over the touchable « Fermer le panneau » (73 x 28 dp)
+#8 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#8 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#8 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#8 LAYOUT OVERLAP «  BPM » over the touchable « Fermer le panneau » (39 x 24 dp)
+#8 LAYOUT OVERLAP « Entre 40 et 300 » over the touchable « Fermer le panneau » (104 x 20 dp)
+#8 LAYOUT OVERLAP « 70 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#8 LAYOUT OVERLAP « 90 » over the touchable « Fermer le panneau » (21 x 19 dp)
+#8 LAYOUT OVERLAP « 120 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#8 LAYOUT OVERLAP « 140 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#8 LAYOUT OVERLAP « 174 » over the touchable « Fermer le panneau » (32 x 19 dp)
+#8 LAYOUT OVERLAP « ½ » over the touchable « Fermer le panneau » (14 x 24 dp)
+#8 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (21 x 24 dp)
+#8 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (14 x 27 dp)
+#8 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (33 x 27 dp)
+#8 LAYOUT OVERLAP « Taper en rythme » over the touchable « Fermer le panneau » (128 x 24 dp)
+#8 LAYOUT OVERLAP « Touche ici à chaque temps : le tempo suit. » over the touchable « Fermer le panneau » (254 x 18 dp)
+#8 > touche 111 852
+#8 DOIGT tempo_key_1 « 1 »
+#9 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 8aa793c97e | project=p-2e28e43a tuto=amapiano/Facile active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (29 x 53 dp)
+#9 > touche 111 852
+#9 DOIGT tempo_key_1 « 1 »
+#10 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 90bcc13f67 | project=p-2e28e43a tuto=amapiano/Facile active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 11 » over the touchable « Fermer le panneau » (57 x 53 dp)
+#10 > touche 294 852
+#10 DOIGT tempo_key_2 « 2 »
+#11 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 222fefc218 | project=p-2e28e43a tuto=amapiano/Facile active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 112 » over the touchable « Fermer le panneau » (86 x 53 dp)
+#11 > touche 477 1113
+#11 DOIGT tempo_key_ok « OK »
+#12 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ddb6ec7780 | project=p-2e28e43a tuto=amapiano/Facile active=true step=tempo done=2 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 294 978
+#12 DOIGT tuto_next_folded « Réussi »
+#13 ROUTE tuto_panel/tab_simple_Rythme | MODE simple | EMPREINTE 50ae888077 | project=p-2e28e43a tuto=amapiano/Facile active=true step=key done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 > touche 294 811
+#13 DOIGT tuto_do « Y aller »
+#14 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE f5c6d2637a | project=p-2e28e43a tuto=amapiano/Facile active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Tonalité du morceau » over the touchable « Fermer le panneau » (215 x 28 dp)
+#14 LAYOUT OVERLAP « Tonalité du morceau : aucune » over the touchable « Fermer le panneau » (195 x 20 dp)
+#14 LAYOUT OVERLAP « Le tuto demande : Sol · Dorienne. » over the touchable « Fermer le panneau » (219 x 20 dp)
+#14 LAYOUT OVERLAP « Gamme » over the touchable « Fermer le panneau » (52 x 20 dp)
+#14 LAYOUT OVERLAP « Majeure » over the touchable « Fermer le panneau » (61 x 24 dp)
+#14 LAYOUT OVERLAP « Mineure » over the touchable « Fermer le panneau » (62 x 24 dp)
+#14 LAYOUT OVERLAP « Dorienne » over the touchable « Fermer le panneau » (68 x 24 dp)
+#14 LAYOUT OVERLAP « Penta mineure » over the touchable « Fermer le panneau » (108 x 24 dp)
+#14 LAYOUT OVERLAP « Penta majeure » over the touchable « Fermer le panneau » (108 x 24 dp)
+#14 LAYOUT OVERLAP « Blues » over the touchable « Fermer le panneau » (42 x 24 dp)
+#14 LAYOUT OVERLAP « Phrygienne » over the touchable « Fermer le panneau » (85 x 24 dp)
+#14 LAYOUT OVERLAP « Mineure harmonique » over the touchable « Fermer le panneau » (156 x 24 dp)
+#14 LAYOUT OVERLAP « Tonique » over the touchable « Fermer le panneau » (55 x 20 dp)
+#14 LAYOUT OVERLAP « Do » over the touchable « Fermer le panneau » (21 x 24 dp)
+#14 LAYOUT OVERLAP « Do♯ » over the touchable « Fermer le panneau » (29 x 24 dp)
+#14 LAYOUT OVERLAP « Ré » over the touchable « Fermer le panneau » (19 x 24 dp)
+#14 LAYOUT OVERLAP « Mi♭ » over the touchable « Fermer le panneau » (24 x 24 dp)
+#14 LAYOUT OVERLAP « Mi » over the touchable « Fermer le panneau » (19 x 24 dp)
+#14 LAYOUT OVERLAP « Fa » over the touchable « Fermer le panneau » (18 x 24 dp)
+#14 LAYOUT OVERLAP « Fa♯ » over the touchable « Fermer le panneau » (26 x 24 dp)
+#14 LAYOUT OVERLAP « Sol » over the touchable « Fermer le panneau » (23 x 24 dp)
+#14 LAYOUT OVERLAP « La♭ » over the touchable « Fermer le panneau » (23 x 24 dp)
+#14 LAYOUT OVERLAP « La » over the touchable « Fermer le panneau » (18 x 24 dp)
+#14 LAYOUT OVERLAP « Si♭ » over the touchable « Fermer le panneau » (19 x 24 dp)
+#14 LAYOUT OVERLAP « Si » over the touchable « Fermer le panneau » (14 x 24 dp)
+#14 LAYOUT OVERLAP « Réussi ! La couleur du morceau est choisie. » over the touchable « Fermer le panneau » (273 x 48 dp)
+#14 LAYOUT OVERLAP « Revenir au tuto » over the touchable « Fermer le panneau » (106 x 20 dp)
+#14 > touche 424 465
+#14 DOIGT tuto_scale_Dorian « Dorienne »
+#15 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE c20c999531 | project=p-2e28e43a tuto=amapiano/Facile active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « Tonalité du morceau : ? · Dorienne » over the touchable « Fermer le panneau » (225 x 20 dp)
+#15 LAYOUT OVERLAP « Dorienne » over the touchable « Fermer le panneau » (71 x 24 dp)
+#15 > touche 265 921
+#15 DOIGT tuto_root_7 « Sol »
+#16 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 583246ad57 | project=p-2e28e43a tuto=amapiano/Facile active=true step=key done=3 chapters=1 playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « Tonalité du morceau : Sol · Dorienne » over the touchable « Fermer le panneau » (239 x 20 dp)
+#16 LAYOUT OVERLAP « Sol » over the touchable « Fermer le panneau » (25 x 24 dp)
+#16 > touche 294 1203
+#16 DOIGT tuto_key_continue « Revenir au tuto »
+#17 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 58892ffeac | project=p-2e28e43a tuto=amapiano/Facile active=true step=key done=3 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 449 978
+#17 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#18 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8ea86b4c07 | project=p-2e28e43a tuto=amapiano/Facile active=true step=ready done=3 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 294 894
+#18 DOIGT tuto_mark «   J'ai compris »
+#19 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 56f613cbd0 | project=p-2e28e43a tuto=amapiano/Facile active=true step=hat_do done=4 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « Tous les pads » 1.27:1 (needs 4.5:1, 14 sp)
+#19 > touche 294 813
+#19 DOIGT tuto_do «   Y aller »
+#20 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 679ab39264 | project=p-2e28e43a tuto=amapiano/Facile active=true step=hat_do done=4 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « Tous les pads » 1.26:1 (needs 4.5:1, 14 sp)
+#20 > touche 152 548
+#20 DOIGT fill_1 « tout »
+#21 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4f3efeb74c | project=p-2e28e43a tuto=amapiano/Facile active=true step=hat_do done=5 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « tout » 4.01:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#21 > touche 294 978
+#21 DOIGT tuto_next_folded « Réussi »
+#22 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 35ebf77946 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 133 357
+#22 DOIGT step_1 « Kick, Pas 2 »
+#23 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cd497866f2 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 133 405
+#23 DOIGT step_1 « Kick, Pas 2 »
+#24 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 35ebf77946 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 > touche 70 357
+#24 DOIGT step_0 « Kick, Pas 1 »
+#25 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1ae17afed1 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 > touche 325 358
+#25 DOIGT step_4 « Kick, Pas 5 »
+#26 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c745f0e9dd | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 > touche 70 436
+#26 DOIGT step_8 « Kick, Pas 9 »
+#27 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2fff3f943d | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 > touche 325 437
+#27 DOIGT step_12 « Kick, Pas 13 »
+#28 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0721ce939e | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 > appui-long 70 357
+#28 DOIGT step_0 « Kick, Pas 1 »
+#29 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 42a088b8e0 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 359 525
+#29 DOIGT roll_force_2 « Doux »
+#30 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 9000ec56a4 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 534 447
+#30 DOIGT roll_close
+#31 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c00eb771b5 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 433 897
+#31 DOIGT tuto_show «  Montre-moi »
+#32 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4425166b9d | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT CONTRAST « Arrêter » 3.91:1 (needs 4.5:1, 14 sp)
+#32 > attends 8
+#33 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0ac6b1a43c | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 LAYOUT CUT « Il reste à adoucir les coups des cases 5, 9, 13 : appui long sur chacun, puis « Doux ». » ellipsized (« … »)
+#33 > appui-long 325 384
+#33 DOIGT step_4 « Kick, Pas 5 »
+#34 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 7a113407a3 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 359 553
+#34 DOIGT roll_force_2 « Doux »
+#35 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 69a5de768a | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 534 475
+#35 DOIGT roll_close
+#36 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d3da8d1ee0 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CUT « Il reste à adoucir les coups des cases 9, 13 : appui long sur chacun, puis « Doux ». » ellipsized (« … »)
+#36 > touche 485 978
+#36 DOIGT tuto_demo_do «  Je le fais »
+#37 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE aa8f3d57c2 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#37 SON Son : rien ne joue.
+#37 > appui-long 70 462
+#37 DOIGT step_8 « Kick, Pas 9 »
+#38 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 771f758b51 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 359 630
+#38 DOIGT roll_force_2 « Doux »
+#39 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE e9c80a9a22 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 534 552
+#39 DOIGT roll_close
+#40 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b8a54bed65 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CUT « Il reste à adoucir les coups des cases 13 : appui long sur chacun, puis « Doux ». » ellipsized (« … »)
+#40 > appui-long 325 463
+#40 DOIGT step_12 « Kick, Pas 13 »
+#41 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 1a7e932c25 | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 359 632
+#41 DOIGT roll_force_2 « Doux »
+#42 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7d0b4a49de | project=p-2e28e43a tuto=amapiano/Facile active=true step=kick_do done=6 chapters=1 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 294 978
+#42 DOIGT tuto_next_folded « Réussi »
+#43 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c72f23ad19 | project=p-2e28e43a tuto=amapiano/Facile active=true step=clap_do done=6 chapters=1 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 325 384
+#43 DOIGT step_4 « Clap, Pas 5 »
+#44 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 284a69eb50 | project=p-2e28e43a tuto=amapiano/Facile active=true step=clap_do done=6 chapters=1 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 325 463
+#44 DOIGT step_12 « Clap, Pas 13 »
+#45 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e8c02c3a7f | project=p-2e28e43a tuto=amapiano/Facile active=true step=clap_do done=7 chapters=1 playing=false
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « Tous les pads » 1.34:1 (needs 4.5:1, 14 sp)
+#45 > touche 181 975
+#45 DOIGT tuto_play_mine «  Écouter ton résultat »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1946b6f62e | project=p-2e28e43a tuto=amapiano/Facile active=true step=clap_do done=7 chapters=1 playing=true
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 493 975
+#46 DOIGT tuto_next_big « Étape suivante  »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8d3e34dbde | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=true
+#47 SON Son : la musique du projet joue en boucle.
+#47 LAYOUT CONTRAST « Tous les pads » 1.32:1 (needs 4.5:1, 14 sp)
+#47 > touche 294 813
+#47 DOIGT tuto_need «   Passer à 2 mesures »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE dbc7b9bf21 | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=true
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 453 618
+#48 DOIGT step_6 « Rim, Pas 7 »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 47d63fb785 | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=true
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 444 879
+#49 DOIGT tuto_chapters « Chapitres »
+#50 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 3a03df9f3b | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=true
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 9 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 10 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 LAYOUT CONTRAST « 11 » 3.63:1 (needs 4.5:1, 16 sp)
+#50 > touche 294 1218
+#50 DOIGT tuto_quit « Quitter le tuto (tu pourras le reprendre »
+#51 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f81e3ecf85 | project=p-2e28e43a tuto=amapiano/Facile active=false step=perc_do done=7 chapters=1 playing=true
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT CONTRAST « ? » 1.38:1 (needs 4.5:1, 12 sp)
+#51 LAYOUT CONTRAST « Tous les pads » 1.28:1 (needs 4.5:1, 14 sp)
+#51 LAYOUT CONTRAST « ⇠ » 4.36:1 (needs 4.5:1, 14 sp)
+#51 > touche 163 42
+#51 DOIGT top_projects « Mon projet 1 »
+#52 ROUTE dialogue:projects | MODE simple | EMPREINTE 2bdf9db04b | project=p-2e28e43a tuto=amapiano/Facile active=false step=perc_do done=7 chapters=1 playing=true
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 95 54
+#52 DOIGT projects_back «  Accueil »
+#53 ROUTE launch | MODE simple | EMPREINTE 55af8c8d84 | project=p-2e28e43a tuto=amapiano/Facile active=false step=perc_do done=7 chapters=1 playing=false
+#53 SON Son : rien ne joue.
+#53 > touche 294 1120
+#53 DOIGT launch_challenges « Défis : écoute un rythme, refais-le sur  »
+#54 ROUTE padlive | MODE simple | EMPREINTE b629883988 | project=p-dff17950 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « 124 » over « A » (12 x 8 dp)
+#54 LAYOUT OVERLAP « ? » over the touchable « vide, pad A14 » (7 x 15 dp)
+#54 LAYOUT OVERLAP « 124 » over the touchable « Page A · vide » (32 x 18 dp)
+#54 LAYOUT OVERLAP « ? » over the touchable « Défi : refais ce rythme » (9 x 24 dp)
+#54 LAYOUT OVERLAP « 124 » over the touchable « Mode Simple. Toucher pour changer de mod » (38 x 24 dp)
+#54 LAYOUT OVERLAP « Tempo » over the touchable « Mode Simple. Toucher pour changer de mod » (43 x 16 dp)
+#54 LAYOUT OVERLAP « REC » over the touchable « Jouer cette partie Jouer cette partie » (26 x 16 dp)
+#54 LAYOUT OVERLAP « A » over the touchable « Tempo : 124 battements par minute Change » (12 x 22 dp)
+#54 LAYOUT OVERLAP « B » over the touchable « Tempo : 124 battements par minute Change » (11 x 22 dp)
+#54 LAYOUT OVERLAP « Défi » over the touchable « Étiqueter l'écran » (26 x 7 dp)
+#54 LAYOUT OVERLAP « + » over the touchable « Décompte : 1 mesure » (17 x 12 dp)
+#54 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick, Pas 1 Poser ou retirer vide » (38 x 20 dp)
+#54 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick, Pas 2 Poser ou retirer vide » (38 x 20 dp)
+#54 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick, Pas 3 Poser ou retirer vide » (39 x 20 dp)
+#54 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick, Pas 4 Poser ou retirer vide » (39 x 20 dp)
+#54 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick, Pas 5 Poser ou retirer vide » (39 x 20 dp)
+#54 LAYOUT OVERLAP « Préparation des pads prêts à jouer… » over the touchable « Kick, Pas 6 Poser ou retirer vide » (11 x 20 dp)
+#54 LAYOUT OVERLAP « Défi » over the touchable « Kick, Pas 9 Poser ou retirer vide » (24 x 20 dp)
+#54 LAYOUT OVERLAP « ? » over the touchable « Kick, Pas 15 Poser ou retirer vide » (7 x 15 dp)
+#54 LAYOUT OVERLAP « Les pads du défi arrivent… » over the touchable « Annuler la dernière action » (39 x 20 dp)
+#54 LAYOUT OVERLAP « Les pads du défi arrivent… » over the touchable « Rétablir » (56 x 20 dp)
+#54 LAYOUT OVERLAP « Les pads du défi arrivent… » over the touchable « Jouer le morceau Jouer le morceau » (67 x 20 dp)
+#54 LAYOUT OVERLAP « Les pads du défi arrivent… » over the touchable « Tempo : 124 battements par minute Change » (4 x 20 dp)
+#54 LAYOUT CONTRAST « 124 » 2.13:1 (needs 3.0:1, 16 sp)
+#54 > touche 51 45
+#54 DOIGT padlive_back
+#55 ROUTE launch | MODE simple | EMPREINTE 08ec991f09 | project=p-2e28e43a tuto=amapiano/Facile active=false step=perc_do done=7 chapters=1 playing=false
+#55 SON Son : rien ne joue.
+#55 > touche 486 1164
+#55 DOIGT scroll_hint « ↓ 5 autres »
+#56 ROUTE launch | MODE simple | EMPREINTE 9d56091bbb | project=p-2e28e43a tuto=amapiano/Facile active=false step=perc_do done=7 chapters=1 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 294 747
+#56 DOIGT launch_tuto_resume « Reprendre le tuto »
+#57 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c9bbb6f64a | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « Mesure 2 · 4 cases → » 1.27:1 (needs 3.0:1, 14 sp)
+#57 > touche 133 378
+#57 DOIGT step_9 « Rim, Pas 10 »
+#58 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 072ce5fe1f | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 389 379
+#58 DOIGT step_13 « Rim, Pas 14 »
+#59 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 76b6f962e1 | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#59 SON Son : rien ne joue.
+#59 > touche 410 234
+#59 DOIGT tuto_bar_go « Mesure 2 · 4 cases → »
+#60 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE be52416a66 | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 389 358
+#60 DOIGT step_21 « Rim, Pas 6 »
+#61 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 60afd7f39b | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#61 SON Son : rien ne joue.
+#61 > touche 70 436
+#61 DOIGT step_24 « Rim, Pas 9 »
+#62 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2e97855bab | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 197 437
+#62 DOIGT step_26 « Rim, Pas 11 »
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7d483e924a | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=7 chapters=1 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 325 437
+#63 DOIGT step_28 « Rim, Pas 13 »
+#64 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e491a538ee | project=p-2e28e43a tuto=amapiano/Facile active=true step=perc_do done=8 chapters=1 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 493 975
+#64 DOIGT tuto_next_big « Étape suivante  »
+#65 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c404c6ea39 | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « Mesure 1/2 » 1.55:1 (needs 4.5:1, 13 sp)
+#65 > touche 325 391
+#65 DOIGT step_4 « Shaker, Pas 5 »
+#66 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 22a34fc1c9 | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 517 391
+#66 DOIGT step_7 « Shaker, Pas 8 »
+#67 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 73bda0948e | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 197 470
+#67 DOIGT step_10 « Shaker, Pas 11 »
+#68 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 86560ce7f7 | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 325 470
+#68 DOIGT step_12 « Shaker, Pas 13 »
+#69 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4aa8fe6064 | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#69 SON Son : rien ne joue.
+#69 > touche 294 813
+#69 DOIGT tuto_do «   Y aller »
+#70 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0b62c0ec9c | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#70 SON Son : rien ne joue.
+#70 > touche 325 549
+#70 DOIGT step_20 « Shaker, Pas 5 »
+#71 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5c5e034c09 | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#71 SON Son : rien ne joue.
+#71 > touche 517 549
+#71 DOIGT step_23 « Shaker, Pas 8 »
+#72 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e427ef0758 | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#72 SON Son : rien ne joue.
+#72 > touche 197 628
+#72 DOIGT step_26 « Shaker, Pas 11 »
+#73 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f2035d9c7e | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=8 chapters=1 playing=false
+#73 SON Son : rien ne joue.
+#73 > touche 325 628
+#73 DOIGT step_28 « Shaker, Pas 13 »
+#74 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 357376edbb | project=p-2e28e43a tuto=amapiano/Facile active=true step=conga_do done=9 chapters=1 playing=false
+#74 SON Son : rien ne joue.
+#74 > touche 294 978
+#74 DOIGT tuto_next_folded « Réussi »
+#75 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE abd7dfbccb | project=p-2e28e43a tuto=amapiano/Facile active=true step=drums_hear done=9 chapters=1 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 294 813
+#75 DOIGT tuto_play_mine «   Écouter ton résultat »
+#76 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7ba6e2e899 | project=p-2e28e43a tuto=amapiano/Facile active=true step=drums_hear done=9 chapters=1 playing=true
+#76 SON Son : la musique du projet joue en boucle.
+#76 > touche 294 897
+#76 DOIGT tuto_listen «  Écouter l'exemple »
+#77 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2c2752c179 | project=p-2e28e43a tuto=amapiano/Facile active=true step=drums_hear done=9 chapters=1 playing=false
+#77 SON Son : l'exemple du tuto joue (encore 3 s).
+#77 > attends 4
+#78 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c308231c90 | project=p-2e28e43a tuto=amapiano/Facile active=true step=drums_hear done=10 chapters=1,2 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 493 978
+#78 DOIGT tuto_next « Suivant  »
+#79 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6ad7d160d4 | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_hear done=10 chapters=1,2 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 294 894
+#79 DOIGT tuto_listen «  Écouter l'exemple »
+#80 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cb2752528a | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_hear done=10 chapters=1,2 playing=false
+#80 SON Son : l'exemple du tuto joue (encore 3 s).
+#80 > attends 4
+#81 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c23ce32e0a | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_hear done=11 chapters=1,2 playing=false
+#81 SON Son : rien ne joue.
+#81 > touche 493 978
+#81 DOIGT tuto_next « Suivant  »
+#82 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 78c34b089b | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_do done=11 chapters=1,2 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 294 813
+#82 DOIGT tuto_need «   Créer la piste Accords »
+#83 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 68440142f1 | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_do done=11 chapters=1,2 playing=false
+#83 SON Son : rien ne joue.
+#83 LAYOUT CUT « À toi : touche la note du bas de chaque accord en pointillé des mesures 1 et 2 : tout l'accord se pose. Mesure 1 : 3 coups ; mesure 2 : un accord long. » ellipsized (« … »)
+#83 LAYOUT TARGET « Mi3 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Mi♭3 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Ré3 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Ré♭3 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Do3 Do3 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Si2 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Si♭2 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « La2 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « La♭2 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Sol2 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Sol♭2 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Fa2 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 LAYOUT TARGET « Mi2 Jouer » 36 x 15 dp (touch 48 x 48)
+#83 > touche 194 676
+#83 DOIGT rien
+#84 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f90dabc09a | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_do done=11 chapters=1,2 playing=false
+#84 SON Son : 4 notes du synthé.
+#84 > touche 335 676
+#84 DOIGT rien
+#85 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1b75de0cba | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_do done=11 chapters=1,2 playing=false
+#85 SON Son : 4 notes du synthé.
+#85 > touche 447 676
+#85 DOIGT rien
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 829ba62c8d | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_do done=11 chapters=1,2 playing=false
+#86 SON Son : 4 notes du synthé.
+#86 > touche 294 438
+#86 DOIGT tuto_notes_left « Accords · mesure 1/8 »
+#87 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1c38840ca2 | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_do done=11 chapters=1,2 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 194 676
+#87 DOIGT rien
+#88 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b5eeb010c3 | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_do done=12 chapters=1,2 playing=false
+#88 SON Son : 4 notes du synthé.
+#88 > touche 294 978
+#88 DOIGT tuto_next_folded « Réussi »
+#89 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 860c2a19ac | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_2 done=12 chapters=1,2 playing=false
+#89 SON Son : rien ne joue.
+#89 LAYOUT TARGET « Sol♭3 Jouer » 36 x 15 dp (touch 48 x 48)
+#89 LAYOUT TARGET « Fa3 Jouer » 36 x 15 dp (touch 48 x 48)
+#89 > touche 478 438
+#89 DOIGT tuto_roll_copy « Copier »
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 15c46d7137 | project=p-2e28e43a tuto=amapiano/Facile active=true step=pad_2 done=13 chapters=1,2,3 playing=false
+#90 SON Son : rien ne joue.
+#90 LAYOUT CUT «  Écouter mon morceau » ellipsized (« … »)
+#90 > touche 493 975
+#90 DOIGT tuto_next_big « Chapitre suivant  »
+#91 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a47cf25f36 | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 294 813
+#91 DOIGT tuto_need «   Créer la piste Mélodie »
+#92 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4cda92f747 | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#92 SON Son : rien ne joue.
+#92 LAYOUT TARGET « La♭4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Sol4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Sol♭4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Fa4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Mi4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Mi♭4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Ré4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Ré♭4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Do4 Do4 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Si3 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « Si♭3 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « La3 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 LAYOUT TARGET « La♭3 Jouer » 36 x 15 dp (touch 48 x 48)
+#92 > touche 166 566
+#92 DOIGT rien
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 9cfd083610 | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#93 SON Son : 1 note du synthé.
+#93 > touche 444 879
+#93 DOIGT tuto_chapters « Chapitres »
+#94 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE bac44561dc | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#94 SON Son : rien ne joue.
+#94 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#94 > touche 294 1218
+#94 DOIGT tuto_quit « Quitter le tuto (tu pourras le reprendre »
+#95 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 63250d70e7 | project=p-2e28e43a tuto=amapiano/Facile active=false step=lead_do done=13 chapters=1,2,3 playing=false
+#95 SON Son : rien ne joue.
+#95 LAYOUT TARGET « Sol3 Jouer » 36 x 15 dp (touch 48 x 48)
+#95 > touche 414 1158
+#95 DOIGT tab_simple_Mix « Mix »
+#96 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE c87a2fcb8a | project=p-2e28e43a tuto=amapiano/Facile active=false step=lead_do done=13 chapters=1,2,3 playing=false
+#96 SON Son : rien ne joue.
+#96 LAYOUT CONTRAST « Acid 303 » 4.41:1 (needs 4.5:1, 13 sp)
+#96 > touche 147 990
+#96 DOIGT tuto_resume « Reprendre le tuto »
+#97 ROUTE tab_simple_Mix | MODE simple | EMPREINTE e104a60eff | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#97 SON Son : rien ne joue.
+#97 LAYOUT CONTRAST « Accords » 3.05:1 (needs 4.5:1, 13 sp)
+#97 LAYOUT CONTRAST « Mélodie » 3.19:1 (needs 4.5:1, 13 sp)
+#97 > touche 294 813
+#97 DOIGT tuto_do «   Y aller »
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 328f16da6e | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 444 879
+#98 DOIGT tuto_chapters « Chapitres »
+#99 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE bac44561dc | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 294 1128
+#99 DOIGT tuto_restart «  Recommencer le tuto (nouveau morceau vi »
+#100 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f335cd95de | project=p-da3c938c tuto=amapiano/Facile active=true step=ref done=0 chapters=- playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 163 42
+#100 DOIGT top_projects « Mon projet 2 »
+#101 ROUTE dialogue:projects | MODE simple | EMPREINTE 259f824a49 | project=p-da3c938c tuto=amapiano/Facile active=true step=ref done=0 chapters=- playing=false
+#101 SON Son : rien ne joue.
+#101 > touche 166 1003
+#101 DOIGT project_trash « ▸ Corbeille (1) »
+#102 ROUTE dialogue:projects | MODE simple | EMPREINTE 01b6c15521 | project=p-da3c938c tuto=amapiano/Facile active=true step=ref done=0 chapters=- playing=false
+#102 SON Son : rien ne joue.
+#102 > touche 294 777
+#102 DOIGT project_p-2e28e43a « Mon projet 1 »
+#103 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 2c226f9f97 | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#103 SON Son : rien ne joue.
+#103 > touche 444 528
+#103 DOIGT tuto_chapters « Chapitres »
+#104 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE bac44561dc | project=p-2e28e43a tuto=amapiano/Facile active=true step=lead_do done=13 chapters=1,2,3 playing=false
+#104 SON Son : rien ne joue.
+#104 > touche 294 225
+#104 DOIGT tuto_chapter_1 « 2 »
+#105 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1481cd9a55 | project=p-2e28e43a tuto=amapiano/Facile active=true step=ready done=13 chapters=1,2,3 playing=false
+#105 SON Son : rien ne joue.
+#105 > touche 163 42
+#105 DOIGT top_projects « Mon projet 1 »
+#106 ROUTE dialogue:projects | MODE simple | EMPREINTE b93f679f9b | project=p-2e28e43a tuto=amapiano/Facile active=true step=ready done=13 chapters=1,2,3 playing=false
+#106 SON Son : rien ne joue.
+#106 > touche 294 573
+#106 DOIGT project_p-da3c938c « Mon projet 2 »
+#107 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b574126402 | project=p-da3c938c tuto=amapiano/Facile active=true step=ref done=0 chapters=- playing=false
+#107 SON Son : rien ne joue.
+#107 > touche 444 564
+#107 DOIGT tuto_chapters « Chapitres »
+#108 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 1093527161 | project=p-da3c938c tuto=amapiano/Facile active=true step=ref done=0 chapters=- playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 294 252
+#108 DOIGT tuto_chapter_1 « 2 »
+#109 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4b6c3b0151 | project=p-da3c938c tuto=amapiano/Facile active=true step=ready done=0 chapters=- playing=false
+#109 SON Son : rien ne joue.
+#109 > touche 294 894
+#109 DOIGT tuto_mark «   J'ai compris »
+#110 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE bbef9c1948 | project=p-da3c938c tuto=amapiano/Facile active=true step=hat_do done=1 chapters=- playing=false
+#110 SON Son : rien ne joue.
+#110 > fin
+#110 BENCH-VERDICT ok where=seat.fin
+#110 FIN : fin

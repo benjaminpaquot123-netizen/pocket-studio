@@ -1,0 +1,51 @@
+Écran 121 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 116  Tempo » @ 83,114
+icône « Refrain mesure 21/100 » ▾ @ 269,114
+bouton « ? » @ 495,114
+icône « Partie : A · Refrain » ▾ @ 128,180
+image ▾ @ 0,0
+bouton « Tous les pads » [coupé] @ 402,228
+texte « Cymbale » @ 104,300
+bouton « 1 1 » [état « coup, force 100 % »] @ 67,380
+bouton « 2 » [état « vide »] @ 124,380
+bouton « 3 » [état « vide »] @ 182,380
+bouton « 4 » [état « vide »] @ 240,380
+bouton « 2 5 » [état « vide »] @ 298,380
+bouton « 6 » [état « vide »] @ 356,380
+bouton « 7 » [état « vide »] @ 414,380
+bouton « 8 » [état « vide »] @ 472,380
+bouton « 3 9 » [état « vide »] @ 67,449
+bouton « 10 » [état « vide »] @ 124,449
+bouton « 11 » [état « vide »] @ 182,449
+bouton « 12 » [état « vide »] @ 240,449
+bouton « 4 13 » [état « vide »] @ 298,449
+bouton « 14 » [état « vide »] @ 356,449
+bouton « 15 » [état « vide »] @ 414,449
+bouton « 16 » [état « vide »] @ 472,449
+texte « Les effets Chapitre 13/15 · Étape 1/1 · Facile » @ 183,528
+icône (liste) « Chapitres » @ 396,528
+icône ⌄ @ 483,528
+texte « Écoute la réverbe : la caisse claire et les accords, d'abord sans, puis avec. » @ 270,627
+texte « • Accord : plusieurs notes jouées ensemble. » @ 221,685
+texte « ▸ Pourquoi ? » @ 270,723
+bouton ■ «  Arrêter l'écoute » @ 270,786
+icône ← «  Précédent » @ 107,870
+icône « Suivant  » → @ 445,870
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ▶ « le morceau » @ 264,954
+texte « 116 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

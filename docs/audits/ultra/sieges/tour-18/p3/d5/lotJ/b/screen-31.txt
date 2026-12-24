@@ -1,0 +1,52 @@
+Écran 31 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+icône ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 116  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 3/8 » [désactivé] @ 286,114
+bouton « ? » @ 495,114
+bouton « Accords Hoover » [coupé] @ 63,186
+bouton « Basse ronde » ⋮ @ 188,186
+icône ♪ « Son » @ 321,186
+bouton « Mélodie Son court » @ 450,186
+image ← @ 10,187
+image → @ 529,187
+icône « Partie : A » ▾ @ 82,264
+texte « Dupliquer » @ 111,330
+texte « Copier » @ 235,330
+texte « Coller mes. 3 » [désactivé] @ 377,330
+texte « Remettre en rythme » [coupé] @ 482,330
+texte « mes. » @ 69,387
+bouton « 2 » @ 297,399
+dessin « Mi2 » [coupé] @ 69,437
+dessin « Ré♯2 » @ 69,452
+dessin « Ré2 » @ 69,472
+dessin « Do♯2 » @ 69,492
+texte « Do2 » @ 69,512
+dessin « Si1 » @ 69,532
+dessin « La♯1 » [coupé] @ 69,545
+dessin « Grille des notes : 48 notes » [coupé] @ 297,490
+texte « La mélodie Chapitre 7/15 · Étape 1/4 · Facile » @ 183,597
+icône (liste) « Chapitres » @ 396,597
+icône ⌄ @ 483,597
+texte « Déjà fait ! » @ 69,675
+texte « Tu as déjà fait cette étape. » @ 142,703
+bouton ■ «  Arrêter » @ 142,786
+bouton ▶ «  Écouter l'exemple » @ 397,786
+icône ← «  Précédent » @ 107,870
+bouton « Étape suivante  » → @ 409,870
+icône ↶ « Annuler » @ 61,954
+image ↷ @ 159,944
+bouton ■ « le morceau » @ 264,954
+texte « 116 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

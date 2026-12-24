@@ -1,0 +1,52 @@
+Écran 162 (588x1278)
+icône (dossier ouvert) ✓ « Projem 1 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+bouton « 138 Tempo » @ 60,123
+icône (flèches en boucle) « Yükseliş döngüde ölçü 1/4 » ▾ @ 258,123
+bouton (flèches en boucle) [allumé, état « açık »] @ 462,123
+bouton « ? » @ 543,123
+icône (flèches en boucle) « Bölüm: F · Yükseliş » ▾ @ 180,198
+texte « Döngüde (⟳ Döngü). ▶ bu bölümü tek başına çalar. » @ 294,264
+image ▾ @ 0,0
+bouton « 1 1 » [état « boş »] @ 70,341
+bouton « 2 » [état « boş »] @ 133,341
+bouton « 3 » [état « boş »] @ 197,342
+bouton « 4 » [état « boş »] @ 261,342
+bouton « 2 5 » [état « boş »] @ 325,342
+bouton « 6 » [état « boş »] @ 389,342
+bouton « 7 » [état « boş »] @ 453,342
+bouton « 8 » [état « boş »] @ 517,342
+bouton « 3 9 » [état « boş »] @ 70,420
+bouton « 10 » [état « boş »] @ 133,420
+bouton « 11 » [état « boş »] @ 197,421
+bouton « 12 » [état « boş »] @ 261,421
+bouton « 4 13 » [état « boş »] @ 325,421
+bouton « 14 » [état « boş »] @ 389,421
+bouton « 15 » [état « boş »] @ 453,421
+bouton « 16 » [état « boş »] @ 517,421
+texte « Geçişler Aşama 8/11 · Adım 2/2 · 1/2 · Kolay » @ 200,537
+icône (liste) « Aşamalar » @ 437,538
+icône ⌄ @ 531,538
+texte « Sıra sende: “Drop bölümüne git” düğmesine dokun. » @ 294,667
+texte « ▸ Neden? » @ 294,742
+bouton ⊕ «   “Drop” bölümüne git » @ 294,811
+bouton ▶ «  Örneği dinle » @ 154,895
+bouton (œil) «  Göster » @ 433,895
+icône ← «  Önceki » @ 105,976
+icône « İleri  » → @ 505,976
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

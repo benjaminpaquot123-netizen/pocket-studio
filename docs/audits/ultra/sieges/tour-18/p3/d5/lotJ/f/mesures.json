@@ -1,0 +1,47 @@
+{
+  "siege": "f",
+  "niveau": "0",
+  "options": {
+    "lang": "nl",
+    "device": "tablet8",
+    "font": "100",
+    "mode": "simple",
+    "gestes.max": "250",
+    "mission": "tuto-facile",
+    "timeout.minutes": "30",
+    "niveau": "0"
+  },
+  "mesures": {
+    "gestes": 174,
+    "images": 6,
+    "gestes_premier_son": 6,
+    "gestes_premier_partage": 154,
+    "touchers_a_vide": 10,
+    "touchers_desactives": 0,
+    "retours": 0,
+    "retours_immediats": 0,
+    "ecrans": 184,
+    "ecrans_revisites": 29,
+    "defilements_sans_toucher": 1,
+    "appels_aide": 0,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 109,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.5,
+      "simule": 2.4,
+      "jvm": 551.8,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "tuto-facile",
+  "resultat": "reussie",
+  "pourquoi": "« dubstep » en Facile : 44 étape(s), 15 chapitre(s) entier(s) sur 15, Bravo"
+}

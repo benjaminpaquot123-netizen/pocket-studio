@@ -1,0 +1,24 @@
+Écran 60 (540x1170)
+dessin @ 270,36
+texte « Son de : Accords » @ 158,108
+texte « Fermer » @ 461,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 270,186
+icône ← @ 60,264
+texte « Nappes » @ 306,264
+bouton (nuage) (dents de scie) « Nappe Scie · monte doucement » @ 270,360
+icône ☆ @ 468,360
+bouton (nuage) (zigzag) « Nappe chaude Triangle · monte doucement » @ 270,468
+icône ☆ @ 468,468
+bouton (nuage) (dents de scie) « Accords future bass Scie · 7 voix · tenu » @ 270,576
+icône ☆ @ 468,576
+bouton (nuage) (dents de scie) « Cordes Scie · monte doucement » @ 270,684
+icône ☆ @ 468,684
+bouton (dé) « Au hasard » @ 144,780
+bouton ★ « Garder ce son » @ 396,780
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 270,855
+titre « INSTRUMENTS RÉELS » @ 152,909
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 270,973
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 270,1074
+icône ▶ @ 468,1074
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » [coupé] @ 270,1152
+icône ▶ [coupé] @ 468,1161

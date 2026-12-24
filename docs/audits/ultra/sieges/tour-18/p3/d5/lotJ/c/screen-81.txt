@@ -1,0 +1,23 @@
+Écran 81 (1200x540)
+texte « 第 12 下 » @ 560,54
+icône ✕ @ 868,54
+texte « 力度 » @ 317,132
+bouton « 强 » [sélectionné] @ 396,132
+bouton « 中 » @ 479,132
+bouton « 柔和 » @ 577,132
+texte « 第 12 下的时值偏移 » @ 554,194
+texte « +0 ms » @ 862,195
+curseur [état « +0 ms », à 50 %, poignée @ 596,257] @ 596,257
+texte « 滚奏 » @ 317,335
+bouton « ×1 » [sélectionné] @ 398,335
+bouton « ×2 » @ 488,335
+bouton « ×3 » @ 580,335
+bouton « ×4 » @ 674,335
+bouton « ×6 » @ 767,335
+bouton « ×8 » @ 860,335
+texte « 三连音 » @ 331,397
+bouton « 2 格 3 下 » @ 369,460
+bouton « 一拍 6 下 » @ 540,460
+bouton « ↗ 上升 » [désactivé, coupé] @ 355,521
+bouton « 均匀 » [désactivé, coupé, sélectionné] @ 482,521
+bouton « ↘ 下降 » [désactivé, coupé] @ 608,521

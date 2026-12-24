@@ -1,0 +1,35 @@
+Écran 166 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 331,42
+bouton « 专业 » @ 695,42
+icône ↶ @ 772,42
+icône ↷ @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 高潮 小节 33/160 » ▾ @ 252,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 60,198
+onglet (touches de piano) « 音色 » @ 60,258
+onglet (curseurs) « 混音 » @ 60,318
+onglet (neuf points) « Live » @ 60,375
+onglet « 时间线 » @ 208,204
+onglet « 段落 » [sélectionné] @ 322,204
+icône ▶ [coupé] @ 198,239
+texte « B · 前奏 32 小节  ·  显示各段 (2) » [coupé] @ 358,250
+icône ▶ @ 198,322
+texte « D · 高潮 64 小节  ·  × 8 » @ 430,322
+icône − [coupé] @ 387,390
+texte « × 8 » @ 453,383
+icône + [coupé] @ 519,390
+icône ⋮ [coupé] @ 591,390
+titre « 积木 » @ 764,298
+bouton « ? » @ 812,298
+texte « 一块积木 = 一个段落的鼓、Acid 和音符。歌曲的段落就是由它们组成的。点一块来编辑，按住拖动可以移动它。 » [coupé] @ 925,370
+bouton (boussole) « 向导  · 风格、速度和调 53 % » ⌃ [état « 已收起 »] @ 600,444
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

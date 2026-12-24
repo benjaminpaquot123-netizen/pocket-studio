@@ -1,0 +1,10 @@
+Écran 104 (1200x540)
+dessin @ 600,36
+bouton (notes sur une pile) › « 更多文件 逐条音轨、MIDI、FLAC…在 混音 里 » [coupé] @ 577,75
+bouton (boîte, flèche vers le bas) « 分享歌曲（.zip） 用于另一台设备或备份 » › @ 577,144
+bouton « ? » @ 1027,144
+bouton « M4A · 适合分享 » [sélectionné] @ 275,300
+bouton « WAV · 最高品质 » @ 538,300
+bouton (trois points reliés) «   分享 » @ 600,396
+bouton (dossier) « 我的文件 » › @ 577,498
+bouton « ? » @ 1027,498

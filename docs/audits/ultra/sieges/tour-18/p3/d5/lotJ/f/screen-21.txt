@@ -1,0 +1,55 @@
+Écran 21 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+bouton « ? » @ 855,114
+icône « Deel: A » ▾ @ 71,180
+bouton « Kick FX » @ 123,270
+bouton « Kick 2 » @ 341,270
+bouton « Snare FX » @ 559,270
+bouton « Snare 2 » @ 777,270
+bouton « Clap FX » @ 123,348
+bouton « Hi-hat L 30 » @ 341,348
+bouton « Open hi-hat R 30 » @ 559,348
+bouton « Lage tom » @ 777,348
+bouton « Midtom R 45 » @ 123,426
+bouton « Hoge tom » @ 341,426
+bouton « Rim FX R 50 » @ 559,426
+bouton « Koebel » @ 777,426
+bouton « Bekken FX R 40 » @ 123,504
+bouton « Shaker L 50 » @ 341,504
+bouton « Conga » @ 559,504
+bouton « Zap » @ 777,504
+bouton « Kit: Dubstep » ▾ @ 119,588
+bouton ● «  Mijn pads opnemen » @ 367,588
+icône (chronomètre) «  1 » @ 557,588
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » [désactivé] @ 747,588
+titre « VAKJES: KICK » @ 159,701
+bouton « ? » @ 255,701
+bouton « Alle pads » @ 785,702
+texte « De kick Hoofdstuk 2/15 · Stap 1/3 · Makkelijk » @ 358,801
+icône (liste) « Hoofdstukken » @ 751,801
+icône ⌄ @ 843,801
+texte « Voor je begint: op een pad betekent ‘FX’ dat er al een effect op staat (het maakt het geluid krachtiger), ‘L 30’ of ‘R 45’ dat het geluid een beetje links of rechts staat. Alles is klaar: je hoeft niets in te stellen. » @ 450,918
+texte « • Pad: een vierkantje dat je aanraakt om een geluid te spelen. » @ 301,994
+texte « • Effect: wat het geluid verandert (echo, filter, vervorming…). » @ 298,1024
+texte « ▸ Waarom? » @ 450,1062
+bouton ✓ «   Begrepen » @ 450,1125
+icône ← «  Vorige » @ 89,1209
+icône « Volgende  » → @ 796,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

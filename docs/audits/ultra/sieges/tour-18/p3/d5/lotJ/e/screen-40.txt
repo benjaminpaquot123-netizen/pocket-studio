@@ -1,0 +1,25 @@
+Écran 40 (1200x540)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 362,42
+bouton « Simple » @ 767,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « this part » @ 999,42
+bouton ▶ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 122  Tempo » @ 83,114
+bouton « ? » @ 1155,114
+icône (liste) « Chapters » @ 1059,195
+texte « Your first part: the Groove, your basic loop Chapter 8/15 · Done · Easy » @ 516,195
+icône ⌄ @ 1143,195
+texte « Already done! » @ 94,273
+texte « Your track already had what this step asks for: nothing to touch. » @ 309,301
+texte « ▾ Why? » @ 600,339
+texte « Everything you've made plays together: it's your starting part. The other parts will grow out of it. » @ 499,372
+icône ← « Previous » @ 60,432
+bouton ▶ «  Listen to my song » @ 283,432
+bouton ▶ «  Listen to the example » @ 643,432
+bouton « Next chapter  » → @ 927,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

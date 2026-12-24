@@ -1,0 +1,40 @@
+Écran 150 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 331,42
+bouton « 专业 » @ 695,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 高潮 小节 33/160 » ▾ @ 252,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » @ 60,198
+onglet « 音色 » (touches de piano) [coupé] @ 60,239
+image (courbe) @ 0,0
+bouton (casque) [coupé, état « 关 »] @ 147,170
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 142,201] @ 142,222
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 198,170
+bouton (casque) [coupé, état « 关 »] @ 252,170
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 237,222] @ 225,222
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 318,170
+bouton (casque) [coupé, état « 关 »] @ 372,170
+curseur [coupé, état « +0.0 dB », à 80 %, poignée @ 357,222] @ 345,222
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 438,170
+bouton (casque) [coupé, état « 关 »] @ 492,170
+curseur [coupé, état « -3.6 dB », à 65 %, poignée @ 471,222] @ 465,222
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 558,170
+bouton (casque) [coupé, état « 关 »] @ 612,170
+curseur [coupé, état « -3.6 dB », à 65 %, poignée @ 591,222] @ 585,222
+bouton « 自动（Techno） · −7.5 LUFS » [coupé] @ 904,177
+bouton « 俱乐部 · −7.5 LUFS » [coupé] @ 840,241
+texte « 母带处理 第 15/16 章 · 第 1/1 步 · 专业 » @ 528,308
+icône (liste) « 章节 » @ 1071,308
+icône ⌃ @ 1143,308
+icône « 内置限制器永远在链条最后（不在“效果”里），防止声音过载。这里不用 OTT（很强的压缩器）：它会压扁底鼓的起音。轮到你：在“总输出”里，把“目标响度”设为“俱乐部”：−8 LUFS（耳朵听到的响度；流媒体在 −14）。 阅读 » ⌃ @ 600,421
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

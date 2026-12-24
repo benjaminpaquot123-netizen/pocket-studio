@@ -1,0 +1,14 @@
+Écran 29 (1200x540)
+texte « Understanding parts Chapter 9/15 · Done · Easy » @ 516,60
+icône (liste) « Chapters » @ 1059,60
+icône ⌄ @ 1143,60
+image (coupe) @ 57,164
+texte « Well done, chapter finished! » @ 235,150
+texte « Listen to your song as it is now, then go on to the next chapter: “Build your parts”. » @ 456,178
+icône ← « Previous » @ 60,432
+bouton ▶ «  Listen to my song » @ 373,432
+bouton « Next chapter  » → @ 747,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

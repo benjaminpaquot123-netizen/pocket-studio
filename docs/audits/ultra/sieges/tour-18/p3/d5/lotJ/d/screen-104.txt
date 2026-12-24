@@ -1,0 +1,51 @@
+Écran 104 (588x1278)
+icône (dossier ouvert) ✓ « Projem 1 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+bouton « 138 Tempo » @ 60,123
+bouton « ? » @ 543,123
+onglet « Acid 303 Asit döngü » [sélectionné] @ 107,204
+bouton + «  Kanal » @ 303,205
+icône « Bölüm: A » ▾ @ 96,283
+texte « Ölçü » @ 70,366
+bouton « 1 » [sélectionné] @ 143,366
+bouton « 2 » @ 224,366
+bouton « Takip et » [sélectionné] @ 347,366
+texte « Kopyala → 2 » @ 144,438
+bouton « La » @ 70,526
+bouton « La ⌒ » @ 133,526
+bouton « La ↑ » @ 197,527
+bouton « – » @ 261,527
+bouton « La » @ 325,527
+bouton « La ↑ » @ 389,527
+bouton « – » @ 453,527
+bouton « Do » @ 517,527
+bouton « La » @ 70,621
+bouton « – » @ 133,621
+bouton « La ↑ » @ 197,622
+bouton « Do ↑↑ » @ 261,622
+bouton « Sol » @ 325,622
+bouton « – » @ 389,622
+bouton « La ↑⌒ » @ 453,622
+bouton « La ↑ » @ 517,622
+texte « Değiştirmek için bir kutuya dokun. Dolu renk = daha güçlü, ⌒ = nota bir sonrakine kayar, – = sessizlik. » @ 294,730
+texte « Asit çizgisi (303) Aşama 3/11 · Adım 2/2 · Kolay » @ 200,852
+icône (liste) « Aşamalar » @ 437,853
+icône ⌃ @ 531,853
+texte « 303 çizgin henüz istenen değil. Düzeltilecek: notalar: 4, aksanlar: 3, slide'lar: 2. » @ 294,965
+icône (doigt qui touche) «  Ben yaparım » @ 444,965
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

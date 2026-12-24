@@ -1,0 +1,9 @@
+Écran 96 (1200x540)
+texte « 从 A 到 Z 教程 » @ 564,60
+icône ✕ @ 1140,60
+bouton « 4 踩镲和打击乐 » (rond coché) [coupé] @ 600,112
+bouton « 5 贝斯 » (rond coché) @ 600,167
+bouton « 6 短促和弦（和弦） » (rond coché) [coupé] @ 600,240
+bouton « 回到简单模式 » @ 600,312
+bouton ↺ «  重新开始教程（新的空歌曲） » @ 600,396
+texte « 退出教程（之后可以继续） » @ 600,480

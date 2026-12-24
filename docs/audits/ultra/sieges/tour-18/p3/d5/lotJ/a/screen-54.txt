@@ -1,0 +1,61 @@
+Écran 54 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 121,45
+bouton ▶ @ 237,45
+icône − @ 315,45
+texte « 124 Tempo » @ 381,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 179,45
+onglet « A » [sélectionné] @ 51,135
+onglet « B » @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « Pack… » [désactivé] @ 321,135
+bouton ★ « Défi » @ 534,135
+bouton « ? » @ 471,135
+bouton @ 77,266
+texte « + » @ 77,267
+bouton @ 205,266
+texte « + » @ 205,267
+bouton @ 333,266
+texte « + » @ 333,267
+bouton @ 461,266
+texte « + » @ 461,267
+bouton @ 77,433
+texte « + » @ 77,434
+bouton @ 205,433
+texte « + » @ 205,434
+bouton @ 333,433
+texte « + » @ 333,434
+bouton @ 461,433
+texte « + » @ 461,434
+bouton @ 77,600
+texte « + » @ 77,601
+bouton @ 205,600
+texte « + » @ 205,601
+bouton @ 333,600
+texte « + » @ 333,601
+bouton @ 461,600
+texte « + » @ 461,601
+bouton @ 77,767
+texte « + » @ 77,768
+bouton @ 205,767
+texte « + » @ 205,768
+bouton @ 333,767
+texte « + » @ 333,768
+bouton @ 461,767
+texte « + » @ 461,768
+texte « Préparation des pads prêts à jouer… » @ 198,912
+icône ✕ @ 516,993
+texte « Défi » @ 57,993
+bouton « ? » @ 458,993
+texte « Les pads du défi arrivent… » @ 294,1056
+bouton ■ « Tout couper » @ 66,1159
+bouton « Enregistrer ce que je joue » @ 242,1152
+bouton ⋯ « Plus » @ 497,1152
+bouton « ? » @ 391,1159
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,53 @@
+Écran 123 (588x1278)
+icône (dossier ouvert) ✓ « Projem 1 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+texte « Bölümleri anlamak Aşama 5/11 · Adım 2/9 · Kolay » @ 200,120
+icône (liste) « Aşamalar » @ 437,121
+icône ⌄ @ 531,121
+texte « Girişi dinle: kick ve hi-hat'ler. » @ 222,209
+texte « • Kick: büyük davul, davulun derin “güm” sesi. » @ 294,277
+texte « • Hi-hat: “tss” diyen küçük zil, ritmin tik takı. » @ 286,334
+texte « Enerji » @ 57,377
+texte « Giriş » @ 56,472
+texte « 16 » @ 57,504
+texte « Giriş 2 » @ 141,472
+texte « 16 » @ 142,504
+texte « Drop » @ 257,472
+texte « 32 » @ 257,504
+texte « Break » @ 367,472
+texte « 12 » @ 367,504
+texte « Yükseliş » @ 471,472
+texte « 4 » @ 471,504
+texte « Drop 2 » @ 87,545
+texte « 32 » @ 87,577
+texte « Bitiş » @ 190,545
+texte « 16 » @ 190,577
+texte «  Giriş » @ 68,617
+texte «  Giriş 2 » @ 173,617
+texte «  Drop » @ 279,617
+texte «  Break » @ 382,617
+texte «  Yükseliş » @ 506,617
+texte «  Drop 2 » @ 80,656
+texte «  Bitiş » @ 184,656
+texte « Her sayı: bölümün ölçü cinsinden süresi. » @ 263,695
+texte « ▸ Neden? » @ 294,742
+bouton ▶ «   Sonucunu dinle » @ 294,811
+bouton ▶ «  Örneği dinle » @ 294,895
+icône ← «  Önceki » @ 105,976
+icône « İleri  » → @ 505,976
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

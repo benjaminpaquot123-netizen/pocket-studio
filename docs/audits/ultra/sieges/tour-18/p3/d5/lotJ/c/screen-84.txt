@@ -1,0 +1,34 @@
+Écran 84 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 240,42
+bouton « 专业 » @ 512,42
+bouton « F · 渐强段 » ▾ @ 644,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 渐强段 小节 109/160 » ▾ @ 259,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » @ 60,198
+onglet « 音色 » (touches de piano) [coupé, sélectionné] @ 60,239
+onglet « 鼓 16 个打击垫 » [sélectionné] @ 225,202
+onglet « 人声 麦克风 » @ 392,202
+onglet « Remix 分离 » @ 533,202
+bouton « 贝斯 Plaits » @ 668,202
+bouton « 和弦 Pluck » @ 792,202
+bouton « 旋律 滤波 Lead » @ 940,202
+bouton + «  音轨 » @ 1104,203
+image → @ 1189,203
+image ▾ @ 0,0
+texte « 踩镲 · 删掉这里的 3 下（红叉） » [coupé] @ 906,250
+texte « 过渡：从一段到下一段 第 12/16 章 · 第 2/3 步 · 专业 » @ 528,308
+icône (liste) « 章节 » @ 1071,308
+icône ⌃ @ 1143,308
+icône « 轮到你：在“渐强段”段落的最后一小节，删掉最后一拍上的敲击（逐个点红叉）：高潮 2 之前留出一拍安静。这就是过渡（预告下一段的那一小段）。 阅读 » ⌃ @ 600,421
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

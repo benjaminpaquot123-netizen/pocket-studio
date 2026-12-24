@@ -1,0 +1,29 @@
+Écran 76 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 331,42
+bouton « 专业 » @ 695,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 前奏 开始 小节 1/160 » ▾ @ 250,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 60,198
+onglet « 音色 » (touches de piano) [coupé] @ 60,239
+onglet « 时间线 » @ 208,204
+onglet « 段落 » [sélectionné] @ 322,204
+icône − [coupé] @ 387,248
+texte « × 8 » [coupé] @ 453,245
+icône + [coupé] @ 519,248
+icône ⋮ [coupé] @ 591,248
+texte « 过渡：从一段到下一段 第 12/16 章 · 第 1/3 步 · 1/2 · 专业 » @ 528,308
+icône (liste) « 章节 » @ 1071,308
+icône ⌃ @ 1143,308
+bouton « 进入段落“渐强段” » → @ 600,421
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

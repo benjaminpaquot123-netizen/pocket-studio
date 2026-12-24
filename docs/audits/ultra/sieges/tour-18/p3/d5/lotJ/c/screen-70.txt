@@ -1,0 +1,15 @@
+Écran 70 (1200x540)
+dessin @ 600,36
+bouton + « 添加主歌 » @ 369,115
+texte « 能量：3 » @ 195,192
+bouton « 1 · Pad » @ 212,264
+bouton « 2 · + 贝斯 » @ 375,264
+bouton « 3 · + 鼓 » [sélectionné] @ 544,264
+bouton « 4 · 全开 » @ 700,264
+texte « 长度 » @ 172,335
+champ « 小节 » contenu «  » @ 484,426
+texte « ×2 » @ 349,426
+texte « 好 » [désactivé] @ 619,426
+icône − @ 180,426
+icône + @ 261,426
+texte « 段落 » @ 172,516

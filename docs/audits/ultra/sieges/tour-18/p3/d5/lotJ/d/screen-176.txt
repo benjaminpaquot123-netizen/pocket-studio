@@ -1,0 +1,53 @@
+Écran 176 (588x1278)
+icône (dossier ouvert) ✓ « Projem 2 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône « Bölüm: A » ▾ @ 96,198
+image ▾ @ 0,0
+texte « Ölçü » @ 72,271
+bouton « ? » @ 125,271
+texte « ◀ » [désactivé] @ 193,271
+bouton « 1 » [sélectionné] @ 274,271
+bouton « 2 » @ 355,271
+texte « ▶ » @ 436,271
+bouton « Takip et » @ 120,352
+texte « Ölçü 1/2 » @ 108,424
+texte « Kick · Burada 2 noktalı kutu daha var » @ 298,483
+texte « Ölçü 2 · 4 kutu → » @ 404,566
+bouton « 1 1 » [état « vuruş, güç %100 »] @ 70,649
+bouton « 2 » [état « boş »] @ 133,649
+bouton « 3 » [état « boş »] @ 197,650
+bouton « 4 » [état « boş »] @ 261,650
+bouton « 2 5 » [état « boş »] @ 325,650
+bouton « 6 » [état « boş »] @ 389,650
+bouton « 7 » [état « boş, noktalı: dokun »] @ 453,650
+bouton « 8 » [état « boş »] @ 517,650
+bouton « 3 9 » [état « boş »] @ 70,728
+bouton « 10 » [état « boş »] @ 133,728
+bouton « 11 » [état « boş, noktalı: dokun »] @ 197,729
+bouton « 12 » [état « boş »] @ 261,729
+bouton « 4 13 » [état « boş »] @ 325,729
+bouton « 14 » [état « boş »] @ 389,729
+bouton « 15 » [état « boş »] @ 453,729
+bouton « 16 » [état « boş »] @ 517,729
+texte « Boom ve bap Aşama 2/13 · Adım 2/7 · 2/2 · Kolay » @ 200,834
+icône (liste) « Aşamalar » @ 437,835
+icône ⌃ @ 531,835
+icône « Sıra sende: “Kick” pad'inde 2 ölçünün noktalı kutularına dokun. Oku » ⌃ @ 294,965
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 120 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

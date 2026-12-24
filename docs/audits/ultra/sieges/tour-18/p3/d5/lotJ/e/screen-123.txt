@@ -1,0 +1,39 @@
+Écran 123 (1200x540)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 272,42
+bouton « Simple » @ 586,42
+bouton « C · Build-up » ▾ @ 728,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ■ « this part » @ 999,42
+bouton ▶ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 122  Tempo » @ 83,114
+icône (flèches en boucle) « Build-up looping bar 1/4 » ▾ @ 267,114
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 1052,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « My song » @ 60,180
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 60,240
+onglet « Keyboard » (touches de piano) [coupé] @ 60,274
+image (flèches en boucle) @ 150,165
+texte « Part: C · Build-up » @ 258,165
+texte « It loops while you edit it. ⟳ Loop, at the top, to get the song back. » @ 434,193
+image ▾ @ 0,0
+bouton « Studio kick FX » [coupé] @ 198,258
+bouton « Kick 2 » [coupé] @ 328,258
+bouton « Snare » [coupé] @ 459,258
+bouton « Snare 2 » [coupé] @ 590,258
+texte « ◀ » [désactivé, coupé] @ 815,273
+bouton « 1 » [coupé, sélectionné] @ 896,276
+bouton « 2 » [coupé] @ 977,276
+bouton « 3 » [coupé] @ 1058,276
+texte « Bar » [coupé] @ 710,281
+bouton « ? » [coupé] @ 748,277
+texte « Arrange your parts Chapter 11/15 · Done · Easy » @ 516,333
+icône (liste) « Chapters » @ 1059,333
+icône ⌃ @ 1143,333
+icône (coupe) « Well done, chapter finished! » @ 501,432
+icône « Next chapter » → @ 1080,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

@@ -1,0 +1,14 @@
+Écran 90 (1200x540)
+texte « Arrange your parts Chapter 11/15 · Step 2/2 · 1/2 · Easy » @ 516,78
+icône (liste) « Chapters » @ 1059,78
+icône ⌄ @ 1143,78
+texte « Your turn: tap “Set the suggested lengths”. » @ 264,159
+texte « ▸ Why? » @ 600,201
+bouton ⊕ «   Set the suggested lengths » @ 600,267
+bouton (œil) «  Show me » @ 600,351
+icône ← «  Previous » @ 101,432
+icône « Next  » → @ 1120,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

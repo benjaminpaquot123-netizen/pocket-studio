@@ -1,0 +1,22 @@
+Écran 39 (588x1278)
+texte « Coup 9 » @ 258,552
+icône ✕ @ 534,552
+bouton « Fort » @ 133,630
+bouton « Moyen » @ 243,630
+bouton « Doux » [sélectionné] @ 359,630
+texte « Force » @ 47,630
+texte « Décalage du coup 9 » @ 261,687
+texte « +0 ms » @ 537,687
+curseur [état « +0 ms », à 50 %, poignée @ 294,744] @ 294,744
+texte « Roulement » @ 73,822
+bouton « ×1 » [sélectionné] @ 177,822
+bouton « ×2 » @ 258,822
+bouton « ×3 » @ 341,822
+bouton « ×4 » @ 425,822
+bouton « ×6 » @ 508,822
+bouton « ×8 » @ 56,894
+texte « Triolet » @ 51,951
+bouton « 3 sur 2 cases » @ 111,1008
+bouton « ↗ Montant » [désactivé] @ 96,1086
+bouton « Égal » [désactivé, sélectionné] @ 227,1086
+bouton « ↘ Descendant » [désactivé] @ 376,1086

@@ -1,0 +1,12 @@
+Écran 68 (1200x540)
+dessin @ 600,36
+bouton (barres de son) « 结尾加花 » [coupé] @ 369,90
+bouton ❚❚ « 之后间奏 · 4 小节 » [coupé] @ 831,90
+bouton ❚❚ « 之后间奏 · 8 小节 » @ 369,166
+bouton (courbe qui monte) « 之前渐强段 · 4 小节 » @ 831,166
+bouton (courbe qui monte) « 之前渐强段 · 8 小节 » @ 369,265
+bouton (haut-parleur et ondes) « 淡入 » @ 831,265
+bouton (haut-parleur et une onde) « 淡出 » @ 369,364
+bouton (drapeau) « 加一个结尾 » @ 831,364
+bouton + « 添加主歌 » @ 369,463
+texte « 能量：3 » [coupé] @ 195,530

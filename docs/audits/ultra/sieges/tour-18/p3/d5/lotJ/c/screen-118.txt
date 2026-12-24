@@ -1,0 +1,10 @@
+Écran 118 (1200x540)
+texte « 你想让什么动起来？ » @ 345,112
+texte « 1. 选择音轨： » @ 255,185
+bouton « 鼓 » [sélectionné] @ 217,260
+bouton « Acid 303 » @ 365,260
+bouton « 贝斯 » @ 527,260
+bouton « 和弦 » @ 657,260
+bouton « 旋律 » @ 787,260
+bouton « 公共混响和回声 » [coupé] @ 302,326
+texte « 关闭 » @ 982,419

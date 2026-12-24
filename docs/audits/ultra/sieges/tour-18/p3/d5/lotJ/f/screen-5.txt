@@ -1,0 +1,19 @@
+Écran 5 (900x1509)
+icône ← @ 60,48
+texte « Ik leer » @ 149,48
+texte « Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » @ 436,117
+texte « Kies je stijl » @ 88,168
+texte « Tik op een familie om alleen die stijlen te zien. » @ 234,214
+bouton « Alle » @ 68,279
+bouton « Techno » @ 188,279
+bouton « House » @ 321,279
+bouton « Bass music » [sélectionné] @ 475,279
+bouton « Hiphop » @ 633,279
+bouton « Overig » @ 765,279
+bouton « Drum & bass 174 BPM » → @ 450,376
+bouton « Jump-up DnB 174 BPM » → @ 450,490
+bouton « Dubstep 140 BPM » → @ 450,604
+bouton « Liquid DnB 174 BPM » → @ 450,718
+bouton « Neurofunk 174 BPM » → @ 450,832
+bouton « Jungle 165 BPM » → @ 450,946
+bouton « Riddim 140 BPM » → @ 450,1060

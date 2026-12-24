@@ -1,0 +1,20 @@
+Écran 177 (900x1509)
+icône ✕ @ 840,60
+texte « Tutorial van A tot Z » @ 414,60
+bouton « 1 De snelheid en de kleur van het nummer Bezig · stap 2 nog te doen 1/3 » @ 450,157
+bouton « 2 De kick 0/3 » @ 450,252
+bouton « 3 Snare en clap 0/2 » @ 450,333
+bouton « 4 De hi-hats 0/4 » @ 450,414
+bouton « 5 De bas 0/3 » @ 450,495
+bouton « 6 De pad 0/2 » @ 450,576
+bouton « 7 De bel 0/3 » @ 450,657
+bouton « 8 Je eerste deel: de Groove 0/2 » @ 450,738
+bouton « 9 De delen begrijpen 0/8 » @ 450,819
+bouton « 10 Bouw je delen 0/6 » @ 450,900
+bouton « 11 Zet je delen op volgorde 0/2 » @ 450,981
+bouton « 12 De overgangen 0/2 » @ 450,1062
+bouton « 13 De effecten 0/2 » @ 450,1143
+bouton « 14 De mix: de volumes 0/1 » [coupé] @ 450,1210
+bouton « Verder in Pro (alle tools) » @ 450,1281
+bouton ↺ «  Tutorial opnieuw beginnen (nieuw leeg nummer) » @ 450,1365
+texte « Tutorial stoppen (je kunt hem hervatten) » @ 450,1449

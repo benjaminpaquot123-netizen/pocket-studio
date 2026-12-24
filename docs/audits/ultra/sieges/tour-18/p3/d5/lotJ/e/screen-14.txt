@@ -1,0 +1,35 @@
+Écran 14 (1200x540)
+texte « Energy » @ 55,243
+texte « Intro » @ 116,252
+texte « 16 » @ 116,276
+texte «  Intro » @ 45,244
+texte «  Build-up » @ 64,244
+texte «  Drop » @ 46,244
+texte «  Break » @ 52,244
+texte «  Drop 2 » @ 55,244
+texte «  End » @ 41,244
+texte « Build-up » @ 262,252
+texte « 8 » @ 262,276
+texte « Drop » @ 408,252
+texte « 16 » @ 408,276
+texte « Break » @ 601,252
+texte « 16 » @ 601,276
+texte « Build-up » @ 747,252
+texte « 8 » @ 747,276
+texte « Drop 2 » @ 893,252
+texte « 16 » @ 893,276
+texte « End » @ 116,321
+texte « 16 » @ 116,345
+texte « Each number: the part's length in bars. » @ 197,382
+icône (liste) « Chapters » @ 1059,48
+texte « Understanding parts Chapter 9/15 · Step 4/7 · Easy » @ 516,48
+icône ⌄ @ 1143,48
+texte « Listen to the Break (the song's pause): the kick and the bass go quiet, but the piano and the hi-hats keep playing. » @ 600,147
+texte « ▸ Why? » @ 600,207
+bouton ▶ «  Listen to the example » @ 600,348
+icône ← «  Previous » @ 101,432
+icône « Next  » → @ 1120,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

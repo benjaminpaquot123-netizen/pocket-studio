@@ -1,0 +1,33 @@
+Écran 134 (588x1278)
+icône (dossier ouvert) ✓ « Projem 1 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+bouton « 138 Tempo » @ 60,123
+bouton « ? » @ 543,123
+texte « Zaman çizelgesi bölümlerini sıraya koyar, her birini ölçü cinsinden süresiyle. Onları sırayla ekle. » [coupé] @ 294,188
+texte « Ekle: » @ 73,246
+texte « Bölümlerini kur Aşama 6/11 · Adım 3/7 · 2/2 · Kolay » @ 200,348
+icône (liste) « Aşamalar » @ 437,349
+icône ⌄ @ 531,349
+image (coupe) @ 57,519
+texte « Bravo, başardın! » @ 202,464
+texte « “Drop” bölümü oluşturuldu: içinde Groove'un tamamı çalıyor. İçinde: Kick, Clap, Açık hi-hat, Zil, Acid 303. » @ 319,539
+bouton ▶ «  Sonucunu dinle » @ 154,881
+bouton ▶ «  Örneği dinle » @ 433,881
+icône ← «  Önceki » @ 105,976
+bouton « Sonraki adım  » → @ 444,976
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

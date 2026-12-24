@@ -1,0 +1,54 @@
+Écran 16 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+bouton « ? » @ 855,114
+icône « Deel: A » ▾ @ 71,180
+bouton « Kick FX » @ 123,270
+bouton « Kick 2 » @ 341,270
+bouton « Snare FX » @ 559,270
+bouton « Snare 2 » @ 777,270
+bouton « Clap FX » @ 123,348
+bouton « Hi-hat L 30 » @ 341,348
+bouton « Open hi-hat R 30 » @ 559,348
+bouton « Lage tom » @ 777,348
+bouton « Midtom R 45 » @ 123,426
+bouton « Hoge tom » @ 341,426
+bouton « Rim FX R 50 » @ 559,426
+bouton « Koebel » @ 777,426
+bouton « Bekken FX R 40 » @ 123,504
+bouton « Shaker L 50 » @ 341,504
+bouton « Conga » @ 559,504
+bouton « Zap » @ 777,504
+bouton « Kit: Dubstep » ▾ @ 119,588
+bouton ● «  Mijn pads opnemen » @ 367,588
+icône (chronomètre) «  1 » @ 557,588
+bouton (horloge et flèche) «  Bewaar wat ik net speelde » [désactivé] @ 747,588
+icône (liste) « Hoofdstukken » @ 751,717
+texte « De snelheid en de kleur van het nummer Hoofdstuk 1/15 · Stap 3/3 · Makkelijk » @ 358,717
+icône ⌄ @ 843,717
+texte « Nu jij: een heel donkere kleur. ‘Ik doe het’ opent het blad ‘Toonsoort van het nummer’: tik op ‘Frygisch’ en dan ‘E’. Frygisch: een heel donkere mineurtoonladder, een beetje oosters. » @ 450,834
+texte « • Frygisch: een donkere, wat spannende toonladder. » @ 259,910
+texte « • Toonsoort: de beginnoot van het nummer en zijn kleur, vrolijk of donker. » @ 353,940
+texte « ▸ Waarom? » @ 450,978
+bouton (doigt qui touche) « Ik doe het Toonsoort van het nummer » @ 450,1042
+bouton ▶ «  Luister naar het voorbeeld » @ 232,1128
+bouton (œil) «  Laat zien » @ 667,1128
+icône ← «  Vorige » @ 89,1209
+icône « Volgende  » → @ 796,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

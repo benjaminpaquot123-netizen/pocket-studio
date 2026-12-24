@@ -1,0 +1,52 @@
+Écran 122 (588x1278)
+icône (dossier ouvert) ✓ « Projem 1 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+texte « Bölümleri anlamak Aşama 5/11 · Adım 1/9 · Kolay » @ 200,109
+icône (liste) « Aşamalar » @ 437,110
+icône ⌄ @ 531,110
+texte « Bir blok, tek bir enstrümanın döngüsüdür (kick, bas). Bir bölüm, birlikte çalan birkaç bloktur. » @ 294,244
+texte « • Kick: büyük davul, davulun derin “güm” sesi. » @ 294,358
+texte « • Döngü: durmadan tekrar eden bir bölüm. » @ 275,415
+texte « Enerji » @ 57,458
+texte « Giriş » @ 56,553
+texte « 16 » @ 57,585
+texte « Giriş 2 » @ 141,553
+texte « 16 » @ 142,585
+texte « Drop » @ 257,553
+texte « 32 » @ 257,585
+texte « Break » @ 367,553
+texte « 12 » @ 367,585
+texte « Yükseliş » @ 471,553
+texte « 4 » @ 471,585
+texte « Drop 2 » @ 87,626
+texte « 32 » @ 87,658
+texte « Bitiş » @ 190,626
+texte « 16 » @ 190,658
+texte «  Giriş » @ 68,698
+texte «  Giriş 2 » @ 173,698
+texte «  Drop » @ 279,698
+texte «  Break » @ 382,698
+texte «  Yükseliş » @ 506,698
+texte «  Drop 2 » @ 80,737
+texte «  Bitiş » @ 184,737
+texte « Her sayı: bölümün ölçü cinsinden süresi. » @ 263,776
+texte « ▸ Neden? » @ 294,823
+bouton ✓ «   Anladım » @ 294,892
+icône ← «  Önceki » @ 105,976
+icône « İleri  » → @ 505,976
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

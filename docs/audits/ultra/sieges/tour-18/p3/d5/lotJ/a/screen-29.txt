@@ -1,0 +1,22 @@
+Écran 29 (588x1278)
+icône ✕ @ 534,447
+texte « Coup 1 » @ 258,447
+bouton « Fort » [sélectionné] @ 133,525
+bouton « Moyen » @ 243,525
+bouton « Doux » @ 359,525
+texte « Force » @ 47,525
+texte « Décalage du coup 1 » @ 261,582
+texte « +0 ms » @ 537,582
+curseur [état « +0 ms », à 50 %, poignée @ 294,639] @ 294,639
+bouton « ×1 » [sélectionné] @ 177,717
+bouton « ×2 » @ 258,717
+bouton « ×3 » @ 341,717
+bouton « ×4 » @ 425,717
+bouton « ×6 » @ 508,717
+texte « Roulement » @ 73,717
+bouton « ×8 » @ 56,789
+texte « Triolet » @ 51,846
+bouton « 3 sur 2 cases » @ 111,903
+bouton « ↗ Montant » [désactivé] @ 96,981
+bouton « Égal » [désactivé, sélectionné] @ 227,981
+bouton « ↘ Descendant » [désactivé] @ 376,981

@@ -1,0 +1,37 @@
+Écran 135 (588x1278)
+icône (dossier ouvert) ✓ « Projem 1 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+bouton « 138 Tempo » @ 60,123
+bouton « ? » @ 543,123
+titre « ŞARKI » @ 127,183
+bouton « ? » @ 190,183
+texte « Zaman çizelgesi bölümlerini sıraya koyar, her birini ölçü cinsinden süresiyle. Onları sırayla ekle. » @ 294,270
+texte « Ekle: » @ 73,356
+bouton « + A · Groove » @ 163,430
+bouton « + B · Giriş » @ 395,430
+texte « Bölümlerini kur Aşama 6/11 · Adım 4/7 · 1/2 · Kolay » @ 200,537
+icône (liste) « Aşamalar » @ 437,538
+icône ⌄ @ 531,538
+texte « Sıra sende: “Break bölümünü oluştur” düğmesine dokun. » @ 294,667
+texte « ▸ Neden? » @ 294,742
+bouton ⊕ «   “Break” bölümünü oluştur » @ 294,811
+bouton ▶ «  Örneği dinle » @ 154,895
+bouton (œil) «  Göster » @ 433,895
+icône ← «  Önceki » @ 105,976
+icône « İleri  » → @ 505,976
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

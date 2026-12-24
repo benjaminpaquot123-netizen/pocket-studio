@@ -1,0 +1,17 @@
+welcome
+mode_step
+dialogue:tuto_chooser
+tab_simple_Rythme
+dialogue:tempo_sheet
+tuto_panel/tab_simple_Rythme
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+dialogue:tuto_chapter_list
+rhythm/tab_simple_Rythme
+dialogue:projects
+launch
+padlive
+tab_simple_Clavier
+synth/tab_simple_Clavier
+simple_mix/tab_simple_Mix
+tab_simple_Mix

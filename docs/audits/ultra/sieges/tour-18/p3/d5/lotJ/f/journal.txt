@@ -1,0 +1,840 @@
+#0 SIEGE lang=nl device=tablet8 font=100 mode=simple theme=- fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=551.8 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE b6547dbba8 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 570
+#1 DOIGT welcome_learn « Ik leer »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 02efa200f1 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 223 480
+#2 DOIGT rien
+#3 ROUTE mode_step | MODE simple | EMPREINTE 02efa200f1 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 450 910
+#3 DOIGT mode_card_simple « Eenvoudig »
+#4 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 8c40a3c8cb | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 475 279
+#4 DOIGT tuto_family_Bass music « Bass music »
+#5 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE f74d70395b | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 450 604
+#5 DOIGT tuto_style_dubstep « Dubstep »
+#6 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ddfd306fc2 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=ref done=0 chapters=- playing=false
+#6 SON Son : rien ne joue.
+#6 LAYOUT TARGET « ▸ Waarom? » 572 x 20 dp (touch 572 x 48)
+#6 > touche 450 1125
+#6 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#7 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 663ab8c607 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=ref done=0 chapters=- playing=false
+#7 SON Son : l'exemple du tuto joue (encore 7 s).
+#7 > touche 403 903
+#7 DOIGT tuto_kit_download « Kit Dubstep downloaden (6 MB) »
+#8 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 8155ee97af | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=ref done=1 chapters=- playing=false
+#8 SON Son : l'exemple du tuto joue (encore 6 s).
+#8 > attends 8
+#9 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d5382195ea | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=ref done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 > touche 796 1209
+#9 DOIGT tuto_next « Volgende  »
+#10 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ab74938da1 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 > touche 667 1128
+#10 DOIGT tuto_show «  Laat zien »
+#11 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 7091ae2f55 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « Tempo » over the touchable « Paneel sluiten » (73 x 28 dp)
+#11 LAYOUT OVERLAP « ? » over the touchable « Paneel sluiten » (7 x 15 dp)
+#11 LAYOUT OVERLAP « Sluiten » over the touchable « Paneel sluiten » (48 x 20 dp)
+#11 LAYOUT OVERLAP « 140 » over the touchable « Paneel sluiten » (86 x 53 dp)
+#11 LAYOUT OVERLAP «  BPM » over the touchable « Paneel sluiten » (39 x 24 dp)
+#11 LAYOUT OVERLAP « Tussen 40 en 300 » over the touchable « Paneel sluiten » (120 x 20 dp)
+#11 LAYOUT OVERLAP « 70 » over the touchable « Paneel sluiten » (21 x 19 dp)
+#11 LAYOUT OVERLAP « 90 » over the touchable « Paneel sluiten » (21 x 19 dp)
+#11 LAYOUT OVERLAP « 120 » over the touchable « Paneel sluiten » (32 x 19 dp)
+#11 LAYOUT OVERLAP « 140 » over the touchable « Paneel sluiten » (32 x 19 dp)
+#11 LAYOUT OVERLAP « 174 » over the touchable « Paneel sluiten » (32 x 19 dp)
+#11 LAYOUT OVERLAP « ½ » over the touchable « Paneel sluiten » (14 x 24 dp)
+#11 LAYOUT OVERLAP « ×2 » over the touchable « Paneel sluiten » (21 x 24 dp)
+#11 LAYOUT OVERLAP « 1 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 2 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 3 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 4 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 5 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 6 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 7 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 8 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 9 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « 0 » over the touchable « Paneel sluiten » (14 x 27 dp)
+#11 LAYOUT OVERLAP « OK » over the touchable « Paneel sluiten » (33 x 27 dp)
+#11 LAYOUT OVERLAP « Tik in de maat » over the touchable « Paneel sluiten » (108 x 24 dp)
+#11 LAYOUT OVERLAP « Tik hier op elke tel: het tempo volgt. » over the touchable « Paneel sluiten » (215 x 18 dp)
+#11 > attends 3
+#12 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 7091ae2f55 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=tempo done=1 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT OVERLAP « 120 » over the touchable « Paneel sluiten » (86 x 53 dp)
+#12 > touche 821 754
+#12 DOIGT tempo_close « Sluiten »
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b21b8e1d86 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=tempo done=1 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 > touche 793 1209
+#13 DOIGT tuto_demo_do «  Ik doe het »
+#14 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 1607da77b1 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=tempo done=1 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 > touche 355 990
+#14 DOIGT tempo_preset_140 « 140 »
+#15 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE aba45d64d3 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=tempo done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 450 1209
+#15 DOIGT tuto_next_folded « Gelukt »
+#16 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 947a632548 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=key done=2 chapters=- playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 450 1042
+#16 DOIGT tuto_do « Ik doe het »
+#17 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 2d2ae2e0f9 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=key done=2 chapters=- playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT OVERLAP « Toonsoort van het nummer » over the touchable « Paneel sluiten » (286 x 28 dp)
+#17 LAYOUT OVERLAP « Toonsoort van het nummer: geen » over the touchable « Paneel sluiten » (219 x 20 dp)
+#17 LAYOUT OVERLAP « De tutorial vraagt: E · Frygisch. » over the touchable « Paneel sluiten » (204 x 20 dp)
+#17 LAYOUT OVERLAP « Toonladder » over the touchable « Paneel sluiten » (77 x 20 dp)
+#17 LAYOUT OVERLAP « Majeur » over the touchable « Paneel sluiten » (52 x 24 dp)
+#17 LAYOUT OVERLAP « Mineur » over the touchable « Paneel sluiten » (53 x 24 dp)
+#17 LAYOUT OVERLAP « Dorisch » over the touchable « Paneel sluiten » (58 x 24 dp)
+#17 LAYOUT OVERLAP « Mineur-penta » over the touchable « Paneel sluiten » (102 x 24 dp)
+#17 LAYOUT OVERLAP « Majeur-penta » over the touchable « Paneel sluiten » (101 x 24 dp)
+#17 LAYOUT OVERLAP « Blues » over the touchable « Paneel sluiten » (42 x 24 dp)
+#17 LAYOUT OVERLAP « Frygisch » over the touchable « Paneel sluiten » (65 x 24 dp)
+#17 LAYOUT OVERLAP « Harmonisch mineur » over the touchable « Paneel sluiten » (148 x 24 dp)
+#17 LAYOUT OVERLAP « Grondtoon » over the touchable « Paneel sluiten » (72 x 20 dp)
+#17 LAYOUT OVERLAP « C » over the touchable « Paneel sluiten » (12 x 24 dp)
+#17 LAYOUT OVERLAP « C♯ » over the touchable « Paneel sluiten » (21 x 24 dp)
+#17 LAYOUT OVERLAP « D » over the touchable « Paneel sluiten » (11 x 24 dp)
+#17 LAYOUT OVERLAP « E♭ » over the touchable « Paneel sluiten » (15 x 24 dp)
+#17 LAYOUT OVERLAP « E » over the touchable « Paneel sluiten » (9 x 24 dp)
+#17 LAYOUT OVERLAP « F » over the touchable « Paneel sluiten » (9 x 24 dp)
+#17 LAYOUT OVERLAP « F♯ » over the touchable « Paneel sluiten » (18 x 24 dp)
+#17 LAYOUT OVERLAP « G » over the touchable « Paneel sluiten » (12 x 24 dp)
+#17 LAYOUT OVERLAP « A♭ » over the touchable « Paneel sluiten » (17 x 24 dp)
+#17 LAYOUT OVERLAP « A » over the touchable « Paneel sluiten » (11 x 24 dp)
+#17 LAYOUT OVERLAP « B♭ » over the touchable « Paneel sluiten » (16 x 24 dp)
+#17 LAYOUT OVERLAP « B » over the touchable « Paneel sluiten » (11 x 24 dp)
+#17 LAYOUT OVERLAP « Gelukt! De kleur van het nummer is gekozen. » over the touchable « Paneel sluiten » (350 x 24 dp)
+#17 LAYOUT OVERLAP « Terug naar de tutorial » over the touchable « Paneel sluiten » (150 x 20 dp)
+#17 > touche 453 1056
+#17 DOIGT tuto_scale_Phrygian « Frygisch »
+#18 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE e68f45daae | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=key done=2 chapters=- playing=false
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « Toonsoort van het nummer: ? · Frygisch » over the touchable « Paneel sluiten » (262 x 20 dp)
+#18 LAYOUT OVERLAP « Frygisch » over the touchable « Paneel sluiten » (68 x 24 dp)
+#18 > touche 418 1188
+#18 DOIGT tuto_root_4 « E »
+#19 ROUTE dialogue:tuto_key_sheet | MODE simple | EMPREINTE 7f6f7fb8c5 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=key done=3 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « Toonsoort van het nummer: E · Frygisch » over the touchable « Paneel sluiten » (263 x 20 dp)
+#19 LAYOUT OVERLAP « E » over the touchable « Paneel sluiten » (10 x 24 dp)
+#19 > touche 450 1434
+#19 DOIGT tuto_key_continue « Terug naar de tutorial »
+#20 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d1e2194850 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=key done=3 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 757 1209
+#20 DOIGT tuto_chapter_next_folded « Volgend hoofdstuk »
+#21 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9aa238b6b8 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=ready done=3 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 450 1125
+#21 DOIGT tuto_mark «   Begrepen »
+#22 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ade310a88b | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 450 1125
+#22 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#23 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ee3e1049d8 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_hear done=4 chapters=1 playing=false
+#23 SON Son : l'exemple du tuto joue (encore 3 s).
+#23 > touche 796 1209
+#23 DOIGT tuto_next « Volgende  »
+#24 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b1ff2c44e2 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Alle pads » 1.26:1 (needs 4.5:1, 14 sp)
+#24 > touche 450 1044
+#24 DOIGT tuto_need «   Naar 2 maten »
+#25 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 45f954b5a6 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Alle pads » 1.28:1 (needs 4.5:1, 14 sp)
+#25 > touche 90 469
+#25 DOIGT step_0 « Kick, Vakje 1 »
+#26 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7603c7f232 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#26 > touche 397 550
+#26 DOIGT step_11 « Kick, Vakje 12 »
+#27 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 71cd36342d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#27 SON Son : rien ne joue.
+#27 LAYOUT CONTRAST « ⇠ » 4.36:1 (needs 4.5:1, 14 sp)
+#27 > touche 397 550
+#27 DOIGT step_3 « Kick, Vakje 4 »
+#28 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c10d8685f6 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#28 SON Son : rien ne joue.
+#28 > touche 121 1293
+#28 DOIGT thumb_undo « Ongedaan maken »
+#29 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE ecf88484af | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#29 SON Son : rien ne joue.
+#29 > touche 397 598
+#29 DOIGT step_11 « Kick, Vakje 12 »
+#30 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7603c7f232 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#30 SON Son : rien ne joue.
+#30 > touche 294 550
+#30 DOIGT step_10 « Kick, Vakje 11 »
+#31 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8198a46d10 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 732 384
+#31 DOIGT tuto_bar_go « Maat 2 · 3 vakjes → »
+#32 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c9427ec7f7 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#32 SON Son : rien ne joue.
+#32 > touche 90 469
+#32 DOIGT step_16 « Kick, Vakje 1 »
+#33 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 0e61e87b88 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 706 469
+#33 DOIGT step_22 « Kick, Vakje 7 »
+#34 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 2a5809c320 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=5 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 294 550
+#34 DOIGT step_26 « Kick, Vakje 11 »
+#35 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6a2ff273b4 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#35 SON Son : rien ne joue.
+#35 > appui-long 706 469
+#35 DOIGT step_22 « Kick, Vakje 7 »
+#36 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 9de35df4fe | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 444 639
+#36 DOIGT roll_force_5 « Middel »
+#37 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 2dccea5a5e | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 701 561
+#37 DOIGT roll_close
+#38 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 6a2ff273b4 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=kick_do done=6 chapters=1,2 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 757 1209
+#38 DOIGT tuto_chapter_next_folded « Volgend hoofdstuk »
+#39 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 10d6cb6a6d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#39 SON Son : rien ne joue.
+#39 LAYOUT CONTRAST « Alle pads » 1.34:1 (needs 4.5:1, 14 sp)
+#39 > touche 667 1128
+#39 DOIGT tuto_show «  Laat zien »
+#40 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 0d91808822 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « Stoppen » 3.91:1 (needs 4.5:1, 14 sp)
+#40 > attends 2
+#41 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4c893e4aca | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#41 SON Son : le pad « Snare » sonne (2 coups).
+#41 > attends 3
+#42 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a7692783dd | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 90 550
+#42 DOIGT step_8 « Snare, Vakje 9 »
+#43 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3c651e0cb4 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 342 300
+#43 DOIGT drum_page_1 « 2 »
+#44 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8ecb2aabba | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=snare_do done=6 chapters=1,2 playing=false
+#44 SON Son : rien ne joue.
+#44 > touche 90 550
+#44 DOIGT step_24 « Snare, Vakje 9 »
+#45 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8d3d77a3d4 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=snare_do done=7 chapters=1,2 playing=false
+#45 SON Son : rien ne joue.
+#45 > touche 450 1209
+#45 DOIGT tuto_next_folded « Gelukt »
+#46 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e03efe0318 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 90 550
+#46 DOIGT step_8 « Clap, Vakje 9 »
+#47 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 867f29a4c9 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 741 384
+#47 DOIGT tuto_bar_go « Maat 2 · 1 vakje → »
+#48 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 49997423dd | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=clap_do done=7 chapters=1,2 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 90 550
+#48 DOIGT step_24 « Clap, Vakje 9 »
+#49 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 87607eba4f | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=clap_do done=8 chapters=1,2,3 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 233 1206
+#49 DOIGT tuto_play_mine «  Mijn nummer beluisteren »
+#50 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 286dd2d855 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=clap_do done=8 chapters=1,2,3 playing=true
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 753 1206
+#50 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#51 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6a8e340462 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=hat_do done=8 chapters=1,2,3 playing=true
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 216 636
+#51 DOIGT fill_2 « 1/2 »
+#52 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1bb9f1a7c3 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=hat_do done=8 chapters=1,2,3 playing=true
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « 1/2 » 4.05:1 (needs 4.5:1, 14 sp)
+#52 > touche 809 550
+#52 DOIGT step_15 « Hi-hat, Vakje 16 »
+#53 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0bc2d214cf | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=hat_do done=8 chapters=1,2,3 playing=true
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 741 384
+#53 DOIGT tuto_bar_go « Maat 2 · 1 vakje → »
+#54 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE aac2e311ef | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=hat_do done=8 chapters=1,2,3 playing=true
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 809 550
+#54 DOIGT step_31 « Hi-hat, Vakje 16 »
+#55 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1c22614b2d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=hat_do done=9 chapters=1,2,3 playing=true
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 735 1206
+#55 DOIGT tuto_next_big « Volgende stap  »
+#56 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e4181e4c62 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 397 469
+#56 DOIGT step_3 « Rim, Vakje 4 »
+#57 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 020ff1ebf3 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#57 SON Son : la musique du projet joue en boucle.
+#57 > touche 706 469
+#57 DOIGT step_6 « Rim, Vakje 7 »
+#58 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5a4e36bb1c | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 397 550
+#58 DOIGT step_11 « Rim, Vakje 12 »
+#59 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 18cbfcb32d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 706 550
+#59 DOIGT step_14 « Rim, Vakje 15 »
+#60 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 698f129d6a | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 732 384
+#60 DOIGT tuto_bar_go « Maat 2 · 4 vakjes → »
+#61 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 4058820ef0 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 397 469
+#61 DOIGT step_19 « Rim, Vakje 4 »
+#62 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE abbe5ab8fc | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 706 469
+#62 DOIGT step_22 « Rim, Vakje 7 »
+#63 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5b4e4bd542 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 397 550
+#63 DOIGT step_27 « Rim, Vakje 12 »
+#64 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 7225deebd9 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=9 chapters=1,2,3 playing=true
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 706 550
+#64 DOIGT step_30 « Rim, Vakje 15 »
+#65 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c3fd11b751 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=perc_do done=10 chapters=1,2,3 playing=true
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 735 1206
+#65 DOIGT tuto_next_big « Volgende stap  »
+#66 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f994b21a53 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=swing done=10 chapters=1,2,3 playing=true
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT CONTRAST «  Bewaren in mijn bibliotheek » 3.75:1 (needs 4.5:1, 14 sp)
+#66 > glisse 135 630 261 630
+#66 DOIGT dans:rhythm_swing « Swing »
+#67 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE df1ad7a81d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=swing done=10 chapters=1,2,3 playing=true
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 814 630
+#67 DOIGT swing_plus « Swing +1 »
+#68 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b5ed3fbb12 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=swing done=10 chapters=1,2,3 playing=true
+#68 SON Son : la musique du projet joue en boucle.
+#68 LAYOUT CONTRAST « + » 4.14:1 (needs 4.5:1, 16 sp)
+#68 > touche 814 630
+#68 DOIGT swing_plus « Swing +1 »
+#69 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 613b370b5d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=swing done=10 chapters=1,2,3 playing=true
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 814 630
+#69 DOIGT swing_plus « Swing +1 »
+#70 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1b75d228f4 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=swing done=11 chapters=1,2,3 playing=true
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 735 1206
+#70 DOIGT tuto_next_big « Volgende stap  »
+#71 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0ff2573140 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=true
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 450 1128
+#71 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#72 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 70a94b7d21 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=drums_hear done=11 chapters=1,2,3 playing=false
+#72 SON Son : l'exemple du tuto joue (encore 3 s).
+#72 > attends 4
+#73 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 5777803b35 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=drums_hear done=12 chapters=1,2,3,4 playing=false
+#73 SON Son : rien ne joue.
+#73 > touche 796 1209
+#73 DOIGT tuto_next « Volgende  »
+#74 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0a6ed4be4a | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « 100% » 3.59:1 (needs 4.5:1, 14 sp)
+#74 > touche 450 1125
+#74 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#75 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE b36d60cac9 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_hear done=12 chapters=1,2,3,4 playing=false
+#75 SON Son : l'exemple du tuto joue (encore 3 s).
+#75 > attends 4
+#76 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 6fba6ee4ef | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_hear done=13 chapters=1,2,3,4 playing=false
+#76 SON Son : rien ne joue.
+#76 LAYOUT CONTRAST « 100% » 3.57:1 (needs 4.5:1, 14 sp)
+#76 > touche 796 1209
+#76 DOIGT tuto_next « Volgende  »
+#77 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 9e51bc034e | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#77 SON Son : rien ne joue.
+#77 > touche 450 1044
+#77 DOIGT tuto_need «   Spoor Bas maken »
+#78 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6c3975e3be | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#78 SON Son : rien ne joue.
+#78 > touche 148 1019
+#78 DOIGT rien
+#79 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a0e45a9619 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#79 SON Son : 1 note du synthé.
+#79 > touche 598 1019
+#79 DOIGT rien
+#80 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 245f1f8946 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_do done=13 chapters=1,2,3,4 playing=false
+#80 SON Son : 1 note du synthé.
+#80 > touche 778 575
+#80 DOIGT rien
+#81 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 370e8fd4d0 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#81 SON Son : 1 note du synthé.
+#81 > touche 450 1209
+#81 DOIGT tuto_next_folded « Gelukt »
+#82 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b9cea4ce2c | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_2 done=14 chapters=1,2,3,4 playing=false
+#82 SON Son : rien ne joue.
+#82 > touche 148 653
+#82 DOIGT rien
+#83 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6588326d41 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_2 done=14 chapters=1,2,3,4 playing=false
+#83 SON Son : 1 note du synthé.
+#83 > touche 688 616
+#83 DOIGT rien
+#84 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b7d5f51bc7 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_2 done=14 chapters=1,2,3,4 playing=false
+#84 SON Son : 1 note du synthé.
+#84 > touche 778 432
+#84 DOIGT tuto_roll_copy « Kopiëren »
+#85 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c322f085a3 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=bass_2 done=15 chapters=1,2,3,4,5 playing=false
+#85 SON Son : rien ne joue.
+#85 > touche 753 1206
+#85 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#86 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e6272c6e4c | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=pad_do done=15 chapters=1,2,3,4,5 playing=false
+#86 SON Son : rien ne joue.
+#86 > touche 450 1044
+#86 DOIGT tuto_need «   Spoor Akkoorden maken »
+#87 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 056bea7f4a | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=pad_do done=15 chapters=1,2,3,4,5 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 148 908
+#87 DOIGT rien
+#88 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 882d63d16e | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=pad_do done=16 chapters=1,2,3,4,5 playing=false
+#88 SON Son : 3 notes du synthé.
+#88 > touche 450 1209
+#88 DOIGT tuto_next_folded « Gelukt »
+#89 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2a4b405998 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=pad_end done=16 chapters=1,2,3,4,5 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 778 432
+#89 DOIGT tuto_roll_copy « Kopiëren »
+#90 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d0a4e9a7c0 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=pad_end done=17 chapters=1,2,3,4,5,6 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 753 1206
+#90 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#91 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 78f9a972c7 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_hear done=17 chapters=1,2,3,4,5,6 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 450 1125
+#91 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#92 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fadf58522d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_hear done=17 chapters=1,2,3,4,5,6 playing=false
+#92 SON Son : l'exemple du tuto joue (encore 3 s).
+#92 > touche 796 1209
+#92 DOIGT tuto_next « Volgende  »
+#93 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ff32791d6b | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_do done=18 chapters=1,2,3,4,5,6 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 450 1044
+#93 DOIGT tuto_need «   Spoor Melodie maken »
+#94 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 62eb119e1d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_do done=18 chapters=1,2,3,4,5,6 playing=false
+#94 SON Son : rien ne joue.
+#94 > touche 148 834
+#94 DOIGT rien
+#95 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a3fd515033 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_do done=18 chapters=1,2,3,4,5,6 playing=false
+#95 SON Son : 1 note du synthé.
+#95 > touche 508 723
+#95 DOIGT rien
+#96 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e90618e3f8 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_do done=18 chapters=1,2,3,4,5,6 playing=false
+#96 SON Son : 1 note du synthé.
+#96 > touche 778 797
+#96 DOIGT rien
+#97 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a2682c9f82 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_do done=19 chapters=1,2,3,4,5,6 playing=false
+#97 SON Son : 1 note du synthé.
+#97 > touche 450 1209
+#97 DOIGT tuto_next_folded « Gelukt »
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e0d68e877a | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_2 done=19 chapters=1,2,3,4,5,6 playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 778 432
+#98 DOIGT tuto_roll_copy « Kopiëren »
+#99 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1c33f6b738 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=lead_2 done=20 chapters=1,2,3,4,5,6,7 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 753 1206
+#99 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#100 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 8c5bb73ca1 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=groove_hear done=20 chapters=1,2,3,4,5,6,7 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 450 1044
+#100 DOIGT tuto_play_mine «   Luister naar je resultaat »
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d040edabab | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=groove_hear done=20 chapters=1,2,3,4,5,6,7 playing=true
+#101 SON Son : la musique du projet joue en boucle.
+#101 > attends 6
+#102 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 325b3cb9fc | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=groove_hear done=20 chapters=1,2,3,4,5,6,7 playing=true
+#102 SON Son : la musique du projet joue en boucle.
+#102 > touche 450 1128
+#102 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE bd0d5f3f3b | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=groove_hear done=20 chapters=1,2,3,4,5,6,7 playing=false
+#103 SON Son : l'exemple du tuto joue (encore 3 s).
+#103 > attends 4
+#104 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE c2f0e9a870 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=groove_hear done=21 chapters=1,2,3,4,5,6,7 playing=false
+#104 SON Son : rien ne joue.
+#104 > touche 796 1209
+#104 DOIGT tuto_next « Volgende  »
+#105 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ae82311a64 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=groove_name done=21 chapters=1,2,3,4,5,6,7 playing=false
+#105 SON Son : rien ne joue.
+#105 > touche 450 1044
+#105 DOIGT tuto_need «   Deel ‘Groove’ een naam geven »
+#106 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 97c3909fe2 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=groove_name done=22 chapters=1,2,3,4,5,6,7,8 playing=false
+#106 SON Son : rien ne joue.
+#106 > touche 753 1206
+#106 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#107 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 328e5e486c | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=brick done=22 chapters=1,2,3,4,5,6,7,8 playing=false
+#107 SON Son : rien ne joue.
+#107 LAYOUT CONTRAST « 8 » 3.56:1 (needs 4.5:1, 12 sp)
+#107 LAYOUT CONTRAST « 32 » 3.82:1 (needs 4.5:1, 12 sp)
+#107 LAYOUT CONTRAST « 8 » 4.28:1 (needs 4.5:1, 12 sp)
+#107 > touche 450 1125
+#107 DOIGT tuto_mark «   Begrepen »
+#108 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE cd717dcb43 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_intro done=23 chapters=1,2,3,4,5,6,7,8 playing=false
+#108 SON Son : rien ne joue.
+#108 > touche 450 1128
+#108 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#109 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 3e20de7d04 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_intro done=23 chapters=1,2,3,4,5,6,7,8 playing=false
+#109 SON Son : l'exemple du tuto joue (encore 3 s).
+#109 > touche 796 1209
+#109 DOIGT tuto_next « Volgende  »
+#110 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 3ec39efbc1 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_montee done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#110 SON Son : rien ne joue.
+#110 LAYOUT CONTRAST « Opbouw » 2.75:1 (needs 4.5:1, 12 sp)
+#110 LAYOUT CONTRAST « 8 » 1.85:1 (needs 4.5:1, 12 sp)
+#110 > touche 450 1125
+#110 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#111 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE bba4200a65 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_montee done=24 chapters=1,2,3,4,5,6,7,8 playing=false
+#111 SON Son : l'exemple du tuto joue (encore 3 s).
+#111 > touche 796 1209
+#111 DOIGT tuto_next « Volgende  »
+#112 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0d4ed4b9c7 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_drop done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#112 SON Son : rien ne joue.
+#112 LAYOUT CONTRAST « Drop » 3.09:1 (needs 4.5:1, 12 sp)
+#112 LAYOUT CONTRAST « 32 » 2.08:1 (needs 4.5:1, 12 sp)
+#112 > touche 450 1125
+#112 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#113 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE db94e346d4 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_drop done=25 chapters=1,2,3,4,5,6,7,8 playing=false
+#113 SON Son : l'exemple du tuto joue (encore 3 s).
+#113 > touche 796 1209
+#113 DOIGT tuto_next « Volgende  »
+#114 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a30ece1439 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_break done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#114 SON Son : rien ne joue.
+#114 LAYOUT OVERLAP « Elk getal: de lengte van het deel in maten. » over «  Intro » (31 x 18 dp)
+#114 LAYOUT OVERLAP « Elk getal: de lengte van het deel in maten. » over «  Opbouw » (56 x 18 dp)
+#114 LAYOUT OVERLAP « Elk getal: de lengte van het deel in maten. » over «  Drop » (33 x 18 dp)
+#114 LAYOUT OVERLAP « Elk getal: de lengte van het deel in maten. » over «  Break » (40 x 18 dp)
+#114 LAYOUT CONTRAST « Break » 3.78:1 (needs 4.5:1, 12 sp)
+#114 LAYOUT CONTRAST « 8 » 2.53:1 (needs 4.5:1, 12 sp)
+#114 > touche 450 1125
+#114 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#115 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e2469b2ee3 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_break done=26 chapters=1,2,3,4,5,6,7,8 playing=false
+#115 SON Son : l'exemple du tuto joue (encore 3 s).
+#115 > touche 796 1209
+#115 DOIGT tuto_next « Volgende  »
+#116 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3f5b2df130 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_drop2 done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#116 SON Son : rien ne joue.
+#116 LAYOUT OVERLAP « Elk getal: de lengte van het deel in maten. » over «  Break » (38 x 18 dp)
+#116 LAYOUT CONTRAST « Drop 2 » 4.19:1 (needs 4.5:1, 12 sp)
+#116 LAYOUT CONTRAST « 32 » 2.81:1 (needs 4.5:1, 12 sp)
+#116 > touche 450 1125
+#116 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#117 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5b81cf4657 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_drop2 done=27 chapters=1,2,3,4,5,6,7,8 playing=false
+#117 SON Son : l'exemple du tuto joue (encore 3 s).
+#117 > touche 796 1209
+#117 DOIGT tuto_next « Volgende  »
+#118 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 765b6c9c07 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_fin done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#118 SON Son : rien ne joue.
+#118 > touche 450 1128
+#118 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#119 ROUTE tuto_panel/tab_simple_Morceau | MODE simple | EMPREINTE 412bffed85 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_fin done=28 chapters=1,2,3,4,5,6,7,8 playing=false
+#119 SON Son : l'exemple du tuto joue (encore 3 s).
+#119 > touche 796 1209
+#119 DOIGT tuto_next « Volgende  »
+#120 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 62f38ad26b | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_phrases done=29 chapters=1,2,3,4,5,6,7,8 playing=false
+#120 SON Son : rien ne joue.
+#120 > touche 450 1125
+#120 DOIGT tuto_mark «   Begrepen »
+#121 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f8365fc174 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=map_phrases done=30 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#121 SON Son : rien ne joue.
+#121 > touche 628 1209
+#121 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#122 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 02d9999a88 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_intro done=30 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#122 SON Son : rien ne joue.
+#122 > touche 450 1044
+#122 DOIGT tuto_need «   Deel ‘Intro’ maken »
+#123 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0396672b6e | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_intro done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#123 SON Son : rien ne joue.
+#123 > touche 735 1206
+#123 DOIGT tuto_next_big « Volgende stap  »
+#124 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 14f9583340 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_montee done=31 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#124 SON Son : rien ne joue.
+#124 > touche 450 1044
+#124 DOIGT tuto_need «   Deel ‘Opbouw’ maken »
+#125 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d2dd37dd63 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_montee done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#125 SON Son : rien ne joue.
+#125 > touche 735 1206
+#125 DOIGT tuto_next_big « Volgende stap  »
+#126 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE bea5338bc8 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_drop done=32 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#126 SON Son : rien ne joue.
+#126 > touche 450 1044
+#126 DOIGT tuto_need «   Deel ‘Drop’ maken »
+#127 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 68a1c8f47b | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_drop done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#127 SON Son : rien ne joue.
+#127 > touche 735 1206
+#127 DOIGT tuto_next_big « Volgende stap  »
+#128 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b401b6c00e | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_break done=33 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#128 SON Son : rien ne joue.
+#128 > touche 450 1044
+#128 DOIGT tuto_need «   Deel ‘Break’ maken »
+#129 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 82069c2976 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_break done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#129 SON Son : rien ne joue.
+#129 LAYOUT OVERLAP « Klank wijzigen » over the touchable « Tempo: 140 tellen per minuut Tempo wijzi » (43 x 4 dp)
+#129 > touche 735 1206
+#129 DOIGT tuto_next_big « Volgende stap  »
+#130 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 90f424ebda | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_drop2 done=34 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#130 SON Son : rien ne joue.
+#130 > touche 450 1044
+#130 DOIGT tuto_need «   Deel ‘Drop 2’ maken »
+#131 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 4147b2ca56 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_drop2 done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#131 SON Son : rien ne joue.
+#131 > touche 735 1206
+#131 DOIGT tuto_next_big « Volgende stap  »
+#132 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d9b0711400 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_fin done=35 chapters=1,2,3,4,5,6,7,8,9 playing=false
+#132 SON Son : rien ne joue.
+#132 > touche 450 1044
+#132 DOIGT tuto_need «   Deel ‘Einde’ maken »
+#133 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE edc2bfbf37 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=make_fin done=36 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#133 SON Son : rien ne joue.
+#133 > touche 753 1206
+#133 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#134 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 397f7c6e34 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#134 SON Son : rien ne joue.
+#134 > touche 336 336
+#134 DOIGT add_part_1 « + B · Intro »
+#135 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 23a1186275 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#135 SON Son : rien ne joue.
+#135 > touche 537 336
+#135 DOIGT add_part_2 « + C · Opbouw »
+#136 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8bd43dee11 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#136 SON Son : rien ne joue.
+#136 > touche 739 336
+#136 DOIGT add_part_3 « + D · Drop »
+#137 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 768759ff4d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#137 SON Son : rien ne joue.
+#137 > touche 133 417
+#137 DOIGT add_part_4 « + E · Break »
+#138 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3b7963d0d0 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#138 SON Son : rien ne joue.
+#138 > touche 537 336
+#138 DOIGT add_part_2 « + C · Opbouw »
+#139 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b48c199e30 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#139 SON Son : rien ne joue.
+#139 > touche 328 417
+#139 DOIGT add_part_5 « + F · Drop 2 »
+#140 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3d7bc1cac3 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_order done=36 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#140 SON Son : rien ne joue.
+#140 > touche 524 417
+#140 DOIGT add_part_6 « + G · Einde »
+#141 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a2ef3e78bc | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_order done=37 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#141 SON Son : rien ne joue.
+#141 > touche 735 1206
+#141 DOIGT tuto_next_big « Volgende stap  »
+#142 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 23955e87f5 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_phrases done=37 chapters=1,2,3,4,5,6,7,8,9,10 playing=false
+#142 SON Son : rien ne joue.
+#142 > touche 450 1044
+#142 DOIGT tuto_need «   Aanbevolen lengtes invullen »
+#143 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7383e58acd | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=song_phrases done=38 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#143 SON Son : rien ne joue.
+#143 LAYOUT CUT « 16 maten » lines dropped (more lines than room)
+#143 LAYOUT CUT « 32 maten » lines dropped (more lines than room)
+#143 LAYOUT OVERLAP « Tik om de akkoorden van het hele nummer te wijzigen. » over the touchable « Tempo: 140 tellen per minuut Tempo wijzi » (67 x 4 dp)
+#143 LAYOUT OVERLAP « Tik om de akkoorden van het hele nummer te wijzigen. » over the touchable « Afspelen vanaf een deel » (146 x 4 dp)
+#143 > touche 628 1209
+#143 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#144 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f6e328224f | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=fill done=38 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#144 SON Son : rien ne joue.
+#144 > touche 450 1044
+#144 DOIGT tuto_need «   Naar deel ‘Opbouw’ »
+#145 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f3c6f950c1 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=fill done=38 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#145 SON Son : rien ne joue.
+#145 > appui-long 397 550
+#145 DOIGT step_59 « Kick, Vakje 12 »
+#146 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 6e446beba3 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=fill done=38 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#146 SON Son : rien ne joue.
+#146 > touche 271 912
+#146 DOIGT roll_3 « ×3 »
+#147 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1c10dcdd38 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=fill done=39 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#147 SON Son : rien ne joue.
+#147 > touche 450 1209
+#147 DOIGT tuto_next_folded « Gelukt »
+#148 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 0a7d7bbb0d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=gap done=39 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#148 SON Son : rien ne joue.
+#148 > touche 500 550
+#148 DOIGT step_60 « Hi-hat, Vakje 13 »
+#149 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ba26427440 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=gap done=39 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#149 SON Son : rien ne joue.
+#149 > touche 706 550
+#149 DOIGT step_62 « Hi-hat, Vakje 15 »
+#150 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d3faf1f184 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=gap done=39 chapters=1,2,3,4,5,6,7,8,9,10,11 playing=false
+#150 SON Son : rien ne joue.
+#150 > touche 809 550
+#150 DOIGT step_63 « Hi-hat, Vakje 16 »
+#151 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE ef2c44430d | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=gap done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#151 SON Son : rien ne joue.
+#151 > touche 753 1206
+#151 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#152 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 019ffee2ab | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=reverb_hear done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#152 SON Son : rien ne joue.
+#152 > touche 450 1125
+#152 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#153 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE e4d2221837 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=reverb_hear done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#153 SON Son : l'exemple du tuto joue (encore 7 s).
+#153 > touche 796 1209
+#153 DOIGT tuto_next « Volgende  »
+#154 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 08c8a38c12 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=riser_hear done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#154 SON Son : rien ne joue.
+#154 > touche 450 1125
+#154 DOIGT tuto_listen «  Luister naar het voorbeeld »
+#155 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE cec6378e0b | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=riser_hear done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#155 SON Son : l'exemple du tuto joue (encore 3 s).
+#155 > touche 796 1209
+#155 DOIGT tuto_next « Volgende  »
+#156 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE c0eb7514e4 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=riser_hear done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#156 SON Son : l'exemple du tuto joue (encore 2 s).
+#156 > touche 753 1206
+#156 DOIGT tuto_next_big « Volgend hoofdstuk  »
+#157 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE d31c7f16cb | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=levels done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#157 SON Son : rien ne joue.
+#157 > touche 450 1044
+#157 DOIGT tuto_do «   Ik doe het »
+#158 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 59f5262512 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=levels done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#158 SON Son : rien ne joue.
+#158 LAYOUT CONTRAST « Acid 303 » 4.35:1 (needs 4.5:1, 11 sp)
+#158 LAYOUT CONTRAST « Akkoorden » 3.89:1 (needs 4.5:1, 11 sp)
+#158 LAYOUT CONTRAST « Uitgang » 4.09:1 (needs 4.5:1, 11 sp)
+#158 > glisse 462 469 462 510
+#158 DOIGT mix_fader_5 « Volume van Akkoorden »
+#159 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 8140be7b17 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=levels done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#159 SON Son : rien ne joue.
+#159 > glisse 585 469 585 510
+#159 DOIGT mix_fader_6 « Volume van Melodie »
+#160 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 28dd8f89be | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#160 SON Son : rien ne joue.
+#160 > touche 757 1209
+#160 DOIGT tuto_chapter_next_folded « Volgend hoofdstuk »
+#161 ROUTE tab_simple_Mix | MODE simple | EMPREINTE b918dc94ac | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#161 SON Son : rien ne joue.
+#161 > touche 450 1125
+#161 DOIGT tuto_do «   Ik doe het »
+#162 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 0784f966d0 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#162 SON Son : rien ne joue.
+#162 > touche 450 857
+#162 DOIGT share_go «   Delen »
+#163 ROUTE dialogue:share_progress | MODE simple | EMPREINTE accd6f6e44 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#163 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#163 > attends 10
+#163 PARTAGE Mijn-nummer-20261224-062824.m4a
+#164 ROUTE dialogue:« Mijn nummer delen · Mijn-numme » | MODE simple | EMPREINTE f4e218ae42 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#164 SON Son : rien ne joue.
+#164 > touche 450 930
+#164 DOIGT vue « Files »
+#165 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 3106dac9b6 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#165 SON Son : rien ne joue.
+#165 > touche 790 904
+#165 DOIGT share_bilan_ok « OK »
+#166 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE ec7724b954 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#166 SON Son : rien ne joue.
+#166 > touche 450 1047
+#166 DOIGT tuto_end_play «  Mijn nummer beluisteren »
+#167 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE eb9a86f322 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#167 SON Son : le morceau joue (partie « B »).
+#167 > touche 450 1047
+#167 DOIGT tuto_end_play «  Stoppen »
+#168 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 5815f5ed19 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#168 SON Son : rien ne joue.
+#168 > touche 751 867
+#168 DOIGT tuto_chapters « Hoofdstukken »
+#169 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 4e08cac5bf | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=share done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#169 SON Son : rien ne joue.
+#169 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 9 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 10 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 11 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 12 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 13 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 LAYOUT CONTRAST « 14 » 3.63:1 (needs 4.5:1, 16 sp)
+#169 > touche 450 144
+#169 DOIGT tuto_chapter_0 « 1 »
+#170 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 24c26a6603 | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=ref done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#170 SON Son : rien ne joue.
+#170 > touche 751 867
+#170 DOIGT tuto_chapters « Hoofdstukken »
+#171 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 4e08cac5bf | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=ref done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#171 SON Son : rien ne joue.
+#171 > touche 450 225
+#171 DOIGT tuto_chapter_1 « 2 »
+#172 ROUTE tab_simple_Envoyer | MODE simple | EMPREINTE 5f3b35046c | project=p-c69d7fd3 tuto=dubstep/Facile active=true step=ready done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#172 SON Son : rien ne joue.
+#172 > touche 450 1128
+#172 DOIGT tuto_restart_finished «  Tutorial opnieuw beginnen »
+#173 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 03c49b9093 | project=p-8e4ba050 tuto=dubstep/Facile active=true step=ref done=1 chapters=15 playing=false
+#173 SON Son : rien ne joue.
+#173 > touche 796 1209
+#173 DOIGT tuto_next « Volgende  »
+#174 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 47d6a1f4bb | project=p-8e4ba050 tuto=dubstep/Facile active=true step=tempo done=2 chapters=15 playing=false
+#174 SON Son : rien ne joue.
+#174 > touche 667 1128
+#174 DOIGT tuto_show «  Laat zien »
+#175 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 7091ae2f55 | project=p-8e4ba050 tuto=dubstep/Facile active=true step=tempo done=2 chapters=15 playing=false
+#175 SON Son : rien ne joue.
+#175 > touche 821 754
+#175 DOIGT tempo_close « Sluiten »
+#176 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 27a80084ce | project=p-8e4ba050 tuto=dubstep/Facile active=true step=tempo done=2 chapters=15 playing=false
+#176 SON Son : rien ne joue.
+#176 > touche 751 1110
+#176 DOIGT tuto_chapters « Hoofdstukken »
+#177 ROUTE dialogue:tuto_chapter_list | MODE simple | EMPREINTE 3e79078f73 | project=p-8e4ba050 tuto=dubstep/Facile active=true step=tempo done=2 chapters=15 playing=false
+#177 SON Son : rien ne joue.
+#177 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#177 > touche 450 252
+#177 DOIGT tuto_chapter_1 « 2 »
+#178 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE a35d035a39 | project=p-8e4ba050 tuto=dubstep/Facile active=true step=ready done=2 chapters=15 playing=false
+#178 SON Son : rien ne joue.
+#178 > touche 450 1125
+#178 DOIGT tuto_mark «   Begrepen »
+#179 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 3efb0dd1a0 | project=p-8e4ba050 tuto=dubstep/Facile active=true step=kick_hear done=3 chapters=15 playing=false
+#179 SON Son : rien ne joue.
+#179 > touche 796 1209
+#179 DOIGT tuto_next « Volgende  »
+#180 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f79068d60b | project=p-8e4ba050 tuto=dubstep/Facile active=true step=kick_do done=4 chapters=15 playing=false
+#180 SON Son : rien ne joue.
+#180 > touche 397 466
+#180 DOIGT step_11 « Kick, Vakje 12 »
+#181 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE 1bab30f014 | project=p-8e4ba050 tuto=dubstep/Facile active=true step=kick_do done=4 chapters=15 playing=false
+#181 SON Son : rien ne joue.
+#181 > touche 397 466
+#181 DOIGT step_11 « Kick, Vakje 12 »
+#182 ROUTE tab_simple_Rythme | MODE simple | EMPREINTE f79068d60b | project=p-8e4ba050 tuto=dubstep/Facile active=true step=kick_do done=4 chapters=15 playing=false
+#182 SON Son : rien ne joue.
+#182 > touche 450 1044
+#182 DOIGT tuto_need «   Naar 2 maten »
+#183 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b5289ceae9 | project=p-8e4ba050 tuto=dubstep/Facile active=true step=kick_do done=4 chapters=15 playing=false
+#183 SON Son : rien ne joue.
+#183 > touche 397 550
+#183 DOIGT step_11 « Kick, Vakje 12 »
+#184 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f75e1410c5 | project=p-8e4ba050 tuto=dubstep/Facile active=true step=kick_do done=4 chapters=15 playing=false
+#184 SON Son : rien ne joue.
+#184 > fin
+#184 BENCH-VERDICT ok where=seat.fin
+#184 FIN : fin

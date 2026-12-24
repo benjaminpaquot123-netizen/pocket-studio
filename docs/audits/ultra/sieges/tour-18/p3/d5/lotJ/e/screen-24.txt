@@ -1,0 +1,38 @@
+Écran 24 (1200x540)
+image ▾ @ 0,0
+texte « Energy » @ 55,321
+texte « Intro » @ 116,330
+texte « 16 » @ 116,354
+texte «  Intro » @ 45,322
+texte «  Build-up » @ 64,322
+texte «  Drop » @ 46,322
+texte «  Break » @ 50,322
+texte «  Drop 2 » @ 55,322
+texte «  End » @ 41,322
+texte « Build-up » @ 262,330
+texte « 8 » @ 262,354
+texte « Drop » @ 408,330
+texte « 16 » @ 408,354
+texte « Break » @ 601,330
+texte « 16 » @ 601,354
+texte « Build-up » @ 747,330
+texte « 8 » @ 747,354
+texte « Drop 2 » @ 893,330
+texte « 16 » @ 893,354
+texte « End » @ 116,399
+texte « 16 » @ 116,423
+texte « Each number: the part's length in bars. » @ 197,460
+texte « Understanding parts Chapter 9/15 · Step 7/7 · Easy » @ 516,60
+icône (liste) « Chapters » @ 1059,60
+icône ⌄ @ 1143,60
+texte « Look at the map: each box is a part with its length in bars. The Intro (16 bars) and the Build-up (8 bars) make 24 bars together; so do the Break (16 bars) and the Build-up after it (8 bars). » @ 600,159
+texte « • Bar: one turn of the rhythm, four beats; you count “1, 2, 3, 4”. » @ 301,217
+texte « • Break: a calmer moment, the kick and the bass go quiet. » @ 283,247
+texte « ▸ Why? » @ 600,285
+bouton ✓ «   Got it » @ 600,348
+icône ← «  Previous » @ 101,432
+icône « Next  » → @ 1120,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

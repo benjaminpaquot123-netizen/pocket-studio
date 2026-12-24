@@ -1,0 +1,21 @@
+Écran 46 (1200x540)
+texte « Name part A » @ 324,60
+texte « Which part of the song is it? » @ 355,123
+bouton « Intro » @ 264,186
+bouton « Verse » @ 376,186
+bouton « Pre-chorus » @ 521,186
+bouton « Chorus » @ 675,186
+bouton « Post-chorus » @ 834,186
+bouton « Bridge » @ 274,258
+bouton « Groove » @ 402,258
+bouton « Build-up » @ 542,258
+bouton « Fake drop » @ 695,258
+bouton « Break » @ 833,258
+bouton « Drop » @ 265,330
+bouton « End » @ 367,330
+bouton « Fill » @ 461,330
+champ « Or another name 8/20 » contenu « Nap time » @ 600,387
+icône ✕ @ 948,394
+texte « No name » @ 713,468
+texte « Cancel » @ 831,468
+texte « OK » @ 940,468

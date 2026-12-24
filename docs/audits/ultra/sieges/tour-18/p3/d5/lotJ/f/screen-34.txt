@@ -1,0 +1,75 @@
+Écran 34 (900x1509)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 324,42
+bouton « Eenvoudig » @ 693,42
+icône ● @ 783,42
+bouton ▶ « dit deel » @ 855,42
+bouton « 140  Tempo » @ 83,114
+bouton « ? » @ 855,114
+icône « Deel: A » ▾ @ 71,180
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+bouton « Alle pads » [coupé] @ 785,228
+texte « Maat » @ 67,301
+bouton « ? » @ 113,300
+texte « ◀ » @ 180,300
+bouton « 1 » @ 261,300
+bouton « 2 » [sélectionné] @ 342,300
+texte « ▶ » [désactivé] @ 423,300
+bouton « Volgen » @ 528,300
+texte « Maat 2/2 » @ 100,368
+texte « Kick · Nog 1 gestippeld vakje hier » @ 230,397
+bouton « 1 1 » [état « slag, kracht 100 % »] @ 90,469
+bouton « 2 » [état « leeg »] @ 192,469
+bouton « 3 » [état « leeg »] @ 294,469
+bouton « 4 » [état « leeg »] @ 397,469
+bouton « 2 5 » [état « leeg »] @ 500,469
+bouton « 6 » [état « leeg »] @ 603,469
+bouton « 7 » [état « slag, kracht 100 % »] @ 706,469
+bouton « 8 » [état « leeg »] @ 809,469
+bouton « 3 9 » [état « leeg »] @ 90,550
+bouton « 10 » [état « leeg »] @ 192,550
+bouton « 11 » [état « leeg, gestippeld: tik erop »] @ 294,550
+bouton « 12 » [état « leeg »] @ 397,550
+bouton « 4 13 » [état « leeg »] @ 500,550
+bouton « 14 » [état « leeg »] @ 603,550
+bouton « 15 » [état « leeg »] @ 706,550
+bouton « 16 » [état « leeg »] @ 809,550
+texte « alles » @ 140,636
+texte « 1/2 » @ 216,636
+texte « 1/4 » @ 291,636
+texte « ⇠ » @ 498,636
+texte « ⇢ » @ 573,636
+texte « Wissen » @ 663,636
+texte « Vullen » @ 71,636
+texte « Verschuiving » @ 399,636
+texte « Wissen · Maat 2 » @ 136,708
+texte « Tik op een vakje voor een slag, schuif je vinger om er meerdere te tekenen. Lang drukken op een slag: kracht en rolls (×2 tot ×8). » @ 450,783
+texte « Lengte » @ 76,858
+bouton « 1 maat » @ 176,858
+bouton « 2 » [sélectionné] @ 278,858
+bouton « 3 » @ 359,858
+bouton « 4 » @ 440,858
+titre « GELUID VAN DE PAD » @ 190,975
+bouton « ? » @ 317,975
+texte « Dubstep · Kick » @ 450,1024
+bouton (notes sur une pile) «  Ander geluid kiezen » [coupé] @ 450,1056
+icône (liste) « Hoofdstukken » @ 751,1110
+texte « De kick Hoofdstuk 2/15 · Stap 3/3 · 2/2 · Makkelijk » @ 358,1110
+icône ⌃ @ 843,1110
+icône « Nu jij: tik op de pad van de kick de gestippelde vakjes van de 2 maten aan. Lees » ⌃ @ 450,1209
+icône ↶ « Ongedaan » @ 121,1293
+image ↷ @ 279,1283
+bouton ▶ « het nummer » @ 446,1293
+texte « 140 Tempo » @ 620,1293
+icône ⋮ « Meer » @ 781,1293
+onglet (lignes et note) « Mijn nummer » @ 85,1389
+onglet (quatre carrés) « Ritme » [sélectionné] @ 268,1389
+onglet (touches de piano) « Klavier » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Delen » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Noteren » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedbackmodus » @ 318,1479

@@ -1,0 +1,50 @@
+Écran 199 (588x1278)
+icône (dossier ouvert) ✓ « Projem 1 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+bouton « 138 Tempo » @ 60,123
+icône (flèches en boucle) « Yükseliş döngüde ölçü 1/4 » ▾ @ 258,123
+bouton (flèches en boucle) [allumé, état « açık »] @ 462,123
+bouton « ? » @ 543,123
+bouton « Şarkı akorları B · Giriş, C · Giriş 2, D · Drop, E · Break, G · Drop 2, H · Bitiş La m  La m F · Yükseliş La m  La m  La m  La m Tüm şarkının akorlarını değiştirmek için dokun. » [coupé] @ 294,181
+texte « B · Giriş 32 ölçü  ·  Parçaları göster (2) » @ 258,266
+icône ▶ @ 78,266
+icône ⌄ @ 438,266
+icône ⋮ @ 510,266
+icône ▶ @ 78,373
+texte « D · Drop 32 ölçü » @ 330,373
+icône − @ 270,451
+texte « 32 ölçü » @ 354,432
+icône + @ 438,451
+icône ⋮ @ 510,451
+icône ▶ @ 78,541
+texte « E · Break 12 ölçü » @ 330,541
+icône − @ 270,619
+texte « 12 ölçü » @ 354,600
+icône + @ 438,619
+icône ⋮ @ 510,619
+icône ▶ @ 78,709
+texte « F · Yükseliş 4 ölçü » @ 330,709
+texte « 4 ölçü » @ 354,768
+icône − @ 270,787
+icône + @ 438,787
+icône ⋮ @ 510,787
+icône ▶ @ 78,876
+texte « G · Drop 2 32 ölçü » @ 330,876
+texte « Eğitimi baştan başlat » @ 441,971
+texte « Eğitime devam et » @ 147,971
+icône ↶ « Geri al » [désactivé] @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 138 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritim » @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

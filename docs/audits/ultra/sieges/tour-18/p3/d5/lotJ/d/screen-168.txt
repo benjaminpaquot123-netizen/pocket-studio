@@ -1,0 +1,6 @@
+Écran 168 (588x1278)
+icône ← @ 54,48
+texte « Basit mi Pro mu? » @ 330,48
+texte « Mod, eğitimin seviyesini de belirler. Üstteki etiketle istediğin zaman mod değiştirebilirsin. » @ 294,171
+bouton « Basit Son seçimin Başlamak için: 5 sekme, büyük düğmeler ve günlük kelimeler. Basit eğitimle » @ 294,786
+bouton « Pro Daha ileri gitmek için: tüm araçlar, yapı, sesler, miks ve Live. Pro eğitimle » @ 294,1096

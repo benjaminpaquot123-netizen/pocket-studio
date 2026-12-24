@@ -1,0 +1,21 @@
+Écran 100 (1200x540)
+dessin @ 600,36
+bouton + « Add a Verse » [coupé] @ 369,97
+texte « Energy: 3 » @ 192,152
+bouton « 1 · pads » @ 207,218
+bouton « 2 · + bass » @ 354,218
+bouton « 3 · + drums » [sélectionné] @ 520,218
+bouton « 4 · all out » @ 684,218
+texte « Length » @ 179,284
+champ « bars » contenu « 16 » @ 484,363
+icône ✕ @ 531,370
+icône − @ 180,363
+icône + @ 261,363
+texte « ×2 » @ 349,363
+texte « OK » [désactivé] @ 619,363
+texte « Part » @ 165,442
+icône (crayon) « Rename » @ 220,506
+icône ↑ « Move up » [désactivé] @ 382,506
+icône ↓ « Move down » @ 561,506
+icône (deux feuilles) « Duplicate » @ 746,506
+icône + « Insert after » @ 927,506

@@ -1,0 +1,42 @@
+Écran 160 (1200x540)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 331,42
+bouton « 专业 » @ 695,42
+icône ↶ @ 772,42
+icône ↷ [désactivé] @ 844,42
+icône ● @ 916,42
+bouton ▶ « 这个段落 » @ 993,42
+bouton ▶ « 歌曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 132  BPM » @ 83,123
+icône « 高潮 小节 33/160 » ▾ @ 252,123
+bouton (flèches en boucle) « 循环 » [état « 关 »] @ 1049,123
+bouton « ? » @ 1155,123
+onglet (ligne brisée et points) « 结构 » [sélectionné] @ 60,198
+onglet (touches de piano) « 音色 » @ 60,258
+onglet (curseurs) « 混音 » @ 60,318
+onglet (neuf points) « Live » @ 60,375
+onglet « 时间线 » [sélectionné] @ 196,201
+onglet « 段落 » @ 310,201
+bouton » « 跟随 » [sélectionné] @ 434,201
+bouton (flèches en boucle) « 循环 » @ 564,201
+icône ⇕ @ 668,201
+icône (loupe +) @ 876,201
+icône (loupe −) @ 948,201
+icône (flèches vers les coins) @ 1020,201
+icône (? dans un rond) @ 1092,201
+icône (quatre coins) @ 1164,201
+texte « 段落 » @ 162,263
+texte « 小节 » @ 162,303
+dessin @ 801,280
+texte « 鼓 » @ 202,363
+bouton (haut-parleur et ondes) [allumé, état « 开 »] @ 294,363
+bouton (casque) [état « 关 »] @ 363,363
+dessin « 时间线：7 个段落，4 条音轨 » [coupé] @ 801,364
+bouton (boussole) « 向导  · 风格、速度和调 53 % » ⌃ [état « 已收起 »] @ 600,444
+bouton ✓ @ 309,42
+texte « 撤销 » @ 547,42
+texte « “鼓”在“C · 前奏 2”里不再发声。 » @ 284,42
+texte « ●  REC » @ 971,510
+texte « ✎  记一笔 » @ 1067,510
+texte « ⋯ » @ 1152,510
+texte « 反馈模式 » @ 467,510

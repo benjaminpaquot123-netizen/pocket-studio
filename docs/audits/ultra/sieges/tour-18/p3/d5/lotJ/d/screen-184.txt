@@ -1,0 +1,38 @@
+Écran 184 (588x1278)
+icône (dossier ouvert) ✓ « Projem 2 » @ 162,42
+bouton « Basit » @ 366,42
+icône ● @ 453,42
+bouton ▶ « bu bölüm » @ 534,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 543,123
+icône « Bölüm: A » ▾ @ 96,198
+image ▾ @ 0,0
+texte « Swing » [coupé] @ 85,252
+bouton « ? » [coupé] @ 151,252
+texte « %0 » [coupé] @ 523,249
+texte « Hedef: %27 » [coupé] @ 114,284
+texte « Boom ve bap Aşama 2/13 · Adım 5/7 · Kolay » @ 200,337
+icône (liste) « Aşamalar » @ 437,338
+icône ⌄ @ 531,338
+texte « Swing olmadan boom bap'in bir robot gibi duyulur. Yine de atlamak için “İleri”ye bir kez daha dokun. » @ 294,464
+texte « Sıra sende: “Swing” sürgüsünü %27'ye çıkar. » @ 294,581
+texte « ▸ Neden? » @ 294,656
+bouton (doigt qui touche) «   Ben yaparım » @ 294,811
+bouton ▶ «  Örneği dinle » @ 154,895
+bouton (œil) «  Göster » @ 433,895
+icône ← «  Önceki » @ 105,976
+icône « İleri  » → @ 505,976
+icône ↶ « Geri al » @ 72,1061
+image ↷ @ 180,1048
+bouton ▶ « şarkı » @ 288,1061
+texte « 120 Tempo » @ 402,1061
+icône ⋮ « Diğer » @ 516,1061
+onglet (lignes et note) « Şarkım » @ 54,1158
+onglet (quatre carrés) « Ritim » [sélectionné] @ 174,1158
+onglet (touches de piano) « Klavye » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Paylaş » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

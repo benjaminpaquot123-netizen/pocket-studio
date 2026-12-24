@@ -1,0 +1,45 @@
+Écran 12 (1200x540)
+image ▾ @ 0,0
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 278,42
+bouton « Simple » @ 598,42
+bouton « A · Groove » ▾ @ 734,42
+icône ↶ @ 855,42
+icône ● @ 927,42
+bouton ▶ « this part » @ 999,42
+bouton ▶ « the song » @ 1083,42
+icône ⋮ @ 1155,42
+texte « Energy » @ 55,321
+texte « Intro » @ 116,330
+texte « 16 » @ 116,354
+texte «  Intro » @ 45,322
+texte «  Build-up » @ 64,322
+texte «  Drop » @ 47,322
+texte «  Break » @ 50,322
+texte «  Drop 2 » @ 55,322
+texte «  End » @ 41,322
+texte « Build-up » @ 262,330
+texte « 8 » @ 262,354
+texte « Drop » @ 408,330
+texte « 16 » @ 408,354
+texte « Break » @ 601,330
+texte « 16 » @ 601,354
+texte « Build-up » @ 747,330
+texte « 8 » @ 747,354
+texte « Drop 2 » @ 893,330
+texte « 16 » @ 893,354
+texte « End » @ 116,399
+texte « 16 » @ 116,423
+texte « Each number: the part's length in bars. » @ 197,460
+texte « Understanding parts Chapter 9/15 · Step 3/7 · Easy » @ 516,126
+icône (liste) « Chapters » @ 1059,126
+icône ⌄ @ 1143,126
+texte « Listen to the Drop: everything plays at once. » @ 271,207
+texte « • Drop: the big moment of the song, when everything comes back at once. » @ 359,247
+texte « ▸ Why? » @ 600,285
+bouton ▶ «  Listen to the example » @ 600,348
+icône ← «  Previous » @ 101,432
+icône « Next  » → @ 1120,432
+texte « ●  REC » @ 972,510
+texte « ✎  Note » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Feedback mode » @ 468,510

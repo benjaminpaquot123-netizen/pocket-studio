@@ -310,13 +310,17 @@ void PerformanceFx::startRepeat(double steps) {
     repeating_ = true;
 }
 
-void PerformanceFx::startBrake() {
-    // Still heard (starting up again, or fading back to the music): it fades out under the new brake.
-    // Two within 10 ms: the louder of the two.
+// The tape playing goes on by itself while it fades out. Two within 10 ms: the louder of the two.
+void PerformanceFx::fadeTape() {
     if (brakeMix_ > 0.0f && oldTapeMix_ < 0.5f) {
         oldTape_ = tape_;
         oldTapeMix_ = 1.0f;
     }
+}
+
+void PerformanceFx::startBrake() {
+    // Still heard (starting up again, or fading back to the music): it fades out under the new brake.
+    fadeTape();
     brakeRunning_ = true;
     restartPending_ = false;
     tape_ = Tape{};
@@ -441,6 +445,7 @@ void PerformanceFx::reset(bool hard) {
     for (auto& k : kills_) k = Hold{};
     for (int b = 0; b < Isolator::kBands; ++b) isolator_.setKill(b, false);
     pendingSteps_ = 0.0;
+    if (tape_.restarting) fadeTape();
     brakeRunning_ = brakeAuto_ = tape_.restarting = restartPending_ = false;
     spinRunning_ = spinAuto_ = false;
     echoAuto_ = false;
@@ -516,7 +521,8 @@ void PerformanceFx::updateHolds() {
     if (!spin_.on && spinRunning_ && !spinAuto_) spinRunning_ = false;
     // The brake: let go, it stops (fading back) or restarts like a tape on the next grid line.
     // (Without a grid, a brake touched again within the 10 ms of the last one's fade waits for its end.)
-    if (brake_.want && !brake_.on && now && oldTapeMix_ <= 0.0f) {
+    // On a grid it never waits: the line would be missed.
+    if (brake_.want && !brake_.on && now && ((clock_ && gridSteps_ > 0) || oldTapeMix_ <= 0.0f)) {
         interruptRelease();
         brake_.on = true;
         startBrake();

@@ -162,15 +162,18 @@ void AudioTracks::songJump() {
     }
 }
 
-// Whether about a millisecond of `s` from frame `at` is as good as silent (under -60 dB): a start
-// there makes no click. Bounded: the audio thread calls it.
+// Whether about a millisecond of `s` from frame `at` is as good as silent: under -60 dB, or the room's
+// noise, 30 dB under an attack that the declick would soften. A start there makes no click that is
+// heard. Bounded: the audio thread calls it.
 bool AudioTracks::quietFrom(const Sample& s, int64_t at) const {
-    const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, declick_ / 5));
-    const float* d = s.data();
-    for (int64_t i = at * s.channels(); i < end * s.channels(); ++i) {
-        if (std::fabs(d[i]) >= 0.001f) return false;
-    }
-    return true;
+    const auto peak = [&](int frames) {
+        const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, frames));
+        float p = 0.0f;
+        for (int64_t i = at * s.channels(); i < end * s.channels(); ++i) p = std::max(p, std::fabs(s.data()[i]));
+        return p;
+    };
+    const float start = peak(declick_ / 5);
+    return start < 0.001f || start < 0.03f * peak(declick_);
 }
 
 // The clip `pos` frames past its step (before the offset) starts sounding `offset` frames into the block.

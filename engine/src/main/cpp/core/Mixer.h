@@ -235,7 +235,17 @@ public:
         }
     }
     void setStepFrames(double framesPerSixteenth) {
-        if (framesPerSixteenth > 0.0) stepFrames_ = framesPerSixteenth;
+        if (framesPerSixteenth > 0.0) {
+            if (anyThrow_ && framesPerSixteenth != stepFrames_) {
+                // What is left of a throw carried over a restart follows the tempo.
+                for (auto& strip : throws_) {
+                    for (auto& t : strip) {
+                        if (t.carried) t.framesLeft *= framesPerSixteenth / stepFrames_;
+                    }
+                }
+            }
+            stepFrames_ = framesPerSixteenth;
+        }
         delay_.setStepFrames(framesPerSixteenth);
         perf_.setStepFrames(framesPerSixteenth);
         for (auto& c : chops_) c.setStepFrames(framesPerSixteenth);
@@ -482,6 +492,7 @@ private:
         bool want = false, pending = false, on = false;
         int endStep = -1;
         double framesLeft = 0.0;
+        bool carried = false;  // counted in steps until ▶ was given again: still the transport's
     };
     // Per strip and bus (the master's index, kMaster, is the whole mix's).
     std::array<std::array<Throw, kBuses>, kChannels> throws_{};

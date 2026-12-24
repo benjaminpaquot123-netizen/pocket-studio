@@ -1224,7 +1224,7 @@ void Mixer::setClockRunning(bool on) {
         for (int b = 0; b < kBuses; ++b) {
             auto& t = throws_[static_cast<size_t>(ch)][static_cast<size_t>(b)];
             if (t.pending) startThrow(ch, b);
-            else if (t.on && t.endStep >= 0) t.on = false;
+            else if (t.on && (t.endStep >= 0 || t.carried)) t.on = false;
         }
     }
     if (dropPending_) liveReset();
@@ -1250,6 +1250,7 @@ void Mixer::throwEdge(int ch, int bus, bool on) {
 void Mixer::startThrow(int ch, int bus) {
     auto& t = throws_[static_cast<size_t>(ch)][static_cast<size_t>(bus)];
     t.pending = false;
+    t.carried = false;
     t.on = true;
     // One beat: to the step a beat after this one (or a beat of frames with no transport).
     t.endStep = clock_ && lastStep_ >= 0 ? lastStep_ + 4 : -1;
@@ -1266,6 +1267,7 @@ void Mixer::throwsToFrames() {
             if (!t.on || t.endStep < 0) continue;
             t.framesLeft = std::max(1.0, (t.endStep - lastStep_) * stepFrames_ - sinceStep_);
             t.endStep = -1;
+            t.carried = true;
         }
     }
 }
@@ -1310,6 +1312,7 @@ void Mixer::liveLine(int step, int stepsPerBar) {
                 t.pending = false;
                 t.on = true;
                 t.endStep = step + 4;
+                t.carried = false;
                 t.framesLeft = 4.0 * stepFrames_;
                 changed = true;
             }

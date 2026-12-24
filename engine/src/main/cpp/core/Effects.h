@@ -1228,6 +1228,7 @@ private:
     void updateHolds();
     void startRepeat(double steps);
     void startBrake();
+    void fadeTape();
     void startSpin();
     void startEcho();
     void startRelease();

@@ -69,4 +69,48 @@ class C18t90CopiedTrackTest {
         val d = SimpleMelody.add(p, id, null)!!
         assertTrue(d.song.all { it.plays(SongPart.inst(SimpleMelody.trackOf(d)!!)) })
     }
+
+    /** Seven tracks after the first one was deleted; [names] for the first of them. */
+    private fun sevenLeft(vararg names: String): Project {
+        val full = (0..6).fold(Project()) { p, i -> p.addTrack(names.getOrNull(i) ?: "P$i")!! }
+        assertEquals("the control: eight tracks, no ninth", null, full.addTrackOrFirst())
+        return full.copy(scenes = listOf(Scene("A"), Scene("B")), song = listOf(SongPart(0), SongPart(1))).sanitized().removeFirstTrack()
+    }
+
+    /** The eighth track after the first was deleted takes its place, empty, on a neutral strip (C18-rythme-137). */
+    @Test
+    fun theEighthTrackTakesTheDeletedFirstPlace() {
+        val p = sevenLeft()
+        assertTrue(p.firstTrackDeleted)
+        assertEquals("the assistant's own way is untouched", null, p.addTrack())
+        val d = p.addTrackOrFirst("Basse")!!
+        assertFalse(d.firstTrackDeleted)
+        assertEquals("Basse", d.track(0).name)
+        assertEquals(p.tracks, d.tracks)
+        assertEquals(Channel(), d.mixer.channels[InstrumentTrack.mixerChannel(0)])
+        assertEquals("nothing changes when saved", d.sanitized(), d)
+    }
+
+    /** The copy put there holds the notes of every scene, the strip, the silences and the curves. */
+    @Test
+    fun theCopyInTheDeletedFirstPlaceIsWhole() {
+        val base = sevenLeft()
+        val ch = InstrumentTrack.mixerChannel(3)
+        val key = SongPart.inst(3)
+        val notes = NoteClip(notes = listOf(Note(0, 40, 2)), steps = 16)
+        val lane = AutomationLane(AutoTarget(AutoTarget.VOLUME, ch), List(AutomationLane.STEPS) { 0.2f })
+        val p = base.copy(
+            scenes = base.scenes.map { it.copy(trackNotes = it.trackNotes + (3 to notes)) },
+            song = listOf(SongPart(0, muted = setOf(key)), SongPart(1)),
+            mixer = base.mixer.copy(channels = base.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(volume = 0.4f) else c }),
+            automation = listOf(lane),
+        )
+        val d = p.duplicateTrackInSong(3)!!
+        assertFalse(d.firstTrackDeleted)
+        assertTrue("the notes of every scene", d.scenes.all { it.synthNotes == notes })
+        assertEquals("the strip", 0.4f, d.mixer.channels[InstrumentTrack.mixerChannel(0)].volume, 0f)
+        assertEquals("the silences", listOf(false, true), d.song.map { it.plays(SongPart.inst(0)) })
+        assertEquals("the curve", 1, d.automation.count { it.target.ch == InstrumentTrack.mixerChannel(0) })
+        assertEquals("the others are untouched", p.tracks, d.tracks)
+    }
 }

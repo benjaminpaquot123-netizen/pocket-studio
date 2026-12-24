@@ -141,8 +141,18 @@ fun Project.freeTrackName(base: String, numbered: Boolean = false): String {
 }
 
 /** A new track (or null when all eight exist), with a free id, a fresh mixer channel, the next colour and a name no other track has. */
-fun Project.addTrack(name: String? = null, engine: Int = 0): Project? {
-    val id = (1 until InstrumentTrack.MAX).firstOrNull { free -> tracks.none { it.id == free } } ?: return null
+fun Project.addTrack(name: String? = null, engine: Int = 0): Project? =
+    (1 until InstrumentTrack.MAX).firstOrNull { free -> tracks.none { it.id == free } }?.let { blankTrackAt(it, name, engine) }
+
+/**
+ * [addTrack], also when the only place left is the one of a first track that was deleted ([firstTrackDeleted]):
+ * the new track is then the first one, id 0 (C18-rythme-137: seven tracks on the list, the eighth is not refused).
+ */
+fun Project.addTrackOrFirst(name: String? = null, engine: Int = 0): Project? =
+    addTrack(name, engine) ?: if (firstTrackDeleted) blankTrackAt(0, name, engine) else null
+
+/** A new, empty track [id], whose place is free. */
+private fun Project.blankTrackAt(id: Int, name: String?, engine: Int): Project {
     val color = (0 until InstrumentTrack.COLORS).firstOrNull { c -> instrumentTracks.none { it.color == c } } ?: (id % InstrumentTrack.COLORS)
     // C18-rythme-139: no longer than the part shown (16 steps are more than a 3/4 bar).
     val steps = currentSceneContent().emptyClip(maxOf(synthNotes.steps, tracks.maxOfOrNull { it.notes.steps } ?: 16)).steps
@@ -150,8 +160,8 @@ fun Project.addTrack(name: String? = null, engine: Int = 0): Project? {
     val ch = InstrumentTrack.mixerChannel(id)
     // Also for a file saved before a deleted track took all of its own with it.
     val clean = withoutTracesOf(id)
-    return clean.copy(
-        tracks = (tracks + track).sortedBy { it.id },
+    val placed = if (id == 0) clean.withTrack(track).copy(firstTrackHidden = false) else clean.copy(tracks = (tracks + track).sortedBy { it.id })
+    return placed.copy(
         mixer = clean.mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),
     ).withMusicMember(ch, !isSubDrop(track.name))
 }
@@ -297,10 +307,15 @@ fun Project.intoFirstTrack(id: Int): Project {
  * « Dupliquer » : a copy of track [id] ([duplicateTrack]) that plays in the song where its model plays
  * (C18-rythme-97): silent in the same parts, with the same scenes there and the same curves (as many as the
  * project still has room for). « Ma mélodie » takes only the sound, so it calls [duplicateTrack].
+ * The copy takes the place of a deleted first track when no other is left ([addTrackOrFirst]).
  */
 fun Project.duplicateTrackInSong(id: Int): Project? {
-    val next = duplicateTrack(id) ?: return null
-    val newId = next.tracks.first { t -> tracks.none { it.id == t.id } }.id
+    val added = addTrackOrFirst() ?: return null
+    val newId = added.tracks.firstOrNull { t -> tracks.none { it.id == t.id } }?.id ?: 0
+    val next = copiedOnto(track(id), added, newId)
+    // The first track cannot be marked [InstrumentTrack.copied]: a copy that would then follow the bass, or lead
+    // the tracks that do, is refused as before.
+    if (newId == 0 && next.instrumentTracks.any { t -> LinkedNotes.followers(next, t.id).any { t.id == 0 || it.id == 0 } }) return null
     val from = InstrumentTrack.mixerChannel(id)
     val curves = next.automation.filter { it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == from }
         .map { it.copy(target = it.target.copy(ch = InstrumentTrack.mixerChannel(newId))) }
@@ -312,9 +327,13 @@ fun Project.duplicateTrackInSong(id: Int): Project? {
 
 /** A copy of track [id] with its notes and mixer settings, as a new track (null when full). */
 fun Project.duplicateTrack(id: Int): Project? {
-    val source = track(id)
     val added = addTrack() ?: return null
-    val newId = added.tracks.map { it.id }.first { n -> tracks.none { it.id == n } }
+    return copiedOnto(track(id), added, added.tracks.map { it.id }.first { n -> tracks.none { it.id == n } })
+}
+
+/** [source] copied onto [newId], the empty track just made in [added]: its notes in every scene, its sound and its strip. */
+private fun Project.copiedOnto(source: InstrumentTrack, added: Project, newId: Int): Project {
+    val id = source.id
     // T12-76: the copy of « Basse » is « Basse 2 », the next one « Basse 3 » (never a second « Basse 2 »).
     val copy = source.copy(id = newId, name = freeTrackName(source.name.replace(Regex(""" \d+$"""), "").takeIf { stem -> stem.isNotBlank() && instrumentTracks.any { it.name == stem } } ?: source.name, numbered = true), color = added.track(newId).color, copied = true)
     val from = InstrumentTrack.mixerChannel(id)
@@ -322,7 +341,10 @@ fun Project.duplicateTrack(id: Int): Project? {
     return added.withTrack(copy).copy(
         mixer = added.mixer.copy(channels = added.mixer.channels.mapIndexed { i, c -> if (i == to) added.mixer.channels[from] else c }),
         // C18-rythme-139: a part where the track has no notes keeps its length too.
-        scenes = added.scenes.map { s -> s.copy(trackNotes = s.trackNotes + (newId to (s.trackNotes[id] ?: if (id == 0) s.synthNotes else s.emptyClip(source.notes.steps)))) },
+        scenes = added.scenes.map { s ->
+            val notes = s.trackNotes[id] ?: if (id == 0) s.synthNotes else s.emptyClip(source.notes.steps)
+            if (newId == 0) s.copy(synthNotes = notes) else s.copy(trackNotes = s.trackNotes + (newId to notes))
+        },
     ).withMusicMember(to, mixer.musicBus?.let { from in it.members } == true)
 }
 

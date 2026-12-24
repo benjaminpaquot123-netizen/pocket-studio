@@ -1,8 +1,8 @@
 # Relecture neuve du lot C18T-76B
-relu : fcc506fcab3fa9473d07e16c5261eb4778d4fdd2
+relu : acdfe9e836ed2670f87809e7f537211a3f66da93
 
 ## Méthode
-- Lecture seule, par un sous-agent neuf : diff du lot de fd464cab35 à acfb085b (tout le code), puis les deux commits de textes jusqu'à fcc506fc. Aucun test joué par le relecteur ; les nombres de tests du rapport ne sont pas vérifiés par lui.
+- Lecture seule, par un sous-agent neuf : diff du lot de fd464cab35 à acfb085b (tout le code), puis les commits de textes jusqu'à acdfe9e8. Aucun test joué par le relecteur ; les nombres de tests du rapport ne sont pas vérifiés par lui.
 - Une première relecture, par un autre sous-agent, avait lu 332d97e8 : 0 bloquant, 0 grave ; deux de ses trouvailles sont réparées dans e7ee7f38.
 
 ## Trouvailles

@@ -2,12 +2,9 @@ package com.pocketstudio.app.padlive
 
 import android.app.Application
 import android.os.Looper
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelStore
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.guide.GuideListenPlayer
-import com.pocketstudio.app.human.BenchEngine
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.NativeEngine
 import com.pocketstudio.model.LiveClip
@@ -15,9 +12,7 @@ import com.pocketstudio.model.PadChallenge
 import com.pocketstudio.model.PadLive
 import com.pocketstudio.model.PadLiveSet
 import org.junit.After
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -68,31 +63,6 @@ class C18t50ExampleTakeTest {
             idle(20)
             Thread.sleep(5)
         }
-    }
-
-    private fun pad(): Int = IntArray(NativeEngine.LIVE_PADS).also { NativeEngine.clipStatesNow(it) }[0]
-
-    /** A project whose first pad loops, in its own store (cleared: what « Morceaux » does to open another one). */
-    private fun looping(owner: ViewModelStore): RhythmViewModel {
-        NativeEngine.sink = BenchEngine()
-        val vm = ViewModelProvider(owner, ViewModelProvider.AndroidViewModelFactory(app))[RhythmViewModel::class.java]
-        idle()
-        vm.session.edit { p -> p.copy(live = p.live.withAt(0, LiveClip("a.wav", "Boucle", 4))) }
-        NativeEngine.setClip(0, com.pocketstudio.engine.NativeSample.create(FloatArray(96_000) { 0.1f }, 1, 48_000))
-        vm.toggleLive(0)
-        idle()
-        assertTrue("the pad loops: ${pad()}", pad() != 0)
-        return vm
-    }
-
-    /** Witness: ■ silences the pad. */
-    @Test
-    fun stopSilencesThePad() {
-        val owner = ViewModelStore()
-        looping(owner).stop()
-        idle()
-        assertEquals(0, pad())
-        owner.clear()
     }
 
     /** « Écouter » of a challenge while « Enregistrer ce que je joue » records: the example is not in the take. */

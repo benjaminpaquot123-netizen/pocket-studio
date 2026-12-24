@@ -366,7 +366,7 @@ fun PadLiveScreen(
         // T17-55: on a short screen with a big text, the pads' names need this room first.
         val roomy = maxHeight >= 700.dp || LocalDensity.current.fontScale <= 1.15f
         val side = padLiveSidePanel(maxWidth)
-        val notes: @Composable (overPages: Boolean) -> Unit = { overPages ->
+        val notes: @Composable (overControls: Boolean) -> Unit = { overControls ->
             // L22 review: the tempo banner (12 s at most) is the only note while it shows, a loading line apart:
             // two notes together outgrew NOTES_ROOM and covered the pads' bottom row (mo12).
             // T17-99: where the take is comes before its tempo.
@@ -376,8 +376,8 @@ fun PadLiveScreen(
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary, modifier = Modifier.testTag("padlive_busy"))
             }
             // One note at a time under the pads (NOTES_ROOM): the pack's « Annuler » first, while it lasts.
-            // Over the pages (V1-075), ✕ gives them back at once.
-            if (!bannerOnly && offerShown) PackUndoLine(packOffer!!, close = if (overPages) packUndo::withdraw else null) { packUndo.drop(); actions.undo() }
+            // Over the effects or the pages (V1-075), ✕ gives them back at once.
+            if (!bannerOnly && offerShown) PackUndoLine(packOffer!!, close = if (overControls) packUndo::withdraw else null) { packUndo.drop(); actions.undo() }
             if (!bannerOnly && !offerShown) {
                 val said = if (ui.busy != null) null else ui.message ?: playSaid
                 val saidShown: () -> Unit = if (ui.message != null) actions.messageShown else ({ playSaid = null })
@@ -400,7 +400,8 @@ fun PadLiveScreen(
                 // below them: above, they pushed the pads down and made them smaller under the playing finger.
                 // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
                 // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
-                // V1-075: nor on a short screen, whose grid leaves no room ([leaves]): the note goes over the pages.
+                // V1-075: nor on a short screen, whose grid leaves no room ([leaves]): the note goes over the effects
+                // (over the pages while the challenge or « Plus » is open).
                 Box(Modifier.fillMaxSize()) {
                     PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, most = most)
                     if (leaves) Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -411,15 +412,16 @@ fun PadLiveScreen(
                 }
                 },
                 notes = if (!notesShown) null else ({
-                    // The pages are needed again: a kept performance waits under « Plus » after a moment (✕ frees them at once).
+                    // What it covers is needed again: a kept performance waits under « Plus » after a moment (✕ frees it at once).
                     if (perfLine) LaunchedEffect(Unit) {
                         kotlinx.coroutines.delay(PACK_UNDO_MS)
                         perfCovered = true
                     }
-                    // Whole, and no page touched through it.
+                    // Whole, and nothing touched through it.
                     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.Background).pointerInput(Unit) {}, contentAlignment = Alignment.Center) { notes(true) }
                 }),
                 top = { PadLiveTop(ui, actions, more, held, roomed = true) },
+                overTop = ui.challenge == ChallengeUi.Off && !more,
                 more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) } },
                 line = if (saysTwoTakes(ui, more)) ({ compact -> TwoTakesLine(compact = compact) }) else null,
                 bottom = { PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more }) },
@@ -509,7 +511,7 @@ private fun PadsGrid(
         // Square or taller when the screen has room (a phone upright), never past its row. Tour 11, mo12: at most 1.15
         // times its width, a tall phone (480 × 1040 dp) kept a third of the room under the pads empty: where the screen
         // has more, the pads grow (up to 1.75 times their width) into it, [room] still kept under them for the notes.
-        // A short screen keeps the earlier size, a note shown or not (V1-075: the note goes over the pages there); lying
+        // A short screen keeps the earlier size, a note shown or not (V1-075: the note goes over the effects there); lying
         // down, [roomKept]: lot F43, LP-05, the take's line no longer shrinks the pads.
         val before = minOf(byWidth * 1.15f, full)
         val side = when {
@@ -609,8 +611,10 @@ private fun PadLiveUpright(
     /** Over [bottom]; null: nothing to say. */
     line: (@Composable (compact: Boolean) -> Unit)?,
     bottom: @Composable () -> Unit,
-    /** V1-075: the note to say over the pages where the grid leaves it no room under the pads; null: none. */
+    /** V1-075: the note to say where the grid leaves it no room under the pads: over [top] ([overTop]), else over the pages; null: none. */
     notes: (@Composable () -> Unit)?,
+    /** False with the challenge or « Plus » open: [top] is tall then, a note over it would cut it in two or hide too much. */
+    overTop: Boolean,
     minPads: Dp,
     /** The room [top] keeps before [minPads] is served (a very large text). */
     minTop: Dp = 0.dp,
@@ -662,12 +666,13 @@ private fun PadLiveUpright(
         val most = if (said && (kept || compact && still)) padWithRoom((folded - lineH).toDp()) else Dp.Unspecified
         val gridH = (room - lineH).toDp()
         val leaves = gridLeavesRoom(w.toDp(), gridH) || (most != Dp.Unspecified && padWithRoom(gridH) >= most)
+        val covered = if (overTop && topH > 0) tops else pages
         val over = if (notes == null || leaves) {
             emptyList()
         } else {
-            // As tall as the row it covers, so nothing of the pages shows around it.
-            val most = NOTES_ROOM.roundToPx()
-            val row = (pages.maxOfOrNull { it.height } ?: 0).coerceAtMost(most)
+            // As tall as the row it covers, so nothing of that row shows around it.
+            val row = covered.maxOfOrNull { it.height } ?: 0
+            val most = maxOf(NOTES_ROOM.roundToPx(), row)
             subcompose("notes", notes).map { it.measure(loose.copy(minHeight = row, maxHeight = most)) }
         }
         val grid = subcompose("pads") { pads(most, leaves) }.map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, room - lineH)) }
@@ -681,8 +686,11 @@ private fun PadLiveUpright(
                     y += lineH
                 }
                 l.forEach { it.place(0, y) }
-                // Over the pages, never lower: no pad under it.
-                if (l === pages) over.forEach { it.place(0, (y + (h - it.height) / 2).coerceAtMost(y + h + gap - it.height).coerceAtLeast(0), zIndex = 1f) }
+                // Never past the gap on the pads' side (the pads are under the pages, over [top]): no pad under it.
+                if (l === covered) over.forEach {
+                    val middle = y + (h - it.height) / 2
+                    it.place(0, if (l === pages) middle.coerceAtMost(y + h + gap - it.height).coerceAtLeast(0) else middle.coerceAtLeast(y - gap), zIndex = 1f)
+                }
                 y += h + gap
             }
         }

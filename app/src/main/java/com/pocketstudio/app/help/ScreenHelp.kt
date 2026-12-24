@@ -27,7 +27,7 @@ object ScreenHelp {
     )
     val PADLIVE_EFFECTS: Help get() = Help(
         tr("Jouer les effets live"),
-        tr("Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre : glisse à gauche (grave) ou à droite (aigu). Roulement : monte le doigt sur le panneau, puis glisse pour changer la vitesse des coups. Avec « Plus » : Montée (un souffle qui monte), Chute (la musique freine), Bégaie (le son se hache). Pour garder un effet allumé : « Plus », puis « Effets »."),
+        tr("Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre : glisse à gauche (grave) ou à droite (aigu). Roulement : monte le doigt sur le panneau, puis glisse pour la vitesse. Avec « Plus » : Montée (un souffle), Chute (ça freine), Bégaie (son haché). Pour le garder allumé : « Plus », puis « Effets »."),
     )
     val PADLIVE_PLAYED: Help get() = Help(
         tr("Enregistrer ce que je joue"),

@@ -20,7 +20,7 @@ class C18t50EffectsHelpTest {
     @Test
     fun theHelpSaysWhereAnEffectStaysOn() {
         val said = ScreenHelp.PADLIVE_EFFECTS.text
-        assertTrue(said, "garder un effet allumé" in said && "« Effets »" in said)
+        assertTrue(said, "garder allumé" in said && "« Effets »" in said)
     }
 
     @Test

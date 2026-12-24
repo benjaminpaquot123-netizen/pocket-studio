@@ -18,6 +18,8 @@ Branche `eq/c18t-48`, partie de `eq/c18t-92` avec 18, 13, 59, 61 et l'intégrati
 tests: *C18t48AcidTest *C18t48NotesTest *PianoRollRound2Test
 fichiers: app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt app/src/main/java/com/pocketstudio/app/synth/PianoRoll.kt app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt app/src/test/java/com/pocketstudio/app/acid/C18t48AcidTest.kt app/src/test/java/com/pocketstudio/app/synth/C18t48NotesTest.kt app/src/test/java/com/pocketstudio/app/synth/PianoRollRound2Test.kt docs/decisions/c18t-48.md project-model/src/main/kotlin/com/pocketstudio/model/Acid.kt project-model/src/main/resources/i18n/ar/c18t_48.json project-model/src/main/resources/i18n/de/c18t_48.json project-model/src/main/resources/i18n/en/c18t_48.json project-model/src/main/resources/i18n/es/c18t_48.json project-model/src/main/resources/i18n/hi/c18t_48.json project-model/src/main/resources/i18n/id/c18t_48.json project-model/src/main/resources/i18n/it/c18t_48.json project-model/src/main/resources/i18n/ja/c18t_48.json project-model/src/main/resources/i18n/ko/c18t_48.json project-model/src/main/resources/i18n/nl/c18t_48.json project-model/src/main/resources/i18n/pl/c18t_48.json project-model/src/main/resources/i18n/pt-BR/c18t_48.json project-model/src/main/resources/i18n/tr/c18t_48.json project-model/src/main/resources/i18n/zh-CN/c18t_48.json docs/audits/ultra/c18t-48-rapport.md docs/audits/ultra/c18t-48-relecture.md
 fichiers: project-model/src/main/resources/i18n/*/c18t_01.json project-model/src/main/resources/i18n/*/c18t_10.json project-model/src/main/resources/i18n/*/c18t_13.json project-model/src/main/resources/i18n/*/c18t_16.json project-model/src/main/resources/i18n/*/c18t_18.json
+controle: c48/a | code testé: 68c6c553808aa9151514ca36d64392e74256da27 | bloqués: 0 | graves neufs: 0
+controle: c48/b | code testé: 68c6c553808aa9151514ca36d64392e74256da27 | bloqués: 0 | graves neufs: 0
 
 Ligne ajoutée le 2026-12-24 par PRÉPA-50 à la demande du chef : ces fichiers sont dans la branche par ses fusions (textes d'autres lots), aucun commit du lot ne les écrit.
 
@@ -58,3 +60,22 @@ corrige: C18-notes-08 | gravité: mineur
 corrige: C18-notes-09 | gravité: mineur
 corrige: C18-notes-10 | gravité: mineur
 corrige: C18-notes-11 | gravité: mineur
+
+## Sièges de contrôle du tuto (2026-12-24, PRÉPA-50)
+
+Deux débutants neufs (sous-agents neufs, chacun avec sa seule fiche) ont joué le tuto sur 68c6c553 : `c48/a` Boom bap, `c48/b` Acid house (chapitres 1 à 9). Aucun chapitre resté bloqué. Self-test du banc vert avant (343 verts, 0 rouge, 110 sautés).
+
+`c48/a` : 0 grave, 8 défauts moyens ou mineurs.
+
+`c48/b` : **3 graves, tous trois présents sans ce lot**, donc comptés 0 « neuf » :
+1. Chapitre 1 : la consigne demande 120 BPM, l'étape n'accepte que 130 (contourné en 30 gestes). `tutos/acid_house.json:26` dit 120, `StyleRecipes.kt:448` dit 130.0 ; ces fichiers sont les mêmes sans le lot.
+2. Chapitre 2 : « Montre-moi » montre les 13 notes de la 303, puis les efface ; la consigne dit qu'il « écrit la ligne » (contourné en 17 gestes).
+3. Chapitre 2 : « Je le fais » entoure « Écris-moi une ligne », qui écrit une autre ligne, aussitôt refusée (contourné en 14 gestes).
+
+Preuve en jouant : un troisième débutant neuf, sans aucun indice, a joué le même siège sur `2d6182eefff772f92553da15f304d4ca3cf4e486` (tête du paquet 50, sans le lot 48 ; self-test vert, 341 verts, 0 rouge). Il retrouve le 1 (jamais résolu : il n'a pas trouvé le 130) et le 2 (contourné en 20 gestes, « aucune note posée »). Pour le 3, son rapport n'en fait pas un défaut, mais son écran 45 montre le même refus juste après le même bouton. Ce siège témoin n'est pas commité.
+
+Ces trois défauts restent à réparer : signalés au chef. Le lot 48 déplace le bouton « Écris-moi une ligne » en haut de l'écran, sans changer ce qu'il écrit.
+
+Écart de méthode : `c48/a` a fait son geste 131 sans lire l'écran d'avant.
+
+Balayage du robot (`scripts/bench/tuto-sweep.sh`, même code, 2026-12-24) : 0 grave ; lignes de finition : validation 8, text 5, screen 19.

@@ -59,10 +59,13 @@ internal fun SampledPanel(ui: InstrumentUi, glides: MutableMap<String, Float> = 
     val s = ui.sampled
     val glideKey = "$trackKey|${s.file}"
     val chipColors = pillColors()
+    // The pads' page has another name in each mode (C18T-91A, C18-rythme-291).
+    val simple = com.pocketstudio.app.settings.observedSettings().simpleMode
     WithHelp(Glossary.SAMPLED) {
         Text(
             if (s.file == null) tr("N'importe quel son, même une seconde de ta voix : chaque touche le rejoue plus grave ou plus aigu.") + " " +
-                tr("Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Rythme.")
+                if (simple) tr("Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Rythme.")
+                else tr("Prends-le dans la bibliothèque, dans un fichier, ou d'un pad avec « Jouer ce sample au clavier » dans Batterie.")
             else tr("« %s » sur tout le clavier.", s.shownName),
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f, fill = false),

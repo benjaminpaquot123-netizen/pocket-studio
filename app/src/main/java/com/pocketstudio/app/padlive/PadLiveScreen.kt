@@ -161,6 +161,9 @@ class PadLiveActions(
     val setBeats: (pad: Int, Int) -> Unit = { _, _ -> },
     /** LP-34: the pad's own name (a take renamed). */
     val setName: (pad: Int, String) -> Unit = { _, _ -> },
+    /** The name field of a pad opens, then closes. */
+    val nameOpen: (pad: Int) -> Unit = {},
+    val nameDone: () -> Unit = {},
     val setGain: (pad: Int, Float) -> Unit = { _, _ -> },
     val clear: (pad: Int) -> Unit = {},
     val stopAll: () -> Unit = {},
@@ -285,7 +288,7 @@ fun PadLiveScreen(
     val onPlay = {
         val act = actions.playOrStop(ui)
         // Review: ■ takes the note away with the music.
-        playSaid = if (!ui.playing && !ui.soundsNow) tr("▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.") else null
+        playSaid = if (!ui.playing && !ui.soundsNow) tr("▶ joue la musique du projet et la première ligne de la page qui a une boucle.") else null
         act()
     }
     var settingsOf by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -830,7 +833,7 @@ private fun PadLiveBarHelp(played: Boolean) {
         com.pocketstudio.ui.Help(
             tr("Pad Live"),
             // Lot F44, LP-48: what ▶ starts, first.
-            tr("▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.") + "\n\n" +
+            tr("▶ : lance la musique du projet et, s'il n'y a pas de pads allumés, la première ligne qui a une boucle. ■ arrête tout.") + "\n\n" +
                 tempo.term + " : " + tempo.text + "\n\n" + take.term + " : " + take.text +
                 if (played) "\n\n" + mine.term + " : " + mine.text else "",
         ),
@@ -1342,13 +1345,12 @@ private fun FitText(text: String, style: androidx.compose.ui.text.TextStyle, col
 @Composable
 private fun RowButton(ui: PadLiveUi, row: Int, modifier: Modifier, launch: (Int) -> Unit) {
     val first = PadLive.pad(ui.page, row * PadLive.ROW_SIZE)
-    val pads = (first until first + PadLive.ROW_SIZE)
-    val filled = pads.filter { ui.pads.at(it) != null }
-    if (filled.isEmpty()) {
+    val launched = PadLive.rowPads(ui.pads, first)
+    if (launched.isEmpty()) {
         Box(modifier)
         return
     }
-    val loops = filled.filter { ui.pads.at(it)?.oneShot == false }
+    val loops = launched.filter { ui.pads.at(it)?.oneShot == false }
     val allOn = loops.isNotEmpty() && loops.all { ui.states.getOrElse(it) { 0 } != 0 }
     val shape = RoundedCornerShape(10.dp)
     Box(

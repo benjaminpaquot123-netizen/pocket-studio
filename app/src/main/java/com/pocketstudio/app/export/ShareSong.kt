@@ -66,16 +66,22 @@ object ShareSong {
         }.flatMap(::everyLanguage).toSet()
     }
 
-    /** True when [name] was not chosen by the user (empty, "Mon projet 3", a template's or a style's name, in any language). */
+    /** C18-parcours-09: the number the app adds to a name already taken (« House 2 »: [ProjectCatalog.freeName]). */
+    private val COUNT = Regex(" \\d+$")
+
+    /** True when [name] was not chosen by the user (empty, "Mon projet 3", a template's or a style's name, numbered or not, in any language). */
     fun isDefaultName(name: String): Boolean {
         val clean = name.trim()
-        return clean.isEmpty() || NUMBERED.matches(clean) || clean in TEMPLATE_NAMES
+        return clean.isEmpty() || NUMBERED.matches(clean) || clean in TEMPLATE_NAMES || clean.replace(COUNT, "") in TEMPLATE_NAMES
     }
 
-    /** What the « Nomme ton morceau » field starts with: the style's name is a fine start, a number is not. */
+    /**
+     * What the « Nomme ton morceau » field starts with: the style's name is a fine start, « Mon projet 3 » is not.
+     * « House 2 » keeps its number: under « House », « Mes fichiers » would take two songs for two versions of one.
+     */
     fun suggestedName(name: String): String {
         val clean = name.trim()
-        return if (clean.isEmpty() || NUMBERED.matches(clean)) tr("Mon morceau") else clean.take(ProjectCatalog.MAX_NAME)
-
+        if (clean.isEmpty() || NUMBERED.matches(clean)) return tr("Mon morceau")
+        return clean.take(ProjectCatalog.MAX_NAME)
     }
 }

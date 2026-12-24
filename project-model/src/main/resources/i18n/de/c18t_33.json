@@ -1,1 +1,9 @@
-{}
+{
+  "Tu n'as pas de réseau : connecte-toi avant de télécharger.": "Du hast kein Netz: Verbinde dich vor dem Herunterladen.",
+  "« %s » joue dans %s.": "„%s“ spielt in %s.",
+  "Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».": "Um ihn zu löschen, öffne jeden Song und tippe auf „Aus dem Song entfernen“.",
+  "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "Bei einem Song im Papierkorb: Stell ihn wieder her und nimm diesen heraus, oder leere den Papierkorb.",
+  "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "„%s“ wurde gerade in einem Song benutzt: Die App behält ihn, falls du zurückgehst. Löschen kannst du ihn ab: %s.",
+  "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "Deine Songs lassen sich gerade nicht lesen: „%s“ bleibt, falls einer davon ihn spielt. Versuch es später noch einmal.",
+  "Ses bouts de l'atelier partiront avec elle : %d.": "Seine Stücke in der Werkstatt gehen mit ihm weg: %d."
+}

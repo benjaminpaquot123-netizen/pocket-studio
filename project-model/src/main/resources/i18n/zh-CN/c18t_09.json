@@ -1,1 +1,8 @@
-{}
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "橙色线下面没有片段：请点一下曲线上的片段。",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "这条音轨已有 %d 段，达到上限：删除一段才能继续切。",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "片段太多：一条音轨最多保留 %d 段。什么都没有改变。请删除一些片段，或放大更短的一段。",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "橙色线离片段边缘太近：把它移开一点。",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "相邻片段之间放不下一拍的循环。",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "只切到 %1$s：一条音轨最多保留 %2$d 段。"
+}

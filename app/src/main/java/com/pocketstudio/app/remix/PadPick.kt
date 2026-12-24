@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,7 +42,8 @@ fun PadPickDialog(names: List<String>, onPick: (Int) -> Unit, onDismiss: () -> U
         // Audit ultra round 3, zone 1, n° 4: asked before every drum sound covered (a « free » kit pad holds a Tom médium too).
         title = { Text(tr("Sur quel pad ?")) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // The phone lying down is too short for four rows: they scroll (C18-remix-165).
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     tr("Le son du pad touché est remplacé (la flèche retour le remet)."),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
@@ -100,7 +103,20 @@ internal object CutVisits {
         var cutOpen = false
         /** P7: the board's view (its zoom, the stretch chosen) on one song, kept while the board is open. */
         var view: Pair<String, StemBoardView>? = null
+        /** V1-031: what ↶ knew on the song cut last. Only data: a [CutModel] kept here would hold the board itself. */
+        var past: Pair<String, CutModel.Past>? = null
+        /** C18-remix-62: per piece, what its live pads play. */
+        val onPad = androidx.compose.runtime.mutableStateMapOf<String, PadBounds>()
+        /** C18-remix-24: the update asked for, the piece's key, until it arrives. */
+        var update: Pair<StemSelection, String>? = null
+        /** What had arrived when it was asked for: seen again on coming back, it is not this update. */
+        var before: Arrival? = null
+        /** Per piece brought up to date: the bounds its pads sound with each set of files they were seen holding. */
+        val played = HashMap<String, HashMap<Map<Int, String>, PadBounds>>()
     }
+
+    /** What the [pads] playing a piece sound: from [start] to [end], wherever its bars are now. */
+    data class PadBounds(val pads: Set<Int>, val start: Long, val end: Long)
 
     private val seen = java.util.WeakHashMap<StemBoardActions, Seen>()
 
@@ -139,11 +155,79 @@ internal object CutVisits {
         of(actions)?.places?.put(setId, mode to stem)
     }
 
+    /** V1-031: ↶ after another tab, on the same song. */
+    fun past(actions: StemBoardActions, setId: String): CutModel.Past? = of(actions)?.past?.takeIf { it.first == setId }?.second
+
+    fun keepPast(actions: StemBoardActions, setId: String, past: CutModel.Past) {
+        of(actions)?.past = setId to past
+    }
+
+    /** C18-remix-62: what the pads of each piece play, kept as long as the board (null: the empty board, nothing kept). */
+    fun padBounds(actions: StemBoardActions): androidx.compose.runtime.snapshots.SnapshotStateMap<String, PadBounds>? = of(actions)?.onPad
+
+    /** « Mettre à jour aussi » asked for the piece [key]: its pads play [sel] only once it arrived ([arrived]). */
+    fun updating(actions: StemBoardActions, sel: StemSelection, key: String) {
+        val seen = of(actions) ?: return
+        seen.update = sel to key
+        seen.before = actions.state.value.arrived
+        noted(actions, seen, key)
+    }
+
+    /** The update just asked for was refused (the board says why, nothing is being made): what arrives later is not it. */
+    fun refused(actions: StemBoardActions) {
+        val seen = of(actions) ?: return
+        val now = actions.state.value
+        if (now.busy == null && now.message != null && now.arrived === seen.before) seen.update = null
+    }
+
+    /** What the pads of the piece [key] hold now sounds the bounds known of it now. */
+    private fun noted(actions: StemBoardActions, seen: Seen, key: String) {
+        val bounds = seen.onPad[key] ?: return
+        val files = files(actions, bounds.pads) ?: return
+        seen.played.getOrPut(key) { HashMap() }[files] = bounds
+    }
+
+    private fun files(actions: StemBoardActions, pads: Set<Int>): Map<Int, String>? =
+        (base(actions) as? StemBoardRouter)?.let { board -> pads.associateWith(board::livePadFile) }
+
+    /** The bounds the pads of [key] sound with the files they hold now, once it was updated: « Annuler » gives them the old ones back. */
+    fun boundsPlayed(actions: StemBoardActions, key: String): PadBounds? {
+        val seen = of(actions) ?: return null
+        val played = seen.played[key] ?: return null
+        return played[files(actions, seen.onPad[key]?.pads ?: return null)]
+    }
+
+    /** Another send: what arrives next is no longer the update. */
+    fun sending(actions: StemBoardActions) {
+        of(actions)?.update = null
+    }
+
+    /** [arrival] came: when it is the update asked for, the pads play it from now on. */
+    fun arrived(actions: StemBoardActions, arrival: Arrival) {
+        val sel = arrival.sel
+        val seen = of(actions) ?: return
+        val (asked, key) = seen.update ?: return
+        if (asked != sel || arrival === seen.before) return
+        seen.update = null
+        seen.onPad[key]?.let { seen.onPad[key] = it.copy(start = sel.startFrame, end = sel.endFrame) }
+        noted(actions, seen, key)
+    }
+
     /** The same piece (song, stem, start and end) whatever its fades. */
     private fun same(s: StemSelection) = StemSelection(s.setId, s.stem, s.startFrame, s.endFrame)
 
-    /** Whether one of [sels] was sent to the pads already. */
-    fun onPads(actions: StemBoardActions, sels: List<StemSelection>): Boolean = of(actions)?.onPads?.let { pads -> sels.any { same(it) in pads } } == true
+    private fun router(actions: StemBoardActions): StemBoardRouter? = base(actions) as? StemBoardRouter
+
+    /** C18-remix-131: [heard] goes on, and [loop] goes round after it; false when [heard] is not what is heard. */
+    fun loopHeard(actions: StemBoardActions, heard: StemSelection, loop: StemSelection): Boolean = router(actions)?.loopHeard(heard, loop) == true
+
+    /**
+     * Whether one of [sels] is on a pad. The project's own board looks at its pads (C18-remix-21, C18-remix-63: a send
+     * refused, or taken back since, put nothing there); another one is known by what was sent.
+     */
+    fun onPads(actions: StemBoardActions, sels: List<StemSelection>): Boolean = router(actions)?.let { board -> sels.any(board::isOnPad) } ?: sent(actions, sels)
+
+    private fun sent(actions: StemBoardActions, sels: List<StemSelection>): Boolean = of(actions)?.onPads?.let { pads -> sels.any { same(it) in pads } } == true
 
     fun sentToPads(actions: StemBoardActions, sels: List<StemSelection>) {
         of(actions)?.let { seen -> seen.added = sels.map(::same).filterTo(HashSet()) { it !in seen.onPads }; seen.onPads.addAll(seen.added) }

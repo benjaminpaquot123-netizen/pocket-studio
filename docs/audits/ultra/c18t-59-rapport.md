@@ -15,6 +15,9 @@ Branche `eq/c18t-59`, base `eq/base-c18t` ddcdae61 avec `eq/c18t-18` 5cf21c4d. R
 
 tests: *C18t59FollowLaterTest
 fichiers: app/src/test/java/com/pocketstudio/app/rhythm/C18t59FollowLaterTest.kt docs/decisions/c18t-59.md project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt project-model/src/main/kotlin/com/pocketstudio/model/Demos.kt project-model/src/main/kotlin/com/pocketstudio/model/Harmony.kt project-model/src/main/kotlin/com/pocketstudio/model/learn/SoundGlossary.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t59Bass808Test.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t59ExamplesTest.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t59GuardTest.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t59ReviewTest.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t59SceneChordsTest.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t59SubTest.kt 
+fichiers: project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt project-model/src/main/resources/i18n/*/c18t_01.json project-model/src/main/resources/i18n/*/c18t_10.json project-model/src/main/resources/i18n/*/c18t_18.json
+
+Ligne ajoutée le 2026-12-24 par PRÉPA-50 à la demande du chef : ces fichiers sont dans la branche par ses fusions (textes d'autres lots), aucun commit du lot ne les écrit.
 
 ## Chemins
 

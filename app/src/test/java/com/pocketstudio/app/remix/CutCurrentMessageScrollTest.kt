@@ -10,7 +10,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -21,7 +25,6 @@ import com.pocketstudio.model.StemCuts
 import com.pocketstudio.ui.PocketStudioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,7 +72,8 @@ class CutCurrentMessageScrollTest {
         compose.waitForIdle()
     }
 
-    private val column get() = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange), useUnmergedTree = true)
+    /** V1-099: the message itself scrolls now when it is long, over the column: it is not the column. */
+    private val column get() = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasTestTag("cut_message").not(), useUnmergedTree = true)
     private fun scrolled(): Float = column.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
     private fun toTop() {
         column.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
@@ -93,10 +97,16 @@ class CutCurrentMessageScrollTest {
         assertEquals("the work ended on the same old message: the column ran down to it", 0f, scrolled())
     }
 
+    /**
+     * V1-099 (C18T-39) replaces « a new message brings the column down »: « Un message s'affiche en bas : la rangée des
+     * coupes et ↶ restent exactement à la même place. » The message is read where the user is, the column does not move.
+     */
     @Test
-    fun aNewMessageStillBringsTheColumnDown() {
+    fun aNewMessageIsReadWithoutMovingTheColumn() {
         show("« Voix » est sur les pads 9 à 14.")
-        set(StemBoardState(message = "« Voix 1 » est sur une nouvelle piste, mesure 3."))
-        assertTrue("a new message did not bring the column down to it", scrolled() > 0f)
+        val new = "« Voix 1 » est sur une nouvelle piste, mesure 3."
+        set(StemBoardState(message = new))
+        compose.onNodeWithTag("cut_message", useUnmergedTree = true).assertIsDisplayed().assertTextEquals(new)
+        assertEquals("a new message moved the column", 0f, scrolled())
     }
 }

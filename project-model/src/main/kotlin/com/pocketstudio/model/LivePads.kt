@@ -43,6 +43,15 @@ data class LiveClip(
 
     val isSafe: Boolean get() = PadSample(file, name).isSafe
 
+    /**
+     * This sound put on the pad where [old] was: the pad's own settings stay (volume, group, pitch,
+     * direction, fades, « Tenir » for a loop); the length and the tempo are this sound's.
+     */
+    fun onPadOf(old: LiveClip?): LiveClip = if (old == null) this else copy(
+        gain = old.gain, group = old.group, pitch = old.pitch, reverse = old.reverse,
+        attack = old.attack, release = old.release, hold = old.hold && !oneShot,
+    )
+
     fun sanitized() = copy(
         name = name.take(40),
         beats = beats.coerceIn(1, LivePads.MAX_BEATS),
@@ -171,10 +180,10 @@ fun padGrid(count: Int, w: Float, h: Float, gap: Float): PadGrid {
     }.maxWith(compareBy<PadGrid> { it.padW * it.padH }.thenBy { -it.cols })
 }
 
-/** Every sample file the project uses (drum pads of every scene, live pads, audio clips, sampled instruments). */
+/** Every sample file the project uses (drum pads of every scene, live pads and the ones the last performance kept, audio clips, sampled instruments). */
 val Project.sampleFiles: Set<String> get() =
     (allScenes.flatMap { s -> s.drums.lanes.flatMap { it.sample?.files.orEmpty() } } +
-        drums.lanes.flatMap { it.sample?.files.orEmpty() } + live.all.mapNotNull { it?.file } + remix.cells.map { it.file } +
+        drums.lanes.flatMap { it.sample?.files.orEmpty() } + live.all.mapNotNull { it?.file } + padLive.take?.clips?.values.orEmpty().map { it.file } + remix.cells.map { it.file } +
         audioTracks.mapNotNull { it.clip?.file } + allTrackSounds.mapNotNull { it.sampled.file }).toSet()
 
 /**
@@ -196,6 +205,8 @@ fun Project.withoutSounds(files: Set<String>): Project {
         drums = drums.cleaned(),
         scenes = scenes.map { it.copy(drums = it.drums.cleaned()) },
         live = live.copy(clips = live.clips.map { c -> c?.takeIf { it.file !in files } }, more = live.more.map { c -> c?.takeIf { it.file !in files } }),
+        // The pad stays among those the performance played: « Pistes séparées » says its name.
+        padLive = padLive.copy(take = padLive.take?.let { r -> r.copy(clips = r.clips.filterValues { it.file !in files }) }),
         remix = remix.copy(cells = remix.cells.filter { it.file !in files }),
         audioTracks = audioTracks.map { t ->
             t.mapTakes { c -> c.takeIf { it.file !in files } }

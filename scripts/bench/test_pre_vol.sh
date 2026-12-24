@@ -43,6 +43,16 @@ team() { # <zone>
   git add "travail-$1.txt"
   git commit -q -m "work of $1"
 }
+# The cases above are over: their branches leave the toy (<zones…>: still needed below). A branch left behind is one more
+# open lot, and pre-vol.sh compares the open lots two by two (lots-ouverts.sh): with the 73 lots of finished cases a call
+# took 14 s, with a few 0.5 s. Call it between two groups of cases, never inside one.
+over() {
+  local branch
+  git checkout -q fx-int
+  for branch in $(git for-each-ref --format='%(refname:short)' 'refs/heads/eq/tour-9-*'); do
+    case " $* " in *" ${branch#eq/tour-9-} "*) ;; *) git branch -q -D "$branch" ;; esac
+  done
+}
 # Does this text hold this pattern? <text> <grep's options and pattern…>
 shows() { local text="$1"; shift; grep -q "$@" <<< "$text"; }   # no pipe: nobody to kill
 # The test's own reading first (PREVOL-G4): a line found early in a long answer is found, every time. Behind a pipe,
@@ -122,6 +132,8 @@ git checkout -q -- README.md
 echo "du code" > code.txt && git add code.txt && git commit -q -m "the integration's code moves"
 expect "an older base is said after the review" 0 "ancienne base" non tour-9 ok
 expect "an older base is refused before the review" 1 "ancienne base" non --avant-relecture tour-9 norev
+
+over
 
 # APRES-DOCS: the team merges the integration after its review, then the integration moves on under docs/ only, in files
 # the merge had brought: that is not the team's work, the lot stays ready. A real change after the review stays refused.
@@ -251,6 +263,8 @@ out="$(scripts/bench/pre-vol.sh --ci 2>&1)"; rc=$?
 if ! shows "$out" "la CI ne les verra pas"; then echo "vert  --ci: a linked folder and the kept failures are no uncommitted work"; else reds=$((reds + 1)); echo "ROUGE --ci links and _echecs: exit $rc"; printf '%s\n' "$out" | sed 's/^/      /'; fi
 rm third/lib/a.c && git checkout -q -- third docs/audits/ultra/rejeux/_echecs
 
+over shop   # its workshop still holds it
+
 # Point 2 and 5 of the bench's base: a lot writes its decisions in docs/decisions/<tour>-<zone>.md, never in
 # docs/DECISIONS.md; a rule added during batch 1 (« from_paquet 2 ») is only said, then refused from batch 2.
 git checkout -q fx-int
@@ -301,6 +315,8 @@ git checkout -q eq/tour-9-retire && git merge -q --no-edit fx-int && sed -i 's/^
 expect "APRES-DOCS: a reviewed fix lost in a conflict: refused" 1 "changé après la relecture.*defait.txt" non tour-9 perdu
 expect "APRES-DOCS: a reviewed fix taken out after a clean merge: refused" 1 "changé après la relecture.*defait.txt" non tour-9 retire
 
+over shop decold
+
 # TESTS-MODELE: the portal gives the « tests: » line to :app's tests only: a class of project-model there finds nothing,
 # hours later. Refused at once, in clear words; an unknown name is still left to the check that runs with Gradle's.
 git checkout -q fx-int && mkdir -p project-model/src/test/java/m && printf 'package m\n\nclass ModelTest {\n}\n' > project-model/src/test/java/m/ModelTest.kt && git add project-model && git commit -q -m "a test of the model"
@@ -344,6 +360,8 @@ expect "a lot that moves the batch: refused" 1 "portail-paquet.txt" oui tour-9 p
 git checkout -q fx-int
 out="$(scripts/bench/fusion-equipes.sh tour-9 paquet 2>&1)"; git merge --abort 2> /dev/null || true; git reset -q --hard fx-int
 if shows "$out" "moves the batch"; then echo "vert  the portal names the batch rule"; else reds=$((reds + 1)); echo "ROUGE the portal names the batch rule"; printf '%s\n' "$out" | sed 's/^/      /'; fi
+
+over shop
 
 # --- §13.9, first point (lot « portail3 », rules « from_paquet 4 ») --------------------------------------------------
 # From here the toy's portal can go to the end of a merge: stand-ins for the replays with their self-test, for Gradle
@@ -418,6 +436,8 @@ git checkout -q fx-int && mkdir -p docs/audits/ultra/portail/2026-01-01-tour-9-f
 portal jup
 said "a previous trace without the judge's count refuses nothing" "$( [ "$prc" -eq 0 ] && has "has no « chantier : » line" && echo 0 || echo 1)"
 
+over shop
+
 # Rule 2: a lot that says it fixes a blocking or grave defect adds its replay (rapport-zone.py --corrections). The
 # report's line, one per defect fixed: « corrige: <id> | gravité: bloquant|grave|moyen|mineur | rejeu: <id du rejeu> »,
 # or « … | rejeu impossible : <raison> ».
@@ -451,6 +471,7 @@ team freason && fixes freason "- corrige: D1 | gravité: grave | rejeu impossibl
 expect "« rejeu impossible » with its reason is ready" 0 "PRÉ-VOL : PRÊT" non tour-9 freason
 team fminor && fixes fminor "corrige: D2 | gravité: mineur" "corrige: D3 | gravité: moyen | rejeu: r1"
 expect "a moyen or mineur fix needs no replay" 0 "PRÉ-VOL : PRÊT" non tour-9 fminor
+over shop fnoreplay
 # The ways around the line. A grave row of the bench's verdicts turned « corrigé » with no line for it:
 team fflip && sed -i 's/\tgrave\tappli\touvert$/\tgrave\tappli\tcorrigé/' docs/audits/ultra/verdicts.tsv && git commit -q -am "T9-01 marked fixed" && fixes fflip
 expect "a grave verdict turned « corrigé » without its line: refused" 1 "T9-01 (grave) turned « corrigé » in docs/audits/ultra/verdicts.tsv without its line" oui tour-9 fflip
@@ -483,6 +504,8 @@ git reset -q --hard "$pbefore"
 batch 4
 portal fok
 said "the portal merges a grave fix with its replay" "$( [ "$prc" -eq 0 ] && has "fok: merged" && echo 0 || echo 1)"
+
+over shop
 
 # --- §13.5, last point (lot « portail4 », rule « from_paquet 7 ») ----------------------------------------------------
 # No lot of the tutorial enters before a fresh beginner replayed it on the lot's branch: a lot that changes the
@@ -530,6 +553,8 @@ tutofix tok && seat Ha "$tsha" && fixes tok "controle: Ha | code testé: $tsha |
 expect "a tutorial lot with its control seat is ready" 0 "tuto : .*siège(s) de contrôle" non tour-9 tok
 portal tok
 said "the portal merges a tutorial lot with its control seat" "$( [ "$prc" -eq 0 ] && has "tok: merged" && echo 0 || echo 1)"
+
+over shop
 
 # --- PLAN-REPARATIONS-CONSTATEES.md, rule 5 (lot « constate », rule « from_paquet 8 ») --------------------------------
 # A lot writes « tenté » in docs/audits/ultra/corrections.tsv, never « corrigé », « rejoué » (the portal's) nor
@@ -581,6 +606,8 @@ else
   reds=$((reds + 1)); echo "ROUGE scripts/bench/reparations.py is missing (the repairs register's rule)"
 fi
 
+over shop
+
 # --- PLAN-TOUR-10 § 9.2, the pre-flight's guard rails (lot L7) ---------------------------------------------------------
 # G3 (two open lots on one file), G4 (a file outside the report's « fichiers: » line), G11 (engine/ without
 # « mesure avant: »), G15 (no Android SDK): rules « from_paquet 10 », and G4 and G11 only for lots whose base already
@@ -612,6 +639,7 @@ lot10 g4hors "fichiers: src/g4/a.txt" src/g4/a.txt src/g4/b.txt
 expect "G4: a file outside « fichiers: »: refused" 1 "hors de la liste « fichiers: » du rapport : src/g4/b.txt" non tour-9 g4hors
 lot10 g4sans "" src/g4sans/a.txt
 expect "G4: no « fichiers: » line: refused" 1 "pas de ligne « fichiers: »" non tour-9 g4sans
+over shop
 # G6: a song, a file over 5 MB, a token: refused; a free kick of docs/sons/kicks-libres/ is on the white list.
 lot10 g6wav "fichiers: src/g6/" src/g6/chanson.WAV
 expect "G6: an audio file: refused" 1 "fichier audio hors liste blanche : src/g6/chanson.WAV" non tour-9 g6wav
@@ -625,6 +653,7 @@ expect "G6: a token: refused" 1 "motif de secret" non tour-9 g6secret
 lot10 g6mdp "fichiers: src/g6m/" src/g6m/conf.txt
 git checkout -q eq/tour-9-g6mdp && echo "SIGNING""_PASSWORD=motdepasse123" >> src/g6m/conf.txt && git commit -q -am "a password" && review g6mdp
 expect "G6: a password: refused" 1 "motif de secret" non tour-9 g6mdp
+over shop
 # FICHES-TROU: git shows a renamed file under its new name alone; the old one, taken away, is told too.
 git checkout -q fx-int && mkdir -p src/ren docs/decisions docs/sons \
   && seq 40 > src/ren/vieux.txt && seq 40 > docs/decisions/tour-8-autre.md && seq 40 > docs/sons/permis.wav && seq 41 > docs/sons/pris.wav \

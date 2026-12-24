@@ -1,1 +1,9 @@
-{}
+{
+  "Aucun pad n'est libre : touche celui que tu veux remplacer.": "Tidak ada pad kosong: ketuk pad yang ingin kamu ganti.",
+  "« %1$s » existe, mais le tri « %2$s » le cache.": "“%1$s” ada, tetapi filter “%2$s” menyembunyikannya.",
+  "Supprimer les bouts de « %s » ?": "Hapus potongan “%s”?",
+  "Ses bouts quittent l'atelier ; ses pistes séparées restent sur le téléphone. Rien ne sera retiré de tes morceaux.": "Potongannya keluar dari bengkel; trek terpisahnya tetap di ponsel. Tidak ada yang dihapus dari proyekmu.",
+  "Tes derniers bouts ne sont pas gardés : le téléphone est plein. Fais de la place.": "Potongan terakhirmu belum tersimpan: ponsel penuh. Kosongkan ruang.",
+  "Tes derniers bouts ne sont pas gardés : le téléphone a refusé de les écrire.": "Potongan terakhirmu belum tersimpan: ponsel gagal menulisnya.",
+  "Toujours pas.": "Masih belum bisa."
+}

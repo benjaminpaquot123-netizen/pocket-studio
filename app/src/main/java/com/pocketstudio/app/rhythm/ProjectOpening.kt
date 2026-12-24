@@ -8,7 +8,13 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.TakeJournalStore
 import com.pocketstudio.model.i18n.tr
-import com.pocketstudio.model.withTakes
+import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.passageBase
+import com.pocketstudio.model.withKeptTake
+import com.pocketstudio.model.withPadsTrack
+import com.pocketstudio.model.withPassage
+import com.pocketstudio.model.withTake
+import com.pocketstudio.model.withWaitingTake
 import com.pocketstudio.model.writeJournal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -72,8 +78,8 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         val folder = store.folder(id)
         val takes = runCatching { PendingTakes.read(folder) }.getOrElse { emptyList() }
         if (takes.isEmpty()) return loaded
-        val p = loaded.withTakes(takes).sanitized()
         return try {
+            val p = takes.fold(loaded) { p, t -> if (t.punch != null) p.withWaitingPassage(folder, t) else p.withWaitingTake(t) }.sanitized()
             if (p != loaded) store.save(id, p)
             PendingTakes.clear(folder, takes)
             if (p != loaded) {
@@ -88,6 +94,32 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
     }
 
     /**
+     * The passage [take] put into its voice, as the screen does it (C18-remix-196: the voice stays
+     * whole); already there when the app closed just after: nothing. Kept on its own in « Prises »
+     * when its voice cannot be read.
+     */
+    private fun Project.withWaitingPassage(folder: java.io.File, take: com.pocketstudio.model.PendingTake): Project {
+        val punch = take.punch ?: return this
+        if (take.spliced != null && audioTracks.any { t -> (listOfNotNull(t.clip) + t.otherTakes).any { it.file == take.spliced } }) return this
+        val voice = passageBase(take) ?: return withTake(take)
+        val samples = java.io.File(folder, "samples")
+        return try {
+            val passage = com.pocketstudio.app.audio.AudioEdits.passage(
+                com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, voice.file)), punch,
+                com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, take.file)), take.start, take.bpm,
+            ) ?: return withKeptTake(take)
+            val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
+            com.pocketstudio.app.audio.FloatWav.write(java.io.File(samples, file), passage.pcm)
+            PendingTakes.write(folder, take.copy(spliced = file))
+            withPassage(take, voice, file, passage.pcm.seconds, passage.leadSeconds)
+        } catch (e: Throwable) {
+            // Out of memory included: the opening goes on, the voice whole and the passage beside it.
+            AppLog.add("Prise en attente : passage gardé à part (${e.message})")
+            withKeptTake(take)
+        }
+    }
+
+    /**
      * A Live take the app could not finish (closed or killed while it recorded) written into the
      * song as it was played up to there, saved, then forgotten; the project as loaded when it is
      * another project's, already in the song ([Project.liveTake]: a journal left by a kill after
@@ -97,14 +129,17 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         // After the writes of the screen that closed (the writer keeps their order).
         val journal = journals.read(id) ?: return loaded
         if (journal.projectId != id) return loaded  // another project's: when it opens
-        val written = loaded.writeJournal(journal, id)
+        val taken = loaded.writeJournal(journal, id)
+        var padsLost: String? = null
+        val written = if (taken.parts == 0) taken
+        else taken.copy(project = withJournalPads(taken.project, journal, if (journal.append) loaded.song.sumOf { loaded.partSteps(it) } else 0) { padsLost = it })
         return try {
             if (written.parts > 0) store.save(id, written.project)
             // Only once the song holding it is on disk (a kill before: written at the next opening).
             journals.drop(id, journal.takeId.ifEmpty { null })
             if (written.parts > 0) {
                 AppLog.add("Prise Live récupérée : ${written.parts} parties")
-                notice = com.pocketstudio.model.i18n.trCount(written.parts, "Ta prise Live a été gardée : elle est dans le morceau (1 partie).", "Ta prise Live a été gardée : elle est dans le morceau (%d parties).")
+                notice = com.pocketstudio.model.i18n.trCount(written.parts, "Ta prise Live a été gardée : elle est dans le morceau (1 partie).", "Ta prise Live a été gardée : elle est dans le morceau (%d parties).") + (padsLost?.let { " $it" } ?: "")
                 written.project
             } else {
                 if (written.already) AppLog.add("Prise Live déjà dans le morceau : journal effacé")
@@ -115,7 +150,41 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
             loaded
         }
     }
+
+    /**
+     * C18-live-04: [p] with the live pads of the take of [journal], bounced as ■ Fin does it, on their track
+     * from song step [songStart]; as it is when they cannot be written ([lost] says it: never in silence).
+     */
+    private fun withJournalPads(p: Project, journal: com.pocketstudio.model.TakeJournal, songStart: Int, lost: (String) -> Unit): Project {
+        val pads = journal.pads?.takeIf { it.spans.isNotEmpty() } ?: return p
+        if (p.audioTracks.size >= com.pocketstudio.model.AudioTrack.MAX) {
+            lost(tr("Les pistes audio sont toutes prises : les pads live de cette prise n'ont pas été gardés."))
+            return p
+        }
+        return try {
+            val samples = java.io.File(store.folder(id), "samples")
+            val clips = pads.clipList()
+            val sounds = padSoundsOf(pads.pads, clips) { com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, it)) }
+            if (sounds.isEmpty()) throw java.io.IOException("sounds of the pads not found")
+            // Null: nothing to hear (a pad struck on the take's very end).
+            val pcm = com.pocketstudio.app.audio.PadBounce.render(pads.spans.map { it.span() }, clips, sounds, pads.start, pads.end, pads.bpm) ?: return p
+            val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
+            com.pocketstudio.app.audio.FloatWav.write(java.io.File(samples, file), pcm)
+            p.withPadsTrack(file, pcm.seconds, songStart, pads) ?: p
+        } catch (e: Throwable) {
+            // Out of memory included: the take itself is kept.
+            AppLog.add("Prise Live : pads non écrits (${e.message ?: e.javaClass.simpleName})")
+            lost(tr("Les pads live de cette prise n'ont pas pu être écrits."))
+            p
+        }
+    }
 }
+
+/** The sounds of [pads] ([clips] by pad) as the engine plays them (Pad Live B2: pitch, reverse, attack); one that cannot be read is left out. Blocking. */
+internal fun padSoundsOf(pads: List<Int>, clips: List<com.pocketstudio.model.LiveClip?>, read: (String) -> com.pocketstudio.app.audio.Pcm): Map<Int, com.pocketstudio.app.audio.Pcm> =
+    pads.distinct().mapNotNull { pad ->
+        clips.getOrNull(pad)?.let { c -> runCatching { pad to com.pocketstudio.app.padlive.PadSound.shaped(read(c.file), c) }.getOrNull() }
+    }.toMap()
 
 /**
  * The project read before the screens exist (audit 14/15/16: reading it in the ViewModel's

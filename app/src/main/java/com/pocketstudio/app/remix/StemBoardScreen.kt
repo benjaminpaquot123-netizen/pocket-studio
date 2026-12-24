@@ -52,6 +52,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -100,6 +101,7 @@ import com.pocketstudio.ui.rememberScrollHint
 import com.pocketstudio.ui.scrollHintItem
 import kotlinx.coroutines.Dispatchers
 import kotlin.coroutines.CoroutineContext
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -177,6 +179,13 @@ fun StemBoard(
     val grid = remember(ui.bpm, ui.firstBeat) { BeatGrid.of(ui.bpm, ui.firstBeat, BOARD_RATE) }
     // What plays and what the actions said: read while drawing (the play head) or in the bar only.
     val work = actions.state.collectAsState()
+    // C18-remix-70: « Arrêter » is the chosen stretch's; that one gone or moved, what plays has no stop left: it stops.
+    LaunchedEffect(ui.setId, actions, state) {
+        snapshotFlow { state.selection(ui.setId) }.collect { sel ->
+            val on = work.value.playing
+            if (on != null && !on.sameStretch(sel)) actions.stop()
+        }
+    }
     PadPickHost(work.value, actions)
     val song = (ui.songFrame ?: StemBoardState.NO_SONG).collectAsState()
     // Cards stay open here: the board's panels have no title to fold.
@@ -198,6 +207,7 @@ fun StemBoard(
                                     levels = levels,
                                     grid = grid,
                                     work = work,
+                                    cut = router(actions)?.stemCut(ui.setId, i) == true,
                                     modifier = Modifier.fillMaxWidth().weight(1f).heightIn(min = 48.dp),
                                 )
                             }
@@ -208,14 +218,13 @@ fun StemBoard(
             // T12-51, T12-57: the answer's text never takes more than this; a longer one scrolls in itself.
             val answerRoom = maxHeight * 0.4f
             if (maxWidth > maxHeight && maxWidth >= 600.dp) {
-                // Lying down: the curves keep the whole height, the actions go on the side.
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        BoardHeader(ui, state, grid, onClose)
-                        board(Modifier.weight(1f).onGloballyPositioned { place.zone = place.at(it) })
-                    }
-                    Column(Modifier.width(320.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                // Lying down: the curves keep the height, the actions go on the side. V1-109: the header has the whole
+                // width, its title and the song's name are read whole beside its buttons.
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BoardHeader(ui, state, grid, onClose)
+                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        board(Modifier.weight(1f).fillMaxHeight().onGloballyPositioned { place.zone = place.at(it) })
+                        Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState())) {
                             BoardActionsBar(ui, state, actions, work, null, onCut) {}
                         }
                     }
@@ -258,6 +267,12 @@ fun StemBoard(
     }
 }
 
+private fun StemSelection.sameStretch(other: StemSelection?): Boolean =
+    other != null && setId == other.setId && stem == other.stem && startFrame == other.startFrame && endFrame == other.endFrame
+
+/** The project's own board behind [beforePlay]'s wrappers (null: a stand-in, that knows no mix). */
+private tailrec fun router(actions: StemBoardActions): StemBoardRouter? = if (actions is PlayFirst) router(actions.base) else actions as? StemBoardRouter
+
 /** V1-077: where the board's answer is laid, over the curves: the actions never move and are never under it. */
 private class AnswerPlace {
     class Spot(val top: Int, val bottom: Int, val fromTop: Boolean)
@@ -297,15 +312,24 @@ internal fun stemColor(stem: String): Color = when (stem) {
 }
 
 @Composable
-private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit) {
+private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit) = Column {
+    val details = listOfNotNull(ui.name, ui.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }).joinToString(" · ")
+    val small = MaterialTheme.typography.bodySmall
+    // V1-109, V1-202: the song's name whole: under the title while it holds there on one line, else on its own, full width.
+    var width by remember { mutableIntStateOf(0) }
+    val measurer = rememberTextMeasurer()
+    val beside = remember(details, small, width, measurer) { width == 0 || measurer.measure(details, small, softWrap = false, maxLines = 1).size.width <= width }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         IconButton(onClick = onClose, modifier = Modifier.testTag("board_close")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
         }
-        Column(Modifier.weight(1f)) {
-            Text(tr("Tableau des pistes"), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            val details = listOfNotNull(ui.name, ui.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }).joinToString(" · ")
-            Text(details, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Column(Modifier.weight(1f).onSizeChanged { width = it.width }) {
+            val title = MaterialTheme.typography.titleMedium
+            Text(
+                tr("Tableau des pistes"), style = title, maxLines = 3, overflow = TextOverflow.Ellipsis,
+                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, title.fontSize),
+            )
+            if (beside) Text(details, style = small, color = Neon.TextSecondary)
         }
         TextButton(onClick = state::fit, enabled = state.zoomedIn, modifier = Modifier.testTag("board_fit")) { Text(tr("Tout voir")) }
         FilterChip(
@@ -317,6 +341,7 @@ private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, 
             modifier = Modifier.testTag("board_magnet"),
         )
     }
+    if (!beside) Text(details, style = small, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 12.dp))
 }
 
 /** Bar numbers and beat ticks (seconds when the tempo is unknown); sliding it scrolls, pinching it zooms. */
@@ -445,8 +470,11 @@ private fun BoardTrack(
     levels: BoardPeaks,
     grid: BeatGrid?,
     work: State<StemBoardState>,
+    /** V1-226: silent in the mix (« Couper »): greyed, and said. */
+    cut: Boolean,
     modifier: Modifier,
 ) {
+    val curve = if (cut) Neon.TextSecondary.copy(alpha = 0.45f) else color
     val songHead = LocalBoardSongFrame.current
     val lane = Neon.SurfaceHigh.copy(alpha = 0.55f)
     val line = Neon.Outline
@@ -470,7 +498,7 @@ private fun BoardTrack(
                     val columns = (size.width / column).toInt() + 2
                     val heights = FloatArray(columns)
                     val path = Path()
-                    val mountains = Brush.verticalGradient(0f to color, 0.5f to color.copy(alpha = 0.28f), 1f to color)
+                    val mountains = Brush.verticalGradient(0f to curve, 0.5f to curve.copy(alpha = curve.alpha * 0.28f), 1f to curve)
                     val veil = Brush.verticalGradient(listOf(accent.copy(alpha = 0.30f), accent.copy(alpha = 0.16f)))
                     val corner = CornerRadius(10.dp.toPx())
                     val margin = 6.dp.toPx()
@@ -539,7 +567,7 @@ private fun BoardTrack(
                             path.close()
                             drawPath(path, mountains)
                         } else {
-                            drawLine(color.copy(alpha = 0.4f), Offset(0f, mid), Offset(size.width, mid), strokeWidth = 1f)
+                            drawLine(curve.copy(alpha = 0.4f), Offset(0f, mid), Offset(size.width, mid), strokeWidth = 1f)
                         }
                         // The edges and their two handles, lit.
                         if (selected) {
@@ -551,33 +579,39 @@ private fun BoardTrack(
                     }
                 },
         )
+        // V1-149: what loads is said beside the name, never over it.
         Row(
-            Modifier.padding(start = 8.dp, top = 6.dp)
-                .background(Neon.Surface.copy(alpha = 0.72f), RoundedCornerShape(8.dp))
-                .padding(horizontal = 8.dp, vertical = 2.dp),
+            Modifier.padding(start = 8.dp, top = 6.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Box(Modifier.size(8.dp).background(color, CircleShape))
-            Text(label, style = MaterialTheme.typography.labelLarge, color = Neon.TextPrimary)
-        }
-        if (levels.ready <= stem) {
-            Text(
-                tr("Chargement des courbes…"),
-                style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
-                modifier = Modifier.align(Alignment.Center),
-            )
+            Row(
+                Modifier.background(Neon.Surface.copy(alpha = 0.72f), RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Box(Modifier.size(8.dp).background(curve, CircleShape))
+                Text(label, style = MaterialTheme.typography.labelLarge, color = if (cut) Neon.TextSecondary else Neon.TextPrimary)
+                if (cut) Text(tr("coupée"), style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary, modifier = Modifier.testTag("board_cut_$stem"))
+            }
+            if (levels.ready <= stem) {
+                val small = MaterialTheme.typography.bodySmall
+                Text(
+                    tr("Chargement des courbes…"), style = small, color = Neon.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    autoSize = com.pocketstudio.ui.WholeWordsAutoSize(9.sp, small.fontSize), modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }
 
 /** What the finger is doing, decided from its first moves. */
-private enum class Gesture { Tap, Slide, TwoFingers, LongPress }
+private enum class Gesture { Tap, Slide, Page, TwoFingers, LongPress }
 
 /**
  * The board's gestures. On a curve ([stem] >= 0): sliding chooses a stretch (or moves the handle
- * under the finger), a touch clears it, a long press then a slide scrolls. On the ruler ([stem]
- * -1): sliding scrolls. Two fingers anywhere: pinch to zoom, move to scroll.
+ * under the finger), a touch clears it, a long press then a slide scrolls; sliding up or down is
+ * the page's, that scrolls (C18-remix-163). On the ruler ([stem] -1): sliding scrolls. Two fingers anywhere: pinch to zoom, move to scroll.
  */
 private fun Modifier.boardGestures(state: StemBoardView, stem: Int, snap: () -> BeatGrid?, onLongPress: () -> Unit): Modifier =
     pointerInput(state, stem) {
@@ -595,7 +629,11 @@ private fun Modifier.boardGestures(state: StemBoardView, stem: Int, snap: () -> 
                     g = when {
                         e.changes.count { it.pressed } > 1 -> Gesture.TwoFingers
                         c == null || !c.pressed -> Gesture.Tap
-                        (c.position - down.position).getDistance() > slop -> Gesture.Slide
+                        (c.position - down.position).getDistance() > slop -> {
+                            val moved = c.position - down.position
+                            // Left unconsumed, the page scrolls; sideways it is ours, the page never takes it.
+                            if (stem >= 0 && abs(moved.y) > abs(moved.x)) Gesture.Page else Gesture.Slide.also { c.consume() }
+                        }
                         else -> null
                     }
                 }
@@ -603,6 +641,7 @@ private fun Modifier.boardGestures(state: StemBoardView, stem: Int, snap: () -> 
             } ?: Gesture.LongPress
             when {
                 gesture == Gesture.TwoFingers -> transform(state)
+                gesture == Gesture.Page -> Unit
                 gesture == Gesture.Tap -> if (stem >= 0 && edge == 0) state.clearSelection()
                 stem < 0 || (gesture == Gesture.LongPress && edge == 0) -> {
                     if (gesture == Gesture.LongPress) onLongPress()
@@ -611,39 +650,49 @@ private fun Modifier.boardGestures(state: StemBoardView, stem: Int, snap: () -> 
                 edge != 0 -> {
                     val from = state.selStart
                     val to = state.selEnd
-                    follow(state, down.id, lastX) { x ->
+                    // C18-remix-175: a finger held still beside the handle has not moved it.
+                    val still = if (gesture == Gesture.LongPress) slop else 0f
+                    val done = follow(down.id, lastX, down.position.x, still) { x ->
                         val r = BoardSelect.moveEdge(from, to, edge, state.frameAt(x), snap(), state.frames)
                         state.select(stem, r.first, r.last + 1)
+                    }
+                    // C18-remix-164: a second finger came: it was a pinch, the handle goes back.
+                    if (!done) {
+                        state.select(stem, from, to)
+                        transform(state)
                     }
                 }
                 else -> {
                     val anchor = state.frameAt(down.position.x)
                     val before = Triple(state.selStem, state.selStart, state.selEnd)
-                    val done = follow(state, down.id, lastX) { x ->
+                    val done = follow(down.id, lastX, down.position.x, 0f) { x ->
                         val r = BoardSelect.drag(anchor, state.frameAt(x), snap(), state.frames)
                         state.select(stem, r.first, r.last + 1)
                     }
                     // A second finger came: it was a pinch, not a selection.
                     if (!done) {
                         if (before.first >= 0) state.select(before.first, before.second, before.third) else state.clearSelection()
+                        transform(state)
                     }
                 }
             }
         }
     }
 
-/** Calls [move] with each position of pointer [id] (first with [x]) until it lifts (true) or a second finger comes (false, then pinches). */
-private suspend fun AwaitPointerEventScope.follow(state: StemBoardView, id: PointerId, x: Float, move: (Float) -> Unit): Boolean {
-    move(x)
+/**
+ * Calls [move] with each position of pointer [id] (first with [x], or once it is [still] px away from [from]) until it
+ * lifts (true) or a second finger comes (false).
+ */
+private suspend fun AwaitPointerEventScope.follow(id: PointerId, x: Float, from: Float, still: Float, move: (Float) -> Unit): Boolean {
+    var moving = still <= 0f
+    if (moving) move(x)
     while (true) {
         val e = awaitPointerEvent()
-        if (e.changes.count { it.pressed } > 1) {
-            transform(state)
-            return false
-        }
+        if (e.changes.count { it.pressed } > 1) return false
         val c = e.changes.firstOrNull { it.id == id } ?: return true
         if (!c.pressed) return true
-        if (c.positionChanged()) move(c.position.x)
+        if (!moving && abs(c.position.x - from) > still) moving = true
+        if (moving && c.positionChanged()) move(c.position.x)
         c.consume()
     }
 }
@@ -703,11 +752,11 @@ private fun BoardActionsBar(
                 )
             }
         } else {
-            val listening = playing?.let { it.stem == sel.stem && it.startFrame == sel.startFrame && it.endFrame == sel.endFrame } == true
+            val listening = playing?.sameStretch(sel) == true
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     "${StemStore.label(Demucs.STEMS[sel.stem])} · ${boardClock(sel.startFrame)} → ${boardClock(sel.endFrame)}",
-                    style = MonoStyle, color = Neon.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    style = MonoStyle, color = Neon.TextPrimary,
                     modifier = Modifier.weight(1f).testTag("board_selection"),
                 )
                 Button(

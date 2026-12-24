@@ -1,1 +1,12 @@
-{}
+{
+  "Trop long pour un instrument : %d secondes au plus. Choisis un bout plus court.": "Bir enstrüman için fazla uzun: en fazla %d saniye. Daha kısa bir parça seç.",
+  "Trop long pour ta bibliothèque : %d secondes au plus. Choisis un bout plus court.": "Kütüphanen için fazla uzun: en fazla %d saniye. Daha kısa bir parça seç.",
+  "Trop long pour une case du Live : %d secondes au plus. Choisis un bout plus court.": "Bir canlı kutusu için fazla uzun: en fazla %d saniye. Daha kısa bir parça seç.",
+  "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "Pad %1$s artık “%2$s” içeriyor: değiştirilmedi.",
+  "Mis à jour : pad %s.": "Pad %s güncel.",
+  "Ancien son gardé : pad %s.": "Eski ses korundu: pad %s.",
+  "Annulé : les %d bouts sont retirés.": "Geri alındı: %d parça çıkarıldı.",
+  "1 phrase plus courte est restée de côté.": "Daha kısa 1 cümle dışarıda kaldı.",
+  "%d phrases plus courtes sont restées de côté.": "Daha kısa %d cümle dışarıda kaldı.",
+  "Pad %s": "Pad %s"
+}

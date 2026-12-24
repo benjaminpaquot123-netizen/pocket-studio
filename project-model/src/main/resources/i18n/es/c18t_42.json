@@ -1,1 +1,12 @@
-{}
+{
+  "Trop long pour un instrument : %d secondes au plus. Choisis un bout plus court.": "Demasiado largo para un instrumento: %d segundos como máximo. Elige un trozo más corto.",
+  "Trop long pour ta bibliothèque : %d secondes au plus. Choisis un bout plus court.": "Demasiado largo para tu biblioteca: %d segundos como máximo. Elige un trozo más corto.",
+  "Trop long pour une case du Live : %d secondes au plus. Choisis un bout plus court.": "Demasiado largo para una casilla del Live: %d segundos como máximo. Elige un trozo más corto.",
+  "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "El pad %1$s tiene ahora “%2$s”: no se reemplaza.",
+  "Mis à jour : pad %s.": "El pad %s está al día.",
+  "Ancien son gardé : pad %s.": "Sonido anterior conservado: pad %s.",
+  "Annulé : les %d bouts sont retirés.": "Deshecho: los %d trozos se han quitado.",
+  "1 phrase plus courte est restée de côté.": "1 frase más corta se ha quedado fuera.",
+  "%d phrases plus courtes sont restées de côté.": "%d frases más cortas se han quedado fuera.",
+  "Pad %s": "Pad %s"
+}

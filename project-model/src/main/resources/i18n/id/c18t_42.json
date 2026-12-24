@@ -1,1 +1,12 @@
-{}
+{
+  "Trop long pour un instrument : %d secondes au plus. Choisis un bout plus court.": "Terlalu panjang untuk instrumen: paling lama %d detik. Pilih potongan yang lebih pendek.",
+  "Trop long pour ta bibliothèque : %d secondes au plus. Choisis un bout plus court.": "Terlalu panjang untuk pustakamu: paling lama %d detik. Pilih potongan yang lebih pendek.",
+  "Trop long pour une case du Live : %d secondes au plus. Choisis un bout plus court.": "Terlalu panjang untuk kotak Live: paling lama %d detik. Pilih potongan yang lebih pendek.",
+  "Le pad %1$s tient maintenant « %2$s » : il n'est pas remplacé.": "Pad %1$s sekarang berisi “%2$s”: tidak diganti.",
+  "Mis à jour : pad %s.": "Pad %s sudah diperbarui.",
+  "Ancien son gardé : pad %s.": "Suara lama dipertahankan: pad %s.",
+  "Annulé : les %d bouts sont retirés.": "Dibatalkan: %d potongan dikeluarkan.",
+  "1 phrase plus courte est restée de côté.": "1 frasa yang lebih pendek tidak dipakai.",
+  "%d phrases plus courtes sont restées de côté.": "%d frasa yang lebih pendek tidak dipakai.",
+  "Pad %s": "Pad %s"
+}

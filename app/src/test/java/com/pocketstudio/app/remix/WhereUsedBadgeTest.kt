@@ -89,7 +89,7 @@ class WhereUsedBadgeTest {
         board.store.use("a", second.stem, second.start, second.end, PieceUse(PieceUse.TRACK))
         val set = WorkshopTestKit.song(tmp.newFolder("stems"), "a", "Chanson A")
         compose.setContent { PocketStudioTheme { WorkshopScreen(board, listOf(set), onClose = {}) } }
-        compose.onNodeWithTag("workshop_badge_${first.id}", useUnmergedTree = true).performScrollTo().assertTextEquals("Live · Refrain · Pad 5")
+        compose.onNodeWithTag("workshop_badge_${first.id}", useUnmergedTree = true).performScrollTo().assertTextEquals("Live · Refrain · Pad 5 du Live")
         // A track put with no song made: « Morceau ».
         compose.onNodeWithTag("workshop_badge_${second.id}", useUnmergedTree = true).performScrollTo().assertTextEquals("Morceau")
         compose.onNodeWithTag("workshop_badge_${third.id}", useUnmergedTree = true).assertDoesNotExist()

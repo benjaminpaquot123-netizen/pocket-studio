@@ -69,7 +69,9 @@ class C18t42LisibleTest {
         val out = mutableListOf<TextLayoutResult>()
         fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(out)
         val r = out.single()
-        assertFalse("$what is cut", r.hasVisualOverflow || (0 until r.lineCount).any(r::isLineEllipsized))
+// Not hasVisualOverflow: it says « true » of a short name whose paragraph was laid in a wider room.
+        val wide = (0 until r.lineCount).any { r.getLineRight(it) > r.size.width + 1f }
+        assertFalse("$what is cut", wide || r.didOverflowHeight || (0 until r.lineCount).any(r::isLineEllipsized))
     }
 
     @Test

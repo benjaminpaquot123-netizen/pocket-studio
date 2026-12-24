@@ -149,6 +149,7 @@ import com.pocketstudio.model.channelOfKey
 import com.pocketstudio.model.Remix
 import com.pocketstudio.model.piecesOf
 import com.pocketstudio.model.pieceAt
+import com.pocketstudio.model.remixSecondsPerStep
 import com.pocketstudio.model.remixTimeAtStep
 import com.pocketstudio.model.clipPreviewInSteps
 import com.pocketstudio.model.i18n.tr
@@ -1551,6 +1552,8 @@ private fun TimelineGrid(
                     if (spans01 != null) {
                         // An audio track: the part's slot pale, each stretch where its take is heard as a clip with its waveform.
                         drawRoundRect(color.copy(alpha = 0.07f), Offset(cl, top), Size(cw, h), radius)
+                        val clip = p.audioTracks.firstOrNull { SongPart.audio(it.id) == row.key }?.clip
+                        val carried = part.fromBars(row.key) * p.stepsPerBar
                         spans01.forEach { r ->
                             val a = cl + cw * r.start
                             val b = cl + cw * r.endInclusive
@@ -1563,7 +1566,8 @@ private fun TimelineGrid(
                             val bodyH = h - strip
                             if (peaks != null && peaks.isNotEmpty() && row.takeSteps > 0) {
                                 // The take from where this stretch starts in it.
-                                val from = if (row.takeStart >= 0) sp.start + r.start * sp.steps - row.takeStart else 0f
+                                val from = if (row.takeStart >= 0) sp.start + r.start * sp.steps - row.takeStart
+                                else (clip?.playedBefore(carried + Math.round(r.start * sp.steps)) ?: 0).toFloat()
                                 drawWave(peaks, row.takeSteps, from, a, bw, stepPx, bodyTop, bodyH, w, ink)
                             } else {
                                 drawRect(ink.copy(alpha = 0.35f), Offset(maxOf(a, 0f), bodyTop + bodyH * 0.42f), Size((minOf(b, w) - maxOf(a, 0f)).coerceAtLeast(0f), bodyH * 0.16f))
@@ -1965,7 +1969,8 @@ private fun StemEditItems(p: Project, stem: Int, step: Int, actions: TimelineAct
         )
         DropdownMenuItem(
             text = { Text(tr("Déplacer ce bout d'une mesure plus tôt")) }, leadingIcon = { Icon(Icons.Filled.Remove, null) },
-            enabled = piece.at > 0.0,
+            // C18-rythme-200: only by a whole bar.
+            enabled = piece.at + 1e-6 >= p.stepsPerBar * p.remixSecondsPerStep(),
             onClick = { close(); actions.moveStemPiece(stem, step, -1) }, modifier = Modifier.testTag("tl_stem_earlier"),
         )
         DropdownMenuItem(

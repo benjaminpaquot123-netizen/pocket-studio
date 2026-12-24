@@ -100,11 +100,11 @@ internal fun SampledPanel(ui: InstrumentUi, glides: MutableMap<String, Float> = 
         Text(tr("Note d'origine"), style = MaterialTheme.typography.bodyMedium)
         HelpDot(Glossary.ROOT_NOTE)
         Box(Modifier.weight(1f))
-        IconButton(onClick = { ui.editSampled(null) { it.copy(root = (it.root - 1f).coerceAtLeast(0f)) } }, modifier = Modifier.testTag("root_down")) {
+        IconButton(onClick = { ui.editSampled(null) { it.copy(root = (it.root - 1f).coerceAtLeast(0f), fittedFrom = null) } }, modifier = Modifier.testTag("root_down")) {
             Icon(Icons.Filled.Remove, contentDescription = tr("Un demi-ton plus bas"))
         }
         Text(RootNote.name(s.root, com.pocketstudio.app.settings.englishNotes()), style = MonoStyle, color = Neon.Cyan, modifier = Modifier.testTag("root_note"))
-        IconButton(onClick = { ui.editSampled(null) { it.copy(root = (it.root + 1f).coerceAtMost(127f)) } }, modifier = Modifier.testTag("root_up")) {
+        IconButton(onClick = { ui.editSampled(null) { it.copy(root = (it.root + 1f).coerceAtMost(127f), fittedFrom = null) } }, modifier = Modifier.testTag("root_up")) {
             Icon(Icons.Filled.Add, contentDescription = tr("Un demi-ton plus haut"))
         }
     }

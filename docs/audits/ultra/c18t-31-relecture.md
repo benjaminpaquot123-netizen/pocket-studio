@@ -1,6 +1,20 @@
-# Relecture C18T-31
+# Relecture neuve : lot C18T-31
 
-relu : 3382773d97b933bd3ab8ad2aef1f7d0e0b588a9e
+relu : 32d6c473cc88d7ea8c9c797dd7017f6c0697e374
+
+## Relecture à la porte du paquet 50
+
+- Lu : fusion `32d6c473cc` (lot `babf63f869` + paquet `47eb06370f`) et code propre du lot (`9e356186d2..babf63f869`). Lecture seule, aucun test joué.
+- Fusion refaite : un seul conflit, `PadLiveScreen.kt`. `SOUNDS_LAND_MS` puis `padWithRoom`, une fois chacun, dans l'ordre du paquet. Rien d'autre n'a bougé.
+- Textes : 14 langues valides, aucune phrase perdue, 91 zones une fois chacune. Aucun secret, son ni lien symbolique vu dans les ajouts.
+- Code propre du lot (effets tenus, montée, annulation du pack et de la prise, ligne des deux prises) : rien de bloquant ni de grave trouvé.
+- À régler avant la CI : `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` est encore là. Il exige que la ligne des deux prises soit absente en 360 x 780 à 130 %, ce que ce lot corrige. Le rapport du lot le dit rouge.
+- Son retrait n'est que dans le lot 26. Il faut le retirer avec le 31 (ligne datée citant l'ancien texte) ou entrer le 26 dans le même paquet.
+- Le lot ne repose pas que sur le 13 : il porte aussi le lot 20 (`17e78667a8`), absent du paquet. Entrer le 31 fait entrer le 20. Le code du 20 n'a pas bougé depuis (docs seules), mais il n'est relu ici qu'en partie.
+- Détails : mots de coin jusqu'à 5,5 sp ; « Lâche : tout revient » affiché aussi avec TalkBack.
+
+## Relecture d'avant l'absorption
+relu alors sur ebc59e9cbbcd428ca91b6a5f2a0ed0fa090c118b
 
 ## Méthode
 
@@ -71,5 +85,9 @@ Non vérifié :
 - les captures d'écran ;
 - un vrai téléphone : toucher à deux doigts, TalkBack réel, arabe réel ;
 - l'arrêt réel du son de « Montée » par le moteur à ■ (seule la jauge a été lue).
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 3382773d97 à ebc59e9cbb. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-31-rapport.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

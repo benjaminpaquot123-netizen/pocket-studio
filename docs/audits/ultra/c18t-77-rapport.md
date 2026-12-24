@@ -61,7 +61,7 @@ Sur `973e9a44`, avant les trois commits suivants : 21 classes anciennes des écr
 - Aucun ancien test n'a dû être changé.
 
 Après la fusion de `eq/c18t-n2` (9b5d195f29) demandée par le chef, tête `f9f3fa51` : sans conflit ; elle ajoute cinq fichiers d'appli et du modèle des lots 11 et 15, aucun de ce lot.
-- `*C18t77*`, `*C18tN2*`, `*C18t43*`, `*C18t57a*`, `*C18t11*`, `*C18t15*` et neuf anciennes classes ou familles voisines : 0 rouge.
+- `*C18t77*`, `*C18tN2*`, `*C18t43*`, `*C18t57a*`, `*C18t11*`, `*C18t15*` et huit anciennes classes ou familles voisines : 0 rouge.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, VERT, même rouge hérité.
 - Self-test : pas rejoué après cette fusion.
 

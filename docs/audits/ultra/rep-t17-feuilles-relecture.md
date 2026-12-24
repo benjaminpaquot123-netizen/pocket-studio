@@ -1,6 +1,6 @@
 # Relecture neuve du lot REP-T17-FEUILLES
 
-relu : 15049eaf00254c59f155a0b19273f876e5388a25
+relu : 8d6682110b8978c3b139428315d0ed4a11a2fcd0
 
 Relecteur neuf, en lecture seule, sans lancer de test. Après ce commit : seulement des fichiers de `docs/`.
 Une première relecture, par un autre relecteur sur `2f0bf4f8`, avait trouvé 1 grave (T17-91 : prise arrêtée par ■, rien n'est dit) ; corrigé dans le commit relu ici.
@@ -25,5 +25,16 @@ Une première relecture, par un autre relecteur sur `2f0bf4f8`, avait trouvé 1 
 - T17-154 : non vérifiable par lecture ; aucun code changé, le test est là.
 
 Non vérifié : les résultats de test, le rendu réel à l'écran, la conformité à `docs/DESIGN.md`, la rencontre avec `eq/rep-v1-graves` dans `Scenes.kt`.
+
+## Mise à jour du 2026-12-23, par un autre relecteur neuf
+
+Depuis `15049eaf` : aucun code, aucun test, aucune décision changés. `514790a8` pose le rapport, neuf ; `8d668211` pose cette relecture.
+
+- Rapport comparé au code : défauts, limites, essai retiré de T17-118, « Non pris » et décisions disent vrai. Les têtes fusionnées sont les bonnes.
+- 10 tests d'origine et 10 ajoutés, tous en `@Test` sans `@Ignore` ; chaque « chemin: » existe (`rapport-zone.py` accepte le rapport).
+- Recompté par script : 13 clés orphelines, aucune du lot. Les trois cas sautés sont ceux annoncés dans `scripts/ci/shards.py`.
+- « fichiers: » : complète pour le code, les tests et les langues. Les trois fichiers de `docs/` du lot n'y sont pas ; le pré-vol ne les demande pas.
+- Non vérifié, aucun test lancé : les résultats annoncés. Les rouges d'avant ne se voient dans un commit « rouge » à part que pour les 10 tests d'origine et les trois de T17-91 ; les autres tests ajoutés sont entrés avec leur correction.
+- Mineur : la ligne « tests: » joue `RepT17RetourRougesTest`, dont T17-59 rougit par moments (mesuré dans le rapport de REP-T17-ANNULER). Ce rapport dit « aucun rouge » sans prévenir de ce rouge hérité.
 
 Verdict : 0 bloquant, 0 grave

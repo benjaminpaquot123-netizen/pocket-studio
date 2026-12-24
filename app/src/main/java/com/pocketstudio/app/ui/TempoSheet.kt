@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -51,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -58,6 +60,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.Project
@@ -307,7 +310,8 @@ private fun TempoRest(tempoBpm: Double, draft: TempoDraft, typed: (TempoDraft) -
     // The keypad: 1 to 9, then erase, 0, OK.
     val keypad: @Composable (Modifier) -> Unit = { m ->
         val keyHeight = if (lying || shortScreen()) 48.dp else 52.dp
-        Column(m, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        // V1-224: a keypad reads 1 2 3 from left to right in Arabic too, as the phone's own.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) { Column(m, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9)).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     row.forEach { d -> Key("$d", "tempo_key_$d", Modifier.weight(1f), keyHeight) { typed(draft.type(d)) } }
@@ -321,7 +325,7 @@ private fun TempoRest(tempoBpm: Double, draft: TempoDraft, typed: (TempoDraft) -
                     close()
                 }
             }
-        }
+        } }
     }
     // Tap on the beat: from the second tap the tempo follows (the sheet stays open).
     val tap: @Composable () -> Unit = {

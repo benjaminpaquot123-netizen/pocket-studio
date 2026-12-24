@@ -160,9 +160,10 @@ void testCarriedThrowFollowsTheTempo() {
 
 /**
  * The effects alone, a tone through them, steps of 6000 frames. [ev]: frame, parameter, value.
+ * [again]: the frame where play is given again (the steps start over), -1 for never.
  */
 struct FxEvent { int at; int param; float value; };
-std::vector<float> throughFx(const std::vector<FxEvent>& ev, int frames, float hz) {
+std::vector<float> throughFx(const std::vector<FxEvent>& ev, int frames, float hz, int again = -1) {
     constexpr int step = 6000, block = 100;
     ps::PerformanceFx fx;
     fx.prepare(kRate);
@@ -175,7 +176,7 @@ std::vector<float> throughFx(const std::vector<FxEvent>& ev, int frames, float h
         for (const auto& e : ev) {
             if (e.at == pos) fx.setParam(e.param, e.value);
         }
-        if (pos % step == 0) fx.onStep(0, pos / step, 16);
+        if (pos % step == 0) fx.onStep(0, (again >= 0 && pos >= again ? pos - again : pos) / step, 16);
         fx.process(l.data() + pos, r.data() + pos, block);
     }
     return l;
@@ -191,6 +192,20 @@ void testBrakeOnTheGridIsNotALineLate() {
     for (size_t i = 97000; i < 100000; ++i) after = std::max(after, std::fabs(l[i]));
     std::printf("  a beat after the line, the tape at rest: %.4f\n", after);
     CHECK(after < 0.02f);
+}
+
+/** Play given again while an effect let go plays its end (echo, brake, spin): the music comes back, not minutes later. */
+void testMusicComesBackAfterPlayGivenAgain() {
+    using P = ps::PerformanceFx;
+    for (const float mode : {0.3f, 0.6f, 0.9f}) {
+        for (const int again : {-1, 246000}) {
+            const auto l = throughFx({{0, P::ReleaseMode, mode}, {216000, P::Repeat, 1.0f}, {240000, P::Repeat, 0.0f}}, 420000, 220.0f, again);
+            float after = 0.0f;
+            for (size_t i = 400000; i < l.size(); ++i) after = std::max(after, std::fabs(l[i]));
+            std::printf("  end %.1f, play again at %d: level %.4f\n", mode, again, after);
+            CHECK(after > 0.45f);
+        }
+    }
 }
 
 /** « Tout remettre » while the tape is starting up: it fades, it does not click. */
@@ -209,7 +224,7 @@ void testResetWhileTheTapeRestartsDoesNotClick() {
 
 /** The room's noise before the first sound of a real take: its attack is still whole, the take moved within that noise. */
 void testTakeKeepsItsAttackWholeOverRoomNoise() {
-    for (const int gap : {60, 100, 200}) {
+    for (const int gap : {10, 30, 60, 100, 200}) {
         ps::Engine engine(kRate);
         std::vector<float> d(static_cast<size_t>(kRate), 0.4f);
         uint32_t seed = 1;
@@ -245,4 +260,5 @@ void testTakeKeepsItsAttackWholeOverRoomNoise() {
     {"c18tn1_carried_throw_ends_with_the_stop", c18tn1::testCarriedThrowEndsWithTheStop}, \
     {"c18tn1_carried_throw_follows_the_tempo", c18tn1::testCarriedThrowFollowsTheTempo}, \
     {"c18tn1_brake_on_the_grid_is_not_a_line_late", c18tn1::testBrakeOnTheGridIsNotALineLate}, \
+    {"c18tn1_music_comes_back_after_play_given_again", c18tn1::testMusicComesBackAfterPlayGivenAgain}, \
     {"c18tn1_reset_while_the_tape_restarts_does_not_click", c18tn1::testResetWhileTheTapeRestartsDoesNotClick},

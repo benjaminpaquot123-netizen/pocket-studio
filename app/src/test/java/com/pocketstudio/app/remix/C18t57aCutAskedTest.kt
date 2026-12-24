@@ -1,13 +1,18 @@
 package com.pocketstudio.app.remix
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import com.pocketstudio.app.remix.WorkshopTestKit.FRAMES
+import com.pocketstudio.model.AutoCut
 import com.pocketstudio.model.Remix
+import com.pocketstudio.model.SongCuts
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -32,9 +37,9 @@ class C18t57aCutAskedTest {
     private val asked = mutableStateOf<String?>(null)
     private var handled = 0
 
-    private fun open() {
-        val board = WorkshopTestKit.ShelfBoard(tmp.newFolder("shelf"))
-        WorkshopTestKit.seed(board.store, "a", "Chanson A", 3)
+    private fun shelf() = WorkshopTestKit.ShelfBoard(tmp.newFolder("shelf")).also { WorkshopTestKit.seed(it.store, "a", "Chanson A", 3) }
+
+    private fun open(board: StemBoardActions = shelf()) {
         val set = WorkshopTestKit.song(tmp.newFolder("stems"), "a", "Chanson A")
         val ui = StemBoardUi("a", "Chanson A", FRAMES, 120.0, 0.0, peaks, peaksContext = EmptyCoroutineContext)
         compose.setContent {
@@ -70,5 +75,39 @@ class C18t57aCutAskedTest {
         compose.waitForIdle()
         assertTrue("the song's cut is open", there("cut_screen"))
         assertEquals(1, handled)
+    }
+
+    /** The cut left by its « Voir » for the workshop (V1-036), then a cut asked for over it: that way back is forgotten. */
+    @Test
+    fun theWorkshopOpenedLaterDoesNotGiveTheOldCutBack() {
+        val shelf = shelf()
+        val board = object : StemBoardActions by shelf {
+            var kept: SongCuts = shelf.store.cutsOf("a")!!
+            override fun savedCuts(setId: String, frames: Long) = kept
+            override fun saveCuts(cuts: SongCuts) {
+                kept = cuts
+                shelf.store.sync(cuts, "Chanson A", FRAMES)
+            }
+        }
+        CutVisits.keep(board, "a", AutoCut.Phrases, VOCALS_STEM)
+        open(board)
+        compose.onNodeWithTag("remix_cut_thumb").performClick()
+        compose.onNodeWithTag("cut_wave").performTouchInput { click(Offset(width * 0.05f, height * 0.6f)) }
+        compose.onNodeWithTag("cut_here").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("cut_shelved_see").performClick()
+        compose.waitForIdle()
+        assertTrue("the workshop is open over the cut", there("workshop"))
+        asked.value = "a"
+        compose.waitForIdle()
+        assertTrue("the song's cut is open", there("cut_screen"))
+        compose.onNodeWithTag("cut_close").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("workshop_door_a").performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("workshop_back").performClick()
+        compose.waitForIdle()
+        assertTrue("« Retour » of the workshop gives a cut nobody left for it", !there("cut_screen"))
+        assertTrue("the Remix page is back", there("remix_project"))
     }
 }

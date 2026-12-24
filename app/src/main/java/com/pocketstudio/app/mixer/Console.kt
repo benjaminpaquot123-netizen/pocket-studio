@@ -552,6 +552,8 @@ internal fun MoreTracksTab(scroll: androidx.compose.foundation.ScrollState, tag:
 private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (Int) -> String, sounds: Boolean = false, close: () -> Unit) {
     var listed by rememberSaveable { mutableStateOf(sounds) }
     var lane by rememberSaveable { mutableStateOf(0) }
+    // V1-150: « Clap (pad 5) » is « Clap » where the pad's number is already said.
+    val besidePad = { l: Int -> com.pocketstudio.model.DefaultNames.besideItsNumber(padNames(l), l) }
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     // Tour 9 (F025, the same as a strip's sheet): the title stays above what scrolls.
     ScaledBottomSheet(
@@ -585,13 +587,13 @@ private fun PadSheet(channels: List<Channel>, actions: MixerActions, padNames: (
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (l in 0 until com.pocketstudio.model.DrumPattern.PAD_COUNT) {
                     FilterChip(
-                        selected = l == lane, onClick = { lane = l }, label = { Text(tr("Pad %1\$d · %2\$s", l + 1, padNames(l)), maxLines = 1) },
+                        selected = l == lane, onClick = { lane = l }, label = { Text(tr("Pad %1\$d · %2\$s", l + 1, besidePad(l)), maxLines = 1) },
                         colors = pillColors(), modifier = Modifier.testTag("pad_fx_$l"),
                     )
                 }
             }
             val ch = com.pocketstudio.model.Mixer.padChannel(lane)
-            Text(tr("Effets · %s", tr("pad %1\$d (%2\$s)", lane + 1, padNames(lane))), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("pad_sheet_title"))
+            Text(tr("Effets · %s", tr("pad %1\$d (%2\$s)", lane + 1, besidePad(lane))), style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag("pad_sheet_title"))
             androidx.compose.runtime.key(lane) {
                 androidx.compose.runtime.CompositionLocalProvider(LocalFxTrackName provides padNames(lane)) { EffectsBox(ch, channels.getOrElse(ch) { Channel() }, actions) }
             }

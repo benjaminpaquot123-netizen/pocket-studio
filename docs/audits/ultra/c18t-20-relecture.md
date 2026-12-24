@@ -1,6 +1,6 @@
 # Relecture C18T-20
 
-relu : ff4a2f0df1ee469de81c5cfd63b2385d4f6d0085
+relu : 77a094c2ebcef2bba1d69d9d9cec6892f6694dfd
 
 Méthode : lecture du code, des tests et de l'historique. Aucun test ni compilation lancé par le relecteur.
 
@@ -45,5 +45,7 @@ Existait avant le lot, non compté :
 - Deux frappes d'un « Coup » avant sa ligne : le moteur annule, la prise en écrit deux.
 - Les pads d'un contrôleur, hors de l'écran Pad Live, ne coupent pas leur groupe.
 - « Ramener » une version ne ramène pas sa piste de pads.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de ff4a2f0df1 à 77a094c2eb. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-20-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

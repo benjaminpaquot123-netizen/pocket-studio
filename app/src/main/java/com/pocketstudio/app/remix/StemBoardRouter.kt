@@ -400,7 +400,10 @@ class StemBoardRouter(
                 launchWork(tr("%s : mise à jour des pads…", label)) {
                     var bpm = 0.0
                     val pcm = cut(sel, fitted = true) { bpm = it } ?: return@launchWork null
+                    val shelved = pieceOf(sel)?.id
                     for (pad in own) {
+                        // « Annuler » gives the pad this sound back: still the piece's own, it can be updated again.
+                        host.project().live.at(pad)?.let { old -> if (shelved != null) replaced[old.file] = shelved }
                         val name = host.project().live.at(pad)?.name ?: piece ?: StemRouting.nextName(names, french)
                         host.putOnLivePad(pcm, name, pad, bpm, colorOf(sel))
                         putOn(sel, pad)
@@ -409,6 +412,8 @@ class StemBoardRouter(
                     val said = if (own.size == 1) tr("Mis à jour : pad live %d.", own.single() + 1)
                     else tr("Les pads live %s sont à jour.", own.joinToString(", ") { "${it + 1}" })
                     if (kept != null) ask(listOf(sel))
+                    // C18-remix-24: the cut screen offers the update until the pads really play it.
+                    _state.update { it.copy(arrived = Arrival(sel)) }
                     said + cutOnItsPad(pcm, bpm) + if (kept != null) "\n$kept" else ""
                 }
             }
@@ -436,6 +441,15 @@ class StemBoardRouter(
         onLivePads[sel] = pad to host.project().live.at(pad)?.file.orEmpty()
     }
 
+    /** The sounds an update took off the live pads, with the piece they were made of. */
+    private val replaced = HashMap<String, String>()
+
+    /** The file live pad [pad] plays, "" for none. */
+    internal fun livePadFile(pad: Int): String = host.project().live.at(pad)?.file.orEmpty()
+
+    private fun pieceOf(sel: StemSelection) =
+        host.cutShelf()?.pieces(sel.setId, sel.stem)?.firstOrNull { it.start == sel.startFrame && it.end == sel.endFrame }
+
     /** What the shelf keeps of a piece just put on live pad [pad], the sound it holds with it. */
     private fun padUse(pad: Int) =
         com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.PAD, pad = pad).of(host.project().live.at(pad)?.file.orEmpty())
@@ -446,7 +460,8 @@ class StemBoardRouter(
      */
     private fun holds(sel: StemSelection, pad: Int, p: Project): Boolean {
         val clip = p.live.at(pad) ?: return false
-        val piece = host.cutShelf()?.pieces(sel.setId, sel.stem)?.firstOrNull { it.start == sel.startFrame && it.end == sel.endFrame }
+        val piece = pieceOf(sel)
+        if (piece != null && replaced[clip.file] == piece.id) return true
         val file = piece?.padFiles?.get(pad) ?: onLivePads[sel]?.takeIf { it.first == pad }?.second
         if (!file.isNullOrEmpty()) return clip.file == file
         val name = piece?.name?.takeIf { it.isNotBlank() } ?: StemRouting.stemFrench(sel.stem)
@@ -582,7 +597,37 @@ class StemBoardRouter(
     override fun savedCuts(setId: String, frames: Long): com.pocketstudio.model.SongCuts =
         host.project().songCuts.sanitized(setId, frames)
 
-    override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) = host.saveCuts(cuts)
+    override fun saveCuts(cuts: com.pocketstudio.model.SongCuts) {
+        val store = host.cutShelf()
+        if (store != null && !hearsUnsaved) {
+            hearsUnsaved = true
+            // The shelf outlives this router: it never holds it back.
+            val me = java.lang.ref.WeakReference(this)
+            store.onUnsaved = { why -> me.get()?.sayUnsaved(why) }
+            // The gesture that found out came just before: said now.
+            store.unsaved.value?.let { sayUnsaved(it.why) }
+        }
+        host.saveCuts(cuts)
+    }
+
+    private var hearsUnsaved = false
+
+    /** C18-remix-25: the pieces just cut are not kept: said on the cut screen at once, after what it was saying. */
+    private fun sayUnsaved(why: com.pocketstudio.model.SaveRefusal) {
+        _state.update { it.copy(message = listOfNotNull(keptAside(it.message), unsavedSaid(why)).joinToString("\n")) }
+    }
+
+    /** What a finished send says, and that the pieces are not kept while they are not: its news never covers that. */
+    private fun withUnsaved(message: String?): String? {
+        val why = host.cutShelf()?.unsaved?.value?.why ?: return message
+        return listOfNotNull(keptAside(message), unsavedSaid(why)).joinToString("\n")
+    }
+
+    /** [message] without what [sayUnsaved] put in it; null when nothing else is said. */
+    private fun keptAside(message: String?): String? {
+        val told = com.pocketstudio.model.SaveRefusal.entries.map { unsavedSaid(it) }
+        return message?.lines()?.filter { it !in told }?.joinToString("\n")?.ifEmpty { null }
+    }
 
     override fun cutShelf(): CutShelfStore? = host.cutShelf()
 
@@ -709,14 +754,14 @@ class StemBoardRouter(
                             _state.update { it.copy(message = null, placed = null) }
                             route(sel, dest)
                             work?.join()
-                            _state.value.message?.let { if (it !in said) said += it }
+                            keptAside(_state.value.message)?.let { if (it !in said) said += it }
                         }
                         if (left.isNotEmpty()) ask(left)
                     } finally {
                         // Tour 7 lot 2 D6: a silent piece among placed ones is not said as « rien n'a été posé ».
                         val silent = tr("Ce bout de la piste est muet : rien n'a été posé.")
                         val shown = if (said.any { it != silent }) said - silent else said
-                        _state.update { it.copy(busy = null, message = shown.joinToString("\n").ifEmpty { null }, placed = null) }
+                        _state.update { it.copy(busy = null, message = withUnsaved(shown.joinToString("\n").ifEmpty { null }), placed = null) }
                         batch = null
                     }
                 }
@@ -811,10 +856,8 @@ class StemBoardRouter(
             class Found(val cuts: List<Pcm>, val left: Int)
             val found = host.withSong(setId) { src ->
                 val energy = StemRouting.energy(src, stem, ENERGY_FACTOR)
-                val beat = if (src.songBpm > 0) Math.round(60.0 / src.songBpm * StemSelection.SAMPLE_RATE / ENERGY_FACTOR) else null
-                val all = edits.phrases(energy, beat, max.coerceAtLeast(1), src.firstBeatFrame / ENERGY_FACTOR)
-                    .map { (it.first * ENERGY_FACTOR) until minOf(src.frames, (it.last + 1) * ENERGY_FACTOR) }
-                    .filter { !it.isEmpty() }
+                val beat = com.pocketstudio.model.Cuts.beatFrames(src.songBpm, StemSelection.SAMPLE_RATE)
+                val all = SongCutFinder.phrases(edits, energy, ENERGY_FACTOR, 0L, src.frames, beat, src.firstBeatFrame, max.coerceAtLeast(1))
                 // More phrases than free pads: the longest ones, in song order.
                 val kept = all.sortedByDescending { it.last - it.first }.take(free.size).sortedBy { it.first }
                 Found(kept.map { r -> cutOf(src, StemSelection(setId, stem, r.first, r.last + 1), fitted = true) }, all.size - kept.size)
@@ -869,7 +912,7 @@ class StemBoardRouter(
                 com.pocketstudio.app.report.AppLog.add("Tableau des pistes : échec (${e.message})")
                 tr("Ça n'a pas marché : %s", e.message ?: e.javaClass.simpleName)
             }
-            _state.update { it.copy(busy = null, message = said ?: it.message) }
+            _state.update { it.copy(busy = null, message = withUnsaved(said ?: it.message)) }
             work = null
         }
     }

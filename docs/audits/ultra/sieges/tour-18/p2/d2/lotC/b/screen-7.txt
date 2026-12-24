@@ -1,0 +1,56 @@
+Écran 7 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+texte « Octave (Down ↓ / Up ↑) » [coupé] @ 229,277
+icône − [coupé] @ 452,283
+texte « 0 » [coupé] @ 495,274
+icône + [coupé] @ 538,283
+texte « Note de base » @ 222,356
+icône − @ 438,356
+icône + @ 538,356
+texte « Do » @ 488,356
+bouton ● «  Enregistrer les mouvements de réglage » @ 216,473
+icône (chronomètre) «  1 » @ 469,473
+icône (horloge et flèche) [désactivé] @ 561,473
+titre « SON » @ 157,590
+bouton « ? » @ 155,590
+bouton « Panneau » [sélectionné] @ 351,590
+bouton « Curseurs » @ 502,590
+icône ← @ 78,674
+texte « Classiques » @ 344,674
+bouton (vagues) (dents de scie) « Acide de base Scie » [sélectionné] @ 308,770
+icône ☆ @ 526,770
+bouton (vagues) (dents de scie) « Squelchy Scie · piquant » @ 308,878
+icône ☆ @ 526,878
+bouton (vagues) (créneaux) « Da Funk Carré » @ 308,986
+icône ☆ @ 526,986
+bouton (dé) « Au hasard » [coupé] @ 172,1046
+bouton ★ « Garder ce son » [coupé] @ 444,1046
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

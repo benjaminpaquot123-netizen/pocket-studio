@@ -1,0 +1,4 @@
+Écran 20 (540x1170)
+texte « Ziel-Lautheit » @ 146,384
+texte « Die Ziellautheit in LUFS: näher an 0 ist lauter. Ein Ziel pro Projekt, dasselbe in Mix und beim Teilen. Auto (−7,5 LUFS, die Lautheit deines Stils) und Club (−7,5 LUFS) werden an der lautesten Stelle gemessen; Streaming (−14 LUFS, Spotify und YouTube), Apple Music (−16) und Frei über den ganzen Song. Würde der Klang zerdrückt, hört die App vorher auf und sagt es dir. » @ 270,567
+texte « Verstanden » @ 426,774

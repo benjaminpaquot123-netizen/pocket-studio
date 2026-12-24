@@ -1,0 +1,5 @@
+Écran 26 (616x1371)
+texte « Garder ce son » @ 156,570
+champ « Nom du son » contenu «  » @ 308,667
+texte « Annuler » @ 402,788
+texte « Garder » [désactivé] @ 526,788

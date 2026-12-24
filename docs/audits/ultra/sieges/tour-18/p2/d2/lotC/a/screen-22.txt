@@ -1,0 +1,80 @@
+Écran 22 (1035x1243)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ [désactivé] @ 774,42
+icône ↷ [désactivé] @ 846,42
+bouton ● @ 918,42
+bouton ■ « dit deel » @ 990,42
+bouton « 108  BPM » @ 73,114
+icône (flèches en boucle) « A in een lus maat 2/4 » [désactivé] @ 251,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » @ 76,186
+onglet « Zang Microfoon » @ 227,186
+onglet « Remix Splitsen » @ 382,186
+bouton « Synth » ⋮ @ 531,186
+icône ♪ « Geluid » @ 676,186
+bouton « Effecten » @ 828,186
+bouton «  Spoor » + [coupé] @ 965,186
+image → @ 1024,187
+texte « Deel: A » @ 56,249
+bouton « Klavier » [sélectionné] @ 78,324
+bouton « Noten » @ 203,324
+icône (poubelle et traits) «  Wissen » @ 944,324
+texte « Opname » @ 124,399
+icône ↶ @ 793,425
+bouton ■ «  Stoppen » @ 921,425
+texte « A · maat 2/4 » @ 138,429
+texte « Je opname: 1 noot » @ 158,455
+icône − @ 797,550
+icône + @ 957,550
+texte « Octaaf 4 » @ 877,550
+titre « KLAVIER » @ 130,550
+bouton « ? » @ 197,550
+bouton « Akkoorden » @ 122,634
+bouton « Akkoordpads » @ 305,634
+bouton « 2 octaven » [sélectionné] @ 116,718
+bouton « 1 octaaf » @ 264,718
+bouton « Toonladder » @ 421,718
+bouton « C » [coupé] @ 76,878
+bouton @ 109,853
+bouton [coupé] @ 144,878
+bouton @ 177,853
+bouton [coupé] @ 212,878
+bouton [coupé] @ 280,878
+bouton @ 313,853
+bouton [coupé] @ 348,878
+bouton @ 381,853
+bouton [coupé] @ 416,878
+bouton @ 449,853
+bouton [coupé] @ 484,878
+bouton « C » [coupé] @ 552,878
+bouton @ 585,853
+bouton [coupé] @ 620,878
+bouton @ 653,853
+bouton [coupé] @ 688,878
+bouton [coupé] @ 756,878
+bouton @ 788,853
+bouton [coupé] @ 824,878
+bouton @ 856,853
+bouton [coupé] @ 892,878
+bouton @ 924,853
+bouton [coupé] @ 959,878
+icône (dossier ouvert) « Nummers » @ 48,1027
+icône ↶ « Ongedaan » [désactivé] @ 219,1027
+icône ↷ « Opnieuw » [désactivé] @ 384,1027
+bouton ■ « het nummer » @ 559,1027
+texte « 108 Tempo » @ 740,1027
+icône (trois points reliés) « Delen » @ 909,1027
+onglet (ligne brisée et points) « Structuur » @ 99,1123
+onglet (touches de piano) « Klanken » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « Je hebt 4 maten om je melodie te spelen, daarna begint ze opnieuw. » @ 328,172
+texte « Begrepen » @ 961,186
+texte « Je melodie duurt nu 4 maten. » @ 151,199
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

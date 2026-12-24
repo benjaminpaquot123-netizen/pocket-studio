@@ -1,0 +1,70 @@
+Écran 55 (900x1509)
+icône (dossier ouvert) ✓ « Afrobeats Salvo » @ 191,42
+texte « Pro » @ 410,42
+bouton « B · Verso » ▾ @ 522,42
+icône ↶ @ 634,42
+icône ↷ @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+icône « Verso comp. 8/84 » ▾ @ 228,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Voz 1 faixa » [coupé] @ 61,186
+onglet « Remix Separar » @ 176,186
+bouton « Baixo Sub quente » @ 329,186
+bouton « Piano elétrico » @ 478,186
+bouton « Lead Vibrafone FM » ⋮ @ 655,186
+icône ♪ « Som » @ 825,186
+image ← @ 10,187
+image → @ 889,187
+texte « Parte: B · Verso » @ 100,249
+texte « A música está tocando: toque na grade e esta parte fica nas suas mãos, em loop. » @ 387,277
+texte «   Grade » @ 75,312
+bouton « 1/8 » [coupé] @ 158,316
+bouton « 1/16 » [coupé, sélectionné] @ 251,316
+bouton « 1/16 t » [coupé] @ 355,316
+bouton « 1/32 » [coupé] @ 461,316
+bouton « Acordes » @ 109,393
+bouton « Baixo fantasma » @ 284,393
+texte « No ritmo 50% » @ 480,393
+texte « 100% » @ 621,393
+bouton « ? » @ 693,393
+texte « Limpar » @ 772,393
+texte « comp. » @ 84,450
+bouton « 1 » @ 486,462
+bouton « 2 » [coupé] @ 853,462
+texte « Lá♯ » @ 84,516
+texte « Lá » @ 84,558
+texte « Sol♯ » @ 84,600
+texte « Sol » @ 84,642
+texte « Fá♯ » @ 84,684
+texte « Fá » @ 84,726
+texte « Mi » @ 84,768
+texte « Ré♯ » @ 84,810
+texte « Ré » @ 84,852
+texte « Dó♯ » @ 84,894
+texte « Dó5 » @ 84,936
+texte « Si » @ 84,978
+texte « Lá♯ » @ 84,1020
+texte « Lá » @ 84,1062
+texte « Sol♯ » @ 84,1104
+texte « Sol » @ 84,1146
+texte « Fá♯ » [coupé] @ 84,1176
+dessin « Grade de notas: 22 notas » [coupé] @ 492,840
+bouton (boussole) « Guia  · O kick: som, padrão, onde ele toca 26 % » ⌃ [état « recolhido »] @ 450,1221
+icône (dossier ouvert) « Músicas » @ 48,1293
+icône ↶ « Desfazer » @ 193,1293
+icône ↷ « Refazer » @ 332,1293
+bouton ■ « a música » @ 472,1293
+texte « 105 Andamento » @ 621,1293
+icône (trois points reliés) « Compartilhar » @ 783,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

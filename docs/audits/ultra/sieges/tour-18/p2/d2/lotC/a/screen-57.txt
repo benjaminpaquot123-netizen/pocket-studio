@@ -1,0 +1,7 @@
+Écran 57 (1035x1243)
+dessin @ 517,621
+dessin @ 518,985
+texte « Pad 1: wat zet je erop? » @ 237,1042
+bouton (notes sur une pile) « Mijn bibliotheek » @ 210,1147
+bouton (barres de son) « Geluiden van de app » @ 518,1147
+bouton (micro) « Opnemen » @ 826,1147

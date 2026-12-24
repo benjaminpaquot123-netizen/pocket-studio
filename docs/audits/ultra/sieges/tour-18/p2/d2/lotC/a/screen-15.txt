@@ -1,0 +1,90 @@
+Écran 15 (1035x1243)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 298,42
+texte « Pro » @ 624,42
+bouton « A » ▾ @ 699,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « dit deel » @ 990,42
+bouton « 108  BPM » @ 73,114
+bouton « ? » @ 990,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Zang Microfoon » @ 227,183
+onglet « Remix Splitsen » @ 382,183
+bouton « Synth » @ 510,183
+bouton + «  Spoor » @ 654,183
+texte « Deel: A » @ 56,243
+bouton « Kick » @ 75,330
+bouton « Kick 2 » @ 200,330
+bouton « Snare » @ 325,330
+bouton « Snare 2 » @ 450,330
+bouton « Clap » @ 75,436
+bouton « Hi-hat » @ 200,436
+bouton « Open hi-hat » @ 325,436
+bouton « Lage tom » @ 450,436
+bouton « Midtom » @ 75,542
+bouton « Hoge tom » @ 200,542
+bouton « Rim » @ 325,542
+bouton « Koebel » @ 450,542
+bouton « Bekken » @ 75,648
+bouton « Shaker » @ 200,648
+bouton « Conga » @ 325,648
+bouton « Zap » @ 450,648
+bouton « Kit: Klassiek » ▾ @ 121,748
+texte « Pads klinken, vakjes bewaren de slagen. Lang drukken: klank wijzigen. » @ 372,748
+bouton ● «  Mijn pads opnemen » @ 166,838
+icône (chronomètre) «  1 » @ 370,838
+icône (horloge et flèche) [désactivé] @ 467,838
+titre « VAKJES: KICK » @ 667,341
+bouton « ? » @ 763,341
+bouton « Alle pads » @ 920,342
+bouton « 1 » [état « leeg »] @ 575,422
+bouton [état « leeg »] @ 632,421
+bouton [état « leeg »] @ 688,421
+bouton [état « leeg »] @ 744,421
+bouton « 2 » [état « leeg »] @ 800,421
+bouton [état « leeg »] @ 856,421
+bouton [état « leeg »] @ 912,421
+bouton [état « leeg »] @ 968,421
+bouton « 3 » [état « leeg »] @ 575,492
+bouton [état « leeg »] @ 632,491
+bouton [état « leeg »] @ 688,491
+bouton [état « leeg »] @ 744,491
+bouton « 4 » [état « leeg »] @ 800,491
+bouton [état « leeg »] @ 856,491
+bouton [état « leeg »] @ 912,491
+bouton [état « leeg »] @ 968,491
+bouton « Slagen » [sélectionné] @ 610,572
+bouton « Rolls » @ 726,572
+bouton « Pan » @ 827,572
+bouton « Toonhoogte » [coupé] @ 935,572
+texte « alles » @ 648,656
+texte « 1/2 » @ 724,656
+texte « 1/4 » @ 799,656
+texte « Vullen » @ 579,656
+texte « ⇠ » [désactivé] @ 718,728
+texte « ⇢ » [désactivé] @ 793,728
+texte « Wissen » [désactivé] @ 883,728
+texte « Verschuiving » @ 619,728
+texte « Tik op een vakje voor een slag, schuif je vinger om er meerdere te tekenen. Lang drukken op een slag: kracht en rolls (×2 tot ×8). » @ 771,816
+bouton « 1 maat » [coupé, sélectionné] @ 684,900
+bouton « 2 » [coupé] @ 786,900
+bouton « 3 » [coupé] @ 867,900
+bouton « 4 » [coupé] @ 948,900
+texte « Lengte » @ 584,904
+bouton (boussole) « Gids  · Zet een ritme neer 5 % » ⌃ [état « ingeklapt »] @ 517,955
+icône (dossier ouvert) « Nummers » @ 48,1027
+icône ↶ « Ongedaan » @ 219,1027
+icône ↷ « Opnieuw » [désactivé] @ 384,1027
+bouton ▶ « het nummer » @ 559,1027
+texte « 108 Tempo » @ 740,1027
+icône (trois points reliés) « Delen » @ 909,1027
+onglet (ligne brisée et points) « Structuur » @ 99,1123
+onglet (touches de piano) « Klanken » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

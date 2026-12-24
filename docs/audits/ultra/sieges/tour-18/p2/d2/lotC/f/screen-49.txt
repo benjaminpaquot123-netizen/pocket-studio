@@ -1,0 +1,4 @@
+Écran 49 (540x1170)
+texte « Ziel-Lautheit » @ 146,474
+texte « Streaming : wie Streaming-Musik (−14 LUFS, der Pegel von Spotify und YouTube) Club : laut, wie Clubmusik » @ 270,567
+texte « Verstanden » @ 426,684

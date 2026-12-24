@@ -1,0 +1,79 @@
+Écran 71 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Acid 303 Boucle acide » [coupé] @ 37,186
+onglet « Voix Micro » @ 118,186
+onglet « Remix Séparer » @ 248,186
+bouton « Synthé 808 » ⋮ @ 401,186
+icône ♪ « Son » @ 540,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton « Clavier » [sélectionné] @ 78,324
+bouton « Notes » @ 203,324
+icône (poubelle et traits) «  Vider » [désactivé] @ 536,324
+bouton ● «  Enregistrer ma mélodie » @ 188,417
+icône (chronomètre) «  1 » @ 414,417
+icône (horloge et flèche) [désactivé] @ 506,417
+bouton « ? » @ 576,417
+icône − @ 375,534
+icône + @ 538,534
+texte « Octave 3 » @ 456,534
+titre « CLAVIER » @ 130,534
+bouton « ? » @ 197,534
+bouton « Accords » @ 109,618
+bouton « Pads d'accords » @ 290,618
+bouton « 2 octaves » [sélectionné] @ 116,702
+bouton « 1 octave » @ 265,702
+bouton « Gamme » @ 404,702
+bouton « Do » @ 61,862
+bouton @ 80,818
+bouton @ 99,862
+bouton @ 118,818
+bouton @ 137,862
+bouton @ 175,862
+bouton @ 194,818
+bouton @ 213,862
+bouton @ 232,818
+bouton @ 251,862
+bouton @ 270,818
+bouton @ 289,862
+bouton « Do » @ 327,862
+bouton @ 346,818
+bouton @ 365,862
+bouton @ 384,818
+bouton @ 403,862
+bouton @ 441,862
+bouton @ 460,818
+bouton @ 479,862
+bouton @ 498,818
+bouton @ 517,862
+bouton @ 536,818
+bouton @ 555,862
+curseur [état « 0,0 demi-ton », à 50 %, poignée @ 351,1023] @ 351,1023
+texte « Bend » @ 81,1023
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « Favori « Mon son 1 » supprimé. » @ 196,942
+bouton « Annuler » @ 402,993
+texte « Compris » @ 523,993
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

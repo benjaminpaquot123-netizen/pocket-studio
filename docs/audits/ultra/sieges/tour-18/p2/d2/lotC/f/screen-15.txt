@@ -1,0 +1,60 @@
+Écran 15 (540x1170)
+icône (dossier ouvert) ✓ « Acid Techno Gespeichert » @ 159,42
+texte « Pro » @ 345,42
+icône ● @ 417,42
+bouton ▶ « dieser Teil » @ 492,42
+bouton « 138  BPM » @ 73,114
+icône « Drop Takt 67/176 » ▾ @ 232,114
+bouton (flèches en boucle) [état « aus »] @ 414,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+bouton « 1 Punkt pro Schlag (¼ Takt) » [sélectionné] @ 205,198
+texte « Ein Wert pro Schlag (¼ Takt) über den ganzen Song (176 Takte); er gleitet von Punkt zu Punkt. » @ 270,270
+bouton (pinceau) « Zeichnen » [sélectionné] @ 127,342
+bouton (courbe) « Linie » @ 282,342
+texte « Glätten » @ 257,420
+icône (loupe −) @ 358,420
+icône (loupe +) @ 458,420
+bouton (carré en pointillé) « Bereich » @ 117,420
+texte « ×2 » @ 408,420
+icône ← [désactivé] @ 78,498
+icône → @ 297,498
+texte « Takte 1 bis 88 » @ 187,498
+texte « +3,9 dB » @ 81,555
+texte « -8,2 dB » @ 84,645
+texte « −∞ dB » @ 88,735
+texte « Takt » @ 81,785
+texte « 1 » @ 133,783
+texte « 17 » @ 207,783
+texte « 33 » @ 277,783
+texte « 49 » @ 345,783
+texte « 65 » @ 413,783
+texte « 81 » @ 478,783
+texte « Teil » @ 81,816
+texte « E · Intro 2 » @ 146,816
+texte « F · Intro 3 » @ 180,816
+texte « A · Intro » @ 228,816
+texte « B · Groove » @ 279,816
+texte « B · Groove » @ 313,816
+texte « B · Groove » @ 349,816
+texte « G · Build-up » @ 374,816
+texte « H · Build-up 2 » @ 391,816
+texte « C · Drop » @ 415,816
+texte « I · Drop 2 » @ 448,816
+texte « J · Drop 3 » @ 482,816
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 27 % » ⌃ [état « eingeklappt »] @ 270,882
+icône (dossier ouvert) « Songs » @ 48,954
+icône ↶ « Rückgängig » [désactivé] @ 139,954
+icône ↷ « Wiederholen » [désactivé] @ 224,954
+bouton ■ « der Song » @ 310,954
+texte « 138 Tempo » @ 400,954
+icône (trois points reliés) « Teilen » @ 491,954
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mehr » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Notieren » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 138,1140

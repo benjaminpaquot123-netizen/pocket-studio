@@ -1,0 +1,417 @@
+#0 SIEGE lang=de device=phone360 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=309.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE a1e5aa4dff | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 270 514
+#1 DOIGT launch_new « Neuer Song »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 21fd70f4c8 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 537
+#2 DOIGT starter_wizard « Mach mir einen Track »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 438be2c854 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 270 884
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8a644b715b | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 270 735
+#4 DOIGT wizard_family_Techno « Techno »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE 35330d6586 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Der Techno der Berliner Clubs: eine schwere Kick auf jedem Schlag, ein Bass, der zwischen den Schlägen rollt, hypnotische Loops. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Amelie Lens – Hypnotized (2019) » ellipsized (« … »)
+#5 LAYOUT CUT « Der allererste Techno, geboren in Detroit: melancholische, funky Streicher über einer rollenden Drum-Machine. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#5 LAYOUT CUT « Acid Techno: eine quietschende, sich windende Linie (die berühmte TB-303 von Roland) läuft im Loop über einer hämmernden 909-Kick. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#5 LAYOUT CUT « Der Party-Techno von heute, schneller und härter: eine verzerrte Kick mit Rumble danach und Rave-Sirenen. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: Sara Landry & Alt8 – Heaven (2024) » ellipsized (« … »)
+#5 LAYOUT CUT « Der finsterste Techno: Metall- und Maschinengeräusche wie in einer Fabrik, über einer grollenden verzerrten Kick. » ellipsized (« … »)
+#5 LAYOUT CUT « Zur Orientierung: I Hate Models – Daydream (2016) » ellipsized (« … »)
+#5 > touche 270 798
+#5 DOIGT wizard_style_acid_techno « Acid Techno »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE c941082648 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 298 936
+#6 DOIGT wizard_style_play_acid_techno «  Erstellen und anhören »
+#7 ROUTE tab_Structure | MODE pro | EMPREINTE 6f24e4800f | project=p-4d8f3121 no tuto
+#7 SON Son : le morceau joue (partie « G »).
+#7 LAYOUT TARGET « Ton von Drums Drums stummschalten an » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Spur Drums solo hören aus » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Ton von Acid 303 Acid 303 stummschalten an » 40 x 22 dp (touch 48 x 48)
+#7 LAYOUT TARGET « Spur Acid 303 solo hören aus » 40 x 22 dp (touch 48 x 48)
+#7 > touche 271 1050
+#7 DOIGT tab_Mix « Mix »
+#8 ROUTE console/tab_Mix | MODE pro | EMPREINTE da6f4ad698 | project=p-4d8f3121 no tuto
+#8 SON Son : le morceau joue (partie « G »).
+#8 LAYOUT CUT «  · Die Kick: Sound, Pattern, wo sie spielt » ellipsized (« … »)
+#8 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#8 > glisse 270 800 270 260
+#8 DOIGT rien
+#9 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0b907d3ef2 | project=p-4d8f3121 no tuto
+#9 SON Son : le morceau joue (partie « G »).
+#9 LAYOUT CONTRAST « ? » 4.33:1 (needs 4.5:1, 12 sp)
+#9 > glisse 270 830 270 160
+#9 DOIGT rien (texte « Lass eine Einstellung sich von selbst be »)
+#10 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 78d49bf1c0 | project=p-4d8f3121 no tuto
+#10 SON Son : le morceau joue (partie « G »).
+#10 LAYOUT OVERLAP « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » over the touchable « Tempo: 138 BPM Tempo ändern » (63 x 4 dp)
+#10 LAYOUT OVERLAP « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » over the touchable « Ab einem Teil spielen » (115 x 4 dp)
+#10 LAYOUT OVERLAP « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » over the touchable « Teil loopen statt den Song spielen aus » (48 x 4 dp)
+#10 LAYOUT OVERLAP « Lass eine Einstellung sich von selbst bewegen: Wähl sie aus und zeichne ihre Kurve (mit dem Finger oder eine Linie mit zwei Taps). » over the touchable « Bildschirm beschriften » (6 x 4 dp)
+#10 > glisse 500 830 500 160
+#10 DOIGT rien
+#11 ROUTE auto_lane_0/tab_Mix | MODE pro | EMPREINTE 961d2dc87b | project=p-4d8f3121 no tuto
+#11 SON Son : le morceau joue (partie « H »).
+#11 > glisse 500 600 500 150
+#11 DOIGT rien
+#12 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 560771cd25 | project=p-4d8f3121 no tuto
+#12 SON Son : le morceau joue (partie « H »).
+#12 LAYOUT CUT « E · Intro 2 » ellipsized (« … »)
+#12 LAYOUT CUT « F · Intro 3 » ellipsized (« … »)
+#12 LAYOUT CUT « A · Intro » ellipsized (« … »)
+#12 LAYOUT CUT « B · Groove » ellipsized (« … »)
+#12 LAYOUT CUT « G · Build-up » ellipsized (« … »)
+#12 LAYOUT CUT « H · Build-up 2 » ellipsized (« … »)
+#12 LAYOUT CUT « C · Drop » ellipsized (« … »)
+#12 LAYOUT CUT « I · Drop 2 » ellipsized (« … »)
+#12 LAYOUT CUT « J · Drop 3 » ellipsized (« … »)
+#12 LAYOUT OVERLAP « Zeichne mit dem Finger; zweimal schnell tippen löscht einen Punkt. „Glätten“ macht eine zittrige Linie weich, „Rückgängig“ nimmt sie zurück. » over the touchable « Tempo: 138 BPM Tempo ändern » (63 x 4 dp)
+#12 LAYOUT OVERLAP « Zeichne mit dem Finger; zweimal schnell tippen löscht einen Punkt. „Glätten“ macht eine zittrige Linie weich, „Rückgängig“ nimmt sie zurück. » over the touchable « Ab einem Teil spielen » (115 x 4 dp)
+#12 LAYOUT OVERLAP « Zeichne mit dem Finger; zweimal schnell tippen löscht einen Punkt. „Glätten“ macht eine zittrige Linie weich, „Rückgängig“ nimmt sie zurück. » over the touchable « Teil loopen statt den Song spielen aus » (48 x 4 dp)
+#12 LAYOUT OVERLAP « Zeichne mit dem Finger; zweimal schnell tippen löscht einen Punkt. „Glätten“ macht eine zittrige Linie weich, „Rückgängig“ nimmt sie zurück. » over the touchable « Bildschirm beschriften » (13 x 4 dp)
+#12 > glisse 510 840 510 150
+#12 DOIGT rien
+#13 ROUTE auto_lane_1/tab_Mix | MODE pro | EMPREINTE d5784ebe8e | project=p-4d8f3121 no tuto
+#13 SON Son : le morceau joue (partie « H »).
+#13 > glisse 510 560 510 150
+#13 DOIGT rien
+#14 ROUTE automation/tab_Mix | MODE pro | EMPREINTE d83eecd023 | project=p-4d8f3121 no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > glisse 520 840 520 150
+#14 DOIGT rien
+#15 ROUTE automation/tab_Mix | MODE pro | EMPREINTE b1fcc61a4d | project=p-4d8f3121 no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > glisse 520 840 520 150
+#15 DOIGT rien
+#16 ROUTE automation/tab_Mix | MODE pro | EMPREINTE ed3603298f | project=p-4d8f3121 no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 LAYOUT OVERLAP « Teil » over the touchable « Tempo: 138 BPM Tempo ändern » (23 x 4 dp)
+#16 LAYOUT OVERLAP « A · Intro » over the touchable « Ab einem Teil spielen » (37 x 4 dp)
+#16 > glisse 520 840 520 150
+#16 DOIGT rien
+#17 ROUTE automation/tab_Mix | MODE pro | EMPREINTE d8dd6a520c | project=p-4d8f3121 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 LAYOUT OVERLAP « Takte 1 bis 88 » over the touchable « Tempo: 138 BPM Tempo ändern » (15 x 4 dp)
+#17 LAYOUT OVERLAP « Takte 1 bis 88 » over the touchable « Ab einem Teil spielen » (77 x 4 dp)
+#17 > glisse 520 840 520 150
+#17 DOIGT rien
+#18 ROUTE automation/tab_Mix | MODE pro | EMPREINTE 8278ee61bd | project=p-4d8f3121 no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 > glisse 520 840 520 150
+#18 DOIGT rien
+#19 ROUTE console/tab_Mix | MODE pro | EMPREINTE 191a86f139 | project=p-4d8f3121 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 > touche 187 615
+#19 DOIGT help_Ziel-Lautheit « Was ist „Ziel-Lautheit“? »
+#19 AIDE help_Ziel
+#20 ROUTE dialogue:« Ziel-Lautheit » | MODE pro | EMPREINTE 5065204edb | project=p-4d8f3121 no tuto
+#20 SON Son : le morceau joue (partie « I »).
+#20 > touche 426 774
+#20 DOIGT #9197 « Verstanden »
+#21 ROUTE console/tab_Mix | MODE pro | EMPREINTE cb29efa940 | project=p-4d8f3121 no tuto
+#21 SON Son : le morceau joue (partie « I »).
+#21 > glisse 388 423 330 423
+#21 DOIGT master_gain « Master-Lautstärke »
+#22 ROUTE console/tab_Mix | MODE pro | EMPREINTE d1b284cd6c | project=p-4d8f3121 no tuto
+#22 SON Son : le morceau joue (partie « I »).
+#22 > touche 139 954
+#22 DOIGT thumb_undo « Rückgängig »
+#23 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2c825b110a | project=p-4d8f3121 no tuto
+#23 SON Son : le morceau joue (partie « I »).
+#23 > touche 150 766
+#23 DOIGT loudness_target_CLUB « Club · −7,5 LUFS »
+#24 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0b5eab2bad | project=p-4d8f3121 no tuto
+#24 SON Son : le morceau joue (partie « I »).
+#24 > touche 93 546
+#24 DOIGT loudness_details « Details »
+#25 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3a7223a630 | project=p-4d8f3121 no tuto
+#25 SON Son : le morceau joue (partie « I »).
+#25 LAYOUT TARGET « Was ist „Wahrgenommene Lautheit (LUFS)“? ? » 21 x 29 dp (touch 48 x 48)
+#25 > glisse 520 820 520 300
+#25 DOIGT rien
+#26 ROUTE console/tab_Mix | MODE pro | EMPREINTE eb617e6f43 | project=p-4d8f3121 no tuto
+#26 SON Son : le morceau joue (partie « I »).
+#26 > touche 270 817
+#26 DOIGT master_pro « Erweitert: Pro-Master »
+#27 ROUTE console/tab_Mix | MODE pro | EMPREINTE f76080186f | project=p-4d8f3121 no tuto
+#27 SON Son : le morceau joue (partie « J »).
+#27 > glisse 520 820 520 180
+#27 DOIGT rien
+#28 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3bcbca225f | project=p-4d8f3121 no tuto
+#28 SON Son : le morceau joue (partie « J »).
+#28 > touche 120 478
+#28 DOIGT pro_ceiling_-0.3 « −0,3 dBTP »
+#29 ROUTE console/tab_Mix | MODE pro | EMPREINTE a17f6ae49c | project=p-4d8f3121 no tuto
+#29 SON Son : le morceau joue (partie « J »).
+#29 > touche 118 406
+#29 DOIGT pro_ceiling_-1.0 « −1,0 dBTP »
+#30 ROUTE console/tab_Mix | MODE pro | EMPREINTE e287738195 | project=p-4d8f3121 no tuto
+#30 SON Son : le morceau joue (partie « J »).
+#30 > glisse 520 820 520 180
+#30 DOIGT rien
+#31 ROUTE master_pro_panel/tab_Mix | MODE pro | EMPREINTE 232f432565 | project=p-4d8f3121 no tuto
+#31 SON Son : le morceau joue (partie « J »).
+#31 > touche 270 628
+#31 DOIGT pro_chain « Pro-Kette einsetzen (Einstellungen in „E »
+#32 ROUTE master_pro_panel/tab_Mix | MODE pro | EMPREINTE 870ca6d8cc | project=p-4d8f3121 no tuto
+#32 SON Son : le morceau joue (partie « J »).
+#32 > glisse 520 300 520 640
+#32 DOIGT rien
+#33 ROUTE master_pro_panel/tab_Mix | MODE pro | EMPREINTE 014cc6b7d7 | project=p-4d8f3121 no tuto
+#33 SON Son : le morceau joue (partie « J »).
+#33 > glisse 520 830 520 160
+#33 DOIGT rien
+#34 ROUTE console/tab_Mix | MODE pro | EMPREINTE b2192c0e0c | project=p-4d8f3121 no tuto
+#34 SON Son : le morceau joue (partie « I »).
+#34 LAYOUT OVERLAP « Release: 150 ms (30 ms nach einer kurzen Spitze) » over the touchable « Tempo: 138 BPM Tempo ändern » (63 x 4 dp)
+#34 LAYOUT OVERLAP « Release: 150 ms (30 ms nach einer kurzen Spitze) » over the touchable « Ab einem Teil spielen » (115 x 4 dp)
+#34 LAYOUT OVERLAP « Release: 150 ms (30 ms nach einer kurzen Spitze) » over the touchable « Teil loopen statt den Song spielen aus » (48 x 4 dp)
+#34 LAYOUT OVERLAP « Release: 150 ms (30 ms nach einer kurzen Spitze) » over the touchable « Bildschirm beschriften » (23 x 4 dp)
+#34 > touche 121 599
+#34 DOIGT pro_compare « Gleich laut »
+#35 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0f3f8ece0b | project=p-4d8f3121 no tuto
+#35 SON Son : le morceau joue (partie « I »).
+#35 > touche 168 518
+#35 DOIGT pro_listen_1 « B · ohne den Master »
+#36 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2a2392cc9a | project=p-4d8f3121 no tuto
+#36 SON Son : le morceau joue (partie « I »).
+#36 > touche 270 743
+#36 DOIGT pro_reference « Referenz importieren »
+#37 ROUTE console/tab_Mix | MODE pro | EMPREINTE c3e1fbc20a | project=p-4d8f3121 no tuto
+#37 SON Son : le morceau joue (partie « I »).
+#37 > touche 162 437
+#37 DOIGT pro_listen_0 « A · mit dem Master »
+#38 ROUTE console/tab_Mix | MODE pro | EMPREINTE e137f33829 | project=p-4d8f3121 no tuto
+#38 SON Son : le morceau joue (partie « I »).
+#38 > touche 270 818
+#38 DOIGT master_effects « Effekte »
+#39 ROUTE console/tab_Mix | MODE pro | EMPREINTE a42f6ecd69 | project=p-4d8f3121 no tuto
+#39 SON Son : le morceau joue (partie « I »).
+#39 > glisse 520 830 520 200
+#39 DOIGT rien
+#40 ROUTE console/tab_Mix | MODE pro | EMPREINTE e004e67900 | project=p-4d8f3121 no tuto
+#40 SON Son : le morceau joue (partie « D »).
+#40 > touche 270 788
+#40 DOIGT fx_chip_4_2 « 3. Parametrischer EQ »
+#41 ROUTE console/tab_Mix | MODE pro | EMPREINTE d87c3c80d0 | project=p-4d8f3121 no tuto
+#41 SON Son : le morceau joue (partie « D »).
+#41 > glisse 520 830 520 200
+#41 DOIGT rien
+#42 ROUTE fx_chain_4/tab_Mix | MODE pro | EMPREINTE 5a974ccbd9 | project=p-4d8f3121 no tuto
+#42 SON Son : le morceau joue (partie « D »).
+#42 > glisse 520 830 520 200
+#42 DOIGT rien
+#43 ROUTE console/tab_Mix | MODE pro | EMPREINTE c7d729e1f1 | project=p-4d8f3121 no tuto
+#43 SON Son : le morceau joue (partie « D »).
+#43 > touche 156 710
+#43 DOIGT analyser « Spektrumanalyse »
+#44 ROUTE console/tab_Mix | MODE pro | EMPREINTE ec911f1791 | project=p-4d8f3121 no tuto
+#44 SON Son : le morceau joue (partie « D »).
+#44 > attends 2
+#45 ROUTE console/tab_Mix | MODE pro | EMPREINTE a837d4039f | project=p-4d8f3121 no tuto
+#45 SON Son : le morceau joue (partie « D »).
+#45 > touche 462 297
+#45 DOIGT fx_remove_4_3
+#46 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1794198cdc | project=p-4d8f3121 no tuto
+#46 SON Son : le morceau joue (partie « D »).
+#46 > touche 139 954
+#46 DOIGT thumb_undo « Rückgängig »
+#47 ROUTE console/tab_Mix | MODE pro | EMPREINTE cd86b9c65a | project=p-4d8f3121 no tuto
+#47 SON Son : le morceau joue (partie « D »).
+#47 > touche 491 954
+#47 DOIGT thumb_share « Meinen Song teilen »
+#47 DIALOGUE 0.5 s
+#48 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 06e2b038cd | project=p-4d8f3121 no tuto
+#48 SON Son : le morceau joue (partie « D »).
+#48 LAYOUT OVERLAP « Bereit zum Teilen? » over the touchable « Bereich schließen » (195 x 28 dp)
+#48 LAYOUT OVERLAP « ↓ Weiter unten » over the touchable « Bereich schließen » (83 x 17 dp)
+#48 LAYOUT OVERLAP « Name » over the touchable « Bereich schließen » (36 x 18 dp)
+#48 LAYOUT OVERLAP « 5:06 » over the touchable « Bereich schließen » (48 x 27 dp)
+#48 LAYOUT OVERLAP « 34 Durchgänge · 12 verschiedene Teile » over the touchable « Bereich schließen » (110 x 60 dp)
+#48 LAYOUT OVERLAP « Lautstärke: −7,5, laut, wie Clubmusik » over the touchable « Bereich schließen » (153 x 36 dp)
+#48 LAYOUT OVERLAP « Details » over the touchable « Bereich schließen » (36 x 9 dp)
+#48 LAYOUT OVERLAP « ? » over the touchable « Bereich schließen » (7 x 15 dp)
+#48 LAYOUT OVERLAP «  Stoppen » over the touchable « Bereich schließen » (61 x 20 dp)
+#48 LAYOUT OVERLAP « Song auch umbenennen » over the touchable « Bereich schließen » (159 x 20 dp)
+#48 LAYOUT OVERLAP « Ziel-Lautheit » over the touchable « Bereich schließen » (83 x 20 dp)
+#48 LAYOUT OVERLAP « Streaming » over the touchable « Bereich schließen » (70 x 20 dp)
+#48 LAYOUT OVERLAP « Club » over the touchable « Bereich schließen » (32 x 20 dp)
+#48 LAYOUT OVERLAP « Auto (Stil) » over the touchable « Bereich schließen » (69 x 20 dp)
+#48 LAYOUT OVERLAP « Aus » over the touchable « Bereich schließen » (27 x 20 dp)
+#48 LAYOUT OVERLAP « M4A · zum Teilen » over the touchable « Bereich schließen » (118 x 20 dp)
+#48 LAYOUT OVERLAP « WAV · max. Qualität » over the touchable « Bereich schließen » (135 x 20 dp)
+#48 LAYOUT OVERLAP «   Teilen » over the touchable « Bereich schließen » (55 x 24 dp)
+#48 LAYOUT OVERLAP « Meine Dateien » over the touchable « Bereich schließen » (96 x 20 dp)
+#48 LAYOUT OVERLAP « Finden und teilen: M4A, WAV, Video, .zip » over the touchable « Bereich schließen » (177 x 36 dp)
+#48 > touche 312 723
+#48 DOIGT help_Ziel-Lautheit « Was ist „Ziel-Lautheit“? »
+#48 AIDE help_Ziel
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:« Ziel-Lautheit » | MODE pro | EMPREINTE cea1ac7bae | project=p-4d8f3121 no tuto
+#49 SON Son : le morceau joue (partie « D »).
+#49 > touche 426 684
+#49 DOIGT #10143 « Verstanden »
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 06e2b038cd | project=p-4d8f3121 no tuto
+#50 SON Son : le morceau joue (partie « D »).
+#50 > touche 220 477
+#50 DOIGT share_details « Details »
+#50 DIALOGUE 0.2 s
+#51 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 59472ce8c8 | project=p-4d8f3121 no tuto
+#51 SON Son : le morceau joue (partie « D »).
+#51 LAYOUT OVERLAP « ausblenden » over the touchable « Bereich schließen » (65 x 9 dp)
+#51 LAYOUT OVERLAP « Beim Anhören gemessen: −13,0 LUFS · Spitze −9,4 dBTP » over the touchable « Bereich schließen » (181 x 28 dp)
+#51 > touche 125 207
+#51 DOIGT share_more_below « Weiter unten »
+#51 DIALOGUE 0.2 s
+#52 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 82609d4d5b | project=p-4d8f3121 no tuto
+#52 SON Son : le morceau joue (partie « D »).
+#52 LAYOUT OVERLAP « Alles bereit: kein Solo vergessen, keine Spur stumm. » over the touchable « Bereich schließen » (257 x 40 dp)
+#52 LAYOUT OVERLAP «   Video für Social Media · 30 s » over the touchable « Bereich schließen » (178 x 20 dp)
+#52 LAYOUT OVERLAP « Weitere Dateien » over the touchable « Bereich schließen » (105 x 20 dp)
+#52 LAYOUT OVERLAP « Spur für Spur, MIDI, FLAC… in Mix » over the touchable « Bereich schließen » (204 x 18 dp)
+#52 LAYOUT OVERLAP « Song teilen (.zip) » over the touchable « Bereich schließen » (115 x 20 dp)
+#52 LAYOUT OVERLAP « Für ein anderes Gerät oder als Sicherungskopie » over the touchable « Bereich schließen » (182 x 36 dp)
+#52 > touche 248 561
+#52 DOIGT share_other « Weitere Dateien »
+#52 DIALOGUE 0.2 s
+#53 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1656360495 | project=p-4d8f3121 no tuto
+#53 SON Son : le morceau joue (partie « D »).
+#53 > touche 167 649
+#53 DOIGT export_format_Wav « WAV · max. Qualität »
+#54 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6b953c7e96 | project=p-4d8f3121 no tuto
+#54 SON Son : le morceau joue (partie « D »).
+#54 > glisse 520 830 520 200
+#54 DOIGT rien
+#55 ROUTE console/tab_Mix | MODE pro | EMPREINTE 74a6f805c4 | project=p-4d8f3121 no tuto
+#55 SON Son : le morceau joue (partie « G »).
+#55 > touche 270 771
+#55 DOIGT export_advanced « Erweitert »
+#56 ROUTE console/tab_Mix | MODE pro | EMPREINTE cafc887fa3 | project=p-4d8f3121 no tuto
+#56 SON Son : le morceau joue (partie « G »).
+#56 > touche 135 839
+#56 DOIGT export_what_Stems « Spur für Spur »
+#57 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0daadd18e8 | project=p-4d8f3121 no tuto
+#57 SON Son : le morceau joue (partie « G »).
+#57 LAYOUT OVERLAP « Studioqualität, läuft in jeder Software. Am größten. » over the touchable « Tempo: 138 BPM Tempo ändern » (63 x 4 dp)
+#57 LAYOUT OVERLAP « Studioqualität, läuft in jeder Software. Am größten. » over the touchable « Ab einem Teil spielen » (125 x 4 dp)
+#57 LAYOUT OVERLAP « Studioqualität, läuft in jeder Software. Am größten. » over the touchable « Teil loopen statt den Song spielen aus » (27 x 4 dp)
+#57 > touche 270 814
+#57 DOIGT export « Eine Datei pro Spur erstellen »
+#58 ROUTE console/tab_Mix | MODE pro | EMPREINTE 744473444b | project=p-4d8f3121 no tuto
+#58 SON Son : le morceau joue (partie « H ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > touche 49 1050
+#58 DOIGT tab_Structure « Struktur »
+#59 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5679f0afb4 | project=p-4d8f3121 no tuto
+#59 SON Son : le morceau joue (partie « H ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 LAYOUT TARGET « Ton von Riser Riser stummschalten an » 40 x 22 dp (touch 48 x 48)
+#59 LAYOUT TARGET « Spur Riser solo hören aus » 40 x 22 dp (touch 48 x 48)
+#59 > touche 271 1050
+#59 DOIGT tab_Mix « Mix »
+#60 ROUTE console/tab_Mix | MODE pro | EMPREINTE 43e5c1849d | project=p-4d8f3121 no tuto
+#60 SON Son : le morceau joue (partie « H ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#60 > attends 60
+#61 ROUTE console/tab_Mix | MODE pro | EMPREINTE 49b0c8c5a5 | project=p-4d8f3121 no tuto
+#61 SON Son : le morceau joue (partie « J ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#61 > attends 10
+#62 ROUTE console/tab_Mix | MODE pro | EMPREINTE 34cb061a50 | project=p-4d8f3121 no tuto
+#62 SON Son : le morceau joue (partie « K ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#62 > attends 20
+#63 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7e6883c3e3 | project=p-4d8f3121 no tuto
+#63 SON Son : le morceau joue (partie « A »).
+#63 LAYOUT CUT « Gespeichert in Musik › BenStudio: Acid-Techno-01-drums-20261224-051350.wav, Acid-Techno-02-acid-303-20261224-051407.wav, Acid-Techno-03-riser-20261224-051424.wav » a word split over two lines
+#63 > touche 135 180
+#63 DOIGT console_pads «  Pad-Effekte »
+#64 ROUTE console/tab_Mix | MODE pro | EMPREINTE 14a3902cb8 | project=p-4d8f3121 no tuto
+#64 SON Son : le morceau joue (partie « A »).
+#64 LAYOUT CONTRAST « Spur für Spur » 4.39:1 (needs 4.5:1, 14 sp)
+#64 > touche 225 250
+#64 DOIGT export_target_AUTO « Auto (Acid Techno) · −7,5 LUFS »
+#65 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5cadec41b0 | project=p-4d8f3121 no tuto
+#65 SON Son : le morceau joue (partie « A »).
+#65 LAYOUT OVERLAP « Streaming · −14 LUFS » over the touchable « Tempo: 138 BPM Tempo ändern » (47 x 4 dp)
+#65 LAYOUT OVERLAP « Streaming · −14 LUFS » over the touchable « Ab einem Teil spielen » (92 x 4 dp)
+#65 > touche 150 223
+#65 DOIGT export_target_CLUB « Club · −7,5 LUFS »
+#66 ROUTE console/tab_Mix | MODE pro | EMPREINTE aa1284bb13 | project=p-4d8f3121 no tuto
+#66 SON Son : le morceau joue (partie « A »).
+#66 > glisse 520 800 520 350
+#66 DOIGT rien
+#67 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1c35500bce | project=p-4d8f3121 no tuto
+#67 SON Son : le morceau joue (partie « A »).
+#67 > touche 270 676
+#67 DOIGT export « Song-Datei erstellen »
+#68 ROUTE console/tab_Mix | MODE pro | EMPREINTE ee51e94051 | project=p-4d8f3121 no tuto
+#68 SON Son : le morceau joue (partie « A ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#68 > attends 45
+#69 ROUTE console/tab_Mix | MODE pro | EMPREINTE b843877ea1 | project=p-4d8f3121 no tuto
+#69 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#69 > attends 20
+#70 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2288e2c743 | project=p-4d8f3121 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 420 662
+#70 DOIGT help_Wahrgenommene Lautheit (LUFS) « Was ist „Wahrgenommene Lautheit (LUFS)“? »
+#70 AIDE help_Wahrgenommene
+#71 ROUTE dialogue:« Wahrgenommene Lautheit (LUFS) » | MODE pro | EMPREINTE f10d9232b4 | project=p-4d8f3121 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « Verstanden » 2.41:1 (needs 4.5:1, 14 sp)
+#71 > touche 426 708
+#71 DOIGT #12772 « Verstanden »
+#72 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2288e2c743 | project=p-4d8f3121 no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 520 800 520 350
+#72 DOIGT rien
+#73 ROUTE console/tab_Mix | MODE pro | EMPREINTE 161b2fc0f5 | project=p-4d8f3121 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT OVERLAP « 48 kHz · 24 Bit » over the touchable « Tempo: 138 BPM Tempo ändern » (51 x 4 dp)
+#73 LAYOUT OVERLAP « 48 kHz · 24 Bit » over the touchable « Ab einem Teil spielen » (31 x 4 dp)
+#73 > touche 491 954
+#73 DOIGT thumb_share « Meinen Song teilen »
+#73 DIALOGUE 0.3 s
+#74 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 88cd534465 | project=p-4d8f3121 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « Gespeichert in Musik › BenStudio:
+⁨Acid-Techno-song-club-20261224-051456.wav⁩ » over the touchable « Bereich schließen » (317 x 40 dp)
+#74 LAYOUT OVERLAP «  Anhören » over the touchable « Bereich schließen » (62 x 20 dp)
+#74 > touche 240 732
+#74 DOIGT share_target_STREAMING « Streaming »
+#74 DIALOGUE 0.2 s
+#75 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 1591fbc705 | project=p-4d8f3121 no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT OVERLAP « Lautstärke: −14,0, wie Streaming-Musik (−14 LUFS, der Pegel von Spotify und YouTube) » over the touchable « Bereich schließen » (174 x 72 dp)
+#75 > touche 474 174
+#75 DOIGT share_close
+#75 DIALOGUE 1.2 s
+#76 ROUTE console/tab_Mix | MODE pro | EMPREINTE 161b2fc0f5 | project=p-4d8f3121 no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 520 200 520 820
+#76 DOIGT rien
+#77 ROUTE console/tab_Mix | MODE pro | EMPREINTE a1a1927bc2 | project=p-4d8f3121 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « −14 LUFS über den ganzen Song: die Lautheit, auf die Spotify und YouTube alle Songs bringen. » over the touchable « Tempo: 138 BPM Tempo ändern » (63 x 4 dp)
+#77 LAYOUT OVERLAP « −14 LUFS über den ganzen Song: die Lautheit, auf die Spotify und YouTube alle Songs bringen. » over the touchable « Ab einem Teil spielen » (113 x 4 dp)
+#77 LAYOUT OVERLAP « −14 LUFS über den ganzen Song: die Lautheit, auf die Spotify und YouTube alle Songs bringen. » over the touchable « Teil loopen statt den Song spielen aus » (48 x 4 dp)
+#77 LAYOUT OVERLAP « −14 LUFS über den ganzen Song: die Lautheit, auf die Spotify und YouTube alle Songs bringen. » over the touchable « Bildschirm beschriften » (25 x 4 dp)
+#77 > touche 139 954
+#77 DOIGT thumb_undo « Rückgängig »
+#78 ROUTE console/tab_Mix | MODE pro | EMPREINTE f1e4b44b5c | project=p-4d8f3121 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « Laut wie im Club (−7,5 LUFS), gemessen an der lautesten Stelle. Dein Stil klingt schon so laut: hier zielen Club und Auto auf dieselbe Lautheit. » over the touchable « Tempo: 138 BPM Tempo ändern » (63 x 4 dp)
+#78 LAYOUT OVERLAP « Laut wie im Club (−7,5 LUFS), gemessen an der lautesten Stelle. Dein Stil klingt schon so laut: hier zielen Club und Auto auf dieselbe Lautheit. » over the touchable « Ab einem Teil spielen » (113 x 4 dp)
+#78 LAYOUT OVERLAP « Laut wie im Club (−7,5 LUFS), gemessen an der lautesten Stelle. Dein Stil klingt schon so laut: hier zielen Club und Auto auf dieselbe Lautheit. » over the touchable « Teil loopen statt den Song spielen aus » (48 x 4 dp)
+#78 LAYOUT OVERLAP « Laut wie im Club (−7,5 LUFS), gemessen an der lautesten Stelle. Dein Stil klingt schon so laut: hier zielen Club und Auto auf dieselbe Lautheit. » over the touchable « Bildschirm beschriften » (21 x 4 dp)
+#78 > fin
+#78 BENCH-VERDICT ok where=seat.fin
+#78 FIN : fin

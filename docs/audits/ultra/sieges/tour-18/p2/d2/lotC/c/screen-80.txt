@@ -1,0 +1,43 @@
+Écran 80 (588x1278)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 186,42
+texte « 프로 » @ 399,42
+icône ● @ 471,42
+bouton ▶ « 이 파트 » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 타임라인 » @ 84,186
+onglet « 파트 » [sélectionné] @ 185,186
+titre « 곡 » @ 96,279
+bouton « ? » @ 128,279
+texte « 타임라인은 파트를 순서대로 놓아요. 각각 마디 단위 길이가 있어요. 순서대로 추가하세요. » @ 294,340
+texte « 추가: » @ 64,395
+bouton « + A » @ 96,459
+bouton « + 새 파트 (A 복사) » @ 276,459
+bouton « + 빈 새 파트 » @ 132,540
+bouton (barres de son) «   곡에서 재생 중인 것 » @ 294,624
+titre « 곡 설정 » @ 294,690
+bouton « 멈추기 » [sélectionné] @ 170,756
+bouton « 다시 시작 » @ 298,756
+texte « 끝에서: » @ 73,756
+texte « 재생 중: » @ 76,840
+bouton « 곡 따라가기 » [sélectionné] @ 198,840
+bouton « 내 파트에 머물기 » @ 379,840
+texte « 화면에 재생 중인 파트가 보여요. » @ 167,902
+texte « 마디당 박 수: » [coupé] @ 98,944
+bouton « ? » [coupé] @ 176,941
+bouton (boussole) « 가이드  · 두 번째 파트 만들기 30 % » ⌃ [état « 접힘 »] @ 294,990
+icône (dossier ouvert) « 곡 » @ 48,1062
+icône ↶ « 실행 취소 » @ 147,1062
+icône ↷ « 다시 실행 » [désactivé] @ 240,1062
+bouton ▶ « 곡 » @ 333,1062
+texte « 100 템포 » @ 432,1062
+icône (trois points reliés) « 공유 » @ 531,1062
+onglet (ligne brisée et points) « 구성 » [sélectionné] @ 54,1158
+onglet (touches de piano) « 사운드 » @ 174,1158
+onglet (curseurs) « 믹스 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 더보기 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

@@ -1,0 +1,53 @@
+Écran 45 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton ● «  Enregistrer les mouvements de réglage » [coupé] @ 216,269
+icône (chronomètre) «  1 » [coupé] @ 469,269
+icône (horloge et flèche) [désactivé, coupé] @ 561,266
+titre « SON » @ 157,350
+bouton « ? » @ 155,350
+bouton « Panneau » @ 351,350
+bouton « Curseurs » [sélectionné] @ 502,350
+icône ← @ 78,434
+texte « Favoris » @ 344,434
+bouton ★ (créneaux) « Acide chantier Carré · piquant » [sélectionné] @ 308,530
+icône ✕ @ 526,530
+bouton (dé) « Au hasard » @ 172,632
+bouton ★ « Déjà dans tes favoris » @ 444,632
+texte « Renommer « Acide chantier » » @ 308,722
+bouton ● « Enregistrer » @ 141,806
+texte « Enregistre tes mouvements de bouton pendant la lecture. » @ 413,806
+texte « Coupure » @ 294,869
+texte « 36 » @ 560,869
+curseur [état « 36 », à 35 %, poignée @ 233,932] @ 308,932
+texte « Résonance » @ 294,995
+texte « 82 » @ 560,995
+curseur [coupé, état « 82 », à 81 %, poignée @ 471,1042] @ 308,1042
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

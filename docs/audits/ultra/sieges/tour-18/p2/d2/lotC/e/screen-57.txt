@@ -1,0 +1,39 @@
+Écran 57 (540x1170)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 161,42
+texte « Pro » @ 349,42
+icône ● @ 421,42
+bouton ▶ « bagian ini » @ 494,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 495,114
+onglet « Timeline » @ 91,186
+onglet « Bagian » [sélectionné] @ 216,186
+titre « LAGUNYA » @ 136,279
+bouton « ? » @ 208,279
+texte « Garis waktu menyusun bagianmu secara berurutan, masing-masing dengan panjangnya dalam birama. Tambahkan secara berurutan. » @ 270,353
+texte « Tambah: » @ 85,421
+bouton « + Bagian baru (salinan A) » [coupé] @ 325,455
+bouton « + A » [coupé] @ 96,458
+bouton (boussole) « Panduan  · Tambah melodi 25 % » ⌄ [état « terbuka »] @ 270,498
+texte « UNTUK MULAI » @ 270,576
+texte « Tambah melodi » @ 164,621
+texte « Mainkan beberapa not di keyboard sebuah trek: tetap di tangga nada. » @ 270,684
+texte « → » @ 61,750
+texte « Giliranmu: ketuk “Buka keyboard”. » @ 281,747
+bouton « ↗ Buka keyboard » @ 270,819
+texte « ↓ Lanjut di bawah » @ 134,888
+texte « ↓ Pilihannya » @ 405,888
+icône (dossier ouvert) « Lagu » @ 48,954
+icône ↶ « Urungkan » @ 139,954
+icône ↷ « Ulangi » [désactivé] @ 225,954
+bouton ▶ « lagu » @ 310,954
+texte « 120 Tempo » @ 400,954
+icône (trois points reliés) « Bagikan » @ 491,954
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 49,1050
+onglet (touches de piano) « Suara » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Lainnya » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

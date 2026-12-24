@@ -1,0 +1,28 @@
+Écran 67 (616x1371)
+dessin @ 308,36
+texte « Son de : Synthé » @ 150,108
+texte « Fermer » @ 537,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 308,186
+icône ← @ 60,264
+texte « Basses » @ 344,264
+bouton (vagues) (dents de scie) « Basse ronde Scie · tenu » @ 308,360
+icône ☆ @ 544,360
+bouton (vagues) (zigzag) « Basse sub Triangle · tenu » @ 308,468
+icône ☆ @ 544,468
+bouton (vagues) (dents de scie) « Basse reese Scie · tenu » @ 308,576
+icône ☆ @ 544,576
+bouton (vagues) (dents de scie) « Reese moderne Scie · 5 voix · tenu » @ 308,684
+icône ☆ @ 544,684
+bouton (vagues) (dents de scie) « Basse wobble Scie · tenu » @ 308,792
+icône ☆ @ 544,792
+bouton (vagues) (dents de scie) « Basse qui parle Scie · tenu » @ 308,900
+icône ☆ @ 544,900
+bouton (vagues) (dents de scie) « Basse growl Scie · 3 voix · tenu » @ 308,1008
+icône ☆ @ 544,1008
+bouton (vagues) (dents de scie) « Reese DnB Scie · 3 voix · tenu » @ 308,1116
+icône ☆ @ 544,1116
+bouton (vagues) (créneaux) « Basse riddim Carré · tenu » @ 308,1224
+icône ☆ @ 544,1224
+bouton (vagues) (dents de scie) « Basse neuro Scie · 3 voix · tenu » [coupé] @ 308,1291
+texte « Annuler » @ 545,1335
+texte « Favori « Mon son 1 » supprimé. » @ 255,1335

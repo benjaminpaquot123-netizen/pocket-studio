@@ -1,0 +1,26 @@
+Écran 7 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 2 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « DURAÇÃO DA MÚSICA » @ 178,324
+texte « Curto cerca de 1 min » @ 243,415
+texte « Completo cerca de 3 min 10 » [sélectionné] @ 657,415
+texte « A música inteira, com as partes que voltam, como uma faixa de verdade. » @ 373,502
+texte « Qual clima para a melodia? Eu escolho a escala e os acordes que combinam e travo o teclado nessa escala: impossível tocar nota errada, sem precisar de teoria musical. » @ 450,588
+titre « OS SONS DE VERDADE DO ESTILO » @ 240,678
+texte « Para soar mesmo como Afrobeats: Seleção Boom bap, Afrobeats, Seleção Reggaeton e afro (6,9 MB). “Faça uma música pra mim” vai pegar os sons dali. » @ 450,738
+bouton « Baixar os sons do estilo » @ 450,816
+texte « Toque num clima para ouvir: seus quatro acordes, tocados sobre a batida do estilo. » @ 396,907
+choix « Sombrio / épico Acordes menores: misteriosos, intensos ou meio tristes. » @ 450,999
+icône ▶ @ 78,999
+choix « Alegre / energético Acordes luminosos que dão energia. » [sélectionné] @ 450,1137
+icône ▶ @ 78,1137
+choix « Futurista / electro Uma cor menor fria e hipnótica, feita para o electro. » @ 450,1275
+icône ▶ @ 78,1275
+choix « Sonhador / viajante Acordes suaves que flutuam: é só se deixar levar. » [coupé] @ 450,1383
+icône ▶ [coupé] @ 78,1398
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

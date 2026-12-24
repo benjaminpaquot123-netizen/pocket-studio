@@ -1,0 +1,449 @@
+#0 SIEGE lang=pt-BR device=tablet8 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=425.4 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE f72db3044e | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 495
+#1 DOIGT launch_new « Nova música »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE dd07eb7285 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 450 390
+#2 DOIGT starter_wizard « Faça uma música pra mim »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 523a27fd58 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 450 1143
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:wizard | MODE pro | EMPREINTE 79cbdf80eb | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 450 1458
+#4 DOIGT wizard_family_Autres « Outros »
+#5 ROUTE dialogue:wizard | MODE pro | EMPREINTE 585c17d9bb | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « O som dos anos 80 de volta à moda (Stranger Things, Blinding Lights): uma caixa enorme que ressoa, um baixo que pulsa sem parar e notas de synth rodando em loop. » ellipsized (« … »)
+#5 > touche 450 1101
+#5 DOIGT wizard_style_afrobeats « Afrobeats »
+#6 ROUTE dialogue:wizard | MODE pro | EMPREINTE db70abc13c | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 478 1128
+#6 DOIGT wizard_style_choose_afrobeats « Escolher este estilo e continuar »
+#7 ROUTE dialogue:wizard | MODE pro | EMPREINTE 6c56e72964 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « Completo » 4.44:1 (needs 4.5:1, 16 sp)
+#7 LAYOUT CONTRAST « Alegre / energético » 4.30:1 (needs 4.5:1, 16 sp)
+#7 > touche 670 1455
+#7 DOIGT wizard_next « Próximo »
+#8 ROUTE dialogue:wizard | MODE pro | EMPREINTE 083a5aeae6 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 657 1015
+#8 DOIGT wizard_sound_1 « Kick 2 »
+#9 ROUTE dialogue:wizard | MODE pro | EMPREINTE 981ef78a20 | project=projet-1 no tuto
+#9 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#9 > touche 731 835
+#9 DOIGT wizard_line_listen «   Com a batida »
+#10 ROUTE dialogue:wizard | MODE pro | EMPREINTE 4e7ae57b4f | project=projet-1 no tuto
+#10 SON Son : un son de la bibliothèque joue (écoute).
+#10 > touche 78 919
+#10 DOIGT wizard_back
+#10 DIALOGUE 0.2 s
+#11 ROUTE dialogue:wizard | MODE pro | EMPREINTE 649e11da24 | project=projet-1 no tuto
+#11 SON Son : un son de la bibliothèque joue (écoute).
+#11 > touche 450 1388
+#11 DOIGT wizard_style_packs_download « Baixar os sons do estilo »
+#11 DIALOGUE 0.2 s
+#12 ROUTE dialogue:wizard | MODE pro | EMPREINTE b41d51cc4c | project=projet-1 no tuto
+#12 SON Son : un son de la bibliothèque joue (écoute).
+#12 > attends 20
+#12 DIALOGUE 0.5 s
+#13 ROUTE dialogue:wizard | MODE pro | EMPREINTE 3904cb304c | project=projet-1 no tuto
+#13 SON Son : un son de la bibliothèque joue (écoute).
+#13 > touche 450 1121
+#13 DOIGT wizard_folder_Pour ce style « Para este estilo »
+#13 DIALOGUE 0.2 s
+#14 ROUTE dialogue:wizard | MODE pro | EMPREINTE 0383394c82 | project=projet-1 no tuto
+#14 SON Son : un son de la bibliothèque joue (écoute).
+#14 > touche 243 1123
+#14 DOIGT wizard_sound_2 « Kick 3 »
+#14 DIALOGUE 0.5 s
+#15 ROUTE dialogue:wizard | MODE pro | EMPREINTE 7dcfa6acb7 | project=projet-1 no tuto
+#15 SON Son : un son de la bibliothèque joue (écoute).
+#15 LAYOUT CONTRAST « Afrobeats » 4.23:1 (needs 4.5:1, 12 sp)
+#15 > touche 670 1455
+#15 DOIGT wizard_next « Próximo »
+#15 DIALOGUE 0.3 s
+#16 ROUTE dialogue:wizard | MODE pro | EMPREINTE 86e77712f5 | project=projet-1 no tuto
+#16 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#16 > touche 78 919
+#16 DOIGT wizard_back
+#16 DIALOGUE 0.2 s
+#17 ROUTE dialogue:wizard | MODE pro | EMPREINTE b67aaea56c | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 450 1220
+#17 DOIGT wizard_folder_Autres « Outros »
+#17 DIALOGUE 0.2 s
+#18 ROUTE dialogue:wizard | MODE pro | EMPREINTE 39082f11ad | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 78 919
+#18 DOIGT wizard_back
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:wizard | MODE pro | EMPREINTE b67aaea56c | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 450 1121
+#19 DOIGT wizard_folder_Pour ce style « Para este estilo »
+#19 DIALOGUE 0.3 s
+#20 ROUTE dialogue:wizard | MODE pro | EMPREINTE 6dfcc6032f | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 243 1123
+#20 DOIGT wizard_sound_2 « Caisse claire 7 »
+#20 DIALOGUE 0.2 s
+#21 ROUTE dialogue:wizard | MODE pro | EMPREINTE 4ce077bb9d | project=projet-1 no tuto
+#21 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#21 LAYOUT CONTRAST « Afrobeats » 3.62:1 (needs 4.5:1, 12 sp)
+#21 > touche 670 1455
+#21 DOIGT wizard_next « Próximo »
+#21 DIALOGUE 0.2 s
+#22 ROUTE dialogue:wizard | MODE pro | EMPREINTE a6f5dda59a | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 670 1455
+#22 DOIGT wizard_next « Próximo »
+#22 DIALOGUE 0.2 s
+#23 ROUTE dialogue:wizard | MODE pro | EMPREINTE edf8771648 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 622 342
+#23 DOIGT wizard_enabled « Usar esta linha »
+#23 DIALOGUE 0.2 s
+#24 ROUTE dialogue:wizard | MODE pro | EMPREINTE b06a640adf | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 622 342
+#24 DOIGT wizard_enabled « Usar esta linha »
+#24 DIALOGUE 0.2 s
+#25 ROUTE dialogue:wizard | MODE pro | EMPREINTE edf8771648 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 670 1455
+#25 DOIGT wizard_next « Próximo »
+#25 DIALOGUE 0.2 s
+#26 ROUTE dialogue:wizard | MODE pro | EMPREINTE 25f713c332 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 622 342
+#26 DOIGT wizard_enabled « Usar esta linha »
+#26 DIALOGUE 0.2 s
+#27 ROUTE dialogue:wizard | MODE pro | EMPREINTE 3c2ce54c0f | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 670 1455
+#27 DOIGT wizard_next « Próximo »
+#27 DIALOGUE 0.3 s
+#28 ROUTE dialogue:wizard | MODE pro | EMPREINTE 715dc0e27b | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 657 768
+#28 DOIGT wizard_part_sound_1 « Baixo redondo »
+#28 DIALOGUE 0.4 s
+#29 ROUTE dialogue:wizard | MODE pro | EMPREINTE 2c7be6bf6c | project=projet-1 no tuto
+#29 SON Son : un son de la bibliothèque joue (écoute).
+#29 LAYOUT CONTRAST « Tocando… » 4.36:1 (needs 4.5:1, 12 sp)
+#29 > glisse 450 1350 450 350
+#29 DOIGT rien
+#29 DIALOGUE 0.2 s
+#30 ROUTE dialogue:wizard | MODE pro | EMPREINTE df1e858fbd | project=projet-1 no tuto
+#30 SON Son : un son de la bibliothèque joue (écoute).
+#30 > glisse 450 1350 450 350
+#30 DOIGT rien
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:wizard | MODE pro | EMPREINTE f18c11d89f | project=projet-1 no tuto
+#31 SON Son : un son de la bibliothèque joue (écoute).
+#31 LAYOUT CONTRAST « A receita » 4.15:1 (needs 4.5:1, 12 sp)
+#31 > touche 174 1370
+#31 DOIGT wizard_bass_grid_6 « 3-2-2-3 »
+#31 DIALOGUE 0.4 s
+#32 ROUTE dialogue:wizard | MODE pro | EMPREINTE 2e5ef62d38 | project=projet-1 no tuto
+#32 SON Son : un son de la bibliothèque joue (écoute).
+#32 LAYOUT CONTRAST « Gingado » 4.11:1 (needs 4.5:1, 12 sp)
+#32 > glisse 450 1200 450 700
+#32 DOIGT wizard_bass_grid_1 « Sem o tempo forte »
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:wizard | MODE pro | EMPREINTE 44796230c7 | project=projet-1 no tuto
+#33 SON Son : un son de la bibliothèque joue (écoute).
+#33 > touche 670 1455
+#33 DOIGT wizard_next « Próximo »
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:wizard | MODE pro | EMPREINTE 955e5bc7ea | project=projet-1 no tuto
+#34 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#34 > touche 243 1128
+#34 DOIGT wizard_part_sound_6 « Piano elétrico »
+#34 DIALOGUE 0.4 s
+#35 ROUTE dialogue:wizard | MODE pro | EMPREINTE c2287ce1a2 | project=projet-1 no tuto
+#35 SON Son : un son de la bibliothèque joue (écoute).
+#35 > touche 819 546
+#35 DOIGT wizard_part_enabled « Criar esta faixa »
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:wizard | MODE pro | EMPREINTE 7370634822 | project=projet-1 no tuto
+#36 SON Son : un son de la bibliothèque joue (écoute).
+#36 > touche 819 546
+#36 DOIGT wizard_part_enabled « Criar esta faixa »
+#36 DIALOGUE 0.2 s
+#37 ROUTE dialogue:wizard | MODE pro | EMPREINTE c2287ce1a2 | project=projet-1 no tuto
+#37 SON Son : un son de la bibliothèque joue (écoute).
+#37 > touche 670 1455
+#37 DOIGT wizard_next « Próximo »
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:wizard | MODE pro | EMPREINTE 894a7be51a | project=projet-1 no tuto
+#38 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#38 LAYOUT CONTRAST « Recomendado » 3.95:1 (needs 4.5:1, 12 sp)
+#38 > glisse 450 1350 450 350
+#38 DOIGT rien
+#38 DIALOGUE 0.2 s
+#39 ROUTE dialogue:wizard | MODE pro | EMPREINTE b18049fbdd | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > glisse 450 1350 450 350
+#39 DOIGT rien
+#39 DIALOGUE 0.2 s
+#40 ROUTE dialogue:wizard | MODE pro | EMPREINTE 25f1635e65 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 243 710
+#40 DOIGT wizard_part_sound_18 « Vibrafone FM »
+#40 DIALOGUE 0.5 s
+#41 ROUTE dialogue:wizard | MODE pro | EMPREINTE 2e2b19af3f | project=projet-1 no tuto
+#41 SON Son : un son de la bibliothèque joue (écoute).
+#41 LAYOUT CONTRAST « Tocando… » 3.77:1 (needs 4.5:1, 12 sp)
+#41 > touche 670 1455
+#41 DOIGT wizard_next « Próximo »
+#41 DIALOGUE 0.2 s
+#42 ROUTE dialogue:wizard | MODE pro | EMPREINTE 068dfaeb35 | project=projet-1 no tuto
+#42 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#42 > glisse 450 1300 450 300
+#42 DOIGT rien (texte « Percussão »)
+#42 DIALOGUE 0.2 s
+#43 ROUTE dialogue:wizard | MODE pro | EMPREINTE 502ccac3d1 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 858 48
+#43 DOIGT wizard_close
+#43 DIALOGUE 0.2 s
+#44 ROUTE dialogue:wizard_close_stay | MODE pro | EMPREINTE 06593920aa | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 620 838
+#44 DOIGT wizard_close_stay « Continuar »
+#44 DIALOGUE 0.2 s
+#45 ROUTE dialogue:wizard | MODE pro | EMPREINTE 502ccac3d1 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 670 1455
+#45 DOIGT wizard_create « Criar a música »
+#45 DIALOGUE 0.6 s
+#46 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 2d15385b00 | project=p-477250e2 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CUT « Contracanto » ellipsized (« … »)
+#46 > touche 472 1293
+#46 DOIGT thumb_play « Tocar a música »
+#47 ROUTE guide_panel/tab_Structure | MODE pro | EMPREINTE dcfe8d29bf | project=p-477250e2 no tuto
+#47 SON Son : le morceau joue (partie « A »).
+#47 LAYOUT CONTRAST « CAPÍTULO 1 · OS SONS E OS PADRÕES » 4.30:1 (needs 4.5:1, 12 sp)
+#47 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT CONTRAST « A ficha da faixa “Kick” » 3.95:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT CONTRAST « ↗ » 3.44:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT CONTRAST « Outra ideia de som » 4.02:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT CONTRAST « ↗ » 3.50:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT CONTRAST « Onde ele toca » 4.06:1 (needs 4.5:1, 14 sp)
+#47 > touche 450 403
+#47 DOIGT guide_bar « Guia »
+#48 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 7b38e166fa | project=p-477250e2 no tuto
+#48 SON Son : le morceau joue (partie « A »).
+#48 > touche 82 429
+#48 DOIGT timeline_name_inst:0 « Baixo »
+#49 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 1961c230d2 | project=p-477250e2 no tuto
+#49 SON Son : le morceau joue (partie « A »).
+#49 LAYOUT OVERLAP « Som de Baixo » over the touchable « Fechar painel » (143 x 28 dp)
+#49 LAYOUT OVERLAP « Fechar » over the touchable « Fechar painel » (46 x 20 dp)
+#49 LAYOUT OVERLAP « Toque num som: ele substitui o desta faixa na música inteira. » over the touchable « Fechar painel » (368 x 18 dp)
+#49 LAYOUT OVERLAP « Baixos » over the touchable « Fechar painel » (52 x 24 dp)
+#49 LAYOUT OVERLAP « Baixo redondo » over the touchable « Fechar painel » (97 x 17 dp)
+#49 LAYOUT OVERLAP « Serra · sustentado » over the touchable « Fechar painel » (110 x 16 dp)
+#49 LAYOUT OVERLAP « Baixo sub » over the touchable « Fechar painel » (66 x 17 dp)
+#49 LAYOUT OVERLAP « Triângulo · sustentado » over the touchable « Fechar painel » (134 x 16 dp)
+#49 LAYOUT OVERLAP « Baixo reese » over the touchable « Fechar painel » (78 x 17 dp)
+#49 LAYOUT OVERLAP « Reese moderno » over the touchable « Fechar painel » (105 x 17 dp)
+#49 LAYOUT OVERLAP « Serra · 5 vozes · sustentado » over the touchable « Fechar painel » (95 x 32 dp)
+#49 LAYOUT OVERLAP « Baixo wobble » over the touchable « Fechar painel » (91 x 17 dp)
+#49 LAYOUT OVERLAP « Baixo que fala » over the touchable « Fechar painel » (95 x 17 dp)
+#49 LAYOUT OVERLAP « Baixo growl » over the touchable « Fechar painel » (79 x 17 dp)
+#49 LAYOUT OVERLAP « Serra · 3 vozes · sustentado » over the touchable « Fechar painel » (96 x 32 dp)
+#49 LAYOUT OVERLAP « Reese DnB » over the touchable « Fechar painel » (72 x 17 dp)
+#49 LAYOUT OVERLAP « Baixo riddim » over the touchable « Fechar painel » (84 x 17 dp)
+#49 LAYOUT OVERLAP « Quadrada · sustentado » over the touchable « Fechar painel » (135 x 16 dp)
+#49 LAYOUT OVERLAP « Baixo neuro » over the touchable « Fechar painel » (80 x 17 dp)
+#49 LAYOUT OVERLAP « Sub puro » over the touchable « Fechar painel » (61 x 17 dp)
+#49 LAYOUT OVERLAP « Baixo rolante » over the touchable « Fechar painel » (88 x 17 dp)
+#49 LAYOUT OVERLAP « Baixo pluck » over the touchable « Fechar painel » (78 x 17 dp)
+#49 LAYOUT OVERLAP « Serra · curto » over the touchable « Fechar painel » (74 x 16 dp)
+#49 LAYOUT OVERLAP « 808 de synth » over the touchable « Fechar painel » (88 x 17 dp)
+#49 LAYOUT OVERLAP « Donk » over the touchable « Fechar painel » (35 x 17 dp)
+#49 LAYOUT OVERLAP « Triângulo · curto » over the touchable « Fechar painel » (99 x 16 dp)
+#49 LAYOUT OVERLAP « Sub quente » over the touchable « Fechar painel » (77 x 17 dp)
+#49 LAYOUT OVERLAP « Aleatório » over the touchable « Fechar painel » (63 x 20 dp)
+#49 LAYOUT OVERLAP « Guardar este som » over the touchable « Fechar painel » (121 x 20 dp)
+#49 LAYOUT OVERLAP « “Guardar este som” o salva nos seus favoritos, para todos os seus projetos. » over the touchable « Fechar painel » (455 x 18 dp)
+#49 LAYOUT OVERLAP « INSTRUMENTOS REAIS » over the touchable « Fechar painel » (156 x 16 dp)
+#49 LAYOUT OVERLAP « Gravados nota por nota. Para baixar uma vez só (Wi-Fi recomendado); enquanto isso, a faixa toca um som de synth. » over the touchable « Fechar painel » (564 x 36 dp)
+#49 LAYOUT OVERLAP « Piano de cauda » over the touchable « Fechar painel » (103 x 17 dp)
+#49 LAYOUT OVERLAP « Em breve » over the touchable « Fechar painel » (55 x 16 dp)
+#49 LAYOUT OVERLAP « Piano de concerto » over the touchable « Fechar painel » (122 x 17 dp)
+#49 LAYOUT OVERLAP « Cordas » over the touchable « Fechar painel » (48 x 5 dp)
+#49 LAYOUT OVERLAP « Cordas pizzicato » over the touchable « Fechar painel » (114 x 5 dp)
+#49 > touche 640 1095
+#49 DOIGT synth_sounds_15 « Sub quente »
+#50 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE b8d9d618f9 | project=p-477250e2 no tuto
+#50 SON Son : le morceau joue (partie « A »).
+#50 LAYOUT OVERLAP « Afrobeats » over « Som novo: Sub quente » (76 x 19 dp)
+#50 LAYOUT OVERLAP « Salvo » over « Som novo: Sub quente » (34 x 18 dp)
+#50 LAYOUT OVERLAP « Afrobeats » over the touchable « Fechar » (78 x 19 dp)
+#50 LAYOUT OVERLAP « Salvo » over the touchable « Fechar » (34 x 18 dp)
+#50 LAYOUT CONTRAST « Desfazer » 3.63:1 (needs 4.5:1, 14 sp)
+#50 LAYOUT LABEL « done_bar » touchable without text nor description
+#50 > touche 520 870
+#50 DOIGT rien
+#51 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 4926adbb98 | project=p-477250e2 no tuto
+#51 SON Son : le morceau joue (partie « A »).
+#51 LAYOUT OVERLAP « Afrobeats » over « “Lead” não toca mais em “B · Verso”. » (76 x 19 dp)
+#51 LAYOUT OVERLAP « Salvo » over « “Lead” não toca mais em “B · Verso”. » (34 x 18 dp)
+#51 > touche 379 42
+#51 DOIGT done_undo « Desfazer »
+#52 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE fb073f9c29 | project=p-477250e2 no tuto
+#52 SON Son : le morceau joue (partie « B »).
+#52 > appui-long 520 870
+#52 DOIGT rien
+#53 ROUTE dialogue:tl_open | MODE pro | EMPREINTE f409c8b14d | project=p-477250e2 no tuto
+#53 SON Son : le morceau joue (partie « B »).
+#53 > touche 707 140
+#53 DOIGT tl_open « Abrir em Notas »
+#54 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 64d2c62e49 | project=p-477250e2 no tuto
+#54 SON Son : le morceau joue (partie « B »).
+#54 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#54 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#54 > glisse 700 804 700 300
+#54 DOIGT rien
+#55 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a29fc28ad3 | project=p-477250e2 no tuto
+#55 SON Son : le morceau joue (partie « B »).
+#55 > touche 330 768
+#55 DOIGT rien
+#56 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d6cec4553d | project=p-477250e2 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 510 852
+#56 DOIGT rien
+#57 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e088fb74b7 | project=p-477250e2 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > touche 85 1389
+#57 DOIGT tab_Structure « Estrutura »
+#58 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE f38b83c581 | project=p-477250e2 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 271 183
+#58 DOIGT structure_parts « Partes »
+#59 ROUTE session/tab_Structure | MODE pro | EMPREINTE fff0d79134 | project=p-477250e2 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 750 971
+#59 DOIGT dans:part_0
+#60 ROUTE session/tab_Structure | MODE pro | EMPREINTE 144df71f69 | project=p-477250e2 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 48 1293
+#60 DOIGT thumb_projects « Meus projetos »
+#61 ROUTE dialogue:projects | MODE pro | EMPREINTE 84a1a6dcbc | project=p-477250e2 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 450 147
+#61 DOIGT project_wizard «   Faça uma música pra mim »
+#62 ROUTE dialogue:wizard | MODE pro | EMPREINTE 69338860ee | project=p-477250e2 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 450 1058
+#62 DOIGT wizard_family_Autres « Outros »
+#63 ROUTE dialogue:wizard | MODE pro | EMPREINTE 14dfb7f64d | project=p-477250e2 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 450 798
+#63 DOIGT wizard_style_reggaeton « Reggaeton »
+#64 ROUTE dialogue:wizard | MODE pro | EMPREINTE fb8fff9b43 | project=p-477250e2 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 478 966
+#64 DOIGT wizard_style_choose_reggaeton « Escolher este estilo e continuar »
+#65 ROUTE dialogue:wizard | MODE pro | EMPREINTE 33fff4b059 | project=p-477250e2 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « Sombrio / épico » 4.30:1 (needs 4.5:1, 16 sp)
+#65 > touche 450 1137
+#65 DOIGT wizard_mood_happy « Alegre / energético »
+#66 ROUTE dialogue:wizard | MODE pro | EMPREINTE b9f29b2289 | project=p-477250e2 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT LABEL « wizard_mood_listen_happy » touchable without text nor description
+#66 > touche 858 48
+#66 DOIGT wizard_close
+#67 ROUTE dialogue:projects | MODE pro | EMPREINTE d67c7e15a9 | project=p-477250e2 no tuto
+#67 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#67 > touche 450 147
+#67 DOIGT project_wizard «   Faça uma música pra mim »
+#68 ROUTE dialogue:wizard | MODE pro | EMPREINTE 69338860ee | project=p-477250e2 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 450 1058
+#68 DOIGT wizard_family_Autres « Outros »
+#69 ROUTE dialogue:wizard | MODE pro | EMPREINTE 14dfb7f64d | project=p-477250e2 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 450 798
+#69 DOIGT wizard_style_reggaeton « Reggaeton »
+#70 ROUTE dialogue:wizard | MODE pro | EMPREINTE fb8fff9b43 | project=p-477250e2 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 478 966
+#70 DOIGT wizard_style_choose_reggaeton « Escolher este estilo e continuar »
+#71 ROUTE dialogue:wizard | MODE pro | EMPREINTE 33fff4b059 | project=p-477250e2 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 670 1455
+#71 DOIGT wizard_next « Próximo »
+#72 ROUTE dialogue:wizard | MODE pro | EMPREINTE 5f0b3f801e | project=p-477250e2 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 858 48
+#72 DOIGT wizard_close
+#73 ROUTE dialogue:wizard_close_stay | MODE pro | EMPREINTE 06593920aa | project=p-477250e2 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 777 838
+#73 DOIGT wizard_close_confirm « Sair »
+#74 ROUTE dialogue:projects | MODE pro | EMPREINTE 99dd3b9a29 | project=p-477250e2 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 450 577
+#74 DOIGT project_p-477250e2 « Afrobeats »
+#75 ROUTE session/tab_Structure | MODE pro | EMPREINTE cb6523fb68 | project=p-477250e2 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 125 186
+#75 DOIGT structure_timeline « Linha do tempo »
+#76 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 95b39bc717 | project=p-477250e2 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 675 183
+#76 DOIGT timeline_help
+#77 ROUTE dialogue:timeline_help_text | MODE pro | EMPREINTE 1f45c087e7 | project=p-477250e2 no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « • Segure a bandeira de uma parte: a ficha dela (Virada, Break, Subida…). » 3.96:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « • Toque e segure uma casa: abrir, trocar de parte, repetir, cortar, duplicar. » 4.29:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « • Toque, segure e deslize: numa bandeira, move a parte; nos compassos, faz loop. » 3.77:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « • Dois dedos: zoom. Rolar com um dedo desliga “Seguir”, o Play religa. » 4.17:1 (needs 4.5:1, 14 sp)
+#77 > touche 776 996
+#77 DOIGT #20893 « Entendi »
+#78 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 95b39bc717 | project=p-477250e2 no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 82 1041
+#78 DOIGT timeline_name_inst:3 « Contracanto »
+#79 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 9f01c8828b | project=p-477250e2 no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT OVERLAP « Som de Contracanto » over the touchable « Fechar painel » (216 x 28 dp)
+#79 LAYOUT OVERLAP « Pluck » over the touchable « Fechar painel » (44 x 24 dp)
+#79 LAYOUT OVERLAP « Pluck » over the touchable « Fechar painel » (38 x 17 dp)
+#79 LAYOUT OVERLAP « Quadrada · curto » over the touchable « Fechar painel » (100 x 16 dp)
+#79 LAYOUT OVERLAP « Pluck future » over the touchable « Fechar painel » (82 x 17 dp)
+#79 LAYOUT OVERLAP « Serra · 4 vozes · curto » over the touchable « Fechar painel » (131 x 16 dp)
+#79 LAYOUT OVERLAP « Arpejo » over the touchable « Fechar painel » (45 x 17 dp)
+#79 LAYOUT OVERLAP « Sino » over the touchable « Fechar painel » (31 x 17 dp)
+#79 LAYOUT OVERLAP « Para baixar: 11 MB » over the touchable « Fechar painel » (107 x 16 dp)
+#79 LAYOUT OVERLAP « Para baixar: 16 MB » over the touchable « Fechar painel » (109 x 16 dp)
+#79 LAYOUT OVERLAP « Cordas » over the touchable « Fechar painel » (48 x 17 dp)
+#79 LAYOUT OVERLAP « Para baixar: 9 MB » over the touchable « Fechar painel » (104 x 16 dp)
+#79 LAYOUT OVERLAP « Cordas pizzicato » over the touchable « Fechar painel » (114 x 17 dp)
+#79 LAYOUT OVERLAP « Para baixar: 2 MB » over the touchable « Fechar painel » (103 x 16 dp)
+#79 LAYOUT OVERLAP « Metais » over the touchable « Fechar painel » (45 x 17 dp)
+#79 LAYOUT OVERLAP « Para baixar: 6 MB » over the touchable « Fechar painel » (104 x 16 dp)
+#79 LAYOUT OVERLAP « Madeiras » over the touchable « Fechar painel » (63 x 17 dp)
+#79 LAYOUT OVERLAP « Para baixar: 7 MB » over the touchable « Fechar painel » (102 x 16 dp)
+#79 LAYOUT OVERLAP « Harpa » over the touchable « Fechar painel » (41 x 17 dp)
+#79 LAYOUT OVERLAP « Para baixar: 4 MB » over the touchable « Fechar painel » (104 x 16 dp)
+#79 LAYOUT OVERLAP « Baixo 808 » over the touchable « Fechar painel » (68 x 17 dp)
+#79 LAYOUT OVERLAP « Desliza de uma nota para outra, nada para baixar » over the touchable « Fechar painel » (219 x 32 dp)
+#79 LAYOUT OVERLAP « Gravações: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domínio público), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Fechar painel » (560 x 36 dp)
+#79 > fin
+#79 BENCH-VERDICT ok where=seat.fin
+#79 FIN : fin

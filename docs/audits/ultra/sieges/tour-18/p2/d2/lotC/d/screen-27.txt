@@ -1,0 +1,20 @@
+Écran 27 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 7 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « HI-HAT ABERTO » @ 226,342
+bouton @ 622,342
+texte « Usar esta linha » @ 497,342
+texte « Um “tsss” mais longo: colocado entre os tempos, ele faz o ritmo respirar. » @ 450,426
+texte « Em Afrobeats: um hi-hat aberto leve no contratempo: dá ar acima dos shakers. » @ 432,489
+texte « 1 » @ 144,598
+texte « 2 » @ 348,598
+texte « 3 » @ 552,598
+texte « 4 » @ 756,598
+texte « Prévia: você poderá mudar estas casas depois, na grade. » @ 304,635
+texte « Esta linha vai ficar vazia: você pode adicioná-la depois tocando nos quadrados da grade. » @ 427,704
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

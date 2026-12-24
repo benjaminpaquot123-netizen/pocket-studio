@@ -1,0 +1,54 @@
+Écran 42 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 11 de 11 · Afrobeats » @ 138,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+titre « QUATRO BLOCOS » @ 175,237
+bouton « ? » @ 287,237
+texte « Como uma música de verdade: cada parte acrescenta sons à anterior, depois a Ponte faz uma pausa sem kick nem baixo antes do último Refrão. » @ 450,301
+texte « A » @ 63,364
+texte « Intro · o começo, de mansinho » @ 252,358
+texte « Hi-hat fechado, Lead » @ 196,386
+texte « B » @ 63,433
+texte « Verso · o groove, com o baixo » @ 248,427
+texte « Kick, Caixa, Hi-hat fechado, Baixo, Lead » @ 282,455
+texte « C » @ 63,502
+texte « Refrão · todo mundo toca » @ 226,496
+texte « Kick, Caixa, Hi-hat fechado, Percussão, Baixo, Pad, Lead, Contracanto » @ 418,524
+texte « D » @ 63,571
+texte « Ponte · uma pausa sem kick nem baixo » @ 295,565
+texte « Hi-hat fechado, Percussão, Pad, Lead » @ 271,593
+texte « A música: Intro → Verso → Pré-refrão → Refrão → Pós-refrão → Verso → Pré-refrão → Refrão → Ponte → Refrão → Fim: cerca de 3 min 10. » @ 450,649
+titre « SUA MÚSICA AFROBEATS » @ 196,763
+texte « Andamento 105 BPM, com swing. » @ 207,808
+texte « Kick (bumbo) » @ 428,853
+texte « Kick 3 » @ 828,853
+texte « 1 » @ 144,965
+texte « 2 » @ 348,965
+texte « 3 » @ 552,965
+texte « 4 » @ 756,965
+texte « Caixa (caixa clara) » @ 390,1007
+texte « Caisse claire 7 » @ 790,1007
+texte « 1 » @ 144,1119
+texte « 2 » @ 348,1119
+texte « 3 » @ 552,1119
+texte « 4 » @ 756,1119
+texte « Hi-hat fechado » @ 425,1161
+texte « Shaker » @ 826,1161
+texte « 1 » @ 144,1273
+texte « 2 » @ 348,1273
+texte « 3 » @ 552,1273
+texte « 4 » @ 756,1273
+texte « Percussão » @ 427,1315
+texte « Conga » @ 827,1315
+texte « 1 » @ 92,1393
+texte « 2 » @ 192,1393
+texte « 3 » @ 292,1393
+texte « 4 » @ 393,1393
+texte « 1 » @ 506,1393
+texte « 2 » @ 606,1393
+texte « 3 » @ 706,1393
+texte « 4 » @ 807,1393
+bouton « Voltar » @ 229,1455
+bouton « Criar a música » @ 670,1455

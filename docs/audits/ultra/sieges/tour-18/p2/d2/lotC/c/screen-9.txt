@@ -1,0 +1,309 @@
+Écran 9 (588x1278)
+icône (dossier ouvert) ✓ « 내 첫 비트 저장됨 » @ 147,42
+texte « 프로 » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ▶ « 이 파트 » @ 543,42
+bouton « 100  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « 드럼 16패드 » [sélectionné] @ 68,183
+onglet « Acid 303 애시드 루프 » @ 209,183
+onglet « 보컬 마이크 » @ 348,183
+onglet « 리믹스 분리 » @ 468,183
+bouton « 신스 » [coupé] @ 550,183
+image → @ 577,184
+texte « 파트: A » @ 51,243
+bouton ● «  내 패드 녹음 » [coupé] @ 128,266
+icône (chronomètre) «  1 » [coupé] @ 293,266
+bouton (horloge et flèche) «  방금 연주한 것 저장 » [désactivé, coupé] @ 459,269
+bouton « 모든 패드 » [sélectionné] @ 480,346
+titre « 스텝: 모든 패드 » @ 153,345
+bouton « ? » @ 242,345
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 163,410
+bouton [état « 비어 있음 »] @ 187,410
+bouton [état « 비어 있음 »] @ 211,410
+bouton [état « 비어 있음 »] @ 235,410
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 260,410
+bouton [état « 비어 있음 »] @ 285,410
+bouton [état « 비어 있음 »] @ 310,410
+bouton [état « 비어 있음 »] @ 335,410
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 360,410
+bouton [état « 비어 있음 »] @ 385,410
+bouton [état « 비어 있음 »] @ 410,410
+bouton [état « 비어 있음 »] @ 435,410
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 460,410
+bouton [état « 비어 있음 »] @ 485,410
+bouton [état « 비어 있음 »] @ 510,410
+bouton [état « 비어 있음 »] @ 535,410
+texte « 킥 » @ 96,411
+bouton [état « 비어 있음 »] @ 163,446
+bouton [état « 비어 있음 »] @ 187,446
+bouton [état « 비어 있음 »] @ 211,446
+bouton [état « 비어 있음 »] @ 235,446
+bouton [état « 비어 있음 »] @ 260,446
+bouton [état « 비어 있음 »] @ 285,446
+bouton [état « 비어 있음 »] @ 310,446
+bouton [état « 비어 있음 »] @ 335,446
+bouton [état « 비어 있음 »] @ 360,446
+bouton [état « 비어 있음 »] @ 385,446
+bouton [état « 비어 있음 »] @ 410,446
+bouton [état « 비어 있음 »] @ 435,446
+bouton [état « 비어 있음 »] @ 460,446
+bouton [état « 비어 있음 »] @ 485,446
+bouton [état « 비어 있음 »] @ 510,446
+bouton [état « 비어 있음 »] @ 535,446
+texte « 킥 2 » @ 96,447
+bouton [état « 비어 있음 »] @ 163,482
+bouton [état « 비어 있음 »] @ 187,482
+bouton [état « 비어 있음 »] @ 211,482
+bouton [état « 비어 있음 »] @ 235,482
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 260,482
+bouton [état « 비어 있음 »] @ 285,482
+bouton [état « 비어 있음 »] @ 310,482
+bouton [état « 비어 있음 »] @ 335,482
+bouton [état « 비어 있음 »] @ 360,482
+bouton [état « 비어 있음 »] @ 385,482
+bouton [état « 비어 있음 »] @ 410,482
+bouton [état « 비어 있음 »] @ 435,482
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 460,482
+bouton [état « 비어 있음 »] @ 485,482
+bouton [état « 비어 있음 »] @ 510,482
+bouton [état « 비어 있음 »] @ 535,482
+texte « 스네어 » @ 96,483
+bouton [état « 비어 있음 »] @ 163,518
+bouton [état « 비어 있음 »] @ 187,518
+bouton [état « 비어 있음 »] @ 211,518
+bouton [état « 비어 있음 »] @ 235,518
+bouton [état « 비어 있음 »] @ 260,518
+bouton [état « 비어 있음 »] @ 285,518
+bouton [état « 비어 있음 »] @ 310,518
+bouton [état « 비어 있음 »] @ 335,518
+bouton [état « 비어 있음 »] @ 360,518
+bouton [état « 비어 있음 »] @ 385,518
+bouton [état « 비어 있음 »] @ 410,518
+bouton [état « 비어 있음 »] @ 435,518
+bouton [état « 비어 있음 »] @ 460,518
+bouton [état « 비어 있음 »] @ 485,518
+bouton [état « 비어 있음 »] @ 510,518
+bouton [état « 비어 있음 »] @ 535,518
+texte « 스네어 2 » @ 96,519
+bouton [état « 비어 있음 »] @ 163,554
+bouton [état « 비어 있음 »] @ 187,554
+bouton [état « 비어 있음 »] @ 211,554
+bouton [état « 비어 있음 »] @ 235,554
+bouton [état « 비어 있음 »] @ 260,554
+bouton [état « 비어 있음 »] @ 285,554
+bouton [état « 비어 있음 »] @ 310,554
+bouton [état « 비어 있음 »] @ 335,554
+bouton [état « 비어 있음 »] @ 360,554
+bouton [état « 비어 있음 »] @ 385,554
+bouton [état « 비어 있음 »] @ 410,554
+bouton [état « 비어 있음 »] @ 435,554
+bouton [état « 비어 있음 »] @ 460,554
+bouton [état « 비어 있음 »] @ 485,554
+bouton [état « 비어 있음 »] @ 510,554
+bouton [état « 비어 있음 »] @ 535,554
+texte « 클랩 » @ 96,555
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 163,590
+bouton [état « 비어 있음 »] @ 187,590
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 211,590
+bouton [état « 비어 있음 »] @ 235,590
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 260,590
+bouton [état « 비어 있음 »] @ 285,590
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 310,590
+bouton [état « 비어 있음 »] @ 335,590
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 360,590
+bouton [état « 비어 있음 »] @ 385,590
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 410,590
+bouton [état « 비어 있음 »] @ 435,590
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 460,590
+bouton [état « 비어 있음 »] @ 485,590
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 510,590
+bouton [état « 비어 있음 »] @ 535,590
+texte « 하이햇 » @ 96,591
+bouton [état « 비어 있음 »] @ 163,626
+bouton [état « 비어 있음 »] @ 187,626
+bouton [état « 비어 있음 »] @ 211,626
+bouton [état « 비어 있음 »] @ 235,626
+bouton [état « 비어 있음 »] @ 260,626
+bouton [état « 비어 있음 »] @ 285,626
+bouton [état « 비어 있음 »] @ 310,626
+bouton [état « 비어 있음 »] @ 335,626
+bouton [état « 비어 있음 »] @ 360,626
+bouton [état « 비어 있음 »] @ 385,626
+bouton [état « 비어 있음 »] @ 410,626
+bouton [état « 비어 있음 »] @ 435,626
+bouton [état « 비어 있음 »] @ 460,626
+bouton [état « 비어 있음 »] @ 485,626
+bouton [sélectionné, état « 히트, 세기 100 % »] @ 510,626
+bouton [état « 비어 있음 »] @ 535,626
+texte « 오픈 하이햇 » @ 96,627
+bouton [état « 비어 있음 »] @ 163,662
+bouton [état « 비어 있음 »] @ 187,662
+bouton [état « 비어 있음 »] @ 211,662
+bouton [état « 비어 있음 »] @ 235,662
+bouton [état « 비어 있음 »] @ 260,662
+bouton [état « 비어 있음 »] @ 285,662
+bouton [état « 비어 있음 »] @ 310,662
+bouton [état « 비어 있음 »] @ 335,662
+bouton [état « 비어 있음 »] @ 360,662
+bouton [état « 비어 있음 »] @ 385,662
+bouton [état « 비어 있음 »] @ 410,662
+bouton [état « 비어 있음 »] @ 435,662
+bouton [état « 비어 있음 »] @ 460,662
+bouton [état « 비어 있음 »] @ 485,662
+bouton [état « 비어 있음 »] @ 510,662
+bouton [état « 비어 있음 »] @ 535,662
+texte « 로우 탐 » @ 96,663
+bouton [état « 비어 있음 »] @ 163,698
+bouton [état « 비어 있음 »] @ 187,698
+bouton [état « 비어 있음 »] @ 211,698
+bouton [état « 비어 있음 »] @ 235,698
+bouton [état « 비어 있음 »] @ 260,698
+bouton [état « 비어 있음 »] @ 285,698
+bouton [état « 비어 있음 »] @ 310,698
+bouton [état « 비어 있음 »] @ 335,698
+bouton [état « 비어 있음 »] @ 360,698
+bouton [état « 비어 있음 »] @ 385,698
+bouton [état « 비어 있음 »] @ 410,698
+bouton [état « 비어 있음 »] @ 435,698
+bouton [état « 비어 있음 »] @ 460,698
+bouton [état « 비어 있음 »] @ 485,698
+bouton [état « 비어 있음 »] @ 510,698
+bouton [état « 비어 있음 »] @ 535,698
+texte « 미드 탐 » @ 96,699
+bouton [état « 비어 있음 »] @ 163,734
+bouton [état « 비어 있음 »] @ 187,734
+bouton [état « 비어 있음 »] @ 211,734
+bouton [état « 비어 있음 »] @ 235,734
+bouton [état « 비어 있음 »] @ 260,734
+bouton [état « 비어 있음 »] @ 285,734
+bouton [état « 비어 있음 »] @ 310,734
+bouton [état « 비어 있음 »] @ 335,734
+bouton [état « 비어 있음 »] @ 360,734
+bouton [état « 비어 있음 »] @ 385,734
+bouton [état « 비어 있음 »] @ 410,734
+bouton [état « 비어 있음 »] @ 435,734
+bouton [état « 비어 있음 »] @ 460,734
+bouton [état « 비어 있음 »] @ 485,734
+bouton [état « 비어 있음 »] @ 510,734
+bouton [état « 비어 있음 »] @ 535,734
+texte « 하이 탐 » @ 96,735
+bouton [état « 비어 있음 »] @ 163,770
+bouton [état « 비어 있음 »] @ 187,770
+bouton [état « 비어 있음 »] @ 211,770
+bouton [état « 비어 있음 »] @ 235,770
+bouton [état « 비어 있음 »] @ 260,770
+bouton [état « 비어 있음 »] @ 285,770
+bouton [état « 비어 있음 »] @ 310,770
+bouton [état « 비어 있음 »] @ 335,770
+bouton [état « 비어 있음 »] @ 360,770
+bouton [état « 비어 있음 »] @ 385,770
+bouton [état « 비어 있음 »] @ 410,770
+bouton [état « 비어 있음 »] @ 435,770
+bouton [état « 비어 있음 »] @ 460,770
+bouton [état « 비어 있음 »] @ 485,770
+bouton [état « 비어 있음 »] @ 510,770
+bouton [état « 비어 있음 »] @ 535,770
+texte « 림 » @ 96,771
+bouton [état « 비어 있음 »] @ 163,806
+bouton [état « 비어 있음 »] @ 187,806
+bouton [état « 비어 있음 »] @ 211,806
+bouton [état « 비어 있음 »] @ 235,806
+bouton [état « 비어 있음 »] @ 260,806
+bouton [état « 비어 있음 »] @ 285,806
+bouton [état « 비어 있음 »] @ 310,806
+bouton [état « 비어 있음 »] @ 335,806
+bouton [état « 비어 있음 »] @ 360,806
+bouton [état « 비어 있음 »] @ 385,806
+bouton [état « 비어 있음 »] @ 410,806
+bouton [état « 비어 있음 »] @ 435,806
+bouton [état « 비어 있음 »] @ 460,806
+bouton [état « 비어 있음 »] @ 485,806
+bouton [état « 비어 있음 »] @ 510,806
+bouton [état « 비어 있음 »] @ 535,806
+texte « 카우벨 » @ 96,807
+bouton [état « 비어 있음 »] @ 163,842
+bouton [état « 비어 있음 »] @ 187,842
+bouton [état « 비어 있음 »] @ 211,842
+bouton [état « 비어 있음 »] @ 235,842
+bouton [état « 비어 있음 »] @ 260,842
+bouton [état « 비어 있음 »] @ 285,842
+bouton [état « 비어 있음 »] @ 310,842
+bouton [état « 비어 있음 »] @ 335,842
+bouton [état « 비어 있음 »] @ 360,842
+bouton [état « 비어 있음 »] @ 385,842
+bouton [état « 비어 있음 »] @ 410,842
+bouton [état « 비어 있음 »] @ 435,842
+bouton [état « 비어 있음 »] @ 460,842
+bouton [état « 비어 있음 »] @ 485,842
+bouton [état « 비어 있음 »] @ 510,842
+bouton [état « 비어 있음 »] @ 535,842
+texte « 심벌 » @ 96,843
+bouton [état « 비어 있음 »] @ 163,878
+bouton [état « 비어 있음 »] @ 187,878
+bouton [état « 비어 있음 »] @ 211,878
+bouton [état « 비어 있음 »] @ 235,878
+bouton [état « 비어 있음 »] @ 260,878
+bouton [état « 비어 있음 »] @ 285,878
+bouton [état « 비어 있음 »] @ 310,878
+bouton [état « 비어 있음 »] @ 335,878
+bouton [état « 비어 있음 »] @ 360,878
+bouton [état « 비어 있음 »] @ 385,878
+bouton [état « 비어 있음 »] @ 410,878
+bouton [état « 비어 있음 »] @ 435,878
+bouton [état « 비어 있음 »] @ 460,878
+bouton [état « 비어 있음 »] @ 485,878
+bouton [état « 비어 있음 »] @ 510,878
+bouton [état « 비어 있음 »] @ 535,878
+texte « 셰이커 » @ 96,879
+bouton [état « 비어 있음 »] @ 163,914
+bouton [état « 비어 있음 »] @ 187,914
+bouton [état « 비어 있음 »] @ 211,914
+bouton [état « 비어 있음 »] @ 235,914
+bouton [état « 비어 있음 »] @ 260,914
+bouton [état « 비어 있음 »] @ 285,914
+bouton [état « 비어 있음 »] @ 310,914
+bouton [état « 비어 있음 »] @ 335,914
+bouton [état « 비어 있음 »] @ 360,914
+bouton [état « 비어 있음 »] @ 385,914
+bouton [état « 비어 있음 »] @ 410,914
+bouton [état « 비어 있음 »] @ 435,914
+bouton [état « 비어 있음 »] @ 460,914
+bouton [état « 비어 있음 »] @ 485,914
+bouton [état « 비어 있음 »] @ 510,914
+bouton [état « 비어 있음 »] @ 535,914
+texte « 콩가 » @ 96,915
+bouton [coupé, état « 비어 있음 »] @ 163,944
+bouton [coupé, état « 비어 있음 »] @ 187,944
+bouton [coupé, état « 비어 있음 »] @ 211,944
+bouton [coupé, état « 비어 있음 »] @ 235,944
+bouton [coupé, état « 비어 있음 »] @ 260,944
+bouton [coupé, état « 비어 있음 »] @ 285,944
+bouton [coupé, état « 비어 있음 »] @ 310,944
+bouton [coupé, état « 비어 있음 »] @ 335,944
+bouton [coupé, état « 비어 있음 »] @ 360,944
+bouton [coupé, état « 비어 있음 »] @ 385,944
+bouton [coupé, état « 비어 있음 »] @ 410,944
+bouton [coupé, état « 비어 있음 »] @ 435,944
+bouton [coupé, état « 비어 있음 »] @ 460,944
+bouton [coupé, état « 비어 있음 »] @ 485,944
+bouton [coupé, état « 비어 있음 »] @ 510,944
+bouton [coupé, état « 비어 있음 »] @ 535,944
+texte « 잽 » [coupé] @ 96,945
+bouton (boussole) « 가이드  · 멜로디 더하기 23 % » ⌃ [état « 접힘 »] @ 294,990
+icône (dossier ouvert) « 곡 » @ 48,1062
+icône ↶ « 실행 취소 » @ 147,1062
+icône ↷ « 다시 실행 » [désactivé] @ 240,1062
+bouton ▶ « 곡 » @ 333,1062
+texte « 100 템포 » @ 432,1062
+icône (trois points reliés) « 공유 » @ 531,1062
+onglet (ligne brisée et points) « 구성 » @ 54,1158
+onglet (touches de piano) « 사운드 » [sélectionné] @ 174,1158
+onglet (curseurs) « 믹스 » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « 더보기 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

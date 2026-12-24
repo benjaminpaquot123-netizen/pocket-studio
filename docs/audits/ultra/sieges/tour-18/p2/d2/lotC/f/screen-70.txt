@@ -1,0 +1,42 @@
+Écran 70 (540x1170)
+icône (dossier ouvert) ✓ « Acid Techno Gespeichert » @ 159,42
+texte « Pro » @ 345,42
+icône ● @ 417,42
+bouton ▶ « dieser Teil » @ 492,42
+bouton « 138  BPM » @ 73,114
+icône « Intro 2 Start Takt 1/176 » ▾ @ 230,114
+bouton (flèches en boucle) [état « aus »] @ 414,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+bouton « Ohne Limiter (fürs Mastering) » [coupé] @ 217,148
+texte « Mit dieser Wahl wechselt der Export von 32 Bit Gleitkomma zu 24 Bit. » @ 270,203
+bouton « Fertige Datei 48 kHz · 24 Bit » ⌄ @ 248,279
+bouton « ? » @ 476,279
+bouton « Song-Datei erstellen » @ 270,365
+texte « Gespeichert in Musik › BenStudio: Acid-Techno-song-club-20261224-051456.wav » @ 270,440
+texte « Fertig, aber leiser als das Ziel (−3,1 LU) » @ 242,494
+texte « Dauer: 5 min 6 s » @ 116,525
+texte « Pegel: leiser als das Ziel (Club) » @ 184,555
+texte « Spitze: unter dem Limit, keine Übersteuerung » @ 247,585
+texte « WAV, 48 kHz, 24 Bit » @ 132,615
+bouton « ? » @ 420,662
+texte « −10,6 LUFS integriert · Spitze −1,1 dBTP » @ 220,662
+texte « Ziel: Club · −7,5 LUFS » @ 139,709
+texte « Abstand zum Ziel: −3,1 LU. » @ 167,748
+bouton « Teilen » @ 270,810
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 30 % » ⌃ [état « eingeklappt »] @ 270,882
+icône (dossier ouvert) « Songs » @ 48,954
+icône ↶ « Rückgängig » @ 139,954
+icône ↷ « Wiederholen » [désactivé] @ 224,954
+bouton ▶ « der Song » @ 310,954
+texte « 138 Tempo » @ 400,954
+icône (trois points reliés) « Teilen » @ 491,954
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Sounds » @ 160,1050
+onglet (curseurs) « Mix » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Mehr » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Notieren » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Feedback-Modus » @ 138,1140

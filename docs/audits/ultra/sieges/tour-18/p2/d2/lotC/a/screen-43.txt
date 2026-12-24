@@ -1,0 +1,7 @@
+Écran 43 (1035x1243)
+texte « Eerst het scheidingsmodel » @ 361,468
+texte « Om een nummer te scheiden, downloadt de app eerst het model: 174 MB, maar één keer. » @ 517,546
+texte « Daarna splitst de app je nummer in drums, bas, zang en de rest: alles voor je remix. » @ 517,618
+texte « Je zit niet op wifi: deze 174 MB gaan van je mobiele data af. » @ 429,675
+texte « Later » @ 334,762
+bouton « Kies het nummer, download dan het model » @ 646,762

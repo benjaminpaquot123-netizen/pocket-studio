@@ -1,0 +1,53 @@
+Écran 72 (1035x1243)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « dit deel » @ 990,42
+bouton « 120  BPM » @ 73,114
+icône « Refrein start maat 1/20 » ▾ @ 248,114
+bouton (flèches en boucle) « Lus » [état « uit »] @ 894,114
+bouton « ? » @ 990,114
+onglet « Tijdlijn » [sélectionné] @ 69,183
+onglet « Onderdelen » @ 210,183
+bouton » « Volgen » [sélectionné] @ 374,183
+bouton (flèches en boucle) « Loop » @ 509,183
+icône ⇕ @ 611,183
+icône (loupe +) @ 711,183
+icône (loupe −) @ 783,183
+icône (flèches vers les coins) [sélectionné] @ 855,183
+icône (? dans un rond) @ 927,183
+icône (quatre coins) @ 999,183
+texte « Onderdelen » @ 75,245
+texte « Maten » @ 49,285
+dessin @ 658,262
+texte « Drums » @ 60,351
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 56,408
+bouton (casque) [état « uit »] @ 125,408
+texte « Synth » @ 56,504
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 56,561
+bouton (casque) [état « uit »] @ 125,561
+texte « Audio 1 » @ 64,657
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 56,714
+bouton (casque) [état « uit »] @ 125,714
+texte « ▸ Ma chanson préférée nummer · 4 sporen » @ 144,810
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 56,870
+bouton (casque) [état « uit »] @ 125,870
+dessin « Tijdlijn: 1 deel, 8 sporen » @ 658,609
+bouton (boussole) « Gids  · Zet een ritme neer 9 % » ⌃ [état « ingeklapt »] @ 517,955
+icône (dossier ouvert) « Nummers » @ 48,1027
+icône ↶ « Ongedaan » @ 219,1027
+icône ↷ « Opnieuw » [désactivé] @ 384,1027
+bouton ▶ « het nummer » @ 559,1027
+texte « 120 Tempo » @ 740,1027
+icône (trois points reliés) « Delen » @ 909,1027
+onglet (ligne brisée et points) « Structuur » [sélectionné] @ 99,1123
+onglet (touches de piano) « Klanken » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

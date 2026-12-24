@@ -1,0 +1,5 @@
+Écran 25 (540x1170)
+texte « Simpan suara ini » @ 179,470
+champ « Nama suara » contenu «  » @ 270,567
+texte « Batal » @ 332,688
+texte « Simpan » [désactivé] @ 446,688

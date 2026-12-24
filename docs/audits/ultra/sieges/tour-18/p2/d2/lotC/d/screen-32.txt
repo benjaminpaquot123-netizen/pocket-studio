@@ -1,0 +1,45 @@
+Écran 32 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 8 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton (vagues) « Basse 1 · Afrobeats Sample de um pack » [coupé] @ 243,218
+icône ☆ [coupé] @ 396,209
+bouton (vagues) « Basse 5 · Afrobeats Sample de um pack » [coupé] @ 657,218
+icône ☆ [coupé] @ 810,209
+bouton (vagues) « Basse 9 · Afrobeats Sample de um pack » @ 243,314
+icône ☆ @ 396,314
+bouton (vagues) « Basse 10 · Afrobeats Sample de um pack » @ 657,314
+icône ☆ @ 810,314
+bouton (vagues) « Basse 11 · Afrobeats Sample de um pack » @ 243,422
+icône ☆ @ 396,422
+bouton (vagues) « Basse 12 · Afrobeats Sample de um pack » @ 657,422
+icône ☆ @ 810,422
+bouton (vagues) « Basse 13 · Afrobeats Sample de um pack » @ 243,530
+icône ☆ @ 396,530
+bouton (vagues) « Basse 14 · Afrobeats Sample de um pack » @ 657,530
+icône ☆ @ 810,530
+bouton (vagues) « Basse 15 · Afrobeats Sample de um pack » @ 243,638
+icône ☆ @ 396,638
+bouton (vagues) « Basse 16 · Afrobeats Sample de um pack » @ 657,638
+icône ☆ @ 810,638
+bouton (vagues) « 808 1 · Seleção Boom bap Sample de um pack » @ 243,748
+icône ☆ @ 396,748
+bouton (vagues) « Phrase de basse 1 · Seleção Boom bap Sample de um pack » @ 657,748
+icône ☆ @ 810,748
+bouton (vagues) « Phrase de basse 1 · Seleção Reggaeton e afro Sample de um pack » @ 243,873
+icône ☆ @ 396,873
+texte « Toque num som para ouvi-lo com a bateria e as faixas já escolhidas. Os sons dos packs baixados ficam no fim da lista. » @ 450,975
+titre « PADRÕES DE BAIXO » @ 166,1086
+bouton (barres de son) « O do próprio estilo A receita » @ 174,1166
+bouton (barres de son) « Sem o tempo forte Entre os kicks » @ 450,1166
+bouton (barres de son) « Com o tempo forte Sem buracos » @ 726,1166
+bouton (barres de son) « Semicolcheias Todas iguais » @ 174,1271
+bouton (barres de son) « Trance rolante Com quintas » @ 450,1271
+bouton (barres de son) « Arpejo rolante Três alturas » @ 726,1271
+bouton (barres de son) « 3-2-2-3 Gingado » [sélectionné] @ 174,1370
+bouton (barres de son) « Duas notas Quique de oitava » @ 450,1370
+bouton (barres de son) « Velocity e modulação Forte, suave: galope » [coupé] @ 726,1370
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

@@ -1,0 +1,49 @@
+Écran 21 (540x1170)
+icône ✓ « Beat pertamaku Tersimpan » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 158,114
+bouton « A » ▾ @ 346,114
+icône ● @ 421,114
+bouton ■ « bagian ini » @ 494,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A loop birama 1/1 » [désactivé] @ 235,186
+bouton « ? » @ 495,186
+bouton « Synth » @ 72,258
+bouton « Bass bulat » ⋮ @ 199,258
+icône ♪ « Suara » @ 335,258
+bouton « Bass 2 wobble » @ 462,258
+image ← @ 10,259
+image → @ 529,259
+texte « Bagian: A » @ 68,321
+texte « “Simpan suara ini” menyimpannya di favoritmu, untuk semua proyekmu. » [coupé] @ 270,346
+titre « PENGATURAN SUARA » @ 175,432
+texte « Bentuk gelombang » @ 135,477
+bouton (dents de scie) « Saw » [sélectionné] @ 102,540
+bouton (créneaux) « Square » @ 246,540
+bouton (zigzag) « Triangle » @ 410,540
+dessin @ 270,603
+texte « Cutoff » @ 73,603
+texte « 265 Hz » @ 460,603
+curseur [état « 265 Hz », à 38 %, poignée @ 216,666] @ 270,666
+dessin @ 270,729
+texte « Resonance » @ 97,729
+texte « 35% » @ 473,729
+curseur [état « 35% », à 35 %, poignée @ 203,792] @ 270,792
+bouton (touches de piano) « Keyboard » @ 430,870
+icône (dossier ouvert) « Lagu » @ 48,954
+icône ↶ « Urungkan » @ 118,954
+icône ↷ « Ulangi » [désactivé] @ 162,954
+bouton ■ « lagu » @ 227,954
+texte « 120 Tempo » @ 317,954
+icône (trois points reliés) « Bagikan » @ 387,954
+icône (boussole) « Panduan 25 % » [état « diciutkan »] @ 472,954
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Suara » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Lainnya » @ 491,1050
+dessin @ 19,391
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

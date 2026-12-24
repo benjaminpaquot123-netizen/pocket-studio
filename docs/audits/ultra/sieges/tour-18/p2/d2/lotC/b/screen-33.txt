@@ -1,0 +1,70 @@
+Écran 33 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton (dé) « Au hasard » [coupé] @ 172,300
+bouton ★ « Déjà dans tes favoris » [coupé] @ 444,300
+texte « Renommer « Acide chantier » » @ 308,384
+bouton ● « Enregistrer » [sélectionné] @ 141,473
+texte « Lance la lecture et tourne un bouton : son mouvement s'enregistre (Mix › Courbes). » @ 413,472
+curseur [état « 36 », à 35 %, poignée @ 92,558] @ 96,558
+texte « Coupure » @ 95,609
+texte « 36 » @ 96,637
+curseur [état « 82 », à 81 %, poignée @ 210,558] @ 203,558
+texte « Réso. » @ 202,609
+texte « 82 » @ 203,637
+curseur [état « 71 », à 70 %, poignée @ 313,558] @ 309,558
+texte « Env. » @ 309,609
+texte « 71 » @ 309,637
+curseur [état « 41 », à 40 %, poignée @ 412,558] @ 415,558
+texte « Déclin » @ 415,609
+texte « 41 » @ 415,637
+curseur [état « 71 », à 71 %, poignée @ 526,558] @ 521,558
+texte « Accent » @ 521,609
+texte « 71 » @ 521,637
+curseur [état « +0,0 », à 50 %, poignée @ 96,690] @ 96,690
+texte « Accordage » @ 96,741
+texte « +0,0 » @ 96,769
+curseur [état « mélange », à 59 %, poignée @ 205,690] @ 203,690
+texte « Onde » @ 202,741
+texte « mélange » @ 203,769
+curseur [état « 60 », à 59 %, poignée @ 311,690] @ 309,690
+texte « Satur. » @ 309,741
+texte « 60 » @ 309,769
+curseur [état « 55 », à 55 %, poignée @ 416,690] @ 415,690
+texte « Volume » @ 415,741
+texte « 55 » @ 415,769
+texte « Glisse vers le haut ou le bas pour tourner ; deux touchers : réglage de départ. » @ 308,816
+titre « EFFETS » @ 126,927
+bouton « ? » @ 188,927
+texte « Effets en place : 0 sur 8 » @ 162,976
+texte « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » @ 308,1022
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « Son renommé : « Acide chantier ». » @ 211,942
+texte « Compris » @ 523,993
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

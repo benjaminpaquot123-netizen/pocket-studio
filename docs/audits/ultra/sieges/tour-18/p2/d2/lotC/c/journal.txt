@@ -1,0 +1,700 @@
+#0 SIEGE lang=ko device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.1 simule_s=2.4 jvm_s=18.6 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE cc4aa0ed9b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 489 305
+#1 DOIGT launch_continue « 계속 »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f5fe184907 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 73 114
+#2 DOIGT top_tempo « 템포: 120 BPM »
+#3 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 1e079ac190 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « 템포 » over the touchable « 패널 닫기 » (40 x 33 dp)
+#3 LAYOUT OVERLAP « ? » over the touchable « 패널 닫기 » (7 x 15 dp)
+#3 LAYOUT OVERLAP « 닫기 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#3 LAYOUT OVERLAP « 120 » over the touchable « 패널 닫기 » (86 x 53 dp)
+#3 LAYOUT OVERLAP «  BPM » over the touchable « 패널 닫기 » (39 x 24 dp)
+#3 LAYOUT OVERLAP « 40~300 사이 » over the touchable « 패널 닫기 » (83 x 21 dp)
+#3 LAYOUT OVERLAP « 70 » over the touchable « 패널 닫기 » (21 x 19 dp)
+#3 LAYOUT OVERLAP « 90 » over the touchable « 패널 닫기 » (21 x 19 dp)
+#3 LAYOUT OVERLAP « 120 » over the touchable « 패널 닫기 » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 140 » over the touchable « 패널 닫기 » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 174 » over the touchable « 패널 닫기 » (32 x 19 dp)
+#3 LAYOUT OVERLAP « ½ » over the touchable « 패널 닫기 » (14 x 24 dp)
+#3 LAYOUT OVERLAP « ×2 » over the touchable « 패널 닫기 » (21 x 24 dp)
+#3 LAYOUT OVERLAP « 1 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 2 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 3 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 4 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 5 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 6 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 7 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 8 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 9 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 0 » over the touchable « 패널 닫기 » (14 x 27 dp)
+#3 LAYOUT OVERLAP « 확인 » over the touchable « 패널 닫기 » (40 x 33 dp)
+#3 LAYOUT OVERLAP « 박자에 맞춰 탭 » over the touchable « 패널 닫기 » (96 x 24 dp)
+#3 LAYOUT OVERLAP « 박마다 여기를 탭하세요. 템포가 따라와요. » over the touchable « 패널 닫기 » (215 x 19 dp)
+#3 > touche 111 852
+#3 DOIGT tempo_key_1 « 1 »
+#4 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE c62a20531a | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « 1 » over the touchable « 패널 닫기 » (29 x 53 dp)
+#4 > touche 294 1113
+#4 DOIGT tempo_key_0 « 0 »
+#5 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE f36aa74406 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « 10 » over the touchable « 패널 닫기 » (57 x 53 dp)
+#5 > touche 294 1113
+#5 DOIGT tempo_key_0 « 0 »
+#6 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 76e7d1a170 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « 100 » over the touchable « 패널 닫기 » (86 x 53 dp)
+#6 > touche 477 1113
+#6 DOIGT tempo_key_ok « 확인 »
+#7 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE bf4fd0a647 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > glisse 294 900 294 350
+#7 DOIGT rien
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 449239fd32 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « ⇠ » 4.27:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « ⇢ » 4.42:1 (needs 4.5:1, 14 sp)
+#8 > touche 480 346
+#8 DOIGT all_pads « 모든 패드 »
+#9 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e42af05e90 | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « 킥, 스텝 1 히트, 세기 100 % » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 5 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 9 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 13 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 킥 2, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 5 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 13 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 스네어 2, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 클랩, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 1 히트, 세기 100 % » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 3 히트, 세기 100 % » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 5 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 7 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 9 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 11 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 13 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 15 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이햇, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 15 히트, 세기 100 % » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 오픈 하이햇, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 로우 탐, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 미드 탐, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 하이 탐, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 림, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 카우벨, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 심벌, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 셰이커, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 1 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 2 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 3 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 4 비어 있음 » 14 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 5 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 6 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 7 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 8 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 9 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 10 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 11 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 12 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 13 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 14 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 LAYOUT TARGET « 콩가, 스텝 16 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#9 > touche 510 626
+#9 DOIGT cell_6_14 « 오픈 하이햇, 스텝 15 »
+#10 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e750606600 | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT TARGET « 오픈 하이햇, 스텝 15 비어 있음 » 15 x 22 dp (touch 48 x 48)
+#10 > touche 480 346
+#10 DOIGT all_pads « 모든 패드 »
+#11 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 449239fd32 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « 모든 패드 » 4.14:1 (needs 4.5:1, 14 sp)
+#11 > appui-long 325 430
+#11 DOIGT step_4 « 킥, 스텝 5 »
+#12 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE e0fa2c7f42 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 296 599
+#12 DOIGT roll_force_5 « 중간 »
+#13 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE ec8fcb6c71 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 534 521
+#13 DOIGT roll_close
+#14 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 449239fd32 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 393 901
+#14 DOIGT drum_bars_4 « 4 »
+#15 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 21e493805d | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « ⇠ » 4.34:1 (needs 4.5:1, 14 sp)
+#15 > touche 492 430
+#15 DOIGT drum_page_3 « 4 »
+#16 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b2de46f2a1 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 186 511
+#16 DOIGT dans:drum_pages « 따라가기 »
+#17 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d0a3cf4e33 | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 543 42
+#17 DOIGT top_play « 이 파트 재생 »
+#18 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 28ad13ac95 | project=projet-1 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > attends 3
+#19 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE cacf1ca6b1 | project=projet-1 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 543 42
+#19 DOIGT top_play « 정지 »
+#20 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d0a3cf4e33 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 471 42
+#20 DOIGT top_record
+#21 ROUTE dialogue:record_choice | MODE pro | EMPREINTE 96fd3b0ddc | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 294 672
+#21 DOIGT record_choice_pads «   패드 (드럼) »
+#22 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE afa30ca820 | project=projet-1 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > glisse 550 350 550 900
+#22 DOIGT rien
+#23 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b69dca2f31 | project=projet-1 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > tape 504 505 14 600
+#23 DOIGT pad_11 « 카우벨 »
+#24 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d5622e9216 | project=projet-1 no tuto
+#24 SON Son : la musique du projet joue en boucle ; le pad « 카우벨 » sonne (14 coups).
+#24 > touche 498 781
+#24 DOIGT record_stop «  정지 »
+#25 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2f6cf712b4 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 427 821
+#25 DOIGT take_redo « 다시 녹음 »
+#26 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 15e56fd4d9 | project=projet-1 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > attends 2
+#27 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d660f064a1 | project=projet-1 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > tape 504 505 10 900
+#27 DOIGT pad_11 « 카우벨 »
+#28 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 31e48eb6c6 | project=projet-1 no tuto
+#28 SON Son : la musique du projet joue en boucle ; le pad « 카우벨 » sonne (10 coups).
+#28 > touche 498 781
+#28 DOIGT record_stop «  정지 »
+#29 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9f821e8cbf | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 160 821
+#29 DOIGT take_keep « 저장 »
+#30 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9de40fc36d | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 550 900 550 420
+#30 DOIGT rien
+#31 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3240f8c996 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > glisse 70 743 325 744
+#31 DOIGT step_8 « 카우벨, 스텝 9 »
+#32 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 798e7c40fc | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 325 744 133 743
+#32 DOIGT step_12 « 카우벨, 스텝 13 »
+#33 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 1c13fd0c46 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 550 360 550 860
+#33 DOIGT rien
+#34 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9de40fc36d | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 224 415
+#34 DOIGT pad_5 « 하이햇 »
+#35 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 34aed56eec | project=projet-1 no tuto
+#35 SON Son : le pad « 하이햇 » sonne.
+#35 LAYOUT CONTRAST « 하이햇 » 4.29:1 (needs 4.5:1, 14 sp)
+#35 > glisse 550 900 550 380
+#35 DOIGT rien
+#36 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE fffe64cac6 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST «  내 패드 녹음 » 1.58:1 (needs 4.5:1, 14 sp)
+#36 LAYOUT CONTRAST «  방금 연주한 것 저장 » 2.23:1 (needs 4.5:1, 14 sp)
+#36 > touche 134 873
+#36 DOIGT fill_1 « 전체 »
+#37 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 21b9bcb792 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 209 873
+#37 DOIGT fill_2 « 1/2 »
+#38 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE fffe64cac6 | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « 1/2 » 4.23:1 (needs 4.5:1, 14 sp)
+#38 > touche 492 460
+#38 DOIGT drum_page_3 « 4 »
+#39 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2b0ac10dc9 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 204 934
+#39 DOIGT clear_bar « 비우기 · 4마디 »
+#40 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4937f08724 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 411 460
+#40 DOIGT drum_page_2 « 3 »
+#41 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3b3f973ad0 | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 83 934
+#41 DOIGT clear_pad « 지우기 »
+#42 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 69ce72623b | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 147 1062
+#42 DOIGT thumb_undo « 실행 취소 »
+#43 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d205acb170 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 550 183
+#43 DOIGT track_0 « 신스 »
+#44 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a8e0682894 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT TARGET « C# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « D# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « F# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « G# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « A# 4 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « C# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « D# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « F# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « G# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « A# 5 재생 » 15 x 91 dp (touch 48 x 91)
+#44 > touche 159 325
+#44 DOIGT mode_notes « 노트 »
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 366d9efe8b | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT TARGET « E5 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « D#5 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « D5 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « C#5 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « C5 C5 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « B4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « A#4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « A4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « G#4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « G4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « F#4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « F4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « E4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « D#4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 LAYOUT TARGET « D4 재생 » 36 x 20 dp (touch 48 x 48)
+#45 > touche 86 469
+#45 DOIGT chord_mode « 코드 »
+#46 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7864653000 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 109 706
+#46 DOIGT rien
+#47 ROUTE synth/tab_Sons | MODE pro | EMPREINTE fc3b065354 | project=projet-1 no tuto
+#47 SON Son : 3 notes du synthé.
+#47 > touche 335 796
+#47 DOIGT rien
+#48 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a6dab08ad3 | project=projet-1 no tuto
+#48 SON Son : 3 notes du synthé.
+#48 > appui-long 125 706
+#48 DOIGT rien
+#49 ROUTE dialogue:roll_note_menu | MODE pro | EMPREINTE 427e2c645a | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « 노트 삭제 » 3.42:1 (needs 4.5:1, 14 sp)
+#49 > retour
+#49 RETOUR
+#50 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 22930f077f | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « 1 » 3.62:1 (needs 4.5:1, 14 sp)
+#50 > glisse 557 950 557 350
+#50 DOIGT rien
+#51 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 92958646f4 | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT TARGET « C#4 재생 » 36 x 20 dp (touch 48 x 48)
+#51 LAYOUT TARGET « C4 C4 재생 » 36 x 20 dp (touch 48 x 48)
+#51 LAYOUT TARGET « B3 재생 » 36 x 20 dp (touch 48 x 48)
+#51 LAYOUT TARGET « A#3 재생 » 36 x 20 dp (touch 48 x 48)
+#51 > touche 543 114
+#51 DOIGT help_labels_button « 화면 이름표 »
+#51 AIDE help_labels_button
+#52 ROUTE help_labels | MODE pro | EMPREINTE d4c2a2389d | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT OVERLAP « 편집 중인 파트 » over the touchable « 프로 모드. 눌러서 모드를 바꾸세요. 모드 바꾸기 » (40 x 31 dp)
+#52 LAYOUT OVERLAP « 파트 순서 » over the touchable « 내 프로젝트 » (42 x 14 dp)
+#52 LAYOUT OVERLAP « 내 트랙 » over the touchable « 실행 취소 » (13 x 14 dp)
+#52 LAYOUT OVERLAP « 내 트랙 » over the touchable « 다시 실행 » (18 x 14 dp)
+#52 LAYOUT OVERLAP « 볼륨 » over the touchable « 곡 재생 곡 재생 » (16 x 14 dp)
+#52 LAYOUT OVERLAP « 실시간 연주 » over the touchable « 템포: 100 BPM 템포 바꾸기 » (24 x 19 dp)
+#52 LAYOUT OVERLAP « 프로젝트, 도움말 » over the touchable « 내 곡 공유 » (33 x 35 dp)
+#52 > touche 209 966
+#52 DOIGT help_labels_hide « 이름표 숨기기 »
+#52 AIDE help_labels_hide
+#53 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 92958646f4 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 45 186
+#53 DOIGT sons_Acide « Acid 303 »
+#54 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 1ee33276f7 | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CONTRAST « 애시드 루프 » 4.16:1 (needs 4.5:1, 12 sp)
+#54 LAYOUT CONTRAST « D » 4.24:1 (needs 4.5:1, 12 sp)
+#54 LAYOUT CONTRAST « ↑ » 2.42:1 (needs 4.5:1, 11 sp)
+#54 LAYOUT CONTRAST « C » 4.24:1 (needs 4.5:1, 12 sp)
+#54 LAYOUT CONTRAST « C » 4.34:1 (needs 4.5:1, 12 sp)
+#54 > glisse 560 800 560 420
+#54 DOIGT rien
+#55 ROUTE acid/tab_Sons | MODE pro | EMPREINTE c39b30aa32 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « ↑ » 3.79:1 (needs 4.5:1, 11 sp)
+#55 LAYOUT CONTRAST « ↑ » 2.47:1 (needs 4.5:1, 11 sp)
+#55 > touche 197 484
+#55 DOIGT acid_step_2 « C »
+#56 ROUTE acid/tab_Sons | MODE pro | EMPREINTE af4902c28d | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « C# » 1.66:1 (needs 4.5:1, 10 sp)
+#56 > touche 86 918
+#56 DOIGT dans:acid_step_marks « 노트 »
+#57 ROUTE acid/tab_Sons | MODE pro | EMPREINTE e02b9e918e | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « 노트 » 4.37:1 (needs 4.5:1, 14 sp)
+#57 > touche 261 301
+#57 DOIGT acid_step_3 « D »
+#58 ROUTE acid/tab_Sons | MODE pro | EMPREINTE eac665789d | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « D# » 4.24:1 (needs 4.5:1, 12 sp)
+#58 LAYOUT CONTRAST « ↑ » 2.50:1 (needs 4.5:1, 11 sp)
+#58 LAYOUT CONTRAST « D# » 1.67:1 (needs 4.5:1, 10 sp)
+#58 > touche 86 918
+#58 DOIGT dans:acid_step_marks « 노트 »
+#59 ROUTE acid/tab_Sons | MODE pro | EMPREINTE e2ff6e6693 | project=projet-1 no tuto
+#59 SON Son : rien ne joue.
+#59 LAYOUT CONTRAST « 노트 » 4.39:1 (needs 4.5:1, 14 sp)
+#59 > touche 325 301
+#59 DOIGT acid_step_4 « C »
+#60 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 8d4d5a1878 | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « C# » 4.24:1 (needs 4.5:1, 12 sp)
+#60 > touche 86 918
+#60 DOIGT dans:acid_step_marks « 노트 »
+#61 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 9d6cf0de37 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « 노트 » 4.45:1 (needs 4.5:1, 14 sp)
+#61 > touche 453 301
+#61 DOIGT acid_step_6 « C »
+#62 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 5c8f0c744e | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 78 798
+#62 DOIGT acid_key_0 « C »
+#63 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 1776041dea | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 70 390
+#63 DOIGT acid_step_8 « – »
+#64 ROUTE acid/tab_Sons | MODE pro | EMPREINTE aab5c5dea3 | project=projet-1 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « C » 3.66:1 (needs 4.5:1, 12 sp)
+#64 > touche 366 798
+#64 DOIGT acid_key_7 « G »
+#65 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 8627188f95 | project=projet-1 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « G » 4.34:1 (needs 4.5:1, 12 sp)
+#65 > touche 197 391
+#65 DOIGT acid_step_10 « D# »
+#66 ROUTE acid/tab_Sons | MODE pro | EMPREINTE b022e7da21 | project=projet-1 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « ↑ » 3.50:1 (needs 4.5:1, 11 sp)
+#66 > touche 86 918
+#66 DOIGT dans:acid_step_marks « 노트 »
+#67 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 375ae3891b | project=projet-1 no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 325 391
+#67 DOIGT acid_step_12 « C »
+#68 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f3e778f04a | project=projet-1 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « ⌒ » 4.22:1 (needs 4.5:1, 11 sp)
+#68 > touche 294 798
+#68 DOIGT acid_key_5 « F »
+#69 ROUTE acid/tab_Sons | MODE pro | EMPREINTE b2a4bef92a | project=projet-1 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 453 391
+#69 DOIGT acid_step_14 « C »
+#70 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 6350ab3809 | project=projet-1 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « C# » 4.34:1 (needs 4.5:1, 12 sp)
+#70 > touche 86 918
+#70 DOIGT dans:acid_step_marks « 노트 »
+#71 ROUTE acid/tab_Sons | MODE pro | EMPREINTE ad1d580bdf | project=projet-1 no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 560 860 560 320
+#71 DOIGT rien
+#72 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 056db07b0c | project=projet-1 no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 560 860 560 320
+#72 DOIGT rien
+#73 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 05f636bac7 | project=projet-1 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « 톱니파 » 3.60:1 (needs 4.5:1, 12 sp)
+#73 > glisse 560 860 560 320
+#73 DOIGT rien
+#74 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 379f9acba5 | project=projet-1 no tuto
+#74 SON Son : rien ne joue.
+#74 > glisse 92 470 92 400
+#74 DOIGT dans:acid_knob_0 « 컷오프 »
+#75 ROUTE acid/tab_Sons | MODE pro | EMPREINTE bfab623aed | project=projet-1 no tuto
+#75 SON Son : rien ne joue.
+#75 > tape 92 470 2 200
+#75 DOIGT dans:acid_knob_0 « 컷오프 »
+#76 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 379f9acba5 | project=projet-1 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 543 42
+#76 DOIGT top_play « 이 파트 재생 »
+#77 ROUTE acid/tab_Sons | MODE pro | EMPREINTE ccb8f2099e | project=projet-1 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 54 1158
+#77 DOIGT tab_Structure « 구성 »
+#78 ROUTE session/tab_Structure | MODE pro | EMPREINTE cc365a5487 | project=projet-1 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 LAYOUT CONTRAST « 타임라인 » 2.73:1 (needs 3.0:1, 14 sp)
+#78 > retour
+#78 RETOUR
+#79 ROUTE launch | MODE pro | EMPREINTE c7f360d4a6 | project=projet-1 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 294 305
+#79 DOIGT launch_continue « 계속 »
+#80 ROUTE session/tab_Structure | MODE pro | EMPREINTE 895fd8cce0 | project=projet-1 no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 174 1158
+#80 DOIGT tab_Sons « 사운드 »
+#81 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 3309402b2a | project=projet-1 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 289 679
+#81 DOIGT help_Acid 303 « “Acid 303”이란 뭘까요? »
+#81 AIDE help_Acid
+#82 ROUTE dialogue:help_listen | MODE pro | EMPREINTE 9fe9e1073d | project=projet-1 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 495 723
+#82 DOIGT #5750 « 알겠어요 »
+#83 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 3309402b2a | project=projet-1 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 68 183
+#83 DOIGT sons_Rythme « 드럼 »
+#84 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 246d29885e | project=projet-1 no tuto
+#84 SON Son : rien ne joue.
+#84 > glisse 560 860 560 460
+#84 DOIGT rien
+#85 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9fbe2cd379 | project=projet-1 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 492 580
+#85 DOIGT drum_page_3 « 4 »
+#86 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0d35923c69 | project=projet-1 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 471 42
+#86 DOIGT top_record
+#87 ROUTE dialogue:record_choice | MODE pro | EMPREINTE 96fd3b0ddc | project=projet-1 no tuto
+#87 SON Son : rien ne joue.
+#87 LAYOUT CONTRAST « 취소 » 1.79:1 (needs 4.5:1, 14 sp)
+#87 > touche 294 672
+#87 DOIGT record_choice_pads «   패드 (드럼) »
+#88 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 301dc27f8d | project=projet-1 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 > touche 498 390
+#88 DOIGT record_stop «  정지 »
+#89 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0345b7ca87 | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > fin
+#89 BENCH-VERDICT ok where=seat.fin
+#89 FIN : fin

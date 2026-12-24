@@ -1,0 +1,6 @@
+Écran 31 (540x1170)
+texte « Ganti nama trek » @ 196,453
+champ « Nama 10/24 » contenu « Bass utama » @ 270,566
+icône ✕ @ 444,557
+texte « Batal » @ 336,704
+texte « OK » @ 436,704

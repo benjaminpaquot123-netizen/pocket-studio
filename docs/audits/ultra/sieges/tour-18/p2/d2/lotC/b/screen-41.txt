@@ -1,0 +1,60 @@
+Écran 41 (616x1371)
+icône (dossier ouvert) ✓ « Mon premier rythme Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » @ 530,183
+image → @ 605,184
+texte « Partie : A » @ 67,243
+bouton ● «  Enregistrer les mouvements de réglage » [coupé] @ 216,269
+icône (chronomètre) «  1 » [coupé] @ 469,269
+icône (horloge et flèche) [désactivé, coupé] @ 561,266
+titre « SON » @ 157,350
+bouton « ? » @ 155,350
+bouton « Panneau » [sélectionné] @ 351,350
+bouton « Curseurs » @ 502,350
+icône ← @ 78,434
+texte « Classiques » @ 344,434
+bouton (vagues) (dents de scie) « Acide de base Scie » @ 308,530
+icône ☆ @ 526,530
+bouton (vagues) (dents de scie) « Squelchy Scie · piquant » @ 308,638
+icône ☆ @ 526,638
+bouton (vagues) (créneaux) « Da Funk Carré » @ 308,746
+icône ☆ @ 526,746
+bouton (dé) « Au hasard » @ 172,842
+bouton ★ « Garder ce son » @ 444,842
+texte « Enregistre tes mouvements de bouton pendant la lecture. » @ 413,926
+bouton ● « Enregistrer » @ 141,926
+curseur [état « 84 », à 84 %, poignée @ 104,1007] @ 96,1007
+texte « Coupure » [coupé] @ 95,1043
+curseur [état « 70 », à 70 %, poignée @ 207,1007] @ 203,1007
+texte « Réso. » [coupé] @ 202,1043
+curseur [état « 71 », à 70 %, poignée @ 313,1007] @ 309,1007
+texte « Env. » [coupé] @ 309,1043
+curseur [état « 41 », à 40 %, poignée @ 412,1007] @ 415,1007
+texte « Déclin » [coupé] @ 415,1043
+curseur [état « 71 », à 71 %, poignée @ 526,1007] @ 521,1007
+texte « Accent » [coupé] @ 521,1043
+bouton (boussole) « Guide  · Ajoute une mélodie 23 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

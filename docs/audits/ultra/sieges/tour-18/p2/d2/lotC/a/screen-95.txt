@@ -1,0 +1,28 @@
+Écran 95 (1035x1243)
+texte « Klank wijzigen » @ 141,35
+icône ▶ @ 921,48
+icône ✕ @ 993,48
+texte « Voor live-pad 8 » @ 95,69
+titre « NIEUWE GELUIDEN » @ 491,144
+texte « 84 » @ 966,144
+texte « Nieuwe packs: 31 · updates: 53 (337,9 MB). » @ 257,189
+bouton « Alles aanvullen » @ 517,252
+titre « JE GESPLITSTE NUMMERS » @ 201,372
+texte « Hun sporen (zang, drums, bas, de rest) knip je in stukjes voor je pads; ‘Bewaren’ zet ze hier. » @ 459,415
+bouton ✂ «  ‘Ma chanson préférée’ knippen » @ 517,477
+onglet (étincelles) « Effecten » @ 95,582
+onglet ◎ « Kicks » @ 246,582
+onglet ○ « Snares » @ 390,582
+onglet (main) « Claps » @ 534,582
+onglet (points en rond) « Gesloten hi-hats » @ 728,582
+onglet (points en rond) « Open hi-hats » [coupé] @ 937,582
+titre « KLANKEN » @ 115,669
+champ (loupe) « Zoek een geluid (snare, sirene…) » contenu «  » @ 517,741
+bouton (cotillons) « Feest 22 geluiden » › @ 517,838
+bouton ♪ « Overig 10 geluiden » › @ 517,937
+texte « Tik op ☆ bij een geluid om het terug te vinden in ‘Favorieten’. » @ 319,1006
+texte « Tik op een geluid om het te horen, ‘Plaatsen’ om het op live-pad 8 te zetten. » @ 385,1045
+titre « GELUIDSPACKS » @ 165,1146
+bouton « ? » @ 267,1146
+texte « Alleen downloaden als je wilt; elk pack kun je verwijderen om ruimte vrij te maken. » @ 417,1193
+bouton (nuage et flèche) «  Alles downloaden (84 packs, 337,9 MB) » [coupé] @ 517,1234

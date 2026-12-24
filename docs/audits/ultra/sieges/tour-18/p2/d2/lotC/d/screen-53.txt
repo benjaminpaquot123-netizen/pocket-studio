@@ -1,0 +1,21 @@
+Écran 53 (900x1509)
+texte « Parte 2 · B · Verso · Lead » @ 668,77
+icône (crayon) « Abrir em Notas » @ 707,140
+icône − « Silenciar a faixa nesta parte » @ 707,212
+icône ⇅ « Trocar de parte… » @ 707,284
+icône + « Uma vez a mais (× 2) » @ 707,358
+icône − « Uma vez a menos (× 1) » [désactivé] @ 707,430
+icône ✂ « Dividir a parte » [désactivé] @ 707,502
+icône (deux feuilles) « Duplicar a parte » @ 707,574
+icône + « Inserir uma parte depois… » @ 707,646
+texte « Transformar a parte » @ 646,711
+icône (étincelles) « Só esta » @ 707,774
+icône (barres de son) « Virada no fim » @ 707,846
+icône ❚❚ « Break depois · 4 comp. » @ 707,918
+icône (courbe qui monte) « Subida antes · 4 comp. » @ 707,990
+icône (haut-parleur et ondes) « Fade-in » @ 707,1062
+icône (haut-parleur et une onde) « Fade-out » @ 707,1134
+icône (drapeau) « Adicionar um final » @ 707,1206
+icône (curseurs) « Energia, duração, mais… » @ 707,1278
+icône (flèches en boucle) « Fazer loop nesta parte » @ 707,1352
+icône (poubelle) « Tirar a parte da música » @ 707,1424

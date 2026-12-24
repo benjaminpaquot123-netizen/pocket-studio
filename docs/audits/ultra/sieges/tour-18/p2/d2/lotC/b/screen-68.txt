@@ -1,0 +1,22 @@
+Écran 68 (616x1371)
+dessin @ 308,36
+texte « Son de : Synthé » @ 150,108
+texte « Fermer » @ 537,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 308,186
+champ (loupe) « Chercher un son (sirène…) » contenu «  » @ 308,270
+bouton (vagues) « Basses 16 sons » › @ 308,367
+bouton (éclair) « Leads 6 sons » › @ 308,466
+bouton (nuage) « Nappes 4 sons » › @ 308,565
+bouton (points épars) « Pluck 4 sons » › @ 308,664
+bouton (touches de piano) « Claviers 2 sons » › @ 308,763
+bouton (étincelles) « Effets 2 sons » › @ 308,862
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 277,931
+bouton (dé) « Au hasard » @ 163,993
+bouton ★ « Garder ce son » @ 453,993
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 308,1068
+titre « INSTRUMENTS RÉELS » @ 152,1122
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 308,1173
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 308,1255
+icône ▶ @ 544,1260
+texte « Annuler » @ 545,1335
+texte « Favori « Mon son 1 » supprimé. » @ 255,1335

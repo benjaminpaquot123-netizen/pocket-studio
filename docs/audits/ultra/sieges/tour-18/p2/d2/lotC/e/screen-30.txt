@@ -1,0 +1,5 @@
+Écran 30 (540x1170)
+texte « Ganti nama trek » @ 196,453
+champ « Nama 0/24 » contenu «  » @ 270,566
+texte « Batal » @ 336,704
+texte « OK » [désactivé] @ 436,704

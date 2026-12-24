@@ -1,0 +1,5 @@
+Écran 54 (540x1170)
+texte « Bagian yang diedit » @ 204,183
+icône ✓ « A » @ 237,240
+icône + « Bagian kosong baru » @ 237,314
+icône (crayon) « Ganti nama » @ 237,386

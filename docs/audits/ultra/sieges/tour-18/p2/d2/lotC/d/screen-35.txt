@@ -1,0 +1,44 @@
+Écran 35 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 9 de 11 · Afrobeats » @ 136,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+bouton « Criar agora com as escolhas recomendadas » @ 450,228
+titre « PAD / ACORDES » @ 146,324
+texte « Acordes que criam o clima: sustentados ou em batidinhas, dependendo do estilo. » @ 450,390
+texte « Em Afrobeats: O piano elétrico toca batidinhas saltitantes (3-3-4-3-3): é ele que faz dançar. » @ 450,468
+texte « Criar esta faixa » @ 411,546
+bouton [allumé] @ 819,546
+texte « C » @ 63,615
+texte « D » @ 114,615
+texte « Toca em Refrão e Ponte » @ 269,615
+titre « ESCOLHA O SOM » @ 152,720
+bouton (nuage) « Stab 1 · Seleção Reggaeton e afro Sample de um pack » @ 243,800
+icône ☆ @ 396,800
+bouton (nuage) (dents de scie) « Pad Serra · sobe devagar » @ 657,798
+icône ☆ @ 810,798
+bouton (nuage) (zigzag) « Pad quente Triângulo · sobe devagar » @ 243,911
+icône ☆ @ 396,911
+bouton (nuage) (dents de scie) « Acordes future bass Serra · 7 vozes · sustentado » @ 657,911
+icône ☆ @ 810,911
+bouton (nuage) (dents de scie) « Cordas Serra · sobe devagar » @ 243,1020
+icône ☆ @ 396,1020
+bouton (nuage) (créneaux) « Órgão Quadrada · sustentado » @ 657,1020
+icône ☆ @ 810,1020
+bouton (barres de son) (zigzag) « Piano elétrico Tocando… » [sélectionné] @ 243,1128
+icône ☆ @ 396,1128
+bouton (nuage) « Pad de acordes Um acorde inteiro por tecla » @ 657,1129
+icône ☆ @ 810,1129
+bouton (nuage) « String machine Cordas anos 70 » @ 243,1238
+icône ☆ @ 396,1238
+bouton (nuage) « Enxame Um enxame de serras, bem largo » @ 657,1239
+icône ☆ @ 810,1239
+bouton (nuage) « Stab 2 · Seleção Reggaeton e afro Sample de um pack » @ 243,1350
+icône ☆ @ 396,1350
+bouton (nuage) « Stab 3 · Seleção Reggaeton e afro Sample de um pack » @ 657,1350
+icône ☆ @ 810,1350
+bouton « Stab 4 · Seleção Reggaeton e afro Sample de um pack » (nuage) [coupé] @ 243,1412
+bouton « Stab 5 · Seleção Reggaeton e afro Sample de um pack » (nuage) [coupé] @ 657,1412
+bouton « Voltar » @ 229,1455
+bouton « Próximo » @ 670,1455

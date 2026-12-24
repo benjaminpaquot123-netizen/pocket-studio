@@ -1,0 +1,11 @@
+Écran 77 (900x1509)
+texte « Linha do tempo » @ 198,501
+texte « • Toque numa casa: silenciar ou reativar a faixa nesta parte. » @ 364,564
+texte « • Dois toques numa casa: abre no editor dela, nessa parte. » @ 357,609
+texte « • Tocar no nome de uma faixa: trocar o som dela (o kit, para a bateria). » @ 420,654
+texte « • Segure a bandeira de uma parte: a ficha dela (Virada, Break, Subida…). » @ 428,699
+texte « • Toque e segure uma casa: abrir, trocar de parte, repetir, cortar, duplicar. » @ 433,744
+texte « • Toque na régua: tocar a partir dessa parte. » @ 288,789
+texte « • Toque, segure e deslize: numa bandeira, move a parte; nos compassos, faz loop. » @ 450,849
+texte « • Dois dedos: zoom. Rolar com um dedo desliga “Seguir”, o Play religa. » @ 418,909
+texte « Entendi » @ 776,996

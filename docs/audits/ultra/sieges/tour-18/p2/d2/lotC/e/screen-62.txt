@@ -1,0 +1,29 @@
+Écran 62 (540x1170)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 161,42
+texte « Pro » @ 349,42
+icône ● @ 421,42
+bouton ▶ « bagian ini » @ 494,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 495,114
+bouton (maison) « Beranda Lanjut, lagu baru, Remix… » › @ 270,210
+bouton (dossier ouvert) « Proyekku Buka, buat, duplikat, bagikan lagu » › @ 270,315
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 270,426
+bouton (? dans un rond) « Bantuan Tur singkat, Panduan, kamus istilah » › @ 270,537
+bouton (drapeau) « Lagu pertamaku, bersama Panduan Kartu-kartu pertamanya, dari gaya sampai berbagi » › @ 270,663
+bouton (livre ouvert) « Istilah musik dan contoh suaranya Tiap kata dengan contoh suara » › @ 270,793
+bouton (boussole) « Panduan  · Tambah melodi 25 % » ⌃ [état « diciutkan »] @ 270,882
+icône (dossier ouvert) « Lagu » @ 48,954
+icône ↶ « Urungkan » @ 139,954
+icône ↷ « Ulangi » [désactivé] @ 225,954
+bouton ▶ « lagu » @ 310,954
+texte « 120 Tempo » @ 400,954
+icône (trois points reliés) « Bagikan » @ 491,954
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Suara » @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Lainnya » [sélectionné] @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

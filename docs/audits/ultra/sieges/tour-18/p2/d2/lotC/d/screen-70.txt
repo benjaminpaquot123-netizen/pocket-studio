@@ -1,0 +1,21 @@
+Écran 70 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 1: escolha um estilo » @ 141,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+texte « Escolha um estilo: eu preparo a bateria e depois as partes da música. Você pode mudar tudo depois. Toque num card para ler a descrição, ▶ para ouvir. » @ 450,195
+bouton (éclair) « Techno 10 estilos » ⌄ [état « fechado »] @ 450,285
+bouton (disque) « House 9 estilos » ⌄ [état « fechado »] @ 450,381
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « fechado »] @ 450,477
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « fechado »] @ 450,573
+bouton ♪ « Outros 4 estilos » ⌃ [état « aberto »] @ 450,669
+bouton « Reggaeton 96 BPM O ritmo latino que faz todo mundo dançar: o “bum-tchi-bum-tchi” do dembow, um baixo redondo e acordes que gingam. Para referência: • Bad Bunny – Tití Me Preguntó (2022) • Luis Fonsi feat. Daddy Yankee – Despacito (2017) • J Balvin & Willy William – Mi Gente (2017) • Daddy Yankee – Gasolina (2004) » @ 450,946
+icône ▶ @ 57,768
+bouton ▶ «  Criar e ouvir » @ 478,882
+bouton « Escolher este estilo e continuar » @ 478,966
+bouton ✓ « Afrobeats 105 BPM O pop vindo da Nigéria e de Gana: um groove solto e dançante, percussões que conversam e melodias ensolaradas. Para referência: Rema & Selena Gomez – Calm Down (2022) » @ 450,1257
+icône ▶ @ 57,1227
+bouton « Synthwave 105 BPM O som dos anos 80 de volta à moda (Stranger Things, Blinding Lights): uma caixa enorme que ressoa, um baixo que pulsa sem parar e notas de synth rodando em loop. Para referência: The Weeknd – Blinding Lights (2019) » @ 450,1419
+icône ▶ @ 57,1389
+bouton « Pop 116 BPM O pop das rádios de hoje: uma batida simples que dá vontade de mexer, os quatro acordes que se ouvem em todo lugar e uma melodia que gruda. Só falta a sua voz! Para referência: Sabrina Carpenter – Espresso (2024) » [coupé] @ 450,1507

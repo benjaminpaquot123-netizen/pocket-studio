@@ -1,0 +1,36 @@
+Écran 56 (1035x1243)
+icône − @ 271,48
+texte « 120 BPM » @ 341,48
+icône + @ 412,48
+texte « –.– » @ 484,48
+bouton ▶ @ 659,48
+texte « REC » @ 746,48
+bouton (carré dans un rond) « Alles stoppen » @ 911,48
+icône ← @ 45,48
+texte « Live-pads » @ 148,48
+icône − @ 895,135
+icône + @ 984,135
+texte « Pads » @ 832,135
+texte « 8 » @ 939,135
+texte « Kant-en-klare pads voorbereiden… » @ 406,135
+dessin « Pad 1 · leeg » @ 368,293
+texte « + » @ 369,293
+dessin « Pad 2 · leeg » @ 667,293
+texte « + » @ 668,293
+dessin « Pad 3 · leeg » @ 368,519
+texte « + » @ 369,519
+dessin « Pad 4 · leeg » @ 667,519
+texte « + » @ 668,519
+dessin « Pad 5 · leeg » @ 368,745
+texte « + » @ 369,745
+dessin « Pad 6 · leeg » @ 667,745
+texte « + » @ 668,745
+dessin « Pad 7 · leeg » @ 368,971
+texte « + » @ 369,971
+dessin « Pad 8 · leeg » @ 667,971
+texte « + » @ 668,971
+bouton (curseurs) « Live-effecten » ⌃ @ 517,1132
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

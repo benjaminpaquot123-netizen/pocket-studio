@@ -1,0 +1,63 @@
+Écran 47 (900x1509)
+icône (dossier ouvert) ✓ « Afrobeats Salvo » @ 267,42
+texte « Pro » @ 562,42
+icône ↶ [désactivé] @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+icône « Intro comp. 1/84 » ▾ @ 228,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Linha do tempo » [sélectionné] @ 113,183
+onglet « Partes » @ 271,183
+bouton » [sélectionné] @ 372,183
+bouton (flèches en boucle) @ 444,183
+icône (courbe) [coupé, sélectionné] @ 514,183
+icône (loupe +) @ 576,183
+icône (loupe −) @ 648,183
+icône (flèches vers les coins) @ 720,183
+icône (? dans un rond) @ 792,183
+icône (quatre coins) @ 864,183
+texte « Partes » @ 50,245
+texte « Compassos » @ 74,285
+dessin @ 591,262
+texte « Bateria » @ 82,344
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 174,344
+bouton (casque) [état « desligado »] @ 243,344
+dessin « Linha do tempo: 22 trechos · 9 partes diferentes, 9 faixas » [coupé] @ 591,335
+bouton (boussole) « Guia  · O kick: som, padrão, onde ele toca 26 % » ⌄ [état « aberto »] @ 450,403
+texte « CAPÍTULO 1 · OS SONS E OS PADRÕES » @ 450,481
+texte « O kick: som, padrão, onde ele toca » @ 314,526
+texte « Kick no 1, depois uma batida deslocada logo antes do 3: é isso que dá o impulso. » @ 445,574
+texte « → » @ 61,625
+texte « Sua vez: ouça este som sozinho e depois decida. » @ 346,640
+bouton ▶ « Ouvir sozinho » @ 741,640
+bouton « Guardar este som » @ 450,727
+texte « Ele cumpre seu papel: vamos para o próximo. » @ 256,782
+texte « ABRIR A TELA DO AJUSTE » @ 169,826
+texte « ↗ A ficha da faixa “Kick” » @ 450,886
+texte « ↗ Outra ideia de som » @ 450,970
+texte « ↗ Onde ele toca » @ 450,1054
+texte « ↗ Guardar este som nos meus favoritos » [coupé] @ 450,1112
+texte « ↓ Mais abaixo » @ 224,1152
+texte « ↓ As opções » @ 675,1152
+bouton « Mais tarde » @ 90,1218
+bouton « Pular » @ 216,1218
+bouton « Saiba mais » @ 346,1218
+bouton « Não sugerir mais » @ 536,1218
+icône (dossier ouvert) « Músicas » @ 48,1293
+icône ↶ « Desfazer » [désactivé] @ 193,1293
+icône ↷ « Refazer » [désactivé] @ 332,1293
+bouton ■ « a música » @ 472,1293
+texte « 105 Andamento » @ 621,1293
+icône (trois points reliés) « Compartilhar » @ 783,1293
+onglet (ligne brisée et points) « Estrutura » [sélectionné] @ 85,1389
+onglet (touches de piano) « Sons » @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

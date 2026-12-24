@@ -1,0 +1,7 @@
+Écran 103 (540x1170)
+texte « Yang sedang main » @ 209,382
+texte « Semua yang memengaruhi suara: efek, send, kurva yang bergerak. “Edit” membawamu ke tempat pengaturannya. » @ 270,470
+bouton « Seluruh lagu » @ 140,562
+bouton « A » [sélectionné] @ 275,562
+texte « Tidak ada yang memengaruhi suara di sini: tanpa efek, tanpa send, tidak ada yang bergerak. » @ 270,658
+texte « Tutup » @ 440,775

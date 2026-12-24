@@ -1,0 +1,6 @@
+Écran 24 (540x1170)
+texte « Simpan suara ini » @ 179,470
+champ « Nama suara » contenu « Suaraku 1 » @ 270,567
+icône ✕ @ 468,574
+texte « Batal » @ 332,688
+texte « Simpan » @ 446,688

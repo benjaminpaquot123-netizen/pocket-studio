@@ -1,0 +1,99 @@
+Écran 91 (1035x1243)
+icône ← @ 42,42
+bouton ▶ @ 214,42
+icône − @ 479,42
+texte « 120 BPM » @ 551,42
+icône + @ 623,42
+texte « ■ Gestopt » @ 894,42
+texte « REC » @ 987,42
+titre « Blokken » @ 128,42
+texte « Refrein start maat 1/24 » [désactivé] @ 98,114
+bouton « ? » @ 990,114
+bouton « Nieuwe versie » @ 223,192
+bouton « Erachter toevoegen » @ 429,192
+texte « De opname: » @ 70,192
+icône − @ 815,285
+icône + @ 903,285
+texte « Vakken » @ 740,285
+texte « 8 » @ 859,285
+bouton « Starten op 1 maat » @ 118,285
+bouton « ? » @ 246,285
+texte « Drums » @ 217,356
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 217,411
+texte « Acid 303 » @ 378,356
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 378,411
+texte « Synth » @ 539,356
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 539,411
+texte « Audio 1 » @ 700,356
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 700,411
+texte « Ma chanson préférée » @ 861,356
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 861,411
+bouton « ? » @ 72,390
+bouton « A » @ 72,489
+dessin @ 217,489
+dessin « Acid 303 · A · leeg » @ 378,489
+dessin @ 539,489
+dessin « Audio 1 · A · leeg » @ 700,489
+dessin @ 861,489
+bouton « B Refrein » @ 72,558
+dessin @ 217,558
+dessin « Acid 303 · B · Refrein · leeg » @ 378,558
+dessin @ 539,558
+dessin « Audio 1 · B · Refrein · leeg » @ 700,558
+dessin @ 861,558
+bouton « C » @ 72,627
+dessin @ 217,627
+dessin « Acid 303 · C · leeg » @ 378,627
+dessin @ 539,627
+dessin « Audio 1 · C · leeg » @ 700,627
+dessin @ 861,627
+bouton « D » @ 72,696
+dessin @ 217,696
+dessin « Acid 303 · D · leeg » @ 378,696
+dessin @ 539,696
+dessin « Audio 1 · D · leeg » @ 700,696
+dessin @ 861,696
+bouton « E » @ 72,765
+dessin @ 217,765
+dessin « Acid 303 · E · leeg » @ 378,765
+dessin @ 539,765
+dessin « Audio 1 · E · leeg » @ 700,765
+dessin @ 861,765
+bouton « F » @ 72,834
+dessin @ 217,834
+dessin « Acid 303 · F · leeg » @ 378,834
+dessin @ 539,834
+dessin « Audio 1 · F · leeg » @ 700,834
+dessin @ 861,834
+bouton « G » @ 72,903
+dessin @ 217,903
+dessin « Acid 303 · G · leeg » @ 378,903
+dessin @ 539,903
+dessin « Audio 1 · G · leeg » @ 700,903
+dessin @ 861,903
+bouton « H » [coupé] @ 72,957
+dessin [coupé] @ 217,957
+dessin « Acid 303 · H · leeg » [coupé] @ 378,957
+dessin [coupé] @ 539,957
+dessin « Audio 1 · H · leeg » [coupé] @ 700,957
+dessin [coupé] @ 861,957
+bouton « ■ Alles » @ 72,1018
+bouton « ■ » @ 217,1018
+bouton « ■ » @ 378,1018
+bouton « ■ » @ 539,1018
+bouton « ■ » @ 700,1018
+bouton « ■ » @ 861,1018
+icône (quatre coins) @ 993,282
+texte « Pads » @ 993,363
+texte « Effecten » @ 993,444
+texte « Noten » @ 993,525
+texte « Acid 303 » @ 993,606
+onglet (ligne brisée et points) « Structuur » @ 99,1123
+onglet (touches de piano) « Klanken » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » [sélectionné] @ 727,1123
+onglet ⋮ « Meer » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

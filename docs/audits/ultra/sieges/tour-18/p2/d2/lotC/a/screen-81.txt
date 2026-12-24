@@ -1,0 +1,8 @@
+Écran 81 (1035x1243)
+texte « Het is klaar » @ 230,476
+texte « Mijn-nummer-20261224-051115.m4a, er staat ook een kopie in Muziek › BenStudio. » @ 517,554
+texte « −28,9 LUFS geïntegreerd · piek −12,3 dBTP » @ 329,603
+texte « M4A, 48 kHz, 256 kb/s · 48 s » @ 265,636
+texte « Doel: geen (Doelvolume uit) » @ 260,669
+texte « Mijn bestanden bekijken » @ 658,755
+texte « OK » @ 857,755

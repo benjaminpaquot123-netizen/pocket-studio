@@ -1,0 +1,82 @@
+Écran 54 (900x1509)
+icône (dossier ouvert) ✓ « Afrobeats Salvo » @ 191,42
+texte « Pro » @ 410,42
+bouton « B · Verso » ▾ @ 522,42
+icône ↶ @ 634,42
+icône ↷ @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+icône « Verso comp. 7/84 » ▾ @ 228,114
+bouton (flèches en boucle) « Loop » [état « desligado »] @ 752,114
+bouton « ? » @ 855,114
+onglet « Voz 1 faixa » [coupé] @ 61,186
+onglet « Remix Separar » @ 176,186
+bouton « Baixo Sub quente » @ 329,186
+bouton « Piano elétrico » @ 478,186
+bouton « Lead Vibrafone FM » ⋮ @ 655,186
+icône ♪ « Som » @ 825,186
+image ← @ 10,187
+image → @ 889,187
+texte « Parte: B · Verso » @ 100,249
+texte « A música está tocando: toque na grade e esta parte fica nas suas mãos, em loop. » @ 387,277
+icône (poubelle et traits) «  Limpar » @ 811,351
+bouton « Teclado » @ 83,351
+bouton « Notas » [sélectionné] @ 213,351
+texte « Ajustar o som da faixa ↓ » @ 163,438
+bouton ● «  Gravar minha melodia » @ 192,531
+icône (chronomètre) «  1 » @ 422,531
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [désactivé] @ 652,531
+bouton « ? » @ 860,531
+bouton « ✏ Desenhar » [sélectionné] @ 129,648
+bouton « ⬚ Selecionar » @ 316,648
+bouton « Ver tudo » @ 482,648
+texte « − » @ 665,648
+texte « + » @ 812,648
+texte «   Zoom » @ 590,648
+texte « 100% » @ 739,648
+texte « − » @ 141,729
+icône « 8 comp. » ▾ @ 246,729
+texte « + » @ 351,729
+texte « Loop » @ 65,729
+texte «   Nota » @ 431,729
+bouton « 1/16 » @ 511,729
+bouton « 1/8 » [sélectionné] @ 605,729
+bouton « 1/4 » @ 694,729
+bouton « 1/2 » @ 784,729
+texte «   Grade » @ 75,804
+bouton « 1/8 » @ 158,804
+bouton « 1/16 » [sélectionné] @ 251,804
+bouton « 1/16 t » @ 355,804
+bouton « 1/32 » @ 461,804
+bouton « Acordes » @ 109,885
+bouton « Baixo fantasma » @ 284,885
+texte « No ritmo 50% » @ 480,885
+texte « 100% » @ 621,885
+texte « Limpar » @ 772,885
+bouton « ? » @ 693,885
+texte « comp. » @ 84,942
+bouton « 1 » @ 486,954
+bouton « 2 » [coupé] @ 853,954
+texte « Lá♯ » @ 84,1008
+texte « Lá » @ 84,1050
+texte « Sol♯ » @ 84,1092
+texte « Sol » @ 84,1134
+texte « Fá♯ » [coupé] @ 84,1170
+dessin « Grade de notas: 22 notas » [coupé] @ 492,1086
+bouton (boussole) « Guia  · O kick: som, padrão, onde ele toca 26 % » ⌃ [état « recolhido »] @ 450,1221
+icône (dossier ouvert) « Músicas » @ 48,1293
+icône ↶ « Desfazer » @ 193,1293
+icône ↷ « Refazer » @ 332,1293
+bouton ■ « a música » @ 472,1293
+texte « 105 Andamento » @ 621,1293
+icône (trois points reliés) « Compartilhar » @ 783,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

@@ -1,0 +1,53 @@
+Écran 45 (900x1509)
+texte « Faça uma música pra mim » @ 229,35
+icône ✕ @ 858,48
+texte « Etapa 11 de 11 · Afrobeats » @ 138,69
+bouton « Trocar » @ 394,120
+texte « Esta música ficará no modo Pro. » @ 171,120
+texte « D » @ 63,196
+texte « Ponte · uma pausa sem kick nem baixo » [coupé] @ 295,193
+texte « Hi-hat fechado, Percussão, Pad, Lead » @ 271,217
+texte « A música: Intro → Verso → Pré-refrão → Refrão → Pós-refrão → Verso → Pré-refrão → Refrão → Ponte → Refrão → Fim: cerca de 3 min 10. » @ 450,273
+titre « SUA MÚSICA AFROBEATS » @ 196,387
+texte « Andamento 105 BPM, com swing. » @ 207,432
+texte « Kick (bumbo) » @ 428,477
+texte « Kick 3 » @ 828,477
+texte « 1 » @ 144,589
+texte « 2 » @ 348,589
+texte « 3 » @ 552,589
+texte « 4 » @ 756,589
+texte « Caixa (caixa clara) » @ 390,631
+texte « Caisse claire 7 » @ 790,631
+texte « 1 » @ 144,743
+texte « 2 » @ 348,743
+texte « 3 » @ 552,743
+texte « 4 » @ 756,743
+texte « Hi-hat fechado » @ 425,785
+texte « Shaker » @ 826,785
+texte « 1 » @ 144,897
+texte « 2 » @ 348,897
+texte « 3 » @ 552,897
+texte « 4 » @ 756,897
+texte « Percussão » @ 427,939
+texte « Conga » @ 827,939
+texte « 1 » @ 92,1017
+texte « 2 » @ 192,1017
+texte « 3 » @ 292,1017
+texte « 4 » @ 393,1017
+texte « 1 » @ 506,1017
+texte « 2 » @ 606,1017
+texte « 3 » @ 706,1017
+texte « 4 » @ 807,1017
+texte « Hi-hat aberto » @ 409,1059
+texte « não usada » @ 810,1059
+texte « Prévia: você poderá mudar estas casas depois, na grade. » @ 304,1102
+texte « Clima: Alegre / energético. O teclado só toca notas que combinam. » @ 374,1143
+texte « Baixo » @ 384,1188
+texte « Baixo redondo » @ 792,1188
+texte « Piano » @ 387,1236
+texte « Piano elétrico » @ 795,1236
+texte « Lead » @ 388,1284
+texte « Vibrafone FM » @ 796,1284
+texte « “Criar a música” cria a música: cada som está no seu pad e a batida está na grade. Depois, um tour curto mostra como tocar a música inteira e ouvir cada parte. » @ 450,1374
+bouton « Voltar » @ 229,1455
+bouton « Criar a música » @ 670,1455

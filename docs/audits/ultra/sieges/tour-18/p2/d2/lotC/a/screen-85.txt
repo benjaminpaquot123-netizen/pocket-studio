@@ -1,0 +1,35 @@
+Écran 85 (1035x1243)
+icône (dossier ouvert) ✓ « Mijn project 1 Opgeslagen » @ 337,42
+texte « Pro » @ 702,42
+icône ↶ @ 774,42
+icône ↷ [désactivé] @ 846,42
+icône ● @ 918,42
+bouton ▶ « dit deel » @ 990,42
+bouton « 120  BPM » @ 73,114
+icône « Refrein start maat 1/24 » ▾ @ 248,114
+bouton (flèches en boucle) « Lus » [état « uit »] @ 894,114
+bouton « ? » @ 990,114
+bouton (maison) « Start Doorgaan, nieuw nummer, Remix… » › @ 518,210
+bouton (dossier ouvert) « Mijn projecten Een nummer openen, maken, dupliceren, delen » › @ 518,315
+bouton (dossier) « Mijn bestanden Terugvinden en delen: M4A, WAV, video, .zip » › @ 518,420
+bouton (? dans un rond) « Hulp Snelle rondleiding, de Gids, de woordenlijst » › @ 518,525
+bouton (drapeau) « Mijn eerste nummer, met de Gids De eerste kaarten, van de stijl tot het delen » › @ 518,630
+bouton (livre ouvert) « Muziekwoorden om te beluisteren Elk woord met een geluidsvoorbeeld » › @ 518,735
+bouton (roue dentée) « Instellingen Taal, thema, grootte, geluid, eenvoudige modus » › @ 518,840
+bouton (interrupteur) › « Naar de eenvoudige modus Vijf tabbladen: Mijn nummer, Ritme, Klavier, Mix, Delen » [coupé] @ 518,908
+bouton (boussole) « Gids  · Zet een ritme neer 17 % » ⌃ [état « ingeklapt »] @ 517,955
+icône (dossier ouvert) « Nummers » @ 48,1027
+icône ↶ « Ongedaan » @ 219,1027
+icône ↷ « Opnieuw » [désactivé] @ 384,1027
+bouton ▶ « het nummer » @ 559,1027
+texte « 120 Tempo » @ 740,1027
+icône (trois points reliés) « Delen » @ 909,1027
+onglet (ligne brisée et points) « Structuur » @ 99,1123
+onglet (touches de piano) « Klanken » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Meer » [sélectionné] @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noteren » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedbackmodus » @ 385,1213

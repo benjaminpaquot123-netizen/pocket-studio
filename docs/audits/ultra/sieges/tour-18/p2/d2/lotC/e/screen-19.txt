@@ -1,0 +1,58 @@
+Écran 19 (540x1170)
+icône ✓ « Beat pertamaku Tersimpan » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 158,114
+bouton « A » ▾ @ 346,114
+icône ● @ 421,114
+bouton ■ « bagian ini » @ 494,114
+bouton « 120  BPM » @ 73,186
+icône (flèches en boucle) « A loop birama 1/1 » [désactivé] @ 235,186
+bouton « ? » @ 495,186
+bouton « Synth » @ 72,258
+bouton « Bass bulat » ⋮ @ 199,258
+icône ♪ « Suara » @ 335,258
+bouton « Bass 2 wobble » @ 462,258
+image ← @ 10,259
+image → @ 529,259
+texte « Bagian: A » @ 68,321
+bouton « ✏ Gambar » [sélectionné] @ 121,378
+bouton « ⬚ Pilih » @ 267,378
+bouton « Lihat semua » @ 416,378
+texte « − » [désactivé] @ 141,459
+icône « 1 birama » ▾ @ 247,459
+texte « + » @ 353,459
+texte « Loop » @ 65,459
+texte «   Not » @ 427,459
+bouton « 1/16 » [coupé] @ 478,459
+bouton « Akor » @ 90,540
+bouton « Ghost bass » @ 225,540
+texte « Sesuai irama 50% » [coupé] @ 404,540
+texte « birama » @ 69,597
+bouton « 1 » @ 297,609
+dessin « A3 » @ 69,657
+dessin « G#3 » @ 69,687
+dessin « G3 » @ 69,717
+dessin « F#3 » @ 69,747
+dessin « F3 » @ 69,777
+dessin « E3 » @ 69,807
+dessin « D#3 » @ 69,837
+dessin « D3 » @ 69,867
+dessin « C#3 » @ 69,897
+texte « C3 » [coupé] @ 69,915
+dessin « Grid not: 3 not » [coupé] @ 297,780
+icône (dossier ouvert) « Lagu » @ 48,954
+icône ↶ « Urungkan » @ 118,954
+icône ↷ « Ulangi » [désactivé] @ 162,954
+bouton ■ « lagu » @ 227,954
+texte « 120 Tempo » @ 317,954
+icône (trois points reliés) « Bagikan » @ 387,954
+icône (boussole) « Panduan 25 % » [état « diciutkan »] @ 472,954
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Suara » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Lainnya » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

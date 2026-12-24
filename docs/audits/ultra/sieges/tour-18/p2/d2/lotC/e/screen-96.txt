@@ -1,0 +1,46 @@
+Écran 96 (540x1170)
+icône ✓ « Beat pertamaku Tersimpan » @ 274,36
+texte « Pro » @ 495,36
+icône (dossier ouvert) @ 158,114
+bouton « A » ▾ @ 346,114
+icône ● @ 421,114
+bouton ▶ « bagian ini » @ 494,114
+bouton « 120  BPM » @ 73,186
+bouton « ? » @ 495,186
+bouton « Melodi Lead trance » ⋮ @ 119,258
+icône ♪ « Suara » @ 287,258
+bouton « Bass utama Bass terang » @ 438,258
+image ← @ 10,259
+image → @ 529,259
+texte « Bagian: A » @ 68,321
+bouton « Keyboard » [coupé] @ 91,351
+bouton « Not » [coupé, sélectionné] @ 217,351
+icône (poubelle et traits) «  Kosongkan » [coupé] @ 429,354
+texte « Atur suara trek ↓ » @ 124,423
+bouton (boussole) « Panduan  · Snare digandakan dengan clap 41 % » ⌄ [état « terbuka »] @ 270,498
+texte « BAB 2 · LAYER » @ 270,576
+texte « Snare digandakan dengan clap » @ 270,642
+texte « Bersama-sama, “clak” yang lebih tebal dan lebar. Jangan pernah dua suara untuk peran yang sama di band yang sama. » @ 270,741
+texte « → » @ 61,822
+texte « Giliranmu: ketuk “Simpan”. » @ 238,819
+bouton « Simpan » [coupé] @ 270,856
+texte « ↓ Lanjut di bawah » @ 134,888
+texte « ↓ Pilihannya » @ 405,888
+icône (dossier ouvert) « Lagu » @ 48,954
+icône ↶ « Urungkan » @ 139,954
+icône ↷ « Ulangi » [désactivé] @ 225,954
+bouton ▶ « lagu » @ 310,954
+texte « 120 Tempo » @ 400,954
+icône (trois points reliés) « Bagikan » @ 491,954
+onglet (ligne brisée et points) « Struktur » @ 49,1050
+onglet (touches de piano) « Suara » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Lainnya » @ 491,1050
+bouton ✓ @ 270,114
+texte « Selesai: Gayanya (otomatis). » @ 223,114
+texte « Urungkan » @ 447,114
+texte « ●  REC » @ 312,1140
+texte « ✎  Catat » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode masukan » @ 138,1140

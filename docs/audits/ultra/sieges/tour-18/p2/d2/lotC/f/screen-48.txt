@@ -1,0 +1,25 @@
+Écran 48 (540x1170)
+dessin @ 270,57
+texte « Bereit zum Teilen? » @ 177,114
+icône ✕ @ 474,135
+bouton « ↓ Weiter unten » @ 125,159
+champ « Name » contenu « Acid Techno » @ 270,244
+icône ✕ @ 474,251
+texte « 34 Durchgänge · 12 verschiedene Teile » @ 212,356
+texte « 5:06 » @ 66,381
+bouton ■ «  Stoppen » @ 414,405
+texte « Lautstärke: −7,5, laut, wie Clubmusik » @ 168,428
+texte « Details » @ 220,477
+bouton « ? » @ 285,476
+interrupteur « Song auch umbenennen » [non coché] @ 270,552
+bouton « Streaming » @ 240,642
+bouton « Club » [sélectionné] @ 374,642
+texte « Ziel-Lautheit » @ 92,642
+bouton « Auto (Stil) » @ 106,723
+bouton « Aus » @ 237,723
+bouton « ? » @ 312,723
+bouton « M4A · zum Teilen » [sélectionné] @ 143,831
+bouton « WAV · max. Qualität » @ 155,912
+bouton (trois points reliés) «   Teilen » @ 270,1008
+bouton (dossier) « Meine Dateien Finden und teilen: M4A, WAV, Video, .zip » › @ 248,1119
+bouton « ? » @ 488,1119

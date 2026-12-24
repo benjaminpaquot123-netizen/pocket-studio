@@ -78,4 +78,5 @@ Joués sur 57a0ed0be :
 - `shards.py policy` et `selftest` : verts.
 - `controles-rapides.sh` sans argument : vert, 9 min 54 s dans le conteneur, 20 contrôles.
 - CI 1241 (étendue « tests ») : verte en entier.
-- `scripts/bench/selftest.sh` : premier passage sans verdict (401 verts, 0 rouge, 168 sautés, mais tampon refusé : ce rapport a été commité pendant qu'il tournait). Relancé sur la tête finale ; résultat ajouté ici ensuite.
+- `scripts/bench/selftest.sh` : premier passage sans verdict (401 verts, 0 rouge, 168 sautés, mais tampon refusé : ce rapport a été commité pendant qu'il tournait). Relancé sur 975c54897 (même code que 23f706ca4) : vert, 401 verts, 0 rouge, 168 sautés.
+- `controles-rapides.sh` sans argument, sur 975c54897 : vert, 8m13.665s. Aucune CI n'a rejoué 23f706ca4 (le test seul a changé).

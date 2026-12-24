@@ -1,4 +1,4 @@
-relu : 540b7f726fb9d19d2d1e28fe8dae62f4f4dba371
+relu : 9d25d425eecd3d73acd68ab0a4a5996f13a541b8
 
 # Relecture neuve : C18T-37
 
@@ -36,5 +36,7 @@ Aucune aggravation prouvée due au lot.
 
 ## Non vérifié
 Changement de tempo pendant l'arpège, coût sur un téléphone, écoute à l'oreille.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 540b7f726f à 9d25d425ee. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-37-rapport.md`, `c18t-37.md`).
 
 Verdict : 0 bloquant, 0 grave

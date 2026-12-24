@@ -115,7 +115,7 @@ class TutoLot4Test {
         // The export: shared, as the app marks it once the share sheet opened.
         val share = step("share")
         assertFalse(share.manual)
-        val p = target.blank()
+        val p = target.song
         assertFalse(TutoChecks.done(share, p, target))
         assertNull("no Montre-moi can share", TutoChecks.show(share, p, target))
         val shared = p.copy(guide = p.guide.withStatus(TutoChecks.SHARED_CARD, GuideStatus.DONE, 0L, "keep"))

@@ -1,0 +1,112 @@
+package com.pocketstudio.app.rhythm
+
+import android.app.Application
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.projects.CurrentProject
+import com.pocketstudio.engine.CommandSink
+import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.*
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import java.io.File
+import java.time.Duration
+
+/** C18T-85, taken from the « cherche » seats: a frozen track removed or emptied in the song. Red on the base. */
+@RunWith(RobolectricTestRunner::class)
+class C18t85SilenceTest {
+    private val app: Application = ApplicationProvider.getApplicationContext()
+
+    /** The engine's last word per strip, whether each audio track sounds, and the notes sent. */
+    private class Sink(private val strips: AloneEngineSink = AloneEngineSink()) : CommandSink by strips {
+        val audioOn = HashMap<Int, Boolean>()
+        /** Notes sent to the part playing now, and to the copy of the next one. */
+        @Volatile var notes = 0
+        @Volatile var nextNotes = 0
+        private var staging = false
+        val playing get() = strips.playing
+        fun heard(track: Int) = strips.heardTrack(InstrumentTrack.mixerChannel(track))
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
+            if (target == 0L && type == AUDIO_ON) audioOn[a] = value > 0.5f
+            if (target == 0L && type == STAGING) staging = value > 0.5f || a != 0
+            if (target == 0L && type == SYNTH_NOTE) if (staging) nextNotes++ else notes++
+            strips.post(target, type, value, a, b)
+        }
+    }
+
+    private val sink = Sink()
+
+    @After
+    fun tearDown() {
+        NativeEngine.sink = null
+        CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
+    }
+
+    private fun pass(ms: Long = 100) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+
+    private fun open(p: Project): RhythmViewModel {
+        val id = "c18q-${System.nanoTime()}"
+        ProjectStore(File(app.filesDir, "projects")).save(id, p.copy(name = id))
+        CurrentProject.set(app, id)
+        NativeEngine.sink = sink
+        val vm = RhythmViewModel(app)
+        val until = System.currentTimeMillis() + 40_000
+        while (vm.project.value.name != id) {
+            assertTrue("the project never opened", System.currentTimeMillis() < until)
+            pass(20)
+            Thread.sleep(5)
+        }
+        vm.engineStarted()
+        pass()
+        return vm
+    }
+
+    private fun end(vm: RhythmViewModel) {
+        vm.stop()
+        pass(500)
+    }
+
+    /** A, B, A, all with notes, the first instrument frozen into audio track 0. */
+    private fun frozen(): Project {
+        val notes = NoteClip(16, listOf(Note(0, 24, 60), Note(96, 24, 64)))
+        val scenes = listOf(Scene("A", synthNotes = notes), Scene("B", synthNotes = notes))
+        val p = Project(synthNotes = notes, scenes = scenes, scene = 0, song = listOf(SongPart(0), SongPart(1), SongPart(0))).sanitized()
+        return Freeze.frozen(p, 0, "a.wav", 6.0, "Synthé")!!
+    }
+
+    /** The notes [act] sends while the song plays: to the part heard now, to the one waiting. */
+    private fun notesSentBy(act: (RhythmViewModel) -> Unit) {
+        val vm = open(frozen())
+        vm.playSongPart(0)
+        pass(1_000)
+        assertTrue("the song plays", sink.playing)
+        sink.notes = 0
+        sink.nextNotes = 0
+        act(vm)
+        pass(1_000)
+        assertTrue("no longer frozen: its notes should play", 0 !in vm.project.value.audioTracks.filter { it.clip != null }.map { it.frozenFrom })
+        val sent = listOf(sink.notes > 0, sink.nextNotes > 0)
+        end(vm)
+        assertEquals("notes back in the part playing, in the next one", listOf(true, true), sent)
+    }
+
+    @Test
+    fun control_unfreezingInTheSongGivesTheNotesBack() = notesSentBy { it.unfreezeTrack(0) }
+
+    @Test
+    fun deletingTheFrozenTrackInTheSongGivesTheNotesBack() = notesSentBy { it.removeAudioTrack(0) }
+
+    @Test
+    fun emptyingTheFrozenTrackInTheSongGivesTheNotesBack() = notesSentBy { it.clearAudioClip(0) }
+
+    private companion object {
+        const val AUDIO_ON = 56
+        const val SYNTH_NOTE = 26
+        const val STAGING = 39
+    }
+}

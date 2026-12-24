@@ -371,3 +371,11 @@ relu : 9c169a904b91e607afc18a4dc85cdcb218b10ec1 (plage be04c03f2a..9c169a904b). 
 - Mineur : `LiveNotes.kt:163-168`, dans un panneau très bas il peut falloir défiler pour lire « Retouche-la pour arrêter ».
 - Mineur : `C18t04LiveKeysTest.kt`, `everyKeyPlaysUnderASlidingFinger` passe sans rien dire une touche absente en « Gamme ».
 Verdict : 0 bloquant, 0 grave
+
+### « traces » : ROUGE en 393 s, sur 4808319c68 (sans boost)
+- Refus : « the judge goes up (915 → 1192) ». Le portail a tout défait, rien n'est posé, aucune zone tracée.
+- Une part est fausse : le 915 (trace de `rep-banc-lots`) vient d'un clone à l'historique incomplet, plus de 330 de ses lignes disent « introuvable ». Rejoué ici avec tout l'historique et le même résumé : 1091 sur l'intégration 9b03ff265, 1270 sur le paquet.
+- Une part est vraie : 179 de plus, soit 58 « fusion sans trace » (que « traces » règle au fil des lots) et **121 écarts neufs** : 74 « vert » sans rouge du même test, 47 « rouge » sans vert.
+- Par lot : 21×16 31×10 n2×9 19×9 08×9 13×7 46×5 03×5 73×4 59×4 72×3 44×3 37×3 18×3 04×3 75×2 55×2 48×2 36×2 33×2 07×2, et un chacun pour 68 66 40 39 38 34 26 15 06 ; 7 viennent des réparations de ROUGES-50.
+- Dans l'exemple regardé (`06c9f2f` rouge, `032a173` vert), la paire existe mais les deux sujets diffèrent d'une parenthèse. Les autres n'ont pas été lus un par un.
+- Rien contourné : ni PS_JUGE_BOOST, ni ligne ajoutée à `juge-ecarts-voulus.tsv` (gelé). Décision demandée au chef.

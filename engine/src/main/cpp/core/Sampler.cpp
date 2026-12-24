@@ -250,10 +250,15 @@ void Sampler::shape(Voice& v, const Sample* s, const PadParams& p, float velocit
 }
 
 void Sampler::start(int slot, float velocity, float pan, float pitch) {
-    const PadParams& p = params_[slot];
+    PadParams p = params_[slot];
     fadeOut(slot);  // the other pads of a choke group were cut at this frame by render()
     const Sample* sound = pick(slot, velocity);
     if (!sound) return;
+    // Lot C18T-62: the marks are the pad's own sound's (sent again as layer 0); an added layer is another sound, whole.
+    if (sound != slots_[slot] && sound != layers_[slot][0].sample) {
+        p.start = 0.0f;
+        p.end = 1.0f;
+    }
     Voice v;
     shape(v, sound, p, velocity, pitch);
     v.pos = p.reverse ? v.hi - 1.0 : v.lo;

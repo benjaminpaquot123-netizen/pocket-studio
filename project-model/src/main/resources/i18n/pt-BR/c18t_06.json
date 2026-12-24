@@ -1,1 +1,8 @@
-{}
+{
+  "Leurs pistes (voix, batterie, basse, le reste) se découpent en bouts pour tes pads : coupe, puis touche « Sur un pad ».": "As faixas delas (voz, bateria, baixo, o resto) viram pedaços para os seus pads: corte e depois toque em “Num pad”.",
+  "Aucun son de ce type pour l'instant.": "Ainda não há sons desse tipo.",
+  "Tout télécharger (1 pack, %s)": "Baixar tudo (1 pack, %s)",
+  "1 pack, %s en tout. Si la connexion coupe, ça reprend où ça s'était arrêté.": "1 pack, %s no total. Se a conexão cair, continua de onde parou.",
+  "Ce changement n'a pas pu être gardé : la place manque peut-être sur le téléphone.": "Não deu para guardar esta mudança: talvez falte espaço no celular.",
+  "La liste de tes sons gardés est illisible : tes sons restent sur le téléphone, mais ils ne s'affichent plus ici.": "Não dá para ler a lista dos seus sons guardados: eles continuam no celular, mas não aparecem mais aqui."
+}

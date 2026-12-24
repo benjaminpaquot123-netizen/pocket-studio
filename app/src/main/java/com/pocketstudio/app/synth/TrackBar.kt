@@ -312,7 +312,7 @@ fun TrackBar(
             title = { Text(tr("Renommer la piste")) },
             text = {
                 // n° 26 (seat E b): the name selected, so what is typed replaces it; its limit said before it cuts.
-                com.pocketstudio.app.ui.NameField(name, { name = it }, InstrumentTrack.MAX_NAME, tr("Nom"), modifier = Modifier.testTag("track_name_field"))
+                com.pocketstudio.app.ui.NameField(name, { name = it }, InstrumentTrack.MAX_NAME, tr("Nom"), modifier = Modifier.testTag("track_name_field"), autoFocus = true)
             },
             confirmButton = { TextButton(onClick = { ui.rename(t.id, name); renamingId = null }, enabled = name.isNotBlank()) { Text(tr("OK")) } },
             dismissButton = { TextButton(onClick = { renamingId = null }) { Text(tr("Annuler")) } },

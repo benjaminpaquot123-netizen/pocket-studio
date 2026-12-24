@@ -1,1 +1,12 @@
-{}
+{
+  "%s écouté seul": "%s만 재생 중",
+  "Arrêter et garder ma prise": "멈추고 내 테이크 남기기",
+  "Cette piste enregistre": "이 트랙은 녹음 중이에요",
+  "Choisir où elle joue (mode Pro)": "연주할 곳 고르기 (프로 모드)",
+  "Elles sont dans le Remix": "리믹스에 있어요",
+  "L'Acid 303 est déjà là : voici sa page.": "Acid 303은 이미 있어요. 여기가 그 페이지예요.",
+  "La batterie est la base du morceau : elle garde son nom et ne se supprime pas. Tu peux la couper ou changer ses sons.": "드럼은 곡의 바탕이에요. 이름을 바꾸거나 삭제할 수 없어요. 음소거하거나 소리를 바꿀 수는 있어요.",
+  "La voix et les pistes de la chanson": "노래의 목소리와 트랙",
+  "Supprimer la piste": "트랙 삭제",
+  "Ta prise est en cours. Tu peux l'arrêter et la garder, ou supprimer la piste avec elle.": "테이크를 녹음하고 있어요. 멈추고 남기거나, 트랙과 함께 삭제할 수 있어요."
+}

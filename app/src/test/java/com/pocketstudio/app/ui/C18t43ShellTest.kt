@@ -24,7 +24,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** Lot C18T-43: the app's shell (its spaces, « Mes pistes », ●, the tracks' names), one acceptance sentence per test. */

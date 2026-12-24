@@ -7,6 +7,15 @@ ROUGES-50 répare les rouges du § 5, sauf la purge des clés orphelines (ici, e
 | Heure (UTC) | Fait |
 |---|---|
 | 2026-12-24 | fiche copiée de l'essai `4b11f8c02d` |
+| 2026-12-24 | porte 1 (02 03 04) refusée : 03 contre 48, `c18t_13.json` ; porte 1b : **02 et 04 entrés** (`6def0b773a`) |
+| 2026-12-24 | porte 2 : **18 et 16 entrés** (`8140687f20`) |
+| 2026-12-24 | porte 3 (05 09 17) refusée : 09 et 17 contre 66, `c18t_16.json` |
+
+**Ordre changé, et pourquoi.** Chaque lot racine a créé les 57 zones de textes vides dans un commit à lui (799 fichiers, aucune phrase).
+Tant que ce commit-là n'est pas dans le paquet, `lots-ouverts.sh` compte tous les catalogues comme changés par les lots empilés dessus et
+refuse un voisin qui n'y est pour rien. Les lots racines passent donc avant les empilés. Pour sortir du nœud, la branche de 08 reçoit
+une fusion sans aucun fichier changé (`2369d35c49`), dont les parents sont les copies vides de 03, 06, 07, 15, 25, 38, 60, 62 et 63 ; le contrôle
+lui-même n'est pas touché. Cette fusion passe une relecture neuve avant d'entrer. Suite prévue : 08, puis 05 09 17, 38 03 07, 06 15 25, 11, puis les empilés.
 
 ---
 

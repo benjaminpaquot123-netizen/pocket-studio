@@ -43,7 +43,7 @@ fichiers: app/src/main/java/com/pocketstudio/app/audio/AudioEdits.kt, app/src/ma
 
 mesure avant: sur `f7356ef28`, les 14 points échouent à leur test, les témoins sont verts. Le test de 149 y était rouge pour une raison en partie fausse (voir « Trouvé en route ») ; sa version corrigée est rouge sans la réparation (3 échecs) et verte avec.
 
-mesure après: sur `2e167c230`, les 38 tests C18t85 sont verts, puis les 39 avec le test ajouté de 378 ; les anciens tests cités par la fiche et une centaine de classes voisines sont verts ; `:project-model:test` entier : un seul rouge, `I18nCatalogTest#noTranslationIsLeftUnused`, annoncé comme hérité par la fiche et sans aucune phrase de ce lot.
+mesure après: sur `2e167c230`, les 38 tests C18t85 sont verts, puis les 39 avec le test ajouté de 378 ; les anciens tests cités par la fiche et une centaine de classes voisines sont verts ; `:project-model:test` entier : un seul rouge, `I18nCatalogTest#noTranslationIsLeftUnused`, annoncé comme hérité par la fiche et sans aucune phrase de ce lot. Garde transverse verte (48 classes, 757 tests, ce même rouge mis à part).
 
 chemin: Pistes audio, piste gelée supprimée ou vidée pendant le morceau | test: C18t85SilenceTest#deletingTheFrozenTrackInTheSongGivesTheNotesBack
 chemin: Sons, « + Piste » pendant que le morceau joue | test: C18t85GelTest#aFrozenInstrumentStaysSilentWhenATrackIsAdded
@@ -90,6 +90,12 @@ corrige: S16 | gravité: moyen
 - Pour le chef : une piste vide ajoutée n'est pas une retouche de la partie ; la mettre en boucle pour cela est discutable. Fichier hors de ce lot, rien changé.
 
 ## Restes mineurs
-- 378 : une voix coupée après « Normaliser » perd la mesure exacte de sa montée ; l'appli la devine alors à l'oreille, et seulement si le point le plus fort est resté dans la voix. Sinon la mesure refaite entre au niveau du micro, comme avant ce lot.
+- 378 : une voix coupée, retournée ou recalée sur le tempo après « Normaliser » perd la mesure exacte de sa montée ; l'appli la devine alors à l'oreille, et seulement si le point le plus fort est resté dans la voix. Sinon la mesure refaite entre au niveau du micro, comme avant ce lot.
+- 378, après une réouverture : une première prise dont le volume a été réglé d'office par son point le plus fort peut ressembler à une voix normalisée ; un passage refait plus doux est alors remonté au niveau de l'ancien, jamais au-delà de +3 dB.
+- 374 : monter le volume du clip après « Normaliser » peut de nouveau dépasser +3 dB ; la phrase ne parle que du moment de « Normaliser ».
+- 310 : un son de pad importé après un pack illisible (`sampleJob`, `RvmSampleJob.kt`, interdit à ce lot) efface encore l'échec non lu ; d'avant ce lot. Remède : y garder l'échec comme `audioJob` le fait avec `audioFailure`.
+- D'avant ce lot, `putClip` (`RvmPlaceOnTrack.kt`, interdit) : importer un fichier sur une piste gelée garde `frozenFrom` ; l'instrument reste muet dans le morceau et « Dégeler » enlève le son importé. À trier.
+- `normalizeAudioBody` (`RvmAudioEdit.kt`, interdit) n'a plus d'appelant : à supprimer.
+- 440 : son test vérifie que la capture quitte le morceau comme l'export, pas l'égalité des deux sons.
 - 438 et 439 : une piste gelée avant ce lot garde son ancien rendu ; la dégeler puis la regeler la répare.
 - Rien n'a été écouté sur un vrai téléphone : tout est prouvé par les tests, avec le moteur du banc ou un moteur factice.

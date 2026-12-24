@@ -21,7 +21,7 @@ import java.util.Collections
 
 /**
  * C18-rythme, two long jobs at once: the second one, or its message, is lost.
- * Red on purpose: each test says what the user should get. The `control_` tests are green.
+ * Red before the lot's repair: each test says what the user should get. The `control_` tests are green.
  */
 @RunWith(RobolectricTestRunner::class)
 class C18t85DeuxTravauxTest {
@@ -166,6 +166,6 @@ class C18t85DeuxTravauxTest {
         val said = vm.notice.value.orEmpty()
         vm.holdMultiLoading(null)
         waitUntil("never frozen") { vm.freezing.value == null && Freeze.isFrozen(vm.project.value, 0) }
-        assertTrue("« $said »", said.isNotEmpty())
+        assertTrue("« $said »", said.startsWith("Gel en cours"))
     }
 }

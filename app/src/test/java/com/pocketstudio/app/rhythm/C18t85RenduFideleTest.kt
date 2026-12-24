@@ -23,7 +23,7 @@ import java.time.Duration
 
 /**
  * CHERCHE-18, zone « rythme »: what a private render (freeze, « Capturer tout le morceau », the Guide's
- * « Écouter ») is told, against what the song plays. Red on the frozen code.
+ * « Écouter ») is told, against what the song plays. Red before the lot's repair.
  */
 @RunWith(RobolectricTestRunner::class)
 class C18t85RenduFideleTest {

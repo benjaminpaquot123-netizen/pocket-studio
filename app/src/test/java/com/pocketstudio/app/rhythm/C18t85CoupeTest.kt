@@ -21,7 +21,7 @@ import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Duration
 
-/** C18T-85, taken from the « cherche » seats: a bar sung again after « Normaliser ». Red on the base. */
+/** C18T-85, taken from the « cherche » seats: a bar sung again after « Normaliser ». Red before the lot's repair. */
 @RunWith(RobolectricTestRunner::class)
 class C18t85CoupeTest {
     @get:Rule
@@ -84,7 +84,7 @@ class C18t85CoupeTest {
     @Test
     fun aBarSungAgainAfterNormaliseIsAsLoudAsItsNeighbours() {
         val ratio = redoneOverKept(normalised = true)
-        assertTrue("the bar sung again beside the others: $ratio", ratio > 0.7f)
+        assertTrue("the bar sung again beside the others: $ratio", ratio > 0.7f && ratio < 1.4f)
     }
 
     /** The app was opened again since « Normaliser »: nothing noted how much louder the voice was made. */
@@ -97,7 +97,7 @@ class C18t85CoupeTest {
     @Test
     fun control_aBarSungAgainAlone() {
         val ratio = redoneOverKept(normalised = false)
-        assertTrue("the bar sung again beside the others: $ratio", ratio > 0.7f)
+        assertTrue("the bar sung again beside the others: $ratio", ratio > 0.7f && ratio < 1.4f)
     }
 
 }

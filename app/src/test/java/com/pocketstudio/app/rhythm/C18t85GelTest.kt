@@ -17,7 +17,7 @@ import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Duration
 
-/** C18T-85, taken from the « cherche » seats: a frozen instrument while tracks come and go. Red on the base. */
+/** C18T-85, taken from the « cherche » seats: a frozen instrument while tracks come and go. Red before the lot's repair. */
 @RunWith(RobolectricTestRunner::class)
 class C18t85GelTest {
     private val app: Application = ApplicationProvider.getApplicationContext()

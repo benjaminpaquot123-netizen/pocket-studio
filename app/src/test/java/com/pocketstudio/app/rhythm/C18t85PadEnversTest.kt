@@ -19,7 +19,7 @@ import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Duration
 
-/** C18T-85, taken from the « cherche » seats: a live pad kept in the library. Red on the base. */
+/** C18T-85, taken from the « cherche » seats: a live pad kept in the library. Red before the lot's repair. */
 @RunWith(RobolectricTestRunner::class)
 class C18t85PadEnversTest {
     private val app: Application = ApplicationProvider.getApplicationContext()

@@ -22,7 +22,7 @@ import java.io.File
 import java.time.Duration
 import kotlin.math.sin
 
-/** C18T-85, taken from the « cherche » seats: a passage redone on a frozen sound. Red on the base. */
+/** C18T-85, taken from the « cherche » seats: a passage redone on a frozen sound. Red before the lot's repair. */
 @RunWith(RobolectricTestRunner::class)
 class C18t85PisteGeleeTest {
     private val app: Application = ApplicationProvider.getApplicationContext()

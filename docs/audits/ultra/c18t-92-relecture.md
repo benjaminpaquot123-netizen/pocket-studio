@@ -1,5 +1,5 @@
 # C18T-92 : relecture neuve
-relu : e74aabd528b9c76d5c1c96a8c30bbc00f0f50531
+relu : c8e51ac1986930a8fe8c9c5b05c7f0e6d47e93b2
 
 ## Méthode
 - Lu : le diff `c5d88f6b~1..a381794f`, la fusion `10d069e9` comparée à ses deux parents, le rapport, les écrans appelants, les 14 fichiers de langue.
@@ -40,5 +40,7 @@ relu : e74aabd528b9c76d5c1c96a8c30bbc00f0f50531
 - Les trois fichiers de code sont identiques entre `a381794f` et la tête.
 - Périmètre respecté : trois fichiers, trois tests neufs, le rapport, le conflit. Aucune clé neuve. Aucun nom de modèle dans les commits du lot.
 - Rapport : mesures du Clavier conformes aux résultats lus. Garde transverse, `:project-model:test` et self-test datent de `a381794f`, pas de la tête fusionnée ; le rapport le dit.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de e74aabd528 à c8e51ac198. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-92-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

@@ -1,5 +1,21 @@
-# C18T-04 : relecture neuve
-Relu : 8daf274353ac23557204c0d38437ff2571d60c39
+# Relecture neuve : lot C18T-04
+
+relu : 519f9fc544d01e7e360fb3816415bff88eb6b02f
+
+## Relecture à la porte du paquet 50
+
+Lecture seule, tête 519f9fc544 contre 78bd264476. Aucun test joué.
+
+- Fusion : refaite à blanc ; seuls des marqueurs de conflit et un bloc de zones en double ont été retirés, rien d'ajouté à la main. Aucune phrase perdue ; « Voir les autres pistes » existe dans les 14 langues.
+- Code : relu en entier. `SynthScreen.kt` a aussi changé sur la branche : son réglage des grandes lettres est toujours là. Une note se relâche sur la piste qui l'a jouée, donc pas de note coincée. Rien au thread audio.
+- Depuis la relecture précédente : seule la relecture a changé.
+- La liste « fichiers » couvre tout le lot, mais nomme encore I18n.kt et le dossier i18n, qui ne diffèrent plus de la branche (détail).
+- Dépôt public : ni secret, ni audio, ni nom de chanson, de pack ou de vendeur, ni lien symbolique.
+- Détail : la flèche de la barre des pistes n'a que 24 dp de large, le minimum.
+- Détail, dit par le lot : pas de bouton « Gamme et accords » sur un téléphone couché.
+
+## Relecture d'avant l'absorption
+Relu alors sur 8daf274353ac23557204c0d38437ff2571d60c39
 
 Relecteur : agent neuf, qui n'a rien écrit dans l'appli, les tests ni le rapport de ce lot. Lecture seule, aucun test lancé. Trois passages : tout le lot à a1abb5386 ; la différence a1abb5386..71a13c6ba (36631ae5f rouge, 91ebb4072 vert, 71a13c6ba rapport) ; la différence 71a13c6ba..8daf27435, textes seuls.
 
@@ -46,5 +62,7 @@ Non vérifiable par le relecteur :
 - la hauteur réelle de la page du synthé sur une petite tablette couchée (remarque 8) ;
 - le toucher de la flèche au bord de l'écran, près du geste retour ;
 - le comportement sur un vrai téléphone, en lecture et en enregistrement.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

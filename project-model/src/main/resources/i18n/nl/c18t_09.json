@@ -1,1 +1,8 @@
-{}
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "Geen stuk onder de oranje lijn: tik op de curve op een stuk.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "Dit spoor heeft al %d stukken, het maximum: haal een stuk weg om verder te knippen.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Te veel stukken: een spoor bewaart er hooguit %d. Er is niets veranderd. Haal stukken weg of zoom in op een kortere passage.",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "De oranje lijn staat te dicht bij de rand van het stuk: schuif hem iets weg.",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "Geen plaats voor een loop van één tel tussen de stukken ernaast.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Alleen geknipt tot %1$s: een spoor bewaart hooguit %2$d stukken."
+}

@@ -43,6 +43,15 @@ data class LiveClip(
 
     val isSafe: Boolean get() = PadSample(file, name).isSafe
 
+    /**
+     * This sound put on the pad where [old] was: the pad's own settings stay (volume, group, pitch,
+     * direction, fades, « Tenir » for a loop); the length and the tempo are this sound's.
+     */
+    fun onPadOf(old: LiveClip?): LiveClip = if (old == null) this else copy(
+        gain = old.gain, group = old.group, pitch = old.pitch, reverse = old.reverse,
+        attack = old.attack, release = old.release, hold = old.hold && !oneShot,
+    )
+
     fun sanitized() = copy(
         name = name.take(40),
         beats = beats.coerceIn(1, LivePads.MAX_BEATS),

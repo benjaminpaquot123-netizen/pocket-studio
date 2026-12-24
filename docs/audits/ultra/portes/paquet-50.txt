@@ -426,3 +426,12 @@ filtre: c18t 33 C18t33ImportTest
 filtre: c18t 33 C18t33PageTest
 filtre: c18t 33 C18t33PoubelleTest
 filtre: c18t 33 C18t33RetourTest
+zone: c18t 11 a3be57b5476e4e14013fe32ab87f1ffaff56b2c5
+filtre: c18t 11 *C18t11BeatTest
+filtre: c18t 11 *C18t11SheetTest
+filtre: c18t 11 *C18t11SongEndTest
+filtre: c18t 11 *F53ImportNotesTest
+filtre: c18t 11 *SongImportScreenshotTest
+filtre: c18t 11 *RepPlancheImportTest
+filtre: c18t 11 *RemixKeepsTheSongTest
+filtre: c18t 11 *Lot6VmSongOverrunTest

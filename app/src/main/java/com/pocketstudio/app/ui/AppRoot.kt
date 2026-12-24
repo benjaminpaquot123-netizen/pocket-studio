@@ -370,6 +370,8 @@ private fun GuidePadSheet(lane: Int, simple: Boolean, rhythmVm: RhythmViewModel,
     val project by rhythmVm.project.collectAsStateWithLifecycle()
     val packs by rhythmVm.packsOnPhone.collectAsStateWithLifecycle()
     val alone by rhythmVm.alone.collectAsStateWithLifecycle()
+    // Read again here, as the Rythme tab does on arrival: from another page nothing had read them yet.
+    LaunchedEffect(Unit) { rhythmVm.refreshPacks() }
     val options = remember(lane, packs) { padSoundOptions(lane, packs) }
     fun put(i: Int, done: (com.pocketstudio.app.audio.Pcm, String) -> Boolean) {
         val option = options.getOrNull(i) ?: return
@@ -4822,7 +4824,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         // names (it sat on the Guide's folded bar), in a room the page leaves it (C18T-43: it lay on « Nouvelle prise »).
         GuideVeil(spots, guideSpot.orEmpty())
         GuideBubblePlace(
-            asks, bottomBarPx, spots, guideSpot.orEmpty(), page = here() to guideOpen,
+            asks, bottomBarPx, spots, guideSpot.orEmpty(), page = Triple(here(), guideOpen, showLivePads),
             // The voice's page has no lit control: its first track's card comes in sight, with its buttons.
             reveal = { if (tab == AppTab.Audio) audioShown = rhythmVm.project.value.audioTracks.firstOrNull()?.id },
         ) { guideSpot = null }

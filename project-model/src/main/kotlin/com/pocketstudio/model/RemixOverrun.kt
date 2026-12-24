@@ -73,7 +73,9 @@ private fun Project.withWholeSongIn(part: SongPart): Pair<Project, SongPart> {
  */
 fun Project.withRemixCutAtSongEnd(seconds: Double = remix.seconds): Project {
     if (remixOverrunSteps(seconds) <= 0) return this
-    val end = remixTimeAtStep(song.sumOf { partSteps(it) })
+    // The song's second heard there, at the speed it is heard at (its own one too far from the tempo, C18-remix-125).
+    val end = remix.startFrame(48_000) / 48_000.0 +
+        (song.sumOf { partSteps(it) } - remix.atStep) * 15.0 / tempoBpm / remix.heardStretchFor(tempoBpm)
     if (!(end > 0)) return this
     val stems = remix.stems.mapIndexed { i, s ->
         val pieces = remix.piecesOf(i, seconds)

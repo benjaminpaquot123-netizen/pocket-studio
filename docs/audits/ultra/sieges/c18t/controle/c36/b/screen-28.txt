@@ -1,0 +1,31 @@
+Écran 28 (588x1278)
+texte « Ce qui joue » @ 147,99
+texte « Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle. » @ 294,174
+bouton « Tout le morceau » [sélectionné] @ 158,252
+bouton « C · Couplet » @ 355,252
+texte « Batterie » @ 303,321
+image (étincelles) @ 81,390
+texte « Effets et envois » @ 195,377
+bouton « Modifier » @ 451,390
+texte « Compresseur · Saturation » @ 224,408
+texte « Accords » @ 303,468
+image (étincelles) @ 81,546
+texte « Effets et envois » @ 195,519
+bouton « Modifier » @ 451,546
+texte « Égaliseur · couleur 12 % · saleté 20 % » @ 233,564
+texte « Caisse » @ 303,633
+image (étincelles) @ 81,711
+texte « Élargisseur » @ 171,684
+bouton « Modifier » @ 451,711
+texte « Un effet sur le son, dans l'ordre de la chaîne. » @ 233,729
+texte « Clap » @ 303,798
+image (étincelles) @ 81,876
+texte « Élargisseur » @ 171,849
+bouton « Modifier » @ 451,876
+texte « Un effet sur le son, dans l'ordre de la chaîne. » @ 233,894
+texte « Sortie générale » @ 303,963
+image (curseurs) @ 81,1041
+texte « Volume général » @ 196,1014
+bouton « Modifier » @ 451,1041
+texte « -6,0 dB sur la sortie générale. » @ 233,1059
+texte « Fermer » @ 482,1167

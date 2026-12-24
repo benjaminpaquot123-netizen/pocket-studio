@@ -363,9 +363,11 @@ fun Project.automationBefore(index: Int): Map<Int, Float> {
         automation.forEachIndexed { i, lane ->
             if (lane.mode == AutomationLane.SONG) return@forEachIndexed
             val values = lane.valuesFor(part.scene)
+            // A curve on the whole part runs with its own length (C18-morceau-13), as in [bakedBeats].
+            val loop = if (lane.loopSteps > 0) lane.loopSteps else drumSteps
             // The last step of this part that writes a value.
-            for (local in total - 1 downTo maxOf(0, total - drumSteps)) {
-                val v = values.getOrNull(local % drumSteps) ?: continue
+            for (local in total - 1 downTo maxOf(0, total - loop)) {
+                val v = values.getOrNull(local % loop) ?: continue
                 out[i] = v
                 break
             }

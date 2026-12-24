@@ -1,6 +1,20 @@
 # Relecture neuve : lot C18T-11
 
-relu : fca2602148aa00efdd3cadb632eeb98f8766568f
+relu : 2682bef087362c152a87b948522f08af81662f3d
+
+## Relecture à la porte du paquet 50
+
+Lecture seule, tête 2682bef087 contre 78bd264476. Aucun test joué.
+
+- Fusion : refaite à blanc ; seuls des marqueurs de conflit et un bloc de zones en double ont été retirés, rien d'ajouté à la main. Aucune phrase perdue dans les 14 langues, catalogues lisibles.
+- Code : relu en entier. Le travail récent de la branche sur les scènes est toujours là, aucune fonction disparue ni en double, rien au thread audio.
+- Depuis la relecture précédente : seuls le rapport et la relecture ont changé. La liste « fichiers » du rapport est exacte.
+- Dépôt public : ni secret, ni audio, ni nom de chanson, de pack ou de vendeur, ni lien symbolique.
+- Détail : au-delà de 128 parties, la fin du morceau est coupée.
+- Détail, dit par le rapport : hors de la feuille Remix, `useSong` compte encore quatre temps par mesure (C18-remix-187).
+
+## Relecture d'avant l'absorption
+relu alors sur fca2602148aa00efdd3cadb632eeb98f8766568f
 
 Relecteurs : deux sous-agents neufs, qui n'ont pas écrit le code ; lecture seule, aucun test lancé par eux. Premier passage sur 9cc1cd9f, second (un autre) sur fca26021. Après ce sha : notes seules, aucun code changé.
 
@@ -15,5 +29,7 @@ Second passage :
 - détail : le rapport ne disait pas que la reprise des zones de texte touche `I18n.kt`. Ajouté.
 - Phrases : 97, 114, 113, 27, 38 et 184 prouvées avec témoins ; 187 prouvée par la feuille à 120 BPM (à d'autres tempos, C18-remix-186) ; 115 prouvée dans le sens « pas de fausse annonce ».
 - Limites du rapport : décrites honnêtement.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

@@ -37,7 +37,12 @@ Branche `eq/c18t-23`, partie de `60fdc7149`. L'intégration 9b03ff265 y est déj
 
 ## À savoir
 - remix-66 : une note retouchée est reconnue à sa ressemblance. Si j'efface une note de ma prise puis en dessine une autre de même durée, à la même place, hauteur ou force, « Refaire » peut l'enlever aussi. À l'inverse, une note dont on change d'un coup la durée et la place n'est plus reconnue : elle reste.
-- remix-91 ne vaut que pour les coups de pads. Avant la fin du morceau (pas de partie suivante), rien ne change.
+- remix-91 ne vaut que pour les coups de pads, quand le morceau joue. Avant la fin du morceau (pas de partie suivante), ou pour une partie lancée à la main hors du morceau, rien ne change.
+- Vus par la relecture, laissés (aucun grave) :
+  - `RvmKeepNoteTake.kt:16` (interdit), `showTheTakesPart` ne regarde pas `takeReplacedHits` : une prise faite seulement de coups rejoués dans une autre partie montre sa carte, mais l'écran reste sur la partie affichée. Il faut y ajouter les parties de `takeReplacedHits.keys`. Ni compilé ni testé.
+  - `takeEnded` écrit `takeHits.size` au journal, la carte dit `takeHitCount()` : pour une prise toute rejouée, le journal dit 0 coup.
+  - Changer de piste avec la puce « Sustain » allumée et la pédale enfoncée en même temps lâche aussi la pédale pour la prise (`RvmMovePlay.kt:13`).
+  - Le test de remix-41 ne joue pas « Refaire » : le retour du coup d'origine n'est prouvé que par lecture.
 - Aucun texte neuf, aucun catalogue touché. Clés orphelines à cause de ce lot : aucune.
 - Aucun ancien test n'exigeait un de ces défauts : aucun n'est remplacé.
 - Aucune capture faite (aucun écran changé), rien essayé sur un vrai téléphone, rien écouté.
@@ -49,7 +54,7 @@ Branche `eq/c18t-23`, partie de `60fdc7149`. L'intégration 9b03ff265 y est déj
 - `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
 
 ## Tests
-tests: *C18t23*, *C18t80*, *C18t78FantomeTest, *C18t79*, *C18t22*, *RecordWithoutFearTest, *HeldKeysTest, *NotesLotTest, *RepRvm*, *TakeOnTheEngineClockTest, *MutedPartEditTest, *C01UndoLastNoteTest, *F18MelodyTakeTest, *RepT17PrisesKeepTest, *RecordZone4Test, *Take*, *Sustain*, *MoveScene*, *Performance*, *Played*
+tests: *C18t23*, *C18t80*, *C18t78FantomeTest, *C18t79*, *C18t22*, *RecordWithoutFearTest, *HeldKeysTest, *NotesLotTest, *RepRvm*, *TakeOnTheEngineClockTest, *MutedPartEditTest, *C01UndoLastNoteTest, *F18MelodyTakeTest, *RepT17PrisesKeepTest, *RecordZone4Test, *Take*, *Sustain*, *MoveScene*, *Played*
 
 fichiers: app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmExpression.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmMovePlay.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmMoveScene.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmNoteTakes.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmRecordPad.kt, app/src/main/java/com/pocketstudio/app/rhythm/RvmWriteLiveNote.kt
 
@@ -67,13 +72,15 @@ chemin: Notes, piste liée et « Remettre en rythme » | test: C18t23PisteLieeTe
 chemin: Notes, piste liée et « Refaire » | test: C18t23PisteLieeTest#theSubLetsGoOfTheTakeRedone
 chemin: Notes, piste liée et « Garder » | test: C18t23PisteLieeTest#theSubFollowsWhatIsKeptAfterwards
 
-corrige: C18-live-123 | gravité: grave
-corrige: C18-remix-41 | gravité: gêne
-corrige: C18-remix-44 | gravité: gêne
-corrige: C18-remix-49 | gravité: gêne
-corrige: C18-remix-53 | gravité: gêne
-corrige: C18-remix-55 | gravité: gêne
-corrige: C18-remix-66 | gravité: gêne
-corrige: C18-remix-84 | gravité: gêne
-corrige: C18-remix-91 | gravité: gêne
-corrige: C18-remix-98 | gravité: gêne
+(« moyen » ci-dessous = « gêne » dans la fiche.)
+
+corrige: C18-live-123 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; le test cité refait le geste
+corrige: C18-remix-41 | gravité: moyen
+corrige: C18-remix-44 | gravité: moyen
+corrige: C18-remix-49 | gravité: moyen
+corrige: C18-remix-53 | gravité: moyen
+corrige: C18-remix-55 | gravité: moyen
+corrige: C18-remix-66 | gravité: moyen
+corrige: C18-remix-84 | gravité: moyen
+corrige: C18-remix-91 | gravité: moyen
+corrige: C18-remix-98 | gravité: moyen

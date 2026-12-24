@@ -121,14 +121,15 @@ object TutoPlay {
     }
 
     /**
-     * C18-tuto-03: [progress] taken to [level]: every tick kept but those of a step that asks more or less of the line
-     * there (one piece of it in Facile, the whole of it in Pro) and that [p] does not hold as that level asks it.
+     * C18-tuto-03: [progress] taken to [level]: every tick kept but those of a step that asks more of the line there (one
+     * piece of it in Facile, the whole of it, length 0, in Pro) and that [p] does not hold as that level asks it. The
+     * other way, what the greater demand ticked stays ticked.
      */
     fun atLevel(progress: TutoProgress, level: TutoLevel, p: Project, target: TutoTarget): TutoProgress {
         val course = TutoCourse.of(progress.style) ?: return progress.copy(level = level)
         val before = course.chaptersFor(progress.level).flatMap { it.steps }.associateBy { it.id }
         val short = course.chaptersFor(level).flatMap { it.steps }.filter { s ->
-            s.id in progress.done && before[s.id]?.let { it.length != s.length } == true && !done(s, p, target, null)
+            s.id in progress.done && before[s.id]?.let { it.length > 0 && (s.length == 0 || s.length > it.length) } == true && !done(s, p, target, null)
         }.map { it.id }.toSet()
         return progress.copy(level = level, done = progress.done - short)
     }

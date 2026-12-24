@@ -2,11 +2,11 @@ package com.pocketstudio.model.tuto
 
 import com.pocketstudio.model.guide.GuideStatus
 import com.pocketstudio.model.Hit
-import com.pocketstudio.model.NewTracks
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SoundLibrary
+import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.StarterWizard
-import com.pocketstudio.model.TrackKind
+import com.pocketstudio.model.SynthPatch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -82,10 +82,13 @@ class C18t29ModeleTest {
     @Test
     fun laPisteDesStabsDePianoEstUnPiano() {
         for (id in listOf("house", "pop")) {
-            val style = StarterWizard.style(id)!!
-            val sound = NewTracks.sound(TrackKind.Chords, style)
-            assertEquals("$id, without its pack", "Piano électrique", sound.name)
-            assertEquals(SoundLibrary.SYNTH.first { it.name == "Piano électrique" }.sound, sound.synth)
+            val target = TutoTarget.of(id)!!
+            // The assistant sets the level, the width and the oversampling of every sound: the timbre is the rest.
+            fun timbre(s: SynthPatch) = s.with(SynthPatch.GAIN, 0f).with(SynthPatch.WIDTH, 0f).with(SynthPatch.OVERSAMPLE, 0f)
+            val piano = timbre(SoundLibrary.SYNTH.first { it.name == "Piano électrique" }.sound)
+            val (made, track) = TutoChecks.partTrack(target.blank(), "pad", target)!!
+            assertEquals("$id: the track the step makes", piano, timbre(made.instrumentTracks.first { it.id == track }.synth))
+            assertEquals("$id: the example the step plays", piano, timbre(target.assistantSong.instrumentTracks.first { it.id == target.songTrack(StarterWizard.Part.Pad) }.synth))
         }
     }
 }

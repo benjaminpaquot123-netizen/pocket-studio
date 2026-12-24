@@ -149,7 +149,7 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
      * already repeat. A course's own line ([TutoCourse.lines]) replaces it.
      */
     fun notes(part: Part): NoteClip = notesCache.getOrPut(part) {
-        val c = StarterWizard.startingNotes(part, style, mood, harmony, NewTracks.sound(kind(part), style))
+        val c = StarterWizard.startingNotes(part, style, mood, harmony, sound(part))
         // The course's own line (lot « tuto 5 »: one or two bars by hand, the others copied), over the same clip.
         course?.let { lineClip(it, part.id, c) }?.let { return@getOrPut it }
         val half = c.ticks / 2
@@ -240,9 +240,16 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
         else -> Part.entries.firstOrNull { it.id == role }
     }
 
+    /**
+     * The sound of [part] in the course, for the example and for the track a step makes. V1-024: house and pop
+     * speak of a piano in every chords step, while the style's sound without its pack is the hoover.
+     */
+    fun sound(part: Part): StarterWizard.PartSound =
+        PIANO.takeIf { part == Part.Pad && style.id in PIANO_STYLES } ?: NewTracks.sound(kind(part), style)
+
     /** The style's whole song as the assistant makes it (the drums a part takes from it: the Montée's before its silence). */
     val assistantSong: Project by lazy {
-        val parts = parts.associateWith { NewTracks.sound(kind(it), style) }
+        val parts = parts.associateWith { sound(it) }
         StarterWizard.build(style, style.lines.associate { it.role to null }, mood, parts).sanitized()
     }
 
@@ -333,6 +340,11 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
         const val ACID = "acid"
         /** A second pad (« Nappe ») beside the chords, and a counter-melody (« Contre-chant ») beside the lead. */
         const val PAD2 = "pad2"
+
+        /** V1-024: the styles whose course names a piano while their own sound, without its pack, is not one. */
+        private val PIANO_STYLES = setOf("house", "pop")
+        private val PIANO = com.pocketstudio.model.SoundLibrary.SYNTH.first { it.name == "Piano électrique" }
+            .let { StarterWizard.PartSound(it.name, synth = it.sound, family = it.category) }
         const val COUNTER = "counter"
         val EXTRA_ROLES = setOf(PAD2, COUNTER)
         /** The roles a track of the tutorial plays. */

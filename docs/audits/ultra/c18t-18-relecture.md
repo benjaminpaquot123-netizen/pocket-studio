@@ -1,4 +1,22 @@
-relu : 29da466791fecd5639f2c2239f435bc56bd27223
+# Relecture neuve : lot C18T-18
+
+relu : fa32d91a6b7338fa53890b8d5eabbcaaf5212242
+
+## Relecture à la porte du paquet 50
+
+Lecture seule, tête fa32d91a6b, contre la tête du paquet 78bd264476. Aucun test ni compilation joué, aucune capture regardée.
+
+- Fusion : refaite à blanc ; seule différence, le retrait des marqueurs de conflit. Les 14 langues ont les mêmes 9 clés du lot, JSON valides, aucune clé perdue ni en double.
+- Code : le paquet n'a touché aucun des fichiers de code du lot ; les fonctions et imports appelés existent dans la tête.
+- Depuis l'ancienne relecture (29da466791), hors fusion : seul son texte a été ajouté. « fichiers » correspond au diff.
+- Dépôt public : ni secret, ni audio, ni nom interdit, ni lien symbolique.
+- Gêne : « Plus de place » est dit à tort quand une copie se fond dans une note plus longue ou plus forte.
+- Gêne : très dézoomé, une note ne se glisse plus d'un ou deux pas.
+- Détail : rouleau ouvert avec « Sélectionner » déjà actif, la grille peut bouger une fois.
+- Détail : deux pistes de même nom partagent la mesure touchée.
+
+## Relecture d'avant l'absorption
+relu alors sur 29da466791fecd5639f2c2239f435bc56bd27223
 
 Le code a été lu à a28b660b. Depuis, seul le rapport du lot a changé : `git diff --stat a28b660b 29da4667` ne montre que `docs/audits/ultra/c18t-18-rapport.md`, aucun fichier de code ni de test.
 
@@ -43,5 +61,7 @@ Réparées depuis la première relecture, à la lecture : le vieux repère du zo
 ## Pas vérifié (demande un lancement)
 
 - Aucun test relancé par cette relecture : seuls les journaux ont été lus ; les hauteurs réelles des rangées sur téléphone et tablette (dont 600 dp) ; le message à l'écran.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

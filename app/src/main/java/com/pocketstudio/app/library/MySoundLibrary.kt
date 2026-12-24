@@ -7,10 +7,14 @@ import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.model.MySound
 import com.pocketstudio.model.MySoundStore
 import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -31,11 +35,27 @@ object MySoundLibrary {
     /** Said by the library until it is left ([troubleRead]); null: nothing to say. */
     val trouble: StateFlow<Trouble?> = _trouble.asStateFlow()
 
-    /** The library that said it is closed. */
+    /** The words last put on the screen ([troubleNotice]). */
+    @Volatile
+    internal var shown: Trouble? = null
+
+    /**
+     * The library that said it is closed. C18T-N6: words that came just as it closed were never seen: they are said at the
+     * next opening. Called from the screen: what was read is known at once, and written on a worker.
+     */
     fun troubleRead() {
-        if (_trouble.value == Trouble.SOUNDS_UNLISTED) unlistedNow?.let { (dir, files) -> tell(dir, files) }
+        val read = _trouble.value.takeIf { it == shown }
+        shown = null
         _trouble.value = null
+        if (read != Trouble.SOUNDS_UNLISTED) return
+        val (dir, files) = unlistedNow ?: return
+        readNow.update { it + files.map { f -> File(dir, f) } }
+        writer.launch { tell(dir, files) }
     }
+
+    /** The kept sounds told since the app started, whether or not the disk knows it yet. */
+    private val readNow = MutableStateFlow<Set<File>>(emptySet())
+    private val writer = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     /** The damaged list is on the screen: not said again at every opening, and neither are the sounds it named. */
     suspend fun damageTold(context: Context) = withContext(Dispatchers.IO) {
@@ -52,15 +72,16 @@ object MySoundLibrary {
     private fun unlisted(s: MySoundStore, listed: List<MySound>, before: Long): Set<String> {
         val named = listed.map { it.file }.toSet()
         val files = s.dir.listFiles().orEmpty().filter { it.isFile && it.name.endsWith(".wav") && it.name !in named && it.lastModified() < before }
-        return if (files.isEmpty()) emptySet() else files.map { it.name }.toSet() - told(s.dir)
+        return if (files.isEmpty()) emptySet() else files.filter { it !in readNow.value }.map { it.name }.toSet().let { if (it.isEmpty()) it else it - told(s.dir) }
     }
 
     private fun told(dir: File): Set<String> = runCatching { File(dir, TOLD).readLines().toSet() }.getOrDefault(emptySet())
 
     /** [files] are known to the user: not said again. At worst (a full phone) they are. */
-    private fun tell(dir: File, files: Set<String>) {
+    private fun tell(dir: File, files: Set<String>) = synchronized(readNow) {
         val new = files - told(dir)
         if (new.isNotEmpty()) runCatching { File(dir, TOLD).appendText(new.joinToString("") { "$it\n" }) }
+        Unit
     }
 
     private const val TOLD = "sons-hors-liste.dit"
@@ -153,7 +174,7 @@ object MySoundLibrary {
 }
 
 /** [t] in the user's words, for the library's notice. */
-fun troubleNotice(t: MySoundLibrary.Trouble): String = when (t) {
+fun troubleNotice(t: MySoundLibrary.Trouble): String = when (t.also { MySoundLibrary.shown = it }) {
     MySoundLibrary.Trouble.NOT_WRITTEN -> tr("Ce changement n'a pas pu être gardé : la place manque peut-être sur le téléphone.")
     MySoundLibrary.Trouble.LIST_DAMAGED -> tr("La liste de tes sons gardés est illisible : tes sons restent sur le téléphone, mais ils ne s'affichent plus ici.")
     MySoundLibrary.Trouble.SOUNDS_UNLISTED -> tr("Des sons que tu as gardés ne s'affichent plus ici : la liste ne les nomme plus, mais ils restent sur le téléphone.")

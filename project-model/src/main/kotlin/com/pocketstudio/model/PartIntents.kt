@@ -247,18 +247,42 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
 fun Project.isFillPart(part: SongPart): Boolean =
     part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it)?.label?.removeSuffix(Scene.ENERGY_SUFFIX) } == PartIntents.FILL_LABEL
 
-/** True when part [index] ends on a fill: it is the fill, or its own fill comes right after it: the same scene (or a variation of it), carried on from inside it, as [fillAtEnd] cut it. */
+/** True when part [index] ends on a fill: it is the fill, or its own fill comes right after it: the same scene (or the one it was varied from), carried on from inside it, as [fillAtEnd] cut it. */
 fun Project.endsOnFill(index: Int): Boolean {
     val part = song.getOrNull(index) ?: return false
     if (isFillPart(part)) return true
     val next = song.getOrNull(index + 1) ?: return false
     if (!isFillPart(next) || partBars(index + 1) != 1) return false
-    val labels = allScenes.map { it.label }
-    // A variation made since has the part's name with a number (or no name, as the part): the fill is still its own.
-    fun stem(scene: Int) = labels.getOrElse(scene) { "" }.removeSuffix(Scene.ENERGY_SUFFIX).replace(Regex(""" \d+$"""), "")
     // C18T-N3: the next part's fill, when that whole part is one, starts where that part does: it carries nothing on.
-    if (next.fromBars(SongPart.ACID) <= part.fromBars(SongPart.ACID)) return false
-    return sectionScene(next.scene, labels) == sectionScene(part.scene, labels) || stem(next.scene) == stem(part.scene)
+    // C18T-N6: any track says so, the 303 may have changed scene since.
+    val carriesOn = (partKeys + SongPart.REMIX).any { it != SongPart.DRUMS && next.fromBars(it) > part.fromBars(it) }
+    return carriesOn && (next.scene == part.scene || variedFrom(part.scene, next.scene))
+}
+
+/**
+ * True when scene [scene] looks like a variation of scene [source] ([variationOfPart]): the same section, a number at least
+ * as high (a variation always takes a higher one: « Drop 2 » is never what « Drop 1 » came from), and something of it left.
+ */
+fun Project.variedFrom(scene: Int, source: Int): Boolean {
+    val synced = syncScenes()
+    val a = synced.allScenes.getOrNull(scene) ?: return false
+    val b = synced.allScenes.getOrNull(source) ?: return false
+    val labels = synced.allScenes.map { it.label }
+    fun plain(s: Scene) = s.label.removeSuffix(Scene.ENERGY_SUFFIX)
+    fun number(s: Scene) = SCENE_NUMBER.find(plain(s))?.groupValues?.get(1)?.toIntOrNull() ?: 1
+    val sameSection = sectionScene(scene, labels) == sectionScene(source, labels) || SCENE_NUMBER.replace(plain(a), "") == SCENE_NUMBER.replace(plain(b), "")
+    return sameSection && number(a) >= number(b) && a.sharesWith(b)
+}
+
+private val SCENE_NUMBER = Regex(""" (\d+)$""")
+
+/** One pad, the 303 or one instrument plays the same in both scenes (two empty ones share their emptiness). */
+private fun Scene.sharesWith(other: Scene): Boolean {
+    if (isEmpty || other.isEmpty) return isEmpty && other.isEmpty
+    fun same(a: NoteClip?, b: NoteClip?) = a != null && a.notes.isNotEmpty() && a.notes == b?.notes
+    return drums.lanes.zip(other.drums.lanes).any { (a, b) -> a.hits.isNotEmpty() && a.hits == b.hits } ||
+        (acid.steps.any { it.gate } && acid.steps == other.acid.steps) ||
+        same(synthNotes, other.synthNotes) || trackNotes.any { (id, clip) -> same(clip, other.trackNotes[id]) }
 }
 
 /** The remix's key while [part] plays a passage of the song (a loop, like a track's), else none. */

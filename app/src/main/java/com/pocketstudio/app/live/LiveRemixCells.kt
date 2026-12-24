@@ -13,8 +13,11 @@ import com.pocketstudio.engine.NativeSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.Scene
+import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.variedFrom
+import com.pocketstudio.model.withScene
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -186,7 +189,7 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
         vm.session.edit { q ->
             // Remix audit 1215, X7: the workshop piece's colour, kept by the cell.
             val cell = RemixCell(scene, sample.file, sample.name, bars, bpm.takeIf { it > 0.0 } ?: 0.0, stem, fromSeconds, color = color, beats = RemixCell.beatsOf(p.beatsPerBar))
-            withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell))
+            withBrickFor(q, scene, sample.name).copy(remix = q.remix.withCell(scene, cell), song = songHearing(q, scene))
         }
         push(vm.project.value)
         vm.liveRemixPushed()
@@ -215,6 +218,19 @@ class LiveRemixCells internal constructor(private val vm: RhythmViewModel) {
     }
 
     companion object {
+        /**
+         * C18T-N6: the song once brick [scene] gets its first cell. « Variation » keeps the passage of the brick a part came
+         * from (`play["remix"]`): that old cell went on playing, unlit, under the one just put here. A passage launched from a
+         * brick of another kind in a take is the user's choice: it stays.
+         */
+        internal fun songHearing(p: Project, scene: Int): List<SongPart> {
+            if (p.remix.cell(scene) != null) return p.song
+            return p.song.map { part ->
+                val old = part.play[SongPart.REMIX]
+                if (part.scene != scene || old == null || !p.variedFrom(scene, old)) part else part.withScene(SongPart.REMIX, scene)
+            }
+        }
+
         /**
          * Lot REMIX-3 (LP-01): brick [scene] made to exist for its remix cell. A project with fewer
          * bricks grows to it, and an empty brick with no name takes the passage's [name]: an empty

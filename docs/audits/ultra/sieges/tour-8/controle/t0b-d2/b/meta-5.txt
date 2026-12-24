@@ -1,2 +1,0 @@
-route=dialogue:« Pas »
-nouvelle=1

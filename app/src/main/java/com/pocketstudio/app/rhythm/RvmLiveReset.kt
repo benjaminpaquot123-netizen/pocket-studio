@@ -28,6 +28,7 @@ internal fun RhythmViewModel.liveEffectsToRest() {
         dropWatch = null
         performance?.dropCancelled(at, takePosition())
     }
+    forgetPressesWaiting()
     livePressLine.clear()
     liveBackToRest(null, releaseHolds = true)
     livePerformance(AutoTarget.LIVE_RESET_ALL, 1f)
@@ -35,6 +36,30 @@ internal fun RhythmViewModel.liveEffectsToRest() {
     _liveChops.value.toList().forEach { liveTrackChop(it, false) }
     _liveAcid.value.keys.toList().forEach { resetLiveAcid(it) }
     publishLiveFx(dropArmed = false)
+}
+
+/**
+ * C18-live-12: what still waits for its line of the grid was never heard, and the engine's reset drops it:
+ * the take forgets it, and there is no let-go to write for it.
+ */
+private fun RhythmViewModel.forgetPressesWaiting() {
+    if (!_transport.value.playing) return
+    val now = takePositionNow()
+    fun waits(target: AutoTarget): Boolean {
+        val line = livePressLine[target.pack()]?.takeIf { now < it } ?: return false
+        performance?.forget(target, line)
+        return true
+    }
+    for (param in AutoTarget.LIVE_GESTURES) if (waits(AutoTarget.live(param))) livePerf[param] = AutoTarget.liveRest(param)
+    val kills = _liveFx.value.trackKills.mapValues { (ch, bands) ->
+        bands.filterNot { waits(AutoTarget.macro(ch, AutoTarget.MACRO_KILL_LOW + it)) }.toSet()
+    }.filterValues { it.isNotEmpty() }
+    _liveFx.value = _liveFx.value.copy(trackKills = kills)
+    // Pressed and let go at once, a riser or a throw waits too.
+    val beat = if (liveGridSteps > 0) 4 else 0
+    val waiting = listOf(AutoTarget.LIVE_RISER to project.value.stepsPerBar, AutoTarget.LIVE_DOWNLIFTER to project.value.stepsPerBar,
+        AutoTarget.LIVE_THROW_REVERB to beat, AutoTarget.LIVE_THROW_ECHO to beat)
+    for ((param, grid) in waiting) gesturePosition(grid).let { if (it > now) performance?.forget(AutoTarget.live(param), it) }
 }
 
 /** A track has an equaliser, a knob or a send of its own: « Tout remettre » leaves them (V1-113). */

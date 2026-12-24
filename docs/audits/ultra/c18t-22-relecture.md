@@ -5,7 +5,7 @@ relu : 27c2330772e9af868fc33cf2b2197c4923f19576
 Faite par un relecteur neuf, en lecture seule, en deux passages : le lot à f2f9cd8e7, puis la correction `f2f9cd8e7..6dc139c4a` et le rapport (83f736728). Le commit nommé en tête ajoute seulement les retouches de texte demandées au second passage (deux commentaires de test, une phrase des décisions, une ligne du rapport) ; le relecteur ne les a pas relues. « Réglé » veut dire : tenu à la lecture du code et des tests, pas constaté par un testeur.
 
 ## Trouvé au premier passage, réglé en 6dc139c4a
-1. Grave : le son d'un passage que seule une version nomme était effacé par le ménage et absent du .zip. `versionSampleFiles` le nomme maintenant.
+1. Grave, **corrigé** (constat fermé par le relecteur au second passage) : le son d'un passage que seule une version nomme était effacé par le ménage et absent du .zip. `versionSampleFiles` le nomme maintenant.
 2. Moyen : le chemin « même morceau séparé », l'aller-retour du fichier et la version sans les champs neufs n'étaient pas testés. Ils le sont.
 3. Mineur : une ancienne version de la même musique était gardée deux fois. La neuve remplace l'ancienne.
 

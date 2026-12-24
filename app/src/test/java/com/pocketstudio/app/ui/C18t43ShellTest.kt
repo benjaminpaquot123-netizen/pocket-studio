@@ -127,6 +127,20 @@ class C18t43ShellTest {
         assertNull("the microphone is already on", h.vm.audioRecording.value)
     }
 
+    /** V1-165, the Pro's half: one touch still records (KeyActionsGestureTest), so the page says it before. */
+    @Test
+    fun theProsVoicePageSaysTheDotIsTheMicrophones() {
+        h.start(simple = false)
+        tap("tab_Sons")
+        tap("sons_Audio")
+        assertTrue("not a word of the microphone", shell.has("voice_dot_line"))
+        assertTrue(shell.textOf("voice_dot_line"), "micro" in shell.textOf("voice_dot_line"))
+        val line = shell.bounds("voice_dot_line")!!
+        val page = shell.bounds("audio_tracks")!!
+        assertTrue("the line $line over the page $page", line.bottom <= page.top + 1f)
+        assertNull(h.vm.audioRecording.value)
+    }
+
     /** V1-135: « J'ajoute « Acid 303 » alors qu'elle existe : un message dit qu'elle est déjà là, et sa page s'ouvre. » */
     @Test
     fun addingThe303ThatIsThereSaysSo() {
@@ -196,7 +210,8 @@ class C18t43ShellTest {
         sheetOf("audio:0")
         tap("simple_track_delete")
         tap("delete_take_delete")
-        assertTrue("then the track goes", h.vm.project.value.audioTracks.isEmpty())
+        // The take is written first, so that « Annuler » gives it back (C18-morceau-18): the track goes just after.
+        assertTrue("then the track goes", shell.reached(10_000) { h.vm.project.value.audioTracks.isEmpty() })
     }
 
     @Test

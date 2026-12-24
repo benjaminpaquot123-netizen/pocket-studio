@@ -292,6 +292,14 @@ private fun GuideBubblePlace(asks: ShellAsks, bottomBarPx: Int, spots: com.pocke
     LaunchedEffect(asks.bubblePx > 0) { if (asks.bubblePx > 0) com.pocketstudio.app.learn.revealAndCheck(spots, targets) }
 }
 
+/** V1-165: in the Pro, ● opens the microphone in one touch on the voice's page: the page says so before. */
+@Composable
+private fun VoiceDotLine() = Text(
+    tr("En haut, ● enregistre tout de suite avec le micro."),
+    Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("voice_dot_line"),
+    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+)
+
 /** « Supprimer » of a microphone track while it records: asked first, nothing is thrown away by surprise. */
 private fun askRemoveAudioTrack(asks: ShellAsks, vm: RhythmViewModel, id: Int) {
     if (vm.audioRecording.value?.track == id) asks.takeTrack = id else vm.removeAudioTrack(id)
@@ -3101,8 +3109,8 @@ fun AppRoot() {
                             !micMode && !topRecording -> recordChoice = true
                             !micMode -> rhythmVm.recordTake(takeSourceOf(tab))
                             topTake != null -> rhythmVm.stopAudioRecording()
-                            // C18T-43: the voice page asks too: the microphone never starts unannounced.
-            !topSaving -> recordChoice = true
+                            // C18T-43: the Mode simple asks here too; the Pro's page says it (VoiceDotLine).
+                            !topSaving -> if (simple) recordChoice = true else startMicTake()
                         }
                     },
                     selectScene = rhythmVm::selectScene, newScene = rhythmVm::newScene,
@@ -4300,6 +4308,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                 val takeSaving by rhythmVm.takeSaving.collectAsStateWithLifecycle()
                                 val takesAlone by rhythmVm.alone.collectAsStateWithLifecycle()
 WithPartHeader(rhythmVm, simple) { partModifier ->
+                                if (!simple) VoiceDotLine()
                                                                 AudioTracksScreen(
                                     AudioTracksUi(
                                         project.audioTracks, recording, info,

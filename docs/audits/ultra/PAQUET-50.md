@@ -132,7 +132,7 @@ Code testé : `82b7b0099` (les commits suivants ne touchent que ce fichier).
 | Tests du moteur, `engine_tests` et `engine_tests_counted` | verts, 0 échec ; aucun `rand`/`random` dans `libps_core.a` | 8 min, côte à côte |
 | `lots-ouverts.sh c18t` sur la tête | aucun fichier commun entre les 11 lots encore ouverts | 8 s |
 | `:project-model:test` en entier | 481 classes, 2 196 tests, **1 rouge**, 1 sauté | avec la ligne du dessous |
-| `garde-transverse.sh` (ses classes), `garde-classes.txt`, les 312 classes `C18t*`, les autres tests touchés par un lot, les deux classes annoncées | 409 classes, 3 030 tests, **9 rouges**, 31 sautés ; aucune classe demandée sans résultat | 27 min 08 pour les deux lignes, trois machines virtuelles de front |
+| `garde-transverse.sh` (ses classes), `garde-classes.txt`, les 312 classes `C18t*`, les autres tests touchés par un lot, les deux classes annoncées | 409 classes, 3 030 tests, **9 rouges**, 31 sautés (sièges et essais du banc surtout, aucune classe `C18t*`) ; aucune classe demandée sans résultat | 27 min 08 pour les deux lignes, trois machines virtuelles de front |
 | Pré-vol des 61 lots, chacun sur la tête qui l'accueille | § 6 | environ 15 min à trois de front |
 
 ## 5. Rouges

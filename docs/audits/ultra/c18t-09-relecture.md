@@ -1,5 +1,21 @@
-# Relecture C18T-09
-relu : 359a0d6223274685fd5e474470edb98f8eb4859e
+# Relecture neuve : lot C18T-09
+
+relu : 965990b75f21a9e6782bd80642716f147463aec8
+
+## Relecture à la porte du paquet 50
+
+- Fusion : le second parent est bien la tête de l'intégration (78bd264476), rien n'est ajouté après. Refaite à blanc : seuls des fichiers de textes étaient en conflit ; aucune clé perdue, aucun texte vidé ; les 91 zones sont là une fois chacune dans les 14 langues.
+- Code relu contre la tête actuelle : l'intégration n'a touché aucun fichier d'appli du lot depuis sa base. Rien de défait, rien en double.
+- Depuis l'ancienne relecture (359a0d6223), hors fusion : seul le fichier de relecture a changé. La liste des fichiers correspond au diff.
+- Les textes utilisés par le code ajouté existent dans les 14 langues.
+- Gêne : toucher un bout pour l'écouter le coche, puis « Enlever » retire tout ce qui est coché ; glisser une ligne peut aussi cocher le bout voisin. ↶ rend tout (V1-158, non pris par le lot).
+- Gêne : après un refus d'« Attaques » (trop de bouts), l'écran quitte « Un bout » tout seul.
+- Gêne : « Coupé jusqu'à… » peut s'afficher à tort avec 64 bouts faits à la main.
+- Détail : plusieurs tests acceptent n'importe quel message de refus.
+- Aucun secret, aucun audio, aucun lien symbolique dans le diff. Aucun test joué par cette relecture : tout est jugé à la lecture.
+
+## Relecture d'avant l'absorption
+relu alors sur 359a0d6223274685fd5e474470edb98f8eb4859e
 
 Lecture seule : aucun test ni compilation lancés. Les constats viennent de la lecture du code et des tests. Les numéros de ligne sont ceux de la tête relue.
 
@@ -40,5 +56,7 @@ Lecture seule : aucun test ni compilation lancés. Les constats viennent de la l
 5. **détail** : `C18t09CutToolsTest.kt:101,182,194,203,212,222` : plusieurs tests acceptent n'importe quel message (`|| said()`), donc un mauvais texte passerait. Déjà dit dans le rapport.
 
 Les restes déjà écrits dans le rapport (menu qui change tout seul après un refus tardif, menu décalé après ↶, « Coupé jusqu'à … » à tort sur 64 bouts faits à la main) sont au plus des gênes ou des détails ; aucun ne perd de bout sans ↶.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

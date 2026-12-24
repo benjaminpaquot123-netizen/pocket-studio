@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import com.pocketstudio.app.sounds.SoundLooks
 import com.pocketstudio.model.PlaitsPatch
@@ -23,6 +24,15 @@ import com.pocketstudio.ui.TileGrid
 import com.pocketstudio.ui.FoldSection
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+
+/**
+ * Lot C18T-62: the models that shape their own decay (the six-operator FM, the strings, the drums): the module never
+ * reads [OWN_DECAY_KNOBS] for them. « Voix parlée » is not one: it reads them unless a word is being said.
+ */
+private val OWN_DECAY_MODELS = setOf(2, 3, 4, 7, 19, 20, 21, 22, 23)
+
+/** « Déclin » and « Couleur » ([PlaitsPatch.PARAMS], counted from 1). */
+private val OWN_DECAY_KNOBS = 4..5
 
 /** Plaits: pick one of 24 models by family, then shape it with the module's knobs. */
 @Composable
@@ -50,20 +60,28 @@ internal fun PlaitsPanel(ui: InstrumentUi) {
     val values = p.engineValues()
     PlaitsPatch.PARAMS.indices.forEach { i ->
         val param = i + 1
+        val on = param !in OWN_DECAY_KNOBS || p.model !in OWN_DECAY_MODELS
+        if (!on && param == OWN_DECAY_KNOBS.first) {
+            Text(
+                tr("Ce modèle a son propre déclin : « Déclin » et « Couleur » n'y changent rien."),
+                Modifier.testTag("plaits_own_decay"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+            )
+        }
         // « Analogique + filtre »: its filter's knobs named as the synth's (« Coupure », « Résonance »).
         val label = PlaitsPatch.labelOf(p.model, param)
         // The synth knob this one stands for, when a tutorial's step names it (techno Pro: the « Lead filtré »'s filter).
         val asked = PlaitsPatch.synthParamOf(p.model, param)?.takeIf { it in com.pocketstudio.app.tuto.TutoHints.knobs }
         val body = @Composable {
             // A long press on the name: « Automatiser » (phase 37).
-            val automate = ui.automatePlaits?.takeIf { param in com.pocketstudio.model.AutoTarget.PLAITS_PARAMS }
+            val automate = ui.automatePlaits?.takeIf { on && param in com.pocketstudio.model.AutoTarget.PLAITS_PARAMS }
             com.pocketstudio.app.synth.AutomatableKnob(automate?.let { a -> { a(param) } }, "plaits_knob_$param", Modifier.fillMaxWidth()) {
+                val off = Neon.TextSecondary.copy(alpha = 0.5f)
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(tr(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                    Text("${(values[param] * 100).roundToInt()}", style = MonoStyle, color = Neon.Cyan)
+                    Text(tr(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = if (on) Color.Unspecified else off)
+                    Text("${(values[param] * 100).roundToInt()}", style = MonoStyle, color = if (on) Neon.Cyan else off)
                 }
             }
-            ProSlider(value = values[param], onValueChange = { ui.setPlaitsParam(param, it) }, label = tr(label), valueText = "${(values[param] * 100).roundToInt()}", modifier = Modifier.testTag("plaits_param_$param"))
+            ProSlider(value = values[param], onValueChange = { ui.setPlaitsParam(param, it) }, label = tr(label), valueText = "${(values[param] * 100).roundToInt()}", modifier = Modifier.testTag("plaits_param_$param"), enabled = on)
         }
         if (asked != null) {
             // Dashed and found by the step's ring and « Montre-moi », as the synth's own knob would be.

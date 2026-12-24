@@ -1,1 +1,6 @@
-{}
+{
+  "Rien n'a changé : le fondu est déjà là.": "Nichts geändert: Der Fade ist schon da.",
+  "Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.": "Nichts geändert: Der Fade ist schon da, oder alle 16 Kurven sind belegt.",
+  "Énergie %1$d sur tout « %2$s »": "Energie %1$d auf ganz „%2$s“",
+  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "Nichts geändert: Ein Fade geht nur in den ersten %d Takten des Songs."
+}

@@ -116,6 +116,9 @@ object DefaultNames {
      */
     fun kitPad(kit: String, pad: Int): String = "${wholeWords(kit, KIT_ROOM)}$JOIN${KIT_PADS[pad]}"
 
+    /** The name of a sound of the app's (the kit's, a pack's: [fr]) as the library puts it on a pad. */
+    fun ofLibrary(fr: String): String = fr
+
     /** [text] in at most [max] characters: whole, or its first words and « … » (one word too long: its first letters). */
     private fun wholeWords(text: String, max: Int): String {
         if (text.length <= max) return text

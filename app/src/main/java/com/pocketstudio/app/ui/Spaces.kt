@@ -37,6 +37,8 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.add
 import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
@@ -55,6 +57,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.learn.spot
 import com.pocketstudio.model.i18n.tr
@@ -179,7 +182,10 @@ fun SpaceBar(entries: List<NavEntry>) = BoxWithConstraints {
     // interface's own size (UiScaled leaves fontScale at 1) counts too, or « Structure » ended « Struct… » at 200 %.
     val minLabel = (11f / (androidx.compose.ui.platform.LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current).coerceAtLeast(1f)).sp
     // L17, ECRANS-RESTES-3: one size for every name (DESIGN.md, principle 11): the largest at which all of them are whole.
-    val itemWidth = (maxWidth - BAR_ITEM_GAP * (entries.size - 1).coerceAtLeast(0)) / entries.size.coerceAtLeast(1)
+    // V1-211: in a big text, « Mon morceau » filled its tab to the screen's edge: 4 dp of the screen kept at both ends.
+    val uiScale = com.pocketstudio.ui.LocalUiScale.current
+    val edge = if (androidx.compose.ui.platform.LocalDensity.current.fontScale * uiScale > 1f) 4.dp / uiScale else 0.dp
+    val itemWidth = (maxWidth - edge * 2 - BAR_ITEM_GAP * (entries.size - 1).coerceAtLeast(0)) / entries.size.coerceAtLeast(1)
     val barStyle = when {
         narrow -> COMPACT_LABEL
         tight -> MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, letterSpacing = 0.sp, lineHeight = 12.sp)
@@ -190,6 +196,7 @@ fun SpaceBar(entries: List<NavEntry>) = BoxWithConstraints {
     NavigationBar(
         containerColor = lerp(Neon.Background, Color.Black, 0.12f),
         modifier = light.modifier.testTag("space_bar"),
+        windowInsets = androidx.compose.material3.NavigationBarDefaults.windowInsets.add(WindowInsets(left = edge, right = edge)),
     ) {
         entries.forEachIndexed { i, e ->
             if (narrow) {
@@ -343,13 +350,17 @@ private fun CompactRailItem(e: NavEntry, height: androidx.compose.ui.unit.Dp, pl
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
     ) {
         androidx.compose.foundation.layout.Box(
-            Modifier.height(24.dp).width(48.dp).then(
+            Modifier.height(if (height < 44.dp) 22.dp else 24.dp).width(48.dp).then(
                 if (e.selected) Modifier.background(Neon.Cyan, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) else Modifier,
             ),
             contentAlignment = androidx.compose.ui.Alignment.Center,
         ) { Icon(e.icon, contentDescription = null, tint = if (e.selected) Neon.OnAccent else Neon.TextSecondary, modifier = Modifier.height(20.dp)) }
-        Text(e.label, color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
-            autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, MaterialTheme.typography.labelMedium.fontSize))
+        // C18-langues-01: a line as high as its letters: with the theme's 24 sp line, no size stood under the icon and the
+        // name went down to 1 sp. Its line follows its size (em).
+        val style = MaterialTheme.typography.labelMedium.copy(lineHeight = 1.17.em, letterSpacing = 0.sp)
+        Text(e.label, color = color, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis, style = style,
+            modifier = Modifier.padding(horizontal = 3.dp),
+            autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, style.fontSize))
     }
 }
 

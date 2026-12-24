@@ -241,7 +241,8 @@ private val SCENE_LETTER = 52.dp
 private val SCENE_NAME_MIN = 60.dp
 private val SCENE_FULL_MAX = 140.dp
 /** The mode chip's room in the row: its text capped at [modeChipMax], with a little margin. */
-fun modeChipRoom(simple: Boolean): Dp = modeChipMax(simple) + 4.dp
+fun modeChipRoom(simple: Boolean): Dp = modeChipMax(simple) + CHIP_MARGIN
+private val CHIP_MARGIN = 4.dp
 /** Next to the mode chip, the projects button kept its folder and a few letters of the name before moyens M1: the row stays one. */
 private val PROJECT_ROOM = 72.dp
 /** The projects button's folder (34 dp), the gap to its name (10 dp) and its padding (8 dp). */
@@ -381,7 +382,27 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
     val redoRoom = ui.redoFirst || (ui.undo && !ui.undoAtThumb)
     val songOnTop = ui.songButton && rowWidth - songRoom - PLAY_GAP - (if (redoRoom) BUTTON else 0.dp) < ALWAYS_SHOWN + PROJECT_ICON
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-    fun fit(w: Dp, redoFirst: Boolean = ui.redoFirst) = topBarLayout(if (songOnTop || !ui.songButton) w else w - songRoom - PLAY_GAP, ui.scene != null, modeChip = ui.mode?.let(::modeChipRoom), redoFirst = redoFirst, fontScale = fontScale)
+    fun fitChip(w: Dp, chip: Dp?, redoFirst: Boolean) = topBarLayout(if (songOnTop || !ui.songButton) w else w - songRoom - PLAY_GAP, ui.scene != null, modeChip = chip, redoFirst = redoFirst, fontScale = fontScale)
+    // V1-198, V1-250: the mode's whole word (« Eenvoudig ») where the bar keeps all it shows; else the usual chip, its word smaller.
+    val chipMax = ui.mode?.let { mode ->
+        val usual = modeChipMax(mode)
+        val whole = modeChipWhole(mode)
+        val nameStyle = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+        val nameWidth = androidx.compose.ui.text.rememberTextMeasurer().measure(ui.projectName, nameStyle, softWrap = false, maxLines = 1).size.width
+        val nameRoom = with(androidx.compose.ui.platform.LocalDensity.current) { nameWidth.toDp() + 1.dp }
+        // What a chip of this width leaves: the same row and buttons and, on the name's own line, the whole name on one line.
+        fun kept(max: Dp): Any {
+            // (The row's own gaps, 2 dp the budget does not count, stay the name's when the chip grows.)
+            val l = fitChip(rowWidth, max + CHIP_MARGIN + (if (max > usual) 2.dp else 0.dp), ui.redoFirst).copy(sceneMaxWidth = 0.dp)
+            if (l.modeInRow && !songOnTop) return l
+            val rest = maxWidth - 18.dp - (if (songOnTop) songRoom else 0.dp) - (max + CHIP_MARGIN)
+            // A name on more lines there already: the chip takes nothing more from it (its width is part of the answer).
+            return Triple(l, if (rest >= nameRoom) null else max, songOnTop && rest < SAVED_ROOM)
+        }
+        // The widest that costs nothing: a word a little smaller still reads whole.
+        generateSequence(whole) { it - 1.dp }.takeWhile { it > usual }.firstOrNull { kept(it) == kept(usual) } ?: usual
+    }
+    fun fit(w: Dp, redoFirst: Boolean = ui.redoFirst) = fitChip(w, chipMax?.plus(CHIP_MARGIN), redoFirst)
     // Report 0.22.1: ↶ at the thumb and no room for ↷ here: ↶ is not shown up here either, its 48 dp go to the rest
     // (on Sons the name had gone to a line of its own). ↷ stays at the thumb with it.
     val fitted = fit(rowWidth).let { if (ui.undo && ui.undoAtThumb && !(it.showRedo && ui.redo)) fit(rowWidth + BUTTON).copy(showRedo = false) else it }
@@ -413,7 +434,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
             // neither takes the other's room; the name goes over up to three lines (whole words, a size smaller) before « … ».
             // With « le morceau » here too and no room left for the word next to them (200 %), the mode chip goes under it.
             val chipHere = ui.mode != null && !layout.modeInRow
-            val chipUnder = chipHere && songOnTop && barWidth - 18.dp - songRoom - modeChipRoom(ui.mode!!) < SAVED_ROOM
+            val chipUnder = chipHere && songOnTop && barWidth - 18.dp - songRoom - (chipMax!! + CHIP_MARGIN) < SAVED_ROOM
             androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
                 val nameStyle = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                 Text(
@@ -423,9 +444,9 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                 if (ui.recordInto != null) {
                     Text(tr("REC dans %s", ui.recordInto), style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = Neon.RedText, maxLines = 1, modifier = Modifier.testTag("top_record_into"))
                 } else if (ui.saved) SavedWord()
-                if (chipUnder) ModeChip(ui.mode!!, actions.mode)
+                if (chipUnder) ModeChip(ui.mode!!, actions.mode, max = chipMax!!)
             }
-            if (chipHere && !chipUnder) ModeChip(ui.mode!!, actions.mode)
+            if (chipHere && !chipUnder) ModeChip(ui.mode!!, actions.mode, max = chipMax!!)
             if (songOnTop) NamedPlay(tr("le morceau"), songStyle, tr("Jouer le morceau"), ui.songPlaying, "top_song", songRoom, actions.playSong)
         }
     }
@@ -522,7 +543,7 @@ private fun TopBarRow(ui: TopBarUi, actions: TopBarActions, onRename: () -> Unit
                 }
             } }
         }
-        if (ui.mode != null && layout.modeInRow) ModeChip(ui.mode, actions.mode)
+        if (ui.mode != null && layout.modeInRow) ModeChip(ui.mode, actions.mode, max = chipMax!!)
         if (ui.scene != null && layout.scene != SceneChipMode.Hidden) {
             SceneChip(ui.scene, layout.scene == SceneChipMode.Full, layout.sceneMaxWidth, actions, onRename)
         }

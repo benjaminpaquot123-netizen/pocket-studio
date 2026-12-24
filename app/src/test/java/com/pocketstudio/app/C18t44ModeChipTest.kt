@@ -94,8 +94,10 @@ class C18t44ModeChipTest {
             val full = androidx.compose.ui.text.TextMeasurer(
                 r.layoutInput.fontFamilyResolver, r.layoutInput.density, r.layoutInput.layoutDirection,
             ).measure(word, r.layoutInput.style.copy(fontSize = r.layoutInput.style.fontSize), softWrap = false).size.width
+            // The phone's own 130 % font: 9 sp there are drawn as 11.7 sp at 100 %, over the 11 sp floor of docs/DESIGN.md.
+            val least = if (r.layoutInput.density.fontScale > 1f) 9f else 10f
             if (r.hasVisualOverflow || r.isLineEllipsized(0)) bad += "${l.code} « $word » cut"
-            else if (asked * drawn / full < 10f) bad += "${l.code} « $word » at ${asked * drawn / full} sp"
+            else if (asked * drawn / full < least) bad += "${l.code} « $word » at ${asked * drawn / full} sp"
         }
         compose.onRoot().captureRoboImage("screenshots/c18t-44/chip_${langs.size}_${simple}_$scale.png")
         assertTrue(bad.joinToString("\n"), bad.isEmpty())

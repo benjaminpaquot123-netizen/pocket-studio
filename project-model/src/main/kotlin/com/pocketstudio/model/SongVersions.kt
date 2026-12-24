@@ -51,6 +51,16 @@ data class SongVersion(
         )
     }
 
+    /** Without anything of track [id], deleted from the project: put back, it gives the song without that track. */
+    internal fun withoutTrack(id: Int): SongVersion {
+        val ch = InstrumentTrack.mixerChannel(id)
+        return copy(
+            song = song.map { it.withoutTrack(id) },
+            automation = automation.filterNot { it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == ch },
+            scenes = scenes.map { if (id == 0) it.copy(synthNotes = it.synthNotes.cleared()) else it.copy(trackNotes = it.trackNotes - id) },
+        )
+    }
+
     /** The same music as [other] (its time aside): keeping both would only take room. */
     fun sameMusicAs(other: SongVersion): Boolean =
         song == other.song && automation == other.automation && scenes == other.scenes && scene == other.scene
@@ -63,6 +73,12 @@ data class SongVersion(
         /** The song a restore of another version replaced. */
         const val RESTORE = 1
     }
+}
+
+/** This part with nothing said about instrument track [id]: it plays there as everywhere. */
+internal fun SongPart.withoutTrack(id: Int): SongPart {
+    val key = SongPart.inst(id)
+    return if (key !in muted && key !in play && key !in from) this else copy(muted = muted - key, play = play - key, from = from - key)
 }
 
 /**
@@ -108,7 +124,8 @@ fun Project.keepingVersion(w: TakeWritten, at: Long): TakeWritten {
  * there is no such version.
  */
 fun Project.restoreVersion(index: Int, at: Long): Project {
-    val v = songVersions.getOrNull(index) ?: return this
+    // A file saved before the deletion cleaned the versions: the deleted first track stays gone all the same.
+    val v = songVersions.getOrNull(index)?.let { if (firstTrackDeleted) it.withoutTrack(0) else it } ?: return this
     val now = currentVersion(SongVersion.RESTORE, at)
     val others = songVersions.filterIndexed { i, _ -> i != index }
     val scenes = v.scenes.ifEmpty { allScenes }

@@ -160,6 +160,7 @@ void Engine::applyCommand(const Command& command) {
             if (command.value > 0.5f) {
                 // Started again from the top while playing: the MIDI clock sends a new Start.
                 clockBeat_ = -1;
+                songEnded_ = false;
                 sequencer_.start(std::clamp(command.a, 0, 4));
                 rollCount_ = 0;
                 lookaheadStep_ = -1;
@@ -202,7 +203,9 @@ void Engine::applyCommand(const Command& command) {
                     t.multi.resetRoundRobin();
                 }
             } else {
-                stopTransport(outTotal_);
+                // The app says « stop » in its turn when the song ended here by itself: the tails still ring.
+                stopTransport(outTotal_, command.b == 1 || songEnded_);
+                songEnded_ = false;
             }
             break;
         case CommandType::SetTempo: {
@@ -900,7 +903,7 @@ void Engine::applyCommand(const Command& command) {
 }
 
 // Stop: everything the transport started goes quiet (the stop command, or a song that ends).
-void Engine::stopTransport(int64_t at) {
+void Engine::stopTransport(int64_t at, bool songEnds) {
     if (clockBeat_ >= 0) {
         clockEvent(at >= 0 ? at : outTotal_, 0xFC);
         clockBeat_ = -1;
@@ -936,7 +939,7 @@ void Engine::stopTransport(int64_t at) {
     lastTransport_ = -1;
     markQuantum_ = 0;
     acid_.stop();
-    audio_.stop();
+    audio_.stop(songEnds);
     if (record_ && !recordOnStart_) finishRecording();
     sampler_.releaseLoops();
     for (auto& t : tracks_) {
@@ -961,7 +964,8 @@ void Engine::onStep(int offset, int step) {
     if (step >= 0 && swapAt_ >= 0 && stopAtSwap_) {
         const int local = step - sceneStart_;
         if (local > 0 && local % bar == 0 && (swapAt_ == 0 || local >= swapAt_)) {
-            stopTransport(blockOut_ + offset);
+            stopTransport(blockOut_ + offset, true);
+            songEnded_ = true;
             sceneSwaps_.fetch_add(1, std::memory_order_relaxed);
             return;
         }

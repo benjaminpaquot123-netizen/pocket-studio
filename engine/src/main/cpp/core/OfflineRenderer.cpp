@@ -364,7 +364,7 @@ OfflineRenderer::Result OfflineRenderer::renderEngine(int64_t frames, int64_t ta
         // Scheduled commands land on their exact frame: the block stops there.
         postDue(at);
         n = static_cast<int>(std::min<int64_t>(n, std::max<int64_t>(1, nextDue() - at)));
-        if (at == frames) postNow({CommandType::SetTransport, 0.0f, 0});
+        if (at == frames) postNow({CommandType::SetTransport, 0.0f, 0, 1});
         engine_->process(nullptr, 0, 0, block_, n, 2);
         const int first = static_cast<int>(std::clamp<int64_t>(skip - at, 0, n));
         if (first == n) {

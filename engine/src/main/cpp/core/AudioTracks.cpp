@@ -237,10 +237,13 @@ void AudioTracks::onStep(int offset, const std::array<int, kTracks>& locals, int
     }
 }
 
-void AudioTracks::stop() {
+void AudioTracks::stop(bool songEnds) {
     for (auto& t : tracks_) {
+        // A song clip with only its tail left (a frozen track's last note) goes on to its end, as the live track does; a
+        // recording that runs on past the song is cut there.
+        const bool tail = songEnds && t.song && t.voice.sample && t.voice.sample->frames() - t.voice.pos <= declick_ * kTailDeclicks;
         // The passes already fading go on to their end: cut, the one that just started over clicked.
-        letGo(t.voice, declick_);
+        if (!tail) letGo(t.voice, declick_);
         t.resync = true;
     }
 }

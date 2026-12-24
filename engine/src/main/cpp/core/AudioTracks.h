@@ -61,8 +61,8 @@ public:
     // The song position jumped (transport start, the song started over or from another part):
     // song clips stop and pick up where the song is at the next step.
     void songJump();
-    // Transport stop: every clip fades out.
-    void stop();
+    // Transport stop: every clip fades out at once. `songEnds`: the song reached its end by itself, a song clip's tail rings on.
+    void stop(bool songEnds = false);
     // Adds each track into its own stereo pair.
     void render(float* const* lefts, float* const* rights, int numFrames);
     bool has(int track) const { return tracks_[static_cast<size_t>(track)].sample != nullptr; }
@@ -110,6 +110,7 @@ private:
     std::array<Track, kTracks> tracks_{};
     SpscQueue<Sample*, 64> retired_;
     int declick_ = 240;
+    static constexpr int kTailDeclicks = 250;  // 1.25 s: a frozen track's tail is 1 s after the song (RvmFreeze.kt)
 };
 
 // Records the microphone into a buffer the app hands over, starting exactly on the step where the

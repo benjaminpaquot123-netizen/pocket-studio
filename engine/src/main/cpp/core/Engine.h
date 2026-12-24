@@ -37,7 +37,8 @@ enum class CommandType : uint8_t {
     CancelLatencyTest,
     // Values below are part of the JNI contract (NativeEngine.kt): append only.
     SetTransport,     // value: 1 = play, 0 = stop; a = count-in bars; b = song step the first step is (started from a later part),
-                      // b < 0: a scene on its own, outside the song (no song position: song clips and curves wait)
+                      // b < 0: a scene on its own, outside the song (no song position: song clips and curves wait);
+                      // on a stop, b = 1: the song's own end (an export), where a frozen track's tail rings on
     SetTempo,         // value: BPM
     SetSwing,         // value: 0..0.75 of a 16th
     SetMetronome,     // value: 1 = on
@@ -819,7 +820,8 @@ private:
     bool inSong_ = true;       // the song plays (else a scene on its own: no song position)
     void leaveSongNow();
     // `at`: the output frame it happens on (-1: the callback's start, a command).
-    void stopTransport(int64_t at = -1);
+    void stopTransport(int64_t at = -1, bool songEnds = false);
+    bool songEnded_ = false;  // the song stopped the transport by itself; until the app's own stop, or the next start
     std::atomic<int> songStep_{-1};
     std::atomic<uint32_t> sceneSwaps_{0};
     // MarkSong: armed on a quantum (0: none), the song step it starts.

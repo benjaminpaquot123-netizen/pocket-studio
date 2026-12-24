@@ -6478,6 +6478,8 @@ private fun LivePadSoundPick(
                         use = tr("Poser"),
                         mine = mine.map { com.pocketstudio.app.library.SoundOption(com.pocketstudio.app.library.SoundRef.Mine(it.id), it.name) },
                         pieces = pieces,
+                        // Every family is listed: each sound wears its own, as in the library.
+                        kindOf = { o -> com.pocketstudio.app.library.soundKind(o.ref, mySounds) },
                     ),
                     com.pocketstudio.app.library.ShelfBrowserActions(
                         preview = { libraryVm.preview(it.ref) },

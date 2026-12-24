@@ -1,8 +1,8 @@
 # C18T-N9 : relecture neuve
 
-relu : 966896672bc2b9ef75a3cbfad6e7d6477860c183
+relu : 23cc847784e1b6f4bb5d3810ff0b59c5f4b84857
 
-(Première relecture sur 5f7c6459, ci-dessous ; la fusion du relais a été relue ensuite par un second relecteur neuf, à la fin.)
+(Première relecture sur 5f7c6459, ci-dessous ; la fusion du relais puis la reprise de C18T-R50 ont été relues ensuite par deux autres relecteurs neufs, à la fin.)
 
 Je n'ai lancé aucun test ni Gradle. J'ai lu le code et, à la fin, les journaux de tests que l'équipe avait déjà produits (constat 1).
 
@@ -36,5 +36,16 @@ Je n'ai lancé aucun test ni Gradle. J'ai lu le code et, à la fin, les journaux
 - Aucun marqueur de conflit, aucun lien symbolique.
 - Résultats lus sur le disque : modèle 2082 tests, 1 rouge ; appli 798 tests, 3 rouges, tous nommés au rapport. Leur caractère hérité repose sur le rapport, non rejoué.
 - Mineur, `c18t-n9-rapport.md:61` : les rouges n'étaient pas renommés à cet endroit. Fait depuis.
+
+## Troisième relecture neuve : la reprise de C18T-R50 (23cc8477)
+
+Lecture seule, aucun test lancé par le relecteur. Conflit bien résolu : tout l'apport de 79b62cb58d est là, les deux cas de l'ancien `keptAs` sont repris. Vérifiés à la lecture : 18e signe = espace, textes de l'appli plus longs que 18, coût de `I18n.table` (en cache).
+
+1. Moyen, déjà là avant : `KitAndPadSheets.kt:179-183`, hors français la tuile d'un pack au nom traduit n'est pas cochée (`RhythmViewModel.kt:8297`).
+2. Mineur : `KitAndPadSheets.kt:182`, deux longs noms qui se lisent pareil ne cochent aucune tuile ; avant, leurs 18 lettres les séparaient. Sans effet avec les packs fournis.
+3. Mineur : `KitAndPadSheets.kt:117`, un ancien « Sélection Drum & bass » s'affiche « Sélection Drum &… ».
+4. Mineur : `KitAndPadSheets.kt:102`, le commentaire ne dit pas le cas d'un nom neuf de 18 lettres pile.
+5. Mineur : `C18t65KitTest.kt`, commentaire de `theTileOfAPackOfALongNameIsMarked` périmé.
+6. Mineur : sans test, le 18e signe = espace, une autre langue, deux packs qui se lisent pareil.
 
 Verdict : 0 bloquant, 0 grave

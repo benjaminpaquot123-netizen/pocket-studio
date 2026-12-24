@@ -1,0 +1,43 @@
+Écran 57 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 92  Tempo » @ 75,114
+icône « Couplet mesure 5/80 » ▾ @ 239,114
+bouton « ? » @ 543,114
+bouton « ▶ Partie en boucle » @ 404,192
+texte « Mix » @ 48,193
+texte «  · Mon projet 1 » @ 148,193
+bouton « ? » @ 239,192
+bouton « ? » @ 545,192
+bouton « ↺ Tout remettre à normal » @ 172,273
+texte « À toi : monte ce qui doit s'entendre, baisse ce qui gêne. Touche ▶ pour écouter une piste seule. » @ 297,363
+bouton « Batterie ▸ » [état « fermé »] @ 84,456
+curseur [coupé, état « Normal », à 80 %, poignée @ 84,543] @ 84,615
+texte « Acid 303 » @ 216,456
+curseur [coupé, état « Normal », à 80 %, poignée @ 216,543] @ 216,615
+texte « Basse » @ 339,456
+curseur [coupé, état « Normal », à 80 %, poignée @ 339,543] @ 339,615
+texte « Accords » @ 462,456
+curseur [coupé, état « −3 », à 67 %, poignée @ 462,573] @ 462,615
+bouton › [coupé] @ 546,697
+bouton « ↓ La suite » @ 487,777
+icône (liste) « Chapitres » @ 444,879
+texte « Le mix : les volumes Chapitre 12/13 · Étape 1/1 · Facile » @ 207,879
+icône ⌃ @ 531,879
+icône « Glisse vers le bas le curseur entouré : « Accords ». Lire » ⌃ @ 294,978
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « le morceau » @ 288,1062
+texte « 92 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » [sélectionné] @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

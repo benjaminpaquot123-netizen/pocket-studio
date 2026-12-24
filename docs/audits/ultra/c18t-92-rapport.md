@@ -45,6 +45,10 @@ Branche `eq/c18t-92`, posée sur les têtes finies de `eq/c18t-04` (ddea3749), `
 ## Tests
 tests: *C18t92*, *RepT17MixKeepTest, *Tour8KeyboardBigFontTest
 fichiers: app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt, app/src/main/java/com/pocketstudio/app/synth/PlayPanel.kt, app/src/main/java/com/pocketstudio/app/audiotracks/AudioTracksScreen.kt, app/src/test/java/com/pocketstudio/app/synth/C18t92KeysZoomTest.kt, app/src/test/java/com/pocketstudio/app/synth/C18t92NoteLengthTest.kt, app/src/test/java/com/pocketstudio/app/audiotracks/C18t92SongTabNameTest.kt
+fichiers: app/src/main/java/com/pocketstudio/app/padlive/PadLiveScreen.kt project-model/src/main/resources/i18n/*/c18t_10.json project-model/src/main/resources/i18n/*/c18t_16.json
+
+Ligne ajoutée le 2026-12-24 par PRÉPA-50 à la demande du chef : ces fichiers sont dans la branche par ses fusions (textes et écrans d'autres lots, intégration), aucun commit du lot ne les écrit.
+
 chemin: Clavier du mode Simple, interface à 130 % | test: C18t92KeysZoomTest#theWholeKeyIsAboveTheTabsAt130
 chemin: Clavier du mode Simple, interface à 115 % | test: C18t92KeysZoomTest#theWholeKeyIsAboveTheTabsAt115
 chemin: Clavier du mode Simple, interface à 130 %, écran court | test: C18t92KeysZoomTest#theWholeKeyIsAboveTheTabsAt130OnAShortScreen

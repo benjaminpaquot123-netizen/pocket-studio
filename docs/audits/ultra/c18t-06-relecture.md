@@ -1,6 +1,21 @@
-# Relecture C18T-06
+# Relecture neuve : lot C18T-06
 
-relu : b834d8a1383c1b8d5b85da744d8c9aba6ffa7abc
+relu : 7a157866ff89bd5e4cd6256ba4fa1e7aa9330c3b
+
+## Relecture à la porte du paquet 50
+
+Lecture seule du code, aucun test joué par le relecteur.
+
+- Fusion : la tête du paquet (78bd264476) est bien absorbée. Seuls conflits : I18n.kt et des catalogues, résolus en gardant le côté rempli. Les 91 catalogues sont valides et ont les mêmes clés dans les 14 langues ; aucune phrase perdue.
+- Depuis l'ancienne relecture, hors fusion : des textes seulement, aucun code.
+- Code : si la liste des sons est illisible, le ménage s'arrête tant que la copie existe, et l'appli le dit ; une modification qui échoue est signalée.
+- Gêne (dite au rapport) : le choix de son d'un pad du Live garde l'ancien filtrage.
+- Gêne : un échec tardif ne s'affiche qu'à l'ouverture suivante.
+- Détail : un texte orphelin dans ultra1z1.json ; « fichiers: » couvre tout le lot, mais cite en trop I18n.kt, déjà dans le paquet.
+- Dépôt public : aucun secret, audio, fichier binaire, nom de chanson, de pack ou de vendeur, ni lien symbolique trouvé.
+
+## Relecture d'avant l'absorption
+relu alors sur b834d8a1383c1b8d5b85da744d8c9aba6ffa7abc
 
 Relecture en cinq passes, en lecture seule : `1de54386` en entier (fiche, diff depuis `ddcdae61` hors commit de zones `9b9d802c`, code voisin, tests, 14 catalogues) ; `git diff 1de54386..fc29450c` ; le rapport du lot, seul fichier ajouté par `58685811` ; `e625001c`, qui ne change que ce rapport et `docs/decisions/c18t-06.md` ; puis `b834d8a1`, qui change ces deux textes et un commentaire de `C18t06LibraryTest.kt`. Le code de l'appli est celui de `fc29450c`, les tests aussi, à ce commentaire près. Aucun test ni Gradle lancé par le relecteur, aucun fichier du dépôt modifié. « Tenu » et « réglé » veulent dire « à la lecture ».
 
@@ -88,5 +103,7 @@ Aucun nouveau défaut pour l'utilisateur trouvé après la première passe.
 - Les captures que l'équipe dit avoir regardées.
 - Les gravités données dans les lignes « corrige: » : je n'ai pas trouvé leur source dans `docs/`.
 - La réouverture de la bibliothèque après une activité recréée (trouvaille 4) n'a pas été jouée.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

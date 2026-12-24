@@ -1,1 +1,6 @@
-{}
+{
+  "Rien n'a changé : le fondu est déjà là.": "لم يتغير شيء: التدرج موجود بالفعل.",
+  "Rien n'a changé : le fondu est déjà là, ou les 16 courbes sont prises.": "لم يتغير شيء: التدرج موجود بالفعل، أو المنحنيات الـ16 كلها مشغولة.",
+  "Énergie %1$d sur tout « %2$s »": "الطاقة %1$d على كل «%2$s»",
+  "Rien n'a changé : un fondu se pose dans les %d premières mesures du morceau.": "لم يتغير شيء: التلاشي يوضع في أول %d مازورة من الأغنية."
+}

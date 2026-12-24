@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -77,7 +78,8 @@ fun kitName(p: Project): String {
         // Tutorial lot 3: the drum & bass kit built in (its short kick on the kick's pad).
         com.pocketstudio.model.StudioDrums.isDnbKick(p.padVoices[0]) -> tr("Drum & bass")
         // Lot 2: the kit with the 808 on its pad (« Trap (808) », « Drill (808) », the assistant's trap).
-        p.padVoices.values.any { it.kind == com.pocketstudio.model.PadVoice.BASS_808 } -> tr("Studio + 808")
+        // C18T-65, C18-rythme-100: only over the studio kit; « Classique » chosen after « Trap (808) » is not it.
+        p.kitVersion >= Project.KIT_V2 && p.padVoices.values.any { it.kind == com.pocketstudio.model.PadVoice.BASS_808 } -> tr("Studio + 808")
         p.kitVersion >= Project.KIT_V2 -> tr("Studio")
         else -> tr("Classique")
     }
@@ -85,6 +87,9 @@ fun kitName(p: Project): String {
     // is still the pack's, not « Perso ».
     val named = samples.filterNot { it in com.pocketstudio.model.PadVoice.NAMES }.ifEmpty { samples }
     val kits = named.map { it.substringBefore(" · ", "") }.toSet()
+    // C18T-65, C18-rythme-425: a kit cut from a song names its pads after their kind (« Kick · Ma chanson »): that kind is
+    // not the kit's name, nor are two kinds the packs of a style.
+    if (SONG_KINDS.containsAll(kits) && named.none { it.substringAfter(" · ") in DefaultNames.KIT_PADS }) return tr("Perso")
     val own = p.style?.let(com.pocketstudio.model.StarterWizard::style)
     // Tour 14, N12: a style whose own kit mixes packs (boom bap: its kick and snare, another pack's hats) is still the
     // style's kit, not « Perso », as long as every pad comes from a pack and no more packs than the style uses.
@@ -94,7 +99,32 @@ fun kitName(p: Project): String {
     // Tour 14, N14: a style borrowing another style's pack (afrobeats' kick is boom bap's) names the kit after its own
     // style, not the lender's.
     if (own != null && kit != own.name && com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return tr(own.name)
-    return DefaultNames.shownSample(named.first()).substringBefore(" · ").ifBlank { kit }
+    val shown = DefaultNames.shownSample(named.first()).substringBefore(" · ").ifBlank { kit }
+    return if (shown == kit) wholeWords(kit) else shown
+}
+
+/** The kinds of hits a kit made from a song is cut into: the head of its pads' names. */
+private val SONG_KINDS = setOf("Kick", "Caisse", "Charley")
+
+/** A kit's name on its pads keeps this many letters (DefaultNames.kitPad). */
+private const val KIT_NAME_KEPT = 18
+
+/** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … ». */
+private fun wholeWords(kit: String): String {
+    if (kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
+    return kit.substringBeforeLast(' ', kit).trimEnd() + "…"
+}
+
+/**
+ * C18T-65, C18-rythme-254: the « Kit ▾ » choice an 808 on the pads came from (« Trap (808) », « Drill (808) »), whatever key
+ * it is tuned to; the chip calls both « Studio + 808 ». Null: the kit is known by its name ([kitName]).
+ */
+fun chosenKitId(p: Project): String? {
+    val studio = com.pocketstudio.model.StudioDrums
+    if (p.kitVersion < Project.KIT_V2 || p.drums.lanes.any { l -> l.sample?.let { !com.pocketstudio.model.RemixVoice.isCut(it.name) } == true }) return null
+    fun untuned(voices: Map<Int, com.pocketstudio.model.PadVoice>) = voices.mapValues { (_, v) -> v.kind to v.params - com.pocketstudio.model.PadVoice.TUNE }
+    val voices = untuned(p.padVoices)
+    return studio.KITS_808.firstOrNull { id -> studio.with808Kit(p, id)?.let { untuned(it.padVoices) } == voices }?.let { "kit808:$it" }
 }
 
 /** « Kit : Studio ▾ » at the head of the drums: a touch lists the kits. */
@@ -113,10 +143,10 @@ internal fun KitChip(name: String, onClick: () -> Unit, modifier: Modifier = Mod
 /** The kits in a sheet: a touch puts one on the 16 pads (one undo step) and closes it. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun KitSheet(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit) {
+internal fun KitSheet(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ScaledBottomSheet(onDismissRequest = close, sheetState = state, containerColor = Neon.Surface, modifier = Modifier.testTag("kit_sheet")) {
-        KitSheetContent(current, kits, { close(); choose(it) }, close)
+        KitSheetContent(current, kits, { close(); choose(it) }, close, chosenId)
     }
 }
 
@@ -140,8 +170,11 @@ private fun SheetClose(close: () -> Unit, tag: String) {
     ) { Text(tr("Fermer"), color = Neon.TextPrimary) }
 }
 
+/** The kits to choose from; the one on the pads is marked: [chosenId] ([chosenKitId]), else the one named [current]. */
 @Composable
-fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit) {
+fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
+    // A pack's name longer than the pads keep ends with « … » on the chip ([kitName]): its tile is marked all the same.
+    val marked = chosenId ?: (kits.firstOrNull { it.name == current } ?: kits.singleOrNull { wholeWords(it.name.take(KIT_NAME_KEPT)) == current })?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()
         if (narrow) {
@@ -168,11 +201,11 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
             Text(title, style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = if (narrow) 1 else 2) {
                 list.forEach { kit ->
-                    val chosen = kit.name == current
+                    val chosen = kit.id == marked
                     OutlinedButton(
                         onClick = { choose(kit.id) },
                         border = BorderStroke(if (chosen) 2.dp else 1.dp, if (chosen) Neon.Cyan else Neon.Outline),
-                        modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("kit_choice_${kit.id}"),
+                        modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics { selected = chosen }.testTag("kit_choice_${kit.id}"),
                     ) {
                         Text(kit.name, maxLines = 2, overflow = TextOverflow.Ellipsis, fontWeight = if (chosen) FontWeight.Bold else FontWeight.Normal)
                     }
@@ -182,7 +215,12 @@ fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> 
         }
         if (kits.none { it.group != KitChoice.BUILT_IN }) {
             Text(
-                tr("Plus de kits : télécharge des packs dans la bibliothèque de sons, ou la banque d'instruments dans Sons › une piste › Instruments."),
+                // C18T-65, C18-rythme-288: the Mode simple has no Sons tab.
+                if (com.pocketstudio.app.settings.SettingsStore.state.collectAsState().value.simpleMode) {
+                    tr("Plus de kits : télécharge des packs dans la bibliothèque de sons.")
+                } else {
+                    tr("Plus de kits : télécharge des packs dans la bibliothèque de sons, ou la banque d'instruments dans Sons › une piste › Instruments.")
+                },
                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
             )
         }
@@ -248,6 +286,8 @@ class PadSheetActions(
     val removeLayer: (Int) -> Unit = {},
     /** Layer [index] starts from velocity [from] (1..127). */
     val setLayerFrom: (index: Int, from: Int) -> Unit = { _, _ -> },
+    /** « Son d'origine » touched: the message of a file that could not be read goes away (C18T-65). */
+    val clearError: () -> Unit = {},
 )
 
 /** A pad held: its sheet (another sound in one touch, its volume and pan, cut it). */
@@ -264,7 +304,7 @@ internal fun PadSheet(ui: PadSheetUi, actions: PadSheetActions, close: () -> Uni
                 pickSound = { if (!ui.alone) close(); actions.pickSound(it) }, origin = { if (!ui.alone) close(); actions.origin() }, more = { close(); actions.more() },
                 setVolume = actions.setVolume, setPan = actions.setPan, toggleMute = actions.toggleMute, panDone = actions.panDone,
                 listenAlone = actions.listenAlone,
-                addLayer = actions.addLayer, removeLayer = actions.removeLayer, setLayerFrom = actions.setLayerFrom,
+                addLayer = actions.addLayer, removeLayer = actions.removeLayer, setLayerFrom = actions.setLayerFrom, clearError = actions.clearError,
             ),
             close,
         )
@@ -297,7 +337,7 @@ fun PadSheetContent(ui: PadSheetUi, actions: PadSheetActions, close: () -> Unit)
             val current = ui.current
             if (ui.hasSample && current < 0) SoundTile(ui.name, "pad_sound_current", Modifier.weight(1f), current = true) {}
             SoundTile(ui.origin.ifEmpty { tr("Son d'origine") }, "pad_sound_origin", Modifier.weight(1f), current = !ui.hasSample,
-                note = tr("Son d'origine").takeIf { ui.origin.isNotEmpty() }) { if (ui.hasSample) actions.origin() }
+                note = tr("Son d'origine").takeIf { ui.origin.isNotEmpty() }) { actions.clearError(); if (ui.hasSample) actions.origin() }
             ui.sounds.forEachIndexed { i, name -> SoundTile(name, "pad_sound_$i", Modifier.weight(1f), current = i == current) { actions.pickSound(i) } }
             OutlinedButton(onClick = actions.more, modifier = Modifier.weight(1f).heightIn(min = 56.dp).testTag("pad_sound_more")) {
                 Icon(Icons.Filled.LibraryMusic, contentDescription = null, modifier = Modifier.size(18.dp))

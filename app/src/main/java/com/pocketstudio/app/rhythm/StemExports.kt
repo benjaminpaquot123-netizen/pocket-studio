@@ -2,10 +2,16 @@ package com.pocketstudio.app.rhythm
 
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.AutoTarget
+import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.audioPlays
+import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.partView
+import com.pocketstudio.model.songBars
+import com.pocketstudio.model.songCurvesAt
+import com.pocketstudio.model.takeWhole
 import com.pocketstudio.model.track
 
 /**
@@ -48,15 +54,19 @@ internal fun stripSounds(p: Project, song: Boolean): List<Pair<Pair<String, Int>
         taken += label
         return label
     }
+    // A frozen track has no file of its own (its sound is its audio track's): its name is free for that one (C18-rythme-48).
+    fun trackLabel(id: Int, name: String, fallback: String): String =
+        if (id in frozen) trackFileWord(name).ifEmpty { fallback } else named(name, fallback)
     val first = p.track(0).name
-    val synth = (if (first == FIRST_TRACK_DEFAULT) "synthe".also { taken += it } else named(first, "synthe")) to 2 to
+    val synth = (if (first == FIRST_TRACK_DEFAULT) "synthe".also { if (0 !in frozen) taken += it } else trackLabel(0, first, "synthe")) to 2 to
         (0 !in frozen && views.any { v -> v.synthNotes.notes.isNotEmpty() })
     return fixed.take(2) + synth + fixed.drop(2) + p.tracks.map { t ->
-        named(t.name, "piste${t.id + 1}") to InstrumentTrack.mixerChannel(t.id) to
+        trackLabel(t.id, t.name, "piste${t.id + 1}") to InstrumentTrack.mixerChannel(t.id) to
             (t.id !in frozen && views.any { v -> v.tracks.firstOrNull { it.id == t.id }?.notes?.notes?.isNotEmpty() == true })
     } + p.audioTracks.map { t ->
         named(t.name, "audio${t.id + 1}") to AudioTrack.mixerChannel(t.id) to
-            (t.clip != null && (!song || p.song.isEmpty() || p.song.any { it.plays(SongPart.audio(t.id)) }))
+            // C18-rythme-210: heard there, as the engine plays it: a take belongs to its scene, or to the song.
+            (t.clip != null && if (inSong) p.song.any { p.audioPlays(t.id, it) } else p.audioPlays(t.id, null))
     }
 }
 
@@ -66,9 +76,9 @@ private const val FIRST_TRACK_DEFAULT = "Synthé"
 /** The labels of the files that are no track's (the returns, the Live page's sounds, the remix's stems). */
 private val RESERVED_STEM_LABELS: Set<String> get() = setOf("morceau", "boucle", "reverbe", "echo", LIVE_FX_STEM_LABEL, REMIX_CELLS_LABEL) + REMIX_STEM_LABELS.values
 
-/** A track's name as a file word: as shown, lower case, letters (accented too) and digits, joined by « - ». */
+/** A track's name as a file word: as shown, lower case, letters (accented too, with their signs: « हिंदी », but not an emoji's invisible one) and digits, joined by « - ». */
 internal fun trackFileWord(name: String): String =
-    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), "-").trim('-').take(24).trimEnd('-')
+    com.pocketstudio.model.DefaultNames.shown(name).lowercase().replace(Regex("([^\\p{L}\\p{M}\\p{N}]|[\\uFE00-\\uFE0F])+"), "-").trim('-').takeWhole(24).trimEnd('-')
 
 /**
  * Audit ultra round 3 (n° 12): a remix stem's render in [stemExports], as a channel of its own:
@@ -130,7 +140,9 @@ internal fun remixAlone(p: Project, channel: Int?): Project? {
 internal fun stemSkips(p: Project, song: Boolean, names: Map<Int, String>): List<String> {
     val files = stemExports(p, song).map { it.second }
     val made = files.toSet()
-    val strips = stripSounds(p, song).filter { it.first.second in names }
+    // C18-rythme-228: a frozen track is in the files, under its audio track: neither empty nor missing.
+    val frozen = if (song && p.song.isNotEmpty()) com.pocketstudio.model.Freeze.frozenIds(p).map { InstrumentTrack.mixerChannel(it) }.toSet() else emptySet()
+    val strips = stripSounds(p, song).filter { it.first.second in names && it.first.second !in frozen }
     val skipped = strips.flatMap { (stem, sounds) ->
         val ch = stem.second
         val name = names.getValue(ch)
@@ -175,12 +187,38 @@ internal const val LIVE_FX_STEM_LABEL = "effets-live"
 /** The Live params that make a sound of their own (not a change of the mix). */
 private val LIVE_NOISES = setOf(AutoTarget.LIVE_RISER, AutoTarget.LIVE_DOWNLIFTER, AutoTarget.LIVE_BUILD_UP)
 
-/** Whether a lane of [p] plays the riser, the downlifter or the build-up in the export ([song]: the whole song). */
-internal fun hasLiveNoises(p: Project, song: Boolean): Boolean = p.automation.any { lane ->
-    lane.target.kind == AutoTarget.LIVE && lane.target.param in LIVE_NOISES && (
-        lane.values.any { (it ?: 0f) > 0f } || lane.sceneValues.values.any { v -> v.any { (it ?: 0f) > 0f } } ||
-            ((song || !lane.songOnly) && lane.songValues.any { (it ?: 0f) > 0f })
-        )
+/**
+ * Whether a lane of [p] plays the riser, the downlifter or the build-up in the export ([song]: the whole song):
+ * only the points the scene shown, or a part of the song, reaches (C18-rythme-211: a riser of another scene made
+ * a silent file).
+ */
+internal fun hasLiveNoises(p: Project, song: Boolean): Boolean {
+    val inSong = song && p.song.isNotEmpty()
+    // What each lane's loop runs in: the scene, the drum loop's steps, the one it starts on (a part can carry on
+    // with the drums of the one before), and how many steps are played.
+    class Stretch(val scene: Int, val drumSteps: Int, val from: Int, val steps: Int)
+    val stretches = if (inSong) p.song.map { Stretch(it.scene, p.partView(it).drums.steps, it.fromBars(SongPart.DRUMS) * p.stepsPerBar, p.partSteps(it)) }
+    else listOf(Stretch(p.scene, p.drums.steps, 0, AutomationLane.STEPS))
+    val held = if (inSong) emptyMap() else p.songCurvesAt(p.scene)
+    return p.automation.withIndex().any { (i, lane) ->
+        lane.target.kind == AutoTarget.LIVE && lane.target.param in LIVE_NOISES && when {
+            lane.mode != AutomationLane.SONG -> stretches.any { part ->
+                val values = lane.valuesFor(part.scene)
+                // A loop of its own starts with the part; the others run with the drums.
+                val loop = if (lane.loopSteps > 0) lane.loopSteps else part.drumSteps.coerceAtLeast(8)
+                val from = if (lane.loopSteps > 0) 0 else part.from
+                (0 until minOf(loop, part.steps)).any { (values.getOrNull((from + it) % loop) ?: 0f) > 0f }
+            }
+            // Without a song, the curve follows the bars from the start.
+            p.song.isEmpty() -> lane.songValues.any { (it ?: 0f) > 0f }
+            // The curve the engine gets, up to the song's end (its last bar slides toward the point after it).
+            inSong -> lane.pointsPerBar(p.beatsPerBar).let { perBar ->
+                lane.songCurve(maxOf(RhythmViewModel.SONG_LANE_MIN_BARS, p.songBars) * perBar).take(p.songBars * perBar + 1).any { it > 0f }
+            }
+            // A scene played on its own holds the song's curve where it first plays.
+            else -> (held[i] ?: 0f) > 0f
+        }
+    }
 }
 
 /**

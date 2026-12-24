@@ -175,6 +175,7 @@ struct InstrumentTrack {
         if (arp.count++ == 0) {
             arp.next = 0.0;  // the first key starts at once
             arp.index = 0;
+            arp.gridded = false;
         }
     }
     void liveOff(int n) {
@@ -217,26 +218,78 @@ struct InstrumentTrack {
                     if (arp.sounding >= 0) soundOff(arp.sounding, 0);
                     arp.sounding = -1;
                     arp.count = 0;
+                    arp.gridded = false;
                 }
                 break;
-            case ArpRate: arp.steps = std::clamp(value, 0.5f, 4.0f); break;
+            case ArpRate:
+                arp.steps = std::clamp(value, 0.5f, 4.0f);
+                arp.gridded = false;  // the next note finds its place on the new grid
+                break;
             case ArpMode: arp.mode = std::clamp(static_cast<int>(value), 0, 3); break;
             case ArpOctaves: arp.octaves = std::clamp(static_cast<int>(value), 1, 4); break;
             case ArpGate: arp.gate = std::clamp(value, 0.05f, 1.0f); break;
             default: break;
         }
     }
-    // A sequencer step (transport running): the arpeggio lines up with the grid.
-    void arpSync(int offset, int step, double stepFrames) {
+    // A sequencer step (transport running): the arpeggio lines up with the grid, swung as the
+    // drums' steps are (`offset`: where this step sounds, its swing included).
+    void arpSync(int offset, int step, double stepFrames, double swing) {
+        arp.synced = true;
+        arp.step = step;
+        arp.stepAt = offset;
+        arp.swing = swing;
         if (!arp.on || arp.count == 0) return;
+        if (arp.gridded) {
+            const double ahead = arp.grid - step;
+            if (ahead >= 0.0 && ahead <= arp.steps) {
+                arp.next = arpTime(arp.grid, stepFrames);
+                return;
+            }
+            // Still to play earlier in this block, before the step: its place is right.
+            if (ahead < 0.0 && ahead > -1.0) return;
+            arp.gridded = false;  // the transport jumped
+        }
         const int half = static_cast<int>(arp.steps * 2.0f + 0.5f);  // rate in 32nds
         if (half > 1 && (step * 2) % half != 0) return;
         // Just fired (on the edge of the previous block): already in time, no second note.
         if (arp.next - offset > 0.5 * stepFrames * arp.steps) return;
         arp.next = offset;
+        arp.grid = step;
+        arp.gridded = true;
     }
     // Plays the arpeggio for this block (before rendering), `stepFrames` = a sixteenth.
-    void arpAdvance(int numFrames, double stepFrames) {
+    // `running`: the transport plays; stopped, the arpeggio keeps its own even time.
+    void arpAdvance(int numFrames, double stepFrames, bool running) {
+        if (!running) arp.synced = arp.gridded = false;
+        arpPlay(numFrames, stepFrames);
+        arp.stepAt -= numFrames;
+    }
+    // Where a place of the grid (in sixteenths) sounds, in frames from the block's start: an odd
+    // step sounds `swing` of a step late, what lies between two steps stretches with them.
+    double arpTime(double grid, double stepFrames) const {
+        const double base = std::floor(grid), in = grid - base;
+        const bool odd = std::fmod(base, 2.0) != 0.0;
+        const double place = odd ? base + arp.swing + in * (1.0 - arp.swing) : base + in * (1.0 + arp.swing);
+        const double here = arp.step + ((arp.step & 1) != 0 ? arp.swing : 0.0);
+        return arp.stepAt + (place - here) * stepFrames;
+    }
+    // The note after the one at `arp.next`: the grid's next place, or a plain period later without one.
+    double arpNext(double stepFrames, double period) {
+        if (!arp.synced) return arp.next + period;
+        // The first place more than half a note away (a key pressed off the grid joins it there).
+        double k = std::floor((arp.gridded ? arp.grid : static_cast<double>(arp.step)) / arp.steps + 0.5);
+        double at = 0.0;
+        for (int tries = 0; tries < 16; ++tries) {
+            k += 1.0;
+            arp.grid = k * arp.steps;
+            if (std::fabs(arp.grid - std::round(arp.grid)) < 1e-3) arp.grid = std::round(arp.grid);
+            at = arpTime(arp.grid, stepFrames);
+            if (arp.gridded || at >= arp.next + 0.5 * period) break;
+        }
+        arp.gridded = true;
+        return std::max(at, arp.next + 32.0);
+    }
+    void arpPlay(int numFrames, double stepFrames) {
         if (!arp.on) return;
         if (arp.offIn >= 0.0 && arp.offIn < numFrames && arp.sounding >= 0) {
             soundOff(arp.sounding, static_cast<int>(arp.offIn));
@@ -256,13 +309,16 @@ struct InstrumentTrack {
             const int n = arpNote();
             noteOn(n, arp.velocity, at);
             arp.sounding = n;
-            arp.offIn = arp.next + period * arp.gate;
+            const double next = arpNext(stepFrames, period);
+            // A note's length follows the gap to the next one (a swung step is a shorter one).
+            const double gap = next - arp.next;
+            arp.offIn = arp.next + (gap < period - 1.0 ? gap : period) * arp.gate;
             if (arp.offIn < numFrames) {
                 soundOff(n, static_cast<int>(arp.offIn));
                 arp.sounding = -1;
                 arp.offIn = -1.0;
             }
-            arp.next += period;
+            arp.next = next;
         }
         arp.next -= numFrames;
         if (arp.offIn >= 0.0) arp.offIn -= numFrames;
@@ -284,6 +340,11 @@ struct InstrumentTrack {
         std::array<int, 16> held{};
         int count = 0, index = 0, sounding = -1;
         double next = 0.0, offIn = -1.0;
+        // The transport's last step, where it sounded (frames from the block's start), its swing,
+        // and the place on its grid (in sixteenths) of the note at `next`.
+        bool synced = false, gridded = false;
+        int step = 0;
+        double stepAt = 0.0, swing = 0.0, grid = 0.0;
         uint32_t rng = 12345u;
     } arp;
     bool sustain = false;

@@ -1,0 +1,21 @@
+package com.pocketstudio.model
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/** Lot C18T-26: a row's ▶ keeps the rules of its pads (« un seul à la fois »). */
+class C18t26RowTest {
+    private val loop = LiveClip("c.wav", "Boucle", 4)
+
+    private fun started(vararg clips: LiveClip): List<Int> {
+        val pads = clips.foldIndexed(LivePads()) { i, p, c -> p.with(i, c) }
+        return PadLive.rowLaunch(pads, 0, emptySet(), emptySet()).starting
+    }
+
+    /** « Les pads d'un même groupe se coupent entre eux »: two of them never start together. */
+    @Test
+    fun aRowStartsOnePadOfAGroup() {
+        val on = started(PadLive.withGroup(loop, 1), PadLive.withGroup(loop, 1), loop)
+        assertEquals("pads of the group started: $on", 1, on.count { it < 2 })
+    }
+}

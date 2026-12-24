@@ -95,7 +95,7 @@ object DefaultNames {
     val TEXTS: List<String> get() = EXACT.toList() + NUMBERED + TIMED + STEMS + KIT_PADS + KIT_VOICES + COPY + BEFORE_SESSION + com.pocketstudio.model.i18n.I18n.EVERYDAY.values
 
     /** The pad's sound cut from the [stem] part (one of "Batterie", "Basse", "Reste", "Voix") of the separated song [song]. */
-    fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".take(40)
+    fun stemPad(stem: String, song: String): String = "$stem$JOIN$song".takeWhole(40)
 
     /**
      * REV-98: the name an older version gave a pad cut from the stem of [song] (« Batterie Da Funk »,

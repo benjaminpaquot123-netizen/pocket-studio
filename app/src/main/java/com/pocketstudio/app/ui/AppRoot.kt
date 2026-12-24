@@ -235,7 +235,7 @@ private val RECORD_BAR_TABS = setOf(AppTab.Rythme, AppTab.Acide, AppTab.Synthe)
  * take row is up there: under it when there is one ([takes] says when it comes and goes, [spots] where it is).
  */
 @Composable
-private fun NoticePlace(overStage: Boolean, bottomBarPx: Int, takes: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.app.live.TakeUi>, spots: com.pocketstudio.app.learn.SpotRegistry, card: @Composable () -> Unit) {
+private fun NoticePlace(overStage: Boolean, bottomBarPx: Int, takes: kotlinx.coroutines.flow.StateFlow<com.pocketstudio.app.live.TakeUi>, spots: com.pocketstudio.app.learn.SpotRegistry, asks: ShellAsks, card: @Composable () -> Unit) {
     fun takeFoot() = spots.find("live_take")?.bottom ?: 0f
     val take by takes.collectAsStateWithLifecycle()
     var takeFootPx by remember { androidx.compose.runtime.mutableFloatStateOf(takeFoot()) }
@@ -248,7 +248,166 @@ private fun NoticePlace(overStage: Boolean, bottomBarPx: Int, takes: kotlinx.cor
     val status = with(density) { androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density).toDp() }
     val place = if (overStage) Modifier.padding(top = maxOf(status + STAGE_TOP_ROW, with(density) { takeFootPx.toDp() }))
     else Modifier.padding(bottom = with(density) { bottomBarPx.toDp() })
-    Box(Modifier.fillMaxSize().then(place).zIndex(4f), contentAlignment = if (overStage) Alignment.TopCenter else Alignment.BottomCenter) { card() }
+    Box(Modifier.fillMaxSize().then(place).zIndex(4f), contentAlignment = if (overStage) Alignment.TopCenter else Alignment.BottomCenter) {
+        // Over the studio the page gives the card its room (BarsUnderCard), so that it lies on nothing one can touch.
+        Box(Modifier.onSizeChanged { asks.noticePx = if (overStage) 0 else it.height }) { card() }
+    }
+    androidx.compose.runtime.DisposableEffect(overStage) { onDispose { asks.noticePx = 0 } }
+}
+
+/** What the studio's own small windows and messages are asked for (lot C18T-43), apart from the shell's one big function. */
+@androidx.compose.runtime.Stable
+internal class ShellAsks {
+    /** The heights of the notice's card and of the Guide's bubble over the bars, in pixels (0: not there). */
+    var noticePx by mutableIntStateOf(0)
+    var bubblePx by mutableIntStateOf(0)
+    /** « Enregistrer ma voix » touched in Pad Live's choice of a sound. */
+    var voice by mutableStateOf(false)
+    /** The microphone track being recorded whose « Supprimer » was touched. */
+    var takeTrack by mutableStateOf<Int?>(null)
+    /** The pad whose sheet the Guide asked for from a page other than Rythme. */
+    var pad by mutableStateOf<Int?>(null)
+    /** « L'Acid 303 est déjà là » over its page. */
+    var acidThere by mutableStateOf(false)
+}
+
+/** The bottom bars, with the room of the card laid just above them (the notice, the Guide's bubble) taken from the page. */
+@Composable
+private fun BarsUnderCard(asks: ShellAsks, onBars: (Int) -> Unit, bars: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    val room = with(LocalDensity.current) { maxOf(asks.noticePx, asks.bubblePx).toDp() }
+    Column {
+        Box(Modifier.size(width = 1.dp, height = room))
+        Column(Modifier.onSizeChanged { onBars(it.height) }, content = bars)
+    }
+}
+
+/** The control lit and the rest darker: a look, not a light to work in, it goes by itself; the bubble stays. */
+@Composable
+private fun GuideVeil(spots: com.pocketstudio.app.learn.SpotRegistry, targets: List<String>) {
+    var lit by remember(targets) { mutableStateOf(true) }
+    LaunchedEffect(targets) { kotlinx.coroutines.delay(GUIDE_LIT_MS); lit = false }
+    if (lit) Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
+        com.pocketstudio.app.learn.SpotlightOverlay(spots, targets) { _, _ -> }
+    }
+}
+
+/** The Guide's « Le réglage est ici », just above the bars, in a room of its own: the page under it stays whole. */
+@Composable
+private fun GuideBubblePlace(asks: ShellAsks, bottomBarPx: Int, spots: com.pocketstudio.app.learn.SpotRegistry, targets: List<String>, page: Any, reveal: () -> Unit, close: () -> Unit) {
+    Box(Modifier.fillMaxSize().padding(bottom = with(LocalDensity.current) { bottomBarPx.toDp() })) {
+        Box(Modifier.align(Alignment.BottomCenter).onSizeChanged { asks.bubblePx = it.height }) { com.pocketstudio.app.guide.GuideSpotCard(close = close) }
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { asks.bubblePx = 0 } }
+    // The page just got shorter: the control pointed at is brought back above the bubble.
+    LaunchedEffect(asks.bubblePx > 0) {
+        if (asks.bubblePx > 0) {
+            androidx.compose.runtime.withFrameNanos { }
+            reveal()
+            com.pocketstudio.app.learn.revealAndCheck(spots, targets)
+        }
+    }
+    // Never gone by the clock: its room given back moved the keys under the finger. It goes with the page it is about
+    // (once the Guide has settled on it), with the Guide opened again (it waited for that), at « Compris » or at Retour.
+    val here by androidx.compose.runtime.rememberUpdatedState(page)
+    LaunchedEffect(targets) {
+        kotlinx.coroutines.delay(GUIDE_SETTLE_MS)
+        val from = here
+        androidx.compose.runtime.snapshotFlow { here }.first { it != from }
+        close()
+    }
+}
+
+/** V1-165: in the Pro, ● opens the microphone in one touch on the voice's page: the page says so before. */
+@Composable
+private fun VoiceDotLine() = Text(
+    tr("En haut, ● enregistre tout de suite avec le micro."),
+    Modifier.padding(horizontal = 16.dp, vertical = 4.dp).testTag("voice_dot_line"),
+    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+)
+
+/** « Supprimer » of a microphone track while it records: asked first, nothing is thrown away by surprise. */
+private fun askRemoveAudioTrack(asks: ShellAsks, vm: RhythmViewModel, id: Int) {
+    if (vm.audioRecording.value?.track == id) asks.takeTrack = id else vm.removeAudioTrack(id)
+}
+
+@Composable
+private fun DeleteTakeDialog(asks: ShellAsks, vm: RhythmViewModel) {
+    val id = asks.takeTrack ?: return
+    val close = { asks.takeTrack = null }
+    // The question goes with its take: one that ended by itself leaves nothing to stop or keep.
+    LaunchedEffect(id) { vm.audioRecording.first { it?.track != id }; close() }
+    ScaledAlertDialog(
+        onDismissRequest = close,
+        modifier = Modifier.testTag("delete_take"),
+        title = { Text(tr("Cette piste enregistre")) },
+        text = { Text(tr("Ta prise est en cours. Tu peux l'arrêter et la garder, ou supprimer la piste avec elle.")) },
+        confirmButton = {
+            TextButton(onClick = { close(); if (vm.audioRecording.value?.track == id) vm.stopAudioRecording() }, modifier = Modifier.testTag("delete_take_keep")) { Text(tr("Arrêter et garder ma prise")) }
+        },
+        dismissButton = {
+            TextButton(onClick = { close(); vm.removeAudioTrack(id) }, modifier = Modifier.testTag("delete_take_delete")) { Text(tr("Supprimer la piste"), color = Neon.RedText) }
+            TextButton(onClick = close, modifier = Modifier.testTag("delete_take_cancel")) { Text(tr("Annuler")) }
+        },
+    )
+}
+
+/** What [ShellAsks] holds, shown or done over the studio. */
+@Composable
+private fun ShellAsksHost(asks: ShellAsks, rhythmVm: RhythmViewModel, libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel, simple: Boolean, onAcid: Boolean, quiet: Boolean, toVoice: () -> Unit, toLibrary: () -> Unit, place: @Composable (@Composable () -> Unit) -> Unit) {
+    LaunchedEffect(asks.voice) { if (asks.voice) { asks.voice = false; toVoice() } }
+    LaunchedEffect(onAcid) { if (!onAcid) asks.acidThere = false }
+    DeleteTakeDialog(asks, rhythmVm)
+    asks.pad?.let { lane -> GuidePadSheet(lane, simple, rhythmVm, libraryVm, toLibrary = { asks.pad = null; toLibrary() }, close = { asks.pad = null }) }
+    if (asks.acidThere && onAcid && !quiet) place {
+        val close = { asks.acidThere = false }
+        NoticeDialog(tr("L'Acid 303 est déjà là : voici sa page."), undoFavorite = false, lengthen = false, onClose = close, onUndoFavorite = close, onLengthen = close)
+    }
+}
+
+/** A pad's sheet asked for by the Guide, over the page one is on (as RhythmScreen shows it over the grid). */
+@Composable
+private fun GuidePadSheet(lane: Int, simple: Boolean, rhythmVm: RhythmViewModel, libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel, toLibrary: () -> Unit, close: () -> Unit) {
+    val project by rhythmVm.project.collectAsStateWithLifecycle()
+    val packs by rhythmVm.packsOnPhone.collectAsStateWithLifecycle()
+    val alone by rhythmVm.alone.collectAsStateWithLifecycle()
+    // Read again here, as the Rythme tab does on arrival: from another page nothing had read them yet.
+    LaunchedEffect(Unit) { rhythmVm.refreshPacks() }
+    val options = remember(lane, packs) { padSoundOptions(lane, packs) }
+    fun put(i: Int, done: (com.pocketstudio.app.audio.Pcm, String) -> Boolean) {
+        val option = options.getOrNull(i) ?: return
+        rhythmVm.selectPad(lane)
+        rhythmVm.dismissSampleError()
+        libraryVm.use(option.ref) { pcm ->
+            if (!done(pcm, option.name.substringBefore(" · "))) libraryVm.notice(tr("Un son est encore en train d'être posé ou enregistré : réessaie dans un instant."))
+        }
+    }
+    val target = alone?.target
+    com.pocketstudio.app.rhythm.PadSheet(
+        com.pocketstudio.app.rhythm.padSheetUi(project, lane, options.map { it.name }, alone = target != null && target.channels.isEmpty() && lane in target.pads, pro = !simple),
+        com.pocketstudio.app.rhythm.PadSheetActions(
+            pickSound = { i -> put(i) { pcm, name -> rhythmVm.placeOnPad(pcm, name, oneShot = true) } },
+            origin = { rhythmVm.removeSampleOf(lane) },
+            more = { rhythmVm.selectPad(lane); toLibrary() },
+            setVolume = { rhythmVm.setPadVolume(lane, it) }, setPan = { rhythmVm.setPadPanOf(lane, it) }, toggleMute = { rhythmVm.togglePadMute(lane) },
+            panDone = { rhythmVm.padPanDoneOf(lane) },
+            listenAlone = {
+                val now = rhythmVm.alone.value
+                if (now != null && now.target.channels.isEmpty() && lane in now.target.pads) rhythmVm.stopAlone()
+                else rhythmVm.toggleAlone(com.pocketstudio.app.rhythm.AloneTarget.ofKey(com.pocketstudio.model.guide.GuideTrack.pad(lane)))
+            },
+            holdAlone = rhythmVm::holdAlone,
+            addLayer = { i -> put(i) { pcm, name -> rhythmVm.addPadLayer(lane, pcm, name) } },
+            removeLayer = { rhythmVm.removePadLayer(lane, it) },
+            setLayerFrom = { i, from -> rhythmVm.setPadLayerFrom(lane, i, from) },
+        ),
+        close = close,
+    )
+}
+
+/** « Apprendre mes pads » ends with its page: left on, every key was learnt and none played. The pads learnt before stay. */
+@Composable
+private fun EndPadLearning(onPage: Boolean, midiVm: com.pocketstudio.app.midi.MidiViewModel) {
+    LaunchedEffect(onPage) { if (!onPage && midiVm.state.value.learningPads != null) midiVm.learnPads(false) }
 }
 
 /** The Live's and Pad Live's top row (Retour, ▶, ■): the notice's card starts under it. */
@@ -814,11 +973,13 @@ fun AppRoot() {
     var livePick by rememberSaveable { mutableIntStateOf(-1) }
     // T17-20: the live pad whose « Changer le son » led to the library: left without a sound, that chooser comes back.
     var libraryPad by rememberSaveable { mutableIntStateOf(-1) }
+    val asks = remember { ShellAsks() }
     if (livePick >= 0) {
         val pickPad = livePick
         LivePadSoundPick(
             pickPad, rhythmVm, libraryVm,
             close = { libraryVm.closed(); livePick = -1 },
+            voice = { libraryVm.closed(); livePick = -1; asks.voice = true },
             more = { libraryVm.closed(); livePick = -1; libraryLive = pickPad; libraryPad = pickPad; libraryMine = false; showLibrary = true },
         )
     }
@@ -1826,8 +1987,8 @@ fun AppRoot() {
             Space.Sons -> go(if (tab in SONS_TABS) tab else lastSons)
             Space.Mix -> go(AppTab.Mixeur)
             Space.Live -> openLive()
-            // Touched again on Plus: back to its list.
-            Space.Plus -> { if (tab == AppTab.Outils) toolPage = null; go(AppTab.Outils) }
+            // Plus always opens on its list (C18T-43: a settings page left open came back in its place).
+            Space.Plus -> { toolPage = null; go(AppTab.Outils) }
         }
     }
     // Audit ultra round 1, n° 25 (seats B b, C c): a tab touched by hand folds the Guide's panel (it stayed over
@@ -1969,6 +2130,8 @@ fun AppRoot() {
         )
     }
     if (acidSheetOpen) AcidSoundSheet(rhythmVm, close = { acidSheetOpen = false })
+    // The top bar's mode chip: the change of mode, with what it changes.
+    var modeSwitchOpen by rememberSaveable { mutableStateOf(false) }
     val simpleTracksActions = SimpleTracksActions(
         changeSound = trackSound, setVolume = rhythmVm::setChannelVolume, toggleMute = rhythmVm::toggleMute, toggleSolo = rhythmVm::toggleSolo,
         listenAlone = { key -> rhythmVm.toggleAlone(com.pocketstudio.app.rhythm.AloneTarget.ofSongKey(key), from = SimpleTracksActions.FROM) },
@@ -1978,11 +2141,13 @@ fun AppRoot() {
             when {
                 key == com.pocketstudio.model.SongPart.ACID -> rhythmVm.removeAcidLine()
                 key.startsWith("inst:") -> key.removePrefix("inst:").toIntOrNull()?.let(rhythmVm::deleteTrack)
-                key.startsWith("audio:") -> key.removePrefix("audio:").toIntOrNull()?.let(rhythmVm::removeAudioTrack)
+                key.startsWith("audio:") -> key.removePrefix("audio:").toIntOrNull()?.let { askRemoveAudioTrack(asks, rhythmVm, it) }
             }
         },
         // Lot COQUILLE-3, DIALOG-69: « Renommer » in a Simple track's sheet names the track for real.
         rename = { key, name -> key.removePrefix("inst:").toIntOrNull()?.let { rhythmVm.renameTrack(it, name) } },
+        openPro = { modeSwitchOpen = true },
+        openSong = openRemix.takeIf { rhythmVm.project.value.remix.setId != null },
     )
     val learn = com.pocketstudio.app.learn.LocalLearn.current
     // G5: « Mon premier morceau » (the old Missions): its first cards, in the Guide. Audit final: on a new song,
@@ -2203,8 +2368,6 @@ fun AppRoot() {
     val keepModeHere: (Boolean) -> Unit = { v ->
         if (!startingNew && !CurrentProject.isNone(rhythmVm.projectId)) com.pocketstudio.app.settings.ProjectModes.set(context, rhythmVm.projectId, v)
     }
-    // The top bar's mode chip: the change of mode, with what it changes.
-    var modeSwitchOpen by rememberSaveable { mutableStateOf(false) }
     // Rapport v34, MODE-1215 D2: the window belongs to the studio. Leaving it (home, « Mes projets », a new song) closes
     // it for good: it never shows over another screen, and it does not come back with the studio.
     LaunchedEffect(startingNew) { if (startingNew) modeSwitchOpen = false }
@@ -2329,7 +2492,7 @@ fun AppRoot() {
             showBar = bar,
             simple = simple,
             addVoice = if (simple) null else ({ trail.leave(here(), AppTab.Audio); rhythmVm.addAudioTrack(); audioPage = 0; go(AppTab.Audio) }),
-            addAcid = { go(AppTab.Acide) },
+            addAcid = { asks.acidThere = acidPlays(fp); go(AppTab.Acide) },
             keptNames = kept,
         )
     }
@@ -2357,8 +2520,6 @@ fun AppRoot() {
     var guideLedToKeys by remember { mutableStateOf(false) }
     // Audit final: a pad's sheet the Guide asks for (the Rythme tab opens it, then forgets the request).
     var guidePad by remember { mutableStateOf<Int?>(null) }
-    // The tab the Guide's « Autre idée de son » just went to (« Écouter seul » goes on there).
-    var aloneTabByGuide by remember { mutableStateOf<AppTab?>(null) }
     val guideScope = rememberCoroutineScope()
     val guideListen = remember(rhythmVm) {
         com.pocketstudio.app.guide.GuideListen(
@@ -2719,7 +2880,8 @@ fun AppRoot() {
             is com.pocketstudio.app.guide.GuideGo.Layers -> { melodyShownFor = rhythmVm.projectId; rhythmVm.selectTrack(g.track); layersTrack = g.track }
             com.pocketstudio.app.guide.GuideGo.Kit -> kitSheetOpen = true
             // Audit final: one pad's sound (the kick's « Autre idée de son »), on the Rythme tab.
-            is com.pocketstudio.app.guide.GuideGo.Pad -> { if (tab != AppTab.Rythme) aloneTabByGuide = AppTab.Rythme; go(AppTab.Rythme); guidePad = g.lane }
+            // C18T-43: over the page one is on; the sheet closed, one is still there.
+            is com.pocketstudio.app.guide.GuideGo.Pad -> if (tab == AppTab.Rythme) guidePad = g.lane else asks.pad = g.lane
             com.pocketstudio.app.guide.GuideGo.AcidSound -> acidSheetOpen = true
             // Audit final: « Générer une ligne Acid 303 » makes the line (a song without one), then offers its sounds.
             // F01 (SEA-72): the line is written whenever the 303 has none (a bass track beside it no longer
@@ -2815,8 +2977,6 @@ fun AppRoot() {
             }
         }
     }
-    // A lit control goes dark by itself after a while, or as soon as the space changes.
-    LaunchedEffect(guideSpot) { if (guideSpot != null) { kotlinx.coroutines.delay(GUIDE_SPOT_MS); guideSpot = null } }
     // Audit final: Retour closes what is over the screen (the « ? » labels, the lit control, the Guide's panel), it no
     // longer leaves the app (the Live page and the timeline keep their own, registered before: these come first).
     // A sheet or a dialog over the screen takes Retour first (its own window on the phone): never the Guide behind it.
@@ -2863,9 +3023,8 @@ fun AppRoot() {
     // The sheets where a sound is changed keep « Écouter seul » going (« Autre idée de son » opens them).
     com.pocketstudio.app.rhythm.HoldAlone(kitSheetOpen || acidSheetOpen || soundChooserTrack != null || layersTrack != null, rhythmVm::holdAlone)
     // Another screen (a tab, Mes projets, the Live page, the timeline, the library): « Écouter seul » stops.
-    // The Guide's own « Autre idée de son » goes to the Rythme tab on purpose: that change keeps it.
     LaunchedEffect(tab, showProjects, showLive, showTimeline, showLivePads, showLibrary) {
-        if (aloneTabByGuide == tab) aloneTabByGuide = null else rhythmVm.stopAlone()
+        rhythmVm.stopAlone()
     }
     val studioBackground = Neon.Background
     // The beat the lights of what plays breathe on (the Play button): polled on each frame of the
@@ -2974,7 +3133,8 @@ fun AppRoot() {
                             !micMode && !topRecording -> recordChoice = true
                             !micMode -> rhythmVm.recordTake(takeSourceOf(tab))
                             topTake != null -> rhythmVm.stopAudioRecording()
-                            !topSaving -> startMicTake()
+                            // C18T-43: the Mode simple asks here too; the Pro's page says it (VoiceDotLine).
+                            !topSaving -> if (simple) recordChoice = true else startMicTake()
                         }
                     },
                     selectScene = rhythmVm::selectScene, newScene = rhythmVm::newScene,
@@ -3056,11 +3216,13 @@ fun AppRoot() {
             }
             }
         } },
+        // The notice and the Guide's bubble take a room of their own (C18T-43): they stay until « Compris », and hid what they lay on.
+        // Not the short word below, which goes by itself:
         // « Fait : … Annuler »: laid over the top bar after the Scaffold (lot C09). A line of its own in the bottom bar
         // (tour 6, N15, tried) took room from the page and gave it back six seconds later, and the page moved under the
         // finger (replay t4-26); floating over the page's foot it hid the keys and « Mes fichiers » (CMA-29, SEA-04).
         bottomBar = {
-            Column(Modifier.onSizeChanged { bottomBarPx = it.height }) {
+            BarsUnderCard(asks, { bottomBarPx = it }) {
                 // SEA-63: renaming the song (a long press on its name, from any page, Envoyer too): the field and « OK » at thumb reach.
                 if (renamingProject) {
                     val renameProject by rhythmVm.project.collectAsStateWithLifecycle()
@@ -4171,6 +4333,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                 val takeSaving by rhythmVm.takeSaving.collectAsStateWithLifecycle()
                                 val takesAlone by rhythmVm.alone.collectAsStateWithLifecycle()
 WithPartHeader(rhythmVm, simple) { partModifier ->
+                                if (!simple) VoiceDotLine()
                                                                 AudioTracksScreen(
                                     AudioTracksUi(
                                         project.audioTracks, recording, info,
@@ -4202,7 +4365,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                                         add = rhythmVm::addAudioTrack,
                                         recordNew = startMicTake,
                                         effects = { id -> fxChannel = com.pocketstudio.model.AudioTrack.mixerChannel(id) },
-                                        remove = rhythmVm::removeAudioTrack,
+                                        remove = { askRemoveAudioTrack(asks, rhythmVm, it) },
                                         rename = rhythmVm::renameAudioTrack,
                                         setColor = rhythmVm::setAudioTrackColor,
                                         record = { id ->
@@ -4629,7 +4792,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     // CI 1224 (JourneyTest): under « Que veux-tu faire ? » (drawn in this window) or « Mes projets » the studio is
     // covered, and its message waits for it: the card took the touch on « Nouveau morceau ».
     notice?.takeIf { trackSheetKey == null && layersTrack == null && keptClash == null && !studioCovered && !showProjects && !pastEndQuiet }?.let { text ->
-        NoticePlace(overStage = showLive || showPadLive, bottomBarPx = bottomBarPx, takes = rhythmVm.take, spots = spots) {
+        NoticePlace(overStage = showLive || showPadLive, bottomBarPx = bottomBarPx, takes = rhythmVm.take, spots = spots, asks = asks) {
             NoticeDialog(
                 text = text,
                 undoFavorite = rhythmVm.canUndoFavoriteDelete,
@@ -4655,19 +4818,22 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     } else if (tutoSpot != null && !showProjects) {
         com.pocketstudio.app.learn.SpotRingOverlay(spots, tutoSpot.orEmpty())
     } else if (guideSpot != null && !showProjects) {
-        // « Voir le réglage »: the control lit, a word of what it is for, gone at a touch.
+        // « Voir le réglage »: the control lit for a while, and a word of what it is for until « Compris ».
         // L31-GUIDE-1, TUTOA-46 (TalkBack): the dimming is decoration, out of the reading; it was a page over the screen,
-        // and only the bubble was read, never the lit button nor « Annuler ». The bubble is drawn beside it, on the half the
-        // control is not in, and at the bottom above the bars it names (it sat on the Guide's folded bar).
-        var spotTop by remember { mutableStateOf(false) }
-        Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
-            com.pocketstudio.app.learn.SpotlightOverlay(spots, guideSpot.orEmpty()) { _, top -> SideEffect { spotTop = top } }
-        }
-        Box(Modifier.fillMaxSize().padding(bottom = if (spotTop) 0.dp else with(LocalDensity.current) { bottomBarPx.toDp() })) {
-            com.pocketstudio.app.guide.GuideSpotCard(close = { guideSpot = null },
-                modifier = Modifier.align(if (spotTop) Alignment.TopCenter else Alignment.BottomCenter))
-        }
+        // and only the bubble was read, never the lit button nor « Annuler ». The bubble is drawn beside it, above the bars it
+        // names (it sat on the Guide's folded bar), in a room the page leaves it (C18T-43: it lay on « Nouvelle prise »).
+        GuideVeil(spots, guideSpot.orEmpty())
+        GuideBubblePlace(
+            asks, bottomBarPx, spots, guideSpot.orEmpty(), page = Triple(here(), guideOpen, showLivePads),
+            // The voice's page has no lit control: its first track's card comes in sight, with its buttons.
+            reveal = { if (tab == AppTab.Audio) audioShown = rhythmVm.project.value.audioTracks.firstOrNull()?.id },
+        ) { guideSpot = null }
     }
+    EndPadLearning(tab == AppTab.Outils && toolPage == ToolPage.Midi && !showPadLive && !showLive && !showProjects, midiVm)
+    ShellAsksHost(
+        asks, rhythmVm, libraryVm, simple, onAcid = tab == AppTab.Acide, quiet = notice != null || studioCovered || showProjects,
+        toVoice = { rhythmVm.leaveLiveEndingTake(); showPadLive = false; openVoice() }, toLibrary = { showLibrary = true },
+    ) { card -> NoticePlace(false, bottomBarPx, rhythmVm.take, spots, asks, card) }
     // Pad Live (n° 25) over the studio, as an app of its own; « Que veux-tu faire ? » stays above it.
     if (showPadLive && !noProject) {
         Box(Modifier.fillMaxSize().zIndex(3f)) {
@@ -4840,6 +5006,28 @@ internal fun sceneInfo(p: Project, copied: Pair<Int, Int>? = null): String {
 }
 
 private val MIC_REFUSED: String get() = tr("Le micro est refusé : autorise-le dans les réglages de l'appareil (Autorisations › Micro), puis réessaie.")
+
+/** The microphone refused on the Live page: why nothing records, and the way to allow it (Android may ask no more). */
+@Composable
+private fun MicRefusedDialog(close: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    ScaledAlertDialog(
+        onDismissRequest = close,
+        text = { Text(MIC_REFUSED) },
+        confirmButton = {
+            TextButton(onClick = {
+                close()
+                runCatching {
+                    context.startActivity(
+                        Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }
+            }, modifier = Modifier.testTag("permission_settings")) { Text(tr("Ouvrir les réglages")) }
+        },
+        dismissButton = { TextButton(onClick = close) { Text(tr("Plus tard")) } },
+    )
+}
 
 private fun hasMic(context: Context) =
     ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
@@ -5139,10 +5327,13 @@ internal fun LiveRoute(
     // Step 7b: an audio cell records the microphone: the permission first (the cell waits here).
     val context = androidx.compose.ui.platform.LocalContext.current
     var micCell by rememberSaveable { mutableStateOf<String?>(null) }
+    var micRefused by rememberSaveable { mutableStateOf(false) }
     val micAsk = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         com.pocketstudio.app.live.LiveCell.read(micCell)?.let { if (granted) vm.recordCell(it.key, it.scene) }
         micCell = null
+        micRefused = !granted
     }
+    if (micRefused) MicRefusedDialog { micRefused = false }
     val recordCell: (String, Int) -> Unit = { key, scene ->
         if (com.pocketstudio.model.LiveCells.kindOf(key) != com.pocketstudio.model.LiveCells.Kind.AUDIO || hasMic(context)) vm.recordCell(key, scene)
         else { micCell = com.pocketstudio.app.live.LiveCell(key, scene).save(); micAsk.launch(Manifest.permission.RECORD_AUDIO) }
@@ -5849,8 +6040,11 @@ private fun SimpleMixTab(vm: RhythmViewModel) {
     com.pocketstudio.app.mixer.SimpleMixScreen(ui, { meters.value }, { loudness.value }, actions, words = { outWords.value })
 }
 
-/** How long « Voir le réglage » keeps a control lit (it also goes at a touch on « Compris »). */
-private const val GUIDE_SPOT_MS = 8000L
+/** The Guide's own change of page is over by then: any later one is the user's. */
+private const val GUIDE_SETTLE_MS = 600L
+
+/** How long « Voir le réglage » keeps a control lit. */
+private const val GUIDE_LIT_MS = 8000L
 /** At most this long a plain background stands in for the project while another one opens. */
 private const val SWITCH_COVER_MS = 5000L
 
@@ -6056,6 +6250,7 @@ private fun LivePadSoundPick(
     rhythmVm: RhythmViewModel,
     libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel,
     close: () -> Unit,
+    voice: () -> Unit,
     more: () -> Unit,
 ) {
     val packsUi by libraryVm.packs.collectAsStateWithLifecycle()
@@ -6156,6 +6351,7 @@ private fun LivePadSoundPick(
                 packsUi.message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.Amber, modifier = Modifier.testTag("padlive_pick_message")) }
                 Text(tr("Touche un son pour l'écouter, « Poser » pour le mettre sur %s.", com.pocketstudio.app.padlive.libraryTarget(pad)),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                androidx.compose.material3.OutlinedButton(onClick = voice, modifier = Modifier.fillMaxWidth().testTag("padlive_pick_voice")) { Text(tr("Enregistrer ma voix")) }
                 androidx.compose.material3.OutlinedButton(onClick = more, modifier = Modifier.fillMaxWidth().testTag("padlive_pick_more")) { Text(tr("Bibliothèque de sons")) }
             }
         }

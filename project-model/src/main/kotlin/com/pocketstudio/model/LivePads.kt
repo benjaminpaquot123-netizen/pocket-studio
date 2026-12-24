@@ -208,6 +208,10 @@ fun Project.withoutSounds(files: Set<String>): Project {
         // The pad stays among those the performance played: « Pistes séparées » says its name.
         padLive = padLive.copy(take = padLive.take?.let { r -> r.copy(clips = r.clips.filterValues { it.file !in files }) }),
         remix = remix.copy(cells = remix.cells.filter { it.file !in files }),
+        // C18T-N4: a version of the song kept its own passages and pads: it no longer asks for the sounds taken out.
+        songVersions = songVersions.map { v ->
+            v.copy(passages = v.passages?.filter { it.file !in files }, scenes = v.scenes.map { it.copy(drums = it.drums.cleaned()) })
+        },
         audioTracks = audioTracks.map { t ->
             t.mapTakes { c -> c.takeIf { it.file !in files } }
         },

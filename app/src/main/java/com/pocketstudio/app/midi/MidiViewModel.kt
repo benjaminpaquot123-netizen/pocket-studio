@@ -120,7 +120,8 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
     /** Counts connect and disconnect calls: a device that opens late for an old one is closed. */
     private var connection = 0
     private val held = HashSet<Int>()  // notes down on the synth, released on disconnect
-    private val playedAs = IntArray(128) { -1 }  // key → the note it plays (scale lock), under held's lock
+    // key (channel × 128 + note: two channels can hold the same key) → the note it plays (scale lock), under held's lock
+    private val playedAs = IntArray(16 * 128) { -1 }
     private val keysOn = IntArray(128)  // keys down per played note: two keys can snap to one note
     // The track each sounding note started on: its release goes there even if another track was
     // selected meanwhile (else the note would hang on the old one). Under held's lock.
@@ -140,7 +141,7 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
      */
     @Volatile var keysToAcid: Boolean = false
     /** Keys down that went to the 303 ([keysToAcid] when pressed): their release goes there too. Under held's lock. */
-    private val acidOn = BooleanArray(128)
+    private val acidOn = BooleanArray(16 * 128)
     @Volatile private var padLearning: Boolean = false
     /** What each key or pad down (channel × 128 + note) was when pressed: [KEY], a pad of Pad Live, or [UP]. Under held's lock. */
     private val downAs = IntArray(16 * 128) { UP }
@@ -152,7 +153,7 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
     /** The project's key: when locked, keys out of the scale play the nearest note of it. */
     @Volatile var harmony: com.pocketstudio.model.Harmony = com.pocketstudio.model.Harmony()
     private val tempo = ClockTempo()
-    private var lastTempoSent = 0.0
+    @Volatile private var lastTempoSent = 0.0
 
     private val callback = object : MidiManager.DeviceCallback() {
         override fun onDeviceAdded(device: MidiDeviceInfo) = refresh(autoConnect = true)
@@ -287,7 +288,7 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
     private fun releaseHeld() {
         val ended = synchronized(held) {
             if (NativeEngine.isAvailable) held.forEach { NativeEngine.liveNoteOff(it, trackOf[it]) }
-            val notes = held.toList() + acidOn.indices.filter { acidOn[it] }.map { playedAs[it].takeIf { p -> p >= 0 } ?: it }
+            val notes = held.toList() + acidOn.indices.filter { acidOn[it] }.map { playedAs[it].takeIf { p -> p >= 0 } ?: (it and 127) }
             held.clear()
             acidOn.fill(false)
             playedAs.fill(-1)
@@ -355,7 +356,8 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setFollowClock(on: Boolean) {
         _state.update { it.copy(followClock = on, sendClock = if (on) false else it.sendClock) }
-        if (on) stopClock()
+        // The song may have another tempo since: the clock's next one is sent whatever was sent before.
+        if (on) { lastTempoSent = 0.0; stopClock() }
     }
 
     // --- Bluetooth LE MIDI: devices must be found by a scan before they can be opened ----------
@@ -508,11 +510,12 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
                 val h = harmony
                 val played = if (h.lock) h.snap(note).coerceIn(0, 127) else note
                 synchronized(held) {
-                    if (note in playedAs.indices) playedAs[note] = played
-                    downAs[downIndex(channel, note)] = KEY
-                    if (keysToAcid && note in acidOn.indices) {
+                    val key = downIndex(channel, note)
+                    playedAs[key] = played
+                    downAs[key] = KEY
+                    if (keysToAcid) {
                         // The app sounds it on the 303 (RhythmViewModel.midiNote): not on the synth.
-                        acidOn[note] = true
+                        acidOn[key] = true
                     } else {
                         held += played
                         if (keysOn[played]++ == 0) trackOf[played] = NativeEngine.liveTrack
@@ -543,11 +546,12 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
             }
             if (!NativeEngine.isAvailable || channel == DRUM_CHANNEL || pad != null) return
             val played = synchronized(held) {
-                val p = playedAs.getOrNull(note)?.takeIf { it >= 0 } ?: note
-                if (note in playedAs.indices) playedAs[note] = -1
-                if (acidOn.getOrElse(note) { false }) {
+                val key = downIndex(channel, note)
+                val p = playedAs[key].takeIf { it >= 0 } ?: note
+                playedAs[key] = -1
+                if (acidOn[key]) {
                     // A 303 key: the app lets it go there.
-                    acidOn[note] = false
+                    acidOn[key] = false
                 } else {
                     if (p in keysOn.indices) keysOn[p] = (keysOn[p] - 1).coerceAtLeast(0)
                     // Another key still holds the same note: it keeps sounding.

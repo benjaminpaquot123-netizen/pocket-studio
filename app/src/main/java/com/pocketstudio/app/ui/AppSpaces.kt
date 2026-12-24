@@ -750,6 +750,10 @@ class SimpleTracksActions(
     val delete: (String) -> Unit = {},
     /** Lot BARRE-1, DIALOG-69: « Renommer » of an instrument's track (its song key, the new name); null: not offered. */
     val rename: ((String, String) -> Unit)? = null,
+    /** « Choisir où elle joue » : the change to the mode Pro, where a track's parts are chosen; null: not offered. */
+    val openPro: (() -> Unit)? = null,
+    /** The song's own tracks (its voice, its drums…) are in the Remix: opens it; null: no song here. */
+    val openSong: (() -> Unit)? = null,
 ) {
     companion object {
         /** [com.pocketstudio.app.rhythm.AloneListen.from] of a sound heard alone from « Mes pistes ». */
@@ -802,12 +806,14 @@ fun SimpleTracksCard(tracks: List<SimpleTrack>, actions: SimpleTracksActions, li
             if (i > 0) HorizontalDivider(color = Neon.Outline.copy(alpha = 0.5f))
             // Lot C02, CMA-87: a microphone recording has no sound to change: its row opens its track.
             val mic = t.key.startsWith("audio:")
+            // One drum heard alone: the row says which, the sheet that started it is closed by now.
+            val drum = t.pads.firstOrNull { padAlone(it.lane) }
             val link: @Composable (Modifier) -> Unit = { m ->
                 // Chantier 2 (G3): the track opens its sounds: the shared link row (its colour, its name, « Changer le son », ›).
                 com.pocketstudio.ui.LinkRow(
                     t.name, onClick = { actions.changeSound(t.key) },
                     modifier = m.spot("simple_track_${t.key}", if (i == 0) tr("Changer le son") else null).testTag("simple_track_${t.key}"),
-                    subtitle = if (t.mute) tr("coupée") else if (mic) tr("Ouvrir la piste") else tr("Changer le son"), subtitleColor = if (t.mute) Neon.Amber else Neon.TextSecondary,
+                    subtitle = if (t.mute) tr("coupée") else if (drum != null) tr("Écouté seul : %s", drum.name) else if (mic) tr("Ouvrir la piste") else tr("Changer le son"), subtitleColor = if (t.mute) Neon.Amber else Neon.TextSecondary,
                     clickLabel = if (mic) tr("Ouvrir %s", t.name) else tr("Changer le son de %s", t.name),
                     leading = { Box(Modifier.size(12.dp).background(t.color, CircleShape)) },
                 )
@@ -833,6 +839,13 @@ fun SimpleTracksCard(tracks: List<SimpleTrack>, actions: SimpleTracksActions, li
                     buttons(narrow, !oneLine)
                 }
             }
+        }
+        actions.openSong?.let { open ->
+            HorizontalDivider(color = Neon.Outline.copy(alpha = 0.5f))
+            com.pocketstudio.ui.LinkRow(
+                tr("La voix et les pistes de la chanson"), onClick = open, modifier = Modifier.fillMaxWidth().testTag("simple_tracks_remix"),
+                subtitle = tr("Elles sont dans le Remix"), clickLabel = tr("Ouvrir le Remix"),
+            )
         }
         }
         }
@@ -881,6 +894,12 @@ private fun SimpleTrackSheet(t: SimpleTrack, alone: Boolean, actions: SimpleTrac
                 // Lot C02, CMA-87: a microphone recording opens its track (its takes), it has no sound to change.
                 Text("  " + if (t.key.startsWith("audio:")) tr("Ouvrir la piste") else tr("Changer le son"))
             }
+            actions.openPro?.let { pro ->
+                TextButton(onClick = { close(); pro() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("simple_track_parts")) {
+                    Icon(Icons.Filled.Tune, contentDescription = null)
+                    Text("  " + tr("Choisir où elle joue (mode Pro)"))
+                }
+            }
             // Lot BARRE-1, DIALOG-69: an instrument's track is renamed from its sheet too (the Batterie keeps its name).
             val rename = actions.rename
             if (rename != null && t.key.startsWith("inst:")) {
@@ -894,7 +913,7 @@ private fun SimpleTrackSheet(t: SimpleTrack, alone: Boolean, actions: SimpleTrac
                     var name by remember(t.key) { mutableStateOf(t.name) }
                     val done = { if (name.isNotBlank()) { asking = false; rename(t.key, name.trim()) } }
                     Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        NameField(name, { name = it }, 24, tr("Nom"), modifier = Modifier.weight(1f).testTag("simple_track_name_field"), onDone = done)
+                        NameField(name, { name = it }, 24, tr("Nom"), modifier = Modifier.weight(1f).testTag("simple_track_name_field"), onDone = done, autoFocus = true)
                         TextButton(
                             onClick = done,
                             enabled = name.isNotBlank(),
@@ -910,6 +929,11 @@ private fun SimpleTrackSheet(t: SimpleTrack, alone: Boolean, actions: SimpleTrac
                     Icon(Icons.Filled.Delete, contentDescription = null, tint = Neon.RedText)
                     Text("  " + tr("Supprimer la piste (Annuler possible)"), color = Neon.RedText)
                 }
+            } else if (t.key == "drums") {
+                Text(
+                    tr("La batterie est la base du morceau : elle garde son nom et ne se supprime pas. Tu peux la couper ou changer ses sons."),
+                    style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 8.dp).testTag("simple_track_fixed"),
+                )
             }
         }
     }

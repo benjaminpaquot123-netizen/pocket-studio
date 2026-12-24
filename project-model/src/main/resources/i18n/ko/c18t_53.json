@@ -1,1 +1,9 @@
-{}
+{
+  "case à vider : %s": "비울 칸: %s",
+  "cases à vider : %s": "비울 칸: %s",
+  "%1$d piste sur %2$d": "트랙 %2$d개 중 %1$d개",
+  "%1$d pistes sur %2$d": "트랙 %2$d개 중 %1$d개",
+  "« %1$s » est en trop au début du morceau : touche son ⋮, puis « %2$s ».": "곡 맨 앞에 “%1$s” 파트가 더 있어요: 그 파트의 ⋮을 누른 다음 “%2$s”을(를) 누르세요.",
+  "À toi : règle-le maintenant.": "내 차례: 지금 맞춰 보세요.",
+  "« %s » en trop au début": "맨 앞에 “%s” 파트가 더 있어요"
+}

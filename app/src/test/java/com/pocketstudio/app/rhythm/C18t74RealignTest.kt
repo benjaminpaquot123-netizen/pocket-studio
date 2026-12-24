@@ -86,12 +86,12 @@ class C18t74RealignTest {
         }
     }
 
-    /** « Pistes audio » of a song at 120, with [clip] on its track (a file of [seconds]). */
-    private fun open(clip: AudioClip, seconds: Double): RhythmViewModel {
+    /** « Pistes audio » of a song at [tempo], with [clip] on its track (a file of [seconds]). */
+    private fun open(clip: AudioClip, seconds: Double, tempo: Double = 120.0): RhythmViewModel {
         NativeEngine.sink = BenchEngine()
         val id = "recale-${System.nanoTime()}"
         val store = ProjectStore(File(app.filesDir, "projects"))
-        store.save(id, Project(name = id, tempoBpm = 120.0, drums = DrumPattern(steps = 32), audioTracks = listOf(AudioTrack(0, "Voix", clip = clip.copy(seconds = seconds)))))
+        store.save(id, Project(name = id, tempoBpm = tempo, drums = DrumPattern(steps = 32), audioTracks = listOf(AudioTrack(0, "Voix", clip = clip.copy(seconds = seconds)))))
         FloatWav.write(File(File(store.folder(id), "samples").apply { mkdirs() }, "a.wav"),
             Pcm(FloatArray((seconds * 48_000).toInt()) { kotlin.math.sin(it * 0.05).toFloat() * 0.25f }, 1, 48_000))
         CurrentProject.set(app, id)
@@ -137,6 +137,16 @@ class C18t74RealignTest {
         val track = vm.project.value.audioTracks[0]
         assertEquals("the loop is kept in the takes", now, track.previous)
         assertEquals("the passage went into the loop, not to « Prises »", now.seconds, track.clip!!.seconds, 0.05)
+    }
+
+    /** 209 454.5 samples at 110: rounded up, two bars counted 33 steps, and a loop played once per part fell silent every other pass. */
+    @Test
+    fun aLoopRealignedKeepsItsWholeBars() {
+        val vm = open(loop(100.0).copy(once = true), 4.8, tempo = 110.0)
+        assertEquals("two bars before", 32, clip(vm).steps(110.0))
+        val now = realigned(vm)
+        assertEquals("two bars after", 32, now.steps(110.0))
+        assertEquals("heard at each pass of its part", 32, now.engineLoopSteps(32, 110.0))
     }
 
     /** Under half a BPM of difference it is stretched too, and « Refaire » asks the same. */

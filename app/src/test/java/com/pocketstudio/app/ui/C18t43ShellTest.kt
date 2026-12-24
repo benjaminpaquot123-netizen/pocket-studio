@@ -1,7 +1,5 @@
 package com.pocketstudio.app.ui
 
-import android.content.Context
-import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -167,21 +165,19 @@ class C18t43ShellTest {
         assertFalse(shell.has("simple_track_delete"))
     }
 
-    /** V1-235: « Je touche « Renommer » : le curseur est dans le champ et le clavier s'ouvre. » */
+    /** V1-235: « Je touche « Renommer » : le curseur est dans le champ et le clavier s'ouvre. » (the keyboard: C18t43NameFieldTest) */
     @Test
-    fun renamingATrackOpensTheKeyboard() {
+    fun renamingATrackPutsTheCursorInTheField() {
         h.start(simple = true)
         sheetOf(h.inst("Basse"))
         tap("simple_track_rename")
-        assertCursorAndKeyboard("simple_track_name_field")
+        assertCursor("simple_track_name_field")
     }
 
-    private fun assertCursorAndKeyboard(tag: String) {
+    private fun assertCursor(tag: String) {
         shell.idle(600)
         val field = shell.nodes().first { n -> generateSequence(n) { it.parent }.any { Tour6Shell.tagOf(it) == tag } && n.config.contains(SemanticsProperties.EditableText) }
         assertEquals("the cursor is not in $tag", true, field.config.getOrNull(SemanticsProperties.Focused))
-        val ime = compose.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        assertTrue("the keyboard stays shut", shadowOf(ime).isSoftInputVisible)
     }
 
     /** AIL-02: « Je supprime une piste pendant qu'elle enregistre : ma prise n'est pas perdue sans qu'on me le demande. » */

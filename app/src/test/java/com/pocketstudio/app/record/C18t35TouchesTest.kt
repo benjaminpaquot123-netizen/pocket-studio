@@ -74,6 +74,8 @@ class C18t35TouchesTest {
 
     @Test fun theKeysStayWhenTheTakeStartsInTheLettersOf130() = assertEquals("dp the keys moved", 0f, moved(1f, 1.3f), 1f)
 
+    @Test fun theKeysStayWhenTheTakeStartsInBothAt130() = assertEquals("dp the keys moved", 0f, moved(1.3f, 1.3f), 1f)
+
     @Test fun controlTheKeysStayWhenTheTakeStarts() = assertEquals("dp the keys moved", 0f, moved(1f), 1f)
 
     /** Point 10b: what is seen of the first key above the tabs, before any note, in dp. */

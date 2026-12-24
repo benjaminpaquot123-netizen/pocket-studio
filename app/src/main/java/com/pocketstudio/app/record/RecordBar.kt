@@ -15,9 +15,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -317,7 +320,10 @@ private fun RunningBar(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActi
         val frame = Modifier.fillMaxWidth().onSizeChanged { tallest = maxOf(tallest, with(density) { it.height.toDp() }) }.heightIn(min = maxOf(height, tallest))
             .clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
             .padding(horizontal = 12.dp, vertical = 4.dp).testTag("record_running")
-        if (!wordsStayBeside(take, counterAtStart, maxWidth - 24.dp)) StackedTake(ui, take, actions, frame)
+        // C18T-35 (AIL-27): with bigger letters both shapes below stand taller than « ● Enregistrer » did.
+        val big = density.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f) >= com.pocketstudio.app.synth.BIG_LETTERS
+        if (big && lowTakeReads(take.source, counterAtStart, maxWidth, height)) LowTake(ui, take, actions, maxWidth, height)
+        else if (!wordsStayBeside(take, counterAtStart, maxWidth - 24.dp)) StackedTake(ui, take, actions, frame)
         else Row(
             frame,
             verticalAlignment = Alignment.CenterVertically,
@@ -391,6 +397,156 @@ private fun StopTake(actions: RecordBarActions) {
     ) {
         Icon(Icons.Filled.Stop, contentDescription = null, Modifier.size(18.dp))
         Text(" " + tr("Arrêter"), maxLines = 1)
+    }
+}
+
+/** [LowTake]'s room around its words: its edges, the dot, « Annuler », and the gaps between its four places. */
+private val LOW_EDGE = 8.dp
+private val LOW_GAP = 6.dp
+private val LOW_DOT = 16.dp
+/** Above and under its words together. */
+private val LOW_PAD = 4.dp
+
+/** What the take kept, in few words (TalkBack says the whole sentence). */
+private fun NoteTakeUi.shortSummary(): String = listOfNotNull(
+    trCount(notes, "1 note", "%d notes").takeIf { notes > 0 }, trCount(hits, "1 coup", "%d coups").takeIf { hits > 0 },
+).joinToString(" · ")
+
+/** « ■ » over its word: as wide as the word, 48 dp at least. */
+@Composable
+private fun lowStopWidth(): Dp {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val word = androidx.compose.ui.text.rememberTextMeasurer().measure(tr("Arrêter"), squareWord(density.fontScale), maxLines = 1, softWrap = false).size.width
+    return maxOf(48.dp, with(density) { word.toDp() } + 10.dp)
+}
+
+/** The big figure of the count-in in [LowTake]: up to 130 %, then its room goes to the words. */
+@Composable
+private fun lowFigure() = MaterialTheme.typography.displaySmall.let {
+    val less = minOf(1f, 1.3f / androidx.compose.ui.platform.LocalDensity.current.fontScale)
+    it.copy(fontSize = 34.sp * less, lineHeight = 40.sp * less, fontWeight = FontWeight.Bold)
+}
+
+/** Whether a text reads whole, no word cut, in a room given its width, height and lines, at the smallest [WholeWordsText] makes it. */
+private typealias Reads = (text: String, style: androidx.compose.ui.text.TextStyle, width: Dp, height: Dp, lines: Int) -> Boolean
+
+@Composable
+private fun wordsRead(): Reads {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+    return remember(density, measurer) {
+        { text, style, width, height, lines ->
+            with(density) {
+                val shrink = 0.72f / (fontScale / 1.3f).coerceAtLeast(1f)
+                val r = measurer.measure(
+                    text, style.copy(fontSize = style.fontSize * shrink, lineHeight = style.lineHeight * shrink), maxLines = lines,
+                    constraints = androidx.compose.ui.unit.Constraints(maxWidth = width.roundToPx().coerceAtLeast(1), maxHeight = height.roundToPx().coerceAtLeast(1)),
+                )
+                !r.hasVisualOverflow && !com.pocketstudio.ui.splitsAWord(r, text)
+            }
+        }
+    }
+}
+
+@Composable
+private fun lowFigureWidth(): Dp {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val figure = androidx.compose.ui.text.rememberTextMeasurer().measure("4", lowFigure()).size.width
+    return with(density) { figure.toDp() }
+}
+
+/** The words' room beside the figure and « Arrêter », in a bar [width] wide. */
+@Composable
+private fun lowCountInRoom(width: Dp): Dp = width - LOW_EDGE * 2 - lowFigureWidth() - lowStopWidth() - LOW_GAP * 2
+
+/** Whether [LowTake]'s words read whole, count-in and take, in a bar [width] wide and [height] high. */
+@Composable
+private fun lowTakeReads(source: TakeSource, counterAtStart: String, width: Dp, height: Dp): Boolean {
+    val reads = wordsRead()
+    val type = MaterialTheme.typography
+    val beside = lowCountInRoom(width)
+    val inTake = width - LOW_EDGE * 2 - LOW_DOT - 48.dp - lowStopWidth() - LOW_GAP * 3
+    val title = tr("Décompte")
+    // The longest it gets: two figures each (« 88 notes · 88 coups »); the keys play notes only.
+    val kept = NoteTakeUi(source, TakePhase.RECORDING, notes = 88, hits = if (source == TakeSource.KEYS) 0 else 88).shortSummary()
+    return remember(reads, type, beside, inTake, title, kept, counterAtStart, height) {
+        val high = height - LOW_PAD
+        reads(counterAtStart, STACKED_COUNTER, inTake, high * LOW_COUNTER, 2) && reads(kept, type.bodySmall, inTake, high * (1f - LOW_COUNTER), 1) &&
+            reads(title, type.titleMedium, beside, high, 1)
+    }
+}
+
+/** The counter's share of [LowTake]'s height; what the take kept has the rest. */
+private const val LOW_COUNTER = 0.66f
+
+/** « Décompte »'s share of the height, over its sentence. */
+private const val LOW_TITLE = 0.42f
+
+/** « Décompte » and, where it reads, its sentence under it (else TalkBack alone says it: the figure and the word tell enough). */
+@Composable
+private fun LowCountIn(room: Dp, height: Dp, modifier: Modifier) {
+    val type = MaterialTheme.typography
+    val sentence = tr("La prise commence après le décompte.")
+    val title = tr("Décompte")
+    val reads = wordsRead()
+    val both = reads(title, type.titleMedium, room, height * LOW_TITLE, 1) && reads(sentence, type.bodySmall, room, height * (1f - LOW_TITLE), 2)
+    Column(modifier, verticalArrangement = Arrangement.Center) {
+        if (both) {
+            Box(Modifier.weight(LOW_TITLE), contentAlignment = Alignment.CenterStart) { WholeWordsText(title, style = type.titleMedium, maxLines = 1) }
+            Box(Modifier.weight(1f - LOW_TITLE), contentAlignment = Alignment.CenterStart) { WholeWordsText(sentence, style = type.bodySmall, color = Neon.TextSecondary) }
+        } else WholeWordsText(title, Modifier.semantics { contentDescription = "$title. $sentence" }, style = type.titleMedium, maxLines = 1)
+    }
+}
+
+/**
+ * C18T-35 (AIL-27: with the app or the phone at 115 % and more, the count-in and the take stood 37 to 110 dp taller than
+ * « ● Enregistrer » and pushed the keys down under the fingers as the take started): the same take on one line, exactly
+ * [height] high, the height the bar had.
+ */
+@Composable
+private fun LowTake(ui: RecordBarUi, take: NoteTakeUi, actions: RecordBarActions, width: Dp, height: Dp) {
+    val counting = take.phase == TakePhase.COUNT_IN
+    val type = MaterialTheme.typography
+    val said = tr("Enregistrement")
+    Row(
+        Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).background(Neon.Red.copy(alpha = 0.16f))
+            .padding(horizontal = LOW_EDGE, vertical = LOW_PAD / 2).testTag("record_running"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(LOW_GAP),
+    ) {
+        if (counting) {
+            Text("${take.beatsLeft}", style = lowFigure(), color = Neon.Red, modifier = Modifier.testTag("record_count").semantics { liveRegion = LiveRegionMode.Polite })
+            LowCountIn(lowCountInRoom(width), height - LOW_PAD, Modifier.weight(1f).fillMaxHeight())
+        } else {
+            Box(Modifier.semantics { contentDescription = said }) { RecDot() }
+            Column(Modifier.weight(1f)) {
+                Box(Modifier.fillMaxWidth().weight(LOW_COUNTER), contentAlignment = Alignment.CenterStart) {
+                    val counter = ui.counter()
+                    if (counter != null) WholeWordsText(counter, Modifier.testTag("record_counter"), style = STACKED_COUNTER, color = Neon.TextPrimary)
+                    // No counter there: the title, where it reads (the dot says it else).
+                    else BoxWithConstraints { if (wordsRead()(said, type.titleMedium, maxWidth, maxHeight, 1)) WholeWordsText(said, Modifier.clearAndSetSemantics { }, style = type.titleMedium, maxLines = 1) }
+                }
+                // Its place kept until the first note.
+                Box(Modifier.fillMaxWidth().weight(1f - LOW_COUNTER), contentAlignment = Alignment.CenterStart) {
+                    val whole = take.summary()
+                    if (take.notes > 0 || take.hits > 0) WholeWordsText(
+                        take.shortSummary(), Modifier.testTag("record_kept").semantics { liveRegion = LiveRegionMode.Polite; contentDescription = whole },
+                        style = type.bodySmall, color = Neon.TextPrimary, maxLines = 1,
+                    )
+                }
+            }
+            UndoLast(ui, actions)
+        }
+        Button(
+            onClick = actions.record,
+            colors = ButtonDefaults.buttonColors(containerColor = Neon.Red, contentColor = Color.Black),
+            shape = RoundedCornerShape(14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+            modifier = Modifier.width(lowStopWidth()).fillMaxHeight().testTag("record_stop"),
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(Icons.Filled.Stop, contentDescription = null, Modifier.size(22.dp))
+                Text(tr("Arrêter"), style = squareWord(androidx.compose.ui.platform.LocalDensity.current.fontScale), maxLines = 1, softWrap = false)
+            }
+        }
     }
 }
 

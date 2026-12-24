@@ -97,8 +97,9 @@ class ScenariosTour10(
                         j.await("tab_simple_Morceau", attenteMs)
                         ecranNeuf = true
                     }
-                    // A button greyed out on purpose (the timeline of an empty song) is grey, not a fault (D11).
-                    "tap" -> { GRIS_VOULU[arg]?.let { why -> if (j.exists(arg) && !j.enabledHere(arg)) throw Gris(why) }; toucher(arg) }
+                    // A button greyed out on purpose (the timeline of an empty song) is grey, not a fault (D11). Since T17-49 its
+                    // dimmed half answers the touch with a sentence, no longer disabled: the song without a part tells it.
+                    "tap" -> { GRIS_VOULU[arg]?.let { why -> if (j.exists(arg) && (!j.enabledHere(arg) || projet()?.parties == 0)) throw Gris(why) }; toucher(arg) }
                     // Lot H3 (B3): an optional button slow to come (a dialog opening) is waited for up to a second.
                     "tapsi" -> if (attendre(TAPSI_MS) { j.exists(arg) }) toucher(arg)
                     "long" -> {

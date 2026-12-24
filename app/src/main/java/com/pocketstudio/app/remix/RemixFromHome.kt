@@ -321,3 +321,48 @@ object SeparationProgressLink {
         }
     }
 }
+
+/** A song whose place in the project is being asked (« Mettre Boys dans mon projet »): it, and the parts heard. */
+typealias SongImport = Pair<StemSet, List<Boolean>?>
+
+/**
+ * The question « where does this song go? » of project [projectId], still asked when the app comes back from a kill
+ * (C18-parcours-13): the song's folder and the parts heard are kept, the song is read again. Null: nothing asked.
+ */
+@androidx.compose.runtime.Composable
+fun rememberSongImport(projectId: String): androidx.compose.runtime.MutableState<SongImport?> {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val kept = androidx.compose.runtime.saveable.rememberSaveable(key = "song_import") { androidx.compose.runtime.mutableStateOf(emptyList<String>()) }
+    val asked = androidx.compose.runtime.remember(projectId) { KeptSongImport(projectId, kept) }
+    androidx.compose.runtime.LaunchedEffect(asked) {
+        val was = kept.value
+        if (asked.value != null || was.size != 3) return@LaunchedEffect
+        val set = if (was[0] != projectId) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            StemStore.read(StemStore.dirFor(context, was[1]))
+        }
+        // Read on a worker, kept on the main thread; nothing else asked or answered meanwhile.
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+            if (asked.value == null && kept.value == was) asked.value = set?.let { it to KeptSongImport.heard(was[2]) }
+        }
+    }
+    return asked
+}
+
+private class KeptSongImport(
+    private val projectId: String, private val kept: androidx.compose.runtime.MutableState<List<String>>,
+) : androidx.compose.runtime.MutableState<SongImport?> {
+    private val shown = androidx.compose.runtime.mutableStateOf<SongImport?>(null)
+    override var value: SongImport?
+        get() = shown.value
+        set(asked) {
+            shown.value = asked
+            kept.value = if (asked == null) emptyList() else listOf(projectId, asked.first.id, asked.second?.joinToString("") { if (it) "1" else "0" } ?: ALL)
+        }
+    override fun component1() = value
+    override fun component2(): (SongImport?) -> Unit = { value = it }
+
+    companion object {
+        private const val ALL = "*"
+        fun heard(text: String): List<Boolean>? = if (text == ALL) null else text.map { it == '1' }
+    }
+}

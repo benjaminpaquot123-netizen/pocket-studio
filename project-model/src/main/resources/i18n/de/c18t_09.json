@@ -1,1 +1,8 @@
-{}
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "Kein Stück unter der orangen Linie: tippe auf der Kurve auf ein Stück.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "Diese Spur hat schon %d Stücke, das Maximum: entferne ein Stück, um weiter zu schneiden.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Zu viele Stücke: eine Spur behält höchstens %d. Nichts wurde geändert. Entferne Stücke oder zoome auf eine kürzere Stelle.",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "Die orange Linie ist zu nah am Rand des Stücks: schieb sie ein wenig weg.",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "Kein Platz für einen Loop von einem Schlag zwischen den Stücken daneben.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Nur bis %1$s geschnitten: eine Spur behält höchstens %2$d Stücke."
+}

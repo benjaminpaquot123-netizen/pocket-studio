@@ -272,7 +272,8 @@ class MasterProController(
             val sample = withContext(Dispatchers.IO) {
                 runCatching { FloatWav.read(file) }.getOrNull()?.let { NativeSample.create(it.data, it.channels, it.sampleRate) }
             } ?: return@launch
-            NativeEngine.setReference(sample, lufs)
+            // Read meanwhile, but no longer the one wanted (« Retirer », « Annuler », another project): not installed.
+            if (installedFor == file.path && installedBy === token) NativeEngine.setReference(sample, lufs)
             sample.close()  // the engine holds its own reference
         }
     }

@@ -82,7 +82,8 @@ class C18t47aLiveFxTest {
     @Test
     fun scrollingATracksPageFromAKillDoesNotLeaveItOn() {
         val (scrolled, changed) = trackScroll("live_track_kill_${SongPart.DRUMS}_0")
-        assertTrue("page scrolled $scrolled, effect left on $changed", !(scrolled && changed))
+        assertTrue("the page scrolls", scrolled)
+        assertTrue("effect left on after the scroll", !changed)
     }
 
     /** A touch, not a scroll, does leave it on: that is what the lock is for. */

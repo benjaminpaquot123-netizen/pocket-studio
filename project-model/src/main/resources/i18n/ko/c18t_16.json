@@ -1,1 +1,10 @@
-{}
+{
+  "Toutes les parties de « Mon morceau », dans l'ordre.": "“내 곡”의 모든 파트를 순서대로.",
+  "Le morceau est vide : ajoute des parties dans « Mon morceau ».": "곡이 비어 있어요. “내 곡”에서 파트를 추가하세요.",
+  "1 point par temps": "박당 포인트 1개",
+  "Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.": "곡 전체에 걸쳐 박마다 값 하나. 포인트 사이를 부드럽게 이어요.",
+  "La chaîne pro est en place.": "프로 체인이 들어 있어요.",
+  "Prêt pour le mastering : moins fort, c'est normal sans limiteur": "마스터링 준비 완료: 소리가 작지만 리미터가 없으면 정상이에요",
+  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "마스터링 준비 완료: 피크가 한도를 넘지만 리미터가 없으면 정상이에요",
+  "Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière.": "자리가 모두 찼어요: “이펙트”에서 하나를 빼면 체인 전체를 넣을 수 있어요."
+}

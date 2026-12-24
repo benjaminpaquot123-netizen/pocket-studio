@@ -265,7 +265,9 @@ object StudioDrums {
     /**
      * Lot 2 (audit 35, amateur 2): « Kit ▾ » › Trap or Drill without a pack: the studio kit on the
      * 16 pads (their own sounds off), [styleId]'s 808 in the project's key on its pad (the second
-     * kick's) at its level; the other studio voices (a rumble) leave. Null: no such style.
+     * kick's) at its level; the studio kicks leave, a rumble stays under its written hits (without it
+     * they would play a snare: C18-rythme-365). A line already written on the 808 keeps its notes: the
+     * pad stays on the key it played (C18-rythme-358). Null: no such style.
      */
     fun with808Kit(project: Project, styleId: String): Project? {
         val style = StarterWizard.style(styleId) ?: return null
@@ -273,12 +275,22 @@ object StudioDrums {
         val ch = Mixer.padChannel(LANE_808)
         val channels = project.mixer.channels.toMutableList()
         if (ch in channels.indices) channels[ch] = channels[ch].copy(volume = WizardMix.fader(level808Db(style))).sanitized()
+        val voice = voice808(style, harmony)
+        val kept = project.padVoices.filterValues { it.kind == PadVoice.RUMBLE } + (LANE_808 to (written808Tune(project)?.let { voice.with(PadVoice.TUNE, it) } ?: voice))
         return project.copy(
             kitVersion = Project.KIT_V3,
             drums = project.drums.copy(lanes = project.drums.lanes.map { it.copy(sample = null) }),
-            padVoices = mapOf(LANE_808 to voice808(style, harmony)),
+            padVoices = kept,
             mixer = project.mixer.copy(channels = channels),
         )
+    }
+
+    /** The key the 808's pad plays its written line in (hits in any part), or null: no line, or another sound on the pad. */
+    private fun written808Tune(project: Project): Float? {
+        val voice = project.padVoices[LANE_808]?.takeIf { it.kind == PadVoice.BASS_808 } ?: return null
+        val lanes = project.allScenes.map { it.drums } + project.drums
+        if (project.drums.lanes.getOrNull(LANE_808)?.sample != null || lanes.none { it.lanes.getOrNull(LANE_808)?.hits?.isNotEmpty() == true }) return null
+        return voice.param(PadVoice.TUNE)
     }
 
     /**
@@ -303,7 +315,9 @@ object StudioDrums {
      * « Kit ▾ » › Drum & bass, built in (nothing to download), and the jump up tutorial's kit from its
      * start: the studio kit (kit v3) on the 16 pads, their own sounds off, the drum & bass kick
      * ([dnbKick], in the project's key, else F) on the kick's pad, and the « Punch » preset on the
-     * kick's and the snare's strips when they have no effect of their own (a tight snare that cracks).
+     * kick's and the snare's strips when they have no effect of their own (a tight snare that cracks):
+     * the reverb, the echo and the quick controls set there stay (C18-rythme-387), and so do the 808 and
+     * the rumble, the song's bass, as with « Studio » (C18-rythme-360).
      */
     fun withDnbKit(project: Project): Project {
         val root = project.harmony.takeIf { it.scale != Scale.Off }?.root ?: StarterWizard.style("jump_up")?.melody?.root ?: 5
@@ -312,9 +326,9 @@ object StudioDrums {
         return project.copy(
             kitVersion = Project.KIT_V3,
             drums = project.drums.copy(lanes = project.drums.lanes.map { it.copy(sample = null) }),
-            padVoices = project.padVoices.filterValues { !it.isKick && it.kind != PadVoice.BASS_808 } + (Role.Kick.lane to dnbKick(root)),
+            padVoices = project.padVoices.filterValues { !it.isKick } + (Role.Kick.lane to dnbKick(root)),
             mixer = project.mixer.copy(channels = project.mixer.channels.mapIndexed { i, c ->
-                if (i in strips && punch != null && c.inserts.all { it.effect == EffectType.NONE }) c.withFx(punch).sanitized() else c
+                if (i in strips && punch != null && c.inserts.all { it.effect == EffectType.NONE }) c.withFx(punch).copy(sends = c.sends, macros = c.macros).sanitized() else c
             }),
         )
     }

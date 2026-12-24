@@ -399,3 +399,13 @@ filtre: c18t 80 C18t80PriseApresCoupeTest
 filtre: c18t 80 C18t80PriseSansPartieTest
 filtre: c18t 80 C18t80PriseTrioletTest
 filtre: c18t 80 C18t80PrisesTest
+zone: c18t n1 94290a5f229906e28a1e5abab637e1f105989c15
+zone: c18t 26 a6bc7303112d6f37a0ad0d48808d3e6295fc1590
+filtre: c18t 26 *C18t26EcranTest
+filtre: c18t 26 *C18t26FaderTest
+filtre: c18t 26 *C18t26ManetteTest
+filtre: c18t 26 *C18t26MotsTest
+filtre: c18t 26 *C18t26PackTest
+filtre: c18t 26 *C18t26PadsTest
+filtre: c18t 26 *C18t26PretsTest
+filtre: c18t 26 *C18t26TouchesTest

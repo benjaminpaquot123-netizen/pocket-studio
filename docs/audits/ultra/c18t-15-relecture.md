@@ -1,6 +1,21 @@
 # Relecture neuve : lot C18T-15
 
-relu : 7b8de12817e3412f964642e5ba237a3758d2c268
+relu : bd92d33852b4b3133490d90a270d5a485ff8a21b
+
+## Relecture à la porte du paquet 50
+
+- Fusion : la dernière fusion du lot (c71802e50b) est propre ; refaite à blanc, elle redonne le même contenu au fichier près. Mais elle absorbe 6e60646979 (équipe 17), pas la tête actuelle f99dbefa5b : les équipes 07 et 06, entrées depuis, ne sont pas dans la branche.
+- Sans danger à la lecture : la fusion du lot avec f99dbefa5b, refaite à blanc, passe sans conflit. Aucun fichier n'est touché des deux côtés ; le résultat n'ajoute à la tête du paquet que les 13 fichiers du lot, ceux de la ligne « fichiers: ».
+- Code relu contre f99dbefa5b (défi, « Gros pads », calcul du score) : les fonctions et couleurs appelées existent encore. Pas de sortie de tableau trouvée (un seul coup, un seul toucher, aucun coup reconnu). Aucun texte neuf, aucun catalogue touché, thread audio non touché.
+- Depuis la fusion, un seul changement : la ligne « tests: » du rapport. `*PartyMode*` ne désignait en effet aucune classe. LightsFramePaceTest (dossier perf) et StillPadsEverywhereTest (dossier ui) existent dans app/src/test, et chacune a un test du mode fête.
+- Gêne : la ligne « tests: » oublie HumanPadLivePersonasTest (dossier human), qui ouvre « Gros pads », change de page, joue un pad et sort. La matrice de captures (CaptureMatrix…) dessine aussi cet écran.
+- Gêne : pour le défi, elle oublie aussi Tour5AppProof4Test (appelle `padColors`, réécrite par le lot), BenchAmeneesTest (étoiles du défi), Tour11PadLiveVerdictsTest et A11yTargetsFixTest. À ajouter, ou à laisser à la CI complète.
+- Gêne : pour une main très irrégulière, la phrase « trop vite / trop lent » peut se tromper ; les étoiles ne changent pas (limite écrite au rapport).
+- Détails : l'exemple converti n'est pas filtré (limite écrite) ; `livePageColors` n'a plus d'appelant.
+- Aucun secret, audio ni lien symbolique dans le diff. Aucun test joué : tout est jugé à la lecture.
+
+## Relecture d'avant l'absorption
+relu alors sur 7b8de12817e3412f964642e5ba237a3758d2c268
 
 ## Relecture à la porte du paquet 50
 
@@ -47,6 +62,8 @@ Fichiers : tous permis par la fiche ; les neuf commits rouges ne touchent que de
 
 ## Non vérifié
 Aucun test lancé : les chiffres de tests, de rouges hérités et de captures du rapport sont repris tels quels. Ni capture, ni contraste mesuré, ni téléphone. La copie Python n'a pas été confrontée au Kotlin exécuté. Les 22 → 25 % et les 30 % du rapport n'ont pas été remesurés.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict d'alors : 0 bloquant, 0 grave
 

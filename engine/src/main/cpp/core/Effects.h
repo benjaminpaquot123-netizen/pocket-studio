@@ -1234,6 +1234,7 @@ private:
     void startRelease();
     void endRelease();
     void interruptRelease();
+    void rebaseLines(int64_t next);
     void startRiser(bool down);
     void reset(bool hard);
 

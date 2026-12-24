@@ -419,6 +419,15 @@ void PerformanceFx::interruptRelease() {
     if (returnStep_ >= 0 || returnFrames_ >= 0.0) endRelease();
 }
 
+// The steps start over (play given again): what waits for a line of the old count waits for as long
+// in the new one. Left as it was, the music stayed silent until the song caught up (C18T-N1).
+void PerformanceFx::rebaseLines(int64_t next) {
+    const auto elapsed = static_cast<int64_t>(sinceStep_ / stepFrames_);
+    const auto rebase = [&](int64_t line) { return line < 0 ? line : next + std::max<int64_t>(0, line - step_ - elapsed); };
+    returnStep_ = rebase(returnStep_);
+    riserEndStep_ = rebase(riserEndStep_);
+}
+
 void PerformanceFx::startRiser(bool down) {
     riserPending_ = false;
     riserRunning_ = true;
@@ -550,7 +559,9 @@ void PerformanceFx::process(float* l, float* r, int n) {
         // --- The clock: a step on this frame.
         stepHere_ = i == stepAt_;
         if (stepHere_) {
-            step_ = pendingStep_ >= 0 ? pendingStep_ : step_ + 1;
+            const int64_t next = pendingStep_ >= 0 ? pendingStep_ : step_ + 1;
+            if (step_ >= 0 && next <= step_) rebaseLines(next);
+            step_ = next;
             sinceStep_ = 0.0;
             if (step_ % 2 == 0) sinceEighth_ = 0.0;
             if (step_ % 4 == 0) sinceBeat_ = 0.0;

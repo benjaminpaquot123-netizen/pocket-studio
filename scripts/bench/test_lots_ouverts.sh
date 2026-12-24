@@ -561,6 +561,55 @@ twins; at un '30s/$/ un/'
 git branch -q eq/tour-9-bas fx-int; at bas '2s/$/ bas/'
 git branch -q -D eq/tour-9-trois 2> /dev/null; git branch -q eq/tour-9-trois eq/tour-9-bas; copy trois deux; git branch -q -D eq/tour-9-deux
 check "copie: a relay with the copy, its first lot changes the file too: refused" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-trois
+# The base has got the copies meanwhile, under other commits (packet 49): a lot that brings nothing more to the file than
+# what the base holds is in nobody's way there; as soon as it does, or would undo the other lot's work, it is.
+held() { # fx-int gets its own copy of the two changes of deux (C, then D on the same line); un has only the first
+  twins; at deux '10s/ C/ C D/'; at un '30s/$/ un/'
+  git branch -q -f avant fx-int
+}
+enter() { git cherry-pick -x "$@" > /dev/null 2>&1; } # (-x: never the very same commit, even within one second)
+leave() { git checkout -q fx-int; git reset -q --hard avant; }
+held
+check "base: a second copy the base does not hold: refused" 1 "« src/i18n.txt »" tour-9
+enter eq/tour-9-deux~1
+check "base: only the first copy is in the base: refused" 1 "« src/i18n.txt »" tour-9
+enter eq/tour-9-deux
+check "base: both copies are in the base under other commits: accepted" 0 "aucun fichier commun" tour-9
+check "base: the same, asked for one lot" 0 "aucun fichier commun" tour-9 --branche eq/tour-9-un
+check "base: the same, asked for the other lot" 0 "aucun fichier commun" tour-9 --branche eq/tour-9-deux
+sed -i '2s/$/ base/' src/i18n.txt; git add src/i18n.txt; git commit -q -m "the base moves on in this file"
+check "base: the same, the base has moved on in this file: accepted" 0 "aucun fichier commun" tour-9
+fake="$(mktemp -d)"
+printf '#!/bin/sh\ncase " $* " in *" merge-tree "*) exit 2 ;; esac\nexec "%s" "$@"\n' "$(command -v git)" > "$fake/git"; chmod +x "$fake/git"
+PATH="$fake:$PATH" check "base: the trial merge fails: not accepted" 2 "impossible de comparer" tour-9
+rm -rf "$fake"
+at deux '35s/$/ deux/'
+check "base: the lot also changes the file its own way: refused" 1 "« src/i18n.txt »" tour-9
+leave; held; enter eq/tour-9-deux~1 eq/tour-9-deux; sed -i '10s/ C D//' src/i18n.txt; git add src/i18n.txt; git commit -q -m "undone in the base"
+check "base: the base has undone the copies since: refused" 1 "« src/i18n.txt »" tour-9
+# The other lot starts from the base that holds the copies and takes them out: the old copy would bring them back.
+leave; held; enter eq/tour-9-deux~1 eq/tour-9-deux; git branch -q -f eq/tour-9-un fx-int; at un '10s/ C D//'
+check "base: the other lot takes out what the base got: refused" 1 "« src/i18n.txt »" tour-9
+check "base: the same, asked for the other lot" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
+git branch -q -f eq/tour-9-un fx-int; at un '30s/$/ un/'
+check "base: the other lot starts from there and keeps them: accepted" 0 "aucun fichier commun" tour-9
+# A relay that takes out a line of the lot it started from: the commit they share decides what git keeps, by who enters first.
+shared() { # un: C on line 10, then line 30; deux starts from its first commit; the base gets the copies of both
+  leave; wipe; lot un "$now" src/un.txt; at un '10s/$/ C/'; git branch -q eq/tour-9-deux eq/tour-9-un; at un '30s/$/ un/'
+  enter eq/tour-9-un~1 eq/tour-9-un
+}
+shared; at deux '10s/ C//' '20s/$/ deux/'
+check "base: a relay takes out a line of its first lot, held by the base: refused" 1 "« src/i18n.txt »" tour-9
+check "base: the same, asked for the relay" 1 "« src/i18n.txt »" tour-9 --branche eq/tour-9-deux
+git branch -q eq/tour-9-socle eq/tour-9-un~1
+check "base: the same, a third open lot holds the commit they share: refused" 1 "« src/i18n.txt »" tour-9
+git branch -q -D eq/tour-9-socle
+shared; at deux '20s/$/ deux/'
+check "base: a relay that keeps the line: accepted" 0 "aucun fichier commun" tour-9
+git checkout -q eq/tour-9-un; git merge -q --no-edit fx-int; git checkout -q fx-int
+sed -i '10s/ C//' src/i18n.txt; git add src/i18n.txt; git commit -q -m "C undone in the base"
+check "base: the same, the first lot has merged the base, which then undid the line: refused" 1 "« src/i18n.txt »" tour-9
+leave; git branch -q -D avant
 # A submodule moved by both lots: git holds no text for it.
 module() { # <zone> <commit>
   git checkout -q "eq/tour-9-$1"; git update-index --add --cacheinfo "160000,$2,src/module"; git commit -q -m "module in $1"; git checkout -q fx-int

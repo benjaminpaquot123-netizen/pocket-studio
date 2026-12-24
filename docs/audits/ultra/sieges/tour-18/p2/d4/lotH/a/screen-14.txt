@@ -1,0 +1,49 @@
+Écran 14 (1920x1200)
+texte « Ce qui joue » @ 627,60
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « 16. D · Pont : Batterie, Stabs, Lead, Boucle » @ 739,124
+texte « 17. C · Refrain : Batterie, Stabs, Lead, Doublure, Texture, Souffle montant, Boucle » @ 929,169
+texte « 18. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 874,214
+texte « 19. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 874,259
+texte « 20. H · Refrain 3 : Batterie, Stabs, Lead, Contre-chant, Doublure, Texture, Boucle » @ 929,304
+texte « 21. H · Refrain 3 : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 885,349
+texte « 22. I · Fin : Batterie, Stabs, Lead, Texture, Boucle » @ 772,394
+bouton « Tout le morceau » @ 638,460
+bouton « A · Intro » @ 818,460
+bouton « B · Couplet » @ 972,460
+bouton « C · Refrain » [sélectionné] @ 1140,460
+bouton « D · Pont » @ 1291,460
+bouton « E · Pré-refrain » @ 626,538
+bouton « F · Refrain 2 » @ 816,538
+bouton « G · Post-refrain » @ 1014,538
+bouton « H · Refrain 3 » @ 1214,538
+bouton « I · Fin » @ 583,616
+texte « Batterie » @ 969,685
+image (étincelles) @ 561,754
+bouton « Modifier » @ 1303,754
+texte « Effets et envois » @ 675,741
+texte « Compresseur · Saturation · Écrêteur doux » @ 774,772
+texte « Stabs » @ 927,832
+texte « 1 courbe » @ 1347,832
+image (courbe) @ 561,910
+texte « Bouge : Filtre Coupure » @ 716,883
+texte « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Reste à 100 %. Sur 24 mesures. » @ 979,928
+image (étincelles) @ 561,1024
+texte « Effets et envois » @ 675,997
+bouton « Modifier » @ 1303,1022
+texte « Auto-pan · Chorus · Filtre · Écrêteur doux · Écho ping-pong · EQ paramétrique · Élargisseur · réverbe 20 % » [coupé] @ 899,1035
+texte « Fermer » @ 1334,1128

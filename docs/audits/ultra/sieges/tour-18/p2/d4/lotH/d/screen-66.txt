@@ -1,0 +1,20 @@
+Écran 66 (900x1509)
+texte « Het deel herhalen » @ 627,51
+texte « Opnemen » @ 591,118
+texte « Mijn projecten » @ 284,229
+texte « Vanaf een deel spelen » @ 599,233
+texte « Tempo » @ 107,227
+texte « Stoppen » @ 752,227
+texte « Spelen · lang drukken: Fill » @ 101,615
+texte « De Gids: hoe ver je nummer is » @ 113,954
+bouton « De labels verbergen » @ 288,1104
+bouton « 🐞 Een bug melden » @ 619,1104
+texte « Onderdelen en sporen » @ 88,1225
+texte « Spelen, opnemen » @ 425,1225
+texte « Bestand of video » @ 817,1225
+texte « Ritme » @ 267,1243
+texte « Volumes » @ 580,1248
+texte « ●  REC » @ 602,1470
+texte « ✎  Noteren » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedbackmodus » @ 278,1470

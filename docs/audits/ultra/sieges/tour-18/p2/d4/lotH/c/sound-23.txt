@@ -1,0 +1,1 @@
+Son : la musique du projet joue en boucle ; les pads live 1, 3 jouent en boucle ; le pad live 4 attend sa ligne (le prochain temps, ou la prochaine mesure).

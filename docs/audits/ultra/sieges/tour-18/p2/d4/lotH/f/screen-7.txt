@@ -1,0 +1,17 @@
+Écran 7 (1035x1243)
+texte « Make me a song » @ 168,36
+icône ✕ @ 993,54
+texte « Step 1: choose a style » @ 155,78
+bouton « Change » @ 480,132
+texte « This song will be in Pro mode. » @ 204,132
+bouton « Drum & bass Bass music · 174 BPM Very fast rolling drums over a huge rumbling bass: the music of London's clubs, at 174 BPM. For reference: Chase & Status x Bou – Baddadan (2023) » [coupé] @ 517,190
+bouton « Jump-up DnB Bass music · 174 BPM Drum & bass for packed dancefloors: a fat, growling bass like in dubstep, over fast drums at 174 BPM. For reference: Chase & Status x Bou – Baddadan (2023) » @ 517,318
+icône ▶ @ 57,270
+bouton « Dubstep Bass music · 140 BPM A bass that goes “wob wob” over a heavy beat that seems played in slow motion: the original dubstep, born in London around 2005, darker and slower than Skrillex's. For reference: Skrillex – Scary Monsters and Nice Sprites (2010) » @ 517,516
+icône ▶ @ 57,468
+bouton « Liquid DnB Bass music · 174 BPM Soft, warm drum & bass: the same fast rhythm, but with jazzy electric piano chords and a round bass. For reference: • Netsky – Memory Lane (2010) • High Contrast – If We Ever (2007) • London Elektricity – Just One Second (2008) • LTJ Bukem – Horizons (1995) » @ 517,881
+icône ▶ @ 57,666
+bouton ▶ «  Create and listen » @ 546,808
+bouton « Choose this style and continue » @ 546,892
+bouton « Neurofunk Bass music · 174 BPM The darkest drum & bass, sci-fi style: drums as dry as a machine and a bass that roars and twists non-stop. For reference: Noisia – Stigma (2010) » [coupé] @ 517,1198
+icône ▶ @ 57,1198

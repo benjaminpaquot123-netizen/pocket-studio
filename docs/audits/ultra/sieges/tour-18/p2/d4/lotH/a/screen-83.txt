@@ -1,0 +1,51 @@
+Écran 83 (1920x1200)
+texte « Ce qui joue » @ 627,60
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « 14. C · Refrain : Batterie, Lead, Contre-chant, Boucle » @ 790,134
+texte « 15. C · Refrain : Batterie, Lead, Contre-chant, Boucle » @ 789,179
+texte « 16. D · Pont : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » @ 866,224
+texte « 17. D · Pont : Batterie, Stabs, Lead, Boucle » @ 737,269
+texte « 18. C · Refrain : Batterie, Stabs, Lead, Doublure, Texture, Souffle montant, Boucle » @ 930,314
+texte « 19. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 874,359
+texte « 20. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 876,404
+texte « 21. H · Refrain 3 : Batterie, Stabs, Lead, Contre-chant, Doublure, Texture, Boucle » @ 928,449
+texte « 22. H · Refrain 3 : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 887,494
+texte « 23. I · Fin : Batterie, Stabs, Lead, Texture, Boucle » @ 771,539
+bouton « Tout le morceau » @ 638,605
+bouton « A · Intro » @ 818,605
+bouton « B · Couplet » @ 972,605
+bouton « C · Refrain » @ 1140,605
+bouton « D · Pont » @ 1291,605
+bouton « E · Pré-refrain » @ 626,683
+bouton « F · Refrain 2 » @ 816,683
+bouton « G · Post-refrain » @ 1014,683
+bouton « H · Refrain 3 » @ 1214,683
+bouton « I · Fin » @ 583,761
+bouton « R · Refrain 5 » @ 730,761
+bouton « S · Refrain à fond » [sélectionné] @ 938,761
+texte « Batterie » @ 969,830
+image (étincelles) @ 561,899
+bouton « Modifier » @ 1303,899
+texte « Effets et envois » @ 675,886
+texte « Compresseur · Saturation · Écrêteur doux » @ 774,917
+image (étincelles) @ 0,0
+texte « Stabs » @ 927,977
+texte « 1 courbe » @ 1347,977
+image (courbe) @ 561,1048
+texte « Bouge : Filtre Coupure » @ 716,1028
+texte « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Reste à 100 %. Sur 6 mesures. » [coupé] @ 979,1051
+texte « Fermer » @ 1334,1128

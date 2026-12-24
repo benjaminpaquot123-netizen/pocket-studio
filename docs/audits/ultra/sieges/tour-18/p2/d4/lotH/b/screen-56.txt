@@ -1,0 +1,35 @@
+Écran 56 (588x1278)
+dessin @ 294,36
+texte « パート 1 · A » @ 110,97
+texte « 閉じる » @ 513,113
+texte « 1小節 » @ 52,137
+bouton (étincelles) « バリエーション » @ 156,210
+bouton (crayon) « 全パート » [désactivé] @ 432,210
+bouton (barres de son) « 最後にフィル » @ 156,309
+bouton ❚❚ « 後にブレイク · 4小節 » @ 432,309
+bouton ❚❚ « 後にブレイク · 8小節 » @ 156,408
+bouton (courbe qui monte) « 前にビルドアップ · 4小節 » [désactivé] @ 432,408
+bouton (courbe qui monte) « 前にビルドアップ · 8小節 » [désactivé] @ 156,508
+bouton (haut-parleur et ondes) « フェードイン » @ 432,508
+bouton (haut-parleur et une onde) « フェードアウト » @ 156,608
+bouton (drapeau) « エンディングを追加 » @ 432,608
+texte « エネルギー：3 » @ 93,680
+bouton « 1 · パッド » @ 93,747
+bouton « 2 · ＋ベース » @ 253,747
+bouton « 3 · ＋ドラム » [sélectionné] @ 426,747
+bouton « 4 · 全開 » @ 85,828
+texte « 長さ » @ 45,894
+champ « 小節 » contenu « 1 » @ 364,974
+icône ✕ @ 411,981
+icône − [désactivé] @ 60,974
+icône + @ 141,974
+texte « ×2 » @ 229,974
+texte « OK » [désactivé] @ 499,974
+texte « パート » @ 55,1053
+icône (crayon) « 名前を変更 » @ 112,1120
+icône ↑ « 上へ移動 » [désactivé] @ 283,1120
+icône ↓ « 下へ移動 » [désactivé] @ 444,1120
+icône (deux feuilles) « 複製 » @ 80,1192
+icône + « 後ろに挿入 » @ 231,1192
+icône (poubelle) « 外す » @ 381,1192
+bouton (curseurs) « 鳴っているもの » › [coupé] @ 294,1260

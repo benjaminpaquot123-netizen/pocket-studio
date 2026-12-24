@@ -1,0 +1,68 @@
+Écran 6 (1920x1200)
+icône (dossier ouvert) « Reggaeton » @ 708,42
+bouton « Simple » @ 1459,42
+icône ↶ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ■ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône « Couplet mesure 5/84 » ▾ @ 239,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+titre « LE MORCEAU » @ 287,207
+bouton « ? » @ 378,207
+texte « Touche une partie pour régler sa longueur ; ▶ la joue juste après celle en cours. » @ 419,268
+texte « Plan : Intro → Couplet → Pré-refrain → Refrain → Post-refrain → Couplet → Pré-refrain → Refrain → Pont → Refrain → Fin » @ 419,352
+texte « 84 mesures · 3:30 » @ 419,421
+bouton « Accords du morceau A · Intro, E · Pré-refrain, G · Post-refrain, I · Fin Si m  Sol  Si m  Si m B · Couplet, C · Refrain, F · Refrain 2, D · Pont, H · Refrain 3 Si m  Sol  Si m  Si m  Si m  Sol  Si m  Si m Touche pour changer les accords de tout le morceau. » @ 419,635
+icône ▶ @ 211,845
+texte « A · Intro 4 mes. » @ 317,845
+icône − [désactivé] @ 423,845
+icône + @ 555,845
+icône ⋮ @ 627,845
+texte « × 1 » @ 489,845
+icône ▶ @ 211,941
+texte « B · Couplet 8 mes.  ·  joue » @ 455,941
+icône − [désactivé] @ 423,1019
+texte « × 1 » @ 489,995
+icône + @ 555,1019
+icône ⋮ @ 627,1019
+icône ▶ [coupé] @ 211,1103
+texte « E · Pré-refrain 4 mes.  ·  ensuite » [coupé] @ 455,1103
+titre « MES PISTES » @ 815,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 973,261
+bouton « Batterie Changer le son » › @ 898,342
+bouton ▶ @ 1107,342
+icône (curseurs) @ 1182,342
+bouton « Stabs Changer le son » › @ 898,452
+bouton ▶ @ 1107,452
+icône (curseurs) @ 1182,452
+bouton « Lead Changer le son » › @ 898,562
+bouton ▶ @ 1107,562
+icône (curseurs) @ 1182,562
+bouton « Contre-chant Changer le son » › @ 898,672
+bouton ▶ @ 1107,672
+icône (curseurs) @ 1182,672
+bouton « Doublure Changer le son » › @ 898,782
+bouton ▶ @ 1107,782
+icône (curseurs) @ 1182,782
+bouton « Texture Changer le son » › @ 898,892
+bouton ▶ @ 1107,892
+icône (curseurs) @ 1182,892
+bouton « Souffle montant Changer le son » › @ 898,1002
+bouton ▶ @ 1107,1002
+icône (curseurs) @ 1182,1002
+bouton « Boucle Ouvrir la piste » › [coupé] @ 898,1105
+bouton ▶ [coupé] @ 1107,1108
+icône (curseurs) @ 1182,1111
+bouton (boussole) « Guide » ⌄ [état « ouvert »] @ 1590,180
+texte « Le Guide lit ton morceau… » @ 1427,240
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

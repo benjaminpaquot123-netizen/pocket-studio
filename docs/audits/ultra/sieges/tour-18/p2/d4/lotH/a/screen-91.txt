@@ -1,0 +1,7 @@
+Écran 91 (1920x1200)
+texte « Si m » @ 588,720
+texte « Ré » @ 588,792
+texte « Mi m » @ 588,864
+texte « Fa♯ m » @ 588,936
+texte « Sol » @ 588,1008
+texte « La » @ 588,1080

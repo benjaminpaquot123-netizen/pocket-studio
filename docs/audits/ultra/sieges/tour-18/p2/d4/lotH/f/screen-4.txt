@@ -1,0 +1,12 @@
+Écran 4 (1035x1243)
+texte « Make me a song » @ 168,36
+icône ✕ @ 993,54
+texte « Step 1: choose a style » @ 155,78
+bouton « Change » @ 480,132
+texte « This song will be in Pro mode. » @ 204,132
+texte « Choose a style: I'll set up the drums, then the song's parts. You can change everything later. Tap a card to read about it, ▶ to hear it. » @ 517,707
+bouton (éclair) « Techno 10 styles » ⌄ [état « closed »] @ 517,808
+bouton (disque) « House 9 styles » ⌄ [état « closed »] @ 517,904
+bouton (enceinte) « Bass music 7 styles » ⌄ [état « closed »] @ 517,1000
+bouton (micro) « Hip-hop 7 styles » ⌄ [état « closed »] @ 517,1096
+bouton ♪ « Other 4 styles » ⌄ [état « closed »] @ 517,1192

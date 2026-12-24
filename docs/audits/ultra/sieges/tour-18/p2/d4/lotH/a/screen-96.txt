@@ -1,0 +1,50 @@
+Écran 96 (1920x1200)
+dessin @ 960,36
+bouton « Appliquer à tout le morceau » @ 877,105
+bouton « Annuler » @ 1339,105
+texte « Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant. » @ 960,181
+texte « Progression pour tout le morceau » @ 672,238
+bouton « i–v–VI–iv  ·  Si m Fa♯ m Sol Mi m » @ 690,304
+bouton « VI–iv–i–v  ·  Sol Mi m Si m Fa♯ m » @ 1071,304
+bouton « iv–v–i–i  ·  Mi m Fa♯ m Si m Si m » @ 688,385
+bouton « i–VI–III–VII  ·  Si m Sol Ré La » @ 1045,385
+bouton « i–iv–v–i  ·  Si m Mi m Fa♯ m Si m » @ 688,466
+texte « Partie par partie (une case = une mesure) » @ 712,532
+texte « A · Intro » @ 544,577
+bouton « Si m » @ 546,634
+bouton « Sol » @ 636,634
+bouton « Ré » @ 726,634
+bouton « La » @ 816,634
+texte « B · Couplet » @ 560,700
+bouton « Si m » @ 546,757
+bouton « Sol » @ 636,757
+bouton « Ré » @ 726,757
+bouton « La » @ 816,757
+bouton « Si m » @ 906,757
+bouton « Sol » @ 996,757
+bouton « Ré » @ 1086,757
+bouton « La » @ 1176,757
+texte « E · Pré-refrain » @ 575,823
+bouton « Si m » @ 546,880
+bouton « Sol » @ 636,880
+bouton « Ré » @ 726,880
+bouton « La » @ 816,880
+texte « C · Refrain » @ 558,946
+bouton « Sol » @ 546,1003
+bouton « La » @ 636,1003
+bouton « Ré » @ 726,1003
+bouton « La » @ 816,1003
+bouton « Si m » @ 906,1003
+bouton « Sol » @ 996,1003
+bouton « Ré » @ 1086,1003
+bouton « La » @ 1176,1003
+texte « R · Refrain 5 » @ 566,1069
+bouton « Sol » @ 546,1126
+bouton « La » @ 636,1126
+bouton « Ré » @ 726,1126
+bouton « La » @ 816,1126
+bouton « Si m » @ 906,1126
+bouton « Sol » @ 996,1126
+bouton « Ré » @ 1086,1126
+bouton « La » @ 1176,1126
+texte « S · Refrain à fond » [coupé] @ 592,1188

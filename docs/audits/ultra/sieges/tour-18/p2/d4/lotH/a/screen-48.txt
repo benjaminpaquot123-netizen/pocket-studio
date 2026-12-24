@@ -1,0 +1,21 @@
+Écran 48 (1920x1200)
+texte « Nommer la partie S » @ 741,333
+texte « Quel moment du morceau est-ce ? » @ 747,396
+bouton « Intro » @ 624,459
+bouton « Couplet » @ 746,459
+bouton « Pré-refrain » @ 900,459
+bouton « Refrain » @ 1051,459
+bouton « Post-refrain » @ 1208,459
+bouton « Pont » @ 624,531
+bouton « Groove » @ 743,531
+bouton « Montée » @ 877,531
+bouton « Faux drop » @ 1024,531
+bouton « Break » @ 1163,531
+bouton « Drop » @ 1275,531
+bouton « Fin » @ 616,603
+bouton « Fill » @ 706,603
+champ « Ou un autre nom 9/20 » contenu « Refrain 6 » @ 960,716
+icône ✕ @ 1308,707
+texte « Sans nom » @ 1035,854
+texte « Annuler » @ 1164,854
+texte « Valider » @ 1289,854

@@ -1,0 +1,72 @@
+Écran 44 (1035x1243)
+icône (dossier ouvert) ✓ « Liquid DnB » @ 153,42
+bouton « Pro » @ 335,42
+bouton « I · Drop 2 » ▾ @ 465,42
+icône ↶ @ 592,42
+icône ↷ [désactivé] @ 664,42
+icône ● @ 736,42
+bouton ▶ « this part » @ 813,42
+bouton ■ « the song » @ 910,42
+icône (trois points reliés) @ 990,42
+bouton « 174  BPM » @ 83,123
+icône « Break bar 82/216 » ▾ @ 266,123
+bouton (flèches en boucle) « Loop » [état « off »] @ 878,123
+bouton « ? » @ 990,123
+onglet « Vocals Microphone » [coupé] @ 90,204
+onglet « Remix Split » @ 236,204
+bouton « Bass Round » @ 376,204
+bouton « FM vibraphone » @ 572,204
+bouton « Lead Pluck » ⋮ @ 781,204
+icône ♪ « Sound » @ 940,205
+image ← @ 10,205
+image → @ 1024,205
+texte « Part: I · Drop 2 » @ 116,273
+texte « The song is playing: tap the grid and this part stays under your fingers, looping. » @ 492,312
+icône (poubelle et traits) «  Clear » @ 944,390
+bouton « Keyboard » @ 108,390
+bouton « Notes » [sélectionné] @ 272,390
+texte « Set the track's sound ↓ » @ 197,477
+bouton ● «  Record my melody » @ 225,570
+icône (chronomètre) «  1 » @ 488,570
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 752,570
+bouton « ? » @ 994,570
+bouton « ✏ Draw » [sélectionné] @ 120,687
+bouton « ⬚ Select » @ 290,687
+bouton « See all » @ 451,687
+texte « − » @ 657,687
+texte « + » @ 822,687
+texte «   Zoom » @ 572,687
+texte « 100% » @ 740,687
+texte « − » @ 155,768
+texte « + » @ 368,768
+texte « Loop » @ 72,768
+icône « 8 bars » ▾ @ 262,768
+texte «   Note » @ 457,768
+bouton « 1/16 » @ 554,768
+bouton « 1/8 » [sélectionné] @ 660,768
+bouton « 1/4 » @ 761,768
+bouton « 1/2 » @ 861,768
+texte «   Grid » @ 75,843
+bouton « 1/8 » @ 162,843
+bouton « 1/16 » [sélectionné] @ 268,843
+bouton « 1/16 t » @ 389,843
+bouton « 1/32 » @ 512,843
+texte « In time 50% » @ 498,924
+texte « 100% » @ 658,924
+texte « Clear » @ 821,924
+bouton « Chords » @ 116,924
+bouton « Ghost bass » @ 294,924
+bouton « ? » @ 740,924
+texte « bar » [coupé] @ 84,980
+bouton « 1 » [coupé] @ 486,980
+bouton « 2 » [coupé] @ 920,980
+bouton (boussole) « Guide  · The kick: sound, pattern, where it plays 32 % » ⌃ [état « folded »] @ 517,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sounds » [sélectionné] @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « More » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

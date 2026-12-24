@@ -1,0 +1,27 @@
+Écran 77 (1920x1200)
+dessin @ 960,36
+texte « Joue dans 23 parties sur 23. » @ 670,85
+bouton « 1 Intro » [allumé, sélectionné] @ 570,153
+bouton « 2 Couplet » [allumé, sélectionné] @ 660,153
+bouton « 3 Pré-refrain » [allumé, sélectionné] @ 750,153
+bouton « 4 Refrain » [allumé, sélectionné] @ 840,153
+bouton « 5 Refrain 5 » [allumé, sélectionné] @ 930,153
+bouton « 6 Refrain à fond » [allumé, sélectionné] @ 1020,153
+bouton « 7 Refrain » [allumé, sélectionné] @ 1110,153
+bouton « 8 Refrain 2 » [allumé, sélectionné] @ 1200,153
+bouton « 9 Refrain 2 » [allumé, sélectionné] @ 1290,153
+bouton « 10 Post-refrain » [coupé, allumé, sélectionné] @ 1365,153
+texte « → 14 autres » @ 1336,220
+texte « Le style conseille : Kick sur chaque temps : le socle régulier qui fait danser. » @ 870,259
+titre « QUEL EFFET ET COMBIEN » @ 682,357
+texte « Aucun effet : le son passe tel quel. » @ 698,402
+texte « Envois : réverbe 0 %, écho 0 % » @ 684,444
+bouton « Régler les effets » @ 647,507
+titre « COMBIEN DE FOIS » @ 645,627
+texte « Une seule chaîne pour tout le morceau. » @ 722,672
+texte « Aucune courbe ne la fait bouger. » @ 676,712
+titre « AILLEURS ? » @ 610,810
+texte « ↗ Réutiliser ce motif dans une autre partie » @ 960,876
+texte « ↗ Copier cette chaîne sur… » @ 960,960
+titre « HISTORIQUE » @ 615,1080
+texte « Rien encore : chaque choix fait ici ou par le Guide s'inscrit ici, et se ramène d'un geste. » @ 957,1125

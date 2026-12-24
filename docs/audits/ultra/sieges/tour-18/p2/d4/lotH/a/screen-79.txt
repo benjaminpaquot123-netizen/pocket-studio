@@ -1,0 +1,103 @@
+Écran 79 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 708,42
+bouton « Simple » @ 1459,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle mesure 2/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+bouton « Accords du morceau A · Intro, E · Pré-refrain, G · Post-refrain, I · Fin Si m  Sol  Ré  La B · Couplet, F · Refrain 2, D · Pont, H · Refrain 3 Si m  Sol  Ré  La  Si m  Sol  Ré  La C · Refrain, R · Refrain 5, S · Refrain à fond Sol  La  Ré  La  Si m  Sol  Ré  La Touche pour changer les accords de tout le morceau. » [coupé] @ 584,162
+icône ▶ @ 211,234
+texte « A · Intro 4 mes. » @ 482,234
+icône − [désactivé] @ 753,234
+icône + @ 885,234
+icône ⋮ @ 957,234
+texte « × 1 » @ 819,234
+icône ▶ @ 211,330
+texte « B · Couplet 8 mes. » @ 482,330
+icône − [désactivé] @ 753,330
+icône + @ 885,330
+icône ⋮ @ 957,330
+texte « × 1 » @ 819,330
+icône ▶ @ 211,426
+texte « E · Pré-refrain 4 mes. » @ 482,426
+icône − [désactivé] @ 753,426
+icône + @ 885,426
+icône ⋮ @ 957,426
+texte « × 1 » @ 819,426
+icône ▶ @ 211,522
+texte « C · Refrain 7 mes.  ·  Cacher les bouts (2) » @ 584,522
+icône ⌃ @ 957,522
+icône ▶ @ 235,618
+texte « Bout 1 · C · Refrain 1 mes.  ·  mélange de pistes d'autres parties » @ 476,618
+icône − [désactivé] @ 717,618
+icône + @ 885,618
+icône ⋮ @ 957,618
+texte « 1 mes. » @ 801,618
+icône ▶ @ 235,714
+texte « Bout 2 · R · Refrain 5 6 mes.  ·  mélange de pistes d'autres parties » @ 476,714
+icône − @ 717,714
+icône + @ 885,714
+icône ⋮ @ 957,714
+texte « 6 mes. » @ 801,714
+icône ▶ @ 211,810
+texte « S · Refrain à fond 6 mes.  ·  mélange de pistes d'autres parties » @ 464,810
+icône − @ 717,810
+icône + @ 885,810
+icône ⋮ @ 957,810
+texte « 6 mes. » @ 801,810
+icône ▶ @ 211,906
+texte « C · Refrain 9 mes.  ·  Voir les bouts (3) » @ 548,906
+icône ⌄ @ 885,906
+icône ⋮ @ 957,906
+icône ▶ @ 211,1002
+texte « G · Post-refrain 4 mes. » @ 482,1002
+icône − [désactivé] @ 753,1002
+icône + @ 885,1002
+icône ⋮ @ 957,1002
+texte « × 1 » @ 819,1002
+icône ▶ [coupé] @ 211,1062
+texte « B · Couplet 8 mes. » [coupé] @ 482,1062
+titre « MES PISTES » @ 1145,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 1392,247
+bouton « Batterie Changer le son » › @ 1319,315
+bouton ▶ « Écouter seule » @ 1692,315
+icône (curseurs) @ 1842,315
+bouton « Stabs Changer le son » › @ 1319,425
+bouton ▶ « Écouter seule » @ 1692,425
+icône (curseurs) @ 1842,425
+bouton « Lead Changer le son » › @ 1319,535
+bouton ▶ « Écouter seule » @ 1692,535
+icône (curseurs) @ 1842,535
+bouton « Contre-chant Changer le son » › @ 1319,645
+bouton ▶ « Écouter seule » @ 1692,645
+icône (curseurs) @ 1842,645
+bouton « Doublure Changer le son » › @ 1319,755
+bouton ▶ « Écouter seule » @ 1692,755
+icône (curseurs) @ 1842,755
+bouton « Texture Changer le son » › @ 1319,865
+bouton ▶ « Écouter seule » @ 1692,865
+icône (curseurs) @ 1842,865
+bouton « Souffle montant Changer le son » › @ 1319,975
+bouton ▶ « Écouter seule » @ 1692,975
+icône (curseurs) @ 1842,975
+bouton › « Boucle Ouvrir la piste » [coupé] @ 1319,1055
+bouton ▶ « Écouter seule » [coupé] @ 1692,1058
+icône (curseurs) [coupé] @ 1842,1061
+bouton (boussole) « Guide  · Le kick (le « boum ») 33 % » ⌃ [état « replié »] @ 960,1104
+image (boussole) @ 639,900
+texte « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » @ 981,900
+bouton « Compris » @ 1224,984
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

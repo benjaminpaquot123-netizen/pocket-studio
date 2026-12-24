@@ -1,0 +1,71 @@
+Écran 24 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 290,55
+bouton « Simple » @ 634,55
+icône ● @ 747,55
+bouton ■ « this part » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « A looping bar 1/1 » [désactivé] @ 326,148
+bouton « ? » @ 841,148
+icône « Part: A » ▾ @ 89,234
+bouton « Kick » @ 125,340
+bouton « Kick 2 » @ 341,340
+bouton « Snare » @ 557,340
+bouton « Snare 2 » @ 774,340
+bouton « Clap » @ 125,420
+bouton « Hi-hat » @ 341,420
+bouton « Open hi-hat » @ 557,420
+bouton « Low tom » @ 774,420
+bouton « Mid tom » @ 125,500
+bouton « High tom » @ 341,500
+bouton « Rim » @ 557,500
+bouton « Cowbell » @ 774,500
+bouton « Cymbal » @ 125,580
+bouton « Shaker » @ 341,580
+bouton « Conga » @ 557,580
+bouton « Zap » @ 774,580
+bouton « Kit: Classic » ▾ @ 148,671
+bouton ● «  Record my pads » @ 464,671
+icône (chronomètre) «  1 » @ 710,671
+icône (horloge et flèche) @ 830,671
+titre « STEPS: HI-HAT » @ 209,811
+bouton « ? » @ 337,811
+bouton « All pads » @ 759,812
+bouton « 1 » [état « hit, strength 100 % »] @ 100,924
+bouton [état « empty »] @ 200,924
+bouton [état « hit, strength 100 % »] @ 300,924
+bouton [état « empty »] @ 400,924
+bouton « 2 » [état « hit, strength 100 % »] @ 500,924
+bouton [état « empty »] @ 600,924
+bouton [état « hit, strength 100 % »] @ 700,924
+bouton [état « empty »] @ 800,924
+bouton « 3 » [état « hit, strength 100 % »] @ 100,1030
+bouton [état « empty »] @ 200,1030
+bouton [état « hit, strength 100 % »] @ 300,1030
+bouton [état « empty »] @ 400,1030
+bouton « 4 » [état « hit, strength 100 % »] @ 500,1030
+bouton [état « empty »] @ 600,1030
+bouton [état « hit, strength 100 % »] @ 700,1030
+bouton [état « empty »] @ 800,1030
+texte « all » @ 140,1142
+texte « 1/2 » @ 238,1142
+texte « 1/4 » @ 336,1142
+texte « ⇠ » @ 505,1142
+texte « ⇢ » @ 603,1142
+texte « Clear » @ 706,1142
+texte « Fill » @ 71,1142
+texte « Shift » @ 426,1142
+icône ↶ « Undo » @ 89,1228
+image ↷ @ 225,1215
+bouton ■ « the song » @ 361,1228
+texte « 120 Tempo » @ 504,1228
+icône ⋮ « More » @ 648,1228
+icône (boussole) « Guide 20 % » [état « folded »] @ 797,1228
+onglet (lignes et note) « My song » @ 84,1353
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 267,1353
+onglet (touches de piano) « Keyboard » @ 450,1353
+onglet (curseurs) « Mix » @ 633,1353
+onglet (trois points reliés) « Share » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Note » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedback mode » @ 278,1470

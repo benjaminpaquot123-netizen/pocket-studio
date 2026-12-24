@@ -1,0 +1,29 @@
+Écran 55 (1920x1200)
+dessin @ 960,36
+texte « Son de : Lead » @ 612,108
+texte « Fermer » @ 1361,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 818,172
+icône ← @ 540,237
+texte « Son court » @ 996,237
+bouton (points épars) (créneaux) « Son court Creux · court » @ 729,333
+icône ☆ @ 906,333
+bouton (points épars) (dents de scie) « Son court futur Brillant · épais » @ 1191,333
+icône ☆ @ 1368,333
+bouton (points épars) (créneaux) « Arpège Creux · court » [sélectionné] @ 729,441
+icône ☆ @ 906,441
+bouton (points épars) (zigzag) « Cloche Doux · court » @ 1191,441
+icône ☆ @ 1368,441
+bouton (dé) « Au hasard » @ 729,537
+bouton ★ « Garder ce son » @ 1191,537
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 799,598
+titre « INSTRUMENTS RÉELS » @ 632,639
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 960,690
+bouton (touches de piano) « Piano à queue Bientôt disponible » @ 729,772
+bouton (touches de piano) « Piano de concert Bientôt disponible » @ 1191,772
+bouton (vagues) « Cordes Bientôt disponible » @ 729,871
+bouton (vagues) « Cordes pizzicato Bientôt disponible » @ 1191,871
+bouton (mégaphone) « Cuivres Bientôt disponible » @ 729,970
+bouton (souffle) « Bois Bientôt disponible » @ 1191,970
+bouton ♪ « Harpe Bientôt disponible » @ 729,1069
+bouton (barres de son) « Basse 808 Elle glisse d'une note à l'autre, rien à télécharger » @ 1191,1075
+texte « Enregistrements : Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domaine public), VS Chamber Orchestra (Versilian Studios, CC0). » @ 960,1163

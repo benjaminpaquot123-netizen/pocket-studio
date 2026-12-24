@@ -1,0 +1,12 @@
+Écran 63 (900x1509)
+texte « Choose your language » @ 314,174
+texte « PHONE LANGUAGE » @ 193,264
+bouton « 🇳🇱 Nederlands Dutch » @ 450,356
+texte « ALL LANGUAGES » @ 180,461
+bouton « 🇩🇪 Deutsch German » @ 450,553
+bouton « 🇬🇧 English » (rond coché) [sélectionné] @ 450,682
+bouton « 🇪🇸 Español Spanish » @ 450,811
+bouton « 🇫🇷 Français French » @ 450,940
+bouton « 🇮🇹 Italiano Italian » @ 450,1069
+bouton « 🇳🇱 Nederlands Dutch » [coupé] @ 450,1188
+texte « Close » @ 773,1319

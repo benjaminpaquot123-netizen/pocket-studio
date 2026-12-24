@@ -1,0 +1,7 @@
+Écran 25 (1920x1200)
+texte « Si m » @ 678,696
+texte « Ré » @ 678,768
+texte « Mi m » @ 678,840
+texte « Fa♯ m » @ 678,912
+texte « Sol » @ 678,984
+texte « La » @ 678,1056

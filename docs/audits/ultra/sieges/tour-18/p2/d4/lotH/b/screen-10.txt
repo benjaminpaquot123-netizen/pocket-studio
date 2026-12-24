@@ -1,0 +1,76 @@
+Écran 10 (588x1278)
+icône ← @ 51,45
+texte « Pad Live » @ 125,45
+bouton ■ @ 245,45
+icône − @ 323,45
+texte « 124 テンポ » @ 385,45
+icône + @ 447,45
+texte « REC » @ 528,45
+bouton « ? » @ 187,45
+onglet « A » @ 51,135
+onglet « B » [sélectionné] @ 108,135
+onglet « C » @ 165,135
+onglet « D » @ 222,135
+bouton (notes sur une pile) « パック… » @ 321,135
+bouton ★ « チャレンジ » @ 507,135
+bouton « ? » @ 416,135
+bouton [allumé] @ 77,259
+dessin « パッドの設定, パッド B1 » @ 37,210
+image (curseurs) @ 37,210
+texte « ループ » @ 95,207
+texte « マイテイク 1 » @ 77,293
+bouton @ 205,259
+texte « + » @ 205,260
+bouton @ 333,259
+texte « + » @ 333,260
+bouton @ 461,259
+texte « + » @ 461,260
+bouton ■ @ 550,259
+bouton @ 77,412
+texte « + » @ 77,413
+bouton @ 205,412
+texte « + » @ 205,413
+bouton @ 333,412
+texte « + » @ 333,413
+bouton @ 461,412
+texte « + » @ 461,413
+bouton @ 77,565
+texte « + » @ 77,566
+bouton @ 205,565
+texte « + » @ 205,566
+bouton @ 333,565
+texte « + » @ 333,566
+bouton @ 461,565
+texte « + » @ 461,566
+bouton @ 77,718
+texte « + » @ 77,719
+bouton @ 205,718
+texte « + » @ 205,719
+bouton @ 333,718
+texte « + » @ 333,719
+bouton @ 461,718
+texte « + » @ 461,719
+icône − @ 177,835
+icône + @ 412,835
+texte « 124 テンポ » @ 294,835
+texte « ライブエフェクト » @ 96,908
+bouton « ? » @ 195,907
+texte « 押し続けて » @ 521,908
+bouton @ 106,986
+texte « フィルター » @ 106,972
+texte « 低 ↔ 高 » @ 106,1002
+bouton @ 294,986
+texte « エコー » @ 294,972
+texte « 抜けぎわに » @ 294,1002
+bouton @ 482,986
+texte « ロール » @ 482,974
+texte « 1/16 » @ 482,1002
+texte « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » @ 294,1073
+bouton ■ « 全部止める » @ 66,1157
+bouton « 演奏を録音 » @ 230,1148
+bouton ⋯ « その他 » @ 486,1148
+bouton « ? » @ 368,1157
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,52 @@
+Écran 78 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 708,42
+bouton « Simple » @ 1459,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle mesure 2/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+icône ← « Retour  · Plus » @ 697,198
+bouton (maison) « Accueil » @ 386,492
+bouton (dossier) « Mes fichiers » @ 697,492
+bouton (micro) « Enregistrer ma voix » @ 1008,492
+bouton (notes sur une pile) « Bibliothèque de sons » @ 386,633
+bouton ★ « Ma bibliothèque » @ 697,633
+bouton (insecte) « Signaler un bug » @ 1008,633
+bouton (? dans un rond) « Aide » @ 386,774
+bouton (roue dentée) « Réglages » @ 697,774
+bouton (interrupteur) « Passer en mode Pro » @ 1008,774
+bouton (dossier ouvert) « Mes projets » @ 386,915
+bouton (disque) « Remix » @ 697,915
+bouton (neuf points) « Live : jouer en direct » @ 1008,915
+bouton (liste cochée) « Recette » @ 386,1056
+bouton (boussole) « Guide  · Le kick (le « boum ») 33 % » ⌄ [état « ouvert »] @ 1590,180
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 1590,258
+texte « Le kick (le « boum ») » @ 1467,303
+texte « Le battement grave que tout le monde suit en tapant du pied. » @ 1590,366
+texte « → » @ 1321,432
+texte « À toi : écoute ce son tout seul, puis décide. » @ 1493,447
+bouton ▶ « Écouter seul » @ 1768,447
+bouton « Garder ce son » @ 1590,534
+texte « Il tient son rôle : on passe au suivant. » @ 1475,589
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 1451,633
+texte « ↗ La fiche de la piste « Kick » » @ 1590,693
+texte « ↗ Autre idée de son » @ 1590,777
+texte « ↗ Où il joue » @ 1590,861
+texte « ↗ Garder ce son dans mes favoris » @ 1590,945
+texte « Le mot : Kick La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » [coupé] @ 1626,1036
+icône ▶ [coupé] @ 1338,1051
+texte « ↓ La suite » @ 1590,1110
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

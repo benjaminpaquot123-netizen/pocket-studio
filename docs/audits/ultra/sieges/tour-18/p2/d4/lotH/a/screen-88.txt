@@ -1,0 +1,79 @@
+Écran 88 (1920x1200)
+dessin @ 960,36
+bouton « Si m » [coupé] @ 546,95
+bouton « Sol » [coupé] @ 636,95
+bouton « Ré » [coupé] @ 726,95
+bouton « La » [coupé] @ 816,95
+texte « B · Couplet » @ 560,149
+bouton « Si m » @ 546,206
+bouton « Sol » @ 636,206
+bouton « Ré » @ 726,206
+bouton « La » @ 816,206
+bouton « Si m » @ 906,206
+bouton « Sol » @ 996,206
+bouton « Ré » @ 1086,206
+bouton « La » @ 1176,206
+texte « E · Pré-refrain » @ 575,272
+bouton « Si m » @ 546,329
+bouton « Sol » @ 636,329
+bouton « Ré » @ 726,329
+bouton « La » @ 816,329
+texte « C · Refrain » @ 558,395
+bouton « Sol » @ 546,452
+bouton « La » @ 636,452
+bouton « Ré » @ 726,452
+bouton « La » @ 816,452
+bouton « Si m » @ 906,452
+bouton « Sol » @ 996,452
+bouton « Ré » @ 1086,452
+bouton « La » @ 1176,452
+texte « R · Refrain 5 » @ 566,518
+bouton « Sol » @ 546,575
+bouton « La » @ 636,575
+bouton « Ré » @ 726,575
+bouton « La » @ 816,575
+bouton « Si m » @ 906,575
+bouton « Sol » @ 996,575
+bouton « Ré » @ 1086,575
+bouton « La » @ 1176,575
+texte « S · Refrain à fond » @ 592,641
+bouton « Sol » @ 546,698
+bouton « La » @ 636,698
+bouton « Ré » @ 726,698
+bouton « La » @ 816,698
+bouton « Si m » @ 906,698
+bouton « Sol » @ 996,698
+bouton « Ré » @ 1086,698
+bouton « La » @ 1176,698
+texte « F · Refrain 2 » @ 565,764
+bouton « Sol » @ 546,821
+bouton « Sol » @ 636,821
+bouton « Ré » @ 726,821
+bouton « La » @ 816,821
+bouton « Si m » @ 906,821
+bouton « Sol » @ 996,821
+bouton « Ré » @ 1086,821
+bouton « La » @ 1176,821
+texte « G · Post-refrain » @ 583,887
+bouton « Si m » @ 546,944
+bouton « Sol » @ 636,944
+bouton « Ré » @ 726,944
+bouton « La » @ 816,944
+texte « D · Pont » @ 544,1010
+bouton « Si m » @ 546,1067
+bouton « Sol » @ 636,1067
+bouton « Ré » @ 726,1067
+bouton « La » @ 816,1067
+bouton « Si m » @ 906,1067
+bouton « Sol » @ 996,1067
+bouton « Ré » @ 1086,1067
+bouton « La » @ 1176,1067
+texte « H · Refrain 3 » @ 567,1133
+bouton « Si m » [coupé] @ 546,1177
+bouton « Sol » [coupé] @ 636,1177
+bouton « Ré » [coupé] @ 726,1177
+bouton « La » [coupé] @ 816,1177
+bouton « Si m » [coupé] @ 906,1177
+bouton « Sol » [coupé] @ 996,1177
+bouton « Ré » [coupé] @ 1086,1177
+bouton « La » [coupé] @ 1176,1177

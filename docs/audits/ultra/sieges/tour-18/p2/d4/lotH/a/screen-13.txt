@@ -1,0 +1,42 @@
+Écran 13 (1920x1200)
+texte « Ce qui joue » @ 627,60
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle. » @ 960,135
+texte « Qui joue où » @ 588,192
+texte « 1. A · Intro : Batterie, Stabs, Lead, Texture » @ 735,237
+texte « 2. B · Couplet : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » @ 878,282
+texte « 3. E · Pré-refrain : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » @ 892,327
+texte « 4. C · Refrain : Batterie, Stabs, Lead, Doublure, Texture, Souffle montant, Boucle » @ 926,372
+texte « 5. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 869,417
+texte « 6. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 870,462
+texte « 7. F · Refrain 2 : Batterie, Stabs, Lead, Contre-chant, Doublure, Texture, Boucle » @ 919,507
+texte « 8. F · Refrain 2 : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 878,552
+texte « 9. G · Post-refrain : Batterie, Stabs, Lead, Doublure, Texture, Boucle » @ 865,597
+texte « 10. B · Couplet : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » @ 882,642
+texte « 11. E · Pré-refrain : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » @ 895,687
+texte « 12. C · Refrain : Batterie, Lead, Texture, Souffle montant, Boucle » @ 846,732
+texte « 13. C · Refrain : Batterie, Lead, Contre-chant, Boucle » @ 790,777
+texte « 14. C · Refrain : Batterie, Lead, Contre-chant, Boucle » @ 790,822
+texte « 15. D · Pont : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » @ 866,867
+texte « 16. D · Pont : Batterie, Stabs, Lead, Boucle » @ 739,912
+texte « 17. C · Refrain : Batterie, Stabs, Lead, Doublure, Texture, Souffle montant, Boucle » @ 929,957
+texte « 18. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » @ 874,1002
+texte « 19. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » [coupé] @ 874,1044
+texte « Fermer » @ 1334,1128

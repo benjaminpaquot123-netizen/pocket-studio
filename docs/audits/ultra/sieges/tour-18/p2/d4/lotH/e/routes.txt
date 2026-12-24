@@ -1,0 +1,18 @@
+welcome
+mode_step
+dialogue:demo_ready
+session/tab_simple_Morceau
+dialogue:projects
+dialogue:new_project
+rhythm/tab_simple_Rythme
+dialogue:sound_chooser
+dialogue:project_opening_p-42585d44
+dialogue:project_name_field
+launch
+tab_simple_Morceau
+dialogue:tempo_sheet
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« मेरा गाना शेयर करो · मेरी-Vlog »
+dialogue:share_bilan
+dialogue:acid_sound_sheet

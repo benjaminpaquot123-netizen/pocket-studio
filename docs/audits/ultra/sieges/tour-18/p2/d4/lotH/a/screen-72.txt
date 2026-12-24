@@ -1,0 +1,23 @@
+Écran 72 (1920x1200)
+texte « Tempo » @ 189,77
+texte « Annuler » @ 1458,87
+texte « Arrêter » @ 1606,87
+texte « Mes projets » @ 737,94
+texte « Partie modifiée » @ 1275,93
+texte « Jouer d'une partie » @ 511,114
+texte « Enregistrer » @ 1512,126
+texte « Jouer le morceau » @ 1643,140
+texte « Plus de choix » @ 1784,189
+texte « Boucler la partie » @ 1871,188
+texte « Tes pistes » @ 823,243
+texte « Parties et pistes » @ 173,272
+texte « Rythme » @ 163,324
+texte « Jouer, enregistrer » @ 220,367
+texte « Volumes » @ 176,454
+texte « Fichier ou vidéo » @ 211,541
+bouton « Masquer les étiquettes » @ 835,1098
+bouton « 🐞 Signaler un bug » @ 1109,1098
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

@@ -1,0 +1,40 @@
+Écran 48 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 290,55
+bouton « Simple » @ 634,55
+icône ● @ 747,55
+bouton ▶ « this part » @ 841,55
+bouton « 120  Tempo » @ 107,148
+icône (flèches en boucle) « B looping bar 1/1 » ▾ @ 344,148
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 707,148
+bouton « ? » @ 841,148
+bouton « ▶ Loop the part » @ 500,250
+texte « Mix » @ 60,250
+texte «  · My project 1 » @ 189,250
+bouton « ? » @ 307,250
+bouton « ? » @ 660,250
+bouton « ↺ Put all back to normal » @ 211,356
+texte « Your turn: raise what should be heard, lower what gets in the way. Tap ▶ to hear a track on its own. » @ 453,474
+bouton « Drums ▸ » [état « closed »] @ 109,596
+curseur [coupé, état « Normal », à 80 %, poignée @ 109,710] @ 109,804
+texte « Acid 303 » @ 281,596
+curseur [coupé, état « Normal », à 80 %, poignée @ 281,710] @ 281,804
+texte « Synth » @ 441,596
+curseur [coupé, état « −7 », à 53 %, poignée @ 441,793] @ 441,804
+texte « Output » @ 617,596
+curseur [coupé, état « −6 », à 60 %, poignée @ 616,773] @ 616,804
+bouton « ↓ More below » @ 744,1017
+bouton (boussole) « Guide  · Add a bass 35 % » ⌃ [état « folded »] @ 450,1134
+icône ↶ « Undo » @ 116,1228
+image ↷ @ 279,1215
+bouton ▶ « the song » @ 442,1228
+texte « 120 Tempo » @ 612,1228
+icône ⋮ « More » @ 783,1228
+onglet (lignes et note) « My song » @ 84,1353
+onglet (quatre carrés) « Rhythm » @ 267,1353
+onglet (touches de piano) « Keyboard » @ 450,1353
+onglet (curseurs) « Mix » [sélectionné] @ 633,1353
+onglet (trois points reliés) « Share » @ 816,1353
+texte « ●  REC » @ 602,1470
+texte « ✎  Note » @ 727,1470
+texte « ⋯ » @ 837,1470
+texte « Feedback mode » @ 278,1470

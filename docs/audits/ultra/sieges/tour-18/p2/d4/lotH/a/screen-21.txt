@@ -1,0 +1,85 @@
+Écran 21 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 708,42
+bouton « Simple » @ 1459,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Couplet en boucle mesure 3/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+titre « LE MORCEAU » @ 287,207
+bouton « ? » @ 378,207
+texte « Touche une partie pour régler sa longueur ; ▶ écoute le morceau à partir d'elle. » @ 419,268
+texte « Plan : Intro → Couplet → Pré-refrain → Refrain → Post-refrain → Couplet → Pré-refrain → Refrain → Pont → Refrain → Fin » @ 419,352
+texte « 84 mesures · 3:30 » @ 419,421
+bouton « Accords du morceau A · Intro, E · Pré-refrain, G · Post-refrain, I · Fin Si m  Sol  Ré  La B · Couplet, C · Refrain, F · Refrain 2, D · Pont, H · Refrain 3 Si m  Sol  Ré  La  Si m  Sol  Ré  La Touche pour changer les accords de tout le morceau. » @ 419,635
+icône ▶ @ 211,845
+texte « A · Intro 4 mes. » @ 317,845
+icône − [désactivé] @ 423,845
+icône + @ 555,845
+icône ⋮ @ 627,845
+texte « × 1 » @ 489,845
+icône ▶ @ 211,941
+texte « B · Couplet 8 mes. » @ 455,941
+icône − [désactivé] @ 423,1019
+texte « × 1 » @ 489,995
+icône + @ 555,1019
+icône ⋮ @ 627,1019
+icône ▶ [coupé] @ 211,1103
+texte « E · Pré-refrain 4 mes. » [coupé] @ 455,1103
+titre « MES PISTES » @ 815,204
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 973,261
+bouton « Batterie Changer le son » › @ 898,342
+bouton ▶ @ 1107,342
+icône (curseurs) @ 1182,342
+bouton « Stabs Changer le son » › @ 898,452
+bouton ▶ @ 1107,452
+icône (curseurs) @ 1182,452
+bouton « Lead Changer le son » › @ 898,562
+bouton ▶ @ 1107,562
+icône (curseurs) @ 1182,562
+bouton « Contre-chant Changer le son » › @ 898,672
+bouton ▶ @ 1107,672
+icône (curseurs) @ 1182,672
+bouton « Doublure Changer le son » › @ 898,782
+bouton ▶ @ 1107,782
+icône (curseurs) @ 1182,782
+bouton « Texture Changer le son » › @ 898,892
+bouton ▶ @ 1107,892
+icône (curseurs) @ 1182,892
+bouton « Souffle montant Changer le son » › @ 898,1002
+bouton ▶ @ 1107,1002
+icône (curseurs) @ 1182,1002
+bouton « Boucle Ouvrir la piste » › [coupé] @ 898,1105
+bouton ▶ [coupé] @ 1107,1108
+icône (curseurs) @ 1182,1111
+bouton (boussole) « Guide  · Change un son 31 % » ⌄ [état « ouvert »] @ 1590,180
+texte « POUR COMMENCER » @ 1590,258
+texte « Change un son » @ 1422,303
+texte « Fais-le tien : un autre son pour la mélodie ou pour la batterie. » @ 1590,366
+texte « → » @ 1321,432
+texte « À toi : touche « Le son de la mélodie ». » @ 1563,429
+bouton « ↗ Le son de la mélodie » @ 1590,501
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 1451,570
+texte « ↗ Une autre batterie » @ 1590,630
+texte « Le mot : Mélodie La mélodie principale, celle qu'on retient et qu'on chante. Elle passe devant tout le reste. » @ 1626,729
+icône ▶ @ 1338,729
+bouton « Plus tard » @ 1366,834
+bouton « Sauter » @ 1491,834
+bouton « En savoir plus » @ 1643,834
+bouton « Ne plus proposer » @ 1408,909
+icône « Où on en est 19 à décider » ⌄ @ 1590,1014
+texte « LE PLAN » [coupé] @ 1319,1072
+texte « ↓ La suite » @ 1590,1110
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

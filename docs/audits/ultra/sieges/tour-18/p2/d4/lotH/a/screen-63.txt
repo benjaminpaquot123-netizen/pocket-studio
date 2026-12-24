@@ -1,0 +1,88 @@
+Écran 63 (1920x1200)
+icône (dossier ouvert) ✓ « Reggaeton Sauvegardé » @ 622,42
+bouton « Simple » @ 1286,42
+bouton « B · Couplet » ▾ @ 1424,42
+icône ↶ @ 1547,42
+icône ● @ 1619,42
+bouton ■ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône ⋮ @ 1875,42
+bouton « 96  Tempo » @ 75,114
+icône (flèches en boucle) « Couplet en boucle mesure 1/8 » ▾ @ 284,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mon morceau » @ 66,193
+onglet (quatre carrés) « Rythme » @ 60,280
+onglet (touches de piano) « Clavier » [sélectionné] @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Partager » @ 60,541
+bouton « Stabs Stab 1 · Sélection Reggaeton et afro » @ 265,183
+bouton « Lead Cloche » ⋮ @ 469,183
+icône ♪ « Son » @ 605,183
+bouton « Contre-chant Son court » @ 755,183
+bouton « Doublure Sample » @ 922,183
+bouton « Texture Souffle » @ 1060,183
+bouton « Souffle montant Synthé » @ 1233,183
+bouton + «  Piste » @ 1423,183
+image (flèches en boucle) @ 163,243
+texte « Partie : B · Couplet » @ 279,243
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 589,271
+icône − @ 1709,339
+icône + @ 1872,339
+texte « Octave 3 » @ 1790,339
+bouton « Clavier » [sélectionné] @ 205,339
+bouton « Notes » @ 330,339
+icône (poubelle et traits) «  Vider » @ 456,339
+bouton « 3 octaves » [sélectionné] @ 601,339
+bouton « 1 octave » @ 750,339
+bouton « Gamme » @ 889,339
+bouton « Accords » @ 1378,339
+bouton « Pads d'accords » @ 1559,339
+texte « Le son de la piste (le même pour toutes ses notes) » @ 379,403
+titre « LE SON » @ 230,474
+texte « Cloche » @ 209,522
+bouton « Changer le son » @ 1026,588
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 174,937
+bouton @ 204,862
+bouton @ 233,937
+dessin « Ré♯ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 263,862
+bouton @ 292,937
+dessin « Fa 3 » [désactivé, état « Hors de la gamme du morceau »] @ 351,937
+bouton @ 381,862
+bouton @ 410,937
+dessin « Sol♯ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 441,862
+bouton @ 469,937
+dessin « La♯ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 500,862
+bouton @ 528,937
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 587,937
+bouton @ 618,862
+bouton @ 646,937
+dessin « Ré♯ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 677,862
+bouton @ 705,937
+dessin « Fa 4 » [désactivé, état « Hors de la gamme du morceau »] @ 764,937
+bouton @ 795,862
+bouton @ 823,937
+dessin « Sol♯ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 854,862
+bouton @ 882,937
+dessin « La♯ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 913,862
+bouton @ 941,937
+texte « Do » [désactivé, état « Hors de la gamme du morceau »] @ 1000,937
+bouton @ 1032,862
+bouton @ 1059,937
+dessin « Ré♯ 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1091,862
+bouton @ 1118,937
+dessin « Fa 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1177,937
+bouton @ 1209,862
+bouton @ 1236,937
+dessin « Sol♯ 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1268,862
+bouton @ 1295,937
+dessin « La♯ 5 » [désactivé, état « Hors de la gamme du morceau »] @ 1327,862
+bouton @ 1354,937
+bouton ● «  Enregistrer ma mélodie » @ 1533,937
+icône (chronomètre) «  1 » @ 1724,937
+icône (horloge et flèche) [désactivé] @ 1816,937
+bouton « ? » @ 1886,937
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

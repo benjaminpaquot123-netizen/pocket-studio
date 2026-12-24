@@ -1,0 +1,316 @@
+#0 SIEGE lang=hi device=phone font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=433.3 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE c50adcef31 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 792
+#1 DOIGT welcome_demo « एक डेमो सुनो »
+#2 ROUTE mode_step | MODE simple | EMPREINTE b8f9ad4b5a | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 669
+#2 DOIGT mode_card_simple « सिंपल »
+#3 ROUTE dialogue:demo_ready | MODE simple | EMPREINTE 0a667e0695 | project=p-709b6a3e no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 477 724
+#3 DOIGT demo_play «  सुनो »
+#4 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 9cb6b10921 | project=p-709b6a3e no tuto
+#4 SON Son : le morceau joue (partie « A »).
+#4 > touche 288 1050
+#4 DOIGT thumb_play « रोको »
+#5 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1e7fbc7f5f | project=p-709b6a3e no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 40 42
+#5 DOIGT top_projects « डेमो · Acid house »
+#6 ROUTE dialogue:projects | MODE simple | EMPREINTE 835cfe4f69 | project=p-709b6a3e no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT TARGET « ऐप का पहला रिदम, जिसे कभी छुआ नहीं गया, ट्रैश में है (30 दिन)। » 305 x 18 dp (touch 305 x 48)
+#6 > touche 294 243
+#6 DOIGT project_new «   नया गाना: स्टाइल, डेमो या खाली »
+#7 ROUTE dialogue:new_project | MODE simple | EMPREINTE 34ea620ea6 | project=p-709b6a3e no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 294 1105
+#7 DOIGT start_others « शुरू करने के दूसरे तरीके »
+#8 ROUTE dialogue:new_project | MODE simple | EMPREINTE d002572ff7 | project=p-709b6a3e no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 464 1212
+#8 DOIGT scroll_hint « ↓ नीचे और है »
+#9 ROUTE dialogue:new_project | MODE simple | EMPREINTE 4d82ceabfa | project=p-709b6a3e no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 464 1212
+#9 DOIGT scroll_hint « ↓ नीचे और है »
+#10 ROUTE dialogue:new_project | MODE simple | EMPREINTE 523c5d7b9a | project=p-709b6a3e no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 69 960
+#10 DOIGT demo_play_2
+#11 ROUTE dialogue:new_project | MODE simple | EMPREINTE c10e5fba71 | project=p-709b6a3e no tuto
+#11 SON Son : un son de la bibliothèque joue (écoute).
+#11 > touche 69 834
+#11 DOIGT demo_play_1
+#12 ROUTE dialogue:new_project | MODE simple | EMPREINTE 4c84077b09 | project=p-709b6a3e no tuto
+#12 SON Son : un son de la bibliothèque joue (écoute).
+#12 > touche 330 834
+#12 DOIGT starter_demo_1 « G माइनर में Funk »
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE e793cb1c5e | project=p-42585d44 no tuto
+#13 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#13 > touche 258 1050
+#13 DOIGT thumb_play « गाना बजाओ »
+#14 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 97e6953cf7 | project=p-42585d44 no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 > touche 54 1140
+#14 DOIGT tab_simple_Morceau « मेरा गाना »
+#15 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE cfe43407fc | project=p-42585d44 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > touche 288 1050
+#15 DOIGT thumb_play « रोको »
+#16 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE eecfb0f8b0 | project=p-42585d44 no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 295 893
+#16 DOIGT add_part_new_copy « + नया पार्ट (A की कॉपी) »
+#17 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bf4722b5dc | project=p-42585d44 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 288 1050
+#17 DOIGT thumb_play « गाना बजाओ »
+#18 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE b1d8c32a5b | project=p-42585d44 no tuto
+#18 SON Son : le morceau joue (partie « A »).
+#18 > glisse 200 380 200 850
+#18 DOIGT rien (texte « लंबाई बदलने के लिए किसी पार्ट पर टैप करो »)
+#19 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8454bc97ca | project=p-42585d44 no tuto
+#19 SON Son : le morceau joue (partie « A »).
+#19 > touche 168 586
+#19 DOIGT simple_track_inst:0 « सिंथ »
+#20 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 0d80cf876d | project=p-42585d44 no tuto
+#20 SON Son : le morceau joue (partie « A »).
+#20 LAYOUT OVERLAP « इसका साउंड: सिंथ » over the touchable « पैनल बंद करें » (161 x 31 dp)
+#20 LAYOUT OVERLAP « बंद करो » over the touchable « पैनल बंद करें » (41 x 20 dp)
+#20 LAYOUT OVERLAP « एक साउंड पर टैप करो: ये पूरे गाने में इस ट्रैक का साउंड बदल देगा। » over the touchable « पैनल बंद करें » (300 x 18 dp)
+#20 LAYOUT OVERLAP « Keys » over the touchable « पैनल बंद करें » (38 x 24 dp)
+#20 LAYOUT OVERLAP « ऑर्गन » over the touchable « पैनल बंद करें » (33 x 20 dp)
+#20 LAYOUT OVERLAP « खोखला · लंबा खिंचा » over the touchable « पैनल बंद करें » (94 x 16 dp)
+#20 LAYOUT OVERLAP « इलेक्ट्रिक पियानो » over the touchable « पैनल बंद करें » (91 x 20 dp)
+#20 LAYOUT OVERLAP « सॉफ़्ट · लंबा खिंचा » over the touchable « पैनल बंद करें » (84 x 16 dp)
+#20 LAYOUT OVERLAP « रैंडम » over the touchable « पैनल बंद करें » (25 x 20 dp)
+#20 LAYOUT OVERLAP « ये साउंड रखो » over the touchable « पैनल बंद करें » (71 x 20 dp)
+#20 LAYOUT OVERLAP « “ये साउंड रखो” इसे तुम्हारे फ़ेवरेट में रख देता है, तुम्हारे सारे प्रोजेक्ट्स के लिए। » over the touchable « पैनल बंद करें » (353 x 18 dp)
+#20 LAYOUT OVERLAP « असली इंस्ट्रूमेंट्स » over the touchable « पैनल बंद करें » (76 x 16 dp)
+#20 LAYOUT OVERLAP « नोट-दर-नोट रिकॉर्ड किए गए। एक बार डाउनलोड करो (Wi-Fi बेहतर है); तब तक ट्रैक सिंथ साउंड बजाता है। » over the touchable « पैनल बंद करें » (352 x 36 dp)
+#20 LAYOUT OVERLAP « ग्रैंड पियानो » over the touchable « पैनल बंद करें » (59 x 20 dp)
+#20 LAYOUT OVERLAP « जल्द आ रहा है » over the touchable « पैनल बंद करें » (67 x 16 dp)
+#20 LAYOUT OVERLAP « कॉन्सर्ट पियानो » over the touchable « पैनल बंद करें » (79 x 20 dp)
+#20 LAYOUT OVERLAP « स्ट्रिंग्स » over the touchable « पैनल बंद करें » (33 x 20 dp)
+#20 LAYOUT OVERLAP « Pizzicato स्ट्रिंग्स » over the touchable « पैनल बंद करें » (99 x 20 dp)
+#20 LAYOUT OVERLAP « ब्रास » over the touchable « पैनल बंद करें » (23 x 20 dp)
+#20 LAYOUT OVERLAP « Woodwinds » over the touchable « पैनल बंद करें » (81 x 17 dp)
+#20 LAYOUT OVERLAP « जल्द आ रहा है » over the touchable « पैनल बंद करें » (67 x 6 dp)
+#20 LAYOUT CONTRAST « खोखला · लंबा खिंचा » 4.09:1 (needs 4.5:1, 12 sp)
+#20 > touche 250 441
+#20 DOIGT synth_sounds_31 « इलेक्ट्रिक पियानो »
+#21 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 87c4bd213c | project=p-42585d44 no tuto
+#21 SON Son : le morceau joue (partie « A »).
+#21 LAYOUT OVERLAP « डेमो · G माइनर में Funk » over « नई आवाज़: इलेक्ट्रिक पियानो » (146 x 12 dp)
+#21 LAYOUT OVERLAP « सेव हो गया » over « नई आवाज़: इलेक्ट्रिक पियानो » (55 x 8 dp)
+#21 LAYOUT OVERLAP « डेमो · G माइनर में Funk » over the touchable « बंद करो » (153 x 22 dp)
+#21 LAYOUT OVERLAP « सेव हो गया » over the touchable « बंद करो » (55 x 18 dp)
+#21 LAYOUT OVERLAP « सिंपल » over the touchable « बंद करो » (34 x 20 dp)
+#21 LAYOUT OVERLAP « यह पार्ट » over the touchable « बंद करो » (20 x 15 dp)
+#21 LAYOUT OVERLAP « पूर्ववत करो » over the touchable « यह पार्ट बजाओ यह पार्ट बजाओ » (25 x 20 dp)
+#21 LAYOUT CONTRAST « सेव हो गया » 3.18:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST « पूर्ववत करो » 3.63:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT LABEL « done_bar » touchable without text nor description
+#21 > touche 196 42
+#21 DOIGT top_projects « डेमो · G माइनर में Funk »
+#22 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 875b20a942 | project=p-42585d44 no tuto
+#22 SON Son : le morceau joue (partie « B »).
+#22 > touche 196 30
+#22 DOIGT top_projects « डेमो · G माइनर में Funk »
+#23 ROUTE dialogue:projects | MODE simple | EMPREINTE 62fe3cc116 | project=p-42585d44 no tuto
+#23 SON Son : le morceau joue (partie « B »).
+#23 > touche 534 578
+#23 DOIGT project_menu_p-42585d44
+#24 ROUTE dialogue:project_opening_p-42585d44 | MODE simple | EMPREINTE 70992421cc | project=p-42585d44 no tuto
+#24 SON Son : le morceau joue (partie « B »).
+#24 > touche 441 662
+#24 DOIGT #10534 « नाम बदलो »
+#24 DIALOGUE 0.4 s
+#25 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE 646cf29c1b | project=p-42585d44 no tuto
+#25 SON Son : le morceau joue (partie « B »).
+#25 > touche 468 612
+#25 DOIGT name_clear
+#25 DIALOGUE 0.2 s
+#26 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE d74c856c3e | project=p-42585d44 no tuto
+#26 SON Son : le morceau joue (partie « B »).
+#26 > ecris मेरी Vlog धुन
+#26 DIALOGUE 0.2 s
+#27 ROUTE dialogue:project_name_field | MODE simple | EMPREINTE cdde2289e0 | project=p-42585d44 no tuto
+#27 SON Son : le morceau joue (partie « B »).
+#27 > touche 460 759
+#27 DOIGT project_rename_ok « OK »
+#27 DIALOGUE 0.2 s
+#28 ROUTE dialogue:projects | MODE simple | EMPREINTE 0457b28ebd | project=p-42585d44 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 294 710
+#28 DOIGT project_p-709b6a3e « डेमो · Acid house »
+#28 DIALOGUE 0.4 s
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1e7fbc7f5f | project=p-709b6a3e no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 40 42
+#29 DOIGT top_projects « डेमो · Acid house »
+#30 ROUTE dialogue:projects | MODE simple | EMPREINTE 76cff3f2db | project=p-709b6a3e no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 73 54
+#30 DOIGT projects_back «  होम »
+#31 ROUTE launch | MODE simple | EMPREINTE 66de62c21c | project=p-709b6a3e no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 294 299
+#31 DOIGT launch_continue « आगे बढ़ो »
+#32 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1e7fbc7f5f | project=p-709b6a3e no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 40 42
+#32 DOIGT top_projects « डेमो · Acid house »
+#33 ROUTE dialogue:projects | MODE simple | EMPREINTE 76cff3f2db | project=p-709b6a3e no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 294 535
+#33 DOIGT project_p-42585d44 « मेरी Vlog धुन »
+#34 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a320b3ac72 | project=p-42585d44 no tuto
+#34 SON Son : rien ne joue.
+#34 > appui-long 160 30
+#34 DOIGT top_projects « मेरी Vlog धुन »
+#34 DIALOGUE 0.3 s
+#35 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3ced74b7f0 | project=p-42585d44 no tuto
+#35 SON Son : rien ne joue.
+#35 > ecris मेरी Vlog धुन 2
+#35 DIALOGUE 0.2 s
+#36 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b8a5a48b99 | project=p-42585d44 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 529 877
+#36 DOIGT rename_project_ok « OK »
+#36 DIALOGUE 0.2 s
+#37 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d9704f9af7 | project=p-42585d44 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 67 126
+#37 DOIGT top_tempo « टेम्पो: 111 थाप प्रति मिनट »
+#38 ROUTE dialogue:tempo_sheet | MODE simple | EMPREINTE 9a22be9ecb | project=p-42585d44 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT OVERLAP « टेम्पो » over the touchable « पैनल बंद करें » (39 x 31 dp)
+#38 LAYOUT OVERLAP « ? » over the touchable « पैनल बंद करें » (7 x 15 dp)
+#38 LAYOUT OVERLAP « 111 » over the touchable « पैनल बंद करें » (86 x 53 dp)
+#38 LAYOUT OVERLAP «  BPM » over the touchable « पैनल बंद करें » (39 x 24 dp)
+#38 LAYOUT OVERLAP « 40 और 300 के बीच » over the touchable « पैनल बंद करें » (111 x 20 dp)
+#38 LAYOUT OVERLAP « 70 » over the touchable « पैनल बंद करें » (21 x 19 dp)
+#38 LAYOUT OVERLAP « 90 » over the touchable « पैनल बंद करें » (21 x 19 dp)
+#38 LAYOUT OVERLAP « 120 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#38 LAYOUT OVERLAP « 140 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#38 LAYOUT OVERLAP « 174 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#38 LAYOUT OVERLAP « ½ » over the touchable « पैनल बंद करें » (14 x 24 dp)
+#38 LAYOUT OVERLAP « ×2 » over the touchable « पैनल बंद करें » (21 x 24 dp)
+#38 LAYOUT OVERLAP « 1 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 2 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 3 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 4 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 5 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 6 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 7 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 8 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 9 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « 0 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#38 LAYOUT OVERLAP « OK » over the touchable « पैनल बंद करें » (33 x 27 dp)
+#38 LAYOUT OVERLAP « बीट पर टैप करो » over the touchable « पैनल बंद करें » (97 x 24 dp)
+#38 LAYOUT OVERLAP « हर बीट पर यहाँ टैप करो: टेम्पो साथ चलेगा। » over the touchable « पैनल बंद करें » (196 x 18 dp)
+#38 > touche 460 678
+#38 DOIGT tempo_preset_174 « 174 »
+#39 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 715323a349 | project=p-42585d44 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 72 1055
+#39 DOIGT thumb_undo « आख़िरी काम वापस लो »
+#40 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c0de438012 | project=p-42585d44 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 534 1140
+#40 DOIGT tab_simple_Envoyer « शेयर करो »
+#41 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 334ddd8f0a | project=p-42585d44 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 294 810
+#41 DOIGT share_go «   शेयर करो »
+#42 ROUTE dialogue:share_progress | MODE simple | EMPREINTE 0f3f996350 | project=p-42585d44 no tuto
+#42 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#42 > attends 5
+#42 PARTAGE मेरी-Vlog-धुन-2-गाना-20261224-060723.m4a
+#43 ROUTE dialogue:« मेरा गाना शेयर करो · मेरी-Vlog » | MODE simple | EMPREINTE 893ae62e34 | project=p-42585d44 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 294 545
+#43 DOIGT vue « WhatsApp »
+#44 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 53b5b74b47 | project=p-42585d44 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 508 790
+#44 DOIGT share_bilan_ok « OK »
+#45 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 695706103d | project=p-42585d44 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 54 1140
+#45 DOIGT tab_simple_Morceau « मेरा गाना »
+#46 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 25b1744d87 | project=p-42585d44 no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 534 1140
+#46 DOIGT tab_simple_Envoyer « शेयर करो »
+#47 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 695706103d | project=p-42585d44 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 482 209
+#47 DOIGT share_more_below « नीचे और है »
+#48 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE a376cc0660 | project=p-42585d44 no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « ? » 2.55:1 (needs 4.5:1, 12 sp)
+#48 > touche 54 1140
+#48 DOIGT tab_simple_Morceau « मेरा गाना »
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 25b1744d87 | project=p-42585d44 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 168 476
+#49 DOIGT simple_track_acid « Acid 303 »
+#50 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 00260ad192 | project=p-42585d44 no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT OVERLAP « इसका साउंड: Acid 303 » over the touchable « पैनल बंद करें » (217 x 31 dp)
+#50 LAYOUT OVERLAP « सॉफ़्ट » over the touchable « पैनल बंद करें » (35 x 24 dp)
+#50 LAYOUT OVERLAP « गोल बेस » over the touchable « पैनल बंद करें » (46 x 20 dp)
+#50 LAYOUT OVERLAP « ब्राइट » over the touchable « पैनल बंद करें » (23 x 16 dp)
+#50 LAYOUT OVERLAP « बुलबुला » over the touchable « पैनल बंद करें » (43 x 20 dp)
+#50 > retour
+#50 RETOUR
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 25b1744d87 | project=p-42585d44 no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 168 476
+#51 DOIGT simple_track_acid « Acid 303 »
+#52 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE 00260ad192 | project=p-42585d44 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 250 1071
+#52 DOIGT acid_sounds_6 « बुलबुला »
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d9704f9af7 | project=p-42585d44 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 168 476
+#53 DOIGT simple_track_acid « Acid 303 »
+#54 ROUTE dialogue:acid_sound_sheet | MODE simple | EMPREINTE bdea7ed459 | project=p-42585d44 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 250 963
+#54 DOIGT acid_sounds_5 « गोल बेस »
+#55 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d9704f9af7 | project=p-42585d44 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 168 586
+#55 DOIGT simple_track_inst:0 « इलेक्ट्रिक पियानो »
+#56 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE ddd27dd508 | project=p-42585d44 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT OVERLAP « इसका साउंड: इलेक्ट्रिक पियानो » over the touchable « पैनल बंद करें » (265 x 31 dp)
+#56 LAYOUT CONTRAST « सॉफ़्ट · लंबा खिंचा » 4.08:1 (needs 4.5:1, 12 sp)
+#56 > touche 250 333
+#56 DOIGT synth_sounds_30 « ऑर्गन »
+#57 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c2ee543d31 | project=p-42585d44 no tuto
+#57 SON Son : 1 note du synthé.
+#57 LAYOUT OVERLAP « मेरी Vlog धुन 2 » over « नई आवाज़: ऑर्गन » (93 x 12 dp)
+#57 LAYOUT OVERLAP « सेव हो गया » over « नई आवाज़: ऑर्गन » (55 x 8 dp)
+#57 LAYOUT OVERLAP « मेरी Vlog धुन 2 » over the touchable « बंद करो » (102 x 22 dp)
+#57 LAYOUT CONTRAST « सेव हो गया » 1.94:1 (needs 4.5:1, 13 sp)
+#57 > touche 40 42
+#57 DOIGT top_projects « मेरी Vlog धुन 2 »
+#58 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d9db34526f | project=p-42585d44 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 72 1055
+#58 DOIGT thumb_undo « आख़िरी काम वापस लो »
+#59 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1c892ffcab | project=p-42585d44 no tuto
+#59 SON Son : rien ne joue.
+#59 > fin
+#59 BENCH-VERDICT ok where=seat.fin
+#59 FIN : fin

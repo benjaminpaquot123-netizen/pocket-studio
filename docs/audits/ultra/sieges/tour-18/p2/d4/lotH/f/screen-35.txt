@@ -1,0 +1,34 @@
+Écran 35 (1035x1243)
+dessin @ 518,36
+texte « Part 2 · F · Intro 3 » @ 212,96
+texte « Close » @ 916,113
+texte « 8 bars » @ 105,137
+texte « Comes back at several places in the song (2). Edit: » @ 398,189
+bouton (étincelles) « This one only » @ 287,267
+bouton (crayon) « All 2 » @ 749,267
+bouton (barres de son) « Fill at the end » @ 287,366
+bouton ❚❚ « Break after · 4 bars » @ 749,366
+bouton ❚❚ « Break after · 8 bars » @ 287,465
+bouton (courbe qui monte) « Build-up before · 4 bars » @ 749,465
+bouton (courbe qui monte) « Build-up before · 8 bars » @ 287,564
+bouton (haut-parleur et ondes) « Fade in » @ 749,564
+bouton (haut-parleur et une onde) « Fade out » @ 287,663
+bouton (drapeau) « Add an ending » @ 749,663
+bouton + « Add a Verse » @ 287,762
+texte « Energy: 3 » @ 127,839
+bouton « 1 · pads » @ 137,911
+bouton « 2 · + bass » @ 312,911
+bouton « 3 · + drums » [sélectionné] @ 513,911
+bouton « 4 · all out » @ 711,911
+texte « Length » @ 110,982
+champ « bars » contenu « 8 » @ 402,1073
+icône ✕ @ 449,1081
+icône − @ 98,1073
+icône + @ 179,1073
+texte « ×2 » @ 267,1073
+texte « OK » [désactivé] @ 537,1073
+texte « Part » @ 90,1163
+icône (crayon) « Rename » [coupé] @ 152,1221
+icône ↑ « Move up » [coupé] @ 343,1221
+icône ↓ « Move down » [coupé] @ 557,1221
+icône (deux feuilles) « Duplicate » [coupé] @ 777,1221

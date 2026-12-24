@@ -1,0 +1,7 @@
+Écran 62 (1920x1200)
+texte « Changer le son » @ 570,264
+texte « Renommer » @ 570,336
+texte « Couleur » @ 570,408
+texte « Dupliquer » @ 570,480
+texte « Vider dans la partie B · Couplet » @ 570,552
+texte « Supprimer (Annuler possible) » @ 570,624

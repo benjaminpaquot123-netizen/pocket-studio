@@ -1,0 +1,67 @@
+Écran 18 (1920x1200)
+texte « Effets · Lead » @ 637,60
+texte « Effets en place : 5 sur 8 » @ 651,123
+bouton « 1. Écho ping-pong » @ 816,180
+icône ⏻ @ 1137,180
+icône ⌃ [désactivé] @ 1209,180
+icône ⌄ @ 1281,180
+icône ✕ @ 1353,180
+texte « Joue dans : » @ 584,258
+bouton « Tout » [sélectionné] @ 693,258
+bouton « A · Intro » @ 814,258
+bouton « B · Couplet » @ 968,258
+bouton « C · Refrain » @ 1136,258
+bouton « D · Pont » @ 1287,258
+bouton « E · Pré-refrain » [coupé] @ 1375,258
+bouton « 2. Réverbe » @ 816,336
+icône ⏻ @ 1137,336
+icône ⌃ @ 1209,336
+icône ⌄ @ 1281,336
+icône ✕ @ 1353,336
+bouton « Tout » [sélectionné] @ 693,414
+bouton « A · Intro » @ 814,414
+bouton « B · Couplet » @ 968,414
+bouton « C · Refrain » @ 1136,414
+bouton « D · Pont » @ 1287,414
+bouton « E · Pré-refrain » [coupé] @ 1375,414
+texte « Joue dans : » @ 584,414
+icône ⏻ @ 1137,492
+icône ⌃ @ 1209,492
+icône ⌄ @ 1281,492
+icône ✕ @ 1353,492
+bouton « 3. Écrêteur doux » @ 816,492
+texte « Joue dans : » @ 584,570
+bouton « Tout » [sélectionné] @ 693,570
+bouton « A · Intro » @ 814,570
+bouton « B · Couplet » @ 968,570
+bouton « C · Refrain » @ 1136,570
+bouton « D · Pont » @ 1287,570
+bouton « E · Pré-refrain » [coupé] @ 1375,570
+bouton « 4. Chorus » @ 816,648
+icône ⏻ @ 1137,648
+icône ⌃ @ 1209,648
+icône ⌄ @ 1281,648
+icône ✕ @ 1353,648
+texte « Joue dans : » @ 584,726
+bouton « Tout » [sélectionné] @ 693,726
+bouton « A · Intro » @ 814,726
+bouton « B · Couplet » @ 968,726
+bouton « C · Refrain » @ 1136,726
+bouton « D · Pont » @ 1287,726
+bouton « E · Pré-refrain » [coupé] @ 1375,726
+bouton « 5. EQ paramétrique » @ 816,804
+icône ⏻ @ 1137,804
+icône ⌃ @ 1209,804
+icône ⌄ [désactivé] @ 1281,804
+icône ✕ @ 1353,804
+bouton « Tout » [sélectionné] @ 693,882
+bouton « A · Intro » @ 814,882
+bouton « B · Couplet » @ 968,882
+bouton « C · Refrain » @ 1136,882
+bouton « D · Pont » @ 1287,882
+bouton « E · Pré-refrain » [coupé] @ 1375,882
+texte « Joue dans : » @ 584,882
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 844,937
+bouton + «   Ajouter un effet » @ 960,993
+texte « Réglé aussi sur ce son : » [coupé] @ 653,1050
+texte « Fermer » @ 1334,1128

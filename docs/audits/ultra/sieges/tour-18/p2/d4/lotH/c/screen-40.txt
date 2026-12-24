@@ -1,0 +1,16 @@
+Écran 40 (900x1509)
+dessin @ 450,754
+dessin @ 450,992
+texte « Şarkı sürümleri » @ 401,1064
+texte « Kapat » @ 827,1064
+texte « Her Live kaydı yeni bir sürüm oluşturur: eskisi burada kalır. “Geri getir” onu geri koyar ve şu ankini onun yerine saklar. » @ 450,1142
+texte « Şu anki şarkı » @ 107,1217
+texte « 2 geçiş · 1 farklı bölüm · 68 ölçü » @ 208,1244
+texte « 06:00 kaydından önce » @ 156,1320
+bouton « Geri getir » @ 705,1332
+icône ✕ @ 834,1332
+texte « 1 bölüm · 62 ölçü » @ 132,1347
+bouton « Geri getir » @ 705,1431
+icône ✕ @ 834,1431
+texte « Kenara konuldu: 06:00 » @ 158,1419
+texte « 1 bölüm · 3 ölçü » @ 125,1446

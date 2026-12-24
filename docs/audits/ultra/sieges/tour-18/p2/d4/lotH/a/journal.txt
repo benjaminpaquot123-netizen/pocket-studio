@@ -1,0 +1,711 @@
+#0 SIEGE lang=fr device=tablet11Land font=100 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.5 simule_s=2.4 jvm_s=20.1 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 793f899ee4 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 579 390
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE f2246286e0 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 679 1011
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7b9fd46635 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 960 810
+#3 DOIGT wizard_family_Autres « Autres »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7679203a56 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 960 939
+#4 DOIGT wizard_style_reggaeton « Reggaeton »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE cfc5faf540 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 988 1023
+#5 DOIGT wizard_style_play_reggaeton «  Créer et écouter »
+#6 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE eb901c7675 | project=p-dd6facb9 no tuto
+#6 SON Son : le morceau joue (partie « B »).
+#6 > touche 419 635
+#6 DOIGT song_chords « Accords du morceau »
+#7 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 62e19e12c0 | project=p-dd6facb9 no tuto
+#7 SON Son : le morceau joue (partie « B »).
+#7 LAYOUT OVERLAP « Accords du morceau » over the touchable « Fermer le panneau » (219 x 28 dp)
+#7 LAYOUT OVERLAP « Tonalité : Si mineure. Les pistes qui suivent changent avec les accords, dans toutes les parties. » over the touchable « Fermer le panneau » (571 x 40 dp)
+#7 LAYOUT OVERLAP « Appliquer à tout le morceau » over the touchable « Fermer le panneau » (188 x 20 dp)
+#7 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#7 LAYOUT OVERLAP « Touche une progression : tu l'entends tout de suite, sur tout le morceau, avant de l'appliquer. » over the touchable « Fermer le panneau » (559 x 18 dp)
+#7 LAYOUT OVERLAP « Progression pour tout le morceau » over the touchable « Fermer le panneau » (224 x 20 dp)
+#7 LAYOUT OVERLAP « i–v–VI–iv  ·  Si m Fa♯ m Sol Mi m » over the touchable « Fermer le panneau » (215 x 20 dp)
+#7 LAYOUT OVERLAP « VI–iv–i–v  ·  Sol Mi m Si m Fa♯ m » over the touchable « Fermer le panneau » (215 x 20 dp)
+#7 LAYOUT OVERLAP « iv–v–i–i  ·  Mi m Fa♯ m Si m Si m » over the touchable « Fermer le panneau » (212 x 20 dp)
+#7 LAYOUT OVERLAP « i–VI–III–VII  ·  Si m Sol Ré La » over the touchable « Fermer le panneau » (185 x 20 dp)
+#7 LAYOUT OVERLAP « i–iv–v–i  ·  Si m Mi m Fa♯ m Si m » over the touchable « Fermer le panneau » (212 x 20 dp)
+#7 LAYOUT OVERLAP « Partie par partie (une case = une mesure) » over the touchable « Fermer le panneau » (277 x 20 dp)
+#7 LAYOUT OVERLAP « A · Intro  ·  trouvés dans tes notes » over the touchable « Fermer le panneau » (226 x 20 dp)
+#7 LAYOUT OVERLAP « Si m » over the touchable « Fermer le panneau » (29 x 20 dp)
+#7 LAYOUT OVERLAP « Sol » over the touchable « Fermer le panneau » (22 x 20 dp)
+#7 LAYOUT OVERLAP « B · Couplet  ·  trouvés dans tes notes » over the touchable « Fermer le panneau » (248 x 20 dp)
+#7 LAYOUT OVERLAP « E · Pré-refrain  ·  trouvés dans tes notes » over the touchable « Fermer le panneau » (268 x 20 dp)
+#7 LAYOUT OVERLAP « C · Refrain  ·  trouvés dans tes notes » over the touchable « Fermer le panneau » (244 x 20 dp)
+#7 LAYOUT OVERLAP « F · Refrain 2  ·  trouvés dans tes notes » over the touchable « Fermer le panneau » (254 x 20 dp)
+#7 > touche 1045 495
+#7 DOIGT song_progression_Epic « i–VI–III–VII  ·  Si m Sol Ré La »
+#8 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE ab24d7ff66 | project=p-dd6facb9 no tuto
+#8 SON Son : la musique du projet joue en boucle.
+#8 LAYOUT OVERLAP « Annuler » over the touchable « Fermer le panneau » (54 x 20 dp)
+#8 LAYOUT OVERLAP « Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant. » over the touchable « Fermer le panneau » (596 x 36 dp)
+#8 LAYOUT OVERLAP « A · Intro » over the touchable « Fermer le panneau » (53 x 20 dp)
+#8 LAYOUT OVERLAP « Ré » over the touchable « Fermer le panneau » (17 x 20 dp)
+#8 LAYOUT OVERLAP « La » over the touchable « Fermer le panneau » (16 x 20 dp)
+#8 LAYOUT OVERLAP « B · Couplet » over the touchable « Fermer le panneau » (74 x 20 dp)
+#8 LAYOUT OVERLAP « E · Pré-refrain » over the touchable « Fermer le panneau » (95 x 20 dp)
+#8 LAYOUT OVERLAP « C · Refrain » over the touchable « Fermer le panneau » (71 x 20 dp)
+#8 LAYOUT OVERLAP « F · Refrain 2 » over the touchable « Fermer le panneau » (81 x 6 dp)
+#8 > touche 877 240
+#8 DOIGT song_chords_apply « Appliquer à tout le morceau »
+#9 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7d99b2ba23 | project=p-dd6facb9 no tuto
+#9 SON Son : la musique du projet joue en boucle.
+#9 LAYOUT OVERLAP « Reggaeton » over « Fait : accords du morceau Si m Sol Ré La » (82 x 11 dp)
+#9 LAYOUT OVERLAP « Sauvegardé » over « Fait : accords du morceau Si m Sol Ré La » (73 x 9 dp)
+#9 LAYOUT OVERLAP « Reggaeton » over the touchable « Fermer » (84 x 19 dp)
+#9 LAYOUT OVERLAP « Sauvegardé » over the touchable « Fermer » (73 x 18 dp)
+#9 LAYOUT CONTRAST « LE PLAN » 1.69:1 (needs 4.5:1, 12 sp)
+#9 LAYOUT LABEL « done_bar » touchable without text nor description
+#9 > glisse 419 1080 419 400
+#9 DOIGT part_open_2 « E · Pré-refrain »
+#10 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8feb05bb51 | project=p-dd6facb9 no tuto
+#10 SON Son : la musique du projet joue en boucle.
+#10 > touche 627 609
+#10 DOIGT part_menu_3
+#10 DIALOGUE 0.5 s
+#11 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE de8df2d883 | project=p-dd6facb9 no tuto
+#11 SON Son : la musique du projet joue en boucle.
+#11 LAYOUT OVERLAP « Partie 4 · C · Refrain » over the touchable « Fermer le panneau » (208 x 28 dp)
+#11 LAYOUT OVERLAP « 1 mes. » over the touchable « Fermer le panneau » (46 x 17 dp)
+#11 LAYOUT OVERLAP « Revient à plusieurs endroits du morceau (9). Modifier : » over the touchable « Fermer le panneau » (359 x 20 dp)
+#11 LAYOUT OVERLAP « Celle-ci seulement » over the touchable « Fermer le panneau » (128 x 20 dp)
+#11 LAYOUT OVERLAP « Toutes les 9 » over the touchable « Fermer le panneau » (83 x 20 dp)
+#11 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer le panneau » (69 x 20 dp)
+#11 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer le panneau » (139 x 20 dp)
+#11 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer le panneau » (138 x 20 dp)
+#11 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer le panneau » (150 x 20 dp)
+#11 LAYOUT OVERLAP « Montée avant · 8 mes. » over the touchable « Fermer le panneau » (150 x 20 dp)
+#11 LAYOUT OVERLAP « Fondu d'entrée » over the touchable « Fermer le panneau » (102 x 20 dp)
+#11 LAYOUT OVERLAP « Fondu de sortie » over the touchable « Fermer le panneau » (106 x 20 dp)
+#11 LAYOUT OVERLAP « Ajouter une fin » over the touchable « Fermer le panneau » (101 x 20 dp)
+#11 LAYOUT OVERLAP « Énergie : 3 » over the touchable « Fermer le panneau » (71 x 20 dp)
+#11 LAYOUT OVERLAP « 1 · nappes » over the touchable « Fermer le panneau » (68 x 20 dp)
+#11 LAYOUT OVERLAP « 2 · + basse » over the touchable « Fermer le panneau » (74 x 20 dp)
+#11 LAYOUT OVERLAP « 3 · + batterie » over the touchable « Fermer le panneau » (85 x 20 dp)
+#11 LAYOUT OVERLAP « 4 · à fond » over the touchable « Fermer le panneau » (64 x 20 dp)
+#11 LAYOUT OVERLAP « Longueur » over the touchable « Fermer le panneau » (65 x 20 dp)
+#11 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (18 x 20 dp)
+#11 LAYOUT OVERLAP « mesures » over the touchable « Fermer le panneau » (52 x 18 dp)
+#11 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (21 x 20 dp)
+#11 LAYOUT OVERLAP « Partie » over the touchable « Fermer le panneau » (39 x 20 dp)
+#11 LAYOUT OVERLAP « Renommer » over the touchable « Fermer le panneau » (74 x 20 dp)
+#11 LAYOUT OVERLAP « Monter » over the touchable « Fermer le panneau » (48 x 20 dp)
+#11 LAYOUT OVERLAP « Descendre » over the touchable « Fermer le panneau » (73 x 20 dp)
+#11 LAYOUT OVERLAP « Dupliquer » over the touchable « Fermer le panneau » (67 x 20 dp)
+#11 LAYOUT OVERLAP « Insérer après » over the touchable « Fermer le panneau » (89 x 20 dp)
+#11 LAYOUT OVERLAP « Retirer » over the touchable « Fermer le panneau » (45 x 20 dp)
+#11 > glisse 960 1000 960 300
+#11 DOIGT rien
+#11 DIALOGUE 0.3 s
+#12 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 9327ed85af | project=p-dd6facb9 no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 LAYOUT OVERLAP « Ce qui joue » over the touchable « Fermer le panneau » (75 x 20 dp)
+#12 > touche 960 1101
+#12 DOIGT part_what_plays_3 « Ce qui joue »
+#12 DIALOGUE 0.4 s
+#13 ROUTE dialogue:what_plays | MODE simple | EMPREINTE c5a04527d5 | project=p-dd6facb9 no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 LAYOUT CONTRAST « 4. C · Refrain : Batterie, Stabs, Lead, Doublure, Texture, Souffle montant, Boucle » 4.11:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « 7. F · Refrain 2 : Batterie, Stabs, Lead, Contre-chant, Doublure, Texture, Boucle » 1.75:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « 9. G · Post-refrain : Batterie, Stabs, Lead, Doublure, Texture, Boucle » 2.74:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « 10. B · Couplet : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » 3.04:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « 12. C · Refrain : Batterie, Lead, Texture, Souffle montant, Boucle » 1.76:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « 14. C · Refrain : Batterie, Lead, Contre-chant, Boucle » 1.62:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « 15. D · Pont : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » 4.30:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « 17. C · Refrain : Batterie, Stabs, Lead, Doublure, Texture, Souffle montant, Boucle » 1.98:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « Fermer » 2.25:1 (needs 4.5:1, 14 sp)
+#13 > glisse 960 1000 960 200
+#13 DOIGT rien (texte « 18. C · Refrain : Batterie, Stabs, Lead, »)
+#13 DIALOGUE 0.2 s
+#14 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 31f2dd1627 | project=p-dd6facb9 no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 LAYOUT CONTRAST « 20. H · Refrain 3 : Batterie, Stabs, Lead, Contre-chant, Doublure, Texture, Boucle » 2.45:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT CONTRAST « 22. I · Fin : Batterie, Stabs, Lead, Texture, Boucle » 1.75:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT CONTRAST « H · Refrain 3 » 1.67:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT CONTRAST « I · Fin » 3.01:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT CONTRAST « Effets et envois » 1.39:1 (needs 4.5:1, 16 sp)
+#14 LAYOUT CONTRAST « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Reste à 100 %. Sur 24 mesures. » 4.11:1 (needs 4.5:1, 13 sp)
+#14 LAYOUT CONTRAST « Auto-pan · Chorus · Filtre · Écrêteur doux · Écho ping-pong · EQ paramétrique · Élargisseur · réverbe 20 % » 3.10:1 (needs 4.5:1, 13 sp)
+#14 > touche 972 460
+#14 DOIGT what_plays_scene_1 « B · Couplet »
+#14 DIALOGUE 0.2 s
+#15 ROUTE dialogue:what_plays | MODE simple | EMPREINTE a7f6ade606 | project=p-dd6facb9 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 LAYOUT CONTRAST « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Reste à 100 %. Sur 16 mesures. » 4.11:1 (needs 4.5:1, 13 sp)
+#15 > touche 638 460
+#15 DOIGT what_plays_song « Tout le morceau »
+#15 DIALOGUE 0.2 s
+#16 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 9a539dd61b | project=p-dd6facb9 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 LAYOUT CONTRAST « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Descend jusqu'à 35 % puis remonte. Sur 84 mesures. » 4.11:1 (needs 4.5:1, 13 sp)
+#16 > glisse 960 1000 960 200
+#16 DOIGT rien
+#16 DIALOGUE 0.3 s
+#17 ROUTE dialogue:what_plays | MODE simple | EMPREINTE 8dcba78751 | project=p-dd6facb9 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 LAYOUT CONTRAST « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Descend jusqu'à 35 % puis remonte. Sur 84 mesures. » 1.53:1 (needs 4.5:1, 13 sp)
+#17 LAYOUT CONTRAST « Sur tout le morceau. Descend de 60 % à 51 %. Sur 84 mesures. » 1.75:1 (needs 4.5:1, 13 sp)
+#17 LAYOUT CONTRAST « Écho ping-pong · Réverbe · Écrêteur doux · Chorus · EQ paramétrique · réverbe 20 % · écho 15 % » 1.77:1 (needs 4.5:1, 13 sp)
+#17 LAYOUT CONTRAST « Bouge : Volume » 1.39:1 (needs 4.5:1, 16 sp)
+#17 LAYOUT CONTRAST « Effets et envois » 4.14:1 (needs 4.5:1, 16 sp)
+#17 LAYOUT CONTRAST « Modifier » 3.64:1 (needs 4.5:1, 14 sp)
+#17 > touche 1303 602
+#17 DOIGT act_fx_5_go « Modifier »
+#17 DIALOGUE 0.5 s
+#18 ROUTE dialogue:effects_box_5 | MODE simple | EMPREINTE 22f38d3f12 | project=p-dd6facb9 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 LAYOUT CONTRAST « C · Refrain » 2.67:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « 3. Écrêteur doux » 1.75:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « 4. Chorus » 1.41:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « A · Intro » 1.76:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « B · Couplet » 1.76:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « C · Refrain » 1.76:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « D · Pont » 4.43:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « E · Pré-refrain » 3.38:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » 1.78:1 (needs 4.5:1, 13 sp)
+#18 > touche 1136 414
+#18 DOIGT fx_scene_5_1_2 « C · Refrain »
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:effects_box_5 | MODE simple | EMPREINTE 2d54c0f231 | project=p-dd6facb9 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 1334 1128
+#19 DOIGT fx_close « Fermer »
+#19 DIALOGUE 3.1 s
+#20 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 6d79c5ed22 | project=p-dd6facb9 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > glisse 330 400 330 1100
+#20 DOIGT part_open_2 « E · Pré-refrain »
+#21 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e41043b216 | project=p-dd6facb9 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > touche 419 635
+#21 DOIGT song_chords « Accords du morceau »
+#22 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 34473d00f6 | project=p-dd6facb9 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 LAYOUT OVERLAP « F · Refrain 2 » over the touchable « Fermer le panneau » (81 x 20 dp)
+#22 > touche 546 1113
+#22 DOIGT chord_2_0 « Si m »
+#23 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE b63f4c018b | project=p-dd6facb9 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 588 957
+#23 DOIGT chord_pick_5 « Sol »
+#24 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE f23d1304d0 | project=p-dd6facb9 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 636 1140
+#24 DOIGT chord_2_1 « Sol »
+#25 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE f5eef7ac59 | project=p-dd6facb9 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 678 1056
+#25 DOIGT chord_pick_6 « La »
+#26 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE d07b6daea5 | project=p-dd6facb9 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > glisse 1300 1000 1300 100
+#26 DOIGT rien
+#27 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE e7d9144dd3 | project=p-dd6facb9 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 LAYOUT OVERLAP « E · Pré-refrain » over the touchable « Fermer le panneau » (95 x 10 dp)
+#27 LAYOUT OVERLAP « G · Post-refrain » over the touchable « Fermer le panneau » (105 x 20 dp)
+#27 LAYOUT OVERLAP « D · Pont » over the touchable « Fermer le panneau » (53 x 20 dp)
+#27 LAYOUT OVERLAP « H · Refrain 3 » over the touchable « Fermer le panneau » (84 x 20 dp)
+#27 LAYOUT OVERLAP « I · Fin » over the touchable « Fermer le panneau » (37 x 20 dp)
+#27 LAYOUT OVERLAP « Pistes qui suivent les accords » over the touchable « Fermer le panneau » (201 x 20 dp)
+#27 LAYOUT OVERLAP « Les pistes de « Fais-moi un morceau » suivent ; les notes que tu as écrites restent, sauf si tu le demandes ici. » over the touchable « Fermer le panneau » (571 x 36 dp)
+#27 LAYOUT OVERLAP « Stabs » over the touchable « Fermer le panneau » (39 x 20 dp)
+#27 LAYOUT OVERLAP « Lead » over the touchable « Fermer le panneau » (33 x 20 dp)
+#27 LAYOUT OVERLAP « Contre-chant » over the touchable « Fermer le panneau » (91 x 20 dp)
+#27 LAYOUT OVERLAP « Doublure » over the touchable « Fermer le panneau » (62 x 20 dp)
+#27 LAYOUT OVERLAP « Texture » over the touchable « Fermer le panneau » (51 x 20 dp)
+#27 LAYOUT OVERLAP « Souffle montant » over the touchable « Fermer le panneau » (110 x 20 dp)
+#27 > touche 1139 1068
+#27 DOIGT chord_follow_4 « Texture »
+#28 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE dc32443ed1 | project=p-dd6facb9 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > retour
+#28 RETOUR
+#29 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 1c2c4b6c6a | project=p-dd6facb9 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 419 635
+#29 DOIGT song_chords « Accords du morceau »
+#30 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 34473d00f6 | project=p-dd6facb9 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > glisse 1300 1000 1300 100
+#30 DOIGT rien
+#31 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 246ecf05ae | project=p-dd6facb9 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 546 231
+#31 DOIGT chord_2_0 « Si m »
+#32 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE 0bcf1f091f | project=p-dd6facb9 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 588 603
+#32 DOIGT chord_pick_5 « Sol »
+#33 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 767cfca5a5 | project=p-dd6facb9 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT OVERLAP « E · Pré-refrain » over the touchable « Fermer le panneau » (95 x 14 dp)
+#33 > touche 636 258
+#33 DOIGT chord_2_1 « Sol »
+#34 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE 5b3b5e3a17 | project=p-dd6facb9 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 678 702
+#34 DOIGT chord_pick_6 « La »
+#35 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 8ee5c67e68 | project=p-dd6facb9 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 1139 1074
+#35 DOIGT chord_follow_4 « Texture »
+#36 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE e9aefcd8ee | project=p-dd6facb9 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > glisse 1300 150 1300 1100
+#36 DOIGT rien
+#37 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE d07b6daea5 | project=p-dd6facb9 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 877 240
+#37 DOIGT song_chords_apply « Appliquer à tout le morceau »
+#38 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 07aab41b8a | project=p-dd6facb9 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 LAYOUT OVERLAP « Reggaeton » over « Fait : accords du morceau changés » (82 x 11 dp)
+#38 LAYOUT OVERLAP « Sauvegardé » over « Fait : accords du morceau changés » (73 x 9 dp)
+#38 > glisse 330 1080 330 400
+#38 DOIGT rien
+#39 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 51f1a4e720 | project=p-dd6facb9 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT OVERLAP « Touche pour changer les accords de tout le morceau. » over the touchable « Jouer depuis une partie » (151 x 4 dp)
+#39 LAYOUT CONTRAST « Touche pour changer les accords de tout le morceau. » 4.40:1 (needs 4.5:1, 13 sp)
+#39 > touche 555 675
+#39 DOIGT song_section_arrow_3
+#40 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8500ac6958 | project=p-dd6facb9 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 627 1017
+#40 DOIGT part_menu_4
+#40 DIALOGUE 0.3 s
+#41 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 064b15c668 | project=p-dd6facb9 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 LAYOUT OVERLAP « Partie 5 · C · Refrain » over the touchable « Fermer le panneau » (207 x 28 dp)
+#41 LAYOUT OVERLAP « 6 mes. » over the touchable « Fermer le panneau » (46 x 17 dp)
+#41 > touche 729 246
+#41 DOIGT part_variation « Celle-ci seulement »
+#41 DIALOGUE 0.3 s
+#42 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 3669837cec | project=p-dd6facb9 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 LAYOUT OVERLAP « Partie 5 · Q · Refrain 4 » over the touchable « Fermer le panneau » (228 x 28 dp)
+#42 LAYOUT OVERLAP « Fait : variation de C · Refrain, à modifier seule » over the touchable « Fermer le panneau » (300 x 20 dp)
+#42 LAYOUT OVERLAP « Variation » over the touchable « Fermer le panneau » (61 x 20 dp)
+#42 LAYOUT OVERLAP « Toutes les parties » over the touchable « Fermer le panneau » (122 x 20 dp)
+#42 > touche 729 246
+#42 DOIGT part_variation « Variation »
+#42 DIALOGUE 0.3 s
+#43 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 2847214117 | project=p-dd6facb9 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 LAYOUT OVERLAP « Partie 5 · R · Refrain 5 » over the touchable « Fermer le panneau » (225 x 28 dp)
+#43 LAYOUT OVERLAP « Fait : variation de Q · Refrain 4, à modifier seule » over the touchable « Fermer le panneau » (314 x 20 dp)
+#43 > touche 1111 1070
+#43 DOIGT part_duplicate_4 « Dupliquer »
+#43 DIALOGUE 3.1 s
+#44 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a7c8eb1541 | project=p-dd6facb9 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > glisse 330 900 330 500
+#44 DOIGT part_open_4 « Bout 2 · R · Refrain 5 »
+#45 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 5034e49784 | project=p-dd6facb9 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 627 797
+#45 DOIGT part_menu_5
+#45 DIALOGUE 0.3 s
+#46 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE b73fab60e3 | project=p-dd6facb9 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT OVERLAP « Partie 6 · R · Refrain 5 » over the touchable « Fermer le panneau » (225 x 28 dp)
+#46 LAYOUT OVERLAP « Revient à plusieurs endroits du morceau (2). Modifier : » over the touchable « Fermer le panneau » (359 x 20 dp)
+#46 LAYOUT OVERLAP « Toutes les 2 » over the touchable « Fermer le panneau » (83 x 20 dp)
+#46 > touche 729 246
+#46 DOIGT part_variation « Celle-ci seulement »
+#46 DIALOGUE 0.3 s
+#47 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE ebde0b5606 | project=p-dd6facb9 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 LAYOUT OVERLAP « Partie 6 · S · Refrain 6 » over the touchable « Fermer le panneau » (225 x 28 dp)
+#47 LAYOUT OVERLAP « Fait : variation de R · Refrain 5, à modifier seule » over the touchable « Fermer le panneau » (311 x 20 dp)
+#47 > touche 594 1070
+#47 DOIGT part_rename_5 « Renommer »
+#47 DIALOGUE 0.4 s
+#48 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 844ebab051 | project=p-dd6facb9 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 1308 707
+#48 DOIGT name_clear
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE b443e565a4 | project=p-dd6facb9 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > ecris Refrain à fond
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 568a771e62 | project=p-dd6facb9 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 1289 854
+#50 DOIGT scene_name_ok « Valider »
+#50 DIALOGUE 0.3 s
+#51 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3388fdbdcf | project=p-dd6facb9 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 627 797
+#51 DOIGT part_menu_5
+#51 DIALOGUE 0.3 s
+#52 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 5d6cd4c1dc | project=p-dd6facb9 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT OVERLAP « Partie 6 · S · Refrain à fond » over the touchable « Fermer le panneau » (278 x 28 dp)
+#52 LAYOUT OVERLAP « Ce qui joue » over the touchable « Fermer le panneau » (75 x 17 dp)
+#52 > touche 1093 735
+#52 DOIGT part_energy_4 « 4 · à fond »
+#52 DIALOGUE 0.3 s
+#53 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE e95cf23761 | project=p-dd6facb9 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT OVERLAP « Fait : énergie 4 sur S · Refrain à fond » over the touchable « Fermer le panneau » (241 x 20 dp)
+#53 LAYOUT OVERLAP « Énergie : 4 » over the touchable « Fermer le panneau » (72 x 20 dp)
+#53 > touche 1361 108
+#53 DOIGT part_sheet_close « Fermer »
+#53 DIALOGUE 0.2 s
+#54 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 39d4ecef3f | project=p-dd6facb9 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 1590 501
+#54 DOIGT guide_open_melody « Ouvrir l'écran : Le son de la mélodie »
+#55 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE f72a43a24b | project=p-dd6facb9 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 LAYOUT OVERLAP « Son de : Lead » over the touchable « Fermer le panneau » (143 x 28 dp)
+#55 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (418 x 18 dp)
+#55 LAYOUT OVERLAP « Son court » over the touchable « Fermer le panneau » (77 x 24 dp)
+#55 LAYOUT OVERLAP « Son court » over the touchable « Fermer le panneau » (66 x 17 dp)
+#55 LAYOUT OVERLAP « Creux · court » over the touchable « Fermer le panneau » (78 x 16 dp)
+#55 LAYOUT OVERLAP « Son court futur » over the touchable « Fermer le panneau » (102 x 17 dp)
+#55 LAYOUT OVERLAP « Brillant · épais » over the touchable « Fermer le panneau » (85 x 16 dp)
+#55 LAYOUT OVERLAP « Arpège » over the touchable « Fermer le panneau » (49 x 17 dp)
+#55 LAYOUT OVERLAP « Cloche » over the touchable « Fermer le panneau » (47 x 17 dp)
+#55 LAYOUT OVERLAP « Doux · court » over the touchable « Fermer le panneau » (73 x 16 dp)
+#55 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (70 x 20 dp)
+#55 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (96 x 20 dp)
+#55 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (393 x 18 dp)
+#55 LAYOUT OVERLAP « INSTRUMENTS RÉELS » over the touchable « Fermer le panneau » (147 x 16 dp)
+#55 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (597 x 36 dp)
+#55 LAYOUT OVERLAP « Piano à queue » over the touchable « Fermer le panneau » (95 x 17 dp)
+#55 LAYOUT OVERLAP « Bientôt disponible » over the touchable « Fermer le panneau » (109 x 16 dp)
+#55 LAYOUT OVERLAP « Piano de concert » over the touchable « Fermer le panneau » (114 x 17 dp)
+#55 LAYOUT OVERLAP « Cordes » over the touchable « Fermer le panneau » (48 x 17 dp)
+#55 LAYOUT OVERLAP « Cordes pizzicato » over the touchable « Fermer le panneau » (114 x 17 dp)
+#55 LAYOUT OVERLAP « Cuivres » over the touchable « Fermer le panneau » (52 x 17 dp)
+#55 LAYOUT OVERLAP « Bois » over the touchable « Fermer le panneau » (30 x 17 dp)
+#55 LAYOUT OVERLAP « Harpe » over the touchable « Fermer le panneau » (41 x 17 dp)
+#55 LAYOUT OVERLAP « Basse 808 » over the touchable « Fermer le panneau » (71 x 17 dp)
+#55 LAYOUT OVERLAP « Elle glisse d'une note à l'autre, rien à télécharger » over the touchable « Fermer le panneau » (220 x 32 dp)
+#55 LAYOUT OVERLAP « Enregistrements : Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, domaine public), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Fermer le panneau » (596 x 36 dp)
+#55 > touche 1191 441
+#55 DOIGT synth_sounds_29 « Cloche »
+#56 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 1afc199794 | project=p-dd6facb9 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT OVERLAP « Reggaeton » over « Nouveau son : Cloche » (82 x 11 dp)
+#56 LAYOUT OVERLAP « Sauvegardé » over « Nouveau son : Cloche » (73 x 9 dp)
+#56 > touche 1182 562
+#56 DOIGT simple_volume_inst:1
+#57 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE aebdfbf75e | project=p-dd6facb9 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT OVERLAP « Lead » over the touchable « Fermer le panneau » (52 x 28 dp)
+#57 LAYOUT OVERLAP « Volume » over the touchable « Fermer le panneau » (57 x 24 dp)
+#57 LAYOUT OVERLAP « Normal » over the touchable « Fermer le panneau » (50 x 17 dp)
+#57 LAYOUT OVERLAP « Écouter seule » over the touchable « Fermer le panneau » (96 x 20 dp)
+#57 LAYOUT OVERLAP «   Changer le son » over the touchable « Fermer le panneau » (110 x 20 dp)
+#57 LAYOUT OVERLAP «   Renommer » over the touchable « Fermer le panneau » (81 x 20 dp)
+#57 LAYOUT OVERLAP «   Supprimer la piste (Annuler possible) » over the touchable « Fermer le panneau » (262 x 20 dp)
+#57 > touche 1361 604
+#57 DOIGT dans:simple_track_sheet « Fermer »
+#58 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE cd8dc61d5c | project=p-dd6facb9 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 60 454
+#58 DOIGT tab_simple_Mix « Mix »
+#59 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 38ae8d5a63 | project=p-dd6facb9 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > touche 595 345
+#59 DOIGT rien (texte « Lead »)
+#60 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7a23cab5fb | project=p-dd6facb9 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 60 367
+#60 DOIGT tab_simple_Clavier « Clavier »
+#61 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8c4209b7a4 | project=p-dd6facb9 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT CUT « Stab 1 · Sélection Reggaeton et afro » ellipsized (« … »)
+#61 > touche 469 183
+#61 DOIGT track_1 « Lead »
+#62 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE 071003a69c | project=p-dd6facb9 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 1300 700
+#62 DOIGT rien
+#63 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 120ac1dc78 | project=p-dd6facb9 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 1424 42
+#63 DOIGT top_scene « Partie en cours : B · Couplet. Toucher p »
+#64 ROUTE dialogue:scene_menu | MODE simple | EMPREINTE e9be772ba7 | project=p-dd6facb9 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > touche 1486 234
+#64 DOIGT scene_pick_2 « C · Refrain »
+#65 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 127950366f | project=p-dd6facb9 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 330 339
+#65 DOIGT mode_notes « Notes »
+#66 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a051d42134 | project=p-dd6facb9 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 LAYOUT TARGET « Ré6 Ré Jouer » 56 x 23 dp (touch 56 x 48)
+#66 LAYOUT TARGET « Do♯6 Do♯ Jouer » 56 x 23 dp (touch 56 x 48)
+#66 LAYOUT TARGET « Do6 Do6 Jouer » 56 x 23 dp (touch 56 x 48)
+#66 LAYOUT TARGET « Si5 Si Jouer » 56 x 23 dp (touch 56 x 48)
+#66 LAYOUT TARGET « La♯5 La♯ Jouer » 56 x 23 dp (touch 56 x 48)
+#66 LAYOUT TARGET « La5 La Jouer » 56 x 23 dp (touch 56 x 48)
+#66 LAYOUT TARGET « Sol♯5 Sol♯ Jouer » 56 x 23 dp (touch 56 x 48)
+#66 > touche 872 1019
+#66 DOIGT rien
+#67 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 683e6fc416 | project=p-dd6facb9 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 1688 917
+#67 DOIGT rien
+#68 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE b8c2450478 | project=p-dd6facb9 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 1846 339
+#68 DOIGT track_clear_button « Vider cette piste dans la partie C · Ref »
+#69 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 35845ec197 | project=p-dd6facb9 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 1832 339
+#69 DOIGT track_clear_undo «  Annuler »
+#70 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 985fdd2575 | project=p-dd6facb9 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 297 426
+#70 DOIGT synth_to_sound « Régler le son de la piste ↓ »
+#71 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a168f0840c | project=p-dd6facb9 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 LAYOUT TARGET « Poignée : glisse vers le bas pour fermer Ranger le clavier » 1159 x 4 dp (touch 1159 x 48)
+#71 > touche 1875 114
+#71 DOIGT help_labels_button « Étiqueter l'écran »
+#71 AIDE help_labels_button
+#72 ROUTE help_labels | MODE simple | EMPREINTE 2a75b3b1ac | project=p-dd6facb9 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 LAYOUT OVERLAP « Tempo » over the touchable « Jouer depuis une partie » (35 x 4 dp)
+#72 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « Si 3 Jouer » (15 x 10 dp)
+#72 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « Ré 4 Jouer » (53 x 10 dp)
+#72 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « Mi 4 Jouer » (10 x 10 dp)
+#72 LAYOUT OVERLAP « 🐞 Signaler un bug » over the touchable « Sol 4 Jouer » (53 x 10 dp)
+#72 LAYOUT OVERLAP « 🐞 Signaler un bug » over the touchable « La 4 Jouer » (29 x 10 dp)
+#72 LAYOUT CONTRAST « Rythme » 3.53:1 (needs 4.5:1, 13 sp)
+#72 > touche 835 1098
+#72 DOIGT help_labels_hide « Masquer les étiquettes »
+#72 AIDE help_labels_hide
+#73 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 50647e4bcf | project=p-dd6facb9 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 1875 42
+#73 DOIGT top_more
+#74 ROUTE plus | MODE simple | EMPREINTE 776bcb9e6d | project=p-dd6facb9 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 > touche 960 1104
+#74 DOIGT guide_bar « Guide »
+#75 ROUTE ? | MODE simple | EMPREINTE f68503e39a | project=p-dd6facb9 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 1590 693
+#75 DOIGT guide_sheet « ↗ »
+#76 ROUTE dialogue:track_sheet | MODE simple | EMPREINTE cc4935b828 | project=p-dd6facb9 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT CUT « Pré-refrain » ellipsized (« … »)
+#76 LAYOUT CUT « Refrain 5 » ellipsized (« … »)
+#76 LAYOUT CUT « Refrain à fond » ellipsized (« … »)
+#76 LAYOUT CUT « Refrain 2 » ellipsized (« … »)
+#76 LAYOUT CUT « Post-refrain » ellipsized (« … »)
+#76 LAYOUT OVERLAP « Fiche : Kick studio » over the touchable « Fermer le panneau » (193 x 28 dp)
+#76 LAYOUT OVERLAP « Son, quand, quels effets, combien de fois, ailleurs : tout sur cette piste. » over the touchable « Fermer le panneau » (427 x 18 dp)
+#76 LAYOUT OVERLAP « SON » over the touchable « Fermer le panneau » (29 x 16 dp)
+#76 LAYOUT OVERLAP « Kick » over the touchable « Fermer le panneau » (34 x 24 dp)
+#76 LAYOUT OVERLAP « QUAND » over the touchable « Fermer le panneau » (49 x 16 dp)
+#76 LAYOUT OVERLAP « Joue dans 23 parties sur 23. » over the touchable « Fermer le panneau » (189 x 20 dp)
+#76 LAYOUT OVERLAP « 1 » over the touchable « Fermer le panneau » (5 x 18 dp)
+#76 LAYOUT OVERLAP « Intro » over the touchable « Fermer le panneau » (30 x 16 dp)
+#76 LAYOUT OVERLAP « 2 » over the touchable « Fermer le panneau » (8 x 18 dp)
+#76 LAYOUT OVERLAP « Couplet » over the touchable « Fermer le panneau » (51 x 16 dp)
+#76 LAYOUT OVERLAP « 3 » over the touchable « Fermer le panneau » (8 x 18 dp)
+#76 LAYOUT OVERLAP « Pré-refrain » over the touchable « Fermer le panneau » (54 x 16 dp)
+#76 LAYOUT OVERLAP « 4 » over the touchable « Fermer le panneau » (9 x 18 dp)
+#76 LAYOUT OVERLAP « Refrain » over the touchable « Fermer le panneau » (46 x 16 dp)
+#76 LAYOUT OVERLAP « 5 » over the touchable « Fermer le panneau » (8 x 18 dp)
+#76 LAYOUT OVERLAP « Refrain 5 » over the touchable « Fermer le panneau » (51 x 16 dp)
+#76 LAYOUT OVERLAP « 6 » over the touchable « Fermer le panneau » (8 x 18 dp)
+#76 LAYOUT OVERLAP « Refrain à fond » over the touchable « Fermer le panneau » (51 x 16 dp)
+#76 LAYOUT OVERLAP « 7 » over the touchable « Fermer le panneau » (7 x 18 dp)
+#76 LAYOUT OVERLAP « 8 » over the touchable « Fermer le panneau » (8 x 18 dp)
+#76 LAYOUT OVERLAP « Refrain 2 » over the touchable « Fermer le panneau » (51 x 16 dp)
+#76 LAYOUT OVERLAP « 9 » over the touchable « Fermer le panneau » (8 x 18 dp)
+#76 LAYOUT OVERLAP « 10 » over the touchable « Fermer le panneau » (14 x 18 dp)
+#76 LAYOUT OVERLAP « Post-refrain » over the touchable « Fermer le panneau » (36 x 16 dp)
+#76 LAYOUT OVERLAP « → 14 autres » over the touchable « Fermer le panneau » (74 x 18 dp)
+#76 LAYOUT OVERLAP « Le style conseille : Kick sur chaque temps : le socle régulier qui fait danser. » over the touchable « Fermer le panneau » (455 x 18 dp)
+#76 LAYOUT OVERLAP « QUEL EFFET ET COMBIEN » over the touchable « Fermer le panneau » (174 x 16 dp)
+#76 LAYOUT OVERLAP « Aucun effet : le son passe tel quel. » over the touchable « Fermer le panneau » (226 x 20 dp)
+#76 LAYOUT OVERLAP « Envois : réverbe 0 %, écho 0 % » over the touchable « Fermer le panneau » (208 x 20 dp)
+#76 LAYOUT OVERLAP « Régler les effets » over the touchable « Fermer le panneau » (110 x 20 dp)
+#76 LAYOUT OVERLAP « COMBIEN DE FOIS » over the touchable « Fermer le panneau » (123 x 16 dp)
+#76 LAYOUT OVERLAP « Une seule chaîne pour tout le morceau. » over the touchable « Fermer le panneau » (258 x 20 dp)
+#76 LAYOUT OVERLAP « Aucune courbe ne la fait bouger. » over the touchable « Fermer le panneau » (197 x 18 dp)
+#76 LAYOUT OVERLAP « AILLEURS ? » over the touchable « Fermer le panneau » (77 x 16 dp)
+#76 LAYOUT CONTRAST « 10 » 3.82:1 (needs 4.5:1, 13 sp)
+#76 > glisse 960 1000 960 300
+#76 DOIGT rien
+#77 ROUTE dialogue:track_sheet | MODE simple | EMPREINTE 27d4bc6dbb | project=p-dd6facb9 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 LAYOUT OVERLAP « Joue dans 23 parties sur 23. » over the touchable « Fermer le panneau » (189 x 18 dp)
+#77 LAYOUT OVERLAP « ↗ » over the touchable « Fermer le panneau » (13 x 24 dp)
+#77 LAYOUT OVERLAP « Réutiliser ce motif dans une autre partie » over the touchable « Fermer le panneau » (307 x 24 dp)
+#77 LAYOUT OVERLAP « Copier cette chaîne sur… » over the touchable « Fermer le panneau » (194 x 24 dp)
+#77 LAYOUT OVERLAP « HISTORIQUE » over the touchable « Fermer le panneau » (83 x 16 dp)
+#77 LAYOUT OVERLAP « Rien encore : chaque choix fait ici ou par le Guide s'inscrit ici, et se ramène d'un geste. » over the touchable « Fermer le panneau » (572 x 20 dp)
+#77 > retour
+#77 RETOUR
+#78 ROUTE ? | MODE simple | EMPREINTE 051330e276 | project=p-dd6facb9 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > touche 1590 861
+#78 DOIGT guide_open_where « Ouvrir l'écran : Où il joue »
+#79 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bf571bff86 | project=p-dd6facb9 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT OVERLAP « Texture » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (51 x 2 dp)
+#79 LAYOUT OVERLAP « Changer le son » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (91 x 18 dp)
+#79 LAYOUT OVERLAP « Souffle montant » over « Compris » (59 x 5 dp)
+#79 LAYOUT OVERLAP « Changer le son » over « Compris » (45 x 15 dp)
+#79 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Voir les bouts » (122 x 48 dp)
+#79 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Changer le son de Texture » (144 x 29 dp)
+#79 LAYOUT OVERLAP « Compris » over the touchable « Changer le son de Souffle montant » (59 x 20 dp)
+#79 LAYOUT OVERLAP « Compris » floats over the touchable « Souffle montant Changer le son Changer l » (96 x 46 dp)
+#79 LAYOUT CONTRAST « Mon morceau » 3.84:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Rythme » 2.96:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Clavier » 2.96:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Mix » 2.96:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Partager » 2.96:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Touche pour changer les accords de tout le morceau. » 2.80:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « 4 mes. » 2.78:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « 8 mes. » 2.80:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « 4 mes. » 2.80:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « 7 mes.  ·  Cacher les bouts (2) » 2.80:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « 1 mes.  ·  mélange de pistes d'autres parties » 2.80:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « 6 mes.  ·  mélange de pistes d'autres parties » 2.80:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « 9 mes.  ·  Voir les bouts (3) » 2.80:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « MES PISTES » 3.88:1 (needs 4.5:1, 12 sp)
+#79 LAYOUT CONTRAST « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » 2.76:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Changer le son » 2.72:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Changer le son » 2.74:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « Sauvegardé » 3.76:1 (needs 4.5:1, 13 sp)
+#79 LAYOUT CONTRAST « cette partie » 3.80:1 (needs 4.5:1, 11 sp)
+#79 LAYOUT CONTRAST «  Tempo » 3.00:1 (needs 4.5:1, 12 sp)
+#79 LAYOUT CONTRAST « en boucle » 3.80:1 (needs 4.5:1, 12 sp)
+#79 LAYOUT CONTRAST « mesure 2/8 » 3.80:1 (needs 4.5:1, 14 sp)
+#79 LAYOUT CONTRAST « ? » 2.94:1 (needs 3.0:1, 16 sp)
+#79 LAYOUT CONTRAST « 33 % » 2.94:1 (needs 4.5:1, 13 sp)
+#79 > touche 957 810
+#79 DOIGT part_menu_5
+#79 DIALOGUE 0.3 s
+#80 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE ef8a48a6f3 | project=p-dd6facb9 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 960 1174
+#80 DOIGT part_what_plays_5 « Ce qui joue »
+#80 DIALOGUE 0.3 s
+#81 ROUTE dialogue:what_plays | MODE simple | EMPREINTE f071a16204 | project=p-dd6facb9 no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 LAYOUT CONTRAST « Qui joue où » 1.72:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « 1. A · Intro : Batterie, Stabs, Lead, Texture » 2.14:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « 3. E · Pré-refrain : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » 2.78:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « 8. F · Refrain 2 : Batterie, Stabs, Lead, Contre-chant, Doublure, Texture, Boucle » 2.40:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « 10. G · Post-refrain : Batterie, Stabs, Lead, Doublure, Texture, Boucle » 3.50:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « 19. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » 3.83:1 (needs 4.5:1, 14 sp)
+#81 LAYOUT CONTRAST « Fermer » 2.33:1 (needs 4.5:1, 14 sp)
+#81 > glisse 960 950 960 250
+#81 DOIGT rien
+#81 DIALOGUE 0.2 s
+#82 ROUTE dialogue:what_plays | MODE simple | EMPREINTE f0e8d0da07 | project=p-dd6facb9 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 LAYOUT CONTRAST « 15. C · Refrain : Batterie, Lead, Contre-chant, Boucle » 1.73:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « 16. D · Pont : Batterie, Stabs, Lead, Texture, Souffle montant, Boucle » 2.14:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « 18. C · Refrain : Batterie, Stabs, Lead, Doublure, Texture, Souffle montant, Boucle » 2.78:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « 20. C · Refrain : Batterie, Stabs, Lead, Contre-chant, Doublure, Boucle » 2.66:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « 21. H · Refrain 3 : Batterie, Stabs, Lead, Contre-chant, Doublure, Texture, Boucle » 2.08:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « Tout le morceau » 2.51:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « B · Couplet » 2.20:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « Batterie » 4.31:1 (needs 4.5:1, 16 sp)
+#82 LAYOUT CONTRAST « Bouge : Filtre Coupure » 3.80:1 (needs 4.5:1, 16 sp)
+#82 > touche 927 977
+#82 DOIGT rien (texte « Stabs »)
+#82 DIALOGUE 0.2 s
+#83 ROUTE dialogue:what_plays | MODE simple | EMPREINTE f0e8d0da07 | project=p-dd6facb9 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > touche 1334 1128
+#83 DOIGT what_plays_close « Fermer »
+#83 DIALOGUE 0.3 s
+#84 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d110171919 | project=p-dd6facb9 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 584 162
+#84 DOIGT song_chords « Accords du morceau »
+#85 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 21e64abb06 | project=p-dd6facb9 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 LAYOUT OVERLAP « R · Refrain 5 » over the touchable « Fermer le panneau » (82 x 20 dp)
+#85 > glisse 960 1050 960 350
+#85 DOIGT rien
+#86 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE b257f18f34 | project=p-dd6facb9 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 LAYOUT OVERLAP « S · Refrain à fond » over the touchable « Fermer le panneau » (116 x 20 dp)
+#86 > touche 546 794
+#86 DOIGT chord_5_0 « Si m »
+#87 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE 0ef1d86d9c | project=p-dd6facb9 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 588 638
+#87 DOIGT chord_pick_5 « Sol »
+#88 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 66b8bdba75 | project=p-dd6facb9 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 LAYOUT OVERLAP « F · Refrain 2 » over the touchable « Jouer depuis une partie » (81 x 4 dp)
+#88 LAYOUT OVERLAP « Si m » over the touchable « Fermer le panneau » (29 x 17 dp)
+#88 LAYOUT OVERLAP « Sol » over the touchable « Fermer le panneau » (22 x 17 dp)
+#88 LAYOUT OVERLAP « Ré » over the touchable « Fermer le panneau » (17 x 17 dp)
+#88 LAYOUT OVERLAP « La » over the touchable « Fermer le panneau » (16 x 17 dp)
+#88 > touche 636 821
+#88 DOIGT chord_5_1 « Sol »
+#89 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE d4426b3b30 | project=p-dd6facb9 no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 > touche 678 737
+#89 DOIGT chord_pick_6 « La »
+#90 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE a1b9c5582c | project=p-dd6facb9 no tuto
+#90 SON Son : la musique du projet joue en boucle.
+#90 > touche 546 1177
+#90 DOIGT chord_7_0 « Si m »
+#91 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE f12f2f70c9 | project=p-dd6facb9 no tuto
+#91 SON Son : la musique du projet joue en boucle.
+#91 > touche 588 1008
+#91 DOIGT chord_pick_5 « Sol »
+#92 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE bdfdbb00fd | project=p-dd6facb9 no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 LAYOUT OVERLAP « H · Refrain 3 » over the touchable « Jouer depuis une partie » (84 x 4 dp)
+#92 > touche 636 1177
+#92 DOIGT chord_7_1 « Sol »
+#93 ROUTE dialogue:chord_pick_0 | MODE simple | EMPREINTE 94427e16b5 | project=p-dd6facb9 no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > touche 678 1080
+#93 DOIGT chord_pick_6 « La »
+#94 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE e371743704 | project=p-dd6facb9 no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > glisse 1300 1000 1300 200
+#94 DOIGT rien
+#95 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE 123fce9b68 | project=p-dd6facb9 no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > glisse 1300 150 1300 1180
+#95 DOIGT rien
+#96 ROUTE dialogue:song_chords_sheet | MODE simple | EMPREINTE bc8da36143 | project=p-dd6facb9 no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 LAYOUT OVERLAP « S · Refrain à fond » over the touchable « Fermer le panneau » (116 x 15 dp)
+#96 > touche 877 105
+#96 DOIGT song_chords_apply « Appliquer à tout le morceau »
+#97 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a562ab6c6c | project=p-dd6facb9 no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 1796 42
+#97 DOIGT top_song « Jouer le morceau »
+#98 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE db46b8a395 | project=p-dd6facb9 no tuto
+#98 SON Son : le morceau joue (partie « B »).
+#98 > fin
+#98 BENCH-VERDICT ok where=seat.fin
+#98 FIN : fin

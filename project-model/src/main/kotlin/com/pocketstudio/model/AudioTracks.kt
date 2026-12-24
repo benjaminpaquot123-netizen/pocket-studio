@@ -35,6 +35,11 @@ data class AudioTrack(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val frozenFrom: Int? = null,
     /** What the frozen track was when it was rendered ([Freeze.signature]): the song changed since when it differs. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val frozenSignature: Int = 0,
+    /**
+     * What else its frozen sound was made with ([Freeze.context]: how long the parts last, the kick it
+     * ducks under). Null (left out of the file): frozen before it was noted, never said changed for it.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val frozenContext: Int? = null,
 ) {
     /** Every take kept besides the one playing, newest first ([previous], then [older]). */
     val otherTakes: List<AudioClip> get() = listOfNotNull(previous) + older
@@ -48,7 +53,7 @@ data class AudioTrack(
             .take(MAX_TAKES - 1)
             .map { it.sanitized() }
         return copy(
-            name = name.take(InstrumentTrack.MAX_NAME).ifBlank { "Audio ${id + 1}" },
+            name = name.takeWhole(InstrumentTrack.MAX_NAME).ifBlank { "Audio ${id + 1}" },
             color = color.coerceIn(0, InstrumentTrack.COLORS - 1),
             clip = c,
             previous = others.firstOrNull(),
@@ -141,9 +146,18 @@ data class AudioClip(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val take: Int = 0,
     /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
+    /**
+     * C18T-68: sung on a variation whose part still played this track from another scene, it was brought
+     * home ([broughtHome]); what the part played before, given back with that scene's take ([chooseTake]).
+     * Left out of the file when null.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val instead: PlayedInstead? = null,
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = fit && !song && bpm > 0.0
+
+    /** It plays stretched to [projectBpm]: it [follows], and the stretch reaches that far ([AutoTempo.canFit]). */
+    fun stretchedTo(projectBpm: Double): Boolean = follows && AutoTempo.canFit(bpm, projectBpm)
 
     /** « Décaler la prise » as the user set it (see [nudgeMs]). */
     val manualOffsetMs: Float get() = nudgeMs ?: offsetMs
@@ -155,7 +169,7 @@ data class AudioClip(
     fun manualOffsetFrames(sampleRate: Int): Int = Math.round(manualOffsetMs / 1000.0 * sampleRate).toInt()
 
     fun sanitized(): AudioClip = copy(
-        name = name.take(40),
+        name = name.takeWhole(40),
         seconds = seconds.takeIf { it.isFinite() }?.coerceIn(0.0, 600.0) ?: 0.0,
         start = start.coerceIn(0, if (song) MAX_SONG_START else MAX_START),
         loopSteps = ((loopSteps.coerceIn(8, MAX_LOOP) + 3) / 4) * 4,
@@ -179,11 +193,13 @@ data class AudioClip(
      * swung sixteenth) at [projectBpm], the rest goes into « Décaler la prise ». A scene clip
      * never starts at or past its scene's end ([sceneSteps]): there it would never play, so a
      * cut that long keeps the clip's start and the kept sound starts there.
+     * [cutSeconds] are the file's: a loop that follows the tempo is heard stretched, so is its cut (C18-rythme-379).
      */
     fun afterCutStart(cutSeconds: Double, projectBpm: Double, sceneSteps: Int = Int.MAX_VALUE): AudioClip {
         if (cutSeconds <= 0.0 || !cutSeconds.isFinite() || projectBpm <= 0.0) return this
         val eighthMs = 30_000.0 / projectBpm
-        val total = offsetMs + cutSeconds * 1000.0
+        val heard = if (stretchedTo(projectBpm)) cutSeconds * bpm / projectBpm else cutSeconds
+        val total = offsetMs + heard * 1000.0
         val eighths = Math.round(total / eighthMs).toInt()
         val max = if (song) MAX_SONG_START else MAX_START
         val newStart = (start + eighths * 2).coerceIn(0, max)
@@ -193,8 +209,19 @@ data class AudioClip(
         return copy(start = newStart, offsetMs = rest.toFloat().coerceIn(-MAX_OFFSET_MS, MAX_OFFSET_MS), nudgeMs = manualOffsetMs)
     }
 
-    /** Sixteenths it lasts at [bpm] (rounded up). */
-    fun steps(bpm: Double): Int = kotlin.math.ceil(seconds * bpm / 15.0 - 1e-6).toInt().coerceAtLeast(1)
+    /** Sixteenths it lasts in a project at [projectBpm] (rounded up): a loop stretched to it keeps its own (C18-rythme-22). */
+    fun steps(projectBpm: Double): Int =
+        kotlin.math.ceil(seconds * (if (stretchedTo(projectBpm)) bpm else projectBpm) / 15.0 - 1e-6).toInt().coerceAtLeast(1)
+
+    /**
+     * Steps of its sound already heard [step] steps after its scene began to play (0 before its start):
+     * a part that carries on from the one before starts further in the take (C18-rythme-165).
+     */
+    fun playedBefore(step: Int): Int = when {
+        step <= start -> 0
+        once -> step - start
+        else -> (step - start) % loopSteps.coerceAtLeast(1)
+    }
 
     /**
      * The loop the engine plays it on. [sceneSteps]: the scene plays alone, that long (null: a
@@ -214,8 +241,8 @@ data class AudioClip(
     /** [offsetMs] in frames at [sampleRate]. */
     fun offsetFrames(sampleRate: Int): Int = Math.round(offsetMs / 1000.0 * sampleRate).toInt()
 
-    /** True when it was recorded at another tempo than [projectBpm] (it no longer falls on the beat). */
-    fun tempoDiffers(projectBpm: Double): Boolean = bpm > 0.0 && kotlin.math.abs(bpm - projectBpm) >= 0.5
+    /** True when it was recorded at another tempo than [projectBpm] and does not follow it (it no longer falls on the beat). */
+    fun tempoDiffers(projectBpm: Double): Boolean = bpm > 0.0 && !stretchedTo(projectBpm) && kotlin.math.abs(bpm - projectBpm) >= 0.5
 
     /** The bar (1 = the first) it starts on, in [stepsPerBar]. */
     fun startBar(stepsPerBar: Int): Int = start / stepsPerBar.coerceAtLeast(1) + 1
@@ -243,7 +270,8 @@ data class AudioClip(
         fun barsFor(seconds: Double, bpm: Double, beatsPerBar: Int = 4): Int {
             val bars = seconds * bpm / 60.0 / beatsPerBar
             if (!bars.isFinite() || bars <= 1.0) return 1
-            return kotlin.math.ceil(bars - 0.02).toInt().coerceIn(1, MAX_LOOP / 16)
+            // As many whole bars as the longest loop holds (C18-rythme-23: 51 in 5/4, never a cut one).
+            return kotlin.math.ceil(bars - 0.02).toInt().coerceIn(1, MAX_LOOP / (beatsPerBar.coerceAtLeast(1) * 4))
         }
     }
 }
@@ -297,7 +325,8 @@ fun Project.audioEndBars(): Int = audioTracks.maxOfOrNull { t ->
 /**
  * Audio track [id] sounds in song [part]; null: scene [scene] played on its own (live or a loop
  * export), where a song clip stays silent (it belongs to the song: it plays in song playback and
- * its export). A scene clip sounds only with its own scene ([AudioClip.scene]).
+ * its export). A scene clip sounds only with its own scene ([AudioClip.scene]): the one the part
+ * plays for this track.
  */
 fun Project.audioPlays(id: Int, part: SongPart?, scene: Int = this.scene): Boolean {
     val clip = audioTracks.firstOrNull { it.id == id }?.clip
@@ -322,7 +351,56 @@ fun Project.chooseTake(id: Int, index: Int): Project {
     val chosen = others.getOrNull(index) ?: return this
     val kept = listOfNotNull(t.clip) + others.filterIndexed { i, _ -> i != index }
     // Another take on a frozen track's audio: no longer the frozen sound (the notes play again).
-    return withAudioTrack(t.copy(clip = chosen, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0))
+    return playedFor(t, chosen).withAudioTrack(t.copy(clip = chosen, previous = kept.firstOrNull(), older = kept.drop(1), frozenFrom = null, frozenSignature = 0, frozenContext = null))
+}
+
+/**
+ * What the parts of a take's scene played before it was brought home ([AudioClip.instead]): the scene of
+ * take number [take] of the track (its number, not its place: scenes move). [from]: for each of those
+ * parts, in the song's order, the bar it carried on from ([SongPart.from]); -1: it played yet another
+ * scene, where that take was silent.
+ */
+@Serializable
+data class PlayedInstead(val take: Int, val from: List<Int>)
+
+/**
+ * A take just sung on scene [scene] is heard in its parts (C18T-68): when each of them plays audio
+ * track [id] from another scene (a variation made from a part with a voice), they all play it from
+ * their own again, from its start. One that already does: the others were set otherwise on purpose,
+ * and stay so. [over]: the take it replaces.
+ */
+internal fun Project.broughtHome(id: Int, scene: Int, over: AudioClip?): Pair<Project, PlayedInstead?> {
+    val key = SongPart.audio(id)
+    val parts = song.filter { it.scene == scene }
+    if (parts.isEmpty() || parts.any { it.sceneFor(key) == scene }) return this to null
+    val home = song.map { if (it.scene == scene) it.withScene(key, scene) else it }
+    val before = parts.map { if (it.sceneFor(key) == over?.scene) it.fromBars(key) else -1 }
+    return copy(song = home) to over?.takeIf { before.any { from -> from >= 0 } }?.let { PlayedInstead(it.take, before) }
+}
+
+/** Audio track [track] going from the take playing to take [to]: the parts one of them was brought home in ([AudioClip.instead]) follow. */
+private fun Project.playedFor(track: AudioTrack, to: AudioClip): Project {
+    val key = SongPart.audio(track.id)
+    // The scene the parts of [take] played before it was sung (null: they were not brought home for it).
+    fun before(take: AudioClip?): Int? = take?.instead?.let { was ->
+        (listOfNotNull(track.clip) + track.otherTakes).firstOrNull { it !== take && it.take == was.take }?.scene?.takeIf { it != take.scene }
+    }
+    val from = track.clip
+    val back = before(from)?.takeIf { it == to.scene }
+    val home = before(to)
+    if (back == null && home == null) return this
+    var nth = 0
+    return copy(song = song.map { part ->
+        when {
+            back != null && part.scene == from?.scene -> {
+                val bars = from.instead?.from.orEmpty().let { it.getOrNull(nth++) ?: 0 }
+                if (key in part.play || bars < 0) part
+                else part.withScene(key, back).let { if (bars == 0) it else it.copy(from = it.from + (key to bars)) }
+            }
+            home != null && part.scene == to.scene && part.play[key] == home -> part.withScene(key, part.scene)
+            else -> part
+        }
+    })
 }
 
 /**
@@ -351,13 +429,16 @@ fun Project.audioSpans(id: Int): List<List<ClosedFloatingPointRange<Float>>> {
         val partStart = at
         at += steps
         if (steps <= 0 || !audioPlays(id, part)) return@map emptyList()
+        // What the part before already played of it, when this one carries on (« Fill à la fin », C18-rythme-165).
+        val carried = part.fromBars(SongPart.audio(id)) * stepsPerBar
         // Stretches in steps from the part's start, then as fractions.
         val stretches = when {
             clip.song -> listOf(clip.start - partStart to clip.start - partStart + length)
-            clip.once -> listOf(clip.start to clip.start + length)
+            clip.once -> listOf(clip.start - carried to clip.start - carried + length)
             else -> {
                 val loop = clip.loopSteps.coerceAtLeast(1)
-                (clip.start until steps step loop).take(256).map { it to it + minOf(length, loop) }
+                val first = clip.start + ((carried - clip.start) / loop).coerceAtLeast(0) * loop - carried
+                (first until steps step loop).take(256).map { it to it + minOf(length, loop) }
             }
         }
         stretches.mapNotNull { (a, b) ->

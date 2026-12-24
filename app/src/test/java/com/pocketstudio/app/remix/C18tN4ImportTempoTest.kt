@@ -63,6 +63,15 @@ class C18tN4ImportTempoTest {
         assertEquals("$said", listOf(tooFar), said)
     }
 
+    /** Its parts made bricks hold a long song past one part's 256 bars: 18:20 heard, 321 bars made (8:02), 10:19 cut. */
+    @Test
+    fun theBricksOfALongSongTooFarAreCountedWhole() {
+        val long = StemSet(File("long"), "Long", 1100.0, 0L, SongInfo(bpm = 70.0, firstBeat = 0.0, root = 9, minor = true))
+        val p = Project(tempoBpm = 160.0)
+        val said = importNotes(long, p, SongImport.defaults(p).copy(takeTempo = false, bricks = true))
+        assertTrue("$said", said.any { "La fin de Long sera coupée" in it && "10:19" in it })
+    }
+
     @Test
     fun controlWithinTheDoubleItFollowsMyTempo() {
         val said = notes(140.0, takeTempo = false)

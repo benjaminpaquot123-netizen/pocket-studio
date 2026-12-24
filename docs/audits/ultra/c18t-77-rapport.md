@@ -71,7 +71,7 @@ Après la fusion de `eq/c18t-n2` (9b5d195f29) demandée par le chef, tête `f9f3
 
 ## Tests
 tests: *C18t77* *GestureBudgetTest *Zone3Round2Test
-fichiers: app/src/main/java/com/pocketstudio/app/midi/AutoKnobsVm.kt, app/src/main/java/com/pocketstudio/app/midi/MidiScreen.kt, app/src/main/java/com/pocketstudio/app/playback/PlaybackService.kt, app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsFullScreen.kt, app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt, app/src/main/java/com/pocketstudio/app/synth/TrackBar.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/test/java/com/pocketstudio/app/C18t77AutomateTrackTest.kt, app/src/test/java/com/pocketstudio/app/C18t77ControllerStopTest.kt, app/src/test/java/com/pocketstudio/app/C18t77DeletedPackTest.kt, app/src/test/java/com/pocketstudio/app/C18t77ExcerptTest.kt, app/src/test/java/com/pocketstudio/app/C18t77HeardBarTest.kt, app/src/test/java/com/pocketstudio/app/C18t77LearnLeftTest.kt, app/src/test/java/com/pocketstudio/app/C18t77MuteSettingsTest.kt, app/src/test/java/com/pocketstudio/app/C18t77RemixHomeTest.kt, app/src/test/java/com/pocketstudio/app/C18t77SoundFolderTest.kt, app/src/test/java/com/pocketstudio/app/ui/C18t77LeftoversTest.kt
+fichiers: app/src/main/java/com/pocketstudio/app/midi/AutoKnobsVm.kt, app/src/main/java/com/pocketstudio/app/midi/MidiScreen.kt, app/src/main/java/com/pocketstudio/app/playback/PlaybackService.kt, app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsFullScreen.kt, app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt, app/src/main/java/com/pocketstudio/app/synth/TrackBar.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/test/java/com/pocketstudio/app/C18t77AutomateTrackTest.kt, app/src/test/java/com/pocketstudio/app/C18t77ControllerStopTest.kt, app/src/test/java/com/pocketstudio/app/C18t77DeletedPackTest.kt, app/src/test/java/com/pocketstudio/app/C18t77ExcerptTest.kt, app/src/test/java/com/pocketstudio/app/C18t77HeardBarTest.kt, app/src/test/java/com/pocketstudio/app/C18t77LearnLeftTest.kt, app/src/test/java/com/pocketstudio/app/C18t77MuteSettingsTest.kt, app/src/test/java/com/pocketstudio/app/C18t77RemixHomeTest.kt, app/src/test/java/com/pocketstudio/app/C18t77SoundFolderTest.kt, app/src/test/java/com/pocketstudio/app/ui/C18t77LeftoversTest.kt, app/src/test/java/com/pocketstudio/app/human/Zone3Round2Test.kt, app/src/test/java/com/pocketstudio/app/ui/GestureBudgetTest.kt
 chemin: Remix, retour par « Accueil » puis tableau des pistes | test: C18t77RemixHomeTest#backFromHomeTheBoardIsTheProjectsSong
 chemin: Clavier, piste à sample | test: C18t77MuteSettingsTest#aTrackPlayedByASoundFileDoesNotShowTheSynthsSettings
 chemin: Clavier, piste 808 | test: C18t77MuteSettingsTest#aTrackPlayedByThe808DoesNotShowTheSynthsSettings
@@ -104,7 +104,7 @@ corrige: C18-rythme-336 | gravité: mineur
 corrige: C18-rythme-416 | gravité: mineur
 corrige: C18-rythme-431 | gravité: mineur
 
-## Retour du 2026-12-24 : deux rouges de `GestureBudgetTest`
+## Retour du 2026-12-24 : deux rouges de `GestureBudgetTest`, et un troisième trouvé en chemin
 Constat, rejoué sur `6f3fe263` (39 tests, 2 rouges) : `changingATracksSoundFromItsNameIsTwoGestures` et `changingASoundFromTheReadyCardIsTwoTouches`, tous deux « nothing tagged synth_sounds_0 to touch ».
 Troisième rouge de la même famille, trouvé en rejouant toutes les classes qui ouvrent une feuille de sons : `Zone3Round2Test#aTracksNewSoundAndItsDeletionAreSaid`, « nothing to touch: « Basses » ».
 
@@ -121,3 +121,14 @@ Aucun fichier de l'appli n'est touché par ce retour, donc aucun des fichiers te
 Pourquoi raté la première fois : ces deux classes n'étaient ni dans mes tests ciblés, ni dans la garde transverse. Proposition au chef : ajouter `GestureBudgetTest` et `Zone3Round2Test` à `scripts/bench/garde-classes.txt` (fichier hors de ma liste).
 
 Tests du retour : 73 classes de l'appli qui ouvrent une feuille de sons, touchent un nom de piste ou comptent les gestes, et celles du lot, jouées en deux fois ; 0 rouge après correction.
+
+À savoir, un précédent : le lot REP-T17-FEUILLES avait déjà ouvert la feuille de la première piste sur « Mélodies », puis l'avait retiré (`53ad2823aa`), parce que sa fiche ne le demandait pas et que ce même test de `Zone3Round2Test` cassait. La fiche de 416 le demande maintenant : ce lot revient donc, exprès, sur ce retrait.
+
+Limites du retour :
+- Les deux classes de tests anciennes sont hors des « Fichiers permis » de la fiche ; elles changent sur le message de retour du chef, qui le permet quand le lot a voulu le changement.
+- `GestureBudgetTest` calcule le dossier attendu avec `familyOfTrack`, la fonction de l'appli ; « nom muet et sans note = Leads » est fixé en dur ailleurs, dans `TrackSoundFamilyTest#theNameFirstThenTheNotes`. Aucun test ne fixe en dur « première piste « Synthé » neuve = Mélodies ».
+
+Vérifications du retour, sur `b0a8da54` :
+- `scripts/bench/garde-transverse.sh` : 0 rouge côté appli ; code de sortie 1 par la ligne « langues », où le seul test rouge est l'hérité `I18nCatalogTest#noTranslationIsLeftUnused`.
+- `scripts/bench/selftest.sh` : vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés).
+- `:project-model:test` en entier : pas rejoué, aucun fichier du modèle n'a changé depuis `6f3fe263`.

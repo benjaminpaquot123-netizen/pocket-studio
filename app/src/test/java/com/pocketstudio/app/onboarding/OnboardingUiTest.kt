@@ -266,15 +266,19 @@ class OnboardingUiTest {
         compose.onNodeWithTag("wizard_mood_theory", useUnmergedTree = true).assertExists()
     }
 
+    /**
+     * T18-02, V2-026, in place of « from the third step on » (closingTheAssistantAsksFromTheThirdStep): « Je touche ✕ après
+     * avoir choisi un style : l'appli demande avant de perdre mes choix. »
+     */
     @Test
-    fun closingTheAssistantAsksFromTheThirdStep() {
+    fun closingTheAssistantAsksOnceAStyleIsChosen() {
         var closed = 0
-        var ui by androidx.compose.runtime.mutableStateOf(houseUi(1))
+        var ui by androidx.compose.runtime.mutableStateOf(WizardUi(open = true))
         compose.setContent { PocketStudioTheme { WizardScreen(ui, PacksUi(IndexState.Unavailable), null, WizardActions(close = { closed++ })) } }
-        // Step 2: little to lose, it closes at once.
+        // No style yet: nothing to lose, it closes at once.
         compose.onNodeWithTag("wizard_close").performClick()
         assertEquals(1, closed)
-        ui = houseUi(2)
+        ui = houseUi(1)
         compose.onNodeWithTag("wizard_close").performClick()
         assertEquals(1, closed)
         compose.onNodeWithText("Quitter sans créer le morceau ?").assertExists()

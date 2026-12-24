@@ -68,4 +68,58 @@ class C18t22VersionModelTest {
         assertNull("nothing left to empty there", one.withClearedCell(key, 1))
         assertEquals(emptyList<String>(), one.withClearedCell(key, 0)!!.playing())
     }
+
+    private fun passage(scene: Int, file: String) = RemixCell(scene, file, file)
+
+    private fun remixed(vararg cells: RemixCell) = song().let { it.copy(remix = it.remix.copy(setId = "set1", cells = cells.toList())) }.sanitized()
+
+    private fun Project.passages() = remix.cells.associate { brickOf(it.scene) to it.file }
+
+    /** The passages of a version of the same song are its own, whatever was laid or emptied since. */
+    @Test
+    fun thePassagesOfAVersionComeBackWithIt() {
+        val kept = remixed(passage(0, "a.wav")).kept()
+        val since = kept.copy(remix = kept.remix.copy(cells = listOf(passage(0, "b.wav"), passage(1, "c.wav")))).sanitized()
+        val back = since.restoreVersion(0, 2L)
+        assertEquals(mapOf("Couplet" to "a.wav"), back.passages())
+        assertEquals(mapOf("Couplet" to "b.wav", "Refrain" to "c.wav"), back.restoreVersion(0, 3L).passages())
+    }
+
+    /** A passage only a version still names: its sound stays on the phone and goes into the .zip. */
+    @Test
+    fun theSoundOfAPassageOnlyAVersionNamesIsKept() {
+        val kept = remixed(passage(0, "a.wav")).kept()
+        val emptied = kept.copy(remix = kept.remix.copy(cells = emptyList())).sanitized()
+        assertEquals(true, "a.wav" in emptied.everySoundFile())
+    }
+
+    /** Written then read again, a version still puts its passages and its voice back. */
+    @Test
+    fun aVersionReadAgainStillKnowsItsBricks() {
+        val p = remixed(passage(0, "a.wav")).kept()
+        val since = p.copy(remix = p.remix.copy(cells = emptyList())).sanitized()
+        assertEquals(mapOf("Couplet" to "a.wav"), ProjectJson.decode(ProjectJson.encode(since)).restoreVersion(0, 2L).passages())
+    }
+
+    private fun SongVersion.asBefore() = copy(passages = null, passagesOf = null, clipBricks = null, pads = null, effects = null)
+
+    /** A version saved before it knew them: today's passages follow their brick, and its file is read. */
+    @Test
+    fun anOldVersionLeavesTodaysPassagesOnTheirBricks() {
+        val kept = remixed(passage(0, "a.wav")).kept()
+        val old = kept.copy(songVersions = kept.songVersions.map { it.asBefore() })
+        val text = ProjectJson.encode(old)
+        assertEquals(false, "clipBricks" in text || "passagesOf" in text)
+        val back = ProjectJson.decode(text).restoreVersion(0, 2L)
+        assertEquals(mapOf("Couplet" to "a.wav"), back.passages())
+    }
+
+    /** The same music put aside before and after the update is one version, the one that knows its bricks. */
+    @Test
+    fun anOldVersionOfTheSameMusicIsNotKeptTwice() {
+        val kept = remixed(passage(0, "a.wav")).kept()
+        val again = kept.copy(songVersions = kept.songVersions.map { it.asBefore() }).withVersionKept(SongVersion.BEFORE_TAKE, 2L)
+        assertEquals(1, again.songVersions.size)
+        assertEquals(1, again.songVersions[0].passages?.size)
+    }
 }

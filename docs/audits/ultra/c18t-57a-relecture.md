@@ -1,0 +1,38 @@
+# C18T-57A : relecture neuve
+
+relu : 0a46ef99e
+
+## Méthode
+
+Un agent neuf, qui n'a pas écrit le code, a lu le diff du lot, les tests, les traductions, le rapport, les décisions et les fichiers qui réagissent (PlaybackService, MyExports, GenerateViewModel, SoundLibraryViewModel). Lecture seule : aucun test joué, aucun téléphone. Le code a été relu sur 32dc83916 ; seuls le rapport et les décisions sont entrés ensuite, relus sur la tête ci-dessus.
+
+## Première relecture (code b33ce42b7) : 0 bloquant, 1 grave
+
+- Grave, corrigé par f7626baad (rouge) et 098e366f4 (vert) : la carte « Un appel ou une autre appli a pris le son » accusait un appel quand l'appli jouait elle-même un fichier de « Mes exports ».
+- Gêne, corrigée par les mêmes commits : une vieille écoute ratée se disait en ouvrant « Mes projets ».
+- Les autres remarques sont corrigées dans les textes ou déclarées dans le rapport. Les deux cartes superposées : 32dc83916.
+
+## Seconde relecture : remarques
+
+1. **Gêne**, `ui/AppRoot.kt:375-379` : un vrai appel en bannière, ou une autre musique, reste muet si une feuille, un menu ou le volet de notifications est ouvert à ce moment. La phrase du lot 40 n'est tenue qu'en partie. Condition lue ; comportement du téléphone supposé.
+2. **Détail**, `ui/AppRoot.kt:376` : « Générer » n'arrête pas la chanson (partage du son), le filtre `generated` n'est qu'une précaution et son test force l'état à la main.
+3. **Détail**, `ui/AppRoot.kt:371` et `382` : la carte peut se montrer tard, même sur un autre projet.
+4. **Détail**, `ui/AppRoot.kt:393-415` : tourner le téléphone pendant l'écoute ratée affichée efface la fenêtre.
+5. **Détail**, `ui/AppRoot.kt:393-415` et `library/SoundLibraryViewModel.kt:593-608` : `dismissMessage()` marque la bibliothèque comme affichée ; un téléchargement raté juste après pourrait s'effacer sans être lu. Chaîne étroite, déduite.
+6. **Détail, à confirmer**, `session/LivePadsFullScreen.kt:271` : un enregistrement lancé hors du plein écran ne s'y verrait pas, s'il y survit.
+7. **Détail**, tests : « Mes exports » sans appui sur l'écoute ; l'appel sans chanson en lecture ; trois sorties de Pad Live et l'attente derrière la carte de l'Acid non testées ; un `println` dans `C18t57aMutedPadTest`.
+
+## Tenu, par lecture
+
+V1-053, C18-morceau-28 et 29, C18-remix-132, C18-live-119 (côté AppRoot), AIL-39, AIL-51, lots 26, 32 et 81, C18-rythme-254, V1-150, les 14 traductions, le périmètre.
+
+## Pas vérifié
+
+Les chiffres des tests, les captures, un vrai appel sur un téléphone.
+
+## Textes, relus sur la tête finale
+
+- **Détail** : dans les décisions, « efface la panne d'écoute et le mot « prêt », rien d'autre » est incomplet : `dismissMessage()` marque aussi la bibliothèque comme affichée. Le rapport le dit.
+- **Détail** : la ligne « corrige: V1-150 » du rapport ne vaut que pour les deux textes de `AppRoot.kt` ; `KitAndPadSheets.kt`, `Console.kt` et `DefaultNames.kt` restent à faire, V1-150 reste ouvert pour eux.
+
+Verdict : 0 bloquant, 0 grave

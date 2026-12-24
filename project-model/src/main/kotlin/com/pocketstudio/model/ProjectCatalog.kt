@@ -83,7 +83,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         try {
             val samples = File(store.folder(id), SAMPLES)
             if (samples.isDirectory) samples.copyRecursively(File(store.folder(copy), SAMPLES), overwrite = true)
-            store.save(copy, before.copy(name = name.take(MAX_NAME)).sanitized())
+            store.save(copy, before.copy(name = name.take(MAX_NAME)).sanitized().anOrdinarySong())
         } catch (e: Exception) {
             store.folder(copy).deleteRecursively()
             throw if (e is IOException) e else IOException(tr("copie impossible"), e)
@@ -116,7 +116,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         try {
             val samples = File(store.folder(id), SAMPLES)
             if (samples.isDirectory) samples.copyRecursively(File(store.folder(copy), SAMPLES), overwrite = true)
-            store.save(copy, source.copy(name = name.take(MAX_NAME)))
+            store.save(copy, source.copy(name = name.take(MAX_NAME)).anOrdinarySong())
         } catch (e: Exception) {
             // A half-copied folder (storage full…) would show up as a broken project: remove it.
             store.folder(copy).deleteRecursively()
@@ -124,6 +124,13 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         }
         return copy
     }
+
+    /** C18-parcours-07: a copy of « Live » is a song like the others; the « Pad Live » card has only one of its own. */
+    private fun Project.anOrdinarySong(): Project = if (padLive.home) copy(padLive = padLive.copy(home = false)) else this
+
+    /** [p], about to be the project [id]: it stays Pad Live's own song only when no other project is. */
+    private fun oneLiveOnly(id: String, p: Project): Project =
+        if (p.padLive.home && list().any { it.padLive && it.id != id }) p.anOrdinarySong() else p
 
     /** Renames a project that is not open (an open one is renamed through its session). */
     @Throws(IOException::class)
@@ -157,6 +164,8 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
         val wanted = entry.substringBefore('@')
         val id = if (store.folder(wanted).exists()) newId() else wanted
         if (!from.renameTo(store.folder(id))) throw IOException(tr("restauration impossible"))
+        // Unreadable: it goes back as it is, the list says so.
+        runCatching { store.load(id) }.getOrNull()?.let { p -> oneLiveOnly(id, p).let { if (it != p) store.save(id, it) } }
         store.refreshMirror(id)
         return id
     }
@@ -177,7 +186,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             val read = runCatching {
                 java.util.zip.GZIPInputStream(f.inputStream()).bufferedReader(Charsets.UTF_8).use { ProjectJson.decode(it.readText()) }.sanitized()
             }.getOrNull() ?: return@forEach
-            runCatching { store.save(id, read.withoutSounds(read.sampleFiles)) }.onSuccess { restored++ }
+            runCatching { store.save(id, oneLiveOnly(id, read.withoutSounds(read.sampleFiles))) }.onSuccess { restored++ }
         }
         return restored
     }
@@ -370,7 +379,7 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
             val missing = read.sampleFiles.filterNot { File(dir, "$SAMPLES/$it").isFile }.toSet()
             // A name as long as the file allows (a crafted .zip) is cut as a rename would.
             val p = (if (missing.isEmpty()) read else read.withoutSounds(missing)).let { if (it.name.length > MAX_NAME) it.copy(name = it.name.take(MAX_NAME)) else it }
-            store.save(id, p)
+            store.save(id, oneLiveOnly(id, p))
             moveStems(stemsIn, p.remix.setId)
             return ImportedProject(id, missing.size)
         } catch (e: Throwable) {

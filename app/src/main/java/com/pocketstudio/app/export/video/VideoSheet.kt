@@ -237,7 +237,8 @@ fun VideoExportRoute(rhythmVm: RhythmViewModel, close: () -> Unit) {
         // Lot coquille4 (the motif of « Mes fichiers »): drawn off the main thread, kept on it.
         withContext(Dispatchers.Main) { preview = drawn }
     }
-    val share = { run.file?.let { WavExporter.share(context, listOf(it), tr("Partager la vidéo")) }; Unit }
+    val send = com.pocketstudio.app.export.rememberFileShare(tr("Partager la vidéo"), tr("Refaire la vidéo")) { vm.reset(); vm.start(rhythmVm) }
+    val share = { run.file?.let { send(listOf(it)) }; Unit }
     // Made: the share sheet opens once by itself (noted in the ViewModel: not again when the screen turns).
     LaunchedEffect(run.file) {
         if (run.file != null && !run.autoShared) {

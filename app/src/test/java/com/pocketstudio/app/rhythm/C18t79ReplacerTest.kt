@@ -263,6 +263,25 @@ class C18t79ReplacerTest {
         assertEquals("the first part, chosen, is followed", 1, vm.playFrom.value)
     }
 
+    /** « + partie » shows the new part, so ▶ starts there; undone, ▶ starts where it did, not from the last part. */
+    @Test
+    fun undoingAPartAddedPutsTheStartBack() {
+        val vm = open(song(5, listOf(0, 1, 2, 3)))
+        vm.newSongPart(false); idle()
+        assertEquals(4, vm.playFrom.value)
+        vm.undo(); idle()
+        assertEquals("back to the top", 0, vm.playFrom.value)
+        vm.redo(); idle()
+        assertEquals("the new part again", 4, vm.playFrom.value)
+        vm.undo(); idle()
+        assertEquals("back to the top again", 0, vm.playFrom.value)
+        vm.playSongPart(2); idle(100)
+        vm.togglePlay(); idle(100)
+        vm.newSongPart(false); idle()
+        vm.undo(); idle()
+        assertEquals("back to the part chosen", 2, vm.playFrom.value)
+    }
+
     /** « Boucle » put out between two edits: neither ↶ lights it again. */
     @Test
     fun anOlderChoiceNeverComesBackOverANewerOne() {

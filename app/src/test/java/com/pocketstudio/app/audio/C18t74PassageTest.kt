@@ -107,13 +107,16 @@ class C18t74PassageTest {
         })
     }
 
-    /** A late voice that ends well before its bar line loses nothing of its end. */
+    /** A late voice loses nothing of what is not sung again, whether it stops before its bar line or on it. */
     @Test
-    fun control_theEndOfALateVoiceIsKept() {
-        val clip = loop(120.0).copy(seconds = 17 * 6000 / 48_000.0).withOffset(40f)
-        val out = AudioEdits.passage(flat(17 * 6000, 0.1f), PunchIn(clip, 0, 16), flat(216_000, 0.2f), 0, 120.0)!!
-        assertEquals(17 * 6000 + 1920, out.pcm.frames)
-        assertEquals("its last word", 0.1f, out.pcm.data.last(), 0f)
+    fun theEndOfALateVoiceIsKept() {
+        for (steps in listOf(17, 20, 32)) for (ms in listOf(40f, 100f)) {
+            val clip = loop(120.0).copy(seconds = steps * 6000 / 48_000.0).withOffset(ms)
+            val out = AudioEdits.passage(flat(steps * 6000, 0.1f), PunchIn(clip, 0, 16), flat(216_000, 0.2f), 0, 120.0)!!
+            assertEquals("$steps steps, $ms ms", steps * 6000, out.pcm.frames - Math.round(out.leadSeconds * rate).toInt())
+            assertEquals("its last word, $steps steps", 0.1f, out.pcm.data.last(), 0f)
+            assertEquals("$steps steps, $ms ms", 32, loopAfter(clip, flat(steps * 6000, 0.1f), 0, 16, 120.0))
+        }
     }
 
     /** In the song nothing waits for a loop: a voice heard early still gets its last word whole. */

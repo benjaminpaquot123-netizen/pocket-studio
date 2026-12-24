@@ -1,0 +1,51 @@
+Écran 16 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap) » @ 113,69
+onglet ◎ « Kicks » @ 82,129
+onglet ○ « Caixas » @ 225,129
+onglet (main) « Claps » [sélectionné] @ 368,129
+onglet (points en rond) « Hi-hats fechados » @ 566,129
+onglet (points en rond) « Hi-hats abertos » [coupé] @ 790,129
+titre « SONS » @ 94,216
+icône ← @ 78,282
+texte « Sons embutidos » @ 486,282
+bouton (main) « Clap ✓ No pad agora » [sélectionné] @ 450,378
+icône ☆ @ 689,378
+bouton « Usar » @ 785,378
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad 5 (Clap). » @ 343,451
+titre « PACKS DE SONS » @ 171,552
+bouton « ? » @ 278,552
+texte « Baixe só se quiser; cada pack pode ser excluído para liberar espaço. » @ 356,599
+bouton (nuage et flèche) «  Baixar tudo (84 packs, 337,9 MB) » @ 450,661
+texte « 808 modernos » @ 125,732
+bouton « Baixar » @ 789,745
+texte « 72 sons · 2 MB » @ 109,763
+texte « Acid house » @ 106,816
+bouton « Baixar » @ 789,829
+texte « 116 sons · 2 MB » @ 112,847
+texte « Acid techno » @ 110,900
+bouton « Baixar » @ 789,913
+texte « 128 sons · 3 MB » @ 114,931
+texte « Afro house » @ 104,984
+bouton « Baixar » @ 789,997
+texte « 100 sons · 2 MB » @ 114,1015
+texte « Afrobeats » @ 98,1068
+bouton « Baixar » @ 789,1081
+texte « 108 sons · 2 MB » @ 114,1099
+texte « Akai MPC60 » @ 112,1152
+bouton « Baixar » @ 789,1165
+texte « 104 sons · 2 MB » @ 114,1183
+texte « Amapiano » @ 98,1236
+bouton « Baixar » @ 789,1249
+texte « 104 sons · 2 MB » @ 114,1267
+texte « Baixos livres » @ 113,1320
+bouton « Baixar » @ 789,1333
+texte « 19 sons · 3 MB » @ 107,1351
+texte « Madeiras » @ 94,1404
+bouton « Baixar » @ 789,1417
+texte « 1 som · 7 MB » @ 99,1435
+texte « Boom bap » @ 100,1488
+bouton « Baixar » [coupé] @ 789,1490
+texte « 120 sons · 3 MB » [coupé] @ 114,1507

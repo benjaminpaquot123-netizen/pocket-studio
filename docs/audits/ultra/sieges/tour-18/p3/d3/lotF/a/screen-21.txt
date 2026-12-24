@@ -1,0 +1,18 @@
+Écran 21 (1920x1200)
+icône ← @ 474,48
+texte « Nieuw nummer » @ 996,48
+image ♪ @ 501,159
+texte « Een stijl met één tik » @ 715,144
+texte « Tik op een stijl: een heel nummer, klaar om te luisteren. » @ 832,180
+bouton « Techno » @ 524,246
+bouton « House » @ 656,246
+bouton « Trap » @ 773,246
+bouton « Pop » @ 877,246
+bouton « Lo-fi hiphop » @ 1020,246
+bouton « Dubstep » @ 1186,246
+bouton (éclair) « Maak een nummer voor me Kies een stijl: de app maakt het nummer, de Gids helpt je het af te maken. » → @ 960,390
+texte « Naam van het nummer: die van de stijl, of ‘Mijn project 1’  ✎ » @ 960,510
+bouton (chapeau de diplômé) « Ik leer Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » → @ 960,630
+bouton (crayon) « Ik begin vanaf nul Nog geen noten: een drumstel en een synth wachten op de jouwe. » → @ 960,786
+texte « Stijl van het lege nummer: Zonder stijl ▾ » @ 665,906
+bouton « Andere manieren om te beginnen Alle stijlen · Startbeat · Demo's · Remix · Nummer importeren » ⌄ @ 960,991

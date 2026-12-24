@@ -1,0 +1,43 @@
+Écran 82 (1920x1200)
+icône (dossier ouvert) ✓ « Techno Opgeslagen » @ 710,42
+bouton « Eenvoudig » @ 1466,42
+icône ↶ @ 1556,42
+icône ● @ 1628,42
+bouton ▶ « dit deel » @ 1700,42
+bouton ▶ « het nummer » @ 1793,42
+icône ⋮ @ 1875,42
+bouton « 132  Tempo » @ 83,114
+icône « Drop maat 1/12 » ▾ @ 242,114
+bouton « ? » @ 1875,114
+onglet (lignes et note) « Mijn nummer » @ 63,193
+onglet (quatre carrés) « Ritme » @ 60,280
+onglet (touches de piano) « Klavier » @ 60,367
+onglet (curseurs) « Mix » @ 60,454
+onglet (trois points reliés) « Delen » @ 60,541
+bouton (notes sur une pile) « Geluidenbibliotheek Klanken beluisteren en kiezen » › [coupé] @ 381,171
+bouton ★ « Mijn bibliotheek De klanken die je hebt bewaard » › @ 381,255
+bouton (insecte) « Een bug melden Met schermafbeeldingen; je stuurt het zelf. Snelkoppeling: lang drukken op „?” » › @ 381,379
+bouton (? dans un rond) « Hulp De Gids, Mijn eerste nummer, de woorden van muziek » › @ 381,510
+bouton (roue dentée) « Instellingen Taal, thema, grootte, geluid, eenvoudige modus » › @ 381,627
+bouton (interrupteur) « Naar de Pro-modus De vijf ruimtes: Structuur, Klanken, Mix, Live, Meer » › @ 381,744
+bouton (dossier ouvert) « Mijn projecten Een nummer openen, maken, dupliceren, delen » › @ 381,861
+bouton (disque) « Remix Een nummer splitsen in zang, drums, bas… » › [coupé] @ 381,948
+titre « HULP » @ 830,204
+bouton « Ik leer Je maakt het hele nummer zelf, stap voor stap: ik leg uit en ik controleer. » @ 1278,274
+bouton « Mijn eerste nummer, met de Gids » @ 1278,363
+bouton « Snelle rondleiding opnieuw bekijken » @ 1278,447
+bouton « De Gids van mijn nummer openen » @ 1278,531
+bouton (notes sur une pile) «   Muziekwoorden om te beluisteren » @ 1278,615
+texte « Het ‘?’ aan het eind van de strook onder de bovenbalk labelt het scherm: één tik om te tonen, nog een om te verbergen. » @ 1278,690
+texte « Overal in de app legt het kleine ‘?’ naast een woord het ook uit. » @ 1065,742
+texte « Je nummer op een ander apparaat verder maken: ‘Delen’ › ‘Nummer opslaan als .zip’ (een .zip met al zijn geluiden), daarna op het andere apparaat Mijn projecten › ‘Een nummer importeren (.zip)’. » @ 1278,795
+titre « FEEDBACKMODUS » @ 897,906
+bouton [allumé] @ 1737,972
+texte « Een bubbel om het scherm met geluid op te nemen en notities te schrijven, om daarna te versturen. » @ 1239,972
+bouton « Mijn feedback versturen » [coupé] @ 1278,1047
+bouton « ↓ nog 3 » @ 546,1014
+bouton (boussole) « Gids  · De kick (de ‘boem’) 26 % » ⌃ [état « ingeklapt »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noteren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 828,1170

@@ -1,0 +1,38 @@
+Écran 8 (1920x1200)
+texte « Effecten · Pad Live » @ 689,60
+texte « Effecten actief: 0 van 8 » @ 649,123
+texte « Nog geen: voeg een effect toe, of tik op een kant-en-klare sfeer. » @ 821,157
+bouton + «   Effect toevoegen » @ 960,213
+bouton « ? » @ 767,285
+texte « Kant-en-klare sferen » @ 638,286
+bouton « Voor: Audio » [sélectionné] @ 616,355
+bouton ★ « Favorieten » @ 801,355
+bouton « Sfeer » @ 953,355
+bouton « Kleur » @ 1066,355
+bouton « Vuil » @ 1172,355
+bouton « Beweging » @ 1301,355
+bouton « Ritme » [coupé] @ 1387,355
+texte « Stijl: » @ 551,439
+bouton « Acid » @ 628,439
+bouton « Techno » @ 748,439
+bouton « DnB » @ 866,439
+bouton « Dubstep » @ 988,439
+bouton « House » @ 1123,439
+bouton « Lo-fi » @ 1239,439
+bouton « Rapstem » @ 600,523
+bouton « Heldere stem » @ 771,523
+bouton « Kleine kamer » @ 963,523
+bouton « Diepe dub » @ 1140,523
+bouton « Oude radio » @ 1307,523
+bouton « Telefoon » @ 600,595
+bouton « Grote kathedraal » @ 788,595
+bouton « Geen effect » [sélectionné] @ 990,595
+texte « Het geluid zoals het is: geen effecten meer, macro's in rust. » @ 960,670
+texte « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » @ 883,722
+bouton « ? » @ 720,769
+texte « XY-pad, op-neer: » @ 610,769
+bouton « Ruimte » [sélectionné] @ 591,839
+bouton « Vuil » @ 706,839
+bouton « Beweging » @ 835,839
+texte « ↑ Ver weg » @ 960,899
+texte « Sluiten » @ 1334,1128

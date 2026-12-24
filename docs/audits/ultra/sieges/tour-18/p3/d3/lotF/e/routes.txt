@@ -1,0 +1,19 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+tab_Structure
+timeline_screen/tab_Structure
+session/tab_Structure
+dialogue:part_sheet
+plus/tab_Plus
+help_page/tab_Plus
+dialogue:guide
+dialogue:bug_sheet
+dialogue:bug_capture_chip
+dialogue:« रिपोर्ट भेजो · rapport-pocket- »
+dialogue:projects
+tab_Sons
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« मेरा गाना शेयर करो · Techno-गा »
+dialogue:share_bilan

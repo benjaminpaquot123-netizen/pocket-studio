@@ -1,0 +1,59 @@
+Écran 95 (540x1170)
+icône (dossier ouvert) ✓ « Deep house 저장됨 » @ 162,42
+texte « 프로 » @ 351,42
+icône ● @ 423,42
+bouton ▶ « 이 파트 » @ 495,42
+bouton « 120  BPM » @ 73,114
+icône « 그루브 마디 17/96 » ▾ @ 222,114
+bouton (flèches en boucle) [état « 꺼짐 »] @ 414,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+bouton « ? » @ 95,195
+icône (étincelles) «  패드 이펙트 » @ 426,195
+texte « 볼륨 » @ 55,195
+texte « 페이더를 밀면 볼륨, 트랙 이름을 탭하면 이펙트와 곡선이에요. » @ 270,250
+texte « 리드 » @ 67,336
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 40,419
+bouton (casque) [état « 꺼짐 »] @ 93,419
+curseur [état « +0.0 dB », à 80 %, poignée @ 66,510] @ 66,590
+texte « +0.0 » @ 66,741
+icône (étincelles) « 5 » @ 48,779
+image (courbe) @ 81,779
+texte « 1 » @ 99,779
+texte « 카운터 멜로디 » @ 186,336
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 159,419
+bouton (casque) [état « 꺼짐 »] @ 213,419
+curseur [état « +0.0 dB », à 80 %, poignée @ 186,510] @ 186,590
+texte « +0.0 » @ 186,741
+icône (étincelles) « 5 » @ 166,779
+image (courbe) @ 199,779
+texte « 2 » @ 219,779
+texte « 더블 » @ 306,336
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 279,419
+bouton (casque) [état « 꺼짐 »] @ 333,419
+curseur [état « +0.0 dB », à 80 %, poignée @ 306,510] @ 306,590
+texte « +0.0 » @ 306,741
+icône (étincelles) « 3 » @ 306,779
+texte « 보컬 » @ 424,336
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 399,419
+bouton (casque) [état « 꺼짐 »] @ 451,419
+curseur [état « +0.0 dB », à 80 %, poignée @ 426,510] @ 426,590
+texte « +0.0 » @ 426,741
+icône (étincelles) « 1 » @ 426,779
+bouton › @ 498,581
+bouton (boussole) « 가이드  · 멜로디 녹음 29 % » ⌃ [état « 접힘 »] @ 270,882
+icône (dossier ouvert) « 곡 » @ 48,954
+icône ↶ « 실행 취소 » @ 139,954
+icône ↷ « 다시 실행 » [désactivé] @ 224,954
+bouton ▶ « 곡 » @ 309,954
+texte « 120 템포 » @ 400,954
+icône (trois points reliés) « 공유 » @ 491,954
+onglet (ligne brisée et points) « 구성 » @ 49,1050
+onglet (touches de piano) « 사운드 » @ 160,1050
+onglet (curseurs) « 믹스 » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « 더보기 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

@@ -1,0 +1,39 @@
+Écran 97 (540x1170)
+dessin @ 270,36
+texte « 카운터 멜로디 » @ 235,108
+texte « 닫기 » @ 472,108
+bouton « 뮤트 » @ 68,189
+bouton « 솔로 » @ 168,189
+texte « 볼륨 » @ 229,258
+texte « +0.0 dB » @ 475,258
+curseur [état « +0.0 dB », à 80 %, poignée @ 414,327] @ 270,327
+texte « 팬 » @ 35,400
+bouton « ? » @ 67,399
+texte « 왼쪽 15% » @ 469,399
+curseur [état « 왼쪽 15% », à 42 %, poignée @ 236,472] @ 270,472
+bouton (barres de son) «  움직이는 것 (2) » @ 144,559
+bouton (courbe) «  곡선 » @ 396,559
+texte « 이펙트 » @ 52,625
+texte « 적용된 이펙트: 8개 중 5개 » @ 137,671
+bouton « 1. 소프트 클리퍼 » @ 270,729
+icône ⏻ @ 264,801
+icône ⌃ [désactivé] @ 336,801
+icône ⌄ @ 408,801
+icône ✕ @ 480,801
+bouton « 전체 » [sélectionné] @ 157,879
+bouton « A · 인트로 » @ 279,879
+bouton « B · 그루브 » @ 427,879
+bouton « C · 드롭 » [coupé] @ 510,879
+texte « 재생 위치: » @ 64,879
+bouton « 2. 코러스 » [sélectionné] @ 270,957
+icône ⏻ @ 264,1029
+icône ⌃ @ 336,1029
+icône ⌄ @ 408,1029
+icône ✕ @ 480,1029
+texte « 재생 위치: » @ 64,1107
+bouton « 전체 » [sélectionné] @ 157,1107
+bouton « A · 인트로 » @ 279,1107
+bouton « B · 그루브 » @ 427,1107
+bouton « C · 드롭 » [coupé] @ 510,1107
+texte « 속도 » [coupé] @ 229,1159
+texte « 0.20 Hz » [coupé] @ 475,1161

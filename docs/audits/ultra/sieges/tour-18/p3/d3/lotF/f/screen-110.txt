@@ -1,0 +1,46 @@
+Écran 110 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap 11) » @ 124,69
+onglet ◎ « Kicks » @ 82,129
+onglet ○ « Caixas » @ 225,129
+onglet (main) « Claps » [sélectionné] @ 368,129
+onglet (points en rond) « Hi-hats fechados » @ 566,129
+onglet (points en rond) « Hi-hats abertos » [coupé] @ 790,129
+titre « SONS » @ 94,216
+icône ← @ 78,282
+texte « Máquinas » @ 486,282
+bouton (main) « Clap 7 LinnDrum » @ 450,378
+icône ☆ @ 689,378
+bouton « Usar » @ 785,378
+bouton (main) « Clap 8 LinnDrum » @ 450,486
+icône ☆ @ 689,486
+bouton « Usar » @ 785,486
+bouton (main) « Clap 1 LinnDrum » @ 450,594
+icône ☆ @ 689,594
+bouton « Usar » @ 785,594
+bouton (main) « Clap 6 LinnDrum » @ 450,702
+icône ☆ @ 689,702
+bouton « Usar » @ 785,702
+bouton (main) « Clap 2 LinnDrum » @ 450,810
+icône ☆ @ 689,810
+bouton « Usar » @ 785,810
+bouton (main) « Clap 3 LinnDrum » @ 450,918
+icône ☆ @ 689,918
+bouton « Usar » @ 785,918
+bouton (main) « Clap 4 LinnDrum » @ 450,1026
+icône ☆ @ 689,1026
+bouton « Usar » @ 785,1026
+bouton (main) « Clap 5 LinnDrum » @ 450,1134
+icône ☆ @ 689,1134
+bouton « Usar » @ 785,1134
+bouton (main) « Clap 9 LinnDrum » @ 450,1242
+icône ☆ @ 689,1242
+bouton « Usar » @ 785,1242
+bouton (main) « Clap 10 LinnDrum » @ 450,1350
+icône ☆ @ 689,1350
+bouton « Usar » @ 785,1350
+bouton (main) « Clap 11 ✓ No pad agora » [sélectionné] @ 450,1458
+icône ★ @ 689,1458
+bouton « Usar » @ 785,1458

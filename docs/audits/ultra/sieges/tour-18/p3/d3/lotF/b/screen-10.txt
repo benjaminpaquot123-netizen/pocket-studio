@@ -1,0 +1,4 @@
+Écran 10 (616x1371)
+texte « Briques et cases » @ 178,574
+texte « Chaque ligne est une brique (A, B, C…), chaque colonne une piste. Touche une case pour la lancer, la lettre pour lancer toute la ligne, ■ pour arrêter. » @ 308,667
+texte « Compris » @ 517,784

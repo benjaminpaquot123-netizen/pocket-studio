@@ -1,0 +1,45 @@
+Écran 42 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap) » @ 113,69
+image ✓ @ 0,0
+bouton (main) « Clap 9 LinnDrum » [coupé] @ 450,102
+icône ☆ [coupé] @ 689,93
+bouton « Usar » [coupé] @ 785,93
+bouton (main) « Clap 10 LinnDrum » @ 450,180
+icône ☆ @ 689,180
+bouton « Usar » @ 785,180
+bouton (main) « Clap 11 LinnDrum » @ 450,288
+icône ★ @ 689,288
+bouton « Usar » @ 785,288
+bouton (main) « Clap 12 LinnDrum » @ 450,396
+icône ☆ @ 689,396
+bouton « Usar » @ 785,396
+bouton (main) « Clap 13 LinnDrum » @ 450,504
+icône ★ @ 689,504
+bouton « Usar » @ 785,504
+bouton (main) « Clap 14 LinnDrum » @ 450,612
+icône ☆ @ 689,612
+bouton « Usar » @ 785,612
+bouton (main) « Clap 15 LinnDrum » @ 450,720
+icône ☆ @ 689,720
+bouton « Usar » @ 785,720
+bouton (main) « Clap 16 LinnDrum » @ 450,828
+icône ☆ @ 689,828
+bouton « Usar » @ 785,828
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad 5 (Clap). » @ 343,901
+titre « PACKS DE SONS » @ 171,1002
+bouton « ? » @ 278,1002
+texte « Baixe só se quiser; cada pack pode ser excluído para liberar espaço. » @ 356,1049
+bouton (nuage et flèche) «  Baixar tudo (82 packs, 334,0 MB) » @ 450,1111
+texte « 808 modernos » @ 125,1182
+texte « Excluir » @ 804,1195
+texte « 72 sons · 1,8 MB no aparelho » @ 172,1213
+bouton (notes sur une pile) « Ver seus sons » › @ 450,1285
+texte « Acid house » @ 106,1362
+bouton « Baixar » @ 789,1375
+texte « 116 sons · 2 MB » @ 112,1393
+texte « Acid techno » @ 110,1446
+bouton « Baixar » @ 789,1459
+texte « 128 sons · 3 MB » @ 114,1477

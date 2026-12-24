@@ -1,0 +1,66 @@
+Écran 21 (540x1170)
+icône (dossier ouvert) ✓ « Deep house 저장됨 » @ 162,42
+texte « 간단 » @ 351,42
+icône ● @ 423,42
+bouton ▶ « 이 파트 » @ 495,42
+bouton « 120  템포 » @ 69,114
+icône « 드롭 2 42/96마디 » ▾ @ 211,114
+bouton « ? » @ 495,114
+bouton « 베이스 808 1 · 셀렉션 House » [coupé] @ 64,186
+bouton « 스탭 Stab 1 · 셀렉션 House » @ 236,186
+bouton « 리드 슈퍼소우 » ⋮ @ 442,186
+image ← @ 10,187
+image → @ 529,187
+icône « 파트: H · 드롭 2 » ▾ @ 103,264
+texte « 곡이 재생 중이에요. 그리드를 탭하면 이 파트가 손끝에 남아 루프돼요. » @ 270,321
+bouton « 건반 » [sélectionné] @ 62,409
+bouton « 노트 » @ 159,409
+icône (poubelle et traits) «  비우기 » @ 458,409
+bouton ● «  내 멜로디 녹음 » @ 145,502
+icône (chronomètre) «  1 » @ 327,502
+icône (horloge et flèche) [désactivé] @ 425,502
+bouton « ? » @ 500,502
+icône − @ 313,619
+icône + @ 462,619
+texte « 옥타브 4 » @ 387,619
+titre « 건반 » @ 105,619
+bouton « ? » @ 147,619
+bouton « C » [coupé] @ 58,756
+dessin « D♭ 4 » [désactivé, état « 곡의 스케일 밖 »] @ 74,735
+bouton [coupé] @ 91,756
+bouton @ 107,735
+dessin « E 4 » [désactivé, coupé, état « 곡의 스케일 밖 »] @ 124,756
+bouton [coupé] @ 157,756
+dessin « G♭ 4 » [désactivé, état « 곡의 스케일 밖 »] @ 172,735
+bouton [coupé] @ 190,756
+bouton @ 204,735
+dessin « A 4 » [désactivé, coupé, état « 곡의 스케일 밖 »] @ 223,756
+bouton @ 237,735
+dessin « B 4 » [désactivé, coupé, état « 곡의 스케일 밖 »] @ 256,756
+bouton « C » [coupé] @ 289,756
+dessin « D♭ 5 » [désactivé, état « 곡의 스케일 밖 »] @ 302,735
+bouton [coupé] @ 322,756
+bouton @ 335,735
+dessin « E 5 » [désactivé, coupé, état « 곡의 스케일 밖 »] @ 355,756
+bouton [coupé] @ 388,756
+dessin « G♭ 5 » [désactivé, état « 곡의 스케일 밖 »] @ 400,735
+bouton [coupé] @ 421,756
+bouton @ 432,735
+dessin « A 5 » [désactivé, coupé, état « 곡의 스케일 밖 »] @ 454,756
+bouton @ 465,735
+dessin « B 5 » [désactivé, coupé, état « 곡의 스케일 밖 »] @ 484,756
+bouton (boussole) « 가이드  · 멜로디 녹음 27 % » ⌃ [état « 접힘 »] @ 270,882
+icône ↶ « 실행 취소 » @ 64,954
+image ↷ @ 164,942
+bouton ■ « 곡 » @ 264,954
+texte « 120 템포 » @ 370,954
+icône ⋮ « 더보기 » @ 476,954
+onglet (lignes et note) « 내 곡 » @ 49,1050
+onglet (quatre carrés) « 리듬 » @ 160,1050
+onglet (touches de piano) « 건반 » [sélectionné] @ 271,1050
+onglet (curseurs) « 믹스 » @ 381,1050
+onglet (trois points reliés) « 공유 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

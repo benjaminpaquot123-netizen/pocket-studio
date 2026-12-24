@@ -1,0 +1,19 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+tab_simple_Morceau
+simple_tracks/tab_simple_Morceau
+dialogue:sound_chooser
+dialogue:simple_track_sheet
+plus
+dialogue:mode_switch
+plus/tab_Plus
+timeline_screen/tab_Structure
+settings/tab_Plus
+settings
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« شارك أغنيتي · Jersey-club-الأغ »
+dialogue:share_bilan
+simple_mix/tab_simple_Mix

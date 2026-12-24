@@ -1,0 +1,4 @@
+Écran 42 (616x1371)
+texte « Boucle » @ 95,574
+texte « Le son recommence tout seul, calé sur le tempo, jusqu'à ce que tu l'arrêtes. « Une fois » le joue seulement une fois par toucher. » @ 308,667
+texte « Compris » @ 517,784

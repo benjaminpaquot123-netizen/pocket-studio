@@ -1,0 +1,7 @@
+Écran 62 (616x1371)
+texte « شارك أغنيتي · Jersey-club-الأغنية-20261224-062427.m4a » @ 308,506
+bouton « WhatsApp » @ 308,594
+bouton « Messages » @ 308,666
+bouton « Gmail » @ 308,738
+bouton « Drive » @ 308,810
+bouton « Files » @ 308,882

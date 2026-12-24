@@ -1,0 +1,40 @@
+Écran 58 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club تم الحفظ » @ 419,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône « مقدمة المازورة 1/104 » ▾ @ 378,126
+bouton « 140  السرعة » @ 541,126
+bouton « ? » @ 45,126
+texte « جاهز للمشاركة؟ » @ 491,214
+bouton « ↓ المزيد في الأسفل » @ 127,214
+image (i dans un rond) @ 571,277
+texte « مكتوم في «مساراتي»، لذا غائب عن الملف: خلفية مزعجة. » @ 285,278
+bouton « اسمعها كلها من جديد » @ 424,344
+champ « الاسم » contenu « Jersey club » @ 308,447
+icône ✕ @ 66,454
+texte « 2:58 » @ 550,534
+texte « 26 مقطعًا · 9 أجزاء مختلفة » @ 391,536
+bouton ▶ «  استمع » @ 107,551
+texte « المستوى: ⁦−8.5⁩، مستوى الصوت المعتاد لأسلوبك » @ 391,570
+interrupteur « إعادة تسمية الأغنية أيضًا » [non coché] @ 308,641
+bouton « M4A · للمشاركة » [sélectionné] @ 494,749
+bouton « WAV · أعلى جودة » @ 291,749
+bouton (trois points reliés) «   مشاركة » @ 308,845
+bouton (dossier) « ملفاتي اعثر عليها وشاركها: M4A، WAV، فيديو، ‎.zip » › @ 329,947
+bouton « ? » @ 51,947
+bouton (boussole) « المرشد  · تغيير صوت 26 % » ⌃ [état « مطويّ »] @ 308,1079
+bouton ▶ « الأغنية » @ 314,1153
+icône ↶ « تراجع » @ 539,1153
+image ↷ @ 427,1139
+texte « 140 السرعة » @ 195,1153
+icône ⋮ « المزيد » @ 77,1153
+onglet (lignes et note) « أغنيتي » @ 559,1251
+onglet (quatre carrés) « الإيقاع » @ 434,1251
+onglet (touches de piano) « لوحة المفاتيح » @ 309,1251
+onglet (curseurs) « المكس » @ 183,1251
+onglet (trois points reliés) « مشاركة » [sélectionné] @ 57,1251
+texte « ●  REC » @ 228,1341
+texte « ✎  دوّن » @ 132,1341
+texte « ⋯ » @ 48,1341
+texte « وضع الملاحظات » @ 440,1341

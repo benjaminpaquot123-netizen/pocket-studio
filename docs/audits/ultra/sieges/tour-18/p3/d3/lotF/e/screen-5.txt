@@ -1,0 +1,49 @@
+Écran 5 (540x1170)
+icône (dossier ouvert) ✓ « Techno » @ 162,42
+texte « प्रो » @ 351,42
+icône ● @ 423,42
+bouton ▶ « यह पार्ट » @ 495,42
+texte « बिल्ड-अप बार 57/176 » @ 175,126
+bouton « 132 BPM » @ 46,126
+bouton (flèches en boucle) [état « ऑफ़ »] @ 414,126
+bouton « ? » @ 495,126
+onglet « टाइमलाइन » [sélectionné] @ 91,207
+onglet « पार्ट्स » @ 222,207
+bouton » [sélectionné] @ 319,207
+bouton (flèches en boucle) @ 391,207
+icône (courbe) [coupé, sélectionné] @ 452,207
+icône (quatre coins) @ 504,207
+texte « पार्ट्स » @ 43,269
+texte « बार » @ 34,309
+dessin @ 357,286
+icône (loupe +) @ 486,303
+icône (loupe −) @ 486,375
+icône (flèches vers les coins) @ 486,426
+texte « ड्रम्स » @ 51,351
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 56,394
+bouton (casque) [état « ऑफ़ »] @ 125,394
+bouton (courbe) « आवाज़ » [coupé] @ 87,436
+dessin « टाइमलाइन: 34 हिस्से · 13 अलग पार्ट, 6 ट्रैक्स » [coupé] @ 357,394
+bouton (boussole) « गाइड  · Kick: साउंड, पैटर्न, कहाँ बजता है 26 % » ⌄ [état « खुला »] @ 270,503
+texte « अध्याय 1 · साउंड और पैटर्न » @ 270,590
+texte « Kick: साउंड, पैटर्न, कहाँ बजता है » @ 270,668
+texte « किक हर बीट पर लगता है और कभी नहीं रुकता: यही ट्रैक का इंजन है। » @ 270,771
+texte « → » [coupé] @ 61,842
+texte « तुम्हारी बारी: इस आवाज़ को अकेले सुनो, फिर तय करो। » [coupé] @ 178,842
+texte « ↓ नीचे और है » @ 134,888
+texte « ↓ विकल्प » @ 405,888
+icône (dossier ouvert) « गाने » @ 48,954
+icône ↶ « पूर्ववत करो » [désactivé] @ 139,954
+icône ↷ « फिर से करो » [désactivé] @ 224,954
+bouton ▶ « गाना » @ 309,954
+texte « 132 टेम्पो » @ 400,954
+icône (trois points reliés) « शेयर करो » @ 491,954
+onglet (ligne brisée et points) « स्ट्रक्चर » [sélectionné] @ 49,1050
+onglet (touches de piano) « साउंड्स » @ 160,1050
+onglet (curseurs) « मिक्स » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « और » @ 491,1050
+texte « ●  REC » @ 310,1140
+texte « ✎  नोट करो » @ 407,1140
+texte « ⋯ » @ 492,1140
+texte « प्रतिक्रिया मोड » @ 137,1140

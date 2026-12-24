@@ -1,0 +1,20 @@
+Écran 15 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap) » @ 113,69
+onglet ◎ « Kicks » @ 82,129
+onglet ○ « Caixas » @ 225,129
+onglet (main) « Claps » [sélectionné] @ 368,129
+onglet (points en rond) « Hi-hats fechados » @ 566,129
+onglet (points en rond) « Hi-hats abertos » [coupé] @ 790,129
+titre « SONS » @ 94,216
+champ (loupe) « Buscar um som (caixa, conga, sirene…) » contenu «  » @ 450,288
+bouton (neuf points) « Sons embutidos 1 som » › @ 450,385
+bouton (neuf points) « Outros sons do kit 15 sons » › @ 450,484
+bouton (cotillons) « Festa 22 sons » › @ 450,583
+texte « Toque em ☆ num som para achá-lo em “Favoritos”. » @ 276,652
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad 5 (Clap). » @ 343,691
+titre « PACKS DE SONS » @ 171,792
+bouton « ? » @ 278,792
+texte « Carregando a lista… » @ 156,844

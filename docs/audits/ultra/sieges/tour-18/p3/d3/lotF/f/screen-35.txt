@@ -1,0 +1,59 @@
+Écran 35 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap) » @ 113,69
+image ✓ @ 0,0
+texte « Drill » [coupé] @ 64,89
+bouton « Baixar » [coupé] @ 789,101
+texte « 124 sons · 3 MB » @ 113,107
+texte « Drum & bass » @ 114,160
+bouton « Baixar » @ 789,173
+texte « 120 sons · 2 MB » @ 114,191
+texte « Dubstep » @ 90,244
+bouton « Baixar » @ 789,257
+texte « 128 sons · 3 MB » @ 114,275
+texte « E-mu SP-1200 » @ 123,328
+bouton « Baixar » @ 789,341
+texte « 104 sons · 2 MB » @ 114,359
+texte « Future bass » @ 109,412
+bouton « Baixar » @ 789,425
+texte « 76 sons · 9 MB » @ 109,443
+texte « Gabber » @ 84,496
+bouton « Baixar » @ 789,509
+texte « 120 sons · 2 MB » @ 114,527
+texte « Grime » @ 76,580
+bouton « Baixar » @ 789,593
+texte « 124 sons · 2 MB » @ 113,611
+texte « Hard techno » @ 112,664
+bouton « Baixar » @ 789,677
+texte « 100 sons · 2 MB » @ 114,695
+texte « Harpa » @ 76,748
+bouton « Baixar » @ 789,761
+texte « 1 som · 4 MB » @ 99,779
+texte « House » @ 78,832
+bouton « Baixar » @ 789,845
+texte « 136 sons · 2 MB » @ 114,863
+texte « Hyperpop » @ 99,916
+bouton « Baixar » @ 789,929
+texte « 136 sons · 5 MB » @ 113,947
+texte « Jersey club » @ 108,1000
+bouton « Baixar » @ 789,1013
+texte « 108 sons · 1 MB » @ 112,1031
+texte « Jungle » @ 80,1084
+bouton « Baixar » @ 789,1097
+texte « 120 sons · 6 MB » @ 114,1115
+texte « LinnDrum » @ 96,1168
+bouton « Baixar » @ 789,1181
+texte « 117 sons · 2 MB » @ 111,1199
+texte « Liquid DnB » @ 104,1252
+bouton « Baixar » @ 789,1265
+texte « 104 sons · 2 MB » @ 114,1283
+texte « Lo-fi hip-hop » @ 117,1336
+bouton « Baixar » @ 789,1349
+texte « 120 sons · 3 MB » @ 114,1367
+texte « Minimal » @ 86,1420
+bouton « Baixar » @ 789,1433
+texte « 88 sons · 1 MB » @ 107,1451
+texte « Minimoog » [coupé] @ 98,1497
+bouton « Baixar » [coupé] @ 789,1498

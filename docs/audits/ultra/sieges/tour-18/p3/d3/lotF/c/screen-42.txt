@@ -1,0 +1,26 @@
+Écran 42 (540x1170)
+dessin @ 270,36
+texte « 레이어: 리드 » @ 107,97
+bouton ■ @ 393,125
+texte « 닫기 » @ 472,125
+texte « 최대 4개 사운드가 같은 노트를 각자 자리에서 연주해요. » @ 190,149
+texte « ← 뒤로 » @ 98,255
+texte « “바디” 레이어의 사운드 » @ 320,255
+bouton « 신스 » [sélectionné] @ 92,339
+bouton « Plaits 신스 » @ 223,339
+icône ← @ 84,423
+texte « 베이스 » @ 306,423
+bouton (vagues) (dents de scie) « 라운드 베이스 톱니파 · 길게 » @ 270,519
+icône ☆ @ 444,519
+bouton (vagues) (zigzag) « 서브 베이스 삼각파 · 길게 » @ 270,627
+icône ☆ @ 444,627
+bouton (vagues) (dents de scie) « 리스 베이스 톱니파 · 길게 » @ 270,735
+icône ☆ @ 444,735
+bouton (vagues) (dents de scie) « 모던 리스 톱니파 · 5보이스 · 길게 » @ 270,843
+icône ☆ @ 444,843
+bouton (vagues) (dents de scie) « 워블 베이스 톱니파 · 길게 » @ 270,951
+icône ☆ @ 444,951
+bouton (vagues) (dents de scie) « 토킹 베이스 톱니파 · 길게 » @ 270,1059
+icône ☆ @ 444,1059
+bouton (vagues) (dents de scie) « 그로울 베이스 톱니파 · 3보이스 · 길게 » [coupé] @ 270,1144
+icône ☆ [coupé] @ 444,1153

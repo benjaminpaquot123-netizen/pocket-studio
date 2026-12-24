@@ -1,0 +1,62 @@
+Écran 71 (540x1170)
+icône (dossier ouvert) ✓ « Deep house 저장됨 » @ 123,42
+texte « 프로 » @ 273,42
+bouton « B » ▾ @ 348,42
+icône ● @ 423,42
+bouton ▶ « 이 파트 » @ 495,42
+bouton « 120  BPM » @ 73,114
+icône « 그루브 마디 17/96 » ▾ @ 222,114
+bouton (flèches en boucle) [état « 꺼짐 »] @ 414,114
+bouton « ? » @ 495,114
+bouton « 스탭 Stab 1 · 셀렉션 House » [coupé] @ 114,186
+bouton « 리드 내 사운드 1 » ⋮ @ 304,186
+icône ♪ « 사운드 » @ 459,186
+image ← @ 10,187
+image → @ 529,187
+texte « 파트: B · 그루브 » @ 88,249
+bouton « 건반 » @ 62,325
+bouton « 노트 » [sélectionné] @ 159,325
+icône (poubelle et traits) «  비우기 » [désactivé] @ 458,325
+texte « 트랙 사운드 설정 ↓ » @ 121,412
+bouton ● «  내 멜로디 녹음 » @ 145,505
+icône (chronomètre) «  1 » @ 327,505
+icône (horloge et flèche) [désactivé] @ 425,505
+bouton « ? » @ 500,505
+texte « − » [coupé] @ 493,622
+bouton « ✏ 그리기 » @ 109,622
+bouton « ⬚ 선택 » [sélectionné] @ 239,622
+bouton « 모두 보기 » @ 368,622
+texte «   확대 » @ 466,622
+texte « − » @ 130,703
+icône « 8마디 » ▾ @ 220,703
+texte « + » @ 309,703
+bouton « 1/16 » @ 457,703
+texte « 루프 » @ 60,703
+texte «   노트 » @ 385,703
+texte « 전체 » @ 203,784
+texte « 없음 » [désactivé] @ 293,784
+texte « ▲ 반음 » [désactivé] @ 391,784
+texte « ▼ 반음 » [désactivé, coupé] @ 472,784
+texte « 선택한 것 없음 » @ 99,784
+texte « 복제 » [désactivé] @ 85,859
+texte « 복사 » [désactivé] @ 175,859
+texte « 7마디에 붙여넣기 » @ 316,859
+texte « 박자 맞추기 » [désactivé, coupé] @ 456,859
+texte « 마디 » [coupé] @ 69,911
+bouton « 1 » [coupé] @ 297,911
+icône (dossier ouvert) « 곡 » @ 48,954
+icône ↶ « 실행 취소 » @ 122,954
+icône ↷ « 다시 실행 » [désactivé] @ 174,954
+bouton ▶ « 곡 » @ 243,954
+texte « 120 템포 » @ 333,954
+icône (trois points reliés) « 공유 » @ 407,954
+icône (boussole) « 가이드 27 % » [état « 접힘 »] @ 484,954
+onglet (ligne brisée et points) « 구성 » @ 49,1050
+onglet (touches de piano) « 사운드 » [sélectionné] @ 160,1050
+onglet (curseurs) « 믹스 » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « 더보기 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

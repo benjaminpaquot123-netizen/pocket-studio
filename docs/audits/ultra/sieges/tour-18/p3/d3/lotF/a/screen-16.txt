@@ -1,0 +1,15 @@
+Écran 16 (1920x1200)
+texte « BenStudio » @ 396,54
+texte « Wat wil je doen? » @ 432,114
+bouton ✓ « Doorgaan Eenvoudig Live 5 maten · 0:10 Opgeslagen zojuist » → @ 633,288
+bouton (étincelles) « Nieuw nummer Een stijl met één tik, of ‘Maak een nummer voor me’. » → @ 1334,229
+bouton (dossier ouvert) « Mijn projecten Open een ander nummer, kopieer of hernoem het. » → @ 1334,388
+bouton (quatre vagues) « Remix Sporen scheiden: drums, bas, zang en de rest. » → @ 1334,547
+bouton (grille de pads) « Pad Live NIEUW Pads klaar om te spelen, je eigen geluiden, live-effecten. Het klinkt meteen. » → @ 1334,706
+bouton ★ ★ ★ « Uitdagingen Luister naar een ritme, speel het na op de pads: win sterren. » → @ 1334,865
+bouton (micro) « Mijn stem of gitaar opnemen De microfoon neemt op over je muziek, precies in de maat. » → [coupé] @ 1334,999
+bouton « ↓ nog 3 » @ 1590,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noteren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 828,1170

@@ -1,0 +1,27 @@
+Écran 53 (540x1170)
+dessin @ 270,36
+bouton (courbe qui monte) « पहले बिल्ड-अप · 8 बार » [coupé] @ 144,98
+bouton (haut-parleur et ondes) « फ़ेड-इन » [coupé] @ 396,88
+bouton (haut-parleur et une onde) « फ़ेड-आउट » @ 144,181
+bouton (drapeau) « अंत जोड़ो » @ 396,181
+bouton + « एक अंतरा जोड़ें » @ 144,280
+texte « एनर्जी: 3 » @ 73,357
+bouton « 1 · Pads » @ 100,429
+bouton « 2 · + बेस » @ 262,429
+bouton « 3 · + ड्रम्स » [sélectionné] @ 432,429
+bouton « 4 · पूरा ज़ोर » @ 113,510
+texte « लंबाई » @ 54,581
+champ « बार » contenu « 4 » @ 364,672
+icône ✕ @ 411,680
+texte « OK » [désactivé] @ 486,672
+icône − @ 60,672
+icône + @ 141,672
+texte « ×2 » @ 229,672
+texte « पार्ट » @ 44,762
+icône (crayon) « नाम बदलो » @ 115,834
+icône ↑ « ऊपर ले जाओ » @ 323,834
+icône ↓ « नीचे ले जाओ » @ 130,906
+icône (deux feuilles) « डुप्लिकेट » @ 326,906
+icône + « इसके बाद डालो » @ 144,978
+icône (poubelle) « हटाओ » @ 340,978
+bouton (curseurs) « क्या बज रहा है » › @ 270,1071

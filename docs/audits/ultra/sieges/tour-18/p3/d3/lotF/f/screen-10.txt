@@ -1,0 +1,174 @@
+Écran 10 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ▶ « esta parte » @ 852,42
+bouton « 105  BPM » @ 73,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » [sélectionné] @ 77,183
+onglet « Voz Microfone » @ 228,183
+onglet « Remix Separar » @ 380,183
+bouton « Synth » @ 506,183
+bouton + «  Faixa » @ 647,183
+texte « Parte: A » @ 61,243
+bouton « Kick » @ 123,338
+bouton « Kick 2 » @ 341,338
+bouton « Caixa » @ 559,338
+bouton « Caixa 2 » @ 777,338
+bouton « Clap » @ 123,456
+bouton « Hi-hat » @ 341,456
+bouton « Hi-hat aberto » @ 559,456
+bouton « Tom grave » @ 777,456
+bouton « Tom médio » @ 123,574
+bouton « Tom agudo » @ 341,574
+bouton « Rim » @ 559,574
+bouton « Cowbell » @ 777,574
+bouton « Prato » @ 123,692
+bouton « Shaker » @ 341,692
+bouton « Conga » @ 559,692
+bouton « Zap » @ 777,692
+bouton ● «  Gravar meus pads » @ 370,796
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » [désactivé] @ 748,796
+icône (chronomètre) «  1 » @ 559,796
+bouton « Kit: Clássico » ▾ @ 121,796
+titre « PASSOS: TODOS OS PADS » @ 221,909
+bouton « ? » @ 378,909
+bouton « Todos os pads » [sélectionné] @ 758,910
+texte « Kick » @ 96,975
+bouton [sélectionné, état « batida, intensidade 100% »] @ 174,974
+bouton [état « vazio »] @ 219,974
+bouton [état « vazio »] @ 264,974
+bouton [état « vazio »] @ 309,974
+bouton [sélectionné, état « batida, intensidade 100% »] @ 353,974
+bouton [état « vazio »] @ 397,974
+bouton [état « vazio »] @ 441,974
+bouton [état « vazio »] @ 485,974
+bouton [état « vazio »] @ 529,974
+bouton [état « vazio »] @ 573,974
+bouton [état « vazio »] @ 617,974
+bouton [état « vazio »] @ 661,974
+bouton [état « vazio »] @ 705,974
+bouton [état « vazio »] @ 749,974
+bouton [état « vazio »] @ 793,974
+bouton [état « vazio »] @ 837,974
+texte « Kick 2 » @ 96,1011
+bouton [état « vazio »] @ 174,1010
+bouton [état « vazio »] @ 219,1010
+bouton [état « vazio »] @ 264,1010
+bouton [état « vazio »] @ 309,1010
+bouton [état « vazio »] @ 353,1010
+bouton [état « vazio »] @ 397,1010
+bouton [état « vazio »] @ 441,1010
+bouton [état « vazio »] @ 485,1010
+bouton [état « vazio »] @ 529,1010
+bouton [état « vazio »] @ 573,1010
+bouton [état « vazio »] @ 617,1010
+bouton [état « vazio »] @ 661,1010
+bouton [état « vazio »] @ 705,1010
+bouton [état « vazio »] @ 749,1010
+bouton [état « vazio »] @ 793,1010
+bouton [état « vazio »] @ 837,1010
+texte « Caixa » @ 96,1047
+bouton [état « vazio »] @ 174,1046
+bouton [état « vazio »] @ 219,1046
+bouton [état « vazio »] @ 264,1046
+bouton [état « vazio »] @ 309,1046
+bouton [état « vazio »] @ 353,1046
+bouton [état « vazio »] @ 397,1046
+bouton [état « vazio »] @ 441,1046
+bouton [état « vazio »] @ 485,1046
+bouton [état « vazio »] @ 529,1046
+bouton [état « vazio »] @ 573,1046
+bouton [état « vazio »] @ 617,1046
+bouton [état « vazio »] @ 661,1046
+bouton [état « vazio »] @ 705,1046
+bouton [état « vazio »] @ 749,1046
+bouton [état « vazio »] @ 793,1046
+bouton [état « vazio »] @ 837,1046
+texte « Caixa 2 » @ 96,1083
+bouton [état « vazio »] @ 174,1082
+bouton [état « vazio »] @ 219,1082
+bouton [état « vazio »] @ 264,1082
+bouton [état « vazio »] @ 309,1082
+bouton [état « vazio »] @ 353,1082
+bouton [état « vazio »] @ 397,1082
+bouton [état « vazio »] @ 441,1082
+bouton [état « vazio »] @ 485,1082
+bouton [état « vazio »] @ 529,1082
+bouton [état « vazio »] @ 573,1082
+bouton [état « vazio »] @ 617,1082
+bouton [état « vazio »] @ 661,1082
+bouton [état « vazio »] @ 705,1082
+bouton [état « vazio »] @ 749,1082
+bouton [état « vazio »] @ 793,1082
+bouton [état « vazio »] @ 837,1082
+texte « Clap » @ 96,1119
+bouton [état « vazio »] @ 174,1118
+bouton [état « vazio »] @ 219,1118
+bouton [état « vazio »] @ 264,1118
+bouton [état « vazio »] @ 309,1118
+bouton [état « vazio »] @ 353,1118
+bouton [état « vazio »] @ 397,1118
+bouton [état « vazio »] @ 441,1118
+bouton [état « vazio »] @ 485,1118
+bouton [état « vazio »] @ 529,1118
+bouton [état « vazio »] @ 573,1118
+bouton [état « vazio »] @ 617,1118
+bouton [état « vazio »] @ 661,1118
+bouton [état « vazio »] @ 705,1118
+bouton [état « vazio »] @ 749,1118
+bouton [état « vazio »] @ 793,1118
+bouton [état « vazio »] @ 837,1118
+texte « Hi-hat » @ 96,1155
+bouton [état « vazio »] @ 174,1154
+bouton [état « vazio »] @ 219,1154
+bouton [état « vazio »] @ 264,1154
+bouton [état « vazio »] @ 309,1154
+bouton [état « vazio »] @ 353,1154
+bouton [état « vazio »] @ 397,1154
+bouton [état « vazio »] @ 441,1154
+bouton [état « vazio »] @ 485,1154
+bouton [état « vazio »] @ 529,1154
+bouton [état « vazio »] @ 573,1154
+bouton [état « vazio »] @ 617,1154
+bouton [état « vazio »] @ 661,1154
+bouton [état « vazio »] @ 705,1154
+bouton [état « vazio »] @ 749,1154
+bouton [état « vazio »] @ 793,1154
+bouton [état « vazio »] @ 837,1154
+texte « Hi-hat aberto » [coupé] @ 96,1182
+bouton [coupé, état « vazio »] @ 174,1179
+bouton [coupé, état « vazio »] @ 219,1179
+bouton [coupé, état « vazio »] @ 264,1179
+bouton [coupé, état « vazio »] @ 309,1179
+bouton [coupé, état « vazio »] @ 353,1179
+bouton [coupé, état « vazio »] @ 397,1179
+bouton [coupé, état « vazio »] @ 441,1179
+bouton [coupé, état « vazio »] @ 485,1179
+bouton [coupé, état « vazio »] @ 529,1179
+bouton [coupé, état « vazio »] @ 573,1179
+bouton [coupé, état « vazio »] @ 617,1179
+bouton [coupé, état « vazio »] @ 661,1179
+bouton [coupé, état « vazio »] @ 705,1179
+bouton [coupé, état « vazio »] @ 749,1179
+bouton [coupé, état « vazio »] @ 793,1179
+bouton [coupé, état « vazio »] @ 837,1179
+bouton (boussole) « Guia  · A duração e a grade de 8 compassos 6 % » ⌃ [état « recolhido »] @ 450,1221
+icône (dossier ouvert) « Músicas » @ 48,1293
+icône ↶ « Desfazer » @ 193,1293
+icône ↷ « Refazer » [désactivé] @ 332,1293
+bouton ▶ « a música » @ 472,1293
+texte « 105 Andamento » @ 621,1293
+icône (trois points reliés) « Compartilhar » @ 783,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

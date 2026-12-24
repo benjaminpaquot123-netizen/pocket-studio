@@ -1,0 +1,10 @@
+launch
+dialogue:new_project
+dialogue:start_empty_style_none
+dialogue:start_empty_style_dubstep
+dialogue:mode_step
+rhythm/tab_Sons
+dialogue:library
+dialogue:tempo_sheet
+dialogue:track_add_sheet
+synth/tab_Sons

@@ -1,0 +1,12 @@
+Écran 39 (616x1371)
+dessin @ 308,689
+texte « إغلاق » @ 67,761
+texte « Riser » @ 351,761
+texte « المستوى » @ 327,833
+texte « عادي » @ 43,833
+curseur [état « عادي », à 80 %, poignée @ 141,905] @ 308,905
+bouton ▶ « اسمعه وحده » @ 499,1001
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 358,1000
+icône (barres de son) «   تغيير الصوت » @ 308,1096
+icône (crayon) «   إعادة تسمية » @ 308,1183
+icône (poubelle) «   حذف المسار (يمكن التراجع) » @ 308,1299

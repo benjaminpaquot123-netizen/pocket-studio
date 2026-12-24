@@ -1,0 +1,37 @@
+Écran 45 (616x1371)
+icône (dossier ouvert) ✓ « Jersey club تم الحفظ » @ 419,42
+bouton « بسيط » @ 192,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+icône (flèches en boucle) « مقدمة تكرار المازورة 6/8 » ▾ @ 372,126
+bouton « 140  السرعة » @ 541,126
+bouton « ? » @ 45,126
+icône ← « رجوع  · المزيد » @ 308,222
+bouton (maison) « الرئيسية » @ 504,374
+bouton (dossier) « ملفاتي » @ 307,374
+bouton (micro) « سجّل صوتي » @ 111,374
+bouton (notes sur une pile) « مكتبة الأصوات » @ 504,515
+bouton ★ « مكتبتي » @ 307,515
+bouton (insecte) « الإبلاغ عن خلل » @ 111,515
+bouton (? dans un rond) « المساعدة » @ 504,666
+bouton (roue dentée) « الإعدادات » @ 307,666
+bouton (interrupteur) « الانتقال إلى وضع المحترف » @ 111,666
+bouton (dossier ouvert) « مشاريعي » @ 504,818
+bouton (disque) « ريمكس » @ 307,818
+bouton (neuf points) « المباشر: العزف المباشر » @ 111,818
+bouton (liste cochée) « قائمة الاختبار » @ 504,959
+bouton (boussole) « المرشد  · تغيير صوت 26 % » ⌃ [état « مطويّ »] @ 308,1079
+bouton ■ « الأغنية » @ 314,1153
+icône ↶ « تراجع » @ 539,1153
+image ↷ @ 427,1139
+texte « 140 السرعة » @ 195,1153
+icône ⋮ « المزيد » @ 77,1153
+onglet (lignes et note) « أغنيتي » @ 559,1251
+onglet (quatre carrés) « الإيقاع » @ 434,1251
+onglet (touches de piano) « لوحة المفاتيح » @ 309,1251
+onglet (curseurs) « المكس » @ 183,1251
+onglet (trois points reliés) « مشاركة » @ 57,1251
+texte « ●  REC » @ 228,1341
+texte « ✎  دوّن » @ 132,1341
+texte « ⋯ » @ 48,1341
+texte « وضع الملاحظات » @ 440,1341

@@ -1,0 +1,13 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+plus
+live_grid
+dialogue:« Briques et cases »
+dialogue:« Lancer à et Cases »
+live_pads_grid
+dialogue:live_pad_chooser
+live_screen
+dialogue:« Boucle »
+dialogue:live_take_undo_dialog

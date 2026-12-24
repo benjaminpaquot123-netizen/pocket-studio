@@ -1,0 +1,6 @@
+Écran 6 (900x1509)
+icône ← @ 54,98
+texte « Simples ou Pro? » @ 486,98
+texte « Como você quer ver esta música? Dá para mudar quando quiser com a etiqueta no alto. » @ 450,188
+bouton « Simples Para começar: 5 abas, botões grandes e palavras do dia a dia. » @ 450,945
+bouton « Pro Para ir mais longe: todas as ferramentas, estrutura, sons, mixagem e ao vivo. » @ 450,1143

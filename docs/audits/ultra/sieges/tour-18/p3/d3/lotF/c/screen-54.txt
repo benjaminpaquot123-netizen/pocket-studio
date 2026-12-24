@@ -1,0 +1,29 @@
+Écran 54 (540x1170)
+dessin @ 270,36
+texte « 파트 7 · C · 드롭 » @ 135,97
+texte « 닫기 » @ 472,113
+texte « 1마디 » @ 50,137
+texte « 곡의 여러 곳에서 다시 나옵니다 (6). 수정: » @ 205,183
+bouton (étincelles) « 이것만 » @ 144,256
+bouton (crayon) « 6마다 » @ 396,256
+bouton (barres de son) « 끝에 필인 » @ 144,355
+bouton ❚❚ « 뒤에 브레이크 · 4마디 » @ 396,355
+bouton ❚❚ « 뒤에 브레이크 · 8마디 » @ 144,454
+bouton (courbe qui monte) « 앞에 빌드업 · 4마디 » @ 396,454
+bouton (courbe qui monte) « 앞에 빌드업 · 8마디 » @ 144,553
+bouton (haut-parleur et ondes) « 페이드 인 » @ 396,553
+bouton (haut-parleur et une onde) « 페이드 아웃 » @ 144,652
+bouton (drapeau) « 끝 더하기 » @ 396,652
+bouton + « 벌스 추가 » @ 144,751
+texte « 에너지: 3 » @ 64,823
+bouton « 1 · 패드 » @ 81,890
+bouton « 2 · + 베이스 » @ 225,890
+bouton « 3 · + 드럼 » [sélectionné] @ 382,890
+bouton « 4 · 풀파워 » @ 93,971
+texte « 길이 » @ 43,1037
+champ « 마디 » contenu « 1 » @ 364,1117
+icône ✕ @ 411,1124
+texte « 확인 » [désactivé] @ 486,1117
+icône − [désactivé] @ 60,1117
+icône + @ 141,1117
+texte « ×2 » @ 229,1117

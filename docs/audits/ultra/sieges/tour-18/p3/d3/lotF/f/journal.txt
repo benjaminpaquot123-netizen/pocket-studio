@@ -1,0 +1,667 @@
+#0 SIEGE lang=pt-BR device=tablet8 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=406.2 travail=oui vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE f72db3044e | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 495
+#1 DOIGT launch_new « Nova música »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE dd07eb7285 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 228 912
+#2 DOIGT start_empty_style « Estilo da música vazia: Sem estilo ▾ »
+#3 ROUTE dialogue:start_empty_style_none | MODE pro | EMPREINTE 59d925288b | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 145 1400 145 200
+#3 DOIGT start_empty_style_afro_house « Afro house »
+#4 ROUTE dialogue:start_empty_style_dubstep | MODE pro | EMPREINTE ed6b0c823f | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 145 1452
+#4 DOIGT start_empty_style_synthwave « Synthwave »
+#5 ROUTE dialogue:new_project | MODE pro | EMPREINTE c5fcf6b495 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 450 792
+#5 DOIGT start_empty « Vou começar do zero »
+#6 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 523a27fd58 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 450 1143
+#6 DOIGT mode_card_pro « Pro »
+#7 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3362f5ca93 | project=p-3303fed8 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 758 910
+#7 DOIGT all_pads « Todos os pads »
+#8 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e0d6fa37b8 | project=p-3303fed8 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CUT « Hi-hat aberto » ellipsized (« … »)
+#8 LAYOUT TARGET « Kick, Passo 1 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 2 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 3 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 4 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 5 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 6 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 7 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 8 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 9 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 10 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 11 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 12 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 13 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 14 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 15 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick, Passo 16 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 1 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 2 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 3 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 4 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 5 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 6 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 7 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 8 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 9 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 10 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 11 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 12 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 13 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 14 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 15 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Kick 2, Passo 16 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 1 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 2 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 3 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 4 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 5 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 6 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 7 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 8 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 9 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 10 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 11 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 12 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 13 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 14 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 15 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa, Passo 16 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 1 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 2 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 3 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 4 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 5 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 6 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 7 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 8 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 9 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 10 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 11 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 12 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 13 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 14 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 15 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Caixa 2, Passo 16 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 1 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 2 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 3 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 4 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 5 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 6 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 7 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 8 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 9 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 10 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 11 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 12 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 13 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 14 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 15 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Clap, Passo 16 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 1 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 2 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 3 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 4 vazio » 28 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 5 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 6 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 7 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 8 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 9 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 10 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 11 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 12 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 13 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 14 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 15 vazio » 27 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Hi-hat, Passo 16 vazio » 27 x 22 dp (touch 48 x 48)
+#8 > touche 174 974
+#8 DOIGT cell_0_0 « Kick, Passo 1 »
+#9 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 924d98ba55 | project=p-3303fed8 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT TARGET « Kick, Passo 1 batida, intensidade 100% » 28 x 22 dp (touch 48 x 48)
+#9 > touche 353 974
+#9 DOIGT cell_0_4 « Kick, Passo 5 »
+#10 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9258bd4c69 | project=p-3303fed8 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT TARGET « Kick, Passo 5 batida, intensidade 100% » 27 x 22 dp (touch 48 x 48)
+#10 > touche 529 974
+#10 DOIGT cell_0_8 « Kick, Passo 9 »
+#11 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 962649e8f7 | project=p-3303fed8 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT TARGET « Kick, Passo 9 batida, intensidade 100% » 27 x 22 dp (touch 48 x 48)
+#11 > touche 705 974
+#11 DOIGT cell_0_12 « Kick, Passo 13 »
+#12 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 5fca894277 | project=p-3303fed8 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT TARGET « Kick, Passo 13 batida, intensidade 100% » 27 x 22 dp (touch 48 x 48)
+#12 > touche 758 910
+#12 DOIGT all_pads « Todos os pads »
+#13 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2894a89d22 | project=p-3303fed8 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « Todos os pads » 4.14:1 (needs 4.5:1, 14 sp)
+#13 > touche 852 42
+#13 DOIGT top_play « Tocar esta parte »
+#14 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 757f2beb7a | project=p-3303fed8 no tuto
+#14 SON Son : la musique du projet joue en boucle.
+#14 > appui-long 123 456
+#14 DOIGT pad_4 « Clap »
+#14 DIALOGUE 0.4 s
+#15 ROUTE dialogue:library | MODE pro | EMPREINTE a79f5d2a93 | project=p-3303fed8 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > touche 450 385
+#15 DOIGT library_folder_Sons intégrés « Sons embutidos »
+#15 DIALOGUE 0.3 s
+#16 ROUTE dialogue:library | MODE pro | EMPREINTE b7e45a282d | project=p-3303fed8 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 LAYOUT CONTRAST « ✓ No pad agora » 3.95:1 (needs 4.5:1, 12 sp)
+#16 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#16 > touche 450 378
+#16 DOIGT library_sound_0 « Clap »
+#16 DIALOGUE 0.3 s
+#17 ROUTE dialogue:library | MODE pro | EMPREINTE dfe914f66e | project=p-3303fed8 no tuto
+#17 SON Son : la musique du projet joue en boucle ; un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#17 > touche 689 378
+#17 DOIGT library_sound_fav_0
+#17 DIALOGUE 0.2 s
+#18 ROUTE dialogue:library | MODE pro | EMPREINTE 76360cc23c | project=p-3303fed8 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 78 282
+#18 DOIGT library_back
+#18 DIALOGUE 0.2 s
+#19 ROUTE dialogue:library | MODE pro | EMPREINTE 07bdeaa1fa | project=p-3303fed8 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 450 288
+#19 DOIGT library_search « Buscar um som (caixa, conga, sirene…) »
+#19 DIALOGUE 0.3 s
+#20 ROUTE dialogue:library | MODE pro | EMPREINTE 07bdeaa1fa | project=p-3303fed8 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > ecris caixa
+#20 DIALOGUE 0.2 s
+#21 ROUTE dialogue:library | MODE pro | EMPREINTE 99469664aa | project=p-3303fed8 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > ecris conga
+#21 DIALOGUE 0.2 s
+#22 ROUTE dialogue:library | MODE pro | EMPREINTE 342b70386c | project=p-3303fed8 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 822 288
+#22 DOIGT dans:library_search
+#22 DIALOGUE 0.2 s
+#23 ROUTE dialogue:library | MODE pro | EMPREINTE 07bdeaa1fa | project=p-3303fed8 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > ecris conga
+#23 DIALOGUE 0.2 s
+#24 ROUTE dialogue:library | MODE pro | EMPREINTE 429956b920 | project=p-3303fed8 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 822 288
+#24 DOIGT dans:library_search
+#24 DIALOGUE 0.2 s
+#25 ROUTE dialogue:library | MODE pro | EMPREINTE 07bdeaa1fa | project=p-3303fed8 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > ecris sirene
+#25 DIALOGUE 0.2 s
+#26 ROUTE dialogue:library | MODE pro | EMPREINTE 3137150fb6 | project=p-3303fed8 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 822 288
+#26 DOIGT dans:library_search
+#26 DIALOGUE 0.2 s
+#27 ROUTE dialogue:library | MODE pro | EMPREINTE 07bdeaa1fa | project=p-3303fed8 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 789 1045
+#27 DOIGT library_download_modern_808 « Baixar »
+#27 DIALOGUE 0.2 s
+#28 ROUTE dialogue:library | MODE pro | EMPREINTE c3e082ad13 | project=p-3303fed8 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 450 583
+#28 DOIGT rien
+#28 DIALOGUE 0.4 s
+#29 ROUTE dialogue:library | MODE pro | EMPREINTE b10429d7f7 | project=p-3303fed8 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 450 1183
+#29 DOIGT library_show_modern_808 « Ver seus sons »
+#29 DIALOGUE 0.3 s
+#30 ROUTE dialogue:library | MODE pro | EMPREINTE d98ce6a2dc | project=p-3303fed8 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 368 177
+#30 DOIGT library_kind_clap « Claps »
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:library | MODE pro | EMPREINTE d98ce6a2dc | project=p-3303fed8 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 822 336
+#31 DOIGT dans:library_search
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:library | MODE pro | EMPREINTE b10429d7f7 | project=p-3303fed8 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > ecris clap
+#32 DIALOGUE 0.2 s
+#33 ROUTE dialogue:library | MODE pro | EMPREINTE 0436bbd114 | project=p-3303fed8 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > glisse 300 1450 300 150
+#33 DOIGT rien
+#33 DIALOGUE 0.2 s
+#34 ROUTE dialogue:library | MODE pro | EMPREINTE e44418746b | project=p-3303fed8 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > glisse 300 1450 300 150
+#34 DOIGT rien
+#34 DIALOGUE 0.2 s
+#35 ROUTE dialogue:library | MODE pro | EMPREINTE 8f7914b351 | project=p-3303fed8 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 LAYOUT CONTRAST « Baixar » 2.03:1 (needs 4.5:1, 14 sp)
+#35 > touche 789 1181
+#35 DOIGT library_download_linndrum « Baixar »
+#35 DIALOGUE 0.2 s
+#36 ROUTE dialogue:library | MODE pro | EMPREINTE ab7799d1fa | project=p-3303fed8 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > attends 5
+#36 DIALOGUE 0.4 s
+#37 ROUTE dialogue:library | MODE pro | EMPREINTE 62e1fd48af | project=p-3303fed8 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > glisse 300 200 300 1450
+#37 DOIGT rien
+#37 DIALOGUE 0.2 s
+#38 ROUTE dialogue:library | MODE pro | EMPREINTE 1484a5002d | project=p-3303fed8 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 350 288
+#38 DOIGT library_result_11 « Clap 11 »
+#38 DIALOGUE 0.2 s
+#39 ROUTE dialogue:library | MODE pro | EMPREINTE 2ba5c81fdc | project=p-3303fed8 no tuto
+#39 SON Son : la musique du projet joue en boucle ; un son de la bibliothèque joue (écoute).
+#39 LAYOUT CONTRAST « Tocando… » 3.84:1 (needs 4.5:1, 12 sp)
+#39 > touche 350 612
+#39 DOIGT library_result_14 « Clap 14 »
+#39 DIALOGUE 0.2 s
+#40 ROUTE dialogue:library | MODE pro | EMPREINTE 8dc9b87414 | project=p-3303fed8 no tuto
+#40 SON Son : la musique du projet joue en boucle ; un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#40 > touche 689 288
+#40 DOIGT library_result_fav_11
+#40 DIALOGUE 0.2 s
+#41 ROUTE dialogue:library | MODE pro | EMPREINTE ca3e712f3c | project=p-3303fed8 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 689 504
+#41 DOIGT library_result_fav_13
+#41 DIALOGUE 0.2 s
+#42 ROUTE dialogue:library | MODE pro | EMPREINTE cd101d80d5 | project=p-3303fed8 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 689 504
+#42 DOIGT library_result_fav_13
+#42 DIALOGUE 0.2 s
+#43 ROUTE dialogue:library | MODE pro | EMPREINTE ca3e712f3c | project=p-3303fed8 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 689 612
+#43 DOIGT library_result_fav_14
+#43 DIALOGUE 0.2 s
+#44 ROUTE dialogue:library | MODE pro | EMPREINTE ee9a9c1ded | project=p-3303fed8 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 785 288
+#44 DOIGT library_result_use_11 « Usar »
+#44 DIALOGUE 0.3 s
+#45 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4e2d12224f | project=p-3303fed8 no tuto
+#45 SON Son : la musique du projet joue en boucle ; le pad « Clap 11 » sonne.
+#45 LAYOUT OVERLAP « Meu projeto 1 » over « “Clap 11” está no pad 5, no lugar de “Clap”. » (103 x 19 dp)
+#45 LAYOUT OVERLAP « Salvo » over « “Clap 11” está no pad 5, no lugar de “Clap”. » (34 x 18 dp)
+#45 LAYOUT OVERLAP « Meu projeto 1 » over the touchable « Fechar » (105 x 19 dp)
+#45 LAYOUT OVERLAP « Salvo » over the touchable « Fechar » (34 x 18 dp)
+#45 LAYOUT CONTRAST « Desfazer » 3.63:1 (needs 4.5:1, 14 sp)
+#45 LAYOUT LABEL « done_bar » touchable without text nor description
+#45 > touche 559 338
+#45 DOIGT pad_2 « Caixa »
+#46 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3ea04806ef | project=p-3303fed8 no tuto
+#46 SON Son : la musique du projet joue en boucle ; le pad « Caixa » sonne.
+#46 LAYOUT CONTRAST « Caixa » 3.81:1 (needs 4.5:1, 14 sp)
+#46 > touche 500 995
+#46 DOIGT step_4 « Caixa, Passo 5 »
+#47 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 42ca787adf | project=p-3303fed8 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 500 1076
+#47 DOIGT step_12 « Caixa, Passo 13 »
+#48 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b42ed08051 | project=p-3303fed8 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 341 456
+#48 DOIGT pad_5 « Hi-hat »
+#49 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 1ce656db4e | project=p-3303fed8 no tuto
+#49 SON Son : la musique du projet joue en boucle ; le pad « Hi-hat » sonne.
+#49 LAYOUT CONTRAST « Hi-hat » 4.23:1 (needs 4.5:1, 14 sp)
+#49 > touche 90 995
+#49 DOIGT step_0 « Hi-hat, Passo 1 »
+#50 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d88b20ccbe | project=p-3303fed8 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 294 995
+#50 DOIGT step_2 « Hi-hat, Passo 3 »
+#51 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 42bea9011e | project=p-3303fed8 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 500 995
+#51 DOIGT step_4 « Hi-hat, Passo 5 »
+#52 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 64dee1aa81 | project=p-3303fed8 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 706 995
+#52 DOIGT step_6 « Hi-hat, Passo 7 »
+#53 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f45fcf888c | project=p-3303fed8 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 90 1076
+#53 DOIGT step_8 « Hi-hat, Passo 9 »
+#54 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4531b39048 | project=p-3303fed8 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 294 1076
+#54 DOIGT step_10 « Hi-hat, Passo 11 »
+#55 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b86ecf98d8 | project=p-3303fed8 no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 500 1076
+#55 DOIGT step_12 « Hi-hat, Passo 13 »
+#56 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 0282eb94e4 | project=p-3303fed8 no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 706 1076
+#56 DOIGT step_14 « Hi-hat, Passo 15 »
+#57 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4c49263da1 | project=p-3303fed8 no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > touche 73 114
+#57 DOIGT top_tempo « Andamento: 105 BPM »
+#58 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE c749786894 | project=p-3303fed8 no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT OVERLAP « Andamento » over the touchable « Fechar painel » (124 x 28 dp)
+#58 LAYOUT OVERLAP « ? » over the touchable « Fechar painel » (7 x 15 dp)
+#58 LAYOUT OVERLAP « Fechar » over the touchable « Fechar painel » (46 x 20 dp)
+#58 LAYOUT OVERLAP « 105 » over the touchable « Fechar painel » (86 x 53 dp)
+#58 LAYOUT OVERLAP «  BPM » over the touchable « Fechar painel » (39 x 24 dp)
+#58 LAYOUT OVERLAP « Entre 40 e 300 » over the touchable « Fechar painel » (99 x 20 dp)
+#58 LAYOUT OVERLAP « 70 » over the touchable « Fechar painel » (21 x 19 dp)
+#58 LAYOUT OVERLAP « 90 » over the touchable « Fechar painel » (21 x 19 dp)
+#58 LAYOUT OVERLAP « 120 » over the touchable « Fechar painel » (32 x 19 dp)
+#58 LAYOUT OVERLAP « 140 » over the touchable « Fechar painel » (32 x 19 dp)
+#58 LAYOUT OVERLAP « 174 » over the touchable « Fechar painel » (32 x 19 dp)
+#58 LAYOUT OVERLAP « ½ » over the touchable « Fechar painel » (14 x 24 dp)
+#58 LAYOUT OVERLAP « ×2 » over the touchable « Fechar painel » (21 x 24 dp)
+#58 LAYOUT OVERLAP « 1 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 2 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 3 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 4 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 5 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 6 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 7 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 8 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 9 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « 0 » over the touchable « Fechar painel » (14 x 27 dp)
+#58 LAYOUT OVERLAP « OK » over the touchable « Fechar painel » (33 x 27 dp)
+#58 LAYOUT OVERLAP « Bater no ritmo » over the touchable « Fechar painel » (110 x 24 dp)
+#58 LAYOUT OVERLAP « Toque aqui a cada tempo: o andamento acompanha. » over the touchable « Fechar painel » (318 x 18 dp)
+#58 > touche 163 1083
+#58 DOIGT tempo_key_1 « 1 »
+#59 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 9df402ad5b | project=p-3303fed8 no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT OVERLAP « 1 » over the touchable « Fechar painel » (29 x 53 dp)
+#59 > touche 450 1344
+#59 DOIGT tempo_key_0 « 0 »
+#60 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE b8027bb5cd | project=p-3303fed8 no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 LAYOUT OVERLAP « 10 » over the touchable « Fechar painel » (57 x 53 dp)
+#60 > touche 450 1344
+#60 DOIGT tempo_key_0 « 0 »
+#61 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 8ea4a6cbc9 | project=p-3303fed8 no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 LAYOUT OVERLAP « 100 » over the touchable « Fechar painel » (86 x 53 dp)
+#61 > touche 737 1344
+#61 DOIGT tempo_key_ok « OK »
+#62 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE b67c8e0d9f | project=p-3303fed8 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > appui-long 123 456
+#62 DOIGT pad_4 « Clap 11 »
+#62 DIALOGUE 0.3 s
+#63 ROUTE dialogue:library | MODE pro | EMPREINTE a0d89d0e8c | project=p-3303fed8 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 450 484
+#63 DOIGT library_favorites « Favoritos »
+#63 DIALOGUE 0.2 s
+#64 ROUTE dialogue:library | MODE pro | EMPREINTE c56deca03c | project=p-3303fed8 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#64 > touche 689 594
+#64 DOIGT library_sound_fav_2
+#64 DIALOGUE 0.2 s
+#65 ROUTE dialogue:library | MODE pro | EMPREINTE fca2c9ad5d | project=p-3303fed8 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 450 378
+#65 DOIGT library_sound_0 « Clap 14 »
+#65 DIALOGUE 0.2 s
+#66 ROUTE dialogue:library | MODE pro | EMPREINTE cb3c76c7cb | project=p-3303fed8 no tuto
+#66 SON Son : la musique du projet joue en boucle ; un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#66 > retour
+#66 RETOUR
+#66 DIALOGUE 0.2 s
+#67 ROUTE dialogue:library | MODE pro | EMPREINTE 05b3810517 | project=p-3303fed8 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 450 385
+#67 DOIGT library_recents « Recentes »
+#67 DIALOGUE 0.2 s
+#68 ROUTE dialogue:library | MODE pro | EMPREINTE 98add0bbff | project=p-3303fed8 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 78 282
+#68 DOIGT library_back
+#68 DIALOGUE 0.2 s
+#69 ROUTE dialogue:library | MODE pro | EMPREINTE 05b3810517 | project=p-3303fed8 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 450 682
+#69 DOIGT library_folder_Autres sons du kit « Outros sons do kit »
+#69 DIALOGUE 0.2 s
+#70 ROUTE dialogue:library | MODE pro | EMPREINTE 2fc3dbb660 | project=p-3303fed8 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 78 282
+#70 DOIGT library_back
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:library | MODE pro | EMPREINTE 05b3810517 | project=p-3303fed8 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 450 880
+#71 DOIGT library_folder_Machines « Máquinas »
+#71 DIALOGUE 0.2 s
+#72 ROUTE dialogue:library | MODE pro | EMPREINTE 34b47e46d4 | project=p-3303fed8 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 858 48
+#72 DOIGT library_close
+#72 DIALOGUE 0.2 s
+#73 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e3c8a6d2a8 | project=p-3303fed8 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 500 995
+#73 DOIGT step_4 « Clap 11, Passo 5 »
+#74 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 14271d574f | project=p-3303fed8 no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT CONTRAST « Clap 11 » 3.81:1 (needs 4.5:1, 14 sp)
+#74 > touche 500 1076
+#74 DOIGT step_12 « Clap 11, Passo 13 »
+#75 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 876de92084 | project=p-3303fed8 no tuto
+#75 SON Son : la musique du projet joue en boucle.
+#75 > touche 647 183
+#75 DOIGT track_add «  Faixa »
+#76 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 2ebc758e85 | project=p-3303fed8 no tuto
+#76 SON Son : la musique du projet joue en boucle.
+#76 LAYOUT CONTRAST « Acid 303 » 3.01:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « O baixo que guincha do acid house » 1.99:1 (needs 4.5:1, 12 sp)
+#76 LAYOUT CONTRAST « Ou uma faixa para você mesmo preencher, com o som certo: » 2.21:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « Melodia (lead) » 3.06:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « Acordes (pad) » 2.42:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « Baixo » 2.79:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « As notas graves debaixo da bateria » 1.93:1 (needs 4.5:1, 12 sp)
+#76 LAYOUT CONTRAST « Baixo 808 » 2.79:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « Arpejo » 3.42:1 (needs 4.5:1, 14 sp)
+#76 LAYOUT CONTRAST « Segure um acorde: as notas uma a uma » 1.91:1 (needs 4.5:1, 12 sp)
+#76 LAYOUT CONTRAST « Um som curto e estalado » 1.38:1 (needs 4.5:1, 12 sp)
+#76 LAYOUT CONTRAST « Faixa vazia (som básico) » 1.85:1 (needs 4.5:1, 14 sp)
+#76 > touche 450 757
+#76 DOIGT track_add_bass « Baixo »
+#77 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2a73da4e9f | project=p-3303fed8 no tuto
+#77 SON Son : la musique du projet joue en boucle.
+#77 > touche 213 324
+#77 DOIGT mode_notes « Notas »
+#78 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 658b9af57e | project=p-3303fed8 no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 LAYOUT CONTRAST « − » 4.37:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « + » 4.37:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT CONTRAST « Mi » 1.68:1 (needs 4.5:1, 12 sp)
+#78 > touche 515 1065
+#78 DOIGT rien
+#79 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 7ee37270b6 | project=p-3303fed8 no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 699 1149
+#79 DOIGT rien
+#80 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 715c7523c8 | project=p-3303fed8 no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > glisse 84 1149 84 960
+#80 DOIGT roll_key_53 « Fá2 »
+#81 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0b0af6bf58 | project=p-3303fed8 no tuto
+#81 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#81 > touche 147 1173
+#81 DOIGT rien
+#82 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f809d6e48c | project=p-3303fed8 no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > touche 423 1173
+#82 DOIGT rien
+#83 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c0c2038a62 | project=p-3303fed8 no tuto
+#83 SON Son : la musique du projet joue en boucle.
+#83 > glisse 800 186 200 186
+#83 DOIGT track_sound_1 « Trocar o som de Baixo »
+#84 ROUTE synth/tab_Sons | MODE pro | EMPREINTE dfa98e4408 | project=p-3303fed8 no tuto
+#84 SON Son : la musique du projet joue en boucle.
+#84 > touche 808 186
+#84 DOIGT track_add «  Faixa »
+#85 ROUTE dialogue:track_add_sheet | MODE pro | EMPREINTE 2ebc758e85 | project=p-3303fed8 no tuto
+#85 SON Son : la musique du projet joue en boucle.
+#85 LAYOUT CONTRAST « Acordes sustentados para o clima » 1.91:1 (needs 4.5:1, 12 sp)
+#85 LAYOUT CONTRAST « Arpejo » 1.81:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « Pluck / percussivo » 1.30:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST «   Voz (microfone): cantar ou rimar sobre a música » 1.71:1 (needs 4.5:1, 14 sp)
+#85 LAYOUT CONTRAST « Faixa vazia (som básico) » 2.32:1 (needs 4.5:1, 14 sp)
+#85 > touche 450 658
+#85 DOIGT track_add_chords « Acordes (pad) »
+#86 ROUTE synth/tab_Sons | MODE pro | EMPREINTE f9a0739a97 | project=p-3303fed8 no tuto
+#86 SON Son : la musique du projet joue en boucle.
+#86 LAYOUT CONTRAST « Si » 1.68:1 (needs 4.5:1, 12 sp)
+#86 > touche 780 702
+#86 DOIGT dans:synth « 1/2 »
+#87 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d3eb800af1 | project=p-3303fed8 no tuto
+#87 SON Son : la musique du projet joue en boucle.
+#87 > touche 109 858
+#87 DOIGT chord_mode « Acordes »
+#88 ROUTE synth/tab_Sons | MODE pro | EMPREINTE cddef1ab67 | project=p-3303fed8 no tuto
+#88 SON Son : la musique du projet joue en boucle.
+#88 > touche 147 1149
+#88 DOIGT rien
+#89 ROUTE synth/tab_Sons | MODE pro | EMPREINTE d0876f1912 | project=p-3303fed8 no tuto
+#89 SON Son : la musique du projet joue en boucle.
+#89 > glisse 84 1149 84 1000
+#89 DOIGT roll_key_72 « Dó4 »
+#90 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 264c1f42cd | project=p-3303fed8 no tuto
+#90 SON Son : la musique du projet joue en boucle ; 1 note du synthé.
+#90 > touche 515 1138
+#90 DOIGT rien
+#91 ROUTE synth/tab_Sons | MODE pro | EMPREINTE de8a404b4c | project=p-3303fed8 no tuto
+#91 SON Son : la musique du projet joue en boucle.
+#91 > touche 482 621
+#91 DOIGT roll_fit « Ver tudo »
+#92 ROUTE synth/tab_Sons | MODE pro | EMPREINTE c03d75d023 | project=p-3303fed8 no tuto
+#92 SON Son : la musique du projet joue en boucle.
+#92 LAYOUT CONTRAST « Ver tudo » 4.14:1 (needs 4.5:1, 14 sp)
+#92 > glisse 600 411 600 100
+#92 DOIGT rien
+#93 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 01b1d3a87d | project=p-3303fed8 no tuto
+#93 SON Son : la musique du projet joue en boucle.
+#93 > glisse 700 478 700 270
+#93 DOIGT rien
+#94 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0a277c44b0 | project=p-3303fed8 no tuto
+#94 SON Son : la musique du projet joue en boucle.
+#94 > glisse 150 186 800 186
+#94 DOIGT sons_Remix « Remix »
+#95 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8ca7ca3962 | project=p-3303fed8 no tuto
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 76 186
+#95 DOIGT sons_Rythme « Bateria »
+#96 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ae0fc15e70 | project=p-3303fed8 no tuto
+#96 SON Son : la musique du projet joue en boucle.
+#96 > appui-long 123 456
+#96 DOIGT pad_4 « Clap 11 »
+#96 DIALOGUE 0.3 s
+#97 ROUTE dialogue:library | MODE pro | EMPREINTE 05b3810517 | project=p-3303fed8 no tuto
+#97 SON Son : la musique du projet joue en boucle.
+#97 > touche 450 1333
+#97 DOIGT library_show_modern_808 « Ver seus sons »
+#97 DIALOGUE 0.3 s
+#98 ROUTE dialogue:library | MODE pro | EMPREINTE bf5b2e86e2 | project=p-3303fed8 no tuto
+#98 SON Son : la musique du projet joue en boucle.
+#98 > touche 368 129
+#98 DOIGT library_kind_clap « Claps »
+#98 DIALOGUE 0.2 s
+#99 ROUTE dialogue:library | MODE pro | EMPREINTE bf5b2e86e2 | project=p-3303fed8 no tuto
+#99 SON Son : la musique du projet joue en boucle.
+#99 > touche 225 129
+#99 DOIGT library_kind_snare « Caixas »
+#99 DIALOGUE 0.3 s
+#100 ROUTE dialogue:library | MODE pro | EMPREINTE 5565baaa8b | project=p-3303fed8 no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 > touche 368 129
+#100 DOIGT library_kind_clap « Claps »
+#100 DIALOGUE 0.2 s
+#101 ROUTE dialogue:library | MODE pro | EMPREINTE 05b3810517 | project=p-3303fed8 no tuto
+#101 SON Son : la musique du projet joue en boucle.
+#101 > touche 450 484
+#101 DOIGT library_favorites « Favoritos »
+#101 DIALOGUE 0.2 s
+#102 ROUTE dialogue:library | MODE pro | EMPREINTE fca2c9ad5d | project=p-3303fed8 no tuto
+#102 SON Son : la musique du projet joue en boucle.
+#102 > touche 689 378
+#102 DOIGT library_sound_fav_0
+#102 DIALOGUE 0.2 s
+#103 ROUTE dialogue:library | MODE pro | EMPREINTE 172e53ed1a | project=p-3303fed8 no tuto
+#103 SON Son : la musique du projet joue en boucle.
+#103 > touche 858 48
+#103 DOIGT library_close
+#103 DIALOGUE 0.2 s
+#104 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ae0fc15e70 | project=p-3303fed8 no tuto
+#104 SON Son : la musique du projet joue en boucle.
+#104 > touche 634 42
+#104 DOIGT top_undo
+#105 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 54dc7e2bc6 | project=p-3303fed8 no tuto
+#105 SON Son : la musique du projet joue en boucle.
+#105 > touche 706 42
+#105 DOIGT top_redo
+#106 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ae0fc15e70 | project=p-3303fed8 no tuto
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 767 183
+#106 DOIGT track_2 « Acordes »
+#107 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 8ca7ca3962 | project=p-3303fed8 no tuto
+#107 SON Son : la musique du projet joue en boucle.
+#107 > touche 76 186
+#107 DOIGT sons_Rythme « Bateria »
+#108 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE ae0fc15e70 | project=p-3303fed8 no tuto
+#108 SON Son : la musique du projet joue en boucle.
+#108 > appui-long 123 456
+#108 DOIGT pad_4 « Clap 11 »
+#108 DIALOGUE 0.3 s
+#109 ROUTE dialogue:library | MODE pro | EMPREINTE 6c43f697ab | project=p-3303fed8 no tuto
+#109 SON Son : la musique du projet joue en boucle.
+#109 > touche 450 880
+#109 DOIGT library_folder_Machines « Máquinas »
+#109 DIALOGUE 0.2 s
+#110 ROUTE dialogue:library | MODE pro | EMPREINTE 34b47e46d4 | project=p-3303fed8 no tuto
+#110 SON Son : la musique du projet joue en boucle.
+#110 > glisse 350 1300 350 700
+#110 DOIGT rien
+#110 DIALOGUE 0.2 s
+#111 ROUTE dialogue:library | MODE pro | EMPREINTE ab3c15325b | project=p-3303fed8 no tuto
+#111 SON Son : la musique du projet joue en boucle.
+#111 > touche 689 1194
+#111 DOIGT library_sound_fav_13
+#111 DIALOGUE 0.2 s
+#112 ROUTE dialogue:library | MODE pro | EMPREINTE 62c958ad3c | project=p-3303fed8 no tuto
+#112 SON Son : la musique du projet joue en boucle.
+#112 > fin
+#112 BENCH-VERDICT ok where=seat.fin
+#112 FIN : fin

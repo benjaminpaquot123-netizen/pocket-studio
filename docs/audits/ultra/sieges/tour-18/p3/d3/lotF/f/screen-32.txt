@@ -1,0 +1,38 @@
+Écran 32 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap) » @ 113,69
+image ✓ @ 31,117
+texte « Pronto: o pack “808 modernos” está no seu celular. » @ 310,117
+onglet ◎ « Kicks » @ 82,177
+onglet ○ « Caixas » @ 225,177
+onglet (main) « Claps » [sélectionné] @ 368,177
+onglet (points en rond) « Hi-hats fechados » @ 566,177
+onglet (points en rond) « Hi-hats abertos » [coupé] @ 790,177
+titre « SONS » @ 94,264
+champ (loupe) « Buscar um som (caixa, conga, sirene…) » contenu «  » @ 450,336
+bouton ★ « Favoritos 1 som » › @ 450,433
+bouton (neuf points) « Sons embutidos 1 som » › @ 450,532
+bouton (neuf points) « Outros sons do kit 15 sons » › @ 450,631
+bouton (cotillons) « Festa 22 sons » › @ 450,730
+texte « Toque num som para ouvir, “Usar” para colocá-lo no pad 5 (Clap). » @ 343,799
+titre « PACKS DE SONS » @ 171,900
+bouton « ? » @ 278,900
+texte « Baixe só se quiser; cada pack pode ser excluído para liberar espaço. » @ 356,947
+bouton (nuage et flèche) «  Baixar tudo (83 packs, 336,1 MB) » @ 450,1009
+texte « 808 modernos » @ 125,1080
+texte « Excluir » @ 804,1093
+texte « 72 sons · 1,8 MB no aparelho » @ 172,1111
+bouton (notes sur une pile) « Ver seus sons » › @ 450,1183
+texte « Acid house » @ 106,1260
+bouton « Baixar » @ 789,1273
+texte « 116 sons · 2 MB » @ 112,1291
+texte « Acid techno » @ 110,1344
+bouton « Baixar » @ 789,1357
+texte « 128 sons · 3 MB » @ 114,1375
+texte « Afro house » @ 104,1428
+bouton « Baixar » @ 789,1441
+texte « 100 sons · 2 MB » @ 114,1459
+texte « Afrobeats » [coupé] @ 98,1501
+bouton « Baixar » [coupé] @ 789,1502

@@ -1,0 +1,23 @@
+Écran 4 (900x1509)
+texte « Dubstep » [coupé] @ 145,30
+texte « Minimal » @ 145,84
+texte « Gabber » @ 145,156
+texte « Afro house » @ 145,228
+texte « Speed garage » @ 145,300
+texte « Amapiano » @ 145,372
+texte « Disco / funk » @ 145,444
+texte « Liquid DnB » @ 145,516
+texte « Neurofunk » @ 145,588
+texte « Jungle » @ 145,660
+texte « Riddim » @ 145,732
+texte « Trap » @ 145,804
+texte « Drill » @ 145,876
+texte « Phonk » @ 145,948
+texte « Boom bap » @ 145,1020
+texte « Grime » @ 145,1092
+texte « Jersey club » @ 145,1164
+texte « Lo-fi hip-hop » @ 145,1236
+texte « Reggaeton » @ 145,1308
+texte « Afrobeats » @ 145,1380
+texte « Synthwave » @ 145,1452
+texte « Pop » [coupé] @ 145,1492

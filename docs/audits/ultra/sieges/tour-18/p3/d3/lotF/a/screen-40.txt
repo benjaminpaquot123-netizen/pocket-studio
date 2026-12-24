@@ -1,0 +1,157 @@
+Écran 40 (1920x1200)
+onglet (lignes et note) « Mijn nummer » @ 63,49
+onglet (quatre carrés) « Ritme » @ 60,136
+onglet (touches de piano) « Klavier » @ 60,223
+onglet (curseurs) « Mix » @ 60,310
+onglet (trois points reliés) « Delen » @ 60,397
+icône ← @ 168,36
+bouton ■ @ 340,36
+icône − @ 982,36
+texte « 132 Tempo » @ 1057,36
+icône + @ 1132,36
+texte « 22.1 maat » @ 1779,36
+bouton « Stoppen » @ 1872,36
+titre « Blokken » @ 254,36
+icône (flèches en boucle) « Drop in een lus maat 7/8 » [désactivé] @ 240,102
+bouton « ? » @ 1875,102
+texte « REC 0:09 · maat 6 » @ 263,150
+texte « ■ Stoppen » @ 1831,175
+texte « Opgenomen zonder de knop M (stil). Break: ■. » @ 399,175
+bouton « Starten op 1 maat » @ 244,262
+icône − @ 1031,262
+icône + @ 1119,262
+texte « Vakken » @ 956,262
+texte « 8 » @ 1075,262
+bouton « ? » @ 372,262
+texte « Drums » @ 326,333
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 326,388
+texte « Acid 303 » @ 454,333
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 454,388
+texte « Bas » @ 582,333
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 582,388
+texte « Stabs » @ 710,333
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 710,388
+texte « Lead » @ 838,333
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 838,388
+texte « Riser » @ 966,333
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 966,388
+texte « Sub drop » @ 1094,333
+bouton (haut-parleur et ondes) [allumé, état « aan »] @ 1094,388
+bouton « ? » @ 198,367
+bouton « A Intro » @ 198,470
+dessin @ 326,470
+dessin « Acid 303 · A · Intro · leeg » @ 454,470
+dessin @ 582,470
+dessin @ 710,470
+dessin @ 838,470
+dessin @ 966,470
+dessin @ 1094,470
+bouton « B Groove » @ 198,547
+dessin @ 326,547
+dessin « Acid 303 · B · Groove · leeg » @ 454,547
+dessin @ 582,547
+dessin @ 710,547
+dessin @ 838,547
+dessin @ 966,547
+dessin @ 1094,547
+bouton « C Drop » @ 198,624
+dessin @ 326,624
+dessin « Acid 303 · C · Drop · leeg » @ 454,624
+dessin [allumé] @ 582,624
+dessin [allumé] @ 710,624
+dessin [allumé] @ 838,624
+dessin [allumé] @ 966,624
+dessin [allumé] @ 1094,624
+bouton « D Break » @ 198,701
+dessin @ 326,701
+dessin « Acid 303 · D · Break · leeg » @ 454,701
+dessin @ 582,701
+dessin @ 710,701
+dessin @ 838,701
+dessin @ 966,701
+dessin @ 1094,701
+bouton « E Intro 2 » @ 198,778
+dessin « Drums · E · Intro 2 · klaar » @ 326,778
+dessin « Acid 303 · E · Intro 2 · leeg » @ 454,778
+dessin « Bas · E · Intro 2 · leeg » @ 582,778
+dessin « Stabs · E · Intro 2 · leeg » @ 710,778
+dessin « Lead · E · Intro 2 · leeg » @ 838,778
+dessin « Riser · E · Intro 2 · leeg » @ 966,778
+dessin « Sub drop · E · Intro 2 · leeg » @ 1094,778
+bouton « F Intro 3 » @ 198,855
+dessin « Drums · F · Intro 3 · klaar » @ 326,855
+dessin « Acid 303 · F · Intro 3 · leeg » @ 454,855
+dessin « Bas · F · Intro 3 · leeg » @ 582,855
+dessin « Stabs · F · Intro 3 · leeg » @ 710,855
+dessin « Lead · F · Intro 3 · leeg » @ 838,855
+dessin « Riser · F · Intro 3 · leeg » @ 966,855
+dessin « Sub drop · F · Intro 3 · leeg » @ 1094,855
+bouton « G Groove 2 » @ 198,932
+dessin « Drums · G · Groove 2 · klaar » @ 326,932
+dessin « Acid 303 · G · Groove 2 · leeg » @ 454,932
+dessin « Bas · G · Groove 2 · klaar » @ 582,932
+dessin « Stabs · G · Groove 2 · leeg » @ 710,932
+dessin « Lead · G · Groove 2 · leeg » @ 838,932
+dessin « Riser · G · Groove 2 · klaar » @ 966,932
+dessin « Sub drop · G · Groove 2 · leeg » @ 1094,932
+bouton « H Opbouw » @ 198,1009
+dessin @ 326,1009
+dessin « Acid 303 · H · Opbouw · leeg » @ 454,1009
+dessin @ 582,1009
+dessin @ 710,1009
+dessin @ 838,1009
+dessin @ 966,1009
+dessin @ 1094,1009
+bouton « ■ Alles » @ 198,1095
+bouton « ■ » @ 326,1095
+bouton « ■ » @ 454,1095
+bouton « ■ » @ 582,1095
+bouton « ■ » @ 710,1095
+bouton « ■ » @ 838,1095
+bouton « ■ » @ 966,1095
+bouton « ■ » @ 1094,1095
+texte « Blokken » @ 1259,262
+texte « Pads » @ 1391,262
+bouton « Effecten » [sélectionné] @ 1529,262
+texte « Noten » @ 1675,262
+texte « Acid 303 » @ 1820,262
+bouton (flèche en rond) @ 1545,337
+bouton (cadenas) [sélectionné, état « effecten blijven als je loslaat »] @ 1629,337
+bouton (roue dentée) @ 1713,337
+icône (quatre coins) @ 1794,337
+icône › @ 1875,337
+texte « HET EFFECT » @ 1268,337
+bouton « DJ-filter » @ 1243,412
+bouton « Ruimte » @ 1368,412
+bouton « Drums » @ 1584,412
+bouton « Acid 303 » @ 1731,412
+bouton « Bas » @ 1860,412
+texte « Sporen: » @ 1476,412
+texte « HOE HET SPEELT » @ 1289,470
+texte « Indrukken » @ 1269,526
+bouton « Vasthouden » [sélectionné] @ 1444,526
+texte « Herhalen » @ 1612,526
+texte « Dub » @ 1732,526
+texte « Opbouw » @ 1838,526
+bouton @ 1298,610
+texte « Remmen » @ 1298,610
+bouton @ 1543,610
+texte « Backspin » @ 1544,610
+bouton @ 1788,610
+texte « Achterstevoren » @ 1788,610
+bouton @ 1298,706
+texte « Hakker » @ 1299,706
+bouton @ 1543,706
+texte « Half tempo » @ 1543,706
+bouton @ 1788,706
+texte « Echo-out » @ 1789,706
+bouton (cadenas) [sélectionné, état « vergrendeld »] @ 1298,802
+texte « Zonder laag » @ 1298,802
+bouton @ 1543,802
+texte « Zonder midden » @ 1544,802
+bouton @ 1788,802
+texte « Zonder hoog » @ 1789,802
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noteren » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Feedbackmodus » @ 828,1170

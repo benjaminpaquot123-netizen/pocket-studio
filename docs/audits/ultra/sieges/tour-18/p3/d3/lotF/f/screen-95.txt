@@ -1,0 +1,61 @@
+Écran 95 (900x1509)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 228,42
+texte « Pro » @ 484,42
+bouton « A » ▾ @ 559,42
+icône ↶ @ 634,42
+icône ↷ [désactivé] @ 706,42
+icône ● @ 778,42
+bouton ■ « esta parte » @ 852,42
+bouton « 100  BPM » @ 73,114
+icône (flèches en boucle) « A em loop comp. 1/1 » [désactivé] @ 249,114
+bouton « ? » @ 855,114
+onglet « Bateria 16 pads » @ 76,186
+onglet « Voz Microfone » @ 227,186
+onglet « Remix Separar » @ 379,186
+bouton « Synth » @ 505,186
+bouton « Baixo redondo » @ 629,186
+bouton « Acordes Pad » ⋮ @ 786,186
+image → @ 889,187
+texte « Parte: A » @ 61,249
+texte «   Grade » @ 75,283
+bouton « 1/8 » [coupé] @ 158,288
+bouton « 1/16 » [coupé, sélectionné] @ 251,288
+bouton « 1/16 t » [coupé] @ 355,288
+bouton « 1/32 » [coupé] @ 461,288
+bouton « Acordes » [sélectionné] @ 109,363
+bouton « Baixo fantasma » @ 284,363
+texte « No ritmo 50% » @ 480,363
+texte « 100% » @ 621,363
+texte « Limpar » @ 772,363
+bouton « ? » @ 693,363
+texte « comp. » @ 84,420
+bouton « 1 » @ 492,432
+texte « Sol♯ » @ 84,495
+texte « Sol » @ 84,555
+texte « Fá♯ » @ 84,615
+texte « Fá » @ 84,675
+texte « Mi » @ 84,735
+texte « Ré♯ » @ 84,795
+texte « Ré » @ 84,855
+texte « Dó♯ » @ 84,915
+texte « Dó4 » @ 84,975
+texte « Si » @ 84,1035
+texte « Lá♯ » @ 84,1095
+texte « Lá » @ 84,1155
+dessin « Grade de notas: 6 notas » [coupé] @ 492,825
+bouton (boussole) « Guia  · A duração e a grade de 8 compassos 10 % » ⌃ [état « recolhido »] @ 450,1221
+icône (dossier ouvert) « Músicas » @ 48,1293
+icône ↶ « Desfazer » @ 193,1293
+icône ↷ « Refazer » [désactivé] @ 332,1293
+bouton ■ « a música » @ 472,1293
+texte « 100 Andamento » @ 621,1293
+icône (trois points reliés) « Compartilhar » @ 783,1293
+onglet (ligne brisée et points) « Estrutura » @ 85,1389
+onglet (touches de piano) « Sons » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « Mais » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Anotar » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Modo comentários » @ 318,1479

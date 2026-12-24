@@ -1,0 +1,20 @@
+Écran 31 (540x1170)
+dessin @ 270,255
+texte « 레이어: 리드 » @ 107,316
+bouton ■ @ 393,344
+texte « 닫기 » @ 472,344
+texte « 최대 4개 사운드가 같은 노트를 각자 자리에서 연주해요. » @ 190,368
+texte « ← 뒤로 » @ 98,474
+texte « “바디” 레이어의 사운드 » @ 320,474
+bouton « 신스 » [sélectionné] @ 92,558
+bouton « Plaits 신스 » @ 223,558
+icône ← @ 84,642
+texte « 플럭 » @ 306,642
+bouton (points épars) (créneaux) « 플럭 사각파 · 짧게 » @ 270,738
+icône ☆ @ 444,738
+bouton (points épars) (dents de scie) « 퓨처 플럭 톱니파 · 4보이스 · 짧게 » @ 270,846
+icône ☆ @ 444,846
+bouton (points épars) (créneaux) « 아르페지오 사각파 · 짧게 » @ 270,954
+icône ☆ @ 444,954
+bouton (points épars) (zigzag) « 벨 삼각파 · 짧게 » @ 270,1062
+icône ☆ @ 444,1062

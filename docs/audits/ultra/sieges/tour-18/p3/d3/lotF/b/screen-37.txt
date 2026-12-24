@@ -1,0 +1,11 @@
+Écran 37 (616x1371)
+dessin @ 308,685
+dessin @ 308,918
+texte « Pad 2 : qu'est-ce que tu mets dessus ? » @ 308,996
+texte « Maintenant : Acid 303 » @ 132,1071
+bouton (notes sur une pile) « Ma bibliothèque » @ 115,1177
+bouton (barres de son) « Sons de l'appli » @ 308,1177
+bouton (micro) « Enregistrer » @ 501,1177
+bouton (curseurs) «  Régler » @ 115,1305
+bouton (marque-page et +) «  Garder » @ 308,1305
+bouton (poubelle) «  Vider » @ 501,1305

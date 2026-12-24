@@ -1,0 +1,7 @@
+Écran 44 (540x1170)
+texte « रिपोर्ट भेजो · rapport-pocket-studio-20261224-062059.zip » @ 270,406
+bouton « WhatsApp » @ 270,497
+bouton « Messages » @ 270,569
+bouton « Gmail » @ 270,641
+bouton « Drive » @ 270,713
+bouton « Files » @ 270,785

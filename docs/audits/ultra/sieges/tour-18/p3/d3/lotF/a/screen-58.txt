@@ -1,0 +1,4 @@
+Écran 58 (1920x1200)
+texte « Blokken en vakken » @ 737,504
+texte « Elke rij is een blok (A, B, C…), elke kolom een spoor. Tik op een vak om het te starten, op de letter voor de hele rij, op ■ om te stoppen. » @ 960,582
+texte « Begrepen » @ 1276,684

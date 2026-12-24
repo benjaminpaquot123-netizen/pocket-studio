@@ -1,0 +1,57 @@
+Écran 34 (900x1509)
+texte « Trocar o som » @ 127,35
+icône ■ @ 786,48
+icône ✕ @ 858,48
+texte « Para o pad 5 (Clap) » @ 113,69
+image ✓ @ 0,0
+texte « Amapiano » @ 98,104
+bouton « Baixar » @ 789,117
+texte « 104 sons · 2 MB » @ 114,135
+texte « Baixos livres » @ 113,188
+bouton « Baixar » @ 789,201
+texte « 19 sons · 3 MB » @ 107,219
+texte « Madeiras » @ 94,272
+bouton « Baixar » @ 789,285
+texte « 1 som · 7 MB » @ 99,303
+texte « Boom bap » @ 100,356
+bouton « Baixar » @ 789,369
+texte « 120 sons · 3 MB » @ 114,387
+texte « Foley: impactos, madeira e metal » @ 228,440
+bouton « Baixar » @ 789,453
+texte « 150 sons · 3 MB » @ 113,471
+texte « Foley: corpo, voz e passos » @ 193,524
+bouton « Baixar » @ 789,537
+texte « 123 sons · 5 MB » @ 113,555
+texte « Foley: dedos, bolas e boca » @ 194,608
+bouton « Baixar » @ 789,621
+texte « 240 sons · 4 MB » @ 115,639
+texte « Foley: água, fogo e ambientes » @ 212,692
+bouton « Baixar » @ 789,705
+texte « 89 sons · 10 MB » @ 114,723
+texte « Foley: casa e objetos » @ 161,776
+bouton « Baixar » @ 789,789
+texte « 203 sons · 9 MB » @ 116,807
+texte « Cliques, bipes e videogames » @ 206,860
+bouton « Baixar » @ 789,873
+texte « 186 sons · 9 MB » @ 114,891
+texte « Cordas » @ 83,944
+bouton « Baixar » @ 789,957
+texte « 1 som · 9 MB » @ 99,975
+texte « Cordas pizzicato » @ 137,1028
+bouton « Baixar » @ 789,1041
+texte « 1 som · 2 MB » @ 99,1059
+texte « Metais » @ 80,1112
+bouton « Baixar » @ 789,1125
+texte « 1 som · 6 MB » @ 99,1143
+texte « Deep house » @ 110,1196
+bouton « Baixar » @ 789,1209
+texte « 116 sons · 2 MB » @ 112,1227
+texte « Disco / funk » @ 110,1280
+bouton « Baixar » @ 789,1293
+texte « 136 sons · 2 MB » @ 114,1311
+texte « Drill » @ 64,1364
+bouton « Baixar » @ 789,1377
+texte « 124 sons · 3 MB » @ 113,1395
+texte « Drum & bass » @ 114,1448
+bouton « Baixar » @ 789,1461
+texte « 120 sons · 2 MB » @ 114,1479

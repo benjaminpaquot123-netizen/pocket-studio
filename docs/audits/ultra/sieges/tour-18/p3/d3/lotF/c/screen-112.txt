@@ -1,0 +1,59 @@
+Écran 112 (540x1170)
+icône (dossier ouvert) ✓ « Deep house 저장됨 » @ 123,42
+texte « 프로 » @ 273,42
+bouton « C » ▾ @ 348,42
+icône ● @ 423,42
+bouton ▶ « 이 파트 » @ 495,42
+bouton « 120  BPM » @ 73,114
+icône « 드롭 마디 33/96 » ▾ @ 222,114
+bouton (flèches en boucle) [état « 꺼짐 »] @ 414,114
+bouton « ? » @ 495,114
+bouton « 스탭 Stab 1 · 셀렉션 House » [coupé] @ 114,186
+bouton « 리드 내 사운드 1 » ⋮ @ 304,186
+icône ♪ « 사운드 » @ 459,186
+image ← @ 10,187
+image → @ 529,187
+texte « 파트: C · 드롭 » @ 79,249
+texte « 곡이 재생 중이에요. 그리드를 탭하면 이 파트가 손끝에 남아 루프돼요. » @ 270,292
+texte « 선택한 것 없음 » [coupé] @ 99,330
+texte « 전체 » [coupé] @ 203,338
+texte « 없음 » [désactivé, coupé] @ 293,338
+texte « ▲ 반음 » [désactivé, coupé] @ 391,338
+texte « ▼ 반음 » [désactivé, coupé] @ 472,338
+texte « 복제 » [désactivé] @ 85,396
+texte « 복사 » [désactivé] @ 175,396
+texte « 2마디에 붙여넣기 » @ 317,396
+texte « 박자 맞추기 » [désactivé, coupé] @ 456,396
+texte « 마디 » @ 69,455
+bouton « 1 » @ 297,465
+dessin « E5 » @ 69,513
+dessin « E♭5 » @ 69,543
+dessin « D5 » @ 69,573
+dessin « D♭5 » @ 69,603
+texte « C5 » @ 69,633
+dessin « B4 » @ 69,663
+dessin « B♭4 » @ 69,693
+dessin « A4 » @ 69,723
+dessin « A♭4 » @ 69,753
+dessin « G4 » @ 69,783
+dessin « G♭4 » @ 69,813
+dessin « F4 » @ 69,843
+dessin « E4 » @ 69,873
+dessin « E♭4 » @ 69,903
+dessin « 노트 그리드: 노트 6개 » [coupé] @ 297,708
+icône (dossier ouvert) « 곡 » @ 48,954
+icône ↶ « 실행 취소 » @ 122,954
+icône ↷ « 다시 실행 » @ 175,954
+bouton ■ « 곡 » @ 243,954
+texte « 120 템포 » @ 333,954
+icône (trois points reliés) « 공유 » @ 407,954
+icône (boussole) « 가이드 29 % » [état « 접힘 »] @ 483,954
+onglet (ligne brisée et points) « 구성 » @ 49,1050
+onglet (touches de piano) « 사운드 » [sélectionné] @ 160,1050
+onglet (curseurs) « 믹스 » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « 더보기 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  메모 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 피드백 모드 » @ 138,1140

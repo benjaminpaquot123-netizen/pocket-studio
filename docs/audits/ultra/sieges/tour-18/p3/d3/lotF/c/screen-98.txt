@@ -1,0 +1,44 @@
+Écran 98 (540x1170)
+dessin @ 270,36
+texte « 카운터 멜로디 » @ 235,108
+texte « 닫기 » @ 472,108
+bouton « 전체 » [coupé, sélectionné] @ 157,154
+bouton « A · 인트로 » [coupé] @ 279,154
+bouton « B · 그루브 » [coupé] @ 427,154
+bouton « C · 드롭 » [coupé] @ 510,154
+bouton « 2. 코러스 » [sélectionné] @ 270,209
+icône ⏻ @ 264,281
+icône ⌃ @ 336,281
+icône ⌄ @ 408,281
+icône ✕ @ 480,281
+bouton « 전체 » [sélectionné] @ 157,359
+bouton « A · 인트로 » @ 279,359
+bouton « B · 그루브 » @ 427,359
+bouton « C · 드롭 » [coupé] @ 510,359
+texte « 재생 위치: » @ 64,359
+texte « 속도 » @ 229,416
+texte « 0.20 Hz » @ 475,416
+curseur [état « 0.20 Hz », à 30 %, poignée @ 174,468] @ 270,468
+texte « 깊이 » @ 245,519
+texte « 40% » @ 491,519
+curseur [état « 40% », à 40 %, poignée @ 222,571] @ 270,571
+texte « 딜레이 » @ 245,622
+texte « 40% » @ 491,622
+curseur [état « 40% », à 40 %, poignée @ 222,674] @ 270,674
+texte « 믹스 » @ 245,725
+texte « 40% » @ 491,725
+curseur [état « 40% », à 40 %, poignée @ 222,777] @ 270,777
+texte « 입력 » @ 232,828
+texte « 스테레오 » @ 478,828
+curseur [état « 스테레오 », à 100 %, poignée @ 510,880] @ 270,880
+bouton « 3. 핑퐁 에코 » @ 270,958
+icône ⏻ @ 264,1030
+icône ⌃ @ 336,1030
+icône ⌄ @ 408,1030
+icône ✕ @ 480,1030
+texte « 재생 위치: » @ 64,1108
+bouton « 전체 » [sélectionné] @ 157,1108
+bouton « A · 인트로 » @ 279,1108
+bouton « B · 그루브 » @ 427,1108
+bouton « C · 드롭 » [coupé] @ 510,1108
+bouton « 4. 파라메트릭 EQ » [coupé] @ 270,1166

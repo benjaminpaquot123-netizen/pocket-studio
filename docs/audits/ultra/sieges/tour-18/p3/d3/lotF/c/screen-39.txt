@@ -1,0 +1,18 @@
+Écran 39 (540x1170)
+dessin @ 270,36
+texte « 레이어: 리드 » @ 107,97
+bouton ■ @ 393,125
+texte « 닫기 » @ 472,125
+texte « 최대 4개 사운드가 같은 노트를 각자 자리에서 연주해요. » @ 190,149
+texte « ← 뒤로 » @ 98,255
+texte « “바디” 레이어의 사운드 » @ 320,255
+bouton « 신스 » [sélectionné] @ 92,339
+bouton « Plaits 신스 » @ 223,339
+champ (loupe) « 사운드 찾기 (사이렌…) » contenu «  » @ 270,429
+bouton (vagues) « 베이스 사운드 16개 » › @ 270,527
+bouton (éclair) « 리드 사운드 6개 » › @ 270,627
+bouton (nuage) « 패드 사운드 4개 » › @ 270,727
+bouton (points épars) « 플럭 사운드 4개 » › @ 270,827
+bouton (touches de piano) « 건반 사운드 2개 » › @ 270,927
+bouton (étincelles) « 이펙트 사운드 2개 » › @ 270,1027
+texte « 사운드의 ☆를 누르면 “즐겨찾기”에서 다시 찾을 수 있어요. » @ 270,1110

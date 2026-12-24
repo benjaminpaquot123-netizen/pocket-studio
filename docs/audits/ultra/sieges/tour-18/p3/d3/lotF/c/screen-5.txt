@@ -1,0 +1,17 @@
+Écran 5 (540x1170)
+texte « 곡을 만들어 주세요 » @ 151,37
+icône ✕ @ 498,51
+texte « 1단계: 스타일을 고르세요 » @ 122,76
+bouton « 바꾸기 » @ 345,126
+texte « 이 곡은 간단 모드로 만들어져요. » @ 149,126
+texte « 스타일을 고르세요. 드럼을 준비하고, 그다음 곡의 파트를 만들어 줄게요. 전부 바꿀 수 있어요. 카드를 탭하면 설명을, ▶를 탭하면 소리를 들어요. » @ 270,216
+texte « • BPM: 곡의 빠르기, 1분당 박자 수예요. » @ 175,294
+bouton (lune) « 차분하게 (칠, 로파이) 스타일 6개 » ⌄ [état « 닫힘 »] @ 270,368
+bouton (éclair) « Techno 스타일 10개 » ⌄ [état « 닫힘 »] @ 270,464
+bouton (disque) « House 스타일 9개 » ⌃ [état « 열림 »] @ 270,560
+bouton « House 122 BPM 시카고에서 태어난 클래식 하우스: 신나는 피아노, 매 박 킥, 히트 사이의 “츠”. 참고용: MK & Dom Dolla – Rhyme Dust (2023) » @ 270,691
+icône ▶ @ 57,659
+bouton ✓ « Deep house House · 120 BPM 부드럽고 따뜻한 하우스: 포근한 일렉트릭 피아노, 둥근 베이스, 노을 분위기. 참고용: • Ben Böhmer – Beyond Beliefs (2019) • Lane 8 – Brightest Lights (2020) • Mr. Fingers – Can You Feel It (1986) • Kerri Chandler – Bar A Thym (2005) • Pepe Braddock – Deep Burnt (1999) • Mr. Fingers – Mystery of Love (1985) » [coupé] @ 270,975
+icône ▶ @ 57,826
+bouton ▶ «  만들고 듣기 » @ 298,941
+bouton « 이 스타일을 고르고 계속 » @ 298,1025

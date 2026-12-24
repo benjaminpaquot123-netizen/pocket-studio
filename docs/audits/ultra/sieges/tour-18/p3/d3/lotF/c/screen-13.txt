@@ -1,0 +1,12 @@
+Écran 13 (540x1170)
+dessin @ 270,498
+texte « 리드 » @ 226,570
+texte « 닫기 » @ 472,570
+texte « 볼륨 » @ 251,639
+texte « 보통 » @ 497,639
+curseur [état « 보통 », à 80 %, poignée @ 414,708] @ 270,708
+bouton ▶ « 이것만 듣기 » @ 118,802
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 261,801
+icône (barres de son) «   사운드 바꾸기 » @ 270,895
+icône (crayon) «   이름 바꾸기 » @ 270,982
+icône (poubelle) «   트랙 삭제 (실행 취소 가능) » @ 270,1098

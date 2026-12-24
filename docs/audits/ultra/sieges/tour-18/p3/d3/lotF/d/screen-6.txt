@@ -1,0 +1,21 @@
+Écran 6 (616x1371)
+texte « اصنع لي مقطوعة » @ 486,40
+icône ✕ @ 42,57
+texte « الخطوة 1: اختر نمطًا » @ 521,84
+bouton « تغيير » @ 281,137
+texte « ستكون هذه الأغنية في وضع بسيط. » @ 468,137
+bouton « Tech house House · 126 BPM House النوادي الكبرى اليوم: إيقاع جاف متدحرج، باص جذاب، وكوردات بالكاد. للمرجع: John Summit & Hayla – Where You Are (2023) » [coupé] @ 308,236
+icône ▶ [coupé] @ 559,193
+bouton « Acid house House · 130 BPM أسيد اليوم، المولود في شيكاغو عام 1987: الآلة السحرية الصغيرة TB-303 تجعل خط باس يدور «يصرّ» وينفتح، فوق ضربة 909 قوية. للمرجع: Charlotte de Witte – Doppler (2020) » @ 308,393
+icône ▶ @ 559,357
+bouton « UK Garage House · 132 BPM الـ«2-step» الإنجليزي في أواخر التسعينيات: طبل كبير يتخطى نبضات، هاي هات متمايلة، أورغ جازي ومقاطع صوت. اسمه من نادٍ في نيويورك. للمرجع: Jorja Smith – Little Things (2023) » @ 308,567
+icône ▶ @ 559,531
+bouton « Afro house House · 122 BPM House جنوب أفريقي تحمله الإيقاعيات: كونغا، شيكر، ماريمبا وبادات دافئة. للمرجع: Adam Port & Stryv feat. Malachiii – Move (2024) » @ 308,741
+icône ▶ @ 559,705
+bouton « Speed garage House · 130 BPM ابن عم الـUK garage، أواخر التسعينيات: طبل كبير على كل نبضة كما في الـHouse، وباص ضخم متمايل يبدو كأنه «يتكلم». للمرجع: Sammy Virji – If U Need It (2023) » @ 308,915
+icône ▶ @ 559,879
+bouton « Amapiano House · 112 BPM House جنوب أفريقي أبطأ: باص يرتد كطبلة خشبية («طبلة اللوغ») وبيانو جازي. للمرجع: Tyla – Water (2023) » @ 308,1089
+icône ▶ @ 559,1053
+bouton « Disco / funk House · 116 BPM نوادي السبعينيات الليلية: طبل كبير على كل نبضة، «تسسس» بين الضربات، باص يقفز أوكتافات ووتريات. للمرجع: Purple Disco Machine & Sophie and the Giants – In the Dark (2022) » @ 308,1263
+icône ▶ @ 559,1227
+bouton « موسيقى الباص الأنماط: 7 » (enceinte) ⌄ [coupé, état « مغلق »] @ 308,1363

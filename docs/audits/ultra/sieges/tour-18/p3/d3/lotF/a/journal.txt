@@ -1,0 +1,473 @@
+#0 SIEGE lang=nl device=tablet11Land font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.3 simule_s=2.4 jvm_s=19.5 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE c113369379 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 1341 742
+#1 DOIGT launch_padlive « Pad Live »
+#2 ROUTE padlive_pads_side | MODE simple | EMPREINTE 229e8cf3de | project=p-38291e4d no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT OVERLAP « ? » over « LIVE-EFFECTEN » (7 x 7 dp)
+#2 LAYOUT OVERLAP « ? » over «  Uitdaging » (8 x 12 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « leeg, pad A1 » (32 x 19 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « Uitdaging: speel dit ritme na » (9 x 24 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « Huidig deel: A. Tik om een ander deel te » (7 x 15 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « Dit deel afspelen Dit deel afspelen » (34 x 24 dp)
+#2 LAYOUT OVERLAP « Tempo » over the touchable « Dit deel afspelen Dit deel afspelen » (37 x 16 dp)
+#2 LAYOUT OVERLAP « Kant-en-klare pads voorbereiden… » over the touchable « De Gids openen ingeklapt » (233 x 20 dp)
+#2 LAYOUT OVERLAP «  Uitdaging » over the touchable « Het scherm labelen » (28 x 24 dp)
+#2 LAYOUT OVERLAP « LIVE-EFFECTEN » over the touchable « Inklappen » (45 x 14 dp)
+#2 LAYOUT OVERLAP « LIVE-EFFECTEN » over the touchable « Wat is ‘Vakjes’? » (29 x 14 dp)
+#2 LAYOUT OVERLAP « Filter » over the touchable « Kick, Vakje 2 Plaatsen of weghalen leeg » (11 x 13 dp)
+#2 LAYOUT OVERLAP « Filter » over the touchable « Kick, Vakje 3 Plaatsen of weghalen leeg » (21 x 13 dp)
+#2 LAYOUT OVERLAP « laag ↔ hoog » over the touchable « Kick, Vakje 2 Plaatsen of weghalen leeg » (11 x 16 dp)
+#2 LAYOUT OVERLAP « laag ↔ hoog » over the touchable « Kick, Vakje 3 Plaatsen of weghalen leeg » (65 x 16 dp)
+#2 LAYOUT OVERLAP « Echo » over the touchable « Kick, Vakje 5 Plaatsen of weghalen leeg » (34 x 13 dp)
+#2 LAYOUT OVERLAP « bij het uitgaan » over the touchable « Kick, Vakje 5 Plaatsen of weghalen leeg » (65 x 16 dp)
+#2 LAYOUT OVERLAP « bij het uitgaan » over the touchable « Kick, Vakje 6 Plaatsen of weghalen leeg » (24 x 16 dp)
+#2 LAYOUT OVERLAP « Roll » over the touchable « Kick, Vakje 7 Plaatsen of weghalen leeg » (26 x 13 dp)
+#2 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Vakje 7 Plaatsen of weghalen leeg » (26 x 16 dp)
+#2 LAYOUT OVERLAP « ● REC: je optreden, in Nummer · Hieronder: je loop, op een pad of in een blok » over the touchable « Kick, Vakje 3 Plaatsen of weghalen leeg » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC: je optreden, in Nummer · Hieronder: je loop, op een pad of in een blok » over the touchable « Kick, Vakje 4 Plaatsen of weghalen leeg » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC: je optreden, in Nummer · Hieronder: je loop, op een pad of in een blok » over the touchable « Kick, Vakje 5 Plaatsen of weghalen leeg » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC: je optreden, in Nummer · Hieronder: je loop, op een pad of in een blok » over the touchable « Kick, Vakje 6 Plaatsen of weghalen leeg » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC: je optreden, in Nummer · Hieronder: je loop, op een pad of in een blok » over the touchable « Kick, Vakje 7 Plaatsen of weghalen leeg » (65 x 18 dp)
+#2 LAYOUT OVERLAP « ● REC: je optreden, in Nummer · Hieronder: je loop, op een pad of in een blok » over the touchable « Kick, Vakje 8 Plaatsen of weghalen leeg » (58 x 18 dp)
+#2 LAYOUT OVERLAP « Alles stoppen » over the touchable « De Gids openen ingeklapt » (53 x 32 dp)
+#2 LAYOUT OVERLAP « Opnemen wat ik speel » over the touchable « De Gids openen ingeklapt » (170 x 14 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « De Gids openen ingeklapt » (7 x 15 dp)
+#2 LAYOUT OVERLAP « Meer » over the touchable « De Gids openen ingeklapt » (40 x 16 dp)
+#2 LAYOUT OVERLAP « Alles stoppen » floats over the touchable « Padinstellingen » (64 x 22 dp)
+#2 LAYOUT OVERLAP « Opnemen wat ik speel » floats over the touchable « Padinstellingen » (231 x 22 dp)
+#2 LAYOUT OVERLAP « Meer » floats over the touchable « Padinstellingen » (88 x 22 dp)
+#2 > attends 3
+#3 ROUTE padlive_pads_side | MODE simple | EMPREINTE 44625e664f | project=p-38291e4d no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT OVERLAP « Kick » over the touchable « Kick-loop, loop, klaar, pad A1 » (31 x 17 dp)
+#3 LAYOUT OVERLAP « Snare » over the touchable « Acid 303-loop, loop, klaar, pad A3 » (41 x 17 dp)
+#3 LAYOUT OVERLAP « Clap » over the touchable « Toeter, slag, klaar, pad A5 » (32 x 17 dp)
+#3 LAYOUT OVERLAP « Hi-hat » over the touchable « Laser, slag, klaar, pad A6 » (44 x 17 dp)
+#3 LAYOUT OVERLAP « Open hi-hat » over the touchable « Sirene, slag, klaar, pad A7 » (82 x 17 dp)
+#3 LAYOUT OVERLAP « 124 » over the touchable « Kick-loop, loop, klaar, pad A1 » (32 x 19 dp)
+#3 LAYOUT OVERLAP « 124 » over the touchable « Padinstellingen, pad A1 Padinstellingen » (25 x 19 dp)
+#3 LAYOUT OVERLAP « slag » over the touchable « Kick, Vakje 1 Plaatsen of weghalen leeg » (26 x 16 dp)
+#3 LAYOUT OVERLAP « slag » over the touchable « Inklappen » (26 x 16 dp)
+#3 > touche 156 209
+#3 DOIGT padlive_pad_0 « Kick-loop, loop, klaar, pad A1 »
+#4 ROUTE padlive_pads_side | MODE simple | EMPREINTE 5277af4ac8 | project=p-38291e4d no tuto
+#4 SON Son : le pad live 1 joue en boucle.
+#4 LAYOUT OVERLAP « Kick » over the touchable « Kick-loop, loop, speelt, pad A1 » (31 x 17 dp)
+#4 LAYOUT OVERLAP « 124 » over the touchable « Kick-loop, loop, speelt, pad A1 » (32 x 19 dp)
+#4 LAYOUT CONTRAST « Kick » 1.23:1 (needs 4.5:1, 14 sp)
+#4 > touche 730 209
+#4 DOIGT padlive_pad_2 « Acid 303-loop, loop, klaar, pad A3 »
+#5 ROUTE padlive_pads_side | MODE simple | EMPREINTE 574e16d26b | project=p-38291e4d no tuto
+#5 SON Son : les pads live 1, 3 jouent en boucle.
+#5 LAYOUT OVERLAP « Snare » over the touchable « Acid 303-loop, loop, speelt, pad A3 » (41 x 17 dp)
+#5 > glisse 1380 286 1260 286
+#5 DOIGT padlive_fx_filter « Filter · laag ↔ hoog »
+#6 ROUTE padlive_pads_side | MODE simple | EMPREINTE 574e16d26b | project=p-38291e4d no tuto
+#6 SON Son : les pads live 1, 3 jouent en boucle.
+#6 > touche 1824 1074
+#6 DOIGT padlive_more « Meer »
+#7 ROUTE padlive_pads_side | MODE simple | EMPREINTE 08e425efff | project=p-38291e4d no tuto
+#7 SON Son : les pads live 1, 3 jouent en boucle.
+#7 LAYOUT OVERLAP « Delen » over « Toeter » (36 x 7 dp)
+#7 LAYOUT OVERLAP « Delen » over the touchable « Toeter, slag, klaar, pad A5 » (36 x 11 dp)
+#7 LAYOUT OVERLAP « Opbouw » over the touchable « Kick, Vakje 2 Plaatsen of weghalen leeg » (11 x 20 dp)
+#7 LAYOUT OVERLAP « Opbouw » over the touchable « Kick, Vakje 3 Plaatsen of weghalen leeg » (42 x 20 dp)
+#7 LAYOUT OVERLAP « 4 maten » over the touchable « Kick, Vakje 10 Plaatsen of weghalen leeg » (11 x 11 dp)
+#7 LAYOUT OVERLAP « 4 maten » over the touchable « Kick, Vakje 11 Plaatsen of weghalen leeg » (37 x 11 dp)
+#7 LAYOUT OVERLAP « Drop » over the touchable « Kick, Vakje 5 Plaatsen of weghalen leeg » (33 x 20 dp)
+#7 LAYOUT OVERLAP « remmen » over the touchable « Kick, Vakje 13 Plaatsen of weghalen leeg » (52 x 11 dp)
+#7 LAYOUT OVERLAP « Stotteren » over the touchable « Kick, Vakje 7 Plaatsen of weghalen leeg » (50 x 20 dp)
+#7 LAYOUT OVERLAP « Stotteren » over the touchable « Kick, Vakje 8 Plaatsen of weghalen leeg » (11 x 20 dp)
+#7 LAYOUT OVERLAP « 1/16 » over the touchable « Kick, Vakje 15 Plaatsen of weghalen leeg » (26 x 11 dp)
+#7 LAYOUT OVERLAP « Ongedaan » over the touchable « Kick, Vakje 11 Plaatsen of weghalen leeg » (38 x 18 dp)
+#7 LAYOUT OVERLAP « Ongedaan » over the touchable « Kick, Vakje 12 Plaatsen of weghalen leeg » (23 x 18 dp)
+#7 LAYOUT OVERLAP « Blokken » over the touchable « Kick, Vakje 13 Plaatsen of weghalen leeg » (16 x 18 dp)
+#7 LAYOUT OVERLAP « Blokken » over the touchable « Kick, Vakje 14 Plaatsen of weghalen leeg » (31 x 18 dp)
+#7 LAYOUT OVERLAP « Effecten » over the touchable « Kick, Vakje 16 Plaatsen of weghalen leeg » (46 x 18 dp)
+#7 LAYOUT OVERLAP « Ongedaan » floats over the touchable « Kick, Vakje 10 Plaatsen of weghalen leeg » (21 x 48 dp)
+#7 LAYOUT OVERLAP « Ongedaan » floats over the touchable « Kick, Vakje 11 Plaatsen of weghalen leeg » (65 x 48 dp)
+#7 LAYOUT OVERLAP « Ongedaan » floats over the touchable « Kick, Vakje 12 Plaatsen of weghalen leeg » (53 x 48 dp)
+#7 LAYOUT OVERLAP « Blokken » floats over the touchable « Kick, Vakje 12 Plaatsen of weghalen leeg » (6 x 48 dp)
+#7 LAYOUT OVERLAP « Blokken » floats over the touchable « Kick, Vakje 13 4 Plaatsen of weghalen le » (65 x 48 dp)
+#7 LAYOUT OVERLAP « Blokken » floats over the touchable « Kick, Vakje 14 Plaatsen of weghalen leeg » (65 x 48 dp)
+#7 LAYOUT OVERLAP « Effecten » floats over the touchable « Kick, Vakje 15 Plaatsen of weghalen leeg » (61 x 48 dp)
+#7 LAYOUT OVERLAP « Effecten » floats over the touchable « Kick, Vakje 16 Plaatsen of weghalen leeg » (65 x 48 dp)
+#7 LAYOUT OVERLAP « Grote pads » floats over the touchable « 1/2 » (26 x 40 dp)
+#7 LAYOUT OVERLAP « Grote pads » floats over the touchable « 1/4 » (44 x 40 dp)
+#7 LAYOUT OVERLAP « Grote pads » floats over the touchable « Verschuiving −1 ⇠ » (35 x 40 dp)
+#7 LAYOUT OVERLAP « Delen » floats over the touchable « Verschuiving +1 ⇢ » (44 x 40 dp)
+#7 LAYOUT OVERLAP « Delen » floats over the touchable « Wissen » (68 x 40 dp)
+#7 LAYOUT OVERLAP « Alles stoppen » floats over the touchable « 1 maat » (15 x 9 dp)
+#7 LAYOUT OVERLAP « Alles stoppen » floats over the touchable « 2 » (39 x 9 dp)
+#7 > touche 1792 484
+#7 DOIGT padlive_effects « Effecten »
+#8 ROUTE dialogue:effects_box_3 | MODE simple | EMPREINTE 1127f05134 | project=p-38291e4d no tuto
+#8 SON Son : les pads live 1, 3 jouent en boucle.
+#8 LAYOUT CONTRAST « Nog geen: voeg een effect toe, of tik op een kant-en-klare sfeer. » 2.97:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « Vuil » 2.14:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Beweging » 1.84:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « DnB » 3.88:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « House » 1.22:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Lo-fi » 2.20:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Rapstem » 2.72:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Diepe dub » 1.91:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Oude radio » 1.91:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Houd je vinger op een sfeer om hem te horen; laat los en je geluid komt terug. » 3.88:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « XY-pad, op-neer: » 3.51:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « Vuil » 3.83:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Sluiten » 4.21:1 (needs 4.5:1, 14 sp)
+#8 > touche 1334 1128
+#8 DOIGT fx_close « Sluiten »
+#9 ROUTE padlive_pads_side | MODE simple | EMPREINTE 08e425efff | project=p-38291e4d no tuto
+#9 SON Son : les pads live 1, 3 jouent en boucle.
+#9 > touche 1860 45
+#9 DOIGT live_record « Optreden opnemen »
+#10 ROUTE padlive_pads_side | MODE simple | EMPREINTE 4cb0b10a14 | project=p-38291e4d no tuto
+#10 SON Son : la musique du projet joue en boucle ; les pads live 1, 3 jouent en boucle.
+#10 LAYOUT OVERLAP « A » over the touchable « Kick-loop, loop, speelt, pad A1 » (11 x 14 dp)
+#10 LAYOUT OVERLAP « 124 » over the touchable « Stoppen Stoppen » (34 x 24 dp)
+#10 LAYOUT OVERLAP « Tempo » over the touchable « Stoppen Stoppen » (37 x 16 dp)
+#10 LAYOUT OVERLAP « Stoppen » over the touchable « Stoppen Stoppen » (13 x 16 dp)
+#10 LAYOUT OVERLAP « loop » over the touchable « Afspelen vanaf een deel » (28 x 16 dp)
+#10 > glisse 1260 286 1420 286
+#10 DOIGT padlive_fx_filter « Filter · laag ↔ hoog »
+#11 ROUTE padlive_pads_side | MODE simple | EMPREINTE 4cb0b10a14 | project=p-38291e4d no tuto
+#11 SON Son : la musique du projet joue en boucle ; les pads live 1, 3 jouent en boucle.
+#11 > glisse 1720 286 1880 286
+#11 DOIGT padlive_fx_roll « Roll · 1/16 »
+#12 ROUTE padlive_pads_side | MODE simple | EMPREINTE fa314884f7 | project=p-38291e4d no tuto
+#12 SON Son : la musique du projet joue en boucle ; les pads live 1, 3 jouent en boucle.
+#12 LAYOUT OVERLAP « 1/32 » over the touchable « Kick, Vakje 7 Plaatsen of weghalen leeg » (28 x 16 dp)
+#12 > appui-long 1563 388
+#12 DOIGT padlive_fx_brake « Drop · remmen »
+#13 ROUTE padlive_pads_side | MODE simple | EMPREINTE fa314884f7 | project=p-38291e4d no tuto
+#13 SON Son : la musique du projet joue en boucle ; les pads live 1, 3 jouent en boucle.
+#13 > touche 1860 45
+#13 DOIGT live_record « Opname beëindigen en het nummer schrijve »
+#14 ROUTE padlive_pads_side | MODE simple | EMPREINTE 10b94e653a | project=p-38291e4d no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Optreden bewaard · 0:09 » over the touchable « De Gids openen ingeklapt » (172 x 20 dp)
+#14 LAYOUT OVERLAP « Luisteren » over the touchable « De Gids openen ingeklapt » (64 x 20 dp)
+#14 LAYOUT OVERLAP « Delen » over the touchable « De Gids openen ingeklapt » (40 x 20 dp)
+#14 LAYOUT OVERLAP « De live pads van je opname staan op het audiospoor „Pads live”. » over the touchable « Tempo: 124 tellen per minuut Tempo wijzi » (77 x 20 dp)
+#14 LAYOUT OVERLAP « De live pads van je opname staan op het audiospoor „Pads live”. » over the touchable « Afspelen vanaf een deel » (96 x 20 dp)
+#14 LAYOUT OVERLAP « De live pads van je opname staan op het audiospoor „Pads live”. » over the touchable « Kick-loop, loop, klaar, pad A1 » (168 x 20 dp)
+#14 LAYOUT OVERLAP « De live pads van je opname staan op het audiospoor „Pads live”. » over the touchable « Padinstellingen, pad A1 Padinstellingen » (13 x 14 dp)
+#14 LAYOUT OVERLAP « De live pads van je opname staan op het audiospoor „Pads live”. » over the touchable « Clap, slag, klaar, pad A2 » (183 x 20 dp)
+#14 LAYOUT OVERLAP « De live pads van je opname staan op het audiospoor „Pads live”. » over the touchable « Padinstellingen, pad A2 Padinstellingen » (28 x 14 dp)
+#14 LAYOUT OVERLAP « De live pads van je opname staan op het audiospoor „Pads live”. » over the touchable « Acid 303-loop, loop, klaar, pad A3 » (57 x 20 dp)
+#14 LAYOUT OVERLAP « De live pads van je opname staan op het audiospoor „Pads live”. » over the touchable « Padinstellingen, pad A3 Padinstellingen » (28 x 14 dp)
+#14 LAYOUT OVERLAP « Begrepen » over the touchable « Uitdaging: speel dit ritme na » (65 x 4 dp)
+#14 LAYOUT OVERLAP « Begrepen » floats over the touchable « Alle pads » (82 x 8 dp)
+#14 LAYOUT OVERLAP « Begrepen » floats over the touchable « Uitdaging: speel dit ritme na  Uitdaging » (90 x 14 dp)
+#14 > touche 1822 180
+#14 DOIGT notice_close « Begrepen »
+#15 ROUTE padlive_pads_side | MODE simple | EMPREINTE 15832c3491 | project=p-38291e4d no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « A » over the touchable « Kick-loop, loop, klaar, pad A1 » (11 x 14 dp)
+#15 > touche 51 45
+#15 DOIGT padlive_back
+#16 ROUTE launch | MODE simple | EMPREINTE 865dc10322 | project=p-38291e4d no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 633 288
+#16 DOIGT launch_continue « Doorgaan »
+#17 ROUTE padlive_pads_side | MODE simple | EMPREINTE 44625e664f | project=p-38291e4d no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 1400 207
+#17 DOIGT help_Live-effecten spelen « Wat is ‘Live-effecten spelen’? »
+#17 AIDE help_Live
+#18 ROUTE dialogue:« Live-effecten spelen » | MODE simple | EMPREINTE 334366a598 | project=p-38291e4d no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « Houd je vinger op een effect: het speelt zolang je drukt, daarna komt alles terug. Filter en Roll: schuif je vinger omhoog om de klank of de snelheid van de slagen te kiezen. Met ‘Meer’: Opbouw (een ruis die stijgt), Drop (de muziek remt af), Stotteren (de klank wordt gehakt). » 3.70:1 (needs 4.5:1, 14 sp)
+#18 > touche 1276 714
+#18 DOIGT #2742 « Begrepen »
+#19 ROUTE padlive_pads_side | MODE simple | EMPREINTE 44625e664f | project=p-38291e4d no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 51 45
+#19 DOIGT padlive_back
+#20 ROUTE launch | MODE simple | EMPREINTE 865dc10322 | project=p-38291e4d no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 1334 229
+#20 DOIGT launch_new « Nieuw nummer »
+#21 ROUTE dialogue:new_project | MODE simple | EMPREINTE 7be7eccfcb | project=p-38291e4d no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 524 246
+#21 DOIGT one_touch_techno « Techno »
+#22 ROUTE dialogue:mode_step | MODE simple | EMPREINTE f2e02a549e | project=p-38291e4d no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 960 876
+#22 DOIGT mode_card_simple « Eenvoudig »
+#23 ROUTE dialogue:new_project | MODE simple | EMPREINTE aea67b9977 | project=p-38291e4d no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT ? IllegalArgumentException: Failed to capture a node to bitmap.
+#23 > attends 5
+#24 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 9624f1e9be | project=p-f80f07f4 no tuto
+#24 SON Son : le morceau joue (partie « H »).
+#24 LAYOUT CONTRAST « HOOFDSTUK 1 · KLANKEN EN PATRONEN » 4.30:1 (needs 4.5:1, 12 sp)
+#24 LAYOUT CONTRAST « ↗ » 3.39:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « De fiche van het spoor ‘Kick’ » 3.91:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « Ander klankidee » 3.95:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « ↗ » 3.44:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « Waar hij speelt » 4.02:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « ↗ » 3.50:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « Deze klank bij mijn favorieten bewaren » 4.08:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « De basdrum: de lage ‘boem’ die de tellen aangeeft. In house en techno slaat hij op elke tel. » 3.68:1 (needs 4.5:1, 13 sp)
+#24 > touche 1875 42
+#24 DOIGT top_more
+#25 ROUTE plus | MODE simple | EMPREINTE 6ca6e5884e | project=p-f80f07f4 no tuto
+#25 SON Son : le morceau joue (partie « I »).
+#25 > touche 547 1014
+#25 DOIGT scroll_hint « ↓ nog 7 »
+#26 ROUTE plus | MODE simple | EMPREINTE df0152513d | project=p-f80f07f4 no tuto
+#26 SON Son : le morceau joue (partie « I »).
+#26 LAYOUT OVERLAP « Met schermafbeeldingen; je stuurt het zelf. Snelkoppeling: lang drukken op „?” » over the touchable « Afspelen vanaf een deel » (71 x 4 dp)
+#26 > touche 381 879
+#26 DOIGT plus_live « Live: live spelen »
+#27 ROUTE live_side_by_side | MODE simple | EMPREINTE 4062c43aa2 | project=p-f80f07f4 no tuto
+#27 SON Son : le morceau joue (partie « I »).
+#27 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « Effecten » 4.37:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST «  Alles stoppen » 4.37:1 (needs 4.5:1, 14 sp)
+#27 > touche 1529 177
+#27 DOIGT live_tab_Effets « Effecten »
+#28 ROUTE live_side_by_side | MODE simple | EMPREINTE dda24b64fe | project=p-f80f07f4 no tuto
+#28 SON Son : le morceau joue (partie « I »).
+#28 > glisse 1543 640 1230 560
+#28 DOIGT rien
+#29 ROUTE live_side_by_side | MODE simple | EMPREINTE e45fb47602 | project=p-f80f07f4 no tuto
+#29 SON Son : le morceau joue (partie « C »).
+#29 > touche 1838 441
+#29 DOIGT live_page_BUILD « Opbouw »
+#30 ROUTE live_side_by_side | MODE simple | EMPREINTE 9f7aafc291 | project=p-f80f07f4 no tuto
+#30 SON Son : le morceau joue (partie « C »).
+#30 > glisse 1203 525 1750 525
+#30 DOIGT live_build_up « Opbouw »
+#31 ROUTE live_side_by_side | MODE simple | EMPREINTE fa867f2098 | project=p-f80f07f4 no tuto
+#31 SON Son : le morceau joue (partie « C »).
+#31 LAYOUT CONTRAST « Opbouw » 1.90:1 (needs 4.5:1, 16 sp)
+#31 > touche 1359 729
+#31 DOIGT live_riser « ↗ Stijgende ruis »
+#32 ROUTE live_side_by_side | MODE simple | EMPREINTE 03f15efa5b | project=p-f80f07f4 no tuto
+#32 SON Son : le morceau joue (partie « C »).
+#32 > touche 1543 627
+#32 DOIGT live_drop « Drop »
+#33 ROUTE live_side_by_side | MODE simple | EMPREINTE b7230a525e | project=p-f80f07f4 no tuto
+#33 SON Son : le morceau joue (partie « C »).
+#33 LAYOUT CONTRAST « Drop » 2.95:1 (needs 3.0:1, 22 sp)
+#33 > touche 1713 252
+#33 DOIGT live_fx_settings « Effectinstellingen »
+#34 ROUTE live_side_by_side | MODE simple | EMPREINTE 53a0ac3611 | project=p-f80f07f4 no tuto
+#34 SON Son : le morceau joue (partie « C »).
+#34 LAYOUT CONTRAST « 1/16 » 1.99:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « 1/8 » 1.99:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT CONTRAST « 1/4 » 2.67:1 (needs 4.5:1, 14 sp)
+#34 > touche 1444 441
+#34 DOIGT live_page_HOLDS « Vasthouden »
+#35 ROUTE live_side_by_side | MODE simple | EMPREINTE 9c0b375c05 | project=p-f80f07f4 no tuto
+#35 SON Son : le morceau joue (partie « C »).
+#35 > touche 1872 36
+#35 DOIGT live_record « Optreden opnemen »
+#36 ROUTE live_side_by_side | MODE simple | EMPREINTE 3739fc54c7 | project=p-f80f07f4 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > appui-long 1298 802
+#36 DOIGT live_kill_0 « Zonder laag »
+#37 ROUTE live_side_by_side | MODE simple | EMPREINTE 8bf3bd736a | project=p-f80f07f4 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > appui-long 1543 610
+#37 DOIGT live_hold_backspin « Backspin »
+#38 ROUTE live_side_by_side | MODE simple | EMPREINTE 828dae416e | project=p-f80f07f4 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 1629 337
+#38 DOIGT live_lock « Vergrendelen »
+#39 ROUTE live_side_by_side | MODE simple | EMPREINTE 0fb9e12e0d | project=p-f80f07f4 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > touche 1298 802
+#39 DOIGT live_kill_0 « Zonder laag »
+#40 ROUTE live_side_by_side | MODE simple | EMPREINTE e8d0081375 | project=p-f80f07f4 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 1788 610
+#40 DOIGT live_hold_reverse « Achterstevoren »
+#41 ROUTE live_side_by_side | MODE simple | EMPREINTE b7c34d972b | project=p-f80f07f4 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 1629 337
+#41 DOIGT live_lock « Vergrendeld »
+#42 ROUTE live_side_by_side | MODE simple | EMPREINTE 54e8943c84 | project=p-f80f07f4 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 1612 526
+#42 DOIGT live_page_ROLLS « Herhalen »
+#43 ROUTE live_side_by_side | MODE simple | EMPREINTE 9b76ba67f0 | project=p-f80f07f4 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > glisse 1298 616 1788 616
+#43 DOIGT live_roll_QUARTER « Herhaal 1/4 »
+#44 ROUTE live_side_by_side | MODE simple | EMPREINTE ad3e201c96 | project=p-f80f07f4 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 198 1095
+#44 DOIGT live_stop_all « ■ Alles »
+#45 ROUTE live_side_by_side | MODE simple | EMPREINTE a7ffcd0616 | project=p-f80f07f4 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 1514 174
+#45 DOIGT live_take_undo « Annuleren »
+#46 ROUTE dialogue:live_take_undo_dialog | MODE simple | EMPREINTE 82e8760090 | project=p-f80f07f4 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « Houden » 1.78:1 (needs 4.5:1, 14 sp)
+#46 LAYOUT CONTRAST « Wissen » 1.78:1 (needs 4.5:1, 14 sp)
+#46 > touche 1270 669
+#46 DOIGT live_take_undo_confirm « Wissen »
+#47 ROUTE live_side_by_side | MODE simple | EMPREINTE 23a9281ae1 | project=p-f80f07f4 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 340 36
+#47 DOIGT live_play « Afspelen »
+#48 ROUTE live_side_by_side | MODE simple | EMPREINTE e570ceff80 | project=p-f80f07f4 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 1872 36
+#48 DOIGT live_record « Optreden opnemen »
+#49 ROUTE live_side_by_side | MODE simple | EMPREINTE 8edf7327ac | project=p-f80f07f4 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT CONTRAST « Nieuwe versie » 3.34:1 (needs 4.5:1, 13 sp)
+#49 > touche 198 1008
+#49 DOIGT live_row_7 « H »
+#50 ROUTE live_side_by_side | MODE simple | EMPREINTE a198063f38 | project=p-f80f07f4 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 1269 526
+#50 DOIGT live_page_PAD « Indrukken »
+#51 ROUTE live_side_by_side | MODE simple | EMPREINTE c1f79b556f | project=p-f80f07f4 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > glisse 1543 720 1860 640
+#51 DOIGT rien
+#52 ROUTE live_side_by_side | MODE simple | EMPREINTE a75bd90633 | project=p-f80f07f4 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 1612 526
+#52 DOIGT live_page_ROLLS « Herhalen »
+#53 ROUTE live_side_by_side | MODE simple | EMPREINTE 7848e314fc | project=p-f80f07f4 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > glisse 1543 616 1298 724
+#53 DOIGT live_roll_EIGHTH « Herhaal 1/8 »
+#54 ROUTE live_side_by_side | MODE simple | EMPREINTE 202ce5496a | project=p-f80f07f4 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 198 1095
+#54 DOIGT live_stop_all « ■ Alles »
+#55 ROUTE live_side_by_side | MODE simple | EMPREINTE e8d54c04b4 | project=p-f80f07f4 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 1514 174
+#55 DOIGT live_take_undo « Annuleren »
+#56 ROUTE dialogue:live_take_undo_dialog | MODE simple | EMPREINTE 82e8760090 | project=p-f80f07f4 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 1270 669
+#56 DOIGT live_take_undo_confirm « Wissen »
+#57 ROUTE live_side_by_side | MODE simple | EMPREINTE 23a9281ae1 | project=p-f80f07f4 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 198 282
+#57 DOIGT help_Blokken en vakken « Wat is ‘Blokken en vakken’? »
+#57 AIDE help_Blokken
+#58 ROUTE dialogue:« Blokken en vakken » | MODE simple | EMPREINTE 8170873361 | project=p-f80f07f4 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 1276 684
+#58 DOIGT #5644 « Begrepen »
+#59 ROUTE live_side_by_side | MODE simple | EMPREINTE 23a9281ae1 | project=p-f80f07f4 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 1875 102
+#59 DOIGT help_labels_button « Het scherm labelen »
+#59 AIDE help_labels_button
+#60 ROUTE help_labels | MODE simple | EMPREINTE 840085fb30 | project=p-f80f07f4 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « Vanaf een deel spelen » over the touchable « Wat is ‘Starten op en Vakken’? » (26 x 24 dp)
+#60 LAYOUT OVERLAP « Ritme » over the touchable « Afspelen vanaf een deel » (28 x 9 dp)
+#60 LAYOUT OVERLAP « Spelen, opnemen » over the touchable « Wat is ‘Blokken en vakken’? » (23 x 17 dp)
+#60 LAYOUT OVERLAP « Geluid uit » over the touchable « Drums · A · Intro · klaar » (52 x 10 dp)
+#60 LAYOUT OVERLAP « Dit spoor stoppen » over the touchable « Acid 303 · H · Opbouw · leeg » (76 x 11 dp)
+#60 LAYOUT OVERLAP « Dit spoor stoppen » over the touchable « Bas · H · Opbouw · klaar » (24 x 11 dp)
+#60 > touche 1526 1098
+#60 DOIGT help_labels_hide « De labels verbergen »
+#60 AIDE help_labels_hide
+#61 ROUTE live_side_by_side | MODE simple | EMPREINTE 23a9281ae1 | project=p-f80f07f4 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 1872 36
+#61 DOIGT live_record « Optreden opnemen »
+#62 ROUTE live_side_by_side | MODE simple | EMPREINTE 7cf940527a | project=p-f80f07f4 no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > touche 198 1009
+#62 DOIGT live_row_7 « H »
+#63 ROUTE live_side_by_side | MODE simple | EMPREINTE 2edf51af89 | project=p-f80f07f4 no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 1269 526
+#63 DOIGT live_page_PAD « Indrukken »
+#64 ROUTE live_side_by_side | MODE simple | EMPREINTE dd56764c9a | project=p-f80f07f4 no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > glisse 1543 720 1860 640
+#64 DOIGT rien
+#65 ROUTE live_side_by_side | MODE simple | EMPREINTE 360ae53cda | project=p-f80f07f4 no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > touche 1612 526
+#65 DOIGT live_page_ROLLS « Herhalen »
+#66 ROUTE live_side_by_side | MODE simple | EMPREINTE e85de906c8 | project=p-f80f07f4 no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 > glisse 1543 616 1298 724
+#66 DOIGT live_roll_EIGHTH « Herhaal 1/8 »
+#67 ROUTE live_side_by_side | MODE simple | EMPREINTE 05b1e5adbb | project=p-f80f07f4 no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 326 1095
+#67 DOIGT live_stop_drums « Spoor stoppen »
+#68 ROUTE live_side_by_side | MODE simple | EMPREINTE 242b56ada8 | project=p-f80f07f4 no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 582 1095
+#68 DOIGT live_stop_inst:0 « Spoor stoppen »
+#69 ROUTE live_side_by_side | MODE simple | EMPREINTE 11584c5cc0 | project=p-f80f07f4 no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 710 1095
+#69 DOIGT live_stop_inst:1 « Spoor stoppen »
+#70 ROUTE live_side_by_side | MODE simple | EMPREINTE 28554fea5a | project=p-f80f07f4 no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 > touche 966 1095
+#70 DOIGT live_stop_inst:3 « Spoor stoppen »
+#71 ROUTE live_side_by_side | MODE simple | EMPREINTE 5b3910704f | project=p-f80f07f4 no tuto
+#71 SON Son : la musique du projet joue en boucle.
+#71 > touche 198 624
+#71 DOIGT live_row_2 « C »
+#72 ROUTE live_side_by_side | MODE simple | EMPREINTE 253d373b12 | project=p-f80f07f4 no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 > touche 1831 175
+#72 DOIGT live_take_end « ■ Stoppen »
+#73 ROUTE live_side_by_side | MODE simple | EMPREINTE b0176fbd59 | project=p-f80f07f4 no tuto
+#73 SON Son : la musique du projet joue en boucle.
+#73 > touche 340 36
+#73 DOIGT live_play « Stoppen »
+#74 ROUTE live_side_by_side | MODE simple | EMPREINTE 1f93eadd7c | project=p-f80f07f4 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 1652 174
+#74 DOIGT live_take_listen « Luisteren »
+#75 ROUTE live_side_by_side | MODE simple | EMPREINTE 515f39558f | project=p-f80f07f4 no tuto
+#75 SON Son : le morceau joue (partie « C »).
+#75 LAYOUT CONTRAST « Luisteren » 3.84:1 (needs 4.5:1, 14 sp)
+#75 > attends 17
+#76 ROUTE live_side_by_side | MODE simple | EMPREINTE 1f93eadd7c | project=p-f80f07f4 no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 1652 174
+#76 DOIGT live_take_listen « Luisteren »
+#77 ROUTE live_side_by_side | MODE simple | EMPREINTE 515f39558f | project=p-f80f07f4 no tuto
+#77 SON Son : le morceau joue (partie « C »).
+#77 > attends 10
+#78 ROUTE live_side_by_side | MODE simple | EMPREINTE 851b8b0ae6 | project=p-f80f07f4 no tuto
+#78 SON Son : le morceau joue (partie « H »).
+#78 > attends 3
+#79 ROUTE live_side_by_side | MODE simple | EMPREINTE 76760a703f | project=p-f80f07f4 no tuto
+#79 SON Son : le morceau joue (partie « H »).
+#79 > attends 1
+#80 ROUTE live_side_by_side | MODE simple | EMPREINTE 5a3673b8ef | project=p-f80f07f4 no tuto
+#80 SON Son : le morceau joue (partie « H »).
+#80 > attends 1
+#81 ROUTE live_side_by_side | MODE simple | EMPREINTE e332f9975f | project=p-f80f07f4 no tuto
+#81 SON Son : le morceau joue (partie « C »).
+#81 > touche 168 36
+#81 DOIGT live_back
+#82 ROUTE plus | MODE simple | EMPREINTE 186da685de | project=p-f80f07f4 no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « Geluidenbibliotheek » over the touchable « Afspelen vanaf een deel » (52 x 4 dp)
+#82 LAYOUT CONTRAST « Klanken beluisteren en kiezen » 4.42:1 (needs 4.5:1, 13 sp)
+#82 > fin
+#82 BENCH-VERDICT ok where=seat.fin
+#82 FIN : fin

@@ -28,6 +28,8 @@ internal fun RhythmViewModel.toggleRecordBody(notes: Boolean) {
     }
     // A microphone take is on: the notes wait (one recording at a time).
     if (_audioRecording.value != null) return
+    // C18-notes-15: a frozen track plays its audio, its notes wait for « Dégeler ».
+    if (notes && refusedFrozen(track, tr("Piste gelée : « Dégeler » pour modifier ses notes."))) return
     _takeLoopGrown.value = false
     _takeLoopSong.value = false
     if (notes) {
@@ -37,7 +39,7 @@ internal fun RhythmViewModel.toggleRecordBody(notes: Boolean) {
         val into = sceneOfSlot(before, LiveSlots.INST + track) ?: engineScene(before)
         com.pocketstudio.app.synth.TakeLoop.grown(before.sceneView(into).track(track).notes, before.stepsPerBar)?.let { grown ->
             if (into == before.scene) editNotes { grown } else growHeard(into, grown)
-            _takeLoopGrown.value = project.value != before  // a frozen track stays as it is
+            _takeLoopGrown.value = project.value != before
             // A longer scene makes its song parts longer too: said, never silently.
             _takeLoopSong.value = before.song.any { it.scene == into } &&
                 project.value.sceneSteps(into) != before.sceneSteps(into)

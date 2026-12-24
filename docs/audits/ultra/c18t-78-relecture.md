@@ -1,4 +1,4 @@
-relu : ac8338773f2771a5822b37200475d2edfb37c792
+relu : 43025f9c0ebf589042d595c14df7b5b9c3abf917
 
 # Relecture neuve du lot C18T-78
 
@@ -29,5 +29,7 @@ Contrôlés sans défaut : boucle de renvoi, appel pendant une modification, ■
 
 ## Rapport et décisions
 Conformes au code ; les constats 1 à 6 y sont. Précisions demandées et portées ensuite : la remise en place manquée, la file pleine, « Annuler » sur une courbe, les commits de tests, l'exception de ↶ et de la mesure. Non contrôlés : les totaux des grands passages et le caractère hérité des rouges. La fusion de l'intégration ne change ni l'appli, ni le modèle, ni le moteur.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de ac8338773f à 43025f9c0e. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-78-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

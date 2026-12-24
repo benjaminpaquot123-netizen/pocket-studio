@@ -1,1 +1,5 @@
-Mode boost refusé : PS_JUGE_BOOST=1 ligne « boost: actif » expirée le 2026-12-23 23:59 (heure belge) dans docs/audits/ultra/EN-COURS.md : écrire la ligne « boost: actif <date> [jusqu'à <date> <HH:MM>] » (avec sa raison) ou retirer PS_JUGE_BOOST.
+banc-marge: judge: 1 « fusion sans trace » of this batch's next zones, traced next: not counted
+banc-marge: judge: 915 écarts (previous portal trace: 1068, docs/audits/ultra/portail/2026-12-23-rep-t17-mix-2)
+banc-marge: merged (f7e71cf2b), traces in docs/audits/ultra/portail/2026-12-24-rep-banc-marge
+banc-lots: judge: 915 écarts (previous portal trace: 916, docs/audits/ultra/portail/2026-12-24-rep-banc-marge)
+banc-lots: merged (121f53328), traces in docs/audits/ultra/portail/2026-12-24-rep-banc-lots

@@ -3,7 +3,9 @@ package com.pocketstudio.app.rhythm
 import com.pocketstudio.app.Metrics
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Note
+import com.pocketstudio.model.PlayedMemory
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.track
@@ -50,17 +52,52 @@ internal fun RhythmViewModel.takenElsewhere(): Boolean {
     return true
 }
 
+/**
+ * C18-remix-88: where the loop of grid slot [slot] heard now began on the memory's clock (its part's first step in the
+ * song): what is kept falls on that loop's bars, whatever the parts before last.
+ */
+private fun RhythmViewModel.loopLine(slot: Int): Double {
+    if (playedClockForTest != null || !_transport.value.playing || !NativeEngine.isAvailable) return 0.0
+    sceneHeard()  // a swap the 40 ms watch has not seen yet is followed first
+    val at = NativeEngine.playPosition()
+    val music = NativeEngine.transportPosition()
+    if (at < 0 || music < 0) return 0.0
+    val p = project.value
+    val early = at - (music - playedClock())
+    val before = beforeSwap
+    // Heard before the change the engine already made: on the bars of the part before.
+    if (early < -PlayedMemory.EARLY_STEPS && before != null) return music - at - before.steps - (before.from.getOrNull(slot) ?: 0)
+    return music - at - slotFrom(p, slot, sceneOfSlot(p, slot) ?: engineScene(p))
+}
+
 internal fun RhythmViewModel.playedNoteOn(id: Int, pitch: Int, velocity: Float) {
+    // Struck again while the pedal held it: the one before ends here.
+    pedalUp { it == liveKey(id, pitch) }
     if (takenElsewhere()) return
-    played.noteOn(id, pitch, velocity, playedClock())
+    played.noteOn(id, pitch, velocity, playedClock(), loopLine(LiveSlots.INST + id))
     nowToKeep(keys = true, pads = _canKeepPads.value)
 }
 
-internal fun RhythmViewModel.playedNoteOff(id: Int, pitch: Int) = played.noteOff(id, pitch, playedClock())
+/** A key let go. C18-remix-106: under the sustain pedal its note goes on, up to the pedal's release ([pedalUp]). */
+internal fun RhythmViewModel.playedNoteOff(id: Int, pitch: Int) {
+    if (sustainDown && id == track) played.pedalled += liveKey(id, pitch) else played.noteOff(id, pitch, playedClock())
+}
+
+/** The pedal lets go of the keys ([liveKey]) that are [gone]: their notes end here, in the memory, the cell and the Live's take. */
+internal fun RhythmViewModel.pedalUp(gone: (Long) -> Boolean = { true }) {
+    if (played.pedalled.isEmpty()) return
+    played.pedalled.filter(gone).forEach { key ->
+        played.pedalled -= key
+        val id = (key shr 8).toInt()
+        val pitch = (key and 0xff).toInt()
+        played.noteOff(id, pitch, playedClock())
+        liveNoteReleased(id, pitch)
+    }
+}
 
 internal fun RhythmViewModel.playedPad(lane: Int, velocity: Float) {
     if (takenElsewhere()) return
-    played.pad(lane, velocity, playedClock())
+    played.pad(lane, velocity, playedClock(), loopLine(LiveSlots.DRUMS))
     nowToKeep(keys = _canKeepKeys.value, pads = true)
 }
 
@@ -92,6 +129,7 @@ internal fun RhythmViewModel.keepPlayedBody(source: com.pocketstudio.app.record.
     }
     val scene = p.scene
     val added = HashMap<Pair<Int, Int>, List<Note>>()
+    val replaced = HashMap<Pair<Int, Int>, List<Note>>()
     val hits = ArrayList<Triple<Int, Int, Int>>()
     val grown = HashMap<Int, Pair<Int, Int>>()
     session.edit { q ->
@@ -101,8 +139,12 @@ internal fun RhythmViewModel.keepPlayedBody(source: com.pocketstudio.app.record.
             val t = out.track(id)
             val next = t.notes.withCaptured(capture, id, out.stepsPerBar) ?: return@forEach
             if (next.steps > t.notes.steps) grown[id] = barsOf(t.notes.steps, out.stepsPerBar) to barsOf(next.steps, out.stepsPerBar)
-            val left = t.notes.notes.toMutableList()
+            // C18-remix-87: a longer loop shows notes it hid: they were there, they are not the take's. Those the
+            // notes kept took the place of are kept aside: « Enlever » brings them back.
+            val left = (t.notes.notes + t.notes.hidden).toMutableList()
             added[scene to id] = next.notes.filter { n -> !left.remove(n) }
+            next.hidden.forEach { left.remove(it) }
+            if (left.isNotEmpty()) replaced[scene to id] = left
             out = out.withTrack(t.copy(notes = next))
         }
         out.drums.withCaptured(capture, out.stepsPerBar)?.let { d ->
@@ -123,7 +165,7 @@ internal fun RhythmViewModel.keepPlayedBody(source: com.pocketstudio.app.record.
     _keptLoop.value = grown[track] ?: grown.values.maxByOrNull { it.second }
     takeNotes = added
     takeHits = hits
-    takeReplaced = HashMap()
+    takeReplaced = replaced
     takeReplacedHits = HashMap()
     takeStartProject = p
     pushTakeNotes(added.keys)

@@ -51,6 +51,7 @@ internal fun RhythmViewModel.liveNoteTaken(id: Int, pitch: Int, velocity: Float)
 }
 
 internal fun RhythmViewModel.liveNoteReleased(id: Int, pitch: Int) {
+    if (liveKey(id, pitch) in played.pedalled) return  // C18-remix-106: the pedal holds it, up to [pedalUp]
     cellHeld.remove(liveKey(id, pitch))?.let { h -> cellNoteEnded(id, pitch, h, playedClock()) }
     val held = liveKeysHeld.remove(liveKey(id, pitch)) ?: return
     endLiveNote(id, pitch, held, takePosition())

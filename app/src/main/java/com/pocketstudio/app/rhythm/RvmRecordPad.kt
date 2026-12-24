@@ -14,7 +14,13 @@ import com.pocketstudio.model.allScenes
 internal fun RhythmViewModel.recordPad(lane: Int, velocity: Float) {
     // C18T-80: a pad with its own loop is written in that loop, where it is heard.
     fun steps(scene: Int) = project.value.sceneView(scene).drums.let { it.lanes[lane].loopSteps(it.steps) }.coerceAtLeast(1)
-    val (scene, tick) = recordAt(LiveSlots.DRUMS) { steps(it) * NoteClip.TICKS_PER_STEP }?.let { nextPartsFirstStep() ?: it } ?: return
+    val at = recordAt(LiveSlots.DRUMS) { steps(it) * NoteClip.TICKS_PER_STEP }
+    if (at == null) {
+        sayTooEarly()
+        takeDropped { "pad $lane: ${whyNotRecorded()}" }
+        return
+    }
+    val (scene, tick) = nextPartsFirstStep() ?: at
     val steps = steps(scene)
     val step = Math.floorMod(Math.round(tick.toDouble() / NoteClip.TICKS_PER_STEP).toInt(), steps)
     // Inside a triplet the grid has no hit of its own there: the triplet stays, nothing is written nor counted.

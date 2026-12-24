@@ -29,13 +29,13 @@ Notes seulement, jamais fusionnées. « PRÊT » = `pre-vol.sh c18t NN` sur la t
 | 63 | a30ba0d9cff35ac36feb3b9cf06ef1a75520a5e1 | PRÊT |
 | 59 | 28ea5cbb21b0b5e9a042985709a7a6513b60f3cf | PRÊT |
 | 61 | 57f587ceefad2e2d25a6ddbcb02127f5e560d053 | PRÊT |
-| 36 | 787eb2bc9cbf6eaa231d8b3f4b699ee00b37518b | PRÊT une fois 63 entré (rejoué sur 6e60646979 + 63) ; seul sur 6e60646979, 3 refus d'ordre |
-| 58 | 565eba5ea9bcbfc9fa10895c25489b776adc8d35 | RECALÉ, ordre : `I18n.kt` partagé avec 30 encore ouvert |
+| 36 | 787eb2bc9cbf6eaa231d8b3f4b699ee00b37518b | PRÊT |
+| 58 | 565eba5ea9bcbfc9fa10895c25489b776adc8d35 | entré dans le paquet 50 (cf10aa58b5) |
 | 60 | 716f4107a6cb5d0432f99a4043f13a807f2d6dcb | RECALÉ, ordre : après 21 (`c18t_10.json`), puis 26 (`c18t_06.json`) |
 | 62 | 5307cea831a858377ea6962beaaa094a5406712c | RECALÉ, ordre : après 21, puis 26 |
 | 33 | 169683afecab0f0658cc795c4b4ad0b884a92fe4 | RECALÉ : `RemixScreen.kt` partagé avec 57a, lot en vol |
-| 48 | a3018bc78c2e72df39337d7c108e255500d4cd53 | RECALÉ : ligne « controle: » ; self-test en cours, sièges ensuite |
-| 53 | af000d4551fa0cbb99f325d8fe51dc77c1116bc0 | RECALÉ : ligne « controle: » ; sièges à jouer |
+| 48 | a3018bc78c2e72df39337d7c108e255500d4cd53 | RECALÉ : siège b, 3 graves, origine en cours de preuve ; pas de ligne « controle: » |
+| 53 | af000d4551fa0cbb99f325d8fe51dc77c1116bc0 | RECALÉ : ligne « controle: » ; self-test en file, sièges ensuite ; contient le lot 48 |
 
 ## Notes
 
@@ -51,3 +51,8 @@ Notes seulement, jamais fusionnées. « PRÊT » = `pre-vol.sh c18t NN` sur la t
 - 36 : self-test vert (343 verts, 0 rouge), balayage 0 grave, sièges a (ch. 1 à 13) et b (ch. 6 à 13) finis, 0 bloqué, 0 grave. Écart : plusieurs gestes enchaînés dans un même appel, 27 fois pour a, 16 fois pour b. Origine des défauts (lot ou déjà là) non cherchée :
   - moyen, vu par les deux : chapitre 12, « Accords » baissé, la consigne redemande « Accords » et « Mélodie » reste hors de l'écran ; « Lire » puis « Y aller » débloquent ;
   - finitions : « réverbe », « caisse claire » et « LUFS » jamais expliqués ; chapitre 3 « les 3 notes » quand une seule reste ; pas de « Bravo, chapitre fini » aux chapitres 2, 7 et 11 ; revoir un chapitre après la fin ne montre rien ; « Écouter mon morceau » joue seulement la boucle au chapitre 8. Le reste est dans les deux rapports.
+- 48 (code 68c6c55380) : self-test vert (343 verts, 0 rouge). Siège a (Boom bap, ch. 2 à 13) fini, 0 bloqué, 0 grave. Siège b (Acid house, ch. 1 à 9) fini, mais **3 graves**, tous revus :
+  1. chapitre 1 : la consigne demande 120 BPM et refuse 120 ; 130 est accepté. Cause lue : `tutos/acid_house.json:26` dit 120, `StyleRecipes.kt` donne 130 à « acid_house ». Les deux fichiers sont identiques dans le paquet 50 sans le lot 48 ;
+  2. chapitre 2 : « Montre-moi » pose les 13 notes de la 303 puis les efface, 4 fois sur 4 ;
+  3. chapitre 2 : « Écris-moi une ligne », entouré par le tuto, écrit une ligne aussitôt refusée.
+  Le lot 48 déplace ce bouton (`AcidScreen.kt`) : pour 2 et 3, un siège témoin rejoue le même tuto sur 2d6182eeff, sans le lot 48. Tant qu'il n'a pas parlé, l'origine n'est pas prouvée.

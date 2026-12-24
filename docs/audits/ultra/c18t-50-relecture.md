@@ -1,6 +1,6 @@
 # Relecture C18T-50
 
-relu : b63d92263b54f8471e73dd52a8e6c119f4b183bd
+relu : 594e14535a2ef4078c10ff5bbd85632b5bc9d824
 
 ## Méthode
 
@@ -109,5 +109,7 @@ Ce commit ne change que le rapport ; le code est celui de da67aaad.
 - Points 1 à 4 : **tenus**. Pour `#withMoreOpenStopAllAndRecordStayInView_upright`, le rapport dit bien « sans doute » et « non rejoué sur l'ancien code ».
 - Point 5 : laissé tel quel, sans conséquence.
 - Aucun défaut neuf. Tous les restes des défauts 3 à 11 sont maintenant déclarés au rapport.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de b63d92263b à 594e14535a. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-50-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

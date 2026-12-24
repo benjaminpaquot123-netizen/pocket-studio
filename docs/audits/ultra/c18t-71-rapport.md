@@ -45,7 +45,7 @@ Dans les lignes suivantes, « gêne » du tri = moyen et « détail » = mineur 
 corrige: C18-rythme-2 | gravité: moyen
 corrige: C18-rythme-11 | gravité: moyen
 corrige: C18-rythme-120 | gravité: moyen
-corrige: C18-rythme-174 | gravité: moyen | en partie : trois lignes hors de la liste du lot
+ne corrige pas: C18-rythme-174 : en partie seulement (gravité moyen), trois lignes hors de la liste du lot, écrites plus haut
 corrige: C18-rythme-384 | gravité: moyen
 corrige: C18-rythme-409 | gravité: moyen
 corrige: C18-rythme-460 | gravité: moyen

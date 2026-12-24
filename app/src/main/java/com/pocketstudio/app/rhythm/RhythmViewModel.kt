@@ -3004,7 +3004,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
      * « Recaler sur le tempo »: a take recorded at another tempo stretched to the project's, its
      * pitch kept (Signalsmith Stretch, as the pads fitted to the tempo); its start stays on its bar.
      * A new sound file: Annuler brings the old one back. A loop that already plays stretched to the
-     * tempo gets a file at that speed, heard the same (a passage can then be sung into it).
+     * tempo gets a file at that speed, heard the same from its next pass (a passage can then be sung into it).
      */
     fun realignTake(id: Int) {
         val track = project.value.audioTracks.firstOrNull { it.id == id } ?: return
@@ -3015,9 +3015,11 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         val ratio = clip.bpm / bpm
         // The offset of a stretched loop is already in the time heard ([AudioClip.afterCutStart]).
         val offsetRatio = if (clip.stretchedTo(bpm)) 1.0 else ratio
+        // Never rounded up: part of a sample past its bars, a loop would count one step more ([AudioClip.steps]).
+        fun fitted(frames: Int): Long = kotlin.math.floor(frames * ratio + 1e-6).toLong()
         audioJob(tr("Recalage sur le tempo…")) {
             val pcm = withContext(Dispatchers.Default) { padSamples.read(clip.file) }
-            val out = withContext(Dispatchers.Default) { NativeEngine.stretchPcm(pcm.data, pcm.channels, Math.round(pcm.frames * ratio), pcm.sampleRate) }
+            val out = withContext(Dispatchers.Default) { NativeEngine.stretchPcm(pcm.data, pcm.channels, fitted(pcm.frames), pcm.sampleRate) }
                 ?: throw UserMessage(tr("Cette prise n'a pas pu être recalée (trop courte ou trop longue)."))
             AppLog.add("Piste audio ${id + 1} : recalée de ${clip.bpm.toInt()} à ${bpm.toInt()} BPM")
             putEdited(track, clip, Pcm(out, pcm.channels, pcm.sampleRate)) { it.copy(bpm = bpm, offsetMs = (it.offsetMs * offsetRatio).toFloat()) }

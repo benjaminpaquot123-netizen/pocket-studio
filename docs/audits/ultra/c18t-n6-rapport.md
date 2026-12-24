@@ -35,6 +35,12 @@ Une première lecture du relecteur sur `f7753f93` a montré un trou dans la phra
 - `I18n.kt` : zones `c18t_01` à `c18t_91`, chacune une seule fois.
 - Au retour de V1-147 dans `StemBoardRouter.kt` : `sameBounds` et la boucle de pose de 42 sont gardés avec `placeOf` et `songStep`.
 
+## Relais : 68 et 69 fusionnés (après 308cd904)
+- `b6e1b227` (68) puis `96da18e3` (69), sans rebase. Un seul conflit, `PartIntents.kt`, `endsOnFill`. Gardé : la lecture de N3 et N6 (une piste continue la mienne, même scène ou variante), plus stricte que celle de 68. De 69 : tout le reste, dont « Fill 808 » reconnu comme fill.
+- Rencontre de 69 et de ce lot : 69 laisse son nom à la première partie rendue différente (« Intro ») et donne le numéro à la scène d'origine (« Intro 2 »). `variedFrom` lisait les numéros dans l'autre sens : le fill de la partie n'était plus reconnu, et l'ancienne case Remix restait jouée. Quatre tests rouges à la fusion (un de 68, un de N3, deux neufs), puis un cinquième trouvé par la relecture (la partie déplacée ensuite). Corrigé dans `variedFrom` : un nom sans numéro, dans une scène créée après l'autre, est aussi une variante. Retour arrière : `keptItsName`.
+- Reste (moyen, vu à la relecture, non rejoué) : si la copie prend une case de scène vide placée avant l'original, ou si l'on échange les scènes ensuite, ce lien n'est pas vu : second fill proposé, ou ancienne case Remix encore jouée. Rien ne le distingue de deux Drops séparés sans noter l'origine d'une variante dans le projet, un champ neuf hors de ce lot.
+- Reste (mineur, lu) : une brique « Drop » nommée à la main, placée après « Drop 2 » et avec un son identique, passe pour sa variante : un passage de « Drop 2 » lancé exprès sur elle dans une prise est remplacé à sa première case Remix. ↶ le rend.
+
 ## À savoir
 - Remix du Live : une prise qui jouait exprès le passage d'une autre brique de la même famille, sur une brique sans case, passe aussi à la case neuve : rien ne distingue ce cas de « Variation ». ↶ le rend.
 - Le défaut du reste de 68 vient surtout de « Variation » telle que 68 l'écrit, qui n'est pas dans ma base : mon test pose lui-même l'état que 68 laisse.
@@ -56,6 +62,7 @@ Une première lecture du relecteur sur `f7753f93` a montré un trou dans la phra
 - Sur `09b741f6` : `C18tN6*`, `C18tN3*`, `*MySound*`, `CountWordsTest` : 190 tests, 137 sautés (captures hors enregistrement), 2 rouges, les deux `CountWordsTest` hérités.
 - Garde transverse sur `09b741f6` : 48 classes, 757 tests, verte ; sa part langues est rouge du seul `I18nCatalogTest#noTranslationIsLeftUnused` hérité.
 - Self-test du banc sur `09b741f6` : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés (tous connus de sa liste).
+- Après la fusion de 68 et 69, sur `5e4309a7c` : `:project-model:test` en entier, 2140 tests, 1 sauté, 1 rouge hérité (`I18nCatalogTest#noTranslationIsLeftUnused`). Appli, tests des trois lots, de N3 et du Remix du Live : 246 tests, 137 sautés (captures hors enregistrement), 1 rouge annoncé par 68 et 69, `C18t25PartSheetTest#aFadeTooFarInTheSongIsNotSaidToLackACurve` (ancien test contredit par la phrase de 428 : au chef de trancher). `C18t69PartSheetTest` joué à part, vert. Garde transverse : 48 classes, 757 tests, verte, part langues rouge du seul `I18nCatalogTest` (11 clés, une de plus : `c18t_25.json`, venue de 69 et annoncée dans son lot). Self-test du banc non rejoué : la fusion ne touche pas au banc.
 
 ## Tests
 tests: *C18tN6*, *C18t46*, *TrackSendSaysWhereTest, *StemBoardScreenTest, *RemixParcoursVraieAppliTest, *RemixParcoursTelephoneReferenceTest, *ScenariosRemixTest, *LiveRemix*, *Wizard*, *MySound*
@@ -73,6 +80,7 @@ chemin: Assistant, recherche de style | test: C18tN6AssistantTest#theSearchAgree
 chemin: Bibliothèque, fermée quand la phrase arrive | test: C18tN6SonsTest#closedJustAsTheWordsComeTheyAreStillToBeSaid
 chemin: Bibliothèque, changement non gardé puis fermeture | test: C18tN6SonsTest#aChangeNotKeptIsStillSaidAtTheNextOpening
 chemin: Bibliothèque, fermeture sans attendre le disque | test: C18tN6SonsTest#closingTheLibraryNeverWaitsForTheDisk
+chemin: Live, case du Remix sur la première partie rendue différente | test: C18tN6LiveRemixTest#theCellPutOnTheFirstPartMadeItsOwnIsTheOnePlayed
 corrige: V1-147 | gravité: moyen
 corrige: C18T-68-RESTE | gravité: mineur
 corrige: C18T-N3-R1 | gravité: moyen
@@ -81,4 +89,4 @@ corrige: C18T-N3-R4 | gravité: mineur
 corrige: C18T-N3-R5 | gravité: mineur
 corrige: C18T-N3-R6 | gravité: mineur
 
-« Fill à la fin » se prouve dans le modèle : `C18tN6PartsModelTest`, 5 tests de `project-model`.
+« Fill à la fin » se prouve dans le modèle : `C18tN6PartsModelTest`, 7 tests de `project-model`.

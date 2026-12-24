@@ -629,7 +629,10 @@ class CutModel(
     // --- A cut moved by a finger: one undo step for the whole move, saved when it lifts ---------
 
     private var moving: Cuts.Line? = null
-    private var movingFrom: List<CutPiece>? = null
+    private var movingFrom: StemCuts? = null
+
+    /** ↶ as it was before the move, for [cancelMove]. */
+    private var undoBefore: List<Step> = emptyList()
 
     /** « Un bout »: the bar moving (false « Début », true « Fin »), null when none; the span before the move. */
     private var movingEdge: Boolean? = null
@@ -654,7 +657,7 @@ class CutModel(
         }
         val line = grabbable(frame, slop) ?: return false
         moving = line
-        movingFrom = pieces
+        movingFrom = stemCuts()
         moved = false
         return true
     }
@@ -694,6 +697,7 @@ class CutModel(
             movedTo = if (end) now.end else now.start
             if (!moved) {
                 if (now == from) return
+                undoBefore = history.toList()
                 pushUndo()
                 moved = true
             }
@@ -702,29 +706,56 @@ class CutModel(
         }
         val line = moving ?: return
         val from = movingFrom ?: return
-        val now = Cuts.moveLine(from, line, stuck(frame), frames)
+        val now = Cuts.moveLine(from.pieces, line, stuck(frame), frames)
         movedTo = Cuts.movedLine(now, line).frame
         if (!moved) {
-            if (now == from) return
+            if (now == from.pieces) return
+            undoBefore = history.toList()
             pushUndo()  // one undo step for the whole move, on its first real change
             moved = true
         }
-        val s = stemCuts()
-        cuts = cuts.with(withPieces(s.copy(pieces = from), now))
+        // AIL-22: from the pieces AND the ticks the finger found. A line only moves bounds: the ticks do not change hands.
+        val placed = withPieces(from, now)
+        cuts = cuts.with(if (now.size == from.pieces.size) placed.copy(chosen = from.chosen) else placed)
     }
 
     /**
-     * The finger lifted (or a second one came): saved once when the cut really moved. Returns the
+     * C18-remix-169, C18-remix-170: the finger was going up the page, or a second one came to zoom: nothing was moved.
+     * The cuts, « Un bout » and ↶ are those of before the finger.
+     */
+    fun cancelMove() {
+        if (moved) {
+            val was = history.last()
+            history.clear()
+            history.addAll(undoBefore)
+            undoCount = history.size
+            cuts = was.cuts
+            follow = was.follow
+            // What [settle] set aside in the workshop is its track's again, as [undo] does.
+            cuts.of(stem)?.span?.id?.takeIf { was.follow != null && it in setAside }?.let {
+                shelf?.takeBack(setId, it)
+                setAside -= it
+            }
+        }
+        moved = false
+        endMove()
+    }
+
+    /**
+     * The finger lifted: saved once when the cut really moved. Returns the
      * bar of « Un bout » that really moved (false « Début », true « Fin »), null otherwise.
      */
     fun endMove(): Boolean? {
         if (moving == null && movingEdge == null) return null
+        // A line brought back where it was: nothing to save, nothing for ↶ to take back (AIL-22).
+        if (moved && movingFrom?.pieces == pieces) return null.also { cancelMove() }
         val edge = movingEdge.takeIf { moved }
         moving = null
         movingEdge = null
         spanFrom = null
         movingFrom = null
         movedTo = null
+        undoBefore = emptyList()
         if (moved) save()
         moved = false
         return edge

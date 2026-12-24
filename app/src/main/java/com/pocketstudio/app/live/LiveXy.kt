@@ -360,7 +360,7 @@ internal fun XyModeRow(modes: List<XyMode>, chosen: XyMode, choose: (XyMode) -> 
 /**
  * A pad XY of the Live page: [at] where its dot is (0..1 each, y up; null: no dot), the output
  * spectrum faintly behind (read when drawn: the pad is redrawn, never recomposed, by the sound).
- * [hold] true when a finger lands, false when it leaves (also when the pad goes mid-gesture);
+ * [hold] true when a finger lands, false when it leaves; the pad gone mid-gesture: [gone], else [hold] false;
  * [move] with each position; [doubleTap] (two touches close together): back to its rest.
  * Without a finger: [rest] is where the steps start when there is no dot, [reset] what « Remettre »
  * does (by default what two touches do, or a finger that leaves).
@@ -379,7 +379,9 @@ internal fun LiveXyPad(
     doubleTap: (() -> Unit)? = null,
     rest: Offset = Offset(0.5f, 0.5f),
     reset: (() -> Unit)? = null,
+    gone: (() -> Unit)? = null,
 ) {
+    val onGone by rememberUpdatedState(gone ?: { hold(false) })
     val onHold by rememberUpdatedState(hold)
     val onMove by rememberUpdatedState(move)
     val onDouble by rememberUpdatedState(doubleTap)
@@ -429,12 +431,19 @@ internal fun LiveXyPad(
                         }
                         fun send(o: Offset) = onMove((o.x / size.width).coerceIn(0f, 1f), xyValue(o.y, size.height.toFloat(), XY_INSET.toPx()))
                         onHold(true)
+                        var left = false
                         try {
                             send(down.position)
                             while (true) {
                                 val event = awaitPointerEvent()
-                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                val change = event.changes.firstOrNull { it.id == down.id }
+                                if (change == null) {
+                                    left = true
+                                    break
+                                }
                                 if (!change.pressed) {
+                                    // Compose ends the gesture of a pad that goes with an « up » already consumed.
+                                    left = !change.isConsumed
                                     lastUp[0] = change.uptimeMillis
                                     lastAt[0] = change.position
                                     break
@@ -443,7 +452,8 @@ internal fun LiveXyPad(
                                 change.consume()
                             }
                         } finally {
-                            onHold(false)
+                            // Not let go but cut short: the page left with the finger down.
+                            if (left) onHold(false) else onGone()
                         }
                     }
                 },
@@ -511,7 +521,9 @@ class StartWait(private val clock: () -> Int) {
 /**
  * A hold button of the Live page. Not [locking]: on while the finger stays ([hold] true, then
  * false). [locking] (the lock is on): a touch turns it on and, let go, it stays ([latch]; a small
- * padlock on it, [latched]); the next touch lets it go ([unlatch]). [active]: on from elsewhere
+ * padlock on it, [latched]); the next touch lets it go ([unlatch]). Only a touch let go on it
+ * latches: not one that became a scroll, nor the page left with the finger down, nor an effect put
+ * back at rest under the finger (« Tout remettre »). [active]: on from elsewhere
  * (the ViewModel's state). Lit, it glows. [wait]: its start waits for the grid's next line (a ring).
  */
 @Composable
@@ -535,13 +547,19 @@ internal fun LatchButton(
     val currentHold by rememberUpdatedState(hold)
     val isLatched by rememberUpdatedState(latched)
     val isLocking by rememberUpdatedState(locking)
+    val isActive by rememberUpdatedState(active)
+    // The effect was seen on during this press: off at its end, something else put it back at rest.
+    val heard = remember { booleanArrayOf(false) }
     val doLatch by rememberUpdatedState(latch)
     val doUnlatch by rememberUpdatedState(unlatch)
     val lit = held || active || latched
     // Tour 11, mo2: lit, it is an action held on (the accent); green is kept for « it plays » and good levels.
     val glow = Neon.Cyan
     val shape = RoundedCornerShape(12.dp)
-    SideEffect { latchButtonCompositions++ }
+    SideEffect {
+        latchButtonCompositions++
+        if (held && active) heard[0] = true
+    }
     Box(
         modifier
             .height(height)
@@ -586,13 +604,17 @@ internal fun LatchButton(
                     }
                     val pressed = currentHold
                     wait?.arm(waitSteps)
+                    // The one before it may still be on (let go this very frame): only this press counts.
+                    heard[0] = false
                     pressed(true)
+                    var released = false
                     try {
-                        tryAwaitRelease()
+                        released = tryAwaitRelease()
                     } finally {
-                        // Also when the button leaves the screen while held: unlocked, the effect stops.
+                        // Also when a scroll takes the finger or the button leaves the screen: the effect stops.
                         held = false
-                        if (isLocking) doLatch() else {
+                        val putBack = heard[0] && !isActive
+                        if (isLocking && released && !putBack) doLatch() else {
                             wait?.clear()
                             pressed(false)
                         }

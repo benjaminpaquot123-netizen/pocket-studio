@@ -111,6 +111,21 @@ class C18t47aMasterProTest {
         assertFalse(controller.referenceBands() != null)
     }
 
+    /** « Mettre la chaîne pro »: everything it changes is inside one step for « Annuler » (C18-morceau-24). */
+    @Test
+    fun theProChainChangesEverythingInsideOneStep() {
+        var steps = 0
+        var inside = false
+        val said = mutableListOf<Boolean>()
+        MasterProController(
+            CoroutineScope(Dispatchers.Unconfined), app, project, edit = { _, _ -> said += inside }, sync = {},
+            setInsertType = { _, _, _ -> said += inside }, setMonoBass = { said += inside }, projectId = { "p" },
+            asOneStep = { work -> steps++; inside = true; work(); inside = false },
+        ).putChain()
+        assertEquals("one step", 1, steps)
+        assertEquals("four stages and the bass, all inside", List(5) { true }, said)
+    }
+
     private companion object {
         const val RATE = 48_000
     }

@@ -86,6 +86,8 @@ class MasterProController(
     private val setInsertType: (ch: Int, slot: Int, type: EffectType) -> Unit,
     private val setMonoBass: (Float) -> Unit,
     private val projectId: () -> String,
+    /** Runs work made of several edits as one step of « Annuler » (by default each edit is its own). */
+    private val asOneStep: (work: () -> Unit) -> Unit = { it() },
 ) {
     private val _live = MutableStateFlow(MasterProLive())
     val live: StateFlow<MasterProLive> = _live.asStateFlow()
@@ -138,12 +140,12 @@ class MasterProController(
      * The master's chain in order, each stage in the master's slots. A stage already there is kept, switched on again
      * if it was off (C18-morceau-25) and moved to its turn (C18-morceau-26: the order read is the order that plays);
      * the user's other effects do not move. [wake] and [move] keep a stage's settings (the Mix's own actions);
-     * without them it starts again from its defaults.
+     * without them it starts again from its defaults. One button, one « Annuler »: all of it goes through [asOneStep].
      */
     fun putChain(
         wake: ((slot: Int) -> Unit)? = null,
         move: ((from: Int, to: Int) -> Unit)? = null,
-    ) {
+    ) = asOneStep {
         val now = project.value.mixer.master.toMutableList()
         CHAIN.mapNotNull { stageSlot(now, it) }.filter { now[it].bypass }.forEach { s ->
             if (wake != null) wake(s) else setInsertType(Mixer.MASTER, s, now[s].effect)
@@ -161,7 +163,9 @@ class MasterProController(
             val i = at.indices.firstOrNull { at[it] != turns[it] } ?: return@repeat
             val from = at[i]
             val to = turns[i]
-            if (move != null) move(from, to) else {
+            if (move != null) {
+                move(from, to)
+            } else {
                 setInsertType(Mixer.MASTER, from, now[to].effect)
                 setInsertType(Mixer.MASTER, to, now[from].effect)
             }
@@ -170,7 +174,31 @@ class MasterProController(
         if (project.value.mixer.monoBassHz <= 0f) setMonoBass(DEFAULT_MONO_BASS)
     }
 
-    private fun refFile(id: String = projectId()) = File(app.filesDir, "references/$id.wav")
+    private val references get() = File(app.filesDir, "references")
+
+    /**
+     * The sound of the reference the project names: its own file (each import has one: « Annuler » back to another
+     * reference finds its sound), else the project's one, as before.
+     */
+    private fun refFile(): File {
+        val named = project.value.mixer.pro?.reference?.let { File(references, File(it).name) }
+        return named?.takeIf { it.isFile } ?: File(references, "${projectId()}.wav")
+    }
+
+    /** A file of its own for a reference song coming in. */
+    private fun newRefFile(id: String): File {
+        references.mkdirs()
+        var n = 1
+        while (true) File(references, "$id$REF_MARK$n.wav").let { if (it.createNewFile()) return it else n++ }
+    }
+
+    /** This project's reference files it no longer names: kept while « Annuler » can bring them back, gone when it closes. */
+    private fun dropUnusedReferences() {
+        val id = projectId()
+        val kept = refFile().takeIf { project.value.mixer.pro?.reference != null }?.name
+        references.listFiles()?.filter { it.name != kept && (it.name == "$id.wav" || it.name.startsWith("$id$REF_MARK")) }?.forEach { it.delete() }
+    }
+
     private fun coverFile(id: String = projectId()) = File(app.filesDir, "covers/$id.jpg")
 
     /** The reference song: its first [REFERENCE_SECONDS] seconds decoded, measured, kept with the project, heard on demand. */
@@ -180,7 +208,7 @@ class MasterProController(
         val id = projectId()
         scope.launch {
             try {
-                val (lufs, name) = withContext(Dispatchers.IO) {
+                val (lufs, name, file) = withContext(Dispatchers.IO) {
                     val raw = File(app.cacheDir, "reference-${System.nanoTime()}.raw")
                     try {
                         val audio = AudioDecoder.decodeToFile(app, uri, raw, REFERENCE_SECONDS.toDouble(), { false }, cut = true)
@@ -189,16 +217,16 @@ class MasterProController(
                         val meter = Loudness.Meter(audio.sampleRate, audio.channels)
                         meter.add(data, frames)
                         val lufs = meter.integrated() ?: throw java.io.IOException(tr("La référence est silencieuse."))
-                        refFile(id).parentFile?.mkdirs()
-                        FloatWav.write(refFile(id), data, 0, frames, audio.channels, audio.sampleRate)
-                        lufs.toFloat() to (uri.lastPathSegment?.substringAfterLast('/')?.substringAfterLast(':')?.take(40) ?: tr("Référence"))
+                        val file = newRefFile(id)
+                        FloatWav.write(file, data, 0, frames, audio.channels, audio.sampleRate)
+                        Triple(lufs.toFloat(), uri.lastPathSegment?.substringAfterLast('/')?.substringAfterLast(':')?.take(40) ?: tr("Référence"), file.name)
                     } finally {
                         raw.delete()
                     }
                 }
                 bands = null
                 installedFor = null
-                edit("pro-reference") { it.copy(reference = refFile(id).name, referenceName = name, referenceLufs = lufs) }
+                edit("pro-reference") { it.copy(reference = file, referenceName = name, referenceLufs = lufs) }
                 attach()
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
@@ -211,8 +239,8 @@ class MasterProController(
         }
     }
 
+    /** « Retirer »: no longer the project's nor heard; its sound stays until the project closes, for « Annuler ». */
     fun clearReference() {
-        refFile().delete()
         bands = null
         installedFor = null
         if (installedBy === token) installedBy = null
@@ -222,14 +250,13 @@ class MasterProController(
     }
 
     /**
-     * The panel is shown: the project's reference in the engine, once per project; without one (or
+     * The panel is shown: the project's reference in the engine, once per song; without one (or
      * its file gone), the engine's own is taken out (it may be another project's, which outlives it).
      */
     fun attach() {
         if (!NativeEngine.isAvailable) return
         val lufs = project.value.mixer.pro?.referenceLufs
-        val id = projectId()
-        val file = refFile(id)
+        val file = refFile()
         if (lufs == null || !file.exists()) {
             installedFor = null
             if (installedBy != null) {
@@ -238,8 +265,8 @@ class MasterProController(
             }
             return
         }
-        if (installedFor == id && installedBy === token) return
-        installedFor = id
+        if (installedFor == file.path && installedBy === token) return
+        installedFor = file.path
         installedBy = token
         scope.launch {
             val sample = withContext(Dispatchers.IO) {
@@ -255,6 +282,7 @@ class MasterProController(
      * next project's screen installed its own meanwhile), and the master is heard as always.
      */
     fun close() {
+        dropUnusedReferences()
         if (!NativeEngine.isAvailable) return
         if (installedBy === token) {
             installedBy = null
@@ -303,6 +331,8 @@ class MasterProController(
         @Volatile private var installedBy: Any? = null
 
         const val REFERENCE_SECONDS = 90
+        /** Between the project's id and the song's number in a reference's file name. */
+        private const val REF_MARK = "~"
         const val MAX_COVER_BYTES = 2L * 1024 * 1024
         const val DEFAULT_MONO_BASS = 120f
         val MONO_BASS = listOf(0f, 80f, 120f, 160f)

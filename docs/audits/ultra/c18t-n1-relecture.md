@@ -1,4 +1,4 @@
-relu : 76d6c29ba54de42f9e360aaef03050435a599f1e
+relu : 211d349c6634459c9492404d50f021231ae29135
 
 # Relecture neuve du lot C18T-N1 (2026-12-24)
 
@@ -27,5 +27,7 @@ Relecteur neuf, sans part dans le code. Lu : le diff du moteur entre `9d25d425ee
 - Mineur 5, choix assumé : `LiveEffects.cpp:424`, la musique revient au bout du temps qui restait, pas forcément sur une barre.
 
 Conseil : le lot peut entrer ; le moyen se règle à part.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 76d6c29ba5 à 211d349c66. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-n1-rapport.md`, `c18t-n1.md`).
 
 Verdict : 0 bloquant, 0 grave

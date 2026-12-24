@@ -30,7 +30,9 @@ import com.sun.net.httpserver.HttpServer
 import java.io.File
 import java.net.InetSocketAddress
 import java.time.Duration
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -57,6 +59,7 @@ class C18t76aTelechargeTest {
     private lateinit var server: HttpServer
     private val threads = Executors.newCachedThreadPool()
     @Volatile private var over = false
+    @Volatile private var held: CountDownLatch? = null
 
     @Before
     fun start() {
@@ -66,6 +69,12 @@ class C18t76aTelechargeTest {
         // A slow line: the pack's bytes come one by one.
         server.createContext("/") { ex ->
             runCatching {
+                // The pack the queue brings: held back, then refused.
+                if ("house-test" in ex.requestURI.path) {
+                    held?.await(30, TimeUnit.SECONDS)
+                    ex.sendResponseHeaders(404, -1)
+                    return@runCatching
+                }
                 ex.sendResponseHeaders(200, SIZE)
                 var sent = 0L
                 while (sent < SIZE && !over) { ex.responseBody.write(1); ex.responseBody.flush(); sent++; Thread.sleep(20) }
@@ -144,12 +153,14 @@ class C18t76aTelechargeTest {
     }
 
     private lateinit var shown: SoundLibraryViewModel
+    private lateinit var sounds: RhythmViewModel
 
     /** Is the piano still on its way after [touches] touches? */
     private fun onItsWay(touches: Int): Boolean {
         val lib = SoundLibraryViewModel(app)
         shown = lib
         val vm = chooser(lib)
+        sounds = vm
         waitFor("the list") { lib.packs.value.index is IndexState.Ready }
         touch()
         waitFor("the download") { piano.pack in lib.packs.value.downloading }
@@ -176,25 +187,44 @@ class C18t76aTelechargeTest {
     @Test
     fun control_oneTouchDownloadsTheInstrument() = assertTrue(onItsWay(1))
 
-    /** « Tout compléter » at work on other packs: the piano asked for comes, waits its turn, or says why not. */
+    /** « Tout compléter » at work on another pack, which the server holds back: the piano asked for meanwhile comes after it. */
     @Test
     fun anInstrumentAskedForDuringTheQueueIsNotForgotten() {
-        val lib = SoundLibraryViewModel(app)
-        val vm = chooser(lib)
-        waitFor("the list") { lib.packs.value.index is IndexState.Ready }
-        val packs = packs(lib)
-        packs.value = packs.value.copy(queue = QueueUi(0, 3, "House", 0f), seen = setOf(piano.pack))
+        val other = CountDownLatch(1)
+        held = other
+        val house = PackEntry("house-test", "House", "house-test.zip", "b".repeat(64), SIZE)
+        PackStore.catalogueForTest = { PackIndex(published().packs + house) }
+        try {
+            val lib = SoundLibraryViewModel(app)
+            val vm = chooser(lib)
+            waitFor("the list") { lib.packs.value.index is IndexState.Ready }
+            packs(lib).let { it.value = it.value.copy(seen = setOf(piano.pack)) }
+            lib.downloadAll(complete = true)
+            assertEquals("control: the queue holds the other pack only", 1, lib.packs.value.queue?.count)
+            touch()
+            idle(500)
+            assertEquals("control: the track is the piano's", piano.pack, vm.project.value.track(0).multi.pack)
+            assertTrue("control: the queue still works", lib.packs.value.queue != null && piano.pack !in lib.packs.value.downloading)
+            other.countDown()
+            waitFor("the end of the queue") { lib.packs.value.queue == null }
+            waitFor("the piano, its turn come") { piano.pack in lib.packs.value.downloading }
+        } finally {
+            other.countDown()
+        }
+    }
+
+    /** The piano is coming, the track plays another sound since: touching the piano gives it back to the track. */
+    @Test
+    fun anInstrumentOnItsWayCanStillBeChosen() {
+        assertTrue(onItsWay(1))
+        sounds.use808(0)
+        idle(300)
+        assertTrue("control: another sound", sounds.project.value.track(0).engine != InstrumentTrack.ENGINE_MULTI)
         touch()
-        idle(500)
-        assertEquals("control: the track is the piano's", piano.pack, vm.project.value.track(0).multi.pack)
-        // The queue ends: what it left behind.
-        packs.value = packs.value.copy(queue = null)
-        idle(1000)
-        val now = lib.packs.value
-        assertTrue(
-            "nothing comes, nothing is said (${now.message}, ${vm.notice.value})",
-            piano.pack in now.downloading || now.message != null || vm.notice.value.orEmpty().contains(piano.name),
-        )
+        idle(300)
+        assertEquals("the touch did nothing", InstrumentTrack.ENGINE_MULTI, sounds.project.value.track(0).engine)
+        assertEquals(piano.pack, sounds.project.value.track(0).multi.pack)
+        assertTrue("the download is gone", piano.pack in shown.packs.value.downloading)
     }
 
     /** The download fails: said where it was asked for, with the reason. */

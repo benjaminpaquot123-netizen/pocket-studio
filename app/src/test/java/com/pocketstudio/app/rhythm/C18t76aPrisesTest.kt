@@ -2,6 +2,7 @@ package com.pocketstudio.app.rhythm
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.model.AudioClip
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
@@ -11,7 +12,9 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.TakeJournal
 import com.pocketstudio.model.TakeJournalStore
+import com.pocketstudio.model.addAudioTrack
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.withAudioTrack
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -64,5 +67,21 @@ class C18t76aPrisesTest {
         assertTrue("said: ${o.notice}", audioSaid in o.notice.orEmpty())
         val live = opened(audio = false, live = true).notice.orEmpty()
         assertTrue("the Live take too: ${o.notice}", live.isNotEmpty() && live in o.notice.orEmpty())
+    }
+
+    /** C18-rythme-150, the open song damaged and taken back from its copy: « Prises » keeps what is still there, only that. */
+    @Test
+    fun theOpenSongBackFromItsCopyKeepsOnlyTheTakesStillThere() {
+        val store = ProjectStore(File(app.filesDir, "projects"), backup = File(app.filesDir, "c18t76a-copies"))
+        val p = Project(name = "Voix").sanitized().addAudioTrack("Voix")!!
+        val clips = (3 downTo 1).map { AudioClip("prise$it.wav", "Prise $it", 4.0, take = it) }
+        store.save("p-voix", p.withAudioTrack(p.audioTracks[0].copy(clip = clips[0], previous = clips[1], older = clips.drop(2))))
+        val folder = store.folder("p-voix")
+        File(folder, "samples").mkdirs()
+        for (there in listOf("prise3.wav", "prise1.wav")) File(folder, "samples/$there").writeBytes(ByteArray(64))
+        for (f in listOf(ProjectStore.MAIN, ProjectStore.BACKUP)) File(folder, f).writeText("{\"name\":")
+        val track = ProjectOpener("p-voix", store, TakeJournalStore(app.filesDir)).open().project.audioTracks[0]
+        assertEquals("prise3.wav", track.clip?.file)
+        assertEquals("the take that is there stays", listOf("prise1.wav"), track.otherTakes.map { it.file })
     }
 }

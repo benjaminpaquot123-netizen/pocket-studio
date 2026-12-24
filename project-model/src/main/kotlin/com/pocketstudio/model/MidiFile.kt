@@ -461,7 +461,7 @@ object MidiFile {
             // Each pad over the whole pattern: a loop of its own, kept, would cut the file's hits.
             val lanes = p.drums.lanes.map { it.copy(hits = emptyMap(), length = 0) }.toMutableList()
             stepsOfHits(drumHits, drumFirst, content.swingTicks).forEach { (n, s) ->
-                if (n.start - drumFirst >= steps * step) { cut++; return@forEach }
+                if (s >= steps && n.start - drumFirst >= steps * step) { cut++; return@forEach }
                 val lane = padFor(n.pitch) ?: return@forEach
                 val hits = lanes[lane].hits
                 // A hit only rounded past the loop's end stays on its last step; several on one step: the loudest is heard.
@@ -531,9 +531,9 @@ object MidiFile {
         // A hit a hair before a bar line is on it, and the loop holds that bar too. The end of a roll
         // belongs to the bar it is in and adds none. In a file of this app the steps are known.
         return stepsOfHits(hits, first, swing).maxOf { (n, s) ->
-            if (swing != null) return@maxOf s / perBar
             val at = (n.start - first).coerceAtLeast(0)
             val line = s * step
+            if (swing != null) return@maxOf (if (line - at > HAIR_TICKS) at / step else s) / perBar
             if (line - at !in 1..HAIR_TICKS || s % perBar != 0) return@maxOf at / step / perBar
             val endsARoll = hits.any { it.pitch == n.pitch && n.start - it.start in 1..ROLL_GAP_TICKS }
             (if (endsARoll) at else line) / step / perBar

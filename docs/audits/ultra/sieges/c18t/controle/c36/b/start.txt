@@ -1,0 +1,10 @@
+lang=fr
+device=phone
+font=100
+mode=simple
+amenee=tuto:boom_bap:6
+gestes.max=250
+mission=tuto-facile
+profil=débutant
+niveau=0
+timeout.minutes=40

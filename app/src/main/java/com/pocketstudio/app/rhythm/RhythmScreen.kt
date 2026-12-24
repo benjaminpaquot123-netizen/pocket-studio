@@ -813,10 +813,12 @@ private fun StepGrid(
     val playingNow by rememberUpdatedState(playing)
     val padLoopNow by rememberUpdatedState(padLoop)
     val ownLoopNow by rememberUpdatedState(ownLoop)
+    // Read from the engine once per step, not once per cell.
+    val drumsStep = remember { androidx.compose.runtime.derivedStateOf { if (playingNow) drumsHeardStep(liveNow()) else -1 } }
     val padPlayStep: () -> Int = remember {
         {
             val l = liveNow()
-            if (!ownLoopNow) l.currentStep else if (playingNow && l.absoluteStep >= 0) l.absoluteStep % padLoopNow else -1
+            if (!ownLoopNow) l.currentStep else drumsStep.value.let { if (it >= 0) it % padLoopNow else -1 }
         }
     }
     val color = DrumKitInfo.colors[lane]
@@ -1056,7 +1058,7 @@ private fun StepGrid(
             // Its own scope: the step read here composes this grid alone again.
             ReadsAlone {
                 val l = liveNow()
-                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = if (playingNow) l.absoluteStep else -1, hold = ::holdBar, modifier = pageHeld)
+                AllPadsGrid(project, bar, l.currentStep, actions, absoluteStep = drumsStep.value, hold = ::holdBar, modifier = pageHeld)
             }
             lengths()
             return@NeonCard
@@ -2111,6 +2113,22 @@ private fun SlicerPanel(s: SlicerUi, info: SampleInfo, lane: Int, color: Color, 
             modifier = Modifier.weight(1f).testTag("apply_slices"),
         ) { Text(tr("Sur les pads")) }
     }
+}
+
+/**
+ * The step of the drums' own line that is heard (C18T-N12): [LiveUi.absoluteStep] counts from the part's start, while drums
+ * that carry on (a cut, « Fill à la fin ») or were launched on their own started elsewhere, as the live grid says. A pad on
+ * its own loop goes round from there. [LiveUi.currentStep] is the drums' own already.
+ */
+private fun drumsHeardStep(live: LiveUi): Int {
+    val engine = com.pocketstudio.engine.NativeEngine
+    if (live.absoluteStep < 0 || !engine.isAvailable) return live.absoluteStep
+    val transport = engine.transportStep()
+    val step = if (live.songStep >= 0) engine.songStep() else engine.absoluteStep()
+    if (transport < 0 || step < 0) return live.absoluteStep
+    val states = IntArray(com.pocketstudio.engine.NativeEngine.SLOTS * 3).also { engine.slotStates(it) }
+    val now = (if (live.songStep >= 0) live.songStep else live.absoluteStep) + transport - step
+    return (now - states[com.pocketstudio.model.LiveSlots.DRUMS * 3 + 2]).takeIf { it >= 0 } ?: live.absoluteStep
 }
 
 /**

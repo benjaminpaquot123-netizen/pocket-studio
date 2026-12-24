@@ -3,7 +3,9 @@ package com.pocketstudio.app.rhythm
 import android.app.Application
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
+import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.instruments.MultiBank
+import com.pocketstudio.app.library.PackStore
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
@@ -29,7 +31,11 @@ class C18t82InstrumentsTest {
 
     private class Sink : CommandSink {
         private var next = 1L
-        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
+        /** The tracks whose instrument's zones were let go, in order. */
+        val emptied: MutableList<Int> = Collections.synchronizedList(mutableListOf())
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) {
+            if (type == TRACK_ZONE && b == -1 && (a and 0xFFFF) == CLEAR_ZONES) emptied += a shr 16
+        }
         override fun scheduleFrom(target: Long, frame: Long) = Unit
         override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
         @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
@@ -46,6 +52,8 @@ class C18t82InstrumentsTest {
         NativeEngine.sink = null
         CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
     }
+
+    private val sink = Sink()
 
     private fun idle(ms: Long) = repeat((ms / 50).toInt()) {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
@@ -71,7 +79,7 @@ class C18t82InstrumentsTest {
         val id = "c18i-${System.nanoTime()}"
         ProjectStore(File(app.filesDir, "projects")).save(id, p.copy(name = id))
         CurrentProject.set(app, id)
-        NativeEngine.sink = Sink()
+        NativeEngine.sink = sink
         val vm = RhythmViewModel(app)
         waitUntil("the project never opened") { vm.project.value.name == id && vm.multiLoading.value.isEmpty() }
         vm.multiManifest = { _, pack -> manifest(pack) }
@@ -99,8 +107,60 @@ class C18t82InstrumentsTest {
     @Test
     fun theOtherTrackDeletedTheRefusedInstrumentPlays() {
         val vm = refused()
+        sink.emptied.clear()
         vm.removeTrack(1)
         bIsHeard(vm)
+        assertTrue("the engine keeps A's sounds in memory: ${sink.emptied}", 1 in sink.emptied)
+    }
+
+    /** A General MIDI instrument in A's place makes room too. */
+    @Test
+    fun theOtherTrackOnABankInstrumentTheRefusedInstrumentPlays() {
+        val vm = refused()
+        vm.selectTrack(1)
+        sink.emptied.clear()
+        vm.selectInstrument(InstrumentChoice(0, 0, "Piano", "generaluser"))
+        bIsHeard(vm)
+        assertTrue("the engine keeps A's sounds in memory: ${sink.emptied}", 1 in sink.emptied)
+    }
+
+    /** A sound put on the keys in A's place: the engine lets go of A before B comes. */
+    @Test
+    fun theOtherTrackOnASoundTheRefusedInstrumentPlays() {
+        val vm = refused()
+        vm.selectTrack(1)
+        sink.emptied.clear()
+        assertTrue(vm.useAsTrackSound(Pcm(FloatArray(4_800) { kotlin.math.sin(it * 0.05).toFloat() * 0.5f }, 1, 48_000), "Son"))
+        waitUntil("the sound never came") { vm.project.value.track(1).sampled.file != null }
+        bIsHeard(vm)
+        assertTrue("the engine keeps A's sounds in memory: ${sink.emptied}", 1 in sink.emptied)
+    }
+
+    /** A pack on the phone whose description cannot be read: said too, not taken for one never downloaded. */
+    @Test
+    fun aPackWhoseDescriptionIsDamagedIsSaid() {
+        val folder = File(PackStore.dir(app), "pack-d").apply { mkdirs() }
+        try {
+            File(folder, "pack.json").writeText("{ damaged")
+            NativeEngine.sink = sink
+            val vm = RhythmViewModel(app)
+            idle(300)
+            vm.useMultiInstrument("pack-d", "Dulcimer", "Piano", id = 0)
+            vm.dismissNotice()
+            waitUntil("nothing said") { "« Dulcimer »" in vm.notice.value.orEmpty() }
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun control_aPackNeverDownloadedIsNotSaidDamaged() {
+        NativeEngine.sink = sink
+        val vm = RhythmViewModel(app)
+        idle(300)
+        vm.useMultiInstrument("pack-e", "E", "Piano", id = 0)
+        idle(800)
+        assertFalse("${vm.notice.value}", "n'a pas pu être lu" in vm.notice.value.orEmpty())
     }
 
     @Test
@@ -141,5 +201,10 @@ class C18t82InstrumentsTest {
         assertEquals(null, vm.notice.value)
         vm.useMultiInstrument("pack-c", "C", "Piano", id = 0)
         waitUntil("not said again") { "« pack-c »" in vm.notice.value.orEmpty() }
+    }
+
+    private companion object {
+        const val TRACK_ZONE = 130
+        const val CLEAR_ZONES = 6
     }
 }

@@ -122,6 +122,18 @@ class C18t82OctaveTest {
         assertTrue("the engine plays with ${number.map { sink.roots[it] }}", number.any { sink.roots[it] == moved })
     }
 
+    /** Page Live: another track's low notes copied into a part neither shown nor heard; the engine follows all the same. */
+    @Test
+    fun aLowCellCopiedElsewhereIsHeardInTheOctaveTheProjectKeeps() {
+        val two = withBass.addTrack("Deux")!!
+        val vm = open(two.withTrack(two.track(1).copy(notes = NoteClip(16, listOf(Note(0, 96, 36))))), "basse.wav")
+        assertEquals("both start alike", vm.project.value.sampled.root, sink.root, 0.001f)
+        assertTrue("copied: ${vm.notice.value}", vm.copyCell("inst:1", 0, "inst:0", 1))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300))
+        assertTrue("the project moved it: ${vm.project.value.sampled.root}", vm.project.value.sampled.root < 57f)
+        assertEquals("note of origin the engine plays with", vm.project.value.sampled.root, sink.root, 0.001f)
+    }
+
     private val chords = NoteClip(16, listOf(60, 64, 67).map { Note(0, 96, it) })
 
     /** The glide given to an 808 put on a track whose chords are in part A, part B (empty) being shown or not. */

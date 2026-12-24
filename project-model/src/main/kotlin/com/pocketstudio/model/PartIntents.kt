@@ -115,14 +115,16 @@ val Project.styleFamily: String? get() = style?.let { StarterWizard.style(it)?.f
 /** How many parts of the song play the scene of part [index] (this one included; 0: no such part). */
 fun Project.partPlayedTimes(index: Int): Int {
     val s = song.getOrNull(index)?.scene ?: return 0
-    return song.count { it.scene == s || it.play.containsValue(s) }
+    // A voice or a passage of the song kept from the scene is not changed by editing it.
+    return song.count { part -> part.scene == s || part.play.any { (key, at) -> at == s && key != SongPart.REMIX && !key.startsWith("audio:") } }
 }
 
 /** The first slot free for a new scene (empty, unnamed, not shown, no take, not in the song), or null when all are taken. */
 internal fun Project.freeSceneSlot(): Int? {
     val all = allScenes
     val takes = scenesWithTakes()
-    val used = song.flatMap { listOf(it.scene) + it.play.values }.toSet()
+    // A passage of the song waits in its scene, written or not: that slot is taken.
+    val used = song.flatMap { listOf(it.scene) + it.play.values }.toSet() + remix.cells.map { it.scene }
     return all.indices.firstOrNull { it != scene && all[it].isEmpty && all[it].label.isBlank() && it !in takes && it !in used }
         ?: all.size.takeIf { it < Scene.MAX }
 }
@@ -130,7 +132,10 @@ internal fun Project.freeSceneSlot(): Int? {
 /** Scene [from] copied into slot [to] (its per-scene automation and its effects' scenes too) under [label]; the scene shown stays. */
 internal fun Project.copyScene(from: Int, to: Int, label: String): Project {
     val shown = scene
-    return switchScene(from).copySceneTo(to).renameScene(to, label).switchScene(shown)
+    // Named first: a copy of an empty scene would be tidied away, and the part made from it with it.
+    val slots = syncScenes().let { p -> p.copy(scenes = p.allScenes + List((to + 1 - p.allScenes.size).coerceAtLeast(0)) { Scene() }) }
+    val named = slots.copy(scenes = slots.scenes.mapIndexed { i, s -> if (i == to) s.copy(label = label) else s })
+    return named.switchScene(from).copySceneTo(to).renameScene(to, label).switchScene(shown)
 }
 
 /** Scene [index] changed by [transform] (the scene shown included: its content follows). */
@@ -191,6 +196,65 @@ fun Project.partBar(index: Int): Int = songStepOf(index) / stepsPerBar
 /** Bars song part [index] lasts. */
 fun Project.partBars(index: Int): Int = (partSteps(song[index]) / stepsPerBar).coerceAtLeast(1)
 
+/** True when [part]'s drums play a one-bar « Fill » or « Crash » scene (at energy 4 « Fill + »): a piece cut from a part, not its loop. */
+private fun Project.isDrumBrick(part: SongPart): Boolean {
+    val drums = part.play[SongPart.DRUMS]?.let { allScenes.getOrNull(it) }?.takeIf { it.drums.steps <= stepsPerBar } ?: return false
+    return drums.label.removeSuffix(Scene.ENERGY_SUFFIX).let { it == PartIntents.FILL_LABEL || it == DrumArrangement.CRASH_LABEL }
+}
+
+/**
+ * Part [index] as a part made from it sounds: itself, or for a fill's or a crash's bar the same with the drums
+ * (silent ones too) of the part it was cut from, the nearest piece of its scene (its scene's drums when there is none).
+ */
+fun Project.partToFollow(index: Int): SongPart {
+    val part = song[index]
+    if (!isDrumBrick(part)) return part
+    val around = song.take(index).asReversed().takeWhile { it.scene == part.scene } + song.drop(index + 1).takeWhile { it.scene == part.scene }
+    // The part before made its own since: the fill is still its own ([endsOnFill]).
+    val before = song.getOrNull(index - 1)?.takeIf { !isDrumBrick(it) && endsOnFill(index - 1) }
+    val body = around.firstOrNull { !isDrumBrick(it) } ?: before ?: return part.copy(play = part.play - SongPart.DRUMS, from = part.from - SongPart.DRUMS)
+    val drums = body.play[SongPart.DRUMS]
+    return part.copy(
+        play = if (drums == null) part.play - SongPart.DRUMS else part.play + (SongPart.DRUMS to drums),
+        from = part.from - SongPart.DRUMS,
+        muted = if (body.plays(SongPart.DRUMS)) part.muted - SongPart.DRUMS else part.muted + SongPart.DRUMS,
+    )
+}
+
+/** What [part] plays that belongs to a scene and is not copied with it: its takes and its passage of the song, each with its scene. */
+private fun Project.heldByScene(part: SongPart): Map<String, Int> {
+    val takes = audioTracks.filter { t -> t.clip?.let { !it.song && it.scene != null && it.belongsTo(part.sceneFor(SongPart.audio(t.id))) } == true }
+    return (takes.map { SongPart.audio(it.id) } + passageKey(part)).associateWith { part.sceneFor(it) }
+}
+
+/** This pattern's hits and loops on the pads of [pads] (their sounds stay). */
+private fun DrumPattern.onPadsOf(pads: DrumPattern): DrumPattern =
+    copy(lanes = lanes.mapIndexed { i, l -> l.copy(sample = pads.lanes.getOrNull(i)?.sample, pan = pads.lanes.getOrNull(i)?.pan ?: 0f) })
+
+/** This scene with, on each track of [part] that plays another of [scenes], what it plays there. */
+private fun Scene.asPlayedBy(part: SongPart, scenes: List<Scene>): Scene {
+    var out = this
+    for ((key, at) in part.play) {
+        val s = scenes.getOrNull(at) ?: continue
+        val id = key.takeIf { it.startsWith("inst:") }?.removePrefix("inst:")?.toIntOrNull()
+        out = when {
+            key == SongPart.DRUMS -> out.copy(drums = s.drums.onPadsOf(out.drums))
+            key == SongPart.ACID -> out.copy(acid = out.acid.copy(length = s.acid.length, steps = s.acid.steps, locked = s.acid.locked))
+            id == 0 -> out.copy(synthNotes = s.synthNotes)
+            id != null -> out.copy(trackNotes = s.trackNotes[id]?.let { out.trackNotes + (id to it) } ?: (out.trackNotes - id))
+            else -> out
+        }
+    }
+    return out
+}
+
+/** A recorded voice or the Remix's song is heard over part [index]. */
+private fun Project.recordingHeard(index: Int): Boolean {
+    val part = song[index]
+    return audioTracks.any { audioSpans(it.id)[index].isNotEmpty() } ||
+        (remix.setId != null && part.plays(SongPart.REMIX) && (passageKey(part).isNotEmpty() || remixSpans()[index].isNotEmpty()))
+}
+
 /**
  * « Variation »: part [index] gets a copy of its scene, its own to change (the parts that shared
  * the scene keep it), and the copy is shown for editing. Unchanged when the 24 scenes are taken.
@@ -198,14 +262,25 @@ fun Project.partBars(index: Int): Int = (partSteps(song[index]) / stepsPerBar).c
 fun Project.variationOfPart(index: Int): Project {
     val part = song.getOrNull(index) ?: return this
     val slot = freeSceneSlot() ?: return this
-    val p = copyScene(part.scene, slot, variationLabel(allScenes.getOrNull(part.scene)?.label.orEmpty()))
-    return p.editPart(index) { it.copy(scene = slot, play = it.play.filterValues { s -> s != slot }) }.switchScene(slot)
+    val held = heldByScene(part)
+    val bars = partBars(index)
+    // A fill's or a crash's bar gets its drums in its scene: played from the shared « Fill », a hit put here changed the others.
+    val own = part.play[SongPart.DRUMS]?.takeIf { isDrumBrick(part) }?.let { allScenes.getOrNull(it)?.drums }
+    var p = copyScene(part.scene, slot, variationLabel(allScenes.getOrNull(part.scene)?.label.orEmpty())).switchScene(slot)
+    if (own != null) p = p.editScene(slot) { it.copy(drums = own.onPadsOf(it.drums)) }
+    p = p.editPart(index) {
+        val moved = it.copy(scene = slot, play = it.play.filterValues { s -> s != slot } + held)
+        if (own == null) moved else moved.copy(play = moved.play - SongPart.DRUMS, from = moved.from - SongPart.DRUMS)
+    }
+    if (p.partBars(index) != bars) p = p.editPart(index) { it.copy(bars = bars, repeats = 1) }
+    return p.syncScenes()
 }
 
 /**
  * « Fill à la fin »: the last bar of part [index] plays a one-bar « Fill » scene on the drums
  * only (its last bar with the style family's fill, [PartIntents.withFill]); the other tracks
  * carry on as before. The part is cut in two for it (the rest of the song keeps its place).
+ * On a part whose drums are silent the fill alone is heard, without the beat under it.
  * Unchanged when it already ends on a fill ([endsOnFill]), or when scenes or parts are all taken.
  */
 fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
@@ -218,12 +293,19 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
     // The drums heard on the part's last bar: the loop's bar that falls there.
     val drums = allScenes.getOrNull(part.sceneFor(SongPart.DRUMS))?.drums ?: DrumPattern()
     val loopBars = (drums.steps / spb).coerceAtLeast(1)
-    val lastBar = (part.fromBars(SongPart.DRUMS) + total - 1) % loopBars
+    val played = part.fromBars(SongPart.DRUMS) + total - 1
+    val lastBar = played % loopBars
     val bar = DrumPattern(
         steps = spb,
         lanes = drums.lanes.map { lane ->
-            // A pad's own loop (a polyrhythm) would cut the fill's bar: the fill plays its bar straight.
-            lane.copy(hits = lane.hits.filterKeys { it in lastBar * spb until (lastBar + 1) * spb }.mapKeys { it.key - lastBar * spb }, sample = null, pan = 0f, length = 0)
+            // A pad's own loop (a polyrhythm) would cut the fill's bar: the hits it plays on that bar are written out.
+            val loop = lane.loopSteps(drums.steps).coerceAtLeast(1)
+            val hits = when {
+                !part.plays(SongPart.DRUMS) -> emptyMap()
+                lane.length == 0 -> lane.hits.filterKeys { it in lastBar * spb until (lastBar + 1) * spb }.mapKeys { it.key - lastBar * spb }
+                else -> (0 until spb).mapNotNull { k -> ((played * spb + k) % loop).let { at -> lane.hits[at]?.let { k to it.within(at, loop) } } }.toMap()
+            }
+            lane.copy(hits = hits, sample = null, pan = 0f, length = 0)
         },
     )
     val fill = Scene(drums = PartIntents.withFill(bar, spb, PartIntents.fillOf(family)), label = PartIntents.FILL_LABEL)
@@ -235,6 +317,7 @@ fun Project.fillAtEnd(index: Int, family: String? = styleFamily): Project {
         bars = 1, repeats = 1,
         from = keys.filter { it != SongPart.DRUMS }.associateWith { (part.fromBars(it) + total - 1).coerceAtMost(SongPart.MAX_FROM) },
         play = part.play + (SongPart.DRUMS to slot),
+        muted = part.muted - SongPart.DRUMS,
     )
     if (total == 1) return p.editPart(index) { last.copy(bars = part.bars, repeats = part.repeats, from = part.from - SongPart.DRUMS) }
     val sceneBars = (p.sceneSteps(part.scene) / spb).coerceAtLeast(1)
@@ -254,6 +337,9 @@ fun Project.endsOnFill(index: Int): Boolean {
     val next = song.getOrNull(index + 1) ?: return false
     if (!isFillPart(next) || partBars(index + 1) != 1) return false
     val labels = allScenes.map { it.label }
+    if (next.scene == part.scene) return true
+    // Its fill carries on from its bars; the fill of a part of its own (« Drop 1 » then « Drop 2 ») starts there.
+    if (next.from.none { (key, bars) -> key != SongPart.DRUMS && bars > 0 }) return false
     // A variation made since has the part's name with a number (or no name, as the part): the fill is still its own.
     fun stem(scene: Int) = labels.getOrElse(scene) { "" }.removeSuffix(Scene.ENERGY_SUFFIX).replace(Regex(""" \d+$"""), "")
     // C18T-N3: the next part's fill, when that whole part is one, starts where that part does: it carries nothing on.
@@ -266,21 +352,29 @@ internal fun Project.passageKey(part: SongPart): List<String> =
     if (remixCellOf(part.sceneFor(SongPart.REMIX)) >= 0) listOf(SongPart.REMIX) else emptyList()
 
 /**
- * « Break »: a new part right after part [index], [bars] bars long, playing a copy of its scene
- * without the kicks, with the 303 and the bass tracks silent; the pads, the voices and the rest
- * stay. Unchanged when scenes or parts are all taken.
+ * « Break »: a new part right after part [index], [bars] bars long, playing what it plays without the kicks,
+ * with the 303 and the bass tracks silent; the pads, the voices, the song's passage and the rest stay. When that
+ * leaves nothing to hear, the basses stay, and the kick when there is nothing else. Unchanged when scenes or parts are all taken.
  */
 fun Project.breakAfter(index: Int, bars: Int = PartIntents.BARS): Project {
-    val part = song.getOrNull(index) ?: return this
-    if (song.size >= SongPart.MAX_PARTS) return this
+    if (index !in song.indices || song.size >= SongPart.MAX_PARTS) return this
+    val part = partToFollow(index)
     val slot = freeSceneSlot() ?: return this
-    var p = copyScene(part.scene, slot, PartIntents.BREAK_LABEL).editScene(slot) { s -> s.copy(drums = PartIntents.withoutKick(s.drums)) }
-    val sceneBars = (p.sceneSteps(slot) / stepsPerBar).coerceAtLeast(1)
+    val scenes = allScenes
+    val held = heldByScene(part)
     val n = bars.coerceIn(1, SongPart.MAX_BARS)
-    val muted = part.muted + p.bassKeys()
-    val added = if (n % sceneBars == 0 && n / sceneBars <= SongPart.MAX_REPEATS) SongPart(slot, n / sceneBars, muted) else SongPart(slot, 1, muted, bars = n)
-    p = p.copy(song = p.song.take(index + 1) + added + p.song.drop(index + 1))
-    return p.followArrangement(this, song.indices.toList().let { it.take(index + 1) + null + it.drop(index + 1) })
+    val copied = copyScene(part.scene, slot, PartIntents.BREAK_LABEL)
+    fun made(muted: Set<String>, kick: Boolean): Project {
+        val p = copied.editScene(slot) { own -> own.asPlayedBy(part, scenes).let { if (kick) it else it.copy(drums = PartIntents.withoutKick(it.drums)) } }
+        val sceneBars = (p.sceneSteps(slot) / stepsPerBar).coerceAtLeast(1)
+        val added = if (n % sceneBars == 0 && n / sceneBars <= SongPart.MAX_REPEATS) SongPart(slot, n / sceneBars, muted, held) else SongPart(slot, 1, muted, held, bars = n)
+        return p.copy(song = p.song.take(index + 1) + added + p.song.drop(index + 1))
+            .followArrangement(this, song.indices.toList().let { it.take(index + 1) + null + it.drop(index + 1) })
+    }
+    fun heard(p: Project) = p.partHeard(p.song[index + 1]) || p.recordingHeard(index + 1)
+    val plain = made(part.muted + copied.bassKeys(), kick = false)
+    if (heard(plain)) return plain
+    return made(part.muted, kick = false).takeIf(::heard) ?: made(part.muted, kick = true).takeIf(::heard) ?: plain
 }
 
 /**
@@ -368,7 +462,7 @@ private fun Project.fade(index: Int, inward: Boolean): Project {
 
 /**
  * « Fin »: a real ending after the last part: a copy of it without the kicks and the basses (the basses stay
- * when nothing else would play a note: kick and bass only),
+ * when nothing else would play a note, no voice nor song: kick and bass only; the kick when it is alone),
  * [PartIntents.BARS] bars long, the riser's impact on its first beat when the project has that
  * track, the whole mix fading out over it, and the song stops there. Unchanged when the song
  * already stops on its ending ([hasEnding]), or when scenes or parts are all taken.
@@ -376,29 +470,35 @@ private fun Project.fade(index: Int, inward: Boolean): Project {
 fun Project.withEnding(): Project {
     val lastIndex = song.lastIndex
     if (lastIndex < 0 || song.size >= SongPart.MAX_PARTS || hasEnding()) return this
-    val last = song[lastIndex]
+    val last = partToFollow(lastIndex)
     val slot = freeSceneSlot() ?: return this
     val riser = riserTrackId()
-    var p = copyScene(last.scene, slot, PartIntents.ENDING_LABEL).editScene(slot) { s ->
-        var out = s.copy(drums = PartIntents.withoutKick(s.drums))
-        if (riser != null) {
-            val hit = NoteClip(steps = s.stepsFor(stepsPerBar).coerceIn(NoteClip.MIN_STEPS, NoteClip.MAX_STEPS), notes = listOf(Note(0, 2 * NoteClip.TICKS_PER_STEP, StarterWizard.RISER_PITCH, 1f)))
-            out = if (riser == 0) out.copy(synthNotes = hit) else out.copy(trackNotes = out.trackNotes + (riser to hit))
-        }
-        out
-    }
-    val sceneBars = (p.sceneSteps(slot) / stepsPerBar).coerceAtLeast(1)
+    val scenes = allScenes
+    val held = heldByScene(last)
+    val copied = copyScene(last.scene, slot, PartIntents.ENDING_LABEL)
     val n = PartIntents.BARS
     val riserKey = listOfNotNull(riser?.let { SongPart.inst(it) }).toSet()
-    fun part(muted: Set<String>) = if (n % sceneBars == 0) SongPart(slot, n / sceneBars, muted) else SongPart(slot, 1, muted, bars = n)
-    // Acidcore grave 1: the basses go only when a melody or a pad still plays over the fade; a part of
-    // kick and bass alone keeps its basses, or the « Fin » would fade out over silence.
-    val withoutBasses = part((last.muted + p.bassKeys()) - riserKey)
-    val view = p.copy(song = p.song + withoutBasses).partView(withoutBasses)
-    val melodyLeft = view.instrumentTracks.any { it.id != riser && it.notes.notes.isNotEmpty() }
-    val added = if (melodyLeft) withoutBasses else part(last.muted - riserKey)
-    p = p.copy(song = p.song + added, songLoops = false)
-        .followArrangement(this, song.indices.toList() + null)
+    fun made(muted: Set<String>, kick: Boolean): Project {
+        val q = copied.editScene(slot) { own ->
+            val s = own.asPlayedBy(last, scenes)
+            val out = if (kick) s else s.copy(drums = PartIntents.withoutKick(s.drums))
+            if (riser == null) return@editScene out
+            val hit = NoteClip(steps = s.stepsFor(stepsPerBar).coerceIn(NoteClip.MIN_STEPS, NoteClip.MAX_STEPS), notes = listOf(Note(0, 2 * NoteClip.TICKS_PER_STEP, StarterWizard.RISER_PITCH, 1f)))
+            if (riser == 0) out.copy(synthNotes = hit) else out.copy(trackNotes = out.trackNotes + (riser to hit))
+        }
+        val sceneBars = (q.sceneSteps(slot) / stepsPerBar).coerceAtLeast(1)
+        val added = if (n % sceneBars == 0) SongPart(slot, n / sceneBars, muted - riserKey, held) else SongPart(slot, 1, muted - riserKey, held, bars = n)
+        return q.copy(song = q.song + added, songLoops = false).followArrangement(this, song.indices.toList() + null)
+    }
+    // Acidcore grave 1: the basses go only when a melody, a pad, a voice or the song still plays over the fade; a part
+    // of kick and bass alone keeps its basses, or the « Fin » would fade out over silence.
+    val withoutBasses = made(last.muted + copied.bassKeys(), kick = false)
+    val melodyLeft = withoutBasses.partView(withoutBasses.song.last()).instrumentTracks.any { it.id != riser && it.notes.notes.isNotEmpty() } ||
+        withoutBasses.recordingHeard(withoutBasses.song.lastIndex)
+    // The riser's one hit is not the ending's music.
+    fun heard(q: Project) = q.partHeard(q.song.last().let { it.copy(muted = it.muted + riserKey) })
+    var p = if (melodyLeft) withoutBasses
+    else made(last.muted, kick = false).let { basses -> if (heard(basses)) basses else made(last.muted, kick = true).takeIf(::heard) ?: basses }
     val ending = p.song.lastIndex
     if (riser != null) {
         val ch = InstrumentTrack.mixerChannel(riser)
@@ -549,7 +649,11 @@ private fun Project.energyBase(layer: Int, own: Int): Int {
     val label = sceneLabel(layer)
     val named = (listOf(own) + allScenes.indices.filter { it != own }).filter { it in allScenes.indices && it != layer && !isEnergyLayer(it) && energyLabel(it) == label }
     // Two fills have the same name: the one it still sounds like; hits changed since, the name alone.
-    return named.firstOrNull { layersDrumsOf(layer, it) } ?: named.firstOrNull() ?: own
+    return named.firstOrNull { layersDrumsOf(layer, it) }
+        ?: named.firstOrNull()
+        // Renamed since the layer was made: the scene whose drums it still plays.
+        ?: (listOf(own) + allScenes.indices).firstOrNull { it in allScenes.indices && it != layer && !isEnergyLayer(it) && layersDrumsOf(layer, it) }
+        ?: own
 }
 
 /** Bars song part [index] lasts (0 when there is none). */
@@ -605,6 +709,7 @@ fun Project.withCouplet(): Project {
     // Its drums and its basses: the other tracks and the 303 line (LOT-COMPO-MODELE-4) stay in the Drop.
     val thinned = copied.editScene(slot) { s ->
         s.copy(
+            synthNotes = if (0 in basses) s.synthNotes else s.synthNotes.copy(notes = emptyList()),
             trackNotes = s.trackNotes.mapValues { (id, clip) -> if (id in basses) clip else clip.copy(notes = emptyList()) },
             acid = s.acid.copy(steps = s.acid.steps.map { it.copy(gate = false) }),
         )

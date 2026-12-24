@@ -152,7 +152,7 @@ private fun Project.grownTo(scene: Int): Project {
     if (scene < allScenes.size) return this
     val synced = syncScenes()
     val all = synced.allScenes
-    return synced.copy(scenes = all + List(scene + 1 - all.size) { Scene() })
+    return synced.copy(scenes = all + List(scene + 1 - all.size) { newScene() })
 }
 
 /** [editScene] that also reaches a new brick past the last one ([grownTo]). */
@@ -230,7 +230,7 @@ fun Project.withRecordedCell(
                     val lane = lanes[h.lane]
                     if (lane.hits[step] == null) lanes[h.lane] = lane.copy(hits = lane.hits + (step to Hit(h.velocity.coerceIn(0f, 1f))))
                 }
-                s.copy(drums = s.drums.copy(steps = steps, lanes = lanes).sanitized())
+                s.copy(drums = s.drums.copy(steps = steps, lanes = lanes, metreBefore = null).sanitized())
             }
         }
         else -> null
@@ -250,7 +250,8 @@ fun Project.withCopiedCell(fromKey: String, fromScene: Int, toKey: String, toSce
     if (!LiveCells.canCopy(fromKey, toKey) || !cellHasContent(fromKey, fromScene)) return null
     return when (LiveCells.kindOf(toKey)) {
         LiveCells.Kind.DRUMS -> editBrick(toScene) { s ->
-            s.copy(drums = s.drums.copy(steps = from.drums.steps, lanes = s.drums.lanes.mapIndexed { i, l -> l.copy(hits = from.drums.lanes.getOrNull(i)?.hits ?: emptyMap()) }))
+            val lanes = s.drums.lanes.mapIndexed { i, l -> l.copy(hits = from.drums.lanes.getOrNull(i)?.hits ?: emptyMap()) }
+            s.copy(drums = s.drums.copy(steps = from.drums.steps, lanes = lanes, metreBefore = from.drums.metreBefore))
         }
         LiveCells.Kind.ACID -> editBrick(toScene) { s -> s.copy(acid = from.acid) }
         LiveCells.Kind.NOTES -> {
@@ -276,7 +277,11 @@ fun Project.withCopiedCell(fromKey: String, fromScene: Int, toKey: String, toSce
 fun Project.withClearedCell(key: String, scene: Int): Project? {
     if (!cellHasContent(key, scene) || key == SongPart.REMIX) return null
     return when (LiveCells.kindOf(key)) {
-        LiveCells.Kind.DRUMS -> editBrick(scene) { s -> s.copy(drums = s.drums.copy(lanes = s.drums.lanes.map { it.copy(hits = emptyMap()) })) }
+        LiveCells.Kind.DRUMS -> editBrick(scene) { s ->
+            // The bars a time signature left out under a grown loop are emptied too.
+            val memory = s.drums.metreBefore?.takeIf { it.under.isEmpty() }
+            s.copy(drums = s.drums.copy(lanes = s.drums.lanes.map { it.copy(hits = emptyMap()) }, metreBefore = memory))
+        }
         LiveCells.Kind.ACID -> editBrick(scene) { s -> s.copy(acid = s.acid.copy(steps = s.acid.steps.map { it.copy(gate = false) })) }
         LiveCells.Kind.NOTES -> {
             val id = key.removePrefix("inst:").toIntOrNull() ?: return null

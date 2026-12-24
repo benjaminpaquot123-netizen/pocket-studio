@@ -3,5 +3,7 @@
   "Chercher un style": "Tarz ara",
   "Aucun style ne correspond.": "Eşleşen tarz yok.",
   "Toutes les parties, sans les longues reprises.": "Tüm bölümler, uzun tekrarlar olmadan.",
-  "Pas téléchargé : %s.": "İndirilmedi: %s."
+  "Pas téléchargé : %s.": "İndirilmedi: %s.",
+  "Fermer la recherche": "Aramayı kapat",
+  "Des sons que tu as gardés ne s'affichent plus ici : la liste ne les nomme plus, mais ils restent sur le téléphone.": "Sakladığın bazı sesler artık burada görünmüyor: liste artık onları içermiyor ama sesler telefonda duruyor."
 }

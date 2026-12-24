@@ -78,6 +78,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.testTag
@@ -244,7 +247,10 @@ private fun WizardBody(ui: WizardUi, packs: PacksUi, playing: SoundRef?, actions
                     )
                 }
                 if (searchAtTop && ui.current == StarterWizard.Step.Style) {
-                    IconButton(onClick = { searching = !searching }, modifier = Modifier.testTag("wizard_style_search_open")) {
+                    IconButton(
+                        onClick = { searching = !searching },
+                        modifier = Modifier.testTag("wizard_style_search_open").semantics { stateDescription = if (searching) tr("ouvert") else tr("fermé") },
+                    ) {
                         Icon(Icons.Filled.Search, contentDescription = tr("Chercher un style"), tint = if (searching) Neon.Cyan else Neon.TextPrimary)
                     }
                 }
@@ -369,7 +375,7 @@ private fun WizardMessage(message: String, step: StarterWizard.Step) {
         message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(RoundedCornerShape(10.dp))
             .background(Neon.Amber.copy(alpha = 0.15f)).heightIn(max = 140.dp).verticalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp).testTag(tag),
+            .padding(horizontal = 12.dp, vertical = 8.dp).testTag(tag).semantics { liveRegion = LiveRegionMode.Polite },
     )
 }
 
@@ -394,7 +400,7 @@ private fun WizardError(message: String, retry: (() -> Unit)?, busy: Boolean) {
             .background(Neon.Amber.copy(alpha = 0.15f)).padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).testTag("wizard_error"))
+        Text(message, color = Neon.Amber, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).testTag("wizard_error").semantics { liveRegion = LiveRegionMode.Polite })
         if (retry != null) {
             androidx.compose.material3.TextButton(onClick = retry, enabled = !busy, modifier = Modifier.testTag("wizard_retry")) { Text(tr("Réessayer")) }
         }
@@ -437,7 +443,7 @@ private fun StyleStep(
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
             trailingIcon = {
                 IconButton(onClick = { setSearching(false) }, modifier = Modifier.testTag("wizard_style_search_clear")) {
-                    Icon(Icons.Filled.Close, contentDescription = tr("Effacer"))
+                    Icon(Icons.Filled.Close, contentDescription = tr("Fermer la recherche"))
                 }
             },
             modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("wizard_style_search"),

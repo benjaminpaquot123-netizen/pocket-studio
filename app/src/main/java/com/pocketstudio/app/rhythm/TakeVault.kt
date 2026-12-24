@@ -61,6 +61,8 @@ class TakeVault(
          * « 1 » (an anacrusis, 03 M1): kept, the clip then starts that many whole eighths earlier.
          */
         val leadInSteps: Int = 0,
+        /** A passage sung again (see [PendingTake.punch]). */
+        val punch: com.pocketstudio.model.PunchIn? = null,
     )
 
     sealed interface Outcome {
@@ -137,7 +139,7 @@ class TakeVault(
         // Straight from the engine's copy: no second copy of a long take in memory.
         FloatWav.write(wav, audio, keep.first, keep.last + 1, 1, r.sampleRate)
         val seconds = (keep.last + 1 - keep.first).toDouble() / r.sampleRate
-        val take = PendingTake(r.track, file, r.name.take(40), seconds, r.bpm, r.song, r.start - 2 * eighths, r.replaces, scene = r.scene)
+        val take = PendingTake(r.track, file, r.name.take(40), seconds, r.bpm, r.song, r.start - 2 * eighths, r.replaces, scene = r.scene, punch = r.punch)
         if (eighths > 0) AppLog.add("Prise : ${eighths} croche(s) chantée(s) avant le premier temps gardée(s)")
         PendingTakes.write(r.projectFolder, take)
         AppLog.add("Prise écrite : ${"%.1f".format(seconds)} s")

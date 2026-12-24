@@ -1,5 +1,22 @@
-# C18T-25 : relecture neuve
-relu : de14dd9e
+# Relecture neuve : lot C18T-25
+
+relu : c3810c67ae95c0727d877035c08e2d4a0cc15518
+
+## Relecture à la porte du paquet 50
+
+Lecture seule, tête c3810c67ae, contre la tête du paquet 78bd264476. Aucun test ni compilation joué, aucune capture regardée.
+
+- Fusion : refaite à blanc ; seule différence, le retrait des marqueurs de conflit. Les 14 langues ont les mêmes 4 clés du lot, JSON valides, aucune clé perdue ni en double.
+- Code : dans `Scenes.kt`, le paquet et le lot changent des zones différentes, les deux travaux sont là. Les fonctions appelées existent ; `accentPieces`, supprimée, n'est plus appelée.
+- Depuis l'ancienne relecture (de14dd9e), hors fusion : seul son texte a été ajouté. « fichiers » cite en trop `I18n.kt` et `PadLiveScreen.kt`, absents du diff (sans effet).
+- Dépôt public : ni secret, ni audio, ni nom interdit, ni lien symbolique ; les noms de fichiers des tests sont fictifs.
+- Gêne : « Fill à la fin » est grisé à tort quand deux parties ont la même racine de nom, ou pas de nom.
+- Gêne : une chanson posée plus loin revient à 0 si on retire tout ce qui précède, et y reste si on ajoute devant ; une voix en avance est ramenée à 0.
+- Gêne : le message d'« Énergie sur tout » nomme seulement la pièce ouverte ; la montée après une partie coupée repart du début de boucle.
+- Détail : le bouton propose encore le niveau relu 2 ; un second fondu à cheval sur la mesure 256 dit « 16 courbes » ; mots approximatifs pour « fondu » en it, pl, tr, ar.
+
+## Relecture d'avant l'absorption
+relu alors sur de14dd9e
 
 Relecteur neuf, en lecture seule, sans lancer de test. Code lu à `2f982b56` ; depuis, seul le rapport du lot a été ajouté, relu à `de14dd9e`. Une première relecture, à `96706739`, avait trouvé 1 grave (l'énergie posée depuis une ligne repliée ne changeait que la première pièce) : **corrigé** par `2f982b56`, preuve `C18t25WholeEnergyTest#theEnergyOfAPieceGoesToTheWholePartInOneTouch`.
 
@@ -37,5 +54,7 @@ Vérifié sans défaut : annulation en une étape, changement de mesure, points 
 Rapport du lot : fidèle au code et aux constats. Une précision : `I18n.kt`, cité dans sa ligne « fichiers: », n'est pas touché par les commits du lot ; le changement vient de la déclaration des zones de texte (`9a6e447f`).
 
 Non vérifié par le relecteur, qui n'a rien lancé : les résultats de tests du rapport, le caractère « hérité » des rouges restants et les captures.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

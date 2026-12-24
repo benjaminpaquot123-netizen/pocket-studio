@@ -103,10 +103,11 @@ object WavExporter {
     /**
      * One file or several (the tracks of a stems export) through Android's share menu, with a mail's
      * [subject] and [text] if given. False when
-     * it could not open (no file, no app to share with).
+     * it could not open (no file, a file that is gone, no app to share with).
      */
     fun share(context: Context, files: List<File>, title: String = tr("Partager le morceau"), subject: String? = null, text: String? = null): Boolean {
-        if (files.isEmpty()) return false
+        // C18-fichiers-39: never a menu on a file no longer there (Android's cleaning, the user's own).
+        if (files.isEmpty() || files.any { !it.isFile }) return false
         // A file outside the shared folders throws here: « could not open », never a crash.
         val uris = runCatching { ArrayList(files.map { FileProvider.getUriForFile(context, context.packageName + ".files", it) }) }.getOrNull() ?: return false
         val mime = when {

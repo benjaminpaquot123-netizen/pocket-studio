@@ -152,6 +152,11 @@ data class AudioClip(
      * Left out of the file when null.
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val instead: PlayedInstead? = null,
+    /**
+     * C18-live-16: a clip of every scene ([scene] null) stays silent in these ones (its cell emptied there).
+     * Left out of the file when empty.
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val notIn: Set<Int> = emptySet(),
 ) {
     /** It is stretched to the project's tempo. */
     val follows: Boolean get() = fit && !song && bpm > 0.0
@@ -182,6 +187,7 @@ data class AudioClip(
         nudgeMs = nudgeMs?.takeIf { it.isFinite() }?.coerceIn(-MAX_OFFSET_MS, MAX_OFFSET_MS),
         take = take.coerceIn(0, MAX_TAKE_NUMBER),
         color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
+        notIn = if (song || scene != null) emptySet() else notIn.filter { it in 0 until Scene.MAX }.toSet(),
     )
 
     /** It sounds in the parts of [scene] (a song clip: wherever the song is). */

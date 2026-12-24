@@ -1,6 +1,6 @@
 # C18T-34 : relecture neuve
 
-relu : f3f1f9a07b23c47920ed38529f97fca3c59d72bc
+relu : 04f3f286fa1938ea7cc00816e68a0ab06a51afd6
 
 ## Méthode
 Lu, pas joué. Aucun Gradle, aucun test ni aucune compilation lancés par moi.
@@ -66,5 +66,7 @@ Lu, pas joué. Aucun Gradle, aucun test ni aucune compilation lancés par moi.
 - B. **Mineur, prouvé par lecture**. `ProjectOpening.kt:86-94`. À l'ouverture, si les fichiers abîmés n'ont pas pu être gardés à côté, la copie n'est pas écrite tout de suite. Mais une prise en attente (l. 116 et 176) ou le premier changement écrit quand même par-dessus. Il faut un téléphone presque plein. Les décisions ne promettent « rien n'est réécrit » que pour la liste. Aucun test de ce cas. Gardé comme limite, dite telle quelle dans le rapport.
 - C. **Fermé** (était mineur). Les sons absents se disent en une seule phrase, avec le nombre de morceaux ; le test le vérifie.
 - D. **Mineur, prouvé par lecture, neuf**. `ProjectsViewModel.kt:511-519`. Si un premier morceau revenu est déjà dans le message, pas encore lu, et qu'un second est réparé avant la lecture dans la même séance, la phrase du premier est écrite deux fois. Il faut qu'un morceau s'abîme pendant que l'appli tourne : très rare, et rien n'est perdu. Aucun test de ce cas.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de f3f1f9a07b à 04f3f286fa. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-34-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

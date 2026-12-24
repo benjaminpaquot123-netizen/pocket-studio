@@ -1,1 +1,9 @@
-{}
+{
+  "Tu n'as pas de réseau : connecte-toi avant de télécharger.": "Nie masz sieci: połącz się przed pobraniem.",
+  "« %s » joue dans %s.": "„%s” gra w %s.",
+  "Pour pouvoir la supprimer, ouvre chaque morceau et touche « Retirer du morceau ».": "Aby go usunąć, otwórz każdy utwór i dotknij „Usuń z utworu”.",
+  "Pour un morceau de la corbeille : restaure-le et retires-en la chanson, ou vide la corbeille.": "Jeśli utwór jest w koszu: przywróć go i usuń z niego ten, albo opróżnij kosz.",
+  "« %s » vient de servir dans un morceau : l'appli la garde au cas où tu reviens en arrière. Tu pourras la supprimer à partir de : %s.": "„%s” był przed chwilą używany w utworze: aplikacja zachowuje go na wypadek cofnięcia zmian. Można go usunąć od: %s.",
+  "Tes morceaux ne se lisent pas en ce moment : « %s » est gardée, au cas où l'un d'eux la joue. Réessaie plus tard.": "Nie da się teraz odczytać twoich utworów: „%s” zostaje, na wypadek gdyby któryś go grał. Spróbuj później.",
+  "Ses bouts de l'atelier partiront avec elle : %d.": "Jego kawałki w warsztacie znikną razem z nim: %d."
+}

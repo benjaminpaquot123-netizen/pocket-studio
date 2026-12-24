@@ -330,3 +330,25 @@ Aucun rapport n'a été refusé pour une ligne « chemin: ».
 - **Wagon décroché : 53** (siège c53/b : chapitre 2 d'Acid house bloqué, défaut neuf du lot, V1-256), avec **22 et 81** posés dessus.
 - 78 et 50 ont pris a521e8e0d1 (conflit : deux déclarations interverties dans `PadLiveScreen.kt`), relus à neuf : 0 bloquant, 0 grave.
 - Voisins hors du train, mesurés paire par paire ; remplace la liste d'avant. 33 : 57a. 68, 69, 78 et 74 : 76a et n3. 74 : aussi n4, n8 et n10. n2 et 11 : n4, n8 et n10. Demandé au chef ; branches pas touchées sans son accord.
+
+### Suite du journal (portes 28 à 30)
+- Porte 28 (48 75 51) refusée : les contrôles jugent chaque lot contre le paquet d'avant la porte ; un lot empilé passe donc dans une porte suivante, jamais avec sa base. File refaite par étages.
+- Porte 29 : 48 entré (3c6a167199). Porte 30 : 75 et 51 entrés (61c819afe5).
+- Voisins hors du train libérés : 57a (0b83f7992c) a pris 33 et n2 ; n4, n8 et n10 ont pris 74 et n2. 76a (c77df5b2cb) et n3 (4786426570) ont reçu 68 et 69 de ma main, avec l'accord du chef, sans conflit ; 74 n'y entrait pas proprement (`PadLiveScreen.kt`), il n'y est donc pas.
+- Décrochés : 53, avec 22, 45 et 81 qui le contiennent.
+- Essai à blanc de la réunion (presque tous les lots, les sept corrections de ROUGES-50, la purge) : tout compile, les 248 filtres de tests, les classes de garde et la partie 1 des contrôles rapides sont verts. Ce n'est qu'un essai : les morceaux restent à jouer.
+
+### Suite du journal (portes 31 et 32)
+- Porte 31 : 55, 34 et 66 entrés (3c8048a610), en 1 h 35 environ. Cause : pour chaque fichier arrivé après la relecture, le contrôle recalcule les bases communes du lot et du paquet (jusqu'à 14 bases, 3 000 fichiers). Remède sans rien enlever au contrôle : le lot prend la tête du paquet, puis une vraie relecture neuve.
+- Relus ainsi à neuf, 0 bloquant et 0 grave chacun : 26, 50, n2, 78, 44, 43, 37, 27, 80, n1 et 33. Aucun test joué par ces relectures.
+- Porte 32 : 37, 27 et 80 entrés (34e84b6731), en 3 minutes environ. 55, 34 et 66 étaient entrés entre la tête relue et la tête présentée de 37, 27 et 80 : seule la fusion, propre, a été vérifiée.
+- **74 sort de la file : 1 grave.** « Recaler » ne fait rien sur une boucle étirée alors que l'écran demande d'y toucher (`AudioTracksScreen.kt`, `offTempo`, contre `realignTake`). Le chef confirme ; son auteur répare. 43 et 44 ne contiennent pas 74.
+- Voisins hors du train, remesurés avec les têtes neuves de 43, 44, 78, n2, 50 et 26 : aucun refus, 74, 22 et 81 restés ouverts compris.
+- Remarques à trier après le train : 27, un nom finissant par un nombre allume le renommage et « Refaire l'export » perd le nom tapé ; 80, après ↶ puis ↷ d'une piste ajoutée, « Garder » n'a plus ce qui y avait été joué ; 33, un téléchargement relancé qui échoue à l'identique reste armé ; n1, une prise décalée au départ doux sort plus faible pendant 5 ms.
+
+### Suite du journal (portes 33 à 37, décrochés)
+- Porte 33 : n1 et 26 entrés (66c38d54e2). Porte 34 : 50 refusé, `PadLiveScreen.kt` partagé avec `eq/c18t-n12`, un lot fini né après l'essai. La fusion de 50 dans n12 est en conflit : rien n'est poussé.
+- Porte 35 : 68 et 11 refusés à cause de 11 seul (`SongImportSheet.kt`, 82). 82 (8f0ee03fc1) et n5 (e70fa390d2) ont pris la tête de n2, fusion propre, accord du chef. Porte 36 : 68 entré (a4cc27c336).
+- Erreur à moi : mes essais « paire par paire » acceptaient 11 contre 82, que le vrai contrôle refuse. La ligne « aucun refus » plus haut ne vaut donc rien ; remesuré avec toutes les branches ouvertes présentes.
+- **Wagons décrochés : 50, 74, 78 et 43**, en plus de 53, 22, 45 et 81. 74 : encore un grave (« Refaire » allonge la boucle d'un pas) ; 78 et 43 changent `RhythmViewModel.kt` comme lui. Décision du chef.
+- Répétition de la réunion réduite (68 69 33 11 n2 44, les sept réparations de ROUGES-50, la purge) : aucun conflit, 206 clés orphelines retirées, tout compile, `:project-model:test` vert. Une répétition seulement.

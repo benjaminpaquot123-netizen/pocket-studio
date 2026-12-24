@@ -1019,6 +1019,8 @@ fun TutoPanel(
     // C18T-53, V1-129: px the panel may take without a cell to touch under it (0: not known), and the
     // height of all the panel holds but its words.
     var cellFree by remember(step.id, ui.open, ui.progress.level, cellLetOpen, room, ceiling, ui.bravo, warned) { mutableIntStateOf(0) }
+    // C18T-56, V1-129: in very large text, the shed panel drops its margins and gaps too (over the grid's second row).
+    var cellTight by remember(step.id, ui.open, ui.progress.level, cellLetOpen, room, ceiling, ui.bravo, warned) { mutableStateOf(false) }
     var aroundWords by remember(step.id, ui.open, ui.progress.level, cellShed) { mutableIntStateOf(0) }
     val wordsTall = remember { intArrayOf(0) }
     // Tour 9 (portal, L13): the kit offer pinned under the words raises the panel's cap on every step (F016: the map's
@@ -1029,7 +1031,7 @@ fun TutoPanel(
     // (F003: the work in sight); the head gives the room instead: first the chapter's counter line and the progress, then
     // the title on two lines (a little smaller, never cut). Its arrow and « Chapitres » stay.
     var headShed by remember(step.id, ui.open, ui.progress.level, readAll) { mutableIntStateOf(0) }
-    var held by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld, cellShed, cellFree, aroundWords) { mutableIntStateOf(0) }
+    var held by remember(step.id, ui.open, ui.progress.level, end, cellsToTouch, readAll, shedHeld, cellShed, cellFree, cellTight, aroundWords) { mutableIntStateOf(0) }
     // Testers (lot « tuto 4 »): a height taken while « Montre-moi »'s one-line caption showed cut the step's
     // words once it ended; the end's card takes the room it needs.
     val holding = ui.open && held > 0 && !end
@@ -1120,7 +1122,14 @@ fun TutoPanel(
         if (rowBottom - twoRows >= screenTop) cellFree = (bottomPx - rowBottom - twoRows).toInt().coerceAtLeast(0)
     }
     if (cellGuard && !readAll && cellShed == 3 && TutoHints.gridInSight && !rowBottom.isNaN() && rowBottom > TutoHints.panelTop + 1f) SideEffect { cellShed++ }
-    val tight = cellShed >= 4
+    // C18T-56, V1-129: at 200 % the words keep their two lines and « Lire la suite », and the panel still lay over the
+    // foot of the grid's second row: its margins and gaps go first, once the page is still, the first row whole above it.
+    LaunchedEffect(cellGuard, TutoHints.gridInSight, rowBottom, TutoHints.panelTop, cellShed) {
+        if (!cellGuard || !bigWords || cellTight || cellShed != 2 || !TutoHints.gridInSight || rowBottom.isNaN()) return@LaunchedEffect
+        kotlinx.coroutines.delay(SPARE_WAIT_MS)
+        if (rowBottom <= TutoHints.panelTop + 1f && rowBottom + twoRows > TutoHints.panelTop) cellTight = true
+    }
+    val tight = cellShed >= 4 || (cellTight && cellShed == 2 && !readAll)
     val squeezed = cellGuard && !readAll && cellShed >= 3
     Surface(
         color = panelColor(), shape = shape,

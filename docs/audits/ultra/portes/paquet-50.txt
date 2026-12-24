@@ -1,0 +1,20 @@
+# Porte large : fiche écrite par porte-paquet.sh --large, lue par entree-paquet.sh.
+paquet: eq/paquet-50
+depart: 78bd264476ce752b899e6964d42721bb1a814697
+zone: c18t 02 0a6da1dd32a8c5e67bc4b39274c6bcd55fd8f5b7
+filtre: c18t 02 *C18t02MoteurTest
+filtre: c18t 02 *C18t02PisteAudioTest
+filtre: c18t 02 *C18t02MicroTest
+filtre: c18t 02 *C18t02AutrePartieTest
+filtre: c18t 02 *C18t02VoixEnAvanceTest
+filtre: c18t 02 *C18t02PendantNormaliserTest
+filtre: c18t 02 *C18t02PassageFermeTest
+filtre: c18t 02 *C18t02HuitPrisesTest
+filtre: c18t 02 *C18t02SonSurPisteTest
+zone: c18t 04 00ea1ece3019c7836da71184dfd14fb90d215b1e
+filtre: c18t 04 *C18t04*
+filtre: c18t 04 *Lot6UiTrackBarMoreTest
+filtre: c18t 04 *LanguagesScanTest
+filtre: c18t 04 *AccessibilityScanTest
+filtre: c18t 04 *L17ShellScanTest
+filtre: c18t 04 *Barre5UndoKeepsPlaceTest

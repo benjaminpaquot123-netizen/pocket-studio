@@ -413,7 +413,7 @@ class StemBoardRouter(
                 val (own, others) = pads.partition { p.live.at(it) == null || holds(sel, it, p) }
                 val kept = when (others.size) {
                     0 -> null
-                    1 -> tr("Le pad live %1\$d tient maintenant « %2\$s » : il n'est pas remplacé.", others.single() + 1, DefaultNames.shownSample(p.live.at(others.single())?.name.orEmpty()))
+                    1 -> tr("Le pad live %1\$d : il tient maintenant « %2\$s », il n'est pas remplacé.", others.single() + 1, DefaultNames.shownSample(p.live.at(others.single())?.name.orEmpty()))
                     else -> tr("Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.", others.joinToString(", ") { "${it + 1}" })
                 }
                 if (own.isEmpty()) {

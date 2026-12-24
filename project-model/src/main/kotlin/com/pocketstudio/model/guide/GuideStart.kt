@@ -6,6 +6,7 @@ import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.LiveSlots
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.RemixCell
+import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.instrumentTracks
@@ -147,7 +148,9 @@ object GuideStart {
     private fun isBass(name: String, pitches: List<Int>): Boolean {
         // A default name in any language reads as its French ("Bas" → "Basse").
         val lower = (DefaultNames.french(name) ?: name).lowercase()
-        if ("bass" in lower || "808" in lower) return true
+        // C18T-N9, AIL-36: a « Basson » holds « bass », and plays low, but is no bass.
+        if ("bass" in TrackRoles.withoutBassoon(lower) || "808" in lower) return true
+        if (TrackRoles.isBassoonName(lower)) return false
         val sorted = pitches.sorted()
         return sorted[sorted.size / 2] < BASS_BELOW
     }

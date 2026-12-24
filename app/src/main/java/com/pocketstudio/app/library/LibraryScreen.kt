@@ -212,9 +212,14 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 val current = androidx.compose.runtime.remember(shelves, mine, ui.current) {
                     ui.current?.let { now ->
                         // A sound's name as stored on the pad (the kit's are already in the language shown).
-                        (shelves.flatMap { it.all } + mine.map { SoundOption(SoundRef.Mine(it.id), it.name) }).firstOrNull { o ->
+                        val sounds = shelves.flatMap { it.all }
+                        (sounds + mine.map { SoundOption(SoundRef.Mine(it.id), it.name) }).firstOrNull { o ->
                             o.name.substringBefore(" · ") == now || o.name == now
                         }?.ref
+                            // C18T-N9, V1-150: a sound of the app's says its name in the interface's language on the pad.
+                            ?: com.pocketstudio.model.DefaultNames.shownSample(now).let { said ->
+                                sounds.firstOrNull { o -> soundShown(o.name.substringBefore(" · ")) == said }?.ref
+                            }
                     }
                 }
                 NeonCard(modifier = Modifier.testTag("library_sounds")) {
@@ -243,7 +248,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                         ),
                         ShelfBrowserActions(
                             preview = { actions.preview(it.ref) },
-                            choose = { actions.use(it) },
+                            choose = { actions.use(it.asPlaced()) },
                             toggleFavorite = { actions.toggleFavorite(it.ref) },
                         ),
                     )
@@ -277,6 +282,14 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
         }
     }
 }
+
+/**
+ * C18T-N9, V1-150: the sound as « Poser » hands it over: one of the app's keeps where it comes from in its name (the pad
+ * then says it in the interface's language, as its tile does); one of the user's keeps its own name.
+ */
+internal fun SoundOption.asPlaced(): SoundOption =
+    if (ref is SoundRef.Mine) this
+    else copy(name = com.pocketstudio.model.DefaultNames.ofLibrary(name.substringBefore(" · ")) + name.substring(name.substringBefore(" · ").length))
 
 /**
  * Audit ultra round 1, n° 11: « funk » found nothing while the « Disco / funk » pack was one download

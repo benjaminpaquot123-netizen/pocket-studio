@@ -47,6 +47,7 @@ Sur 6dc139c4a :
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts ; langues rouges (ci-dessus).
 - Appli, `*C18t22*` et les anciens tests des fonctions touchées (ligne « tests: ») : 486 tests, 0 rouge.
 - `scripts/bench/selftest.sh` : son résultat est dans la relecture.
+- Des cinq tests ajoutés après la relecture, deux étaient rouges avant la correction (`theSoundOfAPassageOnlyAVersionNamesIsKept`, `anOldVersionOfTheSameMusicIsNotKeptTwice`) ; les trois autres étaient verts d'emblée : couverture en plus, pas une preuve.
 - Aucun écran touché : pas de capture. Pad Live n'est pas touché : les classes CaptureMatrix n'ont pas été jouées.
 
 ## Pas vérifié

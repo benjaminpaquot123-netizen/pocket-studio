@@ -93,7 +93,7 @@ class C18t22VersionModelTest {
         assertEquals(true, "a.wav" in emptied.everySoundFile())
     }
 
-    /** Written then read again, a version still puts its passages and its voice back. */
+    /** Written then read again, a version still puts its passages back. */
     @Test
     fun aVersionReadAgainStillKnowsItsBricks() {
         val p = remixed(passage(0, "a.wav")).kept()
@@ -103,7 +103,7 @@ class C18t22VersionModelTest {
 
     private fun SongVersion.asBefore() = copy(passages = null, passagesOf = null, clipBricks = null, pads = null, effects = null)
 
-    /** A version saved before it knew them: today's passages follow their brick, and its file is read. */
+    /** A version saved before it knew them: its file is read, and today's passages stay. */
     @Test
     fun anOldVersionLeavesTodaysPassagesOnTheirBricks() {
         val kept = remixed(passage(0, "a.wav")).kept()

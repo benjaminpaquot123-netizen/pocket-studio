@@ -1,8 +1,0 @@
-{
-  "Stockage plein : libère %d Mo pour le modèle, puis relance.": "Penyimpanan penuh: kosongkan %d MB untuk model, lalu coba lagi.",
-  "le serveur ne répond pas comme prévu": "server tidak menjawab seperti seharusnya",
-  "Échec du téléchargement : %s. Vérifie ta connexion internet, puis relance.": "Unduhan gagal: %s. Periksa koneksi internetmu, lalu coba lagi.",
-  "Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.": "Lagu-lagumu rusak dan tidak bisa dibuka lagi: lagu ini tidak bisa masuk ke sana.",
-  "Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller.": "Lagu ini rusak dan tidak bisa dibuka lagi: lagumu tidak bisa masuk ke sini.",
-  "« %s » est prête : touche pour l'ouvrir.": "“%s” sudah siap: sentuh untuk membukanya."
-}

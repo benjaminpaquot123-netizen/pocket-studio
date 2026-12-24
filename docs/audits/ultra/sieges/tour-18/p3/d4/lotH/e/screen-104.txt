@@ -1,0 +1,41 @@
+Écran 104 (588x1278)
+texte « Ce qui joue » @ 147,60
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+bouton « Tout le morceau » [coupé] @ 158,114
+bouton « A · Intro » [coupé, sélectionné] @ 338,114
+bouton « B · Groove » @ 128,174
+bouton « C · Drop » @ 280,174
+bouton « D · Break » @ 425,174
+bouton « E · Intro 2 » @ 124,252
+bouton « F · Intro 3 » @ 278,252
+bouton « G · Montée » @ 440,252
+bouton « H · Montée 2 » @ 140,330
+bouton « I · Drop 2 » @ 308,330
+bouton « J · Drop 3 » @ 460,330
+bouton « K · Drop 4 » @ 126,408
+bouton « L · Fin » @ 265,408
+texte « Batterie » @ 261,477
+texte « 1 courbe » @ 495,477
+image (courbe) @ 81,582
+texte « Bouge : Volume » @ 197,528
+texte « Plus fort ou moins fort : fondus, entrées, coupures. Sur tout le morceau. Entendue seulement quand tout le morceau joue. Reste à 80 %. Sur 32 mesures. » @ 313,600
+image (étincelles) @ 81,723
+texte « Effets et envois » @ 195,696
+bouton « Modifier » @ 451,723
+texte « Compresseur · Saturation · Écrêteur doux » @ 233,741
+texte « Acid 303 » @ 303,810
+image (étincelles) @ 81,902
+texte « Effets et envois » @ 195,861
+texte « Écho ping-pong · EQ paramétrique · Élargisseur · saleté 40 % · écho 20 % » @ 233,919
+bouton « Modifier » @ 451,902
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+texte « Souffle montant » @ 254,1002
+texte « 2 courbes » @ 488,1002
+image (courbe) @ 81,1107
+texte « Bouge : Filtre Coupure » @ 236,1053
+texte « Ouvre (brillant) ou ferme (sourd) le son : le balayage de filtre. Sur tout le morceau. Entendue seulement quand tout le morceau joue. Reste à 0 %. Sur 32 mesures. » [coupé] @ 313,1102
+texte « Fermer » @ 482,1206

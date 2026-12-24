@@ -1,0 +1,7 @@
+Écran 93 (1200x540)
+texte « 曲をシェア · マイソング-曲-20261224-061515.m4a » @ 600,91
+bouton « WhatsApp » @ 600,160
+bouton « Messages » @ 600,232
+bouton « Gmail » @ 600,304
+bouton « Drive » @ 600,376
+bouton « Files » @ 600,448

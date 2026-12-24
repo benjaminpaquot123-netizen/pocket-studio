@@ -1,0 +1,70 @@
+Écran 4 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ▶ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 571,114
+icône « Teil: A » ▾ @ 67,180
+bouton « Kick » @ 87,276
+bouton « Kick 2 » @ 235,276
+bouton « Snare » @ 382,276
+bouton « Snare 2 » @ 529,276
+bouton « Clap » @ 87,366
+bouton « Hi-Hat » @ 235,366
+bouton « Offene Hi-Hat » @ 382,366
+bouton « Tiefes Tom » @ 529,366
+bouton « Mittleres Tom » @ 87,456
+bouton « Hohes Tom » @ 235,456
+bouton « Rim » @ 382,456
+bouton « Cowbell » @ 529,456
+bouton « Becken » @ 87,546
+bouton « Shaker » @ 235,546
+bouton « Conga » @ 382,546
+bouton « Zap » @ 529,546
+bouton « Kit: Klassisch » ▾ @ 127,636
+texte « Pads klingen, Kästchen behalten die Schläge. Lang drücken: Sound ändern. » @ 423,636
+bouton ● «  Meine Pads aufnehmen » @ 205,726
+icône (chronomètre) «  1 » @ 448,726
+icône (horloge et flèche) @ 551,726
+titre « STEPS: CLAP » @ 155,833
+bouton « ? » @ 246,833
+bouton « Alle Pads » @ 501,834
+bouton « 1 » [état « leer »] @ 73,921
+bouton [état « leer »] @ 141,921
+bouton [état « leer »] @ 208,920
+bouton [état « leer »] @ 275,920
+bouton « 2 » [état « leer »] @ 342,920
+bouton [état « leer »] @ 409,920
+bouton [état « leer »] @ 476,920
+bouton [état « leer »] @ 543,920
+bouton « 3 » [état « leer »] @ 73,1005
+bouton [état « leer »] @ 141,1005
+bouton [état « leer »] @ 208,1004
+bouton [état « leer »] @ 275,1004
+bouton « 4 » [état « leer »] @ 342,1004
+bouton [état « leer »] @ 409,1004
+bouton [état « leer »] @ 476,1004
+bouton [état « leer »] @ 543,1004
+texte « Füllen » @ 70,1092
+texte « alles » @ 138,1090
+texte « 1/2 » @ 214,1090
+texte « 1/4 » @ 289,1090
+texte « Versatz » @ 372,1092
+texte « ⇠ » [désactivé] @ 446,1090
+texte « ⇢ » [désactivé] @ 521,1090
+icône ↶ « Rückgängig » [désactivé] @ 62,1155
+image ↷ @ 172,1145
+bouton ▶ « der Song » @ 274,1155
+texte « 120 Tempo » @ 369,1155
+icône ⋮ « Mehr » @ 465,1155
+icône (boussole) « Guide 5 % » [état « eingeklappt »] @ 558,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » [sélectionné] @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

@@ -1,0 +1,39 @@
+Écran 60 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 13 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « Kick, Clap, Charley fermé, Percussion, Toms, Percussion 2, Basse, Nappe, Mélodie, Impact » [coupé] @ 322,201
+texte « D » @ 63,241
+texte « Break · une pause sans kick, la basse continue » @ 322,261
+texte « Clap, Charley fermé, Percussion, Toms, Percussion 2, Basse, Nappe, Mélodie, Montée de souffle » @ 322,356
+texte « Le morceau : Intro → Groove → Montée → Drop → Break → Montée → Drop → Fin : environ 3 min 10. » @ 294,483
+titre « TON MORCEAU AFRO HOUSE » @ 254,629
+texte « Tempo 122 BPM, avec du swing. » @ 256,679
+texte « Kick (grosse caisse) » @ 263,735
+texte « Kick 4 » @ 507,735
+texte « 1 » @ 105,828
+texte « 2 » @ 231,828
+texte « 3 » @ 357,828
+texte « 4 » @ 483,828
+texte « Percussion » @ 255,879
+texte « Percu 3 » @ 499,879
+texte « 1 » @ 72,952
+texte « 2 » @ 133,952
+texte « 3 » @ 195,952
+texte « 4 » @ 257,952
+texte « 1 » @ 330,952
+texte « 2 » @ 391,952
+texte « 3 » @ 453,952
+texte « 4 » @ 515,952
+texte « Charley fermé (hi-hat) » @ 259,1003
+texte « Shaker » @ 503,1003
+texte « 1 » @ 105,1096
+texte « 2 » @ 231,1096
+texte « 3 » @ 357,1096
+texte « 4 » @ 483,1096
+texte « Clap » [coupé] @ 263,1136
+texte « Clap 7 » [coupé] @ 508,1138
+bouton « Retour » @ 151,1190
+bouton « Créer le morceau » @ 436,1207

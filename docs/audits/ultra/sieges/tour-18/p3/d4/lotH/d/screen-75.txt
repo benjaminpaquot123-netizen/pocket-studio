@@ -1,0 +1,9 @@
+Écran 75 (616x1371)
+texte « Fertig » @ 87,523
+texte « Mein-Song-20261224-061952.m4a, eine Kopie liegt auch in Musik › BenStudio. » @ 308,601
+texte « Dauer: 8 s » @ 83,650
+texte « Pegel: eher leise » @ 112,683
+texte « Keine Übersteuerung. » @ 135,716
+texte « M4A-Datei: leicht, läuft auf jedem Gerät. » @ 219,749
+texte « Meine Dateien ansehen » @ 343,835
+texte « OK » @ 536,835

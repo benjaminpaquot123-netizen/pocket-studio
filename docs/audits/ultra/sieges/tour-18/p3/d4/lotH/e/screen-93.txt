@@ -1,0 +1,57 @@
+Écran 93 (588x1278)
+icône (dossier ouvert) ✓ « Acid techno 2 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  Tempo » @ 83,114
+icône « Intro mesure 20/172 » ▾ @ 269,114
+bouton « ? » @ 543,114
+icône « Partie : A · Intro » ▾ @ 115,180
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 294,237
+bouton « Kick 2 (pad 1) FX » @ 84,330
+bouton « Kick 2 » @ 224,330
+bouton « Caisse » @ 364,330
+bouton « Caisse 2 » @ 504,330
+bouton « Clap FX » @ 84,420
+bouton « Charley G 30 » @ 224,420
+bouton « Charley ouvert D 30 » @ 364,420
+bouton « Tom grave » @ 504,420
+bouton « Tom médium D 45 » @ 84,510
+bouton « Tom aigu » @ 224,510
+bouton « Rim D 50 » @ 364,510
+bouton « Cowbell » @ 504,510
+bouton « Cymbale D 40 » @ 84,600
+bouton « Shaker G 50 » @ 224,600
+bouton « Conga » @ 364,600
+bouton « Zap » @ 504,600
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. G 30, D 45 : le son du pad est placé à gauche ou à droite. FX : le pad a ses propres effets. » @ 391,718
+bouton « Kit : Perso » ▾ @ 109,718
+bouton ● «  Enregistrer mes pads » @ 202,836
+icône (chronomètre) «  1 » @ 441,836
+icône (horloge et flèche) [désactivé] @ 533,836
+titre « PAS : KICK 2 (PAD 1) · INTRO » @ 192,944
+bouton « ? » @ 320,944
+bouton « Tous les pads » @ 450,944
+bouton « 1 » [coupé, allumé, état « coup, force 100 % »] @ 70,1009
+bouton [coupé, état « vide »] @ 133,1009
+bouton [coupé, état « vide »] @ 197,1009
+bouton [coupé, état « vide »] @ 261,1009
+bouton « 2 » [coupé, état « coup, force 99 % »] @ 325,1009
+bouton [coupé, état « vide »] @ 389,1009
+bouton [coupé, état « vide »] @ 453,1009
+bouton [coupé, état « vide »] @ 517,1009
+icône ↶ « Annuler » @ 52,1062
+image ↷ @ 140,1052
+bouton ■ « le morceau » @ 236,1062
+texte « 138 Tempo » @ 337,1062
+icône ⋮ « Plus » @ 431,1062
+icône (boussole) « Guide 27 % » [état « replié »] @ 527,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

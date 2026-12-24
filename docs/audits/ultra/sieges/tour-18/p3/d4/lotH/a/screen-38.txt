@@ -1,0 +1,36 @@
+Écran 38 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 338,42
+bouton « プロ » @ 704,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « C ループ中 小節 1/1 » ▾ @ 251,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,180
+onglet (touches de piano) « サウンド » [sélectionné] @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « ドラム 16パッド » @ 199,180
+onglet « Acid 303 アシッドループ » @ 368,180
+onglet « ボーカル マイク » @ 541,180
+onglet « リミックス 分離 » [sélectionné] @ 700,180
+bouton « シンセ » @ 844,180
+bouton + «  トラック » @ 1003,180
+onglet « オーディオトラック » @ 250,252
+onglet « リミックス » [sélectionné] @ 444,252
+onglet « チューナー » @ 597,252
+onglet « 生成 » @ 741,252
+titre « 曲を分離 » @ 246,351
+bouton « ? » @ 308,351
+texte « デバイスの曲を選んでね。ドラム、ベース、ボーカル、その他に分離します。 数分かかります。画面は消してもOK。 » [coupé] @ 660,396
+bouton (boussole) « ガイド  · どこで聴く？ スマホ、ストリーミング、クラブ？ 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

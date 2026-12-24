@@ -1,0 +1,64 @@
+Écran 38 (588x1278)
+icône (dossier ouvert) ✓ « Mój pierwszy bit Zapisano » @ 147,42
+texte « Pro » @ 321,42
+bouton « A » ▾ @ 396,42
+icône ● @ 471,42
+bouton ■ « ta część » @ 543,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A w pętli takt 1/1 » [désactivé] @ 232,114
+bouton « ? » @ 543,114
+onglet « Perkusja 16 padów » @ 85,183
+onglet « Acid 303 Pętla acid » [sélectionné] @ 243,183
+onglet « Wokal Mikrofon » @ 399,183
+onglet « Remix Rozdziel » [coupé] @ 523,183
+image → @ 577,184
+texte « Część: A » @ 65,243
+bouton « C » [coupé] @ 78,313
+bouton « C# » [coupé] @ 113,284
+bouton « D » [coupé] @ 150,313
+bouton « D# » [coupé] @ 185,284
+bouton « E » [coupé] @ 222,313
+bouton « F » [coupé] @ 294,313
+bouton « F# » [coupé] @ 329,284
+bouton « G » [coupé] @ 366,313
+bouton « G# » [coupé] @ 401,284
+bouton « A » [coupé] @ 438,313
+bouton « A# » [coupé] @ 473,284
+bouton « B » [coupé] @ 510,313
+bouton « Nuta » [sélectionné] @ 91,413
+bouton « Akcent » @ 209,413
+bouton « Slide » @ 329,413
+icône − @ 424,497
+icône + @ 510,497
+texte « Oktawa (Down ↓ / Up ↑) » @ 215,497
+texte « 0 » @ 467,497
+icône − @ 423,581
+icône + @ 510,581
+texte « Nuta podstawowa » @ 214,581
+texte « C » @ 466,581
+bouton ● «  Nagraj ruchy gałek » @ 188,698
+icône (chronomètre) «  1 » @ 413,698
+icône (horloge et flèche) [désactivé] @ 519,698
+bouton « Panel » [sélectionné] @ 358,815
+bouton « Suwaki » @ 483,815
+titre « DŹWIĘK » @ 169,815
+bouton « ? » @ 192,815
+icône ← @ 78,899
+texte « Klasyki » @ 330,899
+bouton « Podstawowy acid Piła » (vagues) (dents de scie) [coupé, sélectionné] @ 294,950
+bouton (boussole) « Przewodnik  · Dodaj melodię 23 % » ⌃ [état « zwinięte »] @ 294,990
+icône (dossier ouvert) « Utwory » @ 48,1062
+icône ↶ « Cofnij » @ 146,1062
+icône ↷ « Ponów » [désactivé] @ 237,1062
+bouton ■ « utwór » @ 329,1062
+texte « 120 Tempo » @ 426,1062
+icône (trois points reliés) « Udostępnij » @ 528,1062
+onglet (ligne brisée et points) « Struktura » @ 54,1158
+onglet (touches de piano) « Dźwięki » [sélectionné] @ 174,1158
+onglet (curseurs) « Miks » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Więcej » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

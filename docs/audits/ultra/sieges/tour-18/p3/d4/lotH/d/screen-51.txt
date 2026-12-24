@@ -1,0 +1,45 @@
+Écran 51 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 1/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+bouton « Synth » ⋮ @ 84,186
+icône ♪ « Sound » @ 229,186
+bouton + «  Spur » @ 379,186
+icône « Teil: A » ▾ @ 67,264
+dessin « G#4 » [coupé] @ 69,303
+dessin « G4 » @ 69,322
+dessin « F#4 » @ 69,352
+dessin « F4 » @ 69,382
+dessin « E4 » @ 69,412
+dessin « D#4 » @ 69,442
+dessin « D4 » @ 69,472
+dessin « C#4 » @ 69,502
+texte « C4 » @ 69,532
+dessin « H3 » @ 69,562
+dessin « A#3 » @ 69,592
+dessin « Notenraster: 1 Note » [coupé] @ 335,453
+texte « Velocity » @ 69,628
+texte « Kästchen antippen: Note hinzufügen. Note antippen: entfernen. Lang drücken: ihr Menü (kopieren, löschen…). Ziehen: verschieben, am Ende: verlängern. Zahlen oben: ein ganzer Takt. Untere Leiste: ziehen, um die Velocity einzustellen. » @ 308,776
+titre « NOTEN IMPORTIEREN » @ 176,925
+texte « Sing, pfeif oder spiel eine Melodie (oder wähl eine Aufnahme oder eine MIDI-Datei): Ihre Noten ersetzen die der Piano Roll. Rückgängig holt sie zurück. » @ 308,995
+bouton (micro) «   Mikro » @ 172,1084
+bouton (feuille et flèche) «   Ein Sound » @ 444,1084
+icône ↶ « Rückgängig » @ 59,1155
+image ↷ @ 165,1145
+bouton ■ « der Song » @ 265,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 23 % » [état « eingeklappt »] @ 554,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

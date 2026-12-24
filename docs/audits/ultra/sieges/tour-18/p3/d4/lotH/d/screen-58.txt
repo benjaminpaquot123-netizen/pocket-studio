@@ -1,0 +1,12 @@
+Écran 58 (616x1371)
+texte « Die Bereiche » @ 131,325
+texte « Unten am Bildschirm, oder links, wenn das Gerät quer liegt: » @ 308,400
+texte « Mein Song: die Teile des Songs der Reihe nach; tippe auf einen, um ihn zu öffnen. » @ 308,490
+texte « Rhythmus: die Drums, Kästchen für Kästchen. » @ 290,562
+texte « Tastatur: Spiel und nimm deine Melodie auf, immer in der Tonleiter. » @ 308,634
+texte « Mix, um die Lautstärke jeder Spur einzustellen. » @ 296,706
+texte « Teilen: den Song prüfen und dann als Datei oder Video teilen. » @ 308,778
+texte « ⋮ direkt über den Tabs (ganz oben im Querformat): deine Songs, Live, Remix, die Einstellungen und die Hilfe. » @ 308,886
+texte « Überspringen » @ 118,1030
+texte « Zurück » @ 392,1030
+bouton « Weiter » @ 516,1030

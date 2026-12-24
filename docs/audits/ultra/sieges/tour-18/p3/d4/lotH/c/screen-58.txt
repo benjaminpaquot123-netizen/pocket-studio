@@ -1,0 +1,4 @@
+Écran 58 (588x1278)
+texte « Copiar a nota » @ 425,800
+texte « Duplicar » @ 425,872
+texte « Apagar a nota » @ 425,944

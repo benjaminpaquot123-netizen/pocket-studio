@@ -1,0 +1,32 @@
+Écran 43 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 9 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » [coupé] @ 294,226
+texte « 1 » @ 72,308
+texte « 2 » @ 133,308
+texte « 3 » @ 195,308
+texte « 4 » @ 257,308
+texte « 1 » @ 330,308
+texte « 2 » @ 391,308
+texte « 3 » @ 453,308
+texte « 4 » @ 515,308
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,372
+texte « Joue dans toutes les parties » @ 236,440
+titre « CHOISIS LE SON » @ 124,563
+bouton ▶ «   Avec le rythme » @ 382,563
+icône ← @ 78,647
+texte « Sons intégrés » @ 330,647
+bouton (disque) « Tom aigu » @ 294,743
+icône ☆ @ 498,743
+bouton (disque) « Tom médium » [sélectionné] @ 294,851
+icône ☆ @ 498,851
+bouton (disque) « Tom grave » @ 294,959
+icône ☆ @ 498,959
+texte « Touche un son pour l'écouter et le choisir ; « Avec le rythme » le fait entendre avec les lignes déjà choisies. » @ 294,1073
+texte « Pack Afro house : 100 sons sur l'appareil. » [coupé] @ 204,1175
+texte « Supprimer » [coupé] @ 480,1177
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

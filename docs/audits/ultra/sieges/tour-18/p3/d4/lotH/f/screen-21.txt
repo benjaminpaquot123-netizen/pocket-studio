@@ -1,0 +1,28 @@
+Écran 21 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 4 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « PERCUSSION » @ 255,388
+bouton [allumé] @ 507,388
+texte « Utiliser cette ligne » @ 294,456
+texte « Des petits coups (rim, cloche, conga, shaker) glissés entre les autres : ils donnent du caractère. » @ 294,558
+texte « En Afro house : les congas en « un-deux-trois, un-deux-trois, un-deux » : c'est ce qui fait chalouper. » @ 294,721
+texte « 1 » @ 72,853
+texte « 2 » @ 133,853
+texte « 3 » @ 195,853
+texte « 4 » @ 257,853
+texte « 1 » @ 330,853
+texte « 2 » @ 391,853
+texte « 3 » @ 453,853
+texte « 4 » @ 515,853
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,917
+texte « Joue dans toutes les parties » @ 236,985
+titre « CHOISIS LE SON » @ 124,1108
+bouton ▶ «   Avec le rythme » @ 382,1108
+icône ← [coupé] @ 78,1172
+texte « Sons intégrés » [coupé] @ 330,1175
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

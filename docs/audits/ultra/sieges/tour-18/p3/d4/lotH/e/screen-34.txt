@@ -1,0 +1,28 @@
+Écran 34 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 5 sur 8 · Acid techno » @ 146,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « CLAP » @ 148,342
+bouton [allumé] @ 496,342
+texte « Utiliser cette ligne » @ 356,342
+texte « Un battement de mains : il renforce ou remplace la caisse claire, très courant en house et en trap. » @ 294,444
+texte « En Acid techno : le clap sur les temps 2 et 4, et rien d'autre : toute la place reste à la ligne acide. » @ 294,540
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 294,609
+texte « 1 » @ 105,702
+texte « 2 » @ 231,702
+texte « 3 » @ 357,702
+texte « 4 » @ 483,702
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,753
+texte « Joue dans Groove et Drop » @ 179,807
+bouton ▶ «   Avec le rythme » @ 410,924
+titre « CHOISIS LE SON » @ 158,924
+icône ← @ 78,1008
+texte « Sons intégrés » @ 330,1008
+bouton (main) « Clap » [sélectionné] @ 294,1104
+icône ☆ @ 498,1104
+texte « Touche un son pour l'écouter et le choisir ; « Avec le rythme » le fait entendre avec les lignes déjà choisies. » [coupé] @ 294,1173
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

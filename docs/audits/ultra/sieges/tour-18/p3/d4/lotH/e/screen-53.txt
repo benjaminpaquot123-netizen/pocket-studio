@@ -1,0 +1,37 @@
+Écran 53 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 8 sur 12 · Acid techno » @ 150,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « LIGNE ACIDE (ACID 303) » @ 190,324
+texte « La ligne qui couine et qui gronde, jouée par l'Acid 303 : c'est la star du style. Elle est déjà écrite pour toi : change-la comme tu veux. » @ 294,426
+texte « Utiliser la ligne acide » @ 255,546
+bouton [allumé] @ 507,546
+texte « Joue dans toutes les parties » @ 188,609
+bouton ▶ «   Avec le rythme » @ 410,726
+titre « LES NOTES » @ 158,726
+bouton « 1 mesure » [sélectionné] @ 209,810
+bouton « 2 mesures » @ 366,810
+texte « Longueur » @ 86,810
+bouton « La » @ 70,898
+bouton « La ⌒ » @ 133,898
+bouton « La ↑ » @ 197,899
+bouton « – » @ 261,899
+bouton « La » @ 325,899
+bouton « La ↑ » @ 389,899
+bouton « – » @ 453,899
+bouton « Do » @ 517,899
+bouton « La » @ 70,993
+bouton « – » @ 133,993
+bouton « La ↑ » @ 197,994
+bouton « La ⌒ » @ 261,994
+bouton « Sol » @ 325,994
+bouton « – » @ 389,994
+bouton « La ↑⌒ » @ 453,994
+bouton « Mi » @ 517,994
+texte « Touche un pas : la note suivante de la gamme (après la plus haute, un silence –). Appui long : accent (couleur pleine), puis slide ⌒, puis les deux. » @ 294,1088
+bouton (étincelles) «   Génère-moi une ligne » [coupé] @ 294,1164
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

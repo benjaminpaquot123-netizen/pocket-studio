@@ -1,0 +1,24 @@
+Écran 59 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 13 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+titre « QUATRE BRIQUES » @ 202,250
+bouton « ? » @ 339,250
+texte « Comme un vrai morceau de club : les sons s'empilent, puis le Break fait une pause sans kick avant le dernier Drop. » @ 294,367
+texte « A » @ 63,482
+texte « Intro · la batterie pour démarrer » @ 310,481
+texte « Kick, Charley fermé, Percussion, Toms, Percussion 2 » @ 322,538
+texte « B » @ 63,607
+texte « Groove · le groove, avec la basse » @ 320,606
+texte « Kick, Clap, Charley fermé, Percussion, Toms, Percussion 2, Basse, Montée de souffle » @ 322,681
+texte « C » @ 63,768
+texte « Drop · tout le monde joue » @ 268,767
+texte « Kick, Clap, Charley fermé, Percussion, Toms, Percussion 2, Basse, Nappe, Mélodie, Impact » @ 322,842
+texte « D » @ 63,929
+texte « Break · une pause sans kick, la basse continue » @ 322,949
+texte « Clap, Charley fermé, Percussion, Toms, Percussion 2, Basse, Nappe, Mélodie, Montée de souffle » @ 322,1044
+texte « Le morceau : Intro → Groove → Montée → Drop → Break → Montée → Drop → Fin : environ 3 min 10. » [coupé] @ 294,1129
+bouton « Retour » @ 151,1190
+bouton « Créer le morceau » @ 436,1207

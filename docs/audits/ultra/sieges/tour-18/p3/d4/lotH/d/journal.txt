@@ -1,0 +1,703 @@
+#0 SIEGE lang=de device=phone411 font=100 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=350.8 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 92c55aa862 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 308 996
+#1 DOIGT welcome_empty « Bei null anfangen »
+#2 ROUTE mode_step | MODE simple | EMPREINTE eac30e2570 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 690
+#2 DOIGT mode_card_simple « Einfach »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b51bff7d9e | project=p-d2235e4e no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 87 366
+#3 DOIGT pad_4 « Clap »
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a503148ee5 | project=p-d2235e4e no tuto
+#4 SON Son : le pad « Clap » sonne.
+#4 > touche 127 636
+#4 DOIGT kit_chip « Kit: Klassisch »
+#5 ROUTE dialogue:kit_sheet | MODE simple | EMPREINTE 741d251029 | project=p-d2235e4e no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Drum-Kit » over the touchable « Bereich schließen » (97 x 28 dp)
+#5 LAYOUT OVERLAP « Tippe auf ein Kit: Es ersetzt die Sounds der 16 Pads. Rückgängig holt sie zurück. » over the touchable « Bereich schließen » (245 x 36 dp)
+#5 LAYOUT OVERLAP « Schließen » over the touchable « Bereich schließen » (69 x 20 dp)
+#5 LAYOUT OVERLAP « In der App » over the touchable « Bereich schließen » (69 x 20 dp)
+#5 LAYOUT OVERLAP « Studio » over the touchable « Bereich schließen » (43 x 20 dp)
+#5 LAYOUT OVERLAP « Klassisch » over the touchable « Bereich schließen » (67 x 20 dp)
+#5 LAYOUT OVERLAP « Trap (808) » over the touchable « Bereich schließen » (72 x 20 dp)
+#5 LAYOUT OVERLAP « Drill (808) » over the touchable « Bereich schließen » (67 x 20 dp)
+#5 LAYOUT OVERLAP « Drum & Bass » over the touchable « Bereich schließen » (86 x 20 dp)
+#5 LAYOUT OVERLAP « Mehr Kits: Lade Packs in der Sound-Bibliothek herunter oder die Instrumenten-Bank unter Sounds › eine Spur › Instrumente. » over the touchable « Bereich schließen » (376 x 36 dp)
+#5 > touche 163 1032
+#5 DOIGT kit_choice_builtin:3 « Studio »
+#6 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 23abfe2017 | project=p-d2235e4e no tuto
+#6 SON Son : le pad « Kick » sonne.
+#6 LAYOUT OVERLAP « Mein Projekt 1 » over « Erledigt: Kit Studio auf den 16 Pads » (108 x 19 dp)
+#6 LAYOUT OVERLAP « Gespeichert » over « Erledigt: Kit Studio auf den 16 Pads » (76 x 18 dp)
+#6 LAYOUT OVERLAP « Einfach » over « Erledigt: Kit Studio auf den 16 Pads » (8 x 20 dp)
+#6 LAYOUT OVERLAP « Mein Projekt 1 » over the touchable « Schließen » (110 x 19 dp)
+#6 LAYOUT OVERLAP « Gespeichert » over the touchable « Schließen » (76 x 18 dp)
+#6 LAYOUT OVERLAP « Einfach » over the touchable « Schließen » (52 x 20 dp)
+#6 LAYOUT OVERLAP « dieser Teil » over the touchable « Schließen » (44 x 13 dp)
+#6 LAYOUT OVERLAP « Erledigt: Kit Studio auf den 16 Pads » over the touchable « Modus Einfach. Tippen, um den Modus zu w » (18 x 40 dp)
+#6 LAYOUT OVERLAP « Rückgängig » over the touchable « Modus Einfach. Tippen, um den Modus zu w » (4 x 20 dp)
+#6 LAYOUT OVERLAP « Rückgängig » over the touchable « Diesen Teil abspielen Diesen Teil abspie » (29 x 20 dp)
+#6 LAYOUT CONTRAST « Einfach » 2.34:1 (needs 3.0:1, 14 sp)
+#6 LAYOUT LABEL « done_bar » touchable without text nor description
+#6 > touche 342 908
+#6 DOIGT step_4 « Clap, Step 5 »
+#7 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE e4f6f540e3 | project=p-d2235e4e no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 342 992
+#7 DOIGT step_12 « Clap, Step 13 »
+#8 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 0ece32d5f8 | project=p-d2235e4e no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 87 276
+#8 DOIGT pad_0 « Kick »
+#9 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 224fa32f3a | project=p-d2235e4e no tuto
+#9 SON Son : le pad « Kick » sonne.
+#9 > touche 289 1080
+#9 DOIGT fill_4 « 1/4 »
+#10 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cc2545436e | project=p-d2235e4e no tuto
+#10 SON Son : rien ne joue.
+#10 > appui-long 342 908
+#10 DOIGT step_4 « Kick, Step 5 »
+#11 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE af2d8921d6 | project=p-d2235e4e no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 316 432
+#11 DOIGT roll_force_5 « Mittel »
+#12 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 1973c69cb4 | project=p-d2235e4e no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 562 354
+#12 DOIGT roll_close
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cc2545436e | project=p-d2235e4e no tuto
+#13 SON Son : rien ne joue.
+#13 > appui-long 73 993
+#13 DOIGT step_8 « Kick, Step 9 »
+#14 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE c0aa175125 | project=p-d2235e4e no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 278 516
+#14 DOIGT roll_force_5 « Mittel »
+#15 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 84a33f3a8d | project=p-d2235e4e no tuto
+#15 SON Son : rien ne joue.
+#15 > retour
+#15 RETOUR
+#16 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cc2545436e | project=p-d2235e4e no tuto
+#16 SON Son : rien ne joue.
+#16 > appui-long 342 992
+#16 DOIGT step_12 « Kick, Step 13 »
+#17 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE fee6d175c9 | project=p-d2235e4e no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 316 516
+#17 DOIGT roll_force_5 « Mittel »
+#18 ROUTE dialogue:roll_menu | MODE simple | EMPREINTE 39fa9ca378 | project=p-d2235e4e no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 562 438
+#18 DOIGT roll_close
+#19 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cc2545436e | project=p-d2235e4e no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 235 366
+#19 DOIGT pad_5 « Hi-Hat »
+#20 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7df2620cc1 | project=p-d2235e4e no tuto
+#20 SON Son : le pad « Hi-Hat » sonne.
+#20 > touche 208 908
+#20 DOIGT step_2 « Hi-Hat, Step 3 »
+#21 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 2e5dca4384 | project=p-d2235e4e no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 476 908
+#21 DOIGT step_6 « Hi-Hat, Step 7 »
+#22 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d54d0318ce | project=p-d2235e4e no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 208 992
+#22 DOIGT step_10 « Hi-Hat, Step 11 »
+#23 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1b3e6b3d06 | project=p-d2235e4e no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 476 992
+#23 DOIGT step_14 « Hi-Hat, Step 15 »
+#24 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cff4194f53 | project=p-d2235e4e no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 543 992
+#24 DOIGT step_15 « Hi-Hat, Step 16 »
+#25 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f6e714b57f | project=p-d2235e4e no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 543 992
+#25 DOIGT step_15 « Hi-Hat, Step 16 »
+#26 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE cff4194f53 | project=p-d2235e4e no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 568 42
+#26 DOIGT top_play « Diesen Teil abspielen »
+#27 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 3250b51470 | project=p-d2235e4e no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 448 714
+#27 DOIGT record_count_in « Einzähler: 1 Takt »
+#28 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 74983aadef | project=p-d2235e4e no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > glisse 300 1050 300 550
+#28 DOIGT fill_4 « 1/4 »
+#29 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7a2ca62d6f | project=p-d2235e4e no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT CONTRAST «  Meine Pads aufnehmen » 2.77:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST «  2 » 2.46:1 (needs 4.5:1, 14 sp)
+#29 > touche 265 841
+#29 DOIGT drum_bars_2 « 2 »
+#30 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 814ba10d9c | project=p-d2235e4e no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 543 669
+#30 DOIGT step_31 « Hi-Hat, Step 16 »
+#31 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 4587a9b97a | project=p-d2235e4e no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 59 1155
+#31 DOIGT thumb_undo « Rückgängig »
+#32 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8cc2d2e968 | project=p-d2235e4e no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 336 418
+#32 DOIGT drum_page_1 « 2 »
+#33 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a495086a88 | project=p-d2235e4e no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 543 669
+#33 DOIGT step_31 « Hi-Hat, Step 16 »
+#34 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 879fc7d36b | project=p-d2235e4e no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 501 334
+#34 DOIGT all_pads « Alle Pads »
+#35 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 0c3bb943ba | project=p-d2235e4e no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 LAYOUT CUT « Offene Hi-Hat » ellipsized (« … »)
+#35 LAYOUT CUT « Tiefes Tom » ellipsized (« … »)
+#35 LAYOUT CUT « Mittleres Tom » ellipsized (« … »)
+#35 LAYOUT TARGET « Kick, Step 1 Schlag, Stärke 100 % » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 5 Schlag, Stärke 50 % » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 9 Schlag, Stärke 50 % » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 13 Schlag, Stärke 50 % » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Kick 2, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Snare 2, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 5 Schlag, Stärke 100 % » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 13 Schlag, Stärke 100 % » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Clap, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 3 Schlag, Stärke 100 % » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 7 Schlag, Stärke 100 % » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 11 Schlag, Stärke 100 % » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 15 Schlag, Stärke 100 % » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hi-Hat, Step 16 Schlag, Stärke 100 % » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Offene Hi-Hat, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Tiefes Tom, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Mittleres Tom, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Hohes Tom, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Rim, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Cowbell, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Becken, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Shaker, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Conga, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 1 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 2 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 3 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 4 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 5 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 6 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 7 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 8 leer » 15 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 9 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 10 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 11 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 12 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 13 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 14 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 15 leer » 16 x 22 dp (touch 48 x 48)
+#35 LAYOUT TARGET « Zap, Step 16 leer » 16 x 22 dp (touch 48 x 48)
+#35 > touche 501 334
+#35 DOIGT all_pads « Alle Pads »
+#36 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 879fc7d36b | project=p-d2235e4e no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > glisse 308 1050 308 400
+#36 DOIGT rien
+#37 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7d8c3312ec | project=p-d2235e4e no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 308 681
+#37 DOIGT pad_settings «  Pad-Einstellungen »
+#38 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 078b810e6a | project=p-d2235e4e no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 LAYOUT OVERLAP « Pad 6 · Hi-Hat » over the touchable « Bereich schließen » (145 x 28 dp)
+#38 LAYOUT OVERLAP « Allein anhören » over the touchable « Bereich schließen » (102 x 20 dp)
+#38 LAYOUT OVERLAP « Sound » over the touchable « Bereich schließen » (44 x 20 dp)
+#38 LAYOUT OVERLAP « Hi-Hat » over the touchable « Bereich schließen » (45 x 20 dp)
+#38 LAYOUT OVERLAP « Shaker » over the touchable « Bereich schließen » (48 x 20 dp)
+#38 LAYOUT OVERLAP « Alle Sounds… » over the touchable « Bereich schließen » (97 x 20 dp)
+#38 LAYOUT OVERLAP « Pad-Lautstärke » over the touchable « Bereich schließen » (102 x 20 dp)
+#38 LAYOUT OVERLAP « 80 % » over the touchable « Bereich schließen » (37 x 17 dp)
+#38 LAYOUT OVERLAP « Pad-Panorama » over the touchable « Bereich schließen » (99 x 20 dp)
+#38 LAYOUT OVERLAP « Mitte » over the touchable « Bereich schließen » (34 x 17 dp)
+#38 LAYOUT OVERLAP « Dieses Pad stumm » over the touchable « Bereich schließen » (127 x 20 dp)
+#38 > touche 144 1299
+#38 DOIGT pad_mute « Dieses Pad stumm »
+#39 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 24643c0a24 | project=p-d2235e4e no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT OVERLAP « Pad stumm: Tippen, um es zu hören » over the touchable « Bereich schließen » (245 x 20 dp)
+#39 > touche 233 1299
+#39 DOIGT pad_mute « Pad stumm: Tippen, um es zu hören »
+#40 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 078b810e6a | project=p-d2235e4e no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 144 708
+#40 DOIGT pad_alone « „Hi-Hat“ allein anhören, in Schleife »
+#41 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 649e983a3f | project=p-d2235e4e no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 LAYOUT OVERLAP « Stoppen » over the touchable « Bereich schließen » (58 x 20 dp)
+#41 LAYOUT OVERLAP « Läuft in Schleife, ganz allein: Ändere den Klang zum Vergleichen. » over the touchable « Bereich schließen » (316 x 36 dp)
+#41 > touche 112 639
+#41 DOIGT pad_alone « Stoppen »
+#42 ROUTE dialogue:pad_sheet | MODE simple | EMPREINTE 078b810e6a | project=p-d2235e4e no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 503 621
+#42 DOIGT pad_sheet_close « Schließen »
+#43 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 7d8c3312ec | project=p-d2235e4e no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 433 1251
+#43 DOIGT tab_simple_Mix « Mix »
+#44 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a8d8727ea3 | project=p-d2235e4e no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 490 993
+#44 DOIGT scroll_hint « ↓ Weiter unten »
+#45 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 4448c58700 | project=p-d2235e4e no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 LAYOUT CONTRAST « ? » 3.68:1 (needs 4.5:1, 12 sp)
+#45 LAYOUT CONTRAST « ? » 3.64:1 (needs 4.5:1, 12 sp)
+#45 > touche 307 1251
+#45 DOIGT tab_simple_Clavier « Tastatur »
+#46 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2555e2af50 | project=p-d2235e4e no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT TARGET « C 4 C Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « D 4 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « E 4 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « F 4 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « G 4 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « A 4 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « H 4 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « C 5 C Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « D 5 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « E 5 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « F 5 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « G 5 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « A 5 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « H 5 Spielen » 23 x 150 dp (touch 48 x 150)
+#46 LAYOUT TARGET « C# 4 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « D# 4 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « F# 4 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « G# 4 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « A# 4 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « C# 5 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « D# 5 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « F# 5 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « G# 5 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 LAYOUT TARGET « A# 5 Spielen » 16 x 91 dp (touch 48 x 91)
+#46 > touche 216 354
+#46 DOIGT mode_notes « Noten »
+#47 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f1cfb67ec7 | project=p-d2235e4e no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 LAYOUT CONTRAST « 1/8 » 4.40:1 (needs 4.5:1, 14 sp)
+#47 LAYOUT TARGET « E5 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « D#5 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « D5 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « C#5 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « C5 C5 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « H4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « A#4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « A4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « G#4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « G4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « F#4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « F4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « E4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « D#4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « D4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « C#4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 LAYOUT TARGET « C4 C4 Spielen » 36 x 20 dp (touch 48 x 48)
+#47 > touche 200 885
+#47 DOIGT rien
+#48 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7d3253e8e4 | project=p-d2235e4e no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > appui-long 200 885
+#48 DOIGT rien
+#49 ROUTE dialogue:roll_note_menu | MODE simple | EMPREINTE 17969b9d81 | project=p-d2235e4e no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > retour
+#49 RETOUR
+#50 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a74e3231ac | project=p-d2235e4e no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > glisse 592 1050 592 400
+#50 DOIGT rien
+#51 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 42f688fdf9 | project=p-d2235e4e no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 LAYOUT TARGET « H3 Spielen » 36 x 20 dp (touch 48 x 48)
+#51 LAYOUT TARGET « A#3 Spielen » 36 x 20 dp (touch 48 x 48)
+#51 > touche 571 114
+#51 DOIGT help_labels_button « Bildschirm beschriften »
+#51 AIDE help_labels_button
+#52 ROUTE help_labels | MODE simple | EMPREINTE 6108a546a6 | project=p-d2235e4e no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT OVERLAP « Tempo » over « Lautstärken » (8 x 10 dp)
+#52 LAYOUT OVERLAP « Meine Projekte » over the touchable « Modus Einfach. Tippen, um den Modus zu w » (44 x 30 dp)
+#52 LAYOUT OVERLAP « Tempo » over the touchable « Ab einem Teil spielen » (35 x 4 dp)
+#52 LAYOUT OVERLAP « Teile und Spuren » over the touchable « Wiederholen » (37 x 35 dp)
+#52 LAYOUT OVERLAP « Rhythmus » over the touchable « Rückgängig » (56 x 13 dp)
+#52 LAYOUT OVERLAP « Spielen, aufnehmen » over the touchable « Stoppen Stoppen » (47 x 13 dp)
+#52 LAYOUT OVERLAP « Spielen, aufnehmen » over the touchable « Tempo: 120 Schläge pro Minute Tempo ände » (64 x 13 dp)
+#52 LAYOUT OVERLAP « Lautstärken » over the touchable « Stoppen Stoppen » (41 x 13 dp)
+#52 LAYOUT OVERLAP « Lautstärken » over the touchable « Tempo: 120 Schläge pro Minute Tempo ände » (24 x 13 dp)
+#52 LAYOUT OVERLAP « Datei oder Video » over the touchable « Mehr Auswahl » (28 x 33 dp)
+#52 LAYOUT OVERLAP « Beschriftungen ausblenden » floats over the touchable « Mikro » (166 x 25 dp)
+#52 LAYOUT OVERLAP « Beschriftungen ausblenden » floats over the touchable « Ein Sound » (26 x 25 dp)
+#52 LAYOUT OVERLAP « 🐞 Bug melden » floats over the touchable « Ein Sound » (132 x 5 dp)
+#52 LAYOUT CONTRAST « Rhythmus » 3.53:1 (needs 4.5:1, 13 sp)
+#52 > touche 203 1046
+#52 DOIGT help_labels_hide « Beschriftungen ausblenden »
+#52 AIDE help_labels_hide
+#53 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 42f688fdf9 | project=p-d2235e4e no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 455 1155
+#53 DOIGT thumb_more « Mehr Auswahl »
+#54 ROUTE plus | MODE simple | EMPREINTE 7e6ee4bb0a | project=p-d2235e4e no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 112 643
+#54 DOIGT tool_Aide « Hilfe »
+#55 ROUTE help_page | MODE simple | EMPREINTE b273f338cc | project=p-d2235e4e no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 308 546
+#55 DOIGT help_guide « Kurztour nochmal ansehen »
+#55 AIDE help_guide
+#56 ROUTE dialogue:guide | MODE simple | EMPREINTE 94cebab348 | project=p-d2235e4e no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « Alles speichert sich selbst, bei jeder Geste. » 2.19:1 (needs 4.5:1, 16 sp)
+#56 > touche 516 823
+#56 DOIGT guide_next « Weiter »
+#57 ROUTE dialogue:guide | MODE simple | EMPREINTE 0f69b8c4e0 | project=p-d2235e4e no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT CONTRAST « ↶ ↷ Rückgängig und wiederholen: Du kannst immer zurück. » 2.43:1 (needs 4.5:1, 16 sp)
+#57 LAYOUT CONTRAST « ● Aufnehmen: Was du spielst (Tastatur, Pads, MIDI-Keyboard), wird im Takt notiert. » 3.41:1 (needs 4.5:1, 16 sp)
+#57 LAYOUT CONTRAST « Überspringen » 1.64:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « Weiter » 1.64:1 (needs 4.5:1, 14 sp)
+#57 > touche 516 976
+#57 DOIGT guide_next « Weiter »
+#58 ROUTE dialogue:guide | MODE simple | EMPREINTE b6a659d1fc | project=p-d2235e4e no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 LAYOUT CONTRAST « Mein Song: die Teile des Songs der Reihe nach; tippe auf einen, um ihn zu öffnen. » 2.43:1 (needs 4.5:1, 16 sp)
+#58 LAYOUT CONTRAST « Rhythmus: die Drums, Kästchen für Kästchen. » 2.43:1 (needs 4.5:1, 16 sp)
+#58 > touche 516 1030
+#58 DOIGT guide_next « Weiter »
+#59 ROUTE dialogue:guide | MODE simple | EMPREINTE a15395a10a | project=p-d2235e4e no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 LAYOUT CONTRAST « Auf einem Regler: nach oben oder unten wischen; zweimal tippen setzt ihn zurück. » 2.43:1 (needs 4.5:1, 16 sp)
+#59 LAYOUT CONTRAST « Ein Fehler? ↶ repariert alles, so oft du willst. » 2.60:1 (needs 4.5:1, 16 sp)
+#59 > touche 118 850
+#59 DOIGT guide_skip « Überspringen »
+#60 ROUTE help_page | MODE simple | EMPREINTE b273f338cc | project=p-d2235e4e no tuto
+#60 SON Son : la musique du projet joue en boucle.
+#60 > touche 433 1251
+#60 DOIGT tab_simple_Mix « Mix »
+#61 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7e044dee3a | project=p-d2235e4e no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > glisse 339 526 339 650
+#61 DOIGT mix_fader_2 « Lautstärke von Synth »
+#62 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5537b09688 | project=p-d2235e4e no tuto
+#62 SON Son : la musique du projet joue en boucle.
+#62 > tape 339 653 2 150
+#62 DOIGT mix_fader_2 « Lautstärke von Synth »
+#63 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7e044dee3a | project=p-d2235e4e no tuto
+#63 SON Son : la musique du projet joue en boucle.
+#63 > touche 307 1251
+#63 DOIGT tab_simple_Clavier « Tastatur »
+#64 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 999f1c2940 | project=p-d2235e4e no tuto
+#64 SON Son : la musique du projet joue en boucle.
+#64 > glisse 592 400 592 1000
+#64 DOIGT rien
+#65 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 64105e0e1b | project=p-d2235e4e no tuto
+#65 SON Son : la musique du projet joue en boucle.
+#65 > appui-long 210 835
+#65 DOIGT rien
+#66 ROUTE dialogue:roll_note_menu | MODE simple | EMPREINTE 7a1e76d9aa | project=p-d2235e4e no tuto
+#66 SON Son : la musique du projet joue en boucle.
+#66 > touche 300 1104
+#66 DOIGT roll_note_delete « Note löschen »
+#67 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 8eb4d4e859 | project=p-d2235e4e no tuto
+#67 SON Son : la musique du projet joue en boucle.
+#67 > touche 56 1251
+#67 DOIGT tab_simple_Morceau « Mein Song »
+#68 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e478d31d1a | project=p-d2235e4e no tuto
+#68 SON Son : la musique du projet joue en boucle.
+#68 > touche 96 759
+#68 DOIGT add_part_0 « + A »
+#69 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2dcbb6d604 | project=p-d2235e4e no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 > touche 329 759
+#69 DOIGT add_part_new_copy « + Neuer Teil (Kopie von A) »
+#70 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5c75821c47 | project=p-d2235e4e no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 LAYOUT OVERLAP « DER SONG » over the touchable « Tempo: 120 Schläge pro Minute Tempo ände » (66 x 4 dp)
+#70 LAYOUT OVERLAP « ? » over the touchable « Ab einem Teil spielen » (7 x 4 dp)
+#70 > touche 323 1145
+#70 DOIGT thumb_play « Song abspielen »
+#71 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d7f9376ed3 | project=p-d2235e4e no tuto
+#71 SON Son : le morceau joue (partie « A »).
+#71 > touche 559 1251
+#71 DOIGT tab_simple_Envoyer « Teilen »
+#72 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE 211d0c08fb | project=p-d2235e4e no tuto
+#72 SON Son : le morceau joue (partie « A »).
+#72 > touche 308 852
+#72 DOIGT share_go «   Teilen »
+#73 ROUTE dialogue:share_progress | MODE simple | EMPREINTE d935d9a024 | project=p-d2235e4e no tuto
+#73 SON Son : le morceau joue (partie « B ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#73 > attends 5
+#73 PARTAGE Mein-Song-20261224-061952.m4a
+#74 ROUTE dialogue:« Meinen Song teilen · Mein-Song » | MODE simple | EMPREINTE e54d7b49f0 | project=p-d2235e4e no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 308 877
+#74 DOIGT vue « Files »
+#75 ROUTE dialogue:share_bilan | MODE simple | EMPREINTE 194378844c | project=p-d2235e4e no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT CONTRAST « M4A-Datei: leicht, läuft auf jedem Gerät. » 2.66:1 (needs 4.5:1, 13 sp)
+#75 > touche 536 835
+#75 DOIGT share_bilan_ok « OK »
+#76 ROUTE share_sheet/tab_simple_Envoyer | MODE simple | EMPREINTE e6b4addd14 | project=p-d2235e4e no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 181 1251
+#76 DOIGT tab_simple_Rythme « Rhythmus »
+#77 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE f6c48fcf1f | project=p-d2235e4e no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 568 32
+#77 DOIGT top_play « Diesen Teil abspielen »
+#78 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE a63c5b34cb | project=p-d2235e4e no tuto
+#78 SON Son : la musique du projet joue en boucle.
+#78 > glisse 592 500 592 900
+#78 DOIGT rien
+#79 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 596320ee20 | project=p-d2235e4e no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 > touche 101 276
+#79 DOIGT dans:drum_pages « Folgen »
+#80 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 9c4a71ea65 | project=p-d2235e4e no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 141 363
+#80 DOIGT step_1 « Hi-Hat, Step 2 »
+#81 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 2be5c8b1a0 | project=p-d2235e4e no tuto
+#81 SON Son : la musique du projet joue en boucle.
+#81 > touche 59 1145
+#81 DOIGT thumb_undo « Rückgängig »
+#82 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 72533172f7 | project=p-d2235e4e no tuto
+#82 SON Son : la musique du projet joue en boucle.
+#82 > fin
+#82 BENCH-VERDICT ok where=seat.fin
+#82 FIN : fin

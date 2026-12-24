@@ -1,0 +1,12 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:tempo_sheet
+dialogue:roll_menu
+dialogue:pad_sheet
+synth/tab_simple_Clavier
+dialogue:track_add_sheet
+dialogue:roll_note_menu
+simple_mix/tab_simple_Mix
+help_labels
+dialogue:sound_chooser

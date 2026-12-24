@@ -1,0 +1,29 @@
+Écran 40 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 6 sur 8 · Acid techno » @ 146,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « CHARLEY FERMÉ (HI-HAT) » @ 148,342
+bouton [allumé] @ 496,342
+texte « Utiliser cette ligne » @ 356,342
+texte « Le « tic-tic » régulier et léger : il donne la vitesse et le groove. » @ 294,426
+texte « En Acid techno : des charleys fermés très serrés font avancer le tout très vite. » @ 294,504
+texte « • Charley : la petite cymbale qui fait « tss », le tic-tac du rythme. » @ 294,573
+texte « 1 » @ 105,666
+texte « 2 » @ 231,666
+texte « 3 » @ 357,666
+texte « 4 » @ 483,666
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,717
+texte « Joue dans toutes les parties » @ 188,771
+bouton ▶ «   Avec le rythme » @ 410,888
+titre « CHOISIS LE SON » @ 158,888
+icône ← @ 78,972
+texte « Sons intégrés » @ 330,972
+bouton (points en rond) « Charley » [sélectionné] @ 294,1068
+icône ☆ @ 498,1068
+bouton (points en rond) « Shaker » [coupé] @ 294,1155
+icône ☆ [coupé] @ 498,1164
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,26 @@
+Écran 72 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 338,42
+bouton « プロ » @ 704,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « ドロップ ループ中 小節 1/1 » ▾ @ 251,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,180
+onglet (touches de piano) « サウンド » @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé, sélectionné] @ 60,396
+bouton (maison) « ホーム 続ける、新しい曲、リミックス… » › @ 660,210
+bouton (dossier ouvert) « マイプロジェクト 曲を開く、作る、複製、シェア » › @ 660,315
+bouton (dossier) « マイファイル 探してシェア：M4A、WAV、動画、.zip » › [coupé] @ 660,390
+bouton (boussole) « ガイド  · どこで聴く？ スマホ、ストリーミング、クラブ？ 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

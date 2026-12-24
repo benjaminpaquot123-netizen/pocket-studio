@@ -1,0 +1,49 @@
+Écran 43 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 1/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+icône « Teil: A » ▾ @ 67,180
+texte « Löschen » [coupé] @ 98,218
+texte « Leeren · Takt 2 » [coupé] @ 245,218
+texte « Tippe auf ein Kästchen, um einen Schlag hinzuzufügen, wisch mit dem Finger, um mehrere zu malen. Lang auf einen Schlag drücken: Stärke und Rolls (×2 bis ×8). » @ 308,279
+texte « Länge » @ 72,368
+bouton « 1 Takt » @ 166,368
+bouton « 2 » [sélectionné] @ 265,368
+bouton « 3 » @ 346,368
+bouton « 4 » @ 427,368
+titre « PAD-SOUND » @ 149,485
+bouton « ? » @ 235,485
+texte « Hi-Hat (synthetisiert) » @ 308,534
+bouton (notes sur une pile) «  Sound ändern » @ 308,597
+bouton (curseurs) «  Pad-Einstellungen » @ 308,681
+texte « Pad-Lautstärke » @ 280,744
+texte « 80 % » @ 546,744
+curseur [état « 80 % », à 80 %, poignée @ 464,807] @ 308,807
+bouton « Metronom » @ 119,939
+bouton « Einzähler » @ 281,939
+bouton « ? » @ 387,939
+bouton « ? » @ 133,1008
+texte « Swing » @ 77,1009
+texte « 0 % » @ 553,1008
+texte « − » [désactivé] @ 85,1078
+curseur [état « 0 % », à 0 %, poignée @ 135,1078] @ 308,1078
+texte « + » @ 530,1078
+icône ↶ « Rückgängig » @ 59,1155
+image ↷ @ 164,1145
+bouton ■ « der Song » @ 264,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 20 % » [état « eingeklappt »] @ 553,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » [sélectionné] @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

@@ -1,0 +1,20 @@
+Écran 55 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 11 sur 13 · Afro house » @ 187,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « NAPPE / ACCORDS » @ 188,370
+texte « Des accords qui posent l'ambiance : tenus ou joués en petits coups, selon le style. » @ 294,469
+texte « En Afro house : des nappes chaudes et lentes qui laissent toute la place aux percussions. » @ 294,611
+texte « C'est le son qui fait le style. » @ 224,705
+texte « • Accord : plusieurs notes jouées ensemble. » @ 294,774
+texte « Créer cette piste » @ 255,858
+bouton [allumé] @ 507,858
+texte « Joue dans Drop et Break » @ 212,926
+titre « CHOISIS LE SON » @ 171,1031
+bouton (nuage) « Nappe 1 · Sélection House Sample d'un pack » [sélectionné] @ 294,1121
+icône ☆ @ 498,1124
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

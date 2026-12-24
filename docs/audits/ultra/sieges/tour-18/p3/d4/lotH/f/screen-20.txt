@@ -1,0 +1,28 @@
+Écran 20 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 3 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « Joue dans Intro, Groove et Drop » [coupé] @ 261,208
+titre « CHOISIS LE SON » @ 128,324
+bouton «   Avec le rythme » @ 386,324
+dessin @ 276,324
+icône ← @ 78,408
+texte « Pour ce style » @ 330,408
+bouton ◎ « Kick 2 Afro house » @ 294,504
+icône ☆ @ 498,504
+bouton ◎ « Kick 3 Afro house » @ 294,612
+icône ☆ @ 498,612
+bouton ◎ « Kick 4 Afro house » [sélectionné] @ 294,720
+icône ☆ @ 498,720
+bouton ◎ « Kick 5 Afro house » @ 294,828
+icône ☆ @ 498,828
+bouton ◎ « Kick 8 Afro house » @ 294,936
+icône ☆ @ 498,936
+bouton ◎ « Kick 12 Afro house » @ 294,1044
+icône ☆ @ 498,1044
+bouton ◎ « Kick 13 Afro house » [coupé] @ 294,1143
+icône ☆ @ 498,1152
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,20 @@
+Écran 31 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 2 sur 8 · Acid techno » @ 146,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+texte « Pour que ça sonne vraiment Acid techno : Roland TR-909, Sélection Techno, Acid techno (6,4 Mo). « Fais-moi un morceau » prendra ses sons dedans. » [coupé] @ 294,211
+bouton « Télécharger les sons du style » @ 294,288
+texte « Touche une ambiance pour l'entendre : ses quatre accords, joués sur le rythme du style. » @ 294,393
+choix « Sombre / épique Des accords mineurs : mystérieux, intenses ou un peu tristes. » @ 294,507
+icône ▶ @ 78,507
+choix « Joyeux / énergique Des accords lumineux qui donnent la pêche. » @ 294,663
+icône ▶ @ 78,663
+choix « Futuriste / électro Une couleur mineure froide et hypnotique, taillée pour l'électro. » @ 294,819
+icône ▶ @ 78,819
+choix « Rêveur / planant Des accords doux qui flottent : on se laisse porter. » @ 294,975
+icône ▶ @ 78,975
+choix « Pas de mélodie pour l'instant Juste la batterie : tu ajouteras les notes plus tard. » [sélectionné] @ 294,1117
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

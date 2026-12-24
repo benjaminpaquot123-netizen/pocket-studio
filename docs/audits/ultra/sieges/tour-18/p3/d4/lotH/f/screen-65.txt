@@ -1,0 +1,38 @@
+Écran 65 (588x1278)
+icône (dossier ouvert) ✓ « Afro house » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 122 Tempo » @ 60,123
+icône « Intro 2 mesure 3/96 » ▾ @ 231,123
+bouton « ? » @ 543,123
+titre « MES PISTES » @ 143,222
+texte « Touche le nom d'une piste pour changer son son ; ▶ pour l'écouter seule. » @ 294,288
+bouton « Batterie Changer le son » › @ 219,383
+bouton ▶ @ 435,384
+icône (curseurs) @ 510,384
+bouton (boussole) « Guide  · Enregistre une mélodie 29 % » ⌄ [état « ouvert »] @ 294,495
+texte « Enregistre une mélodie » @ 246,570
+texte « Touche « ● Enregistrer ma mélodie » et joue quelques notes : le clavier reste dans la gamme, aucune fausse note. » @ 294,688
+texte « → » @ 61,809
+texte « À toi : touche « Ouvrir le clavier ». » @ 313,831
+bouton « ↗ Ouvrir le clavier » @ 294,925
+texte « ↓ La suite » @ 146,994
+texte « ↓ La carte » @ 441,994
+icône ↶ « Annuler » @ 65,1061
+image ↷ @ 168,1048
+bouton ■ « le morceau » @ 291,1061
+texte « 122 Tempo » @ 419,1061
+icône ⋮ « Plus » @ 524,1061
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+bouton ✓ @ 294,47
+texte « Nouveau son : Vibraphone FM » @ 244,47
+texte « Annuler » @ 491,47
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

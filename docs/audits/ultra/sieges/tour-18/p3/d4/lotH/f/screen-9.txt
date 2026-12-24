@@ -1,0 +1,17 @@
+Écran 9 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 2 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « Quelle ambiance pour la mélodie ? Je choisis la gamme et les accords qui vont avec, et je verrouille le clavier sur cette gamme : impossible de jouer une fausse note, pas besoin de solfège. » @ 294,290
+titre « LES VRAIS SONS DU STYLE » @ 243,445
+texte « Pour que ça sonne vraiment Afro house : Sélection House, Afro house (5,2 Mo). « Fais-moi un morceau » prendra ses sons dedans. » @ 294,557
+bouton « Télécharger les sons du style » @ 294,687
+texte « Touche une ambiance pour l'entendre : ses quatre accords, joués sur le rythme du style. » @ 294,801
+choix « Sombre / épique Des accords mineurs : mystérieux, intenses ou un peu tristes. » [sélectionné] @ 294,956
+icône ▶ @ 78,956
+choix « Joyeux / énergique Des accords lumineux qui donnent la pêche. » [coupé] @ 294,1128
+icône ▶ @ 78,1155
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

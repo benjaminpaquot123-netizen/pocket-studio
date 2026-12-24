@@ -1,0 +1,17 @@
+Écran 79 (588x1278)
+texte « Gravar » @ 383,42
+texte « Meus projetos » @ 267,108
+texte « Tocar esta parte » @ 408,102
+texte « Andamento » @ 107,174
+texte « O Guia: em que pé está sua música » @ 66,888
+bouton « Esconder as etiquetas » @ 172,968
+bouton « 🐞 Relatar um bug » @ 439,968
+texte « Partes e faixas » @ 54,1060
+texte « Tocar, gravar » @ 294,1060
+texte « Arquivo ou vídeo » @ 534,1060
+texte « Ritmo » @ 174,1073
+texte « Volumes » @ 414,1073
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

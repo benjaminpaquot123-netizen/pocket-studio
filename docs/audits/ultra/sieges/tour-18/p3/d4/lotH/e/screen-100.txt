@@ -1,0 +1,31 @@
+Écran 100 (588x1278)
+texte « Ce qui joue » @ 147,60
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (étincelles) @ 0,0
+image (courbe) @ 0,0
+image (curseurs) @ 0,0
+texte « Tout ce qui agit sur le son : effets, envois, courbes qui bougent. « Modifier » t'emmène là où ça se règle. » @ 294,135
+texte « Qui joue où » @ 108,192
+texte « 1. E · Intro 2 : Batterie » @ 157,237
+texte « 2. F · Intro 3 : Batterie » @ 158,282
+texte « 3. A · Intro : Batterie, Acid 303 » @ 200,327
+texte « 4. A · Intro : Batterie, Acid 303 » @ 200,372
+texte « 5. B · Groove : Batterie, Acid 303, Souffle montant » @ 294,432
+texte « 6. B · Groove : Batterie, Acid 303, Souffle montant » @ 294,507
+texte « 7. B · Groove : Batterie, Acid 303, Souffle montant » @ 294,582
+texte « 8. B · Groove : Batterie, Acid 303, Souffle montant » @ 294,657
+texte « 9. B · Groove : Batterie, Acid 303, Souffle montant » @ 294,732
+texte « 10. G · Montée : Batterie, Acid 303, Souffle montant » @ 294,807
+texte « 11. H · Montée 2 : Batterie, Acid 303, Souffle montant » @ 294,882
+texte « 12. C · Drop : Batterie, Acid 303, Souffle montant » @ 291,942
+texte « 13. C · Drop : Batterie, Acid 303, Souffle montant » @ 291,987
+texte « 14. I · Drop 2 : Batterie, Acid 303 » @ 212,1032
+texte « 15. I · Drop 2 : Batterie, Acid 303 » @ 211,1077
+texte « 16. J · Drop 3 : Batterie, Acid 303 » @ 214,1120
+texte « Fermer » @ 482,1206

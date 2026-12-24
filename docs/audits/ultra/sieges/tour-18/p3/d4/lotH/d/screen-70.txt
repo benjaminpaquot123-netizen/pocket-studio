@@ -1,0 +1,49 @@
+Écran 70 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 1/2 » ▾ @ 274,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 468,114
+bouton « ? » @ 571,114
+titre « DER SONG » [coupé] @ 140,153
+bouton « ? » [coupé] @ 217,153
+texte « Tippe auf einen Teil, um seine Länge einzustellen; ▶ spielt den Song ab dort. » @ 308,201
+texte « 0:57 / 0:08 » @ 226,256
+texte « Takt 29.3 / 4 » @ 492,256
+bouton « Song-Akkorde A, B C  C Tippe, um die Akkorde des ganzen Songs zu ändern. » @ 308,397
+icône ▶ @ 78,531
+texte « A · Teil 1 2 Takte » @ 206,531
+icône − [désactivé] @ 334,531
+icône + @ 466,531
+icône ⋮ @ 538,531
+texte « × 1 » @ 400,531
+icône ▶ @ 78,627
+texte « B · Teil 2 2 Takte » @ 206,627
+icône − [désactivé] @ 334,627
+icône + @ 466,627
+icône ⋮ @ 538,627
+texte « × 1 » @ 400,627
+texte « Hinzufügen: » @ 102,696
+bouton « + A » @ 96,759
+bouton « + B » @ 212,759
+bouton « + Neuer Teil (Kopie von A) » @ 212,840
+bouton « + Neuer leerer Teil » @ 172,921
+texte « − / + : Wiederholungen. Grau: feste Dauer (empfohlen oder Live) oder nur 1-mal. » @ 308,996
+bouton (barres de son) «   Was im Song spielt » [coupé] @ 308,1041
+bouton (boussole) « Guide  · Füg einen Bass hinzu 24 % » ⌃ [état « eingeklappt »] @ 308,1083
+icône ↶ « Rückgängig » @ 78,1155
+image ↷ @ 205,1145
+bouton ▶ « der Song » @ 323,1155
+texte « 120 Tempo » @ 434,1155
+icône ⋮ « Mehr » @ 546,1155
+onglet (lignes et note) « Mein Song » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

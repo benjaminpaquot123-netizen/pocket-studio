@@ -1,0 +1,67 @@
+Écran 32 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  Andamento » @ 106,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+bouton « Kick » [coupé] @ 84,217
+bouton « Clap » @ 84,266
+bouton « Kick 2 » [coupé] @ 224,217
+bouton « Hi-hat » @ 224,266
+bouton « Caixa » [coupé] @ 364,217
+bouton « Hi-hat aberto » @ 364,266
+bouton « Caixa 2 » [coupé] @ 504,217
+bouton « Tom grave » @ 504,266
+bouton « Tom médio » @ 84,356
+bouton « Tom agudo » @ 224,356
+bouton « Rim » @ 364,356
+bouton « Cowbell » @ 504,356
+bouton « Prato » @ 84,446
+bouton « Shaker » @ 224,446
+bouton « Conga » @ 364,446
+bouton « Zap » @ 504,446
+bouton « Kit: Clássico » ▾ @ 121,536
+texte « Os pads soam, os quadrados guardam as batidas. Toque e segure: trocar o som. » @ 403,536
+bouton ● «  Gravar meus pads » @ 128,632
+bouton (horloge et flèche) «  Guardar o que acabei de tocar » @ 459,632
+icône (chronomètre) «  1 » @ 293,632
+titre « PASSOS: HI-HAT » @ 172,745
+bouton « ? » @ 280,745
+bouton « Todos os pads » @ 446,746
+bouton « 1 » [état « batida, intensidade 100% »] @ 70,829
+bouton [état « vazio »] @ 133,829
+bouton [état « batida, intensidade 20% »] @ 197,830
+bouton [état « vazio »] @ 261,830
+bouton « 2 » [état « batida, intensidade 100% »] @ 325,830
+bouton [état « vazio »] @ 389,830
+bouton [état « batida, intensidade 100% »] @ 453,830
+bouton [état « vazio »] @ 517,830
+bouton « 3 » [état « batida, intensidade 100% »] @ 70,908
+bouton [état « vazio »] @ 133,908
+bouton [état « batida, intensidade 100% »] @ 197,909
+bouton [état « vazio »] @ 261,909
+bouton « 4 » [état « batida, intensidade 100% »] @ 325,909
+bouton [état « vazio »] @ 389,909
+bouton [état « batida, intensidade 100% »] @ 453,909
+bouton [état « vazio »] @ 517,909
+texte « tudo » @ 175,994
+texte « 1/2 » @ 250,994
+texte « 1/4 » @ 325,994
+texte « Preencher » @ 89,994
+icône ↶ « Desfazer » @ 54,1062
+image ↷ @ 145,1052
+bouton ▶ « a música » @ 235,1062
+texte « 100 Andamento » @ 335,1062
+icône ⋮ « Mais » @ 435,1062
+icône (boussole) « Guia 20 % » [état « recolhido »] @ 530,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

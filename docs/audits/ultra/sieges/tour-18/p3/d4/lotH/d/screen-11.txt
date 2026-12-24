@@ -1,0 +1,22 @@
+Écran 11 (616x1371)
+texte « Schlag 5 » @ 291,354
+icône ✕ @ 562,354
+bouton « Stark » [sélectionné] @ 205,432
+bouton « Mittel » @ 316,432
+bouton « Sanft » @ 427,432
+texte « Velocity » @ 98,432
+texte « Timing Schlag 5 » @ 294,489
+texte « +0 ms » @ 565,489
+curseur [état « +0 ms », à 50 %, poignée @ 327,546] @ 327,546
+texte « Roll » @ 76,624
+bouton « ×1 » [sélectionné] @ 145,624
+bouton « ×2 » @ 226,624
+bouton « ×3 » @ 309,624
+bouton « ×4 » @ 393,624
+bouton « ×6 » @ 476,624
+bouton « ×8 » @ 559,624
+texte « Triole » @ 86,681
+bouton « 3 auf 2 Felder » @ 150,738
+bouton « ↗ Steigend » [désactivé] @ 137,816
+bouton « Gleich » [désactivé, sélectionné] @ 281,816
+bouton « ↘ Fallend » [désactivé] @ 417,816

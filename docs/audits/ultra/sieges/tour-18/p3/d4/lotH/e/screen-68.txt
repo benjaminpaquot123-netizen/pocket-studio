@@ -1,0 +1,16 @@
+Écran 68 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 11 sur 12 · Acid techno » @ 153,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+bouton « Créer tout de suite avec les choix conseillés » @ 294,228
+titre « MÉLODIE » @ 111,324
+texte « Un son plus aigu qui joue une petite mélodie sur les accords : le bout qu'on retient. » @ 294,408
+texte « En Acid techno : une deuxième ligne qui couine, plus aiguë et décalée : à ajouter seulement quand la première tourne bien. » @ 294,519
+texte « • Accord : plusieurs notes jouées ensemble. » @ 242,589
+bouton @ 507,651
+texte « Créer cette piste » @ 255,651
+texte « Ne fait pas partie du style au départ : active-la si tu veux l'essayer. » @ 294,726
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

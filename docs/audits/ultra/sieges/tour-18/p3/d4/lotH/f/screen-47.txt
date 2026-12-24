@@ -1,0 +1,28 @@
+Écran 47 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 10 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton (vagues) (dents de scie) « Reese moderne Brillant · épais » [coupé] @ 294,237
+icône ☆ @ 498,231
+bouton (vagues) (dents de scie) « Basse wobble Brillant · tenu » @ 294,339
+icône ☆ @ 498,339
+bouton (vagues) (dents de scie) « Basse qui parle Brillant · tenu » @ 294,447
+icône ☆ @ 498,447
+bouton (vagues) (dents de scie) « Basse growl Brillant · épais » @ 294,555
+icône ☆ @ 498,555
+bouton (vagues) (dents de scie) « Reese DnB Brillant · épais » @ 294,663
+icône ☆ @ 498,663
+bouton (vagues) (créneaux) « Basse riddim Creux · tenu » @ 294,771
+icône ☆ @ 498,771
+bouton (vagues) (dents de scie) « Basse neuro Brillant · épais » @ 294,879
+icône ☆ @ 498,879
+bouton (vagues) (zigzag) « Sub pur Doux · tenu » @ 294,987
+icône ☆ @ 498,987
+bouton (vagues) (dents de scie) « Basse roulante Brillant · tenu » @ 294,1095
+icône ☆ @ 498,1095
+bouton (vagues) (dents de scie) « Basse pluck Brillant · court » [coupé] @ 294,1168
+icône ☆ [coupé] @ 498,1177
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

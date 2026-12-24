@@ -1,0 +1,63 @@
+Écran 65 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 2/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+bouton « Synth » ⋮ @ 84,186
+icône ♪ « Sound » @ 229,186
+bouton + «  Spur » @ 379,186
+icône « Teil: A » ▾ @ 67,264
+bouton « ✏ Zeichnen » [coupé, sélectionné] @ 128,305
+bouton « ⬚ Auswählen » [coupé] @ 317,305
+bouton « Alle zeigen » [coupé] @ 496,305
+texte « − » [désactivé] @ 141,367
+icône « 1 Takt » ▾ @ 234,367
+texte « + » @ 327,367
+texte « Loop » @ 65,367
+texte «   Note » @ 407,367
+bouton « 1/16 » @ 487,367
+bouton « 1/8 » [coupé, sélectionné] @ 557,367
+bouton « Akkorde » @ 109,448
+bouton « Ghost-Bass » @ 264,448
+texte « Im Takt 50 % » @ 438,448
+texte « 100 % » [coupé] @ 550,448
+texte « Takt » @ 69,505
+bouton « 1 » @ 335,517
+dessin « E5 » @ 69,565
+dessin « D#5 » @ 69,595
+dessin « D5 » @ 69,625
+dessin « C#5 » @ 69,655
+texte « C5 » @ 69,685
+dessin « H4 » @ 69,715
+dessin « A#4 » @ 69,745
+dessin « A4 » @ 69,775
+dessin « G#4 » @ 69,805
+dessin « G4 » @ 69,835
+dessin « F#4 » @ 69,865
+dessin « F4 » @ 69,895
+dessin « E4 » @ 69,925
+dessin « D#4 » @ 69,955
+dessin « D4 » @ 69,985
+dessin « C#4 » @ 69,1015
+texte « C4 » @ 69,1045
+dessin « H3 » @ 69,1075
+dessin « A#3 » @ 69,1104
+dessin « Notenraster: 1 Note » [coupé] @ 335,834
+icône ↶ « Rückgängig » @ 59,1155
+image ↷ @ 165,1145
+bouton ■ « der Song » @ 265,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 23 % » [état « eingeklappt »] @ 554,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

@@ -1,0 +1,68 @@
+Écran 46 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 2/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+bouton « Synth » ⋮ @ 84,186
+icône ♪ « Sound » @ 229,186
+bouton + «  Spur » @ 379,186
+icône « Teil: A » ▾ @ 67,264
+bouton « Tastatur » [sélectionné] @ 85,354
+bouton « Noten » @ 216,354
+icône (poubelle et traits) «  Leeren » [désactivé] @ 528,354
+bouton ● «  Meine Melodie aufnehmen » @ 178,447
+icône (chronomètre) «  2 » @ 393,447
+icône (horloge et flèche) [désactivé] @ 496,447
+bouton « ? » @ 576,447
+icône − @ 375,564
+icône + @ 538,564
+texte « Oktave 4 » @ 456,564
+titre « TASTATUR » @ 140,564
+bouton « ? » @ 217,564
+bouton « C » @ 61,724
+bouton @ 80,680
+bouton @ 99,724
+bouton @ 118,680
+bouton @ 137,724
+bouton @ 175,724
+bouton @ 194,680
+bouton @ 213,724
+bouton @ 232,680
+bouton @ 251,724
+bouton @ 270,680
+bouton @ 289,724
+bouton « C » @ 327,724
+bouton @ 346,680
+bouton @ 365,724
+bouton @ 384,680
+bouton @ 403,724
+bouton @ 441,724
+bouton @ 460,680
+bouton @ 479,724
+bouton @ 498,680
+bouton @ 517,724
+bouton @ 536,680
+bouton @ 555,724
+bouton « Akkorde » @ 109,885
+bouton « Akkord-Pads » @ 277,885
+bouton « 2 Oktaven » [sélectionné] @ 118,969
+bouton « 1 Oktave » @ 270,969
+bouton « Tonleiter » @ 417,969
+bouton (boussole) « Guide  · Füg einen Bass hinzu 20 % » ⌃ [état « eingeklappt »] @ 308,1083
+icône ↶ « Rückgängig » @ 78,1155
+image ↷ @ 205,1145
+bouton ■ « der Song » @ 323,1155
+texte « 120 Tempo » @ 434,1155
+icône ⋮ « Mehr » @ 546,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » @ 181,1251
+onglet (touches de piano) « Tastatur » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

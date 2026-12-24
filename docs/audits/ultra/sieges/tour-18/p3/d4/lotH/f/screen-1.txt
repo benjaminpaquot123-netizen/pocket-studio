@@ -1,0 +1,13 @@
+Écran 1 (588x1278)
+bouton « 🇫🇷   Français » ⌄ @ 439,78
+texte « BenStudio » @ 245,169
+texte « Crée ta musique sur ton téléphone ou ta tablette. » @ 348,241
+texte « Bienvenue ! Fais ta musique sur ton appareil. Par quoi on commence ? » @ 294,352
+bouton (étincelles) « Fais-moi un morceau L'appli compose, tu écoutes et tu changes. » @ 294,514
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » @ 294,742
+bouton (casque) « Écouter une démo Un morceau déjà prêt, pour découvrir ce qu'on peut faire. » @ 294,991
+bouton « ↓ 5 autres » @ 467,1164
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

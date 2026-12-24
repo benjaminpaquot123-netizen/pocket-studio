@@ -1,0 +1,50 @@
+Écran 9 (1200x540)
+icône (dossier ouvert) « マイプロジェクト 1 » @ 299,42
+bouton « プロ » @ 626,42
+bouton « A » ▾ @ 702,42
+icône ↶ [désactivé] @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ▶ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,180
+onglet (touches de piano) « サウンド » [sélectionné] @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « ドラム 16パッド » [sélectionné] @ 199,180
+onglet « ボーカル マイク » @ 345,180
+onglet « リミックス 分離 » @ 504,180
+bouton « シンセ » @ 648,180
+bouton + «  トラック » @ 807,180
+bouton « キック » @ 198,270
+bouton « キック 2 » @ 328,270
+bouton « スネア » @ 459,270
+bouton « スネア 2 » @ 590,270
+bouton « クラップ » @ 198,351
+bouton « ハイハット » @ 328,351
+bouton « オープン- ハイハット » @ 459,351
+bouton « ロータム » @ 590,351
+bouton « ミッドタム » [coupé] @ 198,402
+bouton « ハイタム » [coupé] @ 328,402
+bouton « リム » [coupé] @ 459,402
+bouton « カウベル » [coupé] @ 590,402
+titre « ステップ：キック » @ 816,293
+bouton « ? » @ 918,293
+bouton « 全パッド » @ 1091,294
+bouton « 1 » [état « 空 »] @ 719,374
+bouton [état « 空 »] @ 777,375
+bouton [état « 空 »] @ 836,375
+bouton [état « 空 »] @ 895,375
+bouton « 2 » [état « 空 »] @ 954,375
+bouton [état « 空 »] @ 1013,375
+bouton [état « 空 »] @ 1072,375
+bouton [état « 空 »] @ 1131,375
+bouton (boussole) « ガイド » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

@@ -1,0 +1,55 @@
+Écran 15 (588x1278)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 165,42
+bouton « Simples » @ 376,42
+icône ● @ 466,42
+bouton ▶ « esta parte » @ 540,42
+bouton « 100  Andamento » @ 106,114
+bouton « ? » @ 543,114
+icône « Parte: A » ▾ @ 76,180
+bouton « Kick » @ 84,276
+bouton « Kick 2 » @ 224,276
+bouton « Caixa » @ 364,276
+bouton « Caixa 2 » @ 504,276
+bouton « Clap » @ 84,366
+bouton « Hi-hat » @ 224,366
+bouton « Hi-hat aberto » @ 364,366
+bouton « Tom grave » @ 504,366
+bouton « Tom médio » @ 84,456
+bouton « Tom agudo » @ 224,456
+bouton « Rim » @ 364,456
+bouton « Cowbell » @ 504,456
+bouton « Prato » @ 84,546
+bouton « Shaker » @ 224,546
+bouton « Conga » @ 364,546
+bouton « Zap » @ 504,546
+bouton « Kit: Clássico » ▾ @ 121,636
+texte « Os pads soam, os quadrados guardam as batidas. Toque e segure: trocar o som. » @ 403,636
+texte « Seu take: 5 batidas » @ 129,720
+bouton « Guardar » @ 160,783
+bouton « Regravar » @ 427,783
+titre « PASSOS: KICK » @ 161,905
+bouton « ? » @ 258,905
+bouton « Todos os pads » @ 446,906
+bouton « 1 » [état « batida, intensidade 90% »] @ 70,989
+bouton [état « vazio »] @ 133,989
+bouton [état « vazio »] @ 197,990
+bouton [état « batida, intensidade 90% »] @ 261,990
+bouton « 2 » [état « vazio »] @ 325,990
+bouton [état « vazio »] @ 389,990
+bouton [état « vazio »] @ 453,990
+bouton [allumé, état « batida, intensidade 90% »] @ 517,990
+icône ↶ « Desfazer » @ 55,1062
+image ↷ @ 145,1052
+bouton ▶ « a música » @ 236,1062
+texte « 100 Andamento » @ 337,1062
+icône ⋮ « Mais » @ 438,1062
+icône (boussole) « Guia 14 % » [état « recolhido »] @ 530,1062
+onglet (lignes et note) « Minha música » @ 54,1158
+onglet (quatre carrés) « Ritmo » [sélectionné] @ 174,1158
+onglet (touches de piano) « Teclado » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Compartilhar » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Anotar » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Modo comentários » @ 162,1248

@@ -1,0 +1,18 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:kit_sheet
+dialogue:roll_menu
+dialogue:pad_sheet
+simple_mix/tab_simple_Mix
+synth/tab_simple_Clavier
+dialogue:roll_note_menu
+help_labels
+plus
+help_page
+dialogue:guide
+session/tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Meinen Song teilen · Mein-Song »
+dialogue:share_bilan

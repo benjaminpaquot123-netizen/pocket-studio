@@ -1,0 +1,4 @@
+Écran 18 (588x1278)
+texte « Krok basu » @ 124,528
+texte « Jedna kratka linii basu: nuta albo pauza. Akcent: uderza mocniej i jaśniej. Slide: płynnie przechodzi w następną. » @ 294,621
+texte « Jasne » @ 502,738

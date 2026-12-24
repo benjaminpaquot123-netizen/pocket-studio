@@ -1,0 +1,5 @@
+Écran 51 (588x1278)
+texte « Quitter sans créer le morceau ? » @ 294,511
+texte « Tes choix seront perdus. Tu pourras le relancer depuis Mes projets › « Fais-moi un morceau ». » @ 294,649
+bouton « Continuer » @ 267,783
+bouton « Quitter » @ 468,783

@@ -1,0 +1,10 @@
+Écran 2 (616x1371)
+icône ← @ 54,48
+texte « Einfach oder Pro? » @ 344,48
+texte « Wie willst du diesen Song sehen? Du kannst es jederzeit oben mit dem Umschalter ändern. » @ 308,138
+bouton « Einfach Zum Einstieg: 5 Tabs, große Knöpfe und Alltagswörter. » @ 308,690
+bouton « Pro Für mehr: alle Werkzeuge, Struktur, Sounds, Mix und Live. » @ 308,888
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

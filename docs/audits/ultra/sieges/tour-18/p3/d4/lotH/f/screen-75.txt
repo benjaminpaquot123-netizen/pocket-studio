@@ -1,0 +1,47 @@
+Écran 75 (588x1278)
+icône (dossier ouvert) ✓ « Afro house » @ 160,42
+bouton « Simple » @ 366,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 122 Tempo » @ 60,123
+icône (flèches en boucle) « Intro 2 en boucle mesure 4/8 » ▾ @ 267,123
+bouton (flèches en boucle) [allumé, état « activé »] @ 462,123
+bouton « ? » @ 543,123
+icône (flèches en boucle) « Partie : E · Intro 2 » ▾ @ 166,198
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 294,282
+bouton « Kick 4 » @ 84,402
+bouton « Kick 2 » @ 224,402
+bouton « Caisse » @ 364,402
+bouton « Impact FX D 40 » @ 504,402
+bouton « Clap 7 FX » @ 84,492
+bouton « Shaker G 30 » @ 224,492
+bouton « Charley ouvert » @ 364,492
+bouton « Tom grave » @ 504,492
+bouton « Tom médium D 45 » @ 84,582
+bouton « Tom aigu » @ 224,582
+bouton « Percu 3 D 50 » @ 364,582
+bouton « Cowbell » @ 504,582
+bouton « Cymbale FX D 40 » @ 84,672
+bouton « Cowbell FX G 50 » @ 224,672
+bouton « Conga » @ 364,672
+bouton « Zap » @ 504,672
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. G 30, D 45 : le son du pad est placé à gauche ou à droite. FX : le pad a ses propres effets. » @ 408,849
+bouton « Kit : Perso » ▾ @ 126,850
+bouton ● «  Enregistrer mes pads » [coupé] @ 192,1008
+icône (chronomètre) «  1 » [coupé] @ 422,1017
+icône (horloge et flèche) [désactivé, coupé] @ 524,1017
+icône ↶ « Annuler » @ 46,1062
+image ↷ @ 127,1050
+bouton ▶ « le morceau » @ 221,1062
+texte « 122 Tempo » @ 324,1062
+icône ⋮ « Plus » @ 412,1062
+icône (boussole) « Guide 37 % » [état « replié »] @ 517,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » [sélectionné] @ 174,1158
+onglet (touches de piano) « Clavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

@@ -1,0 +1,62 @@
+Écran 84 (588x1278)
+icône (dossier ouvert) ✓ « Acid techno 2 Sauvegardé » @ 163,42
+bouton « Simple » @ 368,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  Tempo » @ 83,114
+icône « Intro 3 mesure 11/172 » ▾ @ 269,114
+bouton « ? » @ 543,114
+onglet « Acid 303 Boucle acide » @ 103,186
+bouton « Souffle montant Synthé » ⋮ @ 323,186
+icône ♪ « Son » @ 503,186
+bouton + «  Piste » [coupé] @ 565,186
+image → @ 577,187
+icône « Partie : F · Intro 3 » ▾ @ 123,264
+texte « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » @ 294,321
+bouton « Do » @ 60,470
+dessin « Ré♭ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 77,426
+bouton @ 96,470
+dessin « Mi♭ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 113,426
+bouton @ 132,470
+bouton @ 168,470
+dessin « Sol♭ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 185,426
+bouton @ 204,470
+dessin « La♭ 3 » [désactivé, état « Hors de la gamme du morceau »] @ 221,426
+bouton @ 240,470
+bouton @ 257,426
+dessin « Si 3 » [désactivé, état « Hors de la gamme du morceau »] @ 276,470
+bouton « Do » @ 312,470
+dessin « Ré♭ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 329,426
+bouton @ 348,470
+dessin « Mi♭ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 365,426
+bouton @ 384,470
+bouton @ 420,470
+dessin « Sol♭ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 437,426
+bouton @ 456,470
+dessin « La♭ 4 » [désactivé, état « Hors de la gamme du morceau »] @ 473,426
+bouton @ 492,470
+bouton @ 509,426
+dessin « Si 4 » [désactivé, état « Hors de la gamme du morceau »] @ 528,470
+bouton « Accords » @ 109,631
+bouton « Pads d'accords » @ 290,631
+bouton « 2 octaves » [sélectionné] @ 116,715
+bouton « 1 octave » @ 265,715
+bouton « Gamme » @ 404,715
+texte « Le son de la piste (le même pour toutes ses notes) » @ 252,809
+titre « LE SON » @ 103,880
+texte « Synthé » @ 81,928
+bouton (boussole) « Guide  · Le kick (le « boum ») 27 % » ⌃ [état « replié »] @ 294,990
+icône ↶ « Annuler » @ 69,1062
+image ↷ @ 175,1052
+bouton ■ « le morceau » @ 288,1062
+texte « 138 Tempo » @ 407,1062
+icône ⋮ « Plus » @ 519,1062
+onglet (lignes et note) « Mon morceau » @ 54,1158
+onglet (quatre carrés) « Rythme » @ 174,1158
+onglet (touches de piano) « Clavier » [sélectionné] @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Partager » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

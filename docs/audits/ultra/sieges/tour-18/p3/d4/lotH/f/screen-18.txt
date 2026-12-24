@@ -1,0 +1,19 @@
+Écran 18 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 3 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+titre « CHOISIS LE SON » @ 124,277
+bouton ■ «   Avec le rythme » @ 382,277
+champ (loupe) « Chercher un son (caisse…) » contenu «  » @ 294,395
+bouton (neuf points) « Sons intégrés 2 sons » › @ 294,530
+bouton ★ « Pour ce style 32 sons » › @ 294,648
+bouton (disque) « House 32 sons » › @ 294,766
+texte « Touche ☆ sur un son pour le retrouver dans « Favoris ». » @ 294,867
+texte « Touche un son pour l'écouter et le choisir ; « Avec le rythme » le fait entendre avec les lignes déjà choisies. » @ 294,969
+texte « Pack Afro house : 100 sons sur l'appareil. » @ 204,1101
+texte « Supprimer » @ 480,1101
+texte « C'est prêt : ces packs sont sur ton téléphone : Afro house, Sélection House. » [coupé] @ 312,1168
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

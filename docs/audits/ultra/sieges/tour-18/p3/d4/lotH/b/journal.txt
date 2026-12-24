@@ -1,0 +1,301 @@
+#0 SIEGE lang=pl device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=12.3 simule_s=2.4 jvm_s=23.7 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 81a5e41074 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 294
+#1 DOIGT launch_continue « Kontynuuj »
+#2 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 581435a29d | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 245 183
+#2 DOIGT sons_Acide « Acid 303 »
+#3 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 8af4518b54 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « Pętla acid » 4.29:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « D# » 4.30:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « ↑⌒ » 2.67:1 (needs 4.5:1, 11 sp)
+#3 LAYOUT CONTRAST « C » 4.34:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « ↑ » 3.81:1 (needs 4.5:1, 11 sp)
+#3 LAYOUT CONTRAST « D » 4.30:1 (needs 4.5:1, 12 sp)
+#3 LAYOUT CONTRAST « ↑ » 2.47:1 (needs 4.5:1, 11 sp)
+#3 > glisse 30 860 30 480
+#3 DOIGT rien
+#4 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 3135627d51 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « ↑⌒ » 2.50:1 (needs 4.5:1, 11 sp)
+#4 LAYOUT CONTRAST « ↑ » 3.79:1 (needs 4.5:1, 11 sp)
+#4 LAYOUT CONTRAST « ↑ » 2.44:1 (needs 4.5:1, 11 sp)
+#4 LAYOUT CONTRAST « D# » 4.36:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « ↑ » 2.48:1 (needs 4.5:1, 11 sp)
+#4 LAYOUT CONTRAST « C » 4.40:1 (needs 4.5:1, 12 sp)
+#4 > glisse 30 860 30 600
+#4 DOIGT rien
+#5 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 37e3e56414 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « D# » 1.67:1 (needs 4.5:1, 10 sp)
+#5 > touche 438 808
+#5 DOIGT acid_key_9 « A »
+#6 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 9a9b1f267d | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « A » 4.30:1 (needs 4.5:1, 12 sp)
+#6 > touche 209 928
+#6 DOIGT dans:acid_step_marks « Akcent »
+#7 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 1b4534ecf4 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT CONTRAST « ↑⌒ » 4.02:1 (needs 4.5:1, 11 sp)
+#7 > touche 462 636
+#7 DOIGT dans:acid « Blokada »
+#8 ROUTE acid/tab_Sons | MODE pro | EMPREINTE c884e47548 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « ↑⌒🔒 » 3.67:1 (needs 4.5:1, 11 sp)
+#8 > touche 133 306
+#8 DOIGT acid_step_1 « – »
+#9 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f8be69bcba | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « C » 3.66:1 (needs 4.5:1, 12 sp)
+#9 > touche 91 918
+#9 DOIGT dans:acid_step_marks « Nuta »
+#10 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 40c3faa88b | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST « Nuta » 4.33:1 (needs 4.5:1, 14 sp)
+#10 > touche 91 918
+#10 DOIGT dans:acid_step_marks « Nuta »
+#11 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f8be69bcba | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 366 798
+#11 DOIGT acid_key_7 « G »
+#12 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 425ca26c32 | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 LAYOUT CONTRAST « G » 4.34:1 (needs 4.5:1, 12 sp)
+#12 > touche 329 918
+#12 DOIGT dans:acid_step_marks « Slide »
+#13 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 959cbad347 | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « G » 4.30:1 (needs 4.5:1, 12 sp)
+#13 LAYOUT CONTRAST « ⌒ » 2.67:1 (needs 4.5:1, 11 sp)
+#13 > touche 462 626
+#13 DOIGT dans:acid « Blokada »
+#14 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 807e694697 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « ⌒🔒 » 2.74:1 (needs 4.5:1, 11 sp)
+#14 > touche 325 301
+#14 DOIGT acid_step_4 « C »
+#15 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 9f0a9f0b84 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT CONTRAST « C# » 3.66:1 (needs 4.5:1, 12 sp)
+#15 LAYOUT CONTRAST « C# » 1.66:1 (needs 4.5:1, 10 sp)
+#15 > touche 70 300
+#15 DOIGT acid_step_0 « A »
+#16 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 3b2106160a | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « ↑⌒🔒 » 3.13:1 (needs 4.5:1, 11 sp)
+#16 LAYOUT CONTRAST « C# » 4.34:1 (needs 4.5:1, 12 sp)
+#16 LAYOUT CONTRAST « A# » 1.67:1 (needs 4.5:1, 10 sp)
+#16 > touche 146 1062
+#16 DOIGT thumb_undo « Cofnij »
+#17 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 2171ed2f4c | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 185 626
+#17 DOIGT help_Krok basu « Co to jest „Krok basu”? »
+#17 AIDE help_Krok
+#18 ROUTE dialogue:« Krok basu » | MODE pro | EMPREINTE 1c45603663 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT CONTRAST « Jasne » 3.10:1 (needs 4.5:1, 14 sp)
+#18 > touche 502 738
+#18 DOIGT #1625 « Jasne »
+#19 ROUTE acid/tab_Sons | MODE pro | EMPREINTE b064de01a9 | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > touche 325 301
+#19 DOIGT acid_step_4 « C# »
+#20 ROUTE acid/tab_Sons | MODE pro | EMPREINTE f6ce68bb51 | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 LAYOUT CONTRAST « D » 3.66:1 (needs 4.5:1, 12 sp)
+#20 > touche 222 798
+#20 DOIGT acid_key_4 « E »
+#21 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 73b0963660 | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « E » 4.34:1 (needs 4.5:1, 12 sp)
+#21 > touche 209 918
+#21 DOIGT dans:acid_step_marks « Akcent »
+#22 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 8ed97b5d2e | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 462 626
+#22 DOIGT dans:acid « Blokada »
+#23 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 1837b28f39 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « 🔒 » 1.20:1 (needs 4.5:1, 11 sp)
+#23 > touche 133 391
+#23 DOIGT acid_step_9 « – »
+#24 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 2f776bf981 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « C » 3.71:1 (needs 4.5:1, 12 sp)
+#24 > touche 438 798
+#24 DOIGT acid_key_9 « A »
+#25 ROUTE acid/tab_Sons | MODE pro | EMPREINTE feaba8c428 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « A » 4.40:1 (needs 4.5:1, 12 sp)
+#25 > touche 462 626
+#25 DOIGT dans:acid « Blokada »
+#26 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 280d1be650 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « A » 4.36:1 (needs 4.5:1, 12 sp)
+#26 LAYOUT CONTRAST « 🔒 » 2.78:1 (needs 4.5:1, 11 sp)
+#26 > touche 543 32
+#26 DOIGT top_play « Graj tę część »
+#27 ROUTE acid/tab_Sons | MODE pro | EMPREINTE e62a5e7fd9 | project=projet-1 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > glisse 30 440 30 900
+#27 DOIGT rien
+#28 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 47ff309de1 | project=projet-1 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 294 260
+#28 DOIGT rien
+#29 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 47ff309de1 | project=projet-1 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > glisse 30 500 30 610
+#29 DOIGT rien
+#30 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 309ca8e799 | project=projet-1 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT CONTRAST « ↑ » 2.74:1 (needs 4.5:1, 11 sp)
+#30 LAYOUT CONTRAST « 🔒 » 2.54:1 (needs 4.5:1, 11 sp)
+#30 > touche 294 325
+#30 DOIGT acid_generate « Zrób mi pattern »
+#31 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 8225b2cde4 | project=projet-1 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 LAYOUT OVERLAP « Mój pierwszy bit » over « Nowy pattern: zastępuje stary. » (127 x 11 dp)
+#31 LAYOUT OVERLAP « Zapisano » over « Nowy pattern: zastępuje stary. » (58 x 9 dp)
+#31 LAYOUT OVERLAP « Pro » over « Nowy pattern: zastępuje stary. » (24 x 20 dp)
+#31 LAYOUT OVERLAP « A » over « Nowy pattern: zastępuje stary. » (11 x 17 dp)
+#31 LAYOUT OVERLAP « Mój pierwszy bit » over the touchable « Zamknij » (129 x 19 dp)
+#31 LAYOUT OVERLAP « Zapisano » over the touchable « Zamknij » (58 x 18 dp)
+#31 LAYOUT OVERLAP « Pro » over the touchable « Zamknij » (24 x 20 dp)
+#31 LAYOUT OVERLAP « A » over the touchable « Zamknij » (11 x 17 dp)
+#31 LAYOUT OVERLAP « ta część » over the touchable « Zamknij » (35 x 13 dp)
+#31 LAYOUT OVERLAP « Nowy pattern: zastępuje stary. » over the touchable « Tryb Pro. Dotknij, aby zmienić tryb. Zmi » (48 x 20 dp)
+#31 LAYOUT OVERLAP « Nowy pattern: zastępuje stary. » over the touchable « Bieżąca część: A. Dotknij, aby zmienić c » (19 x 20 dp)
+#31 LAYOUT OVERLAP « Cofnij » over the touchable « Stop Stop » (25 x 20 dp)
+#31 LAYOUT CONTRAST « Gęstość » 1.21:1 (needs 4.5:1, 16 sp)
+#31 LAYOUT CONTRAST « D » 4.36:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « C » 4.36:1 (needs 4.5:1, 12 sp)
+#31 LAYOUT CONTRAST « ta część » 2.08:1 (needs 4.5:1, 11 sp)
+#31 LAYOUT CONTRAST « Cofnij » 3.63:1 (needs 4.5:1, 14 sp)
+#31 LAYOUT LABEL « done_bar » touchable without text nor description
+#31 > touche 242 455
+#31 DOIGT fold_Ligne de basse « LINIA BASU · PODSTAWA C »
+#32 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 4ce4b58e6b | project=projet-1 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT CONTRAST « LINIA BASU · PODSTAWA C » 4.37:1 (needs 4.5:1, 12 sp)
+#32 > touche 242 455
+#32 DOIGT fold_Ligne de basse « LINIA BASU · PODSTAWA C »
+#33 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 3e298cffd1 | project=projet-1 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT CONTRAST « LINIA BASU · PODSTAWA C » 4.31:1 (needs 4.5:1, 12 sp)
+#33 > glisse 30 900 30 260
+#33 DOIGT rien
+#34 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 9a598da2ce | project=projet-1 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 510 861
+#34 DOIGT dans:acid
+#35 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 4931bb3cbd | project=projet-1 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > glisse 30 300 30 620
+#35 DOIGT rien
+#36 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 285c499648 | project=projet-1 no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 LAYOUT CONTRAST « G# » 4.30:1 (needs 4.5:1, 12 sp)
+#36 LAYOUT CONTRAST « C# » 4.40:1 (needs 4.5:1, 12 sp)
+#36 LAYOUT CONTRAST « A# » 4.36:1 (needs 4.5:1, 12 sp)
+#36 LAYOUT CONTRAST « C# » 4.36:1 (needs 4.5:1, 12 sp)
+#36 > glisse 30 900 30 300
+#36 DOIGT rien
+#37 ROUTE acid/tab_Sons | MODE pro | EMPREINTE a4d3e525d3 | project=projet-1 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 409 581
+#37 DOIGT dans:acid
+#38 ROUTE acid/tab_Sons | MODE pro | EMPREINTE b9bbf8466e | project=projet-1 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > glisse 30 900 30 380
+#38 DOIGT rien
+#39 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 759369c5f2 | project=projet-1 no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT CONTRAST « Piła » 3.44:1 (needs 4.5:1, 12 sp)
+#39 LAYOUT CONTRAST « Nagraj » 2.90:1 (needs 4.5:1, 14 sp)
+#39 > touche 270 595
+#39 DOIGT acid_sounds_1 « Squelchy »
+#40 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 36facd15e6 | project=projet-1 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 LAYOUT CONTRAST « Piła · ostry » 3.04:1 (needs 4.5:1, 12 sp)
+#40 > glisse 30 900 30 420
+#40 DOIGT rien
+#41 ROUTE acid/tab_Sons | MODE pro | EMPREINTE e7e7595de9 | project=projet-1 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > glisse 92 574 92 500
+#41 DOIGT dans:acid_knob_0 « Odcięcie »
+#42 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 5d6827369f | project=projet-1 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 423 337
+#42 DOIGT acid_sounds_save « Zachowaj ten dźwięk »
+#42 DIALOGUE 0.4 s
+#43 ROUTE dialogue:acid_sounds_name_dialog | MODE pro | EMPREINTE a620b048b2 | project=projet-1 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 LAYOUT CONTRAST « Anuluj » 1.96:1 (needs 4.5:1, 14 sp)
+#43 LAYOUT CONTRAST « Zachowaj » 1.93:1 (needs 4.5:1, 14 sp)
+#43 > retour
+#43 RETOUR
+#43 DIALOGUE 0.4 s
+#44 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 5d6827369f | project=projet-1 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 423 337
+#44 DOIGT acid_sounds_save « Zachowaj ten dźwięk »
+#44 DIALOGUE 0.4 s
+#45 ROUTE dialogue:acid_sounds_name_dialog | MODE pro | EMPREINTE a620b048b2 | project=projet-1 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 516 628
+#45 DOIGT name_clear
+#45 DIALOGUE 0.3 s
+#46 ROUTE dialogue:acid_sounds_name_dialog | MODE pro | EMPREINTE 709e85e3a2 | project=projet-1 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > ecris Nocny kurs
+#46 DIALOGUE 0.3 s
+#47 ROUTE dialogue:acid_sounds_name_dialog | MODE pro | EMPREINTE 892c80bf3f | project=projet-1 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 483 742
+#47 DOIGT acid_sounds_name_ok « Zachowaj »
+#47 DIALOGUE 0.4 s
+#48 ROUTE acid/tab_Sons | MODE pro | EMPREINTE ecc343e944 | project=projet-1 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 LAYOUT OVERLAP « Jasne » floats over the touchable « Dodaj efekt » (58 x 33 dp)
+#48 > glisse 30 280 30 940
+#48 DOIGT rien
+#49 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 1059ba02f4 | project=projet-1 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT OVERLAP « Jasne » floats over the touchable « Zmień nazwę „Nocny kurs” » (58 x 17 dp)
+#49 LAYOUT CONTRAST « Piła · ostry » 3.72:1 (needs 4.5:1, 12 sp)
+#49 > glisse 30 280 30 940
+#49 DOIGT rien
+#50 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 0fbfa3fbab | project=projet-1 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT OVERLAP « Jasne » floats over the touchable « Wyższa podstawa » (40 x 39 dp)
+#50 > glisse 30 280 30 860
+#50 DOIGT rien
+#51 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 15b68b2703 | project=projet-1 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > glisse 30 480 30 640
+#51 DOIGT rien
+#52 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 2465775140 | project=projet-1 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 294 310
+#52 DOIGT acid_generate « Zrób mi pattern »
+#53 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 0a40d0c69f | project=projet-1 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > touche 514 42
+#53 DOIGT top_play « Stop »
+#54 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 8e1a761e84 | project=projet-1 no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > touche 543 32
+#54 DOIGT top_play « Stop »
+#55 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 6c37ee98a2 | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > fin
+#55 BENCH-VERDICT ok where=seat.fin
+#55 FIN : fin

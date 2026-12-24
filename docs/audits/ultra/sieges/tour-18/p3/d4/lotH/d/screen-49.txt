@@ -1,0 +1,4 @@
+Écran 49 (616x1371)
+texte « Note kopieren » @ 290,1010
+texte « Duplizieren » @ 290,1082
+texte « Note löschen » @ 290,1154

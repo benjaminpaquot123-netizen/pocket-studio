@@ -1,0 +1,15 @@
+Écran 7 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 1 : choisis un style » @ 171,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Tech house House · 126 BPM La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. Pour l'idée : John Summit & Hayla – Where You Are (2023) » [coupé] @ 294,205
+bouton « Acid house House · 130 BPM L'acid d'aujourd'hui, née à Chicago en 1987 : la petite machine magique, la TB-303, fait « couiner » une ligne de basse qui tourne et s'ouvre, sur un kick de 909 qui frappe. Pour l'idée : Charlotte de Witte – Doppler (2020) » @ 294,348
+icône ▶ @ 57,300
+bouton « UK Garage House · 132 BPM Le « 2-step » anglais de la fin des années 90 : une grosse caisse qui saute des temps, des charleys qui balancent, un orgue jazzy et des bouts de voix. Son nom vient d'un club de New York. Pour l'idée : Jorja Smith – Little Things (2023) » @ 294,546
+icône ▶ @ 57,498
+bouton « Afro house House · 122 BPM La house d'Afrique du Sud portée par les percussions : congas, shaker, marimba et nappes chaudes. Pour l'idée : • Adam Port & Stryv feat. Malachiii – Move (2024) • Black Coffee feat. David Guetta & Delilah Montagu – Drive (2021) • Master KG feat. Nomcebo Zikode – Jerusalema (2019) • Black Coffee feat. Bucie – Superman (2009) • Zakes Bantwini & Kasango – Osama (2021) • Mafikizolo feat. Uhuru – Khona (2013) » [coupé] @ 294,964
+icône ▶ @ 57,696
+bouton ▶ «  Créer et écouter » @ 322,874
+bouton « Choisir ce style et continuer » @ 322,958

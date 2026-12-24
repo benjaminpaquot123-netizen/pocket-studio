@@ -1,0 +1,40 @@
+Écran 37 (588x1278)
+texte « Fais-moi un morceau » @ 191,35
+icône ✕ @ 546,48
+texte « Étape 8 sur 8 · Acid techno » @ 146,69
+bouton « Changer » @ 424,120
+texte « Ce morceau sera en mode Simple. » @ 181,120
+titre « QUATRE BRIQUES » @ 177,237
+bouton « ? » @ 290,237
+texte « Comme un vrai morceau de club : les sons s'empilent, puis le Break fait une pause sans kick ni basse avant le dernier Drop. » @ 294,316
+texte « A » @ 63,394
+texte « Intro · la batterie pour démarrer » @ 255,388
+texte « Kick, Charley fermé » @ 189,416
+texte « B » @ 63,463
+texte « Groove · le groove, avec la basse » @ 264,457
+texte « Kick, Clap, Charley fermé, Montée de souffle » @ 303,485
+texte « C » @ 63,532
+texte « Drop · tout le monde joue » @ 225,526
+texte « Kick, Clap, Charley fermé, Charley ouvert, Cymbale, Impact » @ 322,568
+texte « D » @ 63,628
+texte « Break · une pause sans kick ni basse » @ 285,622
+texte « Charley fermé, Charley ouvert, Montée de souffle » @ 322,664
+texte « Le morceau : Intro → Groove → Montée → Drop → Break → Montée → Drop → Fin : environ 5 min 10. » @ 294,733
+titre « TON MORCEAU ACID TECHNO » @ 218,847
+texte « Tempo 138 BPM. » @ 126,892
+texte « Kick (grosse caisse) » @ 281,937
+texte « Kick » @ 525,937
+texte « 1 » @ 105,1021
+texte « 2 » @ 231,1021
+texte « 3 » @ 357,1021
+texte « 4 » @ 483,1021
+texte « Charley ouvert » @ 234,1063
+texte « Charley ouvert » @ 478,1063
+texte « 1 » @ 105,1147
+texte « 2 » @ 231,1147
+texte « 3 » @ 357,1147
+texte « 4 » @ 483,1147
+texte « Clap » [coupé] @ 279,1176
+texte « Clap » [coupé] @ 524,1179
+bouton « Retour » @ 151,1224
+bouton « Créer le morceau » @ 436,1224

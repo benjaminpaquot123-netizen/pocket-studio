@@ -1,0 +1,19 @@
+Écran 52 (616x1371)
+texte « Meine Projekte » @ 397,42
+texte « Tempo » @ 205,77
+texte « Aufnehmen » @ 464,102
+texte « Ab einem Teil » @ 424,139
+texte « Stoppen » @ 560,174
+texte « Deine Spuren » @ 234,246
+texte « Der Guide: Wo dein Song steht » @ 425,968
+bouton « Beschriftungen ausblenden » @ 203,1046
+bouton « 🐞 Bug melden » @ 464,1031
+texte « Teile und Spuren » @ 161,1139
+texte « Datei oder Video » @ 477,1137
+texte « Spielen, aufnehmen » @ 331,1134
+texte « Rhythmus » @ 62,1166
+texte « Lautstärken » @ 304,1172
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

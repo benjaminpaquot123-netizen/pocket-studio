@@ -1,0 +1,309 @@
+Écran 35 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A im Loop Takt 1/2 » [désactivé] @ 260,114
+bouton « ? » @ 571,114
+icône « Teil: A » ▾ @ 67,180
+bouton ● «  Meine Pads aufnehmen » [coupé] @ 205,239
+icône (chronomètre) «  2 » [coupé] @ 448,239
+icône (horloge et flèche) [coupé] @ 551,239
+titre « STEPS: ALLE PADS » @ 184,333
+bouton « ? » @ 304,333
+bouton « Alle Pads » [sélectionné] @ 501,334
+texte « ◀ » @ 174,418
+bouton « 1 » @ 255,418
+bouton « 2 » [sélectionné] @ 336,418
+texte « ▶ » [désactivé] @ 417,418
+texte « Takt » @ 64,419
+bouton « ? » @ 107,418
+bouton « Folgen » @ 101,499
+texte « Kick » @ 96,564
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 164,563
+bouton [état « leer »] @ 190,563
+bouton [état « leer »] @ 216,563
+bouton [état « leer »] @ 242,563
+bouton [sélectionné, état « Schlag, Stärke 50 % »] @ 268,563
+bouton [état « leer »] @ 294,563
+bouton [état « leer »] @ 320,563
+bouton [état « leer »] @ 346,563
+bouton [sélectionné, état « Schlag, Stärke 50 % »] @ 373,563
+bouton [état « leer »] @ 400,563
+bouton [état « leer »] @ 427,563
+bouton [état « leer »] @ 454,563
+bouton [sélectionné, état « Schlag, Stärke 50 % »] @ 481,563
+bouton [état « leer »] @ 508,563
+bouton [état « leer »] @ 535,563
+bouton [état « leer »] @ 562,563
+texte « Kick 2 » @ 96,600
+bouton [état « leer »] @ 164,599
+bouton [état « leer »] @ 190,599
+bouton [état « leer »] @ 216,599
+bouton [état « leer »] @ 242,599
+bouton [état « leer »] @ 268,599
+bouton [état « leer »] @ 294,599
+bouton [état « leer »] @ 320,599
+bouton [état « leer »] @ 346,599
+bouton [état « leer »] @ 373,599
+bouton [état « leer »] @ 400,599
+bouton [état « leer »] @ 427,599
+bouton [état « leer »] @ 454,599
+bouton [état « leer »] @ 481,599
+bouton [état « leer »] @ 508,599
+bouton [état « leer »] @ 535,599
+bouton [état « leer »] @ 562,599
+texte « Snare » @ 96,636
+bouton [état « leer »] @ 164,635
+bouton [état « leer »] @ 190,635
+bouton [état « leer »] @ 216,635
+bouton [état « leer »] @ 242,635
+bouton [état « leer »] @ 268,635
+bouton [état « leer »] @ 294,635
+bouton [état « leer »] @ 320,635
+bouton [état « leer »] @ 346,635
+bouton [état « leer »] @ 373,635
+bouton [état « leer »] @ 400,635
+bouton [état « leer »] @ 427,635
+bouton [état « leer »] @ 454,635
+bouton [état « leer »] @ 481,635
+bouton [état « leer »] @ 508,635
+bouton [état « leer »] @ 535,635
+bouton [état « leer »] @ 562,635
+texte « Snare 2 » @ 96,672
+bouton [état « leer »] @ 164,671
+bouton [état « leer »] @ 190,671
+bouton [état « leer »] @ 216,671
+bouton [état « leer »] @ 242,671
+bouton [état « leer »] @ 268,671
+bouton [état « leer »] @ 294,671
+bouton [état « leer »] @ 320,671
+bouton [état « leer »] @ 346,671
+bouton [état « leer »] @ 373,671
+bouton [état « leer »] @ 400,671
+bouton [état « leer »] @ 427,671
+bouton [état « leer »] @ 454,671
+bouton [état « leer »] @ 481,671
+bouton [état « leer »] @ 508,671
+bouton [état « leer »] @ 535,671
+bouton [état « leer »] @ 562,671
+texte « Clap » @ 96,708
+bouton [état « leer »] @ 164,707
+bouton [état « leer »] @ 190,707
+bouton [état « leer »] @ 216,707
+bouton [état « leer »] @ 242,707
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 268,707
+bouton [état « leer »] @ 294,707
+bouton [état « leer »] @ 320,707
+bouton [état « leer »] @ 346,707
+bouton [état « leer »] @ 373,707
+bouton [état « leer »] @ 400,707
+bouton [état « leer »] @ 427,707
+bouton [état « leer »] @ 454,707
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 481,707
+bouton [état « leer »] @ 508,707
+bouton [état « leer »] @ 535,707
+bouton [état « leer »] @ 562,707
+texte « Hi-Hat » @ 96,744
+bouton [état « leer »] @ 164,743
+bouton [état « leer »] @ 190,743
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 216,743
+bouton [état « leer »] @ 242,743
+bouton [état « leer »] @ 268,743
+bouton [état « leer »] @ 294,743
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 320,743
+bouton [état « leer »] @ 346,743
+bouton [état « leer »] @ 373,743
+bouton [état « leer »] @ 400,743
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 427,743
+bouton [état « leer »] @ 454,743
+bouton [état « leer »] @ 481,743
+bouton [état « leer »] @ 508,743
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 535,743
+bouton [sélectionné, état « Schlag, Stärke 100 % »] @ 562,743
+texte « Offene Hi-Hat » @ 96,780
+bouton [état « leer »] @ 164,779
+bouton [état « leer »] @ 190,779
+bouton [état « leer »] @ 216,779
+bouton [état « leer »] @ 242,779
+bouton [état « leer »] @ 268,779
+bouton [état « leer »] @ 294,779
+bouton [état « leer »] @ 320,779
+bouton [état « leer »] @ 346,779
+bouton [état « leer »] @ 373,779
+bouton [état « leer »] @ 400,779
+bouton [état « leer »] @ 427,779
+bouton [état « leer »] @ 454,779
+bouton [état « leer »] @ 481,779
+bouton [état « leer »] @ 508,779
+bouton [état « leer »] @ 535,779
+bouton [état « leer »] @ 562,779
+texte « Tiefes Tom » @ 96,816
+bouton [état « leer »] @ 164,815
+bouton [état « leer »] @ 190,815
+bouton [état « leer »] @ 216,815
+bouton [état « leer »] @ 242,815
+bouton [état « leer »] @ 268,815
+bouton [état « leer »] @ 294,815
+bouton [état « leer »] @ 320,815
+bouton [état « leer »] @ 346,815
+bouton [état « leer »] @ 373,815
+bouton [état « leer »] @ 400,815
+bouton [état « leer »] @ 427,815
+bouton [état « leer »] @ 454,815
+bouton [état « leer »] @ 481,815
+bouton [état « leer »] @ 508,815
+bouton [état « leer »] @ 535,815
+bouton [état « leer »] @ 562,815
+texte « Mittleres Tom » @ 96,852
+bouton [état « leer »] @ 164,851
+bouton [état « leer »] @ 190,851
+bouton [état « leer »] @ 216,851
+bouton [état « leer »] @ 242,851
+bouton [état « leer »] @ 268,851
+bouton [état « leer »] @ 294,851
+bouton [état « leer »] @ 320,851
+bouton [état « leer »] @ 346,851
+bouton [état « leer »] @ 373,851
+bouton [état « leer »] @ 400,851
+bouton [état « leer »] @ 427,851
+bouton [état « leer »] @ 454,851
+bouton [état « leer »] @ 481,851
+bouton [état « leer »] @ 508,851
+bouton [état « leer »] @ 535,851
+bouton [état « leer »] @ 562,851
+texte « Hohes Tom » @ 96,888
+bouton [état « leer »] @ 164,887
+bouton [état « leer »] @ 190,887
+bouton [état « leer »] @ 216,887
+bouton [état « leer »] @ 242,887
+bouton [état « leer »] @ 268,887
+bouton [état « leer »] @ 294,887
+bouton [état « leer »] @ 320,887
+bouton [état « leer »] @ 346,887
+bouton [état « leer »] @ 373,887
+bouton [état « leer »] @ 400,887
+bouton [état « leer »] @ 427,887
+bouton [état « leer »] @ 454,887
+bouton [état « leer »] @ 481,887
+bouton [état « leer »] @ 508,887
+bouton [état « leer »] @ 535,887
+bouton [état « leer »] @ 562,887
+texte « Rim » @ 96,924
+bouton [état « leer »] @ 164,923
+bouton [état « leer »] @ 190,923
+bouton [état « leer »] @ 216,923
+bouton [état « leer »] @ 242,923
+bouton [état « leer »] @ 268,923
+bouton [état « leer »] @ 294,923
+bouton [état « leer »] @ 320,923
+bouton [état « leer »] @ 346,923
+bouton [état « leer »] @ 373,923
+bouton [état « leer »] @ 400,923
+bouton [état « leer »] @ 427,923
+bouton [état « leer »] @ 454,923
+bouton [état « leer »] @ 481,923
+bouton [état « leer »] @ 508,923
+bouton [état « leer »] @ 535,923
+bouton [état « leer »] @ 562,923
+texte « Cowbell » @ 96,960
+bouton [état « leer »] @ 164,959
+bouton [état « leer »] @ 190,959
+bouton [état « leer »] @ 216,959
+bouton [état « leer »] @ 242,959
+bouton [état « leer »] @ 268,959
+bouton [état « leer »] @ 294,959
+bouton [état « leer »] @ 320,959
+bouton [état « leer »] @ 346,959
+bouton [état « leer »] @ 373,959
+bouton [état « leer »] @ 400,959
+bouton [état « leer »] @ 427,959
+bouton [état « leer »] @ 454,959
+bouton [état « leer »] @ 481,959
+bouton [état « leer »] @ 508,959
+bouton [état « leer »] @ 535,959
+bouton [état « leer »] @ 562,959
+texte « Becken » @ 96,996
+bouton [état « leer »] @ 164,995
+bouton [état « leer »] @ 190,995
+bouton [état « leer »] @ 216,995
+bouton [état « leer »] @ 242,995
+bouton [état « leer »] @ 268,995
+bouton [état « leer »] @ 294,995
+bouton [état « leer »] @ 320,995
+bouton [état « leer »] @ 346,995
+bouton [état « leer »] @ 373,995
+bouton [état « leer »] @ 400,995
+bouton [état « leer »] @ 427,995
+bouton [état « leer »] @ 454,995
+bouton [état « leer »] @ 481,995
+bouton [état « leer »] @ 508,995
+bouton [état « leer »] @ 535,995
+bouton [état « leer »] @ 562,995
+texte « Shaker » @ 96,1032
+bouton [état « leer »] @ 164,1031
+bouton [état « leer »] @ 190,1031
+bouton [état « leer »] @ 216,1031
+bouton [état « leer »] @ 242,1031
+bouton [état « leer »] @ 268,1031
+bouton [état « leer »] @ 294,1031
+bouton [état « leer »] @ 320,1031
+bouton [état « leer »] @ 346,1031
+bouton [état « leer »] @ 373,1031
+bouton [état « leer »] @ 400,1031
+bouton [état « leer »] @ 427,1031
+bouton [état « leer »] @ 454,1031
+bouton [état « leer »] @ 481,1031
+bouton [état « leer »] @ 508,1031
+bouton [état « leer »] @ 535,1031
+bouton [état « leer »] @ 562,1031
+texte « Conga » @ 96,1068
+bouton [état « leer »] @ 164,1067
+bouton [état « leer »] @ 190,1067
+bouton [état « leer »] @ 216,1067
+bouton [état « leer »] @ 242,1067
+bouton [état « leer »] @ 268,1067
+bouton [état « leer »] @ 294,1067
+bouton [état « leer »] @ 320,1067
+bouton [état « leer »] @ 346,1067
+bouton [état « leer »] @ 373,1067
+bouton [état « leer »] @ 400,1067
+bouton [état « leer »] @ 427,1067
+bouton [état « leer »] @ 454,1067
+bouton [état « leer »] @ 481,1067
+bouton [état « leer »] @ 508,1067
+bouton [état « leer »] @ 535,1067
+bouton [état « leer »] @ 562,1067
+texte « Zap » @ 96,1104
+bouton [état « leer »] @ 164,1103
+bouton [état « leer »] @ 190,1103
+bouton [état « leer »] @ 216,1103
+bouton [état « leer »] @ 242,1103
+bouton [état « leer »] @ 268,1103
+bouton [état « leer »] @ 294,1103
+bouton [état « leer »] @ 320,1103
+bouton [état « leer »] @ 346,1103
+bouton [état « leer »] @ 373,1103
+bouton [état « leer »] @ 400,1103
+bouton [état « leer »] @ 427,1103
+bouton [état « leer »] @ 454,1103
+bouton [état « leer »] @ 481,1103
+bouton [état « leer »] @ 508,1103
+bouton [état « leer »] @ 535,1103
+bouton [état « leer »] @ 562,1103
+icône ↶ « Rückgängig » @ 59,1155
+image ↷ @ 164,1145
+bouton ■ « der Song » @ 264,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 20 % » [état « eingeklappt »] @ 553,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » [sélectionné] @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

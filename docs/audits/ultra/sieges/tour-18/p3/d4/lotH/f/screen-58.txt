@@ -1,0 +1,20 @@
+Écran 58 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 12 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+bouton « Créer tout de suite avec les choix conseillés » @ 294,257
+titre « MÉLODIE » @ 123,370
+texte « Un son plus aigu qui joue une petite mélodie sur les accords : le bout qu'on retient. » @ 294,469
+texte « En Afro house : un petit air de marimba qui revient toutes les trois cases : il tourne à côté des temps et fait danser. » @ 294,632
+texte « • Temps : chaque « 1, 2, 3, 4 » d'une mesure, là où on tape du pied. » @ 294,762
+texte « • Accord : plusieurs notes jouées ensemble. » @ 294,837
+texte « Créer cette piste » @ 255,921
+bouton [allumé] @ 507,921
+texte « Joue dans Drop et Break » @ 212,989
+titre « CHOISIS LE SON » @ 171,1094
+bouton (éclair) « Marimba Conseillé » [coupé, sélectionné] @ 294,1153
+icône ☆ [coupé] @ 498,1162
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

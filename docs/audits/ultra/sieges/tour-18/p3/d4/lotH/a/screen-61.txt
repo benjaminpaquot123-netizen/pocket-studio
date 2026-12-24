@@ -1,0 +1,109 @@
+Écran 61 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 249,42
+bouton « プロ » @ 527,42
+bouton « C · ドロップ » ▾ @ 652,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ▶ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « ドロップ ループ中 小節 1/1 » ▾ @ 251,114
+bouton (flèches en boucle) « ループ » [allumé, état « オン »] @ 1046,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,180
+onglet (touches de piano) « サウンド » [sélectionné] @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « ドラム 16パッド » [sélectionné] @ 199,180
+onglet « Acid 303 アシッドループ » @ 368,180
+onglet « ボーカル マイク » @ 541,180
+onglet « リミックス 分離 » @ 700,180
+bouton « シンセ » @ 844,180
+bouton + «  トラック » @ 1003,180
+image (flèches en boucle) @ 150,238
+texte « パート：C · ドロップ » @ 270,237
+texte « ループ中（⟳ ループ）。▶でこのパートだけ再生。 » @ 359,267
+bouton « キック » @ 198,341
+bouton « キック 2 » @ 328,341
+bouton « スネア » @ 459,341
+bouton « スネア 2 » @ 590,341
+bouton « クラップ » [coupé] @ 198,397
+bouton « ハイハット » [coupé] @ 328,397
+bouton « オープン- ハイハット » [coupé] @ 459,397
+bouton « ロータム » [coupé] @ 590,397
+bouton [sélectionné, état « ヒット、強さ 100 % »] @ 814,302
+bouton [état « 空 »] @ 837,302
+bouton [état « 空 »] @ 860,302
+bouton [état « 空 »] @ 883,302
+bouton [sélectionné, état « ヒット、強さ 100 % »] @ 906,302
+bouton [état « 空 »] @ 928,302
+bouton [état « 空 »] @ 950,302
+bouton [état « 空 »] @ 972,302
+bouton [sélectionné, état « ヒット、強さ 100 % »] @ 994,302
+bouton [état « 空 »] @ 1016,302
+bouton [état « 空 »] @ 1038,302
+bouton [état « 空 »] @ 1060,302
+bouton [sélectionné, état « ヒット、強さ 100 % »] @ 1082,302
+bouton [état « 空 »] @ 1104,302
+bouton [état « 空 »] @ 1126,302
+bouton [état « 空 »] @ 1148,302
+texte « キック » @ 747,302
+bouton [état « 空 »] @ 814,337
+bouton [état « 空 »] @ 837,337
+bouton [sélectionné, état « ヒット、強さ 100 % »] @ 860,337
+bouton [état « 空 »] @ 883,337
+bouton [état « 空 »] @ 906,337
+bouton [état « 空 »] @ 928,337
+bouton [état « 空 »] @ 950,337
+bouton [état « 空 »] @ 972,337
+bouton [état « 空 »] @ 994,337
+bouton [état « 空 »] @ 1016,337
+bouton [état « 空 »] @ 1038,337
+bouton [état « 空 »] @ 1060,337
+bouton [état « 空 »] @ 1082,337
+bouton [état « 空 »] @ 1104,337
+bouton [sélectionné, état « ヒット、強さ 100 % »] @ 1126,337
+bouton [état « 空 »] @ 1148,337
+texte « キック 2 » @ 747,338
+bouton [état « 空 »] @ 814,373
+bouton [état « 空 »] @ 837,373
+bouton [état « 空 »] @ 860,373
+bouton [état « 空 »] @ 883,373
+bouton [état « 空 »] @ 906,373
+bouton [état « 空 »] @ 928,373
+bouton [état « 空 »] @ 950,373
+bouton [état « 空 »] @ 972,373
+bouton [état « 空 »] @ 994,373
+bouton [état « 空 »] @ 1016,373
+bouton [état « 空 »] @ 1038,373
+bouton [état « 空 »] @ 1060,373
+bouton [état « 空 »] @ 1082,373
+bouton [état « 空 »] @ 1104,373
+bouton [état « 空 »] @ 1126,373
+bouton [état « 空 »] @ 1148,373
+texte « スネア » @ 747,374
+bouton [coupé, état « 空 »] @ 814,400
+bouton [coupé, état « 空 »] @ 837,400
+bouton [coupé, état « 空 »] @ 860,400
+bouton [coupé, état « 空 »] @ 883,400
+bouton [coupé, état « 空 »] @ 906,400
+bouton [coupé, état « 空 »] @ 928,400
+bouton [coupé, état « 空 »] @ 950,400
+bouton [coupé, état « 空 »] @ 972,400
+bouton [coupé, état « 空 »] @ 994,400
+bouton [coupé, état « 空 »] @ 1016,400
+bouton [coupé, état « 空 »] @ 1038,400
+bouton [coupé, état « 空 »] @ 1060,400
+bouton [coupé, état « 空 »] @ 1082,400
+bouton [coupé, état « 空 »] @ 1104,400
+bouton [coupé, état « 空 »] @ 1126,400
+bouton [coupé, état « 空 »] @ 1148,400
+texte « スネア 2 » [coupé] @ 747,402
+bouton (boussole) « ガイド  · どこで聴く？ スマホ、ストリーミング、クラブ？ 11 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

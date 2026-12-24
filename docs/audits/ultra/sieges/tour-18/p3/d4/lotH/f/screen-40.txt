@@ -1,0 +1,29 @@
+Écran 40 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 8 sur 13 · Afro house » @ 185,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « En Afro house : un petit « toc » de bois en 3-3-2 : il croise les congas et fait danser les hanches. » [coupé] @ 294,207
+texte « 1 » @ 105,290
+texte « 2 » @ 231,290
+texte « 3 » @ 357,290
+texte « 4 » @ 483,290
+texte « Aperçu : tu pourras changer ces cases plus tard dans la grille. » @ 294,354
+texte « Joue dans toutes les parties » @ 236,422
+titre « CHOISIS LE SON » @ 124,545
+bouton ▶ «   Avec le rythme » @ 382,545
+icône ← @ 78,629
+texte « Sons intégrés » @ 330,629
+bouton ♪ « Rim » @ 294,725
+icône ☆ @ 498,725
+bouton ♪ « Shaker » @ 294,833
+icône ☆ @ 498,833
+bouton ♪ « Conga » @ 294,941
+icône ☆ @ 498,941
+bouton ♪ « Cowbell » [sélectionné] @ 294,1049
+icône ☆ @ 498,1049
+bouton ♪ « Zap » [coupé] @ 294,1145
+icône ☆ @ 498,1154
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

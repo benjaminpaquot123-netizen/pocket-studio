@@ -1,0 +1,47 @@
+Écran 22 (1200x540)
+icône (dossier ouvert) ✓ « マイプロジェクト 1 保存しました » @ 249,42
+bouton « プロ » @ 527,42
+bouton « A · イントロ » ▾ @ 652,42
+icône ↶ @ 777,42
+icône ↷ [désactivé] @ 849,42
+icône ● @ 921,42
+bouton ■ « このパート » @ 996,42
+bouton ■ « 曲 » @ 1083,42
+icône (trois points reliés) @ 1155,42
+bouton « 185  BPM » @ 73,114
+icône (flèches en boucle) « イントロ ループ中 小節 1/1 » [désactivé] @ 238,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « 構成 » @ 60,180
+onglet (touches de piano) « サウンド » [sélectionné] @ 60,240
+onglet (curseurs) « ミックス » @ 60,300
+onglet (neuf points) « Live » @ 60,360
+onglet « その他 » ⋮ [coupé] @ 60,396
+onglet « ドラム 16パッド » @ 199,180
+onglet « Acid 303 アシッドループ » [sélectionné] @ 368,180
+onglet « ボーカル マイク » @ 541,180
+onglet « リミックス 分離 » @ 700,180
+bouton « シンセ » @ 844,180
+bouton + «  トラック » @ 1003,180
+texte « Acid 303 » @ 216,255
+bouton (étincelles) « パターンを作って » @ 394,357
+titre « ステップ 1 » @ 785,294
+bouton « ? » @ 856,294
+bouton (cadenas) « ロック » @ 1083,294
+texte « 休符 » @ 726,366
+bouton « C » [coupé] @ 726,406
+bouton « C# » [coupé] @ 760,405
+bouton « D » [coupé] @ 792,406
+bouton « D# » [coupé] @ 826,405
+bouton « E » [coupé] @ 859,406
+bouton « F » [coupé] @ 925,406
+bouton « F# » [coupé] @ 959,405
+bouton « G » [coupé] @ 992,406
+bouton « G# » [coupé] @ 1025,405
+bouton « A » [coupé] @ 1058,406
+bouton « A# » [coupé] @ 1092,405
+bouton « B » [coupé] @ 1125,406
+bouton (boussole) « ガイド  · 長さと8小節のグリッド 6 % » ⌃ [état « 折りたたみ »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  メモ » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « フィードバックモード » @ 468,510

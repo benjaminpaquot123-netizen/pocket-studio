@@ -1,0 +1,26 @@
+Écran 45 (588x1278)
+texte « Fais-moi un morceau » @ 211,36
+icône ✕ @ 546,54
+texte « Étape 10 sur 13 · Afro house » @ 190,78
+texte « Ce morceau sera en mode Simple. » @ 195,132
+bouton « Changer » @ 468,132
+texte « • Mesure : un tour du rythme, quatre temps ; on compte « 1, 2, 3, 4 ». » [coupé] @ 294,216
+texte « • Accord : plusieurs notes jouées ensemble. » @ 294,277
+texte « • Effet : ce qui change le son (écho, filtre, distorsion…). » @ 294,352
+texte « Créer cette piste » @ 255,436
+bouton [allumé] @ 507,436
+texte « Joue dans Groove, Drop et Break » @ 268,504
+titre « CHOISIS LE SON » @ 171,609
+bouton (vagues) « 808 1 · Sélection House Sample d'un pack » [sélectionné] @ 294,687
+icône ☆ @ 498,687
+bouton (vagues) (dents de scie) « Basse ronde Brillant · tenu » @ 294,795
+icône ☆ @ 498,795
+bouton (vagues) (zigzag) « Basse sub Doux · tenu » @ 294,903
+icône ☆ @ 498,903
+bouton (vagues) (dents de scie) « Basse reese Brillant · tenu » @ 294,1011
+icône ☆ @ 498,1011
+bouton (vagues) (dents de scie) « Reese moderne Brillant · épais » @ 294,1119
+icône ☆ @ 498,1119
+bouton « Basse wobble Brillant · tenu » (vagues) (dents de scie) [coupé] @ 294,1180
+bouton « Retour » @ 151,1224
+bouton « Suivant » @ 436,1224

@@ -1,0 +1,51 @@
+Écran 78 (616x1371)
+icône (dossier ouvert) ✓ « Mein Projekt 1 Gespeichert » @ 179,42
+bouton « Einfach » @ 403,42
+icône ● @ 493,42
+bouton ■ « dieser Teil » @ 568,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « B im Loop Takt 1/2 » ▾ @ 274,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 468,114
+bouton « ? » @ 571,114
+icône (flèches en boucle) « Teil: B » ▾ @ 81,180
+texte « Im Loop (⟳ Loop). ▶ spielt nur diesen Teil. » @ 212,223
+texte « Löschen » [coupé] @ 98,245
+texte « Leeren · Takt 2 » [coupé] @ 245,245
+texte « Tippe auf ein Kästchen, um einen Schlag hinzuzufügen, wisch mit dem Finger, um mehrere zu malen. Lang auf einen Schlag drücken: Stärke und Rolls (×2 bis ×8). » @ 308,306
+bouton « 1 Takt » @ 166,395
+bouton « 2 » [sélectionné] @ 265,395
+bouton « 3 » @ 346,395
+bouton « 4 » @ 427,395
+texte « Länge » @ 72,395
+titre « PAD-SOUND » @ 149,512
+bouton « ? » @ 235,512
+texte « Hi-Hat (synthetisiert) » @ 308,561
+bouton (notes sur une pile) «  Sound ändern » @ 308,624
+bouton (curseurs) «  Pad-Einstellungen » @ 308,708
+texte « Pad-Lautstärke » @ 280,771
+texte « 80 % » @ 546,771
+curseur [état « 80 % », à 80 %, poignée @ 464,834] @ 308,834
+bouton « Metronom » @ 119,966
+bouton « Einzähler » @ 281,966
+bouton « ? » @ 387,966
+texte « Swing » @ 77,1036
+bouton « ? » @ 133,1035
+texte « 0 % » @ 553,1035
+texte « − » [désactivé, coupé] @ 85,1097
+texte « + » [coupé] @ 530,1097
+curseur [coupé, état « 0 % », à 0 %, poignée @ 135,1101] @ 308,1101
+icône ↶ « Rückgängig » @ 59,1155
+image ↷ @ 165,1145
+bouton ▶ « der Song » @ 265,1155
+texte « 120 Tempo » @ 360,1155
+icône ⋮ « Mehr » @ 455,1155
+icône (boussole) « Guide 28 % » [état « eingeklappt »] @ 554,1155
+onglet (lignes et note) « Mein Song » @ 56,1251
+onglet (quatre carrés) « Rhythmus » [sélectionné] @ 181,1251
+onglet (touches de piano) « Tastatur » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Teilen » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Notieren » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Feedback-Modus » @ 176,1341

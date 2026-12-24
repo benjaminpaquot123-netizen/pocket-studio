@@ -157,14 +157,30 @@ object AudioEdits {
         val newAt = punchNewAt(punch.clip, takeStart, perStep, rate)
         val fade = rate / 100
         val bars = Math.round(punch.until * perStep)
-        // Sung again up to its last step, the voice counts no step more: the take stops there with it (C18T-74).
-        val steps = kotlin.math.ceil(voice.frames.toDouble() / voice.sampleRate * bpm / 15.0 - 1e-6).toInt()
-        val stepsEnd = oldAt + (steps * perStep + 1e-6).toLong()
-        // In the song nothing loops: a voice heard early keeps its last word whole.
-        val last = if (punch.clip.song && bars - stepsEnd > 1) bars else stepsEnd
+        // C18T-74: how far the whole may go. A step past its bar line, a voice played once per part would miss every
+        // other pass: it stops on the line. Any other voice sung again up to its last step counts no step more.
+        val clip = punch.clip
+        val perPart = clip.once && !clip.song
+        val lastStep = clip.start + kotlin.math.ceil(voice.frames.toDouble() / voice.sampleRate * bpm / 15.0 - 1e-6).toInt()
+        val endStep = if (perPart) maxOf(punch.until, (lastStep + 3) / 4 * 4) else lastStep
+        val bounded = punch.until <= endStep
+        val begin = if (from < oldAt) punch.from else clip.start
+        val end = minOf(oldAt, from) + ((endStep - begin) * perStep + 1e-6).toLong()
+        // More than a rounding too long, a voice that nothing cuts at the line keeps its last word whole.
+        val takeEnd = if (!perPart && bars - end > 1) bars else end
         @Suppress("NAME_SHADOWING")
-        val take = if (punch.until > punch.clip.start + steps || newAt + take.frames <= last) take
-        else Pcm(take.data.copyOf((last - newAt).coerceAtLeast(0L).toInt() * take.channels), take.channels, rate)
+        val take = if (!bounded || newAt + take.frames <= takeEnd) take
+        else Pcm(take.data.copyOf((takeEnd - newAt).coerceAtLeast(0L).toInt() * take.channels), take.channels, rate)
+        @Suppress("NAME_SHADOWING")
+        val voice = resample(voice, rate).let { whole ->
+            val over = oldAt + whole.frames - end
+            if (!bounded || over <= 0 || (!perPart && over > 1)) return@let whole
+            val ch = whole.channels
+            val cut = Pcm(whole.data.copyOf((whole.frames - over).coerceAtLeast(0L).toInt() * ch), ch, rate)
+            // No click where more than a rounding goes.
+            if (over > 1) for (i in 0 until minOf(fade, cut.frames)) for (c in 0 until ch) cut.data[(cut.frames - 1 - i) * ch + c] *= i.toFloat() / fade
+            cut
+        }
         val sung = newAt + take.frames
         // The slope back to the voice ends with the last word (it is centred on the edge).
         val until = minOf(sung - fade / 2, bars)

@@ -53,32 +53,81 @@ object Freeze {
             listOfNotNull(t.layers.takeIf { it.isNotEmpty() }?.map { it.copy(label = "", role = "") })).toString().hashCode()
     }
 
+    /**
+     * The rest of what the frozen sound of track [id] depends on, apart from [signature] so that a track
+     * frozen before it was noted stays up to date: how long each part lasts (C18-rythme-323) and, only
+     * when the track ducks, what it ducks under and by how much (C18-rythme-459).
+     */
+    fun context(p: Project, id: Int): Int = listOf(p.song.map { p.partSteps(it) }, ducking(p, id)).toString().hashCode()
+
+    /** The key track [id] ducks under, its hits in every scene and the bus's depth; null when nothing makes it duck. */
+    private fun ducking(p: Project, id: Int): List<Any?>? {
+        val ch = InstrumentTrack.mixerChannel(id)
+        val key = p.mixer.heardSidechainKey
+        if (key < 0) return null
+        val bus = p.mixer.musicBus?.takeIf { ch in it.members && (it.depth > 0f || it.lowDepth > 0f) }
+        val pump = p.mixer.channels.getOrNull(ch)?.inserts.orEmpty().any { it.reactsToTheKick }
+        if (bus == null && !pump) return null
+        val track = p.instrumentTracks.firstOrNull { InstrumentTrack.mixerChannel(it.id) == key }?.id
+        val hits = p.allScenes.map { s ->
+            val lane = s.drums.lanes.getOrNull(key - Mixer.padChannel(0))?.takeIf { Mixer.isPad(key) }
+            when {
+                lane != null -> listOf(lane.hits.toSortedMap(), lane.loopSteps(s.drums.steps))
+                track == null -> null
+                track == 0 -> s.synthNotes
+                else -> s.trackNotes[track]
+            }
+        }
+        return listOf(key, bus?.let { listOf(it.depth, it.lowDepth, it.release, it.returns) }, hits)
+    }
+
     /** Track [id] is frozen but the song (or the track) changed since: « regèle-la ». */
-    fun isStale(p: Project, id: Int): Boolean = audioOf(p, id)?.let { it.frozenSignature != signature(p, id) } ?: false
+    fun isStale(p: Project, id: Int): Boolean {
+        val audio = audioOf(p, id) ?: return false
+        // « Seule » changes nothing in the frozen sound (the render leaves it out), and went to its strip ([frozen]).
+        val ch = InstrumentTrack.mixerChannel(id)
+        val same = audio.frozenSignature == signature(p, id) ||
+            audio.frozenSignature == signature(p.copy(mixer = p.mixer.copy(channels = p.mixer.channels.mapIndexed { i, c -> if (i == ch) c.copy(solo = !c.solo) else c })), id)
+        return !same || (audio.frozenContext != null && audio.frozenContext != context(p, id))
+    }
 
     /**
      * Track [id] frozen into a new audio track named [name], its sound [file] ([seconds] long) a song
-     * clip from the song's start; null when every audio track is taken or there is no song.
+     * clip from the song's start; null when every audio track is taken or there is no song. Muted or
+     * heard alone, it stays so (C18-rythme-343): its strip starts with the track's « Couper » and « Seule ».
      */
     fun frozen(p: Project, id: Int, file: String, seconds: Double, name: String): Project? {
         if (p.song.isEmpty() || isFrozen(p, id) || p.instrumentTracks.none { it.id == id }) return null
-        val grown = p.addAudioTrack(name.take(InstrumentTrack.MAX_NAME)) ?: return null
+        val grown = p.addAudioTrack(name.takeWhole(InstrumentTrack.MAX_NAME)) ?: return null
         val audio = grown.audioTracks.first { t -> p.audioTracks.none { it.id == t.id } }
         val track = p.track(id)
-        return grown.withAudioTrack(
+        return grown.withSwitchesMoved(InstrumentTrack.mixerChannel(id), AudioTrack.mixerChannel(audio.id)).withAudioTrack(
             audio.copy(
                 color = track.color,
-                clip = AudioClip(file, name.take(40), seconds, start = 0, song = true, bpm = p.tempoBpm),
+                clip = AudioClip(file, name.takeWhole(40), seconds, start = 0, song = true, bpm = p.tempoBpm),
                 frozenFrom = id,
                 frozenSignature = signature(p, id),
+                frozenContext = context(p, id),
             ),
         )
     }
 
-    /** « Dégeler »: the audio track of track [id]'s frozen sound goes; its notes play again. */
+    /** « Dégeler »: the audio track of track [id]'s frozen sound goes; its notes play again, muted or alone as that sound was. */
     fun unfrozen(p: Project, id: Int): Project {
         val audio = audioOf(p, id) ?: return p
-        return p.removeAudioTrack(audio.id)
+        return p.withSwitchesMoved(AudioTrack.mixerChannel(audio.id), InstrumentTrack.mixerChannel(id)).removeAudioTrack(audio.id)
+    }
+
+    /** Strip [to] muted and heard alone as strip [from] is; « Seule » leaves [from]: one switch to turn off, never a second one hidden. */
+    private fun Project.withSwitchesMoved(from: Int, to: Int): Project {
+        val strip = mixer.channels.getOrNull(from) ?: return this
+        return copy(mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c ->
+            when (i) {
+                to -> c.copy(mute = strip.mute, solo = strip.solo)
+                from -> c.copy(solo = false)
+                else -> c
+            }
+        }))
     }
 }
 

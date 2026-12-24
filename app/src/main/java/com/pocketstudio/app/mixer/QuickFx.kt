@@ -108,15 +108,24 @@ fun QuickFxPanel(ch: Int, channel: Channel, actions: QuickFxActions, kind: Sound
     var auditioning by remember(ch) { mutableStateOf<String?>(null) }
     // L02 (DIALOG-85): over a chain set by hand (no ready-made ambience matches it), an ambience asks before it overwrites.
     var pending by remember(ch) { mutableStateOf<String?>(null) }
-    val handSet = current == null && (channel.inserts.any { it.effect != com.pocketstudio.model.EffectType.NONE } ||
+    val effectsSet = current == null && (channel.inserts.any { it.effect != com.pocketstudio.model.EffectType.NONE } ||
         Macros.sanitized(channel.macros).withIndex().any { (i, v) -> kotlin.math.abs(v - Macros.DEFAULTS[i]) > 0.01f })
-    val choose: (String) -> Unit = { id -> if (handSet) pending = id else actions.applyFx(ch, id) }
+    // C18-rythme-390: an ambience puts its own reverb and echo too, so a send above zero asks as well. Nothing in the
+    // project tells a send set by hand from one the assistant put: the question is asked for both, its words fit both.
+    val sendsSet = current == null && channel.sends.any { it > 0f }
+    // C18-rythme-391: the ambience already lit, touched again, is left as it is (put again, it lost the parts ticked for it).
+    val choose: (String) -> Unit = { id ->
+        if (id != current?.id) { if (effectsSet || sendsSet) pending = id else actions.applyFx(ch, id) }
+    }
     pending?.let { id ->
         com.pocketstudio.ui.ScaledAlertDialog(
             onDismissRequest = { pending = null },
             modifier = Modifier.testTag("fx_overwrite"),
             title = { Text(tr("Remplacer tes effets ?")) },
-            text = { Text(tr("Cette ambiance remplace les effets que tu as réglés sur cette piste.")) },
+            text = {
+                Text(if (effectsSet) tr("Cette ambiance remplace les effets que tu as réglés sur cette piste.")
+                else tr("Cette ambiance remplace la réverbe et l'écho de cette piste."))
+            },
             confirmButton = {
                 TextButton(onClick = { pending = null; actions.applyFx(ch, id) }, modifier = Modifier.testTag("fx_overwrite_ok")) { Text(tr("Remplacer")) }
             },

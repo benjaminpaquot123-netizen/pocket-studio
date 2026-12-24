@@ -1,1 +1,6 @@
-{}
+{
+  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "点一格：添加音符。点一个音符：删除它。长按：它的菜单（力度、复制、删除…）。拖动：移动，拖末端：拉长。顶部数字：选中整小节。底部一栏：拖动设置力度。",
+  "Appui long : plus fort ou plus doux.": "长按：更响或更轻。",
+  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "锁定已关闭：键盘也会弹出音阶外的音。",
+  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "锁定已关闭：在其他键盘上，所有音都会响。"
+}

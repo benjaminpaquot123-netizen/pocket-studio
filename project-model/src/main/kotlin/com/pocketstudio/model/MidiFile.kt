@@ -142,9 +142,9 @@ object MidiFile {
         while (s < sceneSteps) {
             val a = acid.steps[s % acid.length]
             if (a.gate) {
-                // A slide overlaps the next note a little (legato: synths glide there); else half a step.
+                // A slide into a note overlaps it a little (legato: synths glide there); else half a step.
                 val pitch = (root + a.note + 12 * a.octave).coerceIn(0, 127)
-                out += MidiNote(1, pitch, offset + s * step, if (a.slide) step + step / 4 else step / 2, if (a.accent) 120 else 90)
+                out += MidiNote(1, pitch, offset + s * step, if (acid.holdsIntoNext(s % acid.length)) step + step / 4 else step / 2, if (a.accent) 120 else 90)
             }
             s++
         }

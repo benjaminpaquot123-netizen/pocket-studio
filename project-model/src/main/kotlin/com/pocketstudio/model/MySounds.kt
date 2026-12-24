@@ -85,13 +85,33 @@ object MySounds {
         else -> DEFAULT_KIND
     }
 
-    /** The kind of a pad's sound: its pad's kind ([padKind]) for a hit, a loop when it lasts. */
+    /**
+     * The kind of a pad's sound: a loop when it lasts, else what its name says; a name that says
+     * nothing is filed under no drum, whatever its pad ([padKind]) (V1-166: a whistle on the kick's pad).
+     */
     fun kindOfPad(padKind: String?, seconds: Double, name: String): String = when {
         name.startsWith("Voix") -> "vocal"
         seconds > LOOP_SECONDS + 0.5 -> "loop"
-        padKind != null && padKind in SoundPacks.KIND_LABELS -> padKind
-        else -> DEFAULT_KIND
+        padKind != null && padKind in SoundPacks.KIND_LABELS && says(name, padKind) -> padKind
+        else -> SAID.keys.firstOrNull { says(name, it) } ?: DEFAULT_KIND
     }
+
+    /** What a sound's name calls each family, the narrower ones first (« Charley ouvert » before « Charley »). */
+    private val SAID: Map<String, List<String>> = linkedMapOf(
+        "808" to listOf("808"),
+        "kick" to listOf("kick", "grosse caisse", "bass drum", "bd"),
+        "open_hat" to listOf("open hat", "openhat", "charley ouvert", "charleys ouverts"),
+        "snare" to listOf("snare", "caisse", "rim", "sd"),
+        "clap" to listOf("clap"),
+        "hat" to listOf("hat", "hihat", "charley", "charleston", "hh"),
+        "tom" to listOf("tom"),
+        "ride" to listOf("ride", "crash", "cymbale", "cymbal"),
+        "perc" to listOf("perc", "percu", "percussion", "conga", "bongo", "shaker", "cowbell", "tambourin"),
+    )
+
+    /** Whole words only (« Tomate » is no tom), an ending « s » or a number apart (« Kicks », « Kick2 »). */
+    private fun says(name: String, kind: String): Boolean =
+        SAID[kind].orEmpty().any { Regex("(?<![\\p{L}\\d])" + Regex.escape(it) + "s?(?!\\p{L})", RegexOption.IGNORE_CASE).containsMatchIn(name) }
 
     /** The family of drum pad [lane]'s own voice (pad 1 a kick, pad 3 a snare…), as the library opens on it. */
     fun padKind(lane: Int): String = when (lane) {
@@ -196,8 +216,9 @@ class MySoundStore(val dir: File) {
         val left = all - gone
         val sure = !refused
         write(left)
-        // A refused entry may name this file too: it stays then, beside the memory of that list.
-        if (sure && left.none { it.file == gone.file }) File(dir, gone.file).delete()
+        // A refused entry may name this file too: it stays then, beside the memory of that list. So does a
+        // file that is not this entry's own (two entries mixed up by a damaged list): it is another sound's.
+        if (sure && gone.file == "${gone.id}.wav" && left.none { it.file == gone.file }) File(dir, gone.file).delete()
         return true
     }
 

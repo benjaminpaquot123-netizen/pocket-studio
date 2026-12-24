@@ -1,1 +1,5 @@
-{}
+{
+  "▶ joue la musique du projet et la première ligne de la page qui a une boucle.": "▶ odtwarza muzykę projektu i pierwszy rząd strony z pętlą.",
+  "▶ : lance la musique du projet et, s'il n'y a pas de pads allumés, la première ligne qui a une boucle. ■ arrête tout.": "▶: uruchamia muzykę projektu i, jeśli żaden pad nie gra, pierwszy rząd z pętlą. ■ zatrzymuje wszystko.",
+  "Le pack %s ne s'est pas chargé. Choisis-le encore pour réessayer.": "Paczka %s się nie wczytała. Wybierz ją jeszcze raz, aby spróbować ponownie."
+}

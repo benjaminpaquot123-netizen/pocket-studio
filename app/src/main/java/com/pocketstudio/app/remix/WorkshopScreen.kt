@@ -298,10 +298,10 @@ private fun WorkshopFilter.label(): String = when (this) {
     else -> StemStore.label(Demucs.STEMS[stem!!])
 }
 
-/** W9: where a piece serves, in a word: « Pad 5 », the song's part (« Morceau » without one), « Live ». */
+/** W9: where a piece serves, in a word: « Pad 5 du Live » (a piece only goes on the Live's pads), the song's part (« Morceau » without one), « Live ». */
 @Composable
 internal fun PieceUse.label(): String = when (kind) {
-    PieceUse.PAD -> tr("Pad %d", pad + 1)
+    PieceUse.PAD -> tr("Pad %d du Live", pad + 1)
     PieceUse.TRACK -> part.ifBlank { tr("Morceau") }
     else -> tr("Live")
 }

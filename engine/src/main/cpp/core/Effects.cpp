@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace ps {
 
@@ -70,6 +71,9 @@ void Biquad::highPassQ(float rate, float freq, float q) {
     set((1 + cs) / 2, -(1 + cs), (1 + cs) / 2, 1 + alpha, -2 * cs, 1 - alpha);
 }
 
+// The low cut is wholly in from here up; below, it comes in little by little.
+constexpr float kLowCutOpen = 0.01f;
+
 void ParamEq::setParam(int p, float v) {
     if (p < 0 || p >= 4 || !std::isfinite(v)) return;
     p_[static_cast<size_t>(p)] = std::clamp(v, 0.0f, 1.0f);
@@ -88,19 +92,19 @@ void ParamEq::update() {
     const float db = (p_[1] - 0.5f) * 36.0f, q = expMap(p_[2], 0.3f, 10.0f);
     bellL_.peak(rate_, f, q, db);
     bellR_.peak(rate_, f, q, db);
-    if (p_[3] < 0.01f) {
-        cutL_.bypass();
-        cutR_.bypass();
-    } else {
-        cutL_.highPass(rate_, expMap(p_[3], 20.0f, 500.0f));
-        cutR_.highPass(rate_, expMap(p_[3], 20.0f, 500.0f));
-    }
+    // Closed, it keeps listening at its lowest (process() leaves it out): cut short, what it held would click.
+    const float cut = expMap(std::max(p_[3], kLowCutOpen), 20.0f, 500.0f);
+    cutL_.highPass(rate_, cut);
+    cutR_.highPass(rate_, cut);
 }
 
 void ParamEq::process(float* l, float* r, int n) {
+    // The low cut's share: all of it from kLowCutOpen up, none at 0 (the sound itself, untouched).
+    const float dry = std::max(0.0f, 1.0f - p_[3] / kLowCutOpen);
     for (int i = 0; i < n; ++i) {
-        l[i] = bellL_.process(cutL_.process(l[i]));
-        r[i] = bellR_.process(cutR_.process(r[i]));
+        const float cl = cutL_.process(l[i]), cr = cutR_.process(r[i]);
+        l[i] = bellL_.process(dry >= 1.0f ? l[i] : cl + dry * (l[i] - cl));
+        r[i] = bellR_.process(dry >= 1.0f ? r[i] : cr + dry * (r[i] - cr));
     }
 }
 
@@ -1260,6 +1264,35 @@ std::array<float, InsertSlot::kParams> longDefaults(int type) {
         default: return {0.0f, 0.0f, 0.0f, 0.0f};
     }
 }
+
+// longParams_ in two halves, for every type: the settings as they play (-1: not told yet), then
+// where a curve is taking them by the end of the next block (-1: nowhere).
+constexpr int kGlideParams = InsertSlot::kParams / 2;
+// A gliding setting moves every so many frames (its steps are then too small and too close to be heard).
+constexpr int kGlideFrames = 8;
+
+// The place of a setting in those halves (-1: it never slides). The compressor's mix, past them, takes
+// the place of its « auto » switch.
+int glidePlace(int type, int p) {
+    if (type == InsertSlot::Comp && p >= kGlideParams - 1) return p == 8 ? kGlideParams - 1 : -1;
+    return p >= 0 && p < kGlideParams ? p : -1;
+}
+int glideParam(int type, int place) { return type == InsertSlot::Comp && place == kGlideParams - 1 ? 8 : place; }
+
+// The equaliser's low cut, `frames` nearer to `to`: a curve that jumps would switch it in or out at once and
+// click. It takes 5 ms to come in or to go out, and no less for its whole way in between.
+constexpr size_t kLowCutPlace = 3;
+float lowCutToward(float now, float to, int frames) {
+    constexpr float kFrames = 240.0f;
+    if (now > kLowCutOpen) to = std::max(to, kLowCutOpen);
+    const float most = (now < kLowCutOpen || to < kLowCutOpen ? kLowCutOpen : 1.0f) * static_cast<float>(frames) / kFrames;
+    return now + std::clamp(to - now, -most, most);
+}
+
+// These keep the beat's place in the block they are given: never cut in pieces.
+bool wholeBlocks(int type) {
+    return type == InsertSlot::ChopperFx || type == InsertSlot::AutoPanFx || type == InsertSlot::WobbleFx;
+}
 }  // namespace
 
 void InsertSlot::releaseUnit() {
@@ -1282,16 +1315,16 @@ void InsertSlot::takeUnit() {
             if (echo_) {
                 echo_->setPingPong(type_ == PingPongFx);
                 // take() has just reset it (once: no second clear in the callback).
-                for (int k = 0; k < kParams; ++k) echo_->setParam(k, longParams_[static_cast<size_t>(k)]);
+                for (int k = 0; k < kGlideParams; ++k) echo_->setParam(k, longParams_[static_cast<size_t>(k)]);
             }
             break;
         case ReverbFx:
             reverb_ = pool_->reverbs.take();
-            if (reverb_) for (int k = 0; k < kParams; ++k) reverb_->setParam(k, longParams_[static_cast<size_t>(k)]);
+            if (reverb_) for (int k = 0; k < kGlideParams; ++k) reverb_->setParam(k, longParams_[static_cast<size_t>(k)]);
             break;
         case TapeStopFx:
             tape_ = pool_->tapeStops.take();
-            if (tape_) for (int k = 0; k < kParams; ++k) tape_->setParam(k, longParams_[static_cast<size_t>(k)]);
+            if (tape_) for (int k = 0; k < kGlideParams; ++k) tape_->setParam(k, longParams_[static_cast<size_t>(k)]);
             break;
         default: break;
     }
@@ -1341,8 +1374,10 @@ void InsertSlot::setType(int type) {
     if (type < 0 || type >= kTypes || type == type_) return;
     releaseUnit();
     type_ = type;
+    longParams_.fill(-1.0f);
     if (isLong(type_)) {
-        longParams_ = longDefaults(type_);
+        const auto defaults = longDefaults(type_);
+        std::copy_n(defaults.begin(), kGlideParams, longParams_.begin());
         takeUnit();
     }
     // A widener pushed with its two first params only does not inherit the spread of the last one here.
@@ -1370,7 +1405,20 @@ void InsertSlot::restartLfo() {
 }
 
 void InsertSlot::setParam(int p, float v) {
-    if (isLong(type_) && p >= 0 && p < kParams && std::isfinite(v)) longParams_[static_cast<size_t>(p)] = std::clamp(v, 0.0f, 1.0f);
+    // Past the settings (kParams + p, from the engine's curves): the setting p slides to v over the next block.
+    if (p >= kParams) {
+        p -= kParams;
+        const int place = glidePlace(type_, p);
+        if (place < 0 || !std::isfinite(v)) return;
+        if (longParams_[static_cast<size_t>(place)] >= 0.0f) {
+            longParams_[static_cast<size_t>(kGlideParams + place)] = std::clamp(v, 0.0f, 1.0f);
+            return;
+        }
+    }
+    if (const int place = glidePlace(type_, p); place >= 0 && std::isfinite(v)) {
+        longParams_[static_cast<size_t>(place)] = std::clamp(v, 0.0f, 1.0f);
+        longParams_[static_cast<size_t>(kGlideParams + place)] = -1.0f;
+    }
     switch (type_) {
         case Eq: eq_.setParam(p, v); break;
         case Comp: comp_.setParam(p, v); break;
@@ -1406,6 +1454,38 @@ void InsertSlot::setParam(int p, float v) {
 }
 
 void InsertSlot::process(float* l, float* r, int n) {
+    // Settings a curve is moving: they go straight to their place over the block, in small steps.
+    std::array<float, kGlideParams> from{}, to{};
+    bool gliding = false;
+    for (size_t k = 0; k < from.size(); ++k) {
+        from[k] = longParams_[k];
+        to[k] = std::exchange(longParams_[k + from.size()], -1.0f);
+        if (to[k] == from[k]) to[k] = -1.0f;
+        gliding = gliding || to[k] >= 0.0f;
+    }
+    if (gliding && n > 0) {
+        const float* key = key_;
+        const int piece = wholeBlocks(type_) ? n : kGlideFrames;
+        for (int at = 0; at < n; at += piece) {
+            const int m = std::min(piece, n - at);
+            const bool last = at + m >= n;
+            const float t = static_cast<float>(at + m) / static_cast<float>(n);
+            for (size_t k = 0; k < from.size(); ++k) {
+                if (to[k] < 0.0f) continue;
+                float v = last ? to[k] : from[k] + t * (to[k] - from[k]);
+                if (type_ == ParamEqFx && k == kLowCutPlace) v = lowCutToward(longParams_[k], v, m);
+                setParam(glideParam(type_, static_cast<int>(k)), v);
+            }
+            key_ = key ? key + at : nullptr;
+            process(l + at, r + at, m);  // nothing glides any more: one level deep
+        }
+        key_ = key;
+        // Not there yet: the rest of its way over the next block.
+        if (type_ == ParamEqFx && to[kLowCutPlace] >= 0.0f && longParams_[kLowCutPlace] != to[kLowCutPlace]) {
+            longParams_[kGlideParams + kLowCutPlace] = to[kLowCutPlace];
+        }
+        return;
+    }
     switch (type_) {
         case Eq: eq_.process(l, r, n); break;
         case Comp: comp_.process(l, r, n); break;

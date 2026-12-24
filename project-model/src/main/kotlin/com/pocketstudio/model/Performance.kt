@@ -351,13 +351,15 @@ fun Project.takeParts(take: PerformanceTake, end: Int): List<Pair<SongPart, Int>
  * Where « Annuler » of a take written into this project goes back to, [before] being the project
  * as the take began: its song, curves, scenes and song versions, without the take; but what was
  * set during the take and is no part of it (tempo, swing, the mixer and its effects, the
- * pads, the Live settings) stays as it is now. The settings the take's gestures moved
+ * pads, Pad Live's pack, page and stars, the Live settings and grid size) stays as it is now. The settings the take's gestures moved
  * ([gestured]) go back to where they were: the take moved them, the take takes them back.
  */
 fun Project.takeUndoTarget(before: Project, gestured: Set<AutoTarget>): Project {
     var back = before.copy(
         name = name, tempoBpm = tempoBpm, swing = swing, mixer = mixer,
         live = live, midiMap = midiMap, songLoops = songLoops, loopPart = loopPart, liveQuantum = liveQuantum, liveFx = liveFx,
+        // C18-live-13. The pads the last take played are the take's: back to those of the take before.
+        liveRows = liveRows, padLive = padLive.copy(take = before.padLive.take),
     )
     for (t in gestured) back = back.withSetting(t, before.settingOf(t))
     return back
@@ -428,7 +430,8 @@ fun Project.writeTake(take: PerformanceTake, end: Int, append: Boolean): TakeWri
                 val previous = changes.getOrNull(changes.size - 2)?.value ?: rest
                 if (last.value != previous) beat = last.beat + 1
             }
-            if (beat > lastBeat) continue
+            // C18-live-11: let go on the take's last beat, it stops with the take (a point just past its end), not never.
+            if (beat > lastBeat && !(target.isOnOff && beat == lastBeat + 1)) continue
             // Past the song curves' last point: not written (the take's parts go on).
             if (beat >= AutomationLane.MAX_SONG_BEATS) {
                 late++

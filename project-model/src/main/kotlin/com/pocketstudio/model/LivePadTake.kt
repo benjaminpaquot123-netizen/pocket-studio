@@ -88,7 +88,8 @@ object LivePadTake {
         if (tap.pad < 0) return emptyMap()
         val on = held[tap.pad]
         if (tap.cut) return held - tap.pad
-        if (on != null && on.clip?.oneShot != true) return when {
+        // C18-live-89: a hit still waiting for its beat is called off by a second tap, as a loop is (ClipLauncher::toggle).
+        if (on != null && (on.clip?.oneShot != true || on.from > tap.at)) return when {
             !tap.bar -> held - tap.pad
             on.origin == null && on.from > tap.at -> held + (tap.pad to on.copy(from = barLine(tap.at, beatsPerBar)))
             else -> held
@@ -153,6 +154,13 @@ object LivePadTake {
                 // A row launched: a pad still waiting waits for the bar line instead, one playing goes on.
                 if (!tap.bar) stop(tap.pad, tap.at)
                 else if (h.origin == null && h.from > tap.at) on[tap.pad] = h.copy(from = barLine(tap.at, beatsPerBar))
+                continue
+            }
+            // C18-live-89: a hit still waiting for its beat: called off by a second tap, moved to the bar line by its row.
+            val waiting = out.indexOfLast { it.pad == tap.pad && it.oneShot && !it.until.isFinite() && it.from > tap.at }
+            if (waiting >= 0) {
+                val line = barLine(tap.at, beatsPerBar)
+                if (tap.bar && line < end) out[waiting] = out[waiting].copy(from = line) else out.removeAt(waiting)
                 continue
             }
             begin(tap.pad, clip, Held(lineOf(tap, clip, beatsPerBar), strength(tap.velocity), tap.clip, tap.origin))

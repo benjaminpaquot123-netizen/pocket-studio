@@ -405,24 +405,34 @@ class PlayedTake(private val vm: RhythmViewModel) {
         val p = vm.project.value
         val name = takeName()
         val before = p.audioTracks.mapNotNull { it.clip?.file }.toSet()
-        if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, name, known = takeBpm)) return false
+        // C18-live-95: its bars as they were played, 3, 5 or 7 of them too (in bars of the song now).
+        val beats = bars * takeBeats
+        val whole = (beats / p.beatsPerBar).takeIf { beats % p.beatsPerBar == 0 }
+        if (!vm.placeInCell(com.pocketstudio.model.SongPart.audio(-1), p.scene, pcm, name, known = takeBpm, bars = whole)) {
+            // C18-live-74: another sound is being made: said, the take waits.
+            if (vm.sampleTask.value.let { it is SampleTask.Busy || it is SampleTask.Recording }) {
+                _message.value = tr("Un autre son se prépare : attends qu'il finisse, ta prise est toujours là.")
+            }
+            return false
+        }
         val back = keeper(pcm, bars)
         take = null
         _ui.value = PlayedTakeUi.Ready
         val said = tr("Ta prise est dans une brique du Live (Plus › Briques).")
-        _message.value = said
-        // LP-40-SUITE: undone (or emptied, or never placed), the take is in no brick: its word goes with it.
+        // C18-live-74: said once it is there, never before (every brick may be taken).
         vm.viewModelScope.launch {
             val ended = vm.sampleTask.first { it !is SampleTask.Busy }
             if (ended is SampleTask.Failed) {
                 // C18-live-75: in no brick: the take waits again. A full phone in our words, another reason (no track left) as it is.
                 vm.dismissSampleError()
-                _message.compareAndSet(said, null)
                 val full = ended.message == tr("Le son n'a pas pu être rangé sur le téléphone : il manque peut-être de la place.")
                 back(if (full) unwrittenWords() else ended.message)
                 return@launch
             }
             val file = vm.project.value.audioTracks.mapNotNull { it.clip }.firstOrNull { it.name == name && it.file !in before }?.file
+                ?: return@launch back(unwrittenWords())
+            _message.value = said
+            // LP-40-SUITE: undone (or emptied), the take is in no brick: its word goes with it.
             combine(vm.project, _message) { q, shown -> shown != said || q.audioTracks.none { it.clip != null && it.clip?.file == file } }.first { it }
             _message.compareAndSet(said, null)
         }

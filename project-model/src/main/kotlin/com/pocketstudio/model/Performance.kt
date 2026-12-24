@@ -173,6 +173,8 @@ data class TakeJournal(
     val gestures: List<TakeGesture> = emptyList(),
     val end: Int,
     val append: Boolean = false,
+    /** C18-live-04: the live pads played up to there, with their sounds (its [PadTakeRecord.track]: none yet). */
+    val pads: PadTakeRecord? = null,
 ) {
     /** The take again (its grid at the start, its launches and gestures). */
     fun take(): PerformanceTake {
@@ -201,9 +203,33 @@ fun Project.writeJournal(journal: TakeJournal, projectId: String, at: Long = Sys
     // Already in the song (written at ■ Fin, or at an opening the app was killed after): never twice.
     journal.takeId.isNotEmpty() && journal.takeId == liveTake -> TakeWritten(this, 0, 0, already = true)
     // The song it replaces is kept as a version (Versions du morceau).
-    else -> keepingVersion(writeTake(journal.take(), journal.end, journal.append && song.isNotEmpty()), at).let { w ->
-        if (w.parts > 0 && journal.takeId.isNotEmpty()) w.copy(project = w.project.copy(liveTake = journal.takeId)) else w
+    else -> (journal.append && song.isNotEmpty()).let { append ->
+        keepingVersion(writeTake(journal.take(), journal.end, append), at).let { w ->
+            if (w.parts == 0) return@let w
+            val alone = if (append) w.project else w.project.withPadsSetAside()
+            w.copy(project = if (journal.takeId.isNotEmpty()) alone.copy(liveTake = journal.takeId) else alone)
+        }
     }
+}
+
+/**
+ * C18-live-09: a new version of the song plays only what was played in it: the « Pads live » sounds of the
+ * takes before it, placed in the song it replaces, are heard no more but stay on their tracks, in « Prises ».
+ */
+fun Project.withPadsSetAside(): Project = audioTracks.filter { t -> t.clip?.let { it.song && it.name == DefaultNames.PADS_LIVE } == true }
+    .fold(this) { p, t -> p.withAudioTrack(t.copy(clip = null, previous = t.clip, older = t.otherTakes)) }
+
+/**
+ * The live pads a take played, bounced in [file] ([seconds] long), on a new audio track « Pads live » from
+ * song step [songStart]; [pads]: how each played (kept for « Pistes séparées », unless a take came since:
+ * not the [latest]). Not [heard]: a new version took its place, it waits in « Prises ». Null: no audio track left.
+ */
+fun Project.withPadsTrack(file: String, seconds: Double, songStart: Int, pads: PadTakeRecord, heard: Boolean = true, latest: Boolean = true): Project? {
+    val grown = addAudioTrack(DefaultNames.PADS_LIVE) ?: return null
+    val track = grown.audioTracks.firstOrNull { t -> audioTracks.none { it.id == t.id } } ?: return null
+    val clip = AudioClip(file, DefaultNames.PADS_LIVE, seconds, start = songStart, song = true, bpm = pads.bpm)
+    val written = grown.withAudioTrack(if (heard) track.copy(clip = clip) else track.copy(clip = null, previous = clip))
+    return if (!latest) written else written.let { g -> g.copy(padLive = g.padLive.copy(take = pads.copy(track = track.id))) }
 }
 
 /**

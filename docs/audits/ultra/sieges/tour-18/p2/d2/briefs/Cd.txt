@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d2/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d2/lotC/d (seat d, lot C; lang pt-BR, device tablet8, font 100, mode pro, options -, mission mon-morceau, budget 120 gestures).
+Profile (id t182-Cd): 41 ans, élève trois enfants ; confirmé, connaît les pistes, les effets et le mixage ; veut épater ses amis. Création : Fais créer un morceau afrobeats où tu choisis toi-même chaque instrument. Fonctions : TUT-083 = Garder ou enlever une ligne de batterie ; TUT-084 = Choisir le son d'une ligne de batterie, seul ou avec le rythme ; TUT-090 = Garder ou enlever une piste de basse, d'accords ou de mélodie ; TUT-091 = Choisir le son d'une piste de basse, d'accords ou de mélodie ; TUT-092 = Choisir le motif de la basse ; TUT-093 = Relire le résumé et créer le morceau. Act as this person (habits, patience, vocabulary).
+Mission mon-morceau; its 3 goals (ids, the bench checks them): son (un son du morceau de l'assistant changé), melodie (ses notes changées), structure (ses parties changées).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P049 | « Tes choix seront perdus. Tu pourras le relancer depuis Mes projets › « Nouveau morceau guidé ». »
+  - id=P054 | Descriptions des styles : ce que le morceau généré contient (« Le kick tape chaque temps sans jamais s'arrêter », « Peu de coups de kick, jamais au même endroit », ~20 phrases)
+Your report docs/audits/ultra/sieges/tour-18/p2/d2/lotC/d/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

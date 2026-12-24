@@ -1,0 +1,9 @@
+First read and follow docs/audits/ultra/sieges/tour-18/p2/d2/consignes-testeur.md (method v2) and write your report with EXACTLY its template.
+SEAT=docs/audits/ultra/sieges/tour-18/p2/d2/lotD/d (seat d, lot D; lang pl, device phoneLand, font 100, mode simple, options -, mission padlive, budget 120 gestures).
+Profile (id t182-Dd): 61 ans, tient un bar ; débutant motivé, a regardé deux vidéos, veut y arriver ; utilise surtout le pouce. Création : Fais tourner ton morceau synthwave en direct : fais entrer les pistes une par une, puis tout s'arrête net. Fonctions : LIV-001 = Lancer et arrêter la musique de la page Live ; LIV-002 = Lancer une brique entière, toutes ses pistes ensemble ; LIV-003 = Lancer une seule case ; LIV-004 = Arrêter une seule piste à la mesure + tout arrêter d'un coup ; LIV-006 = Couper ou remettre le son d'une piste ; LIV-007 = Choisir quand part ce que je lance. Act as this person (habits, patience, vocabulary).
+Mission padlive; its 3 goals (ids, the bench checks them): son (un pad sonne au 1er toucher), stop (tout s'arrête quand tu le demandes), prise (une performance est enregistrée).
+Promises to check, one « promesse: » line each in your report, with its id (one line per id, never twice):
+  - id=P075 | « Touche une case pour la lancer, la lettre pour lancer toute la ligne, ■ pour arrêter. »
+  - id=P077 | « Ce que tu lances part au prochain départ choisi… tout reste en rythme. » / option « Tout de suite » / « D'un coup »
+Your report docs/audits/ultra/sieges/tour-18/p2/d2/lotD/d/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
+Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.

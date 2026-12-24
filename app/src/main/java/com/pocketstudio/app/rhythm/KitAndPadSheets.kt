@@ -106,12 +106,12 @@ fun kitName(p: Project): String {
 /** The kinds of hits a kit made from a song is cut into: the head of its pads' names. */
 private val SONG_KINDS = setOf("Kick", "Caisse", "Charley")
 
-/** A kit's name on its pads keeps this many letters (DefaultNames.kitPad). */
+/** A kit's name on its pads kept this many letters, cut net, in the projects saved before DefaultNames.kitPad ended it with « … ». */
 private const val KIT_NAME_KEPT = 18
 
-/** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … ». */
+/** C18T-65, C18-rythme-253: a kit's name cut at [KIT_NAME_KEPT] letters ends after a whole word, with « … » (one that ends so already is left as it is). */
 private fun wholeWords(kit: String): String {
-    if (kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
+    if (kit.endsWith('…') || kit.length != KIT_NAME_KEPT || com.pocketstudio.model.StarterWizard.STYLES.any { it.name == kit }) return kit
     return kit.substringBeforeLast(' ', kit).trimEnd() + "…"
 }
 
@@ -174,7 +174,11 @@ private fun SheetClose(close: () -> Unit, tag: String) {
 @Composable
 fun KitSheetContent(current: String, kits: List<KitChoice>, choose: (String) -> Unit, close: () -> Unit, chosenId: String? = null) {
     // A pack's name longer than the pads keep ends with « … » on the chip ([kitName]): its tile is marked all the same.
-    val marked = chosenId ?: (kits.firstOrNull { it.name == current } ?: kits.singleOrNull { wholeWords(it.name.take(KIT_NAME_KEPT)) == current })?.id
+    val marked = chosenId ?: (
+        kits.firstOrNull { it.name == current }
+            // Its name as the pads keep it, or as a project saved before keeps it; two packs that read the same: neither is marked.
+            ?: kits.singleOrNull { DefaultNames.kitPad(it.name, 0).substringBefore(" · ") == current || wholeWords(it.name.take(KIT_NAME_KEPT)) == current }
+        )?.id
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val narrow = narrowSheet()
         if (narrow) {

@@ -10,7 +10,7 @@ Choix : `docs/decisions/c18t-42.md`.
 | C18-remix-70 | gêne | tenté | C18t42ArretTest#touchingTheWaveNeverLeavesAPassagePlayingWithoutAStop ; #zoomingWithTwoFingersLetsThePassagePlay |
 | V1-109 | gêne | tenté | C18t42LisibleTest#theBoardSaysItsTitleTheSongAndTheStretchWhole ; #theLargestLettersKeepTheTitleWhole |
 | C18-remix-183 | détail | tenté | C18t42TropLongTest#anInstrumentNeverSpeaksOfAPad ; #theLiveCellNeverSpeaksOfAPad |
-| C18-remix-172 | détail | tenté | C18t42AnnulerTest#undoingASecondPadDoesNotMakeTheFirstOneForgotten ; #theProjectsOwnUndoDoesNotMakeTheFirstPadForgotten ; #aPieceOnAPadIsKnownAgainWhenTheAppRestarts ; #aPadOfBeforeTheRestartSurvivesTheProjectsOwnUndo ; C18t42ShelfTest#aPieceWhoseEndMovedIsNoLongerTheOneOnThePad ; #aMarkPutBackDoesNotPassForTheSoundOfNow |
+| C18-remix-172 | détail | tenté, en partie (voir « Non pris ») | C18t42AnnulerTest#undoingASecondPadDoesNotMakeTheFirstOneForgotten ; #theProjectsOwnUndoDoesNotMakeTheFirstPadForgotten ; #aPieceOnAPadIsKnownAgainWhenTheAppRestarts ; #aPadOfBeforeTheRestartSurvivesTheProjectsOwnUndo ; C18t42ShelfTest#aPieceWhoseEndMovedIsNoLongerTheOneOnThePad ; #aMarkPutBackDoesNotPassForTheSoundOfNow |
 | C18-remix-14 | détail | tenté | C18t42MorceauTest#severalPiecesInTheSongSayWhereInTheWorkshop |
 | C18-remix-124 | détail | tenté | C18t42LotTest#undoOfThreePiecesSentTogetherTakesTheThreeBack |
 | C18-remix-22 | détail | tenté | C18t42PhrasesTest#phrasesLeftOutAreSaid |
@@ -79,7 +79,7 @@ corrige: C18-remix-163 | gravité: moyen
 corrige: C18-remix-70 | gravité: moyen
 corrige: V1-109 | gravité: moyen
 corrige: C18-remix-183 | gravité: mineur
-corrige: C18-remix-172 | gravité: mineur
+ne corrige pas: C18-remix-172 : en partie seulement ; reste un pad rempli depuis Pad Live ou Live › Pads (`AppRoot.kt` 868 et 6086, interdit ici) et quelques cas après une relance
 corrige: C18-remix-14 | gravité: mineur
 corrige: C18-remix-124 | gravité: mineur
 corrige: C18-remix-22 | gravité: mineur

@@ -479,6 +479,18 @@ private fun ContinueCard(ui: LaunchUi, onClick: () -> Unit, modifier: Modifier) 
 @Composable
 private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.ScrollHintState, tuto: LaunchTuto? = null) {
     @Composable fun Counted(card: @Composable () -> Unit) = Box(Modifier.scrollHintItem(hint)) { card() }
+    // Lot ACCUEIL-1, SEA-76: the tutorial under way, by its chapter, first: on a phone it sat under
+    // seven cards, out of sight (V1-236: « la carte pour le reprendre est visible sans défiler »).
+    val resume = tuto?.let { t -> actions.resumeTuto?.let { r -> { r(t.projectId) } } ?: actions.learn }
+    if (tuto != null && resume != null) {
+        Counted {
+            Choice(
+                Icons.Filled.School, tr("Reprendre le tuto"),
+                tr("Chapitre %1\$d/%2\$d · %3\$s", tuto.chapter, tuto.chapters, com.pocketstudio.app.tuto.tutoText(tuto.title)),
+                Neon.Acid, resume, "launch_tuto_resume",
+            )
+        }
+    }
     Counted {
         Choice(
             Icons.Filled.AutoAwesome, tr("Nouveau morceau"), tr("Un style en une touche, ou « Fais-moi un morceau »."),
@@ -512,17 +524,6 @@ private fun OtherChoices(actions: LaunchActions, hint: com.pocketstudio.ui.Scrol
             Choice(
                 Icons.Filled.Mic, tr("Enregistrer ma voix ou ma guitare"), tr("Le micro enregistre par-dessus ta musique, pile en rythme."),
                 Neon.Cyan, voice, "launch_voice",
-            )
-        }
-    }
-    // Lot ACCUEIL-1, SEA-76: the tutorial under way, by its chapter, beside « J'apprends ».
-    val resume = tuto?.let { t -> actions.resumeTuto?.let { r -> { r(t.projectId) } } ?: actions.learn }
-    if (tuto != null && resume != null) {
-        Counted {
-            Choice(
-                Icons.Filled.School, tr("Reprendre le tuto"),
-                tr("Chapitre %1\$d/%2\$d · %3\$s", tuto.chapter, tuto.chapters, com.pocketstudio.app.tuto.tutoText(tuto.title)),
-                Neon.Acid, resume, "launch_tuto_resume",
             )
         }
     }

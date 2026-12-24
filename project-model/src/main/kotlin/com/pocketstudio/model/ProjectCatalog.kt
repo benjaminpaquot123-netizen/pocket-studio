@@ -181,21 +181,41 @@ class ProjectCatalog(private val root: File, private val trash: File, private va
      * The projects of the cloud backup's copies ([ProjectStore] `backup`) that this phone does not
      * have (a phone set up again from Android's backup, which holds no sounds): each one written
      * back without its sounds (its pads back to the kit's). Never one in the list or the trash.
-     * Returns how many came back.
+     * Returns how many came back; [failed] hears of each one that could not be written (a full phone): it leaves
+     * nothing behind and can be asked for again (C18-fichiers-14).
      */
-    fun restoreFromBackup(): Int {
+    fun restoreFromBackup(failed: (id: String) -> Unit = {}): Int {
         val dir = backup ?: return 0
-        val known = knownIds()
+        // A folder with no project file in it, or only half of one under its temporary name (a restore the phone had no
+        // room for, or cut in the middle), is not a project it has. A damaged one is (see [repairFromCopy]).
+        val known = knownIds().filterNot { id ->
+            root.resolve(id).isDirectory && listOf(ProjectStore.MAIN, ProjectStore.BACKUP).none { File(root.resolve(id), it).exists() } &&
+                runCatching { store.load(id) }.getOrNull() == null &&
+                trash.listFiles().orEmpty().none { it.isDirectory && it.name.substringBefore('@') == id }
+        }
         var restored = 0
         dir.listFiles().orEmpty().filter { it.isFile && it.name.endsWith(ProjectStore.MIRROR) }.forEach { f ->
             val id = f.name.removeSuffix(ProjectStore.MIRROR)
             if (id in known || !PadSample(id, "").isSafe) return@forEach
-            val read = runCatching {
-                java.util.zip.GZIPInputStream(f.inputStream()).bufferedReader(Charsets.UTF_8).use { ProjectJson.decode(it.readText()) }.sanitized()
-            }.getOrNull() ?: return@forEach
-            runCatching { store.save(id, oneLiveOnly(id, read.withoutSounds(read.sampleFiles))) }.onSuccess { restored++ }
+            val read = store.loadMirror(id) ?: return@forEach
+            runCatching { store.save(id, oneLiveOnly(id, read)) }.onSuccess { restored++ }.onFailure {
+                store.folder(id).delete()  // only when empty: the sounds it may hold stay
+                failed(id)
+            }
         }
         return restored
+    }
+
+    /**
+     * C18-fichiers-35: the project [id], which nothing can read, written again from its compact copy ([ProjectStore.loadMirror]);
+     * its damaged files stay beside. Its name and how many sounds the copy could not bring back; null, nothing changed:
+     * no whole copy, or no room.
+     */
+    fun repairFromCopy(id: String): Pair<String, Int>? {
+        var lost = 0
+        val copy = store.loadMirror(id) { lost = it.size } ?: return null
+        if (!store.keepUnreadable(id)) return null
+        return runCatching { store.save(id, oneLiveOnly(id, copy)) }.map { copy.name to lost }.getOrNull()
     }
 
     /** A copy for the cloud backup of each project that has none (saved before the copies existed). */

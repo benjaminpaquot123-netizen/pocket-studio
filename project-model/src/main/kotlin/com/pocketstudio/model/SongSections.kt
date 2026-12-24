@@ -1,5 +1,6 @@
 package com.pocketstudio.model
 
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /** Step 5c: a part of an imported song found by its loudness ([SongSections.detect]): its name (saved in French), its bars. */
@@ -97,23 +98,54 @@ object SongSections {
  * brick), named after it (« Intro », « Refrain »), and the song's structure made of them, as long
  * as each part, from brique A on. Only for a song not written yet (no part, or the one part
  * [withRemixPlaced] made): a song of the user's own is never rewritten (null then). Scenes already
- * holding music are left alone: the bricks take the free ones.
+ * holding music are left alone: the bricks take the free ones, and the beat written plays on in
+ * each of them ([myBeat]; lot C18T-11: a voice « sur mon beat » was heard without it).
+ *
+ * The sections are counted in the song's bars of four beats, the parts in the project's bars, at the
+ * project's tempo: each part starts on the bar nearest to where its section is heard, and the last
+ * one lasts to the song's end (the bit of a bar [SongSections] left out included).
  */
 fun Project.withSongSections(sections: List<SongSection>): Project? {
     if (sections.isEmpty()) return null
     val placedOnly = song.size == 1 && song[0].bars != null && song[0].scene == 0 && remix.placed
     if (song.isNotEmpty() && !placedOnly) return null
     val inSong = song.map { it.scene }.toSet() - (if (placedOnly) setOf(0) else emptySet())
-    val scenes = allScenes.toMutableList()
-    val free = (0 until Scene.MAX).filter { it !in inSong && (scenes.getOrNull(it)?.isEmpty ?: true) && (scenes.getOrNull(it)?.label.isNullOrEmpty()) }
+    val before = allScenes
+    val free = (0 until Scene.MAX).filter { it !in inSong && (before.getOrNull(it)?.isEmpty ?: true) && (before.getOrNull(it)?.label.isNullOrEmpty()) }
     val labels = sections.map { it.label }.distinct()
     if (labels.size > free.size) return null
     val sceneOf = labels.zip(free).toMap()
+    val filled = myBeat()?.let { beat -> sceneOf.values.fold(switchScene(beat)) { p, i -> p.copySceneTo(i) }.switchScene(scene) } ?: this
+    val scenes = filled.allScenes.toMutableList()
     while (scenes.size <= (sceneOf.values.maxOrNull() ?: 0)) scenes.add(Scene(name = Scene.NAMES[scenes.size]))
     sceneOf.forEach { (label, i) -> scenes[i] = scenes[i].copy(label = label) }
     // The song's first bar on brique A's first bar (the song comes in at its first part).
-    val parts = sections.map { SongPart(scene = sceneOf.getValue(it.label), bars = it.bars.coerceIn(1, SongPart.MAX_BARS)) }
-    return copy(scenes = scenes, song = parts, remix = remix.copy(placed = true, atStep = 0, startBar = sections.first().fromBar)).sanitized()
+    val put = filled.copy(scenes = scenes, remix = remix.copy(placed = true, atStep = 0, startBar = sections.first().fromBar))
+    val bounds = put.sectionBounds(sections)
+    val parts = sections.flatMapIndexed { i, s ->
+        // Longer than a part can be: the brick plays on in the next one.
+        val bars = bounds[i + 1] - bounds[i]
+        (0 until bars step SongPart.MAX_BARS).map { SongPart(scene = sceneOf.getValue(s.label), bars = minOf(SongPart.MAX_BARS, bars - it)) }
+    }
+    return put.copy(song = parts).sanitized()
+}
+
+/** The brick « mon beat » is in: brique A (where a song without parts plays), else the one shown, else the first with music; null without any. */
+private fun Project.myBeat(): Int? = (listOf(0, scene) + allScenes.indices).firstOrNull { allScenes.getOrNull(it)?.isEmpty == false }
+
+/** The project's bars where each of [sections] starts, then the one where the song ends (the remix already put at the start). */
+private fun Project.sectionBounds(sections: List<SongSection>): List<Int> {
+    // Sixteenths of the project heard during one of the song's: 1 when the song follows the tempo.
+    val ratio = if (remix.songBpm > 0 && tempoBpm > 0) tempoBpm / remix.songBpm * remix.stretchFor(tempoBpm) else 1.0
+    val perBar = stepsPerBar.coerceAtLeast(1)
+    fun barAt(songBar: Int) = ((songBar - sections.first().fromBar) * 16 * ratio / perBar).roundToInt()
+    val bounds = ArrayList<Int>()
+    sections.forEachIndexed { i, s -> bounds += if (i == 0) 0 else barAt(s.fromBar).coerceAtLeast(bounds.last() + 1) }
+    // A single step over is rounding, not a bar more (as [remixOverrunSteps]).
+    val steps = remixSteps()
+    val end = if (steps > 0) ((steps.toLong() - 1 + perBar - 1) / perBar).toInt() else barAt(sections.last().let { it.fromBar + it.bars })
+    bounds += end.coerceAtLeast(bounds.last() + 1)
+    return bounds
 }
 
 /** Step 5c: where an imported song goes (« Mettre Boys dans mon projet »). */
@@ -133,15 +165,25 @@ data class SongImport(
     val bars: Int = 8,
     val bricks: Boolean = false,
 ) {
+    /** The passage counted in bars of [beatsPerBar] beats (the project's, as the sheet shows it) told in the song's bars of four. */
+    fun inSongBars(beatsPerBar: Int): SongImport = copy(fromBar = fromBar * beatsPerBar / 4, bars = bars * beatsPerBar / 4)
+
     companion object {
         /**
          * The safe choices for [p] (step 4e's rule): a project with neither music nor a tempo set
          * by a loop takes the song's tempo and key; one with its own keeps them. Bricks when the
-         * song's structure is still free.
+         * song's structure is still free and brique A empty: a beat there plays under the whole
+         * song as it is (lot C18T-11), without a copy of it in every brick. Unless the song
+         * ([songBeats] beats long, 0: not known) is longer than the one part brique A would play in:
+         * the bricks then keep its end, and the beat plays in each.
          */
-        fun defaults(p: Project): SongImport {
+        fun defaults(p: Project, songBeats: Double = 0.0): SongImport {
             val empty = !p.hasMusicOfItsOwn()
-            return SongImport(takeTempo = empty && p.tempoLead == null, setKey = empty, bricks = p.song.isEmpty())
+            val onePart = songBeats * 4 <= SongPart.MAX_BARS.toLong() * p.stepsPerBar + 1  // a step over is no cut (remixOverrunSteps)
+            return SongImport(
+                takeTempo = empty && p.tempoLead == null, setKey = empty,
+                bricks = p.song.isEmpty() && (p.allScenes.firstOrNull()?.isEmpty != false || !onePart),
+            )
         }
     }
 }

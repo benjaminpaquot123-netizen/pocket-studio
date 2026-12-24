@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -288,7 +289,13 @@ class GuideViewModel(
                 written = true
                 // The faders moved: the song's loudness, its sections and mono are measured again, as any measure.
                 write(cardId, optionId, doneWords(option)) { measure() }.invokeOnCompletion { pending.remove(key) }
-            }.invokeOnCompletion { if (!written) pending.remove(key) }
+            }.invokeOnCompletion { stopped ->
+                if (!written) pending.remove(key)
+                // C18T-56, C18-tuto-05: the listening it waited for was stopped ([cancelMeasure]): said, not given up silently.
+                if (!written && stopped is kotlinx.coroutines.CancellationException && scope.isActive) {
+                    _notices.tryEmit(tr("Réglage pas encore fait : le Guide doit finir d'écouter le morceau. Touche encore une fois ton choix."))
+                }
+            }
             return
         }
         write(cardId, optionId, doneWords(option)).invokeOnCompletion { pending.remove(key) }

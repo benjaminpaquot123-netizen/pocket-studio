@@ -120,4 +120,15 @@ class C18tN12MetreTest {
         assertEquals(p.drums, p.metre(4).metre(3).drums)
         assertEquals(listOf(0, 6, 12, 15, 18), p.drums { it.withSteps(24) }.played())
     }
+
+    /** Shortened under the loop first tried: its hidden bar waits whole, for when the loop is long again. */
+    @Test
+    fun theHiddenBarOfAGrownLoopChangedByHandWaitsWhole() {
+        val p = of(drums(0, 13, 16, 29, steps = 32)).metre(3).drums { it.withSteps(48) }.drums { it.toggle(0, 27) }.drums { it.withSteps(12) }
+        val back = p.metre(4)
+        assertEquals(listOf(0, 13), back.played())
+        assertEquals("the hit of the hidden bar is lost", listOf(0, 13, 16, 29), back.drums { it.withSteps(32) }.played())
+        assertEquals(p.drums, back.metre(3).drums)
+        assertEquals("the same, saved and opened meanwhile", p.drums, back.saved().metre(3).drums)
+    }
 }

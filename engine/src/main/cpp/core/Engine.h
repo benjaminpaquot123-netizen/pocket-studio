@@ -752,8 +752,9 @@ private:
     bool muteApplied_ = false, muteWasOn_ = false;
     void restorePunchMute();
     Automation automation_;
-    // `local`: the step from the scene's start (loop curves with a length of their own).
-    void applyAutomation(int patternStep, int songStep, int offset, int local);
+    // The curves' value on the transport's [step] ([local]: the scene's), and their slide to the next one.
+    void applyAutomation(int step, int offset, int local);
+    void slideCurves(int step);
     std::array<std::atomic<float>, kScopeFrames> outScope_{}, micScope_{};
     SpscFloatRing tap_{kTapCapacity};
     std::atomic<bool> tapOn_{false};
@@ -840,6 +841,20 @@ private:
         int tag = kRowTag;
     };
     std::array<SlotPlay, kSlots> slots_{};
+    // Where a curve is read: the drum loop's step, the song's (-1 outside it) and its track's.
+    struct CurveStep {
+        int pattern, song, local;
+    };
+    // Per slot (last: the master and the shared effects): the drums' loop its curves stay on when the drums start anew
+    // without it (a fill ending the part). steps 0: the drums' loop as it plays.
+    struct CurveClock {
+        int start = 0;
+        int steps = 0;
+    };
+    std::array<CurveClock, kSlots + 1> curveClocks_{};
+    int curveStart_ = 0;  // where the master's and shared effects' curves of the part's length count from
+    CurveStep curveStep(int32_t target, int step) const;
+    void keepCurveClock(int k, int step, int offset, bool drumsAnew);
     bool anyPending_ = false;
     std::array<std::atomic<int>, kSlots> slotTag_{}, slotPending_{}, slotStart_{};
     std::atomic<int> transportStep_{-1};

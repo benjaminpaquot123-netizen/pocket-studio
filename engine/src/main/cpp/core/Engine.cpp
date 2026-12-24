@@ -180,6 +180,7 @@ void Engine::applyCommand(const Command& command) {
                     sl.transportOffset = 0;
                     if (sl.pending != kNoLaunch) continue;  // its launch on the first step takes its staged offset
                     sl.start = -offset;
+                    curveStart_ = std::min(curveStart_, -offset);
                     publishSlot(k);
                 }
                 songMarkStep_.store(-1, std::memory_order_relaxed);
@@ -274,7 +275,11 @@ void Engine::applyCommand(const Command& command) {
             break;
         case CommandType::SetPatternSteps:
             if (staging_) staged_.drumSteps = std::clamp(command.a, 8, kMaxSteps);
-            else patternSteps_ = std::clamp(command.a, 8, kMaxSteps);
+            else if (const int steps = std::clamp(command.a, 8, kMaxSteps); steps != patternSteps_) {
+                // The loop itself changes length: every curve on it follows again.
+                patternSteps_ = steps;
+                for (auto& clock : curveClocks_) clock.steps = 0;
+            }
             break;
         case CommandType::SetAcidStep:
             if (staging_) {
@@ -1046,9 +1051,8 @@ void Engine::onStep(int offset, int step) {
     // The step's place for the hits' chances: in the song, else in the drums' loop since they started.
     const int chanceKey = inSong_ ? songStep : drumsLocal;
     songStep_.store(songStep, std::memory_order_relaxed);
-    // Loop and per-scene curves run with the drum loop (they carry on with it in a song part that
-    // carries on, as during the live take it was written from).
-    applyAutomation(patternStep, songStep, offset, local);
+    // Loop and per-scene curves run with the drum loop, or with their track where it carries on without it (curveStep).
+    applyAutomation(step, offset, local);
     // Sidechain pumps follow the kick lane (pad 1) or every quarter note.
     // (the kick lane on its own loop when it has one, and only a hit that plays this pass).
     const int kickStep = laneStepOf(laneSteps_, 0, drumsLocal, patternSteps_);
@@ -1266,6 +1270,13 @@ void Engine::swapScene(int step, int offset) {
     std::copy(&staged_.extra[0][0], &staged_.extra[0][0] + kLanes * kMaxSteps, &stepExtra_[0][0]);
     std::copy(&staged_.skip[0][0], &staged_.skip[0][0] + kLanes * kMaxSteps, &skip_[0][0]);
     std::copy(staged_.laneSteps, staged_.laneSteps + kLanes, laneSteps_);
+    int carried = 0;  // the furthest a track carries on: the master's curves go with it
+    for (const auto& sl : slots_) carried = std::max(carried, sl.stagedOffset);
+    const bool drumsAnew = slots_[kSlotDrums].stagedOffset == 0;
+    for (int k = 0; k <= kSlots; ++k) {
+        if (k != kSlotDrums) keepCurveClock(k, step, k < kSlots ? slots_[static_cast<size_t>(k)].stagedOffset : carried, drumsAnew);
+    }
+    curveStart_ = step - carried;
     patternSteps_ = staged_.drumSteps;
     for (int i = 0; i < AcidTrack::kMaxSteps; ++i) acid_.setStep(i, staged_.acid[static_cast<size_t>(i)]);
     acid_.setLength(staged_.acidLength);
@@ -1331,6 +1342,8 @@ void Engine::resetSlots(int start) {
         sl.tag = kRowTag;
         publishSlot(k);
     }
+    for (auto& clock : curveClocks_) clock.steps = 0;
+    curveStart_ = start;
 }
 
 void Engine::publishSlot(int k) {
@@ -1398,6 +1411,20 @@ void Engine::launchSlots(int step, int offset) {
     bool row = fired == kAllSlots && rowTag >= 0;
     for (int k = 1; row && k < kSlots; ++k) row = slots_[static_cast<size_t>(k)].pending == rowTag;
     int rowAt = step;
+    const auto& drumsSlot = slots_[kSlotDrums];
+    const bool drumsAnew = (fired & (1 << kSlotDrums)) != 0 && drumsSlot.stagedOffset == 0;
+    const int drumsAt = step % drumsSlot.quantum == 0 || drumsSlot.late < 0 ? step : drumsSlot.late;
+    int carried = 0;
+    for (int k = 0; k < kSlots; ++k) {
+        const auto& sl = slots_[static_cast<size_t>(k)];
+        const bool launched = (fired & (1 << k)) != 0;
+        carried = std::max(carried, sl.stagedOffset);
+        if (k == kSlotDrums || (!launched && !drumsAnew)) continue;
+        // One that is not launched carries on where it is.
+        const int at = !launched ? drumsAt : step % sl.quantum == 0 || sl.late < 0 ? step : sl.late;
+        keepCurveClock(k, at, launched ? sl.stagedOffset : at - sl.start, drumsAnew);
+    }
+    if (row || drumsAnew) keepCurveClock(kSlots, drumsAt, row ? carried : drumsAt - curveStart_, drumsAnew);
     for (int k = 0; k < kSlots; ++k) {
         if ((fired & (1 << k)) == 0) continue;
         auto& sl = slots_[static_cast<size_t>(k)];
@@ -1425,6 +1452,7 @@ void Engine::launchSlots(int step, int offset) {
             on = -1;
         }
         sceneStart_ = rowAt;
+        curveStart_ = rowAt - carried;
         sceneSwaps_.fetch_add(1, std::memory_order_relaxed);
     }
 }
@@ -1522,16 +1550,10 @@ void Engine::leaveSongNow() {
 
 namespace {
 
-// Where the curves are read: the drum loop's step, the song's (-1 outside it) and the scene's.
-struct CurveStep {
-    int pattern, song, local;
-};
-
 // A curve's value on a step, -1 where it says nothing. `flat`: it holds there until its next point.
-float curveValue(const Automation::Lane& lane, const CurveStep& at, int bar, bool& flat) {
+template <class Step>
+float curveValue(const Automation::Lane& lane, const Step& at, int bar, bool& flat) {
     flat = false;
-    // Past the curves' 128 steps of a longer drum loop: the lanes on the drum loop wait (as ever).
-    if (lane.loopSteps == 0 && (at.pattern < 0 || at.pattern >= Automation::kSteps)) return -1.0f;
     if (lane.mode == Automation::Song) {
         // From the transport start: bar by bar (or beat by beat), sliding from one point's value
         // to the next (or holding it: on/off controls).
@@ -1544,9 +1566,10 @@ float curveValue(const Automation::Lane& lane, const CurveStep& at, int bar, boo
         const float t = flat ? 0.0f : static_cast<float>(at.song % unit) / static_cast<float>(unit);
         return a + t * (c - a);
     }
-    // A loop of its own (the part's length): from the scene's start.
+    // A loop of its own (the part's length): from its track's start (Engine::curveStep).
     if (lane.loopSteps > 0) return at.local >= 0 ? lane.values[static_cast<size_t>(at.local % lane.loopSteps)] : -1.0f;
-    return lane.values[static_cast<size_t>(at.pattern)];
+    // Past the curves' 128 steps of a longer drum loop: the lanes on the drum loop wait (as ever).
+    return at.pattern >= 0 && at.pattern < Automation::kSteps ? lane.values[static_cast<size_t>(at.pattern)] : -1.0f;
 }
 
 // Whether a curve slides an effect's setting between its points: not the choices and switches
@@ -1592,33 +1615,59 @@ constexpr float kCurveJump = 0.2501f;
 // A jump is crossed just before its step, in this time: no click, and the step has its value.
 constexpr double kCurveJumpSeconds = 0.005;
 
+}  // namespace
+
+// Where the curve on [target] is read on the transport's [step]. A curve goes with its own track: it carries on where
+// that track does (a cut part, a part ended by a fill), whatever the others do (C18-rythme-453, 454).
+Engine::CurveStep Engine::curveStep(int32_t target, int step) const {
+    const int k = slotOfTarget(target);
+    const auto& clock = curveClocks_[static_cast<size_t>(k < 0 ? kSlots : k)];
+    const int length = clock.steps > 0 ? clock.steps : patternSteps_;
+    const int drums = clock.steps > 0 ? step - clock.start : localOf(kSlotDrums, step);
+    return {((drums % length) + length) % length, inSong_ ? step - songStart_ : -1, k < 0 ? step - curveStart_ : localOf(k, step)};
+}
+
+// Slot [k] (kSlots: the master, the shared effects) takes over on [step], [offset] steps already played: its curves on the
+// drums' loop keep the loop they were on when the drums start anew without it. Before the slots and patternSteps_ move.
+void Engine::keepCurveClock(int k, int step, int offset, bool drumsAnew) {
+    auto& clock = curveClocks_[static_cast<size_t>(k)];
+    const int from = k < kSlots ? slots_[static_cast<size_t>(k)].start : curveStart_;
+    if (offset > 0 && from == step - offset) {  // carries on
+        if (drumsAnew && clock.steps == 0) clock = {slots_[kSlotDrums].start, patternSteps_};
+    } else if (offset > 0 && drumsAnew) {  // a jump further into its part: from its own place
+        clock = {step - offset, clock.steps > 0 ? clock.steps : patternSteps_};
+    } else {
+        clock.steps = 0;
+    }
+}
+
 // The effects' settings under a curve, on their way to the next step: where they are at the end of
 // this block (the effect slides there, InsertSlot::setParam). `done`: the share of the step gone.
-void slideCurves(const Automation& automation, Mixer& mixer, const CurveStep& now, const CurveStep& next, int bar, double done, double stepFrames, int sampleRate) {
-    const double jump = std::min(1.0, kCurveJumpSeconds * sampleRate / stepFrames);
-    for (const auto& lane : automation.lanes) {
-        if (lane.target < 0 || !slides(lane, mixer) || automation.isHeld(lane.target)) continue;
+void Engine::slideCurves(int step) {
+    const int bar = sequencer_.stepsPerBar();
+    const double frames = stepFrames(step), done = sinceStep_ / frames;
+    const double jump = std::min(1.0, kCurveJumpSeconds * sampleRate_ / frames);
+    for (const auto& lane : automation_.lanes) {
+        if (lane.target < 0 || !slides(lane, mixer_) || automation_.isHeld(lane.target)) continue;
         bool flat = false, after = false;
-        const float a = curveValue(lane, now, bar, flat);
+        const float a = curveValue(lane, curveStep(lane.target, step), bar, flat);
         if (a < 0.0f) continue;
-        const float told = curveValue(lane, next, bar, after);
+        const float told = curveValue(lane, curveStep(lane.target, step + 1), bar, after);
         const float c = told < 0.0f ? a : told;
         const double t = flat || std::fabs(c - a) > kCurveJump ? (done - 1.0 + jump) / jump : done;
         const float v = a + static_cast<float>(std::clamp(t, 0.0, 1.0)) * (c - a);
         const int slot = (lane.target >> 8) & 0xF, param = lane.target & 0xFF;
-        if (Automation::kindOf(lane.target) == Automation::BusParam) mixer.setBusParam(slot, param, v);
-        else mixer.setInsertParam(Automation::channelOf(lane.target), slot, InsertSlot::kParams + param, v);
+        if (Automation::kindOf(lane.target) == Automation::BusParam) mixer_.setBusParam(slot, param, v);
+        else mixer_.setInsertParam(Automation::channelOf(lane.target), slot, InsertSlot::kParams + param, v);
     }
 }
 
-}  // namespace
-
-void Engine::applyAutomation(int patternStep, int songStep, int offset, int local) {
+void Engine::applyAutomation(int step, int offset, int local) {
     const int bar = sequencer_.stepsPerBar();
     for (const auto& lane : automation_.lanes) {
         bool flat = false;
-        const float v = curveValue(lane, {patternStep, songStep, local}, bar, flat);
-        if (lane.target < 0 || v < 0.0f) continue;
+        const float v = lane.target < 0 ? -1.0f : curveValue(lane, curveStep(lane.target, step), bar, flat);
+        if (v < 0.0f) continue;
         // Touch take-over: the finger on it wins until let go.
         if (automation_.isHeld(lane.target)) continue;
         const int kind = Automation::kindOf(lane.target), ch = Automation::channelOf(lane.target), slot = (lane.target >> 8) & 0xF, param = lane.target & 0xFF;
@@ -1764,11 +1813,7 @@ void Engine::renderBlock(float* output, int numFrames, int outputChannels) {
         playPosition_.store(from + sinceStep_ / sequencer_.samplesPerStep(), std::memory_order_relaxed);
         if (lastTransport_ >= 0) transportPosition_.store(lastTransport_ + sinceStep_ / sequencer_.samplesPerStep(), std::memory_order_relaxed);
         if (lastLocal_ >= 0 && lastTransport_ >= 0) {
-            const int drums = localOf(kSlotDrums, lastTransport_), song = inSong_ ? lastTransport_ - songStart_ : -1;
-            const auto wrap = [this](int s) { return ((s % patternSteps_) + patternSteps_) % patternSteps_; };
-            const double frames = stepFrames(lastTransport_);
-            slideCurves(automation_, mixer_, {wrap(drums), song, lastLocal_}, {wrap(drums + 1), song < 0 ? -1 : song + 1, lastLocal_ + 1},
-                        sequencer_.stepsPerBar(), sinceStep_ / frames, frames, sampleRate_);
+            slideCurves(lastTransport_);
         }
     }
     for (auto& l : *layers_) l.synth.setBeatFrames(sequencer_.samplesPerStep() * 4.0);

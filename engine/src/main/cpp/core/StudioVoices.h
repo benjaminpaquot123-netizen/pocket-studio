@@ -133,6 +133,10 @@ struct Bass808 {
     // The kit puts its 808 to sleep this long after its last hit (DrumKit kKindMaxSeconds): a hit
     // after that is a new note, never a glide from the level it fell asleep at (REVIEW m7).
     static constexpr float kAwakeSeconds = 3.0f;
+    // An instrument track (Track808) sets these; a pad keeps its own: no bend, and nothing over
+    // its range (a hit's pitch is a trim there, not a note).
+    float bend = 1.0f;                       // the pitch wheel: a ratio on the note sounding
+    float topNote = 72.0f, topHz = 400.0f;  // the highest note
     OnePole clickHp, toneLp;
     uint32_t noise = 0x9E3779B9u;
 
@@ -158,7 +162,7 @@ struct Bass808 {
     }
     // `pitch`: semitones added to the tune for this hit; `glideFrames` > 0 while sounding: slide.
     void hit(int sampleRate, const Settings& s, float velocity, float pitch, int glideFrames) {
-        const float target = std::clamp(noteHz(std::clamp(s.tune + pitch, 12.0f, 72.0f)), 20.0f, 400.0f);
+        const float target = std::clamp(noteHz(std::clamp(s.tune + pitch, 12.0f, topNote)), 20.0f, topHz);
         setDecay(sampleRate, s);
         const bool awake = age < static_cast<int>(kAwakeSeconds * static_cast<float>(sampleRate));
         age = 0;
@@ -192,7 +196,12 @@ struct Bass808 {
         // 48 kHz (0.9965 a frame: gone in about 25 ms; its comment said 12 ms, the voice always had
         // 6, and the projects saved with it keep it). Version 1: `drop` semitones over the note,
         // falling with its own time constant (+24 st and 25 ms in trap: the « boum »).
-        const float f = v2 ? hz * std::exp2(std::clamp(s.drop, 0.0f, 36.0f) * pitchEnv * (1.0f / 12.0f)) : hz * (1.0f + 1.5f * pitchEnv);
+        const float top = 0.45f * static_cast<float>(sampleRate), fade = 1.0f / (0.05f * static_cast<float>(sampleRate));
+        const float swept = v2 ? hz * std::exp2(std::clamp(s.drop, 0.0f, 36.0f) * pitchEnv * (1.0f / 12.0f)) : hz * (1.0f + 1.5f * pitchEnv);
+        const float f = std::min(swept * bend, top);
+        // Each harmonic faded out as it nears 0.45 x the rate (a high note on its +36 semitone
+        // drop: its 8th would otherwise fold back down as aliasing).
+        const auto under = [&](float k) { return std::clamp((top - k * f) * fade, 0.0f, 1.0f); };
         pitchEnv *= v2 ? dropCoef : 0.9965f;
         phase += f / static_cast<float>(sampleRate);
         if (phase >= 1.0f) phase -= 1.0f;
@@ -221,10 +230,6 @@ struct Bass808 {
             // « tone » adds the 4th to 8th harmonics (175-350 Hz for F1), following the note's level.
             float driven = shape(body * env, drive);
             if (drive > 0.75f) driven = softClip(driven, 4.0f * (drive - 0.75f));
-            // Each harmonic faded out as it nears 0.45 x the rate (a high note on its +36 semitone
-            // drop: its 8th would otherwise fold back down as aliasing).
-            const float top = 0.45f * static_cast<float>(sampleRate), fade = 1.0f / (0.05f * static_cast<float>(sampleRate));
-            auto under = [&](float k) { return std::clamp((top - k * f) * fade, 0.0f, 1.0f); };
             const float upper = 0.55f * under(4.0f) * sineOf(4.0f * phase) + 0.45f * under(5.0f) * sineOf(5.0f * phase) +
                                 0.35f * under(6.0f) * sineOf(6.0f * phase) + 0.28f * under(7.0f) * sineOf(7.0f * phase) +
                                 0.22f * under(8.0f) * sineOf(8.0f * phase);
@@ -235,7 +240,7 @@ struct Bass808 {
             return (toneLp.low((driven + harmonics) * punch) + click) * (1.0f / (1.0f + kUpper * tone));
         }
         const float driven = shape(body * env, drive);
-        const float harmonics = tone * (0.8f * sineOf(2.0f * phase) + 0.4f * sineOf(3.0f * phase)) * env;
+        const float harmonics = tone * (0.8f * under(2.0f) * sineOf(2.0f * phase) + 0.4f * under(3.0f) * sineOf(3.0f * phase)) * env;
         return (toneLp.low(driven + harmonics) + click) * (1.0f / (1.0f + 0.9f * tone));
     }
 };

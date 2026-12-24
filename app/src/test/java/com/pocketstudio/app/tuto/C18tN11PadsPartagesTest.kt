@@ -1,8 +1,11 @@
 package com.pocketstudio.app.tuto
 
 import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.export.ShareSent
 import com.pocketstudio.app.guide.GuideListenPlayer
+import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.Hit
 import com.pocketstudio.model.Project
@@ -212,6 +215,44 @@ class C18tN11PadsPartagesTest {
         assertFalse("one hit is not a share", c.ticked("share"))
         flow.value = flow.value.shared(2_000)
         await("the song shared for good") { c.ticked("share") }
+    }
+
+    /**
+     * The app's own way (review of ebb618a3): the Guide's card, already done, is not dated again by the next share. Only
+     * Android's word that an app was picked tells the new share.
+     */
+    @Test
+    fun unVraiPartageApresUnPartageVideCocheParLeCheminDeLAppli() {
+        val vm = RhythmViewModel(ApplicationProvider.getApplicationContext()).also { it.session.edit { house.blank() } }
+        val c = TutoController(
+            scope, "p1", vm.project, edit = { f -> vm.tutoEdit(f) }, store = store,
+            render = { FloatArray(OfflineExport.SAMPLE_RATE) { 0.1f } }, player = Quiet, debounceMs = 10,
+            frameMs = 20, holdMs = 100, fadeMs = 50,
+        )
+        idle()
+        c.start("afro_house", TutoLevel.Facile)
+        c.to("share")
+        fun share() {
+            ShareSent.opening()
+            settle()
+            ShareSent.picked()
+            vm.guide.markDone(TutoChecks.SHARED_CARD, "keep")
+            settle()
+        }
+        try {
+            share()
+            assertFalse("the empty song shared", c.ticked("share"))
+            vm.session.edit { it.on(0, mapOf(0 to Hit())) }
+            settle()
+            assertFalse("one hit is not a share", c.ticked("share"))
+            ShareSent.opening()
+            settle()
+            assertFalse("the share menu open, no app picked", c.ticked("share"))
+            share()
+            assertTrue("the song shared for good", c.ticked("share"))
+        } finally {
+            ShareSent.opening()
+        }
     }
 
     /** The empty song shared before the tutorial was opened. */

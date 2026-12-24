@@ -238,12 +238,11 @@ class LiveScreenTest {
     }
 
     @Test
-    fun fullScreenFoldsThePanelAndATabOpensItAgain() {
+    fun fullScreenKeepsTheOpenPanel() {
+        // V1-227 (was fullScreenFoldsThePanelAndATabOpensItAgain): « Je suis sur « Effets » et je passe en plein écran : « Effets » reste ouvert. »
         compose.setContent { PocketStudioTheme { LiveScreen(LiveScreenUi(project, LiveState.on(0), clock = 5, playing = true), LiveActions(), initialTab = com.pocketstudio.app.live.LivePanelTab.Effets) } }
         compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
         compose.onNodeWithTag("live_fullscreen").performClick()
-        compose.onNodeWithTag("live_fx_acid").assertDoesNotExist()
-        compose.onNodeWithTag("live_tab_Effets").performClick()
         compose.onNodeWithTag("live_fx_acid").assertIsDisplayed()
         // Back out of full screen: nothing else changes.
         compose.onNodeWithTag("live_fullscreen").performClick()

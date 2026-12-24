@@ -483,7 +483,10 @@ fun sectionScene(scene: Int, labels: List<String>): Int {
     // C4: « Drop + » (the energy 4 piece) belongs to its Drop too.
     val plain = label.removeSuffix(Scene.ENERGY_SUFFIX)
     val base = SECTION_STEM.matchEntire(plain)?.groupValues?.get(1) ?: plain.takeIf { it != label } ?: return scene
-    return labels.indexOf(base).takeIf { it in labels.indices && it != scene } ?: scene
+    val exact = labels.indexOf(base).takeIf { it >= 0 }
+    // A long name was shortened to hold its number: « Refrain avec cuivr 2 » belongs to « Refrain avec cuivres ».
+        ?: labels.indexOfFirst { label.length >= Scene.MAX_LABEL - 1 && it.length > base.length && it.startsWith(base) }
+    return exact.takeIf { it in labels.indices && it != scene } ?: scene
 }
 
 /** [song]'s sections, its scenes named [labels] (see [Project.songSections]). */
@@ -590,7 +593,7 @@ fun Project.withBeatsPerBar(beats: Int): Project {
         scenes = scenes.map { s ->
             s.copy(drums = convert(s.drums), acid = convert(s.acid), synthNotes = convert(s.synthNotes), trackNotes = s.trackNotes.mapValues { (_, c) -> convert(c) })
         },
-        audioTracks = audioTracks.map { t -> t.copy(clip = t.clip?.let(::convert)) },
+        audioTracks = audioTracks.map { t -> t.mapTakes(::convert) },
     ).sanitized()
 }
 

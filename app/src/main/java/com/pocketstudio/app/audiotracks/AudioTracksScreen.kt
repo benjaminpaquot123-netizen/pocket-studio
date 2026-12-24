@@ -12,6 +12,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -380,15 +382,19 @@ private fun RecordingCard(rec: AudioRecordingUi, track: AudioTrack?, ui: AudioTr
         }
     }
     if (confirm) {
-        ScaledAlertDialog(
-            onDismissRequest = { confirm = false },
-            title = { Text(tr("Jeter cette prise ?")) },
-            text = { Text(tr("Elle dure %d s et ne sera pas gardée.", rec.seconds.roundToInt())) },
-            confirmButton = { TextButton(onClick = { confirm = false; actions.cancel() }, modifier = Modifier.testTag("audio_cancel_confirm")) { Text(tr("Jeter la prise")) } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text(tr("Continuer la prise")) } },
-        )
+        DropTakeDialog(rec, onDrop = { confirm = false; actions.cancel() }, onGoOn = { confirm = false })
     }
 }
+
+/** « Jeter cette prise ? »: before the take being sung goes, with « Annuler » or with its track. */
+@Composable
+private fun DropTakeDialog(rec: AudioRecordingUi, onDrop: () -> Unit, onGoOn: () -> Unit) = ScaledAlertDialog(
+    onDismissRequest = onGoOn,
+    title = { Text(tr("Jeter cette prise ?")) },
+    text = { Text(tr("Elle dure %d s et ne sera pas gardée.", rec.seconds.roundToInt())) },
+    confirmButton = { TextButton(onClick = onDrop, modifier = Modifier.testTag("audio_cancel_confirm")) { Text(tr("Jeter la prise")) } },
+    dismissButton = { TextButton(onClick = onGoOn) { Text(tr("Continuer la prise")) } },
+)
 
 /** « Annuler » asks first beyond this. */
 private const val CONFIRM_CANCEL_SECONDS = 10f
@@ -409,6 +415,12 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
     var menu by rememberSaveable(t.id) { mutableStateOf(false) }
     var renaming by rememberSaveable(t.id) { mutableStateOf(false) }
     var colouring by rememberSaveable(t.id) { mutableStateOf(false) }
+    var dropping by rememberSaveable(t.id) { mutableStateOf(false) }
+    val sung = ui.recording?.takeIf { it.track == t.id }
+    // The question goes with its take: one that ended by itself leaves none for the next.
+    androidx.compose.runtime.LaunchedEffect(sung == null) { if (sung == null) dropping = false }
+    val keptInSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+    val kept = keptTake(t, sung != null, ui, keptInSight)
     // Lot C02, CMA-86: the track touched in « Mon morceau » is brought into sight as the page opens.
     val inSight = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     if (ui.shownTrack == t.id) {
@@ -430,13 +442,17 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
                     DropdownMenuItem(text = { Text(tr("Renommer")) }, onClick = { menu = false; renaming = true })
                     DropdownMenuItem(text = { Text(tr("Couleur")) }, onClick = { menu = false; colouring = true })
                     if (t.clip != null) DropdownMenuItem(text = { Text(tr("Vider la piste")) }, onClick = { menu = false; actions.clear(t.id) })
-                    DropdownMenuItem(text = { Text(tr("Supprimer la piste (Annuler possible)")) }, onClick = { menu = false; actions.remove(t.id) })
+                    DropdownMenuItem(text = { Text(tr("Supprimer la piste (Annuler possible)")) }, onClick = {
+                        menu = false
+                        // C18-morceau-18: the take being sung on it would go with it, and Annuler cannot bring it back.
+                        if (ui.recording?.track == t.id) dropping = true else actions.remove(t.id)
+                    })
                 }
             }
         }
         val busy = ui.recording != null || ui.saving
         // n° 24 (seat E c): count-in, level and « Arrêter et garder » right in the card of the track that records.
-        ui.recording?.takeIf { it.track == t.id }?.let { RecordingCard(it, t, ui, actions) }
+        sung?.let { RecordingCard(it, t, ui, actions) }
         // Tour 10, mo23 (« Geluidsbestand » smaller than « Nieuwe opname »): side by side while both read at full size,
         // else one under the other, each as wide as the card (the same size of words, never shrunk one against the other).
         BoxWithConstraints {
@@ -465,10 +481,13 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
             // Audit ultra round 3 (n° 25, seat E c): no « Prise précédente » any more: it swapped two takes back and forth
             // (« précédente » then the next one); the take picker below numbers them all, one touch each.
         }
-        if (t.clip != null && t.otherTakes.isNotEmpty()) TakePicker(t, busy, ui.aloneTrack == t.id, actions)
+        // C18-morceau-21: an emptied track still shows its other takes, one touch away.
+        if (t.otherTakes.isNotEmpty()) TakePicker(t, busy, ui.aloneTrack == t.id, actions)
         val clip = t.clip ?: return@NeonCard
-        ClipEditor(t.id, clip, ui.info[clip.file], color, actions, ui, t.takesInOrder().firstOrNull { it.first.file == clip.file }?.second ?: 1)
+        ClipEditor(t.id, clip, ui.info[clip.file], color, actions, ui, t.takesInOrder().firstOrNull { it.first.file == clip.file }?.second ?: 1,
+            keptOn = shownName.takeIf { kept == clip.file }, inSight = keptInSight)
     }
+    if (dropping && sung != null) DropTakeDialog(sung, onDrop = { dropping = false; actions.cancel(); actions.remove(t.id) }, onGoOn = { dropping = false })
     if (renaming) {
         var name by rememberSaveable(t.id) { mutableStateOf(shownName) }
         ScaledAlertDialog(
@@ -501,6 +520,33 @@ private fun TrackCard(t: AudioTrack, ui: AudioTracksUi, actions: AudioTracksActi
 }
 
 /**
+ * V1-032: the sound file of the take just kept on track [t] (null: none), brought into sight with
+ * [inSight] once it is there. [recording]: a take is being sung on this track.
+ */
+@Composable
+private fun keptTake(t: AudioTrack, recording: Boolean, ui: AudioTracksUi, inSight: androidx.compose.foundation.relocation.BringIntoViewRequester): String? {
+    // The number the take being sung will have; 0 when none is awaited.
+    var awaited by rememberSaveable(t.id) { mutableStateOf(0) }
+    var kept by rememberSaveable(t.id) { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(recording, ui.recording == null, ui.saving, t.clip?.file) {
+        if (recording) {
+            if (awaited == 0) awaited = t.nextTake()
+            kept = null
+            return@LaunchedEffect
+        }
+        if (awaited == 0 || ui.recording != null || ui.saving) return@LaunchedEffect
+        // « Recording » ends a frame before « saving » starts: the effect starts again meanwhile.
+        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+        val number = awaited
+        awaited = 0
+        kept = t.clip?.takeIf { it.take >= number }?.file ?: return@LaunchedEffect
+        androidx.compose.runtime.withFrameNanos { }  // the words are laid out first
+        inSight.bringIntoView()
+    }
+    return kept
+}
+
+/**
  * « Prises » : every take the track keeps, numbered (« Prise 1 », « Prise 2 »…) in a fixed order,
  * the one playing lit; a touch plays that one instead (one undo step) and nothing moves (n° 18,
  * round 2, seat B b: two « 테이크 03:37 » swapped places at each touch). A take not playing can be
@@ -513,7 +559,7 @@ private fun TakePicker(t: AudioTrack, busy: Boolean, alone: Boolean, actions: Au
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(tr("Prises (%d)", takes.size), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         // n° 25 (seat C a): the track alone in a loop: each take touched is heard there, one after the other.
-        com.pocketstudio.app.rhythm.AloneButton(alone, tr("Écouter seule"), com.pocketstudio.model.DefaultNames.shown(t.name), "audio_alone_${t.id}", compact = true, toggle = { if (!busy || alone) actions.listenAlone(t.id) })
+        if (t.clip != null || alone) com.pocketstudio.app.rhythm.AloneButton(alone, tr("Écouter seule"), com.pocketstudio.model.DefaultNames.shown(t.name), "audio_alone_${t.id}", compact = true, toggle = { if (!busy || alone) actions.listenAlone(t.id) })
     }
     // On several lines rather than scrolled: every take in sight, the one playing (often the last) too.
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
@@ -586,14 +632,20 @@ fun clipBarMarks(clip: AudioClip, tempoBpm: Double, stepsPerBar: Int): List<Pair
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: androidx.compose.ui.graphics.Color, actions: AudioTracksActions, ui: AudioTracksUi, number: Int) {
+private fun ClipEditor(id: Int, clip: AudioClip, info: SampleInfo?, color: androidx.compose.ui.graphics.Color, actions: AudioTracksActions, ui: AudioTracksUi, number: Int, keptOn: String?, inSight: androidx.compose.foundation.relocation.BringIntoViewRequester) {
     val per = ui.stepsPerBar
     val chip = pillColors()
     // The cut's handles, kept when a tablet turns.
     var rangeStart by rememberSaveable(clip.file) { mutableStateOf(0f) }
     var rangeEnd by rememberSaveable(clip.file) { mutableStateOf(1f) }
     val range = rangeStart..rangeEnd
-    Text(takeLabel(clip, number, decimals = 1), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+    Column(Modifier.fillMaxWidth().bringIntoViewRequester(inSight), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (keptOn != null) Text(
+            tr("Ta prise est gardée sur la piste « %s ».", keptOn), style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.testTag("audio_kept_$id").semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
+        )
+        Text(takeLabel(clip, number, decimals = 1), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+    }
     if (clip.tempoDiffers(ui.tempoBpm)) {
         Text(
             tr("Enregistrée à %1\$d BPM, le morceau est à %2\$d BPM : elle ne tombe plus pile sur le temps.", clip.bpm.roundToInt(), ui.tempoBpm.roundToInt()),

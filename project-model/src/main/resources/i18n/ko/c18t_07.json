@@ -1,1 +1,7 @@
-{}
+{
+  "Ce fichier n'est plus là": "이 파일은 이제 없어요",
+  "« %s » a été effacé de l'appareil : il n'y a plus rien à envoyer.": "“%s”은(는) 기기에서 삭제되어 보낼 것이 없어요.",
+  "Refaire l'export": "다시 내보내기",
+  "Refaire la vidéo": "동영상 다시 만들기",
+  "Le menu de partage n'a pas pu s'ouvrir : réessaie.": "공유 메뉴를 열지 못했어요. 다시 시도해 주세요."
+}

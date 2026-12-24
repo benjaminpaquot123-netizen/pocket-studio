@@ -125,12 +125,17 @@ data class Remix(
  * (stretched when it follows the tempo); 0 when no song or its length ([seconds]) is unknown, or
  * when it starts past its end.
  */
-fun Project.remixSteps(seconds: Double = remix.seconds): Int {
+fun Project.remixSteps(seconds: Double = remix.seconds): Int = remixStepsUntil(seconds) { it.heardEnd(seconds) }
+
+/** [remixSteps] of the stems that sound only ([Remix.soundingEnd]): where the song one hears ends (C18-remix-208). */
+fun Project.remixSoundingSteps(seconds: Double = remix.seconds): Int = remixStepsUntil(seconds) { it.soundingEnd(seconds) }
+
+private fun Project.remixStepsUntil(seconds: Double, end: (Remix) -> Double): Int {
     val r = remix
     if (r.setId == null || !(seconds > 0) || !seconds.isFinite() || tempoBpm <= 0) return 0
     val rate = 48_000
     // Step 5b: as long as its last piece, when one was moved past the song's end (or the end cut away).
-    val left = (r.heardEnd(seconds).coerceAtMost(Remix.MAX_SECONDS * 2) - r.startFrame(rate).toDouble() / rate) * r.stretchFor(tempoBpm)
+    val left = (end(r).coerceAtMost(Remix.MAX_SECONDS * 2) - r.startFrame(rate).toDouble() / rate) * r.stretchFor(tempoBpm)
     if (left <= 0) return 0
     return kotlin.math.ceil(left * tempoBpm / 15.0 - 1e-6).toInt()  // a sixteenth = 15/bpm s
 }
@@ -175,9 +180,8 @@ fun Project.remixEndBars(seconds: Double = remix.seconds): Int {
     if (r.setId == null) return 0
     val strip = mixer.channels.getOrNull(Remix.STRIP)
     if (strip?.mute == true || (strip?.volume ?: 1f) <= 0f) return 0
-    val anySolo = r.stems.any { it.solo }
-    if (r.stems.none { !it.mute && it.volume > 0f && (!anySolo || it.solo) }) return 0
-    val steps = remixSteps(seconds)
+    if (r.soundingStems().isEmpty()) return 0
+    val steps = remixSoundingSteps(seconds)
     if (steps <= 0) return 0
     val end = r.atStep.toLong() + steps
     return ((end + stepsPerBar - 1) / stepsPerBar).toInt()
@@ -257,9 +261,25 @@ data class RemixCell(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val from: Double = 0.0,
     /** Remix audit 1215, X7: the workshop piece's colour ([CutShelf.COLORS] of them, shown as the workshop shows it); 0: none. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val color: Int = 0,
+    /**
+     * C18-live-110: beats in each of [bars] when the passage was cut. 0: four, the usual bar, not written down (nor by a
+     * cell of before, whatever its bar: its sound tells, [withBeatsOf]).
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val beats: Int = 0,
 ) {
-    /** Steps the passage loops over in a project of [stepsPerBar] steps a bar. */
-    fun loopSteps(stepsPerBar: Int): Int = bars * stepsPerBar.coerceAtLeast(1)
+    /**
+     * Steps the passage loops over: as many beats as its sound holds, whatever the project's bar is now, so another
+     * time signature never squeezes nor stretches it (C18-live-110): [stepsPerBar], the project's bar, no longer counts.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    fun loopSteps(stepsPerBar: Int): Int = bars * 4 * (if (beats > 0) beats else COMMON_BEATS)
+
+    /** A cell of before [beats] was kept, with the beats its sound of [frames] at [rate] holds a bar (this one when not known). */
+    fun withBeatsOf(frames: Long, rate: Int): RemixCell {
+        if (beats > 0 || bpm <= 0.0 || frames <= 0 || rate <= 0) return this
+        val held = Math.round(frames.toDouble() / rate * bpm / 60.0 / bars.coerceAtLeast(1))
+        return if (held in 1..MAX_BEATS) copy(beats = held.toInt()) else this
+    }
 
     /** In range; null when it cannot be played (a brick past the last, a file name that is not safe). */
     fun sanitized(): RemixCell? {
@@ -271,6 +291,7 @@ data class RemixCell(
             stem = stem.coerceIn(WHOLE, Remix.STEMS - 1),
             from = from.takeIf { it.isFinite() }?.coerceIn(0.0, Remix.MAX_SECONDS) ?: 0.0,
             color = color.takeIf { it in 1..CutShelf.COLORS } ?: 0,
+            beats = beats.takeIf { it in 1..MAX_BEATS } ?: 0,
         )
     }
 
@@ -279,6 +300,12 @@ data class RemixCell(
         const val WHOLE = -1
         /** The longest passage, in bars (a cell is a loop, not the song). */
         const val MAX_BARS = 32
+        /** The usual bar's beats: what [beats] 0 means. */
+        private const val COMMON_BEATS = 4
+        /** [beats] for a passage cut in bars of [beatsPerBar] beats. */
+        fun beatsOf(beatsPerBar: Int): Int = if (beatsPerBar == COMMON_BEATS) 0 else beatsPerBar
+        /** The most beats a bar holds here: past any time signature the app offers. */
+        const val MAX_BEATS = 16
         /** Lengths offered in the cell's menu, in bars. */
         val LENGTHS = listOf(1, 2, 4, 8, 16)
 
@@ -298,8 +325,14 @@ data class RemixCell(
     }
 }
 
-/** Lot D2: the first brick whose remix cell holds no passage yet ([Scene.MAX] bricks), or null. */
-fun Project.firstFreeRemixCell(): Int? = (0 until Scene.MAX).firstOrNull { remix.cell(it) == null }
+/**
+ * Lot D2: the first brick whose remix cell holds no passage yet ([Scene.MAX] bricks), or null. Never one the song
+ * plays its remix with (C18-remix-201): a passage there would take the song's place in that part.
+ */
+fun Project.firstFreeRemixCell(): Int? {
+    val played = song.filter { it.plays(SongPart.REMIX) }.map { it.sceneFor(SongPart.REMIX) }.toSet()
+    return (0 until Scene.MAX).firstOrNull { it !in played && remix.cell(it) == null }
+}
 
 /** Lot D2: the engine's remix cell for brick [scene] (the brick itself), or -1 when it plays the whole song. */
 fun Project.remixCellOf(scene: Int): Int = if (remix.setId != null && remix.cell(scene) != null) scene else -1

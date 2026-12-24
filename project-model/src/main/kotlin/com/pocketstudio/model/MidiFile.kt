@@ -370,6 +370,20 @@ object MidiFile {
     private fun scale(tick: Long, division: Int) = (tick * PPQ / division).coerceAtMost(Int.MAX_VALUE / 2L).toInt()
 
     /**
+     * What an import could not take: [notes] past the longest loop or a clip's room, whole [channels]
+     * with no track left to go on, and [drumsWithoutPad], drum notes no pad plays.
+     */
+    data class LeftOut(val notes: Int = 0, val channels: Int = 0, val drumsWithoutPad: Int = 0) {
+        val any: Boolean get() = notes > 0 || channels > 0 || drumsWithoutPad > 0
+    }
+
+    /** A project with a file's notes in it, and what of the file was [leftOut], to be told. */
+    data class Imported(val project: Project, val leftOut: LeftOut)
+
+    /** [importCounted], the project alone. */
+    fun importInto(project: Project, content: Content): Project = importCounted(project, content).project
+
+    /**
      * Puts imported notes into the project's current scene: channel 10 onto the drum pads (nearest
      * sixteenth, a swung hit or a roll on the step that plays it), every other channel into the piano
      * roll. All of them start on the bar of the file's first event and share one loop of whole bars of
@@ -377,7 +391,7 @@ object MidiFile {
      * and none comes back sooner than in the file. A drum note no pad plays is as if it were not there.
      * The tempo follows the file when it has one.
      */
-    fun importInto(project: Project, content: Content): Project {
+    fun importCounted(project: Project, content: Content): Imported {
         val step = NoteClip.TICKS_PER_STEP
         val melodic = content.notes.filter { it.channel != DRUM_CHANNEL }.groupBy { it.channel }.toSortedMap()
         val drumHits = content.notes.filter { it.channel == DRUM_CHANNEL && padFor(it.pitch) != null }
@@ -434,7 +448,7 @@ object MidiFile {
             p = p.copy(drums = p.drums.copy(steps = steps, lanes = lanes))
         }
         content.tempoBpm?.let { p = p.copy(tempoBpm = it) }
-        return p.sanitized()
+        return Imported(p.sanitized(), LeftOut())
     }
 
     /**

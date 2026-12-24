@@ -57,7 +57,7 @@ object StarterWizard {
             listOf(8, 7, 9),
         ),
         Ride(
-            "ride", 12, "Ride (cymbale)",
+            "ride", 12, "Cymbale",
             "Une cymbale qui tinte en rythme, plus brillante que le charley : elle fait briller le Drop.",
             listOf(12), packKind = "ride",
         ),
@@ -545,8 +545,8 @@ object StarterWizard {
     fun kitShaped(role: Role, sample: PadSample): PadSample = if (!shapesKit(role)) sample
     else sample.copy(name = RIDE_NAME, pitch = 7f, decay = 0.3f, sustain = 0f, release = 0.12f, gain = 0.55f)
 
-    /** The shaped ride's name on its pad (saved in French). */
-    const val RIDE_NAME = "Ride"
+    /** The shaped ride's name on its pad (saved in French): the pad's own name in the grid and in the courses (V1-265). */
+    const val RIDE_NAME = "Cymbale"
 
     /** Kit voices that make a melodic sound, and their names (the 808 cowbell of phonk and Memphis rap). */
     val KIT_MELODIC = mapOf(11 to "Cowbell 808")
@@ -556,6 +556,28 @@ object StarterWizard {
         KIT_MELODIC[voice] ?: "Kit $voice",
         sampled = SampledPatch(file = KIT_SOUND + voice, name = KIT_MELODIC[voice] ?: "Kit $voice", release = if (part == Part.Pad) 0.4f else 0.15f),
     )
+
+    /** Between a sound's name and its pack's (« Lead 2 · Sélection Techno »). */
+    private const val OF_PACK = " · "
+
+    /** How long the name saved with a sampled sound can be ([SampledPatch.name]). */
+    private const val SAVED_NAME = 40
+
+    /**
+     * A sound's saved [name] as the interface's language writes it: the sound's and its pack's, each one translated
+     * (T17-109). A name cut at [SAVED_NAME] letters in an older project can end inside its pack's name, which then
+     * says nothing in another language: that piece is left out.
+     */
+    fun shownLabel(name: String): String {
+        val whole = labelShown(name)
+        if (whole != name || OF_PACK !in name) return whole
+        val parts = name.split(OF_PACK)
+        val last = parts.last()
+        val cut = name.length >= SAVED_NAME && com.pocketstudio.model.i18n.I18n.lang != com.pocketstudio.model.i18n.Lang.FR && labelShown(last) == last
+        return (if (cut) parts.dropLast(1) else parts).joinToString(OF_PACK) { labelShown(it) }
+    }
+
+    private fun labelShown(label: String): String = tr(label)
 
     /** Pack sound kinds recorded as a chord ("synth pad chord, note C"): one of them per chord is enough. */
     val CHORD_KINDS = setOf("stab", "pad", "keys")
@@ -607,7 +629,7 @@ object StarterWizard {
                 PartSound(
                     "${sound.name} · ${m.name}",
                     sampled = SampledPatch(
-                        file = PACK_FILE + m.id + "/" + sound.file, name = "${sound.name} · ${m.name}".take(40),
+                        file = PACK_FILE + m.id + "/" + sound.file, name = "${sound.name} · ${m.name}".takeIf { it.length <= SAVED_NAME } ?: sound.name.take(SAVED_NAME),
                         glide = if (slide) SampledPatch.SLIDE else 0f,
                         release = when (part) {
                             Part.Bass -> 0.08f
@@ -1969,10 +1991,11 @@ object StarterWizard {
         val isEmpty: Boolean get() = (0 until count).all { contents(it).isEmpty() }
 
         /** "Intro", "Couplet et Refrain", "Intro, Couplet et Refrain": the sections of [scenes], translated. */
-        fun sections(scenes: Set<Int>): String {
-            val names = scenes.sorted().map { title(it) }
-            return if (names.size <= 1) names.joinToString() else tr("%s et %s", names.dropLast(1).joinToString(com.pocketstudio.model.i18n.listComma()), names.last())
-        }
+        fun sections(scenes: Set<Int>): String = sections(scenes.sorted().map { title(it) })
+
+        /** The same with the sections' [names] (translated). */
+        fun sections(names: List<String>): String =
+            if (names.size <= 1) names.joinToString() else tr("%s et %s", names.dropLast(1).joinToString(com.pocketstudio.model.i18n.listComma()), names.last())
 
         companion object {
             /** The scenes' letters. */
@@ -2299,20 +2322,40 @@ object StarterWizard {
     /** The names of the song's sections in order ("Intro", "Groove", "Montée", "Drop"…), translated: a variant shows as its section. */
     fun songSectionTitles(style: Style, plan: ScenePlan): List<String> {
         val full = withVariants(style, plan)
-        val stem = Regex("""^(.+) \d+$""")
-        val labels = full.sceneLabels
         val out = ArrayList<String>()
         var last: String? = null
         for (part in songOf(style, full)) {
-            val label = labels.getOrNull(part.scene) ?: continue
-            // The assistant's « Fin » (LOT-COMPO-MODELE-1) plays the Intro again: one section with the outro, which
-            // the summary then says « Fin » (it was « Drop → Intro → Fin »).
-            val section = if (label == PartIntents.ENDING_LABEL && "Intro" in labels) "Intro"
-            else stem.matchEntire(label)?.groupValues?.get(1)?.takeIf { it in labels } ?: label
-            if (section != last) out += full.title(labels.indexOf(section))
+            val section = sectionLabel(full, part.scene) ?: continue
+            if (section != last) out += full.title(full.sceneLabels.indexOf(section))
             last = section
         }
         return out
+    }
+
+    /** The section scene [scene] of [plan] shows as, saved in French ("Drop" for « Drop 2 »). */
+    private fun sectionLabel(plan: ScenePlan, scene: Int): String? {
+        val labels = plan.sceneLabels
+        val label = labels.getOrNull(scene) ?: return null
+        // The assistant's « Fin » (LOT-COMPO-MODELE-1) plays the Intro again: one section with the outro, which
+        // the summary then says « Fin » (it was « Drop → Intro → Fin »).
+        return if (label == PartIntents.ENDING_LABEL && "Intro" in labels) "Intro"
+        else Regex("""^(.+) \d+$""").matchEntire(label)?.groupValues?.get(1)?.takeIf { it in labels } ?: label
+    }
+
+    /**
+     * T17-123: the sections of [style]'s song a line or a part of [scenes] plays in, translated, in the song's order.
+     * A short song leaves sections out (no « Groove » nor « Break »): they are not said; what the song plays in place
+     * of one (its « Montée ») is, when the line plays there ([inVariant]).
+     */
+    fun sectionsPlayed(style: Style, plan: ScenePlan, scenes: Set<Int>, inVariant: (SongShape.Content) -> Boolean): List<String> {
+        val full = withVariants(style, plan)
+        val song = songOf(style, full).map { it.scene }.toSet()
+        val titles = songSectionTitles(style, full).distinct()
+        val left = scenes.filter { full.title(it) !in titles }.toSet()
+        val instead = full.variants.filterIndexed { i, v -> full.count + i in song && v.base in left && inVariant(v.content) }
+            .mapNotNull { v -> sectionLabel(full, full.count + full.variants.indexOf(v)) }.map { full.title(full.sceneLabels.indexOf(it)) }
+        val played = scenes.map { full.title(it) } + instead
+        return titles.filter { it in played }
     }
 
     /** How long [song] lasts, in seconds, with scenes of [loopBars] bars. */
@@ -2674,6 +2717,12 @@ object StarterWizard {
         val harmony = harmonyOf(style, mood)
         val pads = harmony.chordPads(48)
         return progressionOf(style, mood).second.joinToString(" – ") { d -> pads[Math.floorMod(d, 7)].roman }
+    }
+
+    /** T17-125: [chordsLabel] and the chords it gives, « i – VI – III – VII (La m – Fa – Do – Sol) », named as the settings say. */
+    fun chordsNamed(style: Style, mood: Mood, english: Boolean): String {
+        val pads = harmonyOf(style, mood).chordPads(48)
+        return chordsLabel(style, mood) + progressionOf(style, mood).second.joinToString(" – ", " (", ")") { d -> pads[Math.floorMod(d, 7)].name(english) }
     }
 
     /**

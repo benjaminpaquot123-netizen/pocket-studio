@@ -3,6 +3,7 @@ package com.pocketstudio.app.human
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.export.ShareSent
 import com.pocketstudio.app.export.WavExporter
+import java.io.File
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -11,7 +12,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
 
 /**
  * Tour 16, T16-01: on a phone, an app picked in Android's share menu is told to the app ([ShareSent.picked]), which
@@ -40,10 +40,6 @@ class BenchShareMenuPicksTest : HumanTester("sharepick") {
     fun andInTheNextAppOfTheSameProcess() = pick()
 
     private fun pick() {
-        // FileProvider keeps the folders of the app of the test before.
-        androidx.core.content.FileProvider::class.java.declaredFields
-            .filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && Map::class.java.isAssignableFrom(it.type) }
-            .forEach { f -> f.isAccessible = true; synchronized(f.get(null)) { (f.get(null) as MutableMap<*, *>).clear() } }
         assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())
         begin()
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
@@ -56,5 +52,28 @@ class BenchShareMenuPicksTest : HumanTester("sharepick") {
         act("touche ${button("WhatsApp")}")
         assertTrue("the menu is closed", button("WhatsApp") == null)
         assertTrue("WhatsApp picked in the menu: the app was never told", ShareSent.picked.value)
+    }
+
+    /*
+     * Tour 18, wave 1 (« partage muet », seats Ae, Gd, Jd): Android's FileProvider keeps the folders of the first app that
+     * shared, for the whole process. A phone has one app per process; the bench opens one per seat in the same JVM: the
+     * second seat's file was outside the folders kept, the share threw, no menu opened. Two seats share here one after the
+     * other, whichever runs first, and nothing in this class empties FileProvider itself: that is the bench's work.
+     */
+
+    @Test
+    fun oneTesterShares() = share()
+
+    @Test
+    fun theOtherTesterSharesInTheSameProcess() = share()
+
+    private fun share() {
+        assumeTrue("not while the bench runs seats", System.getProperty("ps.human.dir").isNullOrBlank())
+        begin()
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val file = File(context.cacheDir, "exports").apply { mkdirs() }.resolve("essai.m4a").apply { writeBytes(ByteArray(64)) }
+        assertTrue("the share menu does not open for this tester", WavExporter.share(context, file))
+        act("attends 0.5")
+        assertTrue("the menu is not in sight\n" + screenLines().joinToString("\n"), screenLines().any { "« WhatsApp »" in it })
     }
 }

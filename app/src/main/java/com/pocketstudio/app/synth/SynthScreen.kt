@@ -472,7 +472,9 @@ fun SynthScreen(
             // the take's card, the keyboard's title) taller than the room above the Guide's bar, and the keys stood under
             // it. With big letters on a phone the take's card comes first, the keys right under it (as high as the room
             // left allows, never under 110 dp), and the keyboard's title, its chips and the mode switch after them.
-            val bigLetters = simple && !tabletUpright && LocalDensity.current.fontScale >= BIG_LETTERS
+            // C18T-92 (T17-24): the app's own size (Réglages › Taille de l'interface) counts as the phone's letters do: it
+            // takes the same room, and leaves the density's fontScale at 1. Under 100 % it takes nothing off the phone's letters.
+            val bigLetters = simple && !tabletUpright && LocalDensity.current.fontScale * com.pocketstudio.ui.LocalUiScale.current.coerceAtLeast(1f) >= BIG_LETTERS
             var recordTall by remember { mutableStateOf(0) }
             var barTall by remember { mutableStateOf(0) }
             val page = rememberScrollState()

@@ -1,1 +1,8 @@
-{}
+{
+  "%s sur l'appareil": "%s op het apparaat",
+  "Aucun son trouvé : essaie un autre mot.": "Geen geluid gevonden: probeer een ander woord.",
+  "Chercher un son": "Zoek een geluid",
+  "Chercher un son (%s…)": "Zoek een geluid (%s…)",
+  "Pack %1$s : %2$s sur l'appareil.": "Pack %1$s: %2$s op het apparaat.",
+  "Plus de sons %1$s : un pack de %2$s (%3$s), à télécharger seulement si tu veux.": "Meer %1$s-geluiden: een pack van %2$s (%3$s), alleen downloaden als je wilt."
+}

@@ -1,1 +1,13 @@
-{}
+{
+  "« %1$s » est sur le pad %2$d, à la place de « %3$s ».": "«%1$s» على الباد %2$d، بدلًا من «%3$s».",
+  "« %1$s » rejoue dans « %2$s ».": "«%1$s» يعزف من جديد في «%2$s».",
+  "« %1$s » ne joue plus dans « %2$s ».": "«%1$s» لم يعد يعزف في «%2$s».",
+  "Courbe retirée.": "أُزيل المنحنى.",
+  "Courbe effacée.": "مُسح المنحنى.",
+  "Fait : kit %s. Tes sons sont restés sur leurs pads.": "تم: الطقم %s. بقيت أصواتك على باداتها.",
+  "Notes effacées : %d": "النوتات المحذوفة: %d",
+  "Volumes remis au départ.": "عادت مستويات الصوت إلى البداية.",
+  "Nouveau pattern : il remplace l'ancien.": "نمط جديد: حلّ محل القديم.",
+  "Ce son ne joue pas dans « %1$s » : tu l'écoutes dans « %2$s ».": "هذا الصوت لا يعزف في «%1$s»: أنت تسمعه في «%2$s».",
+  "Enregistrer les mouvements de réglage": "سجّل حركات الأزرار"
+}

@@ -433,7 +433,9 @@ internal fun ChallengePanel(
             else -> null
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).heightIn(max = 48.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f))) {
+            // LP-PETITS: with a large text, two lines of 10 sp whole in Arabic too (its lines are the tallest).
+            val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+            Column(Modifier.weight(1f).heightIn(max = if (fontScale > 1f) 60.dp * fontScale else 50.dp)) {
                 Text(
                     c?.let { challengeTitle(it) } ?: tr("Défi"), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
                     color = Neon.Amber, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("padlive_challenge_title"),
@@ -444,7 +446,7 @@ internal fun ChallengePanel(
                 if (c != null && played != null && Math.round(screenBpm) != Math.round(played)) {
                     com.pocketstudio.ui.FitText(
                         tr("Joué à %1\$d BPM : un défi va de %2\$d à %3\$d.", Math.round(if (ui is ChallengeUi.Ready) played else c.bpm).toInt(), PadChallenge.MIN_BPM.toInt(), PadChallenge.MAX_BPM.toInt()),
-                        Modifier.testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium.copy(lineHeight = 16.sp), color = Neon.TextSecondary, maxLines = 2, min = 8.sp,
+                        Modifier.testTag("padlive_challenge_why"), MaterialTheme.typography.labelMedium.copy(lineHeight = 14.sp, letterSpacing = 0.sp), color = Neon.TextSecondary, maxLines = 2, min = 10.sp,
                     )
                 }
             }

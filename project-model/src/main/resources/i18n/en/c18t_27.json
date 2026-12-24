@@ -1,1 +1,5 @@
-{}
+{
+ "La copie sur l'appareil n'a pas pu se faire. Garde le fichier par le menu de partage : %s.": "The copy on the device could not be made. Keep the file through the share menu: %s.",
+ "Seul le fichier s'appelle « %1$s » : le morceau garde son nom « %2$s ».": "Only the file is called “%1$s”: the song keeps its name “%2$s”.",
+ "Reprendre ton morceau sur un autre appareil : « Partager » › « Partager le morceau (.zip) » (un .zip avec tous ses sons), puis, sur l'autre appareil, Mes projets › « Importer un morceau (.zip) ».": "To pick up your song on another device: “Share” › “Share the song (.zip)” (a .zip with all its sounds), then, on the other device, My projects › “Import a song (.zip)”."
+}

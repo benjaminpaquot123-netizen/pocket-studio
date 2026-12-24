@@ -246,6 +246,10 @@ object M4aGuard {
     }
 }
 
+/** V1-059, C18-langues-30: the file's own rate, 96 as well as 48, its decimal as the language writes it (« 44,1 », « 44.1 »). */
+private fun khz(rate: Int): String =
+    if (rate % 1000 == 0) "${rate / 1000}" else String.format(com.pocketstudio.model.i18n.I18n.lang.locale, "%.1f", rate / 1000.0)
+
 /**
  * The end-of-export report in plain words (phase 38): how long, how loud, whether it saturates,
  * and « Prêt à partager » when nothing needs a fix. [truePeakDb] is the file's (the decoded M4A's
@@ -279,8 +283,8 @@ data class ExportSummary(
 
     fun formatLine(): String = when {
         // Audit ultra round 2 (n° 10): an M4A's quality is its bit rate (AAC has no bits per sample).
-        format == "M4A" -> tr("M4A, %1\$s kHz, %2\$d kb/s", if (sampleRate == 44100) "44,1" else "48", AacEncoder.BIT_RATE / 1000)
-        else -> tr("%1\$s, %2\$s kHz, %3\$d bits", format, if (sampleRate == 44100) "44,1" else "48", bits)
+        format == "M4A" -> tr("M4A, %1\$s kHz, %2\$d kb/s", khz(sampleRate), AacEncoder.BIT_RATE / 1000)
+        else -> tr("%1\$s, %2\$s kHz, %3\$d bits", format, khz(sampleRate), bits)
     }
 
     /**

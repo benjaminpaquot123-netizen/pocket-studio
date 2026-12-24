@@ -18,6 +18,8 @@ import com.pocketstudio.model.RemixCell
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
 import com.pocketstudio.model.liveStateOf
+import com.pocketstudio.model.sceneLabel
+import com.pocketstudio.model.variationOfPart
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -177,5 +179,17 @@ class C18tN6LiveRemixTest {
         vm.liveRemix.choose(1, 0, 1, 2)
         waitUntil("the other passage") { vm.project.value.remix.cell(1)?.stem == 0 && vm.liveRemix.busy.value == null }
         assertEquals(0, heard(vm))
+    }
+
+    /** With C18T-69 the first part made its own keeps its name, the brick it came from is « Intro 2 »: the new cell is the one played. */
+    @Test
+    fun theCellPutOnTheFirstPartMadeItsOwnIsTheOnePlayed() {
+        val vm = remixed(listOf("Intro", "Drop"), SongPart(0, 4), DrumPattern(steps = 16).toggle(3, 6))
+        vm.session.edit { q -> q.variationOfPart(0) }
+        val made = vm.project.value.song.single().scene
+        assertEquals("control: the names", listOf("Intro", "Intro 2"), listOf(made, 0).map { vm.project.value.sceneLabel(it) })
+        assertEquals("control: brick A's passage", 0, heard(vm))
+        put(vm, made)
+        assertEquals("the old cell still plays, the new one is lit", made, heard(vm))
     }
 }

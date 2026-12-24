@@ -58,4 +58,16 @@ class C18tN6PartsModelTest {
             assertTrue("« $name »", worked.endsOnFill(0))
         }
     }
+
+    /** With C18T-69 the song's first part keeps its name when made its own, the scene it leaves is « Intro 2 »: its fill is still its own. */
+    @Test
+    fun theFirstPartMadeItsOwnKeepsItsFill() {
+        val p = Project(
+            drums = drums, scenes = listOf(Scene("A", drums, label = "Intro"), Scene("B", other, label = "Drop")),
+            song = listOf(SongPart(0, 4), SongPart(1, 4)),
+        ).sanitized().fillAtEnd(0).variationOfPart(0)
+        assertTrue("control: the names", p.sceneLabel(p.song[0].scene) == "Intro" && p.sceneLabel(p.song[1].scene) == "Intro 2")
+        assertTrue("its fill is no longer known", p.endsOnFill(0))
+        assertTrue("a second fill is added", p.fillAtEnd(0).song.size == p.song.size)
+    }
 }

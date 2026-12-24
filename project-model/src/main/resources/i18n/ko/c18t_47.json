@@ -1,1 +1,5 @@
-{}
+{
+  "Le Drop arrive : ce bruit ne part pas. Retouche-le après.": "곧 드롭이에요. 이 노이즈는 나오지 않아요. 드롭 뒤에 다시 누르세요.",
+  "Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Brillant, Espace) restent : ils sont dans Mix.": "Live 이펙트를 초기화했어요. 트랙 설정(이퀄라이저, 밝게, 스페이스)은 그대로예요. 믹스에 있어요.",
+  "Tu as quitté le Live : ses effets et ses cadenas sont éteints.": "Live에서 나왔어요. 이펙트와 잠금이 꺼졌어요."
+}

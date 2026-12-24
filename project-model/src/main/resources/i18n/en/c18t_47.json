@@ -1,1 +1,5 @@
-{}
+{
+  "Le Drop arrive : ce bruit ne part pas. Retouche-le après.": "The Drop is coming: this noise won't start. Tap it again after.",
+  "Les effets du Live sont remis. Les réglages des pistes (Égaliseur, Brillant, Espace) restent : ils sont dans Mix.": "The Live effects are reset. The tracks' settings (Equaliser, Bright, Space) stay: they are in Mix.",
+  "Tu as quitté le Live : ses effets et ses cadenas sont éteints.": "You left Live: its effects and locks are off."
+}

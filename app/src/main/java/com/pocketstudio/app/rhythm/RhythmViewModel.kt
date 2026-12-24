@@ -1504,9 +1504,13 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun liveResetAll() { liveResetAllBody() }
 
-    fun leaveLive() { leaveLiveBody() }
+    fun leaveLive() {
+        val on = liveLeftOn()
+        leaveLiveBody()
+        if (on && _notice.value == null) _notice.value = tr("Tu as quitté le Live : ses effets et ses cadenas sont éteints.")
+    }
 
-    fun setLiveLock(param: Int, locked: Boolean) { setLiveLockBody(param, locked) }
+    fun setLiveLock(param: Int, locked: Boolean) { if (!locked || !lockWouldBeMute(param)) setLiveLockBody(param, locked) }
 
     fun setLiveFxSettings(settings: com.pocketstudio.model.LiveFxSettings) { setLiveFxSettingsBody(settings) }
 
@@ -3052,6 +3056,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
             setInsertType = ::setInsertType,
             setMonoBass = { hz -> session.edit("mix-mono-bass") { p -> p.copy(mixer = p.mixer.copy(monoBassHz = hz)) }; if (NativeEngine.isAvailable) NativeEngine.setMonoBass(hz) },
             projectId = { projectId },
+            asOneStep = { work -> val before = project.value; val depth = session.undoDepth; work(); session.commitQuietEdits(before, depth) },
         )
     }
     val masterPro: com.pocketstudio.app.mixer.MasterProController by masterProMade

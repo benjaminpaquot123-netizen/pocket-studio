@@ -21,7 +21,7 @@ Branche `eq/c18t-76b`, partie de 5b1bf5b1, avec la tête finie de `eq/c18t-n10` 
 
 Aucun test ancien n'est remplacé. Commit rouge : 013bc265. Les tests des noms et de la liste MIDI, retouchés après ce commit, ont été rejoués dans leur forme finale sur l'ancien `AppRoot.kt` : 6 rouges. Commit vert : 332d97e8.
 
-Une première relecture neuve de 332d97e8 (0 bloquant, 0 grave) a trouvé deux trous dans la correction de 380, réparés ensuite (rouge 0d2f517f, vert e7ee7f38) : un curseur du synthé bougé après un essai fermait la recherche sous le doigt, et une autre piste jouant le même son montrait encore la recherche de la première.
+Une première relecture neuve de 332d97e8 (0 bloquant, 0 grave) a trouvé deux trous dans la correction de 380, réparés ensuite (rouge 0d2f517f, vert e7ee7f38) : un curseur du synthé bougé après un essai fermait la recherche sous le doigt, et une autre piste jouant le même son montrait encore la recherche de la première (ce second trou reste en partie ouvert : limite 9).
 
 ## Limites
 
@@ -34,11 +34,14 @@ Une première relecture neuve de 332d97e8 (0 bloquant, 0 grave) a trouvé deux t
 6. Le message d'échec (`packs.message`) est commun à toute la bibliothèque : l'échec d'un autre pack, ou d'avant, peut s'afficher dans les vrais instruments.
 7. Ancien : un fichier à moi du même nom français qu'un son de l'appli coche le son de l'appli dans la liste (même cause que la limite 1).
 8. `C18tAilleursMutedPadTest` prouve que les mots du pad coupé changent, pas qu'ils disent « coupé » mot pour mot.
+9. En partie : après un essai puis un curseur bougé, passer à une autre piste peut laisser ouverte la recherche de la première (si l'autre piste a la même famille et un son réglé à la main, ou joue le son essayé ensuite). Cause : `steadyFamily` recopie les sons sans dire de quelle piste ils sont. Lu dans le code par la seconde relecture, pas rejoué. Réparation dans `synth/SynthScreen.kt`, interdit à ce lot, à la fin du `return SoundBrowserUi(` de `steadyFamily` : remplacer `rename = ui.rename,` par `rename = ui.rename, owner = ui.owner,`, avec un test « curseur puis autre piste ».
+10. Sur un son réglé à la main, « Annuler » après un essai, ou « Au hasard », laisse la recherche ouverte.
 
 ## Contrôles
 
 - Tests ciblés verts, dont les sept « à garder verts » de la fiche C18T-76.
 - Garde transverse : 48 classes d'appli, 757 tests, vert. Sa partie « langues » est rouge par le seul `I18nCatalogTest#noTranslationIsLeftUnused` (17 phrases inutilisées), hérité et annoncé par la fiche ; ce lot ne change ni catalogue ni `project-model`. `KoreanRegisterTest` est vert.
+- Self-test du banc sur acfb085b (le code final) : 401 verts, 0 rouge, 168 sautés, sans quarantaine.
 - Captures regardées en entier, pas commitées : panneau sans réseau, panneau après un échec, recherche après un essai.
 - Rouge venu de la base : `C18tN4ImportTempoTest`, 4 tests sur 10 (`aPartMadeTooLongIsNotSaidAsLongAsTheSong`, `aPartMadeTooShortIsNotSaidAsLongAsTheSong`, `aLongSongInBricksIsCountedAsTheBricksMade`, `theBricksOfALongSongTooFarAreCountedWhole`). Rejoués sur le départ 5b1bf5b1 avec le même fichier de test : les quatre mêmes rouges. Le quatrième test arrive avec N10 (78b22360), dont la tête seule est verte (9 sur 9) ; la base mesure maintenant une chanson trop loin du tempo à sa vraie vitesse (`heardStretchFor`, d91feb60) et ces tests attendent l'ancienne durée ou l'ancien compte. À trancher par le lot du remix ; rien de touché ici.
 - Le message de la fusion fd464cab dit que la durée calculée du départ sert les cas des deux côtés : c'est inexact, à cause de ces quatre rouges. Le chef doit s'attendre à les voir dans la CI du paquet.

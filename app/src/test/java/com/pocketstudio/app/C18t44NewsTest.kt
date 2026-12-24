@@ -66,6 +66,13 @@ class C18t44NewsTest {
         assertEquals("languages without this version's news", emptyList<Lang>(), left)
     }
 
+    /** The purge of unused translations reads the code only: a line missing there would lose its fourteen translations. */
+    @Test
+    fun theNewsLinesAreKeptFromThePurge() = assertEquals(
+        File("src/main/assets/changelog.txt").readLines().filter { it.isNotBlank() }.map { it.removePrefix("- ") },
+        com.pocketstudio.app.recette.LocalizedAssets.TRANSLATED_NEWS,
+    )
+
     @Test
     fun arabicNewsReadsRightToLeft() = direction(news(Lang.AR), ResolvedTextDirection.Rtl)
 

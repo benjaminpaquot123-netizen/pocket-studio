@@ -64,12 +64,24 @@ object LocalizedAssets {
     }
 
     /**
+     * The lines of changelog.txt that have a translation (c18t_44.json), without their « - ». Written here because the
+     * purge of unused translations reads the code, not the .txt files. To renew with each version (C18t44NewsTest).
+     */
+    val TRANSLATED_NEWS = listOf(
+        "BenStudio Test v37.7 : le Remix ne joue plus les muets. Urgan : « Prêtez l'oreille sans ristourne ! »",
+        "Une chanson remise au Remix pendant la lecture s'entend tout de suite, là où en est la musique.",
+        "Sur un petit téléphone, « Mes bouts » montre enfin tes bouts au lieu de les cacher.",
+        "La Découpe garde sa courbe et défile sur les petits écrans, même avec le tuto en pause.",
+        "Installe-la par-dessus la v37.6 : tes chansons restent.",
+    )
+
+    /**
      * V1-087: the French news [fr], each line by its translation in [table] (the line without its « - » is the key).
      * Null when a line has none (a new version not translated yet): never half French, half another language.
      */
     fun translatedNews(fr: String, table: Map<String, String>): String? = fr.lines().map { line ->
         val bullet = if (line.startsWith("- ")) "- " else ""
-        if (line.isBlank()) line else bullet + (table[line.removePrefix(bullet)] ?: return null)
+        if (line.isBlank()) line else bullet + (line.removePrefix(bullet).takeIf { it in TRANSLATED_NEWS }?.let { table[it] } ?: return null)
     }.joinToString("\n").ifBlank { null }
 }
 

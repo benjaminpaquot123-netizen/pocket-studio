@@ -1,11 +1,11 @@
 # C18T-87 : kits, packs, pads et leurs boucles (rapport)
 
-Base : 60fdc714900e6cd67753c3f2aad045548f0ac0f0. Branche : `eq/c18t-87`. Code testé : 79e79522f. Tout est « tenté » (pas encore constaté par un testeur neuf). Choix : `docs/decisions/c18t-87.md`.
+Base : 60fdc714900e6cd67753c3f2aad045548f0ac0f0. Branche : `eq/c18t-87`. Code testé : be57cc609. Tout est « tenté » (pas encore constaté par un testeur neuf). Choix : `docs/decisions/c18t-87.md`.
 
 tests: *C18t87SonsTest *C18t87PadsTest *C18t87KitPendantTest *C18t87ConseilTest *C18t87Pack808Test *C18t87ChokeTest *C18t87DeuxDoigtsTest *C18t87KitLangueTest
-fichiers: app/src/main/java/com/pocketstudio/app/rhythm/KitAndPadSheets.kt app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmChooseKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmLoadKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmLoadPackKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPackImport.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPadSamples.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPutKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmSampleJob.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmUndoDone.kt app/src/main/java/com/pocketstudio/app/rhythm/ZipPack.kt project-model/src/main/kotlin/com/pocketstudio/model/Project.kt project-model/src/main/resources/i18n/ app/src/test/java/com/pocketstudio/app/rhythm/ project-model/src/test/kotlin/com/pocketstudio/model/
+fichiers: app/src/main/java/com/pocketstudio/app/rhythm/KitAndPadSheets.kt app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt app/src/main/java/com/pocketstudio/app/rhythm/RhythmViewModel.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmChooseKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmLoadKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmLoadPackKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPackImport.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPadSamples.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmPutKit.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmSampleJob.kt app/src/main/java/com/pocketstudio/app/rhythm/RvmUndoDone.kt app/src/main/java/com/pocketstudio/app/rhythm/ZipPack.kt project-model/src/main/resources/i18n/ app/src/test/java/com/pocketstudio/app/rhythm/
 
-Dans `i18n/`, seulement `c18t_87.json` (14 langues, 3 clés neuves). Test du modèle, joué par `:project-model:test` : `C18t87PadLoopTest`.
+Dans `i18n/`, seulement `c18t_87.json` (14 langues, 3 clés neuves).
 
 ## Défauts
 
@@ -22,7 +22,7 @@ corrige: C18-rythme-290 | gravité: moyen
 corrige: C18-rythme-364 | gravité: moyen
 corrige: C18-rythme-399 | gravité: moyen
 
-En partie : C18-rythme-423, C18-rythme-444 (plus bas). Sans numéro : la tuile du kit chargé, dans une autre langue.
+En partie : C18-rythme-444. Non tenu, faute du fichier : C18-rythme-423 (plus bas). Sans numéro : la tuile du kit chargé, dans une autre langue.
 
 Phrases d'acceptation :
 
@@ -61,9 +61,11 @@ chemin: Rythme, « Kit ▾ » en japonais | test: C18t87KitLangueTest#thePackOnT
 
 ## En partie
 
-- C18-rythme-423 : « Batterie raccourcie : chaque coup entendu d'un pad à boucle propre a sa case à l'écran et se retire. » Tenté côté modèle : `loopSteps` ne dépasse plus la longueur de la batterie (C18t87PadLoopTest, deux tests rouges puis verts). Le moteur reçoit encore la longueur brute : `RvmDrumPush.kt` n'est pas permis, donc le coup sans case peut encore s'entendre. Lignes voulues :
+- C18-rythme-423 : « Batterie raccourcie : chaque coup entendu d'un pad à boucle propre a sa case à l'écran et se retire. » **Toujours là** : le moteur reçoit la longueur brute, depuis `RvmDrumPush.kt`, interdit au lot. Un premier essai plafonnait la boucle dans `Project.kt` seul ; la relecture a montré qu'il désaccordait l'écran, l'export MIDI et l'enregistrement du son entendu. Il est retiré. Les trois lignes vont ensemble, jamais l'une sans les autres :
+  - `Project.kt:603` : `fun loopSteps(patternSteps: Int): Int = if (length > 0) minOf(length, patternSteps) else patternSteps`
   - `RvmDrumPush.kt:17` : `NativeEngine.setDrumLaneSteps(lane, if (l.length > 0) l.loopSteps(drums.steps) else 0)`
-  - `RvmDrumPush.kt:70` : `NativeEngine.setDrumLaneSteps(lane, drums.lanes[lane].let { if (it.length > 0) it.loopSteps(drums.steps) else 0 })`
+  - `RvmDrumPush.kt:70` : `if (!waitsFor(LiveSlots.DRUMS)) NativeEngine.setDrumLaneSteps(lane, drums.lanes[lane].let { if (it.length > 0) it.loopSteps(drums.steps) else 0 })`
+  Le test est prêt dans l'historique : `git show a219176b3:project-model/src/test/kotlin/com/pocketstudio/model/C18t87PadLoopTest.kt` (deux rouges sur la base, verts avec la première ligne).
 - C18-rythme-444 : « Je tiens un curseur du pad et je frappe un autre pad : le curseur ne règle que le premier. » L'autre pad n'est plus jamais réglé (C18t87DeuxDoigtsTest#aSliderHeldKeepsToItsPadWhenAnotherIsPlayed). Mais, pour les curseurs du son importé (début, fin, hauteur, volume), le curseur ne règle plus rien tant que l'autre pad est choisi : l'action ne dit pas son pad. Voulu dans `AppRoot.kt:3885` (interdit) : remplacer `editSample = rhythmVm::editPadSample` par `editSampleOf = rhythmVm::editPadSampleOf`, avec dans `RhythmActions` (`RhythmScreen.kt`) `val editSampleOf: (lane: Int, key: String?, transform: (PadSample) -> PadSample) -> Unit = { _, _, _ -> }`, appelée avec le pad de la carte.
 
 ## Non pris
@@ -75,7 +77,8 @@ chemin: Rythme, « Kit ▾ » en japonais | test: C18t87KitLangueTest#thePackOnT
 ## Tests joués
 
 - Avant les corrections : 24 tests `C18t87*` de l'appli, 15 rouges ; 4 du modèle, 2 rouges. Les autres sont des témoins. Des tests ont été ajoutés ou refaits en cours de route (`C18t87ConseilTest`, `C18t87KitLangueTest`) : remis sur l'ancien `RvmPackImport.kt`, `RvmChooseKit.kt` et `KitAndPadSheets.kt`, 6 de leurs 9 tests sont rouges, les 3 autres sont les témoins.
-- Après : 25 tests `C18t87*` de l'appli, tous verts ; ceux du modèle aussi.
+- Après, sur be57cc609 : 25 tests `C18t87*` de l'appli, et `ZipPackTest`, `C18t62NotAZipTest`, `TrappedSoundFilesTest` : 37 tests, tous verts.
+- Les trois lignes suivantes ont été jouées sur 79e79522f. Depuis : `Project.kt` rendu tel qu'à la base, un cas d'erreur de plus dans `RvmPackImport.kt`, un test durci.
 - `:project-model:test` entier : 2399 tests, 1 rouge, `I18nCatalogTest#noTranslationIsLeftUnused` (hérité : 17 clés orphelines, aucune de ce lot).
 - 73 classes qui touchent ces fichiers (67 anciennes, 6 du lot) : 772 tests, 114 sautés, 2 rouges, les deux de `GestureBudgetTest` annoncés hérités (`changingATracksSoundFromItsNameIsTwoGestures`, `changingASoundFromTheReadyCardIsTwoTouches`).
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts ; sa partie « langues » est rouge pour le seul `I18nCatalogTest#noTranslationIsLeftUnused`, hérité.
@@ -85,3 +88,9 @@ chemin: Rythme, « Kit ▾ » en japonais | test: C18t87KitLangueTest#thePackOnT
 
 - Un kit abandonné faute de mémoire laisse les sons déjà préparés dans `PadSamples.waiting` jusqu'à dix minutes (`PadSamples.kt` n'est pas permis) : un nouvel essai immédiat a donc un peu moins de mémoire.
 - La mémoire pleine, le téléphone plein et la banque illisible sont simulés dans les tests : rien n'a été essayé sur un vrai téléphone.
+- Un son de pack décodé mais refusé par le moteur est laissé de côté seul (constat de relecture) : pas de test, le moteur n'est pas là sous Robolectric.
+- « Kit ▾ » n'ouvre que la banque choisie ; après un échec d'ouverture, rouvrir la feuille ne réessaie pas.
+- Pendant un enregistrement au micro, le refus dit « un son est en cours de préparation ».
+- Import arrêté faute de place ou de mémoire : la raison est dite, pas le nombre de sons non posés.
+- La voix « Rumble » du morceau reste aussi, sur un pad libre qui a des coups, sans être annoncée.
+- Le test 287 prouve que la banque est ouverte avec la feuille, pas que ses tuiles s'affichent ; l'ordre d'un dossier et la mémoire pleine pendant un kit de la banque n'ont pas de test à eux.

@@ -110,6 +110,27 @@ class C18t32AssistantTest {
         compose.onNodeWithTag("wizard_mood_dark").assertExists()
     }
 
+    /** V1-106: the phone's « Retour » closes the search, not the whole assistant. */
+    @Test
+    fun theBackGestureClosesTheSearchOnly() {
+        lateinit var back: androidx.activity.OnBackPressedDispatcher
+        var left = 0
+        compose.setContent {
+            back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
+            androidx.activity.compose.BackHandler { left++ }
+            CompositionLocalProvider(LocalFoldStore provides remember { MemoryFoldStore() }) {
+                PocketStudioTheme { WizardScreen(vm().wizard.collectAsState().value, packs, null, WizardActions()) }
+            }
+        }
+        search()
+        compose.runOnUiThread { back.onBackPressed() }
+        compose.waitForIdle()
+        assertEquals("the assistant stays", 0, left)
+        assertEquals("the search is closed", 0, count("wizard_style_search"))
+        compose.runOnUiThread { back.onBackPressed() }
+        assertEquals("then « Retour » is the assistant's again", 1, left)
+    }
+
     /** V1-106: nothing found is said, and the search goes with one touch. */
     @Test
     fun aNameThatIsNoStyleIsSaid() {

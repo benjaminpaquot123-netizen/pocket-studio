@@ -246,4 +246,19 @@ class C18t32BibliothequeTest {
         held.getValue("a.zip").countDown()
         waitFor("the pack that waited, on the phone too") { vm.packs.value.downloading.isEmpty() && vm.packs.value.installed.any { it.id == "b" } }
     }
+
+    /** Stopping the queue takes the turn a pack was promised: it is said by its name. */
+    @Test
+    fun aPackPromisedItsTurnIsNamedWhenTheQueueIsStopped() {
+        held["a.zip"] = CountDownLatch(1)
+        offer(publish("a"), publish("b"), seen = setOf("b"))
+        vm.downloadAll(complete = true)
+        waitFor("asked") { "a.zip" in asked }
+        vm.downloadPack("b")
+        vm.cancelAll()
+        held.getValue("a.zip").countDown()
+        waitFor("queue over") { vm.packs.value.queue == null }
+        val said = vm.packs.value.message.orEmpty()
+        assertTrue("said: $said", "Pas téléchargé : ${vm.packs.value.toDownload.single { it.id == "b" }.name}." in said)
+    }
 }

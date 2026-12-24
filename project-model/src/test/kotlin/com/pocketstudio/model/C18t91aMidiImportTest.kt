@@ -132,9 +132,9 @@ class C18t91aMidiImportTest {
     @Test fun theMainHitAfterARollPlayedByHandStays() =
         assertEquals(listOf(3, 4, 12), import(*eighths, hit(72, 38), hit(83, 38), hit(95, 38), hit(288, 38)).snare())
 
-    /** The last chord held up to a beat past the bars does not double the loop, nor silence the drums half the time. */
+    /** The last chord held a little past the bars does not double the loop, nor silence the drums half the time. */
     @Test fun theTailOfTheLastNoteDoesNotDoubleTheLoop() {
-        for (tail in listOf(8, 4 * step)) {
+        for (tail in listOf(8, 4 * step, 8 * step)) {
             val p = import(hit(0), hit(60 * step), MidiNote(0, 60, 0, step, 100), MidiNote(0, 62, 48 * step, 16 * step + tail, 100))
             assertEquals("tail of $tail", listOf(64, 64), listOf(p.synthNotes.steps, p.drums.steps))
         }
@@ -155,4 +155,32 @@ class C18t91aMidiImportTest {
     @Test fun theSwingIsReadFromTheFileItself() {
         assertEquals(listOf(0, 90, 192), MidiFile.read(MidiFile.export(Project(swing = 0.75, drums = DrumPattern().toggle(0, 0).toggle(0, 3).toggle(0, 8)), song = false)).notes.map { it.start })
     }
+
+    private fun one(at: Int, hit: Hit) = Project(drums = DrumPattern().let { d -> d.copy(lanes = d.lanes.mapIndexed { i, l -> if (i == 0) l.copy(hits = mapOf(at to hit)) else l }) })
+
+    /** Every roll the app offers, on any step but the last, a little late too: one hit comes back, on its step. */
+    @Test fun everyRollComesBackAsOneHit() {
+        for (at in listOf(0, 4, 7)) for (roll in 1..DrumPattern.MAX_REPEATS) assertEquals("roll of $roll on $at", listOf(at), back(one(at, Hit(1f, repeats = roll))).kick())
+        assertEquals(listOf(4), back(one(4, Hit(1f, repeats = 4, offset = 6f))).kick())
+    }
+
+    /** Swung, the bass comes back with the kick it was played with, and as long as it was. */
+    @Test fun aSwungMelodyComesBackWithItsDrums() {
+        for (swing in listOf(0.0, 0.3, 0.6, Project.MAX_SWING)) {
+            val bass = listOf(Note(0, step, 48, 0.8f), Note(3 * step, step, 50, 0.8f), Note(5 * step, 3 * step, 52, 0.8f))
+            val p = back(one(3, Hit(1f)).copy(swing = swing, synthNotes = NoteClip(steps = 16, notes = bass)))
+            assertEquals("swing $swing", listOf(3), p.kick())
+            assertEquals("swing $swing", bass.map { it.start to it.length }, p.synthNotes.notes.map { it.start to it.length })
+        }
+    }
+
+    /** Swung to the most, a hit moved a little early on a beat stays on it. */
+    @Test fun aHitMovedEarlyInASwungBeatStaysOnItsStep() {
+        val file = MidiFile.read(MidiFile.export(one(4, Hit(1f)).copy(swing = Project.MAX_SWING), song = false))
+        assertEquals(listOf(4), MidiFile.importInto(Project(), file.copy(notes = file.notes.map { it.copy(start = 93) })).kick())
+    }
+
+    /** A flam played well ahead of its beat keeps its main hit on the beat. */
+    @Test fun aFlamPlayedEarlyKeepsItsMainHitOnTheBeat() =
+        assertEquals(listOf(3, 4), import(*eighths, hit(80, 38), hit(89, 38)).snare())
 }

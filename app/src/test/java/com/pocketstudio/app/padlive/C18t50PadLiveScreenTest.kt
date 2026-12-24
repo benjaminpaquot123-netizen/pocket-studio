@@ -192,8 +192,17 @@ class C18t50PadLiveScreenTest {
     }
 
     /** Null when the words are whole: nothing lost past the last line, no word broken over two lines. */
-    private fun broken(tag: String): String? {
-        val t = text(tag)
+    private fun broken(tag: String): String? = broken(text(tag))
+
+    /** The same for the one text inside [tag]. */
+    private fun brokenIn(tag: String): String? {
+        val out = ArrayList<TextLayoutResult>()
+        val inside = compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().children
+        inside.firstNotNullOf { it.config.getOrNull(SemanticsActions.GetTextLayoutResult) }.action!!.invoke(out)
+        return broken(out.first())
+    }
+
+    private fun broken(t: TextLayoutResult): String? {
         val s = t.layoutInput.text.text
         if (t.hasVisualOverflow || (0 until t.lineCount).any(t::isLineEllipsized)) return "« $s » cut"
         val split = (0 until t.lineCount - 1).map { t.getLineEnd(it) }.firstOrNull { it in 1 until s.length && s[it - 1].isLetter() && s[it].isLetter() }
@@ -209,6 +218,22 @@ class C18t50PadLiveScreenTest {
 
     private fun french() = padsReadWhole("fr", "Boucle de kick", "Boucle batterie", "Boucle contrebasse", "Boucle Acid 303", "Montée")
     private fun italian() = padsReadWhole("it", "Loop di cassa", "Loop di batteria", "Loop di contrabbasso", "Loop di basso", "Salita")
+
+    private fun bigPadsReadWhole(code: String, vararg names: String) {
+        I18n.lang = Lang.entries.first { it.code == code }
+        show(List(16) { names[it % names.size] }, party = true)
+        val bad = (0 until 16).mapNotNull { brokenIn("padlive_party_pad_$it") }.distinct()
+        assertEquals(code, emptyList<String>(), bad)
+    }
+
+    /** « Gros pads » on the smallest phone: no word broken over two lines there either (« Charlesto/n »). */
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xxhdpi")
+    fun aBigPadsNameIsWhole_smallestPhone() = bigPadsReadWhole("fr", "Charleston", "Boucle batterie", "Boucle contrebasse", "Boucle Acid 303", "Montée")
+
+    @Test
+    @Config(qualifiers = "w320dp-h568dp-xxhdpi")
+    fun aBigPadsNameIsWhole_smallestPhoneItalian() = bigPadsReadWhole("it", "Loop di cassa", "Loop di batteria", "Loop di contrabbasso", "Loop di basso", "Salita")
 
     @Test
     fun aPadsNameAndModeAreWhole_french() = french()

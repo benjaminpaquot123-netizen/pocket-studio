@@ -265,7 +265,13 @@ internal fun PieceSheet(
                     Text(" " + tr("Dupliquer"), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
-                    onClick = { store.remove(setId, piece.id); onRemoved(piece) },
+                    onClick = {
+                        // The name being typed goes with the piece, so « Annuler » brings it back (a name wiped out: the one it had).
+                        if (name.isNotBlank()) settle() else name = piece.name
+                        val gone = store.pieces(setId).firstOrNull { it.id == piece.id } ?: piece
+                        store.remove(setId, piece.id)
+                        onRemoved(gone)
+                    },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("piece_sheet_delete"),
                 ) {
                     Icon(Icons.Filled.Delete, contentDescription = null, tint = Neon.RedText)

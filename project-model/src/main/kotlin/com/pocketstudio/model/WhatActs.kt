@@ -117,13 +117,25 @@ fun AutomationLane.shapeIn(p: Project, scene: Int?): CurveShape? {
         var last = steps.lastOrNull { it != null } ?: return emptyList()
         return steps.map { v -> (v ?: last).also { last = it } }
     }
+    // The steps really played: the curve's own loop, else the scene's drum loop (as the engine reads them); the points
+    // drawn past them are never heard.
+    val scenes = p.allScenes
+    fun heardSteps(i: Int): Int =
+        if (loopSteps > 0) loopSteps else ((if (i == p.scene) p.drums else scenes.getOrNull(i)?.drums)?.steps ?: DrumPattern().steps).coerceIn(8, AutomationLane.STEPS)
     return when (mode) {
-        AutomationLane.LOOP -> CurveShape.of(held(values))
+        AutomationLane.LOOP -> {
+            // The whole song: the longest loop among the scenes it plays (without a song, those with something in them).
+            val steps = if (scene != null) heardSteps(scene) else {
+                val played = p.song.map { it.scene }.distinct().ifEmpty { scenes.indices.filter { !scenes[it].isEmpty } }
+                played.maxOfOrNull { heardSteps(it) } ?: heardSteps(p.scene)
+            }
+            CurveShape.of(held(values.take(steps)))
+        }
         AutomationLane.PER_SCENE -> if (scene != null) {
-            sceneValues[scene]?.takeIf { s -> s.any { it != null } }?.let { CurveShape.of(held(it)) }
+            sceneValues[scene]?.take(heardSteps(scene))?.takeIf { s -> s.any { it != null } }?.let { CurveShape.of(held(it)) }
         } else {
             // The whole song: every scene's steps one after the other.
-            val all = sceneValues.toSortedMap().values.filter { s -> s.any { it != null } }
+            val all = sceneValues.toSortedMap().map { (i, steps) -> steps.take(heardSteps(i)) }.filter { s -> s.any { it != null } }
             if (all.isEmpty()) CurveShape.of(emptyList()) else CurveShape.of(all.flatMap { held(it) })
         }
         else -> {

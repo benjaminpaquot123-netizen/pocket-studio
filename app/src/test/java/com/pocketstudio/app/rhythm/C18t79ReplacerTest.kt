@@ -246,14 +246,14 @@ class C18t79ReplacerTest {
         assertEquals("from the start, as ▶", 0, vm.recordTarget.value.fromPart)
     }
 
-    /** Nothing chosen: ▶ and the take start at the top, whatever part comes first now. */
+    /** Nothing chosen: ▶ starts at the top, whatever part comes first now; the take, from the part its chip named. */
     @Test
     fun theTopOfTheSongStaysTheStart() {
         val vm = open(song(3, listOf(0, 1, 2)))
         vm.setRecordTarget(RecordTarget(true, 0)); idle()
         vm.moveSongPart(2, 0); idle()
         assertEquals("▶", 0, vm.playFrom.value)
-        assertEquals("the take", 0, vm.recordTarget.value.fromPart)
+        assertEquals("the take", 1, vm.recordTarget.value.fromPart)
         vm.moveSongPart(0, 2); idle()
         assertEquals("▶, the first part gone last", 0, vm.playFrom.value)
         assertEquals("the take, the first part gone last", 0, vm.recordTarget.value.fromPart)

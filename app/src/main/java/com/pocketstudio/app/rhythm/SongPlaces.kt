@@ -71,6 +71,12 @@ internal class SongChange(private val before: List<SongPart>, private val after:
     fun playing(index: Int, local: Int, stepsBefore: (SongPart) -> Int, stepsAfter: (SongPart) -> Int): Pair<Int, Int>? {
         if (index !in before.indices) return null
         if (index < head || index >= beforeEnd || move != null) return place(index)?.let { it to local }
+        if (afterEnd == head) {
+            // Parts taken out next to the same ones (a copy undone): the ones before them may as well be those gone.
+            var same = 0
+            while (same < after.size && before[before.size - 1 - same] == after[after.size - 1 - same]) same++
+            return (index - (before.size - after.size)).takeIf { index >= before.size - same }?.let { it to local }
+        }
         val was = before.subList(head, beforeEnd)
         val now = after.subList(head, afterEnd)
         if (was.sumOf(stepsBefore) == now.sumOf(stepsAfter)) {
@@ -85,8 +91,28 @@ internal class SongChange(private val before: List<SongPart>, private val after:
     }
 }
 
-/** Where ▶ starts, where a take starts (null: not chosen) and « Boucle », by their places in one version of the song. */
-internal data class ChosenPlaces(val play: Int, val take: Int?, val loop: IntRange?)
+/**
+ * One thing chosen by its place in the song, in each version of the song the edits left or made:
+ * Annuler gives back exactly what it was. Chosen anew, the older versions are forgotten.
+ */
+internal class PlaceMemory<T> {
+    private val places = object : LinkedHashMap<List<SongPart>, T>() {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<List<SongPart>, T>?) = size > 256
+    }
+
+    /** What [follow] answered last: another value now was chosen since. */
+    private var last: Any? = this
+
+    /** [value], chosen in [before], in [after]: what it was there ([undone], a version known), else [map]. */
+    fun follow(before: List<SongPart>, after: List<SongPart>, undone: Boolean, value: T, map: (T) -> T): T {
+        if (value != last) places.clear()
+        places[before] = value
+        val now = if (undone && places.containsKey(after)) places.getValue(after) else map(value)
+        places[after] = now
+        last = now
+        return now
+    }
+}
 
 /** [SongChange.playing] between two states of the project. */
 internal fun songPlaceAcross(before: Project, after: Project, index: Int, local: Int): Pair<Int, Int>? =

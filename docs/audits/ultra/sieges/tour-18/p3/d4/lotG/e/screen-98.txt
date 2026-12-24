@@ -1,0 +1,52 @@
+Écran 98 (616x1371)
+icône (dossier ouvert) ✓ « Techno de Detroit Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 126  Tempo » @ 83,114
+icône « Intro 2 départ mesure 1/176 » ▾ @ 289,114
+bouton « ? » @ 571,114
+bouton « Accords du morceau E · Intro 2, F · Intro 3, G · Intro 4, A · Intro, H · Groove 2, I · Groove 3 La m  La m  La m  La m  La m  La m  La m  La m B · Groove, C · Drop, L · Drop 2, M · Drop 3, N · Drop 4 La m  Ré  La m  Ré  La m  Ré  La m  Ré J · Montée, K · Montée 2 La m  Ré  La m  Ré D · Break La m  Ré  La m  Ré  La m  La m  La m  Ré Touche pour changer les accords de tout le morceau. » [coupé] @ 308,169
+icône ▶ @ 78,248
+texte « A · Intro 32 mes.  ·  Voir les bouts (5) » @ 272,248
+icône ⌄ @ 466,248
+icône ⋮ @ 538,248
+icône ▶ @ 78,344
+texte « B · Groove 24 mes.  ·  Voir les bouts (5) » @ 272,344
+icône ⌄ @ 466,344
+icône ⋮ @ 538,344
+icône ▶ @ 78,440
+texte « J · Montée 8 mes.  ·  Voir les bouts (2) » @ 272,440
+icône ⌄ @ 466,440
+icône ⋮ @ 538,440
+icône ▶ [coupé] @ 78,502
+texte « C · Drop 32 mes.  ·  Voir les bouts (8) » [coupé] @ 272,502
+icône ⌄ [coupé] @ 466,508
+icône ⋮ [coupé] @ 538,508
+bouton (boussole) « Guide  · Ton morceau est prêt ! 23 % » ⌄ [état « ouvert »] @ 308,547
+texte « POUR COMMENCER » @ 308,625
+texte « Ton morceau est prêt ! » @ 219,670
+texte « Écoute-le, puis fais-le tien : un son, la structure, et partage-le. » @ 308,733
+texte « • » @ 52,790
+texte « Techno de Detroit · 5:35 · 36 passages · 14 parties différentes » @ 318,805
+texte « → » @ 61,871
+texte « À toi : touche « Écouter ». » @ 231,868
+bouton « Écouter » @ 308,943
+texte « Juste avant le premier grand moment : le meilleur passage, tout de suite. » @ 311,1012
+bouton « Depuis le début » [coupé] @ 308,1055
+texte « ↓ La suite » @ 153,1089
+texte « ↓ Les choix » @ 462,1089
+icône ↶ « Annuler » [désactivé] @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 126 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

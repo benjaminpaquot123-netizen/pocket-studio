@@ -1,0 +1,14 @@
+Écran 108 (616x1371)
+bouton « Nouveau morceau Un style en une touche, ou « Fais-moi un morceau ». » (étincelles) → [coupé] @ 308,4
+bouton (dossier ouvert) « Mes projets Ouvrir un autre morceau, le copier ou le renommer. » → @ 308,103
+bouton (quatre vagues) « Remix Séparation des pistes : batterie, basse, voix et le reste. » → @ 308,268
+bouton (grille de pads) « Pad Live NOUVEAU Des pads prêts à jouer, tes sons, des effets live. Ça sonne tout de suite. » → @ 308,448
+bouton ★ ★ ★ « Défis Écoute un rythme, refais-le sur les pads : gagne des étoiles. » → @ 308,628
+bouton (micro) « Enregistrer ma voix ou ma guitare Le micro enregistre par-dessus ta musique, pile en rythme. » → @ 308,814
+bouton (chapeau de diplômé) « J'apprends Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » → @ 308,1015
+icône (drapeau) « Reprendre Mon premier morceau » @ 308,1161
+icône (casque) « Écouter une démo » @ 308,1233
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

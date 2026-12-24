@@ -1,0 +1,4 @@
+Écran 84 (588x1278)
+texte « Pad XY » @ 130,457
+texte « Un carré qu'on touche et où l'on glisse le doigt : il règle deux macros à la fois, une par direction. » @ 294,629
+texte « Compris » @ 453,817

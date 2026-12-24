@@ -1,0 +1,33 @@
+Écran 55 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 217,112
+texte « Fermer » @ 478,112
+icône ⏻ @ 312,190
+icône ⌃ @ 384,190
+icône ⌄ [désactivé] @ 456,190
+icône ✕ @ 528,190
+texte « Joue dans : » @ 128,268
+bouton « Tout » [sélectionné] @ 308,268
+bouton « A · Intro » [coupé] @ 474,268
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,388
+bouton + «   Ajouter un effet » @ 294,512
+texte « Réglé aussi sur ce son : » @ 248,595
+texte « Réverbe commune » @ 244,654
+texte « 20 % » @ 514,654
+curseur [état « 20 % », à 20 %, poignée @ 135,721] @ 294,721
+texte « Écho commun » @ 244,788
+texte « 15 % » @ 514,788
+curseur [état « 15 % », à 15 %, poignée @ 109,855] @ 294,855
+texte « Ambiances toutes prêtes » @ 262,937
+bouton « ? » @ 530,936
+bouton « Pour : Lead » @ 156,1015
+bouton ★ « Favoris » @ 402,1015
+bouton « Ambiance » [coupé] @ 540,1015
+texte « Style : » @ 80,1099
+bouton « Acide » @ 225,1099
+bouton « Techno » [sélectionné] @ 409,1099
+bouton « DnB » [coupé] @ 539,1099
+bouton « Écho dub » @ 138,1183
+bouton « Croustillant » @ 396,1183
+bouton « Hachoir » @ 123,1252
+bouton « Pompe » @ 321,1252

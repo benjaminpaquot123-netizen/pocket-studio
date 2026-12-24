@@ -1,0 +1,27 @@
+Écran 32 (588x1278)
+dessin @ 294,36
+texte « Nappe » @ 217,112
+texte « Fermer » @ 478,112
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » [coupé] @ 294,213
+bouton + «   Ajouter un effet » @ 294,312
+texte « Réglé aussi sur ce son : » @ 248,395
+texte « Réverbe commune » @ 244,454
+texte « 40 % » @ 514,454
+curseur [état « 40 % », à 40 %, poignée @ 241,521] @ 294,521
+texte « Ambiances toutes prêtes » @ 262,603
+bouton « ? » @ 530,602
+bouton « Pour : Nappe » [sélectionné] @ 172,681
+bouton ★ « Favoris » @ 434,681
+bouton « Ambiance » [coupé] @ 556,681
+bouton « Acide » @ 225,765
+bouton « Techno » @ 409,765
+bouton « DnB » [coupé] @ 539,765
+texte « Style : » @ 80,765
+bouton « Large et vivant » @ 190,849
+bouton « Espace » @ 459,849
+bouton « Grande cathédrale » @ 224,921
+bouton « Pompe EDM » @ 164,993
+bouton « Sous l'eau » @ 438,993
+bouton « Rêve » @ 95,1065
+bouton « Sans effet » @ 296,1065
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 294,1191

@@ -1,0 +1,89 @@
+Écran 2 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ [désactivé] @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » [sélectionné] @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Synth » @ 868,201
+bouton + «  Kanal » @ 1031,202
+bouton « Kick » @ 243,343
+bouton « Kick 2 » @ 463,343
+bouton « Trampet » @ 684,343
+bouton « Trampet 2 » @ 905,343
+bouton « Clap » @ 243,520
+bouton « Hi-hat » @ 463,520
+bouton « Açık hi-hat » @ 684,520
+bouton « Pes tom » @ 905,520
+bouton « Orta tom » @ 243,697
+bouton « Tiz tom » @ 463,697
+bouton « Rim » @ 684,697
+bouton « Cowbell » @ 905,697
+bouton « Zil » @ 243,874
+bouton « Shaker » @ 463,874
+bouton « Conga » @ 684,874
+bouton « Zap » @ 905,874
+bouton « Kit: Klasik » ▾ @ 244,1004
+texte « Pad'ler ses çıkarır, kutular vuruşları saklar. Uzun bas: sesi değiştir. » @ 687,1004
+bouton (horloge et flèche) «  Az önce çaldığımı sakla » [désactivé, coupé] @ 820,1060
+titre « ADIMLAR: KİCK » @ 1199,318
+bouton « ? » @ 1323,318
+bouton « Tüm pad'ler » @ 1772,319
+bouton « 1 » [état « vuruş, güç %100 »] @ 1101,427
+bouton [état « boş »] @ 1205,428
+bouton [état « boş »] @ 1309,428
+bouton [état « boş »] @ 1413,428
+bouton « 2 » [état « vuruş, güç %100 »] @ 1517,428
+bouton [état « boş »] @ 1621,428
+bouton [état « boş »] @ 1725,428
+bouton [état « boş »] @ 1829,428
+bouton « 3 » [état « vuruş, güç %100 »] @ 1101,556
+bouton [état « boş »] @ 1205,557
+bouton [état « boş »] @ 1309,557
+bouton [état « boş »] @ 1413,557
+bouton « 4 » [état « vuruş, güç %100 »] @ 1517,557
+bouton [état « boş »] @ 1621,557
+bouton [état « boş »] @ 1725,557
+bouton [état « boş »] @ 1829,557
+bouton « Vuruşlar » [sélectionné] @ 1135,667
+bouton « Roll'lar » @ 1295,667
+bouton « Pan » @ 1422,667
+bouton « Perde » @ 1543,667
+bouton « Güç » @ 1666,667
+texte « Doldur » @ 1093,751
+texte « tümü » @ 1183,751
+texte « 1/2 » @ 1270,751
+texte « 1/4 » @ 1345,751
+texte « Kayma » @ 1434,751
+texte « ⇠ » @ 1515,751
+texte « ⇢ » @ 1590,751
+texte « Temizle » @ 1694,751
+texte « Vuruş eklemek için bir kutuya dokun, birkaç tane boyamak için parmağını kaydır. Bir vuruşa uzun bas: güç ve roll'lar (×2 ile ×8). » @ 1465,835
+texte « Uzunluk » @ 1107,919
+bouton « 1 ölçü » [sélectionné] @ 1234,919
+bouton « 2 » @ 1342,919
+bouton « 3 » @ 1423,919
+bouton « 4 » @ 1504,919
+texte « − » @ 1463,1003
+texte « + » [désactivé] @ 1659,1003
+texte « Bu pad şu uzunlukta döner » @ 1232,1003
+texte « 16 adım » @ 1561,1003
+bouton (boussole) « Rehber  · Bir melodi ekle 23 % » ⌃ [état « daraltıldı »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

@@ -1,0 +1,21 @@
+Écran 44 (540x1170)
+dessin @ 270,36
+texte « Sonido de: Bajo » @ 161,108
+texte « Cerrar » @ 453,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 270,195
+icône ← @ 60,282
+texte « Favoritos » @ 306,282
+bouton ★ (dents de scie) « Mi sonido 1 Sierra · 5 voces · sostenido » @ 270,391
+icône ✕ @ 468,392
+bouton (dé) « Al azar » @ 144,518
+bouton ★ « Ya está en tus favoritos » @ 396,518
+titre « INSTRUMENTOS REALES » @ 200,602
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 270,702
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » @ 270,834
+icône ▶ @ 468,834
+bouton (touches de piano) « Piano de concierto Para descargar: 16 MB » @ 270,942
+icône ▶ @ 468,942
+bouton (vagues) « Cuerdas Para descargar: 9 MB » @ 270,1050
+icône ▶ @ 468,1050
+bouton (vagues) « Cuerdas pizzicato Para descargar: 2 MB » [coupé] @ 270,1140
+icône ▶ [coupé] @ 468,1149

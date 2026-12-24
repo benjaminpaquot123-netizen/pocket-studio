@@ -1,0 +1,21 @@
+Écran 71 (540x1170)
+texte « Parte en edición » @ 262,23
+texte « Reproducir esta parte » @ 459,41
+texte « Tempo » @ 51,71
+texte « Mis proyectos » @ 226,71
+texte « Grabar » @ 314,158
+texte « Tocar desde una parte » @ 87,353
+texte « Repetir la parte » @ 468,353
+texte « Tus pistas » @ 270,347
+texte « Tocar en directo » @ 334,455
+texte « Tus pistas » @ 122,731
+texte « Volúmenes » @ 291,731
+bouton « Ocultar las etiquetas » @ 150,816
+bouton « 🐞 Informar de un error » @ 426,816
+texte « Orden de las partes » @ 71,949
+texte « Proyectos, ayuda » @ 461,949
+texte « La Guía: cómo va tu canción » @ 273,965
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentarios » @ 136,1140

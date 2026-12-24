@@ -1,0 +1,5 @@
+Écran 75 (540x1170)
+texte « Guardar este sonido » @ 224,466
+champ « Nombre del sonido » contenu «  » @ 270,569
+texte « Cancelar » @ 265,694
+texte « Guardar » [désactivé] @ 430,694

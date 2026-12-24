@@ -1,0 +1,52 @@
+Écran 37 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 84  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle mesure 7/8 » ▾ @ 284,114
+bouton « ? » @ 571,114
+bouton « Contre-chant Vibraphone FM » [coupé] @ 55,186
+bouton « Doublure Rhodes FM » @ 175,186
+bouton « Texture Pluie » @ 321,186
+bouton « Ma mélodie Voix robot » ⋮ @ 493,186
+image ← @ 10,187
+image → @ 605,187
+icône « Partie : C · Refrain » ▾ @ 128,264
+bouton « Clavier » [sélectionné] @ 78,354
+bouton « Notes » @ 203,354
+icône (poubelle et traits) «  Vider » @ 536,354
+bouton ● «  Enregistrer ma mélodie » @ 188,447
+icône (chronomètre) «  1 » @ 414,447
+icône (horloge et flèche) [désactivé] @ 506,447
+bouton « ? » @ 576,447
+bouton (boussole) « Guide  · La basse 44 % » ⌄ [état « ouvert »] @ 308,547
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 308,625
+texte « La basse » @ 113,670
+texte « Le son grave qui fait bouger le corps, sur les notes des accords. » @ 308,733
+texte « • » @ 52,790
+texte « Basse : rien à changer. Les notes laissent des silences et vont bien avec les accords. » @ 318,805
+texte « → » @ 61,871
+texte « À toi : écoute ce son tout seul, puis décide. » @ 211,886
+bouton ▶ « Écouter seul » @ 464,886
+bouton « Garder ce son » @ 308,973
+texte « Il tient son rôle : on passe au suivant. » @ 215,1028
+texte « ↓ La suite » @ 153,1089
+texte « ↓ Les choix » @ 462,1089
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 84 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+bouton ✓ @ 308,42
+texte « Annuler » @ 533,42
+texte « Sauté : le Guide passe à la suite. » @ 271,42
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

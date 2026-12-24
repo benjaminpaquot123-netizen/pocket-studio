@@ -1,0 +1,12 @@
+Écran 4 (540x1170)
+texte « Hazme un tema » @ 163,36
+icône ✕ @ 498,54
+texte « Paso 1: elige un estilo » @ 153,78
+texte « Esta canción estará en modo Pro. » @ 173,132
+bouton « Cambiar » @ 422,132
+texte « Elige un estilo: preparo la batería y luego las partes de la canción. Podrás cambiarlo todo. Toca una tarjeta para leer su descripción, ▶ para escucharla. » @ 270,572
+bouton (éclair) « Techno 10 estilos » ⌄ [état « cerrado »] @ 270,735
+bouton (disque) « House 9 estilos » ⌄ [état « cerrado »] @ 270,831
+bouton (enceinte) « Bass music 7 estilos » ⌄ [état « cerrado »] @ 270,927
+bouton (micro) « Hip-hop 7 estilos » ⌄ [état « cerrado »] @ 270,1023
+bouton ♪ « Otros 4 estilos » ⌄ [état « cerrado »] @ 270,1119

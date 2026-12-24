@@ -1,0 +1,14 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+tab_Structure
+dialogue:sound_chooser
+timeline_screen/tab_Structure
+tab_Sons
+dialogue:track_menu_sheet
+dialogue:track_sheet
+dialogue:effects_box_2
+dialogue:track_name_field
+help_labels
+dialogue:synth_sounds_name_dialog

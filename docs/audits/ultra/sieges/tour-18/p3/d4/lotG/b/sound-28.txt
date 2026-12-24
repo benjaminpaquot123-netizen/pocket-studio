@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Un petit message s'affiche quelques secondes en bas de l'écran : « तुम्हारा गाना अपना टेम्पो (120 BPM) रखता है: गीत उसके साथ चलता है, सुर बदले बिना। ».

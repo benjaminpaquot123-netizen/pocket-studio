@@ -1,0 +1,12 @@
+Écran 7 (588x1278)
+texte « Fais-moi un morceau » @ 267,79
+icône ✕ @ 546,105
+texte « Étape 1 : choisis un style » @ 242,172
+texte « Ce morceau sera en mode Simple. » @ 173,276
+bouton « Changer » @ 446,276
+bouton ✓ « Hard techno Techno · 150 BPM La techno des soirées d'aujourd'hui, plus rapide et plus dure : un kick saturé suivi d'un grondement, et des sirènes de rave. Pour l'idée : Sara Landry & Alt8 – Heaven (2024) » [coupé] @ 294,459
+icône ▶ [coupé] @ 57,371
+bouton ✓ « Techno industrielle Techno · 136 BPM La techno la plus noire : des bruits de métal et de machines, comme une usine, sur un kick saturé qui gronde. Pour l'idée : • I Hate Models – Daydream (2016) • Perc – Take Your Body Off (2014) • Blawan – Why They Hide Their Bodies Under My Garage? (2012) • Surgeon – Force + Form (1999) » [coupé] @ 294,927
+icône ▶ @ 57,621
+bouton ▶ «  Créer et écouter » @ 322,972
+bouton « Choisir ce style et continuer » @ 322,1092

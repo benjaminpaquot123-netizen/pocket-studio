@@ -1,0 +1,30 @@
+Écran 69 (588x1278)
+dessin @ 294,36
+texte « Souffle montant » @ 217,139
+texte « Fermer » @ 478,139
+bouton « Muet » @ 97,251
+bouton « Solo » @ 249,251
+texte « Volume » @ 221,333
+texte « +0,0 dB » @ 491,333
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,416] @ 294,416
+texte « Place » @ 78,498
+bouton « ? » @ 163,498
+texte « Centre » @ 500,498
+curseur [état « Centre », à 50 %, poignée @ 294,581] @ 294,581
+bouton (barres de son) «  Ce qui bouge (2) » @ 156,728
+bouton (courbe) «  Courbes » @ 432,672
+texte « Effets » @ 79,867
+texte « Effets en place : 3 sur 8 » @ 248,938
+bouton « 1. Filtre » @ 150,1008
+icône ⏻ @ 312,1008
+icône ⌃ [désactivé] @ 384,1008
+icône ⌄ @ 456,1008
+icône ✕ @ 528,1008
+texte « Joue dans : » @ 128,1086
+bouton « Tout » [sélectionné] @ 308,1086
+bouton « A · Intro » [coupé] @ 474,1086
+bouton « 2. Écrêteur doux » @ 294,1164
+icône ⏻ @ 312,1236
+icône ⌃ @ 384,1236
+icône ⌄ @ 456,1236
+icône ✕ @ 528,1236

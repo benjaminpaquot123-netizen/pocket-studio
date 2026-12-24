@@ -1,0 +1,80 @@
+Écran 95 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+bouton (micro) «   Mikrofonla » [coupé] @ 585,262
+bouton (feuille et flèche) «   Bir ses » [coupé] @ 1455,262
+bouton (feuille et flèche) «   Bir MIDI dosyası (.mid) » @ 1020,335
+titre « GAM VE AKORLAR » @ 320,456
+bouton « ? » @ 461,456
+bouton « Şarkı akorları (tüm bölümler) » @ 1020,527
+texte « Tahmin et » @ 215,611
+texte « Mi♭ majör » @ 366,611
+texte « Do minör » @ 538,611
+texte « Re♭ majör » @ 710,611
+texte « Gam » @ 184,695
+bouton « Serbest » @ 360,695
+bouton « Majör » @ 510,695
+bouton « Minör » [sélectionné] @ 647,695
+bouton « Dorian » @ 789,695
+bouton « Minör penta » @ 975,695
+bouton « Majör penta » @ 1197,695
+bouton « Blues » @ 1375,695
+bouton « Frigyen » @ 1522,695
+bouton « Harmonik minör » @ 1740,695
+bouton « Do » [sélectionné] @ 325,779
+bouton « Do♯ » @ 429,779
+bouton « Re » @ 531,779
+bouton « Mi♭ » @ 628,779
+bouton « Mi » @ 725,779
+bouton « Fa » @ 816,779
+bouton « Fa♯ » @ 914,779
+bouton « Sol » @ 1017,779
+bouton « La♭ » @ 1118,779
+bouton « La » @ 1214,779
+bouton « Si♭ » @ 1306,779
+bouton « Si » @ 1395,779
+texte « Ton » @ 179,779
+bouton « ? » @ 323,849
+texte « Gamı kilitle » @ 228,849
+bouton [allumé] @ 1845,868
+texte « Klavye, akor pad'leri ve MIDI yalnızca gamdaki notaları çalar: yanlış nota yok. » @ 616,890
+texte « Gamı değiştirmek önceden konmuş notaları kaydırmaz. » @ 485,938
+texte « Progresyon » @ 225,1005
+bouton « ? » @ 316,1004
+bouton « i–v–VI–iv » [sélectionné] @ 431,1004
+bouton « VI–iv–i–v » @ 607,1004
+bouton « iv–v–i–i » @ 773,1004
+bouton « i–VI–III–VII » @ 949,1004
+bouton « i–iv–v–i » @ 1126,1004
+texte « Akorlar » @ 350,1088
+texte « Bas çizgisi » @ 517,1088
+texte « Arpej » @ 672,1088
+texte « Oluştur » @ 200,1088
+texte « Seçili kanalın notalarını değiştirir (Geri al onları geri getirir). Rol başına bir kanal: bas, akorlar, arpej. » [coupé] @ 742,1138
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

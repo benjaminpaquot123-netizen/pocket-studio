@@ -1,0 +1,12 @@
+Écran 1 (540x1170)
+texte « BenStudio » @ 169,78
+texte « ¿Qué quieres hacer? » @ 240,146
+bouton ✓ « Continuar Pro Mi primer ritmo Bucle de 1 comp. Guardado ahora mismo » → @ 270,347
+bouton (étincelles) « Nueva canción Un estilo con un toque, o “Hazme un tema”. » → @ 270,626
+bouton (dossier ouvert) « Mis proyectos Abrir otra canción, copiarla o renombrarla. » → @ 270,860
+bouton (quatre vagues) → « Remix Separación de pistas: batería, bajo, voz y el resto. » [coupé] @ 270,1001
+bouton « ↓ 6 más » @ 434,1056
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentarios » @ 136,1140

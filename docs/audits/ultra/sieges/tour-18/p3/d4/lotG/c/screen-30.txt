@@ -1,0 +1,41 @@
+Écran 30 (588x1278)
+dessin @ 294,36
+texte « Nappe » @ 217,112
+texte « Fermer » @ 478,112
+texte « Joue dans : » [coupé] @ 128,176
+bouton « Tout » [coupé, sélectionné] @ 308,177
+bouton « A · Intro » [coupé] @ 474,177
+icône ⏻ @ 312,244
+icône ⌃ @ 384,244
+icône ⌄ @ 456,244
+icône ✕ @ 528,244
+bouton « 2. Filtre » @ 150,244
+texte « Joue dans : » @ 128,322
+bouton « Tout » [sélectionné] @ 308,322
+bouton « A · Intro » [coupé] @ 474,322
+bouton « 3. Écrêteur doux » @ 294,400
+icône ⏻ @ 312,472
+icône ⌃ @ 384,472
+icône ⌄ @ 456,472
+icône ✕ @ 528,472
+texte « Joue dans : » @ 128,550
+bouton « Tout » [sélectionné] @ 308,550
+bouton « A · Intro » [coupé] @ 474,550
+bouton « 4. Écho ping-pong » @ 294,628
+icône ⏻ @ 312,700
+icône ⌃ @ 384,700
+icône ⌄ @ 456,700
+icône ✕ @ 528,700
+texte « Joue dans : » @ 128,778
+bouton « Tout » [sélectionné] @ 308,778
+bouton « A · Intro » [coupé] @ 474,778
+bouton « 5. EQ paramétrique » @ 294,856
+icône ⏻ @ 312,928
+icône ⌃ @ 384,928
+icône ⌄ [désactivé] @ 456,928
+icône ✕ @ 528,928
+texte « Joue dans : » @ 128,1006
+bouton « Tout » [sélectionné] @ 308,1006
+bouton « A · Intro » [coupé] @ 474,1006
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,1126
+bouton + «   Ajouter un effet » [coupé] @ 294,1244

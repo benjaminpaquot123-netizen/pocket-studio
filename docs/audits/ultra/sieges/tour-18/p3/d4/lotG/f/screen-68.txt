@@ -1,0 +1,10 @@
+Écran 68 (540x1170)
+texte « Ficha de la pista (capas, historial) » @ 288,371
+texte « Cambiar el sonido » @ 288,448
+texte « Ajustar el sonido (filtro, envolvente…) » @ 288,525
+texte « Renombrar » @ 288,602
+texte « Color » @ 288,674
+texte « Duplicar » [désactivé] @ 288,746
+texte « Vaciar en la parte H · Drop 2 » @ 288,818
+texte « Congelar la pista (render de audio, menos cálculo) » @ 288,895
+texte « Eliminar (se puede deshacer) » @ 288,977

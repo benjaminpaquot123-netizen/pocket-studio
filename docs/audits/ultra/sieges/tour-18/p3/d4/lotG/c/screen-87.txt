@@ -1,0 +1,50 @@
+Écran 87 (588x1278)
+icône (dossier ouvert) ✓ « Techno industrielle » @ 172,42
+bouton « Pro » @ 378,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 136 BPM » @ 61,144
+texte « Drop 4 mes. 147/176 » @ 264,144
+bouton (flèches en boucle) [état « désactivé »] @ 462,144
+bouton « ? » @ 543,144
+image (courbe) @ 0,0
+texte « Volumes » @ 119,247
+bouton « ? » @ 233,247
+icône (étincelles) «  Effets du pad » @ 413,247
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 294,388
+texte « Nappe » [coupé] @ 46,550
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 19,633
+bouton (casque) [état « désactivé »] @ 51,633
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 42,723] @ 42,799
+texte « Lead » @ 144,550
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 117,633
+bouton (casque) [état « désactivé »] @ 171,633
+curseur [état « +0,0 dB », à 80 %, poignée @ 144,723] @ 144,799
+texte « Souffle montant » @ 264,550
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 237,633
+bouton (casque) [état « désactivé »] @ 291,633
+curseur [état « +0,0 dB », à 80 %, poignée @ 264,723] @ 264,799
+texte « Sub drop » @ 384,557
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 357,647
+bouton (casque) [état « désactivé »] @ 411,647
+curseur [état « +0,0 dB », à 80 %, poignée @ 384,734] @ 384,806
+texte « Remix » @ 504,550
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 477,633
+bouton (casque) [état « désactivé »] @ 531,633
+curseur [état « +0,0 dB », à 80 %, poignée @ 504,723] @ 504,799
+bouton (boussole) « Guide  · Enregistre une mélodie 49 % » ⌃ [état « replié »] @ 294,963
+bouton ■ « le morceau » @ 370,1049
+texte « 136 Tempo » @ 460,1048
+icône ↶ « Annuler » @ 217,1049
+icône ↷ « Rétablir » [désactivé] @ 291,1049
+icône (trois points reliés) « Partager » @ 545,1049
+icône (dossier ouvert) « Morceaux » @ 90,1048
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 314,1248
+texte « ✎  Noter » @ 437,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 135,1248

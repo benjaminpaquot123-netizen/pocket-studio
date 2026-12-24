@@ -1,0 +1,51 @@
+Écran 28 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 84  Tempo » @ 75,114
+icône (flèches en boucle) « Refrain en boucle mesure 5/8 » ▾ @ 261,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 453,114
+bouton « ? » @ 571,114
+bouton « Contre-chant Vibraphone FM » [coupé] @ 55,186
+bouton « Doublure Rhodes FM » @ 175,186
+bouton « Texture Pluie » @ 321,186
+bouton « Ma mélodie Voix robot » ⋮ @ 493,186
+image ← @ 10,187
+image → @ 605,187
+icône (flèches en boucle) « Partie : C · Refrain » ▾ @ 143,264
+texte « Elle tourne en boucle pendant que tu la modifies. ⟳ Boucler, en haut, pour reprendre le morceau. » @ 308,321
+bouton « Clavier » [sélectionné] @ 78,408
+bouton « Notes » @ 203,408
+icône (poubelle et traits) «  Vider » @ 536,408
+bouton ● «  Enregistrer ma mélodie » [coupé] @ 188,485
+icône (chronomètre) «  1 » [coupé] @ 414,485
+icône (horloge et flèche) [désactivé, coupé] @ 506,488
+bouton « ? » [coupé] @ 576,495
+bouton (boussole) « Guide  · Le kick (le « boum ») 38 % » ⌄ [état « ouvert »] @ 308,547
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 308,625
+texte « Le kick (le « boum ») » @ 207,670
+texte « Le battement grave que tout le monde suit en tapant du pied. » @ 308,733
+texte « → » @ 61,799
+texte « À toi : écoute ce son tout seul, puis décide. » @ 211,814
+bouton ▶ « Écouter seul » @ 464,814
+bouton « Garder ce son » @ 308,901
+texte « Il tient son rôle : on passe au suivant. » @ 215,956
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 191,1000
+texte « ↗ La fiche de la piste « Kick » » [coupé] @ 308,1041
+texte « ↓ La suite » @ 153,1089
+texte « ↓ Les choix » @ 462,1089
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 84 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

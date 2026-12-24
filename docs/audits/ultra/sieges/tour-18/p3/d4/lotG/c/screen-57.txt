@@ -1,0 +1,32 @@
+Écran 57 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 217,112
+texte « Fermer » @ 478,112
+texte « Pad XY, haut-bas : » [coupé] @ 190,178
+bouton « ? » [coupé] @ 396,180
+bouton « Espace » [sélectionné] @ 118,248
+bouton « Saleté » @ 305,248
+bouton « Mouvement » [coupé] @ 481,248
+texte « ↑ Lointain » @ 294,320
+texte « ← Sombre » @ 127,629
+texte « ↓ Sec » @ 293,629
+texte « Brillant → » @ 460,629
+texte « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » @ 294,743
+curseur [état « Neutre », à 50 %, poignée @ 92,872] @ 92,872
+texte « Couleur » @ 92,945
+texte « Neutre » @ 92,1001
+curseur [état « 40 % », à 40 %, poignée @ 223,872] @ 227,872
+texte « Saleté » @ 227,947
+texte « 40 % » @ 226,1004
+curseur [état « 0 », à 0 %, poignée @ 344,872] @ 362,872
+texte « Mouvement » @ 361,933
+texte « 0 » @ 362,977
+curseur [état « 0 », à 0 %, poignée @ 479,872] @ 497,872
+texte « Espace » @ 497,947
+texte « 0 » @ 497,1004
+texte « Réverbe et écho communs » @ 279,1068
+texte « Envoi réverbe » @ 244,1139
+texte « 50 % » @ 514,1139
+curseur [état « 50 % », à 50 %, poignée @ 294,1218] @ 294,1218
+texte « Envoi écho » [coupé] @ 257,1273
+texte « 0 % » [coupé] @ 527,1276

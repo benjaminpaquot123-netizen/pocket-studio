@@ -1,0 +1,13 @@
+Écran 59 (540x1170)
+dessin @ 270,36
+texte « Sonido de: Bajo » @ 161,108
+texte « Cerrar » @ 453,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 270,195
+champ (loupe) « Buscar un sonido (sirena…) » contenu «  » @ 270,316
+bouton (dossier) « Favoritos 2 sonidos » › @ 270,451
+bouton (vagues) « Bajos 16 sonidos » › @ 270,569
+bouton (éclair) « Leads 6 sonidos » › @ 270,687
+bouton (nuage) « Pads 4 sonidos » › @ 270,805
+bouton (points épars) « Pluck 4 sonidos » › @ 270,923
+bouton (touches de piano) « Teclados 2 sonidos » › @ 270,1041
+bouton (étincelles) « Efectos 2 sonidos » › [coupé] @ 270,1138

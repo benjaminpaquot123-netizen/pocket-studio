@@ -1,0 +1,15 @@
+Écran 6 (540x1170)
+texte « Hazme un tema » @ 163,36
+icône ✕ @ 498,54
+texte « Paso 1: elige un estilo » @ 153,78
+texte « Esta canción estará en modo Pro. » @ 173,132
+bouton « Cambiar » @ 422,132
+texte « Elige un estilo: preparo la batería y luego las partes de la canción. Podrás cambiarlo todo. Toca una tarjeta para leer su descripción, ▶ para escucharla. » @ 270,279
+bouton (éclair) « Techno 10 estilos » ⌄ [état « cerrado »] @ 270,442
+bouton (disque) « House 9 estilos » ⌄ [état « cerrado »] @ 270,538
+bouton (enceinte) « Bass music 7 estilos » ⌃ [état « abierto »] @ 270,634
+bouton « Drum & bass Bass music · 174 BPM Una batería muy rápida que rueda, sobre un bajo enorme que retumba: la música de los clubs londinenses, a 174 BPM. Como referencia: Chase & Status x Bou – Baddadan (2023) » @ 270,781
+icône ▶ @ 57,733
+bouton « Jump up DnB Bass music · 174 BPM El drum & bass de las grandes pistas de baile: un bajo gordo que gruñe como en el dubstep, sobre una batería rápida a 174 BPM. Como referencia: • Chase & Status x Bou – Baddadan (2023) • Chase & Status, Hedex & ArrDee – Liquor & Cigarettes (2023) • Dimension – Offender (2020) • Sub Focus & Dimension – Desire (2018) • Kanine – Steamroller (2018) • Macky Gee – Tour (2017) • DJ Hazard & Distorted Minds – Mr Happy (2007) » [coupé] @ 270,1028
+icône ▶ @ 57,931
+bouton ▶ «  Crear y escuchar » [coupé] @ 298,1140

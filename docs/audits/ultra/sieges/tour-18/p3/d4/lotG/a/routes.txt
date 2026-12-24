@@ -1,0 +1,11 @@
+launch
+rhythm/tab_Sons
+synth/tab_Sons
+dialogue:sound_chooser
+dialogue:loop_bars_1
+help_labels
+dialogue:« Klavyeyle kaydetmek »
+dialogue:scene_menu
+dialogue:synth_sounds_name_dialog
+dialogue:track_add_sheet
+piano_roll/tab_Sons

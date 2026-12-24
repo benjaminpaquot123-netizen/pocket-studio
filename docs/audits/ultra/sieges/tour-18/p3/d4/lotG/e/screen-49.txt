@@ -1,0 +1,52 @@
+Écran 49 (616x1371)
+icône (dossier ouvert) « Lo-fi hip-hop » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 84  Tempo » @ 75,114
+icône « Intro départ mesure 1/64 » ▾ @ 275,114
+bouton « ? » @ 571,114
+bouton « Contre-chant Vibraphone FM » [coupé] @ 55,186
+bouton « Doublure Rhodes FM » @ 175,186
+bouton « Texture Pluie » @ 321,186
+bouton « Ma mélodie Voix robot » ⋮ @ 493,186
+image ← @ 10,187
+image → @ 605,187
+icône « Partie : C · Refrain » ▾ @ 128,264
+bouton « Clavier » [sélectionné] @ 78,354
+bouton « Notes » @ 203,354
+icône (poubelle et traits) «  Vider » @ 536,354
+bouton ● «  Enregistrer ma mélodie » @ 188,447
+icône (chronomètre) «  1 » @ 414,447
+icône (horloge et flèche) [désactivé] @ 506,447
+bouton « ? » @ 576,447
+bouton (boussole) « Guide  · Le volume de chaque piste 56 % » ⌄ [état « ouvert »] @ 308,547
+texte « CHAPITRE 6 · LES VOLUMES » @ 308,625
+texte « Le volume de chaque piste » @ 255,670
+texte « Le kick et la basse d'abord, le reste autour. » @ 255,718
+texte « Le Guide écoute chaque piste… » @ 222,758
+texte « • » @ 52,799
+texte « Tous les faders sont à 0 dB : la balance n'est pas encore faite. » @ 318,814
+texte « → » @ 61,880
+texte « À toi : touche « Placer chaque piste pour moi ». » @ 327,895
+bouton « Placer chaque piste pour moi » @ 308,982
+texte « J'écoute chaque piste au refrain, le kick en référence, et je remets à sa place celle qui est trop forte ou trop faible. » [coupé] @ 311,1041
+texte « ↓ La suite » @ 153,1089
+texte « ↓ Les choix » @ 462,1089
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 84 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+bouton ✓ @ 308,42
+texte « C'est fait : Placer chaque piste pour moi. » @ 271,42
+texte « Annuler » @ 533,42
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

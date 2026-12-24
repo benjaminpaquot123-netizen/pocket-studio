@@ -1,0 +1,26 @@
+Écran 102 (540x1170)
+dessin @ 270,36
+bouton « 5 Subida 2 » [coupé, allumé, sélectionné] @ 81,93
+bouton « 6 Drop » [coupé, allumé, sélectionné] @ 162,93
+bouton « 7 Drop » [coupé, allumé, sélectionné] @ 252,93
+bouton « 8 Drop » [coupé, allumé, sélectionné] @ 342,93
+bouton « 9 Drop 2 » [coupé, allumé, sélectionné] @ 432,93
+bouton « 10 Drop 2 » [coupé, allumé, sélectionné] @ 486,93
+texte « → 41 más » @ 433,144
+texte « El estilo recomienda: La estrella: un bajo gordo que gruñe, como en el dubstep. Golpea con el kick, se calla antes de la caja para dejar responder al hoover y luego se desliza hacia el agudo. Una pista “Sub” lo dobla una octava más abajo: el grave que se siente en el estómago. » @ 270,318
+titre « QUÉ EFECTO Y CUÁNTO » @ 228,546
+texte « 1. » @ 66,599
+texte « Distorsión » @ 219,599
+texte « Drive 72 % » @ 423,599
+texte « El grano que gruñe y muerde. » @ 262,643
+texte « 2. » @ 66,696
+texte « Bajo audible » @ 196,696
+texte « Cantidad 25 % » @ 400,696
+texte « Añade los armónicos del grave: el bajo se oye también en un teléfono, que no suena por debajo de 150 Hz. » @ 288,794
+texte « Recortador suave » @ 209,924
+texte « 3. » @ 66,924
+texte « Margen 5 dB » @ 413,924
+texte « Redondea los picos que sobresalen del nivel del sonido: más denso, sin bombear. Perfecto en un bajo, antes del OTT. » @ 288,1045
+texte « OTT multibanda » [coupé] @ 177,1149
+texte « 4. » [coupé] @ 66,1162
+texte « Profundidad 75 % » [coupé] @ 381,1163

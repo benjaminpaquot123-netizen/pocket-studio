@@ -1,0 +1,81 @@
+Écran 73 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+bouton (vagues) (dents de scie) « Yuvarlak bas Testere · uzun » [sélectionné] @ 367,286
+icône ☆ @ 531,284
+bouton (vagues) (zigzag) « Sub bas Üçgen · uzun » @ 802,286
+icône ☆ @ 966,284
+bouton (vagues) (dents de scie) « Reese bas Testere · uzun » @ 1237,286
+icône ☆ @ 1401,284
+bouton (vagues) (dents de scie) « Modern reese Testere · 5 ses · uzun » @ 1672,300
+icône ☆ @ 1836,298
+bouton (vagues) (dents de scie) « Wobble bas Testere · uzun » @ 367,419
+icône ☆ @ 531,419
+bouton (vagues) (dents de scie) « Konuşan bas Testere · uzun » @ 802,419
+icône ☆ @ 966,419
+bouton (vagues) (dents de scie) « Growl bas Testere · 3 ses · uzun » @ 1237,432
+icône ☆ @ 1401,433
+bouton (vagues) (dents de scie) « DnB reese Testere · 3 ses · uzun » @ 1672,432
+icône ☆ @ 1836,433
+bouton (vagues) (créneaux) « Riddim bas Kare · uzun » @ 367,554
+icône ☆ @ 531,554
+bouton (vagues) (dents de scie) « Neuro bas Testere · 3 ses · uzun » @ 802,567
+icône ☆ @ 966,568
+bouton (vagues) (zigzag) « Saf sub Üçgen · uzun » @ 1237,554
+icône ☆ @ 1401,554
+bouton (vagues) (dents de scie) « Yuvarlanan bas Testere · uzun » @ 1672,554
+icône ☆ @ 1836,554
+bouton (vagues) (dents de scie) « Pluck bas Testere · kısa » @ 367,689
+icône ☆ @ 531,689
+bouton (vagues) (zigzag) « Synth 808 Üçgen · uzun » @ 802,689
+icône ☆ @ 966,689
+bouton (vagues) (zigzag) « Donk Üçgen · kısa » @ 1237,689
+icône ☆ @ 1401,689
+bouton (vagues) (zigzag) « Sıcak sub Üçgen · uzun » @ 1672,689
+icône ☆ @ 1836,689
+bouton (dé) « Rastgele » @ 585,785
+bouton ★ « Bu sesi sakla » @ 1455,785
+image (touches de piano) @ 142,936
+dessin @ 1020,897
+texte «   Klavye » @ 225,936
+icône − @ 1610,936
+icône + @ 1788,936
+texte « Oktav 3 » @ 1699,936
+icône ⌄ @ 1860,936
+bouton « Do 1 » @ 250,1044
+bouton « Re 2 » @ 469,1044
+bouton « Mi♭ 3 » @ 689,1044
+bouton « Fa 4 » @ 909,1044
+bouton « Sol 5 » @ 1129,1044
+bouton « La♭ 6 » @ 1349,1044
+bouton « Si♭ 7 » @ 1569,1044
+bouton « Do 8 » @ 1789,1044
+texte « Ses favorilerine eklendi: “Yumuşak kare”. » @ 314,1029
+texte « Anladım » @ 1816,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

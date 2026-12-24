@@ -1,0 +1,656 @@
+#0 SIEGE lang=fr device=phone411 font=100 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.6 simule_s=2.4 jvm_s=394.3 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 6bc1d6c415 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 308 456
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 0de54b2d02 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 308 705
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3946bc4e98 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 308 840
+#3 DOIGT wizard_family_calm « Calme (Chill, Lo-fi) »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 0202f8a9b7 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « Le hip-hop tout doux des vidéos « Lofi Girl », parfait pour réviser : des accords jazz au piano électrique, une batterie feutrée et le craquement d'un vieux vinyle. » ellipsized (« … »)
+#4 LAYOUT CUT « La house sud-africaine plus lente : une basse qui rebondit comme un tambour de bois (le « log drum ») et un piano jazzy. » ellipsized (« … »)
+#4 LAYOUT CUT « Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. » ellipsized (« … »)
+#4 LAYOUT CUT « Le rap à l'ancienne de New York : une boucle de piano jazz, un kick rond, une caisse claire qui claque et un groove qui balance. » ellipsized (« … »)
+#4 LAYOUT CUT « La drum & bass douce et chaleureuse : le même rythme rapide, mais avec des accords jazzy au piano électrique et une basse ronde. » ellipsized (« … »)
+#4 > touche 340 489
+#4 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 69d7a1bed2 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 336 627
+#5 DOIGT wizard_style_play_lofi «  Créer et écouter »
+#6 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE b79a0c88ed | project=p-ac3e8c7b no tuto
+#6 SON Son : le morceau joue (partie « A »).
+#6 > attends 3
+#7 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d8943216c7 | project=p-ac3e8c7b no tuto
+#7 SON Son : le morceau joue (partie « A »).
+#7 > touche 462 1089
+#7 DOIGT guide_card_below « ↓ Les choix »
+#8 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 44ed8578fc | project=p-ac3e8c7b no tuto
+#8 SON Son : le morceau joue (partie « A »).
+#8 LAYOUT CONTRAST « OUVRIR L'ÉCRAN DU RÉGLAGE » 4.03:1 (needs 4.5:1, 12 sp)
+#8 LAYOUT CONTRAST « Où on en est » 2.69:1 (needs 3.0:1, 14 sp)
+#8 LAYOUT CONTRAST « 19 à décider » 2.14:1 (needs 4.5:1, 13 sp)
+#8 > touche 78 763
+#8 DOIGT guide_word_listen « Écouter un exemple : Mélodie »
+#9 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE d737e48245 | project=p-ac3e8c7b no tuto
+#9 SON Son : le morceau joue (partie « A ») ; l'exemple du mot « Mélodie » joue.
+#9 > touche 462 1089
+#9 DOIGT guide_card_below « ↓ La carte »
+#10 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a4f2e09784 | project=p-ac3e8c7b no tuto
+#10 SON Son : le morceau joue (partie « A ») ; l'exemple du mot « Mélodie » joue.
+#10 LAYOUT CONTRAST « 0/6 » 1.56:1 (needs 3.0:1, 14 sp)
+#10 LAYOUT CONTRAST « Les volumes » 1.58:1 (needs 4.5:1, 16 sp)
+#10 > touche 462 1089
+#10 DOIGT guide_card_below « ↓ La carte »
+#11 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a3ee5aa62d | project=p-ac3e8c7b no tuto
+#11 SON Son : le morceau joue (partie « C ») ; l'exemple du mot « Mélodie » joue.
+#11 > touche 308 996
+#11 DOIGT guide_further_toggle « Aller plus loin »
+#12 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b06d54e9b0 | project=p-ac3e8c7b no tuto
+#12 SON Son : le morceau joue (partie « C ») ; une écoute a joué depuis l'écran d'avant (fini).
+#12 > glisse 308 1000 308 620
+#12 DOIGT guide_further_toggle « Aller plus loin »
+#13 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7ad552a4d6 | project=p-ac3e8c7b no tuto
+#13 SON Son : le morceau joue (partie « C »).
+#13 > touche 308 921
+#13 DOIGT guide_stage_3 « 0/8 »
+#14 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE f71c121964 | project=p-ac3e8c7b no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 LAYOUT CONTRAST « ○ » 1.25:1 (needs 4.5:1, 16 sp)
+#14 > touche 462 1089
+#14 DOIGT guide_card_below « ↓ La carte »
+#15 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c7e535e916 | project=p-ac3e8c7b no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 LAYOUT CONTRAST « 0/8 » 1.70:1 (needs 3.0:1, 14 sp)
+#15 LAYOUT CONTRAST « Les effets de chaque piste » 2.65:1 (needs 4.5:1, 16 sp)
+#15 > glisse 308 610 308 1080
+#15 DOIGT guide_stage_3 « 0/8 »
+#16 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE ea8e07eeef | project=p-ac3e8c7b no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 LAYOUT CONTRAST « 4/5 » 2.33:1 (needs 3.0:1, 14 sp)
+#16 LAYOUT CONTRAST « L'arrangement » 4.21:1 (needs 4.5:1, 16 sp)
+#16 LAYOUT CONTRAST « Les effets de chaque piste » 4.21:1 (needs 4.5:1, 16 sp)
+#16 > glisse 308 610 308 1085
+#16 DOIGT guide_stage_4 « 4/5 »
+#17 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0062ec3d96 | project=p-ac3e8c7b no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 LAYOUT CONTRAST « 4/5 » 1.70:1 (needs 3.0:1, 14 sp)
+#17 LAYOUT CONTRAST « L'arrangement » 1.77:1 (needs 4.5:1, 16 sp)
+#17 > glisse 308 620 308 1085
+#17 DOIGT guide_learn « En savoir plus »
+#18 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8d3a748492 | project=p-ac3e8c7b no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT CONTRAST « Fais-le tien : un autre son pour la mélodie ou pour la batterie. » 1.63:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « Plus tard » 1.24:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « Sauter » 1.22:1 (needs 4.5:1, 14 sp)
+#18 > touche 308 729
+#18 DOIGT guide_open_melody « Ouvrir l'écran : Le son de la mélodie »
+#19 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 5924614c23 | project=p-ac3e8c7b no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 LAYOUT OVERLAP « Son de : Lead » over the touchable « Fermer le panneau » (143 x 28 dp)
+#19 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#19 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (358 x 36 dp)
+#19 LAYOUT OVERLAP « Mélodies » over the touchable « Fermer le panneau » (71 x 24 dp)
+#19 LAYOUT OVERLAP « Mélodie filtrée » over the touchable « Fermer le panneau » (97 x 17 dp)
+#19 LAYOUT OVERLAP « Deux oscillateurs et un filtre » over the touchable « Fermer le panneau » (170 x 16 dp)
+#19 LAYOUT OVERLAP « Mélodie chiptune » over the touchable « Fermer le panneau » (117 x 17 dp)
+#19 LAYOUT OVERLAP « Les jeux vidéo 8 bits » over the touchable « Fermer le panneau » (123 x 16 dp)
+#19 LAYOUT OVERLAP « Voix robot » over the touchable « Fermer le panneau » (69 x 17 dp)
+#19 LAYOUT OVERLAP « Des voyelles qui chantent » over the touchable « Fermer le panneau » (155 x 16 dp)
+#19 LAYOUT OVERLAP « Stab métallique » over the touchable « Fermer le panneau » (105 x 17 dp)
+#19 LAYOUT OVERLAP « Sons numériques des années 80 » over the touchable « Fermer le panneau » (195 x 16 dp)
+#19 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (70 x 20 dp)
+#19 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (96 x 20 dp)
+#19 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (344 x 36 dp)
+#19 LAYOUT OVERLAP « INSTRUMENTS RÉELS » over the touchable « Fermer le panneau » (147 x 16 dp)
+#19 LAYOUT OVERLAP « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » over the touchable « Fermer le panneau » (368 x 36 dp)
+#19 LAYOUT OVERLAP « Piano à queue » over the touchable « Fermer le panneau » (95 x 17 dp)
+#19 LAYOUT OVERLAP « Bientôt disponible » over the touchable « Fermer le panneau » (109 x 16 dp)
+#19 LAYOUT OVERLAP « Piano de concert » over the touchable « Fermer le panneau » (114 x 17 dp)
+#19 LAYOUT OVERLAP « Cordes » over the touchable « Fermer le panneau » (48 x 17 dp)
+#19 LAYOUT OVERLAP « Cordes pizzicato » over the touchable « Fermer le panneau » (114 x 17 dp)
+#19 > touche 280 576
+#19 DOIGT plaits_sounds_6 « Voix robot »
+#20 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 90b93a5535 | project=p-ac3e8c7b no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 LAYOUT OVERLAP « Lo-fi hip-hop » over « Nouveau son : Voix robot » (102 x 11 dp)
+#20 LAYOUT OVERLAP « Sauvegardé » over « Nouveau son : Voix robot » (73 x 9 dp)
+#20 LAYOUT OVERLAP « Lo-fi hip-hop » over the touchable « Fermer » (104 x 19 dp)
+#20 LAYOUT OVERLAP « Sauvegardé » over the touchable « Fermer » (73 x 18 dp)
+#20 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (48 x 20 dp)
+#20 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#20 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 20 dp)
+#20 LAYOUT LABEL « done_bar » touchable without text nor description
+#20 > touche 308 898
+#20 DOIGT guide_open_keys « Ouvrir l'écran : Ouvrir le clavier »
+#21 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e3f0c8458c | project=p-ac3e8c7b no tuto
+#21 SON Son : le morceau joue (partie « C »).
+#21 LAYOUT OVERLAP « Do » over « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » (18 x 18 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Ré 3 Jouer » (17 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Mi 3 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Fa 3 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Sol 3 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « La 3 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Do 4 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Ré 4 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Mi 4 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Fa 4 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « Sol 4 Jouer » (23 x 32 dp)
+#21 LAYOUT OVERLAP « Le réglage est ici. Le Guide t'attend dans sa barre, en bas. » over the touchable « La 4 Jouer » (23 x 32 dp)
+#21 LAYOUT CONTRAST « sub » 2.80:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « Rhodes FM » 2.80:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « Voix robot » 2.50:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « Son » 3.39:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « Le morceau joue : touche la grille et cette partie reste sous tes doigts, en boucle. » 2.88:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST « Clavier » 3.82:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « Notes » 2.78:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST «  Vider » 3.75:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST «  1 » 3.77:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « ? » 2.39:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « CLAVIER » 3.88:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « ? » 2.33:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « Octave 3 » 3.68:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « 2 octaves » 3.81:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « 1 octave » 3.81:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « Gamme » 3.81:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « Sauvegardé » 3.76:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST «  Tempo » 3.00:1 (needs 4.5:1, 12 sp)
+#21 LAYOUT CONTRAST « mesure 11/64 » 3.80:1 (needs 4.5:1, 14 sp)
+#21 LAYOUT CONTRAST « ? » 2.94:1 (needs 3.0:1, 16 sp)
+#21 LAYOUT CONTRAST « 31 % » 2.94:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST « Annuler » 2.93:1 (needs 4.5:1, 11 sp)
+#21 LAYOUT CONTRAST « le morceau » 3.79:1 (needs 4.5:1, 11 sp)
+#21 LAYOUT CONTRAST « Tempo » 2.93:1 (needs 4.5:1, 11 sp)
+#21 LAYOUT CONTRAST « Plus » 2.93:1 (needs 4.5:1, 11 sp)
+#21 LAYOUT CONTRAST « Mon morceau » 2.96:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST « Rythme » 2.96:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST « Clavier » 3.84:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST « Mix » 2.96:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT CONTRAST « Partager » 2.96:1 (needs 4.5:1, 13 sp)
+#21 LAYOUT TARGET « Do 3 Do Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Ré 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Mi 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Fa 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Sol 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « La 3 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Do 4 Do Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Ré 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Mi 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Fa 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Sol 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « La 4 Jouer » 23 x 150 dp (touch 48 x 150)
+#21 LAYOUT TARGET « Si♭ 3 Jouer » 16 x 91 dp (touch 48 x 91)
+#21 LAYOUT TARGET « Si♭ 4 Jouer » 16 x 91 dp (touch 48 x 91)
+#21 > touche 496 963
+#21 DOIGT guide_spot_close « Compris »
+#22 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 1fac4bc46b | project=p-ac3e8c7b no tuto
+#22 SON Son : le morceau joue (partie « C »).
+#22 > touche 188 501
+#22 DOIGT record_start «  Enregistrer ma mélodie »
+#23 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 9760c83c21 | project=p-ac3e8c7b no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > tape 175 810 3 700
+#23 DOIGT key_65 « Fa 3 »
+#24 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE fbb72562e2 | project=p-ac3e8c7b no tuto
+#24 SON Son : la musique du projet joue en boucle ; 3 notes du synthé.
+#24 > tape 251 810 2 700
+#24 DOIGT key_69 « La 3 »
+#25 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e58f71b4a3 | project=p-ac3e8c7b no tuto
+#25 SON Son : la musique du projet joue en boucle ; 2 notes du synthé.
+#25 > touche 510 509
+#25 DOIGT record_stop «  Arrêter »
+#26 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 9903dc445b | project=p-ac3e8c7b no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 113 558
+#26 DOIGT take_keep « Garder »
+#27 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 16025f8e8b | project=p-ac3e8c7b no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 308 1083
+#27 DOIGT guide_bar « Guide »
+#28 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 41ac2c8c54 | project=p-ac3e8c7b no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 464 814
+#28 DOIGT guide_alone « Écouter « Kick » seul, en boucle »
+#29 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 97d570b05e | project=p-ac3e8c7b no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT CONTRAST « OUVRIR L'ÉCRAN DU RÉGLAGE » 4.23:1 (needs 4.5:1, 12 sp)
+#29 > touche 308 940
+#29 DOIGT guide_option_keep « Garder ce son »
+#30 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e0d40fc5af | project=p-ac3e8c7b no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT OVERLAP « Lo-fi hip-hop » over « C'est fait : Garder ce son. » (102 x 11 dp)
+#30 LAYOUT OVERLAP « Sauvegardé » over « C'est fait : Garder ce son. » (73 x 9 dp)
+#30 > attends 2
+#31 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 2e16c6ccff | project=p-ac3e8c7b no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 462 1089
+#31 DOIGT guide_card_below « ↓ Les choix »
+#32 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b31aafda7a | project=p-ac3e8c7b no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT CONTRAST « Il tient son rôle : on passe au suivant. » 2.10:1 (needs 4.5:1, 13 sp)
+#32 LAYOUT CONTRAST « Le « tchak » sec sur les temps 2 et 4. Avec le kick, c'est le squelette du rythme. » 1.67:1 (needs 4.5:1, 13 sp)
+#32 > glisse 308 1000 308 720
+#32 DOIGT dans:guide_word « Le mot : Caisse claire »
+#33 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 6a880c5269 | project=p-ac3e8c7b no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 LAYOUT CONTRAST « ↗ » 2.18:1 (needs 4.5:1, 14 sp)
+#33 LAYOUT CONTRAST « Où il joue » 2.85:1 (needs 4.5:1, 14 sp)
+#33 > touche 106 885
+#33 DOIGT guide_later « Plus tard »
+#34 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE feaa8f68ba | project=p-ac3e8c7b no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 LAYOUT OVERLAP « Lo-fi hip-hop » over « Mis de côté : tu y reviendras plus tard. » (102 x 19 dp)
+#34 LAYOUT OVERLAP « Sauvegardé » over « Mis de côté : tu y reviendras plus tard. » (73 x 18 dp)
+#34 LAYOUT OVERLAP « Simple » over « Mis de côté : tu y reviendras plus tard. » (35 x 20 dp)
+#34 LAYOUT OVERLAP « Mis de côté : tu y reviendras plus tard. » over the touchable « Mode Simple. Toucher pour changer de mod » (45 x 40 dp)
+#34 LAYOUT CONTRAST « OUVRIR L'ÉCRAN DU RÉGLAGE » 3.43:1 (needs 4.5:1, 12 sp)
+#34 > glisse 308 1040 308 600
+#34 DOIGT rien (texte « OUVRIR L'ÉCRAN DU RÉGLAGE »)
+#35 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d7020b96a4 | project=p-ac3e8c7b no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > glisse 308 1000 308 700
+#35 DOIGT dans:guide_word « Le mot : Charley »
+#36 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 099b1ff882 | project=p-ac3e8c7b no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 LAYOUT CONTRAST « Où on en est » 2.47:1 (needs 3.0:1, 14 sp)
+#36 LAYOUT CONTRAST « 14 à décider » 1.98:1 (needs 4.5:1, 13 sp)
+#36 > touche 231 869
+#36 DOIGT guide_skip « Sauter »
+#37 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3d830f5872 | project=p-ac3e8c7b no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 LAYOUT OVERLAP « Lo-fi hip-hop » over « Sauté : le Guide passe à la suite. » (102 x 11 dp)
+#37 LAYOUT OVERLAP « Sauvegardé » over « Sauté : le Guide passe à la suite. » (73 x 9 dp)
+#37 LAYOUT OVERLAP « Simple » over « Sauté : le Guide passe à la suite. » (29 x 20 dp)
+#37 LAYOUT OVERLAP « Sauté : le Guide passe à la suite. » over the touchable « Mode Simple. Toucher pour changer de mod » (39 x 20 dp)
+#37 > touche 308 973
+#37 DOIGT guide_option_keep « Garder ce son »
+#38 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d5ef88b560 | project=p-ac3e8c7b no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 462 1089
+#38 DOIGT guide_card_below « ↓ Les choix »
+#39 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE a30738f713 | project=p-ac3e8c7b no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT CONTRAST « Le mot : Nappe » 2.00:1 (needs 3.0:1, 14 sp)
+#39 > glisse 308 1000 308 680
+#39 DOIGT guide_open_favorite « Ouvrir l'écran : Garder ce son dans mes  »
+#40 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d9eefbdc79 | project=p-ac3e8c7b no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 LAYOUT CONTRAST « ↗ » 1.33:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « Où il joue » 1.58:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « Où on en est » 1.56:1 (needs 3.0:1, 14 sp)
+#40 LAYOUT CONTRAST « 12 à décider » 1.51:1 (needs 4.5:1, 13 sp)
+#40 > touche 148 950
+#40 DOIGT guide_refuse « Ne plus proposer »
+#41 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d2644f61e5 | project=p-ac3e8c7b no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 LAYOUT OVERLAP « Lo-fi hip-hop » over « Le Guide ne le proposera plus. » (102 x 11 dp)
+#41 LAYOUT OVERLAP « Sauvegardé » over « Le Guide ne le proposera plus. » (73 x 9 dp)
+#41 LAYOUT OVERLAP « Simple » over « Le Guide ne le proposera plus. » (18 x 20 dp)
+#41 LAYOUT OVERLAP « Le Guide ne le proposera plus. » over the touchable « Mode Simple. Toucher pour changer de mod » (28 x 20 dp)
+#41 > attends 2
+#42 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE fb843b0e59 | project=p-ac3e8c7b no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 308 943
+#42 DOIGT guide_option_keep « Garder ce son »
+#43 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE dda6c9f45a | project=p-ac3e8c7b no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 462 1089
+#43 DOIGT guide_card_below « ↓ Les choix »
+#44 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 22b73e0db3 | project=p-ac3e8c7b no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 LAYOUT CONTRAST « ↗ » 1.76:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « Garder ce son dans mes favoris » 1.89:1 (needs 4.5:1, 14 sp)
+#44 > touche 308 639
+#44 DOIGT guide_option_keep « Garder ce son »
+#45 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE dcbc0bb002 | project=p-ac3e8c7b no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 308 841
+#45 DOIGT guide_option_done « C'est fait »
+#46 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4a2afa2fb6 | project=p-ac3e8c7b no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 LAYOUT OVERLAP « Lo-fi hip-hop » over « C'est fait. » (63 x 11 dp)
+#46 LAYOUT OVERLAP « Sauvegardé » over « C'est fait. » (47 x 9 dp)
+#46 > touche 308 943
+#46 DOIGT guide_option_balance « Placer chaque piste pour moi »
+#47 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ecdbb45ba5 | project=p-ac3e8c7b no tuto
+#47 SON Son : rien ne joue.
+#47 LAYOUT CONTRAST « J'écoute chaque piste au refrain, le kick en référence, et je remets à sa place celle qui est trop forte ou trop faible. » 3.49:1 (needs 4.5:1, 13 sp)
+#47 > attends 10
+#48 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE ecdbb45ba5 | project=p-ac3e8c7b no tuto
+#48 SON Son : rien ne joue.
+#48 > attends 30
+#49 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1bae9abaed | project=p-ac3e8c7b no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT OVERLAP « Lo-fi hip-hop » over « C'est fait : Placer chaque piste pour moi. » (102 x 19 dp)
+#49 LAYOUT OVERLAP « Simple » over « C'est fait : Placer chaque piste pour moi. » (48 x 20 dp)
+#49 LAYOUT OVERLAP « C'est fait : Placer chaque piste pour moi. » over the touchable « Mode Simple. Toucher pour changer de mod » (61 x 40 dp)
+#49 > attends 3
+#50 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1c175b411d | project=p-ac3e8c7b no tuto
+#50 SON Son : rien ne joue.
+#50 LAYOUT CONTRAST « OUVRIR L'ÉCRAN DU RÉGLAGE » 2.07:1 (needs 4.5:1, 12 sp)
+#50 > touche 308 952
+#50 DOIGT guide_option_keep « Garder »
+#51 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 70491688c3 | project=p-ac3e8c7b no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « Lo-fi hip-hop » over « C'est fait : Garder. » (102 x 11 dp)
+#51 LAYOUT OVERLAP « Sauvegardé » over « C'est fait : Garder. » (73 x 9 dp)
+#51 > touche 462 1089
+#51 DOIGT guide_card_below « ↓ Les choix »
+#52 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f2c759f96e | project=p-ac3e8c7b no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 462 1089
+#52 DOIGT guide_card_below « ↓ Les choix »
+#53 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 14cdb49463 | project=p-ac3e8c7b no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CONTRAST « Le mot : 808 » 1.86:1 (needs 3.0:1, 14 sp)
+#53 > touche 348 784
+#53 DOIGT guide_option_audible « Une basse plus audible · +15 % »
+#54 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE f1389746d7 | project=p-ac3e8c7b no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT OVERLAP « Lo-fi hip-hop » over « C'est fait : Une basse plus audible. » (102 x 11 dp)
+#54 LAYOUT OVERLAP « Sauvegardé » over « C'est fait : Une basse plus audible. » (73 x 9 dp)
+#54 LAYOUT OVERLAP « Simple » over « C'est fait : Une basse plus audible. » (44 x 20 dp)
+#54 LAYOUT OVERLAP « C'est fait : Une basse plus audible. » over the touchable « Mode Simple. Toucher pour changer de mod » (54 x 20 dp)
+#54 > attends 2
+#55 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 98d15be2bc | project=p-ac3e8c7b no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 462 1089
+#55 DOIGT guide_card_below « ↓ Les choix »
+#56 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e2673ba7c7 | project=p-ac3e8c7b no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 231 1055
+#56 DOIGT guide_option_keep « C'est vérifié »
+#57 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4330c57d63 | project=p-ac3e8c7b no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT OVERLAP « Lo-fi hip-hop » over « C'est fait : C'est vérifié. » (102 x 11 dp)
+#57 LAYOUT OVERLAP « Sauvegardé » over « C'est fait : C'est vérifié. » (73 x 9 dp)
+#57 > touche 462 1089
+#57 DOIGT guide_card_below « ↓ Les choix »
+#58 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE e5ea4549c5 | project=p-ac3e8c7b no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 462 1089
+#58 DOIGT guide_card_below « ↓ La carte »
+#59 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b3c317b317 | project=p-ac3e8c7b no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 308 952
+#59 DOIGT guide_where_toggle « Où on en est »
+#60 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE b7b4da3a91 | project=p-ac3e8c7b no tuto
+#60 SON Son : rien ne joue.
+#60 > glisse 308 1000 308 580
+#60 DOIGT rien
+#61 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1f1d7f7a1c | project=p-ac3e8c7b no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 308 1050
+#61 DOIGT rien
+#62 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 1f1d7f7a1c | project=p-ac3e8c7b no tuto
+#62 SON Son : rien ne joue.
+#62 > glisse 308 1000 308 600
+#62 DOIGT guide_stage_4 « ✓ »
+#63 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE de566037f5 | project=p-ac3e8c7b no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 308 840
+#63 DOIGT guide_stage_6 « ✓ »
+#64 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 68b98016d4 | project=p-ac3e8c7b no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « ✓ » 1.81:1 (needs 4.5:1, 16 sp)
+#64 LAYOUT CONTRAST « Le volume final » 1.92:1 (needs 4.5:1, 14 sp)
+#64 > touche 308 912
+#64 DOIGT guide_item_mix.balance « ✓ »
+#65 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 06d98ca71b | project=p-ac3e8c7b no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 308 1026
+#65 DOIGT guide_option_keep « Ça sonne déjà juste »
+#66 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 27f50c28a5 | project=p-ac3e8c7b no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 56 1251
+#66 DOIGT tab_simple_Morceau « Mon morceau »
+#67 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 8ef5495dd4 | project=p-ac3e8c7b no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 538 1002
+#67 DOIGT simple_volume_inst:5
+#68 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 3215a200bf | project=p-ac3e8c7b no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « Texture » over the touchable « Fermer le panneau » (81 x 28 dp)
+#68 LAYOUT OVERLAP « Volume » over the touchable « Fermer le panneau » (57 x 24 dp)
+#68 LAYOUT OVERLAP « +4 » over the touchable « Fermer le panneau » (19 x 17 dp)
+#68 LAYOUT OVERLAP « Écouter seule » over the touchable « Fermer le panneau » (96 x 20 dp)
+#68 LAYOUT OVERLAP «   Changer le son » over the touchable « Fermer le panneau » (110 x 20 dp)
+#68 LAYOUT OVERLAP «   Renommer » over the touchable « Fermer le panneau » (81 x 20 dp)
+#68 LAYOUT OVERLAP «   Supprimer la piste (Annuler possible) » over the touchable « Fermer le panneau » (262 x 20 dp)
+#68 > touche 537 775
+#68 DOIGT dans:simple_track_sheet « Fermer »
+#69 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 8ef5495dd4 | project=p-ac3e8c7b no tuto
+#69 SON Son : rien ne joue.
+#69 > glisse 250 980 250 280
+#69 DOIGT simple_track_inst:5 « Texture »
+#70 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 19bf91a10b | project=p-ac3e8c7b no tuto
+#70 SON Son : rien ne joue.
+#70 > glisse 250 980 250 280
+#70 DOIGT song_chords « Accords du morceau »
+#71 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 950c70e9b9 | project=p-ac3e8c7b no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT OVERLAP « Accords du morceau » over the touchable « Tempo : 84 battements par minute Changer » (57 x 4 dp)
+#71 LAYOUT OVERLAP « Accords du morceau » over the touchable « Jouer depuis une partie » (79 x 4 dp)
+#71 > touche 466 461
+#71 DOIGT dans:part_0
+#72 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1f949fb887 | project=p-ac3e8c7b no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 538 757
+#72 DOIGT part_menu_7
+#72 DIALOGUE 0.3 s
+#73 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 2209a7137a | project=p-ac3e8c7b no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT OVERLAP « Partie 8 · C · Refrain » over the touchable « Fermer le panneau » (207 x 28 dp)
+#73 LAYOUT OVERLAP « 1 mes. » over the touchable « Fermer le panneau » (46 x 17 dp)
+#73 LAYOUT OVERLAP « Revient à plusieurs endroits du morceau (17). Modifier : » over the touchable « Fermer le panneau » (364 x 20 dp)
+#73 LAYOUT OVERLAP « Celle-ci seulement » over the touchable « Fermer le panneau » (128 x 20 dp)
+#73 LAYOUT OVERLAP « Toutes les 17 » over the touchable « Fermer le panneau » (88 x 20 dp)
+#73 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer le panneau » (69 x 20 dp)
+#73 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer le panneau » (102 x 40 dp)
+#73 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer le panneau » (101 x 40 dp)
+#73 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer le panneau » (113 x 40 dp)
+#73 LAYOUT OVERLAP « Montée avant · 8 mes. » over the touchable « Fermer le panneau » (112 x 40 dp)
+#73 LAYOUT OVERLAP « Fondu d'entrée » over the touchable « Fermer le panneau » (102 x 20 dp)
+#73 LAYOUT OVERLAP « Fondu de sortie » over the touchable « Fermer le panneau » (106 x 20 dp)
+#73 LAYOUT OVERLAP « Ajouter une fin » over the touchable « Fermer le panneau » (101 x 20 dp)
+#73 LAYOUT OVERLAP « Énergie : 3 » over the touchable « Fermer le panneau » (71 x 20 dp)
+#73 LAYOUT OVERLAP « 1 · nappes » over the touchable « Fermer le panneau » (68 x 20 dp)
+#73 LAYOUT OVERLAP « 2 · + basse » over the touchable « Fermer le panneau » (74 x 20 dp)
+#73 LAYOUT OVERLAP « 3 · + batterie » over the touchable « Fermer le panneau » (85 x 20 dp)
+#73 LAYOUT OVERLAP « 4 · à fond » over the touchable « Fermer le panneau » (64 x 20 dp)
+#73 LAYOUT OVERLAP « Longueur » over the touchable « Fermer le panneau » (65 x 20 dp)
+#73 LAYOUT OVERLAP « ×2 » over the touchable « Fermer le panneau » (18 x 20 dp)
+#73 LAYOUT OVERLAP « mesures » over the touchable « Fermer le panneau » (52 x 18 dp)
+#73 LAYOUT OVERLAP « OK » over the touchable « Fermer le panneau » (21 x 20 dp)
+#73 LAYOUT OVERLAP « Partie » over the touchable « Fermer le panneau » (39 x 20 dp)
+#73 LAYOUT OVERLAP « Renommer » over the touchable « Fermer le panneau » (74 x 20 dp)
+#73 LAYOUT OVERLAP « Monter » over the touchable « Fermer le panneau » (48 x 20 dp)
+#73 LAYOUT OVERLAP « Descendre » over the touchable « Fermer le panneau » (73 x 20 dp)
+#73 LAYOUT OVERLAP « Dupliquer » over the touchable « Fermer le panneau » (67 x 20 dp)
+#73 LAYOUT OVERLAP « Insérer après » over the touchable « Fermer le panneau » (89 x 20 dp)
+#73 LAYOUT OVERLAP « Retirer » over the touchable « Fermer le panneau » (45 x 20 dp)
+#73 LAYOUT OVERLAP « Ce qui joue » over the touchable « Fermer le panneau » (75 x 20 dp)
+#73 > touche 109 1223
+#73 DOIGT part_duplicate_7 « Dupliquer »
+#73 DIALOGUE 0.3 s
+#74 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 531a4c36b0 | project=p-ac3e8c7b no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 74 1155
+#74 DOIGT thumb_undo « Annuler la dernière action »
+#75 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f5cf55e0e9 | project=p-ac3e8c7b no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 538 949
+#75 DOIGT part_menu_13
+#75 DIALOGUE 0.3 s
+#76 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE eabe171974 | project=p-ac3e8c7b no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT OVERLAP « Partie 14 · G · Refrain 2 » over the touchable « Fermer le panneau » (237 x 28 dp)
+#76 LAYOUT OVERLAP « Revient à plusieurs endroits du morceau (3). Modifier : » over the touchable « Fermer le panneau » (359 x 20 dp)
+#76 LAYOUT OVERLAP « Toutes les 3 » over the touchable « Fermer le panneau » (83 x 20 dp)
+#76 > touche 109 1223
+#76 DOIGT part_duplicate_13 « Dupliquer »
+#76 DIALOGUE 0.2 s
+#77 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7754ad2a21 | project=p-ac3e8c7b no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 74 1155
+#77 DOIGT thumb_undo « Annuler la dernière action »
+#78 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f5cf55e0e9 | project=p-ac3e8c7b no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 307 1251
+#78 DOIGT tab_simple_Clavier « Clavier »
+#79 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4a357b3555 | project=p-ac3e8c7b no tuto
+#79 SON Son : rien ne joue.
+#79 > glisse 150 186 450 186
+#79 DOIGT track_4 « Doublure »
+#80 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5ccbe00430 | project=p-ac3e8c7b no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 101 186
+#80 DOIGT track_2 « Lead »
+#81 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 97ffe0a055 | project=p-ac3e8c7b no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 203 354
+#81 DOIGT mode_notes « Notes »
+#82 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4f4362dcc4 | project=p-ac3e8c7b no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 290 1008 290 864
+#82 DOIGT rien
+#83 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 358e3a97a3 | project=p-ac3e8c7b no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 425 912
+#83 DOIGT rien
+#84 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 95d0baf55e | project=p-ac3e8c7b no tuto
+#84 SON Son : 1 note du synthé.
+#84 > touche 451 1155
+#84 DOIGT thumb_more « Plus de choix »
+#85 ROUTE plus | MODE simple | EMPREINTE 397f672234 | project=p-ac3e8c7b no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 112 658
+#85 DOIGT tool_Aide « Aide »
+#86 ROUTE help_page | MODE simple | EMPREINTE 493e5ead1d | project=p-ac3e8c7b no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 308 462
+#86 DOIGT help_missions « Mon premier morceau, avec le Guide »
+#86 AIDE help_missions
+#87 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3946bc4e98 | project=p-ac3e8c7b no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 308 936
+#87 DOIGT wizard_family_Techno « Techno »
+#88 ROUTE dialogue:wizard | MODE simple | EMPREINTE ea305c02f2 | project=p-ac3e8c7b no tuto
+#88 SON Son : rien ne joue.
+#88 LAYOUT CUT « La techno des clubs de Berlin : un gros kick sur chaque temps, une basse qui roule entre les coups, des boucles hypnotiques. » ellipsized (« … »)
+#88 LAYOUT CUT « La toute première techno, née à Detroit : des cordes mélancoliques et funky sur une boîte à rythmes qui roule. » ellipsized (« … »)
+#88 LAYOUT CUT « La techno acide : une ligne qui couine et se tord (la fameuse TB-303 de Roland) tourne en boucle sur un kick 909 qui cogne. » ellipsized (« … »)
+#88 LAYOUT CUT « Pour l'idée : Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#88 LAYOUT CUT « La techno des soirées d'aujourd'hui, plus rapide et plus dure : un kick saturé suivi d'un grondement, et des sirènes de rave. » ellipsized (« … »)
+#88 LAYOUT CUT « La techno la plus noire : des bruits de métal et de machines, comme une usine, sur un kick saturé qui gronde. » ellipsized (« … »)
+#88 > touche 308 747
+#88 DOIGT wizard_style_detroit « Techno de Detroit »
+#89 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7da9e7f355 | project=p-ac3e8c7b no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 574 48
+#89 DOIGT wizard_close
+#90 ROUTE plus | MODE simple | EMPREINTE 397f672234 | project=p-ac3e8c7b no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 112 346
+#90 DOIGT plus_home « Accueil »
+#91 ROUTE launch | MODE simple | EMPREINTE 0610612bac | project=p-ac3e8c7b no tuto
+#91 SON Son : rien ne joue.
+#91 LAYOUT CONTRAST « Simple » 4.44:1 (needs 4.5:1, 13 sp)
+#91 > touche 513 1257
+#91 DOIGT scroll_hint « ↓ 4 autres »
+#92 ROUTE launch | MODE simple | EMPREINTE 8b5fb1cb3a | project=p-ac3e8c7b no tuto
+#92 SON Son : rien ne joue.
+#92 > touche 308 1161
+#92 DOIGT launch_missions « Reprendre Mon premier morceau »
+#93 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3946bc4e98 | project=p-ac3e8c7b no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 308 936
+#93 DOIGT wizard_family_Techno « Techno »
+#94 ROUTE dialogue:wizard | MODE simple | EMPREINTE ea305c02f2 | project=p-ac3e8c7b no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 308 747
+#94 DOIGT wizard_style_detroit « Techno de Detroit »
+#95 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7da9e7f355 | project=p-ac3e8c7b no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 336 942
+#95 DOIGT wizard_style_choose_detroit « Choisir ce style et continuer »
+#96 ROUTE dialogue:wizard | MODE simple | EMPREINTE eecfe13724 | project=p-ac3e8c7b no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 308 228
+#96 DOIGT wizard_create_now « Créer tout de suite avec les choix conse »
+#97 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a4dd5680a6 | project=p-5b8576da no tuto
+#97 SON Son : rien ne joue.
+#97 > attends 8
+#98 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e2f99c4d82 | project=p-5b8576da no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 462 1089
+#98 DOIGT guide_card_below « ↓ Les choix »
+#99 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7c8b302c4f | project=p-5b8576da no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 308 910
+#99 DOIGT guide_open_guide « Ouvrir l'écran : Le guide de ton morceau »
+#100 ROUTE dialogue:song_guide | MODE simple | EMPREINTE 71c5f84cb6 | project=p-5b8576da no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 84 1078
+#100 DOIGT guide_skip « Passer »
+#101 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 7c8b302c4f | project=p-5b8576da no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 153 1089
+#101 DOIGT guide_more_below « ↓ La suite »
+#102 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 8c14120f14 | project=p-5b8576da no tuto
+#102 SON Son : rien ne joue.
+#102 > glisse 308 1040 308 600
+#102 DOIGT rien
+#103 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE c21982ddbd | project=p-5b8576da no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 542 1155
+#103 DOIGT thumb_more « Plus de choix »
+#104 ROUTE plus | MODE simple | EMPREINTE 846197bb5b | project=p-5b8576da no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 112 963
+#104 DOIGT tool_Recette « Recette »
+#105 ROUTE recette | MODE simple | EMPREINTE 1cb098e818 | project=p-5b8576da no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 308 180
+#105 DOIGT plus_back « Plus »
+#106 ROUTE plus | MODE simple | EMPREINTE 846197bb5b | project=p-5b8576da no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 112 346
+#106 DOIGT plus_home « Accueil »
+#107 ROUTE launch | MODE simple | EMPREINTE b3bc25de31 | project=p-5b8576da no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 513 1257
+#107 DOIGT scroll_hint « ↓ 4 autres »
+#108 ROUTE launch | MODE simple | EMPREINTE 8b5fb1cb3a | project=p-5b8576da no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 308 1161
+#108 DOIGT launch_missions « Reprendre Mon premier morceau »
+#109 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3946bc4e98 | project=p-5b8576da no tuto
+#109 SON Son : rien ne joue.
+#109 > retour
+#109 RETOUR
+#110 ROUTE plus | MODE simple | EMPREINTE 846197bb5b | project=p-5b8576da no tuto
+#110 SON Son : rien ne joue.
+#110 > touche 112 814
+#110 DOIGT plus_projects « Mes projets »
+#111 ROUTE dialogue:projects | MODE simple | EMPREINTE 884b02b2c7 | project=p-5b8576da no tuto
+#111 SON Son : rien ne joue.
+#111 > touche 260 723
+#111 DOIGT project_p-ac3e8c7b « Lo-fi hip-hop »
+#112 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 83387a6772 | project=p-ac3e8c7b no tuto
+#112 SON Son : rien ne joue.
+#112 > touche 302 1145
+#112 DOIGT thumb_play « Jouer le morceau »
+#113 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c84079a0c7 | project=p-ac3e8c7b no tuto
+#113 SON Son : le morceau joue (partie « A »).
+#113 LAYOUT CUT « 8 mes.  ·  × 2  ·  mélange de pistes d'autres parties  ·  joue » ellipsized (« … »)
+#113 > fin
+#113 BENCH-VERDICT ok where=seat.fin
+#113 FIN : fin

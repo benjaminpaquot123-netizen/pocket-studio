@@ -1,0 +1,30 @@
+Écran 69 (1920x1200)
+dessin @ 960,36
+texte « Sesi: Kare lead » @ 636,108
+texte « Kapat » @ 1357,108
+texte « Bir sese dokun: tüm şarkıda bu kanalın sesinin yerini alır. » @ 842,177
+icône ← @ 540,246
+texte « Favoriler » @ 996,246
+bouton ★ (créneaux) « Yumuşak kare Kare · uzun » [sélectionné] @ 729,342
+icône ✕ @ 906,342
+bouton (dé) « Rastgele » @ 729,438
+bouton ★ « Zaten favorilerinde » @ 1191,438
+texte « “Yumuşak kare” adını değiştir » @ 960,522
+titre « GERÇEK ENSTRÜMANLAR » @ 686,589
+texte « Nota nota kaydedildi. Yalnızca bir kez indirilir (Wi-Fi önerilir); o zamana kadar kanal bir synth sesi çalar. » @ 960,653
+bouton (touches de piano) « Kuyruklu piyano İndirilecek: 11 MB » @ 729,749
+icône ▶ @ 906,749
+bouton (touches de piano) « Konser piyanosu İndirilecek: 16 MB » @ 1191,749
+icône ▶ @ 1368,749
+bouton (vagues) « Yaylılar İndirilecek: 9 MB » @ 729,857
+icône ▶ @ 906,857
+bouton (vagues) « Pizzicato yaylılar İndirilecek: 2 MB » @ 1191,857
+icône ▶ @ 1368,857
+bouton (mégaphone) « Bakırlar İndirilecek: 6 MB » @ 729,965
+icône ▶ @ 906,965
+bouton (souffle) « Tahta nefesliler İndirilecek: 7 MB » @ 1191,965
+icône ▶ @ 1368,965
+bouton ♪ « Arp İndirilecek: 4 MB » @ 729,1073
+icône ▶ @ 906,1073
+bouton (barres de son) « 808 bas Notadan notaya kayar, indirilecek bir şey yok » @ 1191,1086
+texte « Kayıtlar: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, kamu malı), VS Chamber Orchestra (Versilian Studios, CC0). » [coupé] @ 960,1180

@@ -1,0 +1,46 @@
+Écran 53 (540x1170)
+icône ✓ « Jump up DnB Guardado » @ 274,38
+bouton « Pro » @ 492,39
+icône (dossier ouvert) @ 151,119
+icône ● @ 408,119
+bouton ▶ « esta parte » @ 487,119
+bouton « H » ▾ @ 333,119
+bouton « 174 BPM » @ 46,200
+icône (flèches en boucle) « Drop 2 en bucle comp. 4/8 » @ 228,200
+bouton (flèches en boucle) [état « desactivado »] @ 414,200
+bouton « ? » @ 495,200
+onglet « Remix Separar » [coupé] @ 45,281
+bouton « Bajo Mi sonido 1 » ⋮ @ 188,281
+icône ♪ « Sonido » @ 385,282
+bouton « Pad » [coupé] @ 495,281
+image ← @ 10,282
+image → @ 529,282
+texte « Parte: H · Drop 2 » @ 131,350
+bouton (dents de scie) « Sierra » [coupé, sélectionné] @ 120,389
+bouton (créneaux) « Cuadrado » [coupé] @ 313,389
+bouton (zigzag) « Triángulo » @ 144,459
+dessin @ 270,527
+texte « Corte » @ 79,527
+texte « 493 Hz » @ 448,528
+curseur [état « 493 Hz », à 47 %, poignée @ 257,596] @ 270,596
+dessin @ 270,664
+texte « Resonancia » @ 119,664
+texte « 20 % » @ 462,665
+curseur [coupé, état « 20 % », à 20 %, poignée @ 136,725] @ 270,725
+bouton (touches de piano) « Teclado » @ 426,792
+bouton (boussole) « Guía  · El kick: sonido, patrón, dónde suena 34 % » ⌃ [état « plegado »] @ 270,882
+icône (dossier ouvert) « Canciones » @ 64,954
+icône ↶ « Deshacer » @ 166,954
+icône ↷ « Rehacer » [désactivé] @ 241,954
+bouton ■ « la canción » @ 321,954
+texte « 174 Tempo » @ 411,954
+icône (trois points reliés) « Compartir » @ 496,954
+onglet (ligne brisée et points) « Estructura » @ 49,1050
+onglet (touches de piano) « Sonidos » [sélectionné] @ 160,1050
+onglet (curseurs) « Mix » @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « Más » @ 491,1050
+texte « ●  REC » @ 308,1140
+texte « ✎  Anotar » @ 406,1140
+texte « ⋯ » @ 492,1140
+texte « Modo comentarios » @ 136,1140

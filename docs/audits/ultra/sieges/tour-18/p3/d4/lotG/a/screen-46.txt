@@ -1,0 +1,23 @@
+Écran 46 (1920x1200)
+texte « Tempo » @ 215,94
+texte « Düzenlenen bölüm » @ 1294,110
+texte « Şarkımı paylaş » @ 1731,91
+texte « Projelerim » @ 651,100
+texte « Geri al » @ 1434,107
+texte « Kaydet » @ 1540,95
+texte « Kanalların » @ 220,140
+texte « Bu bölümü çal » @ 1648,179
+texte « Şarkıyı çal » @ 1777,161
+texte « Kanalların » @ 827,267
+texte « Notalar » @ 492,289
+texte « Bölümlerin sırası » @ 200,311
+texte « Seviyeler » @ 193,420
+texte « Buraya kaydet » @ 534,540
+texte « Canlı çal » @ 190,581
+texte « Projeler, yardım » @ 107,677
+bouton « Etiketleri gizle » @ 840,1092
+bouton « 🐞 Hata bildir » @ 1087,1092
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

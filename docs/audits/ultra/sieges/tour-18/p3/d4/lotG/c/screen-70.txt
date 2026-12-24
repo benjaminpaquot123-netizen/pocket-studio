@@ -1,0 +1,30 @@
+Écran 70 (588x1278)
+dessin @ 294,36
+texte « Souffle montant » @ 217,139
+texte « Fermer » @ 478,139
+texte « Joue dans : » @ 128,246
+bouton « Tout » [sélectionné] @ 308,246
+bouton « A · Intro » [coupé] @ 474,246
+bouton « 3. EQ paramétrique » @ 294,324
+icône ⏻ @ 312,396
+icône ⌃ @ 384,396
+icône ⌄ [désactivé] @ 456,396
+icône ✕ @ 528,396
+texte « Joue dans : » @ 128,474
+bouton « Tout » [sélectionné] @ 308,474
+bouton « A · Intro » [coupé] @ 474,474
+texte « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » @ 294,594
+bouton + «   Ajouter un effet » @ 294,718
+texte « Réglé aussi sur ce son : » @ 248,801
+texte « Réverbe commune » @ 244,860
+texte « 25 % » @ 514,860
+curseur [état « 25 % », à 25 %, poignée @ 162,927] @ 294,927
+texte « Ambiances toutes prêtes » @ 262,1009
+bouton « ? » @ 530,1008
+bouton « Pour : Souffle montant » [sélectionné] @ 262,1087
+bouton ★ « Favoris » [coupé] @ 537,1087
+texte « Style : » @ 80,1171
+bouton « Acide » @ 225,1171
+bouton « Techno » @ 409,1171
+bouton « DnB » [coupé] @ 539,1171
+bouton « Lead qui crie » @ 171,1252

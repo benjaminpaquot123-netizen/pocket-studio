@@ -1,0 +1,17 @@
+Écran 76 (588x1278)
+dessin @ 294,36
+texte « Souffle montant » @ 217,139
+texte « Fermer » @ 478,139
+bouton « Sans effet » [coupé] @ 145,224
+texte « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » @ 294,332
+texte « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » @ 294,500
+bouton « ? » @ 396,620
+texte « Pad XY, haut-bas : » @ 190,621
+bouton « Espace » @ 118,699
+bouton « Saleté » @ 305,699
+bouton « Mouvement » [coupé, sélectionné] @ 481,699
+texte « ↑ Ondulant » @ 294,771
+texte « ← Sombre » @ 100,1080
+texte « ↓ Immobile » @ 293,1080
+texte « Brillant → » @ 487,1080
+texte « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » @ 294,1194

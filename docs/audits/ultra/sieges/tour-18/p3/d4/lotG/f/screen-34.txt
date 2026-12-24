@@ -1,0 +1,40 @@
+Écran 34 (540x1170)
+texte « Efectos · Bajo » @ 178,62
+texte « Efectos en uso: 6 de 8 » @ 203,133
+bouton « 1. Distorsión » @ 270,196
+icône ⏻ @ 237,268
+icône ⌃ [désactivé] @ 309,268
+icône ⌄ @ 381,268
+icône ✕ @ 453,268
+bouton « Todo » [sélectionné] @ 240,346
+bouton « A · Intro » @ 386,346
+bouton « B · Subida » [coupé] @ 481,346
+texte « Suena en: » @ 112,346
+bouton « 2. Bajo audible » @ 270,424
+icône ⏻ @ 237,496
+icône ⌃ @ 309,496
+icône ⌄ @ 381,496
+icône ✕ @ 453,496
+texte « Suena en: » @ 112,574
+bouton « Todo » [sélectionné] @ 240,574
+bouton « A · Intro » @ 386,574
+bouton « B · Subida » [coupé] @ 481,574
+bouton « 3. Recortador suave » @ 270,652
+icône ⏻ @ 237,724
+icône ⌃ @ 309,724
+icône ⌄ @ 381,724
+icône ✕ @ 453,724
+texte « Suena en: » @ 112,802
+bouton « Todo » [sélectionné] @ 240,802
+bouton « A · Intro » @ 386,802
+bouton « B · Subida » [coupé] @ 481,802
+bouton « 4. OTT multibanda » @ 270,880
+icône ⏻ @ 237,952
+icône ⌃ @ 309,952
+icône ⌄ @ 381,952
+icône ✕ @ 453,952
+bouton « Todo » [coupé, sélectionné] @ 240,1016
+bouton « A · Intro » [coupé] @ 386,1016
+bouton « B · Subida » [coupé] @ 481,1016
+texte « Suena en: » [coupé] @ 112,1019
+texte « Cerrar » @ 426,1098

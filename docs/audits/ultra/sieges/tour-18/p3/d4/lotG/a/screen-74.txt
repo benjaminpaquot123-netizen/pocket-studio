@@ -1,0 +1,73 @@
+Écran 74 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+texte « Strum » [coupé] @ 192,242
+bouton « Hayır » [coupé, sélectionné] @ 342,245
+bouton « Hafif » [désactivé, coupé] @ 470,245
+bouton « Orta » [désactivé, coupé] @ 592,245
+bouton « Yavaş » [désactivé, coupé] @ 721,245
+texte « Bu notalarda akor yok: burada değiştirilecek bir şey yok. Ses ise tüm kanal için aynı ve aşağıda ayarlanır. » @ 778,291
+texte « Kanalın sesini ayarla » @ 313,357
+texte « Kanalın sesi (tüm notaları için aynı) » @ 346,456
+titre « ENSTRÜMAN » @ 285,535
+bouton « ? » @ 391,535
+onglet (curseurs) « Synth » [sélectionné] @ 230,599
+onglet (rond relié à des points) « Plaits » @ 386,599
+onglet (barres de son) « Sample » @ 552,599
+onglet (touches de piano) « Gerçek enstrümanlar » @ 825,599
+onglet (notes sur une pile) « Enstrümanlar » @ 1139,599
+titre « ÇALMAYA HAZIR SESLER » @ 341,710
+icône ← @ 192,776
+texte « Baslar » @ 1056,776
+bouton (vagues) (dents de scie) « Yuvarlak bas Testere · uzun » [coupé, sélectionné] @ 367,850
+icône ☆ [coupé] @ 531,859
+bouton (vagues) (zigzag) « Sub bas Üçgen · uzun » [coupé] @ 802,850
+icône ☆ [coupé] @ 966,859
+bouton (vagues) (dents de scie) « Reese bas Testere · uzun » [coupé] @ 1237,850
+icône ☆ [coupé] @ 1401,859
+bouton (vagues) (dents de scie) « Modern reese Testere · 5 ses · uzun » [coupé] @ 1672,850
+icône ☆ [coupé] @ 1836,866
+image (touches de piano) @ 142,936
+dessin @ 1020,897
+texte «   Klavye » @ 225,936
+icône − @ 1610,936
+icône + @ 1788,936
+texte « Oktav 3 » @ 1699,936
+icône ⌄ @ 1860,936
+bouton « Do 1 » @ 250,1044
+bouton « Re 2 » @ 469,1044
+bouton « Mi♭ 3 » @ 689,1044
+bouton « Fa 4 » @ 909,1044
+bouton « Sol 5 » @ 1129,1044
+bouton « La♭ 6 » @ 1349,1044
+bouton « Si♭ 7 » @ 1569,1044
+bouton « Do 8 » @ 1789,1044
+texte « Ses favorilerine eklendi: “Yumuşak kare”. » @ 314,1029
+texte « Anladım » @ 1816,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

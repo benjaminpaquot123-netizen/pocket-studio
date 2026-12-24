@@ -1,0 +1,21 @@
+Écran 93 (588x1278)
+dessin @ 294,36
+texte « Partie 1 · E · Intro 2 » @ 208,139
+texte « Fermer » @ 478,163
+texte « 8 mes. » @ 86,229
+bouton (étincelles) « Variation » @ 156,310
+bouton (crayon) « Toutes les parties » [désactivé] @ 432,335
+bouton (barres de son) « Fill à la fin » @ 156,459
+bouton ❚❚ « Break après · 4 mes. » @ 432,474
+bouton ❚❚ « Break après · 8 mes. » @ 156,603
+bouton (courbe qui monte) « Montée avant · 4 mes. » [désactivé] @ 432,599
+bouton (courbe qui monte) « Montée avant · 8 mes. » [désactivé] @ 156,728
+bouton (haut-parleur et ondes) « Fondu d'entrée » @ 432,743
+bouton (haut-parleur et une onde) « Fondu de sortie » @ 156,894
+bouton (drapeau) « Ajouter une fin » @ 432,894
+bouton + « Ajouter un Couplet » @ 156,1043
+texte « Énergie : 3 » @ 124,1152
+bouton « 1 · nappes » @ 143,1231
+bouton « 2 · + basse » @ 399,1231
+bouton « 3 · + batterie » [coupé, sélectionné] @ 169,1277
+bouton « 4 · à fond » [coupé] @ 438,1277

@@ -1,0 +1,20 @@
+Écran 79 (540x1170)
+dessin @ 270,36
+texte « Sonido de: Bajo » @ 161,108
+texte « Cerrar » @ 453,108
+texte « Toca un sonido: sustituye al de esta pista en toda la canción. » @ 270,195
+icône ← @ 60,282
+texte « Favoritos » @ 306,282
+bouton ★ (dents de scie) « Mi sonido 1 Sierra · 5 voces · sostenido » @ 270,391
+icône ✕ @ 468,392
+bouton ★ (zigzag) « Bajo raro Triángulo · corto » [sélectionné] @ 270,513
+icône ✕ @ 468,513
+bouton (vagues) (dents de scie) « Bajo que habla Sierra · sostenido » @ 270,621
+icône ★ @ 468,621
+bouton (dé) « Al azar » @ 144,734
+bouton ★ « Ya está en tus favoritos » @ 396,734
+texte « Renombrar “Bajo raro” » @ 270,835
+titre « INSTRUMENTOS REALES » @ 200,902
+texte « Grabados nota a nota. Se descargan una sola vez (mejor con Wi-Fi); mientras tanto, la pista toca un sonido de sintetizador. » @ 270,1002
+bouton (touches de piano) « Piano de cola Para descargar: 11 MB » [coupé] @ 270,1128
+icône ▶ @ 468,1134

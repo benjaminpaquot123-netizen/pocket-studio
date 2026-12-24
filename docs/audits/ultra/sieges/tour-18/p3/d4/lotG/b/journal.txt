@@ -1,0 +1,474 @@
+#0 SIEGE lang=hi device=tablet11Land font=100 mode=pro theme=Night fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=9.6 simule_s=2.4 jvm_s=19.4 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 1334 529 (launch_remix)
+#0 AMENEE prête (dialogue:remix_home)
+#1 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 818cdbaab5 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 960 649
+#1 DOIGT remix_pick « एक गाना चुनो »
+#2 ROUTE dialogue:remix_model_ask | MODE pro | EMPREINTE 035c1d459f | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 1164 727
+#2 DOIGT remix_model_ask_ok « गाना चुनें, फिर मॉडल डाउनलोड करें »
+#3 ROUTE dialogue:remix_home | MODE pro | EMPREINTE f888359503 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 60
+#4 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 9f5580f2fa | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « सुझाया गया » 3.71:1 (needs 4.5:1, 12 sp)
+#4 LAYOUT CONTRAST « इस गाने से एक ट्रैक बनाओ » 2.45:1 (needs 3.0:1, 14 sp)
+#4 LAYOUT CONTRAST « उसके टेम्पो और स्केल (120 BPM, A माइनर) में एक नया गाना, ट्रैक तैयार। » 2.12:1 (needs 4.5:1, 13 sp)
+#4 LAYOUT CONTRAST « रद्द करो » 1.73:1 (needs 4.5:1, 14 sp)
+#4 > touche 960 584
+#4 DOIGT remix_dest_existing « मौजूदा गाने में »
+#5 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE bafc629f3e | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 960 583
+#5 DOIGT remix_dest_project_projet-1 « मेरी पहली बीट »
+#6 ROUTE dialogue:song_import | MODE pro | EMPREINTE d9ad3dd5b4 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « Ma chanson préférée A माइनर में है। » 3.27:1 (needs 4.5:1, 14 sp)
+#6 > touche 960 679
+#6 DOIGT import_voice « बस आवाज़, मेरी बीट पर »
+#7 ROUTE dialogue:song_import | MODE pro | EMPREINTE 2d00b2708d | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 1057 961
+#7 DOIGT import_cancel « रद्द करो »
+#8 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2ca7e74664 | project=projet-1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 1435 495
+#8 DOIGT use_3a02635f77d71cd9a979f25b « दूसरे विकल्प… »
+#9 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 9f5580f2fa | project=projet-1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 960 584
+#9 DOIGT remix_dest_existing « मौजूदा गाने में »
+#10 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE bafc629f3e | project=projet-1 no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT CONTRAST «  वापस » 1.64:1 (needs 4.5:1, 14 sp)
+#10 > touche 960 583
+#10 DOIGT remix_dest_project_projet-1 « मेरी पहली बीट »
+#11 ROUTE dialogue:song_import | MODE pro | EMPREINTE d9ad3dd5b4 | project=projet-1 no tuto
+#11 SON Son : rien ne joue.
+#11 > touche 960 679
+#11 DOIGT import_voice « बस आवाज़, मेरी बीट पर »
+#12 ROUTE dialogue:song_import | MODE pro | EMPREINTE 2d00b2708d | project=projet-1 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 1230 961
+#12 DOIGT import_go « मेरे प्रोजेक्ट में डालो »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE f2ec6e989f | project=projet-1 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CUT « Ma chanson préférée » ellipsized (« … »)
+#13 > touche 60 217
+#13 DOIGT tab_Structure « स्ट्रक्चर »
+#14 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 768928cb70 | project=projet-1 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CUT « ▾ Ma chanson préférée » ellipsized (« … »)
+#14 > touche 307 207
+#14 DOIGT structure_parts « पार्ट्स »
+#15 ROUTE session/tab_Structure | MODE pro | EMPREINTE 03977dfca5 | project=projet-1 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 1503 42
+#15 DOIGT top_undo
+#16 ROUTE session/tab_Structure | MODE pro | EMPREINTE b69ae731b8 | project=projet-1 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « टाइमलाइन » 2.69:1 (needs 3.0:1, 14 sp)
+#16 > touche 216 454
+#16 DOIGT add_part_0 « + A »
+#17 ROUTE session/tab_Structure | MODE pro | EMPREINTE e3f3b34b2e | project=projet-1 no tuto
+#17 SON Son : rien ne joue.
+#17 > tape 879 322 3 400
+#17 DOIGT dans:part_0
+#18 ROUTE session/tab_Structure | MODE pro | EMPREINTE c589360ed8 | project=projet-1 no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 415 454
+#18 DOIGT add_part_new_copy « + नया पार्ट (A की कॉपी) »
+#19 ROUTE session/tab_Structure | MODE pro | EMPREINTE 01f6242bac | project=projet-1 no tuto
+#19 SON Son : rien ne joue.
+#19 > tape 879 322 7 400
+#19 DOIGT dans:part_1
+#20 ROUTE session/tab_Structure | MODE pro | EMPREINTE d3b945f6bd | project=projet-1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 1152 844
+#20 DOIGT scene_rename « ब्लॉक B का नाम दो »
+#20 DIALOGUE 0.4 s
+#21 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE ed79bbfe68 | project=projet-1 no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « अंतरा » 1.95:1 (needs 4.5:1, 14 sp)
+#21 > touche 950 496
+#21 DOIGT section_Refrain « मुखड़ा »
+#21 DIALOGUE 0.2 s
+#22 ROUTE dialogue:section_Intro | MODE pro | EMPREINTE 01badf7d42 | project=projet-1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 1300 819
+#22 DOIGT scene_name_ok « OK »
+#22 DIALOGUE 0.3 s
+#23 ROUTE session/tab_Structure | MODE pro | EMPREINTE 89ef7c3d17 | project=projet-1 no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 60 304
+#23 DOIGT tab_Sons « साउंड्स »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE f40a0d1ca1 | project=projet-1 no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 1465 588
+#24 DOIGT use_3a02635f77d71cd9a979f25b « मेरे गाने के साथ बजाओ »
+#25 ROUTE dialogue:song_import | MODE pro | EMPREINTE 07a0803b37 | project=projet-1 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 960 601
+#25 DOIGT import_passage « बस एक हिस्सा »
+#26 ROUTE dialogue:song_import | MODE pro | EMPREINTE 2fd5b78ab0 | project=projet-1 no tuto
+#26 SON Son : rien ne joue.
+#26 LAYOUT CONTRAST « रद्द करो » 1.64:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « मेरे प्रोजेक्ट में डालो » 1.64:1 (needs 4.5:1, 14 sp)
+#26 > touche 960 781
+#26 DOIGT import_voice « बस आवाज़, मेरी बीट पर »
+#27 ROUTE dialogue:song_import | MODE pro | EMPREINTE a452df04b8 | project=projet-1 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 1230 961
+#27 DOIGT import_go « मेरे प्रोजेक्ट में डालो »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE e4c7b989f8 | project=projet-1 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 1829 1014
+#28 DOIGT notice_close « समझ गया »
+#29 ROUTE tab_Sons | MODE pro | EMPREINTE cd91e07f25 | project=projet-1 no tuto
+#29 SON Son : rien ne joue.
+#29 > glisse 340 800 340 420
+#29 DOIGT rien
+#30 ROUTE tab_Sons | MODE pro | EMPREINTE fe67139f51 | project=projet-1 no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 337 652
+#30 DOIGT remix_place_1 « मुखड़ा »
+#31 ROUTE tab_Sons | MODE pro | EMPREINTE 494ac83ce2 | project=projet-1 no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 951 820
+#31 DOIGT remix_bar_next
+#32 ROUTE tab_Sons | MODE pro | EMPREINTE dd11128c1c | project=projet-1 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 951 820
+#32 DOIGT remix_bar_next
+#33 ROUTE tab_Sons | MODE pro | EMPREINTE e8bb7e5020 | project=projet-1 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 60 217
+#33 DOIGT tab_Structure « स्ट्रक्चर »
+#34 ROUTE session/tab_Structure | MODE pro | EMPREINTE 89ef7c3d17 | project=projet-1 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 209 210
+#34 DOIGT structure_timeline « टाइमलाइन »
+#35 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 137f7572c0 | project=projet-1 no tuto
+#35 SON Son : rien ne joue.
+#35 > glisse 900 649 972 649
+#35 DOIGT rien
+#36 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 89e94f2c28 | project=projet-1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 900 649
+#36 DOIGT rien
+#37 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 4628f04d44 | project=projet-1 no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT OVERLAP « मेरी पहली बीट » over « “Ma chanson préférée” अब “B · मुखड़ा” में नहीं बजता। » (88 x 12 dp)
+#37 LAYOUT OVERLAP « सेव हो गया » over « “Ma chanson préférée” अब “B · मुखड़ा” में नहीं बजता। » (55 x 8 dp)
+#37 LAYOUT OVERLAP « मेरी पहली बीट » over the touchable « बंद करो » (90 x 22 dp)
+#37 LAYOUT OVERLAP « सेव हो गया » over the touchable « बंद करो » (55 x 18 dp)
+#37 LAYOUT LABEL « done_bar » touchable without text nor description
+#37 > touche 890 42
+#37 DOIGT done_undo « पूर्ववत करो »
+#38 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE af6fe9c374 | project=projet-1 no tuto
+#38 SON Son : rien ne joue.
+#38 > appui-long 900 649
+#38 DOIGT rien
+#39 ROUTE dialogue:tl_open | MODE pro | EMPREINTE c13b18cb02 | project=projet-1 no tuto
+#39 SON Son : rien ne joue.
+#39 > retour
+#39 RETOUR
+#40 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE af6fe9c374 | project=projet-1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 1812 207
+#40 DOIGT timeline_help
+#41 ROUTE dialogue:timeline_help_text | MODE pro | EMPREINTE 40d716b13f | project=projet-1 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 1266 827
+#41 DOIGT #3354 « समझ गया »
+#42 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE af6fe9c374 | project=projet-1 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 60 304
+#42 DOIGT tab_Sons « साउंड्स »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE 9cfa379bf1 | project=projet-1 no tuto
+#43 SON Son : rien ne joue.
+#43 > glisse 600 498 525 498
+#43 DOIGT rien
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE c9b11ae702 | project=projet-1 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 951 736
+#44 DOIGT remix_at_next
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE cbbe6d8d46 | project=projet-1 no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 951 736
+#45 DOIGT remix_at_next
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE e8bb7e5020 | project=projet-1 no tuto
+#46 SON Son : rien ne joue.
+#46 > glisse 560 780 560 400
+#46 DOIGT rien
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE 2f7a9f4c12 | project=projet-1 no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 1020 1017
+#47 DOIGT remix_cut_thumb «  गाना काटो »
+#48 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE c007b52164 | project=projet-1 no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 320 852
+#48 DOIGT cut_to_pads « एक पैड पर »
+#49 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE 917b36ae5f | project=projet-1 no tuto
+#49 SON Son : rien ne joue.
+#49 > touche 162 51
+#49 DOIGT cut_close
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE 9ad76b7d68 | project=projet-1 no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 73 126
+#50 DOIGT top_tempo « टेम्पो: 120 BPM »
+#51 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE d2b77636b4 | project=projet-1 no tuto
+#51 SON Son : rien ne joue.
+#51 LAYOUT OVERLAP « टेम्पो » over the touchable « पैनल बंद करें » (39 x 31 dp)
+#51 LAYOUT OVERLAP « ? » over the touchable « पैनल बंद करें » (7 x 15 dp)
+#51 LAYOUT OVERLAP « बंद करो » over the touchable « पैनल बंद करें » (41 x 20 dp)
+#51 LAYOUT OVERLAP « 120 » over the touchable « पैनल बंद करें » (86 x 53 dp)
+#51 LAYOUT OVERLAP «  BPM » over the touchable « पैनल बंद करें » (39 x 24 dp)
+#51 LAYOUT OVERLAP « 40 और 300 के बीच » over the touchable « पैनल बंद करें » (111 x 20 dp)
+#51 LAYOUT OVERLAP « 70 » over the touchable « पैनल बंद करें » (21 x 19 dp)
+#51 LAYOUT OVERLAP « 90 » over the touchable « पैनल बंद करें » (21 x 19 dp)
+#51 LAYOUT OVERLAP « 120 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#51 LAYOUT OVERLAP « 140 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#51 LAYOUT OVERLAP « 174 » over the touchable « पैनल बंद करें » (32 x 19 dp)
+#51 LAYOUT OVERLAP « ½ » over the touchable « पैनल बंद करें » (14 x 24 dp)
+#51 LAYOUT OVERLAP « ×2 » over the touchable « पैनल बंद करें » (21 x 24 dp)
+#51 LAYOUT OVERLAP « 1 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 2 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 3 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 4 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 5 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 6 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 7 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 8 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 9 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « 0 » over the touchable « पैनल बंद करें » (14 x 27 dp)
+#51 LAYOUT OVERLAP « OK » over the touchable « पैनल बंद करें » (33 x 27 dp)
+#51 LAYOUT OVERLAP « बीट पर टैप करो » over the touchable « पैनल बंद करें » (97 x 24 dp)
+#51 LAYOUT OVERLAP « हर बीट पर यहाँ टैप करो: टेम्पो साथ चलेगा। » over the touchable « पैनल बंद करें » (196 x 18 dp)
+#51 > touche 633 717
+#51 DOIGT tempo_preset_90 « 90 »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 4112b6d3ea | project=projet-1 no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 932 850
+#52 DOIGT remix_follow_tempo « टेम्पो पर बैठाओ »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE 9f0b349642 | project=projet-1 no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 60 217
+#53 DOIGT tab_Structure « स्ट्रक्चर »
+#54 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE acf3b446fb | project=projet-1 no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 1503 42
+#54 DOIGT top_undo
+#55 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 38b6a857ac | project=projet-1 no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 1503 42
+#55 DOIGT top_undo
+#56 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 35c5a207ff | project=projet-1 no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 980 630
+#56 DOIGT rien
+#57 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 60f1fd1d05 | project=projet-1 no tuto
+#57 SON Son : rien ne joue.
+#57 > touche 890 42
+#57 DOIGT done_undo « पूर्ववत करो »
+#58 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 8ef31a93bf | project=projet-1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 1803 42
+#58 DOIGT top_song « गाना बजाओ »
+#59 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE abeac4f579 | project=projet-1 no tuto
+#59 SON Son : le morceau joue (partie « A ») ; avec la voix seule de « Ma chanson préférée », depuis sa mesure 3, qui entre à la mesure 5 du morceau.
+#59 > touche 1803 42
+#59 DOIGT top_song « रोको »
+#60 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 9fa8b8a76b | project=projet-1 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 41 42
+#60 DOIGT top_projects « मेरी पहली बीट »
+#61 ROUTE dialogue:projects | MODE pro | EMPREINTE edfed29816 | project=projet-1 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 1446 578
+#61 DOIGT project_menu_projet-1
+#62 ROUTE dialogue:project_opening_projet-1 | MODE pro | EMPREINTE d56456ae7f | project=projet-1 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 1538 734
+#62 DOIGT #4850 « डुप्लिकेट »
+#63 ROUTE dialogue:projects | MODE pro | EMPREINTE b4480fc7d3 | project=projet-1 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 960 555
+#63 DOIGT project_p-81a72066 « मेरी पहली बीट »
+#64 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE b7a631c17d | project=p-81a72066 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 307 207
+#64 DOIGT structure_parts « पार्ट्स »
+#65 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7ca4e4f01e | project=p-81a72066 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 951 759
+#65 DOIGT part_menu_1
+#65 DIALOGUE 0.3 s
+#66 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 1631c54c86 | project=p-81a72066 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « पार्ट 2 · B · मुखड़ा » over the touchable « पैनल बंद करें » (156 x 31 dp)
+#66 LAYOUT OVERLAP « 8 बार  ·  × 8 » over the touchable « पैनल बंद करें » (75 x 19 dp)
+#66 LAYOUT OVERLAP « वेरिएशन » over the touchable « पैनल बंद करें » (47 x 20 dp)
+#66 LAYOUT OVERLAP « हर पार्ट » over the touchable « पैनल बंद करें » (37 x 20 dp)
+#66 LAYOUT OVERLAP « आख़िर में फ़िल » over the touchable « पैनल बंद करें » (81 x 20 dp)
+#66 LAYOUT OVERLAP « बाद में ब्रेक · 4 बार » over the touchable « पैनल बंद करें » (100 x 20 dp)
+#66 LAYOUT OVERLAP « बाद में ब्रेक · 8 बार » over the touchable « पैनल बंद करें » (99 x 20 dp)
+#66 LAYOUT OVERLAP « पहले बिल्ड-अप · 4 बार » over the touchable « पैनल बंद करें » (129 x 20 dp)
+#66 LAYOUT OVERLAP « पहले बिल्ड-अप · 8 बार » over the touchable « पैनल बंद करें » (128 x 20 dp)
+#66 LAYOUT OVERLAP « फ़ेड-इन » over the touchable « पैनल बंद करें » (42 x 20 dp)
+#66 LAYOUT OVERLAP « फ़ेड-आउट » over the touchable « पैनल बंद करें » (57 x 20 dp)
+#66 LAYOUT OVERLAP « अंत जोड़ो » over the touchable « पैनल बंद करें » (53 x 20 dp)
+#66 LAYOUT OVERLAP « एक अंतरा जोड़ें » over the touchable « पैनल बंद करें » (82 x 20 dp)
+#66 LAYOUT OVERLAP « एनर्जी: 3 » over the touchable « पैनल बंद करें » (49 x 20 dp)
+#66 LAYOUT OVERLAP « 1 · Pads » over the touchable « पैनल बंद करें » (52 x 20 dp)
+#66 LAYOUT OVERLAP « 2 · + बेस » over the touchable « पैनल बंद करें » (53 x 20 dp)
+#66 LAYOUT OVERLAP « 3 · + ड्रम्स » over the touchable « पैनल बंद करें » (58 x 20 dp)
+#66 LAYOUT OVERLAP « 4 · पूरा ज़ोर » over the touchable « पैनल बंद करें » (64 x 20 dp)
+#66 LAYOUT OVERLAP « लंबाई » over the touchable « पैनल बंद करें » (31 x 20 dp)
+#66 LAYOUT OVERLAP « ×2 » over the touchable « पैनल बंद करें » (18 x 20 dp)
+#66 LAYOUT OVERLAP « बार » over the touchable « पैनल बंद करें » (16 x 18 dp)
+#66 LAYOUT OVERLAP « OK » over the touchable « पैनल बंद करें » (21 x 20 dp)
+#66 LAYOUT OVERLAP « पार्ट » over the touchable « पैनल बंद करें » (20 x 20 dp)
+#66 LAYOUT OVERLAP « नाम बदलो » over the touchable « पैनल बंद करें » (57 x 20 dp)
+#66 LAYOUT OVERLAP « ऊपर ले जाओ » over the touchable « पैनल बंद करें » (75 x 20 dp)
+#66 LAYOUT OVERLAP « नीचे ले जाओ » over the touchable « पैनल बंद करें » (72 x 20 dp)
+#66 LAYOUT OVERLAP « डुप्लिकेट » over the touchable « पैनल बंद करें » (47 x 20 dp)
+#66 LAYOUT OVERLAP « इसके बाद डालो » over the touchable « पैनल बंद करें » (85 x 20 dp)
+#66 LAYOUT OVERLAP « हटाओ » over the touchable « पैनल बंद करें » (35 x 11 dp)
+#66 > touche 565 1181
+#66 DOIGT part_remove_1 « हटाओ »
+#66 DIALOGUE 0.2 s
+#67 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 1631c54c86 | project=p-81a72066 no tuto
+#67 SON Son : rien ne joue.
+#67 > glisse 960 900 960 500
+#67 DOIGT rien
+#67 DIALOGUE 0.2 s
+#68 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE a38a11e87a | project=p-81a72066 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « हटाओ » over the touchable « पैनल बंद करें » (35 x 20 dp)
+#68 LAYOUT OVERLAP « पार्ट को गाने से हटाओ » over the touchable « पैनल बंद करें » (116 x 20 dp)
+#68 LAYOUT OVERLAP « क्या बज रहा है » over the touchable « पैनल बंद करें » (77 x 20 dp)
+#68 > touche 960 1008
+#68 DOIGT part_remove_confirm_1 « पार्ट को गाने से हटाओ »
+#68 DIALOGUE 0.2 s
+#69 ROUTE session/tab_Structure | MODE pro | EMPREINTE 51c3812cc8 | project=p-81a72066 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 951 663
+#69 DOIGT part_menu_0
+#69 DIALOGUE 0.3 s
+#70 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE df911efb72 | project=p-81a72066 no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « पार्ट 1 · A » over the touchable « पैनल बंद करें » (80 x 31 dp)
+#70 LAYOUT OVERLAP « 4 बार  ·  × 4 » over the touchable « पैनल बंद करें » (75 x 19 dp)
+#70 > glisse 960 900 960 500
+#70 DOIGT rien
+#70 DIALOGUE 0.2 s
+#71 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 32013f3de7 | project=p-81a72066 no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 565 1008
+#71 DOIGT part_remove_0 « हटाओ »
+#71 DIALOGUE 0.2 s
+#72 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE f7d3060567 | project=p-81a72066 no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « क्या बज रहा है » over the touchable « पैनल बंद करें » (77 x 18 dp)
+#72 > touche 960 1095
+#72 DOIGT part_remove_confirm_0 « पार्ट को गाने से हटाओ »
+#72 DIALOGUE 0.2 s
+#73 ROUTE session/tab_Structure | MODE pro | EMPREINTE fc48d82c4b | project=p-81a72066 no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 60 304
+#73 DOIGT tab_Sons « साउंड्स »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE bd28f48b6d | project=p-81a72066 no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 41 42
+#74 DOIGT top_projects « मेरी पहली बीट (कॉपी) »
+#75 ROUTE dialogue:projects | MODE pro | EMPREINTE c91094fc4a | project=p-81a72066 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 493 54
+#75 DOIGT projects_back «  होम »
+#76 ROUTE launch | MODE pro | EMPREINTE 5481bdf738 | project=p-81a72066 no tuto
+#76 SON Son : rien ne joue.
+#76 LAYOUT CONTRAST « प्रो » 4.26:1 (needs 4.5:1, 13 sp)
+#76 > touche 1334 529
+#76 DOIGT launch_remix « रीमिक्स »
+#77 ROUTE dialogue:remix_home | MODE pro | EMPREINTE 2ca7e74664 | project=p-81a72066 no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 1435 495
+#77 DOIGT use_3a02635f77d71cd9a979f25b « दूसरे विकल्प… »
+#78 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 9f5580f2fa | project=p-81a72066 no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « कौन सा, चुनो: गाना उसके Remix में आएगा। » 2.19:1 (needs 4.5:1, 13 sp)
+#78 > touche 960 584
+#78 DOIGT remix_dest_existing « मौजूदा गाने में »
+#79 ROUTE dialogue:remix_dest | MODE pro | EMPREINTE 57a5a3f024 | project=p-81a72066 no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 960 517
+#79 DOIGT remix_dest_project_p-81a72066 « मेरी पहली बीट (कॉपी) »
+#80 ROUTE dialogue:song_import | MODE pro | EMPREINTE d9ad3dd5b4 | project=p-81a72066 no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT CONTRAST « बस एक हिस्सा » 1.21:1 (needs 4.5:1, 14 sp)
+#80 LAYOUT CONTRAST « रद्द करो » 1.63:1 (needs 4.5:1, 14 sp)
+#80 LAYOUT CONTRAST « मेरे प्रोजेक्ट में डालो » 1.63:1 (needs 4.5:1, 14 sp)
+#80 > touche 960 679
+#80 DOIGT import_voice « बस आवाज़, मेरी बीट पर »
+#81 ROUTE dialogue:song_import | MODE pro | EMPREINTE 2d00b2708d | project=p-81a72066 no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 1230 961
+#81 DOIGT import_go « मेरे प्रोजेक्ट में डालो »
+#82 ROUTE tab_Sons | MODE pro | EMPREINTE 86cb40053b | project=p-81a72066 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 60 217
+#82 DOIGT tab_Structure « स्ट्रक्चर »
+#83 ROUTE session/tab_Structure | MODE pro | EMPREINTE b979c8aba8 | project=p-81a72066 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 1803 42
+#83 DOIGT top_song « गाना बजाओ »
+#84 ROUTE session/tab_Structure | MODE pro | EMPREINTE 8d2ac45c46 | project=p-81a72066 no tuto
+#84 SON Son : le morceau joue (partie « C ») ; avec la voix seule de « Ma chanson préférée » — la voix ne chante pas à cet instant.
+#84 > touche 1803 42
+#84 DOIGT top_song « रोको »
+#85 ROUTE session/tab_Structure | MODE pro | EMPREINTE 7a57be07d5 | project=p-81a72066 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 1503 42
+#85 DOIGT top_undo
+#86 ROUTE session/tab_Structure | MODE pro | EMPREINTE 226dd99a8d | project=p-81a72066 no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 41 42
+#86 DOIGT top_projects « मेरी पहली बीट (कॉपी) »
+#87 ROUTE dialogue:projects | MODE pro | EMPREINTE 7acddef26a | project=p-81a72066 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 960 750
+#87 DOIGT project_projet-1 « मेरी पहली बीट »
+#88 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4c2f0c045f | project=projet-1 no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 951 759
+#88 DOIGT part_menu_1
+#88 DIALOGUE 0.3 s
+#89 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 1631c54c86 | project=projet-1 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 565 1181
+#89 DOIGT part_remove_1 « हटाओ »
+#89 DIALOGUE 0.2 s
+#90 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE 1631c54c86 | project=projet-1 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 1366 108
+#90 DOIGT part_sheet_close « बंद करो »
+#90 DIALOGUE 0.2 s
+#91 ROUTE session/tab_Structure | MODE pro | EMPREINTE 4c2f0c045f | project=projet-1 no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 209 210
+#91 DOIGT structure_timeline « टाइमलाइन »
+#92 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 2ff85ce1e7 | project=projet-1 no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 900 630 756 630
+#92 DOIGT rien
+#93 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 9c03f4824c | project=projet-1 no tuto
+#93 SON Son : rien ne joue.
+#93 > fin
+#93 BENCH-VERDICT ok where=seat.fin
+#93 FIN : fin

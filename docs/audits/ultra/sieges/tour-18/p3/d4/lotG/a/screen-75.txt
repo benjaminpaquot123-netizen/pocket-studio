@@ -1,0 +1,76 @@
+Écran 75 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+bouton « ? » @ 316,273
+bouton « i–v–VI–iv » [sélectionné] @ 431,273
+bouton « VI–iv–i–v » @ 607,273
+bouton « iv–v–i–i » @ 773,273
+bouton « i–VI–III–VII » @ 949,273
+bouton « i–iv–v–i » @ 1126,273
+texte « Progresyon » @ 225,274
+texte « Oluştur » @ 200,357
+texte « Akorlar » @ 350,357
+texte « Bas çizgisi » @ 517,357
+texte « Arpej » @ 672,357
+texte « Seçili kanalın notalarını değiştirir (Geri al onları geri getirir). Rol başına bir kanal: bas, akorlar, arpej. » @ 742,423
+texte « Akor çalımı » @ 230,482
+texte « Akorlara etki eder (aynı anda birkaç nota). » @ 407,533
+bouton « Hayır » [sélectionné] @ 342,599
+bouton « ↑ » [désactivé] @ 449,599
+bouton « ↓ » [désactivé] @ 532,599
+bouton « ↑↓ » [désactivé] @ 628,599
+bouton « Rastgele » [désactivé] @ 771,599
+bouton « Kalıp » [désactivé] @ 922,599
+texte « Arpej » @ 188,600
+bouton « ? » @ 243,599
+texte « Strum » @ 192,683
+bouton « Hayır » [sélectionné] @ 342,683
+bouton « Hafif » [désactivé] @ 470,683
+bouton « Orta » [désactivé] @ 592,683
+bouton « Yavaş » [désactivé] @ 721,683
+texte « Bu notalarda akor yok: burada değiştirilecek bir şey yok. Ses ise tüm kanal için aynı ve aşağıda ayarlanır. » @ 778,749
+texte « Kanalın sesini ayarla » @ 313,815
+image (touches de piano) @ 142,936
+dessin @ 1020,897
+texte «   Klavye » @ 225,936
+icône − @ 1610,936
+icône + @ 1788,936
+texte « Oktav 3 » @ 1699,936
+icône ⌄ @ 1860,936
+bouton « Do 1 » @ 250,1044
+bouton « Re 2 » @ 469,1044
+bouton « Mi♭ 3 » @ 689,1044
+bouton « Fa 4 » @ 909,1044
+bouton « Sol 5 » @ 1129,1044
+bouton « La♭ 6 » @ 1349,1044
+bouton « Si♭ 7 » @ 1569,1044
+bouton « Do 8 » @ 1789,1044
+texte « Ses favorilerine eklendi: “Yumuşak kare”. » @ 314,1029
+texte « Anladım » @ 1816,1086
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

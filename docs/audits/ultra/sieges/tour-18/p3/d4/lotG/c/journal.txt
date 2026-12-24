@@ -1,0 +1,757 @@
+#0 SIEGE lang=fr device=phone font=200 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.8 simule_s=2.4 jvm_s=20.0 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE 3a734d6204 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 802
+#1 DOIGT welcome_guided « Fais-moi un morceau »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 0b9d317f08 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 691
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE c7246891b9 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 1044
+#3 DOIGT wizard_family_Techno « Techno »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE f3d2fbe2a9 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CUT « La techno des clubs de Berlin : un gros kick sur chaque temps, une basse qui roule entre les coups, des boucles hypnotiques. » ellipsized (« … »)
+#4 > glisse 294 1150 294 300
+#4 DOIGT wizard_style_techno « Techno »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE bb77010847 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CUT « Pour l'idée : Amelie Lens – Hypnotized (2019) » ellipsized (« … »)
+#5 LAYOUT CUT « Techno de Detroit » ellipsized (« … »)
+#5 LAYOUT CUT « La toute première techno, née à Detroit : des cordes mélancoliques et funky sur une boîte à rythmes qui roule. » ellipsized (« … »)
+#5 LAYOUT CUT « Pour l'idée : Rhythim Is Rhythim – Strings of Life (1987) » ellipsized (« … »)
+#5 LAYOUT CUT « Acid techno » ellipsized (« … »)
+#5 LAYOUT CUT « La techno acide : une ligne qui couine et se tord (la fameuse TB-303 de Roland) tourne en boucle sur un kick 909 qui cogne. » ellipsized (« … »)
+#5 LAYOUT CUT « Pour l'idée : Josh Wink – Higher State of Consciousness (1995) » ellipsized (« … »)
+#5 LAYOUT CUT « Hard techno » ellipsized (« … »)
+#5 LAYOUT CUT « La techno des soirées d'aujourd'hui, plus rapide et plus dure : un kick saturé suivi d'un grondement, et des sirènes de rave. » ellipsized (« … »)
+#5 LAYOUT CUT « Pour l'idée : Sara Landry & Alt8 – Heaven (2024) » ellipsized (« … »)
+#5 > glisse 294 1150 294 400
+#5 DOIGT wizard_style_hard_techno « Hard techno »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 5e3037bb51 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CUT « Techno industrielle » ellipsized (« … »)
+#6 LAYOUT CUT « La techno la plus noire : des bruits de métal et de machines, comme une usine, sur un kick saturé qui gronde. » ellipsized (« … »)
+#6 LAYOUT CUT « Pour l'idée : I Hate Models – Daydream (2016) » ellipsized (« … »)
+#6 LAYOUT CUT « Rétro techno » ellipsized (« … »)
+#6 LAYOUT CUT « Les raves belges et hollandaises de 1991 : un énorme synthé qui hurle (le « hoover ») tourne en boucle sur une 909 sèche. » ellipsized (« … »)
+#6 LAYOUT CUT « Pour l'idée : T99 – Anasthasia (1991) » ellipsized (« … »)
+#6 LAYOUT CUT « Acidcore » ellipsized (« … »)
+#6 LAYOUT CUT « Le hardcore acide : la 303 en furie sur un kick de gabber saturé, à 185 BPM. Elle joue presque chaque pas, saute d'octave, et son filtre s'ouvre et se ferme tout au long du morceau. » ellipsized (« … »)
+#6 > touche 330 701
+#6 DOIGT wizard_style_industrial_techno « Techno industrielle »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7303aa5d3b | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 322 972
+#7 DOIGT wizard_style_play_industrial_techno «  Créer et écouter »
+#8 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 10f2037ac2 | project=p-239d5f25 no tuto
+#8 SON Son : le morceau joue (partie « H »).
+#8 LAYOUT CUT « ? » drawn past its parent's edge (down, 32 dp shown of 42)
+#8 > touche 510 642
+#8 DOIGT simple_volume_drums
+#9 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE db417477a3 | project=p-239d5f25 no tuto
+#9 SON Son : le morceau joue (partie « H »).
+#9 LAYOUT CUT « Caisse claire 1 » ellipsized (« … »)
+#9 LAYOUT CUT « Charley ouvert » ellipsized (« … »)
+#9 LAYOUT OVERLAP « Batterie » over the touchable « Fermer le panneau » (129 x 45 dp)
+#9 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (90 x 37 dp)
+#9 LAYOUT OVERLAP « Volume » over the touchable « Fermer le panneau » (99 x 42 dp)
+#9 LAYOUT OVERLAP « Normal » over the touchable « Fermer le panneau » (91 x 31 dp)
+#9 LAYOUT OVERLAP « Écouter seule » over the touchable « Fermer le panneau » (175 x 37 dp)
+#9 LAYOUT OVERLAP « Ses sons, un par un » over the touchable « Fermer le panneau » (246 x 37 dp)
+#9 LAYOUT OVERLAP « Kick 4 » over the touchable « Fermer le panneau » (83 x 42 dp)
+#9 LAYOUT OVERLAP « Écouter seul » over the touchable « Fermer le panneau » (160 x 37 dp)
+#9 LAYOUT OVERLAP « Caisse claire 1 » over the touchable « Fermer le panneau » (137 x 42 dp)
+#9 LAYOUT OVERLAP « Charley 10 » over the touchable « Fermer le panneau » (140 x 42 dp)
+#9 LAYOUT OVERLAP « Charley ouvert » over the touchable « Fermer le panneau » (135 x 42 dp)
+#9 LAYOUT OVERLAP « Cymbale » over the touchable « Fermer le panneau » (118 x 42 dp)
+#9 LAYOUT OVERLAP « Tom grave » over the touchable « Fermer le panneau » (140 x 42 dp)
+#9 LAYOUT OVERLAP « Cowbell » over the touchable « Fermer le panneau » (106 x 42 dp)
+#9 > glisse 130 1150 130 250
+#9 DOIGT rien (texte « Cowbell »)
+#10 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE c72284ff80 | project=p-239d5f25 no tuto
+#10 SON Son : le morceau joue (partie « H »).
+#10 LAYOUT OVERLAP « Volume » over the touchable « Fermer le panneau » (99 x 18 dp)
+#10 LAYOUT OVERLAP « Normal » over the touchable « Fermer le panneau » (91 x 13 dp)
+#10 LAYOUT OVERLAP «   Changer le son » over the touchable « Fermer le panneau » (205 x 37 dp)
+#10 > touche 294 1202
+#10 DOIGT dans:simple_track_sheet «   Changer le son »
+#11 ROUTE dialogue:kit_sheet | MODE simple | EMPREINTE 88af4b85a8 | project=p-239d5f25 no tuto
+#11 SON Son : le morceau joue (partie « H »).
+#11 LAYOUT OVERLAP « Kit de batterie » over the touchable « Fermer le panneau » (129 x 89 dp)
+#11 LAYOUT OVERLAP « Touche un kit : il remplace les sons des 16 pads. Annuler le remet. » over the touchable « Fermer le panneau » (194 x 173 dp)
+#11 LAYOUT OVERLAP « Dans l'appli » over the touchable « Fermer le panneau » (145 x 37 dp)
+#11 LAYOUT OVERLAP « Studio » over the touchable « Fermer le panneau » (79 x 37 dp)
+#11 LAYOUT OVERLAP « Classique » over the touchable « Fermer le panneau » (122 x 37 dp)
+#11 LAYOUT OVERLAP « Trap (808) » over the touchable « Fermer le panneau » (68 x 75 dp)
+#11 LAYOUT OVERLAP « Drill (808) » over the touchable « Fermer le panneau » (124 x 37 dp)
+#11 LAYOUT OVERLAP « Drum & bass » over the touchable « Fermer le panneau » (92 x 75 dp)
+#11 LAYOUT OVERLAP « Packs téléchargés » over the touchable « Fermer le panneau » (229 x 37 dp)
+#11 LAYOUT OVERLAP « Acid techno » over the touchable « Fermer le panneau » (85 x 75 dp)
+#11 LAYOUT OVERLAP « Afro house » over the touchable « Fermer le panneau » (76 x 75 dp)
+#11 LAYOUT OVERLAP « Afrobeats » over the touchable « Fermer le panneau » (123 x 37 dp)
+#11 LAYOUT OVERLAP « Amapiano » over the touchable « Fermer le panneau » (124 x 37 dp)
+#11 > touche 460 269
+#11 DOIGT kit_sheet_close « Fermer »
+#12 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 582b5c9a91 | project=p-239d5f25 no tuto
+#12 SON Son : le morceau joue (partie « I »).
+#12 LAYOUT CUT « → » wider than its box (by 7.3 dp) + drawn past its parent's edge (across, 26 dp shown of 33)
+#12 > touche 294 900
+#12 DOIGT guide_open_melody « Ouvrir l'écran : Le son de la mélodie »
+#13 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE f8ed4a9c16 | project=p-239d5f25 no tuto
+#13 SON Son : le morceau joue (partie « I »).
+#13 LAYOUT OVERLAP « Son de : Lead » over the touchable « Fermer le panneau » (221 x 45 dp)
+#13 LAYOUT OVERLAP « Touche un son : il remplace celui de cette piste dans tout le morceau. » over the touchable « Fermer le panneau » (343 x 104 dp)
+#13 LAYOUT OVERLAP « Son court » over the touchable « Fermer le panneau » (133 x 42 dp)
+#13 LAYOUT OVERLAP « Son court » over the touchable « Fermer le panneau » (122 x 32 dp)
+#13 LAYOUT OVERLAP « Creux · court » over the touchable « Fermer le panneau » (157 x 32 dp)
+#13 LAYOUT OVERLAP « Son court futur » over the touchable « Fermer le panneau » (190 x 32 dp)
+#13 LAYOUT OVERLAP « Brillant · épais » over the touchable « Fermer le panneau » (173 x 32 dp)
+#13 LAYOUT OVERLAP « Arpège » over the touchable « Fermer le panneau » (92 x 32 dp)
+#13 LAYOUT OVERLAP « Cloche » over the touchable « Fermer le panneau » (89 x 32 dp)
+#13 LAYOUT OVERLAP « Doux · court » over the touchable « Fermer le panneau » (148 x 32 dp)
+#13 LAYOUT OVERLAP « Au hasard » over the touchable « Fermer le panneau » (86 x 75 dp)
+#13 LAYOUT OVERLAP « Garder ce son » over the touchable « Fermer le panneau » (125 x 75 dp)
+#13 LAYOUT OVERLAP « « Garder ce son » le range dans tes favoris, pour tous tes projets. » over the touchable « Fermer le panneau » (360 x 104 dp)
+#13 LAYOUT OVERLAP « INSTRUMENTS RÉELS » over the touchable « Fermer le panneau » (289 x 6 dp)
+#13 > touche 270 614
+#13 DOIGT synth_sounds_27 « Son court futur »
+#14 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE fa22adc01c | project=p-239d5f25 no tuto
+#14 SON Son : le morceau joue (partie « I »).
+#14 LAYOUT OVERLAP « Simple » over « Nouveau son : Pluck future » (13 x 40 dp)
+#14 LAYOUT OVERLAP « Simple » over « Annuler » (6 x 25 dp)
+#14 LAYOUT OVERLAP « cette partie » over « Annuler » (33 x 13 dp)
+#14 LAYOUT OVERLAP « 136 » over « Nouveau son : Pluck future » (27 x 14 dp)
+#14 LAYOUT OVERLAP « Montée 2 » over « Nouveau son : Pluck future » (115 x 13 dp)
+#14 LAYOUT OVERLAP « Simple » over the touchable « Fermer » (50 x 40 dp)
+#14 LAYOUT OVERLAP « cette partie » over the touchable « Fermer » (50 x 13 dp)
+#14 LAYOUT OVERLAP « 136 » over the touchable « Fermer » (54 x 18 dp)
+#14 LAYOUT OVERLAP « Montée 2 » over the touchable « Fermer » (120 x 17 dp)
+#14 LAYOUT OVERLAP « Nouveau son : Pluck future » over the touchable « Mode Simple. Toucher pour changer de mod » (23 x 49 dp)
+#14 LAYOUT OVERLAP « Nouveau son : Pluck future » over the touchable « Tempo : 136 battements par minute Change » (49 x 16 dp)
+#14 LAYOUT OVERLAP « Nouveau son : Pluck future » over the touchable « Jouer depuis une partie » (121 x 15 dp)
+#14 LAYOUT OVERLAP « Annuler » over the touchable « Mode Simple. Toucher pour changer de mod » (17 x 31 dp)
+#14 LAYOUT OVERLAP « Annuler » over the touchable « Jouer cette partie Jouer cette partie » (35 x 29 dp)
+#14 LAYOUT CONTRAST « Simple » 2.31:1 (needs 3.0:1, 14 sp)
+#14 LAYOUT CONTRAST « cette partie » 3.63:1 (needs 4.5:1, 5 sp)
+#14 LAYOUT CONTRAST « Annuler » 3.63:1 (needs 4.5:1, 14 sp)
+#14 LAYOUT LABEL « done_bar » touchable without text nor description
+#14 > touche 558 485
+#14 DOIGT guide_bar « Guide »
+#15 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 761450559b | project=p-239d5f25 no tuto
+#15 SON Son : le morceau joue (partie « I »).
+#15 LAYOUT CUT «  · Enregistre une mélodie » ellipsized (« … »)
+#15 > touche 414 1158
+#15 DOIGT tab_simple_Mix « Mix »
+#16 ROUTE tab_simple_Mix | MODE simple | EMPREINTE fc7541b451 | project=p-239d5f25 no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 > touche 443 873
+#16 DOIGT scroll_hint « ↓ La suite »
+#17 ROUTE tab_simple_Mix | MODE simple | EMPREINTE a7684e3b6b | project=p-239d5f25 no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 339 271
+#17 DOIGT rien (texte « Nappe »)
+#18 ROUTE tab_simple_Mix | MODE simple | EMPREINTE 97143a2f71 | project=p-239d5f25 no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 > touche 443 873
+#18 DOIGT scroll_hint « ↓ La suite »
+#19 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3dffc54f59 | project=p-239d5f25 no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 > touche 534 1049
+#19 DOIGT thumb_more « Plus de choix »
+#20 ROUTE plus | MODE simple | EMPREINTE 4a2d3ee917 | project=p-239d5f25 no tuto
+#20 SON Son : le morceau joue (partie « C »).
+#20 > touche 54 1158
+#20 DOIGT tab_simple_Morceau « Mon morceau »
+#21 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE a38f935263 | project=p-239d5f25 no tuto
+#21 SON Son : le morceau joue (partie « C »).
+#21 > touche 510 872
+#21 DOIGT simple_volume_inst:0
+#22 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE b4f618c87a | project=p-239d5f25 no tuto
+#22 SON Son : le morceau joue (partie « C »).
+#22 LAYOUT OVERLAP « Nappe » over the touchable « Fermer le panneau » (110 x 45 dp)
+#22 LAYOUT OVERLAP «   Renommer » over the touchable « Fermer le panneau » (151 x 37 dp)
+#22 LAYOUT OVERLAP «   Supprimer la piste (Annuler possible) » over the touchable « Fermer le panneau » (243 x 75 dp)
+#22 > touche 478 566
+#22 DOIGT dans:simple_track_sheet « Fermer »
+#23 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE e682f72dd9 | project=p-239d5f25 no tuto
+#23 SON Son : le morceau joue (partie « J »).
+#23 > touche 543 144
+#23 DOIGT help_labels_button « Étiqueter l'écran »
+#23 AIDE help_labels_button
+#24 ROUTE help_labels | MODE simple | EMPREINTE 7b9da15b88 | project=p-239d5f25 no tuto
+#24 SON Son : le morceau joue (partie « J »).
+#24 LAYOUT OVERLAP « Changer le son » over « Masquer les étiquettes » (106 x 24 dp)
+#24 LAYOUT OVERLAP « Changer le son » over « 🐞 Signaler un bug » (4 x 24 dp)
+#24 LAYOUT OVERLAP « Tempo » over « Fichier ou vidéo » (33 x 15 dp)
+#24 LAYOUT OVERLAP « Changer le son » over the touchable « Masquer les étiquettes » (138 x 35 dp)
+#24 LAYOUT OVERLAP « Changer le son » over the touchable « 🐞 Signaler un bug » (34 x 35 dp)
+#24 LAYOUT OVERLAP « Enregistrer » over the touchable « Écouter « Nappe » seul, en boucle Écoute » (69 x 18 dp)
+#24 LAYOUT OVERLAP « Jouer cette partie » over the touchable « Jouer depuis une partie » (29 x 5 dp)
+#24 LAYOUT OVERLAP « Tempo » over the touchable « Jouer depuis une partie » (76 x 8 dp)
+#24 LAYOUT OVERLAP « Jouer d'une partie » over the touchable « Replier » (49 x 32 dp)
+#24 LAYOUT OVERLAP « Changer le son » over the touchable « Replier » (85 x 15 dp)
+#24 LAYOUT OVERLAP « Changer le son » over the touchable « Jouer depuis une partie » (97 x 13 dp)
+#24 LAYOUT OVERLAP « Le Guide : où en est ton morceau » over the touchable « Changer le son de Batterie » (114 x 12 dp)
+#24 LAYOUT OVERLAP « Parties et pistes » over the touchable « Changer le son de Batterie » (87 x 5 dp)
+#24 LAYOUT OVERLAP « Parties et pistes » over the touchable « Écouter « Batterie » seul, en boucle Éco » (25 x 48 dp)
+#24 LAYOUT OVERLAP « Rythme » over the touchable « Arrêter Arrêter » (86 x 29 dp)
+#24 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Ouvrir le Guide replié » (129 x 7 dp)
+#24 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Annuler la dernière action » (60 x 47 dp)
+#24 LAYOUT OVERLAP « Jouer, enregistrer » over the touchable « Rétablir » (64 x 47 dp)
+#24 LAYOUT OVERLAP « Volumes » over the touchable « Écouter « Nappe » seul, en boucle Écoute » (100 x 18 dp)
+#24 LAYOUT OVERLAP « Fichier ou vidéo » over the touchable « Ouvrir le Guide replié » (98 x 7 dp)
+#24 LAYOUT OVERLAP « Fichier ou vidéo » over the touchable « Tempo : 136 battements par minute Change » (40 x 57 dp)
+#24 LAYOUT OVERLAP « Fichier ou vidéo » over the touchable « Plus de choix » (53 x 47 dp)
+#24 LAYOUT OVERLAP « Masquer les étiquettes » over the touchable « Changer le son de Nappe » (136 x 59 dp)
+#24 LAYOUT OVERLAP « 🐞 Signaler un bug » over the touchable « Changer le son de Nappe » (124 x 59 dp)
+#24 LAYOUT OVERLAP « Masquer les étiquettes » floats over the touchable « Nappe Changer le son Changer le son de N » (172 x 84 dp)
+#24 LAYOUT OVERLAP « 🐞 Signaler un bug » floats over the touchable « Nappe Changer le son Changer le son de N » (156 x 84 dp)
+#24 LAYOUT OVERLAP « Masquer les étiquettes » floats over the touchable « Écouter « Nappe » seul, en boucle Écoute » (111 x 5 dp)
+#24 LAYOUT OVERLAP « 🐞 Signaler un bug » floats over the touchable « Écouter « Nappe » seul, en boucle Écoute » (104 x 5 dp)
+#24 > touche 150 773
+#24 DOIGT help_labels_hide « Masquer les étiquettes »
+#24 AIDE help_labels_hide
+#25 ROUTE simple_tracks/tab_simple_Morceau | MODE simple | EMPREINTE 0dfa22ca46 | project=p-239d5f25 no tuto
+#25 SON Son : le morceau joue (partie « J »).
+#25 > touche 367 42
+#25 DOIGT top_mode « Mode Simple. Toucher pour changer de mod »
+#26 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 7392ee0c70 | project=p-239d5f25 no tuto
+#26 SON Son : le morceau joue (partie « J »).
+#26 LAYOUT CONTRAST « En ce moment » 3.69:1 (needs 4.5:1, 13 sp)
+#26 > touche 294 1051
+#26 DOIGT mode_card_pro « Pro »
+#27 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE dff9c26522 | project=p-239d5f25 no tuto
+#27 SON Son : le morceau joue (partie « J »).
+#27 LAYOUT CUT « Batterie » ellipsized (« … »)
+#27 LAYOUT TARGET « Son de Batterie Couper le son de Batterie activé » 40 x 17 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Écouter la piste Batterie seule désactivé » 40 x 17 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Son de Nappe Couper le son de Nappe activé » 40 x 17 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Écouter la piste Nappe seule désactivé » 40 x 17 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Son de Lead Couper le son de Lead activé » 40 x 17 dp (touch 48 x 48)
+#27 LAYOUT TARGET « Écouter la piste Lead seule désactivé » 40 x 17 dp (touch 48 x 48)
+#27 > touche 294 1158
+#27 DOIGT tab_Mix « Mix »
+#28 ROUTE console/tab_Mix | MODE pro | EMPREINTE 304683c1f9 | project=p-239d5f25 no tuto
+#28 SON Son : le morceau joue (partie « J »).
+#28 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#28 > touche 204 550
+#28 DOIGT strip_more_2 « Nappe »
+#29 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 8ddd6eb7f1 | project=p-239d5f25 no tuto
+#29 SON Son : le morceau joue (partie « J »).
+#29 LAYOUT CUT «  Courbes » lines dropped (more lines than room)
+#29 LAYOUT OVERLAP « Muet » over the touchable « Fermer le panneau » (65 x 37 dp)
+#29 LAYOUT OVERLAP « Solo » over the touchable « Fermer le panneau » (56 x 37 dp)
+#29 LAYOUT OVERLAP « +0,0 dB » over the touchable « Fermer le panneau » (97 x 31 dp)
+#29 LAYOUT OVERLAP « Place » over the touchable « Fermer le panneau » (73 x 42 dp)
+#29 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (13 x 29 dp)
+#29 LAYOUT OVERLAP « Centre » over the touchable « Fermer le panneau » (85 x 31 dp)
+#29 LAYOUT OVERLAP «  Ce qui bouge (1) » over the touchable « Fermer le panneau » (89 x 112 dp)
+#29 LAYOUT OVERLAP « Effets » over the touchable « Fermer le panneau » (73 x 37 dp)
+#29 LAYOUT OVERLAP « Effets en place : 5 sur 8 » over the touchable « Fermer le panneau » (298 x 37 dp)
+#29 LAYOUT OVERLAP « 1. Élargisseur » over the touchable « Fermer le panneau » (167 x 37 dp)
+#29 LAYOUT OVERLAP « Joue dans : » over the touchable « Fermer le panneau » (138 x 35 dp)
+#29 LAYOUT OVERLAP « Tout » over the touchable « Fermer le panneau » (57 x 37 dp)
+#29 LAYOUT OVERLAP « A · Intro » over the touchable « Fermer le panneau » (100 x 37 dp)
+#29 LAYOUT OVERLAP « 2. Filtre » over the touchable « Fermer le panneau » (95 x 37 dp)
+#29 LAYOUT OVERLAP « Joue dans : » over the touchable « Fermer le panneau » (138 x 29 dp)
+#29 LAYOUT OVERLAP « Tout » over the touchable « Fermer le panneau » (57 x 31 dp)
+#29 LAYOUT OVERLAP « A · Intro » over the touchable « Fermer le panneau » (100 x 31 dp)
+#29 > glisse 60 1150 60 200
+#29 DOIGT rien
+#30 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 3a3fcbd5bf | project=p-239d5f25 no tuto
+#30 SON Son : le morceau joue (partie « J »).
+#30 LAYOUT OVERLAP « Joue dans : » over the touchable « Fermer le panneau » (138 x 21 dp)
+#30 LAYOUT OVERLAP « Tout » over the touchable « Fermer le panneau » (57 x 22 dp)
+#30 LAYOUT OVERLAP « A · Intro » over the touchable « Fermer le panneau » (100 x 22 dp)
+#30 LAYOUT OVERLAP « 3. Écrêteur doux » over the touchable « Fermer le panneau » (210 x 37 dp)
+#30 LAYOUT OVERLAP « 4. Écho ping-pong » over the touchable « Fermer le panneau » (235 x 37 dp)
+#30 LAYOUT OVERLAP « 5. EQ paramétrique » over the touchable « Fermer le panneau » (244 x 37 dp)
+#30 LAYOUT OVERLAP « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » over the touchable « Fermer le panneau » (312 x 104 dp)
+#30 LAYOUT OVERLAP «   Ajouter un effet » over the touchable « Fermer le panneau » (212 x 37 dp)
+#30 > glisse 60 1150 60 200
+#30 DOIGT rien (texte « Un effet peut ne jouer que dans certaine »)
+#31 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4c2e88f69b | project=p-239d5f25 no tuto
+#31 SON Son : le morceau joue (partie « K »).
+#31 LAYOUT OVERLAP « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » over the touchable « Fermer le panneau » (312 x 70 dp)
+#31 LAYOUT OVERLAP « Réglé aussi sur ce son : » over the touchable « Fermer le panneau » (298 x 37 dp)
+#31 LAYOUT OVERLAP « Réverbe commune » over the touchable « Fermer le panneau » (231 x 37 dp)
+#31 LAYOUT OVERLAP « 40 % » over the touchable « Fermer le panneau » (66 x 31 dp)
+#31 LAYOUT OVERLAP « Ambiances toutes prêtes » over the touchable « Fermer le panneau » (316 x 37 dp)
+#31 LAYOUT OVERLAP « Pour : Nappe » over the touchable « Fermer le panneau » (164 x 37 dp)
+#31 LAYOUT OVERLAP « Favoris » over the touchable « Fermer le panneau » (92 x 37 dp)
+#31 LAYOUT OVERLAP « Style : » over the touchable « Fermer le panneau » (74 x 35 dp)
+#31 LAYOUT OVERLAP « Acide » over the touchable « Fermer le panneau » (72 x 37 dp)
+#31 LAYOUT OVERLAP « Techno » over the touchable « Fermer le panneau » (95 x 37 dp)
+#31 LAYOUT OVERLAP « DnB » over the touchable « Fermer le panneau » (17 x 37 dp)
+#31 LAYOUT OVERLAP « Large et vivant » over the touchable « Fermer le panneau » (188 x 37 dp)
+#31 LAYOUT OVERLAP « Espace » over the touchable « Fermer le panneau » (93 x 37 dp)
+#31 LAYOUT OVERLAP « Grande cathédrale » over the touchable « Fermer le panneau » (234 x 37 dp)
+#31 LAYOUT OVERLAP « Pompe EDM » over the touchable « Fermer le panneau » (154 x 37 dp)
+#31 LAYOUT OVERLAP « Sous l'eau » over the touchable « Fermer le panneau » (132 x 37 dp)
+#31 LAYOUT OVERLAP « Rêve » over the touchable « Fermer le panneau » (62 x 37 dp)
+#31 LAYOUT OVERLAP « Sans effet » over the touchable « Fermer le panneau » (128 x 37 dp)
+#31 LAYOUT OVERLAP « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » over the touchable « Fermer le panneau » (323 x 104 dp)
+#31 > appui-long 224 921
+#31 DOIGT fx_preset_cathedral « Grande cathédrale »
+#32 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4c2e88f69b | project=p-239d5f25 no tuto
+#32 SON Son : le morceau joue (partie « K »).
+#32 > touche 530 602
+#32 DOIGT help_Ambiance d'effets « Qu'est-ce que « Ambiance d'effets » ? »
+#32 AIDE help_Ambiance
+#33 ROUTE dialogue:« Ambiance d'effets » | MODE pro | EMPREINTE d0df36b486 | project=p-239d5f25 no tuto
+#33 SON Son : le morceau joue (partie « K »).
+#33 > touche 453 929
+#33 DOIGT #6330 « Compris »
+#34 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4c2e88f69b | project=p-239d5f25 no tuto
+#34 SON Son : le morceau joue (partie « K »).
+#34 > touche 224 921
+#34 DOIGT fx_preset_cathedral « Grande cathédrale »
+#35 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE ec1ba7bd24 | project=p-239d5f25 no tuto
+#35 SON Son : le morceau joue (partie « K »).
+#35 > touche 432 825
+#35 DOIGT fx_overwrite_ok « Remplacer »
+#36 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE cb3ed36b13 | project=p-239d5f25 no tuto
+#36 SON Son : le morceau joue (partie « K »).
+#36 LAYOUT CUT « ← Sombre » ellipsized (« … »)
+#36 LAYOUT OVERLAP « Large et vivant » over the touchable « Fermer le panneau » (188 x 7 dp)
+#36 LAYOUT OVERLAP « Espace » over the touchable « Fermer le panneau » (93 x 7 dp)
+#36 LAYOUT OVERLAP « Une immense réverbe : chaque note résonne longtemps. » over the touchable « Fermer le panneau » (276 x 104 dp)
+#36 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer le panneau » (303 x 104 dp)
+#36 LAYOUT OVERLAP « Pad XY, haut-bas : » over the touchable « Fermer le panneau » (221 x 35 dp)
+#36 LAYOUT OVERLAP « Saleté » over the touchable « Fermer le panneau » (79 x 37 dp)
+#36 LAYOUT OVERLAP « Mouvement » over the touchable « Fermer le panneau » (95 x 37 dp)
+#36 LAYOUT OVERLAP « ↑ Lointain » over the touchable « Fermer le panneau » (136 x 32 dp)
+#36 LAYOUT OVERLAP « ← Sombre » over the touchable « Fermer le panneau » (113 x 32 dp)
+#36 LAYOUT OVERLAP « ↓ Sec » over the touchable « Fermer le panneau » (78 x 32 dp)
+#36 LAYOUT OVERLAP « Brillant → » over the touchable « Fermer le panneau » (127 x 32 dp)
+#36 LAYOUT OVERLAP « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » over the touchable « Fermer le panneau » (356 x 6 dp)
+#36 LAYOUT CONTRAST « Large et vivant » 2.42:1 (needs 4.5:1, 14 sp)
+#36 LAYOUT CONTRAST « Espace » 1.61:1 (needs 4.5:1, 14 sp)
+#36 > touche 528 485
+#36 DOIGT fx_favourite
+#37 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1e87f438b2 | project=p-239d5f25 no tuto
+#37 SON Son : le morceau joue (partie « J »).
+#37 LAYOUT OVERLAP « ★ Grande cathédrale » over the touchable « Fermer le panneau » (269 x 37 dp)
+#37 > appui-long 95 359
+#37 DOIGT fx_preset_dream « Rêve »
+#38 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1e87f438b2 | project=p-239d5f25 no tuto
+#38 SON Son : le morceau joue (partie « J »).
+#38 > glisse 560 740 560 240
+#38 DOIGT rien
+#39 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE fca50b9950 | project=p-239d5f25 no tuto
+#39 SON Son : le morceau joue (partie « J »).
+#39 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer le panneau » (303 x 55 dp)
+#39 LAYOUT OVERLAP « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » over the touchable « Fermer le panneau » (356 x 104 dp)
+#39 LAYOUT OVERLAP « Couleur » over the touchable « Fermer le panneau » (85 x 46 dp)
+#39 LAYOUT OVERLAP « Neutre » over the touchable « Fermer le panneau » (63 x 28 dp)
+#39 LAYOUT OVERLAP « Saleté » over the touchable « Fermer le panneau » (71 x 48 dp)
+#39 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (13 x 28 dp)
+#39 LAYOUT OVERLAP « Mouvement » over the touchable « Fermer le panneau » (83 x 30 dp)
+#39 LAYOUT OVERLAP « 15 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#39 LAYOUT OVERLAP « Espace » over the touchable « Fermer le panneau » (84 x 48 dp)
+#39 LAYOUT OVERLAP « 95 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#39 LAYOUT OVERLAP « Réverbe et écho communs » over the touchable « Fermer le panneau » (339 x 37 dp)
+#39 LAYOUT OVERLAP « Envoi réverbe » over the touchable « Fermer le panneau » (169 x 34 dp)
+#39 LAYOUT OVERLAP « 0 % » over the touchable « Fermer le panneau » (49 x 31 dp)
+#39 > glisse 92 988 92 1060
+#39 DOIGT dans:macro_2_0 « Couleur »
+#40 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE eb6344a83e | project=p-239d5f25 no tuto
+#40 SON Son : le morceau joue (partie « J »).
+#40 LAYOUT CUT « Sombre 40 % » lines dropped (more lines than room)
+#40 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer le panneau » (303 x 17 dp)
+#40 LAYOUT OVERLAP « Sombre 40 % » over the touchable « Fermer le panneau » (83 x 28 dp)
+#40 LAYOUT OVERLAP « Envoi réverbe » over the touchable « Fermer le panneau » (169 x 37 dp)
+#40 > tape 92 932 2 150
+#40 DOIGT dans:macro_2_0 « Couleur »
+#41 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE fca50b9950 | project=p-239d5f25 no tuto
+#41 SON Son : le morceau joue (partie « J »).
+#41 > glisse 575 200 575 1200
+#41 DOIGT rien
+#42 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d347f3c3b4 | project=p-239d5f25 no tuto
+#42 SON Son : le morceau joue (partie « J »).
+#42 LAYOUT OVERLAP « Espace » over the touchable « Fermer le panneau » (90 x 37 dp)
+#42 LAYOUT OVERLAP « 95 % » over the touchable « Fermer le panneau » (66 x 31 dp)
+#42 LAYOUT OVERLAP « Pad XY, haut-bas : » over the touchable « Fermer le panneau » (221 x 20 dp)
+#42 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (13 x 17 dp)
+#42 > touche 434 475
+#42 DOIGT fx_category_favourites « Favoris »
+#43 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 2eb3f3aada | project=p-239d5f25 no tuto
+#43 SON Son : le morceau joue (partie « J »).
+#43 LAYOUT OVERLAP « ↑ Lointain » over the touchable « Fermer le panneau » (136 x 15 dp)
+#43 > glisse 450 475 100 475
+#43 DOIGT fx_category_favourites « Favoris »
+#44 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 361fead682 | project=p-239d5f25 no tuto
+#44 SON Son : le morceau joue (partie « D »).
+#44 LAYOUT OVERLAP « Ambiance » over the touchable « Fermer le panneau » (127 x 37 dp)
+#44 LAYOUT OVERLAP « Couleur » over the touchable « Fermer le panneau » (53 x 37 dp)
+#44 > touche 331 475
+#44 DOIGT fx_category_Ambiance « Ambiance »
+#45 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 58aa2abb8a | project=p-239d5f25 no tuto
+#45 SON Son : le morceau joue (partie « D »).
+#45 LAYOUT OVERLAP « Petite pièce » over the touchable « Fermer le panneau » (150 x 37 dp)
+#45 LAYOUT OVERLAP « Lointain » over the touchable « Fermer le panneau » (102 x 37 dp)
+#45 LAYOUT OVERLAP « Écho dub » over the touchable « Fermer le panneau » (119 x 37 dp)
+#45 LAYOUT OVERLAP « Dub profond » over the touchable « Fermer le panneau » (158 x 37 dp)
+#45 LAYOUT OVERLAP « Pluck ping-pong » over the touchable « Fermer le panneau » (209 x 37 dp)
+#45 LAYOUT OVERLAP « Voix claire » over the touchable « Fermer le panneau » (131 x 37 dp)
+#45 LAYOUT OVERLAP « Voix rap » over the touchable « Fermer le panneau » (103 x 37 dp)
+#45 LAYOUT OVERLAP « Une immense réverbe : chaque note résonne longtemps. » over the touchable « Fermer le panneau » (276 x 55 dp)
+#45 > touche 409 559
+#45 DOIGT fx_genre_techno « Techno »
+#46 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ee6b00bbc6 | project=p-239d5f25 no tuto
+#46 SON Son : le morceau joue (partie « D »).
+#46 LAYOUT OVERLAP « Croustillant » over the touchable « Fermer le panneau » (146 x 37 dp)
+#46 LAYOUT OVERLAP « Hachoir » over the touchable « Fermer le panneau » (99 x 37 dp)
+#46 LAYOUT OVERLAP « Pompe » over the touchable « Fermer le panneau » (88 x 37 dp)
+#46 LAYOUT OVERLAP « Punch » over the touchable « Fermer le panneau » (81 x 37 dp)
+#46 LAYOUT OVERLAP « Grondement » over the touchable « Fermer le panneau » (158 x 37 dp)
+#46 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer le panneau » (303 x 87 dp)
+#46 > touche 528 1057
+#46 DOIGT fx_favourite
+#47 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 03fb096dd2 | project=p-239d5f25 no tuto
+#47 SON Son : le morceau joue (partie « D »).
+#47 > glisse 575 200 575 1200
+#47 DOIGT fx_also_macro_2_2 « Mouvement »
+#48 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 1f72194e90 | project=p-239d5f25 no tuto
+#48 SON Son : le morceau joue (partie « D »).
+#48 LAYOUT OVERLAP «  Ce qui joue » over the touchable « Fermer le panneau » (89 x 75 dp)
+#48 LAYOUT OVERLAP « Effets en place : 1 sur 8 » over the touchable « Fermer le panneau » (292 x 37 dp)
+#48 LAYOUT OVERLAP « 1. Égaliseur » over the touchable « Fermer le panneau » (143 x 37 dp)
+#48 LAYOUT OVERLAP « « Grande cathédrale » règle aussi : » over the touchable « Fermer le panneau » (352 x 75 dp)
+#48 LAYOUT OVERLAP « Mouvement » over the touchable « Fermer le panneau » (145 x 37 dp)
+#48 LAYOUT OVERLAP « 15 % » over the touchable « Fermer le panneau » (66 x 31 dp)
+#48 > touche 478 112
+#48 DOIGT strip_sheet_close « Fermer »
+#49 ROUTE console/tab_Mix | MODE pro | EMPREINTE ab80f30a6c | project=p-239d5f25 no tuto
+#49 SON Son : le morceau joue (partie « D »).
+#49 > touche 324 550
+#49 DOIGT strip_more_5 « Lead »
+#50 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ddf8c76934 | project=p-239d5f25 no tuto
+#50 SON Son : le morceau joue (partie « D »).
+#50 LAYOUT OVERLAP « Lead » over the touchable « Fermer le panneau » (81 x 45 dp)
+#50 LAYOUT OVERLAP « Droite 12 % » over the touchable « Fermer le panneau » (148 x 31 dp)
+#50 LAYOUT OVERLAP «  Ce qui bouge (3) » over the touchable « Fermer le panneau » (89 x 112 dp)
+#50 LAYOUT OVERLAP « Effets en place : 6 sur 8 » over the touchable « Fermer le panneau » (298 x 37 dp)
+#50 LAYOUT OVERLAP « 1. Bitcrusher » over the touchable « Fermer le panneau » (157 x 37 dp)
+#50 LAYOUT OVERLAP « 2. Flanger » over the touchable « Fermer le panneau » (126 x 37 dp)
+#50 > glisse 60 1230 60 130
+#50 DOIGT rien
+#51 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 438af99ebf | project=p-239d5f25 no tuto
+#51 SON Son : le morceau joue (partie « D »).
+#51 LAYOUT OVERLAP « 6. Élargisseur » over the touchable « Fermer le panneau » (172 x 37 dp)
+#51 LAYOUT OVERLAP « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » over the touchable « Fermer le panneau » (312 x 53 dp)
+#51 > glisse 60 1230 60 330
+#51 DOIGT rien (texte « Un effet peut ne jouer que dans certaine »)
+#52 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ee9de50e1f | project=p-239d5f25 no tuto
+#52 SON Son : le morceau joue (partie « D »).
+#52 LAYOUT OVERLAP « 20 % » over the touchable « Fermer le panneau » (66 x 31 dp)
+#52 LAYOUT OVERLAP « Écho commun » over the touchable « Fermer le panneau » (174 x 37 dp)
+#52 LAYOUT OVERLAP « Pour : Lead » over the touchable « Fermer le panneau » (143 x 37 dp)
+#52 LAYOUT OVERLAP « Ambiance » over the touchable « Fermer le panneau » (15 x 37 dp)
+#52 LAYOUT OVERLAP « Dub profond » over the touchable « Fermer le panneau » (158 x 34 dp)
+#52 > touche 409 1099
+#52 DOIGT fx_genre_techno « Techno »
+#53 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 08a3dc09ff | project=p-239d5f25 no tuto
+#53 SON Son : le morceau joue (partie « D »).
+#53 LAYOUT OVERLAP « Hachoir » over the touchable « Fermer le panneau » (99 x 34 dp)
+#53 LAYOUT OVERLAP « Pompe » over the touchable « Fermer le panneau » (88 x 34 dp)
+#53 > touche 396 1183
+#53 DOIGT fx_preset_crunch « Croustillant »
+#54 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE c4f941147a | project=p-239d5f25 no tuto
+#54 SON Son : le morceau joue (partie « D »).
+#54 > touche 207 825
+#54 DOIGT fx_overwrite_cancel « Annuler »
+#55 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 08a3dc09ff | project=p-239d5f25 no tuto
+#55 SON Son : le morceau joue (partie « D »).
+#55 > touche 396 1183
+#55 DOIGT fx_preset_crunch « Croustillant »
+#56 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE c4f941147a | project=p-239d5f25 no tuto
+#56 SON Son : le morceau joue (partie « D »).
+#56 > touche 432 825
+#56 DOIGT fx_overwrite_ok « Remplacer »
+#57 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE a69cfe6446 | project=p-239d5f25 no tuto
+#57 SON Son : le morceau joue (partie « D »).
+#57 LAYOUT OVERLAP « Pad XY, haut-bas : » over the touchable « Fermer le panneau » (221 x 23 dp)
+#57 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (13 x 21 dp)
+#57 LAYOUT OVERLAP « 40 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#57 LAYOUT OVERLAP « 50 % » over the touchable « Fermer le panneau » (66 x 31 dp)
+#57 LAYOUT OVERLAP « Envoi écho » over the touchable « Fermer le panneau » (134 x 6 dp)
+#57 > glisse 227 872 227 790
+#57 DOIGT dans:macro_5_1 « Saleté »
+#58 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 838f362441 | project=p-239d5f25 no tuto
+#58 SON Son : le morceau joue (partie « H »).
+#58 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer le panneau » (303 x 12 dp)
+#58 LAYOUT OVERLAP « 63 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#58 > tape 227 924 2 150
+#58 DOIGT dans:macro_5_1 « Saleté »
+#59 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ff8f90ce47 | project=p-239d5f25 no tuto
+#59 SON Son : le morceau joue (partie « H »).
+#59 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer le panneau » (303 x 85 dp)
+#59 LAYOUT OVERLAP « Envoi réverbe » over the touchable « Fermer le panneau » (169 x 3 dp)
+#59 > glisse 227 1034 227 790
+#59 DOIGT dans:macro_5_1 « Saleté »
+#60 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 3ec2613f80 | project=p-239d5f25 no tuto
+#60 SON Son : le morceau joue (partie « H »).
+#60 LAYOUT OVERLAP « 77 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#60 > glisse 575 200 575 900
+#60 DOIGT rien
+#61 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 9498957ee9 | project=p-239d5f25 no tuto
+#61 SON Son : le morceau joue (partie « I »).
+#61 > touche 440 495
+#61 DOIGT fx_preset_none « Sans effet »
+#62 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 4567496c9d | project=p-239d5f25 no tuto
+#62 SON Son : le morceau joue (partie « I »).
+#62 > touche 432 825
+#62 DOIGT fx_overwrite_ok « Remplacer »
+#63 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 57a9c38f70 | project=p-239d5f25 no tuto
+#63 SON Son : le morceau joue (partie « I »).
+#63 LAYOUT OVERLAP « Le son tel quel : plus d'effets, macros au repos. » over the touchable « Fermer le panneau » (350 x 69 dp)
+#63 > touche 478 112
+#63 DOIGT strip_sheet_close « Fermer »
+#64 ROUTE console/tab_Mix | MODE pro | EMPREINTE f2eed5c213 | project=p-239d5f25 no tuto
+#64 SON Son : le morceau joue (partie « I »).
+#64 > touche 217 1049
+#64 DOIGT thumb_undo « Annuler la dernière action »
+#65 ROUTE console/tab_Mix | MODE pro | EMPREINTE 923b4dc82b | project=p-239d5f25 no tuto
+#65 SON Son : le morceau joue (partie « C »).
+#65 > touche 324 550
+#65 DOIGT strip_more_5 « Lead »
+#66 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 65081f8395 | project=p-239d5f25 no tuto
+#66 SON Son : le morceau joue (partie « C »).
+#66 LAYOUT OVERLAP « Effets en place : 0 sur 8 » over the touchable « Fermer le panneau » (299 x 37 dp)
+#66 LAYOUT OVERLAP « Saleté » over the touchable « Fermer le panneau » (76 x 37 dp)
+#66 LAYOUT OVERLAP « 77 % » over the touchable « Fermer le panneau » (66 x 31 dp)
+#66 > touche 478 112
+#66 DOIGT strip_sheet_close « Fermer »
+#67 ROUTE console/tab_Mix | MODE pro | EMPREINTE 91660fefae | project=p-239d5f25 no tuto
+#67 SON Son : le morceau joue (partie « C »).
+#67 > touche 546 823
+#67 DOIGT console_more_right « Voir les autres pistes »
+#68 ROUTE console/tab_Mix | MODE pro | EMPREINTE 59bd5427ad | project=p-239d5f25 no tuto
+#68 SON Son : le morceau joue (partie « C »).
+#68 > touche 264 550
+#68 DOIGT strip_more_6 « Souffle montant »
+#69 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE f4fd3f8134 | project=p-239d5f25 no tuto
+#69 SON Son : le morceau joue (partie « C »).
+#69 LAYOUT OVERLAP « Souffle montant » over the touchable « Fermer le panneau » (138 x 89 dp)
+#69 LAYOUT OVERLAP «  Ce qui bouge (2) » over the touchable « Fermer le panneau » (89 x 112 dp)
+#69 LAYOUT OVERLAP « Effets en place : 3 sur 8 » over the touchable « Fermer le panneau » (298 x 37 dp)
+#69 LAYOUT OVERLAP « 1. Filtre » over the touchable « Fermer le panneau » (90 x 37 dp)
+#69 LAYOUT OVERLAP « 2. Écrêteur doux » over the touchable « Fermer le panneau » (210 x 37 dp)
+#69 > glisse 60 1240 60 160
+#69 DOIGT rien
+#70 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE cbd017e81c | project=p-239d5f25 no tuto
+#70 SON Son : le morceau joue (partie « C »).
+#70 LAYOUT OVERLAP « 3. EQ paramétrique » over the touchable « Fermer le panneau » (244 x 37 dp)
+#70 LAYOUT OVERLAP « 25 % » over the touchable « Fermer le panneau » (66 x 31 dp)
+#70 LAYOUT OVERLAP « Pour : Souffle montant » over the touchable « Fermer le panneau » (285 x 37 dp)
+#70 LAYOUT OVERLAP « Favoris » over the touchable « Fermer le panneau » (4 x 37 dp)
+#70 LAYOUT OVERLAP « Lead qui crie » over the touchable « Fermer le panneau » (163 x 34 dp)
+#70 > glisse 60 1240 60 340
+#70 DOIGT fx_preset_scream_lead « Lead qui crie »
+#71 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 889b38aaf4 | project=p-239d5f25 no tuto
+#71 SON Son : le morceau joue (partie « C »).
+#71 LAYOUT OVERLAP « Pour : Souffle montant » over the touchable « Fermer le panneau » (285 x 8 dp)
+#71 LAYOUT OVERLAP « Favoris » over the touchable « Fermer le panneau » (4 x 8 dp)
+#71 LAYOUT OVERLAP « Lead qui crie » over the touchable « Fermer le panneau » (163 x 37 dp)
+#71 LAYOUT OVERLAP « Distorsion » over the touchable « Fermer le panneau » (129 x 37 dp)
+#71 > touche 190 439
+#71 DOIGT fx_preset_wide_alive « Large et vivant »
+#72 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 74ba5d56da | project=p-239d5f25 no tuto
+#72 SON Son : le morceau joue (partie « L »).
+#72 > touche 432 825
+#72 DOIGT fx_overwrite_ok « Remplacer »
+#73 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 37e2dd74ff | project=p-239d5f25 no tuto
+#73 SON Son : le morceau joue (partie « L »).
+#73 LAYOUT OVERLAP « Distorsion » over the touchable « Fermer le panneau » (129 x 23 dp)
+#73 LAYOUT OVERLAP « Lointain » over the touchable « Fermer le panneau » (102 x 23 dp)
+#73 LAYOUT OVERLAP « Il bouge de gauche à droite et s'épaissit : parfait pour une nappe ou des accords. » over the touchable « Fermer le panneau » (309 x 139 dp)
+#73 LAYOUT OVERLAP « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » over the touchable « Fermer le panneau » (356 x 15 dp)
+#73 > touche 481 839
+#73 DOIGT xy_axis_2 « Mouvement »
+#74 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 3da6e614f8 | project=p-239d5f25 no tuto
+#74 SON Son : le morceau joue (partie « L »).
+#74 LAYOUT CUT « Brillant → » ellipsized (« … »)
+#74 LAYOUT OVERLAP « ↑ Ondulant » over the touchable « Fermer le panneau » (151 x 32 dp)
+#74 LAYOUT OVERLAP « ← Sombre » over the touchable « Fermer le panneau » (90 x 32 dp)
+#74 LAYOUT OVERLAP « ↓ Immobile » over the touchable « Fermer le panneau » (150 x 32 dp)
+#74 LAYOUT OVERLAP « Brillant → » over the touchable « Fermer le panneau » (94 x 32 dp)
+#74 > glisse 294 1080 450 980
+#74 DOIGT rien
+#75 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e7c83b1535 | project=p-239d5f25 no tuto
+#75 SON Son : le morceau joue (partie « L »).
+#75 LAYOUT OVERLAP « Sans effet » over the touchable « Fermer le panneau » (128 x 13 dp)
+#75 LAYOUT OVERLAP « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » over the touchable « Fermer le panneau » (356 x 73 dp)
+#75 > glisse 294 1080 430 920
+#75 DOIGT rien
+#76 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 6ea536c79d | project=p-239d5f25 no tuto
+#76 SON Son : le morceau joue (partie « L »).
+#76 > glisse 575 560 575 180
+#76 DOIGT rien
+#77 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 0d82d94db0 | project=p-239d5f25 no tuto
+#77 SON Son : le morceau joue (partie « L »).
+#77 LAYOUT CUT « Brillant 50 % » lines dropped (more lines than room)
+#77 LAYOUT OVERLAP « Brillant 50 % » over the touchable « Fermer le panneau » (75 x 28 dp)
+#77 LAYOUT OVERLAP « 53 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#77 > glisse 200 600 356 500
+#77 DOIGT rien
+#78 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e0175cbcb2 | project=p-239d5f25 no tuto
+#78 SON Son : le morceau joue (partie « L »).
+#78 LAYOUT OVERLAP « Envoi écho » over the touchable « Fermer le panneau » (134 x 9 dp)
+#78 LAYOUT OVERLAP « 0 % » over the touchable « Fermer le panneau » (49 x 6 dp)
+#78 > glisse 150 500 350 500
+#78 DOIGT rien
+#79 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 46b583bfb1 | project=p-239d5f25 no tuto
+#79 SON Son : le morceau joue (partie « K »).
+#79 > glisse 430 464 200 380
+#79 DOIGT rien
+#80 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 26c1fc9b06 | project=p-239d5f25 no tuto
+#80 SON Son : le morceau joue (partie « K »).
+#80 LAYOUT CUT « Sombre 35 % » lines dropped (more lines than room)
+#80 LAYOUT OVERLAP « Sombre 35 % » over the touchable « Fermer le panneau » (83 x 28 dp)
+#80 LAYOUT OVERLAP « 92 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#80 > tape 300 480 2 150
+#80 DOIGT rien
+#81 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 56de043fc1 | project=p-239d5f25 no tuto
+#81 SON Son : le morceau joue (partie « K »).
+#81 LAYOUT OVERLAP « Pad XY, haut-bas : » over the touchable « Fermer le panneau » (221 x 19 dp)
+#81 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (13 x 16 dp)
+#81 > glisse 294 625 380 440
+#81 DOIGT rien
+#82 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e230a04cf1 | project=p-239d5f25 no tuto
+#82 SON Son : le morceau joue (partie « K »).
+#82 LAYOUT CUT « Brillant 32 % » lines dropped (more lines than room)
+#82 LAYOUT OVERLAP « Brillant 32 % » over the touchable « Fermer le panneau » (75 x 28 dp)
+#82 LAYOUT OVERLAP « 64 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#82 > glisse 575 760 575 1000
+#82 DOIGT rien
+#83 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 80227f8446 | project=p-239d5f25 no tuto
+#83 SON Son : le morceau joue (partie « K »).
+#83 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer le panneau » (303 x 90 dp)
+#83 LAYOUT OVERLAP « Réverbe et écho communs » over the touchable « Fermer le panneau » (339 x 10 dp)
+#83 > touche 396 392
+#83 DOIGT help_Pad XY « Qu'est-ce que « Pad XY » ? »
+#83 AIDE help_Pad
+#84 ROUTE dialogue:« Pad XY » | MODE pro | EMPREINTE 60856a82c9 | project=p-239d5f25 no tuto
+#84 SON Son : le morceau joue (partie « K »).
+#84 > touche 453 817
+#84 DOIGT #8795 « Compris »
+#85 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE ce2e8f2ae6 | project=p-239d5f25 no tuto
+#85 SON Son : le morceau joue (partie « L »).
+#85 > glisse 497 1095 497 1000
+#85 DOIGT dans:macro_6_3 « Espace »
+#86 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4cccef521a | project=p-239d5f25 no tuto
+#86 SON Son : le morceau joue (partie « L »).
+#86 LAYOUT OVERLAP « 28 % » over the touchable « Fermer le panneau » (30 x 28 dp)
+#86 > touche 478 139
+#86 DOIGT strip_sheet_close « Fermer »
+#87 ROUTE console/tab_Mix | MODE pro | EMPREINTE ddebc7fdcf | project=p-239d5f25 no tuto
+#87 SON Son : le morceau joue (partie « L »).
+#87 > touche 54 1158
+#87 DOIGT tab_Structure « Structure »
+#88 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 584b47641f | project=p-239d5f25 no tuto
+#88 SON Son : le morceau joue (partie « L »).
+#88 > touche 276 243
+#88 DOIGT structure_parts « Parties »
+#89 ROUTE session/tab_Structure | MODE pro | EMPREINTE b4847b6309 | project=p-239d5f25 no tuto
+#89 SON Son : le morceau joue (partie « L »).
+#89 LAYOUT CUT « Plan : Intro → Groove → Montée → Drop → Break → Montée → Drop → Intro → Fin » ellipsized (« … »)
+#89 > glisse 575 900 575 350
+#89 DOIGT rien
+#90 ROUTE session/tab_Structure | MODE pro | EMPREINTE d21ea52c0d | project=p-239d5f25 no tuto
+#90 SON Son : le morceau joue (partie « L »).
+#90 LAYOUT CUT « Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m  Sol m » ellipsized (« … »)
+#90 LAYOUT CUT « B · Groove, C · Drop, J · Drop 2, K · Drop 3, D · Break, L · Drop 4 » ellipsized (« … »)
+#90 LAYOUT CUT « Sol m  Sol m  Sol m  La♭  Sol m  Sol m  Sol m  La♭ » ellipsized (« … »)
+#90 > glisse 575 910 575 250
+#90 DOIGT rien
+#91 ROUTE session/tab_Structure | MODE pro | EMPREINTE 74a4d312b2 | project=p-239d5f25 no tuto
+#91 SON Son : le morceau joue (partie « L »).
+#91 > touche 200 789
+#91 DOIGT song_section_open_5 « B · Groove »
+#92 ROUTE session/tab_Structure | MODE pro | EMPREINTE fe9bca8987 | project=p-239d5f25 no tuto
+#92 SON Son : le morceau joue (partie « A »).
+#92 > touche 510 583
+#92 DOIGT part_menu_0
+#92 DIALOGUE 0.4 s
+#93 ROUTE dialogue:part_sheet | MODE pro | EMPREINTE a2e09a1611 | project=p-239d5f25 no tuto
+#93 SON Son : le morceau joue (partie « A »).
+#93 LAYOUT OVERLAP « Partie 1 · E · Intro 2 » over the touchable « Fermer le panneau » (185 x 89 dp)
+#93 LAYOUT OVERLAP « 8 mes. » over the touchable « Fermer le panneau » (83 x 31 dp)
+#93 LAYOUT OVERLAP « Variation » over the touchable « Fermer le panneau » (113 x 37 dp)
+#93 LAYOUT OVERLAP « Toutes les parties » over the touchable « Fermer le panneau » (126 x 73 dp)
+#93 LAYOUT OVERLAP « Fill à la fin » over the touchable « Fermer le panneau » (127 x 37 dp)
+#93 LAYOUT OVERLAP « Break après · 4 mes. » over the touchable « Fermer le panneau » (120 x 60 dp)
+#93 LAYOUT OVERLAP « Break après · 8 mes. » over the touchable « Fermer le panneau » (120 x 60 dp)
+#93 LAYOUT OVERLAP « Montée avant · 4 mes. » over the touchable « Fermer le panneau » (126 x 55 dp)
+#93 LAYOUT OVERLAP « Montée avant · 8 mes. » over the touchable « Fermer le panneau » (126 x 55 dp)
+#93 LAYOUT OVERLAP « Fondu d'entrée » over the touchable « Fermer le panneau » (106 x 75 dp)
+#93 LAYOUT OVERLAP « Fondu de sortie » over the touchable « Fermer le panneau » (118 x 75 dp)
+#93 LAYOUT OVERLAP « Ajouter une fin » over the touchable « Fermer le panneau » (93 x 75 dp)
+#93 LAYOUT OVERLAP « Ajouter un Couplet » over the touchable « Fermer le panneau » (127 x 72 dp)
+#93 LAYOUT OVERLAP « Énergie : 3 » over the touchable « Fermer le panneau » (133 x 37 dp)
+#93 LAYOUT OVERLAP « 1 · nappes » over the touchable « Fermer le panneau » (126 x 37 dp)
+#93 LAYOUT OVERLAP « 2 · + basse » over the touchable « Fermer le panneau » (138 x 37 dp)
+#93 > touche 156 603
+#93 DOIGT part_break_8 « Break après · 8 mes. »
+#93 DIALOGUE 0.4 s
+#94 ROUTE session/tab_Structure | MODE pro | EMPREINTE 9a5ccaa0aa | project=p-239d5f25 no tuto
+#94 SON Son : le morceau joue (partie « A »).
+#94 LAYOUT CUT « Fait : break de 8 mesures après E · Intro 2 » ellipsized (« … »)
+#94 LAYOUT OVERLAP « Techno industrielle » over « Fait : break de 8 mesures après E · Intro 2 » (156 x 21 dp)
+#94 LAYOUT OVERLAP « Pro » over « Annuler » (7 x 25 dp)
+#94 LAYOUT OVERLAP « 136 » over « Fait : break de 8 mesures après E · Intro 2 » (12 x 14 dp)
+#94 LAYOUT OVERLAP « Intro » over « Fait : break de 8 mesures après E · Intro 2 » (59 x 14 dp)
+#94 LAYOUT OVERLAP « Techno industrielle » over the touchable « Fermer » (158 x 21 dp)
+#94 LAYOUT OVERLAP « Pro » over the touchable « Fermer » (36 x 40 dp)
+#94 LAYOUT OVERLAP « Intro » over the touchable « Fermer » (59 x 18 dp)
+#94 LAYOUT OVERLAP « Fait : break de 8 mesures après E · Intro 2 » over the touchable « Mode Pro. Toucher pour changer de mode.  » (7 x 49 dp)
+#94 LAYOUT OVERLAP « Fait : break de 8 mesures après E · Intro 2 » over the touchable « Tempo : 136 BPM Changer le tempo » (20 x 16 dp)
+#94 LAYOUT OVERLAP « Fait : break de 8 mesures après E · Intro 2 » over the touchable « Jouer depuis une partie » (149 x 16 dp)
+#94 LAYOUT OVERLAP « Annuler » over the touchable « Mode Pro. Toucher pour changer de mode.  » (17 x 31 dp)
+#94 LAYOUT CONTRAST « Pro » 1.78:1 (needs 3.0:1, 14 sp)
+#94 > touche 294 375
+#94 DOIGT song_chords « Accords du morceau »
+#95 ROUTE dialogue:song_chords_sheet | MODE pro | EMPREINTE 36916fa57a | project=p-239d5f25 no tuto
+#95 SON Son : le morceau joue (partie « A »).
+#95 LAYOUT CUT « Appliquer à tout le morceau » lines dropped (more lines than room)
+#95 LAYOUT CUT « i–vii–VI–iv  ·  Sol m Fa m Mi♭ Do m » lines dropped (more lines than room)
+#95 LAYOUT CUT « VI–iv–i–vii  ·  Mi♭ Do m Sol m Fa m » lines dropped (more lines than room)
+#95 LAYOUT CUT « II–vii–i–i  ·  La♭ Fa m Sol m Sol m » lines dropped (more lines than room)
+#95 LAYOUT CUT « i–VI–III–vii  ·  Sol m Mi♭ Si♭ Fa m » lines dropped (more lines than room)
+#95 LAYOUT CUT « i–iv–vii–i  ·  Sol m Do m Fa m Sol m » lines dropped (more lines than room)
+#95 LAYOUT OVERLAP « Accords du morceau » over the touchable « Fermer le panneau » (344 x 45 dp)
+#95 LAYOUT OVERLAP « Tonalité : Sol phrygienne. Les pistes qui suivent changent avec les accords, dans toutes les parties. » over the touchable « Fermer le panneau » (337 x 149 dp)
+#95 LAYOUT OVERLAP « Appliquer à tout le morceau » over the touchable « Fermer le panneau » (145 x 75 dp)
+#95 LAYOUT OVERLAP « Touche une progression : tu l'entends tout de suite, sur tout le morceau, avant de l'appliquer. » over the touchable « Fermer le panneau » (332 x 139 dp)
+#95 LAYOUT OVERLAP « Progression pour tout le morceau » over the touchable « Fermer le panneau » (300 x 75 dp)
+#95 LAYOUT OVERLAP « i–vii–VI–iv  ·  Sol m Fa m Mi♭ Do m » over the touchable « Fermer le panneau » (299 x 37 dp)
+#95 LAYOUT OVERLAP « VI–iv–i–vii  ·  Mi♭ Do m Sol m Fa m » over the touchable « Fermer le panneau » (321 x 37 dp)
+#95 LAYOUT OVERLAP « II–vii–i–i  ·  La♭ Fa m Sol m Sol m » over the touchable « Fermer le panneau » (318 x 37 dp)
+#95 LAYOUT OVERLAP « i–VI–III–vii  ·  Sol m Mi♭ Si♭ Fa m » over the touchable « Fermer le panneau » (319 x 37 dp)
+#95 LAYOUT OVERLAP « i–iv–vii–i  ·  Sol m Do m Fa m Sol m » over the touchable « Fermer le panneau » (321 x 35 dp)
+#95 > touche 294 1092
+#95 DOIGT song_progression_Jazz « II–vii–i–i  ·  La♭ Fa m Sol m Sol m »
+#96 ROUTE dialogue:song_chords_sheet | MODE pro | EMPREINTE f96d916728 | project=p-239d5f25 no tuto
+#96 SON Son : le morceau joue (partie « A »).
+#96 LAYOUT OVERLAP « Annuler » over the touchable « Fermer le panneau » (100 x 37 dp)
+#96 LAYOUT OVERLAP « Tu écoutes les nouveaux accords. « Appliquer » les garde (une étape à annuler), « Annuler » remet ceux d'avant. » over the touchable « Fermer le panneau » (339 x 173 dp)
+#96 > touche 176 461
+#96 DOIGT song_chords_apply « Appliquer à tout le morceau »
+#97 ROUTE session/tab_Structure | MODE pro | EMPREINTE 702f66cae5 | project=p-239d5f25 no tuto
+#97 SON Son : le morceau joue (partie « A »).
+#97 LAYOUT CUT « Fait : accords du morceau La♭ Fa m Sol m Sol m » ellipsized (« … »)
+#97 LAYOUT OVERLAP « Techno industrielle » over « Fait : accords du morceau La♭ Fa m Sol m Sol m » (156 x 21 dp)
+#97 LAYOUT OVERLAP « 136 » over « Fait : accords du morceau La♭ Fa m Sol m Sol m » (12 x 14 dp)
+#97 LAYOUT OVERLAP « Intro » over « Fait : accords du morceau La♭ Fa m Sol m Sol m » (59 x 14 dp)
+#97 LAYOUT OVERLAP « Fait : accords du morceau La♭ Fa m Sol m Sol m » over the touchable « Mode Pro. Toucher pour changer de mode.  » (8 x 49 dp)
+#97 LAYOUT OVERLAP « Fait : accords du morceau La♭ Fa m Sol m Sol m » over the touchable « Tempo : 136 BPM Changer le tempo » (20 x 16 dp)
+#97 LAYOUT OVERLAP « Fait : accords du morceau La♭ Fa m Sol m Sol m » over the touchable « Jouer depuis une partie » (150 x 16 dp)
+#97 > fin
+#97 BENCH-VERDICT ok where=seat.fin
+#97 FIN : fin

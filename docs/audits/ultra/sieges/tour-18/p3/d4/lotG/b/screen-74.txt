@@ -1,0 +1,64 @@
+Écran 74 (1920x1200)
+icône (dossier ouvert) ✓ « मेरी पहली बीट (कॉपी) सेव हो गया » @ 702,42
+texte « प्रो » @ 1431,42
+icône ↶ @ 1503,42
+icône ↷ [désactivé] @ 1575,42
+icône ● @ 1647,42
+bouton ▶ « यह पार्ट » @ 1719,42
+bouton ▶ « गाना » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,126
+bouton « ? » @ 1875,126
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 60,217
+onglet (touches de piano) « साउंड्स » [sélectionné] @ 60,304
+onglet (curseurs) « मिक्स » @ 60,391
+onglet (neuf points) « Live » @ 60,478
+onglet ⋮ « और » @ 60,565
+onglet « ड्रम्स 16 पैड्स » @ 191,204
+onglet « Acid 303 एसिड लूप » @ 332,204
+onglet « वोकल्स माइक » @ 470,204
+onglet « Ma chanson préférée गाना » [sélectionné] @ 656,204
+bouton « सिंथ » @ 824,204
+bouton + «  ट्रैक » @ 939,204
+onglet « ऑडियो ट्रैक्स » @ 209,276
+onglet « रीमिक्स » [sélectionné] @ 354,276
+onglet « ट्यूनर » @ 489,276
+onglet « जनरेट करो » @ 624,276
+titre « गाना: Ma chanson préférée » @ 295,376
+bouton ▶ «  बजाओ » @ 810,390
+texte « इफ़ेक्ट्स » @ 941,390
+texte « 0:04 / 0:40 · शुरुआत » @ 262,405
+texte « वोकल्स » @ 522,465
+bouton (haut-parleur et ondes) [allumé, état « ऑन »] @ 894,465
+bouton (casque) [état « ऑफ़ »] @ 960,465
+bouton (haut-parleur barré) [état « ऑफ़ »] @ 894,525
+bouton (casque) [état « ऑफ़ »] @ 960,525
+texte « ड्रम्स » @ 522,525
+texte « बेस » @ 522,585
+bouton (haut-parleur barré) [état « ऑफ़ »] @ 894,585
+bouton (casque) [état « ऑफ़ »] @ 960,585
+texte « बाकी » @ 522,645
+bouton (haut-parleur barré) [état « ऑफ़ »] @ 894,645
+bouton (casque) [état « ऑफ़ »] @ 960,645
+texte « गाने में चुप: ड्रम्स, बेस, बाकी। सुनने के लिए स्पीकर छुओ। » @ 356,697
+bouton (barres de son) «  ट्रैक बोर्ड खोलो » @ 574,759
+icône − @ 879,843
+icône + @ 951,843
+texte « गाने के बार 3 से शुरू करो » @ 502,843
+titre « Ma chanson préférée » @ 1185,452
+icône (poubelle) @ 1842,465
+texte « 0:40 · 120 BPM · A माइनर » @ 1160,483
+texte « वर्कशॉप · 7 टुकड़े › » @ 1465,549
+bouton ▶ «  सुनो » @ 1128,633
+texte « हर ट्रैक को ऑन या ऑफ़ करो, बजते समय भी। » @ 1546,633
+bouton « ड्रम्स » [état « रुका हुआ »] @ 1152,723
+bouton « बेस » [état « रुका हुआ »] @ 1360,723
+bouton « बाकी » [état « रुका हुआ »] @ 1569,723
+bouton « वोकल्स » [état « रुका हुआ »] @ 1778,723
+bouton + «  एक गाना चुनो » @ 1020,930
+bouton ✂ «  गाना काटो » @ 1020,1017
+bouton (boussole) « गाइड  · एक मेलोडी जोड़ो 27 % » ⌃ [état « समेटा हुआ »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  नोट करो » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « प्रतिक्रिया मोड » @ 828,1170

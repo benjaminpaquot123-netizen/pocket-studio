@@ -1,0 +1,61 @@
+Écran 47 (1920x1200)
+icône (dossier ouvert) ✓ « मेरी पहली बीट सेव हो गया » @ 702,42
+texte « प्रो » @ 1431,42
+icône ↶ @ 1503,42
+icône ↷ [désactivé] @ 1575,42
+icône ● @ 1647,42
+bouton ▶ « यह पार्ट » @ 1719,42
+bouton ▶ « गाना » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,126
+icône « मुखड़ा बार 5/12 » ▾ @ 218,126
+bouton (flèches en boucle) « लूप » [état « ऑफ़ »] @ 1783,126
+bouton « ? » @ 1875,126
+onglet (ligne brisée et points) « स्ट्रक्चर » @ 60,217
+onglet (touches de piano) « साउंड्स » [sélectionné] @ 60,304
+onglet (curseurs) « मिक्स » @ 60,391
+onglet (neuf points) « Live » @ 60,478
+onglet ⋮ « और » @ 60,565
+onglet « ड्रम्स 16 पैड्स » @ 191,204
+onglet « Acid 303 एसिड लूप » @ 332,204
+onglet « वोकल्स माइक » @ 470,204
+onglet « Ma chanson préférée गाना » [sélectionné] @ 656,204
+bouton « सिंथ » @ 824,204
+bouton + «  ट्रैक » @ 939,204
+onglet « ऑडियो ट्रैक्स » @ 209,276
+onglet « रीमिक्स » [sélectionné] @ 354,276
+onglet « ट्यूनर » @ 489,276
+onglet « जनरेट करो » @ 624,276
+icône − @ 879,368
+icône + @ 951,368
+texte « एक बार पहले या बाद » @ 502,368
+icône − @ 879,452
+icône + @ 951,452
+texte « गाने के बार 3 से शुरू करो » @ 502,452
+bouton « 1 बार » [sélectionné] @ 272,536
+bouton « 2 बार » @ 375,536
+bouton « 4 बार » @ 480,536
+texte « पैड पर: » @ 189,536
+texte « → Pad » @ 819,620
+texte « → Live » @ 934,620
+texte « वोकल्स » @ 472,620
+curseur [état « 80% », à 80 %, poignée @ 818,782] @ 574,782
+texte « → Pad » [coupé] @ 819,859
+texte « → Live » [coupé] @ 934,859
+texte « ड्रम्स » @ 472,866
+titre « Ma chanson préférée » @ 1185,494
+icône (poubelle) @ 1842,507
+texte « 0:40 · 120 BPM · A माइनर » @ 1160,525
+bouton ▶ «  सुनो » @ 1128,591
+texte « हर ट्रैक को ऑन या ऑफ़ करो, बजते समय भी। » @ 1546,591
+bouton « ड्रम्स » [état « रुका हुआ »] @ 1152,681
+bouton « बेस » [état « रुका हुआ »] @ 1360,681
+bouton « बाकी » [état « रुका हुआ »] @ 1569,681
+bouton « वोकल्स » [état « रुका हुआ »] @ 1778,681
+bouton + «  एक गाना चुनो » @ 1020,930
+bouton ✂ «  गाना काटो » @ 1020,1017
+bouton (boussole) « गाइड  · एक मेलोडी जोड़ो 27 % » ⌃ [état « समेटा हुआ »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  नोट करो » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « प्रतिक्रिया मोड » @ 828,1170

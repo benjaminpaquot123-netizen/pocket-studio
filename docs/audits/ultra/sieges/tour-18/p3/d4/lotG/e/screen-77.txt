@@ -1,0 +1,56 @@
+Écran 77 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ▶ « cette partie » @ 563,42
+bouton « 84  Tempo » @ 75,114
+icône « Intro départ mesure 1/69 » ▾ @ 275,114
+bouton « ? » @ 571,114
+bouton « Accords du morceau A · Intro, H · Fin Fa  Fa  Fa  Sol m C · Refrain, B · Couplet, G · Refrain 2 Si♭  Fa  Ré m  Sol m  Si♭  Fa  Ré m  Sol m E · Couplet 2, F · Couplet 3 Si♭  Fa  Ré m  Sol m Touche pour changer les accords de tout le morceau. » [coupé] @ 308,271
+texte « A · Intro 8 mes.  ·  × 2  ·  mélange de pistes d'autres parties » @ 206,460
+icône ▶ @ 78,461
+icône − @ 334,461
+icône + @ 466,461
+icône ⋮ @ 538,461
+texte « × 2 » @ 400,460
+icône ▶ @ 78,565
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 272,565
+icône ⌄ @ 466,565
+icône ⋮ @ 538,565
+icône ▶ @ 78,661
+texte « B · Couplet 16 mes.  ·  Voir les bouts (3) » @ 272,661
+icône ⌄ @ 466,661
+icône ⋮ @ 538,661
+icône ▶ @ 78,757
+texte « C · Refrain 8 mes.  ·  Voir les bouts (3) » @ 272,757
+icône ⌄ @ 466,757
+icône ⋮ @ 538,757
+icône ▶ @ 78,853
+texte « B · Couplet 16 mes.  ·  Voir les bouts (3) » @ 272,853
+icône ⌄ @ 466,853
+icône ⋮ @ 538,853
+icône ▶ @ 78,949
+texte « C · Refrain 9 mes.  ·  Voir les bouts (4) » @ 272,949
+icône ⌄ @ 466,949
+icône ⋮ @ 538,949
+texte « H · Fin 4 mes.  ·  mélange de pistes d'autres parties » [coupé] @ 206,1025
+icône ▶ [coupé] @ 78,1029
+icône − [désactivé, coupé] @ 334,1035
+icône + [coupé] @ 466,1035
+icône ⋮ [coupé] @ 538,1035
+texte « × 1 » [coupé] @ 400,1044
+bouton (boussole) « Guide  · Écouter en mono 69 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ▶ « le morceau » @ 302,1155
+texte « 84 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » [sélectionné] @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

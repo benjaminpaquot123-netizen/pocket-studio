@@ -1,0 +1,14 @@
+Écran 6 (588x1278)
+texte « Fais-moi un morceau » @ 267,79
+icône ✕ @ 546,105
+texte « Étape 1 : choisis un style » @ 242,172
+texte « Ce morceau sera en mode Simple. » @ 173,276
+bouton « Changer » @ 446,276
+bouton ✓ « Hard techno Techno · 150 BPM La techno des soirées d'aujourd'hui, plus rapide et plus dure : un kick saturé suivi d'un grondement, et des sirènes de rave. Pour l'idée : Sara Landry & Alt8 – Heaven (2024) » [coupé] @ 294,459
+icône ▶ [coupé] @ 57,371
+bouton ✓ « Techno industrielle Techno · 136 BPM La techno la plus noire : des bruits de métal et de machines, comme une usine, sur un kick saturé qui gronde. Pour l'idée : I Hate Models – Daydream (2016) » @ 294,701
+icône ▶ @ 57,621
+bouton ✓ « Rétro techno Techno · 128 BPM Les raves belges et hollandaises de 1991 : un énorme synthé qui hurle (le « hoover ») tourne en boucle sur une 909 sèche. Pour l'idée : T99 – Anasthasia (1991) » @ 294,964
+icône ▶ @ 57,884
+bouton « Acidcore Techno · 185 BPM Le hardcore acide : la 303 en furie sur un kick de gabber saturé, à 185 BPM. Elle joue presque chaque pas, saute d'octave, et son filtre s'ouvre et se ferme tout au long du morceau. Pour l'idée : Confusion A – Out of World (1997) » [coupé] @ 294,1190
+icône ▶ @ 57,1147

@@ -1,0 +1,86 @@
+Écran 13 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ [désactivé] @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+bouton ● @ 1629,42
+bouton ■ « bu bölüm » @ 1710,42
+bouton ■ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+icône (flèches en boucle) « A döngüde ölçü 3/4 » [désactivé] @ 291,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead » ⋮ @ 913,201
+icône ♪ « Ses » @ 1085,202
+bouton « Efektler » @ 1240,202
+bouton + «  Kanal » @ 1431,202
+bouton « Klavye » [sélectionné] @ 202,289
+bouton « Notalar » @ 356,289
+icône (poubelle et traits) «  Temizle » @ 529,289
+bouton « 3 oktav » @ 702,289
+bouton « 1 oktav » @ 858,289
+bouton « Gam » [sélectionné] @ 995,289
+bouton « Akorlar » @ 1342,289
+bouton « Akor pad'leri » @ 1537,289
+icône − @ 1694,289
+icône + @ 1872,289
+texte « Oktav 3 » @ 1783,289
+texte « Ton » @ 155,352
+bouton « Do » [sélectionné] @ 175,415
+bouton « Do♯ » @ 279,415
+bouton « Re » @ 381,415
+bouton « Mi♭ » @ 478,415
+bouton « Mi » @ 575,415
+bouton « Fa » @ 666,415
+bouton « Fa♯ » @ 764,415
+bouton « Sol » @ 867,415
+bouton « La♭ » @ 968,415
+bouton « La » @ 1064,415
+bouton « Si♭ » @ 1156,415
+bouton « Si » @ 1245,415
+texte « Gam » @ 160,478
+bouton « Majör » @ 195,541
+bouton « Minör » [sélectionné] @ 332,541
+bouton « Dorian » @ 474,541
+bouton « Minör penta » @ 660,541
+bouton « Majör penta » @ 882,541
+bouton « Blues » @ 1060,541
+bouton « Frigyen » @ 1207,541
+bouton « Harmonik minör » @ 1425,541
+texte « Bend » @ 171,622
+curseur [état « 0,0 yarım ton », à 50 %, poignée @ 544,622] @ 544,622
+texte « Mod. » @ 917,622
+curseur [état « %0 », à 0 %, poignée @ 971,622] @ 1290,622
+bouton « Sustain » @ 1700,622
+bouton « Arpej » @ 1846,622
+texte « Kanalın sesi (tüm notaları için aynı) » @ 346,696
+bouton « Do 1 » @ 207,925
+bouton « Re 2 » @ 364,925
+bouton « Mi♭ 3 » @ 521,925
+bouton « Fa 4 » @ 678,925
+bouton « Sol 5 » @ 836,925
+bouton « La♭ 6 » @ 994,925
+bouton « Si♭ 7 » @ 1152,925
+bouton « Do 8 » @ 1310,925
+texte « Kayıt » @ 1492,873
+texte « A · ölçü 3/4 » @ 1533,913
+icône ↶ @ 1674,926
+bouton ■ «  Durdur » @ 1807,926
+texte « Kaydın: 5 nota » @ 1539,966
+texte « Melodini çalmak için 4 ölçün var, sonra baştan başlar. » @ 337,186
+texte « Anladım » @ 1840,204
+texte « Melodin artık 4 ölçü. » @ 141,222
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

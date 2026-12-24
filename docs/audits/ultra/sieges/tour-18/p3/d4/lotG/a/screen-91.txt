@@ -1,0 +1,81 @@
+Écran 91 (1920x1200)
+icône (dossier ouvert) ✓ « İlk ritmim » @ 651,42
+bouton « Pro » @ 1331,42
+bouton « A » ▾ @ 1409,42
+icône ↶ @ 1485,42
+icône ↷ [désactivé] @ 1557,42
+icône ● @ 1629,42
+bouton ▶ « bu bölüm » @ 1710,42
+bouton ▶ « şarkı » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 83,123
+bouton « ? » @ 1875,123
+onglet (ligne brisée et points) « Yapı » @ 60,216
+onglet (touches de piano) « Sesler » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,408
+onglet (neuf points) « Live » @ 60,504
+onglet ⋮ « Diğer » @ 60,600
+onglet « Davul 16 pad » @ 200,201
+onglet « Acid 303 Asit döngü » @ 372,201
+onglet « Vokal Mikrofon » @ 558,201
+onglet « Remix Ayrıştır » @ 723,201
+bouton « Kare lead Yumuşak kare » @ 916,201
+bouton « Bas Yuvarlak » ⋮ @ 1131,201
+icône ♪ « Ses » @ 1292,202
+bouton « Efektler » @ 1447,202
+bouton + «  Kanal » @ 1638,202
+texte « Döngü » [coupé] @ 196,256
+texte « − » [coupé] @ 288,263
+icône « 8 ölçü » ▾ [coupé] @ 393,262
+texte « + » [coupé] @ 498,263
+texte «   Nota » [coupé] @ 587,256
+bouton « 1/16 » [coupé] @ 684,259
+bouton « 1/8 » [coupé, sélectionné] @ 790,259
+bouton « 1/4 » [coupé] @ 891,259
+bouton « 1/2 » [coupé] @ 991,259
+texte «   Izgara » [coupé] @ 1089,256
+bouton « 1/8 » [coupé] @ 1188,259
+bouton « 1/16 » [coupé, sélectionné] @ 1294,259
+bouton « 1/16 t » [coupé] @ 1415,259
+bouton « 1/32 » [coupé] @ 1538,259
+texte « Tümü » @ 458,334
+texte « Hiçbiri » [désactivé] @ 580,334
+texte « ▲ ½ ton » [désactivé] @ 720,334
+texte « ▼ ½ ton » [désactivé] @ 872,334
+texte « ▲ oktav » [désactivé] @ 1024,334
+texte « ▼ oktav » [désactivé] @ 1176,334
+texte « ◀ » [désactivé] @ 1297,334
+texte « ▶ » [désactivé] @ 1387,334
+texte « Hiçbir şey seçilmedi » @ 277,334
+texte « Çoğalt » [désactivé] @ 220,409
+texte « Kopyala » [désactivé] @ 360,409
+texte « 6. ölçüye yapıştır » @ 570,409
+texte « Ritme oturt » [désactivé] @ 802,409
+texte « Legato (notaları bağla) » [désactivé] @ 1072,409
+texte « İnsansılaştır (zamanlamayı gevşet) » [désactivé] @ 1502,409
+texte « Sil » [désactivé] @ 1802,409
+texte « ölçü » @ 198,470
+bouton « 1 » @ 343,478
+bouton « 2 » @ 549,478
+bouton « 3 » @ 755,478
+bouton « 4 » @ 961,478
+bouton « 5 » @ 1167,478
+bouton « 6 » @ 1373,478
+bouton « 7 » @ 1579,478
+bouton « 8 » @ 1784,478
+texte « Mi » @ 198,541
+texte « Mi♭ » @ 198,601
+texte « Re » @ 198,661
+texte « Re♭ » @ 198,721
+texte « Do3 » @ 198,781
+texte « Si » @ 198,841
+texte « Si♭ » @ 198,901
+texte « La » @ 198,961
+texte « La♭ » @ 198,1021
+texte « Sol » @ 198,1081
+texte « Sol♭ » [coupé] @ 198,1125
+dessin « Nota ızgarası: 8 nota » [coupé] @ 1062,825
+texte « ●  REC » @ 1692,1170
+texte « ✎  Not al » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Geri bildirim modu » @ 828,1170

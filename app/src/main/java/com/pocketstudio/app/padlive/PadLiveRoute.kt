@@ -19,6 +19,8 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.live.HideSystemBars
 import com.pocketstudio.app.live.RecordButton
 import com.pocketstudio.app.rhythm.RhythmViewModel
+import com.pocketstudio.app.rhythm.playSongFrom
+import com.pocketstudio.app.rhythm.toggleTransport
 import com.pocketstudio.app.ui.LiveStateHost
 import com.pocketstudio.app.ui.TempoActions
 import com.pocketstudio.app.ui.TempoSheet
@@ -106,6 +108,10 @@ fun PadLiveRoute(
     val actions = liveActionsOf(vm, back = close, openEffects = openEffects)
     var tempoOpen by rememberSaveable { mutableStateOf(false) }
     val p = live.project
+    // T18-01, V2-136: the last take of this project, offered again once Pad Live was left and opened again.
+    val keptPerf = androidx.lifecycle.viewmodel.compose.viewModel<KeptPerf>()
+    val perf = keptPerf.follow(vm.projectId, live.take, p.song)
+    val perfAgain = perf != null && live.take !is com.pocketstudio.app.live.TakeUi.Done
     val ui = PadLiveUi(
         pads = p.live, states = states, page = p.padLive.shownPage,
         pack = shownPack(p),
@@ -124,6 +130,9 @@ fun PadLiveRoute(
         challengeStars = p.padLive.stars,
         takeDone = live.take is com.pocketstudio.app.live.TakeUi.Done,
         perfSeconds = perfSeconds(p),
+        perfAgain = perfAgain,
+        // The take's own parts: the song may hold other ones before it.
+        takeSeconds = if (perf == null) 0 else perfSeconds(p.copy(song = p.song.drop(perf.firstPart).take(perf.parts))),
         reserved = reservedPages(p),
     )
     Box(
@@ -189,8 +198,16 @@ fun PadLiveRoute(
                         pick = { level -> vm.padLive.challenge.open(level) },
                     ),
                     share = { perfOpen = true },
-                    listenTake = vm::listenPerformance,
-                    dismissTake = vm::dismissPerformance,
+                    listenTake = {
+                        if (perfAgain && perf != null) {
+                            if (vm.transport.value.playing) vm.toggleTransport()
+                            vm.playSongFrom(perf.firstPart.coerceIn(0, (p.song.size - 1).coerceAtLeast(0)))
+                        } else vm.listenPerformance()
+                    },
+                    dismissTake = {
+                        keptPerf.forget(vm.projectId)
+                        vm.dismissPerformance()
+                    },
                 ),
                 clockOf = live.clockOf,
                 record = { RecordButton(live.take) { vm.padLive.record(actions.record) } },

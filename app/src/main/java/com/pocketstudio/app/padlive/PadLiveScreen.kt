@@ -134,6 +134,10 @@ class PadLiveUi(
     /** Lot B3: a Live take (● REC) just kept: « Perf gardée » with Écouter and Partager; its song lasts [perfSeconds]. */
     val takeDone: Boolean = false,
     val perfSeconds: Int = 0,
+    /** T18-01, V2-136: that take again, Pad Live left and opened again since. */
+    val perfAgain: Boolean = false,
+    /** T18-01: how long that take itself lasts (the song may hold other parts before it). */
+    val takeSeconds: Int = perfSeconds,
     /** T17-87: pages with no sound yet that fill themselves as soon as they are shown ([reservedPages]). */
     val reserved: Set<Int> = emptySet(),
 )
@@ -273,7 +277,8 @@ fun PadLiveScreen(
     }
     // Kept through « Gros pads »: the kept take's line, gone from over the effects, does not come back with them.
     var perfCovered by remember { mutableStateOf(false) }
-    LaunchedEffect(ui.takeDone) { if (!ui.takeDone) perfCovered = false }
+    val perfThere = ui.takeDone || ui.perfAgain
+    LaunchedEffect(perfThere) { if (!perfThere) perfCovered = false }
     if (party) {
         androidx.activity.compose.BackHandler { party = false }
         PartyScreen(ui, actions, clockOf, levels, readLevels, leave = { party = false }, still = still, record = record)
@@ -348,7 +353,7 @@ fun PadLiveScreen(
             if (ui.takeDone && offerShown) if (perfSeen) perfCovered = true else packUndo.withdraw()
             perfSeen = ui.takeDone
         }
-        val perfLine = ui.takeDone && !perfCovered
+        val perfLine = perfThere && !perfCovered
         val played = Triple(ui.states, ui.playing, ui.page)
         var heldAt by remember { mutableStateOf<Triple<List<Int>, Boolean, Int>?>(null) }
         LaunchedEffect(offerShown, played) { if (offerShown) heldAt = played else if (heldAt != played) heldAt = null }
@@ -1502,7 +1507,7 @@ private fun PerfLine(ui: PadLiveUi, actions: PadLiveActions, said: String?, said
         } else {
             // Audit ultra round 1, n° 10: « Performan… » was cut (pt-BR, 360 dp): two lines that get smaller before any cut.
             com.pocketstudio.ui.FitText(
-                tr("Perf gardée · %s", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), Modifier.weight(1.35f).testTag("padlive_perf_text"),
+                tr("Perf gardée · %s", "%d:%02d".format(ui.takeSeconds / 60, ui.takeSeconds % 60)), Modifier.weight(1.35f).testTag("padlive_perf_text"),
                 MaterialTheme.typography.bodyMedium, color = Neon.Acid, fontWeight = FontWeight.Bold, maxLines = 2,
             )
             // LP-55: drawn as buttons (words alone did not look like something to touch).
@@ -1560,6 +1565,28 @@ internal suspend fun riserLoop(riserMs: Long, onLeft: (Float) -> Unit) {
             left = (1f - (t - start).toFloat() / 1e6f / riserMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
             onLeft(left)
         }
+    }
+}
+
+/** T18-01, V2-136: each project's last take, as long as the song is the one it wrote and ✕ was not touched. */
+internal class KeptPerf : androidx.lifecycle.ViewModel() {
+    private class Kept(val done: com.pocketstudio.app.live.TakeUi.Done, val song: List<com.pocketstudio.model.SongPart>)
+    private val kept = HashMap<String, Kept>()
+    private var closed: com.pocketstudio.app.live.TakeUi.Done? = null
+
+    /** The take to offer in [project], from the one shown now ([take]) and its [song]; null: none, or another one under way. */
+    fun follow(project: String, take: com.pocketstudio.app.live.TakeUi, song: List<com.pocketstudio.model.SongPart>): com.pocketstudio.app.live.TakeUi.Done? {
+        if (take is com.pocketstudio.app.live.TakeUi.Done) {
+            if (take !== closed) kept[project] = Kept(take, song)
+            return take
+        }
+        if (take !is com.pocketstudio.app.live.TakeUi.Ready || kept[project]?.song != song) kept.remove(project)
+        return kept[project]?.done
+    }
+
+    /** ✕: not offered again. */
+    fun forget(project: String) {
+        closed = kept.remove(project)?.done
     }
 }
 

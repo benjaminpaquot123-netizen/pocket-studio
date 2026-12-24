@@ -169,6 +169,9 @@ class T1801PerfBarTest {
         compose.onNodeWithTag("padlive_perf_listen").performClick()
         settle()
         assertTrue("« Écouter » plays nothing", vm.transport.value.playing)
+        // Stopped before the engine's stand-in goes.
+        compose.runOnIdle { vm.togglePlay() }
+        settle()
     }
 
     @Test

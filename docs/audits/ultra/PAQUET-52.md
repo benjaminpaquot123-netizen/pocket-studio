@@ -9,7 +9,9 @@ Base : intégration `62be7f230ea6d93657cd514283a9e3b99fe7f1fd`. Branche `eq/paqu
 - `eq/c18t-rvm`, dans l'atelier de TRAIN-A seulement (**pas poussé**) : `e1ec8245cd` y fusionne l'intégration (conflits de
   `remix/StemBoardRouter.kt` et `rhythm/KitAndPadSheets.kt` résolus), puis `db1650692d` rend 10 formes plurielles (arabe, polonais) et
   purge 3 phrases orphelines dans les 14 langues.
-- Relecture neuve de `e1ec8245cd` : 0 bloquant, 2 graves de traduction, réparés par `db1650692d`, **pas encore relu**.
+- Relecture neuve de `e1ec8245cd` : 0 bloquant, 2 graves de traduction, réparés par `db1650692d`. Puis relecture neuve de
+  `db1650692d` et `1505100174` (KNOWN_SKIPS, « fichiers: ») : 0 bloquant, 0 grave, 1 mineur ancien (`shards.py` ne vérifie pas le nombre
+  de sauts, seulement le nom de la classe). Lecture seule : aucun test lancé par le relecteur.
 - Tests ciblés sur `e1ec8245cd` : 216 joués, 1 rouge (`CountWordsTest#everyCountHasItsFormsInEveryLanguage`). Sur `db1650692d` :
   CountWordsTest, C18t03EnvoisTest, I18nCatalogTest verts ; `purge-orphans.py --check` : 0.
 - Les neuf têtes fusionnent sans conflit avec `e1ec8245cd` (essai une par une, pas toutes ensemble).
@@ -32,8 +34,8 @@ têtes et base2 en portent de 25 à 31. Les textes sont ceux des lots d'origine 
 Le remède du paquet 50 (le voisin absorbe la tête) demande d'écrire et de pousser 57a, 74, 24, n12 et les têtes sœurs : le script lit
 `origin/` d'abord. TRAIN-A n'a le droit de pousser que `eq/paquet-52`. Et ce remède ne règle pas le point a.
 
-**c. À réparer par TRAIN-A, quelle que soit la suite :** siège `C18t57aTutoKitQueueTest` absent de KNOWN_SKIPS ; ligne « fichiers: » du
-rapport de rvm incomplète ; balayage du tuto à jouer puis à écrire (« controle: »).
+**c. Réparé dans `1505100174` (local), pré-vol pas rejoué depuis :** siège `C18t57aTutoKitQueueTest` dans KNOWN_SKIPS, ligne « fichiers: »
+du rapport complète. Le balayage du tuto (« controle: ») attend la tête assemblée : joué avant, il serait à refaire.
 
 ## 3. Décision demandée au chef
 - **1 (recommandée) : assembler les neuf têtes à la main sur `eq/paquet-52`**, hors portail, par ordre écrit du chef. En échange : relecture
@@ -43,4 +45,10 @@ rapport de rvm incomplète ; balayage du tuto à jouer puis à écrire (« contr
   empilé : la garde change, avec son test.
 
 ## 4. Pas fait
-Étapes 2 à 5 de la fiche. Dette du juge : 121 écarts, aucun payé.
+Étapes 2, 4 et 5 de la fiche.
+
+## 5. Dette du juge (étape 3, en cours)
+121 écarts, aucun payé à ce jour. Le juge accepte un rejeu : test rouge sur le parent du vert, vert sur le vert ; il solde alors le vert et
+son rouge ensemble. Neuf paires y ont droit et se rejouent : `edfa29f`, `3baeff0`, `99f4dd1`, `1e5601c`, `3da48ea`, `b5ef059`, `4129de4`,
+`14e9358`, `8ca9ad5`. Pas ce chemin pour `a9fe88c` (il efface un fichier de test), ni pour `98a35d6` et `b324ab1` (tests du moteur, que
+le juge ne lit pas dans `rouges-constates/`).

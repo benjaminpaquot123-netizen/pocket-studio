@@ -114,4 +114,45 @@ class C18t91aMidiImportTest {
     /** A drum note without a pad before the music does not hold an empty bar in front. */
     @Test fun aCountInWithoutAPadDoesNotLeaveAnEmptyBarFirst() =
         assertEquals(listOf(0), import(hit(0, 33), hit(16 * step)).kick())
+
+    // Files of other programs, played by hand or with ornaments (fresh review of the lot).
+
+    private val eighths = (0 until 8).map { hit(it * 2 * step, 42) }.toTypedArray()
+    private fun Project.snare() = drums.lanes[2].hits.keys.sorted()
+
+    /** A grace note just before each snare of a beat in eighths is no swing: it adds no hit a sixteenth before. */
+    @Test fun aFlamInABeatInEighthsAddsNoHitBefore() =
+        assertEquals(listOf(4, 12), import(*eighths, hit(88, 38), hit(96, 38), hit(280, 38), hit(288, 38)).snare())
+
+    /** A snare played seven ticks early in a beat in eighths stays on its beat. */
+    @Test fun aSnarePlayedEarlyInABeatInEighthsStaysOnItsBeat() =
+        assertEquals(listOf(4, 12), import(*eighths, hit(89, 38), hit(281, 38)).snare())
+
+    /** A small roll into a beat, its last and main hit a hair early: that hit stays, on the beat. */
+    @Test fun theMainHitAfterARollPlayedByHandStays() =
+        assertEquals(listOf(3, 4, 12), import(*eighths, hit(72, 38), hit(83, 38), hit(95, 38), hit(288, 38)).snare())
+
+    /** The last chord held up to a beat past the bars does not double the loop, nor silence the drums half the time. */
+    @Test fun theTailOfTheLastNoteDoesNotDoubleTheLoop() {
+        for (tail in listOf(8, 4 * step)) {
+            val p = import(hit(0), hit(60 * step), MidiNote(0, 60, 0, step, 100), MidiNote(0, 62, 48 * step, 16 * step + tail, 100))
+            assertEquals("tail of $tail", listOf(64, 64), listOf(p.synthNotes.steps, p.drums.steps))
+        }
+    }
+
+    /** A last note held for bars more keeps them. */
+    @Test fun controlALongLastNoteKeepsItsBars() =
+        assertEquals(32, import(MidiNote(0, 60, 0, 32 * step, 100)).synthNotes.steps)
+
+    /** A channel no track is left for does not lengthen the loop of those taken. */
+    @Test fun aChannelLeftOutDoesNotLengthenTheLoop() {
+        val full = generateSequence(Project()) { it.addTrack("x") }.last()
+        val p = import(MidiNote(0, 60, 0, step, 100), MidiNote(1, 62, 3 * 16 * step, step, 100), into = full)
+        assertEquals(16, p.synthNotes.steps)
+    }
+
+    /** The swing written in the file leaves the notes heard as they were. */
+    @Test fun theSwingIsReadFromTheFileItself() {
+        assertEquals(listOf(0, 90, 192), MidiFile.read(MidiFile.export(Project(swing = 0.75, drums = DrumPattern().toggle(0, 0).toggle(0, 3).toggle(0, 8)), song = false)).notes.map { it.start })
+    }
 }

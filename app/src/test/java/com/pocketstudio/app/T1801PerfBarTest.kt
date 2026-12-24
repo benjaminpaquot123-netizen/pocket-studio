@@ -2,7 +2,9 @@ package com.pocketstudio.app
 
 import android.app.Application
 import android.os.Looper
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -10,13 +12,17 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.live.TakeUi
 import com.pocketstudio.app.padlive.PackMaker
 import com.pocketstudio.app.padlive.PadLiveRoute
 import com.pocketstudio.app.projects.CurrentProject
 import com.pocketstudio.model.ProjectStore
+import com.pocketstudio.app.rhythm.ClosingSaves
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.CommandSink
 import com.pocketstudio.engine.ExportResult
@@ -71,25 +77,61 @@ class T1801PerfBarTest {
 
     private val sink = Sink()
 
-    private fun shown(): RhythmViewModel {
-        NativeEngine.sink = sink
-        val id = "t1801-" + System.nanoTime()
+    /** The app's page on one project: its models go with it when another one opens (AppRoot clears the activity's store). */
+    private inner class Page(val id: String) : ViewModelStoreOwner {
+        override val viewModelStore = ViewModelStore()
+        val vm = RhythmViewModel(app).also {
+            it.livePadsSoundingForTest = emptySet()
+            it.padLive.makerForTest = PackMaker { _, _, _ -> emptyList() }
+            viewModelStore.put("rhythm", it)
+        }
+    }
+
+    private var page by mutableStateOf<Page?>(null)
+
+    private fun project(): String = ("t1801-" + System.nanoTime()).also { id ->
         val n = PadLive.newProject()
         ProjectStore(File(app.filesDir, "projects")).save(id, n.copy(tempoBpm = 120.0, live = n.live.withAt(0, LiveClip("a.wav", "Boucle", 4)).withAt(8, LiveClip("b.wav", "Coup", 1, oneShot = true))).sanitized())
+    }
+
+    private fun show(id: String): RhythmViewModel {
         CurrentProject.set(app, id)
-        val vm = RhythmViewModel(app)
-        vm.livePadsSoundingForTest = emptySet()
-        vm.padLive.makerForTest = PackMaker { _, _, _ -> emptyList() }
+        val next = Page(id)
+        compose.runOnIdle { page = next }
+        settle()
+        return next.vm
+    }
+
+    private fun shown(): RhythmViewModel {
+        NativeEngine.sink = sink
         compose.setContent {
-            PocketStudioTheme {
-                if (open) PadLiveRoute(
-                    vm, LocalLifecycleOwner.current, close = {}, browse = {}, openLive = {}, openEffects = {},
-                    fete = { emptyMap() }, welcome = false, welcomed = {},
-                )
+            val p = page
+            if (p != null) key(p) {
+                CompositionLocalProvider(LocalViewModelStoreOwner provides p) {
+                    PocketStudioTheme {
+                        if (open) PadLiveRoute(
+                            p.vm, LocalLifecycleOwner.current, close = {}, browse = {}, openLive = {}, openEffects = {},
+                            fete = { emptyMap() }, welcome = false, welcomed = {},
+                        )
+                    }
+                }
             }
         }
-        compose.waitForIdle()
-        return vm
+        return show(project())
+    }
+
+    /** Another project opened from Pad Live, as AppRoot does it: left, saved, its models cleared. */
+    private fun openProject(id: String): RhythmViewModel {
+        val old = page!!
+        compose.runOnIdle {
+            old.vm.padLive.played.endForCut()
+            old.vm.leaveLiveEndingTake()
+            page = null
+        }
+        settle()
+        compose.runOnIdle { old.viewModelStore.clear() }
+        ClosingSaves.awaitIdleBlocking(10_000)
+        return show(id)
     }
 
     @After
@@ -188,5 +230,54 @@ class T1801PerfBarTest {
         settle()
         leave(vm)
         assertTrue("undone, it is offered again", !there("padlive_perf_listen"))
+    }
+
+    @Test
+    fun closedOncePadLiveIsOpenedAgainItGoesAtOnce() {
+        val vm = shown()
+        perf(vm, 16, 60)
+        compose.runOnIdle { if (vm.transport.value.playing) vm.togglePlay() }
+        leave(vm)
+        assertTrue(there("padlive_perf_close"))
+        compose.onNodeWithTag("padlive_perf_close").performClick()
+        settle()
+        assertTrue("✕ leaves the line there", !there("padlive_perf_listen"))
+        leave(vm)
+        assertTrue("closed with ✕, it is back", !there("padlive_perf_listen"))
+    }
+
+    @Test
+    fun theLastPerfCanBeHeardAgainAfterAnotherProject() {
+        val vm = shown()
+        val first = page!!.id
+        perf(vm, 16, 60)
+        val said = said()
+        openProject(project())
+        assertTrue("the perf of one project is offered in another", !there("padlive_perf_listen"))
+        openProject(first)
+        assertTrue("« Perf gardée » is gone", there("padlive_perf_listen"))
+        assertEquals(said, said())
+    }
+
+    @Test
+    fun aPerfEndedByLeavingCanBeHeardAgain() {
+        val vm = shown()
+        compose.runOnIdle {
+            if (!vm.transport.value.playing) vm.togglePlay()
+            sink.step = 8
+            vm.padLive.record { vm.togglePerformance() }
+            sink.step = 16
+            sink.mark = 16
+            vm.tickPerformance()
+            sink.step = 20
+            vm.toggleLive(8)
+            sink.step = 60
+        }
+        settle()
+        assertTrue("not recording: ${vm.take.value}", vm.take.value is TakeUi.Recording)
+        val before = vm.project.value.song
+        leave(vm)
+        assertTrue("nothing written", vm.project.value.song != before)
+        assertTrue("the perf ended by leaving is not offered", there("padlive_perf_listen"))
     }
 }

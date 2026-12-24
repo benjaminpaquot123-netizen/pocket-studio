@@ -49,7 +49,7 @@ class T1801PadSizeTest {
     val compose = createComposeRule()
 
     private data class Phone(val width: Int, val height: Int, val text: Float, val more: Boolean)
-    private class Seen(val pad: Float, val cut: List<String>, val low: Map<String, Float>)
+    private class Seen(val pad: Float, val cut: List<String>)
 
     private val pads: LivePads = PadLive.placed(
         LivePads(), 0, LiveStarter.PADS.map { p -> LiveClip("x.wav", p.name, if (p.oneShot) 1 else p.beats, p.oneShot, p.gain) },
@@ -87,10 +87,9 @@ class T1801PadSizeTest {
                 compose.waitForIdle()
             }
             val d = compose.density.density
-            val low = listOf("padlive_fx_", "padlive_more", "padlive_rec", "padlive_stop").associateWith { 0f }
             Seen(
                 compose.onNodeWithTag("padlive_pad_0").fetchSemanticsNode().size.height / d,
-                LiveStarter.PADS.indices.filter { cut("padlive_name_$it") }.map { LiveStarter.PADS[it].name }, low,
+                LiveStarter.PADS.indices.filter { cut("padlive_name_$it") }.map { LiveStarter.PADS[it].name },
             )
         }
     }

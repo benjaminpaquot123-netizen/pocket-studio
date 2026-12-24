@@ -1,8 +1,12 @@
 package com.pocketstudio.app.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onRoot
 import com.pocketstudio.app.nav.AppHarness
 import com.pocketstudio.app.nav.Tour6Shell
 import com.pocketstudio.model.AudioTrack
@@ -10,6 +14,8 @@ import com.pocketstudio.model.PadSample
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.guide.GuideLibrary
+import com.pocketstudio.model.guide.GuidePageText
+import com.pocketstudio.model.guide.GuideStart
 import com.pocketstudio.model.guide.GuideStatus
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -19,6 +25,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** Lot C18T-43 (V1-063, V1-169): where the Guide sends, the page under its bubble stays free, and a closed sheet leaves me where I was. */
 @RunWith(RobolectricTestRunner::class)
@@ -77,12 +84,48 @@ class C18t43GuideTest {
         openCard("arr.yours")
         shell.tap("guide_open_voice")
         assertTrue("the bubble shows", shell.reached(5_000) { shell.has("guide_spot") })
-        assertTrue("the control is lit at first", shell.has("guide_veil"))
         shell.idle(12_000)
         assertTrue("the bubble left by itself, the page moved", shell.has("guide_spot"))
-        assertTrue("the screen stays in the dark while I work", !shell.has("guide_veil"))
         shell.tap("tab_simple_Clavier")
         assertTrue("the bubble stays over another page", shell.reached(3_000) { !shell.has("guide_spot") })
+    }
+
+    /** The control pointed at is lit, the rest darker, for a look only: the light is back while I work, the bubble still there. */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun theLightComesBackWhileIWork() {
+        val style = StarterWizard.style("house")!!
+        val song = StarterWizard.build(
+            style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
+            StarterWizard.defaultParts(style).associateWith { StarterWizard.soundsFor(it, style).first() },
+        )
+        h.start(simple = true) { session.edit { GuideStart.begin(song, GuideStart.FIRST, listOf(GuidePageText("Ton morceau", listOf("Intro.")))) } }
+        assertTrue("the Guide opens on its first card", shell.reached(30_000) { shell.has("guide_card_start.ready") })
+        if (!shell.has("guide_stage_-1") && !shell.has("guide_item_start.melody")) shell.tap("guide_further_toggle")
+        if (!shell.has("guide_item_start.melody")) shell.tap("guide_stage_-1")
+        shell.tap("guide_item_start.melody")
+        assertTrue("the card of the melody", shell.reached(5_000) { shell.has("guide_open_keys") })
+        shell.tap("guide_open_keys")
+        assertTrue("the bubble shows", shell.reached(5_000) { shell.has("guide_spot") })
+        shell.idle(1_500)
+        val looking = light()
+        shell.idle(12_000)
+        val working = light()
+        assertTrue("the bubble left by itself", shell.has("guide_spot"))
+        shell.tap("guide_spot_close")
+        shell.idle(600)
+        val plain = light()
+        assertTrue("the control was not lit at first: $looking of $plain", looking < plain * 0.8f)
+        assertTrue("the screen stays in the dark while I work: $working of $plain", working > plain * 0.95f)
+    }
+
+    /** The mean light of the top bar, as drawn. */
+    private fun light(): Float {
+        val px = compose.onRoot().captureToImage().toPixelMap()
+        var sum = 0f
+        var n = 0
+        for (y in 0 until 180 step 4) for (x in 0 until px.width step 4) { sum += px[x, y].luminance(); n++ }
+        return sum / n
     }
 
     /** V1-169. */

@@ -4812,7 +4812,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         // L31-GUIDE-1, TUTOA-46 (TalkBack): the dimming is decoration, out of the reading; it was a page over the screen,
         // and only the bubble was read, never the lit button nor « Annuler ». The bubble is drawn beside it, above the bars it
         // names (it sat on the Guide's folded bar), in a room the page leaves it (C18T-43: it lay on « Nouvelle prise »).
-        Box(Modifier.fillMaxSize().clearAndSetSemantics { set(androidx.compose.ui.semantics.SemanticsProperties.TestTag, "guide_veil") }) {
+        Box(Modifier.fillMaxSize().clearAndSetSemantics {}) {
             com.pocketstudio.app.learn.SpotlightOverlay(spots, guideSpot.orEmpty()) { _, _ -> }
         }
         GuideBubblePlace(

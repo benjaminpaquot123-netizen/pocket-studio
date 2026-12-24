@@ -1,1 +1,11 @@
-{}
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "Sem espaço: esta faixa já tem todas as notas que cabem nela.",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "Sem espaço: o loop já está no tamanho máximo.",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "O loop ficou mais longo para caber tudo: %s.",
+  "Boucle plus courte": "Loop mais curto",
+  "Boucle plus longue": "Loop mais longo",
+  "Déplacer les notes plus tôt": "Mover as notas para antes",
+  "Déplacer les notes plus tard": "Mover as notas para depois",
+  "Pour coller ailleurs : touche un numéro de mesure.": "Para colar em outro lugar: toque em um número de compasso.",
+  "Notes mises dans la gamme.": "Notas colocadas na escala."
+}

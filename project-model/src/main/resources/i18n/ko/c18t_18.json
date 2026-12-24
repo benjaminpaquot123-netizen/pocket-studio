@@ -1,1 +1,11 @@
-{}
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "자리가 없어요. 이 트랙에는 담을 수 있는 음이 이미 다 있어요.",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "자리가 없어요. 루프가 이미 최대 길이예요.",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "모두 들어가도록 루프가 길어졌어요: %s.",
+  "Boucle plus courte": "루프 짧게",
+  "Boucle plus longue": "루프 길게",
+  "Déplacer les notes plus tôt": "음을 앞으로 옮기기",
+  "Déplacer les notes plus tard": "음을 뒤로 옮기기",
+  "Pour coller ailleurs : touche un numéro de mesure.": "다른 곳에 붙이려면: 마디 번호를 누르세요.",
+  "Notes mises dans la gamme.": "음을 스케일에 맞췄어요."
+}

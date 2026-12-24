@@ -99,4 +99,25 @@ class C18tN12MetreTest {
         val p = of(drums(0, 6, 13))
         assertEquals(p, p.metre(3).metre(4))
     }
+
+    private val worked get() = of(drums(0, 6, 13)).metre(3).drums { it.withSteps(24) }.drums { it.toggle(0, 15) }
+    private fun Project.played() = drums.lanes[0].hits.keys.filter { it < drums.steps }.sorted()
+
+    /** Grown, changed by hand, then grown again: what the signature left out still comes back. */
+    @Test
+    fun aGrownLoopChangedByHandThenGrownAgainLosesNothing() {
+        val p = worked.drums { it.withSteps(48) }
+        assertEquals(listOf(0, 6, 13, 16, 19, 22, 29, 32, 38, 45, 48, 51, 54, 61), p.metre(4).played())
+        assertEquals(p.drums, p.metre(4).metre(3).drums)
+        assertEquals(p.drums, p.metre(4).metre(6).metre(3).drums)
+    }
+
+    /** Grown, changed by hand, then shortened: the same, and the hits written by hand wait past the end. */
+    @Test
+    fun aGrownLoopChangedByHandThenShortenedLosesNothing() {
+        val p = worked.drums { it.withSteps(12) }
+        assertEquals(listOf(0, 6, 13), p.metre(4).played())
+        assertEquals(p.drums, p.metre(4).metre(3).drums)
+        assertEquals(listOf(0, 6, 12, 15, 18), p.drums { it.withSteps(24) }.played())
+    }
 }

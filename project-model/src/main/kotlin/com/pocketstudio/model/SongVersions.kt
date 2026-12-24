@@ -77,7 +77,8 @@ data class SongVersion(
     /** The same music as [other] (its time aside): keeping both would only take room. */
     fun sameMusicAs(other: SongVersion): Boolean =
         song == other.song && automation == other.automation && scenes == other.scenes && scene == other.scene &&
-            passages == other.passages && passagesOf == other.passagesOf && pads == other.pads &&
+            // Saved before the versions knew them: nothing says they differ.
+            (pads == null || other.pads == null || (passages == other.passages && passagesOf == other.passagesOf && pads == other.pads)) &&
             // A voice recorded since is no other song; one that changed brick is.
             clipBricks.orEmpty().all { (clip, brick) -> (other.clipBricks.orEmpty()[clip] ?: brick) == brick }
 
@@ -103,11 +104,13 @@ internal fun SongPart.withoutTrack(id: Int): SongPart {
 }
 
 /**
- * The sound files the versions kept aside name (a pad's sound in one of their scenes): kept on
- * disk and in a .zip with the project, not loaded (a restore loads them, see [restoreVersion]).
+ * The sound files the versions kept aside name (a pad's sound in one of their scenes, a passage of the remix):
+ * kept on disk and in a .zip with the project, not loaded (a restore loads them, see [restoreVersion]).
  */
 val Project.versionSampleFiles: Set<String> get() =
-    songVersions.flatMap { v -> v.scenes.flatMap { s -> s.drums.lanes.flatMap { it.sample?.files.orEmpty() } } }.toSet()
+    songVersions.flatMap { v ->
+        v.scenes.flatMap { s -> s.drums.lanes.flatMap { it.sample?.files.orEmpty() } } + v.passages.orEmpty().map { it.file }
+    }.toSet()
 
 /** The song as it is now, as a version of [kind] put aside at [at]. */
 fun Project.currentVersion(kind: Int, at: Long): SongVersion {
@@ -137,9 +140,18 @@ fun Project.withVersionKept(kind: Int, at: Long): Project {
     return copy(songVersions = songVersions.keeping(currentVersion(kind, at)))
 }
 
-/** [kept] first, then these, [SongVersion.MAX] at most; not again when the newest is the same music. */
-private fun List<SongVersion>.keeping(kept: SongVersion): List<SongVersion> =
-    if (firstOrNull()?.sameMusicAs(kept) == true) this else (listOf(kept) + this).take(SongVersion.MAX)
+/**
+ * [kept] first, then these, [SongVersion.MAX] at most; not again when the newest is the same music (one saved
+ * before the versions knew what hangs on their bricks learns it from [kept]).
+ */
+private fun List<SongVersion>.keeping(kept: SongVersion): List<SongVersion> {
+    val newest = firstOrNull()
+    return when {
+        newest == null || !newest.sameMusicAs(kept) -> (listOf(kept) + this).take(SongVersion.MAX)
+        newest.pads == null -> listOf(kept.copy(kind = newest.kind, at = newest.at)) + drop(1)
+        else -> this
+    }
+}
 
 /**
  * [w], a take written into this project, with this project's song kept aside as the version

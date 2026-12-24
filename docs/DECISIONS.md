@@ -2224,3 +2224,90 @@
 - 2026-12-24 · Lot 57 coupé en deux : 57A (V1-053, morceau-28, 29, remix-132, live-119, AIL-39 et les restes de AppRoot.kt) part maintenant, 57B (les points de RhythmViewModel.kt) attend derrière 82, 79, 23, 28B, 91B, 47B. Raison : une place libre, un seul fichier bloqué. Retour arrière : rendre les points à la fiche 57 entière.
 - 2026-12-24 · CLAUDE.md, « Étendue de la CI » précisée à l'entrée du paquet 51 (contrôles rapides joués en parties côte à côte). Ancien texte : « Un nouveau contrôle rapide = une ligne de `scripts/ci/controles-rapides.sh`, jamais une étape du workflow. ». Raison : la CI 1240 a été coupée deux fois par la limite de 15 minutes. Retour arrière : remettre l'ancien texte.
 - 2026-12-24 · Paquet 50, juge du chantier : le morceau « traces » se joue en mode boost (ligne datée dans EN-COURS.md), pour ce seul morceau. Raison : la référence de 915 écarts était fausse (portail joué sur un clone à l'historique tronqué) ; historique complet, l'intégration en a déjà 1091 et le paquet 1270, dont 58 « fusion sans trace » que le morceau règle lui-même et 121 écarts neufs (paires rouge/vert, surtout de sujet différent). C'est une exception voulue, pour ce seul paquet, à « le juge du chantier ne monte pas » (REGLES-CHEF.md, « Paquet »), qui reste en vigueur. Les 121 sont écrits en dette et repris aussitôt par un lot à part (preuves dans docs/audits/ultra/rouges-constates/). Tout autre assouplissement que la montée du juge arrête la porte. La CI complète verte reste exigée avant l'entrée. Retour arrière : retirer la ligne « boost: actif 2026-12-24 ».
+- 2026-12-24 · lot « 02 » (c18t) : 11 décision(s) dans `docs/decisions/c18t-02.md`
+- 2026-12-24 · lot « 04 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-04.md`
+- 2026-12-24 · lot « 18 » (c18t) : 7 décision(s) dans `docs/decisions/c18t-18.md`
+- 2026-12-24 · lot « 16 » (c18t) : 13 décision(s) dans `docs/decisions/c18t-16.md`
+- 2026-12-24 · lot « 05 » (c18t) : 9 décision(s) dans `docs/decisions/c18t-05.md`
+- 2026-12-24 · lot « 08 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-08.md`
+- 2026-12-24 · lot « 03 » (c18t) : 9 décision(s) dans `docs/decisions/c18t-03.md`
+- 2026-12-24 · lot « 38 » (c18t) : 12 décision(s) dans `docs/decisions/c18t-38.md`
+- 2026-12-24 · lot « 09 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-09.md`
+- 2026-12-24 · lot « 17 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-17.md`
+- 2026-12-24 · lot « 07 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-07.md`
+- 2026-12-24 · lot « 06 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-06.md`
+- 2026-12-24 · lot « 25 » (c18t) : 7 décision(s) dans `docs/decisions/c18t-25.md`
+- 2026-12-24 · lot « 15 » (c18t) : 7 décision(s) dans `docs/decisions/c18t-15.md`
+- 2026-12-24 · lot « 63 » (c18t) : 6 décision(s) dans `docs/decisions/c18t-63.md`
+- 2026-12-24 · lot « 12 » (c18t) : 4 décision(s) dans `docs/decisions/c18t-12.md`
+- 2026-12-24 · lot « 14 » (c18t) : 10 décision(s) dans `docs/decisions/c18t-14.md`
+- 2026-12-24 · lot « 13 » (c18t) : 11 décision(s) dans `docs/decisions/c18t-13.md`
+- 2026-12-24 · lot « 19 » (c18t) : 7 décision(s) dans `docs/decisions/c18t-19.md`
+- 2026-12-24 · lot « 30 » (c18t) : 9 décision(s) dans `docs/decisions/c18t-30.md`
+- 2026-12-24 · lot « 58 » (c18t) : 10 décision(s) dans `docs/decisions/c18t-58.md`
+- 2026-12-24 · lot « 36 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-36.md`
+- 2026-12-24 · lot « 73 » (c18t) : 9 décision(s) dans `docs/decisions/c18t-73.md`
+- 2026-12-24 · lot « 39 » (c18t) : 12 décision(s) dans `docs/decisions/c18t-39.md`
+- 2026-12-24 · lot « 20 » (c18t) : 11 décision(s) dans `docs/decisions/c18t-20.md`
+- 2026-12-24 · lot « 59 » (c18t) : 6 décision(s) dans `docs/decisions/c18t-59.md`
+- 2026-12-24 · lot « 40 » (c18t) : 14 décision(s) dans `docs/decisions/c18t-40.md`
+- 2026-12-24 · lot « 64 » (c18t) : 7 décision(s) dans `docs/decisions/c18t-64.md`
+- 2026-12-24 · lot « 31 » (c18t) : 13 décision(s) dans `docs/decisions/c18t-31.md`
+- 2026-12-24 · lot « 61 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-61.md`
+- 2026-12-24 · lot « 21 » (c18t) : 13 décision(s) dans `docs/decisions/c18t-21.md`
+- 2026-12-24 · lot « 67 » (c18t) : 6 décision(s) dans `docs/decisions/c18t-67.md`
+- 2026-12-24 · lot « 46 » (c18t) : 10 décision(s) dans `docs/decisions/c18t-46.md`
+- 2026-12-24 · lot « 32 » (c18t) : 9 décision(s) dans `docs/decisions/c18t-32.md`
+- 2026-12-24 · lot « 65 » (c18t) : 9 décision(s) dans `docs/decisions/c18t-65.md`
+- 2026-12-24 · lot « 72 » (c18t) : 6 décision(s) dans `docs/decisions/c18t-72.md`
+- 2026-12-24 · lot « 70 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-70.md`
+- 2026-12-24 · lot « 60 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-60.md`
+- 2026-12-24 · lot « 62 » (c18t) : 6 décision(s) dans `docs/decisions/c18t-62.md`
+- 2026-12-24 · lot « 48 » (c18t) : 9 décision(s) dans `docs/decisions/c18t-48.md`
+- 2026-12-24 · lot « 75 » (c18t) : 5 décision(s) dans `docs/decisions/c18t-75.md`
+- 2026-12-24 · lot « 51 » (c18t) : 12 décision(s) dans `docs/decisions/c18t-51.md`
+- 2026-12-24 · lot « 55 » (c18t) : 12 décision(s) dans `docs/decisions/c18t-55.md`
+- 2026-12-24 · lot « 34 » (c18t) : 14 décision(s) dans `docs/decisions/c18t-34.md`
+- 2026-12-24 · lot « 66 » (c18t) : 6 décision(s) dans `docs/decisions/c18t-66.md`
+- 2026-12-24 · lot « 37 » (c18t) : 9 décision(s) dans `docs/decisions/c18t-37.md`
+- 2026-12-24 · lot « 27 » (c18t) : 10 décision(s) dans `docs/decisions/c18t-27.md`
+- 2026-12-24 · lot « 80 » (c18t) : 12 décision(s) dans `docs/decisions/c18t-80.md`
+- 2026-12-24 · lot « n1 » (c18t) : 4 décision(s) dans `docs/decisions/c18t-n1.md`
+- 2026-12-24 · lot « 26 » (c18t) : 15 décision(s) dans `docs/decisions/c18t-26.md`
+- 2026-12-24 · lot « 68 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-68.md`
+- 2026-12-24 · lot « 69 » (c18t) : 14 décision(s) dans `docs/decisions/c18t-69.md`
+- 2026-12-24 · lot « 33 » (c18t) : 12 décision(s) dans `docs/decisions/c18t-33.md`
+- 2026-12-24 · lot « 11 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-11.md`
+- 2026-12-24 · lot « 44 » (c18t) : 7 décision(s) dans `docs/decisions/c18t-44.md`
+- 2026-12-24 · Fin de séance (« Laisse tout le monde terminer ensuite tu fais le point avec fable en élevé et tu stop jusqu'à la reprise ») : aucune ouverture neuve, on laisse finir, point par Fable en effort élevé (accord explicite de Benjamin, au-delà du « medium » de la règle 2A, pour ce seul point), puis arrêt jusqu'à la reprise. Retour arrière : « continue » de Benjamin.
+- 2026-12-24 · Équipes en Opus 5.6, effort moyen, à la reprise (Benjamin : « Passe les en moyen opus 5.6 à la reprise aussi »). Le point de fin de séance reste en Fable, effort élevé. Retour arrière : un mot de Benjamin.
+- 2026-12-24 · Rouges du troisième train : réparés ensemble par ROUGES-50 sur la tête assemblée, repris par cherry-pick avec ligne « correction: » (plus rapide que sept retours aux auteurs ; retour arrière : retirer le commit). MuteSolo.kt et RhythmScreen.kt touchés de quelques lignes malgré 45 et 29 ouverts, en dernier.
+- 2026-12-24 · Lot C18T-76 coupé en deux (A : fichiers libres ; B : SoundBrowser.kt et AppRoot.kt, après N5 et 57A). Raison : ne pas laisser une place vide. Retour arrière : rendre les points de B à une seule fiche.
+- 2026-12-24 · C18T-71 part sans LiveRemixCells.kt ni PartIntents.kt (tenus par N6) : C18-rythme-174 reste « en partie », ses lignes vont au rapport. Raison : ne pas attendre N6. Retour : les donner à un lot après N6.
+- 2026-12-24 · Lot C18T-N7 créé avec les restes de 45 (V1-004, 173, 228, 054, 209, 161, 239, 246) et Remix.kt:288. Raison : fichiers libres, deux moyens encore ouverts. Retour : fermer le lot sans le fusionner.
+- 2026-12-24 · un lot de restes N8 plutôt qu'une place vide : ses fichiers ne sont à personne ; retour arrière : le retirer du paquet.
+- 2026-12-24 · lot de restes N9 plutôt qu'une place vide : ses fichiers ne sont à personne ; 49, 54 et 77 devront attendre sa fin s'ils touchent KitAndPadSheets.kt ou LibraryScreen.kt. Retour arrière : le retirer du paquet.
+- 2026-12-24 · C18T-77 ouvert avant la fin de 29 : seuls RhythmScreen.kt et AcidScreen.kt manquent, ils sont interdits et les points concernés seront « en partie ». Raison : AppRoot.kt était libre. Retour arrière : ne pas fusionner eq/c18t-77.
+- 2026-12-24 · eq/c18t-33 fusionnée dans eq/c18t-57a pour lever un faux partage de fichier. Retour arrière : décrocher 33 du train.
+- 2026-12-24 · C18T-29 change lui-même les deux tests anciens que V1-115 remplace (TutoLot4Test, Tour9TutoFinishedOpensTest) et rejoue le balayage du tuto après la fusion de 26, plutôt que de laisser un rouge connu au paquet
+- 2026-12-24 · lot sans fiche C18T-N11 : les 3 graves du tuto (tempo d'acid_house, « Montre-moi » et « Écris-moi une ligne » de la 303), AIL-36, les restes de 29 et 53 et V1-021 vont ensemble, car le tuto est une seule zone ; retour arrière : ne pas fusionner eq/c18t-n11
+- 2026-12-24 · 48 et 53 : si la 303 était déjà ainsi sans le lot 48, ils entrent et N11 répare ; sinon ils se décrochent et prennent le train suivant avec N11 (règle « Wagon en panne »)
+- 2026-12-24 · 53 et les lots empilés dessus passent au prochain train : défaut bloquant neuf du tuto Acid house, donné à N11 (règle Wagon en panne) ; retour arrière : les raccrocher.
+- 2026-12-24 · Vague 3 du tour 18 (paquets 4 et 5) ANNULÉE, aucun nouveau testeur ni audit ; TRI 2 finit seulement son rapport ; on finit les réparations de la liste, puis on s'arrête. Remplace « la vague 3 part toute seule après le tri ». Gardé : le siège de contrôle qu'exige la réparation du tuto (N11). Retour arrière : sur un mot de Benjamin.
+- 2026-12-24 · Seuls les points (grave) et (gêne) se réparent ; les (détail) sont laissés, listés « non pris (détail, consigne du 24/12) » dans chaque rapport de lot ; retour arrière : la liste reste dans les fiches C18T et les rapports du tour 18. Fin du chantier quand graves et gênes sont entrés, CI verte.
+- 2026-12-24 · RhythmViewModel.kt se découpe juste après le lot 79 (déplacement de code seul, aucun comportement changé), et non plus après la file : il bloque environ 17 des 21 lots restants. Retour arrière : reprendre la file un lot après l'autre.
+- 2026-12-24 · V1-086 : un Remix neuf depuis « Nouveau morceau » (recommandée) ; ligne datée citant DECISIONS.md:853 à l'ouverture du lot T18 concerné. Date donnée à Benjamin : samedi 26 au soir, estimation.
+- 2026-12-24 · Découpage de RhythmViewModel après le lot 79 ; rythme-327 : le refus se dit à l'écran (lot 85) ; V1-057 joint au lot 47B.
+- 2026-12-24 · Le point « Recaler » de C18T-74, classé gêne par deux relectures, est un grave (une fonction ne marche plus) ; réparé dans 74 avant son entrée. Retour arrière : retirer la correction de 74.
+- 2026-12-24 · Une seule fusion commune (eq/c18t-base2) avant d'ouvrir T18-01 et C18T-52, au lieu de trois fusions des mêmes conflits ; C18T-87 part sans attendre et la fusionne à la fin. Retour : fusion dans chaque lot.
+- 2026-12-24 · GestureBudgetTest et Zone3Round2Test entrent dans scripts/bench/garde-classes.txt au prochain lot du banc ou à la porte (rouges transverses manqués par 77).
+- 2026-12-24 · Le point 416 de C18T-77 est gardé tel que demandé : « Changer le son » s'ouvre sur le dossier de la piste. Retour : deux appels `trackSoundBrowser` dans AppRoot.kt.
+- 2026-12-24 · AudioEdits.kt (`punch`, `passage`) donné à C18T-74 après C18T-85, plutôt qu'un lot à part : le grave bloque son pré-vol. Retour arrière : annuler le commit de `punch`.
+- 2026-12-24 · 74, 78 et 43 (et tout lot qui contient l'un d'eux) décrochés du paquet 50 vers le train suivant : 74 a encore un grave, et 78 et 43 partagent RhythmViewModel.kt avec lui. Retour arrière : les rentrer si 74 finit avant la fermeture.
+- 2026-12-24 · T18-10 touche la zone du tuto (PianoRoll.kt) : un siège de contrôle neuf sera joué avant l'entrée du train suivant, avec N11 ; pas de nouvelle ligne « boost ». Retour : siège sur la branche seule.
+- 2026-12-24 · C18t57aTutoKitQueueTest va dans KNOWN_SKIPS par le lot 57A qui l'a créé (procuration du 2026-12-15).
+- 2026-12-24 · Lot 50 décroché au train suivant avec 43, 74, 78 (conflit PadLiveScreen.kt avec N12).
+- 2026-12-24 · Point de fin reçu (`docs/audits/ultra/POINT-REPRISE.md`, eq/point-reprise 1c29cf02e36f685729fcf6319ce30778748e5ef0). Son ordre de reprise est pris (option recommandée) : dettes, train A (découpage RVM), train B, premières ouvertures 86, 41, 28B, 88. Il remplace l'ordre « 84, 41, 86, 28B, 91B » des notes du chef. En cas d'écart avec `RESTES-REPRISE.md`, POINT-REPRISE fait foi (sha vérifiés par git). Ses cinq changements de méthode seront rangés et datés à la reprise. Chantier à l'arrêt jusqu'au « continue » de Benjamin. Retour arrière : reprendre l'ordre des notes.
+- 2026-12-24 · Reprise à trois discussions en plus du chef, paquet compris (Benjamin : « Continue mais avec 3 conversations », « En plus de toi »). Le plafond de dix reste écrit et reprend sur un mot de lui. Places : train A (paquet 52), C18T-86, C18T-41 ; 86 et 41 ne partagent aucun fichier. Retour arrière : retirer la ligne « Plafond du moment » de CLAUDE.md.
+- 2026-12-24 · Les cinq changements de méthode de `docs/audits/ultra/POINT-REPRISE.md` § 6 sont pris (option recommandée) et écrits dans `docs/REGLES-CHEF.md` : état par git, fichier de couture (essai), fiches sur l'intégration, clone complet, train par étages (essai). Le refus d'un clone tronqué par les scripts reste à livrer. Retour arrière : retirer les cinq lignes.
+- 2026-12-24 · Paquet 52 (train A) refusé par le portail à l'étape 1 (`docs/audits/ultra/PAQUET-52.md`, eq/paquet-52 890a250d60). Choix : garder le portail, plutôt que neuf fusions à la main prévues d'avance. Le pré-vol acceptera la décision d'un autre lot seulement si elle est identique à une version de la branche de ce lot (lots empilés, règle « Relais ») : lot eq/rep-banc-empiles, test rouge puis vert, relecture neuve. TRAIN-A peut pousser, par fusions normales, les têtes du train et les voisins 57a, 74, n12 et 24. Raison : même choix que le 2026-12-23 (outil réparé plutôt que fusions à la main) ; le pardon d'office vaut pour les ratés. Retour arrière : retirer eq/rep-banc-empiles.

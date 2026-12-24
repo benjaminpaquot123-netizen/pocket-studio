@@ -633,25 +633,26 @@ fun PianoRoll(
                 // « Tout voir » (owner, lot « tuto 5 »): every bar, from the lowest note to the highest, in one touch.
                 val density = LocalDensity.current
                 var openedFit by remember { mutableIntStateOf(-1) }
-                val frameAll: () -> Unit = {
+                val frameAll: (Boolean) -> Unit = { bring ->
                     val pitches = (clip.notes + hints).map { it.pitch }
                     stepDp = (viewWidth / clip.steps).coerceAtMost(MAX_STEP)
                     val span = if (pitches.isEmpty()) 24 else pitches.max() - pitches.min() + 3
                     // Lot T18-10 (V2-143: « Je touche « Tout voir » : toutes mes notes tiennent à l'écran. »): in the rows the page
                     // shows now, not in the whole grid's height (its bottom under the page's edge). Too few of them, the page
-                    // brings the whole grid up instead, and the notes are framed again once it stands still.
+                    // brings the whole grid up instead, and the notes are framed again once it stands still. Never by itself when
+                    // « Notes » opens (the tools left the screen: Coquille3SeatTest): only when « Tout voir » is touched.
                     val row = rollSight.value?.let { with(density) { rowToFrame(pitches, it.start.toDp().value, it.endInclusive.toDp().value, gridHeight.value)
                         // A whole number of pixels, never rounded up: many rows would pass the edge.
                         ?.let { dp -> maxOf(MIN_ROW, kotlin.math.floor(dp.dp.toPx() + 0.01f).toDp().value) } } }
                     rowDp = row ?: (gridHeight.value / span).coerceIn(MIN_ROW, MAX_ROW)
-                    if (row == null && !tutoOn) scope.launch { rollBring.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, rollBoxTall.toFloat())) }
+                    if (row == null && bring && !tutoOn) scope.launch { rollBring.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, 1f, rollBoxTall.toFloat())) }
                     zoomAnchor.value = null
                     fitAll++
                 }
                 // P1: « Notes » asked for every note played: framed when some are past the first bar (one bar is the default).
                 LaunchedEffect(frameAllAsked) {
                     if (!frameAllAsked) return@LaunchedEffect
-                    if (clip.notes.any { it.start + it.length > barTicks }) { frameAll(); openedFit = fitAll }
+                    if (clip.notes.any { it.start + it.length > barTicks }) { frameAll(false); openedFit = fitAll }
                     framed()
                 }
                 // Lot T18-10 (V2-131, V2-143): framed before the page came to rest (the notes just opened, the grid brought
@@ -659,6 +660,7 @@ fun PianoRoll(
                 LaunchedEffect(openedFit) {
                     if (openedFit < 0) return@LaunchedEffect
                     val put = rowDp
+                    val putStep = stepDp
                     var seen: ClosedFloatingPointRange<Float>? = null
                     for (look in 0 until 8) {
                         seen = rollSight.value
@@ -666,14 +668,14 @@ fun PianoRoll(
                         if (seen != null && seen == rollSight.value) break
                     }
                     val now = seen ?: return@LaunchedEffect
-                    if (rowDp != put || fitAll != openedFit) return@LaunchedEffect
+                    if (rowDp != put || stepDp != putStep || fitAll != openedFit) return@LaunchedEffect
                     val pitches = clipNow.notes.map { it.pitch }
                     val needed = if (pitches.isEmpty()) 0f else (pitches.max() - pitches.min() + 2) * with(density) { put.dp.toPx() }
-                    if (needed > now.endInclusive - now.start + 1f) frameAll()
+                    if (needed > now.endInclusive - now.start + 1f) frameAll(false)
                 }
                 FilterChip(
                     selected = false,
-                    onClick = { frameAll(); openedFit = fitAll },
+                    onClick = { frameAll(true); openedFit = fitAll },
                     label = { Text(tr("Tout voir"), maxLines = 1, softWrap = false) }, colors = chipColors,
                     modifier = Modifier.testTag("roll_fit"),
                 )

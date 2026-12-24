@@ -117,6 +117,10 @@ internal fun PadSettingsSheet(pad: Int, clip: LiveClip, actions: PadLiveActions,
             // LP-34: a take put on a pad is named here (« Ma prise 1 » had no way to change in Pad Live).
             // Last: above, it pushed « Changer le son » below the sheet, one gesture more (PadLiveTouchCountTest).
             var typed by remember(pad) { mutableStateOf(DefaultNames.shownSample(clip.name)) }
+            androidx.compose.runtime.DisposableEffect(pad) {
+                actions.nameOpen(pad)
+                onDispose { actions.nameDone() }
+            }
             com.pocketstudio.ui.WithHelp(
                 com.pocketstudio.ui.Help(tr("Nom"), tr("Le nom écrit sur le pad. Change-le pour retrouver ton son d'un coup d'œil : le son, lui, ne change pas.")), Modifier.fillMaxWidth(), about = listOf("padlive_name_field"),
             ) {

@@ -194,7 +194,7 @@ class C18t29ModeleTest {
     fun unCoupDeTraversNOtePasLeShaker() {
         val house = TutoTarget.of("afro_house")!!
         val shaker = hitsFor(step("afro_house", "hat_do"), house, 32); val wood = step("afro_house", "wood_do")
-        for ((name, hits) in listOf("one missing" to shaker - shaker.keys.last(), "one more" to shaker + ((0 until 32).first { it !in shaker } to Hit()))) {
+        for ((name, hits) in listOf("one missing" to shaker - shaker.keys.last(), "two missing" to shaker - shaker.keys.first() - shaker.keys.last())) {
             val q = on(house.blank(), 13, 32, hits)
             assertEquals("the shaker, $name: kept", hits, TutoChecks.show(wood, q, house)!!.drums.lanes[13].hits)
             assertTrue("the shaker, $name: nothing crossed out", TutoChecks.toErase(wood, q, house).isNullOrEmpty())

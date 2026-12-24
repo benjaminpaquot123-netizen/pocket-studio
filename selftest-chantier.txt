@@ -1015,64 +1015,6 @@ f2f85c2608 « rouge: the red button is still cut in two languages on a 761 dp wi
 48b253d6b6 « rouge: C18T-37 instrument voices and audio tracks (nine defects) » : rouge sans vert du même test après lui
 22f22009ba « rouge: the part sheet's buttons keep what the part sounds like » : rouge sans vert du même test après lui
 0f6f1c829e « rouge: C18T-44, fresh review: the rail's names with a bigger phone fon » : rouge sans vert du même test après lui
-8cf217212d « Merge team 44 of c18t (audit ultra) » : fusion sans trace du portail
-e342cb824a « Merge team n2 of c18t (audit ultra) » : fusion sans trace du portail
-a3be57b547 « Merge team 11 of c18t (audit ultra) » : fusion sans trace du portail
-f8b9d8e73b « Merge team 33 of c18t (audit ultra) » : fusion sans trace du portail
-39f5ea77cf « Merge team 69 of c18t (audit ultra) » : fusion sans trace du portail
-8b57ff5f5e « Merge team 68 of c18t (audit ultra) » : fusion sans trace du portail
-a6bc730311 « Merge team 26 of c18t (audit ultra) » : fusion sans trace du portail
-94290a5f22 « Merge team n1 of c18t (audit ultra) » : fusion sans trace du portail
-1ddc8c69c8 « Merge team 80 of c18t (audit ultra) » : fusion sans trace du portail
-3952549707 « Merge team 27 of c18t (audit ultra) » : fusion sans trace du portail
-bc00f7645d « Merge team 37 of c18t (audit ultra) » : fusion sans trace du portail
-9de72d69ed « Merge team 66 of c18t (audit ultra) » : fusion sans trace du portail
-cf0b6b8176 « Merge team 34 of c18t (audit ultra) » : fusion sans trace du portail
-47ab3b95c7 « Merge team 55 of c18t (audit ultra) » : fusion sans trace du portail
-6c4580ca4f « Merge team 51 of c18t (audit ultra) » : fusion sans trace du portail
-a7eb775da3 « Merge team 75 of c18t (audit ultra) » : fusion sans trace du portail
-cd6249dc6f « Merge team 48 of c18t (audit ultra) » : fusion sans trace du portail
-47d9944b28 « Merge team 62 of c18t (audit ultra) » : fusion sans trace du portail
-87a29b80fc « Merge team 60 of c18t (audit ultra) » : fusion sans trace du portail
-15811c458f « Merge team 70 of c18t (audit ultra) » : fusion sans trace du portail
-c6cabac643 « Merge team 72 of c18t (audit ultra) » : fusion sans trace du portail
-4912b0193d « Merge team 65 of c18t (audit ultra) » : fusion sans trace du portail
-86ad6fe006 « Merge team 32 of c18t (audit ultra) » : fusion sans trace du portail
-3a77d8cbd3 « Merge team 46 of c18t (audit ultra) » : fusion sans trace du portail
-5d9e94e94d « Merge team 67 of c18t (audit ultra) » : fusion sans trace du portail
-60c16ecff9 « Merge team 21 of c18t (audit ultra) » : fusion sans trace du portail
-2f0f87b66d « Merge team 61 of c18t (audit ultra) » : fusion sans trace du portail
-83d803243c « Merge team 31 of c18t (audit ultra) » : fusion sans trace du portail
-207ca7951d « Merge team 64 of c18t (audit ultra) » : fusion sans trace du portail
-e33dea9226 « Merge team 40 of c18t (audit ultra) » : fusion sans trace du portail
-dec9bfda4f « Merge team 59 of c18t (audit ultra) » : fusion sans trace du portail
-efef68c0a2 « Merge team 20 of c18t (audit ultra) » : fusion sans trace du portail
-daf51cf8df « Merge team 92 of c18t (audit ultra) » : fusion sans trace du portail
-88a24f1cd1 « Merge team 39 of c18t (audit ultra) » : fusion sans trace du portail
-3bbf8c1277 « Merge team 73 of c18t (audit ultra) » : fusion sans trace du portail
-25d16f1c10 « Merge team 36 of c18t (audit ultra) » : fusion sans trace du portail
-cf10aa58b5 « Merge team 58 of c18t (audit ultra) » : fusion sans trace du portail
-30bcddd14b « Merge team 93 of c18t (audit ultra) » : fusion sans trace du portail
-88fc6f3ffc « Merge team 30 of c18t (audit ultra) » : fusion sans trace du portail
-5fbbc14263 « Merge team 19 of c18t (audit ultra) » : fusion sans trace du portail
-7722141bc7 « Merge team 13 of c18t (audit ultra) » : fusion sans trace du portail
-7dd35f9e69 « Merge team 14 of c18t (audit ultra) » : fusion sans trace du portail
-117f0266a8 « Merge team 12 of c18t (audit ultra) » : fusion sans trace du portail
-c50eb72938 « Merge team 63 of c18t (audit ultra) » : fusion sans trace du portail
-2166ec43f1 « Merge team 15 of c18t (audit ultra) » : fusion sans trace du portail
-0af5d75c83 « Merge team 25 of c18t (audit ultra) » : fusion sans trace du portail
-5ccd60b9fe « Merge team 06 of c18t (audit ultra) » : fusion sans trace du portail
-55f1255bc0 « Merge team 07 of c18t (audit ultra) » : fusion sans trace du portail
-5dfaac765b « Merge team 17 of c18t (audit ultra) » : fusion sans trace du portail
-86014b22ee « Merge team 09 of c18t (audit ultra) » : fusion sans trace du portail
-8e7b6d5b94 « Merge team 38 of c18t (audit ultra) » : fusion sans trace du portail
-3093ea8897 « Merge team 03 of c18t (audit ultra) » : fusion sans trace du portail
-386d129845 « Merge team 08 of c18t (audit ultra) » : fusion sans trace du portail
-1f52b4b6f0 « Merge team 05 of c18t (audit ultra) » : fusion sans trace du portail
-7b608d3ded « Merge team 16 of c18t (audit ultra) » : fusion sans trace du portail
-8e9c448991 « Merge team 18 of c18t (audit ultra) » : fusion sans trace du portail
-00ea1ece30 « Merge team 04 of c18t (audit ultra) » : fusion sans trace du portail
-0a6da1dd32 « Merge team 02 of c18t (audit ultra) » : fusion sans trace du portail
 5f27c2c54b « Merge team tests of rep (audit ultra) » : fusion sans trace du portail
 8681637250 « Merge team paquet 26 (REMIX-CODE, MODE-1215, MENU-TEST-1215) [skip ci] » : fusion sans trace du portail
 0a4d97fb2d « Merge team paquet 25 (BANC-FILE-LENTE-1215) [skip ci] » : fusion sans trace du portail
@@ -1249,4 +1191,4 @@ d656ce34a4 « Merge team paquet-t2 (tutorial T2, CI 46781144780 green) » : fusi
 9fee269afd « Merge team paquet-p2c (L4 shell, tour 10) » : fusion sans trace du portail
 e57e378037 « Merge team paquet-projets (project stability, tour 10) » : fusion sans trace du portail
 270 écarts écrits comme voulus dans scripts/bench/juge-ecarts-voulus.tsv (134 bouchés à la main, 136 gardés avec leur raison)
-chantier : 1250 écarts
+chantier : 1192 écarts

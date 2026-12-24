@@ -11,19 +11,25 @@
 # attempt (« Rerun failed jobs »: the shards' own artifacts, kept 3 days); « ROUGE » = a true red, among them a test
 # red, then skipped or absent. An attempt that cannot be read is said, and clears nothing. The verdicts are the CI's
 # (scripts/ci/tests-relances.py). --dossier reads the attempts from the folders' names (« tests-shard-3-essai-2 »).
-# Exit 0 when the reports were read (red tests or not), 2 on a missing artifact or folder.
+# Beyond the app's reports (lot REP-BANC-RESTES, CI-SONS), a run read with gh also gives: the jobs « Sound benches (…) »,
+# with the red step and its cause taken from the job's log; :project-model:test at the first attempt (its results are in
+# « tests-shard-1-essai-1 » only, kept 3 days). What is not read is said: another red job, a log or a list out of reach.
+# Exit 0 when the reports were read (red tests or not), or when the run is red elsewhere than in its unit tests;
+# 2 on a missing artifact or folder.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 dir=""
 tries=""      # the attempts' own artifacts, one folder each
 note=""       # why a later attempt is not read
+missing=""    # why the app's reports are not there
+repo="" run=""
 case "${1:-}" in
   --dossier)
     dir="${2:-}"
     [ -n "$dir" ] && [ -d "$dir" ] || { echo "ci-rouge: no folder « ${2:-} »" >&2; exit 2; }
     ;;
   ""|-h|--help)
-    sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
     exit 2
     ;;
   *)
@@ -35,8 +41,7 @@ case "${1:-}" in
     dir="$tmp/last" tries="$tmp/tries"
     mkdir "$dir" "$tries"
     if ! gh run download "$run" -R "$repo" -n unit-test-reports -D "$dir" >/dev/null 2>&1; then
-      echo "ci-rouge: no « unit-test-reports » artifact for run $run (green run, gh not signed in, or expired): try --dossier" >&2
-      exit 2
+      missing="no « unit-test-reports » artifact for run $run (green run, gh not signed in, or expired): try --dossier"
     fi
     # Each red attempt's reports (the bare name holds the last one's only), and the shards of the later attempts.
     if why="$(gh run download "$run" -R "$repo" -p 'unit-test-reports-essai-*' -p 'tests-shard-*-essai-[2-9]*' \
@@ -60,17 +65,20 @@ case "${1:-}" in
         *) note="$attempts tentatives sans numéro dans leurs artefacts : un rouge ci-dessous a pu passer au vert à la relance" ;;
       esac
     fi
+    # The first attempt's :project-model:test: apart, so that it changes nothing to what is said above of the attempts.
+    gh run download "$run" -R "$repo" -p tests-shard-1-essai-1 -D "$tries" >/dev/null 2>&1 || true
     ;;
 esac
 # Not exec: the EXIT trap above removes a downloaded artifact (review M8); the reading's exit code is kept.
 status=0
-python3 -I - "$here/../ci/tests-relances.py" "$note" "$dir" ${tries:+"$tries"} <<'PY' || status=$?
-import glob, importlib.util, os, re, sys, xml.etree.ElementTree as ET
+python3 -I - "$here/../ci/tests-relances.py" "$note" "$dir" "$tries" "$repo" "$run" "$missing" <<'PY' || status=$?
+import glob, importlib.util, json, os, re, subprocess, sys, xml.etree.ElementTree as ET
 
 spec = importlib.util.spec_from_file_location("relances", sys.argv[1])
 relances = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(relances)
-note, last, tries = sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else ""
+note, last, tries, repo, run, missing = sys.argv[2:8]
+MODEL = os.sep + "project-model" + os.sep
 PLACE = re.compile(r"(?:tests-shard-(\d+)-essai-(\d+)|(?:tests-)?shard-(\d+)|unit-test-reports-essai-(\d+))")
 
 
@@ -93,13 +101,129 @@ def read(root):
     return found
 
 
+def gh(path):
+    """(the answer, why there is none) of one read of GitHub's API."""
+    try:
+        r = subprocess.run(["gh", "api", path], capture_output=True, text=True, errors="replace", timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return None, str(e)[:200]
+    return (r.stdout, "") if r.returncode == 0 else (None, ((r.stderr or r.stdout).strip().splitlines() or ["?"])[0][:200])
+
+
+def run_jobs():
+    """(every job of every attempt, why they are not read)."""
+    jobs, page = [], 1
+    while True:
+        text, why = gh(f"repos/{repo}/actions/runs/{run}/jobs?filter=all&per_page=100&page={page}")
+        if text is None:
+            return None, why
+        try:
+            found = json.loads(text)["jobs"]
+        except (ValueError, KeyError, TypeError):
+            return None, "réponse illisible"
+        jobs += found
+        if len(found) < 100:
+            return jobs, ""
+        page += 1
+
+
+# What the benches print of a failure: a test, a listening alert, a hard limit, the soak, the M4A.
+CAUSE = re.compile(r"^(?!> Task |BUILD )[^|]*\bFAILED\b|\*\*à voir\*\*|^FLAG |^hard limit broken|cross-check failed|"
+                   r"\*\*Écart trop grand|ÉCHEC|UNREADABLE|^\s+\S+(Error|Exception)\b|^- \*\*|^##\[error\](?!Process completed)")
+
+
+def cause(job):
+    """The red step's own lines in the job's log: the ones that name a failure, else its last ones."""
+    text, why = gh(f"repos/{repo}/actions/jobs/{job['id']}/logs")
+    if text is None:
+        return [f"  journal : pas lu ({why})"]
+    rows = [re.sub(r"^\ufeff?\d{4}-\d\d-\d\dT\S+ ", "", row).rstrip() for row in text.splitlines()]
+    end = next((i for i, row in enumerate(rows) if row.startswith("##[error]")), None)
+    if end is None:
+        return ["  journal : lu, sans ligne d'erreur"]
+    start = max((i for i in range(end) if rows[i].startswith("##[group]Run ")), default=0)
+    stop = next((i for i in range(end, len(rows)) if rows[i].startswith(("##[group]Run ", "##[error]Process completed"))), len(rows))
+    step = [row for row in rows[start:stop] if row.strip()]
+    named = list(dict.fromkeys(row for row in step if CAUSE.search(row)))
+    shown = named[:12] or step[-5:]
+    more = [f"  … et {len(named) - 12} autre(s) ligne(s)"] if len(named) > 12 else []
+    return ["  journal : " + ("ce que l'étape nomme" if named else "aucune cause reconnue ; ses dernières lignes")] + ["    " + row.strip()[:300] for row in shown] + more
+
+
+def step_of(job):
+    return next((s.get("name", "?") for s in job.get("steps") or [] if is_red_job(s)), "inconnue")
+
+
+def is_red_job(job):
+    return job.get("conclusion") not in (None, "success", "skipped", "neutral")
+
+
+def jobs_told(red_shards):
+    """Tells the red jobs the reports do not hold; True when the run is red there, and in no unit test job."""
+    if not run:
+        print("bancs de son : pas lus (--dossier ne lit que des rapports de tests)")
+        return False
+    jobs, why = run_jobs()
+    if jobs is None:
+        print(f"jobs du passage : pas lus ({why})")
+        print("bancs de son : pas lus")
+        return False
+    names = {}
+    for job in sorted(jobs, key=lambda j: j.get("run_attempt") or 1):
+        names.setdefault(job["name"], []).append(job)
+    red = again = sound = 0
+    others, units, waiting = [], False, []
+    for name, played in names.items():
+        end, bad = played[-1], [j for j in played if is_red_job(j)]
+        now = end.get("run_attempt") or 1
+        heard = name.startswith("Sound benches")
+        sound += heard
+        if heard and end.get("conclusion") is None:
+            waiting.append(name)
+        if not bad:
+            continue
+        worst, green = bad[-1], end.get("conclusion") == "success"
+        shard = re.match(r"Unit tests \(shard (\d+)/", name)
+        if heard:
+            how = f"tentative {worst.get('run_attempt') or 1}"
+            if worst["conclusion"] != "failure":
+                how += f", arrêté : {worst['conclusion']}"
+            if green:
+                how += f", puis vert à la tentative {now}"
+            elif worst is not end:
+                how += f", {'pas fini' if end.get('conclusion') is None else 'sauté'} à la tentative {now}"
+            print(f"{'INSTABLE' if green else 'ROUGE'} job « {name} » ({how})")
+            print(f"  étape   : {step_of(worst)}")
+            print("\n".join(cause(worst)))
+            again += green
+            red += not green
+        elif green:
+            continue
+        elif shard or name.startswith("Build, unit tests"):
+            units = True
+            # Red with a red test told above: nothing to add. Without one, its reports do not explain it.
+            if not (int(shard.group(1)) in red_shards if shard else red_shards):
+                others.append((name, step_of(worst)))
+        else:
+            others.append((name, step_of(worst)))
+    for name, step in others:
+        print(f"autre job rouge, pas lu ici : « {name} » (étape : {step})")
+    if waiting:
+        print("bancs de son pas finis : " + ", ".join(f"« {n} »" for n in waiting))
+    print(f"bancs de son : {red} job(s) rouge(s) sur {sound}" + (f" ; {again} rouge(s) puis vert(s) à la relance" if again else ""))
+    return bool(red or again or others) and not units
+
+
 # The bare-named artifact is a copy of the last red attempt's: read only when no attempt is there under its own name.
 suites = []
 for path in sorted(glob.glob(os.path.join(tries, "*-essai-*"))) if tries else []:
-    suites += [(a, k, d, s) for a, k, d, s in read(tries) if d == path or d.startswith(path + os.sep)]
+    # Of the first shard's first attempt, :project-model:test only: its app reds are in the job « build »'s reports.
+    only = MODEL if os.path.basename(path) == "tests-shard-1-essai-1" else ""
+    suites += [(a, k, d, s) for a, k, d, s in read(tries) if (d == path or d.startswith(path + os.sep)) and only in d]
 if not any("unit-test-reports-essai-" in d for _a, _k, d, _s in suites):
-    suites += read(last)
-if not suites:
+    first = 1 if tries and all(a <= 1 for a, _k, _d, _s in suites) else 0   # a single attempt: the copy is its own
+    suites += [(a or first, k, d, s) for a, k, d, s in read(last)]
+if not suites and not missing:
     print(f"ci-rouge: no JUnit XML (TEST-*.xml) under {last}", file=sys.stderr)
     sys.exit(2)
 # One process (per shard) runs the classes one after the other: the timestamp of each class's report is its start.
@@ -155,6 +279,14 @@ for _red, lines in sorted(told.values(), key=lambda t: not t[0]):   # the true r
     print("\n".join(lines))
 if note:
     print(note)
+if not any(MODEL in d + os.sep and a <= 1 for a, _k, d, _s in suites):
+    print("project-model : pas lu à la tentative 1 (ses résultats sont dans « tests-shard-1-essai-1 », gardé 3 jours)")
+elsewhere = jobs_told({k for (k, _t), (r, _l) in told.items() if r})
+if missing:
+    if not elsewhere:
+        print(f"ci-rouge: {missing}", file=sys.stderr)
+        sys.exit(2)
+    print("aucun rapport de tests de l'appli : pas d'artefact « unit-test-reports » (aucun rouge dans ses tests, ou artefact expiré)")
 red = sum(1 for r, _lines in told.values() if r)
 again = len(told) - red
 print(f"{red} test(s) rouge(s), {len({s.get('name') for _a, _k, _d, s in suites})} classes lues"

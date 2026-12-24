@@ -382,14 +382,14 @@ fun PadLiveScreen(
             PadLiveUpright(
                 bar = { PadLiveBar(ui, actions, record, onPlay) },
                 page = { PageRow(ui, actions, onPack) },
-                pads = {
+                pads = { most ->
                 // Audit lot 6, U21: the notes (« Perf gardée », a message) under the pads, in the room the grid leaves
                 // below them: above, they pushed the pads down and made them smaller under the playing finger.
                 // Tour 11, mo12: the pads now fill the height too, so the notes get a fixed room under them (laid over
                 // it, the grid never measured against it): showing or hiding a note never moves nor shrinks a pad.
                 BoxWithConstraints(Modifier.fillMaxSize()) {
-                    val leaves = gridLeavesRoom(maxWidth, maxHeight)
-                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = notesShown)
+                    val leaves = gridLeavesRoom(maxWidth, maxHeight) || (most != Dp.Unspecified && padWithRoom(maxHeight) >= most)
+                    PadsGrid(ui, actions, clock, held, readLevels, levels, settings = { settingsOf = it }, Modifier.fillMaxSize(), room = NOTES_ROOM, notesShown = notesShown, most = most)
                     Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         notes()
                         // Only in the room the grid really leaves under its pads (« Plus » open, the pads take it back).
@@ -399,7 +399,7 @@ fun PadLiveScreen(
                 },
                 top = { PadLiveTop(ui, actions, more, held, roomed = true) },
                 more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) } },
-                line = { if (twoTakes) TwoTakesLine(ui, more) },
+                line = if (twoTakes && saysTwoTakes(ui, more)) ({ TwoTakesLine() }) else null,
                 bottom = { PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more }) },
                 // T12-82: « Plus » open, its row takes the room first, but the pads keep a size a finger can touch.
                 minPads = when {
@@ -430,7 +430,8 @@ fun PadLiveScreen(
                             if (!challenged) PadLiveTop(ui, actions, more, held)
                             AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) }
                             // T17-55: here the line scrolls with the effects (pinned over the red buttons, it hid them).
-                            TwoTakesLine(ui, more)
+                            // PADC-01: a third line here (« … » in German from 130 %, in French at 200 %): the column scrolls, no pad moves.
+                            if (saysTwoTakes(ui, more)) TwoTakesLine(lines = TWO_TAKES_LINES + 1)
                             if (more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
                         }
                         if (!more) PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more })
@@ -469,13 +470,15 @@ private fun PadsGrid(
     modifier: Modifier,
     room: Dp = 0.dp,
     notesShown: Boolean = false,
+    /** Where [room] is kept at the pads' expense ([PadLiveUpright]): the height of a pad, a note shown or not. */
+    most: Dp = Dp.Unspecified,
 ) {
     BoxWithConstraints(modifier) {
         val gap = 8.dp
         // Lot B2: each row's ▶ at its end (the row launched together, on the bar).
         val byWidth = (maxWidth - ROW_BUTTON - gap * 4) / 4
         val full = (maxHeight - gap * 3) / 4
-        val withRoom = (maxHeight - room - gap * 3) / 4
+        val withRoom = padWithRoom(maxHeight, room)
         // Square or taller when the screen has room (a phone upright), never past its row. Tour 11, mo12: at most 1.15
         // times its width, a tall phone (480 × 1040 dp) kept a third of the room under the pads empty: where the screen
         // has more, the pads grow (up to 1.75 times their width) into it, [room] still kept under them for the notes.
@@ -485,6 +488,7 @@ private fun PadsGrid(
         val side = when {
             withRoom >= before -> minOf(byWidth * 1.75f, withRoom)
             notesShown -> withRoom
+            most != Dp.Unspecified -> minOf(before, most)
             else -> before
         }
         val challenge = ui.challenge.shown
@@ -535,6 +539,9 @@ private fun PadsGrid(
 /** T17-29: the sounds may land on the pads a moment after « Préparation… » goes. */
 private const val SOUNDS_LAND_MS = 300L
 
+/** As [PadsGrid] sizes its pads: the height of a pad that leaves [room] free under the grid. */
+private fun padWithRoom(height: Dp, room: Dp = NOTES_ROOM): Dp = (height - room - 8.dp * 3) / 4
+
 /** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
 private fun gridLeavesRoom(width: Dp, height: Dp): Boolean = noteCost(width, height) <= 0.dp
 
@@ -542,7 +549,7 @@ private fun gridLeavesRoom(width: Dp, height: Dp): Boolean = noteCost(width, hei
 private fun noteCost(width: Dp, height: Dp): Dp {
     val gap = 8.dp
     val byWidth = (width - ROW_BUTTON - gap * 4) / 4
-    return (minOf(byWidth * 1.15f, (height - gap * 3) / 4) - (height - NOTES_ROOM - gap * 3) / 4).coerceAtLeast(0.dp)
+    return (minOf(byWidth * 1.15f, (height - gap * 3) / 4) - padWithRoom(height)).coerceAtLeast(0.dp)
 }
 
 /** Lot F45, LP-14: from this height (a tall phone held in one hand), the tempo again right under the pads. */
@@ -568,23 +575,25 @@ private val CHALLENGE_KEPT = 58.dp
 private fun PadLiveUpright(
     bar: @Composable () -> Unit,
     page: @Composable () -> Unit,
-    pads: @Composable () -> Unit,
+    /** Given the most height of a pad when the notes' room is kept at the pads' expense, else [Dp.Unspecified]. */
+    pads: @Composable (Dp) -> Unit,
     top: @Composable () -> Unit,
     more: @Composable () -> Unit,
-    /** Over [bottom], only where the pads do not pay for it when a note shows ([noteCost]). */
-    line: @Composable () -> Unit,
+    /** Over [bottom], where the pads stay still and large enough with it; null: nothing to say. */
+    line: (@Composable () -> Unit)?,
     bottom: @Composable () -> Unit,
     minPads: Dp,
     /** The room [top] keeps before [minPads] is served (a very large text). */
     minTop: Dp = 0.dp,
 ) {
-    androidx.compose.ui.layout.Layout(contents = listOf(bar, page, pads, top, more, bottom, line), modifier = Modifier.fillMaxSize()) { parts, c ->
+    val lineHeight = rememberTwoTakesHeight()
+    androidx.compose.ui.layout.SubcomposeLayout(Modifier.fillMaxSize()) { c ->
         val w = c.maxWidth
         val loose = androidx.compose.ui.unit.Constraints(maxWidth = w, maxHeight = c.maxHeight)
-        val bars = parts[0].map { it.measure(loose) }
-        val pages = parts[1].map { it.measure(loose) }
-        val mores = parts[4].map { it.measure(loose) }
-        val bottoms = parts[5].map { it.measure(loose) }
+        val bars = subcompose("bar", bar).map { it.measure(loose) }
+        val pages = subcompose("page", page).map { it.measure(loose) }
+        val mores = subcompose("more", more).map { it.measure(loose) }
+        val bottoms = subcompose("bottom", bottom).map { it.measure(loose) }
         val fixed = listOf(bars, pages, mores, bottoms)
         val shown = fixed.count { l -> l.any { it.height > 0 } } + 2
         val left = c.maxHeight - fixed.sumOf { l -> l.maxOfOrNull { it.height } ?: 0 }
@@ -592,18 +601,24 @@ private fun PadLiveUpright(
         val short = minTop > 0.dp && left - 10.dp.roundToPx() * (shown - 1) < minPads.roundToPx() + minTop.roundToPx()
         val gap = (if (short) 5.dp else 10.dp).roundToPx()
         val rest = (left - gap * (shown - 1)).coerceAtLeast(0)
-        val tops = parts[3].map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx()).coerceIn(0, rest).coerceAtLeast(minOf(minTop.roundToPx(), rest)))) }
+        val tops = subcompose("top", top).map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx()).coerceIn(0, rest).coerceAtLeast(minOf(minTop.roundToPx(), rest)))) }
         val topH = tops.maxOfOrNull { it.height } ?: 0
         val room = (rest - topH).coerceAtLeast(0)
-        // T17-55: the line of both takes leaves the pads as still as without it when a note shows (« Perf gardée »): on a
-        // phone where it would take the room kept for the notes, it is not placed (never moving with the note itself). Said
-        // for the room once « Plus » is folded: while it folds, the line would show for a moment, then go.
-        val lines = parts[6].map { it.measure(loose) }
-        val lineH = lines.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + 6.dp.roundToPx() } ?: 0
+        // T17-55: the line of both takes leaves the pads as still as without it when a note shows (« Perf gardée »).
+        // Where it would take the room kept for the notes, that room is kept all the same, note or not, by pads a little
+        // lower ([kept]); where they would get too low for their names, the line is not said. Decided for the room once
+        // « Plus » is folded: while it folds, the line would show for a moment, then go. Its height is known before it
+        // is composed: a line not said is not there at all (measured only, it stayed at the top left, over the title).
+        val above = 6.dp.roundToPx()
+        val lineRoom = if (line == null) 0 else lineHeight(w) + above
         val folded = room + (mores.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + gap } ?: 0)
-        val said = lineH in 1 until room && noteCost(w.toDp(), (folded - lineH).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
-        val padsH = if (said) room - lineH else room
-        val grid = parts[2].map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, padsH)) }
+        val free = noteCost(w.toDp(), (folded - lineRoom).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
+        val kept = !free && padWithRoom((folded - lineRoom).toDp()) >= PADS_KEPT_ROW * (1f + (fontScale - 1f).coerceAtLeast(0f) / 2)
+        val said = line != null && lineRoom < room && (free || kept)
+        val lines = if (said) subcompose("line", line!!).map { it.measure(loose) } else emptyList()
+        val lineH = if (said) (lines.maxOfOrNull { it.height } ?: 0) + above else 0
+        val most = if (said && kept) padWithRoom((folded - lineH).toDp()) else Dp.Unspecified
+        val grid = subcompose("pads") { pads(most) }.map { it.measure(androidx.compose.ui.unit.Constraints.fixed(w, room - lineH)) }
         layout(w, c.maxHeight) {
             var y = 0
             for (l in listOf(bars, pages, grid, tops, mores, bottoms)) {
@@ -649,14 +664,32 @@ private fun PadLiveReachTempo(ui: PadLiveUi, actions: PadLiveActions) {
 }
 
 /** T17-55: two red buttons, two keepsakes: said before a touch, and never moving while a take runs. */
+private fun saysTwoTakes(ui: PadLiveUi, more: Boolean) = !more && ui.challenge == ChallengeUi.Off
+
+private fun twoTakesWords() = tr("● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique")
+
+private const val TWO_TAKES_LINES = 2
+
 @Composable
-private fun TwoTakesLine(ui: PadLiveUi, more: Boolean) {
-    if (more || ui.challenge != ChallengeUi.Off) return
+private fun twoTakesStyle() = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp)
+
+@Composable
+private fun TwoTakesLine(lines: Int = TWO_TAKES_LINES) {
     com.pocketstudio.ui.FitText(
-        tr("● REC : ta perf, dans Morceau · En dessous : ta boucle, sur un pad ou dans une brique"),
-        Modifier.fillMaxWidth().testTag("padlive_two_takes"), MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-        color = Neon.TextSecondary, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+        twoTakesWords(), Modifier.fillMaxWidth().testTag("padlive_two_takes"), twoTakesStyle(),
+        color = Neon.TextSecondary, maxLines = lines, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
     )
+}
+
+/** The height of [TwoTakesLine] in a width (px), at its full size (it never takes more), without composing it. */
+@Composable
+private fun rememberTwoTakesHeight(): (Int) -> Int {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val style = twoTakesStyle()
+    val words = twoTakesWords()
+    return { width ->
+        measurer.measure(words, style, maxLines = TWO_TAKES_LINES, constraints = androidx.compose.ui.unit.Constraints(maxWidth = width)).size.height
+    }
 }
 
 /** « Tout couper », what I play, « ? » and « Plus » / « Moins »: always in sight, by the thumb. */
@@ -917,32 +950,109 @@ private fun PadLivePad(
                     .clip(RoundedCornerShape(5.dp)).background(com.pocketstudio.ui.PadWordScrim).padding(2.dp),
             )
         }
-        // Audit stage 1: one line that gets smaller (« przytrzymaj », « uderzenie · 1 » lost their end, word by word).
-        // Relecture tour 1 (intégration): drawn over the pad's width, not the touch corner's alone (« coup · 1 » was « coup… »);
-        // the corner (its touch, read above) stays where it was, under the word's end.
-        com.pocketstudio.ui.FitText(
-            modeWord(PadLive.modeOf(clip)) + if (clip.group > 0) " · ${clip.group}" else "",
-            // On a dark veil: readable (WCAG AA) over the pad's light top too (audit stages 1 and 5: 2.2 to 3.4:1 before).
-            Modifier.align(Alignment.TopEnd).widthIn(max = (maxWidth - corner.first - 6.dp).coerceAtLeast(24.dp))
-                .padding(top = 4.dp, end = 6.dp).clip(RoundedCornerShape(6.dp)).background(com.pocketstudio.ui.PadWordScrim)
-                .padding(horizontal = 4.dp).testTag("padlive_word_$pad"),
-            MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 8.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End,
-        )
         }
-        // A short pad (a small phone with « Plus » open): its name a little smaller, clear of the corner's word.
+        // The corner's word and the name: the word stands in the height the name leaves it.
         BoxWithConstraints(Modifier.matchParentSize()) {
+            val corner = padCornerSeen(maxWidth, maxHeight)
+            val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+            val big = fontScale >= BIG_TEXT
             val style = MaterialTheme.typography.titleSmall
-            // Lot D2: a word is never split over two lines (« Monté/e »): smaller first.
-            com.pocketstudio.ui.FitText(
-                name.orEmpty(),
-                // (Audit stage 1: room for its second line on a short pad; 24 dp keeps it clear of the corner word in tall scripts, Arabic at 360 dp.)
-                Modifier.align(Alignment.BottomStart).heightIn(max = (maxHeight - 24.dp).coerceAtLeast(16.dp))
-                    .padding(horizontal = 6.dp).padding(bottom = 4.dp).testTag("padlive_name_$pad"),
-                // Tour 11, mo13: a third line and a little less margin before the name is cut on a small phone (« Boucle Acid… »).
-                style, color = Neon.TextPrimary, fontWeight = FontWeight.Bold, maxLines = 3, min = 8.sp,
-            )
+            // The corner's word grows with the phone's text (Arabic, Chinese at 130 %: 3 dp over the name); a low pad has no
+            // room for that, nor a name that would lose its end for it (« Bucle de … » twice at 130 %).
+            val grown = WORD_ROOM * fontScale.coerceIn(1f, 1.5f)
+            val word = if (maxHeight < PADS_KEPT_ROW || !nameFits(name.orEmpty(), style, maxWidth, maxHeight - grown)) WORD_ROOM else grown
+            val nameRoom = (maxHeight - word).coerceAtLeast(NAME_LEAST)
+            val nameStyle = if (big) hyphenStyle(name.orEmpty(), style, maxWidth, nameRoom) else style
+            // PADC-02: in a large text, a pad lower than both had room only for the « … » of its word, over its name (the pad says its mode aloud).
+            val worded = !big || maxHeight >= WORD_ROOM + NAME_LEAST
+            androidx.compose.ui.layout.Layout(
+                content = {
+                    // Audit stage 1: one line that gets smaller (« przytrzymaj », « uderzenie · 1 » lost their end, word by word).
+                    // Relecture tour 1 (intégration): drawn over the pad's width, not the touch corner's alone (« coup · 1 » was « coup… »);
+                    // the corner (its touch, read above) stays where it was, under the word's end.
+                    if (worded) com.pocketstudio.ui.FitText(
+                        modeWord(PadLive.modeOf(clip)) + if (clip.group > 0) " · ${clip.group}" else "",
+                        // On a dark veil: readable (WCAG AA) over the pad's light top too (audit stages 1 and 5: 2.2 to 3.4:1 before).
+                        Modifier.widthIn(max = (maxWidth - corner.first - 6.dp).coerceAtLeast(24.dp))
+                            .padding(top = 4.dp, end = 6.dp).clip(RoundedCornerShape(6.dp)).background(com.pocketstudio.ui.PadWordScrim)
+                            .padding(horizontal = 4.dp).testTag("padlive_word_$pad"),
+                        MaterialTheme.typography.labelSmall, color = Neon.TextPrimary, min = 8.sp, textAlign = androidx.compose.ui.text.style.TextAlign.End,
+                    )
+                    // Lot D2: a word is never split over two lines (« Monté/e »): smaller first.
+                    com.pocketstudio.ui.FitText(
+                        name.orEmpty(),
+                        // (Audit stage 1: room for its second line on a short pad; 24 dp keeps it clear of the corner word in tall scripts, Arabic at 360 dp.)
+                        Modifier.heightIn(max = nameRoom)
+                            .padding(horizontal = 6.dp).padding(bottom = 4.dp).testTag("padlive_name_$pad"),
+                        // Tour 11, mo13: a third line and a little less margin before the name is cut on a small phone (« Boucle Acid… »).
+                        nameStyle, color = Neon.TextPrimary, fontWeight = FontWeight.Bold, maxLines = 3, min = 8.sp,
+                    )
+                },
+                modifier = Modifier.matchParentSize(),
+            ) { measurables, constraints ->
+                val free = constraints.copy(minWidth = 0, minHeight = 0)
+                val said = measurables.last().measure(free)
+                // PADC-02: in a large text the word gets smaller rather than touch the name (a tall script crossed it by up to 16 dp).
+                val mode = if (!worded) null
+                else measurables.first().measure(if (big) free.copy(maxHeight = (free.maxHeight - said.height).coerceAtLeast(0)) else free)
+                layout(constraints.maxWidth, constraints.maxHeight) {
+                    mode?.placeRelative(constraints.maxWidth - mode.width, 0)
+                    said.placeRelative(0, constraints.maxHeight - said.height)
+                }
+            }
         }
     }
+}
+
+/** From this text size on, a pad's word and name share its height to the pixel (PADC-02, PADC-03); under it, nothing changes. */
+private const val BIG_TEXT = 1.3f
+
+/** The height a pad keeps for its corner's word, and the least its name takes. */
+private val WORD_ROOM = 24.dp
+private val NAME_LEAST = 16.dp
+
+/** A pad's [name] is whole in [w] × [h] at the smallest size its text may take. */
+@Composable
+private fun nameFits(name: String, style: androidx.compose.ui.text.TextStyle, w: Dp, h: Dp): Boolean {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    return remember(measurer, density, name, style, w, h) { density.nameWhole(measurer, name, style, density.leastNameSize(), w, h) }
+}
+
+/**
+ * PADC-03: [style] at the largest size that shows a hyphenated [name] whole in [w] × [h] ([style] itself where none does, or
+ * without a hyphen). [com.pocketstudio.ui.FitText] searches by halves, right when every smaller size fits too; a hyphen
+ * breaks that: « Acid-303-Loop » is whole at 10.5 sp (« Acid-303- / Loop »), no more at 9 (« Acid-303-L / oop »), and it was cut.
+ */
+@Composable
+private fun hyphenStyle(name: String, style: androidx.compose.ui.text.TextStyle, w: Dp, h: Dp): androidx.compose.ui.text.TextStyle {
+    if ('-' !in name) return style
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    return remember(measurer, density, name, style, w, h) {
+        generateSequence(style.fontSize.value) { it - 0.5f }.takeWhile { it >= density.leastNameSize() }
+            .firstOrNull { density.nameWhole(measurer, name, style, it, w, h) }
+            ?.let { style.copy(fontSize = it.sp, lineHeight = style.lineHeight * (it / style.fontSize.value)) } ?: style
+    }
+}
+
+/** The smallest size, in sp, a pad's name may take: 8 sp, that floor held past 130 % (as [com.pocketstudio.ui.FitText]). */
+private fun androidx.compose.ui.unit.Density.leastNameSize(): Float = 8f / (fontScale / 1.3f).coerceAtLeast(1f)
+
+/** A pad's [name] at [size] sp is whole in [w] × [h], its margins (6 dp at the sides, 4 under it) rounded as the screen does, in 3 lines as [com.pocketstudio.ui.FitText] lays it out. */
+private fun androidx.compose.ui.unit.Density.nameWhole(
+    measurer: androidx.compose.ui.text.TextMeasurer, name: String, style: androidx.compose.ui.text.TextStyle, size: Float, w: Dp, h: Dp,
+): Boolean {
+    val sized = style.copy(
+        fontSize = size.sp, fontWeight = FontWeight.Bold,
+        lineHeight = androidx.compose.ui.unit.TextUnit(style.lineHeight.value / style.fontSize.value, androidx.compose.ui.unit.TextUnitType.Em),
+    )
+    val room = androidx.compose.ui.unit.Constraints(
+        maxWidth = (w.roundToPx() - 6.dp.roundToPx() * 2).coerceAtLeast(0), maxHeight = (h.roundToPx() - 4.dp.roundToPx()).coerceAtLeast(0),
+    )
+    return com.pocketstudio.ui.WholeWordsAutoSize.fits(
+        measurer.measure(name, sized, androidx.compose.ui.text.style.TextOverflow.Ellipsis, maxLines = 3, constraints = room), name,
+    )
 }
 
 /**

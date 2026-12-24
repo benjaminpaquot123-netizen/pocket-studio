@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/** CHERCHE-18, zone remix (red tests, nothing repaired): « Que faire de cette chanson ? » and the projects it leaves out. */
+/** Lot C18T-52: « Que faire de cette chanson ? » and the projects it leaves out. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")

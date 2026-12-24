@@ -25,7 +25,7 @@ import java.io.File
 import java.time.Duration
 import kotlin.math.sin
 
-/** CHERCHE-18, zone remix (red test, nothing repaired): the Remix page's card of the last cut, once its pad holds another sound. */
+/** Lot C18T-52: the Remix page's card of the last cut, once its pad holds another sound. */
 @RunWith(RobolectricTestRunner::class)
 class C18t52CutCardTest {
     private val app: Application = ApplicationProvider.getApplicationContext()

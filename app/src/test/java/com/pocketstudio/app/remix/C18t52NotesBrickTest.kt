@@ -27,7 +27,7 @@ import java.time.Duration
 import kotlin.math.sin
 
 /**
- * CHERCHE-18, zone « remix »: the song's bass or voice asked in notes from one brick, another brick shown before
+ * Lot C18T-52: the song's bass or voice asked in notes from one brick, another brick shown before
  * the notes are found. Red on the frozen code; the controls (the same brick shown all along) are green.
  */
 @RunWith(RobolectricTestRunner::class)

@@ -17,7 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import java.io.File
 
 /**
- * CHERCHE-18, zone remix (red test, nothing repaired): « Dans le morceau » for a piece from after bar 64,
+ * Lot C18T-52: « Dans le morceau » for a piece from after bar 64,
  * the song still there but its only part taken out of the song.
  */
 @RunWith(RobolectricTestRunner::class)

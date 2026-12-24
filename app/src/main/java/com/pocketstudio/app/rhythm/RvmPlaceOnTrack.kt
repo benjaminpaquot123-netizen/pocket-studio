@@ -15,7 +15,20 @@ import kotlinx.coroutines.withContext
 
 // Put a sound on an audio track. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
-internal fun RhythmViewModel.clearAudioClipBody(id: Int) = editAudio(id) { it.copy(clip = null) }
+internal fun RhythmViewModel.clearAudioClipBody(id: Int) = thawing(id) { editAudio(id) { it.thawed().copy(clip = null) } }
+
+/** No longer an instrument's frozen sound: another one takes its place, so the instrument plays its notes again (C18-remix-158). */
+private fun AudioTrack.thawed(): AudioTrack = copy(frozenFrom = null, frozenSignature = 0, frozenContext = null)
+
+/** [edit] takes the sound off audio track [id]: when it was a frozen instrument's, that one is heard again at once, as « Dégeler » does. */
+private fun RhythmViewModel.thawing(id: Int, edit: () -> Unit) {
+    val before = project.value
+    if (before.audioTracks.none { it.id == id && it.frozenFrom != null }) return edit()
+    val heard = sceneHeard()
+    edit()
+    pushMixer()
+    followPlaybackAfterHistory(heard, before)
+}
 
 /** A clip made of [pcm] on audio track [id] (one undo step), its loop the bars it lasts. A take playing there goes to « Prises » (C18-remix-157). */
 internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, life: Long) {
@@ -30,9 +43,11 @@ internal suspend fun RhythmViewModel.putClip(id: Int, pcm: Pcm, name: String, li
     val clip = AudioClip(sample.file, sample.name, loopSteps = bars * project.value.stepsPerBar).copy(seconds = pcm.seconds)
     fun sung(t: AudioTrack) = t.clip?.takeIf { (it.take > 0 || it.bpm > 0.0) && !it.fit && t.frozenFrom == null }
     val forgotten = if (project.value.audioTracks.any { it.id == id && sung(it) != null }) project.value.passageForgets(id) else null
-    editAudio(id) { t ->
-        val kept = listOfNotNull(sung(t)) + t.otherTakes
-        t.copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1))
+    thawing(id) {
+        editAudio(id) { t ->
+            val kept = listOfNotNull(sung(t)) + t.otherTakes
+            t.thawed().copy(clip = clip, previous = kept.firstOrNull(), older = kept.drop(1))
+        }
     }
     sayForgotten(forgotten)
     // Long clips weigh tens of MB each: older takes and edits leave memory (Annuler reloads them).

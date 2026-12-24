@@ -191,7 +191,7 @@ data class AudioClip(
     )
 
     /** It sounds in the parts of [scene] (a song clip: wherever the song is). */
-    fun belongsTo(scene: Int): Boolean = song || this.scene == null || this.scene == scene
+    fun belongsTo(scene: Int): Boolean = song || (if (this.scene == null) scene !in notIn else this.scene == scene)
 
     /**
      * The clip once the first [cutSeconds] of its sound are cut (« Garder la sélection »): what
@@ -254,7 +254,11 @@ data class AudioClip(
     fun startBar(stepsPerBar: Int): Int = start / stepsPerBar.coerceAtLeast(1) + 1
 
     companion object {
-        const val MAX_START = 1023
+        /**
+         * The last step a clip outside the song may start on: what the engine loops on at most, less one. A piece
+         * of bar 80 of the song keeps its bar (C18-remix-119; it was 1023, the end of bar 64).
+         */
+        const val MAX_START = 4095
         /** A take's number at most ([take]). */
         const val MAX_TAKE_NUMBER = 9999
         /** A song clip may start anywhere in the longest song (256 bars of 7/4). */

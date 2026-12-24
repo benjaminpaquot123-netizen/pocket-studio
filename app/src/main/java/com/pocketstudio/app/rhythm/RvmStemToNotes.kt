@@ -9,6 +9,9 @@ import com.pocketstudio.engine.NativeStems
 import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.AcidPattern
 import com.pocketstudio.model.NoteClip
+import com.pocketstudio.model.allScenes
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.Scene
 import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.intoFirstTrack
@@ -16,6 +19,7 @@ import com.pocketstudio.model.partSteps
 import com.pocketstudio.model.remixSecondsPerStep
 import com.pocketstudio.model.remixTimeAtStep
 import com.pocketstudio.model.songStepOf
+import com.pocketstudio.model.switchScene
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -37,20 +41,28 @@ internal fun RhythmViewModel.bassToNotesBody(acid: Boolean) = stemToNotes(voice 
  */
 internal fun RhythmViewModel.voiceToNotesBody() = stemToNotes(voice = true, acid = false)
 
-internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean) {
-    val source = stems ?: return
+/** [scene]: the brick it was asked from, the notes land there whatever is shown when they are ready (C18-remix-127). */
+internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: Int = project.value.scene) {
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
+    val source = songStems() ?: return whenSongRead { stemToNotes(voice, acid, scene) }
     val p = project.value
+    val asked = p.allScenes.getOrNull(scene)
     val rate = OfflineExport.SAMPLE_RATE
-    val part = p.song.indexOfFirst { it.scene == p.scene }
+    val part = p.song.indexOfFirst { it.scene == scene }
     val step0 = if (part >= 0) p.songStepOf(part) else p.remix.atStep
     val maxSteps = if (acid) com.pocketstudio.model.AcidPattern.MAX_STEPS else com.pocketstudio.model.NoteClip.MAX_STEPS
-    val steps = (if (part >= 0) p.partSteps(p.song[part]) else 8 * p.stepsPerBar).coerceIn(p.stepsPerBar, maxSteps)
+    val room = (if (part >= 0) p.partSteps(p.song[part]) else 8 * p.stepsPerBar).coerceIn(p.stepsPerBar, maxSteps)
+    // C18-remix-136: whole bars only (in 3/4, 60 steps of the 303's 64), or its loop leaves the bars.
+    val steps = room / p.stepsPerBar * p.stepsPerBar
     // Frames of the song as separated a sixteenth lasts here (the song stretched or not).
     val stepFrames = p.remixSecondsPerStep() * rate
-    val partStart = Math.round(p.remixTimeAtStep(step0) * rate).coerceAtLeast(0L)
+    val partAt = p.remixTimeAtStep(step0) * rate
+    val partStart = Math.round(partAt).coerceAtLeast(0L)
     val song = p.remix.name.ifBlank { "Remix" }
-    if (stepFrames <= 0 || partStart >= source.frames) return
+    if (stepFrames <= 0 || partStart >= source.frames) {
+        _sampleTask.value = SampleTask.Failed(tr("Ce passage est après la fin du morceau."))
+        return
+    }
     _sampleTask.value = SampleTask.Busy(if (voice) tr("La voix de %s en notes…", song) else tr("La basse de %s en notes…", song))
     viewModelScope.launch {
         try {
@@ -59,13 +71,15 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean) {
                 // nothing): the bars of the song with the most singing, from the part's bar on, else from the start.
                 val stem = if (voice) VOICE_STEM else BASS_STEM
                 val barFrames = stepFrames * p.stepsPerBar.coerceAtLeast(1)
-                val levels = stemBarLevels(source, stem, barFrames)
-                val fromBar = (partStart / barFrames).toInt()
+                // C18-remix-77: the bars counted are the project's (as heard there), not every fourth beat from the file's start.
+                val origin = Math.round(partAt - kotlin.math.floor(partAt / barFrames) * barFrames).coerceIn(0L, source.frames)
+                val levels = stemBarLevels(source, stem, barFrames, origin)
+                val fromBar = Math.round((partStart - origin) / barFrames).toInt().coerceAtLeast(0)
                 val after = levels.copyOfRange(fromBar.coerceAtMost(levels.size), levels.size)
                 val bars = steps / p.stepsPerBar.coerceAtLeast(1)
                 val pick = if (after.any { it >= 0.25 * (levels.maxOrNull() ?: 0.0) && it > 0 }) fromBar + com.pocketstudio.model.SongMatter.singingStart(after, bars)
                 else com.pocketstudio.model.SongMatter.singingStart(levels, bars)
-                val start = if (levels.isEmpty()) partStart else Math.round(pick * barFrames).coerceIn(0L, source.frames - 1)
+                val start = if (levels.isEmpty()) partStart else (origin + Math.round(pick * barFrames)).coerceIn(0L, source.frames - 1)
                 val count = minOf(source.frames - start, Math.round(stepFrames * (steps + 2)))
                 if (voice) com.pocketstudio.model.SongMatter.voiceNotes(monoOf(source.extract(VOICE_STEM, start, count)), rate, stepFrames, steps)
                 else com.pocketstudio.model.SongMatter.bassNotes(monoOf(source.extract(BASS_STEM, start, count)), rate, stepFrames, steps)
@@ -75,12 +89,22 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean) {
                 return@launch
             }
             _sampleTask.value = SampleTask.Idle
+            // C18-remix-127: the brick asked from, even with another one shown by now.
+            val target = brickNow(scene, asked) ?: run {
+                _sampleTask.value = SampleTask.Failed(tr("Cette brique n'existe plus."))
+                return@launch
+            }
+            val shown = project.value.scene
+            fun Project.on(index: Int) = if (index == this.scene) this else switchScene(index)
             if (acid) {
-                session.edit { q -> q.copy(acid = q.acid.copy(length = steps, steps = com.pocketstudio.model.SongMatter.acidSteps(notes, steps, q.acid.root))) }
+                session.edit { now ->
+                    val q = now.on(target)
+                    q.copy(acid = q.acid.copy(length = steps, steps = com.pocketstudio.model.SongMatter.acidSteps(notes, steps, q.acid.root))).on(shown)
+                }
                 pushAcid(project.value.acid)
                 _notice.value = tr("La basse de %1\$s sur l'Acid 303 : %2\$d notes.", song, notes.size)
             } else {
-                val q = project.value
+                val q = project.value.on(target)
                 val style = com.pocketstudio.app.library.styleOfProject(q.name)?.let(com.pocketstudio.model.StarterWizard::style)
                 val kind = if (voice) com.pocketstudio.model.TrackKind.Melody else com.pocketstudio.model.TrackKind.Bass
                 val next = com.pocketstudio.model.NewTracks.add(q, kind, style, false) ?: run {
@@ -99,7 +123,7 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean) {
                             if (t.id == added) t.copy(name = name, notes = com.pocketstudio.model.NoteClip(steps = steps, notes = notes))
                                 .let { if (voice) it.copy(synth = com.pocketstudio.model.SongMatter.VOICE_SOUND) else it } else t
                         })
-                    }.let { if (reuse) it.intoFirstTrack(added) else it }
+                    }.let { if (reuse) it.intoFirstTrack(added) else it }.on(shown)
                 }
                 pushTracks()
                 pushMixer()
@@ -108,6 +132,7 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean) {
                 _notice.value = if (voice) tr("La voix de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux.", song, notes.size)
                 else tr("La basse de %1\$s en %2\$d notes sur une piste à elle : change son son comme tu veux.", song, notes.size)
             }
+            if (target != shown) syncEngine()  // the song plays that brick too
             AppLog.add("Remix : ${if (voice) "voix" else "basse"} en ${notes.size} notes${if (acid) " (Acid 303)" else ""}")
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -118,20 +143,27 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean) {
     }
 }
 
+/** Where the brick [asked], number [scene] when the work began, is now: moved it is followed, null once deleted. */
+private fun RhythmViewModel.brickNow(scene: Int, asked: Scene?): Int? {
+    val now = project.value.allScenes
+    if (asked == null || now.getOrNull(scene) == asked) return scene
+    return now.indexOf(asked).takeIf { it >= 0 } ?: scene.takeIf { it in now.indices }
+}
+
 /**
  * n° 23: each bar's loudness of stem [stem] (root mean square, mono), read ten seconds at a time
- * (a whole song never sits in memory). Worker thread.
+ * (a whole song never sits in memory), the first bar at frame [origin]. Worker thread.
  */
-internal fun RhythmViewModel.stemBarLevels(source: NativeStems, stem: Int, barFrames: Double): DoubleArray {
+internal fun RhythmViewModel.stemBarLevels(source: NativeStems, stem: Int, barFrames: Double, origin: Long = 0L): DoubleArray {
     if (barFrames <= 0) return DoubleArray(0)
-    val bars = (source.frames / barFrames).toInt()
+    val bars = ((source.frames - origin) / barFrames).toInt()
     val sums = DoubleArray(bars)
     val piece = 10L * OfflineExport.SAMPLE_RATE
-    var at = 0L
+    var at = origin
     while (at < source.frames) {
         val mono = monoOf(source.extract(stem, at, minOf(piece, source.frames - at)))
         for (i in mono.indices) {
-            val b = ((at + i) / barFrames).toInt()
+            val b = ((at + i - origin) / barFrames).toInt()
             if (b < bars) sums[b] += mono[i].toDouble() * mono[i]
         }
         at += piece

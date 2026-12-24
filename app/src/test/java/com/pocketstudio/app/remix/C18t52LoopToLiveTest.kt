@@ -24,7 +24,7 @@ import java.io.File
 import java.time.Duration
 import kotlin.math.sin
 
-/** CHERCHE-18, zone remix (red tests, nothing repaired): « → Live » on the Remix page, a loop of the song onto a live pad. */
+/** Lot C18T-52: « → Live » on the Remix page, a loop of the song onto a live pad. */
 @RunWith(RobolectricTestRunner::class)
 class C18t52LoopToLiveTest {
     private val app: Application = ApplicationProvider.getApplicationContext()

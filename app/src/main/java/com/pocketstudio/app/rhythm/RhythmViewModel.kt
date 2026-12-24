@@ -1904,6 +1904,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     data class RemixCut(val lane: Int, val message: String)
     internal val _remixCut = MutableStateFlow<RemixCut?>(null)
     val remixCut: StateFlow<RemixCut?> = _remixCut.asStateFlow()
+    init { watchCutCard() }
 
     fun stemToPad(stem: Int, bars: Int) { stemToPadBody(stem, bars) }
 

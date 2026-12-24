@@ -22,7 +22,7 @@ import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Duration
 
-/** CHERCHE-18, zone remix (red tests, nothing repaired): the project's tempo moved while a separated song is there. */
+/** Lot C18T-52: the project's tempo moved while a separated song is there. */
 @RunWith(RobolectricTestRunner::class)
 class C18t52OtherSongTest {
     private val app: Application = ApplicationProvider.getApplicationContext()

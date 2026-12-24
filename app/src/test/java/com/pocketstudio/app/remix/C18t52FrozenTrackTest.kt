@@ -39,7 +39,7 @@ import java.time.Duration
 import kotlin.math.PI
 import kotlin.math.sin
 
-/** CHERCHE-18, zone remix (recording): a sound of the phone or a generated one, put on an audio track that holds takes, or a
+/** Lot C18T-52: a sound of the phone or a generated one, put on an audio track that holds takes, or a
  * frozen instrument. Red on the frozen code; the controls (« Nouvelle prise ») are green. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")

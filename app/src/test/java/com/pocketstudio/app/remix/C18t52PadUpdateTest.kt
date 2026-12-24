@@ -27,7 +27,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.time.Duration
 
-/** CHERCHE-18, zone remix (red tests, nothing repaired): a piece moved after it was put on a pad, a send taken back. */
+/** Lot C18T-52: a piece moved after it was put on a pad, a send taken back. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w400dp-h890dp-xxhdpi")

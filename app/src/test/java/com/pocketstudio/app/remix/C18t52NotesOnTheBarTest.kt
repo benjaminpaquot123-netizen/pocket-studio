@@ -25,7 +25,7 @@ import java.time.Duration
 import kotlin.math.sin
 
 /**
- * CHERCHE-18, zone « remix »: where a separated song comes in when it starts past its own first bars,
+ * Lot C18T-52: where a separated song comes in when it starts past its own first bars,
  * and where the notes followed from its voice fall when its first beat is not at 0 s.
  * Red on the frozen code; the controls (named « control ») are green.
  */

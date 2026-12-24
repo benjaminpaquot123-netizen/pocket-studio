@@ -5,7 +5,6 @@ import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
-import com.pocketstudio.model.audioPlays
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

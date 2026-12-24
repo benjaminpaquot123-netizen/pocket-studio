@@ -25,7 +25,7 @@ import java.time.Duration
 import kotlin.math.sin
 
 /**
- * CHERCHE-18, zone « remix »: « La basse en notes » on the 303, for a song in three beats and a long brick. The
+ * Lot C18T-52: « La basse en notes » on the 303, for a song in three beats and a long brick. The
  * 303 loops its line: a line that is not a whole number of bars leaves the song's bars at its second pass.
  */
 @RunWith(RobolectricTestRunner::class)

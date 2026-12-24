@@ -26,7 +26,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /**
- * CHERCHE-18, zone « remix »: what is asked while the song is still being read or fitted to the project's tempo:
+ * Lot C18T-52: what is asked while the song is still being read or fitted to the project's tempo:
  * sharing it, exporting it track by track, cutting it to a pad.
  */
 @RunWith(RobolectricTestRunner::class)

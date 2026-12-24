@@ -31,3 +31,11 @@ filtre: c18t 05 C18t05PerfTest
 filtre: c18t 05 C18t05ArmedWordsTest
 filtre: c18t 05 C18t05CoupsTest
 filtre: c18t 05 C18t05FullPhoneSheetTest
+zone: c18t 08 386d1298459e4a513cf1e03c41741f9aebe12c29
+filtre: c18t 08 *C18t08Guide*
+filtre: c18t 08 *F02MelodySoundTest
+filtre: c18t 08 *GuideNavTest
+filtre: c18t 08 *Coquille7GuideOnMixTest
+filtre: c18t 08 *GuideJourneyTest
+filtre: c18t 08 *RepTuto4GuidePanelTest
+filtre: c18t 08 *Zone3Round2Test

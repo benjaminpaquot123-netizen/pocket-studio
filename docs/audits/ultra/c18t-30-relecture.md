@@ -1,4 +1,4 @@
-relu : 3cedb4cc2f6eafd6f21c7d8a2a48e36a22ad101f
+relu : d173813fe8a8096bf8da5d7ca8e1abbc0109e7fe
 
 # Relecture neuve : lot C18T-30 (Remix)
 
@@ -35,5 +35,7 @@ Relus : le lot à 1962e4ea, puis la retouche `1962e4ea..3cedb4cc` sur `app/src`.
 - Fusion 1962e4ea, `R/padlive/PadLiveScreen.kt` : les deux côtés sont gardés.
 - Traductions `c18t_30.json` : 6 clés dans chacune des 14 langues, `%d` et `%s` présents, pas de contresens repéré.
 - Autres appelants de `VerifiedDownload` : inchangés. Perte de données dans les projets : aucune trouvée.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 3cedb4cc2f à d173813fe8. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-30-rapport.md`, `c18t-30.md`).
 
 Verdict : 0 bloquant, 0 grave

@@ -1,8 +1,8 @@
-relu : 030a73177112d52b89663b88f96a42a7764d8781
+relu : fe4a0ab9a9abcf159a4bf2eb5011e12a82aa0239
 
 Relecture neuve du lot C18T-32, branche `eq/c18t-32`. Suite des relectures de 19ebb4cf et de 69981eb3.
 Méthode : lecture seulement (code, tests, historique, rapport, traductions). Aucun test, aucune compilation, aucun essai sur téléphone. « Tenu » veut dire : le code lu fait ce que dit la phrase d'acceptation ; l'état officiel reste « tenté ».
-Depuis 69981eb3 : un seul commit, un seul fichier, le rapport du lot (+7/−5). Aucun code, test ni traduction n'a changé : les constats faits sur 69981eb3 valent pour cette tête.
+Depuis 69981eb3 : trois ajouts, tous de texte : le rapport du lot corrigé (030a7317, +7/−5), cette relecture enregistrée (bb85eb04) et la fusion de l'intégration 2eeb2d65 (fe4a0ab9), qui n'apporte que des notes (docs/DECISIONS.md +2, docs/audits/ultra/EN-COURS.md +12), sans marqueur de conflit et sans rien qui contredise le lot ou son rapport. Aucun code, test ni traduction n'a changé : les constats faits sur 69981eb3 valent pour fe4a0ab9.
 Abréviations : VM = library/SoundLibraryViewModel.kt, WS = library/WizardScreen.kt, PS = library/PackStore.kt, AR = ui/AppRoot.kt (sous app/src/main/java/com/pocketstudio/app/).
 
 ## Les 13 défauts

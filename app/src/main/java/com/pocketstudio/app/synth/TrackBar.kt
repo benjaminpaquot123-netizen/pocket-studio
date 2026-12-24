@@ -56,7 +56,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -328,7 +330,9 @@ fun TrackBar(
                         Box(
                             Modifier.size(30.dp).clip(CircleShape).background(c)
                                 .border(BorderStroke(if (i == t.color) 3.dp else 0.dp, Neon.TextPrimary), CircleShape)
-                                .clickable { ui.setColor(t.id, i); colouringId = null }
+                                // C18T-N5 (as C18-morceau-35): the colour and the choice, for TalkBack.
+                                .clickable(role = Role.RadioButton) { ui.setColor(t.id, i); colouringId = null }
+                                .semantics { contentDescription = colorName(i); selected = i == t.color }
                                 .testTag("track_color_$i"),
                         )
                     }
@@ -337,6 +341,18 @@ fun TrackBar(
             confirmButton = { TextButton(onClick = { colouringId = null }) { Text(tr("Fermer")) } },
         )
     }
+}
+
+/** The name of [TrackColors]' [i]th colour: the words of the « Pistes » screen (AudioTracksScreen.colorName, private there). */
+private fun colorName(i: Int): String = when (i) {
+    0 -> tr("Bleu ciel")
+    1 -> tr("Orange")
+    2 -> tr("Vert")
+    3 -> tr("Violet")
+    4 -> tr("Jaune")
+    5 -> tr("Turquoise")
+    6 -> tr("Rose")
+    else -> tr("Lavande")
 }
 
 /**

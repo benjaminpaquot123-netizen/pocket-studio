@@ -283,12 +283,13 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Every key still down let go (unplugged, « all notes off »): silent in the engine, and ended for
-     * the app too (step 4f: a cell recording or a Live take never keeps a note ringing to its end).
+     * the app too (step 4f: a cell recording or a Live take never keeps a note ringing to its end). As many ends as
+     * keys down on a note: the scale lock puts two keys on one, and the take waits for both (C18-rythme-268).
      */
     private fun releaseHeld() {
         val ended = synchronized(held) {
             if (NativeEngine.isAvailable) held.forEach { NativeEngine.liveNoteOff(it, trackOf[it]) }
-            val notes = held.toList() + acidOn.indices.filter { acidOn[it] }.map { playedAs[it].takeIf { p -> p >= 0 } ?: (it and 127) }
+            val notes = held.flatMap { n -> List(keysOn[n].coerceAtLeast(1)) { n } } + acidOn.indices.filter { acidOn[it] }.map { playedAs[it].takeIf { p -> p >= 0 } ?: (it and 127) }
             held.clear()
             acidOn.fill(false)
             playedAs.fill(-1)

@@ -154,6 +154,25 @@ class C18t43GuideTest {
         return sum / n
     }
 
+    /** The pad's sheet over the keys offers the sounds of the packs on the phone, as over the grid. */
+    @Test
+    fun aPadsSheetOverTheKeysOffersMyPacks() {
+        startOn("uk_garage", "sound.kick")
+        val pack = java.io.File(com.pocketstudio.app.library.PackStore.dir(h.app), "c18t43").apply { mkdirs() }
+        java.io.File(pack, "manifest.json").writeText("""{"id":"c18t43","name":"Pack du test","sounds":[{"file":"a.flac","kind":"kick","name":"Grosse caisse du test"}]}""")
+        try {
+            shell.tap("tab_simple_Clavier")
+            shell.idle(600)
+            openCard("sound.kick")
+            shell.tap("guide_open_other")
+            assertTrue("the pad's sheet", shell.reached(10_000) { shell.has("pad_sheet") })
+            val there = shell.reached(10_000) { h.vm.packsOnPhone.value.any { it.id == "c18t43" } }
+            assertTrue("my pack is not offered: ${h.vm.packsOnPhone.value.map { it.id }}", there)
+        } finally {
+            pack.deleteRecursively()
+        }
+    }
+
     /** V1-169. */
     @Test
     fun closingAPadsSheetLeavesMeInTheKeys() {

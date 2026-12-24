@@ -46,6 +46,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.PadLive
+import com.pocketstudio.model.Project
+import com.pocketstudio.model.switchScene
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.Neon
 
@@ -244,12 +246,18 @@ internal class UndoOffer(val pads: LivePads, val pack: String? = null, val takes
  * Lot F15, LP-46: a pack chosen, then the pads it brought. « Annuler » (one undo step) gives the pads of before back while
  * nothing else changed since: a failed pack (same pads after the wait), another edit, a tempo change or an undo end the offer.
  * T17-45: a pad cleared from its settings is offered back the same way.
+ * C18-live-56: any other change since (an effect, a level) ends it too, when the project [song] is told.
  */
 @androidx.compose.runtime.Stable
 internal class PackUndo {
     private var asked: Pair<String, LivePads>? = null
+    private var askedOver: Project? = null
     private var sawBusy = false
     private var tempo = 0.0
+    private var since: Project? = null
+
+    /** The pads as my own hand left them while the pack was made: one pad at a time, a pack brings them together (null: it came). */
+    private var byHand: LivePads? = null
 
     /** T17-45: the settings of this pad just closed, over these pads: « Vider » closes them, then empties the pad. */
     var closed by mutableStateOf<Pair<Int, LivePads>?>(null)
@@ -259,8 +267,10 @@ internal class PackUndo {
     var offered by mutableStateOf<UndoOffer?>(null)
         private set
 
-    fun chose(pack: String, pads: LivePads) {
+    fun chose(pack: String, pads: LivePads, song: Project? = null) {
         asked = pack to pads
+        askedOver = song
+        byHand = pads
         sawBusy = false
         offered = null
     }
@@ -274,7 +284,7 @@ internal class PackUndo {
         closed = null
     }
 
-    fun follow(busy: Boolean, pads: LivePads, canUndo: Boolean, tempoBpm: Double) {
+    fun follow(busy: Boolean, pads: LivePads, canUndo: Boolean, tempoBpm: Double, song: Project? = null) {
         val c = closed
         if (c != null && pads != c.second) {
             val cleared = pads == c.second.withAt(c.first, null)
@@ -284,24 +294,45 @@ internal class PackUndo {
                 asked = null
                 offered = UndoOffer(pads, pad = c.first)
                 tempo = tempoBpm
+                since = song?.undoKey()
                 return
             }
         }
         val a = asked
         if (a != null) {
+            val hand = byHand
+            if (busy && hand != null && pads != hand) byHand = pads.takeIf { (0 until LivePads.ALL).count { i -> pads.at(i) != hand.at(i) } == 1 }
             if (busy) {
                 sawBusy = true
                 return
             }
-            if (pads != a.second && canUndo) {
+            if (pads != a.second && canUndo && laid(a.first, pads, song)) {
                 offered = UndoOffer(pads, pack = a.first, takes = takesGone(a.second, pads))
                 tempo = tempoBpm
+                since = song?.undoKey()
                 asked = null
             } else if (sawBusy) asked = null
             return
         }
         val o = offered ?: return
-        if (busy || !canUndo || pads != o.pads || tempoBpm != tempo) offered = null
+        if (busy || !canUndo || pads != o.pads || tempoBpm != tempo) {
+            offered = null
+            return
+        }
+        val now = song?.undoKey()
+        if (sameStep(since, now)) since = now else offered = null
+    }
+
+    /**
+     * C18-live-122: the pack really put its pads: its page took its name (with the sounds, in one step), or, that page
+     * having had the same pack already (or no project told), the pads changed otherwise than by my hand.
+     */
+    private fun laid(pack: String, pads: LivePads, song: Project?): Boolean {
+        val over = askedOver
+        val named = if (song == null || over == null) null else over.padLive.shownPage.let { page ->
+            (song.padLive.packOf(page) == pack).takeUnless { it && over.padLive.packOf(page) == pack }
+        }
+        return named ?: (pads != byHand)
     }
 
     fun drop() {
@@ -314,6 +345,40 @@ internal class PackUndo {
         offered = null
     }
 }
+
+/**
+ * C18-live-56: this project without what « Annuler » does not count as a step: what is only shown or chosen while
+ * playing (scene, page, held effects' settings, loop, guide), and the pads and tempo, compared on their own. Two equal
+ * keys: the next « Annuler » still takes back what the offer names.
+ */
+internal fun Project.undoKey(): Project = switchScene(0).copy(
+    tempoBpm = Project().tempoBpm, tempoLead = null, live = LivePads(), livePadsPending = false, padLive = com.pocketstudio.model.PadLiveSet(),
+    liveFx = com.pocketstudio.model.LiveFxSettings(), liveQuantum = 1, liveQuantumFine = 0, loopPart = false,
+    guide = com.pocketstudio.model.guide.GuideState.EMPTY, songCuts = com.pocketstudio.model.SongCuts(), remix = remix.copy(seconds = 0.0),
+)
+
+/**
+ * From one [undoKey] to the other, no undo step was made: they are the same, or the pads of a performance were written
+ * on their track meanwhile, which comes a moment after it and is no step of its own (Project.withPadsTrack).
+ */
+internal fun sameStep(before: Project?, now: Project?): Boolean {
+    if (before == now) return true
+    if (before == null || now == null) return false
+    val written = now.audioTracks.filter { t -> before.audioTracks.none { it.id == t.id } }.ifEmpty { return false }
+    if (written.any { (it.clip ?: it.previous)?.name != DefaultNames.PADS_LIVE }) return false
+    val strips = written.map { com.pocketstudio.model.AudioTrack.mixerChannel(it.id) }
+    val without = now.mixer.channels.mapIndexed { i, c -> if (i in strips) before.mixer.channels.getOrNull(i) ?: c else c }
+    return now.copy(audioTracks = now.audioTracks - written.toSet(), mixer = now.mixer.copy(channels = without)) == before
+}
+
+/** [reservedPages], with the project they were read from: what « Annuler » needs to know if something else changed. */
+internal class ReservedPages(private val pages: Set<Int>, val song: Project) : Set<Int> by pages {
+    override fun equals(other: Any?) = other is ReservedPages && other.song === song && other.pages == pages
+    override fun hashCode() = pages.hashCode()
+}
+
+/** The project behind this screen (null: told without one, as the tests of the screen alone do). */
+internal val PadLiveUi.song: Project? get() = (reserved as? ReservedPages)?.song
 
 /** T17-46: the names of my takes (« Ma prise 1 ») that [before] had and [now] has no more. */
 internal fun takesGone(before: LivePads, now: LivePads): List<String> {
@@ -330,11 +395,13 @@ private fun isTakeName(name: String): Boolean =
  * T17-87: the pages of a « Live » project that hold nothing yet but fill themselves with their pack as soon as they are
  * shown (the rule of [PadLiveController.fillShownPage]): they are not said « vide ».
  */
-internal fun reservedPages(p: com.pocketstudio.model.Project): Set<Int> =
+internal fun reservedPages(p: Project): Set<Int> = ReservedPages(
     if (!p.padLive.home) emptySet()
     else (1 until PadLive.PAGE_NAMES.size).filter { page ->
         PadLive.filled(p.live, page) == 0 && p.padLive.packOf(page).isEmpty() && PadLive.FIRST_PACKS.getOrNull(page) != null
-    }.toSet()
+    }.toSet(),
+    p,
+)
 
 /** Lot F15, LP-46: how long « Pads du pack … · Annuler » stays under the pads. */
 internal const val PACK_UNDO_MS = 12_000L
@@ -369,8 +436,8 @@ internal fun PackUndoLine(offer: UndoOffer, undo: () -> Unit) {
 
 /**
  * Lot F15, LP-39: what the next undo step erases when it is a take just made (a Live perf, a take put on a pad or in a
- * brick); null otherwise. Another change after the take (pads, tempo) or nothing left to undo ends it: Annuler then
- * undoes that change as before.
+ * brick); null otherwise. Another change after the take (pads, tempo, C18-live-56: anything else undone in a step) or
+ * nothing left to undo ends it: Annuler then undoes that change as before.
  */
 @androidx.compose.runtime.Stable
 internal class TakeUndo {
@@ -383,6 +450,7 @@ internal class TakeUndo {
     private var placingFrom: LivePads? = null
     private var pads: LivePads? = null
     private var tempo = 0.0
+    private var since: Project? = null
     private var wasTakeDone = false
     private var wasDone = false
 
@@ -409,6 +477,7 @@ internal class TakeUndo {
                 else clear()
             }
             what != null && (ui.pads != pads || ui.tempoBpm != tempo || !ui.canUndo) -> clear()
+            what != null -> ui.song?.undoKey().let { now -> if (sameStep(since, now)) since = now else clear() }
         }
         wasTakeDone = ui.takeDone
         wasDone = done
@@ -418,6 +487,7 @@ internal class TakeUndo {
         what = said
         pads = ui.pads
         tempo = ui.tempoBpm
+        since = ui.song?.undoKey()
     }
 
     fun stopPlacing() {

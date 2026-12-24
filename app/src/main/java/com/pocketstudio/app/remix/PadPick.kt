@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,7 +42,8 @@ fun PadPickDialog(names: List<String>, onPick: (Int) -> Unit, onDismiss: () -> U
         // Audit ultra round 3, zone 1, n° 4: asked before every drum sound covered (a « free » kit pad holds a Tom médium too).
         title = { Text(tr("Sur quel pad ?")) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // The phone lying down is too short for four rows: they scroll (C18-remix-165).
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
                     tr("Le son du pad touché est remplacé (la flèche retour le remet)."),
                     style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
@@ -213,8 +216,18 @@ internal object CutVisits {
     /** The same piece (song, stem, start and end) whatever its fades. */
     private fun same(s: StemSelection) = StemSelection(s.setId, s.stem, s.startFrame, s.endFrame)
 
-    /** Whether one of [sels] was sent to the pads already. */
-    fun onPads(actions: StemBoardActions, sels: List<StemSelection>): Boolean = of(actions)?.onPads?.let { pads -> sels.any { same(it) in pads } } == true
+    private fun router(actions: StemBoardActions): StemBoardRouter? = base(actions) as? StemBoardRouter
+
+    /** C18-remix-131: [heard] goes on, and [loop] goes round after it; false when [heard] is not what is heard. */
+    fun loopHeard(actions: StemBoardActions, heard: StemSelection, loop: StemSelection): Boolean = router(actions)?.loopHeard(heard, loop) == true
+
+    /**
+     * Whether one of [sels] is on a pad. The project's own board looks at its pads (C18-remix-21, C18-remix-63: a send
+     * refused, or taken back since, put nothing there); another one is known by what was sent.
+     */
+    fun onPads(actions: StemBoardActions, sels: List<StemSelection>): Boolean = router(actions)?.let { board -> sels.any(board::isOnPad) } ?: sent(actions, sels)
+
+    private fun sent(actions: StemBoardActions, sels: List<StemSelection>): Boolean = of(actions)?.onPads?.let { pads -> sels.any { same(it) in pads } } == true
 
     fun sentToPads(actions: StemBoardActions, sels: List<StemSelection>) {
         of(actions)?.let { seen -> seen.added = sels.map(::same).filterTo(HashSet()) { it !in seen.onPads }; seen.onPads.addAll(seen.added) }

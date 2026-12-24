@@ -1,4 +1,4 @@
-relu : 7d734da208c734909ac034502306b1b86f3addd6
+relu : 0f0a0355692f051de5e2141aa7dae9dcdcaead11
 
 Le code a été lu et rejoué à 2a3349c8. Depuis, aucun code de l'appli ni du modèle n'a changé : seulement des tests, une phrase de décision et les textes du lot. `git diff 420c88c6 7d734da2` est lu en entier : `C18t61SecondPartTest.kt` (neuf), deux tests de plus dans `C18t61RollTest.kt`, un dans `C18t61UndoTest.kt`, le rapport.
 
@@ -45,5 +45,24 @@ Relecture du lot C18T-61 par un relecteur neuf, qui n'a pas écrit ce code. Aucu
 - Les tests côté appli n'ont pas été rejoués ; leur vert vient des journaux du lot. Celui de la tête ne donne pas de nombre, et celui des 8 rouges n'en nomme plus que 2 ; les 6 autres sont déduits.
 - Que les 2 rouges de la garde soient hérités, et que C18T-10 répare celui du clavier ; que le self-test ait tourné sur 21ac48f3 (le journal lu ne nomme pas le commit).
 - C18-rythme-82 par une vraie prise au micro ou au clavier, ni à l'oreille.
+
+## Relecture neuve de la fusion de C18T-01 et C18T-10 (2026-12-24)
+
+Relu : tête fddb93bf2c du lot C18T-61, comparée à l'ancienne relecture 7d734da208, à la tête du lot juste avant les fusions (561b0c2240), à C18T-01 (2050821089) et à C18T-10 (8069dbc63a). Lecture seule.
+
+Constats : aucun défaut trouvé (bloquant 0, grave 0, moyen 0, mineur 0).
+
+- Fusions rejouées. 99e7604451 (entrée de 01) : 28 fichiers résolus à la main, tous des catalogues de textes (`c18t_01.json` et `c18t_18.json`, 14 langues), où une zone vide `{}` rencontrait une zone remplie. La résolution garde la zone remplie ; seuls les marqueurs et le `{}` partent. fddb93bf2c (entrée de 10) : identique à la fusion automatique, rien de résolu à la main.
+- Code : aucun fichier de code n'a été changé à la fois par le lot et par 01 ou 10. Les fichiers du lot (History.kt, NoteEdits.kt, Notes.kt, SimpleMelody.kt, PianoRoll.kt et ses tests) sont identiques, à l'octet près, à leur version d'avant les fusions ; tout le reste du code est identique à la tête de 10, qui contient tout le code de 01 (seul le dernier commit de 01, la relecture `c18t-01-relecture.md`, manque à 10 ; la tête du lot a bien cette dernière version).
+- Catalogues : les 14 langues ont des JSON valides, sans clé répétée dans un même fichier. Aucune clé ni aucun fichier perdu par rapport au lot, à 01 et à 10. Zones remplies, mêmes clés partout : c18t_01 : 17, c18t_10 : 4, c18t_18 : 9. Elles sont identiques à celles de leur lot d'origine, sans clé commune entre elles. Aucune de leurs clés n'existe dans une autre zone (vérifié en anglais, arabe et polonais).
+- `I18n.kt` : identique à celui de 01 et de 10 ; toutes les zones présentes sont déclarées (91 zones c18t pour 91 fichiers).
+- Usages croisés : le lot change la façon de grouper les pas d'annulation (`History.kt`) ; 01 et 10 ajoutent des boutons « Annuler » et le message `undoAndSay` (`AppRoot.kt:6128`). Ils passent par `vm.undo()` et `undoneSaid`, et `History` garde `undo`, `lastTag`, `top` et `undoDepth` : pas de contradiction vue. Aucun appel à l'ancienne façon de `NoteEdits.paste`, `humanize` ou `SimpleMelody`.
+- Anciens textes : plus aucun « %3$d pistes » ni « les 20 règles de mélodie » dans le code Kotlin.
+- Propreté : aucun marqueur de conflit, lien symbolique, fichier audio ou fichier de clé ; aucun secret repéré par recherche de motifs dans les lignes ajoutées.
+- Rappel, antérieur aux fusions et non recompté ici : le point moyen de l'ancienne relecture (« Coller » peut enlever la dernière note de la mesure copiée, `NoteEdits.kt:151`, `PianoRoll.kt:188` et `:239`) est toujours dans le code, inchangé.
+
+Pas vérifié : aucune compilation ni aucun test lancé (la compatibilité est établie par lecture et recherche, pas prouvée par une CI) ; aucun écran regardé, rien écouté ; qualité des traductions de 01 et de 10 ; le fond de 01 et de 10, qui ont leur propre relecture ; les scripts de banc et le détail du tuto (`TutoController.kt`, `TutoPanel.kt`), parcourus seulement ; les tests rouges hérités cités dans le rapport du lot, non rejoués.
+
+`relu` passe de 7d734da208 à 0f0a035569 (relecteur neuf sur fddb93bf2c ; seul le rapport a changé ensuite, complété par PRÉPA-50).
 
 Verdict : 0 bloquant, 0 grave

@@ -90,7 +90,12 @@ class C18t35RefaireTest {
         assertNotNull("the card of the keys' take is still there", vm.noteTake.value)
         vm.redoTake()
         idle()
-        assertTrue("the two notes are gone (${vm.pitches(track)}) and no new take began", vm.recording.value || vm.pitches(track) == listOf(60, 62))
+        val kept = vm.pitches(track)
+        val began = vm.recording.value
+        // The microphone's watch ends with the test, before its false engine goes.
+        vm.cancelAudioRecording()
+        idle()
+        assertTrue("the two notes are gone ($kept) and no new take began", began || kept == listOf(60, 62))
     }
 
     @Test

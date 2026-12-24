@@ -357,6 +357,8 @@ fun RemixScreen(
         ui.sets.firstOrNull { it.id == asked }?.let { set ->
             workshopOpen = null
             cutBack = null
+            cutAgain = null
+            cutTicks = emptyList()
             // Another song is on the board: neither its cut nor its board waits in front of the one asked for.
             if (ui.board?.setId != asked) { cutOpen = false; boardOpen = false }
             cutSong(set)

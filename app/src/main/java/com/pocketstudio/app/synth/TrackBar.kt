@@ -232,7 +232,7 @@ fun TrackBar(
                     ui.changeSound?.let { change ->
                         DropdownMenuItem(text = { Text(tr("Changer le son")) }, onClick = { menuFor = null; change(t.id) }, modifier = Modifier.testTag("track_menu_sound"))
                     }
-                    ui.soundSettings?.let { settings ->
+                    ui.soundSettings?.takeIf { hasOwnSettings(t) }?.let { settings ->
                         DropdownMenuItem(text = { Text(tr("Régler le son (filtre, enveloppe…)")) }, onClick = { menuFor = null; settings(t.id) }, modifier = Modifier.testTag("track_menu_settings"))
                     }
                     DropdownMenuItem(text = { Text(tr("Renommer")) }, onClick = { menuFor = null; renamingId = t.id })
@@ -421,3 +421,7 @@ internal fun Modifier.revealEnd(): Modifier = composed {
         if (reveal.target != whole) reveal.target = whole
     }
 }
+
+/** C18-rythme-339: a filter or an envelope to set: the synth, Plaits and a sound file have theirs; an instrument and the 808 none. */
+private fun hasOwnSettings(t: InstrumentTrack): Boolean = t.instrument == null &&
+    (t.engine <= InstrumentTrack.ENGINE_SAMPLED || (t.engine == InstrumentTrack.ENGINE_MULTI && t.multi.pack == null))

@@ -109,6 +109,7 @@ import com.pocketstudio.app.sounds.SoundLooks
 import com.pocketstudio.model.DefaultNames
 import com.pocketstudio.model.LiveClip
 import com.pocketstudio.model.LivePads
+import com.pocketstudio.model.TrackRoles
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.ui.MonoStyle
 import com.pocketstudio.ui.Neon
@@ -900,7 +901,7 @@ private fun familyOf(name: String): String? {
             w.startsWith("clap") -> "clap"
             w.startsWith("hat") || w.startsWith("charley") || w.startsWith("hihat") -> "hat"
             w.startsWith("perc") -> "perc"
-            w.startsWith("bass") || w == "sub" || w.startsWith("808") -> "basse"
+            (w.startsWith("bass") && !TrackRoles.isBassoonName(w)) || w == "sub" || w.startsWith("808") -> "basse"
             w.startsWith("nappe") || w == "pad" || w == "pads" || w.startsWith("strings") -> "nappes"
             w.startsWith("lead") || w.startsWith("synth") -> "lead"
             w.startsWith("stab") || w.startsWith("hoover") -> "stab"

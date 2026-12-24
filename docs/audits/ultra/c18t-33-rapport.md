@@ -135,13 +135,14 @@ Aucune de c18t_33.json.
 Sur `74c3a878b` (dernier code, intégration du paquet 49 comprise) :
 - le lot et les anciens tests des fichiers touchés (229 classes) : 1 rouge, hérité ;
 - `:project-model:test` entier : 1958 tests, 1 rouge hérité, 1 sauté ;
-- `scripts/bench/garde-transverse.sh` : vert, 48 classes, 757 tests ;
-- `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge.
+- `scripts/bench/garde-transverse.sh` : 48 classes vertes (757 tests), mais « ROUGE langues » pour le seul `I18nCatalogTest` hérité, donc rouge au total ;
+- `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge ;
+- à part, les tests annoncés rouges par la fiche : 3 rouges hérités (`MuteSoloEverywhereTest`, 2 `CountWordsTest`).
 Captures regardées en entier, pas commitées : fenêtre du modèle (100 % et 200 %), fenêtres de suppression, chanson gardée 24 h, « Retirer du morceau ».
 
 ## Ce qui n'est pas vert
 - `WhereUsedBadgeTest#eachTileSaysWhereItsPieceServesTheLatestFirst` : hérité de C18T-55 (faac7404f). Le test attend « Live · Refrain · Pad 5 », l'appli dit « … Pad 5 du Live ». Absent du rapport de ce lot.
-- `MuteSoloEverywhereTest#everyScreenWithMuteOrSoloUsesTheSharedButtons` : hérité de C18T-55 (`RhythmScreen.kt` dessine son propre bouton muet). Absent du rapport de ce lot.
+- `MuteSoloEverywhereTest#everyScreenWithMuteOrSoloUsesTheSharedButtons` : hérité de C18T-36 (ffcf73692), entré par la branche de C18T-55 : `RhythmScreen.kt` dessine lui-même le repère « coupé ».
 - `I18nCatalogTest#noTranslationIsLeftUnused` : hérité, aucune clé de c18t_33.json.
 - `BenchTour1Test#theMicrophoneHearsAVoice` : rouge une fois dans la garde du 2026-12-23 (46 864 échantillons lus pour 48 000), vert avant, puis 3 fois sur 3 seul, dans les deux self-tests et dans la dernière garde. Instable, cause non cherchée, hors de mes fichiers.
 - `CountWordsTest#everyCountHasItsFormsInEveryLanguage` et `#aCountedWordGoesThroughThePluralRule` : hérités, rien de C18T-33 dans leurs messages.

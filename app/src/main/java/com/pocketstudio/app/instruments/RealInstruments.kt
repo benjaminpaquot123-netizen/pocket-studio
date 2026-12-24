@@ -2,7 +2,8 @@ package com.pocketstudio.app.instruments
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -30,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -94,6 +96,7 @@ private fun iconOf(category: String): ImageVector = when (category) {
     else -> Icons.Filled.MusicNote
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
     Column(modifier.testTag("real_instruments"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -103,11 +106,12 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
         )
         if (ui.items.any { it.state == RealState.Offline }) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // The button goes under the sentence when both do not fit side by side (a small phone, big letters).
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 Text(
                     tr("Il faut une connexion internet pour télécharger un instrument réel."),
                     style = MaterialTheme.typography.bodyMedium, color = Neon.Amber,
-                    modifier = Modifier.weight(1f).testTag("real_offline").semantics { liveRegion = LiveRegionMode.Polite },
+                    modifier = Modifier.testTag("real_offline").semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 ui.retry?.let { TextButton(onClick = it, modifier = Modifier.testTag("real_retry")) { Text(tr("Réessayer")) } }
             }
@@ -136,7 +140,10 @@ fun RealInstruments(ui: RealInstrumentsUi, modifier: Modifier = Modifier) {
             val e = item.entry
             val subtitle = when (val st = item.state) {
                 is RealState.Missing -> tr("À télécharger : %s", st.sizeLabel)
-                is RealState.Downloading -> tr("Téléchargement… %d %%", (st.progress * 100).roundToInt())
+                is RealState.Downloading -> (st.progress * 100).roundToInt().let { percent ->
+                    // In big letters the word has no room beside the stop button: the ring and the number say it.
+                    if (LocalDensity.current.fontScale > 1.5f) "$percent %" else tr("Téléchargement… %d %%", percent)
+                }
                 is RealState.Ready -> if (st.loading) tr("Préparation…") else tr(e.description)
                 RealState.Unavailable -> tr("Bientôt disponible")
                 RealState.Checking -> tr("Chargement…")

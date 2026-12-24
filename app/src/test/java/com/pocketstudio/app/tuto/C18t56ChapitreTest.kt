@@ -85,4 +85,17 @@ class C18t56ChapitreTest {
         c.goTo(1, 0); settle()
         assertEquals(1 to 0, c.ui.value!!.chapter to c.ui.value!!.step)
     }
+
+    /** In Pro an example not heard holds nothing back: a chapter never begun still opens on its example, not after it. */
+    @Test
+    fun unChapitreJamaisCommenceSOuvreSurSonExemple() {
+        val all = TutoCourse.of("trap")!!.chaptersFor(TutoLevel.Pro)
+        val at = all.indices.first { it > 0 && all[it].steps.size > 1 && all[it].steps[0].listening }
+        store.saved["p1"] = TutoProgress("trap", TutoLevel.Pro, done = emptySet(), current = all[0].steps[0].id)
+        val c = controller(MutableStateFlow(TutoTarget.of("trap")!!.blank()))
+        c.resume(); settle()
+        assertTrue("witness: the example counts as settled", c.ui.value!!.settled(all[at].steps[0]))
+        c.goTo(at); settle()
+        assertEquals(at to 0, c.ui.value!!.chapter to c.ui.value!!.step)
+    }
 }

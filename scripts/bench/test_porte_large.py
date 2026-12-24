@@ -19,6 +19,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,21 +79,34 @@ echo "gradle $*" >> "$PS_TOY_CALLS"
 """
 
 # The registry's stand-in: asks the piece to stop while the portal writes zone b's traces (PS_TOY_STOP).
+# (PS_TOY_STOP: « 1 » or a signal's name. Played as the origin's post-receive hook too, for a stop just after the push.)
 STOPS = """import os, signal, sys, time
-with open("docs/audits/registre-echecs.tsv", "a") as f:
-    f.write("d\\t" + "\\t".join(sys.argv[2:]) + "\\n")
-if os.environ.get("PS_TOY_STOP") and sys.argv[2].endswith("-b"):
+pushed = os.path.basename(sys.argv[0]) == "post-receive"
+if not pushed: # the portal's own call
+  with open("docs/audits/registre-echecs.tsv", "a") as f:
+      f.write("d\\t" + "\\t".join(sys.argv[2:]) + "\\n")
+how = os.environ.get("PS_TOY_STOP", "").replace("PUSH-", "") if os.environ.get("PS_TOY_STOP", "").startswith("PUSH-") == pushed else ""
+if how and (pushed or sys.argv[2].endswith("-b")):
     p = os.getppid()
     while p > 1:
         with open(f"/proc/{p}/cmdline", "rb") as f:
             args = f.read().split(b"\\0")
         if args[1:3] == [b"-I", b"-"] and b"--morceau" in args:
-            os.kill(p, signal.SIGTERM)
+            os.kill(p, signal.SIGTERM if how == "1" else getattr(signal, "SIG" + how))
             time.sleep(3)
             break
         with open(f"/proc/{p}/stat") as f:
             p = int(f.read().rsplit(")", 1)[1].split()[1])
 """
+
+def folders():
+    """The working folder of every process that can be read."""
+    for p in os.listdir("/proc"):
+        try:
+            yield os.readlink(f"/proc/{p}/cwd")
+        except OSError:
+            pass
+
 
 # The judge's stand-in reads the summary as the real one does (« unsealed »), and says whether the boost reaches it.
 JUDGE = """
@@ -519,6 +533,113 @@ class Sentence2(Wide):
         self.assertEqual(self.sha(self.shop), head)
         self.assertEqual(git(self.shop, "status", "--porcelain", "-uall"), "")
         self.assertEqual(self.play("traces")[0], 0)
+
+    # PORTE-COUPEE (lot « rep-banc-restes-2 »): a zone with its decisions file, so that the portal has written
+    # docs/DECISIONS.md when the stop comes, just before the commit of its traces.
+    def cut(self, how, before=b""):
+        """The gate opened, its replays green, its traces stopped that way: (the packet's head, the exit code, the words)."""
+        write(os.path.join(self.shop, "scripts", "bench", "alerte-repetition.py"), STOPS)
+        write(os.path.join(self.shop, "docs", "DECISIONS.md"), "# Decisions\n")
+        self.registry = os.path.join(self.shop, "docs", "audits", "registre-echecs.tsv")
+        write(self.registry, "date\tchantier\tsujet\tresultat\tcause\tsource\n")
+        git(self.shop, "add", "scripts/bench/alerte-repetition.py", "docs/DECISIONS.md", "docs/audits/registre-echecs.tsv")
+        self.to_integration("toy: registry and decisions")
+        git(self.shop, "checkout", "-q", "eq/tour-9-b")
+        write(os.path.join(self.shop, "docs", "decisions", "tour-9-b.md"), "- a choice\n")
+        git(self.shop, "add", "docs/decisions/tour-9-b.md")
+        git(self.shop, "commit", "-q", "-m", "decisions of b")
+        write(os.path.join(self.shop, "docs/audits/ultra/tour-9-b-relecture.md"),
+              f"Relu : {self.sha(self.shop)}\n\nVerdict : 0 bloquant, 0 grave\n")
+        git(self.shop, "commit", "-q", "-am", "review b")
+        git(self.shop, "push", "-q", "origin", "eq/tour-9-b")
+        git(self.shop, "checkout", "-q", "fx-int")
+        self.heads = {z: self.sha(self.shop, f"eq/tour-9-{z}") for z in "ab"}
+        head = self.opened("a", "b", "--", "*FooTest")
+        self.played("rejeux-1", "rejeux-2", "filtres")
+        if before:
+            with open(self.registry, "ab") as f:
+                f.write(before)
+        code, out, _ = self.play("traces", PS_TOY_STOP=how)
+        return head, code, out
+
+    def assertBack(self, head, rows=b""):
+        self.assertEqual(self.sha(self.shop), head)
+        self.assertEqual(git(self.shop, "status", "--porcelain", "-uall").strip(), "M docs/audits/registre-echecs.tsv" if rows else "")
+        with open(self.registry, "rb") as f:
+            self.assertEqual(f.read().split(b"\n", 1)[1], rows)
+        self.assertEqual({z: self.sha(self.shop, f"eq/tour-9-{z}") for z in "ab"}, self.heads)
+
+    def assertWhole(self, head):
+        """The traces of the two zones are on origin, once each, and their stamp is green."""
+        now = self.there(PACKET)
+        subjects = git(self.origin, "log", "--format=%s", f"{head}..{now}").splitlines()
+        self.assertEqual(sorted(subjects), [f"Portal traces of the merge of {z} (tour-9)" for z in "ab"])
+        self.assertEqual(git(self.origin, "show", f"{now}:docs/DECISIONS.md").count("tour-9-b.md"), 1)
+        stamp = self.stamp("traces")["tampon.txt"]
+        self.assertIn(f"tete: {now}\n", stamp)
+        self.assertIn("vert", stamp)
+
+    def test_traces_stopped_just_before_their_commit_start_again_alone(self):
+        row = "2026-01-01\tother\t".encode() + b"\xe9 not utf-8\techec\tx\ty\n"
+        head, code, out = self.cut("TERM", before=row)
+        self.assertEqual(code, 143, out)
+        self.assertBack(head, row)
+        code, out, _ = self.play("traces")
+        self.assertEqual(code, 0, out)
+        self.assertWhole(head)
+
+    def test_traces_stopped_by_the_keyboard_or_a_closed_terminal_start_again_alone(self):
+        head, code, out = self.cut("INT")
+        self.assertEqual(code, 130, out)
+        self.assertNotIn("Traceback", out)
+        self.assertBack(head)
+        self.assertEqual(self.play("traces", PS_TOY_STOP="HUP")[0], 129)
+        self.assertBack(head)
+        code, out, _ = self.play("traces")
+        self.assertEqual(code, 0, out)
+        self.assertWhole(head)
+
+    def test_a_gate_killed_during_its_traces_is_repaired_by_the_next_launch(self):
+        head, code, out = self.cut("KILL")
+        self.assertNotEqual(code, 0, out)
+        code, out, _ = self.play("prevol-garde")            # any piece of the gate repairs, not the traces alone
+        self.assertEqual(code, 0, out)
+        self.assertIn("traces coupées", out)
+        self.assertBack(head)
+        code, out, _ = self.play("traces")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("traces coupées", out)
+        self.assertWhole(head)
+
+    def test_a_workshop_moved_on_by_hand_after_a_kill_is_left_as_it_is(self):
+        self.cut("KILL")
+        end = time.time() + 60                              # (the portal, left alone, ends by itself)
+        while any(os.path.realpath(self.shop) == there for there in folders()) and time.time() < end:
+            time.sleep(0.2)
+        git(self.shop, "commit", "-q", "--allow-empty", "-m", "somebody's own commit")
+        mine = self.sha(self.shop)
+        self.assertRefused(self.play("traces"), "tête poussée du paquet")
+        self.assertEqual(self.sha(self.shop), mine)
+
+    def test_traces_cut_just_after_their_push_are_kept(self):
+        hook = os.path.join(self.origin, "hooks", "post-receive")
+        write(hook, "#!/usr/bin/env python3\n" + STOPS)
+        os.chmod(hook, 0o755)
+        for how in ("TERM", "KILL"):
+            with self.subTest(how):
+                if how == "TERM":
+                    head, code, out = self.cut("PUSH-TERM")
+                    self.assertEqual(code, 143, out)
+                else:
+                    git(self.shop, "push", "-q", "-f", "origin", f"{head}:refs/heads/{PACKET}")
+                    git(self.shop, "reset", "-q", "--hard", head)
+                    code, out, _ = self.play("traces", PS_TOY_STOP="PUSH-KILL")
+                    self.assertNotEqual(code, 0, out)
+                self.assertNotEqual(self.there(PACKET), head)
+                self.assertEqual(self.sha(self.shop), self.there(PACKET))
+                code, out, _ = self.play("traces")
+                self.assertEqual(code, 0, out)
+                self.assertWhole(head)
 
     def test_the_traces_are_a_piece_too(self):
         head = self.opened("a", "b", "c", "--", "*FooTest")

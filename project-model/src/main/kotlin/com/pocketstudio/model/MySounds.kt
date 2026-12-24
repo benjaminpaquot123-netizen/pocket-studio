@@ -59,7 +59,11 @@ data class MySound(
 }
 
 @Serializable
-private data class MySoundIndex(val version: Int = 1, val sounds: List<MySound> = emptyList())
+private data class MySoundIndex(
+    val version: Int = 1,
+    /** Null: a file that holds no list, which is not the list of a user who keeps nothing. */
+    val sounds: List<MySound>? = null,
+)
 
 /** Pure rules of the personal library: the kind a new sound gets, its default name. */
 object MySounds {
@@ -117,7 +121,9 @@ object MySounds {
  * [newFile]) before its entry is added, so a sound listed always has its file. A file nobody lists
  * (the app stopped between the two) is removed after an hour. An index that cannot be read is set
  * aside (`index-illisible-<time>.json`), never written over, and from then on no file is removed any
- * more: the sounds it named are named by nothing else. Calls are serialised on this object.
+ * more: the sounds it named are named by nothing else. The same goes for an index that is gone while
+ * sounds are there, or that is read only in part: before it is written again, what it said is kept
+ * beside it (`index-incomplet-<time>.json`, C18T-93). Calls are serialised on this object.
  */
 class MySoundStore(val dir: File) {
     private val index = File(dir, INDEX)
@@ -126,6 +132,12 @@ class MySoundStore(val dir: File) {
     /** False after an unreadable index could not be set aside: nothing is written then. */
     var writable = true
         private set
+
+    /** Whether the last [read] found a list, took every entry of it, and each has its own file. */
+    private var whole = true
+
+    /** Whether the last [read] left out something the list said, which the next [write] would lose. */
+    private var refused = false
 
     /**
      * True while a list that could not be read has not been told to the user ([damageTold]): their
@@ -139,6 +151,8 @@ class MySoundStore(val dir: File) {
     fun damageTold() = asides().forEach { runCatching { toldMark(it).createNewFile() } }
 
     private fun asides(): List<File> = dir.listFiles().orEmpty().filter { it.name.startsWith(ASIDE) && it.name.endsWith(".json") }
+
+    private fun partials(): List<File> = dir.listFiles().orEmpty().filter { it.name.startsWith(PARTIAL) && it.name.endsWith(".json") }
 
     private fun toldMark(aside: File) = File(dir, aside.name.removeSuffix(".json") + ".dit")
 
@@ -179,8 +193,11 @@ class MySoundStore(val dir: File) {
     fun delete(id: String): Boolean {
         val all = read()
         val gone = all.firstOrNull { it.id == id } ?: return false
-        write(all - gone)
-        File(dir, gone.file).delete()
+        val left = all - gone
+        val sure = !refused
+        write(left)
+        // A refused entry may name this file too: it stays then, beside the memory of that list.
+        if (sure && left.none { it.file == gone.file }) File(dir, gone.file).delete()
         return true
     }
 
@@ -190,13 +207,14 @@ class MySoundStore(val dir: File) {
     /**
      * Files no entry names, untouched for [STALE_MS] (a sound written while the app was stopped
      * before it was listed), and `.tmp` files as old: removed. Listed entries are never touched, and
-     * nothing is removed beside a list that could not be read (C18-fichiers-15).
+     * nothing is removed beside a list that could not be read (C18-fichiers-15), that is missing, or
+     * that was read only in part, now or before (C18T-93): a file it does not name may be a kept sound.
      */
     @Synchronized
     fun cleanUp(now: Long = System.currentTimeMillis()) {
         // Read first: it is what finds the list damaged and sets it aside.
         val listed = read().map { it.file }.toSet() + INDEX
-        if (!writable || asides().isNotEmpty()) return
+        if (!writable || !whole || asides().isNotEmpty() || partials().isNotEmpty()) return
         dir.listFiles().orEmpty().filter {
             it.isFile && it.name !in listed && it.lastModified() < now - STALE_MS
         }.forEach { it.delete() }
@@ -212,10 +230,19 @@ class MySoundStore(val dir: File) {
     }
 
     private fun read(): List<MySound> {
+        whole = false
+        refused = false
         if (!index.exists()) return emptyList()
         return try {
-            json.decodeFromString(MySoundIndex.serializer(), index.readText(Charsets.UTF_8)).sounds
-                .map { it.sanitized() }.filter { it.isSafe }.distinctBy { it.id }
+            val text = index.readText(Charsets.UTF_8)
+            val all = json.decodeFromString(MySoundIndex.serializer(), text).sounds
+                ?: throw IOException("index sans liste")
+            all.map { it.sanitized() }.filter { it.isSafe }.distinctBy { it.id }
+                .also { taken ->
+                    refused = taken.size < all.size || !says(text, all)
+                    // [newFile] gives a sound its id and its file from one name: any other pair is two entries mixed up.
+                    whole = !refused && taken.all { it.file == "${it.id}.wav" && File(dir, it.file).isFile }
+                }
         } catch (e: Exception) {
             val aside = File(dir, "$ASIDE${System.currentTimeMillis()}.json")
             if (!index.renameTo(aside)) writable = false
@@ -223,20 +250,53 @@ class MySoundStore(val dir: File) {
         }
     }
 
+    /**
+     * Whether [text] is what [write] writes for [sounds], give or take the fields older lists do not have.
+     * A hole in a list can leave it readable, two entries melted into one: only the text shows it.
+     */
+    private fun says(text: String, sounds: List<MySound>): Boolean =
+        text.replace(NOT_A_PIECE, "") == encode(sounds).replace(NOT_A_PIECE, "")
+
+    private fun encode(sounds: List<MySound>): String = json.encodeToString(MySoundIndex.serializer(), MySoundIndex(sounds = sounds))
+
     private fun write(sounds: List<MySound>) {
         if (!writable) throw IOException("index illisible et pas mis de côté : pas réécrit")
         dir.mkdirs()
-        val tmp = File(dir, "$INDEX.tmp")
+        if (!whole) rememberPartial(sounds)
+        writeWhole(index, encode(sounds).toByteArray(Charsets.UTF_8))
+    }
+
+    /** [bytes] in [file], all of them or none: a flushed `.tmp`, then renamed. */
+    private fun writeWhole(file: File, bytes: ByteArray) {
+        val tmp = File(dir, file.name + ".tmp")
         FileOutputStream(tmp).use { out ->
-            out.write(json.encodeToString(MySoundIndex.serializer(), MySoundIndex(sounds = sounds)).toByteArray(Charsets.UTF_8))
+            out.write(bytes)
             out.fd.sync()
         }
-        if (!tmp.renameTo(index)) throw IOException("renommage impossible")
+        if (!tmp.renameTo(file)) throw IOException("renommage impossible")
+    }
+
+    /**
+     * Before [sounds] replace a list that was not whole, if the folder holds a sound they do not name:
+     * that list is copied beside (an empty file when there was none). Once is enough, unless the list
+     * read now said something else that was left out. Throws when it cannot be: the list is not written then, and nothing is lost.
+     */
+    private fun rememberPartial(sounds: List<MySound>) {
+        if (!refused && partials().isNotEmpty()) return
+        val named = sounds.map { it.file }.toSet()
+        if (dir.listFiles().orEmpty().none { it.isFile && it.name.endsWith(".wav") && it.name !in named }) return
+        val said = if (index.exists()) index.readBytes() else ByteArray(0)
+        if (partials().any { it.readBytes().contentEquals(said) }) return
+        writeWhole(File(dir, "$PARTIAL${System.currentTimeMillis()}.json"), said)
     }
 
     companion object {
         const val INDEX = "index.json"
         private const val ASIDE = "index-illisible-"
+        /** What a list read only in part said, before it was written again: no file is removed beside it. */
+        private const val PARTIAL = "index-incomplet-"
+        /** What a sound that is no piece of a song says of it: a list written before those fields has none of it. */
+        private const val NOT_A_PIECE = ",\"setId\":\"\",\"start\":-1,\"end\":-1"
         /** The library's folder under the app's files. */
         const val DIR = "mysounds"
         const val STALE_MS = 3_600_000L

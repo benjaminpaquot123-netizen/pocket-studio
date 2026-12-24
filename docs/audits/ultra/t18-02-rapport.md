@@ -45,9 +45,9 @@ chemin: Assistant, résumé | test: T1802AssistantTest#theSummaryWithoutAMelodyS
 chemin: Nouveau morceau, nom proposé, liste lue après l'ouverture | test: T1802LateListTest#theNameFollowsTheListReadAfterThePage
 chemin: Nouveau morceau, nom proposé, démarrage à froid | test: T1802NewNameTest#rightAfterAColdStartTheNameIsNew
 chemin: Assistant, famille refermée | test: T1802AssistantTest#foldingAFamilyStopsItsExcerpt
-corrige: V2-026 | gravité: gêne
-corrige: V2-151 | gravité: gêne
-corrige: V2-015 | gravité: gêne
-corrige: V2-038 | gravité: gêne
-corrige: V1-083 | gravité: gêne
-corrige: V2-122 | gravité: gêne
+corrige: V2-026 | gravité: moyen
+corrige: V2-151 | gravité: moyen
+corrige: V2-015 | gravité: moyen
+corrige: V2-038 | gravité: moyen
+corrige: V1-083 | gravité: moyen
+corrige: V2-122 | gravité: moyen

@@ -70,4 +70,16 @@ class C18tN6PartsModelTest {
         assertTrue("its fill is no longer known", p.endsOnFill(0))
         assertTrue("a second fill is added", p.fillAtEnd(0).song.size == p.song.size)
     }
+
+    /** The same first part, another one put before it since: its fill is still its own, for the ending of the part and the break after it. */
+    @Test
+    fun theFirstPartMadeItsOwnThenMovedKeepsItsFill() {
+        val p = Project(
+            drums = drums, scenes = listOf(Scene("A", drums, label = "Intro"), Scene("B", other, label = "Drop")),
+            song = listOf(SongPart(0, 4), SongPart(1, 4)),
+        ).sanitized().fillAtEnd(0).variationOfPart(0)
+        val moved = p.copy(song = listOf(p.song.last()) + p.song.dropLast(1))
+        assertTrue("control: « Intro » is second", moved.sceneLabel(moved.song[1].scene) == "Intro" && moved.isFillPart(moved.song[2]))
+        assertTrue("its fill is no longer known", moved.endsOnFill(1))
+    }
 }

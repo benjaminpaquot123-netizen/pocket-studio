@@ -225,8 +225,10 @@ fun SimpleMixScreen(
     val faders = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     var shrunk by remember { mutableStateOf(0) }
     var lastHeight by remember { mutableStateOf(0) }
+    var lying by remember { mutableStateOf(false) }
     // Lot REP-T17-MIX, T17-35 (DESIGN rule 17): the ▶ of each track lay under a short screen's edge with nothing to say so.
     val hint = com.pocketstudio.ui.rememberScrollHint()
+    val lyingDown = androidx.compose.ui.platform.LocalConfiguration.current.let { it.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE && it.screenHeightDp < 480 }
     // The page itself, moved whole (its scrolls and states with it) between the two frames below.
     val content by rememberUpdatedState<@Composable () -> Unit> {
     Column(
@@ -267,10 +269,19 @@ fun SimpleMixScreen(
         val headH = LocalHeadLook.current?.height ?: 40.dp
         val density = LocalDensity.current
         // Not while the tutorial runs: its own reveal brings in the control a step names (two requests cancel each other).
-        androidx.compose.runtime.LaunchedEffect(shrunk) {
-            if (shrunk > 0 && !com.pocketstudio.app.tuto.TutoHints.active) with(density) {
-                val top = (12.dp + headH - 4.dp).toPx()
-                faders.bringIntoView(androidx.compose.ui.geometry.Rect(0f, top, 1f, top + (FADER_H + 8.dp).toPx()))
+        // V2-133: lying down the page is a strip's height: it opens on the tracks' names with their faders, and comes back
+        // to them. Upright too when a shorter page has the room for both; else the faders alone, as before.
+        androidx.compose.runtime.LaunchedEffect(shrunk, lying) {
+            if ((shrunk > 0 || lying) && !com.pocketstudio.app.tuto.TutoHints.active) with(density) {
+                val foot = 12.dp + headH + FADER_H + 4.dp
+                val page = lastHeight.toDp()
+                // The names under the fade of the page's top edge, not in it.
+                val top = when {
+                    lying -> 6.dp - EDGE_FADE
+                    page >= foot -> (foot - page).coerceAtLeast(6.dp - EDGE_FADE)
+                    else -> 8.dp + headH
+                }
+                faders.bringIntoView(androidx.compose.ui.geometry.Rect(0f, top.toPx(), 1f, if (lying) minOf(foot, top + page).toPx() else foot.toPx()))
             }
         }
         // The tab sits beside the strips, never over them: it covers no control and the row's own end stays faded.
@@ -292,12 +303,17 @@ fun SimpleMixScreen(
         }
         }
         TipCard(ui.tip, actions.applyTip)
+        // V2-073: the ready-made vibes are only on the Pro's Mix: said here, where one looks for them.
+        Text(
+            tr("Les ambiances d'effets toutes prêtes sont en Pro."),
+            Modifier.testTag("mix_vibes_pro"), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+        )
     }
     }
     val page = remember { androidx.compose.runtime.movableContentOf { content() } }
     // SEA-39: under the Guide's open panel the chip's strip would take the room of a whole fader: the fade alone, there.
     val short = lastHeight > 0 && with(LocalDensity.current) { lastHeight.toDp() } < FADER_H + 8.dp + HINT_STRIP
-    Box(Modifier.fillMaxSize().onSizeChanged { if (lastHeight > 0 && it.height < lastHeight) shrunk++; lastHeight = it.height }) {
+    Box(Modifier.fillMaxSize().onSizeChanged { if (lastHeight > 0 && it.height < lastHeight) shrunk++; lastHeight = it.height; lying = it.width > it.height && lyingDown }) {
         if (short) Box(Modifier.fadingVerticalEdges(hint.scroll)) { page() }
         else com.pocketstudio.ui.ScrollHintBox(hint, Modifier.fillMaxSize()) { page() }
     }
@@ -339,6 +355,9 @@ private fun Modifier.drawStartBar(color: Color): Modifier = this.drawBehind {
 private val STRIP_W = 76.dp
 
 private val FADER_H = 184.dp
+
+/** The fade over the page's edges (ui-components' fadingVerticalEdges). */
+private val EDGE_FADE = 24.dp
 
 /** What « ↓ La suite » takes under the page (its strip, 64 dp) and the fade over its bottom edge. */
 private val HINT_STRIP = 64.dp + 24.dp

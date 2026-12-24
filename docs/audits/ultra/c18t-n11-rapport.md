@@ -1,19 +1,21 @@
 # C18T-N11 : le tuto accepte ce qu'il demande (rapport)
 
-Base : `eq/c18t-29` 77ed28e5. Branche : `eq/c18t-n11`. Code final : 5501010f. Choix et retours arrière : `docs/decisions/c18t-n11.md`.
+Base : `eq/c18t-29` 77ed28e5. Branche : `eq/c18t-n11`. Code final : 8a4c5f1b. Choix et retours arrière : `docs/decisions/c18t-n11.md`.
 
 tests: *C18tN11AcidTest *C18tN11MotsTest *C18tN11GrandTexteTest *C18tN11MesureTest *C18tN11PadsPartagesTest *TutoJourneyPart*
 fichiers: app/src/main/java/com/pocketstudio/app/acid/AcidScreen.kt app/src/main/java/com/pocketstudio/app/tuto/TutoController.kt app/src/test/java/com/pocketstudio/app/tuto/C18tN11AcidTest.kt app/src/test/java/com/pocketstudio/app/tuto/C18tN11GrandTexteTest.kt app/src/test/java/com/pocketstudio/app/tuto/C18tN11MesureTest.kt app/src/test/java/com/pocketstudio/app/tuto/C18tN11MotsTest.kt app/src/test/java/com/pocketstudio/app/tuto/C18tN11PadsPartagesTest.kt app/src/test/java/com/pocketstudio/app/tuto/TutoJourneyTest.kt project-model/src/main/kotlin/com/pocketstudio/model/tuto/TutoChecks.kt project-model/src/main/resources/i18n/ar/c18t_29.json project-model/src/main/resources/i18n/de/c18t_29.json project-model/src/main/resources/i18n/en/c18t_29.json project-model/src/main/resources/i18n/es/c18t_29.json project-model/src/main/resources/i18n/hi/c18t_29.json project-model/src/main/resources/i18n/id/c18t_29.json project-model/src/main/resources/i18n/it/c18t_29.json project-model/src/main/resources/i18n/ja/c18t_29.json project-model/src/main/resources/i18n/ko/c18t_29.json project-model/src/main/resources/i18n/nl/c18t_29.json project-model/src/main/resources/i18n/pl/c18t_29.json project-model/src/main/resources/i18n/pt-BR/c18t_29.json project-model/src/main/resources/i18n/tr/c18t_29.json project-model/src/main/resources/i18n/zh-CN/c18t_29.json project-model/src/main/resources/tutos/acid_house.json project-model/src/test/kotlin/com/pocketstudio/model/tuto/C18tN11ModeleTest.kt project-model/src/test/kotlin/com/pocketstudio/model/tuto/C18tN11PadsTest.kt 
 
-controle: n11 | code testé: 5501010f0936ab0dc505f059a8c734916b207ff3 | bloqués: 0 | graves neufs: 0
+controle: n11b | code testé: c26b40b0dca2c110a9ffd2bf85acb20dfa556d43 | bloqués: 0 | graves neufs: 0
 
-Un débutant neuf (sous-agent, sans lire le code) a joué acid_house en Facile, en français, sur téléphone : 9 chapitres finis sur 9, 131 gestes. Les phrases 1, 2 et 3 sont constatées « corrigé » (écrans 12, 26 et 33). Les autres points sont « tentés ». Limite : il a parfois envoyé plusieurs gestes en un seul appel (7 au plus), sans regarder entre deux ; le siège ne couvre ni le Pro ni les autres cours.
+Un débutant neuf (sous-agent, sans lire le code) a joué acid_house en Facile, en français, sur téléphone : 9 chapitres finis sur 9, 96 gestes comptés par le banc. Les phrases 1, 2 et 3 sont constatées « corrigé » (écrans 6 et 11, 22 et 23, 24 et 28), et l'étape du partage aussi (113 et 117). Les autres points sont « tentés ». c26b40b0 = le code final 8a4c5f1b plus la fiche de départ du siège. Un premier siège (n11, sur 5501010f, 9 chapitres sur 9) donnait les mêmes réponses ; il a été rejoué parce que le tuto a changé ensuite.
+
+Limites : le testeur a parfois envoyé deux ou trois gestes d'affilée ; le partage est simulé par le banc ; le siège n'a pas joué le partage d'un morceau vide, ni le Pro, ni les autres cours.
 
 ## Défauts
 
-corrige: N11-1 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; rouge puis vert par C18tN11ModeleTest, et le siège n11 refait le geste
-corrige: N11-2 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; rouge puis vert par C18tN11AcidTest, et le siège n11 refait le geste
-corrige: N11-3 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; rouge puis vert par C18tN11AcidTest, et le siège n11 refait le geste
+corrige: N11-1 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; rouge puis vert par C18tN11ModeleTest, et le siège n11b refait le geste
+corrige: N11-2 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; rouge puis vert par C18tN11AcidTest, et le siège n11b refait le geste
+corrige: N11-3 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; rouge puis vert par C18tN11AcidTest, et le siège n11b refait le geste
 corrige: AIL-36 | gravité: moyen
 corrige: V1-117 | gravité: moyen
 corrige: V1-115 | gravité: moyen
@@ -49,6 +51,7 @@ chemin: grille de batterie, bois coché puis effacé | test: C18tN11PadsPartages
 chemin: la même, bois remis par « Annuler » | test: C18tN11PadsPartagesTest#control_leBoisRemisParAnnulerResteLeBois
 chemin: grille de batterie, bois sans congas | test: C18tN11PadsPartagesTest#control_leBoisSansCongasCompte
 chemin: Partager, morceau vide partagé puis un coup | test: C18tN11PadsPartagesTest#lePartageDUnMorceauVideNeCompteJamais
+chemin: Partager, partage vide, puis un vrai partage | test: C18tN11PadsPartagesTest#unVraiPartageApresUnPartageVideCocheParLeCheminDeLAppli
 chemin: Partager, partage d'avant le tuto | test: C18tN11PadsPartagesTest#lePartageDAvantLeTutoNeComptePasNonPlus
 
 Dans `project-model` : C18tN11ModeleTest (tempo des 37 styles) ; C18tN11PadsTest (basson, « Tous doux », bois sur un pad de secours, shaker à demi effacé, ligne incomplète).
@@ -64,15 +67,18 @@ Dans `project-model` : C18tN11ModeleTest (tempo des 37 styles) ; C18tN11PadsTest
 - V1-117, `AppRoot.kt` vers 2559 (reste du lot 29) : les pointillés, et les croix « en trop », ne se redessinent pas à chaque coup ; les clés de `toErase` ne contiennent pas la mémoire du tuto.
 - V1-115, `TutoCourse.kt` : « partagé vide » est oublié quand on ferme le tuto ; il faudrait un champ dans `TutoProgress`. Même chose pour la mémoire des pads.
 
+- V1-115, `GuideViewModel.kt` (`markDone`) : une carte déjà faite n'est jamais redatée. Le tuto reconnaît donc un nouveau partage par `ShareSent.picked`, avec les deux limites écrites dans « Restes ».
+
 ## Preuves
 
-- Rouge puis vert : 7f0ad5d6 et 2c666169 puis ef8f9338 ; afd8f4f9 puis 4564bce3 ; 3b6a8ccb puis 5501010f. 8111d2cc : le parcours, adapté.
+- Rouge puis vert : 7f0ad5d6 et 2c666169 puis ef8f9338 ; afd8f4f9 puis 4564bce3 ; 3b6a8ccb puis 5501010f ; 938a6495 puis 8a4c5f1b. 8111d2cc : le parcours, adapté.
 - Une relecture à l'aveugle sur 8111d2cc : 0 bloquant, 0 grave, 3 moyens ; deux corrigés (rouge 3b6a8ccb), le troisième est la ligne `TutoCourse.kt` ci-dessus.
-- `:project-model:test` entier : 2088 tests, 1 rouge (I18nCatalogTest, hérité), 1 sauté.
-- `scripts/bench/selftest.sh` sur 5501010f : vert, 341 verts, 0 rouge, 0 en quarantaine, 108 sautés.
-- garde-transverse sur 5501010f : 48 classes, 757 tests de l'appli, verte ; partie langues rouge pour le seul I18nCatalogTest (KoreanRegisterTest, 4 tests, est vert), d'où son code de sortie 1.
-- Balayage complet du tuto sur 5501010f : **0 chapitre bloqué, 0 grave**. Finitions : 8 deja-fait-faux, 5 nom-cite-absent, 18 texte-coupe, comme à la base.
-- Paquet `com.pocketstudio.app.tuto.*` entier sur 5501010f : 867 tests, 0 rouge, 86 sautés (sautés d'office hors de leur tour).
+- Une première relecture neuve, sur ebb618a3 : 0 bloquant, 1 grave (après un partage à vide, un vrai partage ne comptait plus jamais). Corrigé : rouge 938a6495, vert 8a4c5f1b ; tout ce qui suit a été rejoué après.
+- `:project-model:test` entier, avant 4564bce3 (non rejoué en entier depuis) : 2088 tests, 1 rouge (I18nCatalogTest, hérité), 1 sauté.
+- `scripts/bench/selftest.sh` sur c26b40b0 : vert, 341 verts, 0 rouge, 0 en quarantaine, 108 sautés.
+- garde-transverse sur c26b40b0 : 48 classes, 757 tests de l'appli, verte ; partie langues rouge pour le seul I18nCatalogTest (KoreanRegisterTest, 4 tests, est vert), d'où son code de sortie 1.
+- Balayage complet du tuto sur c26b40b0 : **0 chapitre bloqué, 0 grave**. Finitions : 8 deja-fait-faux, 5 nom-cite-absent, 18 texte-coupe, comme à la base.
+- Paquet `com.pocketstudio.app.tuto.*` entier sur c26b40b0 : 868 tests, 0 rouge, 86 sautés (sautés d'office hors de leur tour).
 
 ## Clés orphelines
 
@@ -81,8 +87,21 @@ Dans `project-model` : C18tN11ModeleTest (tempo des 37 styles) ; C18tN11PadsTest
 
 ## Restes
 
-- Vus par le siège, non corrigés. Moyens : (1) un second appui sur « Écris-moi une ligne », le chapitre fini, invente une autre ligne : le chapitre n'est plus fait, avec un message obscur ; un appui de plus rend la ligne demandée (écran 40). (2) « Montre-moi » garde ce qu'il pose sur la 303 seulement ; ailleurs (Rim, Break) il remet comme avant, en le disant : règle voulue, mais le même bouton a deux effets.
-- Mineurs du siège : le cadre jaune entoure toute la grille de la 303, pas le bouton, que la consigne ne nomme pas ; « Écouter mon morc… » coupé ; « Étape 1/1 · 1/2 » obscur ; « Je le fais » sans effet clair ; phrase « 909, 808… » répétée ; Break décrit sans basse alors qu'on y écoute la 303 ; grand vide dans un panneau.
+Vus par les sièges, non corrigés :
+
+- Moyen : « Montre-moi » garde ce qu'il pose sur la 303 seulement. Ailleurs (Clap, Charley ouvert, partie Groove) il remet comme avant, étape non cochée : c'est la règle voulue depuis le 2026-10-28, mais le testeur n'a pas compris (écrans 37-38, 52-53, 85-86).
+- Moyen : un second appui sur « Écris-moi une ligne », le chapitre fini, invente une autre ligne ; le chapitre n'est plus fait, avec un message obscur. Un appui de plus rend la ligne demandée (n11, écran 40).
+- Mineurs : le cadre jaune entoure la grille de la 303, pas le bouton, que la consigne ne nomme pas ; « Écouter mon morc… » coupé ; « Étape 1/1 · 1/2 » obscur ; « Je le fais » sans effet clair ; phrase « 909, 808… » répétée ; Break décrit sans basse alors qu'on y écoute la 303 ; « assez doux » contre « comme la musique en streaming » pour le même morceau ; grand vide dans un panneau.
+
+Lus dans le code par la relecture, non corrigés :
+
+- « Montre-moi » et le bouton remplacent sans prévenir une ligne 303 déjà commencée ; un « Annuler » la rend.
+- En Pro, l'étape du tempo d'acid_house perd la phrase sur « Acid Tracks » (120), fausse à 130.
+- Après un partage vide : un autre fichier envoyé par le menu d'Android (rapport de bug, vidéo), le morceau n'étant plus vide, lève aussi le refus (mineur) ; si le téléphone ne dit pas quelle appli a été choisie, l'étape ne se coche pas (sortie : passer l'étape).
+- Plausibles, pas constatés : une ligne effacée puis réécrite coup par coup pendant une autre étape reste « absente » de la mémoire des pads ; cette mémoire relit les pads hors du fil de travail du tuto.
+- Trois tests prouvent moins que leur nom : C18tN11MesureTest saute les notes hors écran sans les compter ; C18tN11GrandTexteTest s'arrête s'il n'y a aucun texte coupé ; C18tN11AcidTest refait le branchement d'`AppRoot` (le vrai n'est prouvé que par le siège).
+
+Général :
 
 - Aucun essai sur téléphone : tests JVM, moteur remplacé, plus le siège.
 - Mémoire des pads : elle suit le numéro de la partie ; insérer, déplacer ou supprimer une partie la décale. Une étape reste cochée si une ligne identique est sur un autre pad libre. Une ligne réduite à un coup peut passer pour le début de l'autre. Lus dans le code par la relecture, pas constatés.

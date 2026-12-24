@@ -452,12 +452,19 @@ internal class TakeUndo {
     private var tempo = 0.0
     private var since: Project? = null
     private var wasTakeDone = false
+
+    /** C18-live-120: a song as seen here: its seconds, its parts when told. */
+    private class Seen(val seconds: Int, val parts: List<Any>?)
+
+    /** The song while no performance is just kept, and the other one it followed. */
+    private var seen: Seen? = null
+    private var seenBefore: Seen? = null
     private var wasDone = false
 
     fun follow(ui: PadLiveUi) {
         val done = ui.played is PlayedTakeUi.Done
         when {
-            ui.takeDone && !wasTakeDone -> note(tr("Annuler efface ta perf (%s) du morceau.", "%d:%02d".format(ui.perfSeconds / 60, ui.perfSeconds % 60)), ui)
+            ui.takeDone && !wasTakeDone -> note(tr("Annuler efface ta perf (%s) du morceau.", lastPerfSeconds(ui).let { "%d:%02d".format(it / 60, it % 60) }), ui)
             // The brick comes in the same frame as the end of the sheet (placeInBrick): checked first.
             (wasDone || placing) && ui.message == tr("Ta prise est dans une brique du Live (Plus › Briques).") -> {
                 stopPlacing()
@@ -479,8 +486,23 @@ internal class TakeUndo {
             what != null && (ui.pads != pads || ui.tempoBpm != tempo || !ui.canUndo) -> clear()
             what != null -> ui.song?.undoKey().let { now -> if (sameStep(since, now)) since = now else clear() }
         }
+        if (!ui.takeDone) {
+            val now = Seen(ui.perfSeconds, ui.song?.song)
+            if (seen?.seconds != now.seconds || seen?.parts != now.parts) seenBefore = seen
+            seen = now
+        }
         wasTakeDone = ui.takeDone
         wasDone = done
+    }
+
+    /** C18-live-120: what « Annuler » erases: the performance's own part when it went after the song, all of it when it replaced it. */
+    private fun lastPerfSeconds(ui: PadLiveUi): Int {
+        val now = ui.song?.song
+        // The song may be seen written a moment before its performance is said kept: the one before that, then.
+        val before = (if (now != null && seen?.parts == now) seenBefore else seen) ?: return ui.perfSeconds
+        val parts = before.parts
+        val after = parts == null || now == null || now.size > parts.size && now.subList(0, parts.size) == parts
+        return (ui.perfSeconds - before.seconds).takeIf { after && it > 0 } ?: ui.perfSeconds
     }
 
     private fun note(said: String, ui: PadLiveUi) {

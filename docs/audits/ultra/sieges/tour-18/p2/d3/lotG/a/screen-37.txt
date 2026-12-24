@@ -1,0 +1,7 @@
+Écran 37 (616x1371)
+texte « 你想录什么？ » @ 196,413
+bouton (micro) «   麦克风：你的声音、吉他、乐器 » @ 308,539
+bouton (touches de piano) «   用键盘弹旋律 » @ 308,653
+bouton (quatre carrés) «   打击垫（鼓） » @ 308,746
+icône (chronomètre) «   预备拍：1 小节 » @ 209,839
+texte « 取消 » @ 522,956

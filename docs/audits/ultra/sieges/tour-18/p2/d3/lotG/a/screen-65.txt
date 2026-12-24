@@ -1,0 +1,10 @@
+Écran 65 (616x1371)
+bouton (éclair) « 旋律（Lead） 一个高音，用来弹小旋律 » @ 308,84
+bouton (nuage) « 和弦（Pad） 营造氛围的持续和弦 » @ 308,232
+bouton (vagues) « 贝斯 鼓下面的低音 » @ 308,380
+bouton (vagues) « 808 贝斯 在音与音之间滑动的 Trap 贝斯 » @ 308,552
+bouton (points épars) « 琶音 按住一个和弦：它的音一个一个弹出来 » @ 308,748
+bouton (points épars) « Pluck / 打击感 一个短促清脆的声音 » @ 308,920
+bouton (micro) «   人声（麦克风）：在歌曲上唱歌或说唱 » @ 308,1074
+texte « 空音轨（基础音色） » @ 308,1201
+texte « 取消 » @ 308,1300

@@ -1,0 +1,35 @@
+Écran 97 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 176,42
+bouton « 简单 » @ 398,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+texte « 渐强段 2 第 37/216 小节 » @ 357,144
+bouton « 175  速度 » @ 108,144
+bouton « ? » @ 571,144
+icône ← «  更多 » @ 82,244
+texte « 我的声音 » @ 243,244
+icône « 段落：F · 渐强段 2 » ▾ @ 196,321
+texte « 戴上耳机（最好是有线的）：不然音乐会和你的声音一起被录进去。 » [coupé] @ 308,395
+bouton (boussole) « 向导  · 底鼓（那声“咚”） 32 % » ⌄ [état « 已打开 »] @ 308,490
+texte « 第 1 章 · 音色和 节奏型 » @ 308,604
+texte « 底鼓（那声“咚”） » @ 250,681
+texte « 每个人都跟着跺脚的低沉节拍。 » @ 308,788
+texte « → » @ 61,893
+texte « 轮到你了：先单独听这个声音，再做决定。 » [coupé] @ 218,921
+bouton ▶ « 单独听 » [coupé] @ 471,966
+texte « ↓ 下面还有 » @ 153,1012
+texte « ↓ 选项 » @ 462,1012
+texte « 175 速度 » @ 421,1098
+icône ↶ « 撤销 » @ 77,1098
+image ↷ @ 189,1073
+bouton ▶ « 歌曲 » @ 302,1099
+icône ⋮ « 更多 » @ 539,1098
+onglet (lignes et note) « 我的歌曲 » @ 56,1233
+onglet (quatre carrés) « 节奏 » @ 181,1233
+onglet (touches de piano) « 键盘 » @ 307,1233
+onglet (curseurs) « 混音 » @ 433,1233
+onglet (trois points reliés) « 分享 » @ 559,1233
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

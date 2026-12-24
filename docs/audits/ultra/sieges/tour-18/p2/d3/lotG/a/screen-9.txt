@@ -1,0 +1,10 @@
+Écran 9 (616x1371)
+texte « 新歌曲 » @ 344,52
+icône ← @ 54,52
+image ♪ @ 0,0
+bouton (étincelles) « 工业 techno 136 BPM · 5 分 10 秒 最黑暗的 techno：金属和机器的噪音，像一座工厂，配上轰鸣的失真底鼓。  创建歌曲 » [coupé] @ 308,159
+icône (curseurs) « 创建前先调整 » @ 195,170
+bouton (étincelles) « 复古 techno 128 BPM · 5 分 30 秒 1991 年比利时和荷兰的锐舞：一个巨大的尖叫合成器（“hoover”）在干脆的 909 上循环。  创建歌曲 » @ 308,507
+icône (curseurs) « 创建前先调整 » @ 195,745
+bouton (étincelles) « Acidcore 185 BPM · 4 分 40 秒 Acid hardcore：303 在 185 BPM 的失真 gabber 底鼓上狂飙。它几乎每一步都在弹，跳八度，滤波器在整首歌里不停开合。  创建歌曲 » [coupé] @ 308,1032
+bouton « ↓ 下面还有 » @ 448,1305

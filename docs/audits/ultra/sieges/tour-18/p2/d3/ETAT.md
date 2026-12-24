@@ -17,8 +17,9 @@ Les rapports du lot E écrivent `fa5fe232d` : c'est ce même code, plus les seul
 | Fd | fini | 107 | finie | mission partielle selon le banc (aucun réglage du son trouvé en Simple), 6 sur 6 (SYN-023 « en partie ») ; P028 non tenue |
 | Fe | fini | 70 | finie | mission partielle selon le banc (pad « Voix » : non, posé puis annulé par le testeur), 6 sur 6 (REM-078 « non », vu 2 fois) ; P120 non tenue pour « → Pad » |
 | Ff | fini | 90 | finie | mission réussie, 6 sur 6, toutes « oui » ; P084 tenue |
+| Ga (rejeu de Ec) | fini | 112 | en partie | mission réussie, 6 sur 6 (SYN-089 et SYN-090 « pas jugé » : introuvables, en Pro comme en Simple, 45 gestes de recherche ; à vérifier au tri si elles existent) ; P035 tenue |
 
-Reste à jouer : le rejeu de Ec au lot G (siège Ga, brief `briefs/Ga.txt`, même brief avec le seul dossier changé).
+Reste à jouer : rien.
 
 ## Lot E
 - Self-test vert : 369 verts, 0 rouge, 136 sautés. Banc : 14 min 58, `--max-workers=3`, aucun fichier hors des sièges, aucun plantage, aucun gel.
@@ -34,3 +35,16 @@ Reste à jouer : le rejeu de Ec au lot G (siège Ga, brief `briefs/Ga.txt`, mêm
 - À vérifier au tri : Fd dit que « Compris » a été refusé quatre fois (« un autre élément est par-dessus ») alors que l'image montre le bouton découvert ; Fa a deux défauts marqués `banc?` (rythme, son).
 - Consigne de conduite ajoutée au brief : la même pour les six sièges.
 - Coût : environ 51 $, même estimation à tarif supposé (total à ce stade : environ 96 $).
+
+## Lot G (rejeu de Ec)
+- Self-test vert : 339 verts, 0 rouge, 106 sautés (1 siège au lieu de 6). Banc : 6 min 46, aucun fichier hors du siège, aucun plantage, aucun gel, aucune coupure ; `incidents-lot.tsv` est vide.
+- Même brief que Ec, seul le dossier change. La consigne de conduite ajoute « SYN-092 à noter en premier » et l'avertissement des 5 écrans identiques, que Ec n'avait pas reçu.
+- Le rapport écrit `123ca8181` : même code, plus les seuls textes des lots E et F.
+- Écarts avoués : deux commandes dans un même message, deux fois (écrans 15 et 100-101).
+- Coût : environ 9 $ pour le siège, même estimation à tarif supposé.
+
+## Bilan
+- 12 sièges sur 12 finis, dont 1 après un rejeu (Ec par Ga). 1 097 gestes sur les 12 sièges retenus.
+- 72 lignes `fonction:` sur 72 demandées, soit 70 fonctions différentes (REM-017 et REM-079 sont notées par deux sièges) : 56 « oui », 12 « en partie », 1 « non » (REM-078), 3 « pas jugé » (REM-084, SYN-089, SYN-090).
+- Incidents du banc : aucun arrêt dû au banc, aucun plantage, aucun gel. Le gros écart est la conduite : presque tous les testeurs ont envoyé au moins une fois plusieurs commandes dans un même message.
+- Coût total : environ 106 $, estimé à tarif supposé, discussion comprise.

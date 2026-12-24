@@ -1,0 +1,12 @@
+Écran 106 (616x1371)
+texte « BenStudio » @ 201,92
+texte « 你想做什么？ » @ 196,187
+bouton ✓ « 继续 简单 Gabber 216 小节 · 4:56 已保存 2 分钟前 » → @ 308,416
+bouton (étincelles) « 新歌曲 一键选风格，或者“帮我做一首”。 » → @ 308,718
+bouton (dossier ouvert) « 我的项目 打开另一首歌，复制或重命名它。 » → @ 308,971
+bouton (quatre vagues) « Remix 分轨：鼓、贝斯、人声和其余部分。 » → [coupé] @ 308,1162
+bouton « ↓ 还有 6 个 » @ 463,1257
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

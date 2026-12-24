@@ -1,0 +1,19 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+tab_Structure
+dialogue:record_choice
+tab_Sons
+dialogue:« 重命名 »
+timeline_screen/tab_Structure
+dialogue:track_add_sheet
+plus/tab_Plus
+help_page/tab_Plus
+dialogue:« 用琴键录音 »
+dialogue:mode_switch
+?
+tab_simple_Clavier
+plus
+dialogue:« 音频轨 »
+simple_tracks/tab_simple_Morceau
+session/tab_simple_Morceau

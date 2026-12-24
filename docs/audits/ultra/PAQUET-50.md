@@ -131,6 +131,8 @@ Code testé : `82b7b0099` (les commits suivants ne touchent que ce fichier).
 | Compilation (modèle, appli, leurs tests) | verte | 8 min 42 |
 | Tests du moteur, `engine_tests` et `engine_tests_counted` | verts, 0 échec ; aucun `rand`/`random` dans `libps_core.a` | 8 min, côte à côte |
 | `lots-ouverts.sh c18t` sur la tête | aucun fichier commun entre les 11 lots encore ouverts | 8 s |
+| `:project-model:test` en entier | 481 classes, 2 196 tests, **1 rouge**, 1 sauté | avec la ligne du dessous |
+| `garde-transverse.sh` (ses classes), `garde-classes.txt`, les 312 classes `C18t*`, les autres tests touchés par un lot, les deux classes annoncées | 409 classes, 3 030 tests, **9 rouges**, 31 sautés ; aucune classe demandée sans résultat | 27 min 08 pour les deux lignes, trois machines virtuelles de front |
 | Pré-vol des 61 lots, chacun sur la tête qui l'accueille | § 6 | environ 15 min à trois de front |
 
 ## 5. Rouges
@@ -178,6 +180,68 @@ faite plus tôt, un lot suivant en refait. Contrôle rejoué sur la tête seule 
 | 26 | `padlive.json` : ▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer. |
 | 53 | `tuto.json` : Presque fini ! |
 | 50 | `restes.json` : Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. Filtre et Roulement : monte le d |
+
+### 5.4 `C18t65KitTest`, trois tests : seulement une fois assemblé (65 et 66) — NEUF, absent de la fiche
+
+- `aLongKitNameIsNotCutInTheMiddleOfAWord` : attendu « Un kit au nom… », lu « Un kit au nom vraiment… ».
+- `aLongKitNameOfOneWordSaysItGoesOn` : attendu « Superpercussionnis… », lu « Superpercussionnistes ».
+- `theTileOfAPackOfAVeryLongNameIsMarked` : attendu la tuile marquée, lu aucune.
+
+Cause : deux réparations du même défaut (C18-rythme-253). Le lot 66 (`0bc458700`, `DefaultNames.kitPad`) garde maintenant 23 lettres et pose
+lui-même « … » après un mot entier. Le lot 65 (`KitAndPadSheets.kt`, `KIT_NAME_KEPT = 18`) croit encore les noms coupés net à 18 lettres.
+Le 65 n'a pas le code du 66 ; joué sur la tête seule du 65 (`dd1fba258`), `C18t65KitTest` est vert.
+**Vrai défaut pour l'utilisateur** : un pack au nom de plus de 23 lettres perd sa marque dans « Kit ▾ » (le troisième test). Les deux autres
+sont des textes attendus dépassés : le nouveau nom est plus complet.
+Réparation proposée (lot 65, après avoir absorbé 66) : `KitSheetContent` compare le nom affiché à celui que donne
+`DefaultNames.kitPad(nom, 0)` avant « · », en gardant la règle des 18 lettres pour les projets déjà enregistrés ; mettre à jour les deux textes attendus.
+
+### 5.5 `WhereUsedBadgeTest#eachTileSaysWhereItsPieceServesTheLatestFirst` : 55
+
+Attendu « Live · Refrain · Pad 5 », lu « Live · Refrain · Pad 5 du Live ». Le lot 55 (`faac7404f`, `WorkshopScreen.kt`) a changé exprès le mot en
+« Pad %d du Live ». **Rouge seul** : rejoué sur la tête du 55 (`3e5a6f781`).
+Réparation proposée : le test ancien suit le nouveau texte (ligne 92), avec la phrase d'acceptation du 55 qui le remplace. Le chef l'a confié au lot 42
+« s'il touche ses marques » : la cause n'est pas dans le 42, elle est dans le 55.
+
+### 5.6 `MuteSoloEverywhereTest#everyScreenWithMuteOrSoloUsesTheSharedButtons` : 36
+
+« A screen draws its own mute / solo icon: [RhythmScreen.kt] ». Le lot 36 (`ffcf73692`, `RhythmScreen.kt` l. 754) dessine un haut-parleur barré sur
+les pads coupés. **Rouge seul** : la règle du test, appliquée au
+fichier du 36, échoue ; elle passe sur la base. Rejoué rouge aussi sur le 55, qui porte le 36.
+Réparation proposée : cette icône est un simple témoin, pas un bouton ; la sortir dans un petit composant de `MuteSolo.kt` (tenu par le lot 45) et l'appeler
+depuis `RhythmScreen.kt`. Ne pas élargir le test.
+
+### 5.7 `C18t04LiveKeysTest#theNamesShowUnderTheBlackKeysInBigLetters` : la rencontre de 04 et de 38
+
+« Do is shown (Rect 0, 0, 0, 0) » : en 360 × 640 dp et lettres à 130 %, le nom de la touche est hors de l'écran.
+
+| Tête jouée seule | Porte 04 | Porte 38 | Résultat |
+|---|---|---|---|
+| 92 `25cac421e` | oui | non | vert |
+| 48 `25a7464d8` | oui | non | vert |
+| 34 `3d5611fe4` | oui | oui | **rouge** |
+| 51 `6963c5549` | oui | oui | **rouge** |
+
+Le 38 n'a pas ce test, le 04 n'a pas le code du 38 : le rouge naît de leur rencontre, puis tous les lots partis des deux l'héritent (78 compris).
+Cause, lue dans le code : le 38 (V1-100) laisse le panneau du Live descendre à `PANEL_MIN_BIG = 200.dp` en grandes lettres, en comptant sur le
+défilement. Or l'onglet Notes (`LiveScreen.kt` l. 2124, `LiveNotes`) est une colonne sans défilement : les touches sortent du bas.
+**Vrai défaut pour l'utilisateur**, pas un test dépassé.
+Réparation proposée (lot 38, ou le tenant de `LiveScreen.kt` et `LiveNotes.kt`) : faire défiler l'onglet Notes, ou lui garder un minimum assez haut pour
+ses touches ; ne pas toucher au test, sauf un « faire défiler jusqu'au nom » si le défilement est choisi.
+
+### 5.8 Qui répare quoi
+
+| Rouge | Lot | Seul ou assemblé | Nature |
+|---|---|---|---|
+| `CountWordsTest` (2) | 03, 09, 25, 53, 65 | seul | formes du pluriel |
+| `C18t25PartSheetTest` (1) | 69 (rejoué rouge sur `7fa4b5e74`) | seul | test ancien à remplacer |
+| `I18nCatalogTest` (1) | 12 lots, purge en dernier | seul | 16 clés orphelines |
+| `C18t65KitTest` (3) | 65 après 66 | **assemblé seulement** | vrai défaut, 2 textes attendus à suivre |
+| `WhereUsedBadgeTest` (1) | 55 | seul | test ancien à suivre |
+| `MuteSoloEverywhereTest` (1) | 36 | seul | règle « partout » |
+| `C18t04LiveKeysTest` (1) | 38 avec 04 | à la rencontre des deux | vrai défaut |
+
+Pas joué : la CI de GitHub, les captures (Roborazzi), les classes de l'appli hors des filtres ci-dessus, le balayage du tuto et les rejeux. Pas prouvé non plus :
+les réparations proposées, qui sont des pistes.
 
 ## 6. Pré-vol des lots : relectures et rapports à refaire
 

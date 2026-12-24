@@ -312,3 +312,12 @@ Aucun rapport n'a été refusé pour une ligne « chemin: ».
 - Remarque du relecteur de n2, à trier après le train (gêne, cas rare) : import validé pendant « Je cherche les parties… » avec trop peu de briques libres : la chanson entre sans briques et sans le dire, et au-delà de 256 mesures sa fin est coupée.
 - 33 attend 57a (`RemixScreen.kt`) ; signalé au chef.
 - 48 est le verrou de la fin : 75 26 66 51 34 55 27 37 n1 attendent son entrée (PRÉPA-50).
+
+### Suite du journal (portes 20 à 23)
+- Porte 20 : 11 refusé contre `eq/c18t-57a` (`SongImportSheet.kt`), un lot hors du train. 11 sort de la file ; 92, 20 et 59 repassent sans lui.
+- Porte 21 : 92, 20 et 59 entrés (b4cd700f3a). Porte 22 : 40, 64 et 31 entrés (a63c85360b).
+- Voisins hors du train, dits au chef : `SongImportSheet.kt` bloque 11 et n2 (57a, 77, 79, 82, n4, n5, n8, n9, n10) ; `PartIntents.kt` bloque 68 et 69 (76a, n3, n6) ; `RemixScreen.kt` bloque 33 (57a). Remède : ces lots prennent la tête de n2, de 68 et 69, de 33. Pas touchés sans son accord.
+- 74, 22, 81, 43 et 44 ont pris le paquet (a63c85360b), puis 60, 62, 68 et 69 (44 : aussi 31). Conflit seulement dans `PadLiveScreen.kt` pour 22, 81 et 43, deux déclarations interverties. Relus à neuf : 0 bloquant, 0 grave chacun. La réunion des cinq compile ; leurs tests n'ont pas été rejoués.
+- Remarques à trier après le train : 22, un effet relâché, retouché puis relâché dans le tout dernier temps d'une prise peut rester allumé si le morceau continue (`writeTake`, `Performance.kt`, lu, pas rejoué) ; 44, l'annonce de mise à jour dit encore « Nouvelle version 0.… » (`AppRoot.kt`).
+- 48 : siège b recalé, 3 graves dans le tuto Acid house, siège témoin en cours chez PRÉPA-50 pour savoir s'ils existaient avant lui.
+- ROUGES-50 : réparations finies sur `eq/c18t-r50` (171ceefef2), à prendre une fois les lots entrés.

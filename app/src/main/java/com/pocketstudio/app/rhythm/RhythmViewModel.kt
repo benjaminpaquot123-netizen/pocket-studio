@@ -3598,10 +3598,10 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     @androidx.annotation.VisibleForTesting
     internal var multiLoader: (Application, String) -> com.pocketstudio.app.instruments.MultiBank = { app, pack -> com.pocketstudio.app.instruments.MultiBank.load(app, pack) }
 
-    /** Reads into memory the instruments the tracks play that are on the phone but not loaded yet. */
-    private fun loadMultiBanks() {
+    /** Reads into memory the instruments the tracks play that are on the phone but not loaded yet ([only] these, when given). */
+    private fun loadMultiBanks(only: Set<String>? = null) {
         val app = getApplication<Application>()
-        project.value.multiPacks.filter { it !in multiBanks && it !in loadingMulti }.forEach { pack ->
+        project.value.multiPacks.filter { it !in multiBanks && it !in loadingMulti && (only == null || it in only) }.forEach { pack ->
             loadingMulti += pack
             _multiLoading.value = loadingMulti.toSet()
             viewModelScope.launch {
@@ -3627,7 +3627,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                             null
                         }
                         used + bytes > com.pocketstudio.app.instruments.MultiBank.BUDGET_BYTES -> {
-                            _notice.value = tr("Trop d'instruments à la fois : « %s » joue son son de synthé. Retire un instrument d'une autre piste.", manifest?.name ?: pack)
+                            waits = true  // one being read may still leave its room: its track changed, or it cannot be read
+                            if (fullMulti.add(pack)) _notice.value = tr("Trop d'instruments à la fois : « %s » joue son son de synthé. Retire un instrument d'une autre piste.", manifest?.name ?: pack)
                             null
                         }
                         else -> {
@@ -3652,6 +3653,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                     }
                     multiBanks[pack] = bank
                     unreadMulti -= pack
+                    fullMulti -= pack
                     AppLog.add("Instrument « ${manifest?.name} » : ${bank.zones.size} zones, ${bank.instrument.memoryBytes / 1_000_000} Mo")
                     project.value.instrumentTracks.filter { it.engine == InstrumentTrack.ENGINE_MULTI && it.multi.pack == pack }.forEach { pushMulti(id = it.id) }
                     // G1b: and the layers playing it (until now on their synth stand-in, live).
@@ -3665,18 +3667,22 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
                 } finally {
                     loadingMulti -= pack
                     _multiLoading.value = loadingMulti.toSet()
-                    if (waits) multiWaits = true
-                    else if (held && multiWaits) {  // only one that held room can have left some
-                        multiWaits = false
-                        loadMultiBanks()
+                    if (waits) waitingMulti += pack
+                    else if (held && waitingMulti.isNotEmpty()) {  // only one that held room can have left some
+                        val again = waitingMulti.toSet()
+                        waitingMulti.clear()
+                        loadMultiBanks(again)  // these alone: one that cannot be read is not read over and over
                     }
                 }
             }
         }
     }
 
-    /** An instrument waits for the room of one being read for nobody any more (main thread). */
-    private var multiWaits = false
+    /** The instruments without room so far: each read that ends gives them another try (main thread). */
+    private val waitingMulti = HashSet<String>()
+
+    /** The instruments said to have no room, so that each is said once until it plays or is chosen again (main thread). */
+    private val fullMulti = HashSet<String>()
 
     /** The instruments said unreadable, so that each is said once, not at every ↶ (main thread). */
     private val unreadMulti = HashSet<String>()
@@ -3707,6 +3713,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
     private fun releaseUnusedMulti(): Boolean {
         val used = neededMulti()
         unreadMulti.retainAll(used)
+        fullMulti.retainAll(used)
         val gone = multiBanks.keys.filter { it !in used }
         gone.forEach { pack ->
             val bank = multiBanks.remove(pack) ?: return@forEach
@@ -3747,7 +3754,8 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
         pushPlaits(id = id)
         releaseUnusedFonts()
         releaseUnusedMulti()
-        unreadMulti -= pack  // asked for again: said again when it still cannot be read
+        unreadMulti -= pack  // asked for again: said again when it still cannot be read, or has no room
+        fullMulti -= pack
         loadMultiBanks()
         AppLog.add("Piste ${id + 1} : instrument « $name »")
         saidDone(tr("Nouveau son : %s", com.pocketstudio.model.DefaultNames.shown(name)))
@@ -3772,7 +3780,7 @@ class RhythmViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setPlaitsModel(model: Int) {
         if (refusedFrozen(track)) return
-        editTrack { it.copy(plaits = it.plaits.copy(model = model, gain = PlaitsPatch().gain)) }  // the gain levelled the sound left (C18-rythme-354)
+        editTrack { it.copy(plaits = if (model == it.plaits.model) it.plaits else it.plaits.copy(model = model, gain = PlaitsPatch().gain)) }  // the gain levelled the sound left (C18-rythme-354)
         if (hasTrack(track)) tunedPlaits.tuned(track, project.value.track(track).plaits, "plaits-model")
         pushPlaits()
         if (NativeEngine.isAvailable && !_transport.value.playing) {

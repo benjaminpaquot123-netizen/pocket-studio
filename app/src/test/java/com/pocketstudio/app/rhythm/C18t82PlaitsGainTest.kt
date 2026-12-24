@@ -31,6 +31,17 @@ class C18t82PlaitsGainTest {
     @Test
     fun aModelTappedAfterThePluckedBassDoesNotKeepItsCorrection() = assertEquals("dB left from « Basse pincée »", 0f, analogueAfter("Basse pincée"), 0.1f)
 
+    /** The model already playing, tapped again: nothing changes. */
+    @Test
+    fun theSameModelTappedAgainKeepsItsCorrection() {
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app)
+        val sound = SoundLibrary.PLAITS.first { it.name == "Basse pincée" }
+        vm.applyPlaits(sound.sound, sound.name)
+        vm.setPlaitsModel(sound.sound.model)
+        assertEquals(SynthPatch.gainDb(sound.sound.gain), SynthPatch.gainDb(vm.project.value.track(0).plaits.gain), 0.01f)
+    }
+
     @Test
     fun control_aModelTappedAfterASoundWithoutCorrectionHasNone() = assertEquals(0f, analogueAfter("Basse FM"), 0.1f)
 }

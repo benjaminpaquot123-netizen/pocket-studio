@@ -1,1 +1,8 @@
-{}
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "Brak kawałka pod pomarańczową linią: dotknij krzywej na kawałku.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "Ta ścieżka ma już %d kawałki, czyli maksimum: usuń kawałek, aby ciąć dalej.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Za dużo kawałków: ścieżka mieści najwyżej %d. Nic się nie zmieniło. Usuń kawałki albo przybliż krótszy fragment.",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "Pomarańczowa linia jest zbyt blisko brzegu kawałka: odsuń ją trochę.",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "Brak miejsca na pętlę o długości jednej ćwierćnuty między sąsiednimi kawałkami.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Pocięto tylko do %1$s: ścieżka mieści najwyżej %2$d kawałki."
+}

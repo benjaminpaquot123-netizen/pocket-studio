@@ -37,6 +37,8 @@ data class ShelfPiece(
     val span: Boolean = false,
     /** Remix audit 1215, W9: where the piece was put, the last [CutShelf.USES] (« Pad 5 », « Refrain », « Live »). */
     val uses: List<PieceUse> = emptyList(),
+    /** C18-remix-11: the sound each live pad of [uses] was given (pad to its file), so an update knows its own. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val padFiles: Map<Int, String> = emptyMap(),
 ) {
     val frames: Long get() = end - start
 }
@@ -47,6 +49,13 @@ data class ShelfPiece(
  */
 @Serializable
 data class PieceUse(val kind: String, val pad: Int = -1, val part: String = "") {
+    /** The sound a live pad was given, kept by the shelf ([ShelfPiece.padFiles]); no part of what makes two uses the same. */
+    @kotlinx.serialization.Transient
+    var file: String = ""
+        private set
+
+    fun of(file: String): PieceUse = copy().also { it.file = file }
+
     companion object {
         const val PAD = "pad"
         const val TRACK = "track"
@@ -294,20 +303,24 @@ data class CutShelf(
 
     /** W9: every piece of song [setId] that is [stem] from [start] to [end] now serves at [use] (said once, the last [USES]). */
     fun used(setId: String, stem: Int, start: Long, end: Long, use: PieceUse): CutShelf =
-        serving(setId, stem, start, end) { ((it - use) + use).takeLast(USES) }
+        serving(setId, stem, start, end) { piece ->
+            val uses = ((piece.uses - use) + use).takeLast(USES)
+            // A put that does not say its sound forgets the one known: it is no longer there.
+            val files = if (use.kind != PieceUse.PAD) piece.padFiles else if (use.file.isEmpty()) piece.padFiles - use.pad else piece.padFiles + (use.pad to use.file)
+            piece.copy(uses = uses, padFiles = files.filterKeys { pad -> uses.any { it.kind == PieceUse.PAD && it.pad == pad } })
+        }
 
     /** W9: [use] undone (« Annuler »): the pieces of [used] no longer say it. */
     fun unused(setId: String, stem: Int, start: Long, end: Long, use: PieceUse): CutShelf =
-        serving(setId, stem, start, end) { it - use }
+        serving(setId, stem, start, end) { it.copy(uses = it.uses - use, padFiles = if (use.kind == PieceUse.PAD) it.padFiles - use.pad else it.padFiles) }
 
-    /** The pieces of song [setId] at [stem] from [start] to [end], their uses [change]d; this shelf when none moves. */
-    private fun serving(setId: String, stem: Int, start: Long, end: Long, change: (List<PieceUse>) -> List<PieceUse>): CutShelf {
+    /** The pieces of song [setId] at [stem] from [start] to [end], each [change]d; this shelf when none moves. */
+    private fun serving(setId: String, stem: Int, start: Long, end: Long, change: (ShelfPiece) -> ShelfPiece): CutShelf {
         val song = song(setId) ?: return this
         var moved = false
         val pieces = song.pieces.map { piece ->
             if (piece.stem != stem || piece.start != start || piece.end != end) return@map piece
-            val uses = change(piece.uses)
-            if (uses == piece.uses) piece else { moved = true; piece.copy(uses = uses) }
+            change(piece).also { if (it != piece) moved = true }
         }
         return if (moved) withSong(song.copy(pieces = pieces)) else this
     }
@@ -320,7 +333,7 @@ data class CutShelf(
         val copy = piece.copy(
             id = uniqueId(ids, HashSet(song.pieces.map { it.id })),
             name = MySounds.freeName(piece.name, song.pieces.map { it.name }),
-            createdAt = now, free = true, uses = emptyList(),
+            createdAt = now, free = true, uses = emptyList(), padFiles = emptyMap(),
         )
         return withSong(song.copy(pieces = song.pieces + copy))
     }

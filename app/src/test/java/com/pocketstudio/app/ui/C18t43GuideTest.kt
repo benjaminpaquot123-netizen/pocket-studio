@@ -90,10 +90,8 @@ class C18t43GuideTest {
         assertTrue("the bubble stays over another page", shell.reached(3_000) { !shell.has("guide_spot") })
     }
 
-    /** The control pointed at is lit, the rest darker, for a look only: the light is back while I work, the bubble still there. */
-    @Test
-    @GraphicsMode(GraphicsMode.Mode.NATIVE)
-    fun theLightComesBackWhileIWork() {
+    /** A house song just made, its Guide open on « Enregistre une mélodie ». */
+    private fun melodyCard() {
         val style = StarterWizard.style("house")!!
         val song = StarterWizard.build(
             style, style.lines.associate { it.role to null as PadSample? }, style.melody.mood,
@@ -105,6 +103,13 @@ class C18t43GuideTest {
         if (!shell.has("guide_item_start.melody")) shell.tap("guide_stage_-1")
         shell.tap("guide_item_start.melody")
         assertTrue("the card of the melody", shell.reached(5_000) { shell.has("guide_open_keys") })
+    }
+
+    /** The control pointed at is lit, the rest darker, for a look only: the light is back while I work, the bubble still there. */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun theLightComesBackWhileIWork() {
+        melodyCard()
         shell.tap("guide_open_keys")
         assertTrue("the bubble shows", shell.reached(5_000) { shell.has("guide_spot") })
         shell.idle(1_500)
@@ -117,6 +122,27 @@ class C18t43GuideTest {
         val plain = light()
         assertTrue("the control was not lit at first: $looking of $plain", looking < plain * 0.8f)
         assertTrue("the screen stays in the dark while I work: $working of $plain", working > plain * 0.95f)
+    }
+
+    /** The Guide opened again, its bubble's word is done: the same control asked for a second time is lit again. */
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun askedTwiceTheControlIsLitTwice() {
+        melodyCard()
+        shell.tap("guide_open_keys")
+        assertTrue("the bubble shows", shell.reached(5_000) { shell.has("guide_spot") })
+        shell.idle(12_000)
+        val plain = light()
+        shell.tap("guide_bar")
+        assertTrue("the Guide is open", shell.reached(5_000) { shell.has("guide_panel") })
+        shell.idle(600)
+        assertTrue("the bubble still says the Guide waits, the Guide open", !shell.has("guide_spot"))
+        if (!shell.has("guide_open_keys")) shell.tap("guide_item_start.melody")
+        shell.tap("guide_open_keys")
+        assertTrue("the bubble does not show the second time", shell.reached(5_000) { shell.has("guide_spot") })
+        shell.idle(1_500)
+        val again = light()
+        assertTrue("the control is not lit the second time: $again of $plain", again < plain * 0.8f)
     }
 
     /** The mean light of the top bar, as drawn. */

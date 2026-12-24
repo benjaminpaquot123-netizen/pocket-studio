@@ -80,7 +80,7 @@ Aucune : les anciens textes servent encore en Mode simple.
 - `:project-model:test` entier : 2138 tests, 1 rouge hérité, `I18nCatalogTest#noTranslationIsLeftUnused` (6 traductions que les lots d'avant n'emploient plus, aucune de ce lot).
 - Appli, `C18t91a*`, les anciens tests des fichiers touchés et « À garder verts » : 205 tests, 0 rouge.
 - `garde-transverse.sh` : 48 classes, 757 tests de l'appli verts ; côté langues, le même rouge hérité.
-- Self-test du banc : @@SELF@@
+- Self-test du banc : vert, 401 verts, 0 rouge, 0 en quarantaine, 168 sautés.
 - Tous les tests ci-dessus ont été joués avant la fusion du paquet 51. Après elle, rejoués et verts : `test_lots_ouverts.sh`, `test_pre_vol.sh`, `test_controles_parts.py` ; le self-test et les tests de l'appli n'ont pas été rejoués.
 - Rouge d'abord : chaque test neuf d'un défaut a été vu rouge avant sa réparation ; les témoins et `C18t91aMidiUndoTest` (gravité d'AIL-31) étaient verts d'emblée.
 - Aucun ancien test ne demandait un des défauts ; aucun n'a été changé.

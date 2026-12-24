@@ -2,6 +2,7 @@ package com.pocketstudio.app.tuto
 
 import android.content.Context
 import com.pocketstudio.app.audio.Pcm
+import com.pocketstudio.app.export.ShareSent
 import com.pocketstudio.app.guide.GuideListenPlayer
 import com.pocketstudio.app.guide.GuideOpen
 import com.pocketstudio.app.learn.LearnViewModel
@@ -48,6 +49,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -347,6 +349,16 @@ class TutoController(
         own.launch {
             project.map { it.scene }.distinctUntilChanged().drop(1).collect {
                 if (_ui.value != null) showHint(project.value.drums.steps)
+            }
+        }
+        // C18T-N11, V1-115: the Guide's card, done once, says nothing of the shares that follow: an app picked in Android's
+        // share menu does. The song shared then holds something: the empty share before it counts no more.
+        own.launch {
+            ShareSent.picked.drop(1).filter { it }.collect {
+                if (!TutoChecks.nothingToShare(project.value)) {
+                    emptyShare = null
+                    look()
+                }
             }
         }
         own.launch { looks() }

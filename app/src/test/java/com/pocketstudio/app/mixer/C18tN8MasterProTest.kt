@@ -79,6 +79,7 @@ class C18tN8MasterProTest {
 
     @After
     fun tearDown() {
+        close()  // the reference held in the engine is shared by every controller: none left for the next test
         NativeEngine.sink = null
         ShadowMediaCodec.clearCodecs()
         ShadowMediaExtractor.reset()

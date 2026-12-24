@@ -2280,3 +2280,4 @@
 - 2026-12-24 · lot « 11 » (c18t) : 8 décision(s) dans `docs/decisions/c18t-11.md`
 - 2026-12-24 · lot « 44 » (c18t) : 7 décision(s) dans `docs/decisions/c18t-44.md`
 - 2026-12-24 · Fin de séance (« Laisse tout le monde terminer ensuite tu fais le point avec fable en élevé et tu stop jusqu'à la reprise ») : aucune ouverture neuve, on laisse finir, point par Fable en effort élevé (accord explicite de Benjamin, au-delà du « medium » de la règle 2A, pour ce seul point), puis arrêt jusqu'à la reprise. Retour arrière : « continue » de Benjamin.
+- 2026-12-24 · Équipes en Opus 5.6, effort moyen, à la reprise (Benjamin : « Passe les en moyen opus 5.6 à la reprise aussi »). Le point de fin de séance reste en Fable, effort élevé. Retour arrière : un mot de Benjamin.

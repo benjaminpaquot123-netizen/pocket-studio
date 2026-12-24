@@ -232,7 +232,7 @@ fun TrackBar(
                     ui.changeSound?.let { change ->
                         DropdownMenuItem(text = { Text(tr("Changer le son")) }, onClick = { menuFor = null; change(t.id) }, modifier = Modifier.testTag("track_menu_sound"))
                     }
-                    ui.soundSettings?.let { settings ->
+                    ui.soundSettings?.takeIf { hasOwnSettings(t) }?.let { settings ->
                         DropdownMenuItem(text = { Text(tr("Régler le son (filtre, enveloppe…)")) }, onClick = { menuFor = null; settings(t.id) }, modifier = Modifier.testTag("track_menu_settings"))
                     }
                     DropdownMenuItem(text = { Text(tr("Renommer")) }, onClick = { menuFor = null; renamingId = t.id })
@@ -312,7 +312,7 @@ fun TrackBar(
             title = { Text(tr("Renommer la piste")) },
             text = {
                 // n° 26 (seat E b): the name selected, so what is typed replaces it; its limit said before it cuts.
-                com.pocketstudio.app.ui.NameField(name, { name = it }, InstrumentTrack.MAX_NAME, tr("Nom"), modifier = Modifier.testTag("track_name_field"))
+                com.pocketstudio.app.ui.NameField(name, { name = it }, InstrumentTrack.MAX_NAME, tr("Nom"), modifier = Modifier.testTag("track_name_field"), autoFocus = true)
             },
             confirmButton = { TextButton(onClick = { ui.rename(t.id, name); renamingId = null }, enabled = name.isNotBlank()) { Text(tr("OK")) } },
             dismissButton = { TextButton(onClick = { renamingId = null }) { Text(tr("Annuler")) } },
@@ -421,3 +421,7 @@ internal fun Modifier.revealEnd(): Modifier = composed {
         if (reveal.target != whole) reveal.target = whole
     }
 }
+
+/** C18-rythme-339: a filter or an envelope to set: the synth, Plaits and a sound file have theirs; an instrument and the 808 none. */
+private fun hasOwnSettings(t: InstrumentTrack): Boolean = t.instrument == null &&
+    (t.engine <= InstrumentTrack.ENGINE_SAMPLED || (t.engine == InstrumentTrack.ENGINE_MULTI && t.multi.pack == null))

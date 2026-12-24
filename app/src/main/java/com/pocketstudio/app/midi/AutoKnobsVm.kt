@@ -329,7 +329,7 @@ fun rhythmKnobHost(vm: RhythmViewModel): KnobHost = object : KnobHost {
                 if (a.live && !playing) vm.launchRow(p.scene) else vm.togglePlay()
                 if (playing) tr("Arrêt") else tr("Lecture")
             }
-            ControllerAction.Stop -> if (vm.padLive.shown) { if (vm.padLive.stop()) tr("Arrêt") else null } else if (playing) { vm.togglePlay(); tr("Arrêt") } else null
+            ControllerAction.Stop -> if (vm.padLive.shown) { if (vm.padLive.stop()) tr("Arrêt") else null } else { vm.stop(); if (playing) tr("Arrêt") else null }
             ControllerAction.Record -> {
                 // C18-live-32: on Pad Live, what its own ● does.
                 if (vm.padLive.shown) vm.padLive.record { vm.togglePerformance() } else vm.togglePerformance()

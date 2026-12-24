@@ -323,6 +323,13 @@ fun RemixScreen(
             cutOpen = true
         }
     }
+    // C18-remix-132: « Mes projets » or « Que veux-tu faire ? » came over the studio during a cut: the page comes back as
+    // itself, and its « Découper la chanson » opens the project's own song.
+    val cutLeft = remember {
+        val left = !ui.home && CutLeft.take() && cutOpen
+        if (left) { cutOpen = false; boardOpen = false; cutFor = null }
+        left
+    }
     val cutSong: (StemSet) -> Unit = { set ->
         if (ui.board?.setId == set.id) cutOpen = true
         else {
@@ -342,6 +349,24 @@ fun RemixScreen(
         cutAgain = null
         cutTicks = emptyList()
         workshopIn = projectNow
+    }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (cutLeft) cutBack = null
+        // C18-rythme-322: a song cut apart stayed open after « Accueil », and its board opened in place of the project's
+        // song. Closed as the page opens, once the cut has saved: never while a cut is open or asked for.
+        if (cutLeft || (!cutOpen && cutFor == null && cutAsked == null)) actions.cutClosed()
+    }
+    // V1-053: before the pages below, which take the whole screen and never reached it: the cut asked for goes over them.
+    androidx.compose.runtime.LaunchedEffect(cutAsked) {
+        val asked = cutAsked ?: return@LaunchedEffect
+        ui.sets.firstOrNull { it.id == asked }?.let { set ->
+            workshopOpen = null
+            cutBack = null
+            // Another song is on the board: neither its cut nor its board waits in front of the one asked for.
+            if (ui.board?.setId != asked) { cutOpen = false; boardOpen = false }
+            cutSong(set)
+        }
+        cutAskHandled()
     }
     workshopOpen?.let { asked ->
         val project = ui.remix.setId.takeIf { !ui.home }
@@ -462,11 +487,6 @@ fun RemixScreen(
             confirm = { modelAsk = null; if (asked == MODEL_ASK_PICK) actions.pickSong() else downloadThenPick() },
             dismiss = { modelAsk = null },
         )
-    }
-    androidx.compose.runtime.LaunchedEffect(cutAsked) {
-        val asked = cutAsked ?: return@LaunchedEffect
-        ui.sets.firstOrNull { it.id == asked }?.let(cutSong)
-        cutAskHandled()
     }
     // Audit ultra round 1 (n° 21, a left thumb on a phone): the page's first gesture (the model, a song) at
     // the bottom too, as the studio's thumb bar; the cards above keep theirs.
@@ -1489,4 +1509,13 @@ fun SongTracksCard(
             ProSlider(value = m.volume, onValueChange = { setVolume(i, it) }, label = tr("Volume de %s", StemStore.label(Demucs.STEMS[i])), valueText = com.pocketstudio.model.i18n.percent((m.volume * 100).roundToInt()), modifier = Modifier.testTag("song_stem_volume_$i"))
         }
     }
+}
+
+/** C18-remix-132: a screen covered the studio since the Remix page was last built (main thread; the page takes it once). */
+internal object CutLeft {
+    private var left = false
+
+    fun say() { left = true }
+
+    fun take(): Boolean = left.also { left = false }
 }

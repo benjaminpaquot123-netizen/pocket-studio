@@ -51,6 +51,9 @@ data class Note(
     }
 }
 
+/** The [chosen] notes of [from] on their way, [by] semitones from where they were: they stand on [spots] (start, pitch). */
+internal class NoteWalk(val from: NoteClip, val chosen: Set<Note>, val by: Int, val spots: Set<Pair<Int, Int>>)
+
 /**
  * The synth's notes: a loop of [steps] sixteenths (whole bars of the time signature, up to 16 bars of 4/4). [notes] are the ones in the loop
  * (played, shown, exported); [hidden] the ones past its end after it was shortened: kept unheard
@@ -64,6 +67,14 @@ data class NoteClip(
     val hidden: List<Note> = emptyList(),
 ) {
     val ticks: Int get() = steps * TICKS_PER_STEP
+
+    /**
+     * Lot C18T-18 (C18-notes-05): notes moved up or down onto others are one note with them; this remembers what they
+     * were, so the next semitone takes them off again ([NoteEdits.transpose]). Not saved, not compared, and any other
+     * edit (a [copy]) forgets it: the notes made one then stay one.
+     */
+    @kotlinx.serialization.Transient
+    internal var walk: NoteWalk? = null
 
     fun sanitized(): NoteClip {
         val s = loopSteps(steps)

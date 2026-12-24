@@ -1,8 +1,16 @@
 # C18T-N6 : relecture neuve
 
-relu : 95921bbd6b17dcbfd4b01f08aa584edf22223a13
+relu : 014f530ac5e8dca70c78fe02bde1924a2545e390
 
-Code : identique à 09b741f6 (seul le rapport est ajouté depuis), base 7052ecbb.
+Code : identique à 5e4309a7c (seul le rapport est ajouté depuis). La fusion de relais de 68 et 69 est relue ci-dessous ; le reste l'a été sur 95921bbd6 (code 09b741f6, base 7052ecbb).
+
+## Fusion de relais (68, 69), deux relecteurs neufs
+
+Lecture seule, rien joué par eux. Vérifié : les corrections des trois lots sont gardées, aucun ancien test affaibli, les tests neufs prouvent ce qu'ils annoncent.
+- Premier passage, sur bb25a5b9e : 0 bloquant, 0 grave, 2 moyens nés de la rencontre. Le premier (partie déplacée ensuite) est corrigé dans 5e4309a7c, avec un test rouge avant.
+- Second passage, sur 5e4309a7c : 0 bloquant, 0 grave, 1 moyen, 1 mineur, tous deux seulement lus et écrits dans le rapport.
+- Moyen, `PartIntents.kt:465` : la copie posée dans une brique vide placée avant l'original n'est pas reconnue (ancienne case Remix encore jouée, ou second fill proposé).
+- Mineur, même ligne : « Drop » nommée à la main après « Drop 2 », avec un son identique, passe pour sa variante.
 
 ## Méthode
 

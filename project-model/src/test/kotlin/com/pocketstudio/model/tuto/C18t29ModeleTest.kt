@@ -154,6 +154,53 @@ class C18t29ModeleTest {
         }
     }
 
+    // The same, in the order of the course: every drum step before the wood stays done, the kick above all (its second pad is not free).
+    @Test
+    fun leBoisNePrendLePadDAucuneAutreLigne() {
+        val target = TutoTarget.of("afro_house")!!
+        for (level in TutoLevel.entries) {
+            val lanes = TutoCourse.of("afro_house")!!.chaptersFor(level).flatMap { it.steps }.filter { it.check.startsWith("lane:") }
+            val wood = lanes.first { it.id == "wood_do" }
+            val before = lanes.takeWhile { it.id != wood.id }
+            assertTrue("the kick is laid first", before.any { it.check.startsWith("lane:kick") })
+            var p = target.blank().let { it.copy(drums = it.drums.copy(steps = 32)) }
+            for (s in before) p = when (s.id) {
+                "perc_do" -> on(p, 10, 32, hitsFor(s, target, 32))
+                "hat_do" -> on(p, 13, 32, hitsFor(s, target, 32))
+                else -> TutoChecks.show(s, p, target)!!
+            }
+            for (s in before) assertTrue("$level: ${s.id} before", TutoChecks.done(s, p, target))
+            val (pad, _) = TutoPlay.hint(wood, p, target, 32, null, false)!!
+            val byHand = on(p, pad, p.drums.steps, hitsFor(wood, target, p.drums.steps))
+            for ((how, q) in listOf("by hand on $pad" to byHand, "« Montre-moi »" to TutoChecks.show(wood, p, target)!!)) for (s in before + wood) {
+                assertTrue("$level, the wood $how: ${s.id} still done", TutoChecks.done(s, q, target))
+                assertTrue("$level, the wood $how: nothing crossed out for ${s.id}", TutoChecks.toErase(s, q, target).isNullOrEmpty())
+            }
+        }
+    }
+
+    // A line on its named pad stays, even when all its cells are cells of the line that comes next.
+    @Test
+    fun uneLignePoseeSurLePadNommeNEstJamaisEcrasee() {
+        val garage = TutoTarget.of("uk_garage")!!
+        val snare = step("uk_garage", "snare_do"); val perc = step("uk_garage", "perc_do")
+        val p = on(garage.blank(), 10, 32, hitsFor(snare, garage, 32))
+        assertTrue(TutoChecks.done(snare, p, garage))
+        for (s in listOf(snare, perc)) assertTrue("uk_garage: ${s.id} after the percussion", TutoChecks.done(s, TutoChecks.show(perc, p, garage)!!, garage))
+    }
+
+    // One hit off, and it is still the shaker: not taken for a wrong wood.
+    @Test
+    fun unCoupDeTraversNOtePasLeShaker() {
+        val house = TutoTarget.of("afro_house")!!
+        val shaker = hitsFor(step("afro_house", "hat_do"), house, 32); val wood = step("afro_house", "wood_do")
+        for ((name, hits) in listOf("one missing" to shaker - shaker.keys.last(), "one more" to shaker + ((0 until 32).first { it !in shaker } to Hit()))) {
+            val q = on(house.blank(), 13, 32, hits)
+            assertEquals("the shaker, $name: kept", hits, TutoChecks.show(wood, q, house)!!.drums.lanes[13].hits)
+            assertTrue("the shaker, $name: nothing crossed out", TutoChecks.toErase(wood, q, house).isNullOrEmpty())
+        }
+    }
+
     // The pad of a line half written stays its own: the dots never jump to another one.
     @Test
     fun control_uneLigneEnCoursGardeSonPad() {

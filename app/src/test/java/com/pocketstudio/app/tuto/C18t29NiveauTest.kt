@@ -149,4 +149,21 @@ class C18t29NiveauTest {
         }
         assertEquals(emptyList<String>(), ticked)
     }
+
+    /** V1-117: « Y aller » opens the pad the dots are on, not the role's when another line holds it. */
+    @Test
+    fun yAllerOuvreLePadDesPointilles() {
+        val t = TutoTarget.of("afro_house")!!
+        val steps = TutoCourse.of("afro_house")!!.chaptersFor(TutoLevel.Facile).flatMap { it.steps }
+        val wood = steps.first { it.id == "wood_do" }
+        val shaker = com.pocketstudio.model.StarterWizard.hits(t.line("hat")!!, 32)
+        val b = t.blank()
+        val p = b.copy(drums = b.drums.copy(steps = 32, lanes = b.drums.lanes.mapIndexed { i, l -> if (i == 13) l.copy(hits = shaker) else l }))
+        store.saved["p1"] = TutoProgress("afro_house", TutoLevel.Facile, done = steps.takeWhile { it.id != wood.id }.map { it.id }.toSet(), current = wood.id, active = true)
+        val c = controller(MutableStateFlow(p))
+        c.resume(); settle()
+        assertEquals(wood.id, c.ui.value!!.current.id)
+        assertEquals("the wood's words name the pad 10, the shaker is on its own", 10, c.place()!!.pad)
+        c.close()
+    }
 }

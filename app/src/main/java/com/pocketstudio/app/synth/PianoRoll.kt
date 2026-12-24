@@ -297,6 +297,8 @@ private const val LOW = 24   // C1
 private const val HIGH = 108 // C8: the top of a piano, where the keyboard's highest octaves still write
 /** P-g5: a bass track's roll opens with La3 at the top, the Do2-Do3 octave in sight below. */
 private const val BASS_TOP = 57
+/** The rows a grid opens on (Ré3 to Mi4, or lower for a bass). */
+private const val USUAL_ROWS = 15
 /** A row (a semitone) on a phone, and on a tablet where fingers aim at a single row. */
 private val ROW = 20.dp
 private val TABLET_ROW = 28.dp
@@ -1186,17 +1188,25 @@ private fun Grid(
     // F48 (SONS-53): a take played low or high opens on its own notes, not on Do4-Do5 with the melody out of sight.
     // A take with half its notes or more in the usual rows keeps them; a narrow one opens with its highest note near
     // the top, a wide one around its middle.
-    val takeTop = clip.notes.map { it.pitch }.sorted().takeIf { it.isNotEmpty() }?.let { p ->
-        val usual = if (bassTrack) BASS_TOP else 76
-        if (p.count { it in usual - 14..usual } * 2 >= p.size) null
-        else (if (p.last() - p.first() <= 12) p.last() + 2 else p[p.size / 2] + 7).coerceIn(low, high)
-    }
     // Audit ultra round 12, T12-31 (seat Ab: the roll's top note cut): a line kept in the usual rows whose highest
     // notes pass their top opens one row above its highest note, when the whole line fits the rows in sight.
-    val usualTop = clip.notes.takeIf { takeTop == null && it.isNotEmpty() }?.let { n ->
-        val top = n.maxOf { it.pitch } + 1
+    // Lot T18-10 (V2-131: « Je reviens sur « Grille des notes » : mes notes sont visibles sans défiler. »): with fewer rows
+    // in sight than the usual ones (« Tout voir » made them tall, or the page cuts the grid), only those count: notes on
+    // the usual rows further down were taken for in sight, and the grid opened empty.
+    val openTop: (Float) -> Int = { seenPx ->
         val usual = if (bassTrack) BASS_TOP else 76
-        top.takeIf { it > usual && it - n.minOf { m -> m.pitch } < (height / rowHeight).toInt() }?.coerceAtMost(high)
+        val fits = (seenPx / rowPx).toInt().coerceAtLeast(1)
+        val shown = minOf(fits, USUAL_ROWS)
+        val p = clip.notes.map { it.pitch }.sorted()
+        when {
+            p.isEmpty() || (shown < USUAL_ROWS && p.first() > usual - shown && p.last() <= usual) -> usual
+            // Few rows: the whole line when it fits, else around its middle.
+            shown < USUAL_ROWS && p.last() - p.first() < shown -> p.last() + if (p.last() - p.first() + 1 < shown) 1 else 0
+            shown < USUAL_ROWS -> p[p.size / 2] + shown / 2
+            p.count { it in usual - USUAL_ROWS + 1..usual } * 2 < p.size -> if (p.last() - p.first() <= 12) p.last() + 2 else p[p.size / 2] + 7
+            p.last() + 1 > usual && p.last() + 1 - p.first() < fits -> p.last() + 1
+            else -> usual
+        }.coerceIn(low, high)
     }
     val step = com.pocketstudio.app.tuto.TutoHints.step
     var placedFor by rememberSaveable { mutableStateOf<String?>(null) }
@@ -1251,6 +1261,11 @@ private fun Grid(
                 vScroll.scrollTo(placeRows(((high - middle) * rowPx + rowPx / 2 - (rows.start + rows.endInclusive) / 2), rows))
             }
         }
+        // Lot T18-10 (V2-131): the same without dotted notes: placed by the grid's height, then by the rows the page shows.
+        if (placed && key == null && rows != null && early != null) {
+            placedEarly = null
+            if (vScroll.value == early) vScroll.scrollTo(((high - openTop(rows.endInclusive - rows.start)) * rowPx - rows.start).roundToInt().coerceAtLeast(0))
+        }
         if (!placed || (key != null && key != placedFor)) {
             // Tour 6 lot 1 (T4): the dotted notes' middle row in the middle of the rows really in sight (above the
             // tutorial's panel), once that is known; and (T11) a step that begins opens on the bar of its first one.
@@ -1265,7 +1280,11 @@ private fun Grid(
                     hScroll.scrollTo(((first.start / TICK) / barSteps * barPx).roundToInt().coerceAtLeast(0))
                 }
                 placedEarly = if (steady == null) vScroll.value else null
-            } else vScroll.scrollTo(((high - (hintTop ?: takeTop ?: usualTop ?: if (bassTrack) BASS_TOP else 76)) * rowPx).roundToInt())
+            } else {
+                val span = seen?.let { it.endInclusive - it.start } ?: with(density) { height.toPx() }
+                vScroll.scrollTo(((high - (hintTop ?: openTop(span))) * rowPx - (seen?.start ?: 0f)).roundToInt().coerceAtLeast(0))
+                placedEarly = if (steady == null && hintTop == null) vScroll.value else null
+            }
         }
         if (key != null) placedFor = key
         placed = true

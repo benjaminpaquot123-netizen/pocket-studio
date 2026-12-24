@@ -1,0 +1,51 @@
+Écran 38 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée » @ 680,42
+bouton « محترف » @ 427,42
+bouton « A » ▾ @ 342,42
+icône ↶ @ 263,42
+icône ↷ [désactivé] @ 191,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+icône « A المازورة 1/20 » ▾ @ 542,144
+bouton « 120  BPM » @ 786,144
+bouton (flèches en boucle) [état « متوقف »] @ 126,144
+bouton « ? » @ 45,144
+onglet « الطبول 16 باد » @ 813,275
+onglet « الغناء مساران » [sélectionné] @ 653,275
+onglet « Ma chanson préférée أغنية » @ 388,275
+bouton « سينث » @ 134,275
+bouton «  المسار » + [coupé] @ 41,275
+image → @ 10,276
+onglet « المسارات الصوتية » [sélectionné] @ 735,405
+onglet « ريمكس » @ 507,405
+onglet « الموالِف » @ 354,405
+onglet « توليد » @ 210,405
+texte « الجزء: A » @ 817,505
+texte « الغناء · القطعة 1 2 · 4.0 ث » [coupé] @ 671,566
+dessin @ 450,792
+curseur [état « 0.0 », à 0 %, poignée @ 855,825] @ 855,792
+curseur [état « 1.0 », à 100 %, poignée @ 45,759] @ 45,792
+bouton « الإبقاء على التحديد » [désactivé] @ 683,886
+bouton « تسوية المستوى » @ 351,886
+bouton « عكس » @ 118,886
+bouton (marque-page et +) «  احتفظ به في مكتبتي » @ 450,990
+texte « أين يُعزف » @ 791,1082
+bouton « الأغنية كلها » [coupé, sélectionné] @ 752,1132
+bouton « الجزء A » [coupé] @ 555,1132
+bouton « كل جزء » [coupé] @ 383,1132
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1171
+icône (dossier ouvert) « الأغاني » @ 847,1266
+icône ↶ « تراجع » @ 698,1266
+icône ↷ « إعادة » [désactivé] @ 559,1266
+bouton ▶ « الأغنية » @ 415,1267
+texte « 120 السرعة » @ 263,1266
+icône (trois points reliés) « مشاركة » @ 110,1266
+onglet (ligne brisée et points) « البنية » @ 814,1387
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1387
+onglet (curseurs) « المكس » @ 449,1387
+onglet (neuf points) « المباشر » @ 267,1387
+onglet ⋮ « المزيد » @ 85,1387
+texte « وضع الملاحظات » @ 591,1479
+texte « ●  REC » @ 238,1479
+texte « ✎  دوّن » @ 133,1479
+texte « ⋯ » @ 48,1479

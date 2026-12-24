@@ -1,0 +1,33 @@
+Écran 23 (616x1371)
+texte « Efek · Ma chanson préférée » @ 285,60
+texte « Efek terpasang: 0 dari 8 » @ 173,123
+texte « Belum ada: tambah efek, atau sentuh nuansa siap pakai. » @ 307,157
+bouton + «   Tambah efek » @ 308,213
+bouton « ? » @ 262,285
+texte « Nuansa siap pakai » @ 146,286
+bouton « Untuk: Audio » [sélectionné] @ 142,355
+bouton ★ « Favorit » @ 314,355
+bouton « Ambience » @ 471,355
+bouton « Warna » [coupé] @ 561,355
+texte « Gaya: » @ 78,439
+bouton « Acid » @ 162,439
+bouton « Techno » @ 282,439
+bouton « DnB » @ 400,439
+bouton « Dubstep » [coupé] @ 510,439
+bouton « Vokal rap » @ 123,523
+bouton « Vokal jernih » @ 290,523
+bouton « Ruangan kecil » @ 148,595
+bouton « Dub dalam » @ 333,595
+bouton « Radio lama » @ 132,667
+bouton « Telepon » @ 289,667
+bouton « Katedral besar » @ 463,667
+bouton « Tanpa efek » [sélectionné] @ 132,739
+texte « Suara apa adanya: tanpa efek, makro diam. » @ 308,814
+texte « Tahan jarimu di satu nuansa untuk mendengarnya; lepas, suaramu kembali. » @ 308,880
+texte « Pad XY, atas-bawah: » @ 147,940
+bouton « ? » @ 274,940
+bouton « Ruang » [sélectionné] @ 108,1010
+bouton « Kotor » @ 227,1010
+bouton « Gerak » @ 344,1010
+texte « ↑ Jauh » @ 308,1070
+texte « Tutup » @ 516,1299

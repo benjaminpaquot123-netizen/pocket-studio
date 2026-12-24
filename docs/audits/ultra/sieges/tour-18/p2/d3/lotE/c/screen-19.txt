@@ -1,0 +1,44 @@
+Écran 19 (616x1371)
+icône (dossier ouvert) ✓ « Gabber » @ 150,42
+bouton « 专业 » @ 333,42
+bouton « F » ▾ @ 413,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+texte « 渐强段 2 37/216 » @ 314,144
+bouton « 175  BPM » @ 114,144
+bouton (flèches en boucle) [état « 关 »] @ 490,144
+bouton « ? » @ 571,144
+onglet « 鼓 16 个打击垫 » @ 143,265
+onglet « 人声 1 条音轨 » [sélectionné] @ 382,265
+onglet « Remix 分离 » [coupé] @ 542,266
+image → @ 605,266
+icône ← «  我的歌曲 » @ 116,367
+onglet « 音频轨 » [sélectionné] @ 94,462
+onglet « Remix » @ 258,462
+onglet « 调音器 » @ 422,462
+onglet « 生成 » [coupé] @ 560,462
+image › @ 601,462
+texte « 段落：F · 渐强段 2 » @ 181,550
+texte « 倒数后歌曲开始播放；你的录音会放在歌曲中对应的位置，只播放一次。 » [coupé] @ 308,606
+texte « 戴上耳机（最好是有线的）：不然音乐会和你的声音一起被录进去。 » @ 308,720
+texte « 人声 » @ 244,899
+bouton « ? » @ 459,899
+icône ⋮ @ 538,899
+bouton ● «  新录音 » [coupé] @ 172,976
+bouton « 声音文件 » [coupé] @ 444,976
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 32 % » ⌃ [état « 已收起 »] @ 308,1042
+texte « 175 速度 » @ 451,1134
+icône ↶ « 撤销 » @ 152,1134
+icône ↷ « 重做 » [désactivé] @ 249,1134
+bouton ▶ « 歌曲 » @ 347,1135
+icône (trois points reliés) « 分享 » @ 554,1134
+icône (dossier ouvert) « 歌曲 » @ 48,1134
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » [sélectionné] @ 181,1251
+onglet (curseurs) « 混音 » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 331,1341
+texte « ✎  记一笔 » @ 459,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 144,1341

@@ -1,0 +1,65 @@
+Écran 31 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Tersimpan » @ 160,42
+texte « Pro » @ 347,42
+bouton « A » ▾ @ 422,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  BPM » @ 73,114
+icône « A birama 1/20 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Drum 16 pad » [sélectionné] @ 71,183
+onglet « Vokal Mikrofon » @ 210,183
+onglet « Ma chanson préférée Lagu » @ 410,183
+bouton « Synth » [coupé] @ 567,183
+image → @ 605,184
+texte « Bagian: A » @ 68,243
+texte « Lagu sedang diputar: sentuh grid dan bagian ini tetap di bawah jarimu, di-loop. » @ 308,285
+bouton « Kick » @ 87,378
+bouton « Kick 2 » @ 235,378
+bouton « Snare » @ 382,378
+bouton « Snare 2 » @ 529,378
+bouton « Clap » @ 87,468
+bouton « Hi-hat » @ 235,468
+bouton « Hi-hat terbuka » @ 382,468
+bouton « Tom rendah » @ 529,468
+bouton « Vokal 1 » @ 87,558
+bouton « Vokal 2 » @ 235,558
+bouton « Vokal 3 » @ 382,558
+bouton « Vokal 4 » @ 529,558
+bouton « Vokal 5 » @ 87,648
+bouton « Vokal 6 » @ 235,648
+bouton « Conga » @ 382,648
+bouton « Zap » @ 529,648
+bouton « Kit: Klasik » ▾ @ 108,732
+texte « Pad bunyi, kotak menyimpan pukulan. Tekan lama: ganti suara. » @ 404,732
+bouton ● «  Rekam pad-ku » @ 212,816
+icône (chronomètre) «  1 » @ 462,816
+icône (horloge et flèche) @ 558,816
+titre « STEP: KICK » @ 146,923
+bouton « ? » @ 228,923
+bouton « Semua pad » @ 492,924
+bouton « 1 » [état « kosong »] @ 73,1009
+bouton [état « kosong »] @ 141,1009
+bouton [état « kosong »] @ 208,1009
+bouton [état « kosong »] @ 275,1009
+bouton « 2 » [état « pukulan, kekuatan 100 % »] @ 342,1009
+bouton [état « kosong »] @ 409,1009
+bouton [état « kosong »] @ 476,1009
+bouton [état « kosong »] @ 543,1009
+bouton (boussole) « Panduan  · Tambah bass 14 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ■ « lagu » @ 348,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

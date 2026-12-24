@@ -1,0 +1,11 @@
+Écran 8 (616x1371)
+texte « 新歌曲 » @ 344,52
+icône ← @ 54,52
+image ♪ @ 0,0
+bouton (étincelles) « Acid techno 138 BPM · 5 分 10 秒 Acid techno：一条吱吱叫、扭曲的线条（Roland 著名的 TB-303）在重击的 909 底鼓上循环。  创建歌曲 » [coupé] @ 308,204
+icône (curseurs) « 创建前先调整 » @ 195,261
+bouton (étincelles) « Hard techno 150 BPM · 6 分钟 当今派对上的 techno，更快更硬：失真的底鼓后面跟着一阵轰鸣，还有锐舞警笛。  创建歌曲 » @ 308,541
+icône (curseurs) « 创建前先调整 » @ 195,721
+bouton (étincelles) « 工业 techno 136 BPM · 5 分 10 秒 最黑暗的 techno：金属和机器的噪音，像一座工厂，配上轰鸣的失真底鼓。  创建歌曲 » @ 308,1020
+icône (curseurs) « 创建前先调整 » [coupé] @ 195,1233
+bouton « ↓ 下面还有 » @ 448,1305

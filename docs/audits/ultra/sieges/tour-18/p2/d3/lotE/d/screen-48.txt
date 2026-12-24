@@ -1,0 +1,49 @@
+Écran 48 (588x1278)
+icône (dossier ouvert) ✓ « Jump up DnB Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône « Drop 2 mes. 65/216 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+curseur [coupé, état « 100 % », à 100 %, poignée @ 270,152] @ 159,152
+curseur [coupé, état « 4,8 kHz », à 60 %, poignée @ 451,152] @ 429,152
+titre « ENREGISTRER AUTREMENT » @ 205,256
+bouton (touches de piano) « Créer le fichier MIDI des notes (tout le morceau) » › @ 294,328
+texte « Quoi » @ 65,397
+bouton « Le morceau entier » @ 158,460
+bouton « La partie en boucle » [sélectionné] @ 406,460
+texte « La partie en cours, jouée sur 8 mesures. » @ 224,521
+texte « Longueur de la boucle » @ 152,562
+bouton « 1 mesure » @ 112,625
+bouton « 2 » @ 227,625
+bouton « 4 » @ 308,625
+bouton « 8 » [sélectionné] @ 389,625
+bouton « 16 » @ 470,625
+texte « Format » @ 77,695
+bouton « ? » @ 133,694
+bouton « M4A · pour partager » @ 169,764
+bouton « WAV · qualité max » [sélectionné] @ 423,764
+texte « Qualité studio, lu par tous les logiciels. Le plus lourd. » @ 281,825
+texte « Volume visé » @ 101,873
+bouton « ? » @ 182,872
+bouton « Streaming · −14 LUFS » [coupé] @ 176,933
+bouton « Club · −7,5 LUFS » [coupé, sélectionné] @ 427,933
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 37 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ■ « le morceau » @ 335,1062
+texte « 174 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

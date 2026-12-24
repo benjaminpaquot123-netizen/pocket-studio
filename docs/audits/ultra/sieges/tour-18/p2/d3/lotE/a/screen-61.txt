@@ -1,0 +1,47 @@
+Écran 61 (616x1371)
+dessin @ 308,36
+texte « Remix » @ 268,108
+texte « Tutup » @ 543,108
+texte « Efek terpasang: 1 dari 8 » [coupé] @ 144,156
+bouton « 1. Equalizer » @ 164,201
+icône ⏻ @ 340,201
+icône ⌃ [désactivé] @ 412,201
+icône ⌄ [désactivé] @ 484,201
+icône ✕ @ 556,201
+bouton + «   Tambah efek » @ 308,279
+texte « “Katedral besar” juga mengatur: » @ 190,345
+texte « Gerak » @ 283,378
+texte « 15% » @ 567,378
+curseur [état « 15% », à 15 %, poignée @ 113,432] @ 308,432
+texte « Ruang » @ 283,486
+texte « 95% » @ 567,486
+curseur [état « 95% », à 95 %, poignée @ 558,540] @ 308,540
+bouton « ? » @ 235,612
+texte « Nuansa siap pakai » @ 119,613
+bouton « Untuk: Remix » [sélectionné] @ 117,682
+bouton ★ « Favorit » @ 290,682
+bouton « Ambience » @ 447,682
+bouton « Warna » [coupé] @ 562,682
+texte « Gaya: » @ 51,766
+bouton « Acid » @ 135,766
+bouton « Techno » @ 255,766
+bouton « DnB » @ 373,766
+bouton « Dubstep » @ 495,766
+bouton « House » [coupé] @ 582,766
+bouton « Vokal rap » @ 96,850
+bouton « Vokal jernih » @ 263,850
+bouton « Ruangan kecil » @ 455,850
+bouton « Dub dalam » @ 103,922
+bouton « Radio lama » @ 273,922
+bouton « Telepon » @ 430,922
+bouton « Katedral besar » [sélectionné] @ 123,994
+bouton « Tanpa efek » @ 312,994
+texte « Reverb yang sangat besar: tiap not bergema lama. » @ 272,1078
+icône ☆ @ 556,1078
+texte « Tahan jarimu di satu nuansa untuk mendengarnya; lepas, suaramu kembali. » @ 308,1153
+texte « Pad XY, atas-bawah: » @ 120,1213
+bouton « ? » @ 247,1213
+bouton « Ruang » [sélectionné] @ 81,1283
+bouton « Kotor » @ 200,1283
+bouton « Gerak » @ 317,1283
+texte « ↑ Jauh » @ 308,1343

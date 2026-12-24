@@ -1,0 +1,7 @@
+Écran 4 (616x1371)
+texte « Model pemisah dulu » @ 210,517
+texte « Untuk memisahkan lagu, aplikasi mengunduh modelnya dulu: 174 MB, sekali saja. » @ 308,595
+texte « Lalu aplikasi memisahkan lagumu menjadi drum, bas, vokal, dan sisanya: semua untuk remix-mu. » @ 308,667
+texte « Kamu tidak pakai Wi-Fi: 174 MB ini akan memakai kuota selulermu. » @ 308,739
+texte « Nanti » @ 163,841
+bouton « Pilih lagu, lalu unduh model » @ 400,841

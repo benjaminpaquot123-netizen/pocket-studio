@@ -1,0 +1,9 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+timeline_screen/tab_Structure
+dialogue:share_sheet
+console/tab_Mix
+dialogue:« Fichier final »
+dialogue:« Partager le morceau · Jump-up- »
+dialogue:my_exports

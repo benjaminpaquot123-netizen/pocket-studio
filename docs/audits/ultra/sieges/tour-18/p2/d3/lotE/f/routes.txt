@@ -1,0 +1,22 @@
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+cut_screen/tab_Sons
+dialogue:cut_magnet_0
+dialogue:cut_pads_again
+timeline_screen/tab_Structure
+my_pieces_scrim/tab_Structure
+dialogue:tl_open
+dialogue:« إعادة تسمية »
+live_grid/tab_Live
+remix_cell_menu/tab_Live
+live_pads_grid
+dialogue:live_pad_chooser
+dialogue:library
+dialogue:cut_auto_0
+dialogue:« أدوات القطع »
+dialogue:« القطع والمغناطيس »
+plus/tab_Plus
+help_page/tab_Plus
+live_screen/tab_Live

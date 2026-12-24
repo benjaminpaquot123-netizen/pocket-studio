@@ -1,0 +1,95 @@
+Écran 50 (1920x1200)
+icône (dossier ouvert) ✓ « UK Garage Sauvegardé » @ 688,42
+texte « Pro » @ 1403,42
+icône ↶ @ 1475,42
+icône ↷ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Couplet départ mes. 16/128 » ▾ @ 270,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Plus » @ 60,541
+onglet « Ligne du temps » @ 245,186
+onglet « Parties » [sélectionné] @ 406,186
+icône ▶ [coupé] @ 198,225
+texte « C · Refrain 16 mes.  ·  Voir les bouts (5) » [coupé] @ 538,225
+icône ⌄ [coupé] @ 879,219
+icône ⋮ [coupé] @ 951,219
+icône ▶ @ 198,288
+texte « D · Pont 8 mes.  ·  Voir les bouts (2) » @ 538,288
+icône ⌄ @ 879,288
+icône ⋮ @ 951,288
+icône ▶ @ 198,384
+texte « C · Refrain 24 mes.  ·  Voir les bouts (6) » @ 538,384
+icône ⌄ @ 879,384
+icône ⋮ @ 951,384
+icône ▶ @ 198,480
+texte « J · Fin 8 mes. » @ 472,480
+icône − [désactivé] @ 747,480
+icône + @ 879,480
+icône ⋮ @ 951,480
+texte « × 1 » @ 813,480
+icône ▶ @ 198,576
+texte « W · Fin 4 mes. » @ 454,576
+icône − @ 711,576
+icône + @ 879,576
+icône ⋮ @ 951,576
+texte « 4 mes. » @ 795,576
+texte « Ajouter : » @ 203,645
+bouton « + A · Intro » @ 248,708
+bouton « + B · Couplet » @ 446,708
+bouton « + C · Refrain » @ 656,708
+bouton « + D · Pont » @ 851,708
+bouton « + E · Pré-refrain » @ 279,789
+bouton « + F · Pré-refrain 2 » @ 532,789
+bouton « + G · Refrain 2 » @ 776,789
+bouton « + H · Post-refrain » @ 287,870
+bouton « + I · Refrain 3 » @ 525,870
+bouton « + J · Fin » @ 715,870
+bouton « + K · Cymbale » @ 270,951
+bouton « + L · Cymbale » @ 493,951
+bouton « + M · Cymbale » @ 719,951
+bouton « + N · Fill » @ 240,1032
+bouton « + O · Fill » @ 406,1032
+bouton « + P · Fill » @ 571,1032
+bouton « + Q · Fill » @ 736,1032
+bouton « + R · Fill » @ 901,1032
+titre « BRIQUES » @ 1143,279
+bouton « ? » @ 1211,279
+texte « Une brique = la batterie, l'acide et les notes d'une partie. Les parties du morceau en sont faites. Touche-en une pour la modifier, maintiens et glisse pour la déplacer. » @ 1465,340
+bouton « 8 » [désactivé] @ 1189,415
+bouton « 16 » [désactivé] @ 1270,415
+bouton « 24 » [sélectionné] @ 1353,415
+texte « Afficher : » @ 1098,415
+bouton « A Intro 8 mes. » @ 1152,526
+bouton « B Couplet 8 mes. » @ 1361,526
+bouton « C Refrain 8 mes. » @ 1570,526
+bouton « D Pont 8 mes. » @ 1779,526
+bouton « E Pré-refrain 4 mes. » @ 1152,664
+bouton « F Pré-refrain 2 4 mes. » @ 1361,664
+bouton « G Refrain 2 8 mes. » @ 1570,664
+bouton « H Post-refrain 4 mes. » @ 1779,664
+bouton « I Refrain 3 8 mes. » @ 1152,802
+bouton « J Fin 8 mes. » @ 1361,802
+bouton « K Cymbale 1 mes. » @ 1570,802
+bouton « L Cymbale 1 mes. » @ 1779,802
+bouton « M Cymbale 1 mes. » @ 1152,940
+bouton « N Fill 1 mes. » @ 1361,940
+bouton « O Fill 1 mes. » @ 1570,940
+bouton « P Fill 1 mes. » @ 1779,940
+bouton « Q Fill 1 mes. » [coupé] @ 1152,1041
+bouton « R Fill 1 mes. » [coupé] @ 1361,1041
+bouton « S Fill 1 mes. » [coupé] @ 1570,1041
+bouton « T Fill 1 mes. » [coupé] @ 1779,1041
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 28 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

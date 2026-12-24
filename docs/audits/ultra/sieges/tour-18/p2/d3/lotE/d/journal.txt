@@ -1,0 +1,482 @@
+#0 SIEGE lang=fr device=phone font=100 mode=pro theme=Colorblind fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=293.0 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 08e5bd9dc0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 4.07:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ✎ » 4.17:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 499
+#1 DOIGT launch_new « Nouveau morceau »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE e2fe7216e0 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 1185
+#2 DOIGT start_others « Autres façons de commencer »
+#3 ROUTE dialogue:new_project | MODE pro | EMPREINTE c24e296139 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > glisse 294 1050 294 350
+#3 DOIGT start_empty_style « Style du morceau vide : Sans style ▾ »
+#4 ROUTE dialogue:new_project | MODE pro | EMPREINTE 9d1b02a0e8 | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Tu fais tout le morceau toi-même, étape par étape : je t'explique et je vérifie. » 4.23:1 (needs 4.5:1, 14 sp)
+#4 > touche 294 908
+#4 DOIGT quick_family_Bass music « Bass music »
+#5 ROUTE dialogue:new_project | MODE pro | EMPREINTE d4327409b4 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « 174 BPM · 5 min » 2.70:1 (needs 4.5:1, 13 sp)
+#5 LAYOUT CONTRAST «  Créer le morceau » 3.29:1 (needs 4.5:1, 14 sp)
+#5 > glisse 294 1050 294 350
+#5 DOIGT quick_style_dnb « Drum & bass »
+#6 ROUTE dialogue:new_project | MODE pro | EMPREINTE 0e36c5c1bb | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 LAYOUT CONTRAST « 9 styles » 3.93:1 (needs 4.5:1, 13 sp)
+#6 LAYOUT CONTRAST « 140 BPM · 5 min » 2.70:1 (needs 4.5:1, 13 sp)
+#6 > touche 294 620
+#6 DOIGT quick_style_jump_up « Jump up DnB »
+#7 ROUTE dialogue:mode_step | MODE pro | EMPREINTE f1cf09e982 | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 294 933
+#7 DOIGT mode_card_pro « Pro »
+#8 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 5df700a7e9 | project=p-436b81cf no tuto
+#8 SON Son : le morceau joue (partie « B »).
+#8 LAYOUT TARGET « Son de Batterie Couper le son de Batterie activé » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Écouter la piste Batterie seule désactivé » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Son de Basse Couper le son de Basse activé » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Écouter la piste Basse seule désactivé » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Son de Nappe Couper le son de Nappe activé » 40 x 22 dp (touch 48 x 48)
+#8 LAYOUT TARGET « Écouter la piste Nappe seule désactivé » 40 x 22 dp (touch 48 x 48)
+#8 > touche 534 1062
+#8 DOIGT thumb_share « Partager mon morceau »
+#8 DIALOGUE 1.0 s
+#9 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 434258fcea | project=p-436b81cf no tuto
+#9 SON Son : le morceau joue (partie « B »).
+#9 LAYOUT OVERLAP « Prêt à partager ? » over the touchable « Fermer le panneau » (174 x 28 dp)
+#9 LAYOUT OVERLAP « ↓ La suite » over the touchable « Fermer le panneau » (52 x 17 dp)
+#9 LAYOUT OVERLAP « Nom » over the touchable « Fermer le panneau » (28 x 18 dp)
+#9 LAYOUT OVERLAP « 4:58 » over the touchable « Fermer le panneau » (48 x 27 dp)
+#9 LAYOUT OVERLAP « 50 passages · 10 parties différentes » over the touchable « Fermer le panneau » (160 x 40 dp)
+#9 LAYOUT OVERLAP « Volume : −7,5, le volume habituel de ton style » over the touchable « Fermer le panneau » (217 x 36 dp)
+#9 LAYOUT OVERLAP « détails » over the touchable « Fermer le panneau » (35 x 9 dp)
+#9 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#9 LAYOUT OVERLAP «  Arrêter » over the touchable « Fermer le panneau » (50 x 20 dp)
+#9 LAYOUT OVERLAP « Renommer aussi le morceau » over the touchable « Fermer le panneau » (186 x 20 dp)
+#9 LAYOUT OVERLAP « Volume visé » over the touchable « Fermer le panneau » (79 x 20 dp)
+#9 LAYOUT OVERLAP « Streaming » over the touchable « Fermer le panneau » (70 x 20 dp)
+#9 LAYOUT OVERLAP « Club » over the touchable « Fermer le panneau » (32 x 20 dp)
+#9 LAYOUT OVERLAP « Auto (style) » over the touchable « Fermer le panneau » (80 x 20 dp)
+#9 LAYOUT OVERLAP « Désactivée » over the touchable « Fermer le panneau » (75 x 20 dp)
+#9 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Fermer le panneau » (304 x 40 dp)
+#9 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer le panneau » (166 x 20 dp)
+#9 LAYOUT OVERLAP « Enregistrer autrement » over the touchable « Fermer le panneau » (146 x 20 dp)
+#9 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer le panneau » (137 x 20 dp)
+#9 LAYOUT OVERLAP « WAV · qualité max » over the touchable « Fermer le panneau » (123 x 20 dp)
+#9 LAYOUT OVERLAP «   Partager » over the touchable « Fermer le panneau » (76 x 24 dp)
+#9 LAYOUT OVERLAP « Mes fichiers » over the touchable « Fermer le panneau » (83 x 20 dp)
+#9 LAYOUT OVERLAP « Retrouver et partager : M4A, WAV, vidéo, .zip » over the touchable « Fermer le panneau » (205 x 36 dp)
+#9 LAYOUT CONTRAST « détails » 4.22:1 (needs 4.5:1, 12 sp)
+#9 > glisse 294 1000 294 400
+#9 DOIGT rien
+#9 DIALOGUE 1.6 s
+#10 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 434258fcea | project=p-436b81cf no tuto
+#10 SON Son : le morceau joue (partie « B »).
+#10 > touche 415 108
+#10 DOIGT share_more_below « La suite »
+#10 DIALOGUE 0.9 s
+#11 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE a05ea6320e | project=p-436b81cf no tuto
+#11 SON Son : le morceau joue (partie « B »).
+#11 LAYOUT OVERLAP « Piste par piste, MIDI, FLAC… dans Mix » over the touchable « Fermer le panneau » (230 x 18 dp)
+#11 LAYOUT OVERLAP « Partager le morceau (.zip) » over the touchable « Fermer le panneau » (175 x 20 dp)
+#11 LAYOUT OVERLAP « Pour un autre appareil ou une copie de sécurité » over the touchable « Fermer le panneau » (234 x 36 dp)
+#11 > touche 272 750
+#11 DOIGT share_other « Enregistrer autrement »
+#11 DIALOGUE 0.8 s
+#12 ROUTE console/tab_Mix | MODE pro | EMPREINTE d81097f470 | project=p-436b81cf no tuto
+#12 SON Son : le morceau joue (partie « G »).
+#12 > touche 176 767
+#12 DOIGT export_target_STREAMING « Streaming · −14 LUFS »
+#13 ROUTE console/tab_Mix | MODE pro | EMPREINTE 174efd5753 | project=p-436b81cf no tuto
+#13 SON Son : le morceau joue (partie « G »).
+#13 > glisse 294 850 294 300
+#13 DOIGT rien
+#14 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6e37c950fb | project=p-436b81cf no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > touche 410 591
+#14 DOIGT export_fade_Long « Long (8 s) »
+#15 ROUTE console/tab_Mix | MODE pro | EMPREINTE 8bdd39dc75 | project=p-436b81cf no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > touche 294 676
+#15 DOIGT export_advanced « Avancé »
+#16 ROUTE console/tab_Mix | MODE pro | EMPREINTE fb8f897d25 | project=p-436b81cf no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 LAYOUT CONTRAST « Piste par piste · M4A · 48 kHz · 256 kb/s » 3.84:1 (needs 4.5:1, 13 sp)
+#16 > glisse 480 850 480 300
+#16 DOIGT rien
+#17 ROUTE console/tab_Mix | MODE pro | EMPREINTE 67d6ee04fc | project=p-436b81cf no tuto
+#17 SON Son : le morceau joue (partie « C »).
+#17 > touche 524 676
+#17 DOIGT help_Fichier final « Qu'est-ce que « Fichier final » ? »
+#17 AIDE help_Fichier
+#18 ROUTE dialogue:« Fichier final » | MODE pro | EMPREINTE 37e5a320cb | project=p-436b81cf no tuto
+#18 SON Son : le morceau joue (partie « C »).
+#18 LAYOUT CONTRAST « Compris » 3.30:1 (needs 4.5:1, 14 sp)
+#18 > touche 489 753
+#18 DOIGT #11258 « Compris »
+#19 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3bb31766c8 | project=p-436b81cf no tuto
+#19 SON Son : le morceau joue (partie « C »).
+#19 > touche 240 676
+#19 DOIGT export_final « Fichier final »
+#20 ROUTE console/tab_Mix | MODE pro | EMPREINTE df34a14f9f | project=p-436b81cf no tuto
+#20 SON Son : le morceau joue (partie « H »).
+#20 LAYOUT CONTRAST « 48 kHz · 256 kb/s » 3.84:1 (needs 4.5:1, 13 sp)
+#20 > touche 342 930
+#20 DOIGT export_range_part « Une partie »
+#21 ROUTE console/tab_Mix | MODE pro | EMPREINTE 307fcacc67 | project=p-436b81cf no tuto
+#21 SON Son : le morceau joue (partie « H »).
+#21 > glisse 480 800 480 300
+#21 DOIGT rien
+#22 ROUTE console/tab_Mix | MODE pro | EMPREINTE ad1cc800cd | project=p-436b81cf no tuto
+#22 SON Son : le morceau joue (partie « H »).
+#22 > touche 136 523
+#22 DOIGT export_range_bars « Une sélection »
+#23 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2531ef8a70 | project=p-436b81cf no tuto
+#23 SON Son : le morceau joue (partie « H »).
+#23 > touche 149 442
+#23 DOIGT export_range_all « Tout le morceau »
+#24 ROUTE console/tab_Mix | MODE pro | EMPREINTE 15a4b87a3f | project=p-436b81cf no tuto
+#24 SON Son : le morceau joue (partie « H »).
+#24 > touche 408 892
+#24 DOIGT export_end_silence_2000 « Silence de fin 2 s »
+#25 ROUTE console/tab_Mix | MODE pro | EMPREINTE 323f979acf | project=p-436b81cf no tuto
+#25 SON Son : le morceau joue (partie « C »).
+#25 > glisse 540 850 540 250
+#25 DOIGT rien
+#26 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2cf22e14f5 | project=p-436b81cf no tuto
+#26 SON Son : le morceau joue (partie « C »).
+#26 LAYOUT OVERLAP « Fondu de début 0,5 s » over the touchable « Tempo : 174 BPM Changer le tempo » (47 x 4 dp)
+#26 LAYOUT OVERLAP « Fondu de début 0,5 s » over the touchable « Jouer depuis une partie » (90 x 4 dp)
+#26 > touche 294 810
+#26 DOIGT export « Créer le fichier du morceau »
+#27 ROUTE console/tab_Mix | MODE pro | EMPREINTE be920962d5 | project=p-436b81cf no tuto
+#27 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#27 > touche 294 876
+#27 DOIGT export_cancel « Annuler »
+#28 ROUTE console/tab_Mix | MODE pro | EMPREINTE 00f71d6e49 | project=p-436b81cf no tuto
+#28 SON Son : le morceau joue (partie « C »).
+#28 > glisse 540 850 540 350
+#28 DOIGT rien
+#29 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3862ce0f45 | project=p-436b81cf no tuto
+#29 SON Son : le morceau joue (partie « C »).
+#29 > touche 294 762
+#29 DOIGT export « Créer le fichier du morceau »
+#30 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4b1d90b2e9 | project=p-436b81cf no tuto
+#30 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#30 > touche 54 1158
+#30 DOIGT tab_Structure « Structure »
+#31 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 06131b773c | project=p-436b81cf no tuto
+#31 SON Son : le morceau joue (partie « H ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#31 > touche 462 114
+#31 DOIGT top_loop_part « Boucler la partie au lieu de jouer le mo »
+#32 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE a06d6baed9 | project=p-436b81cf no tuto
+#32 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#32 > touche 294 1158
+#32 DOIGT tab_Mix « Mix »
+#33 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0e2edd9397 | project=p-436b81cf no tuto
+#33 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#33 > attends 3
+#34 ROUTE console/tab_Mix | MODE pro | EMPREINTE 100766867d | project=p-436b81cf no tuto
+#34 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#34 > attends 30
+#35 ROUTE console/tab_Mix | MODE pro | EMPREINTE be1fac16f3 | project=p-436b81cf no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 LAYOUT CUT « Sauvegardé dans Musique › BenStudio : Jump-up-DnB-morceau-streaming-20261224-051849.m4a » a word split over two lines
+#35 > glisse 540 850 540 300
+#35 DOIGT rien (texte « Sauvegardé dans Musique › BenStudio : Ju »)
+#36 ROUTE console/tab_Mix | MODE pro | EMPREINTE 71e030c2ea | project=p-436b81cf no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 LAYOUT OVERLAP « « Couper les silences » : le fichier part du premier son et s'arrête au dernier (la queue de réverbe est gardée). » over the touchable « Tempo : 174 BPM Changer le tempo » (63 x 4 dp)
+#36 LAYOUT OVERLAP « « Couper les silences » : le fichier part du premier son et s'arrête au dernier (la queue de réverbe est gardée). » over the touchable « Jouer depuis une partie » (123 x 4 dp)
+#36 LAYOUT OVERLAP « « Couper les silences » : le fichier part du premier son et s'arrête au dernier (la queue de réverbe est gardée). » over the touchable « Boucler la partie au lieu de jouer le mo » (97 x 4 dp)
+#36 LAYOUT OVERLAP « « Couper les silences » : le fichier part du premier son et s'arrête au dernier (la queue de réverbe est gardée). » over the touchable « Étiqueter l'écran » (23 x 4 dp)
+#36 > touche 425 114
+#36 DOIGT top_loop_part « Boucler la partie au lieu de jouer le mo »
+#37 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2fce9a608d | project=p-436b81cf no tuto
+#37 SON Son : le morceau joue (partie « H »).
+#37 LAYOUT OVERLAP « « Couper les silences » : le fichier part du premier son et s'arrête au dernier (la queue de réverbe est gardée). » over the touchable « Jouer depuis une partie » (119 x 4 dp)
+#37 LAYOUT OVERLAP « « Couper les silences » : le fichier part du premier son et s'arrête au dernier (la queue de réverbe est gardée). » over the touchable « Boucler la partie au lieu de jouer le mo » (48 x 4 dp)
+#37 > glisse 540 850 540 350
+#37 DOIGT rien
+#38 ROUTE console/tab_Mix | MODE pro | EMPREINTE f9085634c8 | project=p-436b81cf no tuto
+#38 SON Son : le morceau joue (partie « H »).
+#38 > touche 294 762
+#38 DOIGT share « Partager »
+#38 PARTAGE Jump-up-DnB-morceau-streaming-20261224-051849.m4a
+#39 ROUTE dialogue:« Partager le morceau · Jump-up- » | MODE pro | EMPREINTE d0ce6f08ff | project=p-436b81cf no tuto
+#39 SON Son : le morceau joue (partie « H »).
+#39 > touche 294 759
+#39 DOIGT vue « Drive »
+#40 ROUTE console/tab_Mix | MODE pro | EMPREINTE b9774e4b40 | project=p-436b81cf no tuto
+#40 SON Son : le morceau joue (partie « H »).
+#40 > glisse 540 200 540 950
+#40 DOIGT rien
+#41 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6589b09474 | project=p-436b81cf no tuto
+#41 SON Son : le morceau joue (partie « H »).
+#41 > touche 408 561
+#41 DOIGT export_end_silence_2000 « Silence de fin 2 s »
+#42 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0272be3153 | project=p-436b81cf no tuto
+#42 SON Son : le morceau joue (partie « H »).
+#42 LAYOUT CONTRAST « Silence de fin 2 s » 4.39:1 (needs 4.5:1, 14 sp)
+#42 > glisse 540 200 540 950
+#42 DOIGT rien
+#43 ROUTE console/tab_Mix | MODE pro | EMPREINTE 553bc510be | project=p-436b81cf no tuto
+#43 SON Son : le morceau joue (partie « C »).
+#43 LAYOUT OVERLAP « Avancé » over the touchable « Tempo : 174 BPM Changer le tempo » (50 x 4 dp)
+#43 > glisse 540 200 540 950
+#43 DOIGT export_advanced « Avancé »
+#44 ROUTE console/tab_Mix | MODE pro | EMPREINTE 8d1be8453d | project=p-436b81cf no tuto
+#44 SON Son : le morceau joue (partie « C »).
+#44 LAYOUT OVERLAP « Toutes les parties de Structure, dans l'ordre. » over the touchable « Tempo : 174 BPM Changer le tempo » (63 x 3 dp)
+#44 LAYOUT OVERLAP « Toutes les parties de Structure, dans l'ordre. » over the touchable « Jouer depuis une partie » (119 x 3 dp)
+#44 LAYOUT OVERLAP « Toutes les parties de Structure, dans l'ordre. » over the touchable « Boucler la partie au lieu de jouer le mo » (11 x 3 dp)
+#44 > touche 423 275
+#44 DOIGT export_format_Wav « WAV · qualité max »
+#45 ROUTE console/tab_Mix | MODE pro | EMPREINTE c2ed23a742 | project=p-436b81cf no tuto
+#45 SON Son : le morceau joue (partie « C »).
+#45 > touche 427 447
+#45 DOIGT export_target_CLUB « Club · −7,5 LUFS »
+#46 ROUTE console/tab_Mix | MODE pro | EMPREINTE b88de050d6 | project=p-436b81cf no tuto
+#46 SON Son : le morceau joue (partie « C »).
+#46 > glisse 540 300 540 700
+#46 DOIGT rien
+#47 ROUTE console/tab_Mix | MODE pro | EMPREINTE f6670f6838 | project=p-436b81cf no tuto
+#47 SON Son : le morceau joue (partie « C »).
+#47 > touche 406 460
+#47 DOIGT export_what_Loop « La partie en boucle »
+#48 ROUTE console/tab_Mix | MODE pro | EMPREINTE 398db59984 | project=p-436b81cf no tuto
+#48 SON Son : le morceau joue (partie « H »).
+#48 > touche 462 114
+#48 DOIGT top_loop_part « Boucler la partie au lieu de jouer le mo »
+#49 ROUTE console/tab_Mix | MODE pro | EMPREINTE c1fdc3d720 | project=p-436b81cf no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > glisse 540 850 540 250
+#49 DOIGT rien
+#50 ROUTE console/tab_Mix | MODE pro | EMPREINTE a2e0addcd1 | project=p-436b81cf no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 100 723
+#50 DOIGT export_fade_None « Aucun »
+#51 ROUTE console/tab_Mix | MODE pro | EMPREINTE c132c98eca | project=p-436b81cf no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 294 808
+#51 DOIGT export_advanced « Avancé »
+#52 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4a3282135e | project=p-436b81cf no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « Piste par piste · WAV · 48 kHz · 24 bits » 3.84:1 (needs 4.5:1, 13 sp)
+#52 > touche 294 894
+#52 DOIGT export « Créer le fichier de 8 mesures »
+#53 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6c9a793a64 | project=p-436b81cf no tuto
+#53 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#53 LAYOUT OVERLAP « Qualité studio, lu par tous les logiciels. Le plus lourd. » over the touchable « Tempo : 174 BPM Changer le tempo » (63 x 4 dp)
+#53 LAYOUT OVERLAP « Qualité studio, lu par tous les logiciels. Le plus lourd. » over the touchable « Jouer depuis une partie » (123 x 4 dp)
+#53 LAYOUT OVERLAP « Qualité studio, lu par tous les logiciels. Le plus lourd. » over the touchable « Boucler la partie au lieu de jouer le mo » (97 x 4 dp)
+#53 LAYOUT OVERLAP « Qualité studio, lu par tous les logiciels. Le plus lourd. » over the touchable « Étiqueter l'écran » (8 x 4 dp)
+#53 > attends 20
+#54 ROUTE console/tab_Mix | MODE pro | EMPREINTE a04f655b5b | project=p-436b81cf no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 LAYOUT OVERLAP « Fort, comme en club (−7,5 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » over the touchable « Tempo : 174 BPM Changer le tempo » (63 x 4 dp)
+#54 LAYOUT OVERLAP « Fort, comme en club (−7,5 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » over the touchable « Jouer depuis une partie » (123 x 4 dp)
+#54 LAYOUT OVERLAP « Fort, comme en club (−7,5 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » over the touchable « Boucler la partie au lieu de jouer le mo » (97 x 4 dp)
+#54 LAYOUT OVERLAP « Fort, comme en club (−7,5 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » over the touchable « Étiqueter l'écran » (8 x 4 dp)
+#54 > touche 294 918
+#54 DOIGT share « Partager »
+#54 PARTAGE Jump-up-DnB-boucle-club-20261224-052046.wav
+#55 ROUTE dialogue:« Partager le morceau · Jump-up- » | MODE pro | EMPREINTE 32d4724d21 | project=p-436b81cf no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > touche 294 759
+#55 DOIGT vue « Drive »
+#56 ROUTE console/tab_Mix | MODE pro | EMPREINTE b79cb3715f | project=p-436b81cf no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > glisse 540 850 540 350
+#56 DOIGT rien
+#57 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0070ea2ba0 | project=p-436b81cf no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 LAYOUT OVERLAP « Aucun » over the touchable « Tempo : 174 BPM Changer le tempo » (44 x 4 dp)
+#57 LAYOUT OVERLAP « Court (3 s) » over the touchable « Jouer depuis une partie » (73 x 4 dp)
+#57 LAYOUT OVERLAP « Long (8 s) » over the touchable « Boucler la partie au lieu de jouer le mo » (69 x 4 dp)
+#57 > touche 272 861
+#57 DOIGT export_my_exports « Mes fichiers »
+#58 ROUTE dialogue:my_exports | MODE pro | EMPREINTE f9d41abaea | project=p-436b81cf no tuto
+#58 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > touche 391 617
+#58 DOIGT my_export_listen
+#59 ROUTE dialogue:my_exports | MODE pro | EMPREINTE c4b34d6123 | project=p-436b81cf no tuto
+#59 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#59 > touche 391 737
+#59 DOIGT my_export_listen
+#60 ROUTE dialogue:my_exports | MODE pro | EMPREINTE c4b34d6123 | project=p-436b81cf no tuto
+#60 SON Son : la musique du projet joue en boucle ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#60 > touche 497 859
+#60 DOIGT my_exports_close « Fermer »
+#61 ROUTE console/tab_Mix | MODE pro | EMPREINTE 23cc4d35a4 | project=p-436b81cf no tuto
+#61 SON Son : la musique du projet joue en boucle.
+#61 > touche 535 30
+#61 DOIGT top_play « Arrêter »
+#62 ROUTE console/tab_Mix | MODE pro | EMPREINTE 24dc98406f | project=p-436b81cf no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 272 861
+#62 DOIGT export_my_exports « Mes fichiers »
+#63 ROUTE dialogue:my_exports | MODE pro | EMPREINTE a40930f080 | project=p-436b81cf no tuto
+#63 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#63 > touche 391 617
+#63 DOIGT my_export_listen
+#64 ROUTE dialogue:my_exports | MODE pro | EMPREINTE 803831c313 | project=p-436b81cf no tuto
+#64 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#64 > touche 497 859
+#64 DOIGT my_exports_close « Fermer »
+#65 ROUTE console/tab_Mix | MODE pro | EMPREINTE 24dc98406f | project=p-436b81cf no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 425 114
+#65 DOIGT top_loop_part « Boucler la partie au lieu de jouer le mo »
+#66 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6cfd159b56 | project=p-436b81cf no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Auto (Jump up DnB) · −7,5 LUFS » over the touchable « Tempo : 174 BPM Changer le tempo » (47 x 4 dp)
+#66 LAYOUT OVERLAP « Auto (Jump up DnB) · −7,5 LUFS » over the touchable « Jouer depuis une partie » (119 x 4 dp)
+#66 > touche 294 624
+#66 DOIGT export « Créer le fichier de 8 mesures »
+#67 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0b04551dc7 | project=p-436b81cf no tuto
+#67 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#67 LAYOUT OVERLAP « Qualité studio, lu par tous les logiciels. Le plus lourd. » over the touchable « Jouer depuis une partie » (119 x 4 dp)
+#67 LAYOUT OVERLAP « Qualité studio, lu par tous les logiciels. Le plus lourd. » over the touchable « Boucler la partie au lieu de jouer le mo » (48 x 4 dp)
+#67 > touche 294 876
+#67 DOIGT export_cancel « Annuler »
+#68 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7468b7418a | project=p-436b81cf no tuto
+#68 SON Son : rien ne joue.
+#68 > glisse 540 850 540 450
+#68 DOIGT rien
+#69 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6cfd159b56 | project=p-436b81cf no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 294 538
+#69 DOIGT export_advanced « Avancé »
+#70 ROUTE console/tab_Mix | MODE pro | EMPREINTE f877bde86c | project=p-436b81cf no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 240 871
+#70 DOIGT export_final « Fichier final »
+#71 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1c50c13ec1 | project=p-436b81cf no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « 48 kHz · 24 bits » 3.84:1 (needs 4.5:1, 13 sp)
+#71 > glisse 540 850 540 200
+#71 DOIGT help_Fichier final « Qu'est-ce que « Fichier final » ? »
+#71 AIDE help_Fichier
+#72 ROUTE console/tab_Mix | MODE pro | EMPREINTE d7c18fa117 | project=p-436b81cf no tuto
+#72 SON Son : rien ne joue.
+#72 LAYOUT OVERLAP « Sans limiteur (pour le mastering) » over the touchable « Tempo : 174 BPM Changer le tempo » (47 x 4 dp)
+#72 LAYOUT OVERLAP « Sans limiteur (pour le mastering) » over the touchable « Jouer depuis une partie » (119 x 4 dp)
+#72 > touche 408 856
+#72 DOIGT export_end_silence_2000 « Silence de fin 2 s »
+#73 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7f08afaff8 | project=p-436b81cf no tuto
+#73 SON Son : rien ne joue.
+#73 > glisse 540 850 540 250
+#73 DOIGT rien
+#74 ROUTE console/tab_Mix | MODE pro | EMPREINTE a4b1d89643 | project=p-436b81cf no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 294 774
+#74 DOIGT export « Créer le fichier de 8 mesures »
+#75 ROUTE console/tab_Mix | MODE pro | EMPREINTE 704519761d | project=p-436b81cf no tuto
+#75 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#75 > attends 20
+#76 ROUTE console/tab_Mix | MODE pro | EMPREINTE b610b63719 | project=p-436b81cf no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 294 918
+#76 DOIGT share « Partager »
+#76 PARTAGE Jump-up-DnB-boucle-club-20261224-052151.wav
+#77 ROUTE dialogue:« Partager le morceau · Jump-up- » | MODE pro | EMPREINTE d032f78f07 | project=p-436b81cf no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 294 831
+#77 DOIGT vue « Files »
+#78 ROUTE console/tab_Mix | MODE pro | EMPREINTE 5cde4551a7 | project=p-436b81cf no tuto
+#78 SON Son : rien ne joue.
+#78 > glisse 540 200 540 950
+#78 DOIGT export_artist « Artiste »
+#79 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3f094bf3e4 | project=p-436b81cf no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT OVERLAP « Fréquence du fichier » over the touchable « Tempo : 174 BPM Changer le tempo » (63 x 4 dp)
+#79 LAYOUT OVERLAP « Fréquence du fichier » over the touchable « Jouer depuis une partie » (66 x 4 dp)
+#79 > glisse 540 200 540 950
+#79 DOIGT rien
+#80 ROUTE console/tab_Mix | MODE pro | EMPREINTE f9efbd3538 | project=p-436b81cf no tuto
+#80 SON Son : rien ne joue.
+#80 > glisse 540 250 540 850
+#80 DOIGT rien (texte « Fort, comme en club (−7,5 LUFS), mesuré  »)
+#81 ROUTE console/tab_Mix | MODE pro | EMPREINTE d5b1ef0a9a | project=p-436b81cf no tuto
+#81 SON Son : rien ne joue.
+#81 LAYOUT OVERLAP « Le morceau entier » over the touchable « Tempo : 174 BPM Changer le tempo » (47 x 4 dp)
+#81 LAYOUT OVERLAP « Le morceau entier » over the touchable « Jouer depuis une partie » (69 x 4 dp)
+#81 LAYOUT OVERLAP « La partie en boucle » over the touchable « Jouer depuis une partie » (11 x 4 dp)
+#81 LAYOUT OVERLAP « La partie en boucle » over the touchable « Boucler la partie au lieu de jouer le mo » (48 x 4 dp)
+#81 > touche 308 304
+#81 DOIGT export_bars_4 « 4 »
+#82 ROUTE console/tab_Mix | MODE pro | EMPREINTE a7fd85b257 | project=p-436b81cf no tuto
+#82 SON Son : rien ne joue.
+#82 > glisse 540 900 540 200
+#82 DOIGT rien
+#83 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4238c3b559 | project=p-436b81cf no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « Fort, comme en club (−7,5 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » over the touchable « Jouer depuis une partie » (119 x 4 dp)
+#83 LAYOUT OVERLAP « Fort, comme en club (−7,5 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » over the touchable « Boucler la partie au lieu de jouer le mo » (48 x 4 dp)
+#83 > touche 294 387
+#83 DOIGT export_advanced « Avancé »
+#84 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7378137151 | project=p-436b81cf no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 294 473
+#84 DOIGT export « Créer le fichier de 4 mesures »
+#85 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0b04551dc7 | project=p-436b81cf no tuto
+#85 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#85 > attends 20
+#86 ROUTE console/tab_Mix | MODE pro | EMPREINTE d7ec261488 | project=p-436b81cf no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 294 918
+#86 DOIGT share « Partager »
+#86 PARTAGE Jump-up-DnB-boucle-club-20261224-052227.wav
+#87 ROUTE dialogue:« Partager le morceau · Jump-up- » | MODE pro | EMPREINTE 7dff91c30f | project=p-436b81cf no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 294 831
+#87 DOIGT vue « Files »
+#88 ROUTE console/tab_Mix | MODE pro | EMPREINTE b367dd6291 | project=p-436b81cf no tuto
+#88 SON Son : rien ne joue.
+#88 > touche 294 387
+#88 DOIGT export_advanced « Avancé »
+#89 ROUTE console/tab_Mix | MODE pro | EMPREINTE ef68899656 | project=p-436b81cf no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 240 720
+#89 DOIGT export_final « Fichier final »
+#90 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4238c3b559 | project=p-436b81cf no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 540 900 540 250
+#90 DOIGT rien
+#91 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3f094bf3e4 | project=p-436b81cf no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 408 705
+#91 DOIGT export_end_silence_2000 « Silence de fin 2 s »
+#92 ROUTE console/tab_Mix | MODE pro | EMPREINTE 577c82ab0c | project=p-436b81cf no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 540 900 540 200
+#92 DOIGT export_artist « Artiste »
+#93 ROUTE console/tab_Mix | MODE pro | EMPREINTE b18b5ae80e | project=p-436b81cf no tuto
+#93 SON Son : rien ne joue.
+#93 LAYOUT OVERLAP « Infos du fichier » over the touchable « Tempo : 174 BPM Changer le tempo » (63 x 4 dp)
+#93 LAYOUT OVERLAP « Infos du fichier » over the touchable « Jouer depuis une partie » (30 x 4 dp)
+#93 > touche 294 523
+#93 DOIGT export « Créer le fichier de 4 mesures »
+#94 ROUTE console/tab_Mix | MODE pro | EMPREINTE 37cc7dbacd | project=p-436b81cf no tuto
+#94 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#94 > attends 20
+#95 ROUTE console/tab_Mix | MODE pro | EMPREINTE 9452095440 | project=p-436b81cf no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 294 918
+#95 DOIGT share « Partager »
+#95 PARTAGE Jump-up-DnB-boucle-club-20261224-052257.wav
+#96 ROUTE dialogue:« Partager le morceau · Jump-up- » | MODE pro | EMPREINTE 8a50d95b53 | project=p-436b81cf no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 294 831
+#96 DOIGT vue « Files »
+#97 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6b1e62b80d | project=p-436b81cf no tuto
+#97 SON Son : rien ne joue.
+#97 > fin
+#97 BENCH-VERDICT ok where=seat.fin
+#97 FIN : fin

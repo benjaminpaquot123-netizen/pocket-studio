@@ -1,0 +1,39 @@
+Écran 59 (588x1278)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 409,42
+bouton « محترف » @ 197,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+icône « A 1/20 » ▾ @ 423,126
+bouton « 120 BPM » @ 541,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+bouton @ 294,555
+texte « قطعي » @ 458,399
+icône ✕ @ 534,421
+texte « 10 قطع · أغنية واحدة » @ 388,447
+icône ⌃ «  Ma chanson préférée  · 10 قطع » @ 330,541
+icône (poubelle) @ 78,541
+bouton ▶ « الغناء · القطعة 1 0.9 ث · الغناء » [coupé] @ 423,651
+icône ⋮ @ 336,674
+bouton ▶ « الغناء · القطعة 2 2.0 ث · الغناء » [coupé] @ 165,651
+icône ⋮ @ 78,674
+texte « «الغناء · القطعة 10» على مسار صوتي جديد، من المازورة 1، في بداية «A». » @ 294,807
+texte « إلغاء » @ 509,852
+texte « إلى الأغنية » @ 387,852
+texte « المس قطعة لتسمعها، ثم اختر أين تضعها. » [coupé] @ 366,927
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 294,978
+icône (dossier ouvert) « الأغاني » @ 540,1056
+icône ↶ « تراجع » @ 441,1056
+icône ↷ « إعادة » [désactivé] @ 348,1056
+bouton ▶ « الأغنية » @ 255,1056
+texte « 120 السرعة » @ 156,1056
+icône (trois points reliés) « مشاركة » @ 57,1056
+onglet (ligne brisée et points) « البنية » [sélectionné] @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

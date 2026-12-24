@@ -1,0 +1,17 @@
+dialogue:remix_home
+dialogue:remix_model_ask
+dialogue:remix_dest
+tab_Sons
+cut_screen/tab_Sons
+dialogue:cut_auto_0
+workshop/tab_Sons
+live_grid/tab_Live
+remix_cell_menu/tab_Live
+piece_sheet_veil/tab_Sons
+live_pads_grid
+dialogue:live_pad_chooser
+live_screen/tab_Live
+timeline_screen/tab_Structure
+my_pieces_scrim/tab_Structure
+plus/tab_Plus
+help_page/tab_Plus

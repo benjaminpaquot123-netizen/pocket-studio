@@ -1,0 +1,12 @@
+Écran 7 (616x1371)
+texte « 新歌曲 » @ 344,52
+icône ← @ 54,52
+image ♪ @ 0,0
+bouton (étincelles) « Techno 132 BPM · 5 分 20 秒 柏林俱乐部的 techno：每拍一下的重底鼓、在打击之间滚动的贝斯、催眠般的循环。  创建歌曲 » [coupé] @ 308,119
+icône (curseurs) « 创建前先调整 » [coupé] @ 195,117
+bouton (étincelles) « 底特律 techno 126 BPM · 5 分 40 秒 最早的 techno，诞生于底特律：忧郁又 Funky 的弦乐，配上滚动的鼓机。  创建歌曲 » @ 308,401
+icône (curseurs) « 创建前先调整 » @ 195,613
+bouton (étincelles) « Acid techno 138 BPM · 5 分 10 秒 Acid techno：一条吱吱叫、扭曲的线条（Roland 著名的 TB-303）在重击的 909 底鼓上循环。  创建歌曲 » @ 308,950
+icône (curseurs) « 创建前先调整 » @ 195,1188
+bouton (étincelles) « Hard techno 150 BPM · 6 分钟 当今派对上的 techno，更快更硬：失真的底鼓后面跟着一阵轰鸣，还有锐舞警笛。  创建歌曲 » [coupé] @ 308,1253
+bouton « ↓ 下面还有 » @ 448,1305

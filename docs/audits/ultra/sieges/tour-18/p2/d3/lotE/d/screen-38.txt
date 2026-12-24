@@ -1,0 +1,41 @@
+Écran 38 (588x1278)
+icône (dossier ouvert) ✓ « Jump up DnB Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône « Drop 2 mes. 50/216 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Choisir une pochette » [coupé] @ 185,169
+bouton « Rapport avec le fichier » [sélectionné] @ 181,245
+bouton « Créer le fichier du morceau » @ 294,329
+texte « Sauvegardé dans Musique › BenStudio : Jump-up-DnB-morceau-streaming-20261224-051849.m4a » @ 294,417
+texte « ✓ Prêt à partager » @ 132,485
+texte « Durée : 4 min 58 s » @ 125,516
+texte « Niveau : à la cible (Streaming) » @ 180,546
+texte « Crête : sous la limite, pas de saturation » @ 218,576
+texte « M4A, 48 kHz, 256 kb/s » @ 146,606
+texte « −14,0 LUFS intégrés · crête −2,1 dBTP » @ 211,653
+bouton « ? » @ 402,653
+texte « Cible : Streaming · −14 LUFS » @ 172,700
+bouton « Partager » @ 294,762
+bouton (dossier) « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » › @ 272,861
+bouton « ? » @ 524,861
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 32 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ■ « le morceau » @ 335,1062
+texte « 174 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

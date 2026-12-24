@@ -1,0 +1,43 @@
+Écran 25 (588x1278)
+icône (dossier ouvert) ✓ « Jump up DnB Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône « Drop mes. 57/216 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Fichier final 48 kHz · 256 kb/s » ⌃ @ 272,188
+bouton « ? » @ 524,188
+texte « Fréquence du fichier » @ 144,253
+bouton « 44,1 kHz » @ 110,316
+bouton « 48 kHz » [sélectionné] @ 249,316
+texte « Plage exportée » @ 116,379
+bouton « Tout le morceau » [sélectionné] @ 149,442
+bouton « Une partie » @ 342,442
+bouton « Une sélection » @ 136,523
+texte « Début et fin » @ 99,586
+bouton « Sans fondu de début » [sélectionné] @ 172,649
+bouton « Fondu de début 0,5 s » @ 174,730
+bouton « Fondu de début 2 s » @ 163,811
+bouton « Couper les silences » @ 419,811
+bouton « Silence de fin 0,5 s » @ 164,892
+bouton « Silence de fin 2 s » [sélectionné] @ 408,892
+texte « « Couper les silences » : le fichier part du premier son et s'arrête au dernier (la queue de réverbe est gardée). » [coupé] @ 294,947
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 32 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ■ « le morceau » @ 335,1062
+texte « 174 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

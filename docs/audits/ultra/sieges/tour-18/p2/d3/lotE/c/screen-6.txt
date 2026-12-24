@@ -1,0 +1,13 @@
+Écran 6 (616x1371)
+texte « 新歌曲 » @ 344,52
+icône ← @ 54,52
+image ♪ @ 0,0
+texte « 空歌曲风格：无风格 ▾ » [coupé] @ 242,107
+bouton « 其他开始方式 所有风格 · 起步节奏 · Demo · Remix · 导入歌曲 » ⌃ @ 308,213
+titre « 从风格开始 » @ 132,350
+texte « 一键生成一首完整的歌，根据风格长 2 到 6 分钟，马上就能听。 » @ 308,445
+bouton (éclair) « Techno 10 种风格 » ⌃ [état « 已打开 »] @ 308,557
+bouton (étincelles) « Techno 132 BPM · 5 分 20 秒 柏林俱乐部的 techno：每拍一下的重底鼓、在打击之间滚动的贝斯、催眠般的循环。  创建歌曲 » @ 308,837
+icône (curseurs) « 创建前先调整 » @ 195,1017
+bouton (étincelles) « 底特律 techno 126 BPM · 5 分 40 秒 最早的 techno，诞生于底特律：忧郁又 Funky 的弦乐，配上滚动的鼓机。  创建歌曲 » [coupé] @ 308,1168
+bouton « ↓ 下面还有 » @ 448,1305

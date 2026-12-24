@@ -1,0 +1,48 @@
+Écran 81 (588x1278)
+icône (dossier ouvert) ✓ « Jump up DnB Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 174  BPM » @ 73,114
+icône « Drop 2 mes. 49/216 » ▾ @ 235,114
+bouton (flèches en boucle) [état « désactivé »] @ 462,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+bouton « Le morceau entier » [coupé] @ 158,153
+bouton « La partie en boucle » [coupé, sélectionné] @ 406,153
+texte « La partie en cours, jouée sur 8 mesures. » @ 224,200
+texte « Longueur de la boucle » @ 152,241
+bouton « 1 mesure » @ 112,304
+bouton « 2 » @ 227,304
+bouton « 4 » @ 308,304
+bouton « 8 » [sélectionné] @ 389,304
+bouton « 16 » @ 470,304
+texte « Format » @ 77,374
+bouton « ? » @ 133,373
+bouton « M4A · pour partager » @ 169,443
+bouton « WAV · qualité max » [sélectionné] @ 423,443
+texte « Qualité studio, lu par tous les logiciels. Le plus lourd. » @ 281,504
+texte « Volume visé » @ 101,552
+bouton « ? » @ 182,551
+bouton « Streaming · −14 LUFS » @ 176,615
+bouton « Club · −7,5 LUFS » [sélectionné] @ 427,615
+bouton « Auto (Jump up DnB) · −7,5 LUFS » @ 229,696
+bouton « Désactivée » @ 123,777
+texte « Fort, comme en club (−7,5 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » @ 294,859
+texte « Fondu de fin » @ 104,927
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 37 % » ⌃ [état « replié »] @ 294,990
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 174 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

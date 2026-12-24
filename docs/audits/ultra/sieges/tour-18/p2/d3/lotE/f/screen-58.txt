@@ -1,0 +1,52 @@
+Écran 58 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée » @ 737,42
+bouton « محترف » @ 542,42
+bouton « B · Voix » ▾ @ 400,42
+icône ↶ @ 263,42
+icône ↷ [désactivé] @ 191,42
+icône ● @ 119,42
+bouton ▶ « هذا الجزء » @ 46,42
+icône « A البداية 1/20 » ▾ @ 557,144
+bouton « 120  BPM » @ 786,144
+bouton (flèches en boucle) [état « متوقف »] @ 126,144
+bouton « ? » @ 45,144
+onglet « الطبول 16 باد » @ 813,275
+onglet « الغناء مساران » [sélectionné] @ 653,275
+onglet « Ma chanson préférée أغنية » @ 388,275
+bouton « سينث » @ 134,275
+bouton «  المسار » + [coupé] @ 41,275
+image → @ 10,276
+onglet « المسارات الصوتية » [sélectionné] @ 735,405
+onglet « ريمكس » @ 507,405
+onglet « الموالِف » @ 354,405
+onglet « توليد » @ 210,405
+texte « الجزء: B · Voix » @ 760,505
+bouton «  احتفظ به في مكتبتي » (marque-page et +) [coupé] @ 450,556
+texte « أين يُعزف » @ 791,614
+bouton « الأغنية كلها » [sélectionné] @ 752,696
+bouton « الجزء B · Voix » @ 498,696
+bouton « كل جزء » @ 269,696
+texte « يبدأ تسجيلك في الجزء 1. A، المازورة 9 (المازورة 9 من الأغنية). » @ 450,806
+bouton « − » @ 233,920
+bouton « + » @ 91,920
+texte « يبدأ عند المازورة (من الأغنية) » @ 575,920
+texte « 9 » @ 162,920
+texte « نقل إلى بداية » @ 769,1004
+bouton « 1. A » @ 800,1084
+bouton « ▶ من تسجيلي » [coupé] @ 714,1133
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1171
+icône (dossier ouvert) « الأغاني » @ 847,1266
+icône ↶ « تراجع » @ 698,1266
+icône ↷ « إعادة » [désactivé] @ 559,1266
+bouton ▶ « الأغنية » @ 415,1267
+texte « 120 السرعة » @ 263,1266
+icône (trois points reliés) « مشاركة » @ 110,1266
+onglet (ligne brisée et points) « البنية » @ 814,1387
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1387
+onglet (curseurs) « المكس » @ 449,1387
+onglet (neuf points) « المباشر » @ 267,1387
+onglet ⋮ « المزيد » @ 85,1387
+texte « وضع الملاحظات » @ 591,1479
+texte « ●  REC » @ 238,1479
+texte « ✎  دوّن » @ 133,1479
+texte « ⋯ » @ 48,1479

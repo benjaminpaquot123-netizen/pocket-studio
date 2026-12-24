@@ -1,0 +1,160 @@
+Écran 61 (1920x1200)
+icône (dossier ouvert) ✓ « UK Garage Sauvegardé » @ 688,42
+texte « Pro » @ 1403,42
+icône ↶ @ 1475,42
+icône ↷ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Intro départ mes. 1/128 » ▾ @ 263,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Structure » @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » [sélectionné] @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Plus » @ 60,541
+bouton « ? » @ 268,195
+icône (étincelles) «  Effets du pad » @ 897,196
+texte « Volumes » @ 201,196
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 562,236
+texte « Batterie » @ 204,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 177,391
+bouton (casque) [état « désactivé »] @ 231,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,482] @ 204,562
+texte « +0,0 » @ 204,713
+icône (étincelles) « 3 » @ 204,751
+texte « Basse » @ 324,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 297,391
+bouton (casque) [état « désactivé »] @ 351,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,482] @ 324,562
+texte « +0,0 » @ 324,713
+icône (étincelles) « 3 » @ 306,751
+image (courbe) @ 339,751
+texte « 1 » @ 357,751
+texte « Stabs » @ 444,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 417,391
+bouton (casque) [état « désactivé »] @ 471,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,482] @ 444,562
+texte « +0,0 » @ 444,713
+icône (étincelles) « 7 » @ 444,751
+texte « Lead » @ 564,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 537,391
+bouton (casque) [état « désactivé »] @ 591,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 564,482] @ 564,562
+texte « +0,0 » @ 564,713
+icône (étincelles) « 5 » @ 546,751
+image (courbe) @ 579,751
+texte « 1 » @ 597,751
+texte « Sub » @ 684,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 657,391
+bouton (casque) [état « désactivé »] @ 711,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 684,482] @ 684,562
+texte « +0,0 » @ 684,713
+icône (étincelles) « 1 » @ 666,751
+image (courbe) @ 697,751
+texte « 1 » @ 715,751
+texte « Doublure » @ 804,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 777,391
+bouton (casque) [état « désactivé »] @ 831,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 804,482] @ 804,562
+texte « +0,0 » @ 804,713
+icône (étincelles) « 3 » @ 804,751
+texte « Souffle montant » [coupé] @ 918,308
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 897,391
+bouton (casque) [coupé, état « désactivé »] @ 945,391
+curseur [état « +0,0 dB », à 80 %, poignée @ 922,482] @ 922,562
+texte « +0,0 » @ 924,713
+icône (étincelles) « 3 » @ 906,751
+image (courbe) @ 939,751
+texte « 1 » @ 957,751
+bouton › « Voir ses sons » @ 204,822
+bouton › @ 987,559
+image (courbe) @ 180,944
+texte « Courbes et effets » @ 313,930
+texte « 6 réglages bougent tout seuls. » @ 351,961
+bouton « Voir les courbes » @ 365,1023
+bouton « Ce qui joue » @ 783,1023
+texte « mesure » @ 1092,158
+texte « 1 » @ 1144,156
+texte « 9 » @ 1239,156
+texte « 17 » @ 1335,156
+texte « 25 » @ 1430,156
+texte « 33 » @ 1524,156
+texte « 41 » @ 1614,156
+texte « 49 » @ 1709,156
+texte « 57 » @ 1800,156
+texte « partie » @ 1092,189
+texte « A · Intro » @ 1180,189
+texte « A · Intro » @ 1227,189
+texte « B · Couplet » @ 1273,189
+texte « B · Couplet » @ 1320,189
+texte « E · Pré-refrain » @ 1348,189
+texte « F · Pré-refrain 2 » @ 1395,189
+texte « F · Pré-refrain 2 » @ 1441,189
+texte « C · Refrain » @ 1470,189
+texte « C · Refrain » @ 1510,189
+texte « C · Refrain » @ 1551,189
+texte « G · Refrain 2 » @ 1597,189
+texte « G · Refrain 2 » @ 1644,189
+texte « H · Post-refrain » @ 1672,189
+texte « V · Break » @ 1719,189
+texte « B · Couplet » @ 1788,189
+texte « E · Pré-refrain » @ 1858,189
+texte « Vider » @ 1736,264
+texte « Sortie générale » @ 1171,247
+icône (poubelle) @ 1830,264
+texte « Volume » @ 1103,284
+texte « Plus fort ou moins fort : fondus, entrées, coupures. » @ 1573,342
+bouton « Boucle » @ 1125,420
+bouton « Par partie » @ 1268,420
+bouton « Morceau » [sélectionné] @ 1420,420
+bouton « 1 point par mesure » @ 1183,501
+bouton « 1 point par temps (¼ de mesure) » [sélectionné] @ 1498,501
+texte « Une valeur par temps (¼ de mesure) sur tout le morceau (128 mesures) ; elle glisse d'un point à l'autre. » @ 1465,573
+texte « Lisser » @ 1563,645
+bouton (pinceau) « Dessiner » [sélectionné] @ 1147,645
+bouton (courbe) « Ligne » @ 1304,645
+bouton (carré en pointillé) « Zone » @ 1441,645
+icône (loupe −) @ 1658,645
+icône (loupe +) @ 1758,645
+texte « ×2 » @ 1708,645
+icône ← [désactivé] @ 1101,723
+icône → @ 1294,723
+texte « mes. 1 à 64 » @ 1197,723
+texte « +3,9 dB » @ 1104,780
+texte « -8,2 dB » @ 1107,870
+texte « −∞ dB » @ 1111,960
+texte « mesure » @ 1104,1010
+texte « 1 » @ 1156,1008
+texte « 9 » @ 1248,1008
+texte « 17 » @ 1341,1008
+texte « 25 » @ 1433,1008
+texte « 33 » @ 1524,1008
+texte « 41 » @ 1611,1008
+texte « 49 » @ 1703,1008
+texte « 57 » @ 1791,1008
+texte « partie » @ 1104,1041
+texte « A · Intro » @ 1191,1041
+texte « A · Intro » @ 1235,1041
+texte « B · Couplet » @ 1281,1041
+texte « B · Couplet » @ 1325,1041
+texte « E · Pré-refrain » @ 1353,1041
+texte « F · Pré-refrain 2 » @ 1398,1041
+texte « F · Pré-refrain 2 » @ 1443,1041
+texte « C · Refrain » @ 1471,1041
+texte « C · Refrain » @ 1510,1041
+texte « C · Refrain » @ 1549,1041
+texte « G · Refrain 2 » @ 1594,1041
+texte « G · Refrain 2 » @ 1639,1041
+texte « H · Post-refrain » @ 1667,1041
+texte « V · Break » @ 1712,1041
+texte « B · Couplet » @ 1780,1041
+texte « E · Pré-refrain » @ 1846,1041
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 28 % » ⌃ [état « replié »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

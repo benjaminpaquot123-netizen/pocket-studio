@@ -1,0 +1,10 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+dialogue:wizard
+dialogue:?
+tab_Structure
+dialogue:part_sheet
+mixer/tab_Mix
+session/tab_Structure
+timeline_grid/tab_Structure

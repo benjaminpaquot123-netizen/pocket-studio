@@ -1,0 +1,6 @@
+Écran 6 (616x1371)
+texte « Mau diapakan “Ma chanson préférée”? » @ 308,400
+icône ⊕ « Ke lagu baru Lagu kosong; lagu impor menunggumu di Remix untuk diambil bagian-bagiannya. » @ 308,539
+icône (dossier ouvert) « Ke lagu yang sudah ada Pilih yang mana: lagunya masuk ke Remix-nya. » @ 308,679
+icône (étincelles) « Disarankan Bikin lagu dari lagu ini Lagu baru dengan tempo dan kunci nadanya (120 BPM, A minor), trek-treknya siap. » @ 308,830
+texte « Batal » @ 535,982

@@ -1,0 +1,104 @@
+Écran 23 (1920x1200)
+icône (dossier ouvert) ✓ « UK Garage Sauvegardé » @ 688,42
+texte « Pro » @ 1403,42
+icône ↶ @ 1475,42
+icône ↷ [désactivé] @ 1547,42
+icône ● @ 1619,42
+bouton ▶ « cette partie » @ 1698,42
+bouton ▶ « le morceau » @ 1796,42
+icône (trois points reliés) @ 1875,42
+bouton « 132  BPM » @ 73,114
+icône « Pré-refrain mes. 17/112 » ▾ @ 235,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 1757,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 60,193
+onglet (touches de piano) « Sons » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Plus » @ 60,541
+onglet « Ligne du temps » @ 245,186
+onglet « Parties » [sélectionné] @ 406,186
+bouton « Accords du morceau A · Intro, J · Fin Si m  Mi  La  La  La  La  La  La B · Couplet, C · Refrain, G · Refrain 2, I · Refrain 3, D · Pont Si m  Mi  La  Fa♯ m  Si m  Mi  La  Fa♯ m E · Pré-refrain, H · Post-refrain Si m  Mi  La  Fa♯ m F · Pré-refrain 2 Si m  Mi  La  La Touche pour changer les accords de tout le morceau. » [coupé] @ 409,271
+icône ▶ @ 198,381
+texte « A · Intro 8 mes.  ·  Voir les bouts (2) » @ 373,381
+icône ⌄ @ 549,381
+icône ⋮ @ 621,381
+icône ▶ @ 198,477
+texte « B · Couplet 8 mes. » @ 445,477
+texte « × 1 » @ 483,531
+icône − [désactivé] @ 417,555
+icône + @ 549,555
+icône ⋮ @ 621,555
+icône ▶ @ 198,645
+texte « E · Pré-refrain 12 mes.  ·  Cacher les bouts (3) » @ 409,645
+icône ⌃ @ 621,645
+icône ▶ @ 222,741
+texte « Bout 1 · E · Pré-refrain 4 mes. » @ 457,741
+icône − [désactivé] @ 417,819
+texte « × 1 » @ 483,795
+icône + @ 549,819
+icône ⋮ @ 621,819
+icône ▶ @ 222,909
+texte « Bout 2 · F · Pré-refrain 2 4 mes. » @ 457,909
+texte « × 1 » @ 483,963
+icône − [désactivé] @ 417,987
+icône + @ 549,987
+icône ⋮ @ 621,987
+icône ▶ @ 222,1077
+texte « Bout 3 · F · Pré-refrain 2 4 mes. » @ 457,1077
+icône − [désactivé, coupé] @ 417,1132
+texte « × 1 » [coupé] @ 483,1129
+icône + [coupé] @ 549,1132
+icône ⋮ [coupé] @ 621,1132
+titre « BRIQUES » @ 813,279
+bouton « ? » @ 881,279
+texte « Une brique = la batterie, l'acide et les notes d'une partie. Les parties du morceau en sont faites. Touche-en une pour la modifier, maintiens et glisse pour la déplacer. » @ 970,367
+bouton « 8 » [désactivé] @ 859,469
+bouton « 16 » [désactivé] @ 940,469
+bouton « 24 » [sélectionné] @ 1023,469
+texte « Afficher : » @ 768,469
+bouton « A Intro 8 mes. » @ 780,564
+bouton « B Couplet 8 mes. » @ 906,565
+bouton « C Refrain 8 mes. » @ 1033,565
+bouton « D Pont 8 mes. » @ 1160,565
+bouton « E Pré-refrain 4 mes. » @ 780,672
+bouton « F Pré-refrain 2 4 mes. » @ 906,673
+bouton « G Refrain 2 8 mes. » @ 1033,673
+bouton « H Post-refrain 4 mes. » @ 1160,673
+bouton « I Refrain 3 8 mes. » @ 780,780
+bouton « J Fin 8 mes. » @ 906,781
+bouton « K Cymbale 1 mes. » @ 1033,781
+bouton « L Cymbale 1 mes. » @ 1160,781
+bouton « M Cymbale 1 mes. » @ 780,888
+bouton « N Fill 1 mes. » @ 906,889
+bouton « O Fill 1 mes. » @ 1033,889
+bouton « P Fill 1 mes. » @ 1160,889
+bouton « Q Fill 1 mes. » @ 780,996
+bouton « R Fill 1 mes. » @ 906,997
+bouton « S Fill 1 mes. » @ 1033,997
+bouton « T Fill 1 mes. » @ 1160,997
+bouton « U vide » [coupé] @ 780,1098
+bouton « V vide » [coupé] @ 906,1098
+bouton « W vide » [coupé] @ 1033,1098
+bouton « X vide » [coupé] @ 1160,1098
+bouton (boussole) « Guide  · Le kick : son, motif, où il joue 28 % » ⌄ [état « ouvert »] @ 1590,180
+texte « CHAPITRE 1 · LES SONS ET LES MOTIFS » @ 1590,258
+texte « Le kick : son, motif, où il joue » @ 1530,303
+texte « Seulement sur le 1 et juste après le 3 : ce trou au milieu fait sautiller tout le rythme (le « 2-step »). Tout à la fin, un petit coup doux annonce la boucle suivante. » @ 1590,381
+texte « → » @ 1321,462
+texte « À toi : écoute ce son tout seul, puis décide. » @ 1493,477
+bouton ▶ « Écouter seul » @ 1768,477
+bouton « Garder ce son » @ 1590,564
+texte « Il tient son rôle : on passe au suivant. » @ 1475,619
+texte « OUVRIR L'ÉCRAN DU RÉGLAGE » @ 1451,663
+texte « ↗ La fiche de la piste « Kick » » @ 1590,723
+texte « ↗ Autre idée de son » @ 1590,807
+texte « ↗ Où il joue » @ 1590,891
+texte « ↗ Garder ce son dans mes favoris » @ 1590,975
+texte « Le mot : Kick La grosse caisse : le « boum » grave qui marque les temps. En house et en techno, il tape sur chaque temps. » [coupé] @ 1626,1051
+icône ▶ [coupé] @ 1338,1066
+texte « ↓ La suite » @ 1590,1110
+texte « ●  REC » @ 1692,1170
+texte « ✎  Noter » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode retours » @ 828,1170

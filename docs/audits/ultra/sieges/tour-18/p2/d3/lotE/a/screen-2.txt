@@ -1,0 +1,4 @@
+Écran 2 (616x1371)
+texte « Remix » @ 90,529
+texte « Aplikasi memisahkan lagu menjadi 4 trek (drum, bass, vokal, sisanya). Di bawah lagu, “Potong yang aku mau” (di pustaka, di bawah “Lagu-lagumu yang dipisah”, tombolnya bernama Potong “…”): pilih potongan dan taruh di pad-mu, Live-mu atau sebuah trek. Atau mainkan bagian di kotak Remix pada Live. » @ 308,667
+texte « Oke, paham » @ 500,829

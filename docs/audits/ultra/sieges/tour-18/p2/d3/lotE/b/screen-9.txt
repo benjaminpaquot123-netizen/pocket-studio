@@ -1,0 +1,20 @@
+Écran 9 (1920x1200)
+texte « Fais-moi un morceau » @ 611,35
+icône ✕ @ 1458,48
+texte « Étape 1 : choisis un style » @ 555,69
+bouton « Changer » @ 811,120
+texte « Ce morceau sera en mode Pro. » @ 584,120
+texte « Choisis un style : je prépare la batterie, puis les parties du morceau. Tu pourras tout changer. Touche une carte pour lire sa description, ▶ pour l'écouter. » @ 960,195
+bouton (éclair) « Techno 10 styles » ⌄ [état « fermé »] @ 960,285
+bouton (disque) « House 9 styles » ⌃ [état « ouvert »] @ 960,381
+bouton « House 122 BPM La house classique, née à Chicago : un piano joyeux, un kick sur chaque temps et un « tchi » entre les coups. Pour l'idée : MK & Dom Dolla – Rhyme Dust (2023) » @ 960,510
+icône ▶ @ 477,480
+bouton ✓ « Deep house House · 120 BPM La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » @ 960,658
+icône ▶ @ 477,642
+bouton ✓ « Tech house House · 126 BPM La house des gros clubs d'aujourd'hui : un rythme sec qui roule, une basse accrocheuse, presque pas d'accords. Pour l'idée : John Summit & Hayla – Where You Are (2023) » @ 960,807
+icône ▶ @ 477,777
+bouton « Acid house House · 130 BPM L'acid d'aujourd'hui, née à Chicago en 1987 : la petite machine magique, la TB-303, fait « couiner » une ligne de basse qui tourne et s'ouvre, sur un kick de 909 qui frappe. Pour l'idée : Charlotte de Witte – Doppler (2020) » @ 960,969
+icône ▶ @ 477,939
+bouton ✓ « UK Garage House · 132 BPM Le « 2-step » anglais de la fin des années 90 : une grosse caisse qui saute des temps, des charleys qui balancent, un orgue jazzy et des bouts de voix. Son nom vient d'un club de New York. Pour l'idée : • Jorja Smith – Little Things (2023) • Interplanetary Criminal & Eliza Rose – B.O.T.A. (Baddest of Them All) (2022) • Artful Dodger feat. Craig David – Re-Rewind (1999) • Sweet Female Attitude – Flowers (Sunship Edit) (2000) • Shanks & Bigfoot – Sweet Like Chocolate (1999) • MJ Cole – Sincere (1998) » [coupé] @ 960,1128
+icône ▶ @ 477,1101
+bouton ▶ «  Créer et écouter » [coupé] @ 988,1190

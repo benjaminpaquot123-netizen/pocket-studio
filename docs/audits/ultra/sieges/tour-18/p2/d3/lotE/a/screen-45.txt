@@ -1,0 +1,51 @@
+Écran 45 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Tersimpan » @ 199,42
+texte « Pro » @ 425,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  BPM » @ 73,114
+icône « A birama 1/20 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+image (courbe) @ 0,0
+bouton « ? » @ 136,195
+icône (étincelles) «  Efek pad » @ 507,196
+texte « Volume » @ 75,196
+texte « Geser fader untuk volume; sentuh nama trek untuk efek dan kurvanya. » @ 308,250
+texte « Drum » @ 84,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 57,418
+bouton (casque) [état « mati »] @ 111,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,509] @ 84,589
+texte « +0,0 » @ 84,740
+texte « Synth » @ 204,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 177,418
+bouton (casque) [état « mati »] @ 231,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,509] @ 204,589
+texte « +0,0 » @ 204,740
+texte « Ma chanson préférée » @ 324,335
+bouton (haut-parleur et ondes) [allumé, état « aktif »] @ 297,418
+bouton (casque) [état « mati »] @ 351,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,509] @ 324,589
+texte « +0,0 » @ 324,740
+icône (étincelles) « 3 » @ 324,778
+bouton › « Lihat suaranya » @ 84,813
+titre « 4 TREK DARI MA CHANSON PRÉFÉRÉE » @ 261,921
+texte « Seluruh lagu lewat kanal mixer “Ma chanson préférée”, dengan efeknya. Di sini tiap trek punya volume, headphone (dengar sendiri) dan speaker (bisukan). » @ 308,991
+bouton (haut-parleur et ondes) [coupé, allumé, état « aktif »] @ 484,1045
+bouton (casque) [coupé, état « mati »] @ 547,1045
+bouton (boussole) « Panduan  · Tambah bass 14 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » @ 250,1155
+bouton ▶ « lagu » @ 348,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

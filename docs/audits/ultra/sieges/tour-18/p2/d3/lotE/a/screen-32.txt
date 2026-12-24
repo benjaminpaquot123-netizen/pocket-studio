@@ -1,0 +1,43 @@
+Écran 32 (616x1371)
+icône (dossier ouvert) ✓ « Ma chanson préférée Tersimpan » @ 160,42
+texte « Pro » @ 347,42
+bouton « A » ▾ @ 422,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 120  BPM » @ 73,114
+icône « A birama 2/20 » ▾ @ 231,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Drum 16 pad » @ 71,183
+onglet « Vokal Mikrofon » [sélectionné] @ 210,183
+onglet « Ma chanson préférée Lagu » @ 410,183
+bouton « Synth » [coupé] @ 567,183
+image → @ 605,184
+onglet « Trek audio » [sélectionné] @ 89,258
+onglet « Remix » @ 234,258
+onglet « Penyetem » @ 376,258
+onglet « Buat » @ 517,258
+texte « Bagian: A » @ 68,315
+texte « Lagu sedang diputar: sentuh grid dan bagian ini tetap di bawah jarimu, di-loop. » @ 308,357
+titre « TREK AUDIO » @ 150,453
+bouton « ? » @ 237,453
+texte « Rekam suaramu, gitar, tepuk tangan… di atas musikmu, atau tambah file suara. Rekaman di satu bagian main sekali tiap kali bagian itu lewat; rekaman di seluruh lagu main dari awal sampai akhir. » @ 308,547
+texte « Pakai headphone (lebih baik yang berkabel): kalau tidak, musiknya ikut terekam bersama suaramu. » @ 308,646
+bouton ● «  Rekam » @ 110,721
+bouton + «   Trek audio » @ 308,832
+bouton (boussole) « Panduan  · Tambah bass 14 % » ⌃ [état « diciutkan »] @ 308,1083
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ■ « lagu » @ 348,1155
+texte « 120 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

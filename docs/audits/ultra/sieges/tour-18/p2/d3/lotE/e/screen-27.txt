@@ -1,0 +1,27 @@
+Écran 27 (588x1278)
+bouton @ 294,549
+bouton « Ma chanson préférée · الكتلة E مقطع من الأغنية في هذه الخانة: يبدأ مع المازورة ويتبع الإيقاع. البداية: المازورة 1 الطول (مازورات) » @ 294,658
+bouton « ? » @ 61,430
+bouton « الكل » [sélectionné] @ 502,526
+bouton « الغناء » @ 394,526
+bouton « الطبول » @ 272,526
+bouton « باص » @ 153,526
+bouton « الباقي » @ 494,601
+bouton « − » [désactivé] @ 159,688
+bouton « + » @ 75,688
+bouton « 1 » @ 513,839
+bouton « 2 » @ 432,839
+bouton « 4 » [sélectionné] @ 351,839
+bouton « 8 » @ 270,839
+bouton « 16 » @ 185,839
+bouton « ضع في الخانة » @ 294,929
+texte « إلغاء » @ 294,1021
+onglet (ligne brisée et points) « البنية » @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » [sélectionné] @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

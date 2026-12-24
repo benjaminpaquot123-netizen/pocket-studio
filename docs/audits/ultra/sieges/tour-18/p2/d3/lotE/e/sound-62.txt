@@ -1,0 +1,2 @@
+Son : le pad live 5 joue en boucle.
+Banc : un autre élément est dessiné par-dessus ce point et prend le toucher : rien ne s'est passé.

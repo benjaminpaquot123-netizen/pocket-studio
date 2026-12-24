@@ -1,0 +1,8 @@
+Écran 5 (616x1371)
+icône ← «  Kembali » @ 82,36
+texte « Remix » @ 195,36
+titre « PISAHKAN LAGU » @ 171,135
+bouton « ? » @ 279,135
+texte « Pilih lagu dari perangkatmu: aplikasi memisahkannya jadi drum, bass, vokal, dan sisanya. Butuh beberapa menit; layar boleh dimatikan. » @ 308,214
+texte « Mengunduh model untuk “Ma chanson préférée”… 1 % » @ 308,307
+bouton « Batal » @ 308,421

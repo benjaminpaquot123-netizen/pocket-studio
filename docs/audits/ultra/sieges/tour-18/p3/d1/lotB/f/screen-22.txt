@@ -1,0 +1,35 @@
+Écran 22 (588x1278)
+dessin @ 294,36
+texte « 파트 2 · B » @ 92,97
+texte « 닫기 » @ 520,113
+texte « 1마디 » @ 50,137
+bouton (étincelles) « 변형 » @ 156,210
+bouton (crayon) « 모든 파트 » [désactivé] @ 432,210
+bouton (barres de son) « 끝에 필인 » @ 156,309
+bouton ❚❚ « 뒤에 브레이크 · 4마디 » @ 432,309
+bouton ❚❚ « 뒤에 브레이크 · 8마디 » @ 156,408
+bouton (courbe qui monte) « 앞에 빌드업 · 4마디 » @ 432,408
+bouton (courbe qui monte) « 앞에 빌드업 · 8마디 » @ 156,507
+bouton (haut-parleur et ondes) « 페이드 인 » @ 432,507
+bouton (haut-parleur et une onde) « 페이드 아웃 » @ 156,606
+bouton (drapeau) « 끝 더하기 » @ 432,606
+bouton + « 벌스 추가 » @ 156,705
+texte « 에너지: 3 » @ 64,777
+bouton « 1 · 패드 » @ 81,844
+bouton « 2 · + 베이스 » @ 225,844
+bouton « 3 · + 드럼 » [sélectionné] @ 382,844
+bouton « 4 · 풀파워 » @ 93,925
+texte « 길이 » @ 43,991
+champ « 마디 » contenu « 1 » @ 364,1071
+icône ✕ @ 411,1078
+icône − [désactivé] @ 60,1071
+icône + @ 141,1071
+texte « ×2 » @ 229,1071
+texte « 확인 » [désactivé] @ 499,1071
+texte « 파트 » @ 43,1150
+icône (crayon) « 이름 바꾸기 » @ 109,1217
+icône ↑ « 위로 » @ 255,1217
+icône ↓ « 아래로 » [désactivé] @ 380,1217
+icône (deux feuilles) « 복제 » @ 504,1217
+icône + « 뒤에 넣기 » [coupé] @ 100,1265
+icône (poubelle) « 빼기 » [coupé] @ 236,1265

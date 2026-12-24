@@ -1,0 +1,67 @@
+Écran 20 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 701,42
+texte « Pro » @ 1429,42
+icône ↶ @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ▶ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,193
+onglet (touches de piano) « Suara » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » @ 60,541
+onglet « Timeline » @ 211,186
+onglet « Bagian » [sélectionné] @ 336,186
+titre « LAGUNYA » @ 256,279
+bouton « ? » @ 328,279
+texte « Garis waktu menyusun bagianmu secara berurutan, masing-masing dengan panjangnya dalam birama. Tambahkan secara berurutan. » @ 574,340
+texte « Tambah: » @ 205,394
+bouton « + A » @ 216,457
+bouton « + Bagian baru (salinan A) » @ 445,457
+bouton « + Bagian baru kosong » @ 768,457
+bouton (barres de son) «   Yang main di lagu » @ 574,541
+titre « PENGATURAN LAGU » @ 574,607
+texte « Di akhir: » @ 202,673
+bouton « berhenti » [sélectionné] @ 322,673
+bouton « mulai ulang » @ 483,673
+bouton « ikuti lagu » [sélectionné] @ 401,757
+bouton « tetap di bagianku » @ 595,757
+texte « Selama diputar: » @ 239,757
+texte « Layar menampilkan bagian yang sedang main. » @ 375,818
+bouton « ? » @ 383,865
+texte « Ketukan per birama: » @ 262,866
+bouton « 2/4 » @ 204,935
+bouton « 3/4 » @ 298,935
+bouton « 4/4 » [sélectionné] @ 393,935
+bouton « 5/4 » @ 487,935
+bouton « 6/4 » @ 581,935
+bouton « 7/4 » @ 675,935
+texte « 4/4 untuk kebanyakan lagu, 3/4 untuk waltz, 6/4 atau 7/4 untuk ritme yang lebih jarang. » @ 560,996
+titre « BLOK » @ 1125,279
+bouton « ? » @ 1176,279
+texte « Satu blok = drum, acid, dan not dari satu bagian. Bagian-bagian lagu terbuat dari blok. Sentuh untuk mengedit, tahan dan geser untuk memindahkannya. » @ 1465,340
+bouton « 8 » [sélectionné] @ 1206,415
+bouton « 16 » @ 1287,415
+bouton « 24 » @ 1370,415
+texte « Tampilkan: » @ 1107,415
+bouton « A 8 birama » @ 1152,526
+bouton « B kosong » @ 1361,526
+bouton « C kosong » @ 1570,526
+bouton « D kosong » @ 1779,526
+bouton « E kosong » @ 1152,664
+bouton « F kosong » @ 1361,664
+bouton « G kosong » @ 1570,664
+bouton « H kosong » @ 1779,664
+bouton (crayon) « Beri nama » @ 1152,778
+bouton + « Baru » @ 1361,778
+bouton (deux feuilles) « Duplikat » @ 1570,778
+bouton (poubelle et traits) « Kosongkan » @ 1779,778
+bouton (boussole) « Panduan  · Buat bagian kedua 33 % » ⌃ [état « diciutkan »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

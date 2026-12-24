@@ -1,0 +1,57 @@
+Écran 106 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 232,108
+texte « Schließen » @ 493,108
+bouton « 1. Filter » @ 150,181
+icône ⏻ @ 312,182
+icône ⌃ [désactivé] @ 384,182
+icône ⌄ @ 456,182
+icône ✕ @ 528,182
+texte « Spielt in: » @ 64,259
+bouton « Alles » [sélectionné] @ 163,259
+bouton « A · Intro » @ 287,259
+bouton « B · Groove » @ 438,259
+bouton « C · Drop » [coupé] @ 544,259
+bouton « 2. Soft Clipper » @ 150,337
+icône ⏻ @ 312,337
+icône ⌃ @ 384,337
+icône ⌄ @ 456,337
+icône ✕ @ 528,337
+bouton « Alles » [sélectionné] @ 163,415
+bouton « A · Intro » @ 287,415
+bouton « B · Groove » @ 438,415
+bouton « C · Drop » [coupé] @ 544,415
+texte « Spielt in: » @ 64,415
+icône ⏻ @ 312,493
+icône ⌃ @ 384,493
+icône ⌄ @ 456,493
+icône ✕ @ 528,493
+bouton « 3. Chorus » @ 150,493
+bouton « Alles » [sélectionné] @ 163,571
+bouton « A · Intro » @ 287,571
+bouton « B · Groove » @ 438,571
+bouton « C · Drop » [coupé] @ 544,571
+texte « Spielt in: » @ 64,571
+bouton « 4. Ping-Pong-Echo » [sélectionné] @ 294,649
+icône ⏻ @ 312,721
+icône ⌃ @ 384,721
+icône ⌄ @ 456,721
+icône ✕ @ 528,721
+texte « Spielt in: » @ 64,799
+bouton « Alles » [sélectionné] @ 163,799
+bouton « A · Intro » @ 287,799
+bouton « B · Groove » @ 438,799
+bouton « C · Drop » [coupé] @ 544,799
+texte « Ein Echo, das im Takt von links nach rechts springt: breit und lebendig. » @ 294,868
+texte « Zeit » @ 221,910
+texte « punktierte 1/8 » @ 491,910
+curseur [état « punktierte 1/8 », à 42 %, poignée @ 251,961] @ 294,961
+texte « Wiederholungen » @ 266,1012
+texte « 35 % » @ 536,1012
+curseur [état « 35 % », à 35 %, poignée @ 214,1063] @ 294,1063
+texte « Klang » @ 254,1114
+texte « 3,6 kHz » @ 524,1114
+curseur [état « 3,6 kHz », à 50 %, poignée @ 294,1165] @ 294,1165
+texte « Mischung » @ 266,1216
+texte « 25 % » @ 536,1216
+curseur [coupé, état « 25 % », à 25 %, poignée @ 162,1262] @ 294,1262

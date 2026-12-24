@@ -1,0 +1,52 @@
+Écran 105 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 232,108
+texte « Schließen » @ 493,108
+bouton « Stumm » @ 85,189
+bouton « Solo » @ 206,189
+texte « Lautstärke » @ 253,258
+texte « +0,0 dB » @ 523,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 452,327] @ 294,327
+texte « Panorama » @ 80,400
+bouton « ? » @ 157,399
+texte « Rechts 12 % » @ 498,399
+curseur [état « Rechts 12 % », à 56 %, poignée @ 323,472] @ 294,472
+bouton (barres de son) «  Was sich bewegt (3) » @ 156,565
+bouton (courbe) «  Kurven » @ 432,559
+texte « Effekte » @ 59,637
+texte « Aktive Effekte: 6 von 8 » @ 138,682
+bouton « 1. Filter » @ 150,739
+icône ⏻ @ 312,739
+icône ⌃ [désactivé] @ 384,739
+icône ⌄ @ 456,739
+icône ✕ @ 528,739
+texte « Spielt in: » @ 64,817
+bouton « Alles » [sélectionné] @ 163,817
+bouton « A · Intro » @ 287,817
+bouton « B · Groove » @ 438,817
+bouton « C · Drop » [coupé] @ 544,817
+bouton « 2. Soft Clipper » @ 150,895
+icône ⏻ @ 312,895
+icône ⌃ @ 384,895
+icône ⌄ @ 456,895
+icône ✕ @ 528,895
+bouton « Alles » [sélectionné] @ 163,973
+bouton « A · Intro » @ 287,973
+bouton « B · Groove » @ 438,973
+bouton « C · Drop » [coupé] @ 544,973
+texte « Spielt in: » @ 64,973
+icône ⏻ @ 312,1051
+icône ⌃ @ 384,1051
+icône ⌄ @ 456,1051
+icône ✕ @ 528,1051
+bouton « 3. Chorus » @ 150,1051
+bouton « Alles » [sélectionné] @ 163,1129
+bouton « A · Intro » @ 287,1129
+bouton « B · Groove » @ 438,1129
+bouton « C · Drop » [coupé] @ 544,1129
+texte « Spielt in: » @ 64,1129
+bouton « 4. Ping-Pong-Echo » [sélectionné] @ 294,1207
+icône ⏻ [coupé] @ 312,1263
+icône ⌃ [coupé] @ 384,1263
+icône ⌄ [coupé] @ 456,1263
+icône ✕ [coupé] @ 528,1263

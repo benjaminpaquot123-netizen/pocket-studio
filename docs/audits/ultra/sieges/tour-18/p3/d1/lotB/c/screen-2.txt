@@ -1,0 +1,93 @@
+Écran 2 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 662,42
+texte « Pro » @ 1351,42
+bouton « A » ▾ @ 1426,42
+icône ↶ [désactivé] @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ▶ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » @ 60,193
+onglet (touches de piano) « Suara » [sélectionné] @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » @ 60,541
+onglet « Drum 16 pad » [sélectionné] @ 191,180
+onglet « Acid 303 Loop acid » @ 333,180
+onglet « Vokal Mikrofon » @ 488,180
+onglet « Remix Pisahkan » @ 639,180
+bouton « Synth » @ 771,180
+bouton + «  Trek » @ 907,180
+bouton « Kick » @ 243,321
+bouton « Kick 2 » @ 463,321
+bouton « Snare » @ 684,321
+bouton « Snare 2 » @ 905,321
+bouton « Clap » @ 243,504
+bouton « Hi-hat » @ 463,504
+bouton « Hi-hat terbuka » @ 684,504
+bouton « Tom rendah » @ 905,504
+bouton « Tom tengah » @ 243,687
+bouton « Tom tinggi » @ 463,687
+bouton « Rim » @ 684,687
+bouton « Cowbell » @ 905,687
+bouton « Simbal » @ 243,870
+bouton « Shaker » @ 463,870
+bouton « Conga » @ 684,870
+bouton « Zap » @ 905,870
+bouton « Kit: Klasik » ▾ @ 228,1002
+texte « Pad bunyi, kotak menyimpan pukulan. Tekan lama: ganti suara. » @ 671,1002
+bouton ● «  Rekam pad-ku » [coupé] @ 328,1062
+icône (chronomètre) «  1 » [coupé] @ 574,1062
+bouton (horloge et flèche) «  Simpan yang barusan kumainkan » [désactivé, coupé] @ 820,1059
+titre « STEP: KICK » @ 1157,293
+bouton « ? » @ 1239,293
+bouton « Semua pad » @ 1796,294
+bouton « 1 » [état « pukulan, kekuatan 100 % »] @ 1101,402
+bouton [état « kosong »] @ 1205,403
+bouton [état « kosong »] @ 1309,403
+bouton [état « kosong »] @ 1413,403
+bouton « 2 » [état « pukulan, kekuatan 100 % »] @ 1517,403
+bouton [état « kosong »] @ 1621,403
+bouton [état « kosong »] @ 1725,403
+bouton [état « kosong »] @ 1829,403
+bouton « 3 » [état « pukulan, kekuatan 100 % »] @ 1101,531
+bouton [état « kosong »] @ 1205,532
+bouton [état « kosong »] @ 1309,532
+bouton [état « kosong »] @ 1413,532
+bouton « 4 » [état « pukulan, kekuatan 100 % »] @ 1517,532
+bouton [état « kosong »] @ 1621,532
+bouton [état « kosong »] @ 1725,532
+bouton [état « kosong »] @ 1829,532
+bouton « Pukulan » [sélectionné] @ 1119,642
+bouton « Roll » @ 1236,642
+bouton « Pan » @ 1331,642
+bouton « Pitch » @ 1433,642
+bouton « Velocity » @ 1556,642
+texte « semua » @ 1125,726
+texte « 1/2 » @ 1211,726
+texte « 1/4 » @ 1286,726
+texte « ⇠ » @ 1428,726
+texte « ⇢ » @ 1503,726
+texte « Hapus » @ 1588,726
+texte « Isi » @ 1064,726
+texte « Geser » @ 1361,726
+texte « Sentuh kotak untuk menambah pukulan, geser jari untuk mengecat beberapa. Tekan lama pukulan: kekuatan dan roll (×2 sampai ×8). » @ 1465,801
+texte « Panjang » @ 1092,876
+bouton « 1 birama » [sélectionné] @ 1208,876
+bouton « 2 » @ 1320,876
+bouton « 3 » @ 1401,876
+bouton « 4 » @ 1482,876
+texte « − » @ 1330,960
+texte « + » [désactivé] @ 1495,960
+texte « Pad ini loop sepanjang » @ 1165,960
+texte « 16 step » @ 1413,960
+titre « SUARA PAD » [coupé] @ 1157,1062
+bouton « ? » [coupé] @ 1240,1062
+bouton (boussole) « Panduan  · Tambah melodi 23 % » ⌃ [état « diciutkan »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

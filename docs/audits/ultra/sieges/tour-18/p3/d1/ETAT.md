@@ -36,4 +36,41 @@ Total : 538 gestes, 36 fonctions notées sur 36.
 ### Coût
 Environ 27 $ depuis l'ouverture, lot A compris. C'est une estimation : `get_session` ne donne pas de montant ; calcul fait sur les jetons des journaux de la discussion et des sous-agents, au tarif public. Sous le seuil de 45 $.
 
-## Lot B : à jouer (a à f)
+## Lot B : fini (2026-12-24)
+- Code testé : `edd52d64` (appli et banc du départ figé, seuls des fichiers de sièges en plus).
+- Self-test : vert, 363 verts, 0 rouge, 0 en quarantaine, 130 sautés. Le même a servi aux six sièges. L'écart avec 369 et 136 suit le nombre de profils de siège joués : cinq ici, six au lot A.
+- Sièges finis : 6 (a à f), tous par `fin`. Coupés par le banc : 0. À rejouer : 0.
+
+| Siège | Gestes comptés | Verdict du banc | Création (dite par le siège) | Fonctions notées |
+|---|---|---|---|---|
+| Ba | 106 | partielle : aucune piste de synthé jouée | en partie | 6 sur 6 (dont SYN-040, SYN-041 « pas jugé », SYN-047 « en partie ») |
+| Bb | 50 | réussie | finie | 6 sur 6 |
+| Bc | 90 | partielle : manque l'export ; pistes et parties faites | finie | 6 sur 6 |
+| Bd | 71 | partielle : premier son en 2 gestes (visé : 1) | finie | 6 sur 6 (LIV-031 notée en premier) |
+| Be | 110 | réussie | en partie | 5 sur 5 (TUT-096 notée en premier ; TUT-104 « en partie ») |
+| Bf | 60 | réussie (toujours en Mode simple) | finie | 6 sur 6 |
+
+Total : 487 gestes, 35 fonctions notées sur 35.
+
+### À trancher par le tri (rien n'est tranché ici)
+- Ba : « ♪ Sound » est hors du pouce droit (essayé deux fois), d'où SYN-040 et SYN-041 « pas jugé » ; le kit joué au clavier (SYN-047) n'a pas été trouvé.
+- Bc : le banc dit que l'export manque ; le siège dit que l'écran 84 affiche le fichier .m4a enregistré et prêt à partager (#81 à #83).
+- Bc : promesse P093 dite tenue avec réserve, le volume ne s'enregistre pas sur la boucle (vu deux fois).
+- Bd : avec une piste choisie, « Espacio » n'ouvre pas son pavé (revu).
+- Be : le sélecteur du banc ne propose aucune chanson (#99), donc la comparaison à une référence de TUT-104 n'est pas jugée ; P044 dite non tenue, P045 pas vue.
+- Bb : P040 dite tenue, mais sa phrase exacte n'a pas été vue à l'écran ; l'image de l'écran 5 ne disait pas la même chose que le texte, et le toucher a donné raison au texte.
+
+### Incidents et écarts à la consigne
+- Aucun plantage ni gel. Plafond d'images atteint (Ba, Bb, Bd), écrans lus alors en texte.
+- Be a envoyé une fois deux gestes sans lire l'écran entre les deux (#93 et #94) ; `lotB/incidents-lot.tsv` ne le montre pas, il n'a que son en-tête.
+- Ba a coupé une sortie d'image avec `tail`, relu deux fois ses anciens écrans et écrit un brouillon hors de son dossier ; Bc a filtré la sortie du geste #38, puis relu l'écran en image.
+- Bf, après `fin`, a affiché par erreur des extraits de la consigne d'un autre tour (aucun rapport de siège).
+- Plusieurs sièges ont relu leur journal et `mesures.json` après `fin`.
+- Sièges ouverts dans l'ordre a, b, c, puis e, d, f ; jamais plus de trois à la fois.
+- Captures et journaux de compilation hors de git, comme au lot A.
+
+### Coût
+Environ 26 $ pour ce lot, même calcul que pour le lot A.
+
+## Total de la discussion
+12 sièges finis sur 12, 0 coupé, 0 rejeu ; 1 025 gestes ; 71 lignes de fonction sur 71 (Be n'a que cinq fonctions). Coût, au prix public : environ 53 $ (mesuré sur les journaux, avant le message de fin).

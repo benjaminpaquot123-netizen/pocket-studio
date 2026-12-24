@@ -1,0 +1,15 @@
+Écran 13 (1920x1200)
+texte « Tambah trek » @ 700,51
+bouton (étincelles) «   Tuliskan melodi untukku » @ 960,126
+texte « Trek Melodi dengan 4 birama yang sudah ditulis di kunci nada lagu. Urungkan menghapusnya. » @ 960,207
+bouton (vagues) « Acid 303 Bass mencicit khas acid house » @ 960,295
+texte « Atau trek yang kamu isi sendiri, dengan suara yang pas: » @ 877,372
+bouton (éclair) « Melodi (lead) Suara tinggi untuk melodi kecil » @ 960,448
+bouton (nuage) « Akor (pad) Akor panjang untuk suasana » @ 960,547
+bouton (vagues) « Bass Not rendah di bawah drum » @ 960,646
+bouton (vagues) « Bass 808 Bass trap yang meluncur dari not ke not » @ 960,745
+bouton (points épars) « Arpeggio Tahan satu akor: notnya satu per satu » @ 960,844
+bouton (points épars) « Pluck / perkusif Suara pendek yang meletup » @ 960,943
+bouton (micro) «   Vokal (mikrofon): nyanyi atau nge-rap di atas lagu » @ 960,1041
+texte « Trek kosong (suara dasar) » @ 960,1131
+texte « Batal » [coupé] @ 960,1195

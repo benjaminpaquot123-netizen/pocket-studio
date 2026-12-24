@@ -1,0 +1,37 @@
+Écran 78 (588x1278)
+texte « Sound ändern » @ 137,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « Für das Pad 16 (Zap) » @ 119,69
+titre « NEUE SOUNDS » @ 267,144
+texte « 84 » @ 519,144
+texte « Neue Packs: 31 · Updates: 53 (337,9 MB). » @ 248,189
+bouton « Alles vervollständigen » @ 294,252
+onglet ◎ « Kicks » @ 82,357
+onglet ○ « Snares » @ 226,357
+onglet (main) « Claps » @ 370,357
+onglet (points en rond) « Geschlossene Hi-Hats » [coupé] @ 507,357
+titre « SOUNDS » @ 109,444
+icône ← @ 78,510
+texte « Party » @ 330,510
+bouton (étincelles) « DJ-Hupe » @ 294,606
+icône ☆ @ 354,606
+bouton « Setzen » @ 462,606
+bouton (étincelles) « Dancehall-Hupe » @ 294,714
+icône ☆ @ 354,714
+bouton « Setzen » @ 462,714
+bouton (étincelles) « Lange Hupe » @ 294,822
+icône ☆ @ 354,822
+bouton « Setzen » @ 462,822
+bouton (étincelles) « Pfeife » @ 294,930
+icône ☆ @ 354,930
+bouton « Setzen » @ 462,930
+bouton (étincelles) « Dub-Sirene » @ 294,1038
+icône ☆ @ 354,1038
+bouton « Setzen » @ 462,1038
+bouton (étincelles) « Alarmsirene » @ 294,1146
+icône ☆ @ 354,1146
+bouton « Setzen » @ 462,1146
+bouton (étincelles) « Polizeisirene » [coupé] @ 294,1242
+icône ☆ @ 354,1251
+bouton « Setzen » @ 462,1251

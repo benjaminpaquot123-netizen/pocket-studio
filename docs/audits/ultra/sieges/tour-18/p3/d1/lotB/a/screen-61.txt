@@ -1,0 +1,36 @@
+Écran 61 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 165,42
+bouton « Einfach » @ 375,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+icône ← « Zurück  · Mehr » @ 294,198
+bouton (maison) « Start » @ 107,321
+bouton (dossier) « Meine Dateien » @ 294,321
+bouton (micro) « Meine Stimme aufnehmen » @ 481,321
+bouton (notes sur une pile) « Sound-Bibliothek » @ 107,456
+bouton ★ « Meine Bibliothek » @ 294,456
+bouton (insecte) « Bug melden » @ 481,456
+bouton (? dans un rond) « Hilfe » @ 107,606
+bouton (roue dentée) « Einstellungen » @ 294,606
+bouton (interrupteur) « In den Pro-Modus wechseln » @ 481,606
+bouton (dossier ouvert) « Meine Projekte » @ 107,756
+bouton (disque) « Remix » @ 294,756
+bouton (neuf points) « Live: live spielen » @ 481,756
+bouton (liste cochée) « Testliste » @ 107,882
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 23 % » ⌃ [état « eingeklappt »] @ 294,990
+icône ↶ « Rückgängig » @ 73,1062
+image ↷ @ 195,1052
+bouton ▶ « der Song » @ 309,1062
+texte « 120 Tempo » @ 416,1062
+icône ⋮ « Mehr » @ 523,1062
+onglet (lignes et note) « Mein Song » @ 54,1158
+onglet (quatre carrés) « Rhythmus » @ 174,1158
+onglet (touches de piano) « Tastatur » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Teilen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

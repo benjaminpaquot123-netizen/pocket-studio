@@ -1,0 +1,49 @@
+Écran 108 (588x1278)
+dessin @ 294,36
+texte « Lead » @ 232,108
+texte « Schließen » @ 493,108
+curseur [coupé, état « 3,6 kHz », à 50 %, poignée @ 294,169] @ 294,169
+texte « Mischung » @ 266,215
+texte « 25 % » @ 536,215
+curseur [état « 25 % », à 25 %, poignée @ 162,266] @ 294,266
+bouton « 5. Parametrischer EQ » @ 294,344
+icône ⏻ @ 312,416
+icône ⌃ @ 384,416
+icône ⌄ @ 456,416
+icône ✕ @ 528,416
+texte « Spielt in: » @ 64,494
+bouton « Alles » [sélectionné] @ 163,494
+bouton « A · Intro » @ 287,494
+bouton « B · Groove » @ 438,494
+bouton « C · Drop » [coupé] @ 544,494
+bouton « 6. Stereobreite » @ 150,572
+icône ⏻ @ 312,572
+icône ⌃ @ 384,572
+icône ⌄ [désactivé] @ 456,572
+icône ✕ @ 528,572
+bouton « Alles » [sélectionné] @ 163,650
+bouton « A · Intro » @ 287,650
+bouton « B · Groove » @ 438,650
+bouton « C · Drop » [coupé] @ 544,650
+texte « Spielt in: » @ 64,650
+texte « Ein Effekt kann nur in bestimmten Teilen spielen: Tippe auf ihre Buchstaben. » @ 294,719
+bouton + «   Effekt hinzufügen » @ 294,788
+texte « Auch auf diesem Sound eingestellt: » @ 207,854
+texte « Gemeinsames Reverb » @ 266,887
+texte « 25 % » @ 536,887
+curseur [état « 25 % », à 25 %, poignée @ 162,941] @ 294,941
+texte « Gemeinsames Echo » @ 266,995
+texte « 20 % » @ 536,995
+curseur [état « 20 % », à 20 %, poignée @ 135,1049] @ 294,1049
+texte « Fertige Vibes » @ 92,1122
+bouton « ? » @ 181,1121
+bouton « Für: Lead » [sélectionné] @ 96,1191
+bouton ★ « Favoriten » @ 261,1191
+bouton « Atmosphäre » @ 441,1191
+bouton « Farbe » [coupé] @ 550,1191
+bouton « Acid » [coupé] @ 116,1264
+bouton « Techno » [coupé] @ 236,1264
+bouton « DnB » [coupé] @ 354,1264
+bouton « Dubstep » [coupé] @ 476,1264
+bouton « House » [coupé] @ 558,1264
+texte « Stil: » [coupé] @ 41,1270

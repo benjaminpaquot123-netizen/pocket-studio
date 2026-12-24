@@ -1,0 +1,10 @@
+launch
+padlive
+dialogue:effects_box_3
+live_grid/tab_Live
+live_screen/tab_Live
+live_grid
+live_screen
+tab_Sons
+mixer/tab_Mix
+dialogue:strip_sheet

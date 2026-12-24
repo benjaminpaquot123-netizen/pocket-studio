@@ -1,0 +1,45 @@
+Écran 77 (588x1278)
+icône (dossier ouvert) ✓ « Afro House 2 Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ■ « dieser Teil » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 6/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 440,114
+bouton « ? » @ 543,114
+onglet « Timeline » @ 91,186
+onglet « Teile » [sélectionné] @ 206,186
+texte « Plan: Intro → Groove ×2 → Build-up → Drop → Break → Build-up → Drop → Intro → Ende » [coupé] @ 294,217
+texte « 104 Takte · 3:25 » @ 294,242
+bouton « Song-Akkorde E · Intro 2, A · Intro, J · Ende Em  Em  Em  Em  Em  Em  Em  Em B · Groove, C · Drop, H · Drop 2, D · Break, I · Drop 3 Em  Em  Em  Am  Em  Em  Em  Am F · Build-up Em  Em  Em  Am G · Build-up 2 Em  Em  Em  Em Tippe, um die Akkorde des ganzen Songs zu ändern. » @ 294,507
+icône ▶ @ 78,768
+texte « A · Intro 16 Takte  ·  Stücke zeigen (3) » @ 258,768
+icône ⌄ @ 438,768
+icône ⋮ @ 510,768
+icône ▶ @ 78,864
+texte « B · Groove 16 Takte  ·  Stücke zeigen (2) » @ 258,864
+icône ⌄ @ 438,864
+icône ⋮ @ 510,864
+icône ▶ [coupé] @ 78,936
+texte « F · Build-up 8 Takte  ·  Stücke zeigen (2) » [coupé] @ 258,936
+icône ⌄ [coupé] @ 438,942
+icône ⋮ [coupé] @ 510,942
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 37 % » ⌃ [état « eingeklappt »] @ 294,990
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 122 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+image (boussole) @ 63,786
+texte « Die Einstellung ist hier. Der Guide wartet unten in seiner Leiste auf dich. » @ 315,786
+bouton « Verstanden » @ 451,870
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

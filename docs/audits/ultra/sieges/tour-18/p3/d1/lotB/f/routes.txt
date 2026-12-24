@@ -1,0 +1,10 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:part_header_menu
+session/tab_simple_Morceau
+dialogue:part_sheet
+dialogue:section_Intro
+simple_mix/tab_simple_Mix
+dialogue:play_from_menu
+tab_simple_Morceau

@@ -1,0 +1,39 @@
+Écran 62 (588x1278)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 186,42
+texte « 간단 » @ 399,42
+icône ● @ 471,42
+bouton ▶ « 이 파트 » @ 543,42
+bouton « 120  템포 » @ 69,114
+icône « 벌스 시작 1/3마디 » ▾ @ 219,114
+bouton « ? » @ 543,114
+texte « 3마디 · 0:06 » @ 294,164
+bouton « 곡 코드 A · 벌스, B · 후렴 C 탭해서 곡 전체 코드를 바꿔요. » @ 294,306
+icône ▶ [coupé] @ 78,427
+texte « A · 벌스 2마디  ·  조각 보기 (2) » [coupé] @ 258,427
+icône ⌄ [coupé] @ 438,433
+icône ⋮ [coupé] @ 510,433
+bouton (boussole) « 가이드  · 베이스 더하기 26 % » ⌄ [état « 열림 »] @ 294,492
+texte « 시작하기 » @ 245,572
+texte « ✓ 이미 있음 » @ 497,572
+texte « 두 번째 파트 만들기 » @ 173,623
+texte « 파트를 복제해서 바꿔 보세요: 벌스, 후렴. 이름을 붙이면 찾기 쉬워요. » @ 294,690
+bouton « 나중에 » @ 294,769
+texte « 마지막에 다시 제안할게요. » @ 150,822
+texte « 설정 화면 열기 » @ 102,868
+texte « ↗ 파트 보기 » @ 294,930
+texte « ↓ 아래에 더 있어요 » @ 146,996
+texte « ↓ 선택지 » @ 441,996
+icône ↶ « 실행 취소 » @ 72,1062
+icône ↷ « 다시 실행 » @ 180,1062
+bouton ▶ « 곡 » @ 288,1062
+texte « 120 템포 » @ 402,1062
+icône ⋮ « 더보기 » @ 516,1062
+onglet (lignes et note) « 내 곡 » [sélectionné] @ 54,1158
+onglet (quatre carrés) « 리듬 » @ 174,1158
+onglet (touches de piano) « 건반 » @ 294,1158
+onglet (curseurs) « 믹스 » @ 414,1158
+onglet (trois points reliés) « 공유 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

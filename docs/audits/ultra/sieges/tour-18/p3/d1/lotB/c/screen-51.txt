@@ -1,0 +1,50 @@
+Écran 51 (1920x1200)
+dessin @ 960,36
+texte « Synth » @ 920,108
+texte « Tutup » @ 1367,108
+bouton « Senyap » @ 567,189
+bouton « Solo » @ 690,189
+texte « Volume » @ 919,258
+texte « +0,0 dB » @ 1375,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 1230,327] @ 960,327
+texte « Pan » @ 525,400
+bouton « ? » @ 567,399
+texte « Tengah » @ 1378,399
+curseur [état « Tengah », à 50 %, poignée @ 960,472] @ 960,472
+bouton (barres de son) «  Yang bergerak (2) » @ 729,559
+bouton (courbe) «  Kurva » @ 1191,559
+texte « Efek » @ 526,625
+texte « Efek terpasang: 1 dari 8 » @ 624,670
+icône ⏻ @ 1164,727
+icône ⌃ [désactivé] @ 1236,727
+icône ⌄ [désactivé] @ 1308,727
+icône ✕ @ 1380,727
+bouton « 1. Filter » @ 816,727
+bouton « Semua » [sélectionné] @ 647,805
+bouton « A » @ 752,805
+bouton « B » @ 833,805
+bouton « C » @ 914,805
+bouton « D » @ 995,805
+bouton « E » @ 1076,805
+bouton « F » @ 1157,805
+bouton « G » @ 1238,805
+bouton « H » @ 1319,805
+texte « Main di: » @ 541,805
+texte « Efek bisa main di bagian tertentu saja: sentuh hurufnya. » @ 756,860
+bouton + «   Tambah efek » @ 960,916
+bouton « ? » @ 715,988
+texte « Nuansa siap pakai » @ 599,989
+bouton « Untuk: Synth » [sélectionné] @ 595,1058
+bouton ★ « Favorit » @ 766,1058
+bouton « Ambience » @ 923,1058
+bouton « Warna » @ 1066,1058
+bouton « Kotor » @ 1185,1058
+bouton « Gerak » @ 1302,1058
+bouton « Ritme » [coupé] @ 1391,1058
+texte « Gaya: » @ 531,1142
+bouton « Acid » @ 615,1142
+bouton « Techno » @ 735,1142
+bouton « DnB » @ 853,1142
+bouton « Dubstep » @ 975,1142
+bouton « House » @ 1110,1142
+bouton « Lo-fi » @ 1226,1142

@@ -1,0 +1,36 @@
+Écran 7 (1035x1243)
+texte « Efectos · Pad Live » @ 251,62
+texte « Efectos en uso: 0 de 8 » @ 240,133
+texte « Ninguno por ahora: añade un efecto o toca un ambiente ya listo. » @ 473,178
+bouton + «   Añadir un efecto » @ 517,238
+texte « Ambientes ya listos » @ 221,311
+bouton « ? » @ 376,311
+bouton « Para: Audio » [sélectionné] @ 191,382
+bouton ★ « Favoritos » @ 402,382
+bouton « Ambiente » @ 600,382
+bouton « Color » @ 761,382
+bouton « Suciedad » [coupé] @ 889,382
+texte « Estilo: » @ 124,466
+bouton « Ácido » @ 233,466
+bouton « Techno » @ 381,466
+bouton « DnB » @ 517,466
+bouton « Dubstep » @ 660,466
+bouton « House » @ 819,466
+bouton « Lo-fi » [coupé] @ 921,466
+bouton « Voz rap » @ 164,550
+bouton « Voz clara » @ 336,550
+bouton « Habitación pequeña » @ 594,550
+bouton « Dub profundo » @ 206,622
+bouton « Radio vieja » @ 431,622
+bouton « Teléfono » @ 622,622
+bouton « Gran catedral » @ 204,694
+bouton « Sin efecto » [sélectionné] @ 423,694
+texte « El sonido tal cual: sin efectos, macros en reposo. » @ 517,778
+texte « Mantén el dedo en un ambiente para escucharlo; suelta y vuelve tu sonido. » @ 517,862
+texte « Pad XY, arriba-abajo: » @ 216,933
+bouton « ? » @ 375,932
+bouton « Espacio » [sélectionné] @ 166,1003
+bouton « Suciedad » @ 341,1003
+bouton « Movimiento » @ 542,1003
+texte « ↑ Lejano » @ 517,1067
+texte « Cerrar » @ 883,1171

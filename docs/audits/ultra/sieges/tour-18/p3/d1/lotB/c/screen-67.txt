@@ -1,0 +1,40 @@
+Écran 67 (1920x1200)
+texte « Yang sedang main » @ 689,60
+texte « 1. A : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » [coupé] @ 799,120
+texte « 2. B : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » @ 801,162
+texte « 3. C : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » @ 802,207
+texte « 4. D : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » @ 802,252
+texte « 5. E : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » @ 800,297
+texte « 6. F : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » @ 800,342
+texte « 7. G : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » @ 801,387
+texte « 8. H : Drum, Acid 303, Synth, Melodi, Bass, Akor, Pluck » @ 802,432
+bouton « Seluruh lagu » [sélectionné] @ 620,498
+bouton « A » @ 755,498
+bouton « B » @ 836,498
+bouton « C » @ 917,498
+bouton « D » @ 998,498
+bouton « E » @ 1079,498
+bouton « F » @ 1160,498
+bouton « G » @ 1241,498
+bouton « H » @ 1322,498
+texte « Synth » @ 932,567
+texte « 2 kurva » @ 1352,567
+image (courbe) @ 561,645
+texte « Bergerak: Filter Cutoff » @ 714,618
+bouton « Edit » @ 1326,645
+texte « Membuka (cerah) atau menutup (redam) suara: sweep filter. Di tiap putaran loop. Naik dari 16 % ke 97 %. » @ 923,663
+image (courbe) @ 561,750
+texte « Bergerak: Filter Resonance » @ 741,737
+bouton « Edit » @ 1326,750
+texte « Satu pengaturan efek. Di tiap putaran loop. Naik dari 34 % ke 98 %. » @ 895,768
+image (étincelles) @ 561,846
+texte « Filter » @ 617,833
+bouton « Edit » @ 1326,846
+texte « Efek pada suara, sesuai urutan rantai. » @ 759,864
+texte « Melodi » @ 934,924
+texte « 1 kurva » @ 1354,924
+image (courbe) @ 561,1002
+texte « Bergerak: Volume » @ 689,975
+bouton « Edit » @ 1326,1002
+texte « Lebih keras atau lebih pelan: fade, masuk, potongan. Sepanjang seluruh lagu. Kurva kosong: belum ada yang bergerak. » @ 923,1020
+texte « Tutup » @ 1340,1128

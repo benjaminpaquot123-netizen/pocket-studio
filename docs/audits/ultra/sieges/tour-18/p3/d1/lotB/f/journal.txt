@@ -1,0 +1,326 @@
+#0 SIEGE lang=ko device=phone font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.7 simule_s=2.4 jvm_s=490.7 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE a96159210b | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 989
+#1 DOIGT welcome_empty « 처음부터 시작 »
+#2 ROUTE mode_step | MODE simple | EMPREINTE c7a23d3427 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 294 669
+#2 DOIGT mode_card_simple « 간단 »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 377dcc3109 | project=p-884c5e79 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 70 918
+#3 DOIGT step_0 « 킥, 스텝 1 »
+#4 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 5fb2a829da | project=p-884c5e79 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 70 994
+#4 DOIGT step_8 « 킥, 스텝 9 »
+#5 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE d66dd0b36c | project=p-884c5e79 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 364 276
+#5 DOIGT pad_2 « 스네어 »
+#6 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 02a7bc3d7e | project=p-884c5e79 no tuto
+#6 SON Son : le pad « 스네어 » sonne.
+#6 LAYOUT CONTRAST « 스네어 » 3.91:1 (needs 4.5:1, 14 sp)
+#6 > touche 325 919
+#6 DOIGT step_4 « 스네어, 스텝 5 »
+#7 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 71c9c74ef3 | project=p-884c5e79 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 325 994
+#7 DOIGT step_12 « 스네어, 스텝 13 »
+#8 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 87984bf9de | project=p-884c5e79 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 389 919
+#8 DOIGT step_5 « 스네어, 스텝 6 »
+#9 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE c2609729c0 | project=p-884c5e79 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 389 919
+#9 DOIGT step_5 « 스네어, 스텝 6 »
+#10 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 87984bf9de | project=p-884c5e79 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 543 30
+#10 DOIGT top_play « 이 파트 재생 »
+#11 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE dcdd0d2b04 | project=p-884c5e79 no tuto
+#11 SON Son : la musique du projet joue en boucle.
+#11 > touche 66 180
+#11 DOIGT part_header_pick « 파트: A »
+#12 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE bb8d222f19 | project=p-884c5e79 no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 > touche 117 378
+#12 DOIGT part_new « + 새 파트 (A 복사) »
+#13 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 29366c7375 | project=p-884c5e79 no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 > touche 224 394
+#13 DOIGT pad_5 « 하이햇 »
+#14 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 2cde7c222a | project=p-884c5e79 no tuto
+#14 SON Son : la musique du projet joue en boucle ; le pad « 하이햇 » sonne.
+#14 LAYOUT CONTRAST « 하이햇 » 4.29:1 (needs 4.5:1, 14 sp)
+#14 > touche 70 946
+#14 DOIGT step_0 « 하이햇, 스텝 1 »
+#15 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 37e6843c92 | project=p-884c5e79 no tuto
+#15 SON Son : la musique du projet joue en boucle.
+#15 > touche 197 947
+#15 DOIGT step_2 « 하이햇, 스텝 3 »
+#16 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 8f5b8340da | project=p-884c5e79 no tuto
+#16 SON Son : la musique du projet joue en boucle.
+#16 > touche 325 947
+#16 DOIGT step_4 « 하이햇, 스텝 5 »
+#17 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 0cded44b0e | project=p-884c5e79 no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > touche 80 180
+#17 DOIGT part_header_pick « 파트: B »
+#18 ROUTE dialogue:part_header_menu | MODE simple | EMPREINTE b8f418c5f1 | project=p-884c5e79 no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 117 304
+#18 DOIGT part_pick_0 « A »
+#19 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 494e776f15 | project=p-884c5e79 no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > touche 54 1158
+#19 DOIGT tab_simple_Morceau « 내 곡 »
+#20 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7a3ac24044 | project=p-884c5e79 no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > glisse 200 860 200 400
+#20 DOIGT song_chords « 곡 코드 »
+#21 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 30824d800b | project=p-884c5e79 no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 LAYOUT OVERLAP « 파트를 탭해 길이를 정하세요. ▶는 거기서부터 곡을 재생해요. » over the touchable « 템포: 분당 120박 템포 바꾸기 » (58 x 4 dp)
+#21 LAYOUT OVERLAP « 파트를 탭해 길이를 정하세요. ▶는 거기서부터 곡을 재생해요. » over the touchable « 파트부터 재생 » (123 x 4 dp)
+#21 LAYOUT OVERLAP « 파트를 탭해 길이를 정하세요. ▶는 거기서부터 곡을 재생해요. » over the touchable « 곡 대신 파트를 루프 켜짐 » (69 x 4 dp)
+#21 LAYOUT OVERLAP « 파트를 탭해 길이를 정하세요. ▶는 거기서부터 곡을 재생해요. » over the touchable « 화면 이름표 » (7 x 4 dp)
+#21 > touche 510 568
+#21 DOIGT part_menu_1
+#21 DIALOGUE 0.3 s
+#22 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 74ac41e8e7 | project=p-884c5e79 no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 LAYOUT OVERLAP « 파트 2 · B » over the touchable « 패널 닫기 » (91 x 33 dp)
+#22 LAYOUT OVERLAP « 1마디 » over the touchable « 패널 닫기 » (35 x 21 dp)
+#22 LAYOUT OVERLAP « 닫기 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#22 LAYOUT OVERLAP « 변형 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#22 LAYOUT OVERLAP « 모든 파트 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#22 LAYOUT OVERLAP « 끝에 필인 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#22 LAYOUT OVERLAP « 뒤에 브레이크 · 4마디 » over the touchable « 패널 닫기 » (127 x 21 dp)
+#22 LAYOUT OVERLAP « 뒤에 브레이크 · 8마디 » over the touchable « 패널 닫기 » (126 x 21 dp)
+#22 LAYOUT OVERLAP « 앞에 빌드업 · 4마디 » over the touchable « 패널 닫기 » (114 x 21 dp)
+#22 LAYOUT OVERLAP « 앞에 빌드업 · 8마디 » over the touchable « 패널 닫기 » (113 x 21 dp)
+#22 LAYOUT OVERLAP « 페이드 인 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#22 LAYOUT OVERLAP « 페이드 아웃 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#22 LAYOUT OVERLAP « 끝 더하기 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#22 LAYOUT OVERLAP « 벌스 추가 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#22 LAYOUT OVERLAP « 에너지: 3 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#22 LAYOUT OVERLAP « 1 · 패드 » over the touchable « 패널 닫기 » (43 x 21 dp)
+#22 LAYOUT OVERLAP « 2 · + 베이스 » over the touchable « 패널 닫기 » (71 x 21 dp)
+#22 LAYOUT OVERLAP « 3 · + 드럼 » over the touchable « 패널 닫기 » (59 x 21 dp)
+#22 LAYOUT OVERLAP « 4 · 풀파워 » over the touchable « 패널 닫기 » (59 x 21 dp)
+#22 LAYOUT OVERLAP « 길이 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#22 LAYOUT OVERLAP « ×2 » over the touchable « 패널 닫기 » (18 x 20 dp)
+#22 LAYOUT OVERLAP « 마디 » over the touchable « 패널 닫기 » (23 x 19 dp)
+#22 LAYOUT OVERLAP « 확인 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#22 LAYOUT OVERLAP « 파트 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#22 LAYOUT OVERLAP « 이름 바꾸기 » over the touchable « 패널 닫기 » (67 x 21 dp)
+#22 LAYOUT OVERLAP « 위로 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#22 LAYOUT OVERLAP « 아래로 » over the touchable « 패널 닫기 » (38 x 21 dp)
+#22 LAYOUT OVERLAP « 복제 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#22 > touche 109 1217
+#22 DOIGT part_rename_1 « 이름 바꾸기 »
+#22 DIALOGUE 0.3 s
+#23 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 2e22187fba | project=p-884c5e79 no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 LAYOUT CONTRAST « 포스트 코러스 » 3.10:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 브리지 » 3.10:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 그루브 » 3.10:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 또는 다른 이름 » 3.82:1 (needs 4.5:1, 16 sp)
+#23 LAYOUT CONTRAST « 취소 » 1.77:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 확인 » 1.23:1 (needs 4.5:1, 14 sp)
+#23 > touche 447 466
+#23 DOIGT section_Refrain « 후렴 »
+#23 DIALOGUE 0.2 s
+#24 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 23e3d735bf | project=p-884c5e79 no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 > touche 508 933
+#24 DOIGT scene_name_ok « 확인 »
+#24 DIALOGUE 0.2 s
+#25 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 00fd2e66ec | project=p-884c5e79 no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 192 473
+#25 DOIGT part_open_0 « A · 파트 1 »
+#25 DIALOGUE 0.3 s
+#26 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 3723136192 | project=p-884c5e79 no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 LAYOUT OVERLAP « 파트 1 · A » over the touchable « 패널 닫기 » (88 x 33 dp)
+#26 > touche 109 1217
+#26 DOIGT part_rename_0 « 이름 바꾸기 »
+#26 DIALOGUE 0.2 s
+#27 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 596efb6be2 | project=p-884c5e79 no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 196 466
+#27 DOIGT section_Couplet « 벌스 »
+#27 DIALOGUE 0.2 s
+#28 ROUTE dialogue:section_Intro | MODE simple | EMPREINTE 4b245f6e1a | project=p-884c5e79 no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 508 933
+#28 DOIGT scene_name_ok « 확인 »
+#28 DIALOGUE 0.2 s
+#29 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 619470fb13 | project=p-884c5e79 no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > touche 124 702
+#29 DOIGT add_part_0 « + A · 벌스 »
+#30 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 92f4187099 | project=p-884c5e79 no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > touche 510 473
+#30 DOIGT part_menu_1
+#30 DIALOGUE 0.3 s
+#31 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 975e4a4b40 | project=p-884c5e79 no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 LAYOUT OVERLAP « 파트 2 · B · 후렴 » over the touchable « 패널 닫기 » (148 x 33 dp)
+#31 LAYOUT OVERLAP « 뒤에 넣기 » over the touchable « 패널 닫기 » (54 x 21 dp)
+#31 LAYOUT OVERLAP « 빼기 » over the touchable « 패널 닫기 » (25 x 21 dp)
+#31 LAYOUT OVERLAP « 재생 중인 것 » over the touchable « 패널 닫기 » (70 x 7 dp)
+#31 > touche 380 1118
+#31 DOIGT part_down_1 « 아래로 »
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:part_sheet | MODE simple | EMPREINTE 3a49277d91 | project=p-884c5e79 no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 LAYOUT OVERLAP « 파트 3 · B · 후렴 » over the touchable « 패널 닫기 » (148 x 33 dp)
+#32 > touche 520 113
+#32 DOIGT part_sheet_close « 닫기 »
+#32 DIALOGUE 0.2 s
+#33 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 20734040fc | project=p-884c5e79 no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 414 1158
+#33 DOIGT tab_simple_Mix « 믹스 »
+#34 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE b51d80b474 | project=p-884c5e79 no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 LAYOUT CONTRAST « Acid 303 » 4.41:1 (needs 4.5:1, 13 sp)
+#34 > glisse 84 551 84 610
+#34 DOIGT mix_fader_0 « 드럼 볼륨 »
+#35 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE fe7fea75e8 | project=p-884c5e79 no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 352 192
+#35 DOIGT mix_loop « ■ 정지 »
+#36 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3c8085181c | project=p-884c5e79 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 352 192
+#36 DOIGT mix_loop « ▶ 파트 반복 »
+#37 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f3f4c17162 | project=p-884c5e79 no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 230 114
+#37 DOIGT top_position « 벌스 »
+#38 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE a8ebdb7947 | project=p-884c5e79 no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 259 454
+#38 DOIGT play_from_2 « 3 · 후렴 »
+#39 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE da91e6b2c1 | project=p-884c5e79 no tuto
+#39 SON Son : le morceau joue (partie « B »).
+#39 > touche 352 192
+#39 DOIGT mix_loop « ▶ 파트 반복 »
+#40 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 1b198c3833 | project=p-884c5e79 no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > glisse 84 606 84 565
+#40 DOIGT mix_fader_0 « 드럼 볼륨 »
+#41 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 3858a26c64 | project=p-884c5e79 no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 174 1158
+#41 DOIGT tab_simple_Rythme « 리듬 »
+#42 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE db202daa04 | project=p-884c5e79 no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 453 947
+#42 DOIGT step_6 « 하이햇, 스텝 7 »
+#43 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 075ca58db7 | project=p-884c5e79 no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > glisse 300 862 300 500
+#43 DOIGT rien
+#44 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 503d73df50 | project=p-884c5e79 no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 LAYOUT CONTRAST « ⇠ » 4.27:1 (needs 4.5:1, 14 sp)
+#44 LAYOUT CONTRAST « ⇢ » 4.42:1 (needs 4.5:1, 14 sp)
+#44 > touche 83 833
+#44 DOIGT clear_pad « 지우기 »
+#45 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE b48f8c2c4e | project=p-884c5e79 no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 54 1055
+#45 DOIGT thumb_undo « 실행 취소 »
+#46 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE e9a42e1d58 | project=p-884c5e79 no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 209 761
+#46 DOIGT fill_2 « 1/2 »
+#47 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 539f035390 | project=p-884c5e79 no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 54 1158
+#47 DOIGT tab_simple_Morceau « 내 곡 »
+#48 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8387d3e2b8 | project=p-884c5e79 no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 431 824
+#48 DOIGT add_part_new_empty « + 빈 새 파트 »
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE f40015d0f8 | project=p-884c5e79 no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT OVERLAP « 4마디 · 0:08 » over the touchable « 템포: 분당 120박 템포 바꾸기 » (58 x 4 dp)
+#49 LAYOUT OVERLAP « 4마디 · 0:08 » over the touchable « 파트부터 재생 » (15 x 4 dp)
+#49 > touche 72 1055
+#49 DOIGT thumb_undo « 실행 취소 »
+#50 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bc583c27f6 | project=p-884c5e79 no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 180 1055
+#50 DOIGT thumb_redo « 다시 실행 »
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE d04109cb99 | project=p-884c5e79 no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 72 1055
+#51 DOIGT thumb_undo « 실행 취소 »
+#52 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE bc583c27f6 | project=p-884c5e79 no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 78 441
+#52 DOIGT song_section_play_0
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 82b490cd20 | project=p-884c5e79 no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 > attends 2
+#54 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE aaa239dfe5 | project=p-884c5e79 no tuto
+#54 SON Son : le morceau joue (partie « A »).
+#54 LAYOUT OVERLAP « 구성: 벌스 ×2 → 후렴 » over the touchable « 템포: 분당 120박 템포 바꾸기 » (58 x 4 dp)
+#54 LAYOUT OVERLAP « 구성: 벌스 ×2 → 후렴 » over the touchable « 파트부터 재생 » (61 x 4 dp)
+#54 > touche 294 990
+#54 DOIGT guide_bar « 가이드 »
+#55 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 2f055eb02a | project=p-884c5e79 no tuto
+#55 SON Son : le morceau joue (partie « B »).
+#55 LAYOUT CONTRAST « 시작하기 » 4.30:1 (needs 4.5:1, 12 sp)
+#55 LAYOUT CONTRAST « ↗ » 1.39:1 (needs 4.5:1, 14 sp)
+#55 LAYOUT CONTRAST « 건반으로 베이스 연주 » 1.54:1 (needs 4.5:1, 14 sp)
+#55 > glisse 294 900 294 600
+#55 DOIGT rien
+#56 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0ff7e2f3de | project=p-884c5e79 no tuto
+#56 SON Son : rien ne joue.
+#56 LAYOUT CONTRAST « ↗ » 3.60:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « 건반으로 베이스 연주 » 3.97:1 (needs 4.5:1, 14 sp)
+#56 > glisse 294 900 294 540
+#56 DOIGT guide_learn « 더 알아보기 »
+#57 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE e5968f1d5d | project=p-884c5e79 no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT CONTRAST « 나중에 » 2.17:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « 건너뛰기 » 2.23:1 (needs 4.5:1, 14 sp)
+#57 LAYOUT CONTRAST « 더 알아보기 » 2.19:1 (needs 4.5:1, 14 sp)
+#57 > touche 294 952
+#57 DOIGT guide_stage_4 « 0/3 »
+#58 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 89866da5e7 | project=p-884c5e79 no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 294 900 294 580
+#58 DOIGT guide_stage_1 « ✓ »
+#59 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 592b013e95 | project=p-884c5e79 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 294 597
+#59 DOIGT guide_stage_1 « ✓ »
+#60 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 3afd36113d | project=p-884c5e79 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 294 546
+#60 DOIGT guide_stage_-1 « 3/5 »
+#61 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 0bfc8078ac | project=p-884c5e79 no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 294 801
+#61 DOIGT guide_item_start.parts « ✓ »
+#62 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a63f3b95e6 | project=p-884c5e79 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#62 LAYOUT CONTRAST « 파트 보기 » 3.95:1 (needs 4.5:1, 14 sp)
+#62 > fin
+#62 BENCH-VERDICT ok where=seat.fin
+#62 FIN : fin

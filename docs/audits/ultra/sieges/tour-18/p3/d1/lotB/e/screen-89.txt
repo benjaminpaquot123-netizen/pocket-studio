@@ -1,0 +1,55 @@
+Écran 89 (588x1278)
+icône (dossier ouvert) ✓ « Afro House 2 Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ■ « dieser Teil » @ 540,42
+bouton « 122  BPM » @ 73,114
+icône (flèches en boucle) « Drop im Loop Takt 3/8 » ▾ @ 253,114
+bouton (flèches en boucle) « Loop » [allumé, état « an »] @ 440,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Drums » [coupé] @ 84,162
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 57,220
+bouton (casque) [état « aus »] @ 111,220
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 84,298] @ 84,357
+texte « Bass » [coupé] @ 204,162
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,220
+bouton (casque) [état « aus »] @ 231,220
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 204,298] @ 204,357
+texte « Pad » [coupé] @ 324,162
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,220
+bouton (casque) [état « aus »] @ 351,220
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 324,298] @ 324,357
+texte « Lead » [coupé] @ 444,162
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 417,220
+bouton (casque) [état « aus »] @ 471,220
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 444,298] @ 444,357
+texte « Sub » [coupé] @ 517,162
+bouton (haut-parleur et ondes) [coupé, allumé, état « an »] @ 517,220
+bouton › @ 546,387
+bouton (boussole) « Guide  · Die Kick: Sound, Pattern, wo sie spielt 37 % » ⌄ [état « offen »] @ 294,492
+texte « KAPITEL 6 · PEGEL UND MASTER » @ 294,570
+texte « In Mono verschwindet nichts » @ 272,615
+texte « Eine Party-Box, ein Handy, ein Radio falten das Stereobild oft zu einem einzigen Sound: Ein zu breiter oder phasenverdrehter Sound verschwindet dort. » @ 294,708
+texte « → » @ 61,804
+texte « Du bist dran: Tippe auf „In Mono hören“. » @ 313,819
+bouton ▶ @ 78,906
+bouton « In Mono hören » @ 334,906
+texte « Der Drop in Stereo, dann auf Mono gefaltet: Was verschwindet, ist zu hören. » [coupé] @ 334,957
+texte « ↓ Weiter unten » @ 146,996
+texte « ↓ Zur Auswahl » @ 441,996
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 122 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

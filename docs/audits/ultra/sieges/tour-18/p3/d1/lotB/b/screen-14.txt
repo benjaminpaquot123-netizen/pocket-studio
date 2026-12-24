@@ -1,0 +1,60 @@
+Écran 14 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 636,42
+bouton « محترف » @ 339,42
+icône ↶ @ 261,42
+icône ↷ [désactivé] @ 189,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 827,126
+icône « A المازورة 1/20 » ▾ @ 672,126
+bouton (flèches en boucle) « تكرار » [état « متوقف »] @ 141,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » @ 835,207
+onglet « الغناء الميكروفون » @ 708,207
+onglet « Ma chanson préférée أغنية » [sélectionné] @ 515,207
+bouton « سينث » @ 340,207
+bouton « Reste 1 » @ 227,207
+bouton + «  المسار » [coupé] @ 90,207
+image → @ 10,208
+onglet « المسارات الصوتية » @ 793,282
+onglet « ريمكس » [sélectionné] @ 630,282
+onglet « الموالِف » @ 495,282
+onglet « توليد » @ 360,282
+titre « الأغنية: Ma chanson préférée » @ 717,379
+bouton ▶ «  تشغيل » @ 215,396
+texte « المؤثرات » @ 88,396
+texte « 0:00 / 0:40 · البداية » @ 765,414
+texte « المقام: أغنيتك في لا الصغير، والأغنية المستوردة في لا الصغير » @ 647,460
+texte « الغناء » @ 502,516
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 135,516
+bouton (casque) [état « متوقف »] @ 69,516
+texte « الطبول » @ 502,576
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 135,576
+bouton (casque) [état « متوقف »] @ 69,576
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 135,636
+bouton (casque) [état « متوقف »] @ 69,636
+texte « باص » @ 502,636
+texte « الباقي » @ 502,696
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 135,696
+bouton (casque) [état « متوقف »] @ 69,696
+bouton (barres de son) «  افتح لوحة المسارات » @ 450,771
+texte « تدخل الأغنية في المازورة 1، في بداية «A». » @ 691,837
+texte « اسحب الأغنية فوق مقطوعتك، أو ضعها في بداية: » @ 687,979
+bouton + «  اختر أغنية » @ 450,1043
+bouton ✂ «  قطّع الأغنية » @ 450,1130
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1217
+icône (dossier ouvert) « الأغاني » @ 852,1291
+icône ↶ « تراجع » @ 701,1291
+icône ↷ « إعادة » [désactivé] @ 556,1291
+bouton ▶ « الأغنية » @ 411,1291
+texte « 120 السرعة » @ 260,1291
+icône (trois points reliés) « مشاركة » @ 109,1291
+onglet (ligne brisée et points) « البنية » @ 814,1389
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1389
+onglet (curseurs) « المكس » @ 449,1389
+onglet (neuf points) « المباشر » @ 267,1389
+onglet ⋮ « المزيد » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

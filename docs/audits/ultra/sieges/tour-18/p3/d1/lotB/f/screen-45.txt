@@ -1,0 +1,68 @@
+Écran 45 (588x1278)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 186,42
+texte « 간단 » @ 399,42
+icône ● @ 471,42
+bouton ■ « 이 파트 » @ 543,42
+bouton « 120  템포 » @ 69,114
+icône (flèches en boucle) « 후렴 루프 중 1/1마디 » ▾ @ 230,114
+bouton (flèches en boucle) « 루프 » [allumé, état « 켜짐 »] @ 446,114
+bouton « ? » @ 543,114
+icône (flèches en boucle) « 파트: B · 후렴 » ▾ @ 108,180
+texte « 루프 중 (⟳ 루프). ▶를 누르면 이 파트만 재생해요. » @ 215,224
+bouton « 심벌 » [coupé] @ 84,255
+bouton « 셰이커 » [coupé] @ 224,255
+bouton « 콩가 » [coupé] @ 364,255
+bouton « 잽 » [coupé] @ 504,255
+bouton « 킷: 클래식 » ▾ @ 100,308
+texte « 패드는 소리를 내고, 칸은 히트를 저장해요. 길게 누르기: 사운드 바꾸기. » @ 382,308
+bouton (horloge et flèche) «  방금 연주한 것 저장 » @ 459,398
+bouton ● «  내 패드 녹음 » @ 128,399
+icône (chronomètre) «  1 » @ 293,399
+titre « 스텝: 하이햇 · 후렴 » @ 169,512
+bouton « ? » @ 275,512
+bouton « 모든 패드 » @ 480,513
+bouton « 1 » [état « 비어 있음 »] @ 70,596
+bouton [état « 비어 있음 »] @ 133,596
+bouton [état « 비어 있음 »] @ 197,597
+bouton [état « 비어 있음 »] @ 261,597
+bouton « 2 » [état « 비어 있음 »] @ 325,597
+bouton [état « 비어 있음 »] @ 389,597
+bouton [état « 비어 있음 »] @ 453,597
+bouton [état « 비어 있음 »] @ 517,597
+bouton « 3 » [état « 비어 있음 »] @ 70,675
+bouton [état « 비어 있음 »] @ 133,675
+bouton [état « 비어 있음 »] @ 197,676
+bouton [état « 비어 있음 »] @ 261,676
+bouton « 4 » [état « 비어 있음 »] @ 325,676
+bouton [état « 비어 있음 »] @ 389,676
+bouton [état « 비어 있음 »] @ 453,676
+bouton [état « 비어 있음 »] @ 517,676
+texte « 전체 » @ 134,761
+texte « 1/2 » @ 209,761
+texte « 1/4 » @ 284,761
+texte « ⇠ » [désactivé] @ 424,761
+texte « ⇢ » [désactivé] @ 499,761
+texte « 채우기 » @ 68,761
+texte « 시프트 » @ 358,761
+texte « 지우기 » [désactivé] @ 83,833
+texte « 칸을 탭하면 히트가 들어가고, 손가락을 밀면 여러 개를 그려요. 히트를 길게 누르면: 세기와 롤 (×2~×8). » @ 294,908
+texte « 길이 » @ 61,984
+bouton « 1마디 » [sélectionné] @ 137,984
+bouton « 2 » @ 231,984
+bouton « 3 » @ 312,984
+bouton « 4 » @ 393,984
+icône ↶ « 실행 취소 » @ 54,1062
+image ↷ @ 144,1050
+bouton ▶ « 곡 » @ 234,1062
+texte « 120 템포 » @ 331,1062
+icône ⋮ « 더보기 » @ 427,1062
+icône (boussole) « 가이드 23 % » [état « 접힘 »] @ 525,1062
+onglet (lignes et note) « 내 곡 » @ 54,1158
+onglet (quatre carrés) « 리듬 » [sélectionné] @ 174,1158
+onglet (touches de piano) « 건반 » @ 294,1158
+onglet (curseurs) « 믹스 » @ 414,1158
+onglet (trois points reliés) « 공유 » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  메모 » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « 피드백 모드 » @ 162,1248

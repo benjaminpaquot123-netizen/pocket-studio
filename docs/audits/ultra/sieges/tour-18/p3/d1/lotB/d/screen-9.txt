@@ -1,0 +1,73 @@
+Écran 9 (1035x1243)
+icône ← @ 42,42
+bouton ■ @ 240,43
+icône − @ 478,43
+texte « 124 BPM » @ 551,43
+icône + @ 625,43
+texte « ♪ Bucles » @ 881,42
+texte « REC » @ 987,43
+titre « Bloques » @ 141,42
+bouton « ? » @ 990,123
+bouton « Lanzar en 1 compás » @ 165,207
+icône − @ 812,207
+icône + @ 903,207
+texte « Casillas » @ 722,207
+texte « 8 » @ 857,207
+bouton « ? » @ 340,207
+texte « Batería » @ 231,278
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 231,333
+texte « Acid 303 » @ 420,278
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 420,333
+texte « Sinte » @ 609,278
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 609,333
+bouton « ? » @ 72,312
+bouton « A » @ 72,413
+dessin @ 231,413
+dessin « Acid 303 · A · vacío » @ 420,413
+dessin @ 609,413
+bouton « B » @ 72,487
+dessin @ 231,487
+dessin « Acid 303 · B · vacío » @ 420,487
+dessin @ 609,487
+bouton « C » @ 72,561
+dessin @ 231,561
+dessin « Acid 303 · C · vacío » @ 420,561
+dessin @ 609,561
+bouton « D » @ 72,635
+dessin @ 231,635
+dessin « Acid 303 · D · vacío » @ 420,635
+dessin @ 609,635
+bouton « E » @ 72,709
+dessin @ 231,709
+dessin « Acid 303 · E · vacío » @ 420,709
+dessin @ 609,709
+bouton « F » @ 72,783
+dessin @ 231,783
+dessin « Acid 303 · F · vacío » @ 420,783
+dessin @ 609,783
+bouton « G » @ 72,857
+dessin @ 231,857
+dessin « Acid 303 · G · vacío » @ 420,857
+dessin @ 609,857
+bouton « H » @ 72,931
+dessin @ 231,931
+dessin « Acid 303 · H · vacío » @ 420,931
+dessin @ 609,931
+bouton « ■ Todo » @ 72,1009
+bouton « ■ » @ 231,1009
+bouton « ■ » @ 420,1009
+bouton « ■ » @ 609,1009
+icône (quatre coins) @ 993,204
+texte « Pads » @ 993,285
+texte « Efectos » @ 993,366
+texte « Notas » @ 993,447
+texte « Acid 303 » @ 993,528
+onglet (ligne brisée et points) « Estructura » @ 99,1123
+onglet (touches de piano) « Sonidos » @ 309,1123
+onglet (curseurs) « Mix » @ 518,1123
+onglet (neuf points) « Live » [sélectionné] @ 727,1123
+onglet ⋮ « Más » @ 936,1123
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

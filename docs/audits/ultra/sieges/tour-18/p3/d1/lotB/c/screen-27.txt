@@ -1,0 +1,85 @@
+Écran 27 (1920x1200)
+icône (dossier ouvert) ✓ « Beat pertamaku Tersimpan » @ 701,42
+texte « Pro » @ 1429,42
+icône ↶ @ 1501,42
+icône ↷ [désactivé] @ 1573,42
+icône ● @ 1645,42
+bouton ▶ « bagian ini » @ 1718,42
+bouton ▶ « lagu » @ 1803,42
+icône (trois points reliés) @ 1875,42
+bouton « 120  BPM » @ 73,114
+icône « G birama 49/56 » ▾ @ 238,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 1772,114
+bouton « ? » @ 1875,114
+onglet (ligne brisée et points) « Struktur » [sélectionné] @ 60,193
+onglet (touches de piano) « Suara » @ 60,280
+onglet (curseurs) « Mix » @ 60,367
+onglet (neuf points) « Live » @ 60,454
+onglet ⋮ « Lainnya » @ 60,541
+onglet « Timeline » @ 211,186
+onglet « Bagian » [sélectionné] @ 336,186
+icône ▶ [coupé] @ 198,243
+texte « F · Bagian 6 8 birama » [coupé] @ 472,243
+icône − [désactivé, coupé] @ 747,237
+texte « × 1 » @ 813,229
+icône + [coupé] @ 879,237
+icône ⋮ [coupé] @ 951,237
+icône ▶ @ 198,325
+texte « G · Bagian 7 8 birama » @ 472,325
+icône − [désactivé] @ 747,325
+icône + @ 879,325
+icône ⋮ @ 951,325
+texte « × 1 » @ 813,325
+texte « Tambah: » @ 205,394
+bouton « + A » @ 216,457
+bouton « + B » @ 332,457
+bouton « + C » @ 449,457
+bouton « + D » @ 566,457
+bouton « + E » @ 682,457
+bouton « + F » @ 796,457
+bouton « + G » @ 912,457
+bouton « + Bagian baru (salinan G) » @ 328,538
+bouton « + Bagian baru kosong » @ 652,538
+texte « − / + : ulangan. Abu: durasi tetap (saran atau Live) atau 1 kali. » @ 440,599
+bouton (barres de son) «   Yang main di lagu » @ 574,661
+titre « PENGATURAN LAGU » @ 574,727
+bouton « berhenti » [sélectionné] @ 322,793
+bouton « mulai ulang » @ 483,793
+texte « Di akhir: » @ 202,793
+texte « Selama diputar: » @ 239,877
+bouton « ikuti lagu » [sélectionné] @ 401,877
+bouton « tetap di bagianku » @ 595,877
+texte « Layar menampilkan bagian yang sedang main. » @ 375,938
+texte « Ketukan per birama: » @ 262,986
+bouton « ? » @ 383,985
+bouton « 2/4 » [coupé] @ 204,1049
+bouton « 3/4 » [coupé] @ 298,1049
+bouton « 4/4 » [coupé, sélectionné] @ 393,1049
+bouton « 5/4 » [coupé] @ 487,1049
+bouton « 6/4 » [coupé] @ 581,1049
+bouton « 7/4 » [coupé] @ 675,1049
+titre « BLOK » @ 1125,279
+bouton « ? » @ 1176,279
+texte « Satu blok = drum, acid, dan not dari satu bagian. Bagian-bagian lagu terbuat dari blok. Sentuh untuk mengedit, tahan dan geser untuk memindahkannya. » @ 1465,340
+bouton « 8 » [sélectionné] @ 1206,415
+bouton « 16 » @ 1287,415
+bouton « 24 » @ 1370,415
+texte « Tampilkan: » @ 1107,415
+bouton « A 8 birama » @ 1152,526
+bouton « B 8 birama » @ 1361,526
+bouton « C 8 birama » @ 1570,526
+bouton « D 8 birama » @ 1779,526
+bouton « E 8 birama » @ 1152,664
+bouton « F 8 birama » @ 1361,664
+bouton « G 8 birama » @ 1570,664
+bouton « H kosong » @ 1779,664
+texte « Bagian G: salinan bagian F. Ubah untuk membuat variasi, atau “Kosongkan”. » @ 1428,754
+bouton (crayon) « Beri nama » @ 1152,820
+bouton + « Baru » @ 1361,820
+bouton (deux feuilles) « Duplikat » @ 1570,820
+bouton (poubelle et traits) « Kosongkan » @ 1779,820
+bouton (boussole) « Panduan  · Gaya, tempo, dan kunci nada 43 % » ⌃ [état « diciutkan »] @ 960,1104
+texte « ●  REC » @ 1692,1170
+texte « ✎  Catat » @ 1788,1170
+texte « ⋯ » @ 1872,1170
+texte « Mode masukan » @ 828,1170

@@ -1,0 +1,46 @@
+Écran 92 (588x1278)
+icône (dossier ouvert) ✓ « Mein erster Beat Gespeichert » @ 183,42
+texte « Pro » @ 393,42
+icône ● @ 465,42
+bouton ▶ « dieser Teil » @ 540,42
+bouton « 120  BPM » @ 73,114
+bouton « ? » @ 543,114
+image (courbe) @ 0,0
+texte « Drums » [coupé] @ 84,179
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 57,253
+bouton (casque) [état « aus »] @ 111,253
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 84,324] @ 84,374
+texte « Acid 303 » [coupé] @ 204,179
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 177,253
+bouton (casque) [état « aus »] @ 231,253
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 204,324] @ 204,374
+texte « Sprechender Bass » [coupé] @ 324,179
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 297,253
+bouton (casque) [état « aus »] @ 351,253
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 324,324] @ 324,374
+bouton (boussole) « Guide  · Füg eine Melodie hinzu 23 % » ⌄ [état « offen »] @ 294,492
+texte « EINSTIEG » @ 294,570
+texte « Füg eine Melodie hinzu » @ 227,615
+texte « Spiel ein paar Noten auf der Tastatur einer Spur: Sie bleibt in der Tonleiter. » @ 294,678
+texte « → » @ 61,744
+texte « Du bist dran: Tippe auf „Tastatur öffnen“. » @ 313,759
+bouton « ↗ Tastatur öffnen » @ 294,843
+texte « SEITE DER EINSTELLUNG ÖFFNEN » @ 209,912
+texte « ↗ Noten schreiben » [coupé] @ 294,951
+texte « ↓ Weiter unten » @ 146,996
+texte « ↓ Zur Auswahl » @ 441,996
+icône (dossier ouvert) « Songs » @ 48,1062
+icône ↶ « Rückgängig » @ 147,1062
+icône ↷ « Wiederholen » [désactivé] @ 246,1062
+bouton ▶ « der Song » @ 342,1062
+texte « 120 Tempo » @ 438,1062
+icône (trois points reliés) « Teilen » @ 534,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » [sélectionné] @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

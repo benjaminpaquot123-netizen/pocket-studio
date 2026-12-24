@@ -1,0 +1,76 @@
+Écran 54 (588x1278)
+icône ← @ 42,49
+titre « Bausteine » @ 137,13
+bouton ▶ @ 123,62
+icône − @ 210,62
+texte « 120 BPM » @ 282,62
+icône + @ 354,62
+texte « ■ Gestoppt » @ 447,62
+texte « REC » @ 540,62
+bouton « ? » @ 543,128
+bouton « Starten bei 1 Takt » @ 118,203
+icône − @ 452,203
+icône + @ 540,203
+texte « Felder » @ 383,203
+texte « 8 » @ 496,203
+bouton « ? » @ 245,203
+texte « Drums » @ 174,267
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 174,303
+texte « Acid 303 » @ 336,267
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 336,303
+texte « Synth » @ 498,267
+bouton (haut-parleur et ondes) [allumé, état « an »] @ 498,303
+bouton « ? » @ 51,287
+bouton « A » @ 51,357
+dessin @ 174,357
+dessin « Acid 303 · A · bereit » @ 336,357
+dessin @ 498,357
+bouton « B » @ 51,408
+dessin @ 174,408
+dessin « Acid 303 · B · leer » @ 336,408
+dessin @ 498,408
+bouton « C » @ 51,459
+dessin @ 174,459
+dessin « Acid 303 · C · leer » @ 336,459
+dessin @ 498,459
+bouton « D » @ 51,510
+dessin @ 174,510
+dessin « Acid 303 · D · leer » @ 336,510
+dessin @ 498,510
+bouton « E » [coupé] @ 51,553
+dessin [coupé] @ 174,553
+dessin « Acid 303 · E · leer » [coupé] @ 336,553
+dessin [coupé] @ 498,553
+bouton « ■ Alles » @ 51,606
+bouton « ■ » @ 174,606
+bouton « ■ » @ 336,606
+bouton « ■ » @ 498,606
+texte « Bausteine » @ 66,693
+texte « Pads » @ 146,693
+texte « Effekte » @ 217,693
+bouton « Noten » [sélectionné] @ 292,693
+texte « Acid 303 » @ 371,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+bouton « Synth » [sélectionné] @ 69,774
+bouton « Tonleiter » [sélectionné] @ 85,858
+bouton « Tastatur » @ 231,858
+icône − @ 418,858
+icône + @ 537,858
+texte « C4 » @ 477,858
+texte « Spiel live. Mit ● kommen deine Noten in den Take. » @ 246,919
+bouton « A 1 » @ 59,1017
+bouton « C 2 » @ 153,1017
+bouton « D 3 » @ 247,1017
+bouton « E 4 » @ 341,1017
+bouton « G 5 » @ 435,1017
+bouton « A 6 » @ 529,1017
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Sounds » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « Mehr » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Notieren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedback-Modus » @ 162,1248

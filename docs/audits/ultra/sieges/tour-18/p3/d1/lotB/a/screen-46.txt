@@ -1,0 +1,7 @@
+Écran 46 (588x1278)
+texte « Was spielt » @ 141,451
+texte « Alles, was auf den Sound wirkt: Effekte, Sends, bewegte Kurven. „Bearbeiten“ bringt dich dahin, wo man es einstellt. » @ 294,539
+bouton « Ganzer Song » [sélectionné] @ 142,631
+bouton « A » @ 278,631
+texte « Hier wirkt nichts auf den Sound: kein Effekt, kein Send, nichts bewegt sich. » @ 294,712
+texte « Schließen » @ 466,814

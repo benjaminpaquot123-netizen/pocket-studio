@@ -1,0 +1,70 @@
+Écran 2 (1035x1243)
+icône ← @ 51,47
+bouton ▶ @ 681,47
+icône − @ 759,47
+texte « 124 BPM » @ 826,46
+icône + @ 894,47
+texte « REC » @ 975,47
+texte « Pad Live » @ 342,47
+bouton « ? » @ 622,46
+onglet « A » [sélectionné] @ 57,138
+onglet « B » @ 126,138
+onglet « C » @ 195,138
+onglet « D » @ 264,138
+bouton (notes sur une pile) « Pack… » ▾ [désactivé] @ 426,138
+bouton ★ «  Reto » @ 937,138
+bouton « ? » @ 823,138
+bouton @ 204,258
+texte « + » @ 204,258
+bouton @ 396,258
+texte « + » @ 396,258
+bouton @ 588,258
+texte « + » @ 588,258
+bouton @ 780,258
+texte « + » @ 780,258
+bouton @ 204,403
+texte « + » @ 204,403
+bouton @ 396,403
+texte « + » @ 396,403
+bouton @ 588,403
+texte « + » @ 588,403
+bouton @ 780,403
+texte « + » @ 780,403
+bouton @ 204,548
+texte « + » @ 204,548
+bouton @ 396,548
+texte « + » @ 396,548
+bouton @ 588,548
+texte « + » @ 588,548
+bouton @ 780,548
+texte « + » @ 780,548
+bouton @ 204,693
+texte « + » @ 204,693
+bouton @ 396,693
+texte « + » @ 396,693
+bouton @ 588,693
+texte « + » @ 588,693
+bouton @ 780,693
+texte « + » @ 780,693
+texte « Preparando los pads listos para tocar… » @ 279,824
+bouton « ? » @ 220,882
+texte « EFECTOS LIVE » @ 108,883
+texte « Pulsa y mantén » @ 922,883
+bouton @ 180,965
+texte « Filtro » @ 180,949
+texte « grave ↔ agudo » @ 180,986
+bouton @ 517,965
+texte « Eco » @ 517,949
+texte « a la salida » @ 517,986
+bouton @ 854,965
+texte « Redoble » @ 854,949
+texte « 1/16 » @ 854,986
+texte « ● REC: tu actuación, en Canción · Abajo: tu bucle, en un pad o en un bloque » @ 517,1047
+bouton ■ « Detener todo » @ 66,1122
+bouton « Grabar lo que toco » @ 458,1113
+bouton ⋯ « Más » @ 938,1113
+bouton « ? » @ 825,1122
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

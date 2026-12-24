@@ -1,0 +1,56 @@
+Écran 15 (900x1509)
+icône (dossier ouvert) ✓ « Ma chanson préférée تم الحفظ » @ 636,42
+bouton « محترف » @ 339,42
+icône ↶ @ 261,42
+icône ↷ [désactivé] @ 189,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 120  BPM » @ 827,126
+icône « A المازورة 1/20 » ▾ @ 672,126
+bouton (flèches en boucle) « تكرار » [état « متوقف »] @ 141,126
+bouton « ? » @ 45,126
+onglet « الطبول 16 باد » @ 835,207
+onglet « الغناء الميكروفون » @ 708,207
+onglet « Ma chanson préférée أغنية » [sélectionné] @ 515,207
+bouton « سينث » @ 340,207
+bouton « Reste 1 » @ 227,207
+bouton + «  المسار » [coupé] @ 90,207
+image → @ 10,208
+onglet « المسارات الصوتية » @ 793,282
+onglet « ريمكس » [sélectionné] @ 630,282
+onglet « الموالِف » @ 495,282
+onglet « توليد » @ 360,282
+texte « تدخل الأغنية في المازورة 1، في بداية «A». » [coupé] @ 691,332
+texte « اسحب الأغنية فوق مقطوعتك، أو ضعها في بداية: » @ 687,471
+bouton « البداية » [sélectionné] @ 808,536
+icône − [désactivé] @ 150,620
+icône + @ 78,620
+texte « مازورة واحدة أبكر أو لاحقًا » @ 522,620
+icône − [désactivé] @ 150,704
+icône + @ 78,704
+texte « ابدأ من المازورة 1 من الأغنية » @ 522,704
+texte « إلى الباد: » @ 827,788
+bouton « مازورة واحدة » [sélectionné] @ 709,788
+bouton « مازورتان » @ 563,788
+bouton « 4 مازورات » @ 429,788
+texte « → Pad » @ 210,872
+texte « → Live » @ 94,872
+texte « الغناء » @ 552,872
+bouton + «  اختر أغنية » @ 450,1043
+bouton ✂ «  قطّع الأغنية » @ 450,1130
+bouton (boussole) « المرشد  · ضع إيقاعًا 5 % » ⌃ [état « مطويّ »] @ 450,1217
+icône (dossier ouvert) « الأغاني » @ 852,1291
+icône ↶ « تراجع » @ 701,1291
+icône ↷ « إعادة » [désactivé] @ 556,1291
+bouton ▶ « الأغنية » @ 411,1291
+texte « 120 السرعة » @ 260,1291
+icône (trois points reliés) « مشاركة » @ 109,1291
+onglet (ligne brisée et points) « البنية » @ 814,1389
+onglet (touches de piano) « الأصوات » [sélectionné] @ 631,1389
+onglet (curseurs) « المكس » @ 449,1389
+onglet (neuf points) « المباشر » @ 267,1389
+onglet ⋮ « المزيد » @ 85,1389
+texte « ●  REC » @ 228,1479
+texte « ✎  دوّن » @ 132,1479
+texte « ⋯ » @ 48,1479
+texte « وضع الملاحظات » @ 582,1479

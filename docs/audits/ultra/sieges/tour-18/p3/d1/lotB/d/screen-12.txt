@@ -1,0 +1,81 @@
+Écran 12 (1035x1243)
+icône ← @ 42,41
+bouton ■ @ 240,41
+icône − @ 478,41
+texte « 124 BPM » @ 551,41
+icône + @ 625,41
+texte « ♪ Bucles » @ 881,40
+texte « REC » @ 987,41
+titre « Bloques » @ 141,41
+bouton « Lanzar en 1 compás » @ 165,126
+bouton « ? » @ 340,126
+texte « Casillas » @ 806,126
+icône − @ 896,126
+icône + @ 987,126
+texte « 8 » @ 941,126
+texte « Batería » @ 228,190
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 228,226
+texte « Acid 303 » @ 414,190
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 414,226
+texte « Sinte » @ 600,190
+bouton (haut-parleur et ondes) [allumé, état « activado »] @ 600,226
+bouton « ? » @ 72,210
+bouton « A » @ 72,280
+dessin @ 228,280
+dessin « Acid 303 · A · vacío » @ 414,280
+dessin @ 600,280
+bouton « B » @ 72,331
+dessin @ 228,331
+dessin « Acid 303 · B · vacío » @ 414,331
+dessin @ 600,331
+bouton « C » @ 72,382
+dessin @ 228,382
+dessin « Acid 303 · C · vacío » @ 414,382
+dessin @ 600,382
+bouton « D » @ 72,433
+dessin @ 228,433
+dessin « Acid 303 · D · vacío » @ 414,433
+dessin @ 600,433
+bouton « E » @ 72,484
+dessin @ 228,484
+dessin « Acid 303 · E · vacío » @ 414,484
+dessin @ 600,484
+bouton « F » @ 72,535
+dessin @ 228,535
+dessin « Acid 303 · F · vacío » @ 414,535
+dessin @ 600,535
+bouton « G » [coupé] @ 72,579
+dessin [coupé] @ 228,579
+dessin « Acid 303 · G · vacío » [coupé] @ 414,579
+dessin [coupé] @ 600,579
+bouton « ■ Todo » @ 72,633
+bouton « ■ » @ 228,633
+bouton « ■ » @ 414,633
+bouton « ■ » @ 600,633
+texte « Bloques » @ 119,720
+texte « Pads » @ 295,720
+bouton « Efectos y 303 » [sélectionné] @ 533,720
+texte « Notas » @ 780,720
+icône (quatre coins rentrés) @ 909,720
+icône ⌄ @ 987,720
+bouton (flèche en rond) @ 51,801
+bouton (cadenas ouvert) [état « los efectos se detienen al levantar el dedo »] @ 135,801
+bouton (roue dentée) @ 219,801
+bouton « Filtro DJ » [sélectionné] @ 342,801
+bouton « Espacio » [coupé] @ 468,801
+bouton « Pulsar » [sélectionné] @ 66,879
+texte « Sostenido » @ 176,879
+texte « Repetir » @ 292,879
+texte « Dub » @ 378,879
+texte « Subida » @ 458,879
+texte « ↑ Resonancia » @ 108,937
+texte « Suelta: todo vuelve » @ 358,937
+dessin @ 262,1055
+texte « ← Pasa bajos » [coupé] @ 120,1165
+texte « Filtro » [coupé] @ 262,1165
+texte « Pasa altos → » [coupé] @ 404,1165
+texte « Aún no hay línea 303 en esta canción: escribe una en Sonidos › Acid 303, sonará aquí. » @ 772,844
+texte « ●  REC » @ 803,1213
+texte « ✎  Anotar » @ 901,1213
+texte « ⋯ » @ 987,1213
+texte « Modo comentarios » @ 383,1213

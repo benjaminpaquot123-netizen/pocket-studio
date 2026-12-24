@@ -1,5 +1,22 @@
-# C18T-44 : relecture neuve
-relu : 6e88408a6502de57903a41b34da9e28c6b5cc36f
+# Relecture neuve : lot C18T-44
+
+relu : 1fa9b289de760d765f37df314ee851b1a91a862b
+
+## Relecture à la porte du paquet 50
+
+- Lu : `1fa9b289de`, ses six fusions récentes (31, 69, 68, paquet `a63c85360b`, 60, 62), les douze fusions plus anciennes du lot, et le code propre au lot. Lecture seule, aucun test joué.
+- Six fusions récentes refaites : aucun conflit, résultat identique à la fusion propre. `padWithRoom` et `SOUNDS_LAND_MS` : une seule fois chacun. Aucun marqueur de conflit.
+- Dans les dix fichiers de code et de test existants du lot, rien n'a bougé depuis l'ancienne relecture ; le paquet n'y a rien changé, donc rien n'est défait.
+- Textes : catalogues valides, 91 zones une fois chacune, les cinq phrases du lot remplies dans les 14 langues. Une phrase du paquet n'est plus là (« Basse arrêtée : relance-la depuis la colonne Acide. »), retirée par un lot porté : plus aucun code ne l'emploie.
+- Code relu (rail, barre du bas, pastille du mode, pavé du tempo, carte du cours, nouveautés, version) : rien de bloquant ni de grave. Rien ne touche le thread audio ni les données.
+- Gêne : les réglages disent maintenant « v37.7 », mais l'annonce de mise à jour dit encore « Nouvelle version 0.… » (`AppRoot.kt:4782`). La mise à jour n'est pas en cause, seul l'affichage diffère. Le rapport le dit (V1-268 partiel).
+- À régler avant la CI : la branche porte le 31 et garde `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds`, que le rapport du 31 dit rouge. Il faut le 26 dans le même paquet, ou retirer ce test avec une ligne datée.
+- Détail : le rapport ne cite pas les six fusions récentes. Sa ligne « fichiers: » correspond aux commits propres du lot. Les têtes des 34, 51, 55 et 70 ont avancé depuis, en documents seulement.
+- Détail : en arabe, la première nouveauté dit « le Remix n'est plus muet », pas « ne joue plus les muets ».
+- Secrets, sons, liens symboliques : aucun vu.
+
+## Relecture d'avant l'absorption
+relu alors sur 6e88408a6502de57903a41b34da9e28c6b5cc36f
 
 ## Méthode
 Troisième passage du même relecteur, qui n'a pas écrit le code. Lus : les commits rouges et verts du lot, le code touché et ses appelants, les 14 catalogues, les tests `C18t44*`, la décision, le rapport, dix captures prises avant `4129de49e`, et les journaux des tests, de la garde transverse et du self-test.
@@ -49,5 +66,7 @@ Les fichiers touchés sont ceux de la liste du rapport. Ni secret, ni audio, ni 
 - A. **Mineur, prouvé par calcul**, de ce lot, ouvert. `TopBar.kt` (400 et 409) : la pastille est jugée avec 2 dp de plus que ce qui est dessiné. Entre 504 et 519 dp de rangée utile, « A · Couplet » peut devenir « A » et ↶ ↷ apparaître. Aucun bouton ne se perd. Dit dans le rapport.
 - B. **Mineur, prouvé par lecture**, trou de test, ouvert. `C18t44RailLangTest` joue sept noms sans « Structure » ni « Live », dans des cases de 51 dp ; les cases de 40 à 44 dp ne sont jouées qu'en français. Dit dans le rapport.
 - C. **Mineur, prouvé par calcul**, aspect, mécanisme ancien, ouvert. Police à 200 % : « Mix » est écrit plus gros que « Mon morceau » dans le même rail. Dit dans le rapport.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

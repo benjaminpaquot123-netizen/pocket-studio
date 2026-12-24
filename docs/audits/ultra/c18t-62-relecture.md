@@ -1,6 +1,6 @@
 # Relecture neuve du lot C18T-62
 
-relu : 73240790d1ccd6c4ee5712747700369e2994ccc2
+relu : 3937d8a79a1faa0cb6b14a805832946ebfb3eafa
 
 Relu : `git diff 934d1c36..73240790`, la fiche, les décisions, les appelants. Lecture seule : aucun test ni compilation lancé ; « rouge sans la correction » est déduit de la lecture.
 
@@ -27,5 +27,23 @@ Traductions : les 14 `c18t_62.json` relus, sens juste, noms des réglages confor
 ## Non vérifié
 - Aucun test joué, ni rouge ni vert ; rien écouté, aucun geste essayé sur un téléphone, aucune capture regardée.
 - Un vrai .zip vide sur Android : le test ne tourne que sur la JVM de bureau ; si `ZipFile` d'Android le refuse, il serait dit « pas un .zip lisible ».
+
+## Relecture neuve de la fusion de C18T-01 et C18T-10 (2026-12-24)
+
+Relu : tête 0c34af666e (lot 62), contre l'ancienne tête relue 73240790d1, eq/c18t-01 (2050821089) et eq/c18t-10 (8069dbc63a). Lecture seule.
+
+Constats
+- Fusion de 01 (de2467baeb, parents e3def371d7 et 2050821089), rejouée : 28 fichiers seulement diffèrent du résultat automatique, `c18t_01.json` et `c18t_62.json` dans les 14 langues. Conflit « rempli contre vide `{}` » : seuls les marqueurs et le `{}` ont été retirés, le côté rempli est gardé, aucune ligne perdue.
+- Fusion de 10 (0c34af666e), rejouée : arbre identique au résultat automatique.
+- Le code du lot est celui de l'ancienne tête relue, fichier par fichier. Hors fichiers du lot, la tête est celle de 10, sauf la relecture de 01, qui est la version de 01 : 01 et 10 sont entiers.
+- Catalogues, 14 langues : JSON tous valides, aucune clé perdue contre 01, 10 et l'ancienne tête, aucun fichier disparu, aucune zone remplie vidée. Aucune clé des zones `c18t_*` n'est en double avec une autre zone. Des doublons existent entre d'anciennes zones (139 à 165 par langue) ; je n'ai pas compté s'ils étaient aussi nombreux avant.
+- `I18n.kt` : `c18t_01` à `c18t_91` toutes déclarées, changement « Crash » en « Cymbale » de 01 gardé, fichier identique à 01 et 10.
+- Aucun fichier de code touché des deux côtés. Les fonctions et noms changés par 01 et 10 (guide, tuto, génération, noms par défaut) ne servent pas dans les changements du lot, tests compris ; les appels à `Waveform`, `PlaitsPanel`, `ZipPack` et `AloneTarget` restent cohérents.
+- Aucun marqueur de conflit, lien symbolique, audio, archive ni clé ajoutés ; recherche de motifs de secrets : rien.
+- Aucun défaut dû aux fusions trouvé. Les remarques mineures de l'ancienne relecture restent (KnobPages.kt:110-113, RhythmViewModel.kt:10810-10817, « Bulle » modifiée, second doigt sur l'onde) ; la fusion ne les change pas.
+
+Pas vérifié : aucune compilation, aucun test (Gradle ou moteur) joué, CI non regardée ; rien sur téléphone. Compatibilité jugée à la lecture : GenerateScreen, RecordBar, PadLiveScreen, GuidePanel et les écrans d'analyse vus surtout par leurs signatures. Traductions pas relues. Une valeur de traduction diffère entre 01 et 10 : c'est celle de 10 qui est gardée, je ne l'ai pas examinée.
+
+`relu` passe de 73240790d1 à 3937d8a79a (relecteur neuf sur 0c34af666e ; seul le rapport a changé ensuite, complété par PRÉPA-50).
 
 Verdict : 0 bloquant, 0 grave

@@ -142,6 +142,12 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
     /** Keys down that went to the 303 ([keysToAcid] when pressed): their release goes there too. Under held's lock. */
     private val acidOn = BooleanArray(128)
     @Volatile private var padLearning: Boolean = false
+    /** What each key or pad down (channel × 128 + note) was when pressed: [KEY], a pad of Pad Live, or [UP]. Under held's lock. */
+    private val downAs = IntArray(16 * 128) { UP }
+    /** Whether the keyboard left its wheels or its pedal away from rest: put back when it goes. */
+    @Volatile private var bent = false
+    @Volatile private var modulated = false
+    @Volatile private var pedalDown = false
 
     /** The project's key: when locked, keys out of the scale play the nearest note of it. */
     @Volatile var harmony: com.pocketstudio.model.Harmony = com.pocketstudio.model.Harmony()
@@ -269,6 +275,7 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
         port = null
         device = null
         releaseHeld()
+        restControls()
         padLearning = false
         _state.update { it.copy(connected = null, clockBpm = null, controller = null, learningPads = null) }
     }
@@ -285,9 +292,26 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
             acidOn.fill(false)
             playedAs.fill(-1)
             keysOn.fill(0)
+            for (i in downAs.indices) if (downAs[i] == KEY) downAs[i] = UP
             notes
         }
         ended.forEach { _commands.tryEmit(MidiCommand.Note(0, it, 0f, false)) }
+    }
+
+    /** The keyboard gone: its Pad Live pads let go, the pedal up, the wheels at rest (nobody is left to do it). */
+    private fun restControls() {
+        val padsUp = synchronized(held) { downAs.filter { it >= 0 }.also { downAs.fill(UP) } }
+        padsUp.forEach { _commands.tryEmit(MidiCommand.PadUp(it)) }
+        if (pedalDown) {
+            NativeEngine.liveExpression(NativeEngine.EXPR_SUSTAIN, 0f)
+            // The take being recorded holds its notes on the pedal too.
+            _commands.tryEmit(MidiCommand.Control(0, CC_SUSTAIN, 0))
+        }
+        if (bent) NativeEngine.liveExpression(NativeEngine.EXPR_BEND, 0f)
+        if (modulated) NativeEngine.liveExpression(NativeEngine.EXPR_MOD, 0f)
+        pedalDown = false
+        bent = false
+        modulated = false
     }
 
     /** « MiniLab 3 connecté — prêt à jouer »: a short toast once a controller is ready. */
@@ -460,6 +484,7 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
             )
             if (pad != null) {
                 if (!padsToDrums) {
+                    synchronized(held) { downAs[downIndex(channel, note)] = pad }
                     _commands.tryEmit(MidiCommand.Pad(pad, v))
                 } else {
                     if (NativeEngine.isAvailable && pad < NativeEngine.LANES) NativeEngine.liveTriggerPad(pad, v)
@@ -484,6 +509,7 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
                 val played = if (h.lock) h.snap(note).coerceIn(0, 127) else note
                 synchronized(held) {
                     if (note in playedAs.indices) playedAs[note] = played
+                    downAs[downIndex(channel, note)] = KEY
                     if (keysToAcid && note in acidOn.indices) {
                         // The app sounds it on the 303 (RhythmViewModel.midiNote): not on the synth.
                         acidOn[note] = true
@@ -499,10 +525,19 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
         }
 
         override fun noteOff(channel: Int, note: Int) {
-            if (padLearning) return
-            // Pad Live: a pad let go (a « tenir » pad stops); the drums ignore it.
-            val pad = pads.padOf(channel, note)
-            if (pad != null && !padsToDrums) {
+            val was = synchronized(held) {
+                val i = downIndex(channel, note)
+                downAs[i].also { downAs[i] = UP }
+            }
+            // Learning: what was pressed to be learnt played nothing; what was down before still has to end.
+            if (padLearning && was == UP) return
+            // Pad Live: a pad let go (a « tenir » pad stops); the drums ignore it. What it was when pressed wins: the pads may have been learnt since.
+            val pad = when (was) {
+                KEY -> null
+                UP -> pads.padOf(channel, note)
+                else -> was
+            }
+            if (pad != null && (was >= 0 || !padsToDrums)) {
                 _commands.tryEmit(MidiCommand.PadUp(pad))
                 return
             }
@@ -528,7 +563,10 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
 
         override fun pitchBend(channel: Int, value: Int) {
             monitor(tr("Pitch bend %1\$d · canal %2\$d", value, channel + 1))
-            if (NativeEngine.isAvailable && channel != DRUM_CHANNEL) NativeEngine.liveExpression(NativeEngine.EXPR_BEND, value / 8192f * BEND_RANGE)
+            if (NativeEngine.isAvailable && channel != DRUM_CHANNEL) {
+                bent = value != 0
+                NativeEngine.liveExpression(NativeEngine.EXPR_BEND, value / 8192f * BEND_RANGE)
+            }
         }
 
         override fun controlChange(channel: Int, controller: Int, value: Int) {
@@ -536,8 +574,14 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
             monitor(tr("CC %1\$d = %2\$d · canal %3\$d", controller, value, channel + 1))
             if (NativeEngine.isAvailable && channel != DRUM_CHANNEL) {
                 when (controller) {
-                    CC_MOD_WHEEL -> NativeEngine.liveExpression(NativeEngine.EXPR_MOD, value / 127f)
-                    CC_SUSTAIN -> NativeEngine.liveExpression(NativeEngine.EXPR_SUSTAIN, if (value >= 64) 1f else 0f)
+                    CC_MOD_WHEEL -> {
+                        modulated = value != 0
+                        NativeEngine.liveExpression(NativeEngine.EXPR_MOD, value / 127f)
+                    }
+                    CC_SUSTAIN -> {
+                        pedalDown = value >= 64
+                        NativeEngine.liveExpression(NativeEngine.EXPR_SUSTAIN, if (value >= 64) 1f else 0f)
+                    }
                 }
             }
             _commands.tryEmit(MidiCommand.Control(channel, controller, value))
@@ -601,6 +645,11 @@ class MidiViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     companion object {
+        /** [downAs]: nothing down; a key (a pad is its number, 0 and up). */
+        private const val UP = -1
+        private const val KEY = -2
+        private fun downIndex(channel: Int, note: Int) = (channel and 15) * 128 + (note and 127)
+
         /**
          * The toast once a controller is ready: the model the app knows it as, else the device's own name
          * (Audit stage 2, Benjamin 2026-11-03: the name shown is always the real one, never « Clavier MIDI »

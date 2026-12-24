@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,7 +49,7 @@ import kotlinx.coroutines.delay
 internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modifier, tight: Boolean = false) {
     val words = when (state) {
         PlayedTakeUi.Ready, is PlayedTakeUi.Done -> tr("Enregistrer ce que je joue")
-        PlayedTakeUi.Armed -> tr("Prêt : ça part à la mesure")
+        PlayedTakeUi.Armed -> tr("Touche un pad, ça part à la mesure")
         is PlayedTakeUi.Recording -> com.pocketstudio.model.i18n.trCount(state.bars, "1 mesure · touche pour finir", "%d mesures · touche pour finir")
         PlayedTakeUi.Ending -> tr("Ça finit à la mesure…")
     }
@@ -75,6 +76,9 @@ internal fun PlayedButton(state: PlayedTakeUi, press: () -> Unit, modifier: Modi
     }
 }
 
+/** The take waiting could not be placed, and why ([PlayedTake.unwritten]): given by the page around [PlayedTakeSheet]. */
+internal val LocalTakeUnwritten = staticCompositionLocalOf<String?> { null }
+
 /** The take recorded: on an empty pad ([emptyPad], « A12 »; null: none free), in a brick of the Live, or thrown away.
  * T17-01: back, a touch beside or a swipe down never throws it away: the sheet stays and asks; only « Jeter la prise » does. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,6 +99,10 @@ internal fun PlayedTakeSheet(bars: Int, emptyPad: String?, actions: PadLiveActio
             if (asking) {
                 KeepTheTake(stay = { asking = false }, drop = actions.dropTake)
                 return@Column
+            }
+            // Over the page's own messages, the sheet hides them: said here too.
+            LocalTakeUnwritten.current?.let {
+                Text(it, style = MaterialTheme.typography.bodyMedium, color = Neon.Amber, modifier = Modifier.testTag("padlive_take_unwritten"))
             }
             Text(tr("Où la mettre ? Elle tourne en boucle au tempo du morceau."), style = MaterialTheme.typography.bodyMedium, color = Neon.TextSecondary)
             Button(onClick = actions.placeOnPad, enabled = emptyPad != null, modifier = Modifier.fillMaxWidth().testTag("padlive_take_pad")) {

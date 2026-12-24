@@ -1,1 +1,8 @@
-{}
+{
+  "Pas de bout sous la ligne orange : touche la courbe sur un bout.": "Tidak ada potongan di bawah garis oranye: sentuh kurva pada sebuah potongan.",
+  "Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.": "Trek ini sudah punya %d potongan, jumlah maksimum: hapus satu potongan untuk memotong lagi.",
+  "Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.": "Terlalu banyak potongan: satu trek menyimpan paling banyak %d. Tidak ada yang berubah. Hapus beberapa potongan, atau zoom in ke bagian yang lebih pendek.",
+  "La ligne orange est trop près du bord du bout : éloigne-la un peu.": "Garis oranye terlalu dekat dengan tepi potongan: jauhkan sedikit.",
+  "Pas la place pour une boucle d'un temps entre les bouts voisins.": "Tidak ada ruang untuk loop satu ketukan di antara potongan di sebelahnya.",
+  "Coupé jusqu'à %1$s seulement : une piste garde %2$d bouts au plus.": "Hanya dipotong sampai %1$s: satu trek menyimpan paling banyak %2$d potongan."
+}

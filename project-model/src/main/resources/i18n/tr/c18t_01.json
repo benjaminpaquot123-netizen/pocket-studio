@@ -1,1 +1,19 @@
-{}
+{
+  "%1$s · %2$s · %3$s · tout est fait": "%1$s · %2$s · %3$s · hepsi tamam",
+  "%1$s · %2$s · %3$s · à corriger : %4$s": "%1$s · %2$s · %3$s · düzeltilecek: %4$s",
+  "%1$s · %2$s · %3$s · étape %4$d/%5$d : %6$s": "%1$s · %2$s · %3$s · adım %4$d/%5$d: %6$s",
+  "%s : rien à changer. Les notes laissent des silences et vont bien avec les accords.": "%s: değiştirilecek bir şey yok. Notalar sessizlik bırakıyor ve akorlarla uyumlu.",
+  "Les notes vont bien avec les accords.": "Notalar akorlarla uyumlu.",
+  "Il y a de la place entre les notes.": "Notaların arasında boşluk var.",
+  "L'idée est là.": "Fikir ortada.",
+  "À faire : mets plus de notes de l'accord, surtout sur le premier temps de chaque mesure.": "Yapılacak: özellikle her ölçünün ilk vuruşuna akordan daha çok nota koy.",
+  "À faire : enlève une ou deux notes, pour laisser un silence.": "Yapılacak: sessizlik kalsın diye bir iki nota sil.",
+  "À faire : change la hauteur d'une ou deux notes.": "Yapılacak: bir iki notanın perdesini değiştir.",
+  "À faire : mets certaines notes plus fort et d'autres plus doucement.": "Yapılacak: bazı notaları daha güçlü, bazılarını daha hafif yap.",
+  "À faire : allonge une note et raccourcis-en une autre.": "Yapılacak: bir notayı uzat, bir başkasını kısalt.",
+  "À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.": "Yapılacak: ölçüden ölçüye birkaç notayı değiştir, çok tekrar ediyorlar.",
+  "À faire : fais une ligne de 8 mesures.": "Yapılacak: 8 ölçülük bir çizgi yap.",
+  "À faire : réécoute avec les accords et change les notes qui te gênent.": "Yapılacak: akorlarla yeniden dinle ve seni rahatsız eden notaları değiştir.",
+  "À faire : réécoute tout et change ce qui te plaît le moins.": "Yapılacak: hepsini yeniden dinle ve en az beğendiğin şeyi değiştir.",
+  "%1$s : %2$s %3$s": "%1$s: %2$s %3$s"
+}

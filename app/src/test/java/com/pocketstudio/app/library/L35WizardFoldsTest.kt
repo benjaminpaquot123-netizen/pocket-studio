@@ -16,9 +16,12 @@ import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.ui.PocketStudioTheme
+import com.pocketstudio.ui.LocalFoldStore
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.JUnitCore
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -78,5 +81,36 @@ class L35WizardFoldsTest {
         compose.waitForIdle()
         compose.onNodeWithTag(family).performScrollTo()
         compose.onNode(hasTestTag("wizard_style_${techno.id}")).performScrollTo().assertIsDisplayed()
+    }
+}
+
+/**
+ * PLIS-NEUFS: a card one class leaves folded is open again for the class after it, its header not measured yet, as in a
+ * just-started process (the fold store and the header heights are the process's: the classes of one fork share them).
+ * [L35WizardFoldsTest] folds the kick's card, then [FoldsAsJustStartedTest] looks, both played here in that order.
+ */
+class FoldsStartAfreshBetweenClassesTest {
+    @Test
+    fun aCardLeftFoldedIsOpenForTheNextClass() {
+        val result = JUnitCore().run(L35WizardFoldsTest::class.java, FoldsAsJustStartedTest::class.java)
+        assertEquals("a class did not run whole", 3 to 0, result.runCount to result.ignoreCount)
+        assertTrue(result.failures.joinToString(" | ") { "${it.testHeader}: ${it.message}" }, result.wasSuccessful())
+    }
+}
+
+/** What a class finds of the folds when it starts: nothing of the classes before it (green alone, wherever it runs). */
+@RunWith(RobolectricTestRunner::class)
+class FoldsAsJustStartedTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Test
+    fun noCardIsFoldedAndNoHeaderIsMeasured() {
+        val kick = StarterWizard.style("techno")!!.lines.first().role.title
+        var folded: Boolean? = null
+        compose.setContent { folded = LocalFoldStore.current.isFolded(kick) }
+        compose.waitForIdle()
+        val heights = Class.forName("com.pocketstudio.ui.ComponentsKt").getDeclaredField("headerBottoms").apply { isAccessible = true }.get(null) as Map<*, *>
+        assertEquals("« $kick » folded, header heights kept", false to emptySet<Any?>(), folded to heights.keys.toSet())
     }
 }

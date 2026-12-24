@@ -132,3 +132,12 @@ Vérifications du retour, sur `b0a8da54` :
 - `scripts/bench/garde-transverse.sh` : 0 rouge côté appli ; code de sortie 1 par la ligne « langues », où le seul test rouge est l'hérité `I18nCatalogTest#noTranslationIsLeftUnused`.
 - `scripts/bench/selftest.sh` : vert (401 verts, 0 rouge, 0 en quarantaine, 168 sautés).
 - `:project-model:test` en entier : pas rejoué, aucun fichier du modèle n'a changé depuis `6f3fe263`.
+
+### Fusion d'`eq/c18t-57a` (0b83f799), code `00cd644ba6df2f20727bab644f676d76c43c421f`
+57A, dont ce lot part, a poussé des corrections depuis : fusion propre, sans retouche. Un seul fichier de code commun, `RemixScreen.kt` ; la correction de 322 et la sienne vont ensemble.
+- `*C18t77*`, `*C18t57a*`, `C18t69PartSheetTest`, `GestureBudgetTest`, `Zone3Round2Test` et cinq voisins : 0 rouge.
+- Garde transverse : 48 classes, 757 tests, VERT ; « langues » rouge par l'hérité ci-dessous.
+- `:project-model:test` en entier : 2 150 tests, 1 rouge, `I18nCatalogTest#noTranslationIsLeftUnused` : 15 clés au lieu de 14, la neuve (`c18t_25.json`, les 16 courbes) vient de 57A, qui la dit dans son rapport.
+- Self-test du banc : pas rejoué après cette fusion, qui ne change rien dans `scripts/`.
+- `eq/c18t-n2` (d96a6464, tête du paquet 50) n'est pas fusionnée : conflit dans `PadLiveScreen.kt`, tenu par C18T-N12.
+- Défaut d'avant la fusion, vu dans le code par le relecteur, non rejoué, non corrigé (`RemixScreen.kt` 357 et 369-370) : découpe d'une chanson de la bibliothèque quittée par « Accueil », retour par un autre onglet que Remix, puis « Découper » la même : la découpe pourrait s'ouvrir sur la chanson du projet. Mineur, à prouver par un test rouge d'abord.

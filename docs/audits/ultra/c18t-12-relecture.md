@@ -1,4 +1,4 @@
-relu : 8b78fdd11c258cec0d9a0db7ea023d1c6ced3622
+relu : 2d79c5515155d204c2011714e16b706adcad02f8
 
 # Relecture neuve : C18T-12
 
@@ -46,5 +46,7 @@ Aucune régression bloquante ou grave.
 ## Non vérifié
 
 `live-bench.sh`, la garde transverse, le self-test du banc et l'écoute sur téléphone. Le chemin « drop » et les fins par effet de relâche du frein n'ont été que lus.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 8b78fdd11c à 2d79c55151. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-12-rapport.md`, `c18t-12.md`).
 
 Verdict : 0 bloquant, 0 grave

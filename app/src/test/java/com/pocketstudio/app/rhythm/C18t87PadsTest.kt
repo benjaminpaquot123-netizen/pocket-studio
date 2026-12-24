@@ -133,6 +133,7 @@ class C18t87PadsTest {
         waitUntil("the import never ended") { vm.sampleTask.value is SampleTask.Failed || vm.sampleTask.value is SampleTask.Idle }
         val said = (vm.sampleTask.value as? SampleTask.Failed)?.message.orEmpty()
         assertFalse("65 Mo said: $said", said.contains("256 Mo"))
+        assertTrue("the sound and the 64 Mo said: $said", said.contains("Ambiance") && said.contains("64 Mo"))
     }
 
     private companion object {

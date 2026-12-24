@@ -90,6 +90,10 @@ internal fun RhythmViewModel.importPack(busy: String, empty: String, list: (Appl
                 } catch (e: OutOfMemoryError) {
                     stopped = tr("Pas assez de mémoire pour ce son : essaie plus court.")
                     break
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    unreadable++  // Decoded, but the engine refuses it: left out alone, the others go on.
                 }
             }
             if (added.isNotEmpty()) {

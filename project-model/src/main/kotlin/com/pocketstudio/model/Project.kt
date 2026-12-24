@@ -599,8 +599,8 @@ data class DrumLane(
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val length: Int = 0,
 ) {
-    /** The steps this lane plays before it starts over in a pattern of [patternSteps] (C18-rythme-423: never more than its cells on screen; [length] itself is kept). */
-    fun loopSteps(patternSteps: Int): Int = if (length > 0) minOf(length, patternSteps) else patternSteps
+    /** The steps this lane plays before it starts over in a pattern of [patternSteps]. */
+    fun loopSteps(patternSteps: Int): Int = if (length > 0) length else patternSteps
 
     /** The step whose spread roll (a triplet) covers [step] (after its own), null when none does. */
     fun covering(step: Int): Int? = coveringIn(hits, step)

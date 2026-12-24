@@ -133,6 +133,102 @@ void testTakeKeepsItsAttackWhole() {
     CHECK(biggestStep(moved, 20000, 36000) > peakOf(moved) * 0.9f);
 }
 
+/** A throw carried over a restart is still the play's: the real stop ends it, and it follows the tempo. */
+int carriedThrow(bool stop) {
+    ps::Engine engine(kRate);
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    renderOut(engine, kRate * 3 / 4, 64);
+    engine.post({ps::CommandType::SetMacro, 1.0f, 2, ps::Mixer::kThrowMacro});
+    int late = 0;
+    while (!engine.mixer().throwing(2, 0) && late < kRate * 2) { renderOut(engine, 64, 64); late += 64; }
+    engine.post({ps::CommandType::SetTransport, 1.0f});
+    renderOut(engine, 2048, 64);
+    CHECK(engine.mixer().throwing(2, 0));
+    if (stop) engine.post({ps::CommandType::SetTransport, 0.0f});
+    else engine.post({ps::CommandType::SetTempo, 240.0f});
+    int on = 0;
+    while (engine.mixer().throwing(2, 0) && on < kRate * 3) { renderOut(engine, 64, 64); on += 64; }
+    std::printf("  %s: the throw goes on for %d frames\n", stop ? "stopped" : "twice the tempo", on);
+    return on;
+}
+void testCarriedThrowEndsWithTheStop() { CHECK(carriedThrow(true) <= 128); }
+void testCarriedThrowFollowsTheTempo() {
+    // About 15950 frames were left at 120 BPM (the stop test, on the old code): half as many at 240.
+    const int on = carriedThrow(false);
+    CHECK(on > 7700 && on < 8300);
+}
+
+/**
+ * The effects alone, a tone through them, steps of 6000 frames. [ev]: frame, parameter, value.
+ */
+struct FxEvent { int at; int param; float value; };
+std::vector<float> throughFx(const std::vector<FxEvent>& ev, int frames, float hz) {
+    constexpr int step = 6000, block = 100;
+    ps::PerformanceFx fx;
+    fx.prepare(kRate);
+    fx.setStepFrames(step);
+    fx.setClock(true);
+    std::vector<float> l(static_cast<size_t>(frames));
+    for (size_t i = 0; i < l.size(); ++i) l[i] = 0.5f * std::sin(6.2831853f * hz * static_cast<float>(i) / kRate);
+    auto r = l;
+    for (int pos = 0; pos < frames; pos += block) {
+        for (const auto& e : ev) {
+            if (e.at == pos) fx.setParam(e.param, e.value);
+        }
+        if (pos % step == 0) fx.onStep(0, pos / step, 16);
+        fx.process(l.data() + pos, r.data() + pos, block);
+    }
+    return l;
+}
+
+/** On the beat grid, a brake asked on the very line where another effect ends in a brake: on that line, not a beat late. */
+void testBrakeOnTheGridIsNotALineLate() {
+    using P = ps::PerformanceFx;
+    const auto l = throughFx({{0, P::BrakeRestart, 0.9f}, {0, P::BrakeLength, 2.5f / 6.0f}, {0, P::Grid, 1.0f}, {0, P::ReleaseMode, 0.6f},
+                              {12000, P::TapeStop, 1.0f}, {36000, P::Reverse, 1.0f}, {40000, P::TapeStop, 0.0f},
+                              {72000, P::Reverse, 0.0f}, {72000, P::TapeStop, 1.0f}}, 110000, 100.0f);
+    float after = 0.0f;
+    for (size_t i = 97000; i < 100000; ++i) after = std::max(after, std::fabs(l[i]));
+    std::printf("  a beat after the line, the tape at rest: %.4f\n", after);
+    CHECK(after < 0.02f);
+}
+
+/** « Tout remettre » while the tape is starting up: it fades, it does not click. */
+void testResetWhileTheTapeRestartsDoesNotClick() {
+    using P = ps::PerformanceFx;
+    float worst = 0.0f, tone = 0.0f;
+    for (int k = 0; k < 8; ++k) {
+        const auto l = throughFx({{0, P::BrakeRestart, 0.9f}, {9000, P::TapeStop, 1.0f}, {20000, P::TapeStop, 0.0f}, {30000, P::ResetAll, 1.0f}},
+                                 48000, 220.0f + 3.0f * static_cast<float>(k));
+        tone = std::max(tone, jumpIn(l, 0, 6000));
+        worst = std::max(worst, jumpIn(l, 29900, 33000));
+    }
+    std::printf("  tone's own step %.4f, worst %.4f (x%.1f)\n", tone, worst, worst / tone);
+    CHECK(worst < tone * 4.0f);
+}
+
+/** The room's noise before the first sound of a real take: its attack is still whole, the take moved within that noise. */
+void testTakeKeepsItsAttackWholeOverRoomNoise() {
+    for (const int gap : {60, 100, 200}) {
+        ps::Engine engine(kRate);
+        std::vector<float> d(static_cast<size_t>(kRate), 0.4f);
+        uint32_t seed = 1;
+        for (int i = 0; i < 2400 + gap; ++i) {
+            seed = seed * 1664525u + 1013904223u;
+            d[static_cast<size_t>(i)] = 0.003f * (static_cast<float>(seed >> 16) / 32768.0f - 1.0f);
+        }
+        ps::Command c{ps::CommandType::InstallAudioClip, 0.0f, 0};
+        c.sample = ps::Sample::create(d.data(), kRate, 1, kRate, kRate);
+        engine.post(c);
+        engine.post({ps::CommandType::SetAudioClipParam, 4.0f, 0, ps::AudioTracks::Start});
+        engine.post({ps::CommandType::SetAudioClipParam, -2400.0f, 0, ps::AudioTracks::Offset});
+        engine.post({ps::CommandType::SetTransport, 1.0f});
+        const auto out = renderOut(engine, 36000);
+        std::printf("  attack %d frames after the start: %.2f of it at once\n", gap, biggestStep(out, 20000, 36000) / peakOf(out));
+        CHECK(biggestStep(out, 20000, 36000) > peakOf(out) * 0.9f);
+    }
+}
+
 }  // namespace c18tn1
 
 #define PS_C18TN1_TESTS \
@@ -144,4 +240,9 @@ void testTakeKeepsItsAttackWhole() {
     {"c18tn1_brake_touched_again_does_not_click", c18tn1::testBrakeTouchedAgainDoesNotClick}, \
     {"c18tn1_brake_touched_again_while_fading_back_does_not_click", c18tn1::testBrakeTouchedAgainWhileFadingBackDoesNotClick}, \
     {"c18tn1_take_moved_earlier_does_not_click", c18tn1::testTakeMovedEarlierDoesNotClick}, \
-    {"c18tn1_take_keeps_its_attack_whole", c18tn1::testTakeKeepsItsAttackWhole},
+    {"c18tn1_take_keeps_its_attack_whole", c18tn1::testTakeKeepsItsAttackWhole}, \
+    {"c18tn1_take_keeps_its_attack_whole_over_room_noise", c18tn1::testTakeKeepsItsAttackWholeOverRoomNoise}, \
+    {"c18tn1_carried_throw_ends_with_the_stop", c18tn1::testCarriedThrowEndsWithTheStop}, \
+    {"c18tn1_carried_throw_follows_the_tempo", c18tn1::testCarriedThrowFollowsTheTempo}, \
+    {"c18tn1_brake_on_the_grid_is_not_a_line_late", c18tn1::testBrakeOnTheGridIsNotALineLate}, \
+    {"c18tn1_reset_while_the_tape_restarts_does_not_click", c18tn1::testResetWhileTheTapeRestartsDoesNotClick},

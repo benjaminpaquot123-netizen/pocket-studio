@@ -70,7 +70,7 @@ Après la fusion de `eq/c18t-n2` (9b5d195f29) demandée par le chef, tête `f9f3
 - `I18nCatalogTest#noTranslationIsLeftUnused` : 14 traductions que plus rien ne montre, d'autres lots. Ce lot ne touche aucun catalogue.
 
 ## Tests
-tests: *C18t77*
+tests: *C18t77* *GestureBudgetTest *Zone3Round2Test
 fichiers: app/src/main/java/com/pocketstudio/app/midi/AutoKnobsVm.kt, app/src/main/java/com/pocketstudio/app/midi/MidiScreen.kt, app/src/main/java/com/pocketstudio/app/playback/PlaybackService.kt, app/src/main/java/com/pocketstudio/app/remix/RemixScreen.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsFullScreen.kt, app/src/main/java/com/pocketstudio/app/synth/SynthScreen.kt, app/src/main/java/com/pocketstudio/app/synth/TrackBar.kt, app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt, app/src/test/java/com/pocketstudio/app/C18t77AutomateTrackTest.kt, app/src/test/java/com/pocketstudio/app/C18t77ControllerStopTest.kt, app/src/test/java/com/pocketstudio/app/C18t77DeletedPackTest.kt, app/src/test/java/com/pocketstudio/app/C18t77ExcerptTest.kt, app/src/test/java/com/pocketstudio/app/C18t77HeardBarTest.kt, app/src/test/java/com/pocketstudio/app/C18t77LearnLeftTest.kt, app/src/test/java/com/pocketstudio/app/C18t77MuteSettingsTest.kt, app/src/test/java/com/pocketstudio/app/C18t77RemixHomeTest.kt, app/src/test/java/com/pocketstudio/app/C18t77SoundFolderTest.kt, app/src/test/java/com/pocketstudio/app/ui/C18t77LeftoversTest.kt
 chemin: Remix, retour par « Accueil » puis tableau des pistes | test: C18t77RemixHomeTest#backFromHomeTheBoardIsTheProjectsSong
 chemin: Clavier, piste à sample | test: C18t77MuteSettingsTest#aTrackPlayedByASoundFileDoesNotShowTheSynthsSettings
@@ -107,3 +107,17 @@ corrige: C18-rythme-431 | gravité: mineur
 ## Retour du 2026-12-24 : deux rouges de `GestureBudgetTest`
 Constat, rejoué sur `6f3fe263` (39 tests, 2 rouges) : `changingATracksSoundFromItsNameIsTwoGestures` et `changingASoundFromTheReadyCardIsTwoTouches`, tous deux « nothing tagged synth_sounds_0 to touch ».
 Troisième rouge de la même famille, trouvé en rejouant toutes les classes qui ouvrent une feuille de sons : `Zone3Round2Test#aTracksNewSoundAndItsDeletionAreSaid`, « nothing to touch: « Basses » ».
+
+Cause exacte : le point 416, voulu par la fiche. La piste 1 (« Synthé ») n'était pas cherchée au bon endroit : sans famille connue, sa feuille s'ouvrait sur le premier dossier de la liste, « Basses ». Elle s'ouvre maintenant sur le dossier de la piste, comme pour une piste ajoutée : son nom d'abord, puis ses notes ; sans nom parlant ni note, « Mélodies » (`familyOfTrack`, règle de SONS-47, inchangée). Un son de la bibliothèque déjà posé garde la priorité : la feuille s'ouvre sur son dossier à lui.
+
+L'appli demande-t-elle un geste de plus ? Non pour changer le son : toujours deux touchers, la feuille puis un son du dossier ouvert. Les tests visaient l'ancien dossier. Mais le choix a un prix, à connaître : sur une piste « Synthé » neuve, dont le son n'est à personne, prendre une basse demande maintenant 4 touchers (feuille, ←, « Basses », le son) au lieu de 2, et prendre une mélodie 2 au lieu de 4. C'est l'effet direct de la phrase de 416.
+
+Attentes anciennes remplacées, à cause de 416 :
+- `GestureBudgetTest#changingATracksSoundFromItsNameIsTwoGestures` et `#changingASoundFromTheReadyCardIsTwoTouches` : « un son du premier dossier » devient « un son du dossier de la piste ». Le budget reste de 2.
+- `Zone3Round2Test#aTracksNewSoundAndItsDeletionAreSaid` : passe par ← avant « Basses ». Rien d'autre n'y change ; il ne compte pas les gestes.
+
+Contre-épreuve : avec l'ancienne ligne d'`AppRoot.kt` remise le temps d'un essai, sans commit, les deux tests corrigés de `GestureBudgetTest` et `C18t77SoundFolderTest#theFirstTracksPadOpensOnThePads` sont rouges.
+Aucun fichier de l'appli n'est touché par ce retour, donc aucun des fichiers tenus par d'autres lots.
+Pourquoi raté la première fois : ces deux classes n'étaient ni dans mes tests ciblés, ni dans la garde transverse. Proposition au chef : ajouter `GestureBudgetTest` et `Zone3Round2Test` à `scripts/bench/garde-classes.txt` (fichier hors de ma liste).
+
+Tests du retour : 73 classes de l'appli qui ouvrent une feuille de sons, touchent un nom de piste ou comptent les gestes, et celles du lot, jouées en deux fois ; 0 rouge après correction.

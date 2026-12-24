@@ -366,10 +366,19 @@ private fun ShellAsksHost(asks: ShellAsks, rhythmVm: RhythmViewModel, libraryVm:
 
 /** Lot 40: a call (or another app) took the sound and the song stopped: said, until « ✕ », once the studio is seen. */
 @Composable
-private fun SoundTakenNote(quiet: Boolean, place: @Composable (@Composable () -> Unit) -> Unit) {
+private fun SoundTakenNote(quiet: Boolean, generated: () -> Boolean, place: @Composable (@Composable () -> Unit) -> Unit) {
     var taken by rememberSaveable { mutableStateOf(false) }
     // Heard behind the call's own screen too: it is said on coming back.
-    LaunchedEffect(Unit) { com.pocketstudio.app.playback.PlaybackService.stops.collect { if (it == SOUND_TAKEN) taken = true } }
+    val window = androidx.compose.ui.platform.LocalWindowInfo.current
+    val life = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(Unit) {
+        com.pocketstudio.app.playback.PlaybackService.stops.collect {
+            // The app's own players take the sound too: a sound of « Générer », or a file of « Mes exports », a window over
+            // the studio (its player is the window's own: seen by the studio no longer holding the touch).
+            val ours = generated() || (life.currentState.isAtLeast(Lifecycle.State.RESUMED) && !window.isWindowFocused)
+            if (it == SOUND_TAKEN && !ours) taken = true
+        }
+    }
     if (taken && !quiet) place {
         val close = { taken = false }
         NoticeDialog(tr("Un appel ou une autre appli a pris le son : la lecture s'est arrêtée."), undoFavorite = false, lengthen = false, onClose = close, onUndoFavorite = close, onLengthen = close)
@@ -384,7 +393,14 @@ private const val SOUND_TAKEN = "son pris par un appel ou une autre appli"
 private fun DemoFailed(libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel) {
     val packs by libraryVm.packs.collectAsStateWithLifecycle()
     val said = tr("Cette écoute n'a pas pu être préparée : réessaie dans un instant.")
-    if (packs.message?.contains(said) != true) return
+    // One that failed earlier, elsewhere, is not this page's.
+    var opened by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (libraryVm.packs.value.message?.contains(said) == true) libraryVm.dismissMessage()
+        androidx.compose.runtime.withFrameNanos { }
+        opened = true
+    }
+    if (!opened || packs.message?.contains(said) != true) return
     ScaledAlertDialog(
         onDismissRequest = libraryVm::dismissMessage,
         confirmButton = {
@@ -4887,7 +4903,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
         asks, rhythmVm, libraryVm, simple, onAcid = tab == AppTab.Acide, quiet = notice != null || studioCovered || showProjects,
         toVoice = { leavePadLive(rhythmVm); showPadLive = false; openVoice() }, toLibrary = { showLibrary = true },
     ) { card -> NoticePlace(false, bottomBarPx, rhythmVm.take, spots, asks, card) }
-    SoundTakenNote(quiet = notice != null || studioCovered || showProjects) { card -> NoticePlace(showLive || showPadLive, bottomBarPx, rhythmVm.take, spots, asks, card) }
+    SoundTakenNote(quiet = notice != null || studioCovered || showProjects, generated = { generateVm.playing.value }) { card -> NoticePlace(showLive || showPadLive, bottomBarPx, rhythmVm.take, spots, asks, card) }
     // Pad Live (n° 25) over the studio, as an app of its own; « Que veux-tu faire ? » stays above it.
     if (showPadLive && !noProject) {
         Box(Modifier.fillMaxSize().zIndex(3f)) {

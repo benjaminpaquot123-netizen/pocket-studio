@@ -230,6 +230,15 @@ class C18t57aAppRootTest {
         assertFalse(taken in texts())
     }
 
+    private fun studioFocus(on: Boolean) {
+        compose.runOnUiThread {
+            val watched = compose.activity.window.decorView.viewTreeObserver
+            android.view.ViewTreeObserver::class.java.getDeclaredMethod("dispatchOnWindowFocusChange", Boolean::class.javaPrimitiveType)
+                .apply { isAccessible = true }.invoke(watched, on)
+        }
+        compose.waitForIdle()
+    }
+
     /** The app's own players take the sound too: no call is to blame. */
     @Test
     fun aFileHeardInMyExportsIsNotACall() {
@@ -237,8 +246,11 @@ class C18t57aAppRootTest {
         tap("tab_simple_Envoyer")
         tap("share_my_exports")
         h.awaitTag("my_exports_close")
+        // A phone gives the touch to the window on top; Robolectric does not, so it is done here.
+        studioFocus(false)
         stop(call())
         tap("my_exports_close")
+        studioFocus(true)
         assertFalse("the window is closed", there("my_exports_close"))
         assertFalse("a call is blamed for the file heard", taken in texts())
     }

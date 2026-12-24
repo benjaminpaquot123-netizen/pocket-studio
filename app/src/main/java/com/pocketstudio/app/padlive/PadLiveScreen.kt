@@ -1,6 +1,8 @@
 package com.pocketstudio.app.padlive
 
 import kotlin.math.abs
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -256,7 +258,9 @@ fun PadLiveScreen(
         }
     }
     // Lot F15, LP-39: right after a take, « Annuler (défaire) » says what it erases and asks first.
-    val takeUndo = remember { TakeUndo() }
+    // V2-003: kept with the project's own screens, so that « annuler » asks too once Pad Live was left and opened again.
+    val keptTake = LocalViewModelStoreOwner.current?.let { viewModel<KeptTakeUndo>(it) }
+    val takeUndo = remember(keptTake) { keptTake?.again(ui) ?: TakeUndo() }
     LaunchedEffect(ui.takeDone, ui.played, ui.pads, ui.message, ui.canUndo, ui.tempoBpm, ui.song) { takeUndo.follow(ui) }
     LaunchedEffect(takeUndo.placing) {
         if (takeUndo.placing) {
@@ -1498,5 +1502,17 @@ internal suspend fun riserLoop(riserMs: Long, onLeft: (Float) -> Unit) {
             left = (1f - (t - start).toFloat() / 1e6f / riserMs.coerceAtLeast(1L)).coerceIn(0f, 1f)
             onLeft(left)
         }
+    }
+}
+
+/** V2-003: what « annuler » would erase after a take, kept while Pad Live is closed. */
+internal class KeptTakeUndo : androidx.lifecycle.ViewModel() {
+    private var kept = TakeUndo()
+
+    /** The take noted before Pad Live was left, as long as [ui] is still the song it was put in; else a new page. */
+    fun again(ui: PadLiveUi): TakeUndo {
+        if (kept.what != null) kept.follow(ui)
+        if (kept.what == null || kept.placing) kept = TakeUndo()
+        return kept
     }
 }

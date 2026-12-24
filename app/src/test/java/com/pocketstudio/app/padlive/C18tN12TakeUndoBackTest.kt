@@ -113,7 +113,8 @@ class C18tN12TakeUndoBackTest {
     }
 
     private fun undo() {
-        compose.onNodeWithTag("padlive_more").performClick()
+        // « Garder » leaves « Plus » open.
+        if (!there("padlive_undo")) compose.onNodeWithTag("padlive_more").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("padlive_undo").performClick()
         compose.waitForIdle()

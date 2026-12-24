@@ -39,10 +39,28 @@ class C18tN4ImportTempoTest {
         assertTrue("$said", tooFar in said)
     }
 
-    /** 120 s at its own speed stay 2:00, whatever the project's tempo. */
+    /** 120 s at its own speed stay 2:00: a song of 40 bars at 160 (1:00) cuts a minute of it. */
     @Test
     fun itsLengthIsTheOneHeard() {
-        assertTrue("${notes(160.0, takeTempo = false)}", notes(160.0, takeTempo = false).any { "(2:00)" in it })
+        val said = notes(160.0, takeTempo = false, song = listOf(SongPart(scene = 0, bars = 40)))
+        assertTrue("$said", said.any { "La fin de Slow sera coupée" in it && "1:00" in it })
+    }
+
+    /** Without a part yet, the one the app makes lasts 35 bars (0:53): not « as long as the song », and the cut is said. */
+    @Test
+    fun aPartMadeTooShortIsNotSaidAsLongAsTheSong() {
+        val said = notes(160.0, takeTempo = false)
+        assertTrue("$said", said.none { "autant que la chanson" in it })
+        assertTrue("$said", said.any { "La fin de Slow sera coupée" in it && "1:08" in it })
+    }
+
+    /** The other way round, the part made lasts 4:15 for a song of 2:00. */
+    @Test
+    fun aPartMadeTooLongIsNotSaidAsLongAsTheSong() {
+        val p = Project(tempoBpm = 80.0)
+        val fast = StemSet(File("fast"), "Fast", 120.0, 0L, SongInfo(bpm = 170.0, firstBeat = 0.0, root = 9, minor = true))
+        val said = importNotes(fast, p, SongImport.defaults(p).copy(takeTempo = false))
+        assertEquals("$said", listOf(tooFar), said)
     }
 
     @Test

@@ -1,13 +1,14 @@
 # Relecture neuve du lot REP-APPROOT
 
-Relu : bdda7d3a5915a4cff2638ecc8d53612c50f72ec5
+Relu : 0a4987a0edce68991deb7a36af784525ef7ed0a6
 
-Relecture neuve par un sous-agent, en lecture seule (aucun test lancé par lui). Quatre passages :
+Relecture neuve par un sous-agent, en lecture seule (aucun test lancé par lui). Cinq passages :
 
 1. `acad9445`, le lot entier : 0 bloquant, 0 grave, 7 mineurs. Deux corrigés, rouge puis vert (`RepApprootKeptPlaitsTest`) : un son Plaits gardé ne remplaçait pas l'instrument de la piste ; un son refusé changeait quand même le moteur.
 2. `e0869771`, après la fusion de l'intégration (3412c571) : les deux mineurs sont fermés, aucun conflit de sens avec le code entré, fichiers conformes à la fiche.
 3. `feae537e9`, T12-35 et les fusions de eq/rep-accueil et de l'intégration : 0 bloquant, 0 grave, 8 mineurs. Un corrigé, rouge puis vert (`RepApprootPresetStarsTest#aStarredSoundTouchedStaysInFavoris`) : toucher un son étoilé faisait sortir de « Favoris ».
-4. `bdda7d3a`, cette correction, l'étoile dans HelpAbout et la fusion du paquet 45 : 0 bloquant, 0 grave, 4 mineurs, aucun conflit de sens. Depuis, seule une fusion de l'intégration (textes) est entrée ; elle n'a pas été relue.
+4. `bdda7d3a`, cette correction, l'étoile dans HelpAbout et la fusion du paquet 45 : 0 bloquant, 0 grave, 4 mineurs, aucun conflit de sens.
+5. `0a4987a0`, ce qui a bougé depuis `bdda7d3a` (relecteur neuf) : 0 bloquant, 0 grave, aucun mineur neuf. Seuls la fusion `5ec4546a` et ce fichier ont bougé. La fusion est exactement la fusion automatique de ses deux parents (même arbre avec `git merge-tree`, `git show --cc` vide) et n'apporte que cinq textes de l'intégration sous `docs/` (DECISIONS, REGLES-CHEF, EN-COURS, ERREURS-PASSEES, TOUR-18-300) ; aucun code. Les 16 lignes « chemin: » du rapport pointent chacune un `@Test` existant, sans `@Ignore`. « fichiers: » couvre tous les fichiers hors `docs/` des commits propres au lot ; les autres écarts avec l'intégration viennent des lots fusionnés dessous (MOTS, ACCUEIL et leurs bases). Aucun test joué à ce passage.
 
 Mineurs restants, laissés tels quels :
 

@@ -1,1 +1,9 @@
-{}
+{
+  "Tout se télécharge en ce moment. Dans la file d'attente : %s.": "지금 모두 다운로드하는 중이에요. 대기 중: %s.",
+  "Chercher un style": "스타일 검색",
+  "Aucun style ne correspond.": "일치하는 스타일이 없어요.",
+  "Toutes les parties, sans les longues reprises.": "모든 파트, 긴 반복 없이.",
+  "Pas téléchargé : %s.": "다운로드되지 않음: %s.",
+  "Fermer la recherche": "검색 닫기",
+  "Des sons que tu as gardés ne s'affichent plus ici : la liste ne les nomme plus, mais ils restent sur le téléphone.": "보관한 사운드 일부가 더 이상 여기에 보이지 않아요. 목록에서 이름이 빠졌지만 사운드는 휴대폰에 남아 있어요."
+}

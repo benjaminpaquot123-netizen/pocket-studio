@@ -38,9 +38,9 @@ object ScenariosRemixMp3 {
             SIMPLE + ";memo=top_tempo;tap=top_tempo;vu=tempo_sheet@5000;tap=tempo_plus;tap=tempo_plus;tap=tempo_close;pasvu=tempo_sheet@3000;change=top_tempo;jouer;sonne;ecoute=8000;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;vuexp=^tab_;egalprojet",
         ),
         scen(
-            "s_courte", "Simple, version courte : avec remix-exemple-1.mp3 déjà séparé dans Remix, « Découper » en « Phrases », coche le premier bout, « Dans le morceau », ✕, ▶, ■, puis rouvre",
+            "s_courte", "Simple, version courte : avec remix-exemple-1.mp3 déjà séparé dans Remix, « Découper » en « Phrases », coche le premier bout, « Dans le morceau » puis « À sa place dans la chanson », ✕, ▶, ■, puis rouvre",
             "Un seul bout part dans le morceau (un message le dit) : la durée affichée est courte, quelques secondes ; il joue sans silence ni saturation ; rouvert, la piste du bout est là.", 80,
-            SIMPLE + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;memoprojet;tap=cut_to_track;vu=cut_message@8000;changeprojet;tap=cut_close;jouer;sonne;ecoute=3000;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;vuexp=^tab_;egalprojet",
+            SIMPLE + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_1;vu=cut_piece_0@15000;tap=cut_piece_0;memoprojet;tap=cut_to_track;tap=song_place_own;pasvu=song_place@3000;vu=cut_message@8000;changeprojet;tap=cut_close;jouer;sonne;ecoute=3000;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;vuexp=^tab_;egalprojet",
         ),
         scen(
             "s_longue", "Simple, écoute longue : avec remix-exemple-2.mp3 déjà séparé dans Remix, ▶, laisse jouer 30 secondes sans rien toucher, ■, puis rouvre",
@@ -73,9 +73,9 @@ object ScenariosRemixMp3 {
             PRO + ";tap=stem_pad_0;vu=pad_pick@5000;tap=pad_pick_0;pasvu=pad_pick@3000;tap=stem_live_1;pause=1500;tap=tab_Live;vu=live_screen@8000;tap=live_tab_Pads;vu=live_pads_full@5000;tap=live_full_pad_0;crete;ecoute=8000@bout;tap=live_pads_full_stop;arret;tap=live_pads_full_close;pasvu=live_pads_full@3000;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
         scen(
-            "p_coupes_mesures", "Pro, mesures en boucle : avec remix-exemple-1.mp3 déjà séparé dans Remix, « Découper » en « Mesures », coche le premier, « Boucle » deux fois, « Dans le morceau », ✕, Structure, rouvre",
+            "p_coupes_mesures", "Pro, mesures en boucle : avec remix-exemple-1.mp3 déjà séparé dans Remix, « Découper » en « Mesures », coche le premier, « Boucle » deux fois, « Dans le morceau » puis « À sa place dans la chanson », ✕, Structure, rouvre",
             "Le bout tourne en boucle sans trou ni clic ; « Dans le morceau » ajoute une piste ; Structure la montre ; rouvert, la piste et sa durée affichée sont là.", 100,
-            PRO + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_3;pause=1500;grissi=cut_message~pas de tempo connu pour couper en mesures;vu=cut_piece_0@15000;tap=cut_piece_0;tap=cut_loop;crete;ecoute=10000@bout;tap=cut_loop;silence;memoprojet;tap=cut_to_track;vu=cut_message@8000;changeprojet;tap=cut_close;tap=tab_Structure;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
+            PRO + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_3;pause=1500;grissi=cut_message~pas de tempo connu pour couper en mesures;vu=cut_piece_0@15000;tap=cut_piece_0;tap=cut_loop;crete;ecoute=10000@bout;tap=cut_loop;silence;memoprojet;tap=cut_to_track;tap=song_place_own;pasvu=song_place@3000;vu=cut_message@8000;changeprojet;tap=cut_close;tap=tab_Structure;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
         scen(
             "p_mix", "Pro, mix sans les autres instruments : avec remix-exemple-2.mp3 déjà séparé dans Remix, M sur « Autres », puis l'onglet Mix, ▶ 5 secondes, ■, rouvre",
@@ -90,9 +90,9 @@ object ScenariosRemixMp3 {
             PRO + ";tap=tab_Structure;tap=my_pieces;vu=my_pieces_sheet@5000;vuexp=^workshop_card_;tap=workshop_back;pasvu=my_pieces_sheet;tap=tab_Mix;jouer;sonne;ecoute=8000;propre;arreter;arret;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
         scen(
-            "p_annuler_refaire", "Pro, annuler puis refaire : avec remix-exemple-2.mp3 déjà séparé dans Remix, « Découper » en « Un bout », « Dans le morceau », ✕, Annuler en haut, puis Refaire, rouvre",
+            "p_annuler_refaire", "Pro, annuler puis refaire : avec remix-exemple-2.mp3 déjà séparé dans Remix, « Découper » en « Un bout », « Dans le morceau » puis « À sa place dans la chanson », ✕, Annuler en haut, puis Refaire, rouvre",
             "Le bout part dans le morceau ; Annuler l'enlève ; Refaire le remet ; rouvert, la piste refaite est là, la durée affichée aussi.", 80,
-            PRO + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_0;memoprojet;tap=cut_to_track;vu=cut_message@8000;changeprojet;tap=cut_close;unde=top_undo,thumb_undo;egalprojet;unde=top_redo,thumb_redo;changeprojet;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
+            PRO + ";tap=remix_cut_thumb;vu=cut_screen@10000;tap=cut_auto;tap=cut_auto_0;memoprojet;tap=cut_to_track;tap=song_place_own;pasvu=song_place@3000;vu=cut_message@8000;changeprojet;tap=cut_close;unde=top_undo,thumb_undo;egalprojet;unde=top_redo,thumb_redo;changeprojet;memoprojet;choix;tap=launch_continue;pause=1500;tap=tab_Sons;tapsi=cut_close;tapsi=workshop_back;tap=sons_Remix;vu=remix_project@8000;egalprojet",
         ),
         scen(
             "p_rouvrir", "Pro, quitter en pleine découpe : avec remix-exemple-1.mp3 déjà séparé dans Remix, « Découper » en « Phrases », sans fermer retour à l'accueil, « Continuer », Sons, Remix, « Découper »",

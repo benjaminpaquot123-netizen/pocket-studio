@@ -1,1 +1,8 @@
-{}
+{
+  "Où le poser ?": "इसे कहाँ रखें?",
+  "À sa place dans la chanson": "गाने में इसकी अपनी जगह पर",
+  "À leur place dans la chanson": "गाने में उनकी अपनी जगह पर",
+  "Là où joue le morceau": "जहाँ अभी संगीत चल रहा है",
+  "%1$s sur la nouvelle piste audio « %2$s », à partir de la mesure %3$d.": "%1$s नए ऑडियो ट्रैक \"%2$s\" पर, बार %3$d से।",
+  "Champ pour chercher un style": "स्टाइल खोजने का फ़ील्ड"
+}

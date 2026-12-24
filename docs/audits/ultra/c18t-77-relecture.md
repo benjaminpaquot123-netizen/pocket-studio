@@ -1,6 +1,8 @@
-relu : aec452f63ede9994084b6b93ec2167a4502314b9
+relu : 1ab6dba75d363adbbd73835a5b3cc732956f87a7
 
 # Relecture neuve : lot C18T-77
+
+Deux relecteurs neufs : le lot à aec452f63, puis la fusion de C18T-n2 (f9f3fa513) et le rapport à 1ab6dba75.
 
 Lecture seule par un relecteur neuf : aucun test lancé, aucun fichier modifié. « Tenu » veut dire : tenu à la lecture du code, pas constaté sur un téléphone.
 
@@ -22,6 +24,15 @@ Lecture seule par un relecteur neuf : aucun test lancé, aucun fichier modifié.
 ## Pas vérifié
 Les tests et leurs chiffres n'ont pas été rejoués ; aucune capture regardée ; rien sur un téléphone, un appareil MIDI ou le vrai moteur ; un tuto qui demande les réglages du synthé sur une piste 808 ou à sample ; une double annonce possible de `SoundNotRead` sur une autre page.
 
-Après cette lecture : seuls le rapport et les décisions ont changé (`docs/`), aucun code.
+Après cette première lecture : seuls le rapport et les décisions ont changé (`docs/`), aucun code.
+
+## Fusion de C18T-n2 (f9f3fa513), second relecteur
+- Propre : l'arbre est exactement celui de l'essai à blanc, aucune retouche à la main, rien de perdu d'un côté ni de l'autre.
+- Cinq fichiers d'appli et du modèle entrent (lots 11 et 15), aucun commun avec ce lot ; `Challenge.kt` et la couleur du basson vont bien ensemble.
+- Moyen, levé : `:project-model:test` en entier manquait après la fusion. Joué ensuite par le lot : 2 116 tests, un seul rouge, l'hérité.
+- Mineurs : deux précisions du rapport, ajoutées ; `livePageColors` et `SPARE_COLORS` (`LivePadsFullScreen.kt` 942 et 955) n'ont plus d'appelant depuis le lot 15, à retirer plus tard.
+- Pas vérifié : le fond des lots 11 et 15, le rendu à l'écran.
+
+Après cette seconde lecture : seul le rapport a changé, aucun code.
 
 Verdict : 0 bloquant, 0 grave

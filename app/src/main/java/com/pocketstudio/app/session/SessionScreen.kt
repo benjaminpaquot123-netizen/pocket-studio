@@ -557,6 +557,8 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
         // Its sheet opened from the row of a part in several pieces (the whole part, not its first piece).
         var openWhole by rememberSaveable { mutableStateOf(false) }
         var renameScene by rememberSaveable { mutableStateOf(-1) }
+        // V1-004: « Renommer » from the row of a part in several pieces names them all.
+        var renameWhole by rememberSaveable { mutableStateOf(false) }
         // F38, DIALOG-38: what a « Dupliquer » made, said here (the sheet is gone), until the song changes again.
         var copySaid by remember { mutableStateOf<Pair<Int, String>?>(null) }
         val copied: (Int) -> Unit = { i -> copySaid = (ui.song.size + 1) to copySaidText(ui.title(ui.song[i].scene)) }
@@ -599,9 +601,14 @@ private fun SongCard(ui: SessionScreenUi, actions: SessionActions, simple: Boole
             Text(text, style = MaterialTheme.typography.bodyMedium, color = Neon.TextPrimary, modifier = Modifier.padding(vertical = 4.dp).testTag("part_copy_said"))
         }
         if (openPart in ui.song.indices) PartSheetHost(openPart, ui.song[openPart], openWhole, ui, actions, insertAfter = { inserting = it },
-            close = { openPart = -1 }, rename = { renameScene = it }, moved = { openPart = it }, copied = copied)
+            close = { openPart = -1 }, rename = { renameScene = it; renameWhole = openWhole }, moved = { openPart = it }, copied = copied)
         // Round 3, n° 35: the part's name, from its own sheet (its brick's name: every part of that brick is renamed).
-        if (renameScene >= 0) RenameSceneDialog(renameScene, ui.label(renameScene), played = ui.playedCount(renameScene), onDone = { label -> actions.rename(renameScene, label); renameScene = -1 }, onDismiss = { renameScene = -1 })
+        if (renameScene >= 0) RenameSceneDialog(renameScene, ui.label(renameScene),
+            played = if (renameWhole) songSections(ui.song, labels).count { sectionScene(ui.song[it.first].scene, labels) == renameScene } else ui.playedCount(renameScene),
+            onDone = { label ->
+                if (renameWhole) wholePartNames(labels, renameScene, label).forEach { (i, name) -> actions.rename(i, name) } else actions.rename(renameScene, label)
+                renameScene = -1
+            }, onDismiss = { renameScene = -1 })
         // Testers (lot « tuto 3 »): each part added pushes these buttons down (a row more above, the chords' strip).
         // Tour 9, D08 (~19 seats): bringing them back into view after a frame made the list jump. Now the screen scrolls
         // by what the add pushed them, in the same layout pass: the button touched stays under the finger.
@@ -884,8 +891,31 @@ internal fun lengthWords(bars: Int, repeats: Int?): String =
 internal fun SongPart.lengthStep(bars: Int, by: Int): PartIntent? =
     if (this.bars == null) null else (bars + by).takeIf { it in 1..SongPart.MAX_BARS && it != bars }?.let { PartIntent.Bars(it) }
 
-/** V1-228: the song step [step] back inside a song of [total] steps (a part looping goes on past it); -1 outside the song. */
+/** V1-228: the song step [step] back inside a song of [total] steps (a loop can go on past its end); -1 when nothing plays. */
 internal fun stepInSong(step: Int, total: Int): Int = if (step < 0) -1 else if (total > 0) step % total else step
+
+private val PIECE_TAIL = Regex("""( \d+)?( \+)?$""")
+
+/**
+ * V1-004: [name] given to a whole part, its base [base] and its pieces (« Intro », « Intro 2 », « Intro + »): the names that
+ * change, by index in [labels]. A piece keeps its number, so the row stays one row; a name another part has is never given
+ * twice (the pieces join that part with the next free numbers). A blank [name] is every piece's.
+ */
+internal fun wholePartNames(labels: List<String>, base: Int, name: String): List<Pair<Int, String>> {
+    val pieces = labels.indices.filter { it == base || (labels[it].isNotBlank() && sectionScene(it, labels) == base) }.sortedBy { it != base }
+    val clean = name.replace(Regex("\\s+"), " ").trim().take(Scene.MAX_LABEL)
+    if (clean.isBlank()) return pieces.map { it to "" }
+    val taken = labels.filterIndexed { i, l -> i !in pieces && l.isNotBlank() }.toMutableSet()
+    val root = clean.replace(PIECE_TAIL, "").takeIf { it in taken } ?: clean
+    fun named(tail: String) = root.take(Scene.MAX_LABEL - tail.length).trimEnd() + tail
+    return pieces.map { i ->
+        val tail = PIECE_TAIL.find(labels[i])?.value.orEmpty()
+        val wanted = if (i == base) clean else named(tail)
+        val free = wanted.takeIf { it !in taken } ?: generateSequence(2) { it + 1 }.map { named(" $it") }.first { it !in taken }
+        taken += free
+        i to free
+    }.filter { (i, n) -> n != labels[i] }
+}
 
 /** The moves (from, to) that put a part one place up or down, in order, and where the part is after them ([at]). */
 internal class SongMoves(val moves: List<Pair<Int, Int>>, val at: Int)

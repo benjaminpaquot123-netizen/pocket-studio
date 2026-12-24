@@ -157,6 +157,7 @@ import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.partAtStep
 import com.pocketstudio.model.partSpans
+import com.pocketstudio.model.sceneLabel
 import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.songLoopOf
@@ -260,12 +261,15 @@ internal fun editAllOf(ui: TimelineUi, i: Int, actions: TimelineActions, key: St
 internal val LocalTimelineCopied = androidx.compose.runtime.staticCompositionLocalOf<(Int) -> Unit> { {} }
 
 /** The timeline part sheet's other actions on part [i] of [p]; [rename] opens the naming of its brick (null: none). */
-internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?, copied: (Int) -> Unit = {}, insertAfter: (() -> Unit)? = null, moves: Boolean = true): PartMoreActions {
+internal fun timelinePartMore(p: Project, i: Int, actions: TimelineActions, rename: (() -> Unit)?, copied: (Int) -> Unit = {}, insertAfter: (() -> Unit)? = null, moves: Boolean = true, moved: (Int) -> Unit = {}): PartMoreActions {
     val full = p.song.size >= SongPart.MAX_PARTS
+    // V1-054: past its whole neighbour, as from the Morceau list; [moved] is where the part went (the sheet follows it).
+    fun move(up: Boolean): (() -> Unit)? = if (!moves) null else songMoves(p.song, p.allScenes.map { it.label }, i, whole = false, up = up)
+        ?.let { m -> { m.moves.forEach { (from, to) -> actions.movePart(from, to) }; moved(m.at) } }
     return PartMoreActions(
         whatPlays = { p.song.getOrNull(i)?.let { actions.whatPlays(it.scene) } },
-        moveUp = if (moves && i > 0) ({ actions.movePart(i, i - 1) }) else null,
-        moveDown = if (moves && i < p.song.lastIndex) ({ actions.movePart(i, i + 1) }) else null,
+        moveUp = move(up = true),
+        moveDown = move(up = false),
         duplicate = if (!full) ({ copied(i); actions.duplicatePart(i) }) else null,
         // F41-B (SEA-50): the same sheet as the Morceau list's: insert after, and a greyed action says why.
         insertAfter = if (!full) insertAfter else null,
@@ -1414,7 +1418,7 @@ private fun TimelineRuler(
                 sheet, onIntent = { val next = it.sheetIndexAfter(p, i); actions.partIntent(i, it); sheetFor = if (it == PartIntent.EditAll) null else next; if (it == PartIntent.EditAll) editAllOf(ui, i, actions) }, close = { sheetFor = null },
                 more = timelinePartMore(
                     p, i, actions, rename = { renaming = p.song.getOrNull(i)?.scene }, copied = LocalTimelineCopied.current,
-                    insertAfter = { sheetFor = null; insertingAfter = i },
+                    insertAfter = { sheetFor = null; insertingAfter = i }, moved = { sheetFor = it },
                 ),
                 project = p,
             )
@@ -1422,7 +1426,7 @@ private fun TimelineRuler(
     }
     insertingAfter?.let { i ->
         TimelineScenePicker(
-            title = tr("Insérer après la partie %d", i + 1), p = p, current = -1,
+            title = tr("Insérer après la partie %d", p.song.getOrNull(i)?.let { partNumber(i, it.scene, p.sceneLabel(it.scene)) } ?: (i + 1)), p = p, current = -1,
             onPick = { scene -> actions.insertPart(i + 1, scene); insertingAfter = null },
             onDismiss = { insertingAfter = null },
         )
@@ -1494,10 +1498,11 @@ private fun TimelineGrid(
                 // Its own layer: the playhead moving over it never redraws the clips.
                 .graphicsLayer {}
                 .pointerInput(Unit) {
+                    // A stem's line: the song in that part (its four stems go together).
+                    fun track(h: TimelineHit?): String? = h?.key?.let { if (Remix.stemOfKey(it) != null) SongPart.REMIX else it }
                     fun touch(h: TimelineHit) {
                         when {
-                            // A stem's line: the song in that part (its four stems go together).
-                            h.key != null -> latestActions.togglePartTrack(h.part, if (Remix.stemOfKey(h.key) != null) SongPart.REMIX else h.key)
+                            h.key != null -> latestActions.togglePartTrack(h.part, track(h)!!)
                             h.lane != null -> latestActions.openLane(h.lane)
                         }
                     }
@@ -1512,7 +1517,7 @@ private fun TimelineGrid(
                             val h = hit(at)
                             // C18-morceau-30: two clips touched fast are two touches, each on its own clip.
                             val first = before?.let(::hit)
-                            if (first?.part != h?.part || first?.key != h?.key || first?.lane != h?.lane) {
+                            if (first?.part != h?.part || track(first) != track(h) || first?.lane != h?.lane) {
                                 first?.let(::touch)
                                 h?.let(::touch)
                             } else if (h?.key != null) latestActions.openEditor(h.part, h.key)
@@ -1868,11 +1873,13 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     val full = p.song.size >= SongPart.MAX_PARTS
     val songBar = (p.partSpans.getOrNull(m.part)?.start ?: 0) / p.stepsPerBar
     val cutAt = p.splitBar(m.part, m.bar.coerceAtLeast(1))
+    // V1-209: the number its sheet and its row say.
+    val number = partNumber(m.part, part.scene, p.sceneLabel(part.scene))
     Box(Modifier.offset { IntOffset(m.x.roundToInt(), m.y.roundToInt()) }.size(1.dp)) {
         ScaledDropdownMenu(expanded = picking == null && !inserting && !sheet && renaming == null, onDismissRequest = close) {
             val trackName = ui.rows.firstOrNull { it.key == key }?.name?.let(DefaultNames::shown)
             Text(
-                tr("Partie %d", m.part + 1) + " · " + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
+                tr("Partie %d", number) + " · " + p.sceneTitle(part.scene) + (trackName?.let { " · $it" } ?: ""),
                 style = MaterialTheme.typography.labelLarge, color = Neon.TextSecondary,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
@@ -1970,7 +1977,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     }
     picking?.let { k ->
         TimelineScenePicker(
-            title = tr("Partie %1\$d : ce que joue %2\$s", m.part + 1, ui.rows.firstOrNull { it.key == k }?.name?.let(DefaultNames::shown) ?: k),
+            title = tr("Partie %1\$d : ce que joue %2\$s", number, ui.rows.firstOrNull { it.key == k }?.name?.let(DefaultNames::shown) ?: k),
             p = p,
             current = part.sceneFor(k),
             onPick = { scene -> actions.setPartScene(m.part, k, scene); close() },
@@ -2000,7 +2007,7 @@ private fun ClipMenuAt(m: ClipMenu, ui: TimelineUi, actions: TimelineActions, cl
     }
     if (inserting) {
         TimelineScenePicker(
-            title = tr("Insérer après la partie %d", m.part + 1), p = p, current = -1,
+            title = tr("Insérer après la partie %d", number), p = p, current = -1,
             onPick = { scene -> actions.insertPart(m.part + 1, scene); close() },
             onDismiss = close,
         )

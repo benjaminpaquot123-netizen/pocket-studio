@@ -1,7 +1,7 @@
 # C18T-91A : relecture neuve
-relu : f766cfec58
+relu : 110a759848
 
-Code lu : `f952d23f1b..d54eca1e37`. Jusqu'à `f766cfec58` s'ajoutent seulement la fusion du paquet 51 (banc, CI et textes, non relue ici) et le rapport : les fichiers du lot n'ont pas changé. Les relectures d'avant avaient trouvé un grave (un flam pris pour un swing marqué) et des gênes, réparés avec un test rouge d'abord ; celle-ci est la dernière.
+Code lu : `f952d23f1b..d54eca1e37`. Jusqu'à `110a759848` s'ajoutent seulement la fusion du paquet 51 (banc, CI et textes, non relue ici) et le rapport : les fichiers du lot n'ont pas changé. Les relectures d'avant avaient trouvé un grave (un flam pris pour un swing marqué) et des gênes, réparés avec un test rouge d'abord ; celle-ci est la dernière.
 
 Relecture neuve, en lecture seule, de `f952d23f1b..d54eca1e37` (branche eq/c18t-91a). Sauf mention contraire, les lignes citées sont celles de `project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt`.
 

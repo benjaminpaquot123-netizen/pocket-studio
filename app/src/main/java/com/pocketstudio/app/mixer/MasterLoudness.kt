@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.pocketstudio.app.export.keepsPeaks
 import com.pocketstudio.app.export.Loudness
 import com.pocketstudio.app.help.Glossary
 import com.pocketstudio.app.learn.spot
@@ -346,6 +347,13 @@ internal fun durationText(seconds: Double): String {
 }
 
 /**
+ * The file was written without the limiter. Its bits say it, not the chip, which may be touched after the export:
+ * a WAV is in 32-bit float for that reason alone, unless its bits were picked by hand (then the chip is all there is).
+ */
+private fun madeWithoutLimiter(export: ExportUi): Boolean =
+    export.writtenFormat == com.pocketstudio.app.rhythm.ExportFormat.Wav && (if (export.pro.bits == null) export.writtenBits == 32 else export.noLimiter)
+
+/**
  * The end of an export (the mix; not separate tracks), in plain words (phase 38): « Prêt à
  * partager » or what to fix, its length, how loud it is, its peak (checked again after the M4A's
  * compression), the format; the pro readings under it.
@@ -354,16 +362,23 @@ internal fun durationText(seconds: Double): String {
 internal fun ExportReportLine(export: ExportUi) {
     if (export.loudness == null) return
     val summary = export.summary ?: return
+    // V1-146: « Sans limiteur (pour le mastering) » makes a WAV under the target on purpose: no gap, no amber line.
+    val limited = !madeWithoutLimiter(export)
+    val kept = !limited && summary.keepsPeaks
     // Audit ultra round 2 (n° 9, seat A d): never a green « Prêt » above a gap from the target, and the level
     // said against the target it aimed at (a club export read « comme la musique en streaming »).
-    val (verdict, green) = com.pocketstudio.app.export.exportVerdict(summary, export.bilan)
+    val (verdict, green) = com.pocketstudio.app.export.exportVerdict(summary, export.bilan, limited)
     Column(Modifier.testTag("export_summary"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             (if (green) "✓ " else "") + verdict,
             style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
             color = if (green) Neon.Acid else Neon.Amber, modifier = Modifier.testTag("export_verdict"),
         )
-        listOfNotNull(summary.durationLine(), export.bilan?.levelWords() ?: summary.levelLine(), summary.peakLine(), summary.formatLine()).forEach {
+        listOfNotNull(
+            summary.durationLine(), export.bilan?.takeIf { limited }?.levelWords() ?: summary.levelLine(),
+            // Kept whole in the file: the figure is on the line under it, with nothing to fear.
+            summary.peakLine().takeUnless { kept }, summary.formatLine(),
+        ).forEach {
             Text(it, style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
         }
     }
@@ -375,7 +390,7 @@ internal fun ExportReportLine(export: ExportUi) {
         }
         Text(b.targetLine(), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary, modifier = Modifier.testTag("export_target"))
         export.lossDb?.takeIf { it >= 0.1 }?.let { LossLine(it, Modifier.testTag("export_loss")) }
-        b.whyLine()?.let {
+        b.whyLine()?.takeIf { limited }?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = Neon.Amber,
                 modifier = Modifier.testTag("export_short"))
         }

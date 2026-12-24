@@ -116,7 +116,8 @@ object MySounds {
  * is written through a flushed `.tmp`, then renamed; a sound's file is written (by the caller, at
  * [newFile]) before its entry is added, so a sound listed always has its file. A file nobody lists
  * (the app stopped between the two) is removed after an hour. An index that cannot be read is set
- * aside (`index-illisible-<time>.json`), never written over. Calls are serialised on this object.
+ * aside (`index-illisible-<time>.json`), never written over, and from then on no file is removed any
+ * more: the sounds it named are named by nothing else. Calls are serialised on this object.
  */
 class MySoundStore(val dir: File) {
     private val index = File(dir, INDEX)
@@ -125,6 +126,21 @@ class MySoundStore(val dir: File) {
     /** False after an unreadable index could not be set aside: nothing is written then. */
     var writable = true
         private set
+
+    /**
+     * True while a list that could not be read has not been told to the user ([damageTold]): their
+     * sounds are on the phone, and no longer in the list.
+     */
+    val damaged: Boolean
+        @Synchronized get() = !writable || asides().any { !toldMark(it).exists() }
+
+    /** The user has read it: not said again at every opening. */
+    @Synchronized
+    fun damageTold() = asides().forEach { runCatching { toldMark(it).createNewFile() } }
+
+    private fun asides(): List<File> = dir.listFiles().orEmpty().filter { it.name.startsWith(ASIDE) && it.name.endsWith(".json") }
+
+    private fun toldMark(aside: File) = File(dir, aside.name.removeSuffix(".json") + ".dit")
 
     @Synchronized
     fun list(): List<MySound> = read().filter { File(dir, it.file).isFile }
@@ -173,14 +189,16 @@ class MySoundStore(val dir: File) {
 
     /**
      * Files no entry names, untouched for [STALE_MS] (a sound written while the app was stopped
-     * before it was listed), and `.tmp` files as old: removed. Listed entries are never touched.
+     * before it was listed), and `.tmp` files as old: removed. Listed entries are never touched, and
+     * nothing is removed beside a list that could not be read (C18-fichiers-15).
      */
     @Synchronized
     fun cleanUp(now: Long = System.currentTimeMillis()) {
-        if (!writable) return
+        // Read first: it is what finds the list damaged and sets it aside.
         val listed = read().map { it.file }.toSet() + INDEX
+        if (!writable || asides().isNotEmpty()) return
         dir.listFiles().orEmpty().filter {
-            it.isFile && it.name !in listed && !it.name.startsWith("index-illisible") && it.lastModified() < now - STALE_MS
+            it.isFile && it.name !in listed && it.lastModified() < now - STALE_MS
         }.forEach { it.delete() }
     }
 
@@ -199,7 +217,7 @@ class MySoundStore(val dir: File) {
             json.decodeFromString(MySoundIndex.serializer(), index.readText(Charsets.UTF_8)).sounds
                 .map { it.sanitized() }.filter { it.isSafe }.distinctBy { it.id }
         } catch (e: Exception) {
-            val aside = File(dir, "index-illisible-${System.currentTimeMillis()}.json")
+            val aside = File(dir, "$ASIDE${System.currentTimeMillis()}.json")
             if (!index.renameTo(aside)) writable = false
             emptyList()
         }
@@ -218,6 +236,7 @@ class MySoundStore(val dir: File) {
 
     companion object {
         const val INDEX = "index.json"
+        private const val ASIDE = "index-illisible-"
         /** The library's folder under the app's files. */
         const val DIR = "mysounds"
         const val STALE_MS = 3_600_000L

@@ -271,6 +271,8 @@ fun Project.removeAudioTrack(id: Int): Project {
     val ch = AudioTrack.mixerChannel(id)
     return copy(
         audioTracks = audioTracks.filterNot { it.id == id },
+        // C18-live-84: the pads of a performance go with their track (its number is given again).
+        padLive = if (padLive.take?.track == id) padLive.copy(take = null) else padLive,
         automation = automation.filterNot { it.target.kind != AutoTarget.BUS_PARAM && it.target.ch == ch },
         // Its strip back to neutral: a solo left on it would silence every other one.
         mixer = mixer.copy(channels = mixer.channels.mapIndexed { i, c -> if (i == ch) Channel() else c }),

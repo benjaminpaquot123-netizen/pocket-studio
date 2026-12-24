@@ -22,12 +22,24 @@ object NoteEdits {
      * Up or down by [semitones], the selection as one block: when a note would leave the keyboard
      * (0..127) nothing moves (a chord never folds onto itself). The whole clip chosen: the notes
      * hidden past its end (a shortened loop) move too, so they come back in key.
+     *
+     * Lot C18T-18 (C18-notes-05: « monter puis redescendre une note d'un accord rend l'accord entier. »): a note moved
+     * onto another is one note with it while it stands there (chosen); moved again, both are back ([NoteClip.walk]).
      */
     fun transpose(clip: NoteClip, selection: Set<Note>, semitones: Int): Result {
         if (semitones == 0 || selection.isEmpty() || semitones !in transposeRange(selection)) return Result(clip, selection)
-        val move = { n: Note -> if (n.pitch + semitones in 0..127) n.copy(pitch = n.pitch + semitones) else n }
-        val all = clip.hidden.isNotEmpty() && selection.containsAll(clip.notes)
-        return replace(if (all) clip.copy(hidden = clip.hidden.map(move)) else clip, selection, move)
+        val on = clip.walk?.takeIf { w -> w.spots == selection.mapTo(HashSet()) { it.start to it.pitch } }
+        val from = on?.from ?: clip
+        val chosen = on?.chosen ?: selection
+        val by = (on?.by ?: 0) + semitones
+        if (by == 0) return Result(from, chosen)
+        val move = { n: Note -> if (n.pitch + by in 0..127) n.copy(pitch = n.pitch + by) else n }
+        val all = from.hidden.isNotEmpty() && chosen.containsAll(from.notes)
+        val moved = replace(if (all) from.copy(hidden = from.hidden.map(move)) else from, chosen, move)
+        if (moved.clip.notes.size + moved.clip.hidden.size >= from.notes.size + from.hidden.size) return moved
+        val spots = chosen.mapTo(HashSet()) { it.start to it.pitch + by }
+        moved.clip.walk = NoteWalk(from, chosen, by, spots)
+        return moved.copy(selection = moved.clip.notes.filter { (it.start to it.pitch) in spots }.toSet())
     }
 
     /** The semitones [selection] can move by as one block and stay on the keyboard (0..127). */

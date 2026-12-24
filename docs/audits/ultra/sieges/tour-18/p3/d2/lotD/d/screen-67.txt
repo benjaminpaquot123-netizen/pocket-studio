@@ -1,0 +1,22 @@
+Écran 67 (540x1170)
+dessin @ 270,36
+bouton « ループ » @ 106,187
+bouton « パートごと » @ 321,187
+bouton « 曲 » [sélectionné] @ 68,268
+bouton « 1小節に1ポイント » @ 202,349
+bouton « 1拍に1ポイント（¼小節） » [sélectionné] @ 270,450
+texte « 曲全体（100 小節）で1拍に1つの値（¼小節）。ポイント間はなめらかに変化します。 » @ 270,596
+bouton (pinceau) « 描く » [sélectionné] @ 100,721
+bouton (courbe) « 直線 » @ 261,721
+bouton (carré en pointillé) « 範囲 » @ 422,721
+texte « スムーズ » @ 120,803
+icône (loupe −) @ 261,804
+texte « ×2 » @ 322,804
+icône (loupe +) @ 383,804
+icône ← [désactivé] @ 60,886
+texte « 1〜50 小節 » @ 197,886
+icône → @ 334,886
+texte « 100% » @ 63,948
+texte « 50% » @ 63,1026
+texte « 0% » @ 69,1111
+texte « 小節 » [coupé] @ 63,1164

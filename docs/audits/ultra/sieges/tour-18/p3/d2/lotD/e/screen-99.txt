@@ -1,0 +1,74 @@
+Écran 99 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « F batt. 21/32 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Linea del tempo » @ 129,186
+onglet « Parti » [sélectionné] @ 280,186
+icône ▶ [coupé] @ 78,237
+texte « B · Parte 2 4 batt. » [coupé] @ 206,237
+icône − [désactivé, coupé] @ 334,231
+texte « × 1 » [coupé] @ 400,222
+icône + [coupé] @ 466,231
+icône ⋮ [coupé] @ 538,231
+icône ▶ @ 78,312
+texte « D · Parte 4 4 batt. » @ 206,312
+icône − [désactivé] @ 334,312
+icône + @ 466,312
+icône ⋮ @ 538,312
+texte « × 1 » @ 400,312
+icône ▶ @ 78,408
+texte « E · Parte 5 4 batt.  ·  suona » @ 206,408
+icône − [désactivé] @ 334,408
+icône + @ 466,408
+icône ⋮ @ 538,408
+texte « × 1 » @ 400,408
+icône ▶ @ 78,504
+texte « F · Parte 6 4 batt.  ·  dopo » @ 206,504
+icône − [désactivé] @ 334,504
+icône + @ 466,504
+icône ⋮ @ 538,504
+texte « × 1 » @ 400,504
+icône ▶ @ 78,600
+texte « G · Parte 7 4 batt. » @ 206,600
+icône − [désactivé] @ 334,600
+icône + @ 466,600
+icône ⋮ @ 538,600
+texte « × 1 » @ 400,600
+icône ▶ @ 78,696
+texte « H · Parte 8 4 batt. » @ 206,696
+icône − [désactivé] @ 334,696
+icône + @ 466,696
+icône ⋮ @ 538,696
+texte « × 1 » @ 400,696
+texte « Aggiungi: » @ 88,765
+bouton « + A » @ 96,828
+bouton « + B » @ 212,828
+bouton « + C » @ 329,828
+bouton « + D » @ 446,828
+bouton « + E » @ 95,909
+bouton « + F » @ 209,909
+bouton « + G » @ 325,909
+bouton « + H » @ 443,909
+bouton « + Nuova parte (copia di F) » @ 210,990
+bouton « + Nuova parte vuota » [coupé] @ 182,1041
+bouton (boussole) « Guida  · Lo stile, il tempo e la tonalità 39 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ■ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

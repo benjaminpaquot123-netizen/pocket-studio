@@ -1,0 +1,23 @@
+Écran 51 (540x1170)
+texte « Changer le son » @ 157,36
+icône ▶ @ 426,54
+icône ✕ @ 498,54
+texte « Pour le pad 1 (Kick 3) » @ 151,78
+texte « 84 » @ 466,161
+titre « NOUVEAUX SONS » @ 238,162
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 270,238
+bouton « Tout compléter » @ 270,327
+onglet ◎ « Kicks » [sélectionné] @ 91,434
+onglet ○ « Caisses claires » @ 310,434
+onglet (main) « Claps » [coupé] @ 489,434
+titre « SONS » @ 102,524
+icône ← @ 78,590
+texte « Ma bibliothèque » @ 306,590
+titre « MA BIBLIOTHÈQUE » @ 180,654
+bouton ◎ « Kick 3 À moi · 0,3 s » @ 270,769
+icône (crayon) @ 434,733
+bouton « Poser » @ 434,805
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 1 (Kick 3). » @ 270,919
+titre « PACKS DE SONS » @ 194,1061
+bouton « ? » @ 323,1061
+texte « À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place. » [coupé] @ 270,1133

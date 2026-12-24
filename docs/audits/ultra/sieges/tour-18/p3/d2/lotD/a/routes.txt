@@ -1,0 +1,19 @@
+launch
+padlive
+dialogue:padlive_settings
+dialogue:« ショット、ループ、ホールド »
+dialogue:padlive_pick
+padlive_party
+dialogue:library
+dialogue:« Pad Live »
+dialogue:« ページとパック »
+dialogue:« 名前 »
+dialogue:padlive_take_sheet
+dialogue:« その他 »
+live_grid/tab_Live
+live_pads_full
+dialogue:live_pad_chooser
+live_screen/tab_Live
+tab_Sons
+help_labels
+live_pads_grid

@@ -1,0 +1,14 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+tab_Structure
+console/tab_Mix
+help_labels
+tab_Sons
+dialogue:sound_chooser
+dialogue:track_menu_sheet
+dialogue:knob_automate
+dialogue:automate_sheet
+dialogue:synth_sounds_name_dialog
+dialogue:strip_sheet
+dialogue:what_plays

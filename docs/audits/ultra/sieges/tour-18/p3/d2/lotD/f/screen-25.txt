@@ -1,0 +1,4 @@
+Écran 25 (616x1371)
+texte « Condividi il brano (.zip) » @ 237,589
+texte « Per riprenderlo su un altro dispositivo: un file .zip con tutti i suoi suoni, da aprire lì in I miei progetti › Importa. » @ 308,667
+texte « Capito » @ 528,769

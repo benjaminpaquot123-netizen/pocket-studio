@@ -1,0 +1,21 @@
+Écran 38 (540x1170)
+dessin @ 270,36
+bouton « Shaker » @ 144,110
+bouton « Charley 2 · Akai MPC60 » @ 396,121
+bouton « Charley 2 · Deep house » @ 144,236
+bouton ✓ « Charley 4 · Disco / funk » [sélectionné] @ 396,236
+bouton « Charley 2 · Dubstep » @ 144,354
+bouton ✓ « Charley 4 · Hard techno » [sélectionné] @ 396,354
+bouton « Charley 2 · Jersey club » @ 144,472
+bouton « Charley 6 · LinnDrum » @ 396,472
+bouton « Charley 10 · Lo-fi hip-hop » @ 144,590
+bouton « Charley 2 · Minimal » @ 396,590
+bouton « Charley 2 · Phonk » @ 144,708
+bouton (notes sur une pile) « Tous les sons… » @ 396,708
+texte « Volume du pad » @ 234,796
+texte « 64 % » @ 480,797
+curseur [état « 64 % », à 63 %, poignée @ 336,868] @ 270,868
+texte « Place du pad » @ 238,939
+texte « D 40 » @ 484,940
+curseur [état « D 40 », à 70 %, poignée @ 360,1011] @ 270,1011
+bouton « Couper ce pad » @ 148,1098

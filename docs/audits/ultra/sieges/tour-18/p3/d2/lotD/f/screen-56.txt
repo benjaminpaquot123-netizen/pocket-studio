@@ -1,0 +1,6 @@
+Écran 56 (616x1371)
+texte « Rinomina » @ 179,554
+champ « Nome del brano 14/40 » contenu « Notte in hotel » @ 308,667
+icône ✕ @ 482,658
+texte « Annulla » @ 361,805
+texte « OK » @ 474,805

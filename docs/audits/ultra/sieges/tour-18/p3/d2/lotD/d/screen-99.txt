@@ -1,0 +1,35 @@
+Écran 99 (540x1170)
+icône (dossier ouvert) ✓ @ 149,42
+bouton « プロ » @ 330,42
+icône ● @ 407,42
+bouton ▶ « このパート » @ 487,42
+texte « サビ 2 29/100 » @ 202,144
+bouton « 116 BPM » @ 61,144
+bouton (flèches en boucle) [état « オフ »] @ 414,144
+bouton « ? » @ 495,144
+image (courbe) @ 0,0
+texte « カットオフ » [coupé] @ 124,252
+texte « 空にする » [coupé] @ 316,227
+icône (poubelle) [coupé] @ 462,221
+bouton « ループ » @ 124,420
+bouton « パートごと » @ 339,420
+bouton « 曲 » [sélectionné] @ 86,501
+bouton « 1小節に1ポイント » @ 220,582
+bouton « 1拍に1ポイント（¼小節） » [sélectionné] @ 270,683
+texte « 曲全体（100 小節）で1拍に1つの値（¼小節）。ポイント間はなめらかに変化します。 » [coupé] @ 270,766
+bouton (boussole) « ガイド  · キック：音、パターン、鳴る場所 31 % » ⌃ [état « 折りたたみ »] @ 270,819
+icône (dossier ouvert) « 曲 » @ 48,904
+bouton ▶ « 曲 » @ 309,905
+texte « 116 テンポ » @ 400,904
+icône ↶ « 元に戻す » @ 139,905
+icône ↷ « やり直す » [désactivé] @ 224,905
+icône (trois points reliés) « シェア » @ 491,905
+onglet (touches de piano) « サウンド » @ 160,1032
+onglet (curseurs) « ミックス » [sélectionné] @ 271,1032
+onglet ⋮ « その他 » @ 491,1032
+onglet (ligne brisée et points) « 構成 » @ 49,1032
+onglet (neuf points) « Live » @ 381,1032
+texte « フィードバックモード » @ 121,1140
+texte « ●  REC » @ 285,1140
+texte « ✎  メモ » @ 398,1140
+texte « ⋯ » @ 492,1140

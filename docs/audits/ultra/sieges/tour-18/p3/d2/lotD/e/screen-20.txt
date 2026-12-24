@@ -1,0 +1,15 @@
+Écran 20 (616x1371)
+texte « Aggiungi una traccia » @ 195,93
+bouton (étincelles) «   Scrivi una melodia per me » @ 308,168
+texte « Una traccia Melodia con 4 battute già scritte nella tonalità del brano. “Annulla” la toglie. » @ 308,249
+bouton (vagues) « Acid 303 Il basso che squittisce dell'acid house » @ 308,337
+texte « Oppure una traccia da riempire tu, con il suono giusto: » @ 299,414
+bouton (éclair) « Melodia (lead) Un suono acuto per una piccola melodia » @ 308,490
+bouton (nuage) « Accordi (pad) Accordi tenuti per l'atmosfera » @ 308,589
+bouton (vagues) « Basso Le note gravi sotto la batteria » @ 308,688
+bouton (vagues) « Basso 808 Il basso trap che scivola da una nota all'altra » @ 308,787
+bouton (points épars) « Arpeggio Tieni un accordo: le sue note una per una » @ 308,886
+bouton (points épars) « Pluck / percussivo Un suono corto che schiocca » @ 308,985
+bouton (micro) «   Voce (microfono): canta o rappa sul brano » @ 308,1083
+texte « Traccia vuota (suono base) » @ 308,1173
+texte « Annulla » @ 308,1263

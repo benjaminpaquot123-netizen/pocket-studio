@@ -1,0 +1,76 @@
+Écran 31 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 151,42
+texte « Pro » @ 330,42
+bouton « A » ▾ @ 405,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+bouton « ? » @ 571,114
+bouton « Synth » @ 77,186
+bouton « Melodia Lead » @ 201,186
+bouton « Melodia 2 Lead » ⋮ @ 365,186
+icône ♪ « Suono » @ 531,186
+image ← @ 10,187
+image → @ 605,187
+texte « Parte: A » @ 61,249
+bouton « ✏ Disegna » [sélectionné] @ 122,306
+bouton « ⬚ Seleziona » @ 298,306
+bouton « Vedi tutto » @ 466,306
+texte «   Zoom » [coupé] @ 561,306
+texte « − » @ 141,387
+icône « 11 batt. » ▾ @ 240,387
+texte « + » @ 339,387
+texte « Loop » @ 65,387
+texte «   Nota » @ 419,387
+bouton « 1/16 » @ 499,387
+bouton « 1/8 » [coupé, sélectionné] @ 563,387
+bouton « Accordi » @ 106,468
+bouton « Basso fantasma » @ 281,468
+texte « A tempo 50% » @ 479,468
+texte « 100% » [coupé] @ 572,468
+texte « batt. » @ 69,525
+bouton « 1 » @ 118,537
+bouton « 2 » @ 163,537
+bouton « 3 » @ 208,537
+bouton « 4 » @ 253,537
+bouton « 5 » @ 298,537
+bouton « 6 » @ 343,537
+bouton « 7 » @ 388,537
+bouton « 8 » @ 433,537
+bouton « 9 » @ 478,537
+bouton « 10 » @ 523,537
+bouton « 11 » @ 561,537
+dessin « La5 » @ 69,589
+dessin « Sol#5 » @ 69,627
+dessin « Sol5 » @ 69,665
+dessin « Fa#5 » @ 69,703
+dessin « Fa5 » @ 69,741
+dessin « Mi5 » @ 69,779
+dessin « Re#5 » @ 69,817
+dessin « Re5 » @ 69,855
+dessin « Do#5 » @ 69,893
+texte « Do5 » @ 69,931
+dessin « Si4 » @ 69,969
+dessin « La#4 » @ 69,1007
+dessin « La4 » @ 69,1045
+dessin « Sol#4 » @ 69,1083
+dessin « Sol4 » [coupé] @ 69,1110
+dessin « Griglia delle note: 32 note » [coupé] @ 335,844
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 135,1155
+icône ↷ « Ripristina » [désactivé] @ 213,1155
+bouton ▶ « il brano » @ 294,1155
+texte « 140 Tempo » @ 384,1155
+icône (trois points reliés) « Condividi » @ 471,1155
+icône (boussole) « Guida 27 % » [état « chiuso »] @ 560,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « Melodia scritta: 4 battute nella tonalità del brano, nella parte A. “Annulla” la toglie. » @ 308,999
+texte « Capito » @ 534,1065
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

@@ -1,0 +1,6 @@
+Écran 58 (616x1371)
+texte « Rinomina » @ 179,554
+champ « Nome del brano 12/40 » contenu « Brano di Sam » @ 308,667
+icône ✕ @ 482,658
+texte « Annulla » @ 361,805
+texte « OK » @ 474,805

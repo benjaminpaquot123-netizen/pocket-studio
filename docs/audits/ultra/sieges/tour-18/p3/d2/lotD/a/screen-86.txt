@@ -1,0 +1,79 @@
+Écran 86 (588x1278)
+icône ← @ 42,52
+titre « ブロック » @ 129,16
+bouton ▶ @ 123,68
+icône − @ 210,68
+texte « 125 BPM » @ 282,68
+icône + @ 354,68
+texte « ■ 停止中 » @ 447,68
+texte « REC » @ 540,68
+texte « A 小節 1/5 » [désactivé] @ 81,134
+bouton « ? » @ 543,134
+texte « 曲を書き込みました：1 パート、2 個の設定 » @ 221,191
+texte « 試聴 » @ 58,243
+icône ✕ @ 537,243
+bouton « 起動タイミング 1小節 » @ 132,330
+icône − @ 452,330
+icône + @ 540,330
+texte « マス » @ 394,330
+texte « 8 » @ 496,330
+bouton « ? » @ 274,330
+texte « ドラム » @ 153,394
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 153,430
+texte « Acid 303 » @ 274,394
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 274,430
+texte « シンセ » @ 395,394
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 395,430
+texte « ライブパッド » @ 516,394
+bouton (haut-parleur et ondes) [allumé, état « オン »] @ 516,430
+bouton « ? » @ 51,414
+bouton « A » @ 51,484
+dessin @ 153,484
+dessin « Acid 303 · A · 空 » @ 274,484
+dessin @ 395,484
+dessin @ 516,484
+bouton « B » @ 51,535
+dessin @ 153,535
+dessin « Acid 303 · B · 空 » @ 274,535
+dessin @ 395,535
+dessin @ 516,535
+bouton « C » [coupé] @ 51,565
+dessin [coupé] @ 153,565
+dessin « Acid 303 · C · 空 » [coupé] @ 274,565
+dessin [coupé] @ 395,565
+dessin [coupé] @ 516,565
+bouton « ■ 全部 » @ 51,606
+bouton « ■ » @ 153,606
+bouton « ■ » @ 274,606
+bouton « ■ » @ 395,606
+bouton « ■ » @ 516,606
+texte « ブロック » @ 52,693
+bouton « パッド » [sélectionné] @ 121,693
+texte « エフェクト » @ 195,693
+texte « ノート » @ 269,693
+texte « Acid 303 » @ 359,693
+icône (quatre coins) @ 462,693
+icône ⌄ @ 540,693
+bouton « ビルドアップ 1回 » [coupé] @ 98,760
+bouton « インパクト 1回 » [coupé] @ 228,760
+bouton « ドロップ 1回 » [coupé] @ 358,761
+bouton « + » [coupé] @ 489,761
+texte « パッド 8：掛け声「Go go go!」 » @ 191,811
+bouton (notes sur une pile) «   サウンドライブラリ » @ 294,872
+bouton (étincelles) «  生成 » @ 163,953
+bouton (feuille et flèche) «  デバイスから » @ 424,953
+texte « 「生成」で文章からループを作り（サウンド › ボーカル › 生成）、空いているライブパッドに置きます。 » @ 294,1025
+bouton « ループ » [coupé] @ 95,1081
+bouton « 1回 » [coupé, sélectionné] @ 200,1081
+bouton « ? » [coupé] @ 270,1083
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » [sélectionné] @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « テイクのライブパッドはオーディオトラック「Pads live」に入っています。 » @ 294,339
+texte « OK » @ 514,406
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

@@ -1,0 +1,25 @@
+Écran 8 (540x1170)
+texte « Changer le son » @ 157,36
+icône ▶ @ 426,54
+icône ✕ @ 498,54
+texte « Pour le pad 1 (Kick) » @ 140,78
+onglet ◎ « Kicks » [sélectionné] @ 91,143
+onglet ○ « Caisses claires » @ 310,143
+onglet (main) « Claps » [coupé] @ 489,143
+titre « SONS » @ 102,233
+icône ← @ 78,299
+texte « Sons intégrés » @ 306,299
+bouton ◎ « Kick ✓ Sur le pad maintenant » [sélectionné] @ 270,408
+bouton « Poser » @ 410,409
+icône ☆ @ 298,409
+bouton ◎ « Kick 2 » @ 270,530
+icône ☆ @ 298,530
+bouton « Poser » @ 410,530
+texte « Touche un son pour l'écouter, « Poser » pour le mettre sur le pad 1 (Kick). » @ 270,644
+titre « NOUVEAUX SONS » @ 238,788
+texte « 84 » @ 466,787
+texte « Nouveaux packs : 31 · mises à jour : 53 (337,9 Mo). » @ 270,864
+bouton « Tout compléter » @ 270,953
+titre « PACKS DE SONS » @ 194,1077
+bouton « ? » @ 323,1077
+texte « À télécharger seulement si tu veux ; chaque pack peut se supprimer pour libérer la place. » [coupé] @ 270,1141

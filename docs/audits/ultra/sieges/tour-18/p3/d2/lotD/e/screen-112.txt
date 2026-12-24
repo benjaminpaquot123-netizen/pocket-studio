@@ -1,0 +1,59 @@
+Écran 112 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « H partenza 29/32 » ▾ @ 247,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+bouton « ? » @ 129,195
+icône (étincelles) «  Effetti del pad » @ 480,196
+texte « Volumi » @ 72,196
+texte « Batteria » @ 84,275
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 57,358
+bouton (casque) [état « disattivo »] @ 111,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 84,447] @ 84,523
+texte « +0,0 » @ 84,668
+texte « Acid 303 » @ 204,275
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 177,358
+bouton (casque) [état « disattivo »] @ 231,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 204,447] @ 204,523
+texte « +0,0 » @ 204,668
+texte « Synth » @ 324,275
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 297,358
+bouton (casque) [état « disattivo »] @ 351,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 324,447] @ 324,523
+texte « +0,0 » @ 324,668
+texte « Melodia » @ 444,275
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 417,358
+bouton (casque) [état « disattivo »] @ 471,358
+curseur [état « +0,0 dB », à 80 %, poignée @ 444,447] @ 444,523
+texte « +0,0 » @ 444,668
+texte « Melodia 2 » [coupé] @ 531,275
+bouton (haut-parleur et ondes) [coupé, allumé, état « attivo »] @ 531,358
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 536,447] @ 536,523
+texte « +0,0 » [coupé] @ 547,668
+bouton › « Mostra i suoi suoni » @ 84,741
+bouton › @ 574,502
+image (courbe) @ 60,876
+texte « Curve ed effetti » @ 182,849
+texte « Ancora non si muove niente: fai aprire un filtro, salire un volume… » @ 333,894
+bouton « Automatizza » @ 172,969
+bouton « Cosa suona » @ 444,969
+bouton (boussole) « Guida  · Lo stile, il tempo e la tonalità 43 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

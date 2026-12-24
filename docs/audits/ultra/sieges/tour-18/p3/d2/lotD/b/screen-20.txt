@@ -1,0 +1,217 @@
+Écran 20 (540x1170)
+icône (dossier ouvert) ✓ @ 136,42
+bouton « Simple » @ 318,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Partie : A » ▾ @ 96,198
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » [coupé] @ 384,253
+bouton ● «  Enregistrer mes pads » @ 168,337
+icône (chronomètre) «  1 » @ 374,337
+icône (horloge et flèche) @ 476,337
+titre « PAS : TOUS LES PADS » @ 230,448
+bouton « ? » @ 395,448
+bouton « Tous les pads » [sélectionné] @ 159,507
+texte « Kick » @ 96,572
+bouton [sélectionné, état « coup, force 100 % »] @ 162,571
+bouton [état « vide »] @ 183,571
+bouton [état « vide »] @ 204,571
+bouton [état « vide »] @ 225,571
+bouton [sélectionné, état « coup, force 100 % »] @ 246,571
+bouton [état « vide »] @ 268,571
+bouton [état « vide »] @ 290,571
+bouton [état « vide »] @ 312,571
+bouton [sélectionné, état « coup, force 100 % »] @ 334,571
+bouton [état « vide »] @ 356,571
+bouton [état « vide »] @ 378,571
+bouton [état « vide »] @ 400,571
+bouton [sélectionné, état « coup, force 100 % »] @ 422,571
+bouton [état « vide »] @ 444,571
+bouton [état « vide »] @ 466,571
+bouton [état « vide »] @ 488,571
+texte « Kick 2 » @ 96,608
+bouton [état « vide »] @ 162,607
+bouton [état « vide »] @ 183,607
+bouton [état « vide »] @ 204,607
+bouton [état « vide »] @ 225,607
+bouton [état « vide »] @ 246,607
+bouton [état « vide »] @ 268,607
+bouton [état « vide »] @ 290,607
+bouton [état « vide »] @ 312,607
+bouton [état « vide »] @ 334,607
+bouton [état « vide »] @ 356,607
+bouton [état « vide »] @ 378,607
+bouton [état « vide »] @ 400,607
+bouton [état « vide »] @ 422,607
+bouton [état « vide »] @ 444,607
+bouton [état « vide »] @ 466,607
+bouton [état « vide »] @ 488,607
+texte « Caisse » @ 96,644
+bouton [état « vide »] @ 162,643
+bouton [état « vide »] @ 183,643
+bouton [état « vide »] @ 204,643
+bouton [état « vide »] @ 225,643
+bouton [sélectionné, état « coup, force 100 % »] @ 246,643
+bouton [état « vide »] @ 268,643
+bouton [état « vide »] @ 290,643
+bouton [état « vide »] @ 312,643
+bouton [état « vide »] @ 334,643
+bouton [état « vide »] @ 356,643
+bouton [état « vide »] @ 378,643
+bouton [état « vide »] @ 400,643
+bouton [état « vide »] @ 422,643
+bouton [état « vide »] @ 444,643
+bouton [état « vide »] @ 466,643
+bouton [état « vide »] @ 488,643
+texte « Caisse 2 » @ 96,680
+bouton [état « vide »] @ 162,679
+bouton [état « vide »] @ 183,679
+bouton [état « vide »] @ 204,679
+bouton [état « vide »] @ 225,679
+bouton [état « vide »] @ 246,679
+bouton [état « vide »] @ 268,679
+bouton [état « vide »] @ 290,679
+bouton [état « vide »] @ 312,679
+bouton [état « vide »] @ 334,679
+bouton [état « vide »] @ 356,679
+bouton [état « vide »] @ 378,679
+bouton [état « vide »] @ 400,679
+bouton [état « vide »] @ 422,679
+bouton [état « vide »] @ 444,679
+bouton [état « vide »] @ 466,679
+bouton [état « vide »] @ 488,679
+texte « Clap » @ 96,716
+bouton [état « vide »] @ 162,715
+bouton [état « vide »] @ 183,715
+bouton [état « vide »] @ 204,715
+bouton [état « vide »] @ 225,715
+bouton [état « vide »] @ 246,715
+bouton [état « vide »] @ 268,715
+bouton [état « vide »] @ 290,715
+bouton [état « vide »] @ 312,715
+bouton [état « vide »] @ 334,715
+bouton [état « vide »] @ 356,715
+bouton [état « vide »] @ 378,715
+bouton [état « vide »] @ 400,715
+bouton [état « vide »] @ 422,715
+bouton [état « vide »] @ 444,715
+bouton [état « vide »] @ 466,715
+bouton [état « vide »] @ 488,715
+texte « Charley » @ 96,752
+bouton [état « vide »] @ 162,751
+bouton [état « vide »] @ 183,751
+bouton [état « vide »] @ 204,751
+bouton [état « vide »] @ 225,751
+bouton [état « vide »] @ 246,751
+bouton [état « vide »] @ 268,751
+bouton [état « vide »] @ 290,751
+bouton [état « vide »] @ 312,751
+bouton [état « vide »] @ 334,751
+bouton [état « vide »] @ 356,751
+bouton [état « vide »] @ 378,751
+bouton [état « vide »] @ 400,751
+bouton [état « vide »] @ 422,751
+bouton [état « vide »] @ 444,751
+bouton [état « vide »] @ 466,751
+bouton [état « vide »] @ 488,751
+texte « Charley ouvert » @ 96,788
+bouton [état « vide »] @ 162,787
+bouton [état « vide »] @ 183,787
+bouton [état « vide »] @ 204,787
+bouton [état « vide »] @ 225,787
+bouton [état « vide »] @ 246,787
+bouton [état « vide »] @ 268,787
+bouton [état « vide »] @ 290,787
+bouton [état « vide »] @ 312,787
+bouton [état « vide »] @ 334,787
+bouton [état « vide »] @ 356,787
+bouton [état « vide »] @ 378,787
+bouton [état « vide »] @ 400,787
+bouton [état « vide »] @ 422,787
+bouton [état « vide »] @ 444,787
+bouton [état « vide »] @ 466,787
+bouton [état « vide »] @ 488,787
+texte « Tom grave » @ 96,824
+bouton [état « vide »] @ 162,823
+bouton [état « vide »] @ 183,823
+bouton [état « vide »] @ 204,823
+bouton [état « vide »] @ 225,823
+bouton [état « vide »] @ 246,823
+bouton [état « vide »] @ 268,823
+bouton [état « vide »] @ 290,823
+bouton [état « vide »] @ 312,823
+bouton [état « vide »] @ 334,823
+bouton [état « vide »] @ 356,823
+bouton [état « vide »] @ 378,823
+bouton [état « vide »] @ 400,823
+bouton [état « vide »] @ 422,823
+bouton [état « vide »] @ 444,823
+bouton [état « vide »] @ 466,823
+bouton [état « vide »] @ 488,823
+texte « Tom médium » @ 96,860
+bouton [état « vide »] @ 162,859
+bouton [état « vide »] @ 183,859
+bouton [état « vide »] @ 204,859
+bouton [état « vide »] @ 225,859
+bouton [état « vide »] @ 246,859
+bouton [état « vide »] @ 268,859
+bouton [état « vide »] @ 290,859
+bouton [état « vide »] @ 312,859
+bouton [état « vide »] @ 334,859
+bouton [état « vide »] @ 356,859
+bouton [état « vide »] @ 378,859
+bouton [état « vide »] @ 400,859
+bouton [état « vide »] @ 422,859
+bouton [état « vide »] @ 444,859
+bouton [état « vide »] @ 466,859
+bouton [état « vide »] @ 488,859
+texte « Tom aigu » @ 96,896
+bouton [état « vide »] @ 162,895
+bouton [état « vide »] @ 183,895
+bouton [état « vide »] @ 204,895
+bouton [état « vide »] @ 225,895
+bouton [état « vide »] @ 246,895
+bouton [état « vide »] @ 268,895
+bouton [état « vide »] @ 290,895
+bouton [état « vide »] @ 312,895
+bouton [état « vide »] @ 334,895
+bouton [état « vide »] @ 356,895
+bouton [état « vide »] @ 378,895
+bouton [état « vide »] @ 400,895
+bouton [état « vide »] @ 422,895
+bouton [état « vide »] @ 444,895
+bouton [état « vide »] @ 466,895
+bouton [état « vide »] @ 488,895
+texte « Rim » [coupé] @ 96,917
+bouton [coupé, état « vide »] @ 162,916
+bouton [coupé, état « vide »] @ 183,916
+bouton [coupé, état « vide »] @ 204,916
+bouton [coupé, état « vide »] @ 225,916
+bouton [coupé, état « vide »] @ 246,916
+bouton [coupé, état « vide »] @ 268,916
+bouton [coupé, état « vide »] @ 290,916
+bouton [coupé, état « vide »] @ 312,916
+bouton [coupé, état « vide »] @ 334,916
+bouton [coupé, état « vide »] @ 356,916
+bouton [coupé, état « vide »] @ 378,916
+bouton [coupé, état « vide »] @ 400,916
+bouton [coupé, état « vide »] @ 422,916
+bouton [coupé, état « vide »] @ 444,916
+bouton [coupé, état « vide »] @ 466,916
+bouton [coupé, état « vide »] @ 488,916
+icône ↶ « Annuler » @ 41,954
+image ↷ @ 112,942
+bouton ▶ « le morceau » @ 195,954
+texte « 120 Tempo » @ 290,954
+icône ⋮ « Plus » @ 373,954
+icône (boussole) « Guide 17 % » [état « replié »] @ 471,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

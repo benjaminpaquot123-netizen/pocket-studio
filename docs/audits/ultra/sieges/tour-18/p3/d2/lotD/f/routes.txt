@@ -1,0 +1,17 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« Condividi il mio brano · Notte »
+dialogue:share_bilan
+dialogue:my_exports
+dialogue:« Condividi il file · Notte-in-h »
+dialogue:« Condividi il brano (.zip) · No »
+dialogue:« Condividi il brano (.zip) »
+dialogue:projects
+dialogue:?
+dialogue:project_opening_p-d4589564
+dialogue:project_name_field
+dialogue:share_sheet

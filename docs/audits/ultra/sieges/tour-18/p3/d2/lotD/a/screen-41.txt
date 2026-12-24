@@ -1,0 +1,31 @@
+Écran 41 (588x1278)
+dessin @ 294,36
+bouton « なし » [coupé, sélectionné] @ 70,76
+bouton « グループ 1 » [coupé] @ 201,76
+bouton « グループ 2 » [coupé] @ 362,76
+bouton « グループ 3 » @ 99,141
+bouton « グループ 4 » @ 263,141
+texte « ループの長さ » @ 87,210
+bouton « 1拍 » @ 64,280
+bouton « 2 拍 » @ 160,280
+bouton « 1小節 » @ 267,280
+bouton « 2 小節 » [sélectionné] @ 385,280
+bouton « 4 小節 » @ 507,280
+bouton « 8 小節 » @ 79,364
+texte « 音量 » @ 46,433
+curseur [état « 100% », à 50 %, poignée @ 294,503] @ 294,503
+bouton « − » @ 313,593
+texte « ノーマル » @ 417,593
+bouton « + » @ 520,593
+texte « ピッチ » @ 141,593
+bouton « 逆再生 » @ 80,683
+bouton « ? » @ 227,758
+texte « アタック: くっきり » @ 115,758
+curseur [état « くっきり », à 0 %, poignée @ 30,834] @ 294,834
+texte « リリース: くっきり » @ 114,903
+curseur [état « くっきり », à 0 %, poignée @ 30,973] @ 294,973
+bouton « 音を変更 » @ 156,1063
+bouton « 空にする » @ 432,1063
+champ « 名前 7/24 » contenu « マイテイク 1 » @ 272,1182
+icône ✕ @ 485,1173
+bouton « ? » @ 542,1182

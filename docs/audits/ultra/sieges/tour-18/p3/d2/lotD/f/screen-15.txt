@@ -1,0 +1,7 @@
+Écran 15 (616x1371)
+texte « Condividi il mio brano · Notte-in-hotel-brano-streaming-20261224-055906.m4a » @ 308,506
+bouton « WhatsApp » @ 308,589
+bouton « Messages » @ 308,661
+bouton « Gmail » @ 308,733
+bouton « Drive » @ 308,805
+bouton « Files » @ 308,877

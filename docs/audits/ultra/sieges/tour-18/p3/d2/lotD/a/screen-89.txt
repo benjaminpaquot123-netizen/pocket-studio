@@ -1,0 +1,44 @@
+Écran 89 (588x1278)
+icône (dossier ouvert) ✓ « Live 保存しました » @ 182,42
+bouton « プロ » @ 392,42
+icône ● @ 465,42
+bouton ▶ « このパート » @ 540,42
+bouton « 125  BPM » @ 73,114
+icône « A 小節 1/5 » ▾ @ 218,114
+bouton (flèches en boucle) [état « オフ »] @ 462,114
+bouton « ? » @ 543,114
+onglet « ドラム 16パッド » @ 79,183
+onglet « ボーカル 1 トラック » @ 228,183
+onglet « リミックス 分離 » @ 390,183
+bouton « シンセ » [coupé] @ 523,183
+image → @ 577,184
+icône ← «  プロジェクトに戻る » @ 130,258
+onglet « オーディオトラック » [coupé] @ 67,330
+onglet « リミックス » @ 211,330
+onglet « チューナー » @ 364,330
+onglet « 生成 » [sélectionné] @ 508,330
+image › @ 15,330
+titre « 文章から音を作る » @ 165,429
+bouton « ? » @ 267,429
+texte « 聞きたい音を書くと（「drum loop」「warm pad」…）、アプリが作ってくれます。 まずモデルが必要です：858 MB、1回だけ。Wi-Fi 推奨。 » @ 294,508
+texte « ダウンロード中… 0 % » @ 163,584
+bouton « キャンセル » @ 294,680
+texte « Powered by Stability AI · Stable Audio Open Small, Stability AI Community ライセンス。 音はデバイス上で作られます。ネット不要。 » @ 294,798
+bouton (boussole) « ガイド  · ビートを置こう 10 % » ⌃ [état « 折りたたみ »] @ 294,990
+icône (dossier ouvert) « 曲 » @ 48,1062
+icône ↶ « 元に戻す » @ 147,1062
+icône ↷ « やり直す » [désactivé] @ 240,1062
+bouton ▶ « 曲 » @ 333,1062
+texte « 125 テンポ » @ 432,1062
+icône (trois points reliés) « シェア » @ 531,1062
+onglet (ligne brisée et points) « 構成 » @ 54,1158
+onglet (touches de piano) « サウンド » [sélectionné] @ 174,1158
+onglet (curseurs) « ミックス » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « その他 » @ 534,1158
+texte « テイクのライブパッドはオーディオトラック「Pads live」に入っています。 » @ 294,833
+texte « OK » @ 514,900
+texte « ●  REC » @ 360,1248
+texte « ✎  メモ » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « フィードバックモード » @ 162,1248

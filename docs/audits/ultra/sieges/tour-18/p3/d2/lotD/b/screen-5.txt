@@ -1,0 +1,44 @@
+Écran 5 (540x1170)
+icône (dossier ouvert) ✓ @ 136,42
+bouton « Simple » @ 318,42
+icône ● @ 408,42
+bouton ▶ « cette partie » @ 487,42
+bouton « 120 Tempo » @ 60,123
+bouton « ? » @ 495,123
+icône « Partie : A » ▾ @ 96,198
+bouton « Kick » @ 78,294
+bouton « Kick 2 » @ 206,294
+bouton « Caisse » @ 334,294
+bouton « Caisse 2 » @ 462,294
+bouton « Clap » @ 78,384
+bouton « Charley » @ 206,384
+bouton « Charley ouvert » @ 334,384
+bouton « Tom grave » @ 462,384
+bouton « Tom médium » @ 78,474
+bouton « Tom aigu » @ 206,474
+bouton « Rim » @ 334,474
+bouton « Cowbell » @ 462,474
+bouton « Cymbale » @ 78,564
+bouton « Shaker » @ 206,564
+bouton « Conga » @ 334,564
+bouton « Zap » @ 462,564
+texte « Les pads sonnent, les cases gardent les coups. Appui long : changer le son. » @ 411,704
+bouton « Kit : Classique » ▾ @ 153,705
+bouton ● «  Enregistrer mes pads » @ 168,862
+icône (chronomètre) «  1 » @ 374,862
+icône (horloge et flèche) @ 476,862
+icône ↶ « Annuler » [désactivé] @ 41,954
+image ↷ @ 113,942
+bouton ▶ « le morceau » @ 199,954
+texte « 120 Tempo » @ 297,954
+icône ⋮ « Plus » @ 381,954
+icône (boussole) « Guide 5 % » [état « replié »] @ 475,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » [sélectionné] @ 160,1050
+onglet (touches de piano) « Clavier » @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

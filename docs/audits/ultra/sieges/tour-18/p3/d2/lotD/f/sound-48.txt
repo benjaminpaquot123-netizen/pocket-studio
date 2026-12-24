@@ -1,0 +1,2 @@
+Son : rien ne joue.
+Banc : ce geste dans la fenêtre à champ de texte a pris 40 s réelles au banc ; un téléphone répond tout de suite. Note-le dans « incidents-banc » avec banc?: temps.

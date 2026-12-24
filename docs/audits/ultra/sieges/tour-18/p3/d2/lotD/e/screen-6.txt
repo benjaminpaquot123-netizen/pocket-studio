@@ -1,0 +1,21 @@
+Écran 6 (616x1371)
+icône ← @ 54,48
+texte « Nuovo brano » @ 344,48
+texte « Uno stile con un tocco » @ 317,141
+image ♪ @ 81,171
+texte « Tocca uno stile: un brano completo, pronto da ascoltare. » @ 357,192
+bouton « Techno » @ 104,270
+bouton « House » @ 236,270
+bouton « Trap » @ 353,270
+bouton « Pop » @ 457,270
+bouton « Lo-fi hip-hop » @ 134,354
+bouton « Dubstep » @ 305,354
+bouton (éclair) « Fammi un brano Scegli uno stile: l'app fa il brano, la Guida ti aiuta a finirlo. » → @ 308,501
+texte « Nome del brano: quello dello stile, o “Il mio progetto 1”  ✎ » @ 308,636
+bouton (chapeau de diplômé) « Imparo Fai tutto il brano da solo, passo dopo passo: io ti spiego e controllo. » → @ 308,771
+bouton (crayon) « Parto da zero Ancora nessuna nota: una batteria e un synth aspettano le tue. » → @ 308,933
+texte « Stile del brano vuoto: Senza stile ▾ » @ 222,1056
+bouton « Altri modi per iniziare Tutti gli stili · Ritmo di partenza · Demo · Remix · Importa un brano » ⌃ @ 308,1155
+titre « PARTI DA UNO STILE » @ 141,1236
+texte « Un tocco, un brano completo da 2 a 6 minuti secondo lo stile, pronto da ascoltare. » [coupé] @ 308,1261
+bouton « ↓ Più in basso » @ 474,1305

@@ -1,0 +1,6 @@
+Écran 39 (616x1371)
+texte « 1 battuta » @ 269,471
+texte « 2 battute » @ 269,543
+texte « 4 battute » @ 269,615
+texte « 8 battute » @ 269,687
+texte « 16 battute » @ 269,759

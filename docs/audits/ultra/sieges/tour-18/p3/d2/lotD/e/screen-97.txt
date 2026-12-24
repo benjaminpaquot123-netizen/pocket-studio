@@ -1,0 +1,56 @@
+Écran 97 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « E batt. 17/32 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Linea del tempo » [sélectionné] @ 117,183
+onglet « Parti » @ 268,183
+bouton » [sélectionné] @ 360,183
+bouton (flèches en boucle) @ 432,183
+icône ⇕ @ 507,183
+icône (quatre coins) @ 580,183
+texte « Parti » @ 41,245
+texte « Battute » @ 54,285
+dessin @ 395,262
+texte « Batteria » @ 66,337
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,394
+bouton (casque) [état « disattivo »] @ 125,394
+texte « Acid 303 » @ 72,461
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,518
+bouton (casque) [état « disattivo »] @ 125,518
+texte « Synth » @ 56,585
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,642
+bouton (casque) [état « disattivo »] @ 125,642
+texte « Melodia » @ 67,709
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,766
+bouton (casque) [état « disattivo »] @ 125,766
+texte « Melodia 2 » @ 77,833
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,890
+bouton (casque) [état « disattivo »] @ 125,890
+texte « Basso » @ 58,957
+bouton (haut-parleur et ondes) [allumé, état « attivo »] @ 56,1014
+bouton (casque) [état « disattivo »] @ 125,1014
+dessin « Linea del tempo: 8 parti, 6 tracce » @ 395,673
+icône (loupe +) @ 562,846
+icône (loupe −) @ 562,918
+icône (flèches vers les coins) @ 562,990
+bouton (boussole) « Guida  · Lo stile, il tempo e la tonalità 39 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » [désactivé] @ 249,1155
+bouton ■ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

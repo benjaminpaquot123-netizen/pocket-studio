@@ -1,0 +1,59 @@
+Écran 68 (616x1371)
+icône (dossier ouvert) ✓ « Il mio progetto 1 Salvato » @ 190,42
+texte « Pro » @ 408,42
+icône ● @ 480,42
+bouton ▶ « questa parte » @ 561,42
+bouton « 140  BPM » @ 73,114
+icône « H batt. 29/32 » ▾ @ 226,114
+bouton (flèches en boucle) « Loop » [état « disattivo »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Linea del tempo » @ 129,186
+onglet « Parti » [sélectionné] @ 280,186
+titre « IL BRANO » @ 136,279
+bouton « ? » @ 208,279
+texte « Tocca una parte per regolarne la durata; ▶ suona il brano da lì. » @ 308,340
+texte « Piano: A → B → C → D → E → F → G → H » @ 241,394
+texte « 32 battute · 0:41 » @ 308,433
+bouton « Accordi del brano A, B, C, D, E, F, G, H Do  La m  Fa  Do Tocca per cambiare gli accordi di tutto il brano. » @ 308,570
+icône ▶ @ 78,704
+texte « A · Parte 1 4 batt. » @ 206,704
+icône − [désactivé] @ 334,704
+icône + @ 466,704
+icône ⋮ @ 538,704
+texte « × 1 » @ 400,704
+icône ▶ @ 78,800
+texte « B · Parte 2 4 batt. » @ 206,800
+icône − [désactivé] @ 334,800
+icône + @ 466,800
+icône ⋮ @ 538,800
+texte « × 1 » @ 400,800
+icône ▶ @ 78,896
+texte « C · Parte 3 4 batt. » @ 206,896
+icône − [désactivé] @ 334,896
+icône + @ 466,896
+icône ⋮ @ 538,896
+texte « × 1 » @ 400,896
+icône ▶ @ 78,992
+texte « D · Parte 4 4 batt. » @ 206,992
+icône − [désactivé] @ 334,992
+icône + @ 466,992
+icône ⋮ @ 538,992
+texte « × 1 » @ 400,992
+icône ▶ [coupé] @ 78,1046
+texte « E · Parte 5 4 batt. » [coupé] @ 206,1046
+bouton (boussole) « Guida  · Lo stile, il tempo e la tonalità 39 % » ⌃ [état « chiuso »] @ 308,1083
+icône (dossier ouvert) « Brani » @ 48,1155
+icône ↶ « Annulla » @ 152,1155
+icône ↷ « Ripristina » @ 249,1155
+bouton ▶ « il brano » @ 347,1155
+texte « 140 Tempo » @ 451,1155
+icône (trois points reliés) « Condividi » @ 554,1155
+onglet (ligne brisée et points) « Struttura » [sélectionné] @ 56,1251
+onglet (touches de piano) « Suoni » @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Altro » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Annota » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Modalità feedback » @ 176,1341

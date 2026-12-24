@@ -1,0 +1,10 @@
+Écran 65 (588x1278)
+texte « De bovenste balk » @ 168,333
+texte « 📁 De naam van het nummer: tik erop om je nummers te openen, te maken of te delen. » @ 294,408
+texte « ↶ ↷ Ongedaan maken en opnieuw: je kunt altijd terug. » @ 294,498
+texte « ● Opnemen: wat je speelt (klavier, pads, MIDI-keyboard) wordt in de maat vastgelegd. » @ 294,588
+texte « ▶ Afspelen en stoppen, op elk scherm. » @ 254,660
+texte « ▶ speelt het hele nummer; ‘⟳ Lus’, vlak eronder, herhaalt het getoonde deel. Tik op het tempo om het te wijzigen, houd de naam van het nummer vast om het te hernoemen. » @ 294,768
+texte « Overslaan » @ 100,930
+texte « Terug » @ 340,930
+bouton « Volgende » @ 473,930

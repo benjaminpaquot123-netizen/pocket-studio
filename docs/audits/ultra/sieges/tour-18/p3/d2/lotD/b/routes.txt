@@ -1,0 +1,9 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:library
+dialogue:pad_sheet
+dialogue:tempo_sheet
+tab_simple_Clavier
+dialogue:track_add_sheet
+synth/tab_simple_Clavier

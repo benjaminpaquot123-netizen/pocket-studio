@@ -1,0 +1,48 @@
+{
+  "siege": "f",
+  "niveau": "2",
+  "options": {
+    "lang": "it",
+    "device": "phone411",
+    "font": "100",
+    "mode": "simple",
+    "theme": "daltonien",
+    "gestes.max": "120",
+    "mission": "exports",
+    "timeout.minutes": "30",
+    "niveau": "2"
+  },
+  "mesures": {
+    "gestes": 56,
+    "images": 3,
+    "gestes_premier_son": 5,
+    "gestes_premier_partage": 11,
+    "touchers_a_vide": 0,
+    "touchers_desactives": 0,
+    "retours": 1,
+    "retours_immediats": 1,
+    "ecrans": 63,
+    "ecrans_revisites": 22,
+    "defilements_sans_toucher": 0,
+    "appels_aide": 1,
+    "abandon": null,
+    "gels": 0,
+    "moteur_absent": 0,
+    "refus_pouce": 0,
+    "constats_layout": 47,
+    "plantage": false,
+    "fin": "fin",
+    "premier_ecran_s": {
+      "reel": 0.6,
+      "simule": 2.4,
+      "jvm": 270.2,
+      "travail_de_fond": false,
+      "vide": false,
+      "attente_banc": 0.0,
+      "verdict": "-"
+    }
+  },
+  "mission": "exports",
+  "resultat": "non",
+  "pourquoi": "manque : Spotify (−14,0 LUFS ±1, crête ≤ −1 dBTP), club (−9,0 LUFS ±1, crête ≤ −1 dBTP) — Notte-di-Sam-brano-club-20261224-060145.m4a −10,9 LUFS, crête 3,3 dBTP; Notte-in-hotel-brano-streaming-20261224-055906.m4a −14,1 LUFS, crête 1,0 dBTP"
+}

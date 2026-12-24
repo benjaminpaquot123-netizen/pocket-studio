@@ -1,0 +1,36 @@
+Écran 71 (616x1371)
+dessin @ 308,36
+texte « Parte 2 · B » @ 104,96
+texte « Chiudi » @ 540,108
+texte « 4 batt. » @ 57,129
+bouton (étincelles) « Variazione » @ 163,201
+bouton (crayon) « Tutte le parti » [désactivé] @ 453,201
+bouton (barres de son) « Fill alla fine » @ 163,300
+bouton ❚❚ « Break dopo · 4 batt. » @ 453,300
+bouton ❚❚ « Break dopo · 8 batt. » @ 163,399
+bouton (courbe qui monte) « Build-up prima · 4 batt. » @ 453,399
+bouton (courbe qui monte) « Build-up prima · 8 batt. » @ 163,498
+bouton (haut-parleur et ondes) « Fade in » @ 453,498
+bouton (haut-parleur et une onde) « Fade out » @ 163,597
+bouton (drapeau) « Aggiungi un finale » @ 453,597
+bouton + « Aggiungi una strofa » @ 163,696
+texte « Energia: 3 » @ 75,768
+bouton « 1 · pad » @ 81,834
+bouton « 2 · + basso » @ 229,834
+bouton « 3 · + batteria » [sélectionné] @ 407,834
+bouton « 4 · a tutta » @ 96,915
+texte « Lunghezza » @ 80,981
+champ « battute » contenu « 4 » @ 364,1060
+icône ✕ @ 411,1067
+icône − @ 60,1060
+icône + @ 141,1060
+texte « ×2 » @ 229,1060
+texte « OK » [désactivé] @ 499,1060
+texte « Parte » @ 50,1139
+icône (crayon) « Rinomina » @ 108,1205
+icône ↑ « Sposta su » @ 284,1205
+icône ↓ « Sposta giù » @ 467,1205
+icône (deux feuilles) « Duplica » @ 98,1277
+icône + « Inserisci dopo » @ 287,1277
+icône (poubelle) « Togli » @ 462,1277
+bouton (curseurs) « Cosa suona » › [coupé] @ 308,1349

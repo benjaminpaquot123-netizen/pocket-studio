@@ -1,0 +1,388 @@
+#0 SIEGE lang=nl device=phone font=100 mode=simple theme=- fresh=non gestes.max=140 lit=oui main=both amenee=remix
+#0 PREMIER ECRAN reel_s=9.5 simule_s=2.4 jvm_s=21.5 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 294 1008 (welcome_remix)
+#0 AMENEE > touche 294 684 (mode_card_simple)
+#0 AMENEE prête (?)
+#1 ROUTE ? | MODE simple | EMPREINTE 7c62e8736c | project=p-ed81eea1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 517
+#1 DOIGT remix_pick « Kies een nummer »
+#2 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 070bdf790c | project=p-ed81eea1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « Om een nummer te scheiden, downloadt de app eerst het model: 174 MB, maar één keer. » 2.64:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « Daarna splitst de app je nummer in drums, bas, zang en de rest: alles voor je remix. » 3.86:1 (needs 4.5:1, 14 sp)
+#2 > touche 297 750
+#2 DOIGT remix_model_ask_ok « Kies het nummer, download dan het model »
+#3 ROUTE remix_page | MODE simple | EMPREINTE 6278d7d9f3 | project=p-ed81eea1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 414 1158
+#3 DOIGT tab_simple_Mix « Mix »
+#4 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9611bd97be | project=p-ed81eea1 no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT CONTRAST « Acid 303 » 4.42:1 (needs 4.5:1, 13 sp)
+#4 > touche 54 1158
+#4 DOIGT tab_simple_Morceau « Mijn nummer »
+#5 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c2770c1550 | project=p-ed81eea1 no tuto
+#5 SON Son : rien ne joue.
+#5 > touche 294 205
+#5 DOIGT separation_running « Scheiden van ‘Ma chanson préférée’: 10 % »
+#6 ROUTE remix_page | MODE simple | EMPREINTE 01b7fa433c | project=p-ed81eea1 no tuto
+#6 SON Son : rien ne joue.
+#6 > attends 60
+#7 ROUTE ? | MODE simple | EMPREINTE f0f686d7c9 | project=p-ed81eea1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 294 903
+#7 DOIGT cut_song_3a02635f77d71cd9a979f25b «  Knippen wat ik wil »
+#8 ROUTE cut_screen | MODE simple | EMPREINTE 0fe8b6ac79 | project=p-ed81eea1 no tuto
+#8 SON Son : rien ne joue.
+#8 > touche 210 888
+#8 DOIGT cut_stem_0 « Drums »
+#9 ROUTE cut_screen | MODE simple | EMPREINTE 6de8a4ab01 | project=p-ed81eea1 no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 75 888
+#9 DOIGT cut_stem_3 « Zang »
+#10 ROUTE cut_screen | MODE simple | EMPREINTE 0fe8b6ac79 | project=p-ed81eea1 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 528 267
+#10 DOIGT cut_play « Luisteren vanaf de oranje lijn »
+#11 ROUTE cut_screen | MODE simple | EMPREINTE 94d5916ec7 | project=p-ed81eea1 no tuto
+#11 SON Son : un bout de la chanson joue : la voix seule, 36,0 s.
+#11 > touche 240 570
+#11 DOIGT rien
+#12 ROUTE cut_screen | MODE simple | EMPREINTE 94d5916ec7 | project=p-ed81eea1 no tuto
+#12 SON Son : un bout de la chanson joue : la voix seule, 36,0 s.
+#12 > touche 227 792
+#12 DOIGT cut_end « Einde hier »
+#13 ROUTE cut_screen | MODE simple | EMPREINTE 6f3ffb5c96 | project=p-ed81eea1 no tuto
+#13 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#13 > touche 377 600
+#13 DOIGT rien
+#14 ROUTE cut_screen | MODE simple | EMPREINTE c0241a0f31 | project=p-ed81eea1 no tuto
+#14 SON Son : rien ne joue.
+#14 > touche 227 792
+#14 DOIGT cut_end « Einde hier »
+#15 ROUTE cut_screen | MODE simple | EMPREINTE 2f2bdae3bb | project=p-ed81eea1 no tuto
+#15 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#15 > touche 528 267
+#15 DOIGT cut_play « Luisteren vanaf de oranje lijn »
+#16 ROUTE cut_screen | MODE simple | EMPREINTE e9224b879b | project=p-ed81eea1 no tuto
+#16 SON Son : un bout de la chanson joue : la voix seule, 33,0 s.
+#16 > touche 200 600
+#16 DOIGT rien
+#17 ROUTE cut_screen | MODE simple | EMPREINTE e9224b879b | project=p-ed81eea1 no tuto
+#17 SON Son : un bout de la chanson joue : la voix seule, 33,0 s.
+#17 > touche 227 792
+#17 DOIGT cut_end « Einde hier »
+#18 ROUTE cut_screen | MODE simple | EMPREINTE 2f2bdae3bb | project=p-ed81eea1 no tuto
+#18 SON Son : un bout de la chanson joue : la voix seule, 2,0 s.
+#18 > glisse 87 570 180 570
+#18 DOIGT rien
+#19 ROUTE cut_screen | MODE simple | EMPREINTE 7077b69608 | project=p-ed81eea1 no tuto
+#19 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#19 > touche 534 696
+#19 DOIGT cut_undo
+#20 ROUTE cut_screen | MODE simple | EMPREINTE 2fe2bea88e | project=p-ed81eea1 no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 131 696
+#20 DOIGT cut_auto « Knippen: Eén stuk »
+#21 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE f4799964cf | project=p-ed81eea1 no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 102 852
+#21 DOIGT cut_auto_1 « Zinnen »
+#22 ROUTE cut_screen | MODE simple | EMPREINTE 1aa3af89cf | project=p-ed81eea1 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 486 516
+#22 DOIGT scroll_hint « ↓ nog 6 »
+#23 ROUTE cut_screen | MODE simple | EMPREINTE e3d9f1c2da | project=p-ed81eea1 no tuto
+#23 SON Son : rien ne joue.
+#23 LAYOUT CUT « 0:03.0 » lines dropped (more lines than room)
+#23 LAYOUT CUT « 0:02.0 » lines dropped (more lines than room)
+#23 LAYOUT CUT « 0:04.0 » lines dropped (more lines than room)
+#23 LAYOUT CONTRAST « 0:03.0 » 3.27:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 0:03.0 » 3.42:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT CONTRAST « 0:04.0 » 4.16:1 (needs 4.5:1, 14 sp)
+#23 > touche 106 393
+#23 DOIGT cut_piece_play_0 « Zang 1 »
+#24 ROUTE cut_screen | MODE simple | EMPREINTE e5a8f006f0 | project=p-ed81eea1 no tuto
+#24 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#24 LAYOUT CONTRAST « 0:03.0 » 2.95:1 (needs 4.5:1, 14 sp)
+#24 > touche 482 393
+#24 DOIGT cut_piece_play_2 « Zang 3 »
+#25 ROUTE cut_screen | MODE simple | EMPREINTE 0d00999c71 | project=p-ed81eea1 no tuto
+#25 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#25 LAYOUT CONTRAST « 0:04.0 » 4.07:1 (needs 4.5:1, 14 sp)
+#25 > touche 158 372
+#25 DOIGT cut_piece_0 « Stuk 1 »
+#26 ROUTE cut_screen | MODE simple | EMPREINTE d84bc2fa55 | project=p-ed81eea1 no tuto
+#26 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#26 LAYOUT CONTRAST « 0:03.0 » 3.13:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « 0:02.0 » 4.21:1 (needs 4.5:1, 14 sp)
+#26 LAYOUT CONTRAST « 0:04.0 » 3.79:1 (needs 4.5:1, 14 sp)
+#26 > touche 534 372
+#26 DOIGT cut_piece_2 « Stuk 3 »
+#27 ROUTE cut_screen | MODE simple | EMPREINTE 212ed35514 | project=p-ed81eea1 no tuto
+#27 SON Son : un bout de la chanson joue : la voix seule, 4,0 s.
+#27 > touche 534 498
+#27 DOIGT cut_piece_5 « Stuk 6 »
+#28 ROUTE cut_screen | MODE simple | EMPREINTE 173c7bf0ec | project=p-ed81eea1 no tuto
+#28 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#28 > touche 118 876
+#28 DOIGT cut_to_pads « Op een pad »
+#29 ROUTE cut_screen | MODE simple | EMPREINTE 762509aebe | project=p-ed81eea1 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 508 690
+#29 DOIGT cut_message_ok « OK »
+#30 ROUTE cut_screen | MODE simple | EMPREINTE 9e847a3cea | project=p-ed81eea1 no tuto
+#30 SON Son : rien ne joue.
+#30 > glisse 230 360 230 560
+#30 DOIGT cut_piece_play_1 « Zang 2 »
+#31 ROUTE cut_screen | MODE simple | EMPREINTE 5b591ef2e3 | project=p-ed81eea1 no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « Zang 1 » 1.35:1 (needs 3.0:1, 14 sp)
+#31 LAYOUT CONTRAST « Zang 2 » 1.54:1 (needs 3.0:1, 14 sp)
+#31 LAYOUT CONTRAST « Zang 3 » 1.53:1 (needs 3.0:1, 14 sp)
+#31 > glisse 340 440 340 560
+#31 DOIGT rien
+#32 ROUTE cut_screen | MODE simple | EMPREINTE 76f37b5444 | project=p-ed81eea1 no tuto
+#32 SON Son : rien ne joue.
+#32 > glisse 377 414 331 414
+#32 DOIGT rien
+#33 ROUTE cut_screen | MODE simple | EMPREINTE db4254eedc | project=p-ed81eea1 no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 534 600
+#33 DOIGT cut_undo
+#34 ROUTE cut_screen | MODE simple | EMPREINTE 76f37b5444 | project=p-ed81eea1 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 117 600
+#34 DOIGT cut_auto « Knippen: Zinnen »
+#35 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE 375e06f5b7 | project=p-ed81eea1 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 102 900
+#35 DOIGT cut_auto_3 « Maten »
+#36 ROUTE cut_screen | MODE simple | EMPREINTE 6ddc1bff09 | project=p-ed81eea1 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 402 699
+#36 DOIGT cut_shelved_see « Bekijken »
+#37 ROUTE workshop | MODE simple | EMPREINTE 481e502e19 | project=p-ed81eea1 no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 179 192
+#37 DOIGT workshop_filter_voice « Zang »
+#38 ROUTE workshop | MODE simple | EMPREINTE 16acfd9535 | project=p-ed81eea1 no tuto
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « Pad 1 » 3.99:1 (needs 4.5:1, 13 sp)
+#38 > touche 54 108
+#38 DOIGT workshop_back
+#39 ROUTE ? | MODE simple | EMPREINTE e48e7c2b6d | project=p-ed81eea1 no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 294 903
+#39 DOIGT cut_song_3a02635f77d71cd9a979f25b «  Knippen wat ik wil »
+#40 ROUTE cut_screen | MODE simple | EMPREINTE b668a35408 | project=p-ed81eea1 no tuto
+#40 SON Son : rien ne joue.
+#40 > touche 117 600
+#40 DOIGT cut_auto « Knippen: Maten »
+#41 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE 375e06f5b7 | project=p-ed81eea1 no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 102 756
+#41 DOIGT cut_auto_1 « Zinnen »
+#42 ROUTE cut_screen | MODE simple | EMPREINTE 3e145b9768 | project=p-ed81eea1 no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 174 1158
+#42 DOIGT tab_simple_Rythme « Ritme »
+#43 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 1065119de3 | project=p-ed81eea1 no tuto
+#43 SON Son : rien ne joue.
+#43 > touche 450 1062
+#43 DOIGT thumb_more « Meer keuzes »
+#44 ROUTE plus | MODE simple | EMPREINTE 893c2d3fcd | project=p-ed81eea1 no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 481 756
+#44 DOIGT plus_live « Live: live spelen »
+#45 ROUTE live_grid | MODE simple | EMPREINTE 521787bf2e | project=p-ed81eea1 no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#45 > touche 142 1044
+#45 DOIGT live_tab_Pads « Pads »
+#46 ROUTE live_pads_grid | MODE simple | EMPREINTE 582fef461a | project=p-ed81eea1 no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT OVERLAP « REC » over « Alles stoppen » (26 x 13 dp)
+#46 LAYOUT OVERLAP « 8 » over « Zang · Zin 3 » (11 x 16 dp)
+#46 LAYOUT OVERLAP « REC » over the touchable « Alles stoppen Alles stoppen » (26 x 13 dp)
+#46 LAYOUT OVERLAP « 8 » over the touchable « Zang · Zin 3 · klaar » (11 x 19 dp)
+#46 LAYOUT OVERLAP « Alles stoppen » over the touchable « Optreden opnemen » (48 x 29 dp)
+#46 LAYOUT OVERLAP « Zang · Stuk 1 » over the touchable « Wat is ‘Starten op en Vakken’? » (20 x 21 dp)
+#46 LAYOUT OVERLAP « Zang · Zin 6 » over the touchable « Drums · A · leeg » (99 x 5 dp)
+#46 LAYOUT OVERLAP « Zang · Zin 6 » over the touchable « Drums · B · leeg » (99 x 15 dp)
+#46 LAYOUT OVERLAP « 2 maten » over the touchable « Drums · B · leeg » (51 x 18 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Synth · A · leeg » (21 x 22 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Synth · B · leeg » (21 x 16 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Drums · D · leeg » (24 x 3 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Drums · E · leeg » (24 x 35 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Synth · D · leeg » (21 x 3 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Synth · E · leeg » (21 x 35 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Drums · H · leeg » (24 x 31 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Spoor stoppen » (24 x 7 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Synth · H · leeg » (21 x 31 dp)
+#46 LAYOUT OVERLAP « + » over the touchable « Spoor stoppen » (21 x 7 dp)
+#46 LAYOUT CONTRAST « Tempo » 1.82:1 (needs 4.5:1, 12 sp)
+#46 LAYOUT CONTRAST « 2 maten » 4.42:1 (needs 4.5:1, 13 sp)
+#46 > touche 151 310
+#46 DOIGT live_full_pad_0 « Zang · Stuk 1 · klaar »
+#47 ROUTE live_pads_grid | MODE simple | EMPREINTE d3a11fe241 | project=p-ed81eea1 no tuto
+#47 SON Son : le pad live 1 joue en boucle.
+#47 LAYOUT CONTRAST « 2 maten » 2.70:1 (needs 4.5:1, 13 sp)
+#47 > touche 45 48
+#47 DOIGT live_pads_full_close
+#48 ROUTE live_grid | MODE simple | EMPREINTE f06af0111f | project=p-ed81eea1 no tuto
+#48 SON Son : le pad live 1 joue en boucle.
+#48 > touche 54 1158
+#48 DOIGT tab_simple_Morceau « Mijn nummer »
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5793b9fbef | project=p-ed81eea1 no tuto
+#49 SON Son : le pad live 1 joue en boucle.
+#49 > touche 460 900
+#49 DOIGT my_pieces « Mijn stukken »
+#50 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE b1de94f3c0 | project=p-ed81eea1 no tuto
+#50 SON Son : le pad live 1 joue en boucle.
+#50 LAYOUT OVERLAP « Mijn stukken » over the touchable « Klank van Drums wijzigen » (98 x 6 dp)
+#50 LAYOUT OVERLAP « 27 stukjes · 1 nummer » over the touchable « Klank van Drums wijzigen » (131 x 18 dp)
+#50 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Klank van Synth wijzigen » (145 x 11 dp)
+#50 LAYOUT OVERLAP «  · 27 stukjes » over the touchable « Klank van Synth wijzigen » (67 x 11 dp)
+#50 LAYOUT OVERLAP « Drums · Stuk 1 » over the touchable « Klank van Synth wijzigen » (84 x 9 dp)
+#50 LAYOUT OVERLAP « 2,0 s · Drums » over the touchable « Inklappen » (80 x 5 dp)
+#50 LAYOUT OVERLAP « Drums · Stuk 2 » over the touchable « Klank van Synth wijzigen » (34 x 9 dp)
+#50 LAYOUT OVERLAP « Drums · Stuk 2 » over the touchable « ‘Synth’ apart beluisteren, in een lus Al » (44 x 5 dp)
+#50 LAYOUT OVERLAP « Drums · Stuk 3 » over the touchable « Inklappen » (84 x 3 dp)
+#50 LAYOUT LABEL « my_pieces_scrim » touchable without text nor description
+#50 > touche 54 394
+#50 DOIGT workshop_back
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5793b9fbef | project=p-ed81eea1 no tuto
+#51 SON Son : le pad live 1 joue en boucle.
+#51 > touche 294 990
+#51 DOIGT guide_bar « Gids »
+#52 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE db23324ed2 | project=p-ed81eea1 no tuto
+#52 SON Son : le pad live 1 joue en boucle.
+#52 LAYOUT CONTRAST « OM TE BEGINNEN » 4.30:1 (needs 4.5:1, 12 sp)
+#52 LAYOUT CONTRAST « ↗ » 2.34:1 (needs 4.5:1, 14 sp)
+#52 LAYOUT CONTRAST « Een drumstel kiezen » 2.64:1 (needs 4.5:1, 14 sp)
+#52 > touche 294 492
+#52 DOIGT guide_bar « Gids »
+#53 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 5793b9fbef | project=p-ed81eea1 no tuto
+#53 SON Son : le pad live 1 joue en boucle.
+#53 > touche 294 198
+#53 DOIGT session_back_remix « Remix · Ma chanson préférée »
+#54 ROUTE cut_screen | MODE simple | EMPREINTE c443293300 | project=p-ed81eea1 no tuto
+#54 SON Son : le pad live 1 joue en boucle.
+#54 > touche 117 612
+#54 DOIGT cut_auto « Knippen: Zinnen »
+#55 ROUTE dialogue:cut_auto_0 | MODE simple | EMPREINTE 7bd374f7ea | project=p-ed81eea1 no tuto
+#55 SON Son : le pad live 1 joue en boucle.
+#55 > touche 102 696
+#55 DOIGT cut_auto_0 « Eén stuk »
+#56 ROUTE cut_screen | MODE simple | EMPREINTE fa001973da | project=p-ed81eea1 no tuto
+#56 SON Son : le pad live 1 joue en boucle.
+#56 LAYOUT CONTRAST « Zang » 2.09:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « Drums » 1.24:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « Bas » 1.33:1 (needs 4.5:1, 14 sp)
+#56 LAYOUT CONTRAST « Rest » 1.32:1 (needs 4.5:1, 14 sp)
+#56 > touche 521 1062
+#56 DOIGT thumb_more « Meer keuzes »
+#57 ROUTE plus | MODE simple | EMPREINTE 5c3968045e | project=p-ed81eea1 no tuto
+#57 SON Son : le pad live 1 joue en boucle.
+#57 > touche 107 351
+#57 DOIGT plus_home « Start »
+#58 ROUTE launch | MODE simple | EMPREINTE 23eb69acd6 | project=p-ed81eea1 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 498 1164
+#58 DOIGT scroll_hint « ↓ nog 4 »
+#59 ROUTE launch | MODE simple | EMPREINTE bf3e400782 | project=p-ed81eea1 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 294 922
+#59 DOIGT launch_learn « Ik leer »
+#60 ROUTE dialogue:mode_step | MODE simple | EMPREINTE df6c9f89ee | project=p-ed81eea1 no tuto
+#60 SON Son : rien ne joue.
+#60 LAYOUT CONTRAST « Je laatste keuze » 3.84:1 (needs 4.5:1, 13 sp)
+#60 > touche 294 738
+#60 DOIGT mode_card_simple « Eenvoudig »
+#61 ROUTE dialogue:tuto_chooser | MODE simple | EMPREINTE 71aaf8cc3f | project=p-ed81eea1 no tuto
+#61 SON Son : rien ne joue.
+#61 > retour
+#61 RETOUR
+#62 ROUTE plus | MODE simple | EMPREINTE 893c2d3fcd | project=p-ed81eea1 no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 107 621
+#62 DOIGT tool_Aide « Hulp »
+#63 ROUTE help_page | MODE simple | EMPREINTE 0b33b0084d | project=p-ed81eea1 no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 294 546
+#63 DOIGT help_guide « Snelle rondleiding opnieuw bekijken »
+#63 AIDE help_guide
+#64 ROUTE dialogue:guide | MODE simple | EMPREINTE 1fb1c09262 | project=p-ed81eea1 no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT CONTRAST « Alles wordt vanzelf opgeslagen, bij elke handeling. » 1.92:1 (needs 4.5:1, 16 sp)
+#64 > touche 473 795
+#64 DOIGT guide_next « Volgende »
+#65 ROUTE dialogue:guide | MODE simple | EMPREINTE 131d03b93e | project=p-ed81eea1 no tuto
+#65 SON Son : rien ne joue.
+#65 LAYOUT CONTRAST « 📁 De naam van het nummer: tik erop om je nummers te openen, te maken of te delen. » 2.75:1 (needs 4.5:1, 16 sp)
+#65 LAYOUT CONTRAST « ↶ ↷ Ongedaan maken en opnieuw: je kunt altijd terug. » 2.15:1 (needs 4.5:1, 16 sp)
+#65 LAYOUT CONTRAST « ● Opnemen: wat je speelt (klavier, pads, MIDI-keyboard) wordt in de maat vastgelegd. » 2.36:1 (needs 4.5:1, 16 sp)
+#65 LAYOUT CONTRAST « Overslaan » 2.58:1 (needs 4.5:1, 14 sp)
+#65 LAYOUT CONTRAST « Volgende » 3.82:1 (needs 4.5:1, 14 sp)
+#65 > touche 473 930
+#65 DOIGT guide_next « Volgende »
+#66 ROUTE dialogue:guide | MODE simple | EMPREINTE 7a6da40542 | project=p-ed81eea1 no tuto
+#66 SON Son : rien ne joue.
+#66 LAYOUT CONTRAST « Onderaan het scherm, of links als het scherm liggend staat: » 4.24:1 (needs 4.5:1, 16 sp)
+#66 LAYOUT CONTRAST « Mijn nummer: de delen van het nummer, op volgorde; tik er een aan om het te openen. » 2.15:1 (needs 4.5:1, 16 sp)
+#66 LAYOUT CONTRAST « Ritme: de drums, vakje per vakje. » 3.48:1 (needs 4.5:1, 16 sp)
+#66 > touche 473 984
+#66 DOIGT guide_next « Volgende »
+#67 ROUTE dialogue:guide | MODE simple | EMPREINTE ce3ff733c6 | project=p-ed81eea1 no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « Op een draaiknop: schuif omhoog of omlaag; twee keer tikken zet hem terug. » 2.15:1 (needs 4.5:1, 16 sp)
+#67 LAYOUT CONTRAST « Een foutje? ↶ maakt alles goed, zo vaak als je wilt. » 2.32:1 (needs 4.5:1, 16 sp)
+#67 > touche 473 822
+#67 DOIGT guide_next « Volgende »
+#68 ROUTE dialogue:guide | MODE simple | EMPREINTE f78ae5d85b | project=p-ed81eea1 no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « Deze rondleiding vind je terug in ⋮ › Hulp. » 1.92:1 (needs 4.5:1, 16 sp)
+#68 > touche 458 786
+#68 DOIGT guide_next « Aan de slag! »
+#69 ROUTE help_page | MODE simple | EMPREINTE 0b33b0084d | project=p-ed81eea1 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 294 630
+#69 DOIGT help_steps « De Gids van mijn nummer openen »
+#69 AIDE help_steps
+#70 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE 082832df10 | project=p-ed81eea1 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 294 996
+#70 DOIGT guide_more_below « ↓ Verder omlaag »
+#71 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE a01c4e327f | project=p-ed81eea1 no tuto
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « Een drumstel kiezen » 3.95:1 (needs 4.5:1, 14 sp)
+#71 > touche 294 492
+#71 DOIGT guide_bar « Gids »
+#72 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ae3eac5876 | project=p-ed81eea1 no tuto
+#72 SON Son : rien ne joue.
+#72 > touche 381 42
+#72 DOIGT top_mode « Modus Eenvoudig. Tik om van modus te wis »
+#73 ROUTE dialogue:mode_switch | MODE simple | EMPREINTE 0a981813c8 | project=p-ed81eea1 no tuto
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « Eenvoudig » 1.21:1 (needs 3.0:1, 24 sp)
+#73 > touche 294 813
+#73 DOIGT mode_card_pro « Pro »
+#74 ROUTE tab_Structure | MODE pro | EMPREINTE fc0eab64b4 | project=p-ed81eea1 no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « Tijdlijn » 2.73:1 (needs 3.0:1, 14 sp)
+#74 > touche 174 1158
+#74 DOIGT tab_Sons « Klanken »
+#75 ROUTE cut_screen/tab_Sons | MODE pro | EMPREINTE bb0cc5b20b | project=p-ed81eea1 no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 42 51
+#75 DOIGT cut_close
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE a175b737f8 | project=p-ed81eea1 no tuto
+#76 SON Son : rien ne joue.
+#76 > fin
+#76 BENCH-VERDICT ok where=seat.fin
+#76 FIN : fin

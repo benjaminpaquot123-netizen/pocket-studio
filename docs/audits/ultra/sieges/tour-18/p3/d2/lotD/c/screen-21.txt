@@ -1,0 +1,5 @@
+Écran 21 (588x1278)
+texte « Eén stuk » @ 102,780
+texte « Zinnen » @ 102,852
+texte « Aanslagen » @ 102,924
+texte « Maten » @ 102,996

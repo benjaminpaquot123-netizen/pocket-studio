@@ -1,0 +1,10 @@
+Écran 16 (616x1371)
+texte « È pronto » @ 108,507
+texte « Notte-in-hotel-brano-streaming-20261224-055906.m4a, una copia è anche in Music › BenStudio. » @ 308,585
+texte « Durata: 5 min 58 s » @ 119,634
+texte « Livello: sull'obiettivo (Streaming) » @ 186,667
+texte « Volume · −14,0 » @ 103,700
+texte « Nessuna saturazione. » @ 134,733
+texte « File M4A: leggero, si ascolta su tutti i dispositivi. » @ 255,766
+texte « Vedi i miei file » @ 390,852
+texte « OK » @ 536,852

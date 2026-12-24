@@ -1,0 +1,7 @@
+Écran 68 (588x1278)
+texte « En dan? » @ 94,477
+texte « Om te beginnen: tik op ▶, dan op de vakjes in Ritme. » @ 294,552
+texte « Om te delen: het tabblad Delen. » @ 209,624
+texte « Deze rondleiding vind je terug in ⋮ › Hulp. » @ 261,678
+texte « Terug » @ 310,786
+bouton « Aan de slag! » @ 458,786

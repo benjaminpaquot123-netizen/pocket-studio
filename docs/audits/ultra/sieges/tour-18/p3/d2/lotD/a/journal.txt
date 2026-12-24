@@ -1,0 +1,1001 @@
+#0 SIEGE lang=ja device=phone font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.2 simule_s=2.4 jvm_s=21.8 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 34253602c0 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 294 1044
+#1 DOIGT launch_padlive « Pad Live »
+#2 ROUTE padlive | MODE pro | EMPREINTE 3969d022f1 | project=p-6a171ead no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CUT « ショット » ellipsized (« … »)
+#2 LAYOUT OVERLAP « キック » over « キックのループ » (40 x 12 dp)
+#2 LAYOUT OVERLAP « スネア » over « Acid 303 のループ » (30 x 12 dp)
+#2 LAYOUT OVERLAP « クラップ » over « エアホーン » (47 x 8 dp)
+#2 LAYOUT OVERLAP « A » over « 124 » (11 x 14 dp)
+#2 LAYOUT OVERLAP « A » over « BPM » (11 x 3 dp)
+#2 LAYOUT OVERLAP « 124 » over « A » (12 x 8 dp)
+#2 LAYOUT OVERLAP « 124 » over « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » (27 x 15 dp)
+#2 LAYOUT OVERLAP « キック » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (43 x 16 dp)
+#2 LAYOUT OVERLAP « スネア » over the touchable « Acid 303 のループ, ループ, 準備OK, パッド A3 » (39 x 16 dp)
+#2 LAYOUT OVERLAP « クラップ » over the touchable « エアホーン, ショット, 準備OK, パッド A5 » (57 x 21 dp)
+#2 LAYOUT OVERLAP « ハイハット » over the touchable « レーザー, ショット, 準備OK, パッド A6 » (61 x 21 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « ページ A » (32 x 18 dp)
+#2 LAYOUT OVERLAP « ? » over the touchable « チャレンジ：このリズムをまねしよう » (9 x 24 dp)
+#2 LAYOUT OVERLAP « 124 » over the touchable « 再生中のパート：A。タップでパートを切り替え。 パートを切り替え » (38 x 24 dp)
+#2 LAYOUT OVERLAP « BPM » over the touchable « 再生中のパート：A。タップでパートを切り替え。 パートを切り替え » (29 x 12 dp)
+#2 LAYOUT OVERLAP « REC » over the touchable « このパートを再生 このパートを再生 » (26 x 16 dp)
+#2 LAYOUT OVERLAP « A » over the touchable « テンポ：124 BPM テンポを変更 » (12 x 22 dp)
+#2 LAYOUT OVERLAP « B » over the touchable « テンポ：124 BPM テンポを変更 » (11 x 22 dp)
+#2 LAYOUT OVERLAP « チャレンジ » over the touchable « 画面にラベルを表示 » (31 x 8 dp)
+#2 LAYOUT OVERLAP « 「Go!」 » over the touchable « カウントイン：1 小節 » (49 x 21 dp)
+#2 LAYOUT OVERLAP « フィルター » over the touchable « ガイドを開く 折りたたみ » (70 x 21 dp)
+#2 LAYOUT OVERLAP « 低 ↔ 高 » over the touchable « ガイドを開く 折りたたみ » (49 x 19 dp)
+#2 LAYOUT OVERLAP « エコー » over the touchable « ガイドを開く 折りたたみ » (42 x 21 dp)
+#2 LAYOUT OVERLAP « 抜けぎわに » over the touchable « ガイドを開く 折りたたみ » (63 x 19 dp)
+#2 LAYOUT OVERLAP « ロール » over the touchable « ガイドを開く 折りたたみ » (42 x 21 dp)
+#2 LAYOUT OVERLAP « 1/16 » over the touchable « ガイドを開く 折りたたみ » (26 x 16 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « マイプロジェクト » (48 x 35 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « 最後の操作を取り消す » (56 x 35 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « やり直す » (56 x 35 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « 曲を再生 曲を再生 » (56 x 35 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « テンポ：124 BPM テンポを変更 » (64 x 35 dp)
+#2 LAYOUT OVERLAP « ● REC：パフォーマンスは「曲」へ · 下のボタン：ループはパッドかブロックへ » over the touchable « 曲をシェア » (54 x 35 dp)
+#2 LAYOUT CONTRAST « クラップ » 3.28:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « ハイハット » 3.18:1 (needs 4.5:1, 14 sp)
+#2 LAYOUT CONTRAST « 124 » 2.13:1 (needs 3.0:1, 16 sp)
+#2 LAYOUT CONTRAST « ? » 2.48:1 (needs 3.0:1, 16 sp)
+#2 LAYOUT CONTRAST « その他 » 2.06:1 (needs 4.5:1, 13 sp)
+#2 > touche 77 420
+#2 DOIGT padlive_pad_4 « エアホーン, ショット, 準備OK, パッド A5 »
+#3 ROUTE padlive | MODE pro | EMPREINTE f0f739ef10 | project=p-6a171ead no tuto
+#3 SON Son : le pad live 5 (« Klaxon ») a joué une fois.
+#3 > touche 293 363
+#3 DOIGT padlive_mode_6 « パッドの設定, パッド A7 »
+#3 DIALOGUE 0.7 s
+#4 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 31c5f8afb5 | project=p-6a171ead no tuto
+#4 SON Son : rien ne joue.
+#4 LAYOUT OVERLAP « パッド A7: サイレン » over the touchable « パネルを閉じる » (198 x 33 dp)
+#4 LAYOUT OVERLAP « パッドに触れたとき » over the touchable « パネルを閉じる » (127 x 21 dp)
+#4 LAYOUT OVERLAP « ? » over the touchable « パネルを閉じる » (7 x 15 dp)
+#4 LAYOUT OVERLAP « ワンショット: 1回鳴る » over the touchable « パネルを閉じる » (140 x 21 dp)
+#4 LAYOUT OVERLAP « ループ: タッチで開始、もう一度で停止 » over the touchable « パネルを閉じる » (246 x 21 dp)
+#4 LAYOUT OVERLAP « ホールド: 押している間鳴る » over the touchable « パネルを閉じる » (176 x 21 dp)
+#4 LAYOUT OVERLAP « 同時に1つだけ » over the touchable « パネルを閉じる » (91 x 21 dp)
+#4 LAYOUT OVERLAP « 同じグループのパッドは互いに止め合います (オープンとクローズのハイハット)。 » over the touchable « パネルを閉じる » (358 x 41 dp)
+#4 LAYOUT OVERLAP « なし » over the touchable « パネルを閉じる » (28 x 21 dp)
+#4 LAYOUT OVERLAP « グループ 1 » over the touchable « パネルを閉じる » (65 x 21 dp)
+#4 LAYOUT OVERLAP « グループ 2 » over the touchable « パネルを閉じる » (68 x 21 dp)
+#4 LAYOUT OVERLAP « グループ 3 » over the touchable « パネルを閉じる » (68 x 21 dp)
+#4 LAYOUT OVERLAP « グループ 4 » over the touchable « パネルを閉じる » (68 x 21 dp)
+#4 LAYOUT OVERLAP « 音量 » over the touchable « パネルを閉じる » (28 x 21 dp)
+#4 LAYOUT OVERLAP « ピッチ » over the touchable « パネルを閉じる » (42 x 21 dp)
+#4 LAYOUT OVERLAP « − » over the touchable « パネルを閉じる » (9 x 20 dp)
+#4 LAYOUT OVERLAP « ノーマル » over the touchable « パネルを閉じる » (64 x 24 dp)
+#4 LAYOUT OVERLAP « + » over the touchable « パネルを閉じる » (9 x 20 dp)
+#4 LAYOUT OVERLAP « 逆再生 » over the touchable « パネルを閉じる » (42 x 21 dp)
+#4 LAYOUT OVERLAP « アタック: くっきり » over the touchable « パネルを閉じる » (120 x 21 dp)
+#4 LAYOUT OVERLAP « リリース: くっきり » over the touchable « パネルを閉じる » (120 x 21 dp)
+#4 > touche 237 161
+#4 DOIGT help_ショット、ループ、ホールド « 「ショット、ループ、ホールド」って何？ »
+#4 AIDE help_
+#4 DIALOGUE 0.5 s
+#5 ROUTE dialogue:« ショット、ループ、ホールド » | MODE pro | EMPREINTE 7eca4c7667 | project=p-6a171ead no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « OK » 3.17:1 (needs 4.5:1, 14 sp)
+#5 > touche 508 756
+#5 DOIGT #2257 « OK »
+#5 DIALOGUE 0.2 s
+#6 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 31c5f8afb5 | project=p-6a171ead no tuto
+#6 SON Son : rien ne joue.
+#6 > glisse 550 1150 550 350
+#6 DOIGT rien
+#6 DIALOGUE 0.3 s
+#7 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 99627038a1 | project=p-6a171ead no tuto
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « 音を変更 » over the touchable « パネルを閉じる » (56 x 21 dp)
+#7 LAYOUT OVERLAP « 空にする » over the touchable « パネルを閉じる » (56 x 21 dp)
+#7 LAYOUT OVERLAP « 名前 » over the touchable « パネルを閉じる » (25 x 19 dp)
+#7 LAYOUT OVERLAP « 4/24 » over the touchable « パネルを閉じる » (29 x 18 dp)
+#7 > touche 156 1063
+#7 DOIGT padlive_change_sound « 音を変更 »
+#7 DIALOGUE 0.9 s
+#8 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 1d820f6be2 | project=p-6a171ead no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « ライブパッド 7 » 1.74:1 (needs 4.5:1, 13 sp)
+#8 LAYOUT CONTRAST « アシッドテクノ » 3.39:1 (needs 4.5:1, 12 sp)
+#8 > touche 501 164
+#8 DOIGT padlive_pick_close « 閉じる »
+#8 DIALOGUE 0.3 s
+#9 ROUTE padlive | MODE pro | EMPREINTE 242880f9ca | project=p-6a171ead no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 486 1148
+#9 DOIGT padlive_more « その他 »
+#10 ROUTE padlive | MODE pro | EMPREINTE fd582cdacc | project=p-6a171ead no tuto
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « キック » over « ショット » (24 x 12 dp)
+#10 LAYOUT OVERLAP « スネア » over « ショット » (26 x 12 dp)
+#10 LAYOUT OVERLAP « クラップ » over « エアホーン » (47 x 13 dp)
+#10 LAYOUT OVERLAP « ハイハット » over « レーザー » (45 x 13 dp)
+#10 LAYOUT OVERLAP « ? » over « ドロップ » (7 x 15 dp)
+#10 LAYOUT OVERLAP « 元に戻す » over « 大きいパッド » (34 x 3 dp)
+#10 LAYOUT OVERLAP « 124 » over « シェア » (20 x 16 dp)
+#10 LAYOUT OVERLAP « シェア » over « ? » (7 x 2 dp)
+#10 LAYOUT OVERLAP « キック » over the touchable « エアホーン, ショット, 準備OK, パッド A5 » (43 x 18 dp)
+#10 LAYOUT OVERLAP « スネア » over the touchable « サイレン, ショット, 準備OK, パッド A7 » (39 x 18 dp)
+#10 LAYOUT OVERLAP « クラップ » over the touchable « エアホーン, ショット, 準備OK, パッド A5 » (57 x 17 dp)
+#10 LAYOUT OVERLAP « ハイハット » over the touchable « レーザー, ショット, 準備OK, パッド A6 » (61 x 17 dp)
+#10 LAYOUT OVERLAP « ? » over the touchable « ドロップ · ブレーキ » (7 x 15 dp)
+#10 LAYOUT OVERLAP « シェア » over the touchable « 「その他」って何？ » (18 x 9 dp)
+#10 LAYOUT OVERLAP « ロール » over the touchable « カウントイン：1 小節 » (42 x 21 dp)
+#10 LAYOUT OVERLAP « 1/16 » over the touchable « カウントイン：1 小節 » (26 x 11 dp)
+#10 LAYOUT OVERLAP « ビルドアップ » over the touchable « 閉じる » (78 x 21 dp)
+#10 LAYOUT OVERLAP « 4 小節 » over the touchable « 閉じる » (31 x 6 dp)
+#10 LAYOUT OVERLAP « ドロップ » over the touchable « 閉じる » (45 x 21 dp)
+#10 LAYOUT OVERLAP « ドロップ » over the touchable « 「ステップ」って何？ » (29 x 21 dp)
+#10 LAYOUT OVERLAP « ブレーキ » over the touchable « 閉じる » (45 x 6 dp)
+#10 LAYOUT OVERLAP « ブレーキ » over the touchable « 「ステップ」って何？ » (29 x 6 dp)
+#10 LAYOUT OVERLAP « 元に戻す » over the touchable « ガイドを開く 折りたたみ » (51 x 19 dp)
+#10 LAYOUT OVERLAP « ブロック » over the touchable « ガイドを開く 折りたたみ » (51 x 19 dp)
+#10 LAYOUT OVERLAP « エフェクト » over the touchable « ガイドを開く 折りたたみ » (64 x 19 dp)
+#10 LAYOUT OVERLAP « 大きいパッド » over the touchable « 最後の操作を取り消す » (56 x 19 dp)
+#10 LAYOUT OVERLAP « 大きいパッド » over the touchable « やり直す » (12 x 19 dp)
+#10 LAYOUT OVERLAP « シェア » over the touchable « テンポ：124 BPM テンポを変更 » (38 x 19 dp)
+#10 LAYOUT OVERLAP « ? » over the touchable « 曲をシェア » (7 x 15 dp)
+#10 LAYOUT CONTRAST « クラップ » 3.76:1 (needs 4.5:1, 14 sp)
+#10 > touche 140 1058
+#10 DOIGT padlive_party_open « 大きいパッド »
+#11 ROUTE padlive_party | MODE pro | EMPREINTE 66bf146115 | project=p-6a171ead no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « キック » over the touchable « キックのループ, ループ, 準備OK, パッド A1 » (43 x 21 dp)
+#11 LAYOUT OVERLAP « スネア » over the touchable « Acid 303 のループ, ループ, 準備OK, パッド A3 » (43 x 21 dp)
+#11 LAYOUT OVERLAP « ハイハット » over the touchable « レーザー, ショット, 準備OK, パッド A6 » (71 x 21 dp)
+#11 LAYOUT OVERLAP « C » over the touchable « プロモード。タップでモードを変更。 モードを変える » (12 x 24 dp)
+#11 LAYOUT OVERLAP « D » over the touchable « 再生中のパート：A。タップでパートを切り替え。 パートを切り替え » (11 x 22 dp)
+#11 LAYOUT OVERLAP « ハイハット » over the touchable « カウントイン：1 小節 » (4 x 23 dp)
+#11 LAYOUT OVERLAP « オープンハイハット » over the touchable « カウントイン：1 小節 » (13 x 35 dp)
+#11 LAYOUT OVERLAP « オープンハイハット » over the touchable « 今弾いたものを残す » (34 x 35 dp)
+#11 LAYOUT OVERLAP « ビルドアップ » over the touchable « キック, ステップ 1 置く/外す 空 » (38 x 11 dp)
+#11 LAYOUT OVERLAP « ビルドアップ » over the touchable « キック, ステップ 2 置く/外す 空 » (10 x 11 dp)
+#11 LAYOUT OVERLAP « ビルドアップ » over the touchable « ガイドを開く 折りたたみ » (55 x 38 dp)
+#11 LAYOUT OVERLAP « インパクト » over the touchable « キック, ステップ 3 置く/外す 空 » (30 x 11 dp)
+#11 LAYOUT OVERLAP « インパクト » over the touchable « キック, ステップ 4 置く/外す 空 » (21 x 11 dp)
+#11 LAYOUT OVERLAP « インパクト » over the touchable « ガイドを開く 折りたたみ » (55 x 38 dp)
+#11 LAYOUT OVERLAP « ドロップ » over the touchable « キック, ステップ 5 置く/外す 空 » (20 x 11 dp)
+#11 LAYOUT OVERLAP « ドロップ » over the touchable « キック, ステップ 6 置く/外す 空 » (31 x 11 dp)
+#11 LAYOUT OVERLAP « ドロップ » over the touchable « ガイドを開く 折りたたみ » (55 x 38 dp)
+#11 LAYOUT OVERLAP « 「Go!」 » over the touchable « ガイドを開く 折りたたみ » (63 x 27 dp)
+#11 LAYOUT CONTRAST « キック » 1.21:1 (needs 4.5:1, 14 sp)
+#11 LAYOUT CONTRAST « クラップ » 1.21:1 (needs 4.5:1, 14 sp)
+#11 > touche 54 54
+#11 DOIGT padlive_party_leave « 大きいパッドを終了 »
+#12 ROUTE padlive | MODE pro | EMPREINTE 242880f9ca | project=p-6a171ead no tuto
+#12 SON Son : rien ne joue.
+#12 > appui-long 205 420
+#12 DOIGT padlive_pad_5 « レーザー, ショット, 準備OK, パッド A6 »
+#13 ROUTE padlive | MODE pro | EMPREINTE 8b6df437b3 | project=p-6a171ead no tuto
+#13 SON Son : le pad live 6 (« Laser ») a joué une fois.
+#13 > touche 222 135
+#13 DOIGT padlive_page_D « ページ D »
+#14 ROUTE padlive | MODE pro | EMPREINTE 04ed08a55c | project=p-6a171ead no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CUT « ホールド » ellipsized (« … »)
+#14 LAYOUT OVERLAP « ドラム » over the touchable « ページ A » (18 x 9 dp)
+#14 LAYOUT OVERLAP « ドラム » over the touchable « ページ B » (22 x 9 dp)
+#14 LAYOUT OVERLAP « サイレン » over the touchable « カウントイン：1 小節 » (49 x 21 dp)
+#14 LAYOUT CONTRAST « 124 » 1.66:1 (needs 3.0:1, 16 sp)
+#14 > touche 333 412
+#14 DOIGT padlive_pad_54 « 空, パッド D7 »
+#15 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE a965d8316f | project=p-6a171ead no tuto
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « キック » over the touchable « ドラム, ループ, 準備OK, パッド D1 » (43 x 16 dp)
+#15 LAYOUT OVERLAP « スネア » over the touchable « スタブ, ループ, 準備OK, パッド D3 » (39 x 16 dp)
+#15 LAYOUT CONTRAST « パッド D7 » 1.76:1 (needs 4.5:1, 13 sp)
+#15 LAYOUT CONTRAST « Stab 1 » 3.93:1 (needs 4.5:1, 14 sp)
+#15 LAYOUT CONTRAST « 使う » 2.93:1 (needs 4.5:1, 14 sp)
+#15 > touche 330 314
+#15 DOIGT rien (texte « その他 »)
+#16 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE a965d8316f | project=p-6a171ead no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 72 314
+#16 DOIGT padlive_pick_back
+#17 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 533244b07a | project=p-6a171ead no tuto
+#17 SON Son : rien ne joue.
+#17 LAYOUT CONTRAST « 22 個の音 » 4.29:1 (needs 4.5:1, 13 sp)
+#17 > touche 294 854
+#17 DOIGT padlive_pick_more « サウンドライブラリ »
+#17 DIALOGUE 0.6 s
+#18 ROUTE dialogue:library | MODE pro | EMPREINTE 6d7481268a | project=p-6a171ead no tuto
+#18 SON Son : rien ne joue.
+#18 LAYOUT OVERLAP « クラップ » over the touchable « サブドロップ, ループ, 準備OK, パッド D5 » (57 x 21 dp)
+#18 LAYOUT CONTRAST « クラップ » 3.65:1 (needs 4.5:1, 14 sp)
+#18 LAYOUT CONTRAST « サウンド » 2.27:1 (needs 4.5:1, 13 sp)
+#18 LAYOUT CONTRAST « ? » 4.29:1 (needs 4.5:1, 12 sp)
+#18 > touche 546 51
+#18 DOIGT library_close
+#18 DIALOGUE 0.3 s
+#19 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE a965d8316f | project=p-6a171ead no tuto
+#19 SON Son : rien ne joue.
+#19 > glisse 520 239 80 239
+#19 DOIGT padlive_pick_kind_snare « スネア »
+#19 DIALOGUE 0.2 s
+#20 ROUTE dialogue:padlive_pick | MODE pro | EMPREINTE 9e728607fd | project=p-6a171ead no tuto
+#20 SON Son : rien ne joue.
+#20 > touche 501 164
+#20 DOIGT padlive_pick_close « 閉じる »
+#20 DIALOGUE 0.2 s
+#21 ROUTE padlive | MODE pro | EMPREINTE 04ed08a55c | project=p-6a171ead no tuto
+#21 SON Son : rien ne joue.
+#21 > touche 188 45
+#21 DOIGT help_Pad Live « 「Pad Live」って何？ »
+#21 AIDE help_Pad
+#22 ROUTE dialogue:« Pad Live » | MODE pro | EMPREINTE a7febdce3b | project=p-6a171ead no tuto
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « OK » 3.68:1 (needs 4.5:1, 14 sp)
+#22 > touche 508 888
+#22 DOIGT #4476 « OK »
+#23 ROUTE padlive | MODE pro | EMPREINTE 04ed08a55c | project=p-6a171ead no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 416 135
+#23 DOIGT help_ページとパック « 「ページとパック」って何？ »
+#23 AIDE help_
+#24 ROUTE dialogue:« ページとパック » | MODE pro | EMPREINTE 35c4d7d4ab | project=p-6a171ead no tuto
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « OK » 1.22:1 (needs 4.5:1, 14 sp)
+#24 > touche 508 786
+#24 DOIGT #4490 « OK »
+#25 ROUTE padlive | MODE pro | EMPREINTE 04ed08a55c | project=p-6a171ead no tuto
+#25 SON Son : rien ne joue.
+#25 > appui-long 461 725
+#25 DOIGT padlive_pad_63 « サイレン, ホールド, 準備OK, パッド D16 »
+#26 ROUTE padlive | MODE pro | EMPREINTE 04ed08a55c | project=p-6a171ead no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 77 270
+#26 DOIGT padlive_pad_48 « ドラム, ループ, 準備OK, パッド D1 »
+#27 ROUTE padlive | MODE pro | EMPREINTE c56fe097cc | project=p-6a171ead no tuto
+#27 SON Son : le pad live 49 joue en boucle.
+#27 > touche 77 270
+#27 DOIGT padlive_pad_48 « ドラム, ループ, 再生中, パッド D1 »
+#28 ROUTE padlive | MODE pro | EMPREINTE 04ed08a55c | project=p-6a171ead no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 37 516
+#28 DOIGT padlive_mode_56 « パッドの設定, パッド D9 »
+#28 DIALOGUE 0.3 s
+#29 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 236f80a217 | project=p-6a171ead no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT OVERLAP « パッド D9: レーザー » over the touchable « パネルを閉じる » (199 x 33 dp)
+#29 > glisse 560 1100 560 60
+#29 DOIGT rien
+#29 DIALOGUE 0.2 s
+#30 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 3d9e636c07 | project=p-6a171ead no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 542 1182
+#30 DOIGT help_名前 « 「名前」って何？ »
+#30 AIDE help_
+#30 DIALOGUE 0.2 s
+#31 ROUTE dialogue:« 名前 » | MODE pro | EMPREINTE 267b8cab71 | project=p-6a171ead no tuto
+#31 SON Son : rien ne joue.
+#31 LAYOUT CONTRAST « OK » 3.61:1 (needs 4.5:1, 14 sp)
+#31 > touche 508 726
+#31 DOIGT #4628 « OK »
+#31 DIALOGUE 0.2 s
+#32 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 3d9e636c07 | project=p-6a171ead no tuto
+#32 SON Son : rien ne joue.
+#32 > retour
+#32 RETOUR
+#32 DIALOGUE 0.3 s
+#33 ROUTE padlive | MODE pro | EMPREINTE 04ed08a55c | project=p-6a171ead no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 230 1148
+#33 DOIGT padlive_played « 演奏を録音 »
+#34 ROUTE padlive | MODE pro | EMPREINTE ecfb5b3681 | project=p-6a171ead no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 77 270
+#34 DOIGT padlive_pad_48 « ドラム, ループ, 準備OK, パッド D1 »
+#35 ROUTE padlive | MODE pro | EMPREINTE c307d57250 | project=p-6a171ead no tuto
+#35 SON Son : le pad live 49 joue en boucle.
+#35 > touche 333 725
+#35 DOIGT padlive_pad_62 « 「Level up!」, ショット, 準備OK, パッド D15 »
+#36 ROUTE padlive | MODE pro | EMPREINTE 8d88181894 | project=p-6a171ead no tuto
+#36 SON Son : le pad live 63 (« « Level up! » ») a joué une fois ; le pad live 49 joue en boucle.
+#36 > touche 230 1148
+#36 DOIGT padlive_played « 2 小節 · タップで終了 »
+#37 ROUTE dialogue:padlive_take_sheet | MODE pro | EMPREINTE 45ca7bfe36 | project=p-6a171ead no tuto
+#37 SON Son : le pad live 49 joue en boucle.
+#37 LAYOUT OVERLAP « テイク: 2 小節 » over the touchable « パネルを閉じる » (139 x 33 dp)
+#37 LAYOUT OVERLAP « どこに置く？ 曲のテンポでループします。 » over the touchable « パネルを閉じる » (267 x 21 dp)
+#37 LAYOUT OVERLAP « 空きパッド D7 に » over the touchable « パネルを閉じる » (110 x 21 dp)
+#37 LAYOUT OVERLAP « Live のブロックに » over the touchable « パネルを閉じる » (116 x 21 dp)
+#37 LAYOUT OVERLAP « 捨てる » over the touchable « パネルを閉じる » (42 x 21 dp)
+#37 > touche 294 1032
+#37 DOIGT padlive_take_pad « 空きパッド D7 に »
+#38 ROUTE padlive | MODE pro | EMPREINTE 3a50959b4a | project=p-6a171ead no tuto
+#38 SON Son : le pad live 49 joue en boucle.
+#38 LAYOUT OVERLAP « ? » over « テイクはパッド D7 にあります。 » (7 x 7 dp)
+#38 LAYOUT OVERLAP « テイクはパッド D7 にあります。 » over the touchable « 閉じる » (165 x 15 dp)
+#38 LAYOUT OVERLAP « テイクはパッド D7 にあります。 » over the touchable « 「ステップ」って何？ » (29 x 15 dp)
+#38 > touche 66 1157
+#38 DOIGT padlive_stop_all « 全部止める »
+#39 ROUTE padlive | MODE pro | EMPREINTE 47f1c7fa7e | project=p-6a171ead no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 293 363
+#39 DOIGT padlive_mode_54 « パッドの設定, パッド D7 »
+#39 DIALOGUE 0.3 s
+#40 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 44dd7b93bc | project=p-6a171ead no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT OVERLAP « パッド D7: マイテイク 1 » over the touchable « パネルを閉じる » (233 x 33 dp)
+#40 LAYOUT OVERLAP « ループの長さ » over the touchable « パネルを閉じる » (84 x 21 dp)
+#40 LAYOUT OVERLAP « 1拍 » over the touchable « パネルを閉じる » (20 x 21 dp)
+#40 LAYOUT OVERLAP « 2 拍 » over the touchable « パネルを閉じる » (26 x 21 dp)
+#40 LAYOUT OVERLAP « 1小節 » over the touchable « パネルを閉じる » (34 x 21 dp)
+#40 LAYOUT OVERLAP « 2 小節 » over the touchable « パネルを閉じる » (40 x 21 dp)
+#40 LAYOUT OVERLAP « 4 小節 » over the touchable « パネルを閉じる » (41 x 21 dp)
+#40 LAYOUT OVERLAP « 8 小節 » over the touchable « パネルを閉じる » (40 x 21 dp)
+#40 > glisse 560 1100 560 60
+#40 DOIGT padlive_gain « 音量 »
+#40 DIALOGUE 0.2 s
+#41 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 653f14fe91 | project=p-6a171ead no tuto
+#41 SON Son : rien ne joue.
+#41 LAYOUT OVERLAP « 7/24 » over the touchable « パネルを閉じる » (28 x 18 dp)
+#41 > touche 485 1173
+#41 DOIGT name_clear
+#41 DIALOGUE 0.3 s
+#42 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE 7dca715735 | project=p-6a171ead no tuto
+#42 SON Son : rien ne joue.
+#42 LAYOUT OVERLAP « 0/24 » over the touchable « パネルを閉じる » (29 x 18 dp)
+#42 > ecris ジングル
+#42 DIALOGUE 0.2 s
+#43 ROUTE dialogue:padlive_settings | MODE pro | EMPREINTE e4c1c645f3 | project=p-6a171ead no tuto
+#43 SON Son : rien ne joue.
+#43 > retour
+#43 RETOUR
+#43 DIALOGUE 0.3 s
+#44 ROUTE padlive | MODE pro | EMPREINTE 849a3a35c8 | project=p-6a171ead no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 486 1148
+#44 DOIGT padlive_more « その他 »
+#45 ROUTE padlive | MODE pro | EMPREINTE 1c68a8e679 | project=p-6a171ead no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 548 1058
+#45 DOIGT help_その他 « 「その他」って何？ »
+#45 AIDE help_
+#46 ROUTE dialogue:« その他 » | MODE pro | EMPREINTE c88696475f | project=p-6a171ead no tuto
+#46 SON Son : rien ne joue.
+#46 LAYOUT CONTRAST « その他 » 2.65:1 (needs 4.5:1, 13 sp)
+#46 LAYOUT CONTRAST « OK » 1.24:1 (needs 4.5:1, 14 sp)
+#46 > touche 508 786
+#46 DOIGT #4881 « OK »
+#47 ROUTE padlive | MODE pro | EMPREINTE 1c68a8e679 | project=p-6a171ead no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 294 977
+#47 DOIGT padlive_live « ブロック »
+#48 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE e2859461be | project=p-6a171ead no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « Acid 303 » 3.23:1 (needs 4.5:1, 13 sp)
+#48 > touche 142 1044
+#48 DOIGT live_tab_Pads « パッド »
+#49 ROUTE live_pads_full | MODE pro | EMPREINTE bb5efe4d7c | project=p-6a171ead no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CUT « 1小節 » lines cut (taller than its box) + drawn past its parent's edge (down, 5 dp shown of 19)
+#49 LAYOUT CUT « 2 小節 » lines cut (taller than its box) + drawn past its parent's edge (down, 5 dp shown of 19)
+#49 LAYOUT CUT « 1回 » lines cut (taller than its box) + drawn past its parent's edge (down, 5 dp shown of 19)
+#49 LAYOUT OVERLAP « REC » over « 全部止める » (26 x 12 dp)
+#49 LAYOUT OVERLAP « REC » over the touchable « 全部止める 全部止める » (26 x 12 dp)
+#49 LAYOUT OVERLAP « 全部止める » over the touchable « パフォーマンスを録音 » (49 x 35 dp)
+#49 LAYOUT OVERLAP « キックのループ » over the touchable « ドラム · B · 空 » (16 x 3 dp)
+#49 LAYOUT OVERLAP « キックのループ » over the touchable « ドラム · C · 空 » (16 x 27 dp)
+#49 LAYOUT OVERLAP « 1小節 » over the touchable « ドラム · C · 空 » (3 x 5 dp)
+#49 LAYOUT OVERLAP « クラップ » over the touchable « ドラム · B · 空 » (49 x 3 dp)
+#49 LAYOUT OVERLAP « クラップ » over the touchable « Acid 303 · B · 空 » (6 x 3 dp)
+#49 LAYOUT OVERLAP « クラップ » over the touchable « ドラム · C · 空 » (49 x 14 dp)
+#49 LAYOUT OVERLAP « クラップ » over the touchable « Acid 303 · C · 空 » (6 x 14 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « ドラム · C · 空 » (18 x 18 dp)
+#49 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « Acid 303 · B · 空 » (63 x 3 dp)
+#49 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « Acid 303 · C · 空 » (63 x 27 dp)
+#49 LAYOUT OVERLAP « 1小節 » over the touchable « Acid 303 · C · 空 » (31 x 5 dp)
+#49 LAYOUT OVERLAP « ベースのループ » over the touchable « シンセ · B · 空 » (57 x 3 dp)
+#49 LAYOUT OVERLAP « ベースのループ » over the touchable « シンセ · C · 空 » (57 x 27 dp)
+#49 LAYOUT OVERLAP « 2 小節 » over the touchable « シンセ · C · 空 » (37 x 5 dp)
+#49 LAYOUT OVERLAP « エアホーン » over the touchable « ドラム · E · 空 » (19 x 15 dp)
+#49 LAYOUT OVERLAP « レーザー » over the touchable « ドラム · E · 空 » (49 x 17 dp)
+#49 LAYOUT OVERLAP « レーザー » over the touchable « Acid 303 · E · 空 » (6 x 17 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « ドラム · E · 空 » (18 x 18 dp)
+#49 LAYOUT OVERLAP « サイレン » over the touchable « Acid 303 · E · 空 » (61 x 17 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « Acid 303 · E · 空 » (18 x 18 dp)
+#49 LAYOUT OVERLAP « 掛け声「Go go go!」 » over the touchable « シンセ · E · 空 » (61 x 30 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « シンセ · E · 空 » (18 x 5 dp)
+#49 LAYOUT OVERLAP « キック » over the touchable « ドラム · G · 空 » (12 x 22 dp)
+#49 LAYOUT OVERLAP « スネア » over the touchable « ドラム · G · 空 » (43 x 22 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « ドラム · G · 空 » (18 x 17 dp)
+#49 LAYOUT OVERLAP « ハイハット » over the touchable « Acid 303 · G · 空 » (63 x 18 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « Acid 303 · G · 空 » (18 x 19 dp)
+#49 LAYOUT OVERLAP « オープンハイハット » over the touchable « シンセ · G · 空 » (57 x 33 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « シンセ · G · 空 » (18 x 5 dp)
+#49 LAYOUT OVERLAP « ビルドアップ » over the touchable « トラックを停止 » (16 x 36 dp)
+#49 LAYOUT OVERLAP « インパクト » over the touchable « トラックを停止 » (51 x 19 dp)
+#49 LAYOUT OVERLAP « インパクト » over the touchable « トラックを停止 » (7 x 19 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « トラックを停止 » (18 x 19 dp)
+#49 LAYOUT OVERLAP « ドロップ » over the touchable « トラックを停止 » (61 x 23 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « トラックを停止 » (18 x 18 dp)
+#49 LAYOUT OVERLAP « 「Go!」 » over the touchable « トラックを停止 » (59 x 25 dp)
+#49 LAYOUT OVERLAP « 1回 » over the touchable « トラックを停止 » (18 x 17 dp)
+#49 LAYOUT CONTRAST « BPM » 1.82:1 (needs 4.5:1, 12 sp)
+#49 LAYOUT CONTRAST « パッド » 1.75:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1小節 » 4.17:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1回 » 4.41:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1小節 » 4.21:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1回 » 3.91:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1回 » 4.42:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1回 » 3.88:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1回 » 4.01:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1回 » 3.80:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1回 » 3.86:1 (needs 4.5:1, 13 sp)
+#49 LAYOUT CONTRAST « 1回 » 3.98:1 (needs 4.5:1, 13 sp)
+#49 > touche 537 135
+#49 DOIGT désactivé live_pads_more
+#50 ROUTE live_pads_full | MODE pro | EMPREINTE bb5efe4d7c | project=p-6a171ead no tuto
+#50 SON Son : rien ne joue.
+#50 > appui-long 366 761
+#50 DOIGT live_full_pad_6 « サイレン · 準備OK »
+#51 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE b8b646ac8a | project=p-6a171ead no tuto
+#51 SON Son : le pad live 7 (« Sirène ») a joué une fois.
+#51 LAYOUT OVERLAP « パッド 7：何をのせる？ » over the touchable « パネルを閉じる » (236 x 33 dp)
+#51 LAYOUT OVERLAP « いま：サイレン » over the touchable « パネルを閉じる » (98 x 21 dp)
+#51 LAYOUT OVERLAP « マイライブラリ » over the touchable « パネルを閉じる » (99 x 21 dp)
+#51 LAYOUT OVERLAP « アプリの音 » over the touchable « パネルを閉じる » (71 x 21 dp)
+#51 LAYOUT OVERLAP « 録音 » over the touchable « パネルを閉じる » (29 x 21 dp)
+#51 LAYOUT OVERLAP «  設定 » over the touchable « パネルを閉じる » (32 x 21 dp)
+#51 LAYOUT OVERLAP «  残す » over the touchable « パネルを閉じる » (32 x 21 dp)
+#51 LAYOUT OVERLAP «  空にする » over the touchable « パネルを閉じる » (40 x 14 dp)
+#51 > touche 478 1092
+#51 DOIGT live_chooser_record « 録音 »
+#52 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 0d3bf0858d | project=p-6a171ead no tuto
+#52 SON Son : rien ne joue.
+#52 LAYOUT OVERLAP « 停止 » over the touchable « パネルを閉じる » (28 x 21 dp)
+#52 > attends 2
+#53 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 87a9608603 | project=p-6a171ead no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 488 1194
+#53 DOIGT live_chooser_stop « 停止 »
+#54 ROUTE live_pads_full | MODE pro | EMPREINTE dec52d85d1 | project=p-6a171ead no tuto
+#54 SON Son : rien ne joue.
+#54 LAYOUT CUT « 2 小節 » lines cut (taller than its box) + drawn past its parent's edge (down, 3 dp shown of 19)
+#54 LAYOUT OVERLAP « マイク 05:57:09 » over the touchable « Acid 303 · E · 空 » (63 x 33 dp)
+#54 > touche 366 761
+#54 DOIGT live_full_pad_6 « マイク 05:57:09 · 準備OK »
+#55 ROUTE live_pads_full | MODE pro | EMPREINTE 9948303de5 | project=p-6a171ead no tuto
+#55 SON Son : le pad live 7 joue en boucle.
+#55 > appui-long 366 761
+#55 DOIGT live_full_pad_6 « マイク 05:57:09 · 再生中 »
+#56 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE c3d26c4577 | project=p-6a171ead no tuto
+#56 SON Son : le pad live 7 joue en boucle.
+#56 LAYOUT OVERLAP « いま：マイク 05:57:09 » over the touchable « パネルを閉じる » (145 x 21 dp)
+#56 > touche 110 1212
+#56 DOIGT live_chooser_settings «  設定 »
+#57 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 203cb0d7dc | project=p-6a171ead no tuto
+#57 SON Son : le pad live 7 joue en boucle.
+#57 LAYOUT CONTRAST « E » 1.82:1 (needs 3.0:1, 16 sp)
+#57 LAYOUT CONTRAST « Acid 303 » 4.27:1 (needs 4.5:1, 14 sp)
+#57 > glisse 450 780 450 1060
+#57 DOIGT rien
+#58 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE b698d7cc75 | project=p-6a171ead no tuto
+#58 SON Son : le pad live 7 joue en boucle.
+#58 > touche 200 980
+#58 DOIGT dans:live_editor « 1回 »
+#59 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 16797649d0 | project=p-6a171ead no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 424 1029
+#59 DOIGT live_done « 完了 »
+#60 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE e6775a58e5 | project=p-6a171ead no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 424 1029
+#60 DOIGT live_pads_fullscreen « 全画面 »
+#61 ROUTE live_pads_full | MODE pro | EMPREINTE 22ff671499 | project=p-6a171ead no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CUT « 1回 » lines cut (taller than its box) + drawn past its parent's edge (down, 3 dp shown of 19)
+#61 LAYOUT OVERLAP « キック » over « キック » (31 x 13 dp)
+#61 LAYOUT OVERLAP « 1回 » over « キック » (15 x 11 dp)
+#61 LAYOUT OVERLAP « 1回 » over « 1回 » (5 x 3 dp)
+#61 LAYOUT OVERLAP « スネア » over « スネア » (36 x 13 dp)
+#61 LAYOUT OVERLAP « 1回 » over « スネア » (15 x 11 dp)
+#61 LAYOUT OVERLAP « 1回 » over « 1回 » (14 x 3 dp)
+#61 LAYOUT OVERLAP « ハイハット » over « ハイハット » (57 x 11 dp)
+#61 LAYOUT OVERLAP « 1回 » over « ハイハット » (15 x 7 dp)
+#61 LAYOUT OVERLAP « 1回 » over « 1回 » (13 x 7 dp)
+#61 LAYOUT OVERLAP « オープンハイハット » over « オープンハイハット » (51 x 20 dp)
+#61 LAYOUT OVERLAP « 1回 » over « オープンハイハット » (15 x 15 dp)
+#61 LAYOUT OVERLAP « ビルドアップ » over « ビルドアップ » (47 x 12 dp)
+#61 LAYOUT OVERLAP « 1回 » over « ビルドアップ » (15 x 15 dp)
+#61 LAYOUT OVERLAP « インパクト » over « インパクト » (59 x 3 dp)
+#61 LAYOUT OVERLAP « 1回 » over « インパクト » (15 x 15 dp)
+#61 LAYOUT OVERLAP « ドロップ » over « ドロップ » (48 x 5 dp)
+#61 LAYOUT OVERLAP « 1回 » over « ドロップ » (15 x 15 dp)
+#61 LAYOUT OVERLAP « 「Go!」 » over « 「Go!」 » (38 x 5 dp)
+#61 LAYOUT OVERLAP « 1回 » over « 「Go!」 » (15 x 15 dp)
+#61 LAYOUT OVERLAP « パッド » over the touchable « エアホーン · 準備OK » (33 x 20 dp)
+#61 LAYOUT OVERLAP « キック » over the touchable « キック · 準備OK » (36 x 18 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « キック · 準備OK » (15 x 15 dp)
+#61 LAYOUT OVERLAP « スネア » over the touchable « スネア · 準備OK » (36 x 18 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « スネア · 準備OK » (15 x 15 dp)
+#61 LAYOUT OVERLAP « ハイハット » over the touchable « ハイハット · 準備OK » (60 x 18 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « ハイハット · 準備OK » (15 x 15 dp)
+#61 LAYOUT OVERLAP « オープンハイハット » over the touchable « オープンハイハット · 準備OK » (64 x 31 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « オープンハイハット · 準備OK » (15 x 15 dp)
+#61 LAYOUT OVERLAP « ビルドアップ » over the touchable « ビルドアップ · 準備OK » (60 x 31 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « ビルドアップ · 準備OK » (15 x 15 dp)
+#61 LAYOUT OVERLAP « インパクト » over the touchable « インパクト · 準備OK » (60 x 18 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « インパクト · 準備OK » (15 x 15 dp)
+#61 LAYOUT OVERLAP « ドロップ » over the touchable « ドロップ · 準備OK » (48 x 18 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « ドロップ · 準備OK » (15 x 15 dp)
+#61 LAYOUT OVERLAP « 「Go!」 » over the touchable « 「Go!」 · 準備OK » (42 x 18 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « 「Go!」 · 準備OK » (15 x 15 dp)
+#61 LAYOUT OVERLAP « キックのループ » over the touchable « ドラム · F · 空 » (18 x 23 dp)
+#61 LAYOUT OVERLAP « キックのループ » over the touchable « ドラム · G · 空 » (18 x 9 dp)
+#61 LAYOUT OVERLAP « 1小節 » over the touchable « ドラム · G · 空 » (5 x 5 dp)
+#61 LAYOUT OVERLAP « クラップ » over the touchable « ドラム · F · 空 » (49 x 23 dp)
+#61 LAYOUT OVERLAP « クラップ » over the touchable « Acid 303 · F · 空 » (8 x 23 dp)
+#61 LAYOUT OVERLAP « 1回 » over the touchable « ドラム · G · 空 » (18 x 15 dp)
+#61 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « Acid 303 · F · 空 » (63 x 23 dp)
+#61 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « Acid 303 · G · 空 » (63 x 9 dp)
+#61 LAYOUT OVERLAP « 1小節 » over the touchable « Acid 303 · G · 空 » (31 x 5 dp)
+#61 LAYOUT OVERLAP « ベースのループ » over the touchable « シンセ · F · 空 » (57 x 23 dp)
+#61 LAYOUT OVERLAP « ベースのループ » over the touchable « シンセ · G · 空 » (57 x 9 dp)
+#61 LAYOUT OVERLAP « 2 小節 » over the touchable « シンセ · G · 空 » (37 x 5 dp)
+#61 LAYOUT OVERLAP « ライブエフェクト » floats over the touchable « パッドを設定 » (166 x 38 dp)
+#61 LAYOUT OVERLAP « ライブエフェクト » floats over the touchable « 全画面 » (166 x 38 dp)
+#61 LAYOUT CONTRAST « パッド » 3.27:1 (needs 4.5:1, 14 sp)
+#61 LAYOUT CONTRAST « ビルドアップ » 3.12:1 (needs 4.5:1, 12 sp)
+#61 LAYOUT CONTRAST « 1回 » 4.21:1 (needs 4.5:1, 10 sp)
+#61 LAYOUT CONTRAST « インパクト » 2.10:1 (needs 4.5:1, 12 sp)
+#61 LAYOUT CONTRAST « ドロップ » 1.69:1 (needs 4.5:1, 12 sp)
+#61 LAYOUT CONTRAST « 「Go!」 » 1.61:1 (needs 4.5:1, 12 sp)
+#61 > appui-long 366 761
+#61 DOIGT live_full_pad_6 « マイク 05:57:09 · 再生中 »
+#62 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 4644595d51 | project=p-6a171ead no tuto
+#62 SON Son : le pad live 7 (« Micro 05:57:09 ») a joué une fois.
+#62 > touche 294 1212
+#62 DOIGT live_chooser_keep «  残す »
+#63 ROUTE live_pads_full | MODE pro | EMPREINTE 1555f021f7 | project=p-6a171ead no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « 画面にラベルを表示 » (25 x 37 dp)
+#63 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « 「起動タイミングとマス」って何？ » (29 x 11 dp)
+#63 LAYOUT CONTRAST « BPM » 1.84:1 (needs 4.5:1, 12 sp)
+#63 > appui-long 508 761
+#63 DOIGT live_full_pad_7 « 掛け声「Go go go!」 · 準備OK »
+#64 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 86f7ef61f5 | project=p-6a171ead no tuto
+#64 SON Son : le pad live 8 (« Cri « Go go go! » ») a joué une fois.
+#64 LAYOUT OVERLAP « パッド 8：何をのせる？ » over the touchable « パネルを閉じる » (237 x 33 dp)
+#64 LAYOUT OVERLAP « いま：掛け声「Go go go!」 » over the touchable « パネルを閉じる » (178 x 21 dp)
+#64 > touche 110 1092
+#64 DOIGT live_chooser_mine « マイライブラリ »
+#65 ROUTE dialogue:library | MODE pro | EMPREINTE 99b9c38bf9 | project=p-6a171ead no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 546 51
+#65 DOIGT library_close
+#66 ROUTE live_pads_full | MODE pro | EMPREINTE 1555f021f7 | project=p-6a171ead no tuto
+#66 SON Son : rien ne joue.
+#66 > touche 294 1167
+#66 DOIGT live_pads_fx_toggle « ライブエフェクト »
+#67 ROUTE live_pads_full | MODE pro | EMPREINTE 895967782e | project=p-6a171ead no tuto
+#67 SON Son : rien ne joue.
+#67 LAYOUT CUT « キックのループ » ellipsized (« … »)
+#67 LAYOUT CUT « Acid 303 のループ » ellipsized (« … »)
+#67 LAYOUT CUT « ベースのループ » ellipsized (« … »)
+#67 LAYOUT CUT « マイク 05:57:09 » ellipsized (« … »)
+#67 LAYOUT CUT « 掛け声「Go go go!」 » ellipsized (« … »)
+#67 LAYOUT CUT « オープンハイハット » ellipsized (« … »)
+#67 LAYOUT CUT « ビルドアップ » ellipsized (« … »)
+#67 LAYOUT OVERLAP « パッド » over « エフェクト » (26 x 5 dp)
+#67 LAYOUT OVERLAP « キック » over « 鳴らしかた » (36 x 18 dp)
+#67 LAYOUT OVERLAP « ビルドアップ » over « ↑ レゾナンス » (57 x 13 dp)
+#67 LAYOUT OVERLAP « 「Go!」 » over « 離すと全部戻ります » (42 x 6 dp)
+#67 LAYOUT OVERLAP « エアホーン » over the touchable « ドラム · A · 空 » (25 x 16 dp)
+#67 LAYOUT OVERLAP « レーザー » over the touchable « ドラム · A · 空 » (39 x 16 dp)
+#67 LAYOUT OVERLAP « マイク 05:57:09 » over the touchable « Acid 303 · A · 空 » (55 x 16 dp)
+#67 LAYOUT OVERLAP « 掛け声「Go go go!」 » over the touchable « シンセ · A · 空 » (57 x 16 dp)
+#67 LAYOUT OVERLAP « キック » over the touchable « ドラム · C · 空 » (14 x 16 dp)
+#67 LAYOUT OVERLAP « スネア » over the touchable « ドラム · C · 空 » (34 x 16 dp)
+#67 LAYOUT OVERLAP « ハイハット » over the touchable « Acid 303 · C · 空 » (57 x 16 dp)
+#67 LAYOUT OVERLAP « オープンハイハット » over the touchable « シンセ · C · 空 » (57 x 16 dp)
+#67 LAYOUT OVERLAP « ビルドアップ » over the touchable « ドラム · E · 空 » (25 x 16 dp)
+#67 LAYOUT OVERLAP « インパクト » over the touchable « ドラム · E · 空 » (45 x 16 dp)
+#67 LAYOUT OVERLAP « インパクト » over the touchable « Acid 303 · E · 空 » (7 x 16 dp)
+#67 LAYOUT OVERLAP « ドロップ » over the touchable « Acid 303 · E · 空 » (45 x 16 dp)
+#67 LAYOUT OVERLAP « 「Go!」 » over the touchable « シンセ · E · 空 » (42 x 16 dp)
+#67 LAYOUT OVERLAP « ライブエフェクト » over the touchable « ドラム · F · 空 » (76 x 3 dp)
+#67 LAYOUT OVERLAP « ライブエフェクト » over the touchable « ドラム · G · 空 » (76 x 13 dp)
+#67 LAYOUT OVERLAP « 全部リセット » over the touchable « トラックを停止 » (85 x 21 dp)
+#67 LAYOUT OVERLAP « ロックする » over the touchable « トラックを停止 » (35 x 21 dp)
+#67 LAYOUT OVERLAP « ロックする » over the touchable « トラックを停止 » (31 x 21 dp)
+#67 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « キックのループ · 準備OK » (72 x 11 dp)
+#67 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « クラップ · 準備OK » (78 x 11 dp)
+#67 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « Acid 303 のループ · 準備OK » (78 x 11 dp)
+#67 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « ベースのループ · 準備OK » (71 x 11 dp)
+#67 LAYOUT OVERLAP « OK » over the touchable « ベースのループ · 準備OK » (21 x 20 dp)
+#67 LAYOUT OVERLAP « 全部リセット » floats over the touchable « トラックを停止 ■ » (104 x 41 dp)
+#67 LAYOUT OVERLAP « 全部リセット » floats over the touchable « トラックを停止 ■ » (21 x 41 dp)
+#67 LAYOUT OVERLAP « DJ フィルター » floats over the touchable « キック 1回 » (79 x 17 dp)
+#67 LAYOUT OVERLAP « タッチ » floats over the touchable « キック 1回 » (51 x 27 dp)
+#67 LAYOUT OVERLAP « ホールド » floats over the touchable « キック 1回 » (26 x 27 dp)
+#67 LAYOUT OVERLAP « DJ フィルター » floats over the touchable « スネア 1回 » (14 x 17 dp)
+#67 LAYOUT OVERLAP « スペース » floats over the touchable « スネア 1回 » (59 x 17 dp)
+#67 LAYOUT OVERLAP « ホールド » floats over the touchable « スネア 1回 » (39 x 27 dp)
+#67 LAYOUT OVERLAP « リピート » floats over the touchable « スネア 1回 » (37 x 27 dp)
+#67 LAYOUT OVERLAP « スペース » floats over the touchable « ハイハット 1回 » (13 x 17 dp)
+#67 LAYOUT OVERLAP « リピート » floats over the touchable « ハイハット 1回 » (28 x 28 dp)
+#67 LAYOUT OVERLAP « ダブ » floats over the touchable « ハイハット 1回 » (49 x 28 dp)
+#67 LAYOUT OVERLAP « ドラム » floats over the touchable « オープンハイハット 1回 » (71 x 17 dp)
+#67 LAYOUT OVERLAP « ビルドアップ » floats over the touchable « オープンハイハット 1回 » (79 x 28 dp)
+#67 LAYOUT CONTRAST « パッド » 4.37:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « エフェクト » 4.31:1 (needs 4.5:1, 14 sp)
+#67 LAYOUT CONTRAST « インパクト » 1.48:1 (needs 4.5:1, 12 sp)
+#67 LAYOUT CONTRAST « ドロップ » 1.48:1 (needs 4.5:1, 12 sp)
+#67 > touche 276 48
+#67 DOIGT live_pads_tempo_plus
+#68 ROUTE live_pads_full | MODE pro | EMPREINTE 599ef5f90d | project=p-6a171ead no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 453 48
+#68 DOIGT live_record « パフォーマンスを録音 »
+#69 ROUTE live_pads_full | MODE pro | EMPREINTE 25443303dc | project=p-6a171ead no tuto
+#69 SON Son : la musique du projet joue en boucle.
+#69 LAYOUT OVERLAP « 停止 » over « 全部止める » (25 x 13 dp)
+#69 LAYOUT OVERLAP « REC 0:01 · 1 小節 » over « M(ミュート)ボタンは録音されません。ブレイク: ■ » (118 x 10 dp)
+#69 LAYOUT OVERLAP « M(ミュート)ボタンは録音されません。ブレイク: ■ » over « タップ：再生 · 長押し：変更 » (166 x 21 dp)
+#69 LAYOUT OVERLAP « M(ミュート)ボタンは録音されません。ブレイク: ■ » over « パッド » (42 x 21 dp)
+#69 LAYOUT OVERLAP « ■ 停止 » over « 16 » (9 x 9 dp)
+#69 LAYOUT OVERLAP « ビルドアップ » over « ↑ レゾナンス » (57 x 6 dp)
+#69 LAYOUT OVERLAP « 停止 » over the touchable « 全部止める 全部止める » (25 x 13 dp)
+#69 LAYOUT OVERLAP « 全部止める » over the touchable « テイクを終えて曲に書き込む » (49 x 35 dp)
+#69 LAYOUT OVERLAP « REC 0:01 · 1 小節 » over the touchable « パートから再生 » (99 x 21 dp)
+#69 LAYOUT OVERLAP « M(ミュート)ボタンは録音されません。ブレイク: ■ » over the touchable « パートから再生 » (99 x 25 dp)
+#69 LAYOUT OVERLAP « ■ 停止 » over the touchable « 画面にラベルを表示 » (31 x 21 dp)
+#69 LAYOUT OVERLAP « ライブエフェクト » over the touchable « ドラム · E · 空 » (76 x 18 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « 「起動タイミングとマス」って何？ » (29 x 29 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « 「ブロックとマス」って何？ » (21 x 5 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « キックのループ · 準備OK » (57 x 42 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « クラップ · 準備OK » (57 x 42 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « Acid 303 のループ · 準備OK » (57 x 42 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « ベースのループ · 準備OK » (57 x 42 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « エアホーン · 準備OK » (57 x 5 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « レーザー · 準備OK » (57 x 5 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « マイク 05:57:09 · 準備OK » (57 x 5 dp)
+#69 LAYOUT OVERLAP « 「マイク 05:57:09」はマイライブラリ（ループ）にあります。「音を変更」から、どのプロジェクトでも使えます。 » over the touchable « 掛け声「Go go go!」 · 準備OK » (57 x 5 dp)
+#69 LAYOUT OVERLAP « OK » over the touchable « シンセの音 シンセ をミュート オン » (21 x 19 dp)
+#69 LAYOUT OVERLAP « OK » floats over the touchable « シンセの音 シンセ をミュート オン » (58 x 26 dp)
+#69 LAYOUT OVERLAP « 全部リセット » floats over the touchable « トラックを停止 ■ » (104 x 44 dp)
+#69 LAYOUT OVERLAP « 全部リセット » floats over the touchable « トラックを停止 ■ » (21 x 44 dp)
+#69 LAYOUT OVERLAP « DJ フィルター » floats over the touchable « キック 1回 » (79 x 11 dp)
+#69 LAYOUT OVERLAP « タッチ » floats over the touchable « キック 1回 » (51 x 34 dp)
+#69 LAYOUT OVERLAP « ホールド » floats over the touchable « キック 1回 » (26 x 34 dp)
+#69 LAYOUT OVERLAP « DJ フィルター » floats over the touchable « スネア 1回 » (14 x 11 dp)
+#69 LAYOUT OVERLAP « スペース » floats over the touchable « スネア 1回 » (59 x 11 dp)
+#69 LAYOUT OVERLAP « ホールド » floats over the touchable « スネア 1回 » (39 x 34 dp)
+#69 LAYOUT OVERLAP « リピート » floats over the touchable « スネア 1回 » (37 x 34 dp)
+#69 LAYOUT OVERLAP « スペース » floats over the touchable « ハイハット 1回 » (13 x 11 dp)
+#69 LAYOUT OVERLAP « リピート » floats over the touchable « ハイハット 1回 » (28 x 35 dp)
+#69 LAYOUT OVERLAP « ダブ » floats over the touchable « ハイハット 1回 » (49 x 35 dp)
+#69 LAYOUT OVERLAP « ドラム » floats over the touchable « オープンハイハット 1回 » (71 x 11 dp)
+#69 LAYOUT OVERLAP « ビルドアップ » floats over the touchable « オープンハイハット 1回 » (79 x 35 dp)
+#69 LAYOUT CONTRAST « ビルドアップ » 1.48:1 (needs 4.5:1, 12 sp)
+#69 > touche 514 410
+#69 DOIGT notice_close « OK »
+#70 ROUTE live_pads_full | MODE pro | EMPREINTE 71295539e6 | project=p-6a171ead no tuto
+#70 SON Son : la musique du projet joue en boucle.
+#70 LAYOUT OVERLAP « REC 0:03 · 2 小節 » over « M(ミュート)ボタンは録音されません。ブレイク: ■ » (118 x 10 dp)
+#70 LAYOUT OVERLAP « ドラム » over the touchable « エアホーン · 準備OK » (25 x 11 dp)
+#70 LAYOUT OVERLAP « REC 0:03 · 2 小節 » over the touchable « パートから再生 » (99 x 21 dp)
+#70 > touche 345 397
+#70 DOIGT live_full_pad_6 « マイク 05:57:09 · 準備OK »
+#71 ROUTE live_pads_full | MODE pro | EMPREINTE 34aac44518 | project=p-6a171ead no tuto
+#71 SON Son : la musique du projet joue en boucle ; le pad live 7 (« Micro 05:57:09 ») a joué une fois.
+#71 LAYOUT OVERLAP « REC 0:05 · 3 小節 » over « M(ミュート)ボタンは録音されません。ブレイク: ■ » (118 x 10 dp)
+#71 LAYOUT OVERLAP « REC 0:05 · 3 小節 » over the touchable « パートから再生 » (99 x 21 dp)
+#71 > glisse 100 1150 450 1070
+#71 DOIGT rien
+#72 ROUTE live_pads_full | MODE pro | EMPREINTE a9e3c1f386 | project=p-6a171ead no tuto
+#72 SON Son : la musique du projet joue en boucle.
+#72 LAYOUT OVERLAP « REC 0:07 · 4 小節 » over « M(ミュート)ボタンは録音されません。ブレイク: ■ » (118 x 10 dp)
+#72 LAYOUT OVERLAP « REC 0:07 · 4 小節 » over the touchable « パートから再生 » (99 x 21 dp)
+#72 > touche 139 397
+#72 DOIGT live_full_pad_4 « エアホーン · 準備OK »
+#73 ROUTE live_pads_full | MODE pro | EMPREINTE 3352cfa952 | project=p-6a171ead no tuto
+#73 SON Son : la musique du projet joue en boucle ; le pad live 5 (« Klaxon ») a joué une fois.
+#73 > touche 453 48
+#73 DOIGT live_record « テイクを終えて曲に書き込む »
+#74 ROUTE live_pads_full | MODE pro | EMPREINTE 00a8bf376b | project=p-6a171ead no tuto
+#74 SON Son : la musique du projet joue en boucle.
+#74 LAYOUT OVERLAP « 曲を書き込みました：1 パート、2 個の設定 » over « キャンセル » (70 x 10 dp)
+#74 LAYOUT OVERLAP « 曲を書き込みました：1 パート、2 個の設定 » over « 試聴 » (28 x 10 dp)
+#74 LAYOUT OVERLAP « キャンセル » over « タップ：再生 · 長押し：変更 » (70 x 12 dp)
+#74 LAYOUT OVERLAP « 試聴 » over « タップ：再生 · 長押し：変更 » (28 x 12 dp)
+#74 LAYOUT OVERLAP « 曲を書き込みました：1 パート、2 個の設定 » over the touchable « パートから再生 » (119 x 21 dp)
+#74 LAYOUT OVERLAP « キャンセル » over the touchable « パートから再生 » (70 x 7 dp)
+#74 LAYOUT OVERLAP « 試聴 » over the touchable « パートから再生 » (9 x 7 dp)
+#74 LAYOUT OVERLAP « ライブエフェクト » over the touchable « ドラム · D · 空 » (76 x 16 dp)
+#74 LAYOUT OVERLAP « 全部リセット » over the touchable « トラックを停止 » (69 x 21 dp)
+#74 LAYOUT OVERLAP « 全部リセット » over the touchable « トラックを停止 » (12 x 21 dp)
+#74 LAYOUT OVERLAP « ロックする » over the touchable « トラックを停止 » (61 x 21 dp)
+#74 LAYOUT OVERLAP « ロックする » over the touchable « トラックを停止 » (5 x 21 dp)
+#74 LAYOUT OVERLAP « テイクのライブパッドはオーディオトラック「Pads live」に入っています。 » over the touchable « 「起動タイミングとマス」って何？ » (29 x 29 dp)
+#74 LAYOUT OVERLAP « テイクのライブパッドはオーディオトラック「Pads live」に入っています。 » over the touchable « キックのループ · 準備OK » (51 x 38 dp)
+#74 LAYOUT OVERLAP « テイクのライブパッドはオーディオトラック「Pads live」に入っています。 » over the touchable « クラップ · 準備OK » (51 x 38 dp)
+#74 LAYOUT OVERLAP « テイクのライブパッドはオーディオトラック「Pads live」に入っています。 » over the touchable « Acid 303 のループ · 準備OK » (51 x 38 dp)
+#74 LAYOUT OVERLAP « テイクのライブパッドはオーディオトラック「Pads live」に入っています。 » over the touchable « ベースのループ · 準備OK » (51 x 38 dp)
+#74 LAYOUT OVERLAP « OK » over the touchable « ライブパッドの音 ライブパッド をミュート オン » (21 x 7 dp)
+#74 LAYOUT OVERLAP « OK » floats over the touchable « ライブパッドの音 ライブパッド をミュート オン » (58 x 17 dp)
+#74 LAYOUT OVERLAP « 全部リセット » floats over the touchable « トラックを停止 ■ » (77 x 44 dp)
+#74 LAYOUT OVERLAP « 全部リセット » floats over the touchable « トラックを停止 ■ » (48 x 44 dp)
+#74 > touche 201 175
+#74 DOIGT live_take_listen « 試聴 »
+#75 ROUTE live_pads_full | MODE pro | EMPREINTE 3e7d9c2e4d | project=p-6a171ead no tuto
+#75 SON Son : le morceau joue (partie « A »).
+#75 LAYOUT OVERLAP « 曲を書き込みました：1 パート、2 個の設定 » over the touchable « パートから再生 » (92 x 21 dp)
+#75 LAYOUT CONTRAST « 試聴 » 4.34:1 (needs 4.5:1, 14 sp)
+#75 > touche 532 48
+#75 DOIGT live_pads_full_stop « 全部止める »
+#76 ROUTE live_pads_full | MODE pro | EMPREINTE ea4409a60f | project=p-6a171ead no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 546 651
+#76 DOIGT live_pads_fx_close
+#77 ROUTE live_pads_full | MODE pro | EMPREINTE 5f7bbe1c36 | project=p-6a171ead no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « キック » over « キック » (31 x 18 dp)
+#77 LAYOUT OVERLAP « 1回 » over « キック » (15 x 5 dp)
+#77 LAYOUT OVERLAP « 1回 » over « 1回 » (5 x 10 dp)
+#77 LAYOUT OVERLAP « スネア » over « スネア » (36 x 18 dp)
+#77 LAYOUT OVERLAP « 1回 » over « スネア » (15 x 5 dp)
+#77 LAYOUT OVERLAP « 1回 » over « 1回 » (14 x 10 dp)
+#77 LAYOUT OVERLAP « ハイハット » over « ハイハット » (57 x 18 dp)
+#77 LAYOUT OVERLAP « 1回 » over « 1回 » (13 x 14 dp)
+#77 LAYOUT OVERLAP « オープンハイハット » over « オープンハイハット » (51 x 27 dp)
+#77 LAYOUT OVERLAP « 1回 » over « オープンハイハット » (15 x 9 dp)
+#77 LAYOUT OVERLAP « 1回 » over « 1回 » (5 x 5 dp)
+#77 LAYOUT OVERLAP « ビルドアップ » over « ビルドアップ » (47 x 19 dp)
+#77 LAYOUT OVERLAP « インパクト » over « インパクト » (59 x 10 dp)
+#77 LAYOUT OVERLAP « 1回 » over « インパクト » (15 x 9 dp)
+#77 LAYOUT OVERLAP « 1回 » over « 1回 » (13 x 6 dp)
+#77 LAYOUT OVERLAP « ドロップ » over « ドロップ » (48 x 12 dp)
+#77 LAYOUT OVERLAP « 1回 » over « ドロップ » (15 x 11 dp)
+#77 LAYOUT OVERLAP « 1回 » over « 1回 » (12 x 3 dp)
+#77 LAYOUT OVERLAP « 「Go!」 » over « 「Go!」 » (38 x 12 dp)
+#77 LAYOUT OVERLAP « 1回 » over « 「Go!」 » (15 x 13 dp)
+#77 LAYOUT OVERLAP « 1回 » over « 1回 » (5 x 2 dp)
+#77 LAYOUT OVERLAP « パッド » over the touchable « エアホーン · 準備OK » (33 x 17 dp)
+#77 LAYOUT OVERLAP « キックのループ » over the touchable « ドラム · D · 空 » (18 x 30 dp)
+#77 LAYOUT OVERLAP « クラップ » over the touchable « ドラム · D · 空 » (22 x 18 dp)
+#77 LAYOUT OVERLAP « クラップ » over the touchable « Acid 303 · D · 空 » (35 x 18 dp)
+#77 LAYOUT OVERLAP « 1回 » over the touchable « Acid 303 · D · 空 » (14 x 12 dp)
+#77 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « Acid 303 · D · 空 » (9 x 30 dp)
+#77 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « シンセ · D · 空 » (51 x 30 dp)
+#77 LAYOUT OVERLAP « ベースのループ » over the touchable « ライブパッド · D · 空 » (57 x 30 dp)
+#77 LAYOUT OVERLAP « エアホーン » over the touchable « トラックを停止 » (21 x 4 dp)
+#77 LAYOUT OVERLAP « レーザー » over the touchable « トラックを停止 » (22 x 6 dp)
+#77 LAYOUT OVERLAP « レーザー » over the touchable « トラックを停止 » (35 x 6 dp)
+#77 LAYOUT OVERLAP « マイク 05:57:09 » over the touchable « トラックを停止 » (9 x 6 dp)
+#77 LAYOUT OVERLAP « マイク 05:57:09 » over the touchable « トラックを停止 » (51 x 6 dp)
+#77 LAYOUT OVERLAP « 掛け声「Go go go!」 » over the touchable « トラックを停止 » (61 x 6 dp)
+#77 LAYOUT OVERLAP « ライブエフェクト » floats over the touchable « パッドを設定 » (166 x 45 dp)
+#77 LAYOUT OVERLAP « ライブエフェクト » floats over the touchable « 全画面 » (166 x 45 dp)
+#77 LAYOUT CONTRAST « パッド » 3.68:1 (needs 4.5:1, 14 sp)
+#77 LAYOUT CONTRAST « 1回 » 3.76:1 (needs 4.5:1, 10 sp)
+#77 LAYOUT CONTRAST « 1回 » 3.99:1 (needs 4.5:1, 10 sp)
+#77 LAYOUT CONTRAST « 1回 » 3.80:1 (needs 4.5:1, 10 sp)
+#77 LAYOUT CONTRAST « 1回 » 1.75:1 (needs 4.5:1, 10 sp)
+#77 > appui-long 508 1047
+#77 DOIGT live_full_pad_15 « 「Go!」 · 準備OK »
+#78 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE f70de9820c | project=p-6a171ead no tuto
+#78 SON Son : le pad live 16 (« « Go! » ») a joué une fois.
+#78 LAYOUT OVERLAP « パッド 16：何をのせる？ » over the touchable « パネルを閉じる » (246 x 33 dp)
+#78 LAYOUT OVERLAP « いま：「Go!」 » over the touchable « パネルを閉じる » (93 x 21 dp)
+#78 > touche 478 1212
+#78 DOIGT live_chooser_clear «  空にする »
+#79 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 4b241b0fdc | project=p-6a171ead no tuto
+#79 SON Son : rien ne joue.
+#79 LAYOUT CUT «  空にする？ » ellipsized (« … »)
+#79 LAYOUT OVERLAP «  空にする？ » over the touchable « パネルを閉じる » (36 x 13 dp)
+#79 > touche 478 1212
+#79 DOIGT live_chooser_clear «  空にする？ »
+#80 ROUTE live_pads_full | MODE pro | EMPREINTE c74403c322 | project=p-6a171ead no tuto
+#80 SON Son : rien ne joue.
+#80 LAYOUT OVERLAP « + » over « + » (4 x 27 dp)
+#80 LAYOUT OVERLAP « + » over the touchable « パッド 16 · 空 » (15 x 27 dp)
+#80 LAYOUT OVERLAP « 試聴 » over the touchable « パートから再生 » (28 x 7 dp)
+#80 LAYOUT CONTRAST « 曲を書き込みました：1 パート、2 個の設定 » 1.85:1 (needs 4.5:1, 14 sp)
+#80 > touche 508 1047
+#80 DOIGT live_full_pad_15 « パッド 16 · 空 »
+#81 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 32bf7c210e | project=p-6a171ead no tuto
+#81 SON Son : rien ne joue.
+#81 > retour
+#81 RETOUR
+#82 ROUTE live_pads_full | MODE pro | EMPREINTE c74403c322 | project=p-6a171ead no tuto
+#82 SON Son : rien ne joue.
+#82 > appui-long 508 761
+#82 DOIGT live_full_pad_7 « 掛け声「Go go go!」 · 準備OK »
+#83 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 86f7ef61f5 | project=p-6a171ead no tuto
+#83 SON Son : le pad live 8 (« Cri « Go go go! » ») a joué une fois.
+#83 > touche 110 1212
+#83 DOIGT live_chooser_settings «  設定 »
+#84 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE a03a947e95 | project=p-6a171ead no tuto
+#84 SON Son : rien ne joue.
+#84 > glisse 450 790 450 1070
+#84 DOIGT rien
+#85 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 5d11fdaff0 | project=p-6a171ead no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 424 953
+#85 DOIGT live_import «  デバイスから »
+#86 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 434cdff824 | project=p-6a171ead no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 163 953
+#86 DOIGT live_generate «  生成 »
+#87 ROUTE tab_Sons | MODE pro | EMPREINTE 1630ca2ca8 | project=p-6a171ead no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 294 602
+#87 DOIGT generate_download « モデルをダウンロード（858 MB） »
+#88 ROUTE tab_Sons | MODE pro | EMPREINTE 96651f0af1 | project=p-6a171ead no tuto
+#88 SON Son : rien ne joue.
+#88 > attends 60
+#89 ROUTE tab_Sons | MODE pro | EMPREINTE 96651f0af1 | project=p-6a171ead no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 294 680
+#89 DOIGT dans:generate_model « キャンセル »
+#90 ROUTE tab_Sons | MODE pro | EMPREINTE 96651f0af1 | project=p-6a171ead no tuto
+#90 SON Son : rien ne joue.
+#90 > attends 5
+#91 ROUTE tab_Sons | MODE pro | EMPREINTE 96651f0af1 | project=p-6a171ead no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 294 680
+#91 DOIGT dans:generate_model « キャンセル »
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 96651f0af1 | project=p-6a171ead no tuto
+#92 SON Son : rien ne joue.
+#92 RIEN NE CHANGE (3 écrans identiques)
+#92 > touche 414 1158
+#92 DOIGT tab_Live « Live »
+#93 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 338467a35d | project=p-6a171ead no tuto
+#93 SON Son : rien ne joue.
+#93 LAYOUT CONTRAST « 新しいバージョン » 3.34:1 (needs 4.5:1, 13 sp)
+#93 > touche 543 134
+#93 DOIGT help_labels_button « 画面にラベルを表示 »
+#93 AIDE help_labels_button
+#94 ROUTE help_labels | MODE pro | EMPREINTE 571670d01d | project=p-6a171ead no tuto
+#94 SON Son : rien ne joue.
+#94 LAYOUT OVERLAP « ミュート » over the touchable « ドラム · A · 空 » (43 x 11 dp)
+#94 LAYOUT OVERLAP « このトラックを停止 » over the touchable « Acid 303 · G · 空 » (71 x 6 dp)
+#94 LAYOUT OVERLAP « このトラックを停止 » over the touchable « シンセ · G · 空 » (30 x 6 dp)
+#94 LAYOUT OVERLAP « ラベルを隠す » floats over the touchable « トラックを停止 ■ » (65 x 12 dp)
+#94 LAYOUT OVERLAP « ラベルを隠す » floats over the touchable « トラックを停止 ■ » (42 x 12 dp)
+#94 LAYOUT OVERLAP « 🐞 バグを報告 » floats over the touchable « トラックを停止 ■ » (25 x 12 dp)
+#94 LAYOUT OVERLAP « 🐞 バグを報告 » floats over the touchable « トラックを停止 ■ » (75 x 12 dp)
+#94 LAYOUT OVERLAP « 🐞 バグを報告 » floats over the touchable « トラックを停止 ■ » (9 x 12 dp)
+#94 > touche 198 993
+#94 DOIGT help_labels_hide « ラベルを隠す »
+#94 AIDE help_labels_hide
+#95 ROUTE live_grid/tab_Live | MODE pro | EMPREINTE 338467a35d | project=p-6a171ead no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 223 1044
+#95 DOIGT live_tab_Effets « エフェクト »
+#96 ROUTE live_screen/tab_Live | MODE pro | EMPREINTE 4953f50f50 | project=p-6a171ead no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 121 693
+#96 DOIGT live_tab_Pads « パッド »
+#97 ROUTE live_pads_full | MODE pro | EMPREINTE 35ab1121b4 | project=p-6a171ead no tuto
+#97 SON Son : rien ne joue.
+#97 LAYOUT CUT « ベースのループ » wider than its box (by 1.3 dp)
+#97 LAYOUT OVERLAP « 16 » over « + » (5 x 13 dp)
+#97 LAYOUT OVERLAP « クラップ » over « ライブエフェクト » (36 x 18 dp)
+#97 LAYOUT OVERLAP « 1回 » over « ライブエフェクト » (15 x 3 dp)
+#97 LAYOUT OVERLAP « Acid 303 のループ » over « ライブエフェクト » (44 x 21 dp)
+#97 LAYOUT OVERLAP « 16 » over the touchable « パッド 16 · 空 » (15 x 20 dp)
+#97 LAYOUT OVERLAP « タップ：再生 · 長押し：変更 » over the touchable « パートから再生 » (86 x 21 dp)
+#97 LAYOUT OVERLAP « キックのループ » over the touchable « ドラム · D · 空 » (18 x 11 dp)
+#97 LAYOUT OVERLAP « キックのループ » over the touchable « ドラム · E · 空 » (18 x 21 dp)
+#97 LAYOUT OVERLAP « 1小節 » over the touchable « ドラム · E · 空 » (5 x 5 dp)
+#97 LAYOUT OVERLAP « クラップ » over the touchable « ドラム · D · 空 » (22 x 11 dp)
+#97 LAYOUT OVERLAP « クラップ » over the touchable « Acid 303 · D · 空 » (35 x 11 dp)
+#97 LAYOUT OVERLAP « クラップ » over the touchable « ドラム · E · 空 » (22 x 9 dp)
+#97 LAYOUT OVERLAP « クラップ » over the touchable « Acid 303 · E · 空 » (35 x 9 dp)
+#97 LAYOUT OVERLAP « 1回 » over the touchable « Acid 303 · E · 空 » (14 x 18 dp)
+#97 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « Acid 303 · D · 空 » (9 x 11 dp)
+#97 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « シンセ · D · 空 » (51 x 11 dp)
+#97 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « Acid 303 · E · 空 » (9 x 21 dp)
+#97 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « シンセ · E · 空 » (51 x 21 dp)
+#97 LAYOUT OVERLAP « 1小節 » over the touchable « シンセ · E · 空 » (31 x 5 dp)
+#97 LAYOUT OVERLAP « ベースのループ » over the touchable « ライブパッド · D · 空 » (57 x 11 dp)
+#97 LAYOUT OVERLAP « ベースのループ » over the touchable « ライブパッド · E · 空 » (57 x 21 dp)
+#97 LAYOUT OVERLAP « 2 小節 » over the touchable « ライブパッド · E · 空 » (37 x 5 dp)
+#97 LAYOUT OVERLAP « キック » over the touchable « 閉じる » (48 x 25 dp)
+#97 LAYOUT OVERLAP « 1回 » over the touchable « 閉じる » (18 x 9 dp)
+#97 LAYOUT OVERLAP « スネア » over the touchable « 閉じる » (23 x 25 dp)
+#97 LAYOUT OVERLAP « スネア » over the touchable « 「パッド」って何？ » (23 x 22 dp)
+#97 LAYOUT OVERLAP « 1回 » over the touchable « 閉じる » (8 x 9 dp)
+#97 LAYOUT OVERLAP « 1回 » over the touchable « 「パッド」って何？ » (8 x 7 dp)
+#97 LAYOUT CONTRAST « 1小節 » 2.13:1 (needs 4.5:1, 10 sp)
+#97 LAYOUT CONTRAST « 2 小節 » 2.13:1 (needs 4.5:1, 10 sp)
+#97 > touche 431 135
+#97 DOIGT désactivé live_pads_less
+#98 ROUTE live_pads_full | MODE pro | EMPREINTE 35ab1121b4 | project=p-6a171ead no tuto
+#98 SON Son : rien ne joue.
+#98 > appui-long 366 1047
+#98 DOIGT live_full_pad_14 « ドロップ · 準備OK »
+#99 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 82d40d41ee | project=p-6a171ead no tuto
+#99 SON Son : le pad live 15 (« Chute ») a joué une fois.
+#99 LAYOUT OVERLAP « パッド 15：何をのせる？ » over the touchable « パネルを閉じる » (246 x 33 dp)
+#99 LAYOUT OVERLAP « いま：ドロップ » over the touchable « パネルを閉じる » (98 x 21 dp)
+#99 > touche 478 1212
+#99 DOIGT live_chooser_clear «  空にする »
+#100 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 6473787ec1 | project=p-6a171ead no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 478 1212
+#100 DOIGT live_chooser_clear «  空にする？ »
+#101 ROUTE live_pads_full | MODE pro | EMPREINTE c9f70c9593 | project=p-6a171ead no tuto
+#101 SON Son : rien ne joue.
+#101 > appui-long 223 1047
+#101 DOIGT live_full_pad_13 « インパクト · 準備OK »
+#102 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE dea6984b77 | project=p-6a171ead no tuto
+#102 SON Son : le pad live 14 (« Impact ») a joué une fois.
+#102 LAYOUT OVERLAP « パッド 14：何をのせる？ » over the touchable « パネルを閉じる » (247 x 33 dp)
+#102 LAYOUT OVERLAP « いま：インパクト » over the touchable « パネルを閉じる » (112 x 21 dp)
+#102 > touche 478 1212
+#102 DOIGT live_chooser_clear «  空にする »
+#103 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 636b018ff2 | project=p-6a171ead no tuto
+#103 SON Son : rien ne joue.
+#103 > touche 478 1212
+#103 DOIGT live_chooser_clear «  空にする？ »
+#104 ROUTE live_pads_full | MODE pro | EMPREINTE 3460163ce8 | project=p-6a171ead no tuto
+#104 SON Son : rien ne joue.
+#104 > appui-long 80 1047
+#104 DOIGT live_full_pad_12 « ビルドアップ · 準備OK »
+#105 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE a820b8b17f | project=p-6a171ead no tuto
+#105 SON Son : le pad live 13 (« Montée ») a joué une fois.
+#105 LAYOUT OVERLAP « パッド 13：何をのせる？ » over the touchable « パネルを閉じる » (246 x 33 dp)
+#105 LAYOUT OVERLAP « いま：ビルドアップ » over the touchable « パネルを閉じる » (126 x 21 dp)
+#105 > touche 478 1212
+#105 DOIGT live_chooser_clear «  空にする »
+#106 ROUTE dialogue:live_pad_chooser | MODE pro | EMPREINTE 6738704397 | project=p-6a171ead no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 478 1212
+#106 DOIGT live_chooser_clear «  空にする？ »
+#107 ROUTE live_pads_full | MODE pro | EMPREINTE 9a76335f14 | project=p-6a171ead no tuto
+#107 SON Son : rien ne joue.
+#107 > touche 431 135
+#107 DOIGT live_pads_less
+#108 ROUTE live_pads_grid | MODE pro | EMPREINTE c192b9fc37 | project=p-6a171ead no tuto
+#108 SON Son : rien ne joue.
+#108 LAYOUT OVERLAP « パッド » over « マイク 05:57:09 » (36 x 13 dp)
+#108 LAYOUT OVERLAP « 12 » over « オープンハイハット » (3 x 2 dp)
+#108 LAYOUT OVERLAP « パッド » over the touchable « マイク 05:57:09 · 準備OK » (36 x 20 dp)
+#108 LAYOUT OVERLAP « 12 » over the touchable « オープンハイハット · 準備OK » (15 x 20 dp)
+#108 LAYOUT OVERLAP « キックのループ » over the touchable « ドラム · A · 空 » (52 x 17 dp)
+#108 LAYOUT OVERLAP « 1小節 » over the touchable « ドラム · B · 空 » (21 x 17 dp)
+#108 LAYOUT OVERLAP « クラップ » over the touchable « Acid 303 · A · 空 » (57 x 19 dp)
+#108 LAYOUT OVERLAP « 1回 » over the touchable « Acid 303 · B · 空 » (18 x 19 dp)
+#108 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « シンセ · A · 空 » (23 x 25 dp)
+#108 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « ライブパッド · A · 準備OK » (61 x 25 dp)
+#108 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « シンセ · B · 空 » (23 x 7 dp)
+#108 LAYOUT OVERLAP « Acid 303 のループ » over the touchable « ライブパッド · B · 空 » (61 x 7 dp)
+#108 LAYOUT OVERLAP « 1小節 » over the touchable « ライブパッド · B · 空 » (31 x 19 dp)
+#108 LAYOUT OVERLAP « ベースのループ » over the touchable « ドラム · E · 空 » (51 x 19 dp)
+#108 LAYOUT OVERLAP « 2 小節 » over the touchable « ドラム · E · 空 » (24 x 7 dp)
+#108 LAYOUT OVERLAP « 2 小節 » over the touchable « ドラム · F · 空 » (24 x 5 dp)
+#108 LAYOUT OVERLAP « エアホーン » over the touchable « Acid 303 · E · 空 » (65 x 25 dp)
+#108 LAYOUT OVERLAP « エアホーン » over the touchable « シンセ · E · 空 » (11 x 25 dp)
+#108 LAYOUT OVERLAP « 1回 » over the touchable « Acid 303 · E · 空 » (18 x 4 dp)
+#108 LAYOUT OVERLAP « 1回 » over the touchable « Acid 303 · F · 空 » (18 x 5 dp)
+#108 LAYOUT OVERLAP « レーザー » over the touchable « シンセ · E · 空 » (11 x 25 dp)
+#108 LAYOUT OVERLAP « レーザー » over the touchable « ライブパッド · E · 空 » (49 x 25 dp)
+#108 LAYOUT OVERLAP « 1回 » over the touchable « ライブパッド · E · 空 » (18 x 4 dp)
+#108 LAYOUT OVERLAP « 1回 » over the touchable « ライブパッド · F · 空 » (18 x 5 dp)
+#108 LAYOUT OVERLAP « 1回 » over the touchable « 閉じる » (18 x 5 dp)
+#108 LAYOUT CONTRAST « 1小節 » 3.97:1 (needs 4.5:1, 13 sp)
+#108 LAYOUT CONTRAST « 1回 » 4.17:1 (needs 4.5:1, 13 sp)
+#108 LAYOUT CONTRAST « 1小節 » 4.18:1 (needs 4.5:1, 13 sp)
+#108 LAYOUT CONTRAST « 1回 » 3.39:1 (needs 4.5:1, 13 sp)
+#108 LAYOUT CONTRAST « 1回 » 4.22:1 (needs 4.5:1, 13 sp)
+#108 LAYOUT CONTRAST « 1回 » 4.07:1 (needs 4.5:1, 13 sp)
+#108 LAYOUT CONTRAST « 1回 » 3.87:1 (needs 4.5:1, 13 sp)
+#108 LAYOUT CONTRAST « 1回 » 4.37:1 (needs 4.5:1, 13 sp)
+#108 > touche 537 135
+#108 DOIGT live_pads_more
+#109 ROUTE live_pads_full | MODE pro | EMPREINTE 9a76335f14 | project=p-6a171ead no tuto
+#109 SON Son : rien ne joue.
+#109 > fin
+#109 BENCH-VERDICT ok where=seat.fin
+#109 FIN : fin

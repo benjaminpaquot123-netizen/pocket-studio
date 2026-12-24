@@ -1,0 +1,4 @@
+Écran 87 (616x1371)
+texte « Blocchi e caselle » @ 180,574
+texte « Ogni riga è un blocco (A, B, C…), ogni colonna una traccia. Tocca una casella per lanciarla, la lettera per lanciare tutta la riga, ■ per fermare. » @ 308,667
+texte « Capito » @ 528,784

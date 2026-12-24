@@ -1,0 +1,18 @@
+Écran 5 (616x1371)
+icône ← @ 54,48
+texte « Nuovo brano » @ 344,48
+image ♪ @ 0,0
+texte « Stile del brano vuoto: Senza stile ▾ » [coupé] @ 222,127
+bouton « Altri modi per iniziare Tutti gli stili · Ritmo di partenza · Demo · Remix · Importa un brano » ⌃ @ 308,222
+titre « PARTI DA UNO STILE » @ 141,303
+texte « Un tocco, un brano completo da 2 a 6 minuti secondo lo stile, pronto da ascoltare. » @ 308,357
+bouton (éclair) « Techno 10 stili » ⌄ [état « chiuso »] @ 308,441
+bouton (disque) « House 9 stili » ⌄ [état « chiuso »] @ 308,537
+bouton (enceinte) « Bass music 7 stili » ⌄ [état « chiuso »] @ 308,633
+bouton (micro) « Hip-hop 7 stili » ⌄ [état « chiuso »] @ 308,729
+bouton ♪ « Altri 4 stili » ⌃ [état « aperto »] @ 308,825
+bouton (étincelles) « Reggaeton 96 BPM · 3 min 30 Il ritmo latino che fa ballare ovunque: il “bum-ci-bum-ci” del dembow, un basso rotondo e accordi che ondeggiano.  Crea il brano » @ 308,987
+icône (curseurs) « Regola prima di creare » @ 192,1056
+bouton (étincelles) « Afrobeats 105 BPM · 3 min 10 Il pop dalla Nigeria e dal Ghana: un groove morbido e ballabile, percussioni che si rispondono e melodie solari.  Crea il brano » [coupé] @ 308,1185
+icône (curseurs) « Regola prima di creare » [coupé] @ 192,1258
+bouton « ↓ Più in basso » @ 474,1305

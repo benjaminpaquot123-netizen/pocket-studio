@@ -1,0 +1,38 @@
+Écran 72 (588x1278)
+icône (dossier ouvert) ✓ « Remix Opgeslagen » @ 168,42
+bouton « Eenvoudig » @ 381,42
+icône ● @ 471,42
+bouton ▶ « dit deel » @ 543,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 543,114
+bouton (barres de son) « Remix · Ma chanson préférée » › @ 294,198
+titre « MIJN SPOREN » @ 137,294
+texte « Tik op de naam van een spoor om de klank te veranderen; ▶ om het apart te horen. » @ 294,351
+bouton « Drums Klank wijzigen » › @ 219,432
+bouton ▶ @ 435,432
+icône (curseurs) @ 510,432
+bouton « Synth Klank wijzigen » › @ 219,542
+bouton ▶ @ 435,542
+icône (curseurs) @ 510,542
+titre « HET NUMMER » @ 157,671
+bouton « ? » @ 251,671
+texte « Je nummer is leeg: voeg je delen toe in de volgorde waarin ze spelen (Intro, Couplet, Refrein…). » @ 294,732
+texte « Toevoegen: » @ 100,786
+bouton « + A » [coupé] @ 96,832
+bouton « + Nieuw leeg deel » [coupé] @ 287,829
+bouton ✂ « Mijn stukken » @ 460,900
+bouton (boussole) « Gids  · Zet een ritme neer 5 % » ⌃ [état « ingeklapt »] @ 294,990
+icône ↶ « Ongedaan » @ 69,1062
+image ↷ @ 175,1052
+bouton ▶ « het nummer » @ 290,1062
+texte « 120 Tempo » @ 412,1062
+icône ⋮ « Meer » @ 521,1062
+onglet (lignes et note) « Mijn nummer » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Ritme » @ 174,1158
+onglet (touches de piano) « Klavier » @ 294,1158
+onglet (curseurs) « Mix » @ 414,1158
+onglet (trois points reliés) « Delen » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noteren » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Feedbackmodus » @ 162,1248

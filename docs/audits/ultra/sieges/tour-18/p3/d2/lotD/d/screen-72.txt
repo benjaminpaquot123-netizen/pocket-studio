@@ -1,0 +1,38 @@
+Écran 72 (540x1170)
+icône ✓ « ポップ 保存しました » @ 274,56
+bouton « プロ » @ 490,56
+icône (dossier ouvert) @ 151,155
+icône ● @ 407,155
+bouton ▶ « このパート » @ 487,155
+bouton « H » ▾ @ 332,155
+bouton « 116 BPM » @ 61,257
+texte « ポストサビ 37/100 » @ 231,257
+bouton (flèches en boucle) [état « オフ »] @ 414,257
+bouton « ? » @ 495,257
+bouton « コード フーバー » [coupé] @ 31,378
+bouton « リード フューチャー・プラック » ⋮ @ 230,378
+icône ♪ « 音 » @ 469,379
+image ← @ 10,379
+image → @ 529,379
+texte « パート：H · ポストサビ » @ 226,474
+curseur [état « 254 ms », à 65 %, poignée @ 336,540] @ 270,540
+dessin @ 270,616
+texte « 厚み（デチューン） » @ 217,616
+texte « 30% » @ 453,616
+bouton (touches de piano) « 鍵盤 » @ 440,721
+bouton (boussole) « ガイド  · キック：音、パターン、鳴る場所 31 % » ⌃ [état « 折りたたみ »] @ 270,819
+icône (dossier ouvert) « 曲 » @ 48,904
+bouton ▶ « 曲 » @ 309,905
+texte « 116 テンポ » @ 400,904
+icône ↶ « 元に戻す » @ 139,905
+icône ↷ « やり直す » [désactivé] @ 224,905
+icône (trois points reliés) « シェア » @ 491,905
+onglet (touches de piano) « サウンド » [sélectionné] @ 160,1032
+onglet (curseurs) « ミックス » @ 271,1032
+onglet ⋮ « その他 » @ 491,1032
+onglet (ligne brisée et points) « 構成 » @ 49,1032
+onglet (neuf points) « Live » @ 381,1032
+texte « フィードバックモード » @ 121,1140
+texte « ●  REC » @ 285,1140
+texte « ✎  メモ » @ 398,1140
+texte « ⋯ » @ 492,1140

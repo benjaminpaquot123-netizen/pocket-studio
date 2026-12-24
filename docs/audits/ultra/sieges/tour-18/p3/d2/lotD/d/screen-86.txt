@@ -1,0 +1,18 @@
+Écran 86 (540x1170)
+texte « リード で動くもの » @ 270,76
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (courbe) @ 0,0
+image (étincelles) @ 0,0
+texte « 音に作用するすべて：エフェクト、センド、動くカーブ。「編集」で設定場所へ移動します。 » @ 270,246
+bouton « 曲全体 » [sélectionné] @ 134,403
+bouton « A · イントロ » @ 185,481
+bouton « B · Aメロ » @ 158,559
+bouton « C · サビ » @ 370,559
+bouton « D · ブリッジ » @ 185,637
+bouton « E · プレサビ » @ 183,715
+bouton « F · プレサビ 2 » @ 199,793
+bouton « G · サビ 2 » @ 163,871
+bouton « H · ポストサビ » @ 205,949
+bouton « I · サビ 3 » [coupé] @ 155,1008
+texte « 閉じる » @ 411,1093

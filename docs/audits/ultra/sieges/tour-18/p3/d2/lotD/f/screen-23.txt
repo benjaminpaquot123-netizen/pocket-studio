@@ -1,0 +1,6 @@
+Écran 23 (616x1371)
+texte « È pronto » @ 108,559
+texte « Brano salvato: Notte-in-hotel-20261224-060034.pocketstudio.zip » @ 308,637
+texte « Una copia è in Documenti › BenStudio: la ritrovi in “I miei file”. » @ 308,700
+texte « Vedi i miei file » @ 390,799
+texte « OK » @ 536,799

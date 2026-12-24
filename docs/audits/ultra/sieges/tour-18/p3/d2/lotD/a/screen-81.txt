@@ -1,0 +1,7 @@
+Écran 81 (588x1278)
+dessin @ 294,639
+dessin @ 294,1012
+texte « パッド 16：何をのせる？ » @ 209,1073
+bouton (notes sur une pile) « マイライブラリ » @ 110,1182
+bouton (barres de son) « アプリの音 » @ 294,1182
+bouton (micro) « 録音 » @ 478,1182

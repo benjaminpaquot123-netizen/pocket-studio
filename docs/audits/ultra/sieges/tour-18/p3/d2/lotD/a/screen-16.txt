@@ -1,0 +1,38 @@
+Écran 16 (588x1278)
+texte « 音を選ぶ » @ 84,150
+texte « 閉じる » @ 501,164
+texte « パッド D7 » @ 80,182
+onglet (éclair) « スタブとフーバー » [sélectionné] @ 155,239
+onglet ◎ « キック » @ 351,239
+onglet ○ « スネア » @ 489,239
+icône ← @ 72,314
+texte « その他 » @ 330,314
+bouton (éclair) « Stab 1 セレクション Reggaeton & afro » @ 294,413
+icône ▶ @ 316,413
+icône ☆ @ 388,413
+bouton « 使う » @ 482,413
+bouton (éclair) « Stab 1 セレクション Synthwave » @ 294,527
+icône ▶ @ 316,527
+icône ☆ @ 388,527
+bouton « 使う » @ 482,527
+bouton (éclair) « Stab 6 アシッドテクノ » @ 294,638
+icône ▶ @ 316,638
+icône ☆ @ 388,638
+bouton « 使う » @ 482,638
+bouton (éclair) « Stab 4 ガバ » @ 294,746
+icône ▶ @ 316,746
+icône ☆ @ 388,746
+bouton « 使う » @ 482,746
+bouton (éclair) « Stab 10 レトロテクノ » @ 294,854
+icône ▶ @ 316,854
+icône ☆ @ 388,854
+bouton « 使う » @ 482,854
+bouton (éclair) « Stab 1 セレクション Techno » @ 294,965
+icône ▶ @ 316,965
+icône ☆ @ 388,965
+bouton « 使う » @ 482,965
+bouton (éclair) « Stab 1 セレクション Drill » @ 294,1076
+icône ▶ @ 316,1076
+icône ☆ @ 388,1076
+bouton « 使う » @ 482,1076
+bouton (éclair) « Stab 1 セレクション Trap » [coupé] @ 294,1143

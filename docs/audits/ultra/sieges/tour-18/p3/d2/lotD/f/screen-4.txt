@@ -1,0 +1,22 @@
+Écran 4 (616x1371)
+texte « Fammi un brano » @ 152,35
+icône ✕ @ 574,48
+texte « Passo 1: scegli uno stile » @ 132,69
+bouton « Cambia » @ 475,120
+texte « Questo brano sarà in modalità Semplice. » @ 209,120
+texte « Scegli uno stile: preparo la batteria, poi le parti del brano. Potrai cambiare tutto. Tocca una carta per leggere la sua descrizione, ▶ per ascoltarla. » @ 308,210
+texte « • BPM: la velocità del brano, in battiti al minuto. » @ 234,286
+bouton (lune) « Calmo (Chill, Lo-fi) 6 stili » ⌄ [état « chiuso »] @ 308,360
+bouton (éclair) « Techno 10 stili » ⌃ [état « aperto »] @ 308,456
+bouton « Techno 132 BPM La techno dei club di Berlino: una cassa potente su ogni battito, un basso che rulla tra i colpi, loop ipnotici. Per farti un'idea: Amelie Lens – Hypnotized (2019) » @ 308,585
+icône ▶ @ 57,555
+bouton « Techno di Detroit Techno · 126 BPM La primissima techno, nata a Detroit: archi malinconici e funky su una drum machine che rulla. Per farti un'idea: Rhythim Is Rhythim – Strings of Life (1987) » @ 308,747
+icône ▶ @ 57,717
+bouton « Acid techno Techno · 138 BPM La techno acid: una linea che squittisce e si contorce (la famosa TB-303 di Roland) gira in loop su una cassa 909 che picchia. Per farti un'idea: Josh Wink – Higher State of Consciousness (1995) » @ 308,909
+icône ▶ @ 57,879
+bouton « Hard techno Techno · 150 BPM La techno delle serate di oggi, più veloce e più dura: una cassa distorta seguita da un rumble, e sirene da rave. Per farti un'idea: Sara Landry & Alt8 – Heaven (2024) » @ 308,1071
+icône ▶ @ 57,1041
+bouton « Techno industriale Techno · 136 BPM La techno più nera: rumori di metallo e di macchine, come una fabbrica, su una cassa distorta che rimbomba. Per farti un'idea: I Hate Models – Daydream (2016) » @ 308,1233
+icône ▶ @ 57,1203
+bouton « Retro techno Techno · 128 BPM I rave belgi e olandesi del 1991: un enorme synth che urla (l'“hoover”) gira in loop su una 909 secca. Per farti un'idea: T99 – Anasthasia (1991) » [coupé] @ 308,1345
+icône ▶ [coupé] @ 57,1353

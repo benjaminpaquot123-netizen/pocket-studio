@@ -1,0 +1,2 @@
+Son : le morceau joue (partie « D »).
+Banc : ce geste dans la fenêtre à champ de texte a pris 30 s réelles au banc ; un téléphone répond tout de suite. Note-le dans « incidents-banc » avec banc?: temps.

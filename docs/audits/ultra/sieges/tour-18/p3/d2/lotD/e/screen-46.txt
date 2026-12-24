@@ -1,0 +1,5 @@
+Écran 46 (616x1371)
+texte « Parte da modificare » @ 285,111
+icône ✓ « A » @ 304,168
+icône + « Nuova parte vuota » @ 304,242
+icône (crayon) « Rinomina » @ 304,314

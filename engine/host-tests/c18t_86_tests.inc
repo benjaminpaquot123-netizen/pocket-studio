@@ -87,6 +87,98 @@ void aSongCurveIsFollowedOverALoopOfSixteenBars() {
     CHECK(sixteen[12] < 0.001);
 }
 
+// --- C18-rythme-377: a frozen track at the song's end.
+
+constexpr int64_t kSong = kRate * 2;  // one bar at 120 BPM
+
+// The loudest sample from `from` to `to` seconds after the song's end.
+float after(const std::vector<float>& out, double from, double to) {
+    float peak = 0.0f;
+    const auto at = [](double s) { return size_t(kSong + int64_t(s * kRate)) * 2; };
+    for (size_t i = at(from); i < std::min(at(to), out.size()); ++i) peak = std::max(peak, std::fabs(out[i]));
+    return peak;
+}
+
+// A synth pad whose last note is held up to the song's end, with a long release; one second of tail,
+// as « Geler la piste » renders it.
+std::vector<float> pad() {
+    ps::OfflineRenderer r(kRate);
+    const int t = 1 << 16;
+    r.post({ps::CommandType::SetTempo, 120.0f});
+    r.post({ps::CommandType::SetTrackOn, 1.0f, 1});
+    r.post({ps::CommandType::SynthParam, 0.8f, ps::Synth::AmpRelease | t});
+    r.post({ps::CommandType::SetSynthSteps, 0.0f, 16 | t});
+    r.post({ps::CommandType::SetSynthNote, 0.9f, 0 | t, ps::NoteTrack::pack(12 * ps::NoteTrack::kTicksPerStep, 4 * ps::NoteTrack::kTicksPerStep, 69)});
+    r.post({ps::CommandType::SetSynthNoteCount, 0.0f, 1 | t});
+    return r.renderToBuffer(kSong, kRate);
+}
+
+ps::Command clipOf(const std::vector<float>& stereo) {
+    ps::Command c{ps::CommandType::InstallAudioClip, 0.0f, 0};
+    c.sample = ps::Sample::create(stereo.data(), int64_t(stereo.size() / 2), 2, kRate, kRate);
+    return c;
+}
+
+// The song playing `sound` as a song clip, exported with a second of tail.
+std::vector<float> songOf(const std::vector<float>& sound) {
+    ps::OfflineRenderer r(kRate);
+    r.post({ps::CommandType::SetTempo, 120.0f});
+    r.post(clipOf(sound));
+    r.post({ps::CommandType::SetAudioClipParam, 1.0f, 0, ps::AudioTracks::Song});
+    return r.renderToBuffer(kSong, kRate);
+}
+
+void aFrozenTrackRingsOnAfterTheSongLikeTheTrack() {
+    const auto live = pad(), ice = songOf(live);
+    const float a = after(live, 0.05, 0.3), b = after(ice, 0.05, 0.3);
+    std::printf("  50 to 300 ms after the song: track %.4f, frozen track %.4f\n", a, b);
+    CHECK(a > 0.01f && after(ice, -0.4, 0.0) > 0.01f);
+    CHECK(b > a * 0.5f);
+}
+
+// Control: a long recording that runs past the song is cut there, as ever.
+void control_aLongRecordingIsStillCutAtTheSongsEnd() {
+    const auto out = songOf(std::vector<float>(size_t(kSong + 4 * kRate) * 2, 0.3f));
+    CHECK(after(out, -0.4, 0.0) > 0.1f);
+    CHECK(after(out, 0.05, 0.9) < 0.001f);
+}
+
+// The live engine: a frozen sound playing, the song's end armed (`ends`) or not, up to just past that end.
+void playSong(ps::Engine& e, bool ends) {
+    std::vector<float> d(size_t(kSong + kRate) * 2, 0.3f);
+    e.post({ps::CommandType::SetTempo, 120.0f});
+    e.post(clipOf(d));
+    e.post({ps::CommandType::SetAudioClipParam, 1.0f, 0, ps::AudioTracks::Song});
+    e.post({ps::CommandType::SetTransport, 1.0f, 0});
+    render(e, 6000 * 4, 256);
+    if (ends) e.post({ps::CommandType::ArmSceneSwap, 0.0f, 0, 2});
+    render(e, int(kSong) - 6000 * 4 + 1024, 256);
+}
+
+// On the phone the engine stops by itself at the song's end, then the app says « stop » in its turn.
+void theSongsEndLetsAFrozenTrackRingLive() {
+    ps::Engine e(kRate);
+    playSong(e, true);
+    render(e, 2048, 256);
+    CHECK(e.audioClipPlaying(0));
+    e.post({ps::CommandType::SetTransport, 0.0f, 0});
+    render(e, 4096, 256);
+    CHECK(e.audioClipPlaying(0));
+    e.post({ps::CommandType::SetTransport, 0.0f, 0});  // asked again: silence
+    render(e, 2048, 256);
+    CHECK(!e.audioClipPlaying(0));
+}
+
+// ■ by hand, even right by the song's end, cuts at once.
+void control_stopByHandCutsAFrozenTrackAtOnce() {
+    ps::Engine e(kRate);
+    playSong(e, false);
+    CHECK(e.audioClipPlaying(0));
+    e.post({ps::CommandType::SetTransport, 0.0f, 0});
+    render(e, 2048, 256);
+    CHECK(!e.audioClipPlaying(0));
+}
+
 }  // namespace c18t86
 
 #define PS_C18T86_TESTS \
@@ -96,4 +188,8 @@ void aSongCurveIsFollowedOverALoopOfSixteenBars() {
     {"c18t86_aCurveOfThePartsLengthCarriesOnOverTheCut", c18t86::aCurveOfThePartsLengthCarriesOnOverTheCut}, \
     {"c18t86_aCurveOfThePartsLengthCarriesOnOverTheFill", c18t86::aCurveOfThePartsLengthCarriesOnOverTheFill}, \
     {"c18t86_aMelodysCurveCarriesOnOverTheFill", c18t86::aMelodysCurveCarriesOnOverTheFill}, \
-    {"c18t86_aSongCurveIsFollowedOverALoopOfSixteenBars", c18t86::aSongCurveIsFollowedOverALoopOfSixteenBars},
+    {"c18t86_aSongCurveIsFollowedOverALoopOfSixteenBars", c18t86::aSongCurveIsFollowedOverALoopOfSixteenBars}, \
+    {"c18t86_aFrozenTrackRingsOnAfterTheSongLikeTheTrack", c18t86::aFrozenTrackRingsOnAfterTheSongLikeTheTrack}, \
+    {"c18t86_control_aLongRecordingIsStillCutAtTheSongsEnd", c18t86::control_aLongRecordingIsStillCutAtTheSongsEnd}, \
+    {"c18t86_theSongsEndLetsAFrozenTrackRingLive", c18t86::theSongsEndLetsAFrozenTrackRingLive}, \
+    {"c18t86_control_stopByHandCutsAFrozenTrackAtOnce", c18t86::control_stopByHandCutsAFrozenTrackAtOnce},

@@ -298,7 +298,7 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         val seen = project.guide.seen
         if (seen.isEmpty()) return false
         return when (role) {
-            "sidechain" -> seen["sidechain"]?.let { it != GuideSignatures.sidechain(project) } ?: false
+            "sidechain" -> seen["sidechain"]?.let { !GuideSignatures.sameSidechain(project, it) } ?: false
             GuideRoles.MASTER -> seen[GuideRoles.MASTER]?.let { it != GuideSignatures.master(project) } ?: false
             "lanes" -> seen["lanes"]?.let { it != GuideSignatures.lanes(project) } ?: false
             "pans" -> seen["pans"]?.let { it != GuideSignatures.pans(project) } ?: false
@@ -678,6 +678,21 @@ object GuideSignatures {
     }
 
     fun sidechain(p: Project): Int = 31 * p.mixer.sidechainKey + (p.mixer.musicBus?.hashCode() ?: 0)
+
+    /**
+     * [seen] is [p]'s [sidechain], whichever instrument tracks were there then: a track added, copied or
+     * deleted joins or leaves the « Musique » bus by itself, which is not the duck changed by hand.
+     */
+    fun sameSidechain(p: Project, seen: Int): Boolean {
+        if (seen == sidechain(p)) return true
+        val bus = p.mixer.musicBus ?: return false
+        val tracks = (0 until InstrumentTrack.MAX).map(InstrumentTrack::mixerChannel)
+        val others = bus.members - tracks.toSet()
+        return (0 until (1 shl tracks.size)).any { some ->
+            val members = others + tracks.filterIndexed { i, _ -> some shr i and 1 == 1 }
+            seen == 31 * p.mixer.sidechainKey + bus.copy(members = members).hashCode()
+        }
+    }
 
     fun sends(p: Project): Int = p.mixer.buses.hashCode()
 

@@ -215,6 +215,19 @@ class T1802AssistantTest {
         assertEquals(null, playing)
     }
 
+    /** One excerpt still plays while the next is being prepared: the fold stops both, and starts neither again. */
+    @Test
+    fun foldingAFamilyStopsTheExcerptAndTheOneBeingPrepared() {
+        show()
+        tap("wizard_family_Techno")
+        playing = SoundRef.StyleDemo(technos[0].id)
+        preparing = SoundRef.StyleDemo(technos[1].id)
+        compose.waitForIdle()
+        tap("wizard_family_Techno")
+        assertEquals("the fold started an excerpt", null, playing)
+        assertEquals(null, preparing)
+    }
+
     /** V2-122's controls: another family folded or opened leaves the excerpt; so does a style still in view in another family. */
     @Test
     fun anotherFamilyFoldedLeavesTheExcerpt() {

@@ -74,6 +74,13 @@ class C18t71PadsTest {
         assertEquals(List(4) { 0.6f }, (0..3).map { burst().getValue(it).velocity })
     }
 
+    /** The timing of the hit held goes with it too (« en avance », « en retard »). */
+    @Test
+    fun aBurstKeepsTheTimingOfTheHitHeld() {
+        val d = DrumPattern().toggle(0, 0).let { d -> d.copy(lanes = d.lanes.mapIndexed { i, l -> if (i == 0) l.copy(hits = mapOf(0 to Hit(offset = 7f))) else l }) }
+        assertEquals(List(4) { 7f }, (0..3).map { d.burst(0, 0).lanes[0].hits.getValue(it).offset })
+    }
+
     @Test
     fun aBurstLeavesTheOtherHitsTheirOwnNote() {
         val d = DrumPattern().toggle(0, 0).withHitDetail(0, 0, 0f, 5).toggle(0, 2).withHitDetail(0, 2, 0f, -3).burst(0, 0)

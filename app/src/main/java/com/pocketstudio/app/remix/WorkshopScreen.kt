@@ -51,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -58,6 +59,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -69,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.CutShelf
 import com.pocketstudio.model.PieceUse
+import com.pocketstudio.model.SaveRefusal
 import com.pocketstudio.model.ShelfEdit
 import com.pocketstudio.model.ShelfHealth
 import com.pocketstudio.model.ShelfPiece
@@ -81,10 +84,10 @@ import com.pocketstudio.ui.Neon
 import com.pocketstudio.ui.NeonCard
 import com.pocketstudio.ui.ScaledAlertDialog
 import com.pocketstudio.ui.pillColors
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.File
 import java.text.Normalizer
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** The workshop's sorting chips: every piece, one track's, or the last ones cut (W4). */
 internal enum class WorkshopFilter(val tag: String, val stem: Int?) {
@@ -113,8 +116,10 @@ fun WorkshopScreen(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     first: String? = null,
-    onCut: () -> Unit = {},
-    onDeleteSong: (String) -> Unit = {},
+    /** Null: nothing here leads to cutting a song, so no button offers it. */
+    onCut: (() -> Unit)? = null,
+    /** Null: nothing here deletes a song's separated tracks, so nothing says they go (« Mes bouts »). */
+    onDeleteSong: ((String) -> Unit)? = null,
     projectSong: String? = null,
     onGo: (Landing.Kind) -> Unit = {},
     onRetouch: ((String, ShelfPiece) -> Unit)? = null,
@@ -142,18 +147,25 @@ fun WorkshopScreen(
     val shownOpen = when (open) {
         null -> first?.takeIf { id -> songs.any { it.setId == id } } ?: songs.firstOrNull()?.setId
         FOLDED -> null
-        else -> open
+        // C18-remix-120: the song opened by hand left the workshop: the next one opens in its place.
+        else -> open?.takeIf { id -> songs.any { it.setId == id } } ?: songs.firstOrNull()?.setId
     }
     val sorting = filter != WorkshopFilter.All || query.isNotBlank()
     val recent = remember(shelf) { songs.flatMap { it.pieces }.sortedByDescending { it.createdAt }.take(WORKSHOP_RECENT).map { it.id }.toSet() }
     val words = workshopFolded(query.trim())
+    fun named(p: ShelfPiece): Boolean = words.isEmpty() || workshopFolded(p.name).contains(words)
     fun kept(p: ShelfPiece): Boolean =
-        (filter.stem == null || p.stem == filter.stem) && (filter != WorkshopFilter.Recent || p.id in recent) &&
-            (words.isEmpty() || workshopFolded(p.name).contains(words))
+        (filter.stem == null || p.stem == filter.stem) && (filter != WorkshopFilter.Recent || p.id in recent) && named(p)
     // W6/W7: the piece touched last is the one the dock puts somewhere (a touch also plays it).
     var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     val picked = songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == chosen }?.let { s.setId to it } }
     val health = read?.value
+    val saved = remember { MutableStateFlow<CutShelfStore.Unsaved?>(null) }
+    val unsaved by (store?.unsaved ?: saved).collectAsState()
+    // C18-remix-162: held here, over the two places of the dock, so that turning the phone closes nothing.
+    val panel = rememberSaveable { mutableStateOf<DockPanel?>(null) }
+    val asking = rememberSaveable { mutableStateOf<Int?>(null) }
+    val dockScroll = rememberScrollState()
     // X1: a piece lifted by a long press, carried to a target of the dock.
     val drag = remember { WorkshopDrag() }
     // X4: the piece whose sheet is open (its « ⋯ » corner), and the name of the one just deleted (« Annuler » for a while).
@@ -164,7 +176,8 @@ fun WorkshopScreen(
     fun heard(id: String, p: ShelfPiece): Boolean =
         work.playing?.let { it.setId == id && it.stem == p.stem && it.startFrame == p.start && it.endFrame == p.end } == true
     fun hear(id: String, p: ShelfPiece) {
-        chosen = p.id
+        // C18-remix-168: while a piece is carried it stays the one chosen, whatever another finger touches.
+        if (drag.piece == null) chosen = p.id
         if (heard(id, p)) actions.stop() else actions.play(StemSelection(id, p.stem, p.start, p.end))
     }
     val shelfPart: @Composable ColumnScope.() -> Unit = {
@@ -176,7 +189,9 @@ fun WorkshopScreen(
             val shown = songs.map { song -> song to song.pieces.filter { kept(it) }.sortedWith(compareBy({ it.stem }, { it.start })) }
                 .filter { (_, pieces) -> pieces.isNotEmpty() || !sorting }
             if (shown.isEmpty()) {
-                WorkshopNothingFound(filter, query.trim()) { filter = WorkshopFilter.All; query = "" }
+                // C18-remix-122: found, but the chip hides it: said, and the name typed stays when the chip goes.
+                val hidden = words.isNotEmpty() && songs.any { s -> s.pieces.any(::named) }
+                WorkshopNothingFound(filter, query.trim(), hidden) { filter = WorkshopFilter.All; if (!hidden) query = "" }
             }
             shown.forEach { (song, pieces) ->
                 val id = song.setId
@@ -185,9 +200,10 @@ fun WorkshopScreen(
                 WorkshopSong(
                     song, set, pieces, unfolded, work.playing, chosen = picked?.second?.id, drag = drag, compact = half,
                     onLift = { p -> chosen = p.id },
-                    onFold = { open = if (shownOpen == id) FOLDED else id },
+                    // C18-remix-148: while sorting every song found is open: the title folds nothing, now or later.
+                    onFold = if (sorting) null else { -> open = if (shownOpen == id) FOLDED else id },
                     onPlay = { p -> hear(id, p) },
-                    onMore = { p -> chosen = p.id; sheet = p.id },
+                    onMore = { p -> if (drag.piece == null) { chosen = p.id; sheet = p.id } },
                     onDelete = { deleting = id },
                 )
             }
@@ -215,6 +231,7 @@ fun WorkshopScreen(
                 }
             }
             WorkshopHealth(health)
+            unsaved?.let { WorkshopUnsaved(it) { store?.saveAgain() } }
             removed?.takeIf { (_, edit) -> edit != null && store?.lastRemoved === edit }?.let { (name, edit) ->
                 WorkshopRemoved(name) { if (edit != null) store?.putBack(edit); removed = null }
             }
@@ -226,19 +243,22 @@ fun WorkshopScreen(
                 WorkshopDock(
                     actions, work, picked?.let { (id, p) -> StemSelection(id, p.stem, p.start, p.end) },
                     picked?.second?.name?.ifBlank { tr("Bout") }, stacked = wide, onGo = onGo, modifier = m, drag = drag,
+                    panelState = panel, askingState = asking,
                 )
             }
+            WorkshopEdgeScroll(drag, dockScroll)
+            val seen = Modifier.onGloballyPositioned { drag.panel = it.boundsInRoot() }
             if (wide) {
                 Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) { shelfPart() }
-                    dock(Modifier.width(300.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = 12.dp))
+                    dock(Modifier.width(300.dp).fillMaxHeight().then(seen).verticalScroll(dockScroll).padding(bottom = 12.dp))
                 }
             } else {
                 shelfPart()
-                dock(Modifier.fillMaxWidth().heightIn(max = dockRoom).verticalScroll(rememberScrollState()).padding(bottom = 12.dp))
+                dock(Modifier.fillMaxWidth().heightIn(max = dockRoom).then(seen).verticalScroll(dockScroll).padding(bottom = 12.dp))
             }
         }
-        drag.piece?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id } } }?.let { WorkshopLifted(it, drag) }
+        drag.piece?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id } } }?.let { WorkshopLifted(it, drag, Modifier.align(AbsoluteAlignment.TopLeft)) }
         val open = sheet?.let { id -> songs.firstNotNullOfOrNull { s -> s.pieces.firstOrNull { it.id == id }?.let { s.setId to it } } }
         if (store != null && open != null) {
             val (id, p) = open
@@ -261,7 +281,8 @@ fun WorkshopScreen(
         val set = sets.firstOrNull { it.id == id }
         WorkshopDeleteDialog(
             song, set, kept = set != null && (set.usedBy.isNotEmpty() || projectSong == id),
-            onConfirm = { deleting = null; store?.removeSong(id); onDeleteSong(id) },
+            tracks = onDeleteSong != null,
+            onConfirm = { deleting = null; store?.removeSong(id); onDeleteSong?.invoke(id) },
             onDismiss = { deleting = null },
         )
     }
@@ -301,15 +322,36 @@ private fun WorkshopHealth(health: ShelfHealth?) {
     }
 }
 
+/** C18-remix-25: why the pieces are not kept, in the words of the workshop and of the cut screen. */
+internal fun unsavedSaid(why: SaveRefusal): String = when (why) {
+    SaveRefusal.Full -> tr("Tes derniers bouts ne sont pas gardés : le téléphone est plein. Fais de la place.")
+    SaveRefusal.Refused -> tr("Tes derniers bouts ne sont pas gardés : le téléphone a refusé de les écrire.")
+}
+
+/** C18-remix-25: the pieces shown would be lost with the app: said while it lasts, with a way to try again. */
+@Composable
+private fun WorkshopUnsaved(unsaved: CutShelfStore.Unsaved, onRetry: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.error.copy(alpha = 0.14f))
+            .padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            (if (unsaved.again) tr("Toujours pas.") + " " else "") + unsavedSaid(unsaved.why),
+            style = MaterialTheme.typography.bodyMedium, color = Neon.RedText, modifier = Modifier.weight(1f).padding(vertical = 8.dp).testTag("workshop_unsaved"),
+        )
+        BannerAction(tr("Réessayer"), "workshop_unsaved_retry", onRetry)
+    }
+}
+
 /** W10: nothing cut yet: what the workshop is for, and the way to fill it. */
 @Composable
-private fun WorkshopEmpty(onCut: () -> Unit) {
+private fun WorkshopEmpty(onCut: (() -> Unit)?) {
     Column(Modifier.fillMaxWidth().padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             tr("Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul."),
             style = MaterialTheme.typography.bodyLarge, color = Neon.TextSecondary, modifier = Modifier.testTag("workshop_empty"),
         )
-        Button(onClick = onCut, modifier = Modifier.heightIn(min = 48.dp).testTag("workshop_empty_cut")) {
+        if (onCut != null) Button(onClick = onCut, modifier = Modifier.heightIn(min = 48.dp).testTag("workshop_empty_cut")) {
             Icon(Icons.Filled.ContentCut, contentDescription = null)
             Text(" " + tr("Découper une chanson"))
         }
@@ -337,9 +379,10 @@ private fun WorkshopFinder(filter: WorkshopFilter, query: String, onFilter: (Wor
 
 /** W10: a chip or a search that finds nothing says so, and gives every piece back. */
 @Composable
-private fun WorkshopNothingFound(filter: WorkshopFilter, query: String, showAll: () -> Unit) {
+private fun WorkshopNothingFound(filter: WorkshopFilter, query: String, hidden: Boolean, showAll: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         val said = when {
+            hidden -> tr("« %1\$s » existe, mais le tri « %2\$s » le cache.", query, filter.label())
             query.isNotEmpty() -> tr("Aucun bout ne s'appelle « %s ».", query)
             filter.stem != null -> tr("Aucun bout de %s.", StemStore.label(Demucs.STEMS[filter.stem]))
             else -> tr("Aucun bout ici.")
@@ -362,7 +405,8 @@ private fun WorkshopSong(
     /** The half sheet: the count sits beside the song's name, its line goes to the pieces (lot REMIX-SON-V377, D3). */
     compact: Boolean = false,
     onLift: (ShelfPiece) -> Unit,
-    onFold: () -> Unit,
+    /** Null: the title is not a button (while sorting). */
+    onFold: (() -> Unit)?,
     onPlay: (ShelfPiece) -> Unit,
     onMore: (ShelfPiece) -> Unit,
     onDelete: () -> Unit,
@@ -373,10 +417,10 @@ private fun WorkshopSong(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(
                 Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp))
-                    .clickable(role = Role.Button, onClick = onFold).testTag("workshop_song_$id"),
+                    .then(if (onFold != null) Modifier.clickable(role = Role.Button, onClick = onFold) else Modifier).testTag("workshop_song_$id"),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(if (unfolded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = Neon.TextSecondary)
+                if (onFold != null) Icon(if (unfolded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = Neon.TextSecondary)
                 Text(" $title", style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 if (compact) {
                     Text(
@@ -442,16 +486,19 @@ private fun WorkshopTile(
             .pointerInput(p.id) {
                 detectDragGesturesAfterLongPress(
                     onDragStart = { at ->
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        lift()
-                        coords[0]?.let { drag.lift(p.id, it.localToRoot(at)) }
+                        // One piece at a time: a second finger's long press lifts nothing while one is carried.
+                        if (drag.piece == null) {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            lift()
+                            coords[0]?.let { drag.lift(p.id, it.localToRoot(at)) }
+                        }
                     },
                     onDrag = { change, _ ->
                         change.consume()
-                        coords[0]?.let { drag.move(it.localToRoot(change.position)) }
+                        if (drag.piece == p.id) coords[0]?.let { drag.move(it.localToRoot(change.position)) }
                     },
-                    onDragEnd = { drag.drop() },
-                    onDragCancel = { drag.cancel() },
+                    onDragEnd = { if (drag.piece == p.id) drag.drop() },
+                    onDragCancel = { if (drag.piece == p.id) drag.cancel() },
                 )
             },
         verticalAlignment = Alignment.CenterVertically,
@@ -506,14 +553,15 @@ private fun WorkshopRemoved(name: String, onUndo: () -> Unit) {
 
 /** W12: asked first; a song still played by a track keeps its stems, only its pieces leave the workshop. */
 @Composable
-private fun WorkshopDeleteDialog(song: ShelfSong, set: StemSet?, kept: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun WorkshopDeleteDialog(song: ShelfSong, set: StemSet?, kept: Boolean, tracks: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     val title = song.title.ifBlank { set?.name ?: tr("Chanson") }
     ScaledAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(tr("Supprimer « %s » et ses bouts ?", title)) },
+        title = { Text(if (tracks) tr("Supprimer « %s » et ses bouts ?", title) else tr("Supprimer les bouts de « %s » ?", title)) },
         text = {
             Text(
-                if (kept) tr("Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.")
+                if (!tracks) tr("Ses bouts quittent l'atelier ; ses pistes séparées restent sur le téléphone. Rien ne sera retiré de tes morceaux.")
+                else if (kept) tr("Ses bouts quittent l'atelier ; ses pistes séparées restent, un morceau s'en sert. Rien ne sera retiré de tes morceaux.")
                 else tr("Ses bouts et ses pistes séparées seront effacés. Rien ne sera retiré de tes morceaux."),
             )
         },

@@ -26,7 +26,9 @@ class ExportDoneShowsFileTest {
         val music = exportDoneText(listOf("Mon tube.m4a"), inMusic = true)
         assertTrue(music, "Mon tube.m4a" in music && "Musique › BenStudio" in music)
         val app = exportDoneText(listOf("Mon tube.wav"), inMusic = false)
-        assertTrue(app, "Mon tube.wav" in app && "Mes fichiers" in app)
+        // C18T-27, C18-fichiers-38 replaces « Mes fichiers » here: « si la copie a échoué, l'appli ne dit jamais « Mes fichiers » ;
+        // elle dit de garder le fichier par le menu de partage ».
+        assertTrue(app, "Mon tube.wav" in app && "menu de partage" in app && "Mes fichiers" !in app)
     }
 
     @Test

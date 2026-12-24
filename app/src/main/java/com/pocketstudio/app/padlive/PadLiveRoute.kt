@@ -5,6 +5,7 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,6 +76,7 @@ fun PadLiveRoute(
     val canUndo by vm.session.canUndo.collectAsStateWithLifecycle()
     val played by vm.padLive.played.ui.collectAsStateWithLifecycle()
     val message by vm.padLive.played.message.collectAsStateWithLifecycle()
+    val unwritten by vm.padLive.played.unwritten.collectAsStateWithLifecycle()
     // Lot B3: the challenge, « Partager ma perf ».
     val challenge by vm.padLive.challenge.ui.collectAsStateWithLifecycle()
     val stems by vm.padLive.perf.stems.collectAsStateWithLifecycle()
@@ -128,63 +130,65 @@ fun PadLiveRoute(
             // Nothing under this page takes a touch meant for it.
             .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false) } },
     ) {
-        PadLiveScreen(
-            ui,
-            PadLiveActions(
-                back = close,
-                togglePlay = vm.padLive::play,
-                nudgeTempo = vm::nudgeTempo,
-                openTempo = { tempoOpen = true },
-                touch = vm.padLive::touch,
-                setPage = vm.padLive::setPage,
-                choosePack = { vm.padLive.loadPack(it, fete = fete) },
-                browse = browse,
-                setMode = vm.padLive::setMode,
-                setGroup = vm.padLive::setGroup,
-                setBeats = vm::setLiveBeats,
-                setName = vm.padLive::rename,
-                setGain = vm::setLiveGain,
-                clear = vm::clearLive,
-                stopAll = vm::cutEverything,
-                filter = { x -> vm.livePerformance(AutoTarget.LIVE_FILTER, x ?: AutoTarget.liveRest(AutoTarget.LIVE_FILTER)) },
-                echo = { on -> vm.liveHold(AutoTarget.LIVE_ECHO_OUT, on) },
-                resonance = { r -> vm.livePerformance(AutoTarget.LIVE_RESONANCE, r ?: AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE)) },
-                roll = vm::liveRoll,
-                riser = { vm.liveRiser() },
-                brake = { on -> vm.liveHold(AutoTarget.LIVE_TAPE_STOP, on) },
-                stutter = { on -> vm.liveHold(AutoTarget.LIVE_CHOP, on) },
-                undo = vm::undo,
-                openLive = openLive,
-                effects = { openEffects(EFFECTS_CHANNEL) },
-                launchRow = { row -> vm.padLive.launchRow(p.padLive.shownPage, row) },
-                setPitch = { pad, v -> vm.padLive.setSound(pad, pitch = v) },
-                setReverse = { pad, v -> vm.padLive.setSound(pad, reverse = v) },
-                setAttack = { pad, v -> vm.padLive.setSound(pad, attack = v) },
-                setRelease = { pad, v -> vm.padLive.setSound(pad, release = v) },
-                played = vm.padLive.played::press,
-                placeOnPad = { vm.padLive.played.placeOnPad() },
-                placeInBrick = { vm.padLive.played.placeInBrick() },
-                dropTake = vm.padLive.played::cancel,
-                messageShown = { if (message != null) vm.padLive.played.messageShown() else vm.dismissSampleError() },
-                challenge = { if (vm.padLive.challenge.open) vm.padLive.challenge.close() else vm.padLive.challenge.open() },
-                challengeActions = ChallengeActions(
-                    listen = vm.padLive.challenge::listen,
-                    yourTurn = vm.padLive.challenge::yourTurn,
-                    finish = vm.padLive.challenge::finish,
-                    again = vm.padLive.challenge::again,
-                    next = vm.padLive.challenge::next,
-                    close = vm.padLive.challenge::close,
-                    pick = { level -> vm.padLive.challenge.open(level) },
+        CompositionLocalProvider(LocalTakeUnwritten provides unwritten) {
+            PadLiveScreen(
+                ui,
+                PadLiveActions(
+                    back = close,
+                    togglePlay = vm.padLive::play,
+                    nudgeTempo = vm::nudgeTempo,
+                    openTempo = { tempoOpen = true },
+                    touch = vm.padLive::touch,
+                    setPage = vm.padLive::setPage,
+                    choosePack = { vm.padLive.loadPack(it, fete = fete) },
+                    browse = browse,
+                    setMode = vm.padLive::setMode,
+                    setGroup = vm.padLive::setGroup,
+                    setBeats = vm::setLiveBeats,
+                    setName = vm.padLive::rename,
+                    setGain = vm::setLiveGain,
+                    clear = vm::clearLive,
+                    stopAll = vm::cutEverything,
+                    filter = { x -> vm.livePerformance(AutoTarget.LIVE_FILTER, x ?: AutoTarget.liveRest(AutoTarget.LIVE_FILTER)) },
+                    echo = { on -> vm.liveHold(AutoTarget.LIVE_ECHO_OUT, on) },
+                    resonance = { r -> vm.livePerformance(AutoTarget.LIVE_RESONANCE, r ?: AutoTarget.liveRest(AutoTarget.LIVE_RESONANCE)) },
+                    roll = vm::liveRoll,
+                    riser = { vm.liveRiser() },
+                    brake = { on -> vm.liveHold(AutoTarget.LIVE_TAPE_STOP, on) },
+                    stutter = { on -> vm.liveHold(AutoTarget.LIVE_CHOP, on) },
+                    undo = vm::undo,
+                    openLive = openLive,
+                    effects = { openEffects(EFFECTS_CHANNEL) },
+                    launchRow = { row -> vm.padLive.launchRow(p.padLive.shownPage, row) },
+                    setPitch = { pad, v -> vm.padLive.setSound(pad, pitch = v) },
+                    setReverse = { pad, v -> vm.padLive.setSound(pad, reverse = v) },
+                    setAttack = { pad, v -> vm.padLive.setSound(pad, attack = v) },
+                    setRelease = { pad, v -> vm.padLive.setSound(pad, release = v) },
+                    played = vm.padLive.played::press,
+                    placeOnPad = { vm.padLive.played.placeOnPad() },
+                    placeInBrick = { vm.padLive.played.placeInBrick() },
+                    dropTake = vm.padLive.played::cancel,
+                    messageShown = { if (message != null) vm.padLive.played.messageShown() else vm.dismissSampleError() },
+                    challenge = { if (vm.padLive.challenge.open) vm.padLive.challenge.close() else vm.padLive.challenge.open() },
+                    challengeActions = ChallengeActions(
+                        listen = vm.padLive.challenge::listen,
+                        yourTurn = vm.padLive.challenge::yourTurn,
+                        finish = vm.padLive.challenge::finish,
+                        again = vm.padLive.challenge::again,
+                        next = vm.padLive.challenge::next,
+                        close = vm.padLive.challenge::close,
+                        pick = { level -> vm.padLive.challenge.open(level) },
+                    ),
+                    share = { perfOpen = true },
+                    listenTake = vm::listenPerformance,
+                    dismissTake = vm::dismissPerformance,
                 ),
-                share = { perfOpen = true },
-                listenTake = vm::listenPerformance,
-                dismissTake = vm::dismissPerformance,
-            ),
-            clockOf = live.clockOf,
-            record = { RecordButton(live.take) { vm.padLive.record(actions.record) } },
-            readLevels = if (com.pocketstudio.engine.NativeEngine.isNative) com.pocketstudio.engine.NativeEngine::clipLevels else null,
-            banner = tempoSet?.takeIf { it.shows() }?.let { set -> { com.pocketstudio.app.ui.TempoBanner(set, undo = vm::undoTempoSet, dismiss = vm::dismissTempoSet) } },
-        )
+                clockOf = live.clockOf,
+                record = { RecordButton(live.take) { vm.padLive.record(actions.record) } },
+                readLevels = if (com.pocketstudio.engine.NativeEngine.isNative) com.pocketstudio.engine.NativeEngine::clipLevels else null,
+                banner = tempoSet?.takeIf { it.shows() }?.let { set -> { com.pocketstudio.app.ui.TempoBanner(set, undo = vm::undoTempoSet, dismiss = vm::dismissTempoSet) } },
+            )
+        }
     }
     if (perfOpen) {
         PerfShareSheet(

@@ -8,7 +8,11 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.ProjectStore
 import com.pocketstudio.model.TakeJournalStore
 import com.pocketstudio.model.i18n.tr
-import com.pocketstudio.model.withTakes
+import com.pocketstudio.model.passageBase
+import com.pocketstudio.model.withKeptTake
+import com.pocketstudio.model.withPassage
+import com.pocketstudio.model.withTake
+import com.pocketstudio.model.withWaitingTake
 import com.pocketstudio.model.writeJournal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -72,8 +76,8 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         val folder = store.folder(id)
         val takes = runCatching { PendingTakes.read(folder) }.getOrElse { emptyList() }
         if (takes.isEmpty()) return loaded
-        val p = loaded.withTakes(takes).sanitized()
         return try {
+            val p = takes.fold(loaded) { p, t -> if (t.punch != null) p.withWaitingPassage(folder, t) else p.withWaitingTake(t) }.sanitized()
             if (p != loaded) store.save(id, p)
             PendingTakes.clear(folder, takes)
             if (p != loaded) {
@@ -84,6 +88,32 @@ class ProjectOpener(private val id: String, private val store: ProjectStore, pri
         } catch (e: Exception) {
             AppLog.add("Prise en attente : ${e.message}")
             loaded
+        }
+    }
+
+    /**
+     * The passage [take] put into its voice, as the screen does it (C18-remix-196: the voice stays
+     * whole); already there when the app closed just after: nothing. Kept on its own in « Prises »
+     * when its voice cannot be read.
+     */
+    private fun Project.withWaitingPassage(folder: java.io.File, take: com.pocketstudio.model.PendingTake): Project {
+        val punch = take.punch ?: return this
+        if (take.spliced != null && audioTracks.any { t -> (listOfNotNull(t.clip) + t.otherTakes).any { it.file == take.spliced } }) return this
+        val voice = passageBase(take) ?: return withTake(take)
+        val samples = java.io.File(folder, "samples")
+        return try {
+            val passage = com.pocketstudio.app.audio.AudioEdits.passage(
+                com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, voice.file)), punch,
+                com.pocketstudio.app.audio.FloatWav.read(java.io.File(samples, take.file)), take.start, take.bpm,
+            ) ?: return withKeptTake(take)
+            val file = "${java.util.UUID.randomUUID().toString().take(12)}.wav"
+            com.pocketstudio.app.audio.FloatWav.write(java.io.File(samples, file), passage.pcm)
+            PendingTakes.write(folder, take.copy(spliced = file))
+            withPassage(take, voice, file, passage.pcm.seconds, passage.leadSeconds)
+        } catch (e: Throwable) {
+            // Out of memory included: the opening goes on, the voice whole and the passage beside it.
+            AppLog.add("Prise en attente : passage gardé à part (${e.message})")
+            withKeptTake(take)
         }
     }
 

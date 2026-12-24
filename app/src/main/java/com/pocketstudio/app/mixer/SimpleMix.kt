@@ -140,17 +140,26 @@ enum class OutputWords { NONE, LOW, GOOD, LOUD, CLIP }
 internal const val LOW_LUFS = -18f
 internal const val LOUD_LUFS = -10f
 
+/** A peak under this (−60 dBFS) is no song playing. */
+private const val HEARD_PEAK = 0.001f
+
+/** How far a song's peaks stand over its loudness (dB), roughly: only for the first seconds, before the loudness is measured. */
+private const val PEAK_OVER_LOUDNESS = 10f
+
 /**
  * [loudness] and [meters] as the engine gives them: « Ça sature » when the limiter takes more than
  * 6 dB off or the master goes in 6 dB over full scale, else by the short-term loudness.
+ * V1-245: that one needs seconds of sound; until then the level going into the master says it, so « Lance ▶ »
+ * leaves as soon as the song is heard.
  */
 fun outputWords(loudness: FloatArray, meters: FloatArray): OutputWords {
     val limiter = meters.getOrElse(NativeEngine.METER_LIMITER) { 1f }
     val into = meters.getOrElse(NativeEngine.METER_MASTER_IN) { 0f }
     if (limiter < 0.5f || into > 2f) return OutputWords.CLIP
-    val lufs = loudness.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
+    val measured = loudness.getOrElse(NativeEngine.LOUDNESS_SHORT_TERM) { NativeEngine.LOUDNESS_NONE }
+        .takeIf { it.isFinite() && it > NativeEngine.LOUDNESS_NONE + 1f }
+    val lufs = measured ?: if (into > HEARD_PEAK) 20f * log10(into) - PEAK_OVER_LOUDNESS else return OutputWords.NONE
     return when {
-        !lufs.isFinite() || lufs <= NativeEngine.LOUDNESS_NONE + 1f -> OutputWords.NONE
         lufs < LOW_LUFS -> OutputWords.LOW
         lufs < LOUD_LUFS -> OutputWords.GOOD
         else -> OutputWords.LOUD
@@ -410,10 +419,13 @@ private fun MixStrip(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, a
     }
 }
 
+/** C18-morceau-17: a strip's level, nothing once muted (the engine measures it before its mute), as in the Mode complet. */
+private fun meterOf(ch: Int, mute: Boolean, meters: () -> FloatArray): () -> Float = { if (mute) 0f else meters().getOrElse(ch) { 0f } }
+
 @Composable
 private fun StripBody(t: SimpleTrack, alone: Boolean, meters: () -> FloatArray, actions: SimpleMixActions) {
     MixFader(
-        t.volume, { actions.setVolume(t.ch, it) }, { actions.resetVolume(t.ch) }, { meters().getOrElse(t.ch) { 0f } },
+        t.volume, { actions.setVolume(t.ch, it) }, { actions.resetVolume(t.ch) }, meterOf(t.ch, t.mute, meters),
         tr("Volume de %s", t.name), faderWords(t.volume), "mix_fader_${t.ch}", top = null, bottom = null, height = FADER_H,
     )
     // R1 (« Normalnie » in Polish at 130 %): smaller before it is cut.
@@ -463,7 +475,7 @@ private fun DrumsGroup(
                         min = 6.5.sp,
                     )
                     MixFader(
-                        v, { actions.setVolume(ch, it) }, { actions.resetVolume(ch) }, { meters().getOrElse(ch) { 0f } },
+                        v, { actions.setVolume(ch, it) }, { actions.resetVolume(ch) }, meterOf(ch, t.mute, meters),
                         tr("Volume de %s", pad.name), faderWords(v), "mix_pad_fader_${pad.lane}", top = null, bottom = null, height = MINI_FADER_H, mini = true,
                     )
                     com.pocketstudio.ui.FitText(faderWords(v), style = MonoStyle.copy(fontSize = 11.sp), color = Neon.TextSecondary, min = 7.sp)

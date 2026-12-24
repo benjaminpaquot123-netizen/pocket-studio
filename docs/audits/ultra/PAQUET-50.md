@@ -7,6 +7,17 @@ ROUGES-50 répare les rouges du § 5, sauf la purge des clés orphelines (ici, e
 | Heure (UTC) | Fait |
 |---|---|
 | 2026-12-24 | fiche copiée de l'essai `4b11f8c02d` |
+| 2026-12-24 | porte 1 (02 03 04) refusée : 03 contre 48, `c18t_13.json` ; porte 1b : **02 et 04 entrés** (`6def0b773a`) |
+| 2026-12-24 | porte 2 : **18 et 16 entrés** (`8140687f20`) |
+| 2026-12-24 | porte 3 (05 09 17) refusée : 09 et 17 contre 66, `c18t_16.json` |
+| 2026-12-24 | portes 4 et 5 : **05 entré** (`fd6cdcf78f`), **08 entré** (`ffa4ba8c19`) |
+
+**Ordre changé, et pourquoi.** Chaque lot racine a créé les 57 zones de textes vides dans un commit à lui (799 fichiers, aucune phrase).
+Tant que ce commit-là n'est pas dans le paquet, `lots-ouverts.sh` compte tous les catalogues comme changés par les lots empilés dessus et
+refuse un voisin qui n'y est pour rien. Les lots racines passent donc avant les empilés, un par un s'il le faut, chacun essayé avant par
+`lots-ouverts.sh` sur une base simulée. Abandonné, jamais poussé : une fusion sans fichier changé sur la branche de 08 (puis de 17) pour y
+ranger toutes les copies. Elle est inutile (05 puis 08 passent tels quels) et risquée : la copie de 17 est posée sur du vrai code, qu'une
+telle fusion aurait annulé sans rien dire. Personne ne doit compter dessus.
 
 ---
 

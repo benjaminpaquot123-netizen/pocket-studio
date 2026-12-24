@@ -606,12 +606,14 @@ internal fun LaneBlock(
             }
         }
         // Phase 37: along the song, a point a bar or a point a beat (a quarter of a bar in 4/4).
+        // C18-morceau-36: in 3/4 a beat is a third of the bar: the fraction is said in 4/4 only.
+        val quarter = ui.stepsPerBar == 16
         val resolution = actions.setResolution
         if (song && resolution != null) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(selected = !lane.songPerBeat, onClick = { resolution(i, false) }, label = { Text(tr("1 point par mesure")) },
                     modifier = Modifier.testTag("auto_res_bar_$i"))
-                FilterChip(selected = lane.songPerBeat, onClick = { resolution(i, true) }, label = { Text(tr("1 point par temps (¼ de mesure)")) },
+                FilterChip(selected = lane.songPerBeat, onClick = { resolution(i, true) }, label = { Text(if (quarter) tr("1 point par temps (¼ de mesure)") else tr("1 point par temps")) },
                     modifier = Modifier.testTag("auto_res_beat_$i"))
             }
         }
@@ -620,6 +622,7 @@ internal fun LaneBlock(
                 !song && lane.mode == AutomationLane.PER_SCENE -> tr("Pas de la partie %s (chaque partie a les siens).", com.pocketstudio.model.Scene.NAMES.getOrElse(ui.scene) { "?" })
                 !song -> tr("La même courbe à chaque tour de boucle (%d pas).", count)
                 ui.songBars == 0 -> tr("Morceau vide : la courbe suit les mesures depuis le début de la lecture.")
+                lane.songPerBeat && !quarter -> tr("Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.")
                 lane.songPerBeat -> tr("Une valeur par temps (¼ de mesure) sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre.", bars)
                 else -> tr("Une valeur par mesure sur tout le morceau (%d mesures) ; elle glisse d'un point à l'autre.", bars)
             },
@@ -908,8 +911,9 @@ private fun CurveEditor(
     val from by rememberUpdatedState(first)
     val shown by rememberUpdatedState(visible)
     val total by rememberUpdatedState(count)
-    var anchor by remember { mutableStateOf<Pair<Int, Float>?>(null) }
-    var dragTo by remember { mutableStateOf<Pair<Int, Float>?>(null) }
+    // C18-morceau-14: another tool forgets the line or the zone left halfway.
+    var anchor by remember(tool) { mutableStateOf<Pair<Int, Float>?>(null) }
+    var dragTo by remember(tool) { mutableStateOf<Pair<Int, Float>?>(null) }
     val color = Neon.Amber
     val ghost = Neon.Amber.copy(alpha = 0.25f)
     val grid = Neon.Outline.copy(alpha = 0.5f)

@@ -1,0 +1,46 @@
+# Paquet 52 : le train A (journal, tenu au fil de l'eau)
+
+Base : intégration `62be7f230ea6d93657cd514283a9e3b99fe7f1fd`. Branche `eq/paquet-52`. Discussion TRAIN-A.
+
+**État, 2026-12-24 : BLOQUÉ à l'étape 1. Rien n'est assemblé ; aucun pré-vol de paquet, aucune CI.**
+
+## 1. Ce qui est fait
+- Les neuf têtes de la fiche sont aux sha dits, toutes relues « 0 bloquant, 0 grave ».
+- `eq/c18t-rvm`, dans l'atelier de TRAIN-A seulement (**pas poussé**) : `e1ec8245cd` y fusionne l'intégration (conflits de
+  `remix/StemBoardRouter.kt` et `rhythm/KitAndPadSheets.kt` résolus), puis `db1650692d` rend 10 formes plurielles (arabe, polonais) et
+  purge 3 phrases orphelines dans les 14 langues.
+- Relecture neuve de `e1ec8245cd` : 0 bloquant, 2 graves de traduction, réparés par `db1650692d`, **pas encore relu**.
+- Tests ciblés sur `e1ec8245cd` : 216 joués, 1 rouge (`CountWordsTest#everyCountHasItsFormsInEveryLanguage`). Sur `db1650692d` :
+  CountWordsTest, C18t03EnvoisTest, I18nCatalogTest verts ; `purge-orphans.py --check` : 0.
+- Les neuf têtes fusionnent sans conflit avec `e1ec8245cd` (essai une par une, pas toutes ensemble).
+
+## 2. Pourquoi la porte refuse
+`pre-vol.sh --avant-relecture c18t rvm` sur la tête résolue : RECALÉ, 5 points.
+
+**a. Décisions d'autres lots (pré-vol, règle 2) : aucun ordre ne la satisfait.** rvm porte 24 fichiers `docs/decisions/` d'autres lots.
+Faire entrer d'abord ses 14 lots un à un ne suffit pas : essayés sur l'intégration, seuls 28a, 42 et 76a n'en portent aucun ; 29, 45, 47a,
+71, 79, 81, 91a, n6, n7, n8 et n9 en portent, dont celles de lots du train B (22, 43, 50, 53, 74, 78, 82) qui n'entrent pas ici. Les sept
+têtes et base2 en portent de 25 à 31. Les textes sont ceux des lots d'origine (tête ou version plus ancienne), sauf `c18t-46.md`, différent.
+
+**b. Un fichier, un lot ouvert (`lots-ouverts.sh`), mesuré paire par paire** (premier fichier commun seulement) :
+- rvm : 57a (`RemixScreen.kt`), 74 (`AudioTracksScreen.kt`), n12 (`PadLiveScreen.kt`, lui-même dans base2).
+- base2 (rvm supposé entré) : essayé contre 74, 57a, 43, 53, 50, 24 : aucun refus.
+- Les six têtes c18t (rvm et base2 supposés entrés) se refusent entre elles sur `RhythmViewModel.kt` : toutes les paires, sauf 56 et 90.
+- Avec le train B (22, 24, 43, 50, 53, 57a, 74, 78, 82, n3, n5) : 74 bloque les six ; 24 bloque 56 (`AppRoot.kt`).
+- T18-01 : pas mesuré.
+
+Le remède du paquet 50 (le voisin absorbe la tête) demande d'écrire et de pousser 57a, 74, 24, n12 et les têtes sœurs : le script lit
+`origin/` d'abord. TRAIN-A n'a le droit de pousser que `eq/paquet-52`. Et ce remède ne règle pas le point a.
+
+**c. À réparer par TRAIN-A, quelle que soit la suite :** siège `C18t57aTutoKitQueueTest` absent de KNOWN_SKIPS ; ligne « fichiers: » du
+rapport de rvm incomplète ; balayage du tuto à jouer puis à écrire (« controle: »).
+
+## 3. Décision demandée au chef
+- **1 (recommandée) : assembler les neuf têtes à la main sur `eq/paquet-52`**, hors portail, par ordre écrit du chef. En échange : relecture
+  neuve de chaque conflit, balayage du tuto, pré-vol de paquet entier et CI complète. Il faut une ligne de pardon par fusion dans
+  `garde-integration.sh`, avec sa trace dans `ERREURS-PASSEES.md` et `docs/DECISIONS.md`. Aucune branche de lot n'est touchée.
+- **2 : garder le portail.** Il faut alors le droit de pousser les branches de lots, plus une règle neuve pour les décisions portées par un lot
+  empilé : la garde change, avec son test.
+
+## 4. Pas fait
+Étapes 2 à 5 de la fiche. Dette du juge : 121 écarts, aucun payé.

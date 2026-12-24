@@ -142,9 +142,5 @@
   "Plus de brique libre pour les %d derniers bouts.|few": "Brak wolnych bloków na ostatnie %d kawałki.",
   "Plus de brique libre pour les %d derniers bouts.|many": "Brak wolnych bloków na ostatnich %d kawałków.",
   "Transposée de %s demi-tons.|few": "Transponowana o %s półtony.",
-  "Transposée de %s demi-tons.|many": "Transponowana o %s półtonów.",
-  "%1$d pistes sur %2$d|few": "Ścieżki: %1$d z %2$d",
-  "%1$d pistes sur %2$d|many": "Ścieżki: %1$d z %2$d",
-  "cases à vider : %s|few": "pola do opróżnienia: %s",
-  "cases à vider : %s|many": "pola do opróżnienia: %s"
+  "Transposée de %s demi-tons.|many": "Transponowana o %s półtonów."
 }

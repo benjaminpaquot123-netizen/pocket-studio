@@ -23,7 +23,6 @@
   "Enregistre ta voix, une guitare, des claquements de mains… par-dessus ta musique, ou ajoute un fichier son.": "声やギター、ハンドクラップ…を音楽に重ねて録音。サウンドファイルの追加もできます。",
   "Enregistrement : %.1f s": "録音中：%.1f 秒",
   "Enregistrer sur": "録音先",
-  "Enregistrée à %1$d BPM, le morceau est à %2$d BPM : elle ne tombe plus pile sur le temps.": "%1$d BPM で録音、曲は %2$d BPM：拍にぴったり合わなくなっています。",
   "Fermer": "閉じる",
   "Fichier son": "サウンドファイル",
   "Fondu au début": "フェードイン",

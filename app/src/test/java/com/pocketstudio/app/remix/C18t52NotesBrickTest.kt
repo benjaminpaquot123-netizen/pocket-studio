@@ -24,6 +24,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import java.io.File
 import java.time.Duration
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.math.sin
 
 /**
@@ -71,7 +73,9 @@ class C18t52NotesBrickTest {
         override fun exportRenderFloat(target: Long, frames: Long, tailFrames: Long): FloatArray = FloatArray(0)
         override fun exportDestroy(target: Long) = Unit
 
-        override fun stemsLoad(paths: Array<String>): Long = 7L
+        /** Holds the reading of the song's stems until let go. */
+        @Volatile var loadGate: CountDownLatch? = null
+        override fun stemsLoad(paths: Array<String>): Long { loadGate?.await(30, TimeUnit.SECONDS); return 7L }
         override fun stemsFrames(handle: Long): Long = frames
         @Synchronized override fun stemsExtract(handle: Long, stem: Int, start: Long, count: Long): FloatArray {
             extracted += start to count
@@ -95,6 +99,7 @@ class C18t52NotesBrickTest {
 
     @After
     fun tearDown() {
+        sink.loadGate?.countDown()
         NativeEngine.sink = null
         com.pocketstudio.app.projects.CurrentProject.set(app, RhythmViewModel.PROJECT_ID)
     }
@@ -239,5 +244,20 @@ class C18t52NotesBrickTest {
         waitUntil("the analysis never ended") { vm.sampleTask.value !is SampleTask.Busy }
         assertEquals("no track more", tracks, vm.project.value.tracks.size)
         assertEquals("Cette brique n'existe plus.", (vm.sampleTask.value as? SampleTask.Failed)?.message)
+    }
+
+    /** Asked while the song is still read, then the brick is moved: the notes follow it just the same. */
+    @Test
+    fun theVoiceInNotesFollowsTheBrickMovedWhileTheSongIsRead() {
+        val gate = CountDownLatch(1)
+        sink.loadGate = gate
+        val vm = open(beat())
+        vm.useSong(stemSet(0.0), null)
+        vm.voiceToNotes()
+        assertTrue("it waits for the song", vm.sampleTask.value is SampleTask.Busy)
+        vm.moveScene(0, 1)
+        gate.countDown()
+        vm.finish()
+        assertTrue("notes in the brick moved ${voiceNotes(vm, 1)}, in the other ${voiceNotes(vm, 0)}", voiceNotes(vm, 1) > 0 && voiceNotes(vm, 0) == 0)
     }
 }

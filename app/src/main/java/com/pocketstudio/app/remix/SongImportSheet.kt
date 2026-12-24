@@ -40,6 +40,7 @@ import com.pocketstudio.model.SongImport
 import com.pocketstudio.model.SongPlace
 import com.pocketstudio.model.SongSection
 import com.pocketstudio.model.partSteps
+import com.pocketstudio.model.withSongSections
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.ui.Neon
@@ -62,6 +63,10 @@ fun SongImportSheet(
     LaunchedEffect(set.id) { parts = partsOrNone(sections) }
     val passage = PassageBars.of(set, project.beatsPerBar)
     val songFree = project.song.isEmpty()
+    // The parts that find no free brick (all of them: none is made), told before « Mettre dans mon projet ».
+    // While they are still read, one part stands for them: no brick free at all is known at once.
+    val asked = parts ?: listOf(SongSection("", 0, 8))
+    val missing = remember(project, parts) { partsWithoutBrick(project, asked) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var going by remember(set.id) { mutableStateOf(false) }
     ScaledAlertDialog(
@@ -107,7 +112,7 @@ fun SongImportSheet(
                 }
                 Choice(tr("Juste la voix sur mon beat"), choice.place == SongPlace.VoiceOnly, "import_voice") { choice = choice.copy(place = SongPlace.VoiceOnly) }
                 Heading(tr("Parties"))
-                val can = songFree && choice.place != SongPlace.Passage
+                val can = songFree && choice.place != SongPlace.Passage && missing == 0
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 48.dp)
                         .toggleable(choice.bricks && can, enabled = can, role = Role.Switch) { choice = choice.copy(bricks = it) }.testTag("import_bricks"),
@@ -119,6 +124,7 @@ fun SongImportSheet(
                         Text(
                             when {
                                 !songFree -> tr("Ton morceau a déjà ses parties")
+                                missing > 0 && choice.place != SongPlace.Passage -> noBrickWords(asked, missing)
                                 found == null -> tr("Je cherche les parties…")
                                 found.isEmpty() -> tr("Pas de parties trouvées")
                                 else -> found.joinToString(" · ") { Scene.shownLabel(it.label) }
@@ -139,7 +145,7 @@ fun SongImportSheet(
             }
         },
         confirmButton = {
-            val bricksPossible = songFree && choice.place != SongPlace.Passage
+            val bricksPossible = songFree && choice.place != SongPlace.Passage && missing == 0
             Button(
                 onClick = {
                     val found = parts
@@ -148,7 +154,7 @@ fun SongImportSheet(
                     val asked = passage.asked(choice)
                     if (choice.bricks && bricksPossible && found == null) {
                         // The parts still being read: they are waited for, then it goes in (unless « Annuler » closed the sheet).
-                        scope.launch { val read = partsOrNone(sections); put(asked.copy(bricks = read.isNotEmpty()), read) }
+                        scope.launch { val read = partsOrNone(sections); put(asked.copy(bricks = read.isNotEmpty() && partsWithoutBrick(project, read) == 0), read) }
                     } else {
                         put(asked.copy(bricks = choice.bricks && bricksPossible && !found.isNullOrEmpty()), found.orEmpty())
                     }
@@ -204,6 +210,20 @@ private class PassageBars(val total: Int, private val beats: Int) {
         }
     }
 }
+
+/**
+ * How many of the song's parts find no free brick in [project] (a part heard twice is one brick): 0, they all go in.
+ * [withSongSections] says what fits, one part more at a time: the rule stays in one place.
+ */
+internal fun partsWithoutBrick(project: Project, found: List<SongSection>): Int {
+    if (found.isEmpty() || project.song.isNotEmpty() || project.withSongSections(found) != null) return 0
+    val labels = found.distinctBy { it.label }
+    return labels.size - (labels.indices.lastOrNull { it > 0 && project.withSongSections(labels.take(it)) != null } ?: 0)
+}
+
+private fun noBrickWords(found: List<SongSection>, missing: Int): String =
+    if (missing == found.distinctBy { it.label }.size) tr("Les %d parties sont déjà prises : vide-en une pour recommencer.", Scene.MAX)
+    else trCount(missing, "Plus de brique libre pour le dernier bout.", "Plus de brique libre pour les %d derniers bouts.", missing)
 
 /**
  * Lot F53 (Remix 3): what the import will do that the user may not expect, one sentence each: the

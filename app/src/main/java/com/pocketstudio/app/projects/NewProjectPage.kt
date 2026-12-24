@@ -52,6 +52,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.PointerInputChange
+import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -140,8 +147,8 @@ private fun NewProjectVisit(
         return
     }
     // The step lies over the page, which stays as it was under it (its families open or folded).
-    Box(Modifier.fillMaxSize()) {
     val asking = pending
+    Box(Modifier.fillMaxSize().pageTouchesStayOnThePage(covered = asking != null)) {
     Column(Modifier.fillMaxSize().then(if (asking != null) Modifier.clearAndSetSemantics {} else Modifier).padding(horizontal = 12.dp, vertical = 8.dp).testTag("new_project"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = closing, enabled = !busy, modifier = Modifier.testTag("new_project_back")) {
@@ -151,6 +158,19 @@ private fun NewProjectVisit(
         }
         // Rule 17 (hands-on audit G9): the page says when more waits below (a fade, « ↓ 2 autres »).
         val hint = com.pocketstudio.ui.rememberScrollHint()
+        // V1-048: « Autres façons de commencer » opened by a touch comes up to the top, its choices in view (they opened
+        // under the screen).
+        var unfolded by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+        var foldTop by androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+        val still = com.pocketstudio.ui.LocalReducedMotion.current
+        val above = with(androidx.compose.ui.platform.LocalDensity.current) { 8.dp.toPx() }
+        androidx.compose.runtime.LaunchedEffect(unfolded) {
+            if (unfolded == 0) return@LaunchedEffect
+            // Once the choices are measured: the page could not scroll that far before.
+            repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+            val to = (foldTop - above).toInt().coerceIn(0, hint.scroll.maxValue)
+            if (still) hint.scroll.scrollTo(to) else hint.scroll.animateScrollTo(to)
+        }
         com.pocketstudio.ui.ScrollHintBox(hint, Modifier.weight(1f)) {
         Column(
             Modifier.fillMaxSize().verticalScroll(hint.scroll).testTag("new_project_list"),
@@ -190,8 +210,14 @@ private fun NewProjectVisit(
                     actions.remix?.let { com.pocketstudio.ui.Hidden(tr("Remix")) },
                     com.pocketstudio.ui.Hidden(tr("Importer un morceau")),
                 ),
-                open = open, onToggle = { if (!busy) others = !others },
-                modifier = Modifier.scrollHintItem(hint).testTag("start_others"),
+                open = open,
+                onToggle = {
+                    if (!busy) {
+                        others = !others
+                        unfolded = if (others) unfolded + 1 else 0
+                    }
+                },
+                modifier = Modifier.scrollHintItem(hint).onGloballyPositioned { foldTop = it.positionInParent().y }.testTag("start_others"),
             )
             if (open) OtherStarts(starters, quick, actions, busy, !demosFirst, leave) { pending = it }
         }
@@ -222,6 +248,44 @@ private fun NewProjectVisit(
             }
         }
     }
+    }
+}
+
+/** V1-060: how long, and how near, a second touch counts as the first one's double; later there, it is a choice. */
+private const val SAME_TOUCH_MS = 500L
+private val SAME_TOUCH_SLOP = 24.dp
+
+/**
+ * V1-060: « Simple ou Pro ? » lies over the page the moment a way to start is touched: the second touch of a double
+ * touch, and a finger put down on the page before, choose nothing there. Any other touch goes through at once.
+ */
+@Composable
+private fun Modifier.pageTouchesStayOnThePage(covered: Boolean): Modifier {
+    val over by androidx.compose.runtime.rememberUpdatedState(covered)
+    return pointerInput(Unit) {
+        val slop = SAME_TOUCH_SLOP.toPx()
+        // As Android counts a double touch: never quicker than a finger can.
+        val double = viewConfiguration.doubleTapMinTimeMillis..SAME_TOUCH_MS
+        val ofThePage = mutableSetOf<PointerId>()
+        var last: PointerInputChange? = null  // the last finger put down on the page
+        awaitPointerEventScope {
+            while (true) {
+                for (c in awaitPointerEvent(PointerEventPass.Initial).changes) {
+                    if (c.changedToDownIgnoreConsumed()) {
+                        val before = last
+                        if (!over) {
+                            ofThePage += c.id
+                            last = c
+                        } else if (before != null && c.uptimeMillis - before.uptimeMillis in double && (c.position - before.position).getDistance() <= slop) {
+                            ofThePage += c.id
+                            last = null  // once: a third touch is meant
+                        }
+                    }
+                    if (over && c.id in ofThePage) c.consume()
+                    if (!c.pressed) ofThePage -= c.id
+                }
+            }
+        }
     }
 }
 

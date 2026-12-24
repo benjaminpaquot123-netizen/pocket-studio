@@ -31,7 +31,9 @@ class C18t90TracksTest {
 
     private class Silent : CommandSink {
         private var next = 1L
-        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
+        /** The curves' targets the live engine was told, in order (CMD_AUTOMATION_TARGET of the bridge). */
+        val curves = java.util.concurrent.CopyOnWriteArrayList<Int>()
+        override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) { if (target == 0L && type == 37) curves += b }
         override fun scheduleFrom(target: Long, frame: Long) = Unit
         override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
         @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
@@ -102,6 +104,18 @@ class C18t90TracksTest {
         assertFalse("the eighth track is there", p.firstTrackDeleted)
         assertEquals("the copy holds the notes", note, p.track(0).notes.notes)
         assertEquals("the copy is shown", 0, vm.selectedTrack.value)
+    }
+
+    /** The copy's curve reaches the engine at once, without waiting for another change (C18-rythme-97). */
+    @Test
+    fun aDuplicatedTracksCurveIsHeardAtOnce() {
+        val lane = AutomationLane(AutoTarget(AutoTarget.VOLUME, InstrumentTrack.mixerChannel(1)), List(AutomationLane.STEPS) { 0.2f })
+        val vm = open(Project().addTrack("Basse")!!.copy(automation = listOf(lane)))
+        val sink = NativeEngine.sink as Silent
+        sink.curves.clear()
+        vm.duplicateTrack(1)
+        val copy = AutoTarget(AutoTarget.VOLUME, InstrumentTrack.mixerChannel(2)).pack()
+        assertTrue("the engine never heard of the copy's curve: ${sink.curves}", copy in sink.curves)
     }
 
     /** Eight tracks that are all there: the ninth is still refused. */

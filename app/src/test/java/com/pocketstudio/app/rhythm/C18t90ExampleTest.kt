@@ -127,6 +127,17 @@ class C18t90ExampleTest {
         assertTrue("the four waves of the song are gone from Remix", v.stemOverview.value != null)
     }
 
+    /** The same when the project listened to has a separated song of its own. */
+    @Test
+    fun anExampleWithItsOwnSongLeavesMineLoaded() {
+        val v = withSong()
+        listen(v, Project(remix = com.pocketstudio.model.Remix(setId = "c18-other", name = "Autre")))
+        assertTrue("the four waves of the song are gone from Remix", v.stemOverview.value != null)
+        v.setStemVolume(0, 0.5f)
+        pass()
+        assertTrue("the live engine lost the song: ${sink.stems}", sink.stems.none { it == 0L })
+    }
+
     /** Then a stem's volume moved: the song is not taken from the engine. */
     @Test
     fun aStemsVolumeAfterAnExampleDoesNotTakeTheSongAway() {

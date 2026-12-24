@@ -89,6 +89,7 @@ class C18t90CopiedTrackTest {
         assertEquals(p.tracks, d.tracks)
         assertEquals(Channel(), d.mixer.channels[InstrumentTrack.mixerChannel(0)])
         assertEquals("nothing changes when saved", d.sanitized(), d)
+        assertEquals("the eighth, not the ninth", "Piste 8", p.addTrackOrFirst()!!.track(0).name)
     }
 
     /** The copy put there holds the notes of every scene, the strip, the silences and the curves. */

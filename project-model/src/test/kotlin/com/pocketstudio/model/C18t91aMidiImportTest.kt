@@ -84,7 +84,7 @@ class C18t91aMidiImportTest {
     }
 
     /** A straight beat played by hand, one hit well ahead of its step: it stays on the step meant. */
-    @Test fun controlAHitPlayedEarlyInAStraightBeatStaysOnItsStep() =
+    @Test fun aHitPlayedEarlyInAStraightBeatStaysOnItsStep() =
         assertEquals(listOf(0, 1, 3, 4, 5, 8), import(hit(0), hit(step), hit(3 * step), hit(4 * step - 10), hit(5 * step), hit(8 * step)).kick())
 
     /** The drums play the first bar of a file of four, the melody all of it: the drums do not come back every bar. */

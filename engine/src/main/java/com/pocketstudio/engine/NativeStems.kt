@@ -4,7 +4,7 @@ package com.pocketstudio.engine
  * A separated song held by the native engine: four stereo stems (drums, bass, other, vocals) at
  * 48 kHz in 16 bits. The engine keeps its own reference while it plays them, so [close] is safe
  * at any time, and never waits: a copy being made ([stretched], seconds of work) goes on, and the
- * song is freed when the last work on it is over (C18-remix-141).
+ * song is freed when the last work on it is over (C18-remix-141). Copies are made one at a time.
  */
 class NativeStems private constructor(internal val handle: Long, private val sink: CommandSink? = null) : AutoCloseable {
     // [sink]: the test sink that made this bundle (as NativeSample), asked even once it is unset.
@@ -45,10 +45,16 @@ class NativeStems private constructor(internal val handle: Long, private val sin
         sink?.stemsPeaks(handle, stem, buckets) ?: NativeEngine.stemsPeaks(handle, stem, buckets)
     }
 
-    /** A copy lasting [ratio] times as long, pitch kept. Blocking (seconds): worker thread. Null if it failed. */
-    fun stretched(ratio: Double): NativeStems? = use {
-        val h = sink?.stemsStretched(handle, ratio) ?: NativeEngine.stemsStretched(handle, ratio)
-        if (h == 0L) null else NativeStems(h, sink)
+    /**
+     * A copy lasting [ratio] times as long, pitch kept. Blocking (seconds): worker thread. Null if it failed. One at a
+     * time in the whole app: each takes hundreds of MB, and one no longer wanted still runs to its end. The song is
+     * taken only once it is this copy's turn, so one let go meanwhile is refused as closed, and freed without waiting.
+     */
+    fun stretched(ratio: Double): NativeStems? = synchronized(stretching) {
+        use {
+            val h = sink?.stemsStretched(handle, ratio) ?: NativeEngine.stemsStretched(handle, ratio)
+            if (h == 0L) null else NativeStems(h, sink)
+        }
     }
 
     override fun close() {
@@ -61,6 +67,9 @@ class NativeStems private constructor(internal val handle: Long, private val sin
     }
 
     companion object {
+        /** Held for the length of a [stretched], by worker threads only; never by [close]. */
+        private val stretching = Any()
+
         /** Reads and resamples the four WAVs. Blocking (seconds): worker thread. Null if unreadable. */
         /** [data] (interleaved stereo at 48 kHz) as a bundle for the preview player ([NativeEngine.setPreviewStems]). */
         fun fromPcm(data: FloatArray): NativeStems? {

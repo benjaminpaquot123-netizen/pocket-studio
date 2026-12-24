@@ -90,15 +90,15 @@ chemin: Remix, la carte du dernier bout coupé | test: C18t52CutCardTest#theCard
 chemin: Remix, « → Pad » pendant le chargement | test: C18t52CutWhileReadingTest#aCutAskedWhileTheSongIsReadIsAnswered
 chemin: audio, « Dégeler » après un import | test: C18t52FrozenTrackTest#unfreezingNeverTakesAwayAnImportedSound
 
-corrige: C18-remix-158 | gravité: gêne
-corrige: C18-remix-119 | gravité: gêne
-corrige: C18-remix-136 | gravité: gêne
-corrige: C18-remix-126 | gravité: gêne
-corrige: C18-remix-127 | gravité: gêne
-corrige: C18-remix-77 | gravité: gêne
-corrige: C18-remix-94 | gravité: gêne
-corrige: C18-remix-61 | gravité: gêne
-corrige: C18-remix-174 | gravité: gêne
-corrige: C18-remix-58 | gravité: gêne
-corrige: C18-remix-85 | gravité: gêne
-corrige: C18-remix-147 | gravité: gêne
+corrige: C18-remix-158 | gravité: moyen
+corrige: C18-remix-119 | gravité: moyen
+corrige: C18-remix-136 | gravité: moyen
+corrige: C18-remix-126 | gravité: moyen
+corrige: C18-remix-127 | gravité: moyen
+corrige: C18-remix-77 | gravité: moyen
+corrige: C18-remix-94 | gravité: moyen
+corrige: C18-remix-61 | gravité: moyen
+corrige: C18-remix-174 | gravité: moyen
+corrige: C18-remix-58 | gravité: moyen
+corrige: C18-remix-85 | gravité: moyen
+corrige: C18-remix-147 | gravité: moyen

@@ -41,14 +41,14 @@ class C18t85CoupeTest {
         }
     }
 
-    /** A project of two bars at [tempo] with [clip] on its audio track, whose file is four seconds peaking at 0.25 (as the bench's microphone). */
-    private fun open(tempo: Double, clip: AudioClip): RhythmViewModel {
+    /** A project of two bars at [tempo] with [clip] on its audio track, whose file is four seconds peaking at [peak] (0.25: as the bench's microphone). */
+    private fun open(tempo: Double, clip: AudioClip, peak: Float): RhythmViewModel {
         NativeEngine.sink = BenchEngine()
         val id = "coupe-${System.nanoTime()}"
         val store = ProjectStore(File(app.filesDir, "projects"))
         store.save(id, Project(name = id, tempoBpm = tempo, drums = DrumPattern(steps = 32), audioTracks = listOf(AudioTrack(0, "Voix", clip = clip))))
         FloatWav.write(File(File(store.folder(id), "samples").apply { mkdirs() }, "a.wav"),
-            Pcm(FloatArray(4 * 48_000) { kotlin.math.sin(it * 0.05).toFloat() * 0.25f }, 1, 48_000))
+            Pcm(FloatArray(4 * 48_000) { kotlin.math.sin(it * 0.05).toFloat() * peak }, 1, 48_000))
         CurrentProject.set(app, id)
         val vm = RhythmViewModel(app)
         waitUntil({ "never opened" }) { vm.project.value.name == id && vm.padSamples.native("a.wav") != null }
@@ -58,8 +58,8 @@ class C18t85CoupeTest {
     private fun clip(vm: RhythmViewModel) = vm.project.value.audioTracks[0].clip!!
 
     /** How loud bar 1, sung again, is beside bar 2, kept. */
-    private fun redoneOverKept(normalised: Boolean): Float {
-        val vm = open(120.0, AudioClip("a.wav", "Voix", 4.0, loopSteps = 32, bpm = 120.0, take = 1))
+    private fun redoneOverKept(normalised: Boolean, peak: Float = 0.25f): Float {
+        val vm = open(120.0, AudioClip("a.wav", "Voix", 4.0, loopSteps = 32, bpm = 120.0, take = 1), peak)
         if (normalised) {
             vm.normalizeAudio(0)
             waitUntil({ "never normalised: ${vm.notice.value}" }) { clip(vm).file != "a.wav" }
@@ -85,6 +85,13 @@ class C18t85CoupeTest {
     fun aBarSungAgainAfterNormaliseIsAsLoudAsItsNeighbours() {
         val ratio = redoneOverKept(normalised = true)
         assertTrue("the bar sung again beside the others: $ratio", ratio > 0.7f)
+    }
+
+    /** The app was opened again since « Normaliser »: nothing noted how much louder the voice was made. */
+    @Test
+    fun aBarSungAgainAnotherDayAfterNormaliseIsAsLoudAsItsNeighbours() {
+        val ratio = redoneOverKept(normalised = false, peak = 0.89f)
+        assertTrue("the bar sung again beside the others: $ratio", ratio > 0.7f && ratio < 1.4f)
     }
 
     @Test

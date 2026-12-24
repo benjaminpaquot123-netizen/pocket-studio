@@ -21,7 +21,7 @@ Rouge : e7d97be84 (33 tests neufs, 18 rouges, tous attendus). Vert : 08f349f98. 
 | C18-live-16 | tenté en partie | Je vide une case : les autres briques gardent la leur. | C18t52SoundInBricksTest#aSoundKeptOutOfOneOfThreeBricksPlaysInTheOthers : le modèle sait le faire, le vidage d'une case ne s'en sert pas encore |
 
 C18-remix-174, second volet (choisir ne touche à rien) : C18t52OtherSongTest#theSameSongPutAgainKeepsItsCellsAndItsVolumes. C18-remix-126, la basse : C18t52NotesAfterEndTest#theBassInNotesAnswersFromABrickAfterTheSong.
-C18-remix-127, brique déplacée ou remplacée pendant l'analyse : C18t52NotesBrickTest#theVoiceInNotesFollowsTheBrickMovedMeanwhile, #theVoiceInNotesNeverLandsInTheBrickThatTookItsPlace. C18-remix-119, après la mesure 256 : C18t52FarBarTest#aPieceOfBarThreeHundredStartsOnTheLastBarSaid.
+C18-remix-127, brique déplacée ou remplacée pendant l'analyse : C18t52NotesBrickTest#theVoiceInNotesFollowsTheBrickMovedMeanwhile, #theVoiceInNotesNeverLandsInTheBrickThatTookItsPlace ; pendant la lecture de la chanson (seconde relecture neuve, rouge cbc601612 puis vert) : #theVoiceInNotesFollowsTheBrickMovedWhileTheSongIsRead. C18-remix-119, après la mesure 256 : C18t52FarBarTest#aPieceOfBarThreeHundredStartsOnTheLastBarSaid.
 
 ## Déjà fait
 
@@ -41,6 +41,7 @@ Le champ `notIn` et `belongsTo` sont dans `AudioTracks.kt`. Restent, non testée
 
 - C18-remix-96, C18-remix-188, C18-remix-191 : non pris (détail, consigne du 24/12).
 - Hors liste, même silence que C18-remix-147 : `RvmStemSplit.kt:28` (« Découper la voix en phrases ») et `RvmDrumsToKit.kt:26` (« La batterie en kit ») font `val source = stems ?: return`. Ligne voulue : `val source = songStems() ?: return whenSongRead { splitVoiceBody() }` (et `drumsToKitBody()`), après le test de `_sampleTask`.
+- Vu en relecture, mineur, laissé : une brique déplacée ET modifiée pendant l'analyse est dite disparue (rien n'est posé) ; « → Live » qui agrandit la grille demande deux « Annuler » (déjà vrai au départ).
 - Hors liste : une prise enregistrée par-dessus un son gelé (`Takes.kt:121`) enlève la marque du gel sans rendre « Couper » et « Seule » à l'instrument. Lu, non testé. `Freeze.released` sait le faire.
 
 ## Tests changés
@@ -58,7 +59,7 @@ Les noms des quatre méthodes sont gardés. Compte refait : 667 mesures à 160 B
 
 ## Mesuré
 
-- Appli, paquet remix et tous les tests qui citent les fonctions touchées : 1075 tests, 4 sautés, 0 rouge.
+- Appli, paquet remix et tous les tests qui citent les fonctions touchées : 1075 tests, 4 sautés, 0 rouge. Joué avant la dernière correction (une fonction de `RvmStemToNotes.kt`) ; après elle, `*C18t52*` : 39 tests, 0 rouge.
 - `:project-model:test` en entier : 2415 tests, 2 rouges : celui ci-dessus, et `KoreanRegisterTest` à cause d'une phrase de ce lot, réécrite puis rejouée verte.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verts.
 - La liste « Dans quel morceau ? » a été regardée en entier, en français, à 400 × 800.

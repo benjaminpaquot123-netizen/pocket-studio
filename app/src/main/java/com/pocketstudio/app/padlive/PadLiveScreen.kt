@@ -553,11 +553,11 @@ private fun PadsGrid(
     }
 }
 
-/** T17-29: the sounds may land on the pads a moment after « Préparation… » goes. */
-private const val SOUNDS_LAND_MS = 300L
-
 /** As [PadsGrid] sizes its pads: the height of a pad that leaves [room] free under the grid. */
 private fun padWithRoom(height: Dp, room: Dp = NOTES_ROOM): Dp = (height - room - 8.dp * 3) / 4
+
+/** T17-29: the sounds may land on the pads a moment after « Préparation… » goes. */
+private const val SOUNDS_LAND_MS = 300L
 
 /** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
 private fun gridLeavesRoom(width: Dp, height: Dp): Boolean = noteCost(width, height) <= 0.dp

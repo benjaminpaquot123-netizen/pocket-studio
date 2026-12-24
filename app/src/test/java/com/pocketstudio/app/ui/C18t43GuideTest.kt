@@ -159,7 +159,7 @@ class C18t43GuideTest {
     fun aPadsSheetOverTheKeysOffersMyPacks() {
         startOn("uk_garage", "sound.kick")
         val pack = java.io.File(com.pocketstudio.app.library.PackStore.dir(h.app), "c18t43").apply { mkdirs() }
-        java.io.File(pack, "manifest.json").writeText("""{"id":"c18t43","name":"Pack du test","sounds":[{"file":"a.flac","kind":"kick","name":"Grosse caisse du test"}]}""")
+        java.io.File(pack, "pack.json").writeText("""{"id":"c18t43","name":"Pack du test","sounds":[{"file":"a.flac","kind":"kick","name":"Grosse caisse du test"}]}""")
         try {
             shell.tap("tab_simple_Clavier")
             shell.idle(600)

@@ -122,7 +122,8 @@ internal fun RhythmViewModel.makeStemBoardHost(): com.pocketstudio.app.remix.Ste
             val song = p.song.isNotEmpty()
             val bars = AudioClip.barsFor(pcm.seconds, p.tempoBpm, p.beatsPerBar)
             val clip = AudioClip(
-                sample.file, sample.name, seconds = pcm.seconds, start = atStep, loopSteps = bars * p.stepsPerBar,
+                sample.file, sample.name, seconds = pcm.seconds,
+                start = if (song) atStep else atStep.coerceAtMost(AudioClip.lastBarStart(p.stepsPerBar)), loopSteps = bars * p.stepsPerBar,
                 song = song, once = !song, bpm = bpm, scene = if (song) null else p.scene, color = color,
             )
             next.withAudioTrack(added.copy(clip = clip))

@@ -46,7 +46,7 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
     if (_sampleTask.value is SampleTask.Busy || _sampleTask.value is SampleTask.Recording) return
     val source = songStems() ?: return whenSongRead { stemToNotes(voice, acid, scene) }
     val p = project.value
-    val asked = p.allScenes.getOrNull(scene)
+    val bricks = p.allScenes
     val rate = OfflineExport.SAMPLE_RATE
     val part = p.song.indexOfFirst { it.scene == scene }
     val step0 = if (part >= 0) p.songStepOf(part) else p.remix.atStep
@@ -90,7 +90,7 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
             }
             _sampleTask.value = SampleTask.Idle
             // C18-remix-127: the brick asked from, even with another one shown by now.
-            val target = brickNow(scene, asked) ?: run {
+            val target = brickNow(scene, bricks) ?: run {
                 _sampleTask.value = SampleTask.Failed(tr("Cette brique n'existe plus."))
                 return@launch
             }
@@ -143,11 +143,17 @@ internal fun RhythmViewModel.stemToNotes(voice: Boolean, acid: Boolean, scene: I
     }
 }
 
-/** Where the brick [asked], number [scene] when the work began, is now: moved it is followed, null once deleted. */
-private fun RhythmViewModel.brickNow(scene: Int, asked: Scene?): Int? {
-    val now = project.value.allScenes
-    if (asked == null || now.getOrNull(scene) == asked) return scene
-    return now.indexOf(asked).takeIf { it >= 0 } ?: scene.takeIf { it in now.indices }
+/**
+ * Where brick [scene] of [before] (the bricks when the work began) is now: moved, it is followed; edited, it is still in its
+ * place; null once it is gone, another brick in its place or not. The names (A, B…) say the place, not the brick.
+ */
+private fun RhythmViewModel.brickNow(scene: Int, before: List<Scene>): Int? {
+    val was = before.map { it.copy(name = "") }
+    val now = project.value.allScenes.map { it.copy(name = "") }
+    val asked = was.getOrNull(scene) ?: return scene
+    if (now.getOrNull(scene) == asked) return scene
+    now.indices.firstOrNull { now[it] == asked && was.getOrNull(it) != asked }?.let { return it }
+    return scene.takeIf { it in now.indices && now[it] !in was }
 }
 
 /**

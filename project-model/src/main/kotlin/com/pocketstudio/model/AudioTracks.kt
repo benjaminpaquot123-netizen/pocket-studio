@@ -259,6 +259,8 @@ data class AudioClip(
          * of bar 80 of the song keeps its bar (C18-remix-119; it was 1023, the end of bar 64).
          */
         const val MAX_START = 4095
+        /** The first step of the last bar a clip outside the song may start on, in [stepsPerBar]: that bar is heard whole. */
+        fun lastBarStart(stepsPerBar: Int): Int = stepsPerBar.coerceAtLeast(1).let { (ENGINE_MAX_LOOP / it - 1) * it }
         /** A take's number at most ([take]). */
         const val MAX_TAKE_NUMBER = 9999
         /** A song clip may start anywhere in the longest song (256 bars of 7/4). */

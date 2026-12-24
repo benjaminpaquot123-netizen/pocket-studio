@@ -236,7 +236,7 @@ class C18t52NotesBrickTest {
         val tracks = vm.project.value.tracks.size
         vm.voiceToNotes()
         vm.moveScene(1, 0, replace = true)
-        vm.finish()
+        waitUntil("the analysis never ended") { vm.sampleTask.value !is SampleTask.Busy }
         assertEquals("no track more", tracks, vm.project.value.tracks.size)
         assertEquals("Cette brique n'existe plus.", (vm.sampleTask.value as? SampleTask.Failed)?.message)
     }

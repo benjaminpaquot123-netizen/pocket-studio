@@ -1147,7 +1147,8 @@ object StemRouting {
      */
     fun trackSaid(p: Project, name: String, step: Int): String {
         // C18-remix-119: with no song made, the bar the clip really starts on.
-        if (p.song.isEmpty() && step > com.pocketstudio.model.AudioClip.MAX_START) return trackSaid(p, name, com.pocketstudio.model.AudioClip.MAX_START)
+        val last = com.pocketstudio.model.AudioClip.lastBarStart(p.stepsPerBar)
+        if (p.song.isEmpty() && step > last) return trackSaid(p, name, last)
         val bar = step / p.stepsPerBar.coerceAtLeast(1) + 1
         val part = com.pocketstudio.model.RemixVoice.partAt(p, step)
         if (part < 0) return tr("« %1\$s » est sur une nouvelle piste audio, à la mesure %2\$d.", name, bar)

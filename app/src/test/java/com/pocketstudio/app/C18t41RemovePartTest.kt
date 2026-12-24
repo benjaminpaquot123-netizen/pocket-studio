@@ -61,4 +61,14 @@ class C18t41RemovePartTest {
         vm.removeSongPart(2)
         assertEquals(0, vm.project.value.scene)
     }
+
+    /** A B A C: the brick shown still plays in the song after one of its parts is taken out: it stays shown. */
+    @Test
+    fun removingAPartWhoseBrickPlaysElsewhereKeepsItShown() {
+        val vm = song(shown = 0)
+        vm.session.edit { it.copy(song = listOf(SongPart(0), SongPart(1), SongPart(0), SongPart(2))) }
+        vm.removeSongPart(2)
+        assertEquals(listOf(0, 1, 2), vm.project.value.song.map { it.scene })
+        assertEquals("brick A stays shown", 0, vm.project.value.scene)
+    }
 }

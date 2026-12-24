@@ -1,1 +1,8 @@
-{}
+{
+  "L'écoute s'arrête à une minute : ce passage est plus long.": "Dinleme bir dakikada durur: bu bölüm daha uzun.",
+  "Le pad live %1$d tient maintenant « %2$s » : il n'est pas remplacé.": "%1$d. canlı padde artık “%2$s” var: değiştirilmedi.",
+  "Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.": "%s numaralı canlı padlerde artık başka sesler var: değiştirilmediler.",
+  "Toutes les briques sont prises : chacune a déjà un passage, ou joue ta chanson dans le morceau.": "Tüm bloklar dolu: her birinde zaten bir bölüm var ya da parçada şarkını çalıyor.",
+  "Plus de brique libre pour le dernier bout.": "Son parça için boş blok kalmadı.",
+  "Plus de brique libre pour les %d derniers bouts.": "Son %d parça için boş blok kalmadı."
+}

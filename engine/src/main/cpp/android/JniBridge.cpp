@@ -291,10 +291,11 @@ JNIEXPORT jlong JNICALL Java_com_pocketstudio_engine_NativeEngine_stemsFrames(JN
 
 JNIEXPORT jfloatArray JNICALL Java_com_pocketstudio_engine_NativeEngine_stemsExtract(JNIEnv* env, jobject, jlong handle, jint stem,
                                                                                   jlong start, jlong count) {
-    // Pads hold at most a minute: cap the copy so a bad request cannot exhaust the Java heap.
+    // An audio track takes five minutes of a song, and the copy at the project's tempo lasts up to twice as long
+    // (C18-remix-204: a minute was the cap, the rest went missing without a word). The cap only stops a bad request.
     std::vector<float> region;
     try {
-        region = reinterpret_cast<ps::StemBundle*>(handle)->extract(stem, start, std::min<jlong>(count, 48000LL * 60));
+        region = reinterpret_cast<ps::StemBundle*>(handle)->extract(stem, start, std::min<jlong>(count, 48000LL * 600));
     } catch (...) {
         region.clear();
     }

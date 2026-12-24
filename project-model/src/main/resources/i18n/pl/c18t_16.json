@@ -1,1 +1,10 @@
-{}
+{
+  "Toutes les parties de « Mon morceau », dans l'ordre.": "Wszystkie części z „Mój utwór”, po kolei.",
+  "Le morceau est vide : ajoute des parties dans « Mon morceau ».": "Utwór jest pusty: dodaj części w „Mój utwór”.",
+  "1 point par temps": "1 punkt na ćwierćnutę",
+  "Une valeur par temps sur tout le morceau ; elle glisse d'un point à l'autre.": "Jedna wartość na ćwierćnutę przez cały utwór; przechodzi płynnie od punktu do punktu.",
+  "La chaîne pro est en place.": "Łańcuch pro jest wstawiony.",
+  "Prêt pour le mastering : moins fort, c'est normal sans limiteur": "Gotowe do masteringu: ciszej, bez limitera to normalne",
+  "Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur": "Gotowe do masteringu: szczyty przekraczają limit, bez limitera to normalne",
+  "Toutes les places sont prises : retire un effet dans « Effets » pour mettre la chaîne entière.": "Wszystkie miejsca są zajęte: usuń efekt w „Efekty”, aby wstawić cały łańcuch."
+}

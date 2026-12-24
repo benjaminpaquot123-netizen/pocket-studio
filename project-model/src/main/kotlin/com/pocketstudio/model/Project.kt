@@ -373,13 +373,37 @@ data class DrumPattern(
     private fun withHits(lane: Int, hits: Map<Int, Hit>): DrumPattern =
         copy(lanes = lanes.toMutableList().also { it[lane] = it[lane].copy(hits = hits) })
 
-    /** A hit every [every] steps over the whole loop (replacing the lane's hits). */
-    fun fill(lane: Int, every: Int, velocity: Float = 1f): DrumPattern =
-        withHits(lane, (0 until steps step every.coerceAtLeast(1)).associateWith { Hit(velocity) })
+    /**
+     * A hit every [every] steps over the whole loop (replacing the lane's hits there). The lane's hits kept past the loop's
+     * end stay; a lane with none there, in a pattern that keeps some, is filled that far too: the loop grown again, it
+     * plays in every bar (C18-rythme-11).
+     */
+    fun fill(lane: Int, every: Int, velocity: Float = 1f): DrumPattern {
+        val reach = maxOf(steps, lanes[lane].loopSteps(steps))
+        val kept = lanes[lane].hits.filterKeys { it >= reach }
+        val last = if (kept.isEmpty()) lanes.maxOf { l -> l.hits.keys.maxOrNull() ?: 0 } else 0
+        val leftOut = metreBefore?.takeIf { it.now == steps && last < it.steps }
+        val end = when {
+            last < reach -> reach
+            leftOut != null -> leftOut.steps
+            else -> ((last / steps + 1) * steps).coerceAtMost(MAX_STEPS)
+        }
+        return withHits(lane, kept + (0 until end).filter { it % steps % every.coerceAtLeast(1) == 0 }.associateWith { Hit(velocity) })
+    }
 
-    /** The lane's hits moved by [by] steps, wrapping around the loop (those past its end stay put). */
-    fun rotate(lane: Int, by: Int): DrumPattern =
-        withHits(lane, lanes[lane].hits.mapKeys { (step, _) -> if (step < steps) Math.floorMod(step + by, steps) else step })
+    /**
+     * The lane's hits moved by [by] steps, wrapping around the loop it plays, its own when it has one (those past its end
+     * stay put). A triplet that would ring past the loop's end takes the whole lane further the same way, to the first
+     * place where it fits: cut in two it would lose hits, and moved alone it would change the rhythm.
+     */
+    fun rotate(lane: Int, by: Int): DrumPattern {
+        val loop = lanes[lane].loopSteps(steps)
+        val (played, kept) = lanes[lane].hits.entries.partition { it.key < loop }
+        fun fits(move: Int) = played.all { (step, hit) -> step + hit.span > loop || Math.floorMod(step + move, loop) + hit.span <= loop }
+        val way = Integer.signum(by)
+        val move = (0 until loop).firstNotNullOfOrNull { more -> (by + more * way).takeIf(::fits) } ?: by
+        return withHits(lane, (played.map { (step, hit) -> Math.floorMod(step + move, loop) to hit } + kept.map { it.toPair() }).toMap())
+    }
 
     /**
      * Next roll for a hit (the « Roulements » tool): 1 → 2 → 3 → 4 → 1; a triplet goes back to one hit.
@@ -424,14 +448,14 @@ data class DrumPattern(
 
     /**
      * A burst of 32nd notes over the beat of [step] (its four 16ths, each doubled, [ramp] as in
-     * [withRoll]): the steps without a hit get one; the hit's own strength is kept on the others.
+     * [withRoll]): the steps without a hit get the one held, its note, side and strength; the others keep theirs.
      */
     fun burst(lane: Int, step: Int, ramp: Int = 1): DrumPattern {
         if (step !in 0 until steps) return this
         val first = step / 4 * 4
-        val velocity = lanes[lane].hits[step]?.velocity ?: 1f
+        val held = lanes[lane].hits[step] ?: Hit(1f)
         val added = (first until minOf(first + 4, steps)).associateWith { st ->
-            (lanes[lane].hits[st] ?: Hit(velocity)).copy(repeats = 2, ramp = ramp.coerceIn(-1, 1), span = 1)
+            (lanes[lane].hits[st] ?: held).copy(repeats = 2, ramp = ramp.coerceIn(-1, 1), span = 1)
         }
         return withHits(lane, lanes[lane].hits + added)
     }

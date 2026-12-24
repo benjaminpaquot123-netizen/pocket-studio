@@ -12,6 +12,8 @@ import androidx.compose.ui.platform.LocalContext
 import com.pocketstudio.app.projects.ProjectsViewModel
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.model.i18n.tr
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * « Sauvegarder le morceau en .zip » (« Envoyer le projet » until the owner's answer 1A): a project packed with its
@@ -34,13 +36,33 @@ class ProjectZipSender internal constructor(
     /** Project [id] named [name], from Mes projets › ⋯ (the list says a failure). The open project is saved first. */
     fun send(id: String, name: String, toast: Boolean = false) {
         projectsVm.exportZip(
-            id, name, saveFirst = { id != rhythmVm.projectId || rhythmVm.flushNow() },
+            id, name, saveFirst = { rhythmVm.savedWithTake(id) },
             failed = { if (toast) Toast.makeText(context, it, Toast.LENGTH_LONG).show() },
         ) { zip ->
             if (WavExporter.share(context, listOf(zip.file), tr("Partager le morceau (.zip)"))) saved = zip.file.name to zip.kept
+            else shareMenuFailed(context)
         }
     }
 }
+
+/**
+ * Project [id] as it is about to be copied or packed: the open one written with everything in it. C18-remix-199: a
+ * microphone take in progress is stopped and kept on its track first, a take just stopped lands there, and a Remix
+ * piece being placed too; else the copy (or the .zip) went out without it. False: it could not be written.
+ */
+suspend fun RhythmViewModel.savedWithTake(id: String): Boolean {
+    if (id != projectId) return true
+    keepTake()
+    withTimeoutOrNull(LANDING_MS) {
+        takeSaving.first { !it }
+        stemBoard.state.first { it.busy == null }
+    }
+    com.pocketstudio.app.rhythm.TakeVault.app.awaitIdle(LANDING_MS)
+    return flushNow()
+}
+
+/** How long a copy waits for what is still landing in the song. */
+private const val LANDING_MS = 30_000L
 
 /** What « C'est prêt » says once a project's .zip is made: its file, and where its copy is. */
 internal fun zipSavedLines(name: String, kept: Boolean): List<String> =

@@ -155,6 +155,7 @@ import com.pocketstudio.app.Metrics
 import com.pocketstudio.app.acid.AcidActions
 import com.pocketstudio.app.acid.AcidScreen
 import com.pocketstudio.app.export.WavExporter
+import com.pocketstudio.app.export.savedWithTake
 import com.pocketstudio.app.latency.LatencyScreen
 import com.pocketstudio.app.playback.BackgroundPage
 import com.pocketstudio.app.mixer.MixerActions
@@ -746,6 +747,7 @@ fun AppRoot() {
         val left = rhythmVm.projectId
         openScope.launch {
             val exporting = stopAndSave(wasPlaying)
+            projectsVm.listReadAfterPadLive(rhythmVm)
             // T17-59: after Pad Live, « Continuer » is the last song worked on (Pad Live has its own card).
             // Not once something else was touched there while it saved (Pad Live again, « Mes projets »).
             if (!exporting && launch.open && !showProjects && rhythmVm.projectId == left) songAfterPadLive(context, rhythmVm, projectsVm)?.let { trail.openSong(it) }
@@ -775,9 +777,7 @@ fun AppRoot() {
             // Not saved (a full phone): stay here rather than reopen this project without its latest edits.
             val failed = rhythmVm.session.lastSaveError.value
             if (failed != null) {
-                val text = if (failed.isStorageFull()) tr("Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place avant d'en ouvrir un autre.")
-                    else tr("Le morceau n'a pas pu être sauvegardé (%s) : il reste ouvert, réessaie dans un instant.", failed.forUser())
-                Toast.makeText(context, text, Toast.LENGTH_LONG).show()
+                Toast.makeText(context, notSavedText(failed), Toast.LENGTH_LONG).show()
                 switching = false
                 tabAsked = false
                 return@launch
@@ -1022,7 +1022,9 @@ fun AppRoot() {
     }
     val wizardUi by libraryVm.wizard.collectAsStateWithLifecycle()
     // Closed without a song (G5 review): the next song is not « Mon premier morceau » by mistake.
-    val closeWizard: () -> Unit = { firstSongNext = false; libraryVm.closeWizard() }
+    // V1-034, C18-parcours-12: opened from the home screen, closing gives it back (« Mes projets » in between: those first).
+    val backHome: () -> Unit = { if (!showProjects) launch.returned() }
+    val closeWizard: () -> Unit = { firstSongNext = false; libraryVm.closeWizard(); backHome() }
     // Audit ultra round 2 (n° 12): « Créer et écouter »'s song plays as soon as it is open (from about 8 bars before its
     // first Drop, as « Écouter » of « Ton morceau est prêt »): a beat two touches after the style.
     LaunchedEffect(rhythmVm.projectId) {
@@ -1034,7 +1036,7 @@ fun AppRoot() {
     // The assistant's song written, then opened on « Mon morceau »; [play]: it starts playing there (PendingNotice.playOnOpen).
     val wizardCreate: (Boolean) -> Unit = { play ->
         libraryVm.create { project, sounds, guide ->
-            projectsVm.create(songMade(project, guide), sounds, failed = libraryVm::createFailed) { id ->
+            projectsVm.createForWizard(libraryVm, songMade(project, guide), sounds) { id ->
                 com.pocketstudio.app.rhythm.PendingNotice.put(id, libraryVm.takeCreatedNotice())
                 if (play) com.pocketstudio.app.rhythm.PendingNotice.playOnOpen(id)
                 guideOpen = true
@@ -1124,7 +1126,7 @@ fun AppRoot() {
         projectsNewOnly = false
         tab = AppTab.Rythme
         tabAsked = true
-        if (id == rhythmVm.projectId) tutoResumeHere = true else { rhythmVm.stop(); openProject(id) }
+        if (id == rhythmVm.projectId) { tutoResumeHere = true; launch.settled() } else { rhythmVm.stop(); openProject(id) }
     }
     // « Tuto de A à Z »: an empty project whose tutorial starts at once (its level sets the Mode simple or not).
     // [fresh] (T17-03): « Recommencer le tuto » asked for a new song, a course under way is not taken up.
@@ -1148,7 +1150,7 @@ fun AppRoot() {
         SettingsStore.update(context) { it.copy(simpleMode = level == com.pocketstudio.model.tuto.TutoLevel.Facile) }
         // Owner (2026-10-28): truly empty, the style's drum sounds already on the pads, opened on the first steps' screen.
         val blank = com.pocketstudio.model.tuto.TutoTarget.of(style)?.blank() ?: Project(name = "")
-        projectsVm.create(blank) { id ->
+        projectsVm.create(blank, failed = { switching = false; projectsVm.sayOnScreen(it); backHome() }) { id ->
             com.pocketstudio.app.tuto.PrefsTutoStore(context).save(id, com.pocketstudio.model.tuto.TutoProgress(style, level))
             showProjects = false
             projectsNewOnly = false
@@ -1160,13 +1162,14 @@ fun AppRoot() {
     // « J'apprends » from the welcome: its chooser over the screen.
     var tutoChooserOpen by rememberSaveable { mutableStateOf(false) }
     if (tutoChooserOpen) {
-        ScaledDialog(onDismissRequest = { tutoChooserOpen = false }, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
+        val closeChooser = { tutoChooserOpen = false; backHome() }
+        ScaledDialog(onDismissRequest = closeChooser, properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
             androidx.compose.material3.Surface(color = Neon.Background, modifier = Modifier.fillMaxSize()) {
                 // Opened once « Simple ou Pro ? » is answered: the mode just chosen is the level.
                 val tutoSimple = simple
                 com.pocketstudio.app.tuto.TutoChooser(
                     start = { style, level -> tutoChooserOpen = false; startTuto(style, level, false) },
-                    close = { tutoChooserOpen = false },
+                    close = closeChooser,
                     simple = tutoSimple,
                     fixedLevel = if (tutoSimple) com.pocketstudio.model.tuto.TutoLevel.Facile else com.pocketstudio.model.tuto.TutoLevel.Pro,
                 )
@@ -1266,7 +1269,7 @@ fun AppRoot() {
                             else projectsVm.rename(p.id, name)
                         },
                         // The open project is saved first; not saved (a full phone): refused, not copied as it was on disk.
-                        duplicate = { p -> projectsVm.duplicate(p, saveFirst = { p.id != rhythmVm.projectId || rhythmVm.flushNow() }) },
+                        duplicate = { p -> projectsVm.duplicate(p, saveFirst = { rhythmVm.savedWithTake(p.id) }) },
                         // T5-ZIP: the same sender as « Prêt à partager ? » (the .zip kept in Documents, said, listed in « Mes fichiers »).
                         exportZip = { p -> zipSender.send(p.id, p.name) },
                         exportRaw = { p ->
@@ -1329,6 +1332,11 @@ fun AppRoot() {
     var voiceFromWelcome by rememberSaveable(key = "voice_from_welcome") { mutableStateOf(false) }
     // Audit ultra round 2, zone 1, n° 3: « Défis » (the stars) touched: Pad Live opens on its challenges.
     var padLiveChallenge by rememberSaveable(key = "pad_live_challenge") { mutableStateOf(false) }
+    // C18-tuto-10: how many first songs could not be made (the welcome's cards answer again).
+    var welcomeRefused by remember { mutableIntStateOf(0) }
+    val firstSong: (Project, () -> Unit) -> Unit = { song, made ->
+        projectsVm.create(song, failed = { projectsVm.sayOnScreen(it); welcomeRefused++ }) { id -> firstLaunchSeen(); made(); openProject(id) }
+    }
     // Drawn last, over the studio and outside the mode's key (« Simple ou Pro ? » changes the mode; see the end of the screen).
     val firstLaunch: @Composable () -> Unit = { com.pocketstudio.app.onboarding.FirstLaunch(
         // Benjamin's video (2026-11-21): in the app's window, already there under the opening's logo, which then
@@ -1341,22 +1349,17 @@ fun AppRoot() {
             // The guided song is « Mon premier morceau »: its song starts on the Guide's first cards (G5).
             guided = { firstLaunchSeen(); firstSongNext = true; rhythmVm.stop(); libraryVm.openWizard() },
             learn = { firstLaunchSeen(); tutoChooserOpen = true },
-            demo = { firstLaunchSeen(); projectsVm.create(com.pocketstudio.model.Demos.ALL.first().third()) { id -> openProject(id) } },
-            empty = { firstLaunchSeen(); projectsVm.create(Project(name = "")) { id -> openProject(id) } },
+            demo = { firstSong(com.pocketstudio.model.Demos.ALL.first().third()) {} },
+            empty = { firstSong(Project(name = "")) {} },
             // Remix testers: « Extraire la voix d'une chanson » opens the Remix on a project of its own (as « Que veux-tu faire ? » does).
-            remix = {
-                firstLaunchSeen()
-                projectsVm.create(Project(name = "Remix")) { id ->
-                    // Asked through the separation's own request (declared before the Remix's page): handled once the project is open.
-                    com.pocketstudio.app.remix.SeparationJob.requestOpen()
-                    openProject(id)
-                }
-            },
+            // Asked through the separation's own request (declared before the Remix's page): handled once the project is open.
+            remix = { firstSong(Project(name = "Remix")) { com.pocketstudio.app.remix.SeparationJob.requestOpen() } },
             later = firstLaunchSeen,
-            padLive = { firstLaunchSeen(); padLiveFromWelcome = true },
+            padLive = { padLiveFromWelcome = true },
             voice = { firstLaunchSeen(); voiceFromWelcome = true },
-            challenges = { firstLaunchSeen(); padLiveChallenge = true; padLiveFromWelcome = true },
+            challenges = { padLiveChallenge = true; padLiveFromWelcome = true },
         ),
+        refused = welcomeRefused,
         playDemo = { if (rhythmVm.project.value.song.isNotEmpty()) rhythmVm.toggleSong() else rhythmVm.togglePlay() },
     ) }
     // Réglages › Écran toujours allumé: only while the music plays.
@@ -1727,11 +1730,11 @@ fun AppRoot() {
     // The separation's notification touched: its Remix page (audit 02 M5).
     val remixAsked by com.pocketstudio.app.remix.SeparationJob.openRemix.collectAsStateWithLifecycle()
     // Step 5c: « Mettre Boys dans mon projet » (one screen of choices) before a song goes into this project.
-    var songImport by remember { mutableStateOf<Pair<com.pocketstudio.app.remix.StemSet, List<Boolean>?>?>(null) }
+    var songImport by com.pocketstudio.app.remix.rememberSongImport(rhythmVm.projectId)
     // Tour 6, U17 (seat G a #42): the import asked from the Remix page of « Que veux-tu faire ? » (« Dans un projet
     // existant »); its « Annuler » leads back to that page ([remixHomeAgain]), not into the project without the song.
     // (Set where the import starts, each time: true from the home Remix page, false from the project's own.)
-    var songImportFromHome by remember { mutableStateOf(false) }
+    var songImportFromHome by rememberSaveable(key = "song_import_home") { mutableStateOf(false) }
     var remixHomeAgain by remember { mutableStateOf(false) }
     // T17-50: touched on the home screen or over « Mes projets », the page used to open under them, unseen.
     var remixHomeLeft by remember { mutableStateOf(false) }
@@ -1886,18 +1889,6 @@ fun AppRoot() {
         voiceFromWelcome = false
         openVoice(); trail.clear()
     }
-    // Lot B3: Pad Live chosen at the first launch: its « Live » project made and opened, as the home's card does.
-    LaunchedEffect(padLiveFromWelcome) {
-        if (!padLiveFromWelcome) return@LaunchedEffect
-        padLiveFromWelcome = false
-        padLiveWelcome = true
-        showPadLive = true
-        val home = projectsVm.state.value.projects.firstOrNull { it.padLive && !it.unreadable }
-        when {
-            home == null -> projectsVm.create(com.pocketstudio.model.PadLive.newProject()) { id -> openProject(id) }
-            noProject || home.id != rhythmVm.projectId -> openProject(home.id)
-        }
-    }
     // The controller follows the screen shown (the Live page's panel too): knobs, pads, faders, encoder.
     val controllerScreen = com.pocketstudio.app.midi.KnobScreen.of(tab.name, showLive, liveTab, showLivePads || showPadLive)
     com.pocketstudio.app.midi.KnobScreenFollower(knobsVm, controllerScreen)
@@ -2010,23 +2001,24 @@ fun AppRoot() {
     var remixHome by rememberSaveable(key = "remix_home") { mutableStateOf(false) }
     var remixWay by rememberSaveable(key = "remix_way") { mutableStateOf<String?>(null) }
     val startMissions: () -> Unit = { modeAsk = START_MISSIONS }
+    // Pad Live (n° 25): the « Live » project created the first time, then resumed (in Mes projets too). The home screen (or
+    // the first launch's welcome) stays until that project is there: refused, nothing has moved (C18-parcours-01).
     val openPadLiveHome: () -> Unit = {
-        trail.clear()
-        // Pad Live (n° 25): the « Live » project created the first time, then resumed (in Mes projets too).
-        launch.choose(comeBack = true)
-        padLiveWelcome = true
-        showPadLive = true
-        val home = projectsVm.state.value.projects.firstOrNull { it.padLive && !it.unreadable }
-        // Audit ultra round 2, zone 1, n° 4 (seat A b: « Remix » left behind in silence): Pad Live has its own project, said.
-        val left = rhythmVm.project.value.takeIf { p -> !noProject && !p.padLive.home && (home == null || home.id != rhythmVm.projectId) && (p.remix.setId != null || p.hasMusicOfItsOwn()) }
-        if (left != null) {
-            Toast.makeText(context, tr("Pad Live a son propre morceau « Live » : « %s » t'attend dans Mes projets.", com.pocketstudio.model.DefaultNames.shown(left.name)), Toast.LENGTH_LONG).show()
-        }
-        when {
-            home == null -> projectsVm.create(com.pocketstudio.model.PadLive.newProject()) { id -> openProject(id) }
-            noProject || home.id != rhythmVm.projectId -> openProject(home.id)
+        openScope.launch(kotlinx.coroutines.Dispatchers.Main.immediate) {
+            projectsVm.padLiveSong(rhythmVm, asked = { launch.open || !SettingsStore.state.value.guideSeen },
+                refused = { padLiveChallenge = false; welcomeRefused++ }) { id ->
+                trail.clear()
+                launch.choose(comeBack = true)
+                launch.settled()
+                firstLaunchSeen()
+                padLiveWelcome = true
+                showPadLive = true
+                if (id != rhythmVm.projectId) openProject(id)
+            }
         }
     }
+    // Lot B3: Pad Live chosen at the first launch: its « Live » project made and opened, as the home's card does.
+    LaunchedEffect(padLiveFromWelcome) { if (padLiveFromWelcome) { padLiveFromWelcome = false; openPadLiveHome() } }
     com.pocketstudio.app.onboarding.LaunchWatch(launch, rhythmVm)
     // Drawn last, over the studio (see the end of the screen below).
     val launchChooser: @Composable () -> Unit = { com.pocketstudio.app.onboarding.LaunchChooser(rhythmVm, projectsVm, show = launchShown, simple = simple,
@@ -2053,7 +2045,7 @@ fun AppRoot() {
             },
             newSong = { launch.choose(comeBack = true); projectsNewOnly = true; showProjects = true },
             projects = { launch.choose(comeBack = true); projectsNewOnly = false; showProjects = true },
-            padLive = { openPadLiveHome() },
+            padLive = { padLiveChallenge = false; openPadLiveHome() },
             challenges = { padLiveChallenge = true; openPadLiveHome() },
             remix = {
                 // Owner (2026-10-29): the song is separated first, outside any project; then it goes into a
@@ -2062,11 +2054,13 @@ fun AppRoot() {
                 remixHome = true
             },
             missions = {
-                launch.choose()
+                launch.choose(comeBack = true)
                 modeAsk = if (noProject) START_MISSIONS_NEW else START_MISSIONS
             },
             // Audit ultra round 2, n° 21 (seat B b, a guitarist): the microphone's page of the project, one touch away.
-            voice = if (noProject) null else ({
+            voice = if (noProject) null else ({ openScope.launch(kotlinx.coroutines.Dispatchers.Main.immediate) {
+                projectsVm.listReadAfterPadLive(rhythmVm)
+                if (!launch.open) return@launch
                 launch.choose()
                 // Audit ultra round 3, n° 19 (seat D a): after Pad Live the project open is its « Live »: the microphone goes
                 // over the last song instead (its Audio page, kept across the rebuild), when there is one.
@@ -2077,16 +2071,16 @@ fun AppRoot() {
                     tabAsked = true
                     openProject(song)
                 }
-            }),
+            } }),
             // Audit ultra round 2 (n° 16): the welcome's « J'apprends » here too (« Simple ou Pro ? » gives its level).
             learn = {
-                launch.choose()
+                launch.choose(comeBack = true)
                 modeAsk = START_TUTO
             },
             // SEA-76: « Reprendre le tuto · Chapitre N/M » takes the course up in its own project (gone: « J'apprends »).
             resumeTuto = { id ->
                 val progress = com.pocketstudio.app.tuto.PrefsTutoStore(context).load(id)
-                launch.choose()
+                launch.choose(comeBack = progress == null)
                 if (progress == null) modeAsk = START_TUTO else resumeTutoIn(id, progress)
             },
         ),
@@ -2139,7 +2133,8 @@ fun AppRoot() {
                 when (way) {
                     START_MISSIONS -> startMissionsNow()
                     // No project (lot 1): « Mon premier morceau » starts on a new one (the blank stand-in is never saved).
-                    START_MISSIONS_NEW -> projectsVm.create(com.pocketstudio.model.guide.GuideStart.begin(Project(name = ""), com.pocketstudio.model.guide.GuideStart.FIRST)) { id ->
+                    START_MISSIONS_NEW -> projectsVm.create(com.pocketstudio.model.guide.GuideStart.begin(Project(name = ""), com.pocketstudio.model.guide.GuideStart.FIRST),
+                        failed = { projectsVm.sayOnScreen(it); backHome() }) { id ->
                         guideOpen = true
                         openProject(id)
                     }
@@ -2185,7 +2180,11 @@ fun AppRoot() {
         } else if (shown != null) {
             LaunchedEffect(way) { startWith(shown, false) }
         } else {
-            com.pocketstudio.app.ui.ModeStepDialog(choose = startIn, back = { modeAsk = null }, tuto = way == START_TUTO)
+            com.pocketstudio.app.ui.ModeStepDialog(choose = startIn, back = {
+                modeAsk = null
+                // « Mes missions »: this question's « ← » shows the studio (LaunchFlowTest#myFirstSongAsksTheModeFirst).
+                if (way == START_MISSIONS) launch.settled() else if (!remixHome) backHome()
+            }, tuto = way == START_TUTO)
         }
     }
     // Owner (2026-10-29): each project keeps its mode. On its own screens (no start under way) the
@@ -3859,6 +3858,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                 lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) { rhythmVm.pollLive() }
                             }
                             val playing = transport.playing
+                            val shareMix = rememberMixShare(rhythmVm)
                             MixerScreen(
                                 channels = project.mixer.channels,
                                 meters = { meters.value },
@@ -3874,7 +3874,7 @@ WithPartHeader(rhythmVm, simple, shown = !rollFirst) { partModifier ->
                                         // Tour 9 (T19): Mix's « Partager » on its file is a share too (the tuto's last step ticks once an
                                         // app is picked, SHARE-1, above).
                                         val files = export.files
-                                        if (!WavExporter.share(context, files)) com.pocketstudio.app.report.AppLog.add("Partage (Mix) : le menu de partage n'a pas pu s'ouvrir")
+                                        if (!shareMix(files)) com.pocketstudio.app.report.AppLog.add("Partage (Mix) : le menu de partage n'a pas pu s'ouvrir")
                                         else mixShared = files
                                     },
                                     setExportWhat = rhythmVm::setExportWhat,
@@ -4708,6 +4708,63 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     LaunchPrompts(mainVm)
     val bugProject by rhythmVm.project.collectAsStateWithLifecycle()
     com.pocketstudio.app.report.BugReportHost(bugVm, com.pocketstudio.model.DefaultNames.shown(bugProject.name))
+}
+
+/** « Partager » of Mix on its file; gone from the phone, it is said, and made again on a touch (C18-fichiers-39). */
+@Composable
+private fun rememberMixShare(vm: RhythmViewModel): (List<java.io.File>) -> Boolean =
+    com.pocketstudio.app.export.rememberFileShare(tr("Partager le morceau"), tr("Refaire l'export")) { gone ->
+        if (gone.all { it.extension == "mid" }) vm.exportMidi() else vm.exportWav()
+    }
+
+/** C18-parcours-15: over Pad Live's « Live », the list of songs read before one is looked for in it (« nothing yet » is not « none »). */
+private suspend fun ProjectsViewModel.listReadAfterPadLive(vm: RhythmViewModel) {
+    if (vm.project.value.padLive.home) state.first { !it.loading }
+}
+
+/** Why another song is not opened: the open one could not be saved. */
+private fun notSavedText(failed: Throwable): String =
+    if (failed.isStorageFull()) tr("Le morceau n'a pas pu être sauvegardé (appareil plein ?) : libère de la place avant d'en ouvrir un autre.")
+    else tr("Le morceau n'a pas pu être sauvegardé (%s) : il reste ouvert, réessaie dans un instant.", failed.forUser())
+
+/**
+ * Pad Live's own song, found or made, given to [open] once it is there. C18-parcours-01: it could not be made: said, then
+ * [refused], and nothing opens. C18-parcours-15: the list is read first (else a second « Live » was made). [asked]: its
+ * card is still on screen (a second touch, or another choice made while waiting, opens nothing). The song left is saved
+ * first: it could not be, that is said and Pad Live does not open over it. Of several « Live » (copies made before
+ * C18-parcours-07), the one still named so.
+ */
+private suspend fun ProjectsViewModel.padLiveSong(vm: RhythmViewModel, asked: () -> Boolean, refused: () -> Unit, open: (String) -> Unit) {
+    if (padLiveMaking) return
+    state.first { !it.loading }
+    if (!asked() || padLiveMaking) return
+    val lives = state.value.projects.filter { it.padLive && !it.unreadable }
+    val home = lives.firstOrNull { it.name == com.pocketstudio.model.PadLive.newProject().name } ?: lives.firstOrNull()
+    if (home?.id != vm.projectId) {
+        vm.keepTake()
+        vm.flushNow()
+        vm.session.lastSaveError.value?.let { sayOnScreen(notSavedText(it)); refused(); return }
+        if (!asked() || padLiveMaking) return
+    }
+    if (home != null) { sayLeftForPadLive(vm, home.id); open(home.id); return }
+    padLiveMaking = true
+    create(com.pocketstudio.model.PadLive.newProject(), failed = { padLiveMaking = false; sayOnScreen(it); refused() }) { id ->
+        padLiveMaking = false
+        if (asked()) { sayLeftForPadLive(vm, id); open(id) } else refused()  // another card chosen meanwhile: « Live » waits in the list
+    }
+}
+
+/** Audit ultra round 2, zone 1, n° 4 (seat A b: « Remix » left behind in silence): Pad Live has its own project, said. */
+private fun ProjectsViewModel.sayLeftForPadLive(vm: RhythmViewModel, live: String) {
+    val left = vm.project.value
+    if (CurrentProject.isNone(vm.projectId) || left.padLive.home || live == vm.projectId || (left.remix.setId == null && !left.hasMusicOfItsOwn())) return
+    sayOnScreen(tr("Pad Live a son propre morceau « Live » : « %s » t'attend dans Mes projets.", com.pocketstudio.model.DefaultNames.shown(left.name)))
+}
+
+/** The assistant's song written (C18-fichiers-20): the assistant left meanwhile, nothing is kept, said nor opened. */
+private fun ProjectsViewModel.createForWizard(library: com.pocketstudio.app.library.SoundLibraryViewModel, song: Project, sounds: Map<String, com.pocketstudio.app.audio.Pcm>, made: (String) -> Unit) {
+    val waits = library.wizardStillWaits()
+    create(song, sounds, failed = { if (waits()) library.createFailed(it) }) { id -> if (waits()) made(id) else discardNew(id) }
 }
 
 @Composable

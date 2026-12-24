@@ -48,7 +48,23 @@ import kotlin.math.roundToInt
  * What the course aims at in a style: the recipe's lines, notes and whole song, as the assistant
  * makes them (the targets of the steps, never written into the user's project but by « Montre-moi »).
  */
-class TutoTarget private constructor(base: StarterWizard.Style) {
+class TutoTarget private constructor(private val base: StarterWizard.Style, private val from: TutoTarget? = null, laid: Set<String>? = null, writing: String? = null) {
+    /** The drum roles whose step is ticked; null: not known (a song read outside its tutorial). */
+    internal val laid: Set<String>? = laid
+    /** The drum role of the step shown, still to do; null: none, or not known. */
+    internal val writing: String? = writing
+
+    /**
+     * This target as read by a tutorial where [done] are ticked and [current] is shown (C18T-29, V1-117: the congas of
+     * one bar made two are the wood's cells, the grid alone cannot tell them apart). What it has worked out is shared.
+     */
+    fun at(done: Set<String>, current: TutoStep?): TutoTarget {
+        fun role(s: TutoStep) = if (s.check.startsWith("lane:")) TutoChecks.argOf(s.check) else null
+        val laid = TutoCourse.of(style.id)?.chapters.orEmpty().flatMap { it.steps }.filter { it.id in done }.mapNotNull(::role).toSet()
+        val writing = current?.takeIf { it.id !in done }?.let(::role)
+        return if (laid == this.laid && writing == this.writing) this else TutoTarget(base, from ?: this, laid, writing)
+    }
+
     /** The feeling the course picks ([TutoCourse.mood]), else the assistant's for the style. */
     val mood: StarterWizard.Mood = TutoCourse.of(base.id)?.mood?.let { m -> StarterWizard.Mood.entries.firstOrNull { it.id == m } } ?: base.melody.mood
 
@@ -56,7 +72,7 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
      * The style as the course plays it: the assistant's recipe, in the course's key and on its
      * chords when it names them ([TutoCourse.key], [TutoCourse.chords]; the recipe itself unchanged).
      */
-    val style: StarterWizard.Style = TutoCourse.of(base.id)?.let { c ->
+    val style: StarterWizard.Style = from?.style ?: TutoCourse.of(base.id)?.let { c ->
         val key = TutoCourse.keyOf(c.key)
         val degrees = TutoCourse.degreesOf(c.chords)?.takeIf { it.isNotEmpty() }
         val lines = c.drums[TutoCourse.ALL_PARTS]?.let { mergedLines(base, it) }
@@ -72,7 +88,7 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
         )
     } ?: base
 
-    val harmony = StarterWizard.harmonyOf(style, mood)
+    val harmony: Harmony = from?.harmony ?: StarterWizard.harmonyOf(style, mood)
 
     /**
      * The tempo a new project of this style starts at ([blank] sets it the same way): a fixed number the tempo step
@@ -133,7 +149,7 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
      */
     fun trackKind(part: Part) = if (part == Part.Bass && bass808) TrackKind.Bass808 else kind(part)
 
-    private val notesCache = ConcurrentHashMap<Part, NoteClip>()
+    private val notesCache: ConcurrentHashMap<Part, NoteClip> = from?.notesCache ?: ConcurrentHashMap<Part, NoteClip>()
 
     /** The course written for this style (its own lines, its parts), null when none. */
     private val course: TutoCourse? get() = TutoCourse.of(style.id)
@@ -211,7 +227,7 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
      * bass, moved), the Montée's snare that accelerates, its last roll and its silent last beat (lot
      * « tuto 5 »: the examples are what the user writes).
      */
-    val song: Project by lazy { TutoChecks.courseSong(assistantSong, this).sanitized() }
+    val song: Project by lazy { from?.song ?: TutoChecks.courseSong(assistantSong, this).sanitized() }
 
     /**
      * The parts the song has: the style's own, and those the course writes (a course may give a
@@ -249,6 +265,7 @@ class TutoTarget private constructor(base: StarterWizard.Style) {
 
     /** The style's whole song as the assistant makes it (the drums a part takes from it: the Montée's before its silence). */
     val assistantSong: Project by lazy {
+        from?.let { return@lazy it.assistantSong }
         val parts = parts.associateWith { sound(it) }
         StarterWizard.build(style, style.lines.associate { it.role to null }, mood, parts).sanitized()
     }
@@ -637,15 +654,15 @@ object TutoChecks {
 
     /** The pads of [padSets] that hold [line] in [d] ([laneMatches]), null when none does. */
     internal fun padsHolding(d: DrumPattern, role: String, target: TutoTarget, line: StarterWizard.Line, perBar: Int, rolls: Boolean = false, soft: Boolean = false): Set<Int>? =
-        padSets(role, target, line).firstOrNull { laneMatches(d, it, line, perBar, rolls = rolls, soft = soft) }
+        padSets(role, target, line).firstOrNull { laneMatches(d, it, line, perBar, rolls = rolls, soft = soft) && it.none { pad -> writtenNow(d, pad, role, target) } }
             ?: freePads(d, role, target, line).map { setOf(it) }.firstOrNull { laneMatches(d, it, line, perBar, rolls = rolls, soft = soft) }
 
     /**
      * Whether pad [pad] of [d] holds the line of another role that goes there (its own pad, or the one its words name):
      * the shaker on the wood's pad, whole or with a hit or two off ([nearly]). Not when that line is whole on another of
      * its pads, nor when they are on [role]'s own pad, [line] nowhere else, and the course asks for the other only later
-     * with its own pad still empty (the congas of one bar made two are the wood's cells): these hits are then [role]'s
-     * own [line], being written.
+     * and has not been laid ([TutoTarget.laid], else its own pad still empty; the congas of one bar made two are the wood's
+     * cells): these hits are then [role]'s own [line], being written.
      */
     internal fun heldByAnother(d: DrumPattern, pad: Int, role: String, target: TutoTarget, line: StarterWizard.Line): Boolean {
         val mine = StarterWizard.hits(line, d.steps).keys
@@ -655,11 +672,17 @@ object TutoChecks {
         val turn = turnOf(role, target)
         return target.style.lines.any { o ->
             if (o.role.id == role || (o.role.lane != pad && o.voice != pad)) return@any false
-            if (begunHere && o.role.lane != pad && cellsOn(d, o.role.lane).isEmpty() && turnOf(o.role.id, target) > turn) return@any false
+            if (begunHere && (target.laid?.let { o.role.id !in it } ?: (o.role.lane != pad && cellsOn(d, o.role.lane).isEmpty())) && turnOf(o.role.id, target) > turn) return@any false
             val theirs = StarterWizard.hits(o, d.steps).keys
             theirs.isNotEmpty() && (there == theirs || nearly(there, theirs, mine)) &&
                 (lanesOf(o.role.id, target) + listOfNotNull(o.role.lane, o.voice)).none { it != pad && cellsOn(d, it) == theirs }
         }
+    }
+
+    /** Whether pad [pad] holds the line of the step shown, still to do, and not [role]'s: hits under way tick no other line. */
+    private fun writtenNow(d: DrumPattern, pad: Int, role: String, target: TutoTarget): Boolean {
+        val now = target.writing?.takeIf { it != role && laneOf(it) == pad && target.laid.orEmpty().none { r -> r == role } } ?: return false
+        return target.line(now)?.let { fit(cellsOn(d, pad), StarterWizard.hits(it, d.steps).keys) > 0 } == true
     }
 
     /** The place of [role]'s first "lane:" step in [target]'s course; past them all when it has none. */
@@ -701,13 +724,16 @@ object TutoChecks {
      * The pad [role]'s [line] is written on in [d]: its own, or the one its words name when more of
      * the line is there already or another line is laid on its own; with both taken, one that holds the line already, else an empty one.
      */
-    internal fun padFor(d: DrumPattern, role: String, target: TutoTarget, line: StarterWizard.Line): Int =
-        homes(role, target, line).filter { !heldByAnother(d, it, role, target, line) }
-            .maxByOrNull { fit(cellsOn(d, it), StarterWizard.hits(line, d.steps).keys) }
-            ?: freePads(d, role, target, line).let { free ->
-                val cells = StarterWizard.hits(line, d.steps).keys
-                free.filter { fit(cellsOn(d, it), cells) > 0 }.maxByOrNull { fit(cellsOn(d, it), cells) } ?: free.firstOrNull { cellsOn(d, it).isEmpty() }
-            } ?: laneOf(role)
+    internal fun padFor(d: DrumPattern, role: String, target: TutoTarget, line: StarterWizard.Line): Int {
+        val cells = StarterWizard.hits(line, d.steps).keys
+        // As far on both: the one with hits of the line (a hit a bar for one every two: as many too many as right).
+        val furthest = compareBy<Int>({ fit(cellsOn(d, it), cells) }, { pad -> cellsOn(d, pad).count { it in cells } })
+        homes(role, target, line).filter { !heldByAnother(d, it, role, target, line) }.maxWithOrNull(furthest)?.let { return it }
+        // On a spare pad, half of the line at least or nothing but it: a few hits of the user's own are no beginning of it.
+        val free = freePads(d, role, target, line)
+        return free.filter { l -> cellsOn(d, l).let { it.isNotEmpty() && (cells.containsAll(it) || 2 * fit(it, cells) >= cells.size) } }.maxWithOrNull(furthest)
+            ?: free.firstOrNull { cellsOn(d, it).isEmpty() } ?: laneOf(role)
+    }
 
     /** The pads that play [role] in [d]: those holding its line, else its own and the one its words name, but another line's. */
     internal fun padsPlaying(d: DrumPattern, role: String, target: TutoTarget, perBar: Int): Set<Int> {

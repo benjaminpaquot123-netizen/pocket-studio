@@ -1203,6 +1203,8 @@ class TutoController(
         val stale = moved && step.id in p.done && target?.let { TutoPlay.undone(step, project.value, it) } == true
         val saved = p.copy(current = step.id, done = if (stale) p.done - step.id else p.done)
         store.save(projectId, saved)
+        // C18T-29, V1-117: what is ticked and what is being written tell apart two lines of the same cells.
+        target = target?.at(saved.done, step)
         if (moved) {
             skipSaid = null
             arrived = project.value

@@ -1,1 +1,7 @@
-{}
+{
+  "Tout se télécharge en ce moment. Dans la file d'attente : %s.": "今すべてをダウンロードしています。待機中：%s。",
+  "Chercher un style": "スタイルを検索",
+  "Aucun style ne correspond.": "一致するスタイルがありません。",
+  "Toutes les parties, sans les longues reprises.": "すべてのパート、長い繰り返しなし。",
+  "Pas téléchargé : %s.": "ダウンロードされていません：%s"
+}

@@ -127,4 +127,49 @@ class C18t29DouxTest {
         assertTrue("$name: the strong hits stay strong", strong.isNotEmpty() && strong.all { flow.value.drums.lanes[lane].hits.getValue(it).velocity == 1f })
         assertTrue("$name: done", TutoChecks.done(k.step, flow.value, k.target))
     }
+
+    /** One hit to soften on each of the role's two pads: the words name « Tous doux », so both sheets have it. */
+    @Test
+    fun unCoupSurChaquePadATousDoux() {
+        var seen = 0
+        for (style in TutoCourse.STYLES) for (level in TutoLevel.entries) {
+            if (seen > 0) break
+            val target = TutoTarget.of(style)!!
+            val s = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.firstOrNull {
+                it.check.startsWith("lane:") && it.part.isBlank() && TutoChecks.softChecked(it, target) && TutoChecks.lanesOf(TutoChecks.argOf(it.check), target).size > 1
+            } ?: continue
+            val (one, two) = TutoChecks.lanesOf(TutoChecks.argOf(s.check), target).sorted()
+            val whole = TutoChecks.show(s, target.blank(), target)!!
+            val loudAll = whole.copy(drums = whole.drums.copy(lanes = whole.drums.lanes.map { l -> l.copy(hits = l.hits.mapValues { (_, h) -> h.copy(velocity = 1f) }) }))
+            val cells = TutoChecks.softCellsLeft(s, loudAll, target).map { it - 1 }
+            if (cells.size < 2) continue
+            val (a, b) = cells
+            val laid = whole.drums.lanes[one].hits
+            val flow = MutableStateFlow(whole.copy(drums = whole.drums.copy(lanes = whole.drums.lanes.mapIndexed { i, l ->
+                when (i) { one -> l.copy(hits = laid - b + (a to laid.getValue(a).copy(velocity = 1f))); two -> l.copy(hits = mapOf(b to laid.getValue(b).copy(velocity = 1f))); else -> l }
+            })))
+            val c = controller(flow)
+            c.start(style, level); idle()
+            val u = c.ui.value!!
+            val (ch, st) = u.placeOf(u.chapters.flatMap { it.steps }.first { it.id == s.id })
+            c.goTo(ch, st); idle()
+            TutoHints.active = true
+            c.showHint(flow.value.drums.steps)
+            if (TutoChecks.softCellsLeft(c.ui.value!!.current, flow.value, target).size != 2) continue
+            seen++
+            compose.setContent {
+                val p by flow.collectAsState()
+                PocketStudioTheme {
+                    RhythmScreen(project = p, transport = TransportUi(selectedPad = one), live = { LiveUi() }, canUndo = false, canRedo = false, simple = true, actions = RhythmActions())
+                }
+            }
+            compose.waitForIdle()
+            compose.onNodeWithTag("step_$a").performScrollTo().performTouchInput { longClick() }
+            compose.waitForIdle()
+            compose.onNodeWithTag("roll_soften_all").performClick()
+            compose.waitForIdle()
+            assertTrue("$style/${s.id}: both soft at once", TutoChecks.done(s, flow.value, target))
+        }
+        assertEquals("a step with two pads was found", 1, seen)
+    }
 }

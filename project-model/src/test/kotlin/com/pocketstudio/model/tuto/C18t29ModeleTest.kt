@@ -243,4 +243,65 @@ class C18t29ModeleTest {
             }
         }
     }
+
+    // The line begun, or only its soft hits missing, on the pad its words name: everything stays on that pad.
+    @Test
+    fun uneLigneEnCoursSurLePadNommeYReste() {
+        val wrong = ArrayList<String>()
+        for ((style, id) in named) for (level in TutoLevel.entries) {
+            val target = TutoTarget.of(style)!!
+            val s = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.firstOrNull { it.id == id } ?: continue
+            val pad = target.line(TutoChecks.argOf(s.check))!!.voice!!
+            val all = hitsFor(s, target, 32, loud = true)
+            val begun = all.entries.take(all.size / 2).associate { it.key to it.value }
+            val over = (0 until 32).firstOrNull { it !in all }?.let { begun + (it to Hit()) }
+            for ((name, hits) in listOfNotNull("half" to begun, "loud" to all, over?.let { "one too many" to it })) {
+                val p = on(target.blank(), pad, 32, hits)
+                val at = TutoChecks.padOf(s, p, target)
+                if (at != pad) wrong += "$style/$id/$level $name: dotted on $at, not $pad"
+                val shown = TutoChecks.show(s, p, target)!!
+                val holding = shown.drums.lanes.indices.filter { shown.drums.lanes[it].hits.isNotEmpty() }
+                if (holding != listOf(pad)) wrong += "$style/$id/$level $name: « Montre-moi » leaves hits on $holding"
+                if (name == "one too many" && TutoChecks.toErase(s, p, target)?.get(pad).isNullOrEmpty()) wrong += "$style/$id/$level: the hit too many is not crossed out"
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    // The congas over one bar, made two bars: the very cells of the wood, which the course asks for later. Still the congas.
+    @Test
+    fun lesCongasAllongeesNeDeviennentPasLeBois() {
+        val target = TutoTarget.of("afro_house")!!
+        val congas = step("afro_house", "perc_do")
+        val bar = hitsFor(congas, target, 32).filterKeys { it < 16 }
+        val p = on(target.blank(), 10, 32, bar + bar.mapKeys { it.key + 16 })
+        assertEquals("witness: the wood's cells", hitsFor(step("afro_house", "wood_do"), target, 32).keys, p.drums.lanes[10].hits.keys)
+        assertEquals(10, TutoChecks.padOf(congas, p, target))
+        assertEquals(p.drums.lanes[10].hits.keys - hitsFor(congas, target, 32).keys, TutoChecks.toErase(congas, p, target)?.get(10))
+    }
+
+    // The clap's two first hits are the finger snap's whole line: the clap keeps its pad.
+    @Test
+    fun leClapCommenceNEstPasLeSnap() {
+        val target = TutoTarget.of("jersey_club")!!
+        val clap = TutoCourse.of("jersey_club")!!.chaptersFor(TutoLevel.Facile).flatMap { it.steps }.first { it.check.startsWith("lane:clap") }
+        assertEquals(4, TutoChecks.padOf(clap, on(target.blank(), 4, 32, mapOf(8 to Hit(), 24 to Hit())), target))
+    }
+
+    // Both its pads taken, a percussion goes on a percussion pad: never a tom, a snare or a kick.
+    @Test
+    fun lePadDeSecoursEstDeLaFamille() {
+        for ((style, first, then) in listOf(Triple("pop", TutoLevel.Pro, "perc2_do"), Triple("afro_house", TutoLevel.Facile, "wood_do"))) {
+            val target = TutoTarget.of(style)!!
+            val steps = TutoCourse.of(style)!!.chaptersFor(first).flatMap { it.steps }.filter { it.check.startsWith("lane:") }
+            var p = target.blank().let { it.copy(drums = it.drums.copy(steps = 32)) }
+            for (s in steps.takeWhile { it.id != then }) {
+                val line = target.line(TutoChecks.argOf(s.check))!!
+                p = on(p, if (s.id == "perc_do" && style == "afro_house") 10 else line.voice?.takeIf { it == 13 } ?: TutoChecks.laneOf(TutoChecks.argOf(s.check)), 32, hitsFor(s, target, 32))
+            }
+            val pad = TutoChecks.padOf(steps.first { it.id == then }, p, target)!!
+            assertTrue("$style: $then on pad $pad", pad in setOf(10, 11, 13, 14, 15))
+            assertTrue("$style: an empty one", p.drums.lanes[pad].hits.isEmpty())
+        }
+    }
 }

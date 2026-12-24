@@ -2873,15 +2873,7 @@ fun AppRoot() {
     var tutoChapters by rememberSaveable { mutableStateOf(false) }
     // The dotted cells of a drum step (Rythme), the dotted notes of a melodic one (its notes), shown the whole step.
     val tutoProject = rhythmVm.project.collectAsStateWithLifecycle().value
-    val tutoSteps = tutoProject.drums.steps
-    LaunchedEffect(tutoUi?.current?.id, tutoSteps, tutoUi == null, tutoUi?.need, tutoUi?.progress?.done, tutoUi?.progress?.level) { tuto.showHint(tutoSteps) }
-    LaunchedEffect(tutoUi?.current?.id, tutoProject, tutoUi == null, tutoUi?.need) {
-        com.pocketstudio.app.tuto.TutoHints.notes = tuto.ghostNotes(tutoProject)
-        com.pocketstudio.app.tuto.TutoHints.strays = tuto.strays(tutoProject)
-        com.pocketstudio.app.tuto.TutoHints.acid = tuto.acidHints(tutoProject)
-        com.pocketstudio.app.tuto.TutoHints.erase = tuto.toErase(tutoProject)
-        com.pocketstudio.app.tuto.TutoHints.sendNote = tuto.sendNote(tutoProject)
-    }
+    LaunchedEffect(tutoUi?.current?.id, tutoProject, tutoUi == null, tutoUi?.need, tutoUi?.progress?.done, tutoUi?.progress?.level) { tuto.drawHints(tutoProject) }
     // Testers (lot « tuto 4 »): the tutorial's panel has the bottom of the screen (no floating keyboard over its
     // rings), a step ticked closes a hit's menu (its first touch on « Étape suivante » was lost closing it).
     LaunchedEffect(tutoUi == null) { com.pocketstudio.app.tuto.TutoHints.active = tutoUi != null }

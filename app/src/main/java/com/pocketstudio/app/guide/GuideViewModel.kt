@@ -443,7 +443,9 @@ class GuideViewModel(
             cards.fold(p) { q, (id, option) ->
                 // A card put off (« Plus tard ») stays put off: the share only answers cards still open.
                 // TUTO-9-V37: the share itself is a fact: a share.ready card passed over before still ticks.
-                if (q.guide.statusOf(id).let { (if (id == cardId && id == SHARE_READY) it.done else it.settled) || id != cardId && it == GuideStatus.LATER }) q
+                // C18T-56, V1-115: shared again, it is dated again (the share before could be of an empty song).
+                if (id == cardId && id == SHARE_READY && q.guide.statusOf(id) == GuideStatus.DONE) q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
+                else if (q.guide.statusOf(id).let { (if (id == cardId && id == SHARE_READY) it.done else it.settled) || id != cardId && it == GuideStatus.LATER }) q
                 else q.copy(guide = q.guide.withStatus(id, GuideStatus.DONE, now, option))
             }
         }

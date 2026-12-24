@@ -50,8 +50,10 @@ import kotlin.math.roundToInt
  * C18T-N11, V1-117: what the grid alone cannot say, kept by the tutorial while it is open: whose hits lie on a pad that
  * two lines share. [begun]: the drum roles whose step was left undone with hits of theirs, and the pad they are on.
  * [away]: by part, the drum roles (ticked or begun) that have nothing left there; one written over by another line stays
- * away. [blank]: by part, the pads without a hit at the last look. [shown]: the part shown then.
+ * away. [blank]: by part, the pads without a hit at the last look. [shown]: the part shown then. C18T-56: saved with the
+ * progress ([TutoProgress.memory]).
  */
+@kotlinx.serialization.Serializable
 data class TutoMemory(
     val begun: Map<String, Int> = emptyMap(),
     val away: Map<Int, Set<String>> = emptyMap(),
@@ -1564,6 +1566,26 @@ object TutoChecks {
             AcidFix(notes, accents, slides, acidExtra(mine, wanted))
         }.minBy { (it.notes + it.extra.size) * 4 + it.accents + it.slides }
     }
+
+    /**
+     * C18T-56: the 303 plays another line than [target]'s (« Écris-moi une ligne » touched again once the step is done):
+     * notes of its own, [ANOTHER_LINE] steps apart at least. A note or two taken away or changed is still that line, to fix.
+     */
+    fun acidIsAnother(p: Project, target: TutoTarget): Boolean {
+        val wanted = target.acid ?: return false
+        return p.allScenes.map { it.acid }.any { mine ->
+            var own = 0; var missing = 0
+            for (i in 0 until maxOf(mine.length, wanted.length)) {
+                val m = mine.steps.getOrNull(i)?.takeIf { i < mine.length && it.gate }
+                val w = wanted.steps.getOrNull(i)?.takeIf { i < wanted.length && it.gate }
+                if (m == null) { if (w != null) missing++ }
+                else if (w == null || TutoTarget.acidPitch(mine.root, m) != TutoTarget.acidPitch(wanted.root, w)) own++
+            }
+            own > 0 && own + missing >= ANOTHER_LINE
+        }
+    }
+
+    private const val ANOTHER_LINE = 3
 
     /** The 303 line [mine] plays every step of [wanted] (its note, its accent, its slide) and its silences, as long or longer. */
     internal fun acidMatches(mine: AcidPattern, wanted: AcidPattern): Boolean {

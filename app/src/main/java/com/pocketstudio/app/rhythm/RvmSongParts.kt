@@ -10,6 +10,7 @@ import com.pocketstudio.model.copySceneTo
 import com.pocketstudio.model.duplicateSongPart
 import com.pocketstudio.model.firstEmptyScene
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.sceneTitle
 import com.pocketstudio.model.insertSongPart
 import com.pocketstudio.model.moveSongPart
 import com.pocketstudio.model.removeSongPart
@@ -150,7 +151,18 @@ internal fun RhythmViewModel.removeSongPartBody(index: Int) {
     if (index !in before.indices) return
     if (heldByVoiceTake()) return
     val following = songPlaying()
-    session.edit { it.removeSongPart(index) }
+    val title = project.value.sceneTitle(before[index].scene)
+    // V1-108: the part shown is taken out: the one that takes its place shows (the one before it at the song's end).
+    // What plays decides what shows: only stopped, or when the screens stay on a part while the song plays.
+    val stopped = !_transport.value.playing
+    val next = before.filterIndexed { k, _ -> k != index }.let { left -> left.getOrNull(index) ?: left.lastOrNull() }?.scene
+        ?.takeIf { before[index].scene == project.value.scene && it != project.value.scene && (stopped || (following && !_followSong.value)) }
+    session.edit { p -> p.removeSongPart(index).let { if (next != null) it.switchScene(next) else it } }
+    if (next != null && stopped) {
+        _sessionUi.value = SessionUi()
+        syncEngine()
+    }
+    if (!_take.value.running) saidDone(tr("Partie retirée : %s", title))
     // R56: the part chosen for « Exporter » keeps being the same part (the whole song when it is the one removed).
     followExportPart(before) { k -> when { k == index -> null; k > index -> k - 1; else -> k } }
     // Report 0.22.1-6: a part gone with no trace of why. Every removal is written.

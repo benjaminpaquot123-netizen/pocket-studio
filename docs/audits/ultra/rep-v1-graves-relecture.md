@@ -1,6 +1,6 @@
 # Relecture neuve du lot REP-V1-GRAVES
 
-relu : eaed022c5fd88f64746359eef5b476e8c2c4e344
+relu : 2a62c4572adf1150922a98fe21a728318cff6fd9
 
 Relecteur neuf (sous-agent, lecture seule, aucun test lancé par lui), sur tout le lot depuis `0b6cea0e`, priorité à V1-004. Ses trouvailles sont recopiées par l'équipe, sans changer leur gravité ni le verdict. La relecture de `15d209e1` gardait un grave (V1-004) : corrigé en `db28304` et `eaed022c`, relu ici.
 
@@ -24,5 +24,19 @@ Mineurs de la relecture précédente, non repris par celle-ci et toujours ouvert
 ## Pas pu vérifier
 
 Les résultats de tests annoncés, le code interne de Material 3, le chemin audio et vidéo de l'export jusqu'au bout, le téléphone.
+
+## Mise à jour du 2026-12-23 : ce qui a bougé depuis `eaed022c`
+
+Autre relecteur neuf, par lecture ; aucun test lancé. Deux commits (`e2264b4d`, `2a62c457`), qui ne changent que le rapport et cette relecture : aucun fichier de code ni de test n'a bougé. Les constats ci-dessus restent valables tels quels.
+
+Vérifié dans le rapport, contre le code et les tests de la branche :
+
+- V1-004 : `scenesInUse` compte bien les passages Remix et `syncScenes` rend sa brique à un passage qui n'en a plus. Le « Reste » (brique sans nom, « Toute la chanson ici », puis notes vidées : rangée) est exact ; c'est le point 6 ci-dessus.
+- Test remplacé : l'ancien n'existe plus, les deux tests qui le remplacent disent ce que le rapport annonce ; l'accord du chef est noté dans `EN-COURS.md` (23:15Z).
+- Les 14 lignes « chemin: » et tous les tests du tableau existent, avec @Test et sans @Ignore. `rapport-zone.py` accepte le rapport, avec et sans `--corrections`.
+- « fichiers: » : les 11 fichiers hors `docs/` des commits propres au lot y sont, `Scenes.kt` compris, et rien de trop. Les fichiers de REP-MORCEAU, venus par la fusion du relais, n'y sont pas, à raison.
+- Nombres recoupés : 1655 puis 1662 tests du modèle (7 @Test ajoutés entre les deux) ; 8 tests dans `RepV1WholeSongCellTest` ; 14 classes dans la garde ; un seul fichier de test changé entre `db28304` et `eaed022c`.
+
+Aucun constat neuf. Pas vérifié : les résultats de tests annoncés, repris de l'équipe.
 
 Verdict : 0 bloquant, 0 grave

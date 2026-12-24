@@ -20,6 +20,7 @@ import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.firstTrackDeleted
 import com.pocketstudio.model.i18n.tr
+import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneSteps
 import com.pocketstudio.model.songBars
@@ -199,12 +200,12 @@ object GuideAnalyzer {
     }
 
     private fun header(p: Project, facts: GuideFacts, applicable: List<GuideCardStatus>, next: GuideCardStatus?, simple: Boolean): String {
-        val tracks = facts.tracks.count { !it.key.startsWith("pad:") }
-        if (next == null) return tr("%1\$s · %2\$s · %3\$d pistes · tout est fait", p.name, duration(p), tracks)
+        val tracks = trCount(facts.tracks.count { !it.key.startsWith("pad:") }, "1 piste", "%d pistes")
+        if (next == null) return tr("%1\$s · %2\$s · %3\$s · tout est fait", p.name, duration(p), tracks)
         // Audit final: the step is the number of cards decided plus one (as the panel's « Étape » and its %), not the card's place in the plan.
         val index = if (applicable.none { it.card.id == next.card.id }) -1 else applicable.count { it.settled }
-        return if (index < 0) tr("%1\$s · %2\$s · %3\$d pistes · à corriger : %4\$s", p.name, duration(p), tracks, next.card.titleFor(simple))
-        else tr("%1\$s · %2\$s · %3\$d pistes · étape %4\$d/%5\$d : %6\$s", p.name, duration(p), tracks, index + 1, applicable.size, next.card.titleFor(simple))
+        return if (index < 0) tr("%1\$s · %2\$s · %3\$s · à corriger : %4\$s", p.name, duration(p), tracks, next.card.titleFor(simple))
+        else tr("%1\$s · %2\$s · %3\$s · étape %4\$d/%5\$d : %6\$s", p.name, duration(p), tracks, index + 1, applicable.size, next.card.titleFor(simple))
     }
 
     /** The three lines that welcome every reopening (§3.6). */
@@ -618,14 +619,35 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
             val fails = MelodyRules.failures(report, rules).map { it.substringBefore(' ') }.distinct()
             fact(
                 "melody.$role", if (fails.isEmpty()) GuideSeverity.INFO else GuideSeverity.WARN,
-                if (fails.isEmpty()) tr("%s : la ligne passe les 20 règles de mélodie.", com.pocketstudio.model.DefaultNames.shown(t.name))
-                else tr("%1\$s : %2\$d règle(s) de mélodie sur 20 à revoir (%3\$s).", com.pocketstudio.model.DefaultNames.shown(t.name), fails.size, fails.joinToString(", ")),
+                lineAdvice(com.pocketstudio.model.DefaultNames.shown(t.name), fails),
                 listOf(t.key), listOf(report.motifOccurrences.toFloat(), report.identicalShare, report.density, report.ambitus.toFloat()), fails,
             )
         }
     }
 
     companion object {
+        /** V1-152: a line of notes in plain words: what is fine, then the one thing to do first ([fails]: [MelodyRules.failures]' codes, kept in the fact's words). */
+        internal fun lineAdvice(name: String, fails: List<String>): String {
+            if (fails.isEmpty()) return tr("%s : rien à changer. Les notes laissent des silences et vont bien avec les accords.", name)
+            val fine = when {
+                "M9" !in fails && "M10" !in fails -> tr("Les notes vont bien avec les accords.")
+                "M4" !in fails -> tr("Il y a de la place entre les notes.")
+                else -> tr("L'idée est là.")
+            }
+            val toDo = when {
+                "M9" in fails -> tr("À faire : mets plus de notes de l'accord, surtout sur le premier temps de chaque mesure.")
+                "M10" in fails -> tr("À faire : réécoute avec les accords et change les notes qui te gênent.")
+                "M4" in fails -> tr("À faire : enlève une ou deux notes, pour laisser un silence.")
+                "M3" in fails -> tr("À faire : change quelques notes d'une mesure à l'autre, elles se répètent trop.")
+                "M11" in fails -> tr("À faire : change la hauteur d'une ou deux notes.")
+                "M12" in fails -> tr("À faire : mets certaines notes plus fort et d'autres plus doucement.")
+                "M14" in fails -> tr("À faire : allonge une note et raccourcis-en une autre.")
+                "M1" in fails -> tr("À faire : fais une ligne de 8 mesures.")
+                else -> tr("À faire : réécoute tout et change ce qui te plaît le moins.")
+            }
+            return tr("%1\$s : %2\$s %3\$s", name, fine, toDo)
+        }
+
         /** Drop − Break at least this (LU). */
         const val CONTRAST_DB = 4f
         /** Under this a lane does not move. */

@@ -304,4 +304,41 @@ class C18t29ModeleTest {
             assertTrue("$style: an empty one", p.drums.lanes[pad].hits.isEmpty())
         }
     }
+
+    // Every style: a step passed over, the later ones laid as dotted, then back to it. No line laid is written over nor crossed out.
+    @Test
+    fun revenirAUneEtapePasseeNEcrasePasLesSuivantes() {
+        val wrong = ArrayList<String>()
+        for (style in TutoCourse.STYLES) for (level in TutoLevel.entries) {
+            val target = TutoTarget.of(style)!!
+            val lanes = TutoCourse.of(style)!!.chaptersFor(level).flatMap { it.steps }.filter { it.check.startsWith("lane:") && TutoChecks.partOf(it) == null }
+                .distinctBy { TutoChecks.argOf(it.check) }
+            val loop = maxOf(32, lanes.maxOf { target.line(TutoChecks.argOf(it.check))!!.pattern.length })
+            for (passed in lanes) for (onNamed in listOf(false, true)) {
+                var p = target.blank().let { it.copy(drums = it.drums.copy(steps = loop)) }
+                val laid = ArrayList<TutoStep>()
+                for (s in lanes) if (s !== passed) {
+                    val named = target.line(TutoChecks.argOf(s.check))!!.voice?.takeIf { onNamed && it in TutoChecks.padSets(TutoChecks.argOf(s.check), target, target.line(TutoChecks.argOf(s.check))!!).last() && p.drums.lanes[it].hits.isEmpty() }
+                    p = if (named != null) on(p, named, loop, hitsFor(s, target, loop)) else TutoChecks.show(s, p, target)!!
+                    if (TutoChecks.done(s, p, target)) laid += s
+                }
+                if (style == "afro_house" && onNamed && passed.id == "perc_do") assertTrue(laid.any { it.id == "wood_do" })
+                val after = TutoChecks.show(passed, p, target)!!
+                for (e in laid) if (!TutoChecks.done(e, after, target)) wrong += "$style/$level named=$onNamed: ${e.id} undone going back to ${passed.id}"
+            }
+        }
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    // The wood on its spare pad with a hit too many: it is crossed out there, the dots do not leave for another pad.
+    @Test
+    fun unCoupEnTropSurLePadDeSecoursEstBarre() {
+        val target = TutoTarget.of("afro_house")!!
+        val wood = step("afro_house", "wood_do")
+        val p = on(on(target.blank(), 10, 32, hitsFor(step("afro_house", "perc_do"), target, 32)), 13, 32, hitsFor(step("afro_house", "hat_do"), target, 32))
+        val pad = TutoChecks.padOf(wood, p, target)!!
+        val q = on(p, pad, 32, hitsFor(wood, target, 32) + (1 to Hit()))
+        assertEquals(pad, TutoChecks.padOf(wood, q, target))
+        assertEquals(setOf(1), TutoChecks.toErase(wood, q, target)?.get(pad))
+    }
 }

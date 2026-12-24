@@ -5,6 +5,7 @@ import android.net.Uri
 import com.pocketstudio.app.audio.AudioDecoder
 import com.pocketstudio.app.report.AppLog
 import com.pocketstudio.app.rhythm.RhythmViewModel.UserMessage
+import com.pocketstudio.model.Hit
 import com.pocketstudio.model.i18n.tr
 
 // Import and record a pad sound. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
@@ -58,7 +59,10 @@ internal fun RhythmViewModel.clearPadBody() {
     session.edit { p ->
         val lanes = p.drums.lanes.toMutableList()
         lanes[lane] = lanes[lane].copy(hits = emptyMap())
-        p.copy(drums = p.drums.copy(lanes = lanes))
+        // What a time signature tried left out of this pad goes too, or the old signature would bring it back (C18T-87, point 6).
+        fun List<Map<Int, Hit>>.emptied() = mapIndexed { i, hits -> if (i == lane) emptyMap() else hits }
+        val metre = p.drums.metreBefore?.let { it.copy(under = it.under.emptied(), over = it.over.emptied()) }
+        p.copy(drums = p.drums.copy(lanes = lanes, metreBefore = metre))
     }
     pushLane(lane)
 }

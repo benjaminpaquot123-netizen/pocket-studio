@@ -56,7 +56,10 @@ class C18t87ConseilTest {
         override fun post(target: Long, type: Int, value: Float, a: Int, b: Int) = Unit
         override fun scheduleFrom(target: Long, frame: Long) = Unit
         override fun install(target: Long, kind: CommandSink.Install, index: Int, sample: Long) = Unit
-        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long = next++
+        /** The how-manieth sound made from now on is refused (0 = none). */
+        @Volatile var refuse = 0
+        @Synchronized override fun sampleCreate(data: FloatArray, channels: Int, sampleRate: Int): Long =
+            if (refuse > 0 && --refuse == 0) 0L else next++
         override fun sampleFrames(handle: Long): Long = 4800L
         override fun sampleRelease(handle: Long) = Unit
         @Synchronized override fun exportCreate(): Long = next++
@@ -215,5 +218,15 @@ class C18t87ConseilTest {
         val said = import(vm, 2)
         assertFalse("said: $said", said.contains("illisible"))
         assertTrue("said: $said", said.contains("manque peut-être de la place"))
+    }
+
+    /** The engine refuses one sound of three: the two others are on the pads, and the one left out is said. */
+    @Test
+    fun aSoundTheEngineRefusesDoesNotLoseThePack() {
+        val vm = open()
+        (NativeEngine.sink as Sink).refuse = 2
+        val said = import(vm, 3)
+        assertEquals("said: $said", 2, vm.project.value.drums.lanes.count { it.sample != null })
+        assertTrue("said: $said", said.contains("1 fichier(s) illisible(s)"))
     }
 }

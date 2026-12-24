@@ -463,7 +463,13 @@ class TutoController(
         _ui.value = u.copy(open = !u.open, made = u.saidOnStep)
     }
 
-    fun goTo(chapter: Int, step: Int = 0) {
+    /** C18T-56, C18-tuto-08: folded by the app to show a screen: not the user's own fold ([toggleOpen]), the next step opens again. */
+    fun foldForScreen() {
+        _ui.value = _ui.value?.takeIf { it.open }?.let { it.copy(open = false, made = it.saidOnStep) } ?: return
+    }
+
+    /** The step [step] of [chapter]; null (« Chapitres », C18T-56, V1-022): the first one still to do, all done: the first. */
+    fun goTo(chapter: Int, step: Int? = null) {
         val u = _ui.value ?: return
         val c = u.chapters.getOrNull(chapter) ?: return
         val s = c.steps.getOrNull(step) ?: return

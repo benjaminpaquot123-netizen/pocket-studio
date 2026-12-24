@@ -2877,7 +2877,7 @@ fun AppRoot() {
         val u = tuto.ui.value
         // Only a step « Je le fais » does (its control on a screen): a step to hear or to read stays as it was.
         if (tutoTabTouched > 0 && u != null && u.open && !u.atEnd && !u.finished && u.demo == null && !u.bravo && u.need == null &&
-            u.current.spot.isNotEmpty() && u.current.id !in u.progress.done) tuto.toggleOpen()
+            u.current.spot.isNotEmpty() && u.current.id !in u.progress.done) tuto.foldForScreen()
     }
     // n° 19: a tuto or a control pointed at by the Guide: every card open, the target never folded away.
     androidx.compose.runtime.SideEffect { com.pocketstudio.ui.FoldOverride.openAll = tutoUi != null || guideSpot != null }

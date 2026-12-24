@@ -4,6 +4,23 @@
 
 namespace ps {
 
+namespace {
+// The softest volume a clip glides to: a volume pulled to nothing ends there, then is exactly zero.
+constexpr float kSoftest = 1e-7f;
+
+// A pass on its way out: it fades over `declick`; one still waiting for its frame (the clip shifted
+// later) never made a sound, it is forgotten (it would start after a stop).
+template <typename Voice>
+void letGo(Voice& v, int declick) {
+    if (!v.sample) return;
+    if (v.due > 0) {
+        v = Voice{};
+    } else if (v.fade == 0) {
+        v.fade = declick;
+    }
+}
+}  // namespace
+
 AudioTracks::~AudioTracks() {
     for (auto& t : tracks_) {
         if (t.sample && t.sample->release()) delete t.sample;
@@ -24,6 +41,7 @@ void AudioTracks::releaseHeld(Track& t) {
 }
 
 void AudioTracks::fadeAway(Track& t) {
+    letGo(t.voice, declick_);
     if (!t.voice.sample) return;
     Voice* to = &t.tails[0];
     for (Voice& v : t.tails) {
@@ -34,7 +52,6 @@ void AudioTracks::fadeAway(Track& t) {
         if (to->sample && v.fade < to->fade) to = &v;
     }
     *to = t.voice;
-    if (to->fade == 0) to->fade = declick_;
     t.voice = Voice{};
 }
 
@@ -93,7 +110,19 @@ void AudioTracks::setParam(int track, int param, float value) {
             break;
         }
         case LoopSteps: t.loopSteps = std::clamp(static_cast<int>(std::lround(value)), 0, 4096); break;
-        case Gain: t.gain = std::clamp(value, 0.0f, 4.0f); break;
+        case Gain: {
+            const float gain = std::clamp(value, 0.0f, 4.0f);
+            if (!t.voice.sample && !t.tails[0].sample && !t.tails[1].sample) {
+                t.gain = gain;
+                break;
+            }
+            // Turned while it sounds: the level takes up the difference, and render() brings it
+            // back to its place (a jump of the volume clicked).
+            const float next = std::max(gain, kSoftest);
+            t.level *= t.gain / next;
+            t.gain = next;
+            break;
+        }
         case FadeIn: t.fadeIn = std::clamp(static_cast<int>(value), 0, 48000 * 10); break;
         case FadeOut: t.fadeOut = std::clamp(static_cast<int>(value), 0, 48000 * 10); break;
         case Song: {
@@ -103,7 +132,7 @@ void AudioTracks::setParam(int track, int param, float value) {
             t.resync = true;
             t.level = t.on ? 1.0f : 0.0f;
             // What played in the other mode fades: the clip starts again from its new anchor.
-            if (t.voice.sample && t.voice.fade == 0) t.voice.fade = declick_;
+            letGo(t.voice, declick_);
             break;
         }
         case Offset: {
@@ -122,15 +151,40 @@ void AudioTracks::setOn(int track, bool on) {
     t.on = on;
     // A song clip keeps its place: it only goes quiet (render() ramps its level).
     if (t.song) return;
-    if (!on && t.voice.sample && t.voice.fade == 0) t.voice.fade = declick_;
+    if (!on) letGo(t.voice, declick_);
 }
 
 void AudioTracks::songJump() {
     for (auto& t : tracks_) {
         if (!t.song) continue;
         t.resync = true;
-        if (t.voice.sample && t.voice.fade == 0) t.voice.fade = declick_;
+        letGo(t.voice, declick_);
     }
+}
+
+// Whether `s` is as good as silent at frame `at`: for about a millisecond, under -60 dB or, the room's
+// noise, 30 dB under an attack that the declick would soften; or for less, up to an attack that leaps
+// out of it (a slow wave crossing zero is no silence). A start there makes no click that is heard.
+// Bounded: the audio thread calls it.
+bool AudioTracks::quietFrom(const Sample& s, int64_t at) const {
+    const auto peak = [&](int frames) {
+        const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, frames));
+        float p = 0.0f;
+        for (int64_t i = at * s.channels(); i < end * s.channels(); ++i) p = std::max(p, std::fabs(s.data()[i]));
+        return p;
+    };
+    const float loudest = peak(declick_);
+    const float quiet = std::max(0.001f, 0.03f * loudest);
+    const int ch = s.channels();
+    const int64_t end = std::min<int64_t>(s.frames(), at + std::max(1, declick_ / 5));
+    for (int64_t f = at; f < end; ++f) {
+        for (int c = 0; c < ch; ++c) {
+            const float x = s.data()[f * ch + c];
+            if (std::fabs(x) < quiet) continue;
+            return f > at && std::fabs(x - s.data()[(f - 1) * ch + c]) > 0.05f * loudest;
+        }
+    }
+    return true;
 }
 
 // The clip `pos` frames past its step (before the offset) starts sounding `offset` frames into the block.
@@ -138,7 +192,12 @@ void AudioTracks::startVoice(Track& t, int offset, int64_t pos, double zero) {
     // The previous pass, if still sounding, fades out under the new one.
     fadeAway(t);
     const int64_t at = pos - t.offset;  // a later clip (offset > 0) is that much behind
-    t.voice = at >= 0 ? Voice{t.sample, at, offset, 0, 0, zero} : Voice{t.sample, 0, offset - at, 0, 0, zero};
+    // Picked up in its middle (the song started from there, or the clip moved earlier: C18T-N1), it
+    // rises over the declick: its first sample is anywhere on the wave. From its own start, or from
+    // the silence before its first sound (a take moved to make up for the latency), it keeps its
+    // attack whole.
+    const int rise = at > 0 && !quietFrom(*t.sample, at) ? declick_ : 0;
+    t.voice = at >= 0 ? Voice{t.sample, at, offset, 0, rise, zero} : Voice{t.sample, 0, offset - at, 0, 0, zero};
 }
 
 void AudioTracks::onStep(int offset, const std::array<int, kTracks>& locals, int songStep, double samplesPerStep, double swing, int songOrigin,
@@ -175,7 +234,7 @@ void AudioTracks::onStep(int offset, const std::array<int, kTracks>& locals, int
 void AudioTracks::stop() {
     for (auto& t : tracks_) {
         // The passes already fading go on to their end: cut, the one that just started over clicked.
-        if (t.voice.sample && t.voice.fade == 0) t.voice.fade = declick_;
+        letGo(t.voice, declick_);
         t.resync = true;
     }
 }
@@ -219,13 +278,19 @@ void AudioTracks::render(float* const* lefts, float* const* rights, int numFrame
         const float target = !t.song || t.on ? 1.0f : 0.0f;
         if (!t.voice.sample && !t.tails[0].sample && !t.tails[1].sample) {
             t.level = target;
+            if (t.gain <= kSoftest) t.gain = 0.0f;
             continue;
         }
         const float ramp = 1.0f / static_cast<float>(declick_);
         float* L = lefts[k];
         float* R = rights[k];
         for (int i = 0; i < numFrames; ++i) {
-            if (t.level != target) t.level = t.level < target ? std::min(target, t.level + ramp) : std::max(target, t.level - ramp);
+            if (t.level != target) {
+                // Over the declick; a volume turned down (the level then well over its place) comes
+                // down by a share of what is left, never by less than the ramp.
+                const float step = std::max(1.0f, std::fabs(target - t.level)) * ramp;
+                t.level = t.level < target ? std::min(target, t.level + step) : std::max(target, t.level - step);
+            }
             float l = 0.0f, r = 0.0f;
             play(t, t.voice, l, r);
             play(t, t.tails[0], l, r);

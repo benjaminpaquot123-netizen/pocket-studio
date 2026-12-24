@@ -1,0 +1,7 @@
+Écran 90 (616x1371)
+texte « Changer le son » @ 182,267
+texte « Renommer » @ 182,339
+texte « Couleur » @ 182,411
+texte « Dupliquer » @ 182,483
+texte « Vider dans la partie A » @ 182,555
+texte « Supprimer (Annuler possible) » @ 182,627

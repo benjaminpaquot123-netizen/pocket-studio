@@ -1,0 +1,13 @@
+Écran 50 (900x1509)
+dessin @ 450,754
+dessin @ 450,841
+texte « Lead » @ 402,913
+texte « Close » @ 828,913
+texte « Volume » @ 436,982
+texte « +3 » @ 862,982
+curseur [état « +3 », à 95 %, poignée @ 828,1051] @ 450,1051
+bouton ▶ « Hear alone » @ 125,1143
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 274,1142
+icône (barres de son) «   Change the sound » @ 450,1234
+icône (crayon) «   Rename » @ 450,1321
+icône (poubelle) «   Delete the track (can be undone) » @ 450,1437

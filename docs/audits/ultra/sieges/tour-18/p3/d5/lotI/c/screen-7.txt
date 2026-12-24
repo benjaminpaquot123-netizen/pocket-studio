@@ -1,0 +1,16 @@
+Écran 7 (540x1170)
+texte « 帮我做一首 » @ 106,37
+icône ✕ @ 498,51
+texte « 第 1 步：选一个风格 » @ 110,76
+bouton « 更换 » @ 300,126
+texte « 这首歌将使用专业模式。 » @ 130,126
+texte « 选一个风格：我先准备好鼓，再准备歌曲的各个段落。之后什么都能改。 点卡片看介绍，点 ▶ 试听。 » @ 270,201
+bouton (éclair) « Techno 10 种风格 » ⌃ [état « 已打开 »] @ 270,292
+bouton ✓ « Techno 132 BPM 柏林俱乐部的 techno：每拍一下的重底鼓、在打击之间滚动的贝斯、催眠般的循环。 参考： Amelie Lens – Hypnotized (2019) » @ 270,423
+icône ▶ @ 57,391
+bouton « 底特律 techno Techno · 126 BPM 最早的 techno，诞生于底特律：忧郁又 Funky 的弦乐，配上滚动的鼓机。 参考： • Rhythim Is Rhythim – Strings of Life (1987) • Jeff Mills – The Bells (1996) • DJ Rolando – Knights of the Jaguar (1999) • Model 500 – No UFO's (1985) • Galaxy 2 Galaxy – Hi-Tech Jazz (1993) » ✓ @ 270,752
+icône ▶ @ 57,558
+bouton ▶ «  创建并试听 » @ 298,673
+bouton « 选这个风格并继续 » @ 298,757
+bouton ✓ « Acid techno Techno · 138 BPM Acid techno：一条吱吱叫、扭曲的线条（Roland 著名的 TB-303）在重击的 909 底鼓上循环。 参考： Josh Wink – Higher State of Consciousness (1995) » @ 270,1081
+icône ▶ @ 57,1049

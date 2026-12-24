@@ -1,0 +1,10 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+simple_mix/tab_simple_Mix
+dialogue:play_from_menu
+dialogue:« The simple Mix »
+dialogue:« Loop the part »
+dialogue:simple_track_sheet
+help_labels

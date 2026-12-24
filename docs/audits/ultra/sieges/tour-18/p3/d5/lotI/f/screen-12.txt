@@ -1,0 +1,46 @@
+Écran 12 (588x1278)
+icône ← @ 546,42
+bouton ■ @ 474,42
+texte « 0:18 / 3:30 » @ 364,24
+texte « المازورة 8.2 / 84 » @ 354,56
+icône ↶ [désactivé] @ 186,42
+icône ↷ [désactivé] @ 114,42
+icône (quatre coins rentrés) @ 42,42
+bouton » « تتبّع » [sélectionné] @ 533,123
+bouton (flèches en boucle) « تكرار » @ 425,123
+icône (courbe) [sélectionné] @ 330,123
+icône ⇕ @ 252,123
+icône (? dans un rond) @ 174,123
+dessin @ 381,202
+texte « الأجزاء » @ 42,185
+texte « المازورات » @ 50,225
+dessin « الخط الزمني: 22 مقطعًا · 9 أجزاء مختلفة، 7 مسارات » [coupé] @ 381,730
+texte « الطبول » @ 54,267
+bouton (casque) [état « متوقف »] @ 125,310
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,310
+texte « أورغ » @ 45,351
+bouton (casque) [état « متوقف »] @ 125,394
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,394
+bouton « فلتر Cutoff » (courbe) @ 87,456
+bouton « Cutoff » (courbe) @ 87,546
+texte « اللحن » @ 48,615
+bouton (casque) [état « متوقف »] @ 125,658
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,658
+bouton « إرسال صدى المكان » (courbe) @ 87,720
+bouton « Cutoff » (courbe) @ 87,810
+texte « لحن مضاد » @ 67,879
+bouton (casque) [état « متوقف »] @ 125,922
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,922
+bouton « المستوى » (courbe) @ 87,984
+bouton « Cutoff » (courbe) @ 87,1074
+texte « مضاعفة » @ 59,1143
+bouton (casque) [état « متوقف »] @ 125,1186
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,1186
+texte « نسيج » [coupé] @ 48,1210
+icône (loupe +) @ 534,1017
+icône (loupe −) @ 534,1089
+icône (flèches vers les coins) [sélectionné] @ 534,1161
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

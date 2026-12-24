@@ -1,0 +1,36 @@
+Écran 101 (616x1371)
+dessin @ 308,36
+texte « Lead » @ 262,108
+texte « Fermer » @ 537,108
+bouton « Muet » @ 74,189
+bouton « Solo » @ 185,189
+texte « Volume » @ 267,258
+texte « +0,0 dB » @ 551,258
+curseur [état « +0,0 dB », à 80 %, poignée @ 474,327] @ 308,327
+texte « Place » @ 55,400
+bouton « ? » @ 107,399
+texte « Centre » @ 558,399
+curseur [état « Centre », à 50 %, poignée @ 308,472] @ 308,472
+bouton (barres de son) «  Ce qui joue » @ 163,559
+bouton (courbe) «  Courbes » @ 453,559
+texte « Effets » @ 53,625
+texte « Effets en place : 0 sur 8 » @ 144,670
+texte « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » @ 308,718
+bouton ✕ «   Fermer la liste des effets » @ 308,787
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 302,842
+texte « Distorsion & couleur » @ 129,880
+bouton + « Égaliseur » @ 109,940
+bouton + « Saturation » @ 293,940
+bouton + « Bitcrusher » @ 482,940
+bouton + « EQ paramétrique » @ 146,1015
+bouton + « Vieux vinyle » @ 377,1015
+bouton + « Talkie-walkie » @ 130,1090
+bouton + « Distorsion » @ 335,1090
+bouton + « Basse audible » @ 132,1165
+texte « Filtres & mouvement » @ 129,1225
+bouton + « Chorus » @ 98,1285
+bouton + « Filtre » @ 243,1285
+bouton + « Flanger » @ 390,1285
+bouton + « Phaser » [coupé] @ 96,1353
+bouton + « Trémolo » [coupé] @ 257,1353
+bouton + « Wah-wah » [coupé] @ 431,1353

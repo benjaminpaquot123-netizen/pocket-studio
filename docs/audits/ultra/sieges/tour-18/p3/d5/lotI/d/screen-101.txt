@@ -1,0 +1,4 @@
+Écran 101 (540x1170)
+texte « Morceau utilisé » @ 169,444
+texte « « Ma chanson préférée » joue dans « Remix », « Ma chanson préférée », « Synthwave », « Remix 2 ». Retire-le d'abord de ce morceau (« Retirer du morceau ») pour pouvoir le supprimer. » @ 270,567
+texte « OK » @ 460,714

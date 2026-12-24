@@ -1,0 +1,62 @@
+Écran 27 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+bouton « Do 1 » [coupé] @ 73,324
+bouton « Ré 2 » [coupé] @ 141,324
+bouton « Mi 3 » [coupé] @ 208,324
+bouton « Fa 4 » [coupé] @ 275,324
+bouton « Sol 5 » [coupé] @ 342,324
+bouton « La 6 » [coupé] @ 409,324
+bouton « Si 7 » [coupé] @ 476,324
+bouton « Do 8 » [coupé] @ 543,324
+bouton « Accords » @ 109,397
+bouton « Pads d'accords » @ 290,397
+bouton « 2 octaves » @ 116,481
+bouton « 1 octave » @ 265,481
+bouton « Gamme » [sélectionné] @ 404,481
+texte « Tonique » @ 79,542
+bouton « Do » @ 81,604
+bouton « Do♯ » @ 174,604
+bouton « Ré » @ 265,604
+bouton « Mi♭ » @ 353,604
+bouton « Mi » @ 440,604
+bouton « Fa » @ 523,604
+bouton « Fa♯ » @ 84,685
+bouton « Sol » @ 177,685
+bouton « La♭ » @ 268,685
+bouton « La » @ 355,685
+bouton « Si♭ » @ 439,685
+bouton « Si » @ 523,685
+texte « Gamme » @ 78,746
+bouton « Majeure » @ 108,808
+bouton « Mineure » @ 249,808
+bouton « Dorienne » @ 396,808
+bouton « Penta mineure » @ 140,889
+bouton « Penta majeure » @ 346,889
+bouton « Blues » @ 506,889
+bouton « Phrygienne » @ 125,970
+bouton « Mineure harmonique » @ 349,970
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône ↶ « Annuler » @ 74,1155
+image ↷ @ 184,1145
+bouton ■ « le morceau » @ 302,1155
+texte « 120 Tempo » @ 426,1155
+icône ⋮ « Plus » @ 542,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

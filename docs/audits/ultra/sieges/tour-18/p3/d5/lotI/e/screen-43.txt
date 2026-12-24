@@ -1,0 +1,68 @@
+Écran 43 (900x1509)
+icône (dossier ouvert) ✓ « Disco / funk Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ■ « this part » @ 855,42
+bouton « 116  Tempo » @ 83,114
+icône (flèches en boucle) « Drop looping bar 1/8 » ▾ @ 267,114
+bouton (flèches en boucle) « Loop » [allumé, état « on »] @ 752,114
+bouton « ? » @ 855,114
+bouton « ■ Stop » [sélectionné] @ 388,192
+bouton « ↺ Put all back to normal » @ 693,192
+texte « Mix » @ 48,193
+texte «  · Disco / funk » @ 147,193
+bouton « ? » @ 238,192
+bouton « ? » @ 513,192
+texte « Your turn: raise what should be heard, lower what gets in the way. Tap ▶ to hear a track on its own. » @ 453,282
+bouton « Drums ▸ » [état « closed »] @ 84,375
+curseur [état « Normal », à 80 %, poignée @ 84,469] @ 84,552
+texte « Normal » @ 84,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 55,767
+bouton ▶ @ 109,759
+bouton › « Show its sounds » [état « closed »] @ 84,853
+texte « Acid 303 » @ 216,375
+curseur [état « Normal », à 80 %, poignée @ 216,469] @ 216,552
+texte « Normal » @ 216,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 190,767
+bouton ▶ @ 241,759
+texte « Bass » @ 339,375
+curseur [état « Normal », à 80 %, poignée @ 339,469] @ 339,552
+texte « Normal » @ 339,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 313,767
+bouton ▶ @ 364,759
+texte « Stabs » @ 462,375
+curseur [état « −4 », à 63 %, poignée @ 462,514] @ 462,552
+texte « −4 » @ 462,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 436,767
+bouton ▶ @ 487,759
+texte « Lead » @ 585,375
+curseur [état « +3 », à 95 %, poignée @ 585,427] @ 585,552
+texte « +3 » @ 585,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 559,767
+bouton ▶ @ 610,759
+texte « Double » @ 708,375
+curseur [état « Normal », à 80 %, poignée @ 708,469] @ 708,552
+texte « Normal » @ 708,709
+bouton (haut-parleur barré) [état « off »] @ 682,768
+bouton ▶ @ 733,759
+texte « Texture » [coupé] @ 814,375
+curseur [coupé, état « Normal », à 80 %, poignée @ 808,469] @ 808,552
+texte « Normal » [coupé] @ 816,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 805,767
+bouton › @ 858,619
+texte « No tip for now: trust your ears. » @ 185,946
+bouton (boussole) « Guide  · Change a sound 26 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » @ 124,1293
+image ↷ @ 284,1283
+bouton ▶ « the song » @ 444,1293
+texte « 116 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » [sélectionné] @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

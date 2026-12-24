@@ -1,0 +1,20 @@
+Écran 27 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1 dari 11 · Lo-fi hip-hop » @ 169,69
+bouton « Ganti » @ 375,120
+texte « Lagu ini akan dalam mode Pro. » @ 164,120
+bouton ✓ « Drill Hip-hop · 142 BPM Sisi gelap trap, dari London sampai Paris: 808 yang meluncur, snare di luar ketukan, dan hi-hat yang melompat-lompat. Sebagai gambaran: Central Cee – Doja (2022) » [coupé] @ 308,245
+icône ▶ [coupé] @ 57,208
+bouton ✓ « Phonk Hip-hop · 130 BPM Suara video drift: melodi cowbell yang berulang, 808 terdistorsi yang menggeram, dan drum yang menghantam keras. Sebagai gambaran: Kordhell – Murder in My Mind (2022) » @ 308,395
+icône ▶ @ 57,365
+bouton ✓ « Boom bap Hip-hop · 92 BPM Rap old-school New York: loop piano jazz, kick bulat, snare yang meletup, dan groove yang bergoyang. Sebagai gambaran: Nekfeu – On verra (2015) » @ 308,557
+icône ▶ @ 57,527
+bouton ✓ « Grime Hip-hop · 140 BPM Rap elektronik London, cepat dan mentah: drum kering penuh celah, bass square yang menggeram, dan akor kecil yang dingin. Sebagai gambaran: Stormzy – Shut Up (2015) » @ 308,719
+icône ▶ @ 57,689
+bouton ✓ « Jersey club Hip-hop · 140 BPM Musik dansa dari New Jersey, bintang TikTok: lima kick yang memantul, potongan vokal kecil yang berulang, dan penuh energi. Sebagai gambaran: Lil Uzi Vert – Just Wanna Rock (2022) » @ 308,881
+icône ▶ @ 57,851
+bouton « Lo-fi hip-hop Hip-hop · 84 BPM Hip-hop lembut ala video “Lofi Girl”, cocok buat belajar: akor jazz di piano elektrik, drum yang lembut, dan kresek piringan hitam lama. Sebagai gambaran: • Nujabes – Aruarian Dance (2004) • Nujabes feat. Cise Starr & Akin – Feather (2005) • J Dilla – Don't Cry (2006) » @ 308,1169
+icône ▶ @ 57,1013
+bouton ▶ «  Buat dan dengarkan » @ 336,1154
+bouton « Pilih gaya ini dan lanjut » @ 336,1238

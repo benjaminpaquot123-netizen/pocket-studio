@@ -1,0 +1,35 @@
+Écran 31 (588x1278)
+dessin @ 294,36
+texte « إغلاق » @ 520,118
+texte « الجزء 18 · C · لازمة » @ 148,100
+texte « 6 مازورات » @ 66,145
+texte « تعود في عدة مواضع من المقطوعة (9). تعديل: » @ 202,196
+bouton « الكل (9) » (crayon) @ 432,271
+bouton « هذا فقط » (étincelles) @ 156,271
+bouton « فاصل بعده · 4 مازورات » ❚❚ @ 432,370
+bouton « حشوة في النهاية » (barres de son) @ 156,370
+bouton « تصاعد قبله · 4 مازورات » (courbe qui monte) @ 432,469
+bouton « فاصل بعده · 8 مازورات » ❚❚ @ 156,469
+bouton « ظهور تدريجي » (haut-parleur et ondes) @ 432,568
+bouton « تصاعد قبله · 8 مازورات » (courbe qui monte) @ 156,568
+bouton « إضافة نهاية » (drapeau) @ 432,667
+bouton « اختفاء تدريجي » (haut-parleur et une onde) @ 156,667
+texte « الطاقة: 3 » @ 62,742
+bouton « 3 · + طبول » [sélectionné] @ 368,811
+bouton « 2 · + باص » @ 220,811
+bouton « 1 · بادات » @ 84,811
+bouton « 4 · كل شيء » @ 98,892
+texte « الطول » @ 48,961
+champ « مازورات » contenu « 6 » @ 364,1043
+icône ✕ @ 411,1050
+texte « حسنًا » [désactivé] @ 499,1043
+texte « ×2 » @ 229,1043
+icône + @ 141,1043
+icône − @ 60,1043
+texte « جزء » @ 40,1125
+icône « تحريك للأسفل » ↓ @ 472,1194
+icône « تحريك للأعلى » ↑ @ 286,1194
+icône « إعادة تسمية » (crayon) @ 108,1194
+icône « حذف » (poubelle) [coupé] @ 351,1254
+icône « إدراج بعده » + [coupé] @ 212,1254
+icône « نسخ » (deux feuilles) [coupé] @ 77,1254

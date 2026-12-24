@@ -1,0 +1,524 @@
+#0 SIEGE lang=fr device=phone360 font=100 mode=simple theme=Night fresh=non gestes.max=140 lit=oui main=right amenee=remix
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=302.4 travail=non vide=non attente_s=0.0
+#0 AMENEE remix
+#0 AMENEE > touche 270 900 (welcome_remix)
+#0 AMENEE > touche 270 686 (mode_card_simple)
+#0 AMENEE prête (?)
+#1 ROUTE ? | MODE simple | EMPREINTE e31b0e74b5 | project=p-666bea8b no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 270 547
+#1 DOIGT remix_pick « Choisir une chanson »
+#2 ROUTE dialogue:remix_model_ask | MODE simple | EMPREINTE 8697325aab | project=p-666bea8b no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 270 720
+#2 DOIGT remix_model_ask_ok « Choisir la chanson, puis télécharger le  »
+#3 ROUTE remix_page | MODE simple | EMPREINTE 0af5e2d287 | project=p-666bea8b no tuto
+#3 SON Son : rien ne joue.
+#3 > attends 60
+#4 ROUTE ? | MODE simple | EMPREINTE 2512cc7950 | project=p-666bea8b no tuto
+#4 SON Son : rien ne joue.
+#4 > glisse 270 600 270 300
+#4 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=4 target="fold_Séparer une chanson « SÉPARER UNE CHANSON »" found=oui covered_by=- bounds=- why=hors-de-portee at=270,300 more="main d'une main, la droite, écran 540x1170"
+#5 ROUTE ? | MODE simple | EMPREINTE 65045bbcc7 | project=p-666bea8b no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 400 630 400 480
+#5 DOIGT rien (texte « Choisis des bouts de chaque piste et met »)
+#6 ROUTE ? | MODE simple | EMPREINTE 26cc2330bb | project=p-666bea8b no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 138 633
+#6 DOIGT listen_3a02635f77d71cd9a979f25b «  Écouter »
+#7 ROUTE ? | MODE simple | EMPREINTE e6e458b6f6 | project=p-666bea8b no tuto
+#7 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse, les autres sons et la voix (0:01 / 0:40) — la voix ne chante pas à cet instant.
+#7 > glisse 400 630 400 420
+#7 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:glisse n=7 target="rien" found=non covered_by=- bounds=- why=hors-de-portee at=400,420 more="main d'une main, la droite, écran 540x1170"
+#8 ROUTE ? | MODE simple | EMPREINTE edca15df86 | project=p-666bea8b no tuto
+#8 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse, les autres sons et la voix (0:02 / 0:40) — la voix ne chante pas à cet instant.
+#8 > glisse 420 640 420 480
+#8 DOIGT rien (texte « 0:02 / 0:40 »)
+#9 ROUTE ? | MODE simple | EMPREINTE 59910cbca8 | project=p-666bea8b no tuto
+#9 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse, les autres sons et la voix (0:04 / 0:40) — la voix chante en ce moment.
+#9 > touche 328 591
+#9 DOIGT stem_3a02635f77d71cd9a979f25b_other « Reste »
+#10 ROUTE ? | MODE simple | EMPREINTE 5681bf576c | project=p-666bea8b no tuto
+#10 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse et la voix (0:06 / 0:40) — la voix chante en ce moment.
+#10 > touche 134 483
+#10 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=10 target="listen_3a02635f77d71cd9a979f25b « Arrêter »" found=oui covered_by=- bounds=- why=hors-de-portee at=134,483 more="main d'une main, la droite, écran 540x1170"
+#11 ROUTE ? | MODE simple | EMPREINTE 2498beeb5c | project=p-666bea8b no tuto
+#11 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse et la voix (0:07 / 0:40) — la voix ne chante pas à cet instant.
+#11 > glisse 420 640 420 480
+#11 DOIGT rien
+#12 ROUTE ? | MODE simple | EMPREINTE 9c0f4c0179 | project=p-666bea8b no tuto
+#12 SON Son : le Remix fait écouter « Ma chanson préférée » : la batterie, la basse et la voix (0:09 / 0:40) — la voix chante en ce moment.
+#12 > touche 270 795
+#12 DOIGT cut_song_3a02635f77d71cd9a979f25b «  Découper ce que je veux »
+#13 ROUTE cut_screen | MODE simple | EMPREINTE 3abe5a4324 | project=p-666bea8b no tuto
+#13 SON Son : rien ne joue.
+#13 > touche 400 762
+#13 DOIGT cut_span_play « Écouter le bout »
+#14 ROUTE cut_screen | MODE simple | EMPREINTE 9c723e0e49 | project=p-666bea8b no tuto
+#14 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#14 > glisse 470 860 470 640
+#14 DOIGT rien
+#15 ROUTE cut_screen | MODE simple | EMPREINTE 5d63f0dca7 | project=p-666bea8b no tuto
+#15 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#15 > touche 270 900
+#15 DOIGT cut_to_track « Dans le morceau »
+#16 ROUTE cut_screen | MODE simple | EMPREINTE 09e1afdfa7 | project=p-666bea8b no tuto
+#16 SON Son : rien ne joue.
+#16 > touche 373 723
+#16 DOIGT cut_message_see « Voir »
+#17 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8d005bb5d1 | project=p-666bea8b no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 270 198
+#17 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=17 target="session_back_remix « Remix · Ma chanson préférée »" found=oui covered_by=- bounds=- why=hors-de-portee at=270,198 more="main d'une main, la droite, écran 540x1170"
+#18 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3c81f9b524 | project=p-666bea8b no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 424 792
+#18 DOIGT my_pieces « Mes bouts »
+#19 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE d23d4f5c25 | project=p-666bea8b no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « 7 bouts · 1 chanson » over the touchable « Changer le son de Batterie » (115 x 6 dp)
+#19 LAYOUT OVERLAP «  Ma chanson préférée » over the touchable « Changer le son de Batterie » (145 x 9 dp)
+#19 LAYOUT OVERLAP «  · 7 bouts » over the touchable « Changer le son de Batterie » (35 x 8 dp)
+#19 LAYOUT OVERLAP «  · 7 bouts » over the touchable « Écouter « Batterie » seul, en boucle Éco » (16 x 4 dp)
+#19 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Changer le son de Synthé » (55 x 27 dp)
+#19 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Ouvrir Voix 1 » (65 x 14 dp)
+#19 LAYOUT OVERLAP « Morceau » over the touchable « Ouvrir Voix 1 » (53 x 7 dp)
+#19 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Changer le son de Synthé » (18 x 27 dp)
+#19 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Écouter « Synthé » seul, en boucle Écout » (19 x 23 dp)
+#19 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Ouvrir Voix 1 » (34 x 14 dp)
+#19 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Écouter « Voix 1 » seul, en boucle Écout » (27 x 10 dp)
+#19 LAYOUT OVERLAP « Morceau » over the touchable « Ouvrir Voix 1 » (34 x 7 dp)
+#19 LAYOUT OVERLAP « Morceau » over the touchable « Écouter « Voix 1 » seul, en boucle Écout » (15 x 7 dp)
+#19 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Ouvrir Voix 1 » (204 x 27 dp)
+#19 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Écouter « Voix 1 » seul, en boucle Écout » (44 x 23 dp)
+#19 LAYOUT LABEL « my_pieces_scrim » touchable without text nor description
+#19 > touche 387 588
+#19 DOIGT workshop_tile_21c112759053 « Voix · Bout 1 »
+#20 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 25d95a82e2 | project=p-666bea8b no tuto
+#20 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#20 LAYOUT OVERLAP « Morceau » over the touchable « Ouvrir Voix 1 » (53 x 18 dp)
+#20 LAYOUT OVERLAP « Morceau » over the touchable « Ouvrir Voix 1 » (34 x 18 dp)
+#20 LAYOUT OVERLAP « Morceau » over the touchable « Écouter « Voix 1 » seul, en boucle Écout » (15 x 18 dp)
+#20 LAYOUT OVERLAP « Où mettre « Voix · Bout 1 » ? » over the touchable « Ouvrir Voix 1 » (169 x 7 dp)
+#20 LAYOUT CONTRAST « 3,0 s · Voix » 3.86:1 (needs 4.5:1, 13 sp)
+#20 LAYOUT CONTRAST « 3,0 s · Voix » 3.90:1 (needs 4.5:1, 13 sp)
+#20 > touche 110 768
+#20 DOIGT workshop_to_pads « Sur un pad »
+#21 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE c7e04c989b | project=p-666bea8b no tuto
+#21 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#21 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Ouvrir Voix 1 » (65 x 12 dp)
+#21 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Ouvrir Voix 1 » (34 x 12 dp)
+#21 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Écouter « Voix 1 » seul, en boucle Écout » (27 x 8 dp)
+#21 LAYOUT OVERLAP « Où mettre « Voix · Bout 1 » ? » over the touchable « Ouvrir Voix 1 » (169 x 20 dp)
+#21 LAYOUT OVERLAP « Sur un pad » floats over the touchable « Voix 1 Ouvrir la piste Ouvrir Voix 1 » (92 x 8 dp)
+#21 LAYOUT OVERLAP « Dans le morceau » floats over the touchable « Voix 1 Ouvrir la piste Ouvrir Voix 1 » (106 x 8 dp)
+#21 LAYOUT OVERLAP « Dans le Live » floats over the touchable « Écouter « Voix 1 » seul, en boucle Écout » (40 x 4 dp)
+#21 > glisse 420 810 420 600
+#21 COUVERT « Mes bouts » couvre « my_pieces_scrim »
+#21 REFUS doigt couvert : « Mes bouts » couvre « my_pieces_scrim »
+BENCH-FLAG where=gesture:glisse n=21 target="my_pieces_scrim" found=oui covered_by="Mes bouts" bounds=0,144,540,846 why=doigt-couvert at=420,810
+#22 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 89d25b7905 | project=p-666bea8b no tuto
+#22 SON Son : un bout de la chanson joue : la voix seule, 3,0 s.
+#22 > touche 334 840
+#22 DOIGT workshop_pad_2 « 3 »
+#23 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 6455de3eea | project=p-666bea8b no tuto
+#23 SON Son : une écoute a joué depuis l'écran d'avant (fini).
+#23 LAYOUT OVERLAP « « Voix · Phrase 1 » est sur le pad live 3. » over the touchable « Ouvrir Voix 1 » (204 x 20 dp)
+#23 LAYOUT OVERLAP « « Voix · Phrase 1 » est sur le pad live 3. » over the touchable « Écouter « Voix 1 » seul, en boucle Écout » (44 x 20 dp)
+#23 LAYOUT OVERLAP « Annuler » floats over the touchable « Voix 1 Ouvrir la piste Ouvrir Voix 1 » (75 x 8 dp)
+#23 LAYOUT OVERLAP « Aller aux pads » floats over the touchable « Voix 1 Ouvrir la piste Ouvrir Voix 1 » (123 x 8 dp)
+#23 > retour
+#23 RETOUR
+#24 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 8d005bb5d1 | project=p-666bea8b no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 479 954
+#24 DOIGT thumb_more « Plus de choix »
+#25 ROUTE plus | MODE simple | EMPREINTE 7bd12cb727 | project=p-666bea8b no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 270 702
+#25 DOIGT plus_remix « Remix »
+#26 ROUTE cut_screen | MODE simple | EMPREINTE ca52d2bbc5 | project=p-666bea8b no tuto
+#26 SON Son : rien ne joue.
+#26 > retour
+#26 RETOUR
+#27 ROUTE ? | MODE simple | EMPREINTE d70f9ddfe6 | project=p-666bea8b no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 420 640 420 480
+#27 DOIGT rien
+#28 ROUTE ? | MODE simple | EMPREINTE 21caccaaeb | project=p-666bea8b no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 270 621
+#28 DOIGT use_3a02635f77d71cd9a979f25b « Jouer avec mon morceau »
+#29 ROUTE dialogue:song_import | MODE simple | EMPREINTE 27d89bb54c | project=p-666bea8b no tuto
+#29 SON Son : rien ne joue.
+#29 LAYOUT CONTRAST « Ma chanson préférée est en La mineur. » 4.35:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Mes synthés et basses jouent en La mineur » 1.39:1 (needs 4.5:1, 14 sp)
+#29 LAYOUT CONTRAST « Parties » 1.49:1 (needs 3.0:1, 14 sp)
+#29 LAYOUT CONTRAST « Faire des briques avec ses parties » 1.64:1 (needs 4.5:1, 14 sp)
+#29 > touche 270 672
+#29 DOIGT import_voice « Juste la voix sur mon beat »
+#30 ROUTE dialogue:song_import | MODE simple | EMPREINTE a7c2b1680b | project=p-666bea8b no tuto
+#30 SON Son : rien ne joue.
+#30 > touche 349 984
+#30 DOIGT import_go « Mettre dans mon projet »
+#31 ROUTE ? | MODE simple | EMPREINTE bcac5001fa | project=p-666bea8b no tuto
+#31 SON Son : rien ne joue.
+#31 > touche 447 792
+#31 DOIGT notice_close « Compris »
+#32 ROUTE ? | MODE simple | EMPREINTE 09ecc169c1 | project=p-666bea8b no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 479 954
+#32 DOIGT thumb_more « Plus de choix »
+#33 ROUTE plus | MODE simple | EMPREINTE 421b1a31e7 | project=p-666bea8b no tuto
+#33 SON Son : rien ne joue.
+#33 > touche 110 702
+#33 DOIGT plus_projects « Mes projets »
+#34 ROUTE dialogue:projects | MODE simple | EMPREINTE 2d1dd55569 | project=p-666bea8b no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 400 460
+#34 DOIGT projects_my_exports « Mes fichiers »
+#35 ROUTE dialogue:my_exports | MODE simple | EMPREINTE b3e0609b5d | project=p-666bea8b no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 449 714
+#35 DOIGT my_exports_close « Fermer »
+#36 ROUTE dialogue:projects | MODE simple | EMPREINTE 2d1dd55569 | project=p-666bea8b no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 440 250
+#36 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=36 target="project_new « Nouveau morceau : style, démo ou vide »" found=oui covered_by=- bounds=- why=hors-de-portee at=440,250 more="main d'une main, la droite, écran 540x1170"
+#37 ROUTE dialogue:projects | MODE simple | EMPREINTE b2fd21fac4 | project=p-666bea8b no tuto
+#37 SON Son : rien ne joue.
+#37 > glisse 420 560 420 860
+#37 DOIGT dans:projects « Le premier rythme de l'appli, jamais tou »
+#38 ROUTE dialogue:projects | MODE simple | EMPREINTE 2d1dd55569 | project=p-666bea8b no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 486 671
+#38 DOIGT project_menu_p-666bea8b
+#39 ROUTE dialogue:project_opening_p-666bea8b | MODE simple | EMPREINTE ef8bba5183 | project=p-666bea8b no tuto
+#39 SON Son : rien ne joue.
+#39 > retour
+#39 RETOUR
+#40 ROUTE dialogue:projects | MODE simple | EMPREINTE 2d1dd55569 | project=p-666bea8b no tuto
+#40 SON Son : rien ne joue.
+#40 > retour
+#40 RETOUR
+#41 ROUTE launch | MODE simple | EMPREINTE ead2e190e4 | project=p-666bea8b no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 340 886
+#41 DOIGT launch_remix « Remix »
+#42 ROUTE dialogue:remix_home | MODE simple | EMPREINTE ce4eeaf54e | project=p-666bea8b no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 300 1119
+#42 DOIGT build_3a02635f77d71cd9a979f25b « Faire un morceau avec cette chanson »
+#43 ROUTE ? | MODE simple | EMPREINTE 416448644b | project=p-8867152d no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT CUT « Chanson : Ma chanson préférée » ellipsized (« … »)
+#43 > touche 405 526
+#43 DOIGT stem_mute_0 « Son de Batterie »
+#44 ROUTE ? | MODE simple | EMPREINTE 0349f28bfe | project=p-8867152d no tuto
+#44 SON Son : rien ne joue.
+#44 > touche 405 607
+#44 DOIGT stem_mute_1 « Son de Basse »
+#45 ROUTE ? | MODE simple | EMPREINTE 22f7547949 | project=p-8867152d no tuto
+#45 SON Son : rien ne joue.
+#45 > touche 264 944
+#45 DOIGT thumb_play « Jouer le morceau »
+#46 ROUTE ? | MODE simple | EMPREINTE cd4ea3209b | project=p-8867152d no tuto
+#46 SON Son : le morceau joue (partie « A ») ; avec la voix seule de « Ma chanson préférée » — la voix ne chante pas à cet instant.
+#46 > retour
+#46 RETOUR
+#47 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e833ac3099 | project=p-8867152d no tuto
+#47 SON Son : le morceau joue (partie « A ») ; avec la voix seule de « Ma chanson préférée » — la voix ne chante pas à cet instant.
+#47 > retour
+#47 RETOUR
+#48 ROUTE launch | MODE simple | EMPREINTE a1dde9906e | project=p-8867152d no tuto
+#48 SON Son : rien ne joue.
+#48 LAYOUT CONTRAST « Simple » 4.43:1 (needs 4.5:1, 13 sp)
+#48 > touche 400 440
+#48 DOIGT launch_continue « Continuer »
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE e8189626e4 | project=p-8867152d no tuto
+#49 SON Son : rien ne joue.
+#49 LAYOUT CONTRAST « La m » 2.24:1 (needs 4.5:1, 14 sp)
+#49 > retour
+#49 RETOUR
+#50 ROUTE launch | MODE simple | EMPREINTE a90524f837 | project=p-8867152d no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 340 568
+#50 DOIGT launch_new « Nouveau morceau »
+#51 ROUTE dialogue:new_project | MODE simple | EMPREINTE 697b58fc02 | project=p-8867152d no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 270 579
+#51 DOIGT starter_wizard « Fais-moi un morceau »
+#52 ROUTE dialogue:wizard | MODE simple | EMPREINTE c41e8529e9 | project=p-8867152d no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 270 639
+#52 DOIGT wizard_family_calm « Calme (Chill, Lo-fi) »
+#53 ROUTE dialogue:wizard | MODE simple | EMPREINTE b446303d83 | project=p-8867152d no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT CUT « Le hip-hop tout doux des vidéos « Lofi Girl », parfait pour réviser : des accords jazz au piano électrique, une batterie feutrée et le craquement d'un vieux vinyle. » ellipsized (« … »)
+#53 LAYOUT CUT « La house douce et chaude : piano électrique feutré, basse ronde, ambiance coucher de soleil. » ellipsized (« … »)
+#53 LAYOUT CUT « Pour l'idée : Ben Böhmer – Beyond Beliefs (2019) » ellipsized (« … »)
+#53 LAYOUT CUT « La house sud-africaine plus lente : une basse qui rebondit comme un tambour de bois (le « log drum ») et un piano jazzy. » ellipsized (« … »)
+#53 LAYOUT CUT « Le son des années 80 remis à la mode (Stranger Things, Blinding Lights) : une caisse claire énorme qui résonne, une basse qui pulse sans arrêt et des notes de synthé qui tournent en boucle. » ellipsized (« … »)
+#53 LAYOUT CUT « Pour l'idée : The Weeknd – Blinding Lights (2019) » ellipsized (« … »)
+#53 > touche 300 1032
+#53 DOIGT wizard_style_synthwave « Synthwave »
+#54 ROUTE dialogue:wizard | MODE simple | EMPREINTE 9d426ac36e | project=p-8867152d no tuto
+#54 SON Son : rien ne joue.
+#54 > glisse 400 1000 400 700
+#54 DOIGT wizard_style_synthwave « Synthwave »
+#55 ROUTE dialogue:wizard | MODE simple | EMPREINTE fd8b0583b7 | project=p-8867152d no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 298 909
+#55 DOIGT wizard_style_play_synthwave «  Créer et écouter »
+#56 ROUTE tab_simple_Morceau | MODE simple | EMPREINTE b9fe21fccb | project=p-a912f4d2 no tuto
+#56 SON Son : le morceau joue (partie « B »).
+#56 > retour
+#56 RETOUR
+#57 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 1773377f50 | project=p-a912f4d2 no tuto
+#57 SON Son : le morceau joue (partie « B »).
+#57 > retour
+#57 RETOUR
+#58 ROUTE launch | MODE simple | EMPREINTE 3642d1652c | project=p-a912f4d2 no tuto
+#58 SON Son : rien ne joue.
+#58 > touche 340 886
+#58 DOIGT launch_remix « Remix »
+#59 ROUTE dialogue:remix_home | MODE simple | EMPREINTE ce4eeaf54e | project=p-a912f4d2 no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 330 440
+#59 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=59 target="use_3a02635f77d71cd9a979f25b « Autres choix… »" found=oui covered_by=- bounds=- why=hors-de-portee at=330,440 more="main d'une main, la droite, écran 540x1170"
+#60 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 7db4778ac1 | project=p-a912f4d2 no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 400 445
+#60 DOIGT use_3a02635f77d71cd9a979f25b « Autres choix… »
+#61 ROUTE dialogue:remix_dest | MODE simple | EMPREINTE 03f5bcb45f | project=p-a912f4d2 no tuto
+#61 SON Son : rien ne joue.
+#61 LAYOUT CONTRAST « Un morceau vide ; la chanson t'attend dans le Remix pour en prendre des passages. » 2.56:1 (needs 4.5:1, 13 sp)
+#61 > touche 330 563
+#61 DOIGT remix_dest_existing « Dans un morceau existant »
+#62 ROUTE dialogue:remix_dest | MODE simple | EMPREINTE 1d5f589d2c | project=p-a912f4d2 no tuto
+#62 SON Son : rien ne joue.
+#62 LAYOUT CONTRAST « Synthwave » 1.66:1 (needs 3.0:1, 14 sp)
+#62 LAYOUT CONTRAST « 120 BPM · a déjà une chanson : elle sera remplacée » 3.24:1 (needs 4.5:1, 13 sp)
+#62 LAYOUT CONTRAST «  Retour » 1.77:1 (needs 4.5:1, 14 sp)
+#62 > touche 400 440
+#62 DOIGT remix_dest_project_p-a912f4d2 « Synthwave »
+#63 ROUTE dialogue:song_import | MODE simple | EMPREINTE 45d53b1412 | project=p-a912f4d2 no tuto
+#63 SON Son : rien ne joue.
+#63 LAYOUT CONTRAST « Mon projet prend le tempo de Ma chanson préférée (120 BPM) » 3.05:1 (needs 4.5:1, 14 sp)
+#63 LAYOUT CONTRAST « Seulement un passage » 1.64:1 (needs 4.5:1, 14 sp)
+#63 > touche 330 774
+#63 DOIGT import_voice « Juste la voix sur mon beat »
+#64 ROUTE dialogue:song_import | MODE simple | EMPREINTE 19efcf9db5 | project=p-a912f4d2 no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 349 1086
+#64 DOIGT import_go « Mettre dans mon projet »
+#65 ROUTE ? | MODE simple | EMPREINTE 14e36ad25d | project=p-a912f4d2 no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 264 944
+#65 DOIGT thumb_play « Jouer le morceau »
+#66 ROUTE ? | MODE simple | EMPREINTE 251e6a134d | project=p-a912f4d2 no tuto
+#66 SON Son : le morceau joue (partie « B ») ; avec la voix seule de « Ma chanson préférée » — la voix chante en ce moment.
+#66 > retour
+#66 RETOUR
+#67 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 3a713146da | project=p-a912f4d2 no tuto
+#67 SON Son : le morceau joue (partie « B ») ; avec la voix seule de « Ma chanson préférée » — la voix ne chante pas à cet instant.
+#67 > retour
+#67 RETOUR
+#68 ROUTE launch | MODE simple | EMPREINTE 3642d1652c | project=p-a912f4d2 no tuto
+#68 SON Son : rien ne joue.
+#68 > touche 340 886
+#68 DOIGT launch_remix « Remix »
+#69 ROUTE dialogue:remix_home | MODE simple | EMPREINTE ce4eeaf54e | project=p-a912f4d2 no tuto
+#69 SON Son : rien ne joue.
+#69 > touche 400 445
+#69 DOIGT use_3a02635f77d71cd9a979f25b « Autres choix… »
+#70 ROUTE dialogue:remix_dest | MODE simple | EMPREINTE 03f5bcb45f | project=p-a912f4d2 no tuto
+#70 SON Son : rien ne joue.
+#70 > touche 410 445
+#70 DOIGT remix_dest_new « Dans un nouveau morceau »
+#71 ROUTE ? | MODE simple | EMPREINTE de2f3ad612 | project=p-ef52b94c no tuto
+#71 SON Son : rien ne joue.
+#71 > touche 264 944
+#71 DOIGT thumb_play « Jouer le morceau »
+#72 ROUTE ? | MODE simple | EMPREINTE ed110007b5 | project=p-ef52b94c no tuto
+#72 SON Son : le morceau joue (partie « A ») ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#72 > glisse 300 640 300 480
+#72 DOIGT rien (texte « Reste »)
+#73 ROUTE ? | MODE simple | EMPREINTE d9f09a01b6 | project=p-ef52b94c no tuto
+#73 SON Son : le morceau joue (partie « A ») ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#73 > retour
+#73 RETOUR
+#74 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 7e9df03681 | project=p-ef52b94c no tuto
+#74 SON Son : le morceau joue (partie « A ») ; la chanson « Ma chanson préférée » est dans le projet, mais toutes ses parties sont coupées.
+#74 > retour
+#74 RETOUR
+#75 ROUTE launch | MODE simple | EMPREINTE 7841909635 | project=p-ef52b94c no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 340 886
+#75 DOIGT launch_remix « Remix »
+#76 ROUTE dialogue:remix_home | MODE simple | EMPREINTE ce4eeaf54e | project=p-ef52b94c no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 465 356
+#76 REFUS hors de portée du pouce (d'une main, la droite)
+BENCH-FLAG where=gesture:touche n=76 target="delete_3a02635f77d71cd9a979f25b" found=oui covered_by=- bounds=- why=hors-de-portee at=465,356 more="main d'une main, la droite, écran 540x1170"
+#77 ROUTE dialogue:remix_home | MODE simple | EMPREINTE 7db4778ac1 | project=p-ef52b94c no tuto
+#77 SON Son : rien ne joue.
+#77 > glisse 420 560 420 860
+#77 DOIGT rien (texte « Allume ou coupe chaque piste, même en pl »)
+#78 ROUTE dialogue:remix_home | MODE simple | EMPREINTE ce4eeaf54e | project=p-ef52b94c no tuto
+#78 SON Son : rien ne joue.
+#78 > retour
+#78 RETOUR
+#79 ROUTE launch | MODE simple | EMPREINTE 6d891b4b0a | project=p-ef52b94c no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 340 706
+#79 DOIGT launch_projects « Mes projets »
+#80 ROUTE dialogue:projects | MODE simple | EMPREINTE eec5ce31dd | project=p-ef52b94c no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 486 602
+#80 DOIGT project_menu_p-ef52b94c
+#81 ROUTE dialogue:project_opening_p-ef52b94c | MODE simple | EMPREINTE 7296ea87b5 | project=p-ef52b94c no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 365 974
+#81 DOIGT project_delete_p-ef52b94c « Supprimer »
+#82 ROUTE dialogue:projects | MODE simple | EMPREINTE 117899b630 | project=p-a912f4d2 no tuto
+#82 SON Son : rien ne joue.
+#82 > touche 300 710
+#82 DOIGT project_p-a912f4d2 « Synthwave »
+#83 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 18b828061a | project=p-a912f4d2 no tuto
+#83 SON Son : rien ne joue.
+#83 > touche 424 792
+#83 DOIGT my_pieces « Mes bouts »
+#84 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 0a05f03cfe | project=p-a912f4d2 no tuto
+#84 SON Son : rien ne joue.
+#84 LAYOUT OVERLAP « Voix · Phrase 1 » over the touchable « Changer le son de Basse » (55 x 27 dp)
+#84 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Changer le son de Accords » (65 x 14 dp)
+#84 LAYOUT OVERLAP « Pad 3 · Morceau » over the touchable « Changer le son de Accords » (53 x 7 dp)
+#84 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Changer le son de Basse » (18 x 27 dp)
+#84 LAYOUT OVERLAP « Voix · Bout 1 » over the touchable « Écouter « Basse » seul, en boucle Écoute » (19 x 23 dp)
+#84 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Changer le son de Accords » (34 x 14 dp)
+#84 LAYOUT OVERLAP « 3,0 s · Voix » over the touchable « Écouter « Accords » seul, en boucle Écou » (27 x 10 dp)
+#84 LAYOUT OVERLAP « Pad 3 · Morceau » over the touchable « Changer le son de Accords » (34 x 7 dp)
+#84 LAYOUT OVERLAP « Pad 3 · Morceau » over the touchable « Écouter « Accords » seul, en boucle Écou » (15 x 7 dp)
+#84 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Changer le son de Accords » (204 x 27 dp)
+#84 LAYOUT OVERLAP « Touche un bout pour l'écouter, puis choisis où le mettre. » over the touchable « Écouter « Accords » seul, en boucle Écou » (44 x 23 dp)
+#84 > touche 462 475
+#84 DOIGT workshop_song_delete_3a02635f77d71cd9a979f25b
+#85 ROUTE dialogue:workshop_delete_dialog | MODE simple | EMPREINTE a252731732 | project=p-a912f4d2 no tuto
+#85 SON Son : rien ne joue.
+#85 > touche 431 708
+#85 DOIGT workshop_delete_confirm « Supprimer »
+#86 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 891c7f8174 | project=p-a912f4d2 no tuto
+#86 SON Son : rien ne joue.
+#86 LAYOUT OVERLAP « Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul. » over the touchable « Changer le son de Batterie » (204 x 15 dp)
+#86 LAYOUT OVERLAP « Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul. » over the touchable « Écouter « Batterie » seul, en boucle Éco » (44 x 11 dp)
+#86 LAYOUT OVERLAP « Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul. » over the touchable « Changer le son de Basse » (204 x 39 dp)
+#86 LAYOUT OVERLAP « Pas encore de bouts. Découpe une chanson : chaque bout se range ici tout seul. » over the touchable « Écouter « Basse » seul, en boucle Écoute » (44 x 35 dp)
+#86 LAYOUT OVERLAP «  Découper une chanson » over the touchable « Changer le son de Accords » (121 x 12 dp)
+#86 LAYOUT OVERLAP «  Découper une chanson » over the touchable « Écouter « Accords » seul, en boucle Écou » (36 x 8 dp)
+#86 > touche 330 613
+#86 DOIGT workshop_empty_cut «  Découper une chanson »
+#87 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 891c7f8174 | project=p-a912f4d2 no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 270 613
+#87 DOIGT workshop_empty_cut «  Découper une chanson »
+#88 ROUTE my_pieces_scrim/tab_simple_Morceau | MODE simple | EMPREINTE 891c7f8174 | project=p-a912f4d2 no tuto
+#88 SON Son : rien ne joue.
+#88 RIEN NE CHANGE (3 écrans identiques)
+#88 > retour
+#88 RETOUR
+#89 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ed6b3537ec | project=p-a912f4d2 no tuto
+#89 SON Son : rien ne joue.
+#89 > touche 479 954
+#89 DOIGT thumb_more « Plus de choix »
+#90 ROUTE plus | MODE simple | EMPREINTE 91a4a85d9f | project=p-a912f4d2 no tuto
+#90 SON Son : rien ne joue.
+#90 > touche 270 702
+#90 DOIGT plus_remix « Remix »
+#91 ROUTE ? | MODE simple | EMPREINTE daba3e8726 | project=p-a912f4d2 no tuto
+#91 SON Son : rien ne joue.
+#91 > glisse 300 640 300 470
+#91 DOIGT rien
+#92 ROUTE ? | MODE simple | EMPREINTE 10acb1a26a | project=p-a912f4d2 no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 300 640 300 470
+#92 DOIGT rien
+#93 ROUTE ? | MODE simple | EMPREINTE 9d65e85651 | project=p-a912f4d2 no tuto
+#93 SON Son : rien ne joue.
+#93 > glisse 300 640 300 470
+#93 DOIGT rien (texte « La chanson (120 BPM) se cale sur le temp »)
+#94 ROUTE ? | MODE simple | EMPREINTE f74f8e9482 | project=p-a912f4d2 no tuto
+#94 SON Son : rien ne joue.
+#94 > retour
+#94 RETOUR
+#95 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE ed6b3537ec | project=p-a912f4d2 no tuto
+#95 SON Son : rien ne joue.
+#95 > retour
+#95 RETOUR
+#96 ROUTE launch | MODE simple | EMPREINTE a38d0e6b42 | project=p-a912f4d2 no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 340 520
+#96 DOIGT launch_new « Nouveau morceau »
+#97 ROUTE dialogue:new_project | MODE simple | EMPREINTE 697b58fc02 | project=p-a912f4d2 no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 270 1032
+#97 DOIGT start_empty « Je pars de zéro »
+#98 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 486891dbf3 | project=p-1f951d20 no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 428 954
+#98 DOIGT thumb_more « Plus de choix »
+#99 ROUTE plus | MODE simple | EMPREINTE ca1a4f98b3 | project=p-1f951d20 no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 270 702
+#99 DOIGT plus_remix « Remix »
+#100 ROUTE ? | MODE simple | EMPREINTE 83d5335c20 | project=p-1f951d20 no tuto
+#100 SON Son : rien ne joue.
+#100 > touche 462 496
+#100 DOIGT delete_3a02635f77d71cd9a979f25b
+#101 ROUTE dialogue:delete_stems_dialog | MODE simple | EMPREINTE 6aac2429ac | project=p-1f951d20 no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 460 714
+#101 DOIGT delete_stems_ok « OK »
+#102 ROUTE ? | MODE simple | EMPREINTE 83d5335c20 | project=p-1f951d20 no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 270 708
+#102 DOIGT remix_pick_thumb «  Choisir une chanson »
+#103 ROUTE remix_page | MODE simple | EMPREINTE b2dfd2733a | project=p-1f951d20 no tuto
+#103 SON Son : rien ne joue.
+#103 > attends 60
+#104 ROUTE ? | MODE simple | EMPREINTE 83d5335c20 | project=p-1f951d20 no tuto
+#104 SON Son : rien ne joue.
+#104 > touche 479 954
+#104 DOIGT thumb_more « Plus de choix »
+#105 ROUTE plus | MODE simple | EMPREINTE ca1a4f98b3 | project=p-1f951d20 no tuto
+#105 SON Son : rien ne joue.
+#105 > touche 110 702
+#105 DOIGT plus_projects « Mes projets »
+#106 ROUTE dialogue:projects | MODE simple | EMPREINTE 88babe9c49 | project=p-1f951d20 no tuto
+#106 SON Son : rien ne joue.
+#106 > touche 142 1078
+#106 DOIGT project_trash « ▸ Corbeille (2) »
+#107 ROUTE dialogue:projects | MODE simple | EMPREINTE 29e3dec43e | project=p-1f951d20 no tuto
+#107 SON Son : rien ne joue.
+#107 > glisse 300 900 300 600
+#107 DOIGT project_p-8867152d « Ma chanson préférée »
+#108 ROUTE dialogue:projects | MODE simple | EMPREINTE 84df85172d | project=p-1f951d20 no tuto
+#108 SON Son : rien ne joue.
+#108 > touche 486 1014
+#108 DOIGT delete_forever_p-ef52b94c@1798090431419
+#109 ROUTE dialogue:project_delete_forever_ok | MODE simple | EMPREINTE d4233da4be | project=p-1f951d20 no tuto
+#109 SON Son : rien ne joue.
+#109 > touche 431 669
+#109 DOIGT project_delete_forever_ok « Supprimer »
+#110 ROUTE dialogue:projects | MODE simple | EMPREINTE 5ab08e95c4 | project=p-1f951d20 no tuto
+#110 SON Son : rien ne joue.
+#110 > fin
+#110 BENCH-VERDICT ok where=seat.fin
+#110 FIN : fin

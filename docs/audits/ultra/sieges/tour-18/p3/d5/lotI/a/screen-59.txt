@@ -1,0 +1,36 @@
+Écran 59 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1: pilih gaya » @ 120,69
+bouton « Ganti » @ 375,120
+texte « Lagu ini akan dalam mode Pro. » @ 164,120
+texte « Jungle · 1 suara » [coupé] @ 256,166
+texte « Hapus » [coupé] @ 522,172
+texte « Hapus » @ 522,242
+texte « LinnDrum · 2 suara » @ 256,242
+texte « Hapus » @ 522,326
+texte « Liquid DnB · 1 suara » @ 256,326
+texte « Lo-fi hip-hop · 120 suara » @ 256,410
+texte « Hapus » @ 522,410
+texte « Hapus » @ 522,494
+texte « Minimal · 3 suara » @ 256,494
+texte « Hapus » @ 522,578
+texte « Neurofunk · 1 suara » @ 256,578
+texte « Phonk · 4 suara » @ 256,662
+texte « Hapus » @ 522,662
+texte « Hapus » @ 522,746
+texte « Grand piano · 1 suara » @ 256,746
+texte « Hapus » @ 522,830
+texte « Pop · 5 suara » @ 256,830
+texte « Reggaeton · 3 suara » @ 256,914
+texte « Hapus » @ 522,914
+texte « Hapus » @ 522,998
+texte « Riddim · 3 suara » @ 256,998
+texte « Hapus » @ 522,1082
+texte « Roland TR-808 · 1 suara » @ 256,1082
+texte « Roland TR-909 · 5 suara » @ 256,1166
+texte « Hapus » @ 522,1166
+texte « Hapus » @ 522,1250
+texte « Techno retro · 1 suara » @ 256,1250
+texte « Hapus » @ 522,1334
+texte « Speed garage · 5 suara » @ 256,1334

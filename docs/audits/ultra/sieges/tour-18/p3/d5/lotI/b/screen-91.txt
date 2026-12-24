@@ -1,0 +1,28 @@
+Écran 91 (616x1371)
+dessin @ 308,36
+texte « Son de : Lead » @ 132,108
+texte « Fermer » @ 537,108
+texte « Touche un son : il remplace celui de cette piste dans tout le morceau. » @ 308,186
+icône ← @ 60,264
+texte « Mélodies » @ 344,264
+bouton (éclair) (dents de scie) « Mélodie Brillant · tenu » [sélectionné] @ 308,360
+icône ☆ @ 544,360
+bouton (éclair) (créneaux) « Mélodie carrée Creux · tenu » @ 308,468
+icône ☆ @ 544,468
+bouton (éclair) (dents de scie) « Mélodie acide Brillant · tenu » @ 308,576
+icône ☆ @ 544,576
+bouton (éclair) (dents de scie) « Supersaw Brillant · épais » @ 308,684
+icône ☆ @ 544,684
+bouton (éclair) (dents de scie) « Mélodie trance Brillant · épais » @ 308,792
+icône ☆ @ 544,792
+bouton (éclair) (dents de scie) « Hoover Brillant · épais » @ 308,900
+icône ☆ @ 544,900
+bouton (dé) « Au hasard » @ 163,996
+bouton ★ « Garder ce son » @ 453,996
+texte « « Garder ce son » le range dans tes favoris, pour tous tes projets. » @ 308,1071
+titre « INSTRUMENTS RÉELS » @ 152,1125
+texte « Enregistrés note par note. À télécharger une seule fois (Wi-Fi conseillé) ; en attendant, la piste joue un son de synthé. » @ 308,1176
+bouton (touches de piano) « Piano à queue À télécharger : 11 Mo » @ 308,1263
+icône ▶ @ 544,1263
+bouton (touches de piano) « Piano de concert À télécharger : 16 Mo » [coupé] @ 308,1347
+icône ▶ [coupé] @ 544,1356

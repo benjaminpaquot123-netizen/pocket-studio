@@ -1,0 +1,45 @@
+Écran 77 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+dessin « Fa4 » [coupé] @ 69,301
+dessin « Mi4 » @ 69,319
+dessin « Mi♭4 » @ 69,351
+dessin « Ré4 » @ 69,383
+dessin « Ré♭4 » @ 69,415
+texte « Do4 » @ 69,447
+dessin « Si3 » @ 69,479
+dessin « Si♭3 » @ 69,511
+dessin « La3 » @ 69,543
+dessin « La♭3 » [coupé] @ 69,572
+dessin « Grille des notes : 7 notes » [coupé] @ 335,442
+texte « Force » @ 69,606
+texte « Touche des notes ou trace un cadre pour les choisir ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note. » @ 308,727
+titre « IMPORTER DES NOTES » @ 182,849
+texte « Chante, siffle ou joue une mélodie (ou choisis un enregistrement, ou un fichier MIDI) : ses notes remplacent celles du piano roll. Annuler les ramène. » @ 308,919
+bouton (micro) «   Au micro » @ 172,1008
+bouton (feuille et flèche) «   Un son » @ 444,1008
+bouton (feuille et flèche) «   Un fichier MIDI (.mid) » @ 308,1090
+icône ↶ « Annuler » @ 57,1155
+image ↷ @ 150,1145
+bouton ■ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 9 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

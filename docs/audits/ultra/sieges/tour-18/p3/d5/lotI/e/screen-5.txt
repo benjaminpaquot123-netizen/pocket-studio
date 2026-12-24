@@ -1,0 +1,24 @@
+Écran 5 (900x1509)
+texte « Make me a song » @ 153,35
+icône ✕ @ 858,48
+texte « Step 1: choose a style » @ 123,69
+bouton « Change » @ 412,120
+texte « This song will be in Simple mode. » @ 177,120
+texte « Choose a style: I'll set up the drums, then the song's parts. You can change everything later. Tap a card to read about it, ▶ to hear it. » @ 450,195
+texte « • BPM: the song's speed, in beats per minute. » @ 226,256
+bouton (lune) « Calm (Chill, Lo-fi) 6 styles » ⌄ [état « closed »] @ 450,330
+bouton (éclair) « Techno 10 styles » ⌄ [état « closed »] @ 450,426
+bouton (disque) « House 9 styles » ⌃ [état « open »] @ 450,522
+bouton « House 122 BPM Classic house, born in Chicago: a joyful piano, a kick on every beat and a “tss” between the hits. For reference: MK & Dom Dolla – Rhyme Dust (2023) » @ 450,651
+icône ▶ @ 57,621
+bouton « Deep house House · 120 BPM Soft, warm house: mellow electric piano, round bass, a sunset mood. For reference: Ben Böhmer – Beyond Beliefs (2019) » @ 450,799
+icône ▶ @ 57,783
+bouton « Tech house House · 126 BPM The house of today's big clubs: a dry, rolling beat, a catchy bass, hardly any chords. For reference: John Summit & Hayla – Where You Are (2023) » @ 450,934
+icône ▶ @ 57,918
+bouton « Acid house House · 130 BPM Today's acid, born in Chicago in 1987: the magic little machine, the TB-303, makes a looping bass line “squeal” and open up, over a punchy 909 kick. For reference: Charlotte de Witte – Doppler (2020) » @ 450,1083
+icône ▶ @ 57,1053
+bouton « UK Garage House · 132 BPM The English “2-step” of the late 90s: a kick that skips beats, swinging hi-hats, a jazzy organ and snippets of voice. Its name comes from a New York club. For reference: Jorja Smith – Little Things (2023) » @ 450,1245
+icône ▶ @ 57,1215
+bouton « Afro house House · 122 BPM South African house carried by percussion: congas, shaker, marimba and warm pads. For reference: Adam Port & Stryv feat. Malachiii – Move (2024) » @ 450,1407
+icône ▶ @ 57,1377
+bouton « Speed garage House · 130 BPM UK garage's cousin, late 90s: a kick on every beat as in house, and a huge, wobbling bass that seems to “talk”. For reference: Sammy Virji – If U Need It (2023) » [coupé] @ 450,1501

@@ -1,0 +1,12 @@
+Écran 87 (616x1371)
+dessin @ 308,703
+texte « Lead » @ 253,775
+texte « Fermer » @ 537,775
+texte « Volume » @ 270,844
+texte « Normal » @ 554,844
+curseur [état « Normal », à 80 %, poignée @ 474,913] @ 308,913
+bouton ▶ « Écouter seule » @ 140,1005
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 305,1004
+icône (barres de son) «   Changer le son » @ 308,1096
+icône (crayon) «   Renommer » @ 308,1183
+icône (poubelle) «   Supprimer la piste (Annuler possible) » @ 308,1299

@@ -1,0 +1,64 @@
+Écran 52 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+bouton ● «  Enregistrer ma mélodie » [coupé] @ 188,304
+icône (chronomètre) «  1 » [coupé] @ 414,304
+icône (horloge et flèche) [désactivé, coupé] @ 506,301
+bouton « ✏ Dessiner » @ 126,384
+bouton « ⬚ Sélectionner » [sélectionné] @ 319,384
+bouton « Tout voir » @ 498,384
+texte « − » [désactivé] @ 157,465
+icône « 1 mes. » ▾ @ 253,465
+texte « + » @ 349,465
+bouton « 1/16 » @ 509,465
+bouton « 1/8 » [coupé, sélectionné] @ 568,465
+texte « Boucle » @ 73,465
+texte «   Note » @ 429,465
+texte « ▼ ½ ton » [coupé] @ 82,546
+texte « ▲ octave » @ 191,546
+texte « ▼ octave » @ 327,546
+texte « ◀ » @ 440,546
+texte « ▶ » @ 530,546
+texte « Remettre en rythme » [coupé] @ 146,621
+texte « Legato (notes liées) » @ 374,621
+texte « Humaniser (temps moins raide) » [coupé] @ 535,621
+texte « mes. » @ 69,678
+bouton « 1 » @ 335,690
+dessin « Ré♭5 » @ 69,739
+texte « Do5 » @ 69,771
+dessin « Si4 » @ 69,803
+dessin « Si♭4 » @ 69,835
+dessin « La4 » @ 69,867
+dessin « La♭4 » @ 69,899
+dessin « Sol4 » @ 69,931
+dessin « Sol♭4 » @ 69,963
+dessin « Fa4 » @ 69,995
+dessin « Mi4 » @ 69,1027
+dessin « Mi♭4 » @ 69,1059
+dessin « Ré4 » @ 69,1091
+dessin « Ré♭4 » [coupé] @ 69,1113
+dessin « Grille des notes : 7 notes » [coupé] @ 335,921
+icône ↶ « Annuler » @ 57,1155
+image ↷ @ 150,1145
+bouton ■ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 9 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

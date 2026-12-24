@@ -1,0 +1,61 @@
+Écran 108 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 153,42
+texte « Pro » @ 334,42
+bouton « A » ▾ @ 409,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 1/1 » [désactivé] @ 252,114
+bouton « ? » @ 571,114
+onglet « Batterie 16 pads » [coupé] @ 51,186
+onglet « Voix Micro » @ 146,186
+onglet « Remix Séparer » @ 276,186
+bouton « Lead » ⋮ @ 417,186
+icône ♪ « Son » @ 544,186
+image ← @ 10,187
+image → @ 605,187
+texte « Partie : A » @ 67,249
+bouton « Sustain » [coupé] @ 106,287
+bouton « Arpège » [coupé] @ 240,287
+texte « Le son de la piste (le même pour toutes ses notes) » @ 252,374
+titre « INSTRUMENT » @ 156,448
+bouton « ? » @ 248,448
+onglet (curseurs) « Synthé » [sélectionné] @ 113,509
+onglet (rond relié à des points) « Plaits » @ 257,509
+onglet (barres de son) « Sample » @ 403,509
+onglet (touches de piano) « Instruments réels » [coupé] @ 530,509
+titre « SONS PRÊTS À JOUER » @ 179,617
+icône ← @ 78,683
+texte « Leads » @ 344,683
+bouton (éclair) (dents de scie) « Lead Scie · tenu » [coupé, sélectionné] @ 308,739
+image (touches de piano) @ 22,807
+dessin @ 308,768
+icône − @ 321,807
+icône + @ 484,807
+texte « Octave 3 » @ 402,807
+icône ⌄ @ 556,807
+texte «   Clavier » @ 168,807
+bouton « La 1 » @ 56,933
+bouton « Si 2 » @ 127,933
+bouton « Do 3 » @ 199,933
+bouton « Ré 4 » @ 271,933
+bouton « Mi 5 » @ 343,933
+bouton « Fa 6 » @ 415,933
+bouton « Sol 7 » @ 487,933
+bouton « La 8 » @ 559,933
+bouton (boussole) « Guide  · Pose un rythme 9 % » ⌃ [état « replié »] @ 308,1083
+icône (dossier ouvert) « Morceaux » @ 49,1155
+icône ↶ « Annuler » @ 152,1155
+icône ↷ « Rétablir » [désactivé] @ 246,1155
+bouton ■ « le morceau » @ 349,1155
+texte « 120 Tempo » @ 457,1155
+icône (trois points reliés) « Partager » @ 558,1155
+onglet (ligne brisée et points) « Structure » @ 56,1251
+onglet (touches de piano) « Sons » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Plus » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

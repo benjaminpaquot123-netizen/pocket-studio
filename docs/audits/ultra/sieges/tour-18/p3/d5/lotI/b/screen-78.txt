@@ -1,0 +1,49 @@
+Écran 78 (616x1371)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 177,42
+bouton « Simple » @ 396,42
+icône ● @ 484,42
+bouton ■ « cette partie » @ 563,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/1 » [désactivé] @ 286,114
+bouton « ? » @ 571,114
+bouton « Lead Mélodie » ⋮ @ 92,186
+icône ♪ « Son » @ 233,186
+bouton + «  Piste » @ 371,186
+icône « Partie : A » ▾ @ 82,264
+bouton « 1 » [coupé] @ 335,312
+dessin « Ré♭5 » @ 69,349
+texte « Do5 » @ 69,381
+dessin « Si4 » @ 69,413
+dessin « Si♭4 » @ 69,445
+dessin « La4 » @ 69,477
+dessin « La♭4 » @ 69,509
+dessin « Sol4 » @ 69,541
+dessin « Sol♭4 » @ 69,573
+dessin « Fa4 » @ 69,605
+dessin « Mi4 » @ 69,637
+dessin « Mi♭4 » @ 69,669
+dessin « Ré4 » @ 69,701
+dessin « Ré♭4 » @ 69,733
+texte « Do4 » @ 69,765
+dessin « Si3 » @ 69,797
+dessin « Si♭3 » @ 69,829
+dessin « La3 » @ 69,861
+dessin « La♭3 » [coupé] @ 69,890
+dessin « Grille des notes : 7 notes » [coupé] @ 335,618
+texte « Force » @ 69,924
+texte « Touche des notes ou trace un cadre pour les choisir ; glisse une note choisie pour tout déplacer. Couloir du bas : la force de chaque note. » @ 308,1045
+icône ↶ « Annuler » @ 57,1155
+image ↷ @ 150,1145
+bouton ■ « le morceau » @ 251,1155
+texte « 120 Tempo » @ 359,1155
+icône ⋮ « Plus » @ 458,1155
+icône (boussole) « Guide 9 % » [état « replié »] @ 555,1155
+onglet (lignes et note) « Mon morceau » @ 56,1251
+onglet (quatre carrés) « Rythme » @ 181,1251
+onglet (touches de piano) « Clavier » [sélectionné] @ 307,1251
+onglet (curseurs) « Mix » @ 433,1251
+onglet (trois points reliés) « Partager » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  Noter » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode retours » @ 176,1341

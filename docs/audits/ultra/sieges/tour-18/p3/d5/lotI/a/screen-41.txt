@@ -1,0 +1,55 @@
+Écran 41 (616x1371)
+icône (dossier ouvert) ✓ « Lo-fi hip-hop 2 Tersimpan » @ 160,42
+texte « Pro » @ 347,42
+bouton « A » ▾ @ 422,42
+icône ● @ 497,42
+bouton ▶ « bagian ini » @ 570,42
+bouton « 84  BPM » @ 65,114
+icône « Intro birama 3/64 » ▾ @ 215,114
+bouton (flèches en boucle) « Loop » [état « mati »] @ 468,114
+bouton « ? » @ 571,114
+onglet « Drum 16 pad » [sélectionné] @ 71,183
+onglet « Vokal Mikrofon » @ 210,183
+onglet « Remix Pisahkan » @ 361,183
+bouton « Bass 808 1 · Pilihan Lo-fi » [coupé] @ 518,183
+image → @ 605,184
+texte « Bagian: A · Intro » @ 101,243
+texte « Lagu sedang diputar: sentuh grid dan bagian ini tetap di bawah jarimu, di-loop. » @ 308,285
+bouton « Kick 2 (pad 1) » @ 87,378
+bouton « Kick 2 » @ 235,378
+bouton « Snare 4 FX » @ 382,378
+bouton « Impact FX R 40 » @ 529,378
+bouton « Clap » @ 87,468
+bouton « Hi-hat 10 L 30 » @ 235,468
+bouton « Hi-hat terbuka R 30 » @ 382,468
+bouton « Tom rendah » @ 529,468
+bouton (boussole) « Panduan  · Kick: suara, pola, di mana ia dimainkan 31 % » ⌄ [état « terbuka »] @ 308,547
+texte « Giliranmu: dengarkan suara ini sendiri, lalu putuskan. » [coupé] @ 200,607
+bouton ▶ « Dengar sendiri » [coupé] @ 452,589
+bouton « Simpan suara ini » @ 308,682
+texte « Sudah menjalankan perannya: lanjut ke berikutnya. » @ 280,737
+texte « BUKA LAYAR PENGATURAN » @ 176,781
+texte « ↗ Lembar trek “Kick” » @ 308,841
+texte « ↗ Ide suara lain » @ 308,925
+texte « ↗ Di mana ia dimainkan » @ 308,1009
+texte « ↗ Simpan suara ini di favoritku » [coupé] @ 308,1058
+texte « ↓ Lanjut di bawah » @ 153,1089
+texte « ↓ Kartunya » @ 462,1089
+icône (dossier ouvert) « Lagu » @ 48,1155
+icône ↶ « Urungkan » @ 152,1155
+icône ↷ « Ulangi » [désactivé] @ 250,1155
+bouton ■ « lagu » @ 348,1155
+texte « 84 Tempo » @ 451,1155
+icône (trois points reliés) « Bagikan » @ 555,1155
+onglet (ligne brisée et points) « Struktur » @ 56,1251
+onglet (touches de piano) « Suara » [sélectionné] @ 181,1251
+onglet (curseurs) « Mix » @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « Lainnya » @ 559,1251
+bouton ✓ @ 308,42
+texte « “Kick 2 (pad 1)” ada di pad 1, menggantikan “Kick 4”. » @ 261,42
+texte « Urungkan » @ 523,42
+texte « ●  REC » @ 388,1341
+texte « ✎  Catat » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « Mode masukan » @ 176,1341

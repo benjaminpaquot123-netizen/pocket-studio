@@ -1,0 +1,21 @@
+Écran 26 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1 dari 11 · Lo-fi hip-hop » @ 169,69
+bouton « Ganti » @ 375,120
+texte « Lagu ini akan dalam mode Pro. » @ 164,120
+texte « Pilih gaya: aku siapkan drumnya, lalu bagian-bagian lagunya. Nanti kamu bisa ubah semuanya. Sentuh kartu untuk baca deskripsinya, ▶ untuk dengar. » @ 308,237
+bouton (éclair) « Techno 10 gaya » ⌄ [état « tertutup »] @ 308,342
+bouton (disque) « House 9 gaya » ⌄ [état « tertutup »] @ 308,438
+bouton (enceinte) « Bass music 7 gaya » ⌄ [état « tertutup »] @ 308,534
+bouton (micro) « Hip-hop 7 gaya » ⌃ [état « terbuka »] @ 308,630
+bouton ✓ « Trap Hip-hop · 140 BPM Rap masa kini, lahir di Atlanta: 808 yang menggetarkan, hi-hat yang bergulir sangat cepat, clap berat, dan melodi yang berulang. Sebagai gambaran: Travis Scott – FE!N (2023) » @ 308,759
+icône ▶ @ 57,729
+bouton ✓ « Drill Hip-hop · 142 BPM Sisi gelap trap, dari London sampai Paris: 808 yang meluncur, snare di luar ketukan, dan hi-hat yang melompat-lompat. Sebagai gambaran: Central Cee – Doja (2022) » @ 308,921
+icône ▶ @ 57,891
+bouton ✓ « Phonk Hip-hop · 130 BPM Suara video drift: melodi cowbell yang berulang, 808 terdistorsi yang menggeram, dan drum yang menghantam keras. Sebagai gambaran: Kordhell – Murder in My Mind (2022) » @ 308,1083
+icône ▶ @ 57,1053
+bouton ✓ « Boom bap Hip-hop · 92 BPM Rap old-school New York: loop piano jazz, kick bulat, snare yang meletup, dan groove yang bergoyang. Sebagai gambaran: Nekfeu – On verra (2015) » @ 308,1245
+icône ▶ @ 57,1215
+bouton ✓ « Grime Hip-hop · 140 BPM Rap elektronik London, cepat dan mentah: drum kering penuh celah, bass square yang menggeram, dan akor kecil yang dingin. Sebagai gambaran: Stormzy – Shut Up (2015) » [coupé] @ 308,1351
+icône ▶ [coupé] @ 57,1359

@@ -1,0 +1,44 @@
+Écran 22 (540x1170)
+icône (dossier ouvert) ✓ « 底特律 techno 已保存 » @ 161,42
+bouton « 专业 » @ 350,42
+icône ● @ 423,42
+bouton ▶ « 这个段落 » @ 495,42
+bouton « 126  BPM » @ 73,114
+icône « 高潮 小节 72/176 » ▾ @ 231,114
+bouton (flèches en boucle) [état « 关 »] @ 414,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+bouton ⌃ « 最终文件 48 kHz · 256 kb/s » [coupé] @ 248,150
+texte « 文件采样率 » @ 94,183
+bouton « 44.1 kHz » @ 110,247
+bouton « 48 kHz » [sélectionné] @ 249,247
+texte « 导出范围 » @ 84,310
+bouton « 整首歌 » [sélectionné] @ 98,374
+bouton « 一个段落 » @ 231,374
+bouton « 一段选区 » @ 374,374
+texte « 开头和结尾 » @ 94,437
+bouton « 不淡入 » [sélectionné] @ 98,501
+bouton « 淡入 0.5 秒 » @ 242,501
+bouton « 淡入 2 秒 » @ 398,501
+bouton « 剪掉静音 » [sélectionné] @ 109,582
+bouton « 结尾静音 0.5 秒 » @ 284,582
+bouton « 结尾静音 2 秒 » @ 131,663
+texte « 「剪掉静音」：文件从第一个声音开始，到最后一个声音结束（保留混响尾音）。 » @ 270,738
+texte « 文件信息 » @ 84,793
+champ « 艺术家 » contenu «  » [coupé] @ 270,833
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 31 % » ⌃ [état « 已收起 »] @ 270,882
+icône (dossier ouvert) « 歌曲 » @ 48,954
+icône ↶ « 撤销 » @ 139,954
+icône ↷ « 重做 » [désactivé] @ 224,954
+bouton ■ « 歌曲 » @ 309,954
+texte « 126 速度 » @ 400,954
+icône (trois points reliés) « 分享 » @ 491,954
+onglet (ligne brisée et points) « 结构 » @ 49,1050
+onglet (touches de piano) « 音色 » @ 160,1050
+onglet (curseurs) « 混音 » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « 更多 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  记一笔 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 138,1140

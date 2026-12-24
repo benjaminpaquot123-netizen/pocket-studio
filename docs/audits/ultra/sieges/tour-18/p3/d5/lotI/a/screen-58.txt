@@ -1,0 +1,36 @@
+Écran 58 (616x1371)
+texte « Buatkan aku lagu » @ 161,35
+icône ✕ @ 574,48
+texte « Langkah 1: pilih gaya » @ 120,69
+bouton « Ganti » @ 375,120
+texte « Lagu ini akan dalam mode Pro. » @ 164,120
+texte « Hapus » [coupé] @ 522,162
+texte « Hapus » @ 522,222
+texte « Amapiano · 2 suara » @ 256,222
+texte « Hapus » @ 522,306
+texte « Boom bap · 1 suara » @ 256,306
+texte « Deep house · 1 suara » @ 256,390
+texte « Hapus » @ 522,390
+texte « Hapus » @ 522,474
+texte « Disco / funk · 4 suara » @ 256,474
+texte « Hapus » @ 522,558
+texte « Drill · 1 suara » @ 256,558
+texte « Drum & bass · 1 suara » @ 256,642
+texte « Hapus » @ 522,642
+texte « Hapus » @ 522,726
+texte « Dubstep · 3 suara » @ 256,726
+texte « Hapus » @ 522,810
+texte « Gabber · 4 suara » @ 256,810
+texte « Grime · 2 suara » @ 256,894
+texte « Hapus » @ 522,894
+texte « Hapus » @ 522,978
+texte « Hard techno · 5 suara » @ 256,978
+texte « Hapus » @ 522,1062
+texte « Jersey club · 3 suara » @ 256,1062
+texte « Jungle · 1 suara » @ 256,1146
+texte « Hapus » @ 522,1146
+texte « Hapus » @ 522,1230
+texte « LinnDrum · 2 suara » @ 256,1230
+texte « Hapus » @ 522,1314
+texte « Liquid DnB · 1 suara » @ 256,1314
+texte « Hapus » [coupé] @ 522,1369

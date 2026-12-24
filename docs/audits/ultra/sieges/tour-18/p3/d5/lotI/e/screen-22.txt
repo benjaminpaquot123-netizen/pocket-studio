@@ -1,0 +1,59 @@
+Écran 22 (900x1509)
+icône (dossier ouvert) ✓ « Disco / funk Saved » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 116  Tempo » @ 83,114
+icône (flèches en boucle) « Drop looping bar 2/8 » ▾ @ 267,114
+bouton « ? » @ 855,114
+bouton « ▶ Loop the part » @ 388,192
+bouton « ↺ Put all back to normal » @ 693,192
+texte « Mix » @ 48,193
+texte «  · Disco / funk » @ 147,193
+bouton « ? » @ 238,192
+bouton « ? » @ 513,192
+texte « Your turn: raise what should be heard, lower what gets in the way. Tap ▶ to hear a track on its own. » @ 453,282
+bouton « Drums ▾ » [coupé, état « open »] @ 430,375
+curseur [état « Normal », à 80 %, poignée @ 84,469] @ 84,552
+texte « Studio kick » @ 210,439
+curseur [état « −1 », à 77 %, poignée @ 210,505] @ 210,555
+texte « −1 » @ 210,661
+bouton ▶ @ 210,707
+texte « Snare » @ 342,439
+curseur [état « +1 », à 84 %, poignée @ 342,492] @ 342,555
+texte « +1 » @ 342,661
+bouton ▶ @ 342,707
+texte « Clap » @ 474,439
+curseur [état « Normal », à 80 %, poignée @ 474,501] @ 474,555
+texte « Normal » @ 474,661
+bouton ▶ @ 474,707
+texte « Hi-hat » @ 606,439
+curseur [état « Normal », à 80 %, poignée @ 606,501] @ 606,555
+texte « Normal » @ 606,661
+bouton ▶ @ 606,707
+texte « Open hi-hat » @ 738,439
+curseur [état « −7 », à 53 %, poignée @ 738,548] @ 738,555
+texte « −7 » @ 738,661
+bouton ▶ @ 738,707
+texte « Cymbal » [coupé] @ 833,439
+texte « Normal » @ 84,709
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 55,767
+bouton ▶ @ 109,759
+bouton › « Collapse » [état « open »] @ 84,848
+bouton › @ 858,613
+texte « No tip for now: trust your ears. » @ 185,935
+bouton (boussole) « Guide  · Change a sound 26 % » ⌃ [état « folded »] @ 450,1221
+icône ↶ « Undo » @ 124,1293
+image ↷ @ 284,1283
+bouton ■ « the song » @ 444,1293
+texte « 116 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » [sélectionné] @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

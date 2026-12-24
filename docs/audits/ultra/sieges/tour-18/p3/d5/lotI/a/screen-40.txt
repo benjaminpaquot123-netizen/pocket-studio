@@ -1,0 +1,21 @@
+Écran 40 (616x1371)
+dessin @ 308,335
+bouton « Tutup » @ 525,407
+texte « Pad 1 · Kick 4 » @ 232,407
+bouton ▶ « Dengar sendiri » @ 145,494
+texte « Suara » @ 53,560
+bouton « Suara asli » @ 163,632
+bouton « Kick » @ 453,632
+bouton « Kick 2 » @ 163,728
+bouton (notes sur une pile) « Semua suara… » @ 453,728
+texte « Volume pad » @ 283,800
+texte « 80% » @ 567,800
+curseur [état « 80% », à 80 %, poignée @ 474,866] @ 308,866
+texte « Pan pad » @ 270,932
+texte « Tengah » @ 554,932
+curseur [état « Tengah », à 50 %, poignée @ 308,998] @ 308,998
+bouton « Mute pad ini » @ 111,1085
+texte « Layer » @ 52,1158
+bouton « ? » @ 101,1157
+texte « Pukulan keras: suara lain. Suara pad sendiri tetap untuk pukulan pelan. » @ 308,1221
+bouton « Tambah layer » @ 129,1299

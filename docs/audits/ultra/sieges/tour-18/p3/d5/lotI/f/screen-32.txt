@@ -1,0 +1,31 @@
+Écran 32 (588x1278)
+dessin @ 294,36
+bouton « فاصل بعده · 4 مازورات » ❚❚ [coupé] @ 432,108
+bouton « حشوة في النهاية » (barres de son) [coupé] @ 156,108
+bouton « تصاعد قبله · 4 مازورات » (courbe qui monte) @ 432,202
+bouton « فاصل بعده · 8 مازورات » ❚❚ @ 156,202
+bouton « ظهور تدريجي » (haut-parleur et ondes) @ 432,301
+bouton « تصاعد قبله · 8 مازورات » (courbe qui monte) @ 156,301
+bouton « إضافة نهاية » (drapeau) @ 432,400
+bouton « اختفاء تدريجي » (haut-parleur et une onde) @ 156,400
+texte « الطاقة: 3 » @ 62,475
+bouton « 3 · + طبول » [sélectionné] @ 368,544
+bouton « 2 · + باص » @ 220,544
+bouton « 1 · بادات » @ 84,544
+bouton « 4 · كل شيء » @ 98,625
+texte « الطول » @ 48,694
+champ « مازورات » contenu « 6 » @ 364,776
+icône ✕ @ 411,783
+texte « حسنًا » [désactivé] @ 499,776
+texte « ×2 » @ 229,776
+icône + @ 141,776
+icône − @ 60,776
+texte « جزء » @ 40,858
+icône « تحريك للأسفل » ↓ @ 472,927
+icône « تحريك للأعلى » ↑ @ 286,927
+icône « إعادة تسمية » (crayon) @ 108,927
+icône « حذف » (poubelle) @ 351,999
+icône « إدراج بعده » + @ 212,999
+icône « نسخ » (deux feuilles) @ 77,999
+bouton « إزالة الجزء من الأغنية » (poubelle) @ 294,1086
+bouton › « ما يُعزف » (curseurs) @ 294,1179

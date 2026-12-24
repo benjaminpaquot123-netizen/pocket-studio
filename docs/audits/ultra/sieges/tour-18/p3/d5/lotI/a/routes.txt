@@ -1,0 +1,13 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+timeline_screen/tab_Structure
+dialogue:wizard
+tab_Structure
+dialogue:pad_sheet
+tab_Sons
+rhythm/tab_Sons
+synth/tab_Sons
+session/tab_Structure
+dialogue:« Pack suara »
+dialogue:song_chords_sheet

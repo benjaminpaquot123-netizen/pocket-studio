@@ -1,0 +1,24 @@
+launch
+dialogue:new_project
+dialogue:mode_step
+timeline_screen/tab_Structure
+timeline_screen
+timeline_grid
+dialogue:part_sheet
+dialogue:timeline_help_text
+tab_Structure
+dialogue:« الأغنية »
+session/tab_Structure
+dialogue:play_from_menu
+dialogue:mode_switch
+simple_tracks/tab_simple_Morceau
+session/tab_simple_Morceau
+dialogue:share_sheet
+dialogue:share_progress
+dialogue:« شارك أغنيتي · Reggaeton-الأغني »
+dialogue:share_bilan
+help_labels
+console/tab_Mix
+plus/tab_Plus
+help_page/tab_Plus
+dialogue:guide

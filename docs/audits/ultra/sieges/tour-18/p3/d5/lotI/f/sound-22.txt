@@ -1,0 +1,2 @@
+Son : le morceau joue (partie « C »).
+Un petit message s'affiche quelques secondes en bas de l'écran : « تم التراجع: بنية الأغنية ».

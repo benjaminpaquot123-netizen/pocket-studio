@@ -1,0 +1,272 @@
+#0 SIEGE lang=en device=tablet8 font=100 mode=simple theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=428.0 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE f00204b847 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 450 390
+#1 DOIGT welcome_guided « Make me a song »
+#2 ROUTE mode_step | MODE simple | EMPREINTE ad549db543 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 450 895
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE dialogue:wizard | MODE simple | EMPREINTE 3a69d39314 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 450 1458
+#3 DOIGT wizard_family_Autres « Other »
+#4 ROUTE dialogue:wizard | MODE simple | EMPREINTE 86d8faf5bf | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 450 522
+#4 DOIGT wizard_family_House « House »
+#5 ROUTE dialogue:wizard | MODE simple | EMPREINTE 9b8e03d6c5 | project=projet-1 no tuto
+#5 SON Son : rien ne joue.
+#5 > glisse 450 1350 450 750
+#5 DOIGT wizard_style_afro_house « Afro house »
+#6 ROUTE dialogue:wizard | MODE simple | EMPREINTE 7163e311c6 | project=projet-1 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 450 1305
+#6 DOIGT wizard_style_disco « Disco / funk »
+#7 ROUTE dialogue:wizard | MODE simple | EMPREINTE 73c92af92d | project=projet-1 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 478 1389
+#7 DOIGT wizard_style_play_disco «  Create and listen »
+#8 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 2a2882db98 | project=p-7aac9cdc no tuto
+#8 SON Son : le morceau joue (partie « F »).
+#8 > touche 633 1389
+#8 DOIGT tab_simple_Mix « Mix »
+#9 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 9f885f4cef | project=p-7aac9cdc no tuto
+#9 SON Son : le morceau joue (partie « F »).
+#9 LAYOUT CONTRAST « Acid 303 » 4.36:1 (needs 4.5:1, 13 sp)
+#9 > glisse 577 474 577 435
+#9 DOIGT mix_fader_6 « Volume of Lead »
+#10 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 6730a2f614 | project=p-7aac9cdc no tuto
+#10 SON Son : le morceau joue (partie « F »).
+#10 > glisse 454 474 454 530
+#10 DOIGT mix_fader_5 « Volume of Stabs »
+#11 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE db86a03706 | project=p-7aac9cdc no tuto
+#11 SON Son : le morceau joue (partie « F »).
+#11 > touche 610 759
+#11 DOIGT mix_alone_inst:2 « Play “Lead” alone, looping »
+#12 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 03240d4391 | project=p-7aac9cdc no tuto
+#12 SON Son : la musique du projet joue en boucle.
+#12 > touche 241 114
+#12 DOIGT top_position « Build-up »
+#13 ROUTE dialogue:play_from_menu | MODE simple | EMPREINTE a963202133 | project=p-7aac9cdc no tuto
+#13 SON Son : la musique du projet joue en boucle.
+#13 > touche 374 594
+#13 DOIGT play_from_6 « 7 · Drop »
+#14 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE c3f98b0128 | project=p-7aac9cdc no tuto
+#14 SON Son : le morceau joue (partie « C »).
+#14 > touche 610 759
+#14 DOIGT mix_alone_inst:2 « Hear all tracks again »
+#15 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE be731ef061 | project=p-7aac9cdc no tuto
+#15 SON Son : le morceau joue (partie « C »).
+#15 > touche 682 767
+#15 DOIGT mix_mute_7 « Double sound »
+#16 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 030692a6d0 | project=p-7aac9cdc no tuto
+#16 SON Son : le morceau joue (partie « C »).
+#16 > touche 610 759
+#16 DOIGT mix_alone_inst:2 « Play “Lead” alone, looping »
+#17 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a24ce4a1cb | project=p-7aac9cdc no tuto
+#17 SON Son : la musique du projet joue en boucle.
+#17 > touche 610 759
+#17 DOIGT mix_alone_inst:2 « Hear all tracks again »
+#18 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 827d3cba5c | project=p-7aac9cdc no tuto
+#18 SON Son : la musique du projet joue en boucle.
+#18 > touche 84 853
+#18 DOIGT mix_drums_open « Show its sounds »
+#19 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 595a57dc8a | project=p-7aac9cdc no tuto
+#19 SON Son : la musique du projet joue en boucle.
+#19 > glisse 738 501 738 545
+#19 DOIGT mix_pad_fader_6 « Volume of Open hi-hat »
+#20 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 42e6b5beea | project=p-7aac9cdc no tuto
+#20 SON Son : la musique du projet joue en boucle.
+#20 > touche 738 707
+#20 DOIGT mix_pad_alone_6 « Play “Open hi-hat” alone, looping »
+#21 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 16bcb1aa69 | project=p-7aac9cdc no tuto
+#21 SON Son : la musique du projet joue en boucle.
+#21 > touche 738 707
+#21 DOIGT mix_pad_alone_6 « Hear all tracks again »
+#22 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a8b2fba6eb | project=p-7aac9cdc no tuto
+#22 SON Son : la musique du projet joue en boucle.
+#22 > touche 84 848
+#22 DOIGT mix_drums_open « Collapse »
+#23 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE acaeb02b98 | project=p-7aac9cdc no tuto
+#23 SON Son : la musique du projet joue en boucle.
+#23 > touche 858 619
+#23 DOIGT mix_more_right « Show the other tracks »
+#24 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a7b95e4812 | project=p-7aac9cdc no tuto
+#24 SON Son : la musique du projet joue en boucle.
+#24 LAYOUT CONTRAST « Texture » 4.36:1 (needs 4.5:1, 13 sp)
+#24 LAYOUT CONTRAST « Output » 4.20:1 (needs 4.5:1, 13 sp)
+#24 > glisse 805 483 805 435
+#24 DOIGT mix_out_fader « Output volume »
+#25 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5f7dea933c | project=p-7aac9cdc no tuto
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 238 192
+#25 DOIGT help_The simple Mix « What is “The simple Mix”? »
+#25 AIDE help_The
+#26 ROUTE dialogue:« The simple Mix » | MODE simple | EMPREINTE f6600e0d5b | project=p-7aac9cdc no tuto
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 788 868
+#26 DOIGT #11743 « Got it »
+#27 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 2a566f23b2 | project=p-7aac9cdc no tuto
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 309 709
+#27 DOIGT rien (texte « −5 »)
+#28 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f304246902 | project=p-7aac9cdc no tuto
+#28 SON Son : la musique du projet joue en boucle.
+#28 > tape 301 526 2 150
+#28 DOIGT mix_fader_5 « Volume of Stabs »
+#29 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 2713551227 | project=p-7aac9cdc no tuto
+#29 SON Son : la musique du projet joue en boucle.
+#29 > glisse 424 436 424 610
+#29 DOIGT mix_fader_6 « Volume of Lead »
+#30 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 47ca384189 | project=p-7aac9cdc no tuto
+#30 SON Son : la musique du projet joue en boucle.
+#30 > attends 10
+#31 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE a89e28d60a | project=p-7aac9cdc no tuto
+#31 SON Son : la musique du projet joue en boucle.
+#31 > glisse 178 474 178 415
+#31 DOIGT mix_fader_2 « Volume of Bass »
+#32 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE fbe3595306 | project=p-7aac9cdc no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 169 1006
+#32 DOIGT mix_tip_fix « Lower the bass a little »
+#33 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 1d423a09ff | project=p-7aac9cdc no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 693 192
+#33 DOIGT mix_reset « ↺ Put all back to normal »
+#34 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 950244f645 | project=p-7aac9cdc no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 LAYOUT OVERLAP « Disco / funk » over « Volumes back to the start. » (92 x 19 dp)
+#34 LAYOUT OVERLAP « Saved » over « Volumes back to the start. » (38 x 18 dp)
+#34 LAYOUT OVERLAP « Disco / funk » over the touchable « Close » (94 x 19 dp)
+#34 LAYOUT OVERLAP « Saved » over the touchable « Close » (38 x 18 dp)
+#34 LAYOUT CONTRAST « Undo » 3.63:1 (needs 4.5:1, 14 sp)
+#34 LAYOUT LABEL « done_bar » touchable without text nor description
+#34 > glisse 200 860 700 860
+#34 DOIGT rien
+#35 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f65f216d93 | project=p-7aac9cdc no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 84 853
+#35 DOIGT mix_drums_open « Show its sounds »
+#36 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 595a57dc8a | project=p-7aac9cdc no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 84 848
+#36 DOIGT mix_drums_open « Collapse »
+#37 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ce121badaf | project=p-7aac9cdc no tuto
+#37 SON Son : la musique du projet joue en boucle.
+#37 > touche 585 375
+#37 DOIGT rien (texte « Lead »)
+#38 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ce121badaf | project=p-7aac9cdc no tuto
+#38 SON Son : la musique du projet joue en boucle.
+#38 > glisse 577 474 577 435
+#38 DOIGT mix_fader_6 « Volume of Lead »
+#39 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 612923d606 | project=p-7aac9cdc no tuto
+#39 SON Son : la musique du projet joue en boucle.
+#39 > glisse 454 474 454 520
+#39 DOIGT mix_fader_5 « Volume of Stabs »
+#40 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5659fa3b62 | project=p-7aac9cdc no tuto
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 513 192
+#40 DOIGT help_Loop the part « What is “Loop the part”? »
+#40 AIDE help_Loop
+#41 ROUTE dialogue:« Loop the part » | MODE simple | EMPREINTE 3c5826eab1 | project=p-7aac9cdc no tuto
+#41 SON Son : la musique du projet joue en boucle.
+#41 LAYOUT CONTRAST « Got it » 1.24:1 (needs 4.5:1, 14 sp)
+#41 > retour
+#41 RETOUR
+#42 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 8bbde9254d | project=p-7aac9cdc no tuto
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 388 192
+#42 DOIGT mix_loop « ▶ Loop the part »
+#43 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d8f1f6afd8 | project=p-7aac9cdc no tuto
+#43 SON Son : la musique du projet joue en boucle.
+#43 > touche 682 767
+#43 DOIGT mix_mute_7 « Double sound »
+#44 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 5350dd7ab6 | project=p-7aac9cdc no tuto
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 858 619
+#44 DOIGT mix_more_right « Show the other tracks »
+#45 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 1cacca644d | project=p-7aac9cdc no tuto
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 693 192
+#45 DOIGT mix_reset « ↺ Put all back to normal »
+#46 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ea92b33d5f | project=p-7aac9cdc no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 398 42
+#46 DOIGT done_undo « Undo »
+#47 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 41bf58fd05 | project=p-7aac9cdc no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > tape 805 436 2 150
+#47 DOIGT mix_out_fader « Output volume »
+#48 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE de07b96d91 | project=p-7aac9cdc no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 85 1389
+#48 DOIGT tab_simple_Morceau « My song »
+#49 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE c4f222301d | project=p-7aac9cdc no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 822 645
+#49 DOIGT simple_volume_inst:2
+#50 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 273f8d444a | project=p-7aac9cdc no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 LAYOUT OVERLAP « Lead » over the touchable « Close panel » (52 x 28 dp)
+#50 LAYOUT OVERLAP « Close » over the touchable « Close panel » (39 x 20 dp)
+#50 LAYOUT OVERLAP « Volume » over the touchable « Close panel » (57 x 24 dp)
+#50 LAYOUT OVERLAP « +3 » over the touchable « Close panel » (19 x 17 dp)
+#50 LAYOUT OVERLAP « Hear alone » over the touchable « Close panel » (76 x 20 dp)
+#50 LAYOUT OVERLAP «   Change the sound » over the touchable « Close panel » (131 x 20 dp)
+#50 LAYOUT OVERLAP «   Rename » over the touchable « Close panel » (62 x 20 dp)
+#50 LAYOUT OVERLAP «   Delete the track (can be undone) » over the touchable « Close panel » (228 x 20 dp)
+#50 > touche 828 913
+#50 DOIGT dans:simple_track_sheet « Close »
+#51 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6bbfcfe229 | project=p-7aac9cdc no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 633 1389
+#51 DOIGT tab_simple_Mix « Mix »
+#52 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE f60ccbc2d2 | project=p-7aac9cdc no tuto
+#52 SON Son : la musique du projet joue en boucle.
+#52 LAYOUT CONTRAST « Output » 3.21:1 (needs 4.5:1, 13 sp)
+#52 > touche 855 114
+#52 DOIGT help_labels_button « Label the screen »
+#52 AIDE help_labels_button
+#53 ROUTE help_labels | MODE simple | EMPREINTE 36f334e878 | project=p-7aac9cdc no tuto
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT OVERLAP « Tempo » over « Volumes » (30 x 6 dp)
+#53 LAYOUT OVERLAP « Record » over the touchable « Simple mode. Touch to change mode. Chang » (37 x 13 dp)
+#53 LAYOUT OVERLAP « Stop » over the touchable « Simple mode. Touch to change mode. Chang » (22 x 12 dp)
+#53 LAYOUT OVERLAP « Play from a part » over the touchable « What is “The simple Mix”? » (29 x 4 dp)
+#53 LAYOUT OVERLAP « Parts and tracks » over the touchable « Undo » (47 x 13 dp)
+#53 LAYOUT OVERLAP « Rhythm » over the touchable « Redo » (34 x 13 dp)
+#53 LAYOUT OVERLAP « Play, record » over the touchable « Play the song Play the song » (56 x 13 dp)
+#53 LAYOUT OVERLAP « Volumes » over the touchable « Tempo: 116 beats per minute Change the t » (45 x 13 dp)
+#53 LAYOUT OVERLAP « File or video » over the touchable « More choices » (41 x 13 dp)
+#53 LAYOUT OVERLAP « Hide the labels » over the touchable « Open the Guide folded » (79 x 9 dp)
+#53 LAYOUT OVERLAP « 🐞 Report a bug » over the touchable « Open the Guide folded » (86 x 9 dp)
+#53 > touche 340 1199
+#53 DOIGT help_labels_hide « Hide the labels »
+#53 AIDE help_labels_hide
+#54 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 4b6edfef1e | project=p-7aac9cdc no tuto
+#54 SON Son : la musique du projet joue en boucle.
+#54 > glisse 424 436 424 670
+#54 DOIGT mix_fader_6 « Volume of Lead »
+#55 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 89a04604ac | project=p-7aac9cdc no tuto
+#55 SON Son : la musique du projet joue en boucle.
+#55 > attends 8
+#56 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 24b1a69828 | project=p-7aac9cdc no tuto
+#56 SON Son : la musique du projet joue en boucle.
+#56 > touche 124 1293
+#56 DOIGT thumb_undo « Undo »
+#57 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ed13c67bce | project=p-7aac9cdc no tuto
+#57 SON Son : la musique du projet joue en boucle.
+#57 > touche 88 759
+#57 DOIGT mix_alone_acid « Play “Acid 303” alone, looping »
+#58 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE d9cd549531 | project=p-7aac9cdc no tuto
+#58 SON Son : la musique du projet joue en boucle.
+#58 > touche 88 759
+#58 DOIGT mix_alone_acid « Hear all tracks again »
+#59 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE ab548215f4 | project=p-7aac9cdc no tuto
+#59 SON Son : la musique du projet joue en boucle.
+#59 > fin
+#59 BENCH-VERDICT ok where=seat.fin
+#59 FIN : fin

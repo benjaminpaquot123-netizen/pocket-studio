@@ -1,0 +1,47 @@
+Écran 66 (540x1170)
+icône (dossier ouvert) ✓ « 底特律 techno 已保存 » @ 161,42
+bouton « 专业 » @ 350,42
+icône ● @ 423,42
+bouton ▶ « 这个段落 » @ 495,42
+bouton « 126  BPM » @ 73,114
+icône « 高潮 3 小节 81/176 » ▾ @ 231,114
+bouton (flèches en boucle) [état « 关 »] @ 414,114
+bouton « ? » @ 495,114
+image (courbe) @ 0,0
+bouton « 1 小节 » @ 95,180
+bouton « 2 » @ 193,180
+bouton « 4 » @ 274,180
+bouton « 8 » [sélectionné] @ 355,180
+bouton « 16 » @ 436,180
+bouton « ? » @ 105,249
+texte « 格式 » @ 63,249
+bouton « M4A · 适合分享 » @ 142,319
+bouton « WAV · 最高品质 » [sélectionné] @ 351,319
+texte « 录音棚品质，所有软件都能打开。体积最大。 » @ 234,381
+texte « 目标响度 » @ 84,428
+bouton « ? » @ 147,428
+bouton « 流媒体 · −14 LUFS » @ 155,492
+bouton « 俱乐部 · −8 LUFS » [sélectionné] @ 385,492
+bouton « 自动（底特律 techno） · −8 LUFS » @ 230,573
+bouton « 关闭 » @ 88,654
+texte « 像夜店一样响（−8 LUFS），在最响的段落测量。你的风格已经这么响了：这里 Club 和 Auto 的目标响度相同。 » @ 270,737
+texte « 结尾淡出 » @ 84,805
+bouton « 无 » [coupé, sélectionné] @ 78,845
+bouton « 短 (3 秒) » [coupé] @ 188,845
+bouton « 长 (8 秒) » [coupé] @ 328,845
+bouton (boussole) « 向导  · 底鼓：音色、Pattern、在哪里播放 36 % » ⌃ [état « 已收起 »] @ 270,882
+icône (dossier ouvert) « 歌曲 » @ 48,954
+icône ↶ « 撤销 » @ 139,954
+icône ↷ « 重做 » [désactivé] @ 224,954
+bouton ▶ « 歌曲 » @ 309,954
+texte « 126 速度 » @ 400,954
+icône (trois points reliés) « 分享 » @ 491,954
+onglet (ligne brisée et points) « 结构 » @ 49,1050
+onglet (touches de piano) « 音色 » @ 160,1050
+onglet (curseurs) « 混音 » [sélectionné] @ 271,1050
+onglet (neuf points) « Live » @ 381,1050
+onglet ⋮ « 更多 » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  记一笔 » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « 反馈模式 » @ 138,1140

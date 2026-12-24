@@ -1,0 +1,6 @@
+Écran 81 (540x1170)
+texte « Renommer » @ 365,686
+texte « Dupliquer » @ 365,758
+texte « Partager le morceau (.zip) » @ 365,830
+texte « Copie d'avant cette séance » @ 365,902
+texte « Supprimer » @ 365,974

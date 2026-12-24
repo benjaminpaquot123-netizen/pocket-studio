@@ -1,0 +1,4 @@
+Écran 76 (616x1371)
+texte « Copier la note » @ 414,368
+texte « Dupliquer » @ 414,440
+texte « Supprimer la note » @ 414,512

@@ -1,0 +1,12 @@
+Écran 66 (616x1371)
+icône ← @ 42,42
+texte « Les mots de la musique » @ 264,29
+texte « Touche ▶ pour entendre chaque mot. » @ 248,63
+champ (loupe) contenu « gamme » @ 308,129
+icône ✕ @ 562,129
+texte « Gamme » @ 87,231
+bouton ▶ @ 535,252
+texte « Les notes qui vont bien ensemble dans un morceau, rangées de la plus grave à la plus aiguë. Écoute : une gamme jouée note après note, en montant. » @ 260,315
+texte « Note tonique » @ 116,453
+bouton ▶ @ 535,474
+texte « La note « maison » de la gamme : une mélodie qui finit dessus sonne terminée. Écoute : la première phrase reste en l'air, la deuxième rentre à la maison. » @ 260,537

@@ -1,0 +1,48 @@
+Écran 8 (900x1509)
+icône (dossier ouvert) « Disco / funk » @ 326,42
+bouton « Simple » @ 695,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 116  Tempo » @ 83,114
+icône « Build-up bar 25/96 » ▾ @ 241,114
+bouton « ? » @ 855,114
+titre « MY TRACKS » @ 127,204
+texte « Tap a track's name to change its sound; ▶ to hear it alone. » @ 307,247
+bouton « Drums Change the sound » › @ 316,315
+bouton ▶ « Hear alone » @ 688,315
+icône (curseurs) @ 822,315
+bouton « Bass Change the sound » › @ 316,425
+bouton ▶ « Hear alone » @ 688,425
+icône (curseurs) @ 822,425
+bouton « Stabs Change the sound » › @ 316,535
+bouton ▶ « Hear alone » @ 688,535
+icône (curseurs) @ 822,535
+bouton « Lead Change the sound » › @ 316,645
+bouton ▶ « Hear alone » @ 688,645
+icône (curseurs) @ 822,645
+bouton « Double Change the sound » › @ 316,755
+bouton ▶ « Hear alone » @ 688,755
+icône (curseurs) @ 822,755
+bouton « Texture Change the sound » › @ 316,865
+bouton ▶ « Hear alone » @ 688,865
+icône (curseurs) @ 822,865
+titre « THE SONG » @ 140,994
+bouton « ? » @ 217,994
+texte « Tap a part to set its length; ▶ plays it right after the current one. » @ 331,1040
+bouton (boussole) « Guide » ⌄ [état « open »] @ 450,1089
+texte « The Guide is reading your song… » @ 207,1149
+texte « ↓ More below » @ 450,1227
+icône ↶ « Undo » [désactivé] @ 124,1293
+image ↷ @ 284,1283
+bouton ■ « the song » @ 444,1293
+texte « 116 Tempo » @ 610,1293
+icône ⋮ « More » @ 776,1293
+onglet (lignes et note) « My song » [sélectionné] @ 85,1389
+onglet (quatre carrés) « Rhythm » @ 268,1389
+onglet (touches de piano) « Keyboard » @ 451,1389
+onglet (curseurs) « Mix » @ 633,1389
+onglet (trois points reliés) « Share » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

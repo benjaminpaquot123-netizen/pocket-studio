@@ -1,0 +1,55 @@
+Écran 77 (588x1278)
+icône (dossier ouvert) ✓ « Reggaeton تم الحفظ » @ 408,42
+bouton « محترف » @ 195,42
+icône ● @ 117,42
+bouton ▶ « هذا الجزء » @ 45,42
+bouton « 96  BPM » @ 523,126
+icône « مقدمة البداية 1/78 » ▾ @ 385,126
+bouton (flèches en boucle) [état « متوقف »] @ 126,126
+bouton « ? » @ 45,126
+onglet « الخط الزمني » [sélectionné] @ 505,207
+onglet « الأجزاء » @ 385,207
+bouton » [sélectionné] @ 291,207
+bouton (flèches en boucle) @ 219,207
+icône (courbe) [sélectionné] @ 144,207
+icône ⇕ [coupé] @ 84,207
+icône (quatre coins) @ 36,207
+dessin @ 381,286
+texte « الأجزاء » @ 42,269
+texte « المازورات » @ 50,309
+icône (loupe +) @ 534,303
+icône (loupe −) @ 534,375
+icône (flèches vers les coins) @ 534,421
+dessin « الخط الزمني: 21 مقطعًا · 9 أجزاء مختلفة، 7 مسارات » [coupé] @ 381,389
+texte « الطبول » @ 54,351
+bouton (casque) [état « متوقف »] @ 125,394
+bouton (haut-parleur et ondes) [allumé, état « يعمل »] @ 56,394
+texte « أورغ » [coupé] @ 45,431
+bouton (boussole) « المرشد  · الطول وشبكة الـ8 مازورات 33 % » ⌄ [état « مفتوح »] @ 294,488
+bouton « حفظ » [coupé] @ 294,547
+texte « ما هو موجود يبدو صحيحًا بالفعل: اتركه. » @ 401,589
+texte « افتح شاشة الإعداد » @ 481,639
+texte « ↗ عرض الأجزاء » @ 294,702
+texte « الكلمة: مازورة مجموعة من 4 نبضات: «1، 2، 3، 4». الصنج يحدد بداية كل مازورة. » @ 258,807
+icône ▶ @ 510,807
+bouton « لاحقًا » @ 507,918
+bouton « تخطٍّ » @ 422,918
+bouton « اعرف المزيد » @ 309,918
+bouton « لا تقترح مجددًا » @ 158,918
+texte « ↓ المزيد في الأسفل » @ 441,992
+texte « ↓ البطاقة » @ 146,992
+icône (dossier ouvert) « الأغاني » @ 540,1060
+icône ↶ « تراجع » @ 441,1060
+icône ↷ « إعادة » [désactivé] @ 348,1060
+bouton ▶ « الأغنية » @ 255,1060
+texte « 96 السرعة » @ 156,1060
+icône (trois points reliés) « مشاركة » @ 57,1060
+onglet (ligne brisée et points) « البنية » [sélectionné] @ 534,1158
+onglet (touches de piano) « الأصوات » @ 414,1158
+onglet (curseurs) « المكس » @ 294,1158
+onglet (neuf points) « المباشر » @ 174,1158
+onglet ⋮ « المزيد » @ 54,1158
+texte « ●  REC » @ 228,1248
+texte « ✎  دوّن » @ 132,1248
+texte « ⋯ » @ 48,1248
+texte « وضع الملاحظات » @ 426,1248

@@ -1,0 +1,26 @@
+Écran 10 (540x1170)
+dessin @ 270,100
+texte « 准备好分享了吗？ » @ 161,161
+icône ✕ @ 474,183
+bouton « ↓ 下面还有 » @ 103,210
+champ « 名称 » contenu « 底特律 techno » @ 270,296
+icône ✕ @ 474,303
+texte « 36 个段落 · 14 个不同部分 » @ 233,393
+texte « 5:35 » @ 66,404
+bouton ■ «  停止 » @ 436,431
+texte « 音量：−8.0，你的风格的常用音量 » @ 190,438
+texte « 详情 » @ 278,475
+bouton « ? » @ 328,475
+interrupteur « 同时重命名歌曲 » [non coché] @ 270,552
+bouton « 流媒体 » @ 179,642
+bouton « 俱乐部 » @ 301,642
+texte « 目标响度 » @ 72,642
+bouton « 自动（按风格） » [sélectionné] @ 128,723
+bouton « 关闭 » @ 282,723
+bouton « ? » @ 358,723
+texte (rond coché) « 一切就绪：没有忘关的独奏，没有被静音的音轨。 » @ 270,807
+bouton « M4A · 适合分享 » [sélectionné] @ 130,910
+bouton « WAV · 最高品质 » @ 342,910
+bouton (trois points reliés) «   分享 » @ 270,1006
+bouton (dossier) « 我的文件 找到并分享：M4A、WAV、视频、.zip » › @ 248,1118
+bouton « ? » @ 488,1118

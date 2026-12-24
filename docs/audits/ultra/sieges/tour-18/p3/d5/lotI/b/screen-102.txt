@@ -1,0 +1,38 @@
+Écran 102 (616x1371)
+dessin @ 308,36
+texte « Lead » @ 262,108
+texte « Fermer » @ 537,108
+texte « Effets » @ 53,167
+texte « Effets en place : 0 sur 8 » @ 144,212
+texte « Aucun pour l'instant : ajoute un effet, ou touche une ambiance toute prête. » @ 308,260
+bouton ✕ «   Fermer la liste des effets » @ 308,329
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 302,384
+texte « Distorsion & couleur » @ 129,422
+bouton + « Égaliseur » @ 109,482
+bouton + « Saturation » @ 293,482
+bouton + « Bitcrusher » @ 482,482
+bouton + « EQ paramétrique » @ 146,557
+bouton + « Vieux vinyle » @ 377,557
+bouton + « Talkie-walkie » @ 130,632
+bouton + « Distorsion » @ 335,632
+bouton + « Basse audible » @ 132,707
+texte « Filtres & mouvement » @ 129,767
+bouton + « Chorus » @ 98,827
+bouton + « Filtre » @ 243,827
+bouton + « Flanger » @ 390,827
+bouton + « Phaser » @ 96,902
+bouton + « Trémolo » @ 257,902
+bouton + « Wah-wah » @ 431,902
+bouton + « Auto-pan » @ 109,977
+bouton + « Wobble » @ 279,977
+texte « Espace » @ 62,1037
+bouton + « Élargisseur » @ 119,1097
+bouton + « Écho » @ 285,1097
+bouton + « Écho ping-pong » @ 143,1172
+bouton + « Réverbe » @ 349,1172
+texte « Dynamique » @ 83,1232
+bouton + « Compresseur » @ 130,1292
+bouton + « Pompe » @ 317,1292
+bouton + « Noise gate » @ 490,1292
+bouton + « OTT multibande » [coupé] @ 143,1357
+bouton + « Écrêteur doux » [coupé] @ 379,1357

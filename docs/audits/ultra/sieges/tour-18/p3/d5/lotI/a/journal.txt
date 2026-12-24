@@ -1,0 +1,446 @@
+#0 SIEGE lang=id device=phone411 font=100 mode=pro theme=- fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=10.2 simule_s=2.4 jvm_s=21.3 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE cdc151a2be | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 308 499
+#1 DOIGT launch_new « Lagu baru »
+#2 ROUTE dialogue:new_project | MODE pro | EMPREINTE 13c13ec723 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 134 330
+#2 DOIGT one_touch_lofi « Lo-fi hip-hop »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE c034929c52 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 308 921
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE ef4ba0fb52 | project=p-7ff364b8 no tuto
+#4 SON Son : le morceau joue (partie « A »).
+#4 LAYOUT CUT « Counter-melody » ellipsized (« … »)
+#4 LAYOUT TARGET « Suara Drum Mute Drum aktif » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Solo trek Drum mati » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Suara Bass Mute Bass aktif » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Solo trek Bass mati » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Suara Pad Mute Pad aktif » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Solo trek Pad mati » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Suara Lead Mute Lead aktif » 40 x 22 dp (touch 48 x 48)
+#4 LAYOUT TARGET « Solo trek Lead mati » 40 x 22 dp (touch 48 x 48)
+#4 > retour
+#4 RETOUR
+#5 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 8c1efe5a21 | project=p-7ff364b8 no tuto
+#5 SON Son : le morceau joue (partie « A »).
+#5 LAYOUT CUT «  · Kick: suara, pola, di mana ia dimainkan » ellipsized (« … »)
+#5 LAYOUT TARGET « Suara Counter-melody Mute Counter-melody aktif » 40 x 22 dp (touch 48 x 48)
+#5 LAYOUT TARGET « Solo trek Counter-melody mati » 40 x 22 dp (touch 48 x 48)
+#5 > retour
+#5 RETOUR
+#6 ROUTE launch | MODE pro | EMPREINTE c676bd9342 | project=p-7ff364b8 no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 308 499
+#6 DOIGT launch_new « Lagu baru »
+#7 ROUTE dialogue:new_project | MODE pro | EMPREINTE 13c13ec723 | project=p-7ff364b8 no tuto
+#7 SON Son : rien ne joue.
+#7 > touche 308 492
+#7 DOIGT starter_wizard « Buatkan aku lagu »
+#8 ROUTE dialogue:wizard | MODE pro | EMPREINTE e099ea8ddc | project=p-7ff364b8 no tuto
+#8 SON Son : rien ne joue.
+#8 LAYOUT CONTRAST « ? » 4.26:1 (needs 4.5:1, 12 sp)
+#8 LAYOUT CONTRAST « Hapus » 4.24:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Hapus » 4.44:1 (needs 4.5:1, 14 sp)
+#8 LAYOUT CONTRAST « Deep house · 1 suara » 2.14:1 (needs 4.5:1, 16 sp)
+#8 LAYOUT CONTRAST « Hapus » 1.68:1 (needs 4.5:1, 14 sp)
+#8 > touche 375 120
+#8 DOIGT wizard_mode_change « Ganti »
+#9 ROUTE dialogue:mode_step | MODE pro | EMPREINTE 7960aa5652 | project=p-7ff364b8 no tuto
+#9 SON Son : rien ne joue.
+#9 LAYOUT CONTRAST « Pilihan terakhirmu » 3.82:1 (needs 4.5:1, 13 sp)
+#9 > touche 308 723
+#9 DOIGT mode_card_simple « Simpel »
+#10 ROUTE dialogue:wizard | MODE simple | EMPREINTE 2d764b7532 | project=p-7ff364b8 no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 408 120
+#10 DOIGT wizard_mode_change « Ganti »
+#11 ROUTE dialogue:mode_step | MODE simple | EMPREINTE 3dca6cca36 | project=p-7ff364b8 no tuto
+#11 SON Son : rien ne joue.
+#11 LAYOUT CONTRAST « Pilihan terakhirmu » 3.85:1 (needs 4.5:1, 13 sp)
+#11 > touche 308 921
+#11 DOIGT mode_card_pro « Pro »
+#12 ROUTE dialogue:wizard | MODE pro | EMPREINTE e099ea8ddc | project=p-7ff364b8 no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 308 603
+#12 DOIGT wizard_family_Hip-hop « Hip-hop »
+#13 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8555ab32d9 | project=p-7ff364b8 no tuto
+#13 SON Son : rien ne joue.
+#13 LAYOUT CUT « Rap masa kini, lahir di Atlanta: 808 yang menggetarkan, hi-hat yang bergulir sangat cepat, clap berat, dan melodi yang berulang. » ellipsized (« … »)
+#13 LAYOUT CUT « Sisi gelap trap, dari London sampai Paris: 808 yang meluncur, snare di luar ketukan, dan hi-hat yang melompat-lompat. » ellipsized (« … »)
+#13 LAYOUT CUT « Suara video drift: melodi cowbell yang berulang, 808 terdistorsi yang menggeram, dan drum yang menghantam keras. » ellipsized (« … »)
+#13 LAYOUT CUT « Sebagai gambaran: Kordhell – Murder in My Mind (2022) » ellipsized (« … »)
+#13 LAYOUT CUT « Rap elektronik London, cepat dan mentah: drum kering penuh celah, bass square yang menggeram, dan akor kecil yang dingin. » ellipsized (« … »)
+#13 LAYOUT CONTRAST « Rap elektronik London, cepat dan mentah: drum kering penuh celah, bass square yang menggeram, dan akor kecil yang dingin. » 2.07:1 (needs 4.5:1, 13 sp)
+#13 > glisse 308 1200 308 500
+#13 DOIGT wizard_style_boom_bap « Boom bap »
+#14 ROUTE dialogue:wizard | MODE pro | EMPREINTE 59a83bcd6b | project=p-7ff364b8 no tuto
+#14 SON Son : rien ne joue.
+#14 LAYOUT CUT « Musik dansa dari New Jersey, bintang TikTok: lima kick yang memantul, potongan vokal kecil yang berulang, dan penuh energi. » ellipsized (« … »)
+#14 LAYOUT CUT « Sebagai gambaran: Lil Uzi Vert – Just Wanna Rock (2022) » ellipsized (« … »)
+#14 LAYOUT CUT « Hip-hop lembut ala video “Lofi Girl”, cocok buat belajar: akor jazz di piano elektrik, drum yang lembut, dan kresek piringan hitam lama. » ellipsized (« … »)
+#14 > touche 350 1016
+#14 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#15 ROUTE dialogue:wizard | MODE pro | EMPREINTE ac1aec8515 | project=p-7ff364b8 no tuto
+#15 SON Son : rien ne joue.
+#15 > touche 336 1211
+#15 DOIGT wizard_style_choose_lofi « Pilih gaya ini dan lanjut »
+#16 ROUTE dialogue:wizard | MODE pro | EMPREINTE c943a5299a | project=p-7ff364b8 no tuto
+#16 SON Son : rien ne joue.
+#16 LAYOUT CONTRAST « Lengkap » 4.44:1 (needs 4.5:1, 16 sp)
+#16 > touche 308 903
+#16 DOIGT wizard_style_packs_download « Unduh suara gayanya »
+#17 ROUTE dialogue:wizard | MODE pro | EMPREINTE 5287a3ef57 | project=p-7ff364b8 no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 86 960
+#17 DOIGT wizard_mood_dark « Gelap / epik »
+#18 ROUTE dialogue:wizard | MODE pro | EMPREINTE e6c055b364 | project=p-7ff364b8 no tuto
+#18 SON Son : l'assistant fait écouter les accords de l'ambiance « Sombre / épique » sur le rythme du style.
+#18 LAYOUT CONTRAST « Gelap / epik » 4.30:1 (needs 4.5:1, 16 sp)
+#18 > touche 158 1317
+#18 DOIGT wizard_back « Kembali »
+#19 ROUTE dialogue:wizard | MODE pro | EMPREINTE 5e7ea73bea | project=p-7ff364b8 no tuto
+#19 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#19 > touche 308 630
+#19 DOIGT wizard_family_Hip-hop « Hip-hop »
+#20 ROUTE dialogue:wizard | MODE pro | EMPREINTE 40c8772731 | project=p-7ff364b8 no tuto
+#20 SON Son : rien ne joue.
+#20 > glisse 200 1250 200 350
+#20 DOIGT rien (texte « Amapiano · 2 suara »)
+#21 ROUTE dialogue:wizard | MODE pro | EMPREINTE a5583d2f32 | project=p-7ff364b8 no tuto
+#21 SON Son : rien ne joue.
+#21 > glisse 200 1250 200 350
+#21 DOIGT rien
+#22 ROUTE dialogue:wizard | MODE pro | EMPREINTE 5ccd92d2fb | project=p-7ff364b8 no tuto
+#22 SON Son : rien ne joue.
+#22 > touche 522 637
+#22 DOIGT wizard_delete_lofi « Hapus »
+#23 ROUTE dialogue:wizard | MODE pro | EMPREINTE 3f999bd974 | project=p-7ff364b8 no tuto
+#23 SON Son : rien ne joue.
+#23 > glisse 200 300 200 1300
+#23 DOIGT rien (texte « Jersey club · 3 suara »)
+#24 ROUTE dialogue:wizard | MODE pro | EMPREINTE 1ecbef4738 | project=p-7ff364b8 no tuto
+#24 SON Son : rien ne joue.
+#24 > glisse 200 300 200 1300
+#24 DOIGT rien
+#25 ROUTE dialogue:wizard | MODE pro | EMPREINTE 40c8772731 | project=p-7ff364b8 no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 308 630
+#25 DOIGT wizard_family_Hip-hop « Hip-hop »
+#26 ROUTE dialogue:wizard | MODE pro | EMPREINTE 32ad388583 | project=p-7ff364b8 no tuto
+#26 SON Son : rien ne joue.
+#26 > glisse 308 1200 308 500
+#26 DOIGT wizard_style_boom_bap « Boom bap »
+#27 ROUTE dialogue:wizard | MODE pro | EMPREINTE 38c2165f93 | project=p-7ff364b8 no tuto
+#27 SON Son : rien ne joue.
+#27 > touche 336 1238
+#27 DOIGT wizard_style_choose_lofi « Pilih gaya ini dan lanjut »
+#28 ROUTE dialogue:wizard | MODE pro | EMPREINTE 474fdf3f3c | project=p-7ff364b8 no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 308 903
+#28 DOIGT wizard_style_packs_download « Unduh suara gayanya »
+#29 ROUTE dialogue:wizard | MODE pro | EMPREINTE 12edf9b36a | project=p-7ff364b8 no tuto
+#29 SON Son : rien ne joue.
+#29 > touche 86 960
+#29 DOIGT wizard_mood_happy « Ceria / energik »
+#30 ROUTE dialogue:wizard | MODE pro | EMPREINTE 4cc66ce1ff | project=p-7ff364b8 no tuto
+#30 SON Son : rien ne joue.
+#30 LAYOUT CONTRAST « Ceria / energik » 4.30:1 (needs 4.5:1, 16 sp)
+#30 > touche 574 48
+#30 DOIGT wizard_close
+#31 ROUTE dialogue:new_project | MODE pro | EMPREINTE d1580c682f | project=p-7ff364b8 no tuto
+#31 SON Son : un son de la bibliothèque a joué depuis l'écran d'avant (fini).
+#31 > touche 308 492
+#31 DOIGT starter_wizard « Buatkan aku lagu »
+#32 ROUTE dialogue:wizard | MODE pro | EMPREINTE e099ea8ddc | project=p-7ff364b8 no tuto
+#32 SON Son : rien ne joue.
+#32 > touche 308 603
+#32 DOIGT wizard_family_Hip-hop « Hip-hop »
+#33 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8555ab32d9 | project=p-7ff364b8 no tuto
+#33 SON Son : rien ne joue.
+#33 > glisse 308 1200 308 500
+#33 DOIGT wizard_style_boom_bap « Boom bap »
+#34 ROUTE dialogue:wizard | MODE pro | EMPREINTE 59a83bcd6b | project=p-7ff364b8 no tuto
+#34 SON Son : rien ne joue.
+#34 > touche 350 1016
+#34 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#35 ROUTE dialogue:wizard | MODE pro | EMPREINTE ac1aec8515 | project=p-7ff364b8 no tuto
+#35 SON Son : rien ne joue.
+#35 > touche 336 1211
+#35 DOIGT wizard_style_choose_lofi « Pilih gaya ini dan lanjut »
+#36 ROUTE dialogue:wizard | MODE pro | EMPREINTE ad6912d7b3 | project=p-7ff364b8 no tuto
+#36 SON Son : rien ne joue.
+#36 > touche 308 228
+#36 DOIGT wizard_create_now « Buat sekarang dengan pilihan yang disara »
+#37 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE 87944d269f | project=p-e921d97d no tuto
+#37 SON Son : rien ne joue.
+#37 LAYOUT TARGET « Suara Piano Mute Piano aktif » 40 x 22 dp (touch 48 x 48)
+#37 LAYOUT TARGET « Solo trek Piano mati » 40 x 22 dp (touch 48 x 48)
+#37 > touche 348 1155
+#37 DOIGT thumb_play « Putar lagu »
+#38 ROUTE tab_Structure | MODE pro | EMPREINTE 33e26f115e | project=p-e921d97d no tuto
+#38 SON Son : le morceau joue (partie « A »).
+#38 LAYOUT CONTRAST « BAB 1 · SUARA DAN POLA » 4.30:1 (needs 4.5:1, 12 sp)
+#38 > touche 462 1089
+#38 DOIGT guide_card_below « ↓ Pilihannya »
+#39 ROUTE tab_Structure | MODE pro | EMPREINTE 8e82a598da | project=p-e921d97d no tuto
+#39 SON Son : le morceau joue (partie « A »).
+#39 LAYOUT CONTRAST « ↗ » 3.42:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « Lembar trek “Kick” » 3.95:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « ↗ » 3.43:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « Ide suara lain » 3.97:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « ↗ » 3.44:1 (needs 4.5:1, 14 sp)
+#39 LAYOUT CONTRAST « Di mana ia dimainkan » 4.03:1 (needs 4.5:1, 14 sp)
+#39 > touche 308 925
+#39 DOIGT guide_open_other « Buka layar: Ide suara lain »
+#40 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 6d9b91e65e | project=p-e921d97d no tuto
+#40 SON Son : le morceau joue (partie « A »).
+#40 LAYOUT OVERLAP « Pad 1 · Kick 4 » over the touchable « Tutup panel » (138 x 28 dp)
+#40 LAYOUT OVERLAP « Tutup » over the touchable « Tutup panel » (39 x 20 dp)
+#40 LAYOUT OVERLAP « Dengar sendiri » over the touchable « Tutup panel » (103 x 20 dp)
+#40 LAYOUT OVERLAP « Suara » over the touchable « Tutup panel » (39 x 20 dp)
+#40 LAYOUT OVERLAP « Suara asli » over the touchable « Tutup panel » (67 x 20 dp)
+#40 LAYOUT OVERLAP « Kick » over the touchable « Tutup panel » (30 x 20 dp)
+#40 LAYOUT OVERLAP « Kick 2 » over the touchable « Tutup panel » (43 x 20 dp)
+#40 LAYOUT OVERLAP « Semua suara… » over the touchable « Tutup panel » (98 x 20 dp)
+#40 LAYOUT OVERLAP « Volume pad » over the touchable « Tutup panel » (78 x 20 dp)
+#40 LAYOUT OVERLAP « 80% » over the touchable « Tutup panel » (33 x 17 dp)
+#40 LAYOUT OVERLAP « Pan pad » over the touchable « Tutup panel » (54 x 20 dp)
+#40 LAYOUT OVERLAP « Tengah » over the touchable « Tutup panel » (51 x 17 dp)
+#40 LAYOUT OVERLAP « Mute pad ini » over the touchable « Tutup panel » (84 x 20 dp)
+#40 LAYOUT OVERLAP « Layer » over the touchable « Tutup panel » (37 x 20 dp)
+#40 LAYOUT OVERLAP « ? » over the touchable « Tutup panel » (7 x 15 dp)
+#40 LAYOUT OVERLAP « Pukulan keras: suara lain. Suara pad sendiri tetap untuk pukulan pelan. » over the touchable « Tutup panel » (335 x 36 dp)
+#40 LAYOUT OVERLAP « Tambah layer » over the touchable « Tutup panel » (92 x 20 dp)
+#40 > touche 163 728
+#40 DOIGT pad_sound_1 « Kick 2 »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE 535aed751c | project=p-e921d97d no tuto
+#41 SON Son : le morceau joue (partie « A ») ; le pad « Kick 2 (pad 1) » sonne.
+#41 LAYOUT OVERLAP « Lo-fi hip-hop 2 » over « “Kick 2 (pad 1)” ada di pad 1, menggantikan “Kick 4”. » (116 x 19 dp)
+#41 LAYOUT OVERLAP « Tersimpan » over « “Kick 2 (pad 1)” ada di pad 1, menggantikan “Kick 4”. » (66 x 18 dp)
+#41 LAYOUT OVERLAP « Pro » over « “Kick 2 (pad 1)” ada di pad 1, menggantikan “Kick 4”. » (24 x 20 dp)
+#41 LAYOUT OVERLAP « Lo-fi hip-hop 2 » over the touchable « Tutup » (118 x 19 dp)
+#41 LAYOUT OVERLAP « Tersimpan » over the touchable « Tutup » (66 x 18 dp)
+#41 LAYOUT OVERLAP « Pro » over the touchable « Tutup » (24 x 20 dp)
+#41 LAYOUT OVERLAP « A » over the touchable « Tutup » (11 x 17 dp)
+#41 LAYOUT OVERLAP « bagian ini » over the touchable « Tutup » (41 x 13 dp)
+#41 LAYOUT OVERLAP « “Kick 2 (pad 1)” ada di pad 1, menggantikan “Kick 4”. » over the touchable « Mode Pro. Sentuh untuk ganti mode. Ganti » (40 x 40 dp)
+#41 LAYOUT OVERLAP « Urungkan » over the touchable « Putar bagian ini Putar bagian ini » (26 x 20 dp)
+#41 LAYOUT CONTRAST « Urungkan » 3.63:1 (needs 4.5:1, 14 sp)
+#41 LAYOUT LABEL « done_bar » touchable without text nor description
+#41 > touche 280 547
+#41 DOIGT guide_bar « Panduan »
+#42 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 88ee57f520 | project=p-e921d97d no tuto
+#42 SON Son : le morceau joue (partie « A »).
+#42 > glisse 500 183 100 183
+#42 DOIGT track_0 « Bass »
+#43 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e420842a03 | project=p-e921d97d no tuto
+#43 SON Son : le morceau joue (partie « A »).
+#43 > touche 484 183
+#43 DOIGT track_2 « Lead »
+#44 ROUTE synth/tab_Sons | MODE pro | EMPREINTE ff5b9d05ac | project=p-e921d97d no tuto
+#44 SON Son : le morceau joue (partie « C »).
+#44 LAYOUT TARGET « C 4 C Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « D 4 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « E 4 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « F 4 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « G 4 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « A 4 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « C 5 C Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « D 5 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « E 5 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « F 5 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « G 5 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « A 5 Putar » 23 x 150 dp (touch 48 x 150)
+#44 LAYOUT TARGET « B♭ 4 Putar » 16 x 91 dp (touch 48 x 91)
+#44 LAYOUT TARGET « B♭ 5 Putar » 16 x 91 dp (touch 48 x 91)
+#44 > touche 217 378
+#44 DOIGT mode_notes « Not »
+#45 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 979e1824c8 | project=p-e921d97d no tuto
+#45 SON Son : le morceau joue (partie « C »).
+#45 > touche 400 936
+#45 DOIGT rien
+#46 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 1766831eb1 | project=p-e921d97d no tuto
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 56 1251
+#46 DOIGT tab_Structure « Struktur »
+#47 ROUTE timeline_screen/tab_Structure | MODE pro | EMPREINTE cb790d32cd | project=p-e921d97d no tuto
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 204 183
+#47 DOIGT structure_parts « Bagian »
+#48 ROUTE session/tab_Structure | MODE pro | EMPREINTE ee4052debc | project=p-e921d97d no tuto
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 466 866
+#48 DOIGT dans:part_0
+#49 ROUTE session/tab_Structure | MODE pro | EMPREINTE aa17398663 | project=p-e921d97d no tuto
+#49 SON Son : la musique du projet joue en boucle.
+#49 > touche 152 1155
+#49 DOIGT thumb_undo « Urungkan »
+#50 ROUTE session/tab_Structure | MODE pro | EMPREINTE 00a9725b8f | project=p-e921d97d no tuto
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 250 1155
+#50 DOIGT thumb_redo « Ulangi »
+#51 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3540e6869d | project=p-e921d97d no tuto
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 348 1155
+#51 DOIGT thumb_play « Putar lagu »
+#52 ROUTE session/tab_Structure | MODE pro | EMPREINTE 58a169d306 | project=p-e921d97d no tuto
+#52 SON Son : le morceau joue (partie « A »).
+#52 > retour
+#52 RETOUR
+#53 ROUTE launch | MODE pro | EMPREINTE da250df5bd | project=p-e921d97d no tuto
+#53 SON Son : rien ne joue.
+#53 > touche 308 499
+#53 DOIGT launch_new « Lagu baru »
+#54 ROUTE dialogue:new_project | MODE pro | EMPREINTE 13c13ec723 | project=p-e921d97d no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 308 492
+#54 DOIGT starter_wizard « Buatkan aku lagu »
+#55 ROUTE dialogue:wizard | MODE pro | EMPREINTE e099ea8ddc | project=p-e921d97d no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 286 804
+#55 DOIGT help_Pack suara « Apa itu “Pack suara”? »
+#55 AIDE help_Pack
+#56 ROUTE dialogue:« Pack suara » | MODE pro | EMPREINTE 4cc862cb27 | project=p-e921d97d no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 500 799
+#56 DOIGT #8151 « Oke, paham »
+#57 ROUTE dialogue:wizard | MODE pro | EMPREINTE e099ea8ddc | project=p-e921d97d no tuto
+#57 SON Son : rien ne joue.
+#57 > glisse 200 1250 200 250
+#57 DOIGT rien
+#58 ROUTE dialogue:wizard | MODE pro | EMPREINTE a3fe4e2710 | project=p-e921d97d no tuto
+#58 SON Son : rien ne joue.
+#58 > glisse 200 1250 200 250
+#58 DOIGT rien
+#59 ROUTE dialogue:wizard | MODE pro | EMPREINTE 70d03914ae | project=p-e921d97d no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 522 746
+#59 DOIGT wizard_delete_instrument_piano_salamander « Hapus »
+#60 ROUTE dialogue:wizard | MODE pro | EMPREINTE dfedd73a8c | project=p-e921d97d no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 574 48
+#60 DOIGT wizard_close
+#61 ROUTE dialogue:new_project | MODE pro | EMPREINTE 13c13ec723 | project=p-e921d97d no tuto
+#61 SON Son : rien ne joue.
+#61 > retour
+#61 RETOUR
+#62 ROUTE launch | MODE pro | EMPREINTE b0c1c82f62 | project=p-e921d97d no tuto
+#62 SON Son : rien ne joue.
+#62 > touche 308 294
+#62 DOIGT launch_continue « Lanjut »
+#63 ROUTE session/tab_Structure | MODE pro | EMPREINTE 3d378ff023 | project=p-e921d97d no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 181 1251
+#63 DOIGT tab_Sons « Suara »
+#64 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 0aee8e7b45 | project=p-e921d97d no tuto
+#64 SON Son : rien ne joue.
+#64 > touche 244 186
+#64 DOIGT track_1 « Piano »
+#65 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 772d42f6f2 | project=p-e921d97d no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 348 1155
+#65 DOIGT thumb_play « Putar lagu »
+#66 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 2cdcba531c | project=p-e921d97d no tuto
+#66 SON Son : le morceau joue (partie « A »).
+#66 > retour
+#66 RETOUR
+#67 ROUTE session/tab_Structure | MODE pro | EMPREINTE 208e78e200 | project=p-e921d97d no tuto
+#67 SON Son : le morceau joue (partie « A »).
+#67 > touche 308 499
+#67 DOIGT rien
+#68 ROUTE session/tab_Structure | MODE pro | EMPREINTE 59eea5934a | project=p-e921d97d no tuto
+#68 SON Son : le morceau joue (partie « A »).
+#68 > touche 308 492
+#68 DOIGT rien
+#69 ROUTE session/tab_Structure | MODE pro | EMPREINTE c950593a7d | project=p-e921d97d no tuto
+#69 SON Son : le morceau joue (partie « A »).
+#69 LAYOUT CONTRAST « A · Intro » 2.94:1 (needs 3.0:1, 18 sp)
+#69 > touche 308 603
+#69 DOIGT song_chords « Akor lagu »
+#70 ROUTE dialogue:song_chords_sheet | MODE pro | EMPREINTE 7a31c18351 | project=p-e921d97d no tuto
+#70 SON Son : le morceau joue (partie « A »).
+#70 LAYOUT OVERLAP « Akor lagu » over the touchable « Tutup panel » (101 x 28 dp)
+#70 LAYOUT OVERLAP « Kunci nada: F mayor. Trek yang mengikuti berubah bersama akornya, di semua bagian. » over the touchable « Tutup panel » (335 x 40 dp)
+#70 LAYOUT OVERLAP « Terapkan ke seluruh lagu » over the touchable « Tutup panel » (171 x 20 dp)
+#70 LAYOUT OVERLAP « Sentuh progresi: langsung terdengar, di seluruh lagu, sebelum diterapkan. » over the touchable « Tutup panel » (376 x 36 dp)
+#70 LAYOUT OVERLAP « Progresi untuk seluruh lagu » over the touchable « Tutup panel » (186 x 20 dp)
+#70 LAYOUT OVERLAP « I–V–vi–IV  ·  F C Dm B♭ » over the touchable « Tutup panel » (147 x 20 dp)
+#70 LAYOUT OVERLAP « vi–IV–I–V  ·  Dm B♭ F C » over the touchable « Tutup panel » (147 x 20 dp)
+#70 LAYOUT OVERLAP « ii–V–I–I  ·  Gm C F F » over the touchable « Tutup panel » (127 x 20 dp)
+#70 LAYOUT OVERLAP « I–vi–iii–V  ·  F Dm Am C » over the touchable « Tutup panel » (154 x 20 dp)
+#70 LAYOUT OVERLAP « I–IV–V–I  ·  F B♭ C F » over the touchable « Tutup panel » (124 x 20 dp)
+#70 LAYOUT OVERLAP « Bagian demi bagian (satu kotak = satu birama) » over the touchable « Tutup panel » (312 x 20 dp)
+#70 LAYOUT OVERLAP « A · Intro  ·  ditemukan di notmu » over the touchable « Tutup panel » (207 x 20 dp)
+#70 LAYOUT OVERLAP « F » over the touchable « Tutup panel » (8 x 20 dp)
+#70 LAYOUT OVERLAP « Dm » over the touchable « Tutup panel » (23 x 20 dp)
+#70 LAYOUT OVERLAP « C · Reff  ·  ditemukan di notmu » over the touchable « Tutup panel » (203 x 20 dp)
+#70 LAYOUT OVERLAP « B♭ » over the touchable « Tutup panel » (14 x 20 dp)
+#70 LAYOUT OVERLAP « Gm » over the touchable « Tutup panel » (23 x 20 dp)
+#70 LAYOUT OVERLAP « B · Verse  ·  ditemukan di notmu » over the touchable « Tutup panel » (214 x 20 dp)
+#70 LAYOUT OVERLAP « E · Verse 2  ·  ditemukan di notmu » over the touchable « Tutup panel » (226 x 20 dp)
+#70 LAYOUT OVERLAP « F · Verse 3  ·  ditemukan di notmu » over the touchable « Tutup panel » (225 x 16 dp)
+#70 > glisse 308 1200 308 500
+#70 DOIGT rien
+#71 ROUTE dialogue:song_chords_sheet | MODE pro | EMPREINTE 37de96e4bc | project=p-e921d97d no tuto
+#71 SON Son : le morceau joue (partie « A »).
+#71 LAYOUT OVERLAP « F » over the touchable « Tutup panel » (8 x 17 dp)
+#71 LAYOUT OVERLAP « Dm » over the touchable « Tutup panel » (23 x 17 dp)
+#71 LAYOUT OVERLAP « F · Verse 3  ·  ditemukan di notmu » over the touchable « Tutup panel » (225 x 20 dp)
+#71 LAYOUT OVERLAP « G · Reff 2  ·  ditemukan di notmu » over the touchable « Tutup panel » (216 x 20 dp)
+#71 LAYOUT OVERLAP « H · Akhir  ·  ditemukan di notmu » over the touchable « Tutup panel » (213 x 20 dp)
+#71 LAYOUT OVERLAP « Trek yang mengikuti akor » over the touchable « Tutup panel » (170 x 20 dp)
+#71 LAYOUT OVERLAP « Trek dari “Buatkan aku lagu” ikut berubah; not yang kamu tulis tetap, kecuali kamu minta di sini. » over the touchable « Tutup panel » (376 x 36 dp)
+#71 LAYOUT OVERLAP « Bass » over the touchable « Tutup panel » (34 x 20 dp)
+#71 LAYOUT OVERLAP « Piano » over the touchable « Tutup panel » (39 x 20 dp)
+#71 LAYOUT OVERLAP « Lead » over the touchable « Tutup panel » (33 x 20 dp)
+#71 LAYOUT OVERLAP « Counter-melody » over the touchable « Tutup panel » (111 x 20 dp)
+#71 LAYOUT OVERLAP « Dobel » over the touchable « Tutup panel » (40 x 20 dp)
+#71 LAYOUT OVERLAP « Tekstur » over the touchable « Tutup panel » (52 x 20 dp)
+#71 > retour
+#71 RETOUR
+#72 ROUTE session/tab_Structure | MODE pro | EMPREINTE 9ebce96478 | project=p-e921d97d no tuto
+#72 SON Son : le morceau joue (partie « A »).
+#72 > retour
+#72 RETOUR
+#73 ROUTE launch | MODE pro | EMPREINTE da250df5bd | project=p-e921d97d no tuto
+#73 SON Son : rien ne joue.
+#73 > touche 308 499
+#73 DOIGT launch_new « Lagu baru »
+#74 ROUTE dialogue:new_project | MODE pro | EMPREINTE 13c13ec723 | project=p-e921d97d no tuto
+#74 SON Son : rien ne joue.
+#74 > touche 308 492
+#74 DOIGT starter_wizard « Buatkan aku lagu »
+#75 ROUTE dialogue:wizard | MODE pro | EMPREINTE e099ea8ddc | project=p-e921d97d no tuto
+#75 SON Son : rien ne joue.
+#75 > touche 308 603
+#75 DOIGT wizard_family_Hip-hop « Hip-hop »
+#76 ROUTE dialogue:wizard | MODE pro | EMPREINTE 8555ab32d9 | project=p-e921d97d no tuto
+#76 SON Son : rien ne joue.
+#76 > glisse 308 1200 308 500
+#76 DOIGT wizard_style_boom_bap « Boom bap »
+#77 ROUTE dialogue:wizard | MODE pro | EMPREINTE 59a83bcd6b | project=p-e921d97d no tuto
+#77 SON Son : rien ne joue.
+#77 > touche 308 1016
+#77 DOIGT wizard_style_lofi « Lo-fi hip-hop »
+#78 ROUTE dialogue:wizard | MODE pro | EMPREINTE ac1aec8515 | project=p-e921d97d no tuto
+#78 SON Son : rien ne joue.
+#78 > touche 336 1211
+#78 DOIGT wizard_style_choose_lofi « Pilih gaya ini dan lanjut »
+#79 ROUTE dialogue:wizard | MODE pro | EMPREINTE d0393a3f32 | project=p-e921d97d no tuto
+#79 SON Son : rien ne joue.
+#79 > touche 308 903
+#79 DOIGT wizard_style_packs_download « Unduh suara gayanya »
+#80 ROUTE dialogue:wizard | MODE pro | EMPREINTE 4cb00deac0 | project=p-e921d97d no tuto
+#80 SON Son : rien ne joue.
+#80 > touche 86 960
+#80 DOIGT wizard_mood_happy « Ceria / energik »
+#81 ROUTE dialogue:wizard | MODE pro | EMPREINTE c5262530fb | project=p-e921d97d no tuto
+#81 SON Son : l'assistant fait écouter les accords de l'ambiance « Joyeux / énergique » sur le rythme du style.
+#81 > fin
+#81 BENCH-VERDICT ok where=seat.fin
+#81 FIN : fin

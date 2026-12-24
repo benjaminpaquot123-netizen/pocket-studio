@@ -44,6 +44,8 @@ Clé orpheline créée : `%s (synthétisé)` dans `rhythm.json` (14 langues), à
 
 tests: C18t36CoupesTest, C18t36RythmeTest, C18t36LivePadsTest, PadHoldAndTrackDeleteTest, GestureBudgetTest, Tour8TutoGesturesAllPadsTest, T4GhostLongPressMenuTest, T16RollCloseTest, RvmAllPadsGridTest, Rythme3Tutob34Test, TutoJourneyTest
 fichiers: app/src/main/java/com/pocketstudio/app/rhythm/KitAndPadSheets.kt, app/src/main/java/com/pocketstudio/app/rhythm/RhythmScreen.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsCard.kt, app/src/main/java/com/pocketstudio/app/session/LivePadsFullScreen.kt, app/src/test/java/com/pocketstudio/app/audit/C18t36CoupesTest.kt, app/src/test/java/com/pocketstudio/app/nav/PadHoldAndTrackDeleteTest.kt, app/src/test/java/com/pocketstudio/app/rhythm/C18t36RythmeTest.kt, app/src/test/java/com/pocketstudio/app/session/C18t36LivePadsTest.kt, project-model/src/main/kotlin/com/pocketstudio/model/Project.kt, project-model/src/main/resources/i18n/ar/c18t_36.json, project-model/src/main/resources/i18n/de/c18t_36.json, project-model/src/main/resources/i18n/en/c18t_36.json, project-model/src/main/resources/i18n/es/c18t_36.json, project-model/src/main/resources/i18n/hi/c18t_36.json, project-model/src/main/resources/i18n/id/c18t_36.json, project-model/src/main/resources/i18n/it/c18t_36.json, project-model/src/main/resources/i18n/ja/c18t_36.json, project-model/src/main/resources/i18n/ko/c18t_36.json, project-model/src/main/resources/i18n/nl/c18t_36.json, project-model/src/main/resources/i18n/pl/c18t_36.json, project-model/src/main/resources/i18n/pt-BR/c18t_36.json, project-model/src/main/resources/i18n/tr/c18t_36.json, project-model/src/main/resources/i18n/zh-CN/c18t_36.json, docs/decisions/c18t-36.md, docs/audits/ultra/c18t-36-rapport.md, docs/audits/ultra/c18t-36-relecture.md
+controle: c36/a | code testé: 54c709c749f3423daf805d623b03e0bfe030e4cb | bloqués: 0 | graves neufs: 0
+controle: c36/b | code testé: 54c709c749f3423daf805d623b03e0bfe030e4cb | bloqués: 0 | graves neufs: 0
 chemin: Rythme, feuille d'un pad, son du kit | test: C18t36RythmeTest#thePadsOwnSoundIsTicked
 chemin: Rythme, feuille d'un pad, son venu d'ailleurs | test: C18t36RythmeTest#aSoundFromElsewhereIsInTheListAndTicked
 chemin: Rythme, feuille d'un pad, nom du son | test: C18t36RythmeTest#theSheetsListSaysThePadsName
@@ -75,3 +77,13 @@ corrige: V1-156 | gravité: mineur
 corrige: V1-144 | gravité: mineur
 corrige: V1-132 | gravité: mineur
 corrige: C18-langues-20 | gravité: mineur
+
+## Sièges de contrôle du tuto (2026-12-24, PRÉPA-50)
+
+Deux débutants neufs (sous-agents neufs, chacun avec sa seule fiche) ont joué le tuto Boom bap sur la tête du lot : `c36/a` du chapitre 1 au « Bravo » (13 chapitres sur 13), `c36/b` du chapitre 6 au « Bravo ». Aucun chapitre bloqué, aucun grave. Self-test du banc vert avant (343 verts, 0 rouge).
+
+Défaut vu par les deux, moyen (contourné en 2 gestes) : chapitre 12, « Accords » baissé (à −2 pour l'un, à −3 pour l'autre), la consigne redemande « Accords » et « Mélodie » reste hors de l'écran ; « Lire » puis « Y aller » débloquent. Pas cherché si le lot l'apporte ou s'il était là avant. Les autres constats sont des finitions : voir les deux rapports.
+
+Écart de méthode, à peser : le banc relève plusieurs gestes enchaînés dans un même appel 27 fois pour `c36/a` et 16 fois pour `c36/b` (« siège à regarder », non bloquant) ; entre ces gestes, le débutant n'a pas relu l'écran avant d'agir. Les images des écrans ne sont pas commitées (35 Mo), comme aux tours précédents ; les écrans en texte le sont.
+
+Balayage du robot (`scripts/bench/tuto-sweep.sh`, même code, 2026-12-24) : 0 grave ; lignes de finition : validation 8, text 5, screen 19.

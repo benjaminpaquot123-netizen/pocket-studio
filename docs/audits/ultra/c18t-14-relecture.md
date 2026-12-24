@@ -1,4 +1,4 @@
-relu : 35a6d7b88ce326d48a8113e65600ef1f5bed5133
+relu : b70069a1c98ca9e88d58e847be243a26eb184ced
 
 # Relecture neuve : lot C18T-14
 
@@ -40,5 +40,7 @@ Par un relecteur qui n'a pas écrit ce code. « Joué » : un test lancé par mo
 - La ligne « chemin » de la fiche d'un bout dit « nom vide puis OK » ; le test cité tape un nom déjà pris. Le geste du nom vide marche (joué), mais aucun test livré ne le garde.
 - Fichiers : tous dans la liste de la fiche. Textes : 7 clés, présentes dans les 14 langues, paramètres conservés ; traductions non jugées par un natif.
 - Aucun secret, son ni nom de chanson vu dans les ajouts.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de 35a6d7b88c à b70069a1c9. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-14-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave

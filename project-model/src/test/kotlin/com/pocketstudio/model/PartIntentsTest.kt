@@ -281,19 +281,17 @@ class PartIntentsTest {
         }
     }
 
-    /** C3 « Je règle l'énergie d'un drop une fois : toutes ses pièces suivent. » */
+    /** V1-058 « Je change l'énergie d'une partie : l'énergie des autres parties affichées ne bouge pas. » (replaces C3, all the pieces at once). */
     @Test
-    fun theEnergyOfAPartGoesToAllItsPieces() {
+    fun theEnergyOfAPartStaysOnThatPiece() {
         val p = retroTechno(all = true)
         val drop = p.song.indexOfFirst { p.sceneLabel(it.scene) == "Drop" }
         val section = p.songSections().first { drop in it }
         assertTrue("the drop is in pieces: $section", section.count() > 1)
         for (level in 1..4) {
             val q = p.withPartEnergy(drop, level)
-            for (j in section) assertEquals("énergie $level, piece $j", level, q.partEnergy(j))
-            // The parts around keep theirs.
-            assertEquals(3, q.partEnergy(section.first - 1))
-            assertEquals(3, q.partEnergy(section.last + 1))
+            assertEquals("énergie $level", level, q.partEnergy(drop))
+            for (j in p.song.indices - drop) assertEquals("énergie $level, piece $j", p.partEnergy(j), q.partEnergy(j))
         }
     }
 

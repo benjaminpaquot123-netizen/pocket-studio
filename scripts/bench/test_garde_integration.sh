@@ -35,7 +35,7 @@ git push -q origin int
 check() { # <label> <expected exit> <needle> <args…>
   local label="$1" want="$2" needle="$3" rc=0 out; shift 3
   out="$(PS_INTEGRATION=int scripts/bench/garde-integration.sh --depuis "$freeze" "$@" 2>&1)" || rc=$?
-  if [ "$rc" -eq "$want" ] && printf '%s' "$out" | grep -qF -- "$needle"; then echo "vert  $label"
+  if [ "$rc" -eq "$want" ] && grep -qF -- "$needle" <<< "$out"; then echo "vert  $label"
   else reds=$((reds + 1)); echo "ROUGE $label: exit $rc (want $want), output: $out"; fi
 }
 git fetch -q origin

@@ -254,7 +254,12 @@ fun CutScreen(
             when {
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
-                model.stem == stem -> model.applyAuto(mode, from, to, found)
+                model.stem == stem -> {
+                    // Refused, the menu goes back to what made the pieces still there.
+                    model.applyAuto(mode, from, to, found)
+                    if (model.refused != null) model.mode = model.auto
+                    note = refusalText(model.refused) ?: stopText(mode, found, to)
+                }
             }
         }
     }
@@ -271,6 +276,7 @@ fun CutScreen(
             when {
                 found == null -> note = tr("Les pistes de cette chanson ne sont plus sur l'appareil : sépare-la à nouveau.")
                 found.isEmpty() -> note = tr("Aucune coupe trouvée ici : la piste est presque muette.")
+                !model.single -> note = stopText(mode, found, ui.frames)
             }
             model.firstCuts(mode, 0L, ui.frames, found.orEmpty(), view.start.toLong())
         }
@@ -298,9 +304,18 @@ fun CutScreen(
         model.previewAfter(end)?.let { actions.play(it) }
     }
 
+    /** ↶: what was said goes; back on another stem, its sound stops as with the stem's own button. */
+    fun takeBack() {
+        note = null
+        val shown = model.stem
+        model.undo()
+        if (model.stem != shown) actions.stop()
+    }
+
     /** The « Coupes » menu: « Un bout », or the pieces of [mode] (made again, unless they are what « Un bout » left). */
     fun pick(mode: AutoCut) {
         if (mode == AutoCut.Selection) {
+            note = null
             model.mode = mode
             model.ensureSpan(view.start.toLong())
             return
@@ -308,7 +323,7 @@ fun CutScreen(
         if (mode == AutoCut.Bars && !model.hasGrid) return autoCut(mode)
         val back = model.single && model.cutYet && model.auto == mode
         model.mode = mode
-        if (!back) autoCut(mode)
+        if (!back) autoCut(mode) else note = stopText(mode, model.pieces.map { it.start until it.end }, ui.frames)
     }
 
     CompositionLocalProvider(LocalFolding provides false) {
@@ -365,7 +380,7 @@ fun CutScreen(
             Column(Modifier.fillMaxSize()) {
                 CutHeader(ui, model, actions, work) { actions.stop(); onClose() }
                 if (pinChips && !wide) androidx.compose.foundation.layout.Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) {
-                    StemChips(model, top = 0.dp) { actions.stop() }
+                    StemChips(model, top = 0.dp) { note = null; actions.stop() }
                 }
                 @Composable
                 fun curve(m: Modifier, tail: @Composable () -> Unit = {}) = androidx.compose.foundation.layout.Box(m) {
@@ -407,7 +422,7 @@ fun CutScreen(
                     // Tour 7, lot 2 D2 (2c #20): in « Phrases » at a normal font they went down to the fixed menus (below).
                     // F20-B, CMA-06 (tour 6, seat E c #24, pt-BR at 200 %): in « Un bout » they are pinned above the column
                     // instead (below), so a message after a send, followed down to the send bar, never takes them away.
-                    if (!wide && bigText && !pinChips) StemChips(model) { actions.stop() }
+                    if (!wide && bigText && !pinChips) StemChips(model) { note = null; actions.stop() }
                     if (!foldOverview) CutOverview(model, view, levels, Modifier.fillMaxWidth().height(OVERVIEW_HEIGHT))
                     else if (!bigText) Spacer(Modifier.height(OVERVIEW_HEIGHT))
                     if (hintOnTop) SpanHint()
@@ -431,19 +446,19 @@ fun CutScreen(
                         // Tour 6, seat B a (A4): in « Phrases » the menus stay under the curve, out of the scroll (below).
                         // Tour 7, lot 2 D1 (pt-BR at 200 %): Início / Fim / Ouvir right under the curve, the menus after, so
                         // the curve and its three buttons are in view together.
-                        if (model.single && !bigText) AutoRow(model, finding, onAuto = { pick(it) })
+                        if (model.single && !bigText) AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                         if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
                             // Lot CODE-REMIX (v36), D1: the chip « ↓ N autres » knows where the tools are, to never sit on « Boucle ».
                             androidx.compose.foundation.layout.Box(if (hint != null) Modifier.onGloballyPositioned { hint.tools = it; hint.recount() } else Modifier) {
-                                ToolRow(model, actions, work)
+                                ToolRow(model, actions, work) { note = it }
                             }
                             PieceList(model, actions, work, if (tight) Modifier.heightIn(max = 240.dp) else Modifier.weight(1f), hint)
                         }
                         // Tour 6, seat B a #A2 (a left thumb): in « Un bout » that fits without scrolling, « Voz / Batería /
                         // Bajo / Resto » go to the bottom of the controls (under the tools), in the lower third a one-handed
                         // left thumb reaches — the big curve above keeps them off the top, out of reach.
-                        if (model.single && bigText) AutoRow(model, finding, onAuto = { pick(it) })
-                        if (model.single && !bigText) StemChips(model, top = 0.dp) { actions.stop() }
+                        if (model.single && bigText) AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
+                        if (model.single && !bigText) StemChips(model, top = 0.dp) { note = null; actions.stop() }
                         if (foldOverview) OverviewFold { CutOverview(model, view, levels, it) }
                     }
                     tail()
@@ -460,10 +475,10 @@ fun CutScreen(
                         curve(Modifier.weight(1f).padding(bottom = 12.dp))
                         Column(Modifier.width(360.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(top = 8.dp)) {
                             Column(Modifier.padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                StemChips(model) { actions.stop() }
-                                AutoRow(model, finding, onAuto = { pick(it) })
+                                StemChips(model) { note = null; actions.stop() }
+                                AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
                                 if (model.single) { SpanRow(model, actions, work, onSet = ::letGo); SpanUses(model, shelfNow, actions) } else {
-                                    ToolRow(model, actions, work)
+                                    ToolRow(model, actions, work) { note = it }
                                     PieceList(model, actions, work, Modifier.heightIn(max = 240.dp))
                                 }
                             }
@@ -481,8 +496,8 @@ fun CutScreen(
                     // Tour 7, lot 2 D2 (2c #20, es, left thumb): « Voz / Batería / Bajo / Resto » under the menus, in the lower
                     // part a one-handed left thumb reaches (on top of the curve they were out of it), as in « Un bout ».
                     Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp)) {
-                        AutoRow(model, finding, onAuto = { pick(it) })
-                        if (!bigText) StemChips(model, top = 4.dp) { actions.stop() }
+                        AutoRow(model, finding, onUndo = ::takeBack, onAuto = { pick(it) })
+                        if (!bigText) StemChips(model, top = 4.dp) { note = null; actions.stop() }
                     }
                     SendBar(model, actions, work, note, onSee = onSee, shelved = shelved, onWorkshop = onWorkshop, dismissShelved = { shelved = null }) { note = null }
                 }
@@ -676,7 +691,7 @@ private fun magnetName(m: CutMagnet): String = when (m) {
  * « Coupes : », « Aimant : »), so that both values read in full on a phone, at 130 % too.
  */
 @Composable
-private fun AutoRow(model: CutModel, finding: Boolean, onAuto: (AutoCut) -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints {
+private fun AutoRow(model: CutModel, finding: Boolean, onUndo: () -> Unit, onAuto: (AutoCut) -> Unit) = androidx.compose.foundation.layout.BoxWithConstraints {
     // T12-27: with a big text or a big interface, side by side each menu had 40 dp for its words: one above the other.
     val stacked = maxWidth < 300.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.15f
     val menus = @Composable { m: Modifier ->
@@ -697,7 +712,7 @@ private fun AutoRow(model: CutModel, finding: Boolean, onAuto: (AutoCut) -> Unit
         if (!model.single) com.pocketstudio.ui.HelpDot(com.pocketstudio.app.help.ScreenHelp.CUT_AUTO, about = listOf("cut_auto", "cut_magnet"))
         if (!stacked) Spacer(Modifier.weight(0.01f))
         // The arrow alone: both menus keep their words on a phone.
-        IconButton(onClick = model::undo, enabled = model.canUndo, modifier = Modifier.testTag("cut_undo")) {
+        IconButton(onClick = onUndo, enabled = model.canUndo, modifier = Modifier.testTag("cut_undo")) {
             Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = tr("Annuler (défaire)"), tint = if (model.canUndo) Neon.Cyan else Neon.TextSecondary)
         }
     }
@@ -732,9 +747,27 @@ private fun Menu(icon: ImageVector, label: String, value: String, tag: String, o
     }
 }
 
-/** « Couper ici » (the main action, orange), « Début », « Fin », « Enlever », « Boucle ». */
+/** What a tool that changed nothing says (C18T-09), null when it did its work. */
+private fun refusalText(why: CutRefusal?): String? = when (why) {
+    null -> null
+    CutRefusal.Gap -> tr("Pas de bout sous la ligne orange : touche la courbe sur un bout.")
+    CutRefusal.Full -> tr("Cette piste a déjà %d bouts, le maximum : enlève un bout pour couper encore.", com.pocketstudio.model.Cuts.MAX_PIECES)
+    CutRefusal.TooMany -> tr("Trop de bouts : une piste en garde %d au plus. Rien n'a changé. Enlève des bouts, ou zoome sur un passage plus court.", com.pocketstudio.model.Cuts.MAX_PIECES)
+    CutRefusal.Edge -> tr("La ligne orange est trop près du bord du bout : éloigne-la un peu.")
+    CutRefusal.NoRoom -> tr("Pas la place pour une boucle d'un temps entre les bouts voisins.")
+}
+
+/** C18-remix-01: « Mesures » on a long song stopped before its end: where, and why. Null when it did not. */
+private fun stopText(mode: AutoCut, found: List<LongRange>, to: Long): String? =
+    if (mode != AutoCut.Bars) null
+    else com.pocketstudio.model.Cuts.barsStop(found, to)?.let {
+        tr("Coupé jusqu'à %1\$s seulement : une piste garde %2\$d bouts au plus.", boardClock(it).substringBefore('.'), com.pocketstudio.model.Cuts.MAX_PIECES)
+    }
+
+/** « Couper ici » (the main action, orange), « Début », « Fin », « Enlever », « Boucle »; [onSay]: why one did nothing. */
 @Composable
-private fun ToolRow(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>) {
+private fun ToolRow(model: CutModel, actions: StemBoardActions, work: State<StemBoardState>, onSay: (String?) -> Unit) {
+    fun say() = onSay(refusalText(model.refused))
     // Where the tools act: what is heard of this stem while it plays, else the orange play head.
     fun here(): Long = work.value.playing?.takeIf { it.stem == model.stem && work.value.playFrame >= 0 }?.let { work.value.playFrame } ?: model.cursor
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -742,14 +775,16 @@ private fun ToolRow(model: CutModel, actions: StemBoardActions, work: State<Stem
             val at = here()
             model.cursor = at
             model.cutHere(at)
+            say()
         }
-        Tool(Icons.Filled.FirstPage, tr("Début"), "cut_start", modifier = Modifier.weight(1f)) { model.cursor = here(); model.setStart() }
-        Tool(Icons.Filled.LastPage, tr("Fin"), "cut_end", modifier = Modifier.weight(1f)) { model.cursor = here(); model.setEnd() }
-        Tool(Icons.Filled.Delete, tr("Enlever"), "cut_remove", modifier = Modifier.weight(1f)) { actions.stop(); model.remove() }
+        Tool(Icons.Filled.FirstPage, tr("Début"), "cut_start", modifier = Modifier.weight(1f)) { model.cursor = here(); model.setStart(); say() }
+        Tool(Icons.Filled.LastPage, tr("Fin"), "cut_end", modifier = Modifier.weight(1f)) { model.cursor = here(); model.setEnd(); say() }
+        Tool(Icons.Filled.Delete, tr("Enlever"), "cut_remove", modifier = Modifier.weight(1f)) { actions.stop(); model.remove(); say() }
         Tool(Icons.Filled.Loop, tr("Boucle"), "cut_loop", modifier = Modifier.weight(1f)) {
             val i = model.loop()
             val p = model.pieces.getOrNull(i)
             if (p != null && p.loop) model.selection(i)?.let { actions.play(it, loop = true) } else actions.stop()
+            say()
         }
     }
 }

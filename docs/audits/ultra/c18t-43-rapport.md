@@ -78,14 +78,15 @@ chemin: Piste qui enregistre, supprimer | test: C18t43ShellTest#aTrackThatRecord
 chemin: Guide, bulle attendue 12 s, puis page changée | test: C18t43GuideTest#theBubbleWaitsForMeAndGoesWithThePage
 chemin: Guide, réglage montré, lumière revenue après 8 s | test: C18t43GuideTest#theLightComesBackWhileIWork
 chemin: Guide rouvert, même réglage demandé une deuxième fois | test: C18t43GuideTest#askedTwiceTheControlIsLitTwice
+chemin: Guide, fiche du son d'un pad ouverte dans Clavier, sons de mes packs | test: C18t43GuideTest#aPadsSheetOverTheKeysOffersMyPacks
 chemin: Question « Cette piste enregistre », prise finie d'elle-même | test: C18t43ShellTest#theQuestionGoesWithItsTake
 chemin: Apprentissage des pads quitté, pads appris avant | test: C18t43LearnPadsTest#leavingThePageKeepsThePadsLearntBefore
 
 ## Preuves
 
-- Rouges avant : bd82f0904, 1e94f0b00, 3de6e87e1, 22b6dca4e (constats de la première relecture), 20257094d et 06779e619 (voile sombre, constat de la deuxième), fe897fd09 (bulle gardée quand on rouvre le Guide, constat de la troisième). Verts après : e84be050b, b86eca825, 9331984cd, b33bca740, 813076194, 7a0844eb4.
+- Rouges avant : bd82f0904, 1e94f0b00, 3de6e87e1, 22b6dca4e (constats de la première relecture), 20257094d et 06779e619 (voile sombre, constat de la deuxième), fe897fd09 (bulle gardée quand on rouvre le Guide, constat de la troisième), 6e8a86568 (packs oubliés par la fiche de pad du Guide, constat de la quatrième ; d93bfb9a8 est un premier essai de ce test, rouge pour une mauvaise raison). Verts après : e84be050b, b86eca825, 9331984cd, b33bca740, 813076194, 7a0844eb4, e6643ab4e.
 - Captures regardées (jamais commitées), 360 x 800 : « Mélodie écrite », « La chanson dépasse », Voix en Pro, et la bulle du Guide sur « Ma voix ». Sur cette dernière, une première version du test était verte alors que les deux boutons étaient hors de l'écran : le test mesure maintenant leur place.
-- Sur 7a0844eb4 (code final) : garde transverse entière (48 classes, 757 tests, 7 min) : appli verte, ligne « langues » rouge par le seul rouge hérité ci-dessous ; `:project-model:test` entier (1 971 tests) : 1 rouge, hérité ; les 35 tests du lot verts ; anciens tests des écrans touchés et de tout `app/midi` avec ceux du lot : 196 tests, 0 rouge, 1 sauté connu (Tour10L5NoticeScreenTest#drive, un siège).
+- Sur e6643ab4e (code final) : garde transverse entière (48 classes, 757 tests, 7 min) : appli verte, ligne « langues » rouge par le seul rouge hérité ci-dessous ; `:project-model:test` entier (1 971 tests) : 1 rouge, hérité ; les 36 tests du lot verts ; anciens tests des écrans touchés et de tout `app/midi` avec ceux du lot : 197 tests, 0 rouge, 1 sauté connu (Tour10L5NoticeScreenTest#drive, un siège).
 - Rouge hérité, non réparé (hors fichiers) : I18nCatalogTest#noTranslationIsLeftUnused (12 clés de home, rhythm, audio, mixer, record, padlive, ultra1z1 et ultra2z5 ; aucune de ce lot).
 
 ## Non pris
@@ -95,7 +96,7 @@ chemin: Apprentissage des pads quitté, pads appris avant | test: C18t43LearnPad
 ## À signaler
 
 - Le voile sombre du Guide s'éteint seul après 8 s, la bulle reste : le test mesure la lumière dessinée (C18t43GuideTest#theLightComesBackWhileIWork).
-- La bulle part à « Compris », à Retour, en changeant de page (frise plein écran, Voix vers Remix compris) ou en rouvrant le Guide ; le même réglage demandé deux fois se rallume (C18t43GuideTest#askedTwiceTheControlIsLitTwice). Frise et Remix : même mécanisme, sans test à eux.
+- La bulle part à « Compris », à Retour, en changeant de page (frise et pads live en plein écran, Voix vers Remix compris) ou en rouvrant le Guide ; le même réglage demandé deux fois se rallume (C18t43GuideTest#askedTwiceTheControlIsLitTwice). Frise, pads live et Remix : même mécanisme, sans test à eux. Un onglet touché dans les 600 ms après l'arrivée de la bulle la laisse sur la nouvelle page, jusqu'à « Compris ».
 - Limites des tests : V1-074 prouve que rien de touchable n'est sous le message, sans chercher « Début », « Refrain » et « Découper » par leur nom ; V1-017 vérifie « Génère-moi un pattern » de la même façon ; V1-063 mesure « Enregistrer » et « Fichier son » (pas de bouton nommé « Nouvelle prise » dans ce cas) ; V1-074 et V1-017 en portrait 360 x 800 seulement ; C18-live-94 ne vérifie pas l'ouverture des réglages du téléphone.
 - V1-135 : une 303 présente mais sans aucun pas n'affiche pas le message.
 - Non mesuré : téléphone couché et grande police avec un message et la bulle (les tests sont en portrait).

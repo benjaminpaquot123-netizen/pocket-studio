@@ -91,6 +91,8 @@ private:
         int offset = 0;
         bool resync = true;  // song clip: pick up mid-clip at the next step
         float level = 1.0f;  // song clip: 0..1 towards `on` (a part's mute without stopping it)
+        // The song ended by itself: its tail rings on, though a stopped song puts the clip off.
+        bool ringing = false;
         Voice voice;
         // Passes fading out: two, so that a stop just after a loop started over (its last pass
         // still fading under the new one) never cuts that one dead.

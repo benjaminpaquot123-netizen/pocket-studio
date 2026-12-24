@@ -158,6 +158,7 @@ void AudioTracks::songJump() {
     for (auto& t : tracks_) {
         if (!t.song) continue;
         t.resync = true;
+        t.ringing = false;
         letGo(t.voice, declick_);
     }
 }
@@ -241,8 +242,9 @@ void AudioTracks::stop(bool songEnds) {
     for (auto& t : tracks_) {
         // A song clip with only its tail left (a frozen track's last note) goes on to its end, as the live track does; a
         // recording that runs on past the song is cut there.
-        const bool tail = songEnds && t.song && t.voice.sample && t.voice.sample->frames() - t.voice.pos <= declick_ * kTailDeclicks;
+        const bool tail = songEnds && t.song && (t.on || t.ringing) && t.voice.sample && t.voice.sample->frames() - t.voice.pos <= declick_ * kTailDeclicks;
         // The passes already fading go on to their end: cut, the one that just started over clicked.
+        t.ringing = tail;
         if (!tail) letGo(t.voice, declick_);
         t.resync = true;
     }
@@ -284,9 +286,10 @@ void AudioTracks::play(const Track& t, Voice& v, float& l, float& r) {
 void AudioTracks::render(float* const* lefts, float* const* rights, int numFrames) {
     for (int k = 0; k < kTracks; ++k) {
         Track& t = tracks_[static_cast<size_t>(k)];
-        const float target = !t.song || t.on ? 1.0f : 0.0f;
+        const float target = !t.song || t.on || t.ringing ? 1.0f : 0.0f;
         if (!t.voice.sample && !t.tails[0].sample && !t.tails[1].sample) {
             t.level = target;
+            t.ringing = false;
             if (t.gain <= kSoftest) t.gain = 0.0f;
             continue;
         }

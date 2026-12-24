@@ -306,6 +306,30 @@ class T1810RollTest {
         assertTrue("one note chosen", has("1 note"))
     }
 
+    /** V2-095: « l'aide me dit qu'il faut deux touches. » */
+    @Test
+    fun theHelpSaysAChosenNoteTakesTwoTouches() {
+        roll()
+        assertTrue("the help of « Dessiner »", has(DRAW_HELP))
+        translated(DRAW_HELP)
+    }
+
+    /** V2-095: the two touches the help names take the note away, whatever else is chosen. */
+    @Test
+    fun aucuneThenTheNoteTakesItAway() {
+        val other = Note(8 * t, 2 * t, 74)
+        clips = mapOf(0 to NoteClip(16, listOf(Note(0, 2 * t, 72), other)))
+        roll()
+        // The pencil still in hand: the bar's number chooses its notes.
+        compose.onNodeWithTag("roll_bar_0", useUnmergedTree = true).performClick()
+        idle()
+        assertTrue("witness: two notes chosen", has("2 notes"))
+        compose.onNodeWithText("Aucune").performScrollTo().performClick()
+        idle()
+        touch(cell(1f, 72))
+        assertEquals(listOf(other), clip.notes)
+    }
+
     /** Only looked at (PS_SHOTS=a folder), never committed. */
     private fun shot(name: String) {
         val dir = System.getenv("PS_SHOTS") ?: return

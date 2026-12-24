@@ -1,0 +1,46 @@
+Écran 22 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ▶ « esta parte » @ 996,42
+bouton ▶ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Synth » ⋮ @ 204,183
+icône ♪ « Som » @ 339,183
+bouton + «  Faixa » @ 482,183
+texte « Tônica » @ 187,240
+bouton « Dó » [coupé, sélectionné] @ 321,243
+bouton « Dó♯ » [coupé] @ 414,243
+bouton « Ré » [coupé] @ 505,243
+bouton « Mi♭ » [coupé] @ 593,243
+bouton « Mi » [coupé] @ 680,243
+bouton « Fá » [coupé] @ 763,243
+bouton « Fá♯ » [coupé] @ 851,243
+bouton « Sol » [coupé] @ 944,243
+bouton « Lá♭ » [coupé] @ 1035,243
+bouton « Lá » [coupé] @ 1122,243
+texte « Travar a escala » @ 232,311
+bouton « ? » @ 330,310
+bouton @ 1125,324
+texte « O teclado, os pads de acordes e o MIDI só tocam as notas da escala: nada de nota errada. » @ 567,345
+texte « Mudar a escala não move as notas já colocadas. » @ 377,385
+bouton « i–v–VI–iv » @ 382,447
+bouton « VI–iv–i–v » @ 532,447
+bouton « iv–v–i–i » @ 675,447
+bouton « i–VI–III–VII » [sélectionné] @ 825,447
+bouton « i–iv–v–i » @ 975,447
+bouton « ? » @ 281,447
+texte « Progressão » @ 208,447
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

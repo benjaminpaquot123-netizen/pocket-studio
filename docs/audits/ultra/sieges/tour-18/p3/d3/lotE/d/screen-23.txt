@@ -1,0 +1,37 @@
+Écran 23 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ▶ « esta parte » @ 996,42
+bouton ▶ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Synth » ⋮ @ 204,183
+icône ♪ « Som » @ 339,183
+bouton + «  Faixa » @ 482,183
+texte « Progressão » [coupé] @ 208,227
+bouton « ? » [coupé] @ 281,231
+bouton « i–v–VI–iv » [coupé] @ 382,232
+bouton « VI–iv–i–v » [coupé] @ 532,232
+bouton « iv–v–i–i » [coupé] @ 675,232
+bouton « i–VI–III–VII » [coupé, sélectionné] @ 825,232
+bouton « i–iv–v–i » [coupé] @ 975,232
+texte « Acordes » @ 343,303
+texte « Linha de baixo » @ 507,303
+texte « Arpejo » @ 661,303
+texte « Criar » @ 179,303
+texte « Substitui as notas da faixa escolhida (Desfazer as traz de volta). Uma faixa por função: baixo, acordes, arpejo. » @ 658,364
+texte « Execução dos acordes » @ 270,414
+texte « Atua nos acordes (várias notas ao mesmo tempo). » @ 384,454
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

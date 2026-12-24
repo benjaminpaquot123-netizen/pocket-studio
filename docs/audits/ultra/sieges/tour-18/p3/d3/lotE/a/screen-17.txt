@@ -1,0 +1,26 @@
+Écran 17 (616x1371)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 502,51
+icône ✕ @ 574,51
+texte « 패드 1 (킥)용 » @ 75,76
+onglet ◎ « 킥 » [sélectionné] @ 62,135
+onglet ○ « 스네어 » @ 180,135
+onglet (main) « 클랩 » @ 307,135
+onglet (points en rond) « 클로즈드 하이햇 » @ 476,135
+onglet « 오픈 하이햇 » (points en rond) [coupé] @ 594,135
+titre « 사운드 » @ 93,222
+champ (loupe) « 사운드 찾기 (스네어, 콩가, 사이렌…) » contenu «  » @ 308,294
+bouton ★ « 즐겨찾기 사운드 2개 » › @ 308,392
+bouton (neuf points) « 기본 사운드 사운드 2개 » › @ 308,492
+bouton (neuf points) « 킷의 다른 사운드 사운드 14개 » › @ 308,592
+bouton (cotillons) « 파티 사운드 22개 » › @ 308,692
+bouton (éclair) « Techno 사운드 9개 » › @ 308,792
+bouton ♪ « 기타 사운드 23개 » › @ 308,892
+texte « 사운드를 탭해서 듣고, “넣기”로 패드 1 (킥)에 넣어요. » @ 248,962
+titre « 새 사운드 » @ 281,1060
+texte « 84 » @ 547,1060
+texte « 새 팩: 31개 · 업데이트: 53개 (337.9 MB). » @ 226,1105
+bouton « 모두 채우기 » @ 308,1169
+titre « 사운드 팩 » @ 127,1292
+bouton « ? » @ 191,1292
+texte « 원할 때만 다운로드하세요. 팩은 지워서 공간을 확보할 수 있어요. » @ 291,1340

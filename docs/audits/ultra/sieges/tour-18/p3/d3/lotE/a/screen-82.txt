@@ -1,0 +1,39 @@
+Écran 82 (616x1371)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 502,51
+icône ✕ @ 574,51
+texte « 패드 1 (킥 3)용 » @ 84,76
+titre « 새 사운드 » @ 281,150
+texte « 84 » @ 547,150
+texte « 새 팩: 31개 · 업데이트: 53개 (337.9 MB). » @ 226,195
+bouton « 모두 채우기 » @ 308,259
+onglet ◎ « 킥 » [sélectionné] @ 62,364
+onglet ○ « 스네어 » @ 180,364
+onglet (main) « 클랩 » @ 307,364
+onglet (points en rond) « 클로즈드 하이햇 » @ 476,364
+onglet « 오픈 하이햇 » (points en rond) [coupé] @ 594,364
+titre « 사운드 » @ 93,451
+icône ← @ 78,517
+texte « 즐겨찾기 » @ 344,517
+bouton ◎ « 킥 3 Trance » @ 308,613
+icône ★ @ 414,613
+bouton « 넣기 » @ 506,613
+bouton ◎ « 킥 1 Detroit techno » @ 308,721
+icône ★ @ 414,721
+bouton « 넣기 » @ 506,721
+bouton ◎ « 킥 2 Minimal » @ 308,829
+icône ★ @ 414,829
+bouton « 넣기 » @ 506,829
+bouton ◎ « 킥 3 Techno » @ 308,937
+icône ★ @ 414,937
+bouton « 넣기 » @ 506,937
+texte « 사운드를 탭해서 듣고, “넣기”로 패드 1 (킥 3)에 넣어요. » @ 256,1011
+titre « 사운드 팩 » @ 127,1112
+bouton « ? » @ 191,1112
+texte « 원할 때만 다운로드하세요. 팩은 지워서 공간을 확보할 수 있어요. » @ 291,1160
+bouton (nuage et flèche) «  모두 다운로드 (팩 84개, 337.9 MB) » @ 308,1222
+texte « 모던 808 » @ 90,1292
+bouton « 다운로드 » @ 499,1306
+texte « 사운드 72개 · 2 MB » @ 122,1324
+texte « Acid house » [coupé] @ 106,1364
+bouton « 다운로드 » [coupé] @ 499,1365

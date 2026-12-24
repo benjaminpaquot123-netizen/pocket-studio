@@ -1,0 +1,9 @@
+Écran 43 (1200x540)
+dessin @ 600,36
+texte « Som de Synth » @ 255,108
+texte « Fechar » @ 1002,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 421,172
+champ (loupe) « Buscar um som (sirene…) » contenu «  » @ 600,243
+bouton (vagues) « Baixos 16 sons » › @ 600,340
+bouton (éclair) « Melodias 6 sons » › @ 600,439
+bouton (nuage) « Pads 4 sons » › [coupé] @ 600,517

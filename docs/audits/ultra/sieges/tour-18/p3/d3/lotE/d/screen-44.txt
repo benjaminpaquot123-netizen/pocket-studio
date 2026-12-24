@@ -1,0 +1,17 @@
+Écran 44 (1200x540)
+dessin @ 600,36
+texte « Som de Synth » @ 255,108
+texte « Fechar » @ 1002,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 421,172
+icône ← @ 180,237
+texte « Pads » @ 636,237
+bouton (nuage) (dents de scie) « Pad Brilhante · sobe devagar » @ 369,333
+icône ☆ @ 546,333
+bouton (nuage) (zigzag) « Pad quente Suave · sobe devagar » @ 831,333
+icône ☆ @ 1008,333
+bouton (nuage) (dents de scie) « Acordes future bass Brilhante · encorpado » @ 369,441
+icône ☆ @ 546,441
+bouton (nuage) (dents de scie) « Cordas Brilhante · sobe devagar » @ 831,441
+icône ☆ @ 1008,441
+bouton (dé) « Aleatório » [coupé] @ 369,520
+bouton ★ « Guardar este som » [coupé] @ 831,520

@@ -1,0 +1,7 @@
+Écran 63 (616x1371)
+texte « 내 곡 공유 · 내-곡-20261224-052712.m4a » @ 308,506
+bouton « WhatsApp » @ 308,575
+bouton « Messages » @ 308,647
+bouton « Gmail » @ 308,719
+bouton « Drive » @ 308,791
+bouton « Files » @ 308,863

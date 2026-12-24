@@ -1,0 +1,8 @@
+Écran 52 (1200x540)
+dessin @ 600,36
+curseur [coupé, état « Normal », à 80 %, poignée @ 870,87] @ 600,87
+bouton ▶ « Ouvir sozinha » @ 260,174
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 425,173
+icône (barres de son) «   Trocar o som » @ 600,265
+icône (crayon) «   Renomear » @ 600,352
+icône (poubelle) «   Excluir a faixa (dá para desfazer) » @ 600,468

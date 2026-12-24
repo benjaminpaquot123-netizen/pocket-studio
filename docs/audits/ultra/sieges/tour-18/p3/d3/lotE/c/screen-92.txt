@@ -1,0 +1,4 @@
+Écran 92 (540x1170)
+texte « Clavier » @ 98,489
+texte « Le clavier : joue pour essayer des notes par-dessus le rythme. » @ 270,567
+texte « Compris » @ 441,669

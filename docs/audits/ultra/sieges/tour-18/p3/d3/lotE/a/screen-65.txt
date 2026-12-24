@@ -1,0 +1,43 @@
+Écran 65 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+icône ● @ 499,42
+bouton ▶ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+icône « B 2/2마디 » ▾ @ 210,114
+bouton « ? » @ 571,114
+texte « 공유할 준비 됐나요? » @ 165,187
+bouton « ↓ 아래에 더 있어요 » @ 483,186
+texte « 음악 › BenStudio에 저장됨: ⁨내-곡-20261224-052712.m4a⁩ » @ 308,260
+champ « 이름 » contenu « 내 곡 » @ 308,358
+icône ✕ @ 550,365
+texte « 0:04 » @ 66,445
+texte « 파트 2개 » @ 155,449
+texte « 볼륨: −25.6, 아주 작아요: 볼륨을 조금 올리세요 » @ 230,479
+bouton ▶ «  듣기 » @ 514,487
+texte « 지금까지 들은 음량이에요. 파일의 음량은 다를 수 있어요. » @ 230,520
+interrupteur « 곡 이름은 “내 프로젝트 1” 그대로예요. » [non coché] @ 308,602
+bouton « 스트리밍 » @ 184,692
+bouton « 클럽 » @ 300,692
+bouton « 자동 (스타일) » @ 436,692
+texte « 목표 음량 » @ 71,692
+bouton « M4A · 공유용 » [sélectionné] @ 116,791
+bouton « WAV · 최고 품질 » @ 313,791
+bouton (trois points reliés) «   공유 » @ 308,887
+bouton (dossier) « 내 파일 찾아서 공유하기: M4A, WAV, 영상, .zip » › @ 286,989
+bouton « ? » @ 564,989
+bouton (boussole) « 가이드  · 베이스 더하기 23 % » ⌃ [état « 접힘 »] @ 308,1083
+icône ↶ « 실행 취소 » @ 77,1155
+image ↷ @ 189,1143
+bouton ▶ « 곡 » @ 302,1155
+texte « 120 템포 » @ 421,1155
+icône ⋮ « 더보기 » @ 539,1155
+onglet (lignes et note) « 내 곡 » @ 56,1251
+onglet (quatre carrés) « 리듬 » @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » @ 433,1251
+onglet (trois points reliés) « 공유 » [sélectionné] @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

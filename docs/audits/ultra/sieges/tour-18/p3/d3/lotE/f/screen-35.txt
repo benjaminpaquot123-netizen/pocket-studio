@@ -1,0 +1,27 @@
+Écran 35 (588x1278)
+dessin @ 294,36
+texte « Pad A14: Darbe » @ 145,93
+texte « Pada dokunduğumda » @ 134,154
+bouton « ? » @ 265,153
+bouton « Vuruş: bir kez çalar » [sélectionné] @ 148,229
+bouton « Döngü: bir dokunuş başlatır, diğeri durdurur » @ 274,313
+bouton « Basılı tut: bastığım sürece çalar » @ 209,397
+texte « Aynı anda bir tane » @ 116,473
+bouton « ? » @ 230,472
+texte « Aynı gruptaki padler birbirini keser (açık ve kapalı hi-hat). » @ 294,542
+bouton « Hiçbiri » [sélectionné] @ 83,626
+bouton « Grup 1 » @ 211,626
+bouton « Grup 2 » @ 339,626
+bouton « Grup 3 » @ 469,626
+bouton « Grup 4 » @ 83,710
+texte « Seviye » @ 58,779
+curseur [état « %80 », à 40 %, poignée @ 241,848] @ 294,848
+bouton « − » @ 326,938
+bouton « + » @ 520,938
+texte « Perde » @ 147,938
+texte « normal » @ 423,938
+bouton « Ters » @ 71,1028
+texte « Atak: keskin » @ 87,1104
+bouton « ? » @ 172,1103
+curseur [état « keskin », à 0 %, poignée @ 30,1179] @ 294,1179
+texte « Bırakma: keskin » @ 106,1248

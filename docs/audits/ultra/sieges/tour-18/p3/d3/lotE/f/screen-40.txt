@@ -1,0 +1,42 @@
+Écran 40 (588x1278)
+texte « Bir ses seç » @ 109,35
+icône ▶ @ 474,48
+icône ✕ @ 546,48
+texte « 14. canlı pad için » @ 101,69
+titre « SES PAKETLERİ » @ 166,152
+bouton « ? » @ 269,152
+texte « Yalnızca istersen indir; her paket yer açmak için silinebilir. » @ 294,213
+bouton (nuage et flèche) «  Her şeyi indir (84 paket, 337,9 MB) » @ 294,288
+texte « Modern 808'ler » @ 130,359
+bouton « İndir » @ 486,372
+texte « 72 ses · 2 MB » @ 103,390
+texte « Acid house » @ 106,443
+bouton « İndir » @ 486,456
+texte « 116 ses · 2 MB » @ 106,474
+texte « Acid techno » @ 110,527
+bouton « İndir » @ 486,540
+texte « 128 ses · 3 MB » @ 108,558
+texte « Afro house » @ 104,611
+bouton « İndir » @ 486,624
+texte « 100 ses · 2 MB » @ 108,642
+texte « Afrobeats » @ 98,695
+bouton « İndir » @ 486,708
+texte « 108 ses · 2 MB » @ 108,726
+texte « Akai MPC60 » @ 112,779
+bouton « İndir » @ 486,792
+texte « 104 ses · 2 MB » @ 108,810
+texte « Amapiano » @ 98,863
+bouton « İndir » @ 486,876
+texte « 104 ses · 2 MB » @ 108,894
+texte « Serbest baslar » @ 124,947
+bouton « İndir » @ 486,960
+texte « 19 ses · 3 MB » @ 102,978
+texte « Tahta nefesliler » @ 129,1031
+bouton « İndir » @ 486,1044
+texte « 1 ses · 7 MB » @ 95,1062
+texte « Boom bap » @ 100,1115
+bouton « İndir » @ 486,1128
+texte « 120 ses · 3 MB » @ 108,1146
+texte « Efekt sesleri: darbeler, tahta ve metal » @ 234,1212
+bouton « İndir » @ 486,1226
+texte « 150 ses · 3 MB » @ 107,1261

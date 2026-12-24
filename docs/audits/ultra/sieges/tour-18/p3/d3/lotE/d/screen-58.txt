@@ -1,0 +1,30 @@
+Écran 58 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 357,42
+bouton « Simples » @ 760,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ■ « esta parte » @ 996,42
+bouton ■ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/4 » [désactivé] @ 338,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+icône ← « Voltar  · Mais » @ 432,198
+bouton (maison) « Início » @ 233,297
+bouton (dossier) « Meus arquivos » @ 432,297
+bouton (micro) « Gravar minha voz » @ 631,297
+bouton (boussole) « Guia  · Crie a base 9 % » ⌄ [état « aberto »] @ 972,180
+texte « Toque nos quadrados da grade: o kick em cada tempo, para começar. » [coupé] @ 972,231
+texte « → » @ 805,282
+texte « Sua vez: toque em “Ir para a grade”. » @ 991,297
+bouton « ↗ Ir para a grade » @ 972,381
+texte « ↓ Mais abaixo » @ 972,450
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

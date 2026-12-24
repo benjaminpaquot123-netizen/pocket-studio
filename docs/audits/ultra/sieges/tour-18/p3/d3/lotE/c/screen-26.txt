@@ -1,0 +1,4 @@
+Écran 26 (540x1170)
+texte « Enregistrer au clavier » @ 220,429
+texte « Touche le bouton rouge, puis joue : l'appli écrit tes notes dans la partie, tu les retrouves dans « Notes ». Le chiffre à côté est le décompte : les mesures entendues avant de jouer. « Garder ce que je viens de jouer » reprend ce que tu viens de jouer, sans le refaire. » @ 270,567
+texte « Compris » @ 441,729

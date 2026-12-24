@@ -8,3 +8,5 @@ Promises to check, one « promesse: » line each in your report, with its id (on
   - id=P111 | « Décompte » (une mesure de clics avant le départ) / « Prêt ? »
 Your report docs/audits/ultra/sieges/tour-18/p3/d3/lotE/c/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
 Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.
+How to play, strictly: ONE gesture per Bash call, and read the whole screen it prints before the next one. Never several gestures in one command, no loop, no output cut by head, tail or grep. Use nothing but human-act.py and your own rapport.md (no ls, no git, no journal).
+Mark these functions first, as early as your creation allows (earlier testers could not judge them): SYN-092.

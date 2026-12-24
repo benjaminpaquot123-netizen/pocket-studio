@@ -1,0 +1,67 @@
+Écran 74 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 280,42
+bouton « Simple » @ 602,42
+icône ↶ @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône ⋮ @ 990,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 990,114
+bouton « Synth » @ 63,186
+bouton « Van bass Van sound » ⋮ @ 215,186
+icône ♪ « Sound » @ 380,186
+bouton + «  Track » @ 534,186
+icône « Part: A » ▾ @ 70,264
+bouton ● «  Record my melody » [coupé] @ 226,323
+icône (chronomètre) «  1 » [coupé] @ 489,323
+bouton (horloge et flèche) «  Keep what I just played » [coupé] @ 753,323
+bouton « ? » [coupé] @ 995,313
+texte « − » @ 557,422
+texte « + » @ 703,422
+bouton « ✏ Draw » [sélectionné] @ 107,422
+bouton « ⬚ Select » @ 248,422
+bouton « See all » @ 383,422
+texte «   Zoom » @ 482,422
+texte « 120% » @ 630,422
+texte « − » [désactivé] @ 141,503
+icône « 1 bar » ▾ @ 229,503
+texte « + » @ 316,503
+bouton « 1/16 » @ 476,503
+bouton « 1/8 » [sélectionné] @ 570,503
+bouton « 1/4 » @ 659,503
+bouton « 1/2 » @ 749,503
+texte « Loop » @ 65,503
+texte «   Note » @ 396,503
+bouton « 1/8 » @ 141,578
+bouton « 1/16 » [sélectionné] @ 234,578
+bouton « 1/16 t » @ 338,578
+bouton « 1/32 » @ 444,578
+texte «   Grid » @ 67,578
+texte « In time 50% » @ 418,659
+texte « 100% » @ 549,659
+texte « Clear » @ 691,659
+bouton « Chords » @ 104,659
+bouton « Ghost bass » @ 252,659
+bouton « ? » @ 621,659
+texte « bar » @ 84,716
+bouton « 1 » @ 559,728
+texte « A » @ 84,782
+texte « G♯ » @ 84,824
+texte « G » @ 84,866
+texte « F♯ » @ 84,908
+texte « F » @ 84,950
+texte « E » [coupé] @ 84,981
+dessin « Note grid: 3 notes » [coupé] @ 559,876
+bouton (boussole) « Guide  · Lay down a beat 14 % » ⌃ [état « folded »] @ 517,1027
+onglet (lignes et note) « My song » @ 99,1123
+onglet (quatre carrés) « Rhythm » @ 309,1123
+onglet (touches de piano) « Keyboard » [sélectionné] @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « Sound kept in your favourites: “Van sound”. » @ 256,886
+texte « Got it » @ 959,937
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

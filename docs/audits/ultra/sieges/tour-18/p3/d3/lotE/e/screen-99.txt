@@ -1,0 +1,63 @@
+Écran 99 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 394,42
+bouton « Simple » @ 830,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 990,114
+bouton « Synth » @ 63,186
+bouton « Van bass Van sound » ⋮ @ 215,186
+icône ♪ « Sound » @ 380,186
+bouton + «  Track » @ 534,186
+icône « Part: A » ▾ @ 70,264
+bouton « Keyboard » [sélectionné] @ 91,354
+bouton « Notes » @ 229,354
+icône (poubelle et traits) «  Clear » @ 955,354
+bouton ● «  Record my melody » @ 226,447
+icône (chronomètre) «  1 » @ 489,447
+bouton (horloge et flèche) «  Keep what I just played » @ 753,447
+bouton « ? » @ 995,447
+icône − @ 794,564
+icône + @ 957,564
+texte « Octave 4 » @ 875,564
+titre « KEYBOARD » @ 143,564
+bouton « ? » @ 223,564
+bouton « C » @ 76,754
+bouton @ 109,699
+bouton @ 144,754
+bouton @ 177,699
+bouton @ 212,754
+bouton @ 280,754
+bouton @ 313,699
+bouton @ 348,754
+bouton @ 381,699
+bouton @ 416,754
+bouton @ 449,699
+bouton @ 484,754
+bouton « C » @ 552,754
+bouton @ 585,699
+bouton @ 620,754
+bouton @ 653,699
+bouton @ 688,754
+bouton @ 756,754
+bouton @ 788,699
+bouton @ 824,754
+bouton @ 856,699
+bouton @ 892,754
+bouton @ 924,699
+bouton @ 959,754
+bouton (boussole) « Guide  · Lay down a beat 14 % » ⌃ [état « folded »] @ 517,955
+icône ↶ « Undo » @ 147,1027
+image ↷ @ 329,1017
+bouton ▶ « the song » @ 512,1027
+texte « 120 Tempo » @ 700,1027
+icône ⋮ « More » @ 889,1027
+onglet (lignes et note) « My song » @ 99,1123
+onglet (quatre carrés) « Rhythm » @ 309,1123
+onglet (touches de piano) « Keyboard » [sélectionné] @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

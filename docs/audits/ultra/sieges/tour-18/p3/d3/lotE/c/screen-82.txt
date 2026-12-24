@@ -1,0 +1,8 @@
+Écran 82 (540x1170)
+texte « Trois gestes à connaître » @ 219,387
+texte « Appui long sur un pas ou une note : plus fort ou plus doux. » @ 270,462
+texte « Sur un potard : glisse vers le haut ou le bas ; deux touchers le remettent à zéro. » @ 270,552
+texte « Une erreur ? ↶ répare tout, autant de fois que tu veux. » @ 270,642
+texte « Passer » @ 84,768
+texte « Retour » @ 306,768
+bouton « Suivant » @ 434,768

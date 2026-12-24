@@ -1,0 +1,35 @@
+Écran 52 (588x1278)
+icône (dossier ouvert) ✓ « Trap Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 140  Tempo » @ 83,114
+icône (flèches en boucle) « Refren w pętli takt 6/8 » ▾ @ 266,114
+bouton « ? » @ 543,114
+bouton ← « Więcej  · Pomoc » @ 294,180
+titre « TRYB UWAG » @ 127,263
+texte « Bąbelek do nagrywania ekranu z dźwiękiem i pisania notatek, do wysłania później. » @ 255,329
+bouton [allumé] @ 507,329
+bouton « Wyślij moje uwagi » @ 294,413
+bouton (boussole) « Przewodnik  · Zmień dźwięk 24 % » ⌄ [état « otwarte »] @ 294,492
+icône « 1/4 Na początek » ⌄ [coupé] @ 294,543
+icône « 0/8 Dźwięki i wzory » ⌄ @ 294,597
+icône « 3/5 Aranżacja » ⌄ @ 294,672
+icône « 0/6 Głośności » ⌄ @ 294,747
+icône « 0/2 Udostępnij utwór » ⌄ @ 294,822
+icône « Idź dalej Jeszcze 16 kroków » ⌄ @ 294,903
+texte « ↓ Niżej » @ 294,996
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « utwór » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

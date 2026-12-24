@@ -1,0 +1,34 @@
+Écran 50 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 357,42
+bouton « Simples » @ 760,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ■ « esta parte » @ 996,42
+bouton ■ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/4 » [désactivé] @ 338,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » [sélectionné] @ 60,180
+onglet (quatre carrés) « Ritmo » @ 60,240
+onglet (touches de piano) « Teclado » @ 60,300
+onglet (curseurs) « Mix » @ 60,360
+onglet « Compartilhar » (trois points reliés) [coupé] @ 60,396
+titre « A MÚSICA » @ 259,207
+bouton « ? » @ 334,207
+texte « A linha do tempo coloca suas partes em ordem, cada uma com sua duração em compassos. Adicione na ordem. » @ 394,281
+texte « Adicionar: » @ 212,349
+bouton « + Nova parte (cópia de A) » [coupé] @ 445,392
+bouton « + A » [coupé] @ 216,395
+texte « Toque no nome de uma faixa para trocar o som; ▶ para ouvi-la sozinha. » [coupé] @ 925,152
+bouton « Bateria Trocar o som » › @ 850,214
+bouton ▶ @ 1047,214
+icône (curseurs) @ 1122,214
+bouton « Pad quente Trocar o som » › @ 850,324
+bouton ▶ @ 1047,324
+icône (curseurs) @ 1122,324
+bouton (boussole) « Guia  · Crie a base 9 % » ⌃ [état « recolhido »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

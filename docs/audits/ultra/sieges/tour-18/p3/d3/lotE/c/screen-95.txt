@@ -1,0 +1,66 @@
+Écran 95 (540x1170)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+bouton « Simple » @ 320,42
+bouton ● @ 408,42
+bouton ■ « cette partie » @ 487,42
+bouton « 120  Tempo » @ 83,114
+icône (flèches en boucle) « A en boucle mesure 1/8 » [désactivé] @ 286,114
+bouton « ? » @ 495,114
+bouton « Synthé » @ 69,186
+bouton « Ma mélodie » ⋮ @ 238,186
+icône ♪ « Son » @ 400,186
+bouton «  Piste » + [coupé] @ 489,186
+image → @ 529,187
+icône « Partie : A » ▾ @ 82,264
+bouton « Clavier » [sélectionné] @ 78,354
+bouton « Notes » @ 203,354
+icône (poubelle et traits) «  Vider » @ 460,354
+texte « Enregistrement » @ 164,430
+icône ↶ [désactivé] @ 313,456
+bouton ■ «  Arrêter » @ 434,456
+texte « A · mes. 1/4 » @ 137,460
+icône − @ 299,582
+icône + @ 462,582
+texte « Octave 3 » @ 380,582
+titre « CLAVIER » @ 130,582
+bouton « ? » @ 197,582
+bouton « Do » @ 58,742
+bouton @ 74,698
+bouton @ 91,742
+bouton @ 107,698
+bouton @ 124,742
+bouton @ 157,742
+bouton @ 172,698
+bouton @ 190,742
+bouton @ 204,698
+bouton @ 223,742
+bouton @ 237,698
+bouton @ 256,742
+bouton « Do » @ 289,742
+bouton @ 302,698
+bouton @ 322,742
+bouton @ 335,698
+bouton @ 355,742
+bouton @ 388,742
+bouton @ 400,698
+bouton @ 421,742
+bouton @ 432,698
+bouton @ 454,742
+bouton @ 465,698
+bouton @ 484,742
+bouton « Accords » [coupé] @ 109,898
+bouton « Pads d'accords » [coupé] @ 290,898
+icône ↶ « Annuler » [désactivé] @ 61,954
+image ↷ @ 159,944
+bouton ■ « le morceau » @ 264,954
+texte « 120 Tempo » @ 375,954
+icône ⋮ « Plus » @ 479,954
+onglet (lignes et note) « Mon morceau » @ 49,1050
+onglet (quatre carrés) « Rythme » @ 160,1050
+onglet (touches de piano) « Clavier » [sélectionné] @ 271,1050
+onglet (curseurs) « Mix » @ 381,1050
+onglet (trois points reliés) « Partager » @ 491,1050
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

@@ -1,0 +1,30 @@
+Écran 80 (616x1371)
+texte « 사운드 바꾸기 » @ 118,37
+icône ▶ @ 502,51
+icône ✕ @ 574,51
+texte « 패드 1 (킥 3)용 » @ 84,76
+bouton (horloge et flèche) « 최근 사운드 2개 » › @ 308,133
+bouton ★ « 즐겨찾기 사운드 4개 » › @ 308,233
+bouton (neuf points) « 기본 사운드 사운드 2개 » › @ 308,333
+bouton (neuf points) « 킷의 다른 사운드 사운드 14개 » › @ 308,433
+bouton (cotillons) « 파티 사운드 22개 » › @ 308,533
+bouton (éclair) « Techno 사운드 9개 » › @ 308,633
+bouton ♪ « 기타 사운드 23개 » › @ 308,733
+texte « 사운드를 탭해서 듣고, “넣기”로 패드 1 (킥 3)에 넣어요. » @ 256,803
+titre « 사운드 팩 » @ 127,904
+bouton « ? » @ 191,904
+texte « 원할 때만 다운로드하세요. 팩은 지워서 공간을 확보할 수 있어요. » @ 291,952
+bouton (nuage et flèche) «  모두 다운로드 (팩 84개, 337.9 MB) » @ 308,1014
+texte « 모던 808 » @ 90,1084
+bouton « 다운로드 » @ 499,1098
+texte « 사운드 72개 · 2 MB » @ 122,1116
+texte « Acid house » @ 106,1168
+bouton « 다운로드 » @ 499,1182
+texte « 사운드 116개 · 2 MB » @ 125,1200
+texte « Acid techno » @ 110,1248
+bouton « 업데이트 » @ 499,1276
+texte « 사운드 128개 · 기기에 30 KB » @ 159,1280
+texte « 새 버전: 사운드 추가 » @ 126,1308
+texte « Afro house » @ 104,1352
+bouton « 업데이트 » [coupé] @ 499,1360
+texte « 사운드 100개 · 기기에 53 KB » [coupé] @ 158,1370

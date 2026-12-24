@@ -1,0 +1,19 @@
+Écran 70 (1200x540)
+dessin @ 600,36
+texte « Som de Melodia » @ 272,108
+texte « Fechar » @ 1002,108
+texte « Toque num som: ele substitui o desta faixa na música inteira. » @ 421,172
+icône ← @ 180,237
+texte « Melodias » @ 636,237
+bouton (éclair) (dents de scie) « Melodia Brilhante · sustentado » [sélectionné] @ 369,333
+icône ☆ @ 546,333
+bouton (éclair) (créneaux) « Melodia quadrada Oco · sustentado » @ 831,333
+icône ☆ @ 1008,333
+bouton (éclair) (dents de scie) « Melodia acid Brilhante · sustentado » @ 369,441
+icône ☆ @ 546,441
+bouton (éclair) (dents de scie) « Supersaw Brilhante · encorpado » @ 831,441
+icône ☆ @ 1008,441
+bouton (éclair) (dents de scie) « Melodia trance Brilhante · encorpado » [coupé] @ 369,520
+icône ☆ [coupé] @ 546,529
+bouton (éclair) (dents de scie) « Hoover Brilhante · encorpado » [coupé] @ 831,520
+icône ☆ [coupé] @ 1008,529

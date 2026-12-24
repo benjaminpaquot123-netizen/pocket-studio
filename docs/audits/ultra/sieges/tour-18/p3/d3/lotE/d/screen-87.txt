@@ -1,0 +1,41 @@
+Écran 87 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ■ « esta parte » @ 996,42
+bouton ■ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 1/4 » [désactivé] @ 338,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Pad quente » @ 212,183
+bouton « Melodia Som do bar » @ 378,183
+bouton « Minha melodia Som do bar » ⋮ @ 581,183
+icône ♪ « Som » @ 762,183
+bouton + «  Faixa » @ 905,183
+texte « Arpejo » [coupé] @ 187,232
+bouton « ? » [coupé] @ 239,236
+bouton « Não » [coupé, sélectionné] @ 327,237
+bouton « ↑ » [coupé] @ 418,237
+bouton « ↓ » [coupé] @ 499,237
+bouton « ↑↓ » [coupé] @ 588,237
+bouton « Acaso » [coupé] @ 698,237
+bouton « Padrão » [coupé] @ 825,237
+bouton « Não » [sélectionné] @ 327,313
+bouton « Leve » @ 430,313
+bouton « Médio » @ 544,313
+bouton « Lento » @ 663,313
+texte « Strum » @ 183,313
+texte « O som da faixa (o mesmo para todas as notas) » @ 350,407
+titre « O SOM » [coupé] @ 214,470
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

@@ -1,0 +1,11 @@
+welcome
+padlive
+dialogue:padlive_settings
+dialogue:padlive_pick
+dialogue:library
+dialogue:« Çaldığımı kaydet »
+dialogue:« Diğer »
+padlive_party
+dialogue:padlive_take_sheet
+launch
+audio_tracks

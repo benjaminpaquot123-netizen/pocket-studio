@@ -1,0 +1,4 @@
+Écran 97 (1035x1243)
+texte « Keyboard » @ 373,540
+texte « The keyboard: play to try notes over the beat. » @ 517,603
+texte « Got it » @ 699,690

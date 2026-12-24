@@ -1,0 +1,561 @@
+#0 SIEGE lang=en device=foldable font=100 mode=simple theme=Night fresh=non gestes.max=120 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=323.8 travail=non vide=non attente_s=0.0
+#1 ROUTE welcome | MODE simple | EMPREINTE e6670c7cc3 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 > touche 518 885
+#1 DOIGT welcome_empty « Start from scratch »
+#2 ROUTE mode_step | MODE simple | EMPREINTE 8b7fa0b6b9 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 > touche 517 859
+#2 DOIGT mode_card_simple « Simple »
+#3 ROUTE rhythm/tab_simple_Rythme | MODE simple | EMPREINTE 474676058f | project=p-4699caca no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 518 1123
+#3 DOIGT tab_simple_Clavier « Keyboard »
+#4 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 48b44ec243 | project=p-4699caca no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 383 186
+#4 DOIGT track_add «  Track »
+#5 ROUTE dialogue:track_add_sheet | MODE simple | EMPREINTE c92f701d85 | project=p-4699caca no tuto
+#5 SON Son : rien ne joue.
+#5 LAYOUT CONTRAST « Acid 303 » 1.89:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « Chords » 2.19:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « Empty track (basic sound) » 1.22:1 (needs 4.5:1, 14 sp)
+#5 > touche 517 705
+#5 DOIGT track_add_bass « Bass »
+#6 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 80a43a181f | project=p-4699caca no tuto
+#6 SON Son : rien ne joue.
+#6 > touche 76 850
+#6 DOIGT key_60 « C 4 »
+#7 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 43071a033a | project=p-4699caca no tuto
+#7 SON Son : 1 note du synthé.
+#7 > touche 226 447
+#7 DOIGT record_start «  Record my melody »
+#8 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 86cdc2b28f | project=p-4699caca no tuto
+#8 SON Son : la musique du projet joue en boucle.
+#8 LAYOUT OVERLAP « Synth » over « You have 4 bars to play your melody, then it starts again. » (38 x 18 dp)
+#8 LAYOUT OVERLAP « Synth » over « Your melody is now 4 bars long. » (38 x 2 dp)
+#8 LAYOUT OVERLAP « Bass » over « You have 4 bars to play your melody, then it starts again. » (32 x 18 dp)
+#8 LAYOUT OVERLAP « Bass » over « Your melody is now 4 bars long. » (32 x 2 dp)
+#8 LAYOUT OVERLAP « Round » over « Your melody is now 4 bars long. » (40 x 16 dp)
+#8 LAYOUT OVERLAP « My melody » over « You have 4 bars to play your melody, then it starts again. » (78 x 18 dp)
+#8 LAYOUT OVERLAP « My melody » over « Your melody is now 4 bars long. » (20 x 2 dp)
+#8 LAYOUT OVERLAP « Sound » over « You have 4 bars to play your melody, then it starts again. » (24 x 10 dp)
+#8 LAYOUT OVERLAP « You have 4 bars to play your melody, then it starts again. » over the touchable « Change the sound of My melody » (56 x 18 dp)
+#8 > touche 940 455
+#8 DOIGT record_stop «  Stop »
+#9 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE edaa696407 | project=p-4699caca no tuto
+#9 SON Son : rien ne joue.
+#9 > touche 177 186
+#9 DOIGT track_1 « Bass »
+#10 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 70ef5721d4 | project=p-4699caca no tuto
+#10 SON Son : rien ne joue.
+#10 > touche 229 354
+#10 DOIGT mode_notes « Notes »
+#11 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 71042510a8 | project=p-4699caca no tuto
+#11 SON Son : rien ne joue.
+#11 > glisse 850 888 850 350
+#11 DOIGT rien
+#12 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE bb795cebbf | project=p-4699caca no tuto
+#12 SON Son : rien ne joue.
+#12 > touche 155 863
+#12 DOIGT rien
+#13 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE a427d1a0f4 | project=p-4699caca no tuto
+#13 SON Son : 1 note du synthé.
+#13 > touche 370 863
+#13 DOIGT rien
+#14 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c40af03af1 | project=p-4699caca no tuto
+#14 SON Son : 1 note du synthé.
+#14 > touche 585 569
+#14 DOIGT rien
+#15 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e557551a11 | project=p-4699caca no tuto
+#15 SON Son : 1 note du synthé.
+#15 > touche 800 653
+#15 DOIGT rien
+#16 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ee75df5281 | project=p-4699caca no tuto
+#16 SON Son : 1 note du synthé.
+#16 > touche 247 186
+#16 DOIGT track_1 « Bass »
+#17 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE e9397e3ebb | project=p-4699caca no tuto
+#17 SON Son : rien ne joue.
+#17 > touche 261 483
+#17 DOIGT track_duplicate « Duplicate »
+#18 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4919eacade | project=p-4699caca no tuto
+#18 SON Son : rien ne joue.
+#18 > touche 631 186
+#18 DOIGT track_sound_3 « Change the sound of Bass 2 »
+#19 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 98d6987301 | project=p-4699caca no tuto
+#19 SON Son : rien ne joue.
+#19 LAYOUT OVERLAP « Sound of: Bass 2 » over the touchable « Close panel » (178 x 28 dp)
+#19 LAYOUT OVERLAP « Close » over the touchable « Close panel » (39 x 20 dp)
+#19 LAYOUT OVERLAP « Tap a sound: it replaces this track's sound in the whole song. » over the touchable « Close panel » (368 x 18 dp)
+#19 LAYOUT OVERLAP « Basses » over the touchable « Close panel » (55 x 24 dp)
+#19 LAYOUT OVERLAP « Round bass » over the touchable « Close panel » (80 x 17 dp)
+#19 LAYOUT OVERLAP « Bright · sustained » over the touchable « Close panel » (106 x 16 dp)
+#19 LAYOUT OVERLAP « Sub bass » over the touchable « Close panel » (63 x 17 dp)
+#19 LAYOUT OVERLAP « Soft · sustained » over the touchable « Close panel » (94 x 16 dp)
+#19 LAYOUT OVERLAP « Reese bass » over the touchable « Close panel » (77 x 17 dp)
+#19 LAYOUT OVERLAP « Modern reese » over the touchable « Close panel » (92 x 17 dp)
+#19 LAYOUT OVERLAP « Bright · thick » over the touchable « Close panel » (77 x 16 dp)
+#19 LAYOUT OVERLAP « Wobble bass » over the touchable « Close panel » (87 x 17 dp)
+#19 LAYOUT OVERLAP « Talking bass » over the touchable « Close panel » (86 x 17 dp)
+#19 LAYOUT OVERLAP « Growl bass » over the touchable « Close panel » (76 x 17 dp)
+#19 LAYOUT OVERLAP « DnB reese » over the touchable « Close panel » (68 x 17 dp)
+#19 LAYOUT OVERLAP « Riddim bass » over the touchable « Close panel » (83 x 17 dp)
+#19 LAYOUT OVERLAP « Hollow · sustained » over the touchable « Close panel » (110 x 16 dp)
+#19 LAYOUT OVERLAP « Neuro bass » over the touchable « Close panel » (77 x 17 dp)
+#19 LAYOUT OVERLAP « Pure sub » over the touchable « Close panel » (60 x 17 dp)
+#19 LAYOUT OVERLAP « Rolling bass » over the touchable « Close panel » (83 x 17 dp)
+#19 LAYOUT OVERLAP « Pluck bass » over the touchable « Close panel » (74 x 17 dp)
+#19 LAYOUT OVERLAP « Bright · short » over the touchable « Close panel » (78 x 16 dp)
+#19 LAYOUT OVERLAP « Synth 808 » over the touchable « Close panel » (69 x 17 dp)
+#19 LAYOUT OVERLAP « Donk » over the touchable « Close panel » (35 x 17 dp)
+#19 LAYOUT OVERLAP « Soft · short » over the touchable « Close panel » (67 x 16 dp)
+#19 LAYOUT OVERLAP « Warm sub » over the touchable « Close panel » (68 x 17 dp)
+#19 LAYOUT OVERLAP « Random » over the touchable « Close panel » (57 x 20 dp)
+#19 LAYOUT OVERLAP « Keep this sound » over the touchable « Close panel » (111 x 20 dp)
+#19 LAYOUT OVERLAP « “Keep this sound” saves it to your favourites, for all your projects. » over the touchable « Close panel » (394 x 7 dp)
+#19 > touche 287 981
+#19 DOIGT synth_sounds_12 « Pluck bass »
+#20 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0f8dd666e1 | project=p-4699caca no tuto
+#20 SON Son : 1 note du synthé.
+#20 LAYOUT OVERLAP « My project 1 » over « New sound: Pluck bass » (92 x 11 dp)
+#20 LAYOUT OVERLAP « Saved » over « New sound: Pluck bass » (38 x 9 dp)
+#20 LAYOUT OVERLAP « My project 1 » over the touchable « Close » (94 x 19 dp)
+#20 LAYOUT OVERLAP « Saved » over the touchable « Close » (38 x 18 dp)
+#20 LAYOUT LABEL « done_bar » touchable without text nor description
+#20 > touche 691 362
+#20 DOIGT dans:synth « Clear »
+#21 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE f33f8f66ad | project=p-4699caca no tuto
+#21 SON Son : rien ne joue.
+#21 LAYOUT OVERLAP « My project 1 » over « Notes deleted: 4 » (92 x 11 dp)
+#21 LAYOUT OVERLAP « Saved » over « Notes deleted: 4 » (38 x 9 dp)
+#21 > touche 466 42
+#21 DOIGT done_undo « Undo »
+#22 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE cab153c676 | project=p-4699caca no tuto
+#22 SON Son : rien ne joue.
+#22 > glisse 850 340 850 900
+#22 DOIGT rien
+#23 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0a861caabd | project=p-4699caca no tuto
+#23 SON Son : rien ne joue.
+#23 > touche 955 354
+#23 DOIGT track_clear_button « Clear this track in part A »
+#24 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE ecb61f7ad4 | project=p-4699caca no tuto
+#24 SON Son : rien ne joue.
+#24 > touche 947 354
+#24 DOIGT track_clear_undo «  Cancel »
+#25 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE de3f5df98b | project=p-4699caca no tuto
+#25 SON Son : rien ne joue.
+#25 > touche 535 186
+#25 DOIGT track_3 « Bass 2 »
+#26 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE 4bcd35915c | project=p-4699caca no tuto
+#26 SON Son : rien ne joue.
+#26 > touche 544 555
+#26 DOIGT track_clear « Clear in part A »
+#27 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6ed1b47aca | project=p-4699caca no tuto
+#27 SON Son : rien ne joue.
+#27 > glisse 850 888 850 350
+#27 DOIGT rien
+#28 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 898ff43a70 | project=p-4699caca no tuto
+#28 SON Son : rien ne joue.
+#28 > touche 155 863
+#28 DOIGT rien
+#29 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e076705c2e | project=p-4699caca no tuto
+#29 SON Son : 1 note du synthé.
+#29 > touche 425 779
+#29 DOIGT rien
+#30 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 295018bdbd | project=p-4699caca no tuto
+#30 SON Son : 1 note du synthé.
+#30 > touche 690 653
+#30 DOIGT rien
+#31 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 80931b9c28 | project=p-4699caca no tuto
+#31 SON Son : 1 note du synthé.
+#31 > touche 834 42
+#31 DOIGT top_play « Play this part »
+#32 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE e06ecbd64a | project=p-4699caca no tuto
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 727 1123
+#32 DOIGT tab_simple_Mix « Mix »
+#33 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 8e454e51eb | project=p-4699caca no tuto
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 469 759
+#33 DOIGT mix_alone_inst:1 « Play “Bass” alone, looping »
+#34 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 8145b53ac5 | project=p-4699caca no tuto
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 715 759
+#34 DOIGT mix_alone_inst:3 « Play “Bass 2” alone, looping »
+#35 ROUTE simple_mix/tab_simple_Mix | MODE simple | EMPREINTE 7a921c86d9 | project=p-4699caca no tuto
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 518 1123
+#35 DOIGT tab_simple_Clavier « Keyboard »
+#36 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0b636dd0b1 | project=p-4699caca no tuto
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 834 42
+#36 DOIGT top_play « Stop »
+#37 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 07f6035f9c | project=p-4699caca no tuto
+#37 SON Son : rien ne joue.
+#37 > touche 177 186
+#37 DOIGT track_1 « Bass »
+#38 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 6d485dda36 | project=p-4699caca no tuto
+#38 SON Son : rien ne joue.
+#38 > touche 247 186
+#38 DOIGT track_1 « Bass »
+#39 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE e9397e3ebb | project=p-4699caca no tuto
+#39 SON Son : rien ne joue.
+#39 > touche 261 627
+#39 DOIGT track_delete « Delete (can be undone) »
+#40 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 54a4ebe3ef | project=p-4699caca no tuto
+#40 SON Son : rien ne joue.
+#40 LAYOUT OVERLAP « My project 1 » over « Track “Bass” deleted. » (92 x 11 dp)
+#40 LAYOUT OVERLAP « Saved » over « Track “Bass” deleted. » (38 x 9 dp)
+#40 > touche 526 186
+#40 DOIGT track_3 « Bass 2 »
+#41 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 28de649f74 | project=p-4699caca no tuto
+#41 SON Son : rien ne joue.
+#41 > touche 420 186
+#41 DOIGT track_3 « Bass 2 »
+#42 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE b1620c0a57 | project=p-4699caca no tuto
+#42 SON Son : rien ne joue.
+#42 > touche 428 339
+#42 DOIGT #10771 « Rename »
+#42 DIALOGUE 0.4 s
+#43 ROUTE dialogue:track_name_field | MODE simple | EMPREINTE 424fb2204f | project=p-4699caca no tuto
+#43 SON Son : rien ne joue.
+#43 LAYOUT CONTRAST « 6/24 » 3.68:1 (needs 4.5:1, 13 sp)
+#43 LAYOUT CONTRAST « Cancel » 1.70:1 (needs 4.5:1, 14 sp)
+#43 LAYOUT CONTRAST « OK » 1.70:1 (needs 4.5:1, 14 sp)
+#43 > touche 691 594
+#43 DOIGT name_clear
+#43 DIALOGUE 0.3 s
+#44 ROUTE dialogue:track_name_field | MODE simple | EMPREINTE 431504d796 | project=p-4699caca no tuto
+#44 SON Son : rien ne joue.
+#44 LAYOUT CONTRAST « 0/24 » 3.68:1 (needs 4.5:1, 13 sp)
+#44 > ecris Van bass
+#44 DIALOGUE 0.2 s
+#45 ROUTE dialogue:track_name_field | MODE simple | EMPREINTE b2d79ec3e7 | project=p-4699caca no tuto
+#45 SON Son : rien ne joue.
+#45 LAYOUT CONTRAST « 8/24 » 3.68:1 (needs 4.5:1, 13 sp)
+#45 > retour
+#45 RETOUR
+#45 DIALOGUE 0.2 s
+#46 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 28de649f74 | project=p-4699caca no tuto
+#46 SON Son : rien ne joue.
+#46 > touche 420 186
+#46 DOIGT track_3 « Bass 2 »
+#47 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE b1620c0a57 | project=p-4699caca no tuto
+#47 SON Son : rien ne joue.
+#47 > touche 428 339
+#47 DOIGT #10829 « Rename »
+#47 DIALOGUE 0.2 s
+#48 ROUTE dialogue:track_name_field | MODE simple | EMPREINTE 424fb2204f | project=p-4699caca no tuto
+#48 SON Son : rien ne joue.
+#48 > touche 691 594
+#48 DOIGT name_clear
+#48 DIALOGUE 0.2 s
+#49 ROUTE dialogue:track_name_field | MODE simple | EMPREINTE 431504d796 | project=p-4699caca no tuto
+#49 SON Son : rien ne joue.
+#49 > ecris Van bass
+#49 DIALOGUE 0.2 s
+#50 ROUTE dialogue:track_name_field | MODE simple | EMPREINTE b2d79ec3e7 | project=p-4699caca no tuto
+#50 SON Son : rien ne joue.
+#50 > touche 683 741
+#50 DOIGT #10872 « OK »
+#50 DIALOGUE 0.3 s
+#51 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d777322e10 | project=p-4699caca no tuto
+#51 SON Son : rien ne joue.
+#51 > touche 447 186
+#51 DOIGT track_3 « Van bass »
+#52 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE b1620c0a57 | project=p-4699caca no tuto
+#52 SON Son : rien ne joue.
+#52 > touche 428 411
+#52 DOIGT #10895 « Colour »
+#53 ROUTE dialogue:track_color_0 | MODE simple | EMPREINTE 0cc9c2d3ea | project=p-4699caca no tuto
+#53 SON Son : rien ne joue.
+#53 LAYOUT LABEL « track_color_0 » touchable without text nor description
+#53 LAYOUT LABEL « track_color_1 » touchable without text nor description
+#53 LAYOUT LABEL « track_color_2 » touchable without text nor description
+#53 LAYOUT LABEL « track_color_3 » touchable without text nor description
+#53 LAYOUT LABEL « track_color_4 » touchable without text nor description
+#53 LAYOUT LABEL « track_color_5 » touchable without text nor description
+#53 LAYOUT LABEL « track_color_6 » touchable without text nor description
+#53 LAYOUT LABEL « track_color_7 » touchable without text nor description
+#53 > touche 545 603
+#53 DOIGT track_color_4
+#54 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE d777322e10 | project=p-4699caca no tuto
+#54 SON Son : rien ne joue.
+#54 > touche 203 186
+#54 DOIGT track_2 « My melody »
+#55 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 9c1915643d | project=p-4699caca no tuto
+#55 SON Son : rien ne joue.
+#55 > touche 302 186
+#55 DOIGT track_2 « My melody »
+#56 ROUTE dialogue:track_menu_sound | MODE simple | EMPREINTE 306203785e | project=p-4699caca no tuto
+#56 SON Son : rien ne joue.
+#56 > touche 261 627
+#56 DOIGT track_delete « Delete (can be undone) »
+#57 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 030b4bafcb | project=p-4699caca no tuto
+#57 SON Son : rien ne joue.
+#57 LAYOUT OVERLAP « My project 1 » over « Track “My melody” deleted. » (92 x 11 dp)
+#57 LAYOUT OVERLAP « Saved » over « Track “My melody” deleted. » (38 x 9 dp)
+#57 > touche 371 186
+#57 DOIGT track_3 « Van bass »
+#58 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7c48255004 | project=p-4699caca no tuto
+#58 SON Son : rien ne joue.
+#58 LAYOUT CONTRAST « Pluck » 3.83:1 (needs 4.5:1, 12 sp)
+#58 > glisse 850 340 850 900
+#58 DOIGT rien
+#59 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 46d4dfa6ed | project=p-4699caca no tuto
+#59 SON Son : rien ne joue.
+#59 > touche 157 441
+#59 DOIGT synth_to_sound « Set the track's sound ↓ »
+#60 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c30d7a2698 | project=p-4699caca no tuto
+#60 SON Son : rien ne joue.
+#60 > touche 169 652
+#60 DOIGT go_to_sound « Set the track's sound »
+#61 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c30d7a2698 | project=p-4699caca no tuto
+#61 SON Son : rien ne joue.
+#61 > touche 169 652
+#61 DOIGT go_to_sound « Set the track's sound »
+#62 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c30d7a2698 | project=p-4699caca no tuto
+#62 SON Son : rien ne joue.
+#62 RIEN NE CHANGE (3 écrans identiques)
+#62 > glisse 700 800 700 400
+#62 DOIGT rien
+#63 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 21cce4e582 | project=p-4699caca no tuto
+#63 SON Son : rien ne joue.
+#63 > touche 517 898
+#63 DOIGT simple_change_sound « Change the sound »
+#64 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 7101f6d865 | project=p-4699caca no tuto
+#64 SON Son : rien ne joue.
+#64 LAYOUT OVERLAP « Sound of: Van bass » over the touchable « Close panel » (205 x 28 dp)
+#64 > touche 749 1185
+#64 DOIGT synth_sounds_save « Keep this sound »
+#64 DIALOGUE 0.2 s
+#65 ROUTE dialogue:synth_sounds_name_dialog | MODE simple | EMPREINTE 29357ad400 | project=p-4699caca no tuto
+#65 SON Son : rien ne joue.
+#65 > touche 865 610
+#65 DOIGT name_clear
+#65 DIALOGUE 0.2 s
+#66 ROUTE dialogue:synth_sounds_name_dialog | MODE simple | EMPREINTE 2150de2531 | project=p-4699caca no tuto
+#66 SON Son : rien ne joue.
+#66 > ecris Van sound
+#66 DIALOGUE 0.2 s
+#67 ROUTE dialogue:synth_sounds_name_dialog | MODE simple | EMPREINTE 8be774643a | project=p-4699caca no tuto
+#67 SON Son : rien ne joue.
+#67 > touche 856 724
+#67 DOIGT synth_sounds_name_ok « Keep »
+#67 DIALOGUE 0.2 s
+#68 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 1508dab1fd | project=p-4699caca no tuto
+#68 SON Son : rien ne joue.
+#68 LAYOUT OVERLAP « Already in your favourites » over the touchable « Close panel » (177 x 20 dp)
+#68 LAYOUT OVERLAP « REAL INSTRUMENTS » over the touchable « Close panel » (140 x 5 dp)
+#68 > touche 98 237
+#68 DOIGT synth_sounds_back
+#68 DIALOGUE 0.3 s
+#69 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE a4d496b555 | project=p-4699caca no tuto
+#69 SON Son : rien ne joue.
+#69 LAYOUT OVERLAP « Search a sound (siren…) » over the touchable « Close panel » (185 x 24 dp)
+#69 LAYOUT OVERLAP « Favourites » over the touchable « Close panel » (81 x 24 dp)
+#69 LAYOUT OVERLAP « 1 sound » over the touchable « Close panel » (46 x 18 dp)
+#69 LAYOUT OVERLAP « 16 sounds » over the touchable « Close panel » (61 x 18 dp)
+#69 LAYOUT OVERLAP « Melodies » over the touchable « Close panel » (70 x 24 dp)
+#69 LAYOUT OVERLAP « 6 sounds » over the touchable « Close panel » (55 x 18 dp)
+#69 LAYOUT OVERLAP « Pads » over the touchable « Close panel » (38 x 24 dp)
+#69 LAYOUT OVERLAP « 4 sounds » over the touchable « Close panel » (55 x 18 dp)
+#69 LAYOUT OVERLAP « Short sound » over the touchable « Close panel » (96 x 24 dp)
+#69 LAYOUT OVERLAP « Keys » over the touchable « Close panel » (38 x 24 dp)
+#69 LAYOUT OVERLAP « REAL INSTRUMENTS » over the touchable « Close panel » (140 x 16 dp)
+#69 LAYOUT OVERLAP « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » over the touchable « Close panel » (587 x 18 dp)
+#69 LAYOUT OVERLAP « Grand piano » over the touchable « Close panel » (83 x 17 dp)
+#69 LAYOUT OVERLAP « To download: 11 MB » over the touchable « Close panel » (116 x 16 dp)
+#69 LAYOUT OVERLAP « Concert piano » over the touchable « Close panel » (95 x 17 dp)
+#69 LAYOUT OVERLAP « To download: 16 MB » over the touchable « Close panel » (119 x 16 dp)
+#69 > touche 926 108
+#69 DOIGT sound_chooser_close « Close »
+#69 DIALOGUE 0.2 s
+#70 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 66e0c65182 | project=p-4699caca no tuto
+#70 SON Son : rien ne joue.
+#70 LAYOUT OVERLAP « Got it » floats over the touchable « Change the sound » (53 x 18 dp)
+#70 > glisse 850 320 850 980
+#70 DOIGT rien
+#71 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE bc3e5b53ec | project=p-4699caca no tuto
+#71 SON Son : rien ne joue.
+#71 > glisse 1010 320 1010 980
+#71 DOIGT rien
+#72 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE c9465a4dd0 | project=p-4699caca no tuto
+#72 SON Son : rien ne joue.
+#72 > glisse 1010 320 1010 980
+#72 DOIGT rien
+#73 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 0695656f9e | project=p-4699caca no tuto
+#73 SON Son : rien ne joue.
+#73 > glisse 1010 320 1010 980
+#73 DOIGT rien
+#74 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 5bfcd3cb69 | project=p-4699caca no tuto
+#74 SON Son : rien ne joue.
+#74 LAYOUT OVERLAP « Sound kept in your favourites: “Van sound”. » over the touchable « G3 Play » (56 x 11 dp)
+#74 LAYOUT OVERLAP « Sound kept in your favourites: “Van sound”. » over the touchable « F#3 Play » (56 x 9 dp)
+#74 > glisse 1010 320 1010 980
+#74 DOIGT help_Recording on the keys « What is “Recording on the keys”? »
+#74 AIDE help_Recording
+#75 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 4d4dc765bf | project=p-4699caca no tuto
+#75 SON Son : rien ne joue.
+#75 LAYOUT OVERLAP « Got it » floats over the touchable « 1 » (52 x 23 dp)
+#75 > touche 99 1123
+#75 DOIGT tab_simple_Morceau « My song »
+#76 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6152a4c224 | project=p-4699caca no tuto
+#76 SON Son : rien ne joue.
+#76 > touche 957 562
+#76 DOIGT simple_volume_inst:3
+#77 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE b72d868772 | project=p-4699caca no tuto
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « Van bass » over the touchable « Close panel » (97 x 28 dp)
+#77 LAYOUT OVERLAP « Volume » over the touchable « Close panel » (57 x 24 dp)
+#77 LAYOUT OVERLAP « Normal » over the touchable « Close panel » (50 x 17 dp)
+#77 LAYOUT OVERLAP « Hear alone » over the touchable « Close panel » (76 x 20 dp)
+#77 LAYOUT OVERLAP «   Change the sound » over the touchable « Close panel » (131 x 20 dp)
+#77 LAYOUT OVERLAP «   Rename » over the touchable « Close panel » (62 x 20 dp)
+#77 LAYOUT OVERLAP «   Delete the track (can be undone) » over the touchable « Close panel » (228 x 20 dp)
+#77 > glisse 788 785 850 785
+#77 DOIGT simple_track_volume « Volume of Van bass »
+#78 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE 6dd64f500b | project=p-4699caca no tuto
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « +1 » over the touchable « Close panel » (19 x 17 dp)
+#78 > touche 163 877
+#78 DOIGT simple_track_solo « Play “Van bass” alone, looping »
+#79 ROUTE dialogue:simple_track_sheet | MODE simple | EMPREINTE cb5143825d | project=p-4699caca no tuto
+#79 SON Son : la musique du projet joue en boucle.
+#79 LAYOUT OVERLAP « Stop » over the touchable « Close panel » (32 x 20 dp)
+#79 > touche 926 647
+#79 DOIGT dans:simple_track_sheet « Close »
+#80 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE a936e483a8 | project=p-4699caca no tuto
+#80 SON Son : la musique du projet joue en boucle.
+#80 > touche 882 562
+#80 DOIGT simple_alone_inst:3 « Stop »
+#81 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6152a4c224 | project=p-4699caca no tuto
+#81 SON Son : rien ne joue.
+#81 > touche 696 452
+#81 DOIGT simple_track_inst:0 « Synth »
+#82 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE d44af17dd4 | project=p-4699caca no tuto
+#82 SON Son : rien ne joue.
+#82 LAYOUT OVERLAP « Sound of: Synth » over the touchable « Close panel » (171 x 28 dp)
+#82 > glisse 518 1140 518 300
+#82 DOIGT rien
+#83 ROUTE dialogue:sound_chooser | MODE simple | EMPREINTE 1bd13d3475 | project=p-4699caca no tuto
+#83 SON Son : rien ne joue.
+#83 LAYOUT OVERLAP « Bright · thick » over the touchable « Close panel » (77 x 12 dp)
+#83 LAYOUT OVERLAP « Strings » over the touchable « Close panel » (49 x 17 dp)
+#83 LAYOUT OVERLAP « To download: 9 MB » over the touchable « Close panel » (114 x 16 dp)
+#83 LAYOUT OVERLAP « Pizzicato strings » over the touchable « Close panel » (113 x 17 dp)
+#83 LAYOUT OVERLAP « To download: 2 MB » over the touchable « Close panel » (113 x 16 dp)
+#83 LAYOUT OVERLAP « Brass » over the touchable « Close panel » (39 x 17 dp)
+#83 LAYOUT OVERLAP « To download: 6 MB » over the touchable « Close panel » (114 x 16 dp)
+#83 LAYOUT OVERLAP « Woodwinds » over the touchable « Close panel » (81 x 17 dp)
+#83 LAYOUT OVERLAP « To download: 7 MB » over the touchable « Close panel » (112 x 16 dp)
+#83 LAYOUT OVERLAP « Harp » over the touchable « Close panel » (33 x 17 dp)
+#83 LAYOUT OVERLAP « To download: 4 MB » over the touchable « Close panel » (114 x 16 dp)
+#83 LAYOUT OVERLAP « 808 bass » over the touchable « Close panel » (63 x 17 dp)
+#83 LAYOUT OVERLAP « It slides from note to note, nothing to download » over the touchable « Close panel » (222 x 32 dp)
+#83 LAYOUT OVERLAP « Recordings: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, public domain), VS Chamber Orchestra (Versilian Studios, CC0). » over the touchable « Close panel » (601 x 36 dp)
+#83 > retour
+#83 RETOUR
+#84 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6152a4c224 | project=p-4699caca no tuto
+#84 SON Son : rien ne joue.
+#84 > touche 990 114
+#84 DOIGT help_labels_button « Label the screen »
+#84 AIDE help_labels_button
+#85 ROUTE help_labels | MODE simple | EMPREINTE c06f714d01 | project=p-4699caca no tuto
+#85 SON Son : rien ne joue.
+#85 LAYOUT OVERLAP « Tempo » over « Volumes » (27 x 6 dp)
+#85 LAYOUT OVERLAP « Record » over the touchable « Simple mode. Touch to change mode. Chang » (37 x 13 dp)
+#85 LAYOUT OVERLAP « Parts and tracks » over the touchable « Undo » (40 x 13 dp)
+#85 LAYOUT OVERLAP « Rhythm » over the touchable « Redo » (31 x 13 dp)
+#85 LAYOUT OVERLAP « Play, record » over the touchable « Play the song Play the song » (56 x 13 dp)
+#85 LAYOUT OVERLAP « Volumes » over the touchable « Tempo: 120 beats per minute Change the t » (41 x 13 dp)
+#85 LAYOUT OVERLAP « File or video » over the touchable « More choices » (35 x 13 dp)
+#85 LAYOUT OVERLAP « Hide the labels » over the touchable « Open the Guide folded » (79 x 9 dp)
+#85 LAYOUT OVERLAP « 🐞 Report a bug » over the touchable « Open the Guide folded » (86 x 9 dp)
+#85 LAYOUT CONTRAST « Change the sound » 3.20:1 (needs 4.5:1, 13 sp)
+#85 LAYOUT CONTRAST « Change the sound » 3.23:1 (needs 4.5:1, 13 sp)
+#85 LAYOUT CONTRAST « Rhythm » 3.53:1 (needs 4.5:1, 13 sp)
+#85 > touche 408 933
+#85 DOIGT help_labels_hide « Hide the labels »
+#85 AIDE help_labels_hide
+#86 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6152a4c224 | project=p-4699caca no tuto
+#86 SON Son : rien ne joue.
+#86 > touche 517 955
+#86 DOIGT guide_bar « Guide »
+#87 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE c5ae444a02 | project=p-4699caca no tuto
+#87 SON Son : rien ne joue.
+#87 > touche 517 851
+#87 DOIGT guide_where_toggle « Where we are »
+#88 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE 059fe0f901 | project=p-4699caca no tuto
+#88 SON Son : rien ne joue.
+#88 > glisse 517 820 517 360
+#88 DOIGT rien
+#89 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE b84b90da7e | project=p-4699caca no tuto
+#89 SON Son : rien ne joue.
+#89 LAYOUT CONTRAST « The word: Kick » 2.30:1 (needs 3.0:1, 14 sp)
+#89 > touche 517 801
+#89 DOIGT guide_stage_1 « ✓ »
+#90 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE 5eb695fe4a | project=p-4699caca no tuto
+#90 SON Son : rien ne joue.
+#90 > glisse 517 820 517 440
+#90 DOIGT guide_stage_1 « ✓ »
+#91 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE e4eae30dbd | project=p-4699caca no tuto
+#91 SON Son : rien ne joue.
+#91 > touche 517 808
+#91 DOIGT guide_further_toggle « Go further »
+#92 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE 902957c34d | project=p-4699caca no tuto
+#92 SON Son : rien ne joue.
+#92 > glisse 517 820 517 360
+#92 DOIGT guide_further_toggle « Go further »
+#93 ROUTE guide_panel/tab_simple_Morceau | MODE simple | EMPREINTE 1a22f1309e | project=p-4699caca no tuto
+#93 SON Son : rien ne joue.
+#93 > touche 517 271
+#93 DOIGT guide_bar « Guide »
+#94 ROUTE session/tab_simple_Morceau | MODE simple | EMPREINTE 6152a4c224 | project=p-4699caca no tuto
+#94 SON Son : rien ne joue.
+#94 > touche 518 1123
+#94 DOIGT tab_simple_Clavier « Keyboard »
+#95 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 2571ea393b | project=p-4699caca no tuto
+#95 SON Son : rien ne joue.
+#95 > touche 91 354
+#95 DOIGT mode_keyboard « Keyboard »
+#96 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3acde38175 | project=p-4699caca no tuto
+#96 SON Son : rien ne joue.
+#96 > touche 223 564
+#96 DOIGT help_Keyboard « What is “Keyboard”? »
+#96 AIDE help_Keyboard
+#97 ROUTE dialogue:« Keyboard » | MODE simple | EMPREINTE 9141a296bd | project=p-4699caca no tuto
+#97 SON Son : rien ne joue.
+#97 > touche 699 690
+#97 DOIGT #13047 « Got it »
+#98 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 3acde38175 | project=p-4699caca no tuto
+#98 SON Son : rien ne joue.
+#98 > touche 375 186
+#98 DOIGT track_3 « Van bass »
+#99 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 4b47074ff3 | project=p-4699caca no tuto
+#99 SON Son : rien ne joue.
+#99 > touche 226 447
+#99 DOIGT record_start «  Record my melody »
+#100 ROUTE synth/tab_simple_Clavier | MODE simple | EMPREINTE 7c6e1798e5 | project=p-4699caca no tuto
+#100 SON Son : la musique du projet joue en boucle.
+#100 LAYOUT OVERLAP « My melody » over « Your melody is now 4 bars long. » (78 x 2 dp)
+#100 LAYOUT OVERLAP « Sound » over « You have 4 bars to play your melody, then it starts again. » (44 x 10 dp)
+#100 LAYOUT OVERLAP « Van bass » over « You have 4 bars to play your melody, then it starts again. » (16 x 18 dp)
+#100 LAYOUT OVERLAP « You have 4 bars to play your melody, then it starts again. » over the touchable « Change the sound of My melody » (85 x 18 dp)
+#100 > touche 940 455
+#100 DOIGT record_stop «  Stop »
+#101 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE d6cbf68cf4 | project=p-4699caca no tuto
+#101 SON Son : rien ne joue.
+#101 > touche 147 1027
+#101 DOIGT thumb_undo « Undo »
+#102 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 0637093d11 | project=p-4699caca no tuto
+#102 SON Son : rien ne joue.
+#102 > touche 147 1027
+#102 DOIGT thumb_undo « Undo »
+#103 ROUTE tab_simple_Clavier | MODE simple | EMPREINTE 56a1f45b7d | project=p-4699caca no tuto
+#103 SON Son : rien ne joue.
+#103 > fin
+#103 BENCH-VERDICT ok where=seat.fin
+#103 FIN : fin

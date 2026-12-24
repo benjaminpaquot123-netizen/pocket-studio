@@ -1,0 +1,38 @@
+Écran 35 (588x1278)
+icône (dossier ouvert) ✓ « Trap Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 140  Tempo » @ 83,114
+icône (flèches en boucle) « Refren w pętli takt 2/8 » ▾ @ 266,114
+bouton « ? » @ 543,114
+bouton « Riser Zmień dźwięk » › [coupé] @ 178,160
+bouton ▶ « Słuchaj solo » [coupé] @ 394,157
+icône (curseurs) [coupé] @ 510,154
+bouton « Wokal Zmień dźwięk » › @ 178,244
+bouton ▶ « Słuchaj solo » @ 394,244
+icône (curseurs) @ 510,244
+bouton « Audio 1 Otwórz ścieżkę » › @ 178,354
+bouton ▶ « Słuchaj solo » @ 394,354
+icône (curseurs) @ 510,354
+titre « UTWÓR » @ 125,483
+bouton « ? » @ 187,483
+texte « Dotknij części, żeby ustawić jej długość; ▶ zagra utwór od niej. » @ 294,544
+texte « Plan: Intro → Refren → Zwrotka → Refren 3 → Zwrotka → Bridge → Refren → Koniec » @ 294,613
+texte « 104 takty · 2:58 » @ 294,667
+bouton « Akordy utworu A · Intro, C · Refren, E · Refren 2, H · Refren 3, D · Bridge, I · Koniec Fm  Fm  D♭  E♭  Fm  Fm  D♭  E♭ B · Zwrotka A♭  Fm  A♭  A♭  Fm  Cm  Fm  A♭ F · Zwrotka 2 A♭  Fm  A♭  A♭ G · Zwrotka 3 Fm  Cm  Fm  A♭ Dotknij, żeby zmienić akordy całego utworu. » [coupé] @ 294,839
+bouton (boussole) « Przewodnik  · Zmień dźwięk 24 % » ⌃ [état « zwinięte »] @ 294,990
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ■ « utwór » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » [sélectionné] @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

@@ -1,0 +1,33 @@
+Écran 108 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 282,42
+bouton « Simples » @ 610,42
+bouton « A » ▾ @ 703,42
+icône ↷ @ 778,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ■ « esta parte » @ 996,42
+bouton ■ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 3/4 » [désactivé] @ 338,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Pad quente » @ 212,183
+bouton « Melodia Som do bar » ⋮ @ 396,183
+icône ♪ « Som » @ 554,183
+bouton « Minha melodia Som do bar » @ 713,183
+bouton + «  Faixa » @ 898,183
+dessin « Ré3 » [coupé] @ 183,224
+dessin « Ré♭3 » [coupé] @ 183,227
+dessin « Grade de notas: 0 nota » [coupé] @ 687,225
+texte « Intensidade » @ 183,250
+texte « Toque num quadrado: adiciona uma nota. Toque numa nota: remove. Toque e segure: o menu dela (copiar, apagar…). Arraste: move; a ponta: alonga. Números em cima: um compasso inteiro. Faixa de baixo: arraste para ajustar a intensidade. » @ 660,371
+titre « IMPORTAR NOTAS » [coupé] @ 272,477
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

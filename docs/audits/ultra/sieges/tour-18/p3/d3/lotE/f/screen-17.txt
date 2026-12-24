@@ -1,0 +1,41 @@
+Écran 17 (588x1278)
+texte « Bir ses seç » @ 98,151
+texte « Kapat » @ 503,164
+texte « 16. canlı pad » @ 94,182
+onglet (éclair) « Stab'ler ve hoover'lar » [sélectionné] @ 180,239
+onglet ◎ « Kick'ler » @ 409,239
+onglet ○ « Trampetler » [coupé] @ 522,239
+icône ← @ 72,314
+texte « Parti » @ 330,314
+bouton (éclair) « DJ kornası » @ 294,410
+icône ▶ @ 293,410
+icône ☆ @ 365,410
+bouton « Kullan » @ 470,410
+bouton (éclair) « Dancehall kornası » @ 294,518
+icône ▶ @ 293,518
+icône ☆ @ 365,518
+bouton « Kullan » @ 470,518
+bouton (éclair) « Uzun korna » @ 294,626
+icône ▶ @ 293,626
+icône ☆ @ 365,626
+bouton « Kullan » @ 470,626
+bouton (éclair) « Düdük » @ 294,734
+icône ▶ @ 293,734
+icône ☆ @ 365,734
+bouton « Kullan » @ 470,734
+bouton (éclair) « Dub sireni » @ 294,842
+icône ▶ @ 293,842
+icône ☆ @ 365,842
+bouton « Kullan » @ 470,842
+bouton (éclair) « Alarm sireni » @ 294,950
+icône ▶ @ 293,950
+icône ☆ @ 365,950
+bouton « Kullan » @ 470,950
+bouton (éclair) « Polis sireni » @ 294,1058
+icône ▶ @ 293,1058
+icône ☆ @ 365,1058
+bouton « Kullan » @ 470,1058
+bouton (éclair) « Lazer » [coupé] @ 294,1134
+icône ▶ [coupé] @ 293,1143
+icône ☆ [coupé] @ 365,1143
+bouton « Kullan » [coupé] @ 470,1143

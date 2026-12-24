@@ -1,0 +1,50 @@
+Écran 60 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+icône ● @ 499,42
+bouton ▶ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+icône « B 2/2마디 » ▾ @ 210,114
+bouton « ? » @ 571,114
+bouton « ▶ 파트 반복 » @ 352,192
+texte « 믹스 » @ 48,192
+texte «  · 내 프로젝트 1 » @ 144,192
+bouton « ? » @ 231,192
+bouton « ? » @ 448,192
+bouton « ↺ 모두 보통으로 되돌리기 » @ 153,273
+texte « 직접 해 보세요: 들려야 할 소리는 올리고, 방해되는 소리는 내리세요. ▶를 누르면 트랙 하나만 들을 수 있어요. » @ 311,363
+bouton « 드럼 ▸ » [état « 닫힘 »] @ 84,457
+curseur [état « 보통 », à 80 %, poignée @ 84,551] @ 84,634
+texte « 보통 » @ 84,794
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 55,859
+bouton ▶ @ 109,847
+bouton › « 소리 보기 » [coupé, état « 닫힘 »] @ 84,931
+texte « Acid 303 » @ 216,457
+curseur [état « 보통 », à 80 %, poignée @ 216,551] @ 216,634
+texte « 보통 » @ 216,794
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 190,859
+bouton ▶ @ 241,847
+texte « 신스 » @ 339,457
+curseur [état « 보통 », à 80 %, poignée @ 339,551] @ 339,634
+texte « 보통 » @ 339,794
+bouton (haut-parleur et ondes) [allumé, état « 켜짐 »] @ 313,859
+bouton ▶ @ 364,847
+texte « 출력 » @ 474,457
+curseur [état « −6 », à 60 %, poignée @ 474,606] @ 474,634
+texte « ▶ 누르기 » @ 474,811
+bouton « ↓ 아래에 더 있어요 » @ 483,993
+bouton (boussole) « 가이드  · 베이스 더하기 18 % » ⌃ [état « 접힘 »] @ 308,1083
+icône ↶ « 실행 취소 » @ 77,1155
+image ↷ @ 189,1143
+bouton ▶ « 곡 » @ 302,1155
+texte « 120 템포 » @ 421,1155
+icône ⋮ « 더보기 » @ 539,1155
+onglet (lignes et note) « 내 곡 » @ 56,1251
+onglet (quatre carrés) « 리듬 » @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » [sélectionné] @ 433,1251
+onglet (trois points reliés) « 공유 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

@@ -1,0 +1,22 @@
+Écran 54 (1200x540)
+texte « Desfazer » @ 756,42
+texte « Meus projetos » @ 622,94
+texte « Gravar » @ 839,102
+texte « Parar » @ 918,102
+texte « Parar » @ 988,102
+texte « Mais opções » @ 1069,110
+texte « Trocar o som » @ 851,147
+texte « Partes e faixas » @ 166,176
+texte « Andamento » @ 277,174
+texte « Tocar de uma parte » @ 563,171
+texte « Tocar, gravar » @ 193,237
+texte « Ritmo » @ 144,297
+texte « Arquivo ou vídeo » @ 280,344
+texte « Volumes » @ 176,351
+texte « O Guia: em que pé está sua música » @ 1104,376
+bouton « Esconder as etiquetas » @ 150,438
+bouton « 🐞 Relatar um bug » @ 417,438
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

@@ -1,0 +1,38 @@
+Écran 93 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 394,42
+bouton « Simple » @ 830,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 990,114
+titre « THE SONG » @ 140,207
+bouton « ? » @ 217,207
+titre « MY TRACKS » @ 635,204
+texte « Tap a track's name to change its sound; ▶ to hear it alone. » [coupé] @ 771,234
+bouton (boussole) « Guide  · Lay down a beat 14 % » ⌄ [état « open »] @ 517,271
+icône « 0/2 The arrangement » ⌄ @ 517,341
+icône « 0/6 The volumes » ⌄ @ 517,415
+icône « 0/1 Share the song » ⌄ @ 517,490
+icône « Go further 7 more steps » ⌃ @ 517,571
+icône « 0/3 The frame » ⌄ @ 517,643
+icône « 1/2 Each track's effects » ⌄ @ 517,718
+icône « 0/2 The movement » ⌄ @ 517,793
+texte « ↓ More below » @ 517,886
+texte « Later » @ 62,952
+texte « Skip » @ 157,952
+bouton « Learn more » @ 284,952
+bouton « Don't suggest again » @ 491,952
+icône ↶ « Undo » @ 147,1027
+image ↷ @ 329,1017
+bouton ▶ « the song » @ 512,1027
+texte « 120 Tempo » @ 700,1027
+icône ⋮ « More » @ 889,1027
+onglet (lignes et note) « My song » [sélectionné] @ 99,1123
+onglet (quatre carrés) « Rhythm » @ 309,1123
+onglet (touches de piano) « Keyboard » @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

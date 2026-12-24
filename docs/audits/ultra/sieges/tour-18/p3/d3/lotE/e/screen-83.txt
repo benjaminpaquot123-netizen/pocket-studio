@@ -1,0 +1,42 @@
+Écran 83 (1035x1243)
+dessin @ 518,36
+bouton (vagues) (dents de scie) « Growl bass Bright · thick » [coupé] @ 287,92
+icône ☆ [coupé] @ 464,83
+bouton (vagues) (dents de scie) « DnB reese Bright · thick » [coupé] @ 749,92
+icône ☆ [coupé] @ 926,83
+bouton (vagues) (créneaux) « Riddim bass Hollow · sustained » @ 287,173
+icône ☆ @ 464,173
+bouton (vagues) (dents de scie) « Neuro bass Bright · thick » @ 749,173
+icône ☆ @ 926,173
+bouton (vagues) (zigzag) « Pure sub Soft · sustained » @ 287,281
+icône ☆ @ 464,281
+bouton (vagues) (dents de scie) « Rolling bass Bright · sustained » @ 749,281
+icône ☆ @ 926,281
+bouton (vagues) (dents de scie) « Pluck bass Bright · short » @ 287,389
+icône ☆ @ 464,389
+bouton (vagues) (zigzag) « Synth 808 Soft · sustained » @ 749,389
+icône ☆ @ 926,389
+bouton (vagues) (zigzag) « Donk Soft · short » @ 287,497
+icône ☆ @ 464,497
+bouton (vagues) (zigzag) « Warm sub Soft · sustained » @ 749,497
+icône ☆ @ 926,497
+bouton (dé) « Random » @ 287,593
+bouton ★ « Keep this sound » @ 749,593
+titre « REAL INSTRUMENTS » @ 184,656
+texte « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » @ 503,693
+bouton (touches de piano) « Grand piano To download: 11 MB » @ 287,767
+icône ▶ @ 464,767
+bouton (touches de piano) « Concert piano To download: 16 MB » @ 749,767
+icône ▶ @ 926,767
+bouton (vagues) « Strings To download: 9 MB » @ 287,875
+icône ▶ @ 464,875
+bouton (vagues) « Pizzicato strings To download: 2 MB » @ 749,875
+icône ▶ @ 926,875
+bouton (mégaphone) « Brass To download: 6 MB » @ 287,983
+icône ▶ @ 464,983
+bouton (souffle) « Woodwinds To download: 7 MB » @ 749,983
+icône ▶ @ 926,983
+bouton ♪ « Harp To download: 4 MB » @ 287,1091
+icône ▶ @ 464,1091
+bouton (barres de son) « 808 bass It slides from note to note, nothing to download » @ 749,1092
+texte « Recordings: Salamander Grand Piano V3 (Alexander Holm, CC BY 3.0), Splendid Grand Piano (Akai, public domain), VS Chamber Orchestra (Versilian Studios, CC0). » @ 518,1180

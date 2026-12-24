@@ -1,0 +1,11 @@
+Écran 51 (1200x540)
+dessin @ 600,36
+texte « Pad quente » @ 546,108
+texte « Fechar » @ 1002,108
+texte « Volume » @ 562,177
+texte « Normal » @ 1018,177
+curseur [état « Normal », à 80 %, poignée @ 870,246] @ 600,246
+bouton ▶ « Ouvir sozinha » @ 260,338
+bouton (haut-parleur et ondes) [allumé, état « ligado »] @ 425,337
+icône (barres de son) «   Trocar o som » @ 600,429
+icône (crayon) «   Renomear » [coupé] @ 600,510

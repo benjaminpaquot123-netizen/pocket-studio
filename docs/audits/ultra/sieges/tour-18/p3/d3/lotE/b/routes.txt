@@ -1,0 +1,17 @@
+welcome
+mode_step
+dialogue:wizard
+session/tab_simple_Morceau
+dialogue:record_choice
+audio_tracks
+synth/tab_simple_Clavier
+simple_tracks/tab_simple_Morceau
+audio_track_0
+?
+help_labels
+simple_mix/tab_simple_Mix
+plus
+help_page
+dialogue:« Ścieżka audio »
+launch
+tab_simple_Morceau

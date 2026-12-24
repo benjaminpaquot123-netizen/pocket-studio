@@ -1,0 +1,40 @@
+Écran 12 (588x1278)
+icône (dossier ouvert) ✓ « Trap Zapisano » @ 171,42
+bouton « Prosty » @ 384,42
+icône ● @ 471,42
+bouton ▶ « ta część » @ 543,42
+bouton « 140  Tempo » @ 83,114
+icône « Intro takt 1/104 » ▾ @ 244,114
+bouton « ? » @ 543,114
+icône ← «  Mój utwór » @ 92,180
+texte « Mój głos » @ 229,180
+icône « Część: A · Intro » ▾ @ 114,252
+texte « Nagraj na » @ 90,345
+bouton « Część A · Intro » @ 141,408
+bouton « Cały utwór » [sélectionné] @ 329,408
+texte « Od części » @ 88,469
+bouton « 1. A · Intro » [sélectionné] @ 117,531
+bouton « 2. C · Refren » @ 289,531
+bouton « 3. C · Refren » @ 466,531
+texte « Utwór rusza po odliczaniu; twoje nagranie trafia na swoje miejsce w utworze i gra tylko raz. » @ 294,606
+texte « Załóż słuchawki (najlepiej przewodowe): inaczej muzyka nagra się razem z twoim głosem. » @ 294,672
+icône ⋮ @ 510,798
+texte « Audio 1 » @ 239,798
+bouton « ? » @ 440,798
+bouton ● «  Nagraj » @ 294,882
+bouton « Plik dźwiękowy » [coupé] @ 294,945
+bouton (boussole) « Przewodnik  · Zmień dźwięk 24 % » ⌃ [état « zwinięte »] @ 294,990
+icône ↶ « Cofnij » @ 72,1062
+image ↷ @ 180,1052
+bouton ▶ « utwór » @ 288,1062
+texte « 140 Tempo » @ 402,1062
+icône ⋮ « Więcej » @ 516,1062
+onglet (lignes et note) « Mój utwór » @ 54,1158
+onglet (quatre carrés) « Rytm » @ 174,1158
+onglet (touches de piano) « Klawiatura » @ 294,1158
+onglet (curseurs) « Miks » @ 414,1158
+onglet (trois points reliés) « Udostępnij » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Zanotuj » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Tryb uwag » @ 162,1248

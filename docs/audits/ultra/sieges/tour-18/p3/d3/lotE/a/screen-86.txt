@@ -1,0 +1,30 @@
+Écran 86 (616x1371)
+dessin @ 308,36
+texte « 드럼 킷 » @ 73,97
+bouton « 닫기 » @ 536,125
+texte « 킷을 탭하세요. 16패드의 사운드를 바꿔요. 실행 취소로 되돌릴 수 있어요. » @ 243,149
+texte « 앱 안에서 » @ 64,207
+bouton « 스튜디오 » @ 163,280
+bouton « 클래식 » @ 453,280
+bouton « 트랩 (808) » @ 163,376
+bouton « 드릴 (808) » @ 453,376
+bouton « Drum & bass » @ 163,472
+texte « 다운로드한 팩 » @ 83,544
+bouton « Acid techno » @ 163,617
+bouton « Afro house » @ 453,617
+bouton « Afrobeats » @ 163,713
+bouton « Amapiano » @ 453,713
+bouton « Disco / funk » @ 163,809
+bouton « Drill » @ 453,809
+bouton « Drum & bass » @ 163,905
+bouton « Dubstep » @ 453,905
+bouton « Gabber » @ 163,1001
+bouton « Grime » @ 453,1001
+bouton « Hard techno » @ 163,1097
+bouton « Jersey club » @ 453,1097
+bouton « Jungle » @ 163,1193
+bouton « LinnDrum » @ 453,1193
+bouton « Liquid DnB » @ 163,1289
+bouton « Lo-fi hip-hop » @ 453,1289
+bouton « Minimal » [coupé] @ 163,1357
+bouton « Neurofunk » [coupé] @ 453,1357

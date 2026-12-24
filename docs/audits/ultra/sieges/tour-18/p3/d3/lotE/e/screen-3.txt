@@ -1,0 +1,82 @@
+Écran 3 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 394,42
+bouton « Simple » @ 830,42
+icône ● @ 918,42
+bouton ▶ « this part » @ 990,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 990,114
+icône « Part: A » ▾ @ 70,180
+bouton « Kick » @ 75,282
+bouton « Kick 2 » @ 200,282
+bouton « Snare » @ 325,282
+bouton « Snare 2 » @ 450,282
+bouton « Clap » @ 75,388
+bouton « Hi-hat » @ 200,388
+bouton « Open hi-hat » @ 325,388
+bouton « Low tom » @ 450,388
+bouton « Mid tom » @ 75,494
+bouton « High tom » @ 200,494
+bouton « Rim » @ 325,494
+bouton « Cowbell » @ 450,494
+bouton « Cymbal » @ 75,600
+bouton « Shaker » @ 200,600
+bouton « Conga » @ 325,600
+bouton « Zap » @ 450,600
+bouton « Kit: Classic » ▾ @ 114,700
+texte « Tap a pad to hear it; its cells hold the hits. Long press: change the sound. » @ 365,700
+bouton ● «  Record my pads » @ 112,796
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 413,796
+icône (chronomètre) «  1 » @ 262,796
+bouton « Metronome » [coupé] @ 125,902
+bouton « Count-in » [coupé] @ 290,902
+bouton « ? » [coupé] @ 393,904
+titre « STEPS: KICK » @ 661,293
+bouton « ? » @ 750,293
+bouton « All pads » @ 926,294
+bouton « 1 » [état « empty »] @ 575,374
+bouton [état « empty »] @ 632,373
+bouton [état « empty »] @ 688,373
+bouton [état « empty »] @ 744,373
+bouton « 2 » [état « empty »] @ 800,373
+bouton [état « empty »] @ 856,373
+bouton [état « empty »] @ 912,373
+bouton [état « empty »] @ 968,373
+bouton « 3 » [état « empty »] @ 575,444
+bouton [état « empty »] @ 632,443
+bouton [état « empty »] @ 688,443
+bouton [état « empty »] @ 744,443
+bouton « 4 » [état « empty »] @ 800,443
+bouton [état « empty »] @ 856,443
+bouton [état « empty »] @ 912,443
+bouton [état « empty »] @ 968,443
+texte « all » @ 617,524
+texte « 1/2 » @ 692,524
+texte « 1/4 » @ 767,524
+texte « Fill » @ 564,524
+texte « ⇠ » [désactivé] @ 640,596
+texte « ⇢ » [désactivé] @ 715,596
+texte « Clear » [désactivé] @ 793,596
+texte « Shift » @ 580,596
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 771,684
+bouton « 1 bar » [sélectionné] @ 675,773
+bouton « 2 » @ 769,773
+bouton « 3 » @ 850,773
+bouton « 4 » @ 931,773
+texte « Length » @ 584,773
+titre « PAD SOUND » @ 656,890
+bouton « ? » @ 740,890
+bouton (boussole) « Guide  · Lay down a beat 5 % » ⌃ [état « folded »] @ 517,955
+icône ↶ « Undo » [désactivé] @ 147,1027
+image ↷ @ 329,1017
+bouton ▶ « the song » @ 512,1027
+texte « 120 Tempo » @ 700,1027
+icône ⋮ « More » @ 889,1027
+onglet (lignes et note) « My song » @ 99,1123
+onglet (quatre carrés) « Rhythm » [sélectionné] @ 309,1123
+onglet (touches de piano) « Keyboard » @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

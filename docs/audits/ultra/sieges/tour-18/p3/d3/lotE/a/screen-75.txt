@@ -1,0 +1,48 @@
+Écran 75 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+icône ● @ 499,42
+bouton ▶ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+icône « B 2/2마디 » ▾ @ 210,114
+bouton « ? » @ 571,114
+titre « 내 트랙 » @ 96,204
+texte « 트랙 이름을 눌러 소리를 바꾸고, ▶로 따로 들어 보세요. » @ 257,248
+bouton « 드럼 사운드 바꾸기 » › @ 180,316
+bouton ▶ « 이것만 듣기 » @ 410,316
+icône (curseurs) @ 538,316
+bouton « 신스 사운드 바꾸기 » › @ 180,426
+bouton ▶ « 이것만 듣기 » @ 410,426
+icône (curseurs) @ 538,426
+titre « 곡 » @ 96,555
+bouton « ? » @ 128,555
+texte « 파트를 탭해 길이를 정하세요. ▶는 거기서부터 곡을 재생해요. » @ 280,603
+texte « 2마디 · 0:04 » @ 308,644
+bouton « 곡 코드 A, B C 탭해서 곡 전체 코드를 바꿔요. » @ 308,785
+icône ▶ @ 78,920
+texte « A · 파트 1 1마디 » @ 206,920
+icône − [désactivé] @ 334,920
+icône + @ 466,920
+icône ⋮ @ 538,920
+texte « × 1 » @ 400,920
+icône ▶ [coupé] @ 78,1010
+texte « B · 파트 2 1마디 » [coupé] @ 206,1010
+icône − [désactivé] @ 334,1016
+icône + @ 466,1016
+icône ⋮ @ 538,1016
+texte « × 1 » @ 400,1016
+bouton (boussole) « 가이드  · 베이스 더하기 23 % » ⌃ [état « 접힘 »] @ 308,1083
+icône ↶ « 실행 취소 » @ 77,1155
+image ↷ @ 189,1143
+bouton ▶ « 곡 » @ 302,1155
+texte « 120 템포 » @ 421,1155
+icône ⋮ « 더보기 » @ 539,1155
+onglet (lignes et note) « 내 곡 » [sélectionné] @ 56,1251
+onglet (quatre carrés) « 리듬 » @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » @ 433,1251
+onglet (trois points reliés) « 공유 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

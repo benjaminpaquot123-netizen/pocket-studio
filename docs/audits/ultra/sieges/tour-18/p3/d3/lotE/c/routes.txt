@@ -1,0 +1,16 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:record_choice
+tab_simple_Clavier
+dialogue:« Enregistrer au clavier »
+synth/tab_simple_Clavier
+help_labels
+audio_tracks
+?
+session/tab_simple_Morceau
+audio_track_0
+plus
+help_page
+dialogue:guide
+dialogue:« Clavier »

@@ -1,0 +1,36 @@
+Écran 38 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 357,42
+bouton « Simples » @ 760,42
+icône ↶ @ 850,42
+icône ● @ 922,42
+bouton ■ « esta parte » @ 996,42
+bouton ■ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+icône (flèches en boucle) « A em loop compasso 2/4 » [désactivé] @ 338,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,180
+onglet (quatre carrés) « Ritmo » @ 60,240
+onglet (touches de piano) « Teclado » @ 60,300
+onglet (curseurs) « Mix » [sélectionné] @ 60,360
+onglet « Compartilhar » (trois points reliés) [coupé] @ 60,396
+texte « Mix » [coupé] @ 168,156
+texte «  · Meu projeto 1 » [coupé] @ 274,153
+bouton « ? » [coupé] @ 371,156
+bouton « ■ Parar » [coupé, sélectionné] @ 524,163
+bouton « ? » [coupé] @ 652,156
+bouton « ↺ Voltar tudo ao normal » [coupé] @ 833,163
+texte « Sua vez: aumente o que precisa ser ouvido, abaixe o que atrapalha. Toque ▶ para ouvir uma faixa sozinha. » @ 663,236
+texte « Bateria » @ 195,329
+curseur [coupé, état « Normal », à 80 %, poignée @ 211,388] @ 195,388
+texte « Acid 303 » @ 318,329
+curseur [coupé, état « Normal », à 80 %, poignée @ 334,388] @ 318,388
+texte « Synth » @ 441,329
+curseur [coupé, état « Normal », à 80 %, poignée @ 457,388] @ 441,388
+texte « Saída » @ 576,329
+curseur [coupé, état « −6 », à 60 %, poignée @ 581,388] @ 576,388
+bouton (boussole) « Guia  · Crie a base 9 % » ⌃ [état « recolhido »] @ 600,444
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

@@ -1,0 +1,52 @@
+Écran 15 (1035x1243)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 280,42
+bouton « Simple » @ 602,42
+icône ↶ @ 690,42
+icône ● @ 762,42
+bouton ▶ « this part » @ 834,42
+bouton ▶ « the song » @ 918,42
+icône ⋮ @ 990,42
+bouton « 120  Tempo » @ 83,114
+bouton « ? » @ 990,114
+bouton « Synth » @ 63,186
+bouton « Bass Round » ⋮ @ 195,186
+icône ♪ « Sound » @ 340,186
+bouton « My melody » @ 492,186
+bouton + «  Track » @ 661,186
+icône « Part: A » ▾ @ 70,264
+bouton « 1/8 » [coupé] @ 141,302
+bouton « 1/16 » [coupé, sélectionné] @ 234,302
+bouton « 1/16 t » [coupé] @ 338,302
+bouton « 1/32 » [coupé] @ 444,302
+bouton « Chords » @ 104,362
+bouton « Ghost bass » @ 252,362
+texte « In time 50% » @ 418,362
+texte « 100% » @ 549,362
+bouton « ? » @ 621,362
+texte « Clear » @ 691,362
+texte « bar » @ 84,419
+bouton « 1 » @ 559,431
+texte « A » @ 84,485
+texte « G♯ » @ 84,527
+texte « G » @ 84,569
+texte « F♯ » @ 84,611
+texte « F » @ 84,653
+texte « E » @ 84,695
+texte « D♯ » @ 84,737
+texte « D » @ 84,779
+texte « C♯ » @ 84,821
+texte « C3 » @ 84,863
+texte « B » @ 84,905
+texte « A♯ » @ 84,947
+texte « A » [coupé] @ 84,979
+dessin « Note grid: 3 notes » [coupé] @ 559,727
+bouton (boussole) « Guide  · Lay down a beat 14 % » ⌃ [état « folded »] @ 517,1027
+onglet (lignes et note) « My song » @ 99,1123
+onglet (quatre carrés) « Rhythm » @ 309,1123
+onglet (touches de piano) « Keyboard » [sélectionné] @ 518,1123
+onglet (curseurs) « Mix » @ 727,1123
+onglet (trois points reliés) « Share » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Note » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Feedback mode » @ 385,1213

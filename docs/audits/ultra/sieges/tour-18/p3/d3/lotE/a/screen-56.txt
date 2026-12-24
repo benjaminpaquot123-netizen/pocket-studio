@@ -1,0 +1,61 @@
+Écran 56 (616x1371)
+icône (dossier ouvert) ✓ « 내 프로젝트 1 저장됨 » @ 200,42
+texte « 간단 » @ 427,42
+icône ● @ 499,42
+bouton ▶ « 이 파트 » @ 571,42
+bouton « 120  템포 » @ 69,114
+bouton « ? » @ 571,114
+icône « 파트: A » ▾ @ 66,180
+bouton « 1 » [coupé, état « 히트, 세기 100 % »] @ 73,250
+bouton [coupé, état « 비어 있음 »] @ 141,250
+bouton [coupé, état « 비어 있음 »] @ 208,249
+bouton [coupé, état « 비어 있음 »] @ 275,249
+bouton « 2 » [coupé, état « 히트, 세기 100 % »] @ 342,249
+bouton [coupé, état « 비어 있음 »] @ 409,249
+bouton [coupé, état « 비어 있음 »] @ 476,249
+bouton [coupé, état « 비어 있음 »] @ 543,249
+bouton « 3 » [état « 히트, 세기 100 % »] @ 73,330
+bouton [état « 비어 있음 »] @ 141,330
+bouton [état « 비어 있음 »] @ 208,329
+bouton [état « 비어 있음 »] @ 275,329
+bouton « 4 » [état « 히트, 세기 100 % »] @ 342,329
+bouton [état « 비어 있음 »] @ 409,329
+bouton [état « 비어 있음 »] @ 476,329
+bouton [état « 비어 있음 »] @ 543,329
+texte « 전체 » @ 134,417
+texte « 1/2 » @ 209,417
+texte « 1/4 » @ 284,417
+texte « ⇠ » @ 424,417
+texte « ⇢ » @ 499,417
+texte « 채우기 » @ 68,417
+texte « 시프트 » @ 358,417
+texte « 지우기 » @ 83,489
+texte « 칸을 탭하면 히트가 들어가고, 손가락을 밀면 여러 개를 그려요. 히트를 길게 누르면: 세기와 롤 (×2~×8). » @ 308,564
+texte « 길이 » @ 61,640
+bouton « 1마디 » [sélectionné] @ 137,640
+bouton « 2 » @ 231,640
+bouton « 3 » @ 312,640
+bouton « 4 » @ 393,640
+titre « 패드 사운드 » @ 137,757
+bouton « ? » @ 210,757
+texte « 킥 3 » @ 308,806
+bouton (notes sur une pile) «  사운드 바꾸기 » @ 308,870
+bouton (curseurs) «  패드 설정 » @ 308,954
+texte « 패드 볼륨 » @ 283,1017
+texte « 80% » @ 549,1017
+curseur [état « 80% », à 80 %, poignée @ 464,1081] @ 308,1081
+icône ↶ « 실행 취소 » @ 58,1155
+icône ↷ « 다시 실행 » @ 153,1155
+bouton ▶ « 곡 » @ 247,1155
+texte « 120 템포 » @ 348,1155
+icône ⋮ « 더보기 » @ 448,1155
+icône (boussole) « 가이드 14 % » [état « 접힘 »] @ 550,1155
+onglet (lignes et note) « 내 곡 » @ 56,1251
+onglet (quatre carrés) « 리듬 » [sélectionné] @ 181,1251
+onglet (touches de piano) « 건반 » @ 307,1251
+onglet (curseurs) « 믹스 » @ 433,1251
+onglet (trois points reliés) « 공유 » @ 559,1251
+texte « ●  REC » @ 388,1341
+texte « ✎  메모 » @ 484,1341
+texte « ⋯ » @ 568,1341
+texte « 피드백 모드 » @ 176,1341

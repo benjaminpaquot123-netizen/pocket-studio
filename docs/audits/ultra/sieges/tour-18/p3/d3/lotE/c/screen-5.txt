@@ -1,0 +1,7 @@
+Écran 5 (540x1170)
+texte « Que veux-tu enregistrer ? » @ 255,345
+bouton (micro) «   Le micro : ta voix, une guitare, un instrument » @ 270,435
+bouton (touches de piano) «   Une mélodie au clavier » @ 270,528
+bouton (quatre carrés) «   Les pads (la batterie) » @ 270,618
+icône (chronomètre) «   Décompte : 1 mesure » @ 179,705
+texte « Annuler » @ 445,813

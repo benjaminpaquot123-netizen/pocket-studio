@@ -1,0 +1,13 @@
+Écran 3 (588x1278)
+bouton (casque) « Bir demo dinle Hazır bir şarkı, neler yapabileceğini keşfetmek için. » [coupé] @ 294,13
+bouton + « Sıfırdan başla Henüz nota yok: bir davul ve bir synth seninkileri bekliyor. » @ 294,129
+bouton (tête qui parle) « Bir şarkıdan vokali çıkar Cihazından bir şarkı seç: uygulama onu davul, bas, vokal ve geri kalan olarak ayırır. » @ 294,324
+bouton (grille de pads) « Pad Live YENİ Çalmaya hazır padler, senin seslerin, canlı efektler. Hemen ses verir. » → @ 294,526
+bouton (micro) « Sesimi ya da gitarımı kaydet Mikrofon müziğinin üstüne, tam ritminde kaydeder. Önce şarkıyı kurmadan, koca bir kıtayı tek seferde. » @ 294,750
+bouton ★ ★ ★ « Meydan okumalar Bir ritim dinle, pad'lerde tekrar çal: yıldız kazan. » → @ 294,958
+texte « Sonra: başlangıç ritmini gör » @ 294,1089
+texte « Uygulamada hızlı tur ⋮ › Yardım içinde kalır. » @ 294,1162
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

@@ -1,0 +1,20 @@
+welcome
+mode_step
+rhythm/tab_simple_Rythme
+dialogue:library
+dialogue:pad_sheet
+plus
+settings
+help_page
+session/tab_simple_Morceau
+synth/tab_simple_Clavier
+simple_mix/tab_simple_Mix
+share_sheet/tab_simple_Envoyer
+dialogue:share_progress
+dialogue:« 내 곡 공유 · 내-곡-20261224-052712.m »
+dialogue:share_bilan
+dialogue:projects
+launch
+dialogue:kit_sheet
+audio_tracks
+audio_track_0

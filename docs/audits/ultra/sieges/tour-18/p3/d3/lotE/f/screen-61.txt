@@ -1,0 +1,13 @@
+Écran 61 (588x1278)
+bouton (dossier ouvert) « Projelerim Başka bir şarkı aç, kopyala ya da yeniden adlandır. » → @ 294,82
+bouton (quatre vagues) « Remix Parça ayırma: davul, bas, vokal ve geri kalanı. » → @ 294,247
+bouton (grille de pads) « Pad Live YENİ Çalmaya hazır padler, senin seslerin, canlı efektler. Hemen ses verir. » → @ 294,427
+bouton ★ ★ ★ « Meydan okumalar Bir ritim dinle, pad'lerde tekrar çal: yıldız kazan. » → @ 294,607
+bouton (micro) « Sesimi ya da gitarımı kaydet Mikrofon müziğinin üstüne, tam ritminde kaydeder. » → @ 294,793
+bouton (chapeau de diplômé) « Öğreniyorum Bütün parçayı adım adım kendin yaparsın: ben anlatırım ve kontrol ederim. » → @ 294,994
+icône (drapeau) « İlk şarkım, Rehber ile » @ 182,1140
+icône (casque) « Bir demo dinle » @ 439,1140
+texte « ●  REC » @ 360,1248
+texte « ✎  Not al » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Geri bildirim modu » @ 162,1248

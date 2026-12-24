@@ -1,0 +1,5 @@
+Écran 44 (1035x1243)
+texte « Rename the track » @ 457,490
+champ « Name 0/24 » contenu «  » @ 517,603
+texte « Cancel » @ 574,741
+texte « OK » [désactivé] @ 683,741

@@ -1,0 +1,28 @@
+Écran 17 (1200x540)
+icône (dossier ouvert) ✓ « Meu projeto 1 Salvo » @ 318,42
+bouton « Simples » @ 682,42
+bouton « A » ▾ @ 775,42
+icône ↶ [désactivé] @ 850,42
+icône ● @ 922,42
+bouton ▶ « esta parte » @ 996,42
+bouton ▶ « a música » @ 1083,42
+icône ⋮ @ 1155,42
+bouton « 120  Andamento » @ 106,114
+bouton « ? » @ 1155,114
+onglet (lignes et note) « Minha música » @ 60,182
+onglet (quatre carrés) « Ritmo » @ 60,247
+onglet (touches de piano) « Teclado » [sélectionné] @ 60,312
+onglet (curseurs) « Mix » @ 60,377
+onglet (trois points reliés) « Compartilhar » @ 60,442
+bouton « Synth » ⋮ @ 204,183
+icône ♪ « Som » @ 339,183
+bouton + «  Faixa » @ 482,183
+texte « Toque num quadrado: adiciona uma nota. Toque numa nota: remove. Toque e segure: o menu dela (copiar, apagar…). Arraste: move; a ponta: alonga. Números em cima: um compasso inteiro. Faixa de baixo: arraste para ajustar a intensidade. » [coupé] @ 660,255
+titre « IMPORTAR NOTAS » @ 272,370
+texte « Cante, assobie ou toque uma melodia (ou escolha uma gravação ou um arquivo MIDI): as notas dela substituem as do piano roll. Desfazer as traz de volta. » @ 660,427
+bouton (micro) «   Mic » [coupé] @ 405,476
+bouton (feuille et flèche) «   Um som » [coupé] @ 915,476
+texte « ●  REC » @ 972,510
+texte « ✎  Anotar » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Modo comentários » @ 468,510

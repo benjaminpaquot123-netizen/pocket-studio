@@ -1,0 +1,11 @@
+Écran 2 (540x1170)
+bouton + « Partir de zéro Aucune note : une batterie et un synthé attendent les tiennes. » @ 270,96
+bouton (tête qui parle) « Extraire la voix d'une chanson Choisis une chanson de l'appareil : l'appli la sépare en batterie, basse, voix et le reste. » @ 270,312
+bouton (grille de pads) « Pad Live NOUVEAU Des pads prêts à jouer, tes sons, des effets live. Ça sonne tout de suite. » → @ 270,535
+bouton (micro) « Enregistrer ma voix ou ma guitare Le micro enregistre par-dessus ta musique, pile en rythme. Un couplet entier d'un coup, sans construire le morceau avant. » @ 270,774
+bouton ★ ★ ★ « Défis Écoute un rythme, refais-le sur les pads : gagne des étoiles. » → [coupé] @ 270,970
+bouton « ↓ 1 autre » @ 446,1056
+texte « ●  REC » @ 312,1140
+texte « ✎  Noter » @ 408,1140
+texte « ⋯ » @ 492,1140
+texte « Mode retours » @ 138,1140

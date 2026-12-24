@@ -6,3 +6,5 @@ Promises to check, one « promesse: » line each in your report, with its id (on
   - id=P065 | « Garde le doigt sur un effet : il joue tant que tu appuies, puis tout revient. » / « Lâche : tout revient. »
 Your report docs/audits/ultra/sieges/tour-18/p3/d3/lotF/a/rapport.md already starts with two lines the bench wrote when it started (« code testé : … », « joué par : … »): keep them as its first two lines, write your block under them.
 Report in French (fields may quote the screen in its language). Never a defect card because the bench gave no screen back: an « incidents-banc: » line.
+How to play, strictly: ONE gesture per Bash call, only ONE tool call per message during play (never several calls sent together), and read the whole screen it prints before the next one. Never several gestures in one command, no loop, no output cut by head, tail or grep. Use nothing but human-act.py and your own rapport.md (no ls, no git, no journal).
+Mark these functions first, as early as your creation allows (earlier testers could not judge them): LIV-031, LIV-032, LIV-037, LIV-029, LIV-033.

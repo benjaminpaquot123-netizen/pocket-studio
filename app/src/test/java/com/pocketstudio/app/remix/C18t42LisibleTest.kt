@@ -84,6 +84,12 @@ class C18t42LisibleTest {
     }
 
     @Test
+    fun theLargestLettersKeepTheTitleWhole() {
+        board(BoardTestKit.ui(title = longName), letters = 2f)
+        compose.onNodeWithText(tr("Tableau des pistes"), useUnmergedTree = true).assertReadWhole("the title")
+    }
+
+    @Test
     fun aLongSongNameIsReadWholeInTheHeaderOfTheBoard() {
         board(BoardTestKit.ui(title = longName), letters = 1f)
         compose.onNodeWithText(longName, substring = true, useUnmergedTree = true).assertReadWhole("the song's name")

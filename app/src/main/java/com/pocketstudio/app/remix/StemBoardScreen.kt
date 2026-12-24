@@ -311,6 +311,9 @@ internal fun stemColor(stem: String): Color = when (stem) {
     else -> SoundLooks.of("claviers").color
 }
 
+/** The smallest the board's title gets to stay whole between its buttons. */
+private val TITLE_LEAST = 11.sp
+
 @Composable
 private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, onClose: () -> Unit) = Column {
     val details = listOfNotNull(ui.name, ui.bpm.takeIf { it > 0 }?.let { "%.0f BPM".format(it) }).joinToString(" · ")
@@ -319,17 +322,24 @@ private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, 
     var width by remember { mutableIntStateOf(0) }
     val measurer = rememberTextMeasurer()
     val beside = remember(details, small, width, measurer) { width == 0 || measurer.measure(details, small, softWrap = false, maxLines = 1).size.width <= width }
+    // The largest letters leave the title no room for a whole word between the buttons: it goes under them.
+    val name = tr("Tableau des pistes")
+    val title = MaterialTheme.typography.titleMedium
+    val titleBeside = remember(name, title, width, measurer) {
+        val least = title.copy(fontSize = TITLE_LEAST)
+        width == 0 || name.split(' ').all { measurer.measure(it, least, softWrap = false, maxLines = 1).size.width <= width } &&
+            measurer.measure(name, least, constraints = androidx.compose.ui.unit.Constraints(maxWidth = width)).lineCount <= 2
+    }
+    val heading: @Composable (Modifier) -> Unit = { m ->
+        Text(name, m, style = title, maxLines = 2, overflow = TextOverflow.Ellipsis, autoSize = com.pocketstudio.ui.WholeWordsAutoSize(TITLE_LEAST, title.fontSize))
+    }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         IconButton(onClick = onClose, modifier = Modifier.testTag("board_close")) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Retour"))
         }
         Column(Modifier.weight(1f).onSizeChanged { width = it.width }) {
-            val title = MaterialTheme.typography.titleMedium
-            Text(
-                tr("Tableau des pistes"), style = title, maxLines = 3, overflow = TextOverflow.Ellipsis,
-                autoSize = com.pocketstudio.ui.WholeWordsAutoSize(11.sp, title.fontSize),
-            )
-            if (beside) Text(details, style = small, color = Neon.TextSecondary)
+            if (titleBeside) heading(Modifier)
+            if (beside && titleBeside) Text(details, style = small, color = Neon.TextSecondary)
         }
         TextButton(onClick = state::fit, enabled = state.zoomedIn, modifier = Modifier.testTag("board_fit")) { Text(tr("Tout voir")) }
         FilterChip(
@@ -341,7 +351,8 @@ private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, 
             modifier = Modifier.testTag("board_magnet"),
         )
     }
-    if (!beside) Text(details, style = small, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 12.dp))
+    if (!titleBeside) heading(Modifier.padding(horizontal = 12.dp))
+    if (!beside || !titleBeside) Text(details, style = small, color = Neon.TextSecondary, modifier = Modifier.padding(horizontal = 12.dp))
 }
 
 /** Bar numbers and beat ticks (seconds when the tempo is unknown); sliding it scrolls, pinching it zooms. */

@@ -85,9 +85,10 @@ object RemixFromHome {
                 // Step 4e: the song set the tempo (« Revenir au tempo de Boys ») and follows it.
                 remix = remix.copy(followTempo = info.bpm > 0),
                 tempoLead = info.bpm.takeIf { it > 0 }?.let { com.pocketstudio.model.TempoLead(set.name, it).sanitized() },
-            )
-            RemixWay.Source -> Project(name = "Remix", remix = remix)
-        }.sanitized().withRemixPlaced()
+            ).sanitized().withRemixPlaced()
+            // « Un morceau vide »: nothing placed, now or when it is opened again (placed: the song's part is settled).
+            RemixWay.Source -> Project(name = "Remix", remix = remix.copy(placed = true)).sanitized()
+        }
     }
 
     private const val NAME_MAX = 40
@@ -122,7 +123,7 @@ fun RemixDestinationDialog(
     onDismiss: () -> Unit,
 ) {
     var picking by rememberSaveable(set.id) { mutableStateOf(false) }
-    val readable = projects.filter { !it.unreadable }
+    val (unreadable, readable) = projects.partition { it.unreadable }
     ScaledAlertDialog(
         onDismissRequest = { if (picking) picking = false else onDismiss() },
         modifier = Modifier.testTag("remix_dest"),
@@ -140,7 +141,9 @@ fun RemixDestinationDialog(
                     ) { onWay(RemixWay.Source) }
                     Way(
                         Icons.Filled.FolderOpen, tr("Dans un morceau existant"),
-                        if (readable.isEmpty()) tr("Aucun morceau pour l'instant.") else tr("Choisis lequel : la chanson arrive dans son Remix."),
+                        if (projects.isEmpty()) tr("Aucun morceau pour l'instant.")
+                        else if (readable.isEmpty()) tr("Tes morceaux sont abîmés et ne s'ouvrent plus : la chanson ne peut pas y aller.")
+                        else tr("Choisis lequel : la chanson arrive dans son Remix."),
                         "remix_dest_existing", enabled = readable.isNotEmpty(),
                     ) { picking = true }
                     Way(
@@ -160,6 +163,14 @@ fun RemixDestinationDialog(
                             ).joinToString(" · "),
                             "remix_dest_project_${p.id}",
                         ) { onProject(p) }
+                    }
+                    // Left out, never without a word: why the song cannot go there.
+                    unreadable.forEach { p ->
+                        Way(
+                            Icons.Filled.FolderOpen, com.pocketstudio.model.DefaultNames.shown(p.name),
+                            tr("Ce morceau est abîmé et ne s'ouvre plus : la chanson ne peut pas y aller."),
+                            "remix_dest_project_${p.id}", enabled = false,
+                        ) {}
                     }
                 }
             }
@@ -226,6 +237,7 @@ fun RemixHomePage(
     // A song separated from this page: where it goes is asked at once (never a dead end).
     androidx.compose.runtime.LaunchedEffect(state) {
         val done = state as? SeparationState.Done ?: return@LaunchedEffect
+        SeparationProgressLink.seen(done)
         if (startedHere) {
             startedHere = false
             asking = done.set.id
@@ -294,17 +306,49 @@ object SeparationProgressLink {
         return tr("Séparation de « %1\$s » : %2\$d %%", name, pct(f)) to f
     }
 
+    /**
+     * The finished separation already opened (or seen on the Remix page): the home does not tell it again.
+     * By identity: the same song separated again is news again, though its two ends are equal.
+     */
+    private var seen by mutableStateOf<SeparationState.Done?>(null, androidx.compose.runtime.referentialEqualityPolicy())
+
+    internal fun seen(done: SeparationState.Done) {
+        seen = done
+    }
+
+    /** V1-105: the song just separated, still on the phone and not opened yet; null: no news to tell on the home. */
+    @Composable
+    fun ready(state: SeparationState): SeparationState.Done? {
+        val done = state as? SeparationState.Done ?: return null
+        val there = androidx.compose.runtime.remember(done) { done.set.dir.isDirectory }
+        return done.takeIf { there && it !== seen }
+    }
+
+    /** The home's news of a song that is ready; a touch opens it on the Remix page. */
+    @Composable
+    fun Ready(done: SeparationState.Done, modifier: Modifier = Modifier) {
+        Link(tr("« %s » est prête : touche pour l'ouvrir.", done.set.name), null, "separation_ready", modifier) {
+            seen(done)
+            SeparationJob.requestOpen()
+        }
+    }
+
     @Composable
     fun Show(modifier: Modifier = Modifier) {
         val state by SeparationJob.state.collectAsStateWithLifecycle()
         val (text, fraction) = line(state) ?: return
+        Link(text, fraction, "separation_running", modifier, SeparationJob::requestOpen)
+    }
+
+    @Composable
+    private fun Link(text: String, fraction: Float?, tag: String, modifier: Modifier, onClick: () -> Unit) {
         val shape = RoundedCornerShape(14.dp)
         Column(
             modifier.fillMaxWidth().heightIn(min = 56.dp).clip(shape).background(Neon.Surface)
-                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = SeparationJob::requestOpen)
+                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 8.dp)
-                .testTag("separation_running"),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+                .testTag(tag),
+            verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.GraphicEq, contentDescription = null, tint = Neon.Cyan, modifier = Modifier.size(20.dp))
@@ -315,7 +359,7 @@ object SeparationProgressLink {
                 )
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = tr("Ouvrir le Remix"), tint = Neon.Cyan)
             }
-            androidx.compose.material3.LinearProgressIndicator(
+            if (fraction != null) androidx.compose.material3.LinearProgressIndicator(
                 progress = { fraction }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan, trackColor = Neon.SurfaceHigh,
             )
         }

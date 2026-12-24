@@ -310,11 +310,15 @@ def _synth_sounds(state):
         except (OSError, ValueError):
             continue
         tracks = []
+        # Every part's notes, not only the part shown (tour 18); the saved parts hold the shown one too.
+        views = _views(d)[1:] or _views(d)
+        def played(i):
+            return [n for _, _, notes in views for n in notes.get(i) or []]
         if d.get("synthEngine", 0) == 0 and d.get("synth"):
-            tracks.append((d.get("synthTrackName") or "Synthé", d["synth"].get("values"), (d.get("synthNotes") or {}).get("notes", [])))
+            tracks.append((d.get("synthTrackName") or "Synthé", d["synth"].get("values"), played(0)))
         for t in d.get("tracks") or []:
             if (t.get("engine") or 0) == 0 and t.get("synth"):
-                tracks.append((t.get("name"), t["synth"].get("values"), (t.get("notes") or {}).get("notes", [])))
+                tracks.append((t.get("name"), t["synth"].get("values"), played(t.get("id"))))
         for name, values, notes in tracks:
             key = ",".join(f"{v:.4f}" for v in values or [])
             out.append((d.get("name"), name, key, len(notes or []), None))
@@ -550,7 +554,10 @@ def _parts(d):
 
 
 def _assistant(d):
-    return d.get("style") is not None or (d.get("guide") or {}).get("start") == "song"
+    """A song the assistant made (AppRoot's songMade): « song », or « first » once it has its style (« Mon premier
+    morceau »). A style alone is « Je pars de zéro » with a style, an empty project (tour 18, seat Ff)."""
+    start = (d.get("guide") or {}).get("start")
+    return start == "song" or (start == "first" and d.get("style") is not None)
 
 
 def _verdict(done, missing, ok, none):
@@ -664,7 +671,7 @@ def _shared_files(state):
 
 
 def empty_project(state, j, m):
-    """projet-vide (niveau 4): a song from an empty project (no style, not the assistant's), ≥ 6 instruments with
+    """projet-vide (niveau 4): a song from an empty project (not the assistant's; a style may be chosen), ≥ 6 instruments with
     something to play, ≥ 8 parts with something in them, exported (a file shared)."""
     names, _ = _shared_files(state)
     own = [(i, d) for i, d in _project_files(state) if not _assistant(d)]

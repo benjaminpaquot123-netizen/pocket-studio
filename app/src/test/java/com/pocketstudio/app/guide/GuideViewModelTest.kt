@@ -144,7 +144,8 @@ class GuideViewModelTest {
         // Remix testers: the bar says the card to do, no « Étape n/N » that moved when a card got done elsewhere.
         assertEquals(ui.next!!.title, com.pocketstudio.app.guide.guideStepLine(ui))
         val lead = ui.cards.getValue("sound.lead")
-        assertTrue(lead.heard.toString(), lead.heard.any { "mélodie" in it })
+        // C18T-01: the melody's verdict lost its « règles de mélodie » for plain words: nothing to change, or the one thing to do.
+        assertTrue(lead.heard.toString(), lead.heard.any { it.startsWith("Lead : ") && ("rien à changer" in it || "À faire : " in it) })
     }
 
     /** Audit final (23 #6, #7): a song made by hand hears its own tempo; « Qu'est-ce qui rend ce Drop à toi ? » can be done. */

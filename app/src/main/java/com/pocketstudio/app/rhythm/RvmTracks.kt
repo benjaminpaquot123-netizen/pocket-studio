@@ -51,7 +51,8 @@ internal fun RhythmViewModel.duplicateTrackBody(id: Int) {
 internal fun RhythmViewModel.removeTrackBody(id: Int) {
     if (id == 0) return
     val name = project.value.track(id).name
-    if (track == id) selectTrack(0)
+    // C18-rythme-72: the next track listed, never a first one that was deleted.
+    if (track == id) selectTrack(if (project.value.firstTrackDeleted) project.value.tracks.firstOrNull { it.id != id }?.id ?: 0 else 0)
     forgetPlayedOn(id)
     session.edit { it.removeTrack(id) }
     trackLives.removed(TrackLives.instrument(id))

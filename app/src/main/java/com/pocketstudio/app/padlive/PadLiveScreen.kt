@@ -1,5 +1,6 @@
 package com.pocketstudio.app.padlive
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -10,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -84,6 +86,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.app.session.PadClock
@@ -405,8 +408,14 @@ fun PadLiveScreen(
             // for the notes when none shows (the tempo was only at the top, out of the thumb's reach).
             // Challenge open, its frame takes the room under the pads (and says its tempo): no tempo laid over them.
             val reach = maxHeight >= REACH_TEMPO_FROM && !notesShown && !spotHeld && ui.challenge == ChallengeUi.Off
+            // V2-126: what « Plus » opens scrolls with the effects, in one column: the pads keep the height of their names.
+            val unfolds = remember { MutableTransitionState(more) }
+            unfolds.targetState = more
+            val opened = ui.challenge == ChallengeUi.Off && (unfolds.currentState || unfolds.targetState)
+            val moreRow: @Composable () -> Unit = { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) }
+            val unfolded = remember { Unfolded() }
             PadLiveUpright(
-                bar = { PadLiveBar(ui, actions, record, onPlay) },
+                bar = { PadLiveBar(ui, actions, record, onPlay, oneLine = true) },
                 page = { PageRow(ui, actions, onPack) },
                 pads = { most, leaves ->
                 // Audit lot 6, U21: the notes (« Perf gardée », a message) under the pads, in the room the grid leaves
@@ -433,18 +442,27 @@ fun PadLiveScreen(
                     // Whole, and nothing touched through it.
                     Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Neon.Background).pointerInput(Unit) {}, contentAlignment = Alignment.Center) { notes(true) }
                 }),
-                top = { PadLiveTop(ui, actions, more, held, roomed = true) },
+                top = {
+                    if (ui.challenge != ChallengeUi.Off) PadLiveTop(ui, actions, more, held, roomed = true)
+                    else Column(Modifier.fillMaxWidth().testTag("padlive_effects_scroll").verticalScroll(rememberScrollState())) {
+                        PadLiveTop(ui, actions, more, held)
+                        Box(Modifier.layout { m, c -> m.measure(c).let { unfolded.height = it.height; layout(it.width, it.height) { it.place(0, 0) } } }) {
+                            androidx.compose.animation.AnimatedVisibility(unfolds) { Box(Modifier.padding(top = 10.dp)) { moreRow() } }
+                        }
+                    }
+                },
                 overTop = ui.challenge == ChallengeUi.Off && !more,
-                more = { AnimatedVisibility(more) { MoreRow(ui, actions, party = { party = true }, perfSaid = perfLine, undo = askUndo) } },
+                more = { if (ui.challenge != ChallengeUi.Off) AnimatedVisibility(unfolds) { moreRow() } },
+                unfolded = unfolded,
                 line = if (saysTwoTakes(ui, more)) ({ compact -> TwoTakesLine(compact = compact) }) else null,
                 bottom = { PadLiveBottomRow(ui, actions, more, toggleMore = { more = !more }) },
                 // T12-82: « Plus » open, its row takes the room first, but the pads keep a size a finger can touch.
                 minPads = when {
-                    ui.challenge == ChallengeUi.Off -> 0.dp
+                    ui.challenge == ChallengeUi.Off -> if (opened) namesKept(LocalDensity.current.fontScale) else 0.dp
                     more -> PADS_TOUCH_ROW * 4 + 8.dp * 3
                     else -> padsKept(LocalDensity.current.fontScale)
                 },
-                minTop = if (ui.challenge != ChallengeUi.Off && more) CHALLENGE_KEPT else 0.dp,
+                minTop = if (opened) EFFECTS_KEPT else if (ui.challenge != ChallengeUi.Off && more) CHALLENGE_KEPT else 0.dp,
                 roomy = roomy,
             )
         } else {
@@ -599,10 +617,13 @@ private const val SOUNDS_LAND_MS = 300L
 /** As [PadsGrid] sizes its pads: true when they leave [NOTES_ROOM] free under them. */
 private fun gridLeavesRoom(width: Dp, height: Dp): Boolean = noteCost(width, height) <= 0.dp
 
+/** As [PadsGrid] sizes its pads: the width of one. */
+private fun padWidth(width: Dp): Dp = (width - ROW_BUTTON - 8.dp * 4) / 4
+
 /** As [PadsGrid] sizes its pads: the height each one loses when a note shows under them (0 where the room is kept). */
 private fun noteCost(width: Dp, height: Dp): Dp {
     val gap = 8.dp
-    val byWidth = (width - ROW_BUTTON - gap * 4) / 4
+    val byWidth = padWidth(width)
     return (minOf(byWidth * 1.15f, (height - gap * 3) / 4) - padWithRoom(height)).coerceAtLeast(0.dp)
 }
 
@@ -613,6 +634,20 @@ private val REACH_TEMPO_FROM = 760.dp
 private fun padsKept(fontScale: Float): Dp = PADS_KEPT_ROW * fontScale.coerceAtLeast(1f) * 4 + 8.dp * 3
 
 private val PADS_KEPT_ROW = 64.dp
+
+/** V2-126: with « Plus » open, the pads' height kept: their names on two lines, whole, at [fontScale]. */
+private fun namesKept(fontScale: Float): Dp = (NAMES_KEPT_ROW + NAMES_KEPT_MORE * (fontScale - 1f).coerceAtLeast(0f)) * 4 + 8.dp * 3
+
+private val NAMES_KEPT_ROW = 55.dp
+private val NAMES_KEPT_MORE = 17.dp
+
+/** What the effects keep in sight then: a row of them and the start of the next, which says that they scroll. */
+private val EFFECTS_KEPT = 84.dp
+
+/** The height (px) of what « Plus » opens inside the effects' column, written as it is measured (read in the same layout). */
+private class Unfolded {
+    var height = 0
+}
 
 /** T12-82: the least height of a pad under a finger, whatever is open around. */
 private val PADS_TOUCH_ROW = 48.dp
@@ -641,6 +676,8 @@ private fun PadLiveUpright(
     /** False with the challenge or « Plus » open: [top] is tall then, a note over it would cut it in two or hide too much. */
     overTop: Boolean,
     minPads: Dp,
+    /** What « Plus » opens within [top]: gone, the pads take its height back. */
+    unfolded: Unfolded,
     /** The room [top] keeps before [minPads] is served (a very large text). */
     minTop: Dp = 0.dp,
     /** False on a short screen with a big text: the pads' names need the room of the line first, it is said [compact] there. */
@@ -661,7 +698,9 @@ private fun PadLiveUpright(
         val short = minTop > 0.dp && left - 10.dp.roundToPx() * (shown - 1) < minPads.roundToPx() + minTop.roundToPx()
         var gap = (if (short) 5.dp else 10.dp).roundToPx()
         val rest = (left - gap * (shown - 1)).coerceAtLeast(0)
-        val tops = subcompose("top", top).map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx()).coerceIn(0, rest).coerceAtLeast(minOf(minTop.roundToPx(), rest)))) }
+        // « Plus » folding, the line is back at once: its room is not taken from the pads.
+        val lineBack = if (minPads > 0.dp && line != null) lineHeight(w, fontScale > 1.15f) + 6.dp.roundToPx() else 0
+        val tops = subcompose("top", top).map { it.measure(loose.copy(maxHeight = (rest - minPads.roundToPx() - lineBack).coerceIn(0, rest).coerceAtLeast(minOf(minTop.roundToPx(), rest)))) }
         val topH = tops.maxOfOrNull { it.height } ?: 0
         var room = (rest - topH).coerceAtLeast(0)
         // T17-55: the line of both takes leaves the pads as still as without it when a note shows (« Perf gardée »).
@@ -672,10 +711,14 @@ private fun PadLiveUpright(
         // « Plus » is folded: while it folds, the line would show for a moment, then go. Its height is known before it
         // is composed: a line not said is not there at all (measured only, it stayed at the top left, over the title).
         var folded = room + (mores.maxOfOrNull { it.height }?.takeIf { it > 0 }?.let { it + gap } ?: 0)
+        if (unfolded.height > 0 && mores.isEmpty()) folded = maxOf(room, rest - (topH - unfolded.height).coerceAtLeast(0))
         val still = noteCost(w.toDp(), folded.toDp()) <= 0.01.dp
         val lineRoom = if (line == null) 0 else lineHeight(w, false) + 6.dp.roundToPx()
-        val free = roomy && noteCost(w.toDp(), (folded - lineRoom).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
-        val kept = roomy && !free && padWithRoom((folded - lineRoom).toDp()) >= PADS_KEPT_ROW * (1f + (fontScale - 1f).coerceAtLeast(0f) / 2)
+        // V2-084: in a bigger text the line is said whole only where it takes nothing from the pads, else compact: they keep
+        // their size of a normal text.
+        val big = fontScale > 1.15f
+        val free = roomy && (!big || padWithRoom((folded - lineRoom).toDp()) >= padWidth(w.toDp()) * 1.75f) && noteCost(w.toDp(), (folded - lineRoom).toDp()) <= noteCost(w.toDp(), folded.toDp()) + 0.01.dp
+        val kept = roomy && !free && !big && padWithRoom((folded - lineRoom).toDp()) >= PADS_KEPT_ROW * (1f + (fontScale - 1f).coerceAtLeast(0f) / 2)
         val compact = line != null && !free && !kept
         val above = (if (compact) 2.dp else 6.dp).roundToPx()
         if (compact) {
@@ -830,39 +873,52 @@ private fun PadLiveBottomRow(ui: PadLiveUi, actions: PadLiveActions, more: Boole
  * tempo go on a second line under it.
  */
 @Composable
-private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean = false) {
+private fun PadLiveBar(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean = false, oneLine: Boolean = false) {
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-        val font = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
-        // 330 dp: a 360 dp phone (336 dp inside its margins) keeps one line at its font's normal size.
-        val stacked = maxWidth < 330.dp * font
-        if (stacked) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    PadLiveBack(actions)
-                    PadLiveTitle(Modifier.weight(1f))
-                    PadLiveBarHelp(playedHelp)
-                    Box(Modifier.testTag("padlive_rec")) { record() }
-                }
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    PadLivePlay(ui, onPlay)
-                    PadLiveTempo(ui, actions)
-                }
-            }
+        val density = LocalDensity.current
+        val fits = maxWidth / BAR_ONE_LINE
+        // V2-084: upright, in a bigger text (up to 130 %), the bar stays on one line, its words as big as that allows: a
+        // second line took 50 dp from the pads. Larger still, two lines ([PadLiveBar]'s stack), the words at their size.
+        if (oneLine && fits >= 1f && density.fontScale > fits && density.fontScale <= BIG_TEXT + 0.01f) {
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fits)) { PadLiveBarRows(ui, actions, record, onPlay, playedHelp, stacked = false) }
         } else {
+            PadLiveBarRows(ui, actions, record, onPlay, playedHelp, stacked = fits < density.fontScale.coerceAtLeast(1f))
+        }
+    }
+}
+
+/** 330 dp: a 360 dp phone (336 dp inside its margins) keeps one line at its font's normal size. */
+private val BAR_ONE_LINE = 330.dp
+
+@Composable
+private fun PadLiveBarRows(ui: PadLiveUi, actions: PadLiveActions, record: @Composable () -> Unit, onPlay: () -> Unit, playedHelp: Boolean, stacked: Boolean) {
+    if (stacked) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 PadLiveBack(actions)
                 PadLiveTitle(Modifier.weight(1f))
                 PadLiveBarHelp(playedHelp)
-                PadLivePlay(ui, onPlay)
-                Spacer(Modifier.width(6.dp))
-                PadLiveTempo(ui, actions)
-                Spacer(Modifier.width(4.dp))
                 Box(Modifier.testTag("padlive_rec")) { record() }
             }
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PadLivePlay(ui, onPlay)
+                PadLiveTempo(ui, actions)
+            }
+        }
+    } else {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            PadLiveBack(actions)
+            PadLiveTitle(Modifier.weight(1f))
+            PadLiveBarHelp(playedHelp)
+            PadLivePlay(ui, onPlay)
+            Spacer(Modifier.width(6.dp))
+            PadLiveTempo(ui, actions)
+            Spacer(Modifier.width(4.dp))
+            Box(Modifier.testTag("padlive_rec")) { record() }
         }
     }
 }

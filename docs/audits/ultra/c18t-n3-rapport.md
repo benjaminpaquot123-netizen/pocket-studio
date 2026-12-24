@@ -1,6 +1,6 @@
 # C18T-N3 : rapport (restes des lots finis)
 
-Branche `eq/c18t-n3`, posée sur la tête finie de `eq/c18t-44` (83961e208), avec la tête finie de `eq/c18t-32` (3dff0069). Rien ne manque de `eq/base-c18t` ni de l'intégration `ccr-80af1a1b-mn0wec`. Code `14a176ae`.
+Branche `eq/c18t-n3`, posée sur la tête finie de `eq/c18t-44` (83961e208), avec la tête finie de `eq/c18t-32` (3dff0069). L'intégration `ccr-80af1a1b-mn0wec` (9b03ff265) est fusionnée ; rien ne manque de `eq/base-c18t`. Code `14a176ae`.
 État : six points tentés, un déjà fait (V1-228), un non pris (la chanson posée sur le Drop). Dans V1-181, une partie était déjà faite.
 
 ## Phrases d'acceptation et état
@@ -47,6 +47,7 @@ Branche `eq/c18t-n3`, posée sur la tête finie de `eq/c18t-44` (83961e208), ave
 - `:project-model:test` en entier : 2035 tests, 1 sauté, 1 rouge, `I18nCatalogTest#noTranslationIsLeftUnused`, hérité : 10 clés inutiles, dont aucune n'est de ce lot ; chacune existe déjà, dans les mêmes conditions, à mon départ (`8a2a0af6`). Les deux rouges annoncés de `CountWordsTest` ne le sont pas ici.
 - `scripts/bench/garde-transverse.sh` entière : 48 classes, 757 tests de l'appli verts. Sa partie langues sort en rouge sur ce même test hérité.
 - `scripts/bench/selftest.sh` : 401 verts, 0 rouge, 0 en quarantaine, 168 sautés (sièges hors d'un tour).
+- L'intégration, fusionnée après ces passes, ne change que le banc, la CI et des textes : rien dans `app/`, `project-model/` ni `engine/`. Les tests de l'appli et le self-test n'ont pas été rejoués dessus ; `test_lots_ouverts.sh`, `test_pre_vol.sh` et `test_controles_parts.py`, oui : verts.
 
 ## Tests
 tests: *C18tN3*, *C18t32*, *C18t93*, *C18t25*, *C18t10DecompteTest, *RepBarrePriseTest, *RecordBar*, *Wizard*, *MySound*, *Barre5*, *PlayStrip*

@@ -12,6 +12,17 @@ import com.pocketstudio.model.routesPad
 // Mixer sent to the engine. Bodies of RhythmViewModel, moved as they were: the class keeps the state and one line per public function.
 
 internal fun RhythmViewModel.pushMixer(p: Project = project.value) {
+    // Its effects on or off by the scene [p] shows, not the one on screen (C18-rythme-442).
+    val outer = pushedProject
+    pushedProject = p
+    try {
+        pushMixerOf(p)
+    } finally {
+        pushedProject = outer
+    }
+}
+
+private fun RhythmViewModel.pushMixerOf(p: Project) {
     mixerPushesForTest?.add("all")
     if (!NativeEngine.isAvailable) return
     // Only the strips in use: the engine's command queue has room for whole projects.

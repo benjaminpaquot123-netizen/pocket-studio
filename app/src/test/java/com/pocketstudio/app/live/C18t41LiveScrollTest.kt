@@ -32,7 +32,7 @@ class C18t41LiveScrollTest {
     val compose = createComposeRule()
 
     private val app: Application = ApplicationProvider.getApplicationContext()
-    private val ledger = PressLedger()
+    private lateinit var ledger: PressLedger
     private val key = SongPart.DRUMS
 
     @Before
@@ -50,6 +50,7 @@ class C18t41LiveScrollTest {
         vm.selectScene(0)
         vm.togglePlay()
         assertNull(waiting(vm))
+        ledger = PressLedger(undo = vm::retractLive)  // as the page's
     }
 
     private fun waiting(vm: RhythmViewModel): Int? = vm.liveGrid.value?.slot(LiveSlots.DRUMS)?.pending
@@ -142,4 +143,55 @@ class C18t41LiveScrollTest {
 
     @Test
     fun onThePageTwoFingersScrollingLaunchNothing() = assertNull("cell waiting after a two-finger scroll", scrolledOnThePage(1, 2))
+
+    /** A cell under a row, both slid: the cell first, then the row. */
+    @Test
+    fun aCellThenARowSlidingLaunchNothing() {
+        val vm = playing()
+        down(vm, key, 1)
+        down(vm, null, 2)
+        slid(vm, key, 1)
+        assertEquals("the row, still held, waits", 2, waiting(vm))
+        slid(vm, null, 2)
+        assertNull("something waiting though both fingers scrolled", waiting(vm))
+    }
+
+    /** A cell, a row, then a cell of the same column: what is still held waits, then nothing. */
+    @Test
+    fun aRowBetweenTwoCellsSlidingLaunchesNothing() {
+        val vm = playing()
+        down(vm, key, 1)
+        down(vm, null, 2)
+        down(vm, key, 0)
+        slid(vm, key, 1)
+        slid(vm, null, 2)
+        assertEquals("the last cell, still held, waits", 0, waiting(vm))
+        slid(vm, key, 0)
+        assertNull("something waiting though every finger scrolled", waiting(vm))
+    }
+
+    /** What waited before the fingers waits again. */
+    @Test
+    fun whatWaitedBeforeTheFingersWaitsAgain() {
+        val vm = playing()
+        vm.launchPad(key, 2)
+        down(vm, key, 1)
+        down(vm, key, 0)
+        slid(vm, key, 1)
+        slid(vm, key, 0)
+        assertEquals(2, waiting(vm))
+    }
+
+    /** Launched on its line meanwhile: it stays, and nothing more waits. */
+    @Test
+    fun whatHasAlreadyStartedStays() {
+        val vm = playing()
+        down(vm, key, 1)
+        down(vm, key, 2)
+        vm.liveLaunchedForTest(LiveSlots.DRUMS, 2, 16)
+        slid(vm, key, 1)
+        slid(vm, key, 2)
+        assertEquals(2, vm.liveGrid.value!!.slot(LiveSlots.DRUMS).playing)
+        assertNull(waiting(vm))
+    }
 }

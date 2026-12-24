@@ -108,49 +108,75 @@ internal fun Modifier.launchOnPress(
  * REV-130 (two fingers on one Live column): the grid's presses in order, so that a finger sliding
  * away takes back only its own launch. Each button ([button]: one gesture at a time) presses [key]
  * (a column's key, null for a row or « ■ Tout », which reach every column).
+ *
+ * C18-live-132: once every finger has slid, what waits is what waited before them. The grid undoes its
+ * presses the last one first ([undo]: takes back the last press left on a key), so a finger that slides
+ * under a later launch leaves its own to be undone when that later one goes ([Press.slid]).
  */
-internal class PressLedger {
-    private class Held(val n: Long, val key: String?, val launch: () -> Boolean)
+internal class PressLedger(
+    /** Whether the launch on a key still waits for its line (else it has played: it stays, and is not sent again). */
+    private val waits: (key: String?) -> Boolean = { true },
+    private val undo: (key: String?) -> Unit = {},
+) {
+    private class Press(val button: String, val key: String?, val launch: () -> Boolean) {
+        /** Its finger slid away while a later launch hid its own. */
+        var slid = false
 
-    private var count = 0L
-    /** Each button whose finger is still down with a launch to take back. */
-    private val byButton = HashMap<String, Held>()
-    /** The last press on each column, and the last on a row or « ■ Tout » (every column). */
-    private val byKey = HashMap<String, Long>()
-    private var lastRow = 0L
+        /** Whether this launch replaced all of [other]'s. */
+        fun covers(other: Press) = key == null || key == other.key
+    }
+
+    /** The presses not lifted, in order. */
+    private val presses = ArrayList<Press>()
 
     /** Pass a press on; true when it launched (what the grid's press returned). */
     fun press(button: String, key: String?, launch: () -> Boolean): Boolean {
         if (!launch()) {
-            byButton.remove(button)
+            release(button, lifted = false)
             return false
         }
-        val n = ++count
-        byButton[button] = Held(n, key, launch)
-        if (key == null) lastRow = n else byKey[key] = n
+        presses += Press(button, key, launch)
         return true
     }
 
     /**
-     * The finger on [button] slid on: [take] takes its launch back. A column's finger leaves it when a
-     * finger pressed the same column (or a row) since: the grid holds that later launch, which stays.
-     * A row's launch always goes (it reached every column), and the fingers pressed after it and still
-     * down are pressed again, so their launches stay (review of REV-130).
+     * The finger on [button] slid on: [take] takes its launch back. It stays while a later finger's launch
+     * hides it. A row's launch always goes (it reached every column), and the fingers pressed after it and
+     * still down are pressed again, so their launches stay (review of REV-130).
      */
     fun retract(button: String, key: String?, take: () -> Unit) {
-        val held = byButton.remove(button) ?: return
-        val n = held.n
-        if (key != null) {
-            if ((byKey[key] ?: 0L) <= n && lastRow <= n) take()
+        val at = held(button)
+        if (at < 0) return
+        val press = presses[at]
+        val later = presses.drop(at + 1)
+        if (later.any { it.covers(press) }) {
+            press.slid = true
             return
         }
+        // Only a row has other columns' presses to undo first.
+        val over = if (key == null) later else emptyList()
+        val again = over.filter { !it.slid && waits(it.key) }
+        over.asReversed().forEach { undo(it.key) }
+        presses.removeAll(over.toSet() + press)
         take()
-        val later = byButton.entries.filter { it.value.n > n }.sortedBy { it.value.n }
-        for ((b, h) in later) if (!h.launch()) byButton.remove(b)
+        // The launches it hid come back, but for those whose finger has slid.
+        while (true) {
+            val under = presses.indices.lastOrNull { i -> presses[i].slid && presses.drop(i + 1).none { it.covers(presses[i]) } } ?: break
+            undo(presses.removeAt(under).key)
+        }
+        for (p in again) if (p.launch()) presses += p
     }
 
     /** The finger on [button] lifted (or TalkBack's click ended): nothing of it is left to take back. */
-    fun release(button: String) {
-        byButton.remove(button)
+    fun release(button: String) = release(button, lifted = true)
+
+    private fun release(button: String, lifted: Boolean) {
+        val at = held(button)
+        if (at < 0) return
+        val press = presses.removeAt(at)
+        // Its launch is wanted: those it replaced are gone for good.
+        if (lifted) presses.subList(0, at).removeAll { press.covers(it) }
     }
+
+    private fun held(button: String) = presses.indexOfLast { it.button == button && !it.slid }
 }

@@ -72,7 +72,9 @@ class RecordVoiceWaysTest {
         tap("welcome_voice")
         assertFalse("the welcome is gone", exists("welcome"))
         assertTrue(exists("audio_tracks"))
-        assertEquals(1, h.vm.project.value.audioTracks.size)
+        // 2026-12-22, T17-66: was 1; opening the page only to look makes no track any more, its « Enregistrer » does.
+        assertEquals(0, h.vm.project.value.audioTracks.size)
+        assertTrue(exists("audio_record_new"))
     }
 
     @Test

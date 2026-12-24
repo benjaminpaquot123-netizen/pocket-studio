@@ -4,6 +4,7 @@ import com.pocketstudio.app.settings.ProjectModes
 
 import com.pocketstudio.model.i18n.tr
 import android.app.Application
+import android.os.Looper
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.pocketstudio.app.report.AppLog
@@ -16,7 +17,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.channels.Channel
@@ -105,7 +105,20 @@ class ProjectsViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private val _state = MutableStateFlow(ProjectsUi())
-    val state: StateFlow<ProjectsUi> = _state.asStateFlow()
+    /**
+     * Told on the main thread, whoever listens. The lists are read on the worker's thread, and a listener with no thread
+     * of its own (a screen under the Compose test rule: its effects run unconfined) was told right there, while the main
+     * thread was drawing the page: « Mes projets » stayed on the songs of before, for good (LISTE-1, t17_59 red one run
+     * in eight). On a phone the screens already listen on the main thread: nothing changes there.
+     */
+    @OptIn(kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi::class)
+    val state: StateFlow<ProjectsUi> = object : StateFlow<ProjectsUi> by _state {
+        override suspend fun collect(collector: kotlinx.coroutines.flow.FlowCollector<ProjectsUi>): Nothing =
+            _state.collect { ui ->
+                if (Looper.myLooper() == Looper.getMainLooper()) collector.emit(ui)
+                else withContext(Dispatchers.Main.immediate) { collector.emit(ui) }
+            }
+    }
 
     /** The unused first project may still go (see [takeUnusedStarter]): not listed, the list « loading ». */
     private val starterPending = java.util.concurrent.atomic.AtomicBoolean(false)

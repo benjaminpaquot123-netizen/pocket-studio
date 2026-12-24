@@ -152,7 +152,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                 ui.packs.readyNote?.let { ReadyLine(it, Modifier.testTag("library_ready")) }
                 // T15-Hb1: news that comes while one reads (the catalogue downloaded after the opening) never pushes the
                 // list down under the finger: it then goes under the sounds, above the packs.
-                val newsAtTop = androidx.compose.runtime.remember { ui.packs.index is IndexState.Ready }
+                val newsAtTop = rememberSaveable { ui.packs.index is IndexState.Ready }
                 val news: @Composable () -> Unit = {
                     // New packs or richer versions published: one touch brings them all.
                     AllPacksNews(ui, actions)
@@ -204,7 +204,7 @@ fun LibraryScreen(ui: LibraryUi, actions: LibraryActions) {
                                 MySoundsCard(mine.filter { it.id in ids }, kind, ui, actions)
                             },
                             search = { q -> librarySearch(q, ui, shelves) },
-                            searchMore = { q -> PackOffers(q, ui, actions) },
+                            searchMore = { q -> PackOffers(q, ui, actions) }, morePacks = ui.packs.toDownload.isNotEmpty(),
                             searchAsked = searchAsked,
                             kindOf = { o -> soundKind(o.ref, ui.mine) },
                             pieces = ui.pieces,
@@ -263,7 +263,7 @@ private fun PackOffers(query: String, ui: LibraryUi, actions: LibraryActions) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(tr(entry.name))
-                Text(tr("%d sons · %s", entry.sounds, entry.sizeLabel), style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
+                Text("${com.pocketstudio.model.i18n.trCount(entry.sounds, "1 son", "%d sons")} · ${entry.sizeLabel}", style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary)
                 if (progress != null) LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(), color = Neon.Cyan)
             }
             if (progress == null) {
@@ -457,7 +457,7 @@ private fun StylePackOffer(ui: LibraryUi, actions: LibraryActions) {
     NeonCard(accent = Neon.Cyan, modifier = Modifier.testTag("library_style_packs")) {
         SectionLabel(tr("Les vrais sons du style"))
         Text(
-            tr("Plus de sons %s : %s (%s), à télécharger seulement si tu veux.", tr(style.name), missing.joinToString(", ") { it.name }, mb(missing.sumOf { it.sizeBytes })),
+            tr("Plus de sons %s : %s (%s), à télécharger seulement si tu veux.", tr(style.name), missing.joinToString(com.pocketstudio.model.i18n.listComma()) { packShown(it.name) }, mb(missing.sumOf { it.sizeBytes })),
             style = MaterialTheme.typography.bodyMedium,
         )
         if (downloading.isNotEmpty()) {
@@ -505,8 +505,8 @@ private fun PackList(ui: LibraryUi, actions: LibraryActions, show: (String) -> U
                         Column(Modifier.weight(1f)) {
                             Text(tr(entry.name))
                             Text(
-                                if (installed) tr("%d sons · %s sur l'appareil", entry.sounds, mb(ui.sizes[entry.id] ?: entry.sizeBytes))
-                                else tr("%d sons · %s", entry.sounds, entry.sizeLabel),
+                                com.pocketstudio.model.i18n.trCount(entry.sounds, "1 son", "%d sons") + " · " +
+                                    if (installed) tr("%s sur l'appareil", mb(ui.sizes[entry.id] ?: entry.sizeBytes)) else entry.sizeLabel,
                                 style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
                             )
                             if (outdated) Text(tr("Nouvelle version : plus de sons"), style = MaterialTheme.typography.labelSmall, color = Neon.Acid)

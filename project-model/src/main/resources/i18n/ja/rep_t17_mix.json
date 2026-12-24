@@ -1,1 +1,4 @@
-{}
+{
+  "Tu recevras un fichier %1$s par piste, sur la partie %2$d : %3$s.": "パート %2$d のトラックごとの %1$s ファイルが届きます：%3$s。",
+  "Tu recevras un fichier %1$s par piste, de la mesure %2$d à la mesure %3$d : %4$s.": "%2$d 小節目から %3$d 小節目までのトラックごとの %1$s ファイルが届きます：%4$s。"
+}

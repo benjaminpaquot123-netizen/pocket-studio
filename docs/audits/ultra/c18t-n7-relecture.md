@@ -1,6 +1,6 @@
 # Relecture neuve du lot C18T-N7
 
-relu : 39a9876cd609531c4c7ef0434d976e9f8cf41bf5
+relu : be5373829b88d3367c24c58f871ed2c714938518
 
 Code relu : `a8495c5b` contre sa base `bb1c1591`, puis `c6e95c19` et les fusions `bb028d1f`, `bb1c1591` et `006bdbcc`. Lecture du code seul : aucun test ni Gradle lancé, aucun fichier du dépôt modifié.
 
@@ -43,10 +43,17 @@ Chemins : `SessionScreen.kt`, `TimelineScreen.kt` et `PartSheet.kt` sont dans `a
 - Zones de `I18n.kt` : toutes, une fois chacune.
 - À 39a9876c (deux lignes de texte changées depuis c6e95c19, aucun code), le rapport déclare tous les défauts restants ci-dessus, constat 1 compris, et les décisions ne le contredisent plus.
 
+## Passage final, à be537382
+
+- **Aucun code changé depuis 39a9876c** : trois documents seulement (`c18t-44-relecture.md`, `c18t-n7-rapport.md`, `c18t-n7-relecture.md`, dans `docs/audits/ultra/`).
+- **Fusion `87255ea4` de `eq/c18t-44` (48fe07da)** : elle n'apporte à la branche que `c18t-44-relecture.md`. Un seul conflit, dans `engine/host-tests/engine_tests.cpp` ; le fichier reste identique à celui d'avant la fusion, avec `c18t_37_tests.inc` et `PS_C18T37_TESTS` une fois chacun. Aucun marqueur de conflit dans les fichiers texte.
+- **État de `eq/c18t-44` à 1fa9b289d** : établi. Depuis 39a9876c, cette branche n'apporte que six fusions et sa relecture, aucun commit de code nouveau ; sa tête relue est maintenant contenue ici.
+- **Relecture commitée** : fidèle au texte rendu ; seuls le titre et la ligne « relu : » diffèrent, plus les deux remplacements demandés à 39a9876c.
+- **Rapport** : ses lignes changées disent vrai sur la fusion, et ni `engine/` ni `scripts/` n'ont changé depuis a8495c5b. Trois numéros de commit mal écrits sont corrigés à be537382 (`dafa43e7`, `006bdbcc` deux fois, `1fa9b289d`) ; tous les commits cités existent et sont les bons. Le résultat de la garde transverse rejouée est repris du rapport, pas constaté.
+
 ## Pas établi
 
-- Les résultats de tests annoncés (rouges avant, verts après, rouges hérités, self-test, garde transverse, tests du moteur) : rien n'a été relancé. Le rapport dit lui-même que la garde transverse, le self-test et les tests du moteur datent d'avant `006bdbcc`.
-- L'état de `eq/c18t-44` à 1fa9b2891 (« tous ses commits, fusions à part, sont déjà ici ») : ce commit est absent de ce dossier.
+- Les résultats de tests annoncés (rouges avant, verts après, rouges hérités, self-test, garde transverse, tests du moteur) : rien n'a été relancé pour cette relecture. Le rapport dit que la garde transverse a été rejouée après `006bdbcc`, et que le self-test et les tests du moteur datent d'avant cette fusion.
 - La longueur exacte du fondu dessiné sur une boucle étirée au tempo.
 - La position affichée quand une boucle porte sur des parties du milieu du morceau.
 - La justesse des traductions en arabe, hindi, japonais, coréen et chinois : pas de contresens vu, mais pas de lecture par un locuteur.

@@ -38,6 +38,9 @@ public:
     void prepare(int sampleRate) {
         sampleRate_ = sampleRate;
         voice_ = studio::Bass808{};
+        voice_.topNote = 127.0f;  // every key has its own pitch (a pad stops at its range)
+        voice_.topHz = 12600.0f;
+        setBend(bend_);
         voice_.prepare(sampleRate, settings_);
         releaseCoef_ = std::exp(std::log(0.001f) / (kReleaseSeconds * static_cast<float>(sampleRate)));
         gate_ = 0.0f;
@@ -61,7 +64,12 @@ public:
             default: break;
         }
     }
-    void setBend(float semitones) { bend_ = semitones; }
+    // The pitch wheel moves the note sounding as well as the next ones.
+    void setBend(float semitones) {
+        if (!std::isfinite(semitones)) return;
+        bend_ = std::clamp(semitones, -48.0f, 48.0f);
+        voice_.bend = std::exp2(bend_ / 12.0f);
+    }
 
     void noteOn(int note, float velocity, int offset) { queue(note, velocity, offset, true); }
     void noteOff(int note, int offset) { queue(note, 0.0f, offset, false); }
@@ -121,9 +129,9 @@ private:
         events_[static_cast<size_t>(i)] = e;
     }
     void strike(int note, float velocity, bool legato) {
-        // Bass808 plays settings.tune + pitch: the note itself, bent.
+        // Bass808 plays settings.tune + pitch: the note itself (the wheel bends it as it sounds).
         settings_.tune = 0.0f;
-        const float pitch = static_cast<float>(note) + bend_;
+        const float pitch = static_cast<float>(note);
         const int glideFrames = legato ? static_cast<int>(settings_.glide * static_cast<float>(sampleRate_)) : 0;
         // A track never puts its voice to sleep (the kit does, after 3 s): a held key slides
         // however long it has held.

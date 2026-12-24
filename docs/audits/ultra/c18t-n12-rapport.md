@@ -36,9 +36,9 @@ chemin: Barre du haut et briques, noms « 808 » en langue étrangère | test: C
 chemin: Rythme, grille des pads, case allumée | test: C18tN12HeardCellTest#thePadsGridLightsTheCellHeardWhenTheDrumsCarryOn
 chemin: Rythme, « Tous les pads », case allumée | test: C18tN12HeardCellTest#allPadsLightsTheCellHeardWhenTheDrumsCarryOn
 
-corrige: V2-001 | gravité: grave
-corrige: V2-002 | gravité: grave
-corrige: V2-003 | gravité: grave
+corrige: V2-001 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; le test refait le geste, rouge (6885dfb02) puis vert (8520ff278) : C18tN12CopiesTest#sendAgainPutsACopyOnAnotherFreePadAndSaysWhich
+corrige: V2-002 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; le test refait le geste, rouge (6885dfb02) puis vert (8520ff278) : C18tN12ChordsAskTest#backAsksAndKeepingKeepsThem
+corrige: V2-003 | gravité: grave | rejeu impossible : le dossier des rejeux est hors de la liste de la fiche ; le test refait le geste, rouge (6885dfb02) puis vert (8520ff278) : C18tN12TakeUndoBackTest#undoStillAsksOncePadLiveWasLeftAndOpenedAgain
 
 ## Ancien test remplacé
 

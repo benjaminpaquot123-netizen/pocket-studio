@@ -1,1 +1,6 @@
-{}
+{
+  "Supprimer le modèle ?": "删除模型？",
+  "Pour créer d'autres sons, il faudra le retélécharger (%s).": "要制作更多声音，需要重新下载（%s）。",
+  "Jeter ce son ?": "丢掉这个声音？",
+  "S'il n'est posé ni sur un pad ni sur une piste, il sera perdu.": "如果它不在打击垫或音轨上，就会丢失。"
+}

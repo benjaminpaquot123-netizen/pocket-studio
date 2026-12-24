@@ -17,6 +17,7 @@ import com.pocketstudio.engine.OfflineExport
 import com.pocketstudio.model.AcidStep
 import com.pocketstudio.model.Project
 import com.pocketstudio.model.tuto.TutoChecks
+import com.pocketstudio.model.tuto.TutoCourse
 import com.pocketstudio.model.tuto.TutoLevel
 import com.pocketstudio.model.tuto.TutoProgress
 import com.pocketstudio.model.tuto.TutoTarget
@@ -154,6 +155,21 @@ class C18tN11NoteEnTropTest {
         assertEquals(0, crosses())
         await("the step ticked") { step.id in c.ui.value!!.progress.done }
         assertTrue(TutoChecks.done(step, flow.value, TutoTarget.of("acid_house")!!))
+    }
+
+    /** The cell to empty is in the line's second bar (« Case 32 »): that bar is shown, its cross with it. */
+    @Test
+    fun laCaseEnTropDUneAutreMesureEstMontree() {
+        val style = TutoCourse.STYLES.first { (TutoTarget.of(it)?.acid?.length ?: 0) > 16 && TutoCourse.of(it)!!.chaptersFor(TutoLevel.Facile).any { ch -> ch.steps.any { s -> s.check == "notes:acid" } } }
+        val c = at303(style, TutoLevel.Facile)
+        val step = c.ui.value!!.current
+        val extra = tooMany(c, style, 1, from = 16).single()
+        open(c)
+        idle(300)
+        compose.waitForIdle()
+        assertEquals("$style, cell ${extra + 1}: crossed out in sight", 1, crosses())
+        touch(extra)
+        await("the step ticked") { step.id in c.ui.value!!.progress.done }
     }
 
     /** Control: no word of crossed cells when only a note is wrong; no cross. */

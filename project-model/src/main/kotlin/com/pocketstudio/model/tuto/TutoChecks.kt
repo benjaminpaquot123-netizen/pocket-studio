@@ -1536,6 +1536,15 @@ object TutoChecks {
         (0 until minOf(mine.length, wanted.length)).filter { mine.steps.getOrNull(it)?.gate == true && wanted.steps.getOrNull(it)?.gate != true }
 
     /**
+     * Lot C18T-N11: the 303 cells of the part shown to empty for [step] (a 303 line's, not done yet): drawn crossed out,
+     * a touch empties them. None for any other step.
+     */
+    fun acidToEmpty(step: TutoStep, p: Project, target: TutoTarget): Set<Int> {
+        val wanted = target.acid?.takeIf { step.check == "notes:acid" } ?: return emptySet()
+        return if (done(step, p, target)) emptySet() else acidExtra(p.acid, wanted).toSet()
+    }
+
+    /**
      * Lot L01, SONS-05: a 303 line written (a step on) that is not [target]'s: what to fix in the closest one; null
      * when none is written, or one plays the line asked.
      */

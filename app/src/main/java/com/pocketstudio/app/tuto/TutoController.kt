@@ -79,6 +79,9 @@ data class TutoSoon(val said: String, val fix: TutoChecks.AcidFix? = null)
  */
 object TutoAcidLine {
     var write by mutableStateOf<(() -> Unit)?>(null)
+
+    /** The cells written that the line asked leaves silent ([TutoChecks.acidToEmpty]): crossed out, a touch empties them. */
+    var erase by mutableStateOf<Set<Int>>(emptySet())
 }
 
 /** Tests: the player of the examples in place of the engine's (Robolectric has no engine). */
@@ -1098,12 +1101,13 @@ class TutoController(
 
     /**
      * The 303 steps the current step shows dotted ([TutoChecks.acidWanted]), by index; null when none. C18T-N11: and
-     * what « Écris-moi une ligne » writes while the line asked is not there ([TutoAcidLine]).
+     * what « Écris-moi une ligne » writes while the line asked is not there, and the cells to empty ([TutoAcidLine]).
      */
     fun acidHints(p: Project): Map<Int, com.pocketstudio.model.AcidStep>? {
         val u = _ui.value
         val t = target
         TutoAcidLine.write = if (u == null || t == null || u.current.check != "notes:acid" || TutoPlay.done(u.current, p, t, null)) null else ::writeAcid
+        TutoAcidLine.erase = if (u == null || t == null) emptySet() else TutoChecks.acidToEmpty(u.current, p, t)
         return if (u == null || t == null) null else TutoPlay.acid(u.current, p, t)
     }
 
@@ -1511,7 +1515,9 @@ class TutoController(
                     com.pocketstudio.model.i18n.trCount(e.size, "case à vider : %s", "cases à vider : %s", e.joinToString(" ") { (it + 1).toString() })
                 },
             )
-            return com.pocketstudio.model.i18n.tr("Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.", listedIn(items))
+            // C18T-N11: a beginner did not find how a cell is emptied: the crossed one, by a touch.
+            return com.pocketstudio.model.i18n.tr("Ta ligne 303 n'est pas encore celle demandée. À revoir : %s.", listedIn(items)) +
+                if (f.extra.isEmpty()) "" else " " + com.pocketstudio.model.i18n.tr("Touche une case barrée pour la vider.")
         }
 
         /** [listed]'s words, for the companion's own lines too (lot L32, REV-252: « イントロ, Aメロ » in Japanese). */

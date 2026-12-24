@@ -364,6 +364,56 @@ private fun ShellAsksHost(asks: ShellAsks, rhythmVm: RhythmViewModel, libraryVm:
     }
 }
 
+/** Lot 40: a call (or another app) took the sound and the song stopped: said, until « ✕ », once the studio is seen. */
+@Composable
+private fun SoundTakenNote(quiet: Boolean, place: @Composable (@Composable () -> Unit) -> Unit) {
+    var taken by rememberSaveable { mutableStateOf(false) }
+    // Heard behind the call's own screen too: it is said on coming back.
+    LaunchedEffect(Unit) { com.pocketstudio.app.playback.PlaybackService.stops.collect { if (it == SOUND_TAKEN) taken = true } }
+    if (taken && !quiet) place {
+        val close = { taken = false }
+        NoticeDialog(tr("Un appel ou une autre appli a pris le son : la lecture s'est arrêtée."), undoFavorite = false, lengthen = false, onClose = close, onUndoFavorite = close, onLengthen = close)
+    }
+}
+
+/** The reason PlaybackService gives ([com.pocketstudio.app.playback.PlaybackService.stops]) for a call or another player. */
+private const val SOUND_TAKEN = "son pris par un appel ou une autre appli"
+
+/** Lot 32: a demo of « Mes projets » that could not play says so, as « Apprendre » does, instead of its ▶ going quiet. */
+@Composable
+private fun DemoFailed(libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel) {
+    val packs by libraryVm.packs.collectAsStateWithLifecycle()
+    val said = tr("Cette écoute n'a pas pu être préparée : réessaie dans un instant.")
+    if (packs.message?.contains(said) != true) return
+    ScaledAlertDialog(
+        onDismissRequest = libraryVm::dismissMessage,
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = libraryVm::dismissMessage, modifier = Modifier.testTag("projects_play_failed_ok")) { androidx.compose.material3.Text(tr("Compris")) }
+        },
+        text = { androidx.compose.material3.Text(said) },
+        containerColor = Neon.Surface,
+        modifier = Modifier.testTag("projects_play_failed"),
+    )
+}
+
+/** Lot 32: what the packs say, without the packs still waiting their turn: a wait is not a failure. */
+internal fun withoutQueue(message: String?): String? {
+    val queue = tr("Tout se télécharge en ce moment. Dans la file d'attente : %s.", "\u0000").split("\u0000")
+    return message?.lines()?.filterNot { it.startsWith(queue[0]) && it.endsWith(queue[1]) }?.joinToString("\n")?.ifEmpty { null }
+}
+
+/** V1-150: « le pad 5 (Clap) », the pad's number said once in every language. */
+private fun padInWords(project: Project, lane: Int, le: Boolean): String {
+    val name = com.pocketstudio.model.DefaultNames.besideItsNumber(com.pocketstudio.app.rhythm.padName(project, lane), lane)
+    return if (le) tr("le pad %1\$d (%2\$s)", lane + 1, name) else tr("pad %1\$d (%2\$s)", lane + 1, name)
+}
+
+/** C18-live-119: Pad Live left: the take of what is played ends and waits in its window, as ● would do, and the Live's own too. */
+private fun leavePadLive(rhythmVm: RhythmViewModel) {
+    rhythmVm.padLive.played.endForCut()
+    rhythmVm.leaveLiveEndingTake()
+}
+
 /** A pad's sheet asked for by the Guide, over the page one is on (as RhythmScreen shows it over the grid). */
 @Composable
 private fun GuidePadSheet(lane: Int, simple: Boolean, rhythmVm: RhythmViewModel, libraryVm: com.pocketstudio.app.library.SoundLibraryViewModel, toLibrary: () -> Unit, close: () -> Unit) {
@@ -1054,7 +1104,7 @@ fun AppRoot() {
                             cell != null -> tr("la brique %s", com.pocketstudio.model.Scene.NAMES.getOrElse(cell.scene) { "?" })
                             live >= 0 -> com.pocketstudio.app.padlive.libraryTarget(live)
                             // The sound on the pad now (« Kick de ma voix »), as the pad and the grid name it.
-                            else -> tr("le pad %1\$d (%2\$s)", lane + 1, com.pocketstudio.app.rhythm.padName(libProject, lane))
+                            else -> padInWords(libProject, lane, le = true)
                         },
                         startKind = if (forTrack) "808" else if (live >= 0 || cell != null) "stab" else padKind(lane),
                         sizes = sizes,
@@ -1139,7 +1189,7 @@ fun AppRoot() {
         if (channel != null) {
             val name = if (fxFromPadLive) tr("Pad Live") else if (com.pocketstudio.model.Mixer.isPad(fxChannel)) {
                 val lane = fxChannel - com.pocketstudio.model.Mixer.FIRST_PAD
-                tr("pad %1\$d (%2\$s)", lane + 1, fxProject.drums.lanes.getOrNull(lane)?.sample?.name?.let { com.pocketstudio.model.DefaultNames.shownSample(it) } ?: com.pocketstudio.app.rhythm.DrumKitInfo.names[lane])
+                padInWords(fxProject, lane, le = false)
             } else {
                 com.pocketstudio.model.DefaultNames.shown(mixerStrips(fxProject).firstOrNull { it.ch == fxChannel }?.name ?: "Piste")
             }
@@ -1468,6 +1518,7 @@ fun AppRoot() {
                         shareSong = { showProjects = false; launch.settled(); trail.sharedFromProjects = true; shareSong() },
                     ),
                 ) }
+                DemoFailed(libraryVm)
             }
         }
     }
@@ -2040,6 +2091,7 @@ fun AppRoot() {
     // Audit ultra round 1, n° 3: the library's « Découper « Boys » »: the Remix of this project, over Pad Live too.
     LaunchedEffect(libraryCutAsk) {
         if (libraryCutAsk == null) return@LaunchedEffect
+        if (showPadLive) leavePadLive(rhythmVm)
         showPadLive = false
         showLivePads = false
         openRemix()
@@ -2127,6 +2179,7 @@ fun AppRoot() {
         val kitLib by rhythmVm.library.collectAsStateWithLifecycle()
         com.pocketstudio.app.rhythm.KitSheet(
             com.pocketstudio.app.rhythm.kitName(kitProject), rhythmVm.kitChoices(kitPacks, kitLib), rhythmVm::chooseKit, close = { kitSheetOpen = false },
+            chosenId = com.pocketstudio.app.rhythm.chosenKitId(kitProject),
         )
     }
     if (acidSheetOpen) AcidSoundSheet(rhythmVm, close = { acidSheetOpen = false })
@@ -3260,7 +3313,7 @@ fun AppRoot() {
                             style = com.pocketstudio.app.tuto.tutoText(kitTarget.style.name),
                             size = tr("%d Mo", ((kitMissing.sumOf { it.sizeBytes } + 500_000) / 1_000_000).coerceAtLeast(1)),
                             progress = bar,
-                            error = if (tutoKitFailed) tr("Le kit n'a pas pu se charger : le tuto garde les sons intégrés.") else tutoPacks.message?.takeIf { bar == null },
+                            error = if (tutoKitFailed) tr("Le kit n'a pas pu se charger : le tuto garde les sons intégrés.") else withoutQueue(tutoPacks.message)?.takeIf { bar == null },
                             download = {
                                 if (tutoKitFailed) {
                                     tutoKitLoad(kitTarget)
@@ -3463,7 +3516,7 @@ fun AppRoot() {
                             liveEditing = null; liveFromPadLive = false; closeLive(); trail.leave(here(), AppTab.Audio); tab = AppTab.Audio; audioPage = 3
                         },
                         fromDrumPad = rhythmVm::liveFromDrumPad,
-                        setBeats = rhythmVm::setLiveBeats,
+                        setBeats = rhythmVm.padLive::setBeats,
                         setOneShot = rhythmVm::setLiveOneShot,
                         setGain = rhythmVm::setLiveGain,
                         clear = rhythmVm::clearLive,
@@ -3530,7 +3583,7 @@ fun AppRoot() {
                 // when Rythme came back without its pads.
                 val covered = showProjects || switching || studioCovered
                 val coverSeen = remember { intArrayOf(0, 0) }
-                if (covered) coverSeen[0] = 1 else if (coverSeen[0] == 1) { coverSeen[0] = 0; coverSeen[1]++ }
+                if (covered) { if (coverSeen[0] == 0) com.pocketstudio.app.remix.CutLeft.say(); coverSeen[0] = 1 } else if (coverSeen[0] == 1) { coverSeen[0] = 0; coverSeen[1]++ }
                 androidx.compose.runtime.key(coverSeen[1]) {
                 // Tour 5 « jank »: under « Mes projets » (a window of its own) the tab is not kept (its state saved, as
                 // for another tab): it went on following the song unseen, the studio's window drawing 30 times a
@@ -3650,7 +3703,7 @@ fun AppRoot() {
                                     library = { pad -> rhythmVm.dismissSampleError(); libraryLive = pad; showLibrary = true },
                                     generate = { liveEditing = null; trail.leave(here(), AppTab.Audio); tab = AppTab.Audio; audioPage = 3 },
                                     fromDrumPad = rhythmVm::liveFromDrumPad,
-                                    setBeats = rhythmVm::setLiveBeats,
+                                    setBeats = rhythmVm.padLive::setBeats,
                                     setOneShot = rhythmVm::setLiveOneShot,
                                     setGain = rhythmVm::setLiveGain,
                                     clear = rhythmVm::clearLive,
@@ -4832,15 +4885,16 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
     EndPadLearning(tab == AppTab.Outils && toolPage == ToolPage.Midi && !showPadLive && !showLive && !showProjects, midiVm)
     ShellAsksHost(
         asks, rhythmVm, libraryVm, simple, onAcid = tab == AppTab.Acide, quiet = notice != null || studioCovered || showProjects,
-        toVoice = { rhythmVm.leaveLiveEndingTake(); showPadLive = false; openVoice() }, toLibrary = { showLibrary = true },
+        toVoice = { leavePadLive(rhythmVm); showPadLive = false; openVoice() }, toLibrary = { showLibrary = true },
     ) { card -> NoticePlace(false, bottomBarPx, rhythmVm.take, spots, asks, card) }
+    SoundTakenNote(quiet = notice != null || studioCovered || showProjects) { card -> NoticePlace(showLive || showPadLive, bottomBarPx, rhythmVm.take, spots, asks, card) }
     // Pad Live (n° 25) over the studio, as an app of its own; « Que veux-tu faire ? » stays above it.
     if (showPadLive && !noProject) {
         Box(Modifier.fillMaxSize().zIndex(3f)) {
             com.pocketstudio.app.padlive.PadLiveRoute(
                 rhythmVm, lifecycleOwner,
                 close = {
-                    rhythmVm.leaveLiveEndingTake()
+                    leavePadLive(rhythmVm)
                     showPadLive = false
                     // T17-08: opened from « Mes projets », ← gives them back.
                     // Lot B3 (persona Claire): ← left her in the « Live » project's drum grid, a studio she never
@@ -4853,7 +4907,7 @@ WithPartHeader(rhythmVm, simple) { partModifier ->
                 },
                 browse = { pad -> rhythmVm.dismissSampleError(); livePick = pad },
                 // « Plus » › Briques: the Live page of the same project, Pad Live closed under it.
-                openLive = { showPadLive = false; openLive(); liveFromPadLive = true },
+                openLive = { rhythmVm.padLive.played.endForCut(); showPadLive = false; openLive(); liveFromPadLive = true },
                 openEffects = { fxFromPadLive = true; fxChannel = it },
                 fete = libraryVm::liveStarter,
                 welcome = padLiveWelcome,
@@ -5690,7 +5744,9 @@ internal fun realInstrumentsUi(
         ),
         pick = { e ->
             vm.useMultiInstrument(e.pack, e.name, e.fallback, track)
-            if (packs.installed.none { it.id == e.pack }) libraryVm.downloadPack(e.pack) else close()
+            // Lot 81: a frozen track keeps its sound (the note says why): nothing is downloaded for it.
+            val taken = vm.project.value.track(track).let { it.engine == com.pocketstudio.model.InstrumentTrack.ENGINE_MULTI && it.multi.pack == e.pack }
+            if (taken && packs.installed.none { it.id == e.pack }) libraryVm.downloadPack(e.pack) else close()
         },
         preview = { libraryVm.preview(com.pocketstudio.app.library.SoundRef.Instrument(it.pack)) },
         cancel = { libraryVm.cancelDownload(it.pack) },
@@ -6013,6 +6069,7 @@ private fun SimpleMixTab(vm: RhythmViewModel) {
             projectName = com.pocketstudio.model.DefaultNames.shown(project.name),
             tracks = tracks,
             padVolumes = tracks.flatMap { it.pads }.associate { it.lane to (project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(it.lane))?.volume ?: com.pocketstudio.model.Mixer.DEFAULT_VOLUME) },
+            padMutes = tracks.flatMap { it.pads }.map { it.lane }.filter { project.mixer.channels.getOrNull(com.pocketstudio.model.Mixer.padChannel(it))?.mute == true }.toSet(),
             masterDb = project.mixer.masterDb,
             looping = looping,
             listening = alone,

@@ -11,6 +11,13 @@ ROUGES-50 répare les rouges du § 5, sauf la purge des clés orphelines (ici, e
 | 2026-12-24 | porte 2 : **18 et 16 entrés** (`8140687f20`) |
 | 2026-12-24 | porte 3 (05 09 17) refusée : 09 et 17 contre 66, `c18t_16.json` |
 | 2026-12-24 | portes 4 et 5 : **05 entré** (`fd6cdcf78f`), **08 entré** (`ffa4ba8c19`) |
+| 2026-12-24 | portes 6 à 9 : **03**, **38 09** (`586d0114b4`), **17** (`6e60646979`), **07 06** (`f99dbefa5b`) entrés |
+| 2026-12-24 | porte 10 (15 25) refusée : 15 citait le filtre `*PartyMode*`, sans classe ; remplacé (`bd92d33852`), relu |
+| 2026-12-24 | porte 12 : **25 entré** (`c70beedf1d`) ; porte 13 : **15 63 12 entrés** (`47eb06370f`) |
+| 2026-12-24 | porte 14 (14 13 19) refusée à tort : la branche de 14 avait avancé pendant son pré-vol (ma faute) ; relancée telle quelle |
+| 2026-12-24 | porte 15 : **14 13 19 entrés** (`f4a57e92d7`) |
+| 2026-12-24 | porte 16 : **30 93 58 entrés** (`fe493a67e6`) |
+| 2026-12-24 | porte 17 (36 73 39) refusée : 73 a deux bases communes avec le paquet depuis l'entrée de 58, le pré-vol prend l'ancienne et lui compte `c18t_63.json`. Depuis, chaque lot absorbe la tête juste avant sa porte (fusion propre seulement) |
 
 **Ordre changé, et pourquoi.** Chaque lot racine a créé les 57 zones de textes vides dans un commit à lui (799 fichiers, aucune phrase).
 Tant que ce commit-là n'est pas dans le paquet, `lots-ouverts.sh` compte tous les catalogues comme changés par les lots empilés dessus et
@@ -18,6 +25,19 @@ refuse un voisin qui n'y est pour rien. Les lots racines passent donc avant les 
 `lots-ouverts.sh` sur une base simulée. Abandonné, jamais poussé : une fusion sans fichier changé sur la branche de 08 (puis de 17) pour y
 ranger toutes les copies. Elle est inutile (05 puis 08 passent tels quels) et risquée : la copie de 17 est posée sur du vrai code, qu'une
 telle fusion aurait annulé sans rien dire. Personne ne doit compter dessus.
+
+**Remède au nœud des textes** (« deux lots ouverts touchent » `I18n.kt` ou un catalogue) : le lot absorbe la tête actuelle du paquet.
+Fusion propre : pas de nouvelle relecture ; conflit résolu : relecture neuve. Ne jamais faire bouger la branche d'un lot pendant que son
+groupe passe la porte. Ordre trouvé : 58 avant 73 ; 13, 14, 19 avant 39 et 40 ; 36 avant 64 ; 92 avant 40 ; 48 avant 75, 26 et 66.
+
+**Remarques des relectures** (toutes « 0 bloquant, 0 grave »), à garder pour la lecture des rouges :
+- 15 : classes voisines hors de ses `tests:`, laissées à la CI complète (HumanPadLivePersonasTest, CaptureMatrix*, Tour5AppProof4Test,
+  BenchAmeneesTest, Tour11PadLiveVerdictsTest, A11yTargetsFixTest).
+- 69 : `C18t25PartSheetTest#aFadeTooFarInTheSongIsNotSaidToLackACurve` contredit la 428 (§ 5.2) ; phrase orpheline de `c18t_25.json` (§ 5.3).
+- 31 : `RepT17PadliveStillPadsTest#thePadsOnlyGrowWhilePlusFolds` rouge attendu, son retrait est dans 26 : les deux dans le même train.
+- 39 : `CutLocalNoteScrollTest#theOldMessageBackUnderTheNoteDoesNotPullTheColumnDown` rouge attendu, mis à jour dans 46.
+- 68 : sa gêne est réglée par 69 ; 58 : le 808 d'un pad n'est pas réimporté, sans le dire, s'il n'y a plus de place.
+- 09 : « Enlever » retire tout ce qui est coché (V1-158, au chef de trancher) ; 38 : une phrase orpheline de `song.json` (purge du § 5.3).
 
 ---
 
@@ -285,3 +305,43 @@ Chaque lot joué par `scripts/bench/pre-vol.sh c18t NN` sur la tête qui l'accue
 | Zone du tuto sans ligne « controle: » | 36 (`RhythmScreen.kt`), 48 (`PianoRoll.kt`), 53 (`PianoRoll.kt` et le tuto) | siège de contrôle du tuto sur la branche |
 
 Aucun rapport n'a été refusé pour une ligne « chemin: ».
+
+### Suite du journal (portes 18 à 20)
+- Porte 18 : 36, 73 et 39 entrés (tête 9fdf8f0a85). La file fait maintenant absorber la tête du paquet à chaque lot juste avant sa porte.
+- Porte 19 : 11, 92 et 20 refusés à cause de 11 seul (`SongImportSheet.kt` partagé avec n2, encore ouvert). Remède : n2 est posé sur 11 (479b21335d), relu à neuf : 0 bloquant, 0 grave. Le bouton « Mettre dans mon projet » attend les parties (11) et ne fait de briques que si chaque partie a sa place (n2).
+- Remarque du relecteur de n2, à trier après le train (gêne, cas rare) : import validé pendant « Je cherche les parties… » avec trop peu de briques libres : la chanson entre sans briques et sans le dire, et au-delà de 256 mesures sa fin est coupée.
+- 33 attend 57a (`RemixScreen.kt`) ; signalé au chef.
+- 48 est le verrou de la fin : 75 26 66 51 34 55 27 37 n1 attendent son entrée (PRÉPA-50).
+
+### Suite du journal (portes 20 à 23)
+- Porte 20 : 11 refusé contre `eq/c18t-57a` (`SongImportSheet.kt`), un lot hors du train. 11 sort de la file ; 92, 20 et 59 repassent sans lui.
+- Porte 21 : 92, 20 et 59 entrés (b4cd700f3a). Porte 22 : 40, 64 et 31 entrés (a63c85360b).
+- Voisins hors du train, dits au chef : `SongImportSheet.kt` bloque 11 et n2 (57a, 77, 79, 82, n4, n5, n8, n9, n10) ; `PartIntents.kt` bloque 68 et 69 (76a, n3, n6) ; `RemixScreen.kt` bloque 33 (57a). Remède : ces lots prennent la tête de n2, de 68 et 69, de 33. Pas touchés sans son accord.
+- 74, 22, 81, 43 et 44 ont pris le paquet (a63c85360b), puis 60, 62, 68 et 69 (44 : aussi 31). Conflit seulement dans `PadLiveScreen.kt` pour 22, 81 et 43, deux déclarations interverties. Relus à neuf : 0 bloquant, 0 grave chacun. La réunion des cinq compile ; leurs tests n'ont pas été rejoués.
+- Remarques à trier après le train : 22, un effet relâché, retouché puis relâché dans le tout dernier temps d'une prise peut rester allumé si le morceau continue (`writeTake`, `Performance.kt`, lu, pas rejoué) ; 44, l'annonce de mise à jour dit encore « Nouvelle version 0.… » (`AppRoot.kt`).
+- 48 : siège b recalé, 3 graves dans le tuto Acid house, siège témoin en cours chez PRÉPA-50 pour savoir s'ils existaient avant lui.
+- ROUGES-50 : réparations finies sur `eq/c18t-r50` (171ceefef2), à prendre une fois les lots entrés.
+
+### Suite du journal (portes 23 à 26)
+- Porte 23 : 61, 21 et 67 entrés (86159dcad0). Porte 24 : 46, 32 et 65 entrés (eff2db58a8). Porte 25 : 72 et 70 entrés (a521e8e0d1). Porte 26 : 60 et 62 entrés.
+- 60 et 62 semblaient bloqués par `eq/c18t-91a` (hors du train). Fausse piste : il suffisait que 80 prenne la tête du paquet (e7dc1e0d69, fusion propre).
+- Porte 27 (48 75 37) refusée : 37 est posé sur 51 et 55, qui passent donc avant lui. Ma faute d'ordre ; relancée 48 75 51, puis 55 37 34.
+- 48 prêt (b42d528770) : ses 3 graves du tuto Acid house existaient avant lui, prouvé par le siège témoin de PRÉPA-50.
+- **Wagon décroché : 53** (siège c53/b : chapitre 2 d'Acid house bloqué, défaut neuf du lot, V1-256), avec **22 et 81** posés dessus.
+- 78 et 50 ont pris a521e8e0d1 (conflit : deux déclarations interverties dans `PadLiveScreen.kt`), relus à neuf : 0 bloquant, 0 grave.
+- Voisins hors du train, mesurés paire par paire ; remplace la liste d'avant. 33 : 57a. 68, 69, 78 et 74 : 76a et n3. 74 : aussi n4, n8 et n10. n2 et 11 : n4, n8 et n10. Demandé au chef ; branches pas touchées sans son accord.
+
+### Suite du journal (portes 28 à 30)
+- Porte 28 (48 75 51) refusée : les contrôles jugent chaque lot contre le paquet d'avant la porte ; un lot empilé passe donc dans une porte suivante, jamais avec sa base. File refaite par étages.
+- Porte 29 : 48 entré (3c6a167199). Porte 30 : 75 et 51 entrés (61c819afe5).
+- Voisins hors du train libérés : 57a (0b83f7992c) a pris 33 et n2 ; n4, n8 et n10 ont pris 74 et n2. 76a (c77df5b2cb) et n3 (4786426570) ont reçu 68 et 69 de ma main, avec l'accord du chef, sans conflit ; 74 n'y entrait pas proprement (`PadLiveScreen.kt`), il n'y est donc pas.
+- Décrochés : 53, avec 22, 45 et 81 qui le contiennent.
+- Essai à blanc de la réunion (presque tous les lots, les sept corrections de ROUGES-50, la purge) : tout compile, les 248 filtres de tests, les classes de garde et la partie 1 des contrôles rapides sont verts. Ce n'est qu'un essai : les morceaux restent à jouer.
+
+### Suite du journal (portes 31 et 32)
+- Porte 31 : 55, 34 et 66 entrés (3c8048a610), en 1 h 35 environ. Cause : pour chaque fichier arrivé après la relecture, le contrôle recalcule les bases communes du lot et du paquet (jusqu'à 14 bases, 3 000 fichiers). Remède sans rien enlever au contrôle : le lot prend la tête du paquet, puis une vraie relecture neuve.
+- Relus ainsi à neuf, 0 bloquant et 0 grave chacun : 26, 50, n2, 78, 44, 43, 37, 27, 80, n1 et 33. Aucun test joué par ces relectures.
+- Porte 32 : 37, 27 et 80 entrés (34e84b6731), en 3 minutes environ. 55, 34 et 66 étaient entrés entre la tête relue et la tête présentée de 37, 27 et 80 : seule la fusion, propre, a été vérifiée.
+- **74 sort de la file : 1 grave.** « Recaler » ne fait rien sur une boucle étirée alors que l'écran demande d'y toucher (`AudioTracksScreen.kt`, `offTempo`, contre `realignTake`). Le chef confirme ; son auteur répare. 43 et 44 ne contiennent pas 74.
+- Voisins hors du train, remesurés avec les têtes neuves de 43, 44, 78, n2, 50 et 26 : aucun refus, 74, 22 et 81 restés ouverts compris.
+- Remarques à trier après le train : 27, un nom finissant par un nombre allume le renommage et « Refaire l'export » perd le nom tapé ; 80, après ↶ puis ↷ d'une piste ajoutée, « Garder » n'a plus ce qui y avait été joué ; 33, un téléchargement relancé qui échoue à l'identique reste armé ; n1, une prise décalée au départ doux sort plus faible pendant 5 ms.

@@ -1,1 +1,5 @@
-{}
+{
+  "Polyrythme : ce pad repart à chaque pas, les autres tous les %d.": "Polirritmia: este pad recomeça a cada passo, os outros a cada %d.",
+  "Polyrythme : ce pad repart tous les %s, les autres tous les %d.": "Polirritmia: este pad recomeça a cada %s, os outros a cada %d.",
+  "C'est le dernier pad : il n'y en a plus après lui pour les autres tranches. Mets ce son sur un autre pad pour le découper.": "Este é o último pad: não há mais nenhum depois dele para as outras fatias. Coloque este som em outro pad para cortá-lo."
+}

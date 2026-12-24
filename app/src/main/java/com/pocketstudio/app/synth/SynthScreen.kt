@@ -47,6 +47,8 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -88,6 +90,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.pocketstudio.model.InstrumentTrack
+import com.pocketstudio.model.LayerSound
 import com.pocketstudio.model.SynthPatch
 import com.pocketstudio.app.rhythm.PlayUi
 import com.pocketstudio.app.sounds.SoundBrowser
@@ -216,6 +220,9 @@ fun SynthScreen(
     // its own tools at the page's top: scrolled past them, « Zoom − + » was out of the finger's reach.
     var gridAsked by remember { mutableStateOf(false) }
     val rollTools = remember { BringIntoViewRequester() }
+    // Lot C18T-48 (V1-089: « Je choisis un outil de la grille : il reste choisi, et toucher une note ne l'efface pas. »):
+    // the grid's tools are kept while « Clavier » is shown (they came back to « Dessiner », a touch took the note off).
+    val rollState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     val pickMode: (Boolean) -> Unit = { notes -> showNotes = notes; gridAsked = notes; if (notes) notesAsked = true }
     // Tour 10, F131: Back closes the Notes view first (the keys come back), the screen is left on the next one.
     androidx.activity.compose.BackHandler(enabled = backOn && notes != null && showNotes) { pickMode(false) }
@@ -275,6 +282,8 @@ fun SynthScreen(
     var harmonyBelow by remember(showNotes) { mutableStateOf(false) }
     val harmonyFoot = with(LocalDensity.current) { 48.dp.toPx() }
     val settingsShown = !(simple && tracks != null) && hasSettings(instrument)
+    val glides = com.pocketstudio.app.instruments.rememberGlides()
+    val modulates = modulates(instrument, tracks)
     val scope = rememberCoroutineScope()
     // Tour 9, T27: with a tutorial's step naming knobs (« Coupure »), down to those knobs, not to the sound card's top
     // (« Coupure » stayed under the tutorial's panel); else to the track's sound.
@@ -331,6 +340,8 @@ fun SynthScreen(
             ) {
                 tracks?.takeIf { it.showBar }?.let { TrackBar(it) }
                 ModeSwitch(showNotes, tracks, notes = notes, onChange = pickMode)
+                // C18T-75: the roll's keys, the tablet's keyboard and the floating one play through them too.
+                if (simple) play?.takeIf { it.sustain || it.arp.on }?.let { Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { LitPlayChips(it, playActions) } }
                 // Testers (lot « tuto 5 »): the track's sound was four screens under the notes, nothing said it was there.
                 // Tour 6, seats Bb-7/Bb-8 (H5, H7): a tutorial step on the track's sound brings this button into view by itself.
                 androidx.compose.runtime.DisposableEffect(Unit) {
@@ -367,6 +378,7 @@ fun SynthScreen(
                     gridAsked = false
                 }
                 NeonCard {
+                    rollState.SaveableStateProvider("roll") {
                     PianoRoll(
                         notes.clip, notes.ghosts, notes.playStep, notes.actions,
                         modifier = Modifier.bringIntoViewRequester(rollTools),
@@ -390,7 +402,9 @@ fun SynthScreen(
                         gridModifier = Modifier.bringIntoViewRequester(rollRequester).onSizeChanged { rollTall = it.height },
                         trackName = notes.trackName,
                         copyMotif = notes.copyMotif,
+                        trackKey = tracks?.selected,
                     )
+                    }
                 }
                 if (tabletUpright) {
                     // A pianist plays what she sees placed (and records it with ●) without leaving the notes.
@@ -420,7 +434,7 @@ fun SynthScreen(
                 }
                 // The same sound sections, in the same order, as in Clavier mode.
                 SoundArea(trackSounds.bringIntoViewRequester(soundRequester)) {
-                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, settingsModifier = Modifier.bringIntoViewRequester(settingsRequester)) { advanced = it }
+                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, glides = glides, settingsModifier = Modifier.bringIntoViewRequester(settingsRequester)) { advanced = it }
                 }
                 Spacer(Modifier.height(floatRoom))
             }
@@ -452,8 +466,9 @@ fun SynthScreen(
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(if (tall) 10.dp else 8.dp)) {
                     // C18T-04 (V1-061): in the part that scrolls: above it, the key's choice squeezed the keys.
                     if (tall && !chordPads && keyLayout == KeyLayout.Scale) notes?.actions?.setHarmony?.let { KeyChooser(harmony, english, it) }
-                    if (!simple) play?.let { PlayPanel(it, playActions, compact = true) }
-                    SoundArea(Modifier) { SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }) { advanced = it } }
+                    if (!simple) play?.let { PlayPanel(it, playActions, compact = true, modulates = modulates) }
+                    else play?.takeIf { it.sustain || it.arp.on }?.let { Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { LitPlayChips(it, playActions) } }
+                    SoundArea(Modifier) { SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, glides = glides) { advanced = it } }
                 }
                 val keys: @Composable () -> Unit = {
                     if (chordPads) {
@@ -517,7 +532,7 @@ fun SynthScreen(
                         else PlayKeys(keyLayout, octave, uprightOctaves, harmony, english, keyOn, keyOff, keysHigh)
                     }
                     KeyboardCard(octave, octaves = uprightOctaves, height = keysHigh, actions = actions, harmony = harmony, chordKeys = chordKeys,
-                        onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions,
+                        onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions, modulates = modulates,
                         chordPads = chordPads, onChordPads = { chordPads = it },
                         keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = true, keysAbove = true,
                         onHarmony = notes?.actions?.setHarmony)
@@ -526,14 +541,14 @@ fun SynthScreen(
                 if (notes != null) ModeSwitch(showNotes, tracks, notes = notes, onChange = pickMode)
                 record?.invoke(false)
                 KeyboardCard(octave, octaves = uprightOctaves, height = if (tabletUpright) 190.dp else 150.dp, actions = actions, harmony = harmony, chordKeys = chordKeys,
-                    onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions,
+                    onChordKeys = { chordKeys = it }, keyOn = keyOn, keyOff = keyOff, play = play, playActions = playActions, modulates = modulates,
                     chordPads = chordPads, onChordPads = { chordPads = it }, keysModifier = trackKeyboard,
                     keyLayout = keyLayout, onKeyLayout = setKeyLayout, english = english, simple = simple,
                     onHarmony = notes?.actions?.setHarmony)
                 }
                 // The same sound sections, in the same order, as in Notes mode.
                 SoundArea(trackSounds) {
-                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }) { advanced = it }
+                    SoundSections(patch, actions, instrument, browser, advanced, effects, simpleSound = tracks?.takeIf { simple }, trackKey = tracks?.selected, glides = glides) { advanced = it }
                 }
                 Spacer(Modifier.height(floatRoom))
             }
@@ -606,6 +621,29 @@ private fun BackWhenSeen(content: @Composable () -> Unit) {
 private fun hasSettings(instrument: InstrumentUi?): Boolean = instrument?.current == null && instrument?.synthEngine != 1
 
 /**
+ * C18T-75 (C18-rythme-345): « Modul. » is heard on the track shown: its own sound or one of its layers is the synth or
+ * Plaits (the engine's InstrumentTrack::setExpression gives it to them alone). A sample or a real instrument with
+ * nothing chosen yet plays the synth.
+ */
+private fun modulates(instrument: InstrumentUi?, tracks: TracksUi?): Boolean {
+    if (instrument == null) return true
+    val track = tracks?.tracks?.firstOrNull { it.id == tracks.selected }
+    val own = when {
+        instrument.current != null -> false
+        instrument.synthEngine == InstrumentTrack.ENGINE_SAMPLED -> instrument.sampled.file == null
+        instrument.synthEngine == InstrumentTrack.ENGINE_MULTI -> track != null && track.multi.pack == null
+        else -> instrument.synthEngine < InstrumentTrack.ENGINE_SAMPLED
+    }
+    return own || track?.layers.orEmpty().any { !it.mute && modulates(it.sound) }
+}
+
+private fun modulates(sound: LayerSound): Boolean = sound.instrument == null && when (sound.engine) {
+    InstrumentTrack.ENGINE_SAMPLED -> sound.sampled.file == null
+    InstrumentTrack.ENGINE_MULTI -> sound.multi.pack == null
+    else -> sound.engine < InstrumentTrack.ENGINE_SAMPLED
+}
+
+/**
  * The track's sound, the same sections in the same order in Clavier and Notes, upright and lying
  * down: the instrument, its ready-made sounds, then the settings (the synth's own).
  */
@@ -620,13 +658,15 @@ private fun SoundSections(
     /** The Mode simple: the track's sound and « Changer le son » alone (null: every section). */
     simpleSound: TracksUi? = null,
     settingsModifier: Modifier = Modifier,
+    trackKey: Any? = null,
+    glides: MutableMap<String, Float>,
     setAdvanced: (Boolean) -> Unit,
 ) {
     if (simpleSound != null) {
         SimpleSoundCard(simpleSound)
         return
     }
-    instrument?.let { BackWhenSeen { InstrumentPanel(it) } }
+    instrument?.let { BackWhenSeen { InstrumentPanel(it, trackKey, glides) } }
     if (instrument?.current == null) {
         BackWhenSeen { PresetsCard(patch, actions, browser) }
         if (hasSettings(instrument)) SoundCard(patch, actions, advanced, setAdvanced, settingsModifier)
@@ -648,6 +688,7 @@ private fun KeyboardCard(
     keyOff: (Int) -> Unit,
     play: PlayUi? = null,
     playActions: PlayActions = PlayActions(),
+    modulates: Boolean = true,
     chordPads: Boolean = false,
     onChordPads: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
@@ -681,6 +722,7 @@ private fun KeyboardCard(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             if (!chordPads) ChordChip(chordKeys, onChordKeys)
             ChordPadsChip(chordPads, onChordPads)
+            if (simple) play?.let { LitPlayChips(it, playActions) }
         }
         if (!chordPads) {
             // Fewer, wider keys for the fingers and to learn: one octave named, or only the notes of the key.
@@ -699,7 +741,7 @@ private fun KeyboardCard(
             else PlayKeys(keyLayout, octave, octaves, harmony, english, keyOn, keyOff, height)
         }
         chooser()
-        play?.let { PlayPanel(it, playActions) }
+        play?.let { PlayPanel(it, playActions, modulates = modulates) }
     }
 }
 
@@ -768,7 +810,15 @@ private fun KeyChooser(harmony: Harmony, english: Boolean, onHarmony: (Harmony) 
             FilterChip(selected = harmony.scale == sc, onClick = { onHarmony(harmony.copy(scale = sc)) },
                 label = { Text(scaleName(sc)) }, colors = colors, modifier = Modifier.testTag("key_scale_${sc.name}"))
         }
+        // Lot C18T-48 (V1-005): these keys play the scale alone, the other keyboards only once it is locked.
+        if (harmony.scale != Scale.Off) FilterChip(selected = harmony.lock, onClick = { onHarmony(harmony.copy(lock = !harmony.lock)) },
+            label = { Text(tr("Verrouiller la gamme")) }, colors = colors, modifier = Modifier.testTag("key_lock"),
+            leadingIcon = { androidx.compose.material3.Icon(if (harmony.lock) Icons.Filled.Lock else Icons.Filled.LockOpen, contentDescription = null) })
     }
+    if (harmony.scale != Scale.Off && !harmony.lock) Text(
+        tr("Verrou éteint : sur les autres claviers, toutes les notes jouent."),
+        style = MaterialTheme.typography.bodySmall, color = Neon.TextSecondary,
+    )
 }
 
 /** 2 octaves / 1 octave / Gamme: the keyboard's layouts; the full piano says how many octaves it shows. */
@@ -807,7 +857,7 @@ private fun PresetsCard(patch: SynthPatch, actions: SynthActions, browser: Sound
  * showed (it opened the track's, changed height, and the sliders under it jumped away from the finger).
  */
 @Composable
-private fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
+internal fun steadyFamily(ui: SoundBrowserUi): SoundBrowserUi {
     // Keyed by the track's family: another track starts afresh (never the folder left open for the previous one).
     // [0] the family of the last preset shown, [1] the last favorite shown (RESTES-3: « Favoris » stays open too).
     val last = androidx.compose.runtime.remember(ui.family) { arrayOfNulls<String>(2) } // a plain box: written while composing, read alone

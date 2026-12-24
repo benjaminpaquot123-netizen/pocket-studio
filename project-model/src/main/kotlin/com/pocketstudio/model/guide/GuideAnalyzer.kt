@@ -5,6 +5,8 @@ import com.pocketstudio.model.AutoTarget
 import com.pocketstudio.model.AutomationLane
 import com.pocketstudio.model.Buses
 import com.pocketstudio.model.ChordTrack
+import com.pocketstudio.model.DrumLane
+import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.EffectType
 import com.pocketstudio.model.Insert
 import com.pocketstudio.model.InstrumentTrack
@@ -19,10 +21,12 @@ import com.pocketstudio.model.Project
 import com.pocketstudio.model.StarterWizard
 import com.pocketstudio.model.allScenes
 import com.pocketstudio.model.firstTrackDeleted
+import com.pocketstudio.model.i18n.I18n
 import com.pocketstudio.model.i18n.tr
 import com.pocketstudio.model.i18n.trCount
 import com.pocketstudio.model.instrumentTracks
 import com.pocketstudio.model.sceneSteps
+import com.pocketstudio.model.scenesInUse
 import com.pocketstudio.model.songBars
 import com.pocketstudio.model.syncScenes
 import com.pocketstudio.model.track
@@ -196,7 +200,8 @@ object GuideAnalyzer {
     fun duration(p: Project): String {
         val bars = if (p.song.isEmpty()) p.sceneSteps(p.scene) / p.stepsPerBar.coerceAtLeast(1) else p.songBars
         val seconds = (bars * p.beatsPerBar * 60.0 / p.tempoBpm).roundToInt()
-        return "%d:%02d".format(seconds / 60, seconds % 60)
+        // The app's language, not the phone's: one set of digits in the header's line.
+        return "%d:%02d".format(I18n.lang.locale, seconds / 60, seconds % 60)
     }
 
     private fun header(p: Project, facts: GuideFacts, applicable: List<GuideCardStatus>, next: GuideCardStatus?, simple: Boolean): String {
@@ -298,7 +303,7 @@ class GuideFacts private constructor(val project: Project, val song: GuideSong, 
         val seen = project.guide.seen
         if (seen.isEmpty()) return false
         return when (role) {
-            "sidechain" -> seen["sidechain"]?.let { it != GuideSignatures.sidechain(project) } ?: false
+            "sidechain" -> seen["sidechain"]?.let { !GuideSignatures.sameSidechain(project, it) } ?: false
             GuideRoles.MASTER -> seen[GuideRoles.MASTER]?.let { it != GuideSignatures.master(project) } ?: false
             "lanes" -> seen["lanes"]?.let { it != GuideSignatures.lanes(project) } ?: false
             "pans" -> seen["pans"]?.let { it != GuideSignatures.pans(project) } ?: false
@@ -679,6 +684,21 @@ object GuideSignatures {
 
     fun sidechain(p: Project): Int = 31 * p.mixer.sidechainKey + (p.mixer.musicBus?.hashCode() ?: 0)
 
+    /**
+     * [seen] is [p]'s [sidechain], whichever instrument tracks were there then: a track added, copied or
+     * deleted joins or leaves the « Musique » bus by itself, which is not the duck changed by hand.
+     */
+    fun sameSidechain(p: Project, seen: Int): Boolean {
+        if (seen == sidechain(p)) return true
+        val bus = p.mixer.musicBus ?: return false
+        val tracks = (0 until InstrumentTrack.MAX).map(InstrumentTrack::mixerChannel)
+        val others = bus.members - tracks.toSet()
+        return (0 until (1 shl tracks.size)).any { some ->
+            val members = others + tracks.filterIndexed { i, _ -> some shr i and 1 == 1 }
+            seen == 31 * p.mixer.sidechainKey + bus.copy(members = members).hashCode()
+        }
+    }
+
     fun sends(p: Project): Int = p.mixer.buses.hashCode()
 
     /** Every hash here must be the same in every run of the app: no enum's hashCode (an identity), its ordinal. */
@@ -690,14 +710,23 @@ object GuideSignatures {
 
     /**
      * G4: what the song sounds like, as a number (the same in every run: its JSON's hash): its scenes,
-     * mixer, curves, parts, sounds and tempo, not the scene shown nor the Guide's own state. Measures
-     * ([GuideMeasures.signature]) taken on another one are out of date.
+     * mixer, curves, parts, sounds and tempo, not the scene shown or looped nor the Guide's own state.
+     * Measures ([GuideMeasures.signature]) taken on another one are out of date.
      */
     fun sound(p: Project): Int {
         val q = p.syncScenes()
+        val used = q.scenesInUse()
+        // Every scene's own content only (what all of them share is in the project itself), a song of
+        // one part's too: its list of scenes is empty. A slot only looked at leaves no trace.
+        val scenes = q.allScenes.map { s ->
+            s.copy(
+                drums = s.drums.copy(lanes = s.drums.lanes.map { it.copy(sample = null, pan = 0f) }),
+                trackNotes = s.trackNotes.filterValues { it.notes.isNotEmpty() }.toSortedMap(),
+            )
+        }.let { all -> all.take(all.indices.lastOrNull { i -> i == 0 || i in used || !all[i].isEmpty || all[i].label.isNotBlank() }?.plus(1) ?: 0) }
         val stripped = q.copy(
-            guide = GuideState.EMPTY, name = "", scene = 0, midiMap = emptyList(), liveTake = "",
-            drums = q.drums.copy(lanes = q.drums.lanes.map { it.copy(hits = emptyMap()) }),
+            guide = GuideState.EMPTY, name = "", scene = 0, midiMap = emptyList(), liveTake = "", loopPart = false, scenes = scenes,
+            drums = DrumPattern(lanes = q.drums.lanes.map { DrumLane(sample = it.sample, pan = it.pan) }),
             acid = q.acid.copy(steps = emptyList(), length = 0, locked = emptySet()),
             synthNotes = com.pocketstudio.model.NoteClip(),
             tracks = q.tracks.map { it.copy(notes = com.pocketstudio.model.NoteClip()) },

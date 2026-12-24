@@ -399,6 +399,7 @@ fun LiveScreen(
     // through a rotation. Leaving the page lets go of what the lock kept (nothing stays on unseen):
     // the ViewModel does it as the page closes (RhythmViewModel.leaveLive), not a rotation.
     val fx = rememberSaveable(saver = LiveFxState.Saver) { LiveFxState() }
+    val keyboard = rememberSaveable(saver = LiveNotesState.Saver) { LiveNotesState() }
     var versionsOpen by rememberSaveable { mutableStateOf(false) }
     if (versionsOpen) {
         com.pocketstudio.app.record.SongVersionsSheet(
@@ -505,7 +506,7 @@ fun LiveScreen(
                         LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight(), take = gridTake)
                         if (panelOpen) {
                             LivePanel(
-                                ui, columns, actions, fx, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
+                                ui, columns, actions, fx, keyboard, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
                                 tab = tab, choose = choose, immersive = immersive, toggleFull = toggleFull, sideways = true,
                                 modifier = Modifier.width(sidePanel).fillMaxHeight(),
                             )
@@ -518,7 +519,7 @@ fun LiveScreen(
                         LiveGrid(ui, columns, actions, gridMarks, Modifier.weight(1f).fillMaxHeight(), take = gridTake)
                         if (panelOpen) {
                             LivePanel(
-                                ui, columns, actions, fx, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
+                                ui, columns, actions, fx, keyboard, pads, padsActions, sideBySide = false, fold = { panelOpen = false },
                                 tab = tab, choose = choose, immersive = immersive, toggleFull = toggleFull, sideways = true,
                                 modifier = Modifier.width(panelWidth).fillMaxHeight(),
                             )
@@ -560,7 +561,7 @@ fun LiveScreen(
                         Column(Modifier.fillMaxSize()) {
                             LiveGrid(ui, columns, actions, gridMarks, Modifier.fillMaxWidth().weight(1f), dense = true, topLine = showTop, cases = showCases, onTopLine = { topLine = it })
                             LivePanel(
-                                ui, columns, actions, fx, pads, padsActions, sideBySide = wide, fold = { panelOpen = false },
+                                ui, columns, actions, fx, keyboard, pads, padsActions, sideBySide = wide, fold = { panelOpen = false },
                                 tab = tab, choose = choose, immersive = immersive, toggleFull = toggleFull, sideways = false,
                                 modifier = Modifier.fillMaxWidth().height(panelHeight),
                             )
@@ -2054,6 +2055,7 @@ private fun LivePanel(
     columns: List<LiveColumn>,
     actions: LiveActions,
     fx: LiveFxState,
+    keyboard: LiveNotesState,
     pads: LivePadsUi?,
     padsActions: LivePadsActions,
     sideBySide: Boolean,
@@ -2080,8 +2082,16 @@ private fun LivePanel(
         } else {
             Spacer(Modifier.height(6.dp))
         }
+        // V1-234: a low panel with the effects' settings open: the tools take the tabs' line (« Régler », lit, and back
+        // close the settings), so that at least four settings are in view at once.
+        val settings = tight && shown == LivePanelTab.Effets && fx.settingsOpen
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Segmented(ui, liveTabs(sideBySide), shown, sideBySide, choose, Modifier.weight(1f))
+            if (settings) {
+                LiveFxSafety(ui, actions, fx, Modifier, iconsOnly = true)
+                Spacer(Modifier.weight(1f))
+            } else {
+                Segmented(ui, liveTabs(sideBySide), shown, sideBySide, choose, Modifier.weight(1f))
+            }
             if (tight) {
                 FullScreenButton(immersive, toggleFull)
                 FoldButton(sideways, fold)
@@ -2089,10 +2099,11 @@ private fun LivePanel(
         }
         if (!tight) {
             Row(
-                Modifier.fillMaxWidth().height(52.dp).padding(start = 12.dp, end = 6.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+                // AIL-50: little air between the buttons and the letters, so that the title is whole in every language.
+                Modifier.fillMaxWidth().height(52.dp).padding(start = 8.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                SectionTitle(if (shown == LivePanelTab.Effets) tr("L'effet") else tabLabel(shown, sideBySide), Modifier.weight(1f))
+                SectionTitle(if (shown == LivePanelTab.Effets) tr("L'effet") else tabLabel(shown, sideBySide), Modifier.weight(1f), close = true)
                 if (shown == LivePanelTab.Effets) LiveFxSafety(ui, actions, fx, Modifier, iconsOnly = true)
                 FullScreenButton(immersive, toggleFull)
                 FoldButton(sideways, fold)
@@ -2110,13 +2121,13 @@ private fun LivePanel(
                         if (pads != null) LivePadsCard(pads, padsActions)
                     }
                 }
-                shown == LivePanelTab.Notes -> LiveNotes(ui, actions, Modifier.fillMaxSize())
+                shown == LivePanelTab.Notes -> LiveNotes(ui, actions, Modifier.fillMaxSize(), keyboard)
                 sideBySide -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    LiveFx(ui, columns, actions, Modifier.weight(1f).fillMaxHeight(), fx, tools = tight)
+                    LiveFx(ui, columns, actions, Modifier.weight(1f).fillMaxHeight(), fx, tools = tight && !settings)
                     LiveAcid(ui, actions, Modifier.weight(1f).fillMaxHeight())
                 }
                 shown == LivePanelTab.Acide -> LiveAcid(ui, actions, Modifier.fillMaxSize())
-                else -> LiveFx(ui, columns, actions, Modifier.fillMaxSize(), fx, tools = tight)
+                else -> LiveFx(ui, columns, actions, Modifier.fillMaxSize(), fx, tools = tight && !settings)
             }
         }
     }

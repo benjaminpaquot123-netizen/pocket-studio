@@ -33,6 +33,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -68,6 +69,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.pocketstudio.model.AcidPattern
 import com.pocketstudio.app.sounds.SoundBrowser
@@ -157,29 +159,30 @@ fun AcidScreen(
             scope.launch { kotlinx.coroutines.delay(150); marksBring.bringIntoView() }
         }
     })
+    Column(modifier.fillMaxSize().testTag("acid")) {
+    // Lot C18T-48 (V1-092: « « Génère-moi un pattern » reste visible en entier à l'écran pendant que je règle la 303. »):
+    // over the page that scrolls, not in it. At the top: the tutorial's card stands at the bottom.
+    // At least 56 dp, taller when the words need two lines (a big interface size): never « pattern » cut.
+    // ▶ is the top bar's (one transport for the whole app): here, the generator alone.
+    Button(
+        onClick = generate,
+        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).spot("acid_generate", tr("Nouvelle ligne")).testTag("acid_generate"),
+        shape = RoundedCornerShape(10.dp),
+    ) {
+        Icon(Icons.Filled.AutoAwesome, contentDescription = null)
+        com.pocketstudio.ui.WholeWordsText(
+            if (simple) tr("Écris-moi une ligne") else tr("Génère-moi un pattern"), Modifier.padding(start = 8.dp),
+            style = MaterialTheme.typography.titleSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2,
+        )
+    }
     // On a tablet the line (generator and steps) on the left; the chosen step and the sound on the right.
-    com.pocketstudio.ui.AdaptivePanes(modifier.testTag("acid"), first = {
+    com.pocketstudio.ui.AdaptivePanes(Modifier.weight(1f), first = {
         AcidTitle(simple)
         NeonCard {
-            // At least 56 dp, taller when the words need two lines (a tablet pane, a big interface
-            // size): never « pattern » cut under the button. Both buttons keep the same height.
-            // ▶ is the top bar's (one transport for the whole app): here, the generator alone.
-            Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = generate,
-                    modifier = Modifier.pressScale().weight(1f).fillMaxHeight().heightIn(min = 56.dp).spot("acid_generate", tr("Nouvelle ligne")).testTag("acid_generate"),
-                    shape = RoundedCornerShape(10.dp),
-                ) {
-                    Icon(Icons.Filled.AutoAwesome, contentDescription = null)
-                    com.pocketstudio.ui.WholeWordsText(
-                        if (simple) tr("Écris-moi une ligne") else tr("Génère-moi un pattern"), Modifier.padding(start = 8.dp),
-                        style = MaterialTheme.typography.titleSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2,
-                    )
-                }
-            }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (simple) tr("Nombre de notes") else tr("Densité"), Modifier.weight(1f))
-                Text(com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()), style = MonoStyle, color = Neon.Cyan)
+                // Bold: the first line of its card now, on the lightest of its shade (4.37:1; AA asks 3:1 of bold words this size).
+                Text(com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()), style = MonoStyle.copy(fontWeight = FontWeight.Bold), color = Neon.Cyan)
             }
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
         }
@@ -190,6 +193,7 @@ fun AcidScreen(
         SoundCard(acid, actions, browser, recording, automated, focusKnob, onFocused, simple)
         effects?.let { com.pocketstudio.app.mixer.EffectsCard(it) }
     })
+    }
 }
 
 @Composable
@@ -287,7 +291,14 @@ private fun StepGrid(
                     AcidStepCell(
                         acid, i, english, selected = i == selected, playing = i == playStep,
                         hint = hint,
-                        modifier = Modifier.weight(1f).clickable {
+                        modifier = Modifier.weight(1f).combinedClickable(
+                            // Lot C18T-48 (V1-026): the visit's « Appui long sur un pas : plus fort ou plus doux », its note kept.
+                            onLongClickLabel = if (simple) tr("Plus fort") else tr("Accent"),
+                            onLongClick = {
+                                actions.selectStep(i)
+                                actions.editStep(::accentSwitched)
+                            },
+                        ) {
                             actions.selectStep(i)
                             acidCellTap(acid.steps[i], hint)?.let { now -> actions.editStep { now } }
                         }.testTag("acid_step_$i"),
@@ -296,8 +307,8 @@ private fun StepGrid(
             }
         }
         Text(
-            if (simple) tr("Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.")
-            else tr("Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur."),
+            (if (simple) tr("Touche une case pour la changer. Couleur pleine = plus fort, ⌒ = la note glisse vers la suivante, – = silence.")
+            else tr("Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur.")) + " " + tr("Appui long : plus fort ou plus doux."),
             style = MaterialTheme.typography.bodySmall,
             color = Neon.TextSecondary,
         )
@@ -316,6 +327,15 @@ internal fun acidCellTap(step: AcidStep, hint: AcidStep?): AcidStep? = when {
     !step.gate -> step.copy(gate = true)
     else -> step.copy(note = if (step.note >= 12) 0 else step.note + 1)
 }
+
+/**
+ * Lot C18T-48: the accent switched, by a long press or its chip. Put on a silent step it makes it play; taken off, a
+ * silent step stays silent (C18-notes-10: « enlever l'accent ou le slide d'un pas muet le laisse muet. »).
+ */
+internal fun accentSwitched(step: AcidStep): AcidStep = step.copy(accent = !step.accent, gate = step.gate || !step.accent)
+
+/** The slide switched, as [accentSwitched]. */
+internal fun slideSwitched(step: AcidStep): AcidStep = step.copy(slide = !step.slide, gate = step.gate || !step.slide)
 
 /**
  * One step of the 303 line, as the Acide tab and the assistant draw it: its note's name (– for a
@@ -353,16 +373,23 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
             .then(modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            if (todo != null && !s.gate) Text(
+        // Lot C18T-48 (V1-134: « Dans la grille Acid 303, chaque texte tient dans sa case, sur une seule ligne. »): each
+        // text on one line, smaller when its share of the cell is short (« ↑↑⌒🔒 » took two lines, big letters left the cell).
+        Column(Modifier.padding(horizontal = 1.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            val line = MaterialTheme.typography.bodyMedium.copy(letterSpacing = 0.sp, lineHeight = 1.2.em, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            @Composable
+            fun CellText(text: String, size: androidx.compose.ui.unit.TextUnit, color: androidx.compose.ui.graphics.Color, m: Modifier = Modifier, weight: FontWeight? = null) =
+                androidx.compose.foundation.text.BasicText(
+                    text, m.weight(1f, fill = false), style = line.copy(color = color, fontSize = size, fontWeight = weight), maxLines = 1, softWrap = false,
+                    autoSize = com.pocketstudio.ui.WholeWordsAutoSize(5.sp, size),
+                )
+            if (todo != null && !s.gate) CellText(
                 noteName(acid.root + todo.note, english) + (if (todo.accent) "!" else "") + (if (todo.slide) "⌒" else "") +
                     (if (todo.octave > 0) "↑".repeat(todo.octave) else if (todo.octave < 0) "↓" else ""),
-                fontSize = 11.sp, color = Neon.Amber, modifier = Modifier.testTag("tuto_acid_hint"),
-            ) else Text(
+                11.sp, Neon.Amber, Modifier.testTag("tuto_acid_hint"),
+            ) else CellText(
                 if (s.gate) noteName(acid.root + s.note, english) else "–",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = if (s.gate && s.accent) Neon.Background else Neon.TextPrimary,
+                12.sp, if (s.gate && s.accent) Neon.Background else Neon.TextPrimary, weight = FontWeight.Bold,
             )
             val marks = buildString {
                 if (s.gate && s.octave > 0) append("↑".repeat(s.octave))
@@ -370,9 +397,7 @@ fun AcidStepCell(acid: AcidPattern, index: Int, english: Boolean, modifier: Modi
                 if (s.gate && s.slide) append("⌒")
                 if (index in acid.locked) append("🔒")
             }
-            if (marks.isNotEmpty()) {
-                Text(marks, fontSize = 11.sp, color = if (s.gate && s.accent) Neon.Background else Neon.TextSecondary)
-            }
+            if (marks.isNotEmpty()) CellText(marks, 11.sp, if (s.gate && s.accent) Neon.Background else Neon.TextSecondary)
         }
     }
 }
@@ -406,24 +431,25 @@ private fun StepEditor(acid: AcidPattern, index: Int, actions: AcidActions, engl
         )
         Row(marksModifier.testTag("acid_step_marks"), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = s.gate, onClick = { actions.editStep { it.copy(gate = !it.gate) } }, label = { Text(tr("Note")) }, colors = chipColors)
-            FilterChip(selected = s.accent, onClick = { actions.editStep { it.copy(accent = !it.accent, gate = true) } }, label = { Text(if (simple) tr("Plus fort") else tr("Accent")) }, colors = chipColors)
-            FilterChip(selected = s.slide, onClick = { actions.editStep { it.copy(slide = !it.slide, gate = true) } }, label = { Text(if (simple) tr("Glisse") else tr("Slide")) }, colors = chipColors)
+            FilterChip(selected = s.accent, onClick = { actions.editStep(::accentSwitched) }, label = { Text(if (simple) tr("Plus fort") else tr("Accent")) }, colors = chipColors)
+            FilterChip(selected = s.slide, onClick = { actions.editStep(::slideSwitched) }, label = { Text(if (simple) tr("Glisse") else tr("Slide")) }, colors = chipColors)
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(if (simple) tr("Octave") else tr("Octave (Down ↓ / Up ↑)"), Modifier.weight(1f))
-            IconButton(onClick = { actions.editStep { it.copy(octave = (it.octave - 1).coerceAtLeast(-1), gate = true) } }) {
+            // Lot C18T-48 (C18-notes-09 and 11): at its end, a button that would do nothing is grey.
+            IconButton(enabled = s.octave > AcidStep.OCTAVES.first, onClick = { actions.editStep { it.copy(octave = (it.octave - 1).coerceIn(AcidStep.OCTAVES), gate = true) } }) {
                 Icon(Icons.Filled.Remove, contentDescription = tr("Octave plus bas"))
             }
             Text(if (s.octave > 0) "+${s.octave}" else "${s.octave}", style = MonoStyle, color = Neon.Cyan)
-            IconButton(onClick = { actions.editStep { it.copy(octave = (it.octave + 1).coerceAtMost(2), gate = true) } }) {
+            IconButton(enabled = s.octave < AcidStep.OCTAVES.last, onClick = { actions.editStep { it.copy(octave = (it.octave + 1).coerceIn(AcidStep.OCTAVES), gate = true) } }) {
                 Icon(Icons.Filled.Add, contentDescription = tr("Octave plus haut"))
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(tr("Note de base"), Modifier.weight(1f))
-            IconButton(onClick = { actions.shiftRoot(-1) }) { Icon(Icons.Filled.Remove, contentDescription = tr("Base plus grave")) }
+            IconButton(enabled = acid.root > AcidPattern.ROOTS.first, onClick = { actions.shiftRoot(-1) }) { Icon(Icons.Filled.Remove, contentDescription = tr("Base plus grave")) }
             Text(noteName(acid.root, english), Modifier.testTag("acid_root"), style = MonoStyle, color = Neon.Cyan)
-            IconButton(onClick = { actions.shiftRoot(1) }) { Icon(Icons.Filled.Add, contentDescription = tr("Base plus aiguë")) }
+            IconButton(enabled = acid.root < AcidPattern.ROOTS.last, onClick = { actions.shiftRoot(1) }) { Icon(Icons.Filled.Add, contentDescription = tr("Base plus aiguë")) }
         }
     }
 }
@@ -462,7 +488,8 @@ private fun SoundCard(
                 )
             }
         }
-        browser?.let { SoundBrowser(it) }
+        // C18T-75 (C18-rythme-381): a knob turned is no ready-made sound any more: the list keeps its folder, the knobs their place.
+        browser?.let { SoundBrowser(com.pocketstudio.app.synth.steadyFamily(it)) }
         // The knobs' moves recorded into automation lanes (the Mixer's Automation card shows them): the full mode's.
         if (!simple) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(

@@ -59,12 +59,20 @@ class PlayedMemory(val capacity: Int = 2048) {
     val lastAt: Double get() = if (isEmptyNow) Double.NaN else start[slot(count - 1)]
 
     /** Forgets the [keys], the [pads], or both; the others stay, in their order. */
-    fun clear(keys: Boolean = true, pads: Boolean = true) {
+    fun clear(keys: Boolean = true, pads: Boolean = true) = drop { k -> if (kind[k] == NOTE) keys else pads }
+
+    /** Forgets the notes of instrument track [id] (deleted: its number may come back on a new one). True when other notes are left. */
+    fun forgetTrack(id: Int): Boolean {
+        drop { k -> kind[k] == NOTE && track[k] == id }
+        return (0 until count).any { kind[slot(it)] == NOTE }
+    }
+
+    private inline fun drop(gone: (Int) -> Boolean) {
         val first = slot(0)
         var left = 0
         for (i in 0 until count) {
             val k = (first + i) % capacity
-            if (if (kind[k] == NOTE) keys else pads) continue
+            if (gone(k)) continue
             val to = (first + left++) % capacity
             if (to == k) continue
             kind[to] = kind[k]
@@ -122,7 +130,8 @@ class PlayedMemory(val capacity: Int = 2048) {
      * What was played over the last [bars] bars of [stepsPerBar] up to the last event, on the clock it was played on:
      * [firstBar] is the bar (of that clock) the capture starts on, [bars] how many it covers, from
      * the bar of its first event to the bar of its last. On the wall clock (stopped) the bars are
-     * the player's own: the first note starts the first bar. Keys still held end at [now].
+     * the player's own: the first note starts the first bar. Played over more than [bars] bars, the
+     * oldest notes leave, never the last ones. Keys still held end at [now].
      */
     data class Capture(val notes: List<KeptNote>, val hits: List<KeptHit>, val firstBar: Int, val bars: Int, val playing: Boolean) {
         val isEmpty: Boolean get() = notes.isEmpty() && hits.isEmpty()
@@ -138,8 +147,10 @@ class PlayedMemory(val capacity: Int = 2048) {
         val clock = epochOf[lastOne]
         val onMusic = playingOf[lastOne]
         val last = start[lastOne]
-        val from = last - bars * bar
-        fun taken(k: Int) = epochOf[k] == clock && start[k] in from..last && wanted(k)
+        // On the transport: the bar of the last event and the ones before it, up to [bars] in all.
+        val firstLine = (floor(last / bar) - (bars - 1)) * bar
+        fun recent(at: Double) = at <= last && if (onMusic) at >= firstLine - EARLY_STEPS else at > last - bars * bar
+        fun taken(k: Int) = epochOf[k] == clock && recent(start[k]) && wanted(k)
         var first = last
         for (i in 0 until count) {
             val k = slot(i)
@@ -207,17 +218,18 @@ fun NoteClip.withCaptured(capture: PlayedMemory.Capture, id: Int, stepsPerBar: I
     return withSteps(steps).let { it.copy(notes = it.notes + added) }.sanitized()
 }
 
-/** The pads of [capture] written into [drums] on the nearest sixteenth (a hit already there stays). Null when none. */
+/**
+ * The pads of [capture] written into the drums on the nearest sixteenth, each in the loop its pad plays
+ * (its own when it has one). A hit already there stays, and a triplet covering the place. Null when none.
+ */
 fun DrumPattern.withCaptured(capture: PlayedMemory.Capture, stepsPerBar: Int): DrumPattern? {
     if (capture.hits.isEmpty()) return null
-    val bar = stepsPerBar.coerceAtLeast(1)
-    val loopBars = (steps / bar).coerceAtLeast(1)
-    val shift = if (capture.playing) Math.floorMod(capture.firstBar, loopBars) * bar else 0
+    val shift = if (capture.playing) capture.firstBar * stepsPerBar.coerceAtLeast(1) else 0
     var out = this
     capture.hits.forEach { h ->
         val lane = out.lanes.getOrNull(h.lane) ?: return@forEach
-        val step = Math.floorMod((h.at + shift).roundToInt(), steps.coerceAtLeast(1))
-        if (lane.hits[step] == null) {
+        val step = Math.floorMod((h.at + shift).roundToInt(), lane.loopSteps(steps).coerceAtLeast(1))
+        if (lane.hits[step] == null && lane.covering(step) == null) {
             out = out.copy(lanes = out.lanes.toMutableList().also { it[h.lane] = lane.copy(hits = lane.hits + (step to Hit(h.velocity))) })
         }
     }

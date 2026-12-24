@@ -6,17 +6,17 @@
 ## 1. Pour Benjamin, en une demi-page
 
 - **Ce qui est entré dans l'appli** : le paquet 50, soit 58 lots de réparations d'un coup. Sa vérification complète est verte (CI 1244, puis CI 1245 sur l'intégration). C'est du solide côté machines.
-- **Ce qui est fini mais attend encore à la porte** : 45 branches de travail (41 lots de réparation, 4 du tour 18 comptés dedans, plus 2 branches techniques). Dedans, la quasi-totalité des fautes **grosses** tentées : elles sont réparées sur le papier, mais **pas encore dans l'appli**.
+- **Ce qui est fini mais attend encore à la porte** : 45 branches de travail (43 lots de réparation, dont 4 du tour 18, plus 2 branches techniques). Dedans, la quasi-totalité des fautes **grosses** tentées : elles sont réparées sur le papier, mais **pas encore dans l'appli**.
 - **Ce qui n'est pas commencé** : 11 lots des fiches C18T et 14 lots du tour 18, soit environ 230 fautes **moyennes**, plus une quarantaine de restes dans les lots finis (comptes incertains, détail en § 3). Les **petites** (environ 500) ne se réparent pas, selon ta consigne.
 - **Ce qui n'est pas vert, sans fard** : personne n'a encore **constaté** une réparation (ni testeur, ni toi sur le téléphone) ; 859 images de contrôle sont périmées et personne ne les a regardées ; le « juge » du chantier garde 121 écarts en dette ; la vérification de nuit est rouge (l'appli a gelé au démarrage sur le téléphone simulé, cause pas tranchée) et aucune nuit n'a tourné sur le code du paquet 50.
-- **Où on reprend** : à ton « continue », on fait d'abord entrer le grand découpage du fichier central (il est fini, il attend), parce que tout le reste s'appuie dessus ; puis on ouvre les équipes quatre par quatre sur les seules fautes grosses et moyennes. Le goulot connu : un seul gros fichier d'écran (`AppRoot.kt`) que 13 lots veulent toucher l'un après l'autre.
+- **Où on reprend** : à ton « continue », on fait d'abord entrer le grand découpage du fichier central (il est fini, il attend), parce que tout le reste s'appuie dessus ; puis on ouvre les équipes quatre par quatre sur les seules fautes grosses et moyennes. Le goulot connu : un seul gros fichier d'écran (`AppRoot.kt`) que 12 lots veulent toucher l'un après l'autre.
 - **Ce que toi seul peux faire** : rien avant la reprise. Ensuite, tester sur ton téléphone quand une version te sera proposée, sur ton « go ».
 
 ## 2. Où on en est
 
 ### Repères [V]
 - Intégration : branche `ccr-80af1a1b-mn0wec`, tête `0d761abebcf97547aff9275359dad2c83d65f0c7` (trois commits de notes au-dessus du paquet). `main` : `608b7f7a132382ccc93fa5685d1d1a89317fa8d2`.
-- Paquet 50 : `eq/paquet-50` `c2c13c9a770b7ee4cc7481926da5dddbca3e2e0c`, ancêtre de l'intégration. CI 1244 (run 51654538706) verte ; CI 1245 sur l'intégration, même sha, verte ; CI 1243 rouge (d9a67056cc, réparée depuis).
+- Paquet 50 : `eq/paquet-50` `c2c13c9a770b7ee4cc7481926da5dddbca3e2e0c`, ancêtre de l'intégration. CI 1244 (run 51654538706) verte ; CI 1245 sur l'intégration, même sha, verte ; CI 1243 rouge (sur d9a67056cc, réparée depuis). CI 1240 annulée, 1241 et 1242 vertes.
 - Issues GitHub ouvertes : 0.
 - Le découpage de `RhythmViewModel.kt` **n'est pas entré** : sur l'intégration le fichier fait 13 989 lignes et il n'y a aucun `Rvm*.kt` ; sur `eq/c18t-rvm` il fait 3 531 lignes à côté de 151 fichiers `rhythm/Rvm*.kt`.
 - `ui/AppRoot.kt` : 6 228 lignes sur l'intégration.
@@ -74,7 +74,7 @@ Autres branches hors intégration, hors compte [V pour les sha, N pour le sens] 
 
 ### Grosses : aucune sans tentative [N], aucune constatée
 - **Tentées et entrées avec le paquet 50** : S20 (lot 21), C18-rythme-139 (lot 70), V1-001 à 003 (commit 2a62c4572, présent dans l'intégration [V]).
-- **Tentées, pas encore dans l'appli** (au moins 18, compte incertain) : C18-rythme-224 (79) · C18-live-123 (23) · S10 (87) · trois graves du tuto Acid house et V1-256 (N11) · V2-001, 002, 003 (N12) · « Recaler » et `punch` (74 ; l'étirement natif n'est pas prouvé) · C18-rythme-220 et 465 (81) · trois graves du lot 78 · C18-remix-141 (28A) · C18-rythme-355 (82).
+- **Tentées, pas encore dans l'appli** (19 à mon compte, incertain) : C18-rythme-224 (79) · C18-live-123 (23) · S10 (87) · trois graves du tuto Acid house et V1-256 (N11) · V2-001, 002, 003 (N12) · « Recaler » et `punch` (74 ; l'étirement natif n'est pas prouvé) · C18-rythme-220 et 465 (81) · trois graves du lot 78 · C18-remix-141 (28A) · C18-rythme-355 (82).
 - Incertain : le compteur donné à Benjamin à 11:16Z disait « 1 grosse pas commencée » ; les notes ne disent ni laquelle ni quand elle a été prise.
 
 ### Moyennes, par lot (comptes des fiches [V sur les fiches], moitiés B incertaines)
@@ -90,7 +90,7 @@ Autres branches hors intégration, hors compte [V pour les sha, N pour le sens] 
 | 86 | courbes, effets, fin du morceau | 12 | 37, 85 |
 | 88 | découper, poser un fichier, 3 et 5 temps | 12 | 87 |
 | 89 | sons gardés et versions | 8 | **88** |
-| 91B | clips du Live, part du grand fichier | ≈ 8 [N] ; 10 à 11 à ma lecture | 90 |
+| 91B | clips du Live, part du grand fichier | ≈ 8 [N] ; 10 à ma lecture de la fiche | 90 |
 
 Total C18T en attente : environ 110 à 115 (incertain à cause des trois moitiés).
 
@@ -111,7 +111,7 @@ Environ 80 dans les fiches C18 [N] et 415 des testeurs du tour 18 (`DETAILS.md` 
 4. **Captures** : 859 périmées sur le paquet 50 (748 différentes, 111 sans référence), jamais regardées ; 274 captures de Pad Live sautées ; `real_instruments.png` [N].
 5. **Juge du chantier** : 121 écarts neufs en dette (74 « vert sans rouge », 47 « rouge sans vert ») [N]. Le passe-droit daté qui les couvre **expire le 2026-12-25 à 23:59** [V, `EN-COURS.md`] : à la reprise, le morceau « traces » sera rouge tant que la dette n'est pas payée ou qu'une ligne neuve n'est pas datée.
 6. **Nuit rouge** : passage 47 sur le code d'avant le paquet 50 : gel de l'écran principal 10 s après un démarrage à froid, téléphone simulé très chargé ; surcharge ou vrai défaut, pas tranché. **Aucune nuit n'a tourné sur le code du paquet 50** [V].
-7. **Tests instables** : douze nommés dans les notes, six absents d'`INSTABLES.md` (§ 2) ; l'artefact des relances de la CI 1236 n'a pas été lu ; les « filtres » du paquet 50 n'ont été verts qu'au deuxième passage (1 rouge sur 4 118 au premier) [N].
+7. **Tests instables** : onze nommés dans les notes, six absents d'`INSTABLES.md` (§ 2) ; l'artefact des relances de la CI 1236 n'a pas été lu ; les « filtres » du paquet 50 n'ont été verts qu'au deuxième passage (1 rouge sur 4 118 au premier) [N].
 8. **Bases et lots finis pas verts** [N] : `base2` (CountWordsTest ×2, C18t04LiveKeysTest, C18t25PartSheetTest, I18nCatalogTest) ; 52 (I18nCatalogTest, 17 clés) ; T18-01 (7 rouges hérités non rejoués) ; le découpage (515 classes non rejouées après son dernier commit ; version optimisée et téléphone non vérifiés) ; T18-10 (pré-vol recalé : siège de contrôle du tuto manquant) ; 35 (mention du self-test introuvable) ; 47B (garde et self-test non rejoués après son dernier mot) ; garde « langues » rouge sur plusieurs lots.
 9. **Entrés avec un pré-vol recalé par leurs bases** [N] : C18T-04, 06, 09, 18, 80. Aussi `RepRestesCWordsTest.noFrenchWordIsDead`, `Coquille5BackFromNotesTest`, 23 tests sautés des filtres jamais examinés.
 10. **Un défaut revient** : la protection de C18-parcours-04 (lot 24) fait revenir C18-remix-89 ; 24 ne doit pas entrer avant sa réparation (`RemixScreen.kt`, `songInUse`, lot 49) [N].
@@ -153,7 +153,7 @@ Ces quatre n'ont aucun fichier commun, à une condition : que la fiche récrite 
 ### La suite, chaque lot empilé sur les têtes finies qu'il attend
 - **91B** après 28B et 88 ; il ouvre le relais T18-04, 06, 07, 08, 09, 12.
 - **89** après 88 ; **49** après 41 et 88, sur la tête de 24 portée (il répare d'abord C18-remix-89), puis T18-03.
-- **83** après 41 et 89 (il lui faut 82, à fusionner) ; **84** après 83 et 28B ; **54** après 41, 83, 88 ; **57B** en dernier des C18T.
+- **83** après 41 et 89 (il lui faut 82, à fusionner) ; **84** après 83 et 28B ; **54** après 41, 49, 83, 88 ; **57B** en dernier des C18T.
 - File `AppRoot.kt` : 88, 89, 49, 83, 54, puis T18-11, 14, 17, 16, 18, 13, 15.
 - **Lot technique recommandé** : découper `AppRoot.kt` comme on a découpé le grand fichier (deux heures pour celui-là [N]), dès qu'une tête contient 24 et 76b (seuls finis non entrés, hors têtes découpées, qui y ont des commits propres [V]). Faisabilité à faire dire par l'équipe dans sa première demi-heure ; sinon la file reste.
 - Arrêt : quand tout est entré, prévenir Benjamin ; une version de test seulement sur son « go ».

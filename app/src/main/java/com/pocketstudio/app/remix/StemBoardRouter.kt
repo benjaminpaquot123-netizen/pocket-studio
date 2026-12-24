@@ -458,10 +458,13 @@ class StemBoardRouter(
      */
     var liveTarget: Int? = null
 
-    /** Lot REMIX-3 (SONS-08): the pieces put on a live pad, with their pad and the file of the sound it was given. */
-    private val onLivePads = HashMap<StemSelection, Pair<Int, String>>()
+    /**
+     * Lot REMIX-3 (SONS-08): each live pad a piece was put on, with the piece and the file of the sound it was given
+     * (C18-remix-172: every pad of a piece, the one before is still known when the project's undo takes the last back).
+     */
+    private val onLivePads = HashMap<Int, Pair<StemSelection, String>>()
 
-    /** As [onLivePads], for the drums' pads. */
+    /** The drums' pads: the pieces put there, with their pad and the file of the sound it was given. */
     private val onDrumPads = HashMap<StemSelection, Pair<Int, String>>()
 
     private fun putOnDrums(sel: StemSelection, lane: Int) {
@@ -473,21 +476,27 @@ class StemBoardRouter(
     /** C18-remix-21, C18-remix-63: a pad still holds the sound made of [sel], whatever its fades. */
     internal fun isOnPad(sel: StemSelection): Boolean {
         val p = host.project()
-        fun same(o: StemSelection) = o.setId == sel.setId && o.stem == sel.stem && o.startFrame == sel.startFrame && o.endFrame == sel.endFrame
-        return onLivePads.any { (o, at) -> same(o) && at.second.isNotEmpty() && p.live.at(at.first)?.file == at.second } ||
-            onDrumPads.any { (o, at) -> same(o) && p.drums.lanes.getOrNull(at.first)?.sample?.file == at.second }
+        return onLivePads.any { (pad, put) -> sameBounds(put.first, sel) && put.second.isNotEmpty() && p.live.at(pad)?.file == put.second } ||
+            onDrumPads.any { (o, at) -> sameBounds(o, sel) && p.drums.lanes.getOrNull(at.first)?.sample?.file == at.second }
     }
 
-    /** The live pad [sel] already sits on (C18-remix-20: still holding that very sound) and its name, or null. */
+    private fun sameBounds(a: StemSelection, b: StemSelection) =
+        a.setId == b.setId && a.stem == b.stem && a.startFrame == b.startFrame && a.endFrame == b.endFrame
+
+    /**
+     * The live pad [sel] already sits on (C18-remix-20: still holding that very sound) and its name, or null. What the
+     * shelf kept of the piece's pads counts too (C18-remix-172: the app started again), but not a sound known here to
+     * have been put with other fades.
+     */
     private fun alreadyOnLivePad(sel: StemSelection, p: Project): Pair<Int, String>? {
-        val (pad, file) = onLivePads[sel] ?: return null
-        return p.live.at(pad)?.takeIf { it.file == file }?.let { pad to it.name }
+        val kept = pieceOf(sel)?.padFiles.orEmpty().filter { (pad, file) -> file.isNotEmpty() && onLivePads[pad]?.let { it.second == file && it.first != sel } != true }
+        val known = kept + onLivePads.filterValues { it.first == sel }.mapValues { it.value.second }
+        return known.keys.sorted().firstNotNullOfOrNull { pad -> p.live.at(pad)?.takeIf { it.file == known[pad] }?.let { pad to it.name } }
     }
 
     /** [sel] has just been put on live pad [pad]: any other piece known there no longer is. */
     private fun putOn(sel: StemSelection, pad: Int) {
-        onLivePads.values.removeAll { it.first == pad }
-        onLivePads[sel] = pad to host.project().live.at(pad)?.file.orEmpty()
+        onLivePads[pad] = sel to host.project().live.at(pad)?.file.orEmpty()
     }
 
     /** AIL-20: a live pad as its own screen calls it: « 5 » on page A, « B2 » on the pages after it. */
@@ -532,7 +541,7 @@ class StemBoardRouter(
         val clip = p.live.at(pad) ?: return false
         val piece = pieceOf(sel)
         if (piece != null && replaced[clip.file] == piece.id) return true
-        val file = piece?.padFiles?.get(pad) ?: onLivePads[sel]?.takeIf { it.first == pad }?.second
+        val file = piece?.padFiles?.get(pad) ?: onLivePads[pad]?.takeIf { it.first == sel }?.second
         if (!file.isNullOrEmpty()) return clip.file == file
         val name = piece?.name?.takeIf { it.isNotBlank() } ?: StemRouting.stemFrench(sel.stem)
         return clip.name == name || Regex("^${Regex.escape(name)} \\d{1,4}$").matches(clip.name)
@@ -615,7 +624,7 @@ class StemBoardRouter(
         val use: com.pocketstudio.model.PieceUse,
         val step: Any?,
         val uses: List<com.pocketstudio.model.PieceUse>,
-        val onLivePads: Map<StemSelection, Pair<Int, String>>,
+        val onLivePads: Map<Int, Pair<StemSelection, String>>,
     )
 
     /**
@@ -634,7 +643,7 @@ class StemBoardRouter(
     }
 
     /** [sel] is at [landing]: its piece's badge says so (W9), the banner too (W8). */
-    private fun landed(sel: StemSelection, landing: Landing, known: Map<StemSelection, Pair<Int, String>> = HashMap(onLivePads)) {
+    private fun landed(sel: StemSelection, landing: Landing, known: Map<Int, Pair<StemSelection, String>> = HashMap(onLivePads)) {
         val use = when (landing.kind) {
             Landing.Kind.PAD -> padUse(landing.pad)
             Landing.Kind.TRACK -> com.pocketstudio.model.PieceUse(com.pocketstudio.model.PieceUse.TRACK, part = landing.part)

@@ -126,4 +126,14 @@ class C18t42AnnulerTest {
         again.send(sel, StemDestination.Pad())
         assertEquals("pads taken", 1, again.livePads().count { it != null })
     }
+
+    @Test
+    fun aPadOfBeforeTheRestartSurvivesTheProjectsOwnUndo() {
+        router.send(sel, StemDestination.Pad())
+        val again = StemBoardRouter(scope, host, WorkshopTestKit.Edits(), WorkshopTestKit.Player())
+        again.send(sel, StemDestination.LivePad(4))
+        host.takeBack(host.lastStep())
+        again.send(sel, StemDestination.Pad())
+        assertEquals("pads taken", 1, again.livePads().count { it != null })
+    }
 }

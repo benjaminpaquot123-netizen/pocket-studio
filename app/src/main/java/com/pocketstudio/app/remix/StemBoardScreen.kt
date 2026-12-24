@@ -68,6 +68,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.ui.input.pointer.PointerEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
@@ -179,11 +181,13 @@ fun StemBoard(
     val grid = remember(ui.bpm, ui.firstBeat) { BeatGrid.of(ui.bpm, ui.firstBeat, BOARD_RATE) }
     // What plays and what the actions said: read while drawing (the play head) or in the bar only.
     val work = actions.state.collectAsState()
+    val fingers = remember { BoardFingers() }
     // C18-remix-70: « Arrêter » is the chosen stretch's; that one gone or moved, what plays has no stop left: it stops.
     LaunchedEffect(ui.setId, actions, state) {
-        snapshotFlow { state.selection(ui.setId) }.collect { sel ->
+        // Looked at once no finger is on the curves: a pinch gives the stretch back as it was, still playing.
+        snapshotFlow { if (fingers.down) null else state.selection(ui.setId) to true }.collect { now ->
             val on = work.value.playing
-            if (on != null && !on.sameStretch(sel)) actions.stop()
+            if (now != null && on != null && !on.sameStretch(now.first)) actions.stop()
         }
     }
     PadPickHost(work.value, actions)
@@ -196,14 +200,15 @@ fun StemBoard(
             val board: @Composable (Modifier) -> Unit = { m ->
                 NeonCard(m) {
                     LeftToRight {
-                        Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            BoardRuler(state, grid, work, Modifier.fillMaxWidth().height(28.dp))
+                        Column(Modifier.fillMaxWidth().weight(1f).boardPinch(state, fingers), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            BoardRuler(state, fingers, grid, work, Modifier.fillMaxWidth().height(28.dp))
                             Demucs.STEMS.forEachIndexed { i, stem ->
                                 BoardTrack(
                                     stem = i,
                                     label = StemStore.label(stem),
                                     color = stemColor(stem),
                                     state = state,
+                                    fingers = fingers,
                                     levels = levels,
                                     grid = grid,
                                     work = work,
@@ -359,6 +364,7 @@ private fun BoardHeader(ui: StemBoardUi, state: StemBoardView, grid: BeatGrid?, 
 @Composable
 private fun BoardRuler(
     state: StemBoardView,
+    fingers: BoardFingers,
     grid: BeatGrid?,
     work: State<StemBoardState>,
     modifier: Modifier,
@@ -374,7 +380,7 @@ private fun BoardRuler(
         modifier
             .testTag("board_ruler")
             .onSizeChanged { state.layout(it.width.toFloat()) }
-            .boardGestures(state, stem = -1, snap = { null }, onLongPress = { haptic.performHapticFeedback(HapticFeedbackType.LongPress) })
+            .boardGestures(state, fingers, stem = -1, snap = { null }, onLongPress = { haptic.performHapticFeedback(HapticFeedbackType.LongPress) })
             .drawWithCache {
                 // One measured label per bar (or second), made the first time it shows: none per frame.
                 val count = if (grid != null) (state.frames / grid.bar).toInt() + 2 else (state.frames / BOARD_RATE).toInt() + 2
@@ -478,6 +484,7 @@ private fun BoardTrack(
     label: String,
     color: Color,
     state: StemBoardView,
+    fingers: BoardFingers,
     levels: BoardPeaks,
     grid: BeatGrid?,
     work: State<StemBoardState>,
@@ -499,7 +506,7 @@ private fun BoardTrack(
                 .clip(RoundedCornerShape(10.dp))
                 .testTag("board_track_$stem")
                 .boardGestures(
-                    state, stem,
+                    state, fingers, stem,
                     snap = { grid.takeIf { state.magnet } },
                     onLongPress = { haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
                 )
@@ -619,15 +626,55 @@ private fun BoardTrack(
 /** What the finger is doing, decided from its first moves. */
 private enum class Gesture { Tap, Slide, Page, TwoFingers, LongPress }
 
+/** The fingers on the board as a whole: each curve only sees its own. */
+private class BoardFingers {
+    /** At least one is there. */
+    var down by mutableStateOf(false)
+
+    /** Two came: until every one lifts it is a pinch, and [boardPinch]'s alone. */
+    var pinch = false
+}
+
+/**
+ * Two fingers anywhere on the ruler and the curves, on the same one or not: pinch to zoom, move to scroll. Seen before
+ * the curves see them; what the first finger had begun to choose goes back as it was (C18-remix-164).
+ */
+private fun Modifier.boardPinch(state: StemBoardView, fingers: BoardFingers): Modifier =
+    pointerInput(state, fingers) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            fingers.pinch = false
+            fingers.down = true
+            try {
+                val stem = state.selStem
+                val from = state.selStart
+                val to = state.selEnd
+                while (true) {
+                    val e = awaitPointerEvent(PointerEventPass.Initial)
+                    if (!fingers.pinch && e.changes.count { it.pressed } > 1) {
+                        fingers.pinch = true
+                        if (stem >= 0) state.select(stem, from, to) else state.clearSelection()
+                    }
+                    if (e.changes.none { it.pressed }) break
+                    if (fingers.pinch) transform(state, e)
+                }
+            } finally {
+                fingers.down = false
+            }
+        }
+    }
+
 /**
  * The board's gestures. On a curve ([stem] >= 0): sliding chooses a stretch (or moves the handle
  * under the finger), a touch clears it, a long press then a slide scrolls; sliding up or down is
- * the page's, that scrolls (C18-remix-163). On the ruler ([stem] -1): sliding scrolls. Two fingers anywhere: pinch to zoom, move to scroll.
+ * the page's, that scrolls (C18-remix-163). On the ruler ([stem] -1): sliding scrolls. Two fingers: [boardPinch].
  */
-private fun Modifier.boardGestures(state: StemBoardView, stem: Int, snap: () -> BeatGrid?, onLongPress: () -> Unit): Modifier =
-    pointerInput(state, stem) {
+private fun Modifier.boardGestures(state: StemBoardView, fingers: BoardFingers, stem: Int, snap: () -> BeatGrid?, onLongPress: () -> Unit): Modifier =
+    pointerInput(state, fingers, stem) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
+            // The second finger, on another curve: no gesture of its own.
+            if (fingers.pinch) return@awaitEachGesture
             val slop = viewConfiguration.touchSlop
             val edge = if (stem >= 0) state.edgeAt(stem, down.position.x, 24.dp.toPx()) else 0
             var lastX = down.position.x
@@ -638,7 +685,7 @@ private fun Modifier.boardGestures(state: StemBoardView, stem: Int, snap: () -> 
                     val c = e.changes.firstOrNull { it.id == down.id }
                     if (c != null) lastX = c.position.x
                     g = when {
-                        e.changes.count { it.pressed } > 1 -> Gesture.TwoFingers
+                        fingers.pinch -> Gesture.TwoFingers
                         c == null || !c.pressed -> Gesture.Tap
                         (c.position - down.position).getDistance() > slop -> {
                             val moved = c.position - down.position
@@ -651,39 +698,27 @@ private fun Modifier.boardGestures(state: StemBoardView, stem: Int, snap: () -> 
                 g
             } ?: Gesture.LongPress
             when {
-                gesture == Gesture.TwoFingers -> transform(state)
-                gesture == Gesture.Page -> Unit
+                gesture == Gesture.TwoFingers || gesture == Gesture.Page -> Unit
                 gesture == Gesture.Tap -> if (stem >= 0 && edge == 0) state.clearSelection()
                 stem < 0 || (gesture == Gesture.LongPress && edge == 0) -> {
                     if (gesture == Gesture.LongPress) onLongPress()
-                    pan(state, down.id)
+                    pan(state, fingers, down.id)
                 }
                 edge != 0 -> {
                     val from = state.selStart
                     val to = state.selEnd
                     // C18-remix-175: a finger held still beside the handle has not moved it.
                     val still = if (gesture == Gesture.LongPress) slop else 0f
-                    val done = follow(down.id, lastX, down.position.x, still) { x ->
+                    follow(fingers, down.id, lastX, down.position.x, still) { x ->
                         val r = BoardSelect.moveEdge(from, to, edge, state.frameAt(x), snap(), state.frames)
                         state.select(stem, r.first, r.last + 1)
-                    }
-                    // C18-remix-164: a second finger came: it was a pinch, the handle goes back.
-                    if (!done) {
-                        state.select(stem, from, to)
-                        transform(state)
                     }
                 }
                 else -> {
                     val anchor = state.frameAt(down.position.x)
-                    val before = Triple(state.selStem, state.selStart, state.selEnd)
-                    val done = follow(down.id, lastX, down.position.x, 0f) { x ->
+                    follow(fingers, down.id, lastX, down.position.x, 0f) { x ->
                         val r = BoardSelect.drag(anchor, state.frameAt(x), snap(), state.frames)
                         state.select(stem, r.first, r.last + 1)
-                    }
-                    // A second finger came: it was a pinch, not a selection.
-                    if (!done) {
-                        if (before.first >= 0) state.select(before.first, before.second, before.third) else state.clearSelection()
-                        transform(state)
                     }
                 }
             }
@@ -692,27 +727,27 @@ private fun Modifier.boardGestures(state: StemBoardView, stem: Int, snap: () -> 
 
 /**
  * Calls [move] with each position of pointer [id] (first with [x], or once it is [still] px away from [from]) until it
- * lifts (true) or a second finger comes (false).
+ * lifts or a second finger comes.
  */
-private suspend fun AwaitPointerEventScope.follow(id: PointerId, x: Float, from: Float, still: Float, move: (Float) -> Unit): Boolean {
+private suspend fun AwaitPointerEventScope.follow(fingers: BoardFingers, id: PointerId, x: Float, from: Float, still: Float, move: (Float) -> Unit) {
     var moving = still <= 0f
     if (moving) move(x)
     while (true) {
         val e = awaitPointerEvent()
-        if (e.changes.count { it.pressed } > 1) return false
-        val c = e.changes.firstOrNull { it.id == id } ?: return true
-        if (!c.pressed) return true
+        if (fingers.pinch) return
+        val c = e.changes.firstOrNull { it.id == id } ?: return
+        if (!c.pressed) return
         if (!moving && abs(c.position.x - from) > still) moving = true
         if (moving && c.positionChanged()) move(c.position.x)
         c.consume()
     }
 }
 
-/** One finger scrolls the song until it lifts. */
-private suspend fun AwaitPointerEventScope.pan(state: StemBoardView, id: PointerId) {
+/** One finger scrolls the song until it lifts, or a second one comes. */
+private suspend fun AwaitPointerEventScope.pan(state: StemBoardView, fingers: BoardFingers, id: PointerId) {
     while (true) {
         val e = awaitPointerEvent()
-        if (e.changes.count { it.pressed } > 1) return transform(state)
+        if (fingers.pinch) return
         val c = e.changes.firstOrNull { it.id == id } ?: return
         if (!c.pressed) return
         val dx = c.position.x - c.previousPosition.x
@@ -721,18 +756,14 @@ private suspend fun AwaitPointerEventScope.pan(state: StemBoardView, id: Pointer
     }
 }
 
-/** Two fingers: pinch zooms around them, moving them scrolls; until every finger lifts. */
-private suspend fun AwaitPointerEventScope.transform(state: StemBoardView) {
-    while (true) {
-        val e = awaitPointerEvent()
-        if (e.changes.none { it.pressed }) return
-        val zoom = e.calculateZoom()
-        val pan = e.calculatePan()
-        val centroid = e.calculateCentroid(useCurrent = true)
-        if (zoom != 1f && centroid.isSpecified) state.zoomBy(zoom, centroid.x)
-        if (pan.x != 0f) state.scrollBy(pan.x)
-        e.changes.forEach { if (it.positionChanged()) it.consume() }
-    }
+/** Two fingers moved: pinching zooms around them, moving them scrolls. */
+private fun transform(state: StemBoardView, e: PointerEvent) {
+    val zoom = e.calculateZoom()
+    val pan = e.calculatePan()
+    val centroid = e.calculateCentroid(useCurrent = true)
+    if (zoom != 1f && centroid.isSpecified) state.zoomBy(zoom, centroid.x)
+    if (pan.x != 0f) state.scrollBy(pan.x)
+    e.changes.forEach { if (it.positionChanged()) it.consume() }
 }
 
 /** Under the board: what to do with the chosen stretch, or how to choose one. */

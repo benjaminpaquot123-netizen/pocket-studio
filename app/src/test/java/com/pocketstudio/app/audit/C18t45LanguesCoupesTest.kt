@@ -1,5 +1,7 @@
 package com.pocketstudio.app.audit
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.test.core.app.ApplicationProvider
 import com.pocketstudio.app.settings.SettingsStore
@@ -37,6 +39,9 @@ class C18t45LanguesCoupesTest {
     private val golden = listOf("record", "compare", "verify").map { "roborazzi.test.$it" }
     private val before = golden.associateWith { System.getProperty(it) }
 
+    /** The words the last screen drawn shows. */
+    private var said = emptyList<String>()
+
     @After
     fun french() {
         before.forEach { (k, v) -> if (v == null) System.clearProperty(k) else System.setProperty(k, v) }
@@ -44,7 +49,6 @@ class C18t45LanguesCoupesTest {
         I18n.lang = Lang.FR
         I18n.everyday = false
     }
-
 
     @Test
     fun whatPlaysKeepsItsEnd_frenchLargeText() = whole("ScreenshotTest.foldedCards", "fr", 1.3f, "Ce qui joue dans le morceau")
@@ -64,6 +68,7 @@ class C18t45LanguesCoupesTest {
             val text = f.what.trim().removePrefix("▾").removePrefix("▸").trim()
             wanted.any { it.matches(text) }
         }
+        wanted.forEach { w -> assertTrue("$screen no longer says « $w »: $said", said.any { w.matches(it.trim().removePrefix("▾").removePrefix("▸").trim()) }) }
         assertEquals("$screen, $code, ×$font", emptyList<String>(), cut.map { "« ${it.what} » ${it.detail}" }.distinct())
     }
 
@@ -87,6 +92,8 @@ class C18t45LanguesCoupesTest {
                     // Some screens end on a check of their French words: the screen is drawn all the same.
                     try { ScreenRegistry.method(cls, s).invoke(target) } catch (_: InvocationTargetException) { }
                     val density = ApplicationProvider.getApplicationContext<android.content.Context>().resources.displayMetrics.density
+                    said = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).fetchSemanticsNodes()
+                        .flatMap { n -> n.config[SemanticsProperties.Text].map { it.text } }
                     found = LayoutScan.scan(compose, density, setOf(LayoutScan.Kind.CUT)).filterNot { "edge (" in it.detail }
                 } finally {
                     tc.getAnnotatedMethods(After::class.java).forEach { runCatching { it.invokeExplosively(target) } }
@@ -96,9 +103,5 @@ class C18t45LanguesCoupesTest {
         for (r in rules) statement = r.apply(statement, Description.createTestDescription(cls, s.method))
         statement.evaluate()
         return checkNotNull(found) { "${s.id} was not measured" }
-    }
-
-    private companion object {
-        const val LYING = "w780dp-h360dp-land-xxhdpi"
     }
 }

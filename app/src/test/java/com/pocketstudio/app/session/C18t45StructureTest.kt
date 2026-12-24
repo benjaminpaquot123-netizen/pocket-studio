@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Scene
 import com.pocketstudio.model.SongPart
+import com.pocketstudio.model.songSections
 import com.pocketstudio.ui.PocketStudioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -137,6 +138,57 @@ class C18t45StructureTest {
         val said = ShadowDialog.getShownDialogs().filter { it.isShowing }.mapNotNull { root(it.window!!.decorView) }
             .flatMap { words(it.semanticsOwner.unmergedRootSemanticsNode) }.filter { it.startsWith("Nommer la partie") }
         assertEquals(listOf("Nommer la partie A"), said)
+    }
+
+    /** « Renommer » from the folded row of a part in pieces, then « Couplet » and « Valider »: the parts' names after it. */
+    private fun renamedToVerse(song: List<SongPart>, vararg labels: String): List<String> {
+        val names = labels.toMutableList()
+        show(song, *labels, actions = SessionActions(rename = { i, label -> names[i] = label }))
+        touch("part_menu_0")
+        compose.onNodeWithTag("part_rename_0").performScrollTo()
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("part_rename_0").performClick()
+        pump()
+        press("section_Couplet")
+        press("scene_name_ok")
+        return names
+    }
+
+    private fun pump() = repeat(20) { shadowOf(Looper.getMainLooper()).idle(); compose.mainClock.advanceTimeByFrame() }
+
+    private fun press(tag: String) {
+        val node = ShadowDialog.getShownDialogs().filter { it.isShowing }.mapNotNull { root(it.window!!.decorView) }
+            .flatMap { all(it.semanticsOwner.unmergedRootSemanticsNode) }.first { it.config.getOrNull(SemanticsProperties.TestTag) == tag }
+        (listOf(node) + all(node)).firstNotNullOf { it.config.getOrNull(SemanticsActions.OnClick) }.action!!.invoke()
+        pump()
+    }
+
+    private fun all(n: SemanticsNode): List<SemanticsNode> = listOf(n) + n.children.flatMap(::all)
+
+    @Test
+    fun aRenamedFoldedPartStaysOnePart() {
+        val song = listOf(SongPart(0), SongPart(1), SongPart(2))
+        val names = renamedToVerse(song, "Intro", "Intro 2", "Intro +", "Refrain")
+        assertEquals(listOf("Couplet", "Couplet 2", "Couplet +", "Refrain"), names)
+        assertEquals(listOf(0..2), songSections(song, names))
+    }
+
+    @Test
+    fun aFoldedPartWithoutItsFirstPieceIsRenamedToo() {
+        val song = listOf(SongPart(1), SongPart(2))
+        val names = renamedToVerse(song, "Intro", "Intro 2", "Intro 3")
+        assertEquals(listOf("Couplet", "Couplet 2", "Couplet 3"), names)
+        assertEquals(listOf(0..1), songSections(song, names))
+    }
+
+    @Test
+    fun aFoldedPartGivenATakenNameStaysOnePart() {
+        val song = listOf(SongPart(1), SongPart(2))
+        val names = renamedToVerse(song, "Couplet", "Intro", "Intro 2")
+        assertEquals("Couplet", names[0])
+        assertEquals(names.toString(), 3, names.toSet().size)
+        assertEquals(names.toString(), listOf(0..1), songSections(song, names))
     }
 
     private fun root(v: View): RootForTest? = v as? RootForTest ?: (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { root(g.getChildAt(it)) } }

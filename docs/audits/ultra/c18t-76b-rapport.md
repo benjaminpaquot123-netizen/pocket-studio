@@ -50,7 +50,7 @@ Une première relecture neuve de 332d97e8 (0 bloquant, 0 grave) a trouvé deux t
 - Les six matrices de captures (`CaptureMatrix*`) : vertes sur 332d97e8, pas rejouées après la retouche (elle ne change que l'ouverture de la recherche). Les tests de `projects`, de `ScreenshotTest#realInstruments`, de `FinalAuditDataTest` et des favoris : verts.
 
 tests: *C18t76bInstrumentsTest *C18t76bSearchStaysTest *C18t76bLibraryNamesTest *C18t76bRepairedTakesTest *C18t76bLearnTargetsTest *C18tAilleursMutedPadTest *C18tN10InstrumentsTest *C18tN8KnobPagesTest *SoundBrowserCurrentTest
-fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt app/src/main/java/com/pocketstudio/app/projects/ProjectsViewModel.kt
+fichiers: app/src/main/java/com/pocketstudio/app/ui/AppRoot.kt app/src/main/java/com/pocketstudio/app/sounds/SoundBrowser.kt app/src/main/java/com/pocketstudio/app/library/SoundShelfBrowser.kt app/src/main/java/com/pocketstudio/app/projects/ProjectsViewModel.kt app/src/test/java/com/pocketstudio/app/instruments/C18t76bInstrumentsTest.kt app/src/test/java/com/pocketstudio/app/midi/C18t76bLearnTargetsTest.kt app/src/test/java/com/pocketstudio/app/mixer/C18tAilleursMutedPadTest.kt app/src/test/java/com/pocketstudio/app/projects/C18t76bRepairedTakesTest.kt app/src/test/java/com/pocketstudio/app/sounds/C18t76bSearchStaysTest.kt app/src/test/java/com/pocketstudio/app/ui/C18t76bLibraryNamesTest.kt
 
 chemin: Instruments réels, sans réseau | test: C18t76bInstrumentsTest#withoutNetworkItSaysSoAndReadsAgain
 chemin: Instruments réels, téléchargement raté | test: C18t76bInstrumentsTest#aDownloadThatFailsIsSaidHere

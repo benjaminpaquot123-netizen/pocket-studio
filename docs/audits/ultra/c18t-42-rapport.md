@@ -59,8 +59,6 @@ chemin: tableau des pistes et atelier, « Le premier pad libre » | test: C18t42
 chemin: tableau des pistes et atelier, « Le premier pad libre » | test: C18t42AnnulerTest#theProjectsOwnUndoDoesNotMakeTheFirstPadForgotten
 chemin: tableau des pistes et atelier, « Le premier pad libre » | test: C18t42AnnulerTest#aPieceOnAPadIsKnownAgainWhenTheAppRestarts
 chemin: tableau des pistes et atelier, « Le premier pad libre » | test: C18t42AnnulerTest#aPadOfBeforeTheRestartSurvivesTheProjectsOwnUndo
-chemin: tableau des pistes et atelier, « Le premier pad libre » | test: C18t42ShelfTest#aPieceWhoseEndMovedIsNoLongerTheOneOnThePad
-chemin: tableau des pistes et atelier, « Le premier pad libre » | test: C18t42ShelfTest#aMarkPutBackDoesNotPassForTheSoundOfNow
 chemin: découpe › dans le morceau, puis atelier | test: C18t42MorceauTest#severalPiecesInTheSongSayWhereInTheWorkshop
 chemin: découpe › plusieurs bouts › Annuler | test: C18t42LotTest#undoOfThreePiecesSentTogetherTakesTheThreeBack
 chemin: tableau des pistes, découpe en phrases | test: C18t42PhrasesTest#phrasesLeftOutAreSaid
@@ -133,7 +131,7 @@ Aucune des 10 clés de c18t_42.json. Les anciens textes que le lot remplace à u
 ## Tests joués
 Sur le dernier code, `7c0dbe557` (l'intégration `308c62f74` y est entrée ; elle n'apporte que du banc et des textes) :
 - Le lot, le tableau, l'atelier et tout `app.remix`, avec `:project-model:test` entier : 232 classes, 1216 tests, 2 rouges hérités (`CountWordsTest`), 418 sautés (les sièges, d'eux-mêmes).
-- `:project-model:test` : 458 classes, 1960 tests, 1 rouge hérité (`I18nCatalogTest#noTranslationIsLeftUnused`), 1 sauté.
+- `:project-model:test` (dont `C18t42ShelfTest`, absent des lignes « chemin », qui ne prennent que des tests de l'appli) : 458 classes, 1960 tests, 1 rouge hérité (`I18nCatalogTest#noTranslationIsLeftUnused`), 1 sauté.
 - `scripts/bench/garde-transverse.sh` : 48 classes, 757 tests, verte ; elle sort pourtant en erreur, « ROUGE langues », à cause du seul `I18nCatalogTest` hérité (`KoreanRegisterTest`, qu'elle nomme aussi, est vert).
 - `scripts/bench/selftest.sh` : vert, 401 verts, 0 rouge, 168 sautés.
 - Après ces passages, deux fusions de textes seulement sont entrées (`eq/c18t-33` 169683afe, intégration 9b03ff265) : aucun code n'a changé, rien n'a été rejoué.

@@ -1,0 +1,48 @@
+Écran 110 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ■ « cette partie » @ 978,42
+bouton ■ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « A en boucle mes. 2/2 » [désactivé] @ 236,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet « Mix » (curseurs) [coupé] @ 60,274
+onglet « Batterie 16 pads » [sélectionné] @ 201,180
+onglet « Voix Micro » @ 335,180
+onglet « Remix Séparer » @ 465,180
+bouton + «  Piste » @ 618,180
+image ▾ @ 0,0
+texte « − » @ 205,252
+curseur [état « 27 % », à 27 %, poignée @ 330,252] @ 394,252
+texte « + » @ 583,252
+bouton « 1 1 » [coupé, état « vide »] @ 719,218
+bouton « 3 9 » [coupé, état « vide »] @ 719,256
+bouton « 2 » [coupé, état « vide »] @ 777,219
+bouton « 10 » [coupé, état « vide »] @ 777,256
+bouton « 3 » [coupé, état « vide »] @ 836,219
+bouton « 11 » [coupé, état « vide »] @ 836,256
+bouton « 4 » [coupé, état « vide »] @ 895,219
+bouton « 12 » [coupé, état « coup, force 20 % »] @ 895,256
+bouton « 2 5 » [coupé, état « coup, force 100 % »] @ 954,219
+bouton « 4 13 » [coupé, état « coup, force 100 % »] @ 954,256
+bouton « 6 » [coupé, état « vide »] @ 1013,219
+bouton « 14 » [coupé, état « vide »] @ 1013,256
+bouton « 7 » [coupé, état « vide »] @ 1072,219
+bouton « 15 » [coupé, état « vide »] @ 1072,256
+bouton « 8 » [coupé, état « vide »] @ 1131,219
+bouton « 16 » [coupé, état « coup, force 20 % »] @ 1131,256
+texte « La batterie Chapitre 2/14 · Étape 6/9 · Pro » @ 513,333
+icône (liste) « Chapitres » @ 1056,333
+icône ⌃ @ 1143,333
+icône « À toi : la caisse claire « en retard ». Sur le pad « Caisse », appui long sur chaque coup fort, puis « Décalage du coup » à +10 ms : elle arrive un poil après le temps, nonchalante. Lire » ⌃ @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

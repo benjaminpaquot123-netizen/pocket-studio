@@ -1,0 +1,42 @@
+Écran 21 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 副歌 小节 14/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+texte « 用手指画；快速点两下删除一个点。“平滑”可以抚平抖动的线条，“撤销”可以撤回。 » [coupé] @ 308,218
+texte « 18.0 kHz » @ 93,294
+texte « 849 Hz » @ 94,381
+texte « 40 Hz » @ 94,471
+texte « 小节 » @ 93,528
+texte « 1 » @ 146,528
+texte « 2 » @ 360,528
+texte « 效果 第 13/16 章 · 第 2/2 步 · 专业 » @ 236,596
+icône (liste) « 章节 » @ 487,596
+icône ⌄ @ 559,596
+texte « 轮到你：在混音里，把“旋律”音轨的“回声发送”调高：旋律的每个音都在重复，就像 Metro Boomin 的 beat 里那样。 » @ 308,731
+texte « ▸ 为什么？ » @ 308,829
+bouton (doigt qui touche) «   我来做 » @ 308,898
+bouton ▶ «  听示例 » @ 161,982
+bouton (œil) «  示范给我看 » @ 454,982
+icône ← «  上一步 » @ 99,1063
+icône « 下一步  » → @ 517,1063
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

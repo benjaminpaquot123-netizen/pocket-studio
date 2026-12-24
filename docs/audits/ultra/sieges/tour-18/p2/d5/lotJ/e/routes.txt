@@ -1,0 +1,16 @@
+tab_Sons
+dialogue:roll_menu
+rhythm/tab_Sons
+dialogue:help_listen
+dialogue:tuto_chapter_list
+dialogue:kit_sheet
+plus/tab_Plus
+tab_Plus
+synth/tab_Sons
+dialogue:sound_chooser
+dialogue:library
+dialogue:effects_box_0
+dialogue:effects_box_2
+mixer/tab_Mix
+dialogue:strip_sheet
+dialogue:tuto_ticked_toast

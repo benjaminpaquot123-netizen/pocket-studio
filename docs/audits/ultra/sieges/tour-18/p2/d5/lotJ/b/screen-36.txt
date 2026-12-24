@@ -1,0 +1,59 @@
+Écran 36 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 主歌 小节 31/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 57,181
+bouton (casque) [coupé, état « 关 »] @ 111,181
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,262] @ 84,342
+texte « +0.0 » @ 84,497
+icône (étincelles) « 3 » @ 84,539
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 177,181
+bouton (casque) [coupé, état « 关 »] @ 231,181
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,262] @ 204,342
+texte « +0.0 » @ 204,497
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 297,181
+bouton (casque) [coupé, état « 关 »] @ 351,181
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,262] @ 324,342
+texte « +0.0 » @ 324,497
+icône (étincelles) « 2 » @ 324,539
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 417,181
+bouton (casque) [coupé, état « 关 »] @ 471,181
+curseur [état « -3.4 dB », à 65 %, poignée @ 444,300] @ 444,342
+texte « -3.4 » @ 444,497
+icône (étincelles) « 2 » @ 444,539
+bouton (haut-parleur et ondes) [coupé, allumé, état « 开 »] @ 531,181
+curseur [coupé, état « -4.0 dB », à 63 %, poignée @ 536,305] @ 536,342
+texte « -4.0 » [coupé] @ 544,497
+icône « 1 » (étincelles) [coupé] @ 547,539
+bouton › « 显示它的声音 » [coupé] @ 84,599
+bouton › @ 574,352
+texte « 混音 第 14/16 章 · 已完成 · 专业 » @ 236,677
+icône (liste) « 章节 » @ 487,677
+icône ⌄ @ 559,677
+image (coupe) @ 57,812
+texte « 太棒了，本章完成！ » @ 216,775
+texte « 听听你现在的歌曲，然后进入下一章：“母带处理”。 » @ 333,832
+icône ← « 上一步 » @ 60,1063
+bouton ■ «  停止 » @ 227,1063
+bouton « 下一章  » → @ 431,1063
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

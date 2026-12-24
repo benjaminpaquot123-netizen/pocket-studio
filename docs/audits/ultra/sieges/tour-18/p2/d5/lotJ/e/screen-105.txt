@@ -1,0 +1,20 @@
+Écran 105 (900x1509)
+icône ✕ @ 840,60
+texte « A to Z tutorial » @ 414,60
+bouton « 3 The dembow » (rond coché) @ 450,144
+bouton « 4 Hi-hats and percussion » (rond coché) @ 450,225
+bouton « 5 The 808 bass 2/3 » @ 450,306
+bouton « 6 The chords 1/3 » @ 450,387
+bouton « 7 The riff 1/2 » @ 450,468
+bouton « 8 Your first part: the Chorus 1/2 » @ 450,549
+bouton « 9 Understanding parts 7/8 » @ 450,630
+bouton « 10 Build your parts 0/5 » @ 450,711
+bouton « 11 Arrange your parts 0/2 » @ 450,792
+bouton « 12 Transitions 0/3 » @ 450,873
+bouton « 13 Effects 0/3 » @ 450,954
+bouton « 14 The mix 0/1 » @ 450,1035
+bouton « 15 Mastering 0/1 » @ 450,1116
+bouton « 16 Export your song 0/1 » @ 450,1197
+bouton « Back to Simple » @ 450,1281
+bouton ↺ «  Restart the tutorial (new empty song) » @ 450,1365
+texte « Quit the tutorial (you can resume it) » @ 450,1449

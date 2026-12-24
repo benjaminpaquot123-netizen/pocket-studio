@@ -1,0 +1,59 @@
+Écran 44 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » [coupé] @ 516,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+titre « LIGNE DE BASSE · BASE LA » @ 226,309
+bouton « ? » @ 388,309
+bouton « Do Ré Mi » @ 476,367
+bouton « 1 mesure » [sélectionné] @ 209,451
+bouton « 2 » @ 324,451
+bouton « 3 » @ 405,451
+bouton « 4 » @ 486,451
+texte « Longueur » @ 86,451
+bouton « 8 » @ 78,523
+bouton « La » @ 70,611
+bouton « La⌒ » @ 133,611
+bouton « La » @ 197,612
+bouton « La ↑↑ » @ 261,612
+bouton « La » @ 325,612
+bouton « La↑ » @ 389,612
+bouton « – » @ 453,612
+bouton « Do! » @ 517,612
+bouton « La » @ 70,706
+bouton « – » @ 133,706
+bouton « La » @ 197,707
+bouton « La⌒ » @ 261,707
+bouton « Sol » @ 325,707
+bouton « – » @ 389,707
+bouton « La!⌒↑ » @ 453,707
+bouton « La » @ 517,707
+texte « Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur. » [coupé] @ 294,796
+icône (liste) « Chapitres » @ 444,879
+texte « La 303 Chapitre 3/12 · Étape 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « Ta ligne 303 n'est pas encore celle demandée. À revoir : notes : 21, accents : 9, slides : 6. Lire » ⌃ @ 294,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

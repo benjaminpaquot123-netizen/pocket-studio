@@ -1,0 +1,48 @@
+Écran 90 (900x1509)
+texte « Change the sound » @ 170,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « For pad 1 (Studio kick) » @ 125,69
+image ✓ @ 31,117
+texte « Ready: the “Reggaeton” pack is on your phone. » @ 289,117
+onglet ◎ « Kicks » [sélectionné] @ 82,177
+onglet ○ « Snares » @ 226,177
+onglet (main) « Claps » @ 370,177
+onglet (points en rond) « Closed hi-hats » @ 554,177
+onglet (points en rond) « Open hi-hats » @ 776,177
+titre « SOUNDS » @ 109,264
+champ (loupe) contenu « Reggaeton » @ 450,336
+icône ✕ @ 822,336
+bouton ◎ « Kick 1 Reggaeton » @ 450,438
+icône ☆ @ 697,438
+bouton « Use » @ 789,438
+bouton ◎ « Kick 2 Reggaeton » @ 450,546
+icône ☆ @ 697,546
+bouton « Use » @ 789,546
+bouton ◎ « Kick 3 Reggaeton » @ 450,654
+icône ☆ @ 697,654
+bouton « Use » @ 789,654
+bouton ◎ « Kick 4 Reggaeton » @ 450,762
+icône ☆ @ 697,762
+bouton « Use » @ 789,762
+bouton ◎ « Kick 5 Reggaeton » @ 450,870
+icône ☆ @ 697,870
+bouton « Use » @ 789,870
+bouton ◎ « Kick 6 Reggaeton » @ 450,978
+icône ☆ @ 697,978
+bouton « Use » @ 789,978
+bouton ◎ « Kick 7 Reggaeton » @ 450,1086
+icône ☆ @ 697,1086
+bouton « Use » @ 789,1086
+bouton ◎ « Kick 8 Reggaeton » @ 450,1194
+icône ☆ @ 697,1194
+bouton « Use » @ 789,1194
+bouton ◎ « Kick 9 Reggaeton » @ 450,1302
+icône ☆ @ 697,1302
+bouton « Use » @ 789,1302
+bouton ◎ « Kick 10 Reggaeton » @ 450,1410
+icône ☆ @ 697,1410
+bouton « Use » @ 789,1410
+bouton ◎ « Kick 11 Reggaeton » [coupé] @ 450,1489
+icône ☆ [coupé] @ 697,1498
+bouton « Use » [coupé] @ 789,1498

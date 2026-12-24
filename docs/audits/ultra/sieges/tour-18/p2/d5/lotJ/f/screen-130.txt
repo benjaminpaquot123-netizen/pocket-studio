@@ -1,0 +1,14 @@
+Écran 130 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Range tes parties Chapitre 9/14 · Étape 1/2 · 1/2 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « Il te manque ce que font les chapitres d'avant. » @ 249,135
+bouton ⊕ «   Poser ce qui manque » @ 600,198
+texte « Aller au chapitre 2 » @ 600,282
+bouton ▶ «  Écouter l'exemple » @ 600,363
+icône ← «  Précédent » @ 107,434
+icône « Suivant  » → @ 1105,434
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

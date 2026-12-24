@@ -1,0 +1,69 @@
+Écran 12 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 330,42
+texte « Pro » @ 687,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 122  BPM » @ 73,114
+icône « Montée mes. 17/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 872,114
+bouton « ? » @ 990,114
+image (courbe) @ 0,0
+bouton « ? » @ 148,195
+icône (étincelles) «  Effets du pad » @ 394,196
+texte « Volumes » @ 81,196
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » @ 263,250
+texte « Basse » @ 82,335
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,418
+bouton (casque) [état « désactivé »] @ 109,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 82,509] @ 82,589
+texte « +0,0 » @ 82,740
+icône (étincelles) « 2 » @ 82,778
+texte « Sub » @ 202,335
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 175,418
+bouton (casque) [état « désactivé »] @ 229,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 202,509] @ 202,589
+texte « +0,0 » @ 202,740
+icône (étincelles) « 1 » @ 202,778
+texte « Accords » @ 322,335
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 295,418
+bouton (casque) [état « désactivé »] @ 349,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 322,509] @ 322,589
+texte « +0,0 » @ 322,740
+texte « Mélodie » @ 442,335
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 415,418
+bouton (casque) [état « désactivé »] @ 469,418
+curseur [état « +0,0 dB », à 80 %, poignée @ 442,509] @ 442,589
+texte « +0,0 » @ 442,740
+titre « COURBES » @ 672,222
+bouton « ? » @ 716,222
+bouton ● « Enregistrer » @ 894,222
+texte « Fais bouger un réglage tout seul : choisis-le, puis dessine sa courbe (au doigt, ou une ligne en deux touches). » @ 771,310
+bouton + «  Automatiser un réglage » @ 726,399
+bouton (vagues) «  Ce qui joue » @ 660,480
+texte « Rien ne bouge encore. Idée : le filtre d'une nappe qui s'ouvre sur 8 mesures. » @ 771,555
+titre « SORTIE GÉNÉRALE » @ 690,666
+bouton « ? » @ 809,666
+texte « Volume : — » @ 771,712
+texte « Volume général » [coupé] @ 731,781
+texte « −6,0 dB » @ 952,784
+icône (liste) « Chapitres » @ 891,844
+texte « Les effets Chapitre 14/17 · Étape 2/2 · 2/2 · Pro » @ 430,844
+icône ⌃ @ 978,844
+icône « À toi : automatise la « Coupure » du filtre de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », et une courbe qui monte. Lire » ⌃ @ 517,943
+icône (dossier ouvert) « Morceaux » @ 49,1027
+icône ↶ « Annuler » @ 221,1027
+icône ↷ « Rétablir » [désactivé] @ 386,1027
+bouton ▶ « le morceau » @ 558,1027
+texte « 122 Tempo » @ 736,1027
+icône (trois points reliés) « Partager » @ 907,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noter » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 385,1213

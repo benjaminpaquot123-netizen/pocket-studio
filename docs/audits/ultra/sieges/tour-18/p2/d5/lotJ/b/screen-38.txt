@@ -1,0 +1,44 @@
+Écran 38 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 主歌 小节 34/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+icône (étincelles) « 3 » [coupé] @ 84,165
+icône (étincelles) « 2 » [coupé] @ 324,165
+icône (étincelles) « 2 » [coupé] @ 444,165
+icône (étincelles) « 1 » [coupé] @ 547,165
+bouton › « 显示它的声音 » @ 84,231
+image (courbe) @ 60,390
+texte « 曲线和效果 » @ 168,353
+texte « 还没有任何变化：让滤波器打开、让音量升高… » @ 333,412
+bouton « 自动化 » @ 308,497
+bouton « 正在播放的内容 » @ 308,581
+titre « 曲线 » @ 237,716
+bouton « ? » @ 161,716
+bouton ● « 录音 » @ 503,716
+texte « 让一个参数自动变化：选好它，然后画出它的曲线（用手指，或点两下画一条直线）。 » @ 308,800
+bouton + «  自动化一个参数 » [coupé] @ 199,868
+texte « 混音 第 14/16 章 · 已完成 · 专业 » @ 236,939
+icône (liste) « 章节 » @ 487,939
+icône ⌃ @ 559,939
+icône (coupe) « 太棒了，本章完成！ » @ 234,1052
+icône « 下一章 » → @ 521,1052
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

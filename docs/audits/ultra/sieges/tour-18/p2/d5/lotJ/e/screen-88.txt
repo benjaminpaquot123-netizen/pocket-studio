@@ -1,0 +1,57 @@
+Écran 88 (900x1509)
+texte « Change the sound » @ 170,35
+icône ▶ @ 786,48
+icône ✕ @ 858,48
+texte « For pad 1 (Studio kick) » @ 125,69
+texte « Liquid DnB » [coupé] @ 104,100
+bouton « Download » @ 769,112
+texte « 104 sounds · 2 MB » @ 125,129
+texte « Lo-fi hip-hop » @ 117,182
+bouton « Download » @ 769,195
+texte « 120 sounds · 3 MB » @ 125,213
+texte « Minimal » @ 86,266
+bouton « Download » @ 769,279
+texte « 88 sounds · 1 MB » @ 119,297
+texte « Minimoog » @ 98,350
+bouton « Download » @ 769,363
+texte « 32 sounds · 2 MB » @ 121,381
+texte « Risers and impacts » @ 150,434
+bouton « Download » @ 769,447
+texte « 40 sounds · 7 MB » @ 121,465
+texte « Neurofunk » @ 101,518
+bouton « Download » @ 769,531
+texte « 108 sounds · 3 MB » @ 125,549
+texte « Acoustic percussion » @ 158,602
+bouton « Download » @ 769,615
+texte « 267 sounds · 28 MB » @ 133,633
+texte « Chromatic percussion » @ 167,686
+bouton « Download » @ 769,699
+texte « 132 sounds · 20 MB » @ 131,717
+texte « Phonk » @ 77,770
+bouton « Download » @ 769,783
+texte « 128 sounds · 3 MB » @ 125,801
+texte « Concert piano » @ 122,854
+bouton « Download » @ 769,867
+texte « 1 sound · 16 MB » @ 112,885
+texte « Grand piano » @ 111,938
+bouton « Download » @ 769,951
+texte « 1 sound · 11 MB » @ 110,969
+texte « Pop » @ 64,1022
+bouton « Download » @ 769,1035
+texte « 136 sounds · 3 MB » @ 125,1053
+texte « Reggaeton » @ 103,1103
+texte « Cancel » @ 804,1119
+texte « 112 sounds · 2 MB » @ 123,1134
+texte « Riddim » @ 81,1190
+bouton « Download » @ 769,1203
+texte « 108 sounds · 3 MB » @ 125,1221
+texte « Roland CR-78 » @ 120,1274
+bouton « Download » @ 769,1287
+texte « 92 sounds · 1 MB » @ 119,1305
+texte « Roland Juno-106 » @ 137,1358
+bouton « Download » @ 769,1371
+texte « 80 sounds · 4 MB » @ 121,1389
+texte « Roland Jupiter-8 » @ 136,1442
+bouton « Download » @ 769,1455
+texte « 64 sounds · 5 MB » @ 121,1473
+texte « Roland TB-303 » [coupé] @ 128,1508

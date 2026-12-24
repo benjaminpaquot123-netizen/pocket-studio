@@ -1,0 +1,63 @@
+Écran 46 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » [coupé] @ 516,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+titre « LIGNE DE BASSE · BASE LA » @ 226,309
+bouton « ? » @ 388,309
+bouton « Do Ré Mi » @ 476,367
+bouton « 1 mesure » @ 209,451
+bouton « 2 » [sélectionné] @ 324,451
+bouton « 3 » @ 405,451
+bouton « 4 » @ 486,451
+texte « Longueur » @ 86,451
+bouton « 8 » @ 78,523
+bouton « 1 » [sélectionné] @ 156,607
+bouton « 2 » @ 237,607
+bouton « Suivre » [sélectionné] @ 339,607
+texte « Mesure » @ 76,607
+texte « Copier → 2 » @ 116,679
+bouton « La » @ 70,767
+bouton « La⌒ » @ 133,767
+bouton « La!↑ » @ 197,768
+bouton « – » @ 261,768
+bouton « La » @ 325,768
+bouton « La↑ » @ 389,768
+bouton « – » @ 453,768
+bouton « Do! » @ 517,768
+bouton « La » [coupé] @ 70,826
+bouton « – » [coupé] @ 133,826
+bouton « La!↑ » [coupé] @ 197,826
+bouton « La⌒ » [coupé] @ 261,826
+bouton « Sol » [coupé] @ 325,826
+bouton « – » [coupé] @ 389,826
+bouton « La!⌒↑ » [coupé] @ 453,826
+bouton « Mi » [coupé] @ 517,826
+icône (liste) « Chapitres » @ 444,879
+texte « La 303 Chapitre 3/12 · Étape 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+icône « À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures, case par case : les notes en pointillé (La, son octave, Do, Sol, Mi), puis les accents (!) sur 4 cases et les slides (⌒) sur 3. La mesure 2 est la variante : La# à la place du Sol, la dernière case vide. Lire » ⌃ @ 294,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

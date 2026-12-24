@@ -1,0 +1,48 @@
+Écran 46 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet « Mix » (curseurs) [coupé] @ 60,274
+onglet « Batterie 16 pads » [sélectionné] @ 201,180
+onglet « Voix Micro » @ 335,180
+onglet « Remix Séparer » @ 465,180
+bouton + «  Piste » @ 618,180
+image ▾ @ 0,0
+bouton « Kick FX » [coupé] @ 198,259
+bouton « Kick 2 » [coupé] @ 328,259
+bouton « Caisse FX » [coupé] @ 459,259
+bouton « Caisse 2 » [coupé] @ 590,259
+bouton « 1 1 » [coupé, état « coup, force 100 % »] @ 719,228
+bouton « 2 » [coupé, état « vide »] @ 777,229
+bouton « 3 » [coupé, état « coup, force 20 % »] @ 836,229
+bouton « 4 » [coupé, état « vide »] @ 895,229
+bouton « 2 5 » [coupé, état « vide »] @ 954,229
+bouton « 6 » [coupé, état « vide »] @ 1013,229
+bouton « 7 » [coupé, état « vide »] @ 1072,229
+bouton « 8 » [coupé, état « vide »] @ 1131,229
+bouton « 3 9 » [coupé, état « vide »] @ 719,266
+bouton « 10 » [coupé, état « vide »] @ 777,266
+bouton « 11 » [coupé, état « coup, force 100 % »] @ 836,266
+bouton « 12 » [coupé, état « vide »] @ 895,266
+bouton « 4 13 » [coupé, état « vide »] @ 954,266
+bouton « 14 » [coupé, état « coup, force 100 % »] @ 1013,266
+bouton « 15 » [coupé, état « vide »] @ 1072,266
+bouton « 16 » [coupé, état « vide »] @ 1131,266
+texte « La batterie Chapitre 2/14 · Étape 2/9 · 2/2 · Pro » @ 513,333
+icône (liste) « Chapitres » @ 1056,333
+icône ⌃ @ 1143,333
+icône « Il reste à adoucir les coups des cases mesure 2 : 14 : appui long sur chacun, puis « Doux ». Lire » ⌃ @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

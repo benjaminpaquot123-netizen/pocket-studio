@@ -29,4 +29,35 @@ Incidents du banc, déclarés par les testeurs (`incidents-lot.tsv` est vide) :
 
 Coût : `get_session` ne donne pas de prix. Estimation avec la droite de `PRIX.md` (14,87 $ + 3,02 c par geste) : environ 28 $, sous le seuil de 45 $.
 
-## Lot J : à jouer
+## Lot J : 6 sièges finis, 0 coupé
+Code testé : `baf3a4b2a47cd953bb72cf311787ff072d2fb9fb` (appli et banc de `308c62f7447d11ffa23755ca7d52f796996da0ff`, seuls les fichiers de sièges ajoutés).
+Self-test : vert, 379 verts, 0 rouge, 0 en quarantaine, 146 sautés (juge du chantier : 293 écarts, indicatif). Aucun commit entre lui et le lancement. Les six sièges ont tourné sur ce seul self-test, trois ouverts à la fois.
+
+| Siège | Gestes (mesures.json) | Images | Fin | Mission selon le banc | Création | Fonctions notées |
+|---|---|---|---|---|---|---|
+| a | 97 | 4 | fin | partielle (acid techno : 12 étapes, 3 chapitres sur 12, sans Bravo) | finie | 6 sur 6 |
+| b | 88 | 4 | fin | réussie (trap : 41 étapes, 16 chapitres sur 16, Bravo) | finie | 5 sur 5 |
+| c | 120 | 5 | fin | partielle (acid techno : 23 étapes, 5 chapitres sur 12, sans Bravo) | finie | 5 sur 5 |
+| d | 53 | 5 | fin | réussie (house : 47 étapes, 17 chapitres sur 17, Bravo) | finie | 5 sur 5 |
+| e | 109 | 2 | fin | partielle (reggaeton : 16 étapes, 5 chapitres sur 16, sans Bravo) | finie | 6 sur 6 |
+| f | 200 | 9 | fin | partielle (boom bap : 18 étapes, 4 chapitres sur 14, sans Bravo) | finie | 6 sur 6 |
+
+Total : 667 gestes, 33 fonctions notées, aucun « pas jugé ». TUT-015 (mal jugée en vague 1) est notée par c, en premier : marche oui, preuve #35.
+Les sièges b à f sont amenés à un chapitre avancé : leurs buts chap1 et chap3 ne disent rien de l'appli. a, c, e et f n'ont pas joué le cours jusqu'à Bravo ; a, c et e disent avoir arrêté d'eux-mêmes, création finie.
+
+Incidents du banc : aucun gel, aucun plantage ; `incidents-lot.tsv` est vide. Aucun testeur n'en déclare un.
+
+Écarts de conduite des testeurs, à peser au tri :
+- Deux gestes partis dans la même réponse, le second sans lire l'écran d'avant : b (85-86), e (3-4 et 62-63), f (37-38).
+- Un second appel sans geste dans la même réponse : a, b, c, d, e, f.
+- c : relecture, après `fin`, de son journal, qui contient des noms internes ; son rapport dit que rien n’en est repris.
+
+À trancher par le tri :
+- P059 (« Bravo, c'est réussi ! ») : a la dit non tenue (#81, chapitre dit fini alors qu'une note interdite reste) ; c et e la disent tenue.
+- TUT-007 : a dit « en partie » (la force n'est apprise dans aucun des chapitres 1 à 3 de l'acid techno), e dit « oui » (reggaeton, force Medium demandée).
+- TUT-037 : b dit « en partie » (l'ambiance choisie remet l'écho à 0 %), d dit « oui ».
+- d : « moins fort que la cible (−2,0 LU) » est marqué « banc? : son » par le testeur.
+
+## Bilan de la discussion
+12 sièges finis, 0 coupé, 0 rejoué. 69 fonctions notées sur 69, dont 2 « pas jugé ». 1 110 gestes.
+Coût : `get_session` ne donne pas de prix. Estimation avec la droite de `PRIX.md` (14,87 $ + 3,02 c par geste) : environ 48 $.

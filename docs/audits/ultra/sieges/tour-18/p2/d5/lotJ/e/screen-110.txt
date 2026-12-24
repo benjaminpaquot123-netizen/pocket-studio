@@ -1,0 +1,54 @@
+Écran 110 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 270,42
+texte « Pro » @ 567,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ■ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+icône (flèches en boucle) « A looping bar 6/8 » [désactivé] @ 217,114
+bouton « ? » @ 855,114
+bouton « ? » @ 148,195
+icône (étincelles) «  Pad effects » @ 777,196
+texte « Volumes » @ 81,196
+texte « Drums » @ 84,275
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 57,358
+bouton (casque) [état « off »] @ 111,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,448] @ 84,526
+texte « +0.0 » @ 84,674
+icône (étincelles) « 3 » @ 84,712
+texte « Acid 303 » @ 204,275
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 177,358
+bouton (casque) [état « off »] @ 231,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,448] @ 204,526
+texte « +0.0 » @ 204,674
+texte « 808 » @ 324,275
+bouton (haut-parleur et ondes) [allumé, état « on »] @ 297,358
+bouton (casque) [état « off »] @ 351,358
+curseur [état « +0.0 dB », à 80 %, poignée @ 324,448] @ 324,526
+texte « +0.0 » @ 324,674
+bouton › « Show its sounds » @ 84,783
+image (courbe) @ 60,905
+texte « Curves and effects » @ 203,891
+texte « Nothing moves yet: open a filter, raise a volume… » @ 317,922
+bouton « Automate » @ 243,984
+bouton « What's playing » @ 657,984
+icône (liste) « Chapters » @ 759,1110
+texte « The 808 bass Chapter 5/16 · Step 3/3 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: in Mix, put the “Saturation” effect on the Bass track: a little grit, and the 808 can be heard even on a small speaker. Read » ⌃ @ 450,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ■ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » @ 268,1389
+onglet (curseurs) « Mix » [sélectionné] @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

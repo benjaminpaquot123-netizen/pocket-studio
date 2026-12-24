@@ -1,0 +1,583 @@
+#0 SIEGE lang=zh-CN device=phone411 font=130 mode=pro theme=- fresh=non gestes.max=250 lit=oui main=both amenee=tuto:trap:13
+#0 PREMIER ECRAN reel_s=9.2 simule_s=2.4 jvm_s=19.1 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:trap:13
+#0 AMENEE > touche 308 1126 (launch_learn)
+#0 AMENEE > touche 308 1013 (mode_card_pro)
+#0 AMENEE > touche 308 1201 (tuto_style_trap)
+#0 AMENEE chapitres 1 à 12 construits dans le projet
+#0 AMENEE > touche 487 585 (tuto_chapters)
+#0 AMENEE > touche 308 1311 (tuto_quit)
+#0 AMENEE > touche 154 1075 (tuto_resume)
+#0 AMENEE chapitres 1 à 12 cochés (34 étapes)
+#0 AMENEE > touche 487 497 (tuto_chapters)
+#0 AMENEE > touche 308 1035 (tuto_chapter_12)
+#0 AMENEE prête (dialogue:effects_box_5)
+#1 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE 9ab5857d2c | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#1 LAYOUT CONTRAST « ? » 3.84:1 (needs 4.5:1, 12 sp)
+#1 LAYOUT CONTRAST « 中性 » 3.63:1 (needs 4.5:1, 12 sp)
+#1 LAYOUT CONTRAST « 0 » 3.63:1 (needs 4.5:1, 12 sp)
+#1 LAYOUT CONTRAST « 公共混响和回声 » 3.63:1 (needs 4.5:1, 14 sp)
+#1 LAYOUT CONTRAST « 0% » 3.63:1 (needs 4.5:1, 14 sp)
+#1 LAYOUT CONTRAST « 关闭 » 3.63:1 (needs 4.5:1, 14 sp)
+#1 > glisse 82 1182 200 1182
+#1 DOIGT send_5_0 « 混响 发送 »
+#2 ROUTE dialogue:effects_box_5 | MODE pro | EMPREINTE c50a51c730 | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « 23% » 3.63:1 (needs 4.5:1, 14 sp)
+#2 > touche 518 1299
+#2 DOIGT fx_close « 关闭 »
+#3 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0a07034999 | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « 旋律 » 1.56:1 (needs 4.5:1, 13 sp)
+#3 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#3 > touche 261 758
+#3 DOIGT tuto_kit_download « 把 Trap 鼓组的声音放到打击垫上 »
+#4 ROUTE console/tab_Mix | MODE pro | EMPREINTE bd6d8d21ca | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#4 SON Son : rien ne joue.
+#4 > touche 481 218
+#4 DOIGT console_pads «  打击垫效果 »
+#5 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 0800c58868 | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « 打击垫效果 » over the touchable « 关闭面板 » (122 x 37 dp)
+#5 LAYOUT OVERLAP « 关闭 » over the touchable « 关闭面板 » (37 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 1 · 录音棚底鼓 » over the touchable « 关闭面板 » (179 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 2 · 808 » over the touchable « 关闭面板 » (125 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 3 · 军鼓 » over the touchable « 关闭面板 » (126 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 4 · 军鼓 2 » over the touchable « 关闭面板 » (143 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 5 · 拍手 » over the touchable « 关闭面板 » (126 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 6 · 踩镲 » over the touchable « 关闭面板 » (126 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 7 · 开镲 » over the touchable « 关闭面板 » (125 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 8 · 低音嗵鼓 » over the touchable « 关闭面板 » (164 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 9 · 中音嗵鼓 » over the touchable « 关闭面板 » (164 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 10 · 高音嗵鼓 » over the touchable « 关闭面板 » (172 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 11 · 鼓边 » over the touchable « 关闭面板 » (131 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 12 · 牛铃 » over the touchable « 关闭面板 » (134 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 13 · 镲片 » over the touchable « 关闭面板 » (135 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 14 · 沙锤 » over the touchable « 关闭面板 » (135 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 15 · 康加鼓 » over the touchable « 关闭面板 » (153 x 27 dp)
+#5 LAYOUT OVERLAP « 打击垫 16 · Zap » over the touchable « 关闭面板 » (131 x 27 dp)
+#5 LAYOUT OVERLAP « 效果 · 打击垫 1（录音棚底鼓） » over the touchable « 关闭面板 » (252 x 27 dp)
+#5 LAYOUT OVERLAP « 已放置的效果：0 / 8 » over the touchable « 关闭面板 » (173 x 27 dp)
+#5 LAYOUT OVERLAP « 暂时没有：添加一个效果，或点一个现成的氛围。 » over the touchable « 关闭面板 » (369 x 25 dp)
+#5 LAYOUT OVERLAP «   添加效果 » over the touchable « 关闭面板 » (85 x 27 dp)
+#5 LAYOUT OVERLAP « 现成的氛围 » over the touchable « 关闭面板 » (94 x 27 dp)
+#5 LAYOUT OVERLAP « ? » over the touchable « 关闭面板 » (9 x 19 dp)
+#5 LAYOUT OVERLAP « 用于：录音棚底鼓 » over the touchable « 关闭面板 » (150 x 27 dp)
+#5 LAYOUT OVERLAP « 收藏 » over the touchable « 关闭面板 » (37 x 27 dp)
+#5 LAYOUT OVERLAP « 氛围 » over the touchable « 关闭面板 » (37 x 27 dp)
+#5 LAYOUT OVERLAP « 色彩 » over the touchable « 关闭面板 » (4 x 27 dp)
+#5 LAYOUT OVERLAP « 风格： » over the touchable « 关闭面板 » (50 x 25 dp)
+#5 LAYOUT OVERLAP « Acid » over the touchable « 关闭面板 » (40 x 27 dp)
+#5 LAYOUT OVERLAP « Techno » over the touchable « 关闭面板 » (67 x 27 dp)
+#5 LAYOUT OVERLAP « DnB » over the touchable « 关闭面板 » (37 x 27 dp)
+#5 LAYOUT OVERLAP « Dubstep » over the touchable « 关闭面板 » (44 x 27 dp)
+#5 LAYOUT OVERLAP « 冲击力 » over the touchable « 关闭面板 » (56 x 27 dp)
+#5 LAYOUT OVERLAP « EDM 抽吸 » over the touchable « 关闭面板 » (85 x 27 dp)
+#5 LAYOUT OVERLAP « 脆 » over the touchable « 关闭面板 » (19 x 27 dp)
+#5 LAYOUT OVERLAP « Lo-Fi 磁带 » over the touchable « 关闭面板 » (89 x 6 dp)
+#5 LAYOUT OVERLAP « 小房间 » over the touchable « 关闭面板 » (56 x 6 dp)
+#5 LAYOUT OVERLAP « 轰鸣 » over the touchable « 关闭面板 » (37 x 6 dp)
+#5 LAYOUT CONTRAST « Lo-Fi 磁带 » 4.20:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « 小房间 » 4.10:1 (needs 4.5:1, 14 sp)
+#5 LAYOUT CONTRAST « 轰鸣 » 3.45:1 (needs 4.5:1, 14 sp)
+#5 > touche 143 333
+#5 DOIGT pad_fx_4 « 打击垫 5 · 拍手 »
+#6 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE c53b78ebf6 | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=34 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « 无效果 » over the touchable « 关闭面板 » (56 x 27 dp)
+#6 LAYOUT OVERLAP « 点一个氛围试试：随时可以用撤销回去。 » over the touchable « 关闭面板 » (302 x 25 dp)
+#6 LAYOUT OVERLAP « 手指按住一个氛围来试听；松手，原来的声音就回来了。 » over the touchable « 关闭面板 » (369 x 49 dp)
+#6 LAYOUT OVERLAP « XY 打击垫，上下： » over the touchable « 关闭面板 » (145 x 25 dp)
+#6 LAYOUT OVERLAP « 空间 » over the touchable « 关闭面板 » (37 x 27 dp)
+#6 LAYOUT OVERLAP « 脏度 » over the touchable « 关闭面板 » (37 x 27 dp)
+#6 LAYOUT OVERLAP « 动感 » over the touchable « 关闭面板 » (37 x 27 dp)
+#6 LAYOUT OVERLAP « ↑ 遥远 » over the touchable « 关闭面板 » (52 x 23 dp)
+#6 LAYOUT OVERLAP « ← 暗 » over the touchable « 关闭面板 » (35 x 23 dp)
+#6 LAYOUT OVERLAP « ↓ 干 » over the touchable « 关闭面板 » (35 x 23 dp)
+#6 LAYOUT OVERLAP « 明亮 → » over the touchable « 关闭面板 » (52 x 23 dp)
+#6 LAYOUT OVERLAP « 滑动手指，实时折腾声音。点两下：回到原始声音。 » over the touchable « 关闭面板 » (353 x 49 dp)
+#6 LAYOUT OVERLAP « 色彩 » over the touchable « 关闭面板 » (31 x 31 dp)
+#6 LAYOUT OVERLAP « 中性 » over the touchable « 关闭面板 » (31 x 23 dp)
+#6 LAYOUT OVERLAP « 脏度 » over the touchable « 关闭面板 » (31 x 31 dp)
+#6 LAYOUT OVERLAP « 0 » over the touchable « 关闭面板 » (9 x 19 dp)
+#6 LAYOUT OVERLAP « 动感 » over the touchable « 关闭面板 » (31 x 31 dp)
+#6 LAYOUT OVERLAP « 空间 » over the touchable « 关闭面板 » (31 x 31 dp)
+#6 LAYOUT OVERLAP « 公共混响和回声 » over the touchable « 关闭面板 » (131 x 27 dp)
+#6 LAYOUT OVERLAP « 和弦 ✓ · 拍手：在这里调 » over the touchable « 关闭面板 » (185 x 25 dp)
+#6 LAYOUT OVERLAP « 混响 发送 » over the touchable « 关闭面板 » (80 x 27 dp)
+#6 LAYOUT OVERLAP « 0% » over the touchable « 关闭面板 » (31 x 23 dp)
+#6 > glisse 39 1326 180 1326
+#6 DOIGT send_20_0 « 混响 发送 »
+#7 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 7641ea2805 | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « 和弦 ✓ · 拍手 ✓ » over the touchable « 关闭面板 » (120 x 25 dp)
+#7 LAYOUT OVERLAP « 22% » over the touchable « 关闭面板 » (43 x 23 dp)
+#7 > glisse 400 1180 400 600
+#7 DOIGT rien
+#8 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 8a09d86d76 | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « 手指按住一个氛围来试听；松手，原来的声音就回来了。 » over the touchable « 关闭面板 » (369 x 41 dp)
+#8 LAYOUT OVERLAP « 回声 发送 » over the touchable « 关闭面板 » (80 x 27 dp)
+#8 > glisse 39 1299 120 1299
+#8 DOIGT send_20_1 « 回声 发送 »
+#9 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 31950506ee | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 11% » over the touchable « 关闭面板 » (43 x 23 dp)
+#9 > touche 545 108
+#9 DOIGT pad_sheet_close « 关闭 »
+#10 ROUTE console/tab_Mix | MODE pro | EMPREINTE 203950d5c5 | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=false
+#10 SON Son : rien ne joue.
+#10 > touche 161 982
+#10 DOIGT tuto_play_mine «  听你的成果 »
+#11 ROUTE console/tab_Mix | MODE pro | EMPREINTE f3a4bfb34e | project=p-712408f1 tuto=trap/Pro active=true step=reverb done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#11 SON Son : le morceau joue (partie « B »).
+#11 > touche 514 1063
+#11 DOIGT tuto_next_big « 下一步  »
+#12 ROUTE console/tab_Mix | MODE pro | EMPREINTE 38352c4a50 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#12 SON Son : le morceau joue (partie « B »).
+#12 > touche 531 382
+#12 DOIGT strip_more_6 « 旋律 »
+#13 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE b17b0359a7 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#13 SON Son : le morceau joue (partie « B »).
+#13 LAYOUT OVERLAP « 旋律 » over the touchable « 关闭面板 » (49 x 37 dp)
+#13 LAYOUT OVERLAP « 声音原样：不加效果，宏回到初始位置。 » over the touchable « 关闭面板 » (302 x 10 dp)
+#13 > glisse 39 1326 200 1326
+#13 DOIGT send_6_1 « 回声 发送 »
+#14 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE c7fc03457f | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#14 SON Son : le morceau joue (partie « A »).
+#14 LAYOUT OVERLAP « 26% » over the touchable « 关闭面板 » (43 x 23 dp)
+#14 > glisse 400 1037 400 250
+#14 DOIGT rien
+#15 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 84a1a57409 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#15 SON Son : le morceau joue (partie « A »).
+#15 > glisse 480 290 480 1250
+#15 DOIGT rien
+#16 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE b44371491c | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#16 SON Son : le morceau joue (partie « A »).
+#16 LAYOUT OVERLAP «  正在播放的内容 » over the touchable « 关闭面板 » (118 x 55 dp)
+#16 LAYOUT OVERLAP «  曲线 » over the touchable « 关闭面板 » (42 x 27 dp)
+#16 LAYOUT OVERLAP « 效果 » over the touchable « 关闭面板 » (37 x 27 dp)
+#16 LAYOUT OVERLAP « 从 A 到 Z 教程 » over the touchable « 关闭面板 » (109 x 25 dp)
+#16 LAYOUT OVERLAP « ✓ 这一步完成了：关闭此窗口继续。 » over the touchable « 关闭面板 » (302 x 27 dp)
+#16 LAYOUT OVERLAP « 用于：旋律 » over the touchable « 关闭面板 » (94 x 27 dp)
+#16 LAYOUT OVERLAP « 色彩 » over the touchable « 关闭面板 » (37 x 27 dp)
+#16 LAYOUT OVERLAP « 肥厚贝斯 » over the touchable « 关闭面板 » (75 x 27 dp)
+#16 LAYOUT OVERLAP « Growl » over the touchable « 关闭面板 » (53 x 27 dp)
+#16 LAYOUT OVERLAP « Dubstep Wob » over the touchable « 关闭面板 » (122 x 27 dp)
+#16 LAYOUT OVERLAP « DnB Reese » over the touchable « 关闭面板 » (98 x 27 dp)
+#16 LAYOUT OVERLAP « 抽吸 » over the touchable « 关闭面板 » (37 x 27 dp)
+#16 LAYOUT OVERLAP « 失真 » over the touchable « 关闭面板 » (37 x 27 dp)
+#16 LAYOUT OVERLAP « ↑ 遥远 » over the touchable « 关闭面板 » (52 x 20 dp)
+#16 > appui-long 318 911
+#16 DOIGT fx_preset_edm_pump « EDM 抽吸 »
+#17 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE b44371491c | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#17 SON Son : le morceau joue (partie « A »).
+#17 > touche 62 983
+#17 DOIGT fx_preset_crunch « 脆 »
+#18 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 2d2469e7ea | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#18 SON Son : le morceau joue (partie « A »).
+#18 LAYOUT OVERLAP « “脆”还会设置： » over the touchable « 关闭面板 » (132 x 27 dp)
+#18 LAYOUT OVERLAP « 40% » over the touchable « 关闭面板 » (43 x 23 dp)
+#18 LAYOUT OVERLAP « 只加一点颗粒感，增加咬劲。 » over the touchable « 关闭面板 » (218 x 25 dp)
+#18 LAYOUT OVERLAP « 手指按住一个氛围来试听；松手，原来的声音就回来了。 » over the touchable « 关闭面板 » (369 x 46 dp)
+#18 > touche 453 190
+#18 DOIGT strip_curves_6 «  曲线 »
+#19 ROUTE console/tab_Mix | MODE pro | EMPREINTE 43dca28cd8 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#19 SON Son : le morceau joue (partie « A »).
+#19 > touche 199 391
+#19 DOIGT automation_add «  自动化一个参数 »
+#20 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE 3b482d0089 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#20 SON Son : le morceau joue (partie « A »).
+#20 LAYOUT CONTRAST « 808 » 1.66:1 (needs 4.5:1, 14 sp)
+#20 > touche 308 733
+#20 DOIGT pick_filter_6 « 滤波器（扫频） »
+#21 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0a19a34354 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#21 SON Son : le morceau joue (partie « A »).
+#21 LAYOUT CUT « 1 » drawn past its parent's edge (down, 18 dp shown of 21)
+#21 LAYOUT CUT « 2 » drawn past its parent's edge (down, 18 dp shown of 21)
+#21 > glisse 160 450 540 310
+#21 DOIGT rien
+#22 ROUTE console/tab_Mix | MODE pro | EMPREINTE d85fc40655 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#22 SON Son : le morceau joue (partie « A »).
+#22 > touche 517 1063
+#22 DOIGT tuto_next « 下一步  »
+#23 ROUTE console/tab_Mix | MODE pro | EMPREINTE fd4db63070 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#23 SON Son : le morceau joue (partie « A »).
+#23 > touche 308 898
+#23 DOIGT tuto_do «   我来做 »
+#24 ROUTE dialogue:effects_box_6 | MODE pro | EMPREINTE 45d9d7041f | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#24 SON Son : le morceau joue (partie « A »).
+#24 > glisse 82 1182 210 1182
+#24 DOIGT send_6_1 « 回声 发送 »
+#25 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE b765cf029c | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#25 SON Son : le morceau joue (partie « A »).
+#25 LAYOUT CONTRAST « 25% » 3.63:1 (needs 4.5:1, 14 sp)
+#25 > glisse 480 200 480 800
+#25 DOIGT rien
+#26 ROUTE dialogue:effects_box_6 | MODE pro | EMPREINTE 9df9e57c1f | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#26 SON Son : le morceau joue (partie « A »).
+#26 > touche 389 463
+#26 DOIGT fx_preset_crunch « 脆 »
+#27 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 07d48622b8 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#27 SON Son : le morceau joue (partie « C »).
+#27 LAYOUT CONTRAST « 取消 » 1.22:1 (needs 4.5:1, 14 sp)
+#27 LAYOUT CONTRAST « 替换 » 1.22:1 (needs 4.5:1, 14 sp)
+#27 > touche 533 785
+#27 DOIGT fx_overwrite_ok « 替换 »
+#28 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 4e590b871b | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#28 SON Son : le morceau joue (partie « C »).
+#28 > glisse 480 1090 480 400
+#28 DOIGT rien (texte « 滑动手指，实时折腾声音。点两下：回到原始声音。 »)
+#29 ROUTE dialogue:effects_box_6 | MODE pro | EMPREINTE b47c16a0f2 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=35 chapters=1,2,3,4,5,6,7,8,9,10,11,12 playing=true
+#29 SON Son : le morceau joue (partie « C »).
+#29 > glisse 82 1182 210 1182
+#29 DOIGT send_6_1 « 回声 发送 »
+#30 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 404017a25f | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#30 SON Son : le morceau joue (partie « C »).
+#30 > touche 518 1299
+#30 DOIGT fx_close « 关闭 »
+#31 ROUTE console/tab_Mix | MODE pro | EMPREINTE 6aa5075fe2 | project=p-712408f1 tuto=trap/Pro active=true step=delay done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#31 SON Son : le morceau joue (partie « C »).
+#31 > touche 521 1052
+#31 DOIGT tuto_chapter_next_folded « 下一章 »
+#32 ROUTE console/tab_Mix | MODE pro | EMPREINTE d6a772b88c | project=p-712408f1 tuto=trap/Pro active=true step=levels done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#32 SON Son : le morceau joue (partie « C »).
+#32 LAYOUT CONTRAST « +0.0 » 1.24:1 (needs 4.5:1, 12 sp)
+#32 > glisse 444 262 444 300
+#32 DOIGT volume_5 « 和弦 的音量 »
+#33 ROUTE console/tab_Mix | MODE pro | EMPREINTE 49393eb98c | project=p-712408f1 tuto=trap/Pro active=true step=levels done=36 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#33 SON Son : le morceau joue (partie « C »).
+#33 > glisse 536 262 536 305
+#33 DOIGT volume_6 « 旋律 的音量 »
+#34 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7353c7f80b | project=p-712408f1 tuto=trap/Pro active=true step=levels done=37 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#34 SON Son : le morceau joue (partie « C »).
+#34 > touche 514 1063
+#34 DOIGT tuto_next_big « 下一步  »
+#35 ROUTE console/tab_Mix | MODE pro | EMPREINTE 0fd7d1323b | project=p-712408f1 tuto=trap/Pro active=true step=meters done=37 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#35 SON Son : le morceau joue (partie « C »).
+#35 > touche 308 979
+#35 DOIGT tuto_mark «   明白了 »
+#36 ROUTE console/tab_Mix | MODE pro | EMPREINTE 1f2569d688 | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#36 SON Son : le morceau joue (partie « C »).
+#36 > touche 559 677
+#36 DOIGT tuto_fold
+#37 ROUTE console/tab_Mix | MODE pro | EMPREINTE e8342a8d8e | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#37 SON Son : le morceau joue (partie « C »).
+#37 > glisse 590 850 590 450
+#37 DOIGT rien
+#38 ROUTE console/tab_Mix | MODE pro | EMPREINTE 2ff4ad326a | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#38 SON Son : le morceau joue (partie « C »).
+#38 > glisse 590 850 590 350
+#38 DOIGT rien
+#39 ROUTE console/tab_Mix | MODE pro | EMPREINTE 938808e48f | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#39 SON Son : le morceau joue (partie « C »).
+#39 > touche 199 397
+#39 DOIGT automation_add «  自动化一个参数 »
+#40 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE f4e37df25a | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#40 SON Son : le morceau joue (partie « C »).
+#40 LAYOUT CONTRAST « 808 » 1.53:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « 旋律 » 4.04:1 (needs 4.5:1, 16 sp)
+#40 LAYOUT CONTRAST « 给这条音轨加一个滤波器，让它打开或关上：最容易听出来的效果。 » 4.17:1 (needs 4.5:1, 13 sp)
+#40 > touche 308 733
+#40 DOIGT pick_filter_6 « 滤波器（扫频） »
+#41 ROUTE console/tab_Mix | MODE pro | EMPREINTE 04cb4dce28 | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#41 SON Son : le morceau joue (partie « C »).
+#41 LAYOUT CUT « 3 » drawn past its parent's edge (down, 18 dp shown of 21)
+#41 LAYOUT CUT « 4 » drawn past its parent's edge (down, 18 dp shown of 21)
+#41 > glisse 150 790 550 650
+#41 DOIGT rien
+#42 ROUTE console/tab_Mix | MODE pro | EMPREINTE edcc2d6f47 | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#42 SON Son : le morceau joue (partie « C »).
+#42 > glisse 590 250 590 900
+#42 DOIGT rien
+#43 ROUTE console/tab_Mix | MODE pro | EMPREINTE f0874cdb48 | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#43 SON Son : le morceau joue (partie « C »).
+#43 > glisse 590 200 590 880
+#43 DOIGT rien
+#44 ROUTE console/tab_Mix | MODE pro | EMPREINTE 8670db4134 | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#44 SON Son : le morceau joue (partie « C »).
+#44 > touche 84 223
+#44 DOIGT strip_more_0 « 鼓 »
+#45 ROUTE dialogue:pad_sheet | MODE pro | EMPREINTE 4e33a8a750 | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#45 SON Son : le morceau joue (partie « C »).
+#45 LAYOUT OVERLAP « 显示它的声音 » over the touchable « 关闭面板 » (147 x 37 dp)
+#45 LAYOUT OVERLAP « 录音棚底鼓 » over the touchable « 关闭面板 » (93 x 27 dp)
+#45 LAYOUT OVERLAP « -0.5 dB » over the touchable « 关闭面板 » (70 x 23 dp)
+#45 LAYOUT OVERLAP « 808 » over the touchable « 关闭面板 » (37 x 27 dp)
+#45 LAYOUT OVERLAP « -1.0 dB » over the touchable « 关闭面板 » (70 x 23 dp)
+#45 LAYOUT OVERLAP « 军鼓 » over the touchable « 关闭面板 » (37 x 27 dp)
+#45 LAYOUT OVERLAP « +1.0 dB » over the touchable « 关闭面板 » (70 x 23 dp)
+#45 LAYOUT OVERLAP « 军鼓 2 » over the touchable « 关闭面板 » (54 x 27 dp)
+#45 LAYOUT OVERLAP « +0.0 dB » over the touchable « 关闭面板 » (70 x 23 dp)
+#45 LAYOUT OVERLAP « 拍手 » over the touchable « 关闭面板 » (37 x 27 dp)
+#45 LAYOUT OVERLAP « 踩镲 » over the touchable « 关闭面板 » (37 x 27 dp)
+#45 LAYOUT OVERLAP « 开镲 » over the touchable « 关闭面板 » (37 x 27 dp)
+#45 LAYOUT OVERLAP « 低音嗵鼓 » over the touchable « 关闭面板 » (75 x 27 dp)
+#45 > touche 545 108
+#45 DOIGT pad_sheet_close « 关闭 »
+#46 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4576d103eb | project=p-712408f1 tuto=trap/Pro active=true step=meters done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#46 SON Son : le morceau joue (partie « C »).
+#46 > touche 521 1052
+#46 DOIGT tuto_chapter_next_folded « 下一章 »
+#47 ROUTE console/tab_Mix | MODE pro | EMPREINTE 18b23c74bb | project=p-712408f1 tuto=trap/Pro active=true step=loudness done=38 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=true
+#47 SON Son : le morceau joue (partie « C »).
+#47 LAYOUT CUT « 轮到你：在“总输出”里，把“目标响度”设为“自动（按风格）”：它瞄准 trap 曲子的响度（约 −8.5 LUFS）。内置限制器永远在最后，防止声音过载。 » ellipsized (« … »)
+#47 > touche 236 246
+#47 DOIGT loudness_target_AUTO « 自动（Trap） · −8.5 LUFS »
+#48 ROUTE console/tab_Mix | MODE pro | EMPREINTE a9f00b9e72 | project=p-712408f1 tuto=trap/Pro active=true step=loudness done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#48 SON Son : le morceau joue (partie « C »).
+#48 > attends 20
+#49 ROUTE console/tab_Mix | MODE pro | EMPREINTE 8a48ea9c78 | project=p-712408f1 tuto=trap/Pro active=true step=loudness done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#49 SON Son : le morceau joue (partie « A »).
+#49 > touche 308 852
+#49 DOIGT master_pro « 高级：专业母带 »
+#50 ROUTE console/tab_Mix | MODE pro | EMPREINTE 228a4d8911 | project=p-712408f1 tuto=trap/Pro active=true step=loudness done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#50 SON Son : le morceau joue (partie « A »).
+#50 > glisse 590 850 590 220
+#50 DOIGT rien
+#51 ROUTE console/tab_Mix | MODE pro | EMPREINTE 33e4e7d50a | project=p-712408f1 tuto=trap/Pro active=true step=loudness done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#51 SON Son : le morceau joue (partie « A »).
+#51 > touche 337 867
+#51 DOIGT pro_mono_120 « 120 Hz »
+#52 ROUTE console/tab_Mix | MODE pro | EMPREINTE 89c42491aa | project=p-712408f1 tuto=trap/Pro active=true step=loudness done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#52 SON Son : le morceau joue (partie « A »).
+#52 > touche 521 1052
+#52 DOIGT tuto_chapter_next_folded « 下一章 »
+#53 ROUTE console/tab_Mix | MODE pro | EMPREINTE 002e0d0aa1 | project=p-712408f1 tuto=trap/Pro active=true step=formats done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#53 SON Son : le morceau joue (partie « A »).
+#53 LAYOUT CUT « WAV 给要在上面录音的说唱歌手（录音棚品质），M4A 给朋友（轻巧的文件）。 » ellipsized (« … »)
+#53 > touche 308 1052
+#53 DOIGT tuto_folded_text « WAV 给要在上面录音的说唱歌手（录音棚品质），M4A 给朋友（轻巧的文件）。 »
+#54 ROUTE console/tab_Mix | MODE pro | EMPREINTE 72e039b0f7 | project=p-712408f1 tuto=trap/Pro active=true step=formats done=39 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#54 SON Son : le morceau joue (partie « A »).
+#54 > touche 308 979
+#54 DOIGT tuto_mark «   明白了 »
+#55 ROUTE console/tab_Mix | MODE pro | EMPREINTE f90a8cf511 | project=p-712408f1 tuto=trap/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#55 SON Son : le morceau joue (partie « A »).
+#55 > touche 554 1151
+#55 DOIGT thumb_share « 分享我的歌 »
+#55 DIALOGUE 0.5 s
+#56 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 50a66fd34b | project=p-712408f1 tuto=trap/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#56 SON Son : le morceau joue (partie « A »).
+#56 LAYOUT OVERLAP « 准备好分享了吗？ » over the touchable « 关闭面板 » (196 x 37 dp)
+#56 LAYOUT OVERLAP « ↓ 下面还有 » over the touchable « 关闭面板 » (78 x 24 dp)
+#56 LAYOUT OVERLAP « 名称 » over the touchable « 关闭面板 » (33 x 25 dp)
+#56 LAYOUT OVERLAP « 3:26 » over the touchable « 关闭面板 » (55 x 30 dp)
+#56 LAYOUT OVERLAP « 9 个段落 · 4 个不同部分 » over the touchable « 关闭面板 » (181 x 55 dp)
+#56 LAYOUT OVERLAP « 音量：−8.5，你的风格的常用音量 » over the touchable « 关闭面板 » (237 x 49 dp)
+#56 LAYOUT OVERLAP « 详情 » over the touchable « 关闭面板 » (23 x 15 dp)
+#56 LAYOUT OVERLAP «  停止 » over the touchable « 关闭面板 » (42 x 27 dp)
+#56 LAYOUT OVERLAP « 歌曲保留名称“我的项目 1”。 » over the touchable « 关闭面板 » (211 x 25 dp)
+#56 LAYOUT OVERLAP « 目标响度 » over the touchable « 关闭面板 » (75 x 27 dp)
+#56 LAYOUT OVERLAP « 流媒体 » over the touchable « 关闭面板 » (56 x 27 dp)
+#56 LAYOUT OVERLAP « 俱乐部 » over the touchable « 关闭面板 » (56 x 27 dp)
+#56 LAYOUT OVERLAP « 自动（按风格） » over the touchable « 关闭面板 » (131 x 27 dp)
+#56 LAYOUT OVERLAP « 一切就绪：没有忘关的独奏，没有被静音的音轨。 » over the touchable « 关闭面板 » (336 x 55 dp)
+#56 LAYOUT OVERLAP « M4A · 适合分享 » over the touchable « 关闭面板 » (134 x 27 dp)
+#56 LAYOUT OVERLAP « WAV · 最高品质 » over the touchable « 关闭面板 » (135 x 27 dp)
+#56 LAYOUT OVERLAP «   分享 » over the touchable « 关闭面板 » (49 x 31 dp)
+#56 LAYOUT OVERLAP « 我的文件 » over the touchable « 关闭面板 » (75 x 27 dp)
+#56 LAYOUT OVERLAP « 找到并分享：M4A、WAV、视频、.zip » over the touchable « 关闭面板 » (226 x 49 dp)
+#56 > touche 418 1083
+#56 DOIGT share_format_Wav « WAV · 最高品质 »
+#56 DIALOGUE 0.2 s
+#57 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 1a20e554f9 | project=p-712408f1 tuto=trap/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#57 SON Son : le morceau joue (partie « C »).
+#57 > touche 308 1179
+#57 DOIGT share_go «   分享 »
+#57 DIALOGUE 0.3 s
+#58 ROUTE dialogue:share_progress | MODE pro | EMPREINTE f403c6259a | project=p-712408f1 tuto=trap/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#58 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#58 > touche 515 815
+#58 DOIGT share_cancel « 取消 »
+#58 DIALOGUE 0.2 s
+#59 ROUTE console/tab_Mix | MODE pro | EMPREINTE 066c6ad4fe | project=p-712408f1 tuto=trap/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#59 SON Son : le morceau joue (partie « C »).
+#59 > touche 554 1151
+#59 DOIGT thumb_share « 分享我的歌 »
+#59 DIALOGUE 0.3 s
+#60 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 1a20e554f9 | project=p-712408f1 tuto=trap/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#60 SON Son : le morceau joue (partie « C »).
+#60 > touche 308 1179
+#60 DOIGT share_go «   分享 »
+#60 DIALOGUE 0.3 s
+#61 ROUTE dialogue:share_progress | MODE pro | EMPREINTE a0dc8c80ab | project=p-712408f1 tuto=trap/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#61 SON Son : le morceau joue (partie « C ») ; export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#61 > attends 20
+#61 PARTAGE 我的歌曲-歌曲-20261224-055739.wav
+#61 DIALOGUE 19.1 s
+#62 ROUTE dialogue:« 分享我的歌 · 我的歌曲-歌曲-20261224-05573 » | MODE pro | EMPREINTE d39ffa2d22 | project=p-712408f1 tuto=trap/Pro active=true step=share done=40 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=true
+#62 SON Son : le morceau joue (partie « C »).
+#62 > touche 308 602
+#62 DOIGT vue « WhatsApp »
+#62 DIALOGUE 0.3 s
+#63 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE adb9339474 | project=p-712408f1 tuto=trap/Pro active=true step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#63 SON Son : le morceau joue (partie « C »).
+#63 > touche 536 871
+#63 DOIGT share_bilan_ok « 好 »
+#63 DIALOGUE 0.2 s
+#64 ROUTE console/tab_Mix | MODE pro | EMPREINTE f49ae88e15 | project=p-712408f1 tuto=trap/Pro active=true step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#64 SON Son : le morceau joue (partie « C »).
+#64 > touche 308 901
+#64 DOIGT tuto_end_play «  停止 »
+#65 ROUTE console/tab_Mix | MODE pro | EMPREINTE c91aa6a559 | project=p-712408f1 tuto=trap/Pro active=true step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 308 901
+#65 DOIGT tuto_end_play «  听我的歌 »
+#66 ROUTE console/tab_Mix | MODE pro | EMPREINTE cc5538354f | project=p-712408f1 tuto=trap/Pro active=true step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#66 SON Son : le morceau joue (partie « B »).
+#66 > touche 452 513
+#66 DOIGT help_感知响度（LUFS） « “感知响度（LUFS）”是什么？ »
+#66 AIDE help_
+#67 ROUTE dialogue:« 感知响度（LUFS） » | MODE pro | EMPREINTE 3a4885b45c | project=p-712408f1 tuto=trap/Pro active=true step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#67 SON Son : le morceau joue (partie « B »).
+#67 > touche 519 805
+#67 DOIGT #6431 « 知道了 »
+#68 ROUTE console/tab_Mix | MODE pro | EMPREINTE cfc5254f42 | project=p-712408f1 tuto=trap/Pro active=true step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#68 SON Son : le morceau joue (partie « B »).
+#68 > touche 308 1063
+#68 DOIGT tuto_end_close «  关闭教程 »
+#69 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4e841f8437 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#69 SON Son : le morceau joue (partie « A »).
+#69 > touche 308 1075
+#69 DOIGT guide_bar « 向导 »
+#70 ROUTE console/tab_Mix | MODE pro | EMPREINTE 7812634676 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#70 SON Son : le morceau joue (partie « A »).
+#70 LAYOUT CONTRAST « 第 0 章 · 框架 » 4.24:1 (needs 4.5:1, 12 sp)
+#70 > touche 462 1081
+#70 DOIGT guide_card_below « ↓ 选项 »
+#71 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4a8bc94ae3 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#71 SON Son : le morceau joue (partie « A »).
+#71 LAYOUT CONTRAST « ↗ » 3.47:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « 修改速度 » 4.02:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « ↗ » 3.50:1 (needs 4.5:1, 14 sp)
+#71 LAYOUT CONTRAST « 换调 » 4.08:1 (needs 4.5:1, 14 sp)
+#71 > touche 462 1081
+#71 DOIGT guide_card_below « ↓ 卡片 »
+#72 ROUTE console/tab_Mix | MODE pro | EMPREINTE 3d4654f2fa | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#72 SON Son : le morceau joue (partie « A »).
+#72 > glisse 400 1030 400 580
+#72 DOIGT guide_stage_-1 « ✓ »
+#73 ROUTE console/tab_Mix | MODE pro | EMPREINTE bad47f0b24 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#73 SON Son : le morceau joue (partie « A »).
+#73 LAYOUT CONTRAST « ✓ » 2.00:1 (needs 3.0:1, 14 sp)
+#73 > glisse 400 1000 400 600
+#73 DOIGT guide_stage_5 « 2/3 »
+#74 ROUTE console/tab_Mix | MODE pro | EMPREINTE cc0a35ed33 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#74 SON Son : le morceau joue (partie « A »).
+#74 > touche 308 913
+#74 DOIGT guide_stage_6 « 0/6 »
+#75 ROUTE console/tab_Mix | MODE pro | EMPREINTE 43faaac429 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#75 SON Son : le morceau joue (partie « A »).
+#75 LAYOUT CONTRAST « ○ » 1.53:1 (needs 4.5:1, 16 sp)
+#75 LAYOUT CONTRAST « 每条音轨在立体声中的位置 » 1.63:1 (needs 4.5:1, 14 sp)
+#75 > touche 308 1036
+#75 DOIGT guide_item_mix.pans « ○ »
+#76 ROUTE console/tab_Mix | MODE pro | EMPREINTE a4e8413181 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#76 SON Son : le morceau joue (partie « A »).
+#76 LAYOUT CONTRAST « 第 6 章 · 电平和母带 » 4.37:1 (needs 4.5:1, 12 sp)
+#76 > touche 462 1081
+#76 DOIGT guide_card_below « ↓ 选项 »
+#77 ROUTE console/tab_Mix | MODE pro | EMPREINTE 658f37ce4c | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#77 SON Son : le morceau joue (partie « A »).
+#77 > touche 348 839
+#77 DOIGT guide_option_place « 帮我摆放 »
+#78 ROUTE console/tab_Mix | MODE pro | EMPREINTE 48279ba7e7 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#78 SON Son : le morceau joue (partie « A »).
+#78 LAYOUT OVERLAP « 我的项目 1 » over « 已完成：帮我摆放。 » (91 x 21 dp)
+#78 LAYOUT OVERLAP « 这个段落 » over « 撤销 » (30 x 6 dp)
+#78 LAYOUT OVERLAP « 我的项目 1 » over the touchable « 关闭 » (93 x 30 dp)
+#78 LAYOUT OVERLAP « 专业 » over the touchable « 关闭 » (33 x 27 dp)
+#78 LAYOUT OVERLAP « 这个段落 » over the touchable « 关闭 » (47 x 20 dp)
+#78 LAYOUT OVERLAP « 撤销 » over the touchable « 播放这个段落 播放这个段落 » (32 x 27 dp)
+#78 LAYOUT CONTRAST « 撤销 » 3.63:1 (needs 4.5:1, 14 sp)
+#78 LAYOUT LABEL « done_bar » touchable without text nor description
+#78 > touche 308 539
+#78 DOIGT guide_bar « 向导 »
+#79 ROUTE console/tab_Mix | MODE pro | EMPREINTE 4c4ddd7d99 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#79 SON Son : le morceau joue (partie « A »).
+#79 > glisse 540 300 540 800
+#79 DOIGT rien
+#80 ROUTE console/tab_Mix | MODE pro | EMPREINTE 824d426e5b | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#80 SON Son : le morceau joue (partie « A »).
+#80 > touche 324 382
+#80 DOIGT strip_more_5 « 和弦 »
+#81 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 52862436af | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#81 SON Son : le morceau joue (partie « A »).
+#81 LAYOUT OVERLAP « 和弦 » over the touchable « 关闭面板 » (49 x 37 dp)
+#81 LAYOUT OVERLAP « 静音 » over the touchable « 关闭面板 » (37 x 27 dp)
+#81 LAYOUT OVERLAP « 独奏 » over the touchable « 关闭面板 » (37 x 27 dp)
+#81 LAYOUT OVERLAP « 音量 » over the touchable « 关闭面板 » (40 x 31 dp)
+#81 LAYOUT OVERLAP « -3.4 dB » over the touchable « 关闭面板 » (70 x 23 dp)
+#81 LAYOUT OVERLAP « 声像 » over the touchable « 关闭面板 » (40 x 31 dp)
+#81 LAYOUT OVERLAP « 右 8% » over the touchable « 关闭面板 » (55 x 27 dp)
+#81 LAYOUT OVERLAP « 已放置的效果：2 / 8 » over the touchable « 关闭面板 » (172 x 27 dp)
+#81 LAYOUT OVERLAP « 1. 自动声像 » over the touchable « 关闭面板 » (94 x 27 dp)
+#81 LAYOUT OVERLAP « 播放于： » over the touchable « 关闭面板 » (67 x 25 dp)
+#81 LAYOUT OVERLAP « 全部 » over the touchable « 关闭面板 » (37 x 27 dp)
+#81 LAYOUT OVERLAP « A · 副歌 » over the touchable « 关闭面板 » (67 x 27 dp)
+#81 LAYOUT OVERLAP « B · 前奏 » over the touchable « 关闭面板 » (65 x 27 dp)
+#81 LAYOUT OVERLAP « 2. 合唱效果 » over the touchable « 关闭面板 » (97 x 27 dp)
+#81 LAYOUT OVERLAP « 效果可以只在某些段落播放：点它们的字母。 » over the touchable « 关闭面板 » (336 x 25 dp)
+#81 LAYOUT OVERLAP « 这个音色上也设置了： » over the touchable « 关闭面板 » (188 x 27 dp)
+#81 LAYOUT OVERLAP « 公共混响 » over the touchable « 关闭面板 » (75 x 27 dp)
+#81 LAYOUT OVERLAP « 24% » over the touchable « 关闭面板 » (43 x 23 dp)
+#81 > glisse 327 485 390 485
+#81 DOIGT sheet_pan_5 « 声像 »
+#82 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 8b3191c3da | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#82 SON Son : le morceau joue (partie « A »).
+#82 LAYOUT OVERLAP « 右 34% » over the touchable « 关闭面板 » (67 x 27 dp)
+#82 > touche 77 189
+#82 DOIGT sheet_mute_5 « 静音 »
+#83 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 4c8bddf86c | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#83 SON Son : le morceau joue (partie « C »).
+#83 > retour
+#83 RETOUR
+#84 ROUTE console/tab_Mix | MODE pro | EMPREINTE c930f98aa6 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#84 SON Son : le morceau joue (partie « C »).
+#84 > touche 297 465
+#84 DOIGT mute_5 « 和弦 的声音 »
+#85 ROUTE console/tab_Mix | MODE pro | EMPREINTE 734b104afb | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#85 SON Son : le morceau joue (partie « C »).
+#85 > touche 444 382
+#85 DOIGT strip_more_6 « 旋律 »
+#86 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 0f95e5c565 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#86 SON Son : le morceau joue (partie « C »).
+#86 LAYOUT OVERLAP « -4.0 dB » over the touchable « 关闭面板 » (70 x 23 dp)
+#86 LAYOUT OVERLAP « 居中 » over the touchable « 关闭面板 » (37 x 27 dp)
+#86 LAYOUT OVERLAP «  变化（1） » over the touchable « 关闭面板 » (73 x 27 dp)
+#86 LAYOUT OVERLAP « 已放置的效果：1 / 8 » over the touchable « 关闭面板 » (169 x 27 dp)
+#86 LAYOUT OVERLAP « 1. 滤波器 » over the touchable « 关闭面板 » (75 x 27 dp)
+#86 LAYOUT OVERLAP « 公共回声 » over the touchable « 关闭面板 » (75 x 27 dp)
+#86 > glisse 120 1200 120 600
+#86 DOIGT rien (texte « 脏度 »)
+#87 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 0b848ff9d0 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#87 SON Son : le morceau joue (partie « C »).
+#87 LAYOUT OVERLAP « XY 打击垫，上下： » over the touchable « 关闭面板 » (145 x 18 dp)
+#87 LAYOUT OVERLAP « ? » over the touchable « 关闭面板 » (9 x 15 dp)
+#87 > touche 163 1123
+#87 DOIGT fx_preset_distortion « 失真 »
+#88 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 07d48622b8 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#88 SON Son : le morceau joue (partie « C »).
+#88 > touche 533 785
+#88 DOIGT fx_overwrite_ok « 替换 »
+#89 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE e7c3e03b7b | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#89 SON Son : le morceau joue (partie « C »).
+#89 LAYOUT OVERLAP « 已放置的效果：0 / 8 » over the touchable « 关闭面板 » (173 x 9 dp)
+#89 LAYOUT OVERLAP « “失真”还会设置： » over the touchable « 关闭面板 » (150 x 27 dp)
+#89 LAYOUT OVERLAP « 暗 16% » over the touchable « 关闭面板 » (67 x 27 dp)
+#89 LAYOUT OVERLAP « 90% » over the touchable « 关闭面板 » (43 x 23 dp)
+#89 LAYOUT OVERLAP « 饱和又凶猛，像把音箱开到最大。 » over the touchable « 关闭面板 » (252 x 25 dp)
+#89 > touche 545 108
+#89 DOIGT strip_sheet_close « 关闭 »
+#90 ROUTE console/tab_Mix | MODE pro | EMPREINTE 23e7c8459d | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#90 SON Son : le morceau joue (partie « C »).
+#90 > touche 152 1151
+#90 DOIGT thumb_undo « 撤销 »
+#91 ROUTE auto_lane_0/tab_Mix | MODE pro | EMPREINTE 587c527979 | project=p-712408f1 tuto=trap/Pro active=false step=share done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=true
+#91 SON Son : le morceau joue (partie « C »).
+#91 > fin
+#91 BENCH-VERDICT ok where=seat.fin
+#91 FIN : fin

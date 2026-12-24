@@ -1,0 +1,7 @@
+Écran 196 (1200x540)
+texte « Partie à modifier » @ 650,89
+texte « A · Refrain » @ 692,146
+texte « B · Intro » @ 692,218
+icône ✓ « C · Couplet » @ 692,290
+icône + « Nouvelle partie vide » @ 692,364
+icône (crayon) « Renommer » @ 692,436

@@ -1,0 +1,44 @@
+Écran 54 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 副歌 小节 66/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+texte « 目标：自动（Trap） · −8.5 LUFS · 你的歌在 −13.0 LUFS。 » [coupé] @ 308,174
+bouton « 高级：专业母带 上限 −1.0 dB · 起音与释放 · 120 Hz 以下低音单声道 · A/B 试听 · 参考 » ⌃ @ 308,265
+texte « 峰值上限（压缩后测量） » @ 196,365
+bouton « ? » @ 372,365
+bouton « −1.0 dBTP » [sélectionné] @ 134,433
+bouton « −0.5 dBTP » @ 330,433
+bouton « −0.3 dBTP » @ 137,505
+texte « 母带处理链，按顺序 » @ 168,572
+bouton « ? » @ 316,572
+texte « 1. 均衡器 · 未放入 » @ 141,622
+texte « 2. 总线压缩（glue） · 未放入 » [coupé] @ 207,661
+texte « 导出你的曲子 第 16/16 章 · 第 1/2 步 · 专业 » @ 236,723
+icône (liste) « 章节 » @ 487,723
+icône ⌄ @ 559,723
+texte « WAV 给要在上面录音的说唱歌手（录音棚品质），M4A 给朋友（轻巧的文件）。 » @ 308,835
+texte « ▸ 为什么？ » @ 308,910
+bouton ✓ «   明白了 » @ 308,979
+icône ← «  上一步 » @ 99,1063
+icône « 下一步  » → @ 517,1063
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

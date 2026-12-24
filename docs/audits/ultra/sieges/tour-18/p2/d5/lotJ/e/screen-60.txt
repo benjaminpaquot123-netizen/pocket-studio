@@ -1,0 +1,79 @@
+Écran 60 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+bouton « Studio kick FX » @ 123,276
+bouton « 808 FX » @ 341,276
+bouton « Snare FX » @ 559,276
+bouton « Snare 2 » @ 777,276
+bouton « Clap » @ 123,354
+bouton « Hi-hat L 30 » @ 341,354
+bouton « Open hi-hat R 30 » @ 559,354
+bouton « Low tom » @ 777,354
+bouton « Mid tom R 45 » @ 123,432
+bouton « High tom » @ 341,432
+bouton « Rim FX R 50 » @ 559,432
+bouton « Cowbell » @ 777,432
+bouton « Cymbal FX R 40 » @ 123,510
+bouton « Shaker L 50 » @ 341,510
+bouton « Conga R 45 » @ 559,510
+bouton « Zap » @ 777,510
+bouton ● «  Record my pads » @ 402,594
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 759,594
+icône (chronomètre) «  1 » @ 580,594
+bouton « Kit: Studio + 808 » ▾ @ 142,594
+titre « STEPS: STUDIO KICK » @ 195,707
+bouton « ? » @ 327,707
+bouton « All pads » @ 791,708
+bouton « ? » @ 97,792
+texte « ◀ » @ 164,792
+bouton « 1 » @ 245,792
+bouton « 2 » [sélectionné] @ 326,792
+texte « ▶ » [désactivé] @ 407,792
+bouton « Follow » @ 510,792
+texte « Bar » @ 59,793
+texte « Bar 2/2 » @ 92,860
+texte « Studio kick » @ 115,889
+bouton « 1 1 » [coupé, état « hit, strength 50 % »] @ 90,937
+bouton « 2 » [coupé, état « empty »] @ 192,937
+bouton « 3 » [coupé, état « empty »] @ 294,937
+bouton « 4 » [coupé, état « empty »] @ 397,937
+bouton « 2 5 » [coupé, état « hit, strength 100 % »] @ 500,937
+bouton « 6 » [coupé, état « empty »] @ 603,937
+bouton « 7 » [coupé, état « empty »] @ 706,937
+bouton « 8 » [coupé, état « empty »] @ 809,937
+texte « The kick Chapter 2/16 · Done · Pro » @ 366,999
+icône (liste) « Chapters » @ 759,999
+icône ⌄ @ 843,999
+texte « Already done! » @ 94,1077
+texte « You already did this step. » @ 136,1105
+texte « ▸ Why? » @ 450,1143
+bouton ▶ «  Listen to the example » @ 493,1206
+icône ← « Previous » @ 60,1206
+bouton ▶ «  Listen to my song » @ 233,1206
+bouton « Next chapter  » → @ 727,1206
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

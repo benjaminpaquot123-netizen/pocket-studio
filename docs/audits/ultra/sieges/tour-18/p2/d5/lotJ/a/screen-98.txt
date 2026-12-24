@@ -1,0 +1,17 @@
+Écran 98 (588x1278)
+icône (maison) «  Beranda » @ 99,54
+texte « Proyekku » @ 375,54
+bouton (étincelles) «   Buatkan aku lagu » @ 294,147
+bouton + «   Lagu baru: gaya, demo, atau kosong » @ 294,243
+bouton (boîte, flèche vers le haut) « Impor lagu (.zip) » › @ 294,339
+bouton (dossier) « File-ku Temukan dan bagikan: M4A, WAV, video, .zip » › @ 272,447
+bouton « ? » @ 548,447
+bouton « Proyekku 2 TERBUKA baru saja · 120 BPM · Loop 1 birama tutorial berjalan » @ 294,609
+icône ⋮ @ 534,609
+icône (trois points reliés) « Bagikan laguku » @ 159,654
+bouton « Proyekku 1 baru saja · 138 BPM · Loop 2 birama tutorial berjalan » @ 294,777
+icône ⋮ @ 534,777
+bouton « Live 3 menit lalu · 124 BPM · Loop 1 birama » @ 294,900
+icône ⋮ @ 534,900
+bouton « Beat pertamaku 5 menit lalu · 120 BPM · Loop 1 birama » @ 294,1014
+icône ⋮ @ 534,1014

@@ -1,0 +1,36 @@
+Écran 175 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet « Mix » (curseurs) [coupé] @ 60,274
+onglet « Batterie 16 pads » @ 199,183
+onglet « Voix Micro » @ 330,183
+onglet « Remix Séparer » @ 460,183
+bouton « Basse sub » ⋮ @ 608,183
+icône ♪ « Son » @ 741,183
+bouton « Effets » @ 867,183
+bouton + «  Piste » @ 1021,183
+bouton « 1 » [coupé] @ 570,227
+bouton « 2 » [coupé] @ 1048,227
+dessin « Mi♭1 » [coupé] @ 183,245
+dessin « Ré1 » @ 183,263
+dessin « Ré♭1 » [coupé] @ 183,281
+dessin « Grille des notes : 3 notes » [coupé] @ 687,263
+texte « La basse Chapitre 3/14 · Étape 2/3 · 2/2 · Pro » @ 513,333
+icône (liste) « Chapitres » @ 1056,333
+icône ⌃ @ 1143,333
+icône (rond coché) « Réussi Étape suivante » → @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

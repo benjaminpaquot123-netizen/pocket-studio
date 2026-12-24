@@ -1,0 +1,35 @@
+Écran 178 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ■ « cette partie » @ 978,42
+bouton ■ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « A en boucle mes. 1/8 » [désactivé] @ 236,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » [coupé] @ 60,169
+onglet « Batterie 16 pads » @ 199,169
+onglet « Voix Micro » @ 330,169
+onglet « Remix Séparer » @ 460,169
+bouton « Basse sub » ⋮ @ 608,169
+icône ♪ « Son » @ 741,170
+bouton « Effets » @ 867,170
+bouton + «  Piste » @ 1021,170
+texte « La basse Chapitre 3/14 · Étape 2/3 · 2/2 · Pro » @ 513,243
+icône (liste) « Chapitres » @ 1056,243
+icône ⌄ @ 1143,243
+image (coupe) @ 57,347
+texte « Bravo, c'est réussi ! » @ 192,333
+texte « Écoute ton résultat, puis touche « Étape suivante » quand tu veux. » @ 388,361
+icône ← « Précédent » @ 60,432
+bouton ■ «  Arrêter » @ 283,432
+bouton ▶ «  Écouter l'exemple » @ 643,432
+bouton « Étape suivante  » → @ 937,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

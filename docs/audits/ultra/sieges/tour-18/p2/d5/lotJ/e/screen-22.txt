@@ -1,0 +1,87 @@
+Écran 22 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+texte « Bar » [coupé] @ 59,232
+bouton « ? » [coupé] @ 97,235
+texte « ◀ » [coupé] @ 164,239
+bouton « 1 » [coupé] @ 245,236
+bouton « 2 » [coupé, sélectionné] @ 326,236
+texte « ▶ » [désactivé, coupé] @ 407,239
+bouton « Follow » [coupé] @ 510,236
+texte « Bar 2/2 » @ 92,294
+texte « Snare · 1 more dotted cell here » @ 216,323
+bouton « 1 1 » [état « empty »] @ 90,395
+bouton « 2 » [état « empty »] @ 192,395
+bouton « 3 » [état « empty »] @ 294,395
+bouton « 4 » [état « hit, strength 100 % »] @ 397,395
+bouton « 2 5 » [état « empty »] @ 500,395
+bouton « 6 » [état « empty »] @ 603,395
+bouton « 7 » [état « hit, strength 100 % »] @ 706,395
+bouton « 8 » [état « empty »] @ 809,395
+bouton « 3 9 » [état « empty »] @ 90,476
+bouton « 10 » [état « empty, dotted: tap it »] @ 192,476
+bouton « 11 » [état « empty »] @ 294,476
+bouton « 12 » [état « hit, strength 100 % »] @ 397,476
+bouton « 4 13 » [état « empty »] @ 500,476
+bouton « 14 » [état « empty »] @ 603,476
+bouton « 15 » [état « hit, strength 100 % »] @ 706,476
+bouton « 16 » [état « empty »] @ 809,476
+bouton « Hits » [sélectionné] @ 87,562
+bouton « Rolls » @ 189,562
+bouton « Pan » @ 290,562
+bouton « Pitch » @ 392,562
+bouton « Velocity » @ 515,562
+texte « all » @ 109,646
+texte « 1/2 » @ 184,646
+texte « 1/4 » @ 259,646
+texte « ⇠ » @ 388,646
+texte « ⇢ » @ 463,646
+texte « Clear » @ 541,646
+texte « Clear · Bar 2 » @ 659,646
+texte « Fill » @ 56,646
+texte « Shift » @ 328,646
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,721
+bouton « 1 bar » [coupé] @ 167,773
+bouton « 2 » [coupé, sélectionné] @ 261,773
+bouton « 3 » [coupé] @ 342,773
+bouton « 4 » [coupé] @ 423,773
+icône (liste) « Chapters » @ 759,822
+texte « The dembow Chapter 3/16 · Step 2/2 · 2/2 · Pro » @ 366,822
+icône ⌄ @ 843,822
+texte « Your turn: the dembow snare, on sixteenths 4, 7, 12 and 15 of the bar (the 3-3-2, the “tresillo”). » @ 450,921
+texte « ▸ Why? » @ 450,981
+bouton (doigt qui touche) «   Take me there » @ 450,1044
+bouton ▶ «  Listen to the example » @ 232,1128
+bouton (œil) «  Show me » @ 667,1128
+icône ← «  Previous » @ 101,1209
+icône « Next  » → @ 820,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

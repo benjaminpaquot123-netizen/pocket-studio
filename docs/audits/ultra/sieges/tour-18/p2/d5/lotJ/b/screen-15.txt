@@ -1,0 +1,39 @@
+Écran 15 (616x1371)
+— au-dessus : dialogue —
+image (rond coché) @ 190,54
+texte « 太棒了，成功了！ » @ 329,53
+— dessous —
+dessin @ 308,36
+texte « 旋律 » @ 270,108
+texte « 关闭 » @ 545,108
+texte « 点一个氛围试试：随时可以用撤销回去。 » [coupé] @ 308,160
+texte « 手指按住一个氛围来试听；松手，原来的声音就回来了。 » @ 308,215
+texte « XY 打击垫，上下： » @ 133,286
+bouton « ? » @ 274,286
+bouton « 空间 » [sélectionné] @ 77,357
+bouton « 脏度 » @ 192,357
+bouton « 动感 » @ 307,357
+texte « ↑ 遥远 » @ 308,422
+texte « ← 暗 » @ 151,717
+texte « ↓ 干 » @ 308,717
+texte « 明亮 → » @ 465,717
+texte « 滑动手指，实时折腾声音。点两下：回到原始声音。 » @ 308,782
+curseur [état « 中性 », à 50 %, poignée @ 95,870] @ 95,870
+texte « 色彩 » @ 95,932
+texte « 中性 » @ 95,973
+curseur [état « 0 », à 0 %, poignée @ 219,870] @ 237,870
+texte « 脏度 » @ 237,932
+texte « 0 » @ 237,970
+curseur [état « 0 », à 0 %, poignée @ 361,870] @ 379,870
+texte « 动感 » @ 379,932
+texte « 0 » @ 379,970
+curseur [état « 0 », à 0 %, poignée @ 503,870] @ 521,870
+texte « 空间 » @ 521,932
+texte « 0 » @ 521,970
+texte « 公共混响和回声 » @ 123,1025
+texte « 混响 发送 » @ 285,1081
+texte « 0% » @ 569,1082
+curseur [état « 0% », à 0 %, poignée @ 30,1153] @ 308,1153
+texte « 回声 发送 » @ 276,1233
+texte « 26% » @ 551,1234
+curseur [état « 26% », à 26 %, poignée @ 180,1290] @ 308,1290

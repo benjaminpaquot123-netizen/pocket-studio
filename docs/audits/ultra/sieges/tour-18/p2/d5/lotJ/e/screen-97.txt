@@ -1,0 +1,74 @@
+Écran 97 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton « 808 » @ 499,183
+bouton + «  Track » @ 632,183
+bouton « Studio kick FX » @ 123,286
+bouton « 808 FX » @ 341,286
+bouton « Snare FX » @ 559,286
+bouton « Snare 2 » @ 777,286
+bouton « Clap » @ 123,384
+bouton « Hi-hat L 30 » @ 341,384
+bouton « Open hi-hat R 30 » @ 559,384
+bouton « Low tom » @ 777,384
+bouton « Mid tom R 45 » @ 123,482
+bouton « High tom » @ 341,482
+bouton « Rim FX R 50 » @ 559,482
+bouton « Cowbell » @ 777,482
+bouton « Cymbal FX R 40 » @ 123,580
+bouton « Shaker L 50 » @ 341,580
+bouton « Conga R 45 » @ 559,580
+bouton « Zap » @ 777,580
+bouton « Kit: Studio + 808 » ▾ @ 142,674
+bouton ● «  Record my pads » @ 402,674
+icône (chronomètre) «  1 » @ 580,674
+bouton (horloge et flèche) «  Keep what I just played » [désactivé] @ 759,674
+titre « STEPS: STUDIO KICK » @ 195,787
+bouton « ? » @ 327,787
+bouton « All pads » @ 791,788
+texte « ◀ » @ 164,872
+texte « ▶ » [désactivé] @ 407,872
+texte « Bar » @ 59,873
+bouton « ? » @ 97,872
+bouton « 1 » @ 245,872
+bouton « 2 » [sélectionné] @ 326,872
+bouton « Follow » @ 510,872
+texte « Bar 2/2 » @ 92,940
+texte « Studio kick » @ 115,969
+bouton « 1 1 » [coupé, état « hit, strength 50 % »] @ 90,1033
+bouton « 2 » [coupé, état « empty »] @ 192,1033
+bouton « 3 » [coupé, état « empty »] @ 294,1033
+bouton « 4 » [coupé, état « empty »] @ 397,1033
+bouton « 2 5 » [coupé, état « hit, strength 100 % »] @ 500,1033
+bouton « 6 » [coupé, état « empty »] @ 603,1033
+bouton « 7 » [coupé, état « empty »] @ 706,1033
+bouton « 8 » [coupé, état « empty »] @ 809,1033
+icône (liste) « Chapters » @ 759,1110
+texte « The 808 bass Chapter 5/16 · Step 3/3 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: in Mix, put the “Saturation” effect on the Bass track: a little grit, and the 808 can be heard even on a small speaker. Read » ⌃ @ 450,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

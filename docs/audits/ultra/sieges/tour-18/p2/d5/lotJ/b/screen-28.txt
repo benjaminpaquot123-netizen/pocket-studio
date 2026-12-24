@@ -1,0 +1,37 @@
+Écran 28 (616x1371)
+— au-dessus : dialogue —
+image (rond coché) @ 190,54
+texte « 太棒了，成功了！ » @ 329,53
+— dessous —
+texte « 效果 · 旋律 » @ 143,64
+bouton « 肥厚贝斯 » [coupé] @ 132,136
+bouton « Growl » [coupé] @ 286,136
+bouton « Dubstep Wob » @ 167,204
+bouton « DnB Reese » @ 391,204
+bouton « EDM 抽吸 » @ 139,276
+bouton « 抽吸 » @ 289,276
+bouton « 脆 » [sélectionné] @ 389,276
+bouton « 失真 » @ 490,276
+bouton « 无效果 » @ 118,348
+texte « 只加一点颗粒感，增加咬劲。 » @ 272,432
+icône ☆ @ 529,432
+texte « 手指按住一个氛围来试听；松手，原来的声音就回来了。 » @ 308,516
+texte « XY 打击垫，上下： » @ 160,587
+bouton « ? » @ 301,587
+bouton « 空间 » [sélectionné] @ 104,658
+bouton « 脏度 » @ 219,658
+bouton « 动感 » @ 334,658
+texte « ↑ 遥远 » @ 308,723
+texte « ← 暗 » @ 164,1018
+texte « ↓ 干 » @ 308,1018
+texte « 明亮 → » @ 451,1018
+texte « 滑动手指，实时折腾声音。点两下：回到原始声音。 » @ 308,1083
+curseur [état « 中性 », à 50 %, poignée @ 115,1171] @ 115,1171
+texte « 色彩 » [coupé] @ 115,1218
+curseur [état « 40% », à 40 %, poignée @ 239,1171] @ 243,1171
+texte « 脏度 » [coupé] @ 243,1218
+curseur [état « 0 », à 0 %, poignée @ 354,1171] @ 372,1171
+texte « 动感 » [coupé] @ 372,1218
+curseur [état « 0 », à 0 %, poignée @ 483,1171] @ 501,1171
+texte « 空间 » [coupé] @ 501,1218
+texte « 关闭 » @ 518,1299

@@ -1,0 +1,18 @@
+Écran 82 (588x1278)
+icône ✕ @ 528,60
+texte « Tutorial dari A sampai Z » @ 258,60
+bouton « 1 Tempo dan kunci nada » (rond coché) @ 294,144
+bouton « 2 Drum » (rond coché) @ 294,225
+bouton « 3 303 » (rond coché) @ 294,306
+bouton « 4 Bagian pertamamu: Groove 1/2 » @ 294,387
+bouton « 5 Memahami bagian 7/9 » @ 294,468
+bouton « 6 Bangun bagian-bagianmu 0/7 » @ 294,549
+bouton « 7 Susun bagian-bagianmu 0/2 » @ 294,630
+bouton « 8 Transisi 0/2 » @ 294,711
+bouton « 9 Gerakan filter 0/2 » @ 294,792
+bouton « 10 Mix 0/3 » @ 294,873
+bouton « 11 Mastering 0/1 » @ 294,954
+bouton « 12 Ekspor lagumu 0/2 » [coupé] @ 294,1000
+bouton « Kembali ke Simpel » @ 294,1050
+bouton ↺ «  Ulangi tutorial (lagu kosong baru) » @ 294,1134
+texte « Keluar dari tutorial (bisa dilanjutkan nanti) » @ 294,1218

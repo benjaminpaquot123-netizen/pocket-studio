@@ -1,0 +1,15 @@
+Écran 164 (1200x540)
+image ▾ @ 0,0
+texte « La batterie Chapitre 2/14 · Étape 9/9 · Pro » @ 513,78
+icône (liste) « Chapitres » @ 1056,78
+icône ⌄ @ 1143,78
+texte « Ton résultat est entendu. Écoute maintenant l'exemple pour finir l'étape. » [coupé] @ 375,151
+icône « Lire la suite » ⌄ @ 600,195
+bouton ▶ «   Écouter ton résultat » @ 600,267
+bouton ■ «  Arrêter l'écoute » @ 600,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

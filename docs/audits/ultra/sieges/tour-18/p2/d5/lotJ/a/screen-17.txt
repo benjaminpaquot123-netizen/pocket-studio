@@ -1,0 +1,54 @@
+Écran 17 (588x1278)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 146,42
+texte « Pro » @ 319,42
+bouton « A » ▾ @ 394,42
+icône ● @ 469,42
+bouton ▶ « bagian ini » @ 542,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Drum 16 pad » [sélectionné] @ 71,183
+onglet « Acid 303 Loop acid » @ 213,183
+onglet « Vokal Mikrofon » @ 368,183
+onglet « Remix Pisahkan » [coupé] @ 507,183
+image → @ 577,184
+bouton « Kick FX » @ 84,282
+bouton « Kick 2 » @ 224,282
+bouton « Snare » @ 364,282
+bouton « Snare 2 » @ 504,282
+bouton « Clap FX » @ 84,372
+bouton « Hi-hat L 30 » @ 224,372
+bouton « Hi-hat terbuka R 30 » @ 364,372
+bouton « Tom rendah » @ 504,372
+bouton « Tom tengah R 45 » @ 84,462
+bouton « Tom tinggi » @ 224,462
+bouton « Rim R 50 » @ 364,462
+bouton « Cowbell » @ 504,462
+bouton « Simbal R 40 » @ 84,552
+bouton « Shaker L 50 » @ 224,552
+bouton « Conga » @ 364,552
+bouton « Zap » @ 504,552
+texte « Pad bunyi, kotak menyimpan pukulan. Tekan lama: ganti suara. L 30, R 45: suara pad ditempatkan di kiri atau kanan. FX: pad punya efeknya sendiri. » @ 419,670
+bouton « Kit: Acid techno » ▾ @ 137,670
+bouton ● «  Rekam pad-ku » @ 198,788
+icône (chronomètre) «  1 » @ 434,788
+icône (horloge et flèche) [désactivé] @ 530,788
+icône (liste) « Bab » @ 459,879
+texte « Tempo dan kunci nada Bab 1/12 · Selesai · Pro » @ 222,879
+icône ⌃ @ 531,879
+icône (coupe) « Bagus, bab selesai! » @ 184,978
+icône « Bab berikutnya » → @ 457,978
+icône (dossier ouvert) « Lagu » @ 48,1062
+icône ↶ « Urungkan » @ 147,1062
+icône ↷ « Ulangi » [désactivé] @ 241,1062
+bouton ▶ « lagu » @ 334,1062
+texte « 138 Tempo » @ 432,1062
+icône (trois points reliés) « Bagikan » @ 531,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Suara » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Lainnya » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

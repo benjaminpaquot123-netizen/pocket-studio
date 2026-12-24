@@ -1,0 +1,10 @@
+tuto_panel/tab_Sons
+tuto_panel
+dialogue:tempo_sheet
+tab_Sons
+dialogue:tuto_key_sheet
+dialogue:roll_menu
+dialogue:tuto_chapter_list
+tab_Structure
+tuto_panel/tab_Structure
+dialogue:scene_menu

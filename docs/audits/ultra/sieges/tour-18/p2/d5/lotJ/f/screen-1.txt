@@ -1,0 +1,14 @@
+Écran 1 (1200x540)
+image ▾ @ 0,0
+texte « Le tempo et la tonalité Chapitre 1/14 · Étape 1/3 · Pro » @ 513,90
+icône (liste) « Chapitres » @ 1056,90
+icône ⌄ @ 1143,90
+texte « Écoute un extrait de boom bap fini : une boucle de piano jazz, comme coupée dans un vieux disque, un kick rond et une caisse claire qui claque. C'est un instrumental pour un rappeur : tu vas le construire brique par brique. » @ 600,207
+texte « ▸ Pourquoi ? » @ 600,285
+bouton ▶ «  Écouter l'exemple » @ 600,348
+icône ← «  Précédent » [désactivé] @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

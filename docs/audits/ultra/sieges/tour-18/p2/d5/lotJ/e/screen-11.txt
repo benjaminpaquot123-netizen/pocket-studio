@@ -1,0 +1,83 @@
+Écran 11 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+titre « STEPS: STUDIO KICK » @ 195,301
+bouton « ? » @ 327,301
+bouton « All pads » @ 791,302
+texte « Studio kick » @ 115,386
+bouton « 1 1 » [état « hit, strength 50 % »] @ 90,471
+bouton « 2 » [état « empty »] @ 192,471
+bouton « 3 » [état « empty »] @ 294,471
+bouton « 4 » [état « empty »] @ 397,471
+bouton « 2 5 » [état « hit, strength 100 % »] @ 500,471
+bouton « 6 » [état « empty »] @ 603,471
+bouton « 7 » [état « empty »] @ 706,471
+bouton « 8 » [état « empty »] @ 809,471
+bouton « 3 9 » [état « hit, strength 100 % »] @ 90,552
+bouton « 10 » [état « empty »] @ 192,552
+bouton « 11 » [état « empty »] @ 294,552
+bouton « 12 » [état « empty »] @ 397,552
+bouton « 4 13 » [état « hit, strength 100 % »] @ 500,552
+bouton « 14 » [état « empty »] @ 603,552
+bouton « 15 » [état « empty »] @ 706,552
+bouton « 16 » [état « empty »] @ 809,552
+bouton « Hits » [sélectionné] @ 87,638
+bouton « Rolls » @ 189,638
+bouton « Pan » @ 290,638
+bouton « Pitch » @ 392,638
+bouton « Velocity » @ 515,638
+texte « all » @ 109,722
+texte « 1/2 » @ 184,722
+texte « 1/4 » @ 259,722
+texte « ⇠ » @ 388,722
+texte « ⇢ » @ 463,722
+texte « Clear » @ 541,722
+texte « Fill » @ 56,722
+texte « Shift » @ 328,722
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,797
+texte « Length » @ 76,872
+bouton « 1 bar » [sélectionné] @ 167,872
+bouton « 2 » @ 261,872
+bouton « 3 » @ 342,872
+bouton « 4 » @ 423,872
+texte « − » @ 292,956
+texte « + » [désactivé] @ 469,956
+texte « This pad loops over » @ 141,956
+texte « 16 steps » @ 381,956
+titre « PAD SOUND » [coupé] @ 148,1057
+bouton « ? » [coupé] @ 232,1057
+icône (liste) « Chapters » @ 759,1110
+texte « The kick Chapter 2/16 · Done · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône (coupe) « Well done, chapter finished! » @ 351,1209
+icône « Next chapter » → @ 780,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

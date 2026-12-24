@@ -1,0 +1,6 @@
+Écran 3 (588x1278)
+icône ← @ 54,48
+texte « Simpel atau Pro? » @ 330,48
+texte « Mode juga menentukan level tutorial. Kamu bisa ganti mode kapan saja lewat label di atas. » @ 294,138
+bouton « Simpel Untuk mulai: 5 tab, tombol besar, dan kata sehari-hari. Dengan tutorial Simpel » @ 294,684
+bouton « Pro Untuk lebih jauh: semua alat, struktur, suara, mix, dan live. Dengan tutorial Pro » @ 294,912

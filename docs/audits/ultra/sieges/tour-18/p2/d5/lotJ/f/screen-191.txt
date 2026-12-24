@@ -1,0 +1,15 @@
+Écran 191 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Range tes parties Chapitre 9/14 · Étape 1/2 · 1/2 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « Partie « Couplet » créée (copie de « A ») : sans Shaker. Dedans : Kick, Caisse, Charley, Basse. » @ 486,126
+icône « Lire la suite » ⌄ @ 600,183
+bouton ⊕ «   Nommer la partie « Refrain » » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 307,351
+bouton (œil) «  Montre-moi » @ 892,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

@@ -1,0 +1,41 @@
+Écran 50 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 副歌 小节 61/120 » ▾ @ 252,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+texte « 目标响度 » [coupé] @ 98,175
+bouton « ? » [coupé] @ 176,176
+bouton « 自动（Trap） · −8.5 LUFS » [sélectionné] @ 236,239
+bouton « 俱乐部 · −8 LUFS » @ 179,320
+bouton « 流媒体 · −14 LUFS » @ 185,401
+bouton « Apple Music · −16 LUFS » @ 227,482
+bouton « 自由 » @ 474,482
+bouton « 关闭 » @ 95,563
+texte « 这种风格歌曲的响度（−8.5 LUFS），在最响的段落测量。输出会慢慢升高或降低去接近它；导出会在不压扁声音的前提下尽量接近。 » @ 308,665
+texte « 目标：自动（Trap） · −8.5 LUFS · 你的歌在 −13.1 LUFS。 » @ 308,768
+bouton « 高级：专业母带 上限 −1.0 dB · 起音与释放 · 低音单声道 · A/B 试听 · 参考 » ⌃ [coupé] @ 308,852
+texte « 母带处理 第 15/16 章 · 已完成 · 专业 » @ 236,939
+icône (liste) « 章节 » @ 487,939
+icône ⌃ @ 559,939
+icône (coupe) « 太棒了，本章完成！ » @ 234,1052
+icône « 下一章 » → @ 521,1052
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

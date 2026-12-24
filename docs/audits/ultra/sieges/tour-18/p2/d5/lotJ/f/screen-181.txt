@@ -1,0 +1,32 @@
+Écran 181 (1200x540)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ■ « cette partie » @ 978,42
+bouton ■ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 92  BPM » @ 65,114
+icône (flèches en boucle) « A en boucle mes. 3/8 » [désactivé] @ 236,114
+bouton « ? » @ 1155,114
+onglet (ligne brisée et points) « Structure » @ 60,180
+onglet (touches de piano) « Sons » [sélectionné] @ 60,240
+onglet « Mix » (curseurs) [coupé] @ 60,274
+onglet « Batterie 16 pads » @ 199,183
+onglet « Voix Micro » @ 330,183
+onglet « Remix Séparer » @ 460,183
+bouton « Basse sub » ⋮ @ 608,183
+icône ♪ « Son » @ 741,183
+bouton « Effets » @ 867,183
+bouton + «  Piste » @ 1021,183
+bouton « Basse · mesure 1/8 Encore 1 note en pointillé, plus loin → Touche ici » [coupé] @ 660,249
+texte « La basse Chapitre 3/14 · Étape 3/3 · 2/2 · Pro » @ 513,333
+icône (liste) « Chapitres » @ 1056,333
+icône ⌃ @ 1143,333
+icône « À toi : touche « Copier sur les mesures suivantes » : les mesures 2 et 3 s'écrivent. Touche ensuite la note de la mesure 4, puis « Copier » encore. Lire » ⌃ @ 600,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

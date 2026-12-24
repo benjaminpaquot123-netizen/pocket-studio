@@ -1,0 +1,61 @@
+Écran 30 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » [sélectionné] @ 81,183
+onglet « Acid 303 Boucle acide » @ 251,183
+onglet « Voix Micro » @ 406,183
+onglet « Remix Séparer » [coupé] @ 519,183
+image → @ 577,184
+image ▾ @ 0,0
+bouton « Tous les pads » [coupé] @ 450,234
+texte « Cymbale · Encore 2 cases en pointillé ici » @ 268,306
+bouton « 1 1 » [état « vide »] @ 70,389
+bouton « 2 » [état « vide »] @ 133,389
+bouton « 3 » [état « vide »] @ 197,390
+bouton « 4 » [état « vide »] @ 261,390
+bouton « 2 5 » [état « coup, force 100 % »] @ 325,390
+bouton « 6 » [état « vide »] @ 389,390
+bouton « 7 » [état « vide »] @ 453,390
+bouton « 8 » [état « vide »] @ 517,390
+bouton « 3 9 » [état « vide, en pointillé : à toucher »] @ 70,468
+bouton « 10 » [état « vide »] @ 133,468
+bouton « 11 » [état « vide »] @ 197,469
+bouton « 12 » [état « vide »] @ 261,469
+bouton « 4 13 » [état « vide, en pointillé : à toucher »] @ 325,469
+bouton « 14 » [état « vide »] @ 389,469
+bouton « 15 » [état « vide »] @ 453,469
+bouton « 16 » [état « vide »] @ 517,469
+bouton « Coups » [sélectionné] @ 100,553
+bouton « Roulements » @ 249,553
+bouton « Place » @ 394,553
+bouton « Hauteur » [coupé] @ 499,553
+icône (liste) « Chapitres » @ 444,624
+texte « La batterie Chapitre 2/12 · Étape 6/7 · Pro » @ 207,624
+icône ⌄ @ 531,624
+texte « À toi : la ride pour le Drop. » @ 170,705
+texte « ▸ Pourquoi ? » @ 294,747
+bouton (doigt qui touche) «   Y aller » @ 294,813
+bouton ▶ «  Écouter l'exemple » @ 154,897
+bouton (œil) «  Montre-moi » @ 433,897
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

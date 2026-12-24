@@ -1,0 +1,90 @@
+Écran 82 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton « 808 » @ 499,183
+bouton + «  Track » @ 632,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+texte « Bar » [coupé] @ 59,231
+bouton « ? » [coupé] @ 97,234
+texte « ◀ » [coupé] @ 164,238
+bouton « 1 » [coupé] @ 245,235
+bouton « 2 » [coupé, sélectionné] @ 326,235
+texte « ▶ » [désactivé, coupé] @ 407,238
+bouton « Follow » [coupé] @ 510,235
+texte « Bar 2/2 » @ 92,292
+texte « Studio kick » @ 115,321
+bouton « 1 1 » [état « hit, strength 50 % »] @ 90,393
+bouton « 2 » [état « empty »] @ 192,393
+bouton « 3 » [état « empty »] @ 294,393
+bouton « 4 » [état « empty »] @ 397,393
+bouton « 2 5 » [état « hit, strength 100 % »] @ 500,393
+bouton « 6 » [état « empty »] @ 603,393
+bouton « 7 » [état « empty »] @ 706,393
+bouton « 8 » [état « empty »] @ 809,393
+bouton « 3 9 » [état « hit, strength 100 % »] @ 90,474
+bouton « 10 » [état « empty »] @ 192,474
+bouton « 11 » [état « empty »] @ 294,474
+bouton « 12 » [état « empty »] @ 397,474
+bouton « 4 13 » [état « hit, strength 100 % »] @ 500,474
+bouton « 14 » [état « empty »] @ 603,474
+bouton « 15 » [état « empty »] @ 706,474
+bouton « 16 » [état « empty »] @ 809,474
+bouton « Hits » [sélectionné] @ 87,560
+bouton « Rolls » @ 189,560
+bouton « Pan » @ 290,560
+bouton « Pitch » @ 392,560
+bouton « Velocity » @ 515,560
+texte « all » @ 109,644
+texte « 1/2 » @ 184,644
+texte « 1/4 » @ 259,644
+texte « ⇠ » @ 388,644
+texte « ⇢ » @ 463,644
+texte « Clear » @ 541,644
+texte « Clear · Bar 2 » @ 659,644
+texte « Fill » @ 56,644
+texte « Shift » @ 328,644
+texte « Tap a cell to add a hit, slide your finger to paint several. Long press on a hit: strength and rolls (×2 to ×8). » @ 450,719
+bouton « 1 bar » @ 167,794
+bouton « 2 » [sélectionné] @ 261,794
+bouton « 3 » @ 342,794
+bouton « 4 » @ 423,794
+texte « Length » @ 76,794
+texte « This pad loops over » @ 141,878
+texte « − » @ 292,878
+texte « + » [désactivé] @ 469,878
+texte « 32 steps » @ 381,878
+titre « PAD SOUND » @ 148,995
+bouton « ? » @ 232,995
+texte « Studio kick (synthesised) » @ 450,1044
+icône (liste) « Chapters » @ 759,1110
+texte « The 808 bass Chapter 5/16 · Step 3/3 · Pro » @ 366,1110
+icône ⌃ @ 843,1110
+icône « Your turn: in Mix, put the “Saturation” effect on the Bass track: a little grit, and the 808 can be heard even on a small speaker. Read » ⌃ @ 450,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

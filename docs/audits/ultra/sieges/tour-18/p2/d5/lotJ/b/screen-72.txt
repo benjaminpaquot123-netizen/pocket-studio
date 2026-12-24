@@ -1,0 +1,53 @@
+Écran 72 (616x1371)
+icône (dossier ouvert) ✓ « 我的项目 1 » @ 189,42
+bouton « 专业 » @ 411,42
+icône ● @ 488,42
+bouton ▶ « 这个段落 » @ 565,42
+bouton « 140  BPM » @ 83,123
+icône « 副歌 小节 8/120 » ▾ @ 245,123
+bouton (flèches en boucle) [état « 关 »] @ 490,123
+bouton « ? » @ 571,123
+image (courbe) @ 0,0
+curseur [état « +0.0 dB », à 80 %, poignée @ 84,209] @ 84,281
+texte « +0.0 » @ 84,424
+icône (étincelles) « 3 » @ 84,466
+curseur [état « +0.0 dB », à 80 %, poignée @ 204,209] @ 204,281
+texte « +0.0 » @ 204,424
+icône (étincelles) « 2 » @ 204,466
+curseur [état « -3.4 dB », à 65 %, poignée @ 324,244] @ 324,281
+texte « -3.4 » @ 324,424
+icône (étincelles) « 2 » @ 324,466
+curseur [état « -4.0 dB », à 63 %, poignée @ 444,248] @ 444,281
+texte « -4.0 » @ 444,424
+icône (étincelles) « 2 » @ 425,466
+image (courbe) @ 459,466
+texte « 1 » @ 478,466
+bouton « 显示它的声音 » › [coupé] @ 84,501
+bouton (boussole) « 向导  · 风格、速度和调 47 % » ⌄ [état « 已打开 »] @ 308,539
+texte « ↗ 换调 » [coupé] @ 308,582
+texte « 词语：速度（BPM） 歌曲的速度，单位是每分钟拍数。同一个节奏先是 90，然后是 140。 » @ 344,667
+icône ▶ @ 78,667
+bouton « 稍后 » @ 89,787
+bouton « 跳过 » @ 192,787
+bouton « 了解更多 » @ 323,787
+bouton « 不再提示 » @ 482,787
+icône « 进度 19 项待决定 » ⌄ @ 308,892
+texte « 计划 » @ 42,960
+icône « ✓ 开始 » ⌄ @ 308,1017
+texte « ↓ 下面还有 » @ 153,1081
+texte « ↓ 卡片 » @ 462,1081
+icône (dossier ouvert) « 歌曲 » @ 48,1151
+icône ↶ « 撤销 » @ 152,1151
+icône ↷ « 重做 » [désactivé] @ 249,1151
+bouton ■ « 歌曲 » @ 347,1151
+texte « 140 速度 » @ 451,1151
+icône (trois points reliés) « 分享 » @ 554,1151
+onglet (ligne brisée et points) « 结构 » @ 56,1251
+onglet (touches de piano) « 音色 » @ 181,1251
+onglet (curseurs) « 混音 » [sélectionné] @ 307,1251
+onglet (neuf points) « Live » @ 433,1251
+onglet ⋮ « 更多 » @ 559,1251
+texte « ●  REC » @ 387,1341
+texte « ✎  记一笔 » @ 483,1341
+texte « ⋯ » @ 568,1341
+texte « 反馈模式 » @ 175,1341

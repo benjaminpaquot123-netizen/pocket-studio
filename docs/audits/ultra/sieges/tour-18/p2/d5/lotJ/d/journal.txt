@@ -1,0 +1,447 @@
+#0 SIEGE lang=fr device=foldable font=100 mode=pro theme=- fresh=non gestes.max=250 lit=oui main=both amenee=tuto:house:14
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=386.8 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:house:14
+#0 AMENEE > touche 518 1016 (launch_learn)
+#0 AMENEE > touche 517 1117 (mode_card_pro)
+#0 AMENEE > touche 517 1082 (tuto_style_house)
+#0 AMENEE chapitres 1 à 13 construits dans le projet
+#0 AMENEE > touche 891 481 (tuto_chapters)
+#0 AMENEE > touche 517 1183 (tuto_quit)
+#0 AMENEE > touche 258 955 (tuto_resume)
+#0 AMENEE chapitres 1 à 13 cochés (41 étapes)
+#0 AMENEE > touche 891 421 (tuto_chapters)
+#0 AMENEE > touche 517 917 (tuto_chapter_13)
+#0 AMENEE prête (dialogue:effects_box_20)
+#1 ROUTE dialogue:effects_box_20 | MODE pro | EMPREINTE 6a16873cd8 | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ? » 3.92:1 (needs 4.5:1, 12 sp)
+#1 LAYOUT CONTRAST « Pad XY, haut-bas : » 3.92:1 (needs 4.5:1, 13 sp)
+#1 LAYOUT CONTRAST « ? » 3.99:1 (needs 4.5:1, 12 sp)
+#1 LAYOUT CONTRAST « Mouvement » 2.89:1 (needs 4.5:1, 14 sp)
+#1 LAYOUT CONTRAST « Fermer » 3.26:1 (needs 4.5:1, 14 sp)
+#1 LAYOUT TARGET « ▸ Pourquoi ? » 662 x 20 dp (touch 662 x 48)
+#1 > glisse 118 1054 360 1054
+#1 DOIGT send_20_0 « Envoi réverbe »
+#2 ROUTE dialogue:effects_box_20 | MODE pro | EMPREINTE 881fcb7c87 | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#2 SON Son : rien ne joue.
+#2 > touche 891 1171
+#2 DOIGT fx_close « Fermer »
+#3 ROUTE tab_Mix | MODE pro | EMPREINTE a152bc7245 | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#3 SON Son : rien ne joue.
+#3 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#3 > glisse 430 332 90 332
+#3 DOIGT strip_more_5 « Sub »
+#4 ROUTE tab_Mix | MODE pro | EMPREINTE 4cd76ec9f1 | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#4 SON Son : rien ne joue.
+#4 > touche 322 332
+#4 DOIGT strip_more_6 « Accords »
+#5 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 7ed1e34245 | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=41 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#5 SON Son : rien ne joue.
+#5 LAYOUT OVERLAP « Accords » over the touchable « Fermer le panneau » (88 x 28 dp)
+#5 LAYOUT OVERLAP « Fermer » over the touchable « Fermer le panneau » (48 x 20 dp)
+#5 LAYOUT OVERLAP « Large et vivant » over the touchable « Fermer le panneau » (100 x 20 dp)
+#5 LAYOUT OVERLAP « Espace » over the touchable « Fermer le panneau » (50 x 20 dp)
+#5 LAYOUT OVERLAP « Grande cathédrale » over the touchable « Fermer le panneau » (126 x 20 dp)
+#5 LAYOUT OVERLAP « Pompe EDM » over the touchable « Fermer le panneau » (83 x 20 dp)
+#5 LAYOUT OVERLAP « Sous l'eau » over the touchable « Fermer le panneau » (72 x 20 dp)
+#5 LAYOUT OVERLAP « Rêve » over the touchable « Fermer le panneau » (33 x 20 dp)
+#5 LAYOUT OVERLAP « Sans effet » over the touchable « Fermer le panneau » (69 x 20 dp)
+#5 LAYOUT OVERLAP « Le son tel quel : plus d'effets, macros au repos. » over the touchable « Fermer le panneau » (285 x 18 dp)
+#5 LAYOUT OVERLAP « Garde le doigt sur une ambiance pour l'écouter ; lâche, le son revient. » over the touchable « Fermer le panneau » (421 x 18 dp)
+#5 LAYOUT OVERLAP « Pad XY, haut-bas : » over the touchable « Fermer le panneau » (112 x 18 dp)
+#5 LAYOUT OVERLAP « ? » over the touchable « Fermer le panneau » (7 x 15 dp)
+#5 LAYOUT OVERLAP « Saleté » over the touchable « Fermer le panneau » (42 x 20 dp)
+#5 LAYOUT OVERLAP « Mouvement » over the touchable « Fermer le panneau » (81 x 20 dp)
+#5 LAYOUT OVERLAP « ↑ Lointain » over the touchable « Fermer le panneau » (68 x 16 dp)
+#5 LAYOUT OVERLAP « ← Sombre » over the touchable « Fermer le panneau » (65 x 16 dp)
+#5 LAYOUT OVERLAP « ↓ Sec » over the touchable « Fermer le panneau » (39 x 16 dp)
+#5 LAYOUT OVERLAP « Brillant → » over the touchable « Fermer le panneau » (63 x 16 dp)
+#5 LAYOUT OVERLAP « Glisse le doigt pour triturer le son en direct. Deux touchers : retour au son de départ. » over the touchable « Fermer le panneau » (507 x 18 dp)
+#5 LAYOUT OVERLAP « Couleur » over the touchable « Fermer le panneau » (46 x 24 dp)
+#5 LAYOUT OVERLAP « Neutre » over the touchable « Fermer le panneau » (37 x 14 dp)
+#5 LAYOUT OVERLAP « Saleté » over the touchable « Fermer le panneau » (37 x 24 dp)
+#5 LAYOUT OVERLAP « 0 » over the touchable « Fermer le panneau » (7 x 14 dp)
+#5 LAYOUT OVERLAP « Mouvement » over the touchable « Fermer le panneau » (69 x 24 dp)
+#5 LAYOUT OVERLAP « Espace » over the touchable « Fermer le panneau » (43 x 24 dp)
+#5 LAYOUT OVERLAP « Réverbe et écho communs » over the touchable « Fermer le panneau » (180 x 20 dp)
+#5 LAYOUT OVERLAP « Clap ✓ · Accords : à régler ici » over the touchable « Fermer le panneau » (186 x 18 dp)
+#5 LAYOUT OVERLAP « Envoi réverbe » over the touchable « Fermer le panneau » (91 x 20 dp)
+#5 LAYOUT OVERLAP « 0 % » over the touchable « Fermer le panneau » (27 x 17 dp)
+#5 > glisse 86 1198 340 1198
+#5 DOIGT send_6_0 « Envoi réverbe »
+#6 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 804144c5d4 | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#6 SON Son : rien ne joue.
+#6 LAYOUT OVERLAP « Large et vivant » over the touchable « Fermer le panneau » (100 x 12 dp)
+#6 LAYOUT OVERLAP « Espace » over the touchable « Fermer le panneau » (50 x 12 dp)
+#6 LAYOUT OVERLAP « Grande cathédrale » over the touchable « Fermer le panneau » (126 x 12 dp)
+#6 LAYOUT OVERLAP « Pompe EDM » over the touchable « Fermer le panneau » (83 x 12 dp)
+#6 LAYOUT OVERLAP « Touche une ambiance pour l'essayer : tu peux toujours revenir avec Annuler. » over the touchable « Fermer le panneau » (461 x 18 dp)
+#6 LAYOUT OVERLAP « Clap ✓ · Accords ✓ » over the touchable « Fermer le panneau » (123 x 18 dp)
+#6 LAYOUT OVERLAP « 27 % » over the touchable « Fermer le panneau » (37 x 17 dp)
+#6 LAYOUT OVERLAP « Envoi écho » over the touchable « Fermer le panneau » (73 x 4 dp)
+#6 > glisse 520 860 520 560
+#6 DOIGT rien (texte « Glisse le doigt pour triturer le son en  »)
+#7 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 763a8d063c | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#7 SON Son : rien ne joue.
+#7 LAYOUT OVERLAP « Envoi écho » over the touchable « Fermer le panneau » (73 x 20 dp)
+#7 > glisse 77 1171 210 1171
+#7 DOIGT send_6_1 « Envoi écho »
+#8 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 361941d7ef | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « 13 % » over the touchable « Fermer le panneau » (37 x 17 dp)
+#8 > touche 919 108
+#8 DOIGT strip_sheet_close « Fermer »
+#9 ROUTE tab_Mix | MODE pro | EMPREINTE 4f40ac622f | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#9 SON Son : rien ne joue.
+#9 > touche 256 943
+#9 DOIGT tuto_play_mine «  Écouter ton résultat »
+#10 ROUTE tab_Mix | MODE pro | EMPREINTE 635196ad00 | project=p-79fa51a7 tuto=house/Pro active=true step=reverb done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#10 SON Son : le morceau joue (partie « B »).
+#10 > touche 827 943
+#10 DOIGT tuto_next_big « Étape suivante  »
+#11 ROUTE tab_Mix | MODE pro | EMPREINTE 7f5c820540 | project=p-79fa51a7 tuto=house/Pro active=true step=riser done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=true
+#11 SON Son : le morceau joue (partie « B »).
+#11 > touche 517 778
+#11 DOIGT tuto_need «   Aller dans la partie « Montée » »
+#12 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 6d5d4b1665 | project=p-79fa51a7 tuto=house/Pro active=true step=riser done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#12 SON Son : rien ne joue.
+#12 LAYOUT CUT « À toi : automatise la « Coupure » du filtre de la piste « Accords » sur la Montée : « Automatiser un réglage », « Accords », « Filtre (balayage) », « Morceau », et une courbe qui monte. » ellipsized (« … »)
+#12 > touche 726 399
+#12 DOIGT automation_add «  Automatiser un réglage »
+#13 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE 18703cd1d7 | project=p-79fa51a7 tuto=house/Pro active=true step=riser done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#13 SON Son : rien ne joue.
+#13 LAYOUT CONTRAST « Batterie » 3.92:1 (needs 4.5:1, 14 sp)
+#13 LAYOUT CONTRAST « Batterie » 1.21:1 (needs 4.5:1, 16 sp)
+#13 LAYOUT CONTRAST « Filtre (balayage) » 1.24:1 (needs 4.5:1, 16 sp)
+#13 LAYOUT CONTRAST « Volume » 1.22:1 (needs 4.5:1, 16 sp)
+#13 LAYOUT CONTRAST « Plus fort ou moins fort : fondus, entrées, coupures. » 2.46:1 (needs 4.5:1, 13 sp)
+#13 LAYOUT CONTRAST « Envoi réverbe » 2.50:1 (needs 4.5:1, 16 sp)
+#13 LAYOUT CONTRAST « Plus ou moins de réverbe : de l'espace, du lointain. » 2.54:1 (needs 4.5:1, 13 sp)
+#13 LAYOUT CONTRAST « Envoi écho » 3.54:1 (needs 4.5:1, 16 sp)
+#13 LAYOUT CONTRAST « Plus ou moins d'écho : des répétitions en rythme. » 2.54:1 (needs 4.5:1, 13 sp)
+#13 LAYOUT CONTRAST « Voir les 18 autres réglages » 1.46:1 (needs 4.5:1, 14 sp)
+#13 > touche 730 304
+#13 DOIGT pick_track_6 « Accords »
+#14 ROUTE dialogue:automation_picker | MODE pro | EMPREINTE aa48abc446 | project=p-79fa51a7 tuto=house/Pro active=true step=riser done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT CONTRAST « Accords » 1.21:1 (needs 4.5:1, 16 sp)
+#14 > touche 517 572
+#14 DOIGT pick_filter_6 « Filtre (balayage) »
+#15 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE bd9a804bf8 | project=p-79fa51a7 tuto=house/Pro active=true step=riser done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 631 162
+#15 DOIGT auto_mode_0_2 « Morceau »
+#16 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 72f9511aaf | project=p-79fa51a7 tuto=house/Pro active=true step=riser done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#16 SON Son : rien ne joue.
+#16 > glisse 900 720 900 400
+#16 DOIGT rien (texte « Dessine au doigt ; deux touches rapides  »)
+#17 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 0b644a5fb2 | project=p-79fa51a7 tuto=house/Pro active=true step=riser done=42 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13 playing=false
+#17 SON Son : rien ne joue.
+#17 LAYOUT CUT « C · Montée » ellipsized (« … »)
+#17 LAYOUT CUT « E · Break » ellipsized (« … »)
+#17 LAYOUT OVERLAP « Ligne » over the touchable « Boucler la partie au lieu de jouer le mo » (27 x 4 dp)
+#17 > glisse 767 640 818 510
+#17 DOIGT rien
+#18 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 78c7704026 | project=p-79fa51a7 tuto=house/Pro active=true step=riser done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 896 943
+#18 DOIGT tuto_chapter_next_folded « Chapitre suivant »
+#19 ROUTE tab_Mix | MODE pro | EMPREINTE b3d8bbb0dd | project=p-79fa51a7 tuto=house/Pro active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « 1 » 3.77:1 (needs 4.5:1, 12 sp)
+#19 > touche 517 778
+#19 DOIGT tuto_do «   Y aller »
+#20 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE a85912ec32 | project=p-79fa51a7 tuto=house/Pro active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#20 SON Son : rien ne joue.
+#20 LAYOUT OVERLAP « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » over the touchable « Tempo : 122 BPM Changer le tempo » (67 x 4 dp)
+#20 LAYOUT OVERLAP « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » over the touchable « Jouer depuis une partie » (109 x 4 dp)
+#20 LAYOUT CONTRAST « +0,0 » 4.30:1 (needs 4.5:1, 12 sp)
+#20 LAYOUT CONTRAST « +0,0 » 3.24:1 (needs 4.5:1, 12 sp)
+#20 LAYOUT CONTRAST « 1 » 3.86:1 (needs 4.5:1, 12 sp)
+#20 LAYOUT CONTRAST « 1 » 2.79:1 (needs 4.5:1, 12 sp)
+#20 > glisse 396 418 396 445
+#20 DOIGT volume_6 « Volume de Accords »
+#21 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE cb5c61c763 | project=p-79fa51a7 tuto=house/Pro active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#21 SON Son : rien ne joue.
+#21 LAYOUT CONTRAST « 1 » 3.70:1 (needs 4.5:1, 12 sp)
+#21 > touche 484 495
+#21 DOIGT console_more_right « Voir les autres pistes »
+#22 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE ee8091baf2 | project=p-79fa51a7 tuto=house/Pro active=true step=levels done=43 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#22 SON Son : rien ne joue.
+#22 > glisse 435 418 435 450
+#22 DOIGT volume_7 « Volume de Mélodie »
+#23 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 10db6820f3 | project=p-79fa51a7 tuto=house/Pro active=true step=levels done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 517 943
+#23 DOIGT tuto_next_folded « Réussi »
+#24 ROUTE tab_Mix | MODE pro | EMPREINTE 55d3743457 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#24 SON Son : rien ne joue.
+#24 > touche 517 862
+#24 DOIGT tuto_listen «  Écouter l'exemple »
+#25 ROUTE tab_Mix | MODE pro | EMPREINTE 1c85dba456 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=44 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14 playing=false
+#25 SON Son : l'exemple du tuto joue (encore 7 s).
+#25 > touche 517 778
+#25 DOIGT tuto_mark «   J'ai compris »
+#26 ROUTE tab_Mix | MODE pro | EMPREINTE 403c9b4fd9 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#26 SON Son : l'exemple du tuto joue (encore 6 s).
+#26 > touche 442 244
+#26 DOIGT strip_more_7 « Mélodie »
+#27 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE b1438356e0 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#27 SON Son : l'exemple du tuto joue (encore 4 s).
+#27 LAYOUT OVERLAP « Mélodie » over the touchable « Fermer le panneau » (85 x 28 dp)
+#27 LAYOUT OVERLAP « Muet » over the touchable « Fermer le panneau » (34 x 20 dp)
+#27 LAYOUT OVERLAP « Solo » over the touchable « Fermer le panneau » (31 x 20 dp)
+#27 LAYOUT OVERLAP « Volume » over the touchable « Fermer le panneau » (57 x 24 dp)
+#27 LAYOUT OVERLAP « -2,9 dB » over the touchable « Fermer le panneau » (54 x 17 dp)
+#27 LAYOUT OVERLAP « Place » over the touchable « Fermer le panneau » (41 x 24 dp)
+#27 LAYOUT OVERLAP « Centre » over the touchable « Fermer le panneau » (45 x 17 dp)
+#27 LAYOUT OVERLAP «  Ce qui joue » over the touchable « Fermer le panneau » (4 x 20 dp)
+#27 LAYOUT OVERLAP «  Courbes » over the touchable « Fermer le panneau » (62 x 20 dp)
+#27 LAYOUT OVERLAP « Effets » over the touchable « Fermer le panneau » (39 x 20 dp)
+#27 LAYOUT OVERLAP « Effets en place : 0 sur 8 » over the touchable « Fermer le panneau » (159 x 20 dp)
+#27 LAYOUT OVERLAP «   Ajouter un effet » over the touchable « Fermer le panneau » (112 x 20 dp)
+#27 LAYOUT OVERLAP « Réglé aussi sur ce son : » over the touchable « Fermer le panneau » (161 x 20 dp)
+#27 LAYOUT OVERLAP « Écho commun » over the touchable « Fermer le panneau » (94 x 20 dp)
+#27 LAYOUT OVERLAP « 25 % » over the touchable « Fermer le panneau » (37 x 17 dp)
+#27 LAYOUT OVERLAP « Ambiances toutes prêtes » over the touchable « Fermer le panneau » (169 x 20 dp)
+#27 LAYOUT OVERLAP « Pour : Mélodie » over the touchable « Fermer le panneau » (99 x 20 dp)
+#27 LAYOUT OVERLAP « Favoris » over the touchable « Fermer le panneau » (50 x 20 dp)
+#27 LAYOUT OVERLAP « Ambiance » over the touchable « Fermer le panneau » (69 x 20 dp)
+#27 LAYOUT OVERLAP « Couleur » over the touchable « Fermer le panneau » (54 x 20 dp)
+#27 LAYOUT OVERLAP « Mouvement » over the touchable « Fermer le panneau » (68 x 20 dp)
+#27 LAYOUT OVERLAP « Style : » over the touchable « Fermer le panneau » (38 x 18 dp)
+#27 LAYOUT OVERLAP « Acide » over the touchable « Fermer le panneau » (39 x 20 dp)
+#27 LAYOUT OVERLAP « Techno » over the touchable « Fermer le panneau » (51 x 20 dp)
+#27 LAYOUT OVERLAP « DnB » over the touchable « Fermer le panneau » (28 x 20 dp)
+#27 LAYOUT OVERLAP « Dubstep » over the touchable « Fermer le panneau » (57 x 20 dp)
+#27 LAYOUT OVERLAP « House » over the touchable « Fermer le panneau » (44 x 20 dp)
+#27 LAYOUT OVERLAP « Lo-fi » over the touchable « Fermer le panneau » (33 x 20 dp)
+#27 LAYOUT OVERLAP « Lead qui crie » over the touchable « Fermer le panneau » (87 x 20 dp)
+#27 LAYOUT OVERLAP « Dub profond » over the touchable « Fermer le panneau » (85 x 20 dp)
+#27 LAYOUT OVERLAP « Distorsion » over the touchable « Fermer le panneau » (71 x 20 dp)
+#27 > glisse 518 472 620 472
+#27 DOIGT sheet_pan_7 « Place »
+#28 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 048f4e607a | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#28 SON Son : l'exemple du tuto joue (encore 2 s).
+#28 LAYOUT OVERLAP « Droite 25 % » over the touchable « Fermer le panneau » (81 x 17 dp)
+#28 > touche 518 727
+#28 DOIGT fx_add_7 «   Ajouter un effet »
+#29 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE cb66bfab0e | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#29 SON Son : l'exemple du tuto joue (encore 1 s).
+#29 LAYOUT OVERLAP «   Fermer la liste des effets » over the touchable « Fermer le panneau » (173 x 20 dp)
+#29 LAYOUT OVERLAP « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » over the touchable « Fermer le panneau » (370 x 18 dp)
+#29 LAYOUT OVERLAP « Distorsion & couleur » over the touchable « Fermer le panneau » (139 x 20 dp)
+#29 LAYOUT OVERLAP « Égaliseur » over the touchable « Fermer le panneau » (64 x 20 dp)
+#29 LAYOUT OVERLAP « Saturation » over the touchable « Fermer le panneau » (71 x 20 dp)
+#29 LAYOUT OVERLAP « Bitcrusher » over the touchable « Fermer le panneau » (71 x 20 dp)
+#29 LAYOUT OVERLAP « EQ paramétrique » over the touchable « Fermer le panneau » (114 x 20 dp)
+#29 LAYOUT OVERLAP « Vieux vinyle » over the touchable « Fermer le panneau » (84 x 20 dp)
+#29 LAYOUT OVERLAP « Talkie-walkie » over the touchable « Fermer le panneau » (92 x 20 dp)
+#29 LAYOUT OVERLAP « Basse audible » over the touchable « Fermer le panneau » (96 x 20 dp)
+#29 LAYOUT OVERLAP « Filtres & mouvement » over the touchable « Fermer le panneau » (139 x 20 dp)
+#29 LAYOUT OVERLAP « Chorus » over the touchable « Fermer le panneau » (50 x 20 dp)
+#29 LAYOUT OVERLAP « Filtre » over the touchable « Fermer le panneau » (34 x 20 dp)
+#29 LAYOUT OVERLAP « Flanger » over the touchable « Fermer le panneau » (51 x 20 dp)
+#29 LAYOUT OVERLAP « Phaser » over the touchable « Fermer le panneau » (48 x 20 dp)
+#29 LAYOUT OVERLAP « Trémolo » over the touchable « Fermer le panneau » (56 x 20 dp)
+#29 LAYOUT OVERLAP « Wah-wah » over the touchable « Fermer le panneau » (66 x 20 dp)
+#29 LAYOUT OVERLAP « Auto-pan » over the touchable « Fermer le panneau » (65 x 20 dp)
+#29 LAYOUT OVERLAP « Wobble » over the touchable « Fermer le panneau » (52 x 20 dp)
+#29 > touche 147 880
+#29 DOIGT fx_pick_7_EQ « Égaliseur »
+#30 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE c0799d7ae8 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#30 SON Son : rien ne joue.
+#30 LAYOUT OVERLAP « Effets en place : 1 sur 8 » over the touchable « Fermer le panneau » (156 x 20 dp)
+#30 LAYOUT OVERLAP « 1. Égaliseur » over the touchable « Fermer le panneau » (78 x 20 dp)
+#30 LAYOUT OVERLAP « Joue dans : » over the touchable « Fermer le panneau » (70 x 18 dp)
+#30 LAYOUT OVERLAP « Tout » over the touchable « Fermer le panneau » (31 x 20 dp)
+#30 LAYOUT OVERLAP « B · Intro » over the touchable « Fermer le panneau » (52 x 20 dp)
+#30 LAYOUT OVERLAP « C · Montée » over the touchable « Fermer le panneau » (73 x 20 dp)
+#30 LAYOUT OVERLAP « D · Drop » over the touchable « Fermer le panneau » (54 x 20 dp)
+#30 LAYOUT OVERLAP « E · Break » over the touchable « Fermer le panneau » (59 x 20 dp)
+#30 LAYOUT OVERLAP « F · Drop 2 » over the touchable « Fermer le panneau » (51 x 20 dp)
+#30 LAYOUT OVERLAP « Graves » over the touchable « Fermer le panneau » (47 x 20 dp)
+#30 LAYOUT OVERLAP « 0,0 dB » over the touchable « Fermer le panneau » (45 x 17 dp)
+#30 LAYOUT OVERLAP « Médiums » over the touchable « Fermer le panneau » (60 x 20 dp)
+#30 LAYOUT OVERLAP « Aigus » over the touchable « Fermer le panneau » (37 x 20 dp)
+#30 > glisse 518 1057 380 1057
+#30 DOIGT fxp_7_0_0 « Graves »
+#31 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE a0e0da2650 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#31 SON Son : rien ne joue.
+#31 LAYOUT OVERLAP « -3,5 dB » over the touchable « Fermer le panneau » (54 x 17 dp)
+#31 > glisse 250 1000 250 450
+#31 DOIGT rien (texte « Graves »)
+#32 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 8aa7cc07ed | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#32 SON Son : rien ne joue.
+#32 LAYOUT OVERLAP « Un effet peut ne jouer que dans certaines parties : touche ses lettres. » over the touchable « Fermer le panneau » (416 x 18 dp)
+#32 > touche 518 834
+#32 DOIGT fx_add_7 «   Fermer la liste des effets »
+#33 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 82e3d0efcc | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#33 SON Son : rien ne joue.
+#33 > glisse 250 1060 250 760
+#33 DOIGT rien (texte « Ambiances toutes prêtes »)
+#34 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d5efb29984 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#34 SON Son : rien ne joue.
+#34 LAYOUT OVERLAP « Lointain » over the touchable « Fermer le panneau » (55 x 20 dp)
+#34 > appui-long 351 1009
+#34 DOIGT fx_preset_wide_alive « Large et vivant »
+#35 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d5efb29984 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 351 1009
+#35 DOIGT fx_preset_wide_alive « Large et vivant »
+#36 ROUTE dialogue:fx_overwrite | MODE pro | EMPREINTE 65e5b13ebd | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#36 SON Son : rien ne joue.
+#36 LAYOUT CONTRAST « Annuler » 3.52:1 (needs 4.5:1, 14 sp)
+#36 LAYOUT CONTRAST « Remplacer » 1.63:1 (needs 4.5:1, 14 sp)
+#36 > touche 633 690
+#36 DOIGT fx_overwrite_cancel « Annuler »
+#37 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d5efb29984 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 919 108
+#37 DOIGT strip_sheet_close « Fermer »
+#38 ROUTE tab_Mix | MODE pro | EMPREINTE bd290f2545 | project=p-79fa51a7 tuto=house/Pro active=true step=buses done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#38 SON Son : rien ne joue.
+#38 > touche 836 943
+#38 DOIGT tuto_next_big « Chapitre suivant  »
+#39 ROUTE tab_Mix | MODE pro | EMPREINTE 5fefdecfca | project=p-79fa51a7 tuto=house/Pro active=true step=loudness done=45 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 playing=false
+#39 SON Son : rien ne joue.
+#39 > touche 650 309
+#39 DOIGT loudness_target_CLUB « Club · −8 LUFS »
+#40 ROUTE tab_Mix | MODE pro | EMPREINTE 8ef3459852 | project=p-79fa51a7 tuto=house/Pro active=true step=loudness done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#40 SON Son : rien ne joue.
+#40 > touche 836 943
+#40 DOIGT tuto_next_big « Chapitre suivant  »
+#41 ROUTE tab_Mix | MODE pro | EMPREINTE 319411c8a0 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 907 1027
+#41 DOIGT thumb_share « Partager mon morceau »
+#41 DIALOGUE 0.4 s
+#42 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 638481c7e2 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#42 SON Son : rien ne joue.
+#42 LAYOUT OVERLAP « Prêt à partager ? » over the touchable « Fermer le panneau » (174 x 28 dp)
+#42 LAYOUT OVERLAP « ↓ La suite » over the touchable « Fermer le panneau » (52 x 17 dp)
+#42 LAYOUT OVERLAP « Nom » over the touchable « Fermer le panneau » (28 x 18 dp)
+#42 LAYOUT OVERLAP « 3:09 » over the touchable « Fermer le panneau » (48 x 27 dp)
+#42 LAYOUT OVERLAP « 7 passages · 6 parties différentes » over the touchable « Fermer le panneau » (221 x 20 dp)
+#42 LAYOUT OVERLAP « Volume : −8,0, fort, comme la musique de club » over the touchable « Fermer le panneau » (281 x 18 dp)
+#42 LAYOUT OVERLAP « détails » over the touchable « Fermer le panneau » (35 x 9 dp)
+#42 LAYOUT OVERLAP «  Écouter » over the touchable « Fermer le panneau » (56 x 20 dp)
+#42 LAYOUT OVERLAP « Le morceau garde son nom « Mon projet 1 ». » over the touchable « Fermer le panneau » (267 x 18 dp)
+#42 LAYOUT OVERLAP « Volume visé » over the touchable « Fermer le panneau » (79 x 20 dp)
+#42 LAYOUT OVERLAP « Streaming » over the touchable « Fermer le panneau » (70 x 20 dp)
+#42 LAYOUT OVERLAP « Club » over the touchable « Fermer le panneau » (32 x 20 dp)
+#42 LAYOUT OVERLAP « Auto (style) » over the touchable « Fermer le panneau » (80 x 20 dp)
+#42 LAYOUT OVERLAP « Désactivée » over the touchable « Fermer le panneau » (75 x 20 dp)
+#42 LAYOUT OVERLAP « Tout est prêt : aucun solo oublié, aucune piste coupée. » over the touchable « Fermer le panneau » (361 x 20 dp)
+#42 LAYOUT OVERLAP «   Vidéo pour les réseaux · 30 s » over the touchable « Fermer le panneau » (42 x 20 dp)
+#42 LAYOUT OVERLAP « Enregistrer autrement » over the touchable « Fermer le panneau » (146 x 20 dp)
+#42 LAYOUT OVERLAP « Piste par piste, MIDI, FLAC… dans Mix » over the touchable « Fermer le panneau » (230 x 18 dp)
+#42 LAYOUT OVERLAP « Partager le morceau (.zip) » over the touchable « Fermer le panneau » (175 x 20 dp)
+#42 LAYOUT OVERLAP « Pour un autre appareil ou une copie de sécurité » over the touchable « Fermer le panneau » (286 x 18 dp)
+#42 LAYOUT OVERLAP « M4A · pour partager » over the touchable « Fermer le panneau » (137 x 20 dp)
+#42 LAYOUT OVERLAP « WAV · qualité max » over the touchable « Fermer le panneau » (123 x 20 dp)
+#42 LAYOUT OVERLAP «   Partager » over the touchable « Fermer le panneau » (76 x 24 dp)
+#42 LAYOUT OVERLAP « Mes fichiers » over the touchable « Fermer le panneau » (83 x 20 dp)
+#42 LAYOUT OVERLAP « Retrouver et partager : M4A, WAV, vidéo, .zip » over the touchable « Fermer le panneau » (272 x 18 dp)
+#42 > touche 452 1003
+#42 DOIGT share_format_Wav « WAV · qualité max »
+#42 DIALOGUE 0.2 s
+#43 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 974d26e78d | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 518 1099
+#43 DOIGT share_go «   Partager »
+#43 DIALOGUE 0.3 s
+#44 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 1393a82f4a | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#44 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#44 LAYOUT CONTRAST « Ensuite, choisis l'appli pour l'envoyer. » 3.88:1 (needs 4.5:1, 13 sp)
+#44 LAYOUT CONTRAST « Annuler » 1.30:1 (needs 4.5:1, 14 sp)
+#44 > touche 824 731
+#44 DOIGT share_cancel « Annuler »
+#44 DIALOGUE 0.2 s
+#45 ROUTE tab_Mix | MODE pro | EMPREINTE 7c6ba9199d | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#45 SON Son : rien ne joue.
+#45 LAYOUT OVERLAP « Fort, comme en club (−8 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » over the touchable « Boucler la partie au lieu de jouer le mo » (97 x 4 dp)
+#45 LAYOUT OVERLAP « Fort, comme en club (−8 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » over the touchable « Étiqueter l'écran » (17 x 4 dp)
+#45 > touche 907 1027
+#45 DOIGT thumb_share « Partager mon morceau »
+#45 DIALOGUE 0.3 s
+#46 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 974d26e78d | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#46 SON Son : rien ne joue.
+#46 > touche 195 1003
+#46 DOIGT share_format_M4a « M4A · pour partager »
+#46 DIALOGUE 0.2 s
+#47 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE 638481c7e2 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#47 SON Son : rien ne joue.
+#47 > touche 928 442
+#47 DOIGT share_rename_project « Le morceau garde son nom « Mon projet 1  »
+#47 DIALOGUE 0.2 s
+#48 ROUTE dialogue:share_sheet | MODE pro | EMPREINTE b7d638b5cc | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#48 SON Son : rien ne joue.
+#48 LAYOUT OVERLAP « Nom du morceau » over the touchable « Fermer le panneau » (104 x 18 dp)
+#48 LAYOUT OVERLAP « « Partager » renomme « Mon projet 1 » en « Mon morceau ». » over the touchable « Fermer le panneau » (363 x 18 dp)
+#48 > touche 518 1099
+#48 DOIGT share_go «   Partager »
+#48 DIALOGUE 0.3 s
+#49 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 6124e4a84b | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#49 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#49 > attends 15
+#49 DIALOGUE 15.2 s
+#50 ROUTE dialogue:share_progress | MODE pro | EMPREINTE 63099bf8f1 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#50 SON Son : export (banc : taille et durée d'un export non représentatives, encodeur et moteur du banc ; un téléphone fait bien plus gros).
+#50 > attends 10
+#50 PARTAGE Mon-morceau-club-20261224-060321.m4a
+#50 DIALOGUE 15.5 s
+#51 ROUTE dialogue:« Partager mon morceau · Mon-mor » | MODE pro | EMPREINTE 425efaa083 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=46 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 517 509
+#51 DOIGT vue « WhatsApp »
+#51 DIALOGUE 0.3 s
+#52 ROUTE dialogue:share_bilan | MODE pro | EMPREINTE bdf140fe42 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=false
+#52 SON Son : rien ne joue.
+#52 LAYOUT CONTRAST « M4A, 48 kHz, 256 kb/s · 3 min 9 s » 1.30:1 (needs 4.5:1, 13 sp)
+#52 LAYOUT CONTRAST « Écart avec la cible : −2,0 LU. » 1.28:1 (needs 4.5:1, 13 sp)
+#52 > touche 857 771
+#52 DOIGT share_bilan_ok « OK »
+#52 DIALOGUE 0.2 s
+#53 ROUTE tab_Mix | MODE pro | EMPREINTE 11994320a5 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=false
+#53 SON Son : rien ne joue.
+#53 LAYOUT OVERLAP « Créer le fichier du morceau » over the touchable « Boucler la partie au lieu de jouer le mo » (73 x 4 dp)
+#53 > touche 517 781
+#53 DOIGT tuto_end_play «  Écouter mon morceau »
+#54 ROUTE tab_Mix | MODE pro | EMPREINTE 3f2eba2337 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=true
+#54 SON Son : le morceau joue (partie « B »).
+#54 LAYOUT OVERLAP « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » over the touchable « Jouer depuis une partie » (100 x 4 dp)
+#54 LAYOUT OVERLAP « Piste par piste · M4A · 48 kHz · 256 kb/s » over the touchable « Boucler la partie au lieu de jouer le mo » (90 x 4 dp)
+#54 LAYOUT CONTRAST « Écart avec la cible : −2,0 LU. » 1.80:1 (needs 4.5:1, 13 sp)
+#54 > attends 180
+#55 ROUTE tab_Mix | MODE pro | EMPREINTE 4834b9de11 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=true
+#55 SON Son : le morceau joue (partie « C »).
+#55 > attends 60
+#56 ROUTE tab_Mix | MODE pro | EMPREINTE a8d7c366ca | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=true
+#56 SON Son : le morceau joue (partie « D »).
+#56 > attends 60
+#57 ROUTE tab_Mix | MODE pro | EMPREINTE 8ad0452d5a | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=true
+#57 SON Son : le morceau joue (partie « E »).
+#57 > attends 60
+#58 ROUTE tab_Mix | MODE pro | EMPREINTE 7145987fa2 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=true
+#58 SON Son : le morceau joue (partie « F »).
+#58 > attends 60
+#59 ROUTE tab_Mix | MODE pro | EMPREINTE 42ad42d196 | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=true
+#59 SON Son : le morceau joue (partie « G »).
+#59 > attends 20
+#60 ROUTE tab_Mix | MODE pro | EMPREINTE 8f3126e68f | project=p-79fa51a7 tuto=house/Pro active=true step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=false
+#60 SON Son : rien ne joue.
+#60 LAYOUT OVERLAP « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » over the touchable « Jouer depuis une partie » (147 x 4 dp)
+#60 > touche 517 943
+#60 DOIGT tuto_end_close «  Fermer le tuto »
+#61 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE b3431cd071 | project=p-79fa51a7 tuto=house/Pro active=false step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=false
+#61 SON Son : rien ne joue.
+#61 > glisse 75 418 75 432
+#61 DOIGT volume_2 « Volume de Basse »
+#62 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE afab8a52e6 | project=p-79fa51a7 tuto=house/Pro active=false step=share done=47 chapters=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 playing=false
+#62 SON Son : rien ne joue.
+#62 LAYOUT OVERLAP « Fort, comme en club (−8 LUFS), mesuré sur le passage le plus fort. La sortie monte doucement pour y arriver ; l'export s'en approche autant qu'il peut sans écraser le son. » over the touchable « Boucler la partie au lieu de jouer le mo » (97 x 4 dp)
+#62 LAYOUT OVERLAP « Fort, comme en club (−8 LUFS), mesuré sur le passage le plus fort. La sortie monte doucement pour y arriver ; l'export s'en approche autant qu'il peut sans écraser le son. » over the touchable « Étiqueter l'écran » (23 x 4 dp)
+#62 > fin
+#62 BENCH-VERDICT ok where=seat.fin
+#62 FIN : fin

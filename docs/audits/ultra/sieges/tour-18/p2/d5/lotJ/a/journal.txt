@@ -1,0 +1,552 @@
+#0 SIEGE lang=id device=phone font=100 mode=pro theme=- fresh=non gestes.max=250 lit=oui main=both amenee=-
+#0 PREMIER ECRAN reel_s=9.6 simule_s=2.4 jvm_s=19.4 travail=non vide=non attente_s=0.0
+#1 ROUTE launch | MODE pro | EMPREINTE 296ca70b89 | project=projet-1 no tuto
+#1 SON Son : rien ne joue.
+#1 LAYOUT CONTRAST « ● » 3.42:1 (needs 4.5:1, 13 sp)
+#1 > touche 498 1164
+#1 DOIGT scroll_hint « ↓ 4 lagi »
+#2 ROUTE launch | MODE pro | EMPREINTE a098c81827 | project=projet-1 no tuto
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « Buka lagu lain, salin, atau ganti namanya. » 3.88:1 (needs 4.5:1, 14 sp)
+#2 > touche 294 907
+#2 DOIGT launch_learn « Aku belajar »
+#3 ROUTE dialogue:mode_step | MODE pro | EMPREINTE ab56fe6c59 | project=projet-1 no tuto
+#3 SON Son : rien ne joue.
+#3 > touche 294 912
+#3 DOIGT mode_card_pro « Pro »
+#4 ROUTE dialogue:tuto_chooser | MODE pro | EMPREINTE fbf33681ed | project=projet-1 no tuto
+#4 SON Son : rien ne joue.
+#4 > touche 294 748
+#4 DOIGT tuto_style_acid_techno « Acid techno »
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE 2f23a3e620 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#5 SON Son : rien ne joue.
+#5 LAYOUT TARGET « ▸ Kenapa? » 364 x 20 dp (touch 364 x 48)
+#5 > touche 294 894
+#5 DOIGT tuto_listen «  Dengar contohnya »
+#6 ROUTE tab_Sons | MODE pro | EMPREINTE 055211338a | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#6 SON Son : l'exemple du tuto joue (encore 7 s).
+#6 > touche 477 978
+#6 DOIGT tuto_next « Berikutnya  »
+#7 ROUTE tab_Sons | MODE pro | EMPREINTE 7a672e117b | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#7 SON Son : rien ne joue.
+#7 > touche 294 813
+#7 DOIGT tuto_do «   Aku yang buat »
+#8 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE fd0a4b7b8a | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#8 SON Son : rien ne joue.
+#8 LAYOUT OVERLAP « Tempo » over the touchable « Tutup panel » (73 x 28 dp)
+#8 LAYOUT OVERLAP « ? » over the touchable « Tutup panel » (7 x 15 dp)
+#8 LAYOUT OVERLAP « Tutup » over the touchable « Tutup panel » (39 x 20 dp)
+#8 LAYOUT OVERLAP « 120 » over the touchable « Tutup panel » (86 x 53 dp)
+#8 LAYOUT OVERLAP «  BPM » over the touchable « Tutup panel » (39 x 24 dp)
+#8 LAYOUT OVERLAP « Antara 40 dan 300 » over the touchable « Tutup panel » (125 x 20 dp)
+#8 LAYOUT OVERLAP « 70 » over the touchable « Tutup panel » (21 x 19 dp)
+#8 LAYOUT OVERLAP « 90 » over the touchable « Tutup panel » (21 x 19 dp)
+#8 LAYOUT OVERLAP « 120 » over the touchable « Tutup panel » (32 x 19 dp)
+#8 LAYOUT OVERLAP « 140 » over the touchable « Tutup panel » (32 x 19 dp)
+#8 LAYOUT OVERLAP « 174 » over the touchable « Tutup panel » (32 x 19 dp)
+#8 LAYOUT OVERLAP « ½ » over the touchable « Tutup panel » (14 x 24 dp)
+#8 LAYOUT OVERLAP « ×2 » over the touchable « Tutup panel » (21 x 24 dp)
+#8 LAYOUT OVERLAP « 1 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 2 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 3 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 4 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 5 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 6 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 7 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 8 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 9 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « 0 » over the touchable « Tutup panel » (14 x 27 dp)
+#8 LAYOUT OVERLAP « OK » over the touchable « Tutup panel » (33 x 27 dp)
+#8 LAYOUT OVERLAP « Tap sesuai irama » over the touchable « Tutup panel » (131 x 24 dp)
+#8 LAYOUT OVERLAP « Sentuh di sini tiap ketukan: temponya ikut. » over the touchable « Tutup panel » (254 x 18 dp)
+#8 > touche 111 852
+#8 DOIGT tempo_key_1 « 1 »
+#9 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 729d9a9bf2 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#9 SON Son : rien ne joue.
+#9 LAYOUT OVERLAP « 1 » over the touchable « Tutup panel » (29 x 53 dp)
+#9 > touche 477 852
+#9 DOIGT tempo_key_3 « 3 »
+#10 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE fe6398b51d | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#10 SON Son : rien ne joue.
+#10 LAYOUT OVERLAP « 13 » over the touchable « Tutup panel » (57 x 53 dp)
+#10 > touche 294 1026
+#10 DOIGT tempo_key_8 « 8 »
+#11 ROUTE dialogue:tempo_sheet | MODE pro | EMPREINTE 3ea619c9f1 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=tempo done=1 chapters=- playing=false
+#11 SON Son : rien ne joue.
+#11 LAYOUT OVERLAP « 138 » over the touchable « Tutup panel » (86 x 53 dp)
+#11 > touche 477 1113
+#11 DOIGT tempo_key_ok « OK »
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE 4231c8c6d9 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=tempo done=2 chapters=- playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 294 978
+#12 DOIGT tuto_next_folded « Berhasil »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE a302d79d21 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=key done=2 chapters=- playing=false
+#13 SON Son : rien ne joue.
+#13 > touche 294 811
+#13 DOIGT tuto_do « Aku yang buat »
+#14 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 930ba7f201 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=key done=2 chapters=- playing=false
+#14 SON Son : rien ne joue.
+#14 LAYOUT OVERLAP « Kunci nada lagu » over the touchable « Tutup panel » (170 x 28 dp)
+#14 LAYOUT OVERLAP « Nada dasar lagu: tidak ada » over the touchable « Tutup panel » (178 x 20 dp)
+#14 LAYOUT OVERLAP « Tutorial meminta: A · Frigia. » over the touchable « Tutup panel » (179 x 20 dp)
+#14 LAYOUT OVERLAP « Tangga nada » over the touchable « Tutup panel » (87 x 20 dp)
+#14 LAYOUT OVERLAP « Mayor » over the touchable « Tutup panel » (47 x 24 dp)
+#14 LAYOUT OVERLAP « Minor » over the touchable « Tutup panel » (43 x 24 dp)
+#14 LAYOUT OVERLAP « Dorian » over the touchable « Tutup panel » (49 x 24 dp)
+#14 LAYOUT OVERLAP « Penta minor » over the touchable « Tutup panel » (90 x 24 dp)
+#14 LAYOUT OVERLAP « Penta mayor » over the touchable « Tutup panel » (93 x 24 dp)
+#14 LAYOUT OVERLAP « Blues » over the touchable « Tutup panel » (42 x 24 dp)
+#14 LAYOUT OVERLAP « Frigia » over the touchable « Tutup panel » (42 x 24 dp)
+#14 LAYOUT OVERLAP « Minor harmonik » over the touchable « Tutup panel » (118 x 24 dp)
+#14 LAYOUT OVERLAP « Kunci nada » over the touchable « Tutup panel » (76 x 20 dp)
+#14 LAYOUT OVERLAP « C » over the touchable « Tutup panel » (12 x 24 dp)
+#14 LAYOUT OVERLAP « C♯ » over the touchable « Tutup panel » (21 x 24 dp)
+#14 LAYOUT OVERLAP « D » over the touchable « Tutup panel » (11 x 24 dp)
+#14 LAYOUT OVERLAP « E♭ » over the touchable « Tutup panel » (15 x 24 dp)
+#14 LAYOUT OVERLAP « E » over the touchable « Tutup panel » (9 x 24 dp)
+#14 LAYOUT OVERLAP « F » over the touchable « Tutup panel » (9 x 24 dp)
+#14 LAYOUT OVERLAP « F♯ » over the touchable « Tutup panel » (18 x 24 dp)
+#14 LAYOUT OVERLAP « G » over the touchable « Tutup panel » (12 x 24 dp)
+#14 LAYOUT OVERLAP « A♭ » over the touchable « Tutup panel » (17 x 24 dp)
+#14 LAYOUT OVERLAP « A » over the touchable « Tutup panel » (11 x 24 dp)
+#14 LAYOUT OVERLAP « B♭ » over the touchable « Tutup panel » (16 x 24 dp)
+#14 LAYOUT OVERLAP « B » over the touchable « Tutup panel » (11 x 24 dp)
+#14 LAYOUT OVERLAP « Berhasil! Warna lagu sudah dipilih. » over the touchable « Tutup panel » (273 x 24 dp)
+#14 LAYOUT OVERLAP « Kembali ke tutorial » over the touchable « Tutup panel » (130 x 20 dp)
+#14 > touche 84 825
+#14 DOIGT tuto_scale_Phrygian « Frigia »
+#15 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE 2bbae31959 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=key done=2 chapters=- playing=false
+#15 SON Son : rien ne joue.
+#15 LAYOUT OVERLAP « Nada dasar lagu: ? · Frigia » over the touchable « Tutup panel » (172 x 20 dp)
+#15 LAYOUT OVERLAP « Frigia » over the touchable « Tutup panel » (44 x 24 dp)
+#15 > touche 329 1038
+#15 DOIGT tuto_root_9 « A »
+#16 ROUTE dialogue:tuto_key_sheet | MODE pro | EMPREINTE bdfca453e6 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=key done=3 chapters=1 playing=false
+#16 SON Son : rien ne joue.
+#16 LAYOUT OVERLAP « Nada dasar lagu: A · Frigia » over the touchable « Tutup panel » (174 x 20 dp)
+#16 LAYOUT OVERLAP « A » over the touchable « Tutup panel » (12 x 24 dp)
+#16 > touche 294 1203
+#16 DOIGT tuto_key_continue « Kembali ke tutorial »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE a326ad12a8 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=key done=3 chapters=1 playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 457 978
+#17 DOIGT tuto_chapter_next_folded « Bab berikutnya »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE ceee95d5dc | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=ready done=3 chapters=1 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 294 894
+#18 DOIGT tuto_mark «   Paham »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE 87120816ab | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#19 SON Son : rien ne joue.
+#19 LAYOUT CONTRAST « Semua pad » 1.34:1 (needs 4.5:1, 14 sp)
+#19 > touche 70 389
+#19 DOIGT step_0 « Kick, Step 1 »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE a60e3c9c72 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 389 390
+#20 DOIGT step_5 « Kick, Step 6 »
+#21 ROUTE tab_Sons | MODE pro | EMPREINTE 1c34db15be | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 389 438
+#21 DOIGT step_5 « Kick, Step 6 »
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE a60e3c9c72 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#22 SON Son : rien ne joue.
+#22 > touche 325 390
+#22 DOIGT step_4 « Kick, Step 5 »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE 3b2b23ef15 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#23 SON Son : rien ne joue.
+#23 > touche 70 468
+#23 DOIGT step_8 « Kick, Step 9 »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 6305e68027 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#24 SON Son : rien ne joue.
+#24 > touche 325 469
+#24 DOIGT step_12 « Kick, Step 13 »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE a02d6016b6 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=kick_do done=5 chapters=1 playing=false
+#25 SON Son : rien ne joue.
+#25 LAYOUT CONTRAST « Semua pad » 1.32:1 (needs 4.5:1, 14 sp)
+#25 > touche 154 897
+#25 DOIGT tuto_play_mine «  Dengar hasilmu »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 473f981706 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=kick_do done=5 chapters=1 playing=true
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 432 978
+#26 DOIGT tuto_next_big « Langkah berikutnya  »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE ed0a8e38cf | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=true
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 325 390
+#27 DOIGT step_4 « Clap, Step 5 »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE 4e5f34ddd5 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=true
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 459 624
+#28 DOIGT tuto_chapters « Bab »
+#29 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 34a7758b25 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=true
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT CONTRAST « 1 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 3 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 4 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 5 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 6 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 7 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 8 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 9 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 10 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 LAYOUT CONTRAST « 11 » 3.63:1 (needs 4.5:1, 16 sp)
+#29 > touche 294 1218
+#29 DOIGT tuto_quit « Keluar dari tutorial (bisa dilanjutkan n »
+#30 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3a93b99658 | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=clap_do done=5 chapters=1 playing=true
+#30 SON Son : la musique du projet joue en boucle.
+#30 LAYOUT CONTRAST « STEP: CLAP » 1.32:1 (needs 4.5:1, 12 sp)
+#30 LAYOUT CONTRAST « ? » 1.32:1 (needs 4.5:1, 12 sp)
+#30 LAYOUT CONTRAST « Semua pad » 1.28:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT CONTRAST « ⇠ » 4.23:1 (needs 4.5:1, 14 sp)
+#30 LAYOUT CONTRAST « ⇢ » 4.37:1 (needs 4.5:1, 14 sp)
+#30 > retour
+#30 RETOUR
+#31 ROUTE launch | MODE pro | EMPREINTE 95232c4437 | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=clap_do done=5 chapters=1 playing=false
+#31 SON Son : rien ne joue.
+#31 > touche 294 1024
+#31 DOIGT launch_padlive « Pad Live »
+#32 ROUTE padlive | MODE pro | EMPREINTE 90da2b6da9 | project=p-02d445b6 no tuto
+#32 SON Son : rien ne joue.
+#32 LAYOUT OVERLAP « ? » over « Menyiapkan pad siap main… » (7 x 11 dp)
+#32 LAYOUT OVERLAP « A » over « 124 » (11 x 14 dp)
+#32 LAYOUT OVERLAP « A » over « BPM » (11 x 3 dp)
+#32 LAYOUT OVERLAP « 124 » over « A » (12 x 8 dp)
+#32 LAYOUT OVERLAP « 124 » over « ● REC: penampilanmu, di Lagu · Di bawah: loop-mu, di pad atau di blok » (27 x 13 dp)
+#32 LAYOUT OVERLAP « 124 » over the touchable « Halaman A · kosong » (32 x 18 dp)
+#32 LAYOUT OVERLAP « ? » over the touchable « Tantangan: ulangi ritme ini » (9 x 24 dp)
+#32 LAYOUT OVERLAP « 124 » over the touchable « Bagian sekarang: A. Sentuh untuk ganti b » (37 x 24 dp)
+#32 LAYOUT OVERLAP « BPM » over the touchable « Bagian sekarang: A. Sentuh untuk ganti b » (29 x 12 dp)
+#32 LAYOUT OVERLAP « REC » over the touchable « Putar bagian ini Putar bagian ini » (26 x 16 dp)
+#32 LAYOUT OVERLAP « A » over the touchable « Tempo: 124 BPM Ubah tempo » (12 x 22 dp)
+#32 LAYOUT OVERLAP « B » over the touchable « Tempo: 124 BPM Ubah tempo » (11 x 22 dp)
+#32 LAYOUT OVERLAP « Tantangan » over the touchable « Beri label layar » (31 x 7 dp)
+#32 LAYOUT OVERLAP « + » over the touchable « Hitungan masuk: 1 birama » (17 x 13 dp)
+#32 LAYOUT OVERLAP « Menyiapkan pad siap main… » over the touchable « Tutup » (139 x 18 dp)
+#32 LAYOUT OVERLAP « Menyiapkan pad siap main… » over the touchable « Apa itu “Step”? » (29 x 18 dp)
+#32 LAYOUT OVERLAP « EFEK LIVE » over the touchable « Kick, Step 1 Tambah atau hapus kosong » (38 x 5 dp)
+#32 LAYOUT OVERLAP « EFEK LIVE » over the touchable « Kick, Step 2 Tambah atau hapus kosong » (7 x 5 dp)
+#32 LAYOUT OVERLAP « ? » over the touchable « Kick, Step 2 Tambah atau hapus kosong » (7 x 3 dp)
+#32 LAYOUT OVERLAP « Tekan dan tahan » over the touchable « Kick, Step 6 Tambah atau hapus kosong » (5 x 5 dp)
+#32 LAYOUT OVERLAP « Tekan dan tahan » over the touchable « Kick, Step 7 Tambah atau hapus kosong » (39 x 5 dp)
+#32 LAYOUT OVERLAP « Tekan dan tahan » over the touchable « Kick, Step 8 Tambah atau hapus kosong » (39 x 5 dp)
+#32 LAYOUT OVERLAP « Filter » over the touchable « Buka Panduan diciutkan » (36 x 20 dp)
+#32 LAYOUT OVERLAP « rendah ↔ tinggi » over the touchable « Buka Panduan diciutkan » (97 x 15 dp)
+#32 LAYOUT OVERLAP « Echo » over the touchable « Buka Panduan diciutkan » (34 x 20 dp)
+#32 LAYOUT OVERLAP « saat keluar » over the touchable « Buka Panduan diciutkan » (71 x 16 dp)
+#32 LAYOUT OVERLAP « Roll » over the touchable « Buka Panduan diciutkan » (26 x 20 dp)
+#32 LAYOUT OVERLAP « 1/16 » over the touchable « Buka Panduan diciutkan » (26 x 16 dp)
+#32 LAYOUT OVERLAP « ● REC: penampilanmu, di Lagu · Di bawah: loop-mu, di pad atau di blok » over the touchable « Proyekku » (38 x 32 dp)
+#32 LAYOUT OVERLAP « ● REC: penampilanmu, di Lagu · Di bawah: loop-mu, di pad atau di blok » over the touchable « Urungkan » (57 x 32 dp)
+#32 LAYOUT OVERLAP « ● REC: penampilanmu, di Lagu · Di bawah: loop-mu, di pad atau di blok » over the touchable « Ulangi » (56 x 32 dp)
+#32 LAYOUT OVERLAP « ● REC: penampilanmu, di Lagu · Di bawah: loop-mu, di pad atau di blok » over the touchable « Putar lagu Putar lagu » (56 x 32 dp)
+#32 LAYOUT OVERLAP « ● REC: penampilanmu, di Lagu · Di bawah: loop-mu, di pad atau di blok » over the touchable « Tempo: 124 BPM Ubah tempo » (64 x 32 dp)
+#32 LAYOUT OVERLAP « ● REC: penampilanmu, di Lagu · Di bawah: loop-mu, di pad atau di blok » over the touchable « Bagikan laguku » (44 x 32 dp)
+#32 LAYOUT CONTRAST « 124 » 2.13:1 (needs 3.0:1, 16 sp)
+#32 LAYOUT CONTRAST « ? » 2.48:1 (needs 3.0:1, 16 sp)
+#32 LAYOUT CONTRAST « Lainnya » 2.06:1 (needs 4.5:1, 13 sp)
+#32 > touche 51 45
+#32 DOIGT padlive_back
+#33 ROUTE launch | MODE pro | EMPREINTE ccb0911c8a | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=clap_do done=5 chapters=1 playing=false
+#33 SON Son : rien ne joue.
+#33 > touche 499 1164
+#33 DOIGT scroll_hint « ↓ 5 lagi »
+#34 ROUTE launch | MODE pro | EMPREINTE 13b3a01278 | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=clap_do done=5 chapters=1 playing=false
+#34 SON Son : rien ne joue.
+#34 > touche 294 717
+#34 DOIGT launch_tuto_resume « Lanjutkan tutorial »
+#35 ROUTE tab_Sons | MODE pro | EMPREINTE bbd886671d | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=clap_do done=5 chapters=1 playing=false
+#35 SON Son : rien ne joue.
+#35 > touche 325 469
+#35 DOIGT step_12 « Clap, Step 13 »
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 891de42833 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=clap_do done=6 chapters=1 playing=false
+#36 SON Son : rien ne joue.
+#36 > touche 432 978
+#36 DOIGT tuto_next_big « Langkah berikutnya  »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 1a98660f62 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#37 SON Son : rien ne joue.
+#37 > touche 433 897
+#37 DOIGT tuto_show «  Tunjukkan »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 00ad3e9400 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#38 SON Son : rien ne joue.
+#38 LAYOUT CONTRAST « Semua pad » 1.26:1 (needs 4.5:1, 14 sp)
+#38 LAYOUT CONTRAST « Stop » 3.91:1 (needs 4.5:1, 14 sp)
+#38 > attends 8
+#39 ROUTE tab_Sons | MODE pro | EMPREINTE 74a4dc0eb6 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#39 SON Son : le pad « Hi-hat terbuka » sonne (4 coups).
+#39 > touche 197 390
+#39 DOIGT step_2 « Hi-hat terbuka, Step 3 »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE 2bd9433239 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#40 SON Son : rien ne joue.
+#40 LAYOUT CONTRAST « ⇠ » 4.29:1 (needs 4.5:1, 14 sp)
+#40 LAYOUT CONTRAST « ⇢ » 4.44:1 (needs 4.5:1, 14 sp)
+#40 > touche 453 390
+#40 DOIGT step_6 « Hi-hat terbuka, Step 7 »
+#41 ROUTE tab_Sons | MODE pro | EMPREINTE e2ac4ae059 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#41 SON Son : rien ne joue.
+#41 > touche 197 469
+#41 DOIGT step_10 « Hi-hat terbuka, Step 11 »
+#42 ROUTE tab_Sons | MODE pro | EMPREINTE 4dd936e9ae | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=open_hat_do done=6 chapters=1 playing=false
+#42 SON Son : rien ne joue.
+#42 > touche 453 469
+#42 DOIGT step_14 « Hi-hat terbuka, Step 15 »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE cf017b8fab | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=open_hat_do done=7 chapters=1 playing=false
+#43 SON Son : rien ne joue.
+#43 > touche 294 978
+#43 DOIGT tuto_next_folded « Berhasil »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 541c471f17 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=hat_do done=7 chapters=1 playing=false
+#44 SON Son : rien ne joue.
+#44 > glisse 261 390 389 390
+#44 DOIGT step_3 « Hi-hat, Step 4 »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE 5a9f18f832 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=hat_do done=7 chapters=1 playing=false
+#45 SON Son : rien ne joue.
+#45 > glisse 261 469 389 469
+#45 DOIGT step_11 « Hi-hat, Step 12 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE 460f14d0e6 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=hat_do done=7 chapters=1 playing=false
+#46 SON Son : rien ne joue.
+#46 > glisse 70 390 133 390
+#46 DOIGT step_0 « Hi-hat, Step 1 »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE e40389e819 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=hat_do done=7 chapters=1 playing=false
+#47 SON Son : rien ne joue.
+#47 > glisse 70 469 133 469
+#47 DOIGT step_8 « Hi-hat, Step 9 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE cab1bd2ee8 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=hat_do done=7 chapters=1 playing=false
+#48 SON Son : rien ne joue.
+#48 > touche 517 390
+#48 DOIGT step_7 « Hi-hat, Step 8 »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE fb4650baff | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=hat_do done=7 chapters=1 playing=false
+#49 SON Son : rien ne joue.
+#49 > touche 517 469
+#49 DOIGT step_15 « Hi-hat, Step 16 »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE ad908ced44 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=hat_do done=8 chapters=1 playing=false
+#50 SON Son : rien ne joue.
+#50 > touche 432 978
+#50 DOIGT tuto_next_big « Langkah berikutnya  »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE b9e1030955 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=ride_do done=8 chapters=1 playing=false
+#51 SON Son : rien ne joue.
+#51 > touche 325 390
+#51 DOIGT step_4 « Simbal, Step 5 »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 52247d04e3 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=ride_do done=8 chapters=1 playing=false
+#52 SON Son : rien ne joue.
+#52 > touche 70 468
+#52 DOIGT step_8 « Simbal, Step 9 »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE fa334d3982 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=ride_do done=8 chapters=1 playing=false
+#53 SON Son : rien ne joue.
+#53 > touche 325 469
+#53 DOIGT step_12 « Simbal, Step 13 »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 1c45ba6bad | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=ride_do done=9 chapters=1,2 playing=false
+#54 SON Son : rien ne joue.
+#54 > touche 432 978
+#54 DOIGT tuto_next_big « Langkah berikutnya  »
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE c4629cdb48 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=drums_hear done=9 chapters=1,2 playing=false
+#55 SON Son : rien ne joue.
+#55 LAYOUT CONTRAST « Semua pad » 1.27:1 (needs 4.5:1, 14 sp)
+#55 > touche 294 813
+#55 DOIGT tuto_play_mine «   Dengar hasilmu »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 2e258ba329 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=drums_hear done=9 chapters=1,2 playing=true
+#56 SON Son : la musique du projet joue en boucle.
+#56 LAYOUT CONTRAST « Semua pad » 1.24:1 (needs 4.5:1, 14 sp)
+#56 > touche 294 897
+#56 DOIGT tuto_listen «  Dengar contohnya »
+#57 ROUTE tab_Sons | MODE pro | EMPREINTE cb26a20d9d | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=drums_hear done=9 chapters=1,2 playing=false
+#57 SON Son : l'exemple du tuto joue (encore 3 s).
+#57 > attends 4
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE e827d68b40 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=drums_hear done=10 chapters=1,2 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 477 978
+#58 DOIGT tuto_next « Berikutnya  »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 77b6c8e3c9 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_hear done=10 chapters=1,2 playing=false
+#59 SON Son : rien ne joue.
+#59 > touche 294 894
+#59 DOIGT tuto_listen «  Dengar contohnya »
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE b04fe5fd63 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_hear done=10 chapters=1,2 playing=false
+#60 SON Son : l'exemple du tuto joue (encore 3 s).
+#60 > touche 477 978
+#60 DOIGT tuto_next « Berikutnya  »
+#61 ROUTE tab_Sons | MODE pro | EMPREINTE ad04f12ee8 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#61 SON Son : rien ne joue.
+#61 > touche 294 813
+#61 DOIGT tuto_do «   Aku yang buat »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 8d6f90b850 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#62 SON Son : rien ne joue.
+#62 LAYOUT CUT « Giliranmu: buka tab “Acid 303” dan tulis baris 2 birama, kotak demi kotak: not bergaris putus (A, oktafnya, C, G, E), lalu aksen (!) di 4 kotak dan slide (⌒) di 3. Birama 2 adalah variasinya: A# menggantikan G, kotak terakhir kosong. » ellipsized (« … »)
+#62 > touche 305 711
+#62 DOIGT acid_bars_2 « 2 »
+#63 ROUTE tab_Sons | MODE pro | EMPREINTE 33b43bab3a | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#63 SON Son : rien ne joue.
+#63 > glisse 294 800 294 300
+#63 DOIGT rien
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE cfe2fdecac | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#64 SON Son : rien ne joue.
+#64 > glisse 294 700 294 440
+#64 DOIGT rien
+#65 ROUTE tab_Sons | MODE pro | EMPREINTE 2b0501985c | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#65 SON Son : rien ne joue.
+#65 > touche 438 721
+#65 DOIGT acid_key_9 « A »
+#66 ROUTE tab_Sons | MODE pro | EMPREINTE 817167fe7a | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#66 SON Son : rien ne joue.
+#66 > touche 70 314
+#66 DOIGT acid_step_8 « A »
+#67 ROUTE tab_Sons | MODE pro | EMPREINTE 8b9bac5232 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#67 SON Son : rien ne joue.
+#67 LAYOUT CONTRAST « A » 4.37:1 (needs 4.5:1, 12 sp)
+#67 > touche 197 315
+#67 DOIGT acid_step_10 « A!↑ »
+#68 ROUTE tab_Sons | MODE pro | EMPREINTE 6affa69437 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#68 SON Son : rien ne joue.
+#68 LAYOUT CONTRAST « A » 4.40:1 (needs 4.5:1, 12 sp)
+#68 LAYOUT CONTRAST « ↑ » 3.79:1 (needs 4.5:1, 11 sp)
+#68 > touche 261 315
+#68 DOIGT acid_step_11 « A⌒ »
+#69 ROUTE tab_Sons | MODE pro | EMPREINTE cb26d0d376 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#69 SON Son : rien ne joue.
+#69 LAYOUT CONTRAST « ⌒ » 2.71:1 (needs 4.5:1, 11 sp)
+#69 > touche 325 315
+#69 DOIGT acid_step_12 « G »
+#70 ROUTE tab_Sons | MODE pro | EMPREINTE 5c17be9b39 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#70 SON Son : rien ne joue.
+#70 LAYOUT CONTRAST « G » 4.37:1 (needs 4.5:1, 12 sp)
+#70 > touche 453 315
+#70 DOIGT acid_step_14 « A!⌒↑ »
+#71 ROUTE tab_Sons | MODE pro | EMPREINTE bc1d1ac775 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#71 SON Son : rien ne joue.
+#71 LAYOUT CONTRAST « G » 4.40:1 (needs 4.5:1, 12 sp)
+#71 LAYOUT CONTRAST « ↑⌒ » 4.02:1 (needs 4.5:1, 11 sp)
+#71 > touche 517 315
+#71 DOIGT acid_step_15 « E »
+#72 ROUTE tab_Sons | MODE pro | EMPREINTE 0b26e549da | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#72 SON Son : rien ne joue.
+#72 LAYOUT CONTRAST « E » 4.34:1 (needs 4.5:1, 12 sp)
+#72 > glisse 294 420 294 660
+#72 DOIGT rien (texte « Sentuh step untuk mengeditnya. Warna pen »)
+#73 ROUTE tab_Sons | MODE pro | EMPREINTE 605947f2fa | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#73 SON Son : rien ne joue.
+#73 LAYOUT CONTRAST « A » 4.34:1 (needs 4.5:1, 12 sp)
+#73 LAYOUT CONTRAST « E » 4.40:1 (needs 4.5:1, 12 sp)
+#73 > touche 133 447
+#73 DOIGT acid_step_1 « A⌒ »
+#74 ROUTE tab_Sons | MODE pro | EMPREINTE 9e1e309709 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#74 SON Son : rien ne joue.
+#74 LAYOUT CONTRAST « ⌒ » 2.67:1 (needs 4.5:1, 11 sp)
+#74 > touche 197 448
+#74 DOIGT acid_step_2 « A!↑ »
+#75 ROUTE tab_Sons | MODE pro | EMPREINTE d934048707 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 325 448
+#75 DOIGT acid_step_4 « A »
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE 8898eba005 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#76 SON Son : rien ne joue.
+#76 LAYOUT CONTRAST « A » 4.31:1 (needs 4.5:1, 12 sp)
+#76 > touche 389 448
+#76 DOIGT acid_step_5 « A↑ »
+#77 ROUTE tab_Sons | MODE pro | EMPREINTE 55ba2857f1 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#77 SON Son : rien ne joue.
+#77 LAYOUT CONTRAST « ↑ » 2.47:1 (needs 4.5:1, 11 sp)
+#77 > touche 517 448
+#77 DOIGT acid_step_7 « C! »
+#78 ROUTE tab_Sons | MODE pro | EMPREINTE 8e86251dce | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT CONTRAST « ↑ » 2.44:1 (needs 4.5:1, 11 sp)
+#78 > touche 447 359
+#78 DOIGT acid_copy_page « Salin → 2 »
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE 8e748f5e28 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 233 359
+#79 DOIGT acid_page_1 « 2 »
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE 68970dacc7 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=11 chapters=1,2 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 325 543
+#80 DOIGT acid_step_28 « G »
+#81 ROUTE tab_Sons | MODE pro | EMPREINTE f2252b6599 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=12 chapters=1,2,3 playing=false
+#81 SON Son : rien ne joue.
+#81 LAYOUT CONTRAST « A# » 4.40:1 (needs 4.5:1, 12 sp)
+#81 LAYOUT CONTRAST « ↑ » 2.48:1 (needs 4.5:1, 11 sp)
+#81 > touche 459 879
+#81 DOIGT tuto_chapters « Bab »
+#82 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE c68db02a9e | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=12 chapters=1,2,3 playing=false
+#82 SON Son : rien ne joue.
+#82 LAYOUT CONTRAST « 2 » 3.63:1 (needs 4.5:1, 16 sp)
+#82 > touche 294 1218
+#82 DOIGT tuto_quit « Keluar dari tutorial (bisa dilanjutkan n »
+#83 ROUTE acid/tab_Sons | MODE pro | EMPREINTE 00c963cb9a | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#83 SON Son : rien ne joue.
+#83 LAYOUT CONTRAST « A# » 1.67:1 (needs 4.5:1, 10 sp)
+#83 > touche 71 183
+#83 DOIGT sons_Rythme « Drum »
+#84 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 56d6d80e6e | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#84 SON Son : rien ne joue.
+#84 LAYOUT CONTRAST « STEP: SIMBAL » 1.30:1 (needs 4.5:1, 12 sp)
+#84 LAYOUT CONTRAST « ? » 1.34:1 (needs 4.5:1, 12 sp)
+#84 > glisse 294 560 294 960
+#84 DOIGT rien
+#85 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6ff6ea0949 | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#85 SON Son : rien ne joue.
+#85 LAYOUT CONTRAST « R 40 » 3.01:1 (needs 4.5:1, 9 sp)
+#85 LAYOUT CONTRAST « L 50 » 3.65:1 (needs 4.5:1, 9 sp)
+#85 > glisse 294 360 294 640
+#85 DOIGT rien (texte « Pad bunyi, kotak menyimpan pukulan. Teka »)
+#86 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE e2ad582402 | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#86 SON Son : rien ne joue.
+#86 LAYOUT CONTRAST « FX » 2.77:1 (needs 4.5:1, 9 sp)
+#86 > touche 84 306
+#86 DOIGT pad_0 « Kick »
+#87 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 4e933d076f | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#87 SON Son : le pad « Kick » sonne.
+#87 > glisse 294 880 294 450
+#87 DOIGT rien
+#88 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f6909b348c | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#88 SON Son : rien ne joue.
+#88 LAYOUT CONTRAST « Kit: Acid techno » 3.43:1 (needs 4.5:1, 14 sp)
+#88 > appui-long 325 665
+#88 DOIGT step_12 « Kick, Step 13 »
+#89 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8f3212c54c | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 280 362
+#89 DOIGT roll_force_5 « Sedang »
+#90 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 561d48ffdd | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 534 284
+#90 DOIGT roll_close
+#91 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE f6909b348c | project=p-7cd955d0 tuto=acid_techno/Pro active=false step=acid_do done=12 chapters=1,2,3 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 147 990
+#91 DOIGT tuto_resume « Lanjutkan tutorial »
+#92 ROUTE tab_Sons | MODE pro | EMPREINTE 084dbc3a69 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=acid_do done=12 chapters=1,2,3 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 456 978
+#92 DOIGT tuto_next_big « Bab berikutnya  »
+#93 ROUTE tab_Sons | MODE pro | EMPREINTE a5d6d08057 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=false
+#93 SON Son : rien ne joue.
+#93 > touche 542 42
+#93 DOIGT top_play « Putar bagian ini »
+#94 ROUTE tab_Sons | MODE pro | EMPREINTE 19ad59d730 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=true
+#94 SON Son : la musique du projet joue en boucle.
+#94 > attends 5
+#95 ROUTE tab_Sons | MODE pro | EMPREINTE 19ad59d730 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=true
+#95 SON Son : la musique du projet joue en boucle.
+#95 > touche 459 636
+#95 DOIGT tuto_chapters « Bab »
+#96 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 394cd1857b | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=true
+#96 SON Son : la musique du projet joue en boucle.
+#96 > touche 294 1134
+#96 DOIGT tuto_restart «  Ulangi tutorial (lagu kosong baru) »
+#97 ROUTE tab_Sons | MODE pro | EMPREINTE 0dec055d75 | project=p-a574cb7d tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#97 SON Son : rien ne joue.
+#97 > touche 48 1062
+#97 DOIGT thumb_projects « Proyekku »
+#98 ROUTE dialogue:projects | MODE pro | EMPREINTE 229bd668fc | project=p-a574cb7d tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#98 SON Son : rien ne joue.
+#98 > touche 294 777
+#98 DOIGT project_p-7cd955d0 « Proyekku 1 »
+#99 ROUTE tab_Sons | MODE pro | EMPREINTE b9091e07b2 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 48 1062
+#99 DOIGT thumb_projects « Proyekku »
+#100 ROUTE dialogue:projects | MODE pro | EMPREINTE efff657621 | project=p-7cd955d0 tuto=acid_techno/Pro active=true step=groove_hear done=12 chapters=1,2,3 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 294 573
+#100 DOIGT project_p-a574cb7d « Proyekku 2 »
+#101 ROUTE tab_Sons | MODE pro | EMPREINTE 42d493d9a6 | project=p-a574cb7d tuto=acid_techno/Pro active=true step=ref done=0 chapters=- playing=false
+#101 SON Son : rien ne joue.
+#101 > fin
+#101 BENCH-VERDICT ok where=seat.fin
+#101 FIN : fin

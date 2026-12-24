@@ -1,0 +1,12 @@
+launch
+dialogue:mode_step
+dialogue:tuto_chooser
+tab_Sons
+dialogue:tempo_sheet
+dialogue:tuto_key_sheet
+dialogue:tuto_chapter_list
+rhythm/tab_Sons
+padlive
+acid/tab_Sons
+dialogue:roll_menu
+dialogue:projects

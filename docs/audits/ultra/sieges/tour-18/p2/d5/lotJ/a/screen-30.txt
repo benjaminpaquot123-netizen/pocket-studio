@@ -1,0 +1,75 @@
+Écran 30 (588x1278)
+icône (dossier ouvert) ✓ « Proyekku 1 Tersimpan » @ 146,42
+texte « Pro » @ 319,42
+bouton « A » ▾ @ 394,42
+icône ● @ 469,42
+bouton ■ « bagian ini » @ 542,42
+bouton « 138  BPM » @ 73,114
+icône (flèches en boucle) « A loop birama 1/1 » [désactivé] @ 235,114
+bouton « ? » @ 543,114
+onglet « Drum 16 pad » [sélectionné] @ 71,183
+onglet « Vokal Mikrofon » @ 210,183
+onglet « Remix Pisahkan » @ 361,183
+bouton « Synth » @ 493,183
+bouton + «  Trek » [coupé] @ 560,183
+image → @ 577,184
+texte « Bagian: A » @ 68,243
+titre « STEP: CLAP » [coupé] @ 148,274
+bouton « ? » [coupé] @ 232,274
+bouton « Semua pad » [coupé] @ 464,276
+bouton « 1 » [état « kosong »] @ 70,347
+bouton [état « kosong »] @ 133,347
+bouton [état « kosong »] @ 197,348
+bouton [état « kosong »] @ 261,348
+bouton « 2 » [état « pukulan, kekuatan 100 % »] @ 325,348
+bouton [état « kosong »] @ 389,348
+bouton [état « kosong »] @ 453,348
+bouton [état « kosong »] @ 517,348
+bouton « 3 » [état « kosong »] @ 70,426
+bouton [état « kosong »] @ 133,426
+bouton [état « kosong »] @ 197,427
+bouton [état « kosong »] @ 261,427
+bouton « 4 » [état « kosong »] @ 325,427
+bouton [état « kosong »] @ 389,427
+bouton [état « kosong »] @ 453,427
+bouton [état « kosong »] @ 517,427
+bouton « Pukulan » [sélectionné] @ 108,512
+bouton « Roll » @ 225,512
+bouton « Pan » @ 320,512
+bouton « Pitch » @ 422,512
+bouton « Velocity » [coupé] @ 512,512
+texte « semua » @ 114,596
+texte « 1/2 » @ 200,596
+texte « 1/4 » @ 275,596
+texte « ⇠ » @ 417,596
+texte « ⇢ » @ 492,596
+texte « Isi » @ 53,596
+texte « Geser » @ 350,596
+texte « Hapus » @ 88,668
+texte « Sentuh kotak untuk menambah pukulan, geser jari untuk mengecat beberapa. Tekan lama pukulan: kekuatan dan roll (×2 sampai ×8). » @ 294,756
+bouton « 1 birama » [sélectionné] @ 197,845
+bouton « 2 » @ 309,845
+bouton « 3 » @ 390,845
+bouton « 4 » @ 471,845
+texte « Panjang » @ 81,845
+texte « − » @ 319,926
+texte « + » [désactivé] @ 484,926
+texte « Pad ini loop sepanjang » @ 154,929
+texte « 16 step » @ 402,929
+texte « Lanjutkan tutorial » @ 147,990
+texte « Ulangi tutorial » @ 441,990
+icône (dossier ouvert) « Lagu » @ 48,1062
+icône ↶ « Urungkan » @ 147,1062
+icône ↷ « Ulangi » [désactivé] @ 241,1062
+bouton ■ « lagu » @ 334,1062
+texte « 138 Tempo » @ 432,1062
+icône (trois points reliés) « Bagikan » @ 531,1062
+onglet (ligne brisée et points) « Struktur » @ 54,1158
+onglet (touches de piano) « Suara » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Lainnya » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Catat » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode masukan » @ 162,1248

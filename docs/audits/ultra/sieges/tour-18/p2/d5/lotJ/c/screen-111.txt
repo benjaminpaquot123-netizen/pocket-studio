@@ -1,0 +1,57 @@
+Écran 111 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 178,42
+texte « Pro » @ 384,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  BPM » @ 73,114
+icône (flèches en boucle) « Drop 2 en boucle 1/2 » ▾ @ 238,114
+bouton (flèches en boucle) « Boucler » [allumé, état « activé »] @ 425,114
+bouton « ? » @ 543,114
+onglet « Ligne du temps » @ 116,186
+onglet « Parties » [sélectionné] @ 259,186
+icône − [coupé] @ 270,219
+icône + [coupé] @ 438,219
+icône ⋮ [coupé] @ 510,219
+icône ▶ @ 78,282
+texte « F · Montée 8 mes. » @ 330,282
+icône − @ 270,360
+texte « 8 mes. » @ 354,336
+icône + @ 438,360
+icône ⋮ @ 510,360
+icône ▶ @ 78,450
+texte « G · Drop 2 8 mes. » @ 330,450
+icône − @ 270,528
+texte « 8 mes. » @ 354,504
+icône + @ 438,528
+icône ⋮ @ 510,528
+icône ▶ @ 78,618
+texte « B · Intro 8 mes. » @ 330,618
+texte « 8 mes. » @ 354,672
+icône − @ 270,696
+icône + @ 438,696
+icône ⋮ @ 510,696
+texte « Ajouter : » @ 83,759
+bouton « + A · Groove » [coupé] @ 141,811
+bouton « + B · Intro » [coupé] @ 336,811
+icône (liste) « Chapitres » @ 444,879
+texte « Range tes parties Chapitre 7/12 · Étape 1/2 · 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+image (œil) @ 51,978
+texte « Arrêter » @ 513,978
+texte « Regarde, je le fais… » @ 268,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » [sélectionné] @ 54,1158
+onglet (touches de piano) « Sons » @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+image (doigt qui touche) @ 283,834
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

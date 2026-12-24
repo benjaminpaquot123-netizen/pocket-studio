@@ -1,0 +1,8 @@
+Écran 133 (1200x540)
+icône ✕ @ 1140,60
+texte « Tuto de A à Z » @ 564,60
+bouton « 1 Le tempo et la tonalité » (rond coché) @ 600,144
+bouton « 2 La batterie En cours · il reste l'étape 7 7/9 » [coupé] @ 600,226
+bouton « Revenir en Simple » @ 600,312
+bouton ↺ «  Recommencer le tuto (nouveau morceau vide) » @ 600,396
+texte « Quitter le tuto (tu pourras le reprendre) » @ 600,480

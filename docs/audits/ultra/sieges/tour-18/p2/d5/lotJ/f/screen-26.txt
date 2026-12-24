@@ -1,0 +1,26 @@
+Écran 26 (1200x540)
+image ▾ @ 0,0
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 289,42
+texte « Pro » @ 605,42
+bouton « A » ▾ @ 680,42
+icône ↶ @ 755,42
+icône ↷ [désactivé] @ 827,42
+icône ● @ 899,42
+bouton ▶ « cette partie » @ 978,42
+bouton ▶ « le morceau » @ 1076,42
+icône (trois points reliés) @ 1155,42
+bouton « 92  BPM » @ 65,114
+bouton « ? » @ 1155,114
+texte « La batterie Chapitre 2/14 · Étape 1/9 · Pro » @ 513,165
+icône (liste) « Chapitres » @ 1056,165
+icône ⌄ @ 1143,165
+texte « Déjà fait ! » @ 69,243
+texte « Tu as déjà fait cette étape. » @ 142,271
+texte « ▾ Pourquoi ? » @ 600,309
+texte « Le kick (« boom ») rebondit juste après les temps, la caisse claire (« bap ») claque sur le 2e et le 4e temps (on compte 1, 2, 3, 4 dans chaque mesure). » @ 600,357
+icône ← «  Précédent » @ 107,432
+bouton « Étape suivante  » → @ 1069,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

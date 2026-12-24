@@ -1,0 +1,14 @@
+Écran 10 (1200x540)
+image ▾ @ 0,0
+image (rond coché) @ 36,48
+texte « Écoute un extrait de boom bap fini : une boucle de piano jazz, comme coupée dans un vieux disque, un kick rond et une caisse claire qui claque. C'est un instrumental pour un rappeur : tu vas le construire brique par brique. » @ 619,87
+texte « ▾ Pourquoi ? » @ 600,165
+texte « Le boom bap, c'est le rap de New York des années 90 : « boom » le kick, « bap » la caisse claire. Lent, sombre, il balance. » @ 600,213
+bouton ▶ «  Écouter l'exemple » @ 600,348
+icône ← «  Précédent » [désactivé] @ 107,432
+icône (liste) « Chapitres » @ 613,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

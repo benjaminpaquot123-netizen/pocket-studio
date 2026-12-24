@@ -1,0 +1,85 @@
+Écran 20 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 330,42
+texte « Pro » @ 687,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 122  BPM » @ 73,114
+icône « Montée mes. 17/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 872,114
+bouton « ? » @ 990,114
+image (courbe) @ 0,0
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » [coupé] @ 263,165
+texte « Acid 303 » [coupé] @ 56,244
+bouton (haut-parleur et ondes) [coupé, allumé, état « activé »] @ 29,327
+bouton (casque) [état « désactivé »] @ 70,327
+curseur [coupé, état « +0,0 dB », à 80 %, poignée @ 51,418] @ 51,498
+texte « +0,0 » @ 43,649
+texte « Basse » @ 163,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 136,327
+bouton (casque) [état « désactivé »] @ 190,327
+curseur [état « +0,0 dB », à 80 %, poignée @ 163,418] @ 163,498
+texte « +0,0 » @ 163,649
+icône (étincelles) « 2 » @ 163,687
+texte « Sub » @ 283,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 256,327
+bouton (casque) [état « désactivé »] @ 310,327
+curseur [état « +0,0 dB », à 80 %, poignée @ 283,418] @ 283,498
+texte « +0,0 » @ 283,649
+icône (étincelles) « 1 » @ 283,687
+texte « Accords » @ 403,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 376,327
+bouton (casque) [état « désactivé »] @ 430,327
+curseur [état « +0,0 dB », à 80 %, poignée @ 403,418] @ 403,498
+texte « +0,0 » @ 403,649
+icône (étincelles) « 1 » @ 385,687
+image (courbe) @ 416,687
+texte « 1 » @ 434,687
+bouton › @ 484,495
+bouton (pinceau) « Dessiner » [coupé, sélectionné] @ 644,161
+bouton (courbe) « Ligne » [coupé] @ 801,161
+texte « Lisser » @ 747,233
+bouton (carré en pointillé) « Zone » @ 625,233
+icône (loupe −) @ 842,233
+icône (loupe +) @ 942,233
+texte « ×2 » @ 892,233
+icône ← [désactivé] @ 598,311
+icône → @ 791,311
+texte « mes. 1 à 48 » @ 694,311
+texte « Dessine au doigt ; deux touches rapides effacent un point. « Lisser » adoucit un trait tremblé, « Annuler » le défait. » @ 771,410
+texte « 18,0 kHz » @ 602,484
+texte « 849 Hz » @ 605,574
+texte « 40 Hz » @ 611,665
+texte « 1 » @ 653,713
+texte « 9 » @ 711,713
+texte « 17 » @ 771,713
+texte « 25 » @ 829,713
+texte « 33 » @ 885,713
+texte « 41 » @ 939,713
+texte « mesure » @ 601,715
+texte « partie » @ 601,746
+texte « B · Intro » @ 691,746
+texte « C · Montée » @ 789,746
+texte « D · Drop » @ 859,746
+texte « E · Break » @ 956,746
+icône (liste) « Chapitres » @ 891,844
+texte « Le mix Chapitre 15/17 · Étape 1/2 · Pro » @ 430,844
+icône ⌃ @ 978,844
+icône « Glisse vers le bas le curseur entouré : « Accords ». Lire » ⌃ @ 517,943
+icône (dossier ouvert) « Morceaux » @ 49,1027
+icône ↶ « Annuler » @ 221,1027
+icône ↷ « Rétablir » [désactivé] @ 386,1027
+bouton ▶ « le morceau » @ 558,1027
+texte « 122 Tempo » @ 736,1027
+icône (trois points reliés) « Partager » @ 907,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+dessin @ 347,193
+texte « ●  REC » @ 807,1213
+texte « ✎  Noter » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 385,1213

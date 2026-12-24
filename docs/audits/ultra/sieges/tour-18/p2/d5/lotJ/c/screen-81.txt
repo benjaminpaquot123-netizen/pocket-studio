@@ -1,0 +1,50 @@
+Écran 81 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ■ « cette partie » @ 535,42
+bouton « 138  BPM » @ 73,114
+icône (flèches en boucle) « A en boucle mes. 2/2 » [désactivé] @ 252,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » [coupé] @ 516,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+bouton « Do Ré Mi » [coupé] @ 476,270
+texte « Longueur » @ 86,336
+bouton « 1 mesure » @ 209,336
+bouton « 2 » [sélectionné] @ 324,336
+bouton « 3 » @ 405,336
+bouton « 4 » @ 486,336
+bouton « 8 » @ 78,408
+texte « Mesure » @ 76,492
+bouton « 1 » @ 156,492
+bouton « 2 » [sélectionné] @ 237,492
+bouton « Suivre » @ 339,492
+texte « Copier → 1 » @ 114,561
+texte « Ta première partie : le Groove Chapitre 4/12 · Étape 1/2 · Pro » @ 207,636
+icône (liste) « Chapitres » @ 444,636
+icône ⌄ @ 531,636
+texte « Écoute ta boucle quelques secondes, puis l'exemple. Une 909 qui cogne et une 303 qui couine : c'est l'acid techno. » @ 294,753
+texte « ▸ Pourquoi ? » @ 294,831
+bouton ▶ «  Écouter l'exemple » @ 294,894
+icône ← «  Précédent » @ 107,978
+icône « Suivant  » → @ 493,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ■ « le morceau » @ 335,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

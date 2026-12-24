@@ -1,0 +1,664 @@
+#0 SIEGE lang=en device=tablet8 font=100 mode=pro theme=Night fresh=non gestes.max=250 lit=oui main=both amenee=tuto:reggaeton:2
+#0 PREMIER ECRAN reel_s=0.5 simule_s=2.4 jvm_s=373.9 travail=non vide=non attente_s=0.0
+#0 AMENEE tuto:reggaeton:2
+#0 AMENEE > touche 450 1282 (launch_learn)
+#0 AMENEE > touche 450 1143 (mode_card_pro)
+#0 AMENEE > touche 450 1348 (tuto_style_reggaeton)
+#0 AMENEE chapitres 1 à 1 construits dans le projet
+#0 AMENEE > touche 759 711 (tuto_chapters)
+#0 AMENEE > touche 450 1449 (tuto_quit)
+#0 AMENEE > touche 225 1221 (tuto_resume)
+#0 AMENEE chapitres 1 à 1 cochés (3 étapes)
+#0 AMENEE > touche 759 831 (tuto_chapters)
+#0 AMENEE > touche 450 238 (tuto_chapter_1)
+#0 AMENEE prête (tab_Sons)
+#1 ROUTE tab_Sons | MODE pro | EMPREINTE bfdcc7940e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ready done=3 chapters=1 playing=false
+#1 SON Son : rien ne joue.
+#1 LAYOUT TARGET « ▸ Why? » 572 x 20 dp (touch 572 x 48)
+#1 > touche 450 1125
+#1 DOIGT tuto_mark «   Got it »
+#2 ROUTE tab_Sons | MODE pro | EMPREINTE 812dd35736 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#2 SON Son : rien ne joue.
+#2 LAYOUT CONTRAST « All pads » 1.24:1 (needs 4.5:1, 14 sp)
+#2 > touche 826 915
+#2 DOIGT tuto_kit_later « Later »
+#3 ROUTE tab_Sons | MODE pro | EMPREINTE 49becdb63d | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#3 SON Son : rien ne joue.
+#3 > touche 90 391
+#3 DOIGT step_0 « Studio kick, Step 1 »
+#4 ROUTE tab_Sons | MODE pro | EMPREINTE f47256d26a | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#4 SON Son : rien ne joue.
+#4 > touche 397 391
+#4 DOIGT step_3 « Studio kick, Step 4 »
+#5 ROUTE tab_Sons | MODE pro | EMPREINTE 055e1eeca1 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#5 SON Son : rien ne joue.
+#5 > touche 397 439
+#5 DOIGT step_3 « Studio kick, Step 4 »
+#6 ROUTE tab_Sons | MODE pro | EMPREINTE f47256d26a | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#6 SON Son : rien ne joue.
+#6 > appui-long 90 391
+#6 DOIGT step_0 « Studio kick, Step 1 »
+#7 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE 8ac8bdc4e9 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#7 SON Son : rien ne joue.
+#7 > touche 347 561
+#7 DOIGT roll_force_5 « Medium »
+#8 ROUTE dialogue:roll_menu | MODE pro | EMPREINTE c7013c9701 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#8 SON Son : rien ne joue.
+#8 > touche 606 483
+#8 DOIGT roll_close
+#9 ROUTE tab_Sons | MODE pro | EMPREINTE f47256d26a | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=4 chapters=1 playing=false
+#9 SON Son : rien ne joue.
+#9 > touche 259 642
+#9 DOIGT fill_4 « 1/4 »
+#10 ROUTE tab_Sons | MODE pro | EMPREINTE 636ec75a3a | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#10 SON Son : rien ne joue.
+#10 > touche 843 1014
+#10 DOIGT tuto_fold
+#11 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a4d01f5142 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#11 SON Son : rien ne joue.
+#11 > touche 843 1110
+#11 DOIGT tuto_fold
+#12 ROUTE tab_Sons | MODE pro | EMPREINTE 636ec75a3a | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=5 chapters=1,2 playing=false
+#12 SON Son : rien ne joue.
+#12 > touche 727 1206
+#12 DOIGT tuto_next_big « Next chapter  »
+#13 ROUTE tab_Sons | MODE pro | EMPREINTE ca1f24f8f0 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_hear done=5 chapters=1,2 playing=false
+#13 SON Son : rien ne joue.
+#13 > touche 450 1128
+#13 DOIGT tuto_listen «  Listen to the example »
+#14 ROUTE tab_Sons | MODE pro | EMPREINTE 5460dddd2d | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_hear done=5 chapters=1,2 playing=false
+#14 SON Son : l'exemple du tuto joue (encore 3 s).
+#14 > attends 4
+#15 ROUTE tab_Sons | MODE pro | EMPREINTE 53baece3da | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_hear done=6 chapters=1,2 playing=false
+#15 SON Son : rien ne joue.
+#15 > touche 820 1209
+#15 DOIGT tuto_next « Next  »
+#16 ROUTE tab_Sons | MODE pro | EMPREINTE 2c906d538d | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#16 SON Son : rien ne joue.
+#16 > touche 397 391
+#16 DOIGT step_3 « Snare, Step 4 »
+#17 ROUTE tab_Sons | MODE pro | EMPREINTE 298d80e6cb | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#17 SON Son : rien ne joue.
+#17 > touche 706 391
+#17 DOIGT step_6 « Snare, Step 7 »
+#18 ROUTE tab_Sons | MODE pro | EMPREINTE b8d5228371 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#18 SON Son : rien ne joue.
+#18 > touche 397 472
+#18 DOIGT step_11 « Snare, Step 12 »
+#19 ROUTE tab_Sons | MODE pro | EMPREINTE ecfda409ba | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#19 SON Son : rien ne joue.
+#19 > touche 706 472
+#19 DOIGT step_14 « Snare, Step 15 »
+#20 ROUTE tab_Sons | MODE pro | EMPREINTE 5ba7bbb26e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#20 SON Son : rien ne joue.
+#20 > touche 450 1044
+#20 DOIGT tuto_need «   Switch to 2 bars »
+#21 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE bba95ac1ba | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#21 SON Son : rien ne joue.
+#21 > touche 843 1110
+#21 DOIGT tuto_fold
+#22 ROUTE tab_Sons | MODE pro | EMPREINTE e35acec74e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#22 SON Son : rien ne joue.
+#22 LAYOUT CONTRAST « Bar » 2.06:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « ? » 1.38:1 (needs 4.5:1, 12 sp)
+#22 LAYOUT CONTRAST « ◀ » 1.60:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 1 » 1.43:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « 2 » 2.35:1 (needs 4.5:1, 14 sp)
+#22 LAYOUT CONTRAST « Follow » 1.43:1 (needs 4.5:1, 14 sp)
+#22 > touche 450 981
+#22 DOIGT tuto_why « ▸ Why? »
+#23 ROUTE tab_Sons | MODE pro | EMPREINTE cb1d55754c | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=6 chapters=1,2 playing=false
+#23 SON Son : rien ne joue.
+#23 LAYOUT CONTRAST « ? » 1.39:1 (needs 4.5:1, 12 sp)
+#23 LAYOUT CONTRAST « Follow » 1.44:1 (needs 4.5:1, 14 sp)
+#23 LAYOUT TARGET « ▾ Why? » 572 x 20 dp (touch 572 x 48)
+#23 > touche 192 476
+#23 DOIGT step_25 « Snare, Step 10 »
+#24 ROUTE tab_Sons | MODE pro | EMPREINTE 0c2cbb017d | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=7 chapters=1,2,3 playing=false
+#24 SON Son : rien ne joue.
+#24 LAYOUT CONTRAST « Bar » 2.05:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « ◀ » 1.62:1 (needs 4.5:1, 14 sp)
+#24 LAYOUT CONTRAST « 2 » 2.87:1 (needs 4.5:1, 14 sp)
+#24 > touche 233 1206
+#24 DOIGT tuto_play_mine «  Listen to my song »
+#25 ROUTE tab_Sons | MODE pro | EMPREINTE 9db521ba6d | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=snare_do done=7 chapters=1,2,3 playing=true
+#25 SON Son : la musique du projet joue en boucle.
+#25 > touche 727 1206
+#25 DOIGT tuto_next_big « Next chapter  »
+#26 ROUTE tab_Sons | MODE pro | EMPREINTE 06dfe63ec6 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=hat_do done=7 chapters=1,2,3 playing=true
+#26 SON Son : la musique du projet joue en boucle.
+#26 > touche 259 726
+#26 DOIGT fill_4 « 1/4 »
+#27 ROUTE tab_Sons | MODE pro | EMPREINTE dc57d253ee | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=hat_do done=8 chapters=1,2,3 playing=true
+#27 SON Son : la musique du projet joue en boucle.
+#27 > touche 710 1206
+#27 DOIGT tuto_next_big « Next step  »
+#28 ROUTE tab_Sons | MODE pro | EMPREINTE b9a01cbda8 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#28 SON Son : la musique du projet joue en boucle.
+#28 > touche 450 1044
+#28 DOIGT tuto_do «   Take me there »
+#29 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 10ffd40ab4 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#29 SON Son : la musique du projet joue en boucle.
+#29 LAYOUT CUT « Your turn: on the “Shaker” pad, the continuous güira (“Fill all”, then clear the 4 cells without dots if you want the exact pattern: long-short-short on each beat). » ellipsized (« … »)
+#29 > glisse 90 555 809 555
+#29 DOIGT step_0 « Shaker, Step 1 »
+#30 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8959fcf4f7 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#30 SON Son : la musique du projet joue en boucle.
+#30 > glisse 90 684 809 684
+#30 DOIGT step_8 « Shaker, Step 9 »
+#31 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 25351e98b8 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#31 SON Son : la musique du projet joue en boucle.
+#31 > touche 192 603
+#31 DOIGT step_1 « Shaker, Step 2 »
+#32 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3ecddeebbc | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#32 SON Son : la musique du projet joue en boucle.
+#32 > touche 603 603
+#32 DOIGT step_5 « Shaker, Step 6 »
+#33 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8a3ba9780f | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#33 SON Son : la musique du projet joue en boucle.
+#33 > touche 192 684
+#33 DOIGT step_9 « Shaker, Step 10 »
+#34 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 84837df3cb | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#34 SON Son : la musique du projet joue en boucle.
+#34 > touche 603 684
+#34 DOIGT step_13 « Shaker, Step 14 »
+#35 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE a70c90bca8 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#35 SON Son : la musique du projet joue en boucle.
+#35 > touche 843 1110
+#35 DOIGT tuto_fold
+#36 ROUTE tab_Sons | MODE pro | EMPREINTE 44120718dc | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#36 SON Son : la musique du projet joue en boucle.
+#36 > touche 746 390
+#36 DOIGT tuto_bar_go « Bar 2 · 12 cells → »
+#37 ROUTE tab_Sons | MODE pro | EMPREINTE 56076d292c | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#37 SON Son : la musique du projet joue en boucle.
+#37 > appui-long 245 306
+#37 DOIGT drum_page_0 « 1 »
+#38 ROUTE tab_Sons | MODE pro | EMPREINTE 2c641bb23c | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#38 SON Son : la musique du projet joue en boucle.
+#38 > touche 97 306
+#38 DOIGT help_Bar « What is “Bar”? »
+#38 AIDE help_Bar
+#39 ROUTE dialogue:help_listen | MODE pro | EMPREINTE 01ad5eb55f | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#39 SON Son : la musique du projet joue en boucle.
+#39 LAYOUT CONTRAST « Got it » 1.27:1 (needs 4.5:1, 14 sp)
+#39 > touche 788 838
+#39 DOIGT #10596 « Got it »
+#40 ROUTE tab_Sons | MODE pro | EMPREINTE fb654a7a10 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#40 SON Son : la musique du projet joue en boucle.
+#40 > touche 450 1044
+#40 DOIGT tuto_do «   Take me there »
+#41 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 842c2d429e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=8 chapters=1,2,3 playing=true
+#41 SON Son : la musique du projet joue en boucle.
+#41 > touche 109 726
+#41 DOIGT fill_1 « all »
+#42 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 3bf6201bf9 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=9 chapters=1,2,3 playing=true
+#42 SON Son : la musique du projet joue en boucle.
+#42 > touche 450 1209
+#42 DOIGT tuto_next_folded « Passed »
+#43 ROUTE tab_Sons | MODE pro | EMPREINTE d8af1d5d96 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=timbales_do done=9 chapters=1,2,3 playing=true
+#43 SON Son : la musique du projet joue en boucle.
+#43 > glisse 500 556 809 556
+#43 DOIGT step_28 « Rim, Step 13 »
+#44 ROUTE tab_Sons | MODE pro | EMPREINTE 0e0879a389 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=timbales_do done=10 chapters=1,2,3 playing=true
+#44 SON Son : la musique du projet joue en boucle.
+#44 > touche 710 1206
+#44 DOIGT tuto_next_big « Next step  »
+#45 ROUTE tab_Sons | MODE pro | EMPREINTE aa8abfcd91 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ohat_do done=10 chapters=1,2,3 playing=true
+#45 SON Son : la musique du projet joue en boucle.
+#45 > touche 706 556
+#45 DOIGT step_14 « Open hi-hat, Step 15 »
+#46 ROUTE tab_Sons | MODE pro | EMPREINTE b73e054177 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ohat_do done=10 chapters=1,2,3 playing=true
+#46 SON Son : la musique du projet joue en boucle.
+#46 > touche 759 390
+#46 DOIGT tuto_bar_go « Bar 2 · 1 cell → »
+#47 ROUTE tab_Sons | MODE pro | EMPREINTE c3cf17f523 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ohat_do done=10 chapters=1,2,3 playing=true
+#47 SON Son : la musique du projet joue en boucle.
+#47 > touche 706 556
+#47 DOIGT step_30 « Open hi-hat, Step 15 »
+#48 ROUTE tab_Sons | MODE pro | EMPREINTE a5e4d6a5cd | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ohat_do done=11 chapters=1,2,3 playing=true
+#48 SON Son : la musique du projet joue en boucle.
+#48 > touche 710 1206
+#48 DOIGT tuto_next_big « Next step  »
+#49 ROUTE tab_Sons | MODE pro | EMPREINTE 041d5c7a13 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=swing done=11 chapters=1,2,3 playing=true
+#49 SON Son : la musique du projet joue en boucle.
+#49 LAYOUT CONTRAST « Folder » 2.56:1 (needs 4.5:1, 14 sp)
+#49 LAYOUT CONTRAST « .zip » 2.77:1 (needs 4.5:1, 14 sp)
+#49 > glisse 135 696 240 696
+#49 DOIGT dans:rhythm_swing « Swing »
+#50 ROUTE tab_Sons | MODE pro | EMPREINTE dd9b7f614f | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=swing done=11 chapters=1,2,3 playing=true
+#50 SON Son : la musique du projet joue en boucle.
+#50 > touche 85 696
+#50 DOIGT swing_minus « Swing −1 »
+#51 ROUTE tab_Sons | MODE pro | EMPREINTE 30ffc7c2ad | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=swing done=11 chapters=1,2,3 playing=true
+#51 SON Son : la musique du projet joue en boucle.
+#51 > touche 85 696
+#51 DOIGT swing_minus « Swing −1 »
+#52 ROUTE tab_Sons | MODE pro | EMPREINTE 341d4e745d | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=swing done=12 chapters=1,2,3,4 playing=true
+#52 SON Son : la musique du projet joue en boucle.
+#52 > touche 710 1206
+#52 DOIGT tuto_next_big « Next step  »
+#53 ROUTE tab_Sons | MODE pro | EMPREINTE ad6f31b429 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=drums_hear done=12 chapters=1,2,3,4 playing=true
+#53 SON Son : la musique du projet joue en boucle.
+#53 LAYOUT CONTRAST « Pack onto the next pads: » 2.11:1 (needs 4.5:1, 13 sp)
+#53 > touche 450 1128
+#53 DOIGT tuto_listen «  Listen to the example »
+#54 ROUTE tab_Sons | MODE pro | EMPREINTE 9d788a92da | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=drums_hear done=12 chapters=1,2,3,4 playing=false
+#54 SON Son : l'exemple du tuto joue (encore 3 s).
+#54 > attends 6
+#55 ROUTE tab_Sons | MODE pro | EMPREINTE 5eb3a85f30 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=drums_hear done=13 chapters=1,2,3,4 playing=false
+#55 SON Son : rien ne joue.
+#55 > touche 820 1209
+#55 DOIGT tuto_next « Next  »
+#56 ROUTE tab_Sons | MODE pro | EMPREINTE 258418ae49 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_hear done=13 chapters=1,2,3,4 playing=false
+#56 SON Son : rien ne joue.
+#56 > touche 759 936
+#56 DOIGT tuto_chapters « Chapters »
+#57 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE e9f366bdcd | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_hear done=13 chapters=1,2,3,4 playing=false
+#57 SON Son : rien ne joue.
+#57 > touche 450 225
+#57 DOIGT tuto_chapter_1 « 2 »
+#58 ROUTE tab_Sons | MODE pro | EMPREINTE cc0bf3885e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ready done=13 chapters=1,2,3,4 playing=false
+#58 SON Son : rien ne joue.
+#58 > touche 580 1209
+#58 DOIGT tuto_next_big « Next step  »
+#59 ROUTE tab_Sons | MODE pro | EMPREINTE 6327b9e8ab | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=13 chapters=1,2,3,4 playing=false
+#59 SON Son : rien ne joue.
+#59 > glisse 850 374 850 950
+#59 DOIGT rien
+#60 ROUTE tab_Sons | MODE pro | EMPREINTE 9ffb9609a6 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=13 chapters=1,2,3,4 playing=false
+#60 SON Son : rien ne joue.
+#60 > touche 142 594
+#60 DOIGT kit_chip « Kit: Studio + 808 »
+#61 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE 0e8151b62c | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=13 chapters=1,2,3,4 playing=false
+#61 SON Son : rien ne joue.
+#61 LAYOUT OVERLAP « Drum kit » over the touchable « Close panel » (89 x 28 dp)
+#61 LAYOUT OVERLAP « Tap a kit: it replaces the sounds of the 16 pads. Undo brings them back. » over the touchable « Close panel » (432 x 18 dp)
+#61 LAYOUT OVERLAP « Close » over the touchable « Close panel » (39 x 20 dp)
+#61 LAYOUT OVERLAP « In the app » over the touchable « Close panel » (66 x 20 dp)
+#61 LAYOUT OVERLAP « Studio » over the touchable « Close panel » (43 x 20 dp)
+#61 LAYOUT OVERLAP « Classic » over the touchable « Close panel » (48 x 20 dp)
+#61 LAYOUT OVERLAP « Trap (808) » over the touchable « Close panel » (72 x 20 dp)
+#61 LAYOUT OVERLAP « Drill (808) » over the touchable « Close panel » (67 x 20 dp)
+#61 LAYOUT OVERLAP « Drum & bass » over the touchable « Close panel » (85 x 20 dp)
+#61 LAYOUT OVERLAP « More kits: download packs in the sound library, or the instrument bank in Sounds › a track › Instruments. » over the touchable « Close panel » (548 x 36 dp)
+#61 > touche 810 1032
+#61 DOIGT kit_sheet_close « Close »
+#62 ROUTE tab_Sons | MODE pro | EMPREINTE 9ffb9609a6 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=13 chapters=1,2,3,4 playing=false
+#62 SON Son : rien ne joue.
+#62 > touche 759 999
+#62 DOIGT tuto_chapters « Chapters »
+#63 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 2359c6d838 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=kick_do done=13 chapters=1,2,3,4 playing=false
+#63 SON Son : rien ne joue.
+#63 > touche 450 144
+#63 DOIGT tuto_chapter_0 « 1 »
+#64 ROUTE tab_Sons | MODE pro | EMPREINTE 7b6282c611 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ref done=13 chapters=1,2,3,4 playing=false
+#64 SON Son : rien ne joue.
+#64 > touche 815 1389
+#64 DOIGT tab_Plus « More »
+#65 ROUTE plus/tab_Plus | MODE pro | EMPREINTE 3456c6d4fd | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ref done=13 chapters=1,2,3,4 playing=false
+#65 SON Son : rien ne joue.
+#65 > glisse 450 850 450 350
+#65 DOIGT tool_Reglages « Settings »
+#66 ROUTE plus/tab_Plus | MODE pro | EMPREINTE cab471ba13 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ref done=13 chapters=1,2,3,4 playing=false
+#66 SON Son : rien ne joue.
+#66 LAYOUT OVERLAP « Its first cards, from the style to sharing » over the touchable « Tempo: 96 BPM Change the tempo » (5 x 4 dp)
+#66 > touche 759 1005
+#66 DOIGT tuto_chapters « Chapters »
+#67 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 2359c6d838 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=ref done=13 chapters=1,2,3,4 playing=false
+#67 SON Son : rien ne joue.
+#67 > touche 450 468
+#67 DOIGT tuto_chapter_4 « 5 »
+#68 ROUTE tab_Plus | MODE pro | EMPREINTE 9999599b7e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_hear done=13 chapters=1,2,3,4 playing=false
+#68 SON Son : rien ne joue.
+#68 > touche 820 1209
+#68 DOIGT tuto_next « Next  »
+#69 ROUTE tab_Plus | MODE pro | EMPREINTE d4d5dbe38d | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#69 SON Son : rien ne joue.
+#69 > touche 450 1044
+#69 DOIGT tuto_need «   Create the 808 track »
+#70 ROUTE synth/tab_Sons | MODE pro | EMPREINTE a531ed060e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#70 SON Son : rien ne joue.
+#70 > touche 148 783
+#70 DOIGT rien
+#71 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 227c0b0224 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#71 SON Son : 1 note du synthé.
+#71 > touche 418 783
+#71 DOIGT rien
+#72 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 951664bd39 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#72 SON Son : 1 note du synthé.
+#72 > touche 508 783
+#72 DOIGT rien
+#73 ROUTE synth/tab_Sons | MODE pro | EMPREINTE e5653aabfe | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#73 SON Son : 1 note du synthé.
+#73 > touche 778 783
+#73 DOIGT rien
+#74 ROUTE synth/tab_Sons | MODE pro | EMPREINTE 3226a6b6e8 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_do done=14 chapters=1,2,3,4 playing=false
+#74 SON Son : 1 note du synthé.
+#74 > touche 797 402
+#74 DOIGT tuto_roll_copy « Copy »
+#75 ROUTE synth/tab_Sons | MODE pro | EMPREINTE eb0e262eef | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=false
+#75 SON Son : rien ne joue.
+#75 > touche 450 1209
+#75 DOIGT tuto_next_folded « Passed »
+#76 ROUTE tab_Sons | MODE pro | EMPREINTE a419413c16 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#76 SON Son : rien ne joue.
+#76 > touche 654 186
+#76 DOIGT track_sound_0 « Change the sound of 808 »
+#77 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE 93e2102fc2 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#77 SON Son : rien ne joue.
+#77 LAYOUT OVERLAP « Sound of: 808 » over the touchable « Close panel » (150 x 28 dp)
+#77 LAYOUT OVERLAP « Tap a sound: it replaces this track's sound in the whole song. » over the touchable « Close panel » (368 x 18 dp)
+#77 LAYOUT OVERLAP « Basses » over the touchable « Close panel » (55 x 24 dp)
+#77 LAYOUT OVERLAP « Round bass » over the touchable « Close panel » (80 x 17 dp)
+#77 LAYOUT OVERLAP « Saw · sustained » over the touchable « Close panel » (94 x 16 dp)
+#77 LAYOUT OVERLAP « Sub bass » over the touchable « Close panel » (63 x 17 dp)
+#77 LAYOUT OVERLAP « Triangle · sustained » over the touchable « Close panel » (118 x 16 dp)
+#77 LAYOUT OVERLAP « Reese bass » over the touchable « Close panel » (77 x 17 dp)
+#77 LAYOUT OVERLAP « Modern reese » over the touchable « Close panel » (92 x 17 dp)
+#77 LAYOUT OVERLAP « Saw · 5 voices · sustained » over the touchable « Close panel » (93 x 32 dp)
+#77 LAYOUT OVERLAP « Wobble bass » over the touchable « Close panel » (87 x 17 dp)
+#77 LAYOUT OVERLAP « Talking bass » over the touchable « Close panel » (86 x 17 dp)
+#77 LAYOUT OVERLAP « Growl bass » over the touchable « Close panel » (76 x 17 dp)
+#77 LAYOUT OVERLAP « Saw · 3 voices · sustained » over the touchable « Close panel » (93 x 32 dp)
+#77 LAYOUT OVERLAP « DnB reese » over the touchable « Close panel » (68 x 17 dp)
+#77 LAYOUT OVERLAP « Riddim bass » over the touchable « Close panel » (83 x 17 dp)
+#77 LAYOUT OVERLAP « Square · sustained » over the touchable « Close panel » (111 x 16 dp)
+#77 LAYOUT OVERLAP « Neuro bass » over the touchable « Close panel » (77 x 17 dp)
+#77 LAYOUT OVERLAP « Pure sub » over the touchable « Close panel » (60 x 17 dp)
+#77 LAYOUT OVERLAP « Rolling bass » over the touchable « Close panel » (83 x 17 dp)
+#77 LAYOUT OVERLAP « Pluck bass » over the touchable « Close panel » (74 x 17 dp)
+#77 LAYOUT OVERLAP « Saw · short » over the touchable « Close panel » (67 x 16 dp)
+#77 LAYOUT OVERLAP « Synth 808 » over the touchable « Close panel » (69 x 17 dp)
+#77 LAYOUT OVERLAP « Donk » over the touchable « Close panel » (35 x 17 dp)
+#77 LAYOUT OVERLAP « Triangle · short » over the touchable « Close panel » (91 x 16 dp)
+#77 LAYOUT OVERLAP « Warm sub » over the touchable « Close panel » (68 x 17 dp)
+#77 LAYOUT OVERLAP « Random » over the touchable « Close panel » (57 x 20 dp)
+#77 LAYOUT OVERLAP « Keep this sound » over the touchable « Close panel » (111 x 20 dp)
+#77 LAYOUT OVERLAP « “Keep this sound” saves it to your favourites, for all your projects. » over the touchable « Close panel » (394 x 18 dp)
+#77 LAYOUT OVERLAP « REAL INSTRUMENTS » over the touchable « Close panel » (140 x 16 dp)
+#77 LAYOUT OVERLAP « Recorded note by note. Download once (Wi-Fi advised); until then, the track plays a synth sound. » over the touchable « Close panel » (543 x 36 dp)
+#77 LAYOUT OVERLAP « Grand piano » over the touchable « Close panel » (83 x 17 dp)
+#77 LAYOUT OVERLAP « To download: 11 MB » over the touchable « Close panel » (116 x 16 dp)
+#77 LAYOUT OVERLAP « Concert piano » over the touchable « Close panel » (95 x 17 dp)
+#77 LAYOUT OVERLAP « To download: 16 MB » over the touchable « Close panel » (119 x 16 dp)
+#77 > touche 60 237
+#77 DOIGT synth_sounds_back
+#77 DIALOGUE 0.2 s
+#78 ROUTE dialogue:sound_chooser | MODE pro | EMPREINTE f914a59d91 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#78 SON Son : rien ne joue.
+#78 LAYOUT OVERLAP « Search a sound (siren…) » over the touchable « Close panel » (185 x 24 dp)
+#78 LAYOUT OVERLAP « 16 sounds » over the touchable « Close panel » (61 x 18 dp)
+#78 LAYOUT OVERLAP « Leads » over the touchable « Close panel » (47 x 24 dp)
+#78 LAYOUT OVERLAP « 6 sounds » over the touchable « Close panel » (55 x 18 dp)
+#78 LAYOUT OVERLAP « Pads » over the touchable « Close panel » (38 x 24 dp)
+#78 LAYOUT OVERLAP « 4 sounds » over the touchable « Close panel » (55 x 18 dp)
+#78 LAYOUT OVERLAP « Pluck » over the touchable « Close panel » (43 x 24 dp)
+#78 LAYOUT OVERLAP « Keys » over the touchable « Close panel » (38 x 24 dp)
+#78 LAYOUT OVERLAP « 2 sounds » over the touchable « Close panel » (55 x 18 dp)
+#78 LAYOUT OVERLAP « Effects » over the touchable « Close panel » (53 x 24 dp)
+#78 LAYOUT OVERLAP « Tap ☆ on a sound to find it again in “Favourites”. » over the touchable « Close panel » (293 x 18 dp)
+#78 LAYOUT OVERLAP « Strings » over the touchable « Close panel » (49 x 17 dp)
+#78 LAYOUT OVERLAP « To download: 9 MB » over the touchable « Close panel » (114 x 16 dp)
+#78 LAYOUT OVERLAP « Pizzicato strings » over the touchable « Close panel » (113 x 17 dp)
+#78 LAYOUT OVERLAP « To download: 2 MB » over the touchable « Close panel » (113 x 16 dp)
+#78 LAYOUT OVERLAP « Brass » over the touchable « Close panel » (39 x 17 dp)
+#78 LAYOUT OVERLAP « To download: 6 MB » over the touchable « Close panel » (114 x 16 dp)
+#78 LAYOUT OVERLAP « Woodwinds » over the touchable « Close panel » (81 x 17 dp)
+#78 LAYOUT OVERLAP « To download: 7 MB » over the touchable « Close panel » (112 x 16 dp)
+#78 LAYOUT OVERLAP « 808 bass » over the touchable « Close panel » (63 x 10 dp)
+#78 > touche 828 108
+#78 DOIGT sound_chooser_close « Close »
+#78 DIALOGUE 0.2 s
+#79 ROUTE tab_Sons | MODE pro | EMPREINTE a419413c16 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#79 SON Son : rien ne joue.
+#79 > touche 76 186
+#79 DOIGT sons_Rythme « Drums »
+#80 ROUTE tab_Sons | MODE pro | EMPREINTE c2d2166f3f | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#80 SON Son : rien ne joue.
+#80 > touche 843 822
+#80 DOIGT tuto_fold
+#81 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 64997ce3fd | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#81 SON Son : rien ne joue.
+#81 > glisse 600 940 600 280
+#81 DOIGT rien
+#82 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE d823628a76 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#82 SON Son : rien ne joue.
+#82 LAYOUT CONTRAST « Bar » 1.80:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « ? » 1.32:1 (needs 4.5:1, 12 sp)
+#82 LAYOUT CONTRAST « ◀ » 1.42:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « 1 » 1.31:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « 2 » 2.51:1 (needs 4.5:1, 14 sp)
+#82 LAYOUT CONTRAST « Follow » 1.31:1 (needs 4.5:1, 14 sp)
+#82 > glisse 700 990 700 330
+#82 DOIGT rien
+#83 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9563bf250e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#83 SON Son : rien ne joue.
+#83 LAYOUT CONTRAST « This pad loops over » 2.64:1 (needs 4.5:1, 14 sp)
+#83 LAYOUT CONTRAST « − » 1.65:1 (needs 4.5:1, 14 sp)
+#83 LAYOUT CONTRAST « 32 steps » 1.99:1 (needs 4.5:1, 14 sp)
+#83 > touche 450 459
+#83 DOIGT open_library «  Change the sound »
+#83 DIALOGUE 0.3 s
+#84 ROUTE dialogue:library | MODE pro | EMPREINTE 9727f37e63 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#84 SON Son : rien ne joue.
+#84 > glisse 400 1450 400 250
+#84 DOIGT rien
+#84 DIALOGUE 0.2 s
+#85 ROUTE dialogue:library | MODE pro | EMPREINTE 5292865624 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#85 SON Son : rien ne joue.
+#85 > glisse 400 1450 400 150
+#85 DOIGT rien
+#85 DIALOGUE 0.2 s
+#86 ROUTE dialogue:library | MODE pro | EMPREINTE dcc476b256 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#86 SON Son : rien ne joue.
+#86 > glisse 400 1450 400 100
+#86 DOIGT rien
+#86 DIALOGUE 0.2 s
+#87 ROUTE dialogue:library | MODE pro | EMPREINTE d27474b00f | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#87 SON Son : rien ne joue.
+#87 > touche 769 1119
+#87 DOIGT library_download_reggaeton « Download »
+#87 DIALOGUE 0.2 s
+#88 ROUTE dialogue:library | MODE pro | EMPREINTE 4c7691533b | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#88 SON Son : rien ne joue.
+#88 > attends 10
+#88 DIALOGUE 0.4 s
+#89 ROUTE dialogue:library | MODE pro | EMPREINTE 7703c4f694 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#89 SON Son : rien ne joue.
+#89 > touche 450 1356
+#89 DOIGT library_show_reggaeton « Show its sounds »
+#89 DIALOGUE 0.3 s
+#90 ROUTE dialogue:library | MODE pro | EMPREINTE 23a227bc08 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#90 SON Son : rien ne joue.
+#90 > touche 858 48
+#90 DOIGT library_close
+#90 DIALOGUE 0.2 s
+#91 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9563bf250e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#91 SON Son : rien ne joue.
+#91 > touche 657 627
+#91 DOIGT drum_kit_effects « Whole kit »
+#92 ROUTE dialogue:effects_box_0 | MODE pro | EMPREINTE 69abefaab8 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#92 SON Son : rien ne joue.
+#92 > touche 801 1437
+#92 DOIGT fx_close « Close »
+#93 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 9563bf250e | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#93 SON Son : rien ne joue.
+#93 > glisse 600 400 600 1080
+#93 DOIGT rien (texte « Studio kick (synthesised) »)
+#94 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 327f38dbdb | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#94 SON Son : rien ne joue.
+#94 LAYOUT CONTRAST « ? » 2.66:1 (needs 4.5:1, 12 sp)
+#94 LAYOUT CONTRAST « 1 » 3.30:1 (needs 4.5:1, 14 sp)
+#94 LAYOUT CONTRAST « Follow » 3.31:1 (needs 4.5:1, 14 sp)
+#94 > glisse 750 310 750 1050
+#94 DOIGT rien
+#95 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 64997ce3fd | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#95 SON Son : rien ne joue.
+#95 > touche 142 674
+#95 DOIGT kit_chip « Kit: Studio + 808 »
+#96 ROUTE dialogue:kit_sheet | MODE pro | EMPREINTE bce8bb71a1 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#96 SON Son : rien ne joue.
+#96 LAYOUT OVERLAP « Downloaded packs » over the touchable « Close panel » (129 x 20 dp)
+#96 LAYOUT OVERLAP « Reggaeton » over the touchable « Close panel » (72 x 20 dp)
+#96 > touche 234 1431
+#96 DOIGT kit_choice_pack:reggaeton « Reggaeton »
+#97 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 64997ce3fd | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#97 SON Son : rien ne joue.
+#97 > attends 5
+#98 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 8df20475b7 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#98 SON Son : le pad « Kick » sonne.
+#98 LAYOUT OVERLAP « My project 1 » over « Done: kit Reggaeton on the 16 pads » (92 x 19 dp)
+#98 LAYOUT OVERLAP « My project 1 » over the touchable « Close » (94 x 19 dp)
+#98 LAYOUT LABEL « done_bar » touchable without text nor description
+#98 > touche 759 1110
+#98 DOIGT tuto_chapters « Chapters »
+#99 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 84a847b970 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=false
+#99 SON Son : rien ne joue.
+#99 > touche 450 387
+#99 DOIGT tuto_chapter_3 « 4 »
+#100 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 2d1c190e64 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=hat_do done=15 chapters=1,2,3,4 playing=false
+#100 SON Son : rien ne joue.
+#100 > touche 450 1209
+#100 DOIGT tuto_next_folded « Done »
+#101 ROUTE rhythm/tab_Sons | MODE pro | EMPREINTE 6724d62e71 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=15 chapters=1,2,3,4 playing=false
+#101 SON Son : rien ne joue.
+#101 > touche 843 1110
+#101 DOIGT tuto_fold
+#102 ROUTE tab_Sons | MODE pro | EMPREINTE c36d4e7878 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=15 chapters=1,2,3,4 playing=false
+#102 SON Son : rien ne joue.
+#102 LAYOUT CONTRAST « ? » 1.41:1 (needs 4.5:1, 12 sp)
+#102 LAYOUT CONTRAST « 2 » 2.86:1 (needs 4.5:1, 14 sp)
+#102 > touche 233 1206
+#102 DOIGT tuto_play_mine «  Listen to your result »
+#103 ROUTE tab_Sons | MODE pro | EMPREINTE f31a261770 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=15 chapters=1,2,3,4 playing=true
+#103 SON Son : la musique du projet joue en boucle.
+#103 > touche 759 999
+#103 DOIGT tuto_chapters « Chapters »
+#104 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 13ec719dba | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=15 chapters=1,2,3,4 playing=true
+#104 SON Son : la musique du projet joue en boucle.
+#104 > glisse 450 1150 450 500
+#104 DOIGT tuto_chapter_12 « 13 »
+#105 ROUTE dialogue:tuto_chapter_list | MODE pro | EMPREINTE 361c62d549 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=guira_do done=15 chapters=1,2,3,4 playing=true
+#105 SON Son : la musique du projet joue en boucle.
+#105 > touche 450 306
+#105 DOIGT tuto_chapter_4 « 5 »
+#106 ROUTE tab_Sons | MODE pro | EMPREINTE b595159094 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_hear done=15 chapters=1,2,3,4 playing=true
+#106 SON Son : la musique du projet joue en boucle.
+#106 > touche 710 1206
+#106 DOIGT tuto_next_big « Next step  »
+#107 ROUTE tab_Sons | MODE pro | EMPREINTE 3b1bb305e2 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_do done=15 chapters=1,2,3,4 playing=true
+#107 SON Son : la musique du projet joue en boucle.
+#107 > touche 710 1206
+#107 DOIGT tuto_next_big « Next step  »
+#108 ROUTE tab_Sons | MODE pro | EMPREINTE 0c52085d2f | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=true
+#108 SON Son : la musique du projet joue en boucle.
+#108 > touche 450 1044
+#108 DOIGT tuto_do «   Take me there »
+#109 ROUTE dialogue:effects_box_2 | MODE pro | EMPREINTE 39d9236d35 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=true
+#109 SON Son : la musique du projet joue en boucle.
+#109 > touche 801 1437
+#109 DOIGT fx_close « Close »
+#110 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE 5e8f416409 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=true
+#110 SON Son : la musique du projet joue en boucle.
+#110 > touche 324 275
+#110 DOIGT strip_more_2 « 808 »
+#111 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE d66424a832 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=true
+#111 SON Son : la musique du projet joue en boucle.
+#111 LAYOUT OVERLAP « 808 » over the touchable « Close panel » (42 x 28 dp)
+#111 LAYOUT OVERLAP « Muted » over the touchable « Close panel » (43 x 20 dp)
+#111 LAYOUT OVERLAP « Solo » over the touchable « Close panel » (31 x 20 dp)
+#111 LAYOUT OVERLAP « Volume » over the touchable « Close panel » (57 x 24 dp)
+#111 LAYOUT OVERLAP « +0.0 dB » over the touchable « Close panel » (54 x 17 dp)
+#111 LAYOUT OVERLAP « Pan » over the touchable « Close panel » (28 x 24 dp)
+#111 LAYOUT OVERLAP « ? » over the touchable « Close panel » (7 x 15 dp)
+#111 LAYOUT OVERLAP « Centre » over the touchable « Close panel » (45 x 17 dp)
+#111 LAYOUT OVERLAP «  What's playing » over the touchable « Close panel » (53 x 20 dp)
+#111 LAYOUT OVERLAP «  Curves » over the touchable « Close panel » (52 x 20 dp)
+#111 LAYOUT OVERLAP « Effects » over the touchable « Close panel » (47 x 20 dp)
+#111 LAYOUT OVERLAP « Effects in place: 0 of 8 » over the touchable « Close panel » (152 x 20 dp)
+#111 LAYOUT OVERLAP « None yet: add an effect, or tap a ready-made vibe. » over the touchable « Close panel » (306 x 18 dp)
+#111 LAYOUT OVERLAP «   Add an effect » over the touchable « Close panel » (97 x 20 dp)
+#111 LAYOUT OVERLAP « Ready-made vibes » over the touchable « Close panel » (127 x 20 dp)
+#111 LAYOUT OVERLAP « For: 808 » over the touchable « Close panel » (57 x 20 dp)
+#111 LAYOUT OVERLAP « Favourites » over the touchable « Close panel » (71 x 20 dp)
+#111 LAYOUT OVERLAP « Ambience » over the touchable « Close panel » (69 x 20 dp)
+#111 LAYOUT OVERLAP « Colour » over the touchable « Close panel » (46 x 20 dp)
+#111 LAYOUT OVERLAP « Dirt » over the touchable « Close panel » (25 x 20 dp)
+#111 LAYOUT OVERLAP « Motion » over the touchable « Close panel » (48 x 20 dp)
+#111 LAYOUT OVERLAP « Style: » over the touchable « Close panel » (34 x 18 dp)
+#111 LAYOUT OVERLAP « Acid » over the touchable « Close panel » (31 x 20 dp)
+#111 LAYOUT OVERLAP « Techno » over the touchable « Close panel » (51 x 20 dp)
+#111 LAYOUT OVERLAP « DnB » over the touchable « Close panel » (28 x 20 dp)
+#111 LAYOUT OVERLAP « Dubstep » over the touchable « Close panel » (57 x 20 dp)
+#111 LAYOUT OVERLAP « House » over the touchable « Close panel » (44 x 20 dp)
+#111 LAYOUT OVERLAP « Lo-fi » over the touchable « Close panel » (33 x 20 dp)
+#111 LAYOUT OVERLAP « Fat bass » over the touchable « Close panel » (57 x 20 dp)
+#111 LAYOUT OVERLAP « Growl » over the touchable « Close panel » (41 x 20 dp)
+#111 LAYOUT OVERLAP « Dubstep wob » over the touchable « Close panel » (90 x 20 dp)
+#111 LAYOUT OVERLAP « DnB reese » over the touchable « Close panel » (69 x 20 dp)
+#111 LAYOUT OVERLAP « EDM pump » over the touchable « Close panel » (74 x 20 dp)
+#111 LAYOUT OVERLAP « Pump » over the touchable « Close panel » (40 x 20 dp)
+#111 LAYOUT OVERLAP « Crunchy » over the touchable « Close panel » (58 x 20 dp)
+#111 LAYOUT OVERLAP « Distortion » over the touchable « Close panel » (68 x 20 dp)
+#111 LAYOUT OVERLAP « No effect » over the touchable « Close panel » (62 x 20 dp)
+#111 LAYOUT OVERLAP « The sound as it is: no more effects, macros at rest. » over the touchable « Close panel » (303 x 18 dp)
+#111 LAYOUT OVERLAP « Keep your finger on a vibe to hear it; let go and your sound comes back. » over the touchable « Close panel » (435 x 18 dp)
+#111 LAYOUT OVERLAP « XY pad, up-down: » over the touchable « Close panel » (110 x 18 dp)
+#111 LAYOUT OVERLAP « Space » over the touchable « Close panel » (43 x 20 dp)
+#111 LAYOUT OVERLAP « ↑ Distant » over the touchable « Close panel » (63 x 16 dp)
+#111 > touche 450 760
+#111 DOIGT fx_add_2 «   Add an effect »
+#112 ROUTE dialogue:strip_sheet | MODE pro | EMPREINTE 75e4379394 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=15 chapters=1,2,3,4 playing=true
+#112 SON Son : la musique du projet joue en boucle.
+#112 LAYOUT OVERLAP «   Close the effects list » over the touchable « Close panel » (146 x 20 dp)
+#112 LAYOUT OVERLAP « Tap the effects you want: they are added one after another, in order. » over the touchable « Close panel » (409 x 18 dp)
+#112 LAYOUT OVERLAP « Distortion & colour » over the touchable « Close panel » (128 x 20 dp)
+#112 LAYOUT OVERLAP « Equaliser » over the touchable « Close panel » (64 x 20 dp)
+#112 LAYOUT OVERLAP « Saturation » over the touchable « Close panel » (71 x 20 dp)
+#112 LAYOUT OVERLAP « Bitcrusher » over the touchable « Close panel » (71 x 20 dp)
+#112 LAYOUT OVERLAP « Parametric EQ » over the touchable « Close panel » (97 x 20 dp)
+#112 LAYOUT OVERLAP « Old vinyl » over the touchable « Close panel » (60 x 20 dp)
+#112 LAYOUT OVERLAP « Walkie-talkie » over the touchable « Close panel » (90 x 20 dp)
+#112 LAYOUT OVERLAP « Audible bass » over the touchable « Close panel » (89 x 20 dp)
+#112 LAYOUT OVERLAP « Filters & movement » over the touchable « Close panel » (131 x 20 dp)
+#112 LAYOUT OVERLAP « Chorus » over the touchable « Close panel » (50 x 20 dp)
+#112 LAYOUT OVERLAP « Filter » over the touchable « Close panel » (35 x 20 dp)
+#112 LAYOUT OVERLAP « Flanger » over the touchable « Close panel » (51 x 20 dp)
+#112 LAYOUT OVERLAP « Phaser » over the touchable « Close panel » (48 x 20 dp)
+#112 LAYOUT OVERLAP « Tremolo » over the touchable « Close panel » (56 x 20 dp)
+#112 LAYOUT OVERLAP « Wah-wah » over the touchable « Close panel » (66 x 20 dp)
+#112 LAYOUT OVERLAP « Auto-pan » over the touchable « Close panel » (65 x 20 dp)
+#112 LAYOUT OVERLAP « Wobble » over the touchable « Close panel » (52 x 20 dp)
+#112 LAYOUT OVERLAP « Widener » over the touchable « Close panel » (57 x 20 dp)
+#112 LAYOUT OVERLAP « Echo » over the touchable « Close panel » (34 x 20 dp)
+#112 LAYOUT OVERLAP « Ping-pong echo » over the touchable « Close panel » (110 x 20 dp)
+#112 LAYOUT OVERLAP « Reverb » over the touchable « Close panel » (47 x 20 dp)
+#112 LAYOUT OVERLAP « Dynamics » over the touchable « Close panel » (68 x 20 dp)
+#112 LAYOUT OVERLAP « Compressor » over the touchable « Close panel » (84 x 20 dp)
+#112 LAYOUT OVERLAP « Noise gate » over the touchable « Close panel » (73 x 20 dp)
+#112 LAYOUT OVERLAP « Multiband OTT » over the touchable « Close panel » (102 x 20 dp)
+#112 LAYOUT OVERLAP « Soft clipper » over the touchable « Close panel » (79 x 17 dp)
+#112 > touche 293 913
+#112 DOIGT fx_pick_2_SATURATION « Saturation »
+#113 ROUTE dialogue:tuto_ticked_toast | MODE pro | EMPREINTE 3823d8c579 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=16 chapters=1,2,3,4,5 playing=true
+#113 SON Son : la musique du projet joue en boucle.
+#113 LAYOUT OVERLAP « Effects in place: 1 of 8 » over the touchable « Close panel » (149 x 20 dp)
+#113 LAYOUT OVERLAP « 1. Saturation » over the touchable « Close panel » (85 x 20 dp)
+#113 LAYOUT OVERLAP « Drive » over the touchable « Close panel » (35 x 20 dp)
+#113 LAYOUT OVERLAP « 30% » over the touchable « Close panel » (33 x 17 dp)
+#113 LAYOUT OVERLAP « Tone » over the touchable « Close panel » (33 x 20 dp)
+#113 LAYOUT OVERLAP « Open » over the touchable « Close panel » (36 x 17 dp)
+#113 LAYOUT OVERLAP « Mix » over the touchable « Close panel » (23 x 20 dp)
+#113 LAYOUT OVERLAP « 100% » over the touchable « Close panel » (42 x 17 dp)
+#113 LAYOUT OVERLAP « Volume » over the touchable « Close panel » (49 x 20 dp)
+#113 LAYOUT OVERLAP « 70% » over the touchable « Close panel » (33 x 17 dp)
+#113 LAYOUT OVERLAP « Constant volume » over the touchable « Close panel » (111 x 20 dp)
+#113 LAYOUT OVERLAP « No » over the touchable « Close panel » (19 x 17 dp)
+#113 > touche 828 108
+#113 DOIGT strip_sheet_close « Close »
+#114 ROUTE mixer/tab_Mix | MODE pro | EMPREINTE d924c10375 | project=p-c58a8a72 tuto=reggaeton/Pro active=true step=bass_sat done=16 chapters=1,2,3,4,5 playing=true
+#114 SON Son : la musique du projet joue en boucle.
+#114 > fin
+#114 BENCH-VERDICT ok where=seat.fin
+#114 FIN : fin

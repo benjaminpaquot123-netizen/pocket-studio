@@ -1,0 +1,60 @@
+Écran 45 (1035x1243)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 330,42
+texte « Pro » @ 687,42
+icône ↶ @ 759,42
+icône ↷ [désactivé] @ 831,42
+icône ● @ 903,42
+bouton ▶ « cette partie » @ 982,42
+bouton « 122  BPM » @ 73,114
+icône « Montée mes. 17/96 » ▾ @ 228,114
+bouton (flèches en boucle) « Boucler » [état « désactivé »] @ 872,114
+bouton « ? » @ 990,114
+image (courbe) @ 0,0
+texte « Glisse un fader pour le volume ; touche le nom d'une piste pour ses effets et ses courbes. » [coupé] @ 263,165
+texte « Basse » @ 82,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 55,327
+bouton (casque) [état « désactivé »] @ 109,327
+curseur [état « +0,0 dB », à 80 %, poignée @ 82,417] @ 82,494
+texte « Sub » @ 202,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 175,327
+bouton (casque) [état « désactivé »] @ 229,327
+curseur [état « +0,0 dB », à 80 %, poignée @ 202,417] @ 202,494
+texte « Accords » @ 322,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 295,327
+bouton (casque) [état « désactivé »] @ 349,327
+curseur [état « -2,4 dB », à 69 %, poignée @ 322,443] @ 322,494
+texte « Mélodie » @ 442,244
+bouton (haut-parleur et ondes) [allumé, état « activé »] @ 415,327
+bouton (casque) [état « désactivé »] @ 469,327
+curseur [état « -2,9 dB », à 67 %, poignée @ 442,448] @ 442,494
+texte « Fort, comme en club (−8 LUFS), mesuré sur le passage le plus fort. Ton style sonne déjà aussi fort : ici, Club et Auto visent le même volume. » @ 771,182
+texte « Fondu de fin » @ 612,247
+bouton « Aucun » @ 608,310
+bouton « Court (3 s) » [sélectionné] @ 754,310
+bouton « Long (8 s) » @ 626,391
+bouton « Avancé Piste par piste · WAV · 48 kHz · 24 bits » ⌄ @ 771,476
+bouton « Créer le fichier du morceau » @ 771,562
+bouton (dossier) › « Mes fichiers Retrouver et partager : M4A, WAV, vidéo, .zip » [coupé] @ 750,616
+texte « Partage ton morceau Chapitre 17/17 · Étape 1/1 · Pro » @ 430,670
+icône (liste) « Chapitres » @ 891,670
+icône ⌄ @ 978,670
+texte « À toi : touche « Partager » et envoie ton morceau. » @ 302,751
+texte « ▸ Pourquoi ? » @ 517,793
+bouton (doigt qui touche) «   Y aller » @ 517,859
+icône ← «  Précédent » @ 107,943
+icône « Suivant  » → @ 940,943
+icône (dossier ouvert) « Morceaux » @ 49,1027
+icône ↶ « Annuler » @ 221,1027
+icône ↷ « Rétablir » [désactivé] @ 386,1027
+bouton ▶ « le morceau » @ 558,1027
+texte « 122 Tempo » @ 736,1027
+icône (trois points reliés) « Partager » @ 907,1027
+onglet (ligne brisée et points) « Structure » @ 99,1123
+onglet (touches de piano) « Sons » @ 309,1123
+onglet (curseurs) « Mix » [sélectionné] @ 518,1123
+onglet (neuf points) « Live » @ 727,1123
+onglet ⋮ « Plus » @ 936,1123
+texte « ●  REC » @ 807,1213
+texte « ✎  Noter » @ 903,1213
+texte « ⋯ » @ 987,1213
+texte « Mode retours » @ 385,1213

@@ -1,0 +1,29 @@
+Écran 90 (588x1278)
+texte « Pukulan 13 » @ 258,284
+icône ✕ @ 534,284
+bouton « Kuat » @ 163,362
+bouton « Sedang » [sélectionné] @ 280,362
+bouton « Lembut » @ 413,362
+texte « Velocity » @ 60,362
+texte « Geser pukulan 13 » @ 261,419
+texte « +0 ms » @ 537,419
+curseur [état « +0 ms », à 50 %, poignée @ 294,476] @ 294,476
+texte « Roll » @ 38,554
+bouton « ×1 » [sélectionné] @ 107,554
+bouton « ×2 » @ 188,554
+bouton « ×3 » @ 271,554
+bouton « ×4 » @ 355,554
+bouton « ×6 » @ 438,554
+bouton « ×8 » @ 521,554
+texte « Triplet » @ 51,611
+bouton « 3 dalam 2 kotak » @ 123,668
+bouton « 6 dalam satu ketukan » @ 367,668
+bouton « ↗ Naik » [désactivé] @ 76,746
+bouton « Rata » [désactivé, sélectionné] @ 188,746
+bouton « ↘ Turun » [désactivé] @ 307,746
+texte « Seluruh ketukan ×2 (semburan 1/32) » @ 223,824
+bouton « 100% » [sélectionné] @ 225,902
+bouton « 75% » @ 333,902
+bouton « 50% » @ 436,902
+texte « Peluang main » @ 88,902
+bouton « 25% » @ 66,974

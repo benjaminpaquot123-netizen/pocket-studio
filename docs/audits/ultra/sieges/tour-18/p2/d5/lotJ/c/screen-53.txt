@@ -1,0 +1,62 @@
+Écran 53 (588x1278)
+icône (dossier ouvert) ✓ « Mon projet 1 Sauvegardé » @ 139,42
+texte « Pro » @ 306,42
+bouton « A » ▾ @ 381,42
+icône ● @ 456,42
+bouton ▶ « cette partie » @ 535,42
+bouton « 138  BPM » @ 73,114
+bouton « ? » @ 543,114
+onglet « Batterie 16 pads » @ 79,183
+onglet « Acid 303 Boucle acide » [sélectionné] @ 246,183
+onglet « Voix Micro » @ 401,183
+onglet « Remix Séparer » [coupé] @ 516,183
+image → @ 577,184
+texte « Partie : A » @ 67,243
+texte « Longueur » @ 86,316
+bouton « 1 mesure » @ 209,316
+bouton « 2 » [sélectionné] @ 324,316
+bouton « 3 » @ 405,316
+bouton « 4 » @ 486,316
+bouton « 8 » @ 78,388
+bouton « 1 » @ 156,472
+bouton « 2 » [sélectionné] @ 237,472
+bouton « Suivre » @ 339,472
+texte « Mesure » @ 76,472
+texte « Copier → 1 » @ 114,544
+bouton « La » @ 70,632
+bouton « La⌒ » @ 133,632
+bouton « La!↑ » @ 197,633
+bouton « – » @ 261,633
+bouton « La » @ 325,633
+bouton « La↑ » @ 389,633
+bouton « – » @ 453,633
+bouton « Do! » @ 517,633
+bouton « La » @ 70,727
+bouton « – » @ 133,727
+bouton « La!↑ » @ 197,728
+bouton « La⌒ » @ 261,728
+bouton « La#↑ » @ 325,728
+bouton « – » @ 389,728
+bouton « La!⌒↑ » @ 453,728
+bouton « – » @ 517,728
+texte « Touche un pas pour le modifier. Couleur pleine = accent, ⌒ = slide, ↑ = octave au-dessus (Up), ↓ = en dessous (Down), – = silence, 🔒 = gardé par le générateur. » [coupé] @ 294,806
+icône (liste) « Chapitres » @ 444,879
+texte « La 303 Chapitre 3/12 · Étape 2/2 · Pro » @ 207,879
+icône ⌃ @ 531,879
+texte « À toi : ouvre l'onglet « Acid 303 » et écris la ligne de 2 mesures, case par case : les notes en pointillé (La, son octave, Do, Sol, Mi), puis les accents (!) sur 4 cases et les slides (⌒) sur 3. La mesure 2 est la variante : La# à la place du Sol, la dernière case vide. » @ 294,978
+icône (doigt qui touche) «  Je le fais » @ 485,978
+icône (dossier ouvert) « Morceaux » @ 49,1062
+icône ↶ « Annuler » @ 147,1062
+icône ↷ « Rétablir » [désactivé] @ 237,1062
+bouton ▶ « le morceau » @ 335,1062
+texte « 138 Tempo » @ 438,1062
+icône (trois points reliés) « Partager » @ 534,1062
+onglet (ligne brisée et points) « Structure » @ 54,1158
+onglet (touches de piano) « Sons » [sélectionné] @ 174,1158
+onglet (curseurs) « Mix » @ 294,1158
+onglet (neuf points) « Live » @ 414,1158
+onglet ⋮ « Plus » @ 534,1158
+texte « ●  REC » @ 360,1248
+texte « ✎  Noter » @ 456,1248
+texte « ⋯ » @ 540,1248
+texte « Mode retours » @ 162,1248

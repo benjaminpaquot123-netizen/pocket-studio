@@ -1,0 +1,9 @@
+tab_Sons
+dialogue:tuto_chapter_list
+tab_Structure
+tuto_panel/tab_Structure
+dialogue:part_sheet
+dialogue:section_Intro
+console/tab_Mix
+dialogue:automation_picker
+automation/tab_Mix

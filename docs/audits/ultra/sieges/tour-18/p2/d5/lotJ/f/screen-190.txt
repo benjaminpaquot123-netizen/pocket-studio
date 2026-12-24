@@ -1,0 +1,15 @@
+Écran 190 (1200x540)
+icône (liste) « Chapitres » @ 1056,48
+texte « Range tes parties Chapitre 9/14 · Étape 1/2 · 1/2 · Pro » @ 513,48
+icône ⌄ @ 1143,48
+texte « À toi : dans « Structure », sous « Ajouter », touche dans l'ordre les boutons qui finissent par Intro, Couplet, Refrain, Couplet, Refrain, Couplet, Refrain, puis Intro pour l'Outro. L'étape suivante donne leur durée. » [coupé] @ 600,117
+icône « Lire la suite » ⌄ @ 600,156
+texte « Il n'y a pas de partie « Couplet » dans ton morceau : cette étape se fait dedans. » @ 414,204
+bouton ⊕ «   Créer la partie « Couplet » » @ 600,267
+bouton ▶ «  Écouter l'exemple » @ 600,351
+icône ← «  Précédent » @ 107,432
+icône « Suivant  » → @ 1105,432
+texte « ●  REC » @ 972,510
+texte « ✎  Noter » @ 1068,510
+texte « ⋯ » @ 1152,510
+texte « Mode retours » @ 468,510

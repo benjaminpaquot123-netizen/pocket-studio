@@ -1,0 +1,63 @@
+Écran 58 (900x1509)
+icône (dossier ouvert) ✓ « My project 1 Saved » @ 231,42
+texte « Pro » @ 489,42
+bouton « A » ▾ @ 564,42
+icône ↶ @ 639,42
+icône ↷ [désactivé] @ 711,42
+icône ● @ 783,42
+bouton ▶ « this part » @ 855,42
+bouton « 96  BPM » @ 65,114
+bouton « ? » @ 855,114
+onglet « Drums 16 pads » [sélectionné] @ 76,183
+onglet « Vocals Microphone » @ 236,183
+onglet « Remix Split » @ 389,183
+bouton + «  Track » @ 537,183
+image ▾ @ 0,0
+image ● @ 0,0
+image (chronomètre) @ 0,0
+image (horloge et flèche) @ 0,0
+curseur [coupé, état « R 30 », à 65 %, poignée @ 566,248] @ 450,248
+bouton (dossier ouvert) «  Import » @ 243,323
+bouton (micro) «  Mic » @ 657,323
+texte « Pack onto the next pads: » @ 154,384
+bouton (dossier ouvert) « Folder » › @ 243,452
+bouton (dossier ouvert) « .zip » › @ 657,452
+texte « 1 bar » @ 316,542
+texte « 2 bars » @ 419,542
+texte « 4 bars » @ 530,542
+texte « Capture the whole song: » @ 153,542
+texte « Put your own sound on this pad: a file from your device (MP3, WAV, FLAC, M4A…) or the mic. » @ 450,617
+bouton « Metronome » @ 125,740
+bouton « Count-in » @ 290,740
+bouton « ? » @ 393,740
+bouton « Effects » @ 800,740
+bouton « ? » @ 133,809
+texte « Swing » @ 77,810
+texte « 11% » @ 833,809
+texte « − » @ 85,879
+curseur [état « 11% », à 11 %, poignée @ 204,879] @ 450,879
+texte « + » @ 814,879
+icône (liste) « Chapters » @ 759,1005
+texte « The kick Chapter 2/16 · Step 1/2 · Pro » @ 366,1005
+icône ⌄ @ 843,1005
+texte « Already done! » @ 94,1083
+texte « You already did this step. » @ 136,1111
+texte « ▸ Why? » @ 450,1149
+icône ← « Previous » @ 60,1209
+bouton ▶ «  Listen to your result » @ 298,1209
+bouton « Next step  » → @ 580,1209
+icône (dossier ouvert) « Songs » @ 48,1293
+icône ↶ « Undo » @ 199,1293
+icône ↷ « Redo » [désactivé] @ 344,1293
+bouton ▶ « the song » @ 489,1293
+texte « 96 Tempo » @ 640,1293
+icône (trois points reliés) « Share » @ 791,1293
+onglet (ligne brisée et points) « Structure » @ 85,1389
+onglet (touches de piano) « Sounds » [sélectionné] @ 268,1389
+onglet (curseurs) « Mix » @ 451,1389
+onglet (neuf points) « Live » @ 633,1389
+onglet ⋮ « More » @ 815,1389
+texte « ●  REC » @ 672,1479
+texte « ✎  Note » @ 768,1479
+texte « ⋯ » @ 852,1479
+texte « Feedback mode » @ 318,1479

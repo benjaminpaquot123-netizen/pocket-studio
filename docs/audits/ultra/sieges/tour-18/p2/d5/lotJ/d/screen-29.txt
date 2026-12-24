@@ -1,0 +1,38 @@
+Écran 29 (1035x1243)
+dessin @ 518,36
+texte « Mélodie » @ 472,108
+texte « Fermer » @ 919,108
+bouton « Muet » @ 112,189
+bouton « Solo » @ 223,189
+texte « Volume » @ 477,258
+texte « -2,9 dB » @ 933,258
+curseur [état « -2,9 dB », à 67 %, poignée @ 678,327] @ 518,327
+texte « Place » @ 93,400
+bouton « ? » @ 145,399
+texte « Droite 25 % » @ 913,399
+curseur [état « Droite 25 % », à 62 %, poignée @ 626,472] @ 518,472
+bouton (barres de son) «  Ce qui joue » @ 287,559
+bouton (courbe) «  Courbes » @ 749,559
+texte « Effets » @ 91,625
+texte « Effets en place : 0 sur 8 » @ 182,670
+bouton ✕ «   Fermer la liste des effets » @ 518,727
+texte « Touche les effets voulus, ils s'ajoutent à la suite, dans l'ordre. » @ 340,782
+texte « Distorsion & couleur » @ 167,820
+bouton + « Égaliseur » @ 147,880
+bouton + « Saturation » @ 331,880
+bouton + « Bitcrusher » @ 520,880
+bouton + « EQ paramétrique » @ 741,880
+bouton + « Vieux vinyle » @ 161,955
+bouton + « Talkie-walkie » @ 376,955
+bouton + « Distorsion » @ 581,955
+bouton + « Basse audible » @ 788,955
+texte « Filtres & mouvement » @ 167,1015
+bouton + « Chorus » @ 136,1075
+bouton + « Filtre » @ 281,1075
+bouton + « Flanger » @ 428,1075
+bouton + « Phaser » @ 584,1075
+bouton + « Trémolo » @ 745,1075
+bouton + « Wah-wah » @ 148,1150
+bouton + « Auto-pan » @ 328,1150
+bouton + « Wobble » @ 498,1150
+texte « Espace » @ 100,1210

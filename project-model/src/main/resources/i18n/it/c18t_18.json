@@ -1,1 +1,11 @@
-{}
+{
+  "Plus de place : cette piste a déjà toutes les notes qu'elle peut contenir.": "Non c'è più posto: questa traccia ha già tutte le note che può contenere.",
+  "Plus de place : la boucle est déjà à sa longueur maximale.": "Non c'è più posto: il loop è già alla lunghezza massima.",
+  "La boucle s'est allongée pour que tout y tienne : %s.": "Il loop si è allungato perché ci stia tutto: %s.",
+  "Boucle plus courte": "Loop più corto",
+  "Boucle plus longue": "Loop più lungo",
+  "Déplacer les notes plus tôt": "Sposta le note prima",
+  "Déplacer les notes plus tard": "Sposta le note dopo",
+  "Pour coller ailleurs : touche un numéro de mesure.": "Per incollare altrove: tocca un numero di battuta.",
+  "Notes mises dans la gamme.": "Note portate nella scala."
+}

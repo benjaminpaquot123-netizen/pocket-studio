@@ -122,7 +122,8 @@ class PlayedMemory(val capacity: Int = 2048) {
      * What was played over the last [bars] bars of [stepsPerBar] up to the last event, on the clock it was played on:
      * [firstBar] is the bar (of that clock) the capture starts on, [bars] how many it covers, from
      * the bar of its first event to the bar of its last. On the wall clock (stopped) the bars are
-     * the player's own: the first note starts the first bar. Keys still held end at [now].
+     * the player's own: the first note starts the first bar. Played over more than [bars] bars, the
+     * oldest notes leave, never the last ones. Keys still held end at [now].
      */
     data class Capture(val notes: List<KeptNote>, val hits: List<KeptHit>, val firstBar: Int, val bars: Int, val playing: Boolean) {
         val isEmpty: Boolean get() = notes.isEmpty() && hits.isEmpty()
@@ -138,8 +139,10 @@ class PlayedMemory(val capacity: Int = 2048) {
         val clock = epochOf[lastOne]
         val onMusic = playingOf[lastOne]
         val last = start[lastOne]
-        val from = last - bars * bar
-        fun taken(k: Int) = epochOf[k] == clock && start[k] in from..last && wanted(k)
+        // On the transport: the bar of the last event and the ones before it, up to [bars] in all.
+        val firstLine = (floor(last / bar) - (bars - 1)) * bar
+        fun recent(at: Double) = at <= last && if (onMusic) at >= firstLine - EARLY_STEPS else at > last - bars * bar
+        fun taken(k: Int) = epochOf[k] == clock && recent(start[k]) && wanted(k)
         var first = last
         for (i in 0 until count) {
             val k = slot(i)

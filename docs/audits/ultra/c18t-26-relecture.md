@@ -1,6 +1,21 @@
-# Relecture C18T-26
+# Relecture neuve : lot C18T-26
 
-relu : cd87835ffa363afa7307873e06d370ad547d6eb3
+relu : f818d1db125eae9a1c78b4d1da235ad9668f5eb4
+
+## Relecture à la porte du paquet 50
+
+- Lu : fusion `f818d1db12` (lot `afe07c6cba` + paquet `47eb06370f`) et code propre du lot (`eaf28b9fb5..afe07c6cba`). Lecture seule, aucun test joué.
+- Fusion refaite : un seul conflit, `PadLiveScreen.kt`. `SOUNDS_LAND_MS` puis `padWithRoom`, une fois chacun, dans l'ordre du paquet. Rien d'autre n'a bougé.
+- Textes : 14 langues valides, aucune phrase perdue, 91 zones une fois chacune. Aucun secret, son ni lien symbolique vu dans les ajouts.
+- Code propre du lot : les fonctions appelées existent avec la bonne forme, le moteur audio n'est pas touché. Rien de bloquant ni de grave trouvé.
+- Ordre d'entrée : le lot ne repose pas que sur 39, 40, 64 et 73. Il porte aussi 13, 14, 19, 20, 21, 31, 36, 48, 51, 58, 59, 61, 67, 75, 92 et 93, tous absents du paquet (464 fichiers d'écart, moteur compris). Il doit entrer après eux ou avec eux.
+- Le code de ces lots n'est pas relu ici.
+- Il les porte à des têtes plus anciennes. Pour 20, 21, 39, 40, 51, 64, 73 et 75, le code n'a pas changé depuis, hors catalogues. Fusion à blanc avec les têtes du jour de 13, 20, 21, 36, 39, 40, 48, 51, 64, 73, 75 : aucun conflit hors catalogues ; avec 31 : aucun conflit.
+- Il retire l'ancien test que le lot 31 rend rouge : les faire entrer ensemble règle ce rouge.
+- Détails : « Annuler » ne rend pas la marque du coup tenu ; les anciennes feuilles du Live évitent `setBeats` ; `RepPadliveMessageTest.kt:146` mesure une phrase que l'appli ne dit plus ; rapport et relecture absents de la ligne des fichiers.
+
+## Relecture d'avant l'absorption
+relu alors sur cd87835ffa363afa7307873e06d370ad547d6eb3
 
 ## Méthode
 
@@ -125,5 +140,7 @@ Justes : défaut 12 ; noms des tests et des classes, chemins, autres fichiers ; 
 Non vérifiés, faute de sortie retrouvée : les totaux 677, 1152 et 656 tests, les rouges comptés par correction (seulement cohérents avec les tests ajoutés) et les valeurs mesurées sur le ClipLauncher (le programme existe, pas sa sortie).
 
 Relu dans le rapport commité (cd87835f) : les quatre points sont **tenus**. Ce commit n'ajoute que le rapport ; le code est celui de 0cf629ea.
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict : 0 bloquant, 0 grave

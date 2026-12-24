@@ -42,7 +42,6 @@
   "Lancer la ligne": "Uruchom rząd",
   "Arrêter la ligne %d": "Zatrzymaj rząd %d",
   "Lancer la ligne %d à la mesure": "Uruchom rząd %d od taktu",
-  "Prêt : ça part à la mesure": "Gotowe: start od taktu",
   "1 mesure · touche pour finir": "1 takt · dotknij, aby zakończyć",
   "%d mesures · touche pour finir": "%d taktów · dotknij, aby zakończyć",
   "Ça finit à la mesure…": "Kończy się na takcie…",
@@ -113,7 +112,5 @@
   "À taper : %s": "Dotknij: %s",
   "À revoir : %s": "Do poprawy: %s",
   "coup %1$d (%2$s)": "uderzenie %1$d (%2$s)",
-  "à taper maintenant": "dotknij teraz",
-  "▶ joue la musique du projet et les pads allumés. Touche un pad pour le lancer.": "▶ odtwarza muzykę projektu i podświetlone pady. Dotknij pada, aby go uruchomić.",
-  "▶ : lance la musique du projet et les pads allumés, en rythme. ■ arrête tout.": "▶: uruchamia muzykę projektu i podświetlone pady, w rytmie. ■ zatrzymuje wszystko."
+  "à taper maintenant": "dotknij teraz"
 }

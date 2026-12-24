@@ -102,6 +102,11 @@ fun MuteToggle(
     checked = !muted, action = if (muted) tr("Remettre le son de %s", name) else tr("Couper le son de %s", name),
 )
 
+/** The small crossed speaker on what is cut (a pad of the kit): a sign, not a button; same icon as [MuteToggle]. */
+@Composable
+fun MutedBadge(modifier: Modifier) =
+    Icon(MuteSolo.muteIcon(true), contentDescription = tr("coupé"), tint = Neon.TextPrimary, modifier = modifier)
+
 /** Hear track [name] alone ([solo] lights it, headphones), or every track again. */
 @Composable
 fun SoloToggle(

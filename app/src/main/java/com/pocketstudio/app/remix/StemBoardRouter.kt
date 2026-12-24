@@ -412,7 +412,7 @@ class StemBoardRouter(
                     1 -> {
                         val pad = others.single()
                         val holds = DefaultNames.shownSample(p.live.at(pad)?.name.orEmpty())
-                        if (pad < LivePads.MAX) tr("Le pad live %1\$d tient maintenant « %2\$s » : il n'est pas remplacé.", pad + 1, holds)
+                        if (pad < LivePads.MAX) tr("Le pad live %1\$d : il tient maintenant « %2\$s », il n'est pas remplacé.", pad + 1, holds)
                         else tr("Le pad %1\$s tient maintenant « %2\$s » : il n'est pas remplacé.", padSaid(pad), holds)
                     }
                     else -> tr("Les pads live %s tiennent maintenant d'autres sons : ils ne sont pas remplacés.", others.joinToString(", ", transform = ::padSaid))

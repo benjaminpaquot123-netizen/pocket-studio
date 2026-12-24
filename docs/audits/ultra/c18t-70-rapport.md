@@ -19,6 +19,9 @@ Branche `eq/c18t-70`, partie de `eq/c18t-25` c976e997, avec `eq/c18t-18` 5cf21c4
 
 tests: *C18t70SongKeepsTest
 fichiers: app/src/test/java/com/pocketstudio/app/rhythm/C18t70SongKeepsTest.kt docs/decisions/c18t-70.md project-model/src/main/kotlin/com/pocketstudio/model/ChordTrack.kt project-model/src/main/kotlin/com/pocketstudio/model/MidiFile.kt project-model/src/main/kotlin/com/pocketstudio/model/Notes.kt project-model/src/main/kotlin/com/pocketstudio/model/Scenes.kt project-model/src/main/kotlin/com/pocketstudio/model/SimpleMelody.kt project-model/src/main/kotlin/com/pocketstudio/model/SongTimeline.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t70ChordsBackTest.kt project-model/src/test/kotlin/com/pocketstudio/model/C18t70LengthsTest.kt
+fichiers: project-model/src/main/kotlin/com/pocketstudio/model/i18n/I18n.kt project-model/src/main/resources/i18n/*/c18t_01.json project-model/src/main/resources/i18n/*/c18t_10.json project-model/src/main/resources/i18n/*/c18t_18.json project-model/src/main/resources/i18n/*/c18t_25.json
+
+Ligne ajoutée le 2026-12-24 par PRÉPA-50 à la demande du chef : ces fichiers sont dans la branche par ses fusions (textes et écrans d'autres lots, intégration), aucun commit du lot ne les écrit.
 
 ## Chemins
 

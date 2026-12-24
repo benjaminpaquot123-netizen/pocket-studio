@@ -6,6 +6,7 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.app.rhythm.AloneEngineSink
 import com.pocketstudio.app.rhythm.RhythmViewModel
 import com.pocketstudio.engine.NativeEngine
+import com.pocketstudio.model.Project
 import com.pocketstudio.model.Remix
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -60,5 +61,20 @@ class C18t52FarBarTest {
         val (said, put) = placed(158)
         assertEquals(80, said)
         assertEquals("the message says bar $said", said, put)
+    }
+
+    /** Past bar 256, the longest the engine loops on: it starts on that bar, whole, and the message says so. */
+    @Test
+    fun aPieceOfBarThreeHundredStartsOnTheLastBarSaid() {
+        val p = Project(tempoBpm = 120.0)
+        val step = 299 * p.stepsPerBar
+        NativeEngine.sink = AloneEngineSink()
+        File(app.filesDir, "projects").deleteRecursively()
+        val vm = RhythmViewModel(app)
+        val id = runBlocking { vm.stemBoardHost.putOnNewAudioTrack(Pcm(FloatArray(BOARD_RATE * 4) { 0.2f }, 2, BOARD_RATE), "Voix 1", step, 120.0) }
+        val clip = vm.project.value.audioTracks.first { it.id == id }.clip!!
+        assertEquals("the first step of bar 256", 255 * p.stepsPerBar, clip.start)
+        val said = StemRouting.trackSaid(p, "Voix 1", step)
+        assertTrue(said, said.contains("à la mesure 256."))
     }
 }

@@ -15,6 +15,7 @@ import com.pocketstudio.app.audio.Pcm
 import com.pocketstudio.model.AudioTrack
 import com.pocketstudio.model.DrumPattern
 import com.pocketstudio.model.Freeze
+import com.pocketstudio.model.InstrumentTrack
 import com.pocketstudio.model.Note
 import com.pocketstudio.model.NoteClip
 import com.pocketstudio.model.Project
@@ -246,5 +247,29 @@ class C18t52FrozenTrackTest {
         val mine = vm.audio(track).clip!!.file
         assertTrue("the synth still counts as frozen", !Freeze.isFrozen(vm.project.value, 0))
         assertEquals("after « Dégeler »", mine, Freeze.unfrozen(vm.project.value, 0).audioTracks.firstOrNull { it.id == track }?.clip?.file)
+    }
+
+    private fun RhythmViewModel.strip(ch: Int) = project.value.mixer.channels[ch].let { it.mute to it.solo }
+
+    /** Frozen while it was heard alone: the sound gone, the synth is the one heard alone, not an empty track. */
+    @Test
+    fun theSynthHeardAloneIsStillHeardOnceItsFrozenSoundIsGone() {
+        val (vm, track, _) = frozen()
+        val synth = InstrumentTrack.mixerChannel(0)
+        vm.toggleSolo(AudioTrack.mixerChannel(track))
+        vm.clearAudioClip(track)
+        assertEquals("the synth (muted, alone)", false to true, vm.strip(synth))
+        assertEquals("the empty track (muted, alone)", false to false, vm.strip(AudioTrack.mixerChannel(track)))
+    }
+
+    /** The same with a sound of mine put there: both are heard. */
+    @Test
+    fun theSynthHeardAloneAndTheImportedSoundAreBothHeard() {
+        val (vm, track, _) = frozen()
+        vm.toggleSolo(AudioTrack.mixerChannel(track))
+        vm.importAudio(track, phoneFile(2))
+        until("the file never came") { vm.audio(track).clip!!.file != "gel.wav" }
+        assertEquals("the synth (muted, alone)", false to true, vm.strip(InstrumentTrack.mixerChannel(0)))
+        assertEquals("my sound (muted, alone)", false to true, vm.strip(AudioTrack.mixerChannel(track)))
     }
 }

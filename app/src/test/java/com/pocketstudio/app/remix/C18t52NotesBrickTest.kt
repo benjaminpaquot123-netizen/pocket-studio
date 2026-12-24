@@ -218,4 +218,26 @@ class C18t52NotesBrickTest {
         vm.finish()
         assertTrue("notes in A ${voiceNotes(vm, 0)}, in B ${voiceNotes(vm, 1)}", voiceNotes(vm, 0) > 0)
     }
+
+    /** The brick is moved to another place during the analysis: the notes follow it. */
+    @Test
+    fun theVoiceInNotesFollowsTheBrickMovedMeanwhile() {
+        val vm = start()
+        vm.voiceToNotes()
+        vm.moveScene(0, 1)
+        vm.finish()
+        assertTrue("notes in the brick moved ${voiceNotes(vm, 1)}, in the other ${voiceNotes(vm, 0)}", voiceNotes(vm, 1) > 0 && voiceNotes(vm, 0) == 0)
+    }
+
+    /** The other brick takes its place for good: nothing lands there, and it is said. */
+    @Test
+    fun theVoiceInNotesNeverLandsInTheBrickThatTookItsPlace() {
+        val vm = start()
+        val tracks = vm.project.value.tracks.size
+        vm.voiceToNotes()
+        vm.moveScene(1, 0, replace = true)
+        vm.finish()
+        assertEquals("no track more", tracks, vm.project.value.tracks.size)
+        assertEquals("Cette brique n'existe plus.", (vm.sampleTask.value as? SampleTask.Failed)?.message)
+    }
 }

@@ -101,12 +101,17 @@ object NoteEdits {
         }
     }
 
-    /** A copy of the selection right after it (aligned on the bar when it spans whole bars). */
-    fun duplicate(clip: NoteClip, selection: Set<Note>, barTicks: Int = 16 * NoteClip.TICKS_PER_STEP): Result {
+    /**
+     * A copy of the selection right after it. Lot T18-10 (V2-072: « Je duplique ma phrase d'une mesure et elle repart sur
+     * la mesure 2. »): longer than half a bar, or chosen as a [wholeBar] by its number, it is a phrase of whole bars
+     * ([barTicks] long) and starts again as many bars later, each note where it was in its bar.
+     */
+    fun duplicate(clip: NoteClip, selection: Set<Note>, barTicks: Int = 0, wholeBar: Boolean = false): Result {
         if (selection.isEmpty()) return Result(clip, selection)
         val first = selection.minOf { it.start }
         val end = selection.maxOf { it.end }
-        val span = roundUp(end - first, NoteClip.TICKS_PER_STEP)
+        val phrase = barTicks > 0 && (wholeBar || end - first > barTicks / 2)
+        val span = if (phrase) (toClipboard(selection, barTicks)?.bars ?: 1) * barTicks else roundUp(end - first, NoteClip.TICKS_PER_STEP)
         return laid(clip, selection.map { it.copy(start = it.start + span, played = null) })
     }
 

@@ -547,11 +547,16 @@ fun PianoRoll(
     }
     val duplicate: (Set<Note>) -> Unit = { chosen ->
         // What is said is about the notes as they are laid down (a copy may shorten a note of its pitch, or be shortened).
-        val copied = NoteEdits.duplicate(clip, chosen).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
+    // The notes last chosen by a bar's number (V2-072: that bar is copied as a whole one).
+    var barNotes by remember(trackKey, trackName) { mutableStateOf(emptySet<Note>()) }
+        val wholeBar = chosen.isNotEmpty() && chosen == barNotes
+        val copied = NoteEdits.duplicate(clip, chosen, barTicks, wholeBar).let { if (it.selection.isEmpty()) it else laidDown(clip, it) }
         sayPlace(copied)
         if (copied.selection.isNotEmpty()) apply(copied, null)
     }
     val chipColors = pillColors()
+        // The copy of a whole bar is one too: « Dupliquer » again goes on to the bar after.
+        if (wholeBar && copied.selection.isNotEmpty()) barNotes = copied.selection
     val hScroll = rememberScrollState()
     // n° 34: the grid's vertical scroll, read by the tutorial's line too (« plus haut ↑ »).
     val rollV = rememberScrollState()
@@ -880,6 +885,7 @@ fun PianoRoll(
                     selection = NoteEdits.inBar(clip, bar, barTicks)
                 }
                 Box {
+                    barNotes = selection
                     Grid(
                         clip, if (showGhosts) ghosts else emptyList(), stepOf, newSteps * TICK, actions, gridHeight, harmony, chordMode,
                         hScroll, stepWidth, grid, selectMode, selection, select = { selection = it }, apply = apply,

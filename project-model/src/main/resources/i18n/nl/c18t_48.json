@@ -1,1 +1,6 @@
-{}
+{
+  "Touche une case : ajoute une note. Touche une note : l'enlève. Appui long : son menu (force, copier, supprimer…). Glisse : déplace, le bout : allonge. Numéros en haut : toute une mesure. Couloir du bas : glisse pour régler la force.": "Tik op een vak: voegt een noot toe. Tik op een noot: haalt die weg. Lang drukken: het menu ervan (kracht, kopiëren, verwijderen…). Slepen: verplaatst, het eind: verlengt. Nummers bovenaan: een hele maat. Onderste baan: sleep om de kracht te zetten.",
+  "Appui long : plus fort ou plus doux.": "Lang drukken: harder of zachter.",
+  "Verrou éteint : le clavier joue aussi les notes hors de la gamme.": "Slot uit: het toetsenbord speelt ook noten buiten de toonladder.",
+  "Verrou éteint : sur les autres claviers, toutes les notes jouent.": "Slot uit: op de andere toetsenborden spelen alle noten."
+}

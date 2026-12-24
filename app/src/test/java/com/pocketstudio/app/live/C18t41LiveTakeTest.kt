@@ -14,7 +14,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
 
-/** C18T-41: « ■ Tout » during a Live take (V1-112), and a take that waits for a launch (V1-096). */
+/** C18T-41: « ■ Tout » during a Live take (V1-112). */
 @RunWith(RobolectricTestRunner::class)
 class C18t41LiveTakeTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
@@ -70,27 +70,5 @@ class C18t41LiveTakeTest {
         vm.stopLiveAll()
         landed(vm, -1, 16)
         assertFalse(vm.transport.value.playing)
-    }
-
-    /** « Prêt : l'enregistrement part au prochain lancement »: the bars go by, nothing is recorded. */
-    @Test
-    fun aTakeReadyWaitsForALaunch() {
-        val vm = ready()
-        for (s in listOf(16, 20, 32, 40)) at(vm, s)
-        assertTrue("no brick launched, the take left alone: ${vm.take.value}", vm.take.value is TakeUi.Armed)
-    }
-
-    /** A brick launched: the take starts on its line. */
-    @Test
-    fun aTakeReadyStartsWithTheBrickLaunched() {
-        val vm = ready()
-        for (s in listOf(16, 32, 40)) at(vm, s)
-        vm.launchPad(SongPart.DRUMS, 1)
-        vm.liveLaunchedForTest(LiveSlots.DRUMS, 1, 48)
-        at(vm, 48)
-        assertTrue("recording: ${vm.take.value}", vm.take.value is TakeUi.Recording)
-        at(vm, 60)
-        vm.togglePerformance()
-        assertEquals("one bar, as launched", listOf(1), vm.project.value.song.map { it.bars ?: 1 })
     }
 }

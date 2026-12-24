@@ -1,6 +1,21 @@
 # Relecture neuve : lot C18T-50
 
-relu : e28b7b3bb299c30c99ae343b621326b92e2033c8
+relu : 9a8dbf90ef32f41491992edb889c2df325f9fa9e
+
+## Relecture à la porte du paquet 50
+Tête 9a8dbf90ef, comparée à l'intégration 61c819afe5, entièrement contenue. Lecture seule : aucun test joué par cette relecture.
+- Fusion d'absorption refaite à blanc : identique. Aucun marqueur, 91 zones de textes une fois chacune, 14 catalogues valides, rien de perdu ni en double.
+- Lots portés 26, 34, 37, 51, 55, 66, 80 : tous leurs commits de code et de textes sont là, aucune déclaration doublée. Le 27 n'a plus de branche ici : seulement retrouvé dans l'historique, pas comparé. Le Kotlin des lots portés n'est pas relu ligne à ligne.
+- Code propre au lot (aide, Défi, pages du Pad Live, prise jouée) relu en entier : cohérent, aucune fonction perdue vue.
+- Moteur (lot 37) relu : ni allocation, ni verrou, ni journal, ni appel Kotlin vu dans le fil audio.
+- Gêne : en « Gros pads », téléphone droit, deux rangées prennent de la hauteur aux pads (déjà noté avant).
+- Détail : la dernière prise annoncée garde un projet entier en mémoire.
+- Détail : une variable en cache une autre du même nom (simple avertissement).
+- Détail : la liste des fichiers du rapport oublie des fichiers des lots portés (ProjectOpening.kt, SampleInstrument.cpp, tests des lots 66 et 80).
+- Aucun secret, son ni lien symbolique repéré.
+
+## Relecture d'avant l'absorption
+relu alors sur e28b7b3bb299c30c99ae343b621326b92e2033c8
 
 ## Relecture à la porte du paquet 50
 
@@ -127,6 +142,8 @@ Ce commit ne change que le rapport ; le code est celui de da67aaad.
 - Aucun défaut neuf. Tous les restes des défauts 3 à 11 sont maintenant déclarés au rapport.
 
 Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de b63d92263b à 594e14535a. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-50-rapport.md`).
+
+Verdict d'alors : 0 bloquant, 0 grave
 
 Verdict d'alors : 0 bloquant, 0 grave
 

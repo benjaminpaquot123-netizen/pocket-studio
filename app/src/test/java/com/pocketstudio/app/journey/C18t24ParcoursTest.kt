@@ -63,9 +63,12 @@ class C18t24ParcoursTest {
         j.await("share_sheet")
         compose.onNodeWithTag("share_project", useUnmergedTree = true).performScrollTo()
         j.tap("share_project")
-        j.idle(2500)
-        val seen = texts() + listOfNotNull(ShadowToast.getTextOfLatestToast())
-        assertTrue("the .zip leaves without a sound, and it is said: $seen", seen.any { "part sans" in it || "ne sont plus sur" in it })
+        // The .zip is written on a background thread: waited for, not timed.
+        fun seen() = texts() + listOfNotNull(ShadowToast.getTextOfLatestToast())
+        fun said() = seen().any { "part sans" in it || "ne sont plus sur" in it }
+        val end = System.currentTimeMillis() + 15_000
+        while (!said() && System.currentTimeMillis() < end) j.idle(250)
+        assertTrue("the .zip leaves without a sound, and it is said: ${seen()}", said())
     }
 
     /** C18-parcours-04: A song's Remix replaced in the last session: the first song cannot be thrown away under « Copie d'avant la dernière séance ». */

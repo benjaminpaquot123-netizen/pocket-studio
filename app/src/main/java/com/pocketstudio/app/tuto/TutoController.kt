@@ -400,7 +400,7 @@ class TutoController(
         val parts = step.listen.split(":")
         if (parts.size != 2 || parts[0] != "drums") return
         val role = parts[1].split(",").singleOrNull()?.trim()?.takeIf { it.isNotEmpty() } ?: return
-        if (lane in TutoChecks.lanesOf(role, target)) tick(setOf(step.id), advance = false, bravo = false)
+        if (lane in TutoChecks.lanesOf(role, target) || lane == target?.line(role)?.voice) tick(setOf(step.id), advance = false, bravo = false)
     }
 
     /**
@@ -428,6 +428,12 @@ class TutoController(
         val u = _ui.value ?: return
         val c = u.chapters.getOrNull(chapter) ?: return
         val s = c.steps.getOrNull(step) ?: return
+        // C18T-29, V1-118: a step called back from the end (« il reste : le Charley ») opens the part to correct, not the
+        // Drop the course ended on. On the way, « Chapitres » leaves the part the user shows.
+        if (u.atEnd) target?.let { TutoChecks.partToFix(s, project.value, it) }?.let { part ->
+            pauseMusic()
+            edit { switchScene(part) }
+        }
         save(u.progress.copy(current = s.id))
         _ui.value = _ui.value?.copy(atEnd = false)
         nextShown = null
@@ -841,12 +847,7 @@ class TutoController(
     private fun elsewhere(step: TutoStep): String? {
         val p = project.value
         val t = target ?: return null
-        val label = when {
-            !TutoPlay.inItsPart(step, p) -> TutoChecks.partsOf(step).firstOrNull { part -> p.allScenes.any { it.label.equals(part, ignoreCase = true) } }
-            TutoChecks.heldElsewhere(step, p, t) ->
-                p.allScenes.indices.firstOrNull { it != p.scene && !TutoChecks.heldElsewhere(step, p.switchScene(it), t) }?.let { p.allScenes[it].label }
-            else -> null
-        }?.takeIf { it.isNotBlank() } ?: return null
+        val label = TutoChecks.otherPart(step, p, t)?.let { p.allScenes[it].label }?.takeIf { it.isNotBlank() } ?: return null
         return com.pocketstudio.model.i18n.tr(OTHER_PART, com.pocketstudio.model.Scene.shownLabel(label))
     }
 
@@ -1024,6 +1025,14 @@ class TutoController(
         val u = _ui.value
         val t = target
         TutoHints.longPress = if (u == null || t == null) emptySet() else TutoPlay.longPressCells(u.current, t, steps, u.progress.level)
+        TutoHints.soften = if (u == null || t == null) null else ::softenAll
+    }
+
+    /** C18T-29, V1-021: what « Tous doux » softens of the step shown, in the project as it is ([TutoHints.soften]). */
+    private fun softenAll(p: Project): TutoSoften? {
+        val step = _ui.value?.current ?: return null
+        val t = target ?: return null
+        return TutoChecks.loudToSoften(step, p, t).takeIf { it.isNotEmpty() }?.let { loud -> TutoSoften(loud) { edit { TutoChecks.softened(step, this, t) } } }
     }
 
     /** The dotted cells of the step shown on a pad ([TutoChecks.hint]), null when none. */
@@ -1468,6 +1477,9 @@ class TutoController(
         /** T14-TUTO-4, T14 N3: the same, naming the cells to soften (« ne dit pas lesquelles »); %s: [cellsText]. */
         internal const val SOFT_CELLS_LEFT = "Il reste à adoucir les coups des cases %s : appui long sur chacun, puis « Doux »."
 
+        /** C18T-29, V1-021: [SOFT_CELLS_LEFT] for two cells or more: one gesture softens them all. */
+        internal const val SOFT_CELLS_ALL = "Il reste à adoucir les coups des cases %s : appui long sur l'un d'eux, puis « Tous doux »."
+
         /**
          * REV-275: a soft note stacked with a loud one on the same start (a mixed chord): the « Force » lane sets every
          * note of that start, unless one is selected first.
@@ -1504,7 +1516,7 @@ class TutoController(
         /** [TutoUi.made] as shown, with the cells [SOFT_CELLS_LEFT] names. */
         fun shownMade(ui: TutoUi): String? =
             if (ui.made == ROLLS_LEFT) rollsText(ui)
-            else if (ui.made == SOFT_CELLS_LEFT) com.pocketstudio.model.i18n.tr(SOFT_CELLS_LEFT, cellsText(ui.softCells, ui.softPerBar)) else shownMade(ui.made)
+            else if (ui.made == SOFT_CELLS_LEFT) com.pocketstudio.model.i18n.tr(if (ui.softCells.size > 1) SOFT_CELLS_ALL else SOFT_CELLS_LEFT, cellsText(ui.softCells, ui.softPerBar)) else shownMade(ui.made)
 
         /** [cells] (loop cells from 0) as the grid numbers them: from 1 in each bar, the bar said when past the first. */
         internal fun cellsText(cells: List<Int>, perBar: Int, lang: com.pocketstudio.model.i18n.Lang = com.pocketstudio.model.i18n.I18n.lang): String {

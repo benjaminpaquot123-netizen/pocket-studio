@@ -272,7 +272,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         swing = 0.25,
         melody = Melody(
             root = 9, mood = Mood.Happy, bassPattern = "R-.R..O.R-.R..O.R-.R..O.R-.7..5.",
-            bass = "Basse ronde", pad = "Hoover", lead = "Arpège",
+            bass = "Basse ronde", pad = "Piano électrique", lead = "Arpège",
             progressions = mapOf(Mood.Dark to (Scale.Minor to listOf(0, 0, 5, 6)), Mood.Happy to (Scale.Major to listOf(0, 3, 5, 4)), Mood.Future to (Scale.Dorian to listOf(0, 0, 3, 3)), Mood.Dreamy to (Scale.Major to listOf(3, 4, 2, 5))),
             chordRhythm = "..X-..x...X.x.....X-..x...X.x.....X-..x...X.x.....X-..x.X-..x.o.", voicing = Voicing.Rootless7, chordOctave = 3,
             bassOctave = 2, leadPattern = "R.O.5.O.R.O.3.O.R-O.5.O.7-O.5.3.", arpRate = 24, leadOctave = 4,
@@ -1253,7 +1253,7 @@ internal val STYLE_RECIPES: List<Style> = listOf(
         swing = 0.0,
         melody = Melody(
             root = 4, mood = Mood.Happy, bassPattern = "..R-.r.R..R-.5.O",
-            bass = "Basse ronde", pad = "Hoover", lead = "Pluck",
+            bass = "Basse ronde", pad = "Piano électrique", lead = "Pluck",
             progressions = mapOf(Mood.Dark to (Scale.Minor to listOf(0, 3, 5, 6)), Mood.Happy to (Scale.Major to listOf(5, 3, 0, 4)), Mood.Future to (Scale.Dorian to listOf(0, 4, 6, 3)), Mood.Dreamy to (Scale.Major to listOf(3, 0, 4, 5))),
             chordRhythm = "X-.X-.X--.X-.X-.", voicing = Voicing.Seventh, chordOctave = 3,
             bassOctave = 2, leadPattern = "..5.5..6-..5.3--..5.5..6-..5.2--", arpRate = 24, leadOctave = 5,

@@ -197,8 +197,9 @@ object TutoPlay {
         val line = target.line(TutoChecks.argOf(c), TutoChecks.partOf(step)) ?: return emptySet()
         val soft = "« Doux »" in step.textFor(level)
         val rolls = c.endsWith(":rolls")
-        return com.pocketstudio.model.StarterWizard.hits(line, steps)
-            .filter { (_, h) -> (soft && h.velocity < TutoChecks.SOFT_LINE) || (rolls && (h.repeats > 1 || h.isTriplet)) }.keys
+        val hits = com.pocketstudio.model.StarterWizard.hits(line, steps)
+        val softer = if (soft) TutoChecks.softCellsOf(hits) else emptySet()
+        return hits.filter { (s, h) -> s in softer || (rolls && (h.repeats > 1 || h.isTriplet)) }.keys
     }
 
     /**

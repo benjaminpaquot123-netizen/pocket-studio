@@ -150,12 +150,18 @@ fun AcidScreen(
         actions.generate()
         scope.launch { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
     }
+    // C18T-29, V1-119: a 303 step of the tutorial has its cells to write by hand: « Y aller » rings them (not the
+    // generator over the page) and brings them in sight.
+    val toWrite = com.pocketstudio.app.tuto.TutoHints.active && !com.pocketstudio.app.tuto.TutoHints.acid.isNullOrEmpty()
+    androidx.compose.runtime.LaunchedEffect(toWrite, com.pocketstudio.app.tuto.TutoHints.arrivals) {
+        if (toWrite) { kotlinx.coroutines.delay(150); gridBring.bringIntoView() }
+    }
     // T17-04: the touched step's « Accent », « Slide » and « Note » opened under the screen's edge: the page comes to them.
     // Never while the tutorial waits for steps on the grid (it would move under the finger).
     val marksBring = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val gridActions = actions.copy(selectStep = { step ->
         actions.selectStep(step)
-        if (!(com.pocketstudio.app.tuto.TutoHints.active && !com.pocketstudio.app.tuto.TutoHints.acid.isNullOrEmpty())) {
+        if (!toWrite) {
             scope.launch { kotlinx.coroutines.delay(150); marksBring.bringIntoView() }
         }
     })
@@ -166,7 +172,7 @@ fun AcidScreen(
     // ▶ is the top bar's (one transport for the whole app): here, the generator alone.
     Button(
         onClick = generate,
-        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).spot("acid_generate", tr("Nouvelle ligne")).testTag("acid_generate"),
+        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp).pressScale().fillMaxWidth().heightIn(min = 56.dp).then(if (toWrite) Modifier else Modifier.spot("acid_generate", tr("Nouvelle ligne"))).testTag("acid_generate"),
         shape = RoundedCornerShape(10.dp),
     ) {
         Icon(Icons.Filled.AutoAwesome, contentDescription = null)
@@ -186,7 +192,8 @@ fun AcidScreen(
             }
             ProSlider(value = acid.density, onValueChange = actions.setDensity, label = if (simple) tr("Nombre de notes") else tr("Densité"), valueText = com.pocketstudio.model.i18n.percent((acid.density * 100).roundToInt()))
         }
-        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple, Modifier.bringIntoViewRequester(gridBring))
+        StepGrid(acid, playing, currentStep, selected, gridActions, english, setEnglish, simple,
+            Modifier.bringIntoViewRequester(gridBring).then(if (toWrite) Modifier.spot("acid_generate", tr("Nouvelle ligne")) else Modifier))
     }, second = {
         StepEditor(acid, selected, actions, english, simple, Modifier.bringIntoViewRequester(marksBring))
         record?.invoke()

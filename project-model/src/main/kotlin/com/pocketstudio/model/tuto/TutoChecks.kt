@@ -612,6 +612,25 @@ object TutoChecks {
         return base.filter { it == own || it !in taken }.toSet().ifEmpty { setOf(own) }
     }
 
+    /**
+     * The sets of pads that may hold [role]'s [line] whole: the role's ([lanesOf]), or the one pad its words name
+     * (C18T-29, V1-117: « le pad du shaker » is the pad of the line's voice, not the hats' one). One or the other,
+     * never a line half on each. A pad a studio voice holds is not free for a line.
+     */
+    internal fun padSets(role: String, target: TutoTarget, line: StarterWizard.Line): List<Set<Int>> {
+        val own = lanesOf(role, target)
+        val named = line.voice?.takeIf { it !in own && it in 0 until DrumPattern.PAD_COUNT && it !in target.assistantSong.padVoices.keys }
+        return listOfNotNull(own, named?.let { setOf(it) })
+    }
+
+    /** The pads of [padSets] that hold [line] in [d] ([laneMatches]), null when none does. */
+    internal fun padsHolding(d: DrumPattern, role: String, target: TutoTarget, line: StarterWizard.Line, perBar: Int, rolls: Boolean = false, soft: Boolean = false): Set<Int>? =
+        padSets(role, target, line).firstOrNull { laneMatches(d, it, line, perBar, rolls = rolls, soft = soft) }
+
+    /** Whether [d] holds [line] on one of [padSets]. */
+    internal fun laneLaid(d: DrumPattern, role: String, target: TutoTarget, line: StarterWizard.Line, perBar: Int, rolls: Boolean = false, soft: Boolean = false): Boolean =
+        padsHolding(d, role, target, line, perBar, rolls, soft) != null
+
     /** The drum role pad [lane] plays in [target]'s style: the line's on its pad, else the role it stands in for, else "perc". */
     fun roleOfLane(lane: Int, target: TutoTarget?): String {
         if (target == null) return roleOfLane(lane)
@@ -821,7 +840,7 @@ object TutoChecks {
         if (!(mine.containsAll(wanted.keys) && (mine - wanted.keys).isEmpty())) return false
         // Tour 6, T3: a step that asks for « Doux » wants its soft cells soft (« Doux » or « Moyen »), not at 100 %.
         // Tour 10, V3: a line's soft 'x' is 0.6, above SOFT_VELOCITY: such a cell played at full strength is not soft either.
-        if (soft && wanted.any { (s, h) -> h.velocity < SOFT_LINE && (hits[s]?.velocity ?: 1f) > SOFT_LINE }) return false
+        if (soft && softCellsOf(wanted).any { (hits[it]?.velocity ?: 1f) > SOFT_LINE }) return false
         // "lane:hat:rolls": each roll of the line (trap's hats, a « 3 »: three hits in one cell) rolled there too.
         return !rolls || wanted.all { (s, h) -> (h.repeats < 2 || (hits[s]?.repeats ?: 1) == h.repeats) && (hits[s]?.span ?: 1) == h.span }
     }
@@ -837,6 +856,81 @@ object TutoChecks {
 
     /** Tour 10, V3: a line's cell under this is a soft one (its 'x' 0.6, its 'o' 0.35), and a played hit over it is not. */
     const val SOFT_LINE = 0.7f
+
+    /**
+     * The cells of a line's [hits] played softer than its others. C18T-29, V1-021: a line written with soft hits alone
+     * ('x' and 'o') has its 'o' under its 'x': only those are to soften, never every cell of the line.
+     */
+    fun softCellsOf(hits: Map<Int, Hit>): Set<Int> {
+        val soft = hits.filterValues { it.velocity < SOFT_LINE }
+        val softer = soft.filterValues { it.velocity <= SOFT_VELOCITY }
+        return if (soft.size == hits.size && softer.isNotEmpty() && softer.size < soft.size) softer.keys else soft.keys
+    }
+
+    /** « Tous doux » plays its cells at the force sheet's « Doux ». */
+    const val SOFTENED = 0.2f
+
+    /**
+     * C18T-29, V1-021: the hits [step] wants soft and [p] plays loud in the part shown, by pad: what « Tous doux »
+     * softens at once. Empty for a step that asks for no softness, or in a part that is not its own.
+     */
+    fun loudToSoften(step: TutoStep, p: Project, target: TutoTarget): Map<Int, Set<Int>> {
+        val c = step.check
+        val d = sceneAt(p, p.scene).drums
+        fun hitsOf(l: Int) = d.lanes.getOrNull(l)?.hits.orEmpty().filterKeys { it < d.steps }
+        if (c == "velocity:hat") {
+            val beat = (p.stepsPerBar / 4).coerceAtLeast(2)
+            val lanes = lanesOf("hat", target)
+            val between = lanes.flatMap { l -> hitsOf(l).filterKeys { it % beat == beat / 2 }.values }.minOfOrNull { it.velocity } ?: return emptyMap()
+            return lanes.associateWith { l -> hitsOf(l).filter { (s, h) -> s % beat == 0 && h.velocity + 0.15f > between }.keys }.filterValues { it.isNotEmpty() }
+        }
+        if (!c.startsWith("lane:") || !softChecked(step, target) || !TutoPlay.inItsPart(step, p) || heldElsewhere(step, p, target)) return emptyMap()
+        val line = target.line(argOf(c), partOf(step)) ?: return emptyMap()
+        val soft = softCellsOf(StarterWizard.hits(line, d.steps))
+        return padSets(argOf(c), target, line).flatten().associateWith { l -> hitsOf(l).filter { (s, h) -> s in soft && h.velocity > SOFT_LINE }.keys }
+            .filterValues { it.isNotEmpty() }
+    }
+
+    /** [p] with the hits of [loudToSoften] played soft, the others as they are. */
+    fun softened(step: TutoStep, p: Project, target: TutoTarget): Project {
+        val loud = loudToSoften(step, p, target)
+        if (loud.isEmpty()) return p
+        return p.copy(drums = p.drums.copy(lanes = p.drums.lanes.mapIndexed { i, l ->
+            loud[i]?.let { cells -> l.copy(hits = l.hits.mapValues { (s, h) -> if (s in cells) h.copy(velocity = SOFTENED) else h }) } ?: l
+        }))
+    }
+
+    /** The parts [step] looks at, the one shown first: what is left is named where the user is. */
+    private fun shownFirst(step: TutoStep, p: Project): List<Scene> {
+        val part = partOf(step)
+        val at = p.allScenes.indices.filter { part == null || labelIs(p.allScenes[it].label, part) }
+        return at.sortedByDescending { it == p.scene }.map { sceneAt(p, it) }
+    }
+
+    /**
+     * The part [step] is made in when it is not the one shown (its place in the song), null when it is: its own part
+     * ([partsOf]), the part that holds it already ([heldElsewhere]).
+     */
+    fun otherPart(step: TutoStep, p: Project, target: TutoTarget): Int? = when {
+        !TutoPlay.inItsPart(step, p) -> partsOf(step).firstNotNullOfOrNull { part -> p.allScenes.indexOfFirst { it.label.equals(part, ignoreCase = true) }.takeIf { it >= 0 } }
+        heldElsewhere(step, p, target) -> p.allScenes.indices.firstOrNull { it != p.scene && !heldElsewhere(step, p.switchScene(it), target) }
+        else -> null
+    }
+
+    /**
+     * C18T-29, V1-118: the part to open to correct [step], called back at the end of the course: [otherPart]; for a
+     * line of the whole loop, the part where only its softness or its rolls are missing, else the main loop
+     * ([grooveOf]). Null when the part shown is the one.
+     */
+    fun partToFix(step: TutoStep, p: Project, target: TutoTarget): Int? {
+        otherPart(step, p, target)?.let { return it }
+        val kind = TutoKind.of(step.check)
+        if (step.part.isNotBlank() || !kind.wholeLoop || done(step, p, target)) return null
+        val line = (kind as? Lane)?.let { target.line(it.role) }
+        val laid = if (line == null || kind !is Lane) emptyList() else p.allScenes.indices.filter { laneLaid(sceneAt(p, it).drums, kind.role, target, line, p.stepsPerBar) }
+        val at = p.scene.takeIf { it in laid } ?: laid.firstOrNull() ?: grooveOf(p)
+        return at.takeIf { it != p.scene }
+    }
 
     /**
      * A drum step that names the « Doux » button in every level's words (« appui long dessus, puis « Doux » »): its
@@ -875,7 +969,7 @@ object TutoChecks {
         if (!c.startsWith("lane:") || !softChecked(step, target) || done(step, p, target)) return false
         val arg = argOf(c)
         val line = target.line(arg, partOf(step)) ?: return false
-        return scenesOf(p, partOf(step)).any { laneMatches(it.drums, lanesOf(arg, target), line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }
+        return scenesOf(p, partOf(step)).any { laneLaid(it.drums, arg, target, line, p.stepsPerBar, rolls = c.endsWith(":rolls")) }
     }
 
     /**
@@ -887,13 +981,11 @@ object TutoChecks {
         if (!c.startsWith("lane:")) return emptyList()
         val arg = argOf(c)
         val line = target.line(arg, partOf(step)) ?: return emptyList()
-        val lanes = lanesOf(arg, target)
-        val d = scenesOf(p, partOf(step)).firstOrNull { laneMatches(it.drums, lanes, line, p.stepsPerBar, rolls = c.endsWith(":rolls"), soft = false) }?.drums
+        val (d, lanes) = shownFirst(step, p).firstNotNullOfOrNull { sc -> padsHolding(sc.drums, arg, target, line, p.stepsPerBar, rolls = c.endsWith(":rolls"))?.let { sc.drums to it } }
             ?: return emptyList()
         val hits = HashMap<Int, Hit>()
         lanes.forEach { l -> d.lanes.getOrNull(l)?.hits?.forEach { (s, h) -> if (s < d.steps) hits[s] = h } }
-        return StarterWizard.hits(line, d.steps).filter { (s, h) -> h.velocity < SOFT_LINE && (hits[s]?.velocity ?: 1f) > SOFT_LINE }
-            .keys.sorted().map { it + 1 }
+        return softCellsOf(StarterWizard.hits(line, d.steps)).filter { (hits[it]?.velocity ?: 1f) > SOFT_LINE }.sorted().map { it + 1 }
     }
 
     /**
@@ -906,8 +998,7 @@ object TutoChecks {
         if (!c.startsWith("lane:") || !c.endsWith(":rolls") || done(step, p, target)) return null
         val arg = argOf(c)
         val line = target.line(arg, partOf(step)) ?: return null
-        val lanes = lanesOf(arg, target)
-        val d = scenesOf(p, partOf(step)).firstOrNull { laneMatches(it.drums, lanes, line, p.stepsPerBar, soft = false) }?.drums ?: return null
+        val (d, lanes) = shownFirst(step, p).firstNotNullOfOrNull { sc -> padsHolding(sc.drums, arg, target, line, p.stepsPerBar)?.let { sc.drums to it } } ?: return null
         val hits = HashMap<Int, Hit>()
         lanes.forEach { l -> d.lanes.getOrNull(l)?.hits?.forEach { (s, h) -> if (s < d.steps) hits[s] = h } }
         val wanted = StarterWizard.hits(line, d.steps)
@@ -1040,7 +1131,7 @@ object TutoChecks {
         val cells = bars * p.stepsPerBar
         return scenesOf(p, partOf(step)).any {
             it.drums.steps >= cells &&
-                laneMatches(it.drums, lanesOf(kind.role, target), line, p.stepsPerBar, rolls = kind.rolls, soft = softChecked(step, target))
+                laneLaid(it.drums, kind.role, target, line, p.stepsPerBar, rolls = kind.rolls, soft = softChecked(step, target))
         }
     }
 
@@ -1114,6 +1205,8 @@ object TutoChecks {
         val line = target.line(role, part) ?: return null
         val d = shown.drums
         val wanted = StarterWizard.hits(line, d.steps).keys.ifEmpty { return null }
+        // C18T-29, V1-117: the line whole on the pad its words name: nothing to take away.
+        if (padsHolding(d, role, target, line, p.stepsPerBar) != null) return null
         return lanesOf(role, target).mapNotNull { l ->
             d.lanes.getOrNull(l)?.hits?.keys?.filter { it < d.steps && it !in wanted }?.toSet()?.takeIf { it.isNotEmpty() }?.let { l to it }
         }.toMap().ifEmpty { null }

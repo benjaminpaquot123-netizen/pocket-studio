@@ -170,10 +170,19 @@ internal fun PieceSheet(
     // The shelf may make the name unique (« Refrain 2 ») or an undo may bring an older one back: the field follows.
     LaunchedEffect(piece.name) { name = piece.name }
     var copied by remember(piece.id) { mutableStateOf<String?>(null) }
+    /** The name typed given to the piece, if it is still there. */
+    fun settle() {
+        val now = store.pieces(setId).firstOrNull { it.id == piece.id } ?: return
+        if (name.trim() != now.name) store.rename(setId, piece.id, name)
+    }
     fun keep() {
-        if (name.trim() != piece.name) store.rename(setId, piece.id, name)
+        settle()
+        // C18-remix-153: the shelf may give back the name the piece already had: the field says it, whatever was typed.
+        store.pieces(setId).firstOrNull { it.id == piece.id }?.let { name = it.name }
         focus.clearFocus()
     }
+    // C18-remix-161: whatever puts the sheet away (the song above touched, another page), the name typed is kept.
+    DisposableEffect(piece.id) { onDispose { settle() } }
     fun close() { keep(); onClose() }
     BackHandler(onBack = ::close)
     BoxWithConstraints(Modifier.fillMaxSize()) {

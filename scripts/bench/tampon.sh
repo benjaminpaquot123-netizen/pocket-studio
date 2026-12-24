@@ -65,7 +65,7 @@ junit_sum() {
 # default) by selftest-attendus.py, never from the lot (one line of XML and no list made a stamp).
 green_summary() {
   local lot="$1" root="${2:-.}" resume="${3:-$1/selftest-resume.txt}" again expected rc=0
-  [ -f "$resume" ] && head -1 "$resume" | grep -Eq '^[1-9][0-9]* verts, 0 rouges,' \
+  [ -f "$resume" ] && head -1 "$resume" | grep -E '^[1-9][0-9]* verts, 0 rouges,' > /dev/null \
     || { echo "tampon : pas de résumé vert du selftest dans $lot" >&2; return 1; }
   again="$(mktemp)"; expected="$(mktemp)"
   python3 -I scripts/bench/selftest-attendus.py --root "$root" | awk '{n = split($2, p, "."); print p[n]}' | sort -u > "$expected"

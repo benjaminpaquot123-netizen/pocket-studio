@@ -120,10 +120,23 @@ data class ExportBilan(
  * The export's verdict over its report (audit ultra round 2, n° 9): « Prêt à partager » in green only
  * when nothing is to fix and the target is reached; a file far from its target says so in amber
  * (« Prêt, mais moins fort que la cible (−5,4 LU) »). Second: green or not.
+ * V1-146: made without the limiter ([limited] false), a mix under the target, or its peaks over the ceiling in a file
+ * that keeps them, is what the mastering asks for: green, and said.
  */
-fun exportVerdict(summary: ExportSummary, bilan: ExportBilan?): Pair<String, Boolean> {
+fun exportVerdict(summary: ExportSummary, bilan: ExportBilan?, limited: Boolean = true): Pair<String, Boolean> {
     val gap = bilan?.gapLu()
+    if (!limited && summary.keepsPeaks) return tr("Prêt pour le mastering : des crêtes dépassent la limite, c'est normal sans limiteur") to true
+    val soft = summary.tooQuiet || (gap != null && gap < 0)
+    if (!limited && soft && !summary.saturates && (summary.lufs ?: SILENT_LUFS) > SILENT_LUFS)
+        return tr("Prêt pour le mastering : moins fort, c'est normal sans limiteur") to true
+    if (!limited) return summary.verdict() to summary.ready
     if (!summary.ready || gap == null) return summary.verdict() to summary.ready
     val lu = (if (gap > 0) "+" else "") + LoudnessTargets.format(gap)
     return (if (gap < 0) tr("Prêt, mais moins fort que la cible (%s LU)", lu) else tr("Prêt, mais plus fort que la cible (%s LU)", lu)) to false
 }
+
+/** Under this a file is all but silent, with or without the limiter. */
+private const val SILENT_LUFS = -50.0
+
+/** The peaks go over the ceiling and the file, in floating point (32 bits), keeps them whole: nothing is clipped. */
+internal val ExportSummary.keepsPeaks: Boolean get() = saturates && bits == 32

@@ -1,4 +1,4 @@
-relu : dfafde554aa522f2a18bbac4d9b30261323162f3
+relu : ac7fecc53468bc5da83033fe75154fa26f9cda09
 
 # Relecture neuve : lot C18T-33 (Remix : écouter, découper, supprimer)
 
@@ -43,5 +43,7 @@ Tenus :
 
 ## Pas vérifié
 Le comportement réel sur téléphone (focus face à une autre appli, casque) ; la finesse des traductions ar, hi, ja, ko, zh-CN.
+
+Mise à jour du 2026-12-24 (PRÉPA-50) : `relu` passe de dfafde554a à ac7fecc534. Ce n'est pas une nouvelle lecture du code : `git diff` entre les deux ne montre aucun changement hors `docs/` (seulement : `c18t-33-rapport.md`).
 
 Verdict : 0 bloquant, 0 grave
